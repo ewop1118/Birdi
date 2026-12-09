@@ -50,7 +50,7 @@ window.B = window.B || {};
   // One simulated game. Skill (0–1) shifts answers from misses and broad toward niche.
   function simGame(sport, rnd) {
     const sp = B.SPORTS[sport], s = sp.init(), u = rnd();
-    const pMiss = 0.36 - 0.24 * u, pNiche = 0.04 + 0.17 * u, pMed = 0.2 + 0.12 * u;
+    const pMiss = 0.55 - 0.35 * u, pNiche = 0.02 + 0.12 * u, pMed = 0.16 + 0.14 * u;
     for (let i = 0; i < 40 && !sp.done(s); i++) {
       const r = rnd();
       sp.play(s, r < pMiss ? null : r < pMiss + pNiche ? "niche" : r < pMiss + pNiche + pMed ? "medium" : "broad");
@@ -109,11 +109,10 @@ window.B = window.B || {};
       s += rect(0, top, 40, bot - top, t.c2, 'opacity=".55"') + rect(560, top, 80, bot - top, t.c1);
       s += text(600, top + 16, "END", light(t.c1) ? "#0b0a10" : "#fff", 8);
       for (let yd = 0; yd <= 100; yd += 10) s += rect(fx(yd) - 1, top, 3, bot - top, line, 'opacity=".75"');
-      for (let yd = 10; yd < 100; yd += 10) s += text(fx(yd), bot - 6, String(yd <= 50 ? yd : 100 - yd), line, 7);
       const barC = light(g[0]) ? "#1c2130" : "#f4f4ec";
       const cols = [25, 35, 45, 55, 65, 75, 85, 95].map((yd) => ({ cx: fx(yd), w: 40 }));
       cols.push({ cx: 600, w: 52 });
-      return { s, cols, base: bot - 18, top: top + 30, barC, label: line, labelY: bot + 16 };
+      return { s, cols, base: bot - 8, top: top + 30, barC, label: line, labelY: bot + 16 };
     },
     basketball(bins, you, t, pal) {
       const wd = pal.wood, top = 20, bot = 214;
@@ -179,7 +178,7 @@ window.B = window.B || {};
         if (mine) tags += youTag(c.cx, y - 4, t.c1, ink);
       }
       const pct = Math.round((bins[i] / tot) * 100);
-      if (pct >= 1 && !d.flags && !d.bulbs && h > 18) s += text(c.cx, y + 14, `${pct}%`, mine ? ink : "#0b0a10", 7);
+      if (pct >= 1 && !d.flags && !d.bulbs && h > 18) s += text(c.cx, y + 14, `${pct}%`, light(fill) ? "#0b0a10" : "#ffffff", 7);
       const lab = SPEC[sport].labels[i];
       if (d.labelBg) s += rect(c.cx - 22, d.labelY - 11, 44, 15, "#f4f4ecbb");
       s += text(c.cx, d.labelY, lab, d.label, 8);
