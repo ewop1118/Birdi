@@ -225,6 +225,13 @@ legend { margin-bottom: 6px; font-size: 16px; color: var(--muted); }
 .stats span { display: block; font-size: 14px; color: var(--muted); }
 .stats b { font: 14px "Press Start 2P", monospace; }
 @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fc-big { margin: 0 0 12px; font: 12px/1.6 "Press Start 2P", monospace; color: var(--ink); }
+.fc-big b { display: inline-block; margin: 0 4px; font-size: 30px; line-height: 1; color: var(--c2); text-shadow: 3px 3px 0 var(--edge); vertical-align: -6px; }
+.fc-wrap { border: 3px solid var(--edge); background: #0b0a10; line-height: 0; }
+.fchart { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.fc-sub { margin: 10px 0 0; font-size: 18px; }
+.fc-note { margin: 4px 0 0; font-size: 14px; }
+@media (max-width: 600px) { .fc-big { font-size: 10px; } .fc-big b { font-size: 24px; } }
 .rgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 16px; }
 @media (min-width: 860px) { .rgrid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 .drive { display: grid; gap: 4px; }

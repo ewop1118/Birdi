@@ -450,6 +450,15 @@
     $("#rHead").classList.toggle("win", !!r.win);
     $("#rStats").innerHTML = r.stats.map(([l, v]) => `<div><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
     $("#rChart").innerHTML = chartHTML(g);
+    $("#rChartTitle").textContent = sp.chart === "field" ? "Drive chart" : "Play log";
+    const fc = B.field.compare(g, t);
+    $("#fCard").hidden = !fc;
+    if (fc) {
+      $("#fcPct").textContent = `${fc.pct}%`;
+      $("#fcChart").innerHTML = fc.html;
+      $("#fcSub").textContent = `You: ${fc.you} · Most common: ${fc.common}`;
+      $("#fcNote").textContent = fc.note;
+    }
     const d = g.deepestCut();
     $("#rDeep").innerHTML = d
       ? `<p class="deep"><b class="t-${d.tier}">${esc(d.name)}</b></p><p class="muted">${B.TIER[d.tier]} answer to “${esc(d.prompt)}” (${esc(d.subject)})</p>`
@@ -461,7 +470,7 @@
       const miss = g.missedNiche(p);
       return `<li><p class="q">${esc(p.prompt)} <span class="chip">${esc(p.subject)}</span></p><p>You played <b class="t-${p.tier}">${esc(p.name || "no answer")}</b> <span class="muted">(${p.tier === "inc" ? "miss" : B.TIER[p.tier].toLowerCase()})</span></p>${miss.length ? `<p class="mn">Niche answers: <b>${miss.map(esc).join(" · ")}</b></p>` : ""}</li>`;
     }).join("");
-    $("#shareBtn").dataset.text = `Birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}`;
+    $("#shareBtn").dataset.text = `Birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${fc ? `\nBetter than ${fc.pct}% of players` : ""}`;
     $("#shareBtn").textContent = "Share result";
     const next = IDS.find((id) => !todays(g.set)[id]);
     const again = $("#againBtn");

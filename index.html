@@ -161,9 +161,16 @@
         <p class="rtime" id="rTime"></p>
         <div class="stats" id="rStats"></div>
       </div>
+      <div class="px card fcard" id="fCard">
+        <h2 class="h2">How you stack up</h2>
+        <p class="fc-big">Better than <b id="fcPct">0%</b> of players</p>
+        <div id="fcChart" class="fc-wrap"></div>
+        <p class="fc-sub" id="fcSub"></p>
+        <p class="muted fc-note" id="fcNote"></p>
+      </div>
       <div class="rgrid">
         <div class="px card">
-          <h2 class="h2">Drive chart</h2>
+          <h2 class="h2" id="rChartTitle">Drive chart</h2>
           <div id="rChart" class="chart"></div>
         </div>
         <div class="px card">
@@ -265,6 +272,7 @@
 <script src="js/themes.js"></script>
 <script src="js/data.js"></script>
 <script src="js/game.js"></script>
+<script src="js/field.js"></script>
 <script src="js/badges.js"></script>
 <script src="js/render.js"></script>
 <script src="js/ui.js"></script>
