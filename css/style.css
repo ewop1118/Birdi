@@ -225,13 +225,36 @@ legend { margin-bottom: 6px; font-size: 16px; color: var(--muted); }
 .stats span { display: block; font-size: 14px; color: var(--muted); }
 .stats b { font: 14px "Press Start 2P", monospace; }
 @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.fc-big { margin: 0 0 12px; font: 12px/1.6 "Press Start 2P", monospace; color: var(--ink); }
-.fc-big b { display: inline-block; margin: 0 4px; font-size: 30px; line-height: 1; color: var(--c2); text-shadow: 3px 3px 0 var(--edge); vertical-align: -6px; }
-.fc-wrap { border: 3px solid var(--edge); background: #0b0a10; line-height: 0; }
-.fchart { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.fcard { --rk: #4fdc6e; border-top: 6px solid var(--rk); background-image: linear-gradient(180deg, color-mix(in srgb, var(--rk) 18%, transparent), transparent 70%); }
+.fc-big { margin: 0 0 12px; font: 12px/1.8 "Press Start 2P", monospace; color: var(--ink); }
+.fc-big b { display: inline-block; margin: 0 4px; font-size: 32px; line-height: 1; color: var(--rk); text-shadow: 3px 3px 0 #0b0a10, -1px -1px 0 #0b0a10; vertical-align: -7px; }
+.fc-rank { display: inline-block; margin-right: 8px; padding: 6px 8px; background: var(--rk); color: #0b0a10; border: 3px solid #0b0a10; box-shadow: 3px 3px 0 #0b0a10; font-size: 10px; animation: rkpop .5s steps(5) .2s both, rkshine 2.4s steps(2) 1s infinite; }
+@keyframes rkpop { from { transform: scale(0) rotate(-12deg); } 70% { transform: scale(1.25) rotate(4deg); } to { transform: none; } }
+@keyframes rkshine { 50% { filter: brightness(1.25); } }
+.fc-wrap { border: 3px solid #0b0a10; background: #0b0a10; line-height: 0; box-shadow: 4px 4px 0 rgba(0, 0, 0, .45); }
+.fchart { display: block; width: 100%; height: auto; }
+.fchart .gb { transform-box: fill-box; transform-origin: 50% 100%; animation: fgrow .7s steps(7) both; }
+.fchart .fade, .fchart .tag { animation: ffade .3s steps(3) .8s both; }
+.fchart .tag { animation: ffade .3s steps(3) .8s both, fbob 1s steps(2) 1.1s infinite; }
+.fchart .glow { animation: fglow .6s steps(1) infinite; }
+.fchart .bulb { animation: ffade .2s steps(2) both; }
+.fchart .bulb.mine { animation: ffade .2s steps(2) both, fglow .8s steps(1) 1.2s infinite; }
+.fchart .cw { animation: fjump .9s steps(1) infinite; }
+.fchart .cw1 { animation-delay: .3s; } .fchart .cw2 { animation-delay: .6s; }
+.fchart .led { animation: fled 4s linear infinite; }
+.fchart .cloud { animation: fcloud 30s linear infinite; }
+.fchart .flag { transform-box: fill-box; transform-origin: 0 50%; animation: fwave .6s steps(2) infinite; }
+@keyframes fgrow { from { transform: scaleY(0); } }
+@keyframes ffade { from { opacity: 0; } }
+@keyframes fbob { 50% { transform: translateY(-3px); } }
+@keyframes fglow { 50% { opacity: .15; } }
+@keyframes fjump { 0%, 66% { transform: none; } 33% { transform: translateY(-2px); } }
+@keyframes fled { to { transform: translateX(-144px); } }
+@keyframes fcloud { to { transform: translateX(260px); } }
+@keyframes fwave { 50% { transform: scaleX(.8); } }
 .fc-sub { margin: 10px 0 0; font-size: 18px; }
 .fc-note { margin: 4px 0 0; font-size: 14px; }
-@media (max-width: 600px) { .fc-big { font-size: 10px; } .fc-big b { font-size: 24px; } }
+@media (max-width: 600px) { .fc-big { font-size: 10px; } .fc-big b { font-size: 26px; } .fc-rank { font-size: 8px; } }
 .rgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 16px; }
 @media (min-width: 860px) { .rgrid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 .drive { display: grid; gap: 4px; }

@@ -454,7 +454,15 @@
     const fc = B.field.compare(g, t);
     $("#fCard").hidden = !fc;
     if (fc) {
-      $("#fcPct").textContent = `${fc.pct}%`;
+      $("#fCard").style.setProperty("--rk", fc.rank.col);
+      $("#fcRank").textContent = fc.rank.name;
+      const pctEl = $("#fcPct");
+      if (B.stage.reduced) pctEl.textContent = `${fc.pct}%`;
+      else {
+        const t0c = performance.now(), dur = 900;
+        const step = (now) => { const k = Math.min(1, (now - t0c) / dur); pctEl.textContent = `${Math.round(fc.pct * (1 - Math.pow(1 - k, 3)))}%`; if (k < 1) requestAnimationFrame(step); };
+        pctEl.textContent = "0%"; requestAnimationFrame(step);
+      }
       $("#fcChart").innerHTML = fc.html;
       $("#fcSub").textContent = `You: ${fc.you} · Most common: ${fc.common}`;
       $("#fcNote").textContent = fc.note;
