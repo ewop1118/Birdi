@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Birdi</title>
+<meta name="claude:search" content="Birdi is a 16-bit pixel-art study game where you type answers to school prompts to drive a football down the field, with basketball, baseball, soccer and golf modes too. Every play is a new question from science, history, geography, English and math; rarer answers make bigger plays. It has a scrolling pixel stadium, chiptune sounds, a custom team with colors and mascot, trophies, a daily game with a countdown, and snow and Halloween themes. A daily trivia sports game in the spirit of daily word puzzles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/themes.css">
+</head>
+<body data-skin="retro">
+<header class="bar">
+  <button type="button" class="brand" id="homeBtn" aria-label="Birdi menu">
+    <img id="brandMascot" alt="" width="32" height="32">
+    <span class="logo">BIRDI</span>
+  </button>
+  <nav class="tools" aria-label="Game menu">
+    <button type="button" class="tbtn" id="profileBtn" aria-label="Team profile"><span class="ic">&#9733;</span><span class="tl">Profile</span></button>
+    <button type="button" class="tbtn" id="trophyBtn" aria-label="Trophy case"><img id="trophyIc" alt="" width="20" height="20"><span class="tl">Trophies</span></button>
+    <button type="button" class="tbtn" id="muteBtn" aria-pressed="false" aria-label="Sound"><span class="ic" id="muteIc">&#9835;</span><span class="tl" id="muteTl">Sound on</span></button>
+    <button type="button" class="tbtn" id="settingsBtn" aria-label="Settings"><span class="ic">&#9881;</span><span class="tl">Settings</span></button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- First-time team setup (also used to edit the team) -->
+  <section class="screen" id="scrSetup" aria-labelledby="setupTitle" hidden>
+    <div class="wrap narrow">
+      <h1 id="setupTitle" class="h1">Build your team</h1>
+      <p class="lead" id="setupLead">Pick a name, colors, a mascot and a touchdown celebration. You can change these any time.</p>
+      <div class="setup">
+        <div class="px preview" aria-hidden="true">
+          <div class="pv-zone" id="pvZone"><span id="pvTeam">HAWKS</span></div>
+          <div class="pv-row">
+            <img id="pvPlayer" alt="" width="72" height="96">
+            <img id="pvMascot" alt="" width="96" height="96">
+          </div>
+          <p class="pv-cap" id="pvCap"></p>
+        </div>
+        <form id="setupForm" class="px form" autocomplete="off">
+          <div class="two">
+            <div><label for="fTeam">Team name</label><input id="fTeam" maxlength="12" required placeholder="Hawks"></div>
+            <div><label for="fCity">City</label><input id="fCity" maxlength="14" required placeholder="Riverside"></div>
+          </div>
+          <fieldset><legend>Main jersey color</legend><div class="swatches" id="fC1"></div></fieldset>
+          <fieldset><legend>Trim color</legend><div class="swatches" id="fC2"></div></fieldset>
+          <fieldset><legend>Skin tone</legend><div class="swatches" id="fSkin"></div></fieldset>
+          <fieldset><legend>Mascot</legend><div class="choices" id="fMascot"></div></fieldset>
+          <fieldset><legend>Touchdown celebration</legend><div class="choices text" id="fCeleb"></div></fieldset>
+          <div class="row"><button class="btn big go" id="setupSave">Save team</button><button type="button" class="btn" id="setupCancel" hidden>Cancel</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="screen" id="scrMenu" aria-labelledby="greet" hidden>
+    <div class="wrap">
+      <div class="hello">
+        <h1 class="h1" id="greet">Welcome back!</h1>
+        <p class="lead" id="greetSub"></p>
+      </div>
+      <div class="modebar">
+        <div class="seg" role="group" aria-label="Mode">
+          <button type="button" id="mDaily" aria-pressed="true">Daily</button>
+          <button type="button" id="mPractice" aria-pressed="false">Practice</button>
+        </div>
+        <p class="modehint" id="modeHint"></p>
+      </div>
+      <div class="areas" id="areas" role="group" aria-label="Practice subject" hidden></div>
+      <div class="sports" id="sportCards"></div>
+      <div class="row quick">
+        <button type="button" class="btn" id="howBtn">How to play</button>
+        <button type="button" class="btn" id="profileBtn2">Team profile</button>
+        <button type="button" class="btn" id="trophyBtn2">Trophy case</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game -->
+  <section class="screen" id="scrGame" aria-label="Game" hidden>
+    <div class="board px" id="board">
+      <div class="teamcell" id="teamCell"><img id="sbMascot" alt="" width="28" height="28"><span id="sbTeam">HAWKS</span></div>
+      <div class="cells" id="cells"></div>
+      <div class="clocks">
+        <div class="cell clk"><span>Time</span><b id="gameClock">0:00</b></div>
+        <div class="cell clk pc" id="playClockCell" hidden><span>Play</span><b id="playClock">20</b></div>
+      </div>
+    </div>
+    <div class="gwrap">
+      <div class="gmain">
+        <div class="prompt px" id="promptCard">
+          <div class="pmeta"><span class="chip" id="pSubject">Subject</span><span class="pnum" id="pNum">Play 1</span><button type="button" class="link" id="quitBtn">Quit</button></div>
+          <h2 id="pText" class="ptext">Loading&hellip;</h2>
+          <p class="tiers" id="pRule"></p>
+        </div>
+        <div class="stage px">
+          <canvas id="field" width="320" height="144" aria-label="Playing field. Tap the crowd or mascot for a reaction."></canvas>
+        </div>
+        <form id="playForm" class="playform" autocomplete="off">
+          <div class="inrow">
+            <label for="ans" class="sr">Your answer</label>
+            <input id="ans" type="text" placeholder="Type your answer" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="60">
+            <button type="button" class="chipbtn" id="sugChip" hidden></button>
+          </div>
+          <div class="btnrow">
+            <button type="button" class="btn audible" id="audibleBtn">Audible</button>
+            <button type="button" class="btn snap" id="snapBtn" aria-describedby="snapHint"><span class="fill"></span><span class="lbl">Hold to snap</span></button>
+          </div>
+          <p class="hint" id="snapHint">Hold the button, or press Enter. Tap the crowd or mascot for fun.</p>
+        </form>
+        <p id="msg" class="msg" role="status" aria-live="polite"></p>
+      </div>
+      <aside class="gside px" aria-label="Play-by-play">
+        <h3>Play-by-play</h3>
+        <ol id="log" class="log"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="screen" id="scrResults" aria-labelledby="rTitle" hidden>
+    <div class="wrap">
+      <div class="rhead px" id="rHead">
+        <p class="eyebrow" id="rEyebrow"></p>
+        <h1 id="rTitle" class="h1">Final</h1>
+        <p class="lead" id="rSub"></p>
+        <div class="bigscore"><b id="rScore">0</b><span id="rUnit">PTS</span></div>
+        <p class="rtime" id="rTime"></p>
+        <div class="stats" id="rStats"></div>
+      </div>
+      <div class="rgrid">
+        <div class="px card">
+          <h2 class="h2">Drive chart</h2>
+          <div id="rChart" class="chart"></div>
+        </div>
+        <div class="px card">
+          <h2 class="h2">Deepest cut</h2>
+          <div id="rDeep"></div>
+          <div id="rBadges"></div>
+          <div class="row">
+            <button type="button" class="btn go" id="shareBtn">Share result</button>
+          </div>
+          <p class="countdown" id="rCountdown"></p>
+        </div>
+      </div>
+      <div class="px card">
+        <h2 class="h2">Study list</h2>
+        <p class="muted">Three niche answers you could have used on each prompt.</p>
+        <ol id="rStudy" class="study"></ol>
+      </div>
+      <div class="row center">
+        <button type="button" class="btn big go" id="againBtn">Play again</button>
+        <button type="button" class="btn big" id="menuBtn">Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile -->
+  <section class="screen" id="scrProfile" aria-labelledby="prTitle" hidden>
+    <div class="wrap narrow">
+      <div class="pcard px" id="pcard">
+        <div class="pc-top">
+          <img id="prMascot" alt="" width="96" height="96">
+          <div>
+            <p class="eyebrow" id="prCity"></p>
+            <h1 class="h1" id="prTitle">Team</h1>
+            <p class="colors"><i id="prC1"></i><i id="prC2"></i> <span id="prCeleb"></span></p>
+          </div>
+        </div>
+        <dl class="pstats" id="prStats"></dl>
+      </div>
+      <div class="row center">
+        <button type="button" class="btn go" id="editTeamBtn">Edit team</button>
+        <button type="button" class="btn" id="prTrophies">Trophy case</button>
+        <button type="button" class="btn" id="prBack">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trophies -->
+  <section class="screen" id="scrTrophies" aria-labelledby="trTitle" hidden>
+    <div class="wrap">
+      <h1 class="h1" id="trTitle">Trophy case</h1>
+      <p class="lead" id="trSub"></p>
+      <div class="trophies" id="trGrid"></div>
+      <div class="row center"><button type="button" class="btn" id="trBack">Back</button></div>
+    </div>
+  </section>
+</main>
+
+<!-- Settings -->
+<div class="overlay" id="settings" hidden>
+  <div class="modal px" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <h2 class="h2" id="setTitle">Settings</h2>
+    <label for="themeSel">Theme</label>
+    <select id="themeSel"></select>
+    <label class="toggle"><input type="checkbox" id="optSound"> Sound effects</label>
+    <label class="toggle"><input type="checkbox" id="optClock"> 20-second play clock</label>
+    <label class="toggle"><input type="checkbox" id="optMotion"> Reduce motion</label>
+    <div class="row">
+      <button type="button" class="btn" id="setEdit">Edit team</button>
+      <button type="button" class="btn go" id="setClose">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- How to play -->
+<div class="overlay" id="help" hidden>
+  <div class="modal px" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <h2 class="h2" id="helpTitle">How to play</h2>
+    <ul class="rules">
+      <li>Every play is a <b>new prompt</b>. Type any answer that fits, then <b>hold Snap</b> (or press Enter).</li>
+      <li><b class="t-broad">Broad</b> answers are safe, <b class="t-medium">medium</b> go further and <b class="t-niche">niche</b> answers make the BIG PLAYS.</li>
+      <li>Wrong or made-up answers are a miss: an incomplete pass, a turnover, an out, a lost ball or a water hazard.</li>
+      <li>Typos get a <b>Did you mean…?</b> chip. Tap it, or press Tab or Enter.</li>
+      <li>One <b>Audible</b> per game swaps the prompt without using a play.</li>
+      <li><b>Daily</b>: the same prompts for everyone today, one game per sport. <b>Practice</b>: unlimited, random prompts.</li>
+    </ul>
+    <h3 id="helpSport"></h3>
+    <ul class="rules" id="helpRules"></ul>
+    <div class="row"><button type="button" class="btn go" id="helpClose">Let's play</button></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/badges.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

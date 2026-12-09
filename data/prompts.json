@@ -1,0 +1,11531 @@
+{
+ "version": 1,
+ "yards": {
+  "broad": 5,
+  "medium": 15,
+  "niche": 40
+ },
+ "prompts": [
+  {
+   "id": "elements",
+   "area": "Science",
+   "subject": "Chemistry",
+   "prompt": "Name an element of the periodic table.",
+   "answers": [
+    {
+     "name": "Hydrogen",
+     "tier": "broad",
+     "aliases": [
+      "H"
+     ]
+    },
+    {
+     "name": "Helium",
+     "tier": "broad",
+     "aliases": [
+      "He"
+     ]
+    },
+    {
+     "name": "Carbon",
+     "tier": "broad",
+     "aliases": [
+      "C"
+     ]
+    },
+    {
+     "name": "Nitrogen",
+     "tier": "broad",
+     "aliases": [
+      "N"
+     ]
+    },
+    {
+     "name": "Oxygen",
+     "tier": "broad",
+     "aliases": [
+      "O"
+     ]
+    },
+    {
+     "name": "Sodium",
+     "tier": "broad",
+     "aliases": [
+      "Na"
+     ]
+    },
+    {
+     "name": "Aluminum",
+     "tier": "broad",
+     "aliases": [
+      "Al",
+      "Aluminium"
+     ]
+    },
+    {
+     "name": "Silicon",
+     "tier": "broad",
+     "aliases": [
+      "Si"
+     ]
+    },
+    {
+     "name": "Chlorine",
+     "tier": "broad",
+     "aliases": [
+      "Cl"
+     ]
+    },
+    {
+     "name": "Potassium",
+     "tier": "broad",
+     "aliases": [
+      "K"
+     ]
+    },
+    {
+     "name": "Calcium",
+     "tier": "broad",
+     "aliases": [
+      "Ca"
+     ]
+    },
+    {
+     "name": "Iron",
+     "tier": "broad",
+     "aliases": [
+      "Fe"
+     ]
+    },
+    {
+     "name": "Copper",
+     "tier": "broad",
+     "aliases": [
+      "Cu"
+     ]
+    },
+    {
+     "name": "Zinc",
+     "tier": "broad",
+     "aliases": [
+      "Zn"
+     ]
+    },
+    {
+     "name": "Silver",
+     "tier": "broad",
+     "aliases": [
+      "Ag"
+     ]
+    },
+    {
+     "name": "Gold",
+     "tier": "broad",
+     "aliases": [
+      "Au"
+     ]
+    },
+    {
+     "name": "Mercury",
+     "tier": "broad",
+     "aliases": [
+      "Hg"
+     ]
+    },
+    {
+     "name": "Lead",
+     "tier": "broad",
+     "aliases": [
+      "Pb"
+     ]
+    },
+    {
+     "name": "Neon",
+     "tier": "broad",
+     "aliases": [
+      "Ne"
+     ]
+    },
+    {
+     "name": "Uranium",
+     "tier": "broad",
+     "aliases": [
+      "U"
+     ]
+    },
+    {
+     "name": "Tin",
+     "tier": "broad",
+     "aliases": [
+      "Sn"
+     ]
+    },
+    {
+     "name": "Sulfur",
+     "tier": "broad",
+     "aliases": [
+      "S",
+      "Sulphur"
+     ]
+    },
+    {
+     "name": "Phosphorus",
+     "tier": "broad",
+     "aliases": [
+      "P"
+     ]
+    },
+    {
+     "name": "Nickel",
+     "tier": "broad",
+     "aliases": [
+      "Ni"
+     ]
+    },
+    {
+     "name": "Magnesium",
+     "tier": "broad",
+     "aliases": [
+      "Mg"
+     ]
+    },
+    {
+     "name": "Lithium",
+     "tier": "broad",
+     "aliases": [
+      "Li"
+     ]
+    },
+    {
+     "name": "Iodine",
+     "tier": "broad",
+     "aliases": [
+      "I"
+     ]
+    },
+    {
+     "name": "Platinum",
+     "tier": "broad",
+     "aliases": [
+      "Pt"
+     ]
+    },
+    {
+     "name": "Titanium",
+     "tier": "broad",
+     "aliases": [
+      "Ti"
+     ]
+    },
+    {
+     "name": "Fluorine",
+     "tier": "broad",
+     "aliases": [
+      "F"
+     ]
+    },
+    {
+     "name": "Beryllium",
+     "tier": "medium",
+     "aliases": [
+      "Be"
+     ]
+    },
+    {
+     "name": "Boron",
+     "tier": "medium",
+     "aliases": [
+      "B"
+     ]
+    },
+    {
+     "name": "Argon",
+     "tier": "medium",
+     "aliases": [
+      "Ar"
+     ]
+    },
+    {
+     "name": "Chromium",
+     "tier": "medium",
+     "aliases": [
+      "Cr"
+     ]
+    },
+    {
+     "name": "Manganese",
+     "tier": "medium",
+     "aliases": [
+      "Mn"
+     ]
+    },
+    {
+     "name": "Cobalt",
+     "tier": "medium",
+     "aliases": [
+      "Co"
+     ]
+    },
+    {
+     "name": "Arsenic",
+     "tier": "medium",
+     "aliases": [
+      "As"
+     ]
+    },
+    {
+     "name": "Bromine",
+     "tier": "medium",
+     "aliases": [
+      "Br"
+     ]
+    },
+    {
+     "name": "Krypton",
+     "tier": "medium",
+     "aliases": [
+      "Kr"
+     ]
+    },
+    {
+     "name": "Strontium",
+     "tier": "medium",
+     "aliases": [
+      "Sr"
+     ]
+    },
+    {
+     "name": "Tungsten",
+     "tier": "medium",
+     "aliases": [
+      "W"
+     ]
+    },
+    {
+     "name": "Xenon",
+     "tier": "medium",
+     "aliases": [
+      "Xe"
+     ]
+    },
+    {
+     "name": "Radon",
+     "tier": "medium",
+     "aliases": [
+      "Rn"
+     ]
+    },
+    {
+     "name": "Radium",
+     "tier": "medium",
+     "aliases": [
+      "Ra"
+     ]
+    },
+    {
+     "name": "Plutonium",
+     "tier": "medium",
+     "aliases": [
+      "Pu"
+     ]
+    },
+    {
+     "name": "Cesium",
+     "tier": "medium",
+     "aliases": [
+      "Cs",
+      "Caesium"
+     ]
+    },
+    {
+     "name": "Barium",
+     "tier": "medium",
+     "aliases": [
+      "Ba"
+     ]
+    },
+    {
+     "name": "Bismuth",
+     "tier": "medium",
+     "aliases": [
+      "Bi"
+     ]
+    },
+    {
+     "name": "Vanadium",
+     "tier": "medium",
+     "aliases": [
+      "V"
+     ]
+    },
+    {
+     "name": "Gallium",
+     "tier": "medium",
+     "aliases": [
+      "Ga"
+     ]
+    },
+    {
+     "name": "Germanium",
+     "tier": "medium",
+     "aliases": [
+      "Ge"
+     ]
+    },
+    {
+     "name": "Selenium",
+     "tier": "medium",
+     "aliases": [
+      "Se"
+     ]
+    },
+    {
+     "name": "Zirconium",
+     "tier": "medium",
+     "aliases": [
+      "Zr"
+     ]
+    },
+    {
+     "name": "Palladium",
+     "tier": "medium",
+     "aliases": [
+      "Pd"
+     ]
+    },
+    {
+     "name": "Cadmium",
+     "tier": "medium",
+     "aliases": [
+      "Cd"
+     ]
+    },
+    {
+     "name": "Antimony",
+     "tier": "medium",
+     "aliases": [
+      "Sb"
+     ]
+    },
+    {
+     "name": "Polonium",
+     "tier": "medium",
+     "aliases": [
+      "Po"
+     ]
+    },
+    {
+     "name": "Rubidium",
+     "tier": "medium",
+     "aliases": [
+      "Rb"
+     ]
+    },
+    {
+     "name": "Molybdenum",
+     "tier": "medium",
+     "aliases": [
+      "Mo"
+     ]
+    },
+    {
+     "name": "Iridium",
+     "tier": "medium",
+     "aliases": [
+      "Ir"
+     ]
+    },
+    {
+     "name": "Osmium",
+     "tier": "medium",
+     "aliases": [
+      "Os"
+     ]
+    },
+    {
+     "name": "Neodymium",
+     "tier": "medium",
+     "aliases": [
+      "Nd"
+     ]
+    },
+    {
+     "name": "Thorium",
+     "tier": "medium",
+     "aliases": [
+      "Th"
+     ]
+    },
+    {
+     "name": "Scandium",
+     "tier": "medium",
+     "aliases": [
+      "Sc"
+     ]
+    },
+    {
+     "name": "Tellurium",
+     "tier": "medium",
+     "aliases": [
+      "Te"
+     ]
+    },
+    {
+     "name": "Francium",
+     "tier": "medium",
+     "aliases": [
+      "Fr"
+     ]
+    },
+    {
+     "name": "Americium",
+     "tier": "medium",
+     "aliases": [
+      "Am"
+     ]
+    },
+    {
+     "name": "Einsteinium",
+     "tier": "medium",
+     "aliases": [
+      "Es"
+     ]
+    },
+    {
+     "name": "Yttrium",
+     "tier": "niche",
+     "aliases": [
+      "Y"
+     ]
+    },
+    {
+     "name": "Niobium",
+     "tier": "niche",
+     "aliases": [
+      "Nb"
+     ]
+    },
+    {
+     "name": "Technetium",
+     "tier": "niche",
+     "aliases": [
+      "Tc"
+     ]
+    },
+    {
+     "name": "Ruthenium",
+     "tier": "niche",
+     "aliases": [
+      "Ru"
+     ]
+    },
+    {
+     "name": "Rhodium",
+     "tier": "niche",
+     "aliases": [
+      "Rh"
+     ]
+    },
+    {
+     "name": "Indium",
+     "tier": "niche",
+     "aliases": [
+      "In"
+     ]
+    },
+    {
+     "name": "Lanthanum",
+     "tier": "niche",
+     "aliases": [
+      "La"
+     ]
+    },
+    {
+     "name": "Cerium",
+     "tier": "niche",
+     "aliases": [
+      "Ce"
+     ]
+    },
+    {
+     "name": "Praseodymium",
+     "tier": "niche",
+     "aliases": [
+      "Pr"
+     ]
+    },
+    {
+     "name": "Promethium",
+     "tier": "niche",
+     "aliases": [
+      "Pm"
+     ]
+    },
+    {
+     "name": "Samarium",
+     "tier": "niche",
+     "aliases": [
+      "Sm"
+     ]
+    },
+    {
+     "name": "Europium",
+     "tier": "niche",
+     "aliases": [
+      "Eu"
+     ]
+    },
+    {
+     "name": "Gadolinium",
+     "tier": "niche",
+     "aliases": [
+      "Gd"
+     ]
+    },
+    {
+     "name": "Terbium",
+     "tier": "niche",
+     "aliases": [
+      "Tb"
+     ]
+    },
+    {
+     "name": "Dysprosium",
+     "tier": "niche",
+     "aliases": [
+      "Dy"
+     ]
+    },
+    {
+     "name": "Holmium",
+     "tier": "niche",
+     "aliases": [
+      "Ho"
+     ]
+    },
+    {
+     "name": "Erbium",
+     "tier": "niche",
+     "aliases": [
+      "Er"
+     ]
+    },
+    {
+     "name": "Thulium",
+     "tier": "niche",
+     "aliases": [
+      "Tm"
+     ]
+    },
+    {
+     "name": "Ytterbium",
+     "tier": "niche",
+     "aliases": [
+      "Yb"
+     ]
+    },
+    {
+     "name": "Lutetium",
+     "tier": "niche",
+     "aliases": [
+      "Lu"
+     ]
+    },
+    {
+     "name": "Hafnium",
+     "tier": "niche",
+     "aliases": [
+      "Hf"
+     ]
+    },
+    {
+     "name": "Tantalum",
+     "tier": "niche",
+     "aliases": [
+      "Ta"
+     ]
+    },
+    {
+     "name": "Rhenium",
+     "tier": "niche",
+     "aliases": [
+      "Re"
+     ]
+    },
+    {
+     "name": "Thallium",
+     "tier": "niche",
+     "aliases": [
+      "Tl"
+     ]
+    },
+    {
+     "name": "Astatine",
+     "tier": "niche",
+     "aliases": [
+      "At"
+     ]
+    },
+    {
+     "name": "Actinium",
+     "tier": "niche",
+     "aliases": [
+      "Ac"
+     ]
+    },
+    {
+     "name": "Protactinium",
+     "tier": "niche",
+     "aliases": [
+      "Pa"
+     ]
+    },
+    {
+     "name": "Neptunium",
+     "tier": "niche",
+     "aliases": [
+      "Np"
+     ]
+    },
+    {
+     "name": "Curium",
+     "tier": "niche",
+     "aliases": [
+      "Cm"
+     ]
+    },
+    {
+     "name": "Berkelium",
+     "tier": "niche",
+     "aliases": [
+      "Bk"
+     ]
+    },
+    {
+     "name": "Californium",
+     "tier": "niche",
+     "aliases": [
+      "Cf"
+     ]
+    },
+    {
+     "name": "Fermium",
+     "tier": "niche",
+     "aliases": [
+      "Fm"
+     ]
+    },
+    {
+     "name": "Mendelevium",
+     "tier": "niche",
+     "aliases": [
+      "Md"
+     ]
+    },
+    {
+     "name": "Nobelium",
+     "tier": "niche",
+     "aliases": [
+      "No"
+     ]
+    },
+    {
+     "name": "Lawrencium",
+     "tier": "niche",
+     "aliases": [
+      "Lr"
+     ]
+    },
+    {
+     "name": "Rutherfordium",
+     "tier": "niche",
+     "aliases": [
+      "Rf"
+     ]
+    },
+    {
+     "name": "Dubnium",
+     "tier": "niche",
+     "aliases": [
+      "Db"
+     ]
+    },
+    {
+     "name": "Seaborgium",
+     "tier": "niche",
+     "aliases": [
+      "Sg"
+     ]
+    },
+    {
+     "name": "Bohrium",
+     "tier": "niche",
+     "aliases": [
+      "Bh"
+     ]
+    },
+    {
+     "name": "Hassium",
+     "tier": "niche",
+     "aliases": [
+      "Hs"
+     ]
+    },
+    {
+     "name": "Meitnerium",
+     "tier": "niche",
+     "aliases": [
+      "Mt"
+     ]
+    },
+    {
+     "name": "Darmstadtium",
+     "tier": "niche",
+     "aliases": [
+      "Ds"
+     ]
+    },
+    {
+     "name": "Roentgenium",
+     "tier": "niche",
+     "aliases": [
+      "Rg"
+     ]
+    },
+    {
+     "name": "Copernicium",
+     "tier": "niche",
+     "aliases": [
+      "Cn"
+     ]
+    },
+    {
+     "name": "Nihonium",
+     "tier": "niche",
+     "aliases": [
+      "Nh"
+     ]
+    },
+    {
+     "name": "Flerovium",
+     "tier": "niche",
+     "aliases": [
+      "Fl"
+     ]
+    },
+    {
+     "name": "Moscovium",
+     "tier": "niche",
+     "aliases": [
+      "Mc"
+     ]
+    },
+    {
+     "name": "Livermorium",
+     "tier": "niche",
+     "aliases": [
+      "Lv"
+     ]
+    },
+    {
+     "name": "Tennessine",
+     "tier": "niche",
+     "aliases": [
+      "Ts"
+     ]
+    },
+    {
+     "name": "Oganesson",
+     "tier": "niche",
+     "aliases": [
+      "Og"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "solar-system",
+   "area": "Science",
+   "subject": "Planetary Science",
+   "prompt": "Name a celestial body in our solar system.",
+   "answers": [
+    {
+     "name": "Sun",
+     "tier": "broad",
+     "aliases": [
+      "The Sun",
+      "Sol"
+     ]
+    },
+    {
+     "name": "Mercury",
+     "tier": "broad"
+    },
+    {
+     "name": "Venus",
+     "tier": "broad"
+    },
+    {
+     "name": "Earth",
+     "tier": "broad"
+    },
+    {
+     "name": "Mars",
+     "tier": "broad"
+    },
+    {
+     "name": "Jupiter",
+     "tier": "broad"
+    },
+    {
+     "name": "Saturn",
+     "tier": "broad"
+    },
+    {
+     "name": "Uranus",
+     "tier": "broad"
+    },
+    {
+     "name": "Neptune",
+     "tier": "broad"
+    },
+    {
+     "name": "Moon",
+     "tier": "broad",
+     "aliases": [
+      "The Moon",
+      "Luna"
+     ]
+    },
+    {
+     "name": "Pluto",
+     "tier": "broad"
+    },
+    {
+     "name": "Ceres",
+     "tier": "medium"
+    },
+    {
+     "name": "Titan",
+     "tier": "medium"
+    },
+    {
+     "name": "Europa",
+     "tier": "medium"
+    },
+    {
+     "name": "Io",
+     "tier": "medium"
+    },
+    {
+     "name": "Ganymede",
+     "tier": "medium"
+    },
+    {
+     "name": "Callisto",
+     "tier": "medium"
+    },
+    {
+     "name": "Phobos",
+     "tier": "medium"
+    },
+    {
+     "name": "Deimos",
+     "tier": "medium"
+    },
+    {
+     "name": "Triton",
+     "tier": "medium"
+    },
+    {
+     "name": "Enceladus",
+     "tier": "medium"
+    },
+    {
+     "name": "Charon",
+     "tier": "medium"
+    },
+    {
+     "name": "Halley's Comet",
+     "tier": "medium",
+     "aliases": [
+      "Halleys Comet",
+      "Comet Halley",
+      "Halley"
+     ]
+    },
+    {
+     "name": "Asteroid Belt",
+     "tier": "medium",
+     "aliases": [
+      "Main Belt"
+     ]
+    },
+    {
+     "name": "Kuiper Belt",
+     "tier": "medium"
+    },
+    {
+     "name": "Oort Cloud",
+     "tier": "medium"
+    },
+    {
+     "name": "Eris",
+     "tier": "niche"
+    },
+    {
+     "name": "Haumea",
+     "tier": "niche"
+    },
+    {
+     "name": "Makemake",
+     "tier": "niche"
+    },
+    {
+     "name": "Sedna",
+     "tier": "niche"
+    },
+    {
+     "name": "Vesta",
+     "tier": "niche"
+    },
+    {
+     "name": "Pallas",
+     "tier": "niche"
+    },
+    {
+     "name": "Juno",
+     "tier": "niche"
+    },
+    {
+     "name": "Hygiea",
+     "tier": "niche"
+    },
+    {
+     "name": "Mimas",
+     "tier": "niche"
+    },
+    {
+     "name": "Iapetus",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhea",
+     "tier": "niche"
+    },
+    {
+     "name": "Dione",
+     "tier": "niche"
+    },
+    {
+     "name": "Tethys",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyperion",
+     "tier": "niche"
+    },
+    {
+     "name": "Phoebe",
+     "tier": "niche"
+    },
+    {
+     "name": "Miranda",
+     "tier": "niche"
+    },
+    {
+     "name": "Ariel",
+     "tier": "niche"
+    },
+    {
+     "name": "Umbriel",
+     "tier": "niche"
+    },
+    {
+     "name": "Titania",
+     "tier": "niche"
+    },
+    {
+     "name": "Oberon",
+     "tier": "niche"
+    },
+    {
+     "name": "Nereid",
+     "tier": "niche"
+    },
+    {
+     "name": "Proteus",
+     "tier": "niche"
+    },
+    {
+     "name": "Amalthea",
+     "tier": "niche"
+    },
+    {
+     "name": "Arrokoth",
+     "tier": "niche",
+     "aliases": [
+      "Ultima Thule"
+     ]
+    },
+    {
+     "name": "Gonggong",
+     "tier": "niche"
+    },
+    {
+     "name": "Quaoar",
+     "tier": "niche"
+    },
+    {
+     "name": "Orcus",
+     "tier": "niche"
+    },
+    {
+     "name": "Psyche",
+     "tier": "niche"
+    },
+    {
+     "name": "Bennu",
+     "tier": "niche"
+    },
+    {
+     "name": "Ryugu",
+     "tier": "niche"
+    },
+    {
+     "name": "Nix",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydra",
+     "tier": "niche"
+    },
+    {
+     "name": "Hale-Bopp",
+     "tier": "niche",
+     "aliases": [
+      "Comet Hale-Bopp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "presidents",
+   "area": "History",
+   "subject": "U.S. Government & Politics",
+   "prompt": "Name a president of the United States.",
+   "answers": [
+    {
+     "name": "George Washington",
+     "tier": "broad",
+     "aliases": [
+      "Washington"
+     ]
+    },
+    {
+     "name": "Abraham Lincoln",
+     "tier": "broad",
+     "aliases": [
+      "Lincoln",
+      "Abe Lincoln",
+      "Honest Abe"
+     ]
+    },
+    {
+     "name": "Thomas Jefferson",
+     "tier": "broad",
+     "aliases": [
+      "Jefferson"
+     ]
+    },
+    {
+     "name": "John F. Kennedy",
+     "tier": "broad",
+     "aliases": [
+      "JFK",
+      "Kennedy",
+      "John Kennedy"
+     ]
+    },
+    {
+     "name": "Franklin D. Roosevelt",
+     "tier": "broad",
+     "aliases": [
+      "FDR",
+      "Franklin Roosevelt"
+     ]
+    },
+    {
+     "name": "Theodore Roosevelt",
+     "tier": "broad",
+     "aliases": [
+      "Teddy Roosevelt",
+      "Teddy",
+      "TR"
+     ]
+    },
+    {
+     "name": "Barack Obama",
+     "tier": "broad",
+     "aliases": [
+      "Obama"
+     ]
+    },
+    {
+     "name": "Donald Trump",
+     "tier": "broad",
+     "aliases": [
+      "Trump"
+     ]
+    },
+    {
+     "name": "Joe Biden",
+     "tier": "broad",
+     "aliases": [
+      "Biden"
+     ]
+    },
+    {
+     "name": "George W. Bush",
+     "tier": "broad",
+     "aliases": [
+      "W",
+      "Dubya",
+      "George Bush Jr",
+      "W Bush"
+     ]
+    },
+    {
+     "name": "Ronald Reagan",
+     "tier": "broad",
+     "aliases": [
+      "Reagan"
+     ]
+    },
+    {
+     "name": "Bill Clinton",
+     "tier": "broad",
+     "aliases": [
+      "Clinton"
+     ]
+    },
+    {
+     "name": "Richard Nixon",
+     "tier": "broad",
+     "aliases": [
+      "Nixon"
+     ]
+    },
+    {
+     "name": "John Adams",
+     "tier": "medium",
+     "aliases": [
+      "Adams"
+     ]
+    },
+    {
+     "name": "James Madison",
+     "tier": "medium",
+     "aliases": [
+      "Madison"
+     ]
+    },
+    {
+     "name": "James Monroe",
+     "tier": "medium",
+     "aliases": [
+      "Monroe"
+     ]
+    },
+    {
+     "name": "Andrew Jackson",
+     "tier": "medium",
+     "aliases": [
+      "Jackson"
+     ]
+    },
+    {
+     "name": "Ulysses S. Grant",
+     "tier": "medium",
+     "aliases": [
+      "Grant",
+      "Ulysses Grant"
+     ]
+    },
+    {
+     "name": "Woodrow Wilson",
+     "tier": "medium",
+     "aliases": [
+      "Wilson"
+     ]
+    },
+    {
+     "name": "Harry S. Truman",
+     "tier": "medium",
+     "aliases": [
+      "Truman",
+      "Harry Truman"
+     ]
+    },
+    {
+     "name": "Dwight D. Eisenhower",
+     "tier": "medium",
+     "aliases": [
+      "Eisenhower",
+      "Ike"
+     ]
+    },
+    {
+     "name": "Lyndon B. Johnson",
+     "tier": "medium",
+     "aliases": [
+      "LBJ",
+      "Lyndon Johnson"
+     ]
+    },
+    {
+     "name": "Jimmy Carter",
+     "tier": "medium",
+     "aliases": [
+      "Carter"
+     ]
+    },
+    {
+     "name": "Gerald Ford",
+     "tier": "medium",
+     "aliases": [
+      "Ford"
+     ]
+    },
+    {
+     "name": "George H. W. Bush",
+     "tier": "medium",
+     "aliases": [
+      "George HW Bush",
+      "HW Bush",
+      "Bush Sr",
+      "George Bush Sr"
+     ]
+    },
+    {
+     "name": "John Quincy Adams",
+     "tier": "medium",
+     "aliases": [
+      "JQA",
+      "Quincy Adams"
+     ]
+    },
+    {
+     "name": "Herbert Hoover",
+     "tier": "medium",
+     "aliases": [
+      "Hoover"
+     ]
+    },
+    {
+     "name": "Calvin Coolidge",
+     "tier": "medium",
+     "aliases": [
+      "Coolidge"
+     ]
+    },
+    {
+     "name": "Martin Van Buren",
+     "tier": "niche",
+     "aliases": [
+      "Van Buren"
+     ]
+    },
+    {
+     "name": "William Henry Harrison",
+     "tier": "niche",
+     "aliases": [
+      "William Harrison"
+     ]
+    },
+    {
+     "name": "John Tyler",
+     "tier": "niche",
+     "aliases": [
+      "Tyler"
+     ]
+    },
+    {
+     "name": "James K. Polk",
+     "tier": "niche",
+     "aliases": [
+      "Polk",
+      "James Polk"
+     ]
+    },
+    {
+     "name": "Zachary Taylor",
+     "tier": "niche",
+     "aliases": [
+      "Taylor"
+     ]
+    },
+    {
+     "name": "Millard Fillmore",
+     "tier": "niche",
+     "aliases": [
+      "Fillmore"
+     ]
+    },
+    {
+     "name": "Franklin Pierce",
+     "tier": "niche",
+     "aliases": [
+      "Pierce"
+     ]
+    },
+    {
+     "name": "James Buchanan",
+     "tier": "niche",
+     "aliases": [
+      "Buchanan"
+     ]
+    },
+    {
+     "name": "Andrew Johnson",
+     "tier": "niche"
+    },
+    {
+     "name": "Rutherford B. Hayes",
+     "tier": "niche",
+     "aliases": [
+      "Hayes",
+      "Rutherford Hayes"
+     ]
+    },
+    {
+     "name": "James A. Garfield",
+     "tier": "niche",
+     "aliases": [
+      "Garfield",
+      "James Garfield"
+     ]
+    },
+    {
+     "name": "Chester A. Arthur",
+     "tier": "niche",
+     "aliases": [
+      "Arthur",
+      "Chester Arthur"
+     ]
+    },
+    {
+     "name": "Grover Cleveland",
+     "tier": "niche",
+     "aliases": [
+      "Cleveland"
+     ]
+    },
+    {
+     "name": "Benjamin Harrison",
+     "tier": "niche",
+     "aliases": [
+      "Ben Harrison"
+     ]
+    },
+    {
+     "name": "William McKinley",
+     "tier": "niche",
+     "aliases": [
+      "McKinley"
+     ]
+    },
+    {
+     "name": "William Howard Taft",
+     "tier": "niche",
+     "aliases": [
+      "Taft",
+      "William Taft"
+     ]
+    },
+    {
+     "name": "Warren G. Harding",
+     "tier": "niche",
+     "aliases": [
+      "Harding",
+      "Warren Harding"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "civilizations",
+   "area": "History",
+   "subject": "World History",
+   "prompt": "Name a civilization of the ancient world.",
+   "answers": [
+    {
+     "name": "Ancient Egypt",
+     "tier": "broad",
+     "aliases": [
+      "Egypt",
+      "Egyptians",
+      "Egyptian"
+     ]
+    },
+    {
+     "name": "Ancient Rome",
+     "tier": "broad",
+     "aliases": [
+      "Rome",
+      "Romans",
+      "Roman Empire",
+      "Roman Republic"
+     ]
+    },
+    {
+     "name": "Ancient Greece",
+     "tier": "broad",
+     "aliases": [
+      "Greece",
+      "Greeks",
+      "Greek"
+     ]
+    },
+    {
+     "name": "Maya",
+     "tier": "broad",
+     "aliases": [
+      "Mayans",
+      "Mayan"
+     ]
+    },
+    {
+     "name": "Aztecs",
+     "tier": "broad",
+     "aliases": [
+      "Aztec",
+      "Aztec Empire",
+      "Mexica"
+     ]
+    },
+    {
+     "name": "Inca",
+     "tier": "broad",
+     "aliases": [
+      "Incas",
+      "Inca Empire"
+     ]
+    },
+    {
+     "name": "Mesopotamia",
+     "tier": "broad",
+     "aliases": [
+      "Mesopotamians"
+     ]
+    },
+    {
+     "name": "Ancient China",
+     "tier": "broad",
+     "aliases": [
+      "China",
+      "Chinese"
+     ]
+    },
+    {
+     "name": "Sumer",
+     "tier": "medium",
+     "aliases": [
+      "Sumerians",
+      "Sumerian"
+     ]
+    },
+    {
+     "name": "Babylon",
+     "tier": "medium",
+     "aliases": [
+      "Babylonians",
+      "Babylonian Empire"
+     ]
+    },
+    {
+     "name": "Persia",
+     "tier": "medium",
+     "aliases": [
+      "Persians",
+      "Persian Empire",
+      "Achaemenid Empire"
+     ]
+    },
+    {
+     "name": "Phoenicia",
+     "tier": "medium",
+     "aliases": [
+      "Phoenicians"
+     ]
+    },
+    {
+     "name": "Indus Valley Civilization",
+     "tier": "medium",
+     "aliases": [
+      "Indus Valley",
+      "Harappan",
+      "Harappa"
+     ]
+    },
+    {
+     "name": "Assyria",
+     "tier": "medium",
+     "aliases": [
+      "Assyrians",
+      "Assyrian Empire"
+     ]
+    },
+    {
+     "name": "Carthage",
+     "tier": "medium",
+     "aliases": [
+      "Carthaginians"
+     ]
+    },
+    {
+     "name": "Olmec",
+     "tier": "medium",
+     "aliases": [
+      "Olmecs"
+     ]
+    },
+    {
+     "name": "Vikings",
+     "tier": "medium",
+     "aliases": [
+      "Norse"
+     ]
+    },
+    {
+     "name": "Celts",
+     "tier": "medium",
+     "aliases": [
+      "Celtic"
+     ]
+    },
+    {
+     "name": "Hittites",
+     "tier": "medium",
+     "aliases": [
+      "Hittite Empire"
+     ]
+    },
+    {
+     "name": "Han Dynasty",
+     "tier": "medium",
+     "aliases": [
+      "Han China"
+     ]
+    },
+    {
+     "name": "Maurya Empire",
+     "tier": "medium",
+     "aliases": [
+      "Mauryan Empire",
+      "Maurya"
+     ]
+    },
+    {
+     "name": "Kush",
+     "tier": "medium",
+     "aliases": [
+      "Kingdom of Kush",
+      "Kushites",
+      "Nubia",
+      "Nubians"
+     ]
+    },
+    {
+     "name": "Etruscans",
+     "tier": "medium",
+     "aliases": [
+      "Etruria"
+     ]
+    },
+    {
+     "name": "Akkadian Empire",
+     "tier": "niche",
+     "aliases": [
+      "Akkad",
+      "Akkadians"
+     ]
+    },
+    {
+     "name": "Minoans",
+     "tier": "niche",
+     "aliases": [
+      "Minoan"
+     ]
+    },
+    {
+     "name": "Mycenaeans",
+     "tier": "niche",
+     "aliases": [
+      "Mycenae",
+      "Mycenaean"
+     ]
+    },
+    {
+     "name": "Nabataeans",
+     "tier": "niche",
+     "aliases": [
+      "Nabataea",
+      "Nabateans"
+     ]
+    },
+    {
+     "name": "Aksum",
+     "tier": "niche",
+     "aliases": [
+      "Axum",
+      "Aksumite Empire"
+     ]
+    },
+    {
+     "name": "Elam",
+     "tier": "niche",
+     "aliases": [
+      "Elamites"
+     ]
+    },
+    {
+     "name": "Urartu",
+     "tier": "niche"
+    },
+    {
+     "name": "Zapotec",
+     "tier": "niche",
+     "aliases": [
+      "Zapotecs"
+     ]
+    },
+    {
+     "name": "Teotihuacan",
+     "tier": "niche"
+    },
+    {
+     "name": "Moche",
+     "tier": "niche"
+    },
+    {
+     "name": "Nazca",
+     "tier": "niche",
+     "aliases": [
+      "Nasca"
+     ]
+    },
+    {
+     "name": "Chavin",
+     "tier": "niche"
+    },
+    {
+     "name": "Norte Chico",
+     "tier": "niche",
+     "aliases": [
+      "Caral"
+     ]
+    },
+    {
+     "name": "Shang Dynasty",
+     "tier": "niche",
+     "aliases": [
+      "Shang"
+     ]
+    },
+    {
+     "name": "Zhou Dynasty",
+     "tier": "niche",
+     "aliases": [
+      "Zhou"
+     ]
+    },
+    {
+     "name": "Gupta Empire",
+     "tier": "niche",
+     "aliases": [
+      "Gupta"
+     ]
+    },
+    {
+     "name": "Scythians",
+     "tier": "niche",
+     "aliases": [
+      "Scythia"
+     ]
+    },
+    {
+     "name": "Parthian Empire",
+     "tier": "niche",
+     "aliases": [
+      "Parthia",
+      "Parthians"
+     ]
+    },
+    {
+     "name": "Sabaeans",
+     "tier": "niche",
+     "aliases": [
+      "Saba",
+      "Sheba"
+     ]
+    },
+    {
+     "name": "Lydia",
+     "tier": "niche",
+     "aliases": [
+      "Lydians"
+     ]
+    },
+    {
+     "name": "Garamantes",
+     "tier": "niche"
+    },
+    {
+     "name": "Thracians",
+     "tier": "niche",
+     "aliases": [
+      "Thrace"
+     ]
+    },
+    {
+     "name": "Dilmun",
+     "tier": "niche"
+    },
+    {
+     "name": "Jomon",
+     "tier": "niche",
+     "aliases": [
+      "Jomon Period"
+     ]
+    },
+    {
+     "name": "Xiongnu",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "africa",
+   "area": "Geography",
+   "subject": "World Geography",
+   "prompt": "Name a sovereign state on the African continent.",
+   "answers": [
+    {
+     "name": "Egypt",
+     "tier": "broad"
+    },
+    {
+     "name": "Nigeria",
+     "tier": "broad"
+    },
+    {
+     "name": "South Africa",
+     "tier": "broad"
+    },
+    {
+     "name": "Kenya",
+     "tier": "broad"
+    },
+    {
+     "name": "Ethiopia",
+     "tier": "broad"
+    },
+    {
+     "name": "Morocco",
+     "tier": "broad"
+    },
+    {
+     "name": "Ghana",
+     "tier": "broad"
+    },
+    {
+     "name": "Algeria",
+     "tier": "medium"
+    },
+    {
+     "name": "Libya",
+     "tier": "medium"
+    },
+    {
+     "name": "Tunisia",
+     "tier": "medium"
+    },
+    {
+     "name": "Sudan",
+     "tier": "medium"
+    },
+    {
+     "name": "South Sudan",
+     "tier": "medium"
+    },
+    {
+     "name": "Somalia",
+     "tier": "medium"
+    },
+    {
+     "name": "Tanzania",
+     "tier": "medium"
+    },
+    {
+     "name": "Uganda",
+     "tier": "medium"
+    },
+    {
+     "name": "Rwanda",
+     "tier": "medium"
+    },
+    {
+     "name": "Democratic Republic of the Congo",
+     "tier": "medium",
+     "aliases": [
+      "DRC",
+      "DR Congo",
+      "Congo Kinshasa",
+      "Democratic Republic of Congo",
+      "Zaire"
+     ]
+    },
+    {
+     "name": "Republic of the Congo",
+     "tier": "medium",
+     "aliases": [
+      "Congo",
+      "Congo Brazzaville",
+      "Republic of Congo"
+     ]
+    },
+    {
+     "name": "Angola",
+     "tier": "medium"
+    },
+    {
+     "name": "Zambia",
+     "tier": "medium"
+    },
+    {
+     "name": "Zimbabwe",
+     "tier": "medium"
+    },
+    {
+     "name": "Mozambique",
+     "tier": "medium"
+    },
+    {
+     "name": "Madagascar",
+     "tier": "medium"
+    },
+    {
+     "name": "Namibia",
+     "tier": "medium"
+    },
+    {
+     "name": "Botswana",
+     "tier": "medium"
+    },
+    {
+     "name": "Senegal",
+     "tier": "medium"
+    },
+    {
+     "name": "Mali",
+     "tier": "medium"
+    },
+    {
+     "name": "Cameroon",
+     "tier": "medium"
+    },
+    {
+     "name": "Ivory Coast",
+     "tier": "medium",
+     "aliases": [
+      "Cote d'Ivoire"
+     ]
+    },
+    {
+     "name": "Niger",
+     "tier": "medium"
+    },
+    {
+     "name": "Chad",
+     "tier": "medium"
+    },
+    {
+     "name": "Liberia",
+     "tier": "medium"
+    },
+    {
+     "name": "Sierra Leone",
+     "tier": "medium"
+    },
+    {
+     "name": "Mauritania",
+     "tier": "niche"
+    },
+    {
+     "name": "Burkina Faso",
+     "tier": "niche"
+    },
+    {
+     "name": "Guinea",
+     "tier": "niche"
+    },
+    {
+     "name": "Guinea-Bissau",
+     "tier": "niche"
+    },
+    {
+     "name": "Equatorial Guinea",
+     "tier": "niche"
+    },
+    {
+     "name": "Gambia",
+     "tier": "niche",
+     "aliases": [
+      "The Gambia"
+     ]
+    },
+    {
+     "name": "Cape Verde",
+     "tier": "niche",
+     "aliases": [
+      "Cabo Verde"
+     ]
+    },
+    {
+     "name": "Benin",
+     "tier": "niche"
+    },
+    {
+     "name": "Togo",
+     "tier": "niche"
+    },
+    {
+     "name": "Gabon",
+     "tier": "niche"
+    },
+    {
+     "name": "Central African Republic",
+     "tier": "niche",
+     "aliases": [
+      "CAR"
+     ]
+    },
+    {
+     "name": "Burundi",
+     "tier": "niche"
+    },
+    {
+     "name": "Djibouti",
+     "tier": "niche"
+    },
+    {
+     "name": "Eritrea",
+     "tier": "niche"
+    },
+    {
+     "name": "Malawi",
+     "tier": "niche"
+    },
+    {
+     "name": "Lesotho",
+     "tier": "niche"
+    },
+    {
+     "name": "Eswatini",
+     "tier": "niche",
+     "aliases": [
+      "Swaziland"
+     ]
+    },
+    {
+     "name": "Comoros",
+     "tier": "niche"
+    },
+    {
+     "name": "Mauritius",
+     "tier": "niche"
+    },
+    {
+     "name": "Seychelles",
+     "tier": "niche"
+    },
+    {
+     "name": "Sao Tome and Principe",
+     "tier": "niche",
+     "aliases": [
+      "Sao Tome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rivers",
+   "area": "Geography",
+   "subject": "Physical Geography",
+   "prompt": "Name a major river system of the world.",
+   "answers": [
+    {
+     "name": "Nile",
+     "tier": "broad"
+    },
+    {
+     "name": "Amazon",
+     "tier": "broad"
+    },
+    {
+     "name": "Mississippi",
+     "tier": "broad"
+    },
+    {
+     "name": "Thames",
+     "tier": "broad"
+    },
+    {
+     "name": "Rhine",
+     "tier": "broad"
+    },
+    {
+     "name": "Danube",
+     "tier": "broad"
+    },
+    {
+     "name": "Ganges",
+     "tier": "broad",
+     "aliases": [
+      "Ganga"
+     ]
+    },
+    {
+     "name": "Yangtze",
+     "tier": "broad",
+     "aliases": [
+      "Chang Jiang"
+     ]
+    },
+    {
+     "name": "Colorado",
+     "tier": "broad"
+    },
+    {
+     "name": "Hudson",
+     "tier": "broad"
+    },
+    {
+     "name": "Seine",
+     "tier": "broad"
+    },
+    {
+     "name": "Rio Grande",
+     "tier": "broad"
+    },
+    {
+     "name": "Missouri",
+     "tier": "medium"
+    },
+    {
+     "name": "Ohio",
+     "tier": "medium"
+    },
+    {
+     "name": "Columbia",
+     "tier": "medium"
+    },
+    {
+     "name": "Mekong",
+     "tier": "medium"
+    },
+    {
+     "name": "Volga",
+     "tier": "medium"
+    },
+    {
+     "name": "Congo",
+     "tier": "medium"
+    },
+    {
+     "name": "Niger",
+     "tier": "medium"
+    },
+    {
+     "name": "Zambezi",
+     "tier": "medium"
+    },
+    {
+     "name": "Tigris",
+     "tier": "medium"
+    },
+    {
+     "name": "Euphrates",
+     "tier": "medium"
+    },
+    {
+     "name": "Indus",
+     "tier": "medium"
+    },
+    {
+     "name": "Jordan",
+     "tier": "medium"
+    },
+    {
+     "name": "Yellow River",
+     "tier": "medium",
+     "aliases": [
+      "Huang He"
+     ]
+    },
+    {
+     "name": "Tiber",
+     "tier": "medium"
+    },
+    {
+     "name": "Po",
+     "tier": "medium"
+    },
+    {
+     "name": "Loire",
+     "tier": "medium"
+    },
+    {
+     "name": "Elbe",
+     "tier": "medium"
+    },
+    {
+     "name": "Shannon",
+     "tier": "medium"
+    },
+    {
+     "name": "St. Lawrence",
+     "tier": "medium",
+     "aliases": [
+      "Saint Lawrence"
+     ]
+    },
+    {
+     "name": "Yukon",
+     "tier": "medium"
+    },
+    {
+     "name": "Mackenzie",
+     "tier": "medium"
+    },
+    {
+     "name": "Murray",
+     "tier": "medium"
+    },
+    {
+     "name": "Orinoco",
+     "tier": "medium"
+    },
+    {
+     "name": "Potomac",
+     "tier": "medium"
+    },
+    {
+     "name": "Delaware",
+     "tier": "medium"
+    },
+    {
+     "name": "Snake",
+     "tier": "medium"
+    },
+    {
+     "name": "Tennessee",
+     "tier": "medium"
+    },
+    {
+     "name": "Arkansas",
+     "tier": "medium"
+    },
+    {
+     "name": "Parana",
+     "tier": "medium"
+    },
+    {
+     "name": "Brahmaputra",
+     "tier": "medium"
+    },
+    {
+     "name": "Ob",
+     "tier": "niche"
+    },
+    {
+     "name": "Yenisei",
+     "tier": "niche"
+    },
+    {
+     "name": "Lena",
+     "tier": "niche"
+    },
+    {
+     "name": "Amur",
+     "tier": "niche"
+    },
+    {
+     "name": "Irrawaddy",
+     "tier": "niche",
+     "aliases": [
+      "Ayeyarwady"
+     ]
+    },
+    {
+     "name": "Salween",
+     "tier": "niche"
+    },
+    {
+     "name": "Darling",
+     "tier": "niche"
+    },
+    {
+     "name": "Limpopo",
+     "tier": "niche"
+    },
+    {
+     "name": "Orange",
+     "tier": "niche"
+    },
+    {
+     "name": "Senegal",
+     "tier": "niche"
+    },
+    {
+     "name": "Dnieper",
+     "tier": "niche"
+    },
+    {
+     "name": "Don",
+     "tier": "niche"
+    },
+    {
+     "name": "Vistula",
+     "tier": "niche"
+    },
+    {
+     "name": "Oder",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhone",
+     "tier": "niche"
+    },
+    {
+     "name": "Ebro",
+     "tier": "niche"
+    },
+    {
+     "name": "Tagus",
+     "tier": "niche",
+     "aliases": [
+      "Tejo",
+      "Tajo"
+     ]
+    },
+    {
+     "name": "Douro",
+     "tier": "niche"
+    },
+    {
+     "name": "Guadalquivir",
+     "tier": "niche"
+    },
+    {
+     "name": "Shatt al-Arab",
+     "tier": "niche"
+    },
+    {
+     "name": "Kolyma",
+     "tier": "niche"
+    },
+    {
+     "name": "Pechora",
+     "tier": "niche"
+    },
+    {
+     "name": "Ural",
+     "tier": "niche"
+    },
+    {
+     "name": "Amu Darya",
+     "tier": "niche"
+    },
+    {
+     "name": "Syr Darya",
+     "tier": "niche"
+    },
+    {
+     "name": "Ucayali",
+     "tier": "niche"
+    },
+    {
+     "name": "Maranon",
+     "tier": "niche"
+    },
+    {
+     "name": "Madeira",
+     "tier": "niche"
+    },
+    {
+     "name": "Xingu",
+     "tier": "niche"
+    },
+    {
+     "name": "Tocantins",
+     "tier": "niche"
+    },
+    {
+     "name": "Sao Francisco",
+     "tier": "niche"
+    },
+    {
+     "name": "Fraser",
+     "tier": "niche"
+    },
+    {
+     "name": "Platte",
+     "tier": "niche"
+    },
+    {
+     "name": "Sacramento",
+     "tier": "niche"
+    },
+    {
+     "name": "Susquehanna",
+     "tier": "niche"
+    },
+    {
+     "name": "Mohawk",
+     "tier": "niche"
+    },
+    {
+     "name": "Brazos",
+     "tier": "niche"
+    },
+    {
+     "name": "Pecos",
+     "tier": "niche"
+    },
+    {
+     "name": "Chao Phraya",
+     "tier": "niche"
+    },
+    {
+     "name": "Severn",
+     "tier": "niche"
+    },
+    {
+     "name": "Tyne",
+     "tier": "niche"
+    },
+    {
+     "name": "Liffey",
+     "tier": "niche"
+    },
+    {
+     "name": "Moselle",
+     "tier": "niche"
+    },
+    {
+     "name": "Neckar",
+     "tier": "niche"
+    },
+    {
+     "name": "Rubicon",
+     "tier": "niche"
+    },
+    {
+     "name": "Okavango",
+     "tier": "niche"
+    },
+    {
+     "name": "Blue Nile",
+     "tier": "niche"
+    },
+    {
+     "name": "White Nile",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "shakespeare",
+   "area": "English",
+   "subject": "British Literature",
+   "prompt": "Name a play from Shakespeare's canon.",
+   "answers": [
+    {
+     "name": "Romeo and Juliet",
+     "tier": "broad"
+    },
+    {
+     "name": "Hamlet",
+     "tier": "broad"
+    },
+    {
+     "name": "Macbeth",
+     "tier": "broad"
+    },
+    {
+     "name": "Othello",
+     "tier": "broad"
+    },
+    {
+     "name": "A Midsummer Night's Dream",
+     "tier": "broad",
+     "aliases": [
+      "Midsummer"
+     ]
+    },
+    {
+     "name": "King Lear",
+     "tier": "broad",
+     "aliases": [
+      "Lear"
+     ]
+    },
+    {
+     "name": "Julius Caesar",
+     "tier": "broad"
+    },
+    {
+     "name": "The Tempest",
+     "tier": "medium"
+    },
+    {
+     "name": "Much Ado About Nothing",
+     "tier": "medium",
+     "aliases": [
+      "Much Ado"
+     ]
+    },
+    {
+     "name": "Twelfth Night",
+     "tier": "medium"
+    },
+    {
+     "name": "The Merchant of Venice",
+     "tier": "medium"
+    },
+    {
+     "name": "The Taming of the Shrew",
+     "tier": "medium"
+    },
+    {
+     "name": "As You Like It",
+     "tier": "medium"
+    },
+    {
+     "name": "Richard III",
+     "tier": "medium",
+     "aliases": [
+      "Richard the Third",
+      "Richard 3"
+     ]
+    },
+    {
+     "name": "Henry V",
+     "tier": "medium",
+     "aliases": [
+      "Henry the Fifth",
+      "Henry 5"
+     ]
+    },
+    {
+     "name": "Antony and Cleopatra",
+     "tier": "medium"
+    },
+    {
+     "name": "The Comedy of Errors",
+     "tier": "medium"
+    },
+    {
+     "name": "The Winter's Tale",
+     "tier": "medium"
+    },
+    {
+     "name": "Henry IV, Part 1",
+     "tier": "medium",
+     "aliases": [
+      "Henry IV",
+      "Henry 4",
+      "Henry IV Part One",
+      "Henry the Fourth",
+      "1 Henry IV",
+      "Henry 4 Part 1"
+     ]
+    },
+    {
+     "name": "Coriolanus",
+     "tier": "niche"
+    },
+    {
+     "name": "Titus Andronicus",
+     "tier": "niche"
+    },
+    {
+     "name": "Timon of Athens",
+     "tier": "niche"
+    },
+    {
+     "name": "Pericles",
+     "tier": "niche",
+     "aliases": [
+      "Pericles Prince of Tyre"
+     ]
+    },
+    {
+     "name": "Cymbeline",
+     "tier": "niche"
+    },
+    {
+     "name": "Troilus and Cressida",
+     "tier": "niche"
+    },
+    {
+     "name": "Measure for Measure",
+     "tier": "niche"
+    },
+    {
+     "name": "All's Well That Ends Well",
+     "tier": "niche"
+    },
+    {
+     "name": "Love's Labour's Lost",
+     "tier": "niche",
+     "aliases": [
+      "Loves Labors Lost"
+     ]
+    },
+    {
+     "name": "The Two Gentlemen of Verona",
+     "tier": "niche"
+    },
+    {
+     "name": "The Merry Wives of Windsor",
+     "tier": "niche"
+    },
+    {
+     "name": "King John",
+     "tier": "niche"
+    },
+    {
+     "name": "Richard II",
+     "tier": "niche",
+     "aliases": [
+      "Richard the Second",
+      "Richard 2"
+     ]
+    },
+    {
+     "name": "Henry IV, Part 2",
+     "tier": "niche",
+     "aliases": [
+      "Henry IV Part Two",
+      "2 Henry IV",
+      "Henry 4 Part 2"
+     ]
+    },
+    {
+     "name": "Henry VI, Part 1",
+     "tier": "niche",
+     "aliases": [
+      "Henry VI",
+      "Henry 6",
+      "1 Henry VI",
+      "Henry 6 Part 1"
+     ]
+    },
+    {
+     "name": "Henry VI, Part 2",
+     "tier": "niche",
+     "aliases": [
+      "2 Henry VI",
+      "Henry 6 Part 2"
+     ]
+    },
+    {
+     "name": "Henry VI, Part 3",
+     "tier": "niche",
+     "aliases": [
+      "3 Henry VI",
+      "Henry 6 Part 3"
+     ]
+    },
+    {
+     "name": "Henry VIII",
+     "tier": "niche",
+     "aliases": [
+      "Henry the Eighth",
+      "Henry 8"
+     ]
+    },
+    {
+     "name": "The Two Noble Kinsmen",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "devices",
+   "area": "English",
+   "subject": "Rhetoric & Composition",
+   "prompt": "Name a rhetorical or literary device.",
+   "answers": [
+    {
+     "name": "Metaphor",
+     "tier": "broad"
+    },
+    {
+     "name": "Simile",
+     "tier": "broad"
+    },
+    {
+     "name": "Alliteration",
+     "tier": "broad"
+    },
+    {
+     "name": "Personification",
+     "tier": "broad"
+    },
+    {
+     "name": "Hyperbole",
+     "tier": "broad"
+    },
+    {
+     "name": "Onomatopoeia",
+     "tier": "broad"
+    },
+    {
+     "name": "Rhyme",
+     "tier": "broad"
+    },
+    {
+     "name": "Imagery",
+     "tier": "broad"
+    },
+    {
+     "name": "Foreshadowing",
+     "tier": "broad"
+    },
+    {
+     "name": "Irony",
+     "tier": "broad"
+    },
+    {
+     "name": "Symbolism",
+     "tier": "medium",
+     "aliases": [
+      "Symbol"
+     ]
+    },
+    {
+     "name": "Oxymoron",
+     "tier": "medium"
+    },
+    {
+     "name": "Flashback",
+     "tier": "medium"
+    },
+    {
+     "name": "Allusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Assonance",
+     "tier": "medium"
+    },
+    {
+     "name": "Consonance",
+     "tier": "medium"
+    },
+    {
+     "name": "Repetition",
+     "tier": "medium"
+    },
+    {
+     "name": "Paradox",
+     "tier": "medium"
+    },
+    {
+     "name": "Juxtaposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Satire",
+     "tier": "medium"
+    },
+    {
+     "name": "Euphemism",
+     "tier": "medium"
+    },
+    {
+     "name": "Idiom",
+     "tier": "medium"
+    },
+    {
+     "name": "Pun",
+     "tier": "medium"
+    },
+    {
+     "name": "Analogy",
+     "tier": "medium"
+    },
+    {
+     "name": "Allegory",
+     "tier": "medium"
+    },
+    {
+     "name": "Motif",
+     "tier": "medium"
+    },
+    {
+     "name": "Dramatic Irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Situational Irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Verbal Irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Point of View",
+     "tier": "medium"
+    },
+    {
+     "name": "Characterization",
+     "tier": "medium"
+    },
+    {
+     "name": "Suspense",
+     "tier": "medium"
+    },
+    {
+     "name": "Cliffhanger",
+     "tier": "medium"
+    },
+    {
+     "name": "Rhetorical Question",
+     "tier": "medium"
+    },
+    {
+     "name": "Anaphora",
+     "tier": "medium"
+    },
+    {
+     "name": "Enjambment",
+     "tier": "medium"
+    },
+    {
+     "name": "Synecdoche",
+     "tier": "niche"
+    },
+    {
+     "name": "Metonymy",
+     "tier": "niche"
+    },
+    {
+     "name": "Litotes",
+     "tier": "niche"
+    },
+    {
+     "name": "Chiasmus",
+     "tier": "niche"
+    },
+    {
+     "name": "Zeugma",
+     "tier": "niche"
+    },
+    {
+     "name": "Apostrophe",
+     "tier": "niche"
+    },
+    {
+     "name": "Anthropomorphism",
+     "tier": "niche"
+    },
+    {
+     "name": "Antithesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Asyndeton",
+     "tier": "niche"
+    },
+    {
+     "name": "Polysyndeton",
+     "tier": "niche"
+    },
+    {
+     "name": "Epistrophe",
+     "tier": "niche"
+    },
+    {
+     "name": "Anastrophe",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyperbaton",
+     "tier": "niche"
+    },
+    {
+     "name": "Aposiopesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Bathos",
+     "tier": "niche"
+    },
+    {
+     "name": "Pathetic Fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Kenning",
+     "tier": "niche"
+    },
+    {
+     "name": "Caesura",
+     "tier": "niche"
+    },
+    {
+     "name": "Tmesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Epithet",
+     "tier": "niche"
+    },
+    {
+     "name": "Malapropism",
+     "tier": "niche"
+    },
+    {
+     "name": "Spoonerism",
+     "tier": "niche"
+    },
+    {
+     "name": "Periphrasis",
+     "tier": "niche"
+    },
+    {
+     "name": "Meiosis",
+     "tier": "niche"
+    },
+    {
+     "name": "In Medias Res",
+     "tier": "niche"
+    },
+    {
+     "name": "Deus Ex Machina",
+     "tier": "niche"
+    },
+    {
+     "name": "Chekhov's Gun",
+     "tier": "niche"
+    },
+    {
+     "name": "Red Herring",
+     "tier": "niche"
+    },
+    {
+     "name": "Frame Story",
+     "tier": "niche",
+     "aliases": [
+      "Frame Narrative"
+     ]
+    },
+    {
+     "name": "Stream of Consciousness",
+     "tier": "niche"
+    },
+    {
+     "name": "Unreliable Narrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Verisimilitude",
+     "tier": "niche"
+    },
+    {
+     "name": "Hamartia",
+     "tier": "niche"
+    },
+    {
+     "name": "Catharsis",
+     "tier": "niche"
+    },
+    {
+     "name": "Anagnorisis",
+     "tier": "niche"
+    },
+    {
+     "name": "Synesthesia",
+     "tier": "niche"
+    },
+    {
+     "name": "Sibilance",
+     "tier": "niche"
+    },
+    {
+     "name": "Cacophony",
+     "tier": "niche"
+    },
+    {
+     "name": "Euphony",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "polygons",
+   "area": "Math",
+   "subject": "Geometry",
+   "prompt": "Name a polygon by its classification.",
+   "answers": [
+    {
+     "name": "Triangle",
+     "tier": "broad"
+    },
+    {
+     "name": "Square",
+     "tier": "broad"
+    },
+    {
+     "name": "Rectangle",
+     "tier": "broad"
+    },
+    {
+     "name": "Pentagon",
+     "tier": "broad"
+    },
+    {
+     "name": "Hexagon",
+     "tier": "broad"
+    },
+    {
+     "name": "Octagon",
+     "tier": "broad"
+    },
+    {
+     "name": "Heptagon",
+     "tier": "medium",
+     "aliases": [
+      "Septagon"
+     ]
+    },
+    {
+     "name": "Nonagon",
+     "tier": "medium",
+     "aliases": [
+      "Enneagon"
+     ]
+    },
+    {
+     "name": "Decagon",
+     "tier": "medium"
+    },
+    {
+     "name": "Rhombus",
+     "tier": "medium"
+    },
+    {
+     "name": "Trapezoid",
+     "tier": "medium",
+     "aliases": [
+      "Trapezium"
+     ]
+    },
+    {
+     "name": "Parallelogram",
+     "tier": "medium"
+    },
+    {
+     "name": "Quadrilateral",
+     "tier": "medium"
+    },
+    {
+     "name": "Kite",
+     "tier": "medium",
+     "aliases": [
+      "Deltoid"
+     ]
+    },
+    {
+     "name": "Dodecagon",
+     "tier": "medium"
+    },
+    {
+     "name": "Equilateral Triangle",
+     "tier": "medium"
+    },
+    {
+     "name": "Isosceles Triangle",
+     "tier": "medium"
+    },
+    {
+     "name": "Scalene Triangle",
+     "tier": "medium"
+    },
+    {
+     "name": "Right Triangle",
+     "tier": "medium"
+    },
+    {
+     "name": "Hendecagon",
+     "tier": "niche",
+     "aliases": [
+      "Undecagon"
+     ]
+    },
+    {
+     "name": "Tridecagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Tetradecagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Pentadecagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Hexadecagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Heptadecagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Octadecagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Enneadecagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Icosagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Triacontagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Chiliagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Myriagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Megagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Googolgon",
+     "tier": "niche"
+    },
+    {
+     "name": "Pentagram",
+     "tier": "niche"
+    },
+    {
+     "name": "Hexagram",
+     "tier": "niche"
+    },
+    {
+     "name": "Octagram",
+     "tier": "niche"
+    },
+    {
+     "name": "Decagram",
+     "tier": "niche"
+    },
+    {
+     "name": "Obtuse Triangle",
+     "tier": "niche"
+    },
+    {
+     "name": "Acute Triangle",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhomboid",
+     "tier": "niche"
+    },
+    {
+     "name": "Golden Rectangle",
+     "tier": "niche"
+    },
+    {
+     "name": "Apeirogon",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "mathematicians",
+   "area": "Math",
+   "subject": "History of Mathematics",
+   "prompt": "Name a mathematician whose work shaped the field.",
+   "answers": [
+    {
+     "name": "Pythagoras",
+     "tier": "broad"
+    },
+    {
+     "name": "Isaac Newton",
+     "tier": "broad",
+     "aliases": [
+      "Newton"
+     ]
+    },
+    {
+     "name": "Euclid",
+     "tier": "broad"
+    },
+    {
+     "name": "Archimedes",
+     "tier": "broad"
+    },
+    {
+     "name": "Rene Descartes",
+     "tier": "broad",
+     "aliases": [
+      "Descartes"
+     ]
+    },
+    {
+     "name": "Blaise Pascal",
+     "tier": "broad",
+     "aliases": [
+      "Pascal"
+     ]
+    },
+    {
+     "name": "Alan Turing",
+     "tier": "broad",
+     "aliases": [
+      "Turing"
+     ]
+    },
+    {
+     "name": "Carl Friedrich Gauss",
+     "tier": "medium",
+     "aliases": [
+      "Gauss"
+     ]
+    },
+    {
+     "name": "Leonhard Euler",
+     "tier": "medium",
+     "aliases": [
+      "Euler"
+     ]
+    },
+    {
+     "name": "Gottfried Leibniz",
+     "tier": "medium",
+     "aliases": [
+      "Leibniz"
+     ]
+    },
+    {
+     "name": "Pierre de Fermat",
+     "tier": "medium",
+     "aliases": [
+      "Fermat"
+     ]
+    },
+    {
+     "name": "Fibonacci",
+     "tier": "medium",
+     "aliases": [
+      "Leonardo of Pisa"
+     ]
+    },
+    {
+     "name": "Ada Lovelace",
+     "tier": "medium",
+     "aliases": [
+      "Lovelace"
+     ]
+    },
+    {
+     "name": "Srinivasa Ramanujan",
+     "tier": "medium",
+     "aliases": [
+      "Ramanujan"
+     ]
+    },
+    {
+     "name": "Bernhard Riemann",
+     "tier": "medium",
+     "aliases": [
+      "Riemann"
+     ]
+    },
+    {
+     "name": "Georg Cantor",
+     "tier": "medium",
+     "aliases": [
+      "Cantor"
+     ]
+    },
+    {
+     "name": "Kurt Godel",
+     "tier": "medium",
+     "aliases": [
+      "Godel",
+      "Goedel"
+     ]
+    },
+    {
+     "name": "John Nash",
+     "tier": "medium",
+     "aliases": [
+      "Nash"
+     ]
+    },
+    {
+     "name": "Hypatia",
+     "tier": "medium"
+    },
+    {
+     "name": "Al-Khwarizmi",
+     "tier": "medium",
+     "aliases": [
+      "Khwarizmi"
+     ]
+    },
+    {
+     "name": "Thales",
+     "tier": "medium"
+    },
+    {
+     "name": "Eratosthenes",
+     "tier": "medium"
+    },
+    {
+     "name": "Katherine Johnson",
+     "tier": "medium"
+    },
+    {
+     "name": "Emmy Noether",
+     "tier": "medium",
+     "aliases": [
+      "Noether"
+     ]
+    },
+    {
+     "name": "John von Neumann",
+     "tier": "medium",
+     "aliases": [
+      "Von Neumann"
+     ]
+    },
+    {
+     "name": "Andrew Wiles",
+     "tier": "medium",
+     "aliases": [
+      "Wiles"
+     ]
+    },
+    {
+     "name": "Brahmagupta",
+     "tier": "medium"
+    },
+    {
+     "name": "Aryabhata",
+     "tier": "medium"
+    },
+    {
+     "name": "Evariste Galois",
+     "tier": "niche",
+     "aliases": [
+      "Galois"
+     ]
+    },
+    {
+     "name": "Niels Henrik Abel",
+     "tier": "niche",
+     "aliases": [
+      "Abel"
+     ]
+    },
+    {
+     "name": "Joseph-Louis Lagrange",
+     "tier": "niche",
+     "aliases": [
+      "Lagrange"
+     ]
+    },
+    {
+     "name": "Pierre-Simon Laplace",
+     "tier": "niche",
+     "aliases": [
+      "Laplace"
+     ]
+    },
+    {
+     "name": "Augustin-Louis Cauchy",
+     "tier": "niche",
+     "aliases": [
+      "Cauchy"
+     ]
+    },
+    {
+     "name": "Sophie Germain",
+     "tier": "niche",
+     "aliases": [
+      "Germain"
+     ]
+    },
+    {
+     "name": "David Hilbert",
+     "tier": "niche",
+     "aliases": [
+      "Hilbert"
+     ]
+    },
+    {
+     "name": "Henri Poincare",
+     "tier": "niche",
+     "aliases": [
+      "Poincare"
+     ]
+    },
+    {
+     "name": "Grigori Perelman",
+     "tier": "niche",
+     "aliases": [
+      "Perelman"
+     ]
+    },
+    {
+     "name": "Terence Tao",
+     "tier": "niche",
+     "aliases": [
+      "Terry Tao",
+      "Tao"
+     ]
+    },
+    {
+     "name": "Maryam Mirzakhani",
+     "tier": "niche",
+     "aliases": [
+      "Mirzakhani"
+     ]
+    },
+    {
+     "name": "Paul Erdos",
+     "tier": "niche",
+     "aliases": [
+      "Erdos"
+     ]
+    },
+    {
+     "name": "Alexander Grothendieck",
+     "tier": "niche",
+     "aliases": [
+      "Grothendieck"
+     ]
+    },
+    {
+     "name": "Bhaskara II",
+     "tier": "niche",
+     "aliases": [
+      "Bhaskara"
+     ]
+    },
+    {
+     "name": "Omar Khayyam",
+     "tier": "niche",
+     "aliases": [
+      "Khayyam"
+     ]
+    },
+    {
+     "name": "Diophantus",
+     "tier": "niche"
+    },
+    {
+     "name": "Apollonius of Perga",
+     "tier": "niche",
+     "aliases": [
+      "Apollonius"
+     ]
+    },
+    {
+     "name": "Zeno of Elea",
+     "tier": "niche",
+     "aliases": [
+      "Zeno"
+     ]
+    },
+    {
+     "name": "Liu Hui",
+     "tier": "niche"
+    },
+    {
+     "name": "Zu Chongzhi",
+     "tier": "niche"
+    },
+    {
+     "name": "Seki Takakazu",
+     "tier": "niche",
+     "aliases": [
+      "Seki Kowa"
+     ]
+    },
+    {
+     "name": "Benoit Mandelbrot",
+     "tier": "niche",
+     "aliases": [
+      "Mandelbrot"
+     ]
+    },
+    {
+     "name": "George Boole",
+     "tier": "niche",
+     "aliases": [
+      "Boole"
+     ]
+    },
+    {
+     "name": "Felix Klein",
+     "tier": "niche",
+     "aliases": [
+      "Klein"
+     ]
+    },
+    {
+     "name": "Sofia Kovalevskaya",
+     "tier": "niche",
+     "aliases": [
+      "Kovalevskaya"
+     ]
+    },
+    {
+     "name": "Jakob Bernoulli",
+     "tier": "niche",
+     "aliases": [
+      "Bernoulli"
+     ]
+    },
+    {
+     "name": "Joseph Fourier",
+     "tier": "niche",
+     "aliases": [
+      "Fourier"
+     ]
+    },
+    {
+     "name": "John Napier",
+     "tier": "niche",
+     "aliases": [
+      "Napier"
+     ]
+    },
+    {
+     "name": "Gerolamo Cardano",
+     "tier": "niche",
+     "aliases": [
+      "Cardano"
+     ]
+    },
+    {
+     "name": "Mary Somerville",
+     "tier": "niche",
+     "aliases": [
+      "Somerville"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "organelles",
+   "area": "Science",
+   "subject": "Cell Biology",
+   "prompt": "Name an organelle or structure of a eukaryotic cell.",
+   "answers": [
+    {
+     "name": "Nucleus",
+     "tier": "broad"
+    },
+    {
+     "name": "Mitochondria",
+     "tier": "broad",
+     "aliases": [
+      "mitochondrion"
+     ]
+    },
+    {
+     "name": "Cell membrane",
+     "tier": "broad",
+     "aliases": [
+      "plasma membrane"
+     ]
+    },
+    {
+     "name": "Cytoplasm",
+     "tier": "broad"
+    },
+    {
+     "name": "Ribosome",
+     "tier": "broad",
+     "aliases": [
+      "ribosomes"
+     ]
+    },
+    {
+     "name": "Chloroplast",
+     "tier": "broad",
+     "aliases": [
+      "chloroplasts"
+     ]
+    },
+    {
+     "name": "Cell wall",
+     "tier": "broad"
+    },
+    {
+     "name": "Endoplasmic reticulum",
+     "tier": "medium",
+     "aliases": [
+      "er",
+      "rough er",
+      "smooth er",
+      "rough endoplasmic reticulum",
+      "smooth endoplasmic reticulum"
+     ]
+    },
+    {
+     "name": "Golgi apparatus",
+     "tier": "medium",
+     "aliases": [
+      "golgi",
+      "golgi body",
+      "golgi complex"
+     ]
+    },
+    {
+     "name": "Lysosome",
+     "tier": "medium",
+     "aliases": [
+      "lysosomes"
+     ]
+    },
+    {
+     "name": "Vacuole",
+     "tier": "medium",
+     "aliases": [
+      "central vacuole"
+     ]
+    },
+    {
+     "name": "Nucleolus",
+     "tier": "medium"
+    },
+    {
+     "name": "Cytoskeleton",
+     "tier": "medium"
+    },
+    {
+     "name": "Vesicle",
+     "tier": "medium",
+     "aliases": [
+      "vesicles"
+     ]
+    },
+    {
+     "name": "Nuclear envelope",
+     "tier": "medium",
+     "aliases": [
+      "nuclear membrane"
+     ]
+    },
+    {
+     "name": "Peroxisome",
+     "tier": "niche"
+    },
+    {
+     "name": "Centriole",
+     "tier": "niche",
+     "aliases": [
+      "centrioles"
+     ]
+    },
+    {
+     "name": "Centrosome",
+     "tier": "niche"
+    },
+    {
+     "name": "Cilia",
+     "tier": "niche",
+     "aliases": [
+      "cilium"
+     ]
+    },
+    {
+     "name": "Flagellum",
+     "tier": "niche",
+     "aliases": [
+      "flagella"
+     ]
+    },
+    {
+     "name": "Microtubule",
+     "tier": "niche",
+     "aliases": [
+      "microtubules"
+     ]
+    },
+    {
+     "name": "Microfilament",
+     "tier": "niche",
+     "aliases": [
+      "microfilaments",
+      "actin filaments"
+     ]
+    },
+    {
+     "name": "Intermediate filament",
+     "tier": "niche",
+     "aliases": [
+      "intermediate filaments"
+     ]
+    },
+    {
+     "name": "Nuclear pore",
+     "tier": "niche",
+     "aliases": [
+      "nuclear pores"
+     ]
+    },
+    {
+     "name": "Chromatin",
+     "tier": "niche"
+    },
+    {
+     "name": "Plasmodesmata",
+     "tier": "niche"
+    },
+    {
+     "name": "Glyoxysome",
+     "tier": "niche"
+    },
+    {
+     "name": "Proteasome",
+     "tier": "niche"
+    },
+    {
+     "name": "Amyloplast",
+     "tier": "niche"
+    },
+    {
+     "name": "Chromoplast",
+     "tier": "niche"
+    },
+    {
+     "name": "Leucoplast",
+     "tier": "niche"
+    },
+    {
+     "name": "Thylakoid",
+     "tier": "niche",
+     "aliases": [
+      "thylakoids"
+     ]
+    },
+    {
+     "name": "Cristae",
+     "tier": "niche"
+    },
+    {
+     "name": "Glycocalyx",
+     "tier": "niche"
+    },
+    {
+     "name": "Basal body",
+     "tier": "niche"
+    },
+    {
+     "name": "Contractile vacuole",
+     "tier": "niche"
+    },
+    {
+     "name": "Endosome",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "si-units",
+   "area": "Science",
+   "subject": "Physics",
+   "prompt": "Name an SI unit, base or derived.",
+   "answers": [
+    {
+     "name": "Meter",
+     "tier": "broad",
+     "aliases": [
+      "metre",
+      "m"
+     ]
+    },
+    {
+     "name": "Kilogram",
+     "tier": "broad",
+     "aliases": [
+      "kg"
+     ]
+    },
+    {
+     "name": "Second",
+     "tier": "broad"
+    },
+    {
+     "name": "Kelvin",
+     "tier": "broad"
+    },
+    {
+     "name": "Watt",
+     "tier": "broad"
+    },
+    {
+     "name": "Volt",
+     "tier": "broad"
+    },
+    {
+     "name": "Newton",
+     "tier": "broad"
+    },
+    {
+     "name": "Ampere",
+     "tier": "medium",
+     "aliases": [
+      "amp",
+      "amps"
+     ]
+    },
+    {
+     "name": "Mole",
+     "tier": "medium",
+     "aliases": [
+      "mol"
+     ]
+    },
+    {
+     "name": "Candela",
+     "tier": "medium"
+    },
+    {
+     "name": "Joule",
+     "tier": "medium"
+    },
+    {
+     "name": "Pascal",
+     "tier": "medium"
+    },
+    {
+     "name": "Hertz",
+     "tier": "medium",
+     "aliases": [
+      "hz"
+     ]
+    },
+    {
+     "name": "Ohm",
+     "tier": "medium"
+    },
+    {
+     "name": "Coulomb",
+     "tier": "medium"
+    },
+    {
+     "name": "Liter",
+     "tier": "medium",
+     "aliases": [
+      "litre"
+     ]
+    },
+    {
+     "name": "Farad",
+     "tier": "niche"
+    },
+    {
+     "name": "Henry",
+     "tier": "niche"
+    },
+    {
+     "name": "Tesla",
+     "tier": "niche"
+    },
+    {
+     "name": "Weber",
+     "tier": "niche"
+    },
+    {
+     "name": "Siemens",
+     "tier": "niche"
+    },
+    {
+     "name": "Lumen",
+     "tier": "niche"
+    },
+    {
+     "name": "Lux",
+     "tier": "niche"
+    },
+    {
+     "name": "Becquerel",
+     "tier": "niche"
+    },
+    {
+     "name": "Gray",
+     "tier": "niche"
+    },
+    {
+     "name": "Sievert",
+     "tier": "niche"
+    },
+    {
+     "name": "Katal",
+     "tier": "niche"
+    },
+    {
+     "name": "Radian",
+     "tier": "niche"
+    },
+    {
+     "name": "Steradian",
+     "tier": "niche"
+    },
+    {
+     "name": "Degree Celsius",
+     "tier": "niche",
+     "aliases": [
+      "celsius"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bones",
+   "area": "Science",
+   "subject": "Human Anatomy",
+   "prompt": "Name a bone of the human skeleton.",
+   "answers": [
+    {
+     "name": "Skull",
+     "tier": "broad"
+    },
+    {
+     "name": "Femur",
+     "tier": "broad"
+    },
+    {
+     "name": "Rib",
+     "tier": "broad",
+     "aliases": [
+      "ribs"
+     ]
+    },
+    {
+     "name": "Spine",
+     "tier": "broad",
+     "aliases": [
+      "vertebra",
+      "vertebrae",
+      "backbone"
+     ]
+    },
+    {
+     "name": "Pelvis",
+     "tier": "broad",
+     "aliases": [
+      "hip bone"
+     ]
+    },
+    {
+     "name": "Jaw",
+     "tier": "broad",
+     "aliases": [
+      "jawbone"
+     ]
+    },
+    {
+     "name": "Humerus",
+     "tier": "medium"
+    },
+    {
+     "name": "Tibia",
+     "tier": "medium"
+    },
+    {
+     "name": "Fibula",
+     "tier": "medium"
+    },
+    {
+     "name": "Radius",
+     "tier": "medium"
+    },
+    {
+     "name": "Ulna",
+     "tier": "medium"
+    },
+    {
+     "name": "Clavicle",
+     "tier": "medium",
+     "aliases": [
+      "collarbone"
+     ]
+    },
+    {
+     "name": "Scapula",
+     "tier": "medium",
+     "aliases": [
+      "shoulder blade"
+     ]
+    },
+    {
+     "name": "Sternum",
+     "tier": "medium",
+     "aliases": [
+      "breastbone"
+     ]
+    },
+    {
+     "name": "Patella",
+     "tier": "medium",
+     "aliases": [
+      "kneecap"
+     ]
+    },
+    {
+     "name": "Mandible",
+     "tier": "medium"
+    },
+    {
+     "name": "Cranium",
+     "tier": "medium"
+    },
+    {
+     "name": "Coccyx",
+     "tier": "medium",
+     "aliases": [
+      "tailbone"
+     ]
+    },
+    {
+     "name": "Sacrum",
+     "tier": "medium"
+    },
+    {
+     "name": "Phalanges",
+     "tier": "medium",
+     "aliases": [
+      "phalanx"
+     ]
+    },
+    {
+     "name": "Maxilla",
+     "tier": "niche"
+    },
+    {
+     "name": "Zygomatic",
+     "tier": "niche",
+     "aliases": [
+      "cheekbone",
+      "zygomatic bone"
+     ]
+    },
+    {
+     "name": "Occipital",
+     "tier": "niche",
+     "aliases": [
+      "occipital bone"
+     ]
+    },
+    {
+     "name": "Parietal",
+     "tier": "niche",
+     "aliases": [
+      "parietal bone"
+     ]
+    },
+    {
+     "name": "Temporal bone",
+     "tier": "niche"
+    },
+    {
+     "name": "Frontal bone",
+     "tier": "niche"
+    },
+    {
+     "name": "Sphenoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethmoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Malleus",
+     "tier": "niche",
+     "aliases": [
+      "hammer"
+     ]
+    },
+    {
+     "name": "Incus",
+     "tier": "niche",
+     "aliases": [
+      "anvil"
+     ]
+    },
+    {
+     "name": "Stapes",
+     "tier": "niche",
+     "aliases": [
+      "stirrup"
+     ]
+    },
+    {
+     "name": "Calcaneus",
+     "tier": "niche",
+     "aliases": [
+      "heel bone"
+     ]
+    },
+    {
+     "name": "Talus",
+     "tier": "niche"
+    },
+    {
+     "name": "Navicular",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuboid",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuneiform",
+     "tier": "niche"
+    },
+    {
+     "name": "Metatarsal",
+     "tier": "niche",
+     "aliases": [
+      "metatarsals"
+     ]
+    },
+    {
+     "name": "Metacarpal",
+     "tier": "niche",
+     "aliases": [
+      "metacarpals"
+     ]
+    },
+    {
+     "name": "Scaphoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Lunate",
+     "tier": "niche"
+    },
+    {
+     "name": "Triquetrum",
+     "tier": "niche"
+    },
+    {
+     "name": "Pisiform",
+     "tier": "niche"
+    },
+    {
+     "name": "Trapezium",
+     "tier": "niche"
+    },
+    {
+     "name": "Trapezoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Capitate",
+     "tier": "niche"
+    },
+    {
+     "name": "Hamate",
+     "tier": "niche"
+    },
+    {
+     "name": "Ilium",
+     "tier": "niche"
+    },
+    {
+     "name": "Ischium",
+     "tier": "niche"
+    },
+    {
+     "name": "Pubis",
+     "tier": "niche"
+    },
+    {
+     "name": "Atlas",
+     "tier": "niche"
+    },
+    {
+     "name": "Axis",
+     "tier": "niche"
+    },
+    {
+     "name": "Vomer",
+     "tier": "niche"
+    },
+    {
+     "name": "Lacrimal bone",
+     "tier": "niche"
+    },
+    {
+     "name": "Nasal bone",
+     "tier": "niche"
+    },
+    {
+     "name": "Palatine bone",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "rocks",
+   "area": "Science",
+   "subject": "Earth Science",
+   "prompt": "Name a rock or mineral.",
+   "answers": [
+    {
+     "name": "Granite",
+     "tier": "broad"
+    },
+    {
+     "name": "Marble",
+     "tier": "broad"
+    },
+    {
+     "name": "Quartz",
+     "tier": "broad"
+    },
+    {
+     "name": "Diamond",
+     "tier": "broad"
+    },
+    {
+     "name": "Limestone",
+     "tier": "broad"
+    },
+    {
+     "name": "Sandstone",
+     "tier": "broad"
+    },
+    {
+     "name": "Coal",
+     "tier": "broad"
+    },
+    {
+     "name": "Basalt",
+     "tier": "medium"
+    },
+    {
+     "name": "Obsidian",
+     "tier": "medium"
+    },
+    {
+     "name": "Pumice",
+     "tier": "medium"
+    },
+    {
+     "name": "Slate",
+     "tier": "medium"
+    },
+    {
+     "name": "Shale",
+     "tier": "medium"
+    },
+    {
+     "name": "Gneiss",
+     "tier": "medium"
+    },
+    {
+     "name": "Schist",
+     "tier": "medium"
+    },
+    {
+     "name": "Feldspar",
+     "tier": "medium"
+    },
+    {
+     "name": "Mica",
+     "tier": "medium"
+    },
+    {
+     "name": "Calcite",
+     "tier": "medium"
+    },
+    {
+     "name": "Gypsum",
+     "tier": "medium"
+    },
+    {
+     "name": "Talc",
+     "tier": "medium"
+    },
+    {
+     "name": "Halite",
+     "tier": "medium",
+     "aliases": [
+      "rock salt"
+     ]
+    },
+    {
+     "name": "Pyrite",
+     "tier": "medium",
+     "aliases": [
+      "fools gold"
+     ]
+    },
+    {
+     "name": "Graphite",
+     "tier": "medium"
+    },
+    {
+     "name": "Hematite",
+     "tier": "medium"
+    },
+    {
+     "name": "Magnetite",
+     "tier": "medium"
+    },
+    {
+     "name": "Conglomerate",
+     "tier": "medium"
+    },
+    {
+     "name": "Andesite",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhyolite",
+     "tier": "niche"
+    },
+    {
+     "name": "Gabbro",
+     "tier": "niche"
+    },
+    {
+     "name": "Diorite",
+     "tier": "niche"
+    },
+    {
+     "name": "Peridotite",
+     "tier": "niche"
+    },
+    {
+     "name": "Tuff",
+     "tier": "niche"
+    },
+    {
+     "name": "Scoria",
+     "tier": "niche"
+    },
+    {
+     "name": "Quartzite",
+     "tier": "niche"
+    },
+    {
+     "name": "Phyllite",
+     "tier": "niche"
+    },
+    {
+     "name": "Breccia",
+     "tier": "niche"
+    },
+    {
+     "name": "Chert",
+     "tier": "niche"
+    },
+    {
+     "name": "Flint",
+     "tier": "niche"
+    },
+    {
+     "name": "Dolomite",
+     "tier": "niche"
+    },
+    {
+     "name": "Fluorite",
+     "tier": "niche"
+    },
+    {
+     "name": "Apatite",
+     "tier": "niche"
+    },
+    {
+     "name": "Orthoclase",
+     "tier": "niche"
+    },
+    {
+     "name": "Corundum",
+     "tier": "niche"
+    },
+    {
+     "name": "Topaz",
+     "tier": "niche"
+    },
+    {
+     "name": "Olivine",
+     "tier": "niche"
+    },
+    {
+     "name": "Pyroxene",
+     "tier": "niche"
+    },
+    {
+     "name": "Amphibole",
+     "tier": "niche"
+    },
+    {
+     "name": "Hornblende",
+     "tier": "niche"
+    },
+    {
+     "name": "Garnet",
+     "tier": "niche"
+    },
+    {
+     "name": "Galena",
+     "tier": "niche"
+    },
+    {
+     "name": "Bauxite",
+     "tier": "niche"
+    },
+    {
+     "name": "Malachite",
+     "tier": "niche"
+    },
+    {
+     "name": "Azurite",
+     "tier": "niche"
+    },
+    {
+     "name": "Cinnabar",
+     "tier": "niche"
+    },
+    {
+     "name": "Sphalerite",
+     "tier": "niche"
+    },
+    {
+     "name": "Chalcopyrite",
+     "tier": "niche"
+    },
+    {
+     "name": "Kaolinite",
+     "tier": "niche"
+    },
+    {
+     "name": "Serpentine",
+     "tier": "niche"
+    },
+    {
+     "name": "Beryl",
+     "tier": "niche"
+    },
+    {
+     "name": "Tourmaline",
+     "tier": "niche"
+    },
+    {
+     "name": "Jade",
+     "tier": "niche"
+    },
+    {
+     "name": "Travertine",
+     "tier": "niche"
+    },
+    {
+     "name": "Komatiite",
+     "tier": "niche"
+    },
+    {
+     "name": "Eclogite",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "capitals",
+   "area": "Geography",
+   "subject": "U.S. Geography & Civics",
+   "prompt": "Name a U.S. state capital.",
+   "answers": [
+    {
+     "name": "Boston",
+     "tier": "broad"
+    },
+    {
+     "name": "Atlanta",
+     "tier": "broad"
+    },
+    {
+     "name": "Denver",
+     "tier": "broad"
+    },
+    {
+     "name": "Austin",
+     "tier": "broad"
+    },
+    {
+     "name": "Phoenix",
+     "tier": "broad"
+    },
+    {
+     "name": "Honolulu",
+     "tier": "broad"
+    },
+    {
+     "name": "Nashville",
+     "tier": "broad"
+    },
+    {
+     "name": "Sacramento",
+     "tier": "broad"
+    },
+    {
+     "name": "Salt Lake City",
+     "tier": "medium"
+    },
+    {
+     "name": "Indianapolis",
+     "tier": "medium"
+    },
+    {
+     "name": "Columbus",
+     "tier": "medium"
+    },
+    {
+     "name": "Richmond",
+     "tier": "medium"
+    },
+    {
+     "name": "Raleigh",
+     "tier": "medium"
+    },
+    {
+     "name": "Oklahoma City",
+     "tier": "medium"
+    },
+    {
+     "name": "Saint Paul",
+     "tier": "medium",
+     "aliases": [
+      "st paul"
+     ]
+    },
+    {
+     "name": "Providence",
+     "tier": "medium"
+    },
+    {
+     "name": "Boise",
+     "tier": "medium"
+    },
+    {
+     "name": "Little Rock",
+     "tier": "medium"
+    },
+    {
+     "name": "Hartford",
+     "tier": "medium"
+    },
+    {
+     "name": "Tallahassee",
+     "tier": "medium"
+    },
+    {
+     "name": "Baton Rouge",
+     "tier": "medium"
+    },
+    {
+     "name": "Annapolis",
+     "tier": "medium"
+    },
+    {
+     "name": "Lansing",
+     "tier": "medium"
+    },
+    {
+     "name": "Jackson",
+     "tier": "medium"
+    },
+    {
+     "name": "Albany",
+     "tier": "medium"
+    },
+    {
+     "name": "Harrisburg",
+     "tier": "medium"
+    },
+    {
+     "name": "Madison",
+     "tier": "medium"
+    },
+    {
+     "name": "Santa Fe",
+     "tier": "medium"
+    },
+    {
+     "name": "Springfield",
+     "tier": "medium"
+    },
+    {
+     "name": "Carson City",
+     "tier": "medium"
+    },
+    {
+     "name": "Columbia",
+     "tier": "medium"
+    },
+    {
+     "name": "Charleston",
+     "tier": "medium"
+    },
+    {
+     "name": "Olympia",
+     "tier": "medium"
+    },
+    {
+     "name": "Salem",
+     "tier": "medium"
+    },
+    {
+     "name": "Trenton",
+     "tier": "medium"
+    },
+    {
+     "name": "Lincoln",
+     "tier": "medium"
+    },
+    {
+     "name": "Juneau",
+     "tier": "medium"
+    },
+    {
+     "name": "Cheyenne",
+     "tier": "medium"
+    },
+    {
+     "name": "Montgomery",
+     "tier": "niche"
+    },
+    {
+     "name": "Dover",
+     "tier": "niche"
+    },
+    {
+     "name": "Des Moines",
+     "tier": "niche"
+    },
+    {
+     "name": "Topeka",
+     "tier": "niche"
+    },
+    {
+     "name": "Frankfort",
+     "tier": "niche"
+    },
+    {
+     "name": "Augusta",
+     "tier": "niche"
+    },
+    {
+     "name": "Jefferson City",
+     "tier": "niche"
+    },
+    {
+     "name": "Helena",
+     "tier": "niche"
+    },
+    {
+     "name": "Concord",
+     "tier": "niche"
+    },
+    {
+     "name": "Bismarck",
+     "tier": "niche"
+    },
+    {
+     "name": "Pierre",
+     "tier": "niche"
+    },
+    {
+     "name": "Montpelier",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "court-cases",
+   "area": "History",
+   "subject": "Constitutional Law",
+   "prompt": "Name a landmark U.S. Supreme Court case.",
+   "answers": [
+    {
+     "name": "Brown v. Board of Education",
+     "tier": "broad",
+     "aliases": [
+      "brown v board",
+      "brown v board of education"
+     ]
+    },
+    {
+     "name": "Roe v. Wade",
+     "tier": "broad",
+     "aliases": [
+      "roe v wade",
+      "roe"
+     ]
+    },
+    {
+     "name": "Marbury v. Madison",
+     "tier": "broad",
+     "aliases": [
+      "marbury v madison",
+      "marbury"
+     ]
+    },
+    {
+     "name": "Miranda v. Arizona",
+     "tier": "medium",
+     "aliases": [
+      "miranda v arizona",
+      "miranda"
+     ]
+    },
+    {
+     "name": "Plessy v. Ferguson",
+     "tier": "medium",
+     "aliases": [
+      "plessy v ferguson",
+      "plessy"
+     ]
+    },
+    {
+     "name": "Dred Scott v. Sandford",
+     "tier": "medium",
+     "aliases": [
+      "dred scott",
+      "dred scott v sandford"
+     ]
+    },
+    {
+     "name": "Gideon v. Wainwright",
+     "tier": "medium",
+     "aliases": [
+      "gideon v wainwright",
+      "gideon"
+     ]
+    },
+    {
+     "name": "Obergefell v. Hodges",
+     "tier": "medium",
+     "aliases": [
+      "obergefell",
+      "obergefell v hodges"
+     ]
+    },
+    {
+     "name": "Tinker v. Des Moines",
+     "tier": "medium",
+     "aliases": [
+      "tinker",
+      "tinker v des moines"
+     ]
+    },
+    {
+     "name": "McCulloch v. Maryland",
+     "tier": "medium",
+     "aliases": [
+      "mcculloch",
+      "mcculloch v maryland"
+     ]
+    },
+    {
+     "name": "Citizens United v. FEC",
+     "tier": "medium",
+     "aliases": [
+      "citizens united"
+     ]
+    },
+    {
+     "name": "Mapp v. Ohio",
+     "tier": "medium",
+     "aliases": [
+      "mapp",
+      "mapp v ohio"
+     ]
+    },
+    {
+     "name": "Gibbons v. Ogden",
+     "tier": "niche",
+     "aliases": [
+      "gibbons v ogden",
+      "gibbons"
+     ]
+    },
+    {
+     "name": "Korematsu v. United States",
+     "tier": "niche",
+     "aliases": [
+      "korematsu"
+     ]
+    },
+    {
+     "name": "Loving v. Virginia",
+     "tier": "niche",
+     "aliases": [
+      "loving v virginia",
+      "loving"
+     ]
+    },
+    {
+     "name": "New York Times v. Sullivan",
+     "tier": "niche",
+     "aliases": [
+      "nyt v sullivan",
+      "times v sullivan"
+     ]
+    },
+    {
+     "name": "United States v. Nixon",
+     "tier": "niche",
+     "aliases": [
+      "us v nixon"
+     ]
+    },
+    {
+     "name": "Engel v. Vitale",
+     "tier": "niche",
+     "aliases": [
+      "engel v vitale",
+      "engel"
+     ]
+    },
+    {
+     "name": "Texas v. Johnson",
+     "tier": "niche",
+     "aliases": [
+      "texas v johnson"
+     ]
+    },
+    {
+     "name": "Bush v. Gore",
+     "tier": "niche",
+     "aliases": [
+      "bush v gore"
+     ]
+    },
+    {
+     "name": "Schenck v. United States",
+     "tier": "niche",
+     "aliases": [
+      "schenck"
+     ]
+    },
+    {
+     "name": "Baker v. Carr",
+     "tier": "niche",
+     "aliases": [
+      "baker v carr"
+     ]
+    },
+    {
+     "name": "Griswold v. Connecticut",
+     "tier": "niche",
+     "aliases": [
+      "griswold"
+     ]
+    },
+    {
+     "name": "Regents v. Bakke",
+     "tier": "niche",
+     "aliases": [
+      "bakke"
+     ]
+    },
+    {
+     "name": "District of Columbia v. Heller",
+     "tier": "niche",
+     "aliases": [
+      "dc v heller",
+      "heller"
+     ]
+    },
+    {
+     "name": "Worcester v. Georgia",
+     "tier": "niche",
+     "aliases": [
+      "worcester v georgia"
+     ]
+    },
+    {
+     "name": "Lochner v. New York",
+     "tier": "niche",
+     "aliases": [
+      "lochner"
+     ]
+    },
+    {
+     "name": "Wickard v. Filburn",
+     "tier": "niche",
+     "aliases": [
+      "wickard"
+     ]
+    },
+    {
+     "name": "Terry v. Ohio",
+     "tier": "niche",
+     "aliases": [
+      "terry v ohio"
+     ]
+    },
+    {
+     "name": "Hazelwood v. Kuhlmeier",
+     "tier": "niche",
+     "aliases": [
+      "hazelwood"
+     ]
+    },
+    {
+     "name": "Shelby County v. Holder",
+     "tier": "niche",
+     "aliases": [
+      "shelby county"
+     ]
+    },
+    {
+     "name": "Dobbs v. Jackson",
+     "tier": "niche",
+     "aliases": [
+      "dobbs"
+     ]
+    },
+    {
+     "name": "Gitlow v. New York",
+     "tier": "niche",
+     "aliases": [
+      "gitlow"
+     ]
+    },
+    {
+     "name": "Furman v. Georgia",
+     "tier": "niche",
+     "aliases": [
+      "furman"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "renaissance",
+   "area": "History",
+   "subject": "European History",
+   "prompt": "Name a major figure of the European Renaissance.",
+   "answers": [
+    {
+     "name": "Leonardo da Vinci",
+     "tier": "broad",
+     "aliases": [
+      "leonardo",
+      "da vinci"
+     ]
+    },
+    {
+     "name": "Michelangelo",
+     "tier": "broad"
+    },
+    {
+     "name": "Galileo",
+     "tier": "broad",
+     "aliases": [
+      "galileo galilei"
+     ]
+    },
+    {
+     "name": "Shakespeare",
+     "tier": "broad",
+     "aliases": [
+      "william shakespeare"
+     ]
+    },
+    {
+     "name": "Raphael",
+     "tier": "broad"
+    },
+    {
+     "name": "Machiavelli",
+     "tier": "medium",
+     "aliases": [
+      "niccolo machiavelli"
+     ]
+    },
+    {
+     "name": "Copernicus",
+     "tier": "medium",
+     "aliases": [
+      "nicolaus copernicus"
+     ]
+    },
+    {
+     "name": "Botticelli",
+     "tier": "medium",
+     "aliases": [
+      "sandro botticelli"
+     ]
+    },
+    {
+     "name": "Donatello",
+     "tier": "medium"
+    },
+    {
+     "name": "Dante",
+     "tier": "medium",
+     "aliases": [
+      "dante alighieri"
+     ]
+    },
+    {
+     "name": "Petrarch",
+     "tier": "medium"
+    },
+    {
+     "name": "Erasmus",
+     "tier": "medium"
+    },
+    {
+     "name": "Gutenberg",
+     "tier": "medium",
+     "aliases": [
+      "johannes gutenberg"
+     ]
+    },
+    {
+     "name": "Lorenzo de Medici",
+     "tier": "medium",
+     "aliases": [
+      "lorenzo de medici",
+      "lorenzo the magnificent"
+     ]
+    },
+    {
+     "name": "Martin Luther",
+     "tier": "medium"
+    },
+    {
+     "name": "Titian",
+     "tier": "medium"
+    },
+    {
+     "name": "Thomas More",
+     "tier": "medium"
+    },
+    {
+     "name": "Brunelleschi",
+     "tier": "niche",
+     "aliases": [
+      "filippo brunelleschi"
+     ]
+    },
+    {
+     "name": "Boccaccio",
+     "tier": "niche",
+     "aliases": [
+      "giovanni boccaccio"
+     ]
+    },
+    {
+     "name": "Albrecht Durer",
+     "tier": "niche",
+     "aliases": [
+      "durer"
+     ]
+    },
+    {
+     "name": "Jan van Eyck",
+     "tier": "niche",
+     "aliases": [
+      "van eyck"
+     ]
+    },
+    {
+     "name": "Hieronymus Bosch",
+     "tier": "niche",
+     "aliases": [
+      "bosch"
+     ]
+    },
+    {
+     "name": "Pieter Bruegel",
+     "tier": "niche",
+     "aliases": [
+      "bruegel",
+      "brueghel"
+     ]
+    },
+    {
+     "name": "Masaccio",
+     "tier": "niche"
+    },
+    {
+     "name": "Ghiberti",
+     "tier": "niche",
+     "aliases": [
+      "lorenzo ghiberti"
+     ]
+    },
+    {
+     "name": "Fra Angelico",
+     "tier": "niche"
+    },
+    {
+     "name": "Giotto",
+     "tier": "niche"
+    },
+    {
+     "name": "Montaigne",
+     "tier": "niche",
+     "aliases": [
+      "michel de montaigne"
+     ]
+    },
+    {
+     "name": "Cervantes",
+     "tier": "niche",
+     "aliases": [
+      "miguel de cervantes"
+     ]
+    },
+    {
+     "name": "Vesalius",
+     "tier": "niche",
+     "aliases": [
+      "andreas vesalius"
+     ]
+    },
+    {
+     "name": "Tycho Brahe",
+     "tier": "niche",
+     "aliases": [
+      "brahe"
+     ]
+    },
+    {
+     "name": "Pico della Mirandola",
+     "tier": "niche",
+     "aliases": [
+      "pico"
+     ]
+    },
+    {
+     "name": "Castiglione",
+     "tier": "niche",
+     "aliases": [
+      "baldassare castiglione"
+     ]
+    },
+    {
+     "name": "Alberti",
+     "tier": "niche",
+     "aliases": [
+      "leon battista alberti"
+     ]
+    },
+    {
+     "name": "Palladio",
+     "tier": "niche",
+     "aliases": [
+      "andrea palladio"
+     ]
+    },
+    {
+     "name": "Tintoretto",
+     "tier": "niche"
+    },
+    {
+     "name": "Holbein",
+     "tier": "niche",
+     "aliases": [
+      "hans holbein"
+     ]
+    },
+    {
+     "name": "Mantegna",
+     "tier": "niche"
+    },
+    {
+     "name": "Bramante",
+     "tier": "niche"
+    },
+    {
+     "name": "Rabelais",
+     "tier": "niche"
+    },
+    {
+     "name": "Edmund Spenser",
+     "tier": "niche",
+     "aliases": [
+      "spenser"
+     ]
+    },
+    {
+     "name": "Christopher Marlowe",
+     "tier": "niche",
+     "aliases": [
+      "marlowe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "europe",
+   "area": "Geography",
+   "subject": "World Geography",
+   "prompt": "Name a sovereign state in Europe.",
+   "answers": [
+    {
+     "name": "France",
+     "tier": "broad"
+    },
+    {
+     "name": "Germany",
+     "tier": "broad"
+    },
+    {
+     "name": "Italy",
+     "tier": "broad"
+    },
+    {
+     "name": "Spain",
+     "tier": "broad"
+    },
+    {
+     "name": "United Kingdom",
+     "tier": "broad",
+     "aliases": [
+      "uk",
+      "britain",
+      "great britain"
+     ]
+    },
+    {
+     "name": "Russia",
+     "tier": "broad"
+    },
+    {
+     "name": "Greece",
+     "tier": "broad"
+    },
+    {
+     "name": "Ireland",
+     "tier": "broad"
+    },
+    {
+     "name": "Portugal",
+     "tier": "medium"
+    },
+    {
+     "name": "Netherlands",
+     "tier": "medium",
+     "aliases": [
+      "holland"
+     ]
+    },
+    {
+     "name": "Belgium",
+     "tier": "medium"
+    },
+    {
+     "name": "Switzerland",
+     "tier": "medium"
+    },
+    {
+     "name": "Austria",
+     "tier": "medium"
+    },
+    {
+     "name": "Poland",
+     "tier": "medium"
+    },
+    {
+     "name": "Sweden",
+     "tier": "medium"
+    },
+    {
+     "name": "Norway",
+     "tier": "medium"
+    },
+    {
+     "name": "Denmark",
+     "tier": "medium"
+    },
+    {
+     "name": "Finland",
+     "tier": "medium"
+    },
+    {
+     "name": "Iceland",
+     "tier": "medium"
+    },
+    {
+     "name": "Ukraine",
+     "tier": "medium"
+    },
+    {
+     "name": "Hungary",
+     "tier": "medium"
+    },
+    {
+     "name": "Czech Republic",
+     "tier": "medium",
+     "aliases": [
+      "czechia"
+     ]
+    },
+    {
+     "name": "Romania",
+     "tier": "medium"
+    },
+    {
+     "name": "Croatia",
+     "tier": "medium"
+    },
+    {
+     "name": "Turkey",
+     "tier": "medium",
+     "aliases": [
+      "turkiye"
+     ]
+    },
+    {
+     "name": "Luxembourg",
+     "tier": "niche"
+    },
+    {
+     "name": "Liechtenstein",
+     "tier": "niche"
+    },
+    {
+     "name": "Monaco",
+     "tier": "niche"
+    },
+    {
+     "name": "San Marino",
+     "tier": "niche"
+    },
+    {
+     "name": "Vatican City",
+     "tier": "niche",
+     "aliases": [
+      "vatican",
+      "holy see"
+     ]
+    },
+    {
+     "name": "Andorra",
+     "tier": "niche"
+    },
+    {
+     "name": "Malta",
+     "tier": "niche"
+    },
+    {
+     "name": "Slovakia",
+     "tier": "niche"
+    },
+    {
+     "name": "Slovenia",
+     "tier": "niche"
+    },
+    {
+     "name": "Bulgaria",
+     "tier": "niche"
+    },
+    {
+     "name": "Serbia",
+     "tier": "niche"
+    },
+    {
+     "name": "Montenegro",
+     "tier": "niche"
+    },
+    {
+     "name": "Bosnia and Herzegovina",
+     "tier": "niche",
+     "aliases": [
+      "bosnia"
+     ]
+    },
+    {
+     "name": "North Macedonia",
+     "tier": "niche",
+     "aliases": [
+      "macedonia"
+     ]
+    },
+    {
+     "name": "Albania",
+     "tier": "niche"
+    },
+    {
+     "name": "Kosovo",
+     "tier": "niche"
+    },
+    {
+     "name": "Moldova",
+     "tier": "niche"
+    },
+    {
+     "name": "Belarus",
+     "tier": "niche"
+    },
+    {
+     "name": "Lithuania",
+     "tier": "niche"
+    },
+    {
+     "name": "Latvia",
+     "tier": "niche"
+    },
+    {
+     "name": "Estonia",
+     "tier": "niche"
+    },
+    {
+     "name": "Georgia",
+     "tier": "niche"
+    },
+    {
+     "name": "Armenia",
+     "tier": "niche"
+    },
+    {
+     "name": "Azerbaijan",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyprus",
+     "tier": "niche"
+    },
+    {
+     "name": "Kazakhstan",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "asia",
+   "area": "Geography",
+   "subject": "World Geography",
+   "prompt": "Name a sovereign state in Asia.",
+   "answers": [
+    {
+     "name": "China",
+     "tier": "broad"
+    },
+    {
+     "name": "Japan",
+     "tier": "broad"
+    },
+    {
+     "name": "India",
+     "tier": "broad"
+    },
+    {
+     "name": "South Korea",
+     "tier": "broad",
+     "aliases": [
+      "korea"
+     ]
+    },
+    {
+     "name": "Vietnam",
+     "tier": "broad"
+    },
+    {
+     "name": "Thailand",
+     "tier": "broad"
+    },
+    {
+     "name": "Indonesia",
+     "tier": "broad"
+    },
+    {
+     "name": "Philippines",
+     "tier": "broad"
+    },
+    {
+     "name": "Pakistan",
+     "tier": "broad"
+    },
+    {
+     "name": "North Korea",
+     "tier": "medium"
+    },
+    {
+     "name": "Malaysia",
+     "tier": "medium"
+    },
+    {
+     "name": "Singapore",
+     "tier": "medium"
+    },
+    {
+     "name": "Bangladesh",
+     "tier": "medium"
+    },
+    {
+     "name": "Nepal",
+     "tier": "medium"
+    },
+    {
+     "name": "Sri Lanka",
+     "tier": "medium"
+    },
+    {
+     "name": "Afghanistan",
+     "tier": "medium"
+    },
+    {
+     "name": "Iran",
+     "tier": "medium"
+    },
+    {
+     "name": "Iraq",
+     "tier": "medium"
+    },
+    {
+     "name": "Saudi Arabia",
+     "tier": "medium"
+    },
+    {
+     "name": "Israel",
+     "tier": "medium"
+    },
+    {
+     "name": "Mongolia",
+     "tier": "medium"
+    },
+    {
+     "name": "Cambodia",
+     "tier": "medium"
+    },
+    {
+     "name": "Myanmar",
+     "tier": "medium",
+     "aliases": [
+      "burma"
+     ]
+    },
+    {
+     "name": "Taiwan",
+     "tier": "medium"
+    },
+    {
+     "name": "Syria",
+     "tier": "medium"
+    },
+    {
+     "name": "Jordan",
+     "tier": "medium"
+    },
+    {
+     "name": "Lebanon",
+     "tier": "medium"
+    },
+    {
+     "name": "Qatar",
+     "tier": "medium"
+    },
+    {
+     "name": "United Arab Emirates",
+     "tier": "medium",
+     "aliases": [
+      "uae"
+     ]
+    },
+    {
+     "name": "Laos",
+     "tier": "niche"
+    },
+    {
+     "name": "Bhutan",
+     "tier": "niche"
+    },
+    {
+     "name": "Brunei",
+     "tier": "niche"
+    },
+    {
+     "name": "Timor-Leste",
+     "tier": "niche",
+     "aliases": [
+      "east timor"
+     ]
+    },
+    {
+     "name": "Maldives",
+     "tier": "niche"
+    },
+    {
+     "name": "Kuwait",
+     "tier": "niche"
+    },
+    {
+     "name": "Bahrain",
+     "tier": "niche"
+    },
+    {
+     "name": "Oman",
+     "tier": "niche"
+    },
+    {
+     "name": "Yemen",
+     "tier": "niche"
+    },
+    {
+     "name": "Uzbekistan",
+     "tier": "niche"
+    },
+    {
+     "name": "Turkmenistan",
+     "tier": "niche"
+    },
+    {
+     "name": "Tajikistan",
+     "tier": "niche"
+    },
+    {
+     "name": "Kyrgyzstan",
+     "tier": "niche"
+    },
+    {
+     "name": "Kazakhstan",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "mythology",
+   "area": "English",
+   "subject": "Classical Mythology",
+   "prompt": "Name a deity of Greek or Roman mythology.",
+   "answers": [
+    {
+     "name": "Zeus",
+     "tier": "broad"
+    },
+    {
+     "name": "Poseidon",
+     "tier": "broad"
+    },
+    {
+     "name": "Hades",
+     "tier": "broad"
+    },
+    {
+     "name": "Athena",
+     "tier": "broad"
+    },
+    {
+     "name": "Apollo",
+     "tier": "broad"
+    },
+    {
+     "name": "Aphrodite",
+     "tier": "broad"
+    },
+    {
+     "name": "Ares",
+     "tier": "broad"
+    },
+    {
+     "name": "Hermes",
+     "tier": "broad"
+    },
+    {
+     "name": "Jupiter",
+     "tier": "broad"
+    },
+    {
+     "name": "Venus",
+     "tier": "broad"
+    },
+    {
+     "name": "Mars",
+     "tier": "broad"
+    },
+    {
+     "name": "Neptune",
+     "tier": "broad"
+    },
+    {
+     "name": "Hera",
+     "tier": "medium"
+    },
+    {
+     "name": "Artemis",
+     "tier": "medium"
+    },
+    {
+     "name": "Demeter",
+     "tier": "medium"
+    },
+    {
+     "name": "Dionysus",
+     "tier": "medium",
+     "aliases": [
+      "dionysos"
+     ]
+    },
+    {
+     "name": "Hephaestus",
+     "tier": "medium"
+    },
+    {
+     "name": "Hestia",
+     "tier": "medium"
+    },
+    {
+     "name": "Persephone",
+     "tier": "medium"
+    },
+    {
+     "name": "Eros",
+     "tier": "medium"
+    },
+    {
+     "name": "Cupid",
+     "tier": "medium"
+    },
+    {
+     "name": "Minerva",
+     "tier": "medium"
+    },
+    {
+     "name": "Juno",
+     "tier": "medium"
+    },
+    {
+     "name": "Mercury",
+     "tier": "medium"
+    },
+    {
+     "name": "Pluto",
+     "tier": "medium"
+    },
+    {
+     "name": "Diana",
+     "tier": "medium"
+    },
+    {
+     "name": "Vulcan",
+     "tier": "medium"
+    },
+    {
+     "name": "Bacchus",
+     "tier": "medium"
+    },
+    {
+     "name": "Ceres",
+     "tier": "medium"
+    },
+    {
+     "name": "Saturn",
+     "tier": "medium"
+    },
+    {
+     "name": "Cronus",
+     "tier": "medium",
+     "aliases": [
+      "kronos"
+     ]
+    },
+    {
+     "name": "Gaia",
+     "tier": "medium",
+     "aliases": [
+      "gaea"
+     ]
+    },
+    {
+     "name": "Nike",
+     "tier": "medium"
+    },
+    {
+     "name": "Pan",
+     "tier": "medium"
+    },
+    {
+     "name": "Uranus",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhea",
+     "tier": "niche"
+    },
+    {
+     "name": "Hecate",
+     "tier": "niche",
+     "aliases": [
+      "hekate"
+     ]
+    },
+    {
+     "name": "Hypnos",
+     "tier": "niche"
+    },
+    {
+     "name": "Thanatos",
+     "tier": "niche"
+    },
+    {
+     "name": "Nemesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Helios",
+     "tier": "niche"
+    },
+    {
+     "name": "Selene",
+     "tier": "niche"
+    },
+    {
+     "name": "Eos",
+     "tier": "niche"
+    },
+    {
+     "name": "Iris",
+     "tier": "niche"
+    },
+    {
+     "name": "Hebe",
+     "tier": "niche"
+    },
+    {
+     "name": "Asclepius",
+     "tier": "niche"
+    },
+    {
+     "name": "Tyche",
+     "tier": "niche"
+    },
+    {
+     "name": "Nyx",
+     "tier": "niche"
+    },
+    {
+     "name": "Erebus",
+     "tier": "niche"
+    },
+    {
+     "name": "Chaos",
+     "tier": "niche"
+    },
+    {
+     "name": "Janus",
+     "tier": "niche"
+    },
+    {
+     "name": "Vesta",
+     "tier": "niche"
+    },
+    {
+     "name": "Fortuna",
+     "tier": "niche"
+    },
+    {
+     "name": "Aurora",
+     "tier": "niche"
+    },
+    {
+     "name": "Somnus",
+     "tier": "niche"
+    },
+    {
+     "name": "Faunus",
+     "tier": "niche"
+    },
+    {
+     "name": "Bellona",
+     "tier": "niche"
+    },
+    {
+     "name": "Proserpina",
+     "tier": "niche"
+    },
+    {
+     "name": "Terminus",
+     "tier": "niche"
+    },
+    {
+     "name": "Quirinus",
+     "tier": "niche"
+    },
+    {
+     "name": "Morpheus",
+     "tier": "niche"
+    },
+    {
+     "name": "Prometheus",
+     "tier": "niche"
+    },
+    {
+     "name": "Atlas",
+     "tier": "niche"
+    },
+    {
+     "name": "Oceanus",
+     "tier": "niche"
+    },
+    {
+     "name": "Themis",
+     "tier": "niche"
+    },
+    {
+     "name": "Mnemosyne",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyperion",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "poetry",
+   "area": "English",
+   "subject": "Poetics",
+   "prompt": "Name a poetic form or meter.",
+   "answers": [
+    {
+     "name": "Haiku",
+     "tier": "broad"
+    },
+    {
+     "name": "Sonnet",
+     "tier": "broad"
+    },
+    {
+     "name": "Limerick",
+     "tier": "broad"
+    },
+    {
+     "name": "Free verse",
+     "tier": "broad"
+    },
+    {
+     "name": "Ballad",
+     "tier": "broad"
+    },
+    {
+     "name": "Ode",
+     "tier": "broad"
+    },
+    {
+     "name": "Iambic pentameter",
+     "tier": "medium"
+    },
+    {
+     "name": "Villanelle",
+     "tier": "medium"
+    },
+    {
+     "name": "Elegy",
+     "tier": "medium"
+    },
+    {
+     "name": "Epic",
+     "tier": "medium"
+    },
+    {
+     "name": "Couplet",
+     "tier": "medium"
+    },
+    {
+     "name": "Quatrain",
+     "tier": "medium"
+    },
+    {
+     "name": "Blank verse",
+     "tier": "medium"
+    },
+    {
+     "name": "Acrostic",
+     "tier": "medium"
+    },
+    {
+     "name": "Sestina",
+     "tier": "medium"
+    },
+    {
+     "name": "Cinquain",
+     "tier": "medium"
+    },
+    {
+     "name": "Tanka",
+     "tier": "medium"
+    },
+    {
+     "name": "Epigram",
+     "tier": "medium"
+    },
+    {
+     "name": "Terza rima",
+     "tier": "niche"
+    },
+    {
+     "name": "Ghazal",
+     "tier": "niche"
+    },
+    {
+     "name": "Pantoum",
+     "tier": "niche"
+    },
+    {
+     "name": "Rondeau",
+     "tier": "niche"
+    },
+    {
+     "name": "Triolet",
+     "tier": "niche"
+    },
+    {
+     "name": "Ottava rima",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhyme royal",
+     "tier": "niche"
+    },
+    {
+     "name": "Spenserian stanza",
+     "tier": "niche"
+    },
+    {
+     "name": "Dactylic hexameter",
+     "tier": "niche"
+    },
+    {
+     "name": "Trochaic tetrameter",
+     "tier": "niche"
+    },
+    {
+     "name": "Anapestic tetrameter",
+     "tier": "niche"
+    },
+    {
+     "name": "Alexandrine",
+     "tier": "niche"
+    },
+    {
+     "name": "Heroic couplet",
+     "tier": "niche"
+    },
+    {
+     "name": "Sapphic stanza",
+     "tier": "niche"
+    },
+    {
+     "name": "Ballade",
+     "tier": "niche"
+    },
+    {
+     "name": "Rondel",
+     "tier": "niche"
+    },
+    {
+     "name": "Canzone",
+     "tier": "niche"
+    },
+    {
+     "name": "Concrete poetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Prose poem",
+     "tier": "niche"
+    },
+    {
+     "name": "Dramatic monologue",
+     "tier": "niche"
+    },
+    {
+     "name": "Aubade",
+     "tier": "niche"
+    },
+    {
+     "name": "Pastoral",
+     "tier": "niche"
+    },
+    {
+     "name": "Renga",
+     "tier": "niche"
+    },
+    {
+     "name": "Clerihew",
+     "tier": "niche"
+    },
+    {
+     "name": "Ekphrasis",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "branches-math",
+   "area": "Math",
+   "subject": "Mathematical Fields",
+   "prompt": "Name a branch or field of mathematics.",
+   "answers": [
+    {
+     "name": "Algebra",
+     "tier": "broad"
+    },
+    {
+     "name": "Geometry",
+     "tier": "broad"
+    },
+    {
+     "name": "Calculus",
+     "tier": "broad"
+    },
+    {
+     "name": "Statistics",
+     "tier": "broad"
+    },
+    {
+     "name": "Trigonometry",
+     "tier": "broad"
+    },
+    {
+     "name": "Arithmetic",
+     "tier": "broad"
+    },
+    {
+     "name": "Probability",
+     "tier": "medium"
+    },
+    {
+     "name": "Number theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Linear algebra",
+     "tier": "medium"
+    },
+    {
+     "name": "Topology",
+     "tier": "medium"
+    },
+    {
+     "name": "Discrete mathematics",
+     "tier": "medium"
+    },
+    {
+     "name": "Differential equations",
+     "tier": "medium"
+    },
+    {
+     "name": "Logic",
+     "tier": "medium",
+     "aliases": [
+      "mathematical logic"
+     ]
+    },
+    {
+     "name": "Set theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Combinatorics",
+     "tier": "medium"
+    },
+    {
+     "name": "Game theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Graph theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Abstract algebra",
+     "tier": "niche"
+    },
+    {
+     "name": "Real analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Complex analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Functional analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Differential geometry",
+     "tier": "niche"
+    },
+    {
+     "name": "Algebraic geometry",
+     "tier": "niche"
+    },
+    {
+     "name": "Category theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Group theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Knot theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Measure theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Numerical analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Chaos theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Fractal geometry",
+     "tier": "niche"
+    },
+    {
+     "name": "Representation theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Homological algebra",
+     "tier": "niche"
+    },
+    {
+     "name": "Ergodic theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Operations research",
+     "tier": "niche"
+    },
+    {
+     "name": "Cryptography",
+     "tier": "niche"
+    },
+    {
+     "name": "Information theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Dynamical systems",
+     "tier": "niche"
+    },
+    {
+     "name": "Harmonic analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Model theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Projective geometry",
+     "tier": "niche"
+    },
+    {
+     "name": "Tensor calculus",
+     "tier": "niche"
+    },
+    {
+     "name": "Stochastic calculus",
+     "tier": "niche"
+    },
+    {
+     "name": "Euclidean geometry",
+     "tier": "niche"
+    },
+    {
+     "name": "Non-Euclidean geometry",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "composers",
+   "area": "History",
+   "subject": "Music History",
+   "prompt": "Name a composer of the Baroque, Classical or Romantic era.",
+   "answers": [
+    {
+     "name": "Mozart",
+     "tier": "broad",
+     "aliases": [
+      "wolfgang amadeus mozart"
+     ]
+    },
+    {
+     "name": "Beethoven",
+     "tier": "broad",
+     "aliases": [
+      "ludwig van beethoven"
+     ]
+    },
+    {
+     "name": "Bach",
+     "tier": "broad",
+     "aliases": [
+      "johann sebastian bach",
+      "js bach"
+     ]
+    },
+    {
+     "name": "Chopin",
+     "tier": "broad"
+    },
+    {
+     "name": "Tchaikovsky",
+     "tier": "broad"
+    },
+    {
+     "name": "Vivaldi",
+     "tier": "medium"
+    },
+    {
+     "name": "Handel",
+     "tier": "medium"
+    },
+    {
+     "name": "Haydn",
+     "tier": "medium"
+    },
+    {
+     "name": "Schubert",
+     "tier": "medium"
+    },
+    {
+     "name": "Brahms",
+     "tier": "medium"
+    },
+    {
+     "name": "Wagner",
+     "tier": "medium"
+    },
+    {
+     "name": "Verdi",
+     "tier": "medium"
+    },
+    {
+     "name": "Liszt",
+     "tier": "medium"
+    },
+    {
+     "name": "Mendelssohn",
+     "tier": "medium"
+    },
+    {
+     "name": "Schumann",
+     "tier": "medium",
+     "aliases": [
+      "robert schumann"
+     ]
+    },
+    {
+     "name": "Dvorak",
+     "tier": "medium"
+    },
+    {
+     "name": "Puccini",
+     "tier": "medium"
+    },
+    {
+     "name": "Rossini",
+     "tier": "medium"
+    },
+    {
+     "name": "Debussy",
+     "tier": "medium"
+    },
+    {
+     "name": "Telemann",
+     "tier": "niche"
+    },
+    {
+     "name": "Purcell",
+     "tier": "niche"
+    },
+    {
+     "name": "Corelli",
+     "tier": "niche"
+    },
+    {
+     "name": "Scarlatti",
+     "tier": "niche"
+    },
+    {
+     "name": "Monteverdi",
+     "tier": "niche"
+    },
+    {
+     "name": "Rameau",
+     "tier": "niche"
+    },
+    {
+     "name": "Gluck",
+     "tier": "niche"
+    },
+    {
+     "name": "Clementi",
+     "tier": "niche"
+    },
+    {
+     "name": "Boccherini",
+     "tier": "niche"
+    },
+    {
+     "name": "Berlioz",
+     "tier": "niche"
+    },
+    {
+     "name": "Bizet",
+     "tier": "niche"
+    },
+    {
+     "name": "Grieg",
+     "tier": "niche"
+    },
+    {
+     "name": "Saint-Saens",
+     "tier": "niche"
+    },
+    {
+     "name": "Bruckner",
+     "tier": "niche"
+    },
+    {
+     "name": "Mahler",
+     "tier": "niche"
+    },
+    {
+     "name": "Rachmaninoff",
+     "tier": "niche"
+    },
+    {
+     "name": "Mussorgsky",
+     "tier": "niche"
+    },
+    {
+     "name": "Rimsky-Korsakov",
+     "tier": "niche"
+    },
+    {
+     "name": "Borodin",
+     "tier": "niche"
+    },
+    {
+     "name": "Smetana",
+     "tier": "niche"
+    },
+    {
+     "name": "Sibelius",
+     "tier": "niche"
+    },
+    {
+     "name": "Faure",
+     "tier": "niche"
+    },
+    {
+     "name": "Franck",
+     "tier": "niche"
+    },
+    {
+     "name": "Paganini",
+     "tier": "niche"
+    },
+    {
+     "name": "Bellini",
+     "tier": "niche"
+    },
+    {
+     "name": "Donizetti",
+     "tier": "niche"
+    },
+    {
+     "name": "Weber",
+     "tier": "niche",
+     "aliases": [
+      "carl maria von weber"
+     ]
+    },
+    {
+     "name": "Elgar",
+     "tier": "niche"
+    },
+    {
+     "name": "Clara Schumann",
+     "tier": "niche"
+    },
+    {
+     "name": "Fanny Mendelssohn",
+     "tier": "niche"
+    },
+    {
+     "name": "Offenbach",
+     "tier": "niche"
+    },
+    {
+     "name": "Massenet",
+     "tier": "niche"
+    },
+    {
+     "name": "Gounod",
+     "tier": "niche"
+    },
+    {
+     "name": "Pachelbel",
+     "tier": "niche"
+    },
+    {
+     "name": "Couperin",
+     "tier": "niche"
+    },
+    {
+     "name": "Lully",
+     "tier": "niche"
+    },
+    {
+     "name": "Albinoni",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "painters",
+   "area": "History",
+   "subject": "Art History",
+   "prompt": "Name a painter from the history of Western art.",
+   "answers": [
+    {
+     "name": "Picasso",
+     "tier": "broad",
+     "aliases": [
+      "pablo picasso"
+     ]
+    },
+    {
+     "name": "Van Gogh",
+     "tier": "broad",
+     "aliases": [
+      "vincent van gogh"
+     ]
+    },
+    {
+     "name": "Monet",
+     "tier": "broad",
+     "aliases": [
+      "claude monet"
+     ]
+    },
+    {
+     "name": "Rembrandt",
+     "tier": "broad"
+    },
+    {
+     "name": "Leonardo da Vinci",
+     "tier": "broad",
+     "aliases": [
+      "da vinci"
+     ]
+    },
+    {
+     "name": "Michelangelo",
+     "tier": "broad"
+    },
+    {
+     "name": "Dali",
+     "tier": "medium",
+     "aliases": [
+      "salvador dali"
+     ]
+    },
+    {
+     "name": "Frida Kahlo",
+     "tier": "medium",
+     "aliases": [
+      "kahlo"
+     ]
+    },
+    {
+     "name": "Matisse",
+     "tier": "medium"
+    },
+    {
+     "name": "Cezanne",
+     "tier": "medium"
+    },
+    {
+     "name": "Renoir",
+     "tier": "medium"
+    },
+    {
+     "name": "Degas",
+     "tier": "medium"
+    },
+    {
+     "name": "Vermeer",
+     "tier": "medium"
+    },
+    {
+     "name": "Warhol",
+     "tier": "medium",
+     "aliases": [
+      "andy warhol"
+     ]
+    },
+    {
+     "name": "Pollock",
+     "tier": "medium",
+     "aliases": [
+      "jackson pollock"
+     ]
+    },
+    {
+     "name": "Klimt",
+     "tier": "medium"
+    },
+    {
+     "name": "Munch",
+     "tier": "medium",
+     "aliases": [
+      "edvard munch"
+     ]
+    },
+    {
+     "name": "Goya",
+     "tier": "medium"
+    },
+    {
+     "name": "Caravaggio",
+     "tier": "medium"
+    },
+    {
+     "name": "Raphael",
+     "tier": "medium"
+    },
+    {
+     "name": "Botticelli",
+     "tier": "medium"
+    },
+    {
+     "name": "Manet",
+     "tier": "medium"
+    },
+    {
+     "name": "Magritte",
+     "tier": "medium"
+    },
+    {
+     "name": "Georgia O'Keeffe",
+     "tier": "medium",
+     "aliases": [
+      "okeeffe",
+      "georgia okeeffe"
+     ]
+    },
+    {
+     "name": "Seurat",
+     "tier": "niche"
+    },
+    {
+     "name": "Gauguin",
+     "tier": "niche"
+    },
+    {
+     "name": "Toulouse-Lautrec",
+     "tier": "niche",
+     "aliases": [
+      "toulouse lautrec"
+     ]
+    },
+    {
+     "name": "Rubens",
+     "tier": "niche"
+    },
+    {
+     "name": "Velazquez",
+     "tier": "niche"
+    },
+    {
+     "name": "El Greco",
+     "tier": "niche"
+    },
+    {
+     "name": "Titian",
+     "tier": "niche"
+    },
+    {
+     "name": "Turner",
+     "tier": "niche",
+     "aliases": [
+      "jmw turner"
+     ]
+    },
+    {
+     "name": "Constable",
+     "tier": "niche"
+    },
+    {
+     "name": "Delacroix",
+     "tier": "niche"
+    },
+    {
+     "name": "Gericault",
+     "tier": "niche"
+    },
+    {
+     "name": "Courbet",
+     "tier": "niche"
+    },
+    {
+     "name": "Ingres",
+     "tier": "niche"
+    },
+    {
+     "name": "Kandinsky",
+     "tier": "niche"
+    },
+    {
+     "name": "Mondrian",
+     "tier": "niche"
+    },
+    {
+     "name": "Rothko",
+     "tier": "niche"
+    },
+    {
+     "name": "Hopper",
+     "tier": "niche",
+     "aliases": [
+      "edward hopper"
+     ]
+    },
+    {
+     "name": "Whistler",
+     "tier": "niche"
+    },
+    {
+     "name": "Sargent",
+     "tier": "niche",
+     "aliases": [
+      "john singer sargent"
+     ]
+    },
+    {
+     "name": "Basquiat",
+     "tier": "niche"
+    },
+    {
+     "name": "Hokusai",
+     "tier": "niche"
+    },
+    {
+     "name": "Caspar David Friedrich",
+     "tier": "niche",
+     "aliases": [
+      "friedrich"
+     ]
+    },
+    {
+     "name": "Bruegel",
+     "tier": "niche",
+     "aliases": [
+      "brueghel"
+     ]
+    },
+    {
+     "name": "Van Eyck",
+     "tier": "niche",
+     "aliases": [
+      "jan van eyck"
+     ]
+    },
+    {
+     "name": "Durer",
+     "tier": "niche"
+    },
+    {
+     "name": "Holbein",
+     "tier": "niche"
+    },
+    {
+     "name": "Artemisia Gentileschi",
+     "tier": "niche",
+     "aliases": [
+      "gentileschi"
+     ]
+    },
+    {
+     "name": "Fragonard",
+     "tier": "niche"
+    },
+    {
+     "name": "Watteau",
+     "tier": "niche"
+    },
+    {
+     "name": "Chagall",
+     "tier": "niche"
+    },
+    {
+     "name": "Miro",
+     "tier": "niche"
+    },
+    {
+     "name": "Klee",
+     "tier": "niche"
+    },
+    {
+     "name": "Modigliani",
+     "tier": "niche"
+    },
+    {
+     "name": "Pissarro",
+     "tier": "niche"
+    },
+    {
+     "name": "Morisot",
+     "tier": "niche",
+     "aliases": [
+      "berthe morisot"
+     ]
+    },
+    {
+     "name": "Cassatt",
+     "tier": "niche",
+     "aliases": [
+      "mary cassatt"
+     ]
+    },
+    {
+     "name": "Schiele",
+     "tier": "niche"
+    },
+    {
+     "name": "Bosch",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "languages",
+   "area": "English",
+   "subject": "Linguistics",
+   "prompt": "Name a language of the Indo-European family.",
+   "answers": [
+    {
+     "name": "English",
+     "tier": "broad"
+    },
+    {
+     "name": "Spanish",
+     "tier": "broad"
+    },
+    {
+     "name": "French",
+     "tier": "broad"
+    },
+    {
+     "name": "German",
+     "tier": "broad"
+    },
+    {
+     "name": "Italian",
+     "tier": "broad"
+    },
+    {
+     "name": "Portuguese",
+     "tier": "broad"
+    },
+    {
+     "name": "Russian",
+     "tier": "broad"
+    },
+    {
+     "name": "Hindi",
+     "tier": "broad"
+    },
+    {
+     "name": "Dutch",
+     "tier": "medium"
+    },
+    {
+     "name": "Greek",
+     "tier": "medium"
+    },
+    {
+     "name": "Polish",
+     "tier": "medium"
+    },
+    {
+     "name": "Swedish",
+     "tier": "medium"
+    },
+    {
+     "name": "Norwegian",
+     "tier": "medium"
+    },
+    {
+     "name": "Danish",
+     "tier": "medium"
+    },
+    {
+     "name": "Ukrainian",
+     "tier": "medium"
+    },
+    {
+     "name": "Czech",
+     "tier": "medium"
+    },
+    {
+     "name": "Romanian",
+     "tier": "medium"
+    },
+    {
+     "name": "Persian",
+     "tier": "medium",
+     "aliases": [
+      "farsi"
+     ]
+    },
+    {
+     "name": "Urdu",
+     "tier": "medium"
+    },
+    {
+     "name": "Bengali",
+     "tier": "medium"
+    },
+    {
+     "name": "Punjabi",
+     "tier": "medium"
+    },
+    {
+     "name": "Latin",
+     "tier": "medium"
+    },
+    {
+     "name": "Irish",
+     "tier": "medium",
+     "aliases": [
+      "irish gaelic"
+     ]
+    },
+    {
+     "name": "Welsh",
+     "tier": "medium"
+    },
+    {
+     "name": "Icelandic",
+     "tier": "medium"
+    },
+    {
+     "name": "Sanskrit",
+     "tier": "medium"
+    },
+    {
+     "name": "Catalan",
+     "tier": "niche"
+    },
+    {
+     "name": "Galician",
+     "tier": "niche"
+    },
+    {
+     "name": "Occitan",
+     "tier": "niche"
+    },
+    {
+     "name": "Romansh",
+     "tier": "niche"
+    },
+    {
+     "name": "Sardinian",
+     "tier": "niche"
+    },
+    {
+     "name": "Afrikaans",
+     "tier": "niche"
+    },
+    {
+     "name": "Yiddish",
+     "tier": "niche"
+    },
+    {
+     "name": "Frisian",
+     "tier": "niche"
+    },
+    {
+     "name": "Faroese",
+     "tier": "niche"
+    },
+    {
+     "name": "Luxembourgish",
+     "tier": "niche"
+    },
+    {
+     "name": "Slovak",
+     "tier": "niche"
+    },
+    {
+     "name": "Slovene",
+     "tier": "niche",
+     "aliases": [
+      "slovenian"
+     ]
+    },
+    {
+     "name": "Croatian",
+     "tier": "niche"
+    },
+    {
+     "name": "Serbian",
+     "tier": "niche"
+    },
+    {
+     "name": "Bosnian",
+     "tier": "niche"
+    },
+    {
+     "name": "Bulgarian",
+     "tier": "niche"
+    },
+    {
+     "name": "Macedonian",
+     "tier": "niche"
+    },
+    {
+     "name": "Belarusian",
+     "tier": "niche"
+    },
+    {
+     "name": "Lithuanian",
+     "tier": "niche"
+    },
+    {
+     "name": "Latvian",
+     "tier": "niche"
+    },
+    {
+     "name": "Albanian",
+     "tier": "niche"
+    },
+    {
+     "name": "Armenian",
+     "tier": "niche"
+    },
+    {
+     "name": "Kurdish",
+     "tier": "niche"
+    },
+    {
+     "name": "Pashto",
+     "tier": "niche"
+    },
+    {
+     "name": "Marathi",
+     "tier": "niche"
+    },
+    {
+     "name": "Gujarati",
+     "tier": "niche"
+    },
+    {
+     "name": "Nepali",
+     "tier": "niche"
+    },
+    {
+     "name": "Sinhala",
+     "tier": "niche"
+    },
+    {
+     "name": "Scottish Gaelic",
+     "tier": "niche"
+    },
+    {
+     "name": "Breton",
+     "tier": "niche"
+    },
+    {
+     "name": "Cornish",
+     "tier": "niche"
+    },
+    {
+     "name": "Manx",
+     "tier": "niche"
+    },
+    {
+     "name": "Old Norse",
+     "tier": "niche"
+    },
+    {
+     "name": "Gothic",
+     "tier": "niche"
+    },
+    {
+     "name": "Tocharian",
+     "tier": "niche"
+    },
+    {
+     "name": "Hittite",
+     "tier": "niche"
+    },
+    {
+     "name": "Avestan",
+     "tier": "niche"
+    },
+    {
+     "name": "Pali",
+     "tier": "niche"
+    },
+    {
+     "name": "Romani",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "constellations",
+   "area": "Science",
+   "subject": "Astronomy",
+   "prompt": "Name one of the 88 recognized constellations.",
+   "answers": [
+    {
+     "name": "Orion",
+     "tier": "broad"
+    },
+    {
+     "name": "Ursa Major",
+     "tier": "broad",
+     "aliases": [
+      "great bear"
+     ]
+    },
+    {
+     "name": "Ursa Minor",
+     "tier": "broad",
+     "aliases": [
+      "little bear"
+     ]
+    },
+    {
+     "name": "Leo",
+     "tier": "broad"
+    },
+    {
+     "name": "Scorpius",
+     "tier": "broad",
+     "aliases": [
+      "scorpio"
+     ]
+    },
+    {
+     "name": "Taurus",
+     "tier": "broad"
+    },
+    {
+     "name": "Gemini",
+     "tier": "broad"
+    },
+    {
+     "name": "Cassiopeia",
+     "tier": "broad"
+    },
+    {
+     "name": "Aries",
+     "tier": "medium"
+    },
+    {
+     "name": "Cancer",
+     "tier": "medium"
+    },
+    {
+     "name": "Virgo",
+     "tier": "medium"
+    },
+    {
+     "name": "Libra",
+     "tier": "medium"
+    },
+    {
+     "name": "Sagittarius",
+     "tier": "medium"
+    },
+    {
+     "name": "Capricornus",
+     "tier": "medium",
+     "aliases": [
+      "capricorn"
+     ]
+    },
+    {
+     "name": "Aquarius",
+     "tier": "medium"
+    },
+    {
+     "name": "Pisces",
+     "tier": "medium"
+    },
+    {
+     "name": "Andromeda",
+     "tier": "medium"
+    },
+    {
+     "name": "Perseus",
+     "tier": "medium"
+    },
+    {
+     "name": "Pegasus",
+     "tier": "medium"
+    },
+    {
+     "name": "Cygnus",
+     "tier": "medium"
+    },
+    {
+     "name": "Lyra",
+     "tier": "medium"
+    },
+    {
+     "name": "Draco",
+     "tier": "medium"
+    },
+    {
+     "name": "Hercules",
+     "tier": "medium"
+    },
+    {
+     "name": "Canis Major",
+     "tier": "medium"
+    },
+    {
+     "name": "Canis Minor",
+     "tier": "medium"
+    },
+    {
+     "name": "Crux",
+     "tier": "medium",
+     "aliases": [
+      "southern cross"
+     ]
+    },
+    {
+     "name": "Aquila",
+     "tier": "medium"
+    },
+    {
+     "name": "Centaurus",
+     "tier": "medium"
+    },
+    {
+     "name": "Ophiuchus",
+     "tier": "medium"
+    },
+    {
+     "name": "Cepheus",
+     "tier": "niche"
+    },
+    {
+     "name": "Auriga",
+     "tier": "niche"
+    },
+    {
+     "name": "Bootes",
+     "tier": "niche"
+    },
+    {
+     "name": "Corona Borealis",
+     "tier": "niche"
+    },
+    {
+     "name": "Corona Australis",
+     "tier": "niche"
+    },
+    {
+     "name": "Delphinus",
+     "tier": "niche"
+    },
+    {
+     "name": "Eridanus",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydra",
+     "tier": "niche"
+    },
+    {
+     "name": "Lepus",
+     "tier": "niche"
+    },
+    {
+     "name": "Lupus",
+     "tier": "niche"
+    },
+    {
+     "name": "Monoceros",
+     "tier": "niche"
+    },
+    {
+     "name": "Serpens",
+     "tier": "niche"
+    },
+    {
+     "name": "Sagitta",
+     "tier": "niche"
+    },
+    {
+     "name": "Vulpecula",
+     "tier": "niche"
+    },
+    {
+     "name": "Camelopardalis",
+     "tier": "niche"
+    },
+    {
+     "name": "Carina",
+     "tier": "niche"
+    },
+    {
+     "name": "Puppis",
+     "tier": "niche"
+    },
+    {
+     "name": "Vela",
+     "tier": "niche"
+    },
+    {
+     "name": "Pyxis",
+     "tier": "niche"
+    },
+    {
+     "name": "Antlia",
+     "tier": "niche"
+    },
+    {
+     "name": "Ara",
+     "tier": "niche"
+    },
+    {
+     "name": "Caelum",
+     "tier": "niche"
+    },
+    {
+     "name": "Chamaeleon",
+     "tier": "niche"
+    },
+    {
+     "name": "Circinus",
+     "tier": "niche"
+    },
+    {
+     "name": "Columba",
+     "tier": "niche"
+    },
+    {
+     "name": "Coma Berenices",
+     "tier": "niche"
+    },
+    {
+     "name": "Corvus",
+     "tier": "niche"
+    },
+    {
+     "name": "Crater",
+     "tier": "niche"
+    },
+    {
+     "name": "Dorado",
+     "tier": "niche"
+    },
+    {
+     "name": "Equuleus",
+     "tier": "niche"
+    },
+    {
+     "name": "Fornax",
+     "tier": "niche"
+    },
+    {
+     "name": "Grus",
+     "tier": "niche"
+    },
+    {
+     "name": "Horologium",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrus",
+     "tier": "niche"
+    },
+    {
+     "name": "Indus",
+     "tier": "niche"
+    },
+    {
+     "name": "Lacerta",
+     "tier": "niche"
+    },
+    {
+     "name": "Leo Minor",
+     "tier": "niche"
+    },
+    {
+     "name": "Lynx",
+     "tier": "niche"
+    },
+    {
+     "name": "Mensa",
+     "tier": "niche"
+    },
+    {
+     "name": "Microscopium",
+     "tier": "niche"
+    },
+    {
+     "name": "Musca",
+     "tier": "niche"
+    },
+    {
+     "name": "Norma",
+     "tier": "niche"
+    },
+    {
+     "name": "Octans",
+     "tier": "niche"
+    },
+    {
+     "name": "Pavo",
+     "tier": "niche"
+    },
+    {
+     "name": "Phoenix",
+     "tier": "niche"
+    },
+    {
+     "name": "Pictor",
+     "tier": "niche"
+    },
+    {
+     "name": "Piscis Austrinus",
+     "tier": "niche"
+    },
+    {
+     "name": "Reticulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Sculptor",
+     "tier": "niche"
+    },
+    {
+     "name": "Scutum",
+     "tier": "niche"
+    },
+    {
+     "name": "Sextans",
+     "tier": "niche"
+    },
+    {
+     "name": "Telescopium",
+     "tier": "niche"
+    },
+    {
+     "name": "Triangulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Triangulum Australe",
+     "tier": "niche"
+    },
+    {
+     "name": "Tucana",
+     "tier": "niche"
+    },
+    {
+     "name": "Volans",
+     "tier": "niche"
+    },
+    {
+     "name": "Canes Venatici",
+     "tier": "niche"
+    },
+    {
+     "name": "Cetus",
+     "tier": "niche"
+    },
+    {
+     "name": "Apus",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "solids",
+   "area": "Math",
+   "subject": "Solid Geometry",
+   "prompt": "Name a three-dimensional geometric solid.",
+   "answers": [
+    {
+     "name": "Cube",
+     "tier": "broad"
+    },
+    {
+     "name": "Sphere",
+     "tier": "broad"
+    },
+    {
+     "name": "Cylinder",
+     "tier": "broad"
+    },
+    {
+     "name": "Cone",
+     "tier": "broad"
+    },
+    {
+     "name": "Pyramid",
+     "tier": "broad"
+    },
+    {
+     "name": "Prism",
+     "tier": "broad"
+    },
+    {
+     "name": "Rectangular prism",
+     "tier": "medium",
+     "aliases": [
+      "cuboid"
+     ]
+    },
+    {
+     "name": "Triangular prism",
+     "tier": "medium"
+    },
+    {
+     "name": "Tetrahedron",
+     "tier": "medium"
+    },
+    {
+     "name": "Octahedron",
+     "tier": "medium"
+    },
+    {
+     "name": "Dodecahedron",
+     "tier": "medium"
+    },
+    {
+     "name": "Icosahedron",
+     "tier": "medium"
+    },
+    {
+     "name": "Hemisphere",
+     "tier": "medium"
+    },
+    {
+     "name": "Torus",
+     "tier": "medium"
+    },
+    {
+     "name": "Square pyramid",
+     "tier": "medium"
+    },
+    {
+     "name": "Pentagonal prism",
+     "tier": "medium"
+    },
+    {
+     "name": "Hexagonal prism",
+     "tier": "medium"
+    },
+    {
+     "name": "Ellipsoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Paraboloid",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyperboloid",
+     "tier": "niche"
+    },
+    {
+     "name": "Frustum",
+     "tier": "niche"
+    },
+    {
+     "name": "Truncated icosahedron",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuboctahedron",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhombicuboctahedron",
+     "tier": "niche"
+    },
+    {
+     "name": "Icosidodecahedron",
+     "tier": "niche"
+    },
+    {
+     "name": "Antiprism",
+     "tier": "niche"
+    },
+    {
+     "name": "Parallelepiped",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhombohedron",
+     "tier": "niche"
+    },
+    {
+     "name": "Spheroid",
+     "tier": "niche"
+    },
+    {
+     "name": "Oblate spheroid",
+     "tier": "niche"
+    },
+    {
+     "name": "Prolate spheroid",
+     "tier": "niche"
+    },
+    {
+     "name": "Truncated octahedron",
+     "tier": "niche"
+    },
+    {
+     "name": "Snub cube",
+     "tier": "niche"
+    },
+    {
+     "name": "Stellated dodecahedron",
+     "tier": "niche"
+    },
+    {
+     "name": "Bipyramid",
+     "tier": "niche",
+     "aliases": [
+      "dipyramid"
+     ]
+    },
+    {
+     "name": "Wedge",
+     "tier": "niche"
+    },
+    {
+     "name": "Tesseract",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "number-types",
+   "area": "Math",
+   "subject": "Number Theory",
+   "prompt": "Name a type of number or number set.",
+   "answers": [
+    {
+     "name": "Even",
+     "tier": "broad"
+    },
+    {
+     "name": "Odd",
+     "tier": "broad"
+    },
+    {
+     "name": "Prime",
+     "tier": "broad"
+    },
+    {
+     "name": "Whole number",
+     "tier": "broad",
+     "aliases": [
+      "whole numbers"
+     ]
+    },
+    {
+     "name": "Fraction",
+     "tier": "broad",
+     "aliases": [
+      "fractions"
+     ]
+    },
+    {
+     "name": "Decimal",
+     "tier": "broad",
+     "aliases": [
+      "decimals"
+     ]
+    },
+    {
+     "name": "Integer",
+     "tier": "medium",
+     "aliases": [
+      "integers"
+     ]
+    },
+    {
+     "name": "Rational",
+     "tier": "medium",
+     "aliases": [
+      "rational number",
+      "rational numbers"
+     ]
+    },
+    {
+     "name": "Irrational",
+     "tier": "medium",
+     "aliases": [
+      "irrational number",
+      "irrational numbers"
+     ]
+    },
+    {
+     "name": "Real",
+     "tier": "medium",
+     "aliases": [
+      "real number",
+      "real numbers"
+     ]
+    },
+    {
+     "name": "Natural number",
+     "tier": "medium",
+     "aliases": [
+      "natural numbers"
+     ]
+    },
+    {
+     "name": "Composite",
+     "tier": "medium",
+     "aliases": [
+      "composite number"
+     ]
+    },
+    {
+     "name": "Negative number",
+     "tier": "medium",
+     "aliases": [
+      "negative numbers"
+     ]
+    },
+    {
+     "name": "Square number",
+     "tier": "medium",
+     "aliases": [
+      "perfect square"
+     ]
+    },
+    {
+     "name": "Imaginary number",
+     "tier": "medium",
+     "aliases": [
+      "imaginary numbers"
+     ]
+    },
+    {
+     "name": "Complex number",
+     "tier": "medium",
+     "aliases": [
+      "complex numbers"
+     ]
+    },
+    {
+     "name": "Transcendental",
+     "tier": "niche",
+     "aliases": [
+      "transcendental number"
+     ]
+    },
+    {
+     "name": "Algebraic number",
+     "tier": "niche"
+    },
+    {
+     "name": "Perfect number",
+     "tier": "niche"
+    },
+    {
+     "name": "Triangular number",
+     "tier": "niche"
+    },
+    {
+     "name": "Fibonacci number",
+     "tier": "niche"
+    },
+    {
+     "name": "Mersenne prime",
+     "tier": "niche"
+    },
+    {
+     "name": "Twin prime",
+     "tier": "niche",
+     "aliases": [
+      "twin primes"
+     ]
+    },
+    {
+     "name": "Abundant number",
+     "tier": "niche"
+    },
+    {
+     "name": "Deficient number",
+     "tier": "niche"
+    },
+    {
+     "name": "Amicable number",
+     "tier": "niche",
+     "aliases": [
+      "amicable numbers"
+     ]
+    },
+    {
+     "name": "Cube number",
+     "tier": "niche",
+     "aliases": [
+      "perfect cube"
+     ]
+    },
+    {
+     "name": "Gaussian integer",
+     "tier": "niche"
+    },
+    {
+     "name": "Quaternion",
+     "tier": "niche",
+     "aliases": [
+      "quaternions"
+     ]
+    },
+    {
+     "name": "Surreal number",
+     "tier": "niche",
+     "aliases": [
+      "surreal numbers"
+     ]
+    },
+    {
+     "name": "Hyperreal number",
+     "tier": "niche"
+    },
+    {
+     "name": "Catalan number",
+     "tier": "niche"
+    },
+    {
+     "name": "Palindromic number",
+     "tier": "niche"
+    },
+    {
+     "name": "Repunit",
+     "tier": "niche"
+    },
+    {
+     "name": "Sophie Germain prime",
+     "tier": "niche"
+    },
+    {
+     "name": "Hexadecimal",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "statistics",
+   "area": "Math",
+   "subject": "Statistics & Probability",
+   "prompt": "Name a term from statistics or probability.",
+   "answers": [
+    {
+     "name": "Mean",
+     "tier": "broad",
+     "aliases": [
+      "average"
+     ]
+    },
+    {
+     "name": "Median",
+     "tier": "broad"
+    },
+    {
+     "name": "Mode",
+     "tier": "broad"
+    },
+    {
+     "name": "Range",
+     "tier": "broad"
+    },
+    {
+     "name": "Graph",
+     "tier": "broad"
+    },
+    {
+     "name": "Probability",
+     "tier": "broad"
+    },
+    {
+     "name": "Percent",
+     "tier": "broad",
+     "aliases": [
+      "percentage"
+     ]
+    },
+    {
+     "name": "Standard deviation",
+     "tier": "medium"
+    },
+    {
+     "name": "Variance",
+     "tier": "medium"
+    },
+    {
+     "name": "Outlier",
+     "tier": "medium"
+    },
+    {
+     "name": "Sample",
+     "tier": "medium"
+    },
+    {
+     "name": "Population",
+     "tier": "medium"
+    },
+    {
+     "name": "Histogram",
+     "tier": "medium"
+    },
+    {
+     "name": "Scatter plot",
+     "tier": "medium",
+     "aliases": [
+      "scatterplot"
+     ]
+    },
+    {
+     "name": "Correlation",
+     "tier": "medium"
+    },
+    {
+     "name": "Quartile",
+     "tier": "medium",
+     "aliases": [
+      "quartiles"
+     ]
+    },
+    {
+     "name": "Box plot",
+     "tier": "medium",
+     "aliases": [
+      "box and whisker plot"
+     ]
+    },
+    {
+     "name": "Bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Normal distribution",
+     "tier": "medium",
+     "aliases": [
+      "bell curve"
+     ]
+    },
+    {
+     "name": "Margin of error",
+     "tier": "medium"
+    },
+    {
+     "name": "Frequency",
+     "tier": "medium"
+    },
+    {
+     "name": "Regression",
+     "tier": "niche"
+    },
+    {
+     "name": "Z-score",
+     "tier": "niche",
+     "aliases": [
+      "z score"
+     ]
+    },
+    {
+     "name": "P-value",
+     "tier": "niche",
+     "aliases": [
+      "p value"
+     ]
+    },
+    {
+     "name": "Null hypothesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Confidence interval",
+     "tier": "niche"
+    },
+    {
+     "name": "Interquartile range",
+     "tier": "niche",
+     "aliases": [
+      "iqr"
+     ]
+    },
+    {
+     "name": "Skewness",
+     "tier": "niche",
+     "aliases": [
+      "skew"
+     ]
+    },
+    {
+     "name": "Kurtosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Binomial distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Poisson distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Expected value",
+     "tier": "niche"
+    },
+    {
+     "name": "Chi-square",
+     "tier": "niche",
+     "aliases": [
+      "chi squared"
+     ]
+    },
+    {
+     "name": "T-test",
+     "tier": "niche",
+     "aliases": [
+      "t test"
+     ]
+    },
+    {
+     "name": "Standard error",
+     "tier": "niche"
+    },
+    {
+     "name": "Bayes theorem",
+     "tier": "niche",
+     "aliases": [
+      "bayes"
+     ]
+    },
+    {
+     "name": "Central limit theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Covariance",
+     "tier": "niche"
+    },
+    {
+     "name": "Residual",
+     "tier": "niche"
+    },
+    {
+     "name": "Stratified sample",
+     "tier": "niche",
+     "aliases": [
+      "stratified sampling"
+     ]
+    },
+    {
+     "name": "Type I error",
+     "tier": "niche"
+    },
+    {
+     "name": "Type II error",
+     "tier": "niche"
+    },
+    {
+     "name": "Degrees of freedom",
+     "tier": "niche"
+    },
+    {
+     "name": "Percentile",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "theorems",
+   "area": "Math",
+   "subject": "Mathematical Proof",
+   "prompt": "Name a famous theorem, law, or conjecture in mathematics.",
+   "answers": [
+    {
+     "name": "Pythagorean theorem",
+     "tier": "broad",
+     "aliases": [
+      "pythagoras theorem",
+      "pythagoras"
+     ]
+    },
+    {
+     "name": "Fermat's Last Theorem",
+     "tier": "broad",
+     "aliases": [
+      "fermats last theorem"
+     ]
+    },
+    {
+     "name": "Fundamental theorem of calculus",
+     "tier": "medium"
+    },
+    {
+     "name": "Fundamental theorem of arithmetic",
+     "tier": "medium"
+    },
+    {
+     "name": "Fundamental theorem of algebra",
+     "tier": "medium"
+    },
+    {
+     "name": "Riemann hypothesis",
+     "tier": "medium"
+    },
+    {
+     "name": "Goldbach conjecture",
+     "tier": "medium",
+     "aliases": [
+      "goldbachs conjecture"
+     ]
+    },
+    {
+     "name": "Four color theorem",
+     "tier": "medium",
+     "aliases": [
+      "four colour theorem"
+     ]
+    },
+    {
+     "name": "Law of sines",
+     "tier": "medium"
+    },
+    {
+     "name": "Law of cosines",
+     "tier": "medium"
+    },
+    {
+     "name": "Binomial theorem",
+     "tier": "medium"
+    },
+    {
+     "name": "Mean value theorem",
+     "tier": "medium"
+    },
+    {
+     "name": "Intermediate value theorem",
+     "tier": "medium"
+    },
+    {
+     "name": "Euler's formula",
+     "tier": "medium",
+     "aliases": [
+      "eulers formula"
+     ]
+    },
+    {
+     "name": "Godel's incompleteness theorems",
+     "tier": "niche",
+     "aliases": [
+      "godels incompleteness theorem",
+      "incompleteness theorem"
+     ]
+    },
+    {
+     "name": "Poincare conjecture",
+     "tier": "niche"
+    },
+    {
+     "name": "Collatz conjecture",
+     "tier": "niche"
+    },
+    {
+     "name": "Twin prime conjecture",
+     "tier": "niche"
+    },
+    {
+     "name": "Pigeonhole principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Bayes' theorem",
+     "tier": "niche",
+     "aliases": [
+      "bayes theorem"
+     ]
+    },
+    {
+     "name": "Green's theorem",
+     "tier": "niche",
+     "aliases": [
+      "greens theorem"
+     ]
+    },
+    {
+     "name": "Stokes' theorem",
+     "tier": "niche",
+     "aliases": [
+      "stokes theorem"
+     ]
+    },
+    {
+     "name": "Divergence theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Rolle's theorem",
+     "tier": "niche",
+     "aliases": [
+      "rolles theorem"
+     ]
+    },
+    {
+     "name": "Squeeze theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "De Moivre's theorem",
+     "tier": "niche",
+     "aliases": [
+      "de moivres theorem"
+     ]
+    },
+    {
+     "name": "Wilson's theorem",
+     "tier": "niche",
+     "aliases": [
+      "wilsons theorem"
+     ]
+    },
+    {
+     "name": "Chinese remainder theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Fermat's little theorem",
+     "tier": "niche",
+     "aliases": [
+      "fermats little theorem"
+     ]
+    },
+    {
+     "name": "Thales' theorem",
+     "tier": "niche",
+     "aliases": [
+      "thales theorem"
+     ]
+    },
+    {
+     "name": "Ceva's theorem",
+     "tier": "niche",
+     "aliases": [
+      "cevas theorem"
+     ]
+    },
+    {
+     "name": "Brouwer fixed-point theorem",
+     "tier": "niche",
+     "aliases": [
+      "brouwer fixed point theorem"
+     ]
+    },
+    {
+     "name": "Prime number theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Hairy ball theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Ptolemy's theorem",
+     "tier": "niche",
+     "aliases": [
+      "ptolemys theorem"
+     ]
+    },
+    {
+     "name": "Noether's theorem",
+     "tier": "niche",
+     "aliases": [
+      "noethers theorem"
+     ]
+    },
+    {
+     "name": "Central limit theorem",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "organs",
+   "area": "Science",
+   "subject": "Human Biology",
+   "prompt": "Name an organ of the human body.",
+   "answers": [
+    {
+     "name": "Heart",
+     "tier": "broad"
+    },
+    {
+     "name": "Brain",
+     "tier": "broad"
+    },
+    {
+     "name": "Lungs",
+     "tier": "broad",
+     "aliases": [
+      "lung"
+     ]
+    },
+    {
+     "name": "Stomach",
+     "tier": "broad"
+    },
+    {
+     "name": "Liver",
+     "tier": "broad"
+    },
+    {
+     "name": "Skin",
+     "tier": "broad"
+    },
+    {
+     "name": "Kidneys",
+     "tier": "broad",
+     "aliases": [
+      "kidney"
+     ]
+    },
+    {
+     "name": "Pancreas",
+     "tier": "medium"
+    },
+    {
+     "name": "Spleen",
+     "tier": "medium"
+    },
+    {
+     "name": "Gallbladder",
+     "tier": "medium"
+    },
+    {
+     "name": "Small intestine",
+     "tier": "medium"
+    },
+    {
+     "name": "Large intestine",
+     "tier": "medium",
+     "aliases": [
+      "colon"
+     ]
+    },
+    {
+     "name": "Bladder",
+     "tier": "medium",
+     "aliases": [
+      "urinary bladder"
+     ]
+    },
+    {
+     "name": "Esophagus",
+     "tier": "medium"
+    },
+    {
+     "name": "Appendix",
+     "tier": "medium"
+    },
+    {
+     "name": "Thyroid",
+     "tier": "medium",
+     "aliases": [
+      "thyroid gland"
+     ]
+    },
+    {
+     "name": "Tongue",
+     "tier": "medium"
+    },
+    {
+     "name": "Eyes",
+     "tier": "medium",
+     "aliases": [
+      "eye"
+     ]
+    },
+    {
+     "name": "Uterus",
+     "tier": "medium"
+    },
+    {
+     "name": "Ovaries",
+     "tier": "medium",
+     "aliases": [
+      "ovary"
+     ]
+    },
+    {
+     "name": "Testes",
+     "tier": "medium",
+     "aliases": [
+      "testicles"
+     ]
+    },
+    {
+     "name": "Thymus",
+     "tier": "niche"
+    },
+    {
+     "name": "Adrenal glands",
+     "tier": "niche",
+     "aliases": [
+      "adrenal gland"
+     ]
+    },
+    {
+     "name": "Pituitary gland",
+     "tier": "niche",
+     "aliases": [
+      "pituitary"
+     ]
+    },
+    {
+     "name": "Pineal gland",
+     "tier": "niche",
+     "aliases": [
+      "pineal"
+     ]
+    },
+    {
+     "name": "Hypothalamus",
+     "tier": "niche"
+    },
+    {
+     "name": "Larynx",
+     "tier": "niche",
+     "aliases": [
+      "voice box"
+     ]
+    },
+    {
+     "name": "Pharynx",
+     "tier": "niche"
+    },
+    {
+     "name": "Trachea",
+     "tier": "niche",
+     "aliases": [
+      "windpipe"
+     ]
+    },
+    {
+     "name": "Diaphragm",
+     "tier": "niche"
+    },
+    {
+     "name": "Duodenum",
+     "tier": "niche"
+    },
+    {
+     "name": "Ileum",
+     "tier": "niche"
+    },
+    {
+     "name": "Jejunum",
+     "tier": "niche"
+    },
+    {
+     "name": "Cecum",
+     "tier": "niche"
+    },
+    {
+     "name": "Rectum",
+     "tier": "niche"
+    },
+    {
+     "name": "Prostate",
+     "tier": "niche"
+    },
+    {
+     "name": "Parathyroid glands",
+     "tier": "niche",
+     "aliases": [
+      "parathyroid"
+     ]
+    },
+    {
+     "name": "Tonsils",
+     "tier": "niche",
+     "aliases": [
+      "tonsil"
+     ]
+    },
+    {
+     "name": "Cochlea",
+     "tier": "niche"
+    },
+    {
+     "name": "Cerebellum",
+     "tier": "niche"
+    },
+    {
+     "name": "Medulla oblongata",
+     "tier": "niche"
+    },
+    {
+     "name": "Ureter",
+     "tier": "niche",
+     "aliases": [
+      "ureters"
+     ]
+    },
+    {
+     "name": "Urethra",
+     "tier": "niche"
+    },
+    {
+     "name": "Mesentery",
+     "tier": "niche"
+    },
+    {
+     "name": "Lymph nodes",
+     "tier": "niche",
+     "aliases": [
+      "lymph node"
+     ]
+    },
+    {
+     "name": "Bone marrow",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "physicists",
+   "area": "Science",
+   "subject": "History of Science",
+   "prompt": "Name a scientist known for a major discovery or theory.",
+   "answers": [
+    {
+     "name": "Albert Einstein",
+     "tier": "broad",
+     "aliases": [
+      "einstein"
+     ]
+    },
+    {
+     "name": "Isaac Newton",
+     "tier": "broad",
+     "aliases": [
+      "newton"
+     ]
+    },
+    {
+     "name": "Charles Darwin",
+     "tier": "broad",
+     "aliases": [
+      "darwin"
+     ]
+    },
+    {
+     "name": "Marie Curie",
+     "tier": "broad",
+     "aliases": [
+      "curie"
+     ]
+    },
+    {
+     "name": "Galileo Galilei",
+     "tier": "broad",
+     "aliases": [
+      "galileo"
+     ]
+    },
+    {
+     "name": "Nikola Tesla",
+     "tier": "medium",
+     "aliases": [
+      "tesla"
+     ]
+    },
+    {
+     "name": "Stephen Hawking",
+     "tier": "medium",
+     "aliases": [
+      "hawking"
+     ]
+    },
+    {
+     "name": "Gregor Mendel",
+     "tier": "medium",
+     "aliases": [
+      "mendel"
+     ]
+    },
+    {
+     "name": "Louis Pasteur",
+     "tier": "medium",
+     "aliases": [
+      "pasteur"
+     ]
+    },
+    {
+     "name": "Johannes Kepler",
+     "tier": "medium",
+     "aliases": [
+      "kepler"
+     ]
+    },
+    {
+     "name": "Niels Bohr",
+     "tier": "medium",
+     "aliases": [
+      "bohr"
+     ]
+    },
+    {
+     "name": "Michael Faraday",
+     "tier": "medium",
+     "aliases": [
+      "faraday"
+     ]
+    },
+    {
+     "name": "Dmitri Mendeleev",
+     "tier": "medium",
+     "aliases": [
+      "mendeleev"
+     ]
+    },
+    {
+     "name": "Rosalind Franklin",
+     "tier": "medium",
+     "aliases": [
+      "rosalind franklin"
+     ]
+    },
+    {
+     "name": "Alexander Fleming",
+     "tier": "medium",
+     "aliases": [
+      "fleming"
+     ]
+    },
+    {
+     "name": "Edwin Hubble",
+     "tier": "medium",
+     "aliases": [
+      "hubble"
+     ]
+    },
+    {
+     "name": "Richard Feynman",
+     "tier": "medium",
+     "aliases": [
+      "feynman"
+     ]
+    },
+    {
+     "name": "Max Planck",
+     "tier": "niche",
+     "aliases": [
+      "planck"
+     ]
+    },
+    {
+     "name": "Werner Heisenberg",
+     "tier": "niche",
+     "aliases": [
+      "heisenberg"
+     ]
+    },
+    {
+     "name": "Erwin Schrodinger",
+     "tier": "niche",
+     "aliases": [
+      "schrodinger"
+     ]
+    },
+    {
+     "name": "Paul Dirac",
+     "tier": "niche",
+     "aliases": [
+      "dirac"
+     ]
+    },
+    {
+     "name": "James Clerk Maxwell",
+     "tier": "niche",
+     "aliases": [
+      "maxwell"
+     ]
+    },
+    {
+     "name": "Ernest Rutherford",
+     "tier": "niche",
+     "aliases": [
+      "rutherford"
+     ]
+    },
+    {
+     "name": "J. J. Thomson",
+     "tier": "niche",
+     "aliases": [
+      "jj thomson",
+      "thomson"
+     ]
+    },
+    {
+     "name": "Enrico Fermi",
+     "tier": "niche",
+     "aliases": [
+      "fermi"
+     ]
+    },
+    {
+     "name": "Lise Meitner",
+     "tier": "niche",
+     "aliases": [
+      "meitner"
+     ]
+    },
+    {
+     "name": "Antoine Lavoisier",
+     "tier": "niche",
+     "aliases": [
+      "lavoisier"
+     ]
+    },
+    {
+     "name": "Robert Boyle",
+     "tier": "niche",
+     "aliases": [
+      "boyle"
+     ]
+    },
+    {
+     "name": "Robert Hooke",
+     "tier": "niche",
+     "aliases": [
+      "hooke"
+     ]
+    },
+    {
+     "name": "Antonie van Leeuwenhoek",
+     "tier": "niche",
+     "aliases": [
+      "leeuwenhoek",
+      "van leeuwenhoek"
+     ]
+    },
+    {
+     "name": "Carl Linnaeus",
+     "tier": "niche",
+     "aliases": [
+      "linnaeus"
+     ]
+    },
+    {
+     "name": "Alfred Wegener",
+     "tier": "niche",
+     "aliases": [
+      "wegener"
+     ]
+    },
+    {
+     "name": "Barbara McClintock",
+     "tier": "niche",
+     "aliases": [
+      "mcclintock"
+     ]
+    },
+    {
+     "name": "Chien-Shiung Wu",
+     "tier": "niche",
+     "aliases": [
+      "chien shiung wu"
+     ]
+    },
+    {
+     "name": "Emmy Noether",
+     "tier": "niche",
+     "aliases": [
+      "noether"
+     ]
+    },
+    {
+     "name": "Tycho Brahe",
+     "tier": "niche",
+     "aliases": [
+      "brahe"
+     ]
+    },
+    {
+     "name": "Christiaan Huygens",
+     "tier": "niche",
+     "aliases": [
+      "huygens"
+     ]
+    },
+    {
+     "name": "Amedeo Avogadro",
+     "tier": "niche",
+     "aliases": [
+      "avogadro"
+     ]
+    },
+    {
+     "name": "John Dalton",
+     "tier": "niche",
+     "aliases": [
+      "dalton"
+     ]
+    },
+    {
+     "name": "Henri Becquerel",
+     "tier": "niche",
+     "aliases": [
+      "becquerel"
+     ]
+    },
+    {
+     "name": "Alfred Wallace",
+     "tier": "niche",
+     "aliases": [
+      "wallace"
+     ]
+    },
+    {
+     "name": "Rachel Carson",
+     "tier": "niche",
+     "aliases": [
+      "rachel carson"
+     ]
+    },
+    {
+     "name": "Jonas Salk",
+     "tier": "niche",
+     "aliases": [
+      "salk"
+     ]
+    },
+    {
+     "name": "Edward Jenner",
+     "tier": "niche",
+     "aliases": [
+      "jenner"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biomes",
+   "area": "Science",
+   "subject": "Ecology",
+   "prompt": "Name a biome or type of ecosystem.",
+   "answers": [
+    {
+     "name": "Desert",
+     "tier": "broad"
+    },
+    {
+     "name": "Rainforest",
+     "tier": "broad",
+     "aliases": [
+      "tropical rainforest"
+     ]
+    },
+    {
+     "name": "Ocean",
+     "tier": "broad"
+    },
+    {
+     "name": "Forest",
+     "tier": "broad"
+    },
+    {
+     "name": "Grassland",
+     "tier": "broad"
+    },
+    {
+     "name": "Tundra",
+     "tier": "broad"
+    },
+    {
+     "name": "Savanna",
+     "tier": "medium",
+     "aliases": [
+      "savannah"
+     ]
+    },
+    {
+     "name": "Taiga",
+     "tier": "medium",
+     "aliases": [
+      "boreal forest"
+     ]
+    },
+    {
+     "name": "Temperate forest",
+     "tier": "medium",
+     "aliases": [
+      "temperate deciduous forest",
+      "deciduous forest"
+     ]
+    },
+    {
+     "name": "Coral reef",
+     "tier": "medium"
+    },
+    {
+     "name": "Wetland",
+     "tier": "medium",
+     "aliases": [
+      "wetlands"
+     ]
+    },
+    {
+     "name": "Swamp",
+     "tier": "medium"
+    },
+    {
+     "name": "Marsh",
+     "tier": "medium"
+    },
+    {
+     "name": "Prairie",
+     "tier": "medium"
+    },
+    {
+     "name": "Mangrove",
+     "tier": "medium",
+     "aliases": [
+      "mangroves"
+     ]
+    },
+    {
+     "name": "Estuary",
+     "tier": "medium"
+    },
+    {
+     "name": "Chaparral",
+     "tier": "medium"
+    },
+    {
+     "name": "Alpine",
+     "tier": "medium"
+    },
+    {
+     "name": "Steppe",
+     "tier": "niche"
+    },
+    {
+     "name": "Pampas",
+     "tier": "niche"
+    },
+    {
+     "name": "Bog",
+     "tier": "niche"
+    },
+    {
+     "name": "Fen",
+     "tier": "niche"
+    },
+    {
+     "name": "Kelp forest",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrothermal vent",
+     "tier": "niche"
+    },
+    {
+     "name": "Cloud forest",
+     "tier": "niche"
+    },
+    {
+     "name": "Temperate rainforest",
+     "tier": "niche"
+    },
+    {
+     "name": "Montane grassland",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar ice",
+     "tier": "niche",
+     "aliases": [
+      "ice cap"
+     ]
+    },
+    {
+     "name": "Deep sea",
+     "tier": "niche",
+     "aliases": [
+      "abyssal zone"
+     ]
+    },
+    {
+     "name": "Intertidal zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Seagrass meadow",
+     "tier": "niche"
+    },
+    {
+     "name": "Salt marsh",
+     "tier": "niche"
+    },
+    {
+     "name": "Xeric shrubland",
+     "tier": "niche"
+    },
+    {
+     "name": "Riparian zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Littoral zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Benthic zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Pelagic zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Moorland",
+     "tier": "niche",
+     "aliases": [
+      "heath"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wars",
+   "area": "History",
+   "subject": "Military History",
+   "prompt": "Name a war or major conflict from world history.",
+   "answers": [
+    {
+     "name": "World War I",
+     "tier": "broad",
+     "aliases": [
+      "world war 1",
+      "ww1",
+      "first world war",
+      "great war"
+     ]
+    },
+    {
+     "name": "World War II",
+     "tier": "broad",
+     "aliases": [
+      "world war 2",
+      "ww2",
+      "second world war"
+     ]
+    },
+    {
+     "name": "Civil War",
+     "tier": "broad",
+     "aliases": [
+      "american civil war"
+     ]
+    },
+    {
+     "name": "Revolutionary War",
+     "tier": "broad",
+     "aliases": [
+      "american revolution",
+      "american revolutionary war"
+     ]
+    },
+    {
+     "name": "Vietnam War",
+     "tier": "broad"
+    },
+    {
+     "name": "Korean War",
+     "tier": "broad"
+    },
+    {
+     "name": "Cold War",
+     "tier": "medium"
+    },
+    {
+     "name": "War of 1812",
+     "tier": "medium"
+    },
+    {
+     "name": "Hundred Years' War",
+     "tier": "medium",
+     "aliases": [
+      "hundred years war"
+     ]
+    },
+    {
+     "name": "Napoleonic Wars",
+     "tier": "medium"
+    },
+    {
+     "name": "Crusades",
+     "tier": "medium"
+    },
+    {
+     "name": "Peloponnesian War",
+     "tier": "medium"
+    },
+    {
+     "name": "Punic Wars",
+     "tier": "medium"
+    },
+    {
+     "name": "Gulf War",
+     "tier": "medium",
+     "aliases": [
+      "persian gulf war"
+     ]
+    },
+    {
+     "name": "Spanish-American War",
+     "tier": "medium",
+     "aliases": [
+      "spanish american war"
+     ]
+    },
+    {
+     "name": "Mexican-American War",
+     "tier": "medium",
+     "aliases": [
+      "mexican american war"
+     ]
+    },
+    {
+     "name": "French Revolution",
+     "tier": "medium"
+    },
+    {
+     "name": "Iraq War",
+     "tier": "medium"
+    },
+    {
+     "name": "Thirty Years' War",
+     "tier": "niche",
+     "aliases": [
+      "thirty years war"
+     ]
+    },
+    {
+     "name": "Seven Years' War",
+     "tier": "niche",
+     "aliases": [
+      "seven years war",
+      "french and indian war"
+     ]
+    },
+    {
+     "name": "Wars of the Roses",
+     "tier": "niche"
+    },
+    {
+     "name": "Crimean War",
+     "tier": "niche"
+    },
+    {
+     "name": "Boer War",
+     "tier": "niche",
+     "aliases": [
+      "boer wars"
+     ]
+    },
+    {
+     "name": "Opium Wars",
+     "tier": "niche",
+     "aliases": [
+      "opium war"
+     ]
+    },
+    {
+     "name": "Franco-Prussian War",
+     "tier": "niche",
+     "aliases": [
+      "franco prussian war"
+     ]
+    },
+    {
+     "name": "Russo-Japanese War",
+     "tier": "niche",
+     "aliases": [
+      "russo japanese war"
+     ]
+    },
+    {
+     "name": "Spanish Civil War",
+     "tier": "niche"
+    },
+    {
+     "name": "Taiping Rebellion",
+     "tier": "niche"
+    },
+    {
+     "name": "Greco-Persian Wars",
+     "tier": "niche",
+     "aliases": [
+      "persian wars"
+     ]
+    },
+    {
+     "name": "Trojan War",
+     "tier": "niche"
+    },
+    {
+     "name": "War of the Spanish Succession",
+     "tier": "niche"
+    },
+    {
+     "name": "Falklands War",
+     "tier": "niche"
+    },
+    {
+     "name": "Six-Day War",
+     "tier": "niche",
+     "aliases": [
+      "six day war"
+     ]
+    },
+    {
+     "name": "Yom Kippur War",
+     "tier": "niche"
+    },
+    {
+     "name": "Iran-Iraq War",
+     "tier": "niche",
+     "aliases": [
+      "iran iraq war"
+     ]
+    },
+    {
+     "name": "Boxer Rebellion",
+     "tier": "niche"
+    },
+    {
+     "name": "Sino-Japanese War",
+     "tier": "niche",
+     "aliases": [
+      "sino japanese war"
+     ]
+    },
+    {
+     "name": "Bosnian War",
+     "tier": "niche"
+    },
+    {
+     "name": "Hundred Days War",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "empires",
+   "area": "History",
+   "subject": "World History",
+   "prompt": "Name an empire from world history.",
+   "answers": [
+    {
+     "name": "Roman Empire",
+     "tier": "broad",
+     "aliases": [
+      "rome",
+      "roman"
+     ]
+    },
+    {
+     "name": "British Empire",
+     "tier": "broad",
+     "aliases": [
+      "british"
+     ]
+    },
+    {
+     "name": "Ottoman Empire",
+     "tier": "broad",
+     "aliases": [
+      "ottoman",
+      "ottomans"
+     ]
+    },
+    {
+     "name": "Mongol Empire",
+     "tier": "broad",
+     "aliases": [
+      "mongol",
+      "mongols"
+     ]
+    },
+    {
+     "name": "Egyptian Empire",
+     "tier": "broad",
+     "aliases": [
+      "egypt",
+      "ancient egypt"
+     ]
+    },
+    {
+     "name": "Persian Empire",
+     "tier": "medium",
+     "aliases": [
+      "persia",
+      "achaemenid empire"
+     ]
+    },
+    {
+     "name": "Byzantine Empire",
+     "tier": "medium",
+     "aliases": [
+      "byzantine"
+     ]
+    },
+    {
+     "name": "Aztec Empire",
+     "tier": "medium",
+     "aliases": [
+      "aztec",
+      "aztecs"
+     ]
+    },
+    {
+     "name": "Inca Empire",
+     "tier": "medium",
+     "aliases": [
+      "inca",
+      "incas"
+     ]
+    },
+    {
+     "name": "Holy Roman Empire",
+     "tier": "medium"
+    },
+    {
+     "name": "Mughal Empire",
+     "tier": "medium",
+     "aliases": [
+      "mughal",
+      "mughals"
+     ]
+    },
+    {
+     "name": "Russian Empire",
+     "tier": "medium"
+    },
+    {
+     "name": "Spanish Empire",
+     "tier": "medium"
+    },
+    {
+     "name": "Han dynasty",
+     "tier": "medium",
+     "aliases": [
+      "han empire"
+     ]
+    },
+    {
+     "name": "Qing dynasty",
+     "tier": "medium",
+     "aliases": [
+      "qing empire"
+     ]
+    },
+    {
+     "name": "Macedonian Empire",
+     "tier": "medium",
+     "aliases": [
+      "alexanders empire"
+     ]
+    },
+    {
+     "name": "Mali Empire",
+     "tier": "niche",
+     "aliases": [
+      "mali"
+     ]
+    },
+    {
+     "name": "Songhai Empire",
+     "tier": "niche",
+     "aliases": [
+      "songhai"
+     ]
+    },
+    {
+     "name": "Ghana Empire",
+     "tier": "niche"
+    },
+    {
+     "name": "Maurya Empire",
+     "tier": "niche",
+     "aliases": [
+      "mauryan empire"
+     ]
+    },
+    {
+     "name": "Gupta Empire",
+     "tier": "niche",
+     "aliases": [
+      "gupta"
+     ]
+    },
+    {
+     "name": "Khmer Empire",
+     "tier": "niche",
+     "aliases": [
+      "khmer"
+     ]
+    },
+    {
+     "name": "Assyrian Empire",
+     "tier": "niche",
+     "aliases": [
+      "assyria"
+     ]
+    },
+    {
+     "name": "Babylonian Empire",
+     "tier": "niche",
+     "aliases": [
+      "babylon"
+     ]
+    },
+    {
+     "name": "Akkadian Empire",
+     "tier": "niche",
+     "aliases": [
+      "akkad"
+     ]
+    },
+    {
+     "name": "Hittite Empire",
+     "tier": "niche",
+     "aliases": [
+      "hittites"
+     ]
+    },
+    {
+     "name": "Carthaginian Empire",
+     "tier": "niche",
+     "aliases": [
+      "carthage"
+     ]
+    },
+    {
+     "name": "Sasanian Empire",
+     "tier": "niche",
+     "aliases": [
+      "sassanid empire"
+     ]
+    },
+    {
+     "name": "Umayyad Caliphate",
+     "tier": "niche",
+     "aliases": [
+      "umayyad"
+     ]
+    },
+    {
+     "name": "Abbasid Caliphate",
+     "tier": "niche",
+     "aliases": [
+      "abbasid"
+     ]
+    },
+    {
+     "name": "Austro-Hungarian Empire",
+     "tier": "niche",
+     "aliases": [
+      "austria hungary"
+     ]
+    },
+    {
+     "name": "Portuguese Empire",
+     "tier": "niche"
+    },
+    {
+     "name": "Seljuk Empire",
+     "tier": "niche",
+     "aliases": [
+      "seljuks"
+     ]
+    },
+    {
+     "name": "Timurid Empire",
+     "tier": "niche",
+     "aliases": [
+      "timurid"
+     ]
+    },
+    {
+     "name": "Tang dynasty",
+     "tier": "niche"
+    },
+    {
+     "name": "Ming dynasty",
+     "tier": "niche"
+    },
+    {
+     "name": "Kushan Empire",
+     "tier": "niche"
+    },
+    {
+     "name": "Aksumite Empire",
+     "tier": "niche",
+     "aliases": [
+      "aksum",
+      "axum"
+     ]
+    },
+    {
+     "name": "Benin Empire",
+     "tier": "niche"
+    },
+    {
+     "name": "Ashanti Empire",
+     "tier": "niche",
+     "aliases": [
+      "asante"
+     ]
+    },
+    {
+     "name": "Zulu Kingdom",
+     "tier": "niche",
+     "aliases": [
+      "zulu empire"
+     ]
+    },
+    {
+     "name": "Vijayanagara Empire",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "founders",
+   "area": "History",
+   "subject": "U.S. History",
+   "prompt": "Name a Founding Father or key figure of the American Revolution.",
+   "answers": [
+    {
+     "name": "George Washington",
+     "tier": "broad",
+     "aliases": [
+      "washington"
+     ]
+    },
+    {
+     "name": "Thomas Jefferson",
+     "tier": "broad",
+     "aliases": [
+      "jefferson"
+     ]
+    },
+    {
+     "name": "Benjamin Franklin",
+     "tier": "broad",
+     "aliases": [
+      "ben franklin",
+      "franklin"
+     ]
+    },
+    {
+     "name": "John Adams",
+     "tier": "broad"
+    },
+    {
+     "name": "Alexander Hamilton",
+     "tier": "broad",
+     "aliases": [
+      "hamilton"
+     ]
+    },
+    {
+     "name": "James Madison",
+     "tier": "medium",
+     "aliases": [
+      "madison"
+     ]
+    },
+    {
+     "name": "John Hancock",
+     "tier": "medium",
+     "aliases": [
+      "hancock"
+     ]
+    },
+    {
+     "name": "Samuel Adams",
+     "tier": "medium",
+     "aliases": [
+      "sam adams"
+     ]
+    },
+    {
+     "name": "Paul Revere",
+     "tier": "medium",
+     "aliases": [
+      "revere"
+     ]
+    },
+    {
+     "name": "Patrick Henry",
+     "tier": "medium"
+    },
+    {
+     "name": "John Jay",
+     "tier": "medium"
+    },
+    {
+     "name": "Thomas Paine",
+     "tier": "medium",
+     "aliases": [
+      "paine"
+     ]
+    },
+    {
+     "name": "Marquis de Lafayette",
+     "tier": "medium",
+     "aliases": [
+      "lafayette"
+     ]
+    },
+    {
+     "name": "Abigail Adams",
+     "tier": "medium"
+    },
+    {
+     "name": "Benedict Arnold",
+     "tier": "medium"
+    },
+    {
+     "name": "James Monroe",
+     "tier": "medium"
+    },
+    {
+     "name": "Betsy Ross",
+     "tier": "medium"
+    },
+    {
+     "name": "Gouverneur Morris",
+     "tier": "niche"
+    },
+    {
+     "name": "Roger Sherman",
+     "tier": "niche"
+    },
+    {
+     "name": "George Mason",
+     "tier": "niche"
+    },
+    {
+     "name": "John Dickinson",
+     "tier": "niche"
+    },
+    {
+     "name": "Robert Morris",
+     "tier": "niche"
+    },
+    {
+     "name": "Elbridge Gerry",
+     "tier": "niche",
+     "aliases": [
+      "gerry"
+     ]
+    },
+    {
+     "name": "Charles Carroll",
+     "tier": "niche"
+    },
+    {
+     "name": "Richard Henry Lee",
+     "tier": "niche"
+    },
+    {
+     "name": "Button Gwinnett",
+     "tier": "niche"
+    },
+    {
+     "name": "Nathanael Greene",
+     "tier": "niche",
+     "aliases": [
+      "nathaniel greene"
+     ]
+    },
+    {
+     "name": "Henry Knox",
+     "tier": "niche",
+     "aliases": [
+      "knox"
+     ]
+    },
+    {
+     "name": "Baron von Steuben",
+     "tier": "niche",
+     "aliases": [
+      "von steuben",
+      "steuben"
+     ]
+    },
+    {
+     "name": "Crispus Attucks",
+     "tier": "niche",
+     "aliases": [
+      "attucks"
+     ]
+    },
+    {
+     "name": "Mercy Otis Warren",
+     "tier": "niche"
+    },
+    {
+     "name": "Haym Salomon",
+     "tier": "niche"
+    },
+    {
+     "name": "Caesar Rodney",
+     "tier": "niche"
+    },
+    {
+     "name": "Joseph Warren",
+     "tier": "niche"
+    },
+    {
+     "name": "Nathan Hale",
+     "tier": "niche"
+    },
+    {
+     "name": "John Paul Jones",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethan Allen",
+     "tier": "niche"
+    },
+    {
+     "name": "Peyton Randolph",
+     "tier": "niche"
+    },
+    {
+     "name": "Edmund Randolph",
+     "tier": "niche"
+    },
+    {
+     "name": "Francis Marion",
+     "tier": "niche",
+     "aliases": [
+      "swamp fox"
+     ]
+    },
+    {
+     "name": "Deborah Sampson",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "explorers",
+   "area": "History",
+   "subject": "Age of Exploration",
+   "prompt": "Name an explorer or navigator from history.",
+   "answers": [
+    {
+     "name": "Christopher Columbus",
+     "tier": "broad",
+     "aliases": [
+      "columbus"
+     ]
+    },
+    {
+     "name": "Ferdinand Magellan",
+     "tier": "broad",
+     "aliases": [
+      "magellan"
+     ]
+    },
+    {
+     "name": "Marco Polo",
+     "tier": "broad"
+    },
+    {
+     "name": "Lewis and Clark",
+     "tier": "broad",
+     "aliases": [
+      "lewis",
+      "clark",
+      "meriwether lewis",
+      "william clark"
+     ]
+    },
+    {
+     "name": "Vasco da Gama",
+     "tier": "medium",
+     "aliases": [
+      "da gama"
+     ]
+    },
+    {
+     "name": "Leif Erikson",
+     "tier": "medium",
+     "aliases": [
+      "leif ericson"
+     ]
+    },
+    {
+     "name": "James Cook",
+     "tier": "medium",
+     "aliases": [
+      "captain cook"
+     ]
+    },
+    {
+     "name": "Amerigo Vespucci",
+     "tier": "medium",
+     "aliases": [
+      "vespucci"
+     ]
+    },
+    {
+     "name": "Hernan Cortes",
+     "tier": "medium",
+     "aliases": [
+      "cortes",
+      "cortez"
+     ]
+    },
+    {
+     "name": "Francisco Pizarro",
+     "tier": "medium",
+     "aliases": [
+      "pizarro"
+     ]
+    },
+    {
+     "name": "Henry Hudson",
+     "tier": "medium",
+     "aliases": [
+      "hudson"
+     ]
+    },
+    {
+     "name": "Sacagawea",
+     "tier": "medium"
+    },
+    {
+     "name": "Ponce de Leon",
+     "tier": "medium",
+     "aliases": [
+      "juan ponce de leon"
+     ]
+    },
+    {
+     "name": "Jacques Cartier",
+     "tier": "medium",
+     "aliases": [
+      "cartier"
+     ]
+    },
+    {
+     "name": "Francis Drake",
+     "tier": "medium",
+     "aliases": [
+      "sir francis drake",
+      "drake"
+     ]
+    },
+    {
+     "name": "Ernest Shackleton",
+     "tier": "medium",
+     "aliases": [
+      "shackleton"
+     ]
+    },
+    {
+     "name": "Roald Amundsen",
+     "tier": "medium",
+     "aliases": [
+      "amundsen"
+     ]
+    },
+    {
+     "name": "Bartolomeu Dias",
+     "tier": "niche",
+     "aliases": [
+      "bartholomew dias",
+      "dias"
+     ]
+    },
+    {
+     "name": "Zheng He",
+     "tier": "niche"
+    },
+    {
+     "name": "Ibn Battuta",
+     "tier": "niche"
+    },
+    {
+     "name": "John Cabot",
+     "tier": "niche",
+     "aliases": [
+      "cabot"
+     ]
+    },
+    {
+     "name": "Samuel de Champlain",
+     "tier": "niche",
+     "aliases": [
+      "champlain"
+     ]
+    },
+    {
+     "name": "Hernando de Soto",
+     "tier": "niche",
+     "aliases": [
+      "de soto"
+     ]
+    },
+    {
+     "name": "Vasco Nunez de Balboa",
+     "tier": "niche",
+     "aliases": [
+      "balboa"
+     ]
+    },
+    {
+     "name": "Francisco de Orellana",
+     "tier": "niche",
+     "aliases": [
+      "orellana"
+     ]
+    },
+    {
+     "name": "Abel Tasman",
+     "tier": "niche",
+     "aliases": [
+      "tasman"
+     ]
+    },
+    {
+     "name": "Robert Falcon Scott",
+     "tier": "niche",
+     "aliases": [
+      "scott"
+     ]
+    },
+    {
+     "name": "Matthew Henson",
+     "tier": "niche",
+     "aliases": [
+      "henson"
+     ]
+    },
+    {
+     "name": "Robert Peary",
+     "tier": "niche",
+     "aliases": [
+      "peary"
+     ]
+    },
+    {
+     "name": "David Livingstone",
+     "tier": "niche",
+     "aliases": [
+      "livingstone"
+     ]
+    },
+    {
+     "name": "Henry the Navigator",
+     "tier": "niche"
+    },
+    {
+     "name": "Willem Barentsz",
+     "tier": "niche",
+     "aliases": [
+      "barentsz"
+     ]
+    },
+    {
+     "name": "Giovanni da Verrazzano",
+     "tier": "niche",
+     "aliases": [
+      "verrazzano"
+     ]
+    },
+    {
+     "name": "Francisco Vasquez de Coronado",
+     "tier": "niche",
+     "aliases": [
+      "coronado"
+     ]
+    },
+    {
+     "name": "Juan Sebastian Elcano",
+     "tier": "niche",
+     "aliases": [
+      "elcano"
+     ]
+    },
+    {
+     "name": "Erik the Red",
+     "tier": "niche"
+    },
+    {
+     "name": "Mungo Park",
+     "tier": "niche"
+    },
+    {
+     "name": "Jacques Marquette",
+     "tier": "niche",
+     "aliases": [
+      "marquette"
+     ]
+    },
+    {
+     "name": "Rene-Robert de La Salle",
+     "tier": "niche",
+     "aliases": [
+      "la salle"
+     ]
+    },
+    {
+     "name": "Xuanzang",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "mountains",
+   "area": "Geography",
+   "subject": "Physical Geography",
+   "prompt": "Name a mountain range or major peak.",
+   "answers": [
+    {
+     "name": "Mount Everest",
+     "tier": "broad",
+     "aliases": [
+      "everest"
+     ]
+    },
+    {
+     "name": "Rocky Mountains",
+     "tier": "broad",
+     "aliases": [
+      "rockies"
+     ]
+    },
+    {
+     "name": "Himalayas",
+     "tier": "broad"
+    },
+    {
+     "name": "Alps",
+     "tier": "broad"
+    },
+    {
+     "name": "Andes",
+     "tier": "broad"
+    },
+    {
+     "name": "Appalachian Mountains",
+     "tier": "broad",
+     "aliases": [
+      "appalachians"
+     ]
+    },
+    {
+     "name": "Mount Kilimanjaro",
+     "tier": "medium",
+     "aliases": [
+      "kilimanjaro"
+     ]
+    },
+    {
+     "name": "K2",
+     "tier": "medium"
+    },
+    {
+     "name": "Mount Fuji",
+     "tier": "medium",
+     "aliases": [
+      "fuji"
+     ]
+    },
+    {
+     "name": "Denali",
+     "tier": "medium",
+     "aliases": [
+      "mount mckinley"
+     ]
+    },
+    {
+     "name": "Mont Blanc",
+     "tier": "medium"
+    },
+    {
+     "name": "Matterhorn",
+     "tier": "medium"
+    },
+    {
+     "name": "Sierra Nevada",
+     "tier": "medium"
+    },
+    {
+     "name": "Urals",
+     "tier": "medium",
+     "aliases": [
+      "ural mountains"
+     ]
+    },
+    {
+     "name": "Pyrenees",
+     "tier": "medium"
+    },
+    {
+     "name": "Atlas Mountains",
+     "tier": "medium",
+     "aliases": [
+      "atlas"
+     ]
+    },
+    {
+     "name": "Cascades",
+     "tier": "medium",
+     "aliases": [
+      "cascade range"
+     ]
+    },
+    {
+     "name": "Mount Rainier",
+     "tier": "medium",
+     "aliases": [
+      "rainier"
+     ]
+    },
+    {
+     "name": "Aconcagua",
+     "tier": "niche"
+    },
+    {
+     "name": "Mount Elbrus",
+     "tier": "niche",
+     "aliases": [
+      "elbrus"
+     ]
+    },
+    {
+     "name": "Mount Vinson",
+     "tier": "niche",
+     "aliases": [
+      "vinson massif"
+     ]
+    },
+    {
+     "name": "Puncak Jaya",
+     "tier": "niche",
+     "aliases": [
+      "carstensz pyramid"
+     ]
+    },
+    {
+     "name": "Hindu Kush",
+     "tier": "niche"
+    },
+    {
+     "name": "Karakoram",
+     "tier": "niche"
+    },
+    {
+     "name": "Caucasus",
+     "tier": "niche",
+     "aliases": [
+      "caucasus mountains"
+     ]
+    },
+    {
+     "name": "Carpathians",
+     "tier": "niche",
+     "aliases": [
+      "carpathian mountains"
+     ]
+    },
+    {
+     "name": "Apennines",
+     "tier": "niche"
+    },
+    {
+     "name": "Dolomites",
+     "tier": "niche"
+    },
+    {
+     "name": "Tian Shan",
+     "tier": "niche"
+    },
+    {
+     "name": "Altai",
+     "tier": "niche",
+     "aliases": [
+      "altai mountains"
+     ]
+    },
+    {
+     "name": "Zagros",
+     "tier": "niche",
+     "aliases": [
+      "zagros mountains"
+     ]
+    },
+    {
+     "name": "Kunlun",
+     "tier": "niche",
+     "aliases": [
+      "kunlun mountains"
+     ]
+    },
+    {
+     "name": "Great Dividing Range",
+     "tier": "niche"
+    },
+    {
+     "name": "Drakensberg",
+     "tier": "niche"
+    },
+    {
+     "name": "Brooks Range",
+     "tier": "niche"
+    },
+    {
+     "name": "Mount Olympus",
+     "tier": "niche",
+     "aliases": [
+      "olympus"
+     ]
+    },
+    {
+     "name": "Kangchenjunga",
+     "tier": "niche"
+    },
+    {
+     "name": "Lhotse",
+     "tier": "niche"
+    },
+    {
+     "name": "Annapurna",
+     "tier": "niche"
+    },
+    {
+     "name": "Mount Whitney",
+     "tier": "niche",
+     "aliases": [
+      "whitney"
+     ]
+    },
+    {
+     "name": "Mauna Kea",
+     "tier": "niche"
+    },
+    {
+     "name": "Mount Kenya",
+     "tier": "niche"
+    },
+    {
+     "name": "Ruwenzori",
+     "tier": "niche",
+     "aliases": [
+      "rwenzori"
+     ]
+    },
+    {
+     "name": "Ben Nevis",
+     "tier": "niche"
+    },
+    {
+     "name": "Mount Ararat",
+     "tier": "niche",
+     "aliases": [
+      "ararat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seas",
+   "area": "Geography",
+   "subject": "Physical Geography",
+   "prompt": "Name an ocean, sea, gulf, or bay.",
+   "answers": [
+    {
+     "name": "Pacific Ocean",
+     "tier": "broad",
+     "aliases": [
+      "pacific"
+     ]
+    },
+    {
+     "name": "Atlantic Ocean",
+     "tier": "broad",
+     "aliases": [
+      "atlantic"
+     ]
+    },
+    {
+     "name": "Indian Ocean",
+     "tier": "broad"
+    },
+    {
+     "name": "Arctic Ocean",
+     "tier": "broad",
+     "aliases": [
+      "arctic"
+     ]
+    },
+    {
+     "name": "Mediterranean Sea",
+     "tier": "broad",
+     "aliases": [
+      "mediterranean"
+     ]
+    },
+    {
+     "name": "Gulf of Mexico",
+     "tier": "broad",
+     "aliases": [
+      "gulf of america"
+     ]
+    },
+    {
+     "name": "Southern Ocean",
+     "tier": "medium",
+     "aliases": [
+      "antarctic ocean"
+     ]
+    },
+    {
+     "name": "Caribbean Sea",
+     "tier": "medium",
+     "aliases": [
+      "caribbean"
+     ]
+    },
+    {
+     "name": "Red Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Black Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Caspian Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Dead Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "North Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Baltic Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Persian Gulf",
+     "tier": "medium",
+     "aliases": [
+      "arabian gulf"
+     ]
+    },
+    {
+     "name": "Bay of Bengal",
+     "tier": "medium"
+    },
+    {
+     "name": "Arabian Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Hudson Bay",
+     "tier": "medium"
+    },
+    {
+     "name": "South China Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Bering Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Sea of Japan",
+     "tier": "medium",
+     "aliases": [
+      "east sea"
+     ]
+    },
+    {
+     "name": "Chesapeake Bay",
+     "tier": "medium"
+    },
+    {
+     "name": "Adriatic Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Aegean Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Tyrrhenian Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Ionian Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Ligurian Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Sargasso Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Coral Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Tasman Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Weddell Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Ross Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Barents Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Kara Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Laptev Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Beaufort Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea of Okhotsk",
+     "tier": "niche"
+    },
+    {
+     "name": "Yellow Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "East China Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Philippine Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Java Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Banda Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Andaman Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Gulf of Aden",
+     "tier": "niche"
+    },
+    {
+     "name": "Gulf of Guinea",
+     "tier": "niche"
+    },
+    {
+     "name": "Bay of Biscay",
+     "tier": "niche"
+    },
+    {
+     "name": "Gulf of Bothnia",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea of Marmara",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea of Azov",
+     "tier": "niche"
+    },
+    {
+     "name": "Labrador Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Gulf of California",
+     "tier": "niche",
+     "aliases": [
+      "sea of cortez"
+     ]
+    },
+    {
+     "name": "Gulf of Thailand",
+     "tier": "niche"
+    },
+    {
+     "name": "Celebes Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Arafura Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Timor Sea",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "americas",
+   "area": "Geography",
+   "subject": "World Geography",
+   "prompt": "Name a sovereign state in North or South America.",
+   "answers": [
+    {
+     "name": "United States",
+     "tier": "broad",
+     "aliases": [
+      "usa",
+      "us",
+      "america"
+     ]
+    },
+    {
+     "name": "Canada",
+     "tier": "broad"
+    },
+    {
+     "name": "Mexico",
+     "tier": "broad"
+    },
+    {
+     "name": "Brazil",
+     "tier": "broad"
+    },
+    {
+     "name": "Argentina",
+     "tier": "broad"
+    },
+    {
+     "name": "Peru",
+     "tier": "broad"
+    },
+    {
+     "name": "Chile",
+     "tier": "broad"
+    },
+    {
+     "name": "Colombia",
+     "tier": "broad"
+    },
+    {
+     "name": "Venezuela",
+     "tier": "medium"
+    },
+    {
+     "name": "Ecuador",
+     "tier": "medium"
+    },
+    {
+     "name": "Bolivia",
+     "tier": "medium"
+    },
+    {
+     "name": "Paraguay",
+     "tier": "medium"
+    },
+    {
+     "name": "Uruguay",
+     "tier": "medium"
+    },
+    {
+     "name": "Cuba",
+     "tier": "medium"
+    },
+    {
+     "name": "Jamaica",
+     "tier": "medium"
+    },
+    {
+     "name": "Haiti",
+     "tier": "medium"
+    },
+    {
+     "name": "Dominican Republic",
+     "tier": "medium"
+    },
+    {
+     "name": "Panama",
+     "tier": "medium"
+    },
+    {
+     "name": "Costa Rica",
+     "tier": "medium"
+    },
+    {
+     "name": "Guatemala",
+     "tier": "medium"
+    },
+    {
+     "name": "Honduras",
+     "tier": "medium"
+    },
+    {
+     "name": "Nicaragua",
+     "tier": "medium"
+    },
+    {
+     "name": "El Salvador",
+     "tier": "medium"
+    },
+    {
+     "name": "Bahamas",
+     "tier": "medium",
+     "aliases": [
+      "the bahamas"
+     ]
+    },
+    {
+     "name": "Belize",
+     "tier": "niche"
+    },
+    {
+     "name": "Guyana",
+     "tier": "niche"
+    },
+    {
+     "name": "Suriname",
+     "tier": "niche"
+    },
+    {
+     "name": "Trinidad and Tobago",
+     "tier": "niche",
+     "aliases": [
+      "trinidad"
+     ]
+    },
+    {
+     "name": "Barbados",
+     "tier": "niche"
+    },
+    {
+     "name": "Grenada",
+     "tier": "niche"
+    },
+    {
+     "name": "Saint Lucia",
+     "tier": "niche",
+     "aliases": [
+      "st lucia"
+     ]
+    },
+    {
+     "name": "Saint Vincent and the Grenadines",
+     "tier": "niche",
+     "aliases": [
+      "st vincent"
+     ]
+    },
+    {
+     "name": "Antigua and Barbuda",
+     "tier": "niche",
+     "aliases": [
+      "antigua"
+     ]
+    },
+    {
+     "name": "Dominica",
+     "tier": "niche"
+    },
+    {
+     "name": "Saint Kitts and Nevis",
+     "tier": "niche",
+     "aliases": [
+      "st kitts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grammar",
+   "area": "English",
+   "subject": "Grammar & Usage",
+   "prompt": "Name a part of speech or grammatical term.",
+   "answers": [
+    {
+     "name": "Noun",
+     "tier": "broad"
+    },
+    {
+     "name": "Verb",
+     "tier": "broad"
+    },
+    {
+     "name": "Adjective",
+     "tier": "broad"
+    },
+    {
+     "name": "Adverb",
+     "tier": "broad"
+    },
+    {
+     "name": "Pronoun",
+     "tier": "broad"
+    },
+    {
+     "name": "Sentence",
+     "tier": "broad"
+    },
+    {
+     "name": "Preposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Conjunction",
+     "tier": "medium"
+    },
+    {
+     "name": "Interjection",
+     "tier": "medium"
+    },
+    {
+     "name": "Article",
+     "tier": "medium"
+    },
+    {
+     "name": "Subject",
+     "tier": "medium"
+    },
+    {
+     "name": "Predicate",
+     "tier": "medium"
+    },
+    {
+     "name": "Clause",
+     "tier": "medium"
+    },
+    {
+     "name": "Phrase",
+     "tier": "medium"
+    },
+    {
+     "name": "Direct object",
+     "tier": "medium"
+    },
+    {
+     "name": "Tense",
+     "tier": "medium"
+    },
+    {
+     "name": "Gerund",
+     "tier": "medium"
+    },
+    {
+     "name": "Participle",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinitive",
+     "tier": "medium"
+    },
+    {
+     "name": "Prefix",
+     "tier": "medium"
+    },
+    {
+     "name": "Suffix",
+     "tier": "medium"
+    },
+    {
+     "name": "Indirect object",
+     "tier": "niche"
+    },
+    {
+     "name": "Appositive",
+     "tier": "niche"
+    },
+    {
+     "name": "Subjunctive",
+     "tier": "niche",
+     "aliases": [
+      "subjunctive mood"
+     ]
+    },
+    {
+     "name": "Imperative",
+     "tier": "niche",
+     "aliases": [
+      "imperative mood"
+     ]
+    },
+    {
+     "name": "Indicative",
+     "tier": "niche",
+     "aliases": [
+      "indicative mood"
+     ]
+    },
+    {
+     "name": "Auxiliary verb",
+     "tier": "niche",
+     "aliases": [
+      "helping verb"
+     ]
+    },
+    {
+     "name": "Modal verb",
+     "tier": "niche"
+    },
+    {
+     "name": "Dependent clause",
+     "tier": "niche",
+     "aliases": [
+      "subordinate clause"
+     ]
+    },
+    {
+     "name": "Independent clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Predicate nominative",
+     "tier": "niche"
+    },
+    {
+     "name": "Predicate adjective",
+     "tier": "niche"
+    },
+    {
+     "name": "Determiner",
+     "tier": "niche"
+    },
+    {
+     "name": "Antecedent",
+     "tier": "niche"
+    },
+    {
+     "name": "Dangling modifier",
+     "tier": "niche"
+    },
+    {
+     "name": "Split infinitive",
+     "tier": "niche"
+    },
+    {
+     "name": "Passive voice",
+     "tier": "niche"
+    },
+    {
+     "name": "Active voice",
+     "tier": "niche"
+    },
+    {
+     "name": "Transitive verb",
+     "tier": "niche"
+    },
+    {
+     "name": "Intransitive verb",
+     "tier": "niche"
+    },
+    {
+     "name": "Linking verb",
+     "tier": "niche"
+    },
+    {
+     "name": "Possessive",
+     "tier": "niche"
+    },
+    {
+     "name": "Comma splice",
+     "tier": "niche"
+    },
+    {
+     "name": "Conjunctive adverb",
+     "tier": "niche"
+    },
+    {
+     "name": "Expletive",
+     "tier": "niche"
+    },
+    {
+     "name": "Morpheme",
+     "tier": "niche"
+    },
+    {
+     "name": "Syntax",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "genres",
+   "area": "English",
+   "subject": "Literary Studies",
+   "prompt": "Name a literary genre or subgenre.",
+   "answers": [
+    {
+     "name": "Mystery",
+     "tier": "broad"
+    },
+    {
+     "name": "Fantasy",
+     "tier": "broad"
+    },
+    {
+     "name": "Science fiction",
+     "tier": "broad",
+     "aliases": [
+      "sci-fi",
+      "scifi"
+     ]
+    },
+    {
+     "name": "Romance",
+     "tier": "broad"
+    },
+    {
+     "name": "Horror",
+     "tier": "broad"
+    },
+    {
+     "name": "Poetry",
+     "tier": "broad"
+    },
+    {
+     "name": "Biography",
+     "tier": "broad"
+    },
+    {
+     "name": "Autobiography",
+     "tier": "medium"
+    },
+    {
+     "name": "Memoir",
+     "tier": "medium"
+    },
+    {
+     "name": "Historical fiction",
+     "tier": "medium"
+    },
+    {
+     "name": "Dystopian",
+     "tier": "medium",
+     "aliases": [
+      "dystopia",
+      "dystopian fiction"
+     ]
+    },
+    {
+     "name": "Thriller",
+     "tier": "medium"
+    },
+    {
+     "name": "Adventure",
+     "tier": "medium"
+    },
+    {
+     "name": "Fable",
+     "tier": "medium"
+    },
+    {
+     "name": "Myth",
+     "tier": "medium",
+     "aliases": [
+      "mythology"
+     ]
+    },
+    {
+     "name": "Folktale",
+     "tier": "medium",
+     "aliases": [
+      "folk tale"
+     ]
+    },
+    {
+     "name": "Tragedy",
+     "tier": "medium"
+    },
+    {
+     "name": "Comedy",
+     "tier": "medium"
+    },
+    {
+     "name": "Satire",
+     "tier": "medium"
+    },
+    {
+     "name": "Drama",
+     "tier": "medium"
+    },
+    {
+     "name": "Graphic novel",
+     "tier": "medium"
+    },
+    {
+     "name": "Fairy tale",
+     "tier": "medium"
+    },
+    {
+     "name": "Gothic",
+     "tier": "niche",
+     "aliases": [
+      "gothic fiction"
+     ]
+    },
+    {
+     "name": "Epistolary",
+     "tier": "niche",
+     "aliases": [
+      "epistolary novel"
+     ]
+    },
+    {
+     "name": "Bildungsroman",
+     "tier": "niche",
+     "aliases": [
+      "coming of age"
+     ]
+    },
+    {
+     "name": "Magical realism",
+     "tier": "niche"
+    },
+    {
+     "name": "Picaresque",
+     "tier": "niche"
+    },
+    {
+     "name": "Allegory",
+     "tier": "niche"
+    },
+    {
+     "name": "Parody",
+     "tier": "niche"
+    },
+    {
+     "name": "Utopian",
+     "tier": "niche",
+     "aliases": [
+      "utopia"
+     ]
+    },
+    {
+     "name": "Noir",
+     "tier": "niche",
+     "aliases": [
+      "crime noir"
+     ]
+    },
+    {
+     "name": "Cyberpunk",
+     "tier": "niche"
+    },
+    {
+     "name": "Steampunk",
+     "tier": "niche"
+    },
+    {
+     "name": "Space opera",
+     "tier": "niche"
+    },
+    {
+     "name": "Southern Gothic",
+     "tier": "niche"
+    },
+    {
+     "name": "Hard-boiled",
+     "tier": "niche",
+     "aliases": [
+      "hardboiled"
+     ]
+    },
+    {
+     "name": "Tragicomedy",
+     "tier": "niche"
+    },
+    {
+     "name": "Farce",
+     "tier": "niche"
+    },
+    {
+     "name": "Epic",
+     "tier": "niche",
+     "aliases": [
+      "epic poetry"
+     ]
+    },
+    {
+     "name": "Elegy",
+     "tier": "niche"
+    },
+    {
+     "name": "Novella",
+     "tier": "niche"
+    },
+    {
+     "name": "Bodice ripper",
+     "tier": "niche"
+    },
+    {
+     "name": "Absurdist",
+     "tier": "niche",
+     "aliases": [
+      "theatre of the absurd"
+     ]
+    },
+    {
+     "name": "Metafiction",
+     "tier": "niche"
+    },
+    {
+     "name": "Postmodern fiction",
+     "tier": "niche"
+    },
+    {
+     "name": "Pastoral",
+     "tier": "niche"
+    },
+    {
+     "name": "Melodrama",
+     "tier": "niche"
+    },
+    {
+     "name": "Speculative fiction",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "id": "novelists",
+   "area": "English",
+   "subject": "World Literature",
+   "prompt": "Name an author of classic fiction.",
+   "answers": [
+    {
+     "name": "Mark Twain",
+     "tier": "broad",
+     "aliases": [
+      "twain"
+     ]
+    },
+    {
+     "name": "Charles Dickens",
+     "tier": "broad",
+     "aliases": [
+      "dickens"
+     ]
+    },
+    {
+     "name": "Jane Austen",
+     "tier": "broad",
+     "aliases": [
+      "austen"
+     ]
+    },
+    {
+     "name": "J.R.R. Tolkien",
+     "tier": "broad",
+     "aliases": [
+      "tolkien",
+      "jrr tolkien"
+     ]
+    },
+    {
+     "name": "George Orwell",
+     "tier": "broad",
+     "aliases": [
+      "orwell"
+     ]
+    },
+    {
+     "name": "F. Scott Fitzgerald",
+     "tier": "medium",
+     "aliases": [
+      "fitzgerald",
+      "scott fitzgerald"
+     ]
+    },
+    {
+     "name": "Ernest Hemingway",
+     "tier": "medium",
+     "aliases": [
+      "hemingway"
+     ]
+    },
+    {
+     "name": "Harper Lee",
+     "tier": "medium"
+    },
+    {
+     "name": "John Steinbeck",
+     "tier": "medium",
+     "aliases": [
+      "steinbeck"
+     ]
+    },
+    {
+     "name": "Mary Shelley",
+     "tier": "medium"
+    },
+    {
+     "name": "Charlotte Bronte",
+     "tier": "medium"
+    },
+    {
+     "name": "Emily Bronte",
+     "tier": "medium"
+    },
+    {
+     "name": "Edgar Allan Poe",
+     "tier": "medium",
+     "aliases": [
+      "poe"
+     ]
+    },
+    {
+     "name": "Leo Tolstoy",
+     "tier": "medium",
+     "aliases": [
+      "tolstoy"
+     ]
+    },
+    {
+     "name": "Fyodor Dostoevsky",
+     "tier": "medium",
+     "aliases": [
+      "dostoevsky"
+     ]
+    },
+    {
+     "name": "Herman Melville",
+     "tier": "medium",
+     "aliases": [
+      "melville"
+     ]
+    },
+    {
+     "name": "Louisa May Alcott",
+     "tier": "medium",
+     "aliases": [
+      "alcott"
+     ]
+    },
+    {
+     "name": "Toni Morrison",
+     "tier": "medium"
+    },
+    {
+     "name": "Victor Hugo",
+     "tier": "medium",
+     "aliases": [
+      "hugo"
+     ]
+    },
+    {
+     "name": "Oscar Wilde",
+     "tier": "medium"
+    },
+    {
+     "name": "Gabriel Garcia Marquez",
+     "tier": "niche",
+     "aliases": [
+      "garcia marquez",
+      "marquez"
+     ]
+    },
+    {
+     "name": "Virginia Woolf",
+     "tier": "niche",
+     "aliases": [
+      "woolf"
+     ]
+    },
+    {
+     "name": "James Joyce",
+     "tier": "niche",
+     "aliases": [
+      "joyce"
+     ]
+    },
+    {
+     "name": "Franz Kafka",
+     "tier": "niche",
+     "aliases": [
+      "kafka"
+     ]
+    },
+    {
+     "name": "Chinua Achebe",
+     "tier": "niche",
+     "aliases": [
+      "achebe"
+     ]
+    },
+    {
+     "name": "Zora Neale Hurston",
+     "tier": "niche",
+     "aliases": [
+      "hurston"
+     ]
+    },
+    {
+     "name": "Nathaniel Hawthorne",
+     "tier": "niche",
+     "aliases": [
+      "hawthorne"
+     ]
+    },
+    {
+     "name": "Thomas Hardy",
+     "tier": "niche",
+     "aliases": [
+      "hardy"
+     ]
+    },
+    {
+     "name": "George Eliot",
+     "tier": "niche"
+    },
+    {
+     "name": "Joseph Conrad",
+     "tier": "niche",
+     "aliases": [
+      "conrad"
+     ]
+    },
+    {
+     "name": "William Faulkner",
+     "tier": "niche",
+     "aliases": [
+      "faulkner"
+     ]
+    },
+    {
+     "name": "Kurt Vonnegut",
+     "tier": "niche",
+     "aliases": [
+      "vonnegut"
+     ]
+    },
+    {
+     "name": "Ralph Ellison",
+     "tier": "niche",
+     "aliases": [
+      "ellison"
+     ]
+    },
+    {
+     "name": "Alexandre Dumas",
+     "tier": "niche",
+     "aliases": [
+      "dumas"
+     ]
+    },
+    {
+     "name": "Jules Verne",
+     "tier": "niche",
+     "aliases": [
+      "verne"
+     ]
+    },
+    {
+     "name": "Miguel de Cervantes",
+     "tier": "niche",
+     "aliases": [
+      "cervantes"
+     ]
+    },
+    {
+     "name": "Gustave Flaubert",
+     "tier": "niche",
+     "aliases": [
+      "flaubert"
+     ]
+    },
+    {
+     "name": "Anton Chekhov",
+     "tier": "niche",
+     "aliases": [
+      "chekhov"
+     ]
+    },
+    {
+     "name": "Bram Stoker",
+     "tier": "niche",
+     "aliases": [
+      "stoker"
+     ]
+    },
+    {
+     "name": "H. G. Wells",
+     "tier": "niche",
+     "aliases": [
+      "hg wells",
+      "wells"
+     ]
+    },
+    {
+     "name": "Aldous Huxley",
+     "tier": "niche",
+     "aliases": [
+      "huxley"
+     ]
+    },
+    {
+     "name": "Ray Bradbury",
+     "tier": "niche",
+     "aliases": [
+      "bradbury"
+     ]
+    },
+    {
+     "name": "Willa Cather",
+     "tier": "niche",
+     "aliases": [
+      "cather"
+     ]
+    },
+    {
+     "name": "Edith Wharton",
+     "tier": "niche",
+     "aliases": [
+      "wharton"
+     ]
+    },
+    {
+     "name": "Henry James",
+     "tier": "niche"
+    },
+    {
+     "name": "Murasaki Shikibu",
+     "tier": "niche",
+     "aliases": [
+      "murasaki"
+     ]
+    },
+    {
+     "name": "Kazuo Ishiguro",
+     "tier": "niche",
+     "aliases": [
+      "ishiguro"
+     ]
+    },
+    {
+     "name": "Albert Camus",
+     "tier": "niche",
+     "aliases": [
+      "camus"
+     ]
+    }
+   ]
+  }
+ ]
+}
