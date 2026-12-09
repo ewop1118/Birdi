@@ -106,7 +106,7 @@ window.B = window.B || {};
       const g = pal.grass, line = pal.line, top = 26, bot = 210;
       let s = rect(0, top, W, bot - top, g[0]);
       for (let yd = 0; yd < 100; yd += 10) if ((yd / 10) % 2) s += rect(fx(yd), top, 52, bot - top, g[1]);
-      s += rect(0, top, 40, bot - top, t.c2, 'opacity=".55"') + rect(560, top, 80, bot - top, t.c1);
+      s += rect(0, top, 40, bot - top, t.c2, 'opacity=".55"') + rect(560, top, 80, bot - top, t.c1, 'opacity=".4"');
       s += text(600, top + 16, "END", light(t.c1) ? "#0b0a10" : "#fff", 8);
       for (let yd = 0; yd <= 100; yd += 10) s += rect(fx(yd) - 1, top, 3, bot - top, line, 'opacity=".75"');
       const barC = light(g[0]) ? "#1c2130" : "#f4f4ec";
@@ -142,7 +142,7 @@ window.B = window.B || {};
       const g = pal.grass, top = 20, bot = 214;
       let s = rect(0, top, W, bot - top, pal.rough[0]) + `<ellipse cx="${W / 2}" cy="${bot - 30}" rx="${W / 2 - 8}" ry="120" fill="${g[0]}"/>`;
       for (let i = 0; i < 6; i++) s += `<ellipse cx="${W / 2}" cy="${bot - 30}" rx="${W / 2 - 30 - i * 44}" ry="${110 - i * 18}" fill="none" stroke="${g[1]}" stroke-width="2" opacity=".6"/>`;
-      return { s, cols: layout(bins.length, 20, 620, 16), base: bot - 26, top: top + 50, flags: true, barC: "#f4f4ec", label: light(g[0]) ? "#1c2130" : "#f4f4ec", labelY: bot - 8 };
+      return { s, cols: layout(bins.length, 20, 620, 16), base: bot - 26, top: top + 50, flags: true, pole: light(g[0]) ? "#1c2130" : "#f4f4ec", barC: "#f4f4ec", label: light(g[0]) ? "#1c2130" : "#f4f4ec", labelY: bot - 8 };
     },
   };
 
@@ -163,7 +163,7 @@ window.B = window.B || {};
       } else if (d.flags) {
         const px = r4(c.cx) - 1;
         if (h) {
-          s += rect(px, y, 3, h, "#f4f4ec") + `<ellipse cx="${px + 1}" cy="${d.base}" rx="8" ry="3" fill="#0000004d"/>`;
+          s += rect(px, y, 3, h, d.pole) + `<ellipse cx="${px + 1}" cy="${d.base}" rx="8" ry="3" fill="#0000004d"/>`;
           const fc = mine ? t.c1 : i < 3 ? "#e8452c" : "#f4f4ec";
           s += `<polygon points="${px + 3},${y} ${px + 23},${y + 7} ${px + 3},${y + 14}" fill="${fc}" stroke="#0b0a10" stroke-width="1"/>`;
         }
@@ -201,7 +201,7 @@ window.B = window.B || {};
       pct,
       html: svg(g.sport, f.bins, you, t),
       you: spec.unit(g.s),
-      common: spec.labels[top],
+      common: spec.labels[top] === "PU" ? "picked up" : spec.labels[top],
       note: `Compared with ${N.toLocaleString()} simulated ${g.mode === "daily" ? "players of today's daily" : "practice games"}, played with the same rules.`,
     };
   }

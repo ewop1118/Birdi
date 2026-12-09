@@ -419,7 +419,7 @@ window.B = window.B || {};
       // spike: slam the ball, it bounces
       const bx = a.x + 6, by = a.y;
       a.hasBall = false;
-      ball = { spr: SPORT === "football" ? "football" : SPORT, x: bx, y: by, h: 10, vis: true, rot: 0 };
+      ball = { spr: SPORT === "golf" ? "golfball" : SPORT, x: bx, y: by, h: 10, vis: true, rot: 0 };
       B.sfx.play("thud");
       for (const hh of [10, 6, 3, 1]) { await tween(ball, { h: 0 }, 110, "in"); await tween(ball, { h: hh * 0.6, x: ball.x + 3 }, 110, "out"); }
       await tween(ball, { h: 0 }, 90, "in");
