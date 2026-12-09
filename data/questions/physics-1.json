@@ -1,0 +1,5577 @@
+{
+ "id": "physics-1",
+ "questions": [
+  {
+   "prompt": "Name an SI unit, base or derived.",
+   "topic": "Units and Measurement",
+   "answers": [
+    {
+     "name": "Meter",
+     "tier": "broad",
+     "aliases": [
+      "metre",
+      "m"
+     ]
+    },
+    {
+     "name": "Kilogram",
+     "tier": "broad",
+     "aliases": [
+      "kg"
+     ]
+    },
+    {
+     "name": "Second",
+     "tier": "broad"
+    },
+    {
+     "name": "Kelvin",
+     "tier": "broad"
+    },
+    {
+     "name": "Watt",
+     "tier": "broad"
+    },
+    {
+     "name": "Volt",
+     "tier": "broad"
+    },
+    {
+     "name": "Newton",
+     "tier": "broad"
+    },
+    {
+     "name": "Ampere",
+     "tier": "medium",
+     "aliases": [
+      "amp",
+      "amps"
+     ]
+    },
+    {
+     "name": "Mole",
+     "tier": "medium",
+     "aliases": [
+      "mol"
+     ]
+    },
+    {
+     "name": "Candela",
+     "tier": "medium"
+    },
+    {
+     "name": "Joule",
+     "tier": "medium"
+    },
+    {
+     "name": "Pascal",
+     "tier": "medium"
+    },
+    {
+     "name": "Hertz",
+     "tier": "medium",
+     "aliases": [
+      "hz"
+     ]
+    },
+    {
+     "name": "Ohm",
+     "tier": "medium"
+    },
+    {
+     "name": "Coulomb",
+     "tier": "medium"
+    },
+    {
+     "name": "Liter",
+     "tier": "medium",
+     "aliases": [
+      "litre"
+     ]
+    },
+    {
+     "name": "Farad",
+     "tier": "niche"
+    },
+    {
+     "name": "Henry",
+     "tier": "niche"
+    },
+    {
+     "name": "Tesla",
+     "tier": "niche"
+    },
+    {
+     "name": "Weber",
+     "tier": "niche"
+    },
+    {
+     "name": "Siemens",
+     "tier": "niche"
+    },
+    {
+     "name": "Lumen",
+     "tier": "niche"
+    },
+    {
+     "name": "Lux",
+     "tier": "niche"
+    },
+    {
+     "name": "Becquerel",
+     "tier": "niche"
+    },
+    {
+     "name": "Gray",
+     "tier": "niche"
+    },
+    {
+     "name": "Sievert",
+     "tier": "niche"
+    },
+    {
+     "name": "Katal",
+     "tier": "niche"
+    },
+    {
+     "name": "Radian",
+     "tier": "niche"
+    },
+    {
+     "name": "Steradian",
+     "tier": "niche"
+    },
+    {
+     "name": "Degree Celsius",
+     "tier": "niche",
+     "aliases": [
+      "celsius"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a vector quantity.",
+   "topic": "Kinematics",
+   "answers": [
+    {
+     "name": "Velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Force",
+     "tier": "broad"
+    },
+    {
+     "name": "Acceleration",
+     "tier": "broad"
+    },
+    {
+     "name": "Displacement",
+     "tier": "broad"
+    },
+    {
+     "name": "Momentum",
+     "tier": "medium"
+    },
+    {
+     "name": "Weight",
+     "tier": "medium"
+    },
+    {
+     "name": "Impulse",
+     "tier": "medium"
+    },
+    {
+     "name": "Torque",
+     "tier": "medium"
+    },
+    {
+     "name": "Electric field",
+     "tier": "medium"
+    },
+    {
+     "name": "Gravitational field",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Angular momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "Angular acceleration",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic field",
+     "tier": "niche"
+    },
+    {
+     "name": "Position vector",
+     "tier": "niche",
+     "aliases": [
+      "position"
+     ]
+    },
+    {
+     "name": "Relative velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Tension",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal force",
+     "tier": "niche"
+    },
+    {
+     "name": "Drag force",
+     "tier": "niche"
+    },
+    {
+     "name": "Centripetal acceleration",
+     "tier": "niche"
+    },
+    {
+     "name": "Jerk",
+     "tier": "niche"
+    },
+    {
+     "name": "Angular displacement",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Speed",
+    "Mass",
+    "Energy",
+    "Time",
+    "Distance"
+   ]
+  },
+  {
+   "prompt": "Name a scalar quantity.",
+   "topic": "Kinematics",
+   "answers": [
+    {
+     "name": "Speed",
+     "tier": "broad"
+    },
+    {
+     "name": "Mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Time",
+     "tier": "broad"
+    },
+    {
+     "name": "Distance",
+     "tier": "broad"
+    },
+    {
+     "name": "Temperature",
+     "tier": "broad"
+    },
+    {
+     "name": "Energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Work",
+     "tier": "medium"
+    },
+    {
+     "name": "Power",
+     "tier": "medium"
+    },
+    {
+     "name": "Volume",
+     "tier": "medium"
+    },
+    {
+     "name": "Density",
+     "tier": "medium"
+    },
+    {
+     "name": "Pressure",
+     "tier": "medium"
+    },
+    {
+     "name": "Kinetic energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Potential energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Period",
+     "tier": "niche"
+    },
+    {
+     "name": "Wavelength",
+     "tier": "niche"
+    },
+    {
+     "name": "Electric potential",
+     "tier": "niche",
+     "aliases": [
+      "voltage"
+     ]
+    },
+    {
+     "name": "Resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Entropy",
+     "tier": "niche"
+    },
+    {
+     "name": "Moment of inertia",
+     "tier": "niche"
+    },
+    {
+     "name": "Spring constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Coefficient of friction",
+     "tier": "niche"
+    },
+    {
+     "name": "Heat",
+     "tier": "niche"
+    },
+    {
+     "name": "Amplitude",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Velocity",
+    "Force",
+    "Acceleration",
+    "Momentum"
+   ]
+  },
+  {
+   "prompt": "Name a term or variable used to describe motion.",
+   "topic": "Kinematics",
+   "answers": [
+    {
+     "name": "Speed",
+     "tier": "broad"
+    },
+    {
+     "name": "Velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Acceleration",
+     "tier": "broad"
+    },
+    {
+     "name": "Distance",
+     "tier": "broad"
+    },
+    {
+     "name": "Displacement",
+     "tier": "broad"
+    },
+    {
+     "name": "Time",
+     "tier": "broad"
+    },
+    {
+     "name": "Position",
+     "tier": "medium"
+    },
+    {
+     "name": "Initial velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Final velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Average velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Instantaneous velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Free fall",
+     "tier": "medium"
+    },
+    {
+     "name": "Reference frame",
+     "tier": "medium"
+    },
+    {
+     "name": "Uniform motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Uniformly accelerated motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Deceleration",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Trajectory",
+     "tier": "niche"
+    },
+    {
+     "name": "Range",
+     "tier": "niche"
+    },
+    {
+     "name": "Hang time",
+     "tier": "niche"
+    },
+    {
+     "name": "Projectile",
+     "tier": "niche"
+    },
+    {
+     "name": "Slope of position-time graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Area under velocity-time graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Origin",
+     "tier": "niche"
+    },
+    {
+     "name": "Coordinate system",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Torque",
+    "Momentum",
+    "Work"
+   ]
+  },
+  {
+   "prompt": "Name a feature of projectile motion.",
+   "topic": "Kinematics",
+   "answers": [
+    {
+     "name": "Parabola",
+     "tier": "broad",
+     "aliases": [
+      "parabolic path"
+     ]
+    },
+    {
+     "name": "Gravity",
+     "tier": "broad"
+    },
+    {
+     "name": "Range",
+     "tier": "broad"
+    },
+    {
+     "name": "Maximum height",
+     "tier": "broad",
+     "aliases": [
+      "peak"
+     ]
+    },
+    {
+     "name": "Horizontal velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Vertical velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Launch angle",
+     "tier": "medium"
+    },
+    {
+     "name": "Time of flight",
+     "tier": "medium",
+     "aliases": [
+      "hang time"
+     ]
+    },
+    {
+     "name": "Trajectory",
+     "tier": "medium"
+    },
+    {
+     "name": "Free fall",
+     "tier": "medium"
+    },
+    {
+     "name": "45 degrees",
+     "tier": "niche"
+    },
+    {
+     "name": "Constant horizontal velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Zero vertical velocity at the top",
+     "tier": "niche"
+    },
+    {
+     "name": "Complementary angles",
+     "tier": "niche"
+    },
+    {
+     "name": "Independence of motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Air resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Initial speed",
+     "tier": "niche"
+    },
+    {
+     "name": "Vertical acceleration of 9.8",
+     "tier": "niche"
+    },
+    {
+     "name": "Symmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Horizontal launch",
+     "tier": "niche"
+    },
+    {
+     "name": "Range equation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Centripetal force",
+    "Friction",
+    "Spring force"
+   ]
+  },
+  {
+   "prompt": "Name a force.",
+   "topic": "Forces",
+   "answers": [
+    {
+     "name": "Gravity",
+     "tier": "broad",
+     "aliases": [
+      "gravitational force"
+     ]
+    },
+    {
+     "name": "Friction",
+     "tier": "broad"
+    },
+    {
+     "name": "Normal force",
+     "tier": "broad"
+    },
+    {
+     "name": "Tension",
+     "tier": "broad"
+    },
+    {
+     "name": "Weight",
+     "tier": "broad"
+    },
+    {
+     "name": "Air resistance",
+     "tier": "medium",
+     "aliases": [
+      "drag"
+     ]
+    },
+    {
+     "name": "Spring force",
+     "tier": "medium"
+    },
+    {
+     "name": "Applied force",
+     "tier": "medium"
+    },
+    {
+     "name": "Buoyant force",
+     "tier": "medium",
+     "aliases": [
+      "buoyancy"
+     ]
+    },
+    {
+     "name": "Magnetic force",
+     "tier": "medium"
+    },
+    {
+     "name": "Electric force",
+     "tier": "medium"
+    },
+    {
+     "name": "Static friction",
+     "tier": "niche"
+    },
+    {
+     "name": "Kinetic friction",
+     "tier": "niche"
+    },
+    {
+     "name": "Rolling friction",
+     "tier": "niche"
+    },
+    {
+     "name": "Centripetal force",
+     "tier": "niche"
+    },
+    {
+     "name": "Lift",
+     "tier": "niche"
+    },
+    {
+     "name": "Thrust",
+     "tier": "niche"
+    },
+    {
+     "name": "Elastic force",
+     "tier": "niche"
+    },
+    {
+     "name": "Strong nuclear force",
+     "tier": "niche"
+    },
+    {
+     "name": "Weak nuclear force",
+     "tier": "niche"
+    },
+    {
+     "name": "Electromagnetic force",
+     "tier": "niche"
+    },
+    {
+     "name": "Viscous force",
+     "tier": "niche"
+    },
+    {
+     "name": "Surface tension",
+     "tier": "niche"
+    },
+    {
+     "name": "Restoring force",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Momentum",
+    "Energy",
+    "Power",
+    "Inertia"
+   ]
+  },
+  {
+   "prompt": "Name something that affects the force of friction.",
+   "topic": "Forces",
+   "answers": [
+    {
+     "name": "Surface roughness",
+     "tier": "broad",
+     "aliases": [
+      "roughness"
+     ]
+    },
+    {
+     "name": "Weight",
+     "tier": "broad"
+    },
+    {
+     "name": "Normal force",
+     "tier": "broad"
+    },
+    {
+     "name": "Type of material",
+     "tier": "broad",
+     "aliases": [
+      "materials"
+     ]
+    },
+    {
+     "name": "Coefficient of friction",
+     "tier": "medium"
+    },
+    {
+     "name": "Lubrication",
+     "tier": "medium",
+     "aliases": [
+      "lubricant"
+     ]
+    },
+    {
+     "name": "Static friction",
+     "tier": "medium"
+    },
+    {
+     "name": "Kinetic friction",
+     "tier": "medium"
+    },
+    {
+     "name": "Water",
+     "tier": "medium"
+    },
+    {
+     "name": "Rolling resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Surface area",
+     "tier": "niche"
+    },
+    {
+     "name": "Coefficient of static friction",
+     "tier": "niche"
+    },
+    {
+     "name": "Coefficient of kinetic friction",
+     "tier": "niche"
+    },
+    {
+     "name": "Interlocking surfaces",
+     "tier": "niche"
+    },
+    {
+     "name": "Ball bearings",
+     "tier": "niche"
+    },
+    {
+     "name": "Tread",
+     "tier": "niche"
+    },
+    {
+     "name": "Incline angle",
+     "tier": "niche"
+    },
+    {
+     "name": "Adhesion",
+     "tier": "niche"
+    },
+    {
+     "name": "Cold welding",
+     "tier": "niche"
+    },
+    {
+     "name": "Microscopic contact points",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Color",
+    "Velocity of light",
+    "Charge"
+   ]
+  },
+  {
+   "prompt": "Name a term related to Newton's laws.",
+   "topic": "Forces",
+   "answers": [
+    {
+     "name": "Inertia",
+     "tier": "broad"
+    },
+    {
+     "name": "Force",
+     "tier": "broad"
+    },
+    {
+     "name": "Mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Acceleration",
+     "tier": "broad"
+    },
+    {
+     "name": "Action-reaction",
+     "tier": "broad",
+     "aliases": [
+      "action and reaction"
+     ]
+    },
+    {
+     "name": "Net force",
+     "tier": "medium"
+    },
+    {
+     "name": "Equilibrium",
+     "tier": "medium"
+    },
+    {
+     "name": "Free-body diagram",
+     "tier": "medium",
+     "aliases": [
+      "free body diagram"
+     ]
+    },
+    {
+     "name": "Newton",
+     "tier": "medium",
+     "aliases": [
+      "newtons"
+     ]
+    },
+    {
+     "name": "F equals ma",
+     "tier": "medium"
+    },
+    {
+     "name": "Balanced forces",
+     "tier": "medium"
+    },
+    {
+     "name": "Unbalanced forces",
+     "tier": "medium"
+    },
+    {
+     "name": "Inertial reference frame",
+     "tier": "niche"
+    },
+    {
+     "name": "Third-law pair",
+     "tier": "niche"
+    },
+    {
+     "name": "Static equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Dynamic equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "System",
+     "tier": "niche"
+    },
+    {
+     "name": "Internal force",
+     "tier": "niche"
+    },
+    {
+     "name": "External force",
+     "tier": "niche"
+    },
+    {
+     "name": "Newton's first law",
+     "tier": "niche"
+    },
+    {
+     "name": "Newton's second law",
+     "tier": "niche"
+    },
+    {
+     "name": "Newton's third law",
+     "tier": "niche"
+    },
+    {
+     "name": "Principia",
+     "tier": "niche"
+    },
+    {
+     "name": "Apparent weight",
+     "tier": "niche"
+    },
+    {
+     "name": "Terminal velocity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Entropy",
+    "Impulse ratio",
+    "Ohm's law"
+   ]
+  },
+  {
+   "prompt": "Name a simple machine.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Lever",
+     "tier": "broad"
+    },
+    {
+     "name": "Pulley",
+     "tier": "broad"
+    },
+    {
+     "name": "Wheel and axle",
+     "tier": "broad"
+    },
+    {
+     "name": "Inclined plane",
+     "tier": "broad",
+     "aliases": [
+      "ramp"
+     ]
+    },
+    {
+     "name": "Wedge",
+     "tier": "broad"
+    },
+    {
+     "name": "Screw",
+     "tier": "broad"
+    },
+    {
+     "name": "Mechanical advantage",
+     "tier": "medium"
+    },
+    {
+     "name": "Fulcrum",
+     "tier": "medium"
+    },
+    {
+     "name": "Effort",
+     "tier": "medium"
+    },
+    {
+     "name": "Load",
+     "tier": "medium"
+    },
+    {
+     "name": "Gear",
+     "tier": "medium",
+     "aliases": [
+      "gears"
+     ]
+    },
+    {
+     "name": "First-class lever",
+     "tier": "niche"
+    },
+    {
+     "name": "Second-class lever",
+     "tier": "niche"
+    },
+    {
+     "name": "Third-class lever",
+     "tier": "niche"
+    },
+    {
+     "name": "Block and tackle",
+     "tier": "niche"
+    },
+    {
+     "name": "Compound machine",
+     "tier": "niche"
+    },
+    {
+     "name": "Ideal mechanical advantage",
+     "tier": "niche"
+    },
+    {
+     "name": "Actual mechanical advantage",
+     "tier": "niche"
+    },
+    {
+     "name": "Efficiency",
+     "tier": "niche"
+    },
+    {
+     "name": "Effort arm",
+     "tier": "niche"
+    },
+    {
+     "name": "Load arm",
+     "tier": "niche"
+    },
+    {
+     "name": "Movable pulley",
+     "tier": "niche"
+    },
+    {
+     "name": "Fixed pulley",
+     "tier": "niche"
+    },
+    {
+     "name": "Archimedes screw",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Engine",
+    "Motor",
+    "Battery"
+   ]
+  },
+  {
+   "prompt": "Name a form of energy.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Kinetic energy",
+     "tier": "broad",
+     "aliases": [
+      "kinetic"
+     ]
+    },
+    {
+     "name": "Potential energy",
+     "tier": "broad",
+     "aliases": [
+      "potential"
+     ]
+    },
+    {
+     "name": "Thermal energy",
+     "tier": "broad",
+     "aliases": [
+      "heat"
+     ]
+    },
+    {
+     "name": "Light energy",
+     "tier": "broad",
+     "aliases": [
+      "light"
+     ]
+    },
+    {
+     "name": "Sound energy",
+     "tier": "broad",
+     "aliases": [
+      "sound"
+     ]
+    },
+    {
+     "name": "Chemical energy",
+     "tier": "medium",
+     "aliases": [
+      "chemical"
+     ]
+    },
+    {
+     "name": "Electrical energy",
+     "tier": "medium",
+     "aliases": [
+      "electrical"
+     ]
+    },
+    {
+     "name": "Nuclear energy",
+     "tier": "medium",
+     "aliases": [
+      "nuclear"
+     ]
+    },
+    {
+     "name": "Mechanical energy",
+     "tier": "medium",
+     "aliases": [
+      "mechanical"
+     ]
+    },
+    {
+     "name": "Gravitational potential energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Elastic potential energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Radiant energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotational kinetic energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Internal energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Rest energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Electromagnetic energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Ionization energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Binding energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Spring potential energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Translational kinetic energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Zero-point energy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Momentum",
+    "Force",
+    "Power"
+   ]
+  },
+  {
+   "prompt": "Name an example of energy changing from one form to another.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Battery",
+     "tier": "broad"
+    },
+    {
+     "name": "Light bulb",
+     "tier": "broad"
+    },
+    {
+     "name": "Solar panel",
+     "tier": "broad"
+    },
+    {
+     "name": "Burning wood",
+     "tier": "broad",
+     "aliases": [
+      "fire"
+     ]
+    },
+    {
+     "name": "Car engine",
+     "tier": "broad"
+    },
+    {
+     "name": "Roller coaster",
+     "tier": "medium"
+    },
+    {
+     "name": "Pendulum",
+     "tier": "medium"
+    },
+    {
+     "name": "Hydroelectric dam",
+     "tier": "medium"
+    },
+    {
+     "name": "Wind turbine",
+     "tier": "medium"
+    },
+    {
+     "name": "Microphone",
+     "tier": "medium"
+    },
+    {
+     "name": "Speaker",
+     "tier": "medium"
+    },
+    {
+     "name": "Toaster",
+     "tier": "medium"
+    },
+    {
+     "name": "Generator",
+     "tier": "niche"
+    },
+    {
+     "name": "Electric motor",
+     "tier": "niche"
+    },
+    {
+     "name": "Photosynthesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Bouncing ball",
+     "tier": "niche"
+    },
+    {
+     "name": "Bow and arrow",
+     "tier": "niche"
+    },
+    {
+     "name": "Trampoline",
+     "tier": "niche"
+    },
+    {
+     "name": "Nuclear reactor",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermocouple",
+     "tier": "niche"
+    },
+    {
+     "name": "Piezoelectric lighter",
+     "tier": "niche"
+    },
+    {
+     "name": "Glow stick",
+     "tier": "niche"
+    },
+    {
+     "name": "Fuel cell",
+     "tier": "niche"
+    },
+    {
+     "name": "Firefly",
+     "tier": "niche"
+    },
+    {
+     "name": "Rubbing hands",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ice cube sitting still",
+    "Shadow",
+    "Mirror"
+   ]
+  },
+  {
+   "prompt": "Name a term from work, energy or power.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Work",
+     "tier": "broad"
+    },
+    {
+     "name": "Energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Power",
+     "tier": "broad"
+    },
+    {
+     "name": "Joule",
+     "tier": "broad"
+    },
+    {
+     "name": "Watt",
+     "tier": "broad"
+    },
+    {
+     "name": "Conservation of energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Work-energy theorem",
+     "tier": "medium"
+    },
+    {
+     "name": "Efficiency",
+     "tier": "medium"
+    },
+    {
+     "name": "Horsepower",
+     "tier": "medium"
+    },
+    {
+     "name": "Kilowatt-hour",
+     "tier": "medium"
+    },
+    {
+     "name": "Mechanical energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Conservative force",
+     "tier": "niche"
+    },
+    {
+     "name": "Nonconservative force",
+     "tier": "niche"
+    },
+    {
+     "name": "Dissipated energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Positive work",
+     "tier": "niche"
+    },
+    {
+     "name": "Negative work",
+     "tier": "niche"
+    },
+    {
+     "name": "Zero work",
+     "tier": "niche"
+    },
+    {
+     "name": "Work done by friction",
+     "tier": "niche"
+    },
+    {
+     "name": "Power equals work over time",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy bar chart",
+     "tier": "niche"
+    },
+    {
+     "name": "Closed system",
+     "tier": "niche"
+    },
+    {
+     "name": "Isolated system",
+     "tier": "niche"
+    },
+    {
+     "name": "Foot-pound",
+     "tier": "niche"
+    },
+    {
+     "name": "Erg",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Impulse",
+    "Momentum",
+    "Torque"
+   ]
+  },
+  {
+   "prompt": "Name a term from momentum and collisions.",
+   "topic": "Momentum",
+   "answers": [
+    {
+     "name": "Momentum",
+     "tier": "broad"
+    },
+    {
+     "name": "Collision",
+     "tier": "broad"
+    },
+    {
+     "name": "Impulse",
+     "tier": "broad"
+    },
+    {
+     "name": "Elastic collision",
+     "tier": "broad"
+    },
+    {
+     "name": "Inelastic collision",
+     "tier": "broad"
+    },
+    {
+     "name": "Conservation of momentum",
+     "tier": "medium"
+    },
+    {
+     "name": "Perfectly inelastic collision",
+     "tier": "medium"
+    },
+    {
+     "name": "Recoil",
+     "tier": "medium"
+    },
+    {
+     "name": "Explosion",
+     "tier": "medium"
+    },
+    {
+     "name": "Change in momentum",
+     "tier": "medium"
+    },
+    {
+     "name": "Coefficient of restitution",
+     "tier": "niche"
+    },
+    {
+     "name": "Impulse-momentum theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Center of mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Isolated system",
+     "tier": "niche"
+    },
+    {
+     "name": "Newton-seconds",
+     "tier": "niche"
+    },
+    {
+     "name": "Force-time graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Crumple zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Airbag",
+     "tier": "niche"
+    },
+    {
+     "name": "Follow-through",
+     "tier": "niche"
+    },
+    {
+     "name": "Glancing collision",
+     "tier": "niche"
+    },
+    {
+     "name": "Two-dimensional collision",
+     "tier": "niche"
+    },
+    {
+     "name": "Ballistic pendulum",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Torque",
+    "Power",
+    "Frequency"
+   ]
+  },
+  {
+   "prompt": "Name a safety device or sport technique that uses impulse.",
+   "topic": "Momentum",
+   "answers": [
+    {
+     "name": "Airbag",
+     "tier": "broad",
+     "aliases": [
+      "airbags"
+     ]
+    },
+    {
+     "name": "Seatbelt",
+     "tier": "broad",
+     "aliases": [
+      "seat belt"
+     ]
+    },
+    {
+     "name": "Helmet",
+     "tier": "broad"
+    },
+    {
+     "name": "Bending your knees",
+     "tier": "broad",
+     "aliases": [
+      "bend your knees"
+     ]
+    },
+    {
+     "name": "Crumple zone",
+     "tier": "medium",
+     "aliases": [
+      "crumple zones"
+     ]
+    },
+    {
+     "name": "Padding",
+     "tier": "medium"
+    },
+    {
+     "name": "Catching a ball with soft hands",
+     "tier": "medium"
+    },
+    {
+     "name": "Follow-through",
+     "tier": "medium"
+    },
+    {
+     "name": "Crash mat",
+     "tier": "medium",
+     "aliases": [
+      "gym mat"
+     ]
+    },
+    {
+     "name": "Bungee cord",
+     "tier": "medium"
+    },
+    {
+     "name": "Highway crash barrels",
+     "tier": "niche",
+     "aliases": [
+      "crash cushion"
+     ]
+    },
+    {
+     "name": "Shin guards",
+     "tier": "niche"
+    },
+    {
+     "name": "Mouth guard",
+     "tier": "niche"
+    },
+    {
+     "name": "Stunt airbag",
+     "tier": "niche"
+    },
+    {
+     "name": "Rolling with a punch",
+     "tier": "niche"
+    },
+    {
+     "name": "Car bumper",
+     "tier": "niche"
+    },
+    {
+     "name": "Running shoes cushioning",
+     "tier": "niche"
+    },
+    {
+     "name": "Safety net",
+     "tier": "niche"
+    },
+    {
+     "name": "Life jacket foam",
+     "tier": "niche"
+    },
+    {
+     "name": "Boxing gloves",
+     "tier": "niche"
+    },
+    {
+     "name": "Packing peanuts",
+     "tier": "niche"
+    },
+    {
+     "name": "Egg drop container",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sunglasses",
+    "Headlights",
+    "Turn signal"
+   ]
+  },
+  {
+   "prompt": "Name a term from circular motion.",
+   "topic": "Circular Motion",
+   "answers": [
+    {
+     "name": "Centripetal force",
+     "tier": "broad"
+    },
+    {
+     "name": "Centripetal acceleration",
+     "tier": "broad"
+    },
+    {
+     "name": "Radius",
+     "tier": "broad"
+    },
+    {
+     "name": "Period",
+     "tier": "broad"
+    },
+    {
+     "name": "Orbit",
+     "tier": "broad"
+    },
+    {
+     "name": "Frequency",
+     "tier": "medium"
+    },
+    {
+     "name": "Tangential velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Uniform circular motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Revolution",
+     "tier": "medium"
+    },
+    {
+     "name": "Rotation",
+     "tier": "medium"
+    },
+    {
+     "name": "Banked curve",
+     "tier": "medium"
+    },
+    {
+     "name": "Centrifugal force",
+     "tier": "niche"
+    },
+    {
+     "name": "Angular speed",
+     "tier": "niche"
+    },
+    {
+     "name": "Vertical loop",
+     "tier": "niche"
+    },
+    {
+     "name": "Conical pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotor ride",
+     "tier": "niche"
+    },
+    {
+     "name": "Minimum speed at the top",
+     "tier": "niche"
+    },
+    {
+     "name": "Radial direction",
+     "tier": "niche"
+    },
+    {
+     "name": "Tangential acceleration",
+     "tier": "niche"
+    },
+    {
+     "name": "Revolutions per minute",
+     "tier": "niche",
+     "aliases": [
+      "RPM"
+     ]
+    },
+    {
+     "name": "Inward net force",
+     "tier": "niche"
+    },
+    {
+     "name": "Artificial gravity",
+     "tier": "niche"
+    },
+    {
+     "name": "Apparent weightlessness",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Projectile",
+    "Spring constant",
+    "Buoyancy"
+   ]
+  },
+  {
+   "prompt": "Name a term related to gravity and orbits.",
+   "topic": "Gravitation",
+   "answers": [
+    {
+     "name": "Gravity",
+     "tier": "broad"
+    },
+    {
+     "name": "Orbit",
+     "tier": "broad"
+    },
+    {
+     "name": "Satellite",
+     "tier": "broad"
+    },
+    {
+     "name": "Weight",
+     "tier": "broad"
+    },
+    {
+     "name": "Mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Universal gravitation",
+     "tier": "medium"
+    },
+    {
+     "name": "Gravitational constant",
+     "tier": "medium",
+     "aliases": [
+      "G"
+     ]
+    },
+    {
+     "name": "Escape velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Free fall",
+     "tier": "medium"
+    },
+    {
+     "name": "Weightlessness",
+     "tier": "medium"
+    },
+    {
+     "name": "Inverse square law",
+     "tier": "medium"
+    },
+    {
+     "name": "Kepler's laws",
+     "tier": "medium"
+    },
+    {
+     "name": "Geostationary orbit",
+     "tier": "niche",
+     "aliases": [
+      "geosynchronous orbit"
+     ]
+    },
+    {
+     "name": "Orbital period",
+     "tier": "niche"
+    },
+    {
+     "name": "Orbital speed",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravitational field strength",
+     "tier": "niche"
+    },
+    {
+     "name": "Low Earth orbit",
+     "tier": "niche"
+    },
+    {
+     "name": "Ellipse",
+     "tier": "niche"
+    },
+    {
+     "name": "Apogee",
+     "tier": "niche"
+    },
+    {
+     "name": "Perigee",
+     "tier": "niche"
+    },
+    {
+     "name": "Tidal force",
+     "tier": "niche"
+    },
+    {
+     "name": "Cavendish experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravitational potential energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Microgravity",
+     "tier": "niche"
+    },
+    {
+     "name": "Lagrange point",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Friction",
+    "Buoyancy",
+    "Elasticity"
+   ]
+  },
+  {
+   "prompt": "Name a term from rotational motion.",
+   "topic": "Rotation",
+   "answers": [
+    {
+     "name": "Torque",
+     "tier": "broad"
+    },
+    {
+     "name": "Rotation",
+     "tier": "broad"
+    },
+    {
+     "name": "Axis of rotation",
+     "tier": "broad",
+     "aliases": [
+      "axis"
+     ]
+    },
+    {
+     "name": "Lever arm",
+     "tier": "broad",
+     "aliases": [
+      "moment arm"
+     ]
+    },
+    {
+     "name": "Angular velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular acceleration",
+     "tier": "medium"
+    },
+    {
+     "name": "Moment of inertia",
+     "tier": "medium"
+    },
+    {
+     "name": "Rotational inertia",
+     "tier": "medium"
+    },
+    {
+     "name": "Center of mass",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular momentum",
+     "tier": "medium"
+    },
+    {
+     "name": "Rotational equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Radians",
+     "tier": "niche"
+    },
+    {
+     "name": "Rolling without slipping",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotational kinetic energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Net torque",
+     "tier": "niche"
+    },
+    {
+     "name": "Pivot",
+     "tier": "niche"
+    },
+    {
+     "name": "Clockwise",
+     "tier": "niche"
+    },
+    {
+     "name": "Counterclockwise",
+     "tier": "niche"
+    },
+    {
+     "name": "Angular displacement",
+     "tier": "niche"
+    },
+    {
+     "name": "Conservation of angular momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "Gyroscope",
+     "tier": "niche"
+    },
+    {
+     "name": "Precession",
+     "tier": "niche"
+    },
+    {
+     "name": "Couple",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Impulse",
+    "Pressure",
+    "Buoyancy"
+   ]
+  },
+  {
+   "prompt": "Name an everyday object that uses torque.",
+   "topic": "Rotation",
+   "answers": [
+    {
+     "name": "Door",
+     "tier": "broad",
+     "aliases": [
+      "door handle"
+     ]
+    },
+    {
+     "name": "Wrench",
+     "tier": "broad"
+    },
+    {
+     "name": "Screwdriver",
+     "tier": "broad"
+    },
+    {
+     "name": "Bicycle pedal",
+     "tier": "broad",
+     "aliases": [
+      "bike pedals"
+     ]
+    },
+    {
+     "name": "Steering wheel",
+     "tier": "broad"
+    },
+    {
+     "name": "Seesaw",
+     "tier": "medium"
+    },
+    {
+     "name": "Doorknob",
+     "tier": "medium"
+    },
+    {
+     "name": "Bottle cap",
+     "tier": "medium",
+     "aliases": [
+      "jar lid"
+     ]
+    },
+    {
+     "name": "Crowbar",
+     "tier": "medium"
+    },
+    {
+     "name": "Faucet handle",
+     "tier": "medium"
+    },
+    {
+     "name": "Ferris wheel",
+     "tier": "medium"
+    },
+    {
+     "name": "Torque wrench",
+     "tier": "niche"
+    },
+    {
+     "name": "Lug wrench",
+     "tier": "niche",
+     "aliases": [
+      "tire iron"
+     ]
+    },
+    {
+     "name": "Windmill",
+     "tier": "niche"
+    },
+    {
+     "name": "Ceiling fan",
+     "tier": "niche"
+    },
+    {
+     "name": "Revolving door",
+     "tier": "niche"
+    },
+    {
+     "name": "Car engine crankshaft",
+     "tier": "niche"
+    },
+    {
+     "name": "Hand drill",
+     "tier": "niche"
+    },
+    {
+     "name": "Can opener",
+     "tier": "niche"
+    },
+    {
+     "name": "Pencil sharpener",
+     "tier": "niche"
+    },
+    {
+     "name": "Turnstile",
+     "tier": "niche"
+    },
+    {
+     "name": "Wind-up toy",
+     "tier": "niche"
+    },
+    {
+     "name": "Merry-go-round",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mirror",
+    "Magnifying glass",
+    "Thermometer"
+   ]
+  },
+  {
+   "prompt": "Name an example of simple harmonic motion or an oscillation term.",
+   "topic": "Oscillations",
+   "answers": [
+    {
+     "name": "Pendulum",
+     "tier": "broad"
+    },
+    {
+     "name": "Spring",
+     "tier": "broad",
+     "aliases": [
+      "mass on a spring"
+     ]
+    },
+    {
+     "name": "Oscillation",
+     "tier": "broad"
+    },
+    {
+     "name": "Period",
+     "tier": "broad"
+    },
+    {
+     "name": "Frequency",
+     "tier": "broad"
+    },
+    {
+     "name": "Amplitude",
+     "tier": "broad"
+    },
+    {
+     "name": "Simple harmonic motion",
+     "tier": "medium",
+     "aliases": [
+      "SHM"
+     ]
+    },
+    {
+     "name": "Restoring force",
+     "tier": "medium"
+    },
+    {
+     "name": "Hooke's law",
+     "tier": "medium"
+    },
+    {
+     "name": "Spring constant",
+     "tier": "medium"
+    },
+    {
+     "name": "Equilibrium position",
+     "tier": "medium"
+    },
+    {
+     "name": "Hertz",
+     "tier": "medium"
+    },
+    {
+     "name": "Resonance",
+     "tier": "niche"
+    },
+    {
+     "name": "Damping",
+     "tier": "niche"
+    },
+    {
+     "name": "Natural frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Phase",
+     "tier": "niche"
+    },
+    {
+     "name": "Guitar string",
+     "tier": "niche"
+    },
+    {
+     "name": "Tuning fork",
+     "tier": "niche"
+    },
+    {
+     "name": "Swing",
+     "tier": "niche"
+    },
+    {
+     "name": "Metronome",
+     "tier": "niche"
+    },
+    {
+     "name": "Bungee jumper",
+     "tier": "niche"
+    },
+    {
+     "name": "Quartz crystal",
+     "tier": "niche"
+    },
+    {
+     "name": "Pendulum clock",
+     "tier": "niche"
+    },
+    {
+     "name": "Shock absorber",
+     "tier": "niche"
+    },
+    {
+     "name": "Ideal spring",
+     "tier": "niche"
+    },
+    {
+     "name": "Forced oscillation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Projectile",
+    "Free fall",
+    "Collision"
+   ]
+  },
+  {
+   "prompt": "Name a factor that does or doesn't change a pendulum's period.",
+   "topic": "Oscillations",
+   "answers": [
+    {
+     "name": "Length",
+     "tier": "broad"
+    },
+    {
+     "name": "Gravity",
+     "tier": "broad",
+     "aliases": [
+      "gravitational field strength"
+     ]
+    },
+    {
+     "name": "Mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Amplitude",
+     "tier": "broad"
+    },
+    {
+     "name": "Small angle",
+     "tier": "medium"
+    },
+    {
+     "name": "Planet you're on",
+     "tier": "medium"
+    },
+    {
+     "name": "Altitude",
+     "tier": "medium"
+    },
+    {
+     "name": "String length",
+     "tier": "medium"
+    },
+    {
+     "name": "Bob mass",
+     "tier": "medium"
+    },
+    {
+     "name": "Small-angle approximation",
+     "tier": "niche"
+    },
+    {
+     "name": "Air resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Friction at the pivot",
+     "tier": "niche"
+    },
+    {
+     "name": "Square root of length over g",
+     "tier": "niche"
+    },
+    {
+     "name": "Physical pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Center of mass location",
+     "tier": "niche"
+    },
+    {
+     "name": "Temperature",
+     "tier": "niche"
+    },
+    {
+     "name": "Latitude",
+     "tier": "niche"
+    },
+    {
+     "name": "Elevator acceleration",
+     "tier": "niche"
+    },
+    {
+     "name": "Moon gravity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Color of bob",
+    "Shape of room",
+    "Time of day"
+   ]
+  },
+  {
+   "prompt": "Name a term from fluids.",
+   "topic": "Fluids",
+   "answers": [
+    {
+     "name": "Pressure",
+     "tier": "broad"
+    },
+    {
+     "name": "Density",
+     "tier": "broad"
+    },
+    {
+     "name": "Buoyancy",
+     "tier": "broad",
+     "aliases": [
+      "buoyant force"
+     ]
+    },
+    {
+     "name": "Float",
+     "tier": "broad"
+    },
+    {
+     "name": "Sink",
+     "tier": "broad"
+    },
+    {
+     "name": "Archimedes' principle",
+     "tier": "medium",
+     "aliases": [
+      "Archimedes principle"
+     ]
+    },
+    {
+     "name": "Pascal's principle",
+     "tier": "medium",
+     "aliases": [
+      "Pascal's law"
+     ]
+    },
+    {
+     "name": "Bernoulli's principle",
+     "tier": "medium",
+     "aliases": [
+      "Bernoulli"
+     ]
+    },
+    {
+     "name": "Hydraulic lift",
+     "tier": "medium",
+     "aliases": [
+      "hydraulics"
+     ]
+    },
+    {
+     "name": "Atmospheric pressure",
+     "tier": "medium"
+    },
+    {
+     "name": "Viscosity",
+     "tier": "medium"
+    },
+    {
+     "name": "Continuity equation",
+     "tier": "niche"
+    },
+    {
+     "name": "Gauge pressure",
+     "tier": "niche"
+    },
+    {
+     "name": "Absolute pressure",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrostatic pressure",
+     "tier": "niche"
+    },
+    {
+     "name": "Volume flow rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Specific gravity",
+     "tier": "niche"
+    },
+    {
+     "name": "Apparent weight",
+     "tier": "niche"
+    },
+    {
+     "name": "Torricelli's theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Laminar flow",
+     "tier": "niche"
+    },
+    {
+     "name": "Turbulent flow",
+     "tier": "niche"
+    },
+    {
+     "name": "Ideal fluid",
+     "tier": "niche"
+    },
+    {
+     "name": "Manometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Barometer",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Resistance",
+    "Inductance",
+    "Refraction"
+   ]
+  },
+  {
+   "prompt": "Name something that works because of fluid pressure or buoyancy.",
+   "topic": "Fluids",
+   "answers": [
+    {
+     "name": "Boat",
+     "tier": "broad",
+     "aliases": [
+      "ship"
+     ]
+    },
+    {
+     "name": "Submarine",
+     "tier": "broad"
+    },
+    {
+     "name": "Hot air balloon",
+     "tier": "broad"
+    },
+    {
+     "name": "Life jacket",
+     "tier": "broad"
+    },
+    {
+     "name": "Hydraulic lift",
+     "tier": "broad"
+    },
+    {
+     "name": "Airplane wing",
+     "tier": "medium"
+    },
+    {
+     "name": "Straw",
+     "tier": "medium"
+    },
+    {
+     "name": "Syringe",
+     "tier": "medium"
+    },
+    {
+     "name": "Car brakes",
+     "tier": "medium",
+     "aliases": [
+      "hydraulic brakes"
+     ]
+    },
+    {
+     "name": "Blimp",
+     "tier": "medium"
+    },
+    {
+     "name": "Scuba diving",
+     "tier": "medium"
+    },
+    {
+     "name": "Barometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Siphon",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydraulic jack",
+     "tier": "niche"
+    },
+    {
+     "name": "Water tower",
+     "tier": "niche"
+    },
+    {
+     "name": "Ballast tanks",
+     "tier": "niche"
+    },
+    {
+     "name": "Venturi meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Perfume atomizer",
+     "tier": "niche"
+    },
+    {
+     "name": "Carburetor",
+     "tier": "niche"
+    },
+    {
+     "name": "Curveball",
+     "tier": "niche"
+    },
+    {
+     "name": "Hovercraft",
+     "tier": "niche"
+    },
+    {
+     "name": "Fish swim bladder",
+     "tier": "niche"
+    },
+    {
+     "name": "Ear popping",
+     "tier": "niche"
+    },
+    {
+     "name": "Suction cup",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Magnet",
+    "Battery",
+    "Lens"
+   ]
+  },
+  {
+   "prompt": "Name a property of a wave.",
+   "topic": "Waves",
+   "answers": [
+    {
+     "name": "Wavelength",
+     "tier": "broad"
+    },
+    {
+     "name": "Frequency",
+     "tier": "broad"
+    },
+    {
+     "name": "Amplitude",
+     "tier": "broad"
+    },
+    {
+     "name": "Speed",
+     "tier": "broad"
+    },
+    {
+     "name": "Crest",
+     "tier": "broad"
+    },
+    {
+     "name": "Trough",
+     "tier": "broad"
+    },
+    {
+     "name": "Period",
+     "tier": "medium"
+    },
+    {
+     "name": "Wave speed",
+     "tier": "medium"
+    },
+    {
+     "name": "Compression",
+     "tier": "medium"
+    },
+    {
+     "name": "Rarefaction",
+     "tier": "medium"
+    },
+    {
+     "name": "Medium",
+     "tier": "medium"
+    },
+    {
+     "name": "Hertz",
+     "tier": "medium"
+    },
+    {
+     "name": "Phase",
+     "tier": "niche"
+    },
+    {
+     "name": "Node",
+     "tier": "niche"
+    },
+    {
+     "name": "Antinode",
+     "tier": "niche"
+    },
+    {
+     "name": "Wavefront",
+     "tier": "niche"
+    },
+    {
+     "name": "Wave number",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Intensity",
+     "tier": "niche"
+    },
+    {
+     "name": "Polarization",
+     "tier": "niche"
+    },
+    {
+     "name": "Transverse",
+     "tier": "niche"
+    },
+    {
+     "name": "Longitudinal",
+     "tier": "niche"
+    },
+    {
+     "name": "Superposition",
+     "tier": "niche"
+    },
+    {
+     "name": "Standing wave",
+     "tier": "niche"
+    },
+    {
+     "name": "Harmonic",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mass",
+    "Torque",
+    "Charge"
+   ]
+  },
+  {
+   "prompt": "Name a type of wave or wave behavior.",
+   "topic": "Waves",
+   "answers": [
+    {
+     "name": "Sound wave",
+     "tier": "broad"
+    },
+    {
+     "name": "Light wave",
+     "tier": "broad"
+    },
+    {
+     "name": "Reflection",
+     "tier": "broad"
+    },
+    {
+     "name": "Refraction",
+     "tier": "broad"
+    },
+    {
+     "name": "Echo",
+     "tier": "broad"
+    },
+    {
+     "name": "Transverse wave",
+     "tier": "medium"
+    },
+    {
+     "name": "Longitudinal wave",
+     "tier": "medium"
+    },
+    {
+     "name": "Mechanical wave",
+     "tier": "medium"
+    },
+    {
+     "name": "Electromagnetic wave",
+     "tier": "medium"
+    },
+    {
+     "name": "Diffraction",
+     "tier": "medium"
+    },
+    {
+     "name": "Interference",
+     "tier": "medium"
+    },
+    {
+     "name": "Standing wave",
+     "tier": "medium"
+    },
+    {
+     "name": "Surface wave",
+     "tier": "niche"
+    },
+    {
+     "name": "Seismic wave",
+     "tier": "niche"
+    },
+    {
+     "name": "P wave",
+     "tier": "niche"
+    },
+    {
+     "name": "S wave",
+     "tier": "niche"
+    },
+    {
+     "name": "Constructive interference",
+     "tier": "niche"
+    },
+    {
+     "name": "Destructive interference",
+     "tier": "niche"
+    },
+    {
+     "name": "Doppler effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Beats",
+     "tier": "niche"
+    },
+    {
+     "name": "Resonance",
+     "tier": "niche"
+    },
+    {
+     "name": "Polarization",
+     "tier": "niche"
+    },
+    {
+     "name": "Shock wave",
+     "tier": "niche"
+    },
+    {
+     "name": "Pulse",
+     "tier": "niche"
+    },
+    {
+     "name": "Absorption",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Torque",
+    "Momentum",
+    "Friction"
+   ]
+  },
+  {
+   "prompt": "Name a term about sound.",
+   "topic": "Sound",
+   "answers": [
+    {
+     "name": "Pitch",
+     "tier": "broad"
+    },
+    {
+     "name": "Loudness",
+     "tier": "broad",
+     "aliases": [
+      "volume"
+     ]
+    },
+    {
+     "name": "Echo",
+     "tier": "broad"
+    },
+    {
+     "name": "Decibel",
+     "tier": "broad"
+    },
+    {
+     "name": "Frequency",
+     "tier": "broad"
+    },
+    {
+     "name": "Doppler effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Sonic boom",
+     "tier": "medium"
+    },
+    {
+     "name": "Ultrasound",
+     "tier": "medium"
+    },
+    {
+     "name": "Infrasound",
+     "tier": "medium"
+    },
+    {
+     "name": "Resonance",
+     "tier": "medium"
+    },
+    {
+     "name": "Speed of sound",
+     "tier": "medium"
+    },
+    {
+     "name": "Vibration",
+     "tier": "medium"
+    },
+    {
+     "name": "Timbre",
+     "tier": "niche"
+    },
+    {
+     "name": "Beats",
+     "tier": "niche"
+    },
+    {
+     "name": "Harmonics",
+     "tier": "niche"
+    },
+    {
+     "name": "Overtone",
+     "tier": "niche"
+    },
+    {
+     "name": "Fundamental frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Intensity level",
+     "tier": "niche"
+    },
+    {
+     "name": "Sound barrier",
+     "tier": "niche"
+    },
+    {
+     "name": "Mach number",
+     "tier": "niche"
+    },
+    {
+     "name": "Acoustics",
+     "tier": "niche"
+    },
+    {
+     "name": "Reverberation",
+     "tier": "niche"
+    },
+    {
+     "name": "Open pipe",
+     "tier": "niche"
+    },
+    {
+     "name": "Closed pipe",
+     "tier": "niche"
+    },
+    {
+     "name": "Node",
+     "tier": "niche"
+    },
+    {
+     "name": "Sonar",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Refraction index",
+    "Photon",
+    "Polarization filter"
+   ]
+  },
+  {
+   "prompt": "Name an electric-circuit component or quantity.",
+   "topic": "Circuits",
+   "answers": [
+    {
+     "name": "Battery",
+     "tier": "broad"
+    },
+    {
+     "name": "Resistor",
+     "tier": "broad"
+    },
+    {
+     "name": "Wire",
+     "tier": "broad"
+    },
+    {
+     "name": "Switch",
+     "tier": "broad"
+    },
+    {
+     "name": "Light bulb",
+     "tier": "broad"
+    },
+    {
+     "name": "Current",
+     "tier": "broad"
+    },
+    {
+     "name": "Voltage",
+     "tier": "broad"
+    },
+    {
+     "name": "Resistance",
+     "tier": "medium"
+    },
+    {
+     "name": "Ohm",
+     "tier": "medium"
+    },
+    {
+     "name": "Ammeter",
+     "tier": "medium"
+    },
+    {
+     "name": "Voltmeter",
+     "tier": "medium"
+    },
+    {
+     "name": "Series circuit",
+     "tier": "medium"
+    },
+    {
+     "name": "Parallel circuit",
+     "tier": "medium"
+    },
+    {
+     "name": "Fuse",
+     "tier": "medium"
+    },
+    {
+     "name": "Kirchhoff's junction rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Kirchhoff's loop rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Equivalent resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Internal resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "EMF",
+     "tier": "niche"
+    },
+    {
+     "name": "Circuit breaker",
+     "tier": "niche"
+    },
+    {
+     "name": "Ground",
+     "tier": "niche"
+    },
+    {
+     "name": "Short circuit",
+     "tier": "niche"
+    },
+    {
+     "name": "Power dissipated",
+     "tier": "niche"
+    },
+    {
+     "name": "Potential difference",
+     "tier": "niche"
+    },
+    {
+     "name": "Ohmmeter",
+     "tier": "niche"
+    },
+    {
+     "name": "Multimeter",
+     "tier": "niche"
+    },
+    {
+     "name": "Diode",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Torque",
+    "Pendulum",
+    "Buoyancy"
+   ]
+  },
+  {
+   "prompt": "Name a material that is a good electrical conductor or insulator.",
+   "topic": "Circuits",
+   "answers": [
+    {
+     "name": "Copper",
+     "tier": "broad"
+    },
+    {
+     "name": "Rubber",
+     "tier": "broad"
+    },
+    {
+     "name": "Plastic",
+     "tier": "broad"
+    },
+    {
+     "name": "Glass",
+     "tier": "broad"
+    },
+    {
+     "name": "Aluminum",
+     "tier": "broad"
+    },
+    {
+     "name": "Silver",
+     "tier": "broad"
+    },
+    {
+     "name": "Gold",
+     "tier": "medium"
+    },
+    {
+     "name": "Wood",
+     "tier": "medium"
+    },
+    {
+     "name": "Iron",
+     "tier": "medium"
+    },
+    {
+     "name": "Salt water",
+     "tier": "medium"
+    },
+    {
+     "name": "Graphite",
+     "tier": "medium"
+    },
+    {
+     "name": "Steel",
+     "tier": "medium"
+    },
+    {
+     "name": "Porcelain",
+     "tier": "niche"
+    },
+    {
+     "name": "Mica",
+     "tier": "niche"
+    },
+    {
+     "name": "Teflon",
+     "tier": "niche"
+    },
+    {
+     "name": "Silicon",
+     "tier": "niche"
+    },
+    {
+     "name": "Germanium",
+     "tier": "niche"
+    },
+    {
+     "name": "Mercury",
+     "tier": "niche"
+    },
+    {
+     "name": "Distilled water",
+     "tier": "niche"
+    },
+    {
+     "name": "Air",
+     "tier": "niche"
+    },
+    {
+     "name": "Diamond",
+     "tier": "niche"
+    },
+    {
+     "name": "Ceramic",
+     "tier": "niche"
+    },
+    {
+     "name": "Paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Styrofoam",
+     "tier": "niche"
+    },
+    {
+     "name": "Platinum",
+     "tier": "niche"
+    },
+    {
+     "name": "Brass",
+     "tier": "niche"
+    },
+    {
+     "name": "Human body",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Vacuum tube",
+    "Photon",
+    "Magnetic field"
+   ]
+  },
+  {
+   "prompt": "Name a famous physicist.",
+   "topic": "History of Physics",
+   "answers": [
+    {
+     "name": "Isaac Newton",
+     "tier": "broad",
+     "aliases": [
+      "Newton"
+     ]
+    },
+    {
+     "name": "Albert Einstein",
+     "tier": "broad",
+     "aliases": [
+      "Einstein"
+     ]
+    },
+    {
+     "name": "Galileo Galilei",
+     "tier": "broad",
+     "aliases": [
+      "Galileo"
+     ]
+    },
+    {
+     "name": "Stephen Hawking",
+     "tier": "broad",
+     "aliases": [
+      "Hawking"
+     ]
+    },
+    {
+     "name": "Marie Curie",
+     "tier": "medium",
+     "aliases": [
+      "Curie"
+     ]
+    },
+    {
+     "name": "Nikola Tesla",
+     "tier": "medium",
+     "aliases": [
+      "Tesla"
+     ]
+    },
+    {
+     "name": "Richard Feynman",
+     "tier": "medium",
+     "aliases": [
+      "Feynman"
+     ]
+    },
+    {
+     "name": "Niels Bohr",
+     "tier": "medium",
+     "aliases": [
+      "Bohr"
+     ]
+    },
+    {
+     "name": "Michael Faraday",
+     "tier": "medium",
+     "aliases": [
+      "Faraday"
+     ]
+    },
+    {
+     "name": "James Clerk Maxwell",
+     "tier": "medium",
+     "aliases": [
+      "Maxwell"
+     ]
+    },
+    {
+     "name": "Robert Hooke",
+     "tier": "niche",
+     "aliases": [
+      "Hooke"
+     ]
+    },
+    {
+     "name": "Christiaan Huygens",
+     "tier": "niche",
+     "aliases": [
+      "Huygens"
+     ]
+    },
+    {
+     "name": "Johannes Kepler",
+     "tier": "niche",
+     "aliases": [
+      "Kepler"
+     ]
+    },
+    {
+     "name": "Blaise Pascal",
+     "tier": "niche",
+     "aliases": [
+      "Pascal"
+     ]
+    },
+    {
+     "name": "Archimedes",
+     "tier": "niche"
+    },
+    {
+     "name": "Daniel Bernoulli",
+     "tier": "niche",
+     "aliases": [
+      "Bernoulli"
+     ]
+    },
+    {
+     "name": "James Joule",
+     "tier": "niche",
+     "aliases": [
+      "Joule"
+     ]
+    },
+    {
+     "name": "Henry Cavendish",
+     "tier": "niche",
+     "aliases": [
+      "Cavendish"
+     ]
+    },
+    {
+     "name": "Max Planck",
+     "tier": "niche",
+     "aliases": [
+      "Planck"
+     ]
+    },
+    {
+     "name": "Erwin Schrödinger",
+     "tier": "niche",
+     "aliases": [
+      "Schrodinger"
+     ]
+    },
+    {
+     "name": "Werner Heisenberg",
+     "tier": "niche",
+     "aliases": [
+      "Heisenberg"
+     ]
+    },
+    {
+     "name": "Enrico Fermi",
+     "tier": "niche",
+     "aliases": [
+      "Fermi"
+     ]
+    },
+    {
+     "name": "Paul Dirac",
+     "tier": "niche",
+     "aliases": [
+      "Dirac"
+     ]
+    },
+    {
+     "name": "Emmy Noether",
+     "tier": "niche",
+     "aliases": [
+      "Noether"
+     ]
+    },
+    {
+     "name": "Lise Meitner",
+     "tier": "niche",
+     "aliases": [
+      "Meitner"
+     ]
+    }
+   ],
+   "decoys": [
+    "Charles Darwin",
+    "Gregor Mendel",
+    "Louis Pasteur"
+   ]
+  },
+  {
+   "prompt": "Name something measured in newtons, joules or watts.",
+   "topic": "Units and Measurement",
+   "answers": [
+    {
+     "name": "Force",
+     "tier": "broad"
+    },
+    {
+     "name": "Energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Power",
+     "tier": "broad"
+    },
+    {
+     "name": "Work",
+     "tier": "broad"
+    },
+    {
+     "name": "Weight",
+     "tier": "broad"
+    },
+    {
+     "name": "Kinetic energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Potential energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Tension",
+     "tier": "medium"
+    },
+    {
+     "name": "Friction",
+     "tier": "medium"
+    },
+    {
+     "name": "Heat",
+     "tier": "medium"
+    },
+    {
+     "name": "Electric power",
+     "tier": "medium"
+    },
+    {
+     "name": "Normal force",
+     "tier": "niche"
+    },
+    {
+     "name": "Thrust",
+     "tier": "niche"
+    },
+    {
+     "name": "Lift",
+     "tier": "niche"
+    },
+    {
+     "name": "Drag",
+     "tier": "niche"
+    },
+    {
+     "name": "Spring force",
+     "tier": "niche"
+    },
+    {
+     "name": "Buoyant force",
+     "tier": "niche"
+    },
+    {
+     "name": "Mechanical energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermal energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Radiant power",
+     "tier": "niche"
+    },
+    {
+     "name": "Luminosity",
+     "tier": "niche"
+    },
+    {
+     "name": "Work done by gravity",
+     "tier": "niche"
+    },
+    {
+     "name": "Rate of energy transfer",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Momentum",
+    "Velocity",
+    "Pressure",
+    "Mass"
+   ]
+  },
+  {
+   "prompt": "Name a measuring tool used in a physics lab.",
+   "topic": "Lab Skills",
+   "answers": [
+    {
+     "name": "Ruler",
+     "tier": "broad",
+     "aliases": [
+      "meter stick"
+     ]
+    },
+    {
+     "name": "Stopwatch",
+     "tier": "broad",
+     "aliases": [
+      "timer"
+     ]
+    },
+    {
+     "name": "Scale",
+     "tier": "broad",
+     "aliases": [
+      "balance"
+     ]
+    },
+    {
+     "name": "Thermometer",
+     "tier": "broad"
+    },
+    {
+     "name": "Protractor",
+     "tier": "broad"
+    },
+    {
+     "name": "Spring scale",
+     "tier": "medium",
+     "aliases": [
+      "force meter"
+     ]
+    },
+    {
+     "name": "Motion detector",
+     "tier": "medium",
+     "aliases": [
+      "motion sensor"
+     ]
+    },
+    {
+     "name": "Photogate",
+     "tier": "medium"
+    },
+    {
+     "name": "Force sensor",
+     "tier": "medium"
+    },
+    {
+     "name": "Multimeter",
+     "tier": "medium"
+    },
+    {
+     "name": "Caliper",
+     "tier": "medium",
+     "aliases": [
+      "vernier caliper"
+     ]
+    },
+    {
+     "name": "Voltmeter",
+     "tier": "medium"
+    },
+    {
+     "name": "Ammeter",
+     "tier": "medium"
+    },
+    {
+     "name": "Micrometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Accelerometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Ticker tape timer",
+     "tier": "niche"
+    },
+    {
+     "name": "Air track",
+     "tier": "niche"
+    },
+    {
+     "name": "Dynamics cart",
+     "tier": "niche"
+    },
+    {
+     "name": "Oscilloscope",
+     "tier": "niche"
+    },
+    {
+     "name": "Strobe light",
+     "tier": "niche"
+    },
+    {
+     "name": "High-speed camera",
+     "tier": "niche"
+    },
+    {
+     "name": "Video analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Laser",
+     "tier": "niche"
+    },
+    {
+     "name": "Sound level meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Tachometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Barometer",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Beaker",
+    "Bunsen burner",
+    "Petri dish"
+   ]
+  },
+  {
+   "prompt": "Name a source of error in a physics experiment.",
+   "topic": "Lab Skills",
+   "answers": [
+    {
+     "name": "Human error",
+     "tier": "broad",
+     "aliases": [
+      "reaction time"
+     ]
+    },
+    {
+     "name": "Friction",
+     "tier": "broad"
+    },
+    {
+     "name": "Air resistance",
+     "tier": "broad"
+    },
+    {
+     "name": "Measurement error",
+     "tier": "broad"
+    },
+    {
+     "name": "Parallax",
+     "tier": "medium"
+    },
+    {
+     "name": "Random error",
+     "tier": "medium"
+    },
+    {
+     "name": "Systematic error",
+     "tier": "medium"
+    },
+    {
+     "name": "Uncalibrated equipment",
+     "tier": "medium",
+     "aliases": [
+      "calibration"
+     ]
+    },
+    {
+     "name": "Rounding",
+     "tier": "medium"
+    },
+    {
+     "name": "Zero error",
+     "tier": "niche"
+    },
+    {
+     "name": "Instrument precision",
+     "tier": "niche",
+     "aliases": [
+      "resolution"
+     ]
+    },
+    {
+     "name": "Energy lost to sound",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy lost to heat",
+     "tier": "niche"
+    },
+    {
+     "name": "String stretch",
+     "tier": "niche"
+    },
+    {
+     "name": "Wobbling",
+     "tier": "niche"
+    },
+    {
+     "name": "Not level surface",
+     "tier": "niche"
+    },
+    {
+     "name": "Massless string assumption",
+     "tier": "niche"
+    },
+    {
+     "name": "Uncertainty",
+     "tier": "niche"
+    },
+    {
+     "name": "Sample size",
+     "tier": "niche"
+    },
+    {
+     "name": "Timing delay",
+     "tier": "niche"
+    },
+    {
+     "name": "Drafts",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Opinion",
+    "Luck",
+    "Color"
+   ]
+  },
+  {
+   "prompt": "Name a quantity that is conserved in physics.",
+   "topic": "Conservation Laws",
+   "answers": [
+    {
+     "name": "Energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Momentum",
+     "tier": "broad"
+    },
+    {
+     "name": "Mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Charge",
+     "tier": "broad",
+     "aliases": [
+      "electric charge"
+     ]
+    },
+    {
+     "name": "Angular momentum",
+     "tier": "medium"
+    },
+    {
+     "name": "Mass-energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Linear momentum",
+     "tier": "medium"
+    },
+    {
+     "name": "Mechanical energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Baryon number",
+     "tier": "niche"
+    },
+    {
+     "name": "Lepton number",
+     "tier": "niche"
+    },
+    {
+     "name": "Parity",
+     "tier": "niche"
+    },
+    {
+     "name": "Isospin",
+     "tier": "niche"
+    },
+    {
+     "name": "Total energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Color charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Strangeness",
+     "tier": "niche"
+    },
+    {
+     "name": "Center of mass velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic flux",
+     "tier": "niche"
+    },
+    {
+     "name": "Probability",
+     "tier": "niche"
+    },
+    {
+     "name": "Spin",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Speed",
+    "Temperature",
+    "Velocity",
+    "Kinetic energy"
+   ]
+  },
+  {
+   "prompt": "Name an object that often moves as a projectile.",
+   "topic": "Kinematics",
+   "answers": [
+    {
+     "name": "Baseball",
+     "tier": "broad"
+    },
+    {
+     "name": "Football",
+     "tier": "broad"
+    },
+    {
+     "name": "Basketball",
+     "tier": "broad"
+    },
+    {
+     "name": "Arrow",
+     "tier": "broad"
+    },
+    {
+     "name": "Cannonball",
+     "tier": "broad"
+    },
+    {
+     "name": "Water from a hose",
+     "tier": "broad"
+    },
+    {
+     "name": "Golf ball",
+     "tier": "medium"
+    },
+    {
+     "name": "Javelin",
+     "tier": "medium"
+    },
+    {
+     "name": "Shot put",
+     "tier": "medium"
+    },
+    {
+     "name": "Soccer ball",
+     "tier": "medium"
+    },
+    {
+     "name": "Tennis ball",
+     "tier": "medium"
+    },
+    {
+     "name": "Long jumper",
+     "tier": "medium"
+    },
+    {
+     "name": "Paper airplane",
+     "tier": "medium"
+    },
+    {
+     "name": "Discus",
+     "tier": "niche"
+    },
+    {
+     "name": "Hammer throw",
+     "tier": "niche"
+    },
+    {
+     "name": "Water balloon",
+     "tier": "niche"
+    },
+    {
+     "name": "Trebuchet stone",
+     "tier": "niche"
+    },
+    {
+     "name": "Fireworks shell",
+     "tier": "niche"
+    },
+    {
+     "name": "Skateboarder off a ramp",
+     "tier": "niche"
+    },
+    {
+     "name": "Ski jumper",
+     "tier": "niche"
+    },
+    {
+     "name": "Dart",
+     "tier": "niche"
+    },
+    {
+     "name": "Frisbee",
+     "tier": "niche"
+    },
+    {
+     "name": "Stunt motorcycle",
+     "tier": "niche"
+    },
+    {
+     "name": "Bullet",
+     "tier": "niche"
+    },
+    {
+     "name": "Fountain water",
+     "tier": "niche"
+    },
+    {
+     "name": "Volleyball serve",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Elevator",
+    "Car on a highway",
+    "Ceiling fan"
+   ]
+  },
+  {
+   "prompt": "Name a graph used to analyze motion, or what its slope or area tells you.",
+   "topic": "Kinematics",
+   "answers": [
+    {
+     "name": "Position-time graph",
+     "tier": "broad",
+     "aliases": [
+      "position vs time"
+     ]
+    },
+    {
+     "name": "Velocity-time graph",
+     "tier": "broad",
+     "aliases": [
+      "velocity vs time"
+     ]
+    },
+    {
+     "name": "Slope",
+     "tier": "broad"
+    },
+    {
+     "name": "Area under the curve",
+     "tier": "broad"
+    },
+    {
+     "name": "Acceleration-time graph",
+     "tier": "medium"
+    },
+    {
+     "name": "Displacement",
+     "tier": "medium"
+    },
+    {
+     "name": "Velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Acceleration",
+     "tier": "medium"
+    },
+    {
+     "name": "Distance-time graph",
+     "tier": "medium"
+    },
+    {
+     "name": "Instantaneous velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Average velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Change in velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Concavity",
+     "tier": "niche"
+    },
+    {
+     "name": "Horizontal line means constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Negative slope",
+     "tier": "niche"
+    },
+    {
+     "name": "Intercept",
+     "tier": "niche"
+    },
+    {
+     "name": "Linearization",
+     "tier": "niche"
+    },
+    {
+     "name": "Force-time graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Force-position graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Best-fit line",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pie chart",
+    "Histogram",
+    "Box plot"
+   ]
+  },
+  {
+   "prompt": "Name an Olympic sport or activity that shows a physics concept.",
+   "topic": "Applications",
+   "answers": [
+    {
+     "name": "Diving",
+     "tier": "broad"
+    },
+    {
+     "name": "Figure skating",
+     "tier": "broad"
+    },
+    {
+     "name": "Skiing",
+     "tier": "broad"
+    },
+    {
+     "name": "Gymnastics",
+     "tier": "broad"
+    },
+    {
+     "name": "Long jump",
+     "tier": "broad"
+    },
+    {
+     "name": "Pole vault",
+     "tier": "medium"
+    },
+    {
+     "name": "Shot put",
+     "tier": "medium"
+    },
+    {
+     "name": "Javelin",
+     "tier": "medium"
+    },
+    {
+     "name": "Ski jumping",
+     "tier": "medium"
+    },
+    {
+     "name": "Cycling",
+     "tier": "medium"
+    },
+    {
+     "name": "Bobsled",
+     "tier": "medium"
+    },
+    {
+     "name": "Archery",
+     "tier": "medium"
+    },
+    {
+     "name": "Hammer throw",
+     "tier": "niche"
+    },
+    {
+     "name": "Discus",
+     "tier": "niche"
+    },
+    {
+     "name": "Speed skating",
+     "tier": "niche"
+    },
+    {
+     "name": "Luge",
+     "tier": "niche"
+    },
+    {
+     "name": "Curling",
+     "tier": "niche"
+    },
+    {
+     "name": "Trampoline",
+     "tier": "niche"
+    },
+    {
+     "name": "High jump",
+     "tier": "niche"
+    },
+    {
+     "name": "Swimming",
+     "tier": "niche"
+    },
+    {
+     "name": "Rowing",
+     "tier": "niche"
+    },
+    {
+     "name": "Snowboarding halfpipe",
+     "tier": "niche"
+    },
+    {
+     "name": "Weightlifting",
+     "tier": "niche"
+    },
+    {
+     "name": "Sprinting",
+     "tier": "niche"
+    },
+    {
+     "name": "Rock climbing",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Chess",
+    "Spelling bee",
+    "Debate"
+   ]
+  },
+  {
+   "prompt": "Name an amusement park ride or feature explained by physics.",
+   "topic": "Applications",
+   "answers": [
+    {
+     "name": "Roller coaster",
+     "tier": "broad"
+    },
+    {
+     "name": "Ferris wheel",
+     "tier": "broad"
+    },
+    {
+     "name": "Bumper cars",
+     "tier": "broad"
+    },
+    {
+     "name": "Drop tower",
+     "tier": "broad",
+     "aliases": [
+      "free fall ride"
+     ]
+    },
+    {
+     "name": "Swings",
+     "tier": "broad"
+    },
+    {
+     "name": "Loop",
+     "tier": "medium",
+     "aliases": [
+      "vertical loop"
+     ]
+    },
+    {
+     "name": "Pirate ship ride",
+     "tier": "medium"
+    },
+    {
+     "name": "Carousel",
+     "tier": "medium",
+     "aliases": [
+      "merry-go-round"
+     ]
+    },
+    {
+     "name": "Rotor",
+     "tier": "medium"
+    },
+    {
+     "name": "Log flume",
+     "tier": "medium"
+    },
+    {
+     "name": "Zipline",
+     "tier": "medium"
+    },
+    {
+     "name": "Banked curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Launch coaster",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravitron",
+     "tier": "niche"
+    },
+    {
+     "name": "Teacups",
+     "tier": "niche"
+    },
+    {
+     "name": "Tilt-A-Whirl",
+     "tier": "niche"
+    },
+    {
+     "name": "Bungee",
+     "tier": "niche"
+    },
+    {
+     "name": "Water slide",
+     "tier": "niche"
+    },
+    {
+     "name": "Slingshot ride",
+     "tier": "niche"
+    },
+    {
+     "name": "Airtime hill",
+     "tier": "niche"
+    },
+    {
+     "name": "Clothoid loop",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic brakes",
+     "tier": "niche"
+    },
+    {
+     "name": "Chain lift",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ticket booth",
+    "Food stand",
+    "Gift shop"
+   ]
+  },
+  {
+   "prompt": "Name a property of matter or material.",
+   "topic": "Matter",
+   "answers": [
+    {
+     "name": "Mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Volume",
+     "tier": "broad"
+    },
+    {
+     "name": "Density",
+     "tier": "broad"
+    },
+    {
+     "name": "Weight",
+     "tier": "broad"
+    },
+    {
+     "name": "Temperature",
+     "tier": "broad"
+    },
+    {
+     "name": "Elasticity",
+     "tier": "medium"
+    },
+    {
+     "name": "Hardness",
+     "tier": "medium"
+    },
+    {
+     "name": "Inertia",
+     "tier": "medium"
+    },
+    {
+     "name": "Melting point",
+     "tier": "medium"
+    },
+    {
+     "name": "Boiling point",
+     "tier": "medium"
+    },
+    {
+     "name": "Conductivity",
+     "tier": "medium"
+    },
+    {
+     "name": "Young's modulus",
+     "tier": "niche"
+    },
+    {
+     "name": "Tensile strength",
+     "tier": "niche"
+    },
+    {
+     "name": "Ductility",
+     "tier": "niche"
+    },
+    {
+     "name": "Malleability",
+     "tier": "niche"
+    },
+    {
+     "name": "Brittleness",
+     "tier": "niche"
+    },
+    {
+     "name": "Viscosity",
+     "tier": "niche"
+    },
+    {
+     "name": "Specific heat",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermal expansion",
+     "tier": "niche"
+    },
+    {
+     "name": "Compressibility",
+     "tier": "niche"
+    },
+    {
+     "name": "Plasticity",
+     "tier": "niche"
+    },
+    {
+     "name": "Stress",
+     "tier": "niche"
+    },
+    {
+     "name": "Strain",
+     "tier": "niche"
+    },
+    {
+     "name": "Yield point",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Velocity",
+    "Impulse",
+    "Acceleration"
+   ]
+  },
+  {
+   "prompt": "Name a unit of length, mass or time.",
+   "topic": "Units and Measurement",
+   "answers": [
+    {
+     "name": "Meter",
+     "tier": "broad"
+    },
+    {
+     "name": "Kilogram",
+     "tier": "broad"
+    },
+    {
+     "name": "Second",
+     "tier": "broad"
+    },
+    {
+     "name": "Inch",
+     "tier": "broad"
+    },
+    {
+     "name": "Foot",
+     "tier": "broad"
+    },
+    {
+     "name": "Pound",
+     "tier": "broad"
+    },
+    {
+     "name": "Minute",
+     "tier": "broad"
+    },
+    {
+     "name": "Centimeter",
+     "tier": "medium"
+    },
+    {
+     "name": "Millimeter",
+     "tier": "medium"
+    },
+    {
+     "name": "Kilometer",
+     "tier": "medium"
+    },
+    {
+     "name": "Gram",
+     "tier": "medium"
+    },
+    {
+     "name": "Mile",
+     "tier": "medium"
+    },
+    {
+     "name": "Hour",
+     "tier": "medium"
+    },
+    {
+     "name": "Yard",
+     "tier": "medium"
+    },
+    {
+     "name": "Micrometer",
+     "tier": "niche",
+     "aliases": [
+      "micron"
+     ]
+    },
+    {
+     "name": "Nanometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Light-year",
+     "tier": "niche"
+    },
+    {
+     "name": "Astronomical unit",
+     "tier": "niche"
+    },
+    {
+     "name": "Parsec",
+     "tier": "niche"
+    },
+    {
+     "name": "Angstrom",
+     "tier": "niche"
+    },
+    {
+     "name": "Slug",
+     "tier": "niche"
+    },
+    {
+     "name": "Metric ton",
+     "tier": "niche",
+     "aliases": [
+      "tonne"
+     ]
+    },
+    {
+     "name": "Ounce",
+     "tier": "niche"
+    },
+    {
+     "name": "Nautical mile",
+     "tier": "niche"
+    },
+    {
+     "name": "Millisecond",
+     "tier": "niche"
+    },
+    {
+     "name": "Microsecond",
+     "tier": "niche"
+    },
+    {
+     "name": "Atomic mass unit",
+     "tier": "niche"
+    },
+    {
+     "name": "Fortnight",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Newton",
+    "Joule",
+    "Watt",
+    "Pascal"
+   ]
+  },
+  {
+   "prompt": "Name a metric prefix.",
+   "topic": "Units and Measurement",
+   "answers": [
+    {
+     "name": "Kilo",
+     "tier": "broad"
+    },
+    {
+     "name": "Centi",
+     "tier": "broad"
+    },
+    {
+     "name": "Milli",
+     "tier": "broad"
+    },
+    {
+     "name": "Mega",
+     "tier": "broad"
+    },
+    {
+     "name": "Micro",
+     "tier": "medium"
+    },
+    {
+     "name": "Nano",
+     "tier": "medium"
+    },
+    {
+     "name": "Giga",
+     "tier": "medium"
+    },
+    {
+     "name": "Deci",
+     "tier": "medium"
+    },
+    {
+     "name": "Tera",
+     "tier": "medium"
+    },
+    {
+     "name": "Pico",
+     "tier": "niche"
+    },
+    {
+     "name": "Femto",
+     "tier": "niche"
+    },
+    {
+     "name": "Atto",
+     "tier": "niche"
+    },
+    {
+     "name": "Hecto",
+     "tier": "niche"
+    },
+    {
+     "name": "Deca",
+     "tier": "niche",
+     "aliases": [
+      "deka"
+     ]
+    },
+    {
+     "name": "Peta",
+     "tier": "niche"
+    },
+    {
+     "name": "Exa",
+     "tier": "niche"
+    },
+    {
+     "name": "Zetta",
+     "tier": "niche"
+    },
+    {
+     "name": "Yotta",
+     "tier": "niche"
+    },
+    {
+     "name": "Zepto",
+     "tier": "niche"
+    },
+    {
+     "name": "Yocto",
+     "tier": "niche"
+    },
+    {
+     "name": "Ronna",
+     "tier": "niche"
+    },
+    {
+     "name": "Quetta",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mini",
+    "Ultra",
+    "Hyper"
+   ]
+  },
+  {
+   "prompt": "Name a planet or moon whose gravity is different from Earth's.",
+   "topic": "Gravitation",
+   "answers": [
+    {
+     "name": "Moon",
+     "tier": "broad"
+    },
+    {
+     "name": "Mars",
+     "tier": "broad"
+    },
+    {
+     "name": "Jupiter",
+     "tier": "broad"
+    },
+    {
+     "name": "Venus",
+     "tier": "broad"
+    },
+    {
+     "name": "Mercury",
+     "tier": "broad"
+    },
+    {
+     "name": "Saturn",
+     "tier": "medium"
+    },
+    {
+     "name": "Neptune",
+     "tier": "medium"
+    },
+    {
+     "name": "Uranus",
+     "tier": "medium"
+    },
+    {
+     "name": "Pluto",
+     "tier": "medium"
+    },
+    {
+     "name": "Titan",
+     "tier": "niche"
+    },
+    {
+     "name": "Europa",
+     "tier": "niche"
+    },
+    {
+     "name": "Io",
+     "tier": "niche"
+    },
+    {
+     "name": "Ganymede",
+     "tier": "niche"
+    },
+    {
+     "name": "Callisto",
+     "tier": "niche"
+    },
+    {
+     "name": "Enceladus",
+     "tier": "niche"
+    },
+    {
+     "name": "Triton",
+     "tier": "niche"
+    },
+    {
+     "name": "Phobos",
+     "tier": "niche"
+    },
+    {
+     "name": "Deimos",
+     "tier": "niche"
+    },
+    {
+     "name": "Ceres",
+     "tier": "niche"
+    },
+    {
+     "name": "Charon",
+     "tier": "niche"
+    },
+    {
+     "name": "Miranda",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sun spot",
+    "Asteroid belt",
+    "Comet tail"
+   ]
+  },
+  {
+   "prompt": "Name a type of motion.",
+   "topic": "Kinematics",
+   "answers": [
+    {
+     "name": "Linear motion",
+     "tier": "broad"
+    },
+    {
+     "name": "Circular motion",
+     "tier": "broad"
+    },
+    {
+     "name": "Projectile motion",
+     "tier": "broad"
+    },
+    {
+     "name": "Rotational motion",
+     "tier": "broad"
+    },
+    {
+     "name": "Free fall",
+     "tier": "broad"
+    },
+    {
+     "name": "Oscillatory motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Periodic motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Uniform motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Accelerated motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Translational motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Rolling",
+     "tier": "medium"
+    },
+    {
+     "name": "Simple harmonic motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Random motion",
+     "tier": "niche",
+     "aliases": [
+      "Brownian motion"
+     ]
+    },
+    {
+     "name": "Rectilinear motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Curvilinear motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Orbital motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Spinning",
+     "tier": "niche"
+    },
+    {
+     "name": "Vibrational motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Precession",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Non-uniform circular motion",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Induction",
+    "Refraction",
+    "Diffusion"
+   ]
+  },
+  {
+   "prompt": "Name a material or object that stores elastic potential energy.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Spring",
+     "tier": "broad"
+    },
+    {
+     "name": "Rubber band",
+     "tier": "broad"
+    },
+    {
+     "name": "Trampoline",
+     "tier": "broad"
+    },
+    {
+     "name": "Bow",
+     "tier": "broad",
+     "aliases": [
+      "archery bow"
+     ]
+    },
+    {
+     "name": "Bungee cord",
+     "tier": "broad"
+    },
+    {
+     "name": "Slingshot",
+     "tier": "medium"
+    },
+    {
+     "name": "Pogo stick",
+     "tier": "medium"
+    },
+    {
+     "name": "Balloon",
+     "tier": "medium"
+    },
+    {
+     "name": "Diving board",
+     "tier": "medium"
+    },
+    {
+     "name": "Pole vault pole",
+     "tier": "medium"
+    },
+    {
+     "name": "Watch spring",
+     "tier": "niche",
+     "aliases": [
+      "mainspring"
+     ]
+    },
+    {
+     "name": "Mousetrap",
+     "tier": "niche"
+    },
+    {
+     "name": "Catapult",
+     "tier": "niche",
+     "aliases": [
+      "trebuchet"
+     ]
+    },
+    {
+     "name": "Car suspension",
+     "tier": "niche"
+    },
+    {
+     "name": "Compressed air",
+     "tier": "niche"
+    },
+    {
+     "name": "Tennis racket strings",
+     "tier": "niche"
+    },
+    {
+     "name": "Golf ball",
+     "tier": "niche"
+    },
+    {
+     "name": "Mattress springs",
+     "tier": "niche"
+    },
+    {
+     "name": "Garage door spring",
+     "tier": "niche"
+    },
+    {
+     "name": "Wind-up toy",
+     "tier": "niche"
+    },
+    {
+     "name": "Retractable pen",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Battery",
+    "Gasoline",
+    "Food"
+   ]
+  },
+  {
+   "prompt": "Name a law or principle in physics named after a person.",
+   "topic": "History of Physics",
+   "answers": [
+    {
+     "name": "Newton's laws",
+     "tier": "broad",
+     "aliases": [
+      "Newton's law"
+     ]
+    },
+    {
+     "name": "Hooke's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Ohm's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Archimedes' principle",
+     "tier": "broad"
+    },
+    {
+     "name": "Pascal's principle",
+     "tier": "medium"
+    },
+    {
+     "name": "Bernoulli's principle",
+     "tier": "medium"
+    },
+    {
+     "name": "Kepler's laws",
+     "tier": "medium"
+    },
+    {
+     "name": "Coulomb's law",
+     "tier": "medium"
+    },
+    {
+     "name": "Snell's law",
+     "tier": "medium"
+    },
+    {
+     "name": "Kirchhoff's rules",
+     "tier": "niche"
+    },
+    {
+     "name": "Faraday's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Lenz's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Ampère's law",
+     "tier": "niche",
+     "aliases": [
+      "Ampere's law"
+     ]
+    },
+    {
+     "name": "Gauss's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Boyle's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Charles's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Doppler effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Huygens' principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Stefan-Boltzmann law",
+     "tier": "niche"
+    },
+    {
+     "name": "Wien's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Planck's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Heisenberg uncertainty principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Pauli exclusion principle",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Murphy's law",
+    "Moore's law",
+    "Parkinson's law"
+   ]
+  },
+  {
+   "prompt": "Name something that slows down a falling object or reduces drag.",
+   "topic": "Forces",
+   "answers": [
+    {
+     "name": "Parachute",
+     "tier": "broad"
+    },
+    {
+     "name": "Air resistance",
+     "tier": "broad"
+    },
+    {
+     "name": "Wind",
+     "tier": "broad"
+    },
+    {
+     "name": "Wings",
+     "tier": "broad"
+    },
+    {
+     "name": "Terminal velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Streamlining",
+     "tier": "medium",
+     "aliases": [
+      "streamlined shape"
+     ]
+    },
+    {
+     "name": "Surface area",
+     "tier": "medium"
+    },
+    {
+     "name": "Drag coefficient",
+     "tier": "medium"
+    },
+    {
+     "name": "Skydiving position",
+     "tier": "medium"
+    },
+    {
+     "name": "Wingsuit",
+     "tier": "niche"
+    },
+    {
+     "name": "Drogue chute",
+     "tier": "niche"
+    },
+    {
+     "name": "Dimples on a golf ball",
+     "tier": "niche"
+    },
+    {
+     "name": "Aerodynamic fairing",
+     "tier": "niche"
+    },
+    {
+     "name": "Spoiler",
+     "tier": "niche"
+    },
+    {
+     "name": "Air brakes",
+     "tier": "niche"
+    },
+    {
+     "name": "Feathers",
+     "tier": "niche"
+    },
+    {
+     "name": "Dandelion seed",
+     "tier": "niche"
+    },
+    {
+     "name": "Maple seed",
+     "tier": "niche",
+     "aliases": [
+      "samara"
+     ]
+    },
+    {
+     "name": "Low-density shape",
+     "tier": "niche"
+    },
+    {
+     "name": "Fluid viscosity",
+     "tier": "niche"
+    },
+    {
+     "name": "Reynolds number",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Magnet",
+    "Battery",
+    "Spring scale"
+   ]
+  },
+  {
+   "prompt": "Name a way heat is transferred or a thermal-physics term.",
+   "topic": "Thermal Physics",
+   "answers": [
+    {
+     "name": "Conduction",
+     "tier": "broad"
+    },
+    {
+     "name": "Convection",
+     "tier": "broad"
+    },
+    {
+     "name": "Radiation",
+     "tier": "broad"
+    },
+    {
+     "name": "Temperature",
+     "tier": "broad"
+    },
+    {
+     "name": "Heat",
+     "tier": "broad"
+    },
+    {
+     "name": "Thermal equilibrium",
+     "tier": "medium"
+    },
+    {
+     "name": "Insulator",
+     "tier": "medium"
+    },
+    {
+     "name": "Conductor",
+     "tier": "medium"
+    },
+    {
+     "name": "Specific heat",
+     "tier": "medium"
+    },
+    {
+     "name": "Thermal expansion",
+     "tier": "medium"
+    },
+    {
+     "name": "Absolute zero",
+     "tier": "medium"
+    },
+    {
+     "name": "Latent heat",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermal conductivity",
+     "tier": "niche"
+    },
+    {
+     "name": "Kelvin",
+     "tier": "niche"
+    },
+    {
+     "name": "Calorimetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Zeroth law of thermodynamics",
+     "tier": "niche"
+    },
+    {
+     "name": "First law of thermodynamics",
+     "tier": "niche"
+    },
+    {
+     "name": "Entropy",
+     "tier": "niche"
+    },
+    {
+     "name": "Heat engine",
+     "tier": "niche"
+    },
+    {
+     "name": "Blackbody radiation",
+     "tier": "niche"
+    },
+    {
+     "name": "Emissivity",
+     "tier": "niche"
+    },
+    {
+     "name": "R-value",
+     "tier": "niche"
+    },
+    {
+     "name": "Convection current",
+     "tier": "niche"
+    },
+    {
+     "name": "Heat sink",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Inertia",
+    "Torque",
+    "Impulse"
+   ]
+  },
+  {
+   "prompt": "Name a situation where an object is in equilibrium.",
+   "topic": "Forces",
+   "answers": [
+    {
+     "name": "Book on a table",
+     "tier": "broad"
+    },
+    {
+     "name": "Hanging picture",
+     "tier": "broad",
+     "aliases": [
+      "picture frame"
+     ]
+    },
+    {
+     "name": "Parked car",
+     "tier": "broad"
+    },
+    {
+     "name": "Person standing still",
+     "tier": "broad"
+    },
+    {
+     "name": "Car at constant velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Skydiver at terminal velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Balanced seesaw",
+     "tier": "medium"
+    },
+    {
+     "name": "Tug of war tie",
+     "tier": "medium"
+    },
+    {
+     "name": "Floating boat",
+     "tier": "medium"
+    },
+    {
+     "name": "Elevator moving at constant speed",
+     "tier": "niche"
+    },
+    {
+     "name": "Traffic light hanging from cables",
+     "tier": "niche"
+    },
+    {
+     "name": "Ladder leaning on a wall",
+     "tier": "niche"
+    },
+    {
+     "name": "Mobile sculpture",
+     "tier": "niche"
+    },
+    {
+     "name": "Bridge",
+     "tier": "niche"
+    },
+    {
+     "name": "Crane holding a load",
+     "tier": "niche"
+    },
+    {
+     "name": "Plane in level flight at constant speed",
+     "tier": "niche"
+    },
+    {
+     "name": "Satellite",
+     "tier": "niche"
+    },
+    {
+     "name": "Bookshelf",
+     "tier": "niche"
+    },
+    {
+     "name": "Suspension bridge",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Falling apple",
+    "Accelerating rocket",
+    "Car braking"
+   ]
+  },
+  {
+   "prompt": "Name a factor that affects the speed of a wave.",
+   "topic": "Waves",
+   "answers": [
+    {
+     "name": "Medium",
+     "tier": "broad"
+    },
+    {
+     "name": "Temperature",
+     "tier": "broad"
+    },
+    {
+     "name": "Tension",
+     "tier": "broad"
+    },
+    {
+     "name": "Density",
+     "tier": "broad"
+    },
+    {
+     "name": "Stiffness",
+     "tier": "medium"
+    },
+    {
+     "name": "Elasticity",
+     "tier": "medium"
+    },
+    {
+     "name": "Linear mass density",
+     "tier": "medium"
+    },
+    {
+     "name": "Depth of water",
+     "tier": "medium"
+    },
+    {
+     "name": "Bulk modulus",
+     "tier": "niche"
+    },
+    {
+     "name": "Index of refraction",
+     "tier": "niche"
+    },
+    {
+     "name": "Humidity",
+     "tier": "niche"
+    },
+    {
+     "name": "Wave frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Inertia of medium",
+     "tier": "niche"
+    },
+    {
+     "name": "Permittivity",
+     "tier": "niche"
+    },
+    {
+     "name": "Permeability",
+     "tier": "niche"
+    },
+    {
+     "name": "Phase of matter",
+     "tier": "niche"
+    },
+    {
+     "name": "String thickness",
+     "tier": "niche"
+    },
+    {
+     "name": "Air pressure",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Loudness",
+    "Pitch",
+    "Brightness"
+   ]
+  },
+  {
+   "prompt": "Name a form of electromagnetic radiation.",
+   "topic": "Waves",
+   "answers": [
+    {
+     "name": "Visible light",
+     "tier": "broad",
+     "aliases": [
+      "light"
+     ]
+    },
+    {
+     "name": "X-rays",
+     "tier": "broad",
+     "aliases": [
+      "x-ray"
+     ]
+    },
+    {
+     "name": "Radio waves",
+     "tier": "broad"
+    },
+    {
+     "name": "Microwaves",
+     "tier": "broad"
+    },
+    {
+     "name": "Ultraviolet",
+     "tier": "broad",
+     "aliases": [
+      "UV"
+     ]
+    },
+    {
+     "name": "Infrared",
+     "tier": "medium",
+     "aliases": [
+      "IR"
+     ]
+    },
+    {
+     "name": "Gamma rays",
+     "tier": "medium"
+    },
+    {
+     "name": "Red light",
+     "tier": "medium"
+    },
+    {
+     "name": "Blue light",
+     "tier": "medium"
+    },
+    {
+     "name": "Violet light",
+     "tier": "medium"
+    },
+    {
+     "name": "Terahertz radiation",
+     "tier": "niche"
+    },
+    {
+     "name": "Extreme ultraviolet",
+     "tier": "niche"
+    },
+    {
+     "name": "Soft X-rays",
+     "tier": "niche"
+    },
+    {
+     "name": "Hard X-rays",
+     "tier": "niche"
+    },
+    {
+     "name": "Near infrared",
+     "tier": "niche"
+    },
+    {
+     "name": "Far infrared",
+     "tier": "niche"
+    },
+    {
+     "name": "UVA",
+     "tier": "niche"
+    },
+    {
+     "name": "UVB",
+     "tier": "niche"
+    },
+    {
+     "name": "UVC",
+     "tier": "niche"
+    },
+    {
+     "name": "Radar",
+     "tier": "niche"
+    },
+    {
+     "name": "FM radio",
+     "tier": "niche"
+    },
+    {
+     "name": "AM radio",
+     "tier": "niche"
+    },
+    {
+     "name": "Cosmic microwave background",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sound",
+    "Ultrasound",
+    "Seismic waves"
+   ]
+  },
+  {
+   "prompt": "Name a term from electrostatics.",
+   "topic": "Electrostatics",
+   "answers": [
+    {
+     "name": "Charge",
+     "tier": "broad"
+    },
+    {
+     "name": "Static electricity",
+     "tier": "broad"
+    },
+    {
+     "name": "Positive",
+     "tier": "broad"
+    },
+    {
+     "name": "Negative",
+     "tier": "broad"
+    },
+    {
+     "name": "Coulomb",
+     "tier": "broad"
+    },
+    {
+     "name": "Conduction",
+     "tier": "medium"
+    },
+    {
+     "name": "Induction",
+     "tier": "medium"
+    },
+    {
+     "name": "Polarization",
+     "tier": "medium"
+    },
+    {
+     "name": "Electroscope",
+     "tier": "medium"
+    },
+    {
+     "name": "Grounding",
+     "tier": "medium"
+    },
+    {
+     "name": "Attraction",
+     "tier": "medium"
+    },
+    {
+     "name": "Repulsion",
+     "tier": "medium"
+    },
+    {
+     "name": "Charging by friction",
+     "tier": "niche",
+     "aliases": [
+      "triboelectric effect"
+     ]
+    },
+    {
+     "name": "Van de Graaff generator",
+     "tier": "niche"
+    },
+    {
+     "name": "Elementary charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Coulomb's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Electric field lines",
+     "tier": "niche"
+    },
+    {
+     "name": "Conservation of charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Lightning rod",
+     "tier": "niche"
+    },
+    {
+     "name": "Faraday cage",
+     "tier": "niche"
+    },
+    {
+     "name": "Insulator",
+     "tier": "niche"
+    },
+    {
+     "name": "Conductor",
+     "tier": "niche"
+    },
+    {
+     "name": "Point charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Electrostatic precipitator",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Momentum",
+    "Buoyancy",
+    "Pendulum"
+   ]
+  },
+  {
+   "prompt": "Name a way to increase an object's kinetic energy.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Speed up",
+     "tier": "broad",
+     "aliases": [
+      "increase speed"
+     ]
+    },
+    {
+     "name": "Push it",
+     "tier": "broad"
+    },
+    {
+     "name": "Drop it",
+     "tier": "broad"
+    },
+    {
+     "name": "Increase mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Do positive work",
+     "tier": "medium"
+    },
+    {
+     "name": "Apply a force",
+     "tier": "medium"
+    },
+    {
+     "name": "Roll it down a ramp",
+     "tier": "medium"
+    },
+    {
+     "name": "Release a spring",
+     "tier": "medium"
+    },
+    {
+     "name": "Gravity",
+     "tier": "medium"
+    },
+    {
+     "name": "Convert potential energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Double speed",
+     "tier": "niche"
+    },
+    {
+     "name": "Engine thrust",
+     "tier": "niche"
+    },
+    {
+     "name": "Explosion",
+     "tier": "niche"
+    },
+    {
+     "name": "Electric field acceleration",
+     "tier": "niche"
+    },
+    {
+     "name": "Reduce friction",
+     "tier": "niche"
+    },
+    {
+     "name": "Downhill slope",
+     "tier": "niche"
+    },
+    {
+     "name": "Slingshot effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravitational assist",
+     "tier": "niche"
+    },
+    {
+     "name": "Tailwind",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Freeze it",
+    "Paint it",
+    "Measure it"
+   ]
+  }
+ ],
+ "decoys": [
+  "Mitochondria",
+  "Covalent bond",
+  "Molarity",
+  "Allele",
+  "Photosynthesis",
+  "Enzyme",
+  "Isotope",
+  "Sonnet",
+  "Electric flux",
+  "Inductance",
+  "Gauss's law",
+  "Capacitance"
+ ]
+}

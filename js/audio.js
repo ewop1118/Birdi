@@ -64,7 +64,6 @@ window.B = window.B || {};
     kick: () => { tone(120, 0, 0.08, "square", 0.08); hiss(0, 0.08, 0.05, 1500, 1); },
     splash: () => { hiss(0, 0.6, 0.07, 700, 0.5); tone(500, 0, 0.35, "sawtooth", 0.02, -380); },
     thud: () => { tone(110, 0, 0.12, "triangle", 0.08, -40); },
-    boing: () => tone(300, 0, 0.25, "square", 0.04, 500),
     pop: () => { hiss(0, 0.35, 0.05, 2600, 1.2); tone(1200 + Math.random() * 600, 0, 0.12, "triangle", 0.03, -400); },
     tick: () => tone(1500, 0, 0.03, "square", 0.04),
     tock: () => tone(900, 0, 0.05, "square", 0.05),

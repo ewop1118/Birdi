@@ -74,10 +74,6 @@ window.B = window.B || {};
     pumpkin: ["...gg...", "..aaaa..", ".aaaaaa.", "aakaakaa", "aaaaaaaa", "aakkkkaa", ".aaaaaa.", "..aaaa.."],
     fan: ["..kk..", ".kkkk.", "..ss..", ".jjjj.", "jjjjjj", "j.jj.j", ".o..o."],
     trophy: ["..oooooooo..", "oooyyyyyyooo", "oyoyyyyyyoyo", "oyoyywyyyoyo", ".ooyywyyyoo.", "...oyyyyo...", "....oyyo....", ".....oo.....", "....oyyo....", "...oooooo...", "..oyyyyyyo..", "..oooooooo.."],
-    m_bird: ["......oooo......", "....oojjjjoo....", "...ojjjjjjjjo...", "..ojjwwjjwwjjo..", "..ojwkwjjwkwjo..", "..ojjwwyywwjjo..", ".ojjjjjyyjjjjjo.", ".ojttjjjjjjttjo.", ".ojtttwwwwtttjo.", "ojjjttwwwwttjjjo", "ojjjjtwwwwtjjjjo", ".ojjjjwwwwjjjjo.", "..ojjjjjjjjjjo..", "...oojjjjjjoo...", "....oyyoyyo.....", "....oo..oo......"],
-    m_bear: ["..ooo......ooo..", ".ojjjo....ojjjo.", ".ojtjoooooojtjo.", "..oojjjjjjjjoo..", "..ojjjjjjjjjjo..", ".ojjkkjjjjkkjjo.", ".ojjkkjjjjkkjjo.", ".ojjjjttttjjjjo.", ".ojjjtkkkktjjjo.", "..ojjjttttjjjo..", "..oojjjjjjjjoo..", ".ojjoottttoojjo.", ".ojjottttttojjo.", "..oojttttttjoo..", "...ojjo..ojjo...", "...ooo....ooo..."],
-    m_fox: [".oo..........oo.", ".ojo........ojo.", ".ojjo......ojjo.", ".ojwjoooooojwjo.", "..ojjjjjjjjjjo..", "..ojkjjjjjjkjo..", "..ojjjjjjjjjjo..", "...owwjjjjwwo...", "....owwkkwwo....", ".....owwwwo.....", "....ojjjjjjo....", "...ojjtwwtjjo...", "..ojjjtwwtjjjoo.", "..ojjjjjjjjjojjo", "...ojjo..ojjoojo", "...ooo....ooo.o."],
-    m_bot: [".......oo.......", ".......ty.......", "...oooooooooo...", "...ojjjjjjjjo...", "...ojwwjjwwjo...", "...ojwkjjwkjo...", "...ojjjjjjjjo...", "...ojttttttjo...", "...oooooooooo...", ".oo.otttttto.oo.", ".oj.ojjwwjjo.jo.", ".oj.ojjwwjjo.jo.", ".oo.ojjjjjjo.oo.", "....oooooooo....", "....oto..oto....", "....ooo..ooo...."],
   };
   const BASE_PAL = { o: "#14101c", w: "#ffffff", b: "#8a4b22", B: "#5a2c10", a: "#f08a24", A: "#9a4a08", d: "#222", r: "#d8303a", l: "#d9d9d9", g: "#2f8a33", y: "#ffd84a", t: "#6b4226", k: "#1b1b1b", n: "#ff8a1e", s: "#f0b07a" };
   const sprCache = new Map(), palKeys = new WeakMap();
@@ -107,7 +103,7 @@ window.B = window.B || {};
 
   /* ---------- Team colours → sprite palettes ---------- */
   const SKINS = ["#f6cfa6", "#f0b07a", "#c98a5a", "#8d5a3b", "#5c3a24"];
-  let TEAM = { team: "Birdi", city: "Hometown", c1: "#d23a2a", c2: "#f2c14e", mascot: "bird", celeb: "spike", skin: 1 };
+  let TEAM = { team: "Birdi", city: "Hometown", c1: "#d23a2a", c2: "#f2c14e", celeb: "spike", skin: 1 };
   let THEME = null;
   function playerPal(kind, i = 0) {
     const helmet = SPORT === "football";
@@ -121,7 +117,6 @@ window.B = window.B || {};
       p: helmet ? (lum(t) > 0.5 ? t : "#ece7da") : shade(t, -0.1), P: helmet ? shade(lum(t) > 0.5 ? t : "#ece7da", -0.25) : shade(t, -0.35), c: "#1d1d24",
     };
   }
-  const mascotPal = () => ({ j: TEAM.c1, t: TEAM.c2, k: "#14101c", y: "#ffb020" });
 
   /* ---------- Tweens, timers, particles ---------- */
   const tweens = [];
@@ -166,7 +161,7 @@ window.B = window.B || {};
   let SPORT = "football", ST = null;
   let cam = { x: 0, tx: 0, follow: null }, shakeT = 0;
   let actors = [], ball = null, banners = [], pops = [];
-  let crowd = { cheer: 0, wave: -1 }, mascot = { jump: 0, wave: 0 }, chains = { a: 0, b: 0 };
+  let crowd = { cheer: 0, wave: -1 }, chains = { a: 0, b: 0 };
   let flakes = [];
 
   const actor = (o) => ({ spr: "stand", pal: playerPal("me"), x: 0, y: 100, flip: false, run: false, rot: 0, sy: 0, vis: true, ...o });
@@ -672,16 +667,8 @@ window.B = window.B || {};
     kick();
   }
 
-  /* ---------- Interactions: tap the crowd or the mascot ---------- */
-  function mascotBox() { return { x: 4, y: H - 22, w: 18, h: 18 }; }
+  /* ---------- Interactions: tap the crowd or your player ---------- */
   function tap(px, py) {
-    const m = mascotBox();
-    if (px >= m.x && px <= m.x + m.w && py >= m.y - 4 && py <= m.y + m.h) {
-      mascot.jump = 1; mascot.wave = 900;
-      B.sfx.play("boing");
-      pop(["GO!", "YEAH!", "WOO!", "LET'S GO!"][Math.floor(Math.random() * 4)], 30, H - 30, TEAM.c2, true);
-      kick(); return "mascot";
-    }
     if (py >= SKY && py <= WALL + 2) {
       wave(px); cheer(1300);
       burst(px, py, 8, [TEAM.c1, TEAM.c2, "#ffffff"], { speed: 0.9, life: 26, screen: true });
@@ -704,7 +691,7 @@ window.B = window.B || {};
 
   /* ---------- Frame loop ---------- */
   let raf = 0, last = 0, idleTimer = 0, clock = 0;
-  const busy = () => tweens.length || parts.length || banners.length || pops.length || shakeT > 0 || crowd.cheer > 0 || crowd.wave >= 0 || mascot.wave > 0 || Math.abs(cam.x - cam.tx) > 0.5 || actors.some((a) => a.run);
+  const busy = () => tweens.length || parts.length || banners.length || pops.length || shakeT > 0 || crowd.cheer > 0 || crowd.wave >= 0 || Math.abs(cam.x - cam.tx) > 0.5 || actors.some((a) => a.run);
   function kick(now) {
     if (document.hidden || !g) return;
     if (now) { cancelAnimationFrame(raf); clearTimeout(idleTimer); raf = requestAnimationFrame(frame); return; }
@@ -740,8 +727,6 @@ window.B = window.B || {};
     if (shakeT > 0) shakeT -= dt;
     if (crowd.cheer > 0) crowd.cheer -= dt;
     if (crowd.wave >= 0) { crowd.wave += dt * 0.35; if (crowd.wave > W + 400) crowd.wave = -1; }
-    if (mascot.wave > 0) mascot.wave -= dt;
-    if (mascot.jump > 0) mascot.jump = Math.max(0, mascot.jump - dt / 500);
     if (cam.follow) cam.tx = clampCam(cam.follow.x - 130);
     cam.x += (cam.tx - cam.x) * Math.min(1, dt / 120);
     for (const f of flakes) { f.y += f.v * (dt / 16); f.x += Math.sin((clock / 700) + f.d) * 0.15; if (f.y > H) { f.y = -2; f.x = Math.random() * W; } }
@@ -801,12 +786,7 @@ window.B = window.B || {};
     for (const p of parts) if (!p.screen) { g.fillStyle = p.c; g.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size); }
     for (const p of pops) if (!p.screen) { const im = textImg(p.text, p.color); g.globalAlpha = Math.min(1, (900 - p.t) / 300); g.drawImage(im, Math.round(p.x - im.width / 2), Math.round(p.y - p.t / 40)); g.globalAlpha = 1; }
     g.translate(cx, 0);
-    // screen-space: mascot, particles, snow, banners
-    const m = mascotBox();
-    const mimg = sprImg("m_" + (TEAM.mascot || "bird"), mascotPal());
-    const jy = mascot.jump > 0 ? Math.round(Math.sin(mascot.jump * Math.PI) * 8) : (Math.floor(clock / 600) % 2);
-    g.drawImage(mimg, m.x, m.y - jy);
-    if (mascot.wave > 0) { g.fillStyle = TEAM.c1; const up = Math.floor(clock / 120) % 2; g.fillRect(m.x - 1, m.y + 5 - jy - up * 3, 2, 4); g.fillRect(m.x + 15, m.y + 5 - jy - (1 - up) * 3, 2, 4); }
+    // screen-space: particles, snow, banners
     for (const p of parts) if (p.screen) { g.globalAlpha = Math.min(1, p.life / 20); g.fillStyle = p.c; g.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size); }
     g.globalAlpha = 1;
     for (const p of pops) if (p.screen) { const im = textImg(p.text, p.color); g.globalAlpha = Math.min(1, (900 - p.t) / 300); g.drawImage(im, Math.round(p.x - im.width / 2), Math.round(p.y - p.t / 40)); g.globalAlpha = 1; }
@@ -843,7 +823,7 @@ window.B = window.B || {};
     setScene, play, celebrate: () => celebrate(me()), banner, cheer,
     setReducedMotion(v) { RM = v || matchMedia("(prefers-reduced-motion: reduce)").matches; initFlakes(); },
     get reduced() { return RM; },
-    sprURL, playerPal: (kind) => playerPal(kind), mascotPal,
+    sprURL, playerPal: (kind) => playerPal(kind),
     setTeam(t) { TEAM = { ...TEAM, ...t }; },
     shade, lum, SKINS,
   };

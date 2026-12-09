@@ -1,0 +1,6764 @@
+{
+ "id": "french-language",
+ "questions": [
+  {
+   "prompt": "Name a French word for a family member.",
+   "topic": "Vocabulary: Family",
+   "answers": [
+    {
+     "name": "Mère",
+     "tier": "broad",
+     "aliases": [
+      "maman"
+     ]
+    },
+    {
+     "name": "Père",
+     "tier": "broad",
+     "aliases": [
+      "papa"
+     ]
+    },
+    {
+     "name": "Frère",
+     "tier": "broad"
+    },
+    {
+     "name": "Sœur",
+     "tier": "broad",
+     "aliases": [
+      "soeur"
+     ]
+    },
+    {
+     "name": "Grand-père",
+     "tier": "broad"
+    },
+    {
+     "name": "Grand-mère",
+     "tier": "broad"
+    },
+    {
+     "name": "Fils",
+     "tier": "medium"
+    },
+    {
+     "name": "Fille",
+     "tier": "medium"
+    },
+    {
+     "name": "Oncle",
+     "tier": "medium"
+    },
+    {
+     "name": "Tante",
+     "tier": "medium"
+    },
+    {
+     "name": "Cousin",
+     "tier": "medium"
+    },
+    {
+     "name": "Cousine",
+     "tier": "medium"
+    },
+    {
+     "name": "Mari",
+     "tier": "medium"
+    },
+    {
+     "name": "Femme",
+     "tier": "medium"
+    },
+    {
+     "name": "Neveu",
+     "tier": "niche"
+    },
+    {
+     "name": "Nièce",
+     "tier": "niche"
+    },
+    {
+     "name": "Petit-fils",
+     "tier": "niche"
+    },
+    {
+     "name": "Petite-fille",
+     "tier": "niche"
+    },
+    {
+     "name": "Beau-père",
+     "tier": "niche"
+    },
+    {
+     "name": "Belle-mère",
+     "tier": "niche"
+    },
+    {
+     "name": "Beau-frère",
+     "tier": "niche"
+    },
+    {
+     "name": "Belle-sœur",
+     "tier": "niche"
+    },
+    {
+     "name": "Demi-frère",
+     "tier": "niche"
+    },
+    {
+     "name": "Demi-sœur",
+     "tier": "niche"
+    },
+    {
+     "name": "Jumeau",
+     "tier": "niche"
+    },
+    {
+     "name": "Jumelle",
+     "tier": "niche"
+    },
+    {
+     "name": "Parrain",
+     "tier": "niche"
+    },
+    {
+     "name": "Marraine",
+     "tier": "niche"
+    },
+    {
+     "name": "Arrière-grand-père",
+     "tier": "niche"
+    },
+    {
+     "name": "Gendre",
+     "tier": "niche"
+    },
+    {
+     "name": "Belle-fille",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Madre",
+    "Hermano",
+    "Bruder"
+   ]
+  },
+  {
+   "prompt": "Name a French word for a food or dish.",
+   "topic": "Vocabulary: Food",
+   "answers": [
+    {
+     "name": "Pain",
+     "tier": "broad"
+    },
+    {
+     "name": "Fromage",
+     "tier": "broad"
+    },
+    {
+     "name": "Croissant",
+     "tier": "broad"
+    },
+    {
+     "name": "Baguette",
+     "tier": "broad"
+    },
+    {
+     "name": "Pomme",
+     "tier": "broad"
+    },
+    {
+     "name": "Crêpe",
+     "tier": "broad"
+    },
+    {
+     "name": "Poulet",
+     "tier": "medium"
+    },
+    {
+     "name": "Poisson",
+     "tier": "medium"
+    },
+    {
+     "name": "Viande",
+     "tier": "medium"
+    },
+    {
+     "name": "Œuf",
+     "tier": "medium",
+     "aliases": [
+      "oeuf"
+     ]
+    },
+    {
+     "name": "Beurre",
+     "tier": "medium"
+    },
+    {
+     "name": "Jambon",
+     "tier": "medium"
+    },
+    {
+     "name": "Soupe",
+     "tier": "medium"
+    },
+    {
+     "name": "Salade",
+     "tier": "medium"
+    },
+    {
+     "name": "Quiche",
+     "tier": "medium"
+    },
+    {
+     "name": "Gâteau",
+     "tier": "medium"
+    },
+    {
+     "name": "Ratatouille",
+     "tier": "niche"
+    },
+    {
+     "name": "Bouillabaisse",
+     "tier": "niche"
+    },
+    {
+     "name": "Coq au vin",
+     "tier": "niche"
+    },
+    {
+     "name": "Bœuf bourguignon",
+     "tier": "niche"
+    },
+    {
+     "name": "Escargots",
+     "tier": "niche"
+    },
+    {
+     "name": "Croque-monsieur",
+     "tier": "niche"
+    },
+    {
+     "name": "Soufflé",
+     "tier": "niche"
+    },
+    {
+     "name": "Macaron",
+     "tier": "niche"
+    },
+    {
+     "name": "Éclair",
+     "tier": "niche"
+    },
+    {
+     "name": "Pain au chocolat",
+     "tier": "niche"
+    },
+    {
+     "name": "Crème brûlée",
+     "tier": "niche"
+    },
+    {
+     "name": "Cassoulet",
+     "tier": "niche"
+    },
+    {
+     "name": "Tarte Tatin",
+     "tier": "niche"
+    },
+    {
+     "name": "Haricots verts",
+     "tier": "niche"
+    },
+    {
+     "name": "Champignon",
+     "tier": "niche"
+    },
+    {
+     "name": "Fraise",
+     "tier": "niche"
+    },
+    {
+     "name": "Poire",
+     "tier": "niche"
+    },
+    {
+     "name": "Pomme de terre",
+     "tier": "niche"
+    },
+    {
+     "name": "Raisin",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pan",
+    "Queso",
+    "Manzana"
+   ]
+  },
+  {
+   "prompt": "Name a French color word.",
+   "topic": "Vocabulary: Colors",
+   "answers": [
+    {
+     "name": "Rouge",
+     "tier": "broad"
+    },
+    {
+     "name": "Bleu",
+     "tier": "broad"
+    },
+    {
+     "name": "Vert",
+     "tier": "broad"
+    },
+    {
+     "name": "Jaune",
+     "tier": "broad"
+    },
+    {
+     "name": "Noir",
+     "tier": "broad"
+    },
+    {
+     "name": "Blanc",
+     "tier": "broad"
+    },
+    {
+     "name": "Rose",
+     "tier": "medium"
+    },
+    {
+     "name": "Orange",
+     "tier": "medium"
+    },
+    {
+     "name": "Violet",
+     "tier": "medium"
+    },
+    {
+     "name": "Gris",
+     "tier": "medium"
+    },
+    {
+     "name": "Marron",
+     "tier": "medium"
+    },
+    {
+     "name": "Brun",
+     "tier": "medium"
+    },
+    {
+     "name": "Beige",
+     "tier": "niche"
+    },
+    {
+     "name": "Doré",
+     "tier": "niche"
+    },
+    {
+     "name": "Argenté",
+     "tier": "niche"
+    },
+    {
+     "name": "Turquoise",
+     "tier": "niche"
+    },
+    {
+     "name": "Bordeaux",
+     "tier": "niche"
+    },
+    {
+     "name": "Bleu marine",
+     "tier": "niche"
+    },
+    {
+     "name": "Bleu clair",
+     "tier": "niche"
+    },
+    {
+     "name": "Vert foncé",
+     "tier": "niche"
+    },
+    {
+     "name": "Pourpre",
+     "tier": "niche"
+    },
+    {
+     "name": "Écarlate",
+     "tier": "niche"
+    },
+    {
+     "name": "Châtain",
+     "tier": "niche"
+    },
+    {
+     "name": "Blond",
+     "tier": "niche"
+    },
+    {
+     "name": "Roux",
+     "tier": "niche"
+    },
+    {
+     "name": "Kaki",
+     "tier": "niche"
+    },
+    {
+     "name": "Lilas",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rojo",
+    "Azul",
+    "Verde"
+   ]
+  },
+  {
+   "prompt": "Name a French word for a part of the body.",
+   "topic": "Vocabulary: Body",
+   "answers": [
+    {
+     "name": "Tête",
+     "tier": "broad"
+    },
+    {
+     "name": "Main",
+     "tier": "broad"
+    },
+    {
+     "name": "Pied",
+     "tier": "broad"
+    },
+    {
+     "name": "Œil",
+     "tier": "broad",
+     "aliases": [
+      "oeil"
+     ]
+    },
+    {
+     "name": "Bouche",
+     "tier": "broad"
+    },
+    {
+     "name": "Bras",
+     "tier": "broad"
+    },
+    {
+     "name": "Nez",
+     "tier": "broad"
+    },
+    {
+     "name": "Jambe",
+     "tier": "medium"
+    },
+    {
+     "name": "Oreille",
+     "tier": "medium"
+    },
+    {
+     "name": "Doigt",
+     "tier": "medium"
+    },
+    {
+     "name": "Ventre",
+     "tier": "medium"
+    },
+    {
+     "name": "Dos",
+     "tier": "medium"
+    },
+    {
+     "name": "Cœur",
+     "tier": "medium",
+     "aliases": [
+      "coeur"
+     ]
+    },
+    {
+     "name": "Cheveux",
+     "tier": "medium"
+    },
+    {
+     "name": "Dent",
+     "tier": "medium"
+    },
+    {
+     "name": "Yeux",
+     "tier": "medium"
+    },
+    {
+     "name": "Genou",
+     "tier": "niche"
+    },
+    {
+     "name": "Coude",
+     "tier": "niche"
+    },
+    {
+     "name": "Épaule",
+     "tier": "niche"
+    },
+    {
+     "name": "Cou",
+     "tier": "niche"
+    },
+    {
+     "name": "Gorge",
+     "tier": "niche"
+    },
+    {
+     "name": "Cheville",
+     "tier": "niche"
+    },
+    {
+     "name": "Poignet",
+     "tier": "niche"
+    },
+    {
+     "name": "Hanche",
+     "tier": "niche"
+    },
+    {
+     "name": "Sourcil",
+     "tier": "niche"
+    },
+    {
+     "name": "Joue",
+     "tier": "niche"
+    },
+    {
+     "name": "Menton",
+     "tier": "niche"
+    },
+    {
+     "name": "Poumon",
+     "tier": "niche"
+    },
+    {
+     "name": "Foie",
+     "tier": "niche"
+    },
+    {
+     "name": "Ongle",
+     "tier": "niche"
+    },
+    {
+     "name": "Front",
+     "tier": "niche"
+    },
+    {
+     "name": "Lèvre",
+     "tier": "niche"
+    },
+    {
+     "name": "Langue",
+     "tier": "niche"
+    },
+    {
+     "name": "Orteil",
+     "tier": "niche"
+    },
+    {
+     "name": "Estomac",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cabeza",
+    "Mano",
+    "Pie"
+   ]
+  },
+  {
+   "prompt": "Name a French word for a place in a town or city.",
+   "topic": "Vocabulary: Places",
+   "answers": [
+    {
+     "name": "École",
+     "tier": "broad"
+    },
+    {
+     "name": "Maison",
+     "tier": "broad"
+    },
+    {
+     "name": "Bibliothèque",
+     "tier": "broad"
+    },
+    {
+     "name": "Restaurant",
+     "tier": "broad"
+    },
+    {
+     "name": "Parc",
+     "tier": "broad"
+    },
+    {
+     "name": "Hôpital",
+     "tier": "broad"
+    },
+    {
+     "name": "Magasin",
+     "tier": "broad"
+    },
+    {
+     "name": "Église",
+     "tier": "medium"
+    },
+    {
+     "name": "Banque",
+     "tier": "medium"
+    },
+    {
+     "name": "Marché",
+     "tier": "medium"
+    },
+    {
+     "name": "Supermarché",
+     "tier": "medium"
+    },
+    {
+     "name": "Musée",
+     "tier": "medium"
+    },
+    {
+     "name": "Plage",
+     "tier": "medium"
+    },
+    {
+     "name": "Cinéma",
+     "tier": "medium"
+    },
+    {
+     "name": "Gare",
+     "tier": "medium"
+    },
+    {
+     "name": "Aéroport",
+     "tier": "medium"
+    },
+    {
+     "name": "Café",
+     "tier": "medium"
+    },
+    {
+     "name": "Mairie",
+     "tier": "niche"
+    },
+    {
+     "name": "Pharmacie",
+     "tier": "niche"
+    },
+    {
+     "name": "Boulangerie",
+     "tier": "niche"
+    },
+    {
+     "name": "Boucherie",
+     "tier": "niche"
+    },
+    {
+     "name": "Bureau de poste",
+     "tier": "niche",
+     "aliases": [
+      "la poste"
+     ]
+    },
+    {
+     "name": "Commissariat",
+     "tier": "niche"
+    },
+    {
+     "name": "Station-service",
+     "tier": "niche"
+    },
+    {
+     "name": "Stade",
+     "tier": "niche"
+    },
+    {
+     "name": "Librairie",
+     "tier": "niche"
+    },
+    {
+     "name": "Pâtisserie",
+     "tier": "niche"
+    },
+    {
+     "name": "Piscine",
+     "tier": "niche"
+    },
+    {
+     "name": "Cathédrale",
+     "tier": "niche"
+    },
+    {
+     "name": "Hôtel",
+     "tier": "niche"
+    },
+    {
+     "name": "Usine",
+     "tier": "niche"
+    },
+    {
+     "name": "Place",
+     "tier": "niche"
+    },
+    {
+     "name": "Lycée",
+     "tier": "niche"
+    },
+    {
+     "name": "Collège",
+     "tier": "niche"
+    },
+    {
+     "name": "Fromagerie",
+     "tier": "niche"
+    },
+    {
+     "name": "Épicerie",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Biblioteca",
+    "Iglesia",
+    "Mercado"
+   ]
+  },
+  {
+   "prompt": "Name a French word for an animal.",
+   "topic": "Vocabulary: Animals",
+   "answers": [
+    {
+     "name": "Chien",
+     "tier": "broad"
+    },
+    {
+     "name": "Chat",
+     "tier": "broad"
+    },
+    {
+     "name": "Cheval",
+     "tier": "broad"
+    },
+    {
+     "name": "Oiseau",
+     "tier": "broad"
+    },
+    {
+     "name": "Poisson",
+     "tier": "broad"
+    },
+    {
+     "name": "Vache",
+     "tier": "broad"
+    },
+    {
+     "name": "Cochon",
+     "tier": "medium"
+    },
+    {
+     "name": "Mouton",
+     "tier": "medium"
+    },
+    {
+     "name": "Souris",
+     "tier": "medium"
+    },
+    {
+     "name": "Canard",
+     "tier": "medium"
+    },
+    {
+     "name": "Poule",
+     "tier": "medium"
+    },
+    {
+     "name": "Lion",
+     "tier": "medium"
+    },
+    {
+     "name": "Tigre",
+     "tier": "medium"
+    },
+    {
+     "name": "Éléphant",
+     "tier": "medium"
+    },
+    {
+     "name": "Singe",
+     "tier": "medium"
+    },
+    {
+     "name": "Ours",
+     "tier": "medium"
+    },
+    {
+     "name": "Lapin",
+     "tier": "niche"
+    },
+    {
+     "name": "Tortue",
+     "tier": "niche"
+    },
+    {
+     "name": "Serpent",
+     "tier": "niche"
+    },
+    {
+     "name": "Baleine",
+     "tier": "niche"
+    },
+    {
+     "name": "Dauphin",
+     "tier": "niche"
+    },
+    {
+     "name": "Aigle",
+     "tier": "niche"
+    },
+    {
+     "name": "Loup",
+     "tier": "niche"
+    },
+    {
+     "name": "Renard",
+     "tier": "niche"
+    },
+    {
+     "name": "Écureuil",
+     "tier": "niche"
+    },
+    {
+     "name": "Papillon",
+     "tier": "niche"
+    },
+    {
+     "name": "Abeille",
+     "tier": "niche"
+    },
+    {
+     "name": "Fourmi",
+     "tier": "niche"
+    },
+    {
+     "name": "Girafe",
+     "tier": "niche"
+    },
+    {
+     "name": "Crocodile",
+     "tier": "niche"
+    },
+    {
+     "name": "Chèvre",
+     "tier": "niche"
+    },
+    {
+     "name": "Âne",
+     "tier": "niche"
+    },
+    {
+     "name": "Grenouille",
+     "tier": "niche"
+    },
+    {
+     "name": "Chauve-souris",
+     "tier": "niche"
+    },
+    {
+     "name": "Hibou",
+     "tier": "niche"
+    },
+    {
+     "name": "Hérisson",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Perro",
+    "Gato",
+    "Caballo"
+   ]
+  },
+  {
+   "prompt": "Name a French word for an article of clothing.",
+   "topic": "Vocabulary: Clothing",
+   "answers": [
+    {
+     "name": "Chemise",
+     "tier": "broad"
+    },
+    {
+     "name": "Pantalon",
+     "tier": "broad"
+    },
+    {
+     "name": "Chaussures",
+     "tier": "broad"
+    },
+    {
+     "name": "Robe",
+     "tier": "broad"
+    },
+    {
+     "name": "Chapeau",
+     "tier": "broad"
+    },
+    {
+     "name": "Jupe",
+     "tier": "medium"
+    },
+    {
+     "name": "Veste",
+     "tier": "medium"
+    },
+    {
+     "name": "Manteau",
+     "tier": "medium"
+    },
+    {
+     "name": "Chaussettes",
+     "tier": "medium"
+    },
+    {
+     "name": "Tee-shirt",
+     "tier": "medium",
+     "aliases": [
+      "t-shirt"
+     ]
+    },
+    {
+     "name": "Pull",
+     "tier": "medium",
+     "aliases": [
+      "pull-over"
+     ]
+    },
+    {
+     "name": "Casquette",
+     "tier": "medium"
+    },
+    {
+     "name": "Cravate",
+     "tier": "medium"
+    },
+    {
+     "name": "Écharpe",
+     "tier": "medium"
+    },
+    {
+     "name": "Gants",
+     "tier": "niche"
+    },
+    {
+     "name": "Ceinture",
+     "tier": "niche"
+    },
+    {
+     "name": "Bottes",
+     "tier": "niche"
+    },
+    {
+     "name": "Sandales",
+     "tier": "niche"
+    },
+    {
+     "name": "Maillot de bain",
+     "tier": "niche"
+    },
+    {
+     "name": "Pyjama",
+     "tier": "niche"
+    },
+    {
+     "name": "Chemisier",
+     "tier": "niche"
+    },
+    {
+     "name": "Gilet",
+     "tier": "niche"
+    },
+    {
+     "name": "Imperméable",
+     "tier": "niche"
+    },
+    {
+     "name": "Foulard",
+     "tier": "niche"
+    },
+    {
+     "name": "Jean",
+     "tier": "niche"
+    },
+    {
+     "name": "Sweat",
+     "tier": "niche"
+    },
+    {
+     "name": "Collant",
+     "tier": "niche"
+    },
+    {
+     "name": "Costume",
+     "tier": "niche"
+    },
+    {
+     "name": "Baskets",
+     "tier": "niche"
+    },
+    {
+     "name": "Sac à main",
+     "tier": "niche"
+    },
+    {
+     "name": "Short",
+     "tier": "niche"
+    },
+    {
+     "name": "Béret",
+     "tier": "niche"
+    },
+    {
+     "name": "Blouson",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Camisa",
+    "Sombrero",
+    "Zapatos"
+   ]
+  },
+  {
+   "prompt": "Name a French weather expression or word.",
+   "topic": "Vocabulary: Weather",
+   "answers": [
+    {
+     "name": "Il pleut",
+     "tier": "broad"
+    },
+    {
+     "name": "Il neige",
+     "tier": "broad"
+    },
+    {
+     "name": "Il fait beau",
+     "tier": "broad"
+    },
+    {
+     "name": "Il fait chaud",
+     "tier": "broad"
+    },
+    {
+     "name": "Il fait froid",
+     "tier": "broad"
+    },
+    {
+     "name": "Soleil",
+     "tier": "broad"
+    },
+    {
+     "name": "Il fait du vent",
+     "tier": "medium"
+    },
+    {
+     "name": "Il y a des nuages",
+     "tier": "medium"
+    },
+    {
+     "name": "Il fait mauvais",
+     "tier": "medium"
+    },
+    {
+     "name": "Orage",
+     "tier": "medium"
+    },
+    {
+     "name": "Pluie",
+     "tier": "medium"
+    },
+    {
+     "name": "Neige",
+     "tier": "medium"
+    },
+    {
+     "name": "Brouillard",
+     "tier": "medium"
+    },
+    {
+     "name": "Il fait du soleil",
+     "tier": "niche"
+    },
+    {
+     "name": "Il fait frais",
+     "tier": "niche"
+    },
+    {
+     "name": "Il grêle",
+     "tier": "niche"
+    },
+    {
+     "name": "Éclair",
+     "tier": "niche"
+    },
+    {
+     "name": "Tonnerre",
+     "tier": "niche"
+    },
+    {
+     "name": "Arc-en-ciel",
+     "tier": "niche"
+    },
+    {
+     "name": "Nuageux",
+     "tier": "niche"
+    },
+    {
+     "name": "Ensoleillé",
+     "tier": "niche"
+    },
+    {
+     "name": "Canicule",
+     "tier": "niche"
+    },
+    {
+     "name": "Tempête",
+     "tier": "niche"
+    },
+    {
+     "name": "Verglas",
+     "tier": "niche"
+    },
+    {
+     "name": "Bruine",
+     "tier": "niche"
+    },
+    {
+     "name": "La météo",
+     "tier": "niche"
+    },
+    {
+     "name": "Il fait doux",
+     "tier": "niche"
+    },
+    {
+     "name": "Il fait lourd",
+     "tier": "niche"
+    },
+    {
+     "name": "Ouragan",
+     "tier": "niche"
+    },
+    {
+     "name": "Brise",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hace calor",
+    "Lluvia",
+    "Nieve"
+   ]
+  },
+  {
+   "prompt": "Name a French word for something in a classroom.",
+   "topic": "Vocabulary: School",
+   "answers": [
+    {
+     "name": "Livre",
+     "tier": "broad"
+    },
+    {
+     "name": "Crayon",
+     "tier": "broad"
+    },
+    {
+     "name": "Table",
+     "tier": "broad"
+    },
+    {
+     "name": "Chaise",
+     "tier": "broad"
+    },
+    {
+     "name": "Cahier",
+     "tier": "broad"
+    },
+    {
+     "name": "Tableau",
+     "tier": "broad"
+    },
+    {
+     "name": "Stylo",
+     "tier": "medium"
+    },
+    {
+     "name": "Sac à dos",
+     "tier": "medium"
+    },
+    {
+     "name": "Papier",
+     "tier": "medium"
+    },
+    {
+     "name": "Horloge",
+     "tier": "medium"
+    },
+    {
+     "name": "Ordinateur",
+     "tier": "medium"
+    },
+    {
+     "name": "Gomme",
+     "tier": "medium"
+    },
+    {
+     "name": "Bureau",
+     "tier": "medium"
+    },
+    {
+     "name": "Trousse",
+     "tier": "medium"
+    },
+    {
+     "name": "Craie",
+     "tier": "niche"
+    },
+    {
+     "name": "Règle",
+     "tier": "niche"
+    },
+    {
+     "name": "Ciseaux",
+     "tier": "niche"
+    },
+    {
+     "name": "Calculatrice",
+     "tier": "niche"
+    },
+    {
+     "name": "Dictionnaire",
+     "tier": "niche"
+    },
+    {
+     "name": "Classeur",
+     "tier": "niche"
+    },
+    {
+     "name": "Taille-crayon",
+     "tier": "niche"
+    },
+    {
+     "name": "Colle",
+     "tier": "niche"
+    },
+    {
+     "name": "Agrafeuse",
+     "tier": "niche"
+    },
+    {
+     "name": "Feutre",
+     "tier": "niche"
+    },
+    {
+     "name": "Surligneur",
+     "tier": "niche"
+    },
+    {
+     "name": "Fenêtre",
+     "tier": "niche"
+    },
+    {
+     "name": "Porte",
+     "tier": "niche"
+    },
+    {
+     "name": "Carte",
+     "tier": "niche"
+    },
+    {
+     "name": "Drapeau",
+     "tier": "niche"
+    },
+    {
+     "name": "Calendrier",
+     "tier": "niche"
+    },
+    {
+     "name": "Corbeille",
+     "tier": "niche"
+    },
+    {
+     "name": "Étagère",
+     "tier": "niche"
+    },
+    {
+     "name": "Cartable",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lápiz",
+    "Cuaderno",
+    "Pizarra"
+   ]
+  },
+  {
+   "prompt": "Name a French word for a school subject.",
+   "topic": "Vocabulary: School",
+   "answers": [
+    {
+     "name": "Mathématiques",
+     "tier": "broad",
+     "aliases": [
+      "maths"
+     ]
+    },
+    {
+     "name": "Sciences",
+     "tier": "broad"
+    },
+    {
+     "name": "Histoire",
+     "tier": "broad"
+    },
+    {
+     "name": "Anglais",
+     "tier": "broad"
+    },
+    {
+     "name": "Français",
+     "tier": "broad"
+    },
+    {
+     "name": "Art",
+     "tier": "broad",
+     "aliases": [
+      "arts plastiques"
+     ]
+    },
+    {
+     "name": "Musique",
+     "tier": "medium"
+    },
+    {
+     "name": "Éducation physique",
+     "tier": "medium",
+     "aliases": [
+      "EPS"
+     ]
+    },
+    {
+     "name": "Biologie",
+     "tier": "medium"
+    },
+    {
+     "name": "Chimie",
+     "tier": "medium"
+    },
+    {
+     "name": "Physique",
+     "tier": "medium"
+    },
+    {
+     "name": "Géographie",
+     "tier": "medium"
+    },
+    {
+     "name": "Littérature",
+     "tier": "medium"
+    },
+    {
+     "name": "Algèbre",
+     "tier": "niche"
+    },
+    {
+     "name": "Géométrie",
+     "tier": "niche"
+    },
+    {
+     "name": "Informatique",
+     "tier": "niche"
+    },
+    {
+     "name": "Économie",
+     "tier": "niche"
+    },
+    {
+     "name": "Philosophie",
+     "tier": "niche"
+    },
+    {
+     "name": "Psychologie",
+     "tier": "niche"
+    },
+    {
+     "name": "Espagnol",
+     "tier": "niche"
+    },
+    {
+     "name": "Allemand",
+     "tier": "niche"
+    },
+    {
+     "name": "Latin",
+     "tier": "niche"
+    },
+    {
+     "name": "Sciences sociales",
+     "tier": "niche"
+    },
+    {
+     "name": "Comptabilité",
+     "tier": "niche"
+    },
+    {
+     "name": "Dessin",
+     "tier": "niche"
+    },
+    {
+     "name": "Théâtre",
+     "tier": "niche"
+    },
+    {
+     "name": "Sciences politiques",
+     "tier": "niche"
+    },
+    {
+     "name": "SVT",
+     "tier": "niche"
+    },
+    {
+     "name": "Instruction civique",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Matemáticas",
+    "Historia",
+    "Ciencias"
+   ]
+  },
+  {
+   "prompt": "Name a French word for a job or profession.",
+   "topic": "Vocabulary: Professions",
+   "answers": [
+    {
+     "name": "Professeur",
+     "tier": "broad",
+     "aliases": [
+      "prof"
+     ]
+    },
+    {
+     "name": "Médecin",
+     "tier": "broad"
+    },
+    {
+     "name": "Policier",
+     "tier": "broad"
+    },
+    {
+     "name": "Pompier",
+     "tier": "broad"
+    },
+    {
+     "name": "Avocat",
+     "tier": "broad"
+    },
+    {
+     "name": "Infirmier",
+     "tier": "medium",
+     "aliases": [
+      "infirmière"
+     ]
+    },
+    {
+     "name": "Ingénieur",
+     "tier": "medium"
+    },
+    {
+     "name": "Cuisinier",
+     "tier": "medium"
+    },
+    {
+     "name": "Serveur",
+     "tier": "medium",
+     "aliases": [
+      "serveuse"
+     ]
+    },
+    {
+     "name": "Dentiste",
+     "tier": "medium"
+    },
+    {
+     "name": "Chanteur",
+     "tier": "medium"
+    },
+    {
+     "name": "Acteur",
+     "tier": "medium"
+    },
+    {
+     "name": "Vétérinaire",
+     "tier": "medium"
+    },
+    {
+     "name": "Charpentier",
+     "tier": "niche"
+    },
+    {
+     "name": "Boulanger",
+     "tier": "niche"
+    },
+    {
+     "name": "Boucher",
+     "tier": "niche"
+    },
+    {
+     "name": "Plombier",
+     "tier": "niche"
+    },
+    {
+     "name": "Coiffeur",
+     "tier": "niche"
+    },
+    {
+     "name": "Journaliste",
+     "tier": "niche"
+    },
+    {
+     "name": "Architecte",
+     "tier": "niche"
+    },
+    {
+     "name": "Comptable",
+     "tier": "niche"
+    },
+    {
+     "name": "Facteur",
+     "tier": "niche"
+    },
+    {
+     "name": "Agriculteur",
+     "tier": "niche"
+    },
+    {
+     "name": "Pilote",
+     "tier": "niche"
+    },
+    {
+     "name": "Programmeur",
+     "tier": "niche"
+    },
+    {
+     "name": "Électricien",
+     "tier": "niche"
+    },
+    {
+     "name": "Mécanicien",
+     "tier": "niche"
+    },
+    {
+     "name": "Juge",
+     "tier": "niche"
+    },
+    {
+     "name": "Scientifique",
+     "tier": "niche"
+    },
+    {
+     "name": "Traducteur",
+     "tier": "niche"
+    },
+    {
+     "name": "Bibliothécaire",
+     "tier": "niche"
+    },
+    {
+     "name": "Pâtissier",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Maestro",
+    "Abogado",
+    "Bombero"
+   ]
+  },
+  {
+   "prompt": "Name a French word for a room or item in a house.",
+   "topic": "Vocabulary: Home",
+   "answers": [
+    {
+     "name": "Cuisine",
+     "tier": "broad"
+    },
+    {
+     "name": "Salle de bain",
+     "tier": "broad"
+    },
+    {
+     "name": "Chambre",
+     "tier": "broad"
+    },
+    {
+     "name": "Salon",
+     "tier": "broad"
+    },
+    {
+     "name": "Lit",
+     "tier": "broad"
+    },
+    {
+     "name": "Salle à manger",
+     "tier": "medium"
+    },
+    {
+     "name": "Garage",
+     "tier": "medium"
+    },
+    {
+     "name": "Jardin",
+     "tier": "medium"
+    },
+    {
+     "name": "Canapé",
+     "tier": "medium"
+    },
+    {
+     "name": "Lampe",
+     "tier": "medium"
+    },
+    {
+     "name": "Frigo",
+     "tier": "medium",
+     "aliases": [
+      "réfrigérateur"
+     ]
+    },
+    {
+     "name": "Escalier",
+     "tier": "medium"
+    },
+    {
+     "name": "Toilettes",
+     "tier": "medium"
+    },
+    {
+     "name": "Sous-sol",
+     "tier": "niche"
+    },
+    {
+     "name": "Grenier",
+     "tier": "niche"
+    },
+    {
+     "name": "Couloir",
+     "tier": "niche"
+    },
+    {
+     "name": "Douche",
+     "tier": "niche"
+    },
+    {
+     "name": "Baignoire",
+     "tier": "niche"
+    },
+    {
+     "name": "Miroir",
+     "tier": "niche"
+    },
+    {
+     "name": "Oreiller",
+     "tier": "niche"
+    },
+    {
+     "name": "Couverture",
+     "tier": "niche"
+    },
+    {
+     "name": "Four",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuisinière",
+     "tier": "niche"
+    },
+    {
+     "name": "Lave-vaisselle",
+     "tier": "niche"
+    },
+    {
+     "name": "Placard",
+     "tier": "niche"
+    },
+    {
+     "name": "Rideaux",
+     "tier": "niche"
+    },
+    {
+     "name": "Tapis",
+     "tier": "niche"
+    },
+    {
+     "name": "Micro-ondes",
+     "tier": "niche"
+    },
+    {
+     "name": "Plafond",
+     "tier": "niche"
+    },
+    {
+     "name": "Plancher",
+     "tier": "niche"
+    },
+    {
+     "name": "Cheminée",
+     "tier": "niche"
+    },
+    {
+     "name": "Armoire",
+     "tier": "niche"
+    },
+    {
+     "name": "Balcon",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cocina",
+    "Baño",
+    "Dormitorio"
+   ]
+  },
+  {
+   "prompt": "Name a French reflexive verb for a daily routine.",
+   "topic": "Vocabulary: Daily Routine",
+   "answers": [
+    {
+     "name": "Se réveiller",
+     "tier": "broad"
+    },
+    {
+     "name": "Se lever",
+     "tier": "broad"
+    },
+    {
+     "name": "Se laver",
+     "tier": "broad"
+    },
+    {
+     "name": "S'habiller",
+     "tier": "broad"
+    },
+    {
+     "name": "Se coucher",
+     "tier": "broad"
+    },
+    {
+     "name": "Se brosser les dents",
+     "tier": "medium"
+    },
+    {
+     "name": "Se doucher",
+     "tier": "medium"
+    },
+    {
+     "name": "Se peigner",
+     "tier": "medium"
+    },
+    {
+     "name": "Se maquiller",
+     "tier": "medium"
+    },
+    {
+     "name": "Se raser",
+     "tier": "medium"
+    },
+    {
+     "name": "Se reposer",
+     "tier": "medium"
+    },
+    {
+     "name": "S'endormir",
+     "tier": "medium"
+    },
+    {
+     "name": "Se baigner",
+     "tier": "niche"
+    },
+    {
+     "name": "Se dépêcher",
+     "tier": "niche"
+    },
+    {
+     "name": "Se préparer",
+     "tier": "niche"
+    },
+    {
+     "name": "Se sécher",
+     "tier": "niche"
+    },
+    {
+     "name": "Se brosser les cheveux",
+     "tier": "niche"
+    },
+    {
+     "name": "S'asseoir",
+     "tier": "niche"
+    },
+    {
+     "name": "Se promener",
+     "tier": "niche"
+    },
+    {
+     "name": "S'amuser",
+     "tier": "niche"
+    },
+    {
+     "name": "Se détendre",
+     "tier": "niche"
+    },
+    {
+     "name": "S'en aller",
+     "tier": "niche"
+    },
+    {
+     "name": "Se déshabiller",
+     "tier": "niche"
+    },
+    {
+     "name": "Se coiffer",
+     "tier": "niche"
+    },
+    {
+     "name": "S'étirer",
+     "tier": "niche"
+    },
+    {
+     "name": "Se souvenir",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Despertarse",
+    "Levantarse",
+    "Ducharse"
+   ]
+  },
+  {
+   "prompt": "Name a French word for a sport or hobby.",
+   "topic": "Vocabulary: Leisure",
+   "answers": [
+    {
+     "name": "Football",
+     "tier": "broad",
+     "aliases": [
+      "foot"
+     ]
+    },
+    {
+     "name": "Basket",
+     "tier": "broad",
+     "aliases": [
+      "basketball"
+     ]
+    },
+    {
+     "name": "Tennis",
+     "tier": "broad"
+    },
+    {
+     "name": "Natation",
+     "tier": "broad"
+    },
+    {
+     "name": "Vélo",
+     "tier": "broad"
+    },
+    {
+     "name": "Cyclisme",
+     "tier": "medium"
+    },
+    {
+     "name": "Lire",
+     "tier": "medium"
+    },
+    {
+     "name": "Danser",
+     "tier": "medium"
+    },
+    {
+     "name": "Chanter",
+     "tier": "medium"
+    },
+    {
+     "name": "Peindre",
+     "tier": "medium"
+    },
+    {
+     "name": "Courir",
+     "tier": "medium"
+    },
+    {
+     "name": "Ski",
+     "tier": "medium"
+    },
+    {
+     "name": "Rugby",
+     "tier": "medium"
+    },
+    {
+     "name": "Nager",
+     "tier": "medium"
+    },
+    {
+     "name": "Volley",
+     "tier": "niche"
+    },
+    {
+     "name": "Golf",
+     "tier": "niche"
+    },
+    {
+     "name": "Boxe",
+     "tier": "niche"
+    },
+    {
+     "name": "Échecs",
+     "tier": "niche"
+    },
+    {
+     "name": "Randonnée",
+     "tier": "niche"
+    },
+    {
+     "name": "Patinage",
+     "tier": "niche"
+    },
+    {
+     "name": "Pêche",
+     "tier": "niche"
+    },
+    {
+     "name": "Camping",
+     "tier": "niche"
+    },
+    {
+     "name": "Surf",
+     "tier": "niche"
+    },
+    {
+     "name": "Athlétisme",
+     "tier": "niche"
+    },
+    {
+     "name": "Escrime",
+     "tier": "niche"
+    },
+    {
+     "name": "Équitation",
+     "tier": "niche"
+    },
+    {
+     "name": "Jouer de la guitare",
+     "tier": "niche"
+    },
+    {
+     "name": "Jardinage",
+     "tier": "niche"
+    },
+    {
+     "name": "Photographie",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuisiner",
+     "tier": "niche"
+    },
+    {
+     "name": "Pétanque",
+     "tier": "niche"
+    },
+    {
+     "name": "Handball",
+     "tier": "niche"
+    },
+    {
+     "name": "Escalade",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Béisbol",
+    "Baloncesto",
+    "Bailar"
+   ]
+  },
+  {
+   "prompt": "Name a French adjective that describes a person.",
+   "topic": "Vocabulary: Descriptions",
+   "answers": [
+    {
+     "name": "Grand",
+     "tier": "broad"
+    },
+    {
+     "name": "Petit",
+     "tier": "broad"
+    },
+    {
+     "name": "Gentil",
+     "tier": "broad"
+    },
+    {
+     "name": "Intelligent",
+     "tier": "broad"
+    },
+    {
+     "name": "Beau",
+     "tier": "broad"
+    },
+    {
+     "name": "Belle",
+     "tier": "broad"
+    },
+    {
+     "name": "Joli",
+     "tier": "medium"
+    },
+    {
+     "name": "Laid",
+     "tier": "medium"
+    },
+    {
+     "name": "Gros",
+     "tier": "medium"
+    },
+    {
+     "name": "Mince",
+     "tier": "medium"
+    },
+    {
+     "name": "Jeune",
+     "tier": "medium"
+    },
+    {
+     "name": "Vieux",
+     "tier": "medium"
+    },
+    {
+     "name": "Sympa",
+     "tier": "medium",
+     "aliases": [
+      "sympathique"
+     ]
+    },
+    {
+     "name": "Paresseux",
+     "tier": "medium"
+    },
+    {
+     "name": "Drôle",
+     "tier": "medium"
+    },
+    {
+     "name": "Méchant",
+     "tier": "medium"
+    },
+    {
+     "name": "Travailleur",
+     "tier": "niche"
+    },
+    {
+     "name": "Timide",
+     "tier": "niche"
+    },
+    {
+     "name": "Bavard",
+     "tier": "niche"
+    },
+    {
+     "name": "Ennuyeux",
+     "tier": "niche"
+    },
+    {
+     "name": "Généreux",
+     "tier": "niche"
+    },
+    {
+     "name": "Égoïste",
+     "tier": "niche"
+    },
+    {
+     "name": "Honnête",
+     "tier": "niche"
+    },
+    {
+     "name": "Patient",
+     "tier": "niche"
+    },
+    {
+     "name": "Sportif",
+     "tier": "niche"
+    },
+    {
+     "name": "Courageux",
+     "tier": "niche"
+    },
+    {
+     "name": "Fier",
+     "tier": "niche"
+    },
+    {
+     "name": "Sérieux",
+     "tier": "niche"
+    },
+    {
+     "name": "Têtu",
+     "tier": "niche"
+    },
+    {
+     "name": "Sage",
+     "tier": "niche"
+    },
+    {
+     "name": "Heureux",
+     "tier": "niche"
+    },
+    {
+     "name": "Malin",
+     "tier": "niche"
+    },
+    {
+     "name": "Doux",
+     "tier": "niche"
+    },
+    {
+     "name": "Fou",
+     "tier": "niche"
+    },
+    {
+     "name": "Charmant",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Alto",
+    "Simpático",
+    "Bonito"
+   ]
+  },
+  {
+   "prompt": "Name a common French greeting or courtesy phrase.",
+   "topic": "Vocabulary: Greetings",
+   "answers": [
+    {
+     "name": "Bonjour",
+     "tier": "broad"
+    },
+    {
+     "name": "Au revoir",
+     "tier": "broad"
+    },
+    {
+     "name": "Merci",
+     "tier": "broad"
+    },
+    {
+     "name": "S'il vous plaît",
+     "tier": "broad"
+    },
+    {
+     "name": "Salut",
+     "tier": "broad"
+    },
+    {
+     "name": "Bonsoir",
+     "tier": "medium"
+    },
+    {
+     "name": "Bonne nuit",
+     "tier": "medium"
+    },
+    {
+     "name": "De rien",
+     "tier": "medium"
+    },
+    {
+     "name": "À bientôt",
+     "tier": "medium"
+    },
+    {
+     "name": "À demain",
+     "tier": "medium"
+    },
+    {
+     "name": "Pardon",
+     "tier": "medium"
+    },
+    {
+     "name": "Excusez-moi",
+     "tier": "medium"
+    },
+    {
+     "name": "Ça va?",
+     "tier": "medium"
+    },
+    {
+     "name": "Enchanté",
+     "tier": "niche"
+    },
+    {
+     "name": "Comment allez-vous?",
+     "tier": "niche"
+    },
+    {
+     "name": "Comment ça va?",
+     "tier": "niche"
+    },
+    {
+     "name": "Je vous en prie",
+     "tier": "niche"
+    },
+    {
+     "name": "S'il te plaît",
+     "tier": "niche"
+    },
+    {
+     "name": "Bienvenue",
+     "tier": "niche"
+    },
+    {
+     "name": "À plus tard",
+     "tier": "niche"
+    },
+    {
+     "name": "À tout à l'heure",
+     "tier": "niche"
+    },
+    {
+     "name": "Bonne journée",
+     "tier": "niche"
+    },
+    {
+     "name": "Bonne soirée",
+     "tier": "niche"
+    },
+    {
+     "name": "Bon appétit",
+     "tier": "niche"
+    },
+    {
+     "name": "Santé",
+     "tier": "niche"
+    },
+    {
+     "name": "Désolé",
+     "tier": "niche"
+    },
+    {
+     "name": "Merci beaucoup",
+     "tier": "niche"
+    },
+    {
+     "name": "Bisous",
+     "tier": "niche"
+    },
+    {
+     "name": "Allô",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hola",
+    "Gracias",
+    "Adiós"
+   ]
+  },
+  {
+   "prompt": "Name a French word for a means of transportation.",
+   "topic": "Vocabulary: Travel",
+   "answers": [
+    {
+     "name": "Voiture",
+     "tier": "broad"
+    },
+    {
+     "name": "Bus",
+     "tier": "broad"
+    },
+    {
+     "name": "Train",
+     "tier": "broad"
+    },
+    {
+     "name": "Avion",
+     "tier": "broad"
+    },
+    {
+     "name": "Vélo",
+     "tier": "broad"
+    },
+    {
+     "name": "Bateau",
+     "tier": "medium"
+    },
+    {
+     "name": "Métro",
+     "tier": "medium"
+    },
+    {
+     "name": "Taxi",
+     "tier": "medium"
+    },
+    {
+     "name": "Moto",
+     "tier": "medium"
+    },
+    {
+     "name": "Camion",
+     "tier": "medium"
+    },
+    {
+     "name": "Autocar",
+     "tier": "medium",
+     "aliases": [
+      "car"
+     ]
+    },
+    {
+     "name": "Tramway",
+     "tier": "niche"
+    },
+    {
+     "name": "Hélicoptère",
+     "tier": "niche"
+    },
+    {
+     "name": "Voilier",
+     "tier": "niche"
+    },
+    {
+     "name": "Ferry",
+     "tier": "niche"
+    },
+    {
+     "name": "Trottinette",
+     "tier": "niche"
+    },
+    {
+     "name": "Planche à roulettes",
+     "tier": "niche"
+    },
+    {
+     "name": "Camionnette",
+     "tier": "niche"
+    },
+    {
+     "name": "Ambulance",
+     "tier": "niche"
+    },
+    {
+     "name": "Fusée",
+     "tier": "niche"
+    },
+    {
+     "name": "Paquebot",
+     "tier": "niche"
+    },
+    {
+     "name": "Canoë",
+     "tier": "niche"
+    },
+    {
+     "name": "Téléphérique",
+     "tier": "niche"
+    },
+    {
+     "name": "TGV",
+     "tier": "niche"
+    },
+    {
+     "name": "RER",
+     "tier": "niche"
+    },
+    {
+     "name": "Scooter",
+     "tier": "niche"
+    },
+    {
+     "name": "Péniche",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Coche",
+    "Autobús",
+    "Barco"
+   ]
+  },
+  {
+   "prompt": "Name a French word related to travel or the airport.",
+   "topic": "Vocabulary: Travel",
+   "answers": [
+    {
+     "name": "Passeport",
+     "tier": "broad"
+    },
+    {
+     "name": "Valise",
+     "tier": "broad"
+    },
+    {
+     "name": "Billet",
+     "tier": "broad"
+    },
+    {
+     "name": "Hôtel",
+     "tier": "broad"
+    },
+    {
+     "name": "Vacances",
+     "tier": "broad"
+    },
+    {
+     "name": "Aéroport",
+     "tier": "medium"
+    },
+    {
+     "name": "Bagages",
+     "tier": "medium"
+    },
+    {
+     "name": "Vol",
+     "tier": "medium"
+    },
+    {
+     "name": "Douane",
+     "tier": "medium"
+    },
+    {
+     "name": "Réservation",
+     "tier": "medium"
+    },
+    {
+     "name": "Plan",
+     "tier": "medium"
+    },
+    {
+     "name": "Touriste",
+     "tier": "medium"
+    },
+    {
+     "name": "Voyage",
+     "tier": "medium"
+    },
+    {
+     "name": "Carte d'embarquement",
+     "tier": "niche"
+    },
+    {
+     "name": "Porte d'embarquement",
+     "tier": "niche"
+    },
+    {
+     "name": "Place côté fenêtre",
+     "tier": "niche"
+    },
+    {
+     "name": "Place côté couloir",
+     "tier": "niche"
+    },
+    {
+     "name": "Enregistrer",
+     "tier": "niche"
+    },
+    {
+     "name": "Atterrir",
+     "tier": "niche"
+    },
+    {
+     "name": "Décoller",
+     "tier": "niche"
+    },
+    {
+     "name": "Hôtesse de l'air",
+     "tier": "niche"
+    },
+    {
+     "name": "Retard",
+     "tier": "niche"
+    },
+    {
+     "name": "Arrivée",
+     "tier": "niche"
+    },
+    {
+     "name": "Départ",
+     "tier": "niche"
+    },
+    {
+     "name": "Chambre double",
+     "tier": "niche"
+    },
+    {
+     "name": "Réception",
+     "tier": "niche"
+    },
+    {
+     "name": "Auberge de jeunesse",
+     "tier": "niche"
+    },
+    {
+     "name": "Composter",
+     "tier": "niche"
+    },
+    {
+     "name": "Aller-retour",
+     "tier": "niche"
+    },
+    {
+     "name": "Aller simple",
+     "tier": "niche"
+    },
+    {
+     "name": "Quai",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pasaporte",
+    "Maleta",
+    "Boleto"
+   ]
+  },
+  {
+   "prompt": "Name a French number word.",
+   "topic": "Vocabulary: Numbers",
+   "answers": [
+    {
+     "name": "Un",
+     "tier": "broad"
+    },
+    {
+     "name": "Deux",
+     "tier": "broad"
+    },
+    {
+     "name": "Trois",
+     "tier": "broad"
+    },
+    {
+     "name": "Quatre",
+     "tier": "broad"
+    },
+    {
+     "name": "Cinq",
+     "tier": "broad"
+    },
+    {
+     "name": "Dix",
+     "tier": "broad"
+    },
+    {
+     "name": "Six",
+     "tier": "medium"
+    },
+    {
+     "name": "Sept",
+     "tier": "medium"
+    },
+    {
+     "name": "Huit",
+     "tier": "medium"
+    },
+    {
+     "name": "Neuf",
+     "tier": "medium"
+    },
+    {
+     "name": "Onze",
+     "tier": "medium"
+    },
+    {
+     "name": "Douze",
+     "tier": "medium"
+    },
+    {
+     "name": "Vingt",
+     "tier": "medium"
+    },
+    {
+     "name": "Cent",
+     "tier": "medium"
+    },
+    {
+     "name": "Treize",
+     "tier": "niche"
+    },
+    {
+     "name": "Quatorze",
+     "tier": "niche"
+    },
+    {
+     "name": "Quinze",
+     "tier": "niche"
+    },
+    {
+     "name": "Seize",
+     "tier": "niche"
+    },
+    {
+     "name": "Dix-sept",
+     "tier": "niche"
+    },
+    {
+     "name": "Dix-huit",
+     "tier": "niche"
+    },
+    {
+     "name": "Dix-neuf",
+     "tier": "niche"
+    },
+    {
+     "name": "Trente",
+     "tier": "niche"
+    },
+    {
+     "name": "Quarante",
+     "tier": "niche"
+    },
+    {
+     "name": "Cinquante",
+     "tier": "niche"
+    },
+    {
+     "name": "Soixante",
+     "tier": "niche"
+    },
+    {
+     "name": "Soixante-dix",
+     "tier": "niche"
+    },
+    {
+     "name": "Quatre-vingts",
+     "tier": "niche"
+    },
+    {
+     "name": "Quatre-vingt-dix",
+     "tier": "niche"
+    },
+    {
+     "name": "Mille",
+     "tier": "niche"
+    },
+    {
+     "name": "Million",
+     "tier": "niche"
+    },
+    {
+     "name": "Septante",
+     "tier": "niche"
+    },
+    {
+     "name": "Nonante",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Uno",
+    "Dos",
+    "Tres"
+   ]
+  },
+  {
+   "prompt": "Name a French word for a day of the week or a month.",
+   "topic": "Vocabulary: Calendar",
+   "answers": [
+    {
+     "name": "Lundi",
+     "tier": "broad"
+    },
+    {
+     "name": "Vendredi",
+     "tier": "broad"
+    },
+    {
+     "name": "Samedi",
+     "tier": "broad"
+    },
+    {
+     "name": "Dimanche",
+     "tier": "broad"
+    },
+    {
+     "name": "Janvier",
+     "tier": "broad"
+    },
+    {
+     "name": "Mardi",
+     "tier": "medium"
+    },
+    {
+     "name": "Mercredi",
+     "tier": "medium"
+    },
+    {
+     "name": "Jeudi",
+     "tier": "medium"
+    },
+    {
+     "name": "Février",
+     "tier": "medium"
+    },
+    {
+     "name": "Mars",
+     "tier": "medium"
+    },
+    {
+     "name": "Avril",
+     "tier": "medium"
+    },
+    {
+     "name": "Mai",
+     "tier": "medium"
+    },
+    {
+     "name": "Décembre",
+     "tier": "medium"
+    },
+    {
+     "name": "Juin",
+     "tier": "niche"
+    },
+    {
+     "name": "Juillet",
+     "tier": "niche"
+    },
+    {
+     "name": "Août",
+     "tier": "niche"
+    },
+    {
+     "name": "Septembre",
+     "tier": "niche"
+    },
+    {
+     "name": "Octobre",
+     "tier": "niche"
+    },
+    {
+     "name": "Novembre",
+     "tier": "niche"
+    },
+    {
+     "name": "Week-end",
+     "tier": "niche"
+    },
+    {
+     "name": "Demain",
+     "tier": "niche"
+    },
+    {
+     "name": "Hier",
+     "tier": "niche"
+    },
+    {
+     "name": "Aujourd'hui",
+     "tier": "niche"
+    },
+    {
+     "name": "Après-demain",
+     "tier": "niche"
+    },
+    {
+     "name": "Avant-hier",
+     "tier": "niche"
+    },
+    {
+     "name": "Quinzaine",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lunes",
+    "Martes",
+    "Enero"
+   ]
+  },
+  {
+   "prompt": "Name a French subject or stressed pronoun.",
+   "topic": "Grammar: Pronouns",
+   "answers": [
+    {
+     "name": "Je",
+     "tier": "broad"
+    },
+    {
+     "name": "Tu",
+     "tier": "broad"
+    },
+    {
+     "name": "Il",
+     "tier": "broad"
+    },
+    {
+     "name": "Elle",
+     "tier": "broad"
+    },
+    {
+     "name": "Nous",
+     "tier": "broad"
+    },
+    {
+     "name": "Vous",
+     "tier": "broad"
+    },
+    {
+     "name": "Ils",
+     "tier": "medium"
+    },
+    {
+     "name": "Elles",
+     "tier": "medium"
+    },
+    {
+     "name": "On",
+     "tier": "medium"
+    },
+    {
+     "name": "Moi",
+     "tier": "medium"
+    },
+    {
+     "name": "Toi",
+     "tier": "medium"
+    },
+    {
+     "name": "Lui",
+     "tier": "niche"
+    },
+    {
+     "name": "Eux",
+     "tier": "niche"
+    },
+    {
+     "name": "Soi",
+     "tier": "niche"
+    },
+    {
+     "name": "Elle-même",
+     "tier": "niche"
+    },
+    {
+     "name": "Moi-même",
+     "tier": "niche"
+    },
+    {
+     "name": "Toi-même",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Yo",
+    "Ellos",
+    "Nosotros"
+   ]
+  },
+  {
+   "prompt": "Name a French object, reflexive or adverbial pronoun.",
+   "topic": "Grammar: Pronouns",
+   "answers": [
+    {
+     "name": "Le",
+     "tier": "broad"
+    },
+    {
+     "name": "La",
+     "tier": "broad"
+    },
+    {
+     "name": "Les",
+     "tier": "broad"
+    },
+    {
+     "name": "Me",
+     "tier": "broad"
+    },
+    {
+     "name": "Te",
+     "tier": "broad"
+    },
+    {
+     "name": "Se",
+     "tier": "broad"
+    },
+    {
+     "name": "Lui",
+     "tier": "medium"
+    },
+    {
+     "name": "Leur",
+     "tier": "medium"
+    },
+    {
+     "name": "Y",
+     "tier": "medium"
+    },
+    {
+     "name": "En",
+     "tier": "medium"
+    },
+    {
+     "name": "Nous",
+     "tier": "medium"
+    },
+    {
+     "name": "Vous",
+     "tier": "medium"
+    },
+    {
+     "name": "Me le",
+     "tier": "niche"
+    },
+    {
+     "name": "Le lui",
+     "tier": "niche"
+    },
+    {
+     "name": "Les leur",
+     "tier": "niche"
+    },
+    {
+     "name": "Lequel",
+     "tier": "niche"
+    },
+    {
+     "name": "Dont",
+     "tier": "niche"
+    },
+    {
+     "name": "Auquel",
+     "tier": "niche"
+    },
+    {
+     "name": "Duquel",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lo",
+    "Los",
+    "Se lo"
+   ]
+  },
+  {
+   "prompt": "Name a French verb tense or mood.",
+   "topic": "Grammar: Tenses",
+   "answers": [
+    {
+     "name": "Présent",
+     "tier": "broad"
+    },
+    {
+     "name": "Passé composé",
+     "tier": "broad"
+    },
+    {
+     "name": "Imparfait",
+     "tier": "broad"
+    },
+    {
+     "name": "Futur simple",
+     "tier": "broad"
+    },
+    {
+     "name": "Conditionnel",
+     "tier": "medium"
+    },
+    {
+     "name": "Subjonctif",
+     "tier": "medium"
+    },
+    {
+     "name": "Impératif",
+     "tier": "medium"
+    },
+    {
+     "name": "Plus-que-parfait",
+     "tier": "medium"
+    },
+    {
+     "name": "Futur proche",
+     "tier": "medium"
+    },
+    {
+     "name": "Passé récent",
+     "tier": "medium"
+    },
+    {
+     "name": "Futur antérieur",
+     "tier": "niche"
+    },
+    {
+     "name": "Conditionnel passé",
+     "tier": "niche"
+    },
+    {
+     "name": "Subjonctif passé",
+     "tier": "niche"
+    },
+    {
+     "name": "Passé simple",
+     "tier": "niche"
+    },
+    {
+     "name": "Passé antérieur",
+     "tier": "niche"
+    },
+    {
+     "name": "Indicatif",
+     "tier": "niche"
+    },
+    {
+     "name": "Infinitif",
+     "tier": "niche"
+    },
+    {
+     "name": "Participe présent",
+     "tier": "niche"
+    },
+    {
+     "name": "Participe passé",
+     "tier": "niche"
+    },
+    {
+     "name": "Gérondif",
+     "tier": "niche"
+    },
+    {
+     "name": "Imparfait du subjonctif",
+     "tier": "niche"
+    },
+    {
+     "name": "Infinitif passé",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pretérito",
+    "Pluscuamperfecto",
+    "Subjuntivo"
+   ]
+  },
+  {
+   "prompt": "Name a French irregular verb.",
+   "topic": "Grammar: Verbs",
+   "answers": [
+    {
+     "name": "Être",
+     "tier": "broad"
+    },
+    {
+     "name": "Avoir",
+     "tier": "broad"
+    },
+    {
+     "name": "Aller",
+     "tier": "broad"
+    },
+    {
+     "name": "Faire",
+     "tier": "broad"
+    },
+    {
+     "name": "Venir",
+     "tier": "broad"
+    },
+    {
+     "name": "Pouvoir",
+     "tier": "medium"
+    },
+    {
+     "name": "Vouloir",
+     "tier": "medium"
+    },
+    {
+     "name": "Dire",
+     "tier": "medium"
+    },
+    {
+     "name": "Savoir",
+     "tier": "medium"
+    },
+    {
+     "name": "Prendre",
+     "tier": "medium"
+    },
+    {
+     "name": "Mettre",
+     "tier": "medium"
+    },
+    {
+     "name": "Sortir",
+     "tier": "medium"
+    },
+    {
+     "name": "Voir",
+     "tier": "medium"
+    },
+    {
+     "name": "Devoir",
+     "tier": "medium"
+    },
+    {
+     "name": "Partir",
+     "tier": "medium"
+    },
+    {
+     "name": "Connaître",
+     "tier": "niche"
+    },
+    {
+     "name": "Boire",
+     "tier": "niche"
+    },
+    {
+     "name": "Lire",
+     "tier": "niche"
+    },
+    {
+     "name": "Écrire",
+     "tier": "niche"
+    },
+    {
+     "name": "Ouvrir",
+     "tier": "niche"
+    },
+    {
+     "name": "Offrir",
+     "tier": "niche"
+    },
+    {
+     "name": "Recevoir",
+     "tier": "niche"
+    },
+    {
+     "name": "Croire",
+     "tier": "niche"
+    },
+    {
+     "name": "Courir",
+     "tier": "niche"
+    },
+    {
+     "name": "Mourir",
+     "tier": "niche"
+    },
+    {
+     "name": "Naître",
+     "tier": "niche"
+    },
+    {
+     "name": "Vivre",
+     "tier": "niche"
+    },
+    {
+     "name": "Suivre",
+     "tier": "niche"
+    },
+    {
+     "name": "Conduire",
+     "tier": "niche"
+    },
+    {
+     "name": "Plaire",
+     "tier": "niche"
+    },
+    {
+     "name": "Valoir",
+     "tier": "niche"
+    },
+    {
+     "name": "Falloir",
+     "tier": "niche"
+    },
+    {
+     "name": "Pleuvoir",
+     "tier": "niche"
+    },
+    {
+     "name": "Tenir",
+     "tier": "niche"
+    },
+    {
+     "name": "Craindre",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ser",
+    "Estar",
+    "Tener"
+   ]
+  },
+  {
+   "prompt": "Name a French verb conjugated with \"être\" in the passé composé.",
+   "topic": "Grammar: Verbs",
+   "answers": [
+    {
+     "name": "Aller",
+     "tier": "broad"
+    },
+    {
+     "name": "Venir",
+     "tier": "broad"
+    },
+    {
+     "name": "Partir",
+     "tier": "broad"
+    },
+    {
+     "name": "Arriver",
+     "tier": "broad"
+    },
+    {
+     "name": "Naître",
+     "tier": "broad"
+    },
+    {
+     "name": "Mourir",
+     "tier": "broad"
+    },
+    {
+     "name": "Entrer",
+     "tier": "medium"
+    },
+    {
+     "name": "Sortir",
+     "tier": "medium"
+    },
+    {
+     "name": "Monter",
+     "tier": "medium"
+    },
+    {
+     "name": "Descendre",
+     "tier": "medium"
+    },
+    {
+     "name": "Rester",
+     "tier": "medium"
+    },
+    {
+     "name": "Tomber",
+     "tier": "medium"
+    },
+    {
+     "name": "Retourner",
+     "tier": "medium"
+    },
+    {
+     "name": "Revenir",
+     "tier": "medium"
+    },
+    {
+     "name": "Devenir",
+     "tier": "niche"
+    },
+    {
+     "name": "Rentrer",
+     "tier": "niche"
+    },
+    {
+     "name": "Passer",
+     "tier": "niche"
+    },
+    {
+     "name": "Repartir",
+     "tier": "niche"
+    },
+    {
+     "name": "Redescendre",
+     "tier": "niche"
+    },
+    {
+     "name": "Remonter",
+     "tier": "niche"
+    },
+    {
+     "name": "Parvenir",
+     "tier": "niche"
+    },
+    {
+     "name": "Intervenir",
+     "tier": "niche"
+    },
+    {
+     "name": "Décéder",
+     "tier": "niche"
+    },
+    {
+     "name": "Survenir",
+     "tier": "niche"
+    },
+    {
+     "name": "Se lever",
+     "tier": "niche"
+    },
+    {
+     "name": "Se laver",
+     "tier": "niche"
+    },
+    {
+     "name": "Reflexive verbs",
+     "tier": "niche"
+    },
+    {
+     "name": "DR MRS VANDERTRAMP",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Manger",
+    "Finir",
+    "Avoir"
+   ]
+  },
+  {
+   "prompt": "Name a regular -er verb in French.",
+   "topic": "Grammar: Verbs",
+   "answers": [
+    {
+     "name": "Parler",
+     "tier": "broad"
+    },
+    {
+     "name": "Manger",
+     "tier": "broad"
+    },
+    {
+     "name": "Aimer",
+     "tier": "broad"
+    },
+    {
+     "name": "Danser",
+     "tier": "broad"
+    },
+    {
+     "name": "Chanter",
+     "tier": "broad"
+    },
+    {
+     "name": "Écouter",
+     "tier": "broad"
+    },
+    {
+     "name": "Regarder",
+     "tier": "medium"
+    },
+    {
+     "name": "Jouer",
+     "tier": "medium"
+    },
+    {
+     "name": "Travailler",
+     "tier": "medium"
+    },
+    {
+     "name": "Habiter",
+     "tier": "medium"
+    },
+    {
+     "name": "Étudier",
+     "tier": "medium"
+    },
+    {
+     "name": "Marcher",
+     "tier": "medium"
+    },
+    {
+     "name": "Nager",
+     "tier": "medium"
+    },
+    {
+     "name": "Cuisiner",
+     "tier": "medium"
+    },
+    {
+     "name": "Visiter",
+     "tier": "medium"
+    },
+    {
+     "name": "Donner",
+     "tier": "medium"
+    },
+    {
+     "name": "Chercher",
+     "tier": "niche"
+    },
+    {
+     "name": "Trouver",
+     "tier": "niche"
+    },
+    {
+     "name": "Penser",
+     "tier": "niche"
+    },
+    {
+     "name": "Porter",
+     "tier": "niche"
+    },
+    {
+     "name": "Fermer",
+     "tier": "niche"
+    },
+    {
+     "name": "Laver",
+     "tier": "niche"
+    },
+    {
+     "name": "Arriver",
+     "tier": "niche"
+    },
+    {
+     "name": "Demander",
+     "tier": "niche"
+    },
+    {
+     "name": "Oublier",
+     "tier": "niche"
+    },
+    {
+     "name": "Préparer",
+     "tier": "niche"
+    },
+    {
+     "name": "Rêver",
+     "tier": "niche"
+    },
+    {
+     "name": "Gagner",
+     "tier": "niche"
+    },
+    {
+     "name": "Dessiner",
+     "tier": "niche"
+    },
+    {
+     "name": "Commencer",
+     "tier": "niche"
+    },
+    {
+     "name": "Voyager",
+     "tier": "niche"
+    },
+    {
+     "name": "Acheter",
+     "tier": "niche"
+    },
+    {
+     "name": "Préférer",
+     "tier": "niche"
+    },
+    {
+     "name": "Appeler",
+     "tier": "niche"
+    },
+    {
+     "name": "Essayer",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Finir",
+    "Vendre",
+    "Hablar"
+   ]
+  },
+  {
+   "prompt": "Name a regular -ir or -re verb in French.",
+   "topic": "Grammar: Verbs",
+   "answers": [
+    {
+     "name": "Finir",
+     "tier": "broad"
+    },
+    {
+     "name": "Choisir",
+     "tier": "broad"
+    },
+    {
+     "name": "Vendre",
+     "tier": "broad"
+    },
+    {
+     "name": "Attendre",
+     "tier": "broad"
+    },
+    {
+     "name": "Répondre",
+     "tier": "broad"
+    },
+    {
+     "name": "Réussir",
+     "tier": "medium"
+    },
+    {
+     "name": "Grandir",
+     "tier": "medium"
+    },
+    {
+     "name": "Obéir",
+     "tier": "medium"
+    },
+    {
+     "name": "Remplir",
+     "tier": "medium"
+    },
+    {
+     "name": "Entendre",
+     "tier": "medium"
+    },
+    {
+     "name": "Perdre",
+     "tier": "medium"
+    },
+    {
+     "name": "Rendre",
+     "tier": "medium"
+    },
+    {
+     "name": "Descendre",
+     "tier": "medium"
+    },
+    {
+     "name": "Grossir",
+     "tier": "niche"
+    },
+    {
+     "name": "Maigrir",
+     "tier": "niche"
+    },
+    {
+     "name": "Rougir",
+     "tier": "niche"
+    },
+    {
+     "name": "Punir",
+     "tier": "niche"
+    },
+    {
+     "name": "Bâtir",
+     "tier": "niche"
+    },
+    {
+     "name": "Réfléchir",
+     "tier": "niche"
+    },
+    {
+     "name": "Applaudir",
+     "tier": "niche"
+    },
+    {
+     "name": "Atterrir",
+     "tier": "niche"
+    },
+    {
+     "name": "Vieillir",
+     "tier": "niche"
+    },
+    {
+     "name": "Agir",
+     "tier": "niche"
+    },
+    {
+     "name": "Défendre",
+     "tier": "niche"
+    },
+    {
+     "name": "Tondre",
+     "tier": "niche"
+    },
+    {
+     "name": "Mordre",
+     "tier": "niche"
+    },
+    {
+     "name": "Fondre",
+     "tier": "niche"
+    },
+    {
+     "name": "Correspondre",
+     "tier": "niche"
+    },
+    {
+     "name": "Interrompre",
+     "tier": "niche"
+    },
+    {
+     "name": "Rompre",
+     "tier": "niche"
+    },
+    {
+     "name": "Tendre",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Parler",
+    "Manger",
+    "Comer"
+   ]
+  },
+  {
+   "prompt": "Name a phrase that often triggers the French subjunctive.",
+   "topic": "Grammar: Subjunctive",
+   "answers": [
+    {
+     "name": "Il faut que",
+     "tier": "broad"
+    },
+    {
+     "name": "Je veux que",
+     "tier": "broad"
+    },
+    {
+     "name": "Bien que",
+     "tier": "broad"
+    },
+    {
+     "name": "Pour que",
+     "tier": "broad"
+    },
+    {
+     "name": "Avant que",
+     "tier": "medium"
+    },
+    {
+     "name": "Il est important que",
+     "tier": "medium"
+    },
+    {
+     "name": "Je doute que",
+     "tier": "medium"
+    },
+    {
+     "name": "Je suis content que",
+     "tier": "medium"
+    },
+    {
+     "name": "Il est nécessaire que",
+     "tier": "medium"
+    },
+    {
+     "name": "À moins que",
+     "tier": "medium"
+    },
+    {
+     "name": "Je souhaite que",
+     "tier": "medium"
+    },
+    {
+     "name": "Sans que",
+     "tier": "niche"
+    },
+    {
+     "name": "Jusqu'à ce que",
+     "tier": "niche"
+    },
+    {
+     "name": "Quoique",
+     "tier": "niche"
+    },
+    {
+     "name": "De peur que",
+     "tier": "niche"
+    },
+    {
+     "name": "Il est possible que",
+     "tier": "niche"
+    },
+    {
+     "name": "Je ne pense pas que",
+     "tier": "niche"
+    },
+    {
+     "name": "J'ai peur que",
+     "tier": "niche"
+    },
+    {
+     "name": "Je préfère que",
+     "tier": "niche"
+    },
+    {
+     "name": "Il vaut mieux que",
+     "tier": "niche"
+    },
+    {
+     "name": "Il est dommage que",
+     "tier": "niche"
+    },
+    {
+     "name": "Je regrette que",
+     "tier": "niche"
+    },
+    {
+     "name": "Je propose que",
+     "tier": "niche"
+    },
+    {
+     "name": "Exiger que",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Je pense que",
+    "Parce que",
+    "Il est certain que"
+   ]
+  },
+  {
+   "prompt": "Name a French negation or negative expression.",
+   "topic": "Grammar: Negation",
+   "answers": [
+    {
+     "name": "Ne... pas",
+     "tier": "broad",
+     "aliases": [
+      "ne pas"
+     ]
+    },
+    {
+     "name": "Ne... jamais",
+     "tier": "broad",
+     "aliases": [
+      "ne jamais"
+     ]
+    },
+    {
+     "name": "Ne... rien",
+     "tier": "broad",
+     "aliases": [
+      "ne rien"
+     ]
+    },
+    {
+     "name": "Ne... personne",
+     "tier": "broad",
+     "aliases": [
+      "ne personne"
+     ]
+    },
+    {
+     "name": "Ne... plus",
+     "tier": "medium",
+     "aliases": [
+      "ne plus"
+     ]
+    },
+    {
+     "name": "Ne... que",
+     "tier": "medium",
+     "aliases": [
+      "ne que"
+     ]
+    },
+    {
+     "name": "Ne... aucun",
+     "tier": "medium",
+     "aliases": [
+      "ne aucun"
+     ]
+    },
+    {
+     "name": "Ne... ni... ni",
+     "tier": "medium",
+     "aliases": [
+      "ne ni ni"
+     ]
+    },
+    {
+     "name": "Ne... nulle part",
+     "tier": "niche"
+    },
+    {
+     "name": "Ne... guère",
+     "tier": "niche"
+    },
+    {
+     "name": "Ne... point",
+     "tier": "niche"
+    },
+    {
+     "name": "Pas du tout",
+     "tier": "niche"
+    },
+    {
+     "name": "Jamais de la vie",
+     "tier": "niche"
+    },
+    {
+     "name": "Personne ne",
+     "tier": "niche"
+    },
+    {
+     "name": "Rien ne",
+     "tier": "niche"
+    },
+    {
+     "name": "Pas encore",
+     "tier": "niche"
+    },
+    {
+     "name": "Non plus",
+     "tier": "niche"
+    },
+    {
+     "name": "Pas grand-chose",
+     "tier": "niche"
+    },
+    {
+     "name": "Aucune",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "No",
+    "Nunca",
+    "Nada"
+   ]
+  },
+  {
+   "prompt": "Name a French preposition or prepositional phrase.",
+   "topic": "Grammar: Prepositions",
+   "answers": [
+    {
+     "name": "À",
+     "tier": "broad"
+    },
+    {
+     "name": "De",
+     "tier": "broad"
+    },
+    {
+     "name": "Dans",
+     "tier": "broad"
+    },
+    {
+     "name": "Avec",
+     "tier": "broad"
+    },
+    {
+     "name": "Pour",
+     "tier": "broad"
+    },
+    {
+     "name": "Sur",
+     "tier": "broad"
+    },
+    {
+     "name": "Sous",
+     "tier": "medium"
+    },
+    {
+     "name": "Sans",
+     "tier": "medium"
+    },
+    {
+     "name": "Chez",
+     "tier": "medium"
+    },
+    {
+     "name": "Entre",
+     "tier": "medium"
+    },
+    {
+     "name": "Devant",
+     "tier": "medium"
+    },
+    {
+     "name": "Derrière",
+     "tier": "medium"
+    },
+    {
+     "name": "Par",
+     "tier": "medium"
+    },
+    {
+     "name": "Vers",
+     "tier": "medium"
+    },
+    {
+     "name": "Près de",
+     "tier": "medium"
+    },
+    {
+     "name": "Loin de",
+     "tier": "medium"
+    },
+    {
+     "name": "Pendant",
+     "tier": "niche"
+    },
+    {
+     "name": "Depuis",
+     "tier": "niche"
+    },
+    {
+     "name": "Malgré",
+     "tier": "niche"
+    },
+    {
+     "name": "Selon",
+     "tier": "niche"
+    },
+    {
+     "name": "Parmi",
+     "tier": "niche"
+    },
+    {
+     "name": "Contre",
+     "tier": "niche"
+    },
+    {
+     "name": "Envers",
+     "tier": "niche"
+    },
+    {
+     "name": "Hormis",
+     "tier": "niche"
+    },
+    {
+     "name": "À côté de",
+     "tier": "niche"
+    },
+    {
+     "name": "En face de",
+     "tier": "niche"
+    },
+    {
+     "name": "Au-dessus de",
+     "tier": "niche"
+    },
+    {
+     "name": "Au-dessous de",
+     "tier": "niche"
+    },
+    {
+     "name": "Autour de",
+     "tier": "niche"
+    },
+    {
+     "name": "À travers",
+     "tier": "niche"
+    },
+    {
+     "name": "Au lieu de",
+     "tier": "niche"
+    },
+    {
+     "name": "Grâce à",
+     "tier": "niche"
+    },
+    {
+     "name": "Jusqu'à",
+     "tier": "niche"
+    },
+    {
+     "name": "À cause de",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Con",
+    "Sin",
+    "Hacia"
+   ]
+  },
+  {
+   "prompt": "Name a French question word or phrase.",
+   "topic": "Grammar: Questions",
+   "answers": [
+    {
+     "name": "Qui?",
+     "tier": "broad"
+    },
+    {
+     "name": "Quoi?",
+     "tier": "broad"
+    },
+    {
+     "name": "Où?",
+     "tier": "broad"
+    },
+    {
+     "name": "Quand?",
+     "tier": "broad"
+    },
+    {
+     "name": "Pourquoi?",
+     "tier": "broad"
+    },
+    {
+     "name": "Comment?",
+     "tier": "broad"
+    },
+    {
+     "name": "Combien?",
+     "tier": "medium"
+    },
+    {
+     "name": "Quel?",
+     "tier": "medium"
+    },
+    {
+     "name": "Quelle?",
+     "tier": "medium"
+    },
+    {
+     "name": "Est-ce que",
+     "tier": "medium"
+    },
+    {
+     "name": "Qu'est-ce que",
+     "tier": "medium"
+    },
+    {
+     "name": "Lequel?",
+     "tier": "medium"
+    },
+    {
+     "name": "Quels?",
+     "tier": "niche"
+    },
+    {
+     "name": "Quelles?",
+     "tier": "niche"
+    },
+    {
+     "name": "Laquelle?",
+     "tier": "niche"
+    },
+    {
+     "name": "Lesquels?",
+     "tier": "niche"
+    },
+    {
+     "name": "D'où?",
+     "tier": "niche"
+    },
+    {
+     "name": "Avec qui?",
+     "tier": "niche"
+    },
+    {
+     "name": "Depuis quand?",
+     "tier": "niche"
+    },
+    {
+     "name": "Jusqu'à quand?",
+     "tier": "niche"
+    },
+    {
+     "name": "Qu'est-ce qui",
+     "tier": "niche"
+    },
+    {
+     "name": "Qui est-ce que",
+     "tier": "niche"
+    },
+    {
+     "name": "Qui est-ce qui",
+     "tier": "niche"
+    },
+    {
+     "name": "À quelle heure?",
+     "tier": "niche"
+    },
+    {
+     "name": "Par où?",
+     "tier": "niche"
+    },
+    {
+     "name": "N'est-ce pas?",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Qué",
+    "Dónde",
+    "Cuándo"
+   ]
+  },
+  {
+   "prompt": "Name a French expression using \"avoir\".",
+   "topic": "Grammar: Idioms",
+   "answers": [
+    {
+     "name": "Avoir faim",
+     "tier": "broad"
+    },
+    {
+     "name": "Avoir soif",
+     "tier": "broad"
+    },
+    {
+     "name": "Avoir froid",
+     "tier": "broad"
+    },
+    {
+     "name": "Avoir chaud",
+     "tier": "broad"
+    },
+    {
+     "name": "Avoir ans",
+     "tier": "broad"
+    },
+    {
+     "name": "Avoir sommeil",
+     "tier": "medium"
+    },
+    {
+     "name": "Avoir peur",
+     "tier": "medium"
+    },
+    {
+     "name": "Avoir raison",
+     "tier": "medium"
+    },
+    {
+     "name": "Avoir tort",
+     "tier": "medium"
+    },
+    {
+     "name": "Avoir besoin de",
+     "tier": "medium"
+    },
+    {
+     "name": "Avoir envie de",
+     "tier": "medium"
+    },
+    {
+     "name": "Avoir de la chance",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir honte",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir l'air",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir mal",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir lieu",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir l'habitude de",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir hâte de",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir du mal à",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir le cafard",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir la flemme",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir un coup de foudre",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir mal à la tête",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir de la fièvre",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoir confiance",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Tener hambre",
+    "Tener sed",
+    "Tener frío"
+   ]
+  },
+  {
+   "prompt": "Name a French expression using \"faire\".",
+   "topic": "Grammar: Idioms",
+   "answers": [
+    {
+     "name": "Faire la cuisine",
+     "tier": "broad"
+    },
+    {
+     "name": "Faire du sport",
+     "tier": "broad"
+    },
+    {
+     "name": "Faire ses devoirs",
+     "tier": "broad"
+    },
+    {
+     "name": "Faire les courses",
+     "tier": "broad"
+    },
+    {
+     "name": "Faire du vélo",
+     "tier": "medium"
+    },
+    {
+     "name": "Faire la vaisselle",
+     "tier": "medium"
+    },
+    {
+     "name": "Faire du shopping",
+     "tier": "medium"
+    },
+    {
+     "name": "Faire une promenade",
+     "tier": "medium"
+    },
+    {
+     "name": "Faire la queue",
+     "tier": "medium"
+    },
+    {
+     "name": "Faire attention",
+     "tier": "medium"
+    },
+    {
+     "name": "Faire le ménage",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire du ski",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire du camping",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire la grasse matinée",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire semblant",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire la connaissance de",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire la fête",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire un voyage",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire le lit",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire du baby-sitting",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire la lessive",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire peur",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire de la natation",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire le plein",
+     "tier": "niche"
+    },
+    {
+     "name": "Faire mal",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hacer la cama",
+    "Hacer ejercicio",
+    "Tener ganas"
+   ]
+  },
+  {
+   "prompt": "Name a French-speaking (Francophone) country or region.",
+   "topic": "Culture: Francophonie",
+   "answers": [
+    {
+     "name": "France",
+     "tier": "broad"
+    },
+    {
+     "name": "Canada",
+     "tier": "broad"
+    },
+    {
+     "name": "Belgium",
+     "tier": "broad",
+     "aliases": [
+      "Belgique"
+     ]
+    },
+    {
+     "name": "Switzerland",
+     "tier": "broad",
+     "aliases": [
+      "Suisse"
+     ]
+    },
+    {
+     "name": "Haiti",
+     "tier": "broad",
+     "aliases": [
+      "Haïti"
+     ]
+    },
+    {
+     "name": "Quebec",
+     "tier": "broad",
+     "aliases": [
+      "Québec"
+     ]
+    },
+    {
+     "name": "Senegal",
+     "tier": "medium",
+     "aliases": [
+      "Sénégal"
+     ]
+    },
+    {
+     "name": "Ivory Coast",
+     "tier": "medium",
+     "aliases": [
+      "Côte d'Ivoire"
+     ]
+    },
+    {
+     "name": "Morocco",
+     "tier": "medium",
+     "aliases": [
+      "Maroc"
+     ]
+    },
+    {
+     "name": "Algeria",
+     "tier": "medium",
+     "aliases": [
+      "Algérie"
+     ]
+    },
+    {
+     "name": "Tunisia",
+     "tier": "medium",
+     "aliases": [
+      "Tunisie"
+     ]
+    },
+    {
+     "name": "Luxembourg",
+     "tier": "medium"
+    },
+    {
+     "name": "Monaco",
+     "tier": "medium"
+    },
+    {
+     "name": "Madagascar",
+     "tier": "medium"
+    },
+    {
+     "name": "Democratic Republic of the Congo",
+     "tier": "niche",
+     "aliases": [
+      "RDC"
+     ]
+    },
+    {
+     "name": "Cameroon",
+     "tier": "niche",
+     "aliases": [
+      "Cameroun"
+     ]
+    },
+    {
+     "name": "Mali",
+     "tier": "niche"
+    },
+    {
+     "name": "Niger",
+     "tier": "niche"
+    },
+    {
+     "name": "Burkina Faso",
+     "tier": "niche"
+    },
+    {
+     "name": "Benin",
+     "tier": "niche",
+     "aliases": [
+      "Bénin"
+     ]
+    },
+    {
+     "name": "Togo",
+     "tier": "niche"
+    },
+    {
+     "name": "Guinea",
+     "tier": "niche",
+     "aliases": [
+      "Guinée"
+     ]
+    },
+    {
+     "name": "Chad",
+     "tier": "niche",
+     "aliases": [
+      "Tchad"
+     ]
+    },
+    {
+     "name": "Gabon",
+     "tier": "niche"
+    },
+    {
+     "name": "Rwanda",
+     "tier": "niche"
+    },
+    {
+     "name": "Burundi",
+     "tier": "niche"
+    },
+    {
+     "name": "Djibouti",
+     "tier": "niche"
+    },
+    {
+     "name": "Comoros",
+     "tier": "niche"
+    },
+    {
+     "name": "Seychelles",
+     "tier": "niche"
+    },
+    {
+     "name": "Vanuatu",
+     "tier": "niche"
+    },
+    {
+     "name": "Martinique",
+     "tier": "niche"
+    },
+    {
+     "name": "Guadeloupe",
+     "tier": "niche"
+    },
+    {
+     "name": "French Guiana",
+     "tier": "niche",
+     "aliases": [
+      "Guyane"
+     ]
+    },
+    {
+     "name": "Réunion",
+     "tier": "niche"
+    },
+    {
+     "name": "New Caledonia",
+     "tier": "niche"
+    },
+    {
+     "name": "French Polynesia",
+     "tier": "niche",
+     "aliases": [
+      "Tahiti"
+     ]
+    },
+    {
+     "name": "Louisiana",
+     "tier": "niche"
+    },
+    {
+     "name": "Lebanon",
+     "tier": "niche",
+     "aliases": [
+      "Liban"
+     ]
+    }
+   ],
+   "decoys": [
+    "Brazil",
+    "Portugal",
+    "Mexico"
+   ]
+  },
+  {
+   "prompt": "Name a city in France.",
+   "topic": "Culture: Geography",
+   "answers": [
+    {
+     "name": "Paris",
+     "tier": "broad"
+    },
+    {
+     "name": "Marseille",
+     "tier": "broad"
+    },
+    {
+     "name": "Lyon",
+     "tier": "broad"
+    },
+    {
+     "name": "Nice",
+     "tier": "broad"
+    },
+    {
+     "name": "Bordeaux",
+     "tier": "broad"
+    },
+    {
+     "name": "Toulouse",
+     "tier": "medium"
+    },
+    {
+     "name": "Strasbourg",
+     "tier": "medium"
+    },
+    {
+     "name": "Lille",
+     "tier": "medium"
+    },
+    {
+     "name": "Nantes",
+     "tier": "medium"
+    },
+    {
+     "name": "Cannes",
+     "tier": "medium"
+    },
+    {
+     "name": "Montpellier",
+     "tier": "medium"
+    },
+    {
+     "name": "Avignon",
+     "tier": "medium"
+    },
+    {
+     "name": "Rennes",
+     "tier": "niche"
+    },
+    {
+     "name": "Reims",
+     "tier": "niche"
+    },
+    {
+     "name": "Le Havre",
+     "tier": "niche"
+    },
+    {
+     "name": "Grenoble",
+     "tier": "niche"
+    },
+    {
+     "name": "Dijon",
+     "tier": "niche"
+    },
+    {
+     "name": "Rouen",
+     "tier": "niche"
+    },
+    {
+     "name": "Tours",
+     "tier": "niche"
+    },
+    {
+     "name": "Orléans",
+     "tier": "niche"
+    },
+    {
+     "name": "Versailles",
+     "tier": "niche"
+    },
+    {
+     "name": "Chamonix",
+     "tier": "niche"
+    },
+    {
+     "name": "Carcassonne",
+     "tier": "niche"
+    },
+    {
+     "name": "Nîmes",
+     "tier": "niche"
+    },
+    {
+     "name": "Arles",
+     "tier": "niche"
+    },
+    {
+     "name": "Biarritz",
+     "tier": "niche"
+    },
+    {
+     "name": "Saint-Malo",
+     "tier": "niche"
+    },
+    {
+     "name": "Aix-en-Provence",
+     "tier": "niche"
+    },
+    {
+     "name": "Calais",
+     "tier": "niche"
+    },
+    {
+     "name": "Brest",
+     "tier": "niche"
+    },
+    {
+     "name": "Limoges",
+     "tier": "niche"
+    },
+    {
+     "name": "Ajaccio",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Brussels",
+    "Geneva",
+    "Barcelona"
+   ]
+  },
+  {
+   "prompt": "Name a famous French landmark or site.",
+   "topic": "Culture: Geography",
+   "answers": [
+    {
+     "name": "Eiffel Tower",
+     "tier": "broad",
+     "aliases": [
+      "Tour Eiffel"
+     ]
+    },
+    {
+     "name": "Louvre",
+     "tier": "broad"
+    },
+    {
+     "name": "Notre-Dame",
+     "tier": "broad"
+    },
+    {
+     "name": "Arc de Triomphe",
+     "tier": "broad"
+    },
+    {
+     "name": "Versailles",
+     "tier": "broad"
+    },
+    {
+     "name": "Mont-Saint-Michel",
+     "tier": "medium"
+    },
+    {
+     "name": "Champs-Élysées",
+     "tier": "medium"
+    },
+    {
+     "name": "Sacré-Cœur",
+     "tier": "medium"
+    },
+    {
+     "name": "Musée d'Orsay",
+     "tier": "medium"
+    },
+    {
+     "name": "Seine",
+     "tier": "medium"
+    },
+    {
+     "name": "Loire Valley châteaux",
+     "tier": "medium"
+    },
+    {
+     "name": "Pont du Gard",
+     "tier": "medium"
+    },
+    {
+     "name": "Panthéon",
+     "tier": "niche"
+    },
+    {
+     "name": "Sainte-Chapelle",
+     "tier": "niche"
+    },
+    {
+     "name": "Centre Pompidou",
+     "tier": "niche"
+    },
+    {
+     "name": "Moulin Rouge",
+     "tier": "niche"
+    },
+    {
+     "name": "Montmartre",
+     "tier": "niche"
+    },
+    {
+     "name": "Les Invalides",
+     "tier": "niche"
+    },
+    {
+     "name": "Place de la Concorde",
+     "tier": "niche"
+    },
+    {
+     "name": "Chartres Cathedral",
+     "tier": "niche"
+    },
+    {
+     "name": "Château de Chambord",
+     "tier": "niche"
+    },
+    {
+     "name": "Lascaux caves",
+     "tier": "niche"
+    },
+    {
+     "name": "Carcassonne",
+     "tier": "niche"
+    },
+    {
+     "name": "Palais des Papes",
+     "tier": "niche"
+    },
+    {
+     "name": "Verdon Gorge",
+     "tier": "niche"
+    },
+    {
+     "name": "Mont Blanc",
+     "tier": "niche"
+    },
+    {
+     "name": "Normandy beaches",
+     "tier": "niche"
+    },
+    {
+     "name": "Jardin du Luxembourg",
+     "tier": "niche"
+    },
+    {
+     "name": "Catacombs",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Colosseum",
+    "Big Ben",
+    "Sagrada Familia"
+   ]
+  },
+  {
+   "prompt": "Name a French holiday, festival or tradition.",
+   "topic": "Culture: Traditions",
+   "answers": [
+    {
+     "name": "Bastille Day",
+     "tier": "broad",
+     "aliases": [
+      "Le 14 juillet"
+     ]
+    },
+    {
+     "name": "Noël",
+     "tier": "broad"
+    },
+    {
+     "name": "Pâques",
+     "tier": "broad"
+    },
+    {
+     "name": "Mardi Gras",
+     "tier": "broad"
+    },
+    {
+     "name": "Nouvel An",
+     "tier": "broad"
+    },
+    {
+     "name": "Fête de la Musique",
+     "tier": "medium"
+    },
+    {
+     "name": "Poisson d'avril",
+     "tier": "medium"
+    },
+    {
+     "name": "La Chandeleur",
+     "tier": "medium"
+    },
+    {
+     "name": "Galette des Rois",
+     "tier": "medium",
+     "aliases": [
+      "Épiphanie"
+     ]
+    },
+    {
+     "name": "Toussaint",
+     "tier": "medium"
+    },
+    {
+     "name": "Carnaval de Nice",
+     "tier": "medium"
+    },
+    {
+     "name": "Tour de France",
+     "tier": "medium"
+    },
+    {
+     "name": "Fête nationale",
+     "tier": "niche"
+    },
+    {
+     "name": "Jour de l'An",
+     "tier": "niche"
+    },
+    {
+     "name": "Réveillon",
+     "tier": "niche"
+    },
+    {
+     "name": "Fête des Mères",
+     "tier": "niche"
+    },
+    {
+     "name": "Armistice",
+     "tier": "niche",
+     "aliases": [
+      "11 novembre"
+     ]
+    },
+    {
+     "name": "Fête du Travail",
+     "tier": "niche",
+     "aliases": [
+      "1er mai"
+     ]
+    },
+    {
+     "name": "Festival de Cannes",
+     "tier": "niche"
+    },
+    {
+     "name": "Fête des Lumières",
+     "tier": "niche"
+    },
+    {
+     "name": "Carnaval de Québec",
+     "tier": "niche"
+    },
+    {
+     "name": "Saint-Jean-Baptiste",
+     "tier": "niche"
+    },
+    {
+     "name": "Beaujolais nouveau",
+     "tier": "niche"
+    },
+    {
+     "name": "Muguet",
+     "tier": "niche"
+    },
+    {
+     "name": "Fête des Rois",
+     "tier": "niche"
+    },
+    {
+     "name": "Pentecôte",
+     "tier": "niche"
+    },
+    {
+     "name": "Assomption",
+     "tier": "niche"
+    },
+    {
+     "name": "Bûche de Noël",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cinco de Mayo",
+    "Día de los Muertos",
+    "Thanksgiving"
+   ]
+  },
+  {
+   "prompt": "Name a famous French or Francophone artist, writer or musician.",
+   "topic": "Culture: Arts",
+   "answers": [
+    {
+     "name": "Victor Hugo",
+     "tier": "broad",
+     "aliases": [
+      "Hugo"
+     ]
+    },
+    {
+     "name": "Claude Monet",
+     "tier": "broad",
+     "aliases": [
+      "Monet"
+     ]
+    },
+    {
+     "name": "Molière",
+     "tier": "broad"
+    },
+    {
+     "name": "Édith Piaf",
+     "tier": "broad",
+     "aliases": [
+      "Piaf"
+     ]
+    },
+    {
+     "name": "Auguste Rodin",
+     "tier": "broad",
+     "aliases": [
+      "Rodin"
+     ]
+    },
+    {
+     "name": "Alexandre Dumas",
+     "tier": "medium",
+     "aliases": [
+      "Dumas"
+     ]
+    },
+    {
+     "name": "Jules Verne",
+     "tier": "medium",
+     "aliases": [
+      "Verne"
+     ]
+    },
+    {
+     "name": "Antoine de Saint-Exupéry",
+     "tier": "medium",
+     "aliases": [
+      "Saint-Exupéry"
+     ]
+    },
+    {
+     "name": "Pierre-Auguste Renoir",
+     "tier": "medium",
+     "aliases": [
+      "Renoir"
+     ]
+    },
+    {
+     "name": "Paul Cézanne",
+     "tier": "medium",
+     "aliases": [
+      "Cézanne"
+     ]
+    },
+    {
+     "name": "Edgar Degas",
+     "tier": "medium",
+     "aliases": [
+      "Degas"
+     ]
+    },
+    {
+     "name": "Henri Matisse",
+     "tier": "medium",
+     "aliases": [
+      "Matisse"
+     ]
+    },
+    {
+     "name": "Claude Debussy",
+     "tier": "medium",
+     "aliases": [
+      "Debussy"
+     ]
+    },
+    {
+     "name": "Gustave Flaubert",
+     "tier": "niche",
+     "aliases": [
+      "Flaubert"
+     ]
+    },
+    {
+     "name": "Albert Camus",
+     "tier": "niche",
+     "aliases": [
+      "Camus"
+     ]
+    },
+    {
+     "name": "Jean-Paul Sartre",
+     "tier": "niche",
+     "aliases": [
+      "Sartre"
+     ]
+    },
+    {
+     "name": "Simone de Beauvoir",
+     "tier": "niche"
+    },
+    {
+     "name": "Voltaire",
+     "tier": "niche"
+    },
+    {
+     "name": "Charles Baudelaire",
+     "tier": "niche",
+     "aliases": [
+      "Baudelaire"
+     ]
+    },
+    {
+     "name": "Marcel Proust",
+     "tier": "niche",
+     "aliases": [
+      "Proust"
+     ]
+    },
+    {
+     "name": "Émile Zola",
+     "tier": "niche",
+     "aliases": [
+      "Zola"
+     ]
+    },
+    {
+     "name": "Paul Gauguin",
+     "tier": "niche",
+     "aliases": [
+      "Gauguin"
+     ]
+    },
+    {
+     "name": "Georges Seurat",
+     "tier": "niche",
+     "aliases": [
+      "Seurat"
+     ]
+    },
+    {
+     "name": "Maurice Ravel",
+     "tier": "niche",
+     "aliases": [
+      "Ravel"
+     ]
+    },
+    {
+     "name": "Stromae",
+     "tier": "niche"
+    },
+    {
+     "name": "Aimé Césaire",
+     "tier": "niche"
+    },
+    {
+     "name": "Léopold Senghor",
+     "tier": "niche",
+     "aliases": [
+      "Senghor"
+     ]
+    },
+    {
+     "name": "Christine and the Queens",
+     "tier": "niche"
+    },
+    {
+     "name": "Daft Punk",
+     "tier": "niche"
+    },
+    {
+     "name": "Serge Gainsbourg",
+     "tier": "niche"
+    },
+    {
+     "name": "Jacques Brel",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pablo Picasso",
+    "Frida Kahlo",
+    "Shakira"
+   ]
+  },
+  {
+   "prompt": "Name a famous French historical figure.",
+   "topic": "Culture: History",
+   "answers": [
+    {
+     "name": "Napoleon",
+     "tier": "broad",
+     "aliases": [
+      "Napoléon Bonaparte"
+     ]
+    },
+    {
+     "name": "Joan of Arc",
+     "tier": "broad",
+     "aliases": [
+      "Jeanne d'Arc"
+     ]
+    },
+    {
+     "name": "Louis XIV",
+     "tier": "broad"
+    },
+    {
+     "name": "Marie Antoinette",
+     "tier": "broad"
+    },
+    {
+     "name": "Charles de Gaulle",
+     "tier": "broad"
+    },
+    {
+     "name": "Charlemagne",
+     "tier": "medium"
+    },
+    {
+     "name": "Louis XVI",
+     "tier": "medium"
+    },
+    {
+     "name": "Robespierre",
+     "tier": "medium"
+    },
+    {
+     "name": "Marie Curie",
+     "tier": "medium"
+    },
+    {
+     "name": "Louis Pasteur",
+     "tier": "medium"
+    },
+    {
+     "name": "Lafayette",
+     "tier": "medium"
+    },
+    {
+     "name": "Cardinal Richelieu",
+     "tier": "niche"
+    },
+    {
+     "name": "Catherine de' Medici",
+     "tier": "niche"
+    },
+    {
+     "name": "Henri IV",
+     "tier": "niche"
+    },
+    {
+     "name": "Clovis",
+     "tier": "niche"
+    },
+    {
+     "name": "Danton",
+     "tier": "niche"
+    },
+    {
+     "name": "Jean Moulin",
+     "tier": "niche"
+    },
+    {
+     "name": "Toussaint Louverture",
+     "tier": "niche"
+    },
+    {
+     "name": "René Descartes",
+     "tier": "niche"
+    },
+    {
+     "name": "Blaise Pascal",
+     "tier": "niche"
+    },
+    {
+     "name": "Jean-Jacques Rousseau",
+     "tier": "niche"
+    },
+    {
+     "name": "Montesquieu",
+     "tier": "niche"
+    },
+    {
+     "name": "Simone Veil",
+     "tier": "niche"
+    },
+    {
+     "name": "Coco Chanel",
+     "tier": "niche"
+    },
+    {
+     "name": "Gustave Eiffel",
+     "tier": "niche"
+    },
+    {
+     "name": "Champlain",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "George Washington",
+    "Simón Bolívar",
+    "Winston Churchill"
+   ]
+  },
+  {
+   "prompt": "Name a French word for an emotion or feeling.",
+   "topic": "Vocabulary: Emotions",
+   "answers": [
+    {
+     "name": "Heureux",
+     "tier": "broad"
+    },
+    {
+     "name": "Triste",
+     "tier": "broad"
+    },
+    {
+     "name": "Fâché",
+     "tier": "broad"
+    },
+    {
+     "name": "Fatigué",
+     "tier": "broad"
+    },
+    {
+     "name": "Content",
+     "tier": "broad"
+    },
+    {
+     "name": "Nerveux",
+     "tier": "medium"
+    },
+    {
+     "name": "Inquiet",
+     "tier": "medium"
+    },
+    {
+     "name": "Ennuyé",
+     "tier": "medium"
+    },
+    {
+     "name": "Excité",
+     "tier": "medium"
+    },
+    {
+     "name": "Calme",
+     "tier": "medium"
+    },
+    {
+     "name": "Jaloux",
+     "tier": "medium"
+    },
+    {
+     "name": "Malade",
+     "tier": "medium"
+    },
+    {
+     "name": "Surpris",
+     "tier": "medium"
+    },
+    {
+     "name": "Gêné",
+     "tier": "niche"
+    },
+    {
+     "name": "Effrayé",
+     "tier": "niche"
+    },
+    {
+     "name": "Fier",
+     "tier": "niche"
+    },
+    {
+     "name": "Confus",
+     "tier": "niche"
+    },
+    {
+     "name": "Déprimé",
+     "tier": "niche"
+    },
+    {
+     "name": "Frustré",
+     "tier": "niche"
+    },
+    {
+     "name": "Reconnaissant",
+     "tier": "niche"
+    },
+    {
+     "name": "Déçu",
+     "tier": "niche"
+    },
+    {
+     "name": "Anxieux",
+     "tier": "niche"
+    },
+    {
+     "name": "Joyeux",
+     "tier": "niche"
+    },
+    {
+     "name": "Furieux",
+     "tier": "niche"
+    },
+    {
+     "name": "Ravi",
+     "tier": "niche"
+    },
+    {
+     "name": "Épuisé",
+     "tier": "niche"
+    },
+    {
+     "name": "Soulagé",
+     "tier": "niche"
+    },
+    {
+     "name": "Vexé",
+     "tier": "niche"
+    },
+    {
+     "name": "Stressé",
+     "tier": "niche"
+    },
+    {
+     "name": "Amoureux",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Feliz",
+    "Cansado",
+    "Enojado"
+   ]
+  },
+  {
+   "prompt": "Name a French word about technology or media.",
+   "topic": "Vocabulary: Technology",
+   "answers": [
+    {
+     "name": "Téléphone",
+     "tier": "broad",
+     "aliases": [
+      "portable"
+     ]
+    },
+    {
+     "name": "Ordinateur",
+     "tier": "broad"
+    },
+    {
+     "name": "Internet",
+     "tier": "broad"
+    },
+    {
+     "name": "Télévision",
+     "tier": "broad",
+     "aliases": [
+      "télé"
+     ]
+    },
+    {
+     "name": "Courriel",
+     "tier": "broad",
+     "aliases": [
+      "e-mail"
+     ]
+    },
+    {
+     "name": "Écran",
+     "tier": "medium"
+    },
+    {
+     "name": "Clavier",
+     "tier": "medium"
+    },
+    {
+     "name": "Souris",
+     "tier": "medium"
+    },
+    {
+     "name": "Mot de passe",
+     "tier": "medium"
+    },
+    {
+     "name": "Application",
+     "tier": "medium",
+     "aliases": [
+      "appli"
+     ]
+    },
+    {
+     "name": "Réseau social",
+     "tier": "medium"
+    },
+    {
+     "name": "Texto",
+     "tier": "medium"
+    },
+    {
+     "name": "Imprimante",
+     "tier": "niche"
+    },
+    {
+     "name": "Chargeur",
+     "tier": "niche"
+    },
+    {
+     "name": "Fichier",
+     "tier": "niche"
+    },
+    {
+     "name": "Télécharger",
+     "tier": "niche"
+    },
+    {
+     "name": "Enregistrer",
+     "tier": "niche"
+    },
+    {
+     "name": "Navigateur",
+     "tier": "niche"
+    },
+    {
+     "name": "Site web",
+     "tier": "niche"
+    },
+    {
+     "name": "Lien",
+     "tier": "niche"
+    },
+    {
+     "name": "Écouteurs",
+     "tier": "niche"
+    },
+    {
+     "name": "Haut-parleur",
+     "tier": "niche"
+    },
+    {
+     "name": "Batterie",
+     "tier": "niche"
+    },
+    {
+     "name": "Jeu vidéo",
+     "tier": "niche"
+    },
+    {
+     "name": "Intelligence artificielle",
+     "tier": "niche"
+    },
+    {
+     "name": "Utilisateur",
+     "tier": "niche"
+    },
+    {
+     "name": "Tablette",
+     "tier": "niche"
+    },
+    {
+     "name": "Logiciel",
+     "tier": "niche"
+    },
+    {
+     "name": "Clé USB",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Computadora",
+    "Teclado",
+    "Contraseña"
+   ]
+  },
+  {
+   "prompt": "Name a French word about the environment or nature.",
+   "topic": "Vocabulary: Environment",
+   "answers": [
+    {
+     "name": "Arbre",
+     "tier": "broad"
+    },
+    {
+     "name": "Fleur",
+     "tier": "broad"
+    },
+    {
+     "name": "Rivière",
+     "tier": "broad"
+    },
+    {
+     "name": "Mer",
+     "tier": "broad"
+    },
+    {
+     "name": "Montagne",
+     "tier": "broad"
+    },
+    {
+     "name": "Forêt",
+     "tier": "broad"
+    },
+    {
+     "name": "Pollution",
+     "tier": "medium"
+    },
+    {
+     "name": "Recycler",
+     "tier": "medium"
+    },
+    {
+     "name": "Environnement",
+     "tier": "medium"
+    },
+    {
+     "name": "Désert",
+     "tier": "medium"
+    },
+    {
+     "name": "Lac",
+     "tier": "medium"
+    },
+    {
+     "name": "Plage",
+     "tier": "medium"
+    },
+    {
+     "name": "Île",
+     "tier": "medium"
+    },
+    {
+     "name": "Fleuve",
+     "tier": "medium"
+    },
+    {
+     "name": "Réchauffement climatique",
+     "tier": "niche"
+    },
+    {
+     "name": "Changement climatique",
+     "tier": "niche"
+    },
+    {
+     "name": "Déforestation",
+     "tier": "niche"
+    },
+    {
+     "name": "Énergie solaire",
+     "tier": "niche"
+    },
+    {
+     "name": "Déchets",
+     "tier": "niche"
+    },
+    {
+     "name": "Espèces menacées",
+     "tier": "niche"
+    },
+    {
+     "name": "Couche d'ozone",
+     "tier": "niche"
+    },
+    {
+     "name": "Sécheresse",
+     "tier": "niche"
+    },
+    {
+     "name": "Volcan",
+     "tier": "niche"
+    },
+    {
+     "name": "Vallée",
+     "tier": "niche"
+    },
+    {
+     "name": "Côte",
+     "tier": "niche"
+    },
+    {
+     "name": "Cascade",
+     "tier": "niche"
+    },
+    {
+     "name": "Recyclage",
+     "tier": "niche"
+    },
+    {
+     "name": "Écosystème",
+     "tier": "niche"
+    },
+    {
+     "name": "Énergie renouvelable",
+     "tier": "niche"
+    },
+    {
+     "name": "Empreinte carbone",
+     "tier": "niche"
+    },
+    {
+     "name": "Éolienne",
+     "tier": "niche"
+    },
+    {
+     "name": "Poubelle",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Árbol",
+    "Flor",
+    "Río"
+   ]
+  },
+  {
+   "prompt": "Name a French word about health or the doctor's office.",
+   "topic": "Vocabulary: Health",
+   "answers": [
+    {
+     "name": "Médecin",
+     "tier": "broad"
+    },
+    {
+     "name": "Hôpital",
+     "tier": "broad"
+    },
+    {
+     "name": "Malade",
+     "tier": "broad"
+    },
+    {
+     "name": "Médicament",
+     "tier": "broad"
+    },
+    {
+     "name": "Douleur",
+     "tier": "broad"
+    },
+    {
+     "name": "Fièvre",
+     "tier": "medium"
+    },
+    {
+     "name": "Grippe",
+     "tier": "medium"
+    },
+    {
+     "name": "Rhume",
+     "tier": "medium"
+    },
+    {
+     "name": "Ordonnance",
+     "tier": "medium"
+    },
+    {
+     "name": "Comprimé",
+     "tier": "medium"
+    },
+    {
+     "name": "Pharmacie",
+     "tier": "medium"
+    },
+    {
+     "name": "Toux",
+     "tier": "medium"
+    },
+    {
+     "name": "Allergie",
+     "tier": "medium"
+    },
+    {
+     "name": "Piqûre",
+     "tier": "niche"
+    },
+    {
+     "name": "Vaccin",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermomètre",
+     "tier": "niche"
+    },
+    {
+     "name": "Radiographie",
+     "tier": "niche"
+    },
+    {
+     "name": "Urgences",
+     "tier": "niche"
+    },
+    {
+     "name": "Ambulance",
+     "tier": "niche"
+    },
+    {
+     "name": "Pansement",
+     "tier": "niche"
+    },
+    {
+     "name": "Plâtre",
+     "tier": "niche"
+    },
+    {
+     "name": "Éternuer",
+     "tier": "niche"
+    },
+    {
+     "name": "Tousser",
+     "tier": "niche"
+    },
+    {
+     "name": "Vertige",
+     "tier": "niche"
+    },
+    {
+     "name": "Nausée",
+     "tier": "niche"
+    },
+    {
+     "name": "Blessure",
+     "tier": "niche"
+    },
+    {
+     "name": "Fracture",
+     "tier": "niche"
+    },
+    {
+     "name": "Sirop",
+     "tier": "niche"
+    },
+    {
+     "name": "Rendez-vous",
+     "tier": "niche"
+    },
+    {
+     "name": "Infirmière",
+     "tier": "niche"
+    },
+    {
+     "name": "Symptôme",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Médico",
+    "Enfermo",
+    "Farmacia"
+   ]
+  },
+  {
+   "prompt": "Name a French false cognate (faux ami).",
+   "topic": "Vocabulary: Cognates",
+   "answers": [
+    {
+     "name": "Librairie",
+     "tier": "broad"
+    },
+    {
+     "name": "Blesser",
+     "tier": "broad"
+    },
+    {
+     "name": "Assister",
+     "tier": "broad"
+    },
+    {
+     "name": "Actuellement",
+     "tier": "broad"
+    },
+    {
+     "name": "Bras",
+     "tier": "medium"
+    },
+    {
+     "name": "Location",
+     "tier": "medium"
+    },
+    {
+     "name": "Coin",
+     "tier": "medium"
+    },
+    {
+     "name": "Chair",
+     "tier": "medium"
+    },
+    {
+     "name": "Monnaie",
+     "tier": "medium"
+    },
+    {
+     "name": "Raisin",
+     "tier": "medium"
+    },
+    {
+     "name": "Rester",
+     "tier": "medium"
+    },
+    {
+     "name": "Sensible",
+     "tier": "medium"
+    },
+    {
+     "name": "Attendre",
+     "tier": "niche"
+    },
+    {
+     "name": "Préservatif",
+     "tier": "niche"
+    },
+    {
+     "name": "Journée",
+     "tier": "niche"
+    },
+    {
+     "name": "Lecture",
+     "tier": "niche"
+    },
+    {
+     "name": "Pain",
+     "tier": "niche"
+    },
+    {
+     "name": "Car",
+     "tier": "niche"
+    },
+    {
+     "name": "Envie",
+     "tier": "niche"
+    },
+    {
+     "name": "Large",
+     "tier": "niche"
+    },
+    {
+     "name": "Collège",
+     "tier": "niche"
+    },
+    {
+     "name": "Crayon",
+     "tier": "niche"
+    },
+    {
+     "name": "Sale",
+     "tier": "niche"
+    },
+    {
+     "name": "Hasard",
+     "tier": "niche"
+    },
+    {
+     "name": "Avertissement",
+     "tier": "niche"
+    },
+    {
+     "name": "Éventuellement",
+     "tier": "niche"
+    },
+    {
+     "name": "Phrase",
+     "tier": "niche"
+    },
+    {
+     "name": "Tissu",
+     "tier": "niche"
+    },
+    {
+     "name": "Veste",
+     "tier": "niche"
+    },
+    {
+     "name": "Figure",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Restaurant",
+    "Hôtel",
+    "Chocolat"
+   ]
+  },
+  {
+   "prompt": "Name a French word used when shopping.",
+   "topic": "Vocabulary: Shopping",
+   "answers": [
+    {
+     "name": "Argent",
+     "tier": "broad"
+    },
+    {
+     "name": "Prix",
+     "tier": "broad"
+    },
+    {
+     "name": "Magasin",
+     "tier": "broad"
+    },
+    {
+     "name": "Acheter",
+     "tier": "broad"
+    },
+    {
+     "name": "Bon marché",
+     "tier": "broad"
+    },
+    {
+     "name": "Cher",
+     "tier": "broad"
+    },
+    {
+     "name": "Soldes",
+     "tier": "medium"
+    },
+    {
+     "name": "Réduction",
+     "tier": "medium"
+    },
+    {
+     "name": "Carte bancaire",
+     "tier": "medium"
+    },
+    {
+     "name": "Espèces",
+     "tier": "medium"
+    },
+    {
+     "name": "Caisse",
+     "tier": "medium"
+    },
+    {
+     "name": "Ticket de caisse",
+     "tier": "medium",
+     "aliases": [
+      "reçu"
+     ]
+    },
+    {
+     "name": "Taille",
+     "tier": "medium"
+    },
+    {
+     "name": "Cabine d'essayage",
+     "tier": "niche"
+    },
+    {
+     "name": "Vendeur",
+     "tier": "niche"
+    },
+    {
+     "name": "Vendeuse",
+     "tier": "niche"
+    },
+    {
+     "name": "Centre commercial",
+     "tier": "niche"
+    },
+    {
+     "name": "Vitrine",
+     "tier": "niche"
+    },
+    {
+     "name": "Marchander",
+     "tier": "niche"
+    },
+    {
+     "name": "Bonne affaire",
+     "tier": "niche"
+    },
+    {
+     "name": "Promotion",
+     "tier": "niche"
+    },
+    {
+     "name": "Monnaie",
+     "tier": "niche"
+    },
+    {
+     "name": "Rembourser",
+     "tier": "niche"
+    },
+    {
+     "name": "Porte-monnaie",
+     "tier": "niche"
+    },
+    {
+     "name": "Portefeuille",
+     "tier": "niche"
+    },
+    {
+     "name": "Sac",
+     "tier": "niche"
+    },
+    {
+     "name": "Addition",
+     "tier": "niche"
+    },
+    {
+     "name": "Pointure",
+     "tier": "niche"
+    },
+    {
+     "name": "Payer en liquide",
+     "tier": "niche"
+    },
+    {
+     "name": "Rayon",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Dinero",
+    "Precio",
+    "Tienda"
+   ]
+  },
+  {
+   "prompt": "Name a French connecting word or transition.",
+   "topic": "Grammar: Connectors",
+   "answers": [
+    {
+     "name": "Et",
+     "tier": "broad"
+    },
+    {
+     "name": "Mais",
+     "tier": "broad"
+    },
+    {
+     "name": "Ou",
+     "tier": "broad"
+    },
+    {
+     "name": "Parce que",
+     "tier": "broad"
+    },
+    {
+     "name": "Aussi",
+     "tier": "broad"
+    },
+    {
+     "name": "Cependant",
+     "tier": "medium"
+    },
+    {
+     "name": "De plus",
+     "tier": "medium"
+    },
+    {
+     "name": "Alors",
+     "tier": "medium"
+    },
+    {
+     "name": "Donc",
+     "tier": "medium"
+    },
+    {
+     "name": "Puis",
+     "tier": "medium"
+    },
+    {
+     "name": "Ensuite",
+     "tier": "medium"
+    },
+    {
+     "name": "Pourtant",
+     "tier": "medium"
+    },
+    {
+     "name": "Par conséquent",
+     "tier": "niche"
+    },
+    {
+     "name": "Néanmoins",
+     "tier": "niche"
+    },
+    {
+     "name": "Tandis que",
+     "tier": "niche"
+    },
+    {
+     "name": "D'abord",
+     "tier": "niche"
+    },
+    {
+     "name": "Enfin",
+     "tier": "niche"
+    },
+    {
+     "name": "Finalement",
+     "tier": "niche"
+    },
+    {
+     "name": "C'est-à-dire",
+     "tier": "niche"
+    },
+    {
+     "name": "En revanche",
+     "tier": "niche"
+    },
+    {
+     "name": "D'un autre côté",
+     "tier": "niche"
+    },
+    {
+     "name": "Car",
+     "tier": "niche"
+    },
+    {
+     "name": "Puisque",
+     "tier": "niche"
+    },
+    {
+     "name": "Bien que",
+     "tier": "niche"
+    },
+    {
+     "name": "En résumé",
+     "tier": "niche"
+    },
+    {
+     "name": "Malgré",
+     "tier": "niche"
+    },
+    {
+     "name": "En fait",
+     "tier": "niche"
+    },
+    {
+     "name": "Lorsque",
+     "tier": "niche"
+    },
+    {
+     "name": "Pendant que",
+     "tier": "niche"
+    },
+    {
+     "name": "Toutefois",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pero",
+    "Porque",
+    "Sin embargo"
+   ]
+  },
+  {
+   "prompt": "Name a French word for a meal or something on the table.",
+   "topic": "Vocabulary: Food",
+   "answers": [
+    {
+     "name": "Petit déjeuner",
+     "tier": "broad"
+    },
+    {
+     "name": "Déjeuner",
+     "tier": "broad"
+    },
+    {
+     "name": "Dîner",
+     "tier": "broad"
+    },
+    {
+     "name": "Assiette",
+     "tier": "broad"
+    },
+    {
+     "name": "Verre",
+     "tier": "broad"
+    },
+    {
+     "name": "Fourchette",
+     "tier": "broad"
+    },
+    {
+     "name": "Cuillère",
+     "tier": "medium"
+    },
+    {
+     "name": "Couteau",
+     "tier": "medium"
+    },
+    {
+     "name": "Serviette",
+     "tier": "medium"
+    },
+    {
+     "name": "Tasse",
+     "tier": "medium"
+    },
+    {
+     "name": "Nappe",
+     "tier": "medium"
+    },
+    {
+     "name": "Goûter",
+     "tier": "medium"
+    },
+    {
+     "name": "Dessert",
+     "tier": "medium"
+    },
+    {
+     "name": "Entrée",
+     "tier": "medium"
+    },
+    {
+     "name": "Bol",
+     "tier": "niche"
+    },
+    {
+     "name": "Soucoupe",
+     "tier": "niche"
+    },
+    {
+     "name": "Plateau",
+     "tier": "niche"
+    },
+    {
+     "name": "Salière",
+     "tier": "niche"
+    },
+    {
+     "name": "Poivrier",
+     "tier": "niche"
+    },
+    {
+     "name": "Carafe",
+     "tier": "niche"
+    },
+    {
+     "name": "Petite cuillère",
+     "tier": "niche"
+    },
+    {
+     "name": "Apéritif",
+     "tier": "niche"
+    },
+    {
+     "name": "Plat principal",
+     "tier": "niche"
+    },
+    {
+     "name": "Hors-d'œuvre",
+     "tier": "niche"
+    },
+    {
+     "name": "Pourboire",
+     "tier": "niche"
+    },
+    {
+     "name": "L'addition",
+     "tier": "niche"
+    },
+    {
+     "name": "Menu du jour",
+     "tier": "niche"
+    },
+    {
+     "name": "Digestif",
+     "tier": "niche"
+    },
+    {
+     "name": "Amuse-bouche",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Desayuno",
+    "Tenedor",
+    "Cuchillo"
+   ]
+  },
+  {
+   "prompt": "Name a French grammar term.",
+   "topic": "Grammar: Terms",
+   "answers": [
+    {
+     "name": "Verbe",
+     "tier": "broad"
+    },
+    {
+     "name": "Nom",
+     "tier": "broad"
+    },
+    {
+     "name": "Adjectif",
+     "tier": "broad"
+    },
+    {
+     "name": "Article",
+     "tier": "broad"
+    },
+    {
+     "name": "Pronom",
+     "tier": "broad"
+    },
+    {
+     "name": "Adverbe",
+     "tier": "medium"
+    },
+    {
+     "name": "Préposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Conjonction",
+     "tier": "medium"
+    },
+    {
+     "name": "Sujet",
+     "tier": "medium"
+    },
+    {
+     "name": "Conjugaison",
+     "tier": "medium"
+    },
+    {
+     "name": "Accent aigu",
+     "tier": "medium"
+    },
+    {
+     "name": "Accent grave",
+     "tier": "medium"
+    },
+    {
+     "name": "Complément d'objet direct",
+     "tier": "niche"
+    },
+    {
+     "name": "Complément d'objet indirect",
+     "tier": "niche"
+    },
+    {
+     "name": "Participe passé",
+     "tier": "niche"
+    },
+    {
+     "name": "Accord",
+     "tier": "niche"
+    },
+    {
+     "name": "Genre",
+     "tier": "niche"
+    },
+    {
+     "name": "Nombre",
+     "tier": "niche"
+    },
+    {
+     "name": "Radical",
+     "tier": "niche"
+    },
+    {
+     "name": "Terminaison",
+     "tier": "niche"
+    },
+    {
+     "name": "Syllabe",
+     "tier": "niche"
+    },
+    {
+     "name": "Interjection",
+     "tier": "niche"
+    },
+    {
+     "name": "Voix passive",
+     "tier": "niche"
+    },
+    {
+     "name": "Liaison",
+     "tier": "niche"
+    },
+    {
+     "name": "Élision",
+     "tier": "niche"
+    },
+    {
+     "name": "Cédille",
+     "tier": "niche"
+    },
+    {
+     "name": "Tréma",
+     "tier": "niche"
+    },
+    {
+     "name": "Accent circonflexe",
+     "tier": "niche"
+    },
+    {
+     "name": "Partitif",
+     "tier": "niche"
+    },
+    {
+     "name": "Article défini",
+     "tier": "niche"
+    },
+    {
+     "name": "Article indéfini",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Tilde",
+    "Diéresis",
+    "Gerundio"
+   ]
+  },
+  {
+   "prompt": "Name a French article or determiner.",
+   "topic": "Grammar: Articles",
+   "answers": [
+    {
+     "name": "Le",
+     "tier": "broad"
+    },
+    {
+     "name": "La",
+     "tier": "broad"
+    },
+    {
+     "name": "Les",
+     "tier": "broad"
+    },
+    {
+     "name": "Un",
+     "tier": "broad"
+    },
+    {
+     "name": "Une",
+     "tier": "broad"
+    },
+    {
+     "name": "Des",
+     "tier": "medium"
+    },
+    {
+     "name": "Du",
+     "tier": "medium"
+    },
+    {
+     "name": "De la",
+     "tier": "medium"
+    },
+    {
+     "name": "Ce",
+     "tier": "medium"
+    },
+    {
+     "name": "Cette",
+     "tier": "medium"
+    },
+    {
+     "name": "Ces",
+     "tier": "medium"
+    },
+    {
+     "name": "De l'",
+     "tier": "niche"
+    },
+    {
+     "name": "Mon",
+     "tier": "niche"
+    },
+    {
+     "name": "Ma",
+     "tier": "niche"
+    },
+    {
+     "name": "Mes",
+     "tier": "niche"
+    },
+    {
+     "name": "Ton",
+     "tier": "niche"
+    },
+    {
+     "name": "Ta",
+     "tier": "niche"
+    },
+    {
+     "name": "Tes",
+     "tier": "niche"
+    },
+    {
+     "name": "Son",
+     "tier": "niche"
+    },
+    {
+     "name": "Sa",
+     "tier": "niche"
+    },
+    {
+     "name": "Ses",
+     "tier": "niche"
+    },
+    {
+     "name": "Notre",
+     "tier": "niche"
+    },
+    {
+     "name": "Votre",
+     "tier": "niche"
+    },
+    {
+     "name": "Leur",
+     "tier": "niche"
+    },
+    {
+     "name": "Leurs",
+     "tier": "niche"
+    },
+    {
+     "name": "Cet",
+     "tier": "niche"
+    },
+    {
+     "name": "Quelques",
+     "tier": "niche"
+    },
+    {
+     "name": "Chaque",
+     "tier": "niche"
+    },
+    {
+     "name": "Plusieurs",
+     "tier": "niche"
+    },
+    {
+     "name": "Aucun",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "El",
+    "Los",
+    "Una"
+   ]
+  },
+  {
+   "prompt": "Name a French adverb.",
+   "topic": "Grammar: Adverbs",
+   "answers": [
+    {
+     "name": "Très",
+     "tier": "broad"
+    },
+    {
+     "name": "Bien",
+     "tier": "broad"
+    },
+    {
+     "name": "Mal",
+     "tier": "broad"
+    },
+    {
+     "name": "Toujours",
+     "tier": "broad"
+    },
+    {
+     "name": "Jamais",
+     "tier": "broad"
+    },
+    {
+     "name": "Souvent",
+     "tier": "broad"
+    },
+    {
+     "name": "Maintenant",
+     "tier": "medium"
+    },
+    {
+     "name": "Ici",
+     "tier": "medium"
+    },
+    {
+     "name": "Là",
+     "tier": "medium"
+    },
+    {
+     "name": "Beaucoup",
+     "tier": "medium"
+    },
+    {
+     "name": "Peu",
+     "tier": "medium"
+    },
+    {
+     "name": "Tôt",
+     "tier": "medium"
+    },
+    {
+     "name": "Tard",
+     "tier": "medium"
+    },
+    {
+     "name": "Déjà",
+     "tier": "medium"
+    },
+    {
+     "name": "Encore",
+     "tier": "medium"
+    },
+    {
+     "name": "Vite",
+     "tier": "medium"
+    },
+    {
+     "name": "Lentement",
+     "tier": "niche"
+    },
+    {
+     "name": "Rapidement",
+     "tier": "niche"
+    },
+    {
+     "name": "Heureusement",
+     "tier": "niche"
+    },
+    {
+     "name": "Malheureusement",
+     "tier": "niche"
+    },
+    {
+     "name": "Vraiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Presque",
+     "tier": "niche"
+    },
+    {
+     "name": "Trop",
+     "tier": "niche"
+    },
+    {
+     "name": "Assez",
+     "tier": "niche"
+    },
+    {
+     "name": "Parfois",
+     "tier": "niche"
+    },
+    {
+     "name": "Ensemble",
+     "tier": "niche"
+    },
+    {
+     "name": "Bientôt",
+     "tier": "niche"
+    },
+    {
+     "name": "Hier soir",
+     "tier": "niche"
+    },
+    {
+     "name": "Tout de suite",
+     "tier": "niche"
+    },
+    {
+     "name": "Peut-être",
+     "tier": "niche"
+    },
+    {
+     "name": "Doucement",
+     "tier": "niche"
+    },
+    {
+     "name": "Gentiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Évidemment",
+     "tier": "niche"
+    },
+    {
+     "name": "Là-bas",
+     "tier": "niche"
+    },
+    {
+     "name": "Partout",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Siempre",
+    "Nunca",
+    "Mucho"
+   ]
+  }
+ ],
+ "decoys": [
+  "Hola",
+  "Gracias",
+  "Queso",
+  "Perro",
+  "Grazie",
+  "Danke",
+  "Kartoffel",
+  "Sayonara",
+  "Ciao",
+  "Obrigado"
+ ]
+}

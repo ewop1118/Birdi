@@ -1,0 +1,6562 @@
+{
+ "id": "english-literature",
+ "questions": [
+  {
+   "prompt": "Name a play from Shakespeare's canon.",
+   "topic": "Drama",
+   "answers": [
+    {
+     "name": "Romeo and Juliet",
+     "tier": "broad"
+    },
+    {
+     "name": "Hamlet",
+     "tier": "broad"
+    },
+    {
+     "name": "Macbeth",
+     "tier": "broad"
+    },
+    {
+     "name": "Othello",
+     "tier": "broad"
+    },
+    {
+     "name": "A Midsummer Night's Dream",
+     "tier": "broad",
+     "aliases": [
+      "Midsummer"
+     ]
+    },
+    {
+     "name": "King Lear",
+     "tier": "broad",
+     "aliases": [
+      "Lear"
+     ]
+    },
+    {
+     "name": "Julius Caesar",
+     "tier": "broad"
+    },
+    {
+     "name": "The Tempest",
+     "tier": "medium"
+    },
+    {
+     "name": "Much Ado About Nothing",
+     "tier": "medium",
+     "aliases": [
+      "Much Ado"
+     ]
+    },
+    {
+     "name": "Twelfth Night",
+     "tier": "medium"
+    },
+    {
+     "name": "The Merchant of Venice",
+     "tier": "medium"
+    },
+    {
+     "name": "The Taming of the Shrew",
+     "tier": "medium"
+    },
+    {
+     "name": "As You Like It",
+     "tier": "medium"
+    },
+    {
+     "name": "Richard III",
+     "tier": "medium",
+     "aliases": [
+      "Richard the Third",
+      "Richard 3"
+     ]
+    },
+    {
+     "name": "Henry V",
+     "tier": "medium",
+     "aliases": [
+      "Henry the Fifth",
+      "Henry 5"
+     ]
+    },
+    {
+     "name": "Antony and Cleopatra",
+     "tier": "medium"
+    },
+    {
+     "name": "The Comedy of Errors",
+     "tier": "medium"
+    },
+    {
+     "name": "The Winter's Tale",
+     "tier": "medium"
+    },
+    {
+     "name": "Henry IV, Part 1",
+     "tier": "medium",
+     "aliases": [
+      "Henry IV",
+      "Henry 4",
+      "Henry IV Part One",
+      "Henry the Fourth",
+      "1 Henry IV",
+      "Henry 4 Part 1"
+     ]
+    },
+    {
+     "name": "Coriolanus",
+     "tier": "niche"
+    },
+    {
+     "name": "Titus Andronicus",
+     "tier": "niche"
+    },
+    {
+     "name": "Timon of Athens",
+     "tier": "niche"
+    },
+    {
+     "name": "Pericles",
+     "tier": "niche",
+     "aliases": [
+      "Pericles Prince of Tyre"
+     ]
+    },
+    {
+     "name": "Cymbeline",
+     "tier": "niche"
+    },
+    {
+     "name": "Troilus and Cressida",
+     "tier": "niche"
+    },
+    {
+     "name": "Measure for Measure",
+     "tier": "niche"
+    },
+    {
+     "name": "All's Well That Ends Well",
+     "tier": "niche"
+    },
+    {
+     "name": "Love's Labour's Lost",
+     "tier": "niche",
+     "aliases": [
+      "Loves Labors Lost"
+     ]
+    },
+    {
+     "name": "The Two Gentlemen of Verona",
+     "tier": "niche"
+    },
+    {
+     "name": "The Merry Wives of Windsor",
+     "tier": "niche"
+    },
+    {
+     "name": "King John",
+     "tier": "niche"
+    },
+    {
+     "name": "Richard II",
+     "tier": "niche",
+     "aliases": [
+      "Richard the Second",
+      "Richard 2"
+     ]
+    },
+    {
+     "name": "Henry IV, Part 2",
+     "tier": "niche",
+     "aliases": [
+      "Henry IV Part Two",
+      "2 Henry IV",
+      "Henry 4 Part 2"
+     ]
+    },
+    {
+     "name": "Henry VI, Part 1",
+     "tier": "niche",
+     "aliases": [
+      "Henry VI",
+      "Henry 6",
+      "1 Henry VI",
+      "Henry 6 Part 1"
+     ]
+    },
+    {
+     "name": "Henry VI, Part 2",
+     "tier": "niche",
+     "aliases": [
+      "2 Henry VI",
+      "Henry 6 Part 2"
+     ]
+    },
+    {
+     "name": "Henry VI, Part 3",
+     "tier": "niche",
+     "aliases": [
+      "3 Henry VI",
+      "Henry 6 Part 3"
+     ]
+    },
+    {
+     "name": "Henry VIII",
+     "tier": "niche",
+     "aliases": [
+      "Henry the Eighth",
+      "Henry 8"
+     ]
+    },
+    {
+     "name": "The Two Noble Kinsmen",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a poetic form or meter.",
+   "topic": "Poetry",
+   "answers": [
+    {
+     "name": "Haiku",
+     "tier": "broad"
+    },
+    {
+     "name": "Sonnet",
+     "tier": "broad"
+    },
+    {
+     "name": "Limerick",
+     "tier": "broad"
+    },
+    {
+     "name": "Free verse",
+     "tier": "broad"
+    },
+    {
+     "name": "Ballad",
+     "tier": "broad"
+    },
+    {
+     "name": "Ode",
+     "tier": "broad"
+    },
+    {
+     "name": "Iambic pentameter",
+     "tier": "medium"
+    },
+    {
+     "name": "Villanelle",
+     "tier": "medium"
+    },
+    {
+     "name": "Elegy",
+     "tier": "medium"
+    },
+    {
+     "name": "Epic",
+     "tier": "medium"
+    },
+    {
+     "name": "Couplet",
+     "tier": "medium"
+    },
+    {
+     "name": "Quatrain",
+     "tier": "medium"
+    },
+    {
+     "name": "Blank verse",
+     "tier": "medium"
+    },
+    {
+     "name": "Acrostic",
+     "tier": "medium"
+    },
+    {
+     "name": "Sestina",
+     "tier": "medium"
+    },
+    {
+     "name": "Cinquain",
+     "tier": "medium"
+    },
+    {
+     "name": "Tanka",
+     "tier": "medium"
+    },
+    {
+     "name": "Epigram",
+     "tier": "medium"
+    },
+    {
+     "name": "Terza rima",
+     "tier": "niche"
+    },
+    {
+     "name": "Ghazal",
+     "tier": "niche"
+    },
+    {
+     "name": "Pantoum",
+     "tier": "niche"
+    },
+    {
+     "name": "Rondeau",
+     "tier": "niche"
+    },
+    {
+     "name": "Triolet",
+     "tier": "niche"
+    },
+    {
+     "name": "Ottava rima",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhyme royal",
+     "tier": "niche"
+    },
+    {
+     "name": "Spenserian stanza",
+     "tier": "niche"
+    },
+    {
+     "name": "Dactylic hexameter",
+     "tier": "niche"
+    },
+    {
+     "name": "Trochaic tetrameter",
+     "tier": "niche"
+    },
+    {
+     "name": "Anapestic tetrameter",
+     "tier": "niche"
+    },
+    {
+     "name": "Alexandrine",
+     "tier": "niche"
+    },
+    {
+     "name": "Heroic couplet",
+     "tier": "niche"
+    },
+    {
+     "name": "Sapphic stanza",
+     "tier": "niche"
+    },
+    {
+     "name": "Ballade",
+     "tier": "niche"
+    },
+    {
+     "name": "Rondel",
+     "tier": "niche"
+    },
+    {
+     "name": "Canzone",
+     "tier": "niche"
+    },
+    {
+     "name": "Concrete poetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Prose poem",
+     "tier": "niche"
+    },
+    {
+     "name": "Dramatic monologue",
+     "tier": "niche"
+    },
+    {
+     "name": "Aubade",
+     "tier": "niche"
+    },
+    {
+     "name": "Pastoral",
+     "tier": "niche"
+    },
+    {
+     "name": "Renga",
+     "tier": "niche"
+    },
+    {
+     "name": "Clerihew",
+     "tier": "niche"
+    },
+    {
+     "name": "Ekphrasis",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a literary genre or subgenre.",
+   "topic": "Genre",
+   "answers": [
+    {
+     "name": "Mystery",
+     "tier": "broad"
+    },
+    {
+     "name": "Fantasy",
+     "tier": "broad"
+    },
+    {
+     "name": "Science fiction",
+     "tier": "broad",
+     "aliases": [
+      "sci-fi",
+      "scifi"
+     ]
+    },
+    {
+     "name": "Romance",
+     "tier": "broad"
+    },
+    {
+     "name": "Horror",
+     "tier": "broad"
+    },
+    {
+     "name": "Poetry",
+     "tier": "broad"
+    },
+    {
+     "name": "Biography",
+     "tier": "broad"
+    },
+    {
+     "name": "Autobiography",
+     "tier": "medium"
+    },
+    {
+     "name": "Memoir",
+     "tier": "medium"
+    },
+    {
+     "name": "Historical fiction",
+     "tier": "medium"
+    },
+    {
+     "name": "Dystopian",
+     "tier": "medium",
+     "aliases": [
+      "dystopia",
+      "dystopian fiction"
+     ]
+    },
+    {
+     "name": "Thriller",
+     "tier": "medium"
+    },
+    {
+     "name": "Adventure",
+     "tier": "medium"
+    },
+    {
+     "name": "Fable",
+     "tier": "medium"
+    },
+    {
+     "name": "Myth",
+     "tier": "medium",
+     "aliases": [
+      "mythology"
+     ]
+    },
+    {
+     "name": "Folktale",
+     "tier": "medium",
+     "aliases": [
+      "folk tale"
+     ]
+    },
+    {
+     "name": "Tragedy",
+     "tier": "medium"
+    },
+    {
+     "name": "Comedy",
+     "tier": "medium"
+    },
+    {
+     "name": "Satire",
+     "tier": "medium"
+    },
+    {
+     "name": "Drama",
+     "tier": "medium"
+    },
+    {
+     "name": "Graphic novel",
+     "tier": "medium"
+    },
+    {
+     "name": "Fairy tale",
+     "tier": "medium"
+    },
+    {
+     "name": "Gothic",
+     "tier": "niche",
+     "aliases": [
+      "gothic fiction"
+     ]
+    },
+    {
+     "name": "Epistolary",
+     "tier": "niche",
+     "aliases": [
+      "epistolary novel"
+     ]
+    },
+    {
+     "name": "Bildungsroman",
+     "tier": "niche",
+     "aliases": [
+      "coming of age"
+     ]
+    },
+    {
+     "name": "Magical realism",
+     "tier": "niche"
+    },
+    {
+     "name": "Picaresque",
+     "tier": "niche"
+    },
+    {
+     "name": "Allegory",
+     "tier": "niche"
+    },
+    {
+     "name": "Parody",
+     "tier": "niche"
+    },
+    {
+     "name": "Utopian",
+     "tier": "niche",
+     "aliases": [
+      "utopia"
+     ]
+    },
+    {
+     "name": "Noir",
+     "tier": "niche",
+     "aliases": [
+      "crime noir"
+     ]
+    },
+    {
+     "name": "Cyberpunk",
+     "tier": "niche"
+    },
+    {
+     "name": "Steampunk",
+     "tier": "niche"
+    },
+    {
+     "name": "Space opera",
+     "tier": "niche"
+    },
+    {
+     "name": "Southern Gothic",
+     "tier": "niche"
+    },
+    {
+     "name": "Hard-boiled",
+     "tier": "niche",
+     "aliases": [
+      "hardboiled"
+     ]
+    },
+    {
+     "name": "Tragicomedy",
+     "tier": "niche"
+    },
+    {
+     "name": "Farce",
+     "tier": "niche"
+    },
+    {
+     "name": "Epic",
+     "tier": "niche",
+     "aliases": [
+      "epic poetry"
+     ]
+    },
+    {
+     "name": "Elegy",
+     "tier": "niche"
+    },
+    {
+     "name": "Novella",
+     "tier": "niche"
+    },
+    {
+     "name": "Bodice ripper",
+     "tier": "niche"
+    },
+    {
+     "name": "Absurdist",
+     "tier": "niche",
+     "aliases": [
+      "theatre of the absurd"
+     ]
+    },
+    {
+     "name": "Metafiction",
+     "tier": "niche"
+    },
+    {
+     "name": "Postmodern fiction",
+     "tier": "niche"
+    },
+    {
+     "name": "Pastoral",
+     "tier": "niche"
+    },
+    {
+     "name": "Melodrama",
+     "tier": "niche"
+    },
+    {
+     "name": "Speculative fiction",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name an author of classic fiction.",
+   "topic": "Prose Fiction",
+   "answers": [
+    {
+     "name": "Mark Twain",
+     "tier": "broad",
+     "aliases": [
+      "twain"
+     ]
+    },
+    {
+     "name": "Charles Dickens",
+     "tier": "broad",
+     "aliases": [
+      "dickens"
+     ]
+    },
+    {
+     "name": "Jane Austen",
+     "tier": "broad",
+     "aliases": [
+      "austen"
+     ]
+    },
+    {
+     "name": "J.R.R. Tolkien",
+     "tier": "broad",
+     "aliases": [
+      "tolkien",
+      "jrr tolkien"
+     ]
+    },
+    {
+     "name": "George Orwell",
+     "tier": "broad",
+     "aliases": [
+      "orwell"
+     ]
+    },
+    {
+     "name": "F. Scott Fitzgerald",
+     "tier": "medium",
+     "aliases": [
+      "fitzgerald",
+      "scott fitzgerald"
+     ]
+    },
+    {
+     "name": "Ernest Hemingway",
+     "tier": "medium",
+     "aliases": [
+      "hemingway"
+     ]
+    },
+    {
+     "name": "Harper Lee",
+     "tier": "medium"
+    },
+    {
+     "name": "John Steinbeck",
+     "tier": "medium",
+     "aliases": [
+      "steinbeck"
+     ]
+    },
+    {
+     "name": "Mary Shelley",
+     "tier": "medium"
+    },
+    {
+     "name": "Charlotte Bronte",
+     "tier": "medium"
+    },
+    {
+     "name": "Emily Bronte",
+     "tier": "medium"
+    },
+    {
+     "name": "Edgar Allan Poe",
+     "tier": "medium",
+     "aliases": [
+      "poe"
+     ]
+    },
+    {
+     "name": "Leo Tolstoy",
+     "tier": "medium",
+     "aliases": [
+      "tolstoy"
+     ]
+    },
+    {
+     "name": "Fyodor Dostoevsky",
+     "tier": "medium",
+     "aliases": [
+      "dostoevsky"
+     ]
+    },
+    {
+     "name": "Herman Melville",
+     "tier": "medium",
+     "aliases": [
+      "melville"
+     ]
+    },
+    {
+     "name": "Louisa May Alcott",
+     "tier": "medium",
+     "aliases": [
+      "alcott"
+     ]
+    },
+    {
+     "name": "Toni Morrison",
+     "tier": "medium"
+    },
+    {
+     "name": "Victor Hugo",
+     "tier": "medium",
+     "aliases": [
+      "hugo"
+     ]
+    },
+    {
+     "name": "Oscar Wilde",
+     "tier": "medium"
+    },
+    {
+     "name": "Gabriel Garcia Marquez",
+     "tier": "niche",
+     "aliases": [
+      "garcia marquez",
+      "marquez"
+     ]
+    },
+    {
+     "name": "Virginia Woolf",
+     "tier": "niche",
+     "aliases": [
+      "woolf"
+     ]
+    },
+    {
+     "name": "James Joyce",
+     "tier": "niche",
+     "aliases": [
+      "joyce"
+     ]
+    },
+    {
+     "name": "Franz Kafka",
+     "tier": "niche",
+     "aliases": [
+      "kafka"
+     ]
+    },
+    {
+     "name": "Chinua Achebe",
+     "tier": "niche",
+     "aliases": [
+      "achebe"
+     ]
+    },
+    {
+     "name": "Zora Neale Hurston",
+     "tier": "niche",
+     "aliases": [
+      "hurston"
+     ]
+    },
+    {
+     "name": "Nathaniel Hawthorne",
+     "tier": "niche",
+     "aliases": [
+      "hawthorne"
+     ]
+    },
+    {
+     "name": "Thomas Hardy",
+     "tier": "niche",
+     "aliases": [
+      "hardy"
+     ]
+    },
+    {
+     "name": "George Eliot",
+     "tier": "niche"
+    },
+    {
+     "name": "Joseph Conrad",
+     "tier": "niche",
+     "aliases": [
+      "conrad"
+     ]
+    },
+    {
+     "name": "William Faulkner",
+     "tier": "niche",
+     "aliases": [
+      "faulkner"
+     ]
+    },
+    {
+     "name": "Kurt Vonnegut",
+     "tier": "niche",
+     "aliases": [
+      "vonnegut"
+     ]
+    },
+    {
+     "name": "Ralph Ellison",
+     "tier": "niche",
+     "aliases": [
+      "ellison"
+     ]
+    },
+    {
+     "name": "Alexandre Dumas",
+     "tier": "niche",
+     "aliases": [
+      "dumas"
+     ]
+    },
+    {
+     "name": "Jules Verne",
+     "tier": "niche",
+     "aliases": [
+      "verne"
+     ]
+    },
+    {
+     "name": "Miguel de Cervantes",
+     "tier": "niche",
+     "aliases": [
+      "cervantes"
+     ]
+    },
+    {
+     "name": "Gustave Flaubert",
+     "tier": "niche",
+     "aliases": [
+      "flaubert"
+     ]
+    },
+    {
+     "name": "Anton Chekhov",
+     "tier": "niche",
+     "aliases": [
+      "chekhov"
+     ]
+    },
+    {
+     "name": "Bram Stoker",
+     "tier": "niche",
+     "aliases": [
+      "stoker"
+     ]
+    },
+    {
+     "name": "H. G. Wells",
+     "tier": "niche",
+     "aliases": [
+      "hg wells",
+      "wells"
+     ]
+    },
+    {
+     "name": "Aldous Huxley",
+     "tier": "niche",
+     "aliases": [
+      "huxley"
+     ]
+    },
+    {
+     "name": "Ray Bradbury",
+     "tier": "niche",
+     "aliases": [
+      "bradbury"
+     ]
+    },
+    {
+     "name": "Willa Cather",
+     "tier": "niche",
+     "aliases": [
+      "cather"
+     ]
+    },
+    {
+     "name": "Edith Wharton",
+     "tier": "niche",
+     "aliases": [
+      "wharton"
+     ]
+    },
+    {
+     "name": "Henry James",
+     "tier": "niche"
+    },
+    {
+     "name": "Murasaki Shikibu",
+     "tier": "niche",
+     "aliases": [
+      "murasaki"
+     ]
+    },
+    {
+     "name": "Kazuo Ishiguro",
+     "tier": "niche",
+     "aliases": [
+      "ishiguro"
+     ]
+    },
+    {
+     "name": "Albert Camus",
+     "tier": "niche",
+     "aliases": [
+      "camus"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name an element of plot.",
+   "topic": "Prose Fiction",
+   "answers": [
+    {
+     "name": "Exposition",
+     "tier": "broad"
+    },
+    {
+     "name": "Rising action",
+     "tier": "broad"
+    },
+    {
+     "name": "Climax",
+     "tier": "broad"
+    },
+    {
+     "name": "Falling action",
+     "tier": "broad"
+    },
+    {
+     "name": "Resolution",
+     "tier": "broad"
+    },
+    {
+     "name": "Conflict",
+     "tier": "medium"
+    },
+    {
+     "name": "Denouement",
+     "tier": "medium"
+    },
+    {
+     "name": "Inciting incident",
+     "tier": "medium"
+    },
+    {
+     "name": "Freytag's pyramid",
+     "tier": "medium"
+    },
+    {
+     "name": "Twist",
+     "tier": "medium"
+    },
+    {
+     "name": "Complication",
+     "tier": "niche"
+    },
+    {
+     "name": "Crisis",
+     "tier": "niche"
+    },
+    {
+     "name": "Catastrophe",
+     "tier": "niche"
+    },
+    {
+     "name": "Peripeteia",
+     "tier": "niche"
+    },
+    {
+     "name": "Anagnorisis",
+     "tier": "niche"
+    },
+    {
+     "name": "In medias res",
+     "tier": "niche"
+    },
+    {
+     "name": "Frame narrative",
+     "tier": "niche"
+    },
+    {
+     "name": "Subplot",
+     "tier": "niche"
+    },
+    {
+     "name": "Deus ex machina",
+     "tier": "niche"
+    },
+    {
+     "name": "Cliffhanger",
+     "tier": "niche"
+    },
+    {
+     "name": "Foreshadowing",
+     "tier": "niche"
+    },
+    {
+     "name": "Flashback",
+     "tier": "niche"
+    },
+    {
+     "name": "Epilogue",
+     "tier": "niche"
+    },
+    {
+     "name": "Prologue",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ethos",
+    "Thesis",
+    "Rebuttal"
+   ]
+  },
+  {
+   "prompt": "Name a type of literary conflict.",
+   "topic": "Prose Fiction",
+   "answers": [
+    {
+     "name": "Person vs. person",
+     "tier": "broad",
+     "aliases": [
+      "man vs man"
+     ]
+    },
+    {
+     "name": "Person vs. nature",
+     "tier": "broad",
+     "aliases": [
+      "man vs nature"
+     ]
+    },
+    {
+     "name": "Person vs. self",
+     "tier": "broad",
+     "aliases": [
+      "man vs self"
+     ]
+    },
+    {
+     "name": "Person vs. society",
+     "tier": "broad",
+     "aliases": [
+      "man vs society"
+     ]
+    },
+    {
+     "name": "Internal conflict",
+     "tier": "medium"
+    },
+    {
+     "name": "External conflict",
+     "tier": "medium"
+    },
+    {
+     "name": "Person vs. technology",
+     "tier": "medium"
+    },
+    {
+     "name": "Person vs. supernatural",
+     "tier": "medium"
+    },
+    {
+     "name": "Person vs. fate",
+     "tier": "medium"
+    },
+    {
+     "name": "Person vs. God",
+     "tier": "niche"
+    },
+    {
+     "name": "Person vs. the unknown",
+     "tier": "niche"
+    },
+    {
+     "name": "Character vs. machine",
+     "tier": "niche"
+    },
+    {
+     "name": "Moral dilemma",
+     "tier": "niche"
+    },
+    {
+     "name": "Psychological conflict",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural conflict",
+     "tier": "niche"
+    },
+    {
+     "name": "Generational conflict",
+     "tier": "niche"
+    },
+    {
+     "name": "Interpersonal conflict",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rising action",
+    "Point of view",
+    "Setting"
+   ]
+  },
+  {
+   "prompt": "Name a type of character or character role.",
+   "topic": "Character",
+   "answers": [
+    {
+     "name": "Protagonist",
+     "tier": "broad"
+    },
+    {
+     "name": "Antagonist",
+     "tier": "broad"
+    },
+    {
+     "name": "Hero",
+     "tier": "broad"
+    },
+    {
+     "name": "Villain",
+     "tier": "broad"
+    },
+    {
+     "name": "Main character",
+     "tier": "broad"
+    },
+    {
+     "name": "Foil",
+     "tier": "medium"
+    },
+    {
+     "name": "Round character",
+     "tier": "medium"
+    },
+    {
+     "name": "Flat character",
+     "tier": "medium"
+    },
+    {
+     "name": "Dynamic character",
+     "tier": "medium"
+    },
+    {
+     "name": "Static character",
+     "tier": "medium"
+    },
+    {
+     "name": "Narrator",
+     "tier": "medium"
+    },
+    {
+     "name": "Sidekick",
+     "tier": "medium"
+    },
+    {
+     "name": "Tragic hero",
+     "tier": "niche"
+    },
+    {
+     "name": "Antihero",
+     "tier": "niche"
+    },
+    {
+     "name": "Byronic hero",
+     "tier": "niche"
+    },
+    {
+     "name": "Stock character",
+     "tier": "niche"
+    },
+    {
+     "name": "Archetype",
+     "tier": "niche"
+    },
+    {
+     "name": "Confidant",
+     "tier": "niche",
+     "aliases": [
+      "confidante"
+     ]
+    },
+    {
+     "name": "Deuteragonist",
+     "tier": "niche"
+    },
+    {
+     "name": "Tritagonist",
+     "tier": "niche"
+    },
+    {
+     "name": "Unreliable narrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Everyman",
+     "tier": "niche"
+    },
+    {
+     "name": "Ingenue",
+     "tier": "niche"
+    },
+    {
+     "name": "Trickster",
+     "tier": "niche"
+    },
+    {
+     "name": "Mentor",
+     "tier": "niche"
+    },
+    {
+     "name": "Femme fatale",
+     "tier": "niche"
+    },
+    {
+     "name": "Doppelganger",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ethos",
+    "Pathos",
+    "Kairos"
+   ]
+  },
+  {
+   "prompt": "Name a narrative point of view or narration term.",
+   "topic": "Narration",
+   "answers": [
+    {
+     "name": "First person",
+     "tier": "broad"
+    },
+    {
+     "name": "Third person",
+     "tier": "broad"
+    },
+    {
+     "name": "Second person",
+     "tier": "broad"
+    },
+    {
+     "name": "Narrator",
+     "tier": "broad"
+    },
+    {
+     "name": "Third person omniscient",
+     "tier": "medium",
+     "aliases": [
+      "omniscient"
+     ]
+    },
+    {
+     "name": "Third person limited",
+     "tier": "medium",
+     "aliases": [
+      "limited"
+     ]
+    },
+    {
+     "name": "Unreliable narrator",
+     "tier": "medium"
+    },
+    {
+     "name": "Objective point of view",
+     "tier": "medium"
+    },
+    {
+     "name": "Stream of consciousness",
+     "tier": "niche"
+    },
+    {
+     "name": "Free indirect discourse",
+     "tier": "niche",
+     "aliases": [
+      "free indirect style"
+     ]
+    },
+    {
+     "name": "Frame narrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Epistolary",
+     "tier": "niche"
+    },
+    {
+     "name": "Multiple narrators",
+     "tier": "niche"
+    },
+    {
+     "name": "Interior monologue",
+     "tier": "niche"
+    },
+    {
+     "name": "Retrospective narration",
+     "tier": "niche"
+    },
+    {
+     "name": "Naive narrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Intrusive narrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Focalization",
+     "tier": "niche"
+    },
+    {
+     "name": "Peripheral narrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Dramatic monologue",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thesis",
+    "Claim",
+    "Warrant"
+   ]
+  },
+  {
+   "prompt": "Name a literary device used in fiction or poetry.",
+   "topic": "Literary Devices",
+   "answers": [
+    {
+     "name": "Metaphor",
+     "tier": "broad"
+    },
+    {
+     "name": "Simile",
+     "tier": "broad"
+    },
+    {
+     "name": "Symbolism",
+     "tier": "broad"
+    },
+    {
+     "name": "Imagery",
+     "tier": "broad"
+    },
+    {
+     "name": "Foreshadowing",
+     "tier": "broad"
+    },
+    {
+     "name": "Irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Allusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Personification",
+     "tier": "medium"
+    },
+    {
+     "name": "Flashback",
+     "tier": "medium"
+    },
+    {
+     "name": "Motif",
+     "tier": "medium"
+    },
+    {
+     "name": "Juxtaposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Synecdoche",
+     "tier": "niche"
+    },
+    {
+     "name": "Metonymy",
+     "tier": "niche"
+    },
+    {
+     "name": "Pathetic fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Chiaroscuro",
+     "tier": "niche"
+    },
+    {
+     "name": "Epiphany",
+     "tier": "niche"
+    },
+    {
+     "name": "Bildungsroman",
+     "tier": "niche"
+    },
+    {
+     "name": "Objective correlative",
+     "tier": "niche"
+    },
+    {
+     "name": "Verisimilitude",
+     "tier": "niche"
+    },
+    {
+     "name": "Leitmotif",
+     "tier": "niche"
+    },
+    {
+     "name": "Mise en abyme",
+     "tier": "niche"
+    },
+    {
+     "name": "Unreliable narration",
+     "tier": "niche"
+    },
+    {
+     "name": "Chekhov's gun",
+     "tier": "niche"
+    },
+    {
+     "name": "MacGuffin",
+     "tier": "niche"
+    },
+    {
+     "name": "Red herring",
+     "tier": "niche"
+    },
+    {
+     "name": "Defamiliarization",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Syllogism",
+    "Logos",
+    "Rebuttal"
+   ]
+  },
+  {
+   "prompt": "Name a common literary theme.",
+   "topic": "Theme",
+   "answers": [
+    {
+     "name": "Love",
+     "tier": "broad"
+    },
+    {
+     "name": "Death",
+     "tier": "broad"
+    },
+    {
+     "name": "Friendship",
+     "tier": "broad"
+    },
+    {
+     "name": "Coming of age",
+     "tier": "broad"
+    },
+    {
+     "name": "Good vs. evil",
+     "tier": "broad"
+    },
+    {
+     "name": "Power",
+     "tier": "medium"
+    },
+    {
+     "name": "Identity",
+     "tier": "medium"
+    },
+    {
+     "name": "Revenge",
+     "tier": "medium"
+    },
+    {
+     "name": "Freedom",
+     "tier": "medium"
+    },
+    {
+     "name": "Isolation",
+     "tier": "medium"
+    },
+    {
+     "name": "Betrayal",
+     "tier": "medium"
+    },
+    {
+     "name": "Ambition",
+     "tier": "medium"
+    },
+    {
+     "name": "The American Dream",
+     "tier": "niche"
+    },
+    {
+     "name": "Appearance vs. reality",
+     "tier": "niche"
+    },
+    {
+     "name": "Loss of innocence",
+     "tier": "niche"
+    },
+    {
+     "name": "Fate vs. free will",
+     "tier": "niche"
+    },
+    {
+     "name": "Alienation",
+     "tier": "niche"
+    },
+    {
+     "name": "Redemption",
+     "tier": "niche"
+    },
+    {
+     "name": "Hubris",
+     "tier": "niche"
+    },
+    {
+     "name": "Man's inhumanity to man",
+     "tier": "niche"
+    },
+    {
+     "name": "The individual vs. society",
+     "tier": "niche"
+    },
+    {
+     "name": "Memory",
+     "tier": "niche"
+    },
+    {
+     "name": "Colonialism",
+     "tier": "niche"
+    },
+    {
+     "name": "Social class",
+     "tier": "niche"
+    },
+    {
+     "name": "The corrupting influence of power",
+     "tier": "niche"
+    },
+    {
+     "name": "Mortality",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Iambic pentameter",
+    "Exposition",
+    "Couplet"
+   ]
+  },
+  {
+   "prompt": "Name a symbol commonly found in literature.",
+   "topic": "Theme",
+   "answers": [
+    {
+     "name": "Rose",
+     "tier": "broad"
+    },
+    {
+     "name": "Dove",
+     "tier": "broad"
+    },
+    {
+     "name": "Heart",
+     "tier": "broad"
+    },
+    {
+     "name": "Snake",
+     "tier": "broad"
+    },
+    {
+     "name": "Light",
+     "tier": "broad"
+    },
+    {
+     "name": "Darkness",
+     "tier": "medium"
+    },
+    {
+     "name": "Water",
+     "tier": "medium"
+    },
+    {
+     "name": "Mirror",
+     "tier": "medium"
+    },
+    {
+     "name": "Crossroads",
+     "tier": "medium"
+    },
+    {
+     "name": "Raven",
+     "tier": "medium"
+    },
+    {
+     "name": "Green light",
+     "tier": "medium"
+    },
+    {
+     "name": "Fire",
+     "tier": "medium"
+    },
+    {
+     "name": "Mockingbird",
+     "tier": "niche"
+    },
+    {
+     "name": "Scarlet letter",
+     "tier": "niche"
+    },
+    {
+     "name": "Conch shell",
+     "tier": "niche"
+    },
+    {
+     "name": "White whale",
+     "tier": "niche"
+    },
+    {
+     "name": "Albatross",
+     "tier": "niche"
+    },
+    {
+     "name": "Yellow wallpaper",
+     "tier": "niche"
+    },
+    {
+     "name": "Eyes of Doctor T.J. Eckleburg",
+     "tier": "niche"
+    },
+    {
+     "name": "Garden of Eden",
+     "tier": "niche"
+    },
+    {
+     "name": "Journey",
+     "tier": "niche"
+    },
+    {
+     "name": "Seasons",
+     "tier": "niche"
+    },
+    {
+     "name": "Storm",
+     "tier": "niche"
+    },
+    {
+     "name": "Blood",
+     "tier": "niche"
+    },
+    {
+     "name": "Lamb",
+     "tier": "niche"
+    },
+    {
+     "name": "Labyrinth",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thesis",
+    "Hook",
+    "Claim"
+   ]
+  },
+  {
+   "prompt": "Name a novel often taught in high school English.",
+   "topic": "Prose Fiction",
+   "answers": [
+    {
+     "name": "To Kill a Mockingbird",
+     "tier": "broad"
+    },
+    {
+     "name": "The Great Gatsby",
+     "tier": "broad"
+    },
+    {
+     "name": "1984",
+     "tier": "broad"
+    },
+    {
+     "name": "Of Mice and Men",
+     "tier": "broad"
+    },
+    {
+     "name": "Lord of the Flies",
+     "tier": "broad"
+    },
+    {
+     "name": "The Scarlet Letter",
+     "tier": "medium"
+    },
+    {
+     "name": "Fahrenheit 451",
+     "tier": "medium"
+    },
+    {
+     "name": "Brave New World",
+     "tier": "medium"
+    },
+    {
+     "name": "The Catcher in the Rye",
+     "tier": "medium"
+    },
+    {
+     "name": "Frankenstein",
+     "tier": "medium"
+    },
+    {
+     "name": "Pride and Prejudice",
+     "tier": "medium"
+    },
+    {
+     "name": "Animal Farm",
+     "tier": "medium"
+    },
+    {
+     "name": "Beloved",
+     "tier": "niche"
+    },
+    {
+     "name": "Their Eyes Were Watching God",
+     "tier": "niche"
+    },
+    {
+     "name": "Invisible Man",
+     "tier": "niche"
+    },
+    {
+     "name": "The Grapes of Wrath",
+     "tier": "niche"
+    },
+    {
+     "name": "Things Fall Apart",
+     "tier": "niche"
+    },
+    {
+     "name": "Jane Eyre",
+     "tier": "niche"
+    },
+    {
+     "name": "Wuthering Heights",
+     "tier": "niche"
+    },
+    {
+     "name": "Heart of Darkness",
+     "tier": "niche"
+    },
+    {
+     "name": "The Kite Runner",
+     "tier": "niche"
+    },
+    {
+     "name": "A Separate Peace",
+     "tier": "niche"
+    },
+    {
+     "name": "Crime and Punishment",
+     "tier": "niche"
+    },
+    {
+     "name": "Great Expectations",
+     "tier": "niche"
+    },
+    {
+     "name": "The Awakening",
+     "tier": "niche"
+    },
+    {
+     "name": "Native Son",
+     "tier": "niche"
+    },
+    {
+     "name": "The House on Mango Street",
+     "tier": "niche"
+    },
+    {
+     "name": "Siddhartha",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "The Raven",
+    "Gettysburg Address"
+   ]
+  },
+  {
+   "prompt": "Name a novel by Toni Morrison, Charles Dickens, or Jane Austen.",
+   "topic": "Prose Fiction",
+   "answers": [
+    {
+     "name": "Beloved",
+     "tier": "broad"
+    },
+    {
+     "name": "Great Expectations",
+     "tier": "broad"
+    },
+    {
+     "name": "Pride and Prejudice",
+     "tier": "broad"
+    },
+    {
+     "name": "A Christmas Carol",
+     "tier": "broad"
+    },
+    {
+     "name": "Oliver Twist",
+     "tier": "broad"
+    },
+    {
+     "name": "Song of Solomon",
+     "tier": "medium"
+    },
+    {
+     "name": "The Bluest Eye",
+     "tier": "medium"
+    },
+    {
+     "name": "Sula",
+     "tier": "medium"
+    },
+    {
+     "name": "A Tale of Two Cities",
+     "tier": "medium"
+    },
+    {
+     "name": "David Copperfield",
+     "tier": "medium"
+    },
+    {
+     "name": "Emma",
+     "tier": "medium"
+    },
+    {
+     "name": "Sense and Sensibility",
+     "tier": "medium"
+    },
+    {
+     "name": "Jazz",
+     "tier": "niche"
+    },
+    {
+     "name": "Paradise",
+     "tier": "niche"
+    },
+    {
+     "name": "Tar Baby",
+     "tier": "niche"
+    },
+    {
+     "name": "A Mercy",
+     "tier": "niche"
+    },
+    {
+     "name": "Home",
+     "tier": "niche"
+    },
+    {
+     "name": "Bleak House",
+     "tier": "niche"
+    },
+    {
+     "name": "Hard Times",
+     "tier": "niche"
+    },
+    {
+     "name": "Little Dorrit",
+     "tier": "niche"
+    },
+    {
+     "name": "Our Mutual Friend",
+     "tier": "niche"
+    },
+    {
+     "name": "Nicholas Nickleby",
+     "tier": "niche"
+    },
+    {
+     "name": "The Pickwick Papers",
+     "tier": "niche"
+    },
+    {
+     "name": "Persuasion",
+     "tier": "niche"
+    },
+    {
+     "name": "Mansfield Park",
+     "tier": "niche"
+    },
+    {
+     "name": "Northanger Abbey",
+     "tier": "niche"
+    },
+    {
+     "name": "Barnaby Rudge",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Jane Eyre",
+    "Middlemarch",
+    "Wuthering Heights"
+   ]
+  },
+  {
+   "prompt": "Name a famous poem.",
+   "topic": "Poetry",
+   "answers": [
+    {
+     "name": "The Raven",
+     "tier": "broad"
+    },
+    {
+     "name": "The Road Not Taken",
+     "tier": "broad"
+    },
+    {
+     "name": "Stopping by Woods on a Snowy Evening",
+     "tier": "broad"
+    },
+    {
+     "name": "Still I Rise",
+     "tier": "broad"
+    },
+    {
+     "name": "Do Not Go Gentle into That Good Night",
+     "tier": "medium"
+    },
+    {
+     "name": "Ozymandias",
+     "tier": "medium"
+    },
+    {
+     "name": "The Waste Land",
+     "tier": "medium"
+    },
+    {
+     "name": "Annabel Lee",
+     "tier": "medium"
+    },
+    {
+     "name": "Harlem",
+     "tier": "medium"
+    },
+    {
+     "name": "I Wandered Lonely as a Cloud",
+     "tier": "medium"
+    },
+    {
+     "name": "Because I could not stop for Death",
+     "tier": "medium"
+    },
+    {
+     "name": "The Love Song of J. Alfred Prufrock",
+     "tier": "niche"
+    },
+    {
+     "name": "Ode on a Grecian Urn",
+     "tier": "niche"
+    },
+    {
+     "name": "Ode to a Nightingale",
+     "tier": "niche"
+    },
+    {
+     "name": "Dover Beach",
+     "tier": "niche"
+    },
+    {
+     "name": "The Second Coming",
+     "tier": "niche"
+    },
+    {
+     "name": "My Last Duchess",
+     "tier": "niche"
+    },
+    {
+     "name": "Kubla Khan",
+     "tier": "niche"
+    },
+    {
+     "name": "The Rime of the Ancient Mariner",
+     "tier": "niche"
+    },
+    {
+     "name": "Howl",
+     "tier": "niche"
+    },
+    {
+     "name": "Song of Myself",
+     "tier": "niche"
+    },
+    {
+     "name": "Mending Wall",
+     "tier": "niche"
+    },
+    {
+     "name": "We Real Cool",
+     "tier": "niche"
+    },
+    {
+     "name": "Sonnet 18",
+     "tier": "niche"
+    },
+    {
+     "name": "Daddy",
+     "tier": "niche"
+    },
+    {
+     "name": "One Art",
+     "tier": "niche"
+    },
+    {
+     "name": "Theme for English B",
+     "tier": "niche"
+    },
+    {
+     "name": "Ulysses",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Moby-Dick",
+    "Hamlet",
+    "The Great Gatsby"
+   ]
+  },
+  {
+   "prompt": "Name a famous poet.",
+   "topic": "Poetry",
+   "answers": [
+    {
+     "name": "William Shakespeare",
+     "tier": "broad",
+     "aliases": [
+      "Shakespeare"
+     ]
+    },
+    {
+     "name": "Emily Dickinson",
+     "tier": "broad",
+     "aliases": [
+      "Dickinson"
+     ]
+    },
+    {
+     "name": "Robert Frost",
+     "tier": "broad",
+     "aliases": [
+      "Frost"
+     ]
+    },
+    {
+     "name": "Edgar Allan Poe",
+     "tier": "broad",
+     "aliases": [
+      "Poe"
+     ]
+    },
+    {
+     "name": "Maya Angelou",
+     "tier": "broad",
+     "aliases": [
+      "Angelou"
+     ]
+    },
+    {
+     "name": "Langston Hughes",
+     "tier": "medium",
+     "aliases": [
+      "Hughes"
+     ]
+    },
+    {
+     "name": "Walt Whitman",
+     "tier": "medium",
+     "aliases": [
+      "Whitman"
+     ]
+    },
+    {
+     "name": "Sylvia Plath",
+     "tier": "medium",
+     "aliases": [
+      "Plath"
+     ]
+    },
+    {
+     "name": "T.S. Eliot",
+     "tier": "medium",
+     "aliases": [
+      "Eliot"
+     ]
+    },
+    {
+     "name": "John Keats",
+     "tier": "medium",
+     "aliases": [
+      "Keats"
+     ]
+    },
+    {
+     "name": "William Wordsworth",
+     "tier": "medium",
+     "aliases": [
+      "Wordsworth"
+     ]
+    },
+    {
+     "name": "Dylan Thomas",
+     "tier": "medium"
+    },
+    {
+     "name": "Gwendolyn Brooks",
+     "tier": "niche",
+     "aliases": [
+      "Brooks"
+     ]
+    },
+    {
+     "name": "Elizabeth Bishop",
+     "tier": "niche",
+     "aliases": [
+      "Bishop"
+     ]
+    },
+    {
+     "name": "Percy Bysshe Shelley",
+     "tier": "niche",
+     "aliases": [
+      "Shelley"
+     ]
+    },
+    {
+     "name": "Lord Byron",
+     "tier": "niche",
+     "aliases": [
+      "Byron"
+     ]
+    },
+    {
+     "name": "John Donne",
+     "tier": "niche",
+     "aliases": [
+      "Donne"
+     ]
+    },
+    {
+     "name": "Samuel Taylor Coleridge",
+     "tier": "niche",
+     "aliases": [
+      "Coleridge"
+     ]
+    },
+    {
+     "name": "W.B. Yeats",
+     "tier": "niche",
+     "aliases": [
+      "Yeats"
+     ]
+    },
+    {
+     "name": "Robert Browning",
+     "tier": "niche"
+    },
+    {
+     "name": "Elizabeth Barrett Browning",
+     "tier": "niche"
+    },
+    {
+     "name": "Gerard Manley Hopkins",
+     "tier": "niche",
+     "aliases": [
+      "Hopkins"
+     ]
+    },
+    {
+     "name": "Wallace Stevens",
+     "tier": "niche",
+     "aliases": [
+      "Stevens"
+     ]
+    },
+    {
+     "name": "Seamus Heaney",
+     "tier": "niche",
+     "aliases": [
+      "Heaney"
+     ]
+    },
+    {
+     "name": "Pablo Neruda",
+     "tier": "niche",
+     "aliases": [
+      "Neruda"
+     ]
+    },
+    {
+     "name": "Ocean Vuong",
+     "tier": "niche"
+    },
+    {
+     "name": "Joy Harjo",
+     "tier": "niche",
+     "aliases": [
+      "Harjo"
+     ]
+    },
+    {
+     "name": "Christina Rossetti",
+     "tier": "niche",
+     "aliases": [
+      "Rossetti"
+     ]
+    },
+    {
+     "name": "Allen Ginsberg",
+     "tier": "niche",
+     "aliases": [
+      "Ginsberg"
+     ]
+    }
+   ],
+   "decoys": [
+    "Charles Dickens",
+    "Jane Austen",
+    "F. Scott Fitzgerald"
+   ]
+  },
+  {
+   "prompt": "Name a kind of rhyme or a sound device in poetry.",
+   "topic": "Poetry",
+   "answers": [
+    {
+     "name": "Rhyme",
+     "tier": "broad"
+    },
+    {
+     "name": "Alliteration",
+     "tier": "broad"
+    },
+    {
+     "name": "Onomatopoeia",
+     "tier": "broad"
+    },
+    {
+     "name": "Rhyme scheme",
+     "tier": "broad"
+    },
+    {
+     "name": "Assonance",
+     "tier": "medium"
+    },
+    {
+     "name": "Consonance",
+     "tier": "medium"
+    },
+    {
+     "name": "Slant rhyme",
+     "tier": "medium",
+     "aliases": [
+      "near rhyme"
+     ]
+    },
+    {
+     "name": "Internal rhyme",
+     "tier": "medium"
+    },
+    {
+     "name": "End rhyme",
+     "tier": "medium"
+    },
+    {
+     "name": "Repetition",
+     "tier": "medium"
+    },
+    {
+     "name": "Eye rhyme",
+     "tier": "niche"
+    },
+    {
+     "name": "Masculine rhyme",
+     "tier": "niche"
+    },
+    {
+     "name": "Feminine rhyme",
+     "tier": "niche"
+    },
+    {
+     "name": "Euphony",
+     "tier": "niche"
+    },
+    {
+     "name": "Cacophony",
+     "tier": "niche"
+    },
+    {
+     "name": "Sibilance",
+     "tier": "niche"
+    },
+    {
+     "name": "Caesura",
+     "tier": "niche"
+    },
+    {
+     "name": "Enjambment",
+     "tier": "niche"
+    },
+    {
+     "name": "End-stopped line",
+     "tier": "niche"
+    },
+    {
+     "name": "Identical rhyme",
+     "tier": "niche"
+    },
+    {
+     "name": "Rich rhyme",
+     "tier": "niche"
+    },
+    {
+     "name": "Holorhyme",
+     "tier": "niche"
+    },
+    {
+     "name": "Refrain",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ethos",
+    "Thesis",
+    "Rebuttal"
+   ]
+  },
+  {
+   "prompt": "Name a metrical foot.",
+   "topic": "Poetry",
+   "answers": [
+    {
+     "name": "Iamb",
+     "tier": "broad"
+    },
+    {
+     "name": "Trochee",
+     "tier": "broad"
+    },
+    {
+     "name": "Spondee",
+     "tier": "medium"
+    },
+    {
+     "name": "Dactyl",
+     "tier": "medium"
+    },
+    {
+     "name": "Anapest",
+     "tier": "medium"
+    },
+    {
+     "name": "Pyrrhic",
+     "tier": "niche"
+    },
+    {
+     "name": "Amphibrach",
+     "tier": "niche"
+    },
+    {
+     "name": "Choriamb",
+     "tier": "niche"
+    },
+    {
+     "name": "Molossus",
+     "tier": "niche"
+    },
+    {
+     "name": "Tribrach",
+     "tier": "niche"
+    },
+    {
+     "name": "Bacchius",
+     "tier": "niche"
+    },
+    {
+     "name": "Antibacchius",
+     "tier": "niche"
+    },
+    {
+     "name": "Cretic",
+     "tier": "niche",
+     "aliases": [
+      "amphimacer"
+     ]
+    },
+    {
+     "name": "Paeon",
+     "tier": "niche"
+    },
+    {
+     "name": "Dibrach",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Couplet",
+    "Quatrain",
+    "Sonnet"
+   ]
+  },
+  {
+   "prompt": "Name a type of stanza or line length.",
+   "topic": "Poetry",
+   "answers": [
+    {
+     "name": "Couplet",
+     "tier": "broad"
+    },
+    {
+     "name": "Quatrain",
+     "tier": "broad"
+    },
+    {
+     "name": "Stanza",
+     "tier": "broad"
+    },
+    {
+     "name": "Tercet",
+     "tier": "medium"
+    },
+    {
+     "name": "Sestet",
+     "tier": "medium"
+    },
+    {
+     "name": "Octave",
+     "tier": "medium"
+    },
+    {
+     "name": "Cinquain",
+     "tier": "medium"
+    },
+    {
+     "name": "Pentameter",
+     "tier": "medium"
+    },
+    {
+     "name": "Tetrameter",
+     "tier": "medium"
+    },
+    {
+     "name": "Septet",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhyme royal",
+     "tier": "niche"
+    },
+    {
+     "name": "Ottava rima",
+     "tier": "niche"
+    },
+    {
+     "name": "Terza rima",
+     "tier": "niche"
+    },
+    {
+     "name": "Spenserian stanza",
+     "tier": "niche"
+    },
+    {
+     "name": "Heroic couplet",
+     "tier": "niche"
+    },
+    {
+     "name": "Ballad stanza",
+     "tier": "niche"
+    },
+    {
+     "name": "Common meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Hexameter",
+     "tier": "niche",
+     "aliases": [
+      "alexandrine"
+     ]
+    },
+    {
+     "name": "Trimeter",
+     "tier": "niche"
+    },
+    {
+     "name": "Dimeter",
+     "tier": "niche"
+    },
+    {
+     "name": "Monometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Heptameter",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Paragraph",
+    "Chapter",
+    "Act"
+   ]
+  },
+  {
+   "prompt": "Name a term from drama.",
+   "topic": "Drama",
+   "answers": [
+    {
+     "name": "Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Scene",
+     "tier": "broad"
+    },
+    {
+     "name": "Dialogue",
+     "tier": "broad"
+    },
+    {
+     "name": "Monologue",
+     "tier": "broad"
+    },
+    {
+     "name": "Soliloquy",
+     "tier": "broad"
+    },
+    {
+     "name": "Aside",
+     "tier": "medium"
+    },
+    {
+     "name": "Stage directions",
+     "tier": "medium"
+    },
+    {
+     "name": "Chorus",
+     "tier": "medium"
+    },
+    {
+     "name": "Dramatic irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Tragedy",
+     "tier": "medium"
+    },
+    {
+     "name": "Comedy",
+     "tier": "medium"
+    },
+    {
+     "name": "Playwright",
+     "tier": "medium"
+    },
+    {
+     "name": "Catharsis",
+     "tier": "niche"
+    },
+    {
+     "name": "Hamartia",
+     "tier": "niche"
+    },
+    {
+     "name": "Hubris",
+     "tier": "niche"
+    },
+    {
+     "name": "Anagnorisis",
+     "tier": "niche"
+    },
+    {
+     "name": "Peripeteia",
+     "tier": "niche"
+    },
+    {
+     "name": "Tragic flaw",
+     "tier": "niche"
+    },
+    {
+     "name": "Unities",
+     "tier": "niche"
+    },
+    {
+     "name": "Proscenium",
+     "tier": "niche"
+    },
+    {
+     "name": "Foil",
+     "tier": "niche"
+    },
+    {
+     "name": "Denouement",
+     "tier": "niche"
+    },
+    {
+     "name": "Comic relief",
+     "tier": "niche"
+    },
+    {
+     "name": "Fourth wall",
+     "tier": "niche"
+    },
+    {
+     "name": "Exeunt",
+     "tier": "niche"
+    },
+    {
+     "name": "Deus ex machina",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thesis",
+    "Hook",
+    "Rebuttal"
+   ]
+  },
+  {
+   "prompt": "Name a famous playwright.",
+   "topic": "Drama",
+   "answers": [
+    {
+     "name": "William Shakespeare",
+     "tier": "broad",
+     "aliases": [
+      "Shakespeare"
+     ]
+    },
+    {
+     "name": "Arthur Miller",
+     "tier": "broad",
+     "aliases": [
+      "Miller"
+     ]
+    },
+    {
+     "name": "Tennessee Williams",
+     "tier": "broad",
+     "aliases": [
+      "Williams"
+     ]
+    },
+    {
+     "name": "Sophocles",
+     "tier": "broad"
+    },
+    {
+     "name": "Lorraine Hansberry",
+     "tier": "medium",
+     "aliases": [
+      "Hansberry"
+     ]
+    },
+    {
+     "name": "Henrik Ibsen",
+     "tier": "medium",
+     "aliases": [
+      "Ibsen"
+     ]
+    },
+    {
+     "name": "Oscar Wilde",
+     "tier": "medium",
+     "aliases": [
+      "Wilde"
+     ]
+    },
+    {
+     "name": "August Wilson",
+     "tier": "medium",
+     "aliases": [
+      "Wilson"
+     ]
+    },
+    {
+     "name": "Samuel Beckett",
+     "tier": "medium",
+     "aliases": [
+      "Beckett"
+     ]
+    },
+    {
+     "name": "Anton Chekhov",
+     "tier": "medium",
+     "aliases": [
+      "Chekhov"
+     ]
+    },
+    {
+     "name": "Euripides",
+     "tier": "niche"
+    },
+    {
+     "name": "Aeschylus",
+     "tier": "niche"
+    },
+    {
+     "name": "Aristophanes",
+     "tier": "niche"
+    },
+    {
+     "name": "Christopher Marlowe",
+     "tier": "niche",
+     "aliases": [
+      "Marlowe"
+     ]
+    },
+    {
+     "name": "Molière",
+     "tier": "niche",
+     "aliases": [
+      "Moliere"
+     ]
+    },
+    {
+     "name": "George Bernard Shaw",
+     "tier": "niche",
+     "aliases": [
+      "Shaw"
+     ]
+    },
+    {
+     "name": "Eugene O'Neill",
+     "tier": "niche",
+     "aliases": [
+      "O'Neill"
+     ]
+    },
+    {
+     "name": "Thornton Wilder",
+     "tier": "niche",
+     "aliases": [
+      "Wilder"
+     ]
+    },
+    {
+     "name": "Harold Pinter",
+     "tier": "niche",
+     "aliases": [
+      "Pinter"
+     ]
+    },
+    {
+     "name": "Tom Stoppard",
+     "tier": "niche",
+     "aliases": [
+      "Stoppard"
+     ]
+    },
+    {
+     "name": "Edward Albee",
+     "tier": "niche",
+     "aliases": [
+      "Albee"
+     ]
+    },
+    {
+     "name": "Lin-Manuel Miranda",
+     "tier": "niche"
+    },
+    {
+     "name": "Suzan-Lori Parks",
+     "tier": "niche"
+    },
+    {
+     "name": "Lynn Nottage",
+     "tier": "niche"
+    },
+    {
+     "name": "Ben Jonson",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Charles Dickens",
+    "Robert Frost",
+    "Walt Whitman"
+   ]
+  },
+  {
+   "prompt": "Name a famous play that isn't by Shakespeare.",
+   "topic": "Drama",
+   "answers": [
+    {
+     "name": "Death of a Salesman",
+     "tier": "broad"
+    },
+    {
+     "name": "A Raisin in the Sun",
+     "tier": "broad"
+    },
+    {
+     "name": "The Crucible",
+     "tier": "broad"
+    },
+    {
+     "name": "Our Town",
+     "tier": "broad"
+    },
+    {
+     "name": "Oedipus Rex",
+     "tier": "broad"
+    },
+    {
+     "name": "A Streetcar Named Desire",
+     "tier": "medium"
+    },
+    {
+     "name": "The Glass Menagerie",
+     "tier": "medium"
+    },
+    {
+     "name": "Fences",
+     "tier": "medium"
+    },
+    {
+     "name": "Waiting for Godot",
+     "tier": "medium"
+    },
+    {
+     "name": "A Doll's House",
+     "tier": "medium"
+    },
+    {
+     "name": "The Importance of Being Earnest",
+     "tier": "medium"
+    },
+    {
+     "name": "Antigone",
+     "tier": "medium"
+    },
+    {
+     "name": "Long Day's Journey into Night",
+     "tier": "niche"
+    },
+    {
+     "name": "Pygmalion",
+     "tier": "niche"
+    },
+    {
+     "name": "The Cherry Orchard",
+     "tier": "niche"
+    },
+    {
+     "name": "Hedda Gabler",
+     "tier": "niche"
+    },
+    {
+     "name": "Medea",
+     "tier": "niche"
+    },
+    {
+     "name": "Doctor Faustus",
+     "tier": "niche"
+    },
+    {
+     "name": "Cat on a Hot Tin Roof",
+     "tier": "niche"
+    },
+    {
+     "name": "Who's Afraid of Virginia Woolf",
+     "tier": "niche"
+    },
+    {
+     "name": "Angels in America",
+     "tier": "niche"
+    },
+    {
+     "name": "M. Butterfly",
+     "tier": "niche"
+    },
+    {
+     "name": "Trifles",
+     "tier": "niche"
+    },
+    {
+     "name": "The Piano Lesson",
+     "tier": "niche"
+    },
+    {
+     "name": "Rosencrantz and Guildenstern Are Dead",
+     "tier": "niche"
+    },
+    {
+     "name": "Tartuffe",
+     "tier": "niche"
+    },
+    {
+     "name": "Lysistrata",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "Macbeth",
+    "Othello"
+   ]
+  },
+  {
+   "prompt": "Name a Shakespeare character.",
+   "topic": "Drama",
+   "answers": [
+    {
+     "name": "Hamlet",
+     "tier": "broad"
+    },
+    {
+     "name": "Romeo",
+     "tier": "broad"
+    },
+    {
+     "name": "Juliet",
+     "tier": "broad"
+    },
+    {
+     "name": "Macbeth",
+     "tier": "broad"
+    },
+    {
+     "name": "Lady Macbeth",
+     "tier": "broad"
+    },
+    {
+     "name": "Othello",
+     "tier": "broad"
+    },
+    {
+     "name": "Iago",
+     "tier": "medium"
+    },
+    {
+     "name": "Ophelia",
+     "tier": "medium"
+    },
+    {
+     "name": "Puck",
+     "tier": "medium"
+    },
+    {
+     "name": "King Lear",
+     "tier": "medium"
+    },
+    {
+     "name": "Prospero",
+     "tier": "medium"
+    },
+    {
+     "name": "Mercutio",
+     "tier": "medium"
+    },
+    {
+     "name": "Shylock",
+     "tier": "medium"
+    },
+    {
+     "name": "Polonius",
+     "tier": "medium"
+    },
+    {
+     "name": "Desdemona",
+     "tier": "niche"
+    },
+    {
+     "name": "Horatio",
+     "tier": "niche"
+    },
+    {
+     "name": "Banquo",
+     "tier": "niche"
+    },
+    {
+     "name": "Cordelia",
+     "tier": "niche"
+    },
+    {
+     "name": "Falstaff",
+     "tier": "niche"
+    },
+    {
+     "name": "Caliban",
+     "tier": "niche"
+    },
+    {
+     "name": "Ariel",
+     "tier": "niche"
+    },
+    {
+     "name": "Portia",
+     "tier": "niche"
+    },
+    {
+     "name": "Malvolio",
+     "tier": "niche"
+    },
+    {
+     "name": "Viola",
+     "tier": "niche"
+    },
+    {
+     "name": "Beatrice",
+     "tier": "niche"
+    },
+    {
+     "name": "Benedick",
+     "tier": "niche"
+    },
+    {
+     "name": "Titania",
+     "tier": "niche"
+    },
+    {
+     "name": "Oberon",
+     "tier": "niche"
+    },
+    {
+     "name": "Brutus",
+     "tier": "niche"
+    },
+    {
+     "name": "Edmund",
+     "tier": "niche"
+    },
+    {
+     "name": "Tybalt",
+     "tier": "niche"
+    },
+    {
+     "name": "Rosalind",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Oedipus",
+    "Willy Loman",
+    "Blanche DuBois"
+   ]
+  },
+  {
+   "prompt": "Name a literary movement or period.",
+   "topic": "Literary History",
+   "answers": [
+    {
+     "name": "Romanticism",
+     "tier": "broad"
+    },
+    {
+     "name": "Renaissance",
+     "tier": "broad"
+    },
+    {
+     "name": "Modernism",
+     "tier": "broad"
+    },
+    {
+     "name": "Harlem Renaissance",
+     "tier": "broad"
+    },
+    {
+     "name": "Realism",
+     "tier": "medium"
+    },
+    {
+     "name": "Naturalism",
+     "tier": "medium"
+    },
+    {
+     "name": "Transcendentalism",
+     "tier": "medium"
+    },
+    {
+     "name": "Victorian era",
+     "tier": "medium"
+    },
+    {
+     "name": "Postmodernism",
+     "tier": "medium"
+    },
+    {
+     "name": "Gothic",
+     "tier": "medium"
+    },
+    {
+     "name": "Beat Generation",
+     "tier": "medium"
+    },
+    {
+     "name": "Enlightenment",
+     "tier": "niche"
+    },
+    {
+     "name": "Neoclassicism",
+     "tier": "niche"
+    },
+    {
+     "name": "Metaphysical poets",
+     "tier": "niche"
+    },
+    {
+     "name": "Imagism",
+     "tier": "niche"
+    },
+    {
+     "name": "Lost Generation",
+     "tier": "niche"
+    },
+    {
+     "name": "Magical realism",
+     "tier": "niche"
+    },
+    {
+     "name": "Existentialism",
+     "tier": "niche"
+    },
+    {
+     "name": "Southern Gothic",
+     "tier": "niche"
+    },
+    {
+     "name": "Symbolism",
+     "tier": "niche"
+    },
+    {
+     "name": "Dadaism",
+     "tier": "niche"
+    },
+    {
+     "name": "Surrealism",
+     "tier": "niche"
+    },
+    {
+     "name": "Confessional poetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Elizabethan era",
+     "tier": "niche"
+    },
+    {
+     "name": "Restoration",
+     "tier": "niche"
+    },
+    {
+     "name": "Pre-Raphaelites",
+     "tier": "niche"
+    },
+    {
+     "name": "Négritude",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Baroque music",
+    "Cubism",
+    "Industrial Revolution"
+   ]
+  },
+  {
+   "prompt": "Name an author of the Harlem Renaissance.",
+   "topic": "Literary History",
+   "answers": [
+    {
+     "name": "Langston Hughes",
+     "tier": "broad",
+     "aliases": [
+      "Hughes"
+     ]
+    },
+    {
+     "name": "Zora Neale Hurston",
+     "tier": "broad",
+     "aliases": [
+      "Hurston"
+     ]
+    },
+    {
+     "name": "Claude McKay",
+     "tier": "medium",
+     "aliases": [
+      "McKay"
+     ]
+    },
+    {
+     "name": "Countee Cullen",
+     "tier": "medium",
+     "aliases": [
+      "Cullen"
+     ]
+    },
+    {
+     "name": "Jean Toomer",
+     "tier": "medium",
+     "aliases": [
+      "Toomer"
+     ]
+    },
+    {
+     "name": "Nella Larsen",
+     "tier": "medium",
+     "aliases": [
+      "Larsen"
+     ]
+    },
+    {
+     "name": "James Weldon Johnson",
+     "tier": "medium"
+    },
+    {
+     "name": "Arna Bontemps",
+     "tier": "niche",
+     "aliases": [
+      "Bontemps"
+     ]
+    },
+    {
+     "name": "Jessie Redmon Fauset",
+     "tier": "niche",
+     "aliases": [
+      "Fauset"
+     ]
+    },
+    {
+     "name": "Wallace Thurman",
+     "tier": "niche",
+     "aliases": [
+      "Thurman"
+     ]
+    },
+    {
+     "name": "Alain Locke",
+     "tier": "niche",
+     "aliases": [
+      "Locke"
+     ]
+    },
+    {
+     "name": "Sterling Brown",
+     "tier": "niche"
+    },
+    {
+     "name": "Georgia Douglas Johnson",
+     "tier": "niche"
+    },
+    {
+     "name": "Rudolph Fisher",
+     "tier": "niche"
+    },
+    {
+     "name": "Angelina Weld Grimké",
+     "tier": "niche"
+    },
+    {
+     "name": "Dorothy West",
+     "tier": "niche"
+    },
+    {
+     "name": "Gwendolyn Bennett",
+     "tier": "niche"
+    },
+    {
+     "name": "Anne Spencer",
+     "tier": "niche"
+    },
+    {
+     "name": "Eric Walrond",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Toni Morrison",
+    "Maya Angelou",
+    "James Baldwin"
+   ]
+  },
+  {
+   "prompt": "Name a Gothic novel or Gothic element.",
+   "topic": "Genre",
+   "answers": [
+    {
+     "name": "Frankenstein",
+     "tier": "broad"
+    },
+    {
+     "name": "Dracula",
+     "tier": "broad"
+    },
+    {
+     "name": "Haunted house",
+     "tier": "broad"
+    },
+    {
+     "name": "Ghosts",
+     "tier": "broad"
+    },
+    {
+     "name": "The Picture of Dorian Gray",
+     "tier": "medium"
+    },
+    {
+     "name": "Wuthering Heights",
+     "tier": "medium"
+    },
+    {
+     "name": "Jane Eyre",
+     "tier": "medium"
+    },
+    {
+     "name": "Castle",
+     "tier": "medium"
+    },
+    {
+     "name": "Supernatural",
+     "tier": "medium"
+    },
+    {
+     "name": "The Fall of the House of Usher",
+     "tier": "medium"
+    },
+    {
+     "name": "The Castle of Otranto",
+     "tier": "niche"
+    },
+    {
+     "name": "The Monk",
+     "tier": "niche"
+    },
+    {
+     "name": "The Mysteries of Udolpho",
+     "tier": "niche"
+    },
+    {
+     "name": "Strange Case of Dr Jekyll and Mr Hyde",
+     "tier": "niche"
+    },
+    {
+     "name": "Rebecca",
+     "tier": "niche"
+    },
+    {
+     "name": "The Turn of the Screw",
+     "tier": "niche"
+    },
+    {
+     "name": "Melodrama",
+     "tier": "niche"
+    },
+    {
+     "name": "Doppelganger",
+     "tier": "niche"
+    },
+    {
+     "name": "Madwoman in the attic",
+     "tier": "niche"
+    },
+    {
+     "name": "Sublime",
+     "tier": "niche"
+    },
+    {
+     "name": "Uncanny",
+     "tier": "niche"
+    },
+    {
+     "name": "Gothic heroine",
+     "tier": "niche"
+    },
+    {
+     "name": "Byronic hero",
+     "tier": "niche"
+    },
+    {
+     "name": "Carmilla",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pride and Prejudice",
+    "The Great Gatsby",
+    "Emma"
+   ]
+  },
+  {
+   "prompt": "Name a dystopian novel.",
+   "topic": "Genre",
+   "answers": [
+    {
+     "name": "1984",
+     "tier": "broad"
+    },
+    {
+     "name": "The Hunger Games",
+     "tier": "broad"
+    },
+    {
+     "name": "Fahrenheit 451",
+     "tier": "broad"
+    },
+    {
+     "name": "Brave New World",
+     "tier": "broad"
+    },
+    {
+     "name": "The Handmaid's Tale",
+     "tier": "medium"
+    },
+    {
+     "name": "The Giver",
+     "tier": "medium"
+    },
+    {
+     "name": "Divergent",
+     "tier": "medium"
+    },
+    {
+     "name": "Lord of the Flies",
+     "tier": "medium"
+    },
+    {
+     "name": "Animal Farm",
+     "tier": "medium"
+    },
+    {
+     "name": "The Road",
+     "tier": "medium"
+    },
+    {
+     "name": "We",
+     "tier": "niche"
+    },
+    {
+     "name": "A Clockwork Orange",
+     "tier": "niche"
+    },
+    {
+     "name": "Never Let Me Go",
+     "tier": "niche"
+    },
+    {
+     "name": "Oryx and Crake",
+     "tier": "niche"
+    },
+    {
+     "name": "Parable of the Sower",
+     "tier": "niche"
+    },
+    {
+     "name": "The Maze Runner",
+     "tier": "niche"
+    },
+    {
+     "name": "Station Eleven",
+     "tier": "niche"
+    },
+    {
+     "name": "Do Androids Dream of Electric Sheep",
+     "tier": "niche"
+    },
+    {
+     "name": "Ready Player One",
+     "tier": "niche"
+    },
+    {
+     "name": "Uglies",
+     "tier": "niche"
+    },
+    {
+     "name": "Children of Men",
+     "tier": "niche"
+    },
+    {
+     "name": "The Time Machine",
+     "tier": "niche"
+    },
+    {
+     "name": "Anthem",
+     "tier": "niche"
+    },
+    {
+     "name": "Snow Crash",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pride and Prejudice",
+    "Little Women",
+    "Moby-Dick"
+   ]
+  },
+  {
+   "prompt": "Name an epic poem or epic convention.",
+   "topic": "Poetry",
+   "answers": [
+    {
+     "name": "The Odyssey",
+     "tier": "broad"
+    },
+    {
+     "name": "The Iliad",
+     "tier": "broad"
+    },
+    {
+     "name": "Beowulf",
+     "tier": "broad"
+    },
+    {
+     "name": "Epic hero",
+     "tier": "broad"
+    },
+    {
+     "name": "The Aeneid",
+     "tier": "medium"
+    },
+    {
+     "name": "Paradise Lost",
+     "tier": "medium"
+    },
+    {
+     "name": "The Divine Comedy",
+     "tier": "medium",
+     "aliases": [
+      "Inferno"
+     ]
+    },
+    {
+     "name": "Invocation of the muse",
+     "tier": "medium"
+    },
+    {
+     "name": "In medias res",
+     "tier": "medium"
+    },
+    {
+     "name": "Epic simile",
+     "tier": "medium"
+    },
+    {
+     "name": "The Epic of Gilgamesh",
+     "tier": "niche"
+    },
+    {
+     "name": "The Mahabharata",
+     "tier": "niche"
+    },
+    {
+     "name": "The Ramayana",
+     "tier": "niche"
+    },
+    {
+     "name": "The Song of Roland",
+     "tier": "niche"
+    },
+    {
+     "name": "The Faerie Queene",
+     "tier": "niche"
+    },
+    {
+     "name": "Sundiata",
+     "tier": "niche"
+    },
+    {
+     "name": "Kalevala",
+     "tier": "niche"
+    },
+    {
+     "name": "Epithet",
+     "tier": "niche"
+    },
+    {
+     "name": "Catalog",
+     "tier": "niche"
+    },
+    {
+     "name": "Underworld journey",
+     "tier": "niche"
+    },
+    {
+     "name": "Supernatural intervention",
+     "tier": "niche"
+    },
+    {
+     "name": "Heroic quest",
+     "tier": "niche"
+    },
+    {
+     "name": "Elevated style",
+     "tier": "niche"
+    },
+    {
+     "name": "Don Juan",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "The Raven",
+    "Sonnet 18"
+   ]
+  },
+  {
+   "prompt": "Name a character from a classic novel.",
+   "topic": "Prose Fiction",
+   "answers": [
+    {
+     "name": "Jay Gatsby",
+     "tier": "broad",
+     "aliases": [
+      "Gatsby"
+     ]
+    },
+    {
+     "name": "Atticus Finch",
+     "tier": "broad",
+     "aliases": [
+      "Atticus"
+     ]
+    },
+    {
+     "name": "Scout Finch",
+     "tier": "broad",
+     "aliases": [
+      "Scout"
+     ]
+    },
+    {
+     "name": "Holden Caulfield",
+     "tier": "broad",
+     "aliases": [
+      "Holden"
+     ]
+    },
+    {
+     "name": "Elizabeth Bennet",
+     "tier": "broad"
+    },
+    {
+     "name": "Hester Prynne",
+     "tier": "medium"
+    },
+    {
+     "name": "Victor Frankenstein",
+     "tier": "medium"
+    },
+    {
+     "name": "Captain Ahab",
+     "tier": "medium",
+     "aliases": [
+      "Ahab"
+     ]
+    },
+    {
+     "name": "Lennie Small",
+     "tier": "medium",
+     "aliases": [
+      "Lennie"
+     ]
+    },
+    {
+     "name": "Jane Eyre",
+     "tier": "medium"
+    },
+    {
+     "name": "Heathcliff",
+     "tier": "medium"
+    },
+    {
+     "name": "Mr. Darcy",
+     "tier": "medium",
+     "aliases": [
+      "Darcy"
+     ]
+    },
+    {
+     "name": "Piggy",
+     "tier": "medium"
+    },
+    {
+     "name": "Daisy Buchanan",
+     "tier": "niche"
+    },
+    {
+     "name": "Nick Carraway",
+     "tier": "niche"
+    },
+    {
+     "name": "Boo Radley",
+     "tier": "niche"
+    },
+    {
+     "name": "Arthur Dimmesdale",
+     "tier": "niche"
+    },
+    {
+     "name": "Roger Chillingworth",
+     "tier": "niche"
+    },
+    {
+     "name": "Pip",
+     "tier": "niche"
+    },
+    {
+     "name": "Miss Havisham",
+     "tier": "niche"
+    },
+    {
+     "name": "Raskolnikov",
+     "tier": "niche"
+    },
+    {
+     "name": "Ishmael",
+     "tier": "niche"
+    },
+    {
+     "name": "Janie Crawford",
+     "tier": "niche"
+    },
+    {
+     "name": "Sethe",
+     "tier": "niche"
+    },
+    {
+     "name": "Okonkwo",
+     "tier": "niche"
+    },
+    {
+     "name": "Edna Pontellier",
+     "tier": "niche"
+    },
+    {
+     "name": "Winston Smith",
+     "tier": "niche"
+    },
+    {
+     "name": "Guy Montag",
+     "tier": "niche"
+    },
+    {
+     "name": "Bigger Thomas",
+     "tier": "niche"
+    },
+    {
+     "name": "Kurtz",
+     "tier": "niche"
+    },
+    {
+     "name": "Ralph",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "Oedipus",
+    "Willy Loman"
+   ]
+  },
+  {
+   "prompt": "Name a short story often taught in English class.",
+   "topic": "Prose Fiction",
+   "answers": [
+    {
+     "name": "The Lottery",
+     "tier": "broad"
+    },
+    {
+     "name": "The Tell-Tale Heart",
+     "tier": "broad"
+    },
+    {
+     "name": "The Gift of the Magi",
+     "tier": "broad"
+    },
+    {
+     "name": "The Most Dangerous Game",
+     "tier": "broad"
+    },
+    {
+     "name": "The Cask of Amontillado",
+     "tier": "medium"
+    },
+    {
+     "name": "The Yellow Wallpaper",
+     "tier": "medium"
+    },
+    {
+     "name": "A Good Man Is Hard to Find",
+     "tier": "medium"
+    },
+    {
+     "name": "Harrison Bergeron",
+     "tier": "medium"
+    },
+    {
+     "name": "The Necklace",
+     "tier": "medium"
+    },
+    {
+     "name": "The Monkey's Paw",
+     "tier": "medium"
+    },
+    {
+     "name": "The Story of an Hour",
+     "tier": "niche"
+    },
+    {
+     "name": "Hills Like White Elephants",
+     "tier": "niche"
+    },
+    {
+     "name": "Everyday Use",
+     "tier": "niche"
+    },
+    {
+     "name": "Araby",
+     "tier": "niche"
+    },
+    {
+     "name": "The Lady or the Tiger",
+     "tier": "niche"
+    },
+    {
+     "name": "Young Goodman Brown",
+     "tier": "niche"
+    },
+    {
+     "name": "Bartleby, the Scrivener",
+     "tier": "niche"
+    },
+    {
+     "name": "A Rose for Emily",
+     "tier": "niche"
+    },
+    {
+     "name": "Sonny's Blues",
+     "tier": "niche"
+    },
+    {
+     "name": "The Things They Carried",
+     "tier": "niche"
+    },
+    {
+     "name": "Girl",
+     "tier": "niche"
+    },
+    {
+     "name": "Cathedral",
+     "tier": "niche"
+    },
+    {
+     "name": "The Metamorphosis",
+     "tier": "niche"
+    },
+    {
+     "name": "The Dead",
+     "tier": "niche"
+    },
+    {
+     "name": "An Occurrence at Owl Creek Bridge",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Moby-Dick",
+    "Hamlet",
+    "The Raven"
+   ]
+  },
+  {
+   "prompt": "Name a literary critical lens or theory.",
+   "topic": "Literary Criticism",
+   "answers": [
+    {
+     "name": "Feminist criticism",
+     "tier": "broad",
+     "aliases": [
+      "feminist lens"
+     ]
+    },
+    {
+     "name": "Marxist criticism",
+     "tier": "broad",
+     "aliases": [
+      "Marxist lens"
+     ]
+    },
+    {
+     "name": "Historical criticism",
+     "tier": "broad"
+    },
+    {
+     "name": "Psychoanalytic criticism",
+     "tier": "broad",
+     "aliases": [
+      "psychoanalytic"
+     ]
+    },
+    {
+     "name": "Formalism",
+     "tier": "medium",
+     "aliases": [
+      "New Criticism"
+     ]
+    },
+    {
+     "name": "Reader-response",
+     "tier": "medium"
+    },
+    {
+     "name": "Postcolonial criticism",
+     "tier": "medium"
+    },
+    {
+     "name": "Biographical criticism",
+     "tier": "medium"
+    },
+    {
+     "name": "Archetypal criticism",
+     "tier": "medium"
+    },
+    {
+     "name": "Structuralism",
+     "tier": "niche"
+    },
+    {
+     "name": "Poststructuralism",
+     "tier": "niche"
+    },
+    {
+     "name": "Deconstruction",
+     "tier": "niche"
+    },
+    {
+     "name": "New Historicism",
+     "tier": "niche"
+    },
+    {
+     "name": "Queer theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecocriticism",
+     "tier": "niche"
+    },
+    {
+     "name": "Critical race theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural studies",
+     "tier": "niche"
+    },
+    {
+     "name": "Mythological criticism",
+     "tier": "niche"
+    },
+    {
+     "name": "Gender studies",
+     "tier": "niche"
+    },
+    {
+     "name": "Disability studies",
+     "tier": "niche"
+    },
+    {
+     "name": "Semiotics",
+     "tier": "niche"
+    },
+    {
+     "name": "Russian formalism",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ethos",
+    "Logos",
+    "Kairos"
+   ]
+  },
+  {
+   "prompt": "Name a type of irony or a famous example of it.",
+   "topic": "Literary Devices",
+   "answers": [
+    {
+     "name": "Verbal irony",
+     "tier": "broad"
+    },
+    {
+     "name": "Situational irony",
+     "tier": "broad"
+    },
+    {
+     "name": "Dramatic irony",
+     "tier": "broad"
+    },
+    {
+     "name": "Sarcasm",
+     "tier": "medium"
+    },
+    {
+     "name": "Cosmic irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Romeo and Juliet's ending",
+     "tier": "medium"
+    },
+    {
+     "name": "The Gift of the Magi",
+     "tier": "medium"
+    },
+    {
+     "name": "Oedipus searching for the killer",
+     "tier": "medium"
+    },
+    {
+     "name": "Socratic irony",
+     "tier": "niche"
+    },
+    {
+     "name": "Tragic irony",
+     "tier": "niche"
+    },
+    {
+     "name": "Structural irony",
+     "tier": "niche"
+    },
+    {
+     "name": "Romantic irony",
+     "tier": "niche"
+    },
+    {
+     "name": "Historical irony",
+     "tier": "niche"
+    },
+    {
+     "name": "The Cask of Amontillado",
+     "tier": "niche"
+    },
+    {
+     "name": "The Necklace's ending",
+     "tier": "niche"
+    },
+    {
+     "name": "The Story of an Hour's ending",
+     "tier": "niche"
+    },
+    {
+     "name": "A Modest Proposal",
+     "tier": "niche"
+    },
+    {
+     "name": "The Lottery",
+     "tier": "niche"
+    },
+    {
+     "name": "Unreliable narrator irony",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Simile",
+    "Alliteration",
+    "Onomatopoeia"
+   ]
+  },
+  {
+   "prompt": "Name an archetype found in myths and literature.",
+   "topic": "Literary Devices",
+   "answers": [
+    {
+     "name": "Hero",
+     "tier": "broad"
+    },
+    {
+     "name": "Mentor",
+     "tier": "broad"
+    },
+    {
+     "name": "Villain",
+     "tier": "broad"
+    },
+    {
+     "name": "Quest",
+     "tier": "broad"
+    },
+    {
+     "name": "Journey",
+     "tier": "broad"
+    },
+    {
+     "name": "Trickster",
+     "tier": "medium"
+    },
+    {
+     "name": "Mother figure",
+     "tier": "medium"
+    },
+    {
+     "name": "Scapegoat",
+     "tier": "medium"
+    },
+    {
+     "name": "Damsel in distress",
+     "tier": "medium"
+    },
+    {
+     "name": "Star-crossed lovers",
+     "tier": "medium"
+    },
+    {
+     "name": "Rebirth",
+     "tier": "medium"
+    },
+    {
+     "name": "Hero's journey",
+     "tier": "niche"
+    },
+    {
+     "name": "Monomyth",
+     "tier": "niche"
+    },
+    {
+     "name": "Threshold guardian",
+     "tier": "niche"
+    },
+    {
+     "name": "Shadow",
+     "tier": "niche"
+    },
+    {
+     "name": "Herald",
+     "tier": "niche"
+    },
+    {
+     "name": "Shapeshifter",
+     "tier": "niche"
+    },
+    {
+     "name": "Initiation",
+     "tier": "niche"
+    },
+    {
+     "name": "Fall from grace",
+     "tier": "niche"
+    },
+    {
+     "name": "The descent",
+     "tier": "niche"
+    },
+    {
+     "name": "Sacrificial redeemer",
+     "tier": "niche"
+    },
+    {
+     "name": "Wise old man",
+     "tier": "niche"
+    },
+    {
+     "name": "Outcast",
+     "tier": "niche"
+    },
+    {
+     "name": "Temptress",
+     "tier": "niche"
+    },
+    {
+     "name": "Doppelganger",
+     "tier": "niche"
+    },
+    {
+     "name": "Innocent",
+     "tier": "niche"
+    },
+    {
+     "name": "Everyman",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thesis",
+    "Syllogism",
+    "Concession"
+   ]
+  },
+  {
+   "prompt": "Name a figure of speech found in poetry.",
+   "topic": "Poetry",
+   "answers": [
+    {
+     "name": "Metaphor",
+     "tier": "broad"
+    },
+    {
+     "name": "Simile",
+     "tier": "broad"
+    },
+    {
+     "name": "Personification",
+     "tier": "broad"
+    },
+    {
+     "name": "Hyperbole",
+     "tier": "broad"
+    },
+    {
+     "name": "Imagery",
+     "tier": "broad"
+    },
+    {
+     "name": "Apostrophe",
+     "tier": "medium"
+    },
+    {
+     "name": "Allusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Symbol",
+     "tier": "medium"
+    },
+    {
+     "name": "Oxymoron",
+     "tier": "medium"
+    },
+    {
+     "name": "Paradox",
+     "tier": "medium"
+    },
+    {
+     "name": "Conceit",
+     "tier": "medium"
+    },
+    {
+     "name": "Synecdoche",
+     "tier": "niche"
+    },
+    {
+     "name": "Metonymy",
+     "tier": "niche"
+    },
+    {
+     "name": "Synesthesia",
+     "tier": "niche"
+    },
+    {
+     "name": "Litotes",
+     "tier": "niche"
+    },
+    {
+     "name": "Zeugma",
+     "tier": "niche"
+    },
+    {
+     "name": "Kenning",
+     "tier": "niche"
+    },
+    {
+     "name": "Pathetic fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Metaphysical conceit",
+     "tier": "niche"
+    },
+    {
+     "name": "Epithet",
+     "tier": "niche"
+    },
+    {
+     "name": "Anthimeria",
+     "tier": "niche"
+    },
+    {
+     "name": "Prosopopoeia",
+     "tier": "niche"
+    },
+    {
+     "name": "Antithesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Volta",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thesis",
+    "Claim",
+    "Counterclaim"
+   ]
+  },
+  {
+   "prompt": "Name a novel by an author from Africa, Asia, or Latin America.",
+   "topic": "World Literature",
+   "answers": [
+    {
+     "name": "Things Fall Apart",
+     "tier": "broad"
+    },
+    {
+     "name": "One Hundred Years of Solitude",
+     "tier": "broad"
+    },
+    {
+     "name": "The Kite Runner",
+     "tier": "broad"
+    },
+    {
+     "name": "Americanah",
+     "tier": "broad"
+    },
+    {
+     "name": "Like Water for Chocolate",
+     "tier": "medium"
+    },
+    {
+     "name": "The House of the Spirits",
+     "tier": "medium"
+    },
+    {
+     "name": "Purple Hibiscus",
+     "tier": "medium"
+    },
+    {
+     "name": "Half of a Yellow Sun",
+     "tier": "medium"
+    },
+    {
+     "name": "The God of Small Things",
+     "tier": "medium"
+    },
+    {
+     "name": "Midnight's Children",
+     "tier": "medium"
+    },
+    {
+     "name": "Pedro Páramo",
+     "tier": "medium",
+     "aliases": [
+      "Pedro Paramo"
+     ]
+    },
+    {
+     "name": "Season of Migration to the North",
+     "tier": "niche"
+    },
+    {
+     "name": "Petals of Blood",
+     "tier": "niche"
+    },
+    {
+     "name": "Nervous Conditions",
+     "tier": "niche"
+    },
+    {
+     "name": "Love in the Time of Cholera",
+     "tier": "niche"
+    },
+    {
+     "name": "Chronicle of a Death Foretold",
+     "tier": "niche"
+    },
+    {
+     "name": "Kafka on the Shore",
+     "tier": "niche"
+    },
+    {
+     "name": "The Tale of Genji",
+     "tier": "niche"
+    },
+    {
+     "name": "Norwegian Wood",
+     "tier": "niche"
+    },
+    {
+     "name": "Snow Country",
+     "tier": "niche"
+    },
+    {
+     "name": "Arrow of God",
+     "tier": "niche"
+    },
+    {
+     "name": "A Fine Balance",
+     "tier": "niche"
+    },
+    {
+     "name": "The White Tiger",
+     "tier": "niche"
+    },
+    {
+     "name": "Disgrace",
+     "tier": "niche"
+    },
+    {
+     "name": "Cry, the Beloved Country",
+     "tier": "niche"
+    },
+    {
+     "name": "Palace Walk",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pride and Prejudice",
+    "Moby-Dick",
+    "The Great Gatsby"
+   ]
+  },
+  {
+   "prompt": "Name an American author of the 1800s.",
+   "topic": "Literary History",
+   "answers": [
+    {
+     "name": "Mark Twain",
+     "tier": "broad",
+     "aliases": [
+      "Twain"
+     ]
+    },
+    {
+     "name": "Edgar Allan Poe",
+     "tier": "broad",
+     "aliases": [
+      "Poe"
+     ]
+    },
+    {
+     "name": "Herman Melville",
+     "tier": "broad",
+     "aliases": [
+      "Melville"
+     ]
+    },
+    {
+     "name": "Nathaniel Hawthorne",
+     "tier": "broad",
+     "aliases": [
+      "Hawthorne"
+     ]
+    },
+    {
+     "name": "Walt Whitman",
+     "tier": "medium"
+    },
+    {
+     "name": "Emily Dickinson",
+     "tier": "medium"
+    },
+    {
+     "name": "Louisa May Alcott",
+     "tier": "medium",
+     "aliases": [
+      "Alcott"
+     ]
+    },
+    {
+     "name": "Harriet Beecher Stowe",
+     "tier": "medium",
+     "aliases": [
+      "Stowe"
+     ]
+    },
+    {
+     "name": "Henry David Thoreau",
+     "tier": "medium"
+    },
+    {
+     "name": "Ralph Waldo Emerson",
+     "tier": "medium"
+    },
+    {
+     "name": "Frederick Douglass",
+     "tier": "medium"
+    },
+    {
+     "name": "Washington Irving",
+     "tier": "niche",
+     "aliases": [
+      "Irving"
+     ]
+    },
+    {
+     "name": "James Fenimore Cooper",
+     "tier": "niche",
+     "aliases": [
+      "Cooper"
+     ]
+    },
+    {
+     "name": "Kate Chopin",
+     "tier": "niche",
+     "aliases": [
+      "Chopin"
+     ]
+    },
+    {
+     "name": "Henry James",
+     "tier": "niche"
+    },
+    {
+     "name": "Stephen Crane",
+     "tier": "niche",
+     "aliases": [
+      "Crane"
+     ]
+    },
+    {
+     "name": "Harriet Jacobs",
+     "tier": "niche",
+     "aliases": [
+      "Jacobs"
+     ]
+    },
+    {
+     "name": "Ambrose Bierce",
+     "tier": "niche"
+    },
+    {
+     "name": "Charles W. Chesnutt",
+     "tier": "niche",
+     "aliases": [
+      "Chesnutt"
+     ]
+    },
+    {
+     "name": "Sarah Orne Jewett",
+     "tier": "niche"
+    },
+    {
+     "name": "William Dean Howells",
+     "tier": "niche"
+    },
+    {
+     "name": "Rebecca Harding Davis",
+     "tier": "niche"
+    },
+    {
+     "name": "Henry Wadsworth Longfellow",
+     "tier": "niche",
+     "aliases": [
+      "Longfellow"
+     ]
+    },
+    {
+     "name": "Paul Laurence Dunbar",
+     "tier": "niche",
+     "aliases": [
+      "Dunbar"
+     ]
+    }
+   ],
+   "decoys": [
+    "F. Scott Fitzgerald",
+    "Ernest Hemingway",
+    "Toni Morrison"
+   ]
+  },
+  {
+   "prompt": "Name a 20th-century American novelist.",
+   "topic": "Literary History",
+   "answers": [
+    {
+     "name": "F. Scott Fitzgerald",
+     "tier": "broad",
+     "aliases": [
+      "Fitzgerald"
+     ]
+    },
+    {
+     "name": "Ernest Hemingway",
+     "tier": "broad",
+     "aliases": [
+      "Hemingway"
+     ]
+    },
+    {
+     "name": "John Steinbeck",
+     "tier": "broad",
+     "aliases": [
+      "Steinbeck"
+     ]
+    },
+    {
+     "name": "Harper Lee",
+     "tier": "broad"
+    },
+    {
+     "name": "William Faulkner",
+     "tier": "medium",
+     "aliases": [
+      "Faulkner"
+     ]
+    },
+    {
+     "name": "Toni Morrison",
+     "tier": "medium",
+     "aliases": [
+      "Morrison"
+     ]
+    },
+    {
+     "name": "J.D. Salinger",
+     "tier": "medium",
+     "aliases": [
+      "Salinger"
+     ]
+    },
+    {
+     "name": "Ray Bradbury",
+     "tier": "medium",
+     "aliases": [
+      "Bradbury"
+     ]
+    },
+    {
+     "name": "Ralph Ellison",
+     "tier": "medium",
+     "aliases": [
+      "Ellison"
+     ]
+    },
+    {
+     "name": "Kurt Vonnegut",
+     "tier": "medium",
+     "aliases": [
+      "Vonnegut"
+     ]
+    },
+    {
+     "name": "Zora Neale Hurston",
+     "tier": "niche"
+    },
+    {
+     "name": "Richard Wright",
+     "tier": "niche",
+     "aliases": [
+      "Wright"
+     ]
+    },
+    {
+     "name": "Flannery O'Connor",
+     "tier": "niche",
+     "aliases": [
+      "O'Connor"
+     ]
+    },
+    {
+     "name": "Cormac McCarthy",
+     "tier": "niche",
+     "aliases": [
+      "McCarthy"
+     ]
+    },
+    {
+     "name": "Philip Roth",
+     "tier": "niche",
+     "aliases": [
+      "Roth"
+     ]
+    },
+    {
+     "name": "Saul Bellow",
+     "tier": "niche",
+     "aliases": [
+      "Bellow"
+     ]
+    },
+    {
+     "name": "Sylvia Plath",
+     "tier": "niche"
+    },
+    {
+     "name": "Joseph Heller",
+     "tier": "niche",
+     "aliases": [
+      "Heller"
+     ]
+    },
+    {
+     "name": "James Baldwin",
+     "tier": "niche"
+    },
+    {
+     "name": "Willa Cather",
+     "tier": "niche",
+     "aliases": [
+      "Cather"
+     ]
+    },
+    {
+     "name": "Edith Wharton",
+     "tier": "niche",
+     "aliases": [
+      "Wharton"
+     ]
+    },
+    {
+     "name": "Thomas Pynchon",
+     "tier": "niche",
+     "aliases": [
+      "Pynchon"
+     ]
+    },
+    {
+     "name": "Don DeLillo",
+     "tier": "niche",
+     "aliases": [
+      "DeLillo"
+     ]
+    },
+    {
+     "name": "Alice Walker",
+     "tier": "niche",
+     "aliases": [
+      "Walker"
+     ]
+    },
+    {
+     "name": "Sinclair Lewis",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Charles Dickens",
+    "Jane Austen",
+    "Leo Tolstoy"
+   ]
+  },
+  {
+   "prompt": "Name a British author.",
+   "topic": "Literary History",
+   "answers": [
+    {
+     "name": "Charles Dickens",
+     "tier": "broad",
+     "aliases": [
+      "Dickens"
+     ]
+    },
+    {
+     "name": "Jane Austen",
+     "tier": "broad",
+     "aliases": [
+      "Austen"
+     ]
+    },
+    {
+     "name": "J.K. Rowling",
+     "tier": "broad",
+     "aliases": [
+      "Rowling"
+     ]
+    },
+    {
+     "name": "George Orwell",
+     "tier": "broad",
+     "aliases": [
+      "Orwell"
+     ]
+    },
+    {
+     "name": "William Shakespeare",
+     "tier": "broad"
+    },
+    {
+     "name": "Mary Shelley",
+     "tier": "medium"
+    },
+    {
+     "name": "Charlotte Brontë",
+     "tier": "medium",
+     "aliases": [
+      "Charlotte Bronte"
+     ]
+    },
+    {
+     "name": "Emily Brontë",
+     "tier": "medium",
+     "aliases": [
+      "Emily Bronte"
+     ]
+    },
+    {
+     "name": "Virginia Woolf",
+     "tier": "medium",
+     "aliases": [
+      "Woolf"
+     ]
+    },
+    {
+     "name": "Thomas Hardy",
+     "tier": "medium",
+     "aliases": [
+      "Hardy"
+     ]
+    },
+    {
+     "name": "Oscar Wilde",
+     "tier": "medium"
+    },
+    {
+     "name": "Agatha Christie",
+     "tier": "medium",
+     "aliases": [
+      "Christie"
+     ]
+    },
+    {
+     "name": "George Eliot",
+     "tier": "niche"
+    },
+    {
+     "name": "Joseph Conrad",
+     "tier": "niche",
+     "aliases": [
+      "Conrad"
+     ]
+    },
+    {
+     "name": "E.M. Forster",
+     "tier": "niche",
+     "aliases": [
+      "Forster"
+     ]
+    },
+    {
+     "name": "Aldous Huxley",
+     "tier": "niche",
+     "aliases": [
+      "Huxley"
+     ]
+    },
+    {
+     "name": "Evelyn Waugh",
+     "tier": "niche",
+     "aliases": [
+      "Waugh"
+     ]
+    },
+    {
+     "name": "Kazuo Ishiguro",
+     "tier": "niche",
+     "aliases": [
+      "Ishiguro"
+     ]
+    },
+    {
+     "name": "Zadie Smith",
+     "tier": "niche"
+    },
+    {
+     "name": "Ian McEwan",
+     "tier": "niche",
+     "aliases": [
+      "McEwan"
+     ]
+    },
+    {
+     "name": "Graham Greene",
+     "tier": "niche"
+    },
+    {
+     "name": "D.H. Lawrence",
+     "tier": "niche"
+    },
+    {
+     "name": "Daniel Defoe",
+     "tier": "niche",
+     "aliases": [
+      "Defoe"
+     ]
+    },
+    {
+     "name": "Henry Fielding",
+     "tier": "niche"
+    },
+    {
+     "name": "Samuel Richardson",
+     "tier": "niche"
+    },
+    {
+     "name": "Laurence Sterne",
+     "tier": "niche"
+    },
+    {
+     "name": "Doris Lessing",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mark Twain",
+    "Herman Melville",
+    "Toni Morrison"
+   ]
+  },
+  {
+   "prompt": "Name a setting element or way setting functions.",
+   "topic": "Setting",
+   "answers": [
+    {
+     "name": "Time",
+     "tier": "broad"
+    },
+    {
+     "name": "Place",
+     "tier": "broad"
+    },
+    {
+     "name": "Mood",
+     "tier": "broad"
+    },
+    {
+     "name": "Atmosphere",
+     "tier": "broad"
+    },
+    {
+     "name": "Historical context",
+     "tier": "medium"
+    },
+    {
+     "name": "Social setting",
+     "tier": "medium"
+    },
+    {
+     "name": "Weather",
+     "tier": "medium"
+    },
+    {
+     "name": "Backdrop",
+     "tier": "medium"
+    },
+    {
+     "name": "Symbolic setting",
+     "tier": "medium"
+    },
+    {
+     "name": "Setting as antagonist",
+     "tier": "niche"
+    },
+    {
+     "name": "Microcosm",
+     "tier": "niche"
+    },
+    {
+     "name": "Pathetic fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Integral setting",
+     "tier": "niche"
+    },
+    {
+     "name": "Liminal space",
+     "tier": "niche"
+    },
+    {
+     "name": "Pastoral",
+     "tier": "niche"
+    },
+    {
+     "name": "Locus amoenus",
+     "tier": "niche"
+    },
+    {
+     "name": "Wasteland",
+     "tier": "niche"
+    },
+    {
+     "name": "Regionalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Local color",
+     "tier": "niche"
+    },
+    {
+     "name": "Chronotope",
+     "tier": "niche"
+    },
+    {
+     "name": "Utopia",
+     "tier": "niche"
+    },
+    {
+     "name": "Dystopia",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thesis",
+    "Hook",
+    "Rebuttal"
+   ]
+  },
+  {
+   "prompt": "Name a word to describe the mood of a text.",
+   "topic": "Setting",
+   "answers": [
+    {
+     "name": "Happy",
+     "tier": "broad"
+    },
+    {
+     "name": "Sad",
+     "tier": "broad"
+    },
+    {
+     "name": "Scary",
+     "tier": "broad"
+    },
+    {
+     "name": "Tense",
+     "tier": "broad"
+    },
+    {
+     "name": "Peaceful",
+     "tier": "broad"
+    },
+    {
+     "name": "Gloomy",
+     "tier": "medium"
+    },
+    {
+     "name": "Suspenseful",
+     "tier": "medium"
+    },
+    {
+     "name": "Joyful",
+     "tier": "medium"
+    },
+    {
+     "name": "Mysterious",
+     "tier": "medium"
+    },
+    {
+     "name": "Romantic",
+     "tier": "medium"
+    },
+    {
+     "name": "Eerie",
+     "tier": "medium"
+    },
+    {
+     "name": "Hopeful",
+     "tier": "medium"
+    },
+    {
+     "name": "Melancholic",
+     "tier": "niche"
+    },
+    {
+     "name": "Ominous",
+     "tier": "niche"
+    },
+    {
+     "name": "Foreboding",
+     "tier": "niche"
+    },
+    {
+     "name": "Whimsical",
+     "tier": "niche"
+    },
+    {
+     "name": "Desolate",
+     "tier": "niche"
+    },
+    {
+     "name": "Nostalgic",
+     "tier": "niche"
+    },
+    {
+     "name": "Somber",
+     "tier": "niche"
+    },
+    {
+     "name": "Idyllic",
+     "tier": "niche"
+    },
+    {
+     "name": "Claustrophobic",
+     "tier": "niche"
+    },
+    {
+     "name": "Surreal",
+     "tier": "niche"
+    },
+    {
+     "name": "Macabre",
+     "tier": "niche"
+    },
+    {
+     "name": "Bittersweet",
+     "tier": "niche"
+    },
+    {
+     "name": "Elegiac",
+     "tier": "niche"
+    },
+    {
+     "name": "Menacing",
+     "tier": "niche"
+    },
+    {
+     "name": "Serene",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Iambic",
+    "Couplet",
+    "Footnote"
+   ]
+  },
+  {
+   "prompt": "Name a type of novel.",
+   "topic": "Genre",
+   "answers": [
+    {
+     "name": "Romance",
+     "tier": "broad"
+    },
+    {
+     "name": "Mystery",
+     "tier": "broad"
+    },
+    {
+     "name": "Science fiction",
+     "tier": "broad"
+    },
+    {
+     "name": "Fantasy",
+     "tier": "broad"
+    },
+    {
+     "name": "Historical fiction",
+     "tier": "broad"
+    },
+    {
+     "name": "Bildungsroman",
+     "tier": "medium",
+     "aliases": [
+      "coming-of-age novel"
+     ]
+    },
+    {
+     "name": "Epistolary novel",
+     "tier": "medium"
+    },
+    {
+     "name": "Gothic novel",
+     "tier": "medium"
+    },
+    {
+     "name": "Dystopian novel",
+     "tier": "medium"
+    },
+    {
+     "name": "Picaresque",
+     "tier": "medium"
+    },
+    {
+     "name": "Satire",
+     "tier": "medium"
+    },
+    {
+     "name": "Roman à clef",
+     "tier": "niche"
+    },
+    {
+     "name": "Künstlerroman",
+     "tier": "niche"
+    },
+    {
+     "name": "Novel of manners",
+     "tier": "niche"
+    },
+    {
+     "name": "Psychological novel",
+     "tier": "niche"
+    },
+    {
+     "name": "Metafiction",
+     "tier": "niche"
+    },
+    {
+     "name": "Magical realism",
+     "tier": "niche"
+    },
+    {
+     "name": "Allegory",
+     "tier": "niche"
+    },
+    {
+     "name": "Novella",
+     "tier": "niche"
+    },
+    {
+     "name": "Graphic novel",
+     "tier": "niche"
+    },
+    {
+     "name": "Verse novel",
+     "tier": "niche"
+    },
+    {
+     "name": "Social protest novel",
+     "tier": "niche"
+    },
+    {
+     "name": "Campus novel",
+     "tier": "niche"
+    },
+    {
+     "name": "Utopian novel",
+     "tier": "niche"
+    },
+    {
+     "name": "Picaresque novel",
+     "tier": "niche"
+    },
+    {
+     "name": "Philosophical novel",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sonnet",
+    "Villanelle",
+    "Ode"
+   ]
+  },
+  {
+   "prompt": "Name an allegory or a work with heavy allegory.",
+   "topic": "Literary Devices",
+   "answers": [
+    {
+     "name": "Animal Farm",
+     "tier": "broad"
+    },
+    {
+     "name": "Lord of the Flies",
+     "tier": "broad"
+    },
+    {
+     "name": "The Pilgrim's Progress",
+     "tier": "broad"
+    },
+    {
+     "name": "The Allegory of the Cave",
+     "tier": "medium"
+    },
+    {
+     "name": "Everyman",
+     "tier": "medium"
+    },
+    {
+     "name": "The Faerie Queene",
+     "tier": "medium"
+    },
+    {
+     "name": "The Crucible",
+     "tier": "medium"
+    },
+    {
+     "name": "The Divine Comedy",
+     "tier": "medium"
+    },
+    {
+     "name": "Young Goodman Brown",
+     "tier": "niche"
+    },
+    {
+     "name": "Gulliver's Travels",
+     "tier": "niche"
+    },
+    {
+     "name": "The Chronicles of Narnia",
+     "tier": "niche"
+    },
+    {
+     "name": "Moby-Dick",
+     "tier": "niche"
+    },
+    {
+     "name": "The Masque of the Red Death",
+     "tier": "niche"
+    },
+    {
+     "name": "Watership Down",
+     "tier": "niche"
+    },
+    {
+     "name": "Candide",
+     "tier": "niche"
+    },
+    {
+     "name": "Piers Plowman",
+     "tier": "niche"
+    },
+    {
+     "name": "The Little Prince",
+     "tier": "niche"
+    },
+    {
+     "name": "Life of Pi",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhinoceros",
+     "tier": "niche"
+    },
+    {
+     "name": "The Lottery",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pride and Prejudice",
+    "Persuasion",
+    "Emma"
+   ]
+  },
+  {
+   "prompt": "Name a type of poem defined by its subject or purpose.",
+   "topic": "Poetry",
+   "answers": [
+    {
+     "name": "Elegy",
+     "tier": "broad"
+    },
+    {
+     "name": "Ode",
+     "tier": "broad"
+    },
+    {
+     "name": "Love poem",
+     "tier": "broad"
+    },
+    {
+     "name": "Ballad",
+     "tier": "broad"
+    },
+    {
+     "name": "Epic",
+     "tier": "medium"
+    },
+    {
+     "name": "Lyric",
+     "tier": "medium"
+    },
+    {
+     "name": "Narrative poem",
+     "tier": "medium"
+    },
+    {
+     "name": "Pastoral",
+     "tier": "medium"
+    },
+    {
+     "name": "Dramatic monologue",
+     "tier": "medium"
+    },
+    {
+     "name": "Aubade",
+     "tier": "medium"
+    },
+    {
+     "name": "Epithalamium",
+     "tier": "niche"
+    },
+    {
+     "name": "Eclogue",
+     "tier": "niche"
+    },
+    {
+     "name": "Georgic",
+     "tier": "niche"
+    },
+    {
+     "name": "Panegyric",
+     "tier": "niche"
+    },
+    {
+     "name": "Encomium",
+     "tier": "niche"
+    },
+    {
+     "name": "Threnody",
+     "tier": "niche"
+    },
+    {
+     "name": "Dirge",
+     "tier": "niche"
+    },
+    {
+     "name": "Epigram",
+     "tier": "niche"
+    },
+    {
+     "name": "Epitaph",
+     "tier": "niche"
+    },
+    {
+     "name": "Ars poetica",
+     "tier": "niche"
+    },
+    {
+     "name": "Carpe diem poem",
+     "tier": "niche"
+    },
+    {
+     "name": "Ekphrastic poem",
+     "tier": "niche"
+    },
+    {
+     "name": "Nocturne",
+     "tier": "niche"
+    },
+    {
+     "name": "Prothalamion",
+     "tier": "niche"
+    },
+    {
+     "name": "Psalm",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thesis",
+    "Rebuttal",
+    "Syllogism"
+   ]
+  },
+  {
+   "prompt": "Name a classical Greek or Roman author.",
+   "topic": "World Literature",
+   "answers": [
+    {
+     "name": "Homer",
+     "tier": "broad"
+    },
+    {
+     "name": "Sophocles",
+     "tier": "broad"
+    },
+    {
+     "name": "Plato",
+     "tier": "broad"
+    },
+    {
+     "name": "Virgil",
+     "tier": "broad"
+    },
+    {
+     "name": "Aristotle",
+     "tier": "medium"
+    },
+    {
+     "name": "Euripides",
+     "tier": "medium"
+    },
+    {
+     "name": "Aeschylus",
+     "tier": "medium"
+    },
+    {
+     "name": "Ovid",
+     "tier": "medium"
+    },
+    {
+     "name": "Sappho",
+     "tier": "medium"
+    },
+    {
+     "name": "Aristophanes",
+     "tier": "niche"
+    },
+    {
+     "name": "Horace",
+     "tier": "niche"
+    },
+    {
+     "name": "Catullus",
+     "tier": "niche"
+    },
+    {
+     "name": "Hesiod",
+     "tier": "niche"
+    },
+    {
+     "name": "Pindar",
+     "tier": "niche"
+    },
+    {
+     "name": "Lucretius",
+     "tier": "niche"
+    },
+    {
+     "name": "Seneca",
+     "tier": "niche"
+    },
+    {
+     "name": "Juvenal",
+     "tier": "niche"
+    },
+    {
+     "name": "Plautus",
+     "tier": "niche"
+    },
+    {
+     "name": "Terence",
+     "tier": "niche"
+    },
+    {
+     "name": "Apuleius",
+     "tier": "niche"
+    },
+    {
+     "name": "Petronius",
+     "tier": "niche"
+    },
+    {
+     "name": "Herodotus",
+     "tier": "niche"
+    },
+    {
+     "name": "Thucydides",
+     "tier": "niche"
+    },
+    {
+     "name": "Cicero",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Dante",
+    "Chaucer",
+    "Milton"
+   ]
+  },
+  {
+   "prompt": "Name a famous opening line's book or a famous first line.",
+   "topic": "Prose Fiction",
+   "answers": [
+    {
+     "name": "Call me Ishmael",
+     "tier": "broad"
+    },
+    {
+     "name": "It was the best of times, it was the worst of times",
+     "tier": "broad"
+    },
+    {
+     "name": "A Tale of Two Cities",
+     "tier": "broad"
+    },
+    {
+     "name": "Moby-Dick",
+     "tier": "broad"
+    },
+    {
+     "name": "It is a truth universally acknowledged",
+     "tier": "medium"
+    },
+    {
+     "name": "Pride and Prejudice",
+     "tier": "medium"
+    },
+    {
+     "name": "All happy families are alike",
+     "tier": "medium"
+    },
+    {
+     "name": "Anna Karenina",
+     "tier": "medium"
+    },
+    {
+     "name": "It was a bright cold day in April",
+     "tier": "medium"
+    },
+    {
+     "name": "In my younger and more vulnerable years",
+     "tier": "niche"
+    },
+    {
+     "name": "Many years later, as he faced the firing squad",
+     "tier": "niche"
+    },
+    {
+     "name": "Mrs. Dalloway said she would buy the flowers herself",
+     "tier": "niche"
+    },
+    {
+     "name": "Stately, plump Buck Mulligan",
+     "tier": "niche"
+    },
+    {
+     "name": "124 was spiteful",
+     "tier": "niche"
+    },
+    {
+     "name": "Happy families are all alike",
+     "tier": "niche"
+    },
+    {
+     "name": "Last night I dreamt I went to Manderley again",
+     "tier": "niche"
+    },
+    {
+     "name": "Lolita, light of my life",
+     "tier": "niche"
+    },
+    {
+     "name": "Ships at a distance have every man's wish on board",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "To be or not to be",
+    "Four score and seven years ago",
+    "I have a dream"
+   ]
+  },
+  {
+   "prompt": "Name a woman novelist from before 1950.",
+   "topic": "Literary History",
+   "answers": [
+    {
+     "name": "Jane Austen",
+     "tier": "broad"
+    },
+    {
+     "name": "Mary Shelley",
+     "tier": "broad"
+    },
+    {
+     "name": "Virginia Woolf",
+     "tier": "broad"
+    },
+    {
+     "name": "Louisa May Alcott",
+     "tier": "broad"
+    },
+    {
+     "name": "Charlotte Brontë",
+     "tier": "medium"
+    },
+    {
+     "name": "Emily Brontë",
+     "tier": "medium"
+    },
+    {
+     "name": "George Eliot",
+     "tier": "medium"
+    },
+    {
+     "name": "Edith Wharton",
+     "tier": "medium"
+    },
+    {
+     "name": "Zora Neale Hurston",
+     "tier": "medium"
+    },
+    {
+     "name": "Willa Cather",
+     "tier": "medium"
+    },
+    {
+     "name": "Anne Brontë",
+     "tier": "niche",
+     "aliases": [
+      "Anne Bronte"
+     ]
+    },
+    {
+     "name": "Elizabeth Gaskell",
+     "tier": "niche",
+     "aliases": [
+      "Gaskell"
+     ]
+    },
+    {
+     "name": "Kate Chopin",
+     "tier": "niche"
+    },
+    {
+     "name": "Frances Burney",
+     "tier": "niche",
+     "aliases": [
+      "Fanny Burney"
+     ]
+    },
+    {
+     "name": "Mary Wollstonecraft",
+     "tier": "niche"
+    },
+    {
+     "name": "Nella Larsen",
+     "tier": "niche"
+    },
+    {
+     "name": "Jean Rhys",
+     "tier": "niche"
+    },
+    {
+     "name": "Daphne du Maurier",
+     "tier": "niche"
+    },
+    {
+     "name": "Pearl S. Buck",
+     "tier": "niche"
+    },
+    {
+     "name": "Margaret Mitchell",
+     "tier": "niche"
+    },
+    {
+     "name": "Ann Radcliffe",
+     "tier": "niche"
+    },
+    {
+     "name": "Gertrude Stein",
+     "tier": "niche"
+    },
+    {
+     "name": "Murasaki Shikibu",
+     "tier": "niche"
+    },
+    {
+     "name": "Carson McCullers",
+     "tier": "niche"
+    },
+    {
+     "name": "Djuna Barnes",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Toni Morrison",
+    "Margaret Atwood",
+    "Zadie Smith"
+   ]
+  },
+  {
+   "prompt": "Name a literary prize or award.",
+   "topic": "Literary History",
+   "answers": [
+    {
+     "name": "Pulitzer Prize",
+     "tier": "broad",
+     "aliases": [
+      "Pulitzer"
+     ]
+    },
+    {
+     "name": "Nobel Prize in Literature",
+     "tier": "broad",
+     "aliases": [
+      "Nobel Prize"
+     ]
+    },
+    {
+     "name": "National Book Award",
+     "tier": "broad"
+    },
+    {
+     "name": "Booker Prize",
+     "tier": "medium",
+     "aliases": [
+      "Man Booker"
+     ]
+    },
+    {
+     "name": "Newbery Medal",
+     "tier": "medium"
+    },
+    {
+     "name": "Hugo Award",
+     "tier": "medium"
+    },
+    {
+     "name": "Caldecott Medal",
+     "tier": "medium"
+    },
+    {
+     "name": "Nebula Award",
+     "tier": "niche"
+    },
+    {
+     "name": "PEN/Faulkner Award",
+     "tier": "niche"
+    },
+    {
+     "name": "Edgar Award",
+     "tier": "niche"
+    },
+    {
+     "name": "Costa Book Award",
+     "tier": "niche"
+    },
+    {
+     "name": "Women's Prize for Fiction",
+     "tier": "niche"
+    },
+    {
+     "name": "International Booker Prize",
+     "tier": "niche"
+    },
+    {
+     "name": "Prix Goncourt",
+     "tier": "niche"
+    },
+    {
+     "name": "Cervantes Prize",
+     "tier": "niche"
+    },
+    {
+     "name": "National Book Critics Circle Award",
+     "tier": "niche"
+    },
+    {
+     "name": "Printz Award",
+     "tier": "niche"
+    },
+    {
+     "name": "Coretta Scott King Award",
+     "tier": "niche"
+    },
+    {
+     "name": "Bollingen Prize",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Oscar",
+    "Grammy",
+    "Emmy"
+   ]
+  },
+  {
+   "prompt": "Name a technique for close reading a passage.",
+   "topic": "Analysis",
+   "answers": [
+    {
+     "name": "Annotation",
+     "tier": "broad"
+    },
+    {
+     "name": "Diction",
+     "tier": "broad"
+    },
+    {
+     "name": "Imagery",
+     "tier": "broad"
+    },
+    {
+     "name": "Tone",
+     "tier": "broad"
+    },
+    {
+     "name": "Syntax",
+     "tier": "broad"
+    },
+    {
+     "name": "Figurative language",
+     "tier": "medium"
+    },
+    {
+     "name": "Point of view",
+     "tier": "medium"
+    },
+    {
+     "name": "Shifts",
+     "tier": "medium"
+    },
+    {
+     "name": "Detail",
+     "tier": "medium"
+    },
+    {
+     "name": "Selection of detail",
+     "tier": "medium"
+    },
+    {
+     "name": "Structure",
+     "tier": "medium"
+    },
+    {
+     "name": "Juxtaposition",
+     "tier": "niche"
+    },
+    {
+     "name": "Contrast",
+     "tier": "niche"
+    },
+    {
+     "name": "Motif tracking",
+     "tier": "niche"
+    },
+    {
+     "name": "Ambiguity",
+     "tier": "niche"
+    },
+    {
+     "name": "Connotation",
+     "tier": "niche"
+    },
+    {
+     "name": "Word choice",
+     "tier": "niche"
+    },
+    {
+     "name": "Sentence length",
+     "tier": "niche"
+    },
+    {
+     "name": "Pacing",
+     "tier": "niche"
+    },
+    {
+     "name": "Repetition",
+     "tier": "niche"
+    },
+    {
+     "name": "Punctuation",
+     "tier": "niche"
+    },
+    {
+     "name": "Narrative distance",
+     "tier": "niche"
+    },
+    {
+     "name": "Characterization methods",
+     "tier": "niche"
+    },
+    {
+     "name": "Paraphrase",
+     "tier": "niche"
+    },
+    {
+     "name": "Scansion",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Statistics",
+    "Expert testimony",
+    "Survey data"
+   ]
+  },
+  {
+   "prompt": "Name a method of characterization.",
+   "topic": "Character",
+   "answers": [
+    {
+     "name": "Dialogue",
+     "tier": "broad"
+    },
+    {
+     "name": "Actions",
+     "tier": "broad"
+    },
+    {
+     "name": "Appearance",
+     "tier": "broad"
+    },
+    {
+     "name": "Thoughts",
+     "tier": "broad"
+    },
+    {
+     "name": "Direct characterization",
+     "tier": "medium"
+    },
+    {
+     "name": "Indirect characterization",
+     "tier": "medium"
+    },
+    {
+     "name": "Other characters' reactions",
+     "tier": "medium"
+    },
+    {
+     "name": "Speech",
+     "tier": "medium"
+    },
+    {
+     "name": "STEAL",
+     "tier": "medium"
+    },
+    {
+     "name": "Name symbolism",
+     "tier": "niche"
+    },
+    {
+     "name": "Foil comparison",
+     "tier": "niche"
+    },
+    {
+     "name": "Setting association",
+     "tier": "niche"
+    },
+    {
+     "name": "Interior monologue",
+     "tier": "niche"
+    },
+    {
+     "name": "Free indirect discourse",
+     "tier": "niche"
+    },
+    {
+     "name": "Effect on others",
+     "tier": "niche"
+    },
+    {
+     "name": "Backstory",
+     "tier": "niche"
+    },
+    {
+     "name": "Epithet",
+     "tier": "niche"
+    },
+    {
+     "name": "Gesture",
+     "tier": "niche"
+    },
+    {
+     "name": "Dramatic irony",
+     "tier": "niche"
+    },
+    {
+     "name": "Unreliable self-description",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Footnote",
+    "Thesis",
+    "Statistics"
+   ]
+  },
+  {
+   "prompt": "Name a famous fictional setting.",
+   "topic": "Setting",
+   "answers": [
+    {
+     "name": "Hogwarts",
+     "tier": "broad"
+    },
+    {
+     "name": "Narnia",
+     "tier": "broad"
+    },
+    {
+     "name": "Middle-earth",
+     "tier": "broad"
+    },
+    {
+     "name": "Maycomb",
+     "tier": "broad"
+    },
+    {
+     "name": "West Egg",
+     "tier": "broad"
+    },
+    {
+     "name": "Wonderland",
+     "tier": "medium"
+    },
+    {
+     "name": "Neverland",
+     "tier": "medium"
+    },
+    {
+     "name": "Oz",
+     "tier": "medium"
+    },
+    {
+     "name": "Panem",
+     "tier": "medium"
+    },
+    {
+     "name": "Yoknapatawpha County",
+     "tier": "medium"
+    },
+    {
+     "name": "Thornfield Hall",
+     "tier": "medium"
+    },
+    {
+     "name": "Wuthering Heights",
+     "tier": "medium"
+    },
+    {
+     "name": "Macondo",
+     "tier": "niche"
+    },
+    {
+     "name": "Pemberley",
+     "tier": "niche"
+    },
+    {
+     "name": "Manderley",
+     "tier": "niche"
+    },
+    {
+     "name": "Airstrip One",
+     "tier": "niche"
+    },
+    {
+     "name": "Lilliput",
+     "tier": "niche"
+    },
+    {
+     "name": "Brobdingnag",
+     "tier": "niche"
+    },
+    {
+     "name": "Satis House",
+     "tier": "niche"
+    },
+    {
+     "name": "Toad Hall",
+     "tier": "niche"
+    },
+    {
+     "name": "Gormenghast",
+     "tier": "niche"
+    },
+    {
+     "name": "Earthsea",
+     "tier": "niche"
+    },
+    {
+     "name": "Winesburg, Ohio",
+     "tier": "niche"
+    },
+    {
+     "name": "Sweet Home",
+     "tier": "niche"
+    },
+    {
+     "name": "Eatonville",
+     "tier": "niche"
+    },
+    {
+     "name": "Barsetshire",
+     "tier": "niche"
+    },
+    {
+     "name": "Elsinore",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gettysburg",
+    "Philadelphia",
+    "Concord"
+   ]
+  },
+  {
+   "prompt": "Name a structural element of a book or long poem.",
+   "topic": "Structure",
+   "answers": [
+    {
+     "name": "Chapter",
+     "tier": "broad"
+    },
+    {
+     "name": "Prologue",
+     "tier": "broad"
+    },
+    {
+     "name": "Epilogue",
+     "tier": "broad"
+    },
+    {
+     "name": "Preface",
+     "tier": "broad"
+    },
+    {
+     "name": "Stanza",
+     "tier": "broad"
+    },
+    {
+     "name": "Canto",
+     "tier": "medium"
+    },
+    {
+     "name": "Book",
+     "tier": "medium"
+    },
+    {
+     "name": "Part",
+     "tier": "medium"
+    },
+    {
+     "name": "Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Interlude",
+     "tier": "medium"
+    },
+    {
+     "name": "Afterword",
+     "tier": "medium"
+    },
+    {
+     "name": "Frontispiece",
+     "tier": "niche"
+    },
+    {
+     "name": "Epigraph",
+     "tier": "niche"
+    },
+    {
+     "name": "Dedication",
+     "tier": "niche"
+    },
+    {
+     "name": "Foreword",
+     "tier": "niche"
+    },
+    {
+     "name": "Appendix",
+     "tier": "niche"
+    },
+    {
+     "name": "Frame story",
+     "tier": "niche"
+    },
+    {
+     "name": "Coda",
+     "tier": "niche"
+    },
+    {
+     "name": "Envoi",
+     "tier": "niche"
+    },
+    {
+     "name": "Proem",
+     "tier": "niche"
+    },
+    {
+     "name": "Volta",
+     "tier": "niche"
+    },
+    {
+     "name": "Refrain",
+     "tier": "niche"
+    },
+    {
+     "name": "Section break",
+     "tier": "niche"
+    },
+    {
+     "name": "Postscript",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thesis",
+    "Body paragraph",
+    "Works cited"
+   ]
+  },
+  {
+   "prompt": "Name a fable, fairy tale or folktale.",
+   "topic": "World Literature",
+   "answers": [
+    {
+     "name": "Cinderella",
+     "tier": "broad"
+    },
+    {
+     "name": "Snow White",
+     "tier": "broad"
+    },
+    {
+     "name": "Little Red Riding Hood",
+     "tier": "broad"
+    },
+    {
+     "name": "The Tortoise and the Hare",
+     "tier": "broad"
+    },
+    {
+     "name": "Hansel and Gretel",
+     "tier": "broad"
+    },
+    {
+     "name": "The Boy Who Cried Wolf",
+     "tier": "medium"
+    },
+    {
+     "name": "Rumpelstiltskin",
+     "tier": "medium"
+    },
+    {
+     "name": "Jack and the Beanstalk",
+     "tier": "medium"
+    },
+    {
+     "name": "Rapunzel",
+     "tier": "medium"
+    },
+    {
+     "name": "Sleeping Beauty",
+     "tier": "medium"
+    },
+    {
+     "name": "The Ugly Duckling",
+     "tier": "medium"
+    },
+    {
+     "name": "The Little Mermaid",
+     "tier": "niche"
+    },
+    {
+     "name": "The Snow Queen",
+     "tier": "niche"
+    },
+    {
+     "name": "The Emperor's New Clothes",
+     "tier": "niche"
+    },
+    {
+     "name": "Bluebeard",
+     "tier": "niche"
+    },
+    {
+     "name": "The Pied Piper of Hamelin",
+     "tier": "niche"
+    },
+    {
+     "name": "Anansi",
+     "tier": "niche"
+    },
+    {
+     "name": "Br'er Rabbit",
+     "tier": "niche"
+    },
+    {
+     "name": "The Fox and the Grapes",
+     "tier": "niche"
+    },
+    {
+     "name": "The Ant and the Grasshopper",
+     "tier": "niche"
+    },
+    {
+     "name": "Puss in Boots",
+     "tier": "niche"
+    },
+    {
+     "name": "The Twelve Dancing Princesses",
+     "tier": "niche"
+    },
+    {
+     "name": "Beauty and the Beast",
+     "tier": "niche"
+    },
+    {
+     "name": "The Frog Prince",
+     "tier": "niche"
+    },
+    {
+     "name": "Baba Yaga",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "The Raven",
+    "Ozymandias",
+    "Beowulf"
+   ]
+  },
+  {
+   "prompt": "Name a famous fictional detective or mystery writer.",
+   "topic": "Genre",
+   "answers": [
+    {
+     "name": "Sherlock Holmes",
+     "tier": "broad"
+    },
+    {
+     "name": "Agatha Christie",
+     "tier": "broad"
+    },
+    {
+     "name": "Hercule Poirot",
+     "tier": "broad"
+    },
+    {
+     "name": "Nancy Drew",
+     "tier": "broad"
+    },
+    {
+     "name": "Miss Marple",
+     "tier": "medium"
+    },
+    {
+     "name": "Arthur Conan Doyle",
+     "tier": "medium"
+    },
+    {
+     "name": "Edgar Allan Poe",
+     "tier": "medium"
+    },
+    {
+     "name": "Sam Spade",
+     "tier": "medium"
+    },
+    {
+     "name": "Philip Marlowe",
+     "tier": "medium"
+    },
+    {
+     "name": "C. Auguste Dupin",
+     "tier": "niche"
+    },
+    {
+     "name": "Dashiell Hammett",
+     "tier": "niche"
+    },
+    {
+     "name": "Raymond Chandler",
+     "tier": "niche"
+    },
+    {
+     "name": "Dorothy L. Sayers",
+     "tier": "niche"
+    },
+    {
+     "name": "Lord Peter Wimsey",
+     "tier": "niche"
+    },
+    {
+     "name": "Father Brown",
+     "tier": "niche"
+    },
+    {
+     "name": "G.K. Chesterton",
+     "tier": "niche"
+    },
+    {
+     "name": "Nero Wolfe",
+     "tier": "niche"
+    },
+    {
+     "name": "Lisbeth Salander",
+     "tier": "niche"
+    },
+    {
+     "name": "Easy Rawlins",
+     "tier": "niche"
+    },
+    {
+     "name": "Walter Mosley",
+     "tier": "niche"
+    },
+    {
+     "name": "Precious Ramotswe",
+     "tier": "niche"
+    },
+    {
+     "name": "Kinsey Millhone",
+     "tier": "niche"
+    },
+    {
+     "name": "Tana French",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Atticus Finch",
+    "Holden Caulfield",
+    "Jay Gatsby"
+   ]
+  }
+ ],
+ "decoys": [
+  "Photosynthesis",
+  "Derivative",
+  "Federalism",
+  "Molarity",
+  "Ethos",
+  "Logos",
+  "Straw man",
+  "Syllogism",
+  "MLA",
+  "Thesis statement",
+  "Ad hominem",
+  "Synthesis essay"
+ ]
+}

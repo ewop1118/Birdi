@@ -1,6 +1,6 @@
 # Birdi
 
-Birdi is a 16-bit study game with five sports: Football, Basketball, Baseball, Soccer and Golf. You get a prompt, name an answer, and your play gains more ground the more niche your answer is. It runs as plain HTML, CSS and JavaScript, so you can host it on GitHub Pages with no build step.
+Birdi is a 16-bit study game with five sports: Football, Basketball, Baseball, Soccer and Golf. You pick General Knowledge or a school class, get a prompt, name an answer, and your play gains more ground the more niche your answer is. It runs as plain HTML, CSS and JavaScript, so you can host it on GitHub Pages with no build step.
 
 ## Files
 
@@ -11,12 +11,13 @@ css/themes.css      page colours for each theme
 js/storage.js       localStorage wrapper (try/catch) and date helpers
 js/audio.js         chiptune sound effects (Web Audio)
 js/themes.js        theme definitions: Retro, Christmas, Halloween
-js/data.js          prompt loading, answer matching, daily and practice decks
+js/data.js          subject/question loading, answer matching, suggestions, daily and practice decks
 js/game.js          the 5 sports' rules and the Game class
 js/badges.js        badges and lifetime stats
 js/render.js        the pixel canvas: field, sprites, animations
 js/ui.js            screens, setup, input, results, profile, trophies
-data/prompts.json   the prompt bank
+data/subjects.json  General Knowledge plus every category and class (the one config file)
+data/questions/     one question bank per class, e.g. biology.json, plus general.json
 ```
 
 ## Run it locally
@@ -25,50 +26,69 @@ data/prompts.json   the prompt bank
 python3 -m http.server 8080
 ```
 
-Then open http://localhost:8080. Opening index.html directly won't work, because the prompts are loaded with `fetch`.
+Then open http://localhost:8080. Opening index.html directly won't work, because the questions are loaded with `fetch`.
 
 ## Deploy to GitHub Pages
 
 Push the folder to a repository. Then go to Settings → Pages and choose "Deploy from branch", using `main` and `/ (root)`.
 
-## Add a prompt
+## Subjects and classes
 
-Add an object to `data/prompts.json`:
+`data/subjects.json` lists General Knowledge and every category with its classes:
 
 ```json
 {
-  "id": "sci-planets",
-  "area": "Science",
-  "subject": "Astronomy",
-  "prompt": "Name a planet or dwarf planet.",
-  "answers": [
-    { "name": "Mars", "tier": "broad" },
-    { "name": "Neptune", "tier": "medium" },
-    { "name": "Haumea", "tier": "niche", "aliases": ["haumea dwarf planet"] }
+  "general": { "id": "general", "name": "General Knowledge", "blurb": "...", "file": "data/questions/general.json" },
+  "categories": [
+    { "id": "science", "name": "Science", "icon": "🔬", "classes": [
+      { "id": "biology", "name": "Biology" }
+    ] }
   ]
 }
 ```
 
-- `id` must be unique. Adding or changing prompts changes the daily shuffle from that day on.
-- `area` is one of Science, History, Geography, English or Math. A new area name also works and shows up in the Practice filter.
+- To add a class, add `{ "id": "...", "name": "..." }` to a category and create `data/questions/<id>.json`. (`file` is optional; it defaults to that path.)
+- To add a category, add a new object to `categories`.
+- Each class gets its own daily (one per sport, the same for everyone, new at local midnight) and its own practice deck. Practice never repeats a question in a class until every question there has been seen.
+
+## Add a question
+
+Add an object to the `questions` array of a class file, e.g. `data/questions/biology.json`:
+
+```json
+{
+  "prompt": "Name a planet or dwarf planet.",
+  "topic": "Astronomy",
+  "answers": [
+    { "name": "Mars", "tier": "broad" },
+    { "name": "Neptune", "tier": "medium" },
+    { "name": "Haumea", "tier": "niche", "aliases": ["haumea dwarf planet"] }
+  ],
+  "decoys": ["Pluto's moon"]
+}
+```
+
+- `topic` is the unit shown on the prompt card.
 - `tier`:
   - `broad` is an answer most people would say;
   - `medium` is a solid answer;
   - `niche` is a deep cut.
 - Aim for 15 or more answers per prompt, with a few in each tier.
 - `aliases` are other accepted spellings. Case, accents and punctuation are ignored, and close typos trigger the "Did you mean" chip.
+- `decoys` (optional, per question or for the whole file) are believable wrong answers. The suggestion list mixes them in with real answers, so it never gives away which answers are right or how rare they are.
+- Adding or changing questions changes the daily shuffle for that class from that day on.
 
 ## Add a badge
 
 Add an entry to the `BADGES` array at the top of `js/badges.js`:
 
 ```js
-{ id: "geo10", name: "Globetrotter", desc: "Give 10 valid Geography answers.",
-  tier: "silver", test: (s) => (s.areas.Geography?.valid || 0) >= 10 },
+{ id: "sci10", name: "Lab Partner", desc: "Give 10 valid Science answers.",
+  tier: "silver", test: (s) => (s.areas.Science?.valid || 0) >= 10 },
 ```
 
 - `test(stats, game, ctx)` runs after every finished game. Return `true` to unlock the badge.
-- `stats` holds lifetime totals: `games`, `wins`, `tds`, `ans.niche`, `sports`, `areas`, `subj`. See `record()` in the same file, and add a counter there if you need a new one.
+- `stats` holds lifetime totals: `games`, `wins`, `tds`, `ans.niche`, `sports`, `areas` (by category name, or General Knowledge), `subj` (by class). See `record()` in the same file, and add a counter there if you need a new one.
 - `game` is the game that just finished: its `sport`, `plays`, `result` and `s` (sport state).
 - `ctx` holds streaks (`longest`), `dailyToday` and `themeId`.
 - `tier` is one of `bronze`, `silver` or `gold`.

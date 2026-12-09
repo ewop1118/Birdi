@@ -1,0 +1,5879 @@
+{
+ "id": "environmental-science",
+ "questions": [
+  {
+   "prompt": "Name a biome or type of ecosystem.",
+   "topic": "Ecosystems",
+   "answers": [
+    {
+     "name": "Desert",
+     "tier": "broad"
+    },
+    {
+     "name": "Rainforest",
+     "tier": "broad",
+     "aliases": [
+      "tropical rainforest"
+     ]
+    },
+    {
+     "name": "Ocean",
+     "tier": "broad"
+    },
+    {
+     "name": "Forest",
+     "tier": "broad"
+    },
+    {
+     "name": "Grassland",
+     "tier": "broad"
+    },
+    {
+     "name": "Tundra",
+     "tier": "broad"
+    },
+    {
+     "name": "Savanna",
+     "tier": "medium",
+     "aliases": [
+      "savannah"
+     ]
+    },
+    {
+     "name": "Taiga",
+     "tier": "medium",
+     "aliases": [
+      "boreal forest"
+     ]
+    },
+    {
+     "name": "Temperate forest",
+     "tier": "medium",
+     "aliases": [
+      "temperate deciduous forest",
+      "deciduous forest"
+     ]
+    },
+    {
+     "name": "Coral reef",
+     "tier": "medium"
+    },
+    {
+     "name": "Wetland",
+     "tier": "medium",
+     "aliases": [
+      "wetlands"
+     ]
+    },
+    {
+     "name": "Swamp",
+     "tier": "medium"
+    },
+    {
+     "name": "Marsh",
+     "tier": "medium"
+    },
+    {
+     "name": "Prairie",
+     "tier": "medium"
+    },
+    {
+     "name": "Mangrove",
+     "tier": "medium",
+     "aliases": [
+      "mangroves"
+     ]
+    },
+    {
+     "name": "Estuary",
+     "tier": "medium"
+    },
+    {
+     "name": "Chaparral",
+     "tier": "medium"
+    },
+    {
+     "name": "Alpine",
+     "tier": "medium"
+    },
+    {
+     "name": "Steppe",
+     "tier": "niche"
+    },
+    {
+     "name": "Pampas",
+     "tier": "niche"
+    },
+    {
+     "name": "Bog",
+     "tier": "niche"
+    },
+    {
+     "name": "Fen",
+     "tier": "niche"
+    },
+    {
+     "name": "Kelp forest",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrothermal vent",
+     "tier": "niche"
+    },
+    {
+     "name": "Cloud forest",
+     "tier": "niche"
+    },
+    {
+     "name": "Temperate rainforest",
+     "tier": "niche"
+    },
+    {
+     "name": "Montane grassland",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar ice",
+     "tier": "niche",
+     "aliases": [
+      "ice cap"
+     ]
+    },
+    {
+     "name": "Deep sea",
+     "tier": "niche",
+     "aliases": [
+      "abyssal zone"
+     ]
+    },
+    {
+     "name": "Intertidal zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Seagrass meadow",
+     "tier": "niche"
+    },
+    {
+     "name": "Salt marsh",
+     "tier": "niche"
+    },
+    {
+     "name": "Xeric shrubland",
+     "tier": "niche"
+    },
+    {
+     "name": "Riparian zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Littoral zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Benthic zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Pelagic zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Moorland",
+     "tier": "niche",
+     "aliases": [
+      "heath"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a renewable energy source.",
+   "topic": "Energy Resources",
+   "answers": [
+    {
+     "name": "Solar",
+     "tier": "broad",
+     "aliases": [
+      "solar power"
+     ]
+    },
+    {
+     "name": "Wind",
+     "tier": "broad",
+     "aliases": [
+      "wind power"
+     ]
+    },
+    {
+     "name": "Hydroelectric",
+     "tier": "broad",
+     "aliases": [
+      "hydropower",
+      "hydro"
+     ]
+    },
+    {
+     "name": "Geothermal",
+     "tier": "broad"
+    },
+    {
+     "name": "Biomass",
+     "tier": "medium"
+    },
+    {
+     "name": "Tidal energy",
+     "tier": "medium",
+     "aliases": [
+      "tidal"
+     ]
+    },
+    {
+     "name": "Wave energy",
+     "tier": "medium",
+     "aliases": [
+      "wave power"
+     ]
+    },
+    {
+     "name": "Biofuel",
+     "tier": "medium",
+     "aliases": [
+      "biofuels"
+     ]
+    },
+    {
+     "name": "Ethanol",
+     "tier": "medium"
+    },
+    {
+     "name": "Biodiesel",
+     "tier": "niche"
+    },
+    {
+     "name": "Ocean thermal energy conversion",
+     "tier": "niche",
+     "aliases": [
+      "OTEC"
+     ]
+    },
+    {
+     "name": "Passive solar",
+     "tier": "niche"
+    },
+    {
+     "name": "Photovoltaic",
+     "tier": "niche",
+     "aliases": [
+      "PV"
+     ]
+    },
+    {
+     "name": "Concentrated solar power",
+     "tier": "niche",
+     "aliases": [
+      "CSP"
+     ]
+    },
+    {
+     "name": "Run-of-river hydro",
+     "tier": "niche"
+    },
+    {
+     "name": "Wood",
+     "tier": "niche"
+    },
+    {
+     "name": "Biogas",
+     "tier": "niche"
+    },
+    {
+     "name": "Landfill gas",
+     "tier": "niche"
+    },
+    {
+     "name": "Green hydrogen",
+     "tier": "niche"
+    },
+    {
+     "name": "Pumped storage",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Coal",
+    "Natural gas",
+    "Nuclear fission",
+    "Oil"
+   ]
+  },
+  {
+   "prompt": "Name a nonrenewable energy source or fossil fuel.",
+   "topic": "Energy Resources",
+   "answers": [
+    {
+     "name": "Coal",
+     "tier": "broad"
+    },
+    {
+     "name": "Oil",
+     "tier": "broad",
+     "aliases": [
+      "petroleum",
+      "crude oil"
+     ]
+    },
+    {
+     "name": "Natural gas",
+     "tier": "broad"
+    },
+    {
+     "name": "Gasoline",
+     "tier": "broad"
+    },
+    {
+     "name": "Nuclear",
+     "tier": "medium",
+     "aliases": [
+      "nuclear power",
+      "uranium"
+     ]
+    },
+    {
+     "name": "Diesel",
+     "tier": "medium"
+    },
+    {
+     "name": "Propane",
+     "tier": "medium"
+    },
+    {
+     "name": "Kerosene",
+     "tier": "medium"
+    },
+    {
+     "name": "Tar sands",
+     "tier": "medium",
+     "aliases": [
+      "oil sands"
+     ]
+    },
+    {
+     "name": "Anthracite",
+     "tier": "niche"
+    },
+    {
+     "name": "Bituminous coal",
+     "tier": "niche"
+    },
+    {
+     "name": "Lignite",
+     "tier": "niche"
+    },
+    {
+     "name": "Peat",
+     "tier": "niche"
+    },
+    {
+     "name": "Oil shale",
+     "tier": "niche"
+    },
+    {
+     "name": "Shale gas",
+     "tier": "niche"
+    },
+    {
+     "name": "Methane hydrate",
+     "tier": "niche"
+    },
+    {
+     "name": "Jet fuel",
+     "tier": "niche"
+    },
+    {
+     "name": "Fracking",
+     "tier": "niche",
+     "aliases": [
+      "hydraulic fracturing"
+     ]
+    },
+    {
+     "name": "Liquefied natural gas",
+     "tier": "niche",
+     "aliases": [
+      "LNG"
+     ]
+    },
+    {
+     "name": "Plutonium",
+     "tier": "niche"
+    },
+    {
+     "name": "Thorium",
+     "tier": "niche"
+    },
+    {
+     "name": "Coal bed methane",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Solar",
+    "Wind",
+    "Biomass",
+    "Geothermal"
+   ]
+  },
+  {
+   "prompt": "Name a greenhouse gas.",
+   "topic": "Climate",
+   "answers": [
+    {
+     "name": "Carbon dioxide",
+     "tier": "broad",
+     "aliases": [
+      "CO2"
+     ]
+    },
+    {
+     "name": "Methane",
+     "tier": "broad",
+     "aliases": [
+      "CH4"
+     ]
+    },
+    {
+     "name": "Water vapor",
+     "tier": "broad"
+    },
+    {
+     "name": "Nitrous oxide",
+     "tier": "medium",
+     "aliases": [
+      "N2O"
+     ]
+    },
+    {
+     "name": "Ozone",
+     "tier": "medium",
+     "aliases": [
+      "O3"
+     ]
+    },
+    {
+     "name": "CFCs",
+     "tier": "medium",
+     "aliases": [
+      "chlorofluorocarbons"
+     ]
+    },
+    {
+     "name": "HFCs",
+     "tier": "niche",
+     "aliases": [
+      "hydrofluorocarbons"
+     ]
+    },
+    {
+     "name": "Sulfur hexafluoride",
+     "tier": "niche",
+     "aliases": [
+      "SF6"
+     ]
+    },
+    {
+     "name": "Perfluorocarbons",
+     "tier": "niche",
+     "aliases": [
+      "PFCs"
+     ]
+    },
+    {
+     "name": "HCFCs",
+     "tier": "niche"
+    },
+    {
+     "name": "Nitrogen trifluoride",
+     "tier": "niche",
+     "aliases": [
+      "NF3"
+     ]
+    },
+    {
+     "name": "Tropospheric ozone",
+     "tier": "niche"
+    },
+    {
+     "name": "Halons",
+     "tier": "niche"
+    },
+    {
+     "name": "Carbon tetrachloride",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Oxygen",
+    "Nitrogen",
+    "Argon",
+    "Helium"
+   ]
+  },
+  {
+   "prompt": "Name an effect of climate change.",
+   "topic": "Climate",
+   "answers": [
+    {
+     "name": "Sea level rise",
+     "tier": "broad",
+     "aliases": [
+      "rising sea levels"
+     ]
+    },
+    {
+     "name": "Melting glaciers",
+     "tier": "broad",
+     "aliases": [
+      "melting ice"
+     ]
+    },
+    {
+     "name": "Hotter temperatures",
+     "tier": "broad",
+     "aliases": [
+      "global warming"
+     ]
+    },
+    {
+     "name": "Droughts",
+     "tier": "broad",
+     "aliases": [
+      "drought"
+     ]
+    },
+    {
+     "name": "Wildfires",
+     "tier": "broad"
+    },
+    {
+     "name": "Ocean acidification",
+     "tier": "medium"
+    },
+    {
+     "name": "Coral bleaching",
+     "tier": "medium"
+    },
+    {
+     "name": "Stronger hurricanes",
+     "tier": "medium"
+    },
+    {
+     "name": "Heat waves",
+     "tier": "medium"
+    },
+    {
+     "name": "Species extinction",
+     "tier": "medium"
+    },
+    {
+     "name": "Permafrost thaw",
+     "tier": "medium",
+     "aliases": [
+      "melting permafrost"
+     ]
+    },
+    {
+     "name": "Flooding",
+     "tier": "medium"
+    },
+    {
+     "name": "Thermal expansion",
+     "tier": "niche"
+    },
+    {
+     "name": "Range shifts",
+     "tier": "niche"
+    },
+    {
+     "name": "Phenology changes",
+     "tier": "niche"
+    },
+    {
+     "name": "Albedo feedback",
+     "tier": "niche",
+     "aliases": [
+      "ice-albedo feedback"
+     ]
+    },
+    {
+     "name": "Climate refugees",
+     "tier": "niche"
+    },
+    {
+     "name": "Ocean deoxygenation",
+     "tier": "niche"
+    },
+    {
+     "name": "Loss of sea ice",
+     "tier": "niche"
+    },
+    {
+     "name": "Saltwater intrusion",
+     "tier": "niche"
+    },
+    {
+     "name": "Shifting growing seasons",
+     "tier": "niche"
+    },
+    {
+     "name": "Vector-borne disease spread",
+     "tier": "niche"
+    },
+    {
+     "name": "Glacial lake outburst floods",
+     "tier": "niche"
+    },
+    {
+     "name": "Weakening of the Gulf Stream",
+     "tier": "niche",
+     "aliases": [
+      "AMOC slowdown"
+     ]
+    }
+   ],
+   "decoys": [
+    "Ozone hole",
+    "Acid rain",
+    "Tsunamis"
+   ]
+  },
+  {
+   "prompt": "Name a layer of the atmosphere or a part of Earth's structure.",
+   "topic": "Earth Systems",
+   "answers": [
+    {
+     "name": "Troposphere",
+     "tier": "broad"
+    },
+    {
+     "name": "Stratosphere",
+     "tier": "broad"
+    },
+    {
+     "name": "Crust",
+     "tier": "broad"
+    },
+    {
+     "name": "Mantle",
+     "tier": "broad"
+    },
+    {
+     "name": "Core",
+     "tier": "broad"
+    },
+    {
+     "name": "Mesosphere",
+     "tier": "medium"
+    },
+    {
+     "name": "Thermosphere",
+     "tier": "medium"
+    },
+    {
+     "name": "Exosphere",
+     "tier": "medium"
+    },
+    {
+     "name": "Ozone layer",
+     "tier": "medium"
+    },
+    {
+     "name": "Inner core",
+     "tier": "medium"
+    },
+    {
+     "name": "Outer core",
+     "tier": "medium"
+    },
+    {
+     "name": "Lithosphere",
+     "tier": "medium"
+    },
+    {
+     "name": "Asthenosphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Ionosphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Tropopause",
+     "tier": "niche"
+    },
+    {
+     "name": "Stratopause",
+     "tier": "niche"
+    },
+    {
+     "name": "Mesopause",
+     "tier": "niche"
+    },
+    {
+     "name": "Moho",
+     "tier": "niche",
+     "aliases": [
+      "Mohorovicic discontinuity"
+     ]
+    },
+    {
+     "name": "Magnetosphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Lower mantle",
+     "tier": "niche"
+    },
+    {
+     "name": "Upper mantle",
+     "tier": "niche"
+    },
+    {
+     "name": "Oceanic crust",
+     "tier": "niche"
+    },
+    {
+     "name": "Continental crust",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrosphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Biosphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Pedosphere",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Equator",
+    "Hemisphere",
+    "Latitude"
+   ]
+  },
+  {
+   "prompt": "Name a type of air pollutant.",
+   "topic": "Pollution",
+   "answers": [
+    {
+     "name": "Smog",
+     "tier": "broad"
+    },
+    {
+     "name": "Carbon monoxide",
+     "tier": "broad",
+     "aliases": [
+      "CO"
+     ]
+    },
+    {
+     "name": "Smoke",
+     "tier": "broad"
+    },
+    {
+     "name": "Ozone",
+     "tier": "broad"
+    },
+    {
+     "name": "Particulate matter",
+     "tier": "medium",
+     "aliases": [
+      "PM2.5",
+      "particulates"
+     ]
+    },
+    {
+     "name": "Sulfur dioxide",
+     "tier": "medium",
+     "aliases": [
+      "SO2"
+     ]
+    },
+    {
+     "name": "Nitrogen oxides",
+     "tier": "medium",
+     "aliases": [
+      "NOx"
+     ]
+    },
+    {
+     "name": "Lead",
+     "tier": "medium"
+    },
+    {
+     "name": "VOCs",
+     "tier": "medium",
+     "aliases": [
+      "volatile organic compounds"
+     ]
+    },
+    {
+     "name": "Soot",
+     "tier": "medium"
+    },
+    {
+     "name": "Peroxyacyl nitrates",
+     "tier": "niche",
+     "aliases": [
+      "PANs"
+     ]
+    },
+    {
+     "name": "Mercury",
+     "tier": "niche"
+    },
+    {
+     "name": "Radon",
+     "tier": "niche"
+    },
+    {
+     "name": "Asbestos",
+     "tier": "niche"
+    },
+    {
+     "name": "Formaldehyde",
+     "tier": "niche"
+    },
+    {
+     "name": "Nitrogen dioxide",
+     "tier": "niche"
+    },
+    {
+     "name": "PM10",
+     "tier": "niche"
+    },
+    {
+     "name": "Benzene",
+     "tier": "niche"
+    },
+    {
+     "name": "Black carbon",
+     "tier": "niche"
+    },
+    {
+     "name": "Secondary pollutant",
+     "tier": "niche"
+    },
+    {
+     "name": "Photochemical smog",
+     "tier": "niche"
+    },
+    {
+     "name": "Industrial smog",
+     "tier": "niche",
+     "aliases": [
+      "sulfurous smog"
+     ]
+    },
+    {
+     "name": "Ammonia",
+     "tier": "niche"
+    },
+    {
+     "name": "Dioxins",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Oxygen",
+    "Argon",
+    "Water vapor"
+   ]
+  },
+  {
+   "prompt": "Name a type of water pollution or a water-quality measure.",
+   "topic": "Pollution",
+   "answers": [
+    {
+     "name": "Oil spill",
+     "tier": "broad",
+     "aliases": [
+      "oil spills"
+     ]
+    },
+    {
+     "name": "Sewage",
+     "tier": "broad"
+    },
+    {
+     "name": "Plastic",
+     "tier": "broad",
+     "aliases": [
+      "plastic pollution"
+     ]
+    },
+    {
+     "name": "Trash",
+     "tier": "broad"
+    },
+    {
+     "name": "Runoff",
+     "tier": "broad"
+    },
+    {
+     "name": "Dissolved oxygen",
+     "tier": "medium"
+    },
+    {
+     "name": "Eutrophication",
+     "tier": "medium"
+    },
+    {
+     "name": "Algal bloom",
+     "tier": "medium",
+     "aliases": [
+      "algae bloom"
+     ]
+    },
+    {
+     "name": "pH",
+     "tier": "medium"
+    },
+    {
+     "name": "Turbidity",
+     "tier": "medium"
+    },
+    {
+     "name": "Nitrates",
+     "tier": "medium"
+    },
+    {
+     "name": "Phosphates",
+     "tier": "medium"
+    },
+    {
+     "name": "Thermal pollution",
+     "tier": "medium"
+    },
+    {
+     "name": "BOD",
+     "tier": "niche",
+     "aliases": [
+      "biochemical oxygen demand"
+     ]
+    },
+    {
+     "name": "Coliform bacteria",
+     "tier": "niche",
+     "aliases": [
+      "fecal coliform"
+     ]
+    },
+    {
+     "name": "Dead zone",
+     "tier": "niche",
+     "aliases": [
+      "hypoxia"
+     ]
+    },
+    {
+     "name": "Heavy metals",
+     "tier": "niche"
+    },
+    {
+     "name": "Mercury",
+     "tier": "niche"
+    },
+    {
+     "name": "Microplastics",
+     "tier": "niche"
+    },
+    {
+     "name": "Point source pollution",
+     "tier": "niche",
+     "aliases": [
+      "point source"
+     ]
+    },
+    {
+     "name": "Nonpoint source pollution",
+     "tier": "niche",
+     "aliases": [
+      "nonpoint source"
+     ]
+    },
+    {
+     "name": "Endocrine disruptors",
+     "tier": "niche"
+    },
+    {
+     "name": "PFAS",
+     "tier": "niche"
+    },
+    {
+     "name": "Red tide",
+     "tier": "niche"
+    },
+    {
+     "name": "Acid mine drainage",
+     "tier": "niche"
+    },
+    {
+     "name": "Total dissolved solids",
+     "tier": "niche"
+    },
+    {
+     "name": "Conductivity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Smog",
+    "Ozone layer",
+    "Acid rain"
+   ]
+  },
+  {
+   "prompt": "Name a way to treat wastewater or drinking water.",
+   "topic": "Water",
+   "answers": [
+    {
+     "name": "Filtration",
+     "tier": "broad"
+    },
+    {
+     "name": "Chlorination",
+     "tier": "broad",
+     "aliases": [
+      "chlorine"
+     ]
+    },
+    {
+     "name": "Sewage treatment plant",
+     "tier": "broad",
+     "aliases": [
+      "wastewater treatment plant"
+     ]
+    },
+    {
+     "name": "Septic tank",
+     "tier": "broad",
+     "aliases": [
+      "septic system"
+     ]
+    },
+    {
+     "name": "Primary treatment",
+     "tier": "medium"
+    },
+    {
+     "name": "Secondary treatment",
+     "tier": "medium"
+    },
+    {
+     "name": "Tertiary treatment",
+     "tier": "medium"
+    },
+    {
+     "name": "Sedimentation",
+     "tier": "medium"
+    },
+    {
+     "name": "Aeration",
+     "tier": "medium"
+    },
+    {
+     "name": "UV disinfection",
+     "tier": "medium",
+     "aliases": [
+      "UV light"
+     ]
+    },
+    {
+     "name": "Boiling",
+     "tier": "medium"
+    },
+    {
+     "name": "Coagulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Flocculation",
+     "tier": "niche"
+    },
+    {
+     "name": "Activated sludge",
+     "tier": "niche"
+    },
+    {
+     "name": "Trickling filter",
+     "tier": "niche"
+    },
+    {
+     "name": "Ozonation",
+     "tier": "niche"
+    },
+    {
+     "name": "Reverse osmosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Desalination",
+     "tier": "niche"
+    },
+    {
+     "name": "Sludge digestion",
+     "tier": "niche"
+    },
+    {
+     "name": "Constructed wetland",
+     "tier": "niche"
+    },
+    {
+     "name": "Bar screen",
+     "tier": "niche"
+    },
+    {
+     "name": "Grit chamber",
+     "tier": "niche"
+    },
+    {
+     "name": "Leach field",
+     "tier": "niche"
+    },
+    {
+     "name": "Activated carbon",
+     "tier": "niche"
+    },
+    {
+     "name": "Fluoridation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Fracking",
+    "Clear-cutting",
+    "Strip mining"
+   ]
+  },
+  {
+   "prompt": "Name a source of freshwater or a water-use term.",
+   "topic": "Water",
+   "answers": [
+    {
+     "name": "River",
+     "tier": "broad",
+     "aliases": [
+      "rivers"
+     ]
+    },
+    {
+     "name": "Lake",
+     "tier": "broad",
+     "aliases": [
+      "lakes"
+     ]
+    },
+    {
+     "name": "Groundwater",
+     "tier": "broad"
+    },
+    {
+     "name": "Glacier",
+     "tier": "broad",
+     "aliases": [
+      "glaciers"
+     ]
+    },
+    {
+     "name": "Reservoir",
+     "tier": "broad"
+    },
+    {
+     "name": "Aquifer",
+     "tier": "medium"
+    },
+    {
+     "name": "Water table",
+     "tier": "medium"
+    },
+    {
+     "name": "Watershed",
+     "tier": "medium"
+    },
+    {
+     "name": "Irrigation",
+     "tier": "medium"
+    },
+    {
+     "name": "Wetland",
+     "tier": "medium",
+     "aliases": [
+      "wetlands"
+     ]
+    },
+    {
+     "name": "Well",
+     "tier": "medium"
+    },
+    {
+     "name": "Ogallala Aquifer",
+     "tier": "niche"
+    },
+    {
+     "name": "Recharge zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Cone of depression",
+     "tier": "niche"
+    },
+    {
+     "name": "Saltwater intrusion",
+     "tier": "niche"
+    },
+    {
+     "name": "Drip irrigation",
+     "tier": "niche"
+    },
+    {
+     "name": "Furrow irrigation",
+     "tier": "niche"
+    },
+    {
+     "name": "Flood irrigation",
+     "tier": "niche"
+    },
+    {
+     "name": "Spray irrigation",
+     "tier": "niche"
+    },
+    {
+     "name": "Confined aquifer",
+     "tier": "niche"
+    },
+    {
+     "name": "Unconfined aquifer",
+     "tier": "niche"
+    },
+    {
+     "name": "Artesian well",
+     "tier": "niche"
+    },
+    {
+     "name": "Virtual water",
+     "tier": "niche"
+    },
+    {
+     "name": "Water footprint",
+     "tier": "niche"
+    },
+    {
+     "name": "Subsidence",
+     "tier": "niche"
+    },
+    {
+     "name": "Gray water",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ocean",
+    "Estuary brine",
+    "Magma"
+   ]
+  },
+  {
+   "prompt": "Name a part of soil or a soil horizon.",
+   "topic": "Land and Soil",
+   "answers": [
+    {
+     "name": "Sand",
+     "tier": "broad"
+    },
+    {
+     "name": "Silt",
+     "tier": "broad"
+    },
+    {
+     "name": "Clay",
+     "tier": "broad"
+    },
+    {
+     "name": "Humus",
+     "tier": "broad"
+    },
+    {
+     "name": "Topsoil",
+     "tier": "broad"
+    },
+    {
+     "name": "O horizon",
+     "tier": "medium"
+    },
+    {
+     "name": "A horizon",
+     "tier": "medium"
+    },
+    {
+     "name": "B horizon",
+     "tier": "medium",
+     "aliases": [
+      "subsoil"
+     ]
+    },
+    {
+     "name": "C horizon",
+     "tier": "medium"
+    },
+    {
+     "name": "Bedrock",
+     "tier": "medium"
+    },
+    {
+     "name": "Loam",
+     "tier": "medium"
+    },
+    {
+     "name": "E horizon",
+     "tier": "niche"
+    },
+    {
+     "name": "R horizon",
+     "tier": "niche"
+    },
+    {
+     "name": "Soil texture triangle",
+     "tier": "niche"
+    },
+    {
+     "name": "Porosity",
+     "tier": "niche"
+    },
+    {
+     "name": "Permeability",
+     "tier": "niche"
+    },
+    {
+     "name": "Parent material",
+     "tier": "niche"
+    },
+    {
+     "name": "Leaching",
+     "tier": "niche"
+    },
+    {
+     "name": "Soil profile",
+     "tier": "niche"
+    },
+    {
+     "name": "Cation exchange capacity",
+     "tier": "niche"
+    },
+    {
+     "name": "Organic matter",
+     "tier": "niche"
+    },
+    {
+     "name": "Regolith",
+     "tier": "niche"
+    },
+    {
+     "name": "Loess",
+     "tier": "niche"
+    },
+    {
+     "name": "Hardpan",
+     "tier": "niche"
+    },
+    {
+     "name": "Saturation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Magma",
+    "Lava",
+    "Coral"
+   ]
+  },
+  {
+   "prompt": "Name a cause of soil erosion or a soil-conservation method.",
+   "topic": "Land and Soil",
+   "answers": [
+    {
+     "name": "Wind",
+     "tier": "broad"
+    },
+    {
+     "name": "Water",
+     "tier": "broad",
+     "aliases": [
+      "rain"
+     ]
+    },
+    {
+     "name": "Overgrazing",
+     "tier": "broad"
+    },
+    {
+     "name": "Deforestation",
+     "tier": "broad"
+    },
+    {
+     "name": "Terracing",
+     "tier": "broad"
+    },
+    {
+     "name": "Contour plowing",
+     "tier": "medium"
+    },
+    {
+     "name": "Crop rotation",
+     "tier": "medium"
+    },
+    {
+     "name": "No-till farming",
+     "tier": "medium",
+     "aliases": [
+      "no-till"
+     ]
+    },
+    {
+     "name": "Windbreaks",
+     "tier": "medium",
+     "aliases": [
+      "shelterbelts"
+     ]
+    },
+    {
+     "name": "Cover crops",
+     "tier": "medium"
+    },
+    {
+     "name": "Strip cropping",
+     "tier": "medium"
+    },
+    {
+     "name": "Conservation tillage",
+     "tier": "niche"
+    },
+    {
+     "name": "Desertification",
+     "tier": "niche"
+    },
+    {
+     "name": "Salinization",
+     "tier": "niche"
+    },
+    {
+     "name": "Perennial crops",
+     "tier": "niche"
+    },
+    {
+     "name": "Riparian buffer",
+     "tier": "niche"
+    },
+    {
+     "name": "Mulching",
+     "tier": "niche"
+    },
+    {
+     "name": "Agroforestry",
+     "tier": "niche"
+    },
+    {
+     "name": "Green manure",
+     "tier": "niche"
+    },
+    {
+     "name": "Gully erosion",
+     "tier": "niche"
+    },
+    {
+     "name": "Sheet erosion",
+     "tier": "niche"
+    },
+    {
+     "name": "Rill erosion",
+     "tier": "niche"
+    },
+    {
+     "name": "Intercropping",
+     "tier": "niche"
+    },
+    {
+     "name": "Land degradation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Fracking",
+    "Desalination",
+    "Chlorination"
+   ]
+  },
+  {
+   "prompt": "Name an agricultural practice or a farming problem.",
+   "topic": "Agriculture",
+   "answers": [
+    {
+     "name": "Irrigation",
+     "tier": "broad"
+    },
+    {
+     "name": "Fertilizer",
+     "tier": "broad",
+     "aliases": [
+      "fertilizers"
+     ]
+    },
+    {
+     "name": "Pesticides",
+     "tier": "broad",
+     "aliases": [
+      "pesticide"
+     ]
+    },
+    {
+     "name": "Organic farming",
+     "tier": "broad"
+    },
+    {
+     "name": "Crop rotation",
+     "tier": "broad"
+    },
+    {
+     "name": "GMOs",
+     "tier": "broad",
+     "aliases": [
+      "GMO"
+     ]
+    },
+    {
+     "name": "Monoculture",
+     "tier": "medium"
+    },
+    {
+     "name": "Green Revolution",
+     "tier": "medium"
+    },
+    {
+     "name": "Industrial agriculture",
+     "tier": "medium"
+    },
+    {
+     "name": "Integrated pest management",
+     "tier": "medium",
+     "aliases": [
+      "IPM"
+     ]
+    },
+    {
+     "name": "CAFO",
+     "tier": "medium",
+     "aliases": [
+      "feedlot"
+     ]
+    },
+    {
+     "name": "Polyculture",
+     "tier": "medium"
+    },
+    {
+     "name": "Slash and burn",
+     "tier": "medium"
+    },
+    {
+     "name": "Pesticide resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydroponics",
+     "tier": "niche"
+    },
+    {
+     "name": "Aquaculture",
+     "tier": "niche"
+    },
+    {
+     "name": "Aquaponics",
+     "tier": "niche"
+    },
+    {
+     "name": "Agroforestry",
+     "tier": "niche"
+    },
+    {
+     "name": "Pesticide treadmill",
+     "tier": "niche"
+    },
+    {
+     "name": "Synthetic fertilizer",
+     "tier": "niche"
+    },
+    {
+     "name": "Manure",
+     "tier": "niche"
+    },
+    {
+     "name": "Salinization",
+     "tier": "niche"
+    },
+    {
+     "name": "Waterlogging",
+     "tier": "niche"
+    },
+    {
+     "name": "Topsoil loss",
+     "tier": "niche"
+    },
+    {
+     "name": "Biological control",
+     "tier": "niche"
+    },
+    {
+     "name": "Subsistence farming",
+     "tier": "niche"
+    },
+    {
+     "name": "Shifting cultivation",
+     "tier": "niche"
+    },
+    {
+     "name": "Precision agriculture",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Clear-cutting",
+    "Strip mining",
+    "Overfishing"
+   ]
+  },
+  {
+   "prompt": "Name a type of forestry or land-use practice.",
+   "topic": "Land and Soil",
+   "answers": [
+    {
+     "name": "Logging",
+     "tier": "broad"
+    },
+    {
+     "name": "Deforestation",
+     "tier": "broad"
+    },
+    {
+     "name": "Reforestation",
+     "tier": "broad"
+    },
+    {
+     "name": "Clear-cutting",
+     "tier": "broad",
+     "aliases": [
+      "clearcutting"
+     ]
+    },
+    {
+     "name": "Selective cutting",
+     "tier": "medium"
+    },
+    {
+     "name": "Tree plantation",
+     "tier": "medium"
+    },
+    {
+     "name": "National park",
+     "tier": "medium"
+    },
+    {
+     "name": "Urban sprawl",
+     "tier": "medium"
+    },
+    {
+     "name": "Prescribed burn",
+     "tier": "medium",
+     "aliases": [
+      "controlled burn"
+     ]
+    },
+    {
+     "name": "Shelterwood cutting",
+     "tier": "niche"
+    },
+    {
+     "name": "Seed-tree cutting",
+     "tier": "niche"
+    },
+    {
+     "name": "Afforestation",
+     "tier": "niche"
+    },
+    {
+     "name": "Sustainable forestry",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecologically sustainable forestry",
+     "tier": "niche"
+    },
+    {
+     "name": "Old-growth forest",
+     "tier": "niche"
+    },
+    {
+     "name": "Wilderness area",
+     "tier": "niche"
+    },
+    {
+     "name": "Multiple-use land",
+     "tier": "niche"
+    },
+    {
+     "name": "Mining reclamation",
+     "tier": "niche"
+    },
+    {
+     "name": "Rangeland",
+     "tier": "niche"
+    },
+    {
+     "name": "Smart growth",
+     "tier": "niche"
+    },
+    {
+     "name": "Brownfield",
+     "tier": "niche"
+    },
+    {
+     "name": "Greenbelt",
+     "tier": "niche"
+    },
+    {
+     "name": "Fire suppression",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Terracing",
+    "Desalination",
+    "Aquaculture"
+   ]
+  },
+  {
+   "prompt": "Name a method of mining or a mining impact.",
+   "topic": "Land and Soil",
+   "answers": [
+    {
+     "name": "Strip mining",
+     "tier": "broad"
+    },
+    {
+     "name": "Open-pit mining",
+     "tier": "broad"
+    },
+    {
+     "name": "Coal mining",
+     "tier": "broad"
+    },
+    {
+     "name": "Underground mining",
+     "tier": "broad"
+    },
+    {
+     "name": "Mountaintop removal",
+     "tier": "medium"
+    },
+    {
+     "name": "Subsurface mining",
+     "tier": "medium"
+    },
+    {
+     "name": "Tailings",
+     "tier": "medium"
+    },
+    {
+     "name": "Acid mine drainage",
+     "tier": "medium"
+    },
+    {
+     "name": "Placer mining",
+     "tier": "medium"
+    },
+    {
+     "name": "Reclamation",
+     "tier": "medium"
+    },
+    {
+     "name": "Surface Mining Control and Reclamation Act",
+     "tier": "niche",
+     "aliases": [
+      "SMCRA"
+     ]
+    },
+    {
+     "name": "Overburden",
+     "tier": "niche"
+    },
+    {
+     "name": "Spoils",
+     "tier": "niche"
+    },
+    {
+     "name": "Slag",
+     "tier": "niche"
+    },
+    {
+     "name": "Subsidence",
+     "tier": "niche"
+    },
+    {
+     "name": "Shaft mining",
+     "tier": "niche"
+    },
+    {
+     "name": "Smelting",
+     "tier": "niche"
+    },
+    {
+     "name": "Black lung disease",
+     "tier": "niche"
+    },
+    {
+     "name": "Heap leaching",
+     "tier": "niche"
+    },
+    {
+     "name": "Room and pillar mining",
+     "tier": "niche"
+    },
+    {
+     "name": "Ore",
+     "tier": "niche"
+    },
+    {
+     "name": "Gangue",
+     "tier": "niche"
+    },
+    {
+     "name": "Mining Law of 1872",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Crop rotation",
+    "Clear-cutting",
+    "No-till"
+   ]
+  },
+  {
+   "prompt": "Name an endangered or recently extinct species.",
+   "topic": "Biodiversity",
+   "answers": [
+    {
+     "name": "Panda",
+     "tier": "broad",
+     "aliases": [
+      "giant panda"
+     ]
+    },
+    {
+     "name": "Tiger",
+     "tier": "broad"
+    },
+    {
+     "name": "Polar bear",
+     "tier": "broad"
+    },
+    {
+     "name": "Rhino",
+     "tier": "broad",
+     "aliases": [
+      "rhinoceros"
+     ]
+    },
+    {
+     "name": "Dodo",
+     "tier": "broad"
+    },
+    {
+     "name": "Passenger pigeon",
+     "tier": "medium"
+    },
+    {
+     "name": "Mountain gorilla",
+     "tier": "medium"
+    },
+    {
+     "name": "Snow leopard",
+     "tier": "medium"
+    },
+    {
+     "name": "Sea turtle",
+     "tier": "medium"
+    },
+    {
+     "name": "Vaquita",
+     "tier": "medium"
+    },
+    {
+     "name": "California condor",
+     "tier": "medium"
+    },
+    {
+     "name": "Whooping crane",
+     "tier": "medium"
+    },
+    {
+     "name": "Orangutan",
+     "tier": "medium"
+    },
+    {
+     "name": "Javan rhino",
+     "tier": "niche"
+    },
+    {
+     "name": "Amur leopard",
+     "tier": "niche"
+    },
+    {
+     "name": "Kakapo",
+     "tier": "niche"
+    },
+    {
+     "name": "Axolotl",
+     "tier": "niche"
+    },
+    {
+     "name": "Hawksbill turtle",
+     "tier": "niche"
+    },
+    {
+     "name": "Pangolin",
+     "tier": "niche"
+    },
+    {
+     "name": "Black-footed ferret",
+     "tier": "niche"
+    },
+    {
+     "name": "Red wolf",
+     "tier": "niche"
+    },
+    {
+     "name": "Northern white rhino",
+     "tier": "niche"
+    },
+    {
+     "name": "Thylacine",
+     "tier": "niche",
+     "aliases": [
+      "Tasmanian tiger"
+     ]
+    },
+    {
+     "name": "Great auk",
+     "tier": "niche"
+    },
+    {
+     "name": "Quagga",
+     "tier": "niche"
+    },
+    {
+     "name": "Golden toad",
+     "tier": "niche"
+    },
+    {
+     "name": "Ivory-billed woodpecker",
+     "tier": "niche"
+    },
+    {
+     "name": "Hawaiian monk seal",
+     "tier": "niche"
+    },
+    {
+     "name": "Saola",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pigeon",
+    "Raccoon",
+    "Squirrel",
+    "Deer"
+   ]
+  },
+  {
+   "prompt": "Name a threat to biodiversity.",
+   "topic": "Biodiversity",
+   "answers": [
+    {
+     "name": "Habitat loss",
+     "tier": "broad",
+     "aliases": [
+      "habitat destruction"
+     ]
+    },
+    {
+     "name": "Pollution",
+     "tier": "broad"
+    },
+    {
+     "name": "Climate change",
+     "tier": "broad"
+    },
+    {
+     "name": "Hunting",
+     "tier": "broad"
+    },
+    {
+     "name": "Invasive species",
+     "tier": "broad"
+    },
+    {
+     "name": "Overharvesting",
+     "tier": "medium",
+     "aliases": [
+      "overexploitation"
+     ]
+    },
+    {
+     "name": "Poaching",
+     "tier": "medium"
+    },
+    {
+     "name": "Habitat fragmentation",
+     "tier": "medium"
+    },
+    {
+     "name": "Overfishing",
+     "tier": "medium"
+    },
+    {
+     "name": "Disease",
+     "tier": "medium"
+    },
+    {
+     "name": "HIPPCO",
+     "tier": "niche"
+    },
+    {
+     "name": "Bycatch",
+     "tier": "niche"
+    },
+    {
+     "name": "Edge effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Genetic bottleneck",
+     "tier": "niche"
+    },
+    {
+     "name": "Wildlife trade",
+     "tier": "niche"
+    },
+    {
+     "name": "Light pollution",
+     "tier": "niche"
+    },
+    {
+     "name": "Noise pollution",
+     "tier": "niche"
+    },
+    {
+     "name": "Ocean acidification",
+     "tier": "niche"
+    },
+    {
+     "name": "Biomagnification",
+     "tier": "niche"
+    },
+    {
+     "name": "Inbreeding depression",
+     "tier": "niche"
+    },
+    {
+     "name": "Monoculture",
+     "tier": "niche"
+    },
+    {
+     "name": "Urban sprawl",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Reforestation",
+    "Wildlife corridor",
+    "Captive breeding"
+   ]
+  },
+  {
+   "prompt": "Name an invasive species in the United States.",
+   "topic": "Biodiversity",
+   "answers": [
+    {
+     "name": "Zebra mussel",
+     "tier": "broad"
+    },
+    {
+     "name": "Kudzu",
+     "tier": "broad"
+    },
+    {
+     "name": "Asian carp",
+     "tier": "broad"
+    },
+    {
+     "name": "Burmese python",
+     "tier": "broad"
+    },
+    {
+     "name": "Fire ant",
+     "tier": "broad"
+    },
+    {
+     "name": "Emerald ash borer",
+     "tier": "medium"
+    },
+    {
+     "name": "Cane toad",
+     "tier": "medium"
+    },
+    {
+     "name": "Starling",
+     "tier": "medium",
+     "aliases": [
+      "European starling"
+     ]
+    },
+    {
+     "name": "Lionfish",
+     "tier": "medium"
+    },
+    {
+     "name": "Feral hog",
+     "tier": "medium",
+     "aliases": [
+      "wild pig"
+     ]
+    },
+    {
+     "name": "Asian longhorned beetle",
+     "tier": "medium"
+    },
+    {
+     "name": "Water hyacinth",
+     "tier": "medium"
+    },
+    {
+     "name": "Spotted lanternfly",
+     "tier": "niche"
+    },
+    {
+     "name": "Purple loosestrife",
+     "tier": "niche"
+    },
+    {
+     "name": "Snakehead",
+     "tier": "niche"
+    },
+    {
+     "name": "Brown tree snake",
+     "tier": "niche"
+    },
+    {
+     "name": "Nutria",
+     "tier": "niche"
+    },
+    {
+     "name": "Quagga mussel",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrilla",
+     "tier": "niche"
+    },
+    {
+     "name": "Garlic mustard",
+     "tier": "niche"
+    },
+    {
+     "name": "Japanese knotweed",
+     "tier": "niche"
+    },
+    {
+     "name": "Cheatgrass",
+     "tier": "niche"
+    },
+    {
+     "name": "Tamarisk",
+     "tier": "niche",
+     "aliases": [
+      "salt cedar"
+     ]
+    },
+    {
+     "name": "Gypsy moth",
+     "tier": "niche",
+     "aliases": [
+      "spongy moth"
+     ]
+    },
+    {
+     "name": "House sparrow",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea lamprey",
+     "tier": "niche"
+    },
+    {
+     "name": "Africanized honey bee",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bald eagle",
+    "White-tailed deer",
+    "Monarch butterfly"
+   ]
+  },
+  {
+   "prompt": "Name a way to protect species or ecosystems.",
+   "topic": "Biodiversity",
+   "answers": [
+    {
+     "name": "National park",
+     "tier": "broad",
+     "aliases": [
+      "national parks"
+     ]
+    },
+    {
+     "name": "Wildlife refuge",
+     "tier": "broad"
+    },
+    {
+     "name": "Zoo",
+     "tier": "broad",
+     "aliases": [
+      "zoos"
+     ]
+    },
+    {
+     "name": "Recycling",
+     "tier": "broad"
+    },
+    {
+     "name": "Endangered Species Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Captive breeding",
+     "tier": "medium"
+    },
+    {
+     "name": "Wildlife corridor",
+     "tier": "medium",
+     "aliases": [
+      "habitat corridor"
+     ]
+    },
+    {
+     "name": "Seed bank",
+     "tier": "medium"
+    },
+    {
+     "name": "Marine protected area",
+     "tier": "medium"
+    },
+    {
+     "name": "Reintroduction",
+     "tier": "medium"
+    },
+    {
+     "name": "Habitat restoration",
+     "tier": "medium"
+    },
+    {
+     "name": "CITES",
+     "tier": "niche"
+    },
+    {
+     "name": "Biodiversity hotspot",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecotourism",
+     "tier": "niche"
+    },
+    {
+     "name": "Debt-for-nature swap",
+     "tier": "niche"
+    },
+    {
+     "name": "Lacey Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Marine Mammal Protection Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Island biogeography",
+     "tier": "niche"
+    },
+    {
+     "name": "Umbrella species",
+     "tier": "niche"
+    },
+    {
+     "name": "Flagship species",
+     "tier": "niche"
+    },
+    {
+     "name": "Conservation easement",
+     "tier": "niche"
+    },
+    {
+     "name": "Gene bank",
+     "tier": "niche"
+    },
+    {
+     "name": "Assisted migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Rewilding",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Clear-cutting",
+    "Strip mining",
+    "Monoculture"
+   ]
+  },
+  {
+   "prompt": "Name a U.S. environmental law or international agreement.",
+   "topic": "Policy",
+   "answers": [
+    {
+     "name": "Clean Air Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Clean Water Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Endangered Species Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Paris Agreement",
+     "tier": "broad",
+     "aliases": [
+      "Paris Climate Agreement"
+     ]
+    },
+    {
+     "name": "Kyoto Protocol",
+     "tier": "medium"
+    },
+    {
+     "name": "Montreal Protocol",
+     "tier": "medium"
+    },
+    {
+     "name": "NEPA",
+     "tier": "medium",
+     "aliases": [
+      "National Environmental Policy Act"
+     ]
+    },
+    {
+     "name": "Superfund",
+     "tier": "medium",
+     "aliases": [
+      "CERCLA"
+     ]
+    },
+    {
+     "name": "Safe Drinking Water Act",
+     "tier": "medium"
+    },
+    {
+     "name": "RCRA",
+     "tier": "niche",
+     "aliases": [
+      "Resource Conservation and Recovery Act"
+     ]
+    },
+    {
+     "name": "FIFRA",
+     "tier": "niche"
+    },
+    {
+     "name": "Toxic Substances Control Act",
+     "tier": "niche",
+     "aliases": [
+      "TSCA"
+     ]
+    },
+    {
+     "name": "Marine Mammal Protection Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Lacey Act",
+     "tier": "niche"
+    },
+    {
+     "name": "CITES",
+     "tier": "niche"
+    },
+    {
+     "name": "Basel Convention",
+     "tier": "niche"
+    },
+    {
+     "name": "Stockholm Convention",
+     "tier": "niche"
+    },
+    {
+     "name": "Wilderness Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Ocean Dumping Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Surface Mining Control and Reclamation Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Food Quality Protection Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy Policy Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Rio Declaration",
+     "tier": "niche"
+    },
+    {
+     "name": "Ramsar Convention",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Homestead Act",
+    "Patriot Act",
+    "Civil Rights Act"
+   ]
+  },
+  {
+   "prompt": "Name a way to reduce waste or a solid-waste term.",
+   "topic": "Waste",
+   "answers": [
+    {
+     "name": "Recycling",
+     "tier": "broad"
+    },
+    {
+     "name": "Composting",
+     "tier": "broad"
+    },
+    {
+     "name": "Landfill",
+     "tier": "broad"
+    },
+    {
+     "name": "Reuse",
+     "tier": "broad"
+    },
+    {
+     "name": "Reduce",
+     "tier": "broad"
+    },
+    {
+     "name": "Incineration",
+     "tier": "medium"
+    },
+    {
+     "name": "E-waste",
+     "tier": "medium"
+    },
+    {
+     "name": "Municipal solid waste",
+     "tier": "medium"
+    },
+    {
+     "name": "Hazardous waste",
+     "tier": "medium"
+    },
+    {
+     "name": "Sanitary landfill",
+     "tier": "medium"
+    },
+    {
+     "name": "Leachate",
+     "tier": "medium"
+    },
+    {
+     "name": "Waste-to-energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Integrated waste management",
+     "tier": "niche"
+    },
+    {
+     "name": "Source reduction",
+     "tier": "niche"
+    },
+    {
+     "name": "Life-cycle analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Superfund site",
+     "tier": "niche"
+    },
+    {
+     "name": "Open dump",
+     "tier": "niche"
+    },
+    {
+     "name": "Methane capture",
+     "tier": "niche"
+    },
+    {
+     "name": "Single-stream recycling",
+     "tier": "niche"
+    },
+    {
+     "name": "Cradle to cradle",
+     "tier": "niche"
+    },
+    {
+     "name": "Upcycling",
+     "tier": "niche"
+    },
+    {
+     "name": "Planned obsolescence",
+     "tier": "niche"
+    },
+    {
+     "name": "Bottle bill",
+     "tier": "niche"
+    },
+    {
+     "name": "Great Pacific Garbage Patch",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Fracking",
+    "Strip mining",
+    "Afforestation"
+   ]
+  },
+  {
+   "prompt": "Name a way to save energy or a cleaner-energy technology.",
+   "topic": "Energy Resources",
+   "answers": [
+    {
+     "name": "LED bulbs",
+     "tier": "broad",
+     "aliases": [
+      "LED"
+     ]
+    },
+    {
+     "name": "Electric cars",
+     "tier": "broad",
+     "aliases": [
+      "electric vehicles",
+      "EVs"
+     ]
+    },
+    {
+     "name": "Insulation",
+     "tier": "broad"
+    },
+    {
+     "name": "Carpooling",
+     "tier": "broad"
+    },
+    {
+     "name": "Solar panels",
+     "tier": "broad"
+    },
+    {
+     "name": "Hybrid car",
+     "tier": "medium",
+     "aliases": [
+      "hybrids"
+     ]
+    },
+    {
+     "name": "Energy Star",
+     "tier": "medium"
+    },
+    {
+     "name": "Public transit",
+     "tier": "medium"
+    },
+    {
+     "name": "Programmable thermostat",
+     "tier": "medium"
+    },
+    {
+     "name": "Smart grid",
+     "tier": "medium"
+    },
+    {
+     "name": "Cogeneration",
+     "tier": "medium"
+    },
+    {
+     "name": "Heat pump",
+     "tier": "niche"
+    },
+    {
+     "name": "Fuel cell",
+     "tier": "niche",
+     "aliases": [
+      "hydrogen fuel cell"
+     ]
+    },
+    {
+     "name": "Passive solar design",
+     "tier": "niche"
+    },
+    {
+     "name": "Green roof",
+     "tier": "niche"
+    },
+    {
+     "name": "LEED building",
+     "tier": "niche",
+     "aliases": [
+      "LEED"
+     ]
+    },
+    {
+     "name": "CAFE standards",
+     "tier": "niche"
+    },
+    {
+     "name": "Combined heat and power",
+     "tier": "niche"
+    },
+    {
+     "name": "Carbon capture",
+     "tier": "niche",
+     "aliases": [
+      "carbon capture and storage"
+     ]
+    },
+    {
+     "name": "Geothermal heat pump",
+     "tier": "niche"
+    },
+    {
+     "name": "Battery storage",
+     "tier": "niche"
+    },
+    {
+     "name": "Light rail",
+     "tier": "niche"
+    },
+    {
+     "name": "Phantom load",
+     "tier": "niche"
+    },
+    {
+     "name": "Weatherization",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Coal plant",
+    "Strip mine",
+    "Gas guzzler"
+   ]
+  },
+  {
+   "prompt": "Name a part of a nuclear power plant or a nuclear-energy term.",
+   "topic": "Energy Resources",
+   "answers": [
+    {
+     "name": "Uranium",
+     "tier": "broad"
+    },
+    {
+     "name": "Reactor",
+     "tier": "broad"
+    },
+    {
+     "name": "Fission",
+     "tier": "broad"
+    },
+    {
+     "name": "Cooling tower",
+     "tier": "broad"
+    },
+    {
+     "name": "Radiation",
+     "tier": "broad"
+    },
+    {
+     "name": "Fuel rods",
+     "tier": "medium"
+    },
+    {
+     "name": "Control rods",
+     "tier": "medium"
+    },
+    {
+     "name": "Meltdown",
+     "tier": "medium"
+    },
+    {
+     "name": "Nuclear waste",
+     "tier": "medium"
+    },
+    {
+     "name": "Half-life",
+     "tier": "medium"
+    },
+    {
+     "name": "Chernobyl",
+     "tier": "medium"
+    },
+    {
+     "name": "Three Mile Island",
+     "tier": "medium"
+    },
+    {
+     "name": "Fukushima",
+     "tier": "niche"
+    },
+    {
+     "name": "Moderator",
+     "tier": "niche"
+    },
+    {
+     "name": "Coolant",
+     "tier": "niche"
+    },
+    {
+     "name": "Containment structure",
+     "tier": "niche"
+    },
+    {
+     "name": "Uranium-235",
+     "tier": "niche",
+     "aliases": [
+      "U-235"
+     ]
+    },
+    {
+     "name": "Enrichment",
+     "tier": "niche"
+    },
+    {
+     "name": "Spent fuel pool",
+     "tier": "niche"
+    },
+    {
+     "name": "Yucca Mountain",
+     "tier": "niche"
+    },
+    {
+     "name": "Chain reaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Steam turbine",
+     "tier": "niche"
+    },
+    {
+     "name": "Generator",
+     "tier": "niche"
+    },
+    {
+     "name": "Breeder reactor",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermal pollution",
+     "tier": "niche"
+    },
+    {
+     "name": "Radioactive decay",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Wind turbine",
+    "Solar panel",
+    "Smokestack scrubber"
+   ]
+  },
+  {
+   "prompt": "Name a natural hazard.",
+   "topic": "Earth Systems",
+   "answers": [
+    {
+     "name": "Earthquake",
+     "tier": "broad",
+     "aliases": [
+      "earthquakes"
+     ]
+    },
+    {
+     "name": "Hurricane",
+     "tier": "broad",
+     "aliases": [
+      "hurricanes"
+     ]
+    },
+    {
+     "name": "Tornado",
+     "tier": "broad",
+     "aliases": [
+      "tornadoes"
+     ]
+    },
+    {
+     "name": "Flood",
+     "tier": "broad",
+     "aliases": [
+      "floods"
+     ]
+    },
+    {
+     "name": "Volcano",
+     "tier": "broad",
+     "aliases": [
+      "volcanic eruption"
+     ]
+    },
+    {
+     "name": "Tsunami",
+     "tier": "broad"
+    },
+    {
+     "name": "Wildfire",
+     "tier": "medium",
+     "aliases": [
+      "wildfires"
+     ]
+    },
+    {
+     "name": "Drought",
+     "tier": "medium"
+    },
+    {
+     "name": "Landslide",
+     "tier": "medium"
+    },
+    {
+     "name": "Blizzard",
+     "tier": "medium"
+    },
+    {
+     "name": "Avalanche",
+     "tier": "medium"
+    },
+    {
+     "name": "Heat wave",
+     "tier": "medium"
+    },
+    {
+     "name": "Mudslide",
+     "tier": "niche",
+     "aliases": [
+      "lahar"
+     ]
+    },
+    {
+     "name": "Sinkhole",
+     "tier": "niche"
+    },
+    {
+     "name": "Storm surge",
+     "tier": "niche"
+    },
+    {
+     "name": "Pyroclastic flow",
+     "tier": "niche"
+    },
+    {
+     "name": "Typhoon",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyclone",
+     "tier": "niche"
+    },
+    {
+     "name": "Derecho",
+     "tier": "niche"
+    },
+    {
+     "name": "Hailstorm",
+     "tier": "niche"
+    },
+    {
+     "name": "Ice storm",
+     "tier": "niche"
+    },
+    {
+     "name": "Liquefaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Monsoon flooding",
+     "tier": "niche"
+    },
+    {
+     "name": "Dust storm",
+     "tier": "niche"
+    },
+    {
+     "name": "Rogue wave",
+     "tier": "niche"
+    },
+    {
+     "name": "Volcanic ash cloud",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Acid rain",
+    "Smog",
+    "Oil spill"
+   ]
+  },
+  {
+   "prompt": "Name a term from plate tectonics.",
+   "topic": "Earth Systems",
+   "answers": [
+    {
+     "name": "Plate",
+     "tier": "broad",
+     "aliases": [
+      "tectonic plates"
+     ]
+    },
+    {
+     "name": "Earthquake",
+     "tier": "broad"
+    },
+    {
+     "name": "Volcano",
+     "tier": "broad"
+    },
+    {
+     "name": "Fault",
+     "tier": "broad"
+    },
+    {
+     "name": "Convergent boundary",
+     "tier": "medium",
+     "aliases": [
+      "convergent"
+     ]
+    },
+    {
+     "name": "Divergent boundary",
+     "tier": "medium",
+     "aliases": [
+      "divergent"
+     ]
+    },
+    {
+     "name": "Transform boundary",
+     "tier": "medium",
+     "aliases": [
+      "transform"
+     ]
+    },
+    {
+     "name": "Subduction",
+     "tier": "medium"
+    },
+    {
+     "name": "Mid-ocean ridge",
+     "tier": "medium"
+    },
+    {
+     "name": "Ring of Fire",
+     "tier": "medium"
+    },
+    {
+     "name": "Hot spot",
+     "tier": "medium"
+    },
+    {
+     "name": "Seafloor spreading",
+     "tier": "niche"
+    },
+    {
+     "name": "Rift valley",
+     "tier": "niche"
+    },
+    {
+     "name": "Island arc",
+     "tier": "niche"
+    },
+    {
+     "name": "Ocean trench",
+     "tier": "niche",
+     "aliases": [
+      "trench"
+     ]
+    },
+    {
+     "name": "San Andreas Fault",
+     "tier": "niche"
+    },
+    {
+     "name": "Pangaea",
+     "tier": "niche"
+    },
+    {
+     "name": "Continental drift",
+     "tier": "niche"
+    },
+    {
+     "name": "Convection currents",
+     "tier": "niche"
+    },
+    {
+     "name": "Magma",
+     "tier": "niche"
+    },
+    {
+     "name": "Epicenter",
+     "tier": "niche"
+    },
+    {
+     "name": "Focus",
+     "tier": "niche",
+     "aliases": [
+      "hypocenter"
+     ]
+    },
+    {
+     "name": "Seismic waves",
+     "tier": "niche"
+    },
+    {
+     "name": "Richter scale",
+     "tier": "niche"
+    },
+    {
+     "name": "Moment magnitude scale",
+     "tier": "niche"
+    },
+    {
+     "name": "Orogeny",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ozone",
+    "Albedo",
+    "Jet stream"
+   ]
+  },
+  {
+   "prompt": "Name a factor that affects climate or weather.",
+   "topic": "Earth Systems",
+   "answers": [
+    {
+     "name": "Latitude",
+     "tier": "broad"
+    },
+    {
+     "name": "Altitude",
+     "tier": "broad",
+     "aliases": [
+      "elevation"
+     ]
+    },
+    {
+     "name": "Ocean currents",
+     "tier": "broad"
+    },
+    {
+     "name": "Sunlight",
+     "tier": "broad",
+     "aliases": [
+      "solar radiation"
+     ]
+    },
+    {
+     "name": "Wind",
+     "tier": "broad"
+    },
+    {
+     "name": "Coriolis effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Jet stream",
+     "tier": "medium"
+    },
+    {
+     "name": "El Niño",
+     "tier": "medium",
+     "aliases": [
+      "El Nino"
+     ]
+    },
+    {
+     "name": "La Niña",
+     "tier": "medium",
+     "aliases": [
+      "La Nina"
+     ]
+    },
+    {
+     "name": "Rain shadow",
+     "tier": "medium"
+    },
+    {
+     "name": "Albedo",
+     "tier": "medium"
+    },
+    {
+     "name": "Proximity to water",
+     "tier": "medium"
+    },
+    {
+     "name": "Hadley cell",
+     "tier": "niche"
+    },
+    {
+     "name": "Ferrel cell",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar cell",
+     "tier": "niche"
+    },
+    {
+     "name": "ENSO",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermohaline circulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Gulf Stream",
+     "tier": "niche"
+    },
+    {
+     "name": "Upwelling",
+     "tier": "niche"
+    },
+    {
+     "name": "Trade winds",
+     "tier": "niche"
+    },
+    {
+     "name": "Westerlies",
+     "tier": "niche"
+    },
+    {
+     "name": "Monsoon",
+     "tier": "niche"
+    },
+    {
+     "name": "Milankovitch cycles",
+     "tier": "niche"
+    },
+    {
+     "name": "Atmospheric convection",
+     "tier": "niche"
+    },
+    {
+     "name": "Orographic lift",
+     "tier": "niche"
+    },
+    {
+     "name": "Insolation",
+     "tier": "niche"
+    },
+    {
+     "name": "Intertropical convergence zone",
+     "tier": "niche",
+     "aliases": [
+      "ITCZ"
+     ]
+    }
+   ],
+   "decoys": [
+    "Plate tectonics",
+    "Biomagnification",
+    "Eutrophication"
+   ]
+  },
+  {
+   "prompt": "Name an ecosystem service.",
+   "topic": "Ecosystems",
+   "answers": [
+    {
+     "name": "Pollination",
+     "tier": "broad"
+    },
+    {
+     "name": "Clean air",
+     "tier": "broad"
+    },
+    {
+     "name": "Clean water",
+     "tier": "broad"
+    },
+    {
+     "name": "Food",
+     "tier": "broad"
+    },
+    {
+     "name": "Water purification",
+     "tier": "medium"
+    },
+    {
+     "name": "Flood control",
+     "tier": "medium"
+    },
+    {
+     "name": "Climate regulation",
+     "tier": "medium"
+    },
+    {
+     "name": "Timber",
+     "tier": "medium",
+     "aliases": [
+      "wood"
+     ]
+    },
+    {
+     "name": "Medicine",
+     "tier": "medium"
+    },
+    {
+     "name": "Recreation",
+     "tier": "medium"
+    },
+    {
+     "name": "Soil formation",
+     "tier": "medium"
+    },
+    {
+     "name": "Carbon sequestration",
+     "tier": "niche"
+    },
+    {
+     "name": "Nutrient cycling",
+     "tier": "niche"
+    },
+    {
+     "name": "Erosion control",
+     "tier": "niche"
+    },
+    {
+     "name": "Pest control",
+     "tier": "niche"
+    },
+    {
+     "name": "Provisioning services",
+     "tier": "niche"
+    },
+    {
+     "name": "Regulating services",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural services",
+     "tier": "niche"
+    },
+    {
+     "name": "Supporting services",
+     "tier": "niche"
+    },
+    {
+     "name": "Decomposition",
+     "tier": "niche"
+    },
+    {
+     "name": "Habitat provision",
+     "tier": "niche"
+    },
+    {
+     "name": "Genetic resources",
+     "tier": "niche"
+    },
+    {
+     "name": "Aesthetic value",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecotourism",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Strip mining",
+    "Overfishing",
+    "Pollution"
+   ]
+  },
+  {
+   "prompt": "Name a term about energy flow in an ecosystem.",
+   "topic": "Ecosystems",
+   "answers": [
+    {
+     "name": "Food chain",
+     "tier": "broad"
+    },
+    {
+     "name": "Food web",
+     "tier": "broad"
+    },
+    {
+     "name": "Producer",
+     "tier": "broad"
+    },
+    {
+     "name": "Consumer",
+     "tier": "broad"
+    },
+    {
+     "name": "Energy pyramid",
+     "tier": "broad"
+    },
+    {
+     "name": "Trophic level",
+     "tier": "medium"
+    },
+    {
+     "name": "10 percent rule",
+     "tier": "medium",
+     "aliases": [
+      "10% rule"
+     ]
+    },
+    {
+     "name": "Primary productivity",
+     "tier": "medium"
+    },
+    {
+     "name": "Biomass",
+     "tier": "medium"
+    },
+    {
+     "name": "Decomposer",
+     "tier": "medium"
+    },
+    {
+     "name": "Photosynthesis",
+     "tier": "medium"
+    },
+    {
+     "name": "Gross primary productivity",
+     "tier": "niche",
+     "aliases": [
+      "GPP"
+     ]
+    },
+    {
+     "name": "Net primary productivity",
+     "tier": "niche",
+     "aliases": [
+      "NPP"
+     ]
+    },
+    {
+     "name": "Pyramid of numbers",
+     "tier": "niche"
+    },
+    {
+     "name": "Pyramid of biomass",
+     "tier": "niche"
+    },
+    {
+     "name": "Second law of thermodynamics",
+     "tier": "niche"
+    },
+    {
+     "name": "Biomagnification",
+     "tier": "niche"
+    },
+    {
+     "name": "Bioaccumulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Chemosynthesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Assimilation efficiency",
+     "tier": "niche"
+    },
+    {
+     "name": "Respiration loss",
+     "tier": "niche"
+    },
+    {
+     "name": "Detritus",
+     "tier": "niche"
+    },
+    {
+     "name": "Secondary productivity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Plate tectonics",
+    "Ozone layer",
+    "Smog"
+   ]
+  },
+  {
+   "prompt": "Name a type of aquatic ecosystem.",
+   "topic": "Ecosystems",
+   "answers": [
+    {
+     "name": "Ocean",
+     "tier": "broad"
+    },
+    {
+     "name": "Lake",
+     "tier": "broad"
+    },
+    {
+     "name": "River",
+     "tier": "broad"
+    },
+    {
+     "name": "Pond",
+     "tier": "broad"
+    },
+    {
+     "name": "Coral reef",
+     "tier": "broad"
+    },
+    {
+     "name": "Wetland",
+     "tier": "broad"
+    },
+    {
+     "name": "Estuary",
+     "tier": "medium"
+    },
+    {
+     "name": "Marsh",
+     "tier": "medium"
+    },
+    {
+     "name": "Swamp",
+     "tier": "medium"
+    },
+    {
+     "name": "Mangrove",
+     "tier": "medium",
+     "aliases": [
+      "mangroves"
+     ]
+    },
+    {
+     "name": "Kelp forest",
+     "tier": "medium"
+    },
+    {
+     "name": "Stream",
+     "tier": "medium"
+    },
+    {
+     "name": "Bog",
+     "tier": "medium"
+    },
+    {
+     "name": "Salt marsh",
+     "tier": "niche"
+    },
+    {
+     "name": "Intertidal zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Benthic zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Pelagic zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Littoral zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Limnetic zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Profundal zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Abyssal zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrothermal vent",
+     "tier": "niche"
+    },
+    {
+     "name": "Fen",
+     "tier": "niche"
+    },
+    {
+     "name": "Seagrass bed",
+     "tier": "niche"
+    },
+    {
+     "name": "Open ocean",
+     "tier": "niche"
+    },
+    {
+     "name": "Neritic zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Photic zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Aphotic zone",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Tundra",
+    "Desert",
+    "Savanna"
+   ]
+  },
+  {
+   "prompt": "Name a population-growth term in environmental science.",
+   "topic": "Human Population",
+   "answers": [
+    {
+     "name": "Birth rate",
+     "tier": "broad"
+    },
+    {
+     "name": "Death rate",
+     "tier": "broad"
+    },
+    {
+     "name": "Population growth",
+     "tier": "broad"
+    },
+    {
+     "name": "Overpopulation",
+     "tier": "broad"
+    },
+    {
+     "name": "Total fertility rate",
+     "tier": "medium",
+     "aliases": [
+      "fertility rate"
+     ]
+    },
+    {
+     "name": "Replacement-level fertility",
+     "tier": "medium"
+    },
+    {
+     "name": "Life expectancy",
+     "tier": "medium"
+    },
+    {
+     "name": "Infant mortality",
+     "tier": "medium"
+    },
+    {
+     "name": "Demographic transition",
+     "tier": "medium"
+    },
+    {
+     "name": "Age structure diagram",
+     "tier": "medium",
+     "aliases": [
+      "population pyramid"
+     ]
+    },
+    {
+     "name": "Rule of 70",
+     "tier": "medium"
+    },
+    {
+     "name": "Crude birth rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Crude death rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Doubling time",
+     "tier": "niche"
+    },
+    {
+     "name": "Zero population growth",
+     "tier": "niche"
+    },
+    {
+     "name": "IPAT equation",
+     "tier": "niche",
+     "aliases": [
+      "IPAT"
+     ]
+    },
+    {
+     "name": "Thomas Malthus",
+     "tier": "niche",
+     "aliases": [
+      "Malthus"
+     ]
+    },
+    {
+     "name": "Carrying capacity",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecological footprint",
+     "tier": "niche"
+    },
+    {
+     "name": "Pre-industrial stage",
+     "tier": "niche"
+    },
+    {
+     "name": "Transitional stage",
+     "tier": "niche"
+    },
+    {
+     "name": "Industrial stage",
+     "tier": "niche"
+    },
+    {
+     "name": "Post-industrial stage",
+     "tier": "niche"
+    },
+    {
+     "name": "Net migration rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Dependency ratio",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gerrymandering",
+    "Primary productivity",
+    "Albedo"
+   ]
+  },
+  {
+   "prompt": "Name a human-health hazard from the environment.",
+   "topic": "Health",
+   "answers": [
+    {
+     "name": "Lead poisoning",
+     "tier": "broad",
+     "aliases": [
+      "lead"
+     ]
+    },
+    {
+     "name": "Air pollution",
+     "tier": "broad"
+    },
+    {
+     "name": "Mercury",
+     "tier": "broad"
+    },
+    {
+     "name": "Asbestos",
+     "tier": "broad"
+    },
+    {
+     "name": "Mosquitoes",
+     "tier": "broad"
+    },
+    {
+     "name": "Malaria",
+     "tier": "medium"
+    },
+    {
+     "name": "Radon",
+     "tier": "medium"
+    },
+    {
+     "name": "Smoking",
+     "tier": "medium",
+     "aliases": [
+      "tobacco smoke"
+     ]
+    },
+    {
+     "name": "Pesticides",
+     "tier": "medium"
+    },
+    {
+     "name": "Cholera",
+     "tier": "medium"
+    },
+    {
+     "name": "Lyme disease",
+     "tier": "medium"
+    },
+    {
+     "name": "Dysentery",
+     "tier": "niche"
+    },
+    {
+     "name": "West Nile virus",
+     "tier": "niche"
+    },
+    {
+     "name": "Zika virus",
+     "tier": "niche"
+    },
+    {
+     "name": "Tuberculosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Mesothelioma",
+     "tier": "niche"
+    },
+    {
+     "name": "Endocrine disruptors",
+     "tier": "niche"
+    },
+    {
+     "name": "BPA",
+     "tier": "niche",
+     "aliases": [
+      "bisphenol A"
+     ]
+    },
+    {
+     "name": "Phthalates",
+     "tier": "niche"
+    },
+    {
+     "name": "Sick building syndrome",
+     "tier": "niche"
+    },
+    {
+     "name": "Schistosomiasis",
+     "tier": "niche"
+    },
+    {
+     "name": "Dengue fever",
+     "tier": "niche"
+    },
+    {
+     "name": "Arsenic",
+     "tier": "niche"
+    },
+    {
+     "name": "Carbon monoxide",
+     "tier": "niche"
+    },
+    {
+     "name": "PCBs",
+     "tier": "niche"
+    },
+    {
+     "name": "Black lung disease",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Vitamin C",
+    "Exercise",
+    "Sunscreen"
+   ]
+  },
+  {
+   "prompt": "Name a toxicology or pollution-measurement term.",
+   "topic": "Health",
+   "answers": [
+    {
+     "name": "Toxin",
+     "tier": "broad"
+    },
+    {
+     "name": "Dose",
+     "tier": "broad"
+    },
+    {
+     "name": "Exposure",
+     "tier": "broad"
+    },
+    {
+     "name": "Carcinogen",
+     "tier": "broad"
+    },
+    {
+     "name": "LD50",
+     "tier": "medium"
+    },
+    {
+     "name": "Dose-response curve",
+     "tier": "medium"
+    },
+    {
+     "name": "Bioaccumulation",
+     "tier": "medium"
+    },
+    {
+     "name": "Biomagnification",
+     "tier": "medium"
+    },
+    {
+     "name": "Mutagen",
+     "tier": "medium"
+    },
+    {
+     "name": "Teratogen",
+     "tier": "medium"
+    },
+    {
+     "name": "Parts per million",
+     "tier": "medium",
+     "aliases": [
+      "ppm"
+     ]
+    },
+    {
+     "name": "Threshold dose",
+     "tier": "niche"
+    },
+    {
+     "name": "Synergism",
+     "tier": "niche"
+    },
+    {
+     "name": "Persistence",
+     "tier": "niche"
+    },
+    {
+     "name": "Acute toxicity",
+     "tier": "niche"
+    },
+    {
+     "name": "Chronic toxicity",
+     "tier": "niche"
+    },
+    {
+     "name": "ED50",
+     "tier": "niche"
+    },
+    {
+     "name": "Neurotoxin",
+     "tier": "niche"
+    },
+    {
+     "name": "Endocrine disruptor",
+     "tier": "niche"
+    },
+    {
+     "name": "Allergen",
+     "tier": "niche"
+    },
+    {
+     "name": "Risk assessment",
+     "tier": "niche"
+    },
+    {
+     "name": "Precautionary principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Parts per billion",
+     "tier": "niche",
+     "aliases": [
+      "ppb"
+     ]
+    },
+    {
+     "name": "Half-life",
+     "tier": "niche"
+    },
+    {
+     "name": "Persistent organic pollutant",
+     "tier": "niche",
+     "aliases": [
+      "POP"
+     ]
+    }
+   ],
+   "decoys": [
+    "Albedo",
+    "Trophic level",
+    "Primary productivity"
+   ]
+  },
+  {
+   "prompt": "Name a part of the ozone story or an ozone-depleting chemical.",
+   "topic": "Pollution",
+   "answers": [
+    {
+     "name": "Ozone layer",
+     "tier": "broad"
+    },
+    {
+     "name": "Ozone hole",
+     "tier": "broad"
+    },
+    {
+     "name": "CFCs",
+     "tier": "broad",
+     "aliases": [
+      "chlorofluorocarbons"
+     ]
+    },
+    {
+     "name": "UV radiation",
+     "tier": "broad",
+     "aliases": [
+      "ultraviolet"
+     ]
+    },
+    {
+     "name": "Montreal Protocol",
+     "tier": "medium"
+    },
+    {
+     "name": "Stratosphere",
+     "tier": "medium"
+    },
+    {
+     "name": "Aerosol cans",
+     "tier": "medium"
+    },
+    {
+     "name": "Halons",
+     "tier": "medium"
+    },
+    {
+     "name": "Antarctica",
+     "tier": "medium"
+    },
+    {
+     "name": "UV-B",
+     "tier": "niche"
+    },
+    {
+     "name": "UV-C",
+     "tier": "niche"
+    },
+    {
+     "name": "Chlorine radical",
+     "tier": "niche",
+     "aliases": [
+      "chlorine"
+     ]
+    },
+    {
+     "name": "Bromine",
+     "tier": "niche"
+    },
+    {
+     "name": "Methyl bromide",
+     "tier": "niche"
+    },
+    {
+     "name": "HCFCs",
+     "tier": "niche"
+    },
+    {
+     "name": "Carbon tetrachloride",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar stratospheric clouds",
+     "tier": "niche"
+    },
+    {
+     "name": "Dobson unit",
+     "tier": "niche"
+    },
+    {
+     "name": "Freon",
+     "tier": "niche"
+    },
+    {
+     "name": "Methyl chloroform",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar vortex",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Smog",
+    "Acid rain",
+    "Carbon dioxide"
+   ]
+  },
+  {
+   "prompt": "Name a cause or effect of acid rain.",
+   "topic": "Pollution",
+   "answers": [
+    {
+     "name": "Sulfur dioxide",
+     "tier": "broad",
+     "aliases": [
+      "SO2"
+     ]
+    },
+    {
+     "name": "Nitrogen oxides",
+     "tier": "broad",
+     "aliases": [
+      "NOx"
+     ]
+    },
+    {
+     "name": "Coal power plants",
+     "tier": "broad",
+     "aliases": [
+      "coal"
+     ]
+    },
+    {
+     "name": "Car exhaust",
+     "tier": "broad"
+    },
+    {
+     "name": "Dead lakes",
+     "tier": "medium"
+    },
+    {
+     "name": "Damaged forests",
+     "tier": "medium"
+    },
+    {
+     "name": "Corroded buildings",
+     "tier": "medium"
+    },
+    {
+     "name": "Sulfuric acid",
+     "tier": "medium"
+    },
+    {
+     "name": "Nitric acid",
+     "tier": "medium"
+    },
+    {
+     "name": "Low pH",
+     "tier": "medium"
+    },
+    {
+     "name": "Aluminum leaching",
+     "tier": "niche"
+    },
+    {
+     "name": "Calcium depletion",
+     "tier": "niche"
+    },
+    {
+     "name": "Limestone buffering",
+     "tier": "niche"
+    },
+    {
+     "name": "Liming lakes",
+     "tier": "niche"
+    },
+    {
+     "name": "Scrubbers",
+     "tier": "niche"
+    },
+    {
+     "name": "Acid deposition",
+     "tier": "niche"
+    },
+    {
+     "name": "Dry deposition",
+     "tier": "niche"
+    },
+    {
+     "name": "Wet deposition",
+     "tier": "niche"
+    },
+    {
+     "name": "Catalytic converter",
+     "tier": "niche"
+    },
+    {
+     "name": "Cap-and-trade",
+     "tier": "niche"
+    },
+    {
+     "name": "Statue erosion",
+     "tier": "niche"
+    },
+    {
+     "name": "Mobilized heavy metals",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ozone hole",
+    "Greenhouse effect",
+    "Eutrophication"
+   ]
+  },
+  {
+   "prompt": "Name a fishing practice or a problem with fisheries.",
+   "topic": "Ecosystems",
+   "answers": [
+    {
+     "name": "Overfishing",
+     "tier": "broad"
+    },
+    {
+     "name": "Bycatch",
+     "tier": "broad"
+    },
+    {
+     "name": "Fish farming",
+     "tier": "broad",
+     "aliases": [
+      "aquaculture"
+     ]
+    },
+    {
+     "name": "Trawling",
+     "tier": "broad"
+    },
+    {
+     "name": "Bottom trawling",
+     "tier": "medium"
+    },
+    {
+     "name": "Longline fishing",
+     "tier": "medium"
+    },
+    {
+     "name": "Drift nets",
+     "tier": "medium"
+    },
+    {
+     "name": "Purse seine",
+     "tier": "medium"
+    },
+    {
+     "name": "Fishery collapse",
+     "tier": "medium"
+    },
+    {
+     "name": "Dynamite fishing",
+     "tier": "medium"
+    },
+    {
+     "name": "Ghost nets",
+     "tier": "niche"
+    },
+    {
+     "name": "Tragedy of the commons",
+     "tier": "niche"
+    },
+    {
+     "name": "Maximum sustainable yield",
+     "tier": "niche"
+    },
+    {
+     "name": "Fishing down the food web",
+     "tier": "niche"
+    },
+    {
+     "name": "Exclusive economic zone",
+     "tier": "niche",
+     "aliases": [
+      "EEZ"
+     ]
+    },
+    {
+     "name": "Catch shares",
+     "tier": "niche"
+    },
+    {
+     "name": "Gill nets",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyanide fishing",
+     "tier": "niche"
+    },
+    {
+     "name": "Shark finning",
+     "tier": "niche"
+    },
+    {
+     "name": "Grand Banks cod collapse",
+     "tier": "niche"
+    },
+    {
+     "name": "Pole and line fishing",
+     "tier": "niche"
+    },
+    {
+     "name": "Marine Stewardship Council",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Strip mining",
+    "Clear-cutting",
+    "Fracking"
+   ]
+  },
+  {
+   "prompt": "Name an economic or policy tool for the environment.",
+   "topic": "Policy",
+   "answers": [
+    {
+     "name": "Carbon tax",
+     "tier": "broad"
+    },
+    {
+     "name": "Recycling programs",
+     "tier": "broad"
+    },
+    {
+     "name": "Regulations",
+     "tier": "broad"
+    },
+    {
+     "name": "Subsidies",
+     "tier": "broad"
+    },
+    {
+     "name": "Cap and trade",
+     "tier": "medium"
+    },
+    {
+     "name": "Tradable permits",
+     "tier": "medium"
+    },
+    {
+     "name": "Green taxes",
+     "tier": "medium"
+    },
+    {
+     "name": "Environmental impact statement",
+     "tier": "medium"
+    },
+    {
+     "name": "Externalities",
+     "tier": "medium"
+    },
+    {
+     "name": "Pigouvian tax",
+     "tier": "niche"
+    },
+    {
+     "name": "Polluter pays principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Command and control",
+     "tier": "niche"
+    },
+    {
+     "name": "Market-based approach",
+     "tier": "niche"
+    },
+    {
+     "name": "Triple bottom line",
+     "tier": "niche"
+    },
+    {
+     "name": "Natural capital",
+     "tier": "niche"
+    },
+    {
+     "name": "Full-cost pricing",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecosystem valuation",
+     "tier": "niche"
+    },
+    {
+     "name": "Tragedy of the commons",
+     "tier": "niche"
+    },
+    {
+     "name": "Sustainable development goals",
+     "tier": "niche",
+     "aliases": [
+      "SDGs"
+     ]
+    },
+    {
+     "name": "Environmental justice",
+     "tier": "niche"
+    },
+    {
+     "name": "Carbon offsets",
+     "tier": "niche"
+    },
+    {
+     "name": "Feed-in tariff",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Tariff on steel",
+    "Minimum wage",
+    "Income tax"
+   ]
+  },
+  {
+   "prompt": "Name an environmental disaster from history.",
+   "topic": "History",
+   "answers": [
+    {
+     "name": "Chernobyl",
+     "tier": "broad"
+    },
+    {
+     "name": "Deepwater Horizon",
+     "tier": "broad",
+     "aliases": [
+      "BP oil spill"
+     ]
+    },
+    {
+     "name": "Exxon Valdez",
+     "tier": "broad"
+    },
+    {
+     "name": "Dust Bowl",
+     "tier": "broad"
+    },
+    {
+     "name": "Fukushima",
+     "tier": "medium"
+    },
+    {
+     "name": "Love Canal",
+     "tier": "medium"
+    },
+    {
+     "name": "Three Mile Island",
+     "tier": "medium"
+    },
+    {
+     "name": "Flint water crisis",
+     "tier": "medium"
+    },
+    {
+     "name": "Bhopal disaster",
+     "tier": "medium",
+     "aliases": [
+      "Bhopal"
+     ]
+    },
+    {
+     "name": "Minamata disease",
+     "tier": "niche",
+     "aliases": [
+      "Minamata"
+     ]
+    },
+    {
+     "name": "Cuyahoga River fire",
+     "tier": "niche"
+    },
+    {
+     "name": "Great Smog of London",
+     "tier": "niche"
+    },
+    {
+     "name": "Aral Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Donora smog",
+     "tier": "niche"
+    },
+    {
+     "name": "Times Beach",
+     "tier": "niche"
+    },
+    {
+     "name": "Seveso disaster",
+     "tier": "niche"
+    },
+    {
+     "name": "Kuwaiti oil fires",
+     "tier": "niche"
+    },
+    {
+     "name": "Lake Nyos",
+     "tier": "niche"
+    },
+    {
+     "name": "Centralia mine fire",
+     "tier": "niche"
+    },
+    {
+     "name": "Kingston coal ash spill",
+     "tier": "niche"
+    },
+    {
+     "name": "East Palestine derailment",
+     "tier": "niche"
+    },
+    {
+     "name": "Dead Sea shrinking",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hindenburg",
+    "Titanic",
+    "Challenger"
+   ]
+  },
+  {
+   "prompt": "Name an environmental scientist or activist.",
+   "topic": "History",
+   "answers": [
+    {
+     "name": "Rachel Carson",
+     "tier": "broad",
+     "aliases": [
+      "Carson"
+     ]
+    },
+    {
+     "name": "John Muir",
+     "tier": "broad",
+     "aliases": [
+      "Muir"
+     ]
+    },
+    {
+     "name": "Greta Thunberg",
+     "tier": "broad",
+     "aliases": [
+      "Thunberg"
+     ]
+    },
+    {
+     "name": "Al Gore",
+     "tier": "broad"
+    },
+    {
+     "name": "Aldo Leopold",
+     "tier": "medium",
+     "aliases": [
+      "Leopold"
+     ]
+    },
+    {
+     "name": "Henry David Thoreau",
+     "tier": "medium",
+     "aliases": [
+      "Thoreau"
+     ]
+    },
+    {
+     "name": "Jane Goodall",
+     "tier": "medium",
+     "aliases": [
+      "Goodall"
+     ]
+    },
+    {
+     "name": "Wangari Maathai",
+     "tier": "medium",
+     "aliases": [
+      "Maathai"
+     ]
+    },
+    {
+     "name": "Theodore Roosevelt",
+     "tier": "medium"
+    },
+    {
+     "name": "Gifford Pinchot",
+     "tier": "medium",
+     "aliases": [
+      "Pinchot"
+     ]
+    },
+    {
+     "name": "Garrett Hardin",
+     "tier": "niche",
+     "aliases": [
+      "Hardin"
+     ]
+    },
+    {
+     "name": "Paul Ehrlich",
+     "tier": "niche",
+     "aliases": [
+      "Ehrlich"
+     ]
+    },
+    {
+     "name": "Edward O. Wilson",
+     "tier": "niche",
+     "aliases": [
+      "E.O. Wilson"
+     ]
+    },
+    {
+     "name": "Ansel Adams",
+     "tier": "niche"
+    },
+    {
+     "name": "Thomas Malthus",
+     "tier": "niche"
+    },
+    {
+     "name": "Gaylord Nelson",
+     "tier": "niche"
+    },
+    {
+     "name": "David Attenborough",
+     "tier": "niche",
+     "aliases": [
+      "Attenborough"
+     ]
+    },
+    {
+     "name": "Jacques Cousteau",
+     "tier": "niche",
+     "aliases": [
+      "Cousteau"
+     ]
+    },
+    {
+     "name": "Chico Mendes",
+     "tier": "niche"
+    },
+    {
+     "name": "Lois Gibbs",
+     "tier": "niche"
+    },
+    {
+     "name": "Sylvia Earle",
+     "tier": "niche"
+    },
+    {
+     "name": "Dian Fossey",
+     "tier": "niche"
+    },
+    {
+     "name": "Ken Saro-Wiwa",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Isaac Newton",
+    "Charles Babbage",
+    "Henry Ford"
+   ]
+  },
+  {
+   "prompt": "Name a unit used to measure energy or power.",
+   "topic": "Energy Resources",
+   "answers": [
+    {
+     "name": "Watt",
+     "tier": "broad"
+    },
+    {
+     "name": "Kilowatt-hour",
+     "tier": "broad",
+     "aliases": [
+      "kWh"
+     ]
+    },
+    {
+     "name": "Joule",
+     "tier": "broad"
+    },
+    {
+     "name": "Calorie",
+     "tier": "broad"
+    },
+    {
+     "name": "Kilowatt",
+     "tier": "medium"
+    },
+    {
+     "name": "Megawatt",
+     "tier": "medium"
+    },
+    {
+     "name": "BTU",
+     "tier": "medium",
+     "aliases": [
+      "British thermal unit"
+     ]
+    },
+    {
+     "name": "Horsepower",
+     "tier": "medium"
+    },
+    {
+     "name": "Gigawatt",
+     "tier": "medium"
+    },
+    {
+     "name": "Therm",
+     "tier": "niche"
+    },
+    {
+     "name": "Quad",
+     "tier": "niche"
+    },
+    {
+     "name": "Terawatt-hour",
+     "tier": "niche"
+    },
+    {
+     "name": "Erg",
+     "tier": "niche"
+    },
+    {
+     "name": "Electron volt",
+     "tier": "niche"
+    },
+    {
+     "name": "Barrel of oil equivalent",
+     "tier": "niche"
+    },
+    {
+     "name": "Ton of coal equivalent",
+     "tier": "niche"
+    },
+    {
+     "name": "Foot-pound",
+     "tier": "niche"
+    },
+    {
+     "name": "Megajoule",
+     "tier": "niche"
+    },
+    {
+     "name": "Kilocalorie",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Newton",
+    "Pascal",
+    "Ohm",
+    "Liter"
+   ]
+  },
+  {
+   "prompt": "Name a feature of an urban area that affects the environment.",
+   "topic": "Land and Soil",
+   "answers": [
+    {
+     "name": "Pollution",
+     "tier": "broad"
+    },
+    {
+     "name": "Traffic",
+     "tier": "broad"
+    },
+    {
+     "name": "Concrete",
+     "tier": "broad"
+    },
+    {
+     "name": "Skyscrapers",
+     "tier": "broad"
+    },
+    {
+     "name": "Parks",
+     "tier": "broad"
+    },
+    {
+     "name": "Urban heat island",
+     "tier": "medium"
+    },
+    {
+     "name": "Impervious surfaces",
+     "tier": "medium"
+    },
+    {
+     "name": "Urban sprawl",
+     "tier": "medium"
+    },
+    {
+     "name": "Public transportation",
+     "tier": "medium"
+    },
+    {
+     "name": "Green space",
+     "tier": "medium"
+    },
+    {
+     "name": "Stormwater runoff",
+     "tier": "medium"
+    },
+    {
+     "name": "Smart growth",
+     "tier": "niche"
+    },
+    {
+     "name": "Light pollution",
+     "tier": "niche"
+    },
+    {
+     "name": "Green roof",
+     "tier": "niche"
+    },
+    {
+     "name": "Brownfield",
+     "tier": "niche"
+    },
+    {
+     "name": "Infill development",
+     "tier": "niche"
+    },
+    {
+     "name": "Mixed-use zoning",
+     "tier": "niche"
+    },
+    {
+     "name": "Bioswale",
+     "tier": "niche"
+    },
+    {
+     "name": "Rain garden",
+     "tier": "niche"
+    },
+    {
+     "name": "Urban growth boundary",
+     "tier": "niche"
+    },
+    {
+     "name": "Transit-oriented development",
+     "tier": "niche"
+    },
+    {
+     "name": "Permeable pavement",
+     "tier": "niche"
+    },
+    {
+     "name": "Combined sewer overflow",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Coral reef",
+    "Tundra",
+    "Mid-ocean ridge"
+   ]
+  },
+  {
+   "prompt": "Name a part of the carbon cycle where carbon is stored.",
+   "topic": "Earth Systems",
+   "answers": [
+    {
+     "name": "Atmosphere",
+     "tier": "broad"
+    },
+    {
+     "name": "Ocean",
+     "tier": "broad",
+     "aliases": [
+      "oceans"
+     ]
+    },
+    {
+     "name": "Plants",
+     "tier": "broad"
+    },
+    {
+     "name": "Fossil fuels",
+     "tier": "broad"
+    },
+    {
+     "name": "Soil",
+     "tier": "broad"
+    },
+    {
+     "name": "Forests",
+     "tier": "medium"
+    },
+    {
+     "name": "Limestone",
+     "tier": "medium"
+    },
+    {
+     "name": "Sediments",
+     "tier": "medium"
+    },
+    {
+     "name": "Animals",
+     "tier": "medium"
+    },
+    {
+     "name": "Permafrost",
+     "tier": "medium"
+    },
+    {
+     "name": "Carbonate rocks",
+     "tier": "niche"
+    },
+    {
+     "name": "Marine sediments",
+     "tier": "niche"
+    },
+    {
+     "name": "Peat bogs",
+     "tier": "niche"
+    },
+    {
+     "name": "Deep ocean",
+     "tier": "niche"
+    },
+    {
+     "name": "Phytoplankton",
+     "tier": "niche"
+    },
+    {
+     "name": "Shells",
+     "tier": "niche"
+    },
+    {
+     "name": "Coral",
+     "tier": "niche"
+    },
+    {
+     "name": "Methane hydrates",
+     "tier": "niche"
+    },
+    {
+     "name": "Biomass",
+     "tier": "niche"
+    },
+    {
+     "name": "Detritus",
+     "tier": "niche"
+    },
+    {
+     "name": "Lithosphere",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ozone layer",
+    "Mantle plume",
+    "Jet stream"
+   ]
+  },
+  {
+   "prompt": "Name a part of the nitrogen or phosphorus cycle.",
+   "topic": "Earth Systems",
+   "answers": [
+    {
+     "name": "Nitrogen fixation",
+     "tier": "broad"
+    },
+    {
+     "name": "Fertilizer",
+     "tier": "broad"
+    },
+    {
+     "name": "Bacteria",
+     "tier": "broad"
+    },
+    {
+     "name": "Nitrogen gas",
+     "tier": "broad",
+     "aliases": [
+      "N2"
+     ]
+    },
+    {
+     "name": "Nitrification",
+     "tier": "medium"
+    },
+    {
+     "name": "Denitrification",
+     "tier": "medium"
+    },
+    {
+     "name": "Ammonia",
+     "tier": "medium"
+    },
+    {
+     "name": "Nitrate",
+     "tier": "medium"
+    },
+    {
+     "name": "Ammonification",
+     "tier": "medium"
+    },
+    {
+     "name": "Phosphate",
+     "tier": "medium"
+    },
+    {
+     "name": "Rocks",
+     "tier": "medium"
+    },
+    {
+     "name": "Assimilation",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhizobium",
+     "tier": "niche"
+    },
+    {
+     "name": "Root nodules",
+     "tier": "niche"
+    },
+    {
+     "name": "Nitrite",
+     "tier": "niche"
+    },
+    {
+     "name": "Lightning",
+     "tier": "niche"
+    },
+    {
+     "name": "Haber-Bosch process",
+     "tier": "niche"
+    },
+    {
+     "name": "Weathering",
+     "tier": "niche"
+    },
+    {
+     "name": "Guano",
+     "tier": "niche"
+    },
+    {
+     "name": "Sedimentation",
+     "tier": "niche"
+    },
+    {
+     "name": "Legumes",
+     "tier": "niche"
+    },
+    {
+     "name": "Ammonium",
+     "tier": "niche"
+    },
+    {
+     "name": "Nitrosomonas",
+     "tier": "niche"
+    },
+    {
+     "name": "Eutrophication",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Plate tectonics",
+    "Ozone",
+    "Carbonate"
+   ]
+  },
+  {
+   "prompt": "Name an indicator species or a sign of a healthy ecosystem.",
+   "topic": "Biodiversity",
+   "answers": [
+    {
+     "name": "Frogs",
+     "tier": "broad",
+     "aliases": [
+      "frog"
+     ]
+    },
+    {
+     "name": "Lichen",
+     "tier": "broad",
+     "aliases": [
+      "lichens"
+     ]
+    },
+    {
+     "name": "Biodiversity",
+     "tier": "broad"
+    },
+    {
+     "name": "Clean water",
+     "tier": "broad"
+    },
+    {
+     "name": "Mayflies",
+     "tier": "medium"
+    },
+    {
+     "name": "Stoneflies",
+     "tier": "medium"
+    },
+    {
+     "name": "Caddisflies",
+     "tier": "medium"
+    },
+    {
+     "name": "Trout",
+     "tier": "medium"
+    },
+    {
+     "name": "Amphibians",
+     "tier": "medium"
+    },
+    {
+     "name": "Salamanders",
+     "tier": "medium"
+    },
+    {
+     "name": "Freshwater mussels",
+     "tier": "niche"
+    },
+    {
+     "name": "Spotted owl",
+     "tier": "niche"
+    },
+    {
+     "name": "Bull trout",
+     "tier": "niche"
+    },
+    {
+     "name": "Macroinvertebrates",
+     "tier": "niche"
+    },
+    {
+     "name": "Species richness",
+     "tier": "niche"
+    },
+    {
+     "name": "Species evenness",
+     "tier": "niche"
+    },
+    {
+     "name": "Shannon diversity index",
+     "tier": "niche"
+    },
+    {
+     "name": "Keystone species",
+     "tier": "niche"
+    },
+    {
+     "name": "Coral health",
+     "tier": "niche"
+    },
+    {
+     "name": "Eelgrass",
+     "tier": "niche"
+    },
+    {
+     "name": "Peregrine falcon",
+     "tier": "niche"
+    },
+    {
+     "name": "River otter",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Algal bloom",
+    "Dead zone",
+    "Invasive carp"
+   ]
+  },
+  {
+   "prompt": "Name a step of the scientific process used in environmental studies.",
+   "topic": "Science Practices",
+   "answers": [
+    {
+     "name": "Hypothesis",
+     "tier": "broad"
+    },
+    {
+     "name": "Observation",
+     "tier": "broad"
+    },
+    {
+     "name": "Experiment",
+     "tier": "broad"
+    },
+    {
+     "name": "Data",
+     "tier": "broad"
+    },
+    {
+     "name": "Control group",
+     "tier": "medium"
+    },
+    {
+     "name": "Independent variable",
+     "tier": "medium"
+    },
+    {
+     "name": "Dependent variable",
+     "tier": "medium"
+    },
+    {
+     "name": "Sample size",
+     "tier": "medium"
+    },
+    {
+     "name": "Field study",
+     "tier": "medium"
+    },
+    {
+     "name": "Quadrat sampling",
+     "tier": "niche"
+    },
+    {
+     "name": "Transect",
+     "tier": "niche"
+    },
+    {
+     "name": "Mark and recapture",
+     "tier": "niche"
+    },
+    {
+     "name": "Natural experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Replication",
+     "tier": "niche"
+    },
+    {
+     "name": "Peer review",
+     "tier": "niche"
+    },
+    {
+     "name": "Remote sensing",
+     "tier": "niche"
+    },
+    {
+     "name": "GIS",
+     "tier": "niche"
+    },
+    {
+     "name": "Uncertainty",
+     "tier": "niche"
+    },
+    {
+     "name": "Correlation",
+     "tier": "niche"
+    },
+    {
+     "name": "Model",
+     "tier": "niche"
+    },
+    {
+     "name": "Bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Baseline data",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rumor",
+    "Opinion poll",
+    "Horoscope"
+   ]
+  },
+  {
+   "prompt": "Name an ocean current or ocean feature.",
+   "topic": "Earth Systems",
+   "answers": [
+    {
+     "name": "Gulf Stream",
+     "tier": "broad"
+    },
+    {
+     "name": "Tides",
+     "tier": "broad"
+    },
+    {
+     "name": "Waves",
+     "tier": "broad"
+    },
+    {
+     "name": "Coral reef",
+     "tier": "broad"
+    },
+    {
+     "name": "Upwelling",
+     "tier": "medium"
+    },
+    {
+     "name": "El Niño",
+     "tier": "medium"
+    },
+    {
+     "name": "Gyre",
+     "tier": "medium"
+    },
+    {
+     "name": "Continental shelf",
+     "tier": "medium"
+    },
+    {
+     "name": "Thermohaline circulation",
+     "tier": "medium"
+    },
+    {
+     "name": "Kuroshio Current",
+     "tier": "niche"
+    },
+    {
+     "name": "California Current",
+     "tier": "niche"
+    },
+    {
+     "name": "Humboldt Current",
+     "tier": "niche"
+    },
+    {
+     "name": "Labrador Current",
+     "tier": "niche"
+    },
+    {
+     "name": "North Atlantic Drift",
+     "tier": "niche"
+    },
+    {
+     "name": "Antarctic Circumpolar Current",
+     "tier": "niche"
+    },
+    {
+     "name": "Ekman transport",
+     "tier": "niche"
+    },
+    {
+     "name": "Mariana Trench",
+     "tier": "niche"
+    },
+    {
+     "name": "Abyssal plain",
+     "tier": "niche"
+    },
+    {
+     "name": "Downwelling",
+     "tier": "niche"
+    },
+    {
+     "name": "Great Ocean Conveyor Belt",
+     "tier": "niche"
+    },
+    {
+     "name": "Benguela Current",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Jet stream",
+    "Polar vortex",
+    "Monsoon"
+   ]
+  },
+  {
+   "prompt": "Name a material or product that can be recycled.",
+   "topic": "Waste",
+   "answers": [
+    {
+     "name": "Aluminum cans",
+     "tier": "broad",
+     "aliases": [
+      "aluminum"
+     ]
+    },
+    {
+     "name": "Paper",
+     "tier": "broad"
+    },
+    {
+     "name": "Plastic bottles",
+     "tier": "broad"
+    },
+    {
+     "name": "Glass",
+     "tier": "broad"
+    },
+    {
+     "name": "Cardboard",
+     "tier": "broad"
+    },
+    {
+     "name": "Steel cans",
+     "tier": "medium",
+     "aliases": [
+      "steel"
+     ]
+    },
+    {
+     "name": "Newspaper",
+     "tier": "medium"
+    },
+    {
+     "name": "Electronics",
+     "tier": "medium"
+    },
+    {
+     "name": "Batteries",
+     "tier": "medium"
+    },
+    {
+     "name": "Motor oil",
+     "tier": "medium"
+    },
+    {
+     "name": "Tires",
+     "tier": "medium"
+    },
+    {
+     "name": "Scrap metal",
+     "tier": "niche"
+    },
+    {
+     "name": "Copper wire",
+     "tier": "niche"
+    },
+    {
+     "name": "Textiles",
+     "tier": "niche",
+     "aliases": [
+      "clothing"
+     ]
+    },
+    {
+     "name": "Lead-acid batteries",
+     "tier": "niche"
+    },
+    {
+     "name": "Construction debris",
+     "tier": "niche"
+    },
+    {
+     "name": "Asphalt",
+     "tier": "niche"
+    },
+    {
+     "name": "Concrete",
+     "tier": "niche"
+    },
+    {
+     "name": "Food scraps",
+     "tier": "niche"
+    },
+    {
+     "name": "Yard waste",
+     "tier": "niche"
+    },
+    {
+     "name": "Printer cartridges",
+     "tier": "niche"
+    },
+    {
+     "name": "PET",
+     "tier": "niche"
+    },
+    {
+     "name": "HDPE",
+     "tier": "niche"
+    },
+    {
+     "name": "Styrofoam",
+     "tier": "niche",
+     "aliases": [
+      "polystyrene"
+     ]
+    },
+    {
+     "name": "Car parts",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ceramic",
+    "Mirror",
+    "Greasy pizza box"
+   ]
+  },
+  {
+   "prompt": "Name a type of power plant or electricity-generation device.",
+   "topic": "Energy Resources",
+   "answers": [
+    {
+     "name": "Coal plant",
+     "tier": "broad"
+    },
+    {
+     "name": "Nuclear plant",
+     "tier": "broad"
+    },
+    {
+     "name": "Wind turbine",
+     "tier": "broad"
+    },
+    {
+     "name": "Solar panel",
+     "tier": "broad"
+    },
+    {
+     "name": "Hydroelectric dam",
+     "tier": "broad",
+     "aliases": [
+      "dam"
+     ]
+    },
+    {
+     "name": "Natural gas plant",
+     "tier": "medium"
+    },
+    {
+     "name": "Geothermal plant",
+     "tier": "medium"
+    },
+    {
+     "name": "Generator",
+     "tier": "medium"
+    },
+    {
+     "name": "Turbine",
+     "tier": "medium"
+    },
+    {
+     "name": "Photovoltaic cell",
+     "tier": "medium"
+    },
+    {
+     "name": "Combined cycle plant",
+     "tier": "niche"
+    },
+    {
+     "name": "Peaker plant",
+     "tier": "niche"
+    },
+    {
+     "name": "Tidal barrage",
+     "tier": "niche"
+    },
+    {
+     "name": "Concentrated solar plant",
+     "tier": "niche"
+    },
+    {
+     "name": "Run-of-river",
+     "tier": "niche"
+    },
+    {
+     "name": "Pumped storage",
+     "tier": "niche"
+    },
+    {
+     "name": "Fuel cell",
+     "tier": "niche"
+    },
+    {
+     "name": "Steam turbine",
+     "tier": "niche"
+    },
+    {
+     "name": "Cogeneration plant",
+     "tier": "niche"
+    },
+    {
+     "name": "Biomass plant",
+     "tier": "niche"
+    },
+    {
+     "name": "Offshore wind farm",
+     "tier": "niche"
+    },
+    {
+     "name": "Microgrid",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Transformer",
+    "Power line",
+    "Battery charger"
+   ]
+  },
+  {
+   "prompt": "Name a term from sustainability.",
+   "topic": "Policy",
+   "answers": [
+    {
+     "name": "Sustainability",
+     "tier": "broad"
+    },
+    {
+     "name": "Conservation",
+     "tier": "broad"
+    },
+    {
+     "name": "Recycling",
+     "tier": "broad"
+    },
+    {
+     "name": "Renewable",
+     "tier": "broad"
+    },
+    {
+     "name": "Ecological footprint",
+     "tier": "medium"
+    },
+    {
+     "name": "Carbon footprint",
+     "tier": "medium"
+    },
+    {
+     "name": "Sustainable development",
+     "tier": "medium"
+    },
+    {
+     "name": "Preservation",
+     "tier": "medium"
+    },
+    {
+     "name": "Stewardship",
+     "tier": "medium"
+    },
+    {
+     "name": "Tragedy of the commons",
+     "tier": "niche"
+    },
+    {
+     "name": "Triple bottom line",
+     "tier": "niche"
+    },
+    {
+     "name": "Circular economy",
+     "tier": "niche"
+    },
+    {
+     "name": "Cradle to grave",
+     "tier": "niche"
+    },
+    {
+     "name": "Natural capital",
+     "tier": "niche"
+    },
+    {
+     "name": "Intergenerational equity",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecosystem-based management",
+     "tier": "niche"
+    },
+    {
+     "name": "Biocapacity",
+     "tier": "niche"
+    },
+    {
+     "name": "Overshoot",
+     "tier": "niche"
+    },
+    {
+     "name": "Brundtland Report",
+     "tier": "niche"
+    },
+    {
+     "name": "Life-cycle assessment",
+     "tier": "niche"
+    },
+    {
+     "name": "Precautionary principle",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Planned obsolescence",
+    "Fast fashion",
+    "Monoculture"
+   ]
+  },
+  {
+   "prompt": "Name a term about weather and air masses.",
+   "topic": "Earth Systems",
+   "answers": [
+    {
+     "name": "Cold front",
+     "tier": "broad"
+    },
+    {
+     "name": "Warm front",
+     "tier": "broad"
+    },
+    {
+     "name": "Humidity",
+     "tier": "broad"
+    },
+    {
+     "name": "Precipitation",
+     "tier": "broad"
+    },
+    {
+     "name": "High pressure",
+     "tier": "medium"
+    },
+    {
+     "name": "Low pressure",
+     "tier": "medium"
+    },
+    {
+     "name": "Air mass",
+     "tier": "medium"
+    },
+    {
+     "name": "Dew point",
+     "tier": "medium"
+    },
+    {
+     "name": "Stationary front",
+     "tier": "medium"
+    },
+    {
+     "name": "Occluded front",
+     "tier": "medium"
+    },
+    {
+     "name": "Maritime tropical",
+     "tier": "niche"
+    },
+    {
+     "name": "Continental polar",
+     "tier": "niche"
+    },
+    {
+     "name": "Inversion",
+     "tier": "niche",
+     "aliases": [
+      "temperature inversion"
+     ]
+    },
+    {
+     "name": "Adiabatic cooling",
+     "tier": "niche"
+    },
+    {
+     "name": "Lapse rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Barometric pressure",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative humidity",
+     "tier": "niche"
+    },
+    {
+     "name": "Cumulonimbus",
+     "tier": "niche"
+    },
+    {
+     "name": "Isobar",
+     "tier": "niche"
+    },
+    {
+     "name": "Orographic precipitation",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea breeze",
+     "tier": "niche"
+    },
+    {
+     "name": "Katabatic wind",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Plate boundary",
+    "Subduction",
+    "Tectonic"
+   ]
+  },
+  {
+   "prompt": "Name a type of rock or a rock-cycle process.",
+   "topic": "Earth Systems",
+   "answers": [
+    {
+     "name": "Igneous",
+     "tier": "broad"
+    },
+    {
+     "name": "Sedimentary",
+     "tier": "broad"
+    },
+    {
+     "name": "Metamorphic",
+     "tier": "broad"
+    },
+    {
+     "name": "Weathering",
+     "tier": "broad"
+    },
+    {
+     "name": "Erosion",
+     "tier": "broad"
+    },
+    {
+     "name": "Granite",
+     "tier": "medium"
+    },
+    {
+     "name": "Basalt",
+     "tier": "medium"
+    },
+    {
+     "name": "Limestone",
+     "tier": "medium"
+    },
+    {
+     "name": "Sandstone",
+     "tier": "medium"
+    },
+    {
+     "name": "Marble",
+     "tier": "medium"
+    },
+    {
+     "name": "Melting",
+     "tier": "medium"
+    },
+    {
+     "name": "Deposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Compaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Cementation",
+     "tier": "niche"
+    },
+    {
+     "name": "Crystallization",
+     "tier": "niche"
+    },
+    {
+     "name": "Lithification",
+     "tier": "niche"
+    },
+    {
+     "name": "Obsidian",
+     "tier": "niche"
+    },
+    {
+     "name": "Pumice",
+     "tier": "niche"
+    },
+    {
+     "name": "Shale",
+     "tier": "niche"
+    },
+    {
+     "name": "Slate",
+     "tier": "niche"
+    },
+    {
+     "name": "Gneiss",
+     "tier": "niche"
+    },
+    {
+     "name": "Schist",
+     "tier": "niche"
+    },
+    {
+     "name": "Quartzite",
+     "tier": "niche"
+    },
+    {
+     "name": "Conglomerate",
+     "tier": "niche"
+    },
+    {
+     "name": "Uplift",
+     "tier": "niche"
+    },
+    {
+     "name": "Extrusive",
+     "tier": "niche"
+    },
+    {
+     "name": "Intrusive",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ozone",
+    "Albedo",
+    "Leachate"
+   ]
+  }
+ ],
+ "decoys": [
+  "Mitosis",
+  "Covalent bond",
+  "Photon",
+  "Momentum",
+  "Gerrymandering",
+  "Sonnet",
+  "Isotonic",
+  "Torque",
+  "Voltage"
+ ]
+}

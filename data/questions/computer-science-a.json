@@ -1,0 +1,4994 @@
+{
+ "id": "computer-science-a",
+ "questions": [
+  {
+   "prompt": "Name a Java data type, primitive or reference.",
+   "topic": "Primitive Types",
+   "answers": [
+    {
+     "name": "int",
+     "tier": "broad"
+    },
+    {
+     "name": "double",
+     "tier": "broad"
+    },
+    {
+     "name": "boolean",
+     "tier": "broad"
+    },
+    {
+     "name": "String",
+     "tier": "broad"
+    },
+    {
+     "name": "char",
+     "tier": "broad"
+    },
+    {
+     "name": "long",
+     "tier": "medium"
+    },
+    {
+     "name": "float",
+     "tier": "medium"
+    },
+    {
+     "name": "short",
+     "tier": "medium"
+    },
+    {
+     "name": "byte",
+     "tier": "medium"
+    },
+    {
+     "name": "ArrayList",
+     "tier": "medium"
+    },
+    {
+     "name": "Array",
+     "tier": "medium"
+    },
+    {
+     "name": "Object",
+     "tier": "medium"
+    },
+    {
+     "name": "Integer",
+     "tier": "niche"
+    },
+    {
+     "name": "Character",
+     "tier": "niche"
+    },
+    {
+     "name": "Scanner",
+     "tier": "niche"
+    },
+    {
+     "name": "StringBuilder",
+     "tier": "niche"
+    },
+    {
+     "name": "2D int array",
+     "tier": "niche"
+    },
+    {
+     "name": "List",
+     "tier": "niche"
+    },
+    {
+     "name": "Random",
+     "tier": "niche"
+    },
+    {
+     "name": "Wrapper class",
+     "tier": "niche"
+    },
+    {
+     "name": "Enum",
+     "tier": "niche"
+    },
+    {
+     "name": "Interface type",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "var",
+    "let",
+    "number",
+    "str"
+   ]
+  },
+  {
+   "prompt": "Name a Java keyword.",
+   "topic": "Java Syntax",
+   "answers": [
+    {
+     "name": "public",
+     "tier": "broad"
+    },
+    {
+     "name": "class",
+     "tier": "broad"
+    },
+    {
+     "name": "static",
+     "tier": "broad"
+    },
+    {
+     "name": "void",
+     "tier": "broad"
+    },
+    {
+     "name": "int",
+     "tier": "broad"
+    },
+    {
+     "name": "if",
+     "tier": "broad"
+    },
+    {
+     "name": "else",
+     "tier": "broad"
+    },
+    {
+     "name": "return",
+     "tier": "broad"
+    },
+    {
+     "name": "private",
+     "tier": "medium"
+    },
+    {
+     "name": "new",
+     "tier": "medium"
+    },
+    {
+     "name": "for",
+     "tier": "medium"
+    },
+    {
+     "name": "while",
+     "tier": "medium"
+    },
+    {
+     "name": "boolean",
+     "tier": "medium"
+    },
+    {
+     "name": "double",
+     "tier": "medium"
+    },
+    {
+     "name": "this",
+     "tier": "medium"
+    },
+    {
+     "name": "final",
+     "tier": "medium"
+    },
+    {
+     "name": "extends",
+     "tier": "niche"
+    },
+    {
+     "name": "super",
+     "tier": "niche"
+    },
+    {
+     "name": "implements",
+     "tier": "niche"
+    },
+    {
+     "name": "interface",
+     "tier": "niche"
+    },
+    {
+     "name": "abstract",
+     "tier": "niche"
+    },
+    {
+     "name": "instanceof",
+     "tier": "niche"
+    },
+    {
+     "name": "break",
+     "tier": "niche"
+    },
+    {
+     "name": "continue",
+     "tier": "niche"
+    },
+    {
+     "name": "null",
+     "tier": "niche"
+    },
+    {
+     "name": "protected",
+     "tier": "niche"
+    },
+    {
+     "name": "switch",
+     "tier": "niche"
+    },
+    {
+     "name": "case",
+     "tier": "niche"
+    },
+    {
+     "name": "try",
+     "tier": "niche"
+    },
+    {
+     "name": "catch",
+     "tier": "niche"
+    },
+    {
+     "name": "throw",
+     "tier": "niche"
+    },
+    {
+     "name": "import",
+     "tier": "niche"
+    },
+    {
+     "name": "package",
+     "tier": "niche"
+    },
+    {
+     "name": "do",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "function",
+    "def",
+    "var",
+    "elif",
+    "begin"
+   ]
+  },
+  {
+   "prompt": "Name a Java operator by its name.",
+   "topic": "Expressions",
+   "answers": [
+    {
+     "name": "Addition",
+     "tier": "broad"
+    },
+    {
+     "name": "Subtraction",
+     "tier": "broad"
+    },
+    {
+     "name": "Multiplication",
+     "tier": "broad"
+    },
+    {
+     "name": "Division",
+     "tier": "broad"
+    },
+    {
+     "name": "Assignment",
+     "tier": "broad"
+    },
+    {
+     "name": "Modulus",
+     "tier": "medium",
+     "aliases": [
+      "modulo",
+      "remainder"
+     ]
+    },
+    {
+     "name": "Equality",
+     "tier": "medium",
+     "aliases": [
+      "equals operator"
+     ]
+    },
+    {
+     "name": "Not equal",
+     "tier": "medium"
+    },
+    {
+     "name": "Less than",
+     "tier": "medium"
+    },
+    {
+     "name": "Greater than",
+     "tier": "medium"
+    },
+    {
+     "name": "Logical AND",
+     "tier": "medium"
+    },
+    {
+     "name": "Logical OR",
+     "tier": "medium"
+    },
+    {
+     "name": "Logical NOT",
+     "tier": "medium"
+    },
+    {
+     "name": "Less than or equal",
+     "tier": "niche"
+    },
+    {
+     "name": "Greater than or equal",
+     "tier": "niche"
+    },
+    {
+     "name": "Increment",
+     "tier": "niche"
+    },
+    {
+     "name": "Decrement",
+     "tier": "niche"
+    },
+    {
+     "name": "Compound assignment",
+     "tier": "niche"
+    },
+    {
+     "name": "Plus-equals",
+     "tier": "niche"
+    },
+    {
+     "name": "Ternary operator",
+     "tier": "niche",
+     "aliases": [
+      "conditional operator"
+     ]
+    },
+    {
+     "name": "Cast operator",
+     "tier": "niche",
+     "aliases": [
+      "casting"
+     ]
+    },
+    {
+     "name": "instanceof",
+     "tier": "niche"
+    },
+    {
+     "name": "String concatenation",
+     "tier": "niche"
+    },
+    {
+     "name": "Unary minus",
+     "tier": "niche"
+    },
+    {
+     "name": "Dot operator",
+     "tier": "niche"
+    },
+    {
+     "name": "Bitwise AND",
+     "tier": "niche"
+    },
+    {
+     "name": "Left shift",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Exponent operator",
+    "Integer power",
+    "Floor operator"
+   ]
+  },
+  {
+   "prompt": "Name a method of the Java String class.",
+   "topic": "String Methods",
+   "answers": [
+    {
+     "name": "length",
+     "tier": "broad"
+    },
+    {
+     "name": "substring",
+     "tier": "broad"
+    },
+    {
+     "name": "equals",
+     "tier": "broad"
+    },
+    {
+     "name": "indexOf",
+     "tier": "broad"
+    },
+    {
+     "name": "charAt",
+     "tier": "medium"
+    },
+    {
+     "name": "compareTo",
+     "tier": "medium"
+    },
+    {
+     "name": "toUpperCase",
+     "tier": "medium"
+    },
+    {
+     "name": "toLowerCase",
+     "tier": "medium"
+    },
+    {
+     "name": "concat",
+     "tier": "medium"
+    },
+    {
+     "name": "contains",
+     "tier": "medium"
+    },
+    {
+     "name": "equalsIgnoreCase",
+     "tier": "niche"
+    },
+    {
+     "name": "trim",
+     "tier": "niche"
+    },
+    {
+     "name": "split",
+     "tier": "niche"
+    },
+    {
+     "name": "replace",
+     "tier": "niche"
+    },
+    {
+     "name": "startsWith",
+     "tier": "niche"
+    },
+    {
+     "name": "endsWith",
+     "tier": "niche"
+    },
+    {
+     "name": "lastIndexOf",
+     "tier": "niche"
+    },
+    {
+     "name": "isEmpty",
+     "tier": "niche"
+    },
+    {
+     "name": "toCharArray",
+     "tier": "niche"
+    },
+    {
+     "name": "valueOf",
+     "tier": "niche"
+    },
+    {
+     "name": "strip",
+     "tier": "niche"
+    },
+    {
+     "name": "charAt index out of bounds",
+     "tier": "niche"
+    },
+    {
+     "name": "compareToIgnoreCase",
+     "tier": "niche"
+    },
+    {
+     "name": "matches",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "push",
+    "pop",
+    "append",
+    "size"
+   ]
+  },
+  {
+   "prompt": "Name a method from the Java Math class.",
+   "topic": "Using Objects",
+   "answers": [
+    {
+     "name": "Math.random",
+     "tier": "broad"
+    },
+    {
+     "name": "Math.abs",
+     "tier": "broad"
+    },
+    {
+     "name": "Math.pow",
+     "tier": "broad"
+    },
+    {
+     "name": "Math.sqrt",
+     "tier": "broad"
+    },
+    {
+     "name": "Math.max",
+     "tier": "medium"
+    },
+    {
+     "name": "Math.min",
+     "tier": "medium"
+    },
+    {
+     "name": "Math.round",
+     "tier": "medium"
+    },
+    {
+     "name": "Math.floor",
+     "tier": "medium"
+    },
+    {
+     "name": "Math.ceil",
+     "tier": "medium"
+    },
+    {
+     "name": "Math.PI",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.E",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.log",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.exp",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.sin",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.cos",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.toRadians",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.hypot",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.cbrt",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.signum",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.floorDiv",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.log10",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Math.rand",
+    "Math.square",
+    "Math.average"
+   ]
+  },
+  {
+   "prompt": "Name a method of the Java ArrayList class.",
+   "topic": "ArrayList",
+   "answers": [
+    {
+     "name": "add",
+     "tier": "broad"
+    },
+    {
+     "name": "get",
+     "tier": "broad"
+    },
+    {
+     "name": "size",
+     "tier": "broad"
+    },
+    {
+     "name": "remove",
+     "tier": "broad"
+    },
+    {
+     "name": "set",
+     "tier": "broad"
+    },
+    {
+     "name": "contains",
+     "tier": "medium"
+    },
+    {
+     "name": "indexOf",
+     "tier": "medium"
+    },
+    {
+     "name": "isEmpty",
+     "tier": "medium"
+    },
+    {
+     "name": "clear",
+     "tier": "medium"
+    },
+    {
+     "name": "add at index",
+     "tier": "medium"
+    },
+    {
+     "name": "addAll",
+     "tier": "niche"
+    },
+    {
+     "name": "removeAll",
+     "tier": "niche"
+    },
+    {
+     "name": "lastIndexOf",
+     "tier": "niche"
+    },
+    {
+     "name": "toArray",
+     "tier": "niche"
+    },
+    {
+     "name": "sort",
+     "tier": "niche"
+    },
+    {
+     "name": "iterator",
+     "tier": "niche"
+    },
+    {
+     "name": "subList",
+     "tier": "niche"
+    },
+    {
+     "name": "ensureCapacity",
+     "tier": "niche"
+    },
+    {
+     "name": "trimToSize",
+     "tier": "niche"
+    },
+    {
+     "name": "equals",
+     "tier": "niche"
+    },
+    {
+     "name": "forEach",
+     "tier": "niche"
+    },
+    {
+     "name": "removeIf",
+     "tier": "niche"
+    },
+    {
+     "name": "listIterator",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "length",
+    "push",
+    "pop",
+    "append"
+   ]
+  },
+  {
+   "prompt": "Name a kind of loop or loop concept.",
+   "topic": "Iteration",
+   "answers": [
+    {
+     "name": "for loop",
+     "tier": "broad"
+    },
+    {
+     "name": "while loop",
+     "tier": "broad"
+    },
+    {
+     "name": "Loop",
+     "tier": "broad"
+    },
+    {
+     "name": "Iteration",
+     "tier": "broad"
+    },
+    {
+     "name": "Enhanced for loop",
+     "tier": "medium",
+     "aliases": [
+      "for-each loop"
+     ]
+    },
+    {
+     "name": "Nested loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinite loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Loop counter",
+     "tier": "medium"
+    },
+    {
+     "name": "do-while loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Off-by-one error",
+     "tier": "niche"
+    },
+    {
+     "name": "Loop condition",
+     "tier": "niche"
+    },
+    {
+     "name": "Loop body",
+     "tier": "niche"
+    },
+    {
+     "name": "Loop control variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Sentinel value",
+     "tier": "niche"
+    },
+    {
+     "name": "break",
+     "tier": "niche"
+    },
+    {
+     "name": "continue",
+     "tier": "niche"
+    },
+    {
+     "name": "Accumulator",
+     "tier": "niche"
+    },
+    {
+     "name": "Traversal",
+     "tier": "niche"
+    },
+    {
+     "name": "Loop invariant",
+     "tier": "niche"
+    },
+    {
+     "name": "Early exit",
+     "tier": "niche"
+    },
+    {
+     "name": "Counting loop",
+     "tier": "niche"
+    },
+    {
+     "name": "Statement execution count",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Recursion only",
+    "Goto",
+    "Repeat-until"
+   ]
+  },
+  {
+   "prompt": "Name a conditional or Boolean concept in Java.",
+   "topic": "Selection",
+   "answers": [
+    {
+     "name": "if statement",
+     "tier": "broad"
+    },
+    {
+     "name": "else",
+     "tier": "broad"
+    },
+    {
+     "name": "Boolean",
+     "tier": "broad"
+    },
+    {
+     "name": "true",
+     "tier": "broad"
+    },
+    {
+     "name": "false",
+     "tier": "broad"
+    },
+    {
+     "name": "else if",
+     "tier": "medium"
+    },
+    {
+     "name": "Nested if",
+     "tier": "medium"
+    },
+    {
+     "name": "Logical AND",
+     "tier": "medium"
+    },
+    {
+     "name": "Logical OR",
+     "tier": "medium"
+    },
+    {
+     "name": "Logical NOT",
+     "tier": "medium"
+    },
+    {
+     "name": "Relational operator",
+     "tier": "medium"
+    },
+    {
+     "name": "De Morgan's laws",
+     "tier": "niche"
+    },
+    {
+     "name": "Short-circuit evaluation",
+     "tier": "niche"
+    },
+    {
+     "name": "Truth table",
+     "tier": "niche"
+    },
+    {
+     "name": "Ternary operator",
+     "tier": "niche"
+    },
+    {
+     "name": "switch statement",
+     "tier": "niche"
+    },
+    {
+     "name": "Dangling else",
+     "tier": "niche"
+    },
+    {
+     "name": "Equivalent Boolean expressions",
+     "tier": "niche"
+    },
+    {
+     "name": "Compound Boolean expression",
+     "tier": "niche"
+    },
+    {
+     "name": "Boolean variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Precedence of operators",
+     "tier": "niche"
+    },
+    {
+     "name": "Guard condition",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "elif",
+    "unless",
+    "case when"
+   ]
+  },
+  {
+   "prompt": "Name a term from object-oriented programming.",
+   "topic": "Classes",
+   "answers": [
+    {
+     "name": "Class",
+     "tier": "broad"
+    },
+    {
+     "name": "Object",
+     "tier": "broad"
+    },
+    {
+     "name": "Method",
+     "tier": "broad"
+    },
+    {
+     "name": "Inheritance",
+     "tier": "broad"
+    },
+    {
+     "name": "Constructor",
+     "tier": "broad"
+    },
+    {
+     "name": "Instance variable",
+     "tier": "medium"
+    },
+    {
+     "name": "Encapsulation",
+     "tier": "medium"
+    },
+    {
+     "name": "Polymorphism",
+     "tier": "medium"
+    },
+    {
+     "name": "Abstraction",
+     "tier": "medium"
+    },
+    {
+     "name": "Instance",
+     "tier": "medium"
+    },
+    {
+     "name": "Interface",
+     "tier": "medium"
+    },
+    {
+     "name": "Superclass",
+     "tier": "niche"
+    },
+    {
+     "name": "Subclass",
+     "tier": "niche"
+    },
+    {
+     "name": "Overriding",
+     "tier": "niche"
+    },
+    {
+     "name": "Overloading",
+     "tier": "niche"
+    },
+    {
+     "name": "Accessor method",
+     "tier": "niche",
+     "aliases": [
+      "getter"
+     ]
+    },
+    {
+     "name": "Mutator method",
+     "tier": "niche",
+     "aliases": [
+      "setter"
+     ]
+    },
+    {
+     "name": "Static method",
+     "tier": "niche"
+    },
+    {
+     "name": "Static variable",
+     "tier": "niche"
+    },
+    {
+     "name": "this keyword",
+     "tier": "niche"
+    },
+    {
+     "name": "super keyword",
+     "tier": "niche"
+    },
+    {
+     "name": "Abstract class",
+     "tier": "niche"
+    },
+    {
+     "name": "Dynamic binding",
+     "tier": "niche"
+    },
+    {
+     "name": "Is-a relationship",
+     "tier": "niche"
+    },
+    {
+     "name": "Has-a relationship",
+     "tier": "niche"
+    },
+    {
+     "name": "Composition",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pointer",
+    "Struct",
+    "Module"
+   ]
+  },
+  {
+   "prompt": "Name a part of a Java class definition.",
+   "topic": "Classes",
+   "answers": [
+    {
+     "name": "Class header",
+     "tier": "broad"
+    },
+    {
+     "name": "Instance variables",
+     "tier": "broad",
+     "aliases": [
+      "fields"
+     ]
+    },
+    {
+     "name": "Constructor",
+     "tier": "broad"
+    },
+    {
+     "name": "Methods",
+     "tier": "broad"
+    },
+    {
+     "name": "Access modifier",
+     "tier": "medium"
+    },
+    {
+     "name": "private",
+     "tier": "medium"
+    },
+    {
+     "name": "public",
+     "tier": "medium"
+    },
+    {
+     "name": "Return type",
+     "tier": "medium"
+    },
+    {
+     "name": "Parameters",
+     "tier": "medium"
+    },
+    {
+     "name": "Method signature",
+     "tier": "niche"
+    },
+    {
+     "name": "Default constructor",
+     "tier": "niche"
+    },
+    {
+     "name": "Overloaded constructor",
+     "tier": "niche"
+    },
+    {
+     "name": "Static field",
+     "tier": "niche"
+    },
+    {
+     "name": "Final field",
+     "tier": "niche"
+    },
+    {
+     "name": "Javadoc comment",
+     "tier": "niche"
+    },
+    {
+     "name": "Precondition",
+     "tier": "niche"
+    },
+    {
+     "name": "Postcondition",
+     "tier": "niche"
+    },
+    {
+     "name": "toString method",
+     "tier": "niche"
+    },
+    {
+     "name": "equals method",
+     "tier": "niche"
+    },
+    {
+     "name": "Class body braces",
+     "tier": "niche"
+    },
+    {
+     "name": "Package declaration",
+     "tier": "niche"
+    },
+    {
+     "name": "Import statement",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "main loop",
+    "Header file",
+    "Makefile"
+   ]
+  },
+  {
+   "prompt": "Name an access modifier or a related keyword.",
+   "topic": "Classes",
+   "answers": [
+    {
+     "name": "public",
+     "tier": "broad"
+    },
+    {
+     "name": "private",
+     "tier": "broad"
+    },
+    {
+     "name": "protected",
+     "tier": "medium"
+    },
+    {
+     "name": "static",
+     "tier": "medium"
+    },
+    {
+     "name": "final",
+     "tier": "medium"
+    },
+    {
+     "name": "Package-private",
+     "tier": "niche"
+    },
+    {
+     "name": "abstract",
+     "tier": "niche"
+    },
+    {
+     "name": "transient",
+     "tier": "niche"
+    },
+    {
+     "name": "volatile",
+     "tier": "niche"
+    },
+    {
+     "name": "synchronized",
+     "tier": "niche"
+    },
+    {
+     "name": "native",
+     "tier": "niche"
+    },
+    {
+     "name": "sealed",
+     "tier": "niche"
+    },
+    {
+     "name": "Encapsulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Information hiding",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "global",
+    "local",
+    "friend"
+   ]
+  },
+  {
+   "prompt": "Name a term about methods.",
+   "topic": "Methods",
+   "answers": [
+    {
+     "name": "Method",
+     "tier": "broad"
+    },
+    {
+     "name": "Parameter",
+     "tier": "broad"
+    },
+    {
+     "name": "Return value",
+     "tier": "broad"
+    },
+    {
+     "name": "Argument",
+     "tier": "broad"
+    },
+    {
+     "name": "Method call",
+     "tier": "broad"
+    },
+    {
+     "name": "Return type",
+     "tier": "medium"
+    },
+    {
+     "name": "void method",
+     "tier": "medium"
+    },
+    {
+     "name": "Method header",
+     "tier": "medium"
+    },
+    {
+     "name": "Method signature",
+     "tier": "medium"
+    },
+    {
+     "name": "Overloading",
+     "tier": "medium"
+    },
+    {
+     "name": "Formal parameter",
+     "tier": "niche"
+    },
+    {
+     "name": "Actual parameter",
+     "tier": "niche"
+    },
+    {
+     "name": "Pass by value",
+     "tier": "niche"
+    },
+    {
+     "name": "Local variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Scope",
+     "tier": "niche"
+    },
+    {
+     "name": "Static method",
+     "tier": "niche"
+    },
+    {
+     "name": "Instance method",
+     "tier": "niche"
+    },
+    {
+     "name": "Precondition",
+     "tier": "niche"
+    },
+    {
+     "name": "Postcondition",
+     "tier": "niche"
+    },
+    {
+     "name": "Helper method",
+     "tier": "niche"
+    },
+    {
+     "name": "Side effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Procedural abstraction",
+     "tier": "niche"
+    },
+    {
+     "name": "Call stack",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pointer to function",
+    "Lambda capture",
+    "Macro"
+   ]
+  },
+  {
+   "prompt": "Name a common runtime error or exception in Java.",
+   "topic": "Errors",
+   "answers": [
+    {
+     "name": "NullPointerException",
+     "tier": "broad"
+    },
+    {
+     "name": "ArrayIndexOutOfBoundsException",
+     "tier": "broad",
+     "aliases": [
+      "array index out of bounds"
+     ]
+    },
+    {
+     "name": "ArithmeticException",
+     "tier": "broad",
+     "aliases": [
+      "divide by zero"
+     ]
+    },
+    {
+     "name": "IndexOutOfBoundsException",
+     "tier": "medium"
+    },
+    {
+     "name": "StringIndexOutOfBoundsException",
+     "tier": "medium"
+    },
+    {
+     "name": "ClassCastException",
+     "tier": "medium"
+    },
+    {
+     "name": "InputMismatchException",
+     "tier": "medium"
+    },
+    {
+     "name": "ConcurrentModificationException",
+     "tier": "niche"
+    },
+    {
+     "name": "IllegalArgumentException",
+     "tier": "niche"
+    },
+    {
+     "name": "IllegalStateException",
+     "tier": "niche"
+    },
+    {
+     "name": "NumberFormatException",
+     "tier": "niche"
+    },
+    {
+     "name": "StackOverflowError",
+     "tier": "niche"
+    },
+    {
+     "name": "OutOfMemoryError",
+     "tier": "niche"
+    },
+    {
+     "name": "FileNotFoundException",
+     "tier": "niche"
+    },
+    {
+     "name": "NegativeArraySizeException",
+     "tier": "niche"
+    },
+    {
+     "name": "UnsupportedOperationException",
+     "tier": "niche"
+    },
+    {
+     "name": "NoSuchElementException",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "SyntaxError",
+    "SegmentationFault",
+    "KeyError"
+   ]
+  },
+  {
+   "prompt": "Name a type of programming error.",
+   "topic": "Errors",
+   "answers": [
+    {
+     "name": "Syntax error",
+     "tier": "broad"
+    },
+    {
+     "name": "Logic error",
+     "tier": "broad"
+    },
+    {
+     "name": "Runtime error",
+     "tier": "broad"
+    },
+    {
+     "name": "Bug",
+     "tier": "broad"
+    },
+    {
+     "name": "Compile-time error",
+     "tier": "medium"
+    },
+    {
+     "name": "Exception",
+     "tier": "medium"
+    },
+    {
+     "name": "Off-by-one error",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinite loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Typo",
+     "tier": "medium"
+    },
+    {
+     "name": "Type mismatch",
+     "tier": "niche"
+    },
+    {
+     "name": "Missing semicolon",
+     "tier": "niche"
+    },
+    {
+     "name": "Uninitialized variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Integer overflow",
+     "tier": "niche"
+    },
+    {
+     "name": "Round-off error",
+     "tier": "niche"
+    },
+    {
+     "name": "Null reference",
+     "tier": "niche"
+    },
+    {
+     "name": "Infinite recursion",
+     "tier": "niche"
+    },
+    {
+     "name": "Shadowing",
+     "tier": "niche"
+    },
+    {
+     "name": "Dangling else",
+     "tier": "niche"
+    },
+    {
+     "name": "Integer division truncation",
+     "tier": "niche"
+    },
+    {
+     "name": "Wrong comparison of Strings with =",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hardware fault",
+    "Power outage",
+    "Network lag"
+   ]
+  },
+  {
+   "prompt": "Name a term about arrays in Java.",
+   "topic": "Arrays",
+   "answers": [
+    {
+     "name": "Array",
+     "tier": "broad"
+    },
+    {
+     "name": "Index",
+     "tier": "broad"
+    },
+    {
+     "name": "Element",
+     "tier": "broad"
+    },
+    {
+     "name": "Length",
+     "tier": "broad"
+    },
+    {
+     "name": "Traversal",
+     "tier": "medium"
+    },
+    {
+     "name": "Zero-based indexing",
+     "tier": "medium"
+    },
+    {
+     "name": "Array declaration",
+     "tier": "medium"
+    },
+    {
+     "name": "Initializer list",
+     "tier": "medium"
+    },
+    {
+     "name": "Enhanced for loop",
+     "tier": "medium"
+    },
+    {
+     "name": "ArrayIndexOutOfBoundsException",
+     "tier": "niche"
+    },
+    {
+     "name": "Default values",
+     "tier": "niche"
+    },
+    {
+     "name": "Parallel arrays",
+     "tier": "niche"
+    },
+    {
+     "name": "Fixed size",
+     "tier": "niche"
+    },
+    {
+     "name": "Reference type",
+     "tier": "niche"
+    },
+    {
+     "name": "Shallow copy",
+     "tier": "niche"
+    },
+    {
+     "name": "Array of objects",
+     "tier": "niche"
+    },
+    {
+     "name": "null element",
+     "tier": "niche"
+    },
+    {
+     "name": "Sequential access",
+     "tier": "niche"
+    },
+    {
+     "name": "Random access",
+     "tier": "niche"
+    },
+    {
+     "name": "arr.length",
+     "tier": "niche"
+    },
+    {
+     "name": "Arrays.toString",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "size()",
+    "add()",
+    "Dictionary"
+   ]
+  },
+  {
+   "prompt": "Name a term about 2D arrays.",
+   "topic": "2D Arrays",
+   "answers": [
+    {
+     "name": "2D array",
+     "tier": "broad",
+     "aliases": [
+      "two-dimensional array"
+     ]
+    },
+    {
+     "name": "Row",
+     "tier": "broad"
+    },
+    {
+     "name": "Column",
+     "tier": "broad"
+    },
+    {
+     "name": "Nested loop",
+     "tier": "broad"
+    },
+    {
+     "name": "Row-major order",
+     "tier": "medium"
+    },
+    {
+     "name": "Column-major order",
+     "tier": "medium"
+    },
+    {
+     "name": "Grid",
+     "tier": "medium",
+     "aliases": [
+      "matrix"
+     ]
+    },
+    {
+     "name": "arr.length for rows",
+     "tier": "medium"
+    },
+    {
+     "name": "arr[0].length for columns",
+     "tier": "medium"
+    },
+    {
+     "name": "Jagged array",
+     "tier": "niche"
+    },
+    {
+     "name": "Array of arrays",
+     "tier": "niche"
+    },
+    {
+     "name": "Row traversal",
+     "tier": "niche"
+    },
+    {
+     "name": "Column traversal",
+     "tier": "niche"
+    },
+    {
+     "name": "Diagonal traversal",
+     "tier": "niche"
+    },
+    {
+     "name": "Neighbor cells",
+     "tier": "niche"
+    },
+    {
+     "name": "Boundary check",
+     "tier": "niche"
+    },
+    {
+     "name": "Enhanced for over rows",
+     "tier": "niche"
+    },
+    {
+     "name": "Transpose",
+     "tier": "niche"
+    },
+    {
+     "name": "Image as a 2D array of pixels",
+     "tier": "niche"
+    },
+    {
+     "name": "Spiral traversal",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Linked list",
+    "Hash table",
+    "Stack"
+   ]
+  },
+  {
+   "prompt": "Name a standard array or ArrayList algorithm.",
+   "topic": "Algorithms",
+   "answers": [
+    {
+     "name": "Find the maximum",
+     "tier": "broad"
+    },
+    {
+     "name": "Find the minimum",
+     "tier": "broad"
+    },
+    {
+     "name": "Sum",
+     "tier": "broad"
+    },
+    {
+     "name": "Average",
+     "tier": "broad"
+    },
+    {
+     "name": "Search",
+     "tier": "broad"
+    },
+    {
+     "name": "Linear search",
+     "tier": "medium",
+     "aliases": [
+      "sequential search"
+     ]
+    },
+    {
+     "name": "Count occurrences",
+     "tier": "medium"
+    },
+    {
+     "name": "Reverse an array",
+     "tier": "medium"
+    },
+    {
+     "name": "Shift elements",
+     "tier": "medium"
+    },
+    {
+     "name": "Rotate",
+     "tier": "medium"
+    },
+    {
+     "name": "Remove duplicates",
+     "tier": "medium"
+    },
+    {
+     "name": "Check if sorted",
+     "tier": "niche"
+    },
+    {
+     "name": "Find mode",
+     "tier": "niche"
+    },
+    {
+     "name": "Check for duplicates",
+     "tier": "niche"
+    },
+    {
+     "name": "Insert in order",
+     "tier": "niche"
+    },
+    {
+     "name": "Remove while traversing",
+     "tier": "niche"
+    },
+    {
+     "name": "Swap elements",
+     "tier": "niche"
+    },
+    {
+     "name": "Running total",
+     "tier": "niche"
+    },
+    {
+     "name": "Consecutive pairs",
+     "tier": "niche"
+    },
+    {
+     "name": "Accumulate a String",
+     "tier": "niche"
+    },
+    {
+     "name": "Filter into new list",
+     "tier": "niche"
+    },
+    {
+     "name": "Frequency count",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Dijkstra's algorithm",
+    "Breadth-first search",
+    "Gradient descent"
+   ]
+  },
+  {
+   "prompt": "Name a searching or sorting algorithm.",
+   "topic": "Algorithms",
+   "answers": [
+    {
+     "name": "Linear search",
+     "tier": "broad"
+    },
+    {
+     "name": "Binary search",
+     "tier": "broad"
+    },
+    {
+     "name": "Selection sort",
+     "tier": "broad"
+    },
+    {
+     "name": "Insertion sort",
+     "tier": "broad"
+    },
+    {
+     "name": "Merge sort",
+     "tier": "broad"
+    },
+    {
+     "name": "Bubble sort",
+     "tier": "medium"
+    },
+    {
+     "name": "Quicksort",
+     "tier": "medium"
+    },
+    {
+     "name": "Sequential search",
+     "tier": "medium"
+    },
+    {
+     "name": "Heap sort",
+     "tier": "niche"
+    },
+    {
+     "name": "Radix sort",
+     "tier": "niche"
+    },
+    {
+     "name": "Counting sort",
+     "tier": "niche"
+    },
+    {
+     "name": "Shell sort",
+     "tier": "niche"
+    },
+    {
+     "name": "Bogosort",
+     "tier": "niche"
+    },
+    {
+     "name": "Timsort",
+     "tier": "niche"
+    },
+    {
+     "name": "Bucket sort",
+     "tier": "niche"
+    },
+    {
+     "name": "Interpolation search",
+     "tier": "niche"
+    },
+    {
+     "name": "Jump search",
+     "tier": "niche"
+    },
+    {
+     "name": "Cocktail shaker sort",
+     "tier": "niche"
+    },
+    {
+     "name": "Comb sort",
+     "tier": "niche"
+    },
+    {
+     "name": "Gnome sort",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Dijkstra",
+    "Kruskal",
+    "Prim"
+   ]
+  },
+  {
+   "prompt": "Name a fact about binary search.",
+   "topic": "Algorithms",
+   "answers": [
+    {
+     "name": "Requires a sorted array",
+     "tier": "broad"
+    },
+    {
+     "name": "Halves the search space",
+     "tier": "broad"
+    },
+    {
+     "name": "Faster than linear search",
+     "tier": "broad"
+    },
+    {
+     "name": "Middle element",
+     "tier": "broad"
+    },
+    {
+     "name": "Logarithmic time",
+     "tier": "medium",
+     "aliases": [
+      "O(log n)"
+     ]
+    },
+    {
+     "name": "Low and high pointers",
+     "tier": "medium"
+    },
+    {
+     "name": "Recursive version",
+     "tier": "medium"
+    },
+    {
+     "name": "Iterative version",
+     "tier": "medium"
+    },
+    {
+     "name": "At most about log2 n comparisons",
+     "tier": "niche"
+    },
+    {
+     "name": "Returns -1 if not found",
+     "tier": "niche"
+    },
+    {
+     "name": "Divide and conquer",
+     "tier": "niche"
+    },
+    {
+     "name": "Integer overflow in / 2",
+     "tier": "niche"
+    },
+    {
+     "name": "Midpoint index",
+     "tier": "niche"
+    },
+    {
+     "name": "Number of iterations for 1000 elements is about 10",
+     "tier": "niche"
+    },
+    {
+     "name": "Works on ArrayList too",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Works on unsorted data",
+    "Checks every element",
+    "O(n squared)"
+   ]
+  },
+  {
+   "prompt": "Name a term about recursion.",
+   "topic": "Recursion",
+   "answers": [
+    {
+     "name": "Recursion",
+     "tier": "broad"
+    },
+    {
+     "name": "Base case",
+     "tier": "broad"
+    },
+    {
+     "name": "Recursive call",
+     "tier": "broad"
+    },
+    {
+     "name": "Recursive case",
+     "tier": "broad"
+    },
+    {
+     "name": "Stack overflow",
+     "tier": "medium",
+     "aliases": [
+      "StackOverflowError"
+     ]
+    },
+    {
+     "name": "Call stack",
+     "tier": "medium"
+    },
+    {
+     "name": "Factorial",
+     "tier": "medium"
+    },
+    {
+     "name": "Fibonacci",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinite recursion",
+     "tier": "niche"
+    },
+    {
+     "name": "Tracing recursive calls",
+     "tier": "niche"
+    },
+    {
+     "name": "Recursive merge sort",
+     "tier": "niche"
+    },
+    {
+     "name": "Recursive binary search",
+     "tier": "niche"
+    },
+    {
+     "name": "Tail recursion",
+     "tier": "niche"
+    },
+    {
+     "name": "Helper method with extra parameters",
+     "tier": "niche"
+    },
+    {
+     "name": "Unwinding",
+     "tier": "niche"
+    },
+    {
+     "name": "Divide and conquer",
+     "tier": "niche"
+    },
+    {
+     "name": "Recursion vs iteration",
+     "tier": "niche"
+    },
+    {
+     "name": "Mutual recursion",
+     "tier": "niche"
+    },
+    {
+     "name": "Towers of Hanoi",
+     "tier": "niche"
+    },
+    {
+     "name": "Palindrome check",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Loop invariant only",
+    "Goto statement",
+    "Interrupt"
+   ]
+  },
+  {
+   "prompt": "Name a classic recursion problem.",
+   "topic": "Recursion",
+   "answers": [
+    {
+     "name": "Factorial",
+     "tier": "broad"
+    },
+    {
+     "name": "Fibonacci",
+     "tier": "broad"
+    },
+    {
+     "name": "Towers of Hanoi",
+     "tier": "broad"
+    },
+    {
+     "name": "Sum of digits",
+     "tier": "broad"
+    },
+    {
+     "name": "Palindrome check",
+     "tier": "medium"
+    },
+    {
+     "name": "Reverse a string",
+     "tier": "medium"
+    },
+    {
+     "name": "Power function",
+     "tier": "medium"
+    },
+    {
+     "name": "Binary search",
+     "tier": "medium"
+    },
+    {
+     "name": "Merge sort",
+     "tier": "medium"
+    },
+    {
+     "name": "Greatest common divisor",
+     "tier": "niche",
+     "aliases": [
+      "GCD"
+     ]
+    },
+    {
+     "name": "Permutations",
+     "tier": "niche"
+    },
+    {
+     "name": "Flood fill",
+     "tier": "niche"
+    },
+    {
+     "name": "Count paths in a grid",
+     "tier": "niche"
+    },
+    {
+     "name": "Subsets",
+     "tier": "niche"
+    },
+    {
+     "name": "N-Queens",
+     "tier": "niche"
+    },
+    {
+     "name": "Ackermann function",
+     "tier": "niche"
+    },
+    {
+     "name": "Maze solving",
+     "tier": "niche"
+    },
+    {
+     "name": "Fractal drawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Binary representation",
+     "tier": "niche"
+    },
+    {
+     "name": "Collatz sequence",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bubble sort",
+    "Linear scan",
+    "Selection sort"
+   ]
+  },
+  {
+   "prompt": "Name a term about inheritance in Java.",
+   "topic": "Inheritance",
+   "answers": [
+    {
+     "name": "Inheritance",
+     "tier": "broad"
+    },
+    {
+     "name": "Superclass",
+     "tier": "broad",
+     "aliases": [
+      "parent class"
+     ]
+    },
+    {
+     "name": "Subclass",
+     "tier": "broad",
+     "aliases": [
+      "child class"
+     ]
+    },
+    {
+     "name": "extends",
+     "tier": "broad"
+    },
+    {
+     "name": "super",
+     "tier": "medium"
+    },
+    {
+     "name": "Method overriding",
+     "tier": "medium",
+     "aliases": [
+      "override"
+     ]
+    },
+    {
+     "name": "is-a relationship",
+     "tier": "medium"
+    },
+    {
+     "name": "Polymorphism",
+     "tier": "medium"
+    },
+    {
+     "name": "Object class",
+     "tier": "medium"
+    },
+    {
+     "name": "super() constructor call",
+     "tier": "niche"
+    },
+    {
+     "name": "Dynamic binding",
+     "tier": "niche"
+    },
+    {
+     "name": "Static type",
+     "tier": "niche"
+    },
+    {
+     "name": "Dynamic type",
+     "tier": "niche"
+    },
+    {
+     "name": "Casting",
+     "tier": "niche"
+    },
+    {
+     "name": "Inherited methods",
+     "tier": "niche"
+    },
+    {
+     "name": "Hierarchy",
+     "tier": "niche"
+    },
+    {
+     "name": "Abstract class",
+     "tier": "niche"
+    },
+    {
+     "name": "Implicit super call",
+     "tier": "niche"
+    },
+    {
+     "name": "Method resolution",
+     "tier": "niche"
+    },
+    {
+     "name": "toString override",
+     "tier": "niche"
+    },
+    {
+     "name": "equals override",
+     "tier": "niche"
+    },
+    {
+     "name": "Class hierarchy diagram",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "friend class",
+    "Multiple inheritance of classes",
+    "Mixin"
+   ]
+  },
+  {
+   "prompt": "Name a method used for input or output in Java.",
+   "topic": "Using Objects",
+   "answers": [
+    {
+     "name": "System.out.println",
+     "tier": "broad",
+     "aliases": [
+      "println"
+     ]
+    },
+    {
+     "name": "System.out.print",
+     "tier": "broad",
+     "aliases": [
+      "print"
+     ]
+    },
+    {
+     "name": "nextInt",
+     "tier": "broad"
+    },
+    {
+     "name": "nextLine",
+     "tier": "broad"
+    },
+    {
+     "name": "next",
+     "tier": "medium"
+    },
+    {
+     "name": "nextDouble",
+     "tier": "medium"
+    },
+    {
+     "name": "hasNext",
+     "tier": "medium"
+    },
+    {
+     "name": "printf",
+     "tier": "medium"
+    },
+    {
+     "name": "Scanner",
+     "tier": "medium"
+    },
+    {
+     "name": "close",
+     "tier": "medium"
+    },
+    {
+     "name": "hasNextInt",
+     "tier": "niche"
+    },
+    {
+     "name": "nextBoolean",
+     "tier": "niche"
+    },
+    {
+     "name": "hasNextLine",
+     "tier": "niche"
+    },
+    {
+     "name": "System.in",
+     "tier": "niche"
+    },
+    {
+     "name": "String.format",
+     "tier": "niche"
+    },
+    {
+     "name": "System.err.println",
+     "tier": "niche"
+    },
+    {
+     "name": "BufferedReader",
+     "tier": "niche"
+    },
+    {
+     "name": "readLine",
+     "tier": "niche"
+    },
+    {
+     "name": "PrintWriter",
+     "tier": "niche"
+    },
+    {
+     "name": "FileReader",
+     "tier": "niche"
+    },
+    {
+     "name": "nextLong",
+     "tier": "niche"
+    },
+    {
+     "name": "useDelimiter",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "input",
+    "console.log",
+    "cout",
+    "scanf"
+   ]
+  },
+  {
+   "prompt": "Name a wrapper class or a term about boxing in Java.",
+   "topic": "Using Objects",
+   "answers": [
+    {
+     "name": "Integer",
+     "tier": "broad"
+    },
+    {
+     "name": "Double",
+     "tier": "broad"
+    },
+    {
+     "name": "Boolean",
+     "tier": "broad"
+    },
+    {
+     "name": "Character",
+     "tier": "broad"
+    },
+    {
+     "name": "Autoboxing",
+     "tier": "medium"
+    },
+    {
+     "name": "Unboxing",
+     "tier": "medium"
+    },
+    {
+     "name": "Wrapper class",
+     "tier": "medium"
+    },
+    {
+     "name": "Integer.parseInt",
+     "tier": "medium"
+    },
+    {
+     "name": "Long",
+     "tier": "niche"
+    },
+    {
+     "name": "Float",
+     "tier": "niche"
+    },
+    {
+     "name": "Short",
+     "tier": "niche"
+    },
+    {
+     "name": "Byte",
+     "tier": "niche"
+    },
+    {
+     "name": "Integer.MAX_VALUE",
+     "tier": "niche"
+    },
+    {
+     "name": "Integer.MIN_VALUE",
+     "tier": "niche"
+    },
+    {
+     "name": "Double.parseDouble",
+     "tier": "niche"
+    },
+    {
+     "name": "Integer.valueOf",
+     "tier": "niche"
+    },
+    {
+     "name": "intValue",
+     "tier": "niche"
+    },
+    {
+     "name": "doubleValue",
+     "tier": "niche"
+    },
+    {
+     "name": "NullPointerException on unboxing",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Int",
+    "Str",
+    "Num"
+   ]
+  },
+  {
+   "prompt": "Name a value or constant used in Java.",
+   "topic": "Primitive Types",
+   "answers": [
+    {
+     "name": "true",
+     "tier": "broad"
+    },
+    {
+     "name": "false",
+     "tier": "broad"
+    },
+    {
+     "name": "null",
+     "tier": "broad"
+    },
+    {
+     "name": "0",
+     "tier": "broad"
+    },
+    {
+     "name": "Integer.MAX_VALUE",
+     "tier": "medium"
+    },
+    {
+     "name": "Integer.MIN_VALUE",
+     "tier": "medium"
+    },
+    {
+     "name": "Math.PI",
+     "tier": "medium"
+    },
+    {
+     "name": "Math.E",
+     "tier": "medium"
+    },
+    {
+     "name": "Double.MAX_VALUE",
+     "tier": "niche"
+    },
+    {
+     "name": "Double.MIN_VALUE",
+     "tier": "niche"
+    },
+    {
+     "name": "Long.MAX_VALUE",
+     "tier": "niche"
+    },
+    {
+     "name": "Character.MAX_VALUE",
+     "tier": "niche"
+    },
+    {
+     "name": "NaN",
+     "tier": "niche"
+    },
+    {
+     "name": "Infinity",
+     "tier": "niche"
+    },
+    {
+     "name": "Empty string",
+     "tier": "niche"
+    },
+    {
+     "name": "Escape sequence",
+     "tier": "niche"
+    },
+    {
+     "name": "Newline character",
+     "tier": "niche"
+    },
+    {
+     "name": "Tab character",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "undefined",
+    "None",
+    "nil"
+   ]
+  },
+  {
+   "prompt": "Name an escape sequence or special character in Java Strings.",
+   "topic": "String Methods",
+   "answers": [
+    {
+     "name": "Newline",
+     "tier": "broad"
+    },
+    {
+     "name": "Tab",
+     "tier": "broad"
+    },
+    {
+     "name": "Backslash",
+     "tier": "broad"
+    },
+    {
+     "name": "Double quote",
+     "tier": "broad"
+    },
+    {
+     "name": "Single quote",
+     "tier": "medium"
+    },
+    {
+     "name": "Carriage return",
+     "tier": "medium"
+    },
+    {
+     "name": "Unicode escape",
+     "tier": "medium"
+    },
+    {
+     "name": "Backspace",
+     "tier": "niche"
+    },
+    {
+     "name": "Form feed",
+     "tier": "niche"
+    },
+    {
+     "name": "Null character",
+     "tier": "niche"
+    },
+    {
+     "name": "Octal escape",
+     "tier": "niche"
+    },
+    {
+     "name": "Text block",
+     "tier": "niche"
+    },
+    {
+     "name": "String concatenation with +",
+     "tier": "niche"
+    },
+    {
+     "name": "Empty string",
+     "tier": "niche"
+    },
+    {
+     "name": "Character literal",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Semicolon",
+    "Curly brace",
+    "Pound sign"
+   ]
+  },
+  {
+   "prompt": "Name a term about variables and data.",
+   "topic": "Primitive Types",
+   "answers": [
+    {
+     "name": "Variable",
+     "tier": "broad"
+    },
+    {
+     "name": "Declaration",
+     "tier": "broad"
+    },
+    {
+     "name": "Assignment",
+     "tier": "broad"
+    },
+    {
+     "name": "Initialization",
+     "tier": "broad"
+    },
+    {
+     "name": "Data type",
+     "tier": "broad"
+    },
+    {
+     "name": "Primitive type",
+     "tier": "medium"
+    },
+    {
+     "name": "Reference type",
+     "tier": "medium"
+    },
+    {
+     "name": "Constant",
+     "tier": "medium",
+     "aliases": [
+      "final variable"
+     ]
+    },
+    {
+     "name": "Casting",
+     "tier": "medium"
+    },
+    {
+     "name": "Scope",
+     "tier": "medium"
+    },
+    {
+     "name": "Local variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Instance variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Static variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Widening conversion",
+     "tier": "niche"
+    },
+    {
+     "name": "Narrowing conversion",
+     "tier": "niche"
+    },
+    {
+     "name": "Truncation",
+     "tier": "niche"
+    },
+    {
+     "name": "Integer overflow",
+     "tier": "niche"
+    },
+    {
+     "name": "Default value",
+     "tier": "niche"
+    },
+    {
+     "name": "Literal",
+     "tier": "niche"
+    },
+    {
+     "name": "Identifier",
+     "tier": "niche"
+    },
+    {
+     "name": "Camel case",
+     "tier": "niche"
+    },
+    {
+     "name": "Aliasing",
+     "tier": "niche"
+    },
+    {
+     "name": "Garbage collection",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pointer arithmetic",
+    "Register",
+    "Interrupt"
+   ]
+  },
+  {
+   "prompt": "Name a Big-O running time or complexity term.",
+   "topic": "Algorithms",
+   "answers": [
+    {
+     "name": "O(n)",
+     "tier": "broad",
+     "aliases": [
+      "linear time"
+     ]
+    },
+    {
+     "name": "O(1)",
+     "tier": "broad",
+     "aliases": [
+      "constant time"
+     ]
+    },
+    {
+     "name": "O(log n)",
+     "tier": "broad",
+     "aliases": [
+      "logarithmic time"
+     ]
+    },
+    {
+     "name": "O(n squared)",
+     "tier": "broad",
+     "aliases": [
+      "quadratic time"
+     ]
+    },
+    {
+     "name": "O(n log n)",
+     "tier": "medium"
+    },
+    {
+     "name": "Best case",
+     "tier": "medium"
+    },
+    {
+     "name": "Worst case",
+     "tier": "medium"
+    },
+    {
+     "name": "Average case",
+     "tier": "medium"
+    },
+    {
+     "name": "Statement execution count",
+     "tier": "medium"
+    },
+    {
+     "name": "Exponential time",
+     "tier": "niche",
+     "aliases": [
+      "O(2^n)"
+     ]
+    },
+    {
+     "name": "Factorial time",
+     "tier": "niche"
+    },
+    {
+     "name": "Cubic time",
+     "tier": "niche"
+    },
+    {
+     "name": "Space complexity",
+     "tier": "niche"
+    },
+    {
+     "name": "Time complexity",
+     "tier": "niche"
+    },
+    {
+     "name": "Asymptotic analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Big Omega",
+     "tier": "niche"
+    },
+    {
+     "name": "Big Theta",
+     "tier": "niche"
+    },
+    {
+     "name": "Amortized",
+     "tier": "niche"
+    },
+    {
+     "name": "Polynomial time",
+     "tier": "niche"
+    },
+    {
+     "name": "Tight bound",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "O(sorted)",
+    "O(fast)",
+    "Linear regression"
+   ]
+  },
+  {
+   "prompt": "Name a step in the software development process.",
+   "topic": "Program Design",
+   "answers": [
+    {
+     "name": "Design",
+     "tier": "broad"
+    },
+    {
+     "name": "Coding",
+     "tier": "broad",
+     "aliases": [
+      "implementation"
+     ]
+    },
+    {
+     "name": "Testing",
+     "tier": "broad"
+    },
+    {
+     "name": "Debugging",
+     "tier": "broad"
+    },
+    {
+     "name": "Requirements",
+     "tier": "medium"
+    },
+    {
+     "name": "Pseudocode",
+     "tier": "medium"
+    },
+    {
+     "name": "Flowchart",
+     "tier": "medium"
+    },
+    {
+     "name": "Documentation",
+     "tier": "medium"
+    },
+    {
+     "name": "Maintenance",
+     "tier": "medium"
+    },
+    {
+     "name": "Top-down design",
+     "tier": "niche"
+    },
+    {
+     "name": "Bottom-up design",
+     "tier": "niche"
+    },
+    {
+     "name": "Iterative development",
+     "tier": "niche"
+    },
+    {
+     "name": "Code review",
+     "tier": "niche"
+    },
+    {
+     "name": "Refactoring",
+     "tier": "niche"
+    },
+    {
+     "name": "Unit testing",
+     "tier": "niche"
+    },
+    {
+     "name": "Test cases",
+     "tier": "niche"
+    },
+    {
+     "name": "Edge cases",
+     "tier": "niche"
+    },
+    {
+     "name": "Version control",
+     "tier": "niche"
+    },
+    {
+     "name": "Specification",
+     "tier": "niche"
+    },
+    {
+     "name": "User stories",
+     "tier": "niche"
+    },
+    {
+     "name": "Agile",
+     "tier": "niche"
+    },
+    {
+     "name": "Prototype",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Compiling hardware",
+    "Soldering",
+    "Overclocking"
+   ]
+  },
+  {
+   "prompt": "Name a way to test or debug code.",
+   "topic": "Program Design",
+   "answers": [
+    {
+     "name": "Print statements",
+     "tier": "broad",
+     "aliases": [
+      "println debugging"
+     ]
+    },
+    {
+     "name": "Test cases",
+     "tier": "broad"
+    },
+    {
+     "name": "Debugger",
+     "tier": "broad"
+    },
+    {
+     "name": "Tracing",
+     "tier": "broad"
+    },
+    {
+     "name": "Edge cases",
+     "tier": "medium"
+    },
+    {
+     "name": "Breakpoints",
+     "tier": "medium"
+    },
+    {
+     "name": "Unit tests",
+     "tier": "medium"
+    },
+    {
+     "name": "Hand trace",
+     "tier": "medium",
+     "aliases": [
+      "desk check"
+     ]
+    },
+    {
+     "name": "Boundary values",
+     "tier": "medium"
+    },
+    {
+     "name": "Rubber duck debugging",
+     "tier": "niche"
+    },
+    {
+     "name": "Assertions",
+     "tier": "niche"
+    },
+    {
+     "name": "Code walkthrough",
+     "tier": "niche"
+    },
+    {
+     "name": "Stepping through code",
+     "tier": "niche"
+    },
+    {
+     "name": "Logging",
+     "tier": "niche"
+    },
+    {
+     "name": "Regression testing",
+     "tier": "niche"
+    },
+    {
+     "name": "JUnit",
+     "tier": "niche"
+    },
+    {
+     "name": "Watch variables",
+     "tier": "niche"
+    },
+    {
+     "name": "Black-box testing",
+     "tier": "niche"
+    },
+    {
+     "name": "White-box testing",
+     "tier": "niche"
+    },
+    {
+     "name": "Stack trace",
+     "tier": "niche"
+    },
+    {
+     "name": "Binary search debugging",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Restart the computer",
+    "Hope",
+    "Reformat the disk"
+   ]
+  },
+  {
+   "prompt": "Name a feature of the Java language or platform.",
+   "topic": "Java Platform",
+   "answers": [
+    {
+     "name": "Object-oriented",
+     "tier": "broad"
+    },
+    {
+     "name": "Platform independent",
+     "tier": "broad"
+    },
+    {
+     "name": "Compiler",
+     "tier": "broad"
+    },
+    {
+     "name": "JVM",
+     "tier": "broad",
+     "aliases": [
+      "Java Virtual Machine"
+     ]
+    },
+    {
+     "name": "Bytecode",
+     "tier": "medium"
+    },
+    {
+     "name": "Garbage collection",
+     "tier": "medium"
+    },
+    {
+     "name": "Strongly typed",
+     "tier": "medium"
+    },
+    {
+     "name": "JDK",
+     "tier": "medium"
+    },
+    {
+     "name": "JRE",
+     "tier": "medium"
+    },
+    {
+     "name": "Write once, run anywhere",
+     "tier": "medium"
+    },
+    {
+     "name": "Javadoc",
+     "tier": "niche"
+    },
+    {
+     "name": "Java API",
+     "tier": "niche"
+    },
+    {
+     "name": "Just-in-time compilation",
+     "tier": "niche",
+     "aliases": [
+      "JIT"
+     ]
+    },
+    {
+     "name": "Static typing",
+     "tier": "niche"
+    },
+    {
+     "name": "Exception handling",
+     "tier": "niche"
+    },
+    {
+     "name": "Packages",
+     "tier": "niche"
+    },
+    {
+     "name": "Classpath",
+     "tier": "niche"
+    },
+    {
+     "name": "main method",
+     "tier": "niche"
+    },
+    {
+     "name": "Generics",
+     "tier": "niche"
+    },
+    {
+     "name": "Lambda expressions",
+     "tier": "niche"
+    },
+    {
+     "name": "Streams",
+     "tier": "niche"
+    },
+    {
+     "name": "Multithreading",
+     "tier": "niche"
+    },
+    {
+     "name": "Unicode support",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pointers",
+    "Manual memory management",
+    "Header files"
+   ]
+  },
+  {
+   "prompt": "Name a String processing task.",
+   "topic": "String Methods",
+   "answers": [
+    {
+     "name": "Reverse a string",
+     "tier": "broad"
+    },
+    {
+     "name": "Count vowels",
+     "tier": "broad"
+    },
+    {
+     "name": "Find a substring",
+     "tier": "broad"
+    },
+    {
+     "name": "Check palindrome",
+     "tier": "broad"
+    },
+    {
+     "name": "Count occurrences of a character",
+     "tier": "medium"
+    },
+    {
+     "name": "Replace characters",
+     "tier": "medium"
+    },
+    {
+     "name": "Capitalize words",
+     "tier": "medium"
+    },
+    {
+     "name": "Remove spaces",
+     "tier": "medium"
+    },
+    {
+     "name": "Compare strings alphabetically",
+     "tier": "medium"
+    },
+    {
+     "name": "Split into words",
+     "tier": "niche"
+    },
+    {
+     "name": "Find the longest word",
+     "tier": "niche"
+    },
+    {
+     "name": "Caesar cipher",
+     "tier": "niche"
+    },
+    {
+     "name": "Pig Latin",
+     "tier": "niche"
+    },
+    {
+     "name": "Anagram check",
+     "tier": "niche"
+    },
+    {
+     "name": "Character frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Remove duplicates",
+     "tier": "niche"
+    },
+    {
+     "name": "Insert into a string",
+     "tier": "niche"
+    },
+    {
+     "name": "Parse numbers from a string",
+     "tier": "niche"
+    },
+    {
+     "name": "Find all indexes",
+     "tier": "niche"
+    },
+    {
+     "name": "Count words",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sort an integer array",
+    "Compute square roots",
+    "Draw a circle"
+   ]
+  },
+  {
+   "prompt": "Name a term about references and objects in memory.",
+   "topic": "Using Objects",
+   "answers": [
+    {
+     "name": "Reference",
+     "tier": "broad"
+    },
+    {
+     "name": "Object",
+     "tier": "broad"
+    },
+    {
+     "name": "null",
+     "tier": "broad"
+    },
+    {
+     "name": "new",
+     "tier": "broad"
+    },
+    {
+     "name": "Aliasing",
+     "tier": "medium"
+    },
+    {
+     "name": "Garbage collection",
+     "tier": "medium"
+    },
+    {
+     "name": "Heap",
+     "tier": "medium"
+    },
+    {
+     "name": "Instantiation",
+     "tier": "medium"
+    },
+    {
+     "name": "Reference equality (",
+     "tier": "niche",
+     "aliases": [
+      ")"
+     ]
+    },
+    {
+     "name": "Content equality",
+     "tier": "niche"
+    },
+    {
+     "name": "Null reference",
+     "tier": "niche"
+    },
+    {
+     "name": "Immutable object",
+     "tier": "niche"
+    },
+    {
+     "name": "Mutable object",
+     "tier": "niche"
+    },
+    {
+     "name": "Shallow copy",
+     "tier": "niche"
+    },
+    {
+     "name": "Deep copy",
+     "tier": "niche"
+    },
+    {
+     "name": "Pass by value of references",
+     "tier": "niche"
+    },
+    {
+     "name": "Stack memory",
+     "tier": "niche"
+    },
+    {
+     "name": "Dangling reference",
+     "tier": "niche"
+    },
+    {
+     "name": "Object identity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pointer arithmetic",
+    "malloc",
+    "free"
+   ]
+  },
+  {
+   "prompt": "Name an immutable class or concept in Java.",
+   "topic": "Using Objects",
+   "answers": [
+    {
+     "name": "String",
+     "tier": "broad"
+    },
+    {
+     "name": "Integer",
+     "tier": "broad"
+    },
+    {
+     "name": "Immutable",
+     "tier": "broad"
+    },
+    {
+     "name": "Double",
+     "tier": "medium"
+    },
+    {
+     "name": "Boolean",
+     "tier": "medium"
+    },
+    {
+     "name": "Character",
+     "tier": "medium"
+    },
+    {
+     "name": "final keyword",
+     "tier": "medium"
+    },
+    {
+     "name": "Wrapper classes",
+     "tier": "niche"
+    },
+    {
+     "name": "String pool",
+     "tier": "niche"
+    },
+    {
+     "name": "LocalDate",
+     "tier": "niche"
+    },
+    {
+     "name": "BigInteger",
+     "tier": "niche"
+    },
+    {
+     "name": "BigDecimal",
+     "tier": "niche"
+    },
+    {
+     "name": "Records",
+     "tier": "niche"
+    },
+    {
+     "name": "Defensive copy",
+     "tier": "niche"
+    },
+    {
+     "name": "Unmodifiable list",
+     "tier": "niche"
+    },
+    {
+     "name": "Constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Thread safety",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "ArrayList",
+    "StringBuilder",
+    "array"
+   ]
+  },
+  {
+   "prompt": "Name a part of an AP CS A free-response question type.",
+   "topic": "Exam Skills",
+   "answers": [
+    {
+     "name": "Methods and control structures",
+     "tier": "broad"
+    },
+    {
+     "name": "Class design",
+     "tier": "broad"
+    },
+    {
+     "name": "Array or ArrayList",
+     "tier": "broad"
+    },
+    {
+     "name": "2D array",
+     "tier": "broad"
+    },
+    {
+     "name": "Write a method",
+     "tier": "medium"
+    },
+    {
+     "name": "Write a class",
+     "tier": "medium"
+    },
+    {
+     "name": "Use provided methods",
+     "tier": "medium"
+    },
+    {
+     "name": "Preconditions",
+     "tier": "medium"
+    },
+    {
+     "name": "Postconditions",
+     "tier": "medium"
+    },
+    {
+     "name": "Partial credit rubric",
+     "tier": "niche"
+    },
+    {
+     "name": "Helper methods",
+     "tier": "niche"
+    },
+    {
+     "name": "Do not destroy persistent data",
+     "tier": "niche"
+    },
+    {
+     "name": "Return statement",
+     "tier": "niche"
+    },
+    {
+     "name": "Loop bounds",
+     "tier": "niche"
+    },
+    {
+     "name": "Penalties",
+     "tier": "niche"
+    },
+    {
+     "name": "Canonical solution",
+     "tier": "niche"
+    },
+    {
+     "name": "Method header given",
+     "tier": "niche"
+    },
+    {
+     "name": "Traversal",
+     "tier": "niche"
+    },
+    {
+     "name": "Accessor method call",
+     "tier": "niche"
+    },
+    {
+     "name": "Constructor implementation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Multiple choice essay",
+    "Lab report",
+    "Oral exam"
+   ]
+  },
+  {
+   "prompt": "Name a computing pioneer.",
+   "topic": "History",
+   "answers": [
+    {
+     "name": "Alan Turing",
+     "tier": "broad",
+     "aliases": [
+      "Turing"
+     ]
+    },
+    {
+     "name": "Ada Lovelace",
+     "tier": "broad",
+     "aliases": [
+      "Lovelace"
+     ]
+    },
+    {
+     "name": "Bill Gates",
+     "tier": "broad",
+     "aliases": [
+      "Gates"
+     ]
+    },
+    {
+     "name": "Steve Jobs",
+     "tier": "broad",
+     "aliases": [
+      "Jobs"
+     ]
+    },
+    {
+     "name": "Grace Hopper",
+     "tier": "medium",
+     "aliases": [
+      "Hopper"
+     ]
+    },
+    {
+     "name": "Charles Babbage",
+     "tier": "medium",
+     "aliases": [
+      "Babbage"
+     ]
+    },
+    {
+     "name": "James Gosling",
+     "tier": "medium",
+     "aliases": [
+      "Gosling"
+     ]
+    },
+    {
+     "name": "Tim Berners-Lee",
+     "tier": "medium",
+     "aliases": [
+      "Berners-Lee"
+     ]
+    },
+    {
+     "name": "John von Neumann",
+     "tier": "medium",
+     "aliases": [
+      "von Neumann"
+     ]
+    },
+    {
+     "name": "Donald Knuth",
+     "tier": "niche",
+     "aliases": [
+      "Knuth"
+     ]
+    },
+    {
+     "name": "Dennis Ritchie",
+     "tier": "niche",
+     "aliases": [
+      "Ritchie"
+     ]
+    },
+    {
+     "name": "Ken Thompson",
+     "tier": "niche"
+    },
+    {
+     "name": "Edsger Dijkstra",
+     "tier": "niche",
+     "aliases": [
+      "Dijkstra"
+     ]
+    },
+    {
+     "name": "Margaret Hamilton",
+     "tier": "niche",
+     "aliases": [
+      "Hamilton"
+     ]
+    },
+    {
+     "name": "Linus Torvalds",
+     "tier": "niche",
+     "aliases": [
+      "Torvalds"
+     ]
+    },
+    {
+     "name": "Barbara Liskov",
+     "tier": "niche",
+     "aliases": [
+      "Liskov"
+     ]
+    },
+    {
+     "name": "Alan Kay",
+     "tier": "niche",
+     "aliases": [
+      "Kay"
+     ]
+    },
+    {
+     "name": "John McCarthy",
+     "tier": "niche",
+     "aliases": [
+      "McCarthy"
+     ]
+    },
+    {
+     "name": "Claude Shannon",
+     "tier": "niche",
+     "aliases": [
+      "Shannon"
+     ]
+    },
+    {
+     "name": "Katherine Johnson",
+     "tier": "niche"
+    },
+    {
+     "name": "Bjarne Stroustrup",
+     "tier": "niche",
+     "aliases": [
+      "Stroustrup"
+     ]
+    },
+    {
+     "name": "Guido van Rossum",
+     "tier": "niche"
+    },
+    {
+     "name": "Steve Wozniak",
+     "tier": "niche",
+     "aliases": [
+      "Wozniak"
+     ]
+    }
+   ],
+   "decoys": [
+    "Isaac Newton",
+    "Charles Darwin",
+    "Albert Einstein"
+   ]
+  },
+  {
+   "prompt": "Name a programming language.",
+   "topic": "History",
+   "answers": [
+    {
+     "name": "Java",
+     "tier": "broad"
+    },
+    {
+     "name": "Python",
+     "tier": "broad"
+    },
+    {
+     "name": "JavaScript",
+     "tier": "broad"
+    },
+    {
+     "name": "C++",
+     "tier": "broad",
+     "aliases": [
+      "C plus plus",
+      "cpp"
+     ]
+    },
+    {
+     "name": "C",
+     "tier": "medium"
+    },
+    {
+     "name": "C#",
+     "tier": "medium",
+     "aliases": [
+      "C sharp"
+     ]
+    },
+    {
+     "name": "Ruby",
+     "tier": "medium"
+    },
+    {
+     "name": "Swift",
+     "tier": "medium"
+    },
+    {
+     "name": "Kotlin",
+     "tier": "medium"
+    },
+    {
+     "name": "PHP",
+     "tier": "medium"
+    },
+    {
+     "name": "Scratch",
+     "tier": "medium"
+    },
+    {
+     "name": "Fortran",
+     "tier": "niche"
+    },
+    {
+     "name": "COBOL",
+     "tier": "niche"
+    },
+    {
+     "name": "Lisp",
+     "tier": "niche"
+    },
+    {
+     "name": "Haskell",
+     "tier": "niche"
+    },
+    {
+     "name": "Rust",
+     "tier": "niche"
+    },
+    {
+     "name": "Go",
+     "tier": "niche"
+    },
+    {
+     "name": "Scala",
+     "tier": "niche"
+    },
+    {
+     "name": "Perl",
+     "tier": "niche"
+    },
+    {
+     "name": "Pascal",
+     "tier": "niche"
+    },
+    {
+     "name": "Assembly",
+     "tier": "niche"
+    },
+    {
+     "name": "BASIC",
+     "tier": "niche"
+    },
+    {
+     "name": "R",
+     "tier": "niche"
+    },
+    {
+     "name": "MATLAB",
+     "tier": "niche"
+    },
+    {
+     "name": "Julia",
+     "tier": "niche"
+    },
+    {
+     "name": "Prolog",
+     "tier": "niche"
+    },
+    {
+     "name": "Smalltalk",
+     "tier": "niche"
+    },
+    {
+     "name": "Ada",
+     "tier": "niche"
+    },
+    {
+     "name": "TypeScript",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "HTML",
+    "CSS",
+    "JSON",
+    "Excel"
+   ]
+  },
+  {
+   "prompt": "Name a number system or a binary concept.",
+   "topic": "Data Representation",
+   "answers": [
+    {
+     "name": "Binary",
+     "tier": "broad"
+    },
+    {
+     "name": "Decimal",
+     "tier": "broad"
+    },
+    {
+     "name": "Hexadecimal",
+     "tier": "broad"
+    },
+    {
+     "name": "Bit",
+     "tier": "broad"
+    },
+    {
+     "name": "Byte",
+     "tier": "broad"
+    },
+    {
+     "name": "Octal",
+     "tier": "medium"
+    },
+    {
+     "name": "Base 2",
+     "tier": "medium"
+    },
+    {
+     "name": "Base 16",
+     "tier": "medium"
+    },
+    {
+     "name": "Two's complement",
+     "tier": "medium"
+    },
+    {
+     "name": "Overflow",
+     "tier": "medium"
+    },
+    {
+     "name": "Most significant bit",
+     "tier": "niche"
+    },
+    {
+     "name": "Least significant bit",
+     "tier": "niche"
+    },
+    {
+     "name": "Nibble",
+     "tier": "niche"
+    },
+    {
+     "name": "ASCII",
+     "tier": "niche"
+    },
+    {
+     "name": "Unicode",
+     "tier": "niche"
+    },
+    {
+     "name": "Floating point",
+     "tier": "niche"
+    },
+    {
+     "name": "Sign bit",
+     "tier": "niche"
+    },
+    {
+     "name": "Bitwise AND",
+     "tier": "niche"
+    },
+    {
+     "name": "Bitwise OR",
+     "tier": "niche"
+    },
+    {
+     "name": "Bit shift",
+     "tier": "niche"
+    },
+    {
+     "name": "Integer.toBinaryString",
+     "tier": "niche"
+    },
+    {
+     "name": "Kilobyte",
+     "tier": "niche"
+    },
+    {
+     "name": "Round-off error",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Base 7 only",
+    "Roman numerals",
+    "Tally marks"
+   ]
+  },
+  {
+   "prompt": "Name a data structure.",
+   "topic": "Data Structures",
+   "answers": [
+    {
+     "name": "Array",
+     "tier": "broad"
+    },
+    {
+     "name": "ArrayList",
+     "tier": "broad"
+    },
+    {
+     "name": "List",
+     "tier": "broad"
+    },
+    {
+     "name": "Stack",
+     "tier": "broad"
+    },
+    {
+     "name": "Queue",
+     "tier": "broad"
+    },
+    {
+     "name": "Linked list",
+     "tier": "medium"
+    },
+    {
+     "name": "Hash map",
+     "tier": "medium",
+     "aliases": [
+      "HashMap"
+     ]
+    },
+    {
+     "name": "Tree",
+     "tier": "medium"
+    },
+    {
+     "name": "Set",
+     "tier": "medium"
+    },
+    {
+     "name": "2D array",
+     "tier": "medium"
+    },
+    {
+     "name": "Binary search tree",
+     "tier": "niche"
+    },
+    {
+     "name": "Heap",
+     "tier": "niche"
+    },
+    {
+     "name": "Graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Deque",
+     "tier": "niche"
+    },
+    {
+     "name": "Priority queue",
+     "tier": "niche"
+    },
+    {
+     "name": "Hash table",
+     "tier": "niche"
+    },
+    {
+     "name": "Trie",
+     "tier": "niche"
+    },
+    {
+     "name": "HashSet",
+     "tier": "niche"
+    },
+    {
+     "name": "TreeMap",
+     "tier": "niche"
+    },
+    {
+     "name": "Circular buffer",
+     "tier": "niche"
+    },
+    {
+     "name": "Adjacency matrix",
+     "tier": "niche"
+    },
+    {
+     "name": "Adjacency list",
+     "tier": "niche"
+    },
+    {
+     "name": "Red-black tree",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Variable",
+    "Loop",
+    "Method"
+   ]
+  },
+  {
+   "prompt": "Name a class from the Java standard library.",
+   "topic": "Java Platform",
+   "answers": [
+    {
+     "name": "String",
+     "tier": "broad"
+    },
+    {
+     "name": "Math",
+     "tier": "broad"
+    },
+    {
+     "name": "Scanner",
+     "tier": "broad"
+    },
+    {
+     "name": "ArrayList",
+     "tier": "broad"
+    },
+    {
+     "name": "Integer",
+     "tier": "medium"
+    },
+    {
+     "name": "Double",
+     "tier": "medium"
+    },
+    {
+     "name": "Random",
+     "tier": "medium"
+    },
+    {
+     "name": "Arrays",
+     "tier": "medium"
+    },
+    {
+     "name": "System",
+     "tier": "medium"
+    },
+    {
+     "name": "StringBuilder",
+     "tier": "niche"
+    },
+    {
+     "name": "HashMap",
+     "tier": "niche"
+    },
+    {
+     "name": "HashSet",
+     "tier": "niche"
+    },
+    {
+     "name": "LinkedList",
+     "tier": "niche"
+    },
+    {
+     "name": "Collections",
+     "tier": "niche"
+    },
+    {
+     "name": "Character",
+     "tier": "niche"
+    },
+    {
+     "name": "Object",
+     "tier": "niche"
+    },
+    {
+     "name": "Exception",
+     "tier": "niche"
+    },
+    {
+     "name": "File",
+     "tier": "niche"
+    },
+    {
+     "name": "LocalDate",
+     "tier": "niche"
+    },
+    {
+     "name": "Thread",
+     "tier": "niche"
+    },
+    {
+     "name": "Iterator",
+     "tier": "niche"
+    },
+    {
+     "name": "TreeMap",
+     "tier": "niche"
+    },
+    {
+     "name": "PrintWriter",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Window",
+    "Document",
+    "Console.log"
+   ]
+  },
+  {
+   "prompt": "Name something that causes an infinite loop.",
+   "topic": "Iteration",
+   "answers": [
+    {
+     "name": "Condition never false",
+     "tier": "broad"
+    },
+    {
+     "name": "Forgetting to update the loop variable",
+     "tier": "broad"
+    },
+    {
+     "name": "while(true)",
+     "tier": "broad"
+    },
+    {
+     "name": "Wrong comparison",
+     "tier": "broad"
+    },
+    {
+     "name": "Decrementing instead of incrementing",
+     "tier": "medium"
+    },
+    {
+     "name": "Semicolon after while",
+     "tier": "medium"
+    },
+    {
+     "name": "Resetting the counter inside the loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Using = instead of =",
+     "tier": "medium"
+    },
+    {
+     "name": "Floating-point equality check",
+     "tier": "niche"
+    },
+    {
+     "name": "Off-by-one with !",
+     "tier": "niche"
+    },
+    {
+     "name": "Integer overflow wraparound",
+     "tier": "niche"
+    },
+    {
+     "name": "Modifying a list while looping",
+     "tier": "niche"
+    },
+    {
+     "name": "Missing break",
+     "tier": "niche"
+    },
+    {
+     "name": "Recursion without base case",
+     "tier": "niche"
+    },
+    {
+     "name": "Sentinel never entered",
+     "tier": "niche"
+    },
+    {
+     "name": "Wrong loop variable updated",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Using a for-each loop correctly",
+    "A loop with a counter that increases",
+    "break statement"
+   ]
+  },
+  {
+   "prompt": "Name a Boolean logic law or equivalence.",
+   "topic": "Selection",
+   "answers": [
+    {
+     "name": "De Morgan's laws",
+     "tier": "broad"
+    },
+    {
+     "name": "Truth table",
+     "tier": "broad"
+    },
+    {
+     "name": "AND",
+     "tier": "broad"
+    },
+    {
+     "name": "OR",
+     "tier": "broad"
+    },
+    {
+     "name": "NOT",
+     "tier": "broad"
+    },
+    {
+     "name": "Double negation",
+     "tier": "medium"
+    },
+    {
+     "name": "Commutative law",
+     "tier": "medium"
+    },
+    {
+     "name": "Associative law",
+     "tier": "medium"
+    },
+    {
+     "name": "Distributive law",
+     "tier": "medium"
+    },
+    {
+     "name": "Short-circuit",
+     "tier": "medium"
+    },
+    {
+     "name": "Absorption law",
+     "tier": "niche"
+    },
+    {
+     "name": "Idempotent law",
+     "tier": "niche"
+    },
+    {
+     "name": "Identity law",
+     "tier": "niche"
+    },
+    {
+     "name": "Complement law",
+     "tier": "niche"
+    },
+    {
+     "name": "Exclusive or",
+     "tier": "niche",
+     "aliases": [
+      "XOR"
+     ]
+    },
+    {
+     "name": "Implication",
+     "tier": "niche"
+    },
+    {
+     "name": "Contrapositive",
+     "tier": "niche"
+    },
+    {
+     "name": "Equivalent expressions",
+     "tier": "niche"
+    },
+    {
+     "name": "NAND",
+     "tier": "niche"
+    },
+    {
+     "name": "NOR",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pythagorean law",
+    "Ohm's law",
+    "Newton's law"
+   ]
+  },
+  {
+   "prompt": "Name a design principle or good coding practice.",
+   "topic": "Program Design",
+   "answers": [
+    {
+     "name": "Comments",
+     "tier": "broad"
+    },
+    {
+     "name": "Meaningful variable names",
+     "tier": "broad"
+    },
+    {
+     "name": "Indentation",
+     "tier": "broad"
+    },
+    {
+     "name": "Encapsulation",
+     "tier": "broad"
+    },
+    {
+     "name": "Code reuse",
+     "tier": "medium"
+    },
+    {
+     "name": "Modularity",
+     "tier": "medium"
+    },
+    {
+     "name": "DRY",
+     "tier": "medium",
+     "aliases": [
+      "don't repeat yourself"
+     ]
+    },
+    {
+     "name": "Abstraction",
+     "tier": "medium"
+    },
+    {
+     "name": "Helper methods",
+     "tier": "medium"
+    },
+    {
+     "name": "Single responsibility principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Information hiding",
+     "tier": "niche"
+    },
+    {
+     "name": "Low coupling",
+     "tier": "niche"
+    },
+    {
+     "name": "High cohesion",
+     "tier": "niche"
+    },
+    {
+     "name": "Magic numbers avoided",
+     "tier": "niche"
+    },
+    {
+     "name": "Consistent naming",
+     "tier": "niche"
+    },
+    {
+     "name": "Javadoc",
+     "tier": "niche"
+    },
+    {
+     "name": "Preconditions and postconditions",
+     "tier": "niche"
+    },
+    {
+     "name": "Defensive programming",
+     "tier": "niche"
+    },
+    {
+     "name": "Refactoring",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoid global state",
+     "tier": "niche"
+    },
+    {
+     "name": "Testing edge cases",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Copy and paste everything",
+    "One giant method",
+    "Single letter names everywhere"
+   ]
+  },
+  {
+   "prompt": "Name an ethical or social issue in computing.",
+   "topic": "Ethics",
+   "answers": [
+    {
+     "name": "Privacy",
+     "tier": "broad"
+    },
+    {
+     "name": "Hacking",
+     "tier": "broad"
+    },
+    {
+     "name": "Cyberbullying",
+     "tier": "broad"
+    },
+    {
+     "name": "Copyright",
+     "tier": "broad"
+    },
+    {
+     "name": "Data security",
+     "tier": "medium"
+    },
+    {
+     "name": "Digital divide",
+     "tier": "medium"
+    },
+    {
+     "name": "Algorithmic bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Piracy",
+     "tier": "medium"
+    },
+    {
+     "name": "Intellectual property",
+     "tier": "medium"
+    },
+    {
+     "name": "Open source licensing",
+     "tier": "niche"
+    },
+    {
+     "name": "Surveillance",
+     "tier": "niche"
+    },
+    {
+     "name": "Accessibility",
+     "tier": "niche"
+    },
+    {
+     "name": "Net neutrality",
+     "tier": "niche"
+    },
+    {
+     "name": "Deepfakes",
+     "tier": "niche"
+    },
+    {
+     "name": "Misinformation",
+     "tier": "niche"
+    },
+    {
+     "name": "Automation and jobs",
+     "tier": "niche"
+    },
+    {
+     "name": "Data breaches",
+     "tier": "niche"
+    },
+    {
+     "name": "Phishing",
+     "tier": "niche"
+    },
+    {
+     "name": "Ransomware",
+     "tier": "niche"
+    },
+    {
+     "name": "Right to be forgotten",
+     "tier": "niche"
+    },
+    {
+     "name": "Environmental impact of computing",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Plate tectonics",
+    "Iambic pentameter"
+   ]
+  },
+  {
+   "prompt": "Name a term from the Java compilation and execution process.",
+   "topic": "Java Platform",
+   "answers": [
+    {
+     "name": "Compile",
+     "tier": "broad"
+    },
+    {
+     "name": "Run",
+     "tier": "broad"
+    },
+    {
+     "name": "Source code",
+     "tier": "broad"
+    },
+    {
+     "name": "Bytecode",
+     "tier": "broad"
+    },
+    {
+     "name": "javac",
+     "tier": "medium"
+    },
+    {
+     "name": "java command",
+     "tier": "medium"
+    },
+    {
+     "name": ".java file",
+     "tier": "medium"
+    },
+    {
+     "name": ".class file",
+     "tier": "medium"
+    },
+    {
+     "name": "JVM",
+     "tier": "medium"
+    },
+    {
+     "name": "Interpreter",
+     "tier": "niche"
+    },
+    {
+     "name": "Just-in-time compiler",
+     "tier": "niche"
+    },
+    {
+     "name": "Class loader",
+     "tier": "niche"
+    },
+    {
+     "name": "Linker",
+     "tier": "niche"
+    },
+    {
+     "name": "Main method entry point",
+     "tier": "niche"
+    },
+    {
+     "name": "Command-line arguments",
+     "tier": "niche"
+    },
+    {
+     "name": "Classpath",
+     "tier": "niche"
+    },
+    {
+     "name": "Garbage collector",
+     "tier": "niche"
+    },
+    {
+     "name": "Heap",
+     "tier": "niche"
+    },
+    {
+     "name": "Stack frame",
+     "tier": "niche"
+    },
+    {
+     "name": "Runtime environment",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Assembler macros",
+    "Makefile",
+    "Header file"
+   ]
+  },
+  {
+   "prompt": "Name a statement or structure used to control program flow.",
+   "topic": "Selection",
+   "answers": [
+    {
+     "name": "if",
+     "tier": "broad"
+    },
+    {
+     "name": "else",
+     "tier": "broad"
+    },
+    {
+     "name": "for",
+     "tier": "broad"
+    },
+    {
+     "name": "while",
+     "tier": "broad"
+    },
+    {
+     "name": "return",
+     "tier": "broad"
+    },
+    {
+     "name": "break",
+     "tier": "medium"
+    },
+    {
+     "name": "continue",
+     "tier": "medium"
+    },
+    {
+     "name": "switch",
+     "tier": "medium"
+    },
+    {
+     "name": "do-while",
+     "tier": "medium"
+    },
+    {
+     "name": "method call",
+     "tier": "medium"
+    },
+    {
+     "name": "try",
+     "tier": "niche"
+    },
+    {
+     "name": "catch",
+     "tier": "niche"
+    },
+    {
+     "name": "throw",
+     "tier": "niche"
+    },
+    {
+     "name": "finally",
+     "tier": "niche"
+    },
+    {
+     "name": "Ternary operator",
+     "tier": "niche"
+    },
+    {
+     "name": "Recursion",
+     "tier": "niche"
+    },
+    {
+     "name": "Labeled break",
+     "tier": "niche"
+    },
+    {
+     "name": "yield",
+     "tier": "niche"
+    },
+    {
+     "name": "Enhanced for",
+     "tier": "niche"
+    },
+    {
+     "name": "Exception propagation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "goto",
+    "elif",
+    "unless"
+   ]
+  },
+  {
+   "prompt": "Name an Integer or Double operation result that surprises beginners.",
+   "topic": "Expressions",
+   "answers": [
+    {
+     "name": "Integer division",
+     "tier": "broad",
+     "aliases": [
+      "7 / 2 is 3"
+     ]
+    },
+    {
+     "name": "Modulus",
+     "tier": "broad",
+     "aliases": [
+      "remainder"
+     ]
+    },
+    {
+     "name": "Round-off error",
+     "tier": "broad"
+    },
+    {
+     "name": "Overflow",
+     "tier": "broad"
+    },
+    {
+     "name": "Casting truncates",
+     "tier": "medium"
+    },
+    {
+     "name": "1 / 3 is 0",
+     "tier": "medium"
+    },
+    {
+     "name": "Double precision error",
+     "tier": "medium",
+     "aliases": [
+      "0.1 + 0.2"
+     ]
+    },
+    {
+     "name": "Divide by zero exception",
+     "tier": "medium"
+    },
+    {
+     "name": "Integer overflow wraps negative",
+     "tier": "niche"
+    },
+    {
+     "name": "Dividing double by zero gives Infinity",
+     "tier": "niche"
+    },
+    {
+     "name": "NaN",
+     "tier": "niche"
+    },
+    {
+     "name": "Math.round returns long",
+     "tier": "niche"
+    },
+    {
+     "name": "Compound assignment casts",
+     "tier": "niche"
+    },
+    {
+     "name": "Negative modulus",
+     "tier": "niche"
+    },
+    {
+     "name": "Char arithmetic",
+     "tier": "niche"
+    },
+    {
+     "name": "String concatenation of numbers",
+     "tier": "niche"
+    },
+    {
+     "name": "Precedence errors",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Exact decimal arithmetic",
+    "Unlimited integer size",
+    "Automatic rounding up"
+   ]
+  },
+  {
+   "prompt": "Name a term about interfaces and abstract classes.",
+   "topic": "Inheritance",
+   "answers": [
+    {
+     "name": "Interface",
+     "tier": "broad"
+    },
+    {
+     "name": "Abstract class",
+     "tier": "broad"
+    },
+    {
+     "name": "implements",
+     "tier": "broad"
+    },
+    {
+     "name": "abstract method",
+     "tier": "broad"
+    },
+    {
+     "name": "Comparable",
+     "tier": "medium"
+    },
+    {
+     "name": "compareTo",
+     "tier": "medium"
+    },
+    {
+     "name": "Polymorphism",
+     "tier": "medium"
+    },
+    {
+     "name": "Contract",
+     "tier": "medium"
+    },
+    {
+     "name": "List interface",
+     "tier": "niche"
+    },
+    {
+     "name": "Default method",
+     "tier": "niche"
+    },
+    {
+     "name": "Functional interface",
+     "tier": "niche"
+    },
+    {
+     "name": "Concrete class",
+     "tier": "niche"
+    },
+    {
+     "name": "Cannot instantiate an abstract class",
+     "tier": "niche"
+    },
+    {
+     "name": "Multiple interfaces",
+     "tier": "niche"
+    },
+    {
+     "name": "Comparator",
+     "tier": "niche"
+    },
+    {
+     "name": "Iterable",
+     "tier": "niche"
+    },
+    {
+     "name": "Runnable",
+     "tier": "niche"
+    },
+    {
+     "name": "Abstract method has no body",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Struct",
+    "Union",
+    "Enum only"
+   ]
+  },
+  {
+   "prompt": "Name a way to traverse a data structure.",
+   "topic": "Iteration",
+   "answers": [
+    {
+     "name": "for loop",
+     "tier": "broad"
+    },
+    {
+     "name": "Enhanced for loop",
+     "tier": "broad",
+     "aliases": [
+      "for-each"
+     ]
+    },
+    {
+     "name": "while loop",
+     "tier": "broad"
+    },
+    {
+     "name": "Index",
+     "tier": "broad"
+    },
+    {
+     "name": "Iterator",
+     "tier": "medium"
+    },
+    {
+     "name": "Nested loops",
+     "tier": "medium"
+    },
+    {
+     "name": "Recursion",
+     "tier": "medium"
+    },
+    {
+     "name": "Reverse traversal",
+     "tier": "medium"
+    },
+    {
+     "name": "Row-major traversal",
+     "tier": "niche"
+    },
+    {
+     "name": "Column-major traversal",
+     "tier": "niche"
+    },
+    {
+     "name": "Two-pointer technique",
+     "tier": "niche"
+    },
+    {
+     "name": "Skip every other element",
+     "tier": "niche"
+    },
+    {
+     "name": "Traverse while removing",
+     "tier": "niche"
+    },
+    {
+     "name": "Diagonal traversal",
+     "tier": "niche"
+    },
+    {
+     "name": "Snake traversal",
+     "tier": "niche"
+    },
+    {
+     "name": "Depth-first",
+     "tier": "niche"
+    },
+    {
+     "name": "Breadth-first",
+     "tier": "niche"
+    },
+    {
+     "name": "Sliding window",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Random guessing",
+    "Sorting first always",
+    "Teleport"
+   ]
+  },
+  {
+   "prompt": "Name a class commonly written in an intro Java course.",
+   "topic": "Classes",
+   "answers": [
+    {
+     "name": "Student",
+     "tier": "broad"
+    },
+    {
+     "name": "BankAccount",
+     "tier": "broad"
+    },
+    {
+     "name": "Car",
+     "tier": "broad"
+    },
+    {
+     "name": "Dog",
+     "tier": "broad"
+    },
+    {
+     "name": "Animal",
+     "tier": "broad"
+    },
+    {
+     "name": "Person",
+     "tier": "broad"
+    },
+    {
+     "name": "Point",
+     "tier": "medium"
+    },
+    {
+     "name": "Rectangle",
+     "tier": "medium"
+    },
+    {
+     "name": "Circle",
+     "tier": "medium"
+    },
+    {
+     "name": "Book",
+     "tier": "medium"
+    },
+    {
+     "name": "Card",
+     "tier": "medium"
+    },
+    {
+     "name": "Deck",
+     "tier": "medium"
+    },
+    {
+     "name": "Employee",
+     "tier": "medium"
+    },
+    {
+     "name": "Fraction",
+     "tier": "medium"
+    },
+    {
+     "name": "Playlist",
+     "tier": "niche"
+    },
+    {
+     "name": "Song",
+     "tier": "niche"
+    },
+    {
+     "name": "Die",
+     "tier": "niche"
+    },
+    {
+     "name": "Coin",
+     "tier": "niche"
+    },
+    {
+     "name": "Clock",
+     "tier": "niche"
+    },
+    {
+     "name": "Time",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermostat",
+     "tier": "niche"
+    },
+    {
+     "name": "Library",
+     "tier": "niche"
+    },
+    {
+     "name": "Inventory",
+     "tier": "niche"
+    },
+    {
+     "name": "Ticket",
+     "tier": "niche"
+    },
+    {
+     "name": "GradeBook",
+     "tier": "niche"
+    },
+    {
+     "name": "Pet",
+     "tier": "niche"
+    },
+    {
+     "name": "Shape",
+     "tier": "niche"
+    },
+    {
+     "name": "Robot",
+     "tier": "niche"
+    },
+    {
+     "name": "TicTacToe board",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "main",
+    "void",
+    "static"
+   ]
+  }
+ ],
+ "decoys": [
+  "Derivative",
+  "Integral",
+  "Mitochondria",
+  "Photosynthesis",
+  "Sonnet",
+  "Median",
+  "Velocity",
+  "Python list comprehension",
+  "JavaScript closure",
+  "Pointer arithmetic",
+  "malloc",
+  "printf",
+  "HTML tag",
+  "CSS selector"
+ ]
+}

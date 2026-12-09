@@ -1,0 +1,4372 @@
+{
+ "id": "calculus",
+ "questions": [
+  {
+   "prompt": "Name a type of limit or a limit technique.",
+   "topic": "Limits",
+   "answers": [
+    {
+     "name": "Limit",
+     "tier": "broad"
+    },
+    {
+     "name": "One-sided limit",
+     "tier": "broad"
+    },
+    {
+     "name": "Left-hand limit",
+     "tier": "broad"
+    },
+    {
+     "name": "Right-hand limit",
+     "tier": "broad"
+    },
+    {
+     "name": "Factoring",
+     "tier": "broad"
+    },
+    {
+     "name": "Limit at infinity",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinite limit",
+     "tier": "medium"
+    },
+    {
+     "name": "Squeeze theorem",
+     "tier": "medium",
+     "aliases": [
+      "sandwich theorem"
+     ]
+    },
+    {
+     "name": "L'Hôpital's rule",
+     "tier": "medium",
+     "aliases": [
+      "L'Hopital's rule",
+      "L'Hospital's rule"
+     ]
+    },
+    {
+     "name": "Direct substitution",
+     "tier": "medium"
+    },
+    {
+     "name": "Rationalizing",
+     "tier": "medium"
+    },
+    {
+     "name": "Indeterminate form",
+     "tier": "niche"
+    },
+    {
+     "name": "0/0",
+     "tier": "niche"
+    },
+    {
+     "name": "Infinity over infinity",
+     "tier": "niche"
+    },
+    {
+     "name": "Epsilon-delta definition",
+     "tier": "niche",
+     "aliases": [
+      "epsilon delta"
+     ]
+    },
+    {
+     "name": "Conjugate",
+     "tier": "niche"
+    },
+    {
+     "name": "Common denominator",
+     "tier": "niche"
+    },
+    {
+     "name": "Dividing by the highest power",
+     "tier": "niche"
+    },
+    {
+     "name": "Limit of sin x over x",
+     "tier": "niche"
+    },
+    {
+     "name": "Graphical estimation",
+     "tier": "niche"
+    },
+    {
+     "name": "Table of values",
+     "tier": "niche"
+    },
+    {
+     "name": "Horizontal asymptote",
+     "tier": "niche"
+    },
+    {
+     "name": "Removable discontinuity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mean value",
+    "Riemann sum",
+    "Integration by parts"
+   ]
+  },
+  {
+   "prompt": "Name an indeterminate form.",
+   "topic": "Limits",
+   "answers": [
+    {
+     "name": "0/0",
+     "tier": "broad",
+     "aliases": [
+      "zero over zero"
+     ]
+    },
+    {
+     "name": "Infinity over infinity",
+     "tier": "broad"
+    },
+    {
+     "name": "Zero times infinity",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinity minus infinity",
+     "tier": "medium"
+    },
+    {
+     "name": "One to the infinity",
+     "tier": "medium",
+     "aliases": [
+      "1 to the infinity"
+     ]
+    },
+    {
+     "name": "Zero to the zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Infinity to the zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Negative infinity over infinity",
+     "tier": "niche"
+    },
+    {
+     "name": "Zero times negative infinity",
+     "tier": "niche"
+    },
+    {
+     "name": "Negative infinity plus infinity",
+     "tier": "niche"
+    },
+    {
+     "name": "Zero over negative zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Negative infinity over negative infinity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "1/0",
+    "Zero over one",
+    "Infinity plus infinity"
+   ]
+  },
+  {
+   "prompt": "Name a type of discontinuity or a continuity term.",
+   "topic": "Limits",
+   "answers": [
+    {
+     "name": "Continuous",
+     "tier": "broad"
+    },
+    {
+     "name": "Discontinuity",
+     "tier": "broad"
+    },
+    {
+     "name": "Hole",
+     "tier": "broad"
+    },
+    {
+     "name": "Jump",
+     "tier": "broad"
+    },
+    {
+     "name": "Removable discontinuity",
+     "tier": "medium"
+    },
+    {
+     "name": "Jump discontinuity",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinite discontinuity",
+     "tier": "medium"
+    },
+    {
+     "name": "Vertical asymptote",
+     "tier": "medium"
+    },
+    {
+     "name": "Essential discontinuity",
+     "tier": "niche"
+    },
+    {
+     "name": "Oscillating discontinuity",
+     "tier": "niche"
+    },
+    {
+     "name": "Point discontinuity",
+     "tier": "niche"
+    },
+    {
+     "name": "Continuity on an interval",
+     "tier": "niche"
+    },
+    {
+     "name": "Three-part definition of continuity",
+     "tier": "niche"
+    },
+    {
+     "name": "Piecewise function",
+     "tier": "niche"
+    },
+    {
+     "name": "Continuous from the left",
+     "tier": "niche"
+    },
+    {
+     "name": "Continuous from the right",
+     "tier": "niche"
+    },
+    {
+     "name": "Extended function",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Inflection point",
+    "Critical point",
+    "Local max"
+   ]
+  },
+  {
+   "prompt": "Name a theorem from calculus.",
+   "topic": "Theorems",
+   "answers": [
+    {
+     "name": "Fundamental Theorem of Calculus",
+     "tier": "broad",
+     "aliases": [
+      "FTC"
+     ]
+    },
+    {
+     "name": "Mean Value Theorem",
+     "tier": "broad",
+     "aliases": [
+      "MVT"
+     ]
+    },
+    {
+     "name": "Intermediate Value Theorem",
+     "tier": "broad",
+     "aliases": [
+      "IVT"
+     ]
+    },
+    {
+     "name": "Extreme Value Theorem",
+     "tier": "medium",
+     "aliases": [
+      "EVT"
+     ]
+    },
+    {
+     "name": "Rolle's theorem",
+     "tier": "medium"
+    },
+    {
+     "name": "Squeeze theorem",
+     "tier": "medium"
+    },
+    {
+     "name": "L'Hôpital's rule",
+     "tier": "medium",
+     "aliases": [
+      "L'Hopital's rule"
+     ]
+    },
+    {
+     "name": "Second Fundamental Theorem of Calculus",
+     "tier": "niche"
+    },
+    {
+     "name": "Mean Value Theorem for integrals",
+     "tier": "niche"
+    },
+    {
+     "name": "Taylor's theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Lagrange error bound",
+     "tier": "niche"
+    },
+    {
+     "name": "Alternating series estimation theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Chain rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Inverse function theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Green's theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Stokes' theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Divergence theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Cauchy's mean value theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Darboux's theorem",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pythagorean theorem",
+    "Central limit theorem",
+    "Bayes' theorem"
+   ]
+  },
+  {
+   "prompt": "Name a derivative rule.",
+   "topic": "Differentiation",
+   "answers": [
+    {
+     "name": "Power rule",
+     "tier": "broad"
+    },
+    {
+     "name": "Product rule",
+     "tier": "broad"
+    },
+    {
+     "name": "Quotient rule",
+     "tier": "broad"
+    },
+    {
+     "name": "Chain rule",
+     "tier": "broad"
+    },
+    {
+     "name": "Constant rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Sum rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Constant multiple rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Implicit differentiation",
+     "tier": "medium"
+    },
+    {
+     "name": "Logarithmic differentiation",
+     "tier": "medium"
+    },
+    {
+     "name": "Difference rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Inverse function derivative",
+     "tier": "niche"
+    },
+    {
+     "name": "Reciprocal rule",
+     "tier": "niche"
+    },
+    {
+     "name": "General power rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Leibniz notation",
+     "tier": "niche"
+    },
+    {
+     "name": "Derivative of a composite",
+     "tier": "niche"
+    },
+    {
+     "name": "Derivative of inverse trig functions",
+     "tier": "niche"
+    },
+    {
+     "name": "Second derivative test",
+     "tier": "niche"
+    },
+    {
+     "name": "Higher-order derivatives",
+     "tier": "niche"
+    },
+    {
+     "name": "Related rates",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Integration by parts",
+    "U-substitution",
+    "Partial fractions"
+   ]
+  },
+  {
+   "prompt": "Name a function whose derivative is a common one to memorize.",
+   "topic": "Differentiation",
+   "answers": [
+    {
+     "name": "sin x",
+     "tier": "broad"
+    },
+    {
+     "name": "cos x",
+     "tier": "broad"
+    },
+    {
+     "name": "e^x",
+     "tier": "broad"
+    },
+    {
+     "name": "ln x",
+     "tier": "broad"
+    },
+    {
+     "name": "x squared",
+     "tier": "broad"
+    },
+    {
+     "name": "tan x",
+     "tier": "medium"
+    },
+    {
+     "name": "sec x",
+     "tier": "medium"
+    },
+    {
+     "name": "csc x",
+     "tier": "medium"
+    },
+    {
+     "name": "cot x",
+     "tier": "medium"
+    },
+    {
+     "name": "a^x",
+     "tier": "medium"
+    },
+    {
+     "name": "log base a of x",
+     "tier": "medium"
+    },
+    {
+     "name": "arcsin x",
+     "tier": "niche",
+     "aliases": [
+      "inverse sine"
+     ]
+    },
+    {
+     "name": "arccos x",
+     "tier": "niche"
+    },
+    {
+     "name": "arctan x",
+     "tier": "niche"
+    },
+    {
+     "name": "arcsec x",
+     "tier": "niche"
+    },
+    {
+     "name": "sinh x",
+     "tier": "niche"
+    },
+    {
+     "name": "cosh x",
+     "tier": "niche"
+    },
+    {
+     "name": "Square root of x",
+     "tier": "niche"
+    },
+    {
+     "name": "1/x",
+     "tier": "niche"
+    },
+    {
+     "name": "x^n",
+     "tier": "niche"
+    },
+    {
+     "name": "e^(kx)",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Constant of integration",
+    "Area",
+    "Limit"
+   ]
+  },
+  {
+   "prompt": "Name a notation for a derivative.",
+   "topic": "Differentiation",
+   "answers": [
+    {
+     "name": "f prime of x",
+     "tier": "broad",
+     "aliases": [
+      "f'(x)"
+     ]
+    },
+    {
+     "name": "dy/dx",
+     "tier": "broad"
+    },
+    {
+     "name": "y prime",
+     "tier": "broad",
+     "aliases": [
+      "y'"
+     ]
+    },
+    {
+     "name": "d/dx",
+     "tier": "medium"
+    },
+    {
+     "name": "Leibniz notation",
+     "tier": "medium"
+    },
+    {
+     "name": "Lagrange notation",
+     "tier": "medium"
+    },
+    {
+     "name": "Second derivative",
+     "tier": "medium"
+    },
+    {
+     "name": "Newton's dot notation",
+     "tier": "niche"
+    },
+    {
+     "name": "Euler's D notation",
+     "tier": "niche"
+    },
+    {
+     "name": "f double prime",
+     "tier": "niche"
+    },
+    {
+     "name": "d2y/dx2",
+     "tier": "niche"
+    },
+    {
+     "name": "Partial derivative notation",
+     "tier": "niche"
+    },
+    {
+     "name": "Prime notation",
+     "tier": "niche"
+    },
+    {
+     "name": "Derivative at a point",
+     "tier": "niche"
+    },
+    {
+     "name": "Difference quotient",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sigma notation",
+    "Integral sign",
+    "Factorial"
+   ]
+  },
+  {
+   "prompt": "Name a feature of a graph that derivatives tell you.",
+   "topic": "Applications of Derivatives",
+   "answers": [
+    {
+     "name": "Slope",
+     "tier": "broad"
+    },
+    {
+     "name": "Increasing",
+     "tier": "broad"
+    },
+    {
+     "name": "Decreasing",
+     "tier": "broad"
+    },
+    {
+     "name": "Maximum",
+     "tier": "broad"
+    },
+    {
+     "name": "Minimum",
+     "tier": "broad"
+    },
+    {
+     "name": "Concave up",
+     "tier": "medium"
+    },
+    {
+     "name": "Concave down",
+     "tier": "medium"
+    },
+    {
+     "name": "Inflection point",
+     "tier": "medium"
+    },
+    {
+     "name": "Critical point",
+     "tier": "medium"
+    },
+    {
+     "name": "Relative maximum",
+     "tier": "medium",
+     "aliases": [
+      "local maximum"
+     ]
+    },
+    {
+     "name": "Relative minimum",
+     "tier": "medium",
+     "aliases": [
+      "local minimum"
+     ]
+    },
+    {
+     "name": "Absolute maximum",
+     "tier": "niche"
+    },
+    {
+     "name": "Absolute minimum",
+     "tier": "niche"
+    },
+    {
+     "name": "Stationary point",
+     "tier": "niche"
+    },
+    {
+     "name": "Horizontal tangent",
+     "tier": "niche"
+    },
+    {
+     "name": "Vertical tangent",
+     "tier": "niche"
+    },
+    {
+     "name": "Cusp",
+     "tier": "niche"
+    },
+    {
+     "name": "Corner",
+     "tier": "niche"
+    },
+    {
+     "name": "First derivative test",
+     "tier": "niche"
+    },
+    {
+     "name": "Second derivative test",
+     "tier": "niche"
+    },
+    {
+     "name": "Candidates test",
+     "tier": "niche"
+    },
+    {
+     "name": "Sign chart",
+     "tier": "niche"
+    },
+    {
+     "name": "Point of inflection where f'' changes sign",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Area under curve",
+    "Average value",
+    "Arc length"
+   ]
+  },
+  {
+   "prompt": "Name a place where a function is not differentiable.",
+   "topic": "Differentiation",
+   "answers": [
+    {
+     "name": "Corner",
+     "tier": "broad"
+    },
+    {
+     "name": "Cusp",
+     "tier": "broad"
+    },
+    {
+     "name": "Discontinuity",
+     "tier": "broad"
+    },
+    {
+     "name": "Vertical tangent",
+     "tier": "broad"
+    },
+    {
+     "name": "Jump",
+     "tier": "medium"
+    },
+    {
+     "name": "Hole",
+     "tier": "medium"
+    },
+    {
+     "name": "Absolute value vertex",
+     "tier": "medium"
+    },
+    {
+     "name": "Sharp point",
+     "tier": "medium"
+    },
+    {
+     "name": "Endpoint",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinite discontinuity",
+     "tier": "niche"
+    },
+    {
+     "name": "Oscillation",
+     "tier": "niche"
+    },
+    {
+     "name": "Nowhere differentiable function",
+     "tier": "niche"
+    },
+    {
+     "name": "Weierstrass function",
+     "tier": "niche"
+    },
+    {
+     "name": "Piecewise mismatch in slope",
+     "tier": "niche"
+    },
+    {
+     "name": "Square root at zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Cube root at zero",
+     "tier": "niche"
+    },
+    {
+     "name": "x^(2/3) at zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Removable discontinuity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Inflection point",
+    "Local max of a smooth curve",
+    "Horizontal tangent"
+   ]
+  },
+  {
+   "prompt": "Name an application of derivatives.",
+   "topic": "Applications of Derivatives",
+   "answers": [
+    {
+     "name": "Velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Acceleration",
+     "tier": "broad"
+    },
+    {
+     "name": "Optimization",
+     "tier": "broad"
+    },
+    {
+     "name": "Related rates",
+     "tier": "broad"
+    },
+    {
+     "name": "Tangent line",
+     "tier": "broad"
+    },
+    {
+     "name": "Linear approximation",
+     "tier": "medium",
+     "aliases": [
+      "linearization"
+     ]
+    },
+    {
+     "name": "Marginal cost",
+     "tier": "medium"
+    },
+    {
+     "name": "Rate of change",
+     "tier": "medium"
+    },
+    {
+     "name": "Newton's method",
+     "tier": "medium"
+    },
+    {
+     "name": "Curve sketching",
+     "tier": "medium"
+    },
+    {
+     "name": "Marginal revenue",
+     "tier": "niche"
+    },
+    {
+     "name": "Marginal profit",
+     "tier": "niche"
+    },
+    {
+     "name": "Elasticity",
+     "tier": "niche"
+    },
+    {
+     "name": "L'Hôpital's rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Differentials",
+     "tier": "niche"
+    },
+    {
+     "name": "Mean Value Theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Rolle's theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal line",
+     "tier": "niche"
+    },
+    {
+     "name": "Implicit curves",
+     "tier": "niche"
+    },
+    {
+     "name": "Rate of change of volume",
+     "tier": "niche"
+    },
+    {
+     "name": "Ladder problem",
+     "tier": "niche"
+    },
+    {
+     "name": "Shadow problem",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Area between curves",
+    "Volume of revolution",
+    "Arc length"
+   ]
+  },
+  {
+   "prompt": "Name a classic related-rates problem.",
+   "topic": "Applications of Derivatives",
+   "answers": [
+    {
+     "name": "Ladder sliding down a wall",
+     "tier": "broad",
+     "aliases": [
+      "sliding ladder"
+     ]
+    },
+    {
+     "name": "Balloon inflating",
+     "tier": "broad",
+     "aliases": [
+      "expanding balloon"
+     ]
+    },
+    {
+     "name": "Cone filling with water",
+     "tier": "broad",
+     "aliases": [
+      "water tank"
+     ]
+    },
+    {
+     "name": "Shadow of a person walking",
+     "tier": "medium"
+    },
+    {
+     "name": "Expanding circle",
+     "tier": "medium",
+     "aliases": [
+      "ripple in a pond"
+     ]
+    },
+    {
+     "name": "Two cars moving apart",
+     "tier": "medium"
+    },
+    {
+     "name": "Draining cone",
+     "tier": "medium"
+    },
+    {
+     "name": "Kite string",
+     "tier": "medium"
+    },
+    {
+     "name": "Airplane passing over a radar station",
+     "tier": "niche"
+    },
+    {
+     "name": "Spotlight on a wall",
+     "tier": "niche"
+    },
+    {
+     "name": "Baseball diamond runner",
+     "tier": "niche"
+    },
+    {
+     "name": "Sand pile cone",
+     "tier": "niche"
+    },
+    {
+     "name": "Trough filling",
+     "tier": "niche"
+    },
+    {
+     "name": "Boat pulled to a dock",
+     "tier": "niche"
+    },
+    {
+     "name": "Angle of elevation of a rocket",
+     "tier": "niche"
+    },
+    {
+     "name": "Melting snowball",
+     "tier": "niche"
+    },
+    {
+     "name": "Cylinder being filled",
+     "tier": "niche"
+    },
+    {
+     "name": "Searchlight rotating",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Riemann sum of a rectangle",
+    "Volume of a washer",
+    "Taylor series of sin"
+   ]
+  },
+  {
+   "prompt": "Name a classic optimization problem.",
+   "topic": "Applications of Derivatives",
+   "answers": [
+    {
+     "name": "Box with maximum volume",
+     "tier": "broad",
+     "aliases": [
+      "open box"
+     ]
+    },
+    {
+     "name": "Fence with maximum area",
+     "tier": "broad",
+     "aliases": [
+      "fencing"
+     ]
+    },
+    {
+     "name": "Minimum cost",
+     "tier": "broad"
+    },
+    {
+     "name": "Maximum profit",
+     "tier": "broad"
+    },
+    {
+     "name": "Can with minimum surface area",
+     "tier": "medium",
+     "aliases": [
+      "soda can"
+     ]
+    },
+    {
+     "name": "Closest point on a curve",
+     "tier": "medium"
+    },
+    {
+     "name": "Rectangle inscribed in a semicircle",
+     "tier": "medium"
+    },
+    {
+     "name": "Window problem",
+     "tier": "medium"
+    },
+    {
+     "name": "Norman window",
+     "tier": "niche"
+    },
+    {
+     "name": "Shortest path across a river",
+     "tier": "niche"
+    },
+    {
+     "name": "Light refraction Snell's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Poster with margins",
+     "tier": "niche"
+    },
+    {
+     "name": "Cylinder inscribed in a cone",
+     "tier": "niche"
+    },
+    {
+     "name": "Wire cut into a square and circle",
+     "tier": "niche"
+    },
+    {
+     "name": "Maximum light from a window",
+     "tier": "niche"
+    },
+    {
+     "name": "Minimum time to a point",
+     "tier": "niche"
+    },
+    {
+     "name": "Pipeline cost",
+     "tier": "niche"
+    },
+    {
+     "name": "Rain gutter cross-section",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ladder sliding down",
+    "Balloon inflating",
+    "Cone filling"
+   ]
+  },
+  {
+   "prompt": "Name a term from integrals.",
+   "topic": "Integration",
+   "answers": [
+    {
+     "name": "Integral",
+     "tier": "broad"
+    },
+    {
+     "name": "Antiderivative",
+     "tier": "broad"
+    },
+    {
+     "name": "Area under the curve",
+     "tier": "broad"
+    },
+    {
+     "name": "Definite integral",
+     "tier": "broad"
+    },
+    {
+     "name": "Indefinite integral",
+     "tier": "broad"
+    },
+    {
+     "name": "Constant of integration",
+     "tier": "medium",
+     "aliases": [
+      "+C"
+     ]
+    },
+    {
+     "name": "Riemann sum",
+     "tier": "medium"
+    },
+    {
+     "name": "Limits of integration",
+     "tier": "medium",
+     "aliases": [
+      "bounds"
+     ]
+    },
+    {
+     "name": "Integrand",
+     "tier": "medium"
+    },
+    {
+     "name": "Accumulation function",
+     "tier": "medium"
+    },
+    {
+     "name": "Upper limit",
+     "tier": "niche"
+    },
+    {
+     "name": "Lower limit",
+     "tier": "niche"
+    },
+    {
+     "name": "Dummy variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Net area",
+     "tier": "niche"
+    },
+    {
+     "name": "Signed area",
+     "tier": "niche"
+    },
+    {
+     "name": "Improper integral",
+     "tier": "niche"
+    },
+    {
+     "name": "Integrability",
+     "tier": "niche"
+    },
+    {
+     "name": "Partition",
+     "tier": "niche"
+    },
+    {
+     "name": "Lower sum",
+     "tier": "niche"
+    },
+    {
+     "name": "Upper sum",
+     "tier": "niche"
+    },
+    {
+     "name": "Antiderivative family",
+     "tier": "niche"
+    },
+    {
+     "name": "Definite integral as a limit of a sum",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Derivative",
+    "Slope",
+    "Tangent line"
+   ]
+  },
+  {
+   "prompt": "Name a Riemann sum or approximation method for integrals.",
+   "topic": "Integration",
+   "answers": [
+    {
+     "name": "Left Riemann sum",
+     "tier": "broad",
+     "aliases": [
+      "left endpoint"
+     ]
+    },
+    {
+     "name": "Right Riemann sum",
+     "tier": "broad",
+     "aliases": [
+      "right endpoint"
+     ]
+    },
+    {
+     "name": "Midpoint Riemann sum",
+     "tier": "broad",
+     "aliases": [
+      "midpoint"
+     ]
+    },
+    {
+     "name": "Trapezoidal rule",
+     "tier": "broad",
+     "aliases": [
+      "trapezoids"
+     ]
+    },
+    {
+     "name": "Upper sum",
+     "tier": "medium"
+    },
+    {
+     "name": "Lower sum",
+     "tier": "medium"
+    },
+    {
+     "name": "Simpson's rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Rectangles",
+     "tier": "medium"
+    },
+    {
+     "name": "Overestimate",
+     "tier": "niche"
+    },
+    {
+     "name": "Underestimate",
+     "tier": "niche"
+    },
+    {
+     "name": "Uneven subintervals",
+     "tier": "niche"
+    },
+    {
+     "name": "Table of values",
+     "tier": "niche"
+    },
+    {
+     "name": "Sigma notation",
+     "tier": "niche"
+    },
+    {
+     "name": "Limit of a Riemann sum",
+     "tier": "niche"
+    },
+    {
+     "name": "Delta x",
+     "tier": "niche"
+    },
+    {
+     "name": "Partition",
+     "tier": "niche"
+    },
+    {
+     "name": "Subinterval width",
+     "tier": "niche"
+    },
+    {
+     "name": "Error bound",
+     "tier": "niche"
+    },
+    {
+     "name": "Newton-Cotes",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Newton's method",
+    "Linearization",
+    "Implicit differentiation"
+   ]
+  },
+  {
+   "prompt": "Name an integration technique.",
+   "topic": "Integration",
+   "answers": [
+    {
+     "name": "U-substitution",
+     "tier": "broad",
+     "aliases": [
+      "substitution"
+     ]
+    },
+    {
+     "name": "Integration by parts",
+     "tier": "broad"
+    },
+    {
+     "name": "Power rule for integrals",
+     "tier": "broad"
+    },
+    {
+     "name": "Partial fractions",
+     "tier": "medium"
+    },
+    {
+     "name": "Trigonometric substitution",
+     "tier": "medium",
+     "aliases": [
+      "trig substitution"
+     ]
+    },
+    {
+     "name": "Long division",
+     "tier": "medium"
+    },
+    {
+     "name": "Completing the square",
+     "tier": "medium"
+    },
+    {
+     "name": "Tabular integration",
+     "tier": "niche"
+    },
+    {
+     "name": "Trig identities",
+     "tier": "niche"
+    },
+    {
+     "name": "Reverse chain rule",
+     "tier": "niche"
+    },
+    {
+     "name": "LIATE",
+     "tier": "niche"
+    },
+    {
+     "name": "Improper integral limits",
+     "tier": "niche"
+    },
+    {
+     "name": "Integration by recognition",
+     "tier": "niche"
+    },
+    {
+     "name": "Reduction formula",
+     "tier": "niche"
+    },
+    {
+     "name": "Weierstrass substitution",
+     "tier": "niche"
+    },
+    {
+     "name": "Integration of inverse trig",
+     "tier": "niche"
+    },
+    {
+     "name": "Half-angle identities",
+     "tier": "niche"
+    },
+    {
+     "name": "Symmetry of odd functions",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Product rule",
+    "Quotient rule",
+    "Implicit differentiation"
+   ]
+  },
+  {
+   "prompt": "Name an application of integrals.",
+   "topic": "Applications of Integrals",
+   "answers": [
+    {
+     "name": "Area between curves",
+     "tier": "broad"
+    },
+    {
+     "name": "Volume",
+     "tier": "broad"
+    },
+    {
+     "name": "Displacement",
+     "tier": "broad"
+    },
+    {
+     "name": "Total distance",
+     "tier": "broad"
+    },
+    {
+     "name": "Average value",
+     "tier": "broad"
+    },
+    {
+     "name": "Volume by disks",
+     "tier": "medium",
+     "aliases": [
+      "disk method"
+     ]
+    },
+    {
+     "name": "Volume by washers",
+     "tier": "medium",
+     "aliases": [
+      "washer method"
+     ]
+    },
+    {
+     "name": "Volume by shells",
+     "tier": "medium",
+     "aliases": [
+      "shell method"
+     ]
+    },
+    {
+     "name": "Accumulation",
+     "tier": "medium"
+    },
+    {
+     "name": "Arc length",
+     "tier": "medium"
+    },
+    {
+     "name": "Volume with known cross sections",
+     "tier": "niche"
+    },
+    {
+     "name": "Surface area of revolution",
+     "tier": "niche"
+    },
+    {
+     "name": "Work",
+     "tier": "niche"
+    },
+    {
+     "name": "Fluid force",
+     "tier": "niche"
+    },
+    {
+     "name": "Center of mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Total change",
+     "tier": "niche"
+    },
+    {
+     "name": "Net change theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Probability density",
+     "tier": "niche"
+    },
+    {
+     "name": "Consumer surplus",
+     "tier": "niche"
+    },
+    {
+     "name": "Population from a growth rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Rate in minus rate out",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Tangent line",
+    "Linearization",
+    "Related rates"
+   ]
+  },
+  {
+   "prompt": "Name a shape of known cross section for volume problems.",
+   "topic": "Applications of Integrals",
+   "answers": [
+    {
+     "name": "Square",
+     "tier": "broad"
+    },
+    {
+     "name": "Rectangle",
+     "tier": "broad"
+    },
+    {
+     "name": "Semicircle",
+     "tier": "broad"
+    },
+    {
+     "name": "Triangle",
+     "tier": "broad"
+    },
+    {
+     "name": "Equilateral triangle",
+     "tier": "medium"
+    },
+    {
+     "name": "Isosceles right triangle",
+     "tier": "medium"
+    },
+    {
+     "name": "Right triangle",
+     "tier": "medium"
+    },
+    {
+     "name": "Circle",
+     "tier": "medium"
+    },
+    {
+     "name": "Isosceles right triangle with leg on base",
+     "tier": "niche"
+    },
+    {
+     "name": "Isosceles right triangle with hypotenuse on base",
+     "tier": "niche"
+    },
+    {
+     "name": "Quarter circle",
+     "tier": "niche"
+    },
+    {
+     "name": "Trapezoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Rectangle with height twice base",
+     "tier": "niche"
+    },
+    {
+     "name": "Regular hexagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Half-ellipse",
+     "tier": "niche"
+    },
+    {
+     "name": "Semi-annulus",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cylinder",
+    "Sphere",
+    "Cone"
+   ]
+  },
+  {
+   "prompt": "Name a fact about the Fundamental Theorem of Calculus.",
+   "topic": "Integration",
+   "answers": [
+    {
+     "name": "Derivative of an integral is the integrand",
+     "tier": "broad"
+    },
+    {
+     "name": "Integral of a rate gives net change",
+     "tier": "broad"
+    },
+    {
+     "name": "F(b) - F(a)",
+     "tier": "broad"
+    },
+    {
+     "name": "Antiderivative",
+     "tier": "broad"
+    },
+    {
+     "name": "Accumulation function",
+     "tier": "medium"
+    },
+    {
+     "name": "d/dx of integral from a to x of f(t) dt = f(x)",
+     "tier": "medium"
+    },
+    {
+     "name": "Chain rule with variable upper limit",
+     "tier": "medium"
+    },
+    {
+     "name": "Net change theorem",
+     "tier": "medium"
+    },
+    {
+     "name": "Connects differentiation and integration",
+     "tier": "niche"
+    },
+    {
+     "name": "Variable bounds on both ends",
+     "tier": "niche"
+    },
+    {
+     "name": "Integral from a to a is zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Reversing limits changes sign",
+     "tier": "niche"
+    },
+    {
+     "name": "Graph of f gives behavior of F",
+     "tier": "niche"
+    },
+    {
+     "name": "Second FTC",
+     "tier": "niche"
+    },
+    {
+     "name": "Evaluation theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Existence of antiderivatives for continuous functions",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mean value theorem for derivatives",
+    "Rolle's theorem",
+    "Squeeze theorem"
+   ]
+  },
+  {
+   "prompt": "Name a property of definite integrals.",
+   "topic": "Integration",
+   "answers": [
+    {
+     "name": "Additivity",
+     "tier": "broad"
+    },
+    {
+     "name": "Reversing limits changes the sign",
+     "tier": "broad"
+    },
+    {
+     "name": "Integral from a to a is zero",
+     "tier": "broad"
+    },
+    {
+     "name": "Constant multiple",
+     "tier": "broad"
+    },
+    {
+     "name": "Sum rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Odd function integral over symmetric interval is zero",
+     "tier": "medium"
+    },
+    {
+     "name": "Even function symmetry doubles",
+     "tier": "medium"
+    },
+    {
+     "name": "Comparison property",
+     "tier": "medium"
+    },
+    {
+     "name": "Integral of f + g",
+     "tier": "niche"
+    },
+    {
+     "name": "Integral splits at an interior point",
+     "tier": "niche"
+    },
+    {
+     "name": "Bounding an integral by max and min",
+     "tier": "niche"
+    },
+    {
+     "name": "Linearity",
+     "tier": "niche"
+    },
+    {
+     "name": "Translation invariance",
+     "tier": "niche"
+    },
+    {
+     "name": "Integral of absolute value for total distance",
+     "tier": "niche"
+    },
+    {
+     "name": "Integral of a constant is c(b - a)",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Product rule for integrals",
+    "Integral of a product is the product of integrals",
+    "Quotient rule"
+   ]
+  },
+  {
+   "prompt": "Name a type of differential equation or a solving method.",
+   "topic": "Differential Equations",
+   "answers": [
+    {
+     "name": "Separable",
+     "tier": "broad"
+    },
+    {
+     "name": "Slope field",
+     "tier": "broad"
+    },
+    {
+     "name": "Exponential growth",
+     "tier": "broad"
+    },
+    {
+     "name": "Exponential decay",
+     "tier": "broad"
+    },
+    {
+     "name": "Initial condition",
+     "tier": "medium"
+    },
+    {
+     "name": "General solution",
+     "tier": "medium"
+    },
+    {
+     "name": "Particular solution",
+     "tier": "medium"
+    },
+    {
+     "name": "Separation of variables",
+     "tier": "medium"
+    },
+    {
+     "name": "Euler's method",
+     "tier": "medium"
+    },
+    {
+     "name": "Logistic growth",
+     "tier": "niche"
+    },
+    {
+     "name": "Carrying capacity",
+     "tier": "niche"
+    },
+    {
+     "name": "Newton's law of cooling",
+     "tier": "niche"
+    },
+    {
+     "name": "First-order linear",
+     "tier": "niche"
+    },
+    {
+     "name": "Integrating factor",
+     "tier": "niche"
+    },
+    {
+     "name": "Homogeneous",
+     "tier": "niche"
+    },
+    {
+     "name": "Second-order",
+     "tier": "niche"
+    },
+    {
+     "name": "Equilibrium solution",
+     "tier": "niche"
+    },
+    {
+     "name": "dy/dt = ky",
+     "tier": "niche"
+    },
+    {
+     "name": "Implicit solution",
+     "tier": "niche"
+    },
+    {
+     "name": "Direction field",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Riemann sum",
+    "Squeeze theorem",
+    "Ratio test"
+   ]
+  },
+  {
+   "prompt": "Name a fact about logistic growth.",
+   "topic": "Differential Equations",
+   "answers": [
+    {
+     "name": "Carrying capacity",
+     "tier": "broad"
+    },
+    {
+     "name": "S-shaped curve",
+     "tier": "broad"
+    },
+    {
+     "name": "Growth slows down",
+     "tier": "broad"
+    },
+    {
+     "name": "Population",
+     "tier": "broad"
+    },
+    {
+     "name": "dP/dt = kP(1 - P/L)",
+     "tier": "medium"
+    },
+    {
+     "name": "Fastest growth at half the carrying capacity",
+     "tier": "medium"
+    },
+    {
+     "name": "Inflection point at L/2",
+     "tier": "medium"
+    },
+    {
+     "name": "Limiting value",
+     "tier": "medium"
+    },
+    {
+     "name": "Equilibrium solutions P = 0 and P = L",
+     "tier": "niche"
+    },
+    {
+     "name": "Stable equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Unstable equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Logistic function",
+     "tier": "niche"
+    },
+    {
+     "name": "Sigmoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Verhulst",
+     "tier": "niche"
+    },
+    {
+     "name": "Approaches L as t goes to infinity",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative growth rate decreases",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Linear growth",
+    "Constant rate",
+    "Exponential forever"
+   ]
+  },
+  {
+   "prompt": "Name a feature of a slope field.",
+   "topic": "Differential Equations",
+   "answers": [
+    {
+     "name": "Slope",
+     "tier": "broad"
+    },
+    {
+     "name": "Line segments",
+     "tier": "broad"
+    },
+    {
+     "name": "Solution curve",
+     "tier": "broad"
+    },
+    {
+     "name": "Initial condition",
+     "tier": "broad"
+    },
+    {
+     "name": "Equilibrium solution",
+     "tier": "medium"
+    },
+    {
+     "name": "Horizontal segments",
+     "tier": "medium"
+    },
+    {
+     "name": "Direction field",
+     "tier": "medium"
+    },
+    {
+     "name": "Isocline",
+     "tier": "medium"
+    },
+    {
+     "name": "Slopes depend only on y",
+     "tier": "niche"
+    },
+    {
+     "name": "Slopes depend only on x",
+     "tier": "niche"
+    },
+    {
+     "name": "Slopes depend on x and y",
+     "tier": "niche"
+    },
+    {
+     "name": "Stable equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Unstable equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Concavity from the field",
+     "tier": "niche"
+    },
+    {
+     "name": "Matching a DE to a field",
+     "tier": "niche"
+    },
+    {
+     "name": "Sketching a particular solution",
+     "tier": "niche"
+    },
+    {
+     "name": "Vertical segments where undefined",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Riemann rectangle",
+    "Box plot",
+    "Histogram bar"
+   ]
+  },
+  {
+   "prompt": "Name a term from motion along a line in calculus.",
+   "topic": "Applications of Derivatives",
+   "answers": [
+    {
+     "name": "Position",
+     "tier": "broad"
+    },
+    {
+     "name": "Velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Acceleration",
+     "tier": "broad"
+    },
+    {
+     "name": "Speed",
+     "tier": "broad"
+    },
+    {
+     "name": "Displacement",
+     "tier": "broad"
+    },
+    {
+     "name": "Total distance traveled",
+     "tier": "medium"
+    },
+    {
+     "name": "At rest",
+     "tier": "medium"
+    },
+    {
+     "name": "Changes direction",
+     "tier": "medium"
+    },
+    {
+     "name": "Speeding up",
+     "tier": "medium"
+    },
+    {
+     "name": "Slowing down",
+     "tier": "medium"
+    },
+    {
+     "name": "Speed increasing when velocity and acceleration have the same sign",
+     "tier": "niche"
+    },
+    {
+     "name": "Average velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Instantaneous velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Particle motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Jerk",
+     "tier": "niche"
+    },
+    {
+     "name": "Integral of absolute velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Net change in position",
+     "tier": "niche"
+    },
+    {
+     "name": "Velocity is the derivative of position",
+     "tier": "niche"
+    },
+    {
+     "name": "Acceleration is the derivative of velocity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Arc length of a polar curve",
+    "Shell method",
+    "Ratio test"
+   ]
+  },
+  {
+   "prompt": "Name a function family studied in calculus.",
+   "topic": "Functions",
+   "answers": [
+    {
+     "name": "Polynomial",
+     "tier": "broad"
+    },
+    {
+     "name": "Exponential",
+     "tier": "broad"
+    },
+    {
+     "name": "Logarithmic",
+     "tier": "broad"
+    },
+    {
+     "name": "Trigonometric",
+     "tier": "broad"
+    },
+    {
+     "name": "Rational",
+     "tier": "broad"
+    },
+    {
+     "name": "Inverse trigonometric",
+     "tier": "medium"
+    },
+    {
+     "name": "Piecewise",
+     "tier": "medium"
+    },
+    {
+     "name": "Absolute value",
+     "tier": "medium"
+    },
+    {
+     "name": "Radical",
+     "tier": "medium"
+    },
+    {
+     "name": "Power function",
+     "tier": "medium"
+    },
+    {
+     "name": "Hyperbolic functions",
+     "tier": "niche"
+    },
+    {
+     "name": "Parametric",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar",
+     "tier": "niche"
+    },
+    {
+     "name": "Vector-valued",
+     "tier": "niche"
+    },
+    {
+     "name": "Logistic",
+     "tier": "niche"
+    },
+    {
+     "name": "Step function",
+     "tier": "niche"
+    },
+    {
+     "name": "Greatest integer function",
+     "tier": "niche"
+    },
+    {
+     "name": "Gaussian",
+     "tier": "niche"
+    },
+    {
+     "name": "Implicit function",
+     "tier": "niche"
+    },
+    {
+     "name": "Composite function",
+     "tier": "niche"
+    },
+    {
+     "name": "Inverse function",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Probability distribution",
+    "Stemplot",
+    "Ogive"
+   ]
+  },
+  {
+   "prompt": "Name a series convergence test.",
+   "topic": "Series",
+   "answers": [
+    {
+     "name": "Ratio test",
+     "tier": "broad"
+    },
+    {
+     "name": "Comparison test",
+     "tier": "broad"
+    },
+    {
+     "name": "Integral test",
+     "tier": "broad"
+    },
+    {
+     "name": "nth term test",
+     "tier": "broad",
+     "aliases": [
+      "divergence test"
+     ]
+    },
+    {
+     "name": "Limit comparison test",
+     "tier": "medium"
+    },
+    {
+     "name": "Alternating series test",
+     "tier": "medium"
+    },
+    {
+     "name": "Root test",
+     "tier": "medium"
+    },
+    {
+     "name": "Geometric series test",
+     "tier": "medium"
+    },
+    {
+     "name": "p-series test",
+     "tier": "medium"
+    },
+    {
+     "name": "Direct comparison test",
+     "tier": "niche"
+    },
+    {
+     "name": "Absolute convergence test",
+     "tier": "niche"
+    },
+    {
+     "name": "Telescoping series",
+     "tier": "niche"
+    },
+    {
+     "name": "Raabe's test",
+     "tier": "niche"
+    },
+    {
+     "name": "Dirichlet test",
+     "tier": "niche"
+    },
+    {
+     "name": "Cauchy condensation test",
+     "tier": "niche"
+    },
+    {
+     "name": "Abel's test",
+     "tier": "niche"
+    },
+    {
+     "name": "Leibniz test",
+     "tier": "niche"
+    },
+    {
+     "name": "Conditional convergence",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Chain rule",
+    "Mean value theorem",
+    "L'Hôpital's rule for derivatives"
+   ]
+  },
+  {
+   "prompt": "Name a famous series or type of series.",
+   "topic": "Series",
+   "answers": [
+    {
+     "name": "Geometric series",
+     "tier": "broad"
+    },
+    {
+     "name": "Harmonic series",
+     "tier": "broad"
+    },
+    {
+     "name": "Taylor series",
+     "tier": "broad"
+    },
+    {
+     "name": "Power series",
+     "tier": "broad"
+    },
+    {
+     "name": "Maclaurin series",
+     "tier": "medium"
+    },
+    {
+     "name": "p-series",
+     "tier": "medium"
+    },
+    {
+     "name": "Alternating series",
+     "tier": "medium"
+    },
+    {
+     "name": "Telescoping series",
+     "tier": "medium"
+    },
+    {
+     "name": "Alternating harmonic series",
+     "tier": "medium"
+    },
+    {
+     "name": "Fourier series",
+     "tier": "niche"
+    },
+    {
+     "name": "Binomial series",
+     "tier": "niche"
+    },
+    {
+     "name": "Basel problem",
+     "tier": "niche"
+    },
+    {
+     "name": "Grandi's series",
+     "tier": "niche"
+    },
+    {
+     "name": "Leibniz series for pi",
+     "tier": "niche"
+    },
+    {
+     "name": "Exponential series",
+     "tier": "niche"
+    },
+    {
+     "name": "Laurent series",
+     "tier": "niche"
+    },
+    {
+     "name": "Riemann zeta function",
+     "tier": "niche"
+    },
+    {
+     "name": "Hypergeometric series",
+     "tier": "niche"
+    },
+    {
+     "name": "Conditionally convergent series",
+     "tier": "niche"
+    },
+    {
+     "name": "Absolutely convergent series",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Fibonacci sequence",
+    "Arithmetic mean",
+    "Pascal's triangle"
+   ]
+  },
+  {
+   "prompt": "Name a function with a well-known Maclaurin series.",
+   "topic": "Series",
+   "answers": [
+    {
+     "name": "e^x",
+     "tier": "broad"
+    },
+    {
+     "name": "sin x",
+     "tier": "broad"
+    },
+    {
+     "name": "cos x",
+     "tier": "broad"
+    },
+    {
+     "name": "1/(1 - x)",
+     "tier": "broad"
+    },
+    {
+     "name": "ln(1 + x)",
+     "tier": "medium"
+    },
+    {
+     "name": "arctan x",
+     "tier": "medium"
+    },
+    {
+     "name": "1 over 1 plus x",
+     "tier": "medium"
+    },
+    {
+     "name": "e to the negative x",
+     "tier": "medium"
+    },
+    {
+     "name": "sinh x",
+     "tier": "niche"
+    },
+    {
+     "name": "cosh x",
+     "tier": "niche"
+    },
+    {
+     "name": "(1 + x)^k",
+     "tier": "niche"
+    },
+    {
+     "name": "e^(x^2)",
+     "tier": "niche"
+    },
+    {
+     "name": "sin(x^2)",
+     "tier": "niche"
+    },
+    {
+     "name": "x e^x",
+     "tier": "niche"
+    },
+    {
+     "name": "ln of 1 minus x",
+     "tier": "niche"
+    },
+    {
+     "name": "1/(1 + x^2)",
+     "tier": "niche"
+    },
+    {
+     "name": "tan x",
+     "tier": "niche"
+    },
+    {
+     "name": "sec x",
+     "tier": "niche"
+    },
+    {
+     "name": "arcsin x",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Absolute value of x",
+    "Step function",
+    "Floor function"
+   ]
+  },
+  {
+   "prompt": "Name a term about power series or Taylor polynomials.",
+   "topic": "Series",
+   "answers": [
+    {
+     "name": "Radius of convergence",
+     "tier": "broad"
+    },
+    {
+     "name": "Interval of convergence",
+     "tier": "broad"
+    },
+    {
+     "name": "Taylor polynomial",
+     "tier": "broad"
+    },
+    {
+     "name": "Center",
+     "tier": "broad"
+    },
+    {
+     "name": "Error bound",
+     "tier": "medium"
+    },
+    {
+     "name": "Lagrange error bound",
+     "tier": "medium"
+    },
+    {
+     "name": "Alternating series error bound",
+     "tier": "medium"
+    },
+    {
+     "name": "Degree",
+     "tier": "medium"
+    },
+    {
+     "name": "Coefficient",
+     "tier": "medium"
+    },
+    {
+     "name": "Endpoints of the interval",
+     "tier": "niche"
+    },
+    {
+     "name": "Term-by-term differentiation",
+     "tier": "niche"
+    },
+    {
+     "name": "Term-by-term integration",
+     "tier": "niche"
+    },
+    {
+     "name": "Remainder",
+     "tier": "niche"
+    },
+    {
+     "name": "Taylor's theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Approximation",
+     "tier": "niche"
+    },
+    {
+     "name": "nth derivative over n factorial",
+     "tier": "niche"
+    },
+    {
+     "name": "Maclaurin polynomial",
+     "tier": "niche"
+    },
+    {
+     "name": "Ratio test for radius",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Standard deviation",
+    "Margin of error",
+    "Correlation"
+   ]
+  },
+  {
+   "prompt": "Name a parametric, polar or vector calculus topic.",
+   "topic": "Parametric and Polar",
+   "answers": [
+    {
+     "name": "Parametric equations",
+     "tier": "broad"
+    },
+    {
+     "name": "Polar coordinates",
+     "tier": "broad"
+    },
+    {
+     "name": "Vectors",
+     "tier": "broad"
+    },
+    {
+     "name": "Arc length",
+     "tier": "broad"
+    },
+    {
+     "name": "dy/dx for parametric curves",
+     "tier": "medium"
+    },
+    {
+     "name": "Polar area",
+     "tier": "medium"
+    },
+    {
+     "name": "Velocity vector",
+     "tier": "medium"
+    },
+    {
+     "name": "Speed",
+     "tier": "medium"
+    },
+    {
+     "name": "Position vector",
+     "tier": "medium"
+    },
+    {
+     "name": "Second derivative of parametric",
+     "tier": "niche"
+    },
+    {
+     "name": "Area inside a polar curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Area between polar curves",
+     "tier": "niche"
+    },
+    {
+     "name": "Tangent to a polar curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Acceleration vector",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnitude of velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Cardioid",
+     "tier": "niche"
+    },
+    {
+     "name": "Rose curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Limaçon",
+     "tier": "niche",
+     "aliases": [
+      "limacon"
+     ]
+    },
+    {
+     "name": "Lemniscate",
+     "tier": "niche"
+    },
+    {
+     "name": "Spiral of Archimedes",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Box plot",
+    "Riemann sum table",
+    "Stem plot"
+   ]
+  },
+  {
+   "prompt": "Name a polar curve.",
+   "topic": "Parametric and Polar",
+   "answers": [
+    {
+     "name": "Circle",
+     "tier": "broad"
+    },
+    {
+     "name": "Cardioid",
+     "tier": "broad"
+    },
+    {
+     "name": "Rose curve",
+     "tier": "broad",
+     "aliases": [
+      "rose"
+     ]
+    },
+    {
+     "name": "Spiral",
+     "tier": "broad"
+    },
+    {
+     "name": "Limaçon",
+     "tier": "medium",
+     "aliases": [
+      "limacon"
+     ]
+    },
+    {
+     "name": "Lemniscate",
+     "tier": "medium"
+    },
+    {
+     "name": "Archimedean spiral",
+     "tier": "medium"
+    },
+    {
+     "name": "Petal curve",
+     "tier": "medium"
+    },
+    {
+     "name": "Limaçon with inner loop",
+     "tier": "niche"
+    },
+    {
+     "name": "Dimpled limaçon",
+     "tier": "niche"
+    },
+    {
+     "name": "Convex limaçon",
+     "tier": "niche"
+    },
+    {
+     "name": "Logarithmic spiral",
+     "tier": "niche"
+    },
+    {
+     "name": "Lemniscate of Bernoulli",
+     "tier": "niche"
+    },
+    {
+     "name": "Four-leaf rose",
+     "tier": "niche"
+    },
+    {
+     "name": "Three-leaf rose",
+     "tier": "niche"
+    },
+    {
+     "name": "Fermat's spiral",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyperbolic spiral",
+     "tier": "niche"
+    },
+    {
+     "name": "Conchoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Butterfly curve",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Parabola in y = x squared form",
+    "Histogram",
+    "Normal curve"
+   ]
+  },
+  {
+   "prompt": "Name an exponential or logarithm rule used in calculus.",
+   "topic": "Functions",
+   "answers": [
+    {
+     "name": "ln(ab) = ln a + ln b",
+     "tier": "broad"
+    },
+    {
+     "name": "Product rule for logs",
+     "tier": "broad"
+    },
+    {
+     "name": "Quotient rule for logs",
+     "tier": "broad"
+    },
+    {
+     "name": "Power rule for logs",
+     "tier": "broad"
+    },
+    {
+     "name": "Change of base",
+     "tier": "medium"
+    },
+    {
+     "name": "ln e = 1",
+     "tier": "medium"
+    },
+    {
+     "name": "e^(ln x) = x",
+     "tier": "medium"
+    },
+    {
+     "name": "ln 1 = 0",
+     "tier": "medium"
+    },
+    {
+     "name": "Derivative of e^x is e^x",
+     "tier": "medium"
+    },
+    {
+     "name": "Natural log",
+     "tier": "niche"
+    },
+    {
+     "name": "Logarithmic differentiation",
+     "tier": "niche"
+    },
+    {
+     "name": "Integral of 1/x is ln|x|",
+     "tier": "niche"
+    },
+    {
+     "name": "Derivative of a^x",
+     "tier": "niche"
+    },
+    {
+     "name": "Exponential growth model",
+     "tier": "niche"
+    },
+    {
+     "name": "Continuous compounding",
+     "tier": "niche"
+    },
+    {
+     "name": "Half-life formula",
+     "tier": "niche"
+    },
+    {
+     "name": "Doubling time",
+     "tier": "niche"
+    },
+    {
+     "name": "e as a limit",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Quadratic formula",
+    "Law of cosines",
+    "Distance formula"
+   ]
+  },
+  {
+   "prompt": "Name a trigonometric identity useful in calculus.",
+   "topic": "Functions",
+   "answers": [
+    {
+     "name": "Pythagorean identity",
+     "tier": "broad",
+     "aliases": [
+      "sin squared plus cos squared equals 1"
+     ]
+    },
+    {
+     "name": "Double angle formula",
+     "tier": "broad"
+    },
+    {
+     "name": "Half angle formula",
+     "tier": "broad"
+    },
+    {
+     "name": "tan squared plus 1 equals sec squared",
+     "tier": "medium"
+    },
+    {
+     "name": "1 + cot squared = csc squared",
+     "tier": "medium"
+    },
+    {
+     "name": "Sum formula",
+     "tier": "medium"
+    },
+    {
+     "name": "Difference formula",
+     "tier": "medium"
+    },
+    {
+     "name": "Power-reducing formula",
+     "tier": "medium"
+    },
+    {
+     "name": "sin 2x = 2 sin x cos x",
+     "tier": "niche"
+    },
+    {
+     "name": "cos 2x = cos squared - sin squared",
+     "tier": "niche"
+    },
+    {
+     "name": "Product-to-sum",
+     "tier": "niche"
+    },
+    {
+     "name": "Sum-to-product",
+     "tier": "niche"
+    },
+    {
+     "name": "Reciprocal identities",
+     "tier": "niche"
+    },
+    {
+     "name": "Quotient identities",
+     "tier": "niche"
+    },
+    {
+     "name": "Cofunction identities",
+     "tier": "niche"
+    },
+    {
+     "name": "Even-odd identities",
+     "tier": "niche"
+    },
+    {
+     "name": "Law of sines",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Binomial theorem",
+    "Distance formula",
+    "Point-slope form"
+   ]
+  },
+  {
+   "prompt": "Name a mathematician important to the history of calculus.",
+   "topic": "History",
+   "answers": [
+    {
+     "name": "Isaac Newton",
+     "tier": "broad",
+     "aliases": [
+      "Newton"
+     ]
+    },
+    {
+     "name": "Gottfried Leibniz",
+     "tier": "broad",
+     "aliases": [
+      "Leibniz"
+     ]
+    },
+    {
+     "name": "Archimedes",
+     "tier": "broad"
+    },
+    {
+     "name": "Leonhard Euler",
+     "tier": "medium",
+     "aliases": [
+      "Euler"
+     ]
+    },
+    {
+     "name": "Augustin-Louis Cauchy",
+     "tier": "medium",
+     "aliases": [
+      "Cauchy"
+     ]
+    },
+    {
+     "name": "Bernhard Riemann",
+     "tier": "medium",
+     "aliases": [
+      "Riemann"
+     ]
+    },
+    {
+     "name": "Pierre de Fermat",
+     "tier": "medium",
+     "aliases": [
+      "Fermat"
+     ]
+    },
+    {
+     "name": "Guillaume de l'Hôpital",
+     "tier": "medium",
+     "aliases": [
+      "L'Hopital"
+     ]
+    },
+    {
+     "name": "Karl Weierstrass",
+     "tier": "niche",
+     "aliases": [
+      "Weierstrass"
+     ]
+    },
+    {
+     "name": "Brook Taylor",
+     "tier": "niche",
+     "aliases": [
+      "Taylor"
+     ]
+    },
+    {
+     "name": "Colin Maclaurin",
+     "tier": "niche",
+     "aliases": [
+      "Maclaurin"
+     ]
+    },
+    {
+     "name": "Michel Rolle",
+     "tier": "niche",
+     "aliases": [
+      "Rolle"
+     ]
+    },
+    {
+     "name": "Joseph-Louis Lagrange",
+     "tier": "niche",
+     "aliases": [
+      "Lagrange"
+     ]
+    },
+    {
+     "name": "Johann Bernoulli",
+     "tier": "niche",
+     "aliases": [
+      "Bernoulli"
+     ]
+    },
+    {
+     "name": "Isaac Barrow",
+     "tier": "niche",
+     "aliases": [
+      "Barrow"
+     ]
+    },
+    {
+     "name": "Bonaventura Cavalieri",
+     "tier": "niche",
+     "aliases": [
+      "Cavalieri"
+     ]
+    },
+    {
+     "name": "Bhaskara II",
+     "tier": "niche"
+    },
+    {
+     "name": "Madhava of Sangamagrama",
+     "tier": "niche",
+     "aliases": [
+      "Madhava"
+     ]
+    },
+    {
+     "name": "Eudoxus",
+     "tier": "niche"
+    },
+    {
+     "name": "Maria Agnesi",
+     "tier": "niche",
+     "aliases": [
+      "Agnesi"
+     ]
+    },
+    {
+     "name": "Henri Lebesgue",
+     "tier": "niche",
+     "aliases": [
+      "Lebesgue"
+     ]
+    }
+   ],
+   "decoys": [
+    "Florence Nightingale",
+    "Ronald Fisher",
+    "Thomas Bayes"
+   ]
+  },
+  {
+   "prompt": "Name a function or curve with a vertical or horizontal asymptote.",
+   "topic": "Limits",
+   "answers": [
+    {
+     "name": "1/x",
+     "tier": "broad"
+    },
+    {
+     "name": "Rational function",
+     "tier": "broad"
+    },
+    {
+     "name": "Exponential function",
+     "tier": "broad"
+    },
+    {
+     "name": "tan x",
+     "tier": "broad"
+    },
+    {
+     "name": "ln x",
+     "tier": "medium"
+    },
+    {
+     "name": "e^(-x)",
+     "tier": "medium"
+    },
+    {
+     "name": "Logistic function",
+     "tier": "medium"
+    },
+    {
+     "name": "sec x",
+     "tier": "medium"
+    },
+    {
+     "name": "Hyperbola",
+     "tier": "medium"
+    },
+    {
+     "name": "arctan x",
+     "tier": "niche"
+    },
+    {
+     "name": "cot x",
+     "tier": "niche"
+    },
+    {
+     "name": "csc x",
+     "tier": "niche"
+    },
+    {
+     "name": "1/(x^2 + 1)",
+     "tier": "niche"
+    },
+    {
+     "name": "x/(x - 1)",
+     "tier": "niche"
+    },
+    {
+     "name": "Gompertz curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyperbolic tangent",
+     "tier": "niche"
+    },
+    {
+     "name": "Error function",
+     "tier": "niche"
+    },
+    {
+     "name": "Inverse proportionality",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Parabola",
+    "Line",
+    "Cubic polynomial"
+   ]
+  },
+  {
+   "prompt": "Name a step in curve sketching.",
+   "topic": "Applications of Derivatives",
+   "answers": [
+    {
+     "name": "Find the domain",
+     "tier": "broad"
+    },
+    {
+     "name": "Find intercepts",
+     "tier": "broad"
+    },
+    {
+     "name": "Find critical points",
+     "tier": "broad"
+    },
+    {
+     "name": "Find asymptotes",
+     "tier": "broad"
+    },
+    {
+     "name": "Sign chart",
+     "tier": "medium"
+    },
+    {
+     "name": "First derivative test",
+     "tier": "medium"
+    },
+    {
+     "name": "Second derivative test",
+     "tier": "medium"
+    },
+    {
+     "name": "Find inflection points",
+     "tier": "medium"
+    },
+    {
+     "name": "Symmetry",
+     "tier": "medium"
+    },
+    {
+     "name": "End behavior",
+     "tier": "niche"
+    },
+    {
+     "name": "Holes",
+     "tier": "niche"
+    },
+    {
+     "name": "Intervals of increase",
+     "tier": "niche"
+    },
+    {
+     "name": "Intervals of concavity",
+     "tier": "niche"
+    },
+    {
+     "name": "Plot key points",
+     "tier": "niche"
+    },
+    {
+     "name": "Even or odd check",
+     "tier": "niche"
+    },
+    {
+     "name": "Periodicity",
+     "tier": "niche"
+    },
+    {
+     "name": "Check for cusps",
+     "tier": "niche"
+    },
+    {
+     "name": "Slant asymptote",
+     "tier": "niche"
+    },
+    {
+     "name": "Local extrema values",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Compute a p-value",
+    "Draw a box plot",
+    "Find the median"
+   ]
+  },
+  {
+   "prompt": "Name a quantity found using a definite integral of a rate.",
+   "topic": "Applications of Integrals",
+   "answers": [
+    {
+     "name": "Total change",
+     "tier": "broad"
+    },
+    {
+     "name": "Distance",
+     "tier": "broad"
+    },
+    {
+     "name": "Amount of water",
+     "tier": "broad"
+    },
+    {
+     "name": "Population growth",
+     "tier": "broad"
+    },
+    {
+     "name": "Net change",
+     "tier": "medium"
+    },
+    {
+     "name": "Total revenue",
+     "tier": "medium"
+    },
+    {
+     "name": "Amount of medicine in the bloodstream",
+     "tier": "medium"
+    },
+    {
+     "name": "Amount of pollution",
+     "tier": "medium"
+    },
+    {
+     "name": "Cars that pass a point",
+     "tier": "medium"
+    },
+    {
+     "name": "Rate in minus rate out",
+     "tier": "niche"
+    },
+    {
+     "name": "Total charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Volume flowed through a pipe",
+     "tier": "niche"
+    },
+    {
+     "name": "Total snowfall",
+     "tier": "niche"
+    },
+    {
+     "name": "Total rainfall",
+     "tier": "niche"
+    },
+    {
+     "name": "People entering a park",
+     "tier": "niche"
+    },
+    {
+     "name": "Work done by a variable force",
+     "tier": "niche"
+    },
+    {
+     "name": "Total energy used",
+     "tier": "niche"
+    },
+    {
+     "name": "Accumulated interest",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Instantaneous rate",
+    "Slope of the tangent",
+    "Concavity"
+   ]
+  },
+  {
+   "prompt": "Name a calculus fact about e.",
+   "topic": "Functions",
+   "answers": [
+    {
+     "name": "Euler's number",
+     "tier": "broad"
+    },
+    {
+     "name": "About 2.718",
+     "tier": "broad"
+    },
+    {
+     "name": "Derivative of e^x is e^x",
+     "tier": "broad"
+    },
+    {
+     "name": "Natural log base",
+     "tier": "broad"
+    },
+    {
+     "name": "Limit of^n",
+     "tier": "medium"
+    },
+    {
+     "name": "Integral of e^x is e^x",
+     "tier": "medium"
+    },
+    {
+     "name": "Continuous compounding",
+     "tier": "medium"
+    },
+    {
+     "name": "Irrational",
+     "tier": "medium"
+    },
+    {
+     "name": "Transcendental",
+     "tier": "niche"
+    },
+    {
+     "name": "Sum of 1/n!",
+     "tier": "niche"
+    },
+    {
+     "name": "Euler's identity",
+     "tier": "niche"
+    },
+    {
+     "name": "e^(i pi) + 1 = 0",
+     "tier": "niche"
+    },
+    {
+     "name": "Area under 1/x from 1 to e is 1",
+     "tier": "niche"
+    },
+    {
+     "name": "ln e = 1",
+     "tier": "niche"
+    },
+    {
+     "name": "Slope 1 at x = 0",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ratio of circumference to diameter",
+    "Golden ratio",
+    "Square root of 2"
+   ]
+  },
+  {
+   "prompt": "Name a symbol or notation in calculus.",
+   "topic": "Notation",
+   "answers": [
+    {
+     "name": "Integral sign",
+     "tier": "broad"
+    },
+    {
+     "name": "dx",
+     "tier": "broad"
+    },
+    {
+     "name": "Limit",
+     "tier": "broad",
+     "aliases": [
+      "lim"
+     ]
+    },
+    {
+     "name": "Delta",
+     "tier": "broad"
+    },
+    {
+     "name": "Prime",
+     "tier": "broad"
+    },
+    {
+     "name": "Sigma",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinity",
+     "tier": "medium"
+    },
+    {
+     "name": "dy/dx",
+     "tier": "medium"
+    },
+    {
+     "name": "f inverse",
+     "tier": "medium"
+    },
+    {
+     "name": "Epsilon",
+     "tier": "medium"
+    },
+    {
+     "name": "Nabla",
+     "tier": "niche",
+     "aliases": [
+      "del"
+     ]
+    },
+    {
+     "name": "Partial derivative symbol",
+     "tier": "niche"
+    },
+    {
+     "name": "Dot notation",
+     "tier": "niche"
+    },
+    {
+     "name": "Evaluation bar",
+     "tier": "niche"
+    },
+    {
+     "name": "Factorial",
+     "tier": "niche"
+    },
+    {
+     "name": "Absolute value bars",
+     "tier": "niche"
+    },
+    {
+     "name": "Big O",
+     "tier": "niche"
+    },
+    {
+     "name": "Approximately equal",
+     "tier": "niche"
+    },
+    {
+     "name": "Arrow for approaches",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Percent sign",
+    "Hashtag",
+    "Dollar sign"
+   ]
+  },
+  {
+   "prompt": "Name a word problem context for derivatives or integrals.",
+   "topic": "Applications",
+   "answers": [
+    {
+     "name": "Water in a tank",
+     "tier": "broad"
+    },
+    {
+     "name": "Population",
+     "tier": "broad"
+    },
+    {
+     "name": "Velocity of a car",
+     "tier": "broad"
+    },
+    {
+     "name": "Temperature",
+     "tier": "broad"
+    },
+    {
+     "name": "Cost and revenue",
+     "tier": "medium"
+    },
+    {
+     "name": "Rate of a leaking tank",
+     "tier": "medium"
+    },
+    {
+     "name": "Spread of a rumor",
+     "tier": "medium"
+    },
+    {
+     "name": "Bacteria growth",
+     "tier": "medium"
+    },
+    {
+     "name": "Radioactive decay",
+     "tier": "medium"
+    },
+    {
+     "name": "Newton's law of cooling",
+     "tier": "niche"
+    },
+    {
+     "name": "Drug concentration",
+     "tier": "niche"
+    },
+    {
+     "name": "Snow removal rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Traffic flow",
+     "tier": "niche"
+    },
+    {
+     "name": "Oil spill radius",
+     "tier": "niche"
+    },
+    {
+     "name": "Sand pile",
+     "tier": "niche"
+    },
+    {
+     "name": "Heart rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Pumping water out of a tank",
+     "tier": "niche"
+    },
+    {
+     "name": "Rainfall rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravel conveyor belt",
+     "tier": "niche"
+    },
+    {
+     "name": "Bank account with continuous interest",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Poetry meter",
+    "Rhyme scheme",
+    "Photosynthesis"
+   ]
+  },
+  {
+   "prompt": "Name a method for finding volume of a solid of revolution.",
+   "topic": "Applications of Integrals",
+   "answers": [
+    {
+     "name": "Disk method",
+     "tier": "broad"
+    },
+    {
+     "name": "Washer method",
+     "tier": "broad"
+    },
+    {
+     "name": "Shell method",
+     "tier": "broad"
+    },
+    {
+     "name": "Cylindrical shells",
+     "tier": "medium"
+    },
+    {
+     "name": "Rotation about the x-axis",
+     "tier": "medium"
+    },
+    {
+     "name": "Rotation about the y-axis",
+     "tier": "medium"
+    },
+    {
+     "name": "Rotation about a horizontal line",
+     "tier": "medium"
+    },
+    {
+     "name": "Rotation about a vertical line",
+     "tier": "niche"
+    },
+    {
+     "name": "Outer radius",
+     "tier": "niche"
+    },
+    {
+     "name": "Inner radius",
+     "tier": "niche"
+    },
+    {
+     "name": "Pappus's theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Cavalieri's principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Slicing",
+     "tier": "niche"
+    },
+    {
+     "name": "Radius as a distance",
+     "tier": "niche"
+    },
+    {
+     "name": "Height of a shell",
+     "tier": "niche"
+    },
+    {
+     "name": "Thickness dx",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Trapezoidal rule",
+    "Simpson's paradox",
+    "Shell game"
+   ]
+  },
+  {
+   "prompt": "Name a function that is its own derivative or has a simple derivative pattern.",
+   "topic": "Differentiation",
+   "answers": [
+    {
+     "name": "e^x",
+     "tier": "broad"
+    },
+    {
+     "name": "Constant function",
+     "tier": "broad"
+    },
+    {
+     "name": "sin x",
+     "tier": "broad"
+    },
+    {
+     "name": "cos x",
+     "tier": "broad"
+    },
+    {
+     "name": "C e^x",
+     "tier": "medium"
+    },
+    {
+     "name": "Zero function",
+     "tier": "medium"
+    },
+    {
+     "name": "e^(kx)",
+     "tier": "medium"
+    },
+    {
+     "name": "Cyclic derivatives of sine and cosine",
+     "tier": "medium"
+    },
+    {
+     "name": "Fourth derivative of sin is sin",
+     "tier": "niche"
+    },
+    {
+     "name": "Polynomial derivatives eventually zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Second derivative of sin x is -sin x",
+     "tier": "niche"
+    },
+    {
+     "name": "cosh x and sinh x",
+     "tier": "niche"
+    },
+    {
+     "name": "Exponential functions",
+     "tier": "niche"
+    },
+    {
+     "name": "Eigenfunction of the derivative",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Logarithm of zero",
+    "Square root of negative",
+    "Division by zero"
+   ]
+  },
+  {
+   "prompt": "Name a type of improper integral or a convergence idea for integrals.",
+   "topic": "Integration",
+   "answers": [
+    {
+     "name": "Infinite limit",
+     "tier": "broad"
+    },
+    {
+     "name": "Vertical asymptote",
+     "tier": "broad"
+    },
+    {
+     "name": "Converges",
+     "tier": "broad"
+    },
+    {
+     "name": "Diverges",
+     "tier": "broad"
+    },
+    {
+     "name": "Integral of 1/x squared from 1 to infinity converges",
+     "tier": "medium"
+    },
+    {
+     "name": "Integral of 1/x from 1 to infinity diverges",
+     "tier": "medium"
+    },
+    {
+     "name": "p-integral",
+     "tier": "medium"
+    },
+    {
+     "name": "Limit as b goes to infinity",
+     "tier": "medium"
+    },
+    {
+     "name": "Comparison test for integrals",
+     "tier": "niche"
+    },
+    {
+     "name": "Discontinuous integrand",
+     "tier": "niche"
+    },
+    {
+     "name": "Gabriel's horn",
+     "tier": "niche"
+    },
+    {
+     "name": "Gaussian integral",
+     "tier": "niche"
+    },
+    {
+     "name": "Integral of e^(-x) from 0 to infinity",
+     "tier": "niche"
+    },
+    {
+     "name": "Cauchy principal value",
+     "tier": "niche"
+    },
+    {
+     "name": "Absolutely convergent integral",
+     "tier": "niche"
+    },
+    {
+     "name": "Split at the discontinuity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Riemann sum overestimate",
+    "Midpoint rule",
+    "Mean value"
+   ]
+  },
+  {
+   "prompt": "Name a property or behavior of a graph near a point.",
+   "topic": "Limits",
+   "answers": [
+    {
+     "name": "Continuous",
+     "tier": "broad"
+    },
+    {
+     "name": "Differentiable",
+     "tier": "broad"
+    },
+    {
+     "name": "Increasing",
+     "tier": "broad"
+    },
+    {
+     "name": "Decreasing",
+     "tier": "broad"
+    },
+    {
+     "name": "Local linearity",
+     "tier": "medium"
+    },
+    {
+     "name": "Smooth",
+     "tier": "medium"
+    },
+    {
+     "name": "Tangent line",
+     "tier": "medium"
+    },
+    {
+     "name": "Concavity",
+     "tier": "medium"
+    },
+    {
+     "name": "Locally linear approximation",
+     "tier": "niche"
+    },
+    {
+     "name": "Osculating circle",
+     "tier": "niche"
+    },
+    {
+     "name": "Curvature",
+     "tier": "niche"
+    },
+    {
+     "name": "Monotonic",
+     "tier": "niche"
+    },
+    {
+     "name": "Bounded",
+     "tier": "niche"
+    },
+    {
+     "name": "Symmetric",
+     "tier": "niche"
+    },
+    {
+     "name": "Periodic",
+     "tier": "niche"
+    },
+    {
+     "name": "Asymptotic",
+     "tier": "niche"
+    },
+    {
+     "name": "Oscillating",
+     "tier": "niche"
+    },
+    {
+     "name": "Lipschitz continuous",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Skewed",
+    "Bimodal",
+    "Normally distributed"
+   ]
+  },
+  {
+   "prompt": "Name an approximation technique from calculus.",
+   "topic": "Applications of Derivatives",
+   "answers": [
+    {
+     "name": "Tangent line approximation",
+     "tier": "broad",
+     "aliases": [
+      "linear approximation"
+     ]
+    },
+    {
+     "name": "Riemann sums",
+     "tier": "broad"
+    },
+    {
+     "name": "Trapezoidal rule",
+     "tier": "broad"
+    },
+    {
+     "name": "Euler's method",
+     "tier": "broad"
+    },
+    {
+     "name": "Newton's method",
+     "tier": "medium"
+    },
+    {
+     "name": "Taylor polynomial",
+     "tier": "medium"
+    },
+    {
+     "name": "Midpoint rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Simpson's rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Differentials",
+     "tier": "medium"
+    },
+    {
+     "name": "Local linearization",
+     "tier": "niche"
+    },
+    {
+     "name": "Linear approximation error",
+     "tier": "niche"
+    },
+    {
+     "name": "Concavity tells over or under estimate",
+     "tier": "niche"
+    },
+    {
+     "name": "Bisection method",
+     "tier": "niche"
+    },
+    {
+     "name": "Secant method",
+     "tier": "niche"
+    },
+    {
+     "name": "Padé approximant",
+     "tier": "niche"
+    },
+    {
+     "name": "Fixed-point iteration",
+     "tier": "niche"
+    },
+    {
+     "name": "Small-angle approximation",
+     "tier": "niche"
+    },
+    {
+     "name": "Maclaurin polynomial",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Random sampling",
+    "Regression",
+    "Rounding to the nearest ten"
+   ]
+  },
+  {
+   "prompt": "Name a function that is odd or even.",
+   "topic": "Functions",
+   "answers": [
+    {
+     "name": "x squared",
+     "tier": "broad"
+    },
+    {
+     "name": "x cubed",
+     "tier": "broad"
+    },
+    {
+     "name": "sin x",
+     "tier": "broad"
+    },
+    {
+     "name": "cos x",
+     "tier": "broad"
+    },
+    {
+     "name": "Absolute value",
+     "tier": "medium"
+    },
+    {
+     "name": "tan x",
+     "tier": "medium"
+    },
+    {
+     "name": "1/x",
+     "tier": "medium"
+    },
+    {
+     "name": "x^4",
+     "tier": "medium"
+    },
+    {
+     "name": "Constant function",
+     "tier": "medium"
+    },
+    {
+     "name": "sec x",
+     "tier": "niche"
+    },
+    {
+     "name": "csc x",
+     "tier": "niche"
+    },
+    {
+     "name": "cot x",
+     "tier": "niche"
+    },
+    {
+     "name": "arctan x",
+     "tier": "niche"
+    },
+    {
+     "name": "arcsin x",
+     "tier": "niche"
+    },
+    {
+     "name": "sinh x",
+     "tier": "niche"
+    },
+    {
+     "name": "cosh x",
+     "tier": "niche"
+    },
+    {
+     "name": "x^5",
+     "tier": "niche"
+    },
+    {
+     "name": "Bell curve",
+     "tier": "niche"
+    },
+    {
+     "name": "e^(-x^2)",
+     "tier": "niche"
+    },
+    {
+     "name": "Zero function",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "e^x",
+    "ln x",
+    "Square root of x"
+   ]
+  },
+  {
+   "prompt": "Name a key value or limit to memorize.",
+   "topic": "Limits",
+   "answers": [
+    {
+     "name": "Limit of sin x over x as x goes to 0 equals 1",
+     "tier": "broad"
+    },
+    {
+     "name": "Limit of 1/x as x goes to infinity equals 0",
+     "tier": "broad"
+    },
+    {
+     "name": "e",
+     "tier": "broad"
+    },
+    {
+     "name": "Pi",
+     "tier": "broad"
+    },
+    {
+     "name": "Limit of/x equals 0",
+     "tier": "medium"
+    },
+    {
+     "name": "Limit of^n equals e",
+     "tier": "medium"
+    },
+    {
+     "name": "Limit of/x equals 1",
+     "tier": "medium"
+    },
+    {
+     "name": "Limit of x ln x as x goes to 0 equals 0",
+     "tier": "niche"
+    },
+    {
+     "name": "Limit of ln x over x equals 0",
+     "tier": "niche"
+    },
+    {
+     "name": "Limit of x^(1/x) equals 1",
+     "tier": "niche"
+    },
+    {
+     "name": "Limit of tan x over x equals 1",
+     "tier": "niche"
+    },
+    {
+     "name": "Limit of n^(1/n) equals 1",
+     "tier": "niche"
+    },
+    {
+     "name": "Limit of^n equals e^k",
+     "tier": "niche"
+    },
+    {
+     "name": "Limit of x^x at 0 equals 1",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Limit of x squared",
+    "Sin of 0",
+    "Cos of 0"
+   ]
+  },
+  {
+   "prompt": "Name something an accumulation function's graph tells you.",
+   "topic": "Integration",
+   "answers": [
+    {
+     "name": "Area",
+     "tier": "broad"
+    },
+    {
+     "name": "Increasing where f is positive",
+     "tier": "broad"
+    },
+    {
+     "name": "Decreasing where f is negative",
+     "tier": "broad"
+    },
+    {
+     "name": "Maximum where f changes from positive to negative",
+     "tier": "broad"
+    },
+    {
+     "name": "Concave up where f is increasing",
+     "tier": "medium"
+    },
+    {
+     "name": "Inflection where f has a max or min",
+     "tier": "medium"
+    },
+    {
+     "name": "Minimum where f changes from negative to positive",
+     "tier": "medium"
+    },
+    {
+     "name": "g'(x) = f(x)",
+     "tier": "niche"
+    },
+    {
+     "name": "g double prime equals f prime",
+     "tier": "niche"
+    },
+    {
+     "name": "g(a) = 0 at the lower limit",
+     "tier": "niche"
+    },
+    {
+     "name": "Net signed area",
+     "tier": "niche"
+    },
+    {
+     "name": "Absolute extrema at endpoints or critical points",
+     "tier": "niche"
+    },
+    {
+     "name": "Candidates test",
+     "tier": "niche"
+    },
+    {
+     "name": "Concavity from slope of f",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mean of the data",
+    "Median of the area",
+    "Mode of f"
+   ]
+  },
+  {
+   "prompt": "Name a famous calculus \"paradox\" or puzzling result.",
+   "topic": "History",
+   "answers": [
+    {
+     "name": "Zeno's paradox",
+     "tier": "broad"
+    },
+    {
+     "name": "Gabriel's horn",
+     "tier": "broad"
+    },
+    {
+     "name": "Infinite series summing to a finite number",
+     "tier": "broad"
+    },
+    {
+     "name": "Achilles and the tortoise",
+     "tier": "medium"
+    },
+    {
+     "name": "Dichotomy paradox",
+     "tier": "medium"
+    },
+    {
+     "name": "Harmonic series diverges",
+     "tier": "medium"
+    },
+    {
+     "name": "0.999... = 1",
+     "tier": "medium"
+    },
+    {
+     "name": "Painter's paradox",
+     "tier": "niche"
+    },
+    {
+     "name": "Grandi's series",
+     "tier": "niche"
+    },
+    {
+     "name": "Riemann rearrangement theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Koch snowflake",
+     "tier": "niche"
+    },
+    {
+     "name": "Weierstrass function",
+     "tier": "niche"
+    },
+    {
+     "name": "Staircase paradox",
+     "tier": "niche"
+    },
+    {
+     "name": "Arrow paradox",
+     "tier": "niche"
+    },
+    {
+     "name": "Thomson's lamp",
+     "tier": "niche"
+    },
+    {
+     "name": "Banach-Tarski paradox",
+     "tier": "niche"
+    },
+    {
+     "name": "Coastline paradox",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Monty Hall",
+    "Birthday paradox",
+    "Simpson's paradox"
+   ]
+  },
+  {
+   "prompt": "Name a quantity or idea from the Mean Value Theorem.",
+   "topic": "Theorems",
+   "answers": [
+    {
+     "name": "Average rate of change",
+     "tier": "broad"
+    },
+    {
+     "name": "Instantaneous rate of change",
+     "tier": "broad"
+    },
+    {
+     "name": "Slope of the secant line",
+     "tier": "broad"
+    },
+    {
+     "name": "Slope of the tangent line",
+     "tier": "broad"
+    },
+    {
+     "name": "Continuous on the closed interval",
+     "tier": "medium"
+    },
+    {
+     "name": "Differentiable on the open interval",
+     "tier": "medium"
+    },
+    {
+     "name": "Some c in",
+     "tier": "medium"
+    },
+    {
+     "name": "f'(c) = (f(b) - f(a)) /",
+     "tier": "medium"
+    },
+    {
+     "name": "Rolle's theorem special case",
+     "tier": "niche"
+    },
+    {
+     "name": "Parallel tangent and secant",
+     "tier": "niche"
+    },
+    {
+     "name": "Speed trap example",
+     "tier": "niche"
+    },
+    {
+     "name": "Hypotheses must be checked",
+     "tier": "niche"
+    },
+    {
+     "name": "Existence theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "MVT for integrals",
+     "tier": "niche"
+    },
+    {
+     "name": "Average value of a function",
+     "tier": "niche"
+    },
+    {
+     "name": "Cauchy mean value theorem",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Intermediate value",
+    "Squeeze",
+    "Ratio test"
+   ]
+  },
+  {
+   "prompt": "Name a word that describes how a function behaves as x grows large.",
+   "topic": "Limits",
+   "answers": [
+    {
+     "name": "End behavior",
+     "tier": "broad"
+    },
+    {
+     "name": "Approaches infinity",
+     "tier": "broad"
+    },
+    {
+     "name": "Approaches zero",
+     "tier": "broad"
+    },
+    {
+     "name": "Horizontal asymptote",
+     "tier": "broad"
+    },
+    {
+     "name": "Grows faster",
+     "tier": "medium"
+    },
+    {
+     "name": "Dominates",
+     "tier": "medium"
+    },
+    {
+     "name": "Bounded",
+     "tier": "medium"
+    },
+    {
+     "name": "Oscillates",
+     "tier": "medium"
+    },
+    {
+     "name": "Diverges",
+     "tier": "medium"
+    },
+    {
+     "name": "Converges",
+     "tier": "medium"
+    },
+    {
+     "name": "Exponential beats polynomial",
+     "tier": "niche"
+    },
+    {
+     "name": "Polynomial beats logarithm",
+     "tier": "niche"
+    },
+    {
+     "name": "Big O",
+     "tier": "niche"
+    },
+    {
+     "name": "Rate of growth",
+     "tier": "niche"
+    },
+    {
+     "name": "Slant asymptote",
+     "tier": "niche"
+    },
+    {
+     "name": "Oblique asymptote",
+     "tier": "niche"
+    },
+    {
+     "name": "Levels off",
+     "tier": "niche"
+    },
+    {
+     "name": "Decays",
+     "tier": "niche"
+    },
+    {
+     "name": "Asymptotically equal",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Inflection",
+    "Cusp",
+    "Corner"
+   ]
+  }
+ ],
+ "decoys": [
+  "Standard deviation",
+  "Median",
+  "Hypothesis",
+  "P-value",
+  "Mitosis",
+  "Photosynthesis",
+  "Velocity selector",
+  "Sonnet",
+  "Histogram",
+  "Regression line"
+ ]
+}

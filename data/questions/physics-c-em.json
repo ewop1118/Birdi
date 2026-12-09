@@ -1,0 +1,4392 @@
+{
+ "id": "physics-c-em",
+ "questions": [
+  {
+   "prompt": "Name a charge distribution whose electric field you can find with Gauss's law.",
+   "topic": "Gauss's Law",
+   "answers": [
+    {
+     "name": "Point charge",
+     "tier": "broad"
+    },
+    {
+     "name": "Sphere",
+     "tier": "broad"
+    },
+    {
+     "name": "Infinite line of charge",
+     "tier": "broad",
+     "aliases": [
+      "line of charge"
+     ]
+    },
+    {
+     "name": "Infinite plane",
+     "tier": "broad",
+     "aliases": [
+      "plane of charge"
+     ]
+    },
+    {
+     "name": "Solid sphere",
+     "tier": "medium",
+     "aliases": [
+      "uniformly charged sphere"
+     ]
+    },
+    {
+     "name": "Spherical shell",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinite cylinder",
+     "tier": "medium"
+    },
+    {
+     "name": "Coaxial cable",
+     "tier": "medium"
+    },
+    {
+     "name": "Parallel plates",
+     "tier": "medium"
+    },
+    {
+     "name": "Thick spherical shell",
+     "tier": "niche"
+    },
+    {
+     "name": "Nonuniform sphere",
+     "tier": "niche",
+     "aliases": [
+      "sphere with rho(r)"
+     ]
+    },
+    {
+     "name": "Conducting sphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Insulating sphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Infinite slab",
+     "tier": "niche"
+    },
+    {
+     "name": "Cylindrical shell",
+     "tier": "niche"
+    },
+    {
+     "name": "Concentric spheres",
+     "tier": "niche"
+    },
+    {
+     "name": "Conductor with a cavity",
+     "tier": "niche"
+    },
+    {
+     "name": "Charged sheet with thickness",
+     "tier": "niche"
+    },
+    {
+     "name": "Two infinite planes",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Finite rod",
+    "Ring of charge",
+    "Square loop"
+   ]
+  },
+  {
+   "prompt": "Name a shape of Gaussian surface.",
+   "topic": "Gauss's Law",
+   "answers": [
+    {
+     "name": "Sphere",
+     "tier": "broad"
+    },
+    {
+     "name": "Cylinder",
+     "tier": "broad"
+    },
+    {
+     "name": "Cube",
+     "tier": "broad"
+    },
+    {
+     "name": "Pillbox",
+     "tier": "broad"
+    },
+    {
+     "name": "Spherical surface",
+     "tier": "medium"
+    },
+    {
+     "name": "Cylindrical surface",
+     "tier": "medium"
+    },
+    {
+     "name": "Box",
+     "tier": "medium"
+    },
+    {
+     "name": "Closed surface",
+     "tier": "medium"
+    },
+    {
+     "name": "Concentric sphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Coaxial cylinder",
+     "tier": "niche"
+    },
+    {
+     "name": "Rectangular box",
+     "tier": "niche"
+    },
+    {
+     "name": "Pillbox spanning a sheet",
+     "tier": "niche"
+    },
+    {
+     "name": "Surface inside a conductor",
+     "tier": "niche"
+    },
+    {
+     "name": "Hemisphere closed with a disk",
+     "tier": "niche"
+    },
+    {
+     "name": "Imaginary surface",
+     "tier": "niche"
+    },
+    {
+     "name": "Surface of symmetry",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Open disk",
+    "Single plane",
+    "Amperian loop"
+   ]
+  },
+  {
+   "prompt": "Name a fact about conductors in electrostatic equilibrium.",
+   "topic": "Conductors",
+   "answers": [
+    {
+     "name": "Electric field inside is zero",
+     "tier": "broad"
+    },
+    {
+     "name": "Charge on the surface",
+     "tier": "broad"
+    },
+    {
+     "name": "Equipotential",
+     "tier": "broad"
+    },
+    {
+     "name": "Field perpendicular to surface",
+     "tier": "broad"
+    },
+    {
+     "name": "Excess charge resides on the outer surface",
+     "tier": "medium"
+    },
+    {
+     "name": "Field just outside = sigma over epsilon naught",
+     "tier": "medium"
+    },
+    {
+     "name": "Charge concentrates at sharp points",
+     "tier": "medium"
+    },
+    {
+     "name": "Faraday cage",
+     "tier": "medium"
+    },
+    {
+     "name": "Shielding",
+     "tier": "medium"
+    },
+    {
+     "name": "Induced charge on inner surface of a cavity",
+     "tier": "niche"
+    },
+    {
+     "name": "Potential constant throughout",
+     "tier": "niche"
+    },
+    {
+     "name": "Lightning rod",
+     "tier": "niche"
+    },
+    {
+     "name": "Grounded conductor",
+     "tier": "niche"
+    },
+    {
+     "name": "Charging by induction",
+     "tier": "niche"
+    },
+    {
+     "name": "Corona discharge",
+     "tier": "niche"
+    },
+    {
+     "name": "Surface charge density higher where curvature is greater",
+     "tier": "niche"
+    },
+    {
+     "name": "No net force on interior charges",
+     "tier": "niche"
+    },
+    {
+     "name": "Electrostatic shielding",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Field is uniform inside an insulator",
+    "Charge spreads through volume",
+    "Current flows forever"
+   ]
+  },
+  {
+   "prompt": "Name a charge distribution whose field you find by integrating (not Gauss's law).",
+   "topic": "Electric Fields",
+   "answers": [
+    {
+     "name": "Finite rod",
+     "tier": "broad",
+     "aliases": [
+      "finite line of charge"
+     ]
+    },
+    {
+     "name": "Ring of charge",
+     "tier": "broad",
+     "aliases": [
+      "ring"
+     ]
+    },
+    {
+     "name": "Disk of charge",
+     "tier": "broad",
+     "aliases": [
+      "disk"
+     ]
+    },
+    {
+     "name": "Arc of charge",
+     "tier": "broad",
+     "aliases": [
+      "arc"
+     ]
+    },
+    {
+     "name": "Semicircle of charge",
+     "tier": "medium"
+    },
+    {
+     "name": "Point on the axis of a ring",
+     "tier": "medium"
+    },
+    {
+     "name": "Point on the axis of a disk",
+     "tier": "medium"
+    },
+    {
+     "name": "Nonuniform rod",
+     "tier": "medium"
+    },
+    {
+     "name": "Rod with lambda = kx",
+     "tier": "niche"
+    },
+    {
+     "name": "Quarter circle",
+     "tier": "niche"
+    },
+    {
+     "name": "Square loop of charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Finite plate",
+     "tier": "niche"
+    },
+    {
+     "name": "Charged wire segment",
+     "tier": "niche"
+    },
+    {
+     "name": "Field at the center of an arc",
+     "tier": "niche"
+    },
+    {
+     "name": "Field off-axis of a rod",
+     "tier": "niche"
+    },
+    {
+     "name": "Dipole far field",
+     "tier": "niche"
+    },
+    {
+     "name": "Superposition of point charges",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Infinite plane",
+    "Sphere with uniform charge",
+    "Infinite cylinder"
+   ]
+  },
+  {
+   "prompt": "Name a step in setting up an electric field integral.",
+   "topic": "Electric Fields",
+   "answers": [
+    {
+     "name": "dq",
+     "tier": "broad"
+    },
+    {
+     "name": "Coulomb's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Integrate",
+     "tier": "broad"
+    },
+    {
+     "name": "Symmetry",
+     "tier": "broad"
+    },
+    {
+     "name": "Linear charge density",
+     "tier": "medium",
+     "aliases": [
+      "lambda"
+     ]
+    },
+    {
+     "name": "Surface charge density",
+     "tier": "medium",
+     "aliases": [
+      "sigma"
+     ]
+    },
+    {
+     "name": "Volume charge density",
+     "tier": "medium",
+     "aliases": [
+      "rho"
+     ]
+    },
+    {
+     "name": "dE = k dq / r squared",
+     "tier": "medium"
+    },
+    {
+     "name": "Components",
+     "tier": "medium"
+    },
+    {
+     "name": "Cancel components by symmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Choose a variable of integration",
+     "tier": "niche"
+    },
+    {
+     "name": "Limits of integration",
+     "tier": "niche"
+    },
+    {
+     "name": "dq = lambda dx",
+     "tier": "niche"
+    },
+    {
+     "name": "dq = sigma dA",
+     "tier": "niche"
+    },
+    {
+     "name": "dq = rho dV",
+     "tier": "niche"
+    },
+    {
+     "name": "Trig substitution",
+     "tier": "niche"
+    },
+    {
+     "name": "Unit vector r hat",
+     "tier": "niche"
+    },
+    {
+     "name": "Superposition principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Express r in terms of x",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Moment of inertia",
+    "Angular momentum",
+    "Center of mass velocity"
+   ]
+  },
+  {
+   "prompt": "Name a term about electric potential.",
+   "topic": "Electric Potential",
+   "answers": [
+    {
+     "name": "Voltage",
+     "tier": "broad"
+    },
+    {
+     "name": "Electric potential",
+     "tier": "broad"
+    },
+    {
+     "name": "Volt",
+     "tier": "broad"
+    },
+    {
+     "name": "Potential difference",
+     "tier": "broad"
+    },
+    {
+     "name": "Equipotential surface",
+     "tier": "medium",
+     "aliases": [
+      "equipotential"
+     ]
+    },
+    {
+     "name": "Potential energy",
+     "tier": "medium"
+    },
+    {
+     "name": "V = kq/r",
+     "tier": "medium"
+    },
+    {
+     "name": "Electron volt",
+     "tier": "medium"
+    },
+    {
+     "name": "Work per unit charge",
+     "tier": "medium"
+    },
+    {
+     "name": "E = -dV/dx",
+     "tier": "niche"
+    },
+    {
+     "name": "Gradient",
+     "tier": "niche"
+    },
+    {
+     "name": "Line integral of E",
+     "tier": "niche"
+    },
+    {
+     "name": "Potential of a sphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Potential of a ring",
+     "tier": "niche"
+    },
+    {
+     "name": "Potential of a dipole",
+     "tier": "niche"
+    },
+    {
+     "name": "Reference point at infinity",
+     "tier": "niche"
+    },
+    {
+     "name": "Superposition of potentials",
+     "tier": "niche"
+    },
+    {
+     "name": "Equipotential lines perpendicular to field lines",
+     "tier": "niche"
+    },
+    {
+     "name": "Potential inside a conductor is constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Scalar field",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Torque",
+    "Moment of inertia",
+    "Momentum"
+   ]
+  },
+  {
+   "prompt": "Name a relation between electric field and electric potential.",
+   "topic": "Electric Potential",
+   "answers": [
+    {
+     "name": "Field points from high to low potential",
+     "tier": "broad"
+    },
+    {
+     "name": "E = -dV/dr",
+     "tier": "broad"
+    },
+    {
+     "name": "Gradient",
+     "tier": "broad"
+    },
+    {
+     "name": "Volts per meter",
+     "tier": "broad"
+    },
+    {
+     "name": "V = -integral of E dot dl",
+     "tier": "medium"
+    },
+    {
+     "name": "Equipotentials perpendicular to field",
+     "tier": "medium"
+    },
+    {
+     "name": "Field is zero where V is flat",
+     "tier": "medium"
+    },
+    {
+     "name": "Uniform field V = Ed",
+     "tier": "medium"
+    },
+    {
+     "name": "Negative gradient",
+     "tier": "niche"
+    },
+    {
+     "name": "Partial derivatives",
+     "tier": "niche"
+    },
+    {
+     "name": "Path independence",
+     "tier": "niche"
+    },
+    {
+     "name": "Conservative field",
+     "tier": "niche"
+    },
+    {
+     "name": "Steeper potential means stronger field",
+     "tier": "niche"
+    },
+    {
+     "name": "Potential is continuous",
+     "tier": "niche"
+    },
+    {
+     "name": "Field lines go downhill",
+     "tier": "niche"
+    },
+    {
+     "name": "Line integral from infinity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ampere's law",
+    "Biot-Savart law",
+    "Faraday's law"
+   ]
+  },
+  {
+   "prompt": "Name a capacitor geometry or a factor that changes capacitance.",
+   "topic": "Capacitance",
+   "answers": [
+    {
+     "name": "Parallel plate capacitor",
+     "tier": "broad",
+     "aliases": [
+      "parallel plates"
+     ]
+    },
+    {
+     "name": "Plate area",
+     "tier": "broad",
+     "aliases": [
+      "area"
+     ]
+    },
+    {
+     "name": "Plate separation",
+     "tier": "broad",
+     "aliases": [
+      "distance between plates"
+     ]
+    },
+    {
+     "name": "Dielectric",
+     "tier": "broad"
+    },
+    {
+     "name": "Cylindrical capacitor",
+     "tier": "medium",
+     "aliases": [
+      "coaxial"
+     ]
+    },
+    {
+     "name": "Spherical capacitor",
+     "tier": "medium"
+    },
+    {
+     "name": "Dielectric constant",
+     "tier": "medium",
+     "aliases": [
+      "kappa"
+     ]
+    },
+    {
+     "name": "Epsilon naught",
+     "tier": "medium"
+    },
+    {
+     "name": "Partially filled dielectric",
+     "tier": "niche"
+    },
+    {
+     "name": "Dielectric slab inserted",
+     "tier": "niche"
+    },
+    {
+     "name": "Conductor slab inserted",
+     "tier": "niche"
+    },
+    {
+     "name": "Isolated sphere capacitance",
+     "tier": "niche"
+    },
+    {
+     "name": "Variable capacitor",
+     "tier": "niche"
+    },
+    {
+     "name": "Capacitors in series",
+     "tier": "niche"
+    },
+    {
+     "name": "Capacitors in parallel",
+     "tier": "niche"
+    },
+    {
+     "name": "Fringe fields",
+     "tier": "niche"
+    },
+    {
+     "name": "Polarization of dielectric",
+     "tier": "niche"
+    },
+    {
+     "name": "Dielectric breakdown",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Inductance",
+    "Resistance",
+    "Solenoid"
+   ]
+  },
+  {
+   "prompt": "Name a quantity that changes when a dielectric is inserted into a capacitor.",
+   "topic": "Capacitance",
+   "answers": [
+    {
+     "name": "Capacitance",
+     "tier": "broad"
+    },
+    {
+     "name": "Voltage",
+     "tier": "broad"
+    },
+    {
+     "name": "Charge",
+     "tier": "broad"
+    },
+    {
+     "name": "Electric field",
+     "tier": "broad"
+    },
+    {
+     "name": "Energy stored",
+     "tier": "medium"
+    },
+    {
+     "name": "Dielectric constant",
+     "tier": "medium"
+    },
+    {
+     "name": "Capacitance increases by kappa",
+     "tier": "medium"
+    },
+    {
+     "name": "Field inside decreases",
+     "tier": "medium"
+    },
+    {
+     "name": "Induced surface charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Polarization",
+     "tier": "niche"
+    },
+    {
+     "name": "Bound charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy density",
+     "tier": "niche"
+    },
+    {
+     "name": "Force pulling the slab in",
+     "tier": "niche"
+    },
+    {
+     "name": "Voltage drops if isolated",
+     "tier": "niche"
+    },
+    {
+     "name": "Charge increases if connected to a battery",
+     "tier": "niche"
+    },
+    {
+     "name": "Permittivity",
+     "tier": "niche"
+    },
+    {
+     "name": "Electric displacement",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Resistance of the wire",
+    "Moment of inertia",
+    "Inductance"
+   ]
+  },
+  {
+   "prompt": "Name a formula or idea for energy stored in electric fields.",
+   "topic": "Capacitance",
+   "answers": [
+    {
+     "name": "One half CV squared",
+     "tier": "broad"
+    },
+    {
+     "name": "One half QV",
+     "tier": "broad"
+    },
+    {
+     "name": "Q squared over 2C",
+     "tier": "broad"
+    },
+    {
+     "name": "Energy density",
+     "tier": "broad"
+    },
+    {
+     "name": "u = one half epsilon naught E squared",
+     "tier": "medium"
+    },
+    {
+     "name": "Work to charge a capacitor",
+     "tier": "medium"
+    },
+    {
+     "name": "Integral of V dq",
+     "tier": "medium"
+    },
+    {
+     "name": "Energy of a charged sphere",
+     "tier": "medium"
+    },
+    {
+     "name": "Self-energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy of a system of point charges",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy in a dielectric",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy lost when capacitors share charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Volume integral of energy density",
+     "tier": "niche"
+    },
+    {
+     "name": "Electrostatic potential energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Field energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Pressure on plates",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "One half L I squared",
+    "One half m v squared",
+    "One half k x squared"
+   ]
+  },
+  {
+   "prompt": "Name a term about current and resistance.",
+   "topic": "Current and Resistance",
+   "answers": [
+    {
+     "name": "Current",
+     "tier": "broad"
+    },
+    {
+     "name": "Resistance",
+     "tier": "broad"
+    },
+    {
+     "name": "Ohm's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Ampere",
+     "tier": "broad",
+     "aliases": [
+      "amp"
+     ]
+    },
+    {
+     "name": "Resistor",
+     "tier": "broad"
+    },
+    {
+     "name": "Resistivity",
+     "tier": "medium"
+    },
+    {
+     "name": "Conductivity",
+     "tier": "medium"
+    },
+    {
+     "name": "Current density",
+     "tier": "medium"
+    },
+    {
+     "name": "Drift velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Ohm",
+     "tier": "medium"
+    },
+    {
+     "name": "R = rho L / A",
+     "tier": "niche"
+    },
+    {
+     "name": "J = sigma E",
+     "tier": "niche"
+    },
+    {
+     "name": "Charge carrier density",
+     "tier": "niche"
+    },
+    {
+     "name": "Temperature coefficient of resistivity",
+     "tier": "niche"
+    },
+    {
+     "name": "Superconductor",
+     "tier": "niche"
+    },
+    {
+     "name": "Semiconductor",
+     "tier": "niche"
+    },
+    {
+     "name": "Nonohmic device",
+     "tier": "niche"
+    },
+    {
+     "name": "Resistance of a cone",
+     "tier": "niche"
+    },
+    {
+     "name": "Integral of dR",
+     "tier": "niche"
+    },
+    {
+     "name": "Mean free time",
+     "tier": "niche"
+    },
+    {
+     "name": "I = dQ/dt",
+     "tier": "niche"
+    },
+    {
+     "name": "Cross-sectional area",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Inductance",
+    "Magnetic flux",
+    "Displacement current"
+   ]
+  },
+  {
+   "prompt": "Name a tool or rule for analyzing DC circuits.",
+   "topic": "Circuits",
+   "answers": [
+    {
+     "name": "Ohm's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Kirchhoff's loop rule",
+     "tier": "broad"
+    },
+    {
+     "name": "Kirchhoff's junction rule",
+     "tier": "broad"
+    },
+    {
+     "name": "Series",
+     "tier": "broad"
+    },
+    {
+     "name": "Parallel",
+     "tier": "broad"
+    },
+    {
+     "name": "Equivalent resistance",
+     "tier": "medium"
+    },
+    {
+     "name": "Voltage divider",
+     "tier": "medium"
+    },
+    {
+     "name": "Current divider",
+     "tier": "medium"
+    },
+    {
+     "name": "Node",
+     "tier": "medium"
+    },
+    {
+     "name": "Loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Internal resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Terminal voltage",
+     "tier": "niche"
+    },
+    {
+     "name": "EMF",
+     "tier": "niche"
+    },
+    {
+     "name": "Superposition",
+     "tier": "niche"
+    },
+    {
+     "name": "Thevenin equivalent",
+     "tier": "niche"
+    },
+    {
+     "name": "Wheatstone bridge",
+     "tier": "niche"
+    },
+    {
+     "name": "Ideal ammeter",
+     "tier": "niche"
+    },
+    {
+     "name": "Ideal voltmeter",
+     "tier": "niche"
+    },
+    {
+     "name": "Mesh analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Nodal analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Power P = I squared R",
+     "tier": "niche"
+    },
+    {
+     "name": "Short circuit",
+     "tier": "niche"
+    },
+    {
+     "name": "Open circuit",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lenz's law",
+    "Biot-Savart law",
+    "Gauss's law"
+   ]
+  },
+  {
+   "prompt": "Name a fact about an RC circuit.",
+   "topic": "RC Circuits",
+   "answers": [
+    {
+     "name": "Time constant",
+     "tier": "broad"
+    },
+    {
+     "name": "Exponential",
+     "tier": "broad"
+    },
+    {
+     "name": "Charging",
+     "tier": "broad"
+    },
+    {
+     "name": "Discharging",
+     "tier": "broad"
+    },
+    {
+     "name": "Tau = RC",
+     "tier": "medium"
+    },
+    {
+     "name": "Capacitor acts like a wire at first",
+     "tier": "medium"
+    },
+    {
+     "name": "Capacitor acts like an open circuit eventually",
+     "tier": "medium"
+    },
+    {
+     "name": "63 percent",
+     "tier": "medium"
+    },
+    {
+     "name": "Current decays",
+     "tier": "medium"
+    },
+    {
+     "name": "Q(t) = C emf (1 - e^(-t/RC))",
+     "tier": "niche"
+    },
+    {
+     "name": "I(t) = e^(-t/RC)",
+     "tier": "niche"
+    },
+    {
+     "name": "Differential equation",
+     "tier": "niche"
+    },
+    {
+     "name": "Half-life ln 2 times RC",
+     "tier": "niche"
+    },
+    {
+     "name": "37 percent",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy dissipated in resistor",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy stored in capacitor",
+     "tier": "niche"
+    },
+    {
+     "name": "Steady state",
+     "tier": "niche"
+    },
+    {
+     "name": "Transient",
+     "tier": "niche"
+    },
+    {
+     "name": "Initial current emf over R",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Simple harmonic motion",
+    "Resonance with an inductor",
+    "Precession"
+   ]
+  },
+  {
+   "prompt": "Name a source of a magnetic field.",
+   "topic": "Magnetic Fields",
+   "answers": [
+    {
+     "name": "Magnet",
+     "tier": "broad"
+    },
+    {
+     "name": "Current",
+     "tier": "broad"
+    },
+    {
+     "name": "Wire",
+     "tier": "broad"
+    },
+    {
+     "name": "Electromagnet",
+     "tier": "broad"
+    },
+    {
+     "name": "Earth",
+     "tier": "broad"
+    },
+    {
+     "name": "Moving charge",
+     "tier": "medium"
+    },
+    {
+     "name": "Solenoid",
+     "tier": "medium"
+    },
+    {
+     "name": "Current loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Toroid",
+     "tier": "medium"
+    },
+    {
+     "name": "Bar magnet",
+     "tier": "medium"
+    },
+    {
+     "name": "Electron spin",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic dipole",
+     "tier": "niche"
+    },
+    {
+     "name": "Changing electric field",
+     "tier": "niche"
+    },
+    {
+     "name": "Displacement current",
+     "tier": "niche"
+    },
+    {
+     "name": "Neutron star",
+     "tier": "niche"
+    },
+    {
+     "name": "Sun",
+     "tier": "niche"
+    },
+    {
+     "name": "Atomic orbital motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Ferromagnet",
+     "tier": "niche"
+    },
+    {
+     "name": "Superconducting magnet",
+     "tier": "niche"
+    },
+    {
+     "name": "Helmholtz coil",
+     "tier": "niche"
+    },
+    {
+     "name": "Long straight wire",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Stationary charge",
+    "Static electric field alone",
+    "Gravitational mass"
+   ]
+  },
+  {
+   "prompt": "Name a fact about the magnetic force on a moving charge or wire.",
+   "topic": "Magnetic Forces",
+   "answers": [
+    {
+     "name": "F = qv cross B",
+     "tier": "broad"
+    },
+    {
+     "name": "Right-hand rule",
+     "tier": "broad"
+    },
+    {
+     "name": "Perpendicular to velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Circular motion",
+     "tier": "broad"
+    },
+    {
+     "name": "F = IL cross B",
+     "tier": "medium"
+    },
+    {
+     "name": "No work done",
+     "tier": "medium"
+    },
+    {
+     "name": "Radius r = mv / qB",
+     "tier": "medium"
+    },
+    {
+     "name": "Cyclotron",
+     "tier": "medium"
+    },
+    {
+     "name": "Helix",
+     "tier": "medium"
+    },
+    {
+     "name": "Cyclotron frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Velocity selector",
+     "tier": "niche"
+    },
+    {
+     "name": "Mass spectrometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Hall effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Lorentz force",
+     "tier": "niche"
+    },
+    {
+     "name": "Force between parallel wires",
+     "tier": "niche"
+    },
+    {
+     "name": "Torque on a current loop",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic dipole moment",
+     "tier": "niche"
+    },
+    {
+     "name": "Wires with parallel currents attract",
+     "tier": "niche"
+    },
+    {
+     "name": "Antiparallel currents repel",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic bottle",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Coulomb's law",
+    "Gauss's law",
+    "Electric potential"
+   ]
+  },
+  {
+   "prompt": "Name a device that uses magnetic forces on charges or currents.",
+   "topic": "Magnetic Forces",
+   "answers": [
+    {
+     "name": "Electric motor",
+     "tier": "broad",
+     "aliases": [
+      "motor"
+     ]
+    },
+    {
+     "name": "Speaker",
+     "tier": "broad",
+     "aliases": [
+      "loudspeaker"
+     ]
+    },
+    {
+     "name": "MRI",
+     "tier": "broad"
+    },
+    {
+     "name": "Compass",
+     "tier": "broad"
+    },
+    {
+     "name": "Mass spectrometer",
+     "tier": "medium"
+    },
+    {
+     "name": "Cyclotron",
+     "tier": "medium"
+    },
+    {
+     "name": "Galvanometer",
+     "tier": "medium"
+    },
+    {
+     "name": "Particle accelerator",
+     "tier": "medium"
+    },
+    {
+     "name": "Hall probe",
+     "tier": "medium"
+    },
+    {
+     "name": "Velocity selector",
+     "tier": "niche"
+    },
+    {
+     "name": "Railgun",
+     "tier": "niche"
+    },
+    {
+     "name": "Maglev train",
+     "tier": "niche"
+    },
+    {
+     "name": "Cathode ray tube",
+     "tier": "niche"
+    },
+    {
+     "name": "Ammeter coil",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetron",
+     "tier": "niche"
+    },
+    {
+     "name": "Hard drive read head",
+     "tier": "niche"
+    },
+    {
+     "name": "Tokamak",
+     "tier": "niche"
+    },
+    {
+     "name": "Hall effect sensor",
+     "tier": "niche"
+    },
+    {
+     "name": "Aurora",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Capacitor",
+    "Resistor",
+    "Battery"
+   ]
+  },
+  {
+   "prompt": "Name a current distribution whose field you find with the Biot-Savart law.",
+   "topic": "Biot-Savart Law",
+   "answers": [
+    {
+     "name": "Straight wire",
+     "tier": "broad",
+     "aliases": [
+      "finite wire"
+     ]
+    },
+    {
+     "name": "Circular loop",
+     "tier": "broad",
+     "aliases": [
+      "current loop"
+     ]
+    },
+    {
+     "name": "Arc of current",
+     "tier": "broad",
+     "aliases": [
+      "arc"
+     ]
+    },
+    {
+     "name": "Center of a loop",
+     "tier": "broad"
+    },
+    {
+     "name": "Point on the axis of a loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Semicircular wire",
+     "tier": "medium"
+    },
+    {
+     "name": "Square loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Finite segment",
+     "tier": "medium"
+    },
+    {
+     "name": "Helmholtz coils",
+     "tier": "medium"
+    },
+    {
+     "name": "Field at the center of an arc",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotating charged disk",
+     "tier": "niche"
+    },
+    {
+     "name": "Spiral of wire",
+     "tier": "niche"
+    },
+    {
+     "name": "Polygon loop",
+     "tier": "niche"
+    },
+    {
+     "name": "Hairpin wire",
+     "tier": "niche"
+    },
+    {
+     "name": "Moving point charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Dipole field far away",
+     "tier": "niche"
+    },
+    {
+     "name": "Superposition of segments",
+     "tier": "niche"
+    },
+    {
+     "name": "Field at a corner",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Infinite solenoid",
+    "Toroid",
+    "Infinite sheet of current"
+   ]
+  },
+  {
+   "prompt": "Name a current distribution whose field you find with Ampère's law.",
+   "topic": "Ampère's Law",
+   "answers": [
+    {
+     "name": "Long straight wire",
+     "tier": "broad",
+     "aliases": [
+      "infinite wire"
+     ]
+    },
+    {
+     "name": "Solenoid",
+     "tier": "broad"
+    },
+    {
+     "name": "Toroid",
+     "tier": "broad"
+    },
+    {
+     "name": "Coaxial cable",
+     "tier": "medium"
+    },
+    {
+     "name": "Thick wire",
+     "tier": "medium",
+     "aliases": [
+      "solid cylinder"
+     ]
+    },
+    {
+     "name": "Infinite sheet of current",
+     "tier": "medium"
+    },
+    {
+     "name": "Hollow cylinder",
+     "tier": "medium"
+    },
+    {
+     "name": "Nonuniform current density in a wire",
+     "tier": "niche"
+    },
+    {
+     "name": "Field inside a wire",
+     "tier": "niche"
+    },
+    {
+     "name": "Field outside a coax",
+     "tier": "niche"
+    },
+    {
+     "name": "Thick slab of current",
+     "tier": "niche"
+    },
+    {
+     "name": "Current sheet pair",
+     "tier": "niche"
+    },
+    {
+     "name": "Amperian loop",
+     "tier": "niche"
+    },
+    {
+     "name": "Ideal solenoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Rectangular Amperian loop",
+     "tier": "niche"
+    },
+    {
+     "name": "Circular Amperian loop",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Finite segment",
+    "Square loop",
+    "Semicircle"
+   ]
+  },
+  {
+   "prompt": "Name a term from Ampère's or the Biot-Savart law.",
+   "topic": "Biot-Savart Law",
+   "answers": [
+    {
+     "name": "Magnetic field",
+     "tier": "broad"
+    },
+    {
+     "name": "Current",
+     "tier": "broad"
+    },
+    {
+     "name": "Permeability",
+     "tier": "broad"
+    },
+    {
+     "name": "Mu naught",
+     "tier": "broad"
+    },
+    {
+     "name": "Amperian loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Enclosed current",
+     "tier": "medium"
+    },
+    {
+     "name": "Line integral of B",
+     "tier": "medium"
+    },
+    {
+     "name": "Right-hand rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Cross product",
+     "tier": "medium"
+    },
+    {
+     "name": "dB = mu0 I dl cross r hat / 4 pi r squared",
+     "tier": "niche"
+    },
+    {
+     "name": "Current density",
+     "tier": "niche"
+    },
+    {
+     "name": "Displacement current",
+     "tier": "niche"
+    },
+    {
+     "name": "Ampère-Maxwell law",
+     "tier": "niche"
+    },
+    {
+     "name": "Superposition",
+     "tier": "niche"
+    },
+    {
+     "name": "n turns per length",
+     "tier": "niche"
+    },
+    {
+     "name": "B = mu0 n I",
+     "tier": "niche"
+    },
+    {
+     "name": "B = mu0 I / 2 pi r",
+     "tier": "niche"
+    },
+    {
+     "name": "Closed path",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Tesla",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gaussian surface",
+    "Equipotential",
+    "Capacitance"
+   ]
+  },
+  {
+   "prompt": "Name a way to induce an EMF.",
+   "topic": "Electromagnetic Induction",
+   "answers": [
+    {
+     "name": "Move a magnet",
+     "tier": "broad"
+    },
+    {
+     "name": "Move a coil",
+     "tier": "broad"
+    },
+    {
+     "name": "Change the magnetic field",
+     "tier": "broad"
+    },
+    {
+     "name": "Rotate a loop",
+     "tier": "broad"
+    },
+    {
+     "name": "Change the area of a loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Change the angle",
+     "tier": "medium"
+    },
+    {
+     "name": "Moving rod on rails",
+     "tier": "medium"
+    },
+    {
+     "name": "Changing current in a nearby coil",
+     "tier": "medium"
+    },
+    {
+     "name": "Generator",
+     "tier": "medium"
+    },
+    {
+     "name": "Motional EMF",
+     "tier": "niche"
+    },
+    {
+     "name": "Mutual inductance",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-inductance",
+     "tier": "niche"
+    },
+    {
+     "name": "Eddy currents",
+     "tier": "niche"
+    },
+    {
+     "name": "Changing flux",
+     "tier": "niche"
+    },
+    {
+     "name": "Transformer",
+     "tier": "niche"
+    },
+    {
+     "name": "Sliding bar",
+     "tier": "niche"
+    },
+    {
+     "name": "Expanding loop",
+     "tier": "niche"
+    },
+    {
+     "name": "Spinning disk",
+     "tier": "niche"
+    },
+    {
+     "name": "Pulling a loop out of a field",
+     "tier": "niche"
+    },
+    {
+     "name": "Time-varying B field",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Steady current",
+    "Static magnet at rest",
+    "Constant flux"
+   ]
+  },
+  {
+   "prompt": "Name a term from Faraday's and Lenz's laws.",
+   "topic": "Electromagnetic Induction",
+   "answers": [
+    {
+     "name": "Magnetic flux",
+     "tier": "broad"
+    },
+    {
+     "name": "Induced EMF",
+     "tier": "broad"
+    },
+    {
+     "name": "Faraday's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Lenz's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Induced current",
+     "tier": "broad"
+    },
+    {
+     "name": "Weber",
+     "tier": "medium"
+    },
+    {
+     "name": "Rate of change of flux",
+     "tier": "medium"
+    },
+    {
+     "name": "Motional EMF = BLv",
+     "tier": "medium"
+    },
+    {
+     "name": "Opposes the change",
+     "tier": "medium"
+    },
+    {
+     "name": "Coil with N turns",
+     "tier": "medium"
+    },
+    {
+     "name": "EMF = -d(Phi)/dt",
+     "tier": "niche"
+    },
+    {
+     "name": "Induced electric field",
+     "tier": "niche"
+    },
+    {
+     "name": "Nonconservative electric field",
+     "tier": "niche"
+    },
+    {
+     "name": "Eddy current braking",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic damping",
+     "tier": "niche"
+    },
+    {
+     "name": "Back EMF",
+     "tier": "niche"
+    },
+    {
+     "name": "Flux linkage",
+     "tier": "niche"
+    },
+    {
+     "name": "Line integral of E equals minus dPhi/dt",
+     "tier": "niche"
+    },
+    {
+     "name": "Jumping ring",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnet falling through a copper tube",
+     "tier": "niche"
+    },
+    {
+     "name": "Conservation of energy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gauss's law for electricity",
+    "Coulomb's law",
+    "Ohm's law only"
+   ]
+  },
+  {
+   "prompt": "Name a device or phenomenon that uses electromagnetic induction.",
+   "topic": "Electromagnetic Induction",
+   "answers": [
+    {
+     "name": "Generator",
+     "tier": "broad"
+    },
+    {
+     "name": "Transformer",
+     "tier": "broad"
+    },
+    {
+     "name": "Induction cooktop",
+     "tier": "broad"
+    },
+    {
+     "name": "Wireless charger",
+     "tier": "broad"
+    },
+    {
+     "name": "Electric guitar pickup",
+     "tier": "medium"
+    },
+    {
+     "name": "Metal detector",
+     "tier": "medium"
+    },
+    {
+     "name": "Eddy current brakes",
+     "tier": "medium"
+    },
+    {
+     "name": "Credit card chip reader",
+     "tier": "medium"
+    },
+    {
+     "name": "Microphone",
+     "tier": "medium"
+    },
+    {
+     "name": "Magnetic levitation",
+     "tier": "niche"
+    },
+    {
+     "name": "Induction furnace",
+     "tier": "niche"
+    },
+    {
+     "name": "Ground fault interrupter",
+     "tier": "niche",
+     "aliases": [
+      "GFCI"
+     ]
+    },
+    {
+     "name": "Seismometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Shake flashlight",
+     "tier": "niche"
+    },
+    {
+     "name": "Traffic loop detector",
+     "tier": "niche"
+    },
+    {
+     "name": "Regenerative braking",
+     "tier": "niche"
+    },
+    {
+     "name": "Jumping ring",
+     "tier": "niche"
+    },
+    {
+     "name": "Tape player head",
+     "tier": "niche"
+    },
+    {
+     "name": "Alternator",
+     "tier": "niche"
+    },
+    {
+     "name": "Induction motor",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Light bulb filament",
+    "Battery",
+    "Thermometer"
+   ]
+  },
+  {
+   "prompt": "Name a term from inductance.",
+   "topic": "Inductance",
+   "answers": [
+    {
+     "name": "Inductor",
+     "tier": "broad"
+    },
+    {
+     "name": "Inductance",
+     "tier": "broad"
+    },
+    {
+     "name": "Henry",
+     "tier": "broad"
+    },
+    {
+     "name": "Self-inductance",
+     "tier": "broad"
+    },
+    {
+     "name": "Mutual inductance",
+     "tier": "medium"
+    },
+    {
+     "name": "EMF = -L dI/dt",
+     "tier": "medium"
+    },
+    {
+     "name": "Back EMF",
+     "tier": "medium"
+    },
+    {
+     "name": "Solenoid inductance",
+     "tier": "medium"
+    },
+    {
+     "name": "Energy in an inductor",
+     "tier": "medium"
+    },
+    {
+     "name": "L = N Phi / I",
+     "tier": "niche"
+    },
+    {
+     "name": "One half L I squared",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic energy density",
+     "tier": "niche"
+    },
+    {
+     "name": "u = B squared over 2 mu0",
+     "tier": "niche"
+    },
+    {
+     "name": "Inductance of a toroid",
+     "tier": "niche"
+    },
+    {
+     "name": "Coupled coils",
+     "tier": "niche"
+    },
+    {
+     "name": "Inductor resists change in current",
+     "tier": "niche"
+    },
+    {
+     "name": "Inductors in series",
+     "tier": "niche"
+    },
+    {
+     "name": "Inductors in parallel",
+     "tier": "niche"
+    },
+    {
+     "name": "Coefficient of coupling",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Capacitance",
+    "Resistivity",
+    "Dielectric constant"
+   ]
+  },
+  {
+   "prompt": "Name a fact about an RL circuit.",
+   "topic": "Inductance",
+   "answers": [
+    {
+     "name": "Time constant",
+     "tier": "broad"
+    },
+    {
+     "name": "L over R",
+     "tier": "broad"
+    },
+    {
+     "name": "Exponential",
+     "tier": "broad"
+    },
+    {
+     "name": "Current grows",
+     "tier": "broad"
+    },
+    {
+     "name": "Inductor acts like an open circuit at first",
+     "tier": "medium"
+    },
+    {
+     "name": "Inductor acts like a wire eventually",
+     "tier": "medium"
+    },
+    {
+     "name": "Current decays when disconnected",
+     "tier": "medium"
+    },
+    {
+     "name": "Back EMF",
+     "tier": "medium"
+    },
+    {
+     "name": "I(t) =(1 - e^(-Rt/L))",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy stored in the inductor",
+     "tier": "niche"
+    },
+    {
+     "name": "Spark when switch opens",
+     "tier": "niche"
+    },
+    {
+     "name": "Differential equation",
+     "tier": "niche"
+    },
+    {
+     "name": "63 percent",
+     "tier": "niche"
+    },
+    {
+     "name": "Steady-state current",
+     "tier": "niche"
+    },
+    {
+     "name": "Voltage across inductor decays",
+     "tier": "niche"
+    },
+    {
+     "name": "Transient response",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Capacitor charging",
+    "Simple pendulum",
+    "Rolling motion"
+   ]
+  },
+  {
+   "prompt": "Name a fact about an LC circuit.",
+   "topic": "Inductance",
+   "answers": [
+    {
+     "name": "Oscillation",
+     "tier": "broad"
+    },
+    {
+     "name": "Resonance",
+     "tier": "broad"
+    },
+    {
+     "name": "Frequency",
+     "tier": "broad"
+    },
+    {
+     "name": "Energy sloshes",
+     "tier": "broad"
+    },
+    {
+     "name": "omega = 1 / sqrt(LC)",
+     "tier": "medium"
+    },
+    {
+     "name": "Charge oscillates sinusoidally",
+     "tier": "medium"
+    },
+    {
+     "name": "Energy shifts between capacitor and inductor",
+     "tier": "medium"
+    },
+    {
+     "name": "Analog to a mass on a spring",
+     "tier": "medium"
+    },
+    {
+     "name": "Q(t) = Q max cos(omega t)",
+     "tier": "niche"
+    },
+    {
+     "name": "Current is maximum when charge is zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Total energy constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Differential equation like SHM",
+     "tier": "niche"
+    },
+    {
+     "name": "LRC damping",
+     "tier": "niche"
+    },
+    {
+     "name": "Tuning circuit",
+     "tier": "niche"
+    },
+    {
+     "name": "Radio receiver",
+     "tier": "niche"
+    },
+    {
+     "name": "Period 2 pi sqrt(LC)",
+     "tier": "niche"
+    },
+    {
+     "name": "Phase difference between Q and I",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Exponential decay only",
+    "Terminal velocity",
+    "Kepler's law"
+   ]
+  },
+  {
+   "prompt": "Name one of Maxwell's equations or a term in them.",
+   "topic": "Maxwell's Equations",
+   "answers": [
+    {
+     "name": "Gauss's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Faraday's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Ampère's law",
+     "tier": "broad",
+     "aliases": [
+      "Ampere's law"
+     ]
+    },
+    {
+     "name": "Gauss's law for magnetism",
+     "tier": "broad"
+    },
+    {
+     "name": "Ampère-Maxwell law",
+     "tier": "medium"
+    },
+    {
+     "name": "Displacement current",
+     "tier": "medium"
+    },
+    {
+     "name": "Electric flux",
+     "tier": "medium"
+    },
+    {
+     "name": "Magnetic flux",
+     "tier": "medium"
+    },
+    {
+     "name": "No magnetic monopoles",
+     "tier": "medium"
+    },
+    {
+     "name": "Divergence",
+     "tier": "niche"
+    },
+    {
+     "name": "Curl",
+     "tier": "niche"
+    },
+    {
+     "name": "Epsilon naught",
+     "tier": "niche"
+    },
+    {
+     "name": "Mu naught",
+     "tier": "niche"
+    },
+    {
+     "name": "Speed of light = 1 / sqrt(mu0 epsilon0)",
+     "tier": "niche"
+    },
+    {
+     "name": "Electromagnetic waves",
+     "tier": "niche"
+    },
+    {
+     "name": "Integral form",
+     "tier": "niche"
+    },
+    {
+     "name": "Differential form",
+     "tier": "niche"
+    },
+    {
+     "name": "Changing electric field creates magnetic field",
+     "tier": "niche"
+    },
+    {
+     "name": "Changing magnetic field creates electric field",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ohm's law",
+    "Kirchhoff's rules",
+    "Coulomb's constant only"
+   ]
+  },
+  {
+   "prompt": "Name a unit used in electricity and magnetism.",
+   "topic": "Units",
+   "answers": [
+    {
+     "name": "Volt",
+     "tier": "broad"
+    },
+    {
+     "name": "Ampere",
+     "tier": "broad",
+     "aliases": [
+      "amp"
+     ]
+    },
+    {
+     "name": "Ohm",
+     "tier": "broad"
+    },
+    {
+     "name": "Coulomb",
+     "tier": "broad"
+    },
+    {
+     "name": "Watt",
+     "tier": "broad"
+    },
+    {
+     "name": "Farad",
+     "tier": "medium"
+    },
+    {
+     "name": "Henry",
+     "tier": "medium"
+    },
+    {
+     "name": "Tesla",
+     "tier": "medium"
+    },
+    {
+     "name": "Weber",
+     "tier": "medium"
+    },
+    {
+     "name": "Siemens",
+     "tier": "medium"
+    },
+    {
+     "name": "Gauss",
+     "tier": "niche"
+    },
+    {
+     "name": "Electron volt",
+     "tier": "niche"
+    },
+    {
+     "name": "Volts per meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Newtons per coulomb",
+     "tier": "niche"
+    },
+    {
+     "name": "Coulombs per square meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Ohm-meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Ampere-hour",
+     "tier": "niche"
+    },
+    {
+     "name": "Joules per coulomb",
+     "tier": "niche"
+    },
+    {
+     "name": "Webers per square meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Henrys per meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Farads per meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Maxwell",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Newton-meter",
+    "Kilogram",
+    "Hertz only",
+    "Pascal"
+   ]
+  },
+  {
+   "prompt": "Name a physical constant in electromagnetism.",
+   "topic": "Units",
+   "answers": [
+    {
+     "name": "Coulomb's constant",
+     "tier": "broad",
+     "aliases": [
+      "k"
+     ]
+    },
+    {
+     "name": "Elementary charge",
+     "tier": "broad",
+     "aliases": [
+      "e"
+     ]
+    },
+    {
+     "name": "Speed of light",
+     "tier": "broad",
+     "aliases": [
+      "c"
+     ]
+    },
+    {
+     "name": "Permittivity of free space",
+     "tier": "medium",
+     "aliases": [
+      "epsilon naught"
+     ]
+    },
+    {
+     "name": "Permeability of free space",
+     "tier": "medium",
+     "aliases": [
+      "mu naught"
+     ]
+    },
+    {
+     "name": "Electron mass",
+     "tier": "medium"
+    },
+    {
+     "name": "Proton mass",
+     "tier": "medium"
+    },
+    {
+     "name": "8.85 x 10^-12",
+     "tier": "niche"
+    },
+    {
+     "name": "4 pi x 10^-7",
+     "tier": "niche"
+    },
+    {
+     "name": "9 x 10^9",
+     "tier": "niche"
+    },
+    {
+     "name": "1.6 x 10^-19",
+     "tier": "niche"
+    },
+    {
+     "name": "Faraday constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Bohr magneton",
+     "tier": "niche"
+    },
+    {
+     "name": "Fine-structure constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Impedance of free space",
+     "tier": "niche"
+    },
+    {
+     "name": "Electron charge-to-mass ratio",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gravitational constant G",
+    "Planck length",
+    "Boltzmann constant"
+   ]
+  },
+  {
+   "prompt": "Name a fact about electric dipoles.",
+   "topic": "Electric Fields",
+   "answers": [
+    {
+     "name": "Two opposite charges",
+     "tier": "broad"
+    },
+    {
+     "name": "Dipole moment",
+     "tier": "broad"
+    },
+    {
+     "name": "Torque in a field",
+     "tier": "broad"
+    },
+    {
+     "name": "Water molecule",
+     "tier": "broad"
+    },
+    {
+     "name": "p = qd",
+     "tier": "medium"
+    },
+    {
+     "name": "Torque = p cross E",
+     "tier": "medium"
+    },
+    {
+     "name": "Potential energy U = -p dot E",
+     "tier": "medium"
+    },
+    {
+     "name": "Field falls off as 1/r cubed",
+     "tier": "medium"
+    },
+    {
+     "name": "Stable alignment with the field",
+     "tier": "medium"
+    },
+    {
+     "name": "Net force zero in a uniform field",
+     "tier": "niche"
+    },
+    {
+     "name": "Net force in a nonuniform field",
+     "tier": "niche"
+    },
+    {
+     "name": "Dipole potential falls as 1/r squared",
+     "tier": "niche"
+    },
+    {
+     "name": "Polarization",
+     "tier": "niche"
+    },
+    {
+     "name": "Induced dipole",
+     "tier": "niche"
+    },
+    {
+     "name": "Field on the axis",
+     "tier": "niche"
+    },
+    {
+     "name": "Field on the perpendicular bisector",
+     "tier": "niche"
+    },
+    {
+     "name": "Oscillation of a dipole in a field",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar molecule",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Magnetic monopole",
+    "Single point charge",
+    "Neutral atom far away has no field"
+   ]
+  },
+  {
+   "prompt": "Name a fact about magnetic dipoles or current loops.",
+   "topic": "Magnetic Forces",
+   "answers": [
+    {
+     "name": "Current loop",
+     "tier": "broad"
+    },
+    {
+     "name": "Bar magnet",
+     "tier": "broad"
+    },
+    {
+     "name": "North and south poles",
+     "tier": "broad"
+    },
+    {
+     "name": "Magnetic moment",
+     "tier": "broad"
+    },
+    {
+     "name": "mu = I A",
+     "tier": "medium"
+    },
+    {
+     "name": "Torque = mu cross B",
+     "tier": "medium"
+    },
+    {
+     "name": "Potential energy U = -mu dot B",
+     "tier": "medium"
+    },
+    {
+     "name": "Aligns with the field",
+     "tier": "medium"
+    },
+    {
+     "name": "Gyromagnetic ratio",
+     "tier": "niche"
+    },
+    {
+     "name": "Electron spin magnetic moment",
+     "tier": "niche"
+    },
+    {
+     "name": "Field falls off as 1/r cubed",
+     "tier": "niche"
+    },
+    {
+     "name": "Galvanometer coil",
+     "tier": "niche"
+    },
+    {
+     "name": "Motor coil",
+     "tier": "niche"
+    },
+    {
+     "name": "Precession in a field",
+     "tier": "niche"
+    },
+    {
+     "name": "No net force in a uniform field",
+     "tier": "niche"
+    },
+    {
+     "name": "Solenoid as a bar magnet",
+     "tier": "niche"
+    },
+    {
+     "name": "Right-hand rule for the moment",
+     "tier": "niche"
+    },
+    {
+     "name": "Bohr magneton",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Electric monopole",
+    "Point charge at rest",
+    "Battery terminal"
+   ]
+  },
+  {
+   "prompt": "Name a type of magnetic material or magnetic behavior.",
+   "topic": "Magnetic Materials",
+   "answers": [
+    {
+     "name": "Ferromagnetic",
+     "tier": "broad"
+    },
+    {
+     "name": "Permanent magnet",
+     "tier": "broad"
+    },
+    {
+     "name": "Iron",
+     "tier": "broad"
+    },
+    {
+     "name": "Magnetic domain",
+     "tier": "broad",
+     "aliases": [
+      "domains"
+     ]
+    },
+    {
+     "name": "Paramagnetic",
+     "tier": "medium"
+    },
+    {
+     "name": "Diamagnetic",
+     "tier": "medium"
+    },
+    {
+     "name": "Electromagnet",
+     "tier": "medium"
+    },
+    {
+     "name": "Curie temperature",
+     "tier": "medium"
+    },
+    {
+     "name": "Magnetization",
+     "tier": "medium"
+    },
+    {
+     "name": "Hysteresis",
+     "tier": "niche"
+    },
+    {
+     "name": "Superconductor",
+     "tier": "niche"
+    },
+    {
+     "name": "Antiferromagnetic",
+     "tier": "niche"
+    },
+    {
+     "name": "Ferrimagnetic",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative permeability",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic susceptibility",
+     "tier": "niche"
+    },
+    {
+     "name": "Remanence",
+     "tier": "niche"
+    },
+    {
+     "name": "Coercivity",
+     "tier": "niche"
+    },
+    {
+     "name": "Soft iron core",
+     "tier": "niche"
+    },
+    {
+     "name": "Neodymium magnet",
+     "tier": "niche"
+    },
+    {
+     "name": "Ferrite",
+     "tier": "niche"
+    },
+    {
+     "name": "Levitating frog",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Dielectric",
+    "Insulator",
+    "Semiconductor diode"
+   ]
+  },
+  {
+   "prompt": "Name a situation solved with superposition of electric fields or potentials.",
+   "topic": "Electric Fields",
+   "answers": [
+    {
+     "name": "Two point charges",
+     "tier": "broad"
+    },
+    {
+     "name": "Dipole",
+     "tier": "broad"
+    },
+    {
+     "name": "Square of charges",
+     "tier": "broad"
+    },
+    {
+     "name": "Triangle of charges",
+     "tier": "broad"
+    },
+    {
+     "name": "Field at the midpoint",
+     "tier": "medium"
+    },
+    {
+     "name": "Null point where E = 0",
+     "tier": "medium"
+    },
+    {
+     "name": "Ring plus point charge",
+     "tier": "medium"
+    },
+    {
+     "name": "Sphere inside a shell",
+     "tier": "medium"
+    },
+    {
+     "name": "Line of charges",
+     "tier": "medium"
+    },
+    {
+     "name": "Charged sphere with a cavity",
+     "tier": "niche"
+    },
+    {
+     "name": "Disk with a hole",
+     "tier": "niche"
+    },
+    {
+     "name": "Two infinite planes",
+     "tier": "niche"
+    },
+    {
+     "name": "Field between oppositely charged plates",
+     "tier": "niche"
+    },
+    {
+     "name": "Potential of a charge configuration",
+     "tier": "niche"
+    },
+    {
+     "name": "Work to assemble charges",
+     "tier": "niche"
+    },
+    {
+     "name": "Rod plus point charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Image charge method",
+     "tier": "niche"
+    },
+    {
+     "name": "Quadrupole",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rolling ball",
+    "Atwood machine",
+    "Satellite orbit"
+   ]
+  },
+  {
+   "prompt": "Name a quantity that is zero inside a hollow uniformly charged spherical shell.",
+   "topic": "Gauss's Law",
+   "answers": [
+    {
+     "name": "Electric field",
+     "tier": "broad"
+    },
+    {
+     "name": "Net force on a charge",
+     "tier": "broad"
+    },
+    {
+     "name": "Enclosed charge",
+     "tier": "broad"
+    },
+    {
+     "name": "Electric flux through a Gaussian surface inside",
+     "tier": "broad"
+    },
+    {
+     "name": "Potential gradient",
+     "tier": "medium"
+    },
+    {
+     "name": "Field from the shell",
+     "tier": "medium"
+    },
+    {
+     "name": "Rate of change of potential",
+     "tier": "medium"
+    },
+    {
+     "name": "Charge density inside",
+     "tier": "medium"
+    },
+    {
+     "name": "Divergence of E inside",
+     "tier": "niche"
+    },
+    {
+     "name": "Work to move a charge inside",
+     "tier": "niche"
+    },
+    {
+     "name": "Force on a test charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Field lines inside",
+     "tier": "niche"
+    },
+    {
+     "name": "Induced charge inside",
+     "tier": "niche"
+    },
+    {
+     "name": "dV/dr inside",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Electric potential",
+    "Shell charge",
+    "Surface charge density"
+   ]
+  },
+  {
+   "prompt": "Name a quantity in a circuit that is measured by a meter.",
+   "topic": "Circuits",
+   "answers": [
+    {
+     "name": "Current",
+     "tier": "broad"
+    },
+    {
+     "name": "Voltage",
+     "tier": "broad"
+    },
+    {
+     "name": "Resistance",
+     "tier": "broad"
+    },
+    {
+     "name": "Power",
+     "tier": "broad"
+    },
+    {
+     "name": "Potential difference",
+     "tier": "medium"
+    },
+    {
+     "name": "Capacitance",
+     "tier": "medium"
+    },
+    {
+     "name": "EMF",
+     "tier": "medium"
+    },
+    {
+     "name": "Frequency",
+     "tier": "medium"
+    },
+    {
+     "name": "Internal resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Inductance",
+     "tier": "niche"
+    },
+    {
+     "name": "Impedance",
+     "tier": "niche"
+    },
+    {
+     "name": "Terminal voltage",
+     "tier": "niche"
+    },
+    {
+     "name": "Charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Time constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Peak voltage",
+     "tier": "niche"
+    },
+    {
+     "name": "RMS voltage",
+     "tier": "niche"
+    },
+    {
+     "name": "Phase angle",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Moment of inertia",
+    "Angular momentum",
+    "Spring constant"
+   ]
+  },
+  {
+   "prompt": "Name a piece of lab equipment used in E&M experiments.",
+   "topic": "Lab Skills",
+   "answers": [
+    {
+     "name": "Multimeter",
+     "tier": "broad"
+    },
+    {
+     "name": "Battery",
+     "tier": "broad"
+    },
+    {
+     "name": "Resistor",
+     "tier": "broad"
+    },
+    {
+     "name": "Capacitor",
+     "tier": "broad"
+    },
+    {
+     "name": "Breadboard",
+     "tier": "broad"
+    },
+    {
+     "name": "Voltmeter",
+     "tier": "medium"
+    },
+    {
+     "name": "Ammeter",
+     "tier": "medium"
+    },
+    {
+     "name": "Oscilloscope",
+     "tier": "medium"
+    },
+    {
+     "name": "Power supply",
+     "tier": "medium"
+    },
+    {
+     "name": "Galvanometer",
+     "tier": "medium"
+    },
+    {
+     "name": "Solenoid",
+     "tier": "medium"
+    },
+    {
+     "name": "Compass",
+     "tier": "medium"
+    },
+    {
+     "name": "Function generator",
+     "tier": "niche"
+    },
+    {
+     "name": "Hall probe",
+     "tier": "niche"
+    },
+    {
+     "name": "Van de Graaff generator",
+     "tier": "niche"
+    },
+    {
+     "name": "Electroscope",
+     "tier": "niche"
+    },
+    {
+     "name": "Faraday ice pail",
+     "tier": "niche"
+    },
+    {
+     "name": "Coil and magnet",
+     "tier": "niche"
+    },
+    {
+     "name": "Current balance",
+     "tier": "niche"
+    },
+    {
+     "name": "Electrometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Potentiometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Wheatstone bridge",
+     "tier": "niche"
+    },
+    {
+     "name": "Conductive paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Electric field mapping kit",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Air track",
+    "Pendulum bob",
+    "Ballistic pendulum"
+   ]
+  },
+  {
+   "prompt": "Name a scientist known for work in electricity and magnetism.",
+   "topic": "History of Physics",
+   "answers": [
+    {
+     "name": "Michael Faraday",
+     "tier": "broad",
+     "aliases": [
+      "Faraday"
+     ]
+    },
+    {
+     "name": "James Clerk Maxwell",
+     "tier": "broad",
+     "aliases": [
+      "Maxwell"
+     ]
+    },
+    {
+     "name": "Benjamin Franklin",
+     "tier": "broad",
+     "aliases": [
+      "Franklin"
+     ]
+    },
+    {
+     "name": "Nikola Tesla",
+     "tier": "broad",
+     "aliases": [
+      "Tesla"
+     ]
+    },
+    {
+     "name": "Thomas Edison",
+     "tier": "broad",
+     "aliases": [
+      "Edison"
+     ]
+    },
+    {
+     "name": "Charles-Augustin de Coulomb",
+     "tier": "medium",
+     "aliases": [
+      "Coulomb"
+     ]
+    },
+    {
+     "name": "André-Marie Ampère",
+     "tier": "medium",
+     "aliases": [
+      "Ampere"
+     ]
+    },
+    {
+     "name": "Alessandro Volta",
+     "tier": "medium",
+     "aliases": [
+      "Volta"
+     ]
+    },
+    {
+     "name": "Georg Ohm",
+     "tier": "medium",
+     "aliases": [
+      "Ohm"
+     ]
+    },
+    {
+     "name": "Hans Christian Ørsted",
+     "tier": "medium",
+     "aliases": [
+      "Oersted"
+     ]
+    },
+    {
+     "name": "Joseph Henry",
+     "tier": "niche",
+     "aliases": [
+      "Henry"
+     ]
+    },
+    {
+     "name": "Heinrich Lenz",
+     "tier": "niche",
+     "aliases": [
+      "Lenz"
+     ]
+    },
+    {
+     "name": "Carl Friedrich Gauss",
+     "tier": "niche",
+     "aliases": [
+      "Gauss"
+     ]
+    },
+    {
+     "name": "Gustav Kirchhoff",
+     "tier": "niche",
+     "aliases": [
+      "Kirchhoff"
+     ]
+    },
+    {
+     "name": "Heinrich Hertz",
+     "tier": "niche",
+     "aliases": [
+      "Hertz"
+     ]
+    },
+    {
+     "name": "Jean-Baptiste Biot",
+     "tier": "niche",
+     "aliases": [
+      "Biot"
+     ]
+    },
+    {
+     "name": "Félix Savart",
+     "tier": "niche",
+     "aliases": [
+      "Savart"
+     ]
+    },
+    {
+     "name": "Hendrik Lorentz",
+     "tier": "niche",
+     "aliases": [
+      "Lorentz"
+     ]
+    },
+    {
+     "name": "Wilhelm Weber",
+     "tier": "niche",
+     "aliases": [
+      "Weber"
+     ]
+    },
+    {
+     "name": "Robert Millikan",
+     "tier": "niche",
+     "aliases": [
+      "Millikan"
+     ]
+    },
+    {
+     "name": "Luigi Galvani",
+     "tier": "niche",
+     "aliases": [
+      "Galvani"
+     ]
+    },
+    {
+     "name": "William Gilbert",
+     "tier": "niche",
+     "aliases": [
+      "Gilbert"
+     ]
+    },
+    {
+     "name": "Oliver Heaviside",
+     "tier": "niche",
+     "aliases": [
+      "Heaviside"
+     ]
+    }
+   ],
+   "decoys": [
+    "Isaac Newton",
+    "Johannes Kepler",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "prompt": "Name a law or principle of electromagnetism named after a person.",
+   "topic": "History of Physics",
+   "answers": [
+    {
+     "name": "Coulomb's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Ohm's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Faraday's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Gauss's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Ampère's law",
+     "tier": "medium"
+    },
+    {
+     "name": "Lenz's law",
+     "tier": "medium"
+    },
+    {
+     "name": "Biot-Savart law",
+     "tier": "medium"
+    },
+    {
+     "name": "Kirchhoff's rules",
+     "tier": "medium"
+    },
+    {
+     "name": "Maxwell's equations",
+     "tier": "medium"
+    },
+    {
+     "name": "Lorentz force law",
+     "tier": "niche"
+    },
+    {
+     "name": "Ampère-Maxwell law",
+     "tier": "niche"
+    },
+    {
+     "name": "Joule's law of heating",
+     "tier": "niche"
+    },
+    {
+     "name": "Hall effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Fleming's left-hand rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Thevenin's theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Norton's theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Poynting vector",
+     "tier": "niche"
+    },
+    {
+     "name": "Curie's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Meissner effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Faraday's law of electrolysis",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hooke's law",
+    "Kepler's third law",
+    "Newton's second law"
+   ]
+  },
+  {
+   "prompt": "Name a property of electromagnetic waves.",
+   "topic": "Electromagnetic Waves",
+   "answers": [
+    {
+     "name": "Speed of light",
+     "tier": "broad"
+    },
+    {
+     "name": "Transverse",
+     "tier": "broad"
+    },
+    {
+     "name": "Wavelength",
+     "tier": "broad"
+    },
+    {
+     "name": "Frequency",
+     "tier": "broad"
+    },
+    {
+     "name": "E and B perpendicular",
+     "tier": "medium"
+    },
+    {
+     "name": "Travels in a vacuum",
+     "tier": "medium"
+    },
+    {
+     "name": "c = 1 / sqrt(mu0 epsilon0)",
+     "tier": "medium"
+    },
+    {
+     "name": "Polarization",
+     "tier": "medium"
+    },
+    {
+     "name": "Energy",
+     "tier": "medium"
+    },
+    {
+     "name": "E = cB",
+     "tier": "niche"
+    },
+    {
+     "name": "Poynting vector",
+     "tier": "niche"
+    },
+    {
+     "name": "Intensity",
+     "tier": "niche"
+    },
+    {
+     "name": "Radiation pressure",
+     "tier": "niche"
+    },
+    {
+     "name": "Momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "In phase E and B",
+     "tier": "niche"
+    },
+    {
+     "name": "Produced by accelerating charges",
+     "tier": "niche"
+    },
+    {
+     "name": "Electromagnetic spectrum",
+     "tier": "niche"
+    },
+    {
+     "name": "Index of refraction",
+     "tier": "niche"
+    },
+    {
+     "name": "Wave equation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Requires a medium",
+    "Longitudinal",
+    "Slower than sound"
+   ]
+  },
+  {
+   "prompt": "Name a quantity that is constant everywhere on an equipotential surface.",
+   "topic": "Electric Potential",
+   "answers": [
+    {
+     "name": "Electric potential",
+     "tier": "broad"
+    },
+    {
+     "name": "Voltage",
+     "tier": "broad"
+    },
+    {
+     "name": "Potential energy of a test charge",
+     "tier": "broad"
+    },
+    {
+     "name": "No work moving along it",
+     "tier": "medium"
+    },
+    {
+     "name": "Potential difference zero along it",
+     "tier": "medium"
+    },
+    {
+     "name": "Surface of a conductor",
+     "tier": "medium"
+    },
+    {
+     "name": "Field perpendicular to it",
+     "tier": "niche"
+    },
+    {
+     "name": "Tangential field zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Constant V contour",
+     "tier": "niche"
+    },
+    {
+     "name": "Isopotential line",
+     "tier": "niche"
+    },
+    {
+     "name": "Gradient is normal to the surface",
+     "tier": "niche"
+    },
+    {
+     "name": "Charge moves freely without work",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Electric field magnitude everywhere",
+    "Charge density",
+    "Current"
+   ]
+  },
+  {
+   "prompt": "Name a situation where a magnetic field does no work but changes direction of motion.",
+   "topic": "Magnetic Forces",
+   "answers": [
+    {
+     "name": "Charged particle circling in a field",
+     "tier": "broad"
+    },
+    {
+     "name": "Cyclotron",
+     "tier": "broad"
+    },
+    {
+     "name": "Electron in a magnetic field",
+     "tier": "broad"
+    },
+    {
+     "name": "Aurora",
+     "tier": "broad"
+    },
+    {
+     "name": "Helical motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Mass spectrometer",
+     "tier": "medium"
+    },
+    {
+     "name": "Bubble chamber tracks",
+     "tier": "medium"
+    },
+    {
+     "name": "Magnetic mirror",
+     "tier": "medium"
+    },
+    {
+     "name": "Van Allen belts",
+     "tier": "medium"
+    },
+    {
+     "name": "Particle trapped in a magnetic bottle",
+     "tier": "niche"
+    },
+    {
+     "name": "Cosmic rays deflected by Earth",
+     "tier": "niche"
+    },
+    {
+     "name": "Proton in an MRI field",
+     "tier": "niche"
+    },
+    {
+     "name": "Electron beam in a CRT",
+     "tier": "niche"
+    },
+    {
+     "name": "Synchrotron",
+     "tier": "niche"
+    },
+    {
+     "name": "Tokamak plasma",
+     "tier": "niche"
+    },
+    {
+     "name": "Velocity unchanged in magnitude",
+     "tier": "niche"
+    },
+    {
+     "name": "Kinetic energy constant",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Battery charging a capacitor",
+    "Resistor heating",
+    "Inductor storing energy"
+   ]
+  },
+  {
+   "prompt": "Name a quantity that is continuous or discontinuous across a surface charge.",
+   "topic": "Gauss's Law",
+   "answers": [
+    {
+     "name": "Electric field",
+     "tier": "broad"
+    },
+    {
+     "name": "Electric potential",
+     "tier": "broad"
+    },
+    {
+     "name": "Normal component of E",
+     "tier": "broad"
+    },
+    {
+     "name": "Tangential component of E",
+     "tier": "broad"
+    },
+    {
+     "name": "Potential is continuous",
+     "tier": "medium"
+    },
+    {
+     "name": "Normal E jumps by sigma over epsilon naught",
+     "tier": "medium"
+    },
+    {
+     "name": "Tangential E is continuous",
+     "tier": "medium"
+    },
+    {
+     "name": "Displacement field D",
+     "tier": "niche"
+    },
+    {
+     "name": "Boundary conditions",
+     "tier": "niche"
+    },
+    {
+     "name": "Surface charge density",
+     "tier": "niche"
+    },
+    {
+     "name": "Pillbox argument",
+     "tier": "niche"
+    },
+    {
+     "name": "Loop argument",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal B continuous",
+     "tier": "niche"
+    },
+    {
+     "name": "Tangential B jumps at surface current",
+     "tier": "niche"
+    },
+    {
+     "name": "Flux continuity",
+     "tier": "niche"
+    },
+    {
+     "name": "Gradient discontinuity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mass",
+    "Momentum",
+    "Moment of inertia"
+   ]
+  },
+  {
+   "prompt": "Name a variable you'd integrate over to find total charge or current.",
+   "topic": "Current and Resistance",
+   "answers": [
+    {
+     "name": "Charge density",
+     "tier": "broad"
+    },
+    {
+     "name": "Current density",
+     "tier": "broad"
+    },
+    {
+     "name": "Length",
+     "tier": "broad"
+    },
+    {
+     "name": "Area",
+     "tier": "broad"
+    },
+    {
+     "name": "Volume",
+     "tier": "broad"
+    },
+    {
+     "name": "dq = lambda dl",
+     "tier": "medium"
+    },
+    {
+     "name": "dq = sigma dA",
+     "tier": "medium"
+    },
+    {
+     "name": "dq = rho dV",
+     "tier": "medium"
+    },
+    {
+     "name": "dI = J dA",
+     "tier": "medium"
+    },
+    {
+     "name": "Radius",
+     "tier": "medium"
+    },
+    {
+     "name": "Shell of thickness dr",
+     "tier": "niche"
+    },
+    {
+     "name": "Ring of width dr",
+     "tier": "niche"
+    },
+    {
+     "name": "Strip of width dx",
+     "tier": "niche"
+    },
+    {
+     "name": "Angle dtheta",
+     "tier": "niche"
+    },
+    {
+     "name": "Time for current I dt",
+     "tier": "niche"
+    },
+    {
+     "name": "Nonuniform density rho(r)",
+     "tier": "niche"
+    },
+    {
+     "name": "Cylindrical shell",
+     "tier": "niche"
+    },
+    {
+     "name": "Spherical shell",
+     "tier": "niche"
+    },
+    {
+     "name": "Washer method",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Moment of inertia",
+    "Angular momentum",
+    "Spring constant"
+   ]
+  },
+  {
+   "prompt": "Name a fact about capacitors in series or in parallel.",
+   "topic": "Capacitance",
+   "answers": [
+    {
+     "name": "Parallel capacitors add",
+     "tier": "broad"
+    },
+    {
+     "name": "Series capacitors add as reciprocals",
+     "tier": "broad"
+    },
+    {
+     "name": "Same voltage in parallel",
+     "tier": "broad"
+    },
+    {
+     "name": "Same charge in series",
+     "tier": "broad"
+    },
+    {
+     "name": "Equivalent capacitance",
+     "tier": "medium"
+    },
+    {
+     "name": "1 / C eq = sum of 1 / C",
+     "tier": "medium"
+    },
+    {
+     "name": "C eq = sum of C",
+     "tier": "medium"
+    },
+    {
+     "name": "Voltage divides in series",
+     "tier": "medium"
+    },
+    {
+     "name": "Smaller capacitor gets larger voltage in series",
+     "tier": "niche"
+    },
+    {
+     "name": "Total charge shared in parallel",
+     "tier": "niche"
+    },
+    {
+     "name": "Charge conservation when connecting",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy loss when connecting charged capacitors",
+     "tier": "niche"
+    },
+    {
+     "name": "Capacitor network",
+     "tier": "niche"
+    },
+    {
+     "name": "Bridge circuit",
+     "tier": "niche"
+    },
+    {
+     "name": "Dielectric in series layers",
+     "tier": "niche"
+    },
+    {
+     "name": "Dielectric in parallel halves",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Resistors in series add",
+    "Inductors cancel",
+    "Springs in parallel add"
+   ]
+  },
+  {
+   "prompt": "Name a problem setup involving a sliding bar on rails in a magnetic field.",
+   "topic": "Electromagnetic Induction",
+   "answers": [
+    {
+     "name": "Motional EMF",
+     "tier": "broad"
+    },
+    {
+     "name": "Induced current",
+     "tier": "broad"
+    },
+    {
+     "name": "Magnetic braking",
+     "tier": "broad"
+    },
+    {
+     "name": "Terminal velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "EMF = BLv",
+     "tier": "medium"
+    },
+    {
+     "name": "Force F = ILB",
+     "tier": "medium"
+    },
+    {
+     "name": "Resistor across the rails",
+     "tier": "medium"
+    },
+    {
+     "name": "Lenz's law opposes motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Bar falling on vertical rails",
+     "tier": "niche"
+    },
+    {
+     "name": "Exponential velocity decay",
+     "tier": "niche"
+    },
+    {
+     "name": "Power dissipated equals force times velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy conservation with resistor heating",
+     "tier": "niche"
+    },
+    {
+     "name": "Constant applied force",
+     "tier": "niche"
+    },
+    {
+     "name": "Time constant m R / B squared L squared",
+     "tier": "niche"
+    },
+    {
+     "name": "Bar with initial velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Induced current direction by right-hand rule",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rolling cylinder",
+    "Atwood machine",
+    "Conical pendulum"
+   ]
+  },
+  {
+   "prompt": "Name a calculus tool used in Physics C: Electricity and Magnetism.",
+   "topic": "Math Tools",
+   "answers": [
+    {
+     "name": "Integral",
+     "tier": "broad"
+    },
+    {
+     "name": "Derivative",
+     "tier": "broad"
+    },
+    {
+     "name": "Line integral",
+     "tier": "broad"
+    },
+    {
+     "name": "Surface integral",
+     "tier": "broad"
+    },
+    {
+     "name": "Flux integral",
+     "tier": "medium"
+    },
+    {
+     "name": "Exponential",
+     "tier": "medium"
+    },
+    {
+     "name": "Natural logarithm",
+     "tier": "medium"
+    },
+    {
+     "name": "Differential equation",
+     "tier": "medium"
+    },
+    {
+     "name": "Dot product",
+     "tier": "medium"
+    },
+    {
+     "name": "Cross product",
+     "tier": "medium"
+    },
+    {
+     "name": "Gradient",
+     "tier": "niche"
+    },
+    {
+     "name": "Divergence",
+     "tier": "niche"
+    },
+    {
+     "name": "Curl",
+     "tier": "niche"
+    },
+    {
+     "name": "Separation of variables",
+     "tier": "niche"
+    },
+    {
+     "name": "Partial derivative",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar coordinates",
+     "tier": "niche"
+    },
+    {
+     "name": "Cylindrical coordinates",
+     "tier": "niche"
+    },
+    {
+     "name": "Spherical coordinates",
+     "tier": "niche"
+    },
+    {
+     "name": "Trig substitution",
+     "tier": "niche"
+    },
+    {
+     "name": "Volume integral",
+     "tier": "niche"
+    },
+    {
+     "name": "Closed loop integral",
+     "tier": "niche"
+    },
+    {
+     "name": "Integrating factor",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Long division",
+    "Factoring trinomials",
+    "Prime numbers"
+   ]
+  },
+  {
+   "prompt": "Name an energy conversion in an electric circuit.",
+   "topic": "Circuits",
+   "answers": [
+    {
+     "name": "Battery to light",
+     "tier": "broad"
+    },
+    {
+     "name": "Resistor heating",
+     "tier": "broad"
+    },
+    {
+     "name": "Motor turning",
+     "tier": "broad"
+    },
+    {
+     "name": "Capacitor storing energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Joule heating",
+     "tier": "medium"
+    },
+    {
+     "name": "Chemical to electrical",
+     "tier": "medium"
+    },
+    {
+     "name": "Electrical to thermal",
+     "tier": "medium"
+    },
+    {
+     "name": "Electrical to mechanical",
+     "tier": "medium"
+    },
+    {
+     "name": "Inductor storing magnetic energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Power P = IV",
+     "tier": "niche"
+    },
+    {
+     "name": "Power P = V squared over R",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy dissipated in an RC circuit",
+     "tier": "niche"
+    },
+    {
+     "name": "Back EMF in a motor",
+     "tier": "niche"
+    },
+    {
+     "name": "Regenerative braking",
+     "tier": "niche"
+    },
+    {
+     "name": "Electrical to light in an LED",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermoelectric effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Piezoelectric conversion",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy in an LC oscillation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Nuclear fission in a wire",
+    "Photosynthesis",
+    "Sound to gravity"
+   ]
+  },
+  {
+   "prompt": "Name a fact about the field and flux of a solenoid or toroid.",
+   "topic": "Ampère's Law",
+   "answers": [
+    {
+     "name": "Uniform field inside",
+     "tier": "broad"
+    },
+    {
+     "name": "Field is nearly zero outside",
+     "tier": "broad"
+    },
+    {
+     "name": "B = mu0 n I",
+     "tier": "broad"
+    },
+    {
+     "name": "Turns per length",
+     "tier": "broad"
+    },
+    {
+     "name": "Flux through one turn",
+     "tier": "medium"
+    },
+    {
+     "name": "Inductance L = mu0 n squared A l",
+     "tier": "medium"
+    },
+    {
+     "name": "Toroid field depends on 1/r",
+     "tier": "medium"
+    },
+    {
+     "name": "Iron core increases field",
+     "tier": "medium"
+    },
+    {
+     "name": "Field outside an ideal toroid is zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Amperian rectangle through a solenoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Fringe field at the ends",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy stored in a solenoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Flux linkage N Phi",
+     "tier": "niche"
+    },
+    {
+     "name": "Mutual inductance of coaxial solenoids",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-inductance per length",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Field of a point charge",
+    "Gauss pillbox",
+    "Capacitor plates"
+   ]
+  },
+  {
+   "prompt": "Name a quantity measured in teslas or webers, or a related unit.",
+   "topic": "Units",
+   "answers": [
+    {
+     "name": "Magnetic field",
+     "tier": "broad"
+    },
+    {
+     "name": "Magnetic flux",
+     "tier": "broad"
+    },
+    {
+     "name": "Tesla",
+     "tier": "broad"
+    },
+    {
+     "name": "Weber",
+     "tier": "broad"
+    },
+    {
+     "name": "Magnetic flux density",
+     "tier": "medium"
+    },
+    {
+     "name": "Gauss",
+     "tier": "medium"
+    },
+    {
+     "name": "Volt-seconds",
+     "tier": "medium"
+    },
+    {
+     "name": "Webers per square meter",
+     "tier": "medium"
+    },
+    {
+     "name": "Nanotesla",
+     "tier": "niche"
+    },
+    {
+     "name": "Earth's field about 50 microtesla",
+     "tier": "niche"
+    },
+    {
+     "name": "Maxwell",
+     "tier": "niche"
+    },
+    {
+     "name": "Flux linkage",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnetic vector potential",
+     "tier": "niche"
+    },
+    {
+     "name": "Newton per ampere-meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Henry times ampere",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Electric flux",
+    "Coulomb",
+    "Farad"
+   ]
+  },
+  {
+   "prompt": "Name a symmetry argument used in electromagnetism.",
+   "topic": "Gauss's Law",
+   "answers": [
+    {
+     "name": "Spherical symmetry",
+     "tier": "broad"
+    },
+    {
+     "name": "Cylindrical symmetry",
+     "tier": "broad"
+    },
+    {
+     "name": "Planar symmetry",
+     "tier": "broad"
+    },
+    {
+     "name": "Field must be radial",
+     "tier": "medium"
+    },
+    {
+     "name": "Components cancel",
+     "tier": "medium"
+    },
+    {
+     "name": "Field constant on the Gaussian surface",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinite length assumption",
+     "tier": "medium"
+    },
+    {
+     "name": "Translational symmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotational symmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Reflection symmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Field perpendicular to a plane",
+     "tier": "niche"
+    },
+    {
+     "name": "Amperian loop symmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "No preferred direction",
+     "tier": "niche"
+    },
+    {
+     "name": "Field cannot depend on z for an infinite wire",
+     "tier": "niche"
+    },
+    {
+     "name": "Superposition with symmetry",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Time reversal of friction",
+    "Parity of numbers",
+    "Mirror image writing"
+   ]
+  },
+  {
+   "prompt": "Name a sign convention or direction rule in E&M.",
+   "topic": "Magnetic Forces",
+   "answers": [
+    {
+     "name": "Right-hand rule",
+     "tier": "broad"
+    },
+    {
+     "name": "Conventional current",
+     "tier": "broad"
+    },
+    {
+     "name": "Field lines out of positive",
+     "tier": "broad"
+    },
+    {
+     "name": "North to south outside a magnet",
+     "tier": "broad"
+    },
+    {
+     "name": "Current flows from high to low potential through a resistor",
+     "tier": "medium"
+    },
+    {
+     "name": "Lenz's law direction",
+     "tier": "medium"
+    },
+    {
+     "name": "Dot means out of page",
+     "tier": "medium"
+    },
+    {
+     "name": "X means into page",
+     "tier": "medium"
+    },
+    {
+     "name": "Potential drops across a resistor in the current direction",
+     "tier": "niche"
+    },
+    {
+     "name": "EMF rises from negative to positive terminal",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal vector for flux",
+     "tier": "niche"
+    },
+    {
+     "name": "Right-hand curl rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Fleming's left-hand rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Electron flow opposite to current",
+     "tier": "niche"
+    },
+    {
+     "name": "Sign of work by the field",
+     "tier": "niche"
+    },
+    {
+     "name": "Loop direction in Kirchhoff's rule",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Clockwise is always positive torque",
+    "Up is always negative",
+    "Left-hand rule for all charges"
+   ]
+  }
+ ],
+ "decoys": [
+  "Moment of inertia",
+  "Angular momentum",
+  "Torque",
+  "Terminal velocity",
+  "Kepler's third law",
+  "Impulse",
+  "Center of mass",
+  "Mitochondria",
+  "Molarity",
+  "Sonnet",
+  "Allele"
+ ]
+}

@@ -1,0 +1,5891 @@
+{
+ "id": "english-language",
+ "questions": [
+  {
+   "prompt": "Name a rhetorical or literary device.",
+   "topic": "Rhetoric",
+   "answers": [
+    {
+     "name": "Metaphor",
+     "tier": "broad"
+    },
+    {
+     "name": "Simile",
+     "tier": "broad"
+    },
+    {
+     "name": "Alliteration",
+     "tier": "broad"
+    },
+    {
+     "name": "Personification",
+     "tier": "broad"
+    },
+    {
+     "name": "Hyperbole",
+     "tier": "broad"
+    },
+    {
+     "name": "Onomatopoeia",
+     "tier": "broad"
+    },
+    {
+     "name": "Rhyme",
+     "tier": "broad"
+    },
+    {
+     "name": "Imagery",
+     "tier": "broad"
+    },
+    {
+     "name": "Foreshadowing",
+     "tier": "broad"
+    },
+    {
+     "name": "Irony",
+     "tier": "broad"
+    },
+    {
+     "name": "Symbolism",
+     "tier": "medium",
+     "aliases": [
+      "Symbol"
+     ]
+    },
+    {
+     "name": "Oxymoron",
+     "tier": "medium"
+    },
+    {
+     "name": "Flashback",
+     "tier": "medium"
+    },
+    {
+     "name": "Allusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Assonance",
+     "tier": "medium"
+    },
+    {
+     "name": "Consonance",
+     "tier": "medium"
+    },
+    {
+     "name": "Repetition",
+     "tier": "medium"
+    },
+    {
+     "name": "Paradox",
+     "tier": "medium"
+    },
+    {
+     "name": "Juxtaposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Satire",
+     "tier": "medium"
+    },
+    {
+     "name": "Euphemism",
+     "tier": "medium"
+    },
+    {
+     "name": "Idiom",
+     "tier": "medium"
+    },
+    {
+     "name": "Pun",
+     "tier": "medium"
+    },
+    {
+     "name": "Analogy",
+     "tier": "medium"
+    },
+    {
+     "name": "Allegory",
+     "tier": "medium"
+    },
+    {
+     "name": "Motif",
+     "tier": "medium"
+    },
+    {
+     "name": "Dramatic Irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Situational Irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Verbal Irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Point of View",
+     "tier": "medium"
+    },
+    {
+     "name": "Characterization",
+     "tier": "medium"
+    },
+    {
+     "name": "Suspense",
+     "tier": "medium"
+    },
+    {
+     "name": "Cliffhanger",
+     "tier": "medium"
+    },
+    {
+     "name": "Rhetorical Question",
+     "tier": "medium"
+    },
+    {
+     "name": "Anaphora",
+     "tier": "medium"
+    },
+    {
+     "name": "Enjambment",
+     "tier": "medium"
+    },
+    {
+     "name": "Synecdoche",
+     "tier": "niche"
+    },
+    {
+     "name": "Metonymy",
+     "tier": "niche"
+    },
+    {
+     "name": "Litotes",
+     "tier": "niche"
+    },
+    {
+     "name": "Chiasmus",
+     "tier": "niche"
+    },
+    {
+     "name": "Zeugma",
+     "tier": "niche"
+    },
+    {
+     "name": "Apostrophe",
+     "tier": "niche"
+    },
+    {
+     "name": "Anthropomorphism",
+     "tier": "niche"
+    },
+    {
+     "name": "Antithesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Asyndeton",
+     "tier": "niche"
+    },
+    {
+     "name": "Polysyndeton",
+     "tier": "niche"
+    },
+    {
+     "name": "Epistrophe",
+     "tier": "niche"
+    },
+    {
+     "name": "Anastrophe",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyperbaton",
+     "tier": "niche"
+    },
+    {
+     "name": "Aposiopesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Bathos",
+     "tier": "niche"
+    },
+    {
+     "name": "Pathetic Fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Kenning",
+     "tier": "niche"
+    },
+    {
+     "name": "Caesura",
+     "tier": "niche"
+    },
+    {
+     "name": "Tmesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Epithet",
+     "tier": "niche"
+    },
+    {
+     "name": "Malapropism",
+     "tier": "niche"
+    },
+    {
+     "name": "Spoonerism",
+     "tier": "niche"
+    },
+    {
+     "name": "Periphrasis",
+     "tier": "niche"
+    },
+    {
+     "name": "Meiosis",
+     "tier": "niche"
+    },
+    {
+     "name": "In Medias Res",
+     "tier": "niche"
+    },
+    {
+     "name": "Deus Ex Machina",
+     "tier": "niche"
+    },
+    {
+     "name": "Chekhov's Gun",
+     "tier": "niche"
+    },
+    {
+     "name": "Red Herring",
+     "tier": "niche"
+    },
+    {
+     "name": "Frame Story",
+     "tier": "niche",
+     "aliases": [
+      "Frame Narrative"
+     ]
+    },
+    {
+     "name": "Stream of Consciousness",
+     "tier": "niche"
+    },
+    {
+     "name": "Unreliable Narrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Verisimilitude",
+     "tier": "niche"
+    },
+    {
+     "name": "Hamartia",
+     "tier": "niche"
+    },
+    {
+     "name": "Catharsis",
+     "tier": "niche"
+    },
+    {
+     "name": "Anagnorisis",
+     "tier": "niche"
+    },
+    {
+     "name": "Synesthesia",
+     "tier": "niche"
+    },
+    {
+     "name": "Sibilance",
+     "tier": "niche"
+    },
+    {
+     "name": "Cacophony",
+     "tier": "niche"
+    },
+    {
+     "name": "Euphony",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a part of speech or grammatical term.",
+   "topic": "Grammar",
+   "answers": [
+    {
+     "name": "Noun",
+     "tier": "broad"
+    },
+    {
+     "name": "Verb",
+     "tier": "broad"
+    },
+    {
+     "name": "Adjective",
+     "tier": "broad"
+    },
+    {
+     "name": "Adverb",
+     "tier": "broad"
+    },
+    {
+     "name": "Pronoun",
+     "tier": "broad"
+    },
+    {
+     "name": "Sentence",
+     "tier": "broad"
+    },
+    {
+     "name": "Preposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Conjunction",
+     "tier": "medium"
+    },
+    {
+     "name": "Interjection",
+     "tier": "medium"
+    },
+    {
+     "name": "Article",
+     "tier": "medium"
+    },
+    {
+     "name": "Subject",
+     "tier": "medium"
+    },
+    {
+     "name": "Predicate",
+     "tier": "medium"
+    },
+    {
+     "name": "Clause",
+     "tier": "medium"
+    },
+    {
+     "name": "Phrase",
+     "tier": "medium"
+    },
+    {
+     "name": "Direct object",
+     "tier": "medium"
+    },
+    {
+     "name": "Tense",
+     "tier": "medium"
+    },
+    {
+     "name": "Gerund",
+     "tier": "medium"
+    },
+    {
+     "name": "Participle",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinitive",
+     "tier": "medium"
+    },
+    {
+     "name": "Prefix",
+     "tier": "medium"
+    },
+    {
+     "name": "Suffix",
+     "tier": "medium"
+    },
+    {
+     "name": "Indirect object",
+     "tier": "niche"
+    },
+    {
+     "name": "Appositive",
+     "tier": "niche"
+    },
+    {
+     "name": "Subjunctive",
+     "tier": "niche",
+     "aliases": [
+      "subjunctive mood"
+     ]
+    },
+    {
+     "name": "Imperative",
+     "tier": "niche",
+     "aliases": [
+      "imperative mood"
+     ]
+    },
+    {
+     "name": "Indicative",
+     "tier": "niche",
+     "aliases": [
+      "indicative mood"
+     ]
+    },
+    {
+     "name": "Auxiliary verb",
+     "tier": "niche",
+     "aliases": [
+      "helping verb"
+     ]
+    },
+    {
+     "name": "Modal verb",
+     "tier": "niche"
+    },
+    {
+     "name": "Dependent clause",
+     "tier": "niche",
+     "aliases": [
+      "subordinate clause"
+     ]
+    },
+    {
+     "name": "Independent clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Predicate nominative",
+     "tier": "niche"
+    },
+    {
+     "name": "Predicate adjective",
+     "tier": "niche"
+    },
+    {
+     "name": "Determiner",
+     "tier": "niche"
+    },
+    {
+     "name": "Antecedent",
+     "tier": "niche"
+    },
+    {
+     "name": "Dangling modifier",
+     "tier": "niche"
+    },
+    {
+     "name": "Split infinitive",
+     "tier": "niche"
+    },
+    {
+     "name": "Passive voice",
+     "tier": "niche"
+    },
+    {
+     "name": "Active voice",
+     "tier": "niche"
+    },
+    {
+     "name": "Transitive verb",
+     "tier": "niche"
+    },
+    {
+     "name": "Intransitive verb",
+     "tier": "niche"
+    },
+    {
+     "name": "Linking verb",
+     "tier": "niche"
+    },
+    {
+     "name": "Possessive",
+     "tier": "niche"
+    },
+    {
+     "name": "Comma splice",
+     "tier": "niche"
+    },
+    {
+     "name": "Conjunctive adverb",
+     "tier": "niche"
+    },
+    {
+     "name": "Expletive",
+     "tier": "niche"
+    },
+    {
+     "name": "Morpheme",
+     "tier": "niche"
+    },
+    {
+     "name": "Syntax",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a rhetorical appeal or a part of the rhetorical situation.",
+   "topic": "Rhetorical Situation",
+   "answers": [
+    {
+     "name": "Ethos",
+     "tier": "broad"
+    },
+    {
+     "name": "Pathos",
+     "tier": "broad"
+    },
+    {
+     "name": "Logos",
+     "tier": "broad"
+    },
+    {
+     "name": "Audience",
+     "tier": "broad"
+    },
+    {
+     "name": "Purpose",
+     "tier": "broad"
+    },
+    {
+     "name": "Speaker",
+     "tier": "medium"
+    },
+    {
+     "name": "Exigence",
+     "tier": "medium"
+    },
+    {
+     "name": "Context",
+     "tier": "medium"
+    },
+    {
+     "name": "Message",
+     "tier": "medium"
+    },
+    {
+     "name": "Kairos",
+     "tier": "medium"
+    },
+    {
+     "name": "Occasion",
+     "tier": "medium"
+    },
+    {
+     "name": "Rhetorical triangle",
+     "tier": "niche"
+    },
+    {
+     "name": "SOAPSTone",
+     "tier": "niche"
+    },
+    {
+     "name": "Subject",
+     "tier": "niche"
+    },
+    {
+     "name": "Tone",
+     "tier": "niche"
+    },
+    {
+     "name": "Constraints",
+     "tier": "niche"
+    },
+    {
+     "name": "Persona",
+     "tier": "niche"
+    },
+    {
+     "name": "Medium",
+     "tier": "niche"
+    },
+    {
+     "name": "Genre",
+     "tier": "niche"
+    },
+    {
+     "name": "Stakes",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhetor",
+     "tier": "niche"
+    },
+    {
+     "name": "Telos",
+     "tier": "niche"
+    },
+    {
+     "name": "Mythos",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rhyme scheme",
+    "Meter",
+    "Stanza"
+   ]
+  },
+  {
+   "prompt": "Name a type of argument or reasoning.",
+   "topic": "Argument",
+   "answers": [
+    {
+     "name": "Deductive reasoning",
+     "tier": "broad",
+     "aliases": [
+      "deduction"
+     ]
+    },
+    {
+     "name": "Inductive reasoning",
+     "tier": "broad",
+     "aliases": [
+      "induction"
+     ]
+    },
+    {
+     "name": "Claim",
+     "tier": "broad"
+    },
+    {
+     "name": "Evidence",
+     "tier": "broad"
+    },
+    {
+     "name": "Counterargument",
+     "tier": "broad"
+    },
+    {
+     "name": "Syllogism",
+     "tier": "medium"
+    },
+    {
+     "name": "Rebuttal",
+     "tier": "medium"
+    },
+    {
+     "name": "Concession",
+     "tier": "medium"
+    },
+    {
+     "name": "Refutation",
+     "tier": "medium"
+    },
+    {
+     "name": "Warrant",
+     "tier": "medium"
+    },
+    {
+     "name": "Thesis",
+     "tier": "medium"
+    },
+    {
+     "name": "Enthymeme",
+     "tier": "niche"
+    },
+    {
+     "name": "Toulmin model",
+     "tier": "niche"
+    },
+    {
+     "name": "Rogerian argument",
+     "tier": "niche"
+    },
+    {
+     "name": "Classical argument",
+     "tier": "niche"
+    },
+    {
+     "name": "Abductive reasoning",
+     "tier": "niche"
+    },
+    {
+     "name": "Qualifier",
+     "tier": "niche"
+    },
+    {
+     "name": "Backing",
+     "tier": "niche"
+    },
+    {
+     "name": "Line of reasoning",
+     "tier": "niche"
+    },
+    {
+     "name": "Analogy",
+     "tier": "niche"
+    },
+    {
+     "name": "Causal argument",
+     "tier": "niche"
+    },
+    {
+     "name": "Proposal argument",
+     "tier": "niche"
+    },
+    {
+     "name": "Definition argument",
+     "tier": "niche"
+    },
+    {
+     "name": "Evaluation argument",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Haiku",
+    "Sonnet",
+    "Free verse"
+   ]
+  },
+  {
+   "prompt": "Name a logical fallacy.",
+   "topic": "Argument",
+   "answers": [
+    {
+     "name": "Ad hominem",
+     "tier": "broad"
+    },
+    {
+     "name": "Straw man",
+     "tier": "broad"
+    },
+    {
+     "name": "Slippery slope",
+     "tier": "broad"
+    },
+    {
+     "name": "Bandwagon",
+     "tier": "broad"
+    },
+    {
+     "name": "Red herring",
+     "tier": "broad"
+    },
+    {
+     "name": "False dilemma",
+     "tier": "medium",
+     "aliases": [
+      "either-or fallacy",
+      "false dichotomy"
+     ]
+    },
+    {
+     "name": "Circular reasoning",
+     "tier": "medium",
+     "aliases": [
+      "begging the question"
+     ]
+    },
+    {
+     "name": "Hasty generalization",
+     "tier": "medium"
+    },
+    {
+     "name": "Appeal to authority",
+     "tier": "medium"
+    },
+    {
+     "name": "Post hoc",
+     "tier": "medium",
+     "aliases": [
+      "post hoc ergo propter hoc"
+     ]
+    },
+    {
+     "name": "Tu quoque",
+     "tier": "niche"
+    },
+    {
+     "name": "Appeal to ignorance",
+     "tier": "niche"
+    },
+    {
+     "name": "Non sequitur",
+     "tier": "niche"
+    },
+    {
+     "name": "Genetic fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "No true Scotsman",
+     "tier": "niche"
+    },
+    {
+     "name": "Loaded question",
+     "tier": "niche"
+    },
+    {
+     "name": "Equivocation",
+     "tier": "niche"
+    },
+    {
+     "name": "Appeal to tradition",
+     "tier": "niche"
+    },
+    {
+     "name": "Appeal to nature",
+     "tier": "niche"
+    },
+    {
+     "name": "Sunk cost fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Texas sharpshooter",
+     "tier": "niche"
+    },
+    {
+     "name": "Composition fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Division fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Middle ground fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Gish gallop",
+     "tier": "niche"
+    },
+    {
+     "name": "Whataboutism",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ethos",
+    "Logos",
+    "Anaphora"
+   ]
+  },
+  {
+   "prompt": "Name a word that describes an author's tone.",
+   "topic": "Style",
+   "answers": [
+    {
+     "name": "Sarcastic",
+     "tier": "broad"
+    },
+    {
+     "name": "Serious",
+     "tier": "broad"
+    },
+    {
+     "name": "Humorous",
+     "tier": "broad"
+    },
+    {
+     "name": "Angry",
+     "tier": "broad"
+    },
+    {
+     "name": "Hopeful",
+     "tier": "broad"
+    },
+    {
+     "name": "Sad",
+     "tier": "broad"
+    },
+    {
+     "name": "Ironic",
+     "tier": "medium"
+    },
+    {
+     "name": "Nostalgic",
+     "tier": "medium"
+    },
+    {
+     "name": "Optimistic",
+     "tier": "medium"
+    },
+    {
+     "name": "Pessimistic",
+     "tier": "medium"
+    },
+    {
+     "name": "Formal",
+     "tier": "medium"
+    },
+    {
+     "name": "Informal",
+     "tier": "medium"
+    },
+    {
+     "name": "Critical",
+     "tier": "medium"
+    },
+    {
+     "name": "Sincere",
+     "tier": "medium"
+    },
+    {
+     "name": "Sardonic",
+     "tier": "niche"
+    },
+    {
+     "name": "Wry",
+     "tier": "niche"
+    },
+    {
+     "name": "Didactic",
+     "tier": "niche"
+    },
+    {
+     "name": "Indignant",
+     "tier": "niche"
+    },
+    {
+     "name": "Reverent",
+     "tier": "niche"
+    },
+    {
+     "name": "Condescending",
+     "tier": "niche"
+    },
+    {
+     "name": "Melancholy",
+     "tier": "niche"
+    },
+    {
+     "name": "Somber",
+     "tier": "niche"
+    },
+    {
+     "name": "Whimsical",
+     "tier": "niche"
+    },
+    {
+     "name": "Contemptuous",
+     "tier": "niche"
+    },
+    {
+     "name": "Ambivalent",
+     "tier": "niche"
+    },
+    {
+     "name": "Incredulous",
+     "tier": "niche"
+    },
+    {
+     "name": "Earnest",
+     "tier": "niche"
+    },
+    {
+     "name": "Cynical",
+     "tier": "niche"
+    },
+    {
+     "name": "Laudatory",
+     "tier": "niche"
+    },
+    {
+     "name": "Scathing",
+     "tier": "niche"
+    },
+    {
+     "name": "Elegiac",
+     "tier": "niche"
+    },
+    {
+     "name": "Urgent",
+     "tier": "niche"
+    },
+    {
+     "name": "Conciliatory",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Iambic",
+    "Trochaic",
+    "Anapestic"
+   ]
+  },
+  {
+   "prompt": "Name a type of sentence by structure or purpose.",
+   "topic": "Syntax",
+   "answers": [
+    {
+     "name": "Simple sentence",
+     "tier": "broad"
+    },
+    {
+     "name": "Compound sentence",
+     "tier": "broad"
+    },
+    {
+     "name": "Complex sentence",
+     "tier": "broad"
+    },
+    {
+     "name": "Question",
+     "tier": "broad",
+     "aliases": [
+      "interrogative"
+     ]
+    },
+    {
+     "name": "Compound-complex sentence",
+     "tier": "medium"
+    },
+    {
+     "name": "Declarative",
+     "tier": "medium"
+    },
+    {
+     "name": "Imperative",
+     "tier": "medium"
+    },
+    {
+     "name": "Exclamatory",
+     "tier": "medium"
+    },
+    {
+     "name": "Fragment",
+     "tier": "medium"
+    },
+    {
+     "name": "Run-on",
+     "tier": "medium"
+    },
+    {
+     "name": "Periodic sentence",
+     "tier": "niche"
+    },
+    {
+     "name": "Loose sentence",
+     "tier": "niche",
+     "aliases": [
+      "cumulative sentence"
+     ]
+    },
+    {
+     "name": "Balanced sentence",
+     "tier": "niche"
+    },
+    {
+     "name": "Parallel structure",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhetorical question",
+     "tier": "niche"
+    },
+    {
+     "name": "Comma splice",
+     "tier": "niche"
+    },
+    {
+     "name": "Telegraphic sentence",
+     "tier": "niche"
+    },
+    {
+     "name": "Inverted syntax",
+     "tier": "niche"
+    },
+    {
+     "name": "Antithetical sentence",
+     "tier": "niche"
+    },
+    {
+     "name": "Chiasmus",
+     "tier": "niche"
+    },
+    {
+     "name": "Asyndeton",
+     "tier": "niche"
+    },
+    {
+     "name": "Polysyndeton",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sonnet",
+    "Stanza",
+    "Couplet"
+   ]
+  },
+  {
+   "prompt": "Name a punctuation mark.",
+   "topic": "Mechanics",
+   "answers": [
+    {
+     "name": "Period",
+     "tier": "broad"
+    },
+    {
+     "name": "Comma",
+     "tier": "broad"
+    },
+    {
+     "name": "Question mark",
+     "tier": "broad"
+    },
+    {
+     "name": "Exclamation point",
+     "tier": "broad",
+     "aliases": [
+      "exclamation mark"
+     ]
+    },
+    {
+     "name": "Apostrophe",
+     "tier": "broad"
+    },
+    {
+     "name": "Semicolon",
+     "tier": "medium"
+    },
+    {
+     "name": "Colon",
+     "tier": "medium"
+    },
+    {
+     "name": "Quotation marks",
+     "tier": "medium"
+    },
+    {
+     "name": "Parentheses",
+     "tier": "medium"
+    },
+    {
+     "name": "Hyphen",
+     "tier": "medium"
+    },
+    {
+     "name": "Dash",
+     "tier": "medium"
+    },
+    {
+     "name": "Em dash",
+     "tier": "niche"
+    },
+    {
+     "name": "En dash",
+     "tier": "niche"
+    },
+    {
+     "name": "Ellipsis",
+     "tier": "niche"
+    },
+    {
+     "name": "Brackets",
+     "tier": "niche"
+    },
+    {
+     "name": "Slash",
+     "tier": "niche"
+    },
+    {
+     "name": "Interrobang",
+     "tier": "niche"
+    },
+    {
+     "name": "Guillemets",
+     "tier": "niche"
+    },
+    {
+     "name": "Asterisk",
+     "tier": "niche"
+    },
+    {
+     "name": "Braces",
+     "tier": "niche"
+    },
+    {
+     "name": "Pilcrow",
+     "tier": "niche"
+    },
+    {
+     "name": "Section sign",
+     "tier": "niche"
+    },
+    {
+     "name": "Interpunct",
+     "tier": "niche"
+    },
+    {
+     "name": "Tilde",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Emoji",
+    "Accent mark",
+    "Cedilla"
+   ]
+  },
+  {
+   "prompt": "Name a type of essay or nonfiction writing.",
+   "topic": "Genres of Nonfiction",
+   "answers": [
+    {
+     "name": "Argumentative essay",
+     "tier": "broad"
+    },
+    {
+     "name": "Persuasive essay",
+     "tier": "broad"
+    },
+    {
+     "name": "Narrative essay",
+     "tier": "broad"
+    },
+    {
+     "name": "Expository essay",
+     "tier": "broad"
+    },
+    {
+     "name": "Research paper",
+     "tier": "broad"
+    },
+    {
+     "name": "Rhetorical analysis",
+     "tier": "medium"
+    },
+    {
+     "name": "Synthesis essay",
+     "tier": "medium"
+    },
+    {
+     "name": "Compare and contrast essay",
+     "tier": "medium"
+    },
+    {
+     "name": "Cause and effect essay",
+     "tier": "medium"
+    },
+    {
+     "name": "Memoir",
+     "tier": "medium"
+    },
+    {
+     "name": "Op-ed",
+     "tier": "medium"
+    },
+    {
+     "name": "Speech",
+     "tier": "medium"
+    },
+    {
+     "name": "Personal essay",
+     "tier": "niche"
+    },
+    {
+     "name": "Satire",
+     "tier": "niche"
+    },
+    {
+     "name": "Manifesto",
+     "tier": "niche"
+    },
+    {
+     "name": "Editorial",
+     "tier": "niche"
+    },
+    {
+     "name": "Letter to the editor",
+     "tier": "niche"
+    },
+    {
+     "name": "Commencement address",
+     "tier": "niche"
+    },
+    {
+     "name": "Sermon",
+     "tier": "niche"
+    },
+    {
+     "name": "Elegy",
+     "tier": "niche"
+    },
+    {
+     "name": "Polemic",
+     "tier": "niche"
+    },
+    {
+     "name": "Treatise",
+     "tier": "niche"
+    },
+    {
+     "name": "Profile",
+     "tier": "niche"
+    },
+    {
+     "name": "Lyric essay",
+     "tier": "niche"
+    },
+    {
+     "name": "Personal statement",
+     "tier": "niche"
+    },
+    {
+     "name": "Annotated bibliography",
+     "tier": "niche"
+    },
+    {
+     "name": "Literature review",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sonnet",
+    "Villanelle",
+    "Epic poem"
+   ]
+  },
+  {
+   "prompt": "Name a famous American speech or address.",
+   "topic": "Historical Rhetoric",
+   "answers": [
+    {
+     "name": "I Have a Dream",
+     "tier": "broad"
+    },
+    {
+     "name": "Gettysburg Address",
+     "tier": "broad"
+    },
+    {
+     "name": "Inaugural address",
+     "tier": "broad",
+     "aliases": [
+      "JFK inaugural"
+     ]
+    },
+    {
+     "name": "Pearl Harbor speech",
+     "tier": "broad"
+    },
+    {
+     "name": "Ain't I a Woman",
+     "tier": "medium"
+    },
+    {
+     "name": "Give me liberty or give me death",
+     "tier": "medium"
+    },
+    {
+     "name": "A House Divided",
+     "tier": "medium"
+    },
+    {
+     "name": "Farewell Address",
+     "tier": "medium"
+    },
+    {
+     "name": "The Ballot or the Bullet",
+     "tier": "medium"
+    },
+    {
+     "name": "Day of Infamy",
+     "tier": "medium"
+    },
+    {
+     "name": "Second Inaugural Address",
+     "tier": "niche"
+    },
+    {
+     "name": "Four Freedoms",
+     "tier": "niche"
+    },
+    {
+     "name": "What to the Slave Is the Fourth of July",
+     "tier": "niche"
+    },
+    {
+     "name": "Cross of Gold",
+     "tier": "niche"
+    },
+    {
+     "name": "I've Been to the Mountaintop",
+     "tier": "niche"
+    },
+    {
+     "name": "Checkers speech",
+     "tier": "niche"
+    },
+    {
+     "name": "Tear down this wall",
+     "tier": "niche"
+    },
+    {
+     "name": "Challenger disaster speech",
+     "tier": "niche"
+    },
+    {
+     "name": "Ich bin ein Berliner",
+     "tier": "niche"
+    },
+    {
+     "name": "Women's Rights Are Human Rights",
+     "tier": "niche"
+    },
+    {
+     "name": "A More Perfect Union",
+     "tier": "niche"
+    },
+    {
+     "name": "Atlanta Exposition Address",
+     "tier": "niche"
+    },
+    {
+     "name": "Learning to Read",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "The Raven",
+    "Moby-Dick"
+   ]
+  },
+  {
+   "prompt": "Name an author of famous essays or nonfiction.",
+   "topic": "Authors of Nonfiction",
+   "answers": [
+    {
+     "name": "Ralph Waldo Emerson",
+     "tier": "broad",
+     "aliases": [
+      "Emerson"
+     ]
+    },
+    {
+     "name": "Henry David Thoreau",
+     "tier": "broad",
+     "aliases": [
+      "Thoreau"
+     ]
+    },
+    {
+     "name": "Martin Luther King Jr.",
+     "tier": "broad",
+     "aliases": [
+      "MLK"
+     ]
+    },
+    {
+     "name": "Frederick Douglass",
+     "tier": "broad",
+     "aliases": [
+      "Douglass"
+     ]
+    },
+    {
+     "name": "George Orwell",
+     "tier": "broad",
+     "aliases": [
+      "Orwell"
+     ]
+    },
+    {
+     "name": "James Baldwin",
+     "tier": "medium",
+     "aliases": [
+      "Baldwin"
+     ]
+    },
+    {
+     "name": "Joan Didion",
+     "tier": "medium",
+     "aliases": [
+      "Didion"
+     ]
+    },
+    {
+     "name": "Mark Twain",
+     "tier": "medium",
+     "aliases": [
+      "Twain"
+     ]
+    },
+    {
+     "name": "Virginia Woolf",
+     "tier": "medium",
+     "aliases": [
+      "Woolf"
+     ]
+    },
+    {
+     "name": "E.B. White",
+     "tier": "medium"
+    },
+    {
+     "name": "Jonathan Swift",
+     "tier": "medium",
+     "aliases": [
+      "Swift"
+     ]
+    },
+    {
+     "name": "Rachel Carson",
+     "tier": "medium",
+     "aliases": [
+      "Carson"
+     ]
+    },
+    {
+     "name": "Annie Dillard",
+     "tier": "niche",
+     "aliases": [
+      "Dillard"
+     ]
+    },
+    {
+     "name": "Zora Neale Hurston",
+     "tier": "niche",
+     "aliases": [
+      "Hurston"
+     ]
+    },
+    {
+     "name": "Michel de Montaigne",
+     "tier": "niche",
+     "aliases": [
+      "Montaigne"
+     ]
+    },
+    {
+     "name": "Francis Bacon",
+     "tier": "niche",
+     "aliases": [
+      "Bacon"
+     ]
+    },
+    {
+     "name": "Susan Sontag",
+     "tier": "niche",
+     "aliases": [
+      "Sontag"
+     ]
+    },
+    {
+     "name": "Ta-Nehisi Coates",
+     "tier": "niche",
+     "aliases": [
+      "Coates"
+     ]
+    },
+    {
+     "name": "Malcolm Gladwell",
+     "tier": "niche",
+     "aliases": [
+      "Gladwell"
+     ]
+    },
+    {
+     "name": "David Foster Wallace",
+     "tier": "niche"
+    },
+    {
+     "name": "Brent Staples",
+     "tier": "niche",
+     "aliases": [
+      "Staples"
+     ]
+    },
+    {
+     "name": "Richard Rodriguez",
+     "tier": "niche"
+    },
+    {
+     "name": "Mary Wollstonecraft",
+     "tier": "niche",
+     "aliases": [
+      "Wollstonecraft"
+     ]
+    },
+    {
+     "name": "Samuel Johnson",
+     "tier": "niche"
+    },
+    {
+     "name": "Gloria Anzaldua",
+     "tier": "niche",
+     "aliases": [
+      "Anzaldúa"
+     ]
+    },
+    {
+     "name": "bell hooks",
+     "tier": "niche"
+    },
+    {
+     "name": "Jamaica Kincaid",
+     "tier": "niche",
+     "aliases": [
+      "Kincaid"
+     ]
+    }
+   ],
+   "decoys": [
+    "Robert Frost",
+    "Emily Dickinson",
+    "Edgar Allan Poe"
+   ]
+  },
+  {
+   "prompt": "Name a part of a thesis-driven essay.",
+   "topic": "Composition",
+   "answers": [
+    {
+     "name": "Introduction",
+     "tier": "broad"
+    },
+    {
+     "name": "Thesis statement",
+     "tier": "broad",
+     "aliases": [
+      "thesis"
+     ]
+    },
+    {
+     "name": "Body paragraph",
+     "tier": "broad"
+    },
+    {
+     "name": "Conclusion",
+     "tier": "broad"
+    },
+    {
+     "name": "Topic sentence",
+     "tier": "broad"
+    },
+    {
+     "name": "Hook",
+     "tier": "medium"
+    },
+    {
+     "name": "Evidence",
+     "tier": "medium"
+    },
+    {
+     "name": "Commentary",
+     "tier": "medium"
+    },
+    {
+     "name": "Transition",
+     "tier": "medium"
+    },
+    {
+     "name": "Counterargument",
+     "tier": "medium"
+    },
+    {
+     "name": "Line of reasoning",
+     "tier": "medium"
+    },
+    {
+     "name": "Claim",
+     "tier": "niche"
+    },
+    {
+     "name": "Warrant",
+     "tier": "niche"
+    },
+    {
+     "name": "Concession",
+     "tier": "niche"
+    },
+    {
+     "name": "Rebuttal",
+     "tier": "niche"
+    },
+    {
+     "name": "Context",
+     "tier": "niche"
+    },
+    {
+     "name": "Lead-in",
+     "tier": "niche"
+    },
+    {
+     "name": "Embedded quotation",
+     "tier": "niche"
+    },
+    {
+     "name": "Citation",
+     "tier": "niche"
+    },
+    {
+     "name": "Signal phrase",
+     "tier": "niche"
+    },
+    {
+     "name": "Analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Sophistication point",
+     "tier": "niche"
+    },
+    {
+     "name": "Complexity",
+     "tier": "niche"
+    },
+    {
+     "name": "So what",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Exposition",
+    "Rising action",
+    "Climax of a plot"
+   ]
+  },
+  {
+   "prompt": "Name a transition word or phrase.",
+   "topic": "Composition",
+   "answers": [
+    {
+     "name": "However",
+     "tier": "broad"
+    },
+    {
+     "name": "Therefore",
+     "tier": "broad"
+    },
+    {
+     "name": "First",
+     "tier": "broad"
+    },
+    {
+     "name": "Finally",
+     "tier": "broad"
+    },
+    {
+     "name": "Also",
+     "tier": "broad"
+    },
+    {
+     "name": "Because",
+     "tier": "broad"
+    },
+    {
+     "name": "Furthermore",
+     "tier": "medium"
+    },
+    {
+     "name": "Moreover",
+     "tier": "medium"
+    },
+    {
+     "name": "In addition",
+     "tier": "medium"
+    },
+    {
+     "name": "Consequently",
+     "tier": "medium"
+    },
+    {
+     "name": "Meanwhile",
+     "tier": "medium"
+    },
+    {
+     "name": "Nevertheless",
+     "tier": "medium"
+    },
+    {
+     "name": "For example",
+     "tier": "medium"
+    },
+    {
+     "name": "Conversely",
+     "tier": "niche"
+    },
+    {
+     "name": "Notwithstanding",
+     "tier": "niche"
+    },
+    {
+     "name": "Accordingly",
+     "tier": "niche"
+    },
+    {
+     "name": "Subsequently",
+     "tier": "niche"
+    },
+    {
+     "name": "Hence",
+     "tier": "niche"
+    },
+    {
+     "name": "Thus",
+     "tier": "niche"
+    },
+    {
+     "name": "Likewise",
+     "tier": "niche"
+    },
+    {
+     "name": "Similarly",
+     "tier": "niche"
+    },
+    {
+     "name": "In contrast",
+     "tier": "niche"
+    },
+    {
+     "name": "On the other hand",
+     "tier": "niche"
+    },
+    {
+     "name": "To illustrate",
+     "tier": "niche"
+    },
+    {
+     "name": "Admittedly",
+     "tier": "niche"
+    },
+    {
+     "name": "Granted",
+     "tier": "niche"
+    },
+    {
+     "name": "Ultimately",
+     "tier": "niche"
+    },
+    {
+     "name": "Whereas",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Antecedent",
+    "Gerund",
+    "Participle"
+   ]
+  },
+  {
+   "prompt": "Name a figure of speech based on repetition.",
+   "topic": "Rhetoric",
+   "answers": [
+    {
+     "name": "Repetition",
+     "tier": "broad"
+    },
+    {
+     "name": "Alliteration",
+     "tier": "broad"
+    },
+    {
+     "name": "Anaphora",
+     "tier": "broad"
+    },
+    {
+     "name": "Rhyme",
+     "tier": "broad"
+    },
+    {
+     "name": "Epistrophe",
+     "tier": "medium"
+    },
+    {
+     "name": "Parallelism",
+     "tier": "medium"
+    },
+    {
+     "name": "Assonance",
+     "tier": "medium"
+    },
+    {
+     "name": "Consonance",
+     "tier": "medium"
+    },
+    {
+     "name": "Refrain",
+     "tier": "medium"
+    },
+    {
+     "name": "Anadiplosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Antimetabole",
+     "tier": "niche"
+    },
+    {
+     "name": "Chiasmus",
+     "tier": "niche"
+    },
+    {
+     "name": "Polyptoton",
+     "tier": "niche"
+    },
+    {
+     "name": "Symploce",
+     "tier": "niche"
+    },
+    {
+     "name": "Epanalepsis",
+     "tier": "niche"
+    },
+    {
+     "name": "Epizeuxis",
+     "tier": "niche"
+    },
+    {
+     "name": "Climax",
+     "tier": "niche",
+     "aliases": [
+      "gradatio"
+     ]
+    },
+    {
+     "name": "Diacope",
+     "tier": "niche"
+    },
+    {
+     "name": "Polysyndeton",
+     "tier": "niche"
+    },
+    {
+     "name": "Tricolon",
+     "tier": "niche"
+    },
+    {
+     "name": "Isocolon",
+     "tier": "niche"
+    },
+    {
+     "name": "Anaphora in a speech",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Metaphor",
+    "Simile",
+    "Hyperbole"
+   ]
+  },
+  {
+   "prompt": "Name a figure of speech based on comparison or substitution.",
+   "topic": "Rhetoric",
+   "answers": [
+    {
+     "name": "Metaphor",
+     "tier": "broad"
+    },
+    {
+     "name": "Simile",
+     "tier": "broad"
+    },
+    {
+     "name": "Personification",
+     "tier": "broad"
+    },
+    {
+     "name": "Analogy",
+     "tier": "broad"
+    },
+    {
+     "name": "Metonymy",
+     "tier": "medium"
+    },
+    {
+     "name": "Synecdoche",
+     "tier": "medium"
+    },
+    {
+     "name": "Allusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Extended metaphor",
+     "tier": "medium"
+    },
+    {
+     "name": "Hyperbole",
+     "tier": "medium"
+    },
+    {
+     "name": "Understatement",
+     "tier": "medium"
+    },
+    {
+     "name": "Litotes",
+     "tier": "niche"
+    },
+    {
+     "name": "Conceit",
+     "tier": "niche"
+    },
+    {
+     "name": "Apostrophe",
+     "tier": "niche"
+    },
+    {
+     "name": "Euphemism",
+     "tier": "niche"
+    },
+    {
+     "name": "Dysphemism",
+     "tier": "niche"
+    },
+    {
+     "name": "Kenning",
+     "tier": "niche"
+    },
+    {
+     "name": "Catachresis",
+     "tier": "niche"
+    },
+    {
+     "name": "Antonomasia",
+     "tier": "niche"
+    },
+    {
+     "name": "Periphrasis",
+     "tier": "niche"
+    },
+    {
+     "name": "Zeugma",
+     "tier": "niche"
+    },
+    {
+     "name": "Syllepsis",
+     "tier": "niche"
+    },
+    {
+     "name": "Transferred epithet",
+     "tier": "niche",
+     "aliases": [
+      "hypallage"
+     ]
+    },
+    {
+     "name": "Mixed metaphor",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Anaphora",
+    "Epistrophe",
+    "Asyndeton"
+   ]
+  },
+  {
+   "prompt": "Name a word that describes an author's diction.",
+   "topic": "Style",
+   "answers": [
+    {
+     "name": "Formal",
+     "tier": "broad"
+    },
+    {
+     "name": "Informal",
+     "tier": "broad"
+    },
+    {
+     "name": "Slang",
+     "tier": "broad"
+    },
+    {
+     "name": "Simple",
+     "tier": "broad"
+    },
+    {
+     "name": "Complex",
+     "tier": "broad"
+    },
+    {
+     "name": "Colloquial",
+     "tier": "medium"
+    },
+    {
+     "name": "Abstract",
+     "tier": "medium"
+    },
+    {
+     "name": "Concrete",
+     "tier": "medium"
+    },
+    {
+     "name": "Jargon",
+     "tier": "medium"
+    },
+    {
+     "name": "Archaic",
+     "tier": "medium"
+    },
+    {
+     "name": "Connotative",
+     "tier": "medium"
+    },
+    {
+     "name": "Denotative",
+     "tier": "medium"
+    },
+    {
+     "name": "Pedantic",
+     "tier": "niche"
+    },
+    {
+     "name": "Euphonious",
+     "tier": "niche"
+    },
+    {
+     "name": "Cacophonous",
+     "tier": "niche"
+    },
+    {
+     "name": "Monosyllabic",
+     "tier": "niche"
+    },
+    {
+     "name": "Polysyllabic",
+     "tier": "niche"
+    },
+    {
+     "name": "Vernacular",
+     "tier": "niche"
+    },
+    {
+     "name": "Esoteric",
+     "tier": "niche"
+    },
+    {
+     "name": "Ornate",
+     "tier": "niche"
+    },
+    {
+     "name": "Plain",
+     "tier": "niche"
+    },
+    {
+     "name": "Pretentious",
+     "tier": "niche"
+    },
+    {
+     "name": "Elevated",
+     "tier": "niche"
+    },
+    {
+     "name": "Clinical",
+     "tier": "niche"
+    },
+    {
+     "name": "Technical",
+     "tier": "niche"
+    },
+    {
+     "name": "Poetic",
+     "tier": "niche"
+    },
+    {
+     "name": "Latinate",
+     "tier": "niche"
+    },
+    {
+     "name": "Anglo-Saxon",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Iambic",
+    "Rhyme scheme",
+    "Enjambment"
+   ]
+  },
+  {
+   "prompt": "Name a word root, prefix or suffix from Latin or Greek.",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Pre",
+     "tier": "broad"
+    },
+    {
+     "name": "Un",
+     "tier": "broad"
+    },
+    {
+     "name": "Re",
+     "tier": "broad"
+    },
+    {
+     "name": "Bio",
+     "tier": "broad"
+    },
+    {
+     "name": "Tele",
+     "tier": "broad"
+    },
+    {
+     "name": "Auto",
+     "tier": "broad"
+    },
+    {
+     "name": "Graph",
+     "tier": "medium"
+    },
+    {
+     "name": "Phon",
+     "tier": "medium"
+    },
+    {
+     "name": "Port",
+     "tier": "medium"
+    },
+    {
+     "name": "Dict",
+     "tier": "medium"
+    },
+    {
+     "name": "Spect",
+     "tier": "medium"
+    },
+    {
+     "name": "Logy",
+     "tier": "medium"
+    },
+    {
+     "name": "Ology",
+     "tier": "medium"
+    },
+    {
+     "name": "Anti",
+     "tier": "medium"
+    },
+    {
+     "name": "Mal",
+     "tier": "niche"
+    },
+    {
+     "name": "Bene",
+     "tier": "niche"
+    },
+    {
+     "name": "Chron",
+     "tier": "niche"
+    },
+    {
+     "name": "Cred",
+     "tier": "niche"
+    },
+    {
+     "name": "Duc",
+     "tier": "niche"
+    },
+    {
+     "name": "Mis",
+     "tier": "niche"
+    },
+    {
+     "name": "Phil",
+     "tier": "niche"
+    },
+    {
+     "name": "Morph",
+     "tier": "niche"
+    },
+    {
+     "name": "Path",
+     "tier": "niche"
+    },
+    {
+     "name": "Ject",
+     "tier": "niche"
+    },
+    {
+     "name": "Scrib",
+     "tier": "niche",
+     "aliases": [
+      "script"
+     ]
+    },
+    {
+     "name": "Tract",
+     "tier": "niche"
+    },
+    {
+     "name": "Vert",
+     "tier": "niche"
+    },
+    {
+     "name": "Voc",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydr",
+     "tier": "niche"
+    },
+    {
+     "name": "Geo",
+     "tier": "niche"
+    },
+    {
+     "name": "Ambi",
+     "tier": "niche"
+    },
+    {
+     "name": "Circum",
+     "tier": "niche"
+    },
+    {
+     "name": "Omni",
+     "tier": "niche"
+    },
+    {
+     "name": "Poly",
+     "tier": "niche"
+    },
+    {
+     "name": "Neo",
+     "tier": "niche"
+    },
+    {
+     "name": "Pseudo",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ing",
+    "Ed",
+    "S plural"
+   ]
+  },
+  {
+   "prompt": "Name a word that means \"to criticize\" or its opposite.",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Criticize",
+     "tier": "broad"
+    },
+    {
+     "name": "Praise",
+     "tier": "broad"
+    },
+    {
+     "name": "Blame",
+     "tier": "broad"
+    },
+    {
+     "name": "Compliment",
+     "tier": "broad"
+    },
+    {
+     "name": "Condemn",
+     "tier": "medium"
+    },
+    {
+     "name": "Denounce",
+     "tier": "medium"
+    },
+    {
+     "name": "Commend",
+     "tier": "medium"
+    },
+    {
+     "name": "Applaud",
+     "tier": "medium"
+    },
+    {
+     "name": "Scold",
+     "tier": "medium"
+    },
+    {
+     "name": "Admire",
+     "tier": "medium"
+    },
+    {
+     "name": "Castigate",
+     "tier": "niche"
+    },
+    {
+     "name": "Berate",
+     "tier": "niche"
+    },
+    {
+     "name": "Excoriate",
+     "tier": "niche"
+    },
+    {
+     "name": "Lambaste",
+     "tier": "niche"
+    },
+    {
+     "name": "Reprimand",
+     "tier": "niche"
+    },
+    {
+     "name": "Censure",
+     "tier": "niche"
+    },
+    {
+     "name": "Chastise",
+     "tier": "niche"
+    },
+    {
+     "name": "Disparage",
+     "tier": "niche"
+    },
+    {
+     "name": "Deride",
+     "tier": "niche"
+    },
+    {
+     "name": "Laud",
+     "tier": "niche"
+    },
+    {
+     "name": "Extol",
+     "tier": "niche"
+    },
+    {
+     "name": "Exalt",
+     "tier": "niche"
+    },
+    {
+     "name": "Eulogize",
+     "tier": "niche"
+    },
+    {
+     "name": "Acclaim",
+     "tier": "niche"
+    },
+    {
+     "name": "Rebuke",
+     "tier": "niche"
+    },
+    {
+     "name": "Upbraid",
+     "tier": "niche"
+    },
+    {
+     "name": "Vilify",
+     "tier": "niche"
+    },
+    {
+     "name": "Admonish",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ambivalent",
+    "Ubiquitous",
+    "Ephemeral"
+   ]
+  },
+  {
+   "prompt": "Name a word that means \"brief\" or \"temporary.\"",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Short",
+     "tier": "broad"
+    },
+    {
+     "name": "Brief",
+     "tier": "broad"
+    },
+    {
+     "name": "Temporary",
+     "tier": "broad"
+    },
+    {
+     "name": "Quick",
+     "tier": "broad"
+    },
+    {
+     "name": "Fleeting",
+     "tier": "medium"
+    },
+    {
+     "name": "Momentary",
+     "tier": "medium"
+    },
+    {
+     "name": "Passing",
+     "tier": "medium"
+    },
+    {
+     "name": "Short-lived",
+     "tier": "medium"
+    },
+    {
+     "name": "Ephemeral",
+     "tier": "niche"
+    },
+    {
+     "name": "Transient",
+     "tier": "niche"
+    },
+    {
+     "name": "Transitory",
+     "tier": "niche"
+    },
+    {
+     "name": "Evanescent",
+     "tier": "niche"
+    },
+    {
+     "name": "Fugitive",
+     "tier": "niche"
+    },
+    {
+     "name": "Impermanent",
+     "tier": "niche"
+    },
+    {
+     "name": "Cursory",
+     "tier": "niche"
+    },
+    {
+     "name": "Terse",
+     "tier": "niche"
+    },
+    {
+     "name": "Laconic",
+     "tier": "niche"
+    },
+    {
+     "name": "Succinct",
+     "tier": "niche"
+    },
+    {
+     "name": "Concise",
+     "tier": "niche"
+    },
+    {
+     "name": "Pithy",
+     "tier": "niche"
+    },
+    {
+     "name": "Meteoric",
+     "tier": "niche"
+    },
+    {
+     "name": "Provisional",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Perennial",
+    "Eternal",
+    "Ubiquitous"
+   ]
+  },
+  {
+   "prompt": "Name a word that means \"stubborn\" or \"persistent.\"",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Stubborn",
+     "tier": "broad"
+    },
+    {
+     "name": "Persistent",
+     "tier": "broad"
+    },
+    {
+     "name": "Determined",
+     "tier": "broad"
+    },
+    {
+     "name": "Hardheaded",
+     "tier": "broad"
+    },
+    {
+     "name": "Obstinate",
+     "tier": "medium"
+    },
+    {
+     "name": "Tenacious",
+     "tier": "medium"
+    },
+    {
+     "name": "Relentless",
+     "tier": "medium"
+    },
+    {
+     "name": "Unyielding",
+     "tier": "medium"
+    },
+    {
+     "name": "Headstrong",
+     "tier": "medium"
+    },
+    {
+     "name": "Steadfast",
+     "tier": "medium"
+    },
+    {
+     "name": "Intransigent",
+     "tier": "niche"
+    },
+    {
+     "name": "Obdurate",
+     "tier": "niche"
+    },
+    {
+     "name": "Pertinacious",
+     "tier": "niche"
+    },
+    {
+     "name": "Recalcitrant",
+     "tier": "niche"
+    },
+    {
+     "name": "Mulish",
+     "tier": "niche"
+    },
+    {
+     "name": "Dogged",
+     "tier": "niche"
+    },
+    {
+     "name": "Indefatigable",
+     "tier": "niche"
+    },
+    {
+     "name": "Inflexible",
+     "tier": "niche"
+    },
+    {
+     "name": "Adamant",
+     "tier": "niche"
+    },
+    {
+     "name": "Intractable",
+     "tier": "niche"
+    },
+    {
+     "name": "Unwavering",
+     "tier": "niche"
+    },
+    {
+     "name": "Resolute",
+     "tier": "niche"
+    },
+    {
+     "name": "Perseverant",
+     "tier": "niche"
+    },
+    {
+     "name": "Refractory",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Docile",
+    "Pliant",
+    "Amenable"
+   ]
+  },
+  {
+   "prompt": "Name a word that means \"happy\" or \"joyful.\"",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Happy",
+     "tier": "broad"
+    },
+    {
+     "name": "Glad",
+     "tier": "broad"
+    },
+    {
+     "name": "Joyful",
+     "tier": "broad"
+    },
+    {
+     "name": "Cheerful",
+     "tier": "broad"
+    },
+    {
+     "name": "Excited",
+     "tier": "broad"
+    },
+    {
+     "name": "Delighted",
+     "tier": "medium"
+    },
+    {
+     "name": "Content",
+     "tier": "medium"
+    },
+    {
+     "name": "Elated",
+     "tier": "medium"
+    },
+    {
+     "name": "Thrilled",
+     "tier": "medium"
+    },
+    {
+     "name": "Pleased",
+     "tier": "medium"
+    },
+    {
+     "name": "Merry",
+     "tier": "medium"
+    },
+    {
+     "name": "Ebullient",
+     "tier": "niche"
+    },
+    {
+     "name": "Euphoric",
+     "tier": "niche"
+    },
+    {
+     "name": "Exuberant",
+     "tier": "niche"
+    },
+    {
+     "name": "Jubilant",
+     "tier": "niche"
+    },
+    {
+     "name": "Blithe",
+     "tier": "niche"
+    },
+    {
+     "name": "Buoyant",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecstatic",
+     "tier": "niche"
+    },
+    {
+     "name": "Exultant",
+     "tier": "niche"
+    },
+    {
+     "name": "Rapturous",
+     "tier": "niche"
+    },
+    {
+     "name": "Effervescent",
+     "tier": "niche"
+    },
+    {
+     "name": "Gleeful",
+     "tier": "niche"
+    },
+    {
+     "name": "Jocund",
+     "tier": "niche"
+    },
+    {
+     "name": "Sanguine",
+     "tier": "niche"
+    },
+    {
+     "name": "Beatific",
+     "tier": "niche"
+    },
+    {
+     "name": "Halcyon",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Morose",
+    "Lugubrious",
+    "Dour"
+   ]
+  },
+  {
+   "prompt": "Name a word that means \"talkative\" or \"quiet.\"",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Talkative",
+     "tier": "broad"
+    },
+    {
+     "name": "Quiet",
+     "tier": "broad"
+    },
+    {
+     "name": "Chatty",
+     "tier": "broad"
+    },
+    {
+     "name": "Shy",
+     "tier": "broad"
+    },
+    {
+     "name": "Silent",
+     "tier": "medium"
+    },
+    {
+     "name": "Wordy",
+     "tier": "medium"
+    },
+    {
+     "name": "Reserved",
+     "tier": "medium"
+    },
+    {
+     "name": "Outspoken",
+     "tier": "medium"
+    },
+    {
+     "name": "Gabby",
+     "tier": "medium"
+    },
+    {
+     "name": "Loquacious",
+     "tier": "niche"
+    },
+    {
+     "name": "Garrulous",
+     "tier": "niche"
+    },
+    {
+     "name": "Verbose",
+     "tier": "niche"
+    },
+    {
+     "name": "Voluble",
+     "tier": "niche"
+    },
+    {
+     "name": "Taciturn",
+     "tier": "niche"
+    },
+    {
+     "name": "Reticent",
+     "tier": "niche"
+    },
+    {
+     "name": "Laconic",
+     "tier": "niche"
+    },
+    {
+     "name": "Prolix",
+     "tier": "niche"
+    },
+    {
+     "name": "Effusive",
+     "tier": "niche"
+    },
+    {
+     "name": "Mum",
+     "tier": "niche"
+    },
+    {
+     "name": "Tight-lipped",
+     "tier": "niche"
+    },
+    {
+     "name": "Logorrheic",
+     "tier": "niche"
+    },
+    {
+     "name": "Glib",
+     "tier": "niche"
+    },
+    {
+     "name": "Terse",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ubiquitous",
+    "Gregarious",
+    "Placid"
+   ]
+  },
+  {
+   "prompt": "Name a word that means \"lazy\" or \"hardworking.\"",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Lazy",
+     "tier": "broad"
+    },
+    {
+     "name": "Hardworking",
+     "tier": "broad"
+    },
+    {
+     "name": "Busy",
+     "tier": "broad"
+    },
+    {
+     "name": "Idle",
+     "tier": "broad"
+    },
+    {
+     "name": "Diligent",
+     "tier": "medium"
+    },
+    {
+     "name": "Industrious",
+     "tier": "medium"
+    },
+    {
+     "name": "Sluggish",
+     "tier": "medium"
+    },
+    {
+     "name": "Productive",
+     "tier": "medium"
+    },
+    {
+     "name": "Indolent",
+     "tier": "niche"
+    },
+    {
+     "name": "Slothful",
+     "tier": "niche"
+    },
+    {
+     "name": "Lethargic",
+     "tier": "niche"
+    },
+    {
+     "name": "Torpid",
+     "tier": "niche"
+    },
+    {
+     "name": "Assiduous",
+     "tier": "niche"
+    },
+    {
+     "name": "Sedulous",
+     "tier": "niche"
+    },
+    {
+     "name": "Indefatigable",
+     "tier": "niche"
+    },
+    {
+     "name": "Languid",
+     "tier": "niche"
+    },
+    {
+     "name": "Listless",
+     "tier": "niche"
+    },
+    {
+     "name": "Inert",
+     "tier": "niche"
+    },
+    {
+     "name": "Lackadaisical",
+     "tier": "niche"
+    },
+    {
+     "name": "Conscientious",
+     "tier": "niche"
+    },
+    {
+     "name": "Laborious",
+     "tier": "niche"
+    },
+    {
+     "name": "Otiose",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ephemeral",
+    "Garrulous",
+    "Benevolent"
+   ]
+  },
+  {
+   "prompt": "Name a word that means \"kind\" or \"cruel.\"",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Kind",
+     "tier": "broad"
+    },
+    {
+     "name": "Mean",
+     "tier": "broad"
+    },
+    {
+     "name": "Nice",
+     "tier": "broad"
+    },
+    {
+     "name": "Cruel",
+     "tier": "broad"
+    },
+    {
+     "name": "Generous",
+     "tier": "broad"
+    },
+    {
+     "name": "Compassionate",
+     "tier": "medium"
+    },
+    {
+     "name": "Merciful",
+     "tier": "medium"
+    },
+    {
+     "name": "Harsh",
+     "tier": "medium"
+    },
+    {
+     "name": "Heartless",
+     "tier": "medium"
+    },
+    {
+     "name": "Charitable",
+     "tier": "medium"
+    },
+    {
+     "name": "Caring",
+     "tier": "medium"
+    },
+    {
+     "name": "Benevolent",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnanimous",
+     "tier": "niche"
+    },
+    {
+     "name": "Altruistic",
+     "tier": "niche"
+    },
+    {
+     "name": "Philanthropic",
+     "tier": "niche"
+    },
+    {
+     "name": "Munificent",
+     "tier": "niche"
+    },
+    {
+     "name": "Beneficent",
+     "tier": "niche"
+    },
+    {
+     "name": "Malevolent",
+     "tier": "niche"
+    },
+    {
+     "name": "Malicious",
+     "tier": "niche"
+    },
+    {
+     "name": "Callous",
+     "tier": "niche"
+    },
+    {
+     "name": "Sadistic",
+     "tier": "niche"
+    },
+    {
+     "name": "Vindictive",
+     "tier": "niche"
+    },
+    {
+     "name": "Spiteful",
+     "tier": "niche"
+    },
+    {
+     "name": "Ruthless",
+     "tier": "niche"
+    },
+    {
+     "name": "Draconian",
+     "tier": "niche"
+    },
+    {
+     "name": "Clement",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Taciturn",
+    "Ebullient",
+    "Cursory"
+   ]
+  },
+  {
+   "prompt": "Name a word that means \"confusing\" or \"clear.\"",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Confusing",
+     "tier": "broad"
+    },
+    {
+     "name": "Clear",
+     "tier": "broad"
+    },
+    {
+     "name": "Simple",
+     "tier": "broad"
+    },
+    {
+     "name": "Unclear",
+     "tier": "broad"
+    },
+    {
+     "name": "Puzzling",
+     "tier": "medium"
+    },
+    {
+     "name": "Vague",
+     "tier": "medium"
+    },
+    {
+     "name": "Obvious",
+     "tier": "medium"
+    },
+    {
+     "name": "Plain",
+     "tier": "medium"
+    },
+    {
+     "name": "Straightforward",
+     "tier": "medium"
+    },
+    {
+     "name": "Ambiguous",
+     "tier": "niche"
+    },
+    {
+     "name": "Obscure",
+     "tier": "niche"
+    },
+    {
+     "name": "Esoteric",
+     "tier": "niche"
+    },
+    {
+     "name": "Opaque",
+     "tier": "niche"
+    },
+    {
+     "name": "Abstruse",
+     "tier": "niche"
+    },
+    {
+     "name": "Convoluted",
+     "tier": "niche"
+    },
+    {
+     "name": "Enigmatic",
+     "tier": "niche"
+    },
+    {
+     "name": "Cryptic",
+     "tier": "niche"
+    },
+    {
+     "name": "Byzantine",
+     "tier": "niche"
+    },
+    {
+     "name": "Lucid",
+     "tier": "niche"
+    },
+    {
+     "name": "Perspicuous",
+     "tier": "niche"
+    },
+    {
+     "name": "Pellucid",
+     "tier": "niche"
+    },
+    {
+     "name": "Explicit",
+     "tier": "niche"
+    },
+    {
+     "name": "Equivocal",
+     "tier": "niche"
+    },
+    {
+     "name": "Nebulous",
+     "tier": "niche"
+    },
+    {
+     "name": "Arcane",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Garrulous",
+    "Benevolent",
+    "Indolent"
+   ]
+  },
+  {
+   "prompt": "Name a citation style or part of a source citation.",
+   "topic": "Research",
+   "answers": [
+    {
+     "name": "MLA",
+     "tier": "broad"
+    },
+    {
+     "name": "APA",
+     "tier": "broad"
+    },
+    {
+     "name": "Works Cited",
+     "tier": "broad"
+    },
+    {
+     "name": "Bibliography",
+     "tier": "broad"
+    },
+    {
+     "name": "Chicago style",
+     "tier": "medium"
+    },
+    {
+     "name": "In-text citation",
+     "tier": "medium"
+    },
+    {
+     "name": "Footnote",
+     "tier": "medium"
+    },
+    {
+     "name": "Endnote",
+     "tier": "medium"
+    },
+    {
+     "name": "Author",
+     "tier": "medium"
+    },
+    {
+     "name": "Title",
+     "tier": "medium"
+    },
+    {
+     "name": "Publisher",
+     "tier": "medium"
+    },
+    {
+     "name": "Parenthetical citation",
+     "tier": "niche"
+    },
+    {
+     "name": "Hanging indent",
+     "tier": "niche"
+    },
+    {
+     "name": "DOI",
+     "tier": "niche"
+    },
+    {
+     "name": "URL",
+     "tier": "niche"
+    },
+    {
+     "name": "Date accessed",
+     "tier": "niche"
+    },
+    {
+     "name": "Annotated bibliography",
+     "tier": "niche"
+    },
+    {
+     "name": "Turabian",
+     "tier": "niche"
+    },
+    {
+     "name": "Harvard style",
+     "tier": "niche"
+    },
+    {
+     "name": "IEEE",
+     "tier": "niche"
+    },
+    {
+     "name": "Container",
+     "tier": "niche"
+    },
+    {
+     "name": "Page number",
+     "tier": "niche"
+    },
+    {
+     "name": "Edition",
+     "tier": "niche"
+    },
+    {
+     "name": "Volume and issue",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thesis",
+    "Hook",
+    "Rebuttal"
+   ]
+  },
+  {
+   "prompt": "Name a type of source or a way to evaluate one.",
+   "topic": "Research",
+   "answers": [
+    {
+     "name": "Primary source",
+     "tier": "broad"
+    },
+    {
+     "name": "Secondary source",
+     "tier": "broad"
+    },
+    {
+     "name": "Credibility",
+     "tier": "broad"
+    },
+    {
+     "name": "Website",
+     "tier": "broad"
+    },
+    {
+     "name": "Book",
+     "tier": "broad"
+    },
+    {
+     "name": "Scholarly journal",
+     "tier": "medium"
+    },
+    {
+     "name": "Peer-reviewed article",
+     "tier": "medium"
+    },
+    {
+     "name": "Bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Database",
+     "tier": "medium"
+    },
+    {
+     "name": "Encyclopedia",
+     "tier": "medium"
+    },
+    {
+     "name": "Interview",
+     "tier": "medium"
+    },
+    {
+     "name": "Tertiary source",
+     "tier": "niche"
+    },
+    {
+     "name": "CRAAP test",
+     "tier": "niche"
+    },
+    {
+     "name": "Lateral reading",
+     "tier": "niche"
+    },
+    {
+     "name": "Currency",
+     "tier": "niche"
+    },
+    {
+     "name": "Relevance",
+     "tier": "niche"
+    },
+    {
+     "name": "Authority",
+     "tier": "niche"
+    },
+    {
+     "name": "Accuracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Purpose",
+     "tier": "niche"
+    },
+    {
+     "name": "Gray literature",
+     "tier": "niche"
+    },
+    {
+     "name": "Op-ed",
+     "tier": "niche"
+    },
+    {
+     "name": "Wire service",
+     "tier": "niche"
+    },
+    {
+     "name": "Press release",
+     "tier": "niche"
+    },
+    {
+     "name": "Abstract",
+     "tier": "niche"
+    },
+    {
+     "name": "Primary data",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rhyme",
+    "Meter",
+    "Stanza"
+   ]
+  },
+  {
+   "prompt": "Name a figure of speech that plays with meaning or contradiction.",
+   "topic": "Rhetoric",
+   "answers": [
+    {
+     "name": "Irony",
+     "tier": "broad"
+    },
+    {
+     "name": "Oxymoron",
+     "tier": "broad"
+    },
+    {
+     "name": "Paradox",
+     "tier": "broad"
+    },
+    {
+     "name": "Pun",
+     "tier": "broad"
+    },
+    {
+     "name": "Sarcasm",
+     "tier": "broad"
+    },
+    {
+     "name": "Verbal irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Situational irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Dramatic irony",
+     "tier": "medium"
+    },
+    {
+     "name": "Juxtaposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Antithesis",
+     "tier": "medium"
+    },
+    {
+     "name": "Understatement",
+     "tier": "medium"
+    },
+    {
+     "name": "Litotes",
+     "tier": "niche"
+    },
+    {
+     "name": "Double entendre",
+     "tier": "niche"
+    },
+    {
+     "name": "Malapropism",
+     "tier": "niche"
+    },
+    {
+     "name": "Zeugma",
+     "tier": "niche"
+    },
+    {
+     "name": "Paraprosdokian",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyperbaton",
+     "tier": "niche"
+    },
+    {
+     "name": "Meiosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Socratic irony",
+     "tier": "niche"
+    },
+    {
+     "name": "Cosmic irony",
+     "tier": "niche"
+    },
+    {
+     "name": "Bathos",
+     "tier": "niche"
+    },
+    {
+     "name": "Spoonerism",
+     "tier": "niche"
+    },
+    {
+     "name": "Auxesis",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Alliteration",
+    "Assonance",
+    "Anaphora"
+   ]
+  },
+  {
+   "prompt": "Name a commonly confused word pair.",
+   "topic": "Usage",
+   "answers": [
+    {
+     "name": "Their and there",
+     "tier": "broad"
+    },
+    {
+     "name": "Your and you're",
+     "tier": "broad"
+    },
+    {
+     "name": "Its and it's",
+     "tier": "broad"
+    },
+    {
+     "name": "To and too",
+     "tier": "broad"
+    },
+    {
+     "name": "Then and than",
+     "tier": "broad"
+    },
+    {
+     "name": "Affect and effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Accept and except",
+     "tier": "medium"
+    },
+    {
+     "name": "Lose and loose",
+     "tier": "medium"
+    },
+    {
+     "name": "Fewer and less",
+     "tier": "medium"
+    },
+    {
+     "name": "Who and whom",
+     "tier": "medium"
+    },
+    {
+     "name": "Lie and lay",
+     "tier": "medium"
+    },
+    {
+     "name": "Complement and compliment",
+     "tier": "niche"
+    },
+    {
+     "name": "Principal and principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Stationary and stationery",
+     "tier": "niche"
+    },
+    {
+     "name": "Elicit and illicit",
+     "tier": "niche"
+    },
+    {
+     "name": "Allusion and illusion",
+     "tier": "niche"
+    },
+    {
+     "name": "Imply and infer",
+     "tier": "niche"
+    },
+    {
+     "name": "Discreet and discrete",
+     "tier": "niche"
+    },
+    {
+     "name": "Farther and further",
+     "tier": "niche"
+    },
+    {
+     "name": "Ensure and insure",
+     "tier": "niche"
+    },
+    {
+     "name": "Capital and capitol",
+     "tier": "niche"
+    },
+    {
+     "name": "Emigrate and immigrate",
+     "tier": "niche"
+    },
+    {
+     "name": "Disinterested and uninterested",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ethos and logos",
+    "Simile and metaphor",
+    "Thesis and claim"
+   ]
+  },
+  {
+   "prompt": "Name a grammar error to avoid.",
+   "topic": "Usage",
+   "answers": [
+    {
+     "name": "Run-on sentence",
+     "tier": "broad"
+    },
+    {
+     "name": "Fragment",
+     "tier": "broad"
+    },
+    {
+     "name": "Comma splice",
+     "tier": "broad"
+    },
+    {
+     "name": "Spelling error",
+     "tier": "broad"
+    },
+    {
+     "name": "Double negative",
+     "tier": "broad"
+    },
+    {
+     "name": "Subject-verb agreement error",
+     "tier": "medium"
+    },
+    {
+     "name": "Pronoun-antecedent agreement error",
+     "tier": "medium"
+    },
+    {
+     "name": "Dangling modifier",
+     "tier": "medium"
+    },
+    {
+     "name": "Misplaced modifier",
+     "tier": "medium"
+    },
+    {
+     "name": "Shift in tense",
+     "tier": "medium"
+    },
+    {
+     "name": "Faulty parallelism",
+     "tier": "medium"
+    },
+    {
+     "name": "Vague pronoun reference",
+     "tier": "niche"
+    },
+    {
+     "name": "Split infinitive",
+     "tier": "niche"
+    },
+    {
+     "name": "Ending with a preposition",
+     "tier": "niche"
+    },
+    {
+     "name": "Squinting modifier",
+     "tier": "niche"
+    },
+    {
+     "name": "Faulty comparison",
+     "tier": "niche"
+    },
+    {
+     "name": "Mixed construction",
+     "tier": "niche"
+    },
+    {
+     "name": "Passive voice overuse",
+     "tier": "niche"
+    },
+    {
+     "name": "Wordiness",
+     "tier": "niche"
+    },
+    {
+     "name": "Redundancy",
+     "tier": "niche"
+    },
+    {
+     "name": "Apostrophe misuse",
+     "tier": "niche"
+    },
+    {
+     "name": "Unnecessary comma",
+     "tier": "niche"
+    },
+    {
+     "name": "Fused sentence",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thesis statement",
+    "Alliteration",
+    "Topic sentence"
+   ]
+  },
+  {
+   "prompt": "Name a type of phrase or clause.",
+   "topic": "Grammar",
+   "answers": [
+    {
+     "name": "Independent clause",
+     "tier": "broad"
+    },
+    {
+     "name": "Dependent clause",
+     "tier": "broad",
+     "aliases": [
+      "subordinate clause"
+     ]
+    },
+    {
+     "name": "Noun phrase",
+     "tier": "broad"
+    },
+    {
+     "name": "Prepositional phrase",
+     "tier": "broad"
+    },
+    {
+     "name": "Verb phrase",
+     "tier": "medium"
+    },
+    {
+     "name": "Adjective clause",
+     "tier": "medium",
+     "aliases": [
+      "relative clause"
+     ]
+    },
+    {
+     "name": "Adverb clause",
+     "tier": "medium"
+    },
+    {
+     "name": "Noun clause",
+     "tier": "medium"
+    },
+    {
+     "name": "Participial phrase",
+     "tier": "medium"
+    },
+    {
+     "name": "Gerund phrase",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinitive phrase",
+     "tier": "niche"
+    },
+    {
+     "name": "Appositive phrase",
+     "tier": "niche"
+    },
+    {
+     "name": "Absolute phrase",
+     "tier": "niche"
+    },
+    {
+     "name": "Restrictive clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Nonrestrictive clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Elliptical clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Main clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Conditional clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Adverbial phrase",
+     "tier": "niche"
+    },
+    {
+     "name": "Coordinate clause",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Stanza",
+    "Couplet",
+    "Refrain"
+   ]
+  },
+  {
+   "prompt": "Name a verb tense or mood in English.",
+   "topic": "Grammar",
+   "answers": [
+    {
+     "name": "Past",
+     "tier": "broad"
+    },
+    {
+     "name": "Present",
+     "tier": "broad"
+    },
+    {
+     "name": "Future",
+     "tier": "broad"
+    },
+    {
+     "name": "Past tense",
+     "tier": "broad"
+    },
+    {
+     "name": "Present tense",
+     "tier": "broad"
+    },
+    {
+     "name": "Present perfect",
+     "tier": "medium"
+    },
+    {
+     "name": "Past perfect",
+     "tier": "medium"
+    },
+    {
+     "name": "Future perfect",
+     "tier": "medium"
+    },
+    {
+     "name": "Present progressive",
+     "tier": "medium",
+     "aliases": [
+      "present continuous"
+     ]
+    },
+    {
+     "name": "Past progressive",
+     "tier": "medium"
+    },
+    {
+     "name": "Imperative mood",
+     "tier": "medium"
+    },
+    {
+     "name": "Future perfect progressive",
+     "tier": "niche"
+    },
+    {
+     "name": "Past perfect progressive",
+     "tier": "niche"
+    },
+    {
+     "name": "Present perfect progressive",
+     "tier": "niche"
+    },
+    {
+     "name": "Subjunctive mood",
+     "tier": "niche"
+    },
+    {
+     "name": "Indicative mood",
+     "tier": "niche"
+    },
+    {
+     "name": "Conditional mood",
+     "tier": "niche"
+    },
+    {
+     "name": "Simple past",
+     "tier": "niche"
+    },
+    {
+     "name": "Simple present",
+     "tier": "niche"
+    },
+    {
+     "name": "Habitual aspect",
+     "tier": "niche"
+    },
+    {
+     "name": "Interrogative mood",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Plural",
+    "Possessive",
+    "Gerund"
+   ]
+  },
+  {
+   "prompt": "Name a common English idiom.",
+   "topic": "Usage",
+   "answers": [
+    {
+     "name": "Break a leg",
+     "tier": "broad"
+    },
+    {
+     "name": "Piece of cake",
+     "tier": "broad"
+    },
+    {
+     "name": "Under the weather",
+     "tier": "broad"
+    },
+    {
+     "name": "Hit the books",
+     "tier": "broad"
+    },
+    {
+     "name": "Spill the beans",
+     "tier": "broad"
+    },
+    {
+     "name": "Bite the bullet",
+     "tier": "medium"
+    },
+    {
+     "name": "Cost an arm and a leg",
+     "tier": "medium"
+    },
+    {
+     "name": "Once in a blue moon",
+     "tier": "medium"
+    },
+    {
+     "name": "Let the cat out of the bag",
+     "tier": "medium"
+    },
+    {
+     "name": "The ball is in your court",
+     "tier": "medium"
+    },
+    {
+     "name": "Beat around the bush",
+     "tier": "medium"
+    },
+    {
+     "name": "Burn the midnight oil",
+     "tier": "niche"
+    },
+    {
+     "name": "Cut corners",
+     "tier": "niche"
+    },
+    {
+     "name": "Barking up the wrong tree",
+     "tier": "niche"
+    },
+    {
+     "name": "Kill two birds with one stone",
+     "tier": "niche"
+    },
+    {
+     "name": "Add insult to injury",
+     "tier": "niche"
+    },
+    {
+     "name": "Cry over spilled milk",
+     "tier": "niche"
+    },
+    {
+     "name": "Jump on the bandwagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Hit the nail on the head",
+     "tier": "niche"
+    },
+    {
+     "name": "Throw in the towel",
+     "tier": "niche"
+    },
+    {
+     "name": "Bite off more than you can chew",
+     "tier": "niche"
+    },
+    {
+     "name": "Steal someone's thunder",
+     "tier": "niche"
+    },
+    {
+     "name": "Red herring",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ethos",
+    "Syllogism",
+    "Anaphora"
+   ]
+  },
+  {
+   "prompt": "Name a strategy for analyzing a visual argument.",
+   "topic": "Visual Rhetoric",
+   "answers": [
+    {
+     "name": "Color",
+     "tier": "broad"
+    },
+    {
+     "name": "Image",
+     "tier": "broad"
+    },
+    {
+     "name": "Text",
+     "tier": "broad"
+    },
+    {
+     "name": "Audience",
+     "tier": "broad"
+    },
+    {
+     "name": "Layout",
+     "tier": "broad"
+    },
+    {
+     "name": "Composition",
+     "tier": "medium"
+    },
+    {
+     "name": "Font",
+     "tier": "medium",
+     "aliases": [
+      "typography"
+     ]
+    },
+    {
+     "name": "Symbolism",
+     "tier": "medium"
+    },
+    {
+     "name": "Caption",
+     "tier": "medium"
+    },
+    {
+     "name": "Point of view",
+     "tier": "medium"
+    },
+    {
+     "name": "Contrast",
+     "tier": "medium"
+    },
+    {
+     "name": "Visual hierarchy",
+     "tier": "niche"
+    },
+    {
+     "name": "Rule of thirds",
+     "tier": "niche"
+    },
+    {
+     "name": "Juxtaposition",
+     "tier": "niche"
+    },
+    {
+     "name": "White space",
+     "tier": "niche"
+    },
+    {
+     "name": "Focal point",
+     "tier": "niche"
+    },
+    {
+     "name": "Iconography",
+     "tier": "niche"
+    },
+    {
+     "name": "Framing",
+     "tier": "niche"
+    },
+    {
+     "name": "Lighting",
+     "tier": "niche"
+    },
+    {
+     "name": "Gaze",
+     "tier": "niche"
+    },
+    {
+     "name": "Logo placement",
+     "tier": "niche"
+    },
+    {
+     "name": "Visual metaphor",
+     "tier": "niche"
+    },
+    {
+     "name": "Cropping",
+     "tier": "niche"
+    },
+    {
+     "name": "Camera angle",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Iambic meter",
+    "Rhyme scheme",
+    "Stanza"
+   ]
+  },
+  {
+   "prompt": "Name a satirical work or satirist.",
+   "topic": "Satire",
+   "answers": [
+    {
+     "name": "A Modest Proposal",
+     "tier": "broad"
+    },
+    {
+     "name": "Jonathan Swift",
+     "tier": "broad",
+     "aliases": [
+      "Swift"
+     ]
+    },
+    {
+     "name": "The Onion",
+     "tier": "broad"
+    },
+    {
+     "name": "Saturday Night Live",
+     "tier": "broad",
+     "aliases": [
+      "SNL"
+     ]
+    },
+    {
+     "name": "Gulliver's Travels",
+     "tier": "medium"
+    },
+    {
+     "name": "Animal Farm",
+     "tier": "medium"
+    },
+    {
+     "name": "Mark Twain",
+     "tier": "medium"
+    },
+    {
+     "name": "Candide",
+     "tier": "medium"
+    },
+    {
+     "name": "Voltaire",
+     "tier": "medium"
+    },
+    {
+     "name": "The Daily Show",
+     "tier": "medium"
+    },
+    {
+     "name": "Catch-22",
+     "tier": "medium"
+    },
+    {
+     "name": "Horace",
+     "tier": "niche"
+    },
+    {
+     "name": "Juvenal",
+     "tier": "niche"
+    },
+    {
+     "name": "Aristophanes",
+     "tier": "niche"
+    },
+    {
+     "name": "Dr. Strangelove",
+     "tier": "niche"
+    },
+    {
+     "name": "Don Quixote",
+     "tier": "niche"
+    },
+    {
+     "name": "The Rape of the Lock",
+     "tier": "niche"
+    },
+    {
+     "name": "Alexander Pope",
+     "tier": "niche"
+    },
+    {
+     "name": "Brave New World",
+     "tier": "niche"
+    },
+    {
+     "name": "Kurt Vonnegut",
+     "tier": "niche",
+     "aliases": [
+      "Vonnegut"
+     ]
+    },
+    {
+     "name": "Ambrose Bierce",
+     "tier": "niche"
+    },
+    {
+     "name": "H.L. Mencken",
+     "tier": "niche"
+    },
+    {
+     "name": "Stephen Colbert",
+     "tier": "niche"
+    },
+    {
+     "name": "Dorothy Parker",
+     "tier": "niche"
+    },
+    {
+     "name": "The Importance of Being Earnest",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "The Iliad",
+    "Beowulf",
+    "Paradise Lost"
+   ]
+  },
+  {
+   "prompt": "Name a type of satire or comedic technique.",
+   "topic": "Satire",
+   "answers": [
+    {
+     "name": "Irony",
+     "tier": "broad"
+    },
+    {
+     "name": "Exaggeration",
+     "tier": "broad",
+     "aliases": [
+      "hyperbole"
+     ]
+    },
+    {
+     "name": "Parody",
+     "tier": "broad"
+    },
+    {
+     "name": "Sarcasm",
+     "tier": "broad"
+    },
+    {
+     "name": "Horatian satire",
+     "tier": "medium"
+    },
+    {
+     "name": "Juvenalian satire",
+     "tier": "medium"
+    },
+    {
+     "name": "Caricature",
+     "tier": "medium"
+    },
+    {
+     "name": "Burlesque",
+     "tier": "medium"
+    },
+    {
+     "name": "Understatement",
+     "tier": "medium"
+    },
+    {
+     "name": "Mockery",
+     "tier": "medium"
+    },
+    {
+     "name": "Menippean satire",
+     "tier": "niche"
+    },
+    {
+     "name": "Lampoon",
+     "tier": "niche"
+    },
+    {
+     "name": "Travesty",
+     "tier": "niche"
+    },
+    {
+     "name": "Reductio ad absurdum",
+     "tier": "niche"
+    },
+    {
+     "name": "Invective",
+     "tier": "niche"
+    },
+    {
+     "name": "Mock-epic",
+     "tier": "niche"
+    },
+    {
+     "name": "Mock-heroic",
+     "tier": "niche"
+    },
+    {
+     "name": "Pastiche",
+     "tier": "niche"
+    },
+    {
+     "name": "Deadpan",
+     "tier": "niche"
+    },
+    {
+     "name": "Incongruity",
+     "tier": "niche"
+    },
+    {
+     "name": "Bathos",
+     "tier": "niche"
+    },
+    {
+     "name": "Wit",
+     "tier": "niche"
+    },
+    {
+     "name": "Farce",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Elegy",
+    "Ode",
+    "Epic simile"
+   ]
+  },
+  {
+   "prompt": "Name a coordinating or subordinating conjunction.",
+   "topic": "Grammar",
+   "answers": [
+    {
+     "name": "And",
+     "tier": "broad"
+    },
+    {
+     "name": "But",
+     "tier": "broad"
+    },
+    {
+     "name": "Or",
+     "tier": "broad"
+    },
+    {
+     "name": "So",
+     "tier": "broad"
+    },
+    {
+     "name": "Because",
+     "tier": "broad"
+    },
+    {
+     "name": "For",
+     "tier": "medium"
+    },
+    {
+     "name": "Nor",
+     "tier": "medium"
+    },
+    {
+     "name": "Yet",
+     "tier": "medium"
+    },
+    {
+     "name": "Although",
+     "tier": "medium"
+    },
+    {
+     "name": "Since",
+     "tier": "medium"
+    },
+    {
+     "name": "While",
+     "tier": "medium"
+    },
+    {
+     "name": "If",
+     "tier": "medium"
+    },
+    {
+     "name": "Whereas",
+     "tier": "niche"
+    },
+    {
+     "name": "Unless",
+     "tier": "niche"
+    },
+    {
+     "name": "Though",
+     "tier": "niche"
+    },
+    {
+     "name": "Until",
+     "tier": "niche"
+    },
+    {
+     "name": "Whenever",
+     "tier": "niche"
+    },
+    {
+     "name": "Wherever",
+     "tier": "niche"
+    },
+    {
+     "name": "Provided that",
+     "tier": "niche"
+    },
+    {
+     "name": "Even though",
+     "tier": "niche"
+    },
+    {
+     "name": "As long as",
+     "tier": "niche"
+    },
+    {
+     "name": "In order that",
+     "tier": "niche"
+    },
+    {
+     "name": "Once",
+     "tier": "niche"
+    },
+    {
+     "name": "Lest",
+     "tier": "niche"
+    },
+    {
+     "name": "Insofar as",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "However",
+    "Therefore",
+    "Moreover"
+   ]
+  },
+  {
+   "prompt": "Name a strategy for writing a strong introduction.",
+   "topic": "Composition",
+   "answers": [
+    {
+     "name": "Hook",
+     "tier": "broad"
+    },
+    {
+     "name": "Question",
+     "tier": "broad"
+    },
+    {
+     "name": "Quote",
+     "tier": "broad"
+    },
+    {
+     "name": "Thesis",
+     "tier": "broad"
+    },
+    {
+     "name": "Statistic",
+     "tier": "broad"
+    },
+    {
+     "name": "Anecdote",
+     "tier": "medium"
+    },
+    {
+     "name": "Background information",
+     "tier": "medium"
+    },
+    {
+     "name": "Context",
+     "tier": "medium"
+    },
+    {
+     "name": "Startling fact",
+     "tier": "medium"
+    },
+    {
+     "name": "Definition",
+     "tier": "medium"
+    },
+    {
+     "name": "Funnel structure",
+     "tier": "niche"
+    },
+    {
+     "name": "In medias res",
+     "tier": "niche"
+    },
+    {
+     "name": "Analogy",
+     "tier": "niche"
+    },
+    {
+     "name": "Counterintuitive claim",
+     "tier": "niche"
+    },
+    {
+     "name": "Vivid scene",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhetorical question",
+     "tier": "niche"
+    },
+    {
+     "name": "Contrast",
+     "tier": "niche"
+    },
+    {
+     "name": "Historical context",
+     "tier": "niche"
+    },
+    {
+     "name": "Bold claim",
+     "tier": "niche"
+    },
+    {
+     "name": "Roadmap",
+     "tier": "niche"
+    },
+    {
+     "name": "Problem-solution framing",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Works cited",
+    "Footnote",
+    "Appendix"
+   ]
+  },
+  {
+   "prompt": "Name an organizational pattern for writing.",
+   "topic": "Composition",
+   "answers": [
+    {
+     "name": "Chronological order",
+     "tier": "broad"
+    },
+    {
+     "name": "Compare and contrast",
+     "tier": "broad"
+    },
+    {
+     "name": "Cause and effect",
+     "tier": "broad"
+    },
+    {
+     "name": "Problem and solution",
+     "tier": "broad"
+    },
+    {
+     "name": "Order of importance",
+     "tier": "medium"
+    },
+    {
+     "name": "Spatial order",
+     "tier": "medium"
+    },
+    {
+     "name": "Classification",
+     "tier": "medium"
+    },
+    {
+     "name": "Definition",
+     "tier": "medium"
+    },
+    {
+     "name": "Narration",
+     "tier": "medium"
+    },
+    {
+     "name": "Description",
+     "tier": "medium"
+    },
+    {
+     "name": "Process analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Inductive order",
+     "tier": "niche"
+    },
+    {
+     "name": "Deductive order",
+     "tier": "niche"
+    },
+    {
+     "name": "Point-by-point",
+     "tier": "niche"
+    },
+    {
+     "name": "Block method",
+     "tier": "niche"
+    },
+    {
+     "name": "Climactic order",
+     "tier": "niche"
+    },
+    {
+     "name": "General to specific",
+     "tier": "niche"
+    },
+    {
+     "name": "Specific to general",
+     "tier": "niche"
+    },
+    {
+     "name": "Exemplification",
+     "tier": "niche"
+    },
+    {
+     "name": "Division",
+     "tier": "niche"
+    },
+    {
+     "name": "Monroe's motivated sequence",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Iambic pentameter",
+    "ABAB rhyme",
+    "Free verse"
+   ]
+  },
+  {
+   "prompt": "Name an English word borrowed from another language.",
+   "topic": "History of English",
+   "answers": [
+    {
+     "name": "Pizza",
+     "tier": "broad"
+    },
+    {
+     "name": "Taco",
+     "tier": "broad"
+    },
+    {
+     "name": "Ballet",
+     "tier": "broad"
+    },
+    {
+     "name": "Kindergarten",
+     "tier": "broad"
+    },
+    {
+     "name": "Karate",
+     "tier": "broad"
+    },
+    {
+     "name": "Safari",
+     "tier": "medium"
+    },
+    {
+     "name": "Tsunami",
+     "tier": "medium"
+    },
+    {
+     "name": "Algebra",
+     "tier": "medium"
+    },
+    {
+     "name": "Ketchup",
+     "tier": "medium"
+    },
+    {
+     "name": "Bungalow",
+     "tier": "medium"
+    },
+    {
+     "name": "Shampoo",
+     "tier": "medium"
+    },
+    {
+     "name": "Café",
+     "tier": "medium",
+     "aliases": [
+      "cafe"
+     ]
+    },
+    {
+     "name": "Schadenfreude",
+     "tier": "niche"
+    },
+    {
+     "name": "Zeitgeist",
+     "tier": "niche"
+    },
+    {
+     "name": "Déjà vu",
+     "tier": "niche",
+     "aliases": [
+      "deja vu"
+     ]
+    },
+    {
+     "name": "Ennui",
+     "tier": "niche"
+    },
+    {
+     "name": "Juggernaut",
+     "tier": "niche"
+    },
+    {
+     "name": "Avatar",
+     "tier": "niche"
+    },
+    {
+     "name": "Pajamas",
+     "tier": "niche"
+    },
+    {
+     "name": "Tycoon",
+     "tier": "niche"
+    },
+    {
+     "name": "Kayak",
+     "tier": "niche"
+    },
+    {
+     "name": "Moccasin",
+     "tier": "niche"
+    },
+    {
+     "name": "Boondocks",
+     "tier": "niche"
+    },
+    {
+     "name": "Hammock",
+     "tier": "niche"
+    },
+    {
+     "name": "Hurricane",
+     "tier": "niche"
+    },
+    {
+     "name": "Coffee",
+     "tier": "niche"
+    },
+    {
+     "name": "Alcohol",
+     "tier": "niche"
+    },
+    {
+     "name": "Robot",
+     "tier": "niche"
+    },
+    {
+     "name": "Sauna",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "House",
+    "Water",
+    "Bread",
+    "Mother"
+   ]
+  },
+  {
+   "prompt": "Name a feature of a rhetorical analysis essay.",
+   "topic": "Rhetorical Analysis",
+   "answers": [
+    {
+     "name": "Thesis",
+     "tier": "broad"
+    },
+    {
+     "name": "Rhetorical choices",
+     "tier": "broad"
+    },
+    {
+     "name": "Purpose",
+     "tier": "broad"
+    },
+    {
+     "name": "Audience",
+     "tier": "broad"
+    },
+    {
+     "name": "Evidence",
+     "tier": "broad"
+    },
+    {
+     "name": "Commentary",
+     "tier": "medium"
+    },
+    {
+     "name": "Speaker",
+     "tier": "medium"
+    },
+    {
+     "name": "Context",
+     "tier": "medium"
+    },
+    {
+     "name": "Line of reasoning",
+     "tier": "medium"
+    },
+    {
+     "name": "Strong verbs",
+     "tier": "medium"
+    },
+    {
+     "name": "Exigence",
+     "tier": "niche"
+    },
+    {
+     "name": "Shifts in tone",
+     "tier": "niche"
+    },
+    {
+     "name": "Effect on audience",
+     "tier": "niche"
+    },
+    {
+     "name": "Precise verbs like emphasizes or underscores",
+     "tier": "niche"
+    },
+    {
+     "name": "Analysis over summary",
+     "tier": "niche"
+    },
+    {
+     "name": "Chronological organization",
+     "tier": "niche"
+    },
+    {
+     "name": "Embedded quotations",
+     "tier": "niche"
+    },
+    {
+     "name": "Situating the text",
+     "tier": "niche"
+    },
+    {
+     "name": "Sophistication",
+     "tier": "niche"
+    },
+    {
+     "name": "Tension in the text",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Plot summary only",
+    "Rhyme scheme",
+    "Meter count"
+   ]
+  },
+  {
+   "prompt": "Name a strong verb to describe what an author does.",
+   "topic": "Rhetorical Analysis",
+   "answers": [
+    {
+     "name": "Argues",
+     "tier": "broad"
+    },
+    {
+     "name": "Shows",
+     "tier": "broad"
+    },
+    {
+     "name": "Explains",
+     "tier": "broad"
+    },
+    {
+     "name": "Describes",
+     "tier": "broad"
+    },
+    {
+     "name": "Uses",
+     "tier": "broad"
+    },
+    {
+     "name": "Emphasizes",
+     "tier": "medium"
+    },
+    {
+     "name": "Illustrates",
+     "tier": "medium"
+    },
+    {
+     "name": "Suggests",
+     "tier": "medium"
+    },
+    {
+     "name": "Highlights",
+     "tier": "medium"
+    },
+    {
+     "name": "Reveals",
+     "tier": "medium"
+    },
+    {
+     "name": "Critiques",
+     "tier": "medium"
+    },
+    {
+     "name": "Contrasts",
+     "tier": "medium"
+    },
+    {
+     "name": "Underscores",
+     "tier": "niche"
+    },
+    {
+     "name": "Juxtaposes",
+     "tier": "niche"
+    },
+    {
+     "name": "Evokes",
+     "tier": "niche"
+    },
+    {
+     "name": "Elucidates",
+     "tier": "niche"
+    },
+    {
+     "name": "Refutes",
+     "tier": "niche"
+    },
+    {
+     "name": "Concedes",
+     "tier": "niche"
+    },
+    {
+     "name": "Interrogates",
+     "tier": "niche"
+    },
+    {
+     "name": "Satirizes",
+     "tier": "niche"
+    },
+    {
+     "name": "Lampoons",
+     "tier": "niche"
+    },
+    {
+     "name": "Implores",
+     "tier": "niche"
+    },
+    {
+     "name": "Bolsters",
+     "tier": "niche"
+    },
+    {
+     "name": "Undermines",
+     "tier": "niche"
+    },
+    {
+     "name": "Exposes",
+     "tier": "niche"
+    },
+    {
+     "name": "Foreshadows",
+     "tier": "niche"
+    },
+    {
+     "name": "Characterizes",
+     "tier": "niche"
+    },
+    {
+     "name": "Establishes",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Is",
+    "Has",
+    "Gets"
+   ]
+  },
+  {
+   "prompt": "Name a word for someone who uses words skillfully or deceptively.",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Speaker",
+     "tier": "broad"
+    },
+    {
+     "name": "Orator",
+     "tier": "broad"
+    },
+    {
+     "name": "Writer",
+     "tier": "broad"
+    },
+    {
+     "name": "Liar",
+     "tier": "broad"
+    },
+    {
+     "name": "Rhetorician",
+     "tier": "medium"
+    },
+    {
+     "name": "Wordsmith",
+     "tier": "medium"
+    },
+    {
+     "name": "Debater",
+     "tier": "medium"
+    },
+    {
+     "name": "Propagandist",
+     "tier": "medium"
+    },
+    {
+     "name": "Demagogue",
+     "tier": "medium"
+    },
+    {
+     "name": "Spin doctor",
+     "tier": "medium"
+    },
+    {
+     "name": "Sophist",
+     "tier": "niche"
+    },
+    {
+     "name": "Pedant",
+     "tier": "niche"
+    },
+    {
+     "name": "Polemicist",
+     "tier": "niche"
+    },
+    {
+     "name": "Pundit",
+     "tier": "niche"
+    },
+    {
+     "name": "Raconteur",
+     "tier": "niche"
+    },
+    {
+     "name": "Wit",
+     "tier": "niche"
+    },
+    {
+     "name": "Logophile",
+     "tier": "niche"
+    },
+    {
+     "name": "Grandiloquent speaker",
+     "tier": "niche"
+    },
+    {
+     "name": "Casuist",
+     "tier": "niche"
+    },
+    {
+     "name": "Charlatan",
+     "tier": "niche"
+    },
+    {
+     "name": "Lexicographer",
+     "tier": "niche"
+    },
+    {
+     "name": "Bard",
+     "tier": "niche"
+    },
+    {
+     "name": "Pamphleteer",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Protagonist",
+    "Antagonist",
+    "Foil"
+   ]
+  },
+  {
+   "prompt": "Name a technique used in propaganda or advertising.",
+   "topic": "Argument",
+   "answers": [
+    {
+     "name": "Bandwagon",
+     "tier": "broad"
+    },
+    {
+     "name": "Testimonial",
+     "tier": "broad"
+    },
+    {
+     "name": "Fear",
+     "tier": "broad",
+     "aliases": [
+      "fear appeal"
+     ]
+    },
+    {
+     "name": "Glittering generalities",
+     "tier": "broad"
+    },
+    {
+     "name": "Celebrity endorsement",
+     "tier": "broad"
+    },
+    {
+     "name": "Name-calling",
+     "tier": "medium"
+    },
+    {
+     "name": "Plain folks",
+     "tier": "medium"
+    },
+    {
+     "name": "Transfer",
+     "tier": "medium"
+    },
+    {
+     "name": "Card stacking",
+     "tier": "medium"
+    },
+    {
+     "name": "Repetition",
+     "tier": "medium"
+    },
+    {
+     "name": "Emotional appeal",
+     "tier": "medium"
+    },
+    {
+     "name": "Snob appeal",
+     "tier": "niche"
+    },
+    {
+     "name": "Scapegoating",
+     "tier": "niche"
+    },
+    {
+     "name": "Euphemism",
+     "tier": "niche"
+    },
+    {
+     "name": "Big lie",
+     "tier": "niche"
+    },
+    {
+     "name": "Loaded language",
+     "tier": "niche"
+    },
+    {
+     "name": "Ad nauseam",
+     "tier": "niche"
+    },
+    {
+     "name": "Appeal to fear",
+     "tier": "niche"
+    },
+    {
+     "name": "Whataboutism",
+     "tier": "niche"
+    },
+    {
+     "name": "False authority",
+     "tier": "niche"
+    },
+    {
+     "name": "Weasel words",
+     "tier": "niche"
+    },
+    {
+     "name": "Dog whistle",
+     "tier": "niche"
+    },
+    {
+     "name": "Doublespeak",
+     "tier": "niche"
+    },
+    {
+     "name": "Black-and-white thinking",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Footnote",
+    "Thesis statement",
+    "MLA heading"
+   ]
+  },
+  {
+   "prompt": "Name a word that means \"to make worse\" or \"to make better.\"",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Worsen",
+     "tier": "broad"
+    },
+    {
+     "name": "Improve",
+     "tier": "broad"
+    },
+    {
+     "name": "Help",
+     "tier": "broad"
+    },
+    {
+     "name": "Hurt",
+     "tier": "broad"
+    },
+    {
+     "name": "Fix",
+     "tier": "broad"
+    },
+    {
+     "name": "Aggravate",
+     "tier": "medium"
+    },
+    {
+     "name": "Enhance",
+     "tier": "medium"
+    },
+    {
+     "name": "Repair",
+     "tier": "medium"
+    },
+    {
+     "name": "Damage",
+     "tier": "medium"
+    },
+    {
+     "name": "Weaken",
+     "tier": "medium"
+    },
+    {
+     "name": "Strengthen",
+     "tier": "medium"
+    },
+    {
+     "name": "Exacerbate",
+     "tier": "niche"
+    },
+    {
+     "name": "Ameliorate",
+     "tier": "niche"
+    },
+    {
+     "name": "Mitigate",
+     "tier": "niche"
+    },
+    {
+     "name": "Alleviate",
+     "tier": "niche"
+    },
+    {
+     "name": "Assuage",
+     "tier": "niche"
+    },
+    {
+     "name": "Undermine",
+     "tier": "niche"
+    },
+    {
+     "name": "Bolster",
+     "tier": "niche"
+    },
+    {
+     "name": "Augment",
+     "tier": "niche"
+    },
+    {
+     "name": "Impair",
+     "tier": "niche"
+    },
+    {
+     "name": "Compound",
+     "tier": "niche"
+    },
+    {
+     "name": "Rectify",
+     "tier": "niche"
+    },
+    {
+     "name": "Remedy",
+     "tier": "niche"
+    },
+    {
+     "name": "Palliate",
+     "tier": "niche"
+    },
+    {
+     "name": "Erode",
+     "tier": "niche"
+    },
+    {
+     "name": "Vitiate",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Garrulous",
+    "Ephemeral",
+    "Indolent"
+   ]
+  },
+  {
+   "prompt": "Name a type of evidence used in an argument.",
+   "topic": "Argument",
+   "answers": [
+    {
+     "name": "Statistics",
+     "tier": "broad",
+     "aliases": [
+      "data"
+     ]
+    },
+    {
+     "name": "Facts",
+     "tier": "broad"
+    },
+    {
+     "name": "Expert opinion",
+     "tier": "broad"
+    },
+    {
+     "name": "Examples",
+     "tier": "broad"
+    },
+    {
+     "name": "Quotes",
+     "tier": "broad"
+    },
+    {
+     "name": "Anecdote",
+     "tier": "medium"
+    },
+    {
+     "name": "Personal experience",
+     "tier": "medium"
+    },
+    {
+     "name": "Research studies",
+     "tier": "medium"
+    },
+    {
+     "name": "Historical examples",
+     "tier": "medium"
+    },
+    {
+     "name": "Analogy",
+     "tier": "medium"
+    },
+    {
+     "name": "Hypothetical example",
+     "tier": "niche"
+    },
+    {
+     "name": "Case study",
+     "tier": "niche"
+    },
+    {
+     "name": "Testimony",
+     "tier": "niche"
+    },
+    {
+     "name": "Survey results",
+     "tier": "niche"
+    },
+    {
+     "name": "Primary documents",
+     "tier": "niche"
+    },
+    {
+     "name": "Expert consensus",
+     "tier": "niche"
+    },
+    {
+     "name": "Counterexample",
+     "tier": "niche"
+    },
+    {
+     "name": "Visual evidence",
+     "tier": "niche"
+    },
+    {
+     "name": "Precedent",
+     "tier": "niche"
+    },
+    {
+     "name": "Literary evidence",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rhyme",
+    "Couplet",
+    "Refrain"
+   ]
+  },
+  {
+   "prompt": "Name a word that describes a writer's syntax.",
+   "topic": "Style",
+   "answers": [
+    {
+     "name": "Short sentences",
+     "tier": "broad"
+    },
+    {
+     "name": "Long sentences",
+     "tier": "broad"
+    },
+    {
+     "name": "Choppy",
+     "tier": "broad"
+    },
+    {
+     "name": "Repetitive",
+     "tier": "broad"
+    },
+    {
+     "name": "Complex",
+     "tier": "medium"
+    },
+    {
+     "name": "Simple",
+     "tier": "medium"
+    },
+    {
+     "name": "Fragmented",
+     "tier": "medium"
+    },
+    {
+     "name": "Parallel",
+     "tier": "medium"
+    },
+    {
+     "name": "Varied",
+     "tier": "medium"
+    },
+    {
+     "name": "Rhythmic",
+     "tier": "medium"
+    },
+    {
+     "name": "Periodic",
+     "tier": "niche"
+    },
+    {
+     "name": "Cumulative",
+     "tier": "niche"
+    },
+    {
+     "name": "Balanced",
+     "tier": "niche"
+    },
+    {
+     "name": "Inverted",
+     "tier": "niche"
+    },
+    {
+     "name": "Elliptical",
+     "tier": "niche"
+    },
+    {
+     "name": "Telegraphic",
+     "tier": "niche"
+    },
+    {
+     "name": "Asyndetic",
+     "tier": "niche"
+    },
+    {
+     "name": "Polysyndetic",
+     "tier": "niche"
+    },
+    {
+     "name": "Convoluted",
+     "tier": "niche"
+    },
+    {
+     "name": "Terse",
+     "tier": "niche"
+    },
+    {
+     "name": "Staccato",
+     "tier": "niche"
+    },
+    {
+     "name": "Paratactic",
+     "tier": "niche"
+    },
+    {
+     "name": "Hypotactic",
+     "tier": "niche"
+    },
+    {
+     "name": "Anaphoric",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Iambic",
+    "Trochaic",
+    "Dactylic"
+   ]
+  },
+  {
+   "prompt": "Name a part of the AP English Language exam essays or skills.",
+   "topic": "Exam Skills",
+   "answers": [
+    {
+     "name": "Synthesis essay",
+     "tier": "broad"
+    },
+    {
+     "name": "Rhetorical analysis essay",
+     "tier": "broad"
+    },
+    {
+     "name": "Argument essay",
+     "tier": "broad"
+    },
+    {
+     "name": "Multiple choice",
+     "tier": "broad"
+    },
+    {
+     "name": "Thesis point",
+     "tier": "medium"
+    },
+    {
+     "name": "Evidence and commentary",
+     "tier": "medium"
+    },
+    {
+     "name": "Sophistication",
+     "tier": "medium"
+    },
+    {
+     "name": "Sources",
+     "tier": "medium"
+    },
+    {
+     "name": "Reading passages",
+     "tier": "medium"
+    },
+    {
+     "name": "Six-point rubric",
+     "tier": "niche"
+    },
+    {
+     "name": "Prompt",
+     "tier": "niche"
+    },
+    {
+     "name": "Line of reasoning",
+     "tier": "niche"
+    },
+    {
+     "name": "Writing section",
+     "tier": "niche"
+    },
+    {
+     "name": "Revision questions",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhetorical situation",
+     "tier": "niche"
+    },
+    {
+     "name": "Cite at least three sources",
+     "tier": "niche"
+    },
+    {
+     "name": "Defend, challenge or qualify",
+     "tier": "niche"
+    },
+    {
+     "name": "Complexity",
+     "tier": "niche"
+    },
+    {
+     "name": "Style",
+     "tier": "niche"
+    },
+    {
+     "name": "Timed writing",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sonnet analysis",
+    "Poetry essay",
+    "Prose fiction essay"
+   ]
+  },
+  {
+   "prompt": "Name a figure of speech based on omission or arrangement.",
+   "topic": "Rhetoric",
+   "answers": [
+    {
+     "name": "Asyndeton",
+     "tier": "broad"
+    },
+    {
+     "name": "Polysyndeton",
+     "tier": "broad"
+    },
+    {
+     "name": "Ellipsis",
+     "tier": "broad"
+    },
+    {
+     "name": "Inversion",
+     "tier": "broad"
+    },
+    {
+     "name": "Hyperbaton",
+     "tier": "medium"
+    },
+    {
+     "name": "Parallelism",
+     "tier": "medium"
+    },
+    {
+     "name": "Antithesis",
+     "tier": "medium"
+    },
+    {
+     "name": "Chiasmus",
+     "tier": "medium"
+    },
+    {
+     "name": "Climax",
+     "tier": "medium"
+    },
+    {
+     "name": "Anacoluthon",
+     "tier": "niche"
+    },
+    {
+     "name": "Aposiopesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Zeugma",
+     "tier": "niche"
+    },
+    {
+     "name": "Parenthesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Hypophora",
+     "tier": "niche"
+    },
+    {
+     "name": "Anastrophe",
+     "tier": "niche"
+    },
+    {
+     "name": "Isocolon",
+     "tier": "niche"
+    },
+    {
+     "name": "Tricolon",
+     "tier": "niche"
+    },
+    {
+     "name": "Litotes",
+     "tier": "niche"
+    },
+    {
+     "name": "Syllepsis",
+     "tier": "niche"
+    },
+    {
+     "name": "Brachylogy",
+     "tier": "niche"
+    },
+    {
+     "name": "Enallage",
+     "tier": "niche"
+    },
+    {
+     "name": "Epexegesis",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Simile",
+    "Metaphor",
+    "Onomatopoeia"
+   ]
+  },
+  {
+   "prompt": "Name a word that means \"to trick\" or \"deceive.\"",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Trick",
+     "tier": "broad"
+    },
+    {
+     "name": "Lie",
+     "tier": "broad"
+    },
+    {
+     "name": "Fool",
+     "tier": "broad"
+    },
+    {
+     "name": "Cheat",
+     "tier": "broad"
+    },
+    {
+     "name": "Deceive",
+     "tier": "broad"
+    },
+    {
+     "name": "Mislead",
+     "tier": "medium"
+    },
+    {
+     "name": "Con",
+     "tier": "medium"
+    },
+    {
+     "name": "Swindle",
+     "tier": "medium"
+    },
+    {
+     "name": "Bluff",
+     "tier": "medium"
+    },
+    {
+     "name": "Scam",
+     "tier": "medium"
+    },
+    {
+     "name": "Betray",
+     "tier": "medium"
+    },
+    {
+     "name": "Hoodwink",
+     "tier": "niche"
+    },
+    {
+     "name": "Bamboozle",
+     "tier": "niche"
+    },
+    {
+     "name": "Dupe",
+     "tier": "niche"
+    },
+    {
+     "name": "Beguile",
+     "tier": "niche"
+    },
+    {
+     "name": "Delude",
+     "tier": "niche"
+    },
+    {
+     "name": "Defraud",
+     "tier": "niche"
+    },
+    {
+     "name": "Hornswoggle",
+     "tier": "niche"
+    },
+    {
+     "name": "Gull",
+     "tier": "niche"
+    },
+    {
+     "name": "Cozen",
+     "tier": "niche"
+    },
+    {
+     "name": "Chicanery",
+     "tier": "niche"
+    },
+    {
+     "name": "Subterfuge",
+     "tier": "niche"
+    },
+    {
+     "name": "Obfuscate",
+     "tier": "niche"
+    },
+    {
+     "name": "Dissemble",
+     "tier": "niche"
+    },
+    {
+     "name": "Prevaricate",
+     "tier": "niche"
+    },
+    {
+     "name": "Equivocate",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Candor",
+    "Integrity",
+    "Forthright"
+   ]
+  }
+ ],
+ "decoys": [
+  "Photosynthesis",
+  "Derivative",
+  "Mitosis",
+  "Velocity",
+  "Hypotenuse",
+  "Molarity",
+  "Federalism",
+  "Iambic tetrameter",
+  "Villanelle",
+  "Protagonist",
+  "Denouement",
+  "Soliloquy"
+ ]
+}

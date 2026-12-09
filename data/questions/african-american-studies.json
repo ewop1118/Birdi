@@ -1,0 +1,5395 @@
+{
+ "id": "african-american-studies",
+ "questions": [
+  {
+   "prompt": "Name an early African empire or kingdom.",
+   "topic": "Origins of the African Diaspora",
+   "answers": [
+    {
+     "name": "Mali Empire",
+     "tier": "broad",
+     "aliases": [
+      "Mali"
+     ]
+    },
+    {
+     "name": "Ghana Empire",
+     "tier": "broad",
+     "aliases": [
+      "Ghana"
+     ]
+    },
+    {
+     "name": "Songhai Empire",
+     "tier": "broad",
+     "aliases": [
+      "Songhai"
+     ]
+    },
+    {
+     "name": "Egypt",
+     "tier": "broad"
+    },
+    {
+     "name": "Kush",
+     "tier": "broad"
+    },
+    {
+     "name": "Aksum",
+     "tier": "medium",
+     "aliases": [
+      "Axum"
+     ]
+    },
+    {
+     "name": "Great Zimbabwe",
+     "tier": "medium"
+    },
+    {
+     "name": "Kingdom of Kongo",
+     "tier": "medium",
+     "aliases": [
+      "Kongo"
+     ]
+    },
+    {
+     "name": "Benin Empire",
+     "tier": "medium",
+     "aliases": [
+      "Benin"
+     ]
+    },
+    {
+     "name": "Nubia",
+     "tier": "medium"
+    },
+    {
+     "name": "Kanem-Bornu",
+     "tier": "niche"
+    },
+    {
+     "name": "Oyo Empire",
+     "tier": "niche"
+    },
+    {
+     "name": "Ashanti Empire",
+     "tier": "niche",
+     "aliases": [
+      "Asante"
+     ]
+    },
+    {
+     "name": "Dahomey",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethiopian Empire",
+     "tier": "niche"
+    },
+    {
+     "name": "Mutapa",
+     "tier": "niche"
+    },
+    {
+     "name": "Swahili city-states",
+     "tier": "niche"
+    },
+    {
+     "name": "Kilwa Sultanate",
+     "tier": "niche"
+    },
+    {
+     "name": "Hausa city-states",
+     "tier": "niche"
+    },
+    {
+     "name": "Ife",
+     "tier": "niche"
+    },
+    {
+     "name": "Carthage",
+     "tier": "niche"
+    },
+    {
+     "name": "Kingdom of Ndongo",
+     "tier": "niche"
+    },
+    {
+     "name": "Wolof Empire",
+     "tier": "niche"
+    },
+    {
+     "name": "Zulu Kingdom",
+     "tier": "niche"
+    },
+    {
+     "name": "Meroë",
+     "tier": "niche",
+     "aliases": [
+      "Meroe"
+     ]
+    }
+   ],
+   "decoys": [
+    "Ottoman Empire",
+    "Mughal Empire",
+    "Inca Empire"
+   ]
+  },
+  {
+   "prompt": "Name an African ruler, leader or scholar before 1800.",
+   "topic": "Origins of the African Diaspora",
+   "answers": [
+    {
+     "name": "Mansa Musa",
+     "tier": "broad"
+    },
+    {
+     "name": "Sundiata Keita",
+     "tier": "broad",
+     "aliases": [
+      "Sundiata"
+     ]
+    },
+    {
+     "name": "Queen Nzinga",
+     "tier": "broad",
+     "aliases": [
+      "Nzinga"
+     ]
+    },
+    {
+     "name": "Cleopatra",
+     "tier": "broad"
+    },
+    {
+     "name": "Sonni Ali",
+     "tier": "medium"
+    },
+    {
+     "name": "Askia Muhammad",
+     "tier": "medium",
+     "aliases": [
+      "Askia the Great"
+     ]
+    },
+    {
+     "name": "Ezana",
+     "tier": "medium"
+    },
+    {
+     "name": "Afonso I of Kongo",
+     "tier": "medium",
+     "aliases": [
+      "Afonso I"
+     ]
+    },
+    {
+     "name": "Hatshepsut",
+     "tier": "medium"
+    },
+    {
+     "name": "Ramses II",
+     "tier": "medium"
+    },
+    {
+     "name": "Ahmed Baba",
+     "tier": "niche"
+    },
+    {
+     "name": "Idris Alooma",
+     "tier": "niche"
+    },
+    {
+     "name": "Shaka Zulu",
+     "tier": "niche",
+     "aliases": [
+      "Shaka"
+     ]
+    },
+    {
+     "name": "Amina of Zazzau",
+     "tier": "niche",
+     "aliases": [
+      "Queen Amina"
+     ]
+    },
+    {
+     "name": "Yaa Asantewaa",
+     "tier": "niche"
+    },
+    {
+     "name": "Osei Tutu",
+     "tier": "niche"
+    },
+    {
+     "name": "Taharqa",
+     "tier": "niche"
+    },
+    {
+     "name": "Piye",
+     "tier": "niche"
+    },
+    {
+     "name": "Menelik I",
+     "tier": "niche"
+    },
+    {
+     "name": "Makeda",
+     "tier": "niche",
+     "aliases": [
+      "Queen of Sheba"
+     ]
+    },
+    {
+     "name": "Ewuare the Great",
+     "tier": "niche"
+    },
+    {
+     "name": "Tenkamenin",
+     "tier": "niche"
+    },
+    {
+     "name": "Kandake Amanirenas",
+     "tier": "niche"
+    },
+    {
+     "name": "Mutota",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Napoleon",
+    "Charlemagne",
+    "Suleiman the Magnificent"
+   ]
+  },
+  {
+   "prompt": "Name a center of learning, trade or culture in early West Africa.",
+   "topic": "Origins of the African Diaspora",
+   "answers": [
+    {
+     "name": "Timbuktu",
+     "tier": "broad"
+    },
+    {
+     "name": "Gao",
+     "tier": "broad"
+    },
+    {
+     "name": "Djenné",
+     "tier": "broad",
+     "aliases": [
+      "Djenne"
+     ]
+    },
+    {
+     "name": "Trans-Saharan trade",
+     "tier": "broad"
+    },
+    {
+     "name": "Sankore University",
+     "tier": "medium",
+     "aliases": [
+      "Sankore Mosque"
+     ]
+    },
+    {
+     "name": "Great Mosque of Djenné",
+     "tier": "medium"
+    },
+    {
+     "name": "Niani",
+     "tier": "medium"
+    },
+    {
+     "name": "Koumbi Saleh",
+     "tier": "medium"
+    },
+    {
+     "name": "Salt and gold trade",
+     "tier": "medium"
+    },
+    {
+     "name": "Griots",
+     "tier": "medium"
+    },
+    {
+     "name": "Djinguereber Mosque",
+     "tier": "niche"
+    },
+    {
+     "name": "Walata",
+     "tier": "niche"
+    },
+    {
+     "name": "Kano",
+     "tier": "niche"
+    },
+    {
+     "name": "Oral tradition",
+     "tier": "niche"
+    },
+    {
+     "name": "Epic of Sundiata",
+     "tier": "niche"
+    },
+    {
+     "name": "Timbuktu manuscripts",
+     "tier": "niche"
+    },
+    {
+     "name": "Caravans",
+     "tier": "niche"
+    },
+    {
+     "name": "Camel trade",
+     "tier": "niche"
+    },
+    {
+     "name": "Cowrie shells",
+     "tier": "niche"
+    },
+    {
+     "name": "Kola nuts",
+     "tier": "niche"
+    },
+    {
+     "name": "Benin Bronzes",
+     "tier": "niche"
+    },
+    {
+     "name": "Ife heads",
+     "tier": "niche"
+    },
+    {
+     "name": "Nok culture",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Venice",
+    "Constantinople",
+    "Samarkand"
+   ]
+  },
+  {
+   "prompt": "Name a term related to the transatlantic slave trade.",
+   "topic": "Slavery",
+   "answers": [
+    {
+     "name": "Middle Passage",
+     "tier": "broad"
+    },
+    {
+     "name": "Triangular trade",
+     "tier": "broad"
+    },
+    {
+     "name": "Slave ships",
+     "tier": "broad"
+    },
+    {
+     "name": "Plantations",
+     "tier": "broad"
+    },
+    {
+     "name": "Chattel slavery",
+     "tier": "medium"
+    },
+    {
+     "name": "Slave auction",
+     "tier": "medium"
+    },
+    {
+     "name": "Enslaved Africans",
+     "tier": "medium"
+    },
+    {
+     "name": "Elmina Castle",
+     "tier": "medium"
+    },
+    {
+     "name": "Door of No Return",
+     "tier": "medium"
+    },
+    {
+     "name": "Slave codes",
+     "tier": "medium"
+    },
+    {
+     "name": "Gorée Island",
+     "tier": "niche"
+    },
+    {
+     "name": "Cape Coast Castle",
+     "tier": "niche"
+    },
+    {
+     "name": "Zong massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "Clotilda",
+     "tier": "niche"
+    },
+    {
+     "name": "Amistad",
+     "tier": "niche"
+    },
+    {
+     "name": "Seasoning",
+     "tier": "niche"
+    },
+    {
+     "name": "Tight packing",
+     "tier": "niche"
+    },
+    {
+     "name": "Royal African Company",
+     "tier": "niche"
+    },
+    {
+     "name": "Slave Trade Act of 1807",
+     "tier": "niche"
+    },
+    {
+     "name": "Asiento",
+     "tier": "niche"
+    },
+    {
+     "name": "Factor",
+     "tier": "niche"
+    },
+    {
+     "name": "Coffle",
+     "tier": "niche"
+    },
+    {
+     "name": "Barracoon",
+     "tier": "niche"
+    },
+    {
+     "name": "Domestic slave trade",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Serfdom",
+    "Feudal manor",
+    "Indentured servitude"
+   ]
+  },
+  {
+   "prompt": "Name a form of resistance to slavery.",
+   "topic": "Slavery",
+   "answers": [
+    {
+     "name": "Running away",
+     "tier": "broad",
+     "aliases": [
+      "escape"
+     ]
+    },
+    {
+     "name": "Revolts",
+     "tier": "broad",
+     "aliases": [
+      "rebellion"
+     ]
+    },
+    {
+     "name": "Underground Railroad",
+     "tier": "broad"
+    },
+    {
+     "name": "Work slowdowns",
+     "tier": "broad"
+    },
+    {
+     "name": "Maroon communities",
+     "tier": "medium",
+     "aliases": [
+      "maroons"
+     ]
+    },
+    {
+     "name": "Sabotage",
+     "tier": "medium"
+    },
+    {
+     "name": "Breaking tools",
+     "tier": "medium"
+    },
+    {
+     "name": "Learning to read",
+     "tier": "medium"
+    },
+    {
+     "name": "Spirituals with hidden messages",
+     "tier": "medium"
+    },
+    {
+     "name": "Feigning illness",
+     "tier": "medium"
+    },
+    {
+     "name": "Day-to-day resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Petitions for freedom",
+     "tier": "niche"
+    },
+    {
+     "name": "Freedom suits",
+     "tier": "niche"
+    },
+    {
+     "name": "Infanticide",
+     "tier": "niche"
+    },
+    {
+     "name": "Arson",
+     "tier": "niche"
+    },
+    {
+     "name": "Preserving African culture",
+     "tier": "niche"
+    },
+    {
+     "name": "Ring shout",
+     "tier": "niche"
+    },
+    {
+     "name": "Code songs",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-purchase",
+     "tier": "niche"
+    },
+    {
+     "name": "Shipboard revolts",
+     "tier": "niche"
+    },
+    {
+     "name": "Hush harbors",
+     "tier": "niche"
+    },
+    {
+     "name": "Escape narratives",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Indentured contracts",
+    "Sharecropping",
+    "Tenant farming"
+   ]
+  },
+  {
+   "prompt": "Name a slave revolt or rebellion.",
+   "topic": "Slavery",
+   "answers": [
+    {
+     "name": "Nat Turner's Rebellion",
+     "tier": "broad"
+    },
+    {
+     "name": "Haitian Revolution",
+     "tier": "broad"
+    },
+    {
+     "name": "Amistad revolt",
+     "tier": "broad"
+    },
+    {
+     "name": "Stono Rebellion",
+     "tier": "broad"
+    },
+    {
+     "name": "German Coast Uprising",
+     "tier": "medium",
+     "aliases": [
+      "1811 Slave Revolt"
+     ]
+    },
+    {
+     "name": "Denmark Vesey conspiracy",
+     "tier": "medium"
+    },
+    {
+     "name": "Gabriel's Rebellion",
+     "tier": "medium",
+     "aliases": [
+      "Gabriel Prosser"
+     ]
+    },
+    {
+     "name": "New York Slave Revolt of 1712",
+     "tier": "medium"
+    },
+    {
+     "name": "Creole revolt",
+     "tier": "niche"
+    },
+    {
+     "name": "New York Conspiracy of 1741",
+     "tier": "niche"
+    },
+    {
+     "name": "Tacky's Revolt",
+     "tier": "niche"
+    },
+    {
+     "name": "Bussa's Rebellion",
+     "tier": "niche"
+    },
+    {
+     "name": "Baptist War",
+     "tier": "niche"
+    },
+    {
+     "name": "Demerara rebellion",
+     "tier": "niche"
+    },
+    {
+     "name": "Malê revolt",
+     "tier": "niche"
+    },
+    {
+     "name": "Berbice slave uprising",
+     "tier": "niche"
+    },
+    {
+     "name": "Pointe Coupee conspiracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Harpers Ferry raid",
+     "tier": "niche"
+    },
+    {
+     "name": "Christiana Resistance",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Shays' Rebellion",
+    "Whiskey Rebellion",
+    "Bacon's Rebellion"
+   ]
+  },
+  {
+   "prompt": "Name an author of a slave narrative or early African American writer.",
+   "topic": "Slavery",
+   "answers": [
+    {
+     "name": "Frederick Douglass",
+     "tier": "broad",
+     "aliases": [
+      "Douglass"
+     ]
+    },
+    {
+     "name": "Harriet Jacobs",
+     "tier": "broad",
+     "aliases": [
+      "Jacobs"
+     ]
+    },
+    {
+     "name": "Phillis Wheatley",
+     "tier": "broad",
+     "aliases": [
+      "Wheatley"
+     ]
+    },
+    {
+     "name": "Solomon Northup",
+     "tier": "broad",
+     "aliases": [
+      "Northup"
+     ]
+    },
+    {
+     "name": "Olaudah Equiano",
+     "tier": "medium",
+     "aliases": [
+      "Equiano"
+     ]
+    },
+    {
+     "name": "Sojourner Truth",
+     "tier": "medium"
+    },
+    {
+     "name": "William Wells Brown",
+     "tier": "medium"
+    },
+    {
+     "name": "Henry \"Box\" Brown",
+     "tier": "medium",
+     "aliases": [
+      "Henry Box Brown"
+     ]
+    },
+    {
+     "name": "David Walker",
+     "tier": "medium"
+    },
+    {
+     "name": "Harriet Wilson",
+     "tier": "niche"
+    },
+    {
+     "name": "Jupiter Hammon",
+     "tier": "niche"
+    },
+    {
+     "name": "Lucy Terry",
+     "tier": "niche"
+    },
+    {
+     "name": "Briton Hammon",
+     "tier": "niche"
+    },
+    {
+     "name": "Ellen and William Craft",
+     "tier": "niche"
+    },
+    {
+     "name": "Mary Prince",
+     "tier": "niche"
+    },
+    {
+     "name": "Frances Harper",
+     "tier": "niche"
+    },
+    {
+     "name": "Martin Delany",
+     "tier": "niche"
+    },
+    {
+     "name": "Josiah Henson",
+     "tier": "niche"
+    },
+    {
+     "name": "Moses Roper",
+     "tier": "niche"
+    },
+    {
+     "name": "Harriet E. Wilson",
+     "tier": "niche"
+    },
+    {
+     "name": "Ottobah Cugoano",
+     "tier": "niche"
+    },
+    {
+     "name": "James Pennington",
+     "tier": "niche"
+    },
+    {
+     "name": "Venture Smith",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mark Twain",
+    "Harriet Beecher Stowe",
+    "Walt Whitman"
+   ]
+  },
+  {
+   "prompt": "Name a figure of the Underground Railroad or abolition movement.",
+   "topic": "Abolition",
+   "answers": [
+    {
+     "name": "Harriet Tubman",
+     "tier": "broad",
+     "aliases": [
+      "Tubman"
+     ]
+    },
+    {
+     "name": "Frederick Douglass",
+     "tier": "broad"
+    },
+    {
+     "name": "Sojourner Truth",
+     "tier": "broad"
+    },
+    {
+     "name": "John Brown",
+     "tier": "broad"
+    },
+    {
+     "name": "William Still",
+     "tier": "medium"
+    },
+    {
+     "name": "Levi Coffin",
+     "tier": "medium"
+    },
+    {
+     "name": "Henry Highland Garnet",
+     "tier": "medium"
+    },
+    {
+     "name": "Robert Purvis",
+     "tier": "medium"
+    },
+    {
+     "name": "William Lloyd Garrison",
+     "tier": "medium"
+    },
+    {
+     "name": "David Ruggles",
+     "tier": "niche"
+    },
+    {
+     "name": "Thomas Garrett",
+     "tier": "niche"
+    },
+    {
+     "name": "Harriet Forten Purvis",
+     "tier": "niche"
+    },
+    {
+     "name": "James Forten",
+     "tier": "niche"
+    },
+    {
+     "name": "Charles Lenox Remond",
+     "tier": "niche"
+    },
+    {
+     "name": "Sarah Parker Remond",
+     "tier": "niche"
+    },
+    {
+     "name": "Mary Ann Shadd Cary",
+     "tier": "niche"
+    },
+    {
+     "name": "Lewis Hayden",
+     "tier": "niche"
+    },
+    {
+     "name": "Jermain Loguen",
+     "tier": "niche"
+    },
+    {
+     "name": "John Parker",
+     "tier": "niche"
+    },
+    {
+     "name": "Henry Bibb",
+     "tier": "niche"
+    },
+    {
+     "name": "Maria Stewart",
+     "tier": "niche"
+    },
+    {
+     "name": "Samuel Ringgold Ward",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "John C. Calhoun",
+    "Roger Taney",
+    "Stephen Douglas"
+   ]
+  },
+  {
+   "prompt": "Name a law or court case about slavery before the Civil War.",
+   "topic": "Abolition",
+   "answers": [
+    {
+     "name": "Fugitive Slave Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Dred Scott v. Sandford",
+     "tier": "broad",
+     "aliases": [
+      "Dred Scott"
+     ]
+    },
+    {
+     "name": "Missouri Compromise",
+     "tier": "broad"
+    },
+    {
+     "name": "Three-Fifths Compromise",
+     "tier": "broad"
+    },
+    {
+     "name": "Kansas-Nebraska Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Compromise of 1850",
+     "tier": "medium"
+    },
+    {
+     "name": "Northwest Ordinance",
+     "tier": "medium"
+    },
+    {
+     "name": "Act Prohibiting Importation of Slaves",
+     "tier": "medium"
+    },
+    {
+     "name": "Prigg v. Pennsylvania",
+     "tier": "niche"
+    },
+    {
+     "name": "Gag rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Fugitive Slave Act of 1793",
+     "tier": "niche"
+    },
+    {
+     "name": "Somerset v. Stewart",
+     "tier": "niche"
+    },
+    {
+     "name": "Commonwealth v. Aves",
+     "tier": "niche"
+    },
+    {
+     "name": "Elizabeth Freeman's freedom suit",
+     "tier": "niche"
+    },
+    {
+     "name": "Quock Walker case",
+     "tier": "niche"
+    },
+    {
+     "name": "Personal liberty laws",
+     "tier": "niche"
+    },
+    {
+     "name": "Virginia slave codes of 1705",
+     "tier": "niche"
+    },
+    {
+     "name": "Partus sequitur ventrem",
+     "tier": "niche"
+    },
+    {
+     "name": "Lemmon v. New York",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Plessy v. Ferguson",
+    "Brown v. Board",
+    "Civil Rights Act of 1964"
+   ]
+  },
+  {
+   "prompt": "Name an event or institution of Reconstruction tied to Black freedom.",
+   "topic": "Reconstruction",
+   "answers": [
+    {
+     "name": "13th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "14th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "15th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "Freedmen's Bureau",
+     "tier": "broad"
+    },
+    {
+     "name": "Emancipation Proclamation",
+     "tier": "broad"
+    },
+    {
+     "name": "Juneteenth",
+     "tier": "medium"
+    },
+    {
+     "name": "Black codes",
+     "tier": "medium"
+    },
+    {
+     "name": "Sharecropping",
+     "tier": "medium"
+    },
+    {
+     "name": "Forty acres and a mule",
+     "tier": "medium"
+    },
+    {
+     "name": "Field Order No. 15",
+     "tier": "medium"
+    },
+    {
+     "name": "Black elected officials",
+     "tier": "medium"
+    },
+    {
+     "name": "Hiram Revels",
+     "tier": "niche"
+    },
+    {
+     "name": "Blanche K. Bruce",
+     "tier": "niche"
+    },
+    {
+     "name": "Robert Smalls",
+     "tier": "niche"
+    },
+    {
+     "name": "Freedman's Savings Bank",
+     "tier": "niche"
+    },
+    {
+     "name": "Colfax massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "Memphis massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "Civil Rights Act of 1875",
+     "tier": "niche"
+    },
+    {
+     "name": "Compromise of 1877",
+     "tier": "niche"
+    },
+    {
+     "name": "Enforcement Acts",
+     "tier": "niche"
+    },
+    {
+     "name": "Exodusters",
+     "tier": "niche"
+    },
+    {
+     "name": "Port Royal Experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Freedmen's schools",
+     "tier": "niche"
+    },
+    {
+     "name": "Joseph Rainey",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "New Deal",
+    "Great Society",
+    "Square Deal"
+   ]
+  },
+  {
+   "prompt": "Name a historically Black college or university (HBCU).",
+   "topic": "Education",
+   "answers": [
+    {
+     "name": "Howard University",
+     "tier": "broad"
+    },
+    {
+     "name": "Spelman College",
+     "tier": "broad"
+    },
+    {
+     "name": "Morehouse College",
+     "tier": "broad"
+    },
+    {
+     "name": "Tuskegee University",
+     "tier": "broad"
+    },
+    {
+     "name": "Hampton University",
+     "tier": "medium"
+    },
+    {
+     "name": "Fisk University",
+     "tier": "medium"
+    },
+    {
+     "name": "Florida A&M",
+     "tier": "medium",
+     "aliases": [
+      "FAMU"
+     ]
+    },
+    {
+     "name": "North Carolina A&T",
+     "tier": "medium"
+    },
+    {
+     "name": "Xavier University of Louisiana",
+     "tier": "medium"
+    },
+    {
+     "name": "Clark Atlanta University",
+     "tier": "medium"
+    },
+    {
+     "name": "Lincoln University",
+     "tier": "niche"
+    },
+    {
+     "name": "Cheyney University",
+     "tier": "niche"
+    },
+    {
+     "name": "Wilberforce University",
+     "tier": "niche"
+    },
+    {
+     "name": "Dillard University",
+     "tier": "niche"
+    },
+    {
+     "name": "Prairie View A&M",
+     "tier": "niche"
+    },
+    {
+     "name": "Southern University",
+     "tier": "niche"
+    },
+    {
+     "name": "Grambling State",
+     "tier": "niche"
+    },
+    {
+     "name": "Jackson State University",
+     "tier": "niche"
+    },
+    {
+     "name": "Tennessee State",
+     "tier": "niche"
+    },
+    {
+     "name": "Bethune-Cookman",
+     "tier": "niche"
+    },
+    {
+     "name": "Morgan State",
+     "tier": "niche"
+    },
+    {
+     "name": "Shaw University",
+     "tier": "niche"
+    },
+    {
+     "name": "Claflin University",
+     "tier": "niche"
+    },
+    {
+     "name": "Tougaloo College",
+     "tier": "niche"
+    },
+    {
+     "name": "Meharry Medical College",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Harvard",
+    "Yale",
+    "Stanford"
+   ]
+  },
+  {
+   "prompt": "Name a feature of Jim Crow segregation.",
+   "topic": "Jim Crow",
+   "answers": [
+    {
+     "name": "Segregation",
+     "tier": "broad"
+    },
+    {
+     "name": "Separate but equal",
+     "tier": "broad"
+    },
+    {
+     "name": "Plessy v. Ferguson",
+     "tier": "broad"
+    },
+    {
+     "name": "Lynching",
+     "tier": "broad"
+    },
+    {
+     "name": "Poll tax",
+     "tier": "broad"
+    },
+    {
+     "name": "Literacy tests",
+     "tier": "medium"
+    },
+    {
+     "name": "Grandfather clause",
+     "tier": "medium"
+    },
+    {
+     "name": "White primary",
+     "tier": "medium"
+    },
+    {
+     "name": "Sundown towns",
+     "tier": "medium"
+    },
+    {
+     "name": "Colored entrances",
+     "tier": "medium"
+    },
+    {
+     "name": "Segregated schools",
+     "tier": "medium"
+    },
+    {
+     "name": "Convict leasing",
+     "tier": "niche"
+    },
+    {
+     "name": "Redlining",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Codes",
+     "tier": "niche"
+    },
+    {
+     "name": "Disenfranchisement",
+     "tier": "niche"
+    },
+    {
+     "name": "Racial etiquette",
+     "tier": "niche"
+    },
+    {
+     "name": "Anti-miscegenation laws",
+     "tier": "niche"
+    },
+    {
+     "name": "Debt peonage",
+     "tier": "niche"
+    },
+    {
+     "name": "Green Book",
+     "tier": "niche"
+    },
+    {
+     "name": "Restrictive covenants",
+     "tier": "niche"
+    },
+    {
+     "name": "Williams v. Mississippi",
+     "tier": "niche"
+    },
+    {
+     "name": "Cumming v. Board of Education",
+     "tier": "niche"
+    },
+    {
+     "name": "Atlanta race riot",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Feudal tithe",
+    "Serfdom",
+    "Indenture"
+   ]
+  },
+  {
+   "prompt": "Name a response to Jim Crow by Black leaders or organizations.",
+   "topic": "Jim Crow",
+   "answers": [
+    {
+     "name": "NAACP",
+     "tier": "broad"
+    },
+    {
+     "name": "Booker T. Washington",
+     "tier": "broad"
+    },
+    {
+     "name": "W.E.B. Du Bois",
+     "tier": "broad"
+    },
+    {
+     "name": "Ida B. Wells",
+     "tier": "broad"
+    },
+    {
+     "name": "Niagara Movement",
+     "tier": "medium"
+    },
+    {
+     "name": "Atlanta Compromise",
+     "tier": "medium"
+    },
+    {
+     "name": "The Souls of Black Folk",
+     "tier": "medium"
+    },
+    {
+     "name": "Talented Tenth",
+     "tier": "medium"
+    },
+    {
+     "name": "National Urban League",
+     "tier": "medium"
+    },
+    {
+     "name": "Anti-lynching campaign",
+     "tier": "medium"
+    },
+    {
+     "name": "Southern Horrors",
+     "tier": "niche"
+    },
+    {
+     "name": "The Crisis",
+     "tier": "niche"
+    },
+    {
+     "name": "Double consciousness",
+     "tier": "niche"
+    },
+    {
+     "name": "Up from Slavery",
+     "tier": "niche"
+    },
+    {
+     "name": "Tuskegee Institute",
+     "tier": "niche"
+    },
+    {
+     "name": "National Association of Colored Women",
+     "tier": "niche"
+    },
+    {
+     "name": "Mary Church Terrell",
+     "tier": "niche"
+    },
+    {
+     "name": "William Monroe Trotter",
+     "tier": "niche"
+    },
+    {
+     "name": "Afro-American League",
+     "tier": "niche"
+    },
+    {
+     "name": "Black women's club movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Universal Negro Improvement Association",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ku Klux Klan",
+    "White Citizens' Council",
+    "Redeemers"
+   ]
+  },
+  {
+   "prompt": "Name a cause or result of the Great Migration.",
+   "topic": "Great Migration",
+   "answers": [
+    {
+     "name": "Jobs in Northern factories",
+     "tier": "broad"
+    },
+    {
+     "name": "Escape Jim Crow",
+     "tier": "broad"
+    },
+    {
+     "name": "Chicago",
+     "tier": "broad"
+    },
+    {
+     "name": "Harlem",
+     "tier": "broad"
+    },
+    {
+     "name": "Detroit",
+     "tier": "broad"
+    },
+    {
+     "name": "Lynching",
+     "tier": "medium"
+    },
+    {
+     "name": "Boll weevil",
+     "tier": "medium"
+    },
+    {
+     "name": "World War I labor shortage",
+     "tier": "medium"
+    },
+    {
+     "name": "Chicago Defender",
+     "tier": "medium"
+    },
+    {
+     "name": "Black urban communities",
+     "tier": "medium"
+    },
+    {
+     "name": "Redlining",
+     "tier": "medium"
+    },
+    {
+     "name": "Second Great Migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Red Summer of 1919",
+     "tier": "niche"
+    },
+    {
+     "name": "Chicago race riot of 1919",
+     "tier": "niche"
+    },
+    {
+     "name": "East St. Louis riot",
+     "tier": "niche"
+    },
+    {
+     "name": "Tulsa race massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "Kitchenette apartments",
+     "tier": "niche"
+    },
+    {
+     "name": "Bronzeville",
+     "tier": "niche"
+    },
+    {
+     "name": "The Warmth of Other Suns",
+     "tier": "niche"
+    },
+    {
+     "name": "Jacob Lawrence's Migration Series",
+     "tier": "niche"
+    },
+    {
+     "name": "Pullman porters",
+     "tier": "niche"
+    },
+    {
+     "name": "Rise of Black political power in the North",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Dust Bowl",
+    "Gold Rush",
+    "Oregon Trail"
+   ]
+  },
+  {
+   "prompt": "Name a writer or artist of the Harlem Renaissance.",
+   "topic": "Harlem Renaissance",
+   "answers": [
+    {
+     "name": "Langston Hughes",
+     "tier": "broad"
+    },
+    {
+     "name": "Zora Neale Hurston",
+     "tier": "broad"
+    },
+    {
+     "name": "Duke Ellington",
+     "tier": "broad"
+    },
+    {
+     "name": "Louis Armstrong",
+     "tier": "broad"
+    },
+    {
+     "name": "Claude McKay",
+     "tier": "medium"
+    },
+    {
+     "name": "Countee Cullen",
+     "tier": "medium"
+    },
+    {
+     "name": "Jean Toomer",
+     "tier": "medium"
+    },
+    {
+     "name": "Augusta Savage",
+     "tier": "medium"
+    },
+    {
+     "name": "Aaron Douglas",
+     "tier": "medium"
+    },
+    {
+     "name": "Bessie Smith",
+     "tier": "medium"
+    },
+    {
+     "name": "Alain Locke",
+     "tier": "medium"
+    },
+    {
+     "name": "Nella Larsen",
+     "tier": "niche"
+    },
+    {
+     "name": "Jessie Fauset",
+     "tier": "niche"
+    },
+    {
+     "name": "Wallace Thurman",
+     "tier": "niche"
+    },
+    {
+     "name": "Arna Bontemps",
+     "tier": "niche"
+    },
+    {
+     "name": "James Weldon Johnson",
+     "tier": "niche"
+    },
+    {
+     "name": "Gwendolyn Bennett",
+     "tier": "niche"
+    },
+    {
+     "name": "Richmond Barthé",
+     "tier": "niche"
+    },
+    {
+     "name": "Palmer Hayden",
+     "tier": "niche"
+    },
+    {
+     "name": "Archibald Motley",
+     "tier": "niche"
+    },
+    {
+     "name": "Josephine Baker",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethel Waters",
+     "tier": "niche"
+    },
+    {
+     "name": "Paul Robeson",
+     "tier": "niche"
+    },
+    {
+     "name": "Florence Mills",
+     "tier": "niche"
+    },
+    {
+     "name": "A'Lelia Walker",
+     "tier": "niche"
+    },
+    {
+     "name": "Lois Mailou Jones",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ernest Hemingway",
+    "F. Scott Fitzgerald",
+    "T.S. Eliot"
+   ]
+  },
+  {
+   "prompt": "Name a work from the Harlem Renaissance.",
+   "topic": "Harlem Renaissance",
+   "answers": [
+    {
+     "name": "The Negro Speaks of Rivers",
+     "tier": "broad"
+    },
+    {
+     "name": "Their Eyes Were Watching God",
+     "tier": "broad"
+    },
+    {
+     "name": "Harlem",
+     "tier": "broad"
+    },
+    {
+     "name": "The New Negro",
+     "tier": "broad"
+    },
+    {
+     "name": "Cane",
+     "tier": "medium"
+    },
+    {
+     "name": "If We Must Die",
+     "tier": "medium"
+    },
+    {
+     "name": "Mother to Son",
+     "tier": "medium"
+    },
+    {
+     "name": "Passing",
+     "tier": "medium"
+    },
+    {
+     "name": "Quicksand",
+     "tier": "medium"
+    },
+    {
+     "name": "I, Too",
+     "tier": "medium"
+    },
+    {
+     "name": "Home to Harlem",
+     "tier": "niche"
+    },
+    {
+     "name": "The Weary Blues",
+     "tier": "niche"
+    },
+    {
+     "name": "Heritage",
+     "tier": "niche"
+    },
+    {
+     "name": "Yet Do I Marvel",
+     "tier": "niche"
+    },
+    {
+     "name": "The Blacker the Berry",
+     "tier": "niche"
+    },
+    {
+     "name": "Infants of the Spring",
+     "tier": "niche"
+    },
+    {
+     "name": "Fire!!",
+     "tier": "niche"
+    },
+    {
+     "name": "The Book of American Negro Poetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Gamin",
+     "tier": "niche"
+    },
+    {
+     "name": "Aspects of Negro Life",
+     "tier": "niche"
+    },
+    {
+     "name": "Lift Every Voice and Sing",
+     "tier": "niche"
+    },
+    {
+     "name": "God's Trombones",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "The Great Gatsby",
+    "The Sun Also Rises",
+    "The Waste Land"
+   ]
+  },
+  {
+   "prompt": "Name a Black musical genre or tradition.",
+   "topic": "Arts and Culture",
+   "answers": [
+    {
+     "name": "Jazz",
+     "tier": "broad"
+    },
+    {
+     "name": "Blues",
+     "tier": "broad"
+    },
+    {
+     "name": "Hip-hop",
+     "tier": "broad",
+     "aliases": [
+      "hip hop"
+     ]
+    },
+    {
+     "name": "Gospel",
+     "tier": "broad"
+    },
+    {
+     "name": "R&B",
+     "tier": "broad",
+     "aliases": [
+      "rhythm and blues"
+     ]
+    },
+    {
+     "name": "Spirituals",
+     "tier": "medium"
+    },
+    {
+     "name": "Soul",
+     "tier": "medium"
+    },
+    {
+     "name": "Funk",
+     "tier": "medium"
+    },
+    {
+     "name": "Ragtime",
+     "tier": "medium"
+    },
+    {
+     "name": "Rock and roll",
+     "tier": "medium"
+    },
+    {
+     "name": "Motown",
+     "tier": "medium"
+    },
+    {
+     "name": "Bebop",
+     "tier": "niche"
+    },
+    {
+     "name": "Work songs",
+     "tier": "niche"
+    },
+    {
+     "name": "Ring shout",
+     "tier": "niche"
+    },
+    {
+     "name": "Go-go",
+     "tier": "niche"
+    },
+    {
+     "name": "House music",
+     "tier": "niche"
+    },
+    {
+     "name": "Techno",
+     "tier": "niche"
+    },
+    {
+     "name": "Disco",
+     "tier": "niche"
+    },
+    {
+     "name": "Neo-soul",
+     "tier": "niche"
+    },
+    {
+     "name": "Doo-wop",
+     "tier": "niche"
+    },
+    {
+     "name": "Zydeco",
+     "tier": "niche"
+    },
+    {
+     "name": "Trap",
+     "tier": "niche"
+    },
+    {
+     "name": "Drill",
+     "tier": "niche"
+    },
+    {
+     "name": "Crunk",
+     "tier": "niche"
+    },
+    {
+     "name": "Afrobeat",
+     "tier": "niche"
+    },
+    {
+     "name": "Boogie-woogie",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Polka",
+    "Bluegrass yodel",
+    "Baroque opera"
+   ]
+  },
+  {
+   "prompt": "Name a Black musician who shaped American music.",
+   "topic": "Arts and Culture",
+   "answers": [
+    {
+     "name": "Louis Armstrong",
+     "tier": "broad"
+    },
+    {
+     "name": "Aretha Franklin",
+     "tier": "broad"
+    },
+    {
+     "name": "Michael Jackson",
+     "tier": "broad"
+    },
+    {
+     "name": "Duke Ellington",
+     "tier": "broad"
+    },
+    {
+     "name": "Beyoncé",
+     "tier": "broad",
+     "aliases": [
+      "Beyonce"
+     ]
+    },
+    {
+     "name": "Billie Holiday",
+     "tier": "medium"
+    },
+    {
+     "name": "Ella Fitzgerald",
+     "tier": "medium"
+    },
+    {
+     "name": "Ray Charles",
+     "tier": "medium"
+    },
+    {
+     "name": "Stevie Wonder",
+     "tier": "medium"
+    },
+    {
+     "name": "James Brown",
+     "tier": "medium"
+    },
+    {
+     "name": "Nina Simone",
+     "tier": "medium"
+    },
+    {
+     "name": "Chuck Berry",
+     "tier": "medium"
+    },
+    {
+     "name": "Bessie Smith",
+     "tier": "niche"
+    },
+    {
+     "name": "Ma Rainey",
+     "tier": "niche"
+    },
+    {
+     "name": "Robert Johnson",
+     "tier": "niche"
+    },
+    {
+     "name": "Charlie Parker",
+     "tier": "niche"
+    },
+    {
+     "name": "Miles Davis",
+     "tier": "niche"
+    },
+    {
+     "name": "John Coltrane",
+     "tier": "niche"
+    },
+    {
+     "name": "Thelonious Monk",
+     "tier": "niche"
+    },
+    {
+     "name": "Mahalia Jackson",
+     "tier": "niche"
+    },
+    {
+     "name": "Scott Joplin",
+     "tier": "niche"
+    },
+    {
+     "name": "Little Richard",
+     "tier": "niche"
+    },
+    {
+     "name": "Marvin Gaye",
+     "tier": "niche"
+    },
+    {
+     "name": "Sister Rosetta Tharpe",
+     "tier": "niche"
+    },
+    {
+     "name": "DJ Kool Herc",
+     "tier": "niche"
+    },
+    {
+     "name": "Grandmaster Flash",
+     "tier": "niche"
+    },
+    {
+     "name": "Kendrick Lamar",
+     "tier": "niche"
+    },
+    {
+     "name": "Prince",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Elvis Presley",
+    "Frank Sinatra",
+    "Johnny Cash"
+   ]
+  },
+  {
+   "prompt": "Name a civil rights organization.",
+   "topic": "Civil Rights Movement",
+   "answers": [
+    {
+     "name": "NAACP",
+     "tier": "broad"
+    },
+    {
+     "name": "SCLC",
+     "tier": "broad",
+     "aliases": [
+      "Southern Christian Leadership Conference"
+     ]
+    },
+    {
+     "name": "SNCC",
+     "tier": "broad",
+     "aliases": [
+      "Student Nonviolent Coordinating Committee"
+     ]
+    },
+    {
+     "name": "CORE",
+     "tier": "broad",
+     "aliases": [
+      "Congress of Racial Equality"
+     ]
+    },
+    {
+     "name": "National Urban League",
+     "tier": "medium"
+    },
+    {
+     "name": "Black Panther Party",
+     "tier": "medium"
+    },
+    {
+     "name": "Nation of Islam",
+     "tier": "medium"
+    },
+    {
+     "name": "Montgomery Improvement Association",
+     "tier": "medium"
+    },
+    {
+     "name": "NAACP Legal Defense Fund",
+     "tier": "medium"
+    },
+    {
+     "name": "Mississippi Freedom Democratic Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Council of Federated Organizations",
+     "tier": "niche"
+    },
+    {
+     "name": "Women's Political Council",
+     "tier": "niche"
+    },
+    {
+     "name": "National Council of Negro Women",
+     "tier": "niche"
+    },
+    {
+     "name": "Deacons for Defense and Justice",
+     "tier": "niche"
+    },
+    {
+     "name": "Organization of Afro-American Unity",
+     "tier": "niche"
+    },
+    {
+     "name": "Combahee River Collective",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Lives Matter",
+     "tier": "niche"
+    },
+    {
+     "name": "Brotherhood of Sleeping Car Porters",
+     "tier": "niche"
+    },
+    {
+     "name": "Highlander Folk School",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ku Klux Klan",
+    "John Birch Society",
+    "White Citizens' Council"
+   ]
+  },
+  {
+   "prompt": "Name a leader of the civil rights movement.",
+   "topic": "Civil Rights Movement",
+   "answers": [
+    {
+     "name": "Martin Luther King Jr.",
+     "tier": "broad",
+     "aliases": [
+      "MLK"
+     ]
+    },
+    {
+     "name": "Rosa Parks",
+     "tier": "broad"
+    },
+    {
+     "name": "Malcolm X",
+     "tier": "broad"
+    },
+    {
+     "name": "John Lewis",
+     "tier": "broad"
+    },
+    {
+     "name": "Thurgood Marshall",
+     "tier": "broad"
+    },
+    {
+     "name": "Ella Baker",
+     "tier": "medium"
+    },
+    {
+     "name": "Fannie Lou Hamer",
+     "tier": "medium"
+    },
+    {
+     "name": "Medgar Evers",
+     "tier": "medium"
+    },
+    {
+     "name": "Bayard Rustin",
+     "tier": "medium"
+    },
+    {
+     "name": "A. Philip Randolph",
+     "tier": "medium"
+    },
+    {
+     "name": "Diane Nash",
+     "tier": "medium"
+    },
+    {
+     "name": "Ralph Abernathy",
+     "tier": "niche"
+    },
+    {
+     "name": "Fred Shuttlesworth",
+     "tier": "niche"
+    },
+    {
+     "name": "Septima Clark",
+     "tier": "niche"
+    },
+    {
+     "name": "Jo Ann Robinson",
+     "tier": "niche"
+    },
+    {
+     "name": "Stokely Carmichael",
+     "tier": "niche",
+     "aliases": [
+      "Kwame Ture"
+     ]
+    },
+    {
+     "name": "James Farmer",
+     "tier": "niche"
+    },
+    {
+     "name": "Roy Wilkins",
+     "tier": "niche"
+    },
+    {
+     "name": "Whitney Young",
+     "tier": "niche"
+    },
+    {
+     "name": "Dorothy Height",
+     "tier": "niche"
+    },
+    {
+     "name": "Daisy Bates",
+     "tier": "niche"
+    },
+    {
+     "name": "Bob Moses",
+     "tier": "niche"
+    },
+    {
+     "name": "Claudette Colvin",
+     "tier": "niche"
+    },
+    {
+     "name": "Andrew Young",
+     "tier": "niche"
+    },
+    {
+     "name": "James Bevel",
+     "tier": "niche"
+    },
+    {
+     "name": "Pauli Murray",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "George Wallace",
+    "Bull Connor",
+    "Strom Thurmond"
+   ]
+  },
+  {
+   "prompt": "Name a strategy or tactic of the civil rights movement.",
+   "topic": "Civil Rights Movement",
+   "answers": [
+    {
+     "name": "Nonviolence",
+     "tier": "broad",
+     "aliases": [
+      "nonviolent resistance"
+     ]
+    },
+    {
+     "name": "Boycotts",
+     "tier": "broad"
+    },
+    {
+     "name": "Sit-ins",
+     "tier": "broad"
+    },
+    {
+     "name": "Marches",
+     "tier": "broad"
+    },
+    {
+     "name": "Voter registration",
+     "tier": "broad"
+    },
+    {
+     "name": "Freedom Rides",
+     "tier": "medium"
+    },
+    {
+     "name": "Civil disobedience",
+     "tier": "medium"
+    },
+    {
+     "name": "Litigation",
+     "tier": "medium"
+    },
+    {
+     "name": "Mass meetings",
+     "tier": "medium"
+    },
+    {
+     "name": "Freedom songs",
+     "tier": "medium"
+    },
+    {
+     "name": "Jail, no bail",
+     "tier": "medium"
+    },
+    {
+     "name": "Freedom Schools",
+     "tier": "niche"
+    },
+    {
+     "name": "Kneel-ins",
+     "tier": "niche"
+    },
+    {
+     "name": "Wade-ins",
+     "tier": "niche"
+    },
+    {
+     "name": "Economic pressure",
+     "tier": "niche"
+    },
+    {
+     "name": "Media strategy",
+     "tier": "niche"
+    },
+    {
+     "name": "Direct action",
+     "tier": "niche"
+    },
+    {
+     "name": "Children's Crusade",
+     "tier": "niche"
+    },
+    {
+     "name": "Citizenship schools",
+     "tier": "niche"
+    },
+    {
+     "name": "Armed self-defense",
+     "tier": "niche"
+    },
+    {
+     "name": "Freedom Summer",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Power",
+     "tier": "niche"
+    },
+    {
+     "name": "Mass incarceration protests",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Secession",
+    "Filibuster",
+    "Nullification"
+   ]
+  },
+  {
+   "prompt": "Name a key event of the civil rights movement.",
+   "topic": "Civil Rights Movement",
+   "answers": [
+    {
+     "name": "Montgomery Bus Boycott",
+     "tier": "broad"
+    },
+    {
+     "name": "March on Washington",
+     "tier": "broad"
+    },
+    {
+     "name": "Brown v. Board of Education",
+     "tier": "broad"
+    },
+    {
+     "name": "Selma to Montgomery march",
+     "tier": "broad"
+    },
+    {
+     "name": "Little Rock Nine",
+     "tier": "medium"
+    },
+    {
+     "name": "Greensboro sit-ins",
+     "tier": "medium"
+    },
+    {
+     "name": "Birmingham campaign",
+     "tier": "medium"
+    },
+    {
+     "name": "Freedom Summer",
+     "tier": "medium"
+    },
+    {
+     "name": "Emmett Till's murder",
+     "tier": "medium"
+    },
+    {
+     "name": "Bloody Sunday",
+     "tier": "medium"
+    },
+    {
+     "name": "Albany Movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Ole Miss integration",
+     "tier": "niche"
+    },
+    {
+     "name": "16th Street Baptist Church bombing",
+     "tier": "niche"
+    },
+    {
+     "name": "Mississippi Freedom Summer murders",
+     "tier": "niche"
+    },
+    {
+     "name": "Orangeburg massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "Memphis sanitation strike",
+     "tier": "niche"
+    },
+    {
+     "name": "Assassination of Medgar Evers",
+     "tier": "niche"
+    },
+    {
+     "name": "Nashville sit-ins",
+     "tier": "niche"
+    },
+    {
+     "name": "Poor People's Campaign",
+     "tier": "niche"
+    },
+    {
+     "name": "Watts uprising",
+     "tier": "niche"
+    },
+    {
+     "name": "Detroit 1967",
+     "tier": "niche"
+    },
+    {
+     "name": "Stand in the Schoolhouse Door",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Seneca Falls",
+    "Boston Tea Party",
+    "Haymarket Affair"
+   ]
+  },
+  {
+   "prompt": "Name a concept or figure of the Black Power movement.",
+   "topic": "Black Power",
+   "answers": [
+    {
+     "name": "Black Power",
+     "tier": "broad"
+    },
+    {
+     "name": "Malcolm X",
+     "tier": "broad"
+    },
+    {
+     "name": "Black Panther Party",
+     "tier": "broad"
+    },
+    {
+     "name": "Black is beautiful",
+     "tier": "broad"
+    },
+    {
+     "name": "Stokely Carmichael",
+     "tier": "medium",
+     "aliases": [
+      "Kwame Ture"
+     ]
+    },
+    {
+     "name": "Huey P. Newton",
+     "tier": "medium"
+    },
+    {
+     "name": "Bobby Seale",
+     "tier": "medium"
+    },
+    {
+     "name": "Angela Davis",
+     "tier": "medium"
+    },
+    {
+     "name": "Self-determination",
+     "tier": "medium"
+    },
+    {
+     "name": "Free Breakfast for Children program",
+     "tier": "medium"
+    },
+    {
+     "name": "Ten-Point Program",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Arts Movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Amiri Baraka",
+     "tier": "niche"
+    },
+    {
+     "name": "Kathleen Cleaver",
+     "tier": "niche"
+    },
+    {
+     "name": "Fred Hampton",
+     "tier": "niche"
+    },
+    {
+     "name": "H. Rap Brown",
+     "tier": "niche"
+    },
+    {
+     "name": "Assata Shakur",
+     "tier": "niche"
+    },
+    {
+     "name": "Elaine Brown",
+     "tier": "niche"
+    },
+    {
+     "name": "Pan-Africanism",
+     "tier": "niche"
+    },
+    {
+     "name": "Afrocentricity",
+     "tier": "niche"
+    },
+    {
+     "name": "Black nationalism",
+     "tier": "niche"
+    },
+    {
+     "name": "1968 Olympics Black Power salute",
+     "tier": "niche"
+    },
+    {
+     "name": "COINTELPRO",
+     "tier": "niche"
+    },
+    {
+     "name": "Republic of New Afrika",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Accommodationism",
+    "Atlanta Compromise",
+    "Talented Tenth"
+   ]
+  },
+  {
+   "prompt": "Name a thinker of Pan-Africanism or the African diaspora.",
+   "topic": "Diaspora",
+   "answers": [
+    {
+     "name": "Marcus Garvey",
+     "tier": "broad",
+     "aliases": [
+      "Garvey"
+     ]
+    },
+    {
+     "name": "W.E.B. Du Bois",
+     "tier": "broad"
+    },
+    {
+     "name": "Kwame Nkrumah",
+     "tier": "broad",
+     "aliases": [
+      "Nkrumah"
+     ]
+    },
+    {
+     "name": "Nelson Mandela",
+     "tier": "broad"
+    },
+    {
+     "name": "Frantz Fanon",
+     "tier": "medium",
+     "aliases": [
+      "Fanon"
+     ]
+    },
+    {
+     "name": "Aimé Césaire",
+     "tier": "medium",
+     "aliases": [
+      "Aime Cesaire"
+     ]
+    },
+    {
+     "name": "Léopold Senghor",
+     "tier": "medium",
+     "aliases": [
+      "Senghor"
+     ]
+    },
+    {
+     "name": "Patrice Lumumba",
+     "tier": "medium"
+    },
+    {
+     "name": "Malcolm X",
+     "tier": "medium"
+    },
+    {
+     "name": "Edward Wilmot Blyden",
+     "tier": "niche"
+    },
+    {
+     "name": "Paul Cuffe",
+     "tier": "niche"
+    },
+    {
+     "name": "Martin Delany",
+     "tier": "niche"
+    },
+    {
+     "name": "Henry Sylvester Williams",
+     "tier": "niche"
+    },
+    {
+     "name": "George Padmore",
+     "tier": "niche"
+    },
+    {
+     "name": "C.L.R. James",
+     "tier": "niche"
+    },
+    {
+     "name": "Amy Jacques Garvey",
+     "tier": "niche"
+    },
+    {
+     "name": "Walter Rodney",
+     "tier": "niche"
+    },
+    {
+     "name": "Steve Biko",
+     "tier": "niche"
+    },
+    {
+     "name": "Thomas Sankara",
+     "tier": "niche"
+    },
+    {
+     "name": "Julius Nyerere",
+     "tier": "niche"
+    },
+    {
+     "name": "Sékou Touré",
+     "tier": "niche"
+    },
+    {
+     "name": "Claudia Jones",
+     "tier": "niche"
+    },
+    {
+     "name": "Arturo Schomburg",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cecil Rhodes",
+    "King Leopold II",
+    "Winston Churchill"
+   ]
+  },
+  {
+   "prompt": "Name a Black woman writer or thinker.",
+   "topic": "Literature",
+   "answers": [
+    {
+     "name": "Maya Angelou",
+     "tier": "broad"
+    },
+    {
+     "name": "Toni Morrison",
+     "tier": "broad"
+    },
+    {
+     "name": "Zora Neale Hurston",
+     "tier": "broad"
+    },
+    {
+     "name": "Alice Walker",
+     "tier": "broad"
+    },
+    {
+     "name": "bell hooks",
+     "tier": "medium"
+    },
+    {
+     "name": "Audre Lorde",
+     "tier": "medium"
+    },
+    {
+     "name": "Lorraine Hansberry",
+     "tier": "medium"
+    },
+    {
+     "name": "Gwendolyn Brooks",
+     "tier": "medium"
+    },
+    {
+     "name": "Octavia Butler",
+     "tier": "medium"
+    },
+    {
+     "name": "Angela Davis",
+     "tier": "medium"
+    },
+    {
+     "name": "Anna Julia Cooper",
+     "tier": "niche"
+    },
+    {
+     "name": "Kimberlé Crenshaw",
+     "tier": "niche"
+    },
+    {
+     "name": "Patricia Hill Collins",
+     "tier": "niche"
+    },
+    {
+     "name": "June Jordan",
+     "tier": "niche"
+    },
+    {
+     "name": "Nikki Giovanni",
+     "tier": "niche"
+    },
+    {
+     "name": "Sonia Sanchez",
+     "tier": "niche"
+    },
+    {
+     "name": "Ntozake Shange",
+     "tier": "niche"
+    },
+    {
+     "name": "Jamaica Kincaid",
+     "tier": "niche"
+    },
+    {
+     "name": "Paule Marshall",
+     "tier": "niche"
+    },
+    {
+     "name": "Lucille Clifton",
+     "tier": "niche"
+    },
+    {
+     "name": "Rita Dove",
+     "tier": "niche"
+    },
+    {
+     "name": "Jesmyn Ward",
+     "tier": "niche"
+    },
+    {
+     "name": "Isabel Wilkerson",
+     "tier": "niche"
+    },
+    {
+     "name": "Claudia Rankine",
+     "tier": "niche"
+    },
+    {
+     "name": "Frances Ellen Watkins Harper",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Jane Austen",
+    "Virginia Woolf",
+    "Emily Dickinson"
+   ]
+  },
+  {
+   "prompt": "Name a Black male writer or thinker.",
+   "topic": "Literature",
+   "answers": [
+    {
+     "name": "James Baldwin",
+     "tier": "broad"
+    },
+    {
+     "name": "Langston Hughes",
+     "tier": "broad"
+    },
+    {
+     "name": "Ralph Ellison",
+     "tier": "broad"
+    },
+    {
+     "name": "Richard Wright",
+     "tier": "broad"
+    },
+    {
+     "name": "Frederick Douglass",
+     "tier": "broad"
+    },
+    {
+     "name": "W.E.B. Du Bois",
+     "tier": "medium"
+    },
+    {
+     "name": "August Wilson",
+     "tier": "medium"
+    },
+    {
+     "name": "Ta-Nehisi Coates",
+     "tier": "medium"
+    },
+    {
+     "name": "Amiri Baraka",
+     "tier": "medium"
+    },
+    {
+     "name": "Countee Cullen",
+     "tier": "medium"
+    },
+    {
+     "name": "Paul Laurence Dunbar",
+     "tier": "niche"
+    },
+    {
+     "name": "Charles Chesnutt",
+     "tier": "niche"
+    },
+    {
+     "name": "Jean Toomer",
+     "tier": "niche"
+    },
+    {
+     "name": "Claude McKay",
+     "tier": "niche"
+    },
+    {
+     "name": "Ishmael Reed",
+     "tier": "niche"
+    },
+    {
+     "name": "Ernest Gaines",
+     "tier": "niche"
+    },
+    {
+     "name": "Colson Whitehead",
+     "tier": "niche"
+    },
+    {
+     "name": "Cornel West",
+     "tier": "niche"
+    },
+    {
+     "name": "Henry Louis Gates Jr.",
+     "tier": "niche"
+    },
+    {
+     "name": "Carter G. Woodson",
+     "tier": "niche"
+    },
+    {
+     "name": "Alain Locke",
+     "tier": "niche"
+    },
+    {
+     "name": "Kiese Laymon",
+     "tier": "niche"
+    },
+    {
+     "name": "Yusef Komunyakaa",
+     "tier": "niche"
+    },
+    {
+     "name": "Ibram X. Kendi",
+     "tier": "niche"
+    },
+    {
+     "name": "Clint Smith",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mark Twain",
+    "Ernest Hemingway",
+    "William Faulkner"
+   ]
+  },
+  {
+   "prompt": "Name a Black visual artist.",
+   "topic": "Arts and Culture",
+   "answers": [
+    {
+     "name": "Jacob Lawrence",
+     "tier": "broad"
+    },
+    {
+     "name": "Jean-Michel Basquiat",
+     "tier": "broad",
+     "aliases": [
+      "Basquiat"
+     ]
+    },
+    {
+     "name": "Kara Walker",
+     "tier": "broad"
+    },
+    {
+     "name": "Kehinde Wiley",
+     "tier": "broad"
+    },
+    {
+     "name": "Augusta Savage",
+     "tier": "medium"
+    },
+    {
+     "name": "Romare Bearden",
+     "tier": "medium"
+    },
+    {
+     "name": "Faith Ringgold",
+     "tier": "medium"
+    },
+    {
+     "name": "Aaron Douglas",
+     "tier": "medium"
+    },
+    {
+     "name": "Amy Sherald",
+     "tier": "medium"
+    },
+    {
+     "name": "Gordon Parks",
+     "tier": "medium"
+    },
+    {
+     "name": "Henry Ossawa Tanner",
+     "tier": "niche"
+    },
+    {
+     "name": "Elizabeth Catlett",
+     "tier": "niche"
+    },
+    {
+     "name": "Alma Thomas",
+     "tier": "niche"
+    },
+    {
+     "name": "Edmonia Lewis",
+     "tier": "niche"
+    },
+    {
+     "name": "Archibald Motley",
+     "tier": "niche"
+    },
+    {
+     "name": "Betye Saar",
+     "tier": "niche"
+    },
+    {
+     "name": "Carrie Mae Weems",
+     "tier": "niche"
+    },
+    {
+     "name": "Kerry James Marshall",
+     "tier": "niche"
+    },
+    {
+     "name": "Mickalene Thomas",
+     "tier": "niche"
+    },
+    {
+     "name": "Lorna Simpson",
+     "tier": "niche"
+    },
+    {
+     "name": "Horace Pippin",
+     "tier": "niche"
+    },
+    {
+     "name": "Beauford Delaney",
+     "tier": "niche"
+    },
+    {
+     "name": "Charles White",
+     "tier": "niche"
+    },
+    {
+     "name": "Bisa Butler",
+     "tier": "niche"
+    },
+    {
+     "name": "Lois Mailou Jones",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Andy Warhol",
+    "Georgia O'Keeffe",
+    "Jackson Pollock"
+   ]
+  },
+  {
+   "prompt": "Name a Black athlete who broke barriers.",
+   "topic": "Arts and Culture",
+   "answers": [
+    {
+     "name": "Jackie Robinson",
+     "tier": "broad"
+    },
+    {
+     "name": "Jesse Owens",
+     "tier": "broad"
+    },
+    {
+     "name": "Muhammad Ali",
+     "tier": "broad"
+    },
+    {
+     "name": "Serena Williams",
+     "tier": "broad"
+    },
+    {
+     "name": "Michael Jordan",
+     "tier": "broad"
+    },
+    {
+     "name": "Althea Gibson",
+     "tier": "medium"
+    },
+    {
+     "name": "Arthur Ashe",
+     "tier": "medium"
+    },
+    {
+     "name": "Wilma Rudolph",
+     "tier": "medium"
+    },
+    {
+     "name": "Joe Louis",
+     "tier": "medium"
+    },
+    {
+     "name": "Jack Johnson",
+     "tier": "medium"
+    },
+    {
+     "name": "Bill Russell",
+     "tier": "medium"
+    },
+    {
+     "name": "Fritz Pollard",
+     "tier": "niche"
+    },
+    {
+     "name": "Moses Fleetwood Walker",
+     "tier": "niche"
+    },
+    {
+     "name": "Major Taylor",
+     "tier": "niche"
+    },
+    {
+     "name": "Alice Coachman",
+     "tier": "niche"
+    },
+    {
+     "name": "Tommie Smith",
+     "tier": "niche"
+    },
+    {
+     "name": "John Carlos",
+     "tier": "niche"
+    },
+    {
+     "name": "Curt Flood",
+     "tier": "niche"
+    },
+    {
+     "name": "Kenny Washington",
+     "tier": "niche"
+    },
+    {
+     "name": "Earl Lloyd",
+     "tier": "niche"
+    },
+    {
+     "name": "Willie O'Ree",
+     "tier": "niche"
+    },
+    {
+     "name": "Simone Biles",
+     "tier": "niche"
+    },
+    {
+     "name": "Tiger Woods",
+     "tier": "niche"
+    },
+    {
+     "name": "Venus Williams",
+     "tier": "niche"
+    },
+    {
+     "name": "Wendell Scott",
+     "tier": "niche"
+    },
+    {
+     "name": "Colin Kaepernick",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Babe Ruth",
+    "Lou Gehrig",
+    "Mickey Mantle"
+   ]
+  },
+  {
+   "prompt": "Name a Black scientist, inventor or innovator.",
+   "topic": "Science and Innovation",
+   "answers": [
+    {
+     "name": "George Washington Carver",
+     "tier": "broad"
+    },
+    {
+     "name": "Katherine Johnson",
+     "tier": "broad"
+    },
+    {
+     "name": "Garrett Morgan",
+     "tier": "broad"
+    },
+    {
+     "name": "Madam C.J. Walker",
+     "tier": "broad"
+    },
+    {
+     "name": "Benjamin Banneker",
+     "tier": "medium"
+    },
+    {
+     "name": "Charles Drew",
+     "tier": "medium"
+    },
+    {
+     "name": "Mae Jemison",
+     "tier": "medium"
+    },
+    {
+     "name": "Dorothy Vaughan",
+     "tier": "medium"
+    },
+    {
+     "name": "Mary Jackson",
+     "tier": "medium"
+    },
+    {
+     "name": "Lewis Latimer",
+     "tier": "medium"
+    },
+    {
+     "name": "Granville Woods",
+     "tier": "niche"
+    },
+    {
+     "name": "Elijah McCoy",
+     "tier": "niche"
+    },
+    {
+     "name": "Daniel Hale Williams",
+     "tier": "niche"
+    },
+    {
+     "name": "Percy Julian",
+     "tier": "niche"
+    },
+    {
+     "name": "Patricia Bath",
+     "tier": "niche"
+    },
+    {
+     "name": "Gladys West",
+     "tier": "niche"
+    },
+    {
+     "name": "Mark Dean",
+     "tier": "niche"
+    },
+    {
+     "name": "Lonnie Johnson",
+     "tier": "niche"
+    },
+    {
+     "name": "Shirley Ann Jackson",
+     "tier": "niche"
+    },
+    {
+     "name": "Ernest Everett Just",
+     "tier": "niche"
+    },
+    {
+     "name": "Jan Ernst Matzeliger",
+     "tier": "niche"
+    },
+    {
+     "name": "Alice Ball",
+     "tier": "niche"
+    },
+    {
+     "name": "Marie Van Brittan Brown",
+     "tier": "niche"
+    },
+    {
+     "name": "Kizzmekia Corbett",
+     "tier": "niche"
+    },
+    {
+     "name": "Neil deGrasse Tyson",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thomas Edison",
+    "Albert Einstein",
+    "Henry Ford"
+   ]
+  },
+  {
+   "prompt": "Name a Black political leader or elected official.",
+   "topic": "Politics",
+   "answers": [
+    {
+     "name": "Barack Obama",
+     "tier": "broad"
+    },
+    {
+     "name": "Kamala Harris",
+     "tier": "broad"
+    },
+    {
+     "name": "Shirley Chisholm",
+     "tier": "broad"
+    },
+    {
+     "name": "John Lewis",
+     "tier": "broad"
+    },
+    {
+     "name": "Hiram Revels",
+     "tier": "medium"
+    },
+    {
+     "name": "Thurgood Marshall",
+     "tier": "medium"
+    },
+    {
+     "name": "Colin Powell",
+     "tier": "medium"
+    },
+    {
+     "name": "Condoleezza Rice",
+     "tier": "medium"
+    },
+    {
+     "name": "Jesse Jackson",
+     "tier": "medium"
+    },
+    {
+     "name": "Barbara Jordan",
+     "tier": "medium"
+    },
+    {
+     "name": "Blanche Bruce",
+     "tier": "niche"
+    },
+    {
+     "name": "Robert Smalls",
+     "tier": "niche"
+    },
+    {
+     "name": "Joseph Rainey",
+     "tier": "niche"
+    },
+    {
+     "name": "Oscar De Priest",
+     "tier": "niche"
+    },
+    {
+     "name": "Adam Clayton Powell Jr.",
+     "tier": "niche"
+    },
+    {
+     "name": "Edward Brooke",
+     "tier": "niche"
+    },
+    {
+     "name": "Carol Moseley Braun",
+     "tier": "niche"
+    },
+    {
+     "name": "Douglas Wilder",
+     "tier": "niche"
+    },
+    {
+     "name": "Maxine Waters",
+     "tier": "niche"
+    },
+    {
+     "name": "Stacey Abrams",
+     "tier": "niche"
+    },
+    {
+     "name": "Ketanji Brown Jackson",
+     "tier": "niche"
+    },
+    {
+     "name": "Raphael Warnock",
+     "tier": "niche"
+    },
+    {
+     "name": "Harold Washington",
+     "tier": "niche"
+    },
+    {
+     "name": "Shirley Franklin",
+     "tier": "niche"
+    },
+    {
+     "name": "Clarence Thomas",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Strom Thurmond",
+    "George Wallace",
+    "Jefferson Davis"
+   ]
+  },
+  {
+   "prompt": "Name a landmark court case or law about Black civil rights.",
+   "topic": "Civil Rights Movement",
+   "answers": [
+    {
+     "name": "Brown v. Board of Education",
+     "tier": "broad"
+    },
+    {
+     "name": "Plessy v. Ferguson",
+     "tier": "broad"
+    },
+    {
+     "name": "Civil Rights Act of 1964",
+     "tier": "broad"
+    },
+    {
+     "name": "Voting Rights Act of 1965",
+     "tier": "broad"
+    },
+    {
+     "name": "Dred Scott v. Sandford",
+     "tier": "medium"
+    },
+    {
+     "name": "Loving v. Virginia",
+     "tier": "medium"
+    },
+    {
+     "name": "Fair Housing Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Shelley v. Kraemer",
+     "tier": "medium"
+    },
+    {
+     "name": "Sweatt v. Painter",
+     "tier": "medium"
+    },
+    {
+     "name": "Morgan v. Virginia",
+     "tier": "medium"
+    },
+    {
+     "name": "Guinn v. United States",
+     "tier": "niche"
+    },
+    {
+     "name": "Smith v. Allwright",
+     "tier": "niche"
+    },
+    {
+     "name": "Missouri ex rel. Gaines v. Canada",
+     "tier": "niche"
+    },
+    {
+     "name": "Browder v. Gayle",
+     "tier": "niche"
+    },
+    {
+     "name": "Boynton v. Virginia",
+     "tier": "niche"
+    },
+    {
+     "name": "Heart of Atlanta Motel v. United States",
+     "tier": "niche"
+    },
+    {
+     "name": "Swann v. Charlotte-Mecklenburg",
+     "tier": "niche"
+    },
+    {
+     "name": "Shelby County v. Holder",
+     "tier": "niche"
+    },
+    {
+     "name": "Batson v. Kentucky",
+     "tier": "niche"
+    },
+    {
+     "name": "Regents v. Bakke",
+     "tier": "niche"
+    },
+    {
+     "name": "Buchanan v. Warley",
+     "tier": "niche"
+    },
+    {
+     "name": "Mendez v. Westminster",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Marbury v. Madison",
+    "Miranda v. Arizona",
+    "Roe v. Wade"
+   ]
+  },
+  {
+   "prompt": "Name a Black-founded institution, publication or business.",
+   "topic": "Institutions",
+   "answers": [
+    {
+     "name": "Ebony",
+     "tier": "broad"
+    },
+    {
+     "name": "Jet",
+     "tier": "broad"
+    },
+    {
+     "name": "Motown Records",
+     "tier": "broad",
+     "aliases": [
+      "Motown"
+     ]
+    },
+    {
+     "name": "BET",
+     "tier": "broad",
+     "aliases": [
+      "Black Entertainment Television"
+     ]
+    },
+    {
+     "name": "Chicago Defender",
+     "tier": "medium"
+    },
+    {
+     "name": "The Crisis",
+     "tier": "medium"
+    },
+    {
+     "name": "Essence",
+     "tier": "medium"
+    },
+    {
+     "name": "Freedom's Journal",
+     "tier": "medium"
+    },
+    {
+     "name": "North Star",
+     "tier": "medium"
+    },
+    {
+     "name": "Negro Leagues",
+     "tier": "medium"
+    },
+    {
+     "name": "AME Church",
+     "tier": "niche",
+     "aliases": [
+      "African Methodist Episcopal Church"
+     ]
+    },
+    {
+     "name": "Pittsburgh Courier",
+     "tier": "niche"
+    },
+    {
+     "name": "Amsterdam News",
+     "tier": "niche"
+    },
+    {
+     "name": "Johnson Publishing Company",
+     "tier": "niche"
+    },
+    {
+     "name": "Tuskegee Airmen",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Wall Street",
+     "tier": "niche"
+    },
+    {
+     "name": "North Carolina Mutual Life Insurance",
+     "tier": "niche"
+    },
+    {
+     "name": "Independence Federal Savings Bank",
+     "tier": "niche"
+    },
+    {
+     "name": "Schomburg Center",
+     "tier": "niche"
+    },
+    {
+     "name": "Alpha Phi Alpha",
+     "tier": "niche"
+    },
+    {
+     "name": "Delta Sigma Theta",
+     "tier": "niche"
+    },
+    {
+     "name": "Prince Hall Freemasonry",
+     "tier": "niche"
+    },
+    {
+     "name": "Apollo Theater",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "The New York Times",
+    "Time magazine",
+    "Ford Motor Company"
+   ]
+  },
+  {
+   "prompt": "Name a Black community or neighborhood significant in history.",
+   "topic": "Institutions",
+   "answers": [
+    {
+     "name": "Harlem",
+     "tier": "broad"
+    },
+    {
+     "name": "Greenwood",
+     "tier": "broad",
+     "aliases": [
+      "Black Wall Street"
+     ]
+    },
+    {
+     "name": "Bronzeville",
+     "tier": "broad"
+    },
+    {
+     "name": "Tulsa",
+     "tier": "broad"
+    },
+    {
+     "name": "Sweet Auburn",
+     "tier": "medium"
+    },
+    {
+     "name": "Eatonville",
+     "tier": "medium"
+    },
+    {
+     "name": "Seneca Village",
+     "tier": "medium"
+    },
+    {
+     "name": "U Street",
+     "tier": "medium",
+     "aliases": [
+      "Black Broadway"
+     ]
+    },
+    {
+     "name": "Hayti",
+     "tier": "medium"
+    },
+    {
+     "name": "Treme",
+     "tier": "medium"
+    },
+    {
+     "name": "Weeksville",
+     "tier": "niche"
+    },
+    {
+     "name": "Rosewood",
+     "tier": "niche"
+    },
+    {
+     "name": "Africatown",
+     "tier": "niche"
+    },
+    {
+     "name": "Freedmen's Town Houston",
+     "tier": "niche"
+    },
+    {
+     "name": "Jackson Ward",
+     "tier": "niche"
+    },
+    {
+     "name": "Leimert Park",
+     "tier": "niche"
+    },
+    {
+     "name": "Allensworth",
+     "tier": "niche"
+    },
+    {
+     "name": "Nicodemus",
+     "tier": "niche"
+    },
+    {
+     "name": "Mound Bayou",
+     "tier": "niche"
+    },
+    {
+     "name": "Hogan's Alley",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Bottom",
+     "tier": "niche"
+    },
+    {
+     "name": "Sugar Hill",
+     "tier": "niche"
+    },
+    {
+     "name": "Fillmore District",
+     "tier": "niche"
+    },
+    {
+     "name": "Fifth Ward",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Beacon Hill",
+    "Levittown",
+    "Greenwich Village"
+   ]
+  },
+  {
+   "prompt": "Name a cultural celebration or tradition in Black communities.",
+   "topic": "Arts and Culture",
+   "answers": [
+    {
+     "name": "Juneteenth",
+     "tier": "broad"
+    },
+    {
+     "name": "Kwanzaa",
+     "tier": "broad"
+    },
+    {
+     "name": "Black History Month",
+     "tier": "broad"
+    },
+    {
+     "name": "Soul food",
+     "tier": "broad"
+    },
+    {
+     "name": "Step shows",
+     "tier": "medium"
+    },
+    {
+     "name": "Homecoming",
+     "tier": "medium"
+    },
+    {
+     "name": "Second line parades",
+     "tier": "medium"
+    },
+    {
+     "name": "Jumping the broom",
+     "tier": "medium"
+    },
+    {
+     "name": "Watch Night",
+     "tier": "medium"
+    },
+    {
+     "name": "Gospel choirs",
+     "tier": "medium"
+    },
+    {
+     "name": "Hush harbors",
+     "tier": "niche"
+    },
+    {
+     "name": "Ring shout",
+     "tier": "niche"
+    },
+    {
+     "name": "Pinkster",
+     "tier": "niche"
+    },
+    {
+     "name": "Negro Election Day",
+     "tier": "niche"
+    },
+    {
+     "name": "Family reunions",
+     "tier": "niche"
+    },
+    {
+     "name": "Sunday dinner",
+     "tier": "niche"
+    },
+    {
+     "name": "Gullah traditions",
+     "tier": "niche"
+    },
+    {
+     "name": "Mardi Gras Indians",
+     "tier": "niche"
+    },
+    {
+     "name": "Hair braiding traditions",
+     "tier": "niche"
+    },
+    {
+     "name": "Spades",
+     "tier": "niche"
+    },
+    {
+     "name": "Double Dutch",
+     "tier": "niche"
+    },
+    {
+     "name": "Bid whist",
+     "tier": "niche"
+    },
+    {
+     "name": "Libation ceremony",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Oktoberfest",
+    "Saint Patrick's Day",
+    "Diwali"
+   ]
+  },
+  {
+   "prompt": "Name a concept in African American studies scholarship.",
+   "topic": "Theory",
+   "answers": [
+    {
+     "name": "Diaspora",
+     "tier": "broad"
+    },
+    {
+     "name": "Double consciousness",
+     "tier": "broad"
+    },
+    {
+     "name": "Intersectionality",
+     "tier": "broad"
+    },
+    {
+     "name": "Systemic racism",
+     "tier": "broad"
+    },
+    {
+     "name": "Racial capitalism",
+     "tier": "medium"
+    },
+    {
+     "name": "Afrofuturism",
+     "tier": "medium"
+    },
+    {
+     "name": "Critical race theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Talented Tenth",
+     "tier": "medium"
+    },
+    {
+     "name": "Colorism",
+     "tier": "medium"
+    },
+    {
+     "name": "Code-switching",
+     "tier": "medium"
+    },
+    {
+     "name": "Afrocentricity",
+     "tier": "niche"
+    },
+    {
+     "name": "Black feminism",
+     "tier": "niche"
+    },
+    {
+     "name": "Womanism",
+     "tier": "niche"
+    },
+    {
+     "name": "Négritude",
+     "tier": "niche"
+    },
+    {
+     "name": "The color line",
+     "tier": "niche"
+    },
+    {
+     "name": "Sankofa",
+     "tier": "niche"
+    },
+    {
+     "name": "Racial formation",
+     "tier": "niche"
+    },
+    {
+     "name": "Respectability politics",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Atlantic",
+     "tier": "niche"
+    },
+    {
+     "name": "Afropessimism",
+     "tier": "niche"
+    },
+    {
+     "name": "Misogynoir",
+     "tier": "niche"
+    },
+    {
+     "name": "Signifyin'",
+     "tier": "niche"
+    },
+    {
+     "name": "Racial uplift",
+     "tier": "niche"
+    },
+    {
+     "name": "Racial contract",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Manifest Destiny",
+    "Social Darwinism",
+    "Divine right"
+   ]
+  },
+  {
+   "prompt": "Name a way Black Americans served in a U.S. war.",
+   "topic": "Military Service",
+   "answers": [
+    {
+     "name": "Tuskegee Airmen",
+     "tier": "broad"
+    },
+    {
+     "name": "Buffalo Soldiers",
+     "tier": "broad"
+    },
+    {
+     "name": "54th Massachusetts Regiment",
+     "tier": "broad"
+    },
+    {
+     "name": "Harlem Hellfighters",
+     "tier": "broad"
+    },
+    {
+     "name": "Crispus Attucks",
+     "tier": "medium"
+    },
+    {
+     "name": "United States Colored Troops",
+     "tier": "medium"
+    },
+    {
+     "name": "Red Ball Express",
+     "tier": "medium"
+    },
+    {
+     "name": "761st Tank Battalion",
+     "tier": "medium"
+    },
+    {
+     "name": "Double V campaign",
+     "tier": "medium"
+    },
+    {
+     "name": "Executive Order 9981",
+     "tier": "medium"
+    },
+    {
+     "name": "1st Rhode Island Regiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Doris Miller",
+     "tier": "niche"
+    },
+    {
+     "name": "Six Triple Eight",
+     "tier": "niche",
+     "aliases": [
+      "6888th Battalion"
+     ]
+    },
+    {
+     "name": "Montford Point Marines",
+     "tier": "niche"
+    },
+    {
+     "name": "Port Chicago disaster",
+     "tier": "niche"
+    },
+    {
+     "name": "Henry Johnson",
+     "tier": "niche"
+    },
+    {
+     "name": "William Carney",
+     "tier": "niche"
+    },
+    {
+     "name": "Benjamin O. Davis Sr.",
+     "tier": "niche"
+    },
+    {
+     "name": "Benjamin O. Davis Jr.",
+     "tier": "niche"
+    },
+    {
+     "name": "Colin Powell",
+     "tier": "niche"
+    },
+    {
+     "name": "Golden Thirteen",
+     "tier": "niche"
+    },
+    {
+     "name": "Houston riot of 1917",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rough Riders",
+    "Hessians",
+    "Green Mountain Boys"
+   ]
+  },
+  {
+   "prompt": "Name an event of racial violence in U.S. history.",
+   "topic": "Jim Crow",
+   "answers": [
+    {
+     "name": "Tulsa race massacre",
+     "tier": "broad"
+    },
+    {
+     "name": "Lynching of Emmett Till",
+     "tier": "broad",
+     "aliases": [
+      "Emmett Till"
+     ]
+    },
+    {
+     "name": "Red Summer",
+     "tier": "broad"
+    },
+    {
+     "name": "16th Street Baptist Church bombing",
+     "tier": "broad"
+    },
+    {
+     "name": "Colfax massacre",
+     "tier": "medium"
+    },
+    {
+     "name": "Rosewood massacre",
+     "tier": "medium"
+    },
+    {
+     "name": "Wilmington coup of 1898",
+     "tier": "medium"
+    },
+    {
+     "name": "Elaine massacre",
+     "tier": "medium"
+    },
+    {
+     "name": "Atlanta race riot of 1906",
+     "tier": "medium"
+    },
+    {
+     "name": "East St. Louis riot",
+     "tier": "medium"
+    },
+    {
+     "name": "Memphis massacre of 1866",
+     "tier": "niche"
+    },
+    {
+     "name": "New Orleans massacre of 1866",
+     "tier": "niche"
+    },
+    {
+     "name": "Springfield race riot of 1908",
+     "tier": "niche"
+    },
+    {
+     "name": "Chicago race riot of 1919",
+     "tier": "niche"
+    },
+    {
+     "name": "Slocum massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "Detroit race riot of 1943",
+     "tier": "niche"
+    },
+    {
+     "name": "Mother Emanuel church shooting",
+     "tier": "niche"
+    },
+    {
+     "name": "Ocoee massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "Hamburg massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "Clinton massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "Thibodaux massacre",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Boston Massacre",
+    "Haymarket Riot",
+    "Kent State"
+   ]
+  },
+  {
+   "prompt": "Name a contemporary issue studied in African American studies.",
+   "topic": "Contemporary Issues",
+   "answers": [
+    {
+     "name": "Mass incarceration",
+     "tier": "broad"
+    },
+    {
+     "name": "Police brutality",
+     "tier": "broad"
+    },
+    {
+     "name": "Voting rights",
+     "tier": "broad"
+    },
+    {
+     "name": "Racial wealth gap",
+     "tier": "broad"
+    },
+    {
+     "name": "Black Lives Matter",
+     "tier": "medium"
+    },
+    {
+     "name": "Education inequality",
+     "tier": "medium"
+    },
+    {
+     "name": "Health disparities",
+     "tier": "medium"
+    },
+    {
+     "name": "Housing discrimination",
+     "tier": "medium"
+    },
+    {
+     "name": "Gentrification",
+     "tier": "medium"
+    },
+    {
+     "name": "Reparations",
+     "tier": "medium"
+    },
+    {
+     "name": "School-to-prison pipeline",
+     "tier": "niche"
+    },
+    {
+     "name": "Environmental racism",
+     "tier": "niche"
+    },
+    {
+     "name": "Food deserts",
+     "tier": "niche"
+    },
+    {
+     "name": "Maternal mortality gap",
+     "tier": "niche"
+    },
+    {
+     "name": "Redlining legacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Voter suppression",
+     "tier": "niche"
+    },
+    {
+     "name": "Criminal justice reform",
+     "tier": "niche"
+    },
+    {
+     "name": "Affirmative action debates",
+     "tier": "niche"
+    },
+    {
+     "name": "Representation in media",
+     "tier": "niche"
+    },
+    {
+     "name": "The New Jim Crow",
+     "tier": "niche"
+    },
+    {
+     "name": "Black entrepreneurship",
+     "tier": "niche"
+    },
+    {
+     "name": "Digital divide",
+     "tier": "niche"
+    },
+    {
+     "name": "Colorism",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Prohibition",
+    "Temperance",
+    "Tariff of Abominations"
+   ]
+  },
+  {
+   "prompt": "Name a place in the African diaspora outside the U.S.",
+   "topic": "Diaspora",
+   "answers": [
+    {
+     "name": "Haiti",
+     "tier": "broad"
+    },
+    {
+     "name": "Jamaica",
+     "tier": "broad"
+    },
+    {
+     "name": "Brazil",
+     "tier": "broad"
+    },
+    {
+     "name": "Caribbean",
+     "tier": "broad"
+    },
+    {
+     "name": "Cuba",
+     "tier": "medium"
+    },
+    {
+     "name": "Trinidad and Tobago",
+     "tier": "medium"
+    },
+    {
+     "name": "Barbados",
+     "tier": "medium"
+    },
+    {
+     "name": "Dominican Republic",
+     "tier": "medium"
+    },
+    {
+     "name": "Colombia",
+     "tier": "medium"
+    },
+    {
+     "name": "Canada",
+     "tier": "medium"
+    },
+    {
+     "name": "Bahia",
+     "tier": "niche"
+    },
+    {
+     "name": "Salvador",
+     "tier": "niche"
+    },
+    {
+     "name": "Palmares",
+     "tier": "niche"
+    },
+    {
+     "name": "Suriname",
+     "tier": "niche"
+    },
+    {
+     "name": "Guyana",
+     "tier": "niche"
+    },
+    {
+     "name": "Puerto Rico",
+     "tier": "niche"
+    },
+    {
+     "name": "Panama",
+     "tier": "niche"
+    },
+    {
+     "name": "Belize",
+     "tier": "niche"
+    },
+    {
+     "name": "Liberia",
+     "tier": "niche"
+    },
+    {
+     "name": "Sierra Leone",
+     "tier": "niche"
+    },
+    {
+     "name": "Nova Scotia",
+     "tier": "niche"
+    },
+    {
+     "name": "London",
+     "tier": "niche"
+    },
+    {
+     "name": "Paris",
+     "tier": "niche"
+    },
+    {
+     "name": "Garifuna communities",
+     "tier": "niche"
+    },
+    {
+     "name": "Cartagena",
+     "tier": "niche"
+    },
+    {
+     "name": "Martinique",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Iceland",
+    "Mongolia",
+    "Finland"
+   ]
+  },
+  {
+   "prompt": "Name a religious tradition or institution important in Black history.",
+   "topic": "Religion",
+   "answers": [
+    {
+     "name": "Black church",
+     "tier": "broad"
+    },
+    {
+     "name": "AME Church",
+     "tier": "broad",
+     "aliases": [
+      "African Methodist Episcopal Church"
+     ]
+    },
+    {
+     "name": "Baptist church",
+     "tier": "broad"
+    },
+    {
+     "name": "Nation of Islam",
+     "tier": "broad"
+    },
+    {
+     "name": "Spirituals",
+     "tier": "medium"
+    },
+    {
+     "name": "Hush harbors",
+     "tier": "medium"
+    },
+    {
+     "name": "Islam in West Africa",
+     "tier": "medium"
+    },
+    {
+     "name": "Vodou",
+     "tier": "medium"
+    },
+    {
+     "name": "Gospel music",
+     "tier": "medium"
+    },
+    {
+     "name": "Rastafari",
+     "tier": "medium"
+    },
+    {
+     "name": "Santería",
+     "tier": "niche"
+    },
+    {
+     "name": "Candomblé",
+     "tier": "niche"
+    },
+    {
+     "name": "Hoodoo",
+     "tier": "niche"
+    },
+    {
+     "name": "Moorish Science Temple",
+     "tier": "niche"
+    },
+    {
+     "name": "AME Zion Church",
+     "tier": "niche"
+    },
+    {
+     "name": "Mother Bethel AME",
+     "tier": "niche"
+    },
+    {
+     "name": "Richard Allen",
+     "tier": "niche"
+    },
+    {
+     "name": "Absalom Jones",
+     "tier": "niche"
+    },
+    {
+     "name": "Prince Hall",
+     "tier": "niche"
+    },
+    {
+     "name": "Black liberation theology",
+     "tier": "niche"
+    },
+    {
+     "name": "James Cone",
+     "tier": "niche"
+    },
+    {
+     "name": "Ring shout",
+     "tier": "niche"
+    },
+    {
+     "name": "Five Percent Nation",
+     "tier": "niche"
+    },
+    {
+     "name": "Father Divine",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Shinto",
+    "Jainism",
+    "Zoroastrianism"
+   ]
+  },
+  {
+   "prompt": "Name a form of Black art or creative expression.",
+   "topic": "Arts and Culture",
+   "answers": [
+    {
+     "name": "Spoken word",
+     "tier": "broad"
+    },
+    {
+     "name": "Poetry",
+     "tier": "broad"
+    },
+    {
+     "name": "Dance",
+     "tier": "broad"
+    },
+    {
+     "name": "Quilting",
+     "tier": "broad"
+    },
+    {
+     "name": "Murals",
+     "tier": "broad"
+    },
+    {
+     "name": "Graffiti",
+     "tier": "medium"
+    },
+    {
+     "name": "Breakdancing",
+     "tier": "medium"
+    },
+    {
+     "name": "Stepping",
+     "tier": "medium"
+    },
+    {
+     "name": "Tap dance",
+     "tier": "medium"
+    },
+    {
+     "name": "Gee's Bend quilts",
+     "tier": "medium"
+    },
+    {
+     "name": "Photography",
+     "tier": "medium"
+    },
+    {
+     "name": "Ring shout",
+     "tier": "niche"
+    },
+    {
+     "name": "Juba dance",
+     "tier": "niche"
+    },
+    {
+     "name": "Cakewalk",
+     "tier": "niche"
+    },
+    {
+     "name": "Lindy Hop",
+     "tier": "niche"
+    },
+    {
+     "name": "Krumping",
+     "tier": "niche"
+    },
+    {
+     "name": "Vogueing",
+     "tier": "niche"
+    },
+    {
+     "name": "Afrofuturist art",
+     "tier": "niche"
+    },
+    {
+     "name": "Collage",
+     "tier": "niche"
+    },
+    {
+     "name": "Jazz poetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Blues poetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Signifying",
+     "tier": "niche"
+    },
+    {
+     "name": "Call and response",
+     "tier": "niche"
+    },
+    {
+     "name": "Freestyle rap",
+     "tier": "niche"
+    },
+    {
+     "name": "Griot storytelling",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Kabuki",
+    "Flamenco",
+    "Ballet folklórico"
+   ]
+  },
+  {
+   "prompt": "Name a Black-led labor or economic movement.",
+   "topic": "Economics",
+   "answers": [
+    {
+     "name": "Brotherhood of Sleeping Car Porters",
+     "tier": "broad"
+    },
+    {
+     "name": "Memphis sanitation strike",
+     "tier": "broad"
+    },
+    {
+     "name": "Black Wall Street",
+     "tier": "broad"
+    },
+    {
+     "name": "Freedmen's Bureau",
+     "tier": "broad"
+    },
+    {
+     "name": "A. Philip Randolph",
+     "tier": "medium"
+    },
+    {
+     "name": "March on Washington Movement",
+     "tier": "medium"
+    },
+    {
+     "name": "Colored Farmers' Alliance",
+     "tier": "medium"
+    },
+    {
+     "name": "Buy Black campaigns",
+     "tier": "medium"
+    },
+    {
+     "name": "Don't Buy Where You Can't Work",
+     "tier": "medium"
+    },
+    {
+     "name": "Atlanta washerwomen's strike",
+     "tier": "niche"
+    },
+    {
+     "name": "Southern Tenant Farmers' Union",
+     "tier": "niche"
+    },
+    {
+     "name": "Dodge Revolutionary Union Movement",
+     "tier": "niche"
+    },
+    {
+     "name": "National Negro Business League",
+     "tier": "niche"
+    },
+    {
+     "name": "Freedom Farm Cooperative",
+     "tier": "niche"
+    },
+    {
+     "name": "Operation Breadbasket",
+     "tier": "niche"
+    },
+    {
+     "name": "Rainbow PUSH",
+     "tier": "niche"
+    },
+    {
+     "name": "Maggie Walker's bank",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Cooperative movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Pullman porters' union",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Knights of Columbus",
+    "Teamsters' founding",
+    "Tammany Hall"
+   ]
+  },
+  {
+   "prompt": "Name a museum, memorial or site of African American history.",
+   "topic": "Memory and Place",
+   "answers": [
+    {
+     "name": "National Museum of African American History and Culture",
+     "tier": "broad"
+    },
+    {
+     "name": "Martin Luther King Jr. Memorial",
+     "tier": "broad"
+    },
+    {
+     "name": "Underground Railroad sites",
+     "tier": "broad"
+    },
+    {
+     "name": "Lorraine Motel",
+     "tier": "broad"
+    },
+    {
+     "name": "National Civil Rights Museum",
+     "tier": "medium"
+    },
+    {
+     "name": "Edmund Pettus Bridge",
+     "tier": "medium"
+    },
+    {
+     "name": "Whitney Plantation",
+     "tier": "medium"
+    },
+    {
+     "name": "Harriet Tubman Underground Railroad National Historical Park",
+     "tier": "medium"
+    },
+    {
+     "name": "Schomburg Center",
+     "tier": "medium"
+    },
+    {
+     "name": "DuSable Museum",
+     "tier": "medium"
+    },
+    {
+     "name": "National Memorial for Peace and Justice",
+     "tier": "niche"
+    },
+    {
+     "name": "Legacy Museum",
+     "tier": "niche"
+    },
+    {
+     "name": "Birmingham Civil Rights Institute",
+     "tier": "niche"
+    },
+    {
+     "name": "Greenwood Rising",
+     "tier": "niche"
+    },
+    {
+     "name": "African Burial Ground National Monument",
+     "tier": "niche"
+    },
+    {
+     "name": "Brown v. Board National Historical Park",
+     "tier": "niche"
+    },
+    {
+     "name": "Tuskegee Airmen National Historic Site",
+     "tier": "niche"
+    },
+    {
+     "name": "Little Rock Central High School",
+     "tier": "niche"
+    },
+    {
+     "name": "Charles H. Wright Museum",
+     "tier": "niche"
+    },
+    {
+     "name": "Fort Mose",
+     "tier": "niche"
+    },
+    {
+     "name": "Emmett Till Interpretive Center",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mount Rushmore",
+    "Statue of Liberty",
+    "Liberty Bell"
+   ]
+  },
+  {
+   "prompt": "Name a film, TV show or play centered on Black history or experience.",
+   "topic": "Arts and Culture",
+   "answers": [
+    {
+     "name": "Roots",
+     "tier": "broad"
+    },
+    {
+     "name": "Selma",
+     "tier": "broad"
+    },
+    {
+     "name": "Hidden Figures",
+     "tier": "broad"
+    },
+    {
+     "name": "12 Years a Slave",
+     "tier": "broad"
+    },
+    {
+     "name": "Black Panther",
+     "tier": "broad"
+    },
+    {
+     "name": "A Raisin in the Sun",
+     "tier": "medium"
+    },
+    {
+     "name": "Fences",
+     "tier": "medium"
+    },
+    {
+     "name": "Glory",
+     "tier": "medium"
+    },
+    {
+     "name": "Malcolm X",
+     "tier": "medium"
+    },
+    {
+     "name": "Get Out",
+     "tier": "medium"
+    },
+    {
+     "name": "Moonlight",
+     "tier": "medium"
+    },
+    {
+     "name": "Do the Right Thing",
+     "tier": "niche"
+    },
+    {
+     "name": "The Color Purple",
+     "tier": "niche"
+    },
+    {
+     "name": "Eyes on the Prize",
+     "tier": "niche"
+    },
+    {
+     "name": "13th",
+     "tier": "niche"
+    },
+    {
+     "name": "Harriet",
+     "tier": "niche"
+    },
+    {
+     "name": "Judas and the Black Messiah",
+     "tier": "niche"
+    },
+    {
+     "name": "Ma Rainey's Black Bottom",
+     "tier": "niche"
+    },
+    {
+     "name": "Fruitvale Station",
+     "tier": "niche"
+    },
+    {
+     "name": "When They See Us",
+     "tier": "niche"
+    },
+    {
+     "name": "Watchmen",
+     "tier": "niche"
+    },
+    {
+     "name": "Till",
+     "tier": "niche"
+    },
+    {
+     "name": "The Piano Lesson",
+     "tier": "niche"
+    },
+    {
+     "name": "For Colored Girls",
+     "tier": "niche"
+    },
+    {
+     "name": "Daughters of the Dust",
+     "tier": "niche"
+    },
+    {
+     "name": "Origin",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gone with the Wind",
+    "The Birth of a Nation",
+    "Casablanca"
+   ]
+  },
+  {
+   "prompt": "Name an African American who was first in their field.",
+   "topic": "Firsts",
+   "answers": [
+    {
+     "name": "Jackie Robinson",
+     "tier": "broad"
+    },
+    {
+     "name": "Barack Obama",
+     "tier": "broad"
+    },
+    {
+     "name": "Thurgood Marshall",
+     "tier": "broad"
+    },
+    {
+     "name": "Mae Jemison",
+     "tier": "broad"
+    },
+    {
+     "name": "Shirley Chisholm",
+     "tier": "broad"
+    },
+    {
+     "name": "Hattie McDaniel",
+     "tier": "medium"
+    },
+    {
+     "name": "Sidney Poitier",
+     "tier": "medium"
+    },
+    {
+     "name": "Guion Bluford",
+     "tier": "medium"
+    },
+    {
+     "name": "Colin Powell",
+     "tier": "medium"
+    },
+    {
+     "name": "Oprah Winfrey",
+     "tier": "medium"
+    },
+    {
+     "name": "Kamala Harris",
+     "tier": "medium"
+    },
+    {
+     "name": "Rebecca Lee Crumpler",
+     "tier": "niche"
+    },
+    {
+     "name": "Edward Bouchet",
+     "tier": "niche"
+    },
+    {
+     "name": "Bessie Coleman",
+     "tier": "niche"
+    },
+    {
+     "name": "Hiram Revels",
+     "tier": "niche"
+    },
+    {
+     "name": "Ralph Bunche",
+     "tier": "niche"
+    },
+    {
+     "name": "Gwendolyn Brooks",
+     "tier": "niche"
+    },
+    {
+     "name": "Constance Baker Motley",
+     "tier": "niche"
+    },
+    {
+     "name": "Robert C. Weaver",
+     "tier": "niche"
+    },
+    {
+     "name": "Halle Berry",
+     "tier": "niche"
+    },
+    {
+     "name": "Denzel Washington",
+     "tier": "niche"
+    },
+    {
+     "name": "Ursula Burns",
+     "tier": "niche"
+    },
+    {
+     "name": "Misty Copeland",
+     "tier": "niche"
+    },
+    {
+     "name": "Toni Morrison",
+     "tier": "niche"
+    },
+    {
+     "name": "Ketanji Brown Jackson",
+     "tier": "niche"
+    },
+    {
+     "name": "Matthew Henson",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Babe Ruth",
+    "Neil Armstrong",
+    "Amelia Earhart"
+   ]
+  },
+  {
+   "prompt": "Name a primary source from African American history.",
+   "topic": "Sources",
+   "answers": [
+    {
+     "name": "Narrative of the Life of Frederick Douglass",
+     "tier": "broad"
+    },
+    {
+     "name": "Letter from Birmingham Jail",
+     "tier": "broad"
+    },
+    {
+     "name": "I Have a Dream",
+     "tier": "broad"
+    },
+    {
+     "name": "Emancipation Proclamation",
+     "tier": "broad"
+    },
+    {
+     "name": "Ain't I a Woman",
+     "tier": "medium"
+    },
+    {
+     "name": "The Souls of Black Folk",
+     "tier": "medium"
+    },
+    {
+     "name": "Appeal to the Coloured Citizens of the World",
+     "tier": "medium"
+    },
+    {
+     "name": "What to the Slave Is the Fourth of July",
+     "tier": "medium"
+    },
+    {
+     "name": "Atlanta Exposition Address",
+     "tier": "medium"
+    },
+    {
+     "name": "Incidents in the Life of a Slave Girl",
+     "tier": "niche"
+    },
+    {
+     "name": "Southern Horrors",
+     "tier": "niche"
+    },
+    {
+     "name": "The Ballot or the Bullet",
+     "tier": "niche"
+    },
+    {
+     "name": "Combahee River Collective Statement",
+     "tier": "niche"
+    },
+    {
+     "name": "The Fire Next Time",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Power manifesto",
+     "tier": "niche"
+    },
+    {
+     "name": "Ten-Point Program",
+     "tier": "niche"
+    },
+    {
+     "name": "Field Order No. 15",
+     "tier": "niche"
+    },
+    {
+     "name": "Freedom's Journal first issue",
+     "tier": "niche"
+    },
+    {
+     "name": "A Voice from the South",
+     "tier": "niche"
+    },
+    {
+     "name": "The Talented Tenth essay",
+     "tier": "niche"
+    },
+    {
+     "name": "Notes of a Native Son",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Common Sense",
+    "Federalist No. 10",
+    "Magna Carta"
+   ]
+  },
+  {
+   "prompt": "Name a food or dish rooted in African American foodways.",
+   "topic": "Arts and Culture",
+   "answers": [
+    {
+     "name": "Fried chicken",
+     "tier": "broad"
+    },
+    {
+     "name": "Collard greens",
+     "tier": "broad"
+    },
+    {
+     "name": "Cornbread",
+     "tier": "broad"
+    },
+    {
+     "name": "Mac and cheese",
+     "tier": "broad"
+    },
+    {
+     "name": "Sweet potato pie",
+     "tier": "broad"
+    },
+    {
+     "name": "Black-eyed peas",
+     "tier": "medium"
+    },
+    {
+     "name": "Gumbo",
+     "tier": "medium"
+    },
+    {
+     "name": "Okra",
+     "tier": "medium"
+    },
+    {
+     "name": "Chitlins",
+     "tier": "medium",
+     "aliases": [
+      "chitterlings"
+     ]
+    },
+    {
+     "name": "Hoppin' John",
+     "tier": "medium"
+    },
+    {
+     "name": "Red beans and rice",
+     "tier": "medium"
+    },
+    {
+     "name": "Jollof rice",
+     "tier": "niche"
+    },
+    {
+     "name": "Red drink",
+     "tier": "niche"
+    },
+    {
+     "name": "Hush puppies",
+     "tier": "niche"
+    },
+    {
+     "name": "Benne wafers",
+     "tier": "niche"
+    },
+    {
+     "name": "Peach cobbler",
+     "tier": "niche"
+    },
+    {
+     "name": "Smothered pork chops",
+     "tier": "niche"
+    },
+    {
+     "name": "Candied yams",
+     "tier": "niche"
+    },
+    {
+     "name": "Shrimp and grits",
+     "tier": "niche"
+    },
+    {
+     "name": "Barbecue",
+     "tier": "niche"
+    },
+    {
+     "name": "Fried catfish",
+     "tier": "niche"
+    },
+    {
+     "name": "Oxtails",
+     "tier": "niche"
+    },
+    {
+     "name": "Pot likker",
+     "tier": "niche"
+    },
+    {
+     "name": "Red velvet cake",
+     "tier": "niche"
+    },
+    {
+     "name": "Johnnycakes",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sushi",
+    "Pierogi",
+    "Paella"
+   ]
+  },
+  {
+   "prompt": "Name a form of segregation that was challenged in court or by protest.",
+   "topic": "Jim Crow",
+   "answers": [
+    {
+     "name": "Segregated schools",
+     "tier": "broad"
+    },
+    {
+     "name": "Segregated buses",
+     "tier": "broad"
+    },
+    {
+     "name": "Segregated lunch counters",
+     "tier": "broad"
+    },
+    {
+     "name": "Segregated swimming pools",
+     "tier": "broad"
+    },
+    {
+     "name": "Segregated trains",
+     "tier": "medium"
+    },
+    {
+     "name": "Segregated libraries",
+     "tier": "medium"
+    },
+    {
+     "name": "Segregated military",
+     "tier": "medium"
+    },
+    {
+     "name": "Housing covenants",
+     "tier": "medium"
+    },
+    {
+     "name": "Segregated universities",
+     "tier": "medium"
+    },
+    {
+     "name": "Segregated bus terminals",
+     "tier": "medium"
+    },
+    {
+     "name": "Segregated hospitals",
+     "tier": "niche"
+    },
+    {
+     "name": "Segregated churches",
+     "tier": "niche"
+    },
+    {
+     "name": "Segregated beaches",
+     "tier": "niche"
+    },
+    {
+     "name": "Segregated theaters",
+     "tier": "niche"
+    },
+    {
+     "name": "Segregated parks",
+     "tier": "niche"
+    },
+    {
+     "name": "White primaries",
+     "tier": "niche"
+    },
+    {
+     "name": "Segregated juries",
+     "tier": "niche"
+    },
+    {
+     "name": "Segregated cemeteries",
+     "tier": "niche"
+    },
+    {
+     "name": "Segregated sports leagues",
+     "tier": "niche"
+    },
+    {
+     "name": "Segregated unions",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Toll roads",
+    "Tariffs",
+    "Daylight saving time"
+   ]
+  },
+  {
+   "prompt": "Name a term about Black family, community or identity in history.",
+   "topic": "Theory",
+   "answers": [
+    {
+     "name": "Kinship networks",
+     "tier": "broad"
+    },
+    {
+     "name": "Extended family",
+     "tier": "broad"
+    },
+    {
+     "name": "Church community",
+     "tier": "broad"
+    },
+    {
+     "name": "Black identity",
+     "tier": "broad"
+    },
+    {
+     "name": "Fictive kin",
+     "tier": "medium"
+    },
+    {
+     "name": "Mutual aid societies",
+     "tier": "medium"
+    },
+    {
+     "name": "Naming practices",
+     "tier": "medium"
+    },
+    {
+     "name": "Oral history",
+     "tier": "medium"
+    },
+    {
+     "name": "Community uplift",
+     "tier": "medium"
+    },
+    {
+     "name": "Gullah Geechee culture",
+     "tier": "niche"
+    },
+    {
+     "name": "Creole identity",
+     "tier": "niche"
+    },
+    {
+     "name": "Afro-Latino identity",
+     "tier": "niche"
+    },
+    {
+     "name": "Black immigrant communities",
+     "tier": "niche"
+    },
+    {
+     "name": "Freedom colonies",
+     "tier": "niche"
+    },
+    {
+     "name": "Lodges and fraternal orders",
+     "tier": "niche"
+    },
+    {
+     "name": "Women's clubs",
+     "tier": "niche"
+    },
+    {
+     "name": "Benevolent societies",
+     "tier": "niche"
+    },
+    {
+     "name": "Hometown associations",
+     "tier": "niche"
+    },
+    {
+     "name": "Family separation under slavery",
+     "tier": "niche"
+    },
+    {
+     "name": "Last Seen ads",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Feudal vassals",
+    "Samurai clans",
+    "Guild masters"
+   ]
+  },
+  {
+   "prompt": "Name an African language family or a language spoken in the diaspora.",
+   "topic": "Diaspora",
+   "answers": [
+    {
+     "name": "Swahili",
+     "tier": "broad"
+    },
+    {
+     "name": "Yoruba",
+     "tier": "broad"
+    },
+    {
+     "name": "Arabic",
+     "tier": "broad"
+    },
+    {
+     "name": "Haitian Creole",
+     "tier": "broad"
+    },
+    {
+     "name": "Igbo",
+     "tier": "medium"
+    },
+    {
+     "name": "Hausa",
+     "tier": "medium"
+    },
+    {
+     "name": "Wolof",
+     "tier": "medium"
+    },
+    {
+     "name": "Zulu",
+     "tier": "medium"
+    },
+    {
+     "name": "Amharic",
+     "tier": "medium"
+    },
+    {
+     "name": "Gullah",
+     "tier": "medium"
+    },
+    {
+     "name": "Twi",
+     "tier": "niche"
+    },
+    {
+     "name": "Akan",
+     "tier": "niche"
+    },
+    {
+     "name": "Fula",
+     "tier": "niche"
+    },
+    {
+     "name": "Mandinka",
+     "tier": "niche"
+    },
+    {
+     "name": "Kikongo",
+     "tier": "niche"
+    },
+    {
+     "name": "Ewe",
+     "tier": "niche"
+    },
+    {
+     "name": "Bantu languages",
+     "tier": "niche"
+    },
+    {
+     "name": "Niger-Congo",
+     "tier": "niche"
+    },
+    {
+     "name": "Afro-Asiatic",
+     "tier": "niche"
+    },
+    {
+     "name": "Nilo-Saharan",
+     "tier": "niche"
+    },
+    {
+     "name": "Papiamento",
+     "tier": "niche"
+    },
+    {
+     "name": "Jamaican Patois",
+     "tier": "niche"
+    },
+    {
+     "name": "Louisiana Creole",
+     "tier": "niche"
+    },
+    {
+     "name": "Garifuna",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Latin",
+    "Mandarin",
+    "Finnish"
+   ]
+  }
+ ],
+ "decoys": [
+  "Photosynthesis",
+  "Derivative",
+  "Sonnet",
+  "Mercantilism",
+  "Magna Carta",
+  "Treaty of Versailles",
+  "Feudalism",
+  "Meiji Restoration",
+  "Ming dynasty",
+  "Byzantine Empire"
+ ]
+}
