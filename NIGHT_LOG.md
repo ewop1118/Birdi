@@ -181,3 +181,6 @@ git checkout main && git merge overnight && git push
 - **Result:** Rare is now about 6% in these classes, and overall Common 66%, Solid 24%, Rare 8.3%, Legendary 1.5% (target ≈8% / ≤2%).
 - **Decide:** if you'd rather keep the original numbers, revert this one commit (`git revert 8bcbe96`). Real answer counts will correct the estimates either way once you merge some in.
 - **Same fix for Computer Science A and US Government** (Rare was 4.6% and 5.3%): 133 more answers re-estimated the same way. Every class is now at 6–18% Rare in simulation, and overall Rare is 8.5% and Legendary 1.4%. A few promoted answers are debatable (e.g. `transient` in CS A). Lower them by hand if you disagree; the order you wrote them in decided which moved.
+
+## Step 16: Cache-busting version bump
+- Every script and stylesheet link (and the question-file fetch) now ends `?v=20261213` instead of `?v=20261212`. GitHub Pages serves the source files directly, and `main` uses the same old number, so without this, returning players could mix cached old scripts with the new page after the merge and see a broken game. **Bump this number whenever you change JS or CSS** (the README says so too; `npm run build` does it automatically for Netlify and Vercel).

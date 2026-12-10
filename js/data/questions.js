@@ -114,7 +114,7 @@ window.B = window.B || {};
 
   /* ---------- Loading ---------- */
   async function getJSON(url) {
-    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=20261212");
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=20261213");
     if (!r.ok) throw new Error("HTTP " + r.status + " " + url);
     return r.json();
   }
