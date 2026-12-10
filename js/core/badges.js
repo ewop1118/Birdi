@@ -17,7 +17,7 @@ window.B = window.B || {};
     { id: "streak7", name: "Iron Streak", desc: "Play a daily 7 days in a row.", tier: "gold", test: (s, g, c) => c.longest >= 7 },
     { id: "allfive", name: "Five-Sport Athlete", desc: "Finish all five sport dailies for one subject in one day.", tier: "silver", test: (s, g, c) => c.dailyToday >= 5 },
     { id: "twomin", name: "Two-Minute Drill", desc: "Win a game in under 2 minutes.", tier: "silver", test: (s, g) => g && g.result.win && g.result.time > 0 && g.result.time < 120 },
-    { id: "clock", name: "Beat the Clock", desc: "Win with the 20-second play clock on.", tier: "silver", test: (s, g) => g && g.result.win && g.playClock },
+    { id: "clock", name: "Beat the Clock", desc: "Win with the 25-second play clock on.", tier: "silver", test: (s, g) => g && g.result.win && g.playClock },
     { id: "audible", name: "Audible Artist", desc: "Win a game after calling an audible.", tier: "bronze", test: (s, g) => g && g.result.win && g.audible },
     { id: "birdie", name: "Birdie Watcher", desc: "Make birdie or better in golf.", tier: "silver", test: (s, g) => g && g.sport === "golf" && g.s.done === "holed" && g.s.strokes < 5 },
     { id: "hattrick", name: "Hat Trick", desc: "Score 3 goals in one soccer match.", tier: "silver", test: (s, g) => g && g.sport === "soccer" && g.s.goals >= 3 },

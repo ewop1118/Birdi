@@ -37,7 +37,7 @@
   let set = cfg.get("set");   // question set: "general" or a class id
   let sport = cfg.get("sport");
   if (!SPORTS[sport]) sport = "football";
-  const PC_SECS = 20;
+  const PC_SECS = 25;
   const opt = { playClock: cfg.get("playClock"), reduce: cfg.get("reduceMotion"), suggest: cfg.get("suggest"), crt: cfg.get("crt") };
   let pending = null;   // what a first-time player tapped (e.g. Play today's daily) before making a team / picking a subject
 
@@ -429,7 +429,7 @@
     if (!opt.playClock) $("#playClock").textContent = t;
   }, 250);
 
-  // Big play clock under the scoreboard: a 20-second countdown with a draining bar that goes
+  // Big play clock under the scoreboard: a 25-second countdown with a draining bar that goes
   // green → yellow → red, pulsing in the last 10 seconds and ticking in the last 5. Running out counts as a miss.
   // With the play clock turned off, the same spot shows the game time instead.
   function paintClock() {
@@ -898,7 +898,7 @@
   const TUT = [
     { t: "Type an answer", x: "Every play is a new prompt. Type anything that fits and press Enter, or tap Submit. Small typos and plurals are fine.", img: "kbd" },
     { t: "Rarer = bigger play", x: "The fewer players who'd say it, the more points: a longer drive in golf, more yards in football, a home run in baseball.", img: "target" },
-    { t: "Beat the clock", x: "You get 20 seconds per answer. A miss costs you a down, an out or a stroke. Spelling help appears after 3 letters.", img: "star" },
+    { t: "Beat the clock", x: "You get 25 seconds per answer. A miss costs you a down, an out or a stroke. Spelling help appears after 3 letters.", img: "star" },
   ];
   let tutI = 0, tutFocus = null;
   function paintTut() {

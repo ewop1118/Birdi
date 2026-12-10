@@ -262,3 +262,6 @@ git checkout main && git merge overnight && git push
 - **Privacy and safety:** only the team name, score, time, Rare+ count and a random device id are sent; never the city or answers. Names are trimmed to 16 characters and checked against a word list ("Mystery Team" if they fail; tested so names like "Canal Kings", "Essex" and "Scunthorpe FC" still pass). Players can opt out in Settings. The table rules let anyone read and add today's scores, but nobody can edit or delete them.
 - **Know:** scores come from the browser, so someone determined could fake one. That's fine for friends and classes; delete bad rows in the Supabase table editor.
 - Tested: 7 new unit tests (ranking, champions, name cleaning, local mode, the exact request sent, opting out, re-sending scores that didn't arrive), and a browser run against a stand-in database on desktop and phone (posting, "3rd of 3" on results, subject and sport switching, no console errors, 0 accessibility problems).
+
+## Play clock: 25 seconds
+- The play clock is now **25 seconds** per answer (it was 20). Updated everywhere it's mentioned: the clock itself, Settings ("25-second play clock"), How to Play, the tutorial and the "Beat the Clock" trophy. The warning colors still kick in at 14 and 10 seconds, and the ticking at 5. You can still turn the clock off in Settings.
