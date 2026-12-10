@@ -376,3 +376,9 @@ Goal: if you type a right answer in a normal way, it counts. That covers another
 Autocomplete is unchanged: it still shows only 2–3 typed-as-you-go suggestions and never shows answers.
 
 Version 1.3.1, cache stamp `?v=20261217`, so browsers fetch the new question files.
+
+## Lowercase name (v1.3.2)
+The name is now written "birdi" everywhere players see it: the header logo, the big title, the page and tab titles, the loading screen, the 404 page, the home-screen app name, share text, Settings and messages, the README and the social preview image (regenerated). Web addresses keep their capital B (`/Birdi/`), because GitHub Pages addresses are case-sensitive and changing them would break links. The in-game field and scoreboard use an all-caps pixel font, so team names there stay in capitals as before. The snow-cap holiday decoration now sits on the shorter "r". Cache stamp `?v=20261218`.
+
+## No Plus for now: everything free (v1.3.2)
+To get as many people playing as possible, nothing is locked. Neon Night and the any-color jersey picker are open to everyone. The "birdi Plus · coming soon" card is hidden from Settings, and no "Plus" tags or locked buttons appear anywhere. The Plus code is kept, switched off by one line (`FREE_FOR_ALL = true` in js/data/db.js), so it can come back later if you want it.

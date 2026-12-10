@@ -3,38 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Birdi · Study like it's game day</title>
-<meta name="claude:search" content="Birdi is a 16-bit pixel-art study game where you type answers to school prompts to drive a football down the field, with basketball, baseball, soccer, lacrosse and golf modes too. Pick General Knowledge trivia or a school class (AP-style Biology, Chemistry, Physics, Calculus, U.S. History, Spanish, French and more); every play is a new question; rarer answers make bigger plays. It has a scrolling pixel stadium, chiptune sounds, a custom team with colors and a celebration, trophies, a daily game with a countdown, and snow and Halloween themes. A daily trivia sports game in the spirit of daily word puzzles.">
-<meta name="description" content="Birdi is a free retro sports-arcade study game. Type answers to school and trivia prompts; rarer answers make bigger plays in football, basketball, baseball, soccer, lacrosse and golf. New daily every midnight Eastern.">
+<title>birdi · Study like it's game day</title>
+<meta name="claude:search" content="birdi is a 16-bit pixel-art study game where you type answers to school prompts to drive a football down the field, with basketball, baseball, soccer, lacrosse and golf modes too. Pick General Knowledge trivia or a school class (AP-style Biology, Chemistry, Physics, Calculus, U.S. History, Spanish, French and more); every play is a new question; rarer answers make bigger plays. It has a scrolling pixel stadium, chiptune sounds, a custom team with colors and a celebration, trophies, a daily game with a countdown, and snow and Halloween themes. A daily trivia sports game in the spirit of daily word puzzles.">
+<meta name="description" content="birdi is a free retro sports-arcade study game. Type answers to school and trivia prompts; rarer answers make bigger plays in football, basketball, baseball, soccer, lacrosse and golf. New daily every midnight Eastern.">
 <meta name="theme-color" content="#0f5a2e">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Birdi">
-<meta property="og:title" content="Birdi · Study like it's game day">
+<meta property="og:site_name" content="birdi">
+<meta property="og:title" content="birdi · Study like it's game day">
 <meta property="og:description" content="A free retro sports-arcade study game. The rarer your answer, the bigger the play.">
 <meta property="og:url" content="https://ewop1118.github.io/Birdi/">
 <meta property="og:image" content="https://ewop1118.github.io/Birdi/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Birdi title over a pixel-art football stadium with a Play today's daily button">
+<meta property="og:image:alt" content="The birdi title over a pixel-art football stadium with a Play today's daily button">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Birdi · Study like it's game day">
+<meta name="twitter:title" content="birdi · Study like it's game day">
 <meta name="twitter:description" content="A free retro sports-arcade study game. The rarer your answer, the bigger the play.">
 <meta name="twitter:image" content="https://ewop1118.github.io/Birdi/assets/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/base.css?v=20261217">
-<link rel="stylesheet" href="styles/themes.css?v=20261217">
-<link rel="stylesheet" href="styles/landing.css?v=20261217">
-<link rel="stylesheet" href="styles/pages.css?v=20261217">
+<link rel="stylesheet" href="styles/base.css?v=20261218">
+<link rel="stylesheet" href="styles/themes.css?v=20261218">
+<link rel="stylesheet" href="styles/landing.css?v=20261218">
+<link rel="stylesheet" href="styles/pages.css?v=20261218">
 </head>
 <body data-skin="retro" class="crt">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="#/" id="homeBtn" aria-label="Birdi home"><span class="logo">BIRDI</span></a>
+  <a class="brand" href="#/" id="homeBtn" aria-label="birdi home"><span class="logo">birdi</span></a>
   <nav class="topnav" id="topnav" aria-label="Main menu">
     <a href="#/" data-nav="home">Home</a>
     <a href="#/daily" data-nav="daily">Play Daily</a>
@@ -55,7 +55,7 @@
   <!-- Shown until the game has loaded; also shows a message if loading fails -->
   <section class="screen" id="scrLoad">
     <div class="wrap narrow loadbox">
-      <h1 class="h1">BIRDI</h1>
+      <h1 class="h1">birdi</h1>
       <p class="lead" id="loadMsg">Loading the stadium…</p>
       <div class="row center" id="loadBtns" hidden>
         <button type="button" class="btn big go" id="loadRetry">Reload</button>
@@ -70,7 +70,7 @@
       function fail() {
         if (shown) return; var any = document.querySelector(".screen:not([hidden]):not(#scrLoad)"); if (any) return;
         shown = true;
-        document.getElementById("loadMsg").textContent = "Birdi didn't load properly. Tap Reload. If it keeps happening, tap Reset saved data (your team and stats will be cleared).";
+        document.getElementById("loadMsg").textContent = "birdi didn't load properly. Tap Reload. If it keeps happening, tap Reset saved data (your team and stats will be cleared).";
         document.getElementById("loadBtns").hidden = false;
       }
       window.addEventListener("error", fail);
@@ -156,7 +156,7 @@
         <div class="balls" id="heroBalls" aria-hidden="true"></div>
         <h1 class="title" id="heroTitle">
           <img class="decor" id="decorL" alt="" hidden>
-          <span class="tword" aria-label="Birdi"><i>B</i><i>I</i><i>R</i><i>D</i><i>I</i></span>
+          <span class="tword" aria-label="birdi"><i>b</i><i>i</i><i>r</i><i>d</i><i>i</i></span>
           <img class="decor" id="decorR" alt="" hidden>
         </h1>
         <p class="tagline">Study like it's game day.</p>
@@ -392,8 +392,8 @@
           <button type="button" class="btn danger" id="setReset">Reset all data</button>
         </div>
       </div>
-      <div class="px card pluscard" id="plusCard">
-        <h2 class="h3">Birdi Plus <span class="tag">coming soon</span></h2>
+      <div class="px card pluscard" id="plusCard" hidden>
+        <h2 class="h3">birdi Plus <span class="tag">coming soon</span></h2>
         <p>Every sport, every subject, the Daily and Practice are free, always. Plus will add a few extras for players who want them:</p>
         <ul class="pluslist" id="plusList"></ul>
         <label class="toggle"><input type="checkbox" id="optPlus"> Preview Plus on this device (for testing; there is no payment)</label>
@@ -449,7 +449,7 @@
 </main>
 
 <footer class="foot" id="foot">
-  <span>Birdi <b id="verTxt">v1.2.0</b></span>
+  <span>birdi <b id="verTxt">v1.2.0</b></span>
   <a href="#/how">How to play</a>
   <a href="#/leaderboard">Leaderboard</a>
   <a href="#/settings">Settings</a>
@@ -471,24 +471,24 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="js/utils/dom.js?v=20261217"></script>
-<script src="js/utils/store.js?v=20261217"></script>
-<script src="js/utils/time.js?v=20261217"></script>
-<script src="js/data/db.js?v=20261217"></script>
-<script src="js/data/leaderboard.js?v=20261217"></script>
-<script src="js/components/audio.js?v=20261217"></script>
-<script src="js/data/themes.js?v=20261217"></script>
-<script src="js/core/config.js?v=20261217"></script>
-<script src="js/core/match.js?v=20261217"></script>
-<script src="js/core/odds.js?v=20261217"></script>
-<script src="js/core/seed.js?v=20261217"></script>
-<script src="js/data/questions.js?v=20261217"></script>
-<script src="js/core/game.js?v=20261217"></script>
-<script src="js/core/field.js?v=20261217"></script>
-<script src="js/core/badges.js?v=20261217"></script>
-<script src="js/data/skins.js?v=20261217"></script>
-<script src="js/components/stage.js?v=20261217"></script>
-<script src="js/components/hero.js?v=20261217"></script>
-<script src="js/pages/app.js?v=20261217"></script>
+<script src="js/utils/dom.js?v=20261218"></script>
+<script src="js/utils/store.js?v=20261218"></script>
+<script src="js/utils/time.js?v=20261218"></script>
+<script src="js/data/db.js?v=20261218"></script>
+<script src="js/data/leaderboard.js?v=20261218"></script>
+<script src="js/components/audio.js?v=20261218"></script>
+<script src="js/data/themes.js?v=20261218"></script>
+<script src="js/core/config.js?v=20261218"></script>
+<script src="js/core/match.js?v=20261218"></script>
+<script src="js/core/odds.js?v=20261218"></script>
+<script src="js/core/seed.js?v=20261218"></script>
+<script src="js/data/questions.js?v=20261218"></script>
+<script src="js/core/game.js?v=20261218"></script>
+<script src="js/core/field.js?v=20261218"></script>
+<script src="js/core/badges.js?v=20261218"></script>
+<script src="js/data/skins.js?v=20261218"></script>
+<script src="js/components/stage.js?v=20261218"></script>
+<script src="js/components/hero.js?v=20261218"></script>
+<script src="js/pages/app.js?v=20261218"></script>
 </body>
 </html>

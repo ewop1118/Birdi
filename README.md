@@ -1,6 +1,6 @@
-# Birdi
+# birdi
 
-Birdi is a retro sports-arcade study game with six sports: Football, Basketball, Baseball, Soccer, Lacrosse and Golf. You pick General Knowledge or a school class, get a prompt, name an answer, and your play gains more ground the fewer players would give that answer. It runs as plain HTML, CSS and JavaScript, so you can host it on GitHub Pages with no build step.
+birdi is a retro sports-arcade study game with six sports: Football, Basketball, Baseball, Soccer, Lacrosse and Golf. You pick General Knowledge or a school class, get a prompt, name an answer, and your play gains more ground the fewer players would give that answer. It runs as plain HTML, CSS and JavaScript, so you can host it on GitHub Pages with no build step.
 
 ## Quick start
 
@@ -125,9 +125,11 @@ Good to know:
 - **Cheating:** scores come from the player's browser, so a determined person could post a fake one. Fine for friends and classes; for anything with prizes you'd want a server that replays the game. To remove a bad row, open **Table Editor → daily_scores** in Supabase and delete it.
 - **Free tier:** a free project pauses after a week with no visits (open the dashboard to wake it), and the page loads up to 2,000 scores per day.
 
-### Birdi Plus (premium hooks, no payments)
+### birdi Plus (premium hooks, no payments)
 
 `B.db.premium.has(feature)` gates two extras: the **Neon Night** theme and **any jersey color**. Core play is never gated. There is no payment code; Settings has a "Preview Plus on this device" switch for testing. To sell Plus later, set the flag from your payment provider's callback inside `db.js`.
+
+**Right now Plus is off:** `FREE_FOR_ALL = true` in `js/data/db.js` unlocks both extras for every player and hides the Plus card in Settings. Set it to `false` to bring the Plus gate back.
 
 ## Subjects and classes
 
@@ -228,9 +230,9 @@ Add an entry to the `BADGES` array at the top of `js/core/badges.js`:
    - `tdSound`;
    - `decor` and `title`: sprites beside the landing-page title, and an optional title style.
 2. **`styles/themes.css`:** add a `body[data-skin="yourid"] { ... }` block with the same variables as the others.
-3. The theme then appears in Settings. Add `plus: true` to make it a Birdi Plus theme.
+3. The theme then appears in Settings. Add `plus: true` to make it a birdi Plus theme.
 
-Built in: **Retro** (default), **Snow Bowl**, **Fright Night** (Halloween), and **Neon Night** (Plus). **Auto (seasonal)** picks Fright Night from Oct 15 to 31, Snow Bowl in December and Retro otherwise; change the dates in `autoTheme()`.
+Built in: **Retro** (default), **Snow Bowl**, **Fright Night** (Halloween), and **Neon Night** (a Plus theme, free for everyone while Plus is off). **Auto (seasonal)** picks Fright Night from Oct 15 to 31, Snow Bowl in December and Retro otherwise; change the dates in `autoTheme()`.
 
 ## Skin tones
 
@@ -238,7 +240,7 @@ Edit the `B.SKIN_TONES` list in `js/data/skins.js`. Each entry has a `hex` colou
 
 ## Performance notes
 
-Birdi is built to run smoothly on a school Chromebook:
+birdi is built to run smoothly on a school Chromebook:
 
 - **One small canvas.** It is 320×144, scaled up with pixelated rendering.
 - **Pre-rendered art.** Backgrounds are drawn once per scene. Sprites and text are drawn once and cached.

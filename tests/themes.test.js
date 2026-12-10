@@ -27,8 +27,9 @@ const load = (store = {}) => browser(FILES, Object.fromEntries(Object.entries(st
     assert.ok(B.themes.list[B.themes.id()]);
     assert.strictEqual(B.themes.current(), B.themes.list[B.themes.auto()]);
   });
-  await t("Neon Night needs Plus", () => {
+  await t("Neon Night is open to everyone while Plus is free, and needs Plus otherwise", () => {
     const free = load({ theme: "neon" });
+    if (free.db.premium.FREE) { assert.strictEqual(free.themes.id(), "neon"); return; }
     assert.strictEqual(free.themes.id(), "retro");
     free.themes.pref = "neon";
     assert.strictEqual(free.themes.pref, "retro");

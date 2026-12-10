@@ -109,7 +109,7 @@ window.B = window.B || {};
   /* ---------- Team colours → sprite palettes ---------- */
   // Crowd, teammates and opponents use the realistic tones; your player uses the tone you picked (js/skins.js).
   const SKINS = B.SKIN_TONES.filter((t) => t.kind === "real").map((t) => t.hex);
-  let TEAM = { team: "Birdi", city: "Hometown", c1: "#d23a2a", c2: "#f2c14e", celeb: "spike", skin: "#E0A579" };
+  let TEAM = { team: "birdi", city: "Hometown", c1: "#d23a2a", c2: "#f2c14e", celeb: "spike", skin: "#E0A579" };
   let THEME = null;
   function playerPal(kind, i = 0) {
     const helmet = SPORT === "football" || SPORT === "lacrosse", pads = SPORT === "football";

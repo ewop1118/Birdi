@@ -1,4 +1,4 @@
-/* Birdi · pages/app.js
+/* birdi · pages/app.js
    Screens and interactions: the hash router and top nav, team setup, subject picker, home, the
    game (typing, suggestion list, one-press submit, audible, play clock), results, profile, stats,
    trophies, settings, how to play, the tutorial and the 404 page.
@@ -94,7 +94,7 @@
     closeNav();
     // page title and the highlighted menu item
     const label = TITLES[id] === "Game" && G ? `${SPORTS[G.sport].name} · ${G.mode === "daily" ? "Daily" : "Practice"}` : TITLES[id];
-    document.title = label ? `${label} · Birdi` : "Birdi · Study like it's game day";
+    document.title = label ? `${label} · birdi` : "birdi · Study like it's game day";
     if (id === "scrGame") $("#gameH1").textContent = label;
     $("#foot").hidden = id === "scrGame" || id === "scrLoad";
     const navKey = id === "scrGame" || id === "scrResults" ? (G && G.mode === "practice" ? "practice" : "daily") : NAV_OF[id];
@@ -308,11 +308,11 @@
     };
     sw("#fC1", COLORS, "c1", "Main color");
     sw("#fC2", COLORS, "c2", "Trim color");
-    // Birdi Plus (premium gate #2): any jersey color with a color picker. Free players see a locked chip.
+    // birdi Plus (premium gate #2): any jersey color with a color picker. Free players see a locked chip.
     for (const [id, key, label] of [["#fC1", "c1", "main"], ["#fC2", "c2", "trim"]]) {
       $(id).insertAdjacentHTML("beforeend", db.premium.has("customColors")
         ? `<label class="cpk"><input type="color" data-ckey="${key}" value="${esc(draft[key])}" aria-label="Pick any ${label} color"><span>Any color</span></label>`
-        : `<button type="button" class="cpk locked" data-plus="customColors" aria-label="Any ${label} color (Birdi Plus)"><span aria-hidden="true">+</span> Any color <i class="tag">Plus</i></button>`);
+        : `<button type="button" class="cpk locked" data-plus="customColors" aria-label="Any ${label} color (birdi Plus)"><span aria-hidden="true">+</span> Any color <i class="tag">Plus</i></button>`);
     }
     const cur = B.skinHex(draft.skin).toLowerCase();
     $("#fSkin").innerHTML = B.SKIN_TONES.map((k) => `<label class="sk ${k.kind}" style="--sk:${k.hex}"><input type="radio" name="skin" value="${k.hex}" aria-label="${esc(k.name)}" ${k.hex.toLowerCase() === cur ? "checked" : ""}><span></span></label>`).join("");
@@ -693,7 +693,7 @@
       const miss = g.missedNiche(p);
       return `<li><p class="q">${esc(p.prompt)} <span class="chip">${esc(p.subject)}</span></p><p>You played <b class="t-${p.tier}">${esc(p.name || "no answer")}</b> <span class="muted">(${p.tier === "inc" ? "miss" : `${B.TIER[p.tier].toLowerCase()}, ${p.pts || 0} pts`})</span></p>${miss.length ? `<p class="mn">Rare answers: <b>${miss.map(esc).join(" · ")}</b></p>` : ""}</li>`;
     }).join("");
-    $("#shareBtn").dataset.text = `Birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${fc ? `\nBetter than ${fc.pct}% of players` : ""}\n${shareURL()}`;
+    $("#shareBtn").dataset.text = `birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${fc ? `\nBetter than ${fc.pct}% of players` : ""}\n${shareURL()}`;
     $("#shareBtn").textContent = navigator.share ? "Share result" : "Copy result";
     $("#shareText").textContent = $("#shareBtn").dataset.text;
     const next = IDS.find((id) => !todays(g.set)[id]);
@@ -801,9 +801,10 @@
     $("#boardHint").textContent = B.lb.online
       ? "Only your team name, scores and times are shown, never your city or answers. Turning this off stops new scores from being added; scores you already posted stay on today's board until midnight Eastern."
       : "The online leaderboard isn't connected yet, so the leaderboard only shows dailies from this device.";
-    $("#setVer").textContent = `Birdi ${appVersion()}`;
+    $("#setVer").textContent = `birdi ${appVersion()}`;
     $("#optCrt").checked = opt.crt;
     $("#optPlus").checked = db.premium.isPremium();
+    $("#plusCard").hidden = db.premium.FREE;   // everything is free for now: no Plus card
     for (const r of document.querySelectorAll('input[name="ts"]')) r.checked = r.value === cfg.get("textSize");
     $("#plusList").innerHTML = Object.values(db.premium.FEATURES).map((f) => `<li>${esc(f)}${db.premium.isPremium() ? ' <span class="tag on">on</span>' : ""}</li>`).join("");
     soundUI();
@@ -836,7 +837,7 @@
     const { rows, online, error } = lbData;
     const status = !online ? "Showing dailies finished on this device. The online leaderboard isn't connected yet."
       : error ? "Couldn't reach the online leaderboard. Showing dailies finished on this device."
-      : `Live: ${rows.length} daily game${rows.length === 1 ? "" : "s"} finished by Birdi players today.`;
+      : `Live: ${rows.length} daily game${rows.length === 1 ? "" : "s"} finished by birdi players today.`;
     if (!rows.length) {
       $("#lbBody").innerHTML = `<p class="lbstatus">${esc(status)}</p><div class="px card center lbempty"><p><b>No dailies finished yet today.</b> Play one and grab the top spot!</p><p class="row center"><a class="btn big go" href="#/daily">Play today's daily</a></p></div>`;
       return;
@@ -943,7 +944,7 @@
     if (replace) { history.replaceState(null, "", h); route(); }
     else location.hash = path;
   }
-  // In-app Back: the previous page if there is one inside Birdi, otherwise home.
+  // In-app Back: the previous page if there is one inside birdi, otherwise home.
   let depth = 0;
   function back() { if (depth > 0) history.back(); else nav("/", true); }
   function route() {
@@ -1070,7 +1071,7 @@
   });
   $("#setupForm").addEventListener("click", (e) => {
     if (!e.target.closest("[data-plus]")) return;
-    toast(`Any jersey color is a <b>Birdi Plus</b> extra. Turn on the Plus preview in Settings to try it.`);
+    toast(`Any jersey color is a <b>birdi Plus</b> extra. Turn on the Plus preview in Settings to try it.`);
   });
   $("#setupForm").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1137,14 +1138,14 @@
   $("#setEdit").addEventListener("click", () => nav("/team"));
   $("#setTut").addEventListener("click", openTutorial);
   $("#setReset").addEventListener("click", () => {
-    if (!confirm("Reset Birdi on this device? Your team, streaks, stats, trophies and settings will be deleted.")) return;
+    if (!confirm("Reset birdi on this device? Your team, streaks, stats, trophies and settings will be deleted.")) return;
     db.account.resetAll();
     location.replace(location.pathname);
   });
   $("#themeSel").addEventListener("change", (e) => {
     const id = e.target.value, th = B.themes.list[id];
     if (th && th.plus && !db.premium.has("themes")) {
-      toast(`<b>${esc(th.name)}</b> is a Birdi Plus theme. Turn on the Plus preview below to try it.`);
+      toast(`<b>${esc(th.name)}</b> is a birdi Plus theme. Turn on the Plus preview below to try it.`);
       e.target.value = B.themes.pref;
       return;
     }
@@ -1204,6 +1205,6 @@
   }).catch(() => {
     show("scrHome");
     $("#greet").textContent = "Couldn't load the questions.";
-    $("#greetSub").textContent = "Open Birdi from a web server (GitHub Pages, or python3 -m http.server), not by double-clicking index.html.";
+    $("#greetSub").textContent = "Open birdi from a web server (GitHub Pages, or python3 -m http.server), not by double-clicking index.html.";
   });
 }

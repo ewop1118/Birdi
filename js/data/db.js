@@ -95,8 +95,12 @@ window.B = window.B || {};
   /* ---------- Premium ("Birdi Plus") ----------
      No payments exist. The flag is the hook: a real store would set it after checkout, or a backend
      would return it with the account. Core play (every sport, subject, Daily and Practice) is never
-     gated; only extras check isPremium(). Until there's a store, Settings has a "Preview Plus" switch. */
+     gated; only extras check isPremium(). Until there's a store, Settings has a "Preview Plus" switch.
+     FREE_FOR_ALL: while growing the player base, every extra is unlocked for everyone and Settings hides
+     the Plus card. Set it to false to bring the Plus gate (and the preview switch) back. */
+  const FREE_FOR_ALL = true;
   const premium = {
+    FREE: FREE_FOR_ALL,
     isPremium: () => !!S.get("plus", false),
     setPreview: (on) => persist("plus", !!on),
     // the extras Plus unlocks, listed in one place so the UI can show them
@@ -104,7 +108,7 @@ window.B = window.B || {};
       themes: "Bonus themes (Neon Night)",
       customColors: "Any jersey color with a color picker",
     },
-    has: (feature) => !!S.get("plus", false) && !!premium.FEATURES[feature],
+    has: (feature) => (FREE_FOR_ALL || !!S.get("plus", false)) && !!premium.FEATURES[feature],
   };
 
   /* ---------- Account stub ---------- */

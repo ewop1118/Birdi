@@ -35,7 +35,8 @@ const load = () => browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/ti
   await t("premium is off by default and gates only listed extras", () => {
     const B = load();
     assert.strictEqual(B.db.premium.isPremium(), false);
-    assert.strictEqual(B.db.premium.has("themes"), false);
+    assert.strictEqual(B.db.premium.has("themes"), B.db.premium.FREE);   // free for everyone while FREE is on
+    assert.strictEqual(B.db.premium.has("customColors"), B.db.premium.FREE);
     B.db.premium.setPreview(true);
     assert.strictEqual(B.db.premium.has("themes"), true);
     assert.strictEqual(B.db.premium.has("dailyGame"), false);   // core play is never a Plus feature
