@@ -47,7 +47,8 @@
     {
      "main": "Sodium",
      "aliases": [
-      "Na"
+      "Na",
+      "Natrium"
      ],
      "p": 0.043
     },
@@ -76,7 +77,8 @@
     {
      "main": "Potassium",
      "aliases": [
-      "K"
+      "K",
+      "Kalium"
      ],
      "p": 0.023
     },
@@ -125,7 +127,8 @@
     {
      "main": "Mercury",
      "aliases": [
-      "Hg"
+      "Hg",
+      "Quicksilver"
      ],
      "p": 0.0082
     },
@@ -294,7 +297,8 @@
     {
      "main": "Tungsten",
      "aliases": [
-      "W"
+      "W",
+      "Wolfram"
      ],
      "p": 0.0068
     },
@@ -400,7 +404,8 @@
     {
      "main": "Antimony",
      "aliases": [
-      "Sb"
+      "Sb",
+      "Stibium"
      ],
      "p": 0.0012
     },
@@ -868,11 +873,17 @@
     },
     {
      "main": "Nucleus",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Atomic nucleus"
+     ]
     },
     {
      "main": "Electron cloud",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Electron cloud model"
+     ]
     },
     {
      "main": "Orbital",
@@ -884,7 +895,10 @@
     {
      "main": "Energy level",
      "aliases": [
-      "shell"
+      "shell",
+      "Energy levels",
+      "Electron shell",
+      "Shells"
      ],
      "p": 0.038
     },
@@ -904,7 +918,10 @@
     },
     {
      "main": "Positron",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Antielectron"
+     ]
     },
     {
      "main": "Neutrino",
@@ -912,11 +929,17 @@
     },
     {
      "main": "Up quark",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Up"
+     ]
     },
     {
      "main": "Down quark",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Down"
+     ]
     },
     {
      "main": "Gluon",
@@ -924,15 +947,25 @@
     },
     {
      "main": "Nucleon",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Nucleons"
+     ]
     },
     {
      "main": "Photon",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Photons"
+     ]
     },
     {
      "main": "Subshell",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Sublevel",
+      "Subshells"
+     ]
     },
     {
      "main": "s orbital",
@@ -956,7 +989,11 @@
     },
     {
      "main": "Alpha particle",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Alpha particles",
+      "Helium nucleus"
+     ]
     }
    ],
    "decoys": [
@@ -980,7 +1017,8 @@
     {
      "main": "J.J. Thomson",
      "aliases": [
-      "Thomson"
+      "Thomson",
+      "Joseph John Thomson"
      ],
      "p": 0.17
     },
@@ -1000,12 +1038,16 @@
     },
     {
      "main": "Democritus",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Democritos"
+     ]
     },
     {
      "main": "Erwin Schrödinger",
      "aliases": [
-      "Schrodinger"
+      "Schrodinger",
+      "Schroedinger"
      ],
      "p": 0.042
     },
@@ -1040,7 +1082,8 @@
     {
      "main": "Louis de Broglie",
      "aliases": [
-      "de Broglie"
+      "de Broglie",
+      "Broglie"
      ],
      "p": 0.0021
     },
@@ -1109,7 +1152,10 @@
     },
     {
      "main": "Leucippus",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Leukippos"
+     ]
     }
    ],
    "decoys": [
@@ -1125,15 +1171,31 @@
    "answers": [
     {
      "main": "Noble gases",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Noble gas",
+      "Inert gases",
+      "Group 18",
+      "Group 8A"
+     ]
     },
     {
      "main": "Alkali metals",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Alkali metal",
+      "Group 1",
+      "Group 1A"
+     ]
     },
     {
      "main": "Halogens",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Halogen",
+      "Group 17",
+      "Group 7A"
+     ]
     },
     {
      "main": "Metals",
@@ -1145,62 +1207,95 @@
     },
     {
      "main": "Alkaline earth metals",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Alkaline earth",
+      "Group 2",
+      "Group 2A"
+     ]
     },
     {
      "main": "Transition metals",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Transition metal",
+      "D-block"
+     ]
     },
     {
      "main": "Metalloids",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Semimetals"
+     ]
     },
     {
      "main": "Lanthanides",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Lanthanoids",
+      "Lanthanide series"
+     ]
     },
     {
      "main": "Actinides",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Actinoids",
+      "Actinide series"
+     ]
     },
     {
      "main": "Chalcogens",
      "aliases": [
-      "oxygen family"
+      "oxygen family",
+      "Group 16",
+      "Group 6A"
      ],
      "p": 0.0021
     },
     {
      "main": "Pnictogens",
      "aliases": [
-      "nitrogen family"
+      "nitrogen family",
+      "Group 15",
+      "Group 5A"
      ],
      "p": 0.0018
     },
     {
      "main": "Carbon group",
      "aliases": [
-      "tetrels"
+      "tetrels",
+      "Group 14",
+      "Group 4A",
+      "Crystallogens"
      ],
      "p": 0.0016
     },
     {
      "main": "Boron group",
      "aliases": [
-      "triels"
+      "triels",
+      "Group 13",
+      "Group 3A"
      ],
      "p": 0.0014
     },
     {
      "main": "Rare earth elements",
      "aliases": [
-      "rare earth metals"
+      "rare earth metals",
+      "Rare earths"
      ],
      "p": 0.0012
     },
     {
      "main": "Post-transition metals",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Poor metals"
+     ]
     },
     {
      "main": "Platinum group metals",
@@ -1215,18 +1310,25 @@
     },
     {
      "main": "Inner transition metals",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "F-block"
+     ]
     },
     {
      "main": "Main group elements",
      "aliases": [
-      "representative elements"
+      "representative elements",
+      "Main group"
      ],
      "p": 0.0006
     },
     {
      "main": "Transuranium elements",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Transuranic elements"
+     ]
     }
    ],
    "decoys": [
@@ -1242,7 +1344,11 @@
    "answers": [
     {
      "main": "Atomic radius",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Atomic size",
+      "Atom size"
+     ]
     },
     {
      "main": "Electronegativity",
@@ -1250,7 +1356,11 @@
     },
     {
      "main": "Ionization energy",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "First ionization energy",
+      "Ionization potential"
+     ]
     },
     {
      "main": "Reactivity",
@@ -1258,11 +1368,17 @@
     },
     {
      "main": "Electron affinity",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "EA"
+     ]
     },
     {
      "main": "Metallic character",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Metallic properties"
+     ]
     },
     {
      "main": "Ionic radius",
@@ -1297,15 +1413,24 @@
     },
     {
      "main": "Diagonal relationship",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Diagonal relationships"
+     ]
     },
     {
      "main": "Lanthanide contraction",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Lanthanoid contraction"
+     ]
     },
     {
      "main": "Coulomb's law",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Coulombic attraction"
+     ]
     },
     {
      "main": "Successive ionization energies",
@@ -1437,7 +1562,8 @@
     {
      "main": "Sulfate",
      "aliases": [
-      "SO4"
+      "SO4",
+      "SO4 2-"
      ],
      "p": 0.15
     },
@@ -1451,21 +1577,24 @@
     {
      "main": "Carbonate",
      "aliases": [
-      "CO3"
+      "CO3",
+      "CO3 2-"
      ],
      "p": 0.11
     },
     {
      "main": "Ammonium",
      "aliases": [
-      "NH4"
+      "NH4",
+      "NH4+"
      ],
      "p": 0.094
     },
     {
      "main": "Phosphate",
      "aliases": [
-      "PO4"
+      "PO4",
+      "PO4 3-"
      ],
      "p": 0.041
     },
@@ -1479,82 +1608,139 @@
     },
     {
      "main": "Acetate",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "C2H3O2",
+      "CH3COO",
+      "Ethanoate"
+     ]
     },
     {
      "main": "Nitrite",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "NO2-"
+     ]
     },
     {
      "main": "Sulfite",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "SO3 2-"
+     ]
     },
     {
      "main": "Cyanide",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "CN-"
+     ]
     },
     {
      "main": "Permanganate",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "MnO4"
+     ]
     },
     {
      "main": "Dichromate",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Cr2O7"
+     ]
     },
     {
      "main": "Chromate",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "CrO4"
+     ]
     },
     {
      "main": "Perchlorate",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "ClO4"
+     ]
     },
     {
      "main": "Chlorate",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "ClO3"
+     ]
     },
     {
      "main": "Chlorite",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "ClO2-"
+     ]
     },
     {
      "main": "Hypochlorite",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "ClO-"
+     ]
     },
     {
      "main": "Oxalate",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "C2O4"
+     ]
     },
     {
      "main": "Thiosulfate",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "S2O3"
+     ]
     },
     {
      "main": "Peroxide",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "O2 2-"
+     ]
     },
     {
      "main": "Hydronium",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "H3O+"
+     ]
     },
     {
      "main": "Hydrogen sulfate",
      "aliases": [
-      "bisulfate"
+      "bisulfate",
+      "HSO4"
      ],
      "p": 0.00044
     },
     {
      "main": "Dihydrogen phosphate",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "H2PO4"
+     ]
     },
     {
      "main": "Thiocyanate",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "SCN"
+     ]
     },
     {
      "main": "Silicate",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "SiO4"
+     ]
     }
    ],
    "decoys": [
@@ -1571,14 +1757,18 @@
     {
      "main": "Ionic bond",
      "aliases": [
-      "ionic"
+      "ionic",
+      "Ionic bonding",
+      "Electrostatic attraction"
      ],
      "p": 0.19
     },
     {
      "main": "Covalent bond",
      "aliases": [
-      "covalent"
+      "covalent",
+      "Covalent bonding",
+      "Molecular bond"
      ],
      "p": 0.16
     },
@@ -1592,7 +1782,8 @@
     {
      "main": "Metallic bond",
      "aliases": [
-      "metallic"
+      "metallic",
+      "Metallic bonding"
      ],
      "p": 0.12
     },
@@ -1614,21 +1805,27 @@
      "main": "London dispersion forces",
      "aliases": [
       "dispersion forces",
-      "London forces"
+      "London forces",
+      "LDF",
+      "Dispersion",
+      "Induced dipole-induced dipole"
      ],
      "p": 0.036
     },
     {
      "main": "Dipole-dipole forces",
      "aliases": [
-      "dipole dipole"
+      "dipole dipole",
+      "Dipole forces"
      ],
      "p": 0.032
     },
     {
      "main": "Van der Waals forces",
      "aliases": [
-      "van der Waals"
+      "van der Waals",
+      "Intermolecular forces",
+      "IMF"
      ],
      "p": 0.028
     },
@@ -1643,20 +1840,26 @@
     {
      "main": "Coordinate covalent bond",
      "aliases": [
-      "dative bond"
+      "dative bond",
+      "Dative covalent bond",
+      "Coordinate bond"
      ],
      "p": 0.0023
     },
     {
      "main": "Ion-dipole forces",
      "aliases": [
-      "ion dipole"
+      "ion dipole",
+      "Ion-dipole interaction"
      ],
      "p": 0.002
     },
     {
      "main": "Sigma bond",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "σ bond"
+     ]
     },
     {
      "main": "Pi bond",
@@ -1672,11 +1875,18 @@
     },
     {
      "main": "Delocalized electrons",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Delocalization"
+     ]
     },
     {
      "main": "Network covalent",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Network covalent bond",
+      "Covalent network"
+     ]
     },
     {
      "main": "Induced dipole",
@@ -1688,7 +1898,10 @@
     },
     {
      "main": "Hydrophobic interaction",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Hydrophobic effect"
+     ]
     }
    ],
    "decoys": [
@@ -1708,7 +1921,11 @@
     },
     {
      "main": "Bent",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Angular",
+      "V-shaped"
+     ]
     },
     {
      "main": "Tetrahedral",
@@ -1716,11 +1933,17 @@
     },
     {
      "main": "Trigonal planar",
-     "p": 0.059
+     "p": 0.059,
+     "aliases": [
+      "Triangular planar"
+     ]
     },
     {
      "main": "Trigonal pyramidal",
-     "p": 0.052
+     "p": 0.052,
+     "aliases": [
+      "Pyramidal"
+     ]
     },
     {
      "main": "Octahedral",
@@ -1728,15 +1951,24 @@
     },
     {
      "main": "Trigonal bipyramidal",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Trigonal bipyramid"
+     ]
     },
     {
      "main": "Seesaw",
-     "p": 0.0029
+     "p": 0.0029,
+     "aliases": [
+      "Sawhorse"
+     ]
     },
     {
      "main": "T-shaped",
-     "p": 0.0026
+     "p": 0.0026,
+     "aliases": [
+      "T shape"
+     ]
     },
     {
      "main": "Square planar",
@@ -1744,11 +1976,17 @@
     },
     {
      "main": "Square pyramidal",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Square pyramid"
+     ]
     },
     {
      "main": "Pentagonal bipyramidal",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Pentagonal bipyramid"
+     ]
     },
     {
      "main": "Bent 120",
@@ -1777,18 +2015,25 @@
     {
      "main": "Lewis structure",
      "aliases": [
-      "Lewis dot structure"
+      "Lewis dot structure",
+      "Electron dot structure",
+      "Lewis diagram"
      ],
      "p": 0.19
     },
     {
      "main": "Octet rule",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Octet"
+     ]
     },
     {
      "main": "Lone pair",
      "aliases": [
-      "lone pairs"
+      "lone pairs",
+      "Nonbonding pair",
+      "Unshared pair"
      ],
      "p": 0.14
     },
@@ -1810,34 +2055,53 @@
     },
     {
      "main": "Bond angle",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Bond angles"
+     ]
     },
     {
      "main": "Formal charge",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "FC"
+     ]
     },
     {
      "main": "Resonance structure",
      "aliases": [
-      "resonance"
+      "resonance",
+      "Resonance structures"
      ],
      "p": 0.026
     },
     {
      "main": "sp3d",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "dsp3"
+     ]
     },
     {
      "main": "sp3d2",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "d2sp3"
+     ]
     },
     {
      "main": "Expanded octet",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Hypervalent"
+     ]
     },
     {
      "main": "Molecular orbital theory",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "MO theory"
+     ]
     },
     {
      "main": "Bond order",
@@ -1853,7 +2117,11 @@
     },
     {
      "main": "Electron domain",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Electron domains",
+      "Electron groups"
+     ]
     },
     {
      "main": "Duet rule",
@@ -1865,15 +2133,24 @@
     },
     {
      "main": "Antibonding orbital",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Antibonding"
+     ]
     },
     {
      "main": "Paramagnetism",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Paramagnetic"
+     ]
     },
     {
      "main": "Diamagnetism",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Diamagnetic"
+     ]
     }
    ],
    "decoys": [
@@ -1925,11 +2202,20 @@
     },
     {
      "main": "Methanol",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Methyl alcohol",
+      "CH3OH"
+     ]
     },
     {
      "main": "Ethanol",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Ethyl alcohol",
+      "C2H5OH",
+      "Alcohol"
+     ]
     },
     {
      "main": "Hydrogen sulfide",
@@ -1954,16 +2240,24 @@
     },
     {
      "main": "Formaldehyde",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Methanal",
+      "CH2O"
+     ]
     },
     {
      "main": "Acetone",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Propanone"
+     ]
     },
     {
      "main": "Dichloromethane",
      "aliases": [
-      "methylene chloride"
+      "methylene chloride",
+      "CH2Cl2"
      ],
      "p": 0.0018
     },
@@ -2005,7 +2299,8 @@
     {
      "main": "Hydrogen cyanide",
      "aliases": [
-      "HCN"
+      "HCN",
+      "Prussic acid"
      ],
      "p": 0.00077
     },
@@ -2032,29 +2327,39 @@
     {
      "main": "Synthesis",
      "aliases": [
-      "combination"
+      "combination",
+      "Combination reaction",
+      "Composition"
      ],
      "p": 0.18
     },
     {
      "main": "Decomposition",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Analysis reaction"
+     ]
     },
     {
      "main": "Combustion",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Burning"
+     ]
     },
     {
      "main": "Single replacement",
      "aliases": [
-      "single displacement"
+      "single displacement",
+      "Single displacement reaction"
      ],
      "p": 0.11
     },
     {
      "main": "Double replacement",
      "aliases": [
-      "double displacement"
+      "double displacement",
+      "Metathesis"
      ],
      "p": 0.096
     },
@@ -2068,13 +2373,17 @@
     {
      "main": "Redox",
      "aliases": [
-      "oxidation-reduction"
+      "oxidation-reduction",
+      "Redox reaction"
      ],
      "p": 0.038
     },
     {
      "main": "Precipitation",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Precipitation reaction"
+     ]
     },
     {
      "main": "Exothermic reaction",
@@ -2101,13 +2410,18 @@
     {
      "main": "Condensation reaction",
      "aliases": [
-      "dehydration synthesis"
+      "dehydration synthesis",
+      "Condensation",
+      "Dehydration"
      ],
      "p": 0.0016
     },
     {
      "main": "Polymerization",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Polymerisation"
+     ]
     },
     {
      "main": "Esterification",
@@ -2119,15 +2433,24 @@
     },
     {
      "main": "Substitution reaction",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Substitution"
+     ]
     },
     {
      "main": "Addition reaction",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Addition"
+     ]
     },
     {
      "main": "Elimination reaction",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Elimination"
+     ]
     },
     {
      "main": "Fermentation",
@@ -2155,47 +2478,64 @@
    "answers": [
     {
      "main": "Color change",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Change in color",
+      "Colour change"
+     ]
     },
     {
      "main": "Gas produced",
      "aliases": [
       "bubbles",
-      "gas"
+      "gas",
+      "Gas formation",
+      "Bubbles form"
      ],
      "p": 0.18
     },
     {
      "main": "Temperature change",
      "aliases": [
-      "heat"
+      "heat",
+      "Change in temperature",
+      "Gets hot",
+      "Gets cold"
      ],
      "p": 0.15
     },
     {
      "main": "Light",
      "aliases": [
-      "light given off"
+      "light given off",
+      "Light emitted"
      ],
      "p": 0.13
     },
     {
      "main": "Precipitate",
      "aliases": [
-      "precipitate forms"
+      "precipitate forms",
+      "Solid forms",
+      "Precipitate formation"
      ],
      "p": 0.05
     },
     {
      "main": "Odor",
      "aliases": [
-      "smell"
+      "smell",
+      "Odour",
+      "New smell"
      ],
      "p": 0.044
     },
     {
      "main": "Fizzing",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Fizz"
+     ]
     },
     {
      "main": "Energy change",
@@ -2207,7 +2547,10 @@
     },
     {
      "main": "Change in pH",
-     "p": 0.0022
+     "p": 0.0022,
+     "aliases": [
+      "pH change"
+     ]
     },
     {
      "main": "Change in conductivity",
@@ -2227,7 +2570,10 @@
     },
     {
      "main": "Effervescence",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Effervescing"
+     ]
     },
     {
      "main": "Irreversibility",
@@ -2264,34 +2610,45 @@
     {
      "main": "Baking soda",
      "aliases": [
-      "sodium bicarbonate"
+      "sodium bicarbonate",
+      "Sodium hydrogen carbonate",
+      "NaHCO3",
+      "Bicarbonate of soda"
      ],
      "p": 0.13
     },
     {
      "main": "Vinegar",
      "aliases": [
-      "acetic acid"
+      "acetic acid",
+      "CH3COOH"
      ],
      "p": 0.11
     },
     {
      "main": "Sugar",
      "aliases": [
-      "sucrose"
+      "sucrose",
+      "Table sugar",
+      "C12H22O11"
      ],
      "p": 0.096
     },
     {
      "main": "Bleach",
      "aliases": [
-      "sodium hypochlorite"
+      "sodium hypochlorite",
+      "NaClO",
+      "NaOCl"
      ],
      "p": 0.042
     },
     {
      "main": "Ammonia",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "NH3"
+     ]
     },
     {
      "main": "Hydrogen peroxide",
@@ -2303,7 +2660,9 @@
     {
      "main": "Rubbing alcohol",
      "aliases": [
-      "isopropyl alcohol"
+      "isopropyl alcohol",
+      "Isopropanol",
+      "Isopropyl"
      ],
      "p": 0.03
     },
@@ -2311,24 +2670,33 @@
      "main": "Lye",
      "aliases": [
       "sodium hydroxide",
-      "NaOH"
+      "NaOH",
+      "Caustic soda"
      ],
      "p": 0.027
     },
     {
      "main": "Epsom salt",
      "aliases": [
-      "magnesium sulfate"
+      "magnesium sulfate",
+      "Epsom salts",
+      "MgSO4"
      ],
      "p": 0.0021
     },
     {
      "main": "Borax",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Sodium borate"
+     ]
     },
     {
      "main": "Citric acid",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Lemon juice"
+     ]
     },
     {
      "main": "Cream of tartar",
@@ -2340,38 +2708,51 @@
     {
      "main": "Washing soda",
      "aliases": [
-      "sodium carbonate"
+      "sodium carbonate",
+      "Na2CO3",
+      "Soda ash"
      ],
      "p": 0.0012
     },
     {
      "main": "Calcium carbonate",
      "aliases": [
-      "chalk"
+      "chalk",
+      "CaCO3",
+      "Limestone"
      ],
      "p": 0.0011
     },
     {
      "main": "Muriatic acid",
      "aliases": [
-      "hydrochloric acid"
+      "hydrochloric acid",
+      "HCl"
      ],
      "p": 0.00092
     },
     {
      "main": "Acetone",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Nail polish remover"
+     ]
     },
     {
      "main": "Ethylene glycol",
      "aliases": [
-      "antifreeze"
+      "antifreeze",
+      "Ethylene glycol antifreeze"
      ],
      "p": 0.00069
     },
     {
      "main": "Sodium fluoride",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "NaF",
+      "Fluoride"
+     ]
     },
     {
      "main": "Calcium hypochlorite",
@@ -2379,7 +2760,10 @@
     },
     {
      "main": "Trisodium phosphate",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "TSP"
+     ]
     }
    ],
    "decoys": [
@@ -2402,7 +2786,12 @@
     },
     {
      "main": "Molar mass",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Molecular weight",
+      "Molecular mass",
+      "g/mol"
+     ]
     },
     {
      "main": "Mass",
@@ -2414,7 +2803,12 @@
     },
     {
      "main": "Avogadro's number",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "Avogadro constant",
+      "6.02 x 10^23",
+      "6.022 x 10^23"
+     ]
     },
     {
      "main": "Limiting reactant",
@@ -2425,15 +2819,24 @@
     },
     {
      "main": "Excess reactant",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Excess reagent"
+     ]
     },
     {
      "main": "Percent yield",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Percentage yield"
+     ]
     },
     {
      "main": "Theoretical yield",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Theoretical"
+     ]
     },
     {
      "main": "Coefficient",
@@ -2444,7 +2847,10 @@
     },
     {
      "main": "Mole ratio",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Molar ratio"
+     ]
     },
     {
      "main": "Actual yield",
@@ -2452,7 +2858,10 @@
     },
     {
      "main": "Empirical formula",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Simplest formula"
+     ]
     },
     {
      "main": "Molecular formula",
@@ -2464,11 +2873,18 @@
     },
     {
      "main": "Molarity",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Molar concentration",
+      "M"
+     ]
     },
     {
      "main": "Formula mass",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Formula weight"
+     ]
     },
     {
      "main": "Atomic mass unit",
@@ -2479,7 +2895,10 @@
     },
     {
      "main": "Molar volume",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "22.4 L"
+     ]
     },
     {
      "main": "Dalton",
@@ -2487,7 +2906,10 @@
     },
     {
      "main": "Representative particle",
-     "p": 0.00064
+     "p": 0.00064,
+     "aliases": [
+      "Representative particles"
+     ]
     },
     {
      "main": "Stoichiometric ratio",
@@ -2515,18 +2937,24 @@
     {
      "main": "Sulfuric acid",
      "aliases": [
-      "H2SO4"
+      "H2SO4",
+      "Sulphuric acid"
      ],
      "p": 0.17
     },
     {
      "main": "Citric acid",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "C6H8O7"
+     ]
     },
     {
      "main": "Acetic acid",
      "aliases": [
-      "vinegar"
+      "vinegar",
+      "CH3COOH",
+      "Ethanoic acid"
      ],
      "p": 0.12
     },
@@ -2539,15 +2967,24 @@
     },
     {
      "main": "Phosphoric acid",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "H3PO4"
+     ]
     },
     {
      "main": "Carbonic acid",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "H2CO3"
+     ]
     },
     {
      "main": "Lactic acid",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Lactate"
+     ]
     },
     {
      "main": "Hydrofluoric acid",
@@ -2558,11 +2995,18 @@
     },
     {
      "main": "Formic acid",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Methanoic acid",
+      "HCOOH"
+     ]
     },
     {
      "main": "Perchloric acid",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "HClO4"
+     ]
     },
     {
      "main": "Hydrobromic acid",
@@ -2580,11 +3024,17 @@
     },
     {
      "main": "Chloric acid",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "HClO3"
+     ]
     },
     {
      "main": "Oxalic acid",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Ethanedioic acid"
+     ]
     },
     {
      "main": "Benzoic acid",
@@ -2592,27 +3042,47 @@
     },
     {
      "main": "Ascorbic acid",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Vitamin C"
+     ]
     },
     {
      "main": "Hypochlorous acid",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "HOCl",
+      "HClO"
+     ]
     },
     {
      "main": "Boric acid",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "H3BO3"
+     ]
     },
     {
      "main": "Nitrous acid",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "HNO2"
+     ]
     },
     {
      "main": "Sulfurous acid",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "H2SO3"
+     ]
     },
     {
      "main": "Hydrocyanic acid",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "HCN",
+      "Prussic acid"
+     ]
     },
     {
      "main": "Tartaric acid",
@@ -2638,7 +3108,8 @@
      "main": "Sodium hydroxide",
      "aliases": [
       "NaOH",
-      "lye"
+      "lye",
+      "Caustic soda"
      ],
      "p": 0.23
     },
@@ -2666,20 +3137,26 @@
     {
      "main": "Calcium hydroxide",
      "aliases": [
-      "slaked lime"
+      "slaked lime",
+      "Ca(OH)2",
+      "Hydrated lime"
      ],
      "p": 0.05
     },
     {
      "main": "Magnesium hydroxide",
      "aliases": [
-      "milk of magnesia"
+      "milk of magnesia",
+      "Mg(OH)2"
      ],
      "p": 0.044
     },
     {
      "main": "Bleach",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Sodium hypochlorite"
+     ]
     },
     {
      "main": "Soap",
@@ -2687,37 +3164,56 @@
     },
     {
      "main": "Lithium hydroxide",
-     "p": 0.0028
+     "p": 0.0028,
+     "aliases": [
+      "LiOH"
+     ]
     },
     {
      "main": "Barium hydroxide",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Ba(OH)2"
+     ]
     },
     {
      "main": "Strontium hydroxide",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Sr(OH)2"
+     ]
     },
     {
      "main": "Cesium hydroxide",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "CsOH"
+     ]
     },
     {
      "main": "Calcium oxide",
      "aliases": [
-      "quicklime"
+      "quicklime",
+      "CaO",
+      "Lime"
      ],
      "p": 0.0016
     },
     {
      "main": "Sodium carbonate",
      "aliases": [
-      "washing soda"
+      "washing soda",
+      "Na2CO3",
+      "Soda ash"
      ],
      "p": 0.0014
     },
     {
      "main": "Methylamine",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "CH3NH2"
+     ]
     },
     {
      "main": "Pyridine",
@@ -2725,7 +3221,10 @@
     },
     {
      "main": "Hydroxide ion",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "OH-"
+     ]
     },
     {
      "main": "Aniline",
@@ -2733,7 +3232,10 @@
     },
     {
      "main": "Rubidium hydroxide",
-     "p": 0.0007
+     "p": 0.0007,
+     "aliases": [
+      "RbOH"
+     ]
     }
    ],
    "decoys": [
@@ -2765,7 +3267,11 @@
     },
     {
      "main": "Indicator",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Acid-base indicator",
+      "pH indicator"
+     ]
     },
     {
      "main": "pOH",
@@ -2773,27 +3279,45 @@
     },
     {
      "main": "Titration",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Titrations"
+     ]
     },
     {
      "main": "Buffer",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Buffer solution"
+     ]
     },
     {
      "main": "Strong acid",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Strong acids"
+     ]
     },
     {
      "main": "Weak acid",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Weak acids"
+     ]
     },
     {
      "main": "Litmus paper",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Litmus"
+     ]
     },
     {
      "main": "Phenolphthalein",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Phenolphthalein indicator"
+     ]
     },
     {
      "main": "Ka",
@@ -2804,19 +3328,31 @@
     },
     {
      "main": "Kb",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Base dissociation constant"
+     ]
     },
     {
      "main": "Kw",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Ion product of water"
+     ]
     },
     {
      "main": "pKa",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "pKa value"
+     ]
     },
     {
      "main": "Conjugate acid",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Conjugate acid-base pair"
+     ]
     },
     {
      "main": "Conjugate base",
@@ -2824,7 +3360,10 @@
     },
     {
      "main": "Equivalence point",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Stoichiometric point"
+     ]
     },
     {
      "main": "Endpoint",
@@ -2832,7 +3371,10 @@
     },
     {
      "main": "Amphoteric",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Amphiprotic"
+     ]
     },
     {
      "main": "Henderson-Hasselbalch equation",
@@ -2844,25 +3386,41 @@
     {
      "main": "Bronsted-Lowry",
      "aliases": [
-      "Brønsted-Lowry"
+      "Brønsted-Lowry",
+      "Bronsted Lowry acid",
+      "Bronsted acid"
      ],
      "p": 0.0005
     },
     {
      "main": "Arrhenius acid",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Arrhenius"
+     ]
     },
     {
      "main": "Lewis acid",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Lewis base"
+     ]
     },
     {
      "main": "Hydronium ion",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "H3O+",
+      "Hydronium"
+     ]
     },
     {
      "main": "Polyprotic acid",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Diprotic acid",
+      "Triprotic acid"
+     ]
     }
    ],
    "decoys": [
@@ -2878,19 +3436,31 @@
    "answers": [
     {
      "main": "Pressure",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "P"
+     ]
     },
     {
      "main": "Volume",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "V"
+     ]
     },
     {
      "main": "Temperature",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "T"
+     ]
     },
     {
      "main": "Boyle's law",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Boyle"
+     ]
     },
     {
      "main": "Charles's law",
@@ -2902,36 +3472,57 @@
     {
      "main": "Ideal gas law",
      "aliases": [
-      "PV equals nRT"
+      "PV equals nRT",
+      "PV = nRT",
+      "Ideal gas equation"
      ],
      "p": 0.04
     },
     {
      "main": "Gay-Lussac's law",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Gay Lussac",
+      "Amontons's law"
+     ]
     },
     {
      "main": "Avogadro's law",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Avogadro"
+     ]
     },
     {
      "main": "Combined gas law",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Combined"
+     ]
     },
     {
      "main": "Moles",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "n",
+      "Number of moles"
+     ]
     },
     {
      "main": "Gas constant",
      "aliases": [
-      "R"
+      "R",
+      "Ideal gas constant",
+      "Universal gas constant"
      ],
      "p": 0.022
     },
     {
      "main": "Kelvin",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Absolute temperature"
+     ]
     },
     {
      "main": "Dalton's law of partial pressures",
@@ -2946,19 +3537,32 @@
     },
     {
      "main": "Graham's law",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Graham's law of effusion"
+     ]
     },
     {
      "main": "Van der Waals equation",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Van der Waals"
+     ]
     },
     {
      "main": "Kinetic molecular theory",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "KMT",
+      "Kinetic theory"
+     ]
     },
     {
      "main": "STP",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Standard temperature and pressure"
+     ]
     },
     {
      "main": "Effusion",
@@ -2974,15 +3578,25 @@
     },
     {
      "main": "Real gas",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Non-ideal gas"
+     ]
     },
     {
      "main": "Compressibility factor",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Z"
+     ]
     },
     {
      "main": "Root mean square speed",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "RMS speed",
+      "Vrms"
+     ]
     }
    ],
    "decoys": [
@@ -2998,66 +3612,98 @@
    "answers": [
     {
      "main": "Celsius",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Centigrade",
+      "°C",
+      "Degrees Celsius"
+     ]
     },
     {
      "main": "Fahrenheit",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "°F",
+      "Degrees Fahrenheit"
+     ]
     },
     {
      "main": "Kelvin",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "K",
+      "Kelvins"
+     ]
     },
     {
      "main": "Atmosphere",
      "aliases": [
-      "atm"
+      "atm",
+      "Atmospheres"
      ],
      "p": 0.11
     },
     {
      "main": "Pascal",
      "aliases": [
-      "Pa"
+      "Pa",
+      "Pascals",
+      "N/m^2"
      ],
      "p": 0.097
     },
     {
      "main": "Kilopascal",
      "aliases": [
-      "kPa"
+      "kPa",
+      "Kilopascals"
      ],
      "p": 0.042
     },
     {
      "main": "mmHg",
      "aliases": [
-      "millimeters of mercury"
+      "millimeters of mercury",
+      "Millimeters of Hg"
      ],
      "p": 0.038
     },
     {
      "main": "Torr",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Torrs"
+     ]
     },
     {
      "main": "PSI",
      "aliases": [
-      "pounds per square inch"
+      "pounds per square inch",
+      "Lb/in^2"
      ],
      "p": 0.03
     },
     {
      "main": "Bar",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Bars"
+     ]
     },
     {
      "main": "Millibar",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "mbar",
+      "Millibars"
+     ]
     },
     {
      "main": "Rankine",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "°R"
+     ]
     },
     {
      "main": "Inches of mercury",
@@ -3068,11 +3714,17 @@
     },
     {
      "main": "Hectopascal",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "hPa"
+     ]
     },
     {
      "main": "Megapascal",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "MPa"
+     ]
     },
     {
      "main": "Barye",
@@ -3091,7 +3743,10 @@
     },
     {
      "main": "Centimeters of water",
-     "p": 0.0007
+     "p": 0.0007,
+     "aliases": [
+      "cmH2O"
+     ]
     }
    ],
    "decoys": [
@@ -3108,42 +3763,67 @@
    "answers": [
     {
      "main": "Melting",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Fusion"
+     ]
     },
     {
      "main": "Freezing",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Solidification"
+     ]
     },
     {
      "main": "Boiling",
      "aliases": [
-      "vaporization"
+      "vaporization",
+      "Boil"
      ],
      "p": 0.13
     },
     {
      "main": "Condensation",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Condensing"
+     ]
     },
     {
      "main": "Evaporation",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Evaporating"
+     ]
     },
     {
      "main": "Sublimation",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Subliming"
+     ]
     },
     {
      "main": "Deposition",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Desublimation"
+     ]
     },
     {
      "main": "Melting point",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "MP"
+     ]
     },
     {
      "main": "Boiling point",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "BP"
+     ]
     },
     {
      "main": "Triple point",
@@ -3155,7 +3835,10 @@
     },
     {
      "main": "Supercritical fluid",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Supercritical"
+     ]
     },
     {
      "main": "Heat of fusion",
@@ -3166,7 +3849,10 @@
     },
     {
      "main": "Heat of vaporization",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Enthalpy of vaporization"
+     ]
     },
     {
      "main": "Vapor pressure",
@@ -3186,7 +3872,10 @@
     },
     {
      "main": "Heating curve",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Cooling curve"
+     ]
     },
     {
      "main": "Plasma",
@@ -3194,7 +3883,10 @@
     },
     {
      "main": "Ionization",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Ionizing"
+     ]
     },
     {
      "main": "Recombination",
@@ -3202,7 +3894,10 @@
     },
     {
      "main": "Phase boundary",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Phase line"
+     ]
     }
    ],
    "decoys": [
@@ -3218,15 +3913,25 @@
    "answers": [
     {
      "main": "Solid",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Solids"
+     ]
     },
     {
      "main": "Liquid",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Liquids"
+     ]
     },
     {
      "main": "Gas",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Gases",
+      "Vapor"
+     ]
     },
     {
      "main": "Plasma",
@@ -3234,7 +3939,10 @@
     },
     {
      "main": "Bose-Einstein condensate",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "BEC"
+     ]
     },
     {
      "main": "Supercritical fluid",
@@ -3249,7 +3957,10 @@
     },
     {
      "main": "Amorphous solid",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Amorphous"
+     ]
     },
     {
      "main": "Liquid crystal",
@@ -3265,7 +3976,10 @@
     },
     {
      "main": "Quark-gluon plasma",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "QGP"
+     ]
     },
     {
      "main": "Degenerate matter",
@@ -3297,23 +4011,40 @@
    "answers": [
     {
      "main": "Filtration",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Filtering",
+      "Filter"
+     ]
     },
     {
      "main": "Distillation",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Distilling"
+     ]
     },
     {
      "main": "Solution",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Solutions"
+     ]
     },
     {
      "main": "Evaporation",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Evaporating"
+     ]
     },
     {
      "main": "Magnet",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Magnetism",
+      "Magnetic separation"
+     ]
     },
     {
      "main": "Chromatography",
@@ -3322,14 +4053,16 @@
     {
      "main": "Decanting",
      "aliases": [
-      "decantation"
+      "decantation",
+      "Decant"
      ],
      "p": 0.036
     },
     {
      "main": "Centrifuge",
      "aliases": [
-      "centrifugation"
+      "centrifugation",
+      "Centrifuging"
      ],
      "p": 0.032
     },
@@ -3343,19 +4076,31 @@
     },
     {
      "main": "Homogeneous mixture",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Homogeneous"
+     ]
     },
     {
      "main": "Heterogeneous mixture",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Heterogeneous"
+     ]
     },
     {
      "main": "Fractional distillation",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Fractionation"
+     ]
     },
     {
      "main": "Crystallization",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Crystallisation"
+     ]
     },
     {
      "main": "Sublimation",
@@ -3367,7 +4112,11 @@
     },
     {
      "main": "Sieving",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Sifting",
+      "Sieve"
+     ]
     },
     {
      "main": "Paper chromatography",
@@ -3379,11 +4128,17 @@
     },
     {
      "main": "Extraction",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Solvent extraction"
+     ]
     },
     {
      "main": "Froth flotation",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Flotation"
+     ]
     },
     {
      "main": "Alloy",
@@ -3427,11 +4182,17 @@
     },
     {
      "main": "Saturated",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Saturated solution"
+     ]
     },
     {
      "main": "Dilute",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Dilution"
+     ]
     },
     {
      "main": "Molarity",
@@ -3443,11 +4204,17 @@
     },
     {
      "main": "Unsaturated",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Unsaturated solution"
+     ]
     },
     {
      "main": "Supersaturated",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Supersaturated solution"
+     ]
     },
     {
      "main": "Solubility",
@@ -3466,11 +4233,18 @@
     },
     {
      "main": "Mole fraction",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Χ"
+     ]
     },
     {
      "main": "Percent by mass",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Mass percent",
+      "Percent mass"
+     ]
     },
     {
      "main": "Normality",
@@ -3478,15 +4252,24 @@
     },
     {
      "main": "Colligative properties",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Colligative property"
+     ]
     },
     {
      "main": "Boiling point elevation",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "BP elevation"
+     ]
     },
     {
      "main": "Freezing point depression",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "FP depression"
+     ]
     },
     {
      "main": "Osmotic pressure",
@@ -3502,11 +4285,17 @@
     },
     {
      "main": "Miscible",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Miscibility"
+     ]
     },
     {
      "main": "Immiscible",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Immiscibility"
+     ]
     },
     {
      "main": "Electrolyte",
@@ -3514,11 +4303,17 @@
     },
     {
      "main": "Van 't Hoff factor",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "i"
+     ]
     },
     {
      "main": "Dilution formula",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "M1V1 = M2V2"
+     ]
     }
    ],
    "decoys": [
@@ -3542,11 +4337,17 @@
     },
     {
      "main": "Catalyst",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Catalysts"
+     ]
     },
     {
      "main": "Surface area",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Surface area of reactants"
+     ]
     },
     {
      "main": "Pressure",
@@ -3562,7 +4363,11 @@
     },
     {
      "main": "Stirring",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Mixing",
+      "Agitation"
+     ]
     },
     {
      "main": "Particle size",
@@ -3570,11 +4375,17 @@
     },
     {
      "main": "Nature of reactants",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Type of reactants"
+     ]
     },
     {
      "main": "Collision frequency",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Collisions"
+     ]
     },
     {
      "main": "Orientation of collisions",
@@ -3605,11 +4416,17 @@
     },
     {
      "main": "Homogeneous catalyst",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Homogeneous catalysis"
+     ]
     },
     {
      "main": "Heterogeneous catalyst",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Heterogeneous catalysis"
+     ]
     }
    ],
    "decoys": [
@@ -3626,7 +4443,8 @@
     {
      "main": "Reaction rate",
      "aliases": [
-      "rate"
+      "rate",
+      "Rate of reaction"
      ],
      "p": 0.19
     },
@@ -3640,11 +4458,18 @@
     },
     {
      "main": "Collision theory",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Collision model"
+     ]
     },
     {
      "main": "Rate law",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Rate equation",
+      "Rate expression"
+     ]
     },
     {
      "main": "Rate constant",
@@ -3652,7 +4477,11 @@
     },
     {
      "main": "Reaction order",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Order of reaction",
+      "Order"
+     ]
     },
     {
      "main": "Half-life",
@@ -3661,24 +4490,33 @@
     {
      "main": "Activated complex",
      "aliases": [
-      "transition state"
+      "transition state",
+      "Transition state theory"
      ],
      "p": 0.029
     },
     {
      "main": "Intermediate",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Reaction intermediate"
+     ]
     },
     {
      "main": "Rate-determining step",
      "aliases": [
-      "rate-limiting step"
+      "rate-limiting step",
+      "Slow step",
+      "RDS"
      ],
      "p": 0.0023
     },
     {
      "main": "Elementary step",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Elementary reaction"
+     ]
     },
     {
      "main": "Reaction mechanism",
@@ -3686,11 +4524,17 @@
     },
     {
      "main": "Arrhenius equation",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Arrhenius"
+     ]
     },
     {
      "main": "Zero order",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Zeroth order"
+     ]
     },
     {
      "main": "First order",
@@ -3702,7 +4546,10 @@
     },
     {
      "main": "Frequency factor",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Pre-exponential factor"
+     ]
     },
     {
      "main": "Integrated rate law",
@@ -3718,7 +4565,11 @@
     },
     {
      "main": "Energy diagram",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Reaction coordinate diagram",
+      "Potential energy diagram"
+     ]
     },
     {
      "main": "Enzyme kinetics",
@@ -3743,7 +4594,8 @@
     {
      "main": "Le Chatelier's principle",
      "aliases": [
-      "Le Chatelier"
+      "Le Chatelier",
+      "Le Chatelier principle"
      ],
      "p": 0.15
     },
@@ -3772,11 +4624,17 @@
     },
     {
      "main": "Reversible reaction",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Reversible"
+     ]
     },
     {
      "main": "Dynamic equilibrium",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Dynamic"
+     ]
     },
     {
      "main": "Kc",
@@ -3789,7 +4647,8 @@
     {
      "main": "Reaction quotient",
      "aliases": [
-      "Q"
+      "Q",
+      "Qc"
      ],
      "p": 0.0021
     },
@@ -3802,11 +4661,18 @@
     },
     {
      "main": "Common ion effect",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Common ion"
+     ]
     },
     {
      "main": "ICE table",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "ICE chart",
+      "RICE table"
+     ]
     },
     {
      "main": "Adding a catalyst",
@@ -3814,7 +4680,11 @@
     },
     {
      "main": "Inert gas",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Adding an inert gas",
+      "Noble gas"
+     ]
     },
     {
      "main": "Ka",
@@ -3838,7 +4708,10 @@
     },
     {
      "main": "Kf",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Formation constant"
+     ]
     }
    ],
    "decoys": [
@@ -3874,15 +4747,26 @@
     },
     {
      "main": "Enthalpy",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "ΔH",
+      "Delta H"
+     ]
     },
     {
      "main": "Entropy",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "ΔS",
+      "Delta S"
+     ]
     },
     {
      "main": "Specific heat",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Specific heat capacity"
+     ]
     },
     {
      "main": "Calorimetry",
@@ -3902,18 +4786,24 @@
     {
      "main": "Gibbs free energy",
      "aliases": [
-      "free energy"
+      "free energy",
+      "Delta G",
+      "Gibbs energy"
      ],
      "p": 0.02
     },
     {
      "main": "Hess's law",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Hess law"
+     ]
     },
     {
      "main": "Heat of formation",
      "aliases": [
-      "enthalpy of formation"
+      "enthalpy of formation",
+      "Standard enthalpy of formation"
      ],
      "p": 0.0017
     },
@@ -3930,15 +4820,24 @@
     },
     {
      "main": "Spontaneous",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Spontaneity"
+     ]
     },
     {
      "main": "State function",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "State functions"
+     ]
     },
     {
      "main": "Standard conditions",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Standard state"
+     ]
     },
     {
      "main": "Adiabatic",
@@ -3946,27 +4845,46 @@
     },
     {
      "main": "First law of thermodynamics",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Conservation of energy",
+      "First law"
+     ]
     },
     {
      "main": "Second law of thermodynamics",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Second law"
+     ]
     },
     {
      "main": "Third law of thermodynamics",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Third law"
+     ]
     },
     {
      "main": "Coffee-cup calorimeter",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Coffee cup calorimetry"
+     ]
     },
     {
      "main": "Bomb calorimeter",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Bomb calorimetry"
+     ]
     },
     {
      "main": "Heat of combustion",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Enthalpy of combustion"
+     ]
     }
    ],
    "decoys": [
@@ -3982,15 +4900,24 @@
    "answers": [
     {
      "main": "Oxidation",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Losing electrons"
+     ]
     },
     {
      "main": "Reduction",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Gaining electrons"
+     ]
     },
     {
      "main": "Battery",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Batteries"
+     ]
     },
     {
      "main": "Electrode",
@@ -4020,11 +4947,18 @@
     },
     {
      "main": "Oxidizing agent",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Oxidant",
+      "Oxidizer"
+     ]
     },
     {
      "main": "Reducing agent",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Reductant"
+     ]
     },
     {
      "main": "Galvanic cell",
@@ -4039,7 +4973,10 @@
     },
     {
      "main": "Electrolytic cell",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Electrolytic"
+     ]
     },
     {
      "main": "Half-reaction",
@@ -4050,7 +4987,11 @@
     },
     {
      "main": "Standard reduction potential",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Reduction potential",
+      "E°"
+     ]
     },
     {
      "main": "Cell potential",
@@ -4061,7 +5002,10 @@
     },
     {
      "main": "Nernst equation",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Nernst"
+     ]
     },
     {
      "main": "Faraday constant",
@@ -4072,15 +5016,25 @@
     },
     {
      "main": "Standard hydrogen electrode",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "SHE"
+     ]
     },
     {
      "main": "Corrosion",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Rusting",
+      "Rust"
+     ]
     },
     {
      "main": "Electroplating",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Plating"
+     ]
     },
     {
      "main": "LEO says GER",
@@ -4095,7 +5049,11 @@
     },
     {
      "main": "Sacrificial anode",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Galvanization",
+      "Cathodic protection"
+     ]
     }
    ],
    "decoys": [
@@ -4112,21 +5070,26 @@
     {
      "main": "Alpha decay",
      "aliases": [
-      "alpha"
+      "alpha",
+      "Alpha emission"
      ],
      "p": 0.18
     },
     {
      "main": "Beta decay",
      "aliases": [
-      "beta"
+      "beta",
+      "Beta emission"
      ],
      "p": 0.15
     },
     {
      "main": "Gamma ray",
      "aliases": [
-      "gamma"
+      "gamma",
+      "Gamma rays",
+      "Gamma decay",
+      "Gamma radiation"
      ],
      "p": 0.13
     },
@@ -4136,7 +5099,10 @@
     },
     {
      "main": "Radiation",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Ionizing radiation"
+     ]
     },
     {
      "main": "Fission",
@@ -4161,7 +5127,10 @@
     },
     {
      "main": "Radioactivity",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Radioactive decay"
+     ]
     },
     {
      "main": "Positron emission",
@@ -4181,7 +5150,10 @@
     },
     {
      "main": "Chain reaction",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Nuclear chain reaction"
+     ]
     },
     {
      "main": "Critical mass",
@@ -4189,11 +5161,17 @@
     },
     {
      "main": "Transmutation",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Nuclear transmutation"
+     ]
     },
     {
      "main": "Mass defect",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Mass deficit"
+     ]
     },
     {
      "main": "Binding energy",
@@ -4201,7 +5179,11 @@
     },
     {
      "main": "Radioisotope",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Radioactive isotope",
+      "Radionuclide"
+     ]
     },
     {
      "main": "Carbon dating",
@@ -4213,7 +5195,10 @@
     },
     {
      "main": "Geiger counter",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Geiger-Muller counter"
+     ]
     },
     {
      "main": "Neutron emission",
@@ -4221,11 +5206,18 @@
     },
     {
      "main": "Band of stability",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Belt of stability"
+     ]
     },
     {
      "main": "Daughter nucleus",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Daughter isotope",
+      "Daughter product"
+     ]
     }
    ],
    "decoys": [
@@ -4245,30 +5237,47 @@
     },
     {
      "main": "Test tube",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Test tubes"
+     ]
     },
     {
      "main": "Bunsen burner",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Burner"
+     ]
     },
     {
      "main": "Goggles",
      "aliases": [
-      "safety goggles"
+      "safety goggles",
+      "Safety glasses"
      ],
      "p": 0.094
     },
     {
      "main": "Graduated cylinder",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "Measuring cylinder",
+      "Grad cylinder"
+     ]
     },
     {
      "main": "Thermometer",
-     "p": 0.07
+     "p": 0.07,
+     "aliases": [
+      "Thermometers"
+     ]
     },
     {
      "main": "Erlenmeyer flask",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Conical flask"
+     ]
     },
     {
      "main": "Pipette",
@@ -4291,13 +5300,18 @@
     {
      "main": "Balance",
      "aliases": [
-      "scale"
+      "scale",
+      "Electronic balance",
+      "Analytical balance"
      ],
      "p": 0.022
     },
     {
      "main": "Ring stand",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Retort stand"
+     ]
     },
     {
      "main": "Test tube rack",
@@ -4309,11 +5323,18 @@
     },
     {
      "main": "Volumetric flask",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Volumetric"
+     ]
     },
     {
      "main": "Florence flask",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Round-bottom flask",
+      "Boiling flask"
+     ]
     },
     {
      "main": "Evaporating dish",
@@ -4329,7 +5350,11 @@
     },
     {
      "main": "Mortar and pestle",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mortar",
+      "Pestle"
+     ]
     },
     {
      "main": "Clay triangle",
@@ -4337,11 +5362,17 @@
     },
     {
      "main": "Wire gauze",
-     "p": 0.00077
+     "p": 0.00077,
+     "aliases": [
+      "Wire mesh"
+     ]
     },
     {
      "main": "Fume hood",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Hood"
+     ]
     },
     {
      "main": "Condenser",
@@ -4349,7 +5380,10 @@
     },
     {
      "main": "Separatory funnel",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Sep funnel"
+     ]
     },
     {
      "main": "Büchner funnel",
@@ -4364,7 +5398,10 @@
     },
     {
      "main": "Crucible tongs",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Tongs"
+     ]
     },
     {
      "main": "Spatula",
@@ -4392,15 +5429,26 @@
    "answers": [
     {
      "main": "Goggles",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Safety goggles",
+      "Eye protection",
+      "Safety glasses"
+     ]
     },
     {
      "main": "Lab coat",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Apron"
+     ]
     },
     {
      "main": "Gloves",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Safety gloves"
+     ]
     },
     {
      "main": "Fire extinguisher",
@@ -4409,7 +5457,9 @@
     {
      "main": "No eating",
      "aliases": [
-      "no food or drink"
+      "no food or drink",
+      "No drinking",
+      "No food"
      ],
      "p": 0.094
     },
@@ -4422,7 +5472,10 @@
     },
     {
      "main": "Safety shower",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Emergency shower"
+     ]
     },
     {
      "main": "Fire blanket",
@@ -4430,15 +5483,24 @@
     },
     {
      "main": "Fume hood",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Hood"
+     ]
     },
     {
      "main": "Tie back long hair",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Tie hair back"
+     ]
     },
     {
      "main": "Closed-toe shoes",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Closed toed shoes"
+     ]
     },
     {
      "main": "SDS",
@@ -4455,17 +5517,25 @@
     {
      "main": "Waft to smell",
      "aliases": [
-      "wafting"
+      "wafting",
+      "Waft"
      ],
      "p": 0.0016
     },
     {
      "main": "Add acid to water",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Always add acid to water",
+      "AAA"
+     ]
     },
     {
      "main": "Never pipette by mouth",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "No mouth pipetting"
+     ]
     },
     {
      "main": "Sharps container",
@@ -4481,7 +5551,10 @@
     },
     {
      "main": "Label all containers",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Label everything"
+     ]
     },
     {
      "main": "Never return chemicals to stock bottle",
@@ -4506,31 +5579,43 @@
     {
      "main": "Alcohol",
      "aliases": [
-      "hydroxyl"
+      "hydroxyl",
+      "Hydroxyl group",
+      "OH group"
      ],
      "p": 0.21
     },
     {
      "main": "Carboxylic acid",
      "aliases": [
-      "carboxyl"
+      "carboxyl",
+      "Carboxyl group",
+      "COOH"
      ],
      "p": 0.18
     },
     {
      "main": "Amine",
      "aliases": [
-      "amino"
+      "amino",
+      "Amino group",
+      "NH2"
      ],
      "p": 0.16
     },
     {
      "main": "Aldehyde",
-     "p": 0.051
+     "p": 0.051,
+     "aliases": [
+      "CHO"
+     ]
     },
     {
      "main": "Ketone",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "Ketones"
+     ]
     },
     {
      "main": "Ester",
@@ -4546,11 +5631,15 @@
     },
     {
      "main": "Alkene",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": []
     },
     {
      "main": "Alkyne",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Triple bond"
+     ]
     },
     {
      "main": "Alkane",
@@ -4558,23 +5647,33 @@
     },
     {
      "main": "Carbonyl",
-     "p": 0.0026
+     "p": 0.0026,
+     "aliases": [
+      "Carbonyl group"
+     ]
     },
     {
      "main": "Nitrile",
-     "p": 0.0022
+     "p": 0.0022,
+     "aliases": [
+      "Cyano group"
+     ]
     },
     {
      "main": "Thiol",
      "aliases": [
-      "sulfhydryl"
+      "sulfhydryl",
+      "Sulfhydryl group",
+      "SH"
      ],
      "p": 0.0019
     },
     {
      "main": "Phenyl",
      "aliases": [
-      "phenol"
+      "phenol",
+      "Benzene ring",
+      "Aromatic ring"
      ],
      "p": 0.0017
     },
@@ -4582,7 +5681,9 @@
      "main": "Halide",
      "aliases": [
       "haloalkane",
-      "alkyl halide"
+      "alkyl halide",
+      "Halogen",
+      "Haloalkanes"
      ],
      "p": 0.0015
     },
@@ -4607,11 +5708,18 @@
     },
     {
      "main": "Sulfonic acid",
-     "p": 0.00073
+     "p": 0.00073,
+     "aliases": [
+      "Sulfonate"
+     ]
     },
     {
      "main": "Acyl chloride",
-     "p": 0.00063
+     "p": 0.00063,
+     "aliases": [
+      "Acid chloride",
+      "Acyl halide"
+     ]
     },
     {
      "main": "Epoxide",
@@ -4635,57 +5743,89 @@
    "answers": [
     {
      "main": "Methane",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "CH4"
+     ]
     },
     {
      "main": "Ethane",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "C2H6"
+     ]
     },
     {
      "main": "Propane",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "C3H8"
+     ]
     },
     {
      "main": "Butane",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "C4H10"
+     ]
     },
     {
      "main": "Octane",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "C8H18"
+     ]
     },
     {
      "main": "Pentane",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "C5H12"
+     ]
     },
     {
      "main": "Hexane",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "C6H14"
+     ]
     },
     {
      "main": "Heptane",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "C7H16"
+     ]
     },
     {
      "main": "Benzene",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "C6H6"
+     ]
     },
     {
      "main": "Ethylene",
      "aliases": [
-      "ethene"
+      "ethene",
+      "C2H4"
      ],
      "p": 0.025
     },
     {
      "main": "Acetylene",
      "aliases": [
-      "ethyne"
+      "ethyne",
+      "C2H2"
      ],
      "p": 0.022
     },
     {
      "main": "Propene",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Propylene"
+     ]
     },
     {
      "main": "Nonane",
@@ -4697,7 +5837,11 @@
     },
     {
      "main": "Isobutane",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "2-methylpropane",
+      "Methylpropane"
+     ]
     },
     {
      "main": "Cyclohexane",
@@ -4705,11 +5849,17 @@
     },
     {
      "main": "Toluene",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Methylbenzene"
+     ]
     },
     {
      "main": "Naphthalene",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mothballs"
+     ]
     },
     {
      "main": "Isoprene",
@@ -4721,7 +5871,10 @@
     },
     {
      "main": "Xylene",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Dimethylbenzene"
+     ]
     },
     {
      "main": "Cyclopropane",
@@ -4729,7 +5882,10 @@
     },
     {
      "main": "Styrene",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Vinylbenzene"
+     ]
     },
     {
      "main": "Undecane",
@@ -4757,7 +5913,10 @@
    "answers": [
     {
      "main": "Plastic",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Plastics"
+     ]
     },
     {
      "main": "Nylon",
@@ -4765,7 +5924,11 @@
     },
     {
      "main": "Rubber",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Natural rubber",
+      "Latex"
+     ]
     },
     {
      "main": "Polyester",
@@ -4773,7 +5936,11 @@
     },
     {
      "main": "Polyethylene",
-     "p": 0.088
+     "p": 0.088,
+     "aliases": [
+      "Polythene",
+      "PE"
+     ]
     },
     {
      "main": "PVC",
@@ -4785,20 +5952,25 @@
     {
      "main": "Polystyrene",
      "aliases": [
-      "styrofoam"
+      "styrofoam",
+      "PS"
      ],
      "p": 0.034
     },
     {
      "main": "Teflon",
      "aliases": [
-      "PTFE"
+      "PTFE",
+      "Polytetrafluoroethylene"
      ],
      "p": 0.031
     },
     {
      "main": "Kevlar",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Aramid"
+     ]
     },
     {
      "main": "Silicone",
@@ -4806,7 +5978,10 @@
     },
     {
      "main": "Polypropylene",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "PP"
+     ]
     },
     {
      "main": "Cellulose",
@@ -4825,12 +6000,16 @@
     },
     {
      "main": "Polycarbonate",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "PC"
+     ]
     },
     {
      "main": "PET",
      "aliases": [
-      "polyethylene terephthalate"
+      "polyethylene terephthalate",
+      "PETE"
      ],
      "p": 0.0017
     },
@@ -4842,7 +6021,10 @@
      "main": "Acrylic",
      "aliases": [
       "plexiglass",
-      "PMMA"
+      "PMMA",
+      "Plexiglas",
+      "Polymethyl methacrylate",
+      "Lucite"
      ],
      "p": 0.0013
     },
@@ -4853,7 +6035,8 @@
     {
      "main": "Spandex",
      "aliases": [
-      "lycra"
+      "lycra",
+      "Elastane"
      ],
      "p": 0.00096
     },
@@ -4867,7 +6050,10 @@
     },
     {
      "main": "Polyurethane",
-     "p": 0.00063
+     "p": 0.00063,
+     "aliases": [
+      "PU"
+     ]
     },
     {
      "main": "Vulcanized rubber",
@@ -4875,15 +6061,24 @@
     },
     {
      "main": "HDPE",
-     "p": 0.00048
+     "p": 0.00048,
+     "aliases": [
+      "High-density polyethylene"
+     ]
     },
     {
      "main": "LDPE",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Low-density polyethylene"
+     ]
     },
     {
      "main": "Epoxy",
-     "p": 0.00036
+     "p": 0.00036,
+     "aliases": [
+      "Epoxy resin"
+     ]
     },
     {
      "main": "Polylactic acid",
@@ -4894,7 +6089,11 @@
     },
     {
      "main": "Saran",
-     "p": 0.00027
+     "p": 0.00027,
+     "aliases": [
+      "Saran wrap",
+      "Polyvinylidene chloride"
+     ]
     }
    ],
    "decoys": [
@@ -4967,7 +6166,8 @@
     {
      "main": "Gilbert Lewis",
      "aliases": [
-      "G.N. Lewis"
+      "G.N. Lewis",
+      "Gilbert N. Lewis"
      ],
      "p": 0.03
     },
@@ -5002,7 +6202,8 @@
     {
      "main": "Humphry Davy",
      "aliases": [
-      "Davy"
+      "Davy",
+      "Humphrey Davy"
      ],
      "p": 0.0014
     },
@@ -5023,14 +6224,17 @@
     {
      "main": "Joseph Gay-Lussac",
      "aliases": [
-      "Gay-Lussac"
+      "Gay-Lussac",
+      "Joseph Louis Gay-Lussac"
      ],
      "p": 0.0009
     },
     {
      "main": "Josiah Willard Gibbs",
      "aliases": [
-      "Gibbs"
+      "Gibbs",
+      "Willard Gibbs",
+      "J. Willard Gibbs"
      ],
      "p": 0.00078
     },
@@ -5062,7 +6266,8 @@
     {
      "main": "Germain Hess",
      "aliases": [
-      "Hess"
+      "Hess",
+      "Germain Henri Hess"
      ],
      "p": 0.00039
     },
@@ -5455,7 +6660,10 @@
     },
     {
      "main": "Cupronickel",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Copper-nickel"
+     ]
     },
     {
      "main": "Electrum",
@@ -5470,7 +6678,10 @@
     },
     {
      "main": "Steel",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Stainless steel"
+     ]
     }
    ],
    "decoys": [
@@ -5495,7 +6706,11 @@
     },
     {
      "main": "Ozone",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "O3",
+      "Trioxygen"
+     ]
     },
     {
      "main": "Graphene",
@@ -5505,21 +6720,25 @@
      "main": "Buckminsterfullerene",
      "aliases": [
       "buckyball",
-      "C60"
+      "C60",
+      "Buckyballs"
      ],
      "p": 0.05
     },
     {
      "main": "Carbon nanotube",
      "aliases": [
-      "nanotubes"
+      "nanotubes",
+      "Carbon nanotubes"
      ],
      "p": 0.044
     },
     {
      "main": "Oxygen",
      "aliases": [
-      "O2"
+      "O2",
+      "Dioxygen",
+      "O2 gas"
      ],
      "p": 0.04
     },
@@ -5541,7 +6760,10 @@
     },
     {
      "main": "Rhombic sulfur",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Orthorhombic sulfur"
+     ]
     },
     {
      "main": "Monoclinic sulfur",
@@ -5549,19 +6771,33 @@
     },
     {
      "main": "Gray tin",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Grey tin",
+      "Alpha tin"
+     ]
     },
     {
      "main": "White tin",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Beta tin"
+     ]
     },
     {
      "main": "Lonsdaleite",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Hexagonal diamond"
+     ]
     },
     {
      "main": "Amorphous carbon",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Soot",
+      "Carbon black"
+     ]
     },
     {
      "main": "Fullerene",
@@ -5589,33 +6825,42 @@
    "answers": [
     {
      "main": "Isomer",
-     "p": 0.24
+     "p": 0.24,
+     "aliases": [
+      "Isomers",
+      "Isomerism"
+     ]
     },
     {
      "main": "Structural isomer",
      "aliases": [
-      "structural"
+      "structural",
+      "Structural isomers"
      ],
      "p": 0.21
     },
     {
      "main": "Geometric isomer",
      "aliases": [
-      "geometric"
+      "geometric",
+      "Geometric isomers",
+      "Cis-trans isomer"
      ],
      "p": 0.18
     },
     {
      "main": "Cis isomer",
      "aliases": [
-      "cis"
+      "cis",
+      "Cis isomers"
      ],
      "p": 0.058
     },
     {
      "main": "Trans isomer",
      "aliases": [
-      "trans"
+      "trans",
+      "Trans isomers"
      ],
      "p": 0.052
     },
@@ -5629,13 +6874,18 @@
     {
      "main": "Optical isomer",
      "aliases": [
-      "enantiomer"
+      "enantiomer",
+      "Optical isomers",
+      "Enantiomers"
      ],
      "p": 0.041
     },
     {
      "main": "Diastereomer",
-     "p": 0.0029
+     "p": 0.0029,
+     "aliases": [
+      "Diastereomers"
+     ]
     },
     {
      "main": "Chirality",
@@ -5646,38 +6896,63 @@
     },
     {
      "main": "Racemic mixture",
-     "p": 0.0022
+     "p": 0.0022,
+     "aliases": [
+      "Racemate"
+     ]
     },
     {
      "main": "Conformational isomer",
      "aliases": [
-      "conformer"
+      "conformer",
+      "Conformers",
+      "Conformations"
      ],
      "p": 0.0019
     },
     {
      "main": "Constitutional isomer",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Constitutional isomers"
+     ]
     },
     {
      "main": "Positional isomer",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Position isomer"
+     ]
     },
     {
      "main": "Functional group isomer",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Functional isomer"
+     ]
     },
     {
      "main": "Tautomer",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Tautomers",
+      "Tautomerism"
+     ]
     },
     {
      "main": "Meso compound",
-     "p": 0.00096
+     "p": 0.00096,
+     "aliases": [
+      "Meso"
+     ]
     },
     {
      "main": "E/Z isomer",
-     "p": 0.00084
+     "p": 0.00084,
+     "aliases": [
+      "E-Z isomerism",
+      "E Z"
+     ]
     },
     {
      "main": "Epimer",
@@ -5703,7 +6978,8 @@
      "main": "Shiny",
      "aliases": [
       "luster",
-      "lustrous"
+      "lustrous",
+      "Metallic luster"
      ],
      "p": 0.19
     },
@@ -5730,15 +7006,24 @@
     },
     {
      "main": "Electrical conductivity",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Conducts electricity"
+     ]
     },
     {
      "main": "Thermal conductivity",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Conducts heat"
+     ]
     },
     {
      "main": "High melting point",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "High melting points"
+     ]
     },
     {
      "main": "Dense",
@@ -5749,11 +7034,17 @@
     },
     {
      "main": "Sonorous",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Sonority"
+     ]
     },
     {
      "main": "Lose electrons",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Loses electrons"
+     ]
     },
     {
      "main": "Low ionization energy",
@@ -5766,13 +7057,17 @@
     {
      "main": "Forms cations",
      "aliases": [
-      "cations"
+      "cations",
+      "Positive ions"
      ],
      "p": 0.0018
     },
     {
      "main": "Basic oxides",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Form basic oxides"
+     ]
     },
     {
      "main": "Sea of electrons",
@@ -5783,7 +7078,10 @@
     },
     {
      "main": "Metallic bonding",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Metallic bonds"
+     ]
     },
     {
      "main": "Opaque",
@@ -5792,13 +7090,17 @@
     {
      "main": "Corrodes",
      "aliases": [
-      "corrosion"
+      "corrosion",
+      "Rusts"
      ],
      "p": 0.00087
     },
     {
      "main": "Alloys",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Forms alloys"
+     ]
     },
     {
      "main": "Tensile strength",
@@ -5822,7 +7124,10 @@
    "answers": [
     {
      "main": "Flame test",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Flame tests"
+     ]
     },
     {
      "main": "Titration",
@@ -5830,39 +7135,51 @@
     },
     {
      "main": "Elephant toothpaste",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Elephant's toothpaste"
+     ]
     },
     {
      "main": "Volcano",
      "aliases": [
-      "baking soda volcano"
+      "baking soda volcano",
+      "Vinegar and baking soda"
      ],
      "p": 0.13
     },
     {
      "main": "Gold foil experiment",
      "aliases": [
-      "Rutherford gold foil"
+      "Rutherford gold foil",
+      "Rutherford experiment",
+      "Geiger-Marsden experiment"
      ],
      "p": 0.048
     },
     {
      "main": "Cathode ray tube experiment",
      "aliases": [
-      "cathode ray"
+      "cathode ray",
+      "Thomson's experiment",
+      "Cathode ray tube"
      ],
      "p": 0.042
     },
     {
      "main": "Oil drop experiment",
      "aliases": [
-      "Millikan oil drop"
+      "Millikan oil drop",
+      "Millikan experiment"
      ],
      "p": 0.038
     },
     {
      "main": "Electrolysis of water",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Water electrolysis"
+     ]
     },
     {
      "main": "Iodine clock reaction",
@@ -5880,42 +7197,69 @@
     },
     {
      "main": "Mentos and Coke",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Diet Coke and Mentos",
+      "Mentos"
+     ]
     },
     {
      "main": "Briggs-Rauscher reaction",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Briggs-Rauscher",
+      "Oscillating reaction"
+     ]
     },
     {
      "main": "Barking dog reaction",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Barking dog"
+     ]
     },
     {
      "main": "Silver mirror test",
      "aliases": [
-      "Tollens' test"
+      "Tollens' test",
+      "Silver mirror"
      ],
      "p": 0.0014
     },
     {
      "main": "Pharaoh's serpent",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Pharaoh's snake"
+     ]
     },
     {
      "main": "Golden rain",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Golden rain experiment"
+     ]
     },
     {
      "main": "Traffic light reaction",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Traffic light"
+     ]
     },
     {
      "main": "Blue bottle experiment",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Blue bottle"
+     ]
     },
     {
      "main": "Miller-Urey experiment",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Miller Urey"
+     ]
     },
     {
      "main": "Bomb calorimetry",
@@ -5923,7 +7267,10 @@
     },
     {
      "main": "Chromatography of ink",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Ink chromatography"
+     ]
     }
    ],
    "decoys": [
@@ -5940,28 +7287,32 @@
     {
      "main": "Calcium ion",
      "aliases": [
-      "Ca2+"
+      "Ca2+",
+      "Calcium"
      ],
      "p": 0.19
     },
     {
      "main": "Magnesium ion",
      "aliases": [
-      "Mg2+"
+      "Mg2+",
+      "Magnesium"
      ],
      "p": 0.17
     },
     {
      "main": "Oxide",
      "aliases": [
-      "O2-"
+      "O2-",
+      "Oxide ion"
      ],
      "p": 0.14
     },
     {
      "main": "Sulfide",
      "aliases": [
-      "S2-"
+      "S2-",
+      "Sulfide ion"
      ],
      "p": 0.12
     },
@@ -5982,99 +7333,147 @@
     {
      "main": "Iron(II)",
      "aliases": [
-      "ferrous"
+      "ferrous",
+      "Iron 2+",
+      "Fe2+"
      ],
      "p": 0.037
     },
     {
      "main": "Copper(II)",
      "aliases": [
-      "cupric"
+      "cupric",
+      "Copper 2+",
+      "Cu2+"
      ],
      "p": 0.033
     },
     {
      "main": "Zinc ion",
      "aliases": [
-      "Zn2+"
+      "Zn2+",
+      "Zinc"
      ],
      "p": 0.029
     },
     {
      "main": "Barium ion",
      "aliases": [
-      "Ba2+"
+      "Ba2+",
+      "Barium"
      ],
      "p": 0.026
     },
     {
      "main": "Strontium ion",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Sr2+",
+      "Strontium"
+     ]
     },
     {
      "main": "Beryllium ion",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Be2+",
+      "Beryllium"
+     ]
     },
     {
      "main": "Lead(II)",
      "aliases": [
-      "plumbous"
+      "plumbous",
+      "Pb2+"
      ],
      "p": 0.0017
     },
     {
      "main": "Tin(II)",
      "aliases": [
-      "stannous"
+      "stannous",
+      "Sn2+"
      ],
      "p": 0.0015
     },
     {
      "main": "Nickel(II)",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Ni2+"
+     ]
     },
     {
      "main": "Cobalt(II)",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Co2+"
+     ]
     },
     {
      "main": "Manganese(II)",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mn2+"
+     ]
     },
     {
      "main": "Mercury(I)",
      "aliases": [
-      "mercurous"
+      "mercurous",
+      "Hg2 2+"
      ],
      "p": 0.00087
     },
     {
      "main": "Chromate",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "CrO4 2-"
+     ]
     },
     {
      "main": "Dichromate",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Cr2O7 2-"
+     ]
     },
     {
      "main": "Oxalate",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "C2O4 2-"
+     ]
     },
     {
      "main": "Peroxide",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "O2 2-"
+     ]
     },
     {
      "main": "Selenide",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Se2-"
+     ]
     },
     {
      "main": "Thiosulfate",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "S2O3 2-"
+     ]
     },
     {
      "main": "Cadmium ion",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Cd2+",
+      "Cadmium"
+     ]
     }
    ],
    "decoys": [
@@ -6091,43 +7490,77 @@
    "answers": [
     {
      "main": "Gram",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "g",
+      "Grams"
+     ]
     },
     {
      "main": "Liter",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "L",
+      "Litre"
+     ]
     },
     {
      "main": "Mole",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "mol"
+     ]
     },
     {
      "main": "Kelvin",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "K"
+     ]
     },
     {
      "main": "Celsius",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Degrees Celsius"
+     ]
     },
     {
      "main": "Molarity",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "M",
+      "Molar"
+     ]
     },
     {
      "main": "Joule",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "J"
+     ]
     },
     {
      "main": "Calorie",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "cal"
+     ]
     },
     {
      "main": "Atmosphere",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "atm"
+     ]
     },
     {
      "main": "Milliliter",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "mL",
+      "Millilitre"
+     ]
     },
     {
      "main": "Atomic mass unit",
@@ -6138,15 +7571,24 @@
     },
     {
      "main": "Kilojoules per mole",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "kJ/mol"
+     ]
     },
     {
      "main": "Grams per mole",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "g/mol"
+     ]
     },
     {
      "main": "Pascal",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Pa"
+     ]
     },
     {
      "main": "Torr",
@@ -6154,11 +7596,17 @@
     },
     {
      "main": "Coulomb",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "C"
+     ]
     },
     {
      "main": "Volt",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "V"
+     ]
     },
     {
      "main": "Faraday",
@@ -6166,7 +7614,10 @@
     },
     {
      "main": "Molality",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Molal"
+     ]
     },
     {
      "main": "Dalton",
@@ -6178,15 +7629,24 @@
     },
     {
      "main": "Angstrom",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Å"
+     ]
     },
     {
      "main": "Electron volt",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "eV"
+     ]
     },
     {
      "main": "Parts per billion",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "ppb"
+     ]
     }
    ],
    "decoys": [
@@ -6232,11 +7692,17 @@
     },
     {
      "main": "Sulfuric acid",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "H2SO4"
+     ]
     },
     {
      "main": "Nitric acid",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "HNO3"
+     ]
     },
     {
      "main": "Potassium hydroxide",
@@ -6247,51 +7713,88 @@
     },
     {
      "main": "Calcium chloride",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "CaCl2"
+     ]
     },
     {
      "main": "Magnesium sulfate",
-     "p": 0.0028
+     "p": 0.0028,
+     "aliases": [
+      "MgSO4"
+     ]
     },
     {
      "main": "Ammonium nitrate",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "NH4NO3"
+     ]
     },
     {
      "main": "Potassium nitrate",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "KNO3"
+     ]
     },
     {
      "main": "Hydrobromic acid",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "HBr"
+     ]
     },
     {
      "main": "Hydroiodic acid",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "HI"
+     ]
     },
     {
      "main": "Perchloric acid",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "HClO4"
+     ]
     },
     {
      "main": "Barium hydroxide",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Ba(OH)2"
+     ]
     },
     {
      "main": "Sodium sulfate",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Na2SO4"
+     ]
     },
     {
      "main": "Lithium chloride",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "LiCl"
+     ]
     },
     {
      "main": "Calcium hydroxide",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Ca(OH)2"
+     ]
     },
     {
      "main": "Sodium acetate",
-     "p": 0.0007
+     "p": 0.0007,
+     "aliases": [
+      "NaC2H3O2",
+      "CH3COONa"
+     ]
     }
    ],
    "decoys": [
@@ -6315,11 +7818,17 @@
     },
     {
      "main": "Metallic solid",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Metallic crystal"
+     ]
     },
     {
      "main": "Molecular solid",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Molecular crystal"
+     ]
     },
     {
      "main": "Crystal lattice",
@@ -6337,15 +7846,24 @@
     },
     {
      "main": "Amorphous solid",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Amorphous"
+     ]
     },
     {
      "main": "Unit cell",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Unit cells"
+     ]
     },
     {
      "main": "Simple cubic",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Primitive cubic"
+     ]
     },
     {
      "main": "Body-centered cubic",
@@ -6370,7 +7888,10 @@
     },
     {
      "main": "Coordination number",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Coordination"
+     ]
     },
     {
      "main": "Lattice energy",
@@ -6390,7 +7911,10 @@
     },
     {
      "main": "Polymorph",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Polymorphism"
+     ]
     },
     {
      "main": "Quasicrystal",
@@ -6445,7 +7969,10 @@
     },
     {
      "main": "Crimson",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Crimson red"
+     ]
     },
     {
      "main": "Lilac",
@@ -6453,7 +7980,10 @@
     },
     {
      "main": "Brick red",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Orange-red"
+     ]
     },
     {
      "main": "Blue-green",
@@ -6485,11 +8015,17 @@
     },
     {
      "main": "Golden yellow",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Gold"
+     ]
     },
     {
      "main": "Pale green",
-     "p": 0.00094
+     "p": 0.00094,
+     "aliases": [
+      "Light green"
+     ]
     },
     {
      "main": "Turquoise",
@@ -6543,7 +8079,8 @@
     {
      "main": "Hydrogen gas",
      "aliases": [
-      "hydrogen"
+      "hydrogen",
+      "H2"
      ],
      "p": 0.11
     },
@@ -6571,11 +8108,17 @@
     },
     {
      "main": "Sodium hydroxide",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "NaOH"
+     ]
     },
     {
      "main": "Potassium hydroxide",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "KOH"
+     ]
     },
     {
      "main": "Magnesium",
@@ -6607,15 +8150,24 @@
     },
     {
      "main": "Lithium hydroxide",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "LiOH"
+     ]
     },
     {
      "main": "Calcium hydroxide",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Ca(OH)2"
+     ]
     },
     {
      "main": "Steam",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Water vapor"
+     ]
     },
     {
      "main": "Heat",
@@ -6623,11 +8175,17 @@
     },
     {
      "main": "Rubidium hydroxide",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "RbOH"
+     ]
     },
     {
      "main": "Cesium hydroxide",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "CsOH"
+     ]
     },
     {
      "main": "Radium",
@@ -6651,7 +8209,10 @@
    "answers": [
     {
      "main": "Electron configuration",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Electron configurations"
+     ]
     },
     {
      "main": "Orbital",
@@ -6663,51 +8224,76 @@
     },
     {
      "main": "Aufbau principle",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Aufbau",
+      "Building-up principle"
+     ]
     },
     {
      "main": "Principal quantum number",
      "aliases": [
-      "n"
+      "n",
+      "Principal"
      ],
      "p": 0.046
     },
     {
      "main": "Angular momentum quantum number",
      "aliases": [
-      "azimuthal quantum number"
+      "azimuthal quantum number",
+      "l",
+      "Azimuthal",
+      "Secondary quantum number"
      ],
      "p": 0.041
     },
     {
      "main": "Magnetic quantum number",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "ml",
+      "Magnetic"
+     ]
     },
     {
      "main": "Spin quantum number",
      "aliases": [
-      "spin"
+      "spin",
+      "ms"
      ],
      "p": 0.033
     },
     {
      "main": "Hund's rule",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Hund"
+     ]
     },
     {
      "main": "Pauli exclusion principle",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Pauli principle",
+      "Exclusion principle"
+     ]
     },
     {
      "main": "Noble gas notation",
      "aliases": [
-      "shorthand configuration"
+      "shorthand configuration",
+      "Noble gas configuration",
+      "Abbreviated configuration"
      ],
      "p": 0.0023
     },
     {
      "main": "Orbital diagram",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Orbital box diagram"
+     ]
     },
     {
      "main": "Subshell",
@@ -6715,7 +8301,10 @@
     },
     {
      "main": "Degenerate orbitals",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Degenerate"
+     ]
     },
     {
      "main": "Ground state",
@@ -6735,11 +8324,17 @@
     },
     {
      "main": "Heisenberg uncertainty principle",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Uncertainty principle"
+     ]
     },
     {
      "main": "Wave function",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Psi"
+     ]
     },
     {
      "main": "Node",
@@ -6747,7 +8342,11 @@
     },
     {
      "main": "Madelung rule",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "n + l rule",
+      "Diagonal rule"
+     ]
     }
    ],
    "decoys": [
