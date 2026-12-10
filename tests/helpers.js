@@ -4,8 +4,9 @@
 const vm = require("vm"), fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..");
 
-function browser(files) {
-  const mem = {};
+// seed: optional localStorage contents to start with, e.g. { "birdi:v1:theme": '"auto"' }
+function browser(files, seed = {}) {
+  const mem = { ...seed };
   const ctx = {
     console, Intl, Date, Math, JSON, Promise, setTimeout, clearTimeout, URL,
     localStorage: { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; }, key: (i) => Object.keys(mem)[i] ?? null, get length() { return Object.keys(mem).length; } },
