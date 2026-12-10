@@ -144,7 +144,7 @@ git checkout main && git merge overnight && git push
   - one data layer (`B.db`) with a premium flag gating 2 cosmetic extras;
   - meta description, favicon, icons, social preview picture;
   - `npm run build` to `dist/`, plus Netlify and Vercel configs;
-  - 47 tests (matching, autocorrect, suggestions, scoring, the daily seed and Eastern time, the data layer, themes, the question validator).
+  - 48 tests (matching, autocorrect, suggestions, scoring, the daily seed and Eastern time, the data layer, themes, the question validator, and a check that every one of the 27,000+ answers and aliases matches itself).
 - **Phase 4:**
   - Fright Night (Halloween) is back, and the new Neon Night (Plus) theme has its own sounds;
   - every animation respects Reduce motion;
@@ -155,6 +155,12 @@ git checkout main && git merge overnight && git push
 - **More questions:** I didn't write new questions; every class already has 50–52. Instead, Step 15 fixed the rarity spread in the 6 classes where mid-level answers almost never scored as Rare (by re-estimating odds only). Writing more answers is still the best long-term improvement.
 - **Real answer counts** are still per-device (GitHub Pages has no server). Odds stay estimates until you merge exports with `tools/merge-stats.js`. Legendary needs 50 real plays per question, so in practice it can't happen yet. That's intentional and unchanged.
 - **Accounts / sign-in:** only a stub (`B.db.account`) with export and reset. `db.js` explains how to plug in a backend later.
+
+- **Answer fixes after the wrap-up (Steps 18–20):**
+  - 7 garbled answers repaired (lost parentheses, e.g. `Limit of^n`);
+  - element symbols, `inf/inf`-style forms, `Ud.`, `==` and similar are now accepted;
+  - the validator flags garbled text;
+  - a new test makes sure every alias matches its own answer.
 
 ## Bugs I couldn't fix
 - None known. One note: full-page screenshots show a darker band where the scanline overlay ends. It's a screenshot artifact of a fixed overlay, not visible in real use.
@@ -196,7 +202,7 @@ git checkout main && git merge overnight && git push
 
 ## Step 18: Accept common ways of typing answers on thin prompts
 - I tested realistic typings on the prompts with the fewest answers and found correct answers being marked wrong. I added them as **aliases only** (nothing removed or changed):
-  - Calculus, indeterminate forms: `inf/inf`, `infinity/infinity`, `0*infinity`, `1^infinity`, `infinity^0`, `0^0`, `infinity - infinity` and spoken versions.
+  - Calculus, indeterminate forms: `inf/inf`, `infinity/infinity`, `0*infinity`, `1^infinity`, `infinity^0` and spoken versions (`0^0` and `infinity - infinity` were removed again in Step 20).
   - Chemistry, gases at room temperature: element symbols and formulas (`O2`, `O`, `He`, `Ne`, `Cl2`, `Rn`…). Checked that wrong symbols like `Na`, `Fe`, `Hg` and `Br` are still rejected.
   - Environmental Science, greenhouse gases: `water`, `H2O`, `laughing gas`, `freon`.
   - Spanish, subject pronouns: `Ud.`, `Uds.`, `Vd.`, `Vds.`
