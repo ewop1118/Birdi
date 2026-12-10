@@ -46,8 +46,10 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 - Premium hook: `B.db.premium.isPremium()` / `has(feature)`. It's off by default and nothing uses it yet; the gated features come in a later step.
 - New `tests/db.test.js`. Lint, tests and the browser smoke test all pass.
 
-## Step 5b: Question ids + validator
-(see the commit "question ids + validator": every question has a stable `id`, each file has a category, and `npm run validate` checks the banks.)
+## Step 5: Structured question files + validator
+- Each class file in `data/questions/` now also has `id`, `name`, `category` and `categoryId` at the top, and **every question has a stable `id`** (the same ids the game already used, so saved answer counts and "seen" lists carry over). Nothing was removed or reworded; these are additions only.
+- Two questions shared an id with another question in the same file (General #30 and Physics C: E&M #18). Each got a unique id.
+- New `tools/validate-questions.js` (`npm run validate`, and part of `npm test`). It checks unique ids, repeated prompts, at least 8 answers, odds on every answer, duplicate answers, and decoys that the matcher would wrongly accept. It also prints each class's rarity spread. Result: 1,005 questions in 20 files, no errors.
 
 ## Step 6: Navigation, pages, tutorial, text size
 - **Router:** every screen now has its own address: `#/`, `#/daily`, `#/practice`, `#/subjects`, `#/team`, `#/profile`, `#/stats`, `#/trophies`, `#/settings`, `#/how`, `#/results`, `#/admin`. The browser Back button works, and links can be bookmarked. Old links (`#football`, `#admin`) still work. Any unknown address shows a friendly "Out of bounds!" 404 screen with a way home.
@@ -101,3 +103,6 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 - The Wordle-style share text (emoji squares for each play's rarity) now ends with the game's link, so friends can tap straight in.
 - Profile before your first game shows a "Rookie season!" note with Play Daily and Practice buttons instead of a wall of zeros. Stats already had an empty state, and the trophy case shows all trophies as locked with how to earn them.
 - Checked question counts: every class has 50–52 questions, and all four rarity tiers show up in every class.
+
+## Step 13: README
+- Rewritten for the new layout: quick start, every npm command, deploying to GitHub Pages, Netlify or Vercel, project structure, routes, the data layer, the daily (midnight Eastern), Plus hooks, and adding questions (with ids and `npm run validate`), themes, badges and skin tones. The older detailed sections (answer checking, scoring, real counts, performance) are kept, with their paths updated.

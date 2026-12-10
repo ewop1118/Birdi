@@ -2,46 +2,82 @@
 
 Birdi is a retro sports-arcade study game with five sports: Football, Basketball, Baseball, Soccer and Golf. You pick General Knowledge or a school class, get a prompt, name an answer, and your play gains more ground the fewer players would give that answer. It runs as plain HTML, CSS and JavaScript, so you can host it on GitHub Pages with no build step.
 
-## Files
+## Quick start
+
+You need [Node.js](https://nodejs.org) 18 or newer. It's free, and it's only for the local server and the checks; the game itself has no dependencies.
 
 ```
-index.html          the screens and overlays
-css/style.css       16-bit look: panels, buttons, LED scoreboard, game screen, animations
-css/landing.css     landing page, playbook picker, class trading cards
-css/themes.css      page colours for each theme (CSS variables)
-js/storage.js       localStorage wrapper (try/catch) and date helpers
-js/audio.js         chiptune sound effects (Web Audio)
-js/themes.js        theme definitions: Retro (the default) and Snow Bowl
-js/config.js        every tunable number: odds blend, points, tier cutoffs, grace window, typo rules
-js/match.js         answer checking (normalising, plurals, typos, aliases, last names, numbers)
-js/odds.js          odds-based scoring: p → points → Common / Solid / Rare / Legendary
-js/data.js          subject/question loading, suggestions, daily and practice decks, answer counts
-js/game.js          the 5 sports' rules and the Game class
-js/badges.js        badges and lifetime stats
-js/skins.js         the 15 skin tones for your player (edit this one list)
-js/render.js        the pixel canvas: field, sprites, animations
-js/home.js          the landing page's rotating pixel stadiums
-js/ui.js            screens, setup, input, results, profile, trophies
-data/subjects.json  General Knowledge plus every category and class (the one config file)
-data/questions/     one question bank per class, e.g. biology.json, plus general.json
-data/answer-stats.json  real answer counts blended into the odds (empty until you merge some in)
-tests/match.test.js     answer-checker tests: node tests/match.test.js
-tools/estimate-odds.js  fills in "p" for new answers from a rough hint
-tools/simulate-odds.js  dev only: 10,000 fake players, prints how often each tier comes up
-tools/merge-stats.js    adds exported answer counts into data/answer-stats.json
+npm install        # once: dev tools only (ESLint)
+npm start          # http://localhost:8080
 ```
 
-## Run it locally
+Opening `index.html` straight from disk won't work, because the questions are loaded with `fetch`. Any static server works too, e.g. `python3 -m http.server 8080`.
+
+| Command | What it does |
+|---|---|
+| `npm start` | local server for the source files |
+| `npm test` | all tests: answer matching, typo autocorrect, scoring, suggestions, the daily seed and midnight-Eastern reset, the data layer, and the question validator |
+| `npm run lint` | ESLint |
+| `npm run validate` | checks every question file (unique ids, enough answers, every answer has odds, no duplicates) and prints each class's rarity spread |
+| `npm run build` | production copy in `dist/` (version-stamped so browsers pick up updates, compact JSON, fails on missing files) |
+| `npm run preview` | serves `dist/` |
+| `npm run check` | lint + tests + validate + build: run it before you push |
+
+## Deploy
+
+The game is static files, so any free host works.
+
+- **GitHub Pages (current):** Settings → Pages → "Deploy from branch", `main`, `/ (root)`. No build needed; it serves the repo as is. Live at https://ewop1118.github.io/Birdi/.
+- **Netlify:** "Add new site" → import the repo. `netlify.toml` already sets `npm run build` and the `dist` folder.
+- **Vercel:** "Add New Project" → import the repo. `vercel.json` already sets the build command and the `dist` output.
+
+If the address changes, update the 4 `og:`/`twitter:` URLs near the top of `index.html` so link previews keep working. `tools/make-images.js` regenerates the preview picture and icons in `assets/` (needs Playwright; dev only).
+
+## Project structure
 
 ```
-python3 -m http.server 8080
+index.html              every screen (pages are shown and hidden by the router)
+404.html                "Out of bounds!" page for unknown URLs
+site.webmanifest        name and icons for Add to Home Screen
+assets/                 favicon, app icons, social preview image
+styles/
+  base.css              16-bit look: panels, buttons, LED scoreboard, game screen, animations
+  landing.css           landing page, playbook picker, class trading cards
+  pages.css             top nav, back bars, Settings, Stats, How to Play, tutorial, 404, text sizes
+  themes.css            page colours for each theme (CSS variables)
+js/
+  utils/   dom.js (tiny $ helpers) · store.js (safe localStorage) · time.js (Eastern dates, midnight countdown)
+  data/    db.js (THE data layer: everything saved goes through B.db) · questions.js (loading, suggestions,
+           daily and practice decks) · themes.js · skins.js (the 15 skin tones)
+  core/    config.js (every tunable number) · match.js (answer checking + typo autocorrect) · odds.js (scoring)
+           seed.js (date-seeded daily shuffle) · game.js (the 5 sports' rules) · field.js · badges.js (trophies, stats)
+  components/ audio.js (chiptune sounds) · stage.js (pixel field canvas) · hero.js (landing-page stadium)
+  pages/   app.js (router, screens, setup, game input, results, profile, stats, settings, tutorial)
+data/
+  subjects.json         General Knowledge plus every category and class
+  questions/<class>.json  one question bank per class
+  answer-stats.json     real answer counts blended into the odds
+tests/                  npm test (plain Node, no test framework)
+tools/                  serve, build, validate-questions, estimate-odds, simulate-odds, merge-stats, make-images
 ```
 
-Then open http://localhost:8080. Opening index.html directly won't work, because the questions are loaded with `fetch`.
+Scripts are plain `<script>` tags (no bundler) that share one global, `window.B`. The load order is at the bottom of `index.html`. When you change JS or CSS for GitHub Pages, bump the `?v=` number there (the build does this for you on other hosts).
 
-## Deploy to GitHub Pages
+### Pages (hash router)
 
-Push the folder to a repository. Then go to Settings → Pages and choose "Deploy from branch", using `main` and `/ (root)`.
+`#/` home · `#/daily[/sport]` · `#/practice[/sport]` · `#/subjects` · `#/team` · `#/profile` · `#/stats` · `#/trophies` · `#/settings` · `#/how` · `#/results` · `#/admin` (answer log). Anything else shows the 404 screen. Browser Back works everywhere.
+
+### Saved data
+
+Everything goes through `B.db` in `js/data/db.js` (localStorage keys start with `birdi:v1:`). To add accounts or a server later, keep that interface and swap what's behind it; nothing else touches storage.
+
+### Daily puzzle
+
+Each class has one daily per sport, the same for everyone. "Today" is the date in New York, and the new daily unlocks at **midnight Eastern** (`js/utils/time.js`). The order comes from `B.seed.dailyOrder(ids, date, class, sport)`, a seeded shuffle of the question ids. Practice never repeats a question until you've seen the whole class.
+
+### Birdi Plus (premium hooks, no payments)
+
+`B.db.premium.has(feature)` gates two extras: the **Neon Night** theme and **any jersey color**. Core play is never gated. There is no payment code; Settings has a "Preview Plus on this device" switch for testing. To sell Plus later, set the flag from your payment provider's callback inside `db.js`.
 
 ## Subjects and classes
 
@@ -60,7 +96,7 @@ Push the folder to a repository. Then go to Settings → Pages and choose "Deplo
 
 - To add a class, add `{ "id": "...", "name": "..." }` to a category and create `data/questions/<id>.json`. (`file` is optional; it defaults to that path.)
 - To add a category, add a new object to `categories`.
-- Each class gets its own daily (one per sport, the same for everyone, new at local midnight) and its own practice deck. Practice never repeats a question in a class until every question there has been seen.
+- Each class gets its own daily (one per sport, the same for everyone, new at midnight Eastern) and its own practice deck. Practice never repeats a question in a class until every question there has been seen.
 
 ## Add a question
 
@@ -68,6 +104,7 @@ Add an object to the `questions` array of a class file, e.g. `data/questions/bio
 
 ```json
 {
+  "id": "biology:planet-or-dwarf-planet",
   "prompt": "Name a planet or dwarf planet.",
   "topic": "Astronomy",
   "answers": [
@@ -79,6 +116,7 @@ Add an object to the `questions` array of a class file, e.g. `data/questions/bio
 }
 ```
 
+- `id` must be unique and should never change once a question is live (saved answer counts and "seen" lists use it). Use `<class>:<short-slug>`.
 - `topic` is the unit shown on the prompt card.
 - `main` is the answer as shown. `aliases` are other accepted spellings (nicknames, abbreviations, other names).
 - `p` is the estimated share of players who'd give this answer: about 0.30 for the most common, 0.01 for obscure, 0.001 or less for real deep cuts. Don't want to guess numbers? Write `"tier": "broad"`, `"medium"` or `"niche"` instead of `p`, then run `node tools/estimate-odds.js`. It fills in `p` for you.
@@ -86,25 +124,26 @@ Add an object to the `questions` array of a class file, e.g. `data/questions/bio
 - `"people": true` on a question makes a last name alone count (e.g. "Lincoln"). Prompts that mention presidents, scientists, authors and so on get this automatically. `"people": false` turns it off.
 - `decoys` (optional, per question or for the whole file) are believable wrong answers. After 3 letters, up to 3 spelling suggestions appear, drawn from the question's answers and decoys plus other questions on the same `topic`, sorted only by how closely they match. So a suggestion never gives away whether it's right or how rare it is. More decoys make the suggestions harder to read into.
 - Adding or changing questions changes the daily shuffle for that class from that day on.
+- Run `npm run validate` (or `npm test`) after editing: it catches duplicate ids, missing odds, repeated answers and decoys that would be accepted as right.
 - The existing `p` values were estimated from the old broad/medium/niche tiers and each answer's place in its list, so treat them as a first guess. Real counts (below) correct them over time.
 
 ## Answer checking
 
-`js/match.js` decides whether a typed answer counts. It ignores capitals, accents, punctuation, extra spaces and a leading "the/a/an", and it accepts:
+`js/core/match.js` decides whether a typed answer counts. It ignores capitals, accents, punctuation, extra spaces and a leading "the/a/an", and it accepts:
 
 - plurals and singulars (cells/cell, mitochondria/mitochondrion, teeth/tooth);
 - typos: none for 1–3 letters, one for 4–7 letters, two for 8 or more (a typo is an added, missing, wrong or swapped letter). A typo is not accepted when the typing is just as close to another known term from the subject, such as Iran for Iraq or Austria for Australia, or when two answers are equally close. Numbers must match exactly;
-- shared short forms, listed in `GROUPS` in `js/match.js`: USA/US/United States/America, UK/Britain, FDR, JFK, MLK, WWII, H2O/water, CO2, DNA and more. Add a group there to apply it to every question;
+- shared short forms, listed in `GROUPS` in `js/core/match.js`: USA/US/United States/America, UK/Britain, FDR, JFK, MLK, WWII, H2O/water, CO2, DNA and more. Add a group there to apply it to every question;
 - names without middle initials or Jr. (Franklin Roosevelt), and a last name alone on people prompts when no other answer shares it ("Lincoln" works; "Roosevelt" doesn't if both Roosevelts are answers);
 - numbers as digits or words (twenty-one = 21, fifth = 5th, World War II = World War 2).
 
-Run the tests after changing it: `node tests/match.test.js`.
+Run the tests after changing it: `npm test`.
 
 **Wrong-answer log.** Every wrong answer is saved on the device with its question id, the typed text and the date. Open **Settings → Answer log**, or go to the site with `#admin` at the end of the address, to see the list, download it as CSV, or clear it. Use it to find right answers that were marked wrong, and add them as `aliases`.
 
 ## Scoring
 
-Each accepted answer is scored from its odds, with every number set in `js/config.js`:
+Each accepted answer is scored from its odds, with every number set in `js/core/config.js`:
 
 - `p = (timesGiven + estimate × 20) / (totalPlays + 20)`: the estimate from the question file, blended with real counts from `data/answer-stats.json` (20 is `blendWeight`).
 - `points = round(100 × min(1, log10(1/p) / 2.5))` (2.5 is `pointsDivisor`).
@@ -116,7 +155,7 @@ Each accepted answer is scored from its odds, with every number set in `js/confi
 
 ## Add a badge
 
-Add an entry to the `BADGES` array at the top of `js/badges.js`:
+Add an entry to the `BADGES` array at the top of `js/core/badges.js`:
 
 ```js
 { id: "sci10", name: "Lab Partner", desc: "Give 10 valid Science answers.",
@@ -131,19 +170,21 @@ Add an entry to the `BADGES` array at the top of `js/badges.js`:
 
 ## Add a theme
 
-1. **`js/themes.js`:** add an entry to `THEMES`. Copy `retro` and change:
+1. **`js/data/themes.js`:** add an entry to `THEMES`. Copy `retro` and change:
    - `name`;
    - `pal`: the canvas colours;
    - `ambient`: `"clouds"`, `"snow"` or `"night"`;
    - `side`: the sideline sprites;
    - `tdSound`;
    - `decor` and `title`: sprites beside the landing-page title, and an optional title style.
-2. **`css/themes.css`:** add a `body[data-skin="yourid"] { ... }` block with the same variables as the others.
-3. The theme then appears in Settings. Retro is always the default; other themes are picked by hand.
+2. **`styles/themes.css`:** add a `body[data-skin="yourid"] { ... }` block with the same variables as the others.
+3. The theme then appears in Settings. Add `plus: true` to make it a Birdi Plus theme.
+
+Built in: **Retro** (default), **Snow Bowl**, **Fright Night** (Halloween), and **Neon Night** (Plus). **Auto (seasonal)** picks Fright Night from Oct 15 to 31, Snow Bowl in December and Retro otherwise; change the dates in `autoTheme()`.
 
 ## Skin tones
 
-Edit the `B.SKIN_TONES` list in `js/skins.js`. Each entry has a `hex` colour, a `name` (read out by screen readers) and a `kind` (`real` or `fun`). Players save the hex value, so you can reorder the list safely.
+Edit the `B.SKIN_TONES` list in `js/data/skins.js`. Each entry has a `hex` colour, a `name` (read out by screen readers) and a `kind` (`real` or `fun`). Players save the hex value, so you can reorder the list safely.
 
 ## Performance notes
 
