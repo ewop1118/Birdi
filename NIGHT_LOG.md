@@ -331,3 +331,48 @@ Same answer scoring in every sport (points 0–100 from how rare the answer is; 
 **Checks:** new rule tests (scoring.test.js: pass distance grows with points, very common answers lose ground or get picked off, shots are goals or saves, Legendary always scores, same answers → same game). Lint, all tests and the browser smoke test pass. I played real games of each sport in a browser and looked at screenshots: no console errors. Also fixed a small chart bug (negative bar heights on tiny bars).
 
 Version 1.3.0, cache stamp `?v=20261216`.
+
+## Accepted answers (v1.3.1): every category, many more ways to type a right answer
+Goal: if you type a right answer in a normal way, it counts. That covers another name, an abbreviation, singular or plural, with or without "the", and a common spelling. Rare answers still score as rare: an alias scores the same as its main answer.
+
+**What was added:** 12,638 new accepted spellings, up from 2,698 to 15,336 across all 20 categories. Examples: FDR, Brown v. Board, CBT, SHM, Mercator map, Burma, Spiderman, Doughnut, Fed 10, Type 1 error, Kepler's law, Coulombs. Per category (new / total):
+
+| Category | Added | Now |
+|---|---|---|
+| African American Studies | +740 | 796 |
+| Biology | +701 | 1,084 |
+| Calculus | +570 | 672 |
+| Chemistry | +732 | 1,202 |
+| Computer Science A | +648 | 716 |
+| Drawing | +679 | 781 |
+| English Language | +668 | 723 |
+| English Literature | +380 | 601 |
+| Environmental Science | +718 | 909 |
+| French Language | +478 | 557 |
+| General Knowledge | +818 | 999 |
+| Human Geography | +742 | 810 |
+| Physics 1 | +590 | 707 |
+| Physics C: E&M | +472 | 529 |
+| Physics C: Mechanics | +505 | 557 |
+| Psychology & Sociology | +607 | 703 |
+| Spanish Language | +647 | 708 |
+| Statistics | +577 | 672 |
+| US Government | +673 | 752 |
+| US History | +693 | 858 |
+
+**Smarter matching:** French and Spanish players can type an article in front of an answer ("la gare", "el perro", "l'école"). It is only dropped when the rest is an exact match, so "La météo" can't sneak in as a typo of "Métro".
+
+**Reworded prompts** (they were vague; scoring unchanged): Biology #39, #44, #47, #48; Calculus #42, #49; Drawing #44; English Language #33; English Literature #43, now "Name a famous first line of a novel, or the novel it opens."
+
+**Safety checks, run after every category:**
+- Every spelling still matches its own answer (39,807 checked).
+- 15,157 made-up typos: 0 matched a different answer.
+- 1.86 million wrong-answer tries: no typo-based wrong matches. What's left is the same kind as before: plurals and last names.
+- Several old cases where a real answer counted as a typo of a different answer were fixed. Hollywood was matching Bollywood, Inelastic matched Elastic, and Extensive farming matched Intensive agriculture. Each is now exact for its own answer.
+- Removed on purpose:
+  - Greek-letter or one-letter symbols (μ0, ε0, k, s). The matcher strips Greek letters, so these became bare digits or letters anyone could guess.
+  - Look-alikes that are really different things: Crocodile for Alligator, Snooker for Billiards, Mauna Loa for Mauna Kea, false-friend translations in French and Spanish.
+
+Autocomplete is unchanged: it still shows only 2–3 typed-as-you-go suggestions and never shows answers.
+
+Version 1.3.1, cache stamp `?v=20261217`, so browsers fetch the new question files.
