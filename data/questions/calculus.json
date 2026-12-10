@@ -151,15 +151,15 @@
     },
     {
      "main": "Zero to the zero",
-     "p": 0.004
+     "p": 0.02
     },
     {
      "main": "Infinity to the zero",
-     "p": 0.0035
+     "p": 0.013
     },
     {
      "main": "Negative infinity over infinity",
-     "p": 0.003
+     "p": 0.008
     },
     {
      "main": "Zero times negative infinity",
@@ -223,15 +223,15 @@
     },
     {
      "main": "Essential discontinuity",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Oscillating discontinuity",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Point discontinuity",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Continuity on an interval",
@@ -314,15 +314,15 @@
     },
     {
      "main": "Second Fundamental Theorem of Calculus",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "Mean Value Theorem for integrals",
-     "p": 0.0025
+     "p": 0.013
     },
     {
      "main": "Taylor's theorem",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "Lagrange error bound",
@@ -410,11 +410,11 @@
     },
     {
      "main": "Difference rule",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Inverse function derivative",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Reciprocal rule",
@@ -595,15 +595,15 @@
     },
     {
      "main": "Newton's dot notation",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "Euler's D notation",
-     "p": 0.0026
+     "p": 0.013
     },
     {
      "main": "f double prime",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "d2y/dx2",
@@ -785,11 +785,11 @@
     },
     {
      "main": "Infinite discontinuity",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Oscillation",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Nowhere differentiable function",
@@ -980,15 +980,15 @@
     },
     {
      "main": "Airplane passing over a radar station",
-     "p": 0.0028
+     "p": 0.02
     },
     {
      "main": "Spotlight on a wall",
-     "p": 0.0024
+     "p": 0.013
     },
     {
      "main": "Baseball diamond runner",
-     "p": 0.0021
+     "p": 0.008
     },
     {
      "main": "Sand pile cone",
@@ -1073,15 +1073,15 @@
     },
     {
      "main": "Norman window",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Shortest path across a river",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Light refraction Snell's law",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Poster with margins",
@@ -1275,15 +1275,15 @@
     },
     {
      "main": "Overestimate",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Underestimate",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Uneven subintervals",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Table of values",
@@ -1365,15 +1365,15 @@
     },
     {
      "main": "Tabular integration",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "Trig identities",
-     "p": 0.0025
+     "p": 0.013
     },
     {
      "main": "Reverse chain rule",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "LIATE",
@@ -1558,15 +1558,15 @@
     },
     {
      "main": "Isosceles right triangle with leg on base",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Isosceles right triangle with hypotenuse on base",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Quarter circle",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Trapezoid",
@@ -1634,15 +1634,15 @@
     },
     {
      "main": "Connects differentiation and integration",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Variable bounds on both ends",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Integral from a to a is zero",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Reversing limits changes sign",
@@ -1710,15 +1710,15 @@
     },
     {
      "main": "Integral of f + g",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Integral splits at an interior point",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Bounding an integral by max and min",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Linearity",
@@ -1786,11 +1786,11 @@
     },
     {
      "main": "Logistic growth",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Carrying capacity",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Newton's law of cooling",
@@ -1874,15 +1874,15 @@
     },
     {
      "main": "Equilibrium solutions P = 0 and P = L",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Stable equilibrium",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Unstable equilibrium",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Logistic function",
@@ -1950,15 +1950,15 @@
     },
     {
      "main": "Slopes depend only on y",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Slopes depend only on x",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Slopes depend on x and y",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Stable equilibrium",
@@ -2221,11 +2221,11 @@
     },
     {
      "main": "Direct comparison test",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Absolute convergence test",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Telescoping series",
@@ -2305,11 +2305,11 @@
     },
     {
      "main": "Fourier series",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Binomial series",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Basel problem",
@@ -2393,15 +2393,15 @@
     },
     {
      "main": "sinh x",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "cosh x",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "(1 + x)^k",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "e^(x^2)",
@@ -2485,11 +2485,11 @@
     },
     {
      "main": "Endpoints of the interval",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Term-by-term differentiation",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Term-by-term integration",
@@ -2569,11 +2569,11 @@
     },
     {
      "main": "Second derivative of parametric",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Area inside a polar curve",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Area between polar curves",
@@ -2666,15 +2666,15 @@
     },
     {
      "main": "Limaçon with inner loop",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Dimpled limaçon",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Convex limaçon",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Logarithmic spiral",
@@ -2758,11 +2758,11 @@
     },
     {
      "main": "Natural log",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Logarithmic differentiation",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Integral of 1/x is ln|x|",
@@ -2841,15 +2841,15 @@
     },
     {
      "main": "sin 2x = 2 sin x cos x",
-     "p": 0.0028
+     "p": 0.02
     },
     {
      "main": "cos 2x = cos squared - sin squared",
-     "p": 0.0024
+     "p": 0.013
     },
     {
      "main": "Product-to-sum",
-     "p": 0.0021
+     "p": 0.008
     },
     {
      "main": "Sum-to-product",
@@ -2945,21 +2945,21 @@
      "aliases": [
       "Weierstrass"
      ],
-     "p": 0.0028
+     "p": 0.02
     },
     {
      "main": "Brook Taylor",
      "aliases": [
       "Taylor"
      ],
-     "p": 0.0024
+     "p": 0.013
     },
     {
      "main": "Colin Maclaurin",
      "aliases": [
       "Maclaurin"
      ],
-     "p": 0.0021
+     "p": 0.008
     },
     {
      "main": "Michel Rolle",
@@ -3075,11 +3075,11 @@
     },
     {
      "main": "arctan x",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "cot x",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "csc x",
@@ -3159,11 +3159,11 @@
     },
     {
      "main": "End behavior",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Holes",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Intervals of increase",
@@ -3247,11 +3247,11 @@
     },
     {
      "main": "Rate in minus rate out",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Total charge",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Volume flowed through a pipe",
@@ -3327,15 +3327,15 @@
     },
     {
      "main": "Transcendental",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Sum of 1/n!",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Euler's identity",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "e^(i pi) + 1 = 0",
@@ -3497,11 +3497,11 @@
     },
     {
      "main": "Newton's law of cooling",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Drug concentration",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Snow removal rate",
@@ -3581,15 +3581,15 @@
     },
     {
      "main": "Rotation about a vertical line",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "Outer radius",
-     "p": 0.0026
+     "p": 0.013
     },
     {
      "main": "Inner radius",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "Pappus's theorem",
@@ -3661,15 +3661,15 @@
     },
     {
      "main": "Fourth derivative of sin is sin",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Polynomial derivatives eventually zero",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Second derivative of sin x is -sin x",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "cosh x and sinh x",
@@ -3729,15 +3729,15 @@
     },
     {
      "main": "Comparison test for integrals",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Discontinuous integrand",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Gabriel's horn",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Gaussian integral",
@@ -3805,15 +3805,15 @@
     },
     {
      "main": "Locally linear approximation",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Osculating circle",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Curvature",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Monotonic",
@@ -3896,11 +3896,11 @@
     },
     {
      "main": "Local linearization",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Linear approximation error",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Concavity tells over or under estimate",
@@ -3980,11 +3980,11 @@
     },
     {
      "main": "sec x",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "csc x",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "cot x",
@@ -4064,15 +4064,15 @@
     },
     {
      "main": "Limit of x ln x as x goes to 0 equals 0",
-     "p": 0.0026
+     "p": 0.02
     },
     {
      "main": "Limit of ln x over x equals 0",
-     "p": 0.0023
+     "p": 0.013
     },
     {
      "main": "Limit of x^(1/x) equals 1",
-     "p": 0.002
+     "p": 0.008
     },
     {
      "main": "Limit of tan x over x equals 1",
@@ -4132,15 +4132,15 @@
     },
     {
      "main": "g'(x) = f(x)",
-     "p": 0.0026
+     "p": 0.02
     },
     {
      "main": "g double prime equals f prime",
-     "p": 0.0023
+     "p": 0.013
     },
     {
      "main": "g(a) = 0 at the lower limit",
-     "p": 0.002
+     "p": 0.008
     },
     {
      "main": "Net signed area",
@@ -4200,15 +4200,15 @@
     },
     {
      "main": "Painter's paradox",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "Grandi's series",
-     "p": 0.0025
+     "p": 0.013
     },
     {
      "main": "Riemann rearrangement theorem",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "Koch snowflake",
@@ -4284,15 +4284,15 @@
     },
     {
      "main": "Rolle's theorem special case",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Parallel tangent and secant",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Speed trap example",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Hypotheses must be checked",

@@ -267,15 +267,15 @@
     },
     {
      "main": "Stokes' drag",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "Lorentz force",
-     "p": 0.0026
+     "p": 0.013
     },
     {
      "main": "Coriolis force",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "Terminal velocity regime",
@@ -351,15 +351,15 @@
     },
     {
      "main": "v = vT(1 - e^(-t/tau))",
-     "p": 0.0028
+     "p": 0.02
     },
     {
      "main": "Separation of variables",
-     "p": 0.0024
+     "p": 0.013
     },
     {
      "main": "Natural log",
-     "p": 0.0021
+     "p": 0.008
     },
     {
      "main": "mg = bv at terminal velocity",
@@ -547,11 +547,11 @@
     },
     {
      "main": "Path independent",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Conservative force",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Work-energy theorem",
@@ -635,11 +635,11 @@
     },
     {
      "main": "Neutral equilibrium",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Turning points",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Potential well",
@@ -719,15 +719,15 @@
     },
     {
      "main": "Second derivative positive",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "Second derivative negative",
-     "p": 0.0025
+     "p": 0.013
     },
     {
      "main": "Metastable",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "Saddle point",
@@ -807,15 +807,15 @@
     },
     {
      "main": "P = dW/dt",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "P = dE/dt",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Power delivered by an engine",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Power against drag",
@@ -894,21 +894,21 @@
     },
     {
      "main": "Nonuniform rod",
-     "p": 0.0028
+     "p": 0.02
     },
     {
      "main": "Surface mass density",
      "aliases": [
       "sigma"
      ],
-     "p": 0.0024
+     "p": 0.013
     },
     {
      "main": "Volume mass density",
      "aliases": [
       "rho"
      ],
-     "p": 0.0021
+     "p": 0.008
     },
     {
      "main": "Triangle centroid",
@@ -992,11 +992,11 @@
     },
     {
      "main": "Center of mass frame",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Reduced mass",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Rocket equation",
@@ -1076,15 +1076,15 @@
     },
     {
      "main": "F = dp/dt",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Variable mass",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Rocket thrust",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Ballistic pendulum",
@@ -1462,15 +1462,15 @@
     },
     {
      "main": "Radius of gyration",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "Subtracting a hole",
-     "p": 0.0025
+     "p": 0.013
     },
     {
      "main": "Shell method",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "Slicing into disks",
@@ -1554,11 +1554,11 @@
     },
     {
      "main": "Right-hand rule",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Torque = r F sin theta",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Line of action",
@@ -1840,11 +1840,11 @@
     },
     {
      "main": "Collapsing star",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Comet speeding near the Sun",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Helicopter tail rotor",
@@ -2119,11 +2119,11 @@
     },
     {
      "main": "Shell theorem",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Gravity inside a uniform sphere",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Gravitational field",
@@ -2218,11 +2218,11 @@
     },
     {
      "main": "Angular momentum conserved",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Mechanical energy conserved",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Perigee",
@@ -2310,11 +2310,11 @@
     },
     {
      "main": "Fictitious force",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Centrifugal force",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Coriolis force",
@@ -2501,15 +2501,15 @@
     },
     {
      "main": "Planck's constant",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Action",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Torsion constant",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Joule",
@@ -2585,11 +2585,11 @@
     },
     {
      "main": "Spring potential energy",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Gravitational potential energy at large r",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Energy bar chart",
@@ -2673,11 +2673,11 @@
     },
     {
      "main": "Falling with drag",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Yo-yo unwinding",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Ladder against a wall",
@@ -2761,15 +2761,15 @@
     },
     {
      "main": "Snap",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Mass flow rate",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Current",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Rate of change of momentum",
@@ -2845,11 +2845,11 @@
     },
     {
      "main": "Change in angular momentum",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Energy from power",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Change in potential energy",
@@ -2929,15 +2929,15 @@
     },
     {
      "main": "Curl is zero",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Force depends only on position",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Central force",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Work depends only on endpoints",
@@ -3009,15 +3009,15 @@
     },
     {
      "main": "Lorentz magnetic force",
-     "p": 0.0026
+     "p": 0.02
     },
     {
      "main": "Constraint force",
-     "p": 0.0023
+     "p": 0.013
     },
     {
      "main": "Force on a satellite in a circular orbit",
-     "p": 0.002
+     "p": 0.008
     },
     {
      "main": "Normal force on a fixed curved track",
@@ -3089,11 +3089,11 @@
     },
     {
      "main": "Propagation of uncertainty",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Residuals",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Error bars",
@@ -3285,15 +3285,15 @@
     },
     {
      "main": "Magnitude of acceleration",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Magnitude of gravitational force",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Orbital frequency",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Altitude",
@@ -3364,15 +3364,15 @@
     },
     {
      "main": "Delta-v",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Specific impulse",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Raindrop growing as it falls",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Leaky bucket",
@@ -3452,15 +3452,15 @@
     },
     {
      "main": "Rolling kinetic energy",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Energy stored in a flywheel",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Rotational work-energy theorem",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Torque-angle graph",
@@ -3532,11 +3532,11 @@
     },
     {
      "main": "Power-time graph",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Torque-angle graph",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Slope of momentum-time graph is force",
@@ -3616,11 +3616,11 @@
     },
     {
      "main": "Rotor ride",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Banked curve without friction limit",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Car accelerating from rest",
@@ -3700,15 +3700,15 @@
     },
     {
      "main": "Radius of gyration",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Disk about its edge",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Sphere about a tangent",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Door rotating on hinges",
@@ -3804,21 +3804,21 @@
      "aliases": [
       "Lagrange"
      ],
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "William Rowan Hamilton",
      "aliases": [
       "Hamilton"
      ],
-     "p": 0.0025
+     "p": 0.013
     },
     {
      "main": "Leonhard Euler",
      "aliases": [
       "Euler"
      ],
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "Pierre-Simon Laplace",
@@ -3926,11 +3926,11 @@
     },
     {
      "main": "p squared over 2m",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "One half I omega squared",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "One half k x squared",
@@ -4010,15 +4010,15 @@
     },
     {
      "main": "Rate of change of height",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Velocity at turning points",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Power delivered by gravity",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Linear momentum at amplitude",
@@ -4087,11 +4087,11 @@
     },
     {
      "main": "Rolling without slipping",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Ideal spring",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Constant g",
@@ -4175,15 +4175,15 @@
     },
     {
      "main": "Resonance",
-     "p": 0.0028
+     "p": 0.02
     },
     {
      "main": "Terminal velocity approach",
-     "p": 0.0024
+     "p": 0.013
     },
     {
      "main": "Rocket motion",
-     "p": 0.0021
+     "p": 0.008
     },
     {
      "main": "Pendulum",
@@ -4259,15 +4259,15 @@
     },
     {
      "main": "Energy oscillates at twice the frequency",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Average kinetic energy equals average potential energy",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Energy-position graph",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Parabolic potential well",
@@ -4335,15 +4335,15 @@
     },
     {
      "main": "Noether's theorem",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Time symmetry",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Translational symmetry",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Rotational symmetry",
@@ -4422,15 +4422,15 @@
     },
     {
      "main": "Radius of gyration",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Center of percussion",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Equivalent simple pendulum length",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Angular frequency",

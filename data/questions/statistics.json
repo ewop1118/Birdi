@@ -281,15 +281,15 @@
     },
     {
      "main": "Trimmed mean",
-     "p": 0.0022
+     "p": 0.02
     },
     {
      "main": "Weighted mean",
-     "p": 0.0019
+     "p": 0.013
     },
     {
      "main": "Midrange",
-     "p": 0.0017
+     "p": 0.008
     },
     {
      "main": "Mean absolute deviation",
@@ -600,11 +600,11 @@
     },
     {
      "main": "Inflection points at one standard deviation",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Normal probability plot",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Normal table",
@@ -822,11 +822,11 @@
     },
     {
      "main": "Simpson's paradox",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Selection bias",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Ecological fallacy",
@@ -908,15 +908,15 @@
     },
     {
      "main": "Semi-log plot",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Log of y",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Log of x and y",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Inverse transformation",
@@ -1009,15 +1009,15 @@
     },
     {
      "main": "Quota sampling",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Snowball sampling",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Probability sample",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Judgment sampling",
@@ -1099,11 +1099,11 @@
     },
     {
      "main": "Social desirability bias",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Interviewer bias",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Leading question",
@@ -1298,15 +1298,15 @@
     },
     {
      "main": "Prospective study",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Retrospective study",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Cross-sectional study",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Longitudinal study",
@@ -1497,11 +1497,11 @@
     },
     {
      "main": "Poisson distribution",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Exponential distribution",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "F distribution",
@@ -1584,15 +1584,15 @@
     },
     {
      "main": "Binary",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Independence",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Number of trials fixed in advance",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Success probability constant",
@@ -1663,15 +1663,15 @@
     },
     {
      "main": "Var(aX + b) = a squared Var(X)",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Mean of a difference",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Variance of a difference adds",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Binomial mean np",
@@ -1747,15 +1747,15 @@
     },
     {
      "main": "Standard deviation of x-bar = sigma over sqrt(n)",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Standard deviation of p-hat = sqrt(p(1-p)/n)",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "10 percent condition",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Large counts condition",
@@ -1951,11 +1951,11 @@
     },
     {
      "main": "Degrees of freedom",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Interpretation",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Conditions",
@@ -2042,15 +2042,15 @@
     },
     {
      "main": "Quadrupling the sample size halves the width",
-     "p": 0.0031
+     "p": 0.02
     },
     {
      "main": "Stratification",
-     "p": 0.0027
+     "p": 0.013
     },
     {
      "main": "Matched pairs design",
-     "p": 0.0023
+     "p": 0.008
     },
     {
      "main": "Reducing measurement error",
@@ -2221,15 +2221,15 @@
     },
     {
      "main": "Power = 1 - beta",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Increasing sample size raises power",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Effect size",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Probability of Type I error equals alpha",
@@ -2312,11 +2312,11 @@
     },
     {
      "main": "t test for the slope",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Linear regression t test",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "ANOVA",
@@ -2404,11 +2404,11 @@
     },
     {
      "main": "Expected counts at least 5",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "n at least 30",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "No strong skewness or outliers",
@@ -2495,11 +2495,11 @@
     },
     {
      "main": "Components of chi-square",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Largest contributor",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Expected count formula row total times column total over table total",
@@ -2579,14 +2579,14 @@
     },
     {
      "main": "SE b",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Beta",
      "aliases": [
       "true slope"
      ],
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Linear condition",
@@ -2685,15 +2685,15 @@
     },
     {
      "main": "Ordinal",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Nominal",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Interval",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Ratio",
@@ -2887,15 +2887,15 @@
     },
     {
      "main": "Monte Carlo simulation",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Bootstrapping",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Permutation simulation",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Random number table assignment",
@@ -3000,21 +3000,21 @@
       "Gosset",
       "Student"
      ],
-     "p": 0.0028
+     "p": 0.02
     },
     {
      "main": "John Tukey",
      "aliases": [
       "Tukey"
      ],
-     "p": 0.0024
+     "p": 0.013
     },
     {
      "main": "Jacob Bernoulli",
      "aliases": [
       "Bernoulli"
      ],
-     "p": 0.0021
+     "p": 0.008
     },
     {
      "main": "Abraham de Moivre",
@@ -3233,11 +3233,11 @@
     },
     {
      "main": "Truncated axis",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Self-selection",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Push poll",
@@ -3505,15 +3505,15 @@
     },
     {
      "main": "Q3 + 1.5 IQR",
-     "p": 0.0028
+     "p": 0.02
     },
     {
      "main": "Q1 - 1.5 IQR",
-     "p": 0.0024
+     "p": 0.013
     },
     {
      "main": "Grubbs' test",
-     "p": 0.0021
+     "p": 0.008
     },
     {
      "main": "Residual larger than 2s",
@@ -3585,15 +3585,15 @@
     },
     {
      "main": "Variance multiplies by the square",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Shape unchanged",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Z-scores unchanged",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Correlation unchanged",
@@ -3661,15 +3661,15 @@
     },
     {
      "main": "Percentile from z-table",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "z of 1.96 for 95 percent",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "z of 1.645 for 90 percent",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "z of 2.576 for 99 percent",
@@ -3741,11 +3741,11 @@
     },
     {
      "main": "There is convincing evidence that",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "We do not have convincing evidence that",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "In context",
@@ -3821,11 +3821,11 @@
     },
     {
      "main": "Pascal's triangle",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Binomial coefficient",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "With replacement",
@@ -3905,15 +3905,15 @@
     },
     {
      "main": "Galton board",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Buffon's needle",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Hot hand fallacy",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "St. Petersburg paradox",
@@ -3993,11 +3993,11 @@
     },
     {
      "main": "Marginal relative frequency",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Conditional relative frequency",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Simpson's paradox",
@@ -4087,11 +4087,11 @@
      "aliases": [
       "standard deviation of residuals"
      ],
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "R-sq adjusted",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Degrees of freedom",
@@ -4170,15 +4170,15 @@
     },
     {
      "main": "r close to 1",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "r close to 0",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Tight",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Scattered",
@@ -4246,15 +4246,15 @@
     },
     {
      "main": "Only for quantitative variables",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Doesn't imply causation",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Same sign as the slope",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Slope = r times sy over sx",
@@ -4322,15 +4322,15 @@
     },
     {
      "main": "Not resistant",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Interpolation",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Extrapolation danger",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Regression toward the mean",
@@ -4401,15 +4401,15 @@
     },
     {
      "main": "F",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Exponential",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Hypergeometric",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Negative binomial",
@@ -4485,15 +4485,15 @@
     },
     {
      "main": "Strong law of large numbers",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Weak law of large numbers",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Convergence",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Expected value",
@@ -4560,15 +4560,15 @@
     },
     {
      "main": "Matched pairs design",
-     "p": 0.0031
+     "p": 0.02
     },
     {
      "main": "Blocking",
-     "p": 0.0027
+     "p": 0.013
     },
     {
      "main": "Reducing measurement error",
-     "p": 0.0023
+     "p": 0.008
     },
     {
      "main": "Alternative farther from the null",
@@ -4632,15 +4632,15 @@
     },
     {
      "main": "Create comparable treatment groups",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Justify use of probability models",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Remove investigator bias",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Validates p-values",
@@ -4708,15 +4708,15 @@
     },
     {
      "main": "The model predicts",
-     "p": 0.0022
+     "p": 0.02
     },
     {
      "main": "Variation in y accounted for by x",
-     "p": 0.0019
+     "p": 0.013
     },
     {
      "main": "Least-squares regression line of y on x",
-     "p": 0.0017
+     "p": 0.008
     },
     {
      "main": "Typical prediction error",

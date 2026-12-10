@@ -174,3 +174,9 @@ git checkout main && git merge overnight && git push
 - **The Settings and Help pop-ups became full pages**, and the old header buttons moved into the top nav.
 - **Plus preview switch** in Settings is for testing only, and there's no payment code.
 - **Share-preview URLs** point at the GitHub Pages address; update them if the domain changes.
+
+## Step 15 (after the wrap-up): Better rarity spread in Statistics, Calculus and Physics C
+- **Problem:** in simulated play these 4 classes gave a Rare answer only about 3% of the time (target about 8%; Biology gets 11%). The cause: the odds were first estimated from the common/medium/niche labels, and these classes have only about 4 "medium" answers per prompt. So the odds dropped straight from about 0.03 to about 0.002, skipping the Rare band, and good mid-level answers like "Prospective study" or "Poisson distribution" scored as if almost nobody would say them.
+- **Fix:** on prompts with at most one Rare-band answer, the top 3 niche answers *in your existing order* move to 0.02, 0.013 and 0.008. That's 404 answers' estimated odds across the 4 files. **No answer, alias, prompt or order changed**; only `p` numbers moved, and the diff is `p` lines only.
+- **Result:** Rare is now about 6% in these classes, and overall Common 66%, Solid 24%, Rare 8.3%, Legendary 1.5% (target ≈8% / ≤2%).
+- **Decide:** if you'd rather keep the original numbers, revert this one commit (`git revert <this commit>`). Real answer counts will correct the estimates either way once you merge some in.

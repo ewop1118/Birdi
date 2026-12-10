@@ -56,14 +56,14 @@
     },
     {
      "main": "Thick spherical shell",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Nonuniform sphere",
      "aliases": [
       "sphere with rho(r)"
      ],
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Conducting sphere",
@@ -143,15 +143,15 @@
     },
     {
      "main": "Concentric sphere",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Coaxial cylinder",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Rectangular box",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Pillbox spanning a sheet",
@@ -223,11 +223,11 @@
     },
     {
      "main": "Induced charge on inner surface of a cavity",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Potential constant throughout",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Lightning rod",
@@ -315,15 +315,15 @@
     },
     {
      "main": "Rod with lambda = kx",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Quarter circle",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Square loop of charge",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Finite plate",
@@ -408,11 +408,11 @@
     },
     {
      "main": "Cancel components by symmetry",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Choose a variable of integration",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Limits of integration",
@@ -499,11 +499,11 @@
     },
     {
      "main": "E = -dV/dx",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Gradient",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Line integral of E",
@@ -587,15 +587,15 @@
     },
     {
      "main": "Negative gradient",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Partial derivatives",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Path independence",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Conservative field",
@@ -678,15 +678,15 @@
     },
     {
      "main": "Partially filled dielectric",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Dielectric slab inserted",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Conductor slab inserted",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Isolated sphere capacitance",
@@ -762,15 +762,15 @@
     },
     {
      "main": "Induced surface charge",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Polarization",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Bound charge",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Energy density",
@@ -842,15 +842,15 @@
     },
     {
      "main": "Self-energy",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Energy of a system of point charges",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Energy in a dielectric",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Energy lost when capacitors share charge",
@@ -1129,11 +1129,11 @@
     },
     {
      "main": "Q(t) = C emf (1 - e^(-t/RC))",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "I(t) = e^(-t/RC)",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Differential equation",
@@ -1313,11 +1313,11 @@
     },
     {
      "main": "Cyclotron frequency",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Velocity selector",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Mass spectrometer",
@@ -1411,11 +1411,11 @@
     },
     {
      "main": "Velocity selector",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Railgun",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Maglev train",
@@ -1508,11 +1508,11 @@
     },
     {
      "main": "Field at the center of an arc",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Rotating charged disk",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Spiral of wire",
@@ -1590,15 +1590,15 @@
     },
     {
      "main": "Nonuniform current density in a wire",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "Field inside a wire",
-     "p": 0.0026
+     "p": 0.013
     },
     {
      "main": "Field outside a coax",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "Thick slab of current",
@@ -1674,11 +1674,11 @@
     },
     {
      "main": "dB = mu0 I dl cross r hat / 4 pi r squared",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Current density",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Displacement current",
@@ -1766,11 +1766,11 @@
     },
     {
      "main": "Motional EMF",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Mutual inductance",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Self-inductance",
@@ -1954,11 +1954,11 @@
     },
     {
      "main": "Magnetic levitation",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Induction furnace",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Ground fault interrupter",
@@ -2049,11 +2049,11 @@
     },
     {
      "main": "L = N Phi / I",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "One half L I squared",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Magnetic energy density",
@@ -2133,15 +2133,15 @@
     },
     {
      "main": "I(t) =(1 - e^(-Rt/L))",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Energy stored in the inductor",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Spark when switch opens",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Differential equation",
@@ -2209,15 +2209,15 @@
     },
     {
      "main": "Q(t) = Q max cos(omega t)",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Current is maximum when charge is zero",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Total energy constant",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Differential equation like SHM",
@@ -2296,11 +2296,11 @@
     },
     {
      "main": "Divergence",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Curl",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Epsilon naught",
@@ -2495,15 +2495,15 @@
     },
     {
      "main": "8.85 x 10^-12",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "4 pi x 10^-7",
-     "p": 0.0026
+     "p": 0.013
     },
     {
      "main": "9 x 10^9",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "1.6 x 10^-19",
@@ -2579,11 +2579,11 @@
     },
     {
      "main": "Net force zero in a uniform field",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Net force in a nonuniform field",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Dipole potential falls as 1/r squared",
@@ -2659,15 +2659,15 @@
     },
     {
      "main": "Gyromagnetic ratio",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Electron spin magnetic moment",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Field falls off as 1/r cubed",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Galvanometer coil",
@@ -2750,11 +2750,11 @@
     },
     {
      "main": "Hysteresis",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Superconductor",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Antiferromagnetic",
@@ -2846,11 +2846,11 @@
     },
     {
      "main": "Charged sphere with a cavity",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Disk with a hole",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Two infinite planes",
@@ -2926,15 +2926,15 @@
     },
     {
      "main": "Divergence of E inside",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Work to move a charge inside",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Force on a test charge",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Field lines inside",
@@ -2994,15 +2994,15 @@
     },
     {
      "main": "Internal resistance",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Inductance",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Impedance",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Terminal voltage",
@@ -3359,11 +3359,11 @@
     },
     {
      "main": "Lorentz force law",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Ampère-Maxwell law",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Joule's law of heating",
@@ -3451,11 +3451,11 @@
     },
     {
      "main": "E = cB",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Poynting vector",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Intensity",
@@ -3527,15 +3527,15 @@
     },
     {
      "main": "Field perpendicular to it",
-     "p": 0.0031
+     "p": 0.02
     },
     {
      "main": "Tangential field zero",
-     "p": 0.0027
+     "p": 0.013
     },
     {
      "main": "Constant V contour",
-     "p": 0.0023
+     "p": 0.008
     },
     {
      "main": "Isopotential line",
@@ -3599,11 +3599,11 @@
     },
     {
      "main": "Particle trapped in a magnetic bottle",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Cosmic rays deflected by Earth",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Proton in an MRI field",
@@ -3671,15 +3671,15 @@
     },
     {
      "main": "Displacement field D",
-     "p": 0.0026
+     "p": 0.02
     },
     {
      "main": "Boundary conditions",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Surface charge density",
-     "p": 0.002
+     "p": 0.008
     },
     {
      "main": "Pillbox argument",
@@ -3839,15 +3839,15 @@
     },
     {
      "main": "Smaller capacitor gets larger voltage in series",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Total charge shared in parallel",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Charge conservation when connecting",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Energy loss when connecting charged capacitors",
@@ -3915,15 +3915,15 @@
     },
     {
      "main": "Bar falling on vertical rails",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Exponential velocity decay",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Power dissipated equals force times velocity",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Energy conservation with resistor heating",
@@ -4095,11 +4095,11 @@
     },
     {
      "main": "Power P = IV",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Power P = V squared over R",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Energy dissipated in an RC circuit",
@@ -4175,15 +4175,15 @@
     },
     {
      "main": "Field outside an ideal toroid is zero",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Amperian rectangle through a solenoid",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Fringe field at the ends",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Energy stored in a solenoid",
@@ -4247,15 +4247,15 @@
     },
     {
      "main": "Nanotesla",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Earth's field about 50 microtesla",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Maxwell",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Flux linkage",
@@ -4315,15 +4315,15 @@
     },
     {
      "main": "Translational symmetry",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "Rotational symmetry",
-     "p": 0.0026
+     "p": 0.013
     },
     {
      "main": "Reflection symmetry",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "Field perpendicular to a plane",
@@ -4391,15 +4391,15 @@
     },
     {
      "main": "Potential drops across a resistor in the current direction",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "EMF rises from negative to positive terminal",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Normal vector for flux",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Right-hand curl rule",
