@@ -26,23 +26,36 @@
     },
     {
      "main": "Second",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Seconds"
+     ]
     },
     {
      "main": "Kelvin",
-     "p": 0.088
+     "p": 0.088,
+     "aliases": []
     },
     {
      "main": "Watt",
-     "p": 0.076
+     "p": 0.076,
+     "aliases": [
+      "Watts"
+     ]
     },
     {
      "main": "Volt",
-     "p": 0.065
+     "p": 0.065,
+     "aliases": [
+      "Volts"
+     ]
     },
     {
      "main": "Newton",
-     "p": 0.056
+     "p": 0.056,
+     "aliases": [
+      "Newtons"
+     ]
     },
     {
      "main": "Ampere",
@@ -61,15 +74,25 @@
     },
     {
      "main": "Candela",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "cd"
+     ]
     },
     {
      "main": "Joule",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Joules"
+     ]
     },
     {
      "main": "Pascal",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Pascals",
+      "Pa"
+     ]
     },
     {
      "main": "Hertz",
@@ -80,27 +103,46 @@
     },
     {
      "main": "Ohm",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Ohms"
+     ]
     },
     {
      "main": "Coulomb",
-     "p": 0.015
+     "p": 0.015,
+     "aliases": [
+      "Coulombs"
+     ]
     },
     {
      "main": "Farad",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Farads"
+     ]
     },
     {
      "main": "Henry",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Henries"
+     ]
     },
     {
      "main": "Tesla",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Teslas"
+     ]
     },
     {
      "main": "Weber",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Webers",
+      "Wb"
+     ]
     },
     {
      "main": "Siemens",
@@ -108,40 +150,70 @@
     },
     {
      "main": "Lumen",
-     "p": 0.00083
+     "p": 0.00083,
+     "aliases": [
+      "Lumens",
+      "lm"
+     ]
     },
     {
      "main": "Lux",
-     "p": 0.00072
+     "p": 0.00072,
+     "aliases": [
+      "lx"
+     ]
     },
     {
      "main": "Becquerel",
-     "p": 0.00063
+     "p": 0.00063,
+     "aliases": [
+      "Becquerels",
+      "Bq"
+     ]
     },
     {
      "main": "Gray",
-     "p": 0.00054
+     "p": 0.00054,
+     "aliases": [
+      "Gy"
+     ]
     },
     {
      "main": "Sievert",
-     "p": 0.00047
+     "p": 0.00047,
+     "aliases": [
+      "Sieverts",
+      "Sv"
+     ]
     },
     {
      "main": "Katal",
-     "p": 0.00041
+     "p": 0.00041,
+     "aliases": [
+      "kat"
+     ]
     },
     {
      "main": "Radian",
-     "p": 0.00036
+     "p": 0.00036,
+     "aliases": [
+      "Radians",
+      "rad"
+     ]
     },
     {
      "main": "Steradian",
-     "p": 0.00031
+     "p": 0.00031,
+     "aliases": [
+      "Steradians",
+      "sr"
+     ]
     },
     {
      "main": "Degree Celsius",
      "aliases": [
-      "celsius"
+      "celsius",
+      "Degrees Celsius"
      ],
      "p": 0.00027
     }
@@ -154,11 +226,17 @@
    "answers": [
     {
      "main": "Velocity",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Velocities"
+     ]
     },
     {
      "main": "Force",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Forces"
+     ]
     },
     {
      "main": "Acceleration",
@@ -166,7 +244,10 @@
     },
     {
      "main": "Displacement",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Displacement vector"
+     ]
     },
     {
      "main": "Momentum",
@@ -174,7 +255,10 @@
     },
     {
      "main": "Weight",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Weight force"
+     ]
     },
     {
      "main": "Impulse",
@@ -186,11 +270,18 @@
     },
     {
      "main": "Electric field",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "E field"
+     ]
     },
     {
      "main": "Gravitational field",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Gravitational field strength",
+      "g field"
+     ]
     },
     {
      "main": "Angular velocity",
@@ -206,7 +297,10 @@
     },
     {
      "main": "Magnetic field",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "B field"
+     ]
     },
     {
      "main": "Position vector",
@@ -221,19 +315,32 @@
     },
     {
      "main": "Tension",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Tension force"
+     ]
     },
     {
      "main": "Normal force",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Normal"
+     ]
     },
     {
      "main": "Drag force",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Drag",
+      "Air resistance"
+     ]
     },
     {
      "main": "Centripetal acceleration",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Centripetal"
+     ]
     },
     {
      "main": "Jerk",
@@ -275,7 +382,10 @@
     },
     {
      "main": "Temperature",
-     "p": 0.084
+     "p": 0.084,
+     "aliases": [
+      "Temp"
+     ]
     },
     {
      "main": "Energy",
@@ -303,15 +413,25 @@
     },
     {
      "main": "Kinetic energy",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "KE"
+     ]
     },
     {
      "main": "Potential energy",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "PE",
+      "GPE"
+     ]
     },
     {
      "main": "Charge",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Electric charge"
+     ]
     },
     {
      "main": "Frequency",
@@ -328,7 +448,9 @@
     {
      "main": "Electric potential",
      "aliases": [
-      "voltage"
+      "voltage",
+      "Potential",
+      "Electric potential difference"
      ],
      "p": 0.0011
     },
@@ -342,19 +464,31 @@
     },
     {
      "main": "Moment of inertia",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Rotational inertia"
+     ]
     },
     {
      "main": "Spring constant",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Force constant"
+     ]
     },
     {
      "main": "Coefficient of friction",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Mu"
+     ]
     },
     {
      "main": "Heat",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Thermal energy"
+     ]
     },
     {
      "main": "Amplitude",
@@ -403,19 +537,34 @@
     },
     {
      "main": "Initial velocity",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Initial speed",
+      "v0",
+      "vi"
+     ]
     },
     {
      "main": "Final velocity",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Final speed",
+      "vf"
+     ]
     },
     {
      "main": "Average velocity",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Average speed"
+     ]
     },
     {
      "main": "Instantaneous velocity",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Instantaneous speed"
+     ]
     },
     {
      "main": "Free fall",
@@ -423,19 +572,32 @@
     },
     {
      "main": "Reference frame",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Frame of reference"
+     ]
     },
     {
      "main": "Uniform motion",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Constant velocity"
+     ]
     },
     {
      "main": "Uniformly accelerated motion",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Constant acceleration"
+     ]
     },
     {
      "main": "Deceleration",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Slowing down",
+      "Negative acceleration"
+     ]
     },
     {
      "main": "Relative motion",
@@ -451,7 +613,10 @@
     },
     {
      "main": "Hang time",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Time of flight"
+     ]
     },
     {
      "main": "Projectile",
@@ -459,11 +624,17 @@
     },
     {
      "main": "Slope of position-time graph",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Slope"
+     ]
     },
     {
      "main": "Area under velocity-time graph",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Area under the curve"
+     ]
     },
     {
      "main": "Origin",
@@ -471,7 +642,10 @@
     },
     {
      "main": "Coordinate system",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Coordinates"
+     ]
     }
    ],
    "decoys": [
@@ -503,21 +677,36 @@
     {
      "main": "Maximum height",
      "aliases": [
-      "peak"
+      "peak",
+      "Max height",
+      "Apex",
+      "Highest point"
      ],
      "p": 0.12
     },
     {
      "main": "Horizontal velocity",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Horizontal component",
+      "vx"
+     ]
     },
     {
      "main": "Vertical velocity",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Vertical component",
+      "vy"
+     ]
     },
     {
      "main": "Launch angle",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Angle",
+      "Angle of launch"
+     ]
     },
     {
      "main": "Time of flight",
@@ -536,7 +725,11 @@
     },
     {
      "main": "45 degrees",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "45°",
+      "45 degree angle"
+     ]
     },
     {
      "main": "Constant horizontal velocity",
@@ -544,15 +737,25 @@
     },
     {
      "main": "Zero vertical velocity at the top",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Zero vertical velocity"
+     ]
     },
     {
      "main": "Complementary angles",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Complementary"
+     ]
     },
     {
      "main": "Independence of motion",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Independent motion",
+      "Independence of horizontal and vertical"
+     ]
     },
     {
      "main": "Air resistance",
@@ -560,11 +763,18 @@
     },
     {
      "main": "Initial speed",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Launch speed"
+     ]
     },
     {
      "main": "Vertical acceleration of 9.8",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "9.8 m/s²",
+      "9.8"
+     ]
     },
     {
      "main": "Symmetry",
@@ -576,7 +786,10 @@
     },
     {
      "main": "Range equation",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Range formula"
+     ]
     }
    ],
    "decoys": [
@@ -603,7 +816,11 @@
     },
     {
      "main": "Normal force",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Normal",
+      "Support force"
+     ]
     },
     {
      "main": "Tension",
@@ -622,11 +839,18 @@
     },
     {
      "main": "Spring force",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Spring"
+     ]
     },
     {
      "main": "Applied force",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Push",
+      "Pull"
+     ]
     },
     {
      "main": "Buoyant force",
@@ -637,19 +861,32 @@
     },
     {
      "main": "Magnetic force",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Magnetism"
+     ]
     },
     {
      "main": "Electric force",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Electrostatic force",
+      "Coulomb force"
+     ]
     },
     {
      "main": "Static friction",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Static"
+     ]
     },
     {
      "main": "Kinetic friction",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Sliding friction"
+     ]
     },
     {
      "main": "Rolling friction",
@@ -673,19 +910,31 @@
     },
     {
      "main": "Strong nuclear force",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Strong force"
+     ]
     },
     {
      "main": "Weak nuclear force",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Weak force"
+     ]
     },
     {
      "main": "Electromagnetic force",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Electromagnetism"
+     ]
     },
     {
      "main": "Viscous force",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Viscosity"
+     ]
     },
     {
      "main": "Surface tension",
@@ -693,7 +942,10 @@
     },
     {
      "main": "Restoring force",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Restoring"
+     ]
     }
    ],
    "decoys": [
@@ -726,18 +978,24 @@
     {
      "main": "Type of material",
      "aliases": [
-      "materials"
+      "materials",
+      "Material"
      ],
      "p": 0.13
     },
     {
      "main": "Coefficient of friction",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Mu"
+     ]
     },
     {
      "main": "Lubrication",
      "aliases": [
-      "lubricant"
+      "lubricant",
+      "Oil",
+      "Grease"
      ],
      "p": 0.043
     },
@@ -751,7 +1009,10 @@
     },
     {
      "main": "Water",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Wet surface"
+     ]
     },
     {
      "main": "Rolling resistance",
@@ -759,11 +1020,13 @@
     },
     {
      "main": "Coefficient of static friction",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": []
     },
     {
      "main": "Coefficient of kinetic friction",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": []
     },
     {
      "main": "Interlocking surfaces",
@@ -771,15 +1034,26 @@
     },
     {
      "main": "Ball bearings",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Bearings"
+     ]
     },
     {
      "main": "Tread",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Tire tread",
+      "Treads"
+     ]
     },
     {
      "main": "Incline angle",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Angle of incline",
+      "Slope angle"
+     ]
     },
     {
      "main": "Adhesion",
@@ -830,11 +1104,18 @@
     },
     {
      "main": "Net force",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Resultant force",
+      "Sum of forces"
+     ]
     },
     {
      "main": "Equilibrium",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Balanced"
+     ]
     },
     {
      "main": "Free-body diagram",
@@ -852,23 +1133,39 @@
     },
     {
      "main": "F equals ma",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "F=ma",
+      "Fnet = ma"
+     ]
     },
     {
      "main": "Balanced forces",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Balanced force"
+     ]
     },
     {
      "main": "Unbalanced forces",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Unbalanced force"
+     ]
     },
     {
      "main": "Inertial reference frame",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Inertial frame"
+     ]
     },
     {
      "main": "Third-law pair",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Action-reaction pair"
+     ]
     },
     {
      "main": "Static equilibrium",
@@ -892,27 +1189,46 @@
     },
     {
      "main": "Newton's first law",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "First law",
+      "Law of inertia"
+     ]
     },
     {
      "main": "Newton's second law",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Second law"
+     ]
     },
     {
      "main": "Newton's third law",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Third law"
+     ]
     },
     {
      "main": "Principia",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Principia Mathematica"
+     ]
     },
     {
      "main": "Apparent weight",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Apparent"
+     ]
     },
     {
      "main": "Terminal velocity",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Terminal speed"
+     ]
     }
    ],
    "decoys": [
@@ -955,7 +1271,10 @@
     },
     {
      "main": "Mechanical advantage",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "MA"
+     ]
     },
     {
      "main": "Fulcrum",
@@ -963,11 +1282,19 @@
     },
     {
      "main": "Effort",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Effort force",
+      "Input force"
+     ]
     },
     {
      "main": "Load",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Resistance force",
+      "Output force"
+     ]
     },
     {
      "main": "Gear",
@@ -978,15 +1305,24 @@
     },
     {
      "main": "First-class lever",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Class 1 lever"
+     ]
     },
     {
      "main": "Second-class lever",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Class 2 lever"
+     ]
     },
     {
      "main": "Third-class lever",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Class 3 lever"
+     ]
     },
     {
      "main": "Block and tackle",
@@ -994,15 +1330,24 @@
     },
     {
      "main": "Compound machine",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Complex machine"
+     ]
     },
     {
      "main": "Ideal mechanical advantage",
-     "p": 0.00096
+     "p": 0.00096,
+     "aliases": [
+      "IMA"
+     ]
     },
     {
      "main": "Actual mechanical advantage",
-     "p": 0.00084
+     "p": 0.00084,
+     "aliases": [
+      "AMA"
+     ]
     },
     {
      "main": "Efficiency",
@@ -1018,7 +1363,10 @@
     },
     {
      "main": "Movable pulley",
-     "p": 0.00048
+     "p": 0.00048,
+     "aliases": [
+      "Moveable pulley"
+     ]
     },
     {
      "main": "Fixed pulley",
@@ -1026,7 +1374,10 @@
     },
     {
      "main": "Archimedes screw",
-     "p": 0.00036
+     "p": 0.00036,
+     "aliases": [
+      "Archimedean screw"
+     ]
     }
    ],
    "decoys": [
@@ -1105,15 +1456,26 @@
     },
     {
      "main": "Gravitational potential energy",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "GPE",
+      "Gravitational"
+     ]
     },
     {
      "main": "Elastic potential energy",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Elastic",
+      "Spring energy"
+     ]
     },
     {
      "main": "Radiant energy",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Radiant"
+     ]
     },
     {
      "main": "Magnetic energy",
@@ -1121,19 +1483,32 @@
     },
     {
      "main": "Rotational kinetic energy",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Rotational energy"
+     ]
     },
     {
      "main": "Internal energy",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Internal"
+     ]
     },
     {
      "main": "Rest energy",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Mass energy",
+      "E=mc²"
+     ]
     },
     {
      "main": "Electromagnetic energy",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Electromagnetic"
+     ]
     },
     {
      "main": "Ionization energy",
@@ -1141,7 +1516,10 @@
     },
     {
      "main": "Binding energy",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Nuclear binding energy"
+     ]
     },
     {
      "main": "Spring potential energy",
@@ -1149,7 +1527,10 @@
     },
     {
      "main": "Translational kinetic energy",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Translational energy"
+     ]
     },
     {
      "main": "Zero-point energy",
@@ -1173,11 +1554,18 @@
     },
     {
      "main": "Light bulb",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Lamp"
+     ]
     },
     {
      "main": "Solar panel",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Solar cell",
+      "Photovoltaic cell"
+     ]
     },
     {
      "main": "Burning wood",
@@ -1188,7 +1576,11 @@
     },
     {
      "main": "Car engine",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Engine",
+      "Combustion engine"
+     ]
     },
     {
      "main": "Roller coaster",
@@ -1200,11 +1592,18 @@
     },
     {
      "main": "Hydroelectric dam",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Dam",
+      "Hydropower"
+     ]
     },
     {
      "main": "Wind turbine",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Windmill"
+     ]
     },
     {
      "main": "Microphone",
@@ -1212,7 +1611,10 @@
     },
     {
      "main": "Speaker",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Loudspeaker"
+     ]
     },
     {
      "main": "Toaster",
@@ -1224,7 +1626,10 @@
     },
     {
      "main": "Electric motor",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Motor"
+     ]
     },
     {
      "main": "Photosynthesis",
@@ -1232,11 +1637,17 @@
     },
     {
      "main": "Bouncing ball",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Ball bouncing"
+     ]
     },
     {
      "main": "Bow and arrow",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Bow"
+     ]
     },
     {
      "main": "Trampoline",
@@ -1244,7 +1655,10 @@
     },
     {
      "main": "Nuclear reactor",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Nuclear power plant"
+     ]
     },
     {
      "main": "Thermocouple",
@@ -1268,7 +1682,10 @@
     },
     {
      "main": "Rubbing hands",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Rubbing your hands together"
+     ]
     }
    ],
    "decoys": [
@@ -1304,11 +1721,18 @@
     },
     {
      "main": "Conservation of energy",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Energy conservation",
+      "Law of conservation of energy"
+     ]
     },
     {
      "main": "Work-energy theorem",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Work-energy principle"
+     ]
     },
     {
      "main": "Efficiency",
@@ -1316,11 +1740,17 @@
     },
     {
      "main": "Horsepower",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "hp"
+     ]
     },
     {
      "main": "Kilowatt-hour",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "kWh"
+     ]
     },
     {
      "main": "Mechanical energy",
@@ -1328,11 +1758,17 @@
     },
     {
      "main": "Conservative force",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Conservative forces"
+     ]
     },
     {
      "main": "Nonconservative force",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Dissipative force"
+     ]
     },
     {
      "main": "Dissipated energy",
@@ -1356,11 +1792,18 @@
     },
     {
      "main": "Power equals work over time",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "P = W/t"
+     ]
     },
     {
      "main": "Energy bar chart",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Bar chart",
+      "LOL diagram"
+     ]
     },
     {
      "main": "Closed system",
@@ -1372,7 +1815,10 @@
     },
     {
      "main": "Foot-pound",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "ft-lb"
+     ]
     },
     {
      "main": "Erg",
@@ -1404,19 +1850,33 @@
     },
     {
      "main": "Elastic collision",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Elastic"
+     ]
     },
     {
      "main": "Inelastic collision",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Inelastic"
+     ]
     },
     {
      "main": "Conservation of momentum",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Momentum conservation",
+      "Law of conservation of momentum"
+     ]
     },
     {
      "main": "Perfectly inelastic collision",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Perfectly inelastic",
+      "Completely inelastic collision"
+     ]
     },
     {
      "main": "Recoil",
@@ -1428,11 +1888,15 @@
     },
     {
      "main": "Change in momentum",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": []
     },
     {
      "main": "Coefficient of restitution",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Restitution"
+     ]
     },
     {
      "main": "Impulse-momentum theorem",
@@ -1440,7 +1904,11 @@
     },
     {
      "main": "Center of mass",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Centre of mass",
+      "COM"
+     ]
     },
     {
      "main": "Isolated system",
@@ -1448,7 +1916,10 @@
     },
     {
      "main": "Newton-seconds",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "N·s"
+     ]
     },
     {
      "main": "Force-time graph",
@@ -1456,11 +1927,17 @@
     },
     {
      "main": "Crumple zone",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Crumple zones"
+     ]
     },
     {
      "main": "Airbag",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Airbags"
+     ]
     },
     {
      "main": "Follow-through",
@@ -1468,11 +1945,17 @@
     },
     {
      "main": "Glancing collision",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Oblique collision"
+     ]
     },
     {
      "main": "Two-dimensional collision",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "2D collision"
+     ]
     },
     {
      "main": "Ballistic pendulum",
@@ -1506,7 +1989,10 @@
     },
     {
      "main": "Helmet",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Helmets"
+     ]
     },
     {
      "main": "Bending your knees",
@@ -1524,11 +2010,18 @@
     },
     {
      "main": "Padding",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Pads"
+     ]
     },
     {
      "main": "Catching a ball with soft hands",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Soft hands",
+      "Giving with the catch"
+     ]
     },
     {
      "main": "Follow-through",
@@ -1543,7 +2036,10 @@
     },
     {
      "main": "Bungee cord",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Bungee"
+     ]
     },
     {
      "main": "Highway crash barrels",
@@ -1554,7 +2050,10 @@
     },
     {
      "main": "Shin guards",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Shin guard"
+     ]
     },
     {
      "main": "Mouth guard",
@@ -1570,7 +2069,10 @@
     },
     {
      "main": "Car bumper",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Bumper"
+     ]
     },
     {
      "main": "Running shoes cushioning",
@@ -1578,7 +2080,10 @@
     },
     {
      "main": "Safety net",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Net"
+     ]
     },
     {
      "main": "Life jacket foam",
@@ -1586,15 +2091,24 @@
     },
     {
      "main": "Boxing gloves",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Boxing glove"
+     ]
     },
     {
      "main": "Packing peanuts",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Bubble wrap"
+     ]
     },
     {
      "main": "Egg drop container",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Egg drop"
+     ]
     }
    ],
    "decoys": [
@@ -1610,7 +2124,10 @@
    "answers": [
     {
      "main": "Centripetal force",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Center-seeking force"
+     ]
     },
     {
      "main": "Centripetal acceleration",
@@ -1634,11 +2151,17 @@
     },
     {
      "main": "Tangential velocity",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Tangential speed"
+     ]
     },
     {
      "main": "Uniform circular motion",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "UCM"
+     ]
     },
     {
      "main": "Revolution",
@@ -1650,7 +2173,10 @@
     },
     {
      "main": "Banked curve",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Banked turn"
+     ]
     },
     {
      "main": "Centrifugal force",
@@ -1658,11 +2184,18 @@
     },
     {
      "main": "Angular speed",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Angular velocity"
+     ]
     },
     {
      "main": "Vertical loop",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Loop",
+      "Loop-the-loop"
+     ]
     },
     {
      "main": "Conical pendulum",
@@ -1674,7 +2207,10 @@
     },
     {
      "main": "Minimum speed at the top",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Minimum speed"
+     ]
     },
     {
      "main": "Radial direction",
@@ -1697,11 +2233,17 @@
     },
     {
      "main": "Artificial gravity",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Simulated gravity"
+     ]
     },
     {
      "main": "Apparent weightlessness",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Weightlessness"
+     ]
     }
    ],
    "decoys": [
@@ -1725,7 +2267,10 @@
     },
     {
      "main": "Satellite",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Satellites"
+     ]
     },
     {
      "main": "Weight",
@@ -1737,12 +2282,17 @@
     },
     {
      "main": "Universal gravitation",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Law of universal gravitation",
+      "Newton's law of gravitation"
+     ]
     },
     {
      "main": "Gravitational constant",
      "aliases": [
-      "G"
+      "G",
+      "Big G"
      ],
      "p": 0.036
     },
@@ -1756,7 +2306,11 @@
     },
     {
      "main": "Weightlessness",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Zero gravity",
+      "Zero g"
+     ]
     },
     {
      "main": "Inverse square law",
@@ -1764,7 +2318,11 @@
     },
     {
      "main": "Kepler's laws",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Kepler's law",
+      "Kepler"
+     ]
     },
     {
      "main": "Geostationary orbit",
@@ -1775,19 +2333,31 @@
     },
     {
      "main": "Orbital period",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Period"
+     ]
     },
     {
      "main": "Orbital speed",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Orbital velocity"
+     ]
     },
     {
      "main": "Gravitational field strength",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Little g"
+     ]
     },
     {
      "main": "Low Earth orbit",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "LEO"
+     ]
     },
     {
      "main": "Ellipse",
@@ -1807,7 +2377,10 @@
     },
     {
      "main": "Cavendish experiment",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Cavendish"
+     ]
     },
     {
      "main": "Gravitational potential energy",
@@ -1819,7 +2392,11 @@
     },
     {
      "main": "Lagrange point",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Lagrangian point",
+      "L1"
+     ]
     }
    ],
    "decoys": [
@@ -1865,15 +2442,22 @@
     },
     {
      "main": "Moment of inertia",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": []
     },
     {
      "main": "Rotational inertia",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Rotational mass"
+     ]
     },
     {
      "main": "Center of mass",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Centre of mass"
+     ]
     },
     {
      "main": "Angular momentum",
@@ -1881,19 +2465,31 @@
     },
     {
      "main": "Rotational equilibrium",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Rotational balance"
+     ]
     },
     {
      "main": "Radians",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Radian"
+     ]
     },
     {
      "main": "Rolling without slipping",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Rolling"
+     ]
     },
     {
      "main": "Rotational kinetic energy",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Rotational KE"
+     ]
     },
     {
      "main": "Net torque",
@@ -1909,7 +2505,10 @@
     },
     {
      "main": "Counterclockwise",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Anticlockwise"
+     ]
     },
     {
      "main": "Angular displacement",
@@ -1917,7 +2516,10 @@
     },
     {
      "main": "Conservation of angular momentum",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Angular momentum conservation"
+     ]
     },
     {
      "main": "Gyroscope",
@@ -1952,7 +2554,10 @@
     },
     {
      "main": "Wrench",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Spanner"
+     ]
     },
     {
      "main": "Screwdriver",
@@ -1967,11 +2572,17 @@
     },
     {
      "main": "Steering wheel",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Steering"
+     ]
     },
     {
      "main": "Seesaw",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Teeter-totter"
+     ]
     },
     {
      "main": "Doorknob",
@@ -1990,7 +2601,11 @@
     },
     {
      "main": "Faucet handle",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Faucet",
+      "Tap"
+     ]
     },
     {
      "main": "Ferris wheel",
@@ -2017,19 +2632,31 @@
     },
     {
      "main": "Revolving door",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Revolving doors"
+     ]
     },
     {
      "main": "Car engine crankshaft",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Crankshaft"
+     ]
     },
     {
      "main": "Hand drill",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Drill"
+     ]
     },
     {
      "main": "Can opener",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Tin opener"
+     ]
     },
     {
      "main": "Pencil sharpener",
@@ -2095,11 +2722,17 @@
     },
     {
      "main": "Restoring force",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Restoring"
+     ]
     },
     {
      "main": "Hooke's law",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "F = -kx"
+     ]
     },
     {
      "main": "Spring constant",
@@ -2107,7 +2740,10 @@
     },
     {
      "main": "Equilibrium position",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Equilibrium"
+     ]
     },
     {
      "main": "Hertz",
@@ -2123,7 +2759,10 @@
     },
     {
      "main": "Natural frequency",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Resonant frequency"
+     ]
     },
     {
      "main": "Phase",
@@ -2139,7 +2778,10 @@
     },
     {
      "main": "Swing",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Playground swing"
+     ]
     },
     {
      "main": "Metronome",
@@ -2147,11 +2789,17 @@
     },
     {
      "main": "Bungee jumper",
-     "p": 0.00062
+     "p": 0.00062,
+     "aliases": [
+      "Bungee"
+     ]
     },
     {
      "main": "Quartz crystal",
-     "p": 0.00054
+     "p": 0.00054,
+     "aliases": [
+      "Quartz"
+     ]
     },
     {
      "main": "Pendulum clock",
@@ -2159,7 +2807,11 @@
     },
     {
      "main": "Shock absorber",
-     "p": 0.00041
+     "p": 0.00041,
+     "aliases": [
+      "Shock absorbers",
+      "Shocks"
+     ]
     },
     {
      "main": "Ideal spring",
@@ -2167,7 +2819,10 @@
     },
     {
      "main": "Forced oscillation",
-     "p": 0.00031
+     "p": 0.00031,
+     "aliases": [
+      "Driven oscillation"
+     ]
     }
    ],
    "decoys": [
@@ -2206,7 +2861,10 @@
     },
     {
      "main": "Planet you're on",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Planet"
+     ]
     },
     {
      "main": "Altitude",
@@ -2214,11 +2872,17 @@
     },
     {
      "main": "String length",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Length of string"
+     ]
     },
     {
      "main": "Bob mass",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Mass of bob"
+     ]
     },
     {
      "main": "Small-angle approximation",
@@ -2226,11 +2890,17 @@
     },
     {
      "main": "Air resistance",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Drag"
+     ]
     },
     {
      "main": "Friction at the pivot",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Pivot friction"
+     ]
     },
     {
      "main": "Square root of length over g",
@@ -2254,11 +2924,17 @@
     },
     {
      "main": "Elevator acceleration",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Elevator"
+     ]
     },
     {
      "main": "Moon gravity",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Moon"
+     ]
     }
    ],
    "decoys": [
@@ -2289,11 +2965,17 @@
     },
     {
      "main": "Float",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Floating"
+     ]
     },
     {
      "main": "Sink",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Sinking"
+     ]
     },
     {
      "main": "Archimedes' principle",
@@ -2325,7 +3007,11 @@
     },
     {
      "main": "Atmospheric pressure",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Air pressure",
+      "Barometric pressure"
+     ]
     },
     {
      "main": "Viscosity",
@@ -2333,27 +3019,46 @@
     },
     {
      "main": "Continuity equation",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Equation of continuity",
+      "Continuity"
+     ]
     },
     {
      "main": "Gauge pressure",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Gauge"
+     ]
     },
     {
      "main": "Absolute pressure",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Absolute"
+     ]
     },
     {
      "main": "Hydrostatic pressure",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Fluid pressure"
+     ]
     },
     {
      "main": "Volume flow rate",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Flow rate"
+     ]
     },
     {
      "main": "Specific gravity",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Relative density"
+     ]
     },
     {
      "main": "Apparent weight",
@@ -2361,15 +3066,25 @@
     },
     {
      "main": "Torricelli's theorem",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Torricelli's law",
+      "Torricelli"
+     ]
     },
     {
      "main": "Laminar flow",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Laminar"
+     ]
     },
     {
      "main": "Turbulent flow",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Turbulence"
+     ]
     },
     {
      "main": "Ideal fluid",
@@ -2408,11 +3123,18 @@
     },
     {
      "main": "Hot air balloon",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Balloon"
+     ]
     },
     {
      "main": "Life jacket",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Life vest",
+      "Life preserver"
+     ]
     },
     {
      "main": "Hydraulic lift",
@@ -2420,11 +3142,18 @@
     },
     {
      "main": "Airplane wing",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Wing",
+      "Airfoil"
+     ]
     },
     {
      "main": "Straw",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Drinking straw"
+     ]
     },
     {
      "main": "Syringe",
@@ -2443,7 +3172,10 @@
     },
     {
      "main": "Scuba diving",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Scuba"
+     ]
     },
     {
      "main": "Barometer",
@@ -2455,7 +3187,10 @@
     },
     {
      "main": "Hydraulic jack",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Car jack"
+     ]
     },
     {
      "main": "Water tower",
@@ -2463,15 +3198,25 @@
     },
     {
      "main": "Ballast tanks",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Ballast"
+     ]
     },
     {
      "main": "Venturi meter",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Venturi"
+     ]
     },
     {
      "main": "Perfume atomizer",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Atomizer",
+      "Spray bottle"
+     ]
     },
     {
      "main": "Carburetor",
@@ -2487,15 +3232,24 @@
     },
     {
      "main": "Fish swim bladder",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Swim bladder"
+     ]
     },
     {
      "main": "Ear popping",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Ears popping"
+     ]
     },
     {
      "main": "Suction cup",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Suction cups"
+     ]
     }
    ],
    "decoys": [
@@ -2527,11 +3281,18 @@
     },
     {
      "main": "Crest",
-     "p": 0.086
+     "p": 0.086,
+     "aliases": [
+      "Crests",
+      "Peak"
+     ]
     },
     {
      "main": "Trough",
-     "p": 0.074
+     "p": 0.074,
+     "aliases": [
+      "Troughs"
+     ]
     },
     {
      "main": "Period",
@@ -2539,7 +3300,10 @@
     },
     {
      "main": "Wave speed",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Velocity"
+     ]
     },
     {
      "main": "Compression",
@@ -2547,7 +3311,10 @@
     },
     {
      "main": "Rarefaction",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Rarefactions"
+     ]
     },
     {
      "main": "Medium",
@@ -2563,11 +3330,17 @@
     },
     {
      "main": "Node",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Nodes"
+     ]
     },
     {
      "main": "Antinode",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Antinodes"
+     ]
     },
     {
      "main": "Wavefront",
@@ -2587,15 +3360,25 @@
     },
     {
      "main": "Polarization",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Polarisation"
+     ]
     },
     {
      "main": "Transverse",
-     "p": 0.00062
+     "p": 0.00062,
+     "aliases": [
+      "Transverse wave"
+     ]
     },
     {
      "main": "Longitudinal",
-     "p": 0.00054
+     "p": 0.00054,
+     "aliases": [
+      "Longitudinal wave",
+      "Compressional"
+     ]
     },
     {
      "main": "Superposition",
@@ -2603,11 +3386,17 @@
     },
     {
      "main": "Standing wave",
-     "p": 0.00041
+     "p": 0.00041,
+     "aliases": [
+      "Standing waves"
+     ]
     },
     {
      "main": "Harmonic",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Harmonics"
+     ]
     }
    ],
    "decoys": [
@@ -2623,11 +3412,19 @@
    "answers": [
     {
      "main": "Sound wave",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Sound waves",
+      "Sound"
+     ]
     },
     {
      "main": "Light wave",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Light waves",
+      "Light"
+     ]
     },
     {
      "main": "Reflection",
@@ -2639,23 +3436,40 @@
     },
     {
      "main": "Echo",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Echoes"
+     ]
     },
     {
      "main": "Transverse wave",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Transverse"
+     ]
     },
     {
      "main": "Longitudinal wave",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Longitudinal",
+      "Compression wave"
+     ]
     },
     {
      "main": "Mechanical wave",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Mechanical"
+     ]
     },
     {
      "main": "Electromagnetic wave",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "EM wave",
+      "Electromagnetic"
+     ]
     },
     {
      "main": "Diffraction",
@@ -2667,7 +3481,10 @@
     },
     {
      "main": "Standing wave",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Stationary wave"
+     ]
     },
     {
      "main": "Surface wave",
@@ -2675,27 +3492,47 @@
     },
     {
      "main": "Seismic wave",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Earthquake wave",
+      "Seismic"
+     ]
     },
     {
      "main": "P wave",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Primary wave"
+     ]
     },
     {
      "main": "S wave",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Secondary wave"
+     ]
     },
     {
      "main": "Constructive interference",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Constructive"
+     ]
     },
     {
      "main": "Destructive interference",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Destructive"
+     ]
     },
     {
      "main": "Doppler effect",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Doppler shift",
+      "Doppler"
+     ]
     },
     {
      "main": "Beats",
@@ -2750,7 +3587,11 @@
     },
     {
      "main": "Decibel",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Decibels",
+      "dB"
+     ]
     },
     {
      "main": "Frequency",
@@ -2762,15 +3603,24 @@
     },
     {
      "main": "Sonic boom",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Sonic booms"
+     ]
     },
     {
      "main": "Ultrasound",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Ultrasonic"
+     ]
     },
     {
      "main": "Infrasound",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Infrasonic"
+     ]
     },
     {
      "main": "Resonance",
@@ -2778,7 +3628,10 @@
     },
     {
      "main": "Speed of sound",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "343 m/s"
+     ]
     },
     {
      "main": "Vibration",
@@ -2786,7 +3639,11 @@
     },
     {
      "main": "Timbre",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Tone quality",
+      "Tone color"
+     ]
     },
     {
      "main": "Beats",
@@ -2794,19 +3651,32 @@
     },
     {
      "main": "Harmonics",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Harmonic"
+     ]
     },
     {
      "main": "Overtone",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Overtones"
+     ]
     },
     {
      "main": "Fundamental frequency",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Fundamental",
+      "First harmonic"
+     ]
     },
     {
      "main": "Intensity level",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Sound intensity"
+     ]
     },
     {
      "main": "Sound barrier",
@@ -2814,7 +3684,10 @@
     },
     {
      "main": "Mach number",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Mach"
+     ]
     },
     {
      "main": "Acoustics",
@@ -2826,11 +3699,17 @@
     },
     {
      "main": "Open pipe",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Open tube"
+     ]
     },
     {
      "main": "Closed pipe",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Closed tube"
+     ]
     },
     {
      "main": "Node",
@@ -2858,11 +3737,17 @@
     },
     {
      "main": "Resistor",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Resistors"
+     ]
     },
     {
      "main": "Wire",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Wires"
+     ]
     },
     {
      "main": "Switch",
@@ -2870,11 +3755,19 @@
     },
     {
      "main": "Light bulb",
-     "p": 0.078
+     "p": 0.078,
+     "aliases": [
+      "Bulb",
+      "Lamp"
+     ]
     },
     {
      "main": "Current",
-     "p": 0.067
+     "p": 0.067,
+     "aliases": [
+      "Electric current",
+      "Amperage"
+     ]
     },
     {
      "main": "Voltage",
@@ -2898,11 +3791,17 @@
     },
     {
      "main": "Series circuit",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Series"
+     ]
     },
     {
      "main": "Parallel circuit",
-     "p": 0.019
+     "p": 0.019,
+     "aliases": [
+      "Parallel"
+     ]
     },
     {
      "main": "Fuse",
@@ -2910,15 +3809,28 @@
     },
     {
      "main": "Kirchhoff's junction rule",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Junction rule",
+      "Kirchhoff's current law",
+      "KCL"
+     ]
     },
     {
      "main": "Kirchhoff's loop rule",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Loop rule",
+      "Kirchhoff's voltage law",
+      "KVL"
+     ]
     },
     {
      "main": "Equivalent resistance",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Total resistance"
+     ]
     },
     {
      "main": "Internal resistance",
@@ -2926,19 +3838,32 @@
     },
     {
      "main": "EMF",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Electromotive force"
+     ]
     },
     {
      "main": "Circuit breaker",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Breaker"
+     ]
     },
     {
      "main": "Ground",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Grounding",
+      "Earth"
+     ]
     },
     {
      "main": "Short circuit",
-     "p": 0.00065
+     "p": 0.00065,
+     "aliases": [
+      "Short"
+     ]
     },
     {
      "main": "Power dissipated",
@@ -2990,7 +3915,10 @@
     },
     {
      "main": "Aluminum",
-     "p": 0.086
+     "p": 0.086,
+     "aliases": [
+      "Aluminium"
+     ]
     },
     {
      "main": "Silver",
@@ -3014,7 +3942,10 @@
     },
     {
      "main": "Graphite",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Carbon"
+     ]
     },
     {
      "main": "Steel",
@@ -3030,7 +3961,10 @@
     },
     {
      "main": "Teflon",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "PTFE"
+     ]
     },
     {
      "main": "Mercury",
@@ -3038,7 +3972,10 @@
     },
     {
      "main": "Distilled water",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Pure water"
+     ]
     },
     {
      "main": "Air",
@@ -3050,7 +3987,10 @@
     },
     {
      "main": "Ceramic",
-     "p": 0.00054
+     "p": 0.00054,
+     "aliases": [
+      "Ceramics"
+     ]
     },
     {
      "main": "Paper",
@@ -3058,7 +3998,10 @@
     },
     {
      "main": "Styrofoam",
-     "p": 0.00041
+     "p": 0.00041,
+     "aliases": [
+      "Polystyrene"
+     ]
     },
     {
      "main": "Platinum",
@@ -3164,7 +4107,8 @@
     {
      "main": "Christiaan Huygens",
      "aliases": [
-      "Huygens"
+      "Huygens",
+      "Christian Huygens"
      ],
      "p": 0.002
     },
@@ -3290,11 +4234,17 @@
     },
     {
      "main": "Kinetic energy",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "KE"
+     ]
     },
     {
      "main": "Potential energy",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "PE"
+     ]
     },
     {
      "main": "Tension",
@@ -3310,7 +4260,10 @@
     },
     {
      "main": "Electric power",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Electrical power"
+     ]
     },
     {
      "main": "Normal force",
@@ -3334,7 +4287,10 @@
     },
     {
      "main": "Buoyant force",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Buoyancy"
+     ]
     },
     {
      "main": "Mechanical energy",
@@ -3342,7 +4298,10 @@
     },
     {
      "main": "Thermal energy",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Heat energy"
+     ]
     },
     {
      "main": "Radiant power",
@@ -3358,7 +4317,10 @@
     },
     {
      "main": "Rate of energy transfer",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Rate of energy"
+     ]
     }
    ],
    "decoys": [
@@ -3396,7 +4358,10 @@
     },
     {
      "main": "Thermometer",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Temperature probe"
+     ]
     },
     {
      "main": "Protractor",
@@ -3405,7 +4370,9 @@
     {
      "main": "Spring scale",
      "aliases": [
-      "force meter"
+      "force meter",
+      "Newton meter",
+      "Spring balance"
      ],
      "p": 0.039
     },
@@ -3418,7 +4385,10 @@
     },
     {
      "main": "Photogate",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Light gate"
+     ]
     },
     {
      "main": "Force sensor",
@@ -3426,7 +4396,10 @@
     },
     {
      "main": "Multimeter",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Digital multimeter"
+     ]
     },
     {
      "main": "Caliper",
@@ -3445,7 +4418,10 @@
     },
     {
      "main": "Micrometer",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Micrometer screw gauge"
+     ]
     },
     {
      "main": "Accelerometer",
@@ -3453,7 +4429,11 @@
     },
     {
      "main": "Ticker tape timer",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Ticker timer",
+      "Ticker tape"
+     ]
     },
     {
      "main": "Air track",
@@ -3461,7 +4441,11 @@
     },
     {
      "main": "Dynamics cart",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Cart",
+      "Lab cart"
+     ]
     },
     {
      "main": "Oscilloscope",
@@ -3469,7 +4453,10 @@
     },
     {
      "main": "Strobe light",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Strobe"
+     ]
     },
     {
      "main": "High-speed camera",
@@ -3485,7 +4472,10 @@
     },
     {
      "main": "Sound level meter",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Decibel meter"
+     ]
     },
     {
      "main": "Tachometer",
@@ -3524,19 +4514,31 @@
     },
     {
      "main": "Measurement error",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Measurement errors"
+     ]
     },
     {
      "main": "Parallax",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Parallax error"
+     ]
     },
     {
      "main": "Random error",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Random errors"
+     ]
     },
     {
      "main": "Systematic error",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Systematic errors"
+     ]
     },
     {
      "main": "Uncalibrated equipment",
@@ -3551,7 +4553,10 @@
     },
     {
      "main": "Zero error",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Zero offset"
+     ]
     },
     {
      "main": "Instrument precision",
@@ -3562,11 +4567,17 @@
     },
     {
      "main": "Energy lost to sound",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Sound"
+     ]
     },
     {
      "main": "Energy lost to heat",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Heat loss"
+     ]
     },
     {
      "main": "String stretch",
@@ -3578,15 +4589,25 @@
     },
     {
      "main": "Not level surface",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Uneven surface",
+      "Unlevel surface"
+     ]
     },
     {
      "main": "Massless string assumption",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Massless string"
+     ]
     },
     {
      "main": "Uncertainty",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Measurement uncertainty"
+     ]
     },
     {
      "main": "Sample size",
@@ -3594,11 +4615,18 @@
     },
     {
      "main": "Timing delay",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Timing error"
+     ]
     },
     {
      "main": "Drafts",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Draft",
+      "Wind"
+     ]
     }
    ],
    "decoys": [
@@ -3665,7 +4693,10 @@
     },
     {
      "main": "Color charge",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Colour charge"
+     ]
     },
     {
      "main": "Strangeness",
@@ -3698,7 +4729,10 @@
     },
     {
      "main": "Football",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "American football"
+     ]
     },
     {
      "main": "Basketball",
@@ -3714,7 +4748,10 @@
     },
     {
      "main": "Water from a hose",
-     "p": 0.072
+     "p": 0.072,
+     "aliases": [
+      "Hose water"
+     ]
     },
     {
      "main": "Golf ball",
@@ -3730,7 +4767,10 @@
     },
     {
      "main": "Soccer ball",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Soccer"
+     ]
     },
     {
      "main": "Tennis ball",
@@ -3738,11 +4778,17 @@
     },
     {
      "main": "Long jumper",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Long jump"
+     ]
     },
     {
      "main": "Paper airplane",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Paper plane"
+     ]
     },
     {
      "main": "Discus",
@@ -3750,27 +4796,45 @@
     },
     {
      "main": "Hammer throw",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Hammer"
+     ]
     },
     {
      "main": "Water balloon",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Water balloons"
+     ]
     },
     {
      "main": "Trebuchet stone",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Trebuchet"
+     ]
     },
     {
      "main": "Fireworks shell",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Firework"
+     ]
     },
     {
      "main": "Skateboarder off a ramp",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Skateboarder"
+     ]
     },
     {
      "main": "Ski jumper",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Ski jump"
+     ]
     },
     {
      "main": "Dart",
@@ -3778,11 +4842,17 @@
     },
     {
      "main": "Frisbee",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Flying disc"
+     ]
     },
     {
      "main": "Stunt motorcycle",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Motorcycle jump"
+     ]
     },
     {
      "main": "Bullet",
@@ -3794,7 +4864,10 @@
     },
     {
      "main": "Volleyball serve",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Volleyball"
+     ]
     }
    ],
    "decoys": [
@@ -3811,14 +4884,18 @@
     {
      "main": "Position-time graph",
      "aliases": [
-      "position vs time"
+      "position vs time",
+      "Position vs. time graph",
+      "x-t graph"
      ],
      "p": 0.2
     },
     {
      "main": "Velocity-time graph",
      "aliases": [
-      "velocity vs time"
+      "velocity vs time",
+      "Velocity vs. time graph",
+      "v-t graph"
      ],
      "p": 0.17
     },
@@ -3828,11 +4905,18 @@
     },
     {
      "main": "Area under the curve",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Area"
+     ]
     },
     {
      "main": "Acceleration-time graph",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Acceleration vs time",
+      "a-t graph"
+     ]
     },
     {
      "main": "Displacement",
@@ -3848,7 +4932,10 @@
     },
     {
      "main": "Distance-time graph",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Distance vs time"
+     ]
     },
     {
      "main": "Instantaneous velocity",
@@ -3884,15 +4971,25 @@
     },
     {
      "main": "Force-time graph",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Force vs time"
+     ]
     },
     {
      "main": "Force-position graph",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Force vs position",
+      "Force-displacement graph"
+     ]
     },
     {
      "main": "Best-fit line",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Line of best fit"
+     ]
     }
    ],
    "decoys": [
@@ -3912,7 +5009,11 @@
     },
     {
      "main": "Figure skating",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Ice skating",
+      "Spinning skater"
+     ]
     },
     {
      "main": "Skiing",
@@ -3940,7 +5041,10 @@
     },
     {
      "main": "Ski jumping",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Ski jump"
+     ]
     },
     {
      "main": "Cycling",
@@ -3948,7 +5052,10 @@
     },
     {
      "main": "Bobsled",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Bobsleigh"
+     ]
     },
     {
      "main": "Archery",
@@ -3992,7 +5099,11 @@
     },
     {
      "main": "Snowboarding halfpipe",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Halfpipe",
+      "Snowboarding"
+     ]
     },
     {
      "main": "Weightlifting",
@@ -4000,11 +5111,18 @@
     },
     {
      "main": "Sprinting",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Sprint",
+      "Running"
+     ]
     },
     {
      "main": "Rock climbing",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Climbing"
+     ]
     }
    ],
    "decoys": [
@@ -4024,11 +5142,18 @@
     },
     {
      "main": "Ferris wheel",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Big wheel"
+     ]
     },
     {
      "main": "Bumper cars",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Dodgems",
+      "Bumper car"
+     ]
     },
     {
      "main": "Drop tower",
@@ -4050,7 +5175,10 @@
     },
     {
      "main": "Pirate ship ride",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Pirate ship"
+     ]
     },
     {
      "main": "Carousel",
@@ -4065,7 +5193,10 @@
     },
     {
      "main": "Log flume",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Log ride"
+     ]
     },
     {
      "main": "Zipline",
@@ -4077,7 +5208,10 @@
     },
     {
      "main": "Launch coaster",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Launched coaster"
+     ]
     },
     {
      "main": "Gravitron",
@@ -4085,7 +5219,10 @@
     },
     {
      "main": "Teacups",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Spinning teacups"
+     ]
     },
     {
      "main": "Tilt-A-Whirl",
@@ -4101,23 +5238,38 @@
     },
     {
      "main": "Slingshot ride",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Slingshot"
+     ]
     },
     {
      "main": "Airtime hill",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Camelback"
+     ]
     },
     {
      "main": "Clothoid loop",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Clothoid"
+     ]
     },
     {
      "main": "Magnetic brakes",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Eddy current brakes"
+     ]
     },
     {
      "main": "Chain lift",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Lift hill"
+     ]
     }
    ],
    "decoys": [
@@ -4165,19 +5317,33 @@
     },
     {
      "main": "Melting point",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Melting"
+     ]
     },
     {
      "main": "Boiling point",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Boiling"
+     ]
     },
     {
      "main": "Conductivity",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Electrical conductivity",
+      "Thermal conductivity"
+     ]
     },
     {
      "main": "Young's modulus",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Elastic modulus",
+      "Modulus of elasticity"
+     ]
     },
     {
      "main": "Tensile strength",
@@ -4201,11 +5367,17 @@
     },
     {
      "main": "Specific heat",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Specific heat capacity"
+     ]
     },
     {
      "main": "Thermal expansion",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Expansion"
+     ]
     },
     {
      "main": "Compressibility",
@@ -4225,7 +5397,10 @@
     },
     {
      "main": "Yield point",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Yield strength"
+     ]
     }
    ],
    "decoys": [
@@ -4241,59 +5416,111 @@
    "answers": [
     {
      "main": "Meter",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Metre"
+     ]
     },
     {
      "main": "Kilogram",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "kg"
+     ]
     },
     {
      "main": "Second",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Sec"
+     ]
     },
     {
      "main": "Inch",
-     "p": 0.091
+     "p": 0.091,
+     "aliases": [
+      "Inches"
+     ]
     },
     {
      "main": "Foot",
-     "p": 0.078
+     "p": 0.078,
+     "aliases": [
+      "Feet",
+      "ft"
+     ]
     },
     {
      "main": "Pound",
-     "p": 0.067
+     "p": 0.067,
+     "aliases": [
+      "Pounds",
+      "lb",
+      "lbs"
+     ]
     },
     {
      "main": "Minute",
-     "p": 0.058
+     "p": 0.058,
+     "aliases": [
+      "Minutes",
+      "min"
+     ]
     },
     {
      "main": "Centimeter",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Centimetre",
+      "cm"
+     ]
     },
     {
      "main": "Millimeter",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Millimetre",
+      "mm"
+     ]
     },
     {
      "main": "Kilometer",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Kilometre",
+      "km"
+     ]
     },
     {
      "main": "Gram",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Grams"
+     ]
     },
     {
      "main": "Mile",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Miles",
+      "mi"
+     ]
     },
     {
      "main": "Hour",
-     "p": 0.019
+     "p": 0.019,
+     "aliases": [
+      "Hours",
+      "hr"
+     ]
     },
     {
      "main": "Yard",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Yards",
+      "yd"
+     ]
     },
     {
      "main": "Micrometer",
@@ -4304,23 +5531,37 @@
     },
     {
      "main": "Nanometer",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Nanometre",
+      "nm"
+     ]
     },
     {
      "main": "Light-year",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "ly"
+     ]
     },
     {
      "main": "Astronomical unit",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "AU"
+     ]
     },
     {
      "main": "Parsec",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "pc"
+     ]
     },
     {
      "main": "Angstrom",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": []
     },
     {
      "main": "Slug",
@@ -4335,15 +5576,25 @@
     },
     {
      "main": "Ounce",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Ounces",
+      "oz"
+     ]
     },
     {
      "main": "Nautical mile",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Nautical miles"
+     ]
     },
     {
      "main": "Millisecond",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "ms"
+     ]
     },
     {
      "main": "Microsecond",
@@ -4351,7 +5602,11 @@
     },
     {
      "main": "Atomic mass unit",
-     "p": 0.00032
+     "p": 0.00032,
+     "aliases": [
+      "amu",
+      "Dalton"
+     ]
     },
     {
      "main": "Fortnight",
@@ -4372,11 +5627,13 @@
    "answers": [
     {
      "main": "Kilo",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": []
     },
     {
      "main": "Centi",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": []
     },
     {
      "main": "Milli",
@@ -4384,35 +5641,43 @@
     },
     {
      "main": "Mega",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": []
     },
     {
      "main": "Micro",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": []
     },
     {
      "main": "Nano",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": []
     },
     {
      "main": "Giga",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": []
     },
     {
      "main": "Deci",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": []
     },
     {
      "main": "Tera",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": []
     },
     {
      "main": "Pico",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": []
     },
     {
      "main": "Femto",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": []
     },
     {
      "main": "Atto",
@@ -4420,7 +5685,8 @@
     },
     {
      "main": "Hecto",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": []
     },
     {
      "main": "Deca",
@@ -4435,7 +5701,8 @@
     },
     {
      "main": "Exa",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": []
     },
     {
      "main": "Zetta",
@@ -4475,7 +5742,10 @@
    "answers": [
     {
      "main": "Moon",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Luna"
+     ]
     },
     {
      "main": "Mars",
@@ -4507,7 +5777,10 @@
     },
     {
      "main": "Pluto",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Dwarf planet Pluto"
+     ]
     },
     {
      "main": "Titan",
@@ -4571,7 +5844,10 @@
    "answers": [
     {
      "main": "Linear motion",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Straight-line motion"
+     ]
     },
     {
      "main": "Circular motion",
@@ -4579,11 +5855,17 @@
     },
     {
      "main": "Projectile motion",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Projectile"
+     ]
     },
     {
      "main": "Rotational motion",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Rotation"
+     ]
     },
     {
      "main": "Free fall",
@@ -4591,23 +5873,38 @@
     },
     {
      "main": "Oscillatory motion",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Oscillation"
+     ]
     },
     {
      "main": "Periodic motion",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Periodic"
+     ]
     },
     {
      "main": "Uniform motion",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Constant velocity"
+     ]
     },
     {
      "main": "Accelerated motion",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Acceleration"
+     ]
     },
     {
      "main": "Translational motion",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Translation"
+     ]
     },
     {
      "main": "Rolling",
@@ -4615,7 +5912,10 @@
     },
     {
      "main": "Simple harmonic motion",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "SHM"
+     ]
     },
     {
      "main": "Random motion",
@@ -4634,7 +5934,10 @@
     },
     {
      "main": "Orbital motion",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Orbit"
+     ]
     },
     {
      "main": "Spinning",
@@ -4642,7 +5945,10 @@
     },
     {
      "main": "Vibrational motion",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Vibration"
+     ]
     },
     {
      "main": "Precession",
@@ -4670,11 +5976,18 @@
    "answers": [
     {
      "main": "Spring",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Springs"
+     ]
     },
     {
      "main": "Rubber band",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Elastic band",
+      "Rubber bands"
+     ]
     },
     {
      "main": "Trampoline",
@@ -4705,11 +6018,17 @@
     },
     {
      "main": "Diving board",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Springboard"
+     ]
     },
     {
      "main": "Pole vault pole",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Pole vault"
+     ]
     },
     {
      "main": "Watch spring",
@@ -4731,7 +6050,10 @@
     },
     {
      "main": "Car suspension",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Suspension"
+     ]
     },
     {
      "main": "Compressed air",
@@ -4739,7 +6061,10 @@
     },
     {
      "main": "Tennis racket strings",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Tennis racket"
+     ]
     },
     {
      "main": "Golf ball",
@@ -4747,11 +6072,17 @@
     },
     {
      "main": "Mattress springs",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Mattress"
+     ]
     },
     {
      "main": "Garage door spring",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Garage door"
+     ]
     },
     {
      "main": "Wind-up toy",
@@ -4759,7 +6090,10 @@
     },
     {
      "main": "Retractable pen",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Pen spring"
+     ]
     }
    ],
    "decoys": [
@@ -4794,11 +6128,17 @@
     },
     {
      "main": "Pascal's principle",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Pascal's law"
+     ]
     },
     {
      "main": "Bernoulli's principle",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Bernoulli principle"
+     ]
     },
     {
      "main": "Kepler's laws",
@@ -4814,7 +6154,10 @@
     },
     {
      "main": "Kirchhoff's rules",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Kirchhoff's laws"
+     ]
     },
     {
      "main": "Faraday's law",
@@ -4833,7 +6176,10 @@
     },
     {
      "main": "Gauss's law",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Gauss' law"
+     ]
     },
     {
      "main": "Boyle's law",
@@ -4841,7 +6187,10 @@
     },
     {
      "main": "Charles's law",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Charles' law"
+     ]
     },
     {
      "main": "Doppler effect",
@@ -4857,7 +6206,10 @@
     },
     {
      "main": "Wien's law",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Wien's displacement law"
+     ]
     },
     {
      "main": "Planck's law",
@@ -4865,11 +6217,17 @@
     },
     {
      "main": "Heisenberg uncertainty principle",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Uncertainty principle"
+     ]
     },
     {
      "main": "Pauli exclusion principle",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Exclusion principle"
+     ]
     }
    ],
    "decoys": [
@@ -4889,7 +6247,10 @@
     },
     {
      "main": "Air resistance",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Drag"
+     ]
     },
     {
      "main": "Wind",
@@ -4906,13 +6267,17 @@
     {
      "main": "Streamlining",
      "aliases": [
-      "streamlined shape"
+      "streamlined shape",
+      "Aerodynamics"
      ],
      "p": 0.042
     },
     {
      "main": "Surface area",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Larger surface area"
+     ]
     },
     {
      "main": "Drag coefficient",
@@ -4920,7 +6285,11 @@
     },
     {
      "main": "Skydiving position",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Spread eagle",
+      "Belly-to-earth position"
+     ]
     },
     {
      "main": "Wingsuit",
@@ -4928,11 +6297,17 @@
     },
     {
      "main": "Drogue chute",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Drogue parachute"
+     ]
     },
     {
      "main": "Dimples on a golf ball",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Golf ball dimples"
+     ]
     },
     {
      "main": "Aerodynamic fairing",
@@ -4952,7 +6327,10 @@
     },
     {
      "main": "Dandelion seed",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Dandelion"
+     ]
     },
     {
      "main": "Maple seed",
@@ -5007,11 +6385,17 @@
     },
     {
      "main": "Thermal equilibrium",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Equilibrium"
+     ]
     },
     {
      "main": "Insulator",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Insulation"
+     ]
     },
     {
      "main": "Conductor",
@@ -5019,7 +6403,10 @@
     },
     {
      "main": "Specific heat",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Specific heat capacity"
+     ]
     },
     {
      "main": "Thermal expansion",
@@ -5031,7 +6418,11 @@
     },
     {
      "main": "Latent heat",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Heat of fusion",
+      "Heat of vaporization"
+     ]
     },
     {
      "main": "Thermal conductivity",
@@ -5047,11 +6438,17 @@
     },
     {
      "main": "Zeroth law of thermodynamics",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Zeroth law"
+     ]
     },
     {
      "main": "First law of thermodynamics",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "First law"
+     ]
     },
     {
      "main": "Entropy",
@@ -5075,7 +6472,10 @@
     },
     {
      "main": "Convection current",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Convection currents"
+     ]
     },
     {
      "main": "Heat sink",
@@ -5106,47 +6506,80 @@
     },
     {
      "main": "Parked car",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Car parked"
+     ]
     },
     {
      "main": "Person standing still",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Standing person"
+     ]
     },
     {
      "main": "Car at constant velocity",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Car at constant speed"
+     ]
     },
     {
      "main": "Skydiver at terminal velocity",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Terminal velocity"
+     ]
     },
     {
      "main": "Balanced seesaw",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Seesaw"
+     ]
     },
     {
      "main": "Tug of war tie",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Tug of war"
+     ]
     },
     {
      "main": "Floating boat",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Boat floating"
+     ]
     },
     {
      "main": "Elevator moving at constant speed",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Elevator"
+     ]
     },
     {
      "main": "Traffic light hanging from cables",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Traffic light"
+     ]
     },
     {
      "main": "Ladder leaning on a wall",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Ladder"
+     ]
     },
     {
      "main": "Mobile sculpture",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Mobile"
+     ]
     },
     {
      "main": "Bridge",
@@ -5154,11 +6587,17 @@
     },
     {
      "main": "Crane holding a load",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Crane"
+     ]
     },
     {
      "main": "Plane in level flight at constant speed",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Plane at cruising altitude"
+     ]
     },
     {
      "main": "Bookshelf",
@@ -5206,11 +6645,17 @@
     },
     {
      "main": "Linear mass density",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Mass per unit length"
+     ]
     },
     {
      "main": "Depth of water",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Water depth"
+     ]
     },
     {
      "main": "Bulk modulus",
@@ -5218,7 +6663,10 @@
     },
     {
      "main": "Index of refraction",
-     "p": 0.0022
+     "p": 0.0022,
+     "aliases": [
+      "Refractive index"
+     ]
     },
     {
      "main": "Humidity",
@@ -5238,7 +6686,10 @@
     },
     {
      "main": "Phase of matter",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "State of matter"
+     ]
     },
     {
      "main": "String thickness",
@@ -5263,7 +6714,8 @@
     {
      "main": "Visible light",
      "aliases": [
-      "light"
+      "light",
+      "Visible"
      ],
      "p": 0.18
     },
@@ -5276,11 +6728,17 @@
     },
     {
      "main": "Radio waves",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Radio"
+     ]
     },
     {
      "main": "Microwaves",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Microwave"
+     ]
     },
     {
      "main": "Ultraviolet",
@@ -5298,7 +6756,11 @@
     },
     {
      "main": "Gamma rays",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Gamma",
+      "Gamma radiation"
+     ]
     },
     {
      "main": "Red light",
@@ -5354,15 +6816,24 @@
     },
     {
      "main": "FM radio",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "FM"
+     ]
     },
     {
      "main": "AM radio",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "AM"
+     ]
     },
     {
      "main": "Cosmic microwave background",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "CMB"
+     ]
     }
    ],
    "decoys": [
@@ -5382,15 +6853,24 @@
     },
     {
      "main": "Static electricity",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Static"
+     ]
     },
     {
      "main": "Positive",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Positive charge"
+     ]
     },
     {
      "main": "Negative",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Negative charge"
+     ]
     },
     {
      "main": "Coulomb",
@@ -5410,19 +6890,31 @@
     },
     {
      "main": "Electroscope",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Gold leaf electroscope"
+     ]
     },
     {
      "main": "Grounding",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Earthing"
+     ]
     },
     {
      "main": "Attraction",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Attract"
+     ]
     },
     {
      "main": "Repulsion",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Repel"
+     ]
     },
     {
      "main": "Charging by friction",
@@ -5433,11 +6925,18 @@
     },
     {
      "main": "Van de Graaff generator",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Van de Graaff",
+      "Van de Graff generator"
+     ]
     },
     {
      "main": "Elementary charge",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Charge of an electron"
+     ]
     },
     {
      "main": "Coulomb's law",
@@ -5445,19 +6944,31 @@
     },
     {
      "main": "Electric field lines",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Field lines"
+     ]
     },
     {
      "main": "Conservation of charge",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Charge conservation"
+     ]
     },
     {
      "main": "Lightning rod",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Lightning conductor"
+     ]
     },
     {
      "main": "Faraday cage",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Faraday shield"
+     ]
     },
     {
      "main": "Insulator",
@@ -5496,19 +7007,32 @@
     },
     {
      "main": "Push it",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Push"
+     ]
     },
     {
      "main": "Drop it",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Drop"
+     ]
     },
     {
      "main": "Increase mass",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "More mass"
+     ]
     },
     {
      "main": "Do positive work",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Positive work",
+      "Work"
+     ]
     },
     {
      "main": "Apply a force",
@@ -5516,11 +7040,17 @@
     },
     {
      "main": "Roll it down a ramp",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Ramp"
+     ]
     },
     {
      "main": "Release a spring",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Spring"
+     ]
     },
     {
      "main": "Gravity",
@@ -5528,11 +7058,17 @@
     },
     {
      "main": "Convert potential energy",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Potential energy"
+     ]
     },
     {
      "main": "Double speed",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Double the speed"
+     ]
     },
     {
      "main": "Engine thrust",
@@ -5552,7 +7088,10 @@
     },
     {
      "main": "Downhill slope",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Downhill"
+     ]
     },
     {
      "main": "Slingshot effect",
@@ -5560,7 +7099,10 @@
     },
     {
      "main": "Gravitational assist",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Gravity assist"
+     ]
     },
     {
      "main": "Tailwind",
