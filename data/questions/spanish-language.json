@@ -12,20 +12,26 @@
     {
      "main": "Madre",
      "aliases": [
-      "mamá"
+      "mamá",
+      "Mami",
+      "Mamita"
      ],
      "p": 0.15
     },
     {
      "main": "Padre",
      "aliases": [
-      "papá"
+      "papá",
+      "Papi"
      ],
      "p": 0.13
     },
     {
      "main": "Hermano",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Hermanos"
+     ]
     },
     {
      "main": "Hermana",
@@ -33,15 +39,25 @@
     },
     {
      "main": "Abuelo",
-     "p": 0.082
+     "p": 0.082,
+     "aliases": [
+      "Abuelito",
+      "Abuelos"
+     ]
     },
     {
      "main": "Abuela",
-     "p": 0.071
+     "p": 0.071,
+     "aliases": [
+      "Abuelita"
+     ]
     },
     {
      "main": "Hijo",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Hijos"
+     ]
     },
     {
      "main": "Hija",
@@ -49,7 +65,10 @@
     },
     {
      "main": "Tío",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Tios"
+     ]
     },
     {
      "main": "Tía",
@@ -57,7 +76,10 @@
     },
     {
      "main": "Primo",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Primos"
+     ]
     },
     {
      "main": "Prima",
@@ -65,11 +87,17 @@
     },
     {
      "main": "Esposo",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Marido"
+     ]
     },
     {
      "main": "Esposa",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Mujer"
+     ]
     },
     {
      "main": "Sobrino",
@@ -113,7 +141,10 @@
     },
     {
      "main": "Padrastro",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Padrastros"
+     ]
     },
     {
      "main": "Madrastra",
@@ -121,11 +152,19 @@
     },
     {
      "main": "Bisabuelo",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Bisabuela"
+     ]
     },
     {
      "main": "Gemelo",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Gemela",
+      "Mellizo",
+      "Mellizos"
+     ]
     },
     {
      "main": "Padrino",
@@ -169,11 +208,17 @@
     },
     {
      "main": "Taco",
-     "p": 0.065
+     "p": 0.065,
+     "aliases": [
+      "Tacos"
+     ]
     },
     {
      "main": "Huevo",
-     "p": 0.056
+     "p": 0.056,
+     "aliases": [
+      "Huevos"
+     ]
     },
     {
      "main": "Manzana",
@@ -181,15 +226,26 @@
     },
     {
      "main": "Carne",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Carne asada"
+     ]
     },
     {
      "main": "Pescado",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Pez"
+     ]
     },
     {
      "main": "Frijoles",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Frijol",
+      "Habichuelas",
+      "Judías"
+     ]
     },
     {
      "main": "Ensalada",
@@ -205,19 +261,32 @@
     },
     {
      "main": "Tortilla",
-     "p": 0.015
+     "p": 0.015,
+     "aliases": [
+      "Tortilla española",
+      "Tortilla de patatas"
+     ]
     },
     {
      "main": "Jamón",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Jamon serrano"
+     ]
     },
     {
      "main": "Empanada",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Empanadas"
+     ]
     },
     {
      "main": "Churros",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Churro"
+     ]
     },
     {
      "main": "Gazpacho",
@@ -225,23 +294,39 @@
     },
     {
      "main": "Tamales",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Tamal"
+     ]
     },
     {
      "main": "Mole",
-     "p": 0.00095
+     "p": 0.00095,
+     "aliases": [
+      "Mole poblano"
+     ]
     },
     {
      "main": "Arepa",
-     "p": 0.00083
+     "p": 0.00083,
+     "aliases": [
+      "Arepas"
+     ]
     },
     {
      "main": "Ceviche",
-     "p": 0.00072
+     "p": 0.00072,
+     "aliases": [
+      "Cebiche",
+      "Seviche"
+     ]
     },
     {
      "main": "Pupusa",
-     "p": 0.00062
+     "p": 0.00062,
+     "aliases": [
+      "Pupusas"
+     ]
     },
     {
      "main": "Flan",
@@ -253,11 +338,17 @@
     },
     {
      "main": "Mantequilla",
-     "p": 0.00041
+     "p": 0.00041,
+     "aliases": [
+      "Manteca"
+     ]
     },
     {
      "main": "Zanahoria",
-     "p": 0.00036
+     "p": 0.00036,
+     "aliases": [
+      "Zanahorias"
+     ]
     },
     {
      "main": "Cebolla",
@@ -265,15 +356,26 @@
     },
     {
      "main": "Fresa",
-     "p": 0.00027
+     "p": 0.00027,
+     "aliases": [
+      "Fresas",
+      "Frutilla"
+     ]
     },
     {
      "main": "Guisantes",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Arvejas",
+      "Chícharos"
+     ]
     },
     {
      "main": "Aguacate",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "Palta"
+     ]
     },
     {
      "main": "Lechuga",
@@ -281,7 +383,10 @@
     },
     {
      "main": "Uvas",
-     "p": 0.00016
+     "p": 0.00016,
+     "aliases": [
+      "Uva"
+     ]
     }
    ],
    "decoys": [
@@ -297,7 +402,10 @@
    "answers": [
     {
      "main": "Rojo",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Roja"
+     ]
     },
     {
      "main": "Azul",
@@ -309,24 +417,38 @@
     },
     {
      "main": "Amarillo",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Amarilla"
+     ]
     },
     {
      "main": "Negro",
-     "p": 0.088
+     "p": 0.088,
+     "aliases": [
+      "Negra"
+     ]
     },
     {
      "main": "Blanco",
-     "p": 0.076
+     "p": 0.076,
+     "aliases": [
+      "Blanca"
+     ]
     },
     {
      "main": "Morado",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Morada",
+      "Púrpura"
+     ]
     },
     {
      "main": "Rosado",
      "aliases": [
-      "rosa"
+      "rosa",
+      "Rosada"
      ],
      "p": 0.034
     },
@@ -344,7 +466,8 @@
     {
      "main": "Marrón",
      "aliases": [
-      "café"
+      "café",
+      "Pardo oscuro"
      ],
      "p": 0.024
     },
@@ -354,15 +477,25 @@
     },
     {
      "main": "Dorado",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Dorada"
+     ]
     },
     {
      "main": "Plateado",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Plateada"
+     ]
     },
     {
      "main": "Celeste",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Azul claro",
+      "Azul cielo"
+     ]
     },
     {
      "main": "Beige",
@@ -374,7 +507,10 @@
     },
     {
      "main": "Castaño",
-     "p": 0.00084
+     "p": 0.00084,
+     "aliases": [
+      "Castaña"
+     ]
     },
     {
      "main": "Granate",
@@ -382,7 +518,10 @@
     },
     {
      "main": "Azul marino",
-     "p": 0.00063
+     "p": 0.00063,
+     "aliases": [
+      "Marino"
+     ]
     },
     {
      "main": "Pardo",
@@ -422,15 +561,24 @@
     },
     {
      "main": "Mano",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Manos"
+     ]
     },
     {
      "main": "Pie",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Pies"
+     ]
     },
     {
      "main": "Ojo",
-     "p": 0.089
+     "p": 0.089,
+     "aliases": [
+      "Ojos"
+     ]
     },
     {
      "main": "Boca",
@@ -438,7 +586,10 @@
     },
     {
      "main": "Brazo",
-     "p": 0.066
+     "p": 0.066,
+     "aliases": [
+      "Brazos"
+     ]
     },
     {
      "main": "Nariz",
@@ -446,19 +597,34 @@
     },
     {
      "main": "Pierna",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Piernas"
+     ]
     },
     {
      "main": "Oreja",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Orejas",
+      "Oído"
+     ]
     },
     {
      "main": "Dedo",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Dedos",
+      "Dedo del pie"
+     ]
     },
     {
      "main": "Estómago",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Panza",
+      "Barriga"
+     ]
     },
     {
      "main": "Espalda",
@@ -471,13 +637,18 @@
     {
      "main": "Pelo",
      "aliases": [
-      "cabello"
+      "cabello",
+      "Pelos"
      ],
      "p": 0.017
     },
     {
      "main": "Diente",
-     "p": 0.015
+     "p": 0.015,
+     "aliases": [
+      "Dientes",
+      "Muela"
+     ]
     },
     {
      "main": "Rodilla",
@@ -489,11 +660,17 @@
     },
     {
      "main": "Hombro",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Hombros"
+     ]
     },
     {
      "main": "Cuello",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Pescuezo"
+     ]
     },
     {
      "main": "Garganta",
@@ -513,23 +690,39 @@
     },
     {
      "main": "Ceja",
-     "p": 0.00055
+     "p": 0.00055,
+     "aliases": [
+      "Cejas"
+     ]
     },
     {
      "main": "Pestaña",
-     "p": 0.00048
+     "p": 0.00048,
+     "aliases": [
+      "Pestañas"
+     ]
     },
     {
      "main": "Mejilla",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Mejillas",
+      "Cachete"
+     ]
     },
     {
      "main": "Barbilla",
-     "p": 0.00036
+     "p": 0.00036,
+     "aliases": [
+      "Mentón"
+     ]
     },
     {
      "main": "Pulmón",
-     "p": 0.00032
+     "p": 0.00032,
+     "aliases": [
+      "Pulmones"
+     ]
     },
     {
      "main": "Hígado",
@@ -537,7 +730,10 @@
     },
     {
      "main": "Uña",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Unas"
+     ]
     },
     {
      "main": "Frente",
@@ -545,7 +741,10 @@
     },
     {
      "main": "Labio",
-     "p": 0.00018
+     "p": 0.00018,
+     "aliases": [
+      "Labios"
+     ]
     },
     {
      "main": "Lengua",
@@ -565,7 +764,10 @@
    "answers": [
     {
      "main": "Escuela",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Colegio"
+     ]
     },
     {
      "main": "Casa",
@@ -589,7 +791,10 @@
     },
     {
      "main": "Tienda",
-     "p": 0.056
+     "p": 0.056,
+     "aliases": [
+      "Tiendas"
+     ]
     },
     {
      "main": "Iglesia",
@@ -597,15 +802,24 @@
     },
     {
      "main": "Banco",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Bancos"
+     ]
     },
     {
      "main": "Mercado",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Mercados"
+     ]
     },
     {
      "main": "Supermercado",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Súper"
+     ]
     },
     {
      "main": "Museo",
@@ -617,7 +831,10 @@
     },
     {
      "main": "Cine",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Cines"
+     ]
     },
     {
      "main": "Plaza",
@@ -625,11 +842,18 @@
     },
     {
      "main": "Aeropuerto",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Aeropuertos"
+     ]
     },
     {
      "main": "Ayuntamiento",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Alcaldía",
+      "Municipalidad"
+     ]
     },
     {
      "main": "Farmacia",
@@ -646,21 +870,33 @@
     {
      "main": "Correo",
      "aliases": [
-      "oficina de correos"
+      "oficina de correos",
+      "Correos",
+      "Oficina de correo"
      ],
      "p": 0.00095
     },
     {
      "main": "Estación de tren",
-     "p": 0.00083
+     "p": 0.00083,
+     "aliases": [
+      "Estación"
+     ]
     },
     {
      "main": "Comisaría",
-     "p": 0.00072
+     "p": 0.00072,
+     "aliases": [
+      "Estación de policía"
+     ]
     },
     {
      "main": "Gasolinera",
-     "p": 0.00062
+     "p": 0.00062,
+     "aliases": [
+      "Estación de servicio",
+      "Gasolinería"
+     ]
     },
     {
      "main": "Estadio",
@@ -676,11 +912,17 @@
     },
     {
      "main": "Peluquería",
-     "p": 0.00036
+     "p": 0.00036,
+     "aliases": [
+      "Barbería"
+     ]
     },
     {
      "main": "Gimnasio",
-     "p": 0.00031
+     "p": 0.00031,
+     "aliases": [
+      "Gym"
+     ]
     },
     {
      "main": "Catedral",
@@ -708,23 +950,40 @@
    "answers": [
     {
      "main": "Perro",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Perros",
+      "Perrito"
+     ]
     },
     {
      "main": "Gato",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Gatos",
+      "Gatito"
+     ]
     },
     {
      "main": "Caballo",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Caballos"
+     ]
     },
     {
      "main": "Pájaro",
-     "p": 0.093
+     "p": 0.093,
+     "aliases": [
+      "Ave"
+     ]
     },
     {
      "main": "Pez",
-     "p": 0.08
+     "p": 0.08,
+     "aliases": [
+      "Peces"
+     ]
     },
     {
      "main": "Vaca",
@@ -732,7 +991,12 @@
     },
     {
      "main": "Cerdo",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Puerco",
+      "Cochino",
+      "Chancho"
+     ]
     },
     {
      "main": "Oveja",
@@ -740,7 +1004,10 @@
     },
     {
      "main": "Ratón",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Rata"
+     ]
     },
     {
      "main": "Pato",
@@ -748,7 +1015,11 @@
     },
     {
      "main": "Gallina",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Gallo",
+      "Pollo"
+     ]
     },
     {
      "main": "León",
@@ -764,7 +1035,10 @@
     },
     {
      "main": "Mono",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Chango"
+     ]
     },
     {
      "main": "Oso",
@@ -776,7 +1050,10 @@
     },
     {
      "main": "Tortuga",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Tortugas"
+     ]
     },
     {
      "main": "Serpiente",
@@ -835,7 +1112,10 @@
     },
     {
      "main": "Burro",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Asno"
+     ]
     },
     {
      "main": "Rana",
@@ -847,7 +1127,10 @@
     },
     {
      "main": "Búho",
-     "p": 0.00014
+     "p": 0.00014,
+     "aliases": [
+      "Lechuza"
+     ]
     }
    ],
    "decoys": [
@@ -867,11 +1150,17 @@
     },
     {
      "main": "Pantalones",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Pantalón"
+     ]
     },
     {
      "main": "Zapatos",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Zapato"
+     ]
     },
     {
      "main": "Vestido",
@@ -887,7 +1176,10 @@
     },
     {
      "main": "Chaqueta",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Chamarra"
+     ]
     },
     {
      "main": "Abrigo",
@@ -895,19 +1187,33 @@
     },
     {
      "main": "Calcetines",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Calcetín"
+     ]
     },
     {
      "main": "Camiseta",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Camisetas",
+      "Playera",
+      "Polera"
+     ]
     },
     {
      "main": "Suéter",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Jersey"
+     ]
     },
     {
      "main": "Gorra",
-     "p": 0.019
+     "p": 0.019,
+     "aliases": [
+      "Gorro"
+     ]
     },
     {
      "main": "Corbata",
@@ -919,7 +1225,10 @@
     },
     {
      "main": "Guantes",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Guante"
+     ]
     },
     {
      "main": "Cinturón",
@@ -927,19 +1236,32 @@
     },
     {
      "main": "Botas",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Bota"
+     ]
     },
     {
      "main": "Sandalias",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Sandalia"
+     ]
     },
     {
      "main": "Traje de baño",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Bañador"
+     ]
     },
     {
      "main": "Pijama",
-     "p": 0.00096
+     "p": 0.00096,
+     "aliases": [
+      "Piyama",
+      "Pijamas"
+     ]
     },
     {
      "main": "Blusa",
@@ -966,7 +1288,10 @@
     },
     {
      "main": "Sudadera",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Sudaderas"
+     ]
     },
     {
      "main": "Medias",
@@ -978,11 +1303,18 @@
     },
     {
      "main": "Zapatillas",
-     "p": 0.00027
+     "p": 0.00027,
+     "aliases": [
+      "Tenis",
+      "Zapatillas deportivas"
+     ]
     },
     {
      "main": "Bolso",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Cartera"
+     ]
     }
    ],
    "decoys": [
@@ -998,39 +1330,68 @@
    "answers": [
     {
      "main": "Sol",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Hace sol"
+     ]
     },
     {
      "main": "Lluvia",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Llueve",
+      "Está lloviendo"
+     ]
     },
     {
      "main": "Nieve",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Nieva",
+      "Está nevando"
+     ]
     },
     {
      "main": "Viento",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Hace viento"
+     ]
     },
     {
      "main": "Calor",
-     "p": 0.086
+     "p": 0.086,
+     "aliases": [
+      "Hace calor"
+     ]
     },
     {
      "main": "Frío",
-     "p": 0.074
+     "p": 0.074,
+     "aliases": [
+      "Hace frío"
+     ]
     },
     {
      "main": "Nublado",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Está nublado"
+     ]
     },
     {
      "main": "Tormenta",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Tormentas"
+     ]
     },
     {
      "main": "Niebla",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Hay niebla"
+     ]
     },
     {
      "main": "Llover",
@@ -1042,11 +1403,17 @@
     },
     {
      "main": "Hace buen tiempo",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Buen tiempo"
+     ]
     },
     {
      "main": "Relámpago",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Rayo"
+     ]
     },
     {
      "main": "Trueno",
@@ -1070,19 +1437,31 @@
     },
     {
      "main": "Despejado",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Cielo despejado"
+     ]
     },
     {
      "main": "Húmedo",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Humedad"
+     ]
     },
     {
      "main": "Fresco",
-     "p": 0.00062
+     "p": 0.00062,
+     "aliases": [
+      "Hace fresco"
+     ]
     },
     {
      "main": "Hace mal tiempo",
-     "p": 0.00054
+     "p": 0.00054,
+     "aliases": [
+      "Mal tiempo"
+     ]
     },
     {
      "main": "Arco iris",
@@ -1122,11 +1501,17 @@
    "answers": [
     {
      "main": "Libro",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Libros"
+     ]
     },
     {
      "main": "Lápiz",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Lápices"
+     ]
     },
     {
      "main": "Mesa",
@@ -1138,16 +1523,26 @@
     },
     {
      "main": "Cuaderno",
-     "p": 0.084
+     "p": 0.084,
+     "aliases": [
+      "Cuadernos",
+      "Libreta"
+     ]
     },
     {
      "main": "Pizarra",
-     "p": 0.072
+     "p": 0.072,
+     "aliases": [
+      "Pizarrón",
+      "Tablero"
+     ]
     },
     {
      "main": "Bolígrafo",
      "aliases": [
-      "pluma"
+      "pluma",
+      "Lapicero",
+      "Birome"
      ],
      "p": 0.037
     },
@@ -1161,18 +1556,26 @@
     },
     {
      "main": "Reloj",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Relojes"
+     ]
     },
     {
      "main": "Computadora",
      "aliases": [
-      "ordenador"
+      "ordenador",
+      "Computador"
      ],
      "p": 0.023
     },
     {
      "main": "Borrador",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Goma",
+      "Goma de borrar"
+     ]
     },
     {
      "main": "Escritorio",
@@ -1188,7 +1591,10 @@
     },
     {
      "main": "Tijeras",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Tijera"
+     ]
     },
     {
      "main": "Calculadora",
@@ -1204,19 +1610,34 @@
     },
     {
      "main": "Sacapuntas",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Afilalápices"
+     ]
     },
     {
      "main": "Pegamento",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Goma de pegar",
+      "Pega"
+     ]
     },
     {
      "main": "Grapadora",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Engrapadora",
+      "Abrochadora"
+     ]
     },
     {
      "main": "Marcador",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Rotulador",
+      "Plumón"
+     ]
     },
     {
      "main": "Ventana",
@@ -1240,11 +1661,20 @@
     },
     {
      "main": "Basurero",
-     "p": 0.00023
+     "p": 0.00023,
+     "aliases": [
+      "Papelera",
+      "Cesto de basura",
+      "Bote de basura"
+     ]
     },
     {
      "main": "Estante",
-     "p": 0.0002
+     "p": 0.0002,
+     "aliases": [
+      "Estantería",
+      "Repisa"
+     ]
     }
    ],
    "decoys": [
@@ -1260,11 +1690,18 @@
    "answers": [
     {
      "main": "Matemáticas",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Mate",
+      "Mates"
+     ]
     },
     {
      "main": "Ciencias",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Ciencia"
+     ]
     },
     {
      "main": "Historia",
@@ -1276,7 +1713,10 @@
     },
     {
      "main": "Español",
-     "p": 0.084
+     "p": 0.084,
+     "aliases": [
+      "Castellano"
+     ]
     },
     {
      "main": "Arte",
@@ -1288,7 +1728,11 @@
     },
     {
      "main": "Educación física",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Gimnasia",
+      "Deportes"
+     ]
     },
     {
      "main": "Biología",
@@ -1324,7 +1768,10 @@
     },
     {
      "main": "Informática",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Computación"
+     ]
     },
     {
      "main": "Economía",
@@ -1352,7 +1799,10 @@
     },
     {
      "main": "Estudios sociales",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Ciencias sociales"
+     ]
     },
     {
      "main": "Contabilidad",
@@ -1385,28 +1835,41 @@
     {
      "main": "Maestro",
      "aliases": [
-      "profesor"
+      "profesor",
+      "Maestra",
+      "Profesora",
+      "Profe"
      ],
      "p": 0.16
     },
     {
      "main": "Médico",
      "aliases": [
-      "doctor"
+      "doctor",
+      "Médica"
      ],
      "p": 0.14
     },
     {
      "main": "Policía",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Agente de policía"
+     ]
     },
     {
      "main": "Bombero",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Bombera"
+     ]
     },
     {
      "main": "Abogado",
-     "p": 0.09
+     "p": 0.09,
+     "aliases": [
+      "Abogada"
+     ]
     },
     {
      "main": "Enfermero",
@@ -1417,16 +1880,25 @@
     },
     {
      "main": "Ingeniero",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Ingeniera"
+     ]
     },
     {
      "main": "Cocinero",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Cocinera",
+      "Chef"
+     ]
     },
     {
      "main": "Camarero",
      "aliases": [
-      "mesero"
+      "mesero",
+      "Camarera",
+      "Mesera"
      ],
      "p": 0.028
     },
@@ -1436,23 +1908,38 @@
     },
     {
      "main": "Cantante",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Cantantes"
+     ]
     },
     {
      "main": "Actor",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Actriz"
+     ]
     },
     {
      "main": "Veterinario",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Veterinaria"
+     ]
     },
     {
      "main": "Carpintero",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Carpintera"
+     ]
     },
     {
      "main": "Panadero",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Panadera"
+     ]
     },
     {
      "main": "Carnicero",
@@ -1461,13 +1948,18 @@
     {
      "main": "Fontanero",
      "aliases": [
-      "plomero"
+      "plomero",
+      "Fontanera"
      ],
      "p": 0.0013
     },
     {
      "main": "Peluquero",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Peluquera",
+      "Barbero"
+     ]
     },
     {
      "main": "Periodista",
@@ -1475,19 +1967,34 @@
     },
     {
      "main": "Arquitecto",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Arquitecta"
+     ]
     },
     {
      "main": "Contador",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Contadora",
+      "Contable"
+     ]
     },
     {
      "main": "Cartero",
-     "p": 0.00064
+     "p": 0.00064,
+     "aliases": [
+      "Cartera"
+     ]
     },
     {
      "main": "Granjero",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Granjera",
+      "Agricultor",
+      "Campesino"
+     ]
     },
     {
      "main": "Piloto",
@@ -1495,7 +2002,10 @@
     },
     {
      "main": "Programador",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Programadora"
+     ]
     },
     {
      "main": "Electricista",
@@ -1503,7 +2013,10 @@
     },
     {
      "main": "Mecánico",
-     "p": 0.00032
+     "p": 0.00032,
+     "aliases": [
+      "Mecánica"
+     ]
     },
     {
      "main": "Juez",
@@ -1511,15 +2024,24 @@
     },
     {
      "main": "Científico",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Científica"
+     ]
     },
     {
      "main": "Traductor",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "Traductora"
+     ]
     },
     {
      "main": "Bibliotecario",
-     "p": 0.00018
+     "p": 0.00018,
+     "aliases": [
+      "Bibliotecaria"
+     ]
     }
    ],
    "decoys": [
@@ -1539,18 +2061,28 @@
     },
     {
      "main": "Baño",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Cuarto de baño"
+     ]
     },
     {
      "main": "Dormitorio",
      "aliases": [
-      "habitación"
+      "habitación",
+      "Recámara",
+      "Cuarto",
+      "Alcoba"
      ],
      "p": 0.12
     },
     {
      "main": "Sala",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Sala de estar",
+      "Salón"
+     ]
     },
     {
      "main": "Cama",
@@ -1570,7 +2102,10 @@
     },
     {
      "main": "Sofá",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Sillón"
+     ]
     },
     {
      "main": "Mesa",
@@ -1583,7 +2118,10 @@
     {
      "main": "Refrigerador",
      "aliases": [
-      "nevera"
+      "nevera",
+      "Refrigeradora",
+      "Frigorífico",
+      "Heladera"
      ],
      "p": 0.02
     },
@@ -1597,7 +2135,10 @@
     },
     {
      "main": "Ático",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Desván"
+     ]
     },
     {
      "main": "Pasillo",
@@ -1609,7 +2150,10 @@
     },
     {
      "main": "Bañera",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Tina"
+     ]
     },
     {
      "main": "Espejo",
@@ -1617,11 +2161,18 @@
     },
     {
      "main": "Almohada",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Almohadas"
+     ]
     },
     {
      "main": "Manta",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Cobija",
+      "Frazada"
+     ]
     },
     {
      "main": "Horno",
@@ -1629,23 +2180,39 @@
     },
     {
      "main": "Estufa",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Cocina eléctrica"
+     ]
     },
     {
      "main": "Lavaplatos",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Lavavajillas"
+     ]
     },
     {
      "main": "Armario",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Clóset",
+      "Ropero"
+     ]
     },
     {
      "main": "Cortinas",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "Cortina"
+     ]
     },
     {
      "main": "Alfombra",
-     "p": 0.00032
+     "p": 0.00032,
+     "aliases": [
+      "Tapete"
+     ]
     },
     {
      "main": "Estante",
@@ -1653,7 +2220,10 @@
     },
     {
      "main": "Microondas",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Horno de microondas"
+     ]
     },
     {
      "main": "Techo",
@@ -1661,7 +2231,10 @@
     },
     {
      "main": "Suelo",
-     "p": 0.00018
+     "p": 0.00018,
+     "aliases": [
+      "Piso"
+     ]
     },
     {
      "main": "Chimenea",
@@ -1681,19 +2254,32 @@
    "answers": [
     {
      "main": "Despertarse",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Despertar",
+      "Me despierto"
+     ]
     },
     {
      "main": "Levantarse",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Me levanto"
+     ]
     },
     {
      "main": "Ducharse",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Me ducho"
+     ]
     },
     {
      "main": "Vestirse",
-     "p": 0.097
+     "p": 0.097,
+     "aliases": [
+      "Me visto"
+     ]
     },
     {
      "main": "Comer",
@@ -1705,47 +2291,81 @@
     },
     {
      "main": "Lavarse",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Me lavo"
+     ]
     },
     {
      "main": "Cepillarse los dientes",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Lavarse los dientes",
+      "Me cepillo los dientes"
+     ]
     },
     {
      "main": "Peinarse",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Me peino"
+     ]
     },
     {
      "main": "Desayunar",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Desayuno"
+     ]
     },
     {
      "main": "Almorzar",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Almuerzo"
+     ]
     },
     {
      "main": "Cenar",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Cena"
+     ]
     },
     {
      "main": "Acostarse",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Me acuesto"
+     ]
     },
     {
      "main": "Afeitarse",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Me afeito"
+     ]
     },
     {
      "main": "Maquillarse",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Me maquillo"
+     ]
     },
     {
      "main": "Bañarse",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Me baño"
+     ]
     },
     {
      "main": "Ponerse",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Ponerse la ropa"
+     ]
     },
     {
      "main": "Quitarse",
@@ -1753,11 +2373,17 @@
     },
     {
      "main": "Secarse",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Me seco"
+     ]
     },
     {
      "main": "Arreglarse",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Me arreglo"
+     ]
     },
     {
      "main": "Prepararse",
@@ -1769,15 +2395,24 @@
     },
     {
      "main": "Dormirse",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Me duermo"
+     ]
     },
     {
      "main": "Sentarse",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Me siento"
+     ]
     },
     {
      "main": "Irse",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Me voy"
+     ]
     },
     {
      "main": "Estirarse",
@@ -1797,7 +2432,10 @@
    "answers": [
     {
      "main": "Fútbol",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Fútbol soccer"
+     ]
     },
     {
      "main": "Béisbol",
@@ -1806,7 +2444,8 @@
     {
      "main": "Baloncesto",
      "aliases": [
-      "básquetbol"
+      "básquetbol",
+      "Básquet"
      ],
      "p": 0.12
     },
@@ -1816,7 +2455,10 @@
     },
     {
      "main": "Nadar",
-     "p": 0.09
+     "p": 0.09,
+     "aliases": [
+      "Nado"
+     ]
     },
     {
      "main": "Natación",
@@ -1824,23 +2466,38 @@
     },
     {
      "main": "Ciclismo",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Montar en bici"
+     ]
     },
     {
      "main": "Leer",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Lectura"
+     ]
     },
     {
      "main": "Bailar",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Baile"
+     ]
     },
     {
      "main": "Cantar",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Canto"
+     ]
     },
     {
      "main": "Pintar",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Pintura"
+     ]
     },
     {
      "main": "Correr",
@@ -1848,11 +2505,18 @@
     },
     {
      "main": "Esquiar",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Esquí"
+     ]
     },
     {
      "main": "Voleibol",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Vóley",
+      "Voli"
+     ]
     },
     {
      "main": "Golf",
@@ -1860,27 +2524,46 @@
     },
     {
      "main": "Boxeo",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Boxear"
+     ]
     },
     {
      "main": "Ajedrez",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Jugar al ajedrez"
+     ]
     },
     {
      "main": "Senderismo",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Caminar",
+      "Excursionismo"
+     ]
     },
     {
      "main": "Patinar",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Patinaje"
+     ]
     },
     {
      "main": "Pescar",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Pesca"
+     ]
     },
     {
      "main": "Acampar",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Camping"
+     ]
     },
     {
      "main": "Surf",
@@ -1888,19 +2571,32 @@
     },
     {
      "main": "Atletismo",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Atleta"
+     ]
     },
     {
      "main": "Lucha libre",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Lucha"
+     ]
     },
     {
      "main": "Coleccionar sellos",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Coleccionar estampillas",
+      "Filatelia"
+     ]
     },
     {
      "main": "Tocar la guitarra",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "Guitarra"
+     ]
     },
     {
      "main": "Jardinería",
@@ -1908,7 +2604,10 @@
     },
     {
      "main": "Fotografía",
-     "p": 0.00028
+     "p": 0.00028,
+     "aliases": [
+      "Fotos"
+     ]
     },
     {
      "main": "Cocinar",
@@ -1916,7 +2615,11 @@
     },
     {
      "main": "Montar a caballo",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "Equitación",
+      "Cabalgar"
+     ]
     }
    ],
    "decoys": [
@@ -1932,23 +2635,41 @@
    "answers": [
     {
      "main": "Alto",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Alta"
+     ]
     },
     {
      "main": "Bajo",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Baja"
+     ]
     },
     {
      "main": "Simpático",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Simpática"
+     ]
     },
     {
      "main": "Inteligente",
-     "p": 0.093
+     "p": 0.093,
+     "aliases": [
+      "Listo",
+      "Lista"
+     ]
     },
     {
      "main": "Bonito",
-     "p": 0.08
+     "p": 0.08,
+     "aliases": [
+      "Bonita",
+      "Lindo",
+      "Linda"
+     ]
     },
     {
      "main": "Grande",
@@ -1956,19 +2677,33 @@
     },
     {
      "main": "Guapo",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Guapa"
+     ]
     },
     {
      "main": "Feo",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Fea"
+     ]
     },
     {
      "main": "Gordo",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Gorda"
+     ]
     },
     {
      "main": "Delgado",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Delgada",
+      "Flaco",
+      "Flaca"
+     ]
     },
     {
      "main": "Joven",
@@ -1976,47 +2711,84 @@
     },
     {
      "main": "Viejo",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Vieja",
+      "Mayor",
+      "Anciano"
+     ]
     },
     {
      "main": "Trabajador",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Trabajadora"
+     ]
     },
     {
      "main": "Perezoso",
-     "p": 0.015
+     "p": 0.015,
+     "aliases": [
+      "Perezosa",
+      "Flojo"
+     ]
     },
     {
      "main": "Divertido",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Divertida"
+     ]
     },
     {
      "main": "Antipático",
-     "p": 0.012
+     "p": 0.012,
+     "aliases": [
+      "Antipática"
+     ]
     },
     {
      "main": "Cariñoso",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Cariñosa"
+     ]
     },
     {
      "main": "Tímido",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Tímida"
+     ]
     },
     {
      "main": "Extrovertido",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Extrovertida"
+     ]
     },
     {
      "main": "Gracioso",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Graciosa",
+      "Chistoso"
+     ]
     },
     {
      "main": "Aburrido",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Aburrida"
+     ]
     },
     {
      "main": "Generoso",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Generosa"
+     ]
     },
     {
      "main": "Egoísta",
@@ -2024,7 +2796,11 @@
     },
     {
      "main": "Honesto",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Honesta",
+      "Sincero"
+     ]
     },
     {
      "main": "Paciente",
@@ -2040,15 +2816,24 @@
     },
     {
      "main": "Travieso",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Traviesa"
+     ]
     },
     {
      "main": "Valiente",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Valientes"
+     ]
     },
     {
      "main": "Orgulloso",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Orgullosa"
+     ]
     },
     {
      "main": "Amable",
@@ -2056,15 +2841,25 @@
     },
     {
      "main": "Serio",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Seria"
+     ]
     },
     {
      "main": "Testarudo",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Testaruda",
+      "Terco"
+     ]
     },
     {
      "main": "Atrevido",
-     "p": 0.00016
+     "p": 0.00016,
+     "aliases": [
+      "Atrevida"
+     ]
     }
    ],
    "decoys": [
@@ -2088,7 +2883,10 @@
     },
     {
      "main": "Gracias",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Muchas gracias"
+     ]
     },
     {
      "main": "Por favor",
@@ -2096,7 +2894,10 @@
     },
     {
      "main": "Buenos días",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Buen día"
+     ]
     },
     {
      "main": "Buenas tardes",
@@ -2116,11 +2917,17 @@
     },
     {
      "main": "Lo siento",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Lo siento mucho"
+     ]
     },
     {
      "main": "Perdón",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Perdona"
+     ]
     },
     {
      "main": "¿Qué tal?",
@@ -2128,11 +2935,17 @@
     },
     {
      "main": "Mucho gusto",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Gusto"
+     ]
     },
     {
      "main": "Encantado",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Encantada"
+     ]
     },
     {
      "main": "Hasta mañana",
@@ -2144,11 +2957,18 @@
     },
     {
      "main": "Con permiso",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Permiso"
+     ]
     },
     {
      "main": "Disculpe",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Disculpa",
+      "Disculpas"
+     ]
     },
     {
      "main": "¿Cómo estás?",
@@ -2164,11 +2984,18 @@
     },
     {
      "main": "Bienvenido",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Bienvenida",
+      "Bienvenidos"
+     ]
     },
     {
      "main": "Chao",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Chau"
+     ]
     },
     {
      "main": "Nos vemos",
@@ -2176,7 +3003,10 @@
     },
     {
      "main": "Que te vaya bien",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Que le vaya bien"
+     ]
     },
     {
      "main": "Salud",
@@ -2184,7 +3014,10 @@
     },
     {
      "main": "Buen provecho",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Provecho"
+     ]
     }
    ],
    "decoys": [
@@ -2201,13 +3034,20 @@
     {
      "main": "Coche",
      "aliases": [
-      "carro"
+      "carro",
+      "Auto",
+      "Automóvil"
      ],
      "p": 0.18
     },
     {
      "main": "Autobús",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Bus",
+      "Guagua",
+      "Colectivo"
+     ]
     },
     {
      "main": "Tren",
@@ -2219,15 +3059,26 @@
     },
     {
      "main": "Bicicleta",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Bici"
+     ]
     },
     {
      "main": "Barco",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Buque",
+      "Bote"
+     ]
     },
     {
      "main": "Metro",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Subterráneo",
+      "Subte"
+     ]
     },
     {
      "main": "Taxi",
@@ -2262,7 +3113,10 @@
     },
     {
      "main": "Patineta",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Skate"
+     ]
     },
     {
      "main": "Monopatín",
@@ -2270,7 +3124,10 @@
     },
     {
      "main": "Furgoneta",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Van"
+     ]
     },
     {
      "main": "Ambulancia",
@@ -2294,7 +3151,10 @@
     },
     {
      "main": "Camioneta",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Pickup"
+     ]
     },
     {
      "main": "Avioneta",
@@ -2318,16 +3178,25 @@
    "answers": [
     {
      "main": "Pasaporte",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Pasaportes"
+     ]
     },
     {
      "main": "Maleta",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Valija",
+      "Maletas"
+     ]
     },
     {
      "main": "Boleto",
      "aliases": [
-      "billete"
+      "billete",
+      "Pasaje",
+      "Tiquete"
      ],
      "p": 0.12
     },
@@ -2345,19 +3214,31 @@
     },
     {
      "main": "Equipaje",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Equipaje de mano"
+     ]
     },
     {
      "main": "Vuelo",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Vuelos"
+     ]
     },
     {
      "main": "Aduana",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Aduanas"
+     ]
     },
     {
      "main": "Reserva",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Reservación"
+     ]
     },
     {
      "main": "Mapa",
@@ -2369,23 +3250,39 @@
     },
     {
      "main": "Tarjeta de embarque",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Pase de abordar"
+     ]
     },
     {
      "main": "Puerta de embarque",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Puerta"
+     ]
     },
     {
      "main": "Asiento de ventanilla",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Ventanilla"
+     ]
     },
     {
      "main": "Asiento de pasillo",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Pasillo"
+     ]
     },
     {
      "main": "Facturar",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Facturar el equipaje",
+      "Documentar"
+     ]
     },
     {
      "main": "Aterrizar",
@@ -2397,7 +3294,11 @@
     },
     {
      "main": "Azafata",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Auxiliar de vuelo",
+      "Sobrecargo"
+     ]
     },
     {
      "main": "Piloto",
@@ -2405,15 +3306,24 @@
     },
     {
      "main": "Retraso",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Demora"
+     ]
     },
     {
      "main": "Llegada",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Llegadas"
+     ]
     },
     {
      "main": "Salida",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Salidas"
+     ]
     },
     {
      "main": "Habitación doble",
@@ -2429,7 +3339,11 @@
     },
     {
      "main": "Albergue juvenil",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Albergue",
+      "Hostal"
+     ]
     }
    ],
    "decoys": [
@@ -2497,7 +3411,10 @@
     },
     {
      "main": "Cien",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Ciento"
+     ]
     },
     {
      "main": "Trece",
@@ -2513,19 +3430,31 @@
     },
     {
      "main": "Dieciséis",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Diez y seis"
+     ]
     },
     {
      "main": "Diecisiete",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Diez y siete"
+     ]
     },
     {
      "main": "Dieciocho",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Diez y ocho"
+     ]
     },
     {
      "main": "Diecinueve",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Diez y nueve"
+     ]
     },
     {
      "main": "Treinta",
@@ -2557,7 +3486,10 @@
     },
     {
      "main": "Quinientos",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Quinientas"
+     ]
     },
     {
      "main": "Mil",
@@ -2569,7 +3501,10 @@
     },
     {
      "main": "Setecientos",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Setecientas"
+     ]
     }
    ],
    "decoys": [
@@ -2664,7 +3599,10 @@
     },
     {
      "main": "Fin de semana",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Finde"
+     ]
     },
     {
      "main": "Mañana",
@@ -2684,7 +3622,11 @@
     },
     {
      "main": "Anteayer",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Antier",
+      "Antes de ayer"
+     ]
     },
     {
      "main": "Quincena",
@@ -2840,7 +3782,10 @@
     },
     {
      "main": "Sí mismo",
-     "p": 0.00096
+     "p": 0.00096,
+     "aliases": [
+      "Sí misma"
+     ]
     },
     {
      "main": "Se lo",
@@ -2864,23 +3809,42 @@
    "answers": [
     {
      "main": "Presente",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Presente de indicativo",
+      "Presente indicativo"
+     ]
     },
     {
      "main": "Pretérito",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Pretérito indefinido",
+      "Pretérito perfecto simple"
+     ]
     },
     {
      "main": "Imperfecto",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Pretérito imperfecto",
+      "Copretérito"
+     ]
     },
     {
      "main": "Futuro",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Futuro simple"
+     ]
     },
     {
      "main": "Condicional",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Condicional simple",
+      "Pospretérito"
+     ]
     },
     {
      "main": "Subjuntivo",
@@ -2888,19 +3852,34 @@
     },
     {
      "main": "Imperativo",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Mandatos",
+      "Mandato"
+     ]
     },
     {
      "main": "Presente perfecto",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Pretérito perfecto",
+      "Pretérito perfecto compuesto",
+      "Antepresente"
+     ]
     },
     {
      "main": "Pluscuamperfecto",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Pluscuamperfecto de indicativo"
+     ]
     },
     {
      "main": "Progresivo",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Presente progresivo"
+     ]
     },
     {
      "main": "Futuro perfecto",
@@ -2912,7 +3891,11 @@
     },
     {
      "main": "Imperfecto de subjuntivo",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Imperfecto del subjuntivo",
+      "Pretérito imperfecto de subjuntivo"
+     ]
     },
     {
      "main": "Pluscuamperfecto de subjuntivo",
@@ -2920,7 +3903,10 @@
     },
     {
      "main": "Presente de subjuntivo",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Presente del subjuntivo"
+     ]
     },
     {
      "main": "Pretérito anterior",
@@ -2940,11 +3926,17 @@
     },
     {
      "main": "Participio",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Participio pasado"
+     ]
     },
     {
      "main": "Futuro próximo",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Ir a + infinitivo"
+     ]
     },
     {
      "main": "Mandato informal",
@@ -3576,7 +4568,10 @@
     },
     {
      "main": "Me alegra que",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Me alegro de que"
+     ]
     },
     {
      "main": "Ojalá que",
@@ -3592,7 +4587,10 @@
     },
     {
      "main": "Con tal de que",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Con tal que"
+     ]
     },
     {
      "main": "Sin que",
@@ -3644,11 +4642,17 @@
     },
     {
      "main": "Quizás",
-     "p": 0.00032
+     "p": 0.00032,
+     "aliases": [
+      "Quizá"
+     ]
     },
     {
      "main": "Es una lástima que",
-     "p": 0.00028
+     "p": 0.00028,
+     "aliases": [
+      "Qué lástima que"
+     ]
     }
    ],
    "decoys": [
@@ -3664,61 +4668,105 @@
    "answers": [
     {
      "main": "Description",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Descriptions",
+      "Describing"
+     ]
     },
     {
      "main": "Origin",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Where someone is from",
+      "Origins"
+     ]
     },
     {
      "main": "Time",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Telling time",
+      "Hour"
+     ]
     },
     {
      "main": "Date",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Dates",
+      "Day of the week"
+     ]
     },
     {
      "main": "Profession",
      "aliases": [
-      "occupation"
+      "occupation",
+      "Job",
+      "Jobs",
+      "Professions"
      ],
      "p": 0.094
     },
     {
      "main": "Characteristics",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Characteristic",
+      "Traits"
+     ]
     },
     {
      "main": "Nationality",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Nationalities"
+     ]
     },
     {
      "main": "Relationship",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Relationships"
+     ]
     },
     {
      "main": "Possession",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Ownership"
+     ]
     },
     {
      "main": "Material",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "What something is made of"
+     ]
     },
     {
      "main": "Identity",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Who someone is"
+     ]
     },
     {
      "main": "Events take place",
      "aliases": [
-      "location of events"
+      "location of events",
+      "Where an event takes place",
+      "Event location",
+      "Location of an event"
      ],
      "p": 0.0021
     },
     {
      "main": "Personality traits",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Personality"
+     ]
     },
     {
      "main": "Religion",
@@ -3730,23 +4778,42 @@
     },
     {
      "main": "Passive voice",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Passive"
+     ]
     },
     {
      "main": "Telling price total",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Price",
+      "Cost"
+     ]
     },
     {
      "main": "DOCTOR acronym",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "DOCTOR"
+     ]
     },
     {
      "main": "Physical description",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Physical characteristics",
+      "Appearance"
+     ]
     },
     {
      "main": "Inherent qualities",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Permanent qualities",
+      "Permanent characteristics",
+      "Permanent traits"
+     ]
     },
     {
      "main": "Expressions like es necesario",
@@ -3766,33 +4833,52 @@
    "answers": [
     {
      "main": "Location",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Where something is"
+     ]
     },
     {
      "main": "Emotions",
      "aliases": [
-      "feelings"
+      "feelings",
+      "Emotion",
+      "Mood",
+      "How you feel"
      ],
      "p": 0.17
     },
     {
      "main": "Health",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Health condition"
+     ]
     },
     {
      "main": "Conditions",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Condition"
+     ]
     },
     {
      "main": "Progressive tenses",
      "aliases": [
-      "present progressive"
+      "present progressive",
+      "Progressive",
+      "Ongoing actions",
+      "Estar + gerundio"
      ],
      "p": 0.048
     },
     {
      "main": "Temporary states",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Temporary state",
+      "Temporary conditions"
+     ]
     },
     {
      "main": "Current condition",
@@ -3800,11 +4886,17 @@
     },
     {
      "main": "PLACE acronym",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "PLACE"
+     ]
     },
     {
      "main": "Results of an action",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Result of an action"
+     ]
     },
     {
      "main": "Estar muerto",
@@ -3840,7 +4932,11 @@
     },
     {
      "main": "Opinions about taste",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Taste",
+      "How food tastes"
+     ]
     },
     {
      "main": "Estar para",
@@ -3848,7 +4944,10 @@
     },
     {
      "main": "Location of people",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Where people are"
+     ]
     }
    ],
    "decoys": [
@@ -3912,19 +5011,31 @@
     },
     {
      "main": "Debajo de",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Debajo"
+     ]
     },
     {
      "main": "Encima de",
-     "p": 0.015
+     "p": 0.015,
+     "aliases": [
+      "Encima"
+     ]
     },
     {
      "main": "Cerca de",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Cerca"
+     ]
     },
     {
      "main": "Lejos de",
-     "p": 0.012
+     "p": 0.012,
+     "aliases": [
+      "Lejos"
+     ]
     },
     {
      "main": "Ante",
@@ -3956,27 +5067,47 @@
     },
     {
      "main": "Al lado de",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Al lado"
+     ]
     },
     {
      "main": "Delante de",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Delante"
+     ]
     },
     {
      "main": "Detrás de",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Detrás"
+     ]
     },
     {
      "main": "Dentro de",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Dentro"
+     ]
     },
     {
      "main": "Fuera de",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Fuera",
+      "Afuera de"
+     ]
     },
     {
      "main": "Enfrente de",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Enfrente",
+      "Frente a"
+     ]
     },
     {
      "main": "A través de",
@@ -3984,7 +5115,10 @@
     },
     {
      "main": "Alrededor de",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Alrededor"
+     ]
     },
     {
      "main": "Junto a",
@@ -4131,7 +5265,10 @@
     },
     {
      "main": "Tener años",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Tener 15 años"
+     ]
     },
     {
      "main": "Tener sueño",
@@ -4159,7 +5296,10 @@
     },
     {
      "main": "Tener ganas de",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Tener ganas"
+     ]
     },
     {
      "main": "Tener cuidado",
@@ -4195,7 +5335,10 @@
     },
     {
      "main": "Tener dolor de cabeza",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Tener dolor"
+     ]
     },
     {
      "main": "Tener fiebre",
@@ -4228,7 +5371,8 @@
     {
      "main": "Mexico",
      "aliases": [
-      "México"
+      "México",
+      "Méjico"
      ],
      "p": 0.15
     },
@@ -4285,7 +5429,8 @@
     {
      "main": "Dominican Republic",
      "aliases": [
-      "República Dominicana"
+      "República Dominicana",
+      "Dominican Rep"
      ],
      "p": 0.018
     },
@@ -4346,7 +5491,9 @@
     {
      "main": "Mexico City",
      "aliases": [
-      "Ciudad de México"
+      "Ciudad de México",
+      "CDMX",
+      "DF"
      ],
      "p": 0.14
     },
@@ -4371,7 +5518,10 @@
     },
     {
      "main": "Santiago",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Santiago de Chile"
+     ]
     },
     {
      "main": "Caracas",
@@ -4454,13 +5604,17 @@
     {
      "main": "Día de los Muertos",
      "aliases": [
-      "Day of the Dead"
+      "Day of the Dead",
+      "Día de Muertos"
      ],
      "p": 0.19
     },
     {
      "main": "Cinco de Mayo",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "5 de Mayo"
+     ]
     },
     {
      "main": "Navidad",
@@ -4468,7 +5622,11 @@
     },
     {
      "main": "Quinceañera",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Quince años",
+      "Quinceañero"
+     ]
     },
     {
      "main": "Semana Santa",
@@ -4476,12 +5634,16 @@
     },
     {
      "main": "La Tomatina",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Tomatina"
+     ]
     },
     {
      "main": "San Fermín",
      "aliases": [
-      "Running of the Bulls"
+      "Running of the Bulls",
+      "Sanfermines"
      ],
      "p": 0.037
     },
@@ -4491,7 +5653,10 @@
     },
     {
      "main": "Las Posadas",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Posadas"
+     ]
     },
     {
      "main": "Día de los Reyes Magos",
@@ -4502,7 +5667,10 @@
     },
     {
      "main": "Las Fallas",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Fallas"
+     ]
     },
     {
      "main": "Inti Raymi",
@@ -4510,7 +5678,10 @@
     },
     {
      "main": "Feria de Abril",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Feria de Sevilla"
+     ]
     },
     {
      "main": "Día de la Independencia",
@@ -4518,7 +5689,10 @@
     },
     {
      "main": "Día de la Hispanidad",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Fiesta Nacional de España"
+     ]
     },
     {
      "main": "Nochebuena",
@@ -4530,11 +5704,17 @@
     },
     {
      "main": "Día de San Juan",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Noche de San Juan"
+     ]
     },
     {
      "main": "Grito de Dolores",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "El Grito"
+     ]
     },
     {
      "main": "Día de la Raza",
@@ -4588,7 +5768,10 @@
     },
     {
      "main": "Shakira",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Shakira Mebarak"
+     ]
     },
     {
      "main": "Gabriel García Márquez",
@@ -4627,7 +5810,10 @@
     },
     {
      "main": "Selena",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Selena Quintanilla"
+     ]
     },
     {
      "main": "Jorge Luis Borges",
@@ -4642,7 +5828,10 @@
     },
     {
      "main": "Octavio Paz",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Paz"
+     ]
     },
     {
      "main": "Federico García Lorca",
@@ -4664,7 +5853,10 @@
     },
     {
      "main": "El Greco",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Doménikos Theotokópoulos"
+     ]
     },
     {
      "main": "Antoni Gaudí",
@@ -4682,7 +5874,10 @@
     },
     {
      "main": "Mario Vargas Llosa",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Vargas Llosa"
+     ]
     },
     {
      "main": "Celia Cruz",
@@ -4729,15 +5924,24 @@
     },
     {
      "main": "Flamenco",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Flamenco dance"
+     ]
     },
     {
      "main": "Mariachi",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Música mariachi"
+     ]
     },
     {
      "main": "Reggaeton",
-     "p": 0.091
+     "p": 0.091,
+     "aliases": [
+      "Reguetón"
+     ]
     },
     {
      "main": "Merengue",
@@ -4769,7 +5973,10 @@
     },
     {
      "main": "Son jarocho",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Son"
+     ]
     },
     {
      "main": "Ranchera",
@@ -4777,11 +5984,17 @@
     },
     {
      "main": "Norteño",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Música norteña"
+     ]
     },
     {
      "main": "Tejano",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Tex-Mex"
+     ]
     },
     {
      "main": "Bomba",
@@ -4801,7 +6014,10 @@
     },
     {
      "main": "Sevillanas",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Sevillana"
+     ]
     },
     {
      "main": "Jota",
@@ -4821,7 +6037,10 @@
     },
     {
      "main": "Corrido",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Corridos"
+     ]
     },
     {
      "main": "Zapateado",
@@ -4845,7 +6064,10 @@
    "answers": [
     {
      "main": "Machu Picchu",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Machu Pichu"
+     ]
     },
     {
      "main": "Chichén Itzá",
@@ -4861,7 +6083,10 @@
     },
     {
      "main": "Teotihuacán",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Pyramid of the Sun"
+     ]
     },
     {
      "main": "Prado Museum",
@@ -4879,7 +6104,11 @@
     },
     {
      "main": "Galápagos Islands",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Galapagos",
+      "Islas Galápagos"
+     ]
     },
     {
      "main": "Easter Island",
@@ -4890,23 +6119,39 @@
     },
     {
      "main": "Panama Canal",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Canal de Panamá"
+     ]
     },
     {
      "main": "Park Güell",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Parque Güell"
+     ]
     },
     {
      "main": "Plaza Mayor",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Plaza Mayor de Madrid"
+     ]
     },
     {
      "main": "Iguazú Falls",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Cataratas del Iguazú"
+     ]
     },
     {
      "main": "Atacama Desert",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Atacama",
+      "Desierto de Atacama"
+     ]
     },
     {
      "main": "Patagonia",
@@ -4918,23 +6163,42 @@
     },
     {
      "main": "Lake Titicaca",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Titicaca",
+      "Lago Titicaca"
+     ]
     },
     {
      "main": "Salar de Uyuni",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Uyuni",
+      "Uyuni salt flats"
+     ]
     },
     {
      "main": "Torres del Paine",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Torres del Paine National Park"
+     ]
     },
     {
      "main": "El Escorial",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Escorial"
+     ]
     },
     {
      "main": "Mezquita of Córdoba",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Mezquita",
+      "Great Mosque of Cordoba",
+      "Mezquita de Córdoba"
+     ]
     },
     {
      "main": "Palenque",
@@ -4946,15 +6210,25 @@
     },
     {
      "main": "El Morro",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Castillo San Felipe del Morro"
+     ]
     },
     {
      "main": "Perito Moreno Glacier",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Perito Moreno"
+     ]
     },
     {
      "main": "Guggenheim Bilbao",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Guggenheim",
+      "Guggenheim Museum Bilbao"
+     ]
     }
    ],
    "decoys": [
@@ -4970,7 +6244,10 @@
    "answers": [
     {
      "main": "Feliz",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Felices"
+     ]
     },
     {
      "main": "Triste",
@@ -4978,83 +6255,145 @@
     },
     {
      "main": "Enojado",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Enojada",
+      "Enfadado",
+      "Enfadada"
+     ]
     },
     {
      "main": "Cansado",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Cansada"
+     ]
     },
     {
      "main": "Contento",
-     "p": 0.091
+     "p": 0.091,
+     "aliases": [
+      "Contenta"
+     ]
     },
     {
      "main": "Nervioso",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Nerviosa"
+     ]
     },
     {
      "main": "Preocupado",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Preocupada"
+     ]
     },
     {
      "main": "Aburrido",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Aburrida"
+     ]
     },
     {
      "main": "Emocionado",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Emocionada"
+     ]
     },
     {
      "main": "Tranquilo",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Tranquila"
+     ]
     },
     {
      "main": "Celoso",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Celosa"
+     ]
     },
     {
      "main": "Enfermo",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Enferma"
+     ]
     },
     {
      "main": "Avergonzado",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Avergonzada"
+     ]
     },
     {
      "main": "Asustado",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Asustada"
+     ]
     },
     {
      "main": "Orgulloso",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Orgullosa"
+     ]
     },
     {
      "main": "Sorprendido",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Sorprendida"
+     ]
     },
     {
      "main": "Confundido",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Confundida"
+     ]
     },
     {
      "main": "Deprimido",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Deprimida"
+     ]
     },
     {
      "main": "Frustrado",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Frustrada"
+     ]
     },
     {
      "main": "Agradecido",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Agradecida"
+     ]
     },
     {
      "main": "Decepcionado",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Decepcionada"
+     ]
     },
     {
      "main": "Ansioso",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Ansiosa"
+     ]
     },
     {
      "main": "Alegre",
@@ -5062,23 +6401,38 @@
     },
     {
      "main": "Furioso",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Furiosa"
+     ]
     },
     {
      "main": "Harto",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Harta"
+     ]
     },
     {
      "main": "Satisfecho",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Satisfecha"
+     ]
     },
     {
      "main": "Ilusionado",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Ilusionada"
+     ]
     },
     {
      "main": "Asombrado",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Asombrada"
+     ]
     }
    ],
    "decoys": [
@@ -5095,13 +6449,19 @@
     {
      "main": "Teléfono",
      "aliases": [
-      "celular"
+      "celular",
+      "Móvil",
+      "Teléfono celular"
      ],
      "p": 0.17
     },
     {
      "main": "Computadora",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Ordenador",
+      "Computador"
+     ]
     },
     {
      "main": "Internet",
@@ -5109,11 +6469,17 @@
     },
     {
      "main": "Televisión",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Tele"
+     ]
     },
     {
      "main": "Correo electrónico",
-     "p": 0.091
+     "p": 0.091,
+     "aliases": [
+      "Email"
+     ]
     },
     {
      "main": "Pantalla",
@@ -5129,19 +6495,33 @@
     },
     {
      "main": "Contraseña",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Clave"
+     ]
     },
     {
      "main": "Aplicación",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "App"
+     ]
     },
     {
      "main": "Red social",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Redes sociales"
+     ]
     },
     {
      "main": "Mensaje de texto",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Mensaje",
+      "SMS",
+      "Texto"
+     ]
     },
     {
      "main": "Impresora",
@@ -5173,7 +6553,10 @@
     },
     {
      "main": "Página web",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Sitio web"
+     ]
     },
     {
      "main": "Enlace",
@@ -5181,23 +6564,40 @@
     },
     {
      "main": "Auriculares",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Audífonos",
+      "Cascos"
+     ]
     },
     {
      "main": "Altavoz",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Bocina",
+      "Parlante"
+     ]
     },
     {
      "main": "Batería",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Pila"
+     ]
     },
     {
      "main": "Videojuego",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Videojuegos"
+     ]
     },
     {
      "main": "Inteligencia artificial",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "IA"
+     ]
     },
     {
      "main": "Usuario",
@@ -5225,7 +6625,10 @@
    "answers": [
     {
      "main": "Árbol",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Árboles"
+     ]
     },
     {
      "main": "Flor",
@@ -5233,7 +6636,10 @@
     },
     {
      "main": "Río",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Ríos"
+     ]
     },
     {
      "main": "Mar",
@@ -5241,7 +6647,10 @@
     },
     {
      "main": "Montaña",
-     "p": 0.082
+     "p": 0.082,
+     "aliases": [
+      "Montañas"
+     ]
     },
     {
      "main": "Bosque",
@@ -5301,7 +6710,11 @@
     },
     {
      "main": "Especies en peligro de extinción",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Especies en peligro",
+      "En peligro de extinción"
+     ]
     },
     {
      "main": "Capa de ozono",
@@ -5337,15 +6750,24 @@
     },
     {
      "main": "Ecosistema",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Ecosistemas"
+     ]
     },
     {
      "main": "Energía renovable",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Energías renovables"
+     ]
     },
     {
      "main": "Huella de carbono",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Huella ecológica"
+     ]
     }
    ],
    "decoys": [
@@ -5361,7 +6783,11 @@
    "answers": [
     {
      "main": "Médico",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Doctor",
+      "Doctora"
+     ]
     },
     {
      "main": "Hospital",
@@ -5373,7 +6799,11 @@
     },
     {
      "main": "Medicina",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Medicamento",
+      "Remedio"
+     ]
     },
     {
      "main": "Dolor",
@@ -5389,15 +6819,27 @@
     },
     {
      "main": "Resfriado",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Catarro",
+      "Resfrío"
+     ]
     },
     {
      "main": "Receta",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Receta médica"
+     ]
     },
     {
      "main": "Pastilla",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Píldora",
+      "Tableta",
+      "Pastillas"
+     ]
     },
     {
      "main": "Farmacia",
@@ -5425,11 +6867,18 @@
     },
     {
      "main": "Radiografía",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Rayos X"
+     ]
     },
     {
      "main": "Sala de emergencias",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Urgencias",
+      "Emergencias"
+     ]
     },
     {
      "main": "Ambulancia",
@@ -5437,11 +6886,19 @@
     },
     {
      "main": "Venda",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Vendaje",
+      "Curita",
+      "Tirita"
+     ]
     },
     {
      "main": "Yeso",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Escayola"
+     ]
     },
     {
      "main": "Estornudar",
@@ -5453,7 +6910,10 @@
     },
     {
      "main": "Mareado",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Mareo"
+     ]
     },
     {
      "main": "Náuseas",
@@ -5473,15 +6933,24 @@
     },
     {
      "main": "Cita médica",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Cita"
+     ]
     },
     {
      "main": "Enfermera",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "Enfermero"
+     ]
     },
     {
      "main": "Síntoma",
-     "p": 0.00018
+     "p": 0.00018,
+     "aliases": [
+      "Síntomas"
+     ]
     }
    ],
    "decoys": [
@@ -5653,15 +7122,25 @@
     },
     {
      "main": "Tarjeta de crédito",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Tarjeta"
+     ]
     },
     {
      "main": "Efectivo",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "En efectivo",
+      "Dinero en efectivo"
+     ]
     },
     {
      "main": "Cajero",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Cajera"
+     ]
     },
     {
      "main": "Recibo",
@@ -5669,27 +7148,45 @@
     },
     {
      "main": "Talla",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Tallas"
+     ]
     },
     {
      "main": "Probador",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Probadores"
+     ]
     },
     {
      "main": "Vendedor",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Vendedora"
+     ]
     },
     {
      "main": "Dependiente",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Dependienta"
+     ]
     },
     {
      "main": "Centro comercial",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Mall"
+     ]
     },
     {
      "main": "Escaparate",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Vitrina"
+     ]
     },
     {
      "main": "Regatear",
@@ -5697,11 +7194,17 @@
     },
     {
      "main": "Ganga",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Gangas"
+     ]
     },
     {
      "main": "Oferta",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Ofertas"
+     ]
     },
     {
      "main": "Cambio",
@@ -5797,7 +7300,10 @@
     },
     {
      "main": "Por lo tanto",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Por tanto"
+     ]
     },
     {
      "main": "No obstante",
@@ -5853,7 +7359,10 @@
     },
     {
      "main": "A pesar de",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "A pesar de que"
+     ]
     },
     {
      "main": "De hecho",
@@ -5897,11 +7406,17 @@
     },
     {
      "main": "Tenedor",
-     "p": 0.072
+     "p": 0.072,
+     "aliases": [
+      "Tenedores"
+     ]
     },
     {
      "main": "Cuchara",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Cucharas"
+     ]
     },
     {
      "main": "Cuchillo",
@@ -5909,7 +7424,10 @@
     },
     {
      "main": "Servilleta",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Servilletas"
+     ]
     },
     {
      "main": "Taza",
@@ -5921,7 +7439,10 @@
     },
     {
      "main": "Merienda",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Once"
+     ]
     },
     {
      "main": "Postre",
@@ -5953,11 +7474,17 @@
     },
     {
      "main": "Cucharita",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Cucharilla"
+     ]
     },
     {
      "main": "Aperitivo",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Botana"
+     ]
     },
     {
      "main": "Tapas",
@@ -5977,7 +7504,10 @@
     },
     {
      "main": "La cuenta",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Cuenta"
+     ]
     },
     {
      "main": "Menú del día",
@@ -5985,11 +7515,17 @@
     },
     {
      "main": "Primer plato",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Primero"
+     ]
     },
     {
      "main": "Segundo plato",
-     "p": 0.00023
+     "p": 0.00023,
+     "aliases": [
+      "Segundo"
+     ]
     }
    ],
    "decoys": [
@@ -6009,7 +7545,10 @@
     },
     {
      "main": "Sustantivo",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Nombre"
+     ]
     },
     {
      "main": "Adjetivo",
@@ -6053,11 +7592,17 @@
     },
     {
      "main": "Complemento directo",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Objeto directo"
+     ]
     },
     {
      "main": "Complemento indirecto",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Objeto indirecto"
+     ]
     },
     {
      "main": "Gerundio",
@@ -6065,7 +7610,10 @@
     },
     {
      "main": "Participio pasado",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Participio"
+     ]
     },
     {
      "main": "Tilde",
@@ -6073,7 +7621,10 @@
     },
     {
      "main": "Diéresis",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Crema"
+     ]
     },
     {
      "main": "Concordancia",
@@ -6089,11 +7640,17 @@
     },
     {
      "main": "Raíz",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Radical"
+     ]
     },
     {
      "main": "Terminación",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Desinencia"
+     ]
     },
     {
      "main": "Sílaba",
@@ -6105,7 +7662,10 @@
     },
     {
      "main": "Voz pasiva",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Pasiva"
+     ]
     },
     {
      "main": "Oración subordinada",
@@ -6129,7 +7689,10 @@
    "answers": [
     {
      "main": "Cumpleaños",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Cumple"
+     ]
     },
     {
      "main": "Boda",
@@ -6145,7 +7708,10 @@
     },
     {
      "main": "Quinceañera",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Quince"
+     ]
     },
     {
      "main": "Bautizo",
@@ -6161,7 +7727,10 @@
     },
     {
      "main": "Primera comunión",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Comunión"
+     ]
     },
     {
      "main": "Santo",
@@ -6181,7 +7750,11 @@
     },
     {
      "main": "Despedida de soltero",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Despedida de soltera",
+      "Despedida"
+     ]
     },
     {
      "main": "Velorio",
@@ -6197,7 +7770,10 @@
     },
     {
      "main": "Baby shower",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Fiesta de bebé"
+     ]
     },
     {
      "main": "Piñata",
@@ -6225,11 +7801,18 @@
     },
     {
      "main": "Día del Santo",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Onomástico"
+     ]
     },
     {
      "main": "Uvas de la suerte",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Doce uvas",
+      "12 uvas"
+     ]
     }
    ],
    "decoys": [
@@ -6265,7 +7848,10 @@
     },
     {
      "main": "Rápidamente",
-     "p": 0.069
+     "p": 0.069,
+     "aliases": [
+      "Rápido"
+     ]
     },
     {
      "main": "Ahora",
@@ -6277,7 +7863,10 @@
     },
     {
      "main": "Allí",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Ahí"
+     ]
     },
     {
      "main": "Mucho",
@@ -6301,7 +7890,10 @@
     },
     {
      "main": "Todavía",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Aún"
+     ]
     },
     {
      "main": "Jamás",
@@ -6361,7 +7953,10 @@
     },
     {
      "main": "Quizás",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Quizá"
+     ]
     },
     {
      "main": "Acá",
