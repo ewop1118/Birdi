@@ -224,11 +224,21 @@
       else if (d === bd && best && a !== best) tie = true;
     }
     if (!best || bd > max || tie) return { kind: "none" };
-    if (vocab) for (const v of vocab) {
+    // Two neighbouring letters swapped ("hrose" for "horse") is the most common typo of all, so it
+    // beats a wrong answer that is only "as close" by a dropped or added letter ("rose").
+    const swapped = bd === 1 && p.fuzzy.some(([key, , a]) => a === best && isSwap(k, key));
+    if (vocab && !swapped) for (const v of vocab) {
       if (v.length < 3 || digits(v) !== dk) continue;
       if (lev(k, v, bd) <= bd) return { kind: "none" };   // just as close to a wrong answer
     }
     return { kind: "typo", a: best };
+  }
+
+  // true when b is a with exactly one pair of neighbouring letters swapped
+  function isSwap(a, b) {
+    if (a.length !== b.length || a === b) return false;
+    let i = 0; while (a[i] === b[i]) i++;
+    return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
   }
 
   const api = { norm, stem, lev, allowance, variants, prepare, match, GROUPS };

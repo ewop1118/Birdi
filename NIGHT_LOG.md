@@ -226,3 +226,9 @@ git checkout main && git merge overnight && git push
 
 ## Step 20: Every answer must match itself (new test)
 - New `tests/selfmatch.test.js` types all 27,224 answers and aliases exactly as written and checks each is accepted as *that* answer. It found 3 problems, all in aliases I'd added in Step 18: the checker treats `-`, `/` and `^` as spaces, so `infinity - infinity` read as "Infinity over infinity" and `0^0` as "0/0". I removed those 3 aliases; spelled-out forms like "infinity minus infinity" and "zero to the zero" still work. Everything else in your files already passed.
+
+## Step 21: Typo sweep + fairer handling of swapped letters
+- Swept every answer of 5+ letters with a typical typo (two neighbouring letters swapped), 15,189 cases. **None was accepted as a different answer.** 116 were rejected, though, mostly by the guard that refuses a typo when it's just as close to a known *wrong* answer: `Hrose` (horse) is also one letter from `rose`, `Prero` (perro) from `pero`, and so on.
+- Change in `js/core/match.js`: when the typo is a neighbouring-letter swap of the best answer, it wins over a wrong answer that's only as close by a dropped or added letter. Typing a known wrong answer exactly (Iran for Iraq) is still always wrong. Rejections fell from 116 to 38, still with 0 wrong matches, and a new test in `match.test.js` covers it.
+- The 38 left are deliberate: misspelled number words (`Seventeenht Amendment`, `Secodn`: numbers must be exact), two answers on the same prompt that are one swap apart (`Carte`/`Craie`, `Manger`/`Gagner`, `Ester`/`Ether`), and 3-letter words (`cos`, `csc`).
+- **Decide:** whether misspelled number words should get typo help. I left the existing "numbers must match exactly" rule alone.

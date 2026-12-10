@@ -152,5 +152,13 @@ t("answers that are only symbols", () => {
   ok(q, ")", ")"); ok(q, " == ", "==");
 });
 
+t("a swapped-letter typo beats a wrong answer that is only as close", () => {
+  const q = Q("Name a farm animal.", ["Horse", "Cow", "Goat"]);
+  ok(q, "hrose", "Horse", ["Rose", "Tulip"]);   // swap of Horse; "rose" is a known wrong answer one letter away
+  no(q, "rose", ["Rose"]);                        // the wrong answer itself is still wrong
+  const c = Q("Name a country in the Middle East.", ["Iraq", "Israel"]);
+  no(c, "Iran", ["Iran"]);                        // a known wrong answer is never stretched into a right one
+});
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
