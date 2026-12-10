@@ -223,6 +223,7 @@
     $("#subCancel").hidden = false;
     $("#subCancel").textContent = "Back to home";
     $("#subMsg").textContent = "";
+    if (set && !B.data.loaded(set)) { $("#subMsg").className = "msg bad"; $("#subMsg").textContent = `Couldn't load ${setName()} questions. Check your connection and pick it again.`; } else $("#subMsg").className = "msg";
     const cfg = B.data.config;
     $("#gkBlurb").textContent = cfg.general.blurb || "Everyday trivia.";
     $("#gkStatus").textContent = dailyTag(cfg.general.id) + (set === cfg.general.id ? " · current" : "");
@@ -262,6 +263,7 @@
     } catch (e) {
       $("#subMsg").className = "msg bad";
       $("#subMsg").textContent = `Couldn't load ${setName(id)}. Check your connection and try again.`;
+      toast(`Couldn't load <b>${esc(setName(id))}</b>. Check your connection and try again.`);
       return;
     }
     set = id; cfg.set("set", id);
@@ -1094,7 +1096,10 @@
   applySkin(); soundUI();
   Promise.all([B.data.loadConfig(), B.data.loadStats()]).then(async () => {
     if (!B.data.info(set)) set = "";
-    if (set) { try { await B.data.loadSet(set); } catch (e) { /* the home screen offers Pick */ } }
+    if (set) {
+      try { await B.data.loadSet(set); }
+      catch (e) { setTimeout(() => toast(`Couldn't load <b>${esc(setName())}</b> questions. Check your connection, then pick it again.`), 600); }
+    }
     booted = true;
     route();
   }).catch(() => {

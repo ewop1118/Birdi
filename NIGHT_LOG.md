@@ -106,3 +106,8 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 
 ## Step 13: README
 - Rewritten for the new layout: quick start, every npm command, deploying to GitHub Pages, Netlify or Vercel, project structure, routes, the data layer, the daily (midnight Eastern), Plus hooks, and adding questions (with ids and `npm run validate`), themes, badges and skin tones. The older detailed sections (answer checking, scoring, real counts, performance) are kept, with their paths updated.
+
+## Step 14: Error states for question loading
+- If a class's questions can't load (offline, a flaky school network), the player now gets a clear message: a toast on start, plus a note on the subject picker saying to check the connection and pick the class again. Before, they were dropped on the picker with no explanation. Tested by blocking the file in the browser.
+- Already in place: a loading screen while the game starts, and a "Reload / Reset saved data" screen if the app itself fails to start.
+- New `tests/themes.test.js`: Auto season dates, Plus gating for Neon Night, and old saves falling back safely.
