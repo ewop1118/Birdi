@@ -40,6 +40,7 @@
     <a href="#/daily" data-nav="daily">Play Daily</a>
     <a href="#/practice" data-nav="practice">Practice</a>
     <a href="#/subjects" data-nav="subjects">Subjects</a>
+    <a href="#/leaderboard" data-nav="leaderboard">Leaderboard</a>
     <a href="#/profile" data-nav="profile">Profile</a>
     <a href="#/settings" data-nav="settings">Settings</a>
     <a href="#/how" data-nav="how">How to Play</a>
@@ -286,6 +287,7 @@
             <button type="button" class="btn go" id="shareBtn">Share result</button>
           </div>
           <p class="countdown" id="rCountdown"></p>
+          <p class="lbline" id="rBoard" hidden></p>
         </div>
       </div>
       <div class="px card">
@@ -380,6 +382,8 @@
         <h2 class="h3">Gameplay</h2>
         <label class="toggle"><input type="checkbox" id="optClock"> 20-second play clock</label>
         <label class="toggle"><input type="checkbox" id="optSuggest"> Show spelling suggestions while typing</label>
+        <label class="toggle"><input type="checkbox" id="optBoard"> Show my team on the online daily leaderboard</label>
+        <p class="hint" id="boardHint"></p>
         <h2 class="h3">Team and data</h2>
         <div class="row">
           <button type="button" class="btn" id="setEdit">Edit team</button>
@@ -394,6 +398,7 @@
         <ul class="pluslist" id="plusList"></ul>
         <label class="toggle"><input type="checkbox" id="optPlus"> Preview Plus on this device (for testing; there is no payment)</label>
       </div>
+      <p class="muted center" id="setVer"></p>
     </div>
   </section>
 
@@ -422,6 +427,16 @@
     </div>
   </section>
 
+  <!-- Today's leaderboard -->
+  <section class="screen" id="scrBoard" aria-labelledby="lbTitle" hidden>
+    <div class="wrap">
+      <p class="eyebrow" id="lbDate"></p>
+      <h1 class="h1" id="lbTitle">Today's leaderboard</h1>
+      <p class="lead" id="lbSub"></p>
+      <div id="lbBody" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- 404 -->
   <section class="screen" id="scrNotFound" aria-labelledby="nfTitle" hidden>
     <div class="wrap narrow center nf">
@@ -432,6 +447,13 @@
     </div>
   </section>
 </main>
+
+<footer class="foot" id="foot">
+  <span>Birdi <b id="verTxt">v1.2.0</b></span>
+  <a href="#/how">How to play</a>
+  <a href="#/leaderboard">Leaderboard</a>
+  <a href="#/settings">Settings</a>
+</footer>
 
 <!-- First-time tutorial (skippable). Settings → "Show the tutorial again" brings it back. -->
 <div class="overlay" id="tutorial" hidden>
@@ -453,6 +475,7 @@
 <script src="js/utils/store.js?v=20261213"></script>
 <script src="js/utils/time.js?v=20261213"></script>
 <script src="js/data/db.js?v=20261213"></script>
+<script src="js/data/leaderboard.js?v=20261213"></script>
 <script src="js/components/audio.js?v=20261213"></script>
 <script src="js/data/themes.js?v=20261213"></script>
 <script src="js/core/config.js?v=20261213"></script>

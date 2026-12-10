@@ -3,6 +3,9 @@
    Loaded first in the browser (as B.CONFIG) and by the Node tools/tests (require("./js/config.js")). */
 (function (root) {
   const CONFIG = {
+    // The app version shown in the footer and Settings. Bump it with each release (and package.json).
+    version: "1.2.0",
+
     // Submitting
     graceMs: 300,            // a submit up to this long after the play clock hits 0 still counts
 

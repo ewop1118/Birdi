@@ -47,7 +47,7 @@ styles/
   themes.css            page colours for each theme (CSS variables)
 js/
   utils/   dom.js (tiny $ helpers) · store.js (safe localStorage) · time.js (Eastern dates, midnight countdown)
-  data/    db.js (THE data layer: everything saved goes through B.db) · questions.js (loading, suggestions,
+  data/    db.js (THE data layer: everything saved goes through B.db) · leaderboard.js (daily leaderboard) · questions.js (loading, suggestions,
            daily and practice decks) · themes.js · skins.js (the 15 skin tones)
   core/    config.js (every tunable number) · match.js (answer checking + typo autocorrect) · odds.js (scoring)
            seed.js (date-seeded daily shuffle) · game.js (the 5 sports' rules) · field.js · badges.js (trophies, stats)
@@ -65,7 +65,7 @@ Scripts are plain `<script>` tags (no bundler) that share one global, `window.B`
 
 ### Pages (hash router)
 
-`#/` home · `#/daily[/sport]` · `#/practice[/sport]` · `#/subjects` · `#/team` · `#/profile` · `#/stats` · `#/trophies` · `#/settings` · `#/how` · `#/results` · `#/admin` (answer log). Anything else shows the 404 screen. Browser Back works everywhere.
+`#/` home · `#/daily[/sport]` · `#/practice[/sport]` · `#/subjects` · `#/leaderboard[/subject]` · `#/team` · `#/profile` · `#/stats` · `#/trophies` · `#/settings` · `#/how` · `#/results` · `#/admin` (answer log). Anything else shows the 404 screen. Browser Back works everywhere.
 
 ### Saved data
 
@@ -74,6 +74,56 @@ Everything goes through `B.db` in `js/data/db.js` (localStorage keys start with 
 ### Daily puzzle
 
 Each class has one daily per sport, the same for everyone. "Today" is the date in New York, and the new daily unlocks at **midnight Eastern** (`js/utils/time.js`). The order comes from `B.seed.dailyOrder(ids, date, class, sport)`, a seeded shuffle of the question ids. Practice never repeats a question until you've seen the whole class.
+
+### Version
+
+The version shows in the footer of every page and at the bottom of Settings (`v1.2.0 · build 20261213`: the release, then the `?v=` stamp of the files the browser actually loaded, handy for checking an update is live). To release, bump `version` in `js/core/config.js` and `package.json`, plus the `?v=` numbers in `index.html` (the build does those for you).
+
+### Daily leaderboard (`#/leaderboard`)
+
+Shows who did best today in each subject and sport ("Today's champions"), plus full standings. Only Daily games count, because everyone gets the same prompts. Ranking: the game's result (points, runs, goals, strokes to par), then the faster time, then more Rare+ answers. It resets at midnight Eastern with the daily. The results screen shows your place ("3rd of 41 today in Biology · Soccer").
+
+Out of the box it only shows dailies finished **on this device**, because GitHub Pages can't store anything. To make it a real leaderboard across every player, connect a free Supabase database (about 5 minutes, no credit card):
+
+1. Make a free account at [supabase.com](https://supabase.com) and create a project (any name; pick the region nearest your players).
+2. Open **SQL Editor** → **New query**, paste this and press **Run**:
+
+   ```sql
+   create table public.daily_scores (
+     date    date    not null,
+     set_id  text    not null check (char_length(set_id) between 1 and 40),
+     sport   text    not null check (sport in ('football','basketball','baseball','soccer','golf')),
+     player  text    not null check (char_length(player) between 8 and 40),
+     name    text    not null check (char_length(name) between 1 and 16),
+     rank    int     not null check (rank between -100 and 200),
+     score   text    not null check (char_length(score) <= 8),
+     unit    text    not null check (char_length(unit) <= 8),
+     time    int     not null check (time between 0 and 36000),
+     rare    int     not null check (rare between 0 and 50),
+     win     boolean not null default false,
+     created_at timestamptz not null default now(),
+     primary key (date, set_id, sport, player)
+   );
+   alter table public.daily_scores enable row level security;
+   grant select, insert on public.daily_scores to anon;
+   -- anyone can read the board; anyone can add a score for today (Eastern), nobody can change or delete one
+   create policy "read scores" on public.daily_scores for select to anon using (true);
+   create policy "add today's score" on public.daily_scores for insert to anon
+     with check (date between (now() at time zone 'America/New_York')::date - 1
+                          and (now() at time zone 'America/New_York')::date + 1);
+   ```
+3. Go to **Project Settings → API Keys**. Copy the **Project URL** and the **publishable** key (older projects call it the `anon` `public` key). This key is meant to be public; the rules above are what protect the table.
+4. Paste both into the top of `js/data/leaderboard.js`:
+   ```js
+   const SUPABASE_URL = "https://abcdefgh.supabase.co";
+   const SUPABASE_KEY = "sb_publishable_…";
+   ```
+5. Commit and push. The leaderboard now says "Live", and new daily scores appear for everyone.
+
+Good to know:
+- **Privacy:** only the team name (cleaned and checked against a word list), scores, times, the number of Rare+ answers and a random device id are sent: never the city, the answers or anything personal. Players can opt out in Settings ("Show my team on the online daily leaderboard").
+- **Cheating:** scores come from the player's browser, so a determined person could post a fake one. Fine for friends and classes; for anything with prizes you'd want a server that replays the game. To remove a bad row, open **Table Editor → daily_scores** in Supabase and delete it.
+- **Free tier:** a free project pauses after a week with no visits (open the dashboard to wake it), and the page loads up to 2,000 scores per day.
 
 ### Birdi Plus (premium hooks, no payments)
 

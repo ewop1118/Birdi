@@ -244,3 +244,21 @@ git checkout main && git merge overnight && git push
 - The 7-day strip labels (`12-04`) wrapped onto two lines on phones; they're now a weekday plus day number ("Thu 10"), with the full date on hover.
 - Legendary's color (`#ffd84a`) was nearly the same yellow as Solid (`#ffe14d`). Legendary is now a gold-and-orange stripe everywhere it's drawn as a bar (the Stats rarity bar, the results drive chart), and the legend uses real color swatches.
 - Performance check with the CPU slowed 4×, like a cheap Chromebook: home ready in 0.8 s, a game starts in 0.3 s, the title screen runs at 60 fps, and there's one 330 ms task while the stadium pictures are drawn at load. Nothing to fix.
+
+---
+
+# Daytime additions (you asked for these)
+
+## Version number (v1.2.0)
+- A footer on every page (except during a game) shows **Birdi v1.2.0**, plus links to How to play, Leaderboard and Settings. Settings shows the full version with the build stamp, e.g. `v1.2.0 · build 20261213`, which tells you exactly which files the browser loaded (handy when checking an update is live).
+- The version lives in `js/core/config.js` (`version`) and `package.json`. Bump both for each release.
+
+## Daily leaderboard (`#/leaderboard`, new "Leaderboard" item in the top menu)
+- **Today's champions:** for every subject someone played today, the best team in each of the 5 sports.
+- **Standings:** pick a subject and a sport to see the full ranking (top 25, plus your own row if you're lower), with time and Rare+ answers. Your row is highlighted with a "You" tag.
+- Only Daily games count (everyone gets the same prompts). Ranking: the game result, then faster time, then more Rare+ answers. It resets at midnight Eastern.
+- The results screen after a daily says where you placed ("3rd of 41 today in General Knowledge · Football") and links to the board.
+- **Needs you, to go live across players:** GitHub Pages can't store data, so until it's connected the board shows only the dailies finished on your own device (and says so). Connecting a free Supabase project takes about 5 minutes: README → "Daily leaderboard" has the SQL to paste and where to put the two values (`js/data/leaderboard.js`, top of the file). No credit card, and the key is a public one meant for web pages.
+- **Privacy and safety:** only the team name, score, time, Rare+ count and a random device id are sent; never the city or answers. Names are trimmed to 16 characters and checked against a word list ("Mystery Team" if they fail; tested so names like "Canal Kings", "Essex" and "Scunthorpe FC" still pass). Players can opt out in Settings. The table rules let anyone read and add today's scores, but nobody can edit or delete them.
+- **Know:** scores come from the browser, so someone determined could fake one. That's fine for friends and classes; delete bad rows in the Supabase table editor.
+- Tested: 7 new unit tests (ranking, champions, name cleaning, local mode, the exact request sent, opting out, re-sending scores that didn't arrive), and a browser run against a stand-in database on desktop and phone (posting, "3rd of 3" on results, subject and sport switching, no console errors, 0 accessibility problems).

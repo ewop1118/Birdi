@@ -56,6 +56,12 @@
 
   // "2026-12-10" → "Thu" (the key is already an Eastern date; noon UTC keeps the weekday right)
   const weekday = (k) => new Date(k + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
+  // "v1.2.0 · build 20261213": the release number plus the asset stamp actually loaded (handy for "is the new version live?")
+  const appVersion = () => {
+    const src = (document.querySelector('script[src*="pages/app.js"]') || {}).src || "";
+    const build = (src.match(/[?&]v=([\w-]+)/) || [])[1];
+    return `v${B.CONFIG.version}${build ? ` · build ${build}` : ""}`;
+  };
   // Link in the share text: the page without any #/route, e.g. https://ewop1118.github.io/Birdi/
   const shareURL = () => location.origin + location.pathname.replace(/index\.html$/, "");
 
@@ -76,8 +82,8 @@
   }
 
   /* ---------- Screens ---------- */
-  const TITLES = { scrSetup: "Your team", scrSubject: "Subjects", scrGame: "Game", scrResults: "Results", scrProfile: "Profile", scrStats: "Stats", scrTrophies: "Trophy case", scrSettings: "Settings", scrHelp: "How to play", scrAdmin: "Answer log", scrNotFound: "Page not found" };
-  const NAV_OF = { scrHome: "home", scrSubject: "subjects", scrSetup: "profile", scrProfile: "profile", scrStats: "profile", scrTrophies: "profile", scrSettings: "settings", scrAdmin: "settings", scrHelp: "how" };
+  const TITLES = { scrSetup: "Your team", scrSubject: "Subjects", scrGame: "Game", scrResults: "Results", scrProfile: "Profile", scrStats: "Stats", scrTrophies: "Trophy case", scrSettings: "Settings", scrHelp: "How to play", scrAdmin: "Answer log", scrNotFound: "Page not found", scrBoard: "Leaderboard" };
+  const NAV_OF = { scrHome: "home", scrSubject: "subjects", scrSetup: "profile", scrProfile: "profile", scrStats: "profile", scrTrophies: "profile", scrSettings: "settings", scrAdmin: "settings", scrHelp: "how", scrBoard: "leaderboard" };
   function show(id) {
     const from = current;
     for (const s of document.querySelectorAll(".screen")) s.hidden = s.id !== id;
@@ -88,6 +94,7 @@
     const label = TITLES[id] === "Game" && G ? `${SPORTS[G.sport].name} · ${G.mode === "daily" ? "Daily" : "Practice"}` : TITLES[id];
     document.title = label ? `${label} · Birdi` : "Birdi · Study like it's game day";
     if (id === "scrGame") $("#gameH1").textContent = label;
+    $("#foot").hidden = id === "scrGame" || id === "scrLoad";
     const navKey = id === "scrGame" || id === "scrResults" ? (G && G.mode === "practice" ? "practice" : "daily") : NAV_OF[id];
     for (const a of document.querySelectorAll("#topnav a")) {
       if (a.dataset.nav === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -618,6 +625,7 @@
     if (g.mode === "daily") {
       db.daily.save(g.date, g.set, g.sport, { score: g.result.score, unit: g.result.unit, win: g.result.win, title: g.result.title, time: g.result.time, game: g.snapshot() });
       db.daily.clearLive(g.set, g.sport);
+      g.lbSent = B.lb.submit(g);   // a promise; the results screen shows today's rank when it lands
     }
     const fresh = B.badges.record(g);
     saveBest(g);
@@ -692,6 +700,7 @@
     else { again.textContent = "Play again"; again.dataset.go = `practice:${g.sport}`; }
     $("#rCountdown").hidden = g.mode !== "daily";
     $("#rCountdown").innerHTML = `Next daily in <span class="cd">${T.fmtCountdown(T.msToMidnight())}</span>`;
+    boardLine(g);
     stopPlayClock();
     lastResult = g;
     history.replaceState(null, "", "#/results");
@@ -786,6 +795,11 @@
     $("#optClock").checked = opt.playClock;
     $("#optMotion").checked = opt.reduce;
     $("#optSuggest").checked = opt.suggest;
+    $("#optBoard").checked = cfg.get("lbShow");
+    $("#boardHint").textContent = B.lb.online
+      ? "Only your team name, scores and times are shown, never your city or answers. Turning this off stops new scores from being added; scores you already posted stay on today's board until midnight Eastern."
+      : "The online leaderboard isn't connected yet, so the leaderboard only shows dailies from this device.";
+    $("#setVer").textContent = `Birdi ${appVersion()}`;
     $("#optCrt").checked = opt.crt;
     $("#optPlus").checked = db.premium.isPremium();
     for (const r of document.querySelectorAll('input[name="ts"]')) r.checked = r.value === cfg.get("textSize");
@@ -797,6 +811,82 @@
     const t = B.themes.current();
     $("#themeHint").textContent = B.themes.pref === "auto" ? `Auto picks a theme by the date: Fright Night (Halloween) from October 15 to 31, Snow Bowl in December, Retro the rest of the year. Right now: ${t.name}.` : "";
   }
+
+  /* ---------- Today's leaderboard ----------
+     Data comes from B.lb (js/data/leaderboard.js): online when a Supabase project is connected,
+     otherwise this device's own dailies. */
+  let lbData = null, lbView = { set: "", sport: "" };
+  const lbTeam = (r) => `${esc(r.name)}${r.me ? ' <i class="you">You</i>' : ""}`;
+  const lbScore = (r) => `${esc(r.score)} <small>${esc(r.unit)}</small>`;
+  async function renderLeaderboard(want) {
+    const date = T.dateKey();
+    $("#lbDate").textContent = `Daily · ${new Date(date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" })}`;
+    $("#lbSub").textContent = `Who did best in each subject and sport today. Resets at midnight Eastern (in ${T.fmtCountdown(T.msToMidnight())}).`;
+    $("#lbBody").innerHTML = '<p class="muted lbload">Loading today\'s scores…</p>';
+    show("scrBoard");
+    const data = await B.lb.today(date);
+    if (current !== "scrBoard") return;
+    lbData = data;
+    if (want && B.data.info(want)) lbView.set = want;
+    drawLeaderboard();
+  }
+  function drawLeaderboard() {
+    const { rows, online, error } = lbData;
+    const status = !online ? "Showing dailies finished on this device. The online leaderboard isn't connected yet."
+      : error ? "Couldn't reach the online leaderboard. Showing dailies finished on this device."
+      : `Live: ${rows.length} daily game${rows.length === 1 ? "" : "s"} finished by Birdi players today.`;
+    if (!rows.length) {
+      $("#lbBody").innerHTML = `<p class="lbstatus">${esc(status)}</p><div class="px card center lbempty"><p><b>No dailies finished yet today.</b> Play one and grab the top spot!</p><p class="row center"><a class="btn big go" href="#/daily">Play today's daily</a></p></div>`;
+      return;
+    }
+    // subjects with scores today; yours first, then the busiest
+    const count = {};
+    for (const r of rows) count[r.set_id] = (count[r.set_id] || 0) + 1;
+    const sets = Object.keys(count).filter((id) => B.data.info(id)).sort((a, b) => (b === set) - (a === set) || count[b] - count[a] || setName(a).localeCompare(setName(b)));
+    if (!sets.includes(lbView.set)) lbView.set = sets.includes(set) ? set : sets[0];
+    const champs = B.lb.champions(rows);
+    const champHTML = sets.map((id) => `<div class="px card champ"><h3 class="h3">${esc(setName(id))}</h3><ul>${IDS.map((sp) => {
+      const r = champs[id][sp];
+      return `<li><span class="cs">${SPORTS[sp].emoji} ${esc(SPORTS[sp].name)}</span>${r ? `<span class="ct">${lbTeam(r)}</span><span class="cv">${lbScore(r)}</span>` : '<span class="ct muted">No one yet</span><span class="cv"></span>'}</li>`;
+    }).join("")}</ul></div>`).join("");
+    const played = IDS.filter((sp) => champs[lbView.set][sp]);
+    if (!played.includes(lbView.sport)) lbView.sport = played.includes(sport) ? sport : played[0];
+    $("#lbBody").innerHTML = `<p class="lbstatus">${esc(status)}</p>
+      <h2 class="h2">Today's champions</h2><div class="champs">${champHTML}</div>
+      <div class="px card lbstand"><h2 class="h2">Standings</h2>
+        <div class="lbctl"><label for="lbSet">Subject</label><select id="lbSet">${sets.map((id) => `<option value="${esc(id)}"${id === lbView.set ? " selected" : ""}>${esc(setName(id))} (${count[id]})</option>`).join("")}</select></div>
+        <div class="lbsports" role="radiogroup" aria-label="Sport">${IDS.map((sp) => `<label><input type="radio" name="lbsp" value="${sp}"${sp === lbView.sport ? " checked" : ""}${played.includes(sp) ? "" : " disabled"}><span>${SPORTS[sp].emoji} ${esc(SPORTS[sp].name)}</span></label>`).join("")}</div>
+        <div id="lbTable"></div>
+      </div>`;
+    drawStandings();
+  }
+  function drawStandings() {
+    const list = B.lb.standings(lbData.rows, lbView.set, lbView.sport);
+    const top = list.slice(0, 25), mine = list.findIndex((r) => r.me);
+    const row = (r, i) => `<tr class="${r.me ? "me" : ""}"><td class="rk">${i + 1}</td><td>${lbTeam(r)}</td><td>${lbScore(r)}</td><td>${T.fmtTime(r.time)}</td><td>${r.rare}</td></tr>`;
+    $("#lbTable").innerHTML = list.length ? `<div class="tscroll"><table class="stable lbt"><caption class="sr">${esc(setName(lbView.set))} ${esc(SPORTS[lbView.sport].name)} standings</caption>
+      <thead><tr><th>#</th><th>Team</th><th>Score</th><th>Time</th><th title="Rare or Legendary answers">Rare+</th></tr></thead>
+      <tbody>${top.map(row).join("")}${mine >= 25 ? `<tr class="gap"><td colspan="5">…</td></tr>${row(list[mine], mine)}` : ""}</tbody></table></div>
+      <p class="muted">${list.length} team${list.length === 1 ? "" : "s"} · ranked by score, then time, then Rare+ answers.</p>` : '<p class="muted">No one has played this one yet today.</p>';
+  }
+  $("#lbBody").addEventListener("change", (e) => {
+    if (e.target.id === "lbSet") { lbView.set = e.target.value; lbView.sport = ""; drawLeaderboard(); }
+    else if (e.target.name === "lbsp") { lbView.sport = e.target.value; drawStandings(); }
+  });
+  // Results screen: "3rd of 41 today in General Knowledge · Football"
+  function boardLine(g) {
+    const el = $("#rBoard");
+    el.hidden = g.mode !== "daily";
+    if (g.mode !== "daily") return;
+    const link = `<a href="#/leaderboard/${encodeURIComponent(g.set)}">See today's leaderboard</a>`;
+    el.innerHTML = link;
+    Promise.resolve(g.lbSent).then(() => B.lb.today(g.date)).then((d) => {
+      if (lastResult !== g || !d.online || d.error) return;
+      const list = B.lb.standings(d.rows, g.set, g.sport), i = list.findIndex((r) => r.me);
+      if (i >= 0) el.innerHTML = `<b>${ordinal(i + 1)} of ${list.length}</b> today in ${esc(setName(g.set))} · ${esc(SPORTS[g.sport].name)}. ${link}`;
+    }).catch(() => {});
+  }
+  const ordinal = (n) => { const sfx = ["th", "st", "nd", "rd"], v = n % 100; return n + (sfx[(v - 20) % 10] || sfx[v] || sfx[0]); };
 
   /* ---------- How to play ---------- */
   function renderHelp() {
@@ -871,6 +961,7 @@
       case "settings": return renderSettings();
       case "how": case "help": return renderHelp();
       case "admin": return renderAdmin();
+      case "leaderboard": case "board": return renderLeaderboard(b);
       case "results": return lastResult ? showResults(lastResult, [], true) : nav("/", true);
       default:
         // old links like birdi/#golf: pick that sport and go home
@@ -1069,6 +1160,7 @@
     opt.playClock = e.target.checked; cfg.set("playClock", opt.playClock);
     if (G && !G.over) G.playClock = G.playClock || opt.playClock;
   });
+  $("#optBoard").addEventListener("change", (e) => cfg.set("lbShow", e.target.checked));
   $("#optSuggest").addEventListener("change", (e) => { opt.suggest = e.target.checked; cfg.set("suggest", opt.suggest); if (!opt.suggest) closeSug(); });
   $("#optCrt").addEventListener("change", (e) => { opt.crt = e.target.checked; cfg.set("crt", opt.crt); applySkin(); });
   $("#optMotion").addEventListener("change", (e) => { opt.reduce = e.target.checked; cfg.set("reduceMotion", opt.reduce); B.stage.setReducedMotion(opt.reduce); applySkin(); });
@@ -1097,6 +1189,8 @@
   $("#howI2").src = B.stage.sprURL("target", {}, 4);
   $("#howI3").src = B.stage.sprURL("star", {}, 4);
   applySkin(); soundUI();
+  $("#verTxt").textContent = `v${B.CONFIG.version}`;
+  $("#verTxt").title = appVersion();
   Promise.all([B.data.loadConfig(), B.data.loadStats()]).then(async () => {
     if (!B.data.info(set)) set = "";
     if (set) {

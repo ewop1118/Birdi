@@ -11,7 +11,7 @@
 
    Saved keys (prefix "birdi:v1:"): team, theme, muted, playClock, reduceMotion, suggest, crt,
    textSize, seenHelp, seenTutorial, mode, set, sport, days, live3:<set>:<sport>, seen:<set>,
-   stats, badges, best, bests, counts, misses, plus. */
+   stats, badges, best, bests, counts, misses, plus, lbShow, pid. */
 window.B = window.B || {};
 {
   const S = B.store;
@@ -29,6 +29,7 @@ window.B = window.B || {};
     theme: "retro", muted: true, playClock: true, reduceMotion: false, suggest: true,
     crt: !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches),   // scanlines off for reduced-motion users
     textSize: "m", seenHelp: false, seenTutorial: false, mode: "daily", set: "", sport: "football",
+    lbShow: true,          // put my team name on the online daily leaderboard
   };
   const settings = {
     get: (k) => S.get(k, DEFAULTS[k]),
@@ -110,6 +111,15 @@ window.B = window.B || {};
   const account = {
     user: null,                    // { id, name } once accounts exist
     signedIn: () => false,
+    // A random id for this device, so the leaderboard can tell "you" apart from other teams with the same name
+    playerId() {
+      let id = S.get("pid", "");
+      if (!id) {
+        id = typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+        persist("pid", id);
+      }
+      return id;
+    },
     // Everything saved, as one object (a future "sync" or "move to a new device")
     exportAll() {
       const out = {};
