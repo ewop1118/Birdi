@@ -38,3 +38,10 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
   - `scoring.test.js`: the points formula, tiers, the Legendary cap, blending real counts, yards and golf distance growing with points;
   - `suggest.test.js`: nothing under 3 letters, at most 3 suggestions, lists that mix in wrong answers, spelling-first order, nothing for nonsense, typos offered the right spelling.
 - **Decide:** a player in California now gets the new daily at 9 pm their time, which matches the brief. Streaks saved before tonight were keyed by local date; the gap is a few hours at most, so I didn't convert them.
+
+## Step 4: One data layer (`js/data/db.js`)
+- Every saved thing now goes through `B.db`: team, settings, daily results and unfinished dailies, practice "seen" lists, stats, trophies, best scores, the answer log and the premium flag. No other file touches localStorage keys anymore.
+- It keeps the **same storage keys**, so everyone's existing team, streaks and stats carry over.
+- How to add accounts later is written at the top of `db.js`: keep the interface and swap the storage behind it. It also has an `account` stub with `exportAll()` and `resetAll()`.
+- Premium hook: `B.db.premium.isPremium()` / `has(feature)`. It's off by default and nothing uses it yet; the gated features come in a later step.
+- New `tests/db.test.js`. Lint, tests and the browser smoke test all pass.

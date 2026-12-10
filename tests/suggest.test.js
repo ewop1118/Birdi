@@ -4,7 +4,7 @@ const { browser, suite } = require("./helpers.js");
 const { t, done } = suite();
 
 (async () => {
-  const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/core/config.js", "js/core/match.js", "js/core/odds.js", "js/core/seed.js", "js/data/questions.js"]);
+  const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/data/db.js", "js/core/config.js", "js/core/match.js", "js/core/odds.js", "js/core/seed.js", "js/data/questions.js"]);
   await B.data.loadConfig();
   const sets = ["general", "biology", "us-history", "spanish-language"];
   for (const s of sets) await B.data.loadSet(s);

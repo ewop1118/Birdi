@@ -4,7 +4,7 @@
    Drawing lives in components/stage.js. */
 {
   const $ = (s) => document.querySelector(s);
-  const S = B.store, esc = B.esc, T = B.time;
+  const db = B.db, cfg = B.db.settings, esc = B.esc, T = B.time;
   const SPORTS = B.SPORTS, IDS = B.SPORT_IDS;
 
   const COLORS = ["#d23a2a", "#ec6a12", "#f2c14e", "#2f9e44", "#0f6b4f", "#118a8a", "#2d5bd1", "#1b2a6b", "#6b3fc4", "#9b1d4a", "#f4f4f4", "#23262b"];
@@ -21,14 +21,13 @@
   const ballURL = (id) => B.stage.sprURL(LOOK[id].ball, {}, id === "golf" ? 4 : id === "baseball" ? 5 : 4);
   const SQ = { broad: "🟩", medium: "🟨", niche: "🟪", legend: "🌟", inc: "⬛" };
 
-  let TEAM = S.get("team", null);
-  let mode = S.get("mode", "daily") === "practice" ? "practice" : "daily";
-  let set = S.get("set", "");   // question set: "general" or a class id
-  let sport = SPORTS[location.hash.slice(1)] ? location.hash.slice(1) : S.get("sport", "football");
+  let TEAM = db.team.get();
+  let mode = cfg.get("mode") === "practice" ? "practice" : "daily";
+  let set = cfg.get("set");   // question set: "general" or a class id
+  let sport = SPORTS[location.hash.slice(1)] ? location.hash.slice(1) : cfg.get("sport");
   if (!SPORTS[sport]) sport = "football";
   const PC_SECS = 20;
-  const sysReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const opt = { playClock: S.get("playClock", true), reduce: S.get("reduceMotion", false), suggest: S.get("suggest", true), crt: S.get("crt", !sysReduce) };
+  const opt = { playClock: cfg.get("playClock"), reduce: cfg.get("reduceMotion"), suggest: cfg.get("suggest"), crt: cfg.get("crt") };
   let pending = null;   // what a first-time player tapped (e.g. Play today's daily) before making a team / picking a subject
 
   let navId = 0;   // bumps when the player leaves a game, so a play that is still animating stops there
@@ -37,7 +36,7 @@
   const team = () => TEAM || DEFAULT_TEAM;
   // Today's finished dailies for one set, keyed by sport. Stored as days[date]["<set>:<sport>"].
   const todays = (st = set) => {
-    const d = S.get("days", {})[T.dateKey()] || {}, out = {};
+    const d = db.daily.on(T.dateKey()), out = {};
     for (const [k, v] of Object.entries(d)) if (k.startsWith(st + ":")) out[k.slice(st.length + 1)] = v;
     return out;
   };
@@ -79,10 +78,10 @@
 
   /* ---------- Landing page / home ---------- */
   // Best result per sport, compared by each sport's rank (higher is better, golf included).
-  const bests = () => S.get("bests", {});
+  const bests = () => db.stats.bests();
   function saveBest(g) {
     const all = bests(), r = g.result, cur = all[g.sport];
-    if (!cur || r.rank > cur.rank) { all[g.sport] = { score: r.score, unit: r.unit, rank: r.rank }; S.set("bests", all); }
+    if (!cur || r.rank > cur.rank) { all[g.sport] = { score: r.score, unit: r.unit, rank: r.rank }; db.stats.saveBests(all); }
   }
   function renderHome() {
     const t = team(), st = B.badges.streaks(), stats = B.badges.getStats();
@@ -153,12 +152,12 @@
       sp = IDS.find((id) => !todays()[id]);
       if (!sp) { md = "practice"; sp = sport; toast("All five dailies done today. Here's a practice game!"); }
     }
-    mode = md; S.set("mode", md);
+    mode = md; cfg.set("mode", md);
     startGame(sp || sport, md);
   }
   function setMode(md) {
     if (md === mode) return;
-    mode = md; S.set("mode", md);
+    mode = md; cfg.set("mode", md);
     B.sfx.play("clank");
     renderHome();
   }
@@ -228,12 +227,12 @@
       $("#subMsg").textContent = `Couldn't load ${setName(id)}. Check your connection and try again.`;
       return;
     }
-    set = id; S.set("set", id);
+    set = id; cfg.set("set", id);
     B.sfx.unlock(); B.sfx.play("whistle");
     toast(`Playbook: <b>${esc(setName(id))}</b>`);
     const p = pending; pending = null;
     if (p) play(p.md, p.sp); else goMenu();
-    if (!S.get("seenHelp", false)) openHelp();
+    if (!cfg.get("seenHelp")) openHelp();
   }
   $("#scrSubject").addEventListener("click", (e) => {
     const b = e.target.closest("button");
@@ -287,11 +286,10 @@
   }
 
   /* ---------- Game ---------- */
-  const liveKey = (sp, st = set) => `live3:${st}:${sp}`;
-  function startGame(sp, md) {
+    function startGame(sp, md) {
     if (!B.data.loaded(set)) return pickSubject(false);
     sport = sp; mode = md;
-    S.set("sport", sp); S.set("mode", md);
+    cfg.set("sport", sp); cfg.set("mode", md);
     if (location.hash !== "#" + sp) history.replaceState(null, "", "#" + sp);
     if (md === "daily") {
       const r = todays()[sp];
@@ -300,7 +298,7 @@
         return toast(`You've played today's ${setName()} ${SPORTS[sp].name.toLowerCase()} daily. Next one in ${T.fmtCountdown(T.msToMidnight())}.`);
       }
     }
-    const live = md === "daily" ? S.get(liveKey(sp), null) : null;
+    const live = md === "daily" ? db.daily.live(set, sp) : null;
     G = new B.Game({ sport: sp, mode: md, set, saved: live && live.date === T.dateKey() ? live : null });
     G.playClock = opt.playClock;
     t0 = null; busy = false; lockedPid = null;
@@ -488,15 +486,9 @@
   // Answers given on this device: counts per prompt (exportable, for data/answer-stats.json),
   // and a log of every wrong answer so answers the checker should have taken can be found.
   function logAnswer(p, raw, a, how) {
-    const c = S.get("counts", {});
-    const q = c[p.id] || (c[p.id] = { plays: 0, given: {} });
-    q.plays++;
-    if (a) q.given[a.name] = (q.given[a.name] || 0) + 1;
-    S.set("counts", c);
+    db.answers.count(p.id, a ? a.name : null);
     if (a || raw === "(no answer)") return;
-    const log = S.get("misses", []);
-    log.push({ id: p.id, prompt: p.prompt, set: p.set, typed: raw, date: new Date().toISOString(), clock: how === "clock" || undefined });
-    S.set("misses", log.slice(-B.CONFIG.missLogMax));
+    db.answers.logMiss({ id: p.id, prompt: p.prompt, set: p.set, typed: raw, date: new Date().toISOString(), clock: how === "clock" || undefined }, B.CONFIG.missLogMax);
   }
 
   async function doPlay(a, raw, how, at = Date.now()) {
@@ -524,7 +516,7 @@
     if (nav !== navId) { if (G.over) finishGame(nav); return; }
     renderBoard();
     if (G.over) return finishGame(nav);
-    if (G.mode === "daily") S.set(liveKey(G.sport, G.set), G.snapshot());
+    if (G.mode === "daily") db.daily.saveLive(G.set, G.sport, G.snapshot());
     renderPrompt();
     busy = false; lockedPid = null;
     setInput(true);
@@ -560,10 +552,8 @@
     const g = G;
     g.result.time = Math.round(g.elapsed);
     if (g.mode === "daily") {
-      const days = S.get("days", {}), k = g.date;
-      days[k] = { ...(days[k] || {}), [`${g.set}:${g.sport}`]: { score: g.result.score, unit: g.result.unit, win: g.result.win, title: g.result.title, time: g.result.time, game: g.snapshot() } };
-      S.set("days", days);
-      S.del(liveKey(g.sport, g.set));
+      db.daily.save(g.date, g.set, g.sport, { score: g.result.score, unit: g.result.unit, win: g.result.win, title: g.result.title, time: g.result.time, game: g.snapshot() });
+      db.daily.clearLive(g.set, g.sport);
     }
     const fresh = B.badges.record(g);
     saveBest(g);
@@ -710,7 +700,7 @@
   /* ---------- Events ---------- */
   // The BIRDI logo always goes home, even in the middle of a play. An unfinished daily is saved.
   function goHome() {
-    if (current === "scrGame" && G && G.mode === "daily" && !G.over) { syncClock(); S.set(liveKey(G.sport, G.set), G.snapshot()); }
+    if (current === "scrGame" && G && G.mode === "daily" && !G.over) { syncClock(); db.daily.saveLive(G.set, G.sport, G.snapshot()); }
     navId++; busy = false; stopPlayClock();
     for (const id of ["#settings", "#help"]) if (!$(id).hidden) closeOverlay(id);
     if (B.data.config) goMenu();
@@ -731,8 +721,8 @@
      Wrong answers from this device, a CSV download, and an export of answer counts in the
      data/answer-stats.json format (merge several with tools/merge-stats.js). */
   function renderAdmin() {
-    const log = S.get("misses", []).slice().reverse();
-    const counts = S.get("counts", {});
+    const log = db.answers.misses().slice().reverse();
+    const counts = db.answers.counts();
     const plays = Object.values(counts).reduce((n, q) => n + q.plays, 0);
     $("#admSum").textContent = `${log.length} wrong answer${log.length === 1 ? "" : "s"} logged · ${plays} answer${plays === 1 ? "" : "s"} counted on ${Object.keys(counts).length} prompts.`;
     $("#admRows").innerHTML = log.length
@@ -748,21 +738,21 @@
   }
   const csvCell = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
   $("#admCsv").addEventListener("click", () => {
-    const rows = [["date", "question_id", "set", "prompt", "typed", "clock"], ...S.get("misses", []).map((m) => [m.date, m.id, m.set, m.prompt, m.typed, m.clock ? "yes" : ""])];
+    const rows = [["date", "question_id", "set", "prompt", "typed", "clock"], ...db.answers.misses().map((m) => [m.date, m.id, m.set, m.prompt, m.typed, m.clock ? "yes" : ""])];
     download(`birdi-wrong-answers-${T.dateKey()}.csv`, rows.map((r) => r.map(csvCell).join(",")).join("\n"), "text/csv");
   });
   $("#admCounts").addEventListener("click", () => {
-    download(`birdi-answer-counts-${T.dateKey()}.json`, JSON.stringify({ questions: S.get("counts", {}) }, null, 1), "application/json");
+    download(`birdi-answer-counts-${T.dateKey()}.json`, JSON.stringify({ questions: db.answers.counts() }, null, 1), "application/json");
   });
   $("#admClear").addEventListener("click", () => {
     if (!confirm("Clear the wrong-answer log on this device? Answer counts are kept.")) return;
-    S.set("misses", []); renderAdmin();
+    db.answers.clearMisses(); renderAdmin();
   });
   $("#admBack").addEventListener("click", () => { if (location.hash === "#admin") history.replaceState(null, "", location.pathname); goMenu(); });
   $("#setLog").addEventListener("click", () => { closeOverlay("#settings"); if (!busy) renderAdmin(); });
   $("#editTeamBtn").addEventListener("click", () => renderSetup(true));
   $("#howBtn").addEventListener("click", openHelp);
-  $("#helpClose").addEventListener("click", () => { closeOverlay("#help"); S.set("seenHelp", true); });
+  $("#helpClose").addEventListener("click", () => { closeOverlay("#help"); cfg.set("seenHelp", true); });
   $("#modeLever").addEventListener("click", () => setMode(mode === "daily" ? "practice" : "daily"));
   $("#lvDaily").addEventListener("click", () => setMode("daily"));
   $("#lvPractice").addEventListener("click", () => setMode("practice"));
@@ -787,7 +777,7 @@
     readDraft();
     const first = !TEAM;
     TEAM = draft;
-    S.set("team", TEAM);
+    db.team.save(TEAM);
     applySkin();
     B.sfx.unlock(); B.sfx.play("badge");
     if (first) toast(`Welcome to the league, ${esc(TEAM.city)} ${esc(TEAM.team)}!`, "gold");
@@ -864,13 +854,13 @@
   });
   $("#optSound").addEventListener("change", (e) => { B.sfx.muted = !e.target.checked; soundUI(); if (!B.sfx.muted) B.sfx.play("broad"); });
   $("#optClock").addEventListener("change", (e) => {
-    opt.playClock = e.target.checked; S.set("playClock", opt.playClock);
+    opt.playClock = e.target.checked; cfg.set("playClock", opt.playClock);
     if (G && current === "scrGame" && !busy && !G.over) { G.playClock = G.playClock || opt.playClock; resetPlayClock(); }
     else if (!opt.playClock) resetPlayClock();
   });
-  $("#optSuggest").addEventListener("change", (e) => { opt.suggest = e.target.checked; S.set("suggest", opt.suggest); if (!opt.suggest) closeSug(); });
-  $("#optCrt").addEventListener("change", (e) => { opt.crt = e.target.checked; S.set("crt", opt.crt); applySkin(); });
-  $("#optMotion").addEventListener("change", (e) => { opt.reduce = e.target.checked; S.set("reduceMotion", opt.reduce); B.stage.setReducedMotion(opt.reduce); applySkin(); if (current === "scrHome") goMenu(); });
+  $("#optSuggest").addEventListener("change", (e) => { opt.suggest = e.target.checked; cfg.set("suggest", opt.suggest); if (!opt.suggest) closeSug(); });
+  $("#optCrt").addEventListener("change", (e) => { opt.crt = e.target.checked; cfg.set("crt", opt.crt); applySkin(); });
+  $("#optMotion").addEventListener("change", (e) => { opt.reduce = e.target.checked; cfg.set("reduceMotion", opt.reduce); B.stage.setReducedMotion(opt.reduce); applySkin(); if (current === "scrHome") goMenu(); });
   $("#muteBtn").addEventListener("click", () => { B.sfx.muted = !B.sfx.muted; soundUI(); if (!B.sfx.muted) { B.sfx.unlock(); B.sfx.play("broad"); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") for (const id of ["#settings", "#help"]) if (!$(id).hidden) closeOverlay(id); });
   for (const id of ["#settings", "#help"]) $(id).addEventListener("click", (e) => { if (e.target.id === id.slice(1)) closeOverlay(id); });

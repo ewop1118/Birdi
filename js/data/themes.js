@@ -43,13 +43,13 @@ window.B = window.B || {};
   };
 
   // Retro is the base theme. Others are picked by hand in Settings.
-  let pref = B.store.get("theme", "retro");
+  let pref = B.db.settings.get("theme");
   if (!THEMES[pref]) pref = "retro";   // old saves: "auto", "football", or the removed Halloween theme
 
   B.themes = {
     list: THEMES,
     get pref() { return pref; },
-    set pref(v) { pref = THEMES[v] ? v : "retro"; B.store.set("theme", pref); },
+    set pref(v) { pref = THEMES[v] ? v : "retro"; B.db.settings.set("theme", pref); },
     id: () => pref,
     current: () => THEMES[pref],
   };

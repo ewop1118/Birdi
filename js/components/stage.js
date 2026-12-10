@@ -889,7 +889,7 @@ window.B = window.B || {};
       cv = canvas; cv.width = W; cv.height = H;
       g = cv.getContext("2d", { alpha: false });
       g.imageSmoothingEnabled = false;
-      RM = matchMedia("(prefers-reduced-motion: reduce)").matches || B.store.get("reduceMotion", false);
+      RM = matchMedia("(prefers-reduced-motion: reduce)").matches || B.db.settings.get("reduceMotion");
       cv.addEventListener("pointerdown", (e) => {
         const r = cv.getBoundingClientRect();
         const hit = tap(((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H);

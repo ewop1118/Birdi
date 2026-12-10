@@ -34,7 +34,7 @@ const { t, done } = suite();
     for (const p of [0.5, 0.2, 0.05, 0.01, 0.002]) { const pts = O.points(p); assert.ok(pts > last); last = pts; }
   });
   await t("football yards and golf distance grow with points", () => {
-    const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/core/config.js", "js/core/odds.js", "js/core/game.js"]);
+    const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/data/db.js", "js/core/config.js", "js/core/odds.js", "js/core/game.js"]);
     const fb = B.SPORTS.football, gf = B.SPORTS.golf;
     const yards = (pts) => { const s = fb.init(); fb.play(s, "broad", pts); return s.yl - 20; };
     const dist = (pts) => { const s = gf.init(); gf.play(s, "broad", pts); return 540 - s.left; };
@@ -45,7 +45,7 @@ const { t, done } = suite();
     const s = fb.init(); fb.play(s, null); assert.strictEqual(s.yl, 20); assert.strictEqual(s.down, 2);
   });
   await t("basketball: Common 1, Solid 2, Rare and Legendary 3", () => {
-    const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/core/config.js", "js/core/odds.js", "js/core/game.js"]);
+    const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/data/db.js", "js/core/config.js", "js/core/odds.js", "js/core/game.js"]);
     const bk = B.SPORTS.basketball;
     for (const [tier, pts] of [["broad", 1], ["medium", 2], ["niche", 3], ["legend", 3]]) { const s = bk.init(); bk.play(s, tier); assert.strictEqual(s.pts, pts, tier); }
   });

@@ -94,22 +94,22 @@ window.B = window.B || {};
   // set until the player has seen every prompt in it (progress is stored in the browser).
   function practiceNext(set, usedInGame) {
     const all = promptsOf(set);
-    let seen = B.store.get("seen:" + set, []);
+    let seen = B.db.practice.seen(set);
     let pool = all.filter((p) => !usedInGame.includes(p.id) && !seen.includes(p.id));
     if (!pool.length) {
       seen = [];
-      B.store.set("seen:" + set, seen);
+      B.db.practice.saveSeen(set, seen);
       pool = all.filter((p) => !usedInGame.includes(p.id));
     }
     if (!pool.length) pool = all;
     const id = pool[Math.floor(Math.random() * pool.length)].id;
     seen.push(id);
-    B.store.set("seen:" + set, seen);
+    B.db.practice.saveSeen(set, seen);
     return id;
   }
   const seenCount = (set) => {
     const ids = new Set(promptsOf(set).map((p) => p.id));
-    return B.store.get("seen:" + set, []).filter((id) => ids.has(id)).length;
+    return B.db.practice.seen(set).filter((id) => ids.has(id)).length;
   };
 
   /* ---------- Loading ---------- */

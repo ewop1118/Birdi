@@ -3,7 +3,7 @@
 window.B = window.B || {};
 {
   let AC = null, noise = null;
-  let muted = B.store.get("muted", true);   // sounds start off; the mute button remembers your choice
+  let muted = B.db.settings.get("muted");   // sounds start off; the mute button remembers your choice
 
   function ctx() {
     if (!AC) {
@@ -85,6 +85,6 @@ window.B = window.B || {};
     play(name) { try { (SFX[name] || (() => {}))(); } catch (e) { /* audio errors never break the game */ } },
     unlock: ctx,
     get muted() { return muted; },
-    set muted(v) { muted = !!v; B.store.set("muted", muted); },
+    set muted(v) { muted = !!v; B.db.settings.set("muted", muted); },
   };
 }

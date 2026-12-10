@@ -29,17 +29,17 @@ window.B = window.B || {};
   ];
 
   const blank = () => ({ games: 0, wins: 0, tds: 0, plays: 0, ans: { broad: 0, medium: 0, niche: 0, legend: 0, inc: 0 }, subj: {}, areas: {}, sports: {} });
-  const getStats = () => ({ ...blank(), ...B.store.get("stats", {}) });
+  const getStats = () => ({ ...blank(), ...B.db.stats.get() });
 
   // Days with at least one finished daily, walking back from today (or yesterday).
   function streaks() {
-    const days = B.store.get("days", {});
+    const days = B.db.daily.all();
     const has = (k) => days[k] && Object.keys(days[k]).length > 0;
     let n = 0, k = B.time.dateKey();
     if (!has(k)) k = B.time.addDays(k, -1);
     while (has(k)) { n++; k = B.time.addDays(k, -1); }
-    const longest = Math.max(n, B.store.get("best", 0));
-    if (longest > B.store.get("best", 0)) B.store.set("best", longest);
+    const longest = Math.max(n, B.db.stats.bestStreak());
+    if (longest > B.db.stats.bestStreak()) B.db.stats.saveBestStreak(longest);
     return { streak: n, longest };
   }
 
@@ -59,16 +59,16 @@ window.B = window.B || {};
         b.n++; b.valid += valid; if (p.tier === "niche" || p.tier === "legend") b.niche++;
       }
     }
-    B.store.set("stats", s);
+    B.db.stats.save(s);
     return check(game);
   }
   function check(game = null) {
     const s = getStats();
-    const got = B.store.get("badges", {});
+    const got = B.db.stats.badges();
     const st = streaks();
     // Most sport dailies finished today within one subject (keys look like "biology:golf").
     const per = {};
-    for (const k of Object.keys(B.store.get("days", {})[B.time.dateKey()] || {})) { const set = k.includes(":") ? k.split(":")[0] : ""; per[set] = (per[set] || 0) + 1; }
+    for (const k of Object.keys(B.db.daily.on(B.time.dateKey()))) { const set = k.includes(":") ? k.split(":")[0] : ""; per[set] = (per[set] || 0) + 1; }
     const ctx = { ...st, themeId: B.themes.id(), dailyToday: Math.max(0, ...Object.values(per)) };
     const fresh = [];
     for (const b of BADGES) {
@@ -77,7 +77,7 @@ window.B = window.B || {};
       try { ok = !!b.test(s, game, ctx); } catch (e) { ok = false; }
       if (ok) { got[b.id] = B.time.dateKey(); fresh.push(b); }
     }
-    if (fresh.length) B.store.set("badges", got);
+    if (fresh.length) B.db.stats.saveBadges(got);
     return fresh;
   }
   // Best subject: most points per answer (niche 3, medium 2, broad 1), at least 3 answers.
@@ -91,5 +91,5 @@ window.B = window.B || {};
     return best;
   }
 
-  B.badges = { list: BADGES, record, check, getStats, streaks, bestSubject, unlocked: () => B.store.get("badges", {}) };
+  B.badges = { list: BADGES, record, check, getStats, streaks, bestSubject, unlocked: () => B.db.stats.badges() };
 }

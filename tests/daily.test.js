@@ -41,7 +41,7 @@ const { t, done } = suite();
     for (let i = 0; i < 1000; i++) { const x = r1(); assert.strictEqual(x, r2()); assert.ok(x >= 0 && x < 1); }
   });
   await t("daily deck from the real question bank, and practice never repeats until all seen", async () => {
-    const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/core/config.js", "js/core/match.js", "js/core/odds.js", "js/core/seed.js", "js/data/questions.js"]);
+    const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/data/db.js", "js/core/config.js", "js/core/match.js", "js/core/odds.js", "js/core/seed.js", "js/data/questions.js"]);
     await B.data.loadConfig();
     await B.data.loadSet("biology");
     const d1 = B.data.dailyDeck("biology", "football", "2026-12-11"), d2 = B.data.dailyDeck("biology", "football", "2026-12-11");
