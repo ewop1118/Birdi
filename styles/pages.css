@@ -104,3 +104,8 @@ body[data-ts="xl"] main, body[data-ts="xl"] .overlay { zoom: 1.25; }
 .cpk.locked { padding-left: 10px; color: var(--muted); }
 .cpk.locked .tag { font-style: normal; }
 .swatches:not(:has(input[type="radio"]:checked)) .cpk { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Profile empty state */
+.pempty { margin: 14px 0 4px; padding: 14px; border: 3px dashed var(--hi); background: var(--lo); }
+.pempty p { margin: 0 0 10px; }
+.pempty .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }

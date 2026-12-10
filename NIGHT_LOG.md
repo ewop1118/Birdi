@@ -96,3 +96,8 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
   - the game screen had no page heading, so it now has a hidden one ("Football · Daily") for screen readers;
   - the playing field canvas is now announced as an image with its description.
 - After the fixes there are **0 violations** on every page and theme. Already in place: labels on every input, the autocomplete as a proper combobox (arrow keys, Enter, Esc), focus outlines, the skip link, and alt text on images.
+
+## Step 12: Share link + profile empty state
+- The Wordle-style share text (emoji squares for each play's rarity) now ends with the game's link, so friends can tap straight in.
+- Profile before your first game shows a "Rookie season!" note with Play Daily and Practice buttons instead of a wall of zeros. Stats already had an empty state, and the trophy case shows all trophies as locked with how to earn them.
+- Checked question counts: every class has 50–52 questions, and all four rarity tiers show up in every class.

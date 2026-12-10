@@ -54,6 +54,9 @@
   const setName = (id = set) => (B.data.info(id) || {}).name || "General Knowledge";
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  // Link in the share text: the page without any #/route, e.g. https://ewop1118.github.io/Birdi/
+  const shareURL = () => location.origin + location.pathname.replace(/index\.html$/, "");
+
   /* ---------- Look: theme + team colours ---------- */
   function applySkin() {
     document.body.dataset.skin = B.themes.id();
@@ -675,7 +678,7 @@
       const miss = g.missedNiche(p);
       return `<li><p class="q">${esc(p.prompt)} <span class="chip">${esc(p.subject)}</span></p><p>You played <b class="t-${p.tier}">${esc(p.name || "no answer")}</b> <span class="muted">(${p.tier === "inc" ? "miss" : `${B.TIER[p.tier].toLowerCase()}, ${p.pts || 0} pts`})</span></p>${miss.length ? `<p class="mn">Rare answers: <b>${miss.map(esc).join(" · ")}</b></p>` : ""}</li>`;
     }).join("");
-    $("#shareBtn").dataset.text = `Birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${fc ? `\nBetter than ${fc.pct}% of players` : ""}`;
+    $("#shareBtn").dataset.text = `Birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${fc ? `\nBetter than ${fc.pct}% of players` : ""}\n${shareURL()}`;
     $("#shareBtn").textContent = navigator.share ? "Share result" : "Copy result";
     $("#shareText").textContent = $("#shareBtn").dataset.text;
     const next = IDS.find((id) => !todays(g.set)[id]);
@@ -725,7 +728,10 @@
       ["Current streak", `${st.streak} day${st.streak === 1 ? "" : "s"}`], ["Longest streak", `${st.longest} day${st.longest === 1 ? "" : "s"}`],
       ["Trophies", `${got} of ${B.badges.list.length}`],
     ];
-    $("#prStats").innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+    // Empty state: before the first game only the subject and trophies rows mean anything.
+    $("#prEmpty").hidden = s.games > 0;
+    const shown = s.games > 0 ? rows : rows.filter(([k]) => k === "Current subject" || k === "Trophies");
+    $("#prStats").innerHTML = shown.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
     show("scrProfile");
   }
   function renderTrophies() {
