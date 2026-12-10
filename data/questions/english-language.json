@@ -39,11 +39,18 @@
     },
     {
      "main": "Imagery",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Sensory imagery",
+      "Sensory details"
+     ]
     },
     {
      "main": "Foreshadowing",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Foreshadow"
+     ]
     },
     {
      "main": "Irony",
@@ -94,11 +101,17 @@
     },
     {
      "main": "Euphemism",
-     "p": 0.0082
+     "p": 0.0082,
+     "aliases": [
+      "Euphemisms"
+     ]
     },
     {
      "main": "Idiom",
-     "p": 0.0073
+     "p": 0.0073,
+     "aliases": [
+      "Idioms"
+     ]
     },
     {
      "main": "Pun",
@@ -118,23 +131,39 @@
     },
     {
      "main": "Dramatic Irony",
-     "p": 0.0041
+     "p": 0.0041,
+     "aliases": [
+      "Dramatic"
+     ]
     },
     {
      "main": "Situational Irony",
-     "p": 0.0036
+     "p": 0.0036,
+     "aliases": [
+      "Situational"
+     ]
     },
     {
      "main": "Verbal Irony",
-     "p": 0.0032
+     "p": 0.0032,
+     "aliases": [
+      "Verbal"
+     ]
     },
     {
      "main": "Point of View",
-     "p": 0.0029
+     "p": 0.0029,
+     "aliases": [
+      "POV",
+      "Perspective"
+     ]
     },
     {
      "main": "Characterization",
-     "p": 0.0026
+     "p": 0.0026,
+     "aliases": [
+      "Characterisation"
+     ]
     },
     {
      "main": "Suspense",
@@ -146,7 +175,10 @@
     },
     {
      "main": "Rhetorical Question",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Rhetorical questions"
+     ]
     },
     {
      "main": "Anaphora",
@@ -182,7 +214,10 @@
     },
     {
      "main": "Anthropomorphism",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Anthropomorphize"
+     ]
     },
     {
      "main": "Antithesis",
@@ -218,7 +253,10 @@
     },
     {
      "main": "Pathetic Fallacy",
-     "p": 0.00016
+     "p": 0.00016,
+     "aliases": [
+      "Pathetic fallacy device"
+     ]
     },
     {
      "main": "Kenning",
@@ -254,15 +292,24 @@
     },
     {
      "main": "In Medias Res",
-     "p": 0.000047
+     "p": 0.000047,
+     "aliases": [
+      "In media res"
+     ]
     },
     {
      "main": "Deus Ex Machina",
-     "p": 0.000041
+     "p": 0.000041,
+     "aliases": [
+      "Deus ex machina device"
+     ]
     },
     {
      "main": "Chekhov's Gun",
-     "p": 0.000035
+     "p": 0.000035,
+     "aliases": [
+      "Chekhov gun"
+     ]
     },
     {
      "main": "Red Herring",
@@ -271,17 +318,24 @@
     {
      "main": "Frame Story",
      "aliases": [
-      "Frame Narrative"
+      "Frame Narrative",
+      "Story within a story"
      ],
      "p": 0.000027
     },
     {
      "main": "Stream of Consciousness",
-     "p": 0.000023
+     "p": 0.000023,
+     "aliases": [
+      "Interior monologue"
+     ]
     },
     {
      "main": "Unreliable Narrator",
-     "p": 0.00002
+     "p": 0.00002,
+     "aliases": [
+      "Unreliable narration"
+     ]
     },
     {
      "main": "Verisimilitude",
@@ -301,7 +355,10 @@
     },
     {
      "main": "Synesthesia",
-     "p": 0.00001
+     "p": 0.00001,
+     "aliases": [
+      "Synaesthesia"
+     ]
     },
     {
      "main": "Sibilance",
@@ -380,7 +437,10 @@
     },
     {
      "main": "Direct object",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "DO"
+     ]
     },
     {
      "main": "Tense",
@@ -388,15 +448,26 @@
     },
     {
      "main": "Gerund",
-     "p": 0.01
+     "p": 0.01,
+     "aliases": [
+      "Gerunds"
+     ]
     },
     {
      "main": "Participle",
-     "p": 0.0092
+     "p": 0.0092,
+     "aliases": [
+      "Participles",
+      "Past participle",
+      "Present participle"
+     ]
     },
     {
      "main": "Infinitive",
-     "p": 0.0082
+     "p": 0.0082,
+     "aliases": [
+      "Infinitives"
+     ]
     },
     {
      "main": "Prefix",
@@ -408,11 +479,17 @@
     },
     {
      "main": "Indirect object",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "IO"
+     ]
     },
     {
      "main": "Appositive",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Appositives"
+     ]
     },
     {
      "main": "Subjunctive",
@@ -438,32 +515,48 @@
     {
      "main": "Auxiliary verb",
      "aliases": [
-      "helping verb"
+      "helping verb",
+      "Auxiliary"
      ],
      "p": 0.00083
     },
     {
      "main": "Modal verb",
-     "p": 0.00072
+     "p": 0.00072,
+     "aliases": [
+      "Modal",
+      "Modal auxiliary"
+     ]
     },
     {
      "main": "Dependent clause",
      "aliases": [
-      "subordinate clause"
+      "subordinate clause",
+      "Dependent"
      ],
      "p": 0.00063
     },
     {
      "main": "Independent clause",
-     "p": 0.00054
+     "p": 0.00054,
+     "aliases": [
+      "Main clause"
+     ]
     },
     {
      "main": "Relative clause",
-     "p": 0.00047
+     "p": 0.00047,
+     "aliases": [
+      "Adjective clause"
+     ]
     },
     {
      "main": "Predicate nominative",
-     "p": 0.00041
+     "p": 0.00041,
+     "aliases": [
+      "Predicate noun",
+      "Subject complement"
+     ]
     },
     {
      "main": "Predicate adjective",
@@ -471,15 +564,24 @@
     },
     {
      "main": "Determiner",
-     "p": 0.00031
+     "p": 0.00031,
+     "aliases": [
+      "Determiners"
+     ]
     },
     {
      "main": "Antecedent",
-     "p": 0.00027
+     "p": 0.00027,
+     "aliases": [
+      "Antecedents"
+     ]
     },
     {
      "main": "Dangling modifier",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Dangling participle"
+     ]
     },
     {
      "main": "Split infinitive",
@@ -487,27 +589,46 @@
     },
     {
      "main": "Passive voice",
-     "p": 0.00018
+     "p": 0.00018,
+     "aliases": [
+      "Passive"
+     ]
     },
     {
      "main": "Active voice",
-     "p": 0.00016
+     "p": 0.00016,
+     "aliases": [
+      "Active"
+     ]
     },
     {
      "main": "Transitive verb",
-     "p": 0.00014
+     "p": 0.00014,
+     "aliases": [
+      "Transitive"
+     ]
     },
     {
      "main": "Intransitive verb",
-     "p": 0.00012
+     "p": 0.00012,
+     "aliases": [
+      "Intransitive"
+     ]
     },
     {
      "main": "Linking verb",
-     "p": 0.0001
+     "p": 0.0001,
+     "aliases": [
+      "Copula"
+     ]
     },
     {
      "main": "Possessive",
-     "p": 0.000089
+     "p": 0.000089,
+     "aliases": [
+      "Possessive noun",
+      "Possessive pronoun"
+     ]
     },
     {
      "main": "Comma splice",
@@ -515,11 +636,17 @@
     },
     {
      "main": "Conjunctive adverb",
-     "p": 0.000067
+     "p": 0.000067,
+     "aliases": [
+      "Conjunctive adverbs"
+     ]
     },
     {
      "main": "Expletive",
-     "p": 0.000059
+     "p": 0.000059,
+     "aliases": [
+      "Expletive construction"
+     ]
     },
     {
      "main": "Morpheme",
@@ -538,15 +665,27 @@
    "answers": [
     {
      "main": "Ethos",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Ethical appeal",
+      "Credibility"
+     ]
     },
     {
      "main": "Pathos",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Emotional appeal",
+      "Emotion"
+     ]
     },
     {
      "main": "Logos",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Logical appeal",
+      "Logic"
+     ]
     },
     {
      "main": "Audience",
@@ -562,7 +701,10 @@
     },
     {
      "main": "Exigence",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Exigency"
+     ]
     },
     {
      "main": "Context",
@@ -574,7 +716,11 @@
     },
     {
      "main": "Kairos",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Timeliness",
+      "Timing"
+     ]
     },
     {
      "main": "Occasion",
@@ -582,11 +728,17 @@
     },
     {
      "main": "Rhetorical triangle",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Aristotelian triangle"
+     ]
     },
     {
      "main": "SOAPSTone",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "SOAPS"
+     ]
     },
     {
      "main": "Subject",
@@ -602,7 +754,10 @@
     },
     {
      "main": "Persona",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Speaker persona"
+     ]
     },
     {
      "main": "Medium",
@@ -633,6 +788,9 @@
     "Rhyme scheme",
     "Meter",
     "Stanza"
+   ],
+   "reject": [
+    "logo"
    ]
   },
   {
@@ -656,7 +814,10 @@
     },
     {
      "main": "Claim",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Claims"
+     ]
     },
     {
      "main": "Evidence",
@@ -664,7 +825,10 @@
     },
     {
      "main": "Counterargument",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Counterclaim"
+     ]
     },
     {
      "main": "Syllogism",
@@ -672,15 +836,24 @@
     },
     {
      "main": "Rebuttal",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Rebut"
+     ]
     },
     {
      "main": "Concession",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Concede"
+     ]
     },
     {
      "main": "Refutation",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Refute"
+     ]
     },
     {
      "main": "Warrant",
@@ -688,7 +861,10 @@
     },
     {
      "main": "Thesis",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Thesis statement"
+     ]
     },
     {
      "main": "Enthymeme",
@@ -696,19 +872,33 @@
     },
     {
      "main": "Toulmin model",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Toulmin",
+      "Toulmin argument"
+     ]
     },
     {
      "main": "Rogerian argument",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Rogerian"
+     ]
     },
     {
      "main": "Classical argument",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Aristotelian argument",
+      "Classical"
+     ]
     },
     {
      "main": "Abductive reasoning",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Abduction"
+     ]
     },
     {
      "main": "Qualifier",
@@ -720,7 +910,10 @@
     },
     {
      "main": "Line of reasoning",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Reasoning"
+     ]
     },
     {
      "main": "Analogy",
@@ -728,11 +921,17 @@
     },
     {
      "main": "Causal argument",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Cause and effect argument"
+     ]
     },
     {
      "main": "Proposal argument",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Proposal"
+     ]
     },
     {
      "main": "Definition argument",
@@ -756,65 +955,103 @@
    "answers": [
     {
      "main": "Ad hominem",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Personal attack"
+     ]
     },
     {
      "main": "Straw man",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Straw man fallacy"
+     ]
     },
     {
      "main": "Slippery slope",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Slippery slope fallacy"
+     ]
     },
     {
      "main": "Bandwagon",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Bandwagon fallacy",
+      "Appeal to popularity",
+      "Ad populum"
+     ]
     },
     {
      "main": "Red herring",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Red herring fallacy"
+     ]
     },
     {
      "main": "False dilemma",
      "aliases": [
       "either-or fallacy",
-      "false dichotomy"
+      "false dichotomy",
+      "Either or",
+      "Black-and-white fallacy"
      ],
      "p": 0.042
     },
     {
      "main": "Circular reasoning",
      "aliases": [
-      "begging the question"
+      "begging the question",
+      "Circular argument"
      ],
      "p": 0.038
     },
     {
      "main": "Hasty generalization",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Overgeneralization",
+      "Hasty generalisation"
+     ]
     },
     {
      "main": "Appeal to authority",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "False authority",
+      "Argument from authority"
+     ]
     },
     {
      "main": "Post hoc",
      "aliases": [
-      "post hoc ergo propter hoc"
+      "post hoc ergo propter hoc",
+      "False cause"
      ],
      "p": 0.027
     },
     {
      "main": "Tu quoque",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Appeal to hypocrisy"
+     ]
     },
     {
      "main": "Appeal to ignorance",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Argument from ignorance"
+     ]
     },
     {
      "main": "Non sequitur",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Does not follow"
+     ]
     },
     {
      "main": "Genetic fallacy",
@@ -826,7 +1063,10 @@
     },
     {
      "main": "Loaded question",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Complex question"
+     ]
     },
     {
      "main": "Equivocation",
@@ -834,31 +1074,53 @@
     },
     {
      "main": "Appeal to tradition",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Tradition"
+     ]
     },
     {
      "main": "Appeal to nature",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Naturalistic fallacy"
+     ]
     },
     {
      "main": "Sunk cost fallacy",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Sunk cost"
+     ]
     },
     {
      "main": "Texas sharpshooter",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Texas sharpshooter fallacy"
+     ]
     },
     {
      "main": "Composition fallacy",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Fallacy of composition"
+     ]
     },
     {
      "main": "Division fallacy",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Fallacy of division"
+     ]
     },
     {
      "main": "Middle ground fallacy",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Middle ground",
+      "Argument to moderation"
+     ]
     },
     {
      "main": "Gish gallop",
@@ -890,11 +1152,18 @@
     },
     {
      "main": "Humorous",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Funny",
+      "Comic"
+     ]
     },
     {
      "main": "Angry",
-     "p": 0.095
+     "p": 0.095,
+     "aliases": [
+      "Furious"
+     ]
     },
     {
      "main": "Hopeful",
@@ -902,15 +1171,25 @@
     },
     {
      "main": "Sad",
-     "p": 0.071
+     "p": 0.071,
+     "aliases": [
+      "Sorrowful",
+      "Mournful"
+     ]
     },
     {
      "main": "Ironic",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Irony"
+     ]
     },
     {
      "main": "Nostalgic",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Wistful"
+     ]
     },
     {
      "main": "Optimistic",
@@ -930,7 +1209,10 @@
     },
     {
      "main": "Critical",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Disapproving"
+     ]
     },
     {
      "main": "Sincere",
@@ -938,7 +1220,10 @@
     },
     {
      "main": "Sardonic",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Mocking"
+     ]
     },
     {
      "main": "Wry",
@@ -946,43 +1231,77 @@
     },
     {
      "main": "Didactic",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Instructive",
+      "Preachy"
+     ]
     },
     {
      "main": "Indignant",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Outraged"
+     ]
     },
     {
      "main": "Reverent",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Respectful",
+      "Reverential"
+     ]
     },
     {
      "main": "Condescending",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Patronizing"
+     ]
     },
     {
      "main": "Melancholy",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Melancholic"
+     ]
     },
     {
      "main": "Somber",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Sombre",
+      "Grave"
+     ]
     },
     {
      "main": "Whimsical",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Playful"
+     ]
     },
     {
      "main": "Contemptuous",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Scornful",
+      "Disdainful"
+     ]
     },
     {
      "main": "Ambivalent",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Conflicted"
+     ]
     },
     {
      "main": "Incredulous",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Disbelieving"
+     ]
     },
     {
      "main": "Earnest",
@@ -990,19 +1309,33 @@
     },
     {
      "main": "Cynical",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Skeptical"
+     ]
     },
     {
      "main": "Laudatory",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Admiring",
+      "Praising"
+     ]
     },
     {
      "main": "Scathing",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Harsh",
+      "Biting"
+     ]
     },
     {
      "main": "Elegiac",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Mourning"
+     ]
     },
     {
      "main": "Urgent",
@@ -1010,7 +1343,10 @@
     },
     {
      "main": "Conciliatory",
-     "p": 0.00015
+     "p": 0.00015,
+     "aliases": [
+      "Appeasing"
+     ]
     }
    ],
    "decoys": [
@@ -1026,65 +1362,106 @@
    "answers": [
     {
      "main": "Simple sentence",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Simple"
+     ]
     },
     {
      "main": "Compound sentence",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Compound"
+     ]
     },
     {
      "main": "Complex sentence",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Complex"
+     ]
     },
     {
      "main": "Question",
      "aliases": [
-      "interrogative"
+      "interrogative",
+      "Interrogative sentence"
      ],
      "p": 0.12
     },
     {
      "main": "Compound-complex sentence",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Compound complex"
+     ]
     },
     {
      "main": "Declarative",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Declarative sentence",
+      "Statement"
+     ]
     },
     {
      "main": "Imperative",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Imperative sentence",
+      "Command"
+     ]
     },
     {
      "main": "Exclamatory",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Exclamatory sentence",
+      "Exclamation"
+     ]
     },
     {
      "main": "Fragment",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Sentence fragment"
+     ]
     },
     {
      "main": "Run-on",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Run-on sentence"
+     ]
     },
     {
      "main": "Periodic sentence",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Periodic"
+     ]
     },
     {
      "main": "Loose sentence",
      "aliases": [
-      "cumulative sentence"
+      "cumulative sentence",
+      "Loose"
      ],
      "p": 0.002
     },
     {
      "main": "Balanced sentence",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Balanced"
+     ]
     },
     {
      "main": "Parallel structure",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Parallelism"
+     ]
     },
     {
      "main": "Rhetorical question",
@@ -1096,15 +1473,25 @@
     },
     {
      "main": "Telegraphic sentence",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Telegraphic"
+     ]
     },
     {
      "main": "Inverted syntax",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Inversion",
+      "Inverted sentence"
+     ]
     },
     {
      "main": "Antithetical sentence",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Antithesis"
+     ]
     },
     {
      "main": "Chiasmus",
@@ -1132,7 +1519,10 @@
    "answers": [
     {
      "main": "Period",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Full stop"
+     ]
     },
     {
      "main": "Comma",
@@ -1140,7 +1530,10 @@
     },
     {
      "main": "Question mark",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Interrogation point"
+     ]
     },
     {
      "main": "Exclamation point",
@@ -1163,11 +1556,20 @@
     },
     {
      "main": "Quotation marks",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Quotes",
+      "Quotation mark",
+      "Inverted commas"
+     ]
     },
     {
      "main": "Parentheses",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Parenthesis",
+      "Round brackets"
+     ]
     },
     {
      "main": "Hyphen",
@@ -1175,7 +1577,10 @@
     },
     {
      "main": "Dash",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Dashes"
+     ]
     },
     {
      "main": "Em dash",
@@ -1187,15 +1592,26 @@
     },
     {
      "main": "Ellipsis",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Dot dot dot",
+      "Ellipses"
+     ]
     },
     {
      "main": "Brackets",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Square brackets"
+     ]
     },
     {
      "main": "Slash",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Forward slash",
+      "Virgule"
+     ]
     },
     {
      "main": "Interrobang",
@@ -1203,7 +1619,10 @@
     },
     {
      "main": "Guillemets",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Angle quotes"
+     ]
     },
     {
      "main": "Asterisk",
@@ -1211,11 +1630,17 @@
     },
     {
      "main": "Braces",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Curly brackets"
+     ]
     },
     {
      "main": "Pilcrow",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Paragraph mark"
+     ]
     },
     {
      "main": "Section sign",
@@ -1223,7 +1648,10 @@
     },
     {
      "main": "Interpunct",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Middle dot"
+     ]
     },
     {
      "main": "Tilde",
@@ -1243,47 +1671,83 @@
    "answers": [
     {
      "main": "Argumentative essay",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Argument essay",
+      "Argumentative"
+     ]
     },
     {
      "main": "Persuasive essay",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Persuasive"
+     ]
     },
     {
      "main": "Narrative essay",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Narrative"
+     ]
     },
     {
      "main": "Expository essay",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Expository",
+      "Informative essay"
+     ]
     },
     {
      "main": "Research paper",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Research essay"
+     ]
     },
     {
      "main": "Rhetorical analysis",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Rhetorical analysis essay"
+     ]
     },
     {
      "main": "Synthesis essay",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Synthesis"
+     ]
     },
     {
      "main": "Compare and contrast essay",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Compare and contrast",
+      "Comparison essay"
+     ]
     },
     {
      "main": "Cause and effect essay",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Cause and effect"
+     ]
     },
     {
      "main": "Memoir",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Memoirs"
+     ]
     },
     {
      "main": "Op-ed",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Opinion piece"
+     ]
     },
     {
      "main": "Speech",
@@ -1291,7 +1755,10 @@
     },
     {
      "main": "Personal essay",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Personal narrative"
+     ]
     },
     {
      "main": "Satire",
@@ -1311,7 +1778,11 @@
     },
     {
      "main": "Commencement address",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Commencement speech",
+      "Graduation speech"
+     ]
     },
     {
      "main": "Sermon",
@@ -1335,7 +1806,10 @@
     },
     {
      "main": "Lyric essay",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Lyrical essay"
+     ]
     },
     {
      "main": "Personal statement",
@@ -1347,7 +1821,10 @@
     },
     {
      "main": "Literature review",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Lit review"
+     ]
     }
    ],
    "decoys": [
@@ -1363,38 +1840,62 @@
    "answers": [
     {
      "main": "I Have a Dream",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "I Have a Dream speech"
+     ]
     },
     {
      "main": "Gettysburg Address",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Gettysburg"
+     ]
     },
     {
      "main": "Inaugural address",
      "aliases": [
-      "JFK inaugural"
+      "JFK inaugural",
+      "Kennedy's inaugural address",
+      "Ask not what your country can do for you"
      ],
      "p": 0.14
     },
     {
      "main": "Pearl Harbor speech",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Infamy speech"
+     ]
     },
     {
      "main": "Ain't I a Woman",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Ain't I a Woman speech"
+     ]
     },
     {
      "main": "Give me liberty or give me death",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Give Me Liberty speech",
+      "Patrick Henry's speech"
+     ]
     },
     {
      "main": "A House Divided",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "House Divided speech"
+     ]
     },
     {
      "main": "Farewell Address",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Washington's Farewell Address"
+     ]
     },
     {
      "main": "The Ballot or the Bullet",
@@ -1402,15 +1903,25 @@
     },
     {
      "main": "Day of Infamy",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "A date which will live in infamy"
+     ]
     },
     {
      "main": "Second Inaugural Address",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Lincoln's Second Inaugural",
+      "With malice toward none"
+     ]
     },
     {
      "main": "Four Freedoms",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Four Freedoms speech"
+     ]
     },
     {
      "main": "What to the Slave Is the Fourth of July",
@@ -1418,39 +1929,67 @@
     },
     {
      "main": "Cross of Gold",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Cross of Gold speech"
+     ]
     },
     {
      "main": "I've Been to the Mountaintop",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Mountaintop speech"
+     ]
     },
     {
      "main": "Checkers speech",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Checkers"
+     ]
     },
     {
      "main": "Tear down this wall",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Tear Down This Wall speech",
+      "Mr. Gorbachev, tear down this wall"
+     ]
     },
     {
      "main": "Challenger disaster speech",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Challenger speech"
+     ]
     },
     {
      "main": "Ich bin ein Berliner",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Berliner speech"
+     ]
     },
     {
      "main": "Women's Rights Are Human Rights",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Women's rights speech"
+     ]
     },
     {
      "main": "A More Perfect Union",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "More Perfect Union speech"
+     ]
     },
     {
      "main": "Atlanta Exposition Address",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Atlanta Compromise"
+     ]
     }
    ],
    "decoys": [
@@ -1596,7 +2135,11 @@
     },
     {
      "main": "David Foster Wallace",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Foster Wallace",
+      "DFW"
+     ]
     },
     {
      "main": "Brent Staples",
@@ -1618,7 +2161,10 @@
     },
     {
      "main": "Samuel Johnson",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Dr. Johnson"
+     ]
     },
     {
      "main": "Gloria Anzaldua",
@@ -1629,7 +2175,10 @@
     },
     {
      "main": "bell hooks",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "hooks"
+     ]
     },
     {
      "main": "Jamaica Kincaid",
@@ -1643,6 +2192,9 @@
     "Robert Frost",
     "Emily Dickinson",
     "Edgar Allan Poe"
+   ],
+   "reject": [
+    "hook"
    ]
   },
   {
@@ -1652,7 +2204,11 @@
    "answers": [
     {
      "main": "Introduction",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Intro",
+      "Introductory paragraph"
+     ]
     },
     {
      "main": "Thesis statement",
@@ -1663,19 +2219,32 @@
     },
     {
      "main": "Body paragraph",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Body paragraphs",
+      "Body"
+     ]
     },
     {
      "main": "Conclusion",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Concluding paragraph"
+     ]
     },
     {
      "main": "Topic sentence",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Topic sentences"
+     ]
     },
     {
      "main": "Hook",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Attention grabber"
+     ]
     },
     {
      "main": "Evidence",
@@ -1683,15 +2252,24 @@
     },
     {
      "main": "Commentary",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Analysis and commentary"
+     ]
     },
     {
      "main": "Transition",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Transitions"
+     ]
     },
     {
      "main": "Counterargument",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Counterclaim"
+     ]
     },
     {
      "main": "Line of reasoning",
@@ -1723,15 +2301,24 @@
     },
     {
      "main": "Embedded quotation",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Embedded quote"
+     ]
     },
     {
      "main": "Citation",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Citations"
+     ]
     },
     {
      "main": "Signal phrase",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Attributive tag"
+     ]
     },
     {
      "main": "Analysis",
@@ -1739,7 +2326,10 @@
     },
     {
      "main": "Sophistication point",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Sophistication"
+     ]
     },
     {
      "main": "Complexity",
@@ -1771,15 +2361,25 @@
     },
     {
      "main": "First",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Firstly",
+      "First of all"
+     ]
     },
     {
      "main": "Finally",
-     "p": 0.097
+     "p": 0.097,
+     "aliases": [
+      "Lastly"
+     ]
     },
     {
      "main": "Also",
-     "p": 0.084
+     "p": 0.084,
+     "aliases": [
+      "Additionally"
+     ]
     },
     {
      "main": "Because",
@@ -1811,11 +2411,17 @@
     },
     {
      "main": "For example",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "For instance"
+     ]
     },
     {
      "main": "Conversely",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "By contrast"
+     ]
     },
     {
      "main": "Notwithstanding",
@@ -1831,11 +2437,17 @@
     },
     {
      "main": "Hence",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Thence"
+     ]
     },
     {
      "main": "Thus",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "So"
+     ]
     },
     {
      "main": "Likewise",
@@ -1855,7 +2467,10 @@
     },
     {
      "main": "To illustrate",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "As an illustration"
+     ]
     },
     {
      "main": "Admittedly",
@@ -1867,7 +2482,10 @@
     },
     {
      "main": "Ultimately",
-     "p": 0.0003
+     "p": 0.0003,
+     "aliases": [
+      "In the end"
+     ]
     },
     {
      "main": "Whereas",
@@ -1907,7 +2525,10 @@
     },
     {
      "main": "Parallelism",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Parallel structure"
+     ]
     },
     {
      "main": "Assonance",
@@ -1919,7 +2540,10 @@
     },
     {
      "main": "Refrain",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Refrains"
+     ]
     },
     {
      "main": "Anadiplosis",
@@ -1927,7 +2551,10 @@
     },
     {
      "main": "Antimetabole",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Antimetabole device"
+     ]
     },
     {
      "main": "Chiasmus",
@@ -1952,7 +2579,8 @@
     {
      "main": "Climax",
      "aliases": [
-      "gradatio"
+      "gradatio",
+      "Gradation"
      ],
      "p": 0.0009
     },
@@ -1966,11 +2594,17 @@
     },
     {
      "main": "Tricolon",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Rule of three"
+     ]
     },
     {
      "main": "Isocolon",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Isocolon device"
+     ]
     },
     {
      "main": "Anaphora in a speech",
@@ -2018,7 +2652,10 @@
     },
     {
      "main": "Extended metaphor",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Extended"
+     ]
     },
     {
      "main": "Hyperbole",
@@ -2026,7 +2663,10 @@
     },
     {
      "main": "Understatement",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Meiosis"
+     ]
     },
     {
      "main": "Litotes",
@@ -2034,7 +2674,10 @@
     },
     {
      "main": "Conceit",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Metaphysical conceit"
+     ]
     },
     {
      "main": "Apostrophe",
@@ -2058,7 +2701,10 @@
     },
     {
      "main": "Antonomasia",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Antonomasia device"
+     ]
     },
     {
      "main": "Periphrasis",
@@ -2075,13 +2721,17 @@
     {
      "main": "Transferred epithet",
      "aliases": [
-      "hypallage"
+      "hypallage",
+      "Transferred"
      ],
      "p": 0.0005
     },
     {
      "main": "Mixed metaphor",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Mixed metaphors"
+     ]
     }
    ],
    "decoys": [
@@ -2105,7 +2755,10 @@
     },
     {
      "main": "Slang",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Slangy"
+     ]
     },
     {
      "main": "Simple",
@@ -2117,7 +2770,11 @@
     },
     {
      "main": "Colloquial",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Colloquialism",
+      "Colloquialisms"
+     ]
     },
     {
      "main": "Abstract",
@@ -2129,31 +2786,52 @@
     },
     {
      "main": "Jargon",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Technical jargon"
+     ]
     },
     {
      "main": "Archaic",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Old-fashioned"
+     ]
     },
     {
      "main": "Connotative",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Connotation"
+     ]
     },
     {
      "main": "Denotative",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Denotation"
+     ]
     },
     {
      "main": "Pedantic",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Bookish"
+     ]
     },
     {
      "main": "Euphonious",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Euphonic"
+     ]
     },
     {
      "main": "Cacophonous",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Harsh-sounding"
+     ]
     },
     {
      "main": "Monosyllabic",
@@ -2165,15 +2843,25 @@
     },
     {
      "main": "Vernacular",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Everyday language"
+     ]
     },
     {
      "main": "Esoteric",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Obscure"
+     ]
     },
     {
      "main": "Ornate",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Flowery",
+      "Florid"
+     ]
     },
     {
      "main": "Plain",
@@ -2185,7 +2873,11 @@
     },
     {
      "main": "Elevated",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "High diction",
+      "Lofty"
+     ]
     },
     {
      "main": "Clinical",
@@ -2201,11 +2893,17 @@
     },
     {
      "main": "Latinate",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Latin-derived"
+     ]
     },
     {
      "main": "Anglo-Saxon",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Germanic"
+     ]
     }
    ],
    "decoys": [
@@ -2281,11 +2979,17 @@
     },
     {
      "main": "Bene",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Ben"
+     ]
     },
     {
      "main": "Chron",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Chrono"
+     ]
     },
     {
      "main": "Cred",
@@ -2301,11 +3005,17 @@
     },
     {
      "main": "Phil",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Philo"
+     ]
     },
     {
      "main": "Morph",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Morpho"
+     ]
     },
     {
      "main": "Path",
@@ -2336,7 +3046,10 @@
     },
     {
      "main": "Hydr",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Hydro"
+     ]
     },
     {
      "main": "Geo",
@@ -2344,11 +3057,17 @@
     },
     {
      "main": "Ambi",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Amphi"
+     ]
     },
     {
      "main": "Circum",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Circ"
+     ]
     },
     {
      "main": "Omni",
@@ -2380,11 +3099,18 @@
    "answers": [
     {
      "main": "Criticize",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Criticise",
+      "Criticism"
+     ]
     },
     {
      "main": "Praise",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Praising"
+     ]
     },
     {
      "main": "Blame",
@@ -2396,19 +3122,31 @@
     },
     {
      "main": "Condemn",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Condemnation"
+     ]
     },
     {
      "main": "Denounce",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Denunciation"
+     ]
     },
     {
      "main": "Commend",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Commendation"
+     ]
     },
     {
      "main": "Applaud",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Applause"
+     ]
     },
     {
      "main": "Scold",
@@ -2420,7 +3158,10 @@
     },
     {
      "main": "Castigate",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Castigation"
+     ]
     },
     {
      "main": "Berate",
@@ -2432,35 +3173,60 @@
     },
     {
      "main": "Lambaste",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Lambast"
+     ]
     },
     {
      "main": "Reprimand",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Reproach"
+     ]
     },
     {
      "main": "Censure",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Censured"
+     ]
     },
     {
      "main": "Chastise",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Chasten"
+     ]
     },
     {
      "main": "Disparage",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Belittle"
+     ]
     },
     {
      "main": "Deride",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Ridicule",
+      "Mock"
+     ]
     },
     {
      "main": "Laud",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Lauded"
+     ]
     },
     {
      "main": "Extol",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Extoll"
+     ]
     },
     {
      "main": "Exalt",
@@ -2468,7 +3234,10 @@
     },
     {
      "main": "Eulogize",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Eulogise"
+     ]
     },
     {
      "main": "Acclaim",
@@ -2484,7 +3253,10 @@
     },
     {
      "main": "Vilify",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Malign"
+     ]
     },
     {
      "main": "Admonish",
@@ -2504,7 +3276,10 @@
    "answers": [
     {
      "main": "Short",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Shortened"
+     ]
     },
     {
      "main": "Brief",
@@ -2516,7 +3291,10 @@
     },
     {
      "main": "Quick",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Speedy"
+     ]
     },
     {
      "main": "Fleeting",
@@ -2540,7 +3318,10 @@
     },
     {
      "main": "Transient",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Transience"
+     ]
     },
     {
      "main": "Transitory",
@@ -2572,11 +3353,17 @@
     },
     {
      "main": "Succinct",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Succinctness"
+     ]
     },
     {
      "main": "Concise",
-     "p": 0.00061
+     "p": 0.00061,
+     "aliases": [
+      "Concision"
+     ]
     },
     {
      "main": "Pithy",
@@ -2588,7 +3375,10 @@
     },
     {
      "main": "Provisional",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Interim"
+     ]
     }
    ],
    "decoys": [
@@ -2616,15 +3406,24 @@
     },
     {
      "main": "Hardheaded",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Pigheaded"
+     ]
     },
     {
      "main": "Obstinate",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Obstinacy"
+     ]
     },
     {
      "main": "Tenacious",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Tenacity"
+     ]
     },
     {
      "main": "Relentless",
@@ -2636,11 +3435,18 @@
     },
     {
      "main": "Headstrong",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Willful",
+      "Wilful"
+     ]
     },
     {
      "main": "Steadfast",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Staunch"
+     ]
     },
     {
      "main": "Intransigent",
@@ -2664,7 +3470,10 @@
     },
     {
      "main": "Dogged",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Doggedness"
+     ]
     },
     {
      "main": "Indefatigable",
@@ -2676,11 +3485,17 @@
     },
     {
      "main": "Adamant",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Firm"
+     ]
     },
     {
      "main": "Intractable",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Unmanageable"
+     ]
     },
     {
      "main": "Unwavering",
@@ -2688,11 +3503,17 @@
     },
     {
      "main": "Resolute",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Resolved"
+     ]
     },
     {
      "main": "Perseverant",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Persevering"
+     ]
     },
     {
      "main": "Refractory",
@@ -2724,7 +3545,10 @@
     },
     {
      "main": "Cheerful",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Cheery"
+     ]
     },
     {
      "main": "Excited",
@@ -2736,7 +3560,10 @@
     },
     {
      "main": "Content",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Contented"
+     ]
     },
     {
      "main": "Elated",
@@ -2752,7 +3579,10 @@
     },
     {
      "main": "Merry",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Jolly"
+     ]
     },
     {
      "main": "Ebullient",
@@ -2780,7 +3610,10 @@
     },
     {
      "main": "Ecstatic",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Overjoyed"
+     ]
     },
     {
      "main": "Exultant",
@@ -2796,7 +3629,10 @@
     },
     {
      "main": "Gleeful",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Glee"
+     ]
     },
     {
      "main": "Jocund",
@@ -2804,7 +3640,10 @@
     },
     {
      "main": "Sanguine",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Optimistic"
+     ]
     },
     {
      "main": "Beatific",
@@ -2836,7 +3675,10 @@
     },
     {
      "main": "Chatty",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Chattering"
+     ]
     },
     {
      "main": "Shy",
@@ -2848,11 +3690,17 @@
     },
     {
      "main": "Wordy",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Long-winded"
+     ]
     },
     {
      "main": "Reserved",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Introverted"
+     ]
     },
     {
      "main": "Outspoken",
@@ -2880,11 +3728,17 @@
     },
     {
      "main": "Taciturn",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Uncommunicative"
+     ]
     },
     {
      "main": "Reticent",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Reserved silence"
+     ]
     },
     {
      "main": "Laconic",
@@ -2896,7 +3750,10 @@
     },
     {
      "main": "Effusive",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Gushing"
+     ]
     },
     {
      "main": "Mum",
@@ -2948,15 +3805,24 @@
     },
     {
      "main": "Diligent",
-     "p": 0.049
+     "p": 0.049,
+     "aliases": [
+      "Diligence"
+     ]
     },
     {
      "main": "Industrious",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Industry"
+     ]
     },
     {
      "main": "Sluggish",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Slow"
+     ]
     },
     {
      "main": "Productive",
@@ -2964,15 +3830,24 @@
     },
     {
      "main": "Indolent",
-     "p": 0.0025
+     "p": 0.0025,
+     "aliases": [
+      "Indolence"
+     ]
     },
     {
      "main": "Slothful",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Sloth"
+     ]
     },
     {
      "main": "Lethargic",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Lethargy"
+     ]
     },
     {
      "main": "Torpid",
@@ -3008,7 +3883,10 @@
     },
     {
      "main": "Conscientious",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Conscientiousness"
+     ]
     },
     {
      "main": "Laborious",
@@ -3048,15 +3926,24 @@
     },
     {
      "main": "Generous",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Generosity"
+     ]
     },
     {
      "main": "Compassionate",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Compassion"
+     ]
     },
     {
      "main": "Merciful",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Mercy"
+     ]
     },
     {
      "main": "Harsh",
@@ -3064,7 +3951,10 @@
     },
     {
      "main": "Heartless",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Cold-hearted"
+     ]
     },
     {
      "main": "Charitable",
@@ -3076,11 +3966,17 @@
     },
     {
      "main": "Benevolent",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Benevolence"
+     ]
     },
     {
      "main": "Magnanimous",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Magnanimity"
+     ]
     },
     {
      "main": "Altruistic",
@@ -3100,15 +3996,24 @@
     },
     {
      "main": "Malevolent",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Malevolence"
+     ]
     },
     {
      "main": "Malicious",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Malice"
+     ]
     },
     {
      "main": "Callous",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Unfeeling"
+     ]
     },
     {
      "main": "Sadistic",
@@ -3116,7 +4021,10 @@
     },
     {
      "main": "Vindictive",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Vengeful"
+     ]
     },
     {
      "main": "Spiteful",
@@ -3124,7 +4032,10 @@
     },
     {
      "main": "Ruthless",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Merciless"
+     ]
     },
     {
      "main": "Draconian",
@@ -3148,7 +4059,10 @@
    "answers": [
     {
      "main": "Confusing",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Confused"
+     ]
     },
     {
      "main": "Clear",
@@ -3164,7 +4078,11 @@
     },
     {
      "main": "Puzzling",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Perplexing",
+      "Baffling"
+     ]
     },
     {
      "main": "Vague",
@@ -3172,7 +4090,11 @@
     },
     {
      "main": "Obvious",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Evident",
+      "Apparent"
+     ]
     },
     {
      "main": "Plain",
@@ -3184,11 +4106,17 @@
     },
     {
      "main": "Ambiguous",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Ambiguity"
+     ]
     },
     {
      "main": "Obscure",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Obscurity"
+     ]
     },
     {
      "main": "Esoteric",
@@ -3204,11 +4132,17 @@
     },
     {
      "main": "Convoluted",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Complicated"
+     ]
     },
     {
      "main": "Enigmatic",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mysterious"
+     ]
     },
     {
      "main": "Cryptic",
@@ -3220,7 +4154,10 @@
     },
     {
      "main": "Lucid",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Lucidity"
+     ]
     },
     {
      "main": "Perspicuous",
@@ -3232,7 +4169,10 @@
     },
     {
      "main": "Explicit",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Clear-cut"
+     ]
     },
     {
      "main": "Equivocal",
@@ -3260,15 +4200,26 @@
    "answers": [
     {
      "main": "MLA",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "MLA format",
+      "Modern Language Association"
+     ]
     },
     {
      "main": "APA",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "APA format",
+      "American Psychological Association"
+     ]
     },
     {
      "main": "Works Cited",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Works cited page"
+     ]
     },
     {
      "main": "Bibliography",
@@ -3276,7 +4227,11 @@
     },
     {
      "main": "Chicago style",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "Chicago",
+      "Chicago Manual of Style"
+     ]
     },
     {
      "main": "In-text citation",
@@ -3284,11 +4239,17 @@
     },
     {
      "main": "Footnote",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Footnotes"
+     ]
     },
     {
      "main": "Endnote",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Endnotes"
+     ]
     },
     {
      "main": "Author",
@@ -3304,7 +4265,10 @@
     },
     {
      "main": "Parenthetical citation",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Parenthetical"
+     ]
     },
     {
      "main": "Hanging indent",
@@ -3312,7 +4276,10 @@
     },
     {
      "main": "DOI",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Digital object identifier"
+     ]
     },
     {
      "main": "URL",
@@ -3320,7 +4287,10 @@
     },
     {
      "main": "Date accessed",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Access date"
+     ]
     },
     {
      "main": "Annotated bibliography",
@@ -3332,7 +4302,10 @@
     },
     {
      "main": "Harvard style",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Harvard"
+     ]
     },
     {
      "main": "IEEE",
@@ -3344,7 +4317,10 @@
     },
     {
      "main": "Page number",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Page numbers"
+     ]
     },
     {
      "main": "Edition",
@@ -3368,15 +4344,24 @@
    "answers": [
     {
      "main": "Primary source",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Primary"
+     ]
     },
     {
      "main": "Secondary source",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Secondary"
+     ]
     },
     {
      "main": "Credibility",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Credible"
+     ]
     },
     {
      "main": "Website",
@@ -3388,11 +4373,19 @@
     },
     {
      "main": "Scholarly journal",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Academic journal",
+      "Journal article"
+     ]
     },
     {
      "main": "Peer-reviewed article",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Peer review",
+      "Peer-reviewed"
+     ]
     },
     {
      "main": "Bias",
@@ -3412,19 +4405,31 @@
     },
     {
      "main": "Tertiary source",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Tertiary"
+     ]
     },
     {
      "main": "CRAAP test",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "CRAAP"
+     ]
     },
     {
      "main": "Lateral reading",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Read laterally"
+     ]
     },
     {
      "main": "Currency",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Timeliness"
+     ]
     },
     {
      "main": "Relevance",
@@ -3496,7 +4501,10 @@
     },
     {
      "main": "Sarcasm",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Sarcastic"
+     ]
     },
     {
      "main": "Verbal irony",
@@ -3528,7 +4536,10 @@
     },
     {
      "main": "Double entendre",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Double meaning"
+     ]
     },
     {
      "main": "Malapropism",
@@ -3552,11 +4563,17 @@
     },
     {
      "main": "Socratic irony",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Feigned ignorance"
+     ]
     },
     {
      "main": "Cosmic irony",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Irony of fate"
+     ]
     },
     {
      "main": "Bathos",
@@ -3584,11 +4601,18 @@
    "answers": [
     {
      "main": "Their and there",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "There, their, they're",
+      "Their there they're"
+     ]
     },
     {
      "main": "Your and you're",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "You're and your"
+     ]
     },
     {
      "main": "Its and it's",
@@ -3596,83 +4620,144 @@
     },
     {
      "main": "To and too",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "To, too, two",
+      "Two and too"
+     ]
     },
     {
      "main": "Then and than",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Than and then"
+     ]
     },
     {
      "main": "Affect and effect",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Effect and affect"
+     ]
     },
     {
      "main": "Accept and except",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Except and accept"
+     ]
     },
     {
      "main": "Lose and loose",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Loose and lose"
+     ]
     },
     {
      "main": "Fewer and less",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Less and fewer"
+     ]
     },
     {
      "main": "Who and whom",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Whom and who"
+     ]
     },
     {
      "main": "Lie and lay",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Lay and lie"
+     ]
     },
     {
      "main": "Complement and compliment",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Compliment and complement"
+     ]
     },
     {
      "main": "Principal and principle",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Principle and principal"
+     ]
     },
     {
      "main": "Stationary and stationery",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Stationery and stationary"
+     ]
     },
     {
      "main": "Elicit and illicit",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Illicit and elicit"
+     ]
     },
     {
      "main": "Allusion and illusion",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Illusion and allusion"
+     ]
     },
     {
      "main": "Imply and infer",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Infer and imply"
+     ]
     },
     {
      "main": "Discreet and discrete",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Discrete and discreet"
+     ]
     },
     {
      "main": "Farther and further",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Further and farther"
+     ]
     },
     {
      "main": "Ensure and insure",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Insure and ensure"
+     ]
     },
     {
      "main": "Capital and capitol",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Capitol and capital"
+     ]
     },
     {
      "main": "Emigrate and immigrate",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Immigrate and emigrate"
+     ]
     },
     {
      "main": "Disinterested and uninterested",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Uninterested and disinterested"
+     ]
     }
    ],
    "decoys": [
@@ -3688,11 +4773,17 @@
    "answers": [
     {
      "main": "Run-on sentence",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Run-on"
+     ]
     },
     {
      "main": "Fragment",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Sentence fragment"
+     ]
     },
     {
      "main": "Comma splice",
@@ -3700,19 +4791,32 @@
     },
     {
      "main": "Spelling error",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Misspelling"
+     ]
     },
     {
      "main": "Double negative",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Double negatives"
+     ]
     },
     {
      "main": "Subject-verb agreement error",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Subject-verb agreement"
+     ]
     },
     {
      "main": "Pronoun-antecedent agreement error",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Pronoun agreement",
+      "Pronoun-antecedent agreement"
+     ]
     },
     {
      "main": "Dangling modifier",
@@ -3724,15 +4828,26 @@
     },
     {
      "main": "Shift in tense",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Tense shift",
+      "Verb tense shift"
+     ]
     },
     {
      "main": "Faulty parallelism",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Faulty parallel structure",
+      "Nonparallel structure"
+     ]
     },
     {
      "main": "Vague pronoun reference",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Unclear pronoun reference"
+     ]
     },
     {
      "main": "Split infinitive",
@@ -3740,7 +4855,10 @@
     },
     {
      "main": "Ending with a preposition",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Dangling preposition"
+     ]
     },
     {
      "main": "Squinting modifier",
@@ -3748,7 +4866,10 @@
     },
     {
      "main": "Faulty comparison",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Illogical comparison"
+     ]
     },
     {
      "main": "Mixed construction",
@@ -3756,7 +4877,10 @@
     },
     {
      "main": "Passive voice overuse",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Passive voice"
+     ]
     },
     {
      "main": "Wordiness",
@@ -3768,11 +4892,17 @@
     },
     {
      "main": "Apostrophe misuse",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Misused apostrophe"
+     ]
     },
     {
      "main": "Unnecessary comma",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Extra comma"
+     ]
     },
     {
      "main": "Fused sentence",
@@ -3803,15 +4933,24 @@
     },
     {
      "main": "Noun phrase",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "NP"
+     ]
     },
     {
      "main": "Prepositional phrase",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Prep phrase"
+     ]
     },
     {
      "main": "Verb phrase",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "VP"
+     ]
     },
     {
      "main": "Adjective clause",
@@ -3822,7 +4961,10 @@
     },
     {
      "main": "Adverb clause",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Adverbial clause"
+     ]
     },
     {
      "main": "Noun clause",
@@ -3830,7 +4972,10 @@
     },
     {
      "main": "Participial phrase",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Participle phrase"
+     ]
     },
     {
      "main": "Gerund phrase",
@@ -3850,11 +4995,17 @@
     },
     {
      "main": "Restrictive clause",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Essential clause"
+     ]
     },
     {
      "main": "Nonrestrictive clause",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Nonessential clause"
+     ]
     },
     {
      "main": "Elliptical clause",
@@ -3866,7 +5017,10 @@
     },
     {
      "main": "Conditional clause",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "If clause"
+     ]
     },
     {
      "main": "Adverbial phrase",
@@ -3874,7 +5028,10 @@
     },
     {
      "main": "Coordinate clause",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Coordinating clause"
+     ]
     }
    ],
    "decoys": [
@@ -3890,7 +5047,10 @@
    "answers": [
     {
      "main": "Past",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Past simple"
+     ]
     },
     {
      "main": "Present",
@@ -3898,7 +5058,11 @@
     },
     {
      "main": "Future",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Future tense",
+      "Simple future"
+     ]
     },
     {
      "main": "Past tense",
@@ -3910,11 +5074,17 @@
     },
     {
      "main": "Present perfect",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Present perfect tense"
+     ]
     },
     {
      "main": "Past perfect",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Pluperfect"
+     ]
     },
     {
      "main": "Future perfect",
@@ -3923,41 +5093,66 @@
     {
      "main": "Present progressive",
      "aliases": [
-      "present continuous"
+      "present continuous",
+      "Present continuous tense"
      ],
      "p": 0.029
     },
     {
      "main": "Past progressive",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Past continuous"
+     ]
     },
     {
      "main": "Imperative mood",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Imperative"
+     ]
     },
     {
      "main": "Future perfect progressive",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Future perfect continuous"
+     ]
     },
     {
      "main": "Past perfect progressive",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Past perfect continuous"
+     ]
     },
     {
      "main": "Present perfect progressive",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Present perfect continuous"
+     ]
     },
     {
      "main": "Subjunctive mood",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Subjunctive"
+     ]
     },
     {
      "main": "Indicative mood",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Indicative"
+     ]
     },
     {
      "main": "Conditional mood",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Conditional"
+     ]
     },
     {
      "main": "Simple past",
@@ -4001,19 +5196,31 @@
     },
     {
      "main": "Hit the books",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Hitting the books"
+     ]
     },
     {
      "main": "Spill the beans",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Spilling the beans"
+     ]
     },
     {
      "main": "Bite the bullet",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Biting the bullet"
+     ]
     },
     {
      "main": "Cost an arm and a leg",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "An arm and a leg"
+     ]
     },
     {
      "main": "Once in a blue moon",
@@ -4021,7 +5228,10 @@
     },
     {
      "main": "Let the cat out of the bag",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Cat out of the bag"
+     ]
     },
     {
      "main": "The ball is in your court",
@@ -4029,11 +5239,17 @@
     },
     {
      "main": "Beat around the bush",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Beat about the bush"
+     ]
     },
     {
      "main": "Burn the midnight oil",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Midnight oil"
+     ]
     },
     {
      "main": "Cut corners",
@@ -4041,11 +5257,17 @@
     },
     {
      "main": "Barking up the wrong tree",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Bark up the wrong tree"
+     ]
     },
     {
      "main": "Kill two birds with one stone",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Two birds with one stone"
+     ]
     },
     {
      "main": "Add insult to injury",
@@ -4053,19 +5275,32 @@
     },
     {
      "main": "Cry over spilled milk",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Don't cry over spilled milk",
+      "Cry over spilt milk"
+     ]
     },
     {
      "main": "Jump on the bandwagon",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "On the bandwagon"
+     ]
     },
     {
      "main": "Hit the nail on the head",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Nail on the head"
+     ]
     },
     {
      "main": "Throw in the towel",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Throwing in the towel"
+     ]
     },
     {
      "main": "Bite off more than you can chew",
@@ -4073,7 +5308,10 @@
     },
     {
      "main": "Steal someone's thunder",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Steal my thunder"
+     ]
     },
     {
      "main": "Red herring",
@@ -4088,20 +5326,32 @@
   },
   {
    "id": "english-language:strategy-for-analyzing-a-visual-argument",
-   "prompt": "Name a strategy for analyzing a visual argument.",
+   "prompt": "Name an element to analyze in a visual argument, like an ad or poster.",
    "topic": "Visual Rhetoric",
    "answers": [
     {
      "main": "Color",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Colour",
+      "Color choice"
+     ]
     },
     {
      "main": "Image",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Images",
+      "Imagery"
+     ]
     },
     {
      "main": "Text",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Words",
+      "Written text"
+     ]
     },
     {
      "main": "Audience",
@@ -4118,7 +5368,9 @@
     {
      "main": "Font",
      "aliases": [
-      "typography"
+      "typography",
+      "Typeface",
+      "Lettering"
      ],
      "p": 0.037
     },
@@ -4128,11 +5380,17 @@
     },
     {
      "main": "Caption",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Captions"
+     ]
     },
     {
      "main": "Point of view",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Perspective"
+     ]
     },
     {
      "main": "Contrast",
@@ -4140,7 +5398,10 @@
     },
     {
      "main": "Visual hierarchy",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Hierarchy"
+     ]
     },
     {
      "main": "Rule of thirds",
@@ -4152,11 +5413,17 @@
     },
     {
      "main": "White space",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Negative space"
+     ]
     },
     {
      "main": "Focal point",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Focus"
+     ]
     },
     {
      "main": "Iconography",
@@ -4176,11 +5443,17 @@
     },
     {
      "main": "Logo placement",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Logo"
+     ]
     },
     {
      "main": "Visual metaphor",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Metaphor"
+     ]
     },
     {
      "main": "Cropping",
@@ -4188,7 +5461,10 @@
     },
     {
      "main": "Camera angle",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Angle"
+     ]
     }
    ],
    "decoys": [
@@ -4226,7 +5502,10 @@
     },
     {
      "main": "Gulliver's Travels",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "Gulliver"
+     ]
     },
     {
      "main": "Animal Farm",
@@ -4234,7 +5513,11 @@
     },
     {
      "main": "Mark Twain",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Twain",
+      "Samuel Clemens"
+     ]
     },
     {
      "main": "Candide",
@@ -4246,7 +5529,10 @@
     },
     {
      "main": "The Daily Show",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Jon Stewart"
+     ]
     },
     {
      "main": "Catch-22",
@@ -4266,7 +5552,10 @@
     },
     {
      "main": "Dr. Strangelove",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Strangelove"
+     ]
     },
     {
      "main": "Don Quixote",
@@ -4278,11 +5567,17 @@
     },
     {
      "main": "Alexander Pope",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Pope"
+     ]
     },
     {
      "main": "Brave New World",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Aldous Huxley"
+     ]
     },
     {
      "main": "Kurt Vonnegut",
@@ -4293,23 +5588,40 @@
     },
     {
      "main": "Ambrose Bierce",
-     "p": 0.00064
+     "p": 0.00064,
+     "aliases": [
+      "Bierce",
+      "The Devil's Dictionary"
+     ]
     },
     {
      "main": "H.L. Mencken",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Mencken"
+     ]
     },
     {
      "main": "Stephen Colbert",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Colbert",
+      "The Colbert Report"
+     ]
     },
     {
      "main": "Dorothy Parker",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Parker"
+     ]
     },
     {
      "main": "The Importance of Being Earnest",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "Oscar Wilde"
+     ]
     }
    ],
    "decoys": [
@@ -4344,11 +5656,17 @@
     },
     {
      "main": "Horatian satire",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Horatian"
+     ]
     },
     {
      "main": "Juvenalian satire",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Juvenalian"
+     ]
     },
     {
      "main": "Caricature",
@@ -4364,15 +5682,24 @@
     },
     {
      "main": "Mockery",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Mocking"
+     ]
     },
     {
      "main": "Menippean satire",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Menippean"
+     ]
     },
     {
      "main": "Lampoon",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Lampooning"
+     ]
     },
     {
      "main": "Travesty",
@@ -4380,11 +5707,18 @@
     },
     {
      "main": "Reductio ad absurdum",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Reductio",
+      "Reduction to absurdity"
+     ]
     },
     {
      "main": "Invective",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Name-calling"
+     ]
     },
     {
      "main": "Mock-epic",
@@ -4400,11 +5734,17 @@
     },
     {
      "main": "Deadpan",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Dry humor"
+     ]
     },
     {
      "main": "Incongruity",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Incongruous"
+     ]
     },
     {
      "main": "Bathos",
@@ -4504,7 +5844,10 @@
     },
     {
      "main": "Provided that",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Provided"
+     ]
     },
     {
      "main": "Even though",
@@ -4512,11 +5855,17 @@
     },
     {
      "main": "As long as",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "So long as"
+     ]
     },
     {
      "main": "In order that",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "So that"
+     ]
     },
     {
      "main": "Once",
@@ -4544,15 +5893,24 @@
    "answers": [
     {
      "main": "Hook",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Attention getter"
+     ]
     },
     {
      "main": "Question",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Opening question"
+     ]
     },
     {
      "main": "Quote",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Quotation"
+     ]
     },
     {
      "main": "Thesis",
@@ -4560,15 +5918,25 @@
     },
     {
      "main": "Statistic",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Statistics",
+      "Startling statistic"
+     ]
     },
     {
      "main": "Anecdote",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Story"
+     ]
     },
     {
      "main": "Background information",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Background"
+     ]
     },
     {
      "main": "Context",
@@ -4576,7 +5944,11 @@
     },
     {
      "main": "Startling fact",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Surprising fact",
+      "Shocking fact"
+     ]
     },
     {
      "main": "Definition",
@@ -4584,11 +5956,17 @@
     },
     {
      "main": "Funnel structure",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Funnel"
+     ]
     },
     {
      "main": "In medias res",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "In media res"
+     ]
     },
     {
      "main": "Analogy",
@@ -4600,7 +5978,10 @@
     },
     {
      "main": "Vivid scene",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Scene"
+     ]
     },
     {
      "main": "Rhetorical question",
@@ -4616,11 +5997,17 @@
     },
     {
      "main": "Bold claim",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Strong claim"
+     ]
     },
     {
      "main": "Roadmap",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Preview"
+     ]
     },
     {
      "main": "Problem-solution framing",
@@ -4640,27 +6027,46 @@
    "answers": [
     {
      "main": "Chronological order",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Chronological",
+      "Time order"
+     ]
     },
     {
      "main": "Compare and contrast",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Comparison and contrast"
+     ]
     },
     {
      "main": "Cause and effect",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Cause-effect"
+     ]
     },
     {
      "main": "Problem and solution",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Problem-solution"
+     ]
     },
     {
      "main": "Order of importance",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Importance"
+     ]
     },
     {
      "main": "Spatial order",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Spatial"
+     ]
     },
     {
      "main": "Classification",
@@ -4680,15 +6086,25 @@
     },
     {
      "main": "Process analysis",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Process",
+      "Step by step"
+     ]
     },
     {
      "main": "Inductive order",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Inductive"
+     ]
     },
     {
      "main": "Deductive order",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Deductive"
+     ]
     },
     {
      "main": "Point-by-point",
@@ -4696,15 +6112,25 @@
     },
     {
      "main": "Block method",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Block",
+      "Subject by subject"
+     ]
     },
     {
      "main": "Climactic order",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Climactic"
+     ]
     },
     {
      "main": "General to specific",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Funnel"
+     ]
     },
     {
      "main": "Specific to general",
@@ -4720,7 +6146,10 @@
     },
     {
      "main": "Monroe's motivated sequence",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Motivated sequence"
+     ]
     }
    ],
    "decoys": [
@@ -4814,7 +6243,10 @@
     },
     {
      "main": "Pajamas",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Pyjamas"
+     ]
     },
     {
      "main": "Tycoon",
@@ -4875,7 +6307,10 @@
     },
     {
      "main": "Rhetorical choices",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Choices"
+     ]
     },
     {
      "main": "Purpose",
@@ -4907,7 +6342,10 @@
     },
     {
      "main": "Strong verbs",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Precise verbs"
+     ]
     },
     {
      "main": "Exigence",
@@ -4915,11 +6353,17 @@
     },
     {
      "main": "Shifts in tone",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Tone shift"
+     ]
     },
     {
      "main": "Effect on audience",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Effect"
+     ]
     },
     {
      "main": "Precise verbs like emphasizes or underscores",
@@ -4927,7 +6371,10 @@
     },
     {
      "main": "Analysis over summary",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Not summarizing"
+     ]
     },
     {
      "main": "Chronological organization",
@@ -4935,11 +6382,17 @@
     },
     {
      "main": "Embedded quotations",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Embedded quotes"
+     ]
     },
     {
      "main": "Situating the text",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Situating"
+     ]
     },
     {
      "main": "Sophistication",
@@ -4963,115 +6416,208 @@
    "answers": [
     {
      "main": "Argues",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Argue"
+     ]
     },
     {
      "main": "Shows",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Show"
+     ]
     },
     {
      "main": "Explains",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Explain"
+     ]
     },
     {
      "main": "Describes",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Describe"
+     ]
     },
     {
      "main": "Uses",
-     "p": 0.091
+     "p": 0.091,
+     "aliases": [
+      "Use",
+      "Employs"
+     ]
     },
     {
      "main": "Emphasizes",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Emphasize",
+      "Stresses"
+     ]
     },
     {
      "main": "Illustrates",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Illustrate"
+     ]
     },
     {
      "main": "Suggests",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Suggest",
+      "Implies"
+     ]
     },
     {
      "main": "Highlights",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Highlight"
+     ]
     },
     {
      "main": "Reveals",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Reveal"
+     ]
     },
     {
      "main": "Critiques",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Critique",
+      "Criticizes"
+     ]
     },
     {
      "main": "Contrasts",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Contrast"
+     ]
     },
     {
      "main": "Underscores",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Underscore"
+     ]
     },
     {
      "main": "Juxtaposes",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Juxtapose"
+     ]
     },
     {
      "main": "Evokes",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Evoke"
+     ]
     },
     {
      "main": "Elucidates",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Elucidate",
+      "Clarifies"
+     ]
     },
     {
      "main": "Refutes",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Refute"
+     ]
     },
     {
      "main": "Concedes",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Concede"
+     ]
     },
     {
      "main": "Interrogates",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Interrogate",
+      "Questions"
+     ]
     },
     {
      "main": "Satirizes",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Satirize",
+      "Mocks"
+     ]
     },
     {
      "main": "Lampoons",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Lampoon"
+     ]
     },
     {
      "main": "Implores",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Implore",
+      "Urges"
+     ]
     },
     {
      "main": "Bolsters",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Bolster",
+      "Strengthens"
+     ]
     },
     {
      "main": "Undermines",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Undermine"
+     ]
     },
     {
      "main": "Exposes",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Expose"
+     ]
     },
     {
      "main": "Foreshadows",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Foreshadow"
+     ]
     },
     {
      "main": "Characterizes",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Characterize"
+     ]
     },
     {
      "main": "Establishes",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Establish"
+     ]
     }
    ],
    "decoys": [
@@ -5099,11 +6645,17 @@
     },
     {
      "main": "Liar",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Fibber"
+     ]
     },
     {
      "main": "Rhetorician",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Rhetor"
+     ]
     },
     {
      "main": "Wordsmith",
@@ -5123,7 +6675,11 @@
     },
     {
      "main": "Spin doctor",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Spin doctors",
+      "Spinner"
+     ]
     },
     {
      "main": "Sophist",
@@ -5151,11 +6707,17 @@
     },
     {
      "main": "Logophile",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Word lover"
+     ]
     },
     {
      "main": "Grandiloquent speaker",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Grandiloquent"
+     ]
     },
     {
      "main": "Casuist",
@@ -5163,7 +6725,10 @@
     },
     {
      "main": "Charlatan",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Fraud"
+     ]
     },
     {
      "main": "Lexicographer",
@@ -5195,7 +6760,10 @@
     },
     {
      "main": "Testimonial",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Testimonials"
+     ]
     },
     {
      "main": "Fear",
@@ -5206,11 +6774,17 @@
     },
     {
      "main": "Glittering generalities",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Glittering generality"
+     ]
     },
     {
      "main": "Celebrity endorsement",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Celebrity"
+     ]
     },
     {
      "main": "Name-calling",
@@ -5218,7 +6792,10 @@
     },
     {
      "main": "Plain folks",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Plain folks appeal"
+     ]
     },
     {
      "main": "Transfer",
@@ -5234,15 +6811,24 @@
     },
     {
      "main": "Emotional appeal",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Pathos"
+     ]
     },
     {
      "main": "Snob appeal",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Snobbery"
+     ]
     },
     {
      "main": "Scapegoating",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Scapegoat"
+     ]
     },
     {
      "main": "Euphemism",
@@ -5254,7 +6840,10 @@
     },
     {
      "main": "Loaded language",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Loaded words"
+     ]
     },
     {
      "main": "Ad nauseam",
@@ -5274,7 +6863,10 @@
     },
     {
      "main": "Weasel words",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Weasel word"
+     ]
     },
     {
      "main": "Dog whistle",
@@ -5286,7 +6878,10 @@
     },
     {
      "main": "Black-and-white thinking",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Black and white"
+     ]
     }
    ],
    "decoys": [
@@ -5302,11 +6897,17 @@
    "answers": [
     {
      "main": "Worsen",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Make worse"
+     ]
     },
     {
      "main": "Improve",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Make better"
+     ]
     },
     {
      "main": "Help",
@@ -5322,11 +6923,17 @@
     },
     {
      "main": "Aggravate",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Aggravation"
+     ]
     },
     {
      "main": "Enhance",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Enhancement"
+     ]
     },
     {
      "main": "Repair",
@@ -5346,23 +6953,38 @@
     },
     {
      "main": "Exacerbate",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Exacerbation"
+     ]
     },
     {
      "main": "Ameliorate",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Amelioration"
+     ]
     },
     {
      "main": "Mitigate",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Mitigation"
+     ]
     },
     {
      "main": "Alleviate",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Alleviation"
+     ]
     },
     {
      "main": "Assuage",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Soothe"
+     ]
     },
     {
      "main": "Undermine",
@@ -5374,11 +6996,17 @@
     },
     {
      "main": "Augment",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Augmentation"
+     ]
     },
     {
      "main": "Impair",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Impairment"
+     ]
     },
     {
      "main": "Compound",
@@ -5386,11 +7014,17 @@
     },
     {
      "main": "Rectify",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Correct"
+     ]
     },
     {
      "main": "Remedy",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Remediate"
+     ]
     },
     {
      "main": "Palliate",
@@ -5425,19 +7059,32 @@
     },
     {
      "main": "Facts",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Fact"
+     ]
     },
     {
      "main": "Expert opinion",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Expert testimony",
+      "Experts"
+     ]
     },
     {
      "main": "Examples",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Example"
+     ]
     },
     {
      "main": "Quotes",
-     "p": 0.097
+     "p": 0.097,
+     "aliases": [
+      "Quotations"
+     ]
     },
     {
      "main": "Anecdote",
@@ -5445,15 +7092,25 @@
     },
     {
      "main": "Personal experience",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Personal anecdote"
+     ]
     },
     {
      "main": "Research studies",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Studies",
+      "Research"
+     ]
     },
     {
      "main": "Historical examples",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "History"
+     ]
     },
     {
      "main": "Analogy",
@@ -5461,11 +7118,17 @@
     },
     {
      "main": "Hypothetical example",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Hypothetical"
+     ]
     },
     {
      "main": "Case study",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Case studies"
+     ]
     },
     {
      "main": "Testimony",
@@ -5473,11 +7136,18 @@
     },
     {
      "main": "Survey results",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Surveys",
+      "Polls"
+     ]
     },
     {
      "main": "Primary documents",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Primary sources"
+     ]
     },
     {
      "main": "Expert consensus",
@@ -5489,7 +7159,10 @@
     },
     {
      "main": "Visual evidence",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Images"
+     ]
     },
     {
      "main": "Precedent",
@@ -5497,7 +7170,10 @@
     },
     {
      "main": "Literary evidence",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Textual evidence"
+     ]
     }
    ],
    "decoys": [
@@ -5513,15 +7189,24 @@
    "answers": [
     {
      "main": "Short sentences",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Short"
+     ]
     },
     {
      "main": "Long sentences",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Long"
+     ]
     },
     {
      "main": "Choppy",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Clipped"
+     ]
     },
     {
      "main": "Repetitive",
@@ -5537,15 +7222,24 @@
     },
     {
      "main": "Fragmented",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Fragments"
+     ]
     },
     {
      "main": "Parallel",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Parallelism"
+     ]
     },
     {
      "main": "Varied",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Varied sentence length"
+     ]
     },
     {
      "main": "Rhythmic",
@@ -5553,23 +7247,38 @@
     },
     {
      "main": "Periodic",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Periodic sentences"
+     ]
     },
     {
      "main": "Cumulative",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Cumulative sentences"
+     ]
     },
     {
      "main": "Balanced",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Balanced sentences"
+     ]
     },
     {
      "main": "Inverted",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Inversion"
+     ]
     },
     {
      "main": "Elliptical",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Ellipsis"
+     ]
     },
     {
      "main": "Telegraphic",
@@ -5593,7 +7302,10 @@
     },
     {
      "main": "Staccato",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Abrupt"
+     ]
     },
     {
      "main": "Paratactic",
@@ -5621,27 +7333,46 @@
    "answers": [
     {
      "main": "Synthesis essay",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Synthesis"
+     ]
     },
     {
      "main": "Rhetorical analysis essay",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Rhetorical analysis"
+     ]
     },
     {
      "main": "Argument essay",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Argumentative essay"
+     ]
     },
     {
      "main": "Multiple choice",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "MCQ"
+     ]
     },
     {
      "main": "Thesis point",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Thesis"
+     ]
     },
     {
      "main": "Evidence and commentary",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Evidence",
+      "Commentary"
+     ]
     },
     {
      "main": "Sophistication",
@@ -5657,7 +7388,10 @@
     },
     {
      "main": "Six-point rubric",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Rubric"
+     ]
     },
     {
      "main": "Prompt",
@@ -5685,7 +7419,10 @@
     },
     {
      "main": "Defend, challenge or qualify",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Defend challenge qualify"
+     ]
     },
     {
      "main": "Complexity",
@@ -5697,7 +7434,10 @@
     },
     {
      "main": "Timed writing",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Timed essay"
+     ]
     }
    ],
    "decoys": [
@@ -5725,7 +7465,10 @@
     },
     {
      "main": "Inversion",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Anastrophe inversion"
+     ]
     },
     {
      "main": "Hyperbaton",
@@ -5745,7 +7488,10 @@
     },
     {
      "main": "Climax",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Gradatio"
+     ]
     },
     {
      "main": "Anacoluthon",
@@ -5761,11 +7507,17 @@
     },
     {
      "main": "Parenthesis",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Parenthetical"
+     ]
     },
     {
      "main": "Hypophora",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Anthypophora"
+     ]
     },
     {
      "main": "Anastrophe",
@@ -5833,15 +7585,24 @@
     },
     {
      "main": "Mislead",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Misleading"
+     ]
     },
     {
      "main": "Con",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Con artist"
+     ]
     },
     {
      "main": "Swindle",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Swindler"
+     ]
     },
     {
      "main": "Bluff",
@@ -5861,23 +7622,38 @@
     },
     {
      "main": "Bamboozle",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Bamboozled"
+     ]
     },
     {
      "main": "Dupe",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Duped"
+     ]
     },
     {
      "main": "Beguile",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Beguiling"
+     ]
     },
     {
      "main": "Delude",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Delusion"
+     ]
     },
     {
      "main": "Defraud",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Fraud"
+     ]
     },
     {
      "main": "Hornswoggle",
@@ -5893,27 +7669,45 @@
     },
     {
      "main": "Chicanery",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Trickery"
+     ]
     },
     {
      "main": "Subterfuge",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Ruse"
+     ]
     },
     {
      "main": "Obfuscate",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Obfuscation"
+     ]
     },
     {
      "main": "Dissemble",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Feign"
+     ]
     },
     {
      "main": "Prevaricate",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Prevarication"
+     ]
     },
     {
      "main": "Equivocate",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Equivocation"
+     ]
     }
    ],
    "decoys": [
