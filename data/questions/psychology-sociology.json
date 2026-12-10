@@ -11,7 +11,12 @@
    "answers": [
     {
      "main": "Behaviorism",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Behavioral perspective",
+      "Behavioural",
+      "Behaviourism"
+     ]
     },
     {
      "main": "Psychoanalysis",
@@ -43,31 +48,55 @@
     },
     {
      "main": "Evolutionary psychology",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Evolutionary perspective",
+      "Evolutionary"
+     ]
     },
     {
      "main": "Sociocultural perspective",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Sociocultural",
+      "Social-cultural"
+     ]
     },
     {
      "main": "Structuralism",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Structuralist"
+     ]
     },
     {
      "main": "Functionalism",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Functionalist"
+     ]
     },
     {
      "main": "Gestalt psychology",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Gestalt"
+     ]
     },
     {
      "main": "Biopsychosocial approach",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Biopsychosocial",
+      "Biopsychosocial model"
+     ]
     },
     {
      "main": "Positive psychology",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Positive"
+     ]
     },
     {
      "main": "Neuroscience perspective",
@@ -75,7 +104,10 @@
     },
     {
      "main": "Eclectic approach",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Eclectic"
+     ]
     },
     {
      "main": "Introspection",
@@ -83,15 +115,24 @@
     },
     {
      "main": "Cognitive neuroscience",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Cog neuro"
+     ]
     },
     {
      "main": "Behavioral genetics",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Behavior genetics"
+     ]
     },
     {
      "main": "Social learning theory",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Social learning"
+     ]
     },
     {
      "main": "Constructivism",
@@ -99,7 +140,10 @@
     },
     {
      "main": "Existential psychology",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Existentialism"
+     ]
     },
     {
      "main": "Psychology of religion",
@@ -107,7 +151,10 @@
     },
     {
      "main": "Cross-cultural psychology",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Cultural psychology"
+     ]
     }
    ],
    "decoys": [
@@ -172,7 +219,10 @@
     },
     {
      "main": "William James",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "W. James"
+     ]
     },
     {
      "main": "Wilhelm Wundt",
@@ -274,12 +324,16 @@
     },
     {
      "main": "Margaret Floy Washburn",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Margaret Washburn"
+     ]
     },
     {
      "main": "Leon Festinger",
      "aliases": [
-      "Festinger"
+      "Festinger",
+      "L. Festinger"
      ],
      "p": 0.00042
     },
@@ -325,15 +379,26 @@
    "answers": [
     {
      "main": "Experiment",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Experiments",
+      "Experimental method"
+     ]
     },
     {
      "main": "Survey",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Surveys",
+      "Questionnaire"
+     ]
     },
     {
      "main": "Case study",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Case studies"
+     ]
     },
     {
      "main": "Observation",
@@ -341,19 +406,32 @@
     },
     {
      "main": "Naturalistic observation",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Natural observation"
+     ]
     },
     {
      "main": "Correlational study",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Correlation",
+      "Correlational research"
+     ]
     },
     {
      "main": "Longitudinal study",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Longitudinal"
+     ]
     },
     {
      "main": "Cross-sectional study",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Cross-sectional"
+     ]
     },
     {
      "main": "Meta-analysis",
@@ -365,7 +443,11 @@
     },
     {
      "main": "Double-blind procedure",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Double-blind",
+      "Double blind study"
+     ]
     },
     {
      "main": "Random assignment",
@@ -373,11 +455,17 @@
     },
     {
      "main": "Random sampling",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Random sample"
+     ]
     },
     {
      "main": "Placebo",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Placebo group"
+     ]
     },
     {
      "main": "Operational definition",
@@ -385,15 +473,24 @@
     },
     {
      "main": "Quasi-experiment",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Quasi-experimental"
+     ]
     },
     {
      "main": "Twin study",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Twin studies"
+     ]
     },
     {
      "main": "Adoption study",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Adoption studies"
+     ]
     },
     {
      "main": "Cohort-sequential study",
@@ -401,15 +498,24 @@
     },
     {
      "main": "Laboratory observation",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Lab observation"
+     ]
     },
     {
      "main": "Self-report",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Self-report measures"
+     ]
     },
     {
      "main": "Focus group",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Focus groups"
+     ]
     },
     {
      "main": "Replication",
@@ -437,27 +543,47 @@
     },
     {
      "main": "Independent variable",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "IV"
+     ]
     },
     {
      "main": "Dependent variable",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "DV"
+     ]
     },
     {
      "main": "Control group",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Control"
+     ]
     },
     {
      "main": "Experimental group",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Treatment group"
+     ]
     },
     {
      "main": "Confounding variable",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Confound",
+      "Confounding",
+      "Extraneous variable"
+     ]
     },
     {
      "main": "Placebo effect",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Placebo"
+     ]
     },
     {
      "main": "Sample",
@@ -477,11 +603,18 @@
     },
     {
      "main": "Experimenter bias",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Researcher bias",
+      "Observer bias"
+     ]
     },
     {
      "main": "Demand characteristics",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Demand characteristic"
+     ]
     },
     {
      "main": "Hawthorne effect",
@@ -489,15 +622,26 @@
     },
     {
      "main": "Social desirability bias",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Social desirability"
+     ]
     },
     {
      "main": "Statistical significance",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Significance",
+      "Statistically significant",
+      "p-value"
+     ]
     },
     {
      "main": "Effect size",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Cohen's d"
+     ]
     },
     {
      "main": "Validity",
@@ -517,7 +661,10 @@
     },
     {
      "main": "IRB",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Institutional review board"
+     ]
     },
     {
      "main": "Confirmation bias",
@@ -549,7 +696,10 @@
    "answers": [
     {
      "main": "Cerebrum",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Cerebral cortex"
+     ]
     },
     {
      "main": "Cerebellum",
@@ -564,7 +714,10 @@
     },
     {
      "main": "Frontal lobe",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Frontal lobes"
+     ]
     },
     {
      "main": "Hippocampus",
@@ -584,19 +737,31 @@
     },
     {
      "main": "Medulla",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Medulla oblongata"
+     ]
     },
     {
      "main": "Occipital lobe",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Occipital lobes"
+     ]
     },
     {
      "main": "Temporal lobe",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Temporal lobes"
+     ]
     },
     {
      "main": "Parietal lobe",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Parietal lobes"
+     ]
     },
     {
      "main": "Corpus callosum",
@@ -608,19 +773,32 @@
     },
     {
      "main": "Reticular formation",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Reticular activating system",
+      "RAS"
+     ]
     },
     {
      "main": "Prefrontal cortex",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "PFC"
+     ]
     },
     {
      "main": "Motor cortex",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Primary motor cortex"
+     ]
     },
     {
      "main": "Somatosensory cortex",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Sensory cortex"
+     ]
     },
     {
      "main": "Broca's area",
@@ -640,15 +818,24 @@
     },
     {
      "main": "Pituitary gland",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Pituitary"
+     ]
     },
     {
      "main": "Pineal gland",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Pineal"
+     ]
     },
     {
      "main": "Cingulate cortex",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Anterior cingulate"
+     ]
     },
     {
      "main": "Nucleus accumbens",
@@ -660,7 +847,10 @@
     },
     {
      "main": "Association areas",
-     "p": 0.00028
+     "p": 0.00028,
+     "aliases": [
+      "Association cortex"
+     ]
     }
    ],
    "decoys": [
@@ -691,15 +881,24 @@
     },
     {
      "main": "Endorphins",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Endorphin"
+     ]
     },
     {
      "main": "Acetylcholine",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "ACh"
+     ]
     },
     {
      "main": "GABA",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Gamma-aminobutyric acid"
+     ]
     },
     {
      "main": "Glutamate",
@@ -707,7 +906,10 @@
     },
     {
      "main": "Norepinephrine",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Noradrenaline"
+     ]
     },
     {
      "main": "Oxytocin",
@@ -739,15 +941,25 @@
     },
     {
      "main": "Estrogen",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Oestrogen"
+     ]
     },
     {
      "main": "Vasopressin",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "ADH",
+      "Antidiuretic hormone"
+     ]
     },
     {
      "main": "Orexin",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Hypocretin"
+     ]
     },
     {
      "main": "Glycine",
@@ -771,7 +983,10 @@
     },
     {
      "main": "Thyroxine",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Thyroid hormone"
+     ]
     }
    ],
    "decoys": [
@@ -787,7 +1002,11 @@
    "answers": [
     {
      "main": "Neuron",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Nerve cell",
+      "Neurons"
+     ]
     },
     {
      "main": "Dendrite",
@@ -798,11 +1017,17 @@
     },
     {
      "main": "Axon",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Axons"
+     ]
     },
     {
      "main": "Synapse",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Synapses"
+     ]
     },
     {
      "main": "Cell body",
@@ -820,11 +1045,18 @@
     },
     {
      "main": "Action potential",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Neural impulse",
+      "Nerve impulse"
+     ]
     },
     {
      "main": "Neurotransmitter",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Neurotransmitters"
+     ]
     },
     {
      "main": "Terminal buttons",
@@ -835,7 +1067,10 @@
     },
     {
      "main": "Resting potential",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Resting membrane potential"
+     ]
     },
     {
      "main": "Reuptake",
@@ -843,15 +1078,25 @@
     },
     {
      "main": "Threshold",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Threshold of excitation"
+     ]
     },
     {
      "main": "All-or-none principle",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "All-or-nothing",
+      "All or none"
+     ]
     },
     {
      "main": "Refractory period",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Refractory"
+     ]
     },
     {
      "main": "Depolarization",
@@ -859,11 +1104,18 @@
     },
     {
      "main": "Synaptic cleft",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Synaptic gap"
+     ]
     },
     {
      "main": "Receptor sites",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Receptors",
+      "Receptor"
+     ]
     },
     {
      "main": "Agonist",
@@ -875,7 +1127,10 @@
     },
     {
      "main": "Glial cells",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Glia"
+     ]
     },
     {
      "main": "Excitatory signal",
@@ -887,19 +1142,32 @@
     },
     {
      "main": "Nodes of Ranvier",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Node of Ranvier"
+     ]
     },
     {
      "main": "Sensory neuron",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Afferent neuron"
+     ]
     },
     {
      "main": "Motor neuron",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Efferent neuron"
+     ]
     },
     {
      "main": "Interneuron",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Interneurons",
+      "Relay neuron"
+     ]
     }
    ],
    "decoys": [
@@ -915,15 +1183,25 @@
    "answers": [
     {
      "main": "MRI",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Magnetic resonance imaging"
+     ]
     },
     {
      "main": "fMRI",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Functional MRI"
+     ]
     },
     {
      "main": "EEG",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Electroencephalogram",
+      "Electroencephalography"
+     ]
     },
     {
      "main": "CT scan",
@@ -934,11 +1212,19 @@
     },
     {
      "main": "PET scan",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "PET",
+      "Positron emission tomography"
+     ]
     },
     {
      "main": "Lesioning",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Lesion",
+      "Lesions"
+     ]
     },
     {
      "main": "Case studies of brain damage",
@@ -954,7 +1240,10 @@
     },
     {
      "main": "MEG",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Magnetoencephalography"
+     ]
     },
     {
      "main": "TMS",
@@ -965,15 +1254,24 @@
     },
     {
      "main": "Deep brain stimulation",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "DBS"
+     ]
     },
     {
      "main": "DTI",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Diffusion tensor imaging"
+     ]
     },
     {
      "main": "Split-brain studies",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Split brain"
+     ]
     },
     {
      "main": "Phineas Gage",
@@ -985,7 +1283,10 @@
     },
     {
      "main": "Optogenetics",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Optogenetic"
+     ]
     },
     {
      "main": "Electrical stimulation of the brain",
@@ -993,7 +1294,11 @@
     },
     {
      "main": "Near-infrared spectroscopy",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "NIRS",
+      "fNIRS"
+     ]
     }
    ],
    "decoys": [
@@ -1020,7 +1325,11 @@
     },
     {
      "main": "Sleep apnea",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Apnea",
+      "Sleep apnoea"
+     ]
     },
     {
      "main": "Narcolepsy",
@@ -1028,15 +1337,26 @@
     },
     {
      "main": "NREM sleep",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "NREM",
+      "Non-REM sleep",
+      "Non-REM"
+     ]
     },
     {
      "main": "Stage 1",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "NREM-1"
+     ]
     },
     {
      "main": "Stage 2",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "NREM-2"
+     ]
     },
     {
      "main": "Stage 3",
@@ -1054,35 +1374,59 @@
     },
     {
      "main": "Night terrors",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Sleep terrors"
+     ]
     },
     {
      "main": "Sleep spindles",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Spindles"
+     ]
     },
     {
      "main": "K-complexes",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "K complex"
+     ]
     },
     {
      "main": "Delta waves",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Delta"
+     ]
     },
     {
      "main": "Alpha waves",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Alpha"
+     ]
     },
     {
      "main": "Beta waves",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Beta"
+     ]
     },
     {
      "main": "Theta waves",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Theta"
+     ]
     },
     {
      "main": "Hypnagogic sensations",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Hypnagogic"
+     ]
     },
     {
      "main": "REM rebound",
@@ -1090,15 +1434,25 @@
     },
     {
      "main": "Circadian rhythm",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Circadian rhythms",
+      "Body clock"
+     ]
     },
     {
      "main": "Suprachiasmatic nucleus",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "SCN"
+     ]
     },
     {
      "main": "REM sleep behavior disorder",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "RBD"
+     ]
     },
     {
      "main": "Sleep paralysis",
@@ -1106,11 +1460,17 @@
     },
     {
      "main": "Restless legs syndrome",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "RLS"
+     ]
     },
     {
      "main": "Activation-synthesis theory",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Activation-synthesis"
+     ]
     }
    ],
    "decoys": [
@@ -1138,15 +1498,25 @@
     },
     {
      "main": "Stimulant",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Stimulants"
+     ]
     },
     {
      "main": "Depressant",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Depressants"
+     ]
     },
     {
      "main": "Hallucinogen",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Hallucinogens",
+      "Psychedelics"
+     ]
     },
     {
      "main": "Opioid",
@@ -1157,7 +1527,12 @@
     },
     {
      "main": "Marijuana",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Cannabis",
+      "THC",
+      "Weed"
+     ]
     },
     {
      "main": "Cocaine",
@@ -1165,7 +1540,10 @@
     },
     {
      "main": "Amphetamines",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Amphetamine"
+     ]
     },
     {
      "main": "Ecstasy",
@@ -1176,23 +1554,39 @@
     },
     {
      "main": "Barbiturates",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Barbiturate"
+     ]
     },
     {
      "main": "Benzodiazepines",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Benzos"
+     ]
     },
     {
      "main": "LSD",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Acid"
+     ]
     },
     {
      "main": "Psilocybin",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Magic mushrooms",
+      "Shrooms"
+     ]
     },
     {
      "main": "Methamphetamine",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Meth"
+     ]
     },
     {
      "main": "Heroin",
@@ -1216,7 +1610,10 @@
     },
     {
      "main": "Physical dependence",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Physiological dependence"
+     ]
     },
     {
      "main": "Psychological dependence",
@@ -1232,7 +1629,10 @@
     },
     {
      "main": "Reuptake inhibitor",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Reuptake inhibitors"
+     ]
     }
    ],
    "decoys": [
@@ -1248,11 +1648,18 @@
    "answers": [
     {
      "main": "Vision",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Sight",
+      "Seeing"
+     ]
     },
     {
      "main": "Hearing",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Audition"
+     ]
     },
     {
      "main": "Taste",
@@ -1268,7 +1675,10 @@
     },
     {
      "main": "Absolute threshold",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Absolute thresholds"
+     ]
     },
     {
      "main": "Difference threshold",
@@ -1279,7 +1689,10 @@
     },
     {
      "main": "Sensory adaptation",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Adaptation"
+     ]
     },
     {
      "main": "Transduction",
@@ -1287,11 +1700,19 @@
     },
     {
      "main": "Kinesthesis",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Kinesthetic sense",
+      "Kinaesthesis"
+     ]
     },
     {
      "main": "Vestibular sense",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Vestibular",
+      "Balance"
+     ]
     },
     {
      "main": "Weber's law",
@@ -1299,7 +1720,10 @@
     },
     {
      "main": "Signal detection theory",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Signal detection"
+     ]
     },
     {
      "main": "Sensory interaction",
@@ -1327,11 +1751,17 @@
     },
     {
      "main": "Bottom-up processing",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Bottom-up"
+     ]
     },
     {
      "main": "Top-down processing",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Top-down"
+     ]
     },
     {
      "main": "Selective attention",
@@ -1339,7 +1769,10 @@
     },
     {
      "main": "Inattentional blindness",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Inattention blindness"
+     ]
     },
     {
      "main": "Change blindness",
@@ -1347,7 +1780,10 @@
     },
     {
      "main": "Cocktail party effect",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Cocktail party"
+     ]
     },
     {
      "main": "Perceptual set",
@@ -1383,7 +1819,10 @@
     },
     {
      "main": "Eardrum",
-     "p": 0.084
+     "p": 0.084,
+     "aliases": [
+      "Tympanic membrane"
+     ]
     },
     {
      "main": "Cochlea",
@@ -1395,11 +1834,17 @@
     },
     {
      "main": "Rods",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Rod"
+     ]
     },
     {
      "main": "Cones",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Cone"
+     ]
     },
     {
      "main": "Optic nerve",
@@ -1407,7 +1852,10 @@
     },
     {
      "main": "Blind spot",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Optic disc"
+     ]
     },
     {
      "main": "Fovea",
@@ -1415,15 +1863,24 @@
     },
     {
      "main": "Semicircular canals",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Semicircular canal"
+     ]
     },
     {
      "main": "Bipolar cells",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Bipolar"
+     ]
     },
     {
      "main": "Ganglion cells",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Ganglion"
+     ]
     },
     {
      "main": "Optic chiasm",
@@ -1452,11 +1909,17 @@
     },
     {
      "main": "Basilar membrane",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Basilar"
+     ]
     },
     {
      "main": "Hair cells",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Hair cell"
+     ]
     },
     {
      "main": "Oval window",
@@ -1464,15 +1927,24 @@
     },
     {
      "main": "Auditory nerve",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Cochlear nerve"
+     ]
     },
     {
      "main": "Pinna",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Outer ear"
+     ]
     },
     {
      "main": "Auditory canal",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Ear canal"
+     ]
     },
     {
      "main": "Accommodation",
@@ -1508,7 +1980,11 @@
     },
     {
      "main": "Continuity",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Good continuation",
+      "Continuation"
+     ]
     },
     {
      "main": "Binocular disparity",
@@ -1519,7 +1995,10 @@
     },
     {
      "main": "Convergence",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Binocular convergence"
+     ]
     },
     {
      "main": "Linear perspective",
@@ -1527,7 +2006,11 @@
     },
     {
      "main": "Interposition",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Overlap",
+      "Occlusion"
+     ]
     },
     {
      "main": "Relative size",
@@ -1554,15 +2037,25 @@
     },
     {
      "main": "Light and shadow",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Shading",
+      "Shadow"
+     ]
     },
     {
      "main": "Monocular cues",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Monocular cue"
+     ]
     },
     {
      "main": "Binocular cues",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Binocular cue"
+     ]
     },
     {
      "main": "Connectedness",
@@ -1574,7 +2067,10 @@
     },
     {
      "main": "Prägnanz",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Law of simplicity"
+     ]
     },
     {
      "main": "Visual cliff",
@@ -1582,15 +2078,24 @@
     },
     {
      "main": "Phi phenomenon",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Phi"
+     ]
     },
     {
      "main": "Stroboscopic motion",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Stroboscopic movement"
+     ]
     },
     {
      "main": "Perceptual constancy",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Constancy"
+     ]
     },
     {
      "main": "Size constancy",
@@ -1618,23 +2123,40 @@
     },
     {
      "main": "Conditioned stimulus",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "CS"
+     ]
     },
     {
      "main": "Unconditioned stimulus",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "UCS",
+      "US"
+     ]
     },
     {
      "main": "Conditioned response",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "CR"
+     ]
     },
     {
      "main": "Unconditioned response",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "UCR",
+      "UR"
+     ]
     },
     {
      "main": "Neutral stimulus",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "NS"
+     ]
     },
     {
      "main": "Acquisition",
@@ -1650,11 +2172,17 @@
     },
     {
      "main": "Generalization",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Stimulus generalization"
+     ]
     },
     {
      "main": "Discrimination",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Stimulus discrimination"
+     ]
     },
     {
      "main": "Higher-order conditioning",
@@ -1662,11 +2190,17 @@
     },
     {
      "main": "Taste aversion",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Conditioned taste aversion"
+     ]
     },
     {
      "main": "Little Albert experiment",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Little Albert"
+     ]
     },
     {
      "main": "Counterconditioning",
@@ -1682,7 +2216,10 @@
     },
     {
      "main": "Garcia effect",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Garcia"
+     ]
     },
     {
      "main": "Contiguity",
@@ -1698,7 +2235,10 @@
     },
     {
      "main": "Rescorla-Wagner model",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Rescorla-Wagner"
+     ]
     }
    ],
    "decoys": [
@@ -1749,43 +2289,77 @@
     },
     {
      "main": "Skinner box",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Operant chamber"
+     ]
     },
     {
      "main": "Primary reinforcer",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Primary reinforcement"
+     ]
     },
     {
      "main": "Secondary reinforcer",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Conditioned reinforcer"
+     ]
     },
     {
      "main": "Law of effect",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Thorndike's law of effect"
+     ]
     },
     {
      "main": "Fixed-ratio schedule",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Fixed ratio",
+      "FR schedule"
+     ]
     },
     {
      "main": "Variable-ratio schedule",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Variable ratio",
+      "VR schedule"
+     ]
     },
     {
      "main": "Fixed-interval schedule",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Fixed interval",
+      "FI schedule"
+     ]
     },
     {
      "main": "Variable-interval schedule",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Variable interval",
+      "VI schedule"
+     ]
     },
     {
      "main": "Continuous reinforcement",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Continuous"
+     ]
     },
     {
      "main": "Partial reinforcement",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Intermittent reinforcement"
+     ]
     },
     {
      "main": "Token economy",
@@ -1793,7 +2367,10 @@
     },
     {
      "main": "Premack principle",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Premack"
+     ]
     },
     {
      "main": "Instinctive drift",
@@ -1805,7 +2382,10 @@
     },
     {
      "main": "Overjustification effect",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Overjustification"
+     ]
     },
     {
      "main": "Chaining",
@@ -1813,11 +2393,17 @@
     },
     {
      "main": "Escape learning",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Escape conditioning"
+     ]
     },
     {
      "main": "Avoidance learning",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Avoidance conditioning"
+     ]
     }
    ],
    "decoys": [
@@ -1833,7 +2419,11 @@
    "answers": [
     {
      "main": "Observational learning",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Social learning",
+      "Vicarious learning"
+     ]
     },
     {
      "main": "Classical conditioning",
@@ -1864,7 +2454,10 @@
     },
     {
      "main": "Bobo doll experiment",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Bobo doll"
+     ]
     },
     {
      "main": "Edward Tolman",
@@ -1882,11 +2475,17 @@
     },
     {
      "main": "Cognitive map",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Cognitive maps"
+     ]
     },
     {
      "main": "Mirror neurons",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Mirror neuron"
+     ]
     },
     {
      "main": "Prosocial modeling",
@@ -1913,11 +2512,17 @@
     },
     {
      "main": "Implicit learning",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Implicit"
+     ]
     },
     {
      "main": "Vicarious reinforcement",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Vicarious"
+     ]
     },
     {
      "main": "Self-efficacy",
@@ -1949,11 +2554,17 @@
    "answers": [
     {
      "main": "Short-term memory",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "STM"
+     ]
     },
     {
      "main": "Long-term memory",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "LTM"
+     ]
     },
     {
      "main": "Working memory",
@@ -1985,11 +2596,17 @@
     },
     {
      "main": "Explicit memory",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Declarative memory"
+     ]
     },
     {
      "main": "Implicit memory",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Nondeclarative memory"
+     ]
     },
     {
      "main": "Storage",
@@ -2013,31 +2630,53 @@
     },
     {
      "main": "Mnemonic",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Mnemonics",
+      "Mnemonic device"
+     ]
     },
     {
      "main": "Method of loci",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Memory palace"
+     ]
     },
     {
      "main": "Serial position effect",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Serial position"
+     ]
     },
     {
      "main": "Primacy effect",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Primacy"
+     ]
     },
     {
      "main": "Recency effect",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Recency"
+     ]
     },
     {
      "main": "Spacing effect",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Distributed practice"
+     ]
     },
     {
      "main": "Testing effect",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Retrieval practice"
+     ]
     },
     {
      "main": "Priming",
@@ -2045,7 +2684,10 @@
     },
     {
      "main": "Long-term potentiation",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "LTP"
+     ]
     },
     {
      "main": "Prospective memory",
@@ -2085,23 +2727,38 @@
     },
     {
      "main": "Proactive interference",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Proactive"
+     ]
     },
     {
      "main": "Retroactive interference",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Retroactive"
+     ]
     },
     {
      "main": "Retrograde amnesia",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Retrograde"
+     ]
     },
     {
      "main": "Anterograde amnesia",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Anterograde"
+     ]
     },
     {
      "main": "Misinformation effect",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Misinformation"
+     ]
     },
     {
      "main": "Repression",
@@ -2109,15 +2766,25 @@
     },
     {
      "main": "Forgetting curve",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Ebbinghaus forgetting curve"
+     ]
     },
     {
      "main": "Tip-of-the-tongue phenomenon",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Tip of the tongue",
+      "TOT"
+     ]
     },
     {
      "main": "Source amnesia",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Source misattribution"
+     ]
     },
     {
      "main": "Encoding failure",
@@ -2133,11 +2800,17 @@
     },
     {
      "main": "False memory",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "False memories"
+     ]
     },
     {
      "main": "Infantile amnesia",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Childhood amnesia"
+     ]
     },
     {
      "main": "Déjà vu",
@@ -2149,11 +2822,17 @@
     },
     {
      "main": "Alzheimer's disease",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Alzheimer's"
+     ]
     },
     {
      "main": "Korsakoff's syndrome",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Korsakoff"
+     ]
     },
     {
      "main": "Cryptomnesia",
@@ -2193,11 +2872,17 @@
     },
     {
      "main": "Availability heuristic",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Availability"
+     ]
     },
     {
      "main": "Representativeness heuristic",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Representativeness"
+     ]
     },
     {
      "main": "Functional fixedness",
@@ -2209,23 +2894,39 @@
     },
     {
      "main": "Framing",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Framing effect"
+     ]
     },
     {
      "main": "Overconfidence",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Overconfidence effect"
+     ]
     },
     {
      "main": "Belief perseverance",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Belief persistence"
+     ]
     },
     {
      "main": "Anchoring effect",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Anchoring",
+      "Anchoring bias"
+     ]
     },
     {
      "main": "Sunk cost fallacy",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Sunk cost"
+     ]
     },
     {
      "main": "Gambler's fallacy",
@@ -2269,7 +2970,10 @@
     },
     {
      "main": "Executive functions",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Executive function"
+     ]
     },
     {
      "main": "Nudge",
@@ -2289,7 +2993,10 @@
    "answers": [
     {
      "main": "IQ",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Intelligence quotient"
+     ]
     },
     {
      "main": "Intelligence test",
@@ -2304,7 +3011,10 @@
     },
     {
      "main": "Multiple intelligences",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Gardner's multiple intelligences"
+     ]
     },
     {
      "main": "Howard Gardner",
@@ -2315,7 +3025,11 @@
     },
     {
      "main": "Emotional intelligence",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "EQ",
+      "EI"
+     ]
     },
     {
      "main": "Robert Sternberg's triarchic theory",
@@ -2330,7 +3044,11 @@
     },
     {
      "main": "WAIS",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Wechsler",
+      "Wechsler Adult Intelligence Scale"
+     ]
     },
     {
      "main": "Flynn effect",
@@ -2353,7 +3071,10 @@
     },
     {
      "main": "Savant syndrome",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Savant"
+     ]
     },
     {
      "main": "Standardization",
@@ -2361,7 +3082,11 @@
     },
     {
      "main": "Normal curve",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Bell curve",
+      "Normal distribution"
+     ]
     },
     {
      "main": "Reliability",
@@ -2389,15 +3114,24 @@
     },
     {
      "main": "Alfred Binet",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Binet"
+     ]
     },
     {
      "main": "Lewis Terman",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Terman"
+     ]
     },
     {
      "main": "Cultural bias in testing",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Test bias"
+     ]
     }
    ],
    "decoys": [
@@ -2413,19 +3147,31 @@
    "answers": [
     {
      "main": "Sensorimotor",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Sensorimotor stage"
+     ]
     },
     {
      "main": "Preoperational",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Preoperational stage"
+     ]
     },
     {
      "main": "Concrete operational",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Concrete operational stage"
+     ]
     },
     {
      "main": "Formal operational",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Formal operational stage"
+     ]
     },
     {
      "main": "Trust vs. mistrust",
@@ -2437,19 +3183,31 @@
     },
     {
      "main": "Oral stage",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Oral"
+     ]
     },
     {
      "main": "Anal stage",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Anal"
+     ]
     },
     {
      "main": "Phallic stage",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Phallic"
+     ]
     },
     {
      "main": "Genital stage",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Genital"
+     ]
     },
     {
      "main": "Autonomy vs. shame and doubt",
@@ -2473,27 +3231,45 @@
     },
     {
      "main": "Integrity vs. despair",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Ego integrity vs despair"
+     ]
     },
     {
      "main": "Latency stage",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Latency"
+     ]
     },
     {
      "main": "Preconventional morality",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Preconventional"
+     ]
     },
     {
      "main": "Conventional morality",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Conventional"
+     ]
     },
     {
      "main": "Postconventional morality",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Postconventional"
+     ]
     },
     {
      "main": "Zone of proximal development",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "ZPD"
+     ]
     },
     {
      "main": "Object permanence",
@@ -2549,7 +3325,10 @@
     },
     {
      "main": "Strange situation",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Strange situation test"
+     ]
     },
     {
      "main": "Critical period",
@@ -2561,7 +3340,10 @@
     },
     {
      "main": "Harlow's monkeys",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Harlow"
+     ]
     },
     {
      "main": "Avoidant attachment",
@@ -2569,7 +3351,11 @@
     },
     {
      "main": "Anxious-ambivalent attachment",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Ambivalent attachment",
+      "Anxious attachment"
+     ]
     },
     {
      "main": "Disorganized attachment",
@@ -2577,7 +3363,10 @@
     },
     {
      "main": "Rooting reflex",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Rooting"
+     ]
     },
     {
      "main": "Habituation",
@@ -2585,27 +3374,46 @@
     },
     {
      "main": "Teratogens",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Teratogen"
+     ]
     },
     {
      "main": "Fetal alcohol syndrome",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "FAS"
+     ]
     },
     {
      "main": "Authoritative parenting",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Authoritative"
+     ]
     },
     {
      "main": "Authoritarian parenting",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Authoritarian"
+     ]
     },
     {
      "main": "Permissive parenting",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Permissive"
+     ]
     },
     {
      "main": "Uninvolved parenting",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Neglectful parenting",
+      "Uninvolved"
+     ]
     },
     {
      "main": "Theory of mind",
@@ -2653,7 +3461,10 @@
     },
     {
      "main": "Emerging adulthood",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Emerging adult"
+     ]
     },
     {
      "main": "Social clock",
@@ -2713,15 +3524,25 @@
     },
     {
      "main": "Kohlberg's moral stages",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Kohlberg"
+     ]
     },
     {
      "main": "Carol Gilligan",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Gilligan"
+     ]
     },
     {
      "main": "Kübler-Ross stages of grief",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Stages of grief",
+      "Kubler-Ross"
+     ]
     },
     {
      "main": "Socioemotional selectivity",
@@ -2748,11 +3569,17 @@
     },
     {
      "main": "Drive-reduction theory",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Drive reduction"
+     ]
     },
     {
      "main": "Arousal theory",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Optimal arousal theory"
+     ]
     },
     {
      "main": "James-Lange theory",
@@ -2771,11 +3598,17 @@
     },
     {
      "main": "Incentive theory",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Incentive"
+     ]
     },
     {
      "main": "Instinct theory",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Instinct"
+     ]
     },
     {
      "main": "Yerkes-Dodson law",
@@ -2783,7 +3616,10 @@
     },
     {
      "main": "Self-determination theory",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "SDT"
+     ]
     },
     {
      "main": "Opponent-process theory",
@@ -2791,7 +3627,10 @@
     },
     {
      "main": "Facial feedback hypothesis",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Facial feedback"
+     ]
     },
     {
      "main": "Intrinsic motivation",
@@ -2811,15 +3650,25 @@
     },
     {
      "main": "Lazarus cognitive appraisal theory",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Cognitive appraisal theory",
+      "Lazarus"
+     ]
     },
     {
      "main": "Zajonc's theory",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Zajonc"
+     ]
     },
     {
      "main": "Flow",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Flow state"
+     ]
     },
     {
      "main": "Grit",
@@ -2831,11 +3680,17 @@
     },
     {
      "main": "Display rules",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Display rule"
+     ]
     },
     {
      "main": "Broaden-and-build theory",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Broaden and build"
+     ]
     }
    ],
    "decoys": [
@@ -2851,18 +3706,27 @@
    "answers": [
     {
      "main": "Introvert",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Introversion"
+     ]
     },
     {
      "main": "Extrovert",
      "aliases": [
-      "extravert"
+      "extravert",
+      "Extroversion",
+      "Extraversion"
      ],
      "p": 0.13
     },
     {
      "main": "Big Five",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Five-factor model",
+      "OCEAN"
+     ]
     },
     {
      "main": "Id",
@@ -2878,7 +3742,10 @@
     },
     {
      "main": "Openness",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Openness to experience"
+     ]
     },
     {
      "main": "Conscientiousness",
@@ -2894,7 +3761,10 @@
     },
     {
      "main": "Defense mechanisms",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Defense mechanism"
+     ]
     },
     {
      "main": "Self-actualization",
@@ -2902,7 +3772,10 @@
     },
     {
      "main": "Collective unconscious",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Jung"
+     ]
     },
     {
      "main": "Inferiority complex",
@@ -2914,7 +3787,10 @@
     },
     {
      "main": "Unconditional positive regard",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "UPR"
+     ]
     },
     {
      "main": "Self-efficacy",
@@ -2934,23 +3810,39 @@
     },
     {
      "main": "Myers-Briggs",
-     "p": 0.00062
+     "p": 0.00062,
+     "aliases": [
+      "MBTI"
+     ]
     },
     {
      "main": "MMPI",
-     "p": 0.00054
+     "p": 0.00054,
+     "aliases": [
+      "Minnesota Multiphasic Personality Inventory"
+     ]
     },
     {
      "main": "Rorschach inkblot test",
-     "p": 0.00047
+     "p": 0.00047,
+     "aliases": [
+      "Rorschach",
+      "Inkblot test"
+     ]
     },
     {
      "main": "Thematic Apperception Test",
-     "p": 0.00041
+     "p": 0.00041,
+     "aliases": [
+      "TAT"
+     ]
     },
     {
      "main": "Barnum effect",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Forer effect"
+     ]
     },
     {
      "main": "Spotlight effect",
@@ -3022,7 +3914,10 @@
     },
     {
      "main": "Isolation of affect",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Isolation"
+     ]
     },
     {
      "main": "Splitting",
@@ -3050,7 +3945,11 @@
     },
     {
      "main": "Passive aggression",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Passive-aggressive",
+      "Passive aggressiveness"
+     ]
     }
    ],
    "decoys": [
@@ -3084,11 +3983,19 @@
     },
     {
      "main": "Bipolar disorder",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Bipolar",
+      "Manic depression"
+     ]
     },
     {
      "main": "ADHD",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Attention-deficit/hyperactivity disorder",
+      "ADD"
+     ]
     },
     {
      "main": "OCD",
@@ -3106,47 +4013,88 @@
     },
     {
      "main": "Panic disorder",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Panic attacks"
+     ]
     },
     {
      "main": "Phobia",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Specific phobia",
+      "Phobias"
+     ]
     },
     {
      "main": "Autism spectrum disorder",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Autism",
+      "ASD"
+     ]
     },
     {
      "main": "Anorexia nervosa",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Anorexia"
+     ]
     },
     {
      "main": "Bulimia nervosa",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Bulimia"
+     ]
     },
     {
      "main": "Dissociative identity disorder",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "DID",
+      "Multiple personality disorder"
+     ]
     },
     {
      "main": "Borderline personality disorder",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "BPD",
+      "Borderline"
+     ]
     },
     {
      "main": "Antisocial personality disorder",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "ASPD",
+      "Sociopathy",
+      "Psychopathy"
+     ]
     },
     {
      "main": "Narcissistic personality disorder",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "NPD",
+      "Narcissism"
+     ]
     },
     {
      "main": "Persistent depressive disorder",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Dysthymia"
+     ]
     },
     {
      "main": "Social anxiety disorder",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Social phobia",
+      "Social anxiety"
+     ]
     },
     {
      "main": "Agoraphobia",
@@ -3154,7 +4102,10 @@
     },
     {
      "main": "Binge-eating disorder",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "BED"
+     ]
     },
     {
      "main": "Hoarding disorder",
@@ -3162,23 +4113,40 @@
     },
     {
      "main": "Body dysmorphic disorder",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "BDD"
+     ]
     },
     {
      "main": "Conversion disorder",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Functional neurological disorder"
+     ]
     },
     {
      "main": "Illness anxiety disorder",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Hypochondria",
+      "Hypochondriasis"
+     ]
     },
     {
      "main": "Seasonal affective disorder",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "SAD"
+     ]
     },
     {
      "main": "Tourette's syndrome",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Tourette's",
+      "Tourette syndrome"
+     ]
     },
     {
      "main": "Delusional disorder",
@@ -3198,11 +4166,17 @@
    "answers": [
     {
      "main": "Hallucinations",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Hallucination"
+     ]
     },
     {
      "main": "Delusions",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Delusion"
+     ]
     },
     {
      "main": "Anxiety",
@@ -3210,15 +4184,24 @@
     },
     {
      "main": "Mood disorders",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Mood disorder"
+     ]
     },
     {
      "main": "Positive symptoms",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Positive symptom"
+     ]
     },
     {
      "main": "Negative symptoms",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Negative symptom"
+     ]
     },
     {
      "main": "Flat affect",
@@ -3226,23 +4209,39 @@
     },
     {
      "main": "Mania",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Manic episode"
+     ]
     },
     {
      "main": "Obsessions",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Obsession"
+     ]
     },
     {
      "main": "Compulsions",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Compulsion"
+     ]
     },
     {
      "main": "DSM-5",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "DSM",
+      "DSM-5-TR"
+     ]
     },
     {
      "main": "Comorbidity",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Comorbid"
+     ]
     },
     {
      "main": "Disorganized speech",
@@ -3250,7 +4249,10 @@
     },
     {
      "main": "Catatonia",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Catatonic"
+     ]
     },
     {
      "main": "Anhedonia",
@@ -3316,7 +4318,12 @@
     },
     {
      "main": "Medication",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Drug therapy",
+      "Medications",
+      "Psychopharmacology"
+     ]
     },
     {
      "main": "Group therapy",
@@ -3335,11 +4342,17 @@
     },
     {
      "main": "Exposure therapy",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Exposure"
+     ]
     },
     {
      "main": "Systematic desensitization",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Desensitization"
+     ]
     },
     {
      "main": "Family therapy",
@@ -3347,7 +4360,10 @@
     },
     {
      "main": "Behavior therapy",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Behavioral therapy"
+     ]
     },
     {
      "main": "Rational emotive behavior therapy",
@@ -3358,7 +4374,10 @@
     },
     {
      "main": "Aversive conditioning",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Aversion therapy"
+     ]
     },
     {
      "main": "Token economy",
@@ -3396,7 +4415,10 @@
     },
     {
      "main": "Transcranial magnetic stimulation",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "TMS"
+     ]
     },
     {
      "main": "Lobotomy",
@@ -3404,11 +4426,19 @@
     },
     {
      "main": "SSRIs",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "SSRI",
+      "Prozac",
+      "Antidepressants"
+     ]
     },
     {
      "main": "Antipsychotics",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Antipsychotic"
+     ]
     },
     {
      "main": "Lithium",
@@ -3416,7 +4446,10 @@
     },
     {
      "main": "Mindfulness-based therapy",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Mindfulness"
+     ]
     }
    ],
    "decoys": [
@@ -3440,11 +4473,17 @@
     },
     {
      "main": "Peer pressure",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Social pressure"
+     ]
     },
     {
      "main": "Stereotype",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Stereotypes"
+     ]
     },
     {
      "main": "Prejudice",
@@ -3452,11 +4491,17 @@
     },
     {
      "main": "Attribution theory",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Attribution"
+     ]
     },
     {
      "main": "Fundamental attribution error",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "FAE"
+     ]
     },
     {
      "main": "Cognitive dissonance",
@@ -3468,7 +4513,10 @@
     },
     {
      "main": "Bystander effect",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Bystander apathy"
+     ]
     },
     {
      "main": "Social loafing",
@@ -3496,11 +4544,18 @@
     },
     {
      "main": "Mere exposure effect",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mere exposure"
+     ]
     },
     {
      "main": "Just-world phenomenon",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Just-world hypothesis",
+      "Just world"
+     ]
     },
     {
      "main": "Self-fulfilling prophecy",
@@ -3508,7 +4563,10 @@
     },
     {
      "main": "Ingroup bias",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Ingroup favoritism"
+     ]
     },
     {
      "main": "Outgroup homogeneity",
@@ -3516,23 +4574,38 @@
     },
     {
      "main": "Scapegoat theory",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Scapegoating"
+     ]
     },
     {
      "main": "Central route persuasion",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Central route"
+     ]
     },
     {
      "main": "Peripheral route persuasion",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Peripheral route"
+     ]
     },
     {
      "main": "Normative social influence",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Normative influence"
+     ]
     },
     {
      "main": "Informational social influence",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Informational influence"
+     ]
     }
    ],
    "decoys": [
@@ -3555,7 +4628,11 @@
     },
     {
      "main": "Stanford prison experiment",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Zimbardo prison experiment",
+      "Stanford prison study"
+     ]
     },
     {
      "main": "Little Albert experiment",
@@ -3563,11 +4640,18 @@
     },
     {
      "main": "Pavlov's dogs",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Pavlov dogs"
+     ]
     },
     {
      "main": "Asch conformity experiment",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Asch line experiment",
+      "Asch experiment"
+     ]
     },
     {
      "main": "Bobo doll experiment",
@@ -3575,11 +4659,18 @@
     },
     {
      "main": "Harlow's monkey experiment",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Harlow monkeys",
+      "Wire mother experiment"
+     ]
     },
     {
      "main": "Marshmallow test",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Stanford marshmallow experiment"
+     ]
     },
     {
      "main": "Strange situation",
@@ -3587,31 +4678,54 @@
     },
     {
      "main": "Robbers Cave experiment",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Robbers Cave"
+     ]
     },
     {
      "main": "Festinger's cognitive dissonance study",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Festinger and Carlsmith"
+     ]
     },
     {
      "main": "Loftus car crash study",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Loftus and Palmer"
+     ]
     },
     {
      "main": "Rosenhan experiment",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Rosenhan study",
+      "Being sane in insane places"
+     ]
     },
     {
      "main": "Clark doll test",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Doll test",
+      "Clark doll experiment"
+     ]
     },
     {
      "main": "Visual cliff experiment",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Visual cliff"
+     ]
     },
     {
      "main": "Good Samaritan experiment",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Good Samaritan study"
+     ]
     },
     {
      "main": "Learned helplessness dogs",
@@ -3619,11 +4733,17 @@
     },
     {
      "main": "Split-brain studies",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Split brain"
+     ]
     },
     {
      "main": "Seligman's dogs",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Seligman"
+     ]
     },
     {
      "main": "Rat Park",
@@ -3631,7 +4751,10 @@
     },
     {
      "main": "Hawthorne studies",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Hawthorne effect"
+     ]
     }
    ],
    "decoys": [
@@ -3654,47 +4777,81 @@
     },
     {
      "main": "Conflict theory",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Conflict perspective"
+     ]
     },
     {
      "main": "Symbolic interactionism",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Symbolic interactionist",
+      "Interactionism"
+     ]
     },
     {
      "main": "Feminist theory",
-     "p": 0.056
+     "p": 0.056,
+     "aliases": [
+      "Feminism"
+     ]
     },
     {
      "main": "Social exchange theory",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Exchange theory"
+     ]
     },
     {
      "main": "Rational choice theory",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Rational choice"
+     ]
     },
     {
      "main": "Critical race theory",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "CRT"
+     ]
     },
     {
      "main": "Social constructionism",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Social construction"
+     ]
     },
     {
      "main": "Dramaturgy",
-     "p": 0.0028
+     "p": 0.0028,
+     "aliases": [
+      "Dramaturgical analysis"
+     ]
     },
     {
      "main": "Labeling theory",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Labelling theory"
+     ]
     },
     {
      "main": "Strain theory",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Merton's strain theory"
+     ]
     },
     {
      "main": "Postmodern theory",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Postmodernism"
+     ]
     },
     {
      "main": "World-systems theory",
@@ -3726,7 +4883,10 @@
     },
     {
      "main": "Sociological imagination",
-     "p": 0.00061
+     "p": 0.00061,
+     "aliases": [
+      "Sociological imagination (Mills)"
+     ]
     },
     {
      "main": "Verstehen",
@@ -3734,7 +4894,10 @@
     },
     {
      "main": "Social Darwinism",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Social Darwinist"
+     ]
     }
    ],
    "decoys": [
@@ -3923,7 +5086,11 @@
     },
     {
      "main": "Peers",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Peer group",
+      "Friends"
+     ]
     },
     {
      "main": "Media",
@@ -3935,7 +5102,11 @@
     },
     {
      "main": "Workplace",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Work",
+      "Job"
+     ]
     },
     {
      "main": "Social media",
@@ -3959,7 +5130,10 @@
     },
     {
      "main": "Total institutions",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Total institution"
+     ]
     },
     {
      "main": "Resocialization",
@@ -3967,15 +5141,24 @@
     },
     {
      "main": "Anticipatory socialization",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Anticipatory"
+     ]
     },
     {
      "main": "Primary socialization",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Primary"
+     ]
     },
     {
      "main": "Secondary socialization",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Secondary"
+     ]
     },
     {
      "main": "Gender socialization",
@@ -3995,15 +5178,24 @@
     },
     {
      "main": "Generalized other",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Generalised other"
+     ]
     },
     {
      "main": "Significant others",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Significant other"
+     ]
     },
     {
      "main": "Reference groups",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Reference group"
+     ]
     }
    ],
    "decoys": [
@@ -4019,11 +5211,17 @@
    "answers": [
     {
      "main": "Primary group",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Primary groups"
+     ]
     },
     {
      "main": "Secondary group",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Secondary groups"
+     ]
     },
     {
      "main": "Ingroup",
@@ -4051,15 +5249,24 @@
     },
     {
      "main": "Bureaucracy",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Bureaucracies"
+     ]
     },
     {
      "main": "Formal organization",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Formal organisation"
+     ]
     },
     {
      "main": "Social network",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Social networks"
+     ]
     },
     {
      "main": "Gemeinschaft",
@@ -4071,11 +5278,17 @@
     },
     {
      "main": "Iron law of oligarchy",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Michels"
+     ]
     },
     {
      "main": "McDonaldization",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "McDonaldisation"
+     ]
     },
     {
      "main": "Iron cage",
@@ -4083,7 +5296,10 @@
     },
     {
      "main": "Ideal type",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Ideal types"
+     ]
     },
     {
      "main": "Voluntary association",
@@ -4103,15 +5319,24 @@
     },
     {
      "main": "Expressive leader",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Expressive leadership"
+     ]
     },
     {
      "main": "Instrumental leader",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Instrumental leadership"
+     ]
     },
     {
      "main": "Weak ties",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Strength of weak ties"
+     ]
     },
     {
      "main": "Social capital",
@@ -4139,15 +5364,24 @@
     },
     {
      "main": "Social control",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Social controls"
+     ]
     },
     {
      "main": "Norms",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Social norms"
+     ]
     },
     {
      "main": "Sanctions",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Sanction"
+     ]
     },
     {
      "main": "Labeling theory",
@@ -4159,7 +5393,10 @@
     },
     {
      "main": "Differential association",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Differential association theory"
+     ]
     },
     {
      "main": "Stigma",
@@ -4167,15 +5404,24 @@
     },
     {
      "main": "Formal sanctions",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Formal sanction"
+     ]
     },
     {
      "main": "Informal sanctions",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Informal sanction"
+     ]
     },
     {
      "main": "Folkways",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Folkway"
+     ]
     },
     {
      "main": "Mores",
@@ -4183,7 +5429,10 @@
     },
     {
      "main": "Taboos",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Taboo"
+     ]
     },
     {
      "main": "Anomie",
@@ -4191,19 +5440,32 @@
     },
     {
      "main": "Primary deviance",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Primary"
+     ]
     },
     {
      "main": "Secondary deviance",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Secondary"
+     ]
     },
     {
      "main": "Control theory",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Social control theory",
+      "Social bond theory"
+     ]
     },
     {
      "main": "Broken windows theory",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Broken windows"
+     ]
     },
     {
      "main": "White-collar crime",
@@ -4211,7 +5473,10 @@
     },
     {
      "main": "Victimless crime",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Victimless crimes"
+     ]
     },
     {
      "main": "Recidivism",
@@ -4243,7 +5508,10 @@
    "answers": [
     {
      "main": "Values",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Value"
+     ]
     },
     {
      "main": "Norms",
@@ -4259,11 +5527,17 @@
     },
     {
      "main": "Symbols",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Symbol"
+     ]
     },
     {
      "main": "Material culture",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Material"
+     ]
     },
     {
      "main": "Nonmaterial culture",
@@ -4271,7 +5545,10 @@
     },
     {
      "main": "Subculture",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Subcultures"
+     ]
     },
     {
      "main": "Counterculture",
@@ -4299,11 +5576,17 @@
     },
     {
      "main": "Cultural lag",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Culture lag"
+     ]
     },
     {
      "main": "Culture shock",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Cultural shock"
+     ]
     },
     {
      "main": "Cultural diffusion",
@@ -4311,7 +5594,11 @@
     },
     {
      "main": "Sapir-Whorf hypothesis",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Linguistic relativity",
+      "Sapir Whorf"
+     ]
     },
     {
      "main": "High culture",
@@ -4323,7 +5610,10 @@
     },
     {
      "main": "Cultural universals",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Cultural universal"
+     ]
     },
     {
      "main": "Xenocentrism",
@@ -4355,7 +5645,10 @@
    "answers": [
     {
      "main": "Social class",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Class"
+     ]
     },
     {
      "main": "Poverty",
@@ -4379,7 +5672,10 @@
     },
     {
      "main": "Caste system",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Caste"
+     ]
     },
     {
      "main": "Class system",
@@ -4387,7 +5683,10 @@
     },
     {
      "main": "Socioeconomic status",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "SES"
+     ]
     },
     {
      "main": "Upward mobility",
@@ -4415,7 +5714,10 @@
     },
     {
      "main": "Absolute poverty",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Extreme poverty"
+     ]
     },
     {
      "main": "Relative poverty",
@@ -4427,11 +5729,19 @@
     },
     {
      "main": "Bourgeoisie",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Bourgeois",
+      "Capitalists"
+     ]
     },
     {
      "main": "Proletariat",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Proletarians",
+      "Working class"
+     ]
     },
     {
      "main": "Davis-Moore thesis",
@@ -4439,7 +5749,10 @@
     },
     {
      "main": "Gini coefficient",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Gini index"
+     ]
     },
     {
      "main": "Cultural capital",
@@ -4491,11 +5804,18 @@
     },
     {
      "main": "Minority group",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Minority"
+     ]
     },
     {
      "main": "Majority group",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Majority",
+      "Dominant group"
+     ]
     },
     {
      "main": "Stereotype",
@@ -4511,7 +5831,11 @@
     },
     {
      "main": "Institutional racism",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Systemic racism",
+      "Structural racism"
+     ]
     },
     {
      "main": "Pluralism",
@@ -4535,11 +5859,17 @@
     },
     {
      "main": "Contact hypothesis",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Intergroup contact theory"
+     ]
     },
     {
      "main": "Model minority myth",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Model minority"
+     ]
     },
     {
      "main": "White privilege",
@@ -4563,11 +5893,17 @@
     },
     {
      "main": "Microaggressions",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Microaggression"
+     ]
     },
     {
      "main": "Ethnic enclave",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Ethnic enclaves"
+     ]
     },
     {
      "main": "Racial formation",
@@ -4587,15 +5923,24 @@
    "answers": [
     {
      "main": "Gender roles",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Gender role"
+     ]
     },
     {
      "main": "Nuclear family",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Nuclear"
+     ]
     },
     {
      "main": "Extended family",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Extended"
+     ]
     },
     {
      "main": "Marriage",
@@ -4627,7 +5972,10 @@
     },
     {
      "main": "Blended family",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Stepfamily"
+     ]
     },
     {
      "main": "Polygyny",
@@ -4659,7 +6007,11 @@
     },
     {
      "main": "Gender wage gap",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Wage gap",
+      "Pay gap"
+     ]
     },
     {
      "main": "Sex vs. gender",
@@ -4671,11 +6023,17 @@
     },
     {
      "main": "Family of orientation",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Orientation family"
+     ]
     },
     {
      "main": "Family of procreation",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Procreation family"
+     ]
     },
     {
      "main": "Kinship",
@@ -4719,7 +6077,10 @@
     },
     {
      "main": "Economy",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Economic system"
+     ]
     },
     {
      "main": "Health care",
@@ -4734,7 +6095,10 @@
     },
     {
      "main": "Criminal justice system",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Criminal justice"
+     ]
     },
     {
      "main": "Military",
@@ -4766,7 +6130,10 @@
     },
     {
      "main": "Welfare system",
-     "p": 0.00095
+     "p": 0.00095,
+     "aliases": [
+      "Welfare"
+     ]
     },
     {
      "main": "Market",
@@ -4834,7 +6201,10 @@
     },
     {
      "main": "Rituals",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Ritual"
+     ]
     },
     {
      "main": "Civil religion",
@@ -4846,7 +6216,10 @@
     },
     {
      "main": "New religious movement",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "NRM"
+     ]
     },
     {
      "main": "Fundamentalism",
@@ -4854,7 +6227,10 @@
     },
     {
      "main": "Protestant ethic",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Protestant work ethic"
+     ]
     },
     {
      "main": "Religiosity",
@@ -4886,7 +6262,10 @@
     },
     {
      "main": "Opium of the people",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Opium of the masses"
+     ]
     },
     {
      "main": "Megachurch",
@@ -4922,11 +6301,17 @@
     },
     {
      "main": "General adaptation syndrome",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "GAS"
+     ]
     },
     {
      "main": "Alarm reaction",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Alarm"
+     ]
     },
     {
      "main": "Resistance",
@@ -4946,11 +6331,17 @@
     },
     {
      "main": "Type A personality",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Type A"
+     ]
     },
     {
      "main": "Type B personality",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Type B"
+     ]
     },
     {
      "main": "Psychoneuroimmunology",
@@ -4966,19 +6357,31 @@
     },
     {
      "main": "Approach-approach conflict",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Approach approach"
+     ]
     },
     {
      "main": "Avoidance-avoidance conflict",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Avoidance avoidance"
+     ]
     },
     {
      "main": "Approach-avoidance conflict",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Approach avoidance"
+     ]
     },
     {
      "main": "Hans Selye",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Selye"
+     ]
     },
     {
      "main": "Tend and befriend",
@@ -4990,7 +6393,10 @@
     },
     {
      "main": "Daily hassles",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Hassles"
+     ]
     },
     {
      "main": "Catastrophes",
@@ -5038,31 +6444,52 @@
     },
     {
      "main": "Central route",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Central route persuasion"
+     ]
     },
     {
      "main": "Peripheral route",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Peripheral route persuasion"
+     ]
     },
     {
      "main": "Foot-in-the-door technique",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Foot in the door"
+     ]
     },
     {
      "main": "Door-in-the-face technique",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Door in the face"
+     ]
     },
     {
      "main": "Elaboration likelihood model",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "ELM"
+     ]
     },
     {
      "main": "Low-ball technique",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Lowball"
+     ]
     },
     {
      "main": "Reciprocity norm",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Reciprocity"
+     ]
     },
     {
      "main": "Mere exposure effect",
@@ -5074,7 +6501,10 @@
     },
     {
      "main": "Attitude inoculation",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Inoculation"
+     ]
     },
     {
      "main": "Sleeper effect",
@@ -5086,7 +6516,10 @@
     },
     {
      "main": "Social proof",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Social proof principle"
+     ]
     },
     {
      "main": "Scarcity principle",
@@ -5138,11 +6571,17 @@
     },
     {
      "main": "Diffusion of responsibility",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Responsibility diffusion"
+     ]
     },
     {
      "main": "Frustration-aggression hypothesis",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Frustration aggression"
+     ]
     },
     {
      "main": "Social exchange theory",
@@ -5158,7 +6597,10 @@
     },
     {
      "main": "Kitty Genovese",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Genovese case"
+     ]
     },
     {
      "main": "Good Samaritan experiment",
@@ -5174,11 +6616,18 @@
     },
     {
      "main": "GRIT strategy",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "GRIT",
+      "Graduated and reciprocated initiatives in tension reduction"
+     ]
     },
     {
      "main": "Robbers Cave",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Robbers Cave experiment"
+     ]
     },
     {
      "main": "Relative deprivation",
@@ -5194,7 +6643,10 @@
     },
     {
      "main": "Empathy-altruism hypothesis",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Empathy altruism"
+     ]
     },
     {
      "main": "Kin selection",
@@ -5222,7 +6674,10 @@
    "answers": [
     {
      "main": "Babbling",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Babbling stage"
+     ]
     },
     {
      "main": "Grammar",
@@ -5234,7 +6689,10 @@
     },
     {
      "main": "One-word stage",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Holophrastic stage"
+     ]
     },
     {
      "main": "Two-word stage",
@@ -5242,15 +6700,24 @@
     },
     {
      "main": "Telegraphic speech",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Telegraphic"
+     ]
     },
     {
      "main": "Phoneme",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Phonemes"
+     ]
     },
     {
      "main": "Morpheme",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Morphemes"
+     ]
     },
     {
      "main": "Syntax",
@@ -5266,7 +6733,10 @@
     },
     {
      "main": "Language acquisition device",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "LAD"
+     ]
     },
     {
      "main": "Universal grammar",
@@ -5274,7 +6744,10 @@
     },
     {
      "main": "Noam Chomsky",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Chomsky"
+     ]
     },
     {
      "main": "Overgeneralization",
@@ -5296,11 +6769,17 @@
     },
     {
      "main": "Broca's aphasia",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Expressive aphasia"
+     ]
     },
     {
      "main": "Wernicke's aphasia",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Receptive aphasia"
+     ]
     },
     {
      "main": "Cooing",
@@ -5352,15 +6831,25 @@
     },
     {
      "main": "Participant observation",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Participant observer"
+     ]
     },
     {
      "main": "Secondary data analysis",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Secondary analysis",
+      "Existing sources"
+     ]
     },
     {
      "main": "Content analysis",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Textual analysis"
+     ]
     },
     {
      "main": "Field research",
@@ -5380,11 +6869,17 @@
     },
     {
      "main": "Qualitative research",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Qualitative"
+     ]
     },
     {
      "main": "Quantitative research",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Quantitative"
+     ]
     },
     {
      "main": "Mixed methods",
@@ -5404,7 +6899,10 @@
     },
     {
      "main": "Value neutrality",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Value-free"
+     ]
     },
     {
      "main": "Hawthorne effect",
@@ -5424,19 +6922,31 @@
     },
     {
      "main": "Stratified sampling",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Stratified sample"
+     ]
     },
     {
      "main": "Snowball sampling",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Snowball sample"
+     ]
     },
     {
      "main": "Longitudinal panel",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Panel study"
+     ]
     },
     {
      "main": "Code of ethics",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "ASA Code of Ethics"
+     ]
     }
    ],
    "decoys": [
@@ -5452,7 +6962,10 @@
    "answers": [
     {
      "main": "Civil rights movement",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Civil rights"
+     ]
     },
     {
      "main": "Women's movement",
@@ -5463,11 +6976,18 @@
     },
     {
      "main": "Environmental movement",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Environmentalism"
+     ]
     },
     {
      "main": "Labor movement",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Labour movement",
+      "Unions"
+     ]
     },
     {
      "main": "Emergence",
@@ -5487,7 +7007,10 @@
     },
     {
      "main": "Resource mobilization theory",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Resource mobilization"
+     ]
     },
     {
      "main": "Relative deprivation",
@@ -5495,7 +7018,10 @@
     },
     {
      "main": "Reform movement",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Reformative movement"
+     ]
     },
     {
      "main": "Revolutionary movement",
@@ -5515,11 +7041,17 @@
     },
     {
      "main": "Collective behavior",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Collective behaviour"
+     ]
     },
     {
      "main": "Mass hysteria",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mass psychogenic illness"
+     ]
     },
     {
      "main": "Moral panic",
@@ -5527,11 +7059,17 @@
     },
     {
      "main": "Value-added theory",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Smelser"
+     ]
     },
     {
      "main": "Political process theory",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Political process"
+     ]
     },
     {
      "main": "New social movements",
@@ -5591,7 +7129,11 @@
     },
     {
      "main": "Just-world fallacy",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Just-world hypothesis",
+      "Just world"
+     ]
     },
     {
      "main": "Actor-observer bias",
@@ -5603,7 +7145,10 @@
     },
     {
      "main": "False consensus effect",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "False consensus"
+     ]
     },
     {
      "main": "Spotlight effect",
@@ -5611,19 +7156,31 @@
     },
     {
      "main": "Illusory correlation",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Illusory correlations"
+     ]
     },
     {
      "main": "Optimism bias",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Optimistic bias"
+     ]
     },
     {
      "main": "Dunning-Kruger effect",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Dunning Kruger"
+     ]
     },
     {
      "main": "Bandwagon effect",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Bandwagon"
+     ]
     },
     {
      "main": "Status quo bias",
@@ -5639,7 +7196,10 @@
     },
     {
      "main": "Anchoring bias",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Anchoring"
+     ]
     },
     {
      "main": "Availability heuristic",
@@ -5663,11 +7223,17 @@
    "answers": [
     {
      "main": "Central nervous system",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "CNS"
+     ]
     },
     {
      "main": "Peripheral nervous system",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "PNS"
+     ]
     },
     {
      "main": "Brain",
@@ -5679,19 +7245,33 @@
     },
     {
      "main": "Autonomic nervous system",
-     "p": 0.049
+     "p": 0.049,
+     "aliases": [
+      "ANS",
+      "Autonomic"
+     ]
     },
     {
      "main": "Somatic nervous system",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Somatic",
+      "Skeletal nervous system"
+     ]
     },
     {
      "main": "Sympathetic nervous system",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Sympathetic"
+     ]
     },
     {
      "main": "Parasympathetic nervous system",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Parasympathetic"
+     ]
     },
     {
      "main": "Endocrine system",
@@ -5703,15 +7283,24 @@
     },
     {
      "main": "Afferent neurons",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Sensory neurons"
+     ]
     },
     {
      "main": "Efferent neurons",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Motor neurons"
+     ]
     },
     {
      "main": "Enteric nervous system",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Enteric"
+     ]
     },
     {
      "main": "Cranial nerves",
@@ -5727,11 +7316,17 @@
     },
     {
      "main": "Plasticity",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Neuroplasticity"
+     ]
     },
     {
      "main": "Fight or flight response",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Fight or flight"
+     ]
     },
     {
      "main": "Rest and digest",
@@ -5759,7 +7354,11 @@
     },
     {
      "main": "Physical attractiveness",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Attractiveness",
+      "Looks"
+     ]
     },
     {
      "main": "Similarity",
@@ -5775,7 +7374,10 @@
     },
     {
      "main": "Reciprocal liking",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Reciprocity of liking"
+     ]
     },
     {
      "main": "Passionate love",
@@ -5795,15 +7397,24 @@
     },
     {
      "main": "Matching hypothesis",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Matching phenomenon"
+     ]
     },
     {
      "main": "Two-factor theory of love",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Two-factor theory"
+     ]
     },
     {
      "main": "Sternberg's triangular theory of love",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Triangular theory of love"
+     ]
     },
     {
      "main": "Intimacy",
@@ -5815,7 +7426,10 @@
     },
     {
      "main": "Attachment style",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Attachment styles"
+     ]
     },
     {
      "main": "Halo effect",
@@ -5823,7 +7437,10 @@
     },
     {
      "main": "Social exchange",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Social exchange theory"
+     ]
     },
     {
      "main": "Complementarity",
