@@ -19,7 +19,10 @@
     },
     {
      "main": "Color",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Colour"
+     ]
     },
     {
      "main": "Texture",
@@ -27,7 +30,11 @@
     },
     {
      "main": "Space",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Negative space",
+      "Positive space"
+     ]
     },
     {
      "main": "Form",
@@ -35,7 +42,10 @@
     },
     {
      "main": "Value",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Tonal value"
+     ]
     },
     {
      "main": "Light",
@@ -59,7 +69,12 @@
     },
     {
      "main": "Time and motion",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Motion",
+      "Movement",
+      "Time"
+     ]
     },
     {
      "main": "Pattern",
@@ -67,7 +82,10 @@
     },
     {
      "main": "Point",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Dot"
+     ]
     }
    ],
    "decoys": [
@@ -91,11 +109,17 @@
     },
     {
      "main": "Emphasis",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Focal point emphasis"
+     ]
     },
     {
      "main": "Unity",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Unification"
+     ]
     },
     {
      "main": "Pattern",
@@ -103,7 +127,10 @@
     },
     {
      "main": "Movement",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Motion"
+     ]
     },
     {
      "main": "Rhythm",
@@ -111,7 +138,10 @@
     },
     {
      "main": "Proportion",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Proportions"
+     ]
     },
     {
      "main": "Scale",
@@ -127,7 +157,10 @@
     },
     {
      "main": "Repetition",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Repeating"
+     ]
     },
     {
      "main": "Hierarchy",
@@ -148,13 +181,17 @@
     {
      "main": "White space",
      "aliases": [
-      "negative space"
+      "negative space",
+      "Empty space"
      ],
      "p": 0.0012
     },
     {
      "main": "Gradation",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Gradient"
+     ]
     },
     {
      "main": "Dominance",
@@ -170,23 +207,42 @@
     },
     {
      "main": "Symmetry",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Symmetrical balance",
+      "Formal balance"
+     ]
     },
     {
      "main": "Asymmetry",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Asymmetrical balance",
+      "Informal balance"
+     ]
     },
     {
      "main": "Radial balance",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Radial symmetry"
+     ]
     },
     {
      "main": "Golden ratio",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Golden mean",
+      "Golden section",
+      "Divine proportion"
+     ]
     },
     {
      "main": "Rule of thirds",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Thirds"
+     ]
     }
    ],
    "decoys": [
@@ -202,11 +258,18 @@
    "answers": [
     {
      "main": "Pencil",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Pencils",
+      "Graphite pencil"
+     ]
     },
     {
      "main": "Eraser",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Rubber"
+     ]
     },
     {
      "main": "Charcoal",
@@ -218,11 +281,19 @@
     },
     {
      "main": "Pen",
-     "p": 0.084
+     "p": 0.084,
+     "aliases": [
+      "Pens",
+      "Ballpoint pen"
+     ]
     },
     {
      "main": "Marker",
-     "p": 0.072
+     "p": 0.072,
+     "aliases": [
+      "Markers",
+      "Felt-tip pen"
+     ]
     },
     {
      "main": "Graphite",
@@ -230,11 +301,19 @@
     },
     {
      "main": "Colored pencils",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Coloured pencils",
+      "Color pencils"
+     ]
     },
     {
      "main": "Pastels",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Pastel",
+      "Soft pastels"
+     ]
     },
     {
      "main": "Sketchbook",
@@ -242,50 +321,84 @@
     },
     {
      "main": "Ink",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "India ink"
+     ]
     },
     {
      "main": "Crayon",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Crayons"
+     ]
     },
     {
      "main": "Sharpener",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Pencil sharpener"
+     ]
     },
     {
      "main": "Kneaded eraser",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Putty eraser",
+      "Kneadable eraser"
+     ]
     },
     {
      "main": "Blending stump",
      "aliases": [
-      "tortillon"
+      "tortillon",
+      "Stump",
+      "Blending stick"
      ],
      "p": 0.0016
     },
     {
      "main": "Conté crayon",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Conte"
+     ]
     },
     {
      "main": "Oil pastels",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Oil pastel"
+     ]
     },
     {
      "main": "Chalk pastels",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Chalk"
+     ]
     },
     {
      "main": "Vine charcoal",
-     "p": 0.00091
+     "p": 0.00091,
+     "aliases": [
+      "Willow charcoal"
+     ]
     },
     {
      "main": "Compressed charcoal",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Charcoal stick"
+     ]
     },
     {
      "main": "Fixative",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Spray fixative",
+      "Fixatif"
+     ]
     },
     {
      "main": "Drawing board",
@@ -313,11 +426,18 @@
     },
     {
      "main": "Fineliner",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Micron pen",
+      "Micron"
+     ]
     },
     {
      "main": "Dip pen",
-     "p": 0.00023
+     "p": 0.00023,
+     "aliases": [
+      "Nib pen"
+     ]
     },
     {
      "main": "Silverpoint",
@@ -333,7 +453,10 @@
     },
     {
      "main": "Light box",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Light table"
+     ]
     }
    ],
    "decoys": [
@@ -441,7 +564,10 @@
     },
     {
      "main": "Ebony",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Ebony pencil"
+     ]
     }
    ],
    "decoys": [
@@ -461,19 +587,32 @@
     },
     {
      "main": "Cross-hatching",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Crosshatch"
+     ]
     },
     {
      "main": "Stippling",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Stipple",
+      "Dotting"
+     ]
     },
     {
      "main": "Blending",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Blend"
+     ]
     },
     {
      "main": "Shading",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Shade"
+     ]
     },
     {
      "main": "Scumbling",
@@ -481,11 +620,17 @@
     },
     {
      "main": "Smudging",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Smudge"
+     ]
     },
     {
      "main": "Contour hatching",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Cross-contour hatching"
+     ]
     },
     {
      "main": "Gradient",
@@ -496,11 +641,18 @@
     },
     {
      "main": "Back-and-forth stroke",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Back and forth"
+     ]
     },
     {
      "main": "Circulism",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Scribble shading",
+      "Circles"
+     ]
     },
     {
      "main": "Pointillism",
@@ -508,7 +660,10 @@
     },
     {
      "main": "Chiaroscuro",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Light and dark"
+     ]
     },
     {
      "main": "Tenebrism",
@@ -520,18 +675,26 @@
     },
     {
      "main": "Burnishing",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Burnish"
+     ]
     },
     {
      "main": "Reductive drawing",
      "aliases": [
-      "subtractive drawing"
+      "subtractive drawing",
+      "Erasing",
+      "Eraser drawing"
      ],
      "p": 0.00092
     },
     {
      "main": "Layering",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Layers"
+     ]
     },
     {
      "main": "Tonal drawing",
@@ -543,11 +706,17 @@
     },
     {
      "main": "Wash",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Ink wash"
+     ]
     },
     {
      "main": "Feathering",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Feather"
+     ]
     },
     {
      "main": "Crosshatched contour",
@@ -555,7 +724,10 @@
     },
     {
      "main": "Random hatching",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Scribbling"
+     ]
     }
    ],
    "decoys": [
@@ -571,11 +743,17 @@
    "answers": [
     {
      "main": "Contour line",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Contour"
+     ]
     },
     {
      "main": "Outline",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Outlines"
+     ]
     },
     {
      "main": "Horizontal line",
@@ -587,15 +765,24 @@
     },
     {
      "main": "Diagonal line",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Diagonal"
+     ]
     },
     {
      "main": "Implied line",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Implied"
+     ]
     },
     {
      "main": "Gesture line",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Gesture"
+     ]
     },
     {
      "main": "Cross-contour line",
@@ -603,39 +790,66 @@
     },
     {
      "main": "Curved line",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Curvy line"
+     ]
     },
     {
      "main": "Zigzag line",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Zigzag"
+     ]
     },
     {
      "main": "Hatching lines",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Hatching"
+     ]
     },
     {
      "main": "Blind contour",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Blind contour line"
+     ]
     },
     {
      "main": "Continuous line",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Continuous"
+     ]
     },
     {
      "main": "Broken line",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Broken"
+     ]
     },
     {
      "main": "Dashed line",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Dotted line"
+     ]
     },
     {
      "main": "Organic line",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Organic"
+     ]
     },
     {
      "main": "Geometric line",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Geometric"
+     ]
     },
     {
      "main": "Thick line",
@@ -647,19 +861,32 @@
     },
     {
      "main": "Expressive line",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Expressive"
+     ]
     },
     {
      "main": "Calligraphic line",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Calligraphic"
+     ]
     },
     {
      "main": "Construction line",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Guidelines",
+      "Construction lines"
+     ]
     },
     {
      "main": "Line weight",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Line thickness"
+     ]
     },
     {
      "main": "Horizon line",
@@ -671,7 +898,10 @@
     },
     {
      "main": "Psychic line",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Line of sight"
+     ]
     }
    ],
    "decoys": [
@@ -687,15 +917,25 @@
    "answers": [
     {
      "main": "Contour drawing",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Contour"
+     ]
     },
     {
      "main": "Gesture drawing",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Gesture",
+      "Gestures"
+     ]
     },
     {
      "main": "Still life",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Still life drawing"
+     ]
     },
     {
      "main": "Sketching",
@@ -703,7 +943,11 @@
     },
     {
      "main": "Observational drawing",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Drawing from life",
+      "Life drawing"
+     ]
     },
     {
      "main": "Blind contour drawing",
@@ -711,31 +955,56 @@
     },
     {
      "main": "Figure drawing",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Life drawing class"
+     ]
     },
     {
      "main": "Value scale",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Value chart",
+      "Grayscale"
+     ]
     },
     {
      "main": "Negative space drawing",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Negative space"
+     ]
     },
     {
      "main": "Grid method",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Grid drawing",
+      "Grid"
+     ]
     },
     {
      "main": "Thumbnail sketch",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Thumbnails",
+      "Thumbnail"
+     ]
     },
     {
      "main": "Continuous line drawing",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "One-line drawing",
+      "Single line drawing"
+     ]
     },
     {
      "main": "Upside-down drawing",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Upside down"
+     ]
     },
     {
      "main": "Sighting",
@@ -743,7 +1012,11 @@
     },
     {
      "main": "Measuring with a pencil",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Pencil measuring",
+      "Thumb and pencil"
+     ]
     },
     {
      "main": "Cross-contour drawing",
@@ -751,7 +1024,10 @@
     },
     {
      "main": "Envelope method",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Envelope"
+     ]
     },
     {
      "main": "Mass drawing",
@@ -759,7 +1035,11 @@
     },
     {
      "main": "Timed sketches",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Timed drawing",
+      "Quick sketches"
+     ]
     },
     {
      "main": "Croquis",
@@ -767,7 +1047,10 @@
     },
     {
      "main": "Plein air sketching",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Plein air"
+     ]
     },
     {
      "main": "Memory drawing",
@@ -775,7 +1058,11 @@
     },
     {
      "main": "Copying old masters",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Master copy",
+      "Master copies"
+     ]
     },
     {
      "main": "Master study",
@@ -803,32 +1090,51 @@
    "answers": [
     {
      "main": "One-point perspective",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "One point"
+     ]
     },
     {
      "main": "Two-point perspective",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Two point"
+     ]
     },
     {
      "main": "Three-point perspective",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Three point"
+     ]
     },
     {
      "main": "Vanishing point",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "VP"
+     ]
     },
     {
      "main": "Horizon line",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Horizon"
+     ]
     },
     {
      "main": "Linear perspective",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Linear"
+     ]
     },
     {
      "main": "Atmospheric perspective",
      "aliases": [
-      "aerial perspective"
+      "aerial perspective",
+      "Atmospheric"
      ],
      "p": 0.037
     },
@@ -838,7 +1144,10 @@
     },
     {
      "main": "Orthogonal lines",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Orthogonals"
+     ]
     },
     {
      "main": "Eye level",
@@ -850,19 +1159,31 @@
     },
     {
      "main": "Isometric drawing",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Isometric"
+     ]
     },
     {
      "main": "Oblique projection",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Oblique"
+     ]
     },
     {
      "main": "Orthographic projection",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Orthographic"
+     ]
     },
     {
      "main": "Curvilinear perspective",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Fisheye perspective"
+     ]
     },
     {
      "main": "Four-point perspective",
@@ -874,7 +1195,10 @@
     },
     {
      "main": "Reverse perspective",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Inverse perspective"
+     ]
     },
     {
      "main": "Station point",
@@ -890,7 +1214,10 @@
     },
     {
      "main": "Converging lines",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Convergence"
+     ]
     },
     {
      "main": "Vanishing line",
@@ -902,11 +1229,17 @@
     },
     {
      "main": "Diminution",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Diminishing size"
+     ]
     },
     {
      "main": "Brunelleschi",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Filippo Brunelleschi"
+     ]
     }
    ],
    "decoys": [
@@ -926,11 +1259,18 @@
     },
     {
      "main": "Size",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Size variation",
+      "Relative size"
+     ]
     },
     {
      "main": "Shading",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Value"
+     ]
     },
     {
      "main": "Perspective",
@@ -938,7 +1278,10 @@
     },
     {
      "main": "Placement",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Position on the page"
+     ]
     },
     {
      "main": "Atmospheric perspective",
@@ -954,7 +1297,10 @@
     },
     {
      "main": "Detail",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Less detail in the distance"
+     ]
     },
     {
      "main": "Value contrast",
@@ -962,7 +1308,10 @@
     },
     {
      "main": "Cast shadows",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Shadows"
+     ]
     },
     {
      "main": "Converging lines",
@@ -970,11 +1319,18 @@
     },
     {
      "main": "Relative height",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Height on the page",
+      "Vertical placement"
+     ]
     },
     {
      "main": "Texture gradient",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Texture"
+     ]
     },
     {
      "main": "Color temperature",
@@ -982,19 +1338,31 @@
     },
     {
      "main": "Warm advancing colors",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Warm colors advance"
+     ]
     },
     {
      "main": "Cool receding colors",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Cool colors recede"
+     ]
     },
     {
      "main": "Blurring background",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Blur"
+     ]
     },
     {
      "main": "Line weight variation",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Line weight"
+     ]
     },
     {
      "main": "Diminishing size",
@@ -1034,7 +1402,10 @@
    "answers": [
     {
      "main": "Highlight",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Highlights"
+     ]
     },
     {
      "main": "Shadow",
@@ -1046,15 +1417,25 @@
     },
     {
      "main": "Midtone",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Midtones",
+      "Middle tone"
+     ]
     },
     {
      "main": "Core shadow",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Core"
+     ]
     },
     {
      "main": "Reflected light",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Reflection"
+     ]
     },
     {
      "main": "Form shadow",
@@ -1062,19 +1443,24 @@
     },
     {
      "main": "Light source",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Light"
+     ]
     },
     {
      "main": "Terminator",
      "aliases": [
-      "shadow edge"
+      "shadow edge",
+      "Shadow line"
      ],
      "p": 0.03
     },
     {
      "main": "Occlusion shadow",
      "aliases": [
-      "contact shadow"
+      "contact shadow",
+      "Occlusion"
      ],
      "p": 0.0024
     },
@@ -1092,11 +1478,17 @@
     },
     {
      "main": "Specular highlight",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Specular"
+     ]
     },
     {
      "main": "Bounce light",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Bounced light"
+     ]
     },
     {
      "main": "Core edge",
@@ -1116,11 +1508,17 @@
     },
     {
      "main": "Rim light",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Rim lighting"
+     ]
     },
     {
      "main": "Ambient light",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Ambient"
+     ]
     }
    ],
    "decoys": [
@@ -1176,7 +1574,10 @@
     },
     {
      "main": "Gradient",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Gradation"
+     ]
     },
     {
      "main": "Chiaroscuro",
@@ -1192,15 +1593,25 @@
     },
     {
      "main": "Middle gray",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Mid gray",
+      "Middle grey"
+     ]
     },
     {
      "main": "Tonal range",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Range of values"
+     ]
     },
     {
      "main": "Value study",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Value studies"
+     ]
     },
     {
      "main": "Grisaille",
@@ -1216,7 +1627,10 @@
     },
     {
      "main": "Squinting",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Squint"
+     ]
     },
     {
      "main": "Highlights",
@@ -1228,11 +1642,17 @@
     },
     {
      "main": "Monochrome",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Monochromatic"
+     ]
     },
     {
      "main": "Grayscale",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Greyscale"
+     ]
     },
     {
      "main": "Value contrast",
@@ -1252,23 +1672,39 @@
    "answers": [
     {
      "main": "Primary colors",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Primary"
+     ]
     },
     {
      "main": "Secondary colors",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Secondary"
+     ]
     },
     {
      "main": "Complementary colors",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Complementary",
+      "Complements"
+     ]
     },
     {
      "main": "Warm colors",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Warm"
+     ]
     },
     {
      "main": "Cool colors",
-     "p": 0.09
+     "p": 0.09,
+     "aliases": [
+      "Cool"
+     ]
     },
     {
      "main": "Tertiary colors",
@@ -1279,15 +1715,24 @@
     },
     {
      "main": "Analogous colors",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Analogous"
+     ]
     },
     {
      "main": "Monochromatic",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Monochrome"
+     ]
     },
     {
      "main": "Color wheel",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Colour wheel"
+     ]
     },
     {
      "main": "Hue",
@@ -1310,7 +1755,10 @@
     },
     {
      "main": "Triadic",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Triad"
+     ]
     },
     {
      "main": "Split-complementary",
@@ -1318,11 +1766,17 @@
     },
     {
      "main": "Tetradic",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Double complementary"
+     ]
     },
     {
      "main": "Neutral colors",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Neutrals"
+     ]
     },
     {
      "main": "Tone",
@@ -1342,15 +1796,24 @@
     },
     {
      "main": "Color temperature",
-     "p": 0.00065
+     "p": 0.00065,
+     "aliases": [
+      "Temperature"
+     ]
     },
     {
      "main": "Additive color",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Additive"
+     ]
     },
     {
      "main": "Subtractive color",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Subtractive"
+     ]
     },
     {
      "main": "RGB",
@@ -1366,7 +1829,10 @@
     },
     {
      "main": "Local color",
-     "p": 0.00028
+     "p": 0.00028,
+     "aliases": [
+      "Local colour"
+     ]
     }
    ],
    "decoys": [
@@ -1425,11 +1891,17 @@
     },
     {
      "main": "Blue-violet",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Blue purple"
+     ]
     },
     {
      "main": "Red-violet",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Red purple"
+     ]
     },
     {
      "main": "Vermilion",
@@ -1477,12 +1949,17 @@
     },
     {
      "main": "Actual texture",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Real texture",
+      "Tactile texture"
+     ]
     },
     {
      "main": "Implied texture",
      "aliases": [
-      "visual texture"
+      "visual texture",
+      "Visual"
      ],
      "p": 0.12
     },
@@ -1504,11 +1981,17 @@
     },
     {
      "main": "Simulated texture",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Simulated"
+     ]
     },
     {
      "main": "Invented texture",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Invented"
+     ]
     },
     {
      "main": "Abstract texture",
@@ -1548,7 +2031,10 @@
     },
     {
      "main": "Tooth of the paper",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Tooth"
+     ]
     },
     {
      "main": "Wet-on-wet texture",
@@ -1592,11 +2078,17 @@
     },
     {
      "main": "Geometric shape",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Geometric"
+     ]
     },
     {
      "main": "Organic shape",
-     "p": 0.09
+     "p": 0.09,
+     "aliases": [
+      "Organic"
+     ]
     },
     {
      "main": "Sphere",
@@ -1620,15 +2112,24 @@
     },
     {
      "main": "Free-form shape",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Freeform"
+     ]
     },
     {
      "main": "Positive shape",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Positive space"
+     ]
     },
     {
      "main": "Negative shape",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Negative space"
+     ]
     },
     {
      "main": "Rectangle",
@@ -1667,11 +2168,17 @@
     },
     {
      "main": "Biomorphic shape",
-     "p": 0.00065
+     "p": 0.00065,
+     "aliases": [
+      "Biomorphic"
+     ]
     },
     {
      "main": "Abstract shape",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Abstract"
+     ]
     },
     {
      "main": "Representational shape",
@@ -1691,7 +2198,10 @@
     },
     {
      "main": "Rectangular prism",
-     "p": 0.00028
+     "p": 0.00028,
+     "aliases": [
+      "Box"
+     ]
     }
    ],
    "decoys": [
@@ -1707,11 +2217,18 @@
    "answers": [
     {
      "main": "Portrait",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Portraits",
+      "Portraiture"
+     ]
     },
     {
      "main": "Landscape",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Landscapes"
+     ]
     },
     {
      "main": "Still life",
@@ -1723,23 +2240,40 @@
     },
     {
      "main": "Figure drawing",
-     "p": 0.091
+     "p": 0.091,
+     "aliases": [
+      "Figures",
+      "Human figure"
+     ]
     },
     {
      "main": "Cityscape",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Cityscapes"
+     ]
     },
     {
      "main": "Seascape",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Seascapes"
+     ]
     },
     {
      "main": "Animal drawing",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Animals"
+     ]
     },
     {
      "main": "Botanical illustration",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Botanical",
+      "Plants"
+     ]
     },
     {
      "main": "Architecture",
@@ -1747,11 +2281,17 @@
     },
     {
      "main": "Cartoons",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Cartoon"
+     ]
     },
     {
      "main": "Caricature",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Caricatures"
+     ]
     },
     {
      "main": "Interior",
@@ -1759,15 +2299,24 @@
     },
     {
      "main": "Fantasy art",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Fantasy"
+     ]
     },
     {
      "main": "Concept art",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Concept"
+     ]
     },
     {
      "main": "Fashion illustration",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Fashion"
+     ]
     },
     {
      "main": "Medical illustration",
@@ -1779,7 +2328,10 @@
     },
     {
      "main": "Comics",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Comic"
+     ]
     },
     {
      "main": "Manga",
@@ -1819,7 +2371,10 @@
     },
     {
      "main": "Character design",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Characters"
+     ]
     },
     {
      "main": "Calligraphy",
@@ -1840,7 +2395,8 @@
     {
      "main": "Leonardo da Vinci",
      "aliases": [
-      "da Vinci"
+      "da Vinci",
+      "Leonardo"
      ],
      "p": 0.17
     },
@@ -1864,7 +2420,10 @@
     },
     {
      "main": "Rembrandt",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Rembrandt van Rijn"
+     ]
     },
     {
      "main": "Albrecht Dürer",
@@ -1875,7 +2434,10 @@
     },
     {
      "main": "Raphael",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Raffaello"
+     ]
     },
     {
      "main": "M.C. Escher",
@@ -1995,7 +2557,10 @@
     },
     {
      "main": "Hokusai",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Katsushika Hokusai"
+     ]
     },
     {
      "main": "William Kentridge",
@@ -2052,7 +2617,10 @@
     },
     {
      "main": "Pop Art",
-     "p": 0.082
+     "p": 0.082,
+     "aliases": [
+      "Pop"
+     ]
     },
     {
      "main": "Realism",
@@ -2076,7 +2644,10 @@
     },
     {
      "main": "Abstract Expressionism",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Abstract expressionist"
+     ]
     },
     {
      "main": "Art Nouveau",
@@ -2084,7 +2655,10 @@
     },
     {
      "main": "Dada",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Dadaism"
+     ]
     },
     {
      "main": "Minimalism",
@@ -2092,7 +2666,10 @@
     },
     {
      "main": "Gothic",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Gothic art"
+     ]
     },
     {
      "main": "Mannerism",
@@ -2104,7 +2681,10 @@
     },
     {
      "main": "Neoclassicism",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Neoclassical"
+     ]
     },
     {
      "main": "Fauvism",
@@ -2132,11 +2712,17 @@
     },
     {
      "main": "Op Art",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Optical art"
+     ]
     },
     {
      "main": "Photorealism",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Hyperrealism"
+     ]
     },
     {
      "main": "Harlem Renaissance",
@@ -2144,7 +2730,10 @@
     },
     {
      "main": "Pre-Raphaelites",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Pre-Raphaelite Brotherhood"
+     ]
     },
     {
      "main": "Pointillism",
@@ -2152,11 +2741,17 @@
     },
     {
      "main": "Conceptual art",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Conceptualism"
+     ]
     },
     {
      "main": "Street art",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Graffiti"
+     ]
     },
     {
      "main": "Ukiyo-e",
@@ -2184,7 +2779,10 @@
    "answers": [
     {
      "main": "Vitruvian Man",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Vitruvian"
+     ]
     },
     {
      "main": "Mona Lisa",
@@ -2196,7 +2794,10 @@
     },
     {
      "main": "Drawing Hands",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Hands Drawing Hands"
+     ]
     },
     {
      "main": "Relativity",
@@ -2204,19 +2805,31 @@
     },
     {
      "main": "Self-Portrait at 13",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Durer self-portrait"
+     ]
     },
     {
      "main": "Young Hare",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Hare"
+     ]
     },
     {
      "main": "Praying Hands",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Hands of an Apostle"
+     ]
     },
     {
      "main": "The Great Wave off Kanagawa",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Great Wave"
+     ]
     },
     {
      "main": "Guernica",
@@ -2224,11 +2837,17 @@
     },
     {
      "main": "Rhinoceros",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Durer's Rhinoceros"
+     ]
     },
     {
      "main": "Melencolia I",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Melancholia"
+     ]
     },
     {
      "main": "Study for the Libyan Sibyl",
@@ -2240,7 +2859,10 @@
     },
     {
      "main": "Ascending and Descending",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Ascending"
+     ]
     },
     {
      "main": "Waterfall",
@@ -2248,7 +2870,10 @@
     },
     {
      "main": "Sky and Water I",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Sky and Water"
+     ]
     },
     {
      "main": "The Scream",
@@ -2256,7 +2881,10 @@
     },
     {
      "main": "Les Demoiselles d'Avignon",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Demoiselles d'Avignon"
+     ]
     },
     {
      "main": "Knight Death and the Devil",
@@ -2276,7 +2904,10 @@
     },
     {
      "main": "Hand with Reflecting Sphere",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Self-Portrait in Spherical Mirror"
+     ]
     }
    ],
    "decoys": [
@@ -2296,11 +2927,17 @@
     },
     {
      "main": "Hands",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Hand"
+     ]
     },
     {
      "main": "Eyes",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Eye"
+     ]
     },
     {
      "main": "Torso",
@@ -2308,7 +2945,10 @@
     },
     {
      "main": "Feet",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Foot"
+     ]
     },
     {
      "main": "Skull",
@@ -2316,7 +2956,10 @@
     },
     {
      "main": "Rib cage",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Ribs"
+     ]
     },
     {
      "main": "Pelvis",
@@ -2328,7 +2971,10 @@
     },
     {
      "main": "Shoulders",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Shoulder"
+     ]
     },
     {
      "main": "Gesture",
@@ -2336,15 +2982,24 @@
     },
     {
      "main": "Proportions",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Proportion"
+     ]
     },
     {
      "main": "Clavicle",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Collarbone"
+     ]
     },
     {
      "main": "Scapula",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Shoulder blade"
+     ]
     },
     {
      "main": "Sternocleidomastoid",
@@ -2364,7 +3019,10 @@
     },
     {
      "main": "Patella",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Kneecap"
+     ]
     },
     {
      "main": "Center line",
@@ -2372,19 +3030,31 @@
     },
     {
      "main": "Line of action",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Action line"
+     ]
     },
     {
      "main": "Contrapposto",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Weight shift"
+     ]
     },
     {
      "main": "Head-height proportions",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Head heights"
+     ]
     },
     {
      "main": "Eight heads tall",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Eight heads"
+     ]
     },
     {
      "main": "Mannequin",
@@ -2392,11 +3062,17 @@
     },
     {
      "main": "Loomis method",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Loomis"
+     ]
     },
     {
      "main": "Planes of the head",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Head planes"
+     ]
     }
    ],
    "decoys": [
@@ -2412,7 +3088,11 @@
    "answers": [
     {
      "main": "Eyes halfway down the head",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Eyes in the middle",
+      "Eye line halfway"
+     ]
     },
     {
      "main": "Symmetry",
@@ -2428,15 +3108,24 @@
     },
     {
      "main": "One eye width between eyes",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Eye width apart"
+     ]
     },
     {
      "main": "Nose at halfway between eyes and chin",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Nose halfway"
+     ]
     },
     {
      "main": "Ears line up with eyebrows and nose",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Ears between brows and nose"
+     ]
     },
     {
      "main": "Hairline",
@@ -2444,47 +3133,83 @@
     },
     {
      "main": "Mouth one third below nose",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Mouth placement"
+     ]
     },
     {
      "main": "Loomis method",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Loomis"
+     ]
     },
     {
      "main": "Reilly method",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Reilly"
+     ]
     },
     {
      "main": "Planes of the face",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Facial planes"
+     ]
     },
     {
      "main": "Asaro head",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Asaro"
+     ]
     },
     {
      "main": "Head is an egg shape",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Egg shape",
+      "Oval head"
+     ]
     },
     {
      "main": "Corners of mouth line up with pupils",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Mouth corners line up with pupils"
+     ]
     },
     {
      "main": "Brow line",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Eyebrow line"
+     ]
     },
     {
      "main": "Fifths of the face width",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Five eyes wide",
+      "Face is five eyes wide"
+     ]
     },
     {
      "main": "Three-quarter view",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "3/4 view"
+     ]
     },
     {
      "main": "Profile view",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Profile",
+      "Side view"
+     ]
     },
     {
      "main": "Foreshortened face",
@@ -2528,11 +3253,17 @@
     },
     {
      "main": "Framing",
-     "p": 0.091
+     "p": 0.091,
+     "aliases": [
+      "Frame within a frame"
+     ]
     },
     {
      "main": "Leading lines",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Leading line"
+     ]
     },
     {
      "main": "Asymmetry",
@@ -2540,11 +3271,17 @@
     },
     {
      "main": "Golden ratio",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Golden mean"
+     ]
     },
     {
      "main": "Cropping",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Crop"
+     ]
     },
     {
      "main": "Negative space",
@@ -2552,11 +3289,17 @@
     },
     {
      "main": "Radial composition",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Radial"
+     ]
     },
     {
      "main": "Thumbnail sketch",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Thumbnails"
+     ]
     },
     {
      "main": "Golden spiral",
@@ -2564,7 +3307,10 @@
     },
     {
      "main": "Triangular composition",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Triangle composition"
+     ]
     },
     {
      "main": "S-curve",
@@ -2572,7 +3318,10 @@
     },
     {
      "main": "Rule of odds",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Odd numbers"
+     ]
     },
     {
      "main": "Visual weight",
@@ -2580,7 +3329,10 @@
     },
     {
      "main": "Eye path",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Eye movement"
+     ]
     },
     {
      "main": "Tangents",
@@ -2596,7 +3348,10 @@
     },
     {
      "main": "Bird's-eye view",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Aerial view"
+     ]
     },
     {
      "main": "Worm's-eye view",
@@ -2604,7 +3359,10 @@
     },
     {
      "main": "Horizon placement",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Horizon line"
+     ]
     },
     {
      "main": "Directional lines",
@@ -2636,7 +3394,10 @@
    "answers": [
     {
      "main": "Sketch paper",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Sketchbook paper"
+     ]
     },
     {
      "main": "Drawing paper",
@@ -2652,23 +3413,40 @@
     },
     {
      "main": "Watercolor paper",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Watercolour paper"
+     ]
     },
     {
      "main": "Bristol board",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Bristol paper",
+      "Bristol"
+     ]
     },
     {
      "main": "Toned paper",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Tan paper",
+      "Gray paper"
+     ]
     },
     {
      "main": "Tracing paper",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Trace paper"
+     ]
     },
     {
      "main": "Mixed media paper",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Mixed media"
+     ]
     },
     {
      "main": "Canvas",
@@ -2676,7 +3454,10 @@
     },
     {
      "main": "Illustration board",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Illustration"
+     ]
     },
     {
      "main": "Vellum",
@@ -2684,11 +3465,15 @@
     },
     {
      "main": "Pastel paper",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Pastelmat"
+     ]
     },
     {
      "main": "Sanded paper",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": []
     },
     {
      "main": "Rice paper",
@@ -2696,15 +3481,24 @@
     },
     {
      "main": "Kraft paper",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Brown paper"
+     ]
     },
     {
      "main": "Cold-press paper",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Cold press"
+     ]
     },
     {
      "main": "Hot-press paper",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Hot press"
+     ]
     },
     {
      "main": "Mat board",
@@ -2720,7 +3514,10 @@
     },
     {
      "main": "Grid paper",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Graph paper"
+     ]
     },
     {
      "main": "Dot grid paper",
@@ -2760,15 +3557,25 @@
     },
     {
      "main": "Cross-hatching",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Crosshatch"
+     ]
     },
     {
      "main": "Stippling",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Stipple",
+      "Dots"
+     ]
     },
     {
      "main": "Line weight",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Varying line weight"
+     ]
     },
     {
      "main": "Outlining",
@@ -2776,7 +3583,10 @@
     },
     {
      "main": "Ink wash",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Wash"
+     ]
     },
     {
      "main": "Scribbling",
@@ -2788,7 +3598,10 @@
     },
     {
      "main": "Spot blacks",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Spotting blacks"
+     ]
     },
     {
      "main": "Dry brush",
@@ -2808,7 +3621,10 @@
     },
     {
      "main": "Sumi-e",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Sumi"
+     ]
     },
     {
      "main": "Calligraphy",
@@ -2820,7 +3636,10 @@
     },
     {
      "main": "Nib",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Dip pen"
+     ]
     },
     {
      "main": "Splatter",
@@ -2832,11 +3651,17 @@
     },
     {
      "main": "Wet into wet ink",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Wet on wet"
+     ]
     },
     {
      "main": "Inking",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Ink"
+     ]
     },
     {
      "main": "Tight hatching",
@@ -2876,11 +3701,18 @@
    "answers": [
     {
      "main": "Woodcut",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Woodblock"
+     ]
     },
     {
      "main": "Linocut",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Linoleum print",
+      "Lino print"
+     ]
     },
     {
      "main": "Etching",
@@ -2888,11 +3720,17 @@
     },
     {
      "main": "Screen printing",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Silkscreen"
+     ]
     },
     {
      "main": "Stamp",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Stamping"
+     ]
     },
     {
      "main": "Engraving",
@@ -2900,7 +3738,11 @@
     },
     {
      "main": "Lithography",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Litho",
+      "Lithograph"
+     ]
     },
     {
      "main": "Monotype",
@@ -2911,7 +3753,10 @@
     },
     {
      "main": "Relief printing",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Relief print"
+     ]
     },
     {
      "main": "Intaglio",
@@ -2919,7 +3764,10 @@
     },
     {
      "main": "Block printing",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Block print"
+     ]
     },
     {
      "main": "Drypoint",
@@ -2935,7 +3783,10 @@
     },
     {
      "main": "Collagraph",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Collograph"
+     ]
     },
     {
      "main": "Serigraphy",
@@ -2943,11 +3794,18 @@
     },
     {
      "main": "Gelatin printing",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Gelli printing",
+      "Gel printing"
+     ]
     },
     {
      "main": "Cyanotype",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Blueprint"
+     ]
     },
     {
      "main": "Chine-collé",
@@ -2959,7 +3817,10 @@
     },
     {
      "main": "Wood engraving",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Engraved wood"
+     ]
     },
     {
      "main": "Photogravure",
@@ -2967,7 +3828,10 @@
     },
     {
      "main": "Stencil",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Stenciling"
+     ]
     },
     {
      "main": "Risograph",
@@ -3003,7 +3867,10 @@
     },
     {
      "main": "Erasing",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Eraser"
+     ]
     },
     {
      "main": "Shading",
@@ -3019,7 +3886,10 @@
     },
     {
      "main": "Side strokes",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Side of the stick"
+     ]
     },
     {
      "main": "Hatching",
@@ -3027,7 +3897,10 @@
     },
     {
      "main": "Lifting out",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Lifting"
+     ]
     },
     {
      "main": "Burnishing",
@@ -3043,7 +3916,10 @@
     },
     {
      "main": "Fixing between layers",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Fixative"
+     ]
     },
     {
      "main": "Reductive drawing",
@@ -3051,7 +3927,10 @@
     },
     {
      "main": "Toned ground",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Toned paper"
+     ]
     },
     {
      "main": "Charcoal ground",
@@ -3067,23 +3946,38 @@
     },
     {
      "main": "Using a chamois",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Chamois"
+     ]
     },
     {
      "main": "Blending stump work",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Blending stump"
+     ]
     },
     {
      "main": "Highlighting with white chalk",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "White chalk highlights"
+     ]
     },
     {
      "main": "Trois crayons",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Three crayons"
+     ]
     },
     {
      "main": "Erasure drawing",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Subtractive drawing"
+     ]
     },
     {
      "main": "Masking",
@@ -3103,19 +3997,33 @@
    "answers": [
     {
      "main": "Tablet",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Drawing tablet",
+      "Graphics tablet"
+     ]
     },
     {
      "main": "Stylus",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Pen"
+     ]
     },
     {
      "main": "Layers",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Layer"
+     ]
     },
     {
      "main": "Brush",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Brushes",
+      "Digital brush"
+     ]
     },
     {
      "main": "Procreate",
@@ -3123,23 +4031,39 @@
     },
     {
      "main": "Photoshop",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Adobe Photoshop"
+     ]
     },
     {
      "main": "Undo",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Ctrl Z"
+     ]
     },
     {
      "main": "Pixel",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Pixels"
+     ]
     },
     {
      "main": "Vector",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Vectors",
+      "Vector graphics"
+     ]
     },
     {
      "main": "Raster",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Bitmap"
+     ]
     },
     {
      "main": "Resolution",
@@ -3147,7 +4071,10 @@
     },
     {
      "main": "Eraser tool",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Eraser"
+     ]
     },
     {
      "main": "Opacity",
@@ -3155,11 +4082,18 @@
     },
     {
      "main": "Illustrator",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Adobe Illustrator"
+     ]
     },
     {
      "main": "Clip Studio Paint",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Clip Studio",
+      "CSP"
+     ]
     },
     {
      "main": "Krita",
@@ -3167,7 +4101,10 @@
     },
     {
      "main": "Blend modes",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Blending modes"
+     ]
     },
     {
      "main": "Masking",
@@ -3175,27 +4112,45 @@
     },
     {
      "main": "Clipping mask",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Clipping"
+     ]
     },
     {
      "main": "Lasso tool",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Lasso"
+     ]
     },
     {
      "main": "Eyedropper",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Color picker"
+     ]
     },
     {
      "main": "DPI",
-     "p": 0.00064
+     "p": 0.00064,
+     "aliases": [
+      "Dots per inch"
+     ]
     },
     {
      "main": "Canvas size",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Canvas"
+     ]
     },
     {
      "main": "Pressure sensitivity",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Pen pressure"
+     ]
     },
     {
      "main": "Wacom",
@@ -3207,19 +4162,32 @@
     },
     {
      "main": "Liquify",
-     "p": 0.00032
+     "p": 0.00032,
+     "aliases": [
+      "Liquify tool"
+     ]
     },
     {
      "main": "Gradient tool",
-     "p": 0.00028
+     "p": 0.00028,
+     "aliases": [
+      "Gradient"
+     ]
     },
     {
      "main": "Bucket fill",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Paint bucket",
+      "Fill tool"
+     ]
     },
     {
      "main": "Alpha lock",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "Lock transparency"
+     ]
     },
     {
      "main": "RGB mode",
@@ -3247,19 +4215,31 @@
    "answers": [
     {
      "main": "Practice",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Practicing"
+     ]
     },
     {
      "main": "Ideas",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Idea generation"
+     ]
     },
     {
      "main": "Thumbnails",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Thumbnail sketches"
+     ]
     },
     {
      "main": "Studies",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Study"
+     ]
     },
     {
      "main": "Planning",
@@ -3267,31 +4247,52 @@
     },
     {
      "main": "Observation",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Observing"
+     ]
     },
     {
      "main": "Journaling",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Journal"
+     ]
     },
     {
      "main": "Gesture sketches",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Gestures"
+     ]
     },
     {
      "main": "Experimenting with materials",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Experimenting"
+     ]
     },
     {
      "main": "Brainstorming",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Brainstorm"
+     ]
     },
     {
      "main": "Reference collection",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "References"
+     ]
     },
     {
      "main": "Visual diary",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Diary"
+     ]
     },
     {
      "main": "Master copies",
@@ -3303,7 +4304,10 @@
     },
     {
      "main": "Value studies",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Value study"
+     ]
     },
     {
      "main": "Composition studies",
@@ -3315,7 +4319,10 @@
     },
     {
      "main": "Daily drawing habit",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Daily practice"
+     ]
     },
     {
      "main": "Urban sketching",
@@ -3331,7 +4338,10 @@
     },
     {
      "main": "Notes and annotations",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Notes"
+     ]
     },
     {
      "main": "Collage pages",
@@ -3359,27 +4369,48 @@
    "answers": [
     {
      "main": "Brainstorm",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Brainstorming"
+     ]
     },
     {
      "main": "Sketch",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Sketching"
+     ]
     },
     {
      "main": "Draft",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Drafting",
+      "Rough draft"
+     ]
     },
     {
      "main": "Revise",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Revising",
+      "Revision"
+     ]
     },
     {
      "main": "Final piece",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Final draft",
+      "Finished piece"
+     ]
     },
     {
      "main": "Research",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Researching"
+     ]
     },
     {
      "main": "Thumbnails",
@@ -3387,7 +4418,10 @@
     },
     {
      "main": "Reference gathering",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Gathering references"
+     ]
     },
     {
      "main": "Critique",
@@ -3395,19 +4429,31 @@
     },
     {
      "main": "Refine",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Refining"
+     ]
     },
     {
      "main": "Present",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Presentation"
+     ]
     },
     {
      "main": "Ideation",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Idea"
+     ]
     },
     {
      "main": "Concept development",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Concept"
+     ]
     },
     {
      "main": "Value study",
@@ -3423,19 +4469,31 @@
     },
     {
      "main": "Blocking in",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Block in"
+     ]
     },
     {
      "main": "Rendering",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Render"
+     ]
     },
     {
      "main": "Detailing",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Details"
+     ]
     },
     {
      "main": "Reflection",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Reflect"
+     ]
     },
     {
      "main": "Artist statement",
@@ -3443,7 +4501,10 @@
     },
     {
      "main": "Exhibit",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Exhibition"
+     ]
     },
     {
      "main": "Documentation",
@@ -3475,20 +4536,31 @@
    "answers": [
     {
      "main": "Describe",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Description"
+     ]
     },
     {
      "main": "Analyze",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Analysis"
+     ]
     },
     {
      "main": "Interpret",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Interpretation"
+     ]
     },
     {
      "main": "Judge",
      "aliases": [
-      "evaluate"
+      "evaluate",
+      "Judgment",
+      "Evaluation"
      ],
      "p": 0.11
     },
@@ -3510,7 +4582,10 @@
     },
     {
      "main": "Strengths",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Strength"
+     ]
     },
     {
      "main": "Content",
@@ -3522,23 +4597,38 @@
     },
     {
      "main": "Formal analysis",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Formalism"
+     ]
     },
     {
      "main": "Feldman method",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Feldman"
+     ]
     },
     {
      "main": "Aesthetic",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Aesthetics"
+     ]
     },
     {
      "main": "Craftsmanship",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Craft"
+     ]
     },
     {
      "main": "Intent",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Intention"
+     ]
     },
     {
      "main": "Meaning",
@@ -3562,7 +4652,10 @@
     },
     {
      "main": "Constructive criticism",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Constructive feedback"
+     ]
     },
     {
      "main": "Artist statement",
@@ -3598,15 +4691,24 @@
    "answers": [
     {
      "main": "Painting",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Paint"
+     ]
     },
     {
      "main": "Sculpture",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Sculpting"
+     ]
     },
     {
      "main": "Photography",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Photo"
+     ]
     },
     {
      "main": "Printmaking",
@@ -3618,23 +4720,42 @@
     },
     {
      "main": "Ceramics",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Pottery",
+      "Clay"
+     ]
     },
     {
      "main": "Watercolor",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Watercolour",
+      "Watercolors"
+     ]
     },
     {
      "main": "Acrylic",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Acrylics",
+      "Acrylic paint"
+     ]
     },
     {
      "main": "Oil paint",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Oil painting",
+      "Oils"
+     ]
     },
     {
      "main": "Digital art",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Digital painting"
+     ]
     },
     {
      "main": "Mixed media",
@@ -3642,7 +4763,10 @@
     },
     {
      "main": "Textiles",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Textile art"
+     ]
     },
     {
      "main": "Gouache",
@@ -3650,7 +4774,10 @@
     },
     {
      "main": "Encaustic",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Wax painting"
+     ]
     },
     {
      "main": "Fresco",
@@ -3666,23 +4793,38 @@
     },
     {
      "main": "Glassblowing",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Glass"
+     ]
     },
     {
      "main": "Metalwork",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Metalsmithing"
+     ]
     },
     {
      "main": "Installation art",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Installation"
+     ]
     },
     {
      "main": "Performance art",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Performance"
+     ]
     },
     {
      "main": "Video art",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Video"
+     ]
     },
     {
      "main": "Animation",
@@ -3694,7 +4836,10 @@
     },
     {
      "main": "Land art",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Earth art"
+     ]
     },
     {
      "main": "Calligraphy",
@@ -3702,11 +4847,18 @@
     },
     {
      "main": "Fiber art",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Fibre art",
+      "Weaving"
+     ]
     },
     {
      "main": "Jewelry",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Jewellery"
+     ]
     },
     {
      "main": "Street art",
@@ -3730,7 +4882,10 @@
    "answers": [
     {
      "main": "Dr. Seuss",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Theodor Geisel"
+     ]
     },
     {
      "main": "Charles Schulz",
@@ -3745,7 +4900,10 @@
     },
     {
      "main": "Stan Lee",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Lee"
+     ]
     },
     {
      "main": "Jack Kirby",
@@ -3865,7 +5023,10 @@
     },
     {
      "main": "Moebius",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Jean Giraud"
+     ]
     },
     {
      "main": "Frank Miller",
@@ -3911,7 +5072,10 @@
     },
     {
      "main": "Titian",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Tiziano"
+     ]
     },
     {
      "main": "Albrecht Dürer",
@@ -3929,11 +5093,17 @@
     },
     {
      "main": "Giotto",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Giotto di Bondone"
+     ]
     },
     {
      "main": "Masaccio",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Tommaso Masaccio"
+     ]
     },
     {
      "main": "Fra Angelico",
@@ -3941,7 +5111,10 @@
     },
     {
      "main": "Piero della Francesca",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Piero"
+     ]
     },
     {
      "main": "Andrea Mantegna",
@@ -3960,7 +5133,9 @@
     {
      "main": "Pieter Bruegel",
      "aliases": [
-      "Bruegel"
+      "Bruegel",
+      "Brueghel",
+      "Breughel"
      ],
      "p": 0.0012
     },
@@ -3987,11 +5162,17 @@
     },
     {
      "main": "Giorgione",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Giorgio Barbarelli"
+     ]
     },
     {
      "main": "Tintoretto",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Jacopo Tintoretto"
+     ]
     },
     {
      "main": "Paolo Veronese",
@@ -4002,11 +5183,17 @@
     },
     {
      "main": "Correggio",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Antonio Allegri"
+     ]
     },
     {
      "main": "Perugino",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Pietro Perugino"
+     ]
     },
     {
      "main": "Sofonisba Anguissola",
@@ -4177,7 +5364,10 @@
     },
     {
      "main": "Shepard Fairey",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Obey"
+     ]
     },
     {
      "main": "Chuck Close",
@@ -4357,39 +5547,71 @@
    "answers": [
     {
      "main": "Photograph",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Photo",
+      "Photos",
+      "Photographs"
+     ]
     },
     {
      "main": "Model",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Models"
+     ]
     },
     {
      "main": "Mirror",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Reflection"
+     ]
     },
     {
      "main": "Still life setup",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Still life"
+     ]
     },
     {
      "main": "Real life",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Life",
+      "Observation"
+     ]
     },
     {
      "main": "Live model",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Life model"
+     ]
     },
     {
      "main": "Plaster cast",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Casts",
+      "Plaster casts"
+     ]
     },
     {
      "main": "Skeleton",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Anatomical skeleton"
+     ]
     },
     {
      "main": "Mannequin",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Drawing mannequin",
+      "Wooden mannequin"
+     ]
     },
     {
      "main": "Nature",
@@ -4397,19 +5619,33 @@
     },
     {
      "main": "Pose reference website",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Pose website",
+      "Online references"
+     ]
     },
     {
      "main": "Anatomy book",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Anatomy books"
+     ]
     },
     {
      "main": "Master drawings",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Old master drawings"
+     ]
     },
     {
      "main": "3D modeling software",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "3D model",
+      "3D software"
+     ]
     },
     {
      "main": "Gesture timer",
@@ -4417,11 +5653,17 @@
     },
     {
      "main": "Video frames",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Video"
+     ]
     },
     {
      "main": "Museum visit",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Museum"
+     ]
     },
     {
      "main": "Zoo animals",
@@ -4449,7 +5691,10 @@
     },
     {
      "main": "Proportional divider",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Proportional dividers"
+     ]
     },
     {
      "main": "Camera lucida",
@@ -4481,39 +5726,69 @@
     },
     {
      "main": "Erase",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Erasing"
+     ]
     },
     {
      "main": "Redraw",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Redrawing",
+      "Draw over"
+     ]
     },
     {
      "main": "White out",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Correction fluid"
+     ]
     },
     {
      "main": "Electric eraser",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Battery eraser"
+     ]
     },
     {
      "main": "Erasing shield",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Eraser shield"
+     ]
     },
     {
      "main": "Lifting with tape",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Tape"
+     ]
     },
     {
      "main": "Covering with gouache",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "White gouache",
+      "White paint"
+     ]
     },
     {
      "main": "Starting over",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Start over",
+      "Restart"
+     ]
     },
     {
      "main": "Light layers",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Draw lightly"
+     ]
     },
     {
      "main": "Vinyl eraser",
@@ -4533,15 +5808,25 @@
     },
     {
      "main": "Digital undo",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Undo"
+     ]
     },
     {
      "main": "Scraping with a blade",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Scraping",
+      "Razor blade"
+     ]
     },
     {
      "main": "Bread crumbs",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Bread"
+     ]
     },
     {
      "main": "Fixative layer",
@@ -4553,11 +5838,17 @@
     },
     {
      "main": "Tracing onto new paper",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Tracing"
+     ]
     },
     {
      "main": "Integrating the mistake",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Work it into the drawing"
+     ]
     },
     {
      "main": "Lightbox transfer",
@@ -4585,7 +5876,10 @@
    "answers": [
     {
      "main": "Louvre",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Musée du Louvre"
+     ]
     },
     {
      "main": "Metropolitan Museum of Art",
@@ -4603,11 +5897,18 @@
     },
     {
      "main": "Uffizi",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Uffizi Gallery"
+     ]
     },
     {
      "main": "Prado",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "Museo del Prado",
+      "Prado Museum"
+     ]
     },
     {
      "main": "Rijksmuseum",
@@ -4615,7 +5916,10 @@
     },
     {
      "main": "Tate Modern",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Tate"
+     ]
     },
     {
      "main": "British Museum",
@@ -4623,23 +5927,38 @@
     },
     {
      "main": "National Gallery",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "National Gallery London"
+     ]
     },
     {
      "main": "Art Institute of Chicago",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "AIC"
+     ]
     },
     {
      "main": "Guggenheim",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Guggenheim Museum"
+     ]
     },
     {
      "main": "Musée d'Orsay",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Orsay"
+     ]
     },
     {
      "main": "Hermitage",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "State Hermitage Museum"
+     ]
     },
     {
      "main": "Van Gogh Museum",
@@ -4647,27 +5966,47 @@
     },
     {
      "main": "Vatican Museums",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Vatican Museum",
+      "Sistine Chapel"
+     ]
     },
     {
      "main": "Getty Center",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "The Getty",
+      "Getty Museum"
+     ]
     },
     {
      "main": "Whitney Museum",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "The Whitney"
+     ]
     },
     {
      "main": "Smithsonian American Art Museum",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "SAAM"
+     ]
     },
     {
      "main": "National Gallery of Art",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "NGA"
+     ]
     },
     {
      "main": "Centre Pompidou",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Pompidou"
+     ]
     },
     {
      "main": "Albertina",
@@ -4675,7 +6014,10 @@
     },
     {
      "main": "Philadelphia Museum of Art",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Philadelphia Museum"
+     ]
     },
     {
      "main": "Los Angeles County Museum of Art",
@@ -4690,7 +6032,10 @@
     },
     {
      "main": "Broad Museum",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "The Broad"
+     ]
     },
     {
      "main": "Belvedere",
@@ -4710,19 +6055,31 @@
    "answers": [
     {
      "main": "Round brush",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Round"
+     ]
     },
     {
      "main": "Flat brush",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Flat"
+     ]
     },
     {
      "main": "Fan brush",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Fan"
+     ]
     },
     {
      "main": "Detail brush",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Detail"
+     ]
     },
     {
      "main": "Stroke",
@@ -4730,19 +6087,32 @@
     },
     {
      "main": "Filbert brush",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Filbert"
+     ]
     },
     {
      "main": "Angle brush",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Angled brush",
+      "Angular brush"
+     ]
     },
     {
      "main": "Liner brush",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Liner"
+     ]
     },
     {
      "main": "Mop brush",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Mop"
+     ]
     },
     {
      "main": "Dry brush",
@@ -4754,11 +6124,17 @@
     },
     {
      "main": "Rigger brush",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Rigger"
+     ]
     },
     {
      "main": "Sumi brush",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Calligraphy brush"
+     ]
     },
     {
      "main": "Script liner",
@@ -4766,19 +6142,31 @@
     },
     {
      "main": "Dagger brush",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Dagger"
+     ]
     },
     {
      "main": "Bright brush",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Bright"
+     ]
     },
     {
      "main": "Stippling brush",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Stippler"
+     ]
     },
     {
      "main": "Sable brush",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Sable"
+     ]
     },
     {
      "main": "Synthetic brush",
@@ -4786,7 +6174,10 @@
     },
     {
      "main": "Hog bristle",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Bristle brush"
+     ]
     },
     {
      "main": "Impasto stroke",
@@ -4826,7 +6217,10 @@
    "answers": [
     {
      "main": "Proportion",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Proportions"
+     ]
     },
     {
      "main": "Scale",
@@ -4834,27 +6228,45 @@
     },
     {
      "main": "Measuring",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Measurement"
+     ]
     },
     {
      "main": "Sighting",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Sight measuring"
+     ]
     },
     {
      "main": "Comparative measurement",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Comparative measuring"
+     ]
     },
     {
      "main": "Plumb line",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Plumb"
+     ]
     },
     {
      "main": "Angle sighting",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Angles"
+     ]
     },
     {
      "main": "Grid method",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Grid"
+     ]
     },
     {
      "main": "Ratio",
@@ -4862,7 +6274,10 @@
     },
     {
      "main": "Unit of measure",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Unit"
+     ]
     },
     {
      "main": "Envelope",
@@ -4878,11 +6293,17 @@
     },
     {
      "main": "Triangulation",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Triangulating"
+     ]
     },
     {
      "main": "Sight-size method",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Sight size"
+     ]
     },
     {
      "main": "Proportional dividers",
@@ -4890,11 +6311,17 @@
     },
     {
      "main": "Thumb measuring",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Thumb and pencil"
+     ]
     },
     {
      "main": "Head units",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Heads"
+     ]
     },
     {
      "main": "Golden ratio",
@@ -4918,7 +6345,10 @@
     },
     {
      "main": "Squaring up",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Squaring"
+     ]
     }
    ],
    "decoys": [
@@ -4935,13 +6365,17 @@
     {
      "main": "Japanese ink painting",
      "aliases": [
-      "sumi-e"
+      "sumi-e",
+      "Sumi"
      ],
      "p": 0.2
     },
     {
      "main": "Chinese calligraphy",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Shufa"
+     ]
     },
     {
      "main": "Ukiyo-e",
@@ -4953,19 +6387,33 @@
     },
     {
      "main": "Mughal miniatures",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Mughal painting"
+     ]
     },
     {
      "main": "Persian miniatures",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Persian miniature"
+     ]
     },
     {
      "main": "Aboriginal dot painting",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Dot painting",
+      "Aboriginal art"
+     ]
     },
     {
      "main": "Islamic geometric patterns",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Islamic art",
+      "Arabesque"
+     ]
     },
     {
      "main": "Henna art",
@@ -4976,23 +6424,38 @@
     },
     {
      "main": "Madhubani",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Mithila painting"
+     ]
     },
     {
      "main": "Warli painting",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Warli"
+     ]
     },
     {
      "main": "Gond art",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Gond painting"
+     ]
     },
     {
      "main": "Kalighat painting",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Kalighat"
+     ]
     },
     {
      "main": "Thangka",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Tangka"
+     ]
     },
     {
      "main": "Shan shui",
@@ -5000,31 +6463,52 @@
     },
     {
      "main": "Ink wash painting",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Ink wash"
+     ]
     },
     {
      "main": "Calligraphy in Arabic",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Arabic calligraphy"
+     ]
     },
     {
      "main": "Adinkra symbols",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Adinkra"
+     ]
     },
     {
      "main": "Mexican amate painting",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Amate"
+     ]
     },
     {
      "main": "Huichol yarn art",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Huichol"
+     ]
     },
     {
      "main": "Inuit printmaking",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Inuit prints"
+     ]
     },
     {
      "main": "Ndebele patterns",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Ndebele"
+     ]
     },
     {
      "main": "Tingatinga",
@@ -5032,7 +6516,10 @@
     },
     {
      "main": "Haida formline",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Formline"
+     ]
     }
    ],
    "decoys": [
@@ -5048,35 +6535,59 @@
    "answers": [
     {
      "main": "Illustrator",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Illustration"
+     ]
     },
     {
      "main": "Animator",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Animation"
+     ]
     },
     {
      "main": "Cartoonist",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Cartooning"
+     ]
     },
     {
      "main": "Graphic designer",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Graphic design"
+     ]
     },
     {
      "main": "Tattoo artist",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Tattooist"
+     ]
     },
     {
      "main": "Concept artist",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Concept art"
+     ]
     },
     {
      "main": "Comic artist",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Comic book artist"
+     ]
     },
     {
      "main": "Storyboard artist",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Storyboarding"
+     ]
     },
     {
      "main": "Architect",
@@ -5084,43 +6595,75 @@
     },
     {
      "main": "Fashion designer",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Fashion design"
+     ]
     },
     {
      "main": "Courtroom sketch artist",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Courtroom artist"
+     ]
     },
     {
      "main": "Medical illustrator",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Medical illustration"
+     ]
     },
     {
      "main": "Scientific illustrator",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Scientific illustration"
+     ]
     },
     {
      "main": "Technical illustrator",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Technical illustration"
+     ]
     },
     {
      "main": "Character designer",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Character design"
+     ]
     },
     {
      "main": "Children's book illustrator",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Picture book illustrator"
+     ]
     },
     {
      "main": "Forensic artist",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Police sketch artist",
+      "Composite artist"
+     ]
     },
     {
      "main": "Muralist",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Mural artist"
+     ]
     },
     {
      "main": "Industrial designer",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Industrial design",
+      "Product designer"
+     ]
     },
     {
      "main": "Art teacher",
@@ -5140,15 +6683,25 @@
     },
     {
      "main": "Game artist",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Video game artist"
+     ]
     },
     {
      "main": "Drafter",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Draftsman",
+      "Draughtsman"
+     ]
     },
     {
      "main": "Cartographer",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Mapmaker"
+     ]
     },
     {
      "main": "Botanical illustrator",
@@ -5200,7 +6753,10 @@
     },
     {
      "main": "Sketchy",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Sketched"
+     ]
     },
     {
      "main": "Smooth",
@@ -5208,7 +6764,10 @@
     },
     {
      "main": "Jagged",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Zigzag"
+     ]
     },
     {
      "main": "Wavy",
@@ -5224,11 +6783,17 @@
     },
     {
      "main": "Precise",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Clean"
+     ]
     },
     {
      "main": "Tentative",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Timid"
+     ]
     },
     {
      "main": "Confident",
@@ -5236,7 +6801,10 @@
     },
     {
      "main": "Scratchy",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Scratched"
+     ]
     },
     {
      "main": "Fluid",
@@ -5260,7 +6828,10 @@
     },
     {
      "main": "Tapered",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Tapering"
+     ]
     },
     {
      "main": "Feathered",
@@ -5300,7 +6871,10 @@
     },
     {
      "main": "Plein air",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "En plein air"
+     ]
     },
     {
      "main": "Trompe-l'oeil",
@@ -5348,7 +6922,10 @@
     },
     {
      "main": "Putto",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Putti"
+     ]
     },
     {
      "main": "Collage",
@@ -5395,20 +6972,30 @@
   },
   {
    "id": "drawing:name-something-that-affects-how-a-drawing",
-   "prompt": "Name something that affects how a drawing looks on paper.",
+   "prompt": "Name a material or handling factor that changes how marks look on paper.",
    "topic": "Tools and Materials",
    "answers": [
     {
      "main": "Pressure",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Pencil pressure"
+     ]
     },
     {
      "main": "Paper texture",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Texture of the paper"
+     ]
     },
     {
      "main": "Pencil hardness",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Pencil grade",
+      "Lead hardness"
+     ]
     },
     {
      "main": "Lighting",
@@ -5416,23 +7003,40 @@
     },
     {
      "main": "Tooth",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Paper tooth"
+     ]
     },
     {
      "main": "Paper weight",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Weight of paper"
+     ]
     },
     {
      "main": "Grip",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Pencil grip",
+      "How you hold the pencil"
+     ]
     },
     {
      "main": "Angle of the pencil",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Pencil angle"
+     ]
     },
     {
      "main": "Sharpness of the point",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Pencil sharpness",
+      "Sharp point"
+     ]
     },
     {
      "main": "Smudging",
@@ -5460,7 +7064,10 @@
     },
     {
      "main": "Speed of stroke",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Stroke speed"
+     ]
     },
     {
      "main": "Layering order",
@@ -5472,7 +7079,11 @@
     },
     {
      "main": "Cold press vs hot press",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Cold press",
+      "Hot press"
+     ]
     },
     {
      "main": "Archival quality",
@@ -5480,7 +7091,10 @@
     },
     {
      "main": "Acid-free paper",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Acid free"
+     ]
     },
     {
      "main": "Mark direction",
@@ -5508,27 +7122,49 @@
    "answers": [
     {
      "main": "Cave paintings",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Cave art"
+     ]
     },
     {
      "main": "Egyptian art",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Egyptian"
+     ]
     },
     {
      "main": "Greek vase painting",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Greek pottery",
+      "Greek vases"
+     ]
     },
     {
      "main": "Illuminated manuscripts",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Illuminated manuscript",
+      "Illumination"
+     ]
     },
     {
      "main": "Roman frescoes",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Roman fresco",
+      "Pompeii frescoes"
+     ]
     },
     {
      "main": "Byzantine icons",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Byzantine art",
+      "Icons"
+     ]
     },
     {
      "main": "Gothic art",
@@ -5540,11 +7176,17 @@
     },
     {
      "main": "Hieroglyphs",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Hieroglyphics"
+     ]
     },
     {
      "main": "Lascaux cave paintings",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Lascaux"
+     ]
     },
     {
      "main": "Book of Kells",
@@ -5552,39 +7194,68 @@
     },
     {
      "main": "Black-figure pottery",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Black figure"
+     ]
     },
     {
      "main": "Red-figure pottery",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Red figure"
+     ]
     },
     {
      "main": "Bayeux Tapestry",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Bayeux"
+     ]
     },
     {
      "main": "Minoan frescoes",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Minoan art"
+     ]
     },
     {
      "main": "Mayan codices",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Maya codices",
+      "Mayan codex"
+     ]
     },
     {
      "main": "Celtic knotwork",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Celtic art"
+     ]
     },
     {
      "main": "Chauvet Cave",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Chauvet"
+     ]
     },
     {
      "main": "Petroglyphs",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Petroglyph",
+      "Rock art"
+     ]
     },
     {
      "main": "Insular art",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Hiberno-Saxon art"
+     ]
     },
     {
      "main": "Carolingian art",
@@ -5600,7 +7271,10 @@
     },
     {
      "main": "Stained glass",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Stained-glass windows"
+     ]
     },
     {
      "main": "Marginalia",
@@ -5625,25 +7299,38 @@
     {
      "main": "Motion lines",
      "aliases": [
-      "speed lines"
+      "speed lines",
+      "Action lines"
      ],
      "p": 0.15
     },
     {
      "main": "Blur",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Blurring"
+     ]
     },
     {
      "main": "Diagonal lines",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Diagonals"
+     ]
     },
     {
      "main": "Action pose",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Dynamic pose"
+     ]
     },
     {
      "main": "Line of action",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Action line"
+     ]
     },
     {
      "main": "Repetition",
@@ -5651,7 +7338,10 @@
     },
     {
      "main": "Implied movement",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Implied motion"
+     ]
     },
     {
      "main": "Overlapping figures",
@@ -5659,15 +7349,24 @@
     },
     {
      "main": "Loose strokes",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Loose lines"
+     ]
     },
     {
      "main": "Dynamic composition",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Dynamic"
+     ]
     },
     {
      "main": "Multiple exposure effect",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Multiple images"
+     ]
     },
     {
      "main": "Futurist lines",
@@ -5703,7 +7402,10 @@
     },
     {
      "main": "Sequential panels",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Sequence"
+     ]
     },
     {
      "main": "Afterimages",
@@ -5719,7 +7421,11 @@
     },
     {
      "main": "Flowing hair or fabric",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Flowing hair",
+      "Flowing fabric"
+     ]
     }
    ],
    "decoys": [
@@ -5735,11 +7441,18 @@
    "answers": [
     {
      "main": "Speech bubble",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Speech balloon",
+      "Word balloon"
+     ]
     },
     {
      "main": "Panel",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Panels"
+     ]
     },
     {
      "main": "Caricature",
@@ -5747,7 +7460,10 @@
     },
     {
      "main": "Comic strip",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Strip"
+     ]
     },
     {
      "main": "Exaggeration",
@@ -5755,11 +7471,17 @@
     },
     {
      "main": "Thought bubble",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Thought balloon"
+     ]
     },
     {
      "main": "Gutter",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Gutters"
+     ]
     },
     {
      "main": "Inking",
@@ -5774,11 +7496,17 @@
     },
     {
      "main": "Splash page",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Splash"
+     ]
     },
     {
      "main": "Caption box",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Caption"
+     ]
     },
     {
      "main": "Thumbnails",
@@ -5790,7 +7518,10 @@
     },
     {
      "main": "Lettering",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Letters"
+     ]
     },
     {
      "main": "Coloring",
@@ -5806,7 +7537,10 @@
     },
     {
      "main": "Speed lines",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Motion lines"
+     ]
     },
     {
      "main": "Emanata",
@@ -5818,7 +7552,10 @@
     },
     {
      "main": "Graphic novel",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Graphic novels"
+     ]
     },
     {
      "main": "Webcomic",
@@ -5830,7 +7567,10 @@
     },
     {
      "main": "Sequential art",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Sequential"
+     ]
     },
     {
      "main": "Panel transition",
@@ -5838,7 +7578,10 @@
     },
     {
      "main": "Character sheet",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Character design sheet"
+     ]
     },
     {
      "main": "Model sheet",
@@ -5846,7 +7589,10 @@
     },
     {
      "main": "Turnaround",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Character turnaround"
+     ]
     }
    ],
    "decoys": [
@@ -5862,7 +7608,10 @@
    "answers": [
     {
      "main": "Fruit",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Fruits"
+     ]
     },
     {
      "main": "Vase",
@@ -5878,7 +7627,10 @@
     },
     {
      "main": "Flowers",
-     "p": 0.09
+     "p": 0.09,
+     "aliases": [
+      "Flower"
+     ]
     },
     {
      "main": "Bowl",
@@ -5895,13 +7647,17 @@
     {
      "main": "Drapery",
      "aliases": [
-      "fabric"
+      "fabric",
+      "Cloth"
      ],
      "p": 0.028
     },
     {
      "main": "Shoes",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Shoe"
+     ]
     },
     {
      "main": "Candle",
@@ -5913,7 +7669,10 @@
     },
     {
      "main": "Egg",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Eggs"
+     ]
     },
     {
      "main": "Skull",
@@ -5921,7 +7680,11 @@
     },
     {
      "main": "Seashell",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Shell",
+      "Shells"
+     ]
     },
     {
      "main": "Teapot",
@@ -5929,7 +7692,10 @@
     },
     {
      "main": "Wine glass",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Glass"
+     ]
     },
     {
      "main": "Pinecone",
@@ -5957,7 +7723,10 @@
     },
     {
      "main": "Crumpled paper",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Paper bag"
+     ]
     },
     {
      "main": "Mirror",
@@ -5969,11 +7738,17 @@
     },
     {
      "main": "Metal spoon",
-     "p": 0.00032
+     "p": 0.00032,
+     "aliases": [
+      "Spoon"
+     ]
     },
     {
      "main": "Feathers",
-     "p": 0.00028
+     "p": 0.00028,
+     "aliases": [
+      "Feather"
+     ]
     },
     {
      "main": "Clock",
@@ -6013,23 +7788,39 @@
     },
     {
      "main": "Accurate values",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Values",
+      "Value"
+     ]
     },
     {
      "main": "Light source",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Consistent light source"
+     ]
     },
     {
      "main": "Cast shadows",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Shadows"
+     ]
     },
     {
      "main": "Highlights",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Highlight"
+     ]
     },
     {
      "main": "Edges",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Edge control"
+     ]
     },
     {
      "main": "Foreshortening",
@@ -6041,11 +7832,17 @@
     },
     {
      "main": "Lost and found edges",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Lost edges"
+     ]
     },
     {
      "main": "Hard and soft edges",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Soft edges"
+     ]
     },
     {
      "main": "Atmospheric perspective",
@@ -6053,7 +7850,10 @@
     },
     {
      "main": "Value range",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Full value range"
+     ]
     },
     {
      "main": "Surface texture",
@@ -6061,15 +7861,24 @@
     },
     {
      "main": "Accurate anatomy",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Anatomy"
+     ]
     },
     {
      "main": "Ellipses",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Accurate ellipses"
+     ]
     },
     {
      "main": "Gradation",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Smooth gradation"
+     ]
     },
     {
      "main": "Contrast",
@@ -6081,11 +7890,17 @@
     },
     {
      "main": "Occlusion shadows",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Contact shadows"
+     ]
     },
     {
      "main": "Planes",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Planes of form"
+     ]
     },
     {
      "main": "Form shadow",
@@ -6093,7 +7908,10 @@
     },
     {
      "main": "Observation",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Careful observation"
+     ]
     }
    ],
    "decoys": [
