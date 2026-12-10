@@ -110,7 +110,11 @@
     const cfg = B.data.config;
     $("#gkBlurb").textContent = cfg.general.blurb || "Everyday trivia.";
     $("#gkStatus").textContent = dailyTag(cfg.general.id) + (set === cfg.general.id ? " · current" : "");
-    $("#catGrid").innerHTML = cfg.categories.map((c) => `<button type="button" class="catbtn px${B.data.info(set) && B.data.info(set).catId === c.id ? " cur" : ""}" data-cat="${esc(c.id)}"><span class="pk-ic" aria-hidden="true">${esc(c.icon || "★")}</span><b>${esc(c.name)}</b><span class="pk-sub">${c.classes.length} class${c.classes.length === 1 ? "" : "es"}</span></button>`).join("");
+    const tags = (list) => list.map((t) => `<i>${esc(t)}</i>`).join("");
+    $("#gkTags").innerHTML = tags(cfg.general.tags || ["Food", "Movies", "Music", "Sports", "Animals", "Places"]);
+    const nClasses = cfg.categories.reduce((n, c) => n + c.classes.length, 0);
+    $("#schoolTags").innerHTML = tags(cfg.categories.map((c) => c.name)) + `<i class="n">${nClasses} classes</i>`;
+    $("#catGrid").innerHTML = cfg.categories.map((c) => `<button type="button" class="catbtn px${B.data.info(set) && B.data.info(set).catId === c.id ? " cur" : ""}" data-cat="${esc(c.id)}"><span class="pk-ic" aria-hidden="true">${esc(c.icon || "★")}</span><b>${esc(c.name)}</b><span class="pk-sub">${c.classes.length} class${c.classes.length === 1 ? "" : "es"}</span><span class="pk-list">${c.classes.map((k) => esc(k.name)).join(" · ")}</span></button>`).join("");
     const cur = B.data.info(set);
     subStep(cur && cur.catId !== cfg.general.id && canCancel ? 3 : 1, cur && cur.catId);
     show("scrSubject");
@@ -119,6 +123,7 @@
     $("#subStep1").hidden = n !== 1;
     $("#subStep2").hidden = n !== 2;
     $("#subStep3").hidden = n !== 3;
+    $("#subHow").hidden = n !== 1;
     if (n === 3) {
       subCat = B.data.categories().find((c) => c.id === catId) || B.data.categories()[0];
       $("#catName").textContent = subCat.name;

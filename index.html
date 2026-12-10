@@ -59,8 +59,17 @@
       <h1 class="h1" id="subTitle">Choose your playbook</h1>
       <p class="lead" id="subLead">Pick what your questions are about. It's used for both Daily and Practice, and you can change it any time.</p>
       <div id="subStep1" class="bigpick">
-        <button type="button" class="pickbtn px" data-pick="general"><span class="pk-ic" aria-hidden="true">?!</span><b>General Knowledge</b><span class="pk-sub" id="gkBlurb">Everyday trivia.</span><span class="pk-st" id="gkStatus"></span></button>
-        <button type="button" class="pickbtn px" data-pick="school"><span class="pk-ic" aria-hidden="true">A+</span><b>School Subjects</b><span class="pk-sub">Pick a category, then a class.</span></button>
+        <button type="button" class="pickbtn px" data-pick="general"><span class="pk-ic" aria-hidden="true">?!</span><b>General Knowledge</b><span class="pk-sub" id="gkBlurb">Everyday trivia.</span><span class="pk-tags" id="gkTags"></span><span class="pk-best">Best for: a quick warm-up, playing with friends, or when you just want fun facts.</span><span class="pk-st" id="gkStatus"></span></button>
+        <button type="button" class="pickbtn px" data-pick="school"><span class="pk-ic" aria-hidden="true">A+</span><b>School Subjects</b><span class="pk-sub">Questions built around real class topics. Pick a category, then a class.</span><span class="pk-tags" id="schoolTags"></span><span class="pk-best">Best for: studying for a test, reviewing a unit, or quizzing yourself before class.</span></button>
+      </div>
+      <div class="howto px" id="subHow">
+        <h2 class="h3">How a playbook works</h2>
+        <ol class="steps">
+          <li><span class="stn">1</span><span><b>Get a prompt.</b> Like "Name an element on the periodic table." Every play is a new question.</span></li>
+          <li><span class="stn">2</span><span><b>Name an answer.</b> Type anything that fits. Close spellings count, and you'll get a "Did you mean" hint.</span></li>
+          <li><span class="stn">3</span><span><b>Go deep.</b> Common answers gain a little. Rare answers make a BIG PLAY. Wrong answers cost you a down.</span></li>
+        </ol>
+        <p class="pk-sub">Your playbook is used for both Daily and Practice. Daily is the same set for everyone each day; Practice is unlimited. You can switch playbooks any time from the menu.</p>
       </div>
       <div id="subStep2" hidden>
         <button type="button" class="link back" data-back="1">&larr; Back</button>
