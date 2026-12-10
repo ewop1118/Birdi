@@ -170,7 +170,7 @@ git checkout main && git merge overnight && git push
 ## Bugs I couldn't fix
 - None known. One note: full-page screenshots show a darker band where the scanline overlay ends. It's a screenshot artifact of a fixed overlay, not visible in real use.
 
-## Top 5 next steps
+## Next steps (most important first)
 1. **Merge `overnight` into `main`** after a quick play on your phone (try Settings → theme → Auto, text size, and the tutorial).
 2. **Collect real answer counts** from friends or classmates (Settings → Answer log → Export) and merge them, so rarity reflects real players and Legendary unlocks.
 3. **Add mid-rarity answers** to Statistics, Calculus and Physics C, then run `npm run validate`.
