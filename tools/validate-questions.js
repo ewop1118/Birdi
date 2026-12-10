@@ -38,6 +38,11 @@ for (const s of sets) {
       const name = a.main || a.name;
       if (!name) { errors.push(`${where}: an answer has no "main"`); continue; }
       if (!(typeof a.p === "number" && a.p > 0 && a.p <= 1)) errors.push(`${where}: "${name}" needs a p between 0 and 1 (run node tools/estimate-odds.js)`);
+      // Garbled text, e.g. "Limit of^n" or a lone ")" where a parenthesised part went missing.
+      for (const t of [name, ...(a.aliases || [])]) {
+        const opens = (t.match(/\(/g) || []).length, closes = (t.match(/\)/g) || []).length;
+        if (opens !== closes || /(?:\b(?:of|is|equals)|=)\s*[/^]/i.test(t) || !/[\p{L}\p{N}=<>!+*%&|]/u.test(t)) errors.push(`${where}: "${t}" looks garbled (missing text or unbalanced parentheses)`);
+      }
       const k = M.norm(name);
       if (seen.has(k)) warnings.push(`${where}: "${name}" and "${seen.get(k)}" are the same answer`);
       seen.set(k, name);

@@ -216,3 +216,4 @@ git checkout main && git merge overnight && git push
 - The stray `)` alias on "Reference equality" was a leftover of the same bug; it's replaced by `==`.
 - Also on Calculus "Name a key value or limit to memorize": short forms like `sin x / x`, `tan x / x`, `1/x` and `x^x` now count.
 - **Double-check** my reading of the 4 limit answers: (1 − cos x)/x → 0, (1 + 1/n)^n → e, (eˣ − 1)/x → 1, (1 + k/n)^n → eᵏ. These are the standard ones, and their order and odds fit.
+- The validator now flags garbled answers like these (unbalanced parentheses, `of^`, `= /`, punctuation-only), so `npm test` catches it if it happens again. Checked that it catches all 7 old strings and none of the real formulas (`(1 + x)^k`, `omega = 1 / sqrt(LC)`, `==`, `¿Qué?`…).
