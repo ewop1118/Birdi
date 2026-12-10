@@ -191,5 +191,18 @@ t("the request's examples: case, spaces, punctuation, accents, 'the', typos by l
   assert.strictEqual(M.match(g, "Nen").kind, "none");   // 3 letters: must be exact
   ok(g, "Argn", "Argon");
 });
+
+t("French and Spanish articles may be typed in front of an answer", () => {
+  const p = M.prepare({ prompt: "Name a French word for a family member.", answers: [{ main: "Mère" }, { main: "Père" }, { main: "École" }, { main: "Le lui" }, { main: "Lui" }] });
+  assert.strictEqual(M.match(p, "la mère").a.name, "Mère");
+  assert.strictEqual(M.match(p, "le pere").a.name, "Père");
+  assert.strictEqual(M.match(p, "l'école").a.name, "École");
+  assert.strictEqual(M.match(p, "une mere").a.name, "Mère");
+  assert.strictEqual(M.match(p, "le lui").a.name, "Le lui");   // a whole answer wins
+  assert.strictEqual(M.match(p, "la").kind, "none");
+  const q = M.prepare({ prompt: "Name a Spanish word for an animal.", answers: [{ main: "Perro" }, { main: "Gato" }] });
+  assert.strictEqual(M.match(q, "el perro").a.name, "Perro");
+  assert.strictEqual(M.match(q, "los gatos").a.name, "Gato");
+});
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

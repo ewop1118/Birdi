@@ -217,7 +217,20 @@
   /* ---------- Matching ----------
      match(prepared, typed, vocab?) → { kind: "exact" | "plural" | "typo" | "none" | "empty", a }
      vocab: normalised terms from the same subject that are NOT answers to this prompt. */
+  // French and Spanish articles in front of a word ("la mère", "l'école", "el perro") are left out
+  // when the whole thing isn't an answer itself ("Le lui", "La Niña" and "El Salvador" still match whole).
+  const ARTICLE = /^\s*(?:(?:de\s+)?l['’]\s*|(?:le|la|les|un|une|des|du|de\s+la|el|los|las|una|unos|unas)\s+)(?=\S)/i;
   function match(p, raw, vocab) {
+    const r = match1(p, raw, vocab);
+    if (r.kind !== "none" || !ARTICLE.test(String(raw))) return r;
+    // not for a phrase that is a wrong answer elsewhere in the subject ("le lui" isn't "lui"), and
+    // only an exact or singular/plural match: no typo allowance on top of a dropped article
+    const k = norm(raw);
+    if (vocab && (vocab.has ? vocab.has(k) : vocab.includes(k))) return r;
+    const r2 = match1(p, String(raw).replace(ARTICLE, ""), vocab);
+    return r2.kind === "exact" || r2.kind === "plural" ? r2 : r;
+  }
+  function match1(p, raw, vocab) {
     const k = norm(raw);
     if (!k) return { kind: "empty" };
     if (p.reject && p.reject.has(k)) return { kind: "none" };
