@@ -11,11 +11,19 @@
    "answers": [
     {
      "main": "Position and velocity",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Position/velocity",
+      "x and v"
+     ]
     },
     {
      "main": "Velocity and acceleration",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Velocity/acceleration",
+      "v and a"
+     ]
     },
     {
      "main": "Displacement",
@@ -23,15 +31,26 @@
     },
     {
      "main": "Derivative",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Differentiate",
+      "Differentiation"
+     ]
     },
     {
      "main": "Integral",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Integrate",
+      "Integration"
+     ]
     },
     {
      "main": "Acceleration and jerk",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Jerk and acceleration"
+     ]
     },
     {
      "main": "Slope",
@@ -39,7 +58,10 @@
     },
     {
      "main": "Area under the curve",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Area under curve"
+     ]
     },
     {
      "main": "Antiderivative",
@@ -69,7 +91,10 @@
     },
     {
      "main": "Second derivative of position",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Second derivative"
+     ]
     },
     {
      "main": "Chain rule",
@@ -77,7 +102,10 @@
     },
     {
      "main": "v dv/dx",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "v times dv/dx"
+     ]
     },
     {
      "main": "Definite integral",
@@ -89,7 +117,10 @@
     },
     {
      "main": "Constant of integration",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "+ C"
+     ]
     },
     {
      "main": "Jerk",
@@ -105,7 +136,10 @@
     },
     {
      "main": "Fundamental theorem of calculus",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "FTC"
+     ]
     }
    ],
    "decoys": [
@@ -132,7 +166,10 @@
     },
     {
      "main": "Constant velocity",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Constant speed"
+     ]
     },
     {
      "main": "Constant acceleration",
@@ -145,7 +182,9 @@
     {
      "main": "Sinusoidal",
      "aliases": [
-      "sine"
+      "sine",
+      "Sinusoid",
+      "Cosine"
      ],
      "p": 0.041
     },
@@ -155,11 +194,19 @@
     },
     {
      "main": "Maximum",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Max",
+      "Local maximum"
+     ]
     },
     {
      "main": "Minimum",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Min",
+      "Local minimum"
+     ]
     },
     {
      "main": "Turning point",
@@ -167,19 +214,31 @@
     },
     {
      "main": "Inflection point",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Point of inflection"
+     ]
     },
     {
      "main": "Concave up",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Concave upward"
+     ]
     },
     {
      "main": "Concave down",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Concave downward"
+     ]
     },
     {
      "main": "Critical point",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Stationary point"
+     ]
     },
     {
      "main": "Zero velocity",
@@ -235,7 +294,8 @@
     {
      "main": "Friction in fluids",
      "aliases": [
-      "fluid friction"
+      "fluid friction",
+      "Viscous friction"
      ],
      "p": 0.21
     },
@@ -246,14 +306,16 @@
     {
      "main": "Linear drag",
      "aliases": [
-      "bv"
+      "bv",
+      "Linear air resistance"
      ],
      "p": 0.059
     },
     {
      "main": "Quadratic drag",
      "aliases": [
-      "bv squared"
+      "bv squared",
+      "Quadratic air resistance"
      ],
      "p": 0.052
     },
@@ -267,7 +329,10 @@
     },
     {
      "main": "Stokes' drag",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Stokes' law"
+     ]
     },
     {
      "main": "Lorentz force",
@@ -275,7 +340,10 @@
     },
     {
      "main": "Coriolis force",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Coriolis"
+     ]
     },
     {
      "main": "Terminal velocity regime",
@@ -283,11 +351,17 @@
     },
     {
      "main": "Damping force",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Damping"
+     ]
     },
     {
      "main": "Eddy current braking",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Eddy current"
+     ]
     },
     {
      "main": "Velocity-dependent resistive force",
@@ -312,7 +386,11 @@
    "answers": [
     {
      "main": "Terminal velocity",
-     "p": 0.23
+     "p": 0.23,
+     "aliases": [
+      "Terminal speed",
+      "vT"
+     ]
     },
     {
      "main": "Exponential",
@@ -335,11 +413,18 @@
     },
     {
      "main": "Differential equation",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Diff eq",
+      "ODE"
+     ]
     },
     {
      "main": "Exponential decay",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Decays exponentially"
+     ]
     },
     {
      "main": "Approaches a limit",
@@ -351,23 +436,41 @@
     },
     {
      "main": "v = vT(1 - e^(-t/tau))",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "v = vt(1-e^(-t/τ))",
+      "v(t) = vT(1 - e^(-t/tau))"
+     ]
     },
     {
      "main": "Separation of variables",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Separating variables"
+     ]
     },
     {
      "main": "Natural log",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "ln",
+      "Natural logarithm"
+     ]
     },
     {
      "main": "mg = bv at terminal velocity",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "mg = bv",
+      "mg = bvT"
+     ]
     },
     {
      "main": "63 percent",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "63%"
+     ]
     },
     {
      "main": "Characteristic time",
@@ -403,7 +506,11 @@
    "answers": [
     {
      "main": "Atwood machine",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Atwood's machine",
+      "Atwood"
+     ]
     },
     {
      "main": "Inclined plane",
@@ -414,11 +521,17 @@
     },
     {
      "main": "Pulley",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Pulleys"
+     ]
     },
     {
      "main": "Elevator",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Elevator problem"
+     ]
     },
     {
      "main": "Block on a block",
@@ -429,23 +542,38 @@
     },
     {
      "main": "Two blocks connected by a string",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Connected blocks"
+     ]
     },
     {
      "main": "Modified Atwood machine",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Modified Atwood"
+     ]
     },
     {
      "main": "Banked curve",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Banked turn"
+     ]
     },
     {
      "main": "Conical pendulum",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Conical"
+     ]
     },
     {
      "main": "Tension in a rope",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Tension"
+     ]
     },
     {
      "main": "Accelerating incline",
@@ -457,11 +585,17 @@
     },
     {
      "main": "Massive pulley",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Pulley with mass"
+     ]
     },
     {
      "main": "Block on a wedge",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Wedge"
+     ]
     },
     {
      "main": "Hanging chain",
@@ -469,15 +603,24 @@
     },
     {
      "main": "Car on a hill crest",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Hill crest"
+     ]
     },
     {
      "main": "Vertical circle",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Vertical loop"
+     ]
     },
     {
      "main": "Monkey and bananas problem",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Monkey and bananas"
+     ]
     },
     {
      "main": "Frictionless pulley",
@@ -520,7 +663,10 @@
     },
     {
      "main": "Spring",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Spring force"
+     ]
     },
     {
      "main": "Hooke's law",
@@ -535,23 +681,38 @@
     },
     {
      "main": "Variable force",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Non-constant force"
+     ]
     },
     {
      "main": "Line integral",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Path integral of F"
+     ]
     },
     {
      "main": "Dot product",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Scalar product"
+     ]
     },
     {
      "main": "Path independent",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Path independence"
+     ]
     },
     {
      "main": "Conservative force",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Conservative"
+     ]
     },
     {
      "main": "Work-energy theorem",
@@ -559,11 +720,18 @@
     },
     {
      "main": "Power = F dot v",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "P = F·v",
+      "P = Fv"
+     ]
     },
     {
      "main": "Power = dW/dt",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "P = dW/dt"
+     ]
     },
     {
      "main": "Nonconservative work",
@@ -583,7 +751,10 @@
     },
     {
      "main": "Work along a closed path is zero",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Closed path work is zero"
+     ]
     }
    ],
    "decoys": [
@@ -611,11 +782,18 @@
     },
     {
      "main": "Negative derivative",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Negative slope"
+     ]
     },
     {
      "main": "F = -dU/dx",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "F = -dU/dr",
+      "F equals negative dU/dx"
+     ]
     },
     {
      "main": "Equilibrium",
@@ -623,27 +801,46 @@
     },
     {
      "main": "Stable equilibrium",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Stable"
+     ]
     },
     {
      "main": "Unstable equilibrium",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Unstable"
+     ]
     },
     {
      "main": "Potential energy curve",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Energy diagram",
+      "U(x) graph"
+     ]
     },
     {
      "main": "Neutral equilibrium",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Neutral"
+     ]
     },
     {
      "main": "Turning points",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Turning point"
+     ]
     },
     {
      "main": "Potential well",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Energy well"
+     ]
     },
     {
      "main": "Gradient",
@@ -659,7 +856,10 @@
     },
     {
      "main": "Second derivative test",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Second derivative"
+     ]
     },
     {
      "main": "Conservative force field",
@@ -671,11 +871,17 @@
     },
     {
      "main": "Lennard-Jones potential",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Lennard Jones"
+     ]
     },
     {
      "main": "Effective potential",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "U effective"
+     ]
     }
    ],
    "decoys": [
@@ -691,27 +897,47 @@
    "answers": [
     {
      "main": "Stable",
-     "p": 0.24
+     "p": 0.24,
+     "aliases": [
+      "Stable equilibrium"
+     ]
     },
     {
      "main": "Unstable",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Unstable equilibrium"
+     ]
     },
     {
      "main": "Neutral",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Neutral equilibrium"
+     ]
     },
     {
      "main": "Minimum of potential energy",
-     "p": 0.059
+     "p": 0.059,
+     "aliases": [
+      "Potential energy minimum",
+      "Minimum of U"
+     ]
     },
     {
      "main": "Maximum of potential energy",
-     "p": 0.052
+     "p": 0.052,
+     "aliases": [
+      "Potential energy maximum",
+      "Maximum of U"
+     ]
     },
     {
      "main": "Flat potential energy",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Flat U"
+     ]
     },
     {
      "main": "Restoring force",
@@ -719,11 +945,17 @@
     },
     {
      "main": "Second derivative positive",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Positive second derivative"
+     ]
     },
     {
      "main": "Second derivative negative",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Negative second derivative"
+     ]
     },
     {
      "main": "Metastable",
@@ -739,11 +971,17 @@
     },
     {
      "main": "Ball in a bowl",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Marble in a bowl"
+     ]
     },
     {
      "main": "Pencil on its tip",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Pencil balanced on tip"
+     ]
     },
     {
      "main": "Ball on a flat table",
@@ -779,27 +1017,46 @@
     },
     {
      "main": "Watt",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Watts"
+     ]
     },
     {
      "main": "Horsepower",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "hp"
+     ]
     },
     {
      "main": "Rate of doing work",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Rate of work"
+     ]
     },
     {
      "main": "P = Fv",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "P = F v",
+      "P = F·v"
+     ]
     },
     {
      "main": "Average power",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Average"
+     ]
     },
     {
      "main": "Instantaneous power",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Instantaneous"
+     ]
     },
     {
      "main": "Efficiency",
@@ -807,11 +1064,17 @@
     },
     {
      "main": "P = dW/dt",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Power = dW/dt"
+     ]
     },
     {
      "main": "P = dE/dt",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Power = dE/dt"
+     ]
     },
     {
      "main": "Power delivered by an engine",
@@ -827,7 +1090,10 @@
     },
     {
      "main": "Torque times angular velocity",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Torque times omega"
+     ]
     },
     {
      "main": "Rotational power",
@@ -835,7 +1101,10 @@
     },
     {
      "main": "Joules per second",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "J/s"
+     ]
     },
     {
      "main": "Power of a pump",
@@ -863,7 +1132,10 @@
     },
     {
      "main": "Weighted average",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Weighted mean"
+     ]
     },
     {
      "main": "Symmetry",
@@ -886,11 +1158,17 @@
     },
     {
      "main": "Uniform rod",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Rod"
+     ]
     },
     {
      "main": "Composite object",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Composite objects"
+     ]
     },
     {
      "main": "Nonuniform rod",
@@ -912,7 +1190,10 @@
     },
     {
      "main": "Triangle centroid",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Centroid"
+     ]
     },
     {
      "main": "Semicircle",
@@ -932,7 +1213,11 @@
     },
     {
      "main": "Negative mass method",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Negative mass",
+      "Subtracting a hole"
+     ]
     },
     {
      "main": "Moment of a mass distribution",
@@ -940,7 +1225,10 @@
     },
     {
      "main": "Center of gravity",
-     "p": 0.0007
+     "p": 0.0007,
+     "aliases": [
+      "CG"
+     ]
     }
    ],
    "decoys": [
@@ -960,7 +1248,10 @@
     },
     {
      "main": "External force",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Net external force"
+     ]
     },
     {
      "main": "Constant velocity",
@@ -968,11 +1259,18 @@
     },
     {
      "main": "Internal forces cancel",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Internal forces"
+     ]
     },
     {
      "main": "Net external force = M a_cm",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "F = Ma_cm",
+      "Fnet = M a_cm"
+     ]
     },
     {
      "main": "Conservation of momentum",
@@ -980,7 +1278,10 @@
     },
     {
      "main": "Isolated system",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Closed system"
+     ]
     },
     {
      "main": "Explosion",
@@ -992,7 +1293,10 @@
     },
     {
      "main": "Center of mass frame",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "CM frame"
+     ]
     },
     {
      "main": "Reduced mass",
@@ -1000,11 +1304,17 @@
     },
     {
      "main": "Rocket equation",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Tsiolkovsky equation"
+     ]
     },
     {
      "main": "Variable mass system",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Variable mass"
+     ]
     },
     {
      "main": "Thrust",
@@ -1016,7 +1326,10 @@
     },
     {
      "main": "Person walking on a boat",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Person on a boat"
+     ]
     },
     {
      "main": "Center of mass follows a parabola",
@@ -1028,7 +1341,11 @@
     },
     {
      "main": "Total momentum = M v_cm",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "p = M v_cm",
+      "P = Mv_cm"
+     ]
     }
    ],
    "decoys": [
@@ -1052,7 +1369,10 @@
     },
     {
      "main": "Area under force-time graph",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Area under F-t graph"
+     ]
     },
     {
      "main": "Change in momentum",
@@ -1072,11 +1392,19 @@
     },
     {
      "main": "Newton-second",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Newton seconds",
+      "N·s",
+      "N s"
+     ]
     },
     {
      "main": "F = dp/dt",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "F = Δp/Δt"
+     ]
     },
     {
      "main": "Variable mass",
@@ -1088,11 +1416,17 @@
     },
     {
      "main": "Ballistic pendulum",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Ballistic"
+     ]
     },
     {
      "main": "Coefficient of restitution",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Restitution"
+     ]
     },
     {
      "main": "Elastic collision in center of mass frame",
@@ -1108,7 +1442,10 @@
     },
     {
      "main": "Delta p",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Change of momentum"
+     ]
     },
     {
      "main": "Peak force",
@@ -1132,23 +1469,39 @@
     },
     {
      "main": "Elastic collision",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Elastic"
+     ]
     },
     {
      "main": "Inelastic collision",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Inelastic"
+     ]
     },
     {
      "main": "Perfectly inelastic collision",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Perfectly inelastic",
+      "Completely inelastic"
+     ]
     },
     {
      "main": "Kinetic energy conserved",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "KE conserved"
+     ]
     },
     {
      "main": "Kinetic energy lost",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "KE lost"
+     ]
     },
     {
      "main": "Final velocity",
@@ -1156,15 +1509,24 @@
     },
     {
      "main": "Stick together",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Objects stick together"
+     ]
     },
     {
      "main": "Two-dimensional collision",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "2D collision"
+     ]
     },
     {
      "main": "Components",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Break into components"
+     ]
     },
     {
      "main": "Relative velocity reverses",
@@ -1172,7 +1534,10 @@
     },
     {
      "main": "Equal masses exchange velocities",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Exchange velocities"
+     ]
     },
     {
      "main": "Coefficient of restitution",
@@ -1184,7 +1549,10 @@
     },
     {
      "main": "Glancing angle 90 degrees",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "90 degrees"
+     ]
     },
     {
      "main": "Ballistic pendulum",
@@ -1192,7 +1560,10 @@
     },
     {
      "main": "Recoil velocity",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Recoil"
+     ]
     },
     {
      "main": "Kinetic energy fraction lost",
@@ -1242,7 +1613,8 @@
     {
      "main": "Radian",
      "aliases": [
-      "radians"
+      "radians",
+      "Rad"
      ],
      "p": 0.12
     },
@@ -1252,7 +1624,10 @@
     },
     {
      "main": "Tangential speed",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Tangential velocity"
+     ]
     },
     {
      "main": "Tangential acceleration",
@@ -1272,19 +1647,34 @@
     },
     {
      "main": "v = r omega",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "v = rω",
+      "v = ωr"
+     ]
     },
     {
      "main": "a_t = r alpha",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "a = rα",
+      "at = rα"
+     ]
     },
     {
      "main": "a_c = omega squared r",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "ac = ω²r",
+      "a = ω^2 r"
+     ]
     },
     {
      "main": "Revolutions per second",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "rev/s"
+     ]
     },
     {
      "main": "dtheta/dt",
@@ -1300,11 +1690,17 @@
     },
     {
      "main": "Constant angular acceleration",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Constant alpha"
+     ]
     },
     {
      "main": "Arc length",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "s = r theta"
+     ]
     },
     {
      "main": "Right-hand rule",
@@ -1336,18 +1732,23 @@
     {
      "main": "Solid cylinder",
      "aliases": [
-      "disk"
+      "disk",
+      "Solid disk"
      ],
      "p": 0.13
     },
     {
      "main": "Rod",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Thin rod"
+     ]
     },
     {
      "main": "Hoop",
      "aliases": [
-      "ring"
+      "ring",
+      "Thin ring"
      ],
      "p": 0.097
     },
@@ -1383,11 +1784,17 @@
     },
     {
      "main": "Rectangular plate",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Plate"
+     ]
     },
     {
      "main": "Thin-walled cylinder",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Hollow cylinder"
+     ]
     },
     {
      "main": "Thick-walled cylinder",
@@ -1398,7 +1805,10 @@
     },
     {
      "main": "Point mass M R squared",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Point mass"
+     ]
     },
     {
      "main": "Cone",
@@ -1406,7 +1816,10 @@
     },
     {
      "main": "Solid cube",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Cube"
+     ]
     },
     {
      "main": "Hoop about a diameter",
@@ -1434,15 +1847,25 @@
    "answers": [
     {
      "main": "Integral of r squared dm",
-     "p": 0.24
+     "p": 0.24,
+     "aliases": [
+      "∫r² dm",
+      "Integral of r^2 dm"
+     ]
     },
     {
      "main": "Parallel axis theorem",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Steiner's theorem"
+     ]
     },
     {
      "main": "Sum of m r squared",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Sum of mr^2"
+     ]
     },
     {
      "main": "Perpendicular axis theorem",
@@ -1454,7 +1877,10 @@
     },
     {
      "main": "Composite objects",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Composite"
+     ]
     },
     {
      "main": "Symmetry",
@@ -1462,11 +1888,17 @@
     },
     {
      "main": "Radius of gyration",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Gyration radius"
+     ]
     },
     {
      "main": "Subtracting a hole",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Negative mass"
+     ]
     },
     {
      "main": "Shell method",
@@ -1474,7 +1906,10 @@
     },
     {
      "main": "Slicing into disks",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Disk method"
+     ]
     },
     {
      "main": "dm = lambda dx",
@@ -1522,7 +1957,10 @@
     },
     {
      "main": "Lever arm",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Moment arm"
+     ]
     },
     {
      "main": "Moment of inertia",
@@ -1530,23 +1968,40 @@
     },
     {
      "main": "Net torque",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Sum of torques"
+     ]
     },
     {
      "main": "Torque = I alpha",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "τ = Iα",
+      "torque = Iα",
+      "T = I alpha"
+     ]
     },
     {
      "main": "Cross product",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Vector product"
+     ]
     },
     {
      "main": "r cross F",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "r × F"
+     ]
     },
     {
      "main": "Rotational inertia",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Rotational mass"
+     ]
     },
     {
      "main": "Pivot",
@@ -1558,11 +2013,18 @@
     },
     {
      "main": "Torque = r F sin theta",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "τ = rF sin θ",
+      "τ = rFsinθ"
+     ]
     },
     {
      "main": "Line of action",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Line of force"
+     ]
     },
     {
      "main": "Couple",
@@ -1570,7 +2032,10 @@
     },
     {
      "main": "Static equilibrium conditions",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Static equilibrium"
+     ]
     },
     {
      "main": "Sum of torques equals zero",
@@ -1578,11 +2043,17 @@
     },
     {
      "main": "Massive pulley",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Pulley with mass"
+     ]
     },
     {
      "main": "Rotational analog of Newton's second law",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Rotational Newton's second law"
+     ]
     },
     {
      "main": "Torque vector direction",
@@ -1606,11 +2077,17 @@
    "answers": [
     {
      "main": "Ball",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Sphere"
+     ]
     },
     {
      "main": "Wheel",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Wheels"
+     ]
     },
     {
      "main": "Cylinder",
@@ -1626,39 +2103,68 @@
     },
     {
      "main": "Rolling without slipping",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Rolling without sliding",
+      "Pure rolling"
+     ]
     },
     {
      "main": "v = r omega",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "v = rω",
+      "v = ωr"
+     ]
     },
     {
      "main": "Static friction",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Static"
+     ]
     },
     {
      "main": "Rolling down an incline",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Rolling down a ramp"
+     ]
     },
     {
      "main": "Bowling ball",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Bowling"
+     ]
     },
     {
      "main": "Translational plus rotational kinetic energy",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Translational and rotational KE"
+     ]
     },
     {
      "main": "Contact point at rest",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Contact point has zero velocity"
+     ]
     },
     {
      "main": "Instantaneous axis of rotation",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Instantaneous axis"
+     ]
     },
     {
      "main": "Hollow vs solid race",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Rolling race"
+     ]
     },
     {
      "main": "Solid sphere wins",
@@ -1670,7 +2176,10 @@
     },
     {
      "main": "Skidding to rolling",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Sliding then rolling"
+     ]
     },
     {
      "main": "Rolling resistance",
@@ -1682,7 +2191,10 @@
     },
     {
      "main": "Billiard ball",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Pool ball"
+     ]
     },
     {
      "main": "Coin rolling",
@@ -1706,12 +2218,16 @@
     },
     {
      "main": "Conservation of angular momentum",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Angular momentum conservation"
+     ]
     },
     {
      "main": "Spinning skater",
      "aliases": [
-      "figure skater"
+      "figure skater",
+      "Skater"
      ],
      "p": 0.14
     },
@@ -1721,15 +2237,24 @@
     },
     {
      "main": "L = I omega",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "L = Iω"
+     ]
     },
     {
      "main": "r cross p",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "r × p"
+     ]
     },
     {
      "main": "Torque = dL/dt",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "τ = dL/dt"
+     ]
     },
     {
      "main": "Gyroscope",
@@ -1749,11 +2274,17 @@
     },
     {
      "main": "Kepler's second law",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Second law of Kepler"
+     ]
     },
     {
      "main": "Equal areas in equal times",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Equal areas"
+     ]
     },
     {
      "main": "Collision with a rod",
@@ -1765,7 +2296,10 @@
     },
     {
      "main": "Merry-go-round person walks inward",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Merry-go-round"
+     ]
     },
     {
      "main": "Orbital angular momentum",
@@ -1773,11 +2307,17 @@
     },
     {
      "main": "Point particle angular momentum",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Angular momentum of a particle"
+     ]
     },
     {
      "main": "Torque-free motion",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Torque free"
+     ]
     },
     {
      "main": "Precession frequency",
@@ -1785,7 +2325,10 @@
     },
     {
      "main": "Neutron star spin-up",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Neutron star"
+     ]
     }
    ],
    "decoys": [
@@ -1801,31 +2344,55 @@
    "answers": [
     {
      "main": "Figure skater pulling in arms",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Figure skater",
+      "Ice skater"
+     ]
     },
     {
      "main": "Diver tucking",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Diver"
+     ]
     },
     {
      "main": "Spinning chair with weights",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Spinning chair"
+     ]
     },
     {
      "main": "Planet orbits",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Planetary orbits",
+      "Orbits"
+     ]
     },
     {
      "main": "Cat landing on its feet",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Falling cat"
+     ]
     },
     {
      "main": "Gymnast flipping",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Gymnast"
+     ]
     },
     {
      "main": "Hurricane spin-up",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Hurricane",
+      "Tornado"
+     ]
     },
     {
      "main": "Neutron star",
@@ -1840,11 +2407,17 @@
     },
     {
      "main": "Collapsing star",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Star collapse"
+     ]
     },
     {
      "main": "Comet speeding near the Sun",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Comet"
+     ]
     },
     {
      "main": "Helicopter tail rotor",
@@ -1852,11 +2425,18 @@
     },
     {
      "main": "Bicycle wheel experiment",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Bicycle wheel",
+      "Spinning bicycle wheel"
+     ]
     },
     {
      "main": "Clay hitting a rotating disk",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Clay on a disk"
+     ]
     },
     {
      "main": "Earth-Moon tides",
@@ -1864,15 +2444,25 @@
     },
     {
      "main": "Ballerina pirouette",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Ballerina",
+      "Pirouette"
+     ]
     },
     {
      "main": "Trapeze artist",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Trapeze"
+     ]
     },
     {
      "main": "Rotating space station",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Space station"
+     ]
     },
     {
      "main": "Accretion disk",
@@ -1892,11 +2482,17 @@
    "answers": [
     {
      "main": "Sine",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Sin"
+     ]
     },
     {
      "main": "Cosine",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Cos"
+     ]
     },
     {
      "main": "Period",
@@ -1919,7 +2515,10 @@
     },
     {
      "main": "Differential equation",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Diff eq"
+     ]
     },
     {
      "main": "Second derivative",
@@ -1927,23 +2526,43 @@
     },
     {
      "main": "Restoring force proportional to displacement",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "F = -kx"
+     ]
     },
     {
      "main": "x(t) = A cos(omega t + phi)",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "x = A cos(ωt + φ)",
+      "x(t) = Acos(ωt+φ)"
+     ]
     },
     {
      "main": "d2x/dt2 = -omega squared x",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "d²x/dt² = -ω²x",
+      "a = -ω²x"
+     ]
     },
     {
      "main": "omega = sqrt(k/m)",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "ω = √(k/m)",
+      "ω = sqrt(k/m)",
+      "w = sqrt(k/m)"
+     ]
     },
     {
      "main": "Phase constant",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Phase angle",
+      "Phi"
+     ]
     },
     {
      "main": "Energy one half k A squared",
@@ -1951,11 +2570,17 @@
     },
     {
      "main": "Maximum speed A omega",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "vmax = Aω"
+     ]
     },
     {
      "main": "Maximum acceleration A omega squared",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "amax = Aω²"
+     ]
     },
     {
      "main": "Physical pendulum",
@@ -1963,7 +2588,10 @@
     },
     {
      "main": "Torsion pendulum",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Torsional pendulum"
+     ]
     },
     {
      "main": "Small-angle approximation",
@@ -1971,7 +2599,10 @@
     },
     {
      "main": "Equivalent spring constant",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Effective spring constant"
+     ]
     },
     {
      "main": "Phase space",
@@ -1991,11 +2622,18 @@
    "answers": [
     {
      "main": "Mass on a spring",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Spring-mass system",
+      "Spring mass"
+     ]
     },
     {
      "main": "Simple pendulum",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Pendulum"
+     ]
     },
     {
      "main": "Spring constant",
@@ -2015,7 +2653,10 @@
     },
     {
      "main": "Torsion pendulum",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Torsional pendulum"
+     ]
     },
     {
      "main": "Vertical spring",
@@ -2023,11 +2664,17 @@
     },
     {
      "main": "Springs in series",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Series springs"
+     ]
     },
     {
      "main": "Springs in parallel",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Parallel springs"
+     ]
     },
     {
      "main": "Moment of inertia",
@@ -2035,7 +2682,10 @@
     },
     {
      "main": "Distance to center of mass",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Pivot to center of mass distance"
+     ]
     },
     {
      "main": "Torsion constant",
@@ -2047,11 +2697,17 @@
     },
     {
      "main": "Floating object bobbing",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Bobbing object"
+     ]
     },
     {
      "main": "U-tube of liquid",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "U-tube"
+     ]
     },
     {
      "main": "Ball in a bowl",
@@ -2059,7 +2715,10 @@
     },
     {
      "main": "Tunnel through the Earth",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Hole through the Earth"
+     ]
     },
     {
      "main": "Gravitational acceleration",
@@ -2083,11 +2742,17 @@
    "answers": [
     {
      "main": "Gravitational force",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Force of gravity"
+     ]
     },
     {
      "main": "Universal gravitation",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Newton's law of gravitation"
+     ]
     },
     {
      "main": "Inverse square law",
@@ -2099,19 +2764,32 @@
     },
     {
      "main": "Gravitational potential energy = -GMm/r",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "U = -GMm/r",
+      "-GMm/r"
+     ]
     },
     {
      "main": "Escape velocity",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Escape speed"
+     ]
     },
     {
      "main": "Orbital velocity",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Orbital speed"
+     ]
     },
     {
      "main": "Kepler's third law",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Third law"
+     ]
     },
     {
      "main": "Circular orbit",
@@ -2119,11 +2797,17 @@
     },
     {
      "main": "Shell theorem",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Newton's shell theorem"
+     ]
     },
     {
      "main": "Gravity inside a uniform sphere",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Field inside a sphere"
+     ]
     },
     {
      "main": "Gravitational field",
@@ -2135,7 +2819,11 @@
     },
     {
      "main": "Total mechanical energy of an orbit = -GMm/2r",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "E = -GMm/2r",
+      "-GMm/2r"
+     ]
     },
     {
      "main": "Bound orbit",
@@ -2155,11 +2843,17 @@
     },
     {
      "main": "Vis-viva equation",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Vis viva"
+     ]
     },
     {
      "main": "Geosynchronous radius",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Geosynchronous orbit"
+     ]
     },
     {
      "main": "Binding energy",
@@ -2184,7 +2878,8 @@
     {
      "main": "Focus",
      "aliases": [
-      "foci"
+      "foci",
+      "Focal point"
      ],
      "p": 0.17
     },
@@ -2194,15 +2889,24 @@
     },
     {
      "main": "Faster when closer",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Faster near the Sun"
+     ]
     },
     {
      "main": "Perihelion",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Closest point to the Sun"
+     ]
     },
     {
      "main": "Aphelion",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Farthest point from the Sun"
+     ]
     },
     {
      "main": "Semimajor axis",
@@ -2214,7 +2918,10 @@
     },
     {
      "main": "Equal areas in equal times",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Equal areas"
+     ]
     },
     {
      "main": "Angular momentum conserved",
@@ -2242,7 +2949,10 @@
     },
     {
      "main": "Hohmann transfer orbit",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Hohmann transfer"
+     ]
     },
     {
      "main": "Kepler's third law T squared proportional to a cubed",
@@ -2254,11 +2964,17 @@
     },
     {
      "main": "Sun at one focus",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Sun at a focus"
+     ]
     },
     {
      "main": "Conic section",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Conic"
+     ]
     }
    ],
    "decoys": [
@@ -2286,15 +3002,24 @@
     },
     {
      "main": "Inertial frame",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Inertial reference frame"
+     ]
     },
     {
      "main": "Noninertial frame",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Accelerating frame of reference"
+     ]
     },
     {
      "main": "Galilean transformation",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Galilean relativity"
+     ]
     },
     {
      "main": "Velocity addition",
@@ -2302,15 +3027,26 @@
     },
     {
      "main": "Boat crossing a river",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Boat in a river",
+      "River crossing"
+     ]
     },
     {
      "main": "Airplane in wind",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Plane in wind"
+     ]
     },
     {
      "main": "Fictitious force",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Fictitious forces",
+      "Inertial force"
+     ]
     },
     {
      "main": "Centrifugal force",
@@ -2318,7 +3054,10 @@
     },
     {
      "main": "Coriolis force",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Coriolis"
+     ]
     },
     {
      "main": "Accelerating frame",
@@ -2346,11 +3085,17 @@
     },
     {
      "main": "Rain on a moving car",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Rain"
+     ]
     },
     {
      "main": "Equivalence principle",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Principle of equivalence"
+     ]
     }
    ],
    "decoys": [
@@ -2374,27 +3119,46 @@
     },
     {
      "main": "Vector",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Vectors"
+     ]
     },
     {
      "main": "Trigonometry",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Trig"
+     ]
     },
     {
      "main": "Dot product",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Scalar product"
+     ]
     },
     {
      "main": "Cross product",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Vector product"
+     ]
     },
     {
      "main": "Differential equation",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Diff eq",
+      "ODE"
+     ]
     },
     {
      "main": "Unit vector",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Unit vectors"
+     ]
     },
     {
      "main": "Components",
@@ -2406,11 +3170,17 @@
     },
     {
      "main": "Separation of variables",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Separating variables"
+     ]
     },
     {
      "main": "Partial derivative",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Partials"
+     ]
     },
     {
      "main": "Gradient",
@@ -2422,11 +3192,19 @@
     },
     {
      "main": "Natural logarithm",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "ln",
+      "Natural log"
+     ]
     },
     {
      "main": "Taylor approximation",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Taylor series",
+      "Taylor expansion"
+     ]
     },
     {
      "main": "Small-angle approximation",
@@ -2446,11 +3224,18 @@
     },
     {
      "main": "Integration by substitution",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "U-substitution",
+      "U-sub"
+     ]
     },
     {
      "main": "Dimensional analysis",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Unit analysis"
+     ]
     }
    ],
    "decoys": [
@@ -2490,11 +3275,17 @@
     },
     {
      "main": "Moment of force",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Moment"
+     ]
     },
     {
      "main": "Planck's constant",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Planck constant"
+     ]
     },
     {
      "main": "Action",
@@ -2510,15 +3301,25 @@
     },
     {
      "main": "Newton-meter",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "N·m",
+      "N m"
+     ]
     },
     {
      "main": "Kilogram meter squared per second",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "kg·m²/s"
+     ]
     },
     {
      "main": "Spin angular momentum",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Spin"
+     ]
     },
     {
      "main": "Couple",
@@ -2558,27 +3359,46 @@
     },
     {
      "main": "Choose a system",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Define the system"
+     ]
     },
     {
      "main": "Choose a zero of potential energy",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Zero of potential energy",
+      "Reference level"
+     ]
     },
     {
      "main": "Account for friction",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Friction"
+     ]
     },
     {
      "main": "Work done by nonconservative forces",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Nonconservative work"
+     ]
     },
     {
      "main": "Include rotational kinetic energy",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Rotational kinetic energy"
+     ]
     },
     {
      "main": "Spring potential energy",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Elastic potential energy"
+     ]
     },
     {
      "main": "Gravitational potential energy at large r",
@@ -2586,7 +3406,11 @@
     },
     {
      "main": "Energy bar chart",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Bar chart",
+      "LOL diagram"
+     ]
     },
     {
      "main": "Mechanical energy is conserved only if forces are conservative",
@@ -2598,11 +3422,17 @@
     },
     {
      "main": "Check limiting cases",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Limiting cases"
+     ]
     },
     {
      "main": "Solve for speed",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Solve for velocity"
+     ]
     },
     {
      "main": "Work-energy theorem with friction integral",
@@ -2610,11 +3440,17 @@
     },
     {
      "main": "Loop-the-loop minimum height",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Loop the loop"
+     ]
     },
     {
      "main": "Turning points",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Turning point"
+     ]
     }
    ],
    "decoys": [
@@ -2630,11 +3466,17 @@
    "answers": [
     {
      "main": "Atwood machine",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Atwood's machine"
+     ]
     },
     {
      "main": "Block on an incline",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Incline"
+     ]
     },
     {
      "main": "Pendulum",
@@ -2642,11 +3484,17 @@
     },
     {
      "main": "Spring-mass system",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Mass on a spring"
+     ]
     },
     {
      "main": "Rolling ball down a ramp",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Ball rolling down a ramp"
+     ]
     },
     {
      "main": "Ballistic pendulum",
@@ -2654,7 +3502,10 @@
     },
     {
      "main": "Rod pivoting about one end",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Pivoting rod"
+     ]
     },
     {
      "main": "Loop-the-loop",
@@ -2662,23 +3513,38 @@
     },
     {
      "main": "Satellite in orbit",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Satellite"
+     ]
     },
     {
      "main": "Falling with drag",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Falling with air resistance"
+     ]
     },
     {
      "main": "Yo-yo unwinding",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Yo-yo"
+     ]
     },
     {
      "main": "Ladder against a wall",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Ladder"
+     ]
     },
     {
      "main": "Bead on a rotating hoop",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Bead on a hoop"
+     ]
     },
     {
      "main": "Conical pendulum",
@@ -2686,19 +3552,31 @@
     },
     {
      "main": "Rocket with variable mass",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Rocket"
+     ]
     },
     {
      "main": "Chain falling off a table",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Falling chain"
+     ]
     },
     {
      "main": "Rotating platform with person",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Rotating platform"
+     ]
     },
     {
      "main": "Sliding then rolling bowling ball",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Bowling ball"
+     ]
     },
     {
      "main": "Physical pendulum",
@@ -2758,19 +3636,31 @@
     },
     {
      "main": "Mass flow rate",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "dm/dt"
+     ]
     },
     {
      "main": "Current",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Electric current"
+     ]
     },
     {
      "main": "Rate of change of momentum",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "dp/dt"
+     ]
     },
     {
      "main": "Rate of change of angular momentum",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "dL/dt"
+     ]
     },
     {
      "main": "Rate of change of energy",
@@ -2818,7 +3708,10 @@
     },
     {
      "main": "Change in kinetic energy",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Change in KE"
+     ]
     },
     {
      "main": "Change in momentum",
@@ -2826,7 +3719,10 @@
     },
     {
      "main": "Distance traveled",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Distance"
+     ]
     },
     {
      "main": "Angular displacement",
@@ -2842,15 +3738,24 @@
     },
     {
      "main": "Energy from power",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Energy"
+     ]
     },
     {
      "main": "Change in potential energy",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Change in PE"
+     ]
     },
     {
      "main": "Mass from density",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Mass"
+     ]
     },
     {
      "main": "Center of mass",
@@ -2866,15 +3771,24 @@
     },
     {
      "main": "Area under a graph",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Area"
+     ]
     },
     {
      "main": "Average value",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Average"
+     ]
     },
     {
      "main": "Net change theorem",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Net change"
+     ]
     }
    ],
    "decoys": [
@@ -2898,15 +3812,24 @@
     },
     {
      "main": "Path independent",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Path independence"
+     ]
     },
     {
      "main": "Has a potential energy",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Potential energy exists"
+     ]
     },
     {
      "main": "Work around a closed loop is zero",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Zero work around a closed loop"
+     ]
     },
     {
      "main": "Electric force",
@@ -2922,11 +3845,17 @@
     },
     {
      "main": "Curl is zero",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Zero curl"
+     ]
     },
     {
      "main": "Force depends only on position",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Depends only on position"
+     ]
     },
     {
      "main": "Central force",
@@ -2934,11 +3863,17 @@
     },
     {
      "main": "Work depends only on endpoints",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Only endpoints matter"
+     ]
     },
     {
      "main": "Mechanical energy conserved",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Conserves mechanical energy"
+     ]
     },
     {
      "main": "Gradient of a scalar field",
@@ -2950,7 +3885,10 @@
     },
     {
      "main": "Coulomb force",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Coulomb's law"
+     ]
     },
     {
      "main": "Not friction",
@@ -2982,7 +3920,10 @@
     },
     {
      "main": "Tension in a pendulum",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Pendulum tension"
+     ]
     },
     {
      "main": "Magnetic force",
@@ -2990,15 +3931,24 @@
     },
     {
      "main": "Force perpendicular to motion",
-     "p": 0.052
+     "p": 0.052,
+     "aliases": [
+      "Perpendicular force"
+     ]
     },
     {
      "main": "Gravity on horizontal motion",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Gravity during horizontal motion"
+     ]
     },
     {
      "main": "Static friction in rolling without slipping",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Static friction when rolling"
+     ]
     },
     {
      "main": "Lorentz magnetic force",
@@ -3010,7 +3960,10 @@
     },
     {
      "main": "Force on a satellite in a circular orbit",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Gravity in a circular orbit"
+     ]
     },
     {
      "main": "Normal force on a fixed curved track",
@@ -3022,7 +3975,10 @@
     },
     {
      "main": "Holding a weight still",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Holding a weight"
+     ]
     },
     {
      "main": "Force with zero displacement",
@@ -3054,7 +4010,10 @@
     },
     {
      "main": "Best-fit line",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Line of best fit"
+     ]
     },
     {
      "main": "Graph",
@@ -3066,11 +4025,18 @@
     },
     {
      "main": "Percent error",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Percentage error",
+      "% error"
+     ]
     },
     {
      "main": "Log-log plot",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Log-log graph"
+     ]
     },
     {
      "main": "Semi-log plot",
@@ -3078,11 +4044,18 @@
     },
     {
      "main": "y-intercept",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Intercept"
+     ]
     },
     {
      "main": "Propagation of uncertainty",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Error propagation",
+      "Uncertainty propagation"
+     ]
     },
     {
      "main": "Residuals",
@@ -3090,15 +4063,25 @@
     },
     {
      "main": "Error bars",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Error bar"
+     ]
     },
     {
      "main": "R squared",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Coefficient of determination"
+     ]
     },
     {
      "main": "Least squares regression",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Least squares",
+      "Linear regression"
+     ]
     },
     {
      "main": "Dimensional analysis",
@@ -3126,7 +4109,10 @@
     },
     {
      "main": "Significant figures",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Sig figs"
+     ]
     }
    ],
    "decoys": [
@@ -3154,7 +4140,10 @@
     },
     {
      "main": "Motion sensor",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Motion detector"
+     ]
     },
     {
      "main": "Force sensor",
@@ -3162,7 +4151,10 @@
     },
     {
      "main": "Rotary motion sensor",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Rotary sensor"
+     ]
     },
     {
      "main": "Spring",
@@ -3182,7 +4174,10 @@
     },
     {
      "main": "Meter stick",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Ruler"
+     ]
     },
     {
      "main": "Ballistic pendulum",
@@ -3198,7 +4193,10 @@
     },
     {
      "main": "Smart pulley",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Pulley with photogate"
+     ]
     },
     {
      "main": "Accelerometer",
@@ -3206,7 +4204,10 @@
     },
     {
      "main": "Video analysis software",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Video analysis"
+     ]
     },
     {
      "main": "Force table",
@@ -3218,7 +4219,10 @@
     },
     {
      "main": "Torsion balance",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Cavendish balance"
+     ]
     },
     {
      "main": "Rotational inertia apparatus",
@@ -3226,7 +4230,10 @@
     },
     {
      "main": "Picket fence",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Picket fence photogate"
+     ]
     },
     {
      "main": "Launch spring",
@@ -3270,7 +4277,11 @@
     },
     {
      "main": "Total mechanical energy",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Mechanical energy",
+      "Total energy"
+     ]
     },
     {
      "main": "Angular velocity",
@@ -3278,11 +4289,17 @@
     },
     {
      "main": "Magnitude of acceleration",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Acceleration magnitude"
+     ]
     },
     {
      "main": "Magnitude of gravitational force",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Gravitational force"
+     ]
     },
     {
      "main": "Orbital frequency",
@@ -3294,15 +4311,24 @@
     },
     {
      "main": "Distance from center",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Orbital radius"
+     ]
     },
     {
      "main": "Magnitude of momentum",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Momentum magnitude"
+     ]
     },
     {
      "main": "Ratio of KE to PE",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "KE/PE ratio"
+     ]
     },
     {
      "main": "Areal velocity",
@@ -3345,7 +4371,10 @@
     },
     {
      "main": "Exhaust velocity",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Exhaust speed"
+     ]
     },
     {
      "main": "Mass flow rate",
@@ -3353,7 +4382,10 @@
     },
     {
      "main": "Conveyor belt with falling sand",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Sand on a conveyor belt"
+     ]
     },
     {
      "main": "Delta-v",
@@ -3361,15 +4393,24 @@
     },
     {
      "main": "Specific impulse",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Isp"
+     ]
     },
     {
      "main": "Raindrop growing as it falls",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Raindrop"
+     ]
     },
     {
      "main": "Leaky bucket",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Leaking bucket"
+     ]
     },
     {
      "main": "Chain falling onto a scale",
@@ -3389,7 +4430,10 @@
     },
     {
      "main": "Fire hose recoil",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Fire hose"
+     ]
     },
     {
      "main": "Natural log of mass ratio",
@@ -3417,7 +4461,10 @@
     },
     {
      "main": "Work done by torque",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Rotational work"
+     ]
     },
     {
      "main": "Moment of inertia",
@@ -3429,19 +4476,34 @@
     },
     {
      "main": "K = one half I omega squared",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "K = ½Iω²",
+      "KE = 1/2 I ω^2",
+      "1/2 I omega^2"
+     ]
     },
     {
      "main": "W = integral of torque dtheta",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "W = ∫τ dθ"
+     ]
     },
     {
      "main": "Power = torque times omega",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "P = τω",
+      "P = torque × omega"
+     ]
     },
     {
      "main": "Flywheel",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Flywheels"
+     ]
     },
     {
      "main": "Rolling kinetic energy",
@@ -3465,11 +4527,17 @@
     },
     {
      "main": "Rod falling from vertical",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Falling rod"
+     ]
     },
     {
      "main": "Spinning top",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Top"
+     ]
     },
     {
      "main": "Energy split between translation and rotation",
@@ -3489,19 +4557,35 @@
    "answers": [
     {
      "main": "Velocity-time graph",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Velocity vs time",
+      "v-t graph"
+     ]
     },
     {
      "main": "Position-time graph",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Position vs time",
+      "x-t graph"
+     ]
     },
     {
      "main": "Force-time graph",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Force vs time",
+      "F-t graph"
+     ]
     },
     {
      "main": "Force-position graph",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Force vs position",
+      "F-x graph"
+     ]
     },
     {
      "main": "Area equals impulse",
@@ -3521,7 +4605,11 @@
     },
     {
      "main": "Potential energy graph",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "U(x) graph",
+      "Potential energy curve"
+     ]
     },
     {
      "main": "Power-time graph",
@@ -3553,7 +4641,10 @@
     },
     {
      "main": "Phase-space plot",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Phase space"
+     ]
     },
     {
      "main": "Slope of U(x) gives force",
@@ -3573,7 +4664,11 @@
    "answers": [
     {
      "main": "Car turning a corner",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Car on a curve",
+      "Turning car"
+     ]
     },
     {
      "main": "Walking",
@@ -3581,7 +4676,10 @@
     },
     {
      "main": "Book on an incline",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Block on an incline"
+     ]
     },
     {
      "main": "Rolling without slipping",
@@ -3589,7 +4687,10 @@
     },
     {
      "main": "Maximum static friction",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Max static friction"
+     ]
     },
     {
      "main": "Coefficient of static friction",
@@ -3597,15 +4698,24 @@
     },
     {
      "main": "Block on an accelerating truck",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Box in a truck"
+     ]
     },
     {
      "main": "Stacked blocks moving together",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Stacked blocks"
+     ]
     },
     {
      "main": "Ladder against a wall",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Ladder"
+     ]
     },
     {
      "main": "Rotor ride",
@@ -3617,11 +4727,17 @@
     },
     {
      "main": "Car accelerating from rest",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Car accelerating"
+     ]
     },
     {
      "main": "Tire grip",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Traction"
+     ]
     },
     {
      "main": "Box on an accelerating conveyor",
@@ -3645,7 +4761,10 @@
     },
     {
      "main": "Angle of repose",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Repose angle"
+     ]
     }
    ],
    "decoys": [
@@ -3669,7 +4788,10 @@
     },
     {
      "main": "Rod about its end",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Rod about end"
+     ]
     },
     {
      "main": "Physical pendulum",
@@ -3677,7 +4799,10 @@
     },
     {
      "main": "Axis through center of mass",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Center of mass axis"
+     ]
     },
     {
      "main": "Distance between axes",
@@ -3689,7 +4814,10 @@
     },
     {
      "main": "Composite bodies",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Composite objects"
+     ]
     },
     {
      "main": "Radius of gyration",
@@ -3697,7 +4825,10 @@
     },
     {
      "main": "Disk about its edge",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Disk about edge"
+     ]
     },
     {
      "main": "Sphere about a tangent",
@@ -3705,7 +4836,10 @@
     },
     {
      "main": "Door rotating on hinges",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Door"
+     ]
     },
     {
      "main": "Swinging leg",
@@ -3713,11 +4847,17 @@
     },
     {
      "main": "Baseball bat",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Bat"
+     ]
     },
     {
      "main": "Hula hoop about its edge",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Hula hoop"
+     ]
     },
     {
      "main": "Pendulum with extended bob",
@@ -3795,7 +4935,8 @@
     {
      "main": "Joseph-Louis Lagrange",
      "aliases": [
-      "Lagrange"
+      "Lagrange",
+      "Joseph Lagrange"
      ],
      "p": 0.02
     },
@@ -3830,7 +4971,8 @@
     {
      "main": "Gaspard-Gustave Coriolis",
      "aliases": [
-      "Coriolis"
+      "Coriolis",
+      "Gaspard Coriolis"
      ],
      "p": 0.0015
     },
@@ -3865,7 +5007,8 @@
     {
      "main": "Jean d'Alembert",
      "aliases": [
-      "d'Alembert"
+      "d'Alembert",
+      "Jean le Rond d'Alembert"
      ],
      "p": 0.00073
     }
@@ -3899,7 +5042,10 @@
     },
     {
      "main": "Torque times angle",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Torque × angle"
+     ]
     },
     {
      "main": "Force times distance",
@@ -3911,31 +5057,57 @@
     },
     {
      "main": "One half m v squared",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "1/2 mv^2",
+      "½mv²",
+      "1/2mv2"
+     ]
     },
     {
      "main": "m g h",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "mgh"
+     ]
     },
     {
      "main": "p squared over 2m",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "p^2/2m",
+      "p²/2m"
+     ]
     },
     {
      "main": "One half I omega squared",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "1/2 Iω^2",
+      "½Iω²"
+     ]
     },
     {
      "main": "One half k x squared",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "1/2 kx^2",
+      "½kx²"
+     ]
     },
     {
      "main": "GMm over r",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "GMm/r"
+     ]
     },
     {
      "main": "Electron volt",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "eV"
+     ]
     },
     {
      "main": "Mechanical energy",
@@ -3955,7 +5127,10 @@
     },
     {
      "main": "Foot-pound",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "ft-lb"
+     ]
     }
    ],
    "decoys": [
@@ -3979,7 +5154,10 @@
     },
     {
      "main": "Kinetic energy",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "KE"
+     ]
     },
     {
      "main": "Momentum",
@@ -3987,11 +5165,17 @@
     },
     {
      "main": "Vertical velocity",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "vy"
+     ]
     },
     {
      "main": "Derivative of position",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "dx/dt"
+     ]
     },
     {
      "main": "Instantaneous velocity",
@@ -4040,23 +5224,41 @@
    "answers": [
     {
      "main": "Massless string",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Massless rope"
+     ]
     },
     {
      "main": "Frictionless surface",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Frictionless",
+      "No friction"
+     ]
     },
     {
      "main": "Massless pulley",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Ideal pulley"
+     ]
     },
     {
      "main": "No air resistance",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Neglect air resistance",
+      "No drag"
+     ]
     },
     {
      "main": "Inextensible string",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Inextensible rope",
+      "String doesn't stretch"
+     ]
     },
     {
      "main": "Rigid body",
@@ -4072,11 +5274,17 @@
     },
     {
      "main": "Small angles",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Small-angle approximation"
+     ]
     },
     {
      "main": "Rolling without slipping",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Rolling without sliding"
+     ]
     },
     {
      "main": "Ideal spring",
@@ -4084,11 +5292,17 @@
     },
     {
      "main": "Constant g",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "g is constant"
+     ]
     },
     {
      "main": "Neglect rotational inertia of pulley",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Ignore pulley mass"
+     ]
     },
     {
      "main": "Instantaneous collision",
@@ -4108,7 +5322,10 @@
     },
     {
      "main": "Perfectly elastic",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Elastic collisions"
+     ]
     },
     {
      "main": "Thin rod",
@@ -4132,15 +5349,25 @@
    "answers": [
     {
      "main": "Simple harmonic motion",
-     "p": 0.23
+     "p": 0.23,
+     "aliases": [
+      "SHM"
+     ]
     },
     {
      "main": "Falling with drag",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Falling with air resistance"
+     ]
     },
     {
      "main": "Damped oscillation",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Damped harmonic motion",
+      "Damping"
+     ]
     },
     {
      "main": "Exponential decay",
@@ -4148,19 +5375,32 @@
     },
     {
      "main": "Driven oscillation",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Forced oscillation"
+     ]
     },
     {
      "main": "Critically damped motion",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Critically damped",
+      "Critical damping"
+     ]
     },
     {
      "main": "Overdamped motion",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Overdamped"
+     ]
     },
     {
      "main": "Underdamped motion",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Underdamped"
+     ]
     },
     {
      "main": "Resonance",
@@ -4168,7 +5408,10 @@
     },
     {
      "main": "Terminal velocity approach",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Approaching terminal velocity"
+     ]
     },
     {
      "main": "Rocket motion",
@@ -4180,7 +5423,10 @@
     },
     {
      "main": "Coupled oscillators",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Coupled oscillation"
+     ]
     },
     {
      "main": "Logarithmic decrement",
@@ -4188,7 +5434,10 @@
     },
     {
      "main": "Q factor",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Quality factor"
+     ]
     },
     {
      "main": "Transient response",
@@ -4200,7 +5449,10 @@
     },
     {
      "main": "Beat frequency",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Beats"
+     ]
     }
    ],
    "decoys": [
@@ -4216,15 +5468,24 @@
    "answers": [
     {
      "main": "Kinetic energy",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "KE"
+     ]
     },
     {
      "main": "Potential energy",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "PE"
+     ]
     },
     {
      "main": "Total energy",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Mechanical energy"
+     ]
     },
     {
      "main": "Amplitude",
@@ -4232,11 +5493,18 @@
     },
     {
      "main": "One half k A squared",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "1/2 kA^2",
+      "½kA²"
+     ]
     },
     {
      "main": "Energy constant",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Energy conserved"
+     ]
     },
     {
      "main": "Maximum kinetic energy at equilibrium",
@@ -4268,11 +5536,18 @@
     },
     {
      "main": "v = omega sqrt(A squared - x squared)",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "v = ω√(A² - x²)",
+      "v = ω sqrt(A^2 - x^2)"
+     ]
     },
     {
      "main": "Damping loses energy",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Damping"
+     ]
     },
     {
      "main": "Energy proportional to amplitude squared",
@@ -4292,19 +5567,31 @@
    "answers": [
     {
      "main": "Conservation of energy",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Energy conservation"
+     ]
     },
     {
      "main": "Conservation of momentum",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Momentum conservation"
+     ]
     },
     {
      "main": "Conservation of angular momentum",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Angular momentum conservation"
+     ]
     },
     {
      "main": "Conservation of mass",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Mass conservation"
+     ]
     },
     {
      "main": "Mechanical energy",
@@ -4324,11 +5611,17 @@
     },
     {
      "main": "Noether's theorem",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Noether theorem"
+     ]
     },
     {
      "main": "Time symmetry",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Time translation symmetry"
+     ]
     },
     {
      "main": "Translational symmetry",
@@ -4340,7 +5633,10 @@
     },
     {
      "main": "Galilean invariance",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Galilean relativity"
+     ]
     },
     {
      "main": "Energy in the center of mass frame",
@@ -4395,7 +5691,10 @@
     },
     {
      "main": "Pivot point",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Pivot"
+     ]
     },
     {
      "main": "Parallel axis theorem",
@@ -4415,7 +5714,10 @@
     },
     {
      "main": "Center of percussion",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Sweet spot"
+     ]
     },
     {
      "main": "Equivalent simple pendulum length",
@@ -4435,7 +5737,11 @@
     },
     {
      "main": "T = 2 pi sqrt(I / mgd)",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "T = 2π√(I/mgd)",
+      "T = 2pi sqrt(I/mgd)"
+     ]
     },
     {
      "main": "Rotational inertia about the pivot",
@@ -4471,7 +5777,10 @@
     },
     {
      "main": "Seesaw",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Teeter-totter"
+     ]
     },
     {
      "main": "Ladder",
@@ -4487,11 +5796,17 @@
     },
     {
      "main": "Merry-go-round",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Carousel"
+     ]
     },
     {
      "main": "Baseball bat",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Bat"
+     ]
     },
     {
      "main": "Bridge",
@@ -4507,11 +5822,17 @@
     },
     {
      "main": "Spinning top",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Top"
+     ]
     },
     {
      "main": "Crane boom",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Crane"
+     ]
     },
     {
      "main": "Diving board",
@@ -4523,7 +5844,10 @@
     },
     {
      "main": "Wind turbine blade",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Turbine blade"
+     ]
     },
     {
      "main": "Hinged sign",
@@ -4543,7 +5867,10 @@
     },
     {
      "main": "Compound pendulum",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Physical pendulum"
+     ]
     },
     {
      "main": "Tetherball pole",
