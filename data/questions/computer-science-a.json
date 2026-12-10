@@ -11,7 +11,10 @@
    "answers": [
     {
      "main": "int",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Integer primitive"
+     ]
     },
     {
      "main": "double",
@@ -19,15 +22,24 @@
     },
     {
      "main": "boolean",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "bool"
+     ]
     },
     {
      "main": "String",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Strings"
+     ]
     },
     {
      "main": "char",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Character primitive"
+     ]
     },
     {
      "main": "long",
@@ -47,11 +59,17 @@
     },
     {
      "main": "ArrayList",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "ArrayList<E>"
+     ]
     },
     {
      "main": "Array",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Arrays"
+     ]
     },
     {
      "main": "Object",
@@ -59,11 +77,17 @@
     },
     {
      "main": "Integer",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Integer class"
+     ]
     },
     {
      "main": "Character",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Character class"
+     ]
     },
     {
      "main": "Scanner",
@@ -75,7 +99,11 @@
     },
     {
      "main": "2D int array",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "2D array",
+      "Two-dimensional array"
+     ]
     },
     {
      "main": "List",
@@ -87,15 +115,24 @@
     },
     {
      "main": "Wrapper class",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Wrapper"
+     ]
     },
     {
      "main": "Enum",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Enumeration"
+     ]
     },
     {
      "main": "Interface type",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Interface"
+     ]
     }
    ],
    "decoys": [
@@ -262,42 +299,70 @@
    "answers": [
     {
      "main": "Addition",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Plus",
+      "Add operator"
+     ]
     },
     {
      "main": "Subtraction",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Minus"
+     ]
     },
     {
      "main": "Multiplication",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Times",
+      "Asterisk"
+     ]
     },
     {
      "main": "Division",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Divide",
+      "Slash"
+     ]
     },
     {
      "main": "Assignment",
-     "p": 0.09
+     "p": 0.09,
+     "aliases": [
+      "Assignment operator",
+      "Equals sign"
+     ]
     },
     {
      "main": "Modulus",
      "aliases": [
       "modulo",
-      "remainder"
+      "remainder",
+      "Mod",
+      "Modulo operator",
+      "Percent sign"
      ],
      "p": 0.039
     },
     {
      "main": "Equality",
      "aliases": [
-      "equals operator"
+      "equals operator",
+      "Equality operator",
+      "Double equals"
      ],
      "p": 0.035
     },
     {
      "main": "Not equal",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Not equals",
+      "Inequality"
+     ]
     },
     {
      "main": "Less than",
@@ -309,39 +374,72 @@
     },
     {
      "main": "Logical AND",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "And",
+      "Double ampersand"
+     ]
     },
     {
      "main": "Logical OR",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Or",
+      "Double pipe"
+     ]
     },
     {
      "main": "Logical NOT",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Not",
+      "Exclamation point",
+      "Bang"
+     ]
     },
     {
      "main": "Less than or equal",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Less than or equal to"
+     ]
     },
     {
      "main": "Greater than or equal",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Greater than or equal to"
+     ]
     },
     {
      "main": "Increment",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Plus plus",
+      "Increment operator"
+     ]
     },
     {
      "main": "Decrement",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Minus minus",
+      "Decrement operator"
+     ]
     },
     {
      "main": "Compound assignment",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Compound assignment operator"
+     ]
     },
     {
      "main": "Plus-equals",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Add and assign"
+     ]
     },
     {
      "main": "Ternary operator",
@@ -353,7 +451,8 @@
     {
      "main": "Cast operator",
      "aliases": [
-      "casting"
+      "casting",
+      "Type cast"
      ],
      "p": 0.00074
     },
@@ -363,15 +462,25 @@
     },
     {
      "main": "String concatenation",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Concatenation"
+     ]
     },
     {
      "main": "Unary minus",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Negation"
+     ]
     },
     {
      "main": "Dot operator",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Dot",
+      "Member access"
+     ]
     },
     {
      "main": "Bitwise AND",
@@ -386,6 +495,9 @@
     "Exponent operator",
     "Integer power",
     "Floor operator"
+   ],
+   "reject": [
+    "time"
    ]
   },
   {
@@ -471,7 +583,10 @@
     },
     {
      "main": "valueOf",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "String.valueOf"
+     ]
     },
     {
      "main": "strip",
@@ -500,87 +615,156 @@
    "answers": [
     {
      "main": "Math.random",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "random"
+     ]
     },
     {
      "main": "Math.abs",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "abs",
+      "absolute value"
+     ]
     },
     {
      "main": "Math.pow",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "pow",
+      "power"
+     ]
     },
     {
      "main": "Math.sqrt",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "sqrt",
+      "square root"
+     ]
     },
     {
      "main": "Math.max",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "max"
+     ]
     },
     {
      "main": "Math.min",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "min"
+     ]
     },
     {
      "main": "Math.round",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "round"
+     ]
     },
     {
      "main": "Math.floor",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "floor"
+     ]
     },
     {
      "main": "Math.ceil",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "ceil",
+      "ceiling"
+     ]
     },
     {
      "main": "Math.PI",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "PI"
+     ]
     },
     {
      "main": "Math.E",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "E"
+     ]
     },
     {
      "main": "Math.log",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "log",
+      "natural log"
+     ]
     },
     {
      "main": "Math.exp",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "exp"
+     ]
     },
     {
      "main": "Math.sin",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "sin"
+     ]
     },
     {
      "main": "Math.cos",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "cos"
+     ]
     },
     {
      "main": "Math.toRadians",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "toRadians"
+     ]
     },
     {
      "main": "Math.hypot",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "hypot"
+     ]
     },
     {
      "main": "Math.cbrt",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "cbrt",
+      "cube root"
+     ]
     },
     {
      "main": "Math.signum",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "signum"
+     ]
     },
     {
      "main": "Math.floorDiv",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "floorDiv"
+     ]
     },
     {
      "main": "Math.log10",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "log10"
+     ]
     }
    ],
    "decoys": [
@@ -632,7 +816,10 @@
     },
     {
      "main": "add at index",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "add(index, element)"
+     ]
     },
     {
      "main": "addAll",
@@ -676,7 +863,10 @@
     },
     {
      "main": "forEach",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "for each method"
+     ]
     },
     {
      "main": "removeIf",
@@ -701,46 +891,79 @@
    "answers": [
     {
      "main": "for loop",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "for",
+      "For statement"
+     ]
     },
     {
      "main": "while loop",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "while"
+     ]
     },
     {
      "main": "Loop",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Loops"
+     ]
     },
     {
      "main": "Iteration",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Iterating"
+     ]
     },
     {
      "main": "Enhanced for loop",
      "aliases": [
-      "for-each loop"
+      "for-each loop",
+      "Foreach"
      ],
      "p": 0.048
     },
     {
      "main": "Nested loop",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Nested loops",
+      "Nested for loop"
+     ]
     },
     {
      "main": "Infinite loop",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Endless loop"
+     ]
     },
     {
      "main": "Loop counter",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Counter"
+     ]
     },
     {
      "main": "do-while loop",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Do while",
+      "Do loop"
+     ]
     },
     {
      "main": "Off-by-one error",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Off by one",
+      "OBOE",
+      "Fencepost error"
+     ]
     },
     {
      "main": "Loop condition",
@@ -752,11 +975,18 @@
     },
     {
      "main": "Loop control variable",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "LCV"
+     ]
     },
     {
      "main": "Sentinel value",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Sentinel",
+      "Sentinel loop"
+     ]
     },
     {
      "main": "break",
@@ -768,11 +998,18 @@
     },
     {
      "main": "Accumulator",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Accumulator variable",
+      "Running total"
+     ]
     },
     {
      "main": "Traversal",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Traversing"
+     ]
     },
     {
      "main": "Loop invariant",
@@ -788,7 +1025,10 @@
     },
     {
      "main": "Statement execution count",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Execution count"
+     ]
     }
    ],
    "decoys": [
@@ -804,7 +1044,10 @@
    "answers": [
     {
      "main": "if statement",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "if"
+     ]
     },
     {
      "main": "else",
@@ -812,7 +1055,10 @@
     },
     {
      "main": "Boolean",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Boolean expression"
+     ]
     },
     {
      "main": "true",
@@ -828,31 +1074,57 @@
     },
     {
      "main": "Nested if",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Nested if statement",
+      "Nested conditionals"
+     ]
     },
     {
      "main": "Logical AND",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "And",
+      "&&"
+     ]
     },
     {
      "main": "Logical OR",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Or"
+     ]
     },
     {
      "main": "Logical NOT",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Not"
+     ]
     },
     {
      "main": "Relational operator",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Relational operators",
+      "Comparison operator"
+     ]
     },
     {
      "main": "De Morgan's laws",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "De Morgan",
+      "DeMorgan's law"
+     ]
     },
     {
      "main": "Short-circuit evaluation",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Short circuit",
+      "Short-circuiting"
+     ]
     },
     {
      "main": "Truth table",
@@ -864,7 +1136,10 @@
     },
     {
      "main": "switch statement",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "switch"
+     ]
     },
     {
      "main": "Dangling else",
@@ -872,11 +1147,17 @@
     },
     {
      "main": "Equivalent Boolean expressions",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Equivalent expressions"
+     ]
     },
     {
      "main": "Compound Boolean expression",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Compound condition"
+     ]
     },
     {
      "main": "Boolean variable",
@@ -884,7 +1165,11 @@
     },
     {
      "main": "Precedence of operators",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Operator precedence",
+      "Order of operations"
+     ]
     },
     {
      "main": "Guard condition",
@@ -904,11 +1189,17 @@
    "answers": [
     {
      "main": "Class",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Classes"
+     ]
     },
     {
      "main": "Object",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Objects"
+     ]
     },
     {
      "main": "Method",
@@ -916,15 +1207,26 @@
     },
     {
      "main": "Inheritance",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Inherit"
+     ]
     },
     {
      "main": "Constructor",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Constructors"
+     ]
     },
     {
      "main": "Instance variable",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Field",
+      "Attribute",
+      "Instance variables"
+     ]
     },
     {
      "main": "Encapsulation",
@@ -932,7 +1234,10 @@
     },
     {
      "main": "Polymorphism",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Polymorphic"
+     ]
     },
     {
      "main": "Abstraction",
@@ -948,49 +1253,81 @@
     },
     {
      "main": "Superclass",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Parent class",
+      "Base class"
+     ]
     },
     {
      "main": "Subclass",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Child class",
+      "Derived class"
+     ]
     },
     {
      "main": "Overriding",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Method overriding",
+      "Override"
+     ]
     },
     {
      "main": "Overloading",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Method overloading",
+      "Overload"
+     ]
     },
     {
      "main": "Accessor method",
      "aliases": [
-      "getter"
+      "getter",
+      "Getter method",
+      "Get method"
      ],
      "p": 0.0012
     },
     {
      "main": "Mutator method",
      "aliases": [
-      "setter"
+      "setter",
+      "Setter method",
+      "Set method"
      ],
      "p": 0.001
     },
     {
      "main": "Static method",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Class method"
+     ]
     },
     {
      "main": "Static variable",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Class variable"
+     ]
     },
     {
      "main": "this keyword",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "this"
+     ]
     },
     {
      "main": "super keyword",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "super"
+     ]
     },
     {
      "main": "Abstract class",
@@ -998,19 +1335,32 @@
     },
     {
      "main": "Dynamic binding",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Late binding",
+      "Dynamic dispatch"
+     ]
     },
     {
      "main": "Is-a relationship",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Is a"
+     ]
     },
     {
      "main": "Has-a relationship",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Has a"
+     ]
     },
     {
      "main": "Composition",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Aggregation"
+     ]
     }
    ],
    "decoys": [
@@ -1026,26 +1376,41 @@
    "answers": [
     {
      "main": "Class header",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Class declaration"
+     ]
     },
     {
      "main": "Instance variables",
      "aliases": [
-      "fields"
+      "fields",
+      "Instance fields",
+      "Attributes"
      ],
      "p": 0.17
     },
     {
      "main": "Constructor",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Constructors"
+     ]
     },
     {
      "main": "Methods",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Method"
+     ]
     },
     {
      "main": "Access modifier",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Access modifiers",
+      "Visibility modifier"
+     ]
     },
     {
      "main": "private",
@@ -1057,35 +1422,62 @@
     },
     {
      "main": "Return type",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Return"
+     ]
     },
     {
      "main": "Parameters",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Parameter list"
+     ]
     },
     {
      "main": "Method signature",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Signature"
+     ]
     },
     {
      "main": "Default constructor",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "No-argument constructor",
+      "No-arg constructor"
+     ]
     },
     {
      "main": "Overloaded constructor",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Overloaded constructors"
+     ]
     },
     {
      "main": "Static field",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Static variable",
+      "Class variable"
+     ]
     },
     {
      "main": "Final field",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Constant"
+     ]
     },
     {
      "main": "Javadoc comment",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Javadoc",
+      "Comments"
+     ]
     },
     {
      "main": "Precondition",
@@ -1097,23 +1489,39 @@
     },
     {
      "main": "toString method",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "toString"
+     ]
     },
     {
      "main": "equals method",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "equals"
+     ]
     },
     {
      "main": "Class body braces",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Curly braces",
+      "Braces"
+     ]
     },
     {
      "main": "Package declaration",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Package"
+     ]
     },
     {
      "main": "Import statement",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Import"
+     ]
     }
    ],
    "decoys": [
@@ -1182,11 +1590,17 @@
     },
     {
      "main": "Encapsulation",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Data encapsulation"
+     ]
     },
     {
      "main": "Information hiding",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Data hiding"
+     ]
     }
    ],
    "decoys": [
@@ -1206,19 +1620,34 @@
     },
     {
      "main": "Parameter",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Parameters"
+     ]
     },
     {
      "main": "Return value",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Return",
+      "Returned value"
+     ]
     },
     {
      "main": "Argument",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Arguments"
+     ]
     },
     {
      "main": "Method call",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Calling a method",
+      "Invoke",
+      "Method invocation"
+     ]
     },
     {
      "main": "Return type",
@@ -1226,35 +1655,61 @@
     },
     {
      "main": "void method",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Void"
+     ]
     },
     {
      "main": "Method header",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Header",
+      "Method declaration"
+     ]
     },
     {
      "main": "Method signature",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Signature"
+     ]
     },
     {
      "main": "Overloading",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Method overloading"
+     ]
     },
     {
      "main": "Formal parameter",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Formal parameters"
+     ]
     },
     {
      "main": "Actual parameter",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Actual parameters",
+      "Arguments passed"
+     ]
     },
     {
      "main": "Pass by value",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Call by value"
+     ]
     },
     {
      "main": "Local variable",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Local variables"
+     ]
     },
     {
      "main": "Scope",
@@ -1262,11 +1717,17 @@
     },
     {
      "main": "Static method",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Class method"
+     ]
     },
     {
      "main": "Instance method",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Non-static method"
+     ]
     },
     {
      "main": "Precondition",
@@ -1278,7 +1739,10 @@
     },
     {
      "main": "Helper method",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Helper"
+     ]
     },
     {
      "main": "Side effect",
@@ -1286,7 +1750,10 @@
     },
     {
      "main": "Procedural abstraction",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Abstraction"
+     ]
     },
     {
      "main": "Call stack",
@@ -1306,19 +1773,24 @@
    "answers": [
     {
      "main": "NullPointerException",
-     "p": 0.24
+     "p": 0.24,
+     "aliases": [
+      "NPE"
+     ]
     },
     {
      "main": "ArrayIndexOutOfBoundsException",
      "aliases": [
-      "array index out of bounds"
+      "array index out of bounds",
+      "Index out of bounds"
      ],
      "p": 0.21
     },
     {
      "main": "ArithmeticException",
      "aliases": [
-      "divide by zero"
+      "divide by zero",
+      "Division by zero"
      ],
      "p": 0.18
     },
@@ -1328,7 +1800,10 @@
     },
     {
      "main": "StringIndexOutOfBoundsException",
-     "p": 0.052
+     "p": 0.052,
+     "aliases": [
+      "String index out of bounds"
+     ]
     },
     {
      "main": "ClassCastException",
@@ -1336,19 +1811,31 @@
     },
     {
      "main": "InputMismatchException",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Input mismatch"
+     ]
     },
     {
      "main": "ConcurrentModificationException",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Concurrent modification"
+     ]
     },
     {
      "main": "IllegalArgumentException",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Illegal argument"
+     ]
     },
     {
      "main": "IllegalStateException",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Illegal state"
+     ]
     },
     {
      "main": "NumberFormatException",
@@ -1356,15 +1843,24 @@
     },
     {
      "main": "StackOverflowError",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Stack overflow"
+     ]
     },
     {
      "main": "OutOfMemoryError",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Out of memory"
+     ]
     },
     {
      "main": "FileNotFoundException",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "File not found"
+     ]
     },
     {
      "main": "NegativeArraySizeException",
@@ -1372,11 +1868,17 @@
     },
     {
      "main": "UnsupportedOperationException",
-     "p": 0.00096
+     "p": 0.00096,
+     "aliases": [
+      "Unsupported operation"
+     ]
     },
     {
      "main": "NoSuchElementException",
-     "p": 0.00084
+     "p": 0.00084,
+     "aliases": [
+      "No such element"
+     ]
     }
    ],
    "decoys": [
@@ -1392,11 +1894,18 @@
    "answers": [
     {
      "main": "Syntax error",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Syntax"
+     ]
     },
     {
      "main": "Logic error",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Logical error",
+      "Logic"
+     ]
     },
     {
      "main": "Runtime error",
@@ -1408,7 +1917,11 @@
     },
     {
      "main": "Compile-time error",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Compiler error",
+      "Compile error"
+     ]
     },
     {
      "main": "Exception",
@@ -1416,7 +1929,10 @@
     },
     {
      "main": "Off-by-one error",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Off by one"
+     ]
     },
     {
      "main": "Infinite loop",
@@ -1436,23 +1952,39 @@
     },
     {
      "main": "Uninitialized variable",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Uninitialised variable"
+     ]
     },
     {
      "main": "Integer overflow",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Overflow"
+     ]
     },
     {
      "main": "Round-off error",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Rounding error",
+      "Floating-point error"
+     ]
     },
     {
      "main": "Null reference",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Null pointer"
+     ]
     },
     {
      "main": "Infinite recursion",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Stack overflow"
+     ]
     },
     {
      "main": "Shadowing",
@@ -1464,11 +1996,17 @@
     },
     {
      "main": "Integer division truncation",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Integer division"
+     ]
     },
     {
      "main": "Comparing Strings with ==",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Using == on Strings"
+     ]
     }
    ],
    "decoys": [
@@ -1488,35 +2026,61 @@
     },
     {
      "main": "Index",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Indices",
+      "Indexes"
+     ]
     },
     {
      "main": "Element",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Elements"
+     ]
     },
     {
      "main": "Length",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Array length"
+     ]
     },
     {
      "main": "Traversal",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Traversing an array"
+     ]
     },
     {
      "main": "Zero-based indexing",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Zero indexing",
+      "Zero-indexed"
+     ]
     },
     {
      "main": "Array declaration",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Declaring an array"
+     ]
     },
     {
      "main": "Initializer list",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Array initializer"
+     ]
     },
     {
      "main": "Enhanced for loop",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "For each loop"
+     ]
     },
     {
      "main": "ArrayIndexOutOfBoundsException",
@@ -1524,15 +2088,24 @@
     },
     {
      "main": "Default values",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Default value"
+     ]
     },
     {
      "main": "Parallel arrays",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Parallel array"
+     ]
     },
     {
      "main": "Fixed size",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Fixed length"
+     ]
     },
     {
      "main": "Reference type",
@@ -1540,11 +2113,17 @@
     },
     {
      "main": "Shallow copy",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Copying an array"
+     ]
     },
     {
      "main": "Array of objects",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Object array"
+     ]
     },
     {
      "main": "null element",
@@ -1556,7 +2135,10 @@
     },
     {
      "main": "Random access",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Direct access"
+     ]
     },
     {
      "main": "arr.length",
@@ -1587,11 +2169,17 @@
     },
     {
      "main": "Row",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Rows"
+     ]
     },
     {
      "main": "Column",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Columns"
+     ]
     },
     {
      "main": "Nested loop",
@@ -1599,11 +2187,19 @@
     },
     {
      "main": "Row-major order",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Row major",
+      "Row-major traversal"
+     ]
     },
     {
      "main": "Column-major order",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Column major",
+      "Column-major traversal"
+     ]
     },
     {
      "main": "Grid",
@@ -1622,7 +2218,10 @@
     },
     {
      "main": "Jagged array",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Ragged array"
+     ]
     },
     {
      "main": "Array of arrays",
@@ -1642,11 +2241,19 @@
     },
     {
      "main": "Neighbor cells",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Neighbors",
+      "Adjacent cells"
+     ]
     },
     {
      "main": "Boundary check",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Bounds check",
+      "Bounds checking"
+     ]
     },
     {
      "main": "Enhanced for over rows",
@@ -1654,11 +2261,18 @@
     },
     {
      "main": "Transpose",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Transposing"
+     ]
     },
     {
      "main": "Image as a 2D array of pixels",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Pixels",
+      "Image"
+     ]
     },
     {
      "main": "Spiral traversal",
@@ -1678,23 +2292,44 @@
    "answers": [
     {
      "main": "Find the maximum",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Find max",
+      "Maximum",
+      "Max"
+     ]
     },
     {
      "main": "Find the minimum",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Find min",
+      "Minimum",
+      "Min"
+     ]
     },
     {
      "main": "Sum",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Find the sum",
+      "Total"
+     ]
     },
     {
      "main": "Average",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Find the average",
+      "Mean"
+     ]
     },
     {
      "main": "Search",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Searching"
+     ]
     },
     {
      "main": "Linear search",
@@ -1705,39 +2340,68 @@
     },
     {
      "main": "Count occurrences",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Counting"
+     ]
     },
     {
      "main": "Reverse an array",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Reverse",
+      "Reversing"
+     ]
     },
     {
      "main": "Shift elements",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Shift",
+      "Shifting"
+     ]
     },
     {
      "main": "Rotate",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Rotation"
+     ]
     },
     {
      "main": "Remove duplicates",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Removing duplicates"
+     ]
     },
     {
      "main": "Check if sorted",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Is sorted"
+     ]
     },
     {
      "main": "Find mode",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Mode"
+     ]
     },
     {
      "main": "Check for duplicates",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Duplicates"
+     ]
     },
     {
      "main": "Insert in order",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Ordered insertion"
+     ]
     },
     {
      "main": "Remove while traversing",
@@ -1745,11 +2409,18 @@
     },
     {
      "main": "Swap elements",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Swap",
+      "Swapping"
+     ]
     },
     {
      "main": "Running total",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Accumulate"
+     ]
     },
     {
      "main": "Consecutive pairs",
@@ -1761,11 +2432,18 @@
     },
     {
      "main": "Filter into new list",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Filter",
+      "Filtering"
+     ]
     },
     {
      "main": "Frequency count",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Frequency"
+     ]
     }
    ],
    "decoys": [
@@ -1849,7 +2527,11 @@
     },
     {
      "main": "Cocktail shaker sort",
-     "p": 0.00065
+     "p": 0.00065,
+     "aliases": [
+      "Cocktail sort",
+      "Shaker sort"
+     ]
     },
     {
      "main": "Comb sort",
@@ -1873,38 +2555,66 @@
    "answers": [
     {
      "main": "Requires a sorted array",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Sorted array",
+      "Must be sorted",
+      "Data must be sorted"
+     ]
     },
     {
      "main": "Halves the search space",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Cuts in half",
+      "Halving"
+     ]
     },
     {
      "main": "Faster than linear search",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Faster than sequential search"
+     ]
     },
     {
      "main": "Middle element",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Middle",
+      "Mid"
+     ]
     },
     {
      "main": "Logarithmic time",
      "aliases": [
-      "O(log n)"
+      "O(log n)",
+      "Log n",
+      "O(log n) time"
      ],
      "p": 0.05
     },
     {
      "main": "Low and high pointers",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Low and high",
+      "Left and right pointers"
+     ]
     },
     {
      "main": "Recursive version",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Recursive"
+     ]
     },
     {
      "main": "Iterative version",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Iterative"
+     ]
     },
     {
      "main": "At most about log2 n comparisons",
@@ -1912,7 +2622,10 @@
     },
     {
      "main": "Returns -1 if not found",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Returns -1"
+     ]
     },
     {
      "main": "Divide and conquer",
@@ -1924,7 +2637,10 @@
     },
     {
      "main": "Midpoint index",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Midpoint"
+     ]
     },
     {
      "main": "Number of iterations for 1000 elements is about 10",
@@ -1952,11 +2668,17 @@
     },
     {
      "main": "Base case",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Base"
+     ]
     },
     {
      "main": "Recursive call",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Self call"
+     ]
     },
     {
      "main": "Recursive case",
@@ -1971,15 +2693,25 @@
     },
     {
      "main": "Call stack",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Stack"
+     ]
     },
     {
      "main": "Factorial",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "n!"
+     ]
     },
     {
      "main": "Fibonacci",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Fibonacci sequence",
+      "Fibonacci numbers"
+     ]
     },
     {
      "main": "Infinite recursion",
@@ -1991,15 +2723,24 @@
     },
     {
      "main": "Recursive merge sort",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Merge sort"
+     ]
     },
     {
      "main": "Recursive binary search",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Binary search"
+     ]
     },
     {
      "main": "Tail recursion",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Tail call"
+     ]
     },
     {
      "main": "Helper method with extra parameters",
@@ -2023,11 +2764,18 @@
     },
     {
      "main": "Towers of Hanoi",
-     "p": 0.00061
+     "p": 0.00061,
+     "aliases": [
+      "Tower of Hanoi",
+      "Hanoi"
+     ]
     },
     {
      "main": "Palindrome check",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Palindrome"
+     ]
     }
    ],
    "decoys": [
@@ -2043,31 +2791,56 @@
    "answers": [
     {
      "main": "Factorial",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "n!"
+     ]
     },
     {
      "main": "Fibonacci",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Fibonacci sequence",
+      "Fibonacci numbers"
+     ]
     },
     {
      "main": "Towers of Hanoi",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Tower of Hanoi",
+      "Hanoi"
+     ]
     },
     {
      "main": "Sum of digits",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Digit sum"
+     ]
     },
     {
      "main": "Palindrome check",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Palindrome",
+      "Is palindrome"
+     ]
     },
     {
      "main": "Reverse a string",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "String reversal"
+     ]
     },
     {
      "main": "Power function",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Exponentiation",
+      "Power"
+     ]
     },
     {
      "main": "Binary search",
@@ -2080,7 +2853,9 @@
     {
      "main": "Greatest common divisor",
      "aliases": [
-      "GCD"
+      "GCD",
+      "Euclid's algorithm",
+      "Euclidean algorithm"
      ],
      "p": 0.02
     },
@@ -2094,15 +2869,25 @@
     },
     {
      "main": "Count paths in a grid",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Grid paths",
+      "Lattice paths"
+     ]
     },
     {
      "main": "Subsets",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Power set"
+     ]
     },
     {
      "main": "N-Queens",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Eight queens"
+     ]
     },
     {
      "main": "Ackermann function",
@@ -2110,19 +2895,32 @@
     },
     {
      "main": "Maze solving",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Maze"
+     ]
     },
     {
      "main": "Fractal drawing",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Fractals",
+      "Sierpinski triangle"
+     ]
     },
     {
      "main": "Binary representation",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Decimal to binary"
+     ]
     },
     {
      "main": "Collatz sequence",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Collatz"
+     ]
     }
    ],
    "decoys": [
@@ -2156,11 +2954,17 @@
     },
     {
      "main": "extends",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "extends keyword"
+     ]
     },
     {
      "main": "super",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "super keyword"
+     ]
     },
     {
      "main": "Method overriding",
@@ -2171,7 +2975,10 @@
     },
     {
      "main": "is-a relationship",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Is a"
+     ]
     },
     {
      "main": "Polymorphism",
@@ -2179,35 +2986,62 @@
     },
     {
      "main": "Object class",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Object"
+     ]
     },
     {
      "main": "super() constructor call",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Calling super constructor"
+     ]
     },
     {
      "main": "Dynamic binding",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Late binding"
+     ]
     },
     {
      "main": "Static type",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Declared type",
+      "Compile-time type"
+     ]
     },
     {
      "main": "Dynamic type",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Runtime type",
+      "Actual type"
+     ]
     },
     {
      "main": "Casting",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Downcasting",
+      "Upcasting"
+     ]
     },
     {
      "main": "Inherited methods",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Inheriting methods"
+     ]
     },
     {
      "main": "Hierarchy",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Inheritance hierarchy"
+     ]
     },
     {
      "main": "Abstract class",
@@ -2215,7 +3049,10 @@
     },
     {
      "main": "Implicit super call",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Implicit super"
+     ]
     },
     {
      "main": "Method resolution",
@@ -2231,7 +3068,10 @@
     },
     {
      "main": "Class hierarchy diagram",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "UML diagram"
+     ]
     }
    ],
    "decoys": [
@@ -2281,7 +3121,10 @@
     },
     {
      "main": "printf",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "System.out.printf"
+     ]
     },
     {
      "main": "Scanner",
@@ -2309,11 +3152,17 @@
     },
     {
      "main": "String.format",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "format"
+     ]
     },
     {
      "main": "System.err.println",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "System.err"
+     ]
     },
     {
      "main": "BufferedReader",
@@ -2370,19 +3219,32 @@
     },
     {
      "main": "Autoboxing",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Boxing"
+     ]
     },
     {
      "main": "Unboxing",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Auto-unboxing"
+     ]
     },
     {
      "main": "Wrapper class",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Wrapper classes",
+      "Wrapper"
+     ]
     },
     {
      "main": "Integer.parseInt",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "parseInt"
+     ]
     },
     {
      "main": "Long",
@@ -2402,19 +3264,31 @@
     },
     {
      "main": "Integer.MAX_VALUE",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "MAX_VALUE"
+     ]
     },
     {
      "main": "Integer.MIN_VALUE",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "MIN_VALUE"
+     ]
     },
     {
      "main": "Double.parseDouble",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "parseDouble"
+     ]
     },
     {
      "main": "Integer.valueOf",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "valueOf"
+     ]
     },
     {
      "main": "intValue",
@@ -2458,19 +3332,33 @@
     },
     {
      "main": "Integer.MAX_VALUE",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "MAX_VALUE",
+      "2147483647"
+     ]
     },
     {
      "main": "Integer.MIN_VALUE",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "MIN_VALUE",
+      "-2147483648"
+     ]
     },
     {
      "main": "Math.PI",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "PI"
+     ]
     },
     {
      "main": "Math.E",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "E"
+     ]
     },
     {
      "main": "Double.MAX_VALUE",
@@ -2490,7 +3378,10 @@
     },
     {
      "main": "NaN",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Not a number"
+     ]
     },
     {
      "main": "Infinity",
@@ -2498,19 +3389,29 @@
     },
     {
      "main": "Empty string",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": []
     },
     {
      "main": "Escape sequence",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Escape sequences"
+     ]
     },
     {
      "main": "Newline character",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Newline"
+     ]
     },
     {
      "main": "Tab character",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Tab"
+     ]
     }
    ],
    "decoys": [
@@ -2526,43 +3427,75 @@
    "answers": [
     {
      "main": "Newline",
-     "p": 0.22
+     "p": 0.22,
+     "aliases": [
+      "Line feed",
+      "backslash n"
+     ]
     },
     {
      "main": "Tab",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "backslash t"
+     ]
     },
     {
      "main": "Backslash",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "double backslash"
+     ]
     },
     {
      "main": "Double quote",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Quotation mark",
+      "backslash quote"
+     ]
     },
     {
      "main": "Single quote",
-     "p": 0.052
+     "p": 0.052,
+     "aliases": [
+      "Apostrophe"
+     ]
     },
     {
      "main": "Carriage return",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "backslash r"
+     ]
     },
     {
      "main": "Unicode escape",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "backslash u"
+     ]
     },
     {
      "main": "Backspace",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "backslash b"
+     ]
     },
     {
      "main": "Form feed",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "backslash f"
+     ]
     },
     {
      "main": "Null character",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "backslash 0"
+     ]
     },
     {
      "main": "Octal escape",
@@ -2594,42 +3527,71 @@
    "answers": [
     {
      "main": "Variable",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Variables"
+     ]
     },
     {
      "main": "Declaration",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Declaring"
+     ]
     },
     {
      "main": "Assignment",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Assigning"
+     ]
     },
     {
      "main": "Initialization",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Initializing",
+      "Initialisation"
+     ]
     },
     {
      "main": "Data type",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Type"
+     ]
     },
     {
      "main": "Primitive type",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Primitive"
+     ]
     },
     {
      "main": "Reference type",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Reference",
+      "Object type"
+     ]
     },
     {
      "main": "Constant",
      "aliases": [
-      "final variable"
+      "final variable",
+      "Final",
+      "Constants"
      ],
      "p": 0.034
     },
     {
      "main": "Casting",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Type casting",
+      "Cast"
+     ]
     },
     {
      "main": "Scope",
@@ -2649,11 +3611,17 @@
     },
     {
      "main": "Widening conversion",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Widening"
+     ]
     },
     {
      "main": "Narrowing conversion",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Narrowing"
+     ]
     },
     {
      "main": "Truncation",
@@ -2665,15 +3633,24 @@
     },
     {
      "main": "Default value",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Default values"
+     ]
     },
     {
      "main": "Literal",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Literals"
+     ]
     },
     {
      "main": "Identifier",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Name"
+     ]
     },
     {
      "main": "Camel case",
@@ -2685,7 +3662,10 @@
     },
     {
      "main": "Garbage collection",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Garbage collector"
+     ]
     }
    ],
    "decoys": [
@@ -2702,34 +3682,44 @@
     {
      "main": "O(n)",
      "aliases": [
-      "linear time"
+      "linear time",
+      "Linear",
+      "Big O of n"
      ],
      "p": 0.2
     },
     {
      "main": "O(1)",
      "aliases": [
-      "constant time"
+      "constant time",
+      "Constant"
      ],
      "p": 0.17
     },
     {
      "main": "O(log n)",
      "aliases": [
-      "logarithmic time"
+      "logarithmic time",
+      "Logarithmic"
      ],
      "p": 0.15
     },
     {
      "main": "O(n squared)",
      "aliases": [
-      "quadratic time"
+      "quadratic time",
+      "O(n^2)",
+      "Quadratic"
      ],
      "p": 0.13
     },
     {
      "main": "O(n log n)",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Linearithmic",
+      "n log n"
+     ]
     },
     {
      "main": "Best case",
@@ -2750,7 +3740,8 @@
     {
      "main": "Exponential time",
      "aliases": [
-      "O(2^n)"
+      "O(2^n)",
+      "Exponential"
      ],
      "p": 0.02
     },
@@ -2760,7 +3751,11 @@
     },
     {
      "main": "Cubic time",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "O(n^3)",
+      "Cubic"
+     ]
     },
     {
      "main": "Space complexity",
@@ -2776,19 +3771,31 @@
     },
     {
      "main": "Big Omega",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Omega"
+     ]
     },
     {
      "main": "Big Theta",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Theta"
+     ]
     },
     {
      "main": "Amortized",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Amortized analysis"
+     ]
     },
     {
      "main": "Polynomial time",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Polynomial"
+     ]
     },
     {
      "main": "Tight bound",
@@ -2808,26 +3815,42 @@
    "answers": [
     {
      "main": "Design",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Designing",
+      "Planning"
+     ]
     },
     {
      "main": "Coding",
      "aliases": [
-      "implementation"
+      "implementation",
+      "Programming",
+      "Writing code"
      ],
      "p": 0.17
     },
     {
      "main": "Testing",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Test"
+     ]
     },
     {
      "main": "Debugging",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Debug"
+     ]
     },
     {
      "main": "Requirements",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Requirements analysis",
+      "Gathering requirements"
+     ]
     },
     {
      "main": "Pseudocode",
@@ -2839,7 +3862,10 @@
     },
     {
      "main": "Documentation",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Documenting"
+     ]
     },
     {
      "main": "Maintenance",
@@ -2847,27 +3873,45 @@
     },
     {
      "main": "Top-down design",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Top down"
+     ]
     },
     {
      "main": "Bottom-up design",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Bottom up"
+     ]
     },
     {
      "main": "Iterative development",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Iteration"
+     ]
     },
     {
      "main": "Code review",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Peer review"
+     ]
     },
     {
      "main": "Refactoring",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Refactor"
+     ]
     },
     {
      "main": "Unit testing",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Unit tests"
+     ]
     },
     {
      "main": "Test cases",
@@ -2879,11 +3923,17 @@
     },
     {
      "main": "Version control",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Git"
+     ]
     },
     {
      "main": "Specification",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Specs"
+     ]
     },
     {
      "main": "User stories",
@@ -2895,7 +3945,10 @@
     },
     {
      "main": "Prototype",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Prototyping"
+     ]
     }
    ],
    "decoys": [
@@ -2912,7 +3965,8 @@
     {
      "main": "Print statements",
      "aliases": [
-      "println debugging"
+      "println debugging",
+      "Print debugging"
      ],
      "p": 0.2
     },
@@ -2922,11 +3976,18 @@
     },
     {
      "main": "Debugger",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Using a debugger"
+     ]
     },
     {
      "main": "Tracing",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Trace",
+      "Code tracing"
+     ]
     },
     {
      "main": "Edge cases",
@@ -2934,38 +3995,61 @@
     },
     {
      "main": "Breakpoints",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Breakpoint"
+     ]
     },
     {
      "main": "Unit tests",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Unit testing"
+     ]
     },
     {
      "main": "Hand trace",
      "aliases": [
-      "desk check"
+      "desk check",
+      "Tracing by hand",
+      "Trace table"
      ],
      "p": 0.034
     },
     {
      "main": "Boundary values",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Boundary testing"
+     ]
     },
     {
      "main": "Rubber duck debugging",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Rubber ducking"
+     ]
     },
     {
      "main": "Assertions",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Assert"
+     ]
     },
     {
      "main": "Code walkthrough",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Walkthrough"
+     ]
     },
     {
      "main": "Stepping through code",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Step through"
+     ]
     },
     {
      "main": "Logging",
@@ -2973,7 +4057,10 @@
     },
     {
      "main": "Regression testing",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Regression tests"
+     ]
     },
     {
      "main": "JUnit",
@@ -2981,15 +4068,25 @@
     },
     {
      "main": "Watch variables",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Watches"
+     ]
     },
     {
      "main": "Black-box testing",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Black box"
+     ]
     },
     {
      "main": "White-box testing",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "White box",
+      "Glass box testing"
+     ]
     },
     {
      "main": "Stack trace",
@@ -3013,11 +4110,20 @@
    "answers": [
     {
      "main": "Object-oriented",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "OOP",
+      "Object oriented programming"
+     ]
     },
     {
      "main": "Platform independent",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Platform independence",
+      "Portable",
+      "Cross-platform"
+     ]
     },
     {
      "main": "Compiler",
@@ -3036,23 +4142,38 @@
     },
     {
      "main": "Garbage collection",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Automatic memory management"
+     ]
     },
     {
      "main": "Strongly typed",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Strong typing"
+     ]
     },
     {
      "main": "JDK",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Java Development Kit"
+     ]
     },
     {
      "main": "JRE",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Java Runtime Environment"
+     ]
     },
     {
      "main": "Write once, run anywhere",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "WORA"
+     ]
     },
     {
      "main": "Javadoc",
@@ -3060,7 +4181,11 @@
     },
     {
      "main": "Java API",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "API",
+      "Standard library"
+     ]
     },
     {
      "main": "Just-in-time compilation",
@@ -3075,7 +4200,10 @@
     },
     {
      "main": "Exception handling",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Exceptions"
+     ]
     },
     {
      "main": "Packages",
@@ -3087,7 +4215,10 @@
     },
     {
      "main": "main method",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "public static void main"
+     ]
     },
     {
      "main": "Generics",
@@ -3095,11 +4226,17 @@
     },
     {
      "main": "Lambda expressions",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Lambdas"
+     ]
     },
     {
      "main": "Streams",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Stream API"
+     ]
     },
     {
      "main": "Multithreading",
@@ -3123,43 +4260,74 @@
    "answers": [
     {
      "main": "Reverse a string",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "String reversal",
+      "Reverse"
+     ]
     },
     {
      "main": "Count vowels",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Vowel count"
+     ]
     },
     {
      "main": "Find a substring",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Substring search"
+     ]
     },
     {
      "main": "Check palindrome",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Palindrome"
+     ]
     },
     {
      "main": "Count occurrences of a character",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Count characters"
+     ]
     },
     {
      "main": "Replace characters",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Replace"
+     ]
     },
     {
      "main": "Capitalize words",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Capitalize"
+     ]
     },
     {
      "main": "Remove spaces",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Remove whitespace"
+     ]
     },
     {
      "main": "Compare strings alphabetically",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Alphabetical order"
+     ]
     },
     {
      "main": "Split into words",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Split"
+     ]
     },
     {
      "main": "Find the longest word",
@@ -3167,7 +4335,10 @@
     },
     {
      "main": "Caesar cipher",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Caesar shift"
+     ]
     },
     {
      "main": "Pig Latin",
@@ -3175,11 +4346,17 @@
     },
     {
      "main": "Anagram check",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Anagram"
+     ]
     },
     {
      "main": "Character frequency",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Letter frequency"
+     ]
     },
     {
      "main": "Remove duplicates",
@@ -3199,7 +4376,10 @@
     },
     {
      "main": "Count words",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Word count"
+     ]
     }
    ],
    "decoys": [
@@ -3215,7 +4395,10 @@
    "answers": [
     {
      "main": "Reference",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "References"
+     ]
     },
     {
      "main": "Object",
@@ -3227,11 +4410,18 @@
     },
     {
      "main": "new",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "new keyword"
+     ]
     },
     {
      "main": "Aliasing",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Alias",
+      "Aliases"
+     ]
     },
     {
      "main": "Garbage collection",
@@ -3239,11 +4429,17 @@
     },
     {
      "main": "Heap",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Heap memory"
+     ]
     },
     {
      "main": "Instantiation",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Instantiate"
+     ]
     },
     {
      "main": "Reference equality (==)",
@@ -3255,7 +4451,10 @@
     },
     {
      "main": "Content equality",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "equals method"
+     ]
     },
     {
      "main": "Null reference",
@@ -3263,11 +4462,17 @@
     },
     {
      "main": "Immutable object",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Immutable"
+     ]
     },
     {
      "main": "Mutable object",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Mutable"
+     ]
     },
     {
      "main": "Shallow copy",
@@ -3275,7 +4480,10 @@
     },
     {
      "main": "Deep copy",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Deep copying"
+     ]
     },
     {
      "main": "Pass by value of references",
@@ -3283,7 +4491,10 @@
     },
     {
      "main": "Stack memory",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Stack"
+     ]
     },
     {
      "main": "Dangling reference",
@@ -3315,7 +4526,10 @@
     },
     {
      "main": "Immutable",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Immutability"
+     ]
     },
     {
      "main": "Double",
@@ -3331,15 +4545,24 @@
     },
     {
      "main": "final keyword",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "final"
+     ]
     },
     {
      "main": "Wrapper classes",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Wrapper class"
+     ]
     },
     {
      "main": "String pool",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "String constant pool"
+     ]
     },
     {
      "main": "LocalDate",
@@ -3355,15 +4578,24 @@
     },
     {
      "main": "Records",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Record"
+     ]
     },
     {
      "main": "Defensive copy",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Defensive copying"
+     ]
     },
     {
      "main": "Unmodifiable list",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "List.of"
+     ]
     },
     {
      "main": "Constant",
@@ -3387,15 +4619,26 @@
    "answers": [
     {
      "main": "Methods and control structures",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Methods",
+      "Control structures"
+     ]
     },
     {
      "main": "Class design",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Class"
+     ]
     },
     {
      "main": "Array or ArrayList",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "ArrayList",
+      "Array"
+     ]
     },
     {
      "main": "2D array",
@@ -3423,7 +4666,11 @@
     },
     {
      "main": "Partial credit rubric",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Rubric",
+      "Scoring guidelines"
+     ]
     },
     {
      "main": "Helper methods",
@@ -3431,7 +4678,10 @@
     },
     {
      "main": "Do not destroy persistent data",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Persistent data"
+     ]
     },
     {
      "main": "Return statement",
@@ -3447,7 +4697,10 @@
     },
     {
      "main": "Canonical solution",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Sample solution"
+     ]
     },
     {
      "main": "Method header given",
@@ -3556,7 +4809,10 @@
     },
     {
      "main": "Ken Thompson",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Kenneth Thompson"
+     ]
     },
     {
      "main": "Edsger Dijkstra",
@@ -3620,12 +4876,17 @@
     },
     {
      "main": "Guido van Rossum",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Van Rossum",
+      "Guido"
+     ]
     },
     {
      "main": "Steve Wozniak",
      "aliases": [
-      "Wozniak"
+      "Wozniak",
+      "Woz"
      ],
      "p": 0.00039
     }
@@ -3647,11 +4908,17 @@
     },
     {
      "main": "Python",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Python 3"
+     ]
     },
     {
      "main": "JavaScript",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "JS"
+     ]
     },
     {
      "main": "C++",
@@ -3714,7 +4981,10 @@
     },
     {
      "main": "Go",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Golang"
+     ]
     },
     {
      "main": "Scala",
@@ -3730,11 +5000,18 @@
     },
     {
      "main": "Assembly",
-     "p": 0.00064
+     "p": 0.00064,
+     "aliases": [
+      "Assembly language",
+      "ASM"
+     ]
     },
     {
      "main": "BASIC",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Visual Basic"
+     ]
     },
     {
      "main": "R",
@@ -3762,7 +5039,10 @@
     },
     {
      "main": "TypeScript",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "TS"
+     ]
     }
    ],
    "decoys": [
@@ -3783,7 +5063,10 @@
     },
     {
      "main": "Decimal",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Base 10"
+     ]
     },
     {
      "main": "Hexadecimal",
@@ -3799,7 +5082,10 @@
     },
     {
      "main": "Octal",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Base 8"
+     ]
     },
     {
      "main": "Base 2",
@@ -3807,7 +5093,10 @@
     },
     {
      "main": "Base 16",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Hex"
+     ]
     },
     {
      "main": "Two's complement",
@@ -3815,15 +5104,24 @@
     },
     {
      "main": "Overflow",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Integer overflow"
+     ]
     },
     {
      "main": "Most significant bit",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "MSB"
+     ]
     },
     {
      "main": "Least significant bit",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "LSB"
+     ]
     },
     {
      "main": "Nibble",
@@ -3835,11 +5133,17 @@
     },
     {
      "main": "Unicode",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "UTF-8"
+     ]
     },
     {
      "main": "Floating point",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Float"
+     ]
     },
     {
      "main": "Sign bit",
@@ -3855,7 +5159,10 @@
     },
     {
      "main": "Bit shift",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Shift"
+     ]
     },
     {
      "main": "Integer.toBinaryString",
@@ -3863,7 +5170,10 @@
     },
     {
      "main": "Kilobyte",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "KB"
+     ]
     },
     {
      "main": "Round-off error",
@@ -3895,11 +5205,17 @@
     },
     {
      "main": "Stack",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Stacks"
+     ]
     },
     {
      "main": "Queue",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Queues"
+     ]
     },
     {
      "main": "Linked list",
@@ -3914,11 +5230,17 @@
     },
     {
      "main": "Tree",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Trees"
+     ]
     },
     {
      "main": "Set",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Sets"
+     ]
     },
     {
      "main": "2D array",
@@ -3926,19 +5248,31 @@
     },
     {
      "main": "Binary search tree",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "BST"
+     ]
     },
     {
      "main": "Heap",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Binary heap"
+     ]
     },
     {
      "main": "Graph",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Graphs"
+     ]
     },
     {
      "main": "Deque",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Double-ended queue"
+     ]
     },
     {
      "main": "Priority queue",
@@ -3950,7 +5284,10 @@
     },
     {
      "main": "Trie",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Prefix tree"
+     ]
     },
     {
      "main": "HashSet",
@@ -3962,7 +5299,10 @@
     },
     {
      "main": "Circular buffer",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Ring buffer"
+     ]
     },
     {
      "main": "Adjacency matrix",
@@ -4094,11 +5434,18 @@
    "answers": [
     {
      "main": "Condition never false",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Condition always true"
+     ]
     },
     {
      "main": "Forgetting to update the loop variable",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Not updating the loop variable",
+      "No increment"
+     ]
     },
     {
      "main": "while(true)",
@@ -4110,11 +5457,17 @@
     },
     {
      "main": "Decrementing instead of incrementing",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Wrong direction"
+     ]
     },
     {
      "main": "Semicolon after while",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Semicolon after the loop header"
+     ]
     },
     {
      "main": "Resetting the counter inside the loop",
@@ -4126,7 +5479,10 @@
     },
     {
      "main": "Floating-point equality check",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Comparing doubles with =="
+     ]
     },
     {
      "main": "Using != with a step that skips the end",
@@ -4146,7 +5502,10 @@
     },
     {
      "main": "Recursion without base case",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "No base case"
+     ]
     },
     {
      "main": "Sentinel never entered",
@@ -4170,7 +5529,10 @@
    "answers": [
     {
      "main": "De Morgan's laws",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "De Morgan"
+     ]
     },
     {
      "main": "Truth table",
@@ -4190,39 +5552,66 @@
     },
     {
      "main": "Double negation",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Double negative"
+     ]
     },
     {
      "main": "Commutative law",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Commutative"
+     ]
     },
     {
      "main": "Associative law",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Associative"
+     ]
     },
     {
      "main": "Distributive law",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Distributive"
+     ]
     },
     {
      "main": "Short-circuit",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Short circuit evaluation"
+     ]
     },
     {
      "main": "Absorption law",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Absorption"
+     ]
     },
     {
      "main": "Idempotent law",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Idempotence"
+     ]
     },
     {
      "main": "Identity law",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Identity"
+     ]
     },
     {
      "main": "Complement law",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Complement"
+     ]
     },
     {
      "main": "Exclusive or",
@@ -4241,7 +5630,10 @@
     },
     {
      "main": "Equivalent expressions",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Logical equivalence"
+     ]
     },
     {
      "main": "NAND",
@@ -4265,15 +5657,25 @@
    "answers": [
     {
      "main": "Comments",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Commenting"
+     ]
     },
     {
      "main": "Meaningful variable names",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Descriptive names",
+      "Good names"
+     ]
     },
     {
      "main": "Indentation",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Indenting"
+     ]
     },
     {
      "main": "Encapsulation",
@@ -4281,11 +5683,17 @@
     },
     {
      "main": "Code reuse",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Reusability"
+     ]
     },
     {
      "main": "Modularity",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Modular code"
+     ]
     },
     {
      "main": "DRY",
@@ -4300,11 +5708,18 @@
     },
     {
      "main": "Helper methods",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Helper method"
+     ]
     },
     {
      "main": "Single responsibility principle",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "SRP",
+      "Single responsibility"
+     ]
     },
     {
      "main": "Information hiding",
@@ -4312,7 +5727,10 @@
     },
     {
      "main": "Low coupling",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Loose coupling"
+     ]
     },
     {
      "main": "High cohesion",
@@ -4320,11 +5738,18 @@
     },
     {
      "main": "Magic numbers avoided",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "No magic numbers",
+      "Avoid magic numbers"
+     ]
     },
     {
      "main": "Consistent naming",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Naming conventions"
+     ]
     },
     {
      "main": "Javadoc",
@@ -4336,7 +5761,10 @@
     },
     {
      "main": "Defensive programming",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Input validation"
+     ]
     },
     {
      "main": "Refactoring",
@@ -4348,7 +5776,10 @@
     },
     {
      "main": "Testing edge cases",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Edge cases"
+     ]
     }
    ],
    "decoys": [
@@ -4364,11 +5795,17 @@
    "answers": [
     {
      "main": "Privacy",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Data privacy"
+     ]
     },
     {
      "main": "Hacking",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Hackers"
+     ]
     },
     {
      "main": "Cyberbullying",
@@ -4376,11 +5813,18 @@
     },
     {
      "main": "Copyright",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Copyright infringement"
+     ]
     },
     {
      "main": "Data security",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Cybersecurity",
+      "Security"
+     ]
     },
     {
      "main": "Digital divide",
@@ -4388,27 +5832,46 @@
     },
     {
      "main": "Algorithmic bias",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Bias",
+      "AI bias"
+     ]
     },
     {
      "main": "Piracy",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Software piracy"
+     ]
     },
     {
      "main": "Intellectual property",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "IP"
+     ]
     },
     {
      "main": "Open source licensing",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Open source"
+     ]
     },
     {
      "main": "Surveillance",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Mass surveillance"
+     ]
     },
     {
      "main": "Accessibility",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Accessible design"
+     ]
     },
     {
      "main": "Net neutrality",
@@ -4420,15 +5883,26 @@
     },
     {
      "main": "Misinformation",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Fake news",
+      "Disinformation"
+     ]
     },
     {
      "main": "Automation and jobs",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Automation",
+      "Job loss"
+     ]
     },
     {
      "main": "Data breaches",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Data breach"
+     ]
     },
     {
      "main": "Phishing",
@@ -4444,7 +5918,10 @@
     },
     {
      "main": "Environmental impact of computing",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "E-waste"
+     ]
     }
    ],
    "decoys": [
@@ -4460,15 +5937,26 @@
    "answers": [
     {
      "main": "Compile",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Compiling",
+      "Compilation"
+     ]
     },
     {
      "main": "Run",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Running",
+      "Execute"
+     ]
     },
     {
      "main": "Source code",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Source"
+     ]
     },
     {
      "main": "Bytecode",
@@ -4476,7 +5964,10 @@
     },
     {
      "main": "javac",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Java compiler"
+     ]
     },
     {
      "main": "java command",
@@ -4492,15 +5983,24 @@
     },
     {
      "main": "JVM",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Java Virtual Machine"
+     ]
     },
     {
      "main": "Interpreter",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Interpreting"
+     ]
     },
     {
      "main": "Just-in-time compiler",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "JIT"
+     ]
     },
     {
      "main": "Class loader",
@@ -4512,11 +6012,17 @@
     },
     {
      "main": "Main method entry point",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "main method"
+     ]
     },
     {
      "main": "Command-line arguments",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "args"
+     ]
     },
     {
      "main": "Classpath",
@@ -4524,7 +6030,10 @@
     },
     {
      "main": "Garbage collector",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Garbage collection"
+     ]
     },
     {
      "main": "Heap",
@@ -4532,11 +6041,17 @@
     },
     {
      "main": "Stack frame",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Call stack"
+     ]
     },
     {
      "main": "Runtime environment",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "JRE"
+     ]
     }
    ],
    "decoys": [
@@ -4588,7 +6103,10 @@
     },
     {
      "main": "method call",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Method calls"
+     ]
     },
     {
      "main": "try",
@@ -4608,7 +6126,10 @@
     },
     {
      "main": "Ternary operator",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Conditional operator"
+     ]
     },
     {
      "main": "Recursion",
@@ -4616,7 +6137,10 @@
     },
     {
      "main": "Labeled break",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Labelled break"
+     ]
     },
     {
      "main": "yield",
@@ -4624,7 +6148,10 @@
     },
     {
      "main": "Enhanced for",
-     "p": 0.0007
+     "p": 0.0007,
+     "aliases": [
+      "For each"
+     ]
     },
     {
      "main": "Exception propagation",
@@ -4645,28 +6172,39 @@
     {
      "main": "Integer division",
      "aliases": [
-      "7 / 2 is 3"
+      "7 / 2 is 3",
+      "Int division"
      ],
      "p": 0.21
     },
     {
      "main": "Modulus",
      "aliases": [
-      "remainder"
+      "remainder",
+      "Mod"
      ],
      "p": 0.18
     },
     {
      "main": "Round-off error",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Rounding error"
+     ]
     },
     {
      "main": "Overflow",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Integer overflow"
+     ]
     },
     {
      "main": "Casting truncates",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Truncation"
+     ]
     },
     {
      "main": "1 / 3 is 0",
@@ -4675,21 +6213,32 @@
     {
      "main": "Double precision error",
      "aliases": [
-      "0.1 + 0.2"
+      "0.1 + 0.2",
+      "Floating-point error",
+      "Floating point imprecision"
      ],
      "p": 0.039
     },
     {
      "main": "Divide by zero exception",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Division by zero"
+     ]
     },
     {
      "main": "Integer overflow wraps negative",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Wraparound"
+     ]
     },
     {
      "main": "Dividing double by zero gives Infinity",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Infinity"
+     ]
     },
     {
      "main": "NaN",
@@ -4705,19 +6254,31 @@
     },
     {
      "main": "Negative modulus",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Negative remainder"
+     ]
     },
     {
      "main": "Char arithmetic",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Character arithmetic"
+     ]
     },
     {
      "main": "String concatenation of numbers",
-     "p": 0.00094
+     "p": 0.00094,
+     "aliases": [
+      "String concatenation"
+     ]
     },
     {
      "main": "Precedence errors",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Order of operations"
+     ]
     }
    ],
    "decoys": [
@@ -4745,11 +6306,17 @@
     },
     {
      "main": "abstract method",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Abstract methods"
+     ]
     },
     {
      "main": "Comparable",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Comparable interface"
+     ]
     },
     {
      "main": "compareTo",
@@ -4761,23 +6328,38 @@
     },
     {
      "main": "Contract",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Interface contract"
+     ]
     },
     {
      "main": "List interface",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "List"
+     ]
     },
     {
      "main": "Default method",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Default methods"
+     ]
     },
     {
      "main": "Functional interface",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Functional interfaces"
+     ]
     },
     {
      "main": "Concrete class",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Concrete"
+     ]
     },
     {
      "main": "Cannot instantiate an abstract class",
@@ -4785,7 +6367,10 @@
     },
     {
      "main": "Multiple interfaces",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Implementing multiple interfaces"
+     ]
     },
     {
      "main": "Comparator",
@@ -4817,7 +6402,10 @@
    "answers": [
     {
      "main": "for loop",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "For"
+     ]
     },
     {
      "main": "Enhanced for loop",
@@ -4828,11 +6416,17 @@
     },
     {
      "main": "while loop",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "While"
+     ]
     },
     {
      "main": "Index",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Indexing"
+     ]
     },
     {
      "main": "Iterator",
@@ -4840,7 +6434,10 @@
     },
     {
      "main": "Nested loops",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Nested loop"
+     ]
     },
     {
      "main": "Recursion",
@@ -4848,19 +6445,32 @@
     },
     {
      "main": "Reverse traversal",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Backwards traversal",
+      "Reverse"
+     ]
     },
     {
      "main": "Row-major traversal",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Row major"
+     ]
     },
     {
      "main": "Column-major traversal",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Column major"
+     ]
     },
     {
      "main": "Two-pointer technique",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Two pointers"
+     ]
     },
     {
      "main": "Skip every other element",
@@ -4880,11 +6490,19 @@
     },
     {
      "main": "Depth-first",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "DFS",
+      "Depth-first search"
+     ]
     },
     {
      "main": "Breadth-first",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "BFS",
+      "Breadth-first search"
+     ]
     },
     {
      "main": "Sliding window",
@@ -4968,7 +6586,10 @@
     },
     {
      "main": "Die",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Dice"
+     ]
     },
     {
      "main": "Coin",
@@ -5016,7 +6637,10 @@
     },
     {
      "main": "TicTacToe board",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Tic-tac-toe"
+     ]
     }
    ],
    "decoys": [
