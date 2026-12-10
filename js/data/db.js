@@ -113,11 +113,20 @@ window.B = window.B || {};
     // Everything saved, as one object (a future "sync" or "move to a new device")
     exportAll() {
       const out = {};
-      try { for (const k of Object.keys(localStorage)) if (k.startsWith("birdi:v1:")) out[k.slice(9)] = JSON.parse(localStorage.getItem(k)); } catch { /* storage blocked */ }
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith("birdi:v1:")) out[k.slice(9)] = JSON.parse(localStorage.getItem(k));
+        }
+      } catch { /* storage blocked */ }
       return out;
     },
     resetAll() {
-      try { for (const k of Object.keys(localStorage)) if (k.startsWith("birdi:")) localStorage.removeItem(k); } catch { /* storage blocked */ }
+      try {
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+        for (const k of keys) if (k && k.startsWith("birdi:")) localStorage.removeItem(k);
+      } catch { /* storage blocked */ }
     },
   };
 

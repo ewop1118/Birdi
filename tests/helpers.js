@@ -8,7 +8,7 @@ function browser(files) {
   const mem = {};
   const ctx = {
     console, Intl, Date, Math, JSON, Promise, setTimeout, clearTimeout, URL,
-    localStorage: { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } },
+    localStorage: { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; }, key: (i) => Object.keys(mem)[i] ?? null, get length() { return Object.keys(mem).length; } },
     fetch: async (url) => {
       const file = path.join(ROOT, String(url).split("?")[0]);
       try { const txt = fs.readFileSync(file, "utf8"); return { ok: true, status: 200, json: async () => JSON.parse(txt) }; }
