@@ -11,27 +11,49 @@
    "answers": [
     {
      "main": "Limit",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Limits"
+     ]
     },
     {
      "main": "One-sided limit",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "One sided limits"
+     ]
     },
     {
      "main": "Left-hand limit",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Left limit",
+      "Limit from the left"
+     ]
     },
     {
      "main": "Right-hand limit",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Right limit",
+      "Limit from the right"
+     ]
     },
     {
      "main": "Factoring",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Factor and cancel",
+      "Factoring and canceling"
+     ]
     },
     {
      "main": "Limit at infinity",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Limits at infinity",
+      "End behavior limit"
+     ]
     },
     {
      "main": "Infinite limit",
@@ -40,7 +62,9 @@
     {
      "main": "Squeeze theorem",
      "aliases": [
-      "sandwich theorem"
+      "sandwich theorem",
+      "Squeeze",
+      "Pinching theorem"
      ],
      "p": 0.033
     },
@@ -48,17 +72,27 @@
      "main": "L'Hôpital's rule",
      "aliases": [
       "L'Hopital's rule",
-      "L'Hospital's rule"
+      "L'Hospital's rule",
+      "L'Hopital"
      ],
      "p": 0.029
     },
     {
      "main": "Direct substitution",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Plug in",
+      "Plugging in",
+      "Substitution"
+     ]
     },
     {
      "main": "Rationalizing",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Rationalize",
+      "Multiply by the conjugate"
+     ]
     },
     {
      "main": "Indeterminate form",
@@ -75,7 +109,8 @@
     {
      "main": "Epsilon-delta definition",
      "aliases": [
-      "epsilon delta"
+      "epsilon delta",
+      "Formal definition of a limit"
      ],
      "p": 0.0014
     },
@@ -85,23 +120,40 @@
     },
     {
      "main": "Common denominator",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Combine fractions"
+     ]
     },
     {
      "main": "Dividing by the highest power",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Divide by highest power"
+     ]
     },
     {
      "main": "Limit of sin x over x",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "sin x / x"
+     ]
     },
     {
      "main": "Graphical estimation",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Graphing",
+      "Using a graph"
+     ]
     },
     {
      "main": "Table of values",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Table",
+      "Numerical approach"
+     ]
     },
     {
      "main": "Horizontal asymptote",
@@ -126,7 +178,8 @@
     {
      "main": "0/0",
      "aliases": [
-      "zero over zero"
+      "zero over zero",
+      "Zero divided by zero"
      ],
      "p": 0.33
     },
@@ -135,7 +188,8 @@
      "aliases": [
       "inf/inf",
       "infinity/infinity",
-      "inf over inf"
+      "inf over inf",
+      "∞/∞"
      ],
      "p": 0.29
     },
@@ -145,14 +199,16 @@
       "0*infinity",
       "0 x infinity",
       "0*inf",
-      "0 times inf"
+      "0 times inf",
+      "0·∞"
      ],
      "p": 0.08
     },
     {
      "main": "Infinity minus infinity",
      "aliases": [
-      "infinity take away infinity"
+      "infinity take away infinity",
+      "∞ - ∞"
      ],
      "p": 0.071
     },
@@ -163,7 +219,8 @@
       "1^infinity",
       "1^inf",
       "one to the infinity power",
-      "1 to the infinity power"
+      "1 to the infinity power",
+      "1^∞"
      ],
      "p": 0.063
     },
@@ -217,7 +274,10 @@
    "answers": [
     {
      "main": "Continuous",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Continuity"
+     ]
     },
     {
      "main": "Discontinuity",
@@ -225,11 +285,18 @@
     },
     {
      "main": "Hole",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Holes",
+      "Removable"
+     ]
     },
     {
      "main": "Jump",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Jumps"
+     ]
     },
     {
      "main": "Removable discontinuity",
@@ -237,19 +304,31 @@
     },
     {
      "main": "Jump discontinuity",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Jump discontinuities"
+     ]
     },
     {
      "main": "Infinite discontinuity",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Asymptotic discontinuity"
+     ]
     },
     {
      "main": "Vertical asymptote",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "VA"
+     ]
     },
     {
      "main": "Essential discontinuity",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Nonremovable discontinuity"
+     ]
     },
     {
      "main": "Oscillating discontinuity",
@@ -257,15 +336,24 @@
     },
     {
      "main": "Point discontinuity",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Point"
+     ]
     },
     {
      "main": "Continuity on an interval",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Continuous on an interval"
+     ]
     },
     {
      "main": "Three-part definition of continuity",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Definition of continuity"
+     ]
     },
     {
      "main": "Piecewise function",
@@ -273,11 +361,17 @@
     },
     {
      "main": "Continuous from the left",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Left continuous"
+     ]
     },
     {
      "main": "Continuous from the right",
-     "p": 0.00094
+     "p": 0.00094,
+     "aliases": [
+      "Right continuous"
+     ]
     },
     {
      "main": "Extended function",
@@ -298,7 +392,9 @@
     {
      "main": "Fundamental Theorem of Calculus",
      "aliases": [
-      "FTC"
+      "FTC",
+      "Fundamental theorem",
+      "FTOC"
      ],
      "p": 0.24
     },
@@ -325,38 +421,64 @@
     },
     {
      "main": "Rolle's theorem",
-     "p": 0.052
+     "p": 0.052,
+     "aliases": [
+      "Rolle"
+     ]
     },
     {
      "main": "Squeeze theorem",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Sandwich theorem"
+     ]
     },
     {
      "main": "L'Hôpital's rule",
      "aliases": [
-      "L'Hopital's rule"
+      "L'Hopital's rule",
+      "L'Hospital's rule",
+      "LHopital"
      ],
      "p": 0.041
     },
     {
      "main": "Second Fundamental Theorem of Calculus",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Second FTC",
+      "FTC 2",
+      "FTC part 2"
+     ]
     },
     {
      "main": "Mean Value Theorem for integrals",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "MVT for integrals"
+     ]
     },
     {
      "main": "Taylor's theorem",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Taylor theorem"
+     ]
     },
     {
      "main": "Lagrange error bound",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Lagrange remainder",
+      "Lagrange error"
+     ]
     },
     {
      "main": "Alternating series estimation theorem",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Alternating series error bound"
+     ]
     },
     {
      "main": "Chain rule",
@@ -376,11 +498,18 @@
     },
     {
      "main": "Divergence theorem",
-     "p": 0.00084
+     "p": 0.00084,
+     "aliases": [
+      "Gauss's theorem"
+     ]
     },
     {
      "main": "Cauchy's mean value theorem",
-     "p": 0.00073
+     "p": 0.00073,
+     "aliases": [
+      "Cauchy mean value theorem",
+      "Extended mean value theorem"
+     ]
     },
     {
      "main": "Darboux's theorem",
@@ -400,19 +529,32 @@
    "answers": [
     {
      "main": "Power rule",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Power"
+     ]
     },
     {
      "main": "Product rule",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Product"
+     ]
     },
     {
      "main": "Quotient rule",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Quotient",
+      "Low d-high minus high d-low"
+     ]
     },
     {
      "main": "Chain rule",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Chain"
+     ]
     },
     {
      "main": "Constant rule",
@@ -420,19 +562,31 @@
     },
     {
      "main": "Sum rule",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Sum and difference rule"
+     ]
     },
     {
      "main": "Constant multiple rule",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Constant multiple"
+     ]
     },
     {
      "main": "Implicit differentiation",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Implicit"
+     ]
     },
     {
      "main": "Logarithmic differentiation",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Log differentiation"
+     ]
     },
     {
      "main": "Difference rule",
@@ -440,7 +594,10 @@
     },
     {
      "main": "Inverse function derivative",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Derivative of an inverse"
+     ]
     },
     {
      "main": "Reciprocal rule",
@@ -456,7 +613,10 @@
     },
     {
      "main": "Derivative of inverse trig functions",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Inverse trig derivatives"
+     ]
     }
    ],
    "decoys": [
@@ -472,86 +632,159 @@
    "answers": [
     {
      "main": "sin x",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "sine",
+      "sin"
+     ]
     },
     {
      "main": "cos x",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "cosine",
+      "cos"
+     ]
     },
     {
      "main": "e^x",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "e to the x",
+      "exponential function"
+     ]
     },
     {
      "main": "ln x",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "natural log",
+      "ln"
+     ]
     },
     {
      "main": "x squared",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "x^2"
+     ]
     },
     {
      "main": "tan x",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "tangent",
+      "tan"
+     ]
     },
     {
      "main": "sec x",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "secant",
+      "sec"
+     ]
     },
     {
      "main": "csc x",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "cosecant",
+      "csc"
+     ]
     },
     {
      "main": "cot x",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "cotangent",
+      "cot"
+     ]
     },
     {
      "main": "a^x",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "a to the x"
+     ]
     },
     {
      "main": "log base a of x",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "log_a x"
+     ]
     },
     {
      "main": "arcsin x",
      "aliases": [
-      "inverse sine"
+      "inverse sine",
+      "sin^-1 x",
+      "arcsine"
      ],
      "p": 0.0021
     },
     {
      "main": "arccos x",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "cos^-1 x",
+      "inverse cosine",
+      "arccosine"
+     ]
     },
     {
      "main": "arctan x",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "tan^-1 x",
+      "inverse tangent",
+      "arctangent"
+     ]
     },
     {
      "main": "arcsec x",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "inverse secant"
+     ]
     },
     {
      "main": "sinh x",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "hyperbolic sine"
+     ]
     },
     {
      "main": "cosh x",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "hyperbolic cosine"
+     ]
     },
     {
      "main": "Square root of x",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "sqrt x",
+      "root x"
+     ]
     },
     {
      "main": "1/x",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "one over x",
+      "x^-1"
+     ]
     },
     {
      "main": "x^n",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "x to the n"
+     ]
     },
     {
      "main": "e^(kx)",
@@ -572,13 +805,18 @@
     {
      "main": "f prime of x",
      "aliases": [
-      "f'(x)"
+      "f'(x)",
+      "f prime",
+      "f'"
      ],
      "p": 0.24
     },
     {
      "main": "dy/dx",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "dy over dx"
+     ]
     },
     {
      "main": "y prime",
@@ -589,15 +827,24 @@
     },
     {
      "main": "d/dx",
-     "p": 0.059
+     "p": 0.059,
+     "aliases": [
+      "d over dx"
+     ]
     },
     {
      "main": "Leibniz notation",
-     "p": 0.052
+     "p": 0.052,
+     "aliases": [
+      "Leibniz"
+     ]
     },
     {
      "main": "Lagrange notation",
-     "p": 0.047
+     "p": 0.047,
+     "aliases": [
+      "Lagrange's notation"
+     ]
     },
     {
      "main": "Second derivative",
@@ -605,15 +852,26 @@
     },
     {
      "main": "Newton's dot notation",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Dot notation",
+      "Newton notation"
+     ]
     },
     {
      "main": "Euler's D notation",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "D notation",
+      "Dx"
+     ]
     },
     {
      "main": "f double prime",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "f'' of x"
+     ]
     },
     {
      "main": "d2y/dx2",
@@ -633,7 +891,10 @@
     },
     {
      "main": "Difference quotient",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Limit definition of the derivative"
+     ]
     }
    ],
    "decoys": [
@@ -649,27 +910,47 @@
    "answers": [
     {
      "main": "Slope",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Slope of the tangent line"
+     ]
     },
     {
      "main": "Increasing",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Where it increases"
+     ]
     },
     {
      "main": "Decreasing",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Where it decreases"
+     ]
     },
     {
      "main": "Maximum",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Max",
+      "Maxima"
+     ]
     },
     {
      "main": "Minimum",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Min",
+      "Minima"
+     ]
     },
     {
      "main": "Concave up",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Concavity"
+     ]
     },
     {
      "main": "Concave down",
@@ -677,33 +958,53 @@
     },
     {
      "main": "Inflection point",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Point of inflection",
+      "Inflection"
+     ]
     },
     {
      "main": "Critical point",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Critical points",
+      "Critical number"
+     ]
     },
     {
      "main": "Relative maximum",
      "aliases": [
-      "local maximum"
+      "local maximum",
+      "Local max",
+      "Relative max"
      ],
      "p": 0.026
     },
     {
      "main": "Relative minimum",
      "aliases": [
-      "local minimum"
+      "local minimum",
+      "Local min",
+      "Relative min"
      ],
      "p": 0.023
     },
     {
      "main": "Absolute maximum",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Absolute max",
+      "Global maximum"
+     ]
     },
     {
      "main": "Absolute minimum",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Absolute min",
+      "Global minimum"
+     ]
     },
     {
      "main": "Stationary point",
@@ -711,11 +1012,17 @@
     },
     {
      "main": "Horizontal tangent",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Horizontal tangent line"
+     ]
     },
     {
      "main": "Vertical tangent",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Vertical tangent line"
+     ]
     },
     {
      "main": "Cusp",
@@ -735,7 +1042,10 @@
     },
     {
      "main": "Candidates test",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Closed interval method"
+     ]
     },
     {
      "main": "Sign chart",
@@ -759,11 +1069,17 @@
    "answers": [
     {
      "main": "Corner",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Corners"
+     ]
     },
     {
      "main": "Cusp",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Cusps"
+     ]
     },
     {
      "main": "Discontinuity",
@@ -771,7 +1087,10 @@
     },
     {
      "main": "Vertical tangent",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Vertical tangent line"
+     ]
     },
     {
      "main": "Jump",
@@ -783,7 +1102,12 @@
     },
     {
      "main": "Absolute value vertex",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Absolute value",
+      "x",
+      "at zero"
+     ]
     },
     {
      "main": "Sharp point",
@@ -791,7 +1115,10 @@
     },
     {
      "main": "Endpoint",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Endpoints"
+     ]
     },
     {
      "main": "Infinite discontinuity",
@@ -815,11 +1142,17 @@
     },
     {
      "main": "Square root at zero",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "sqrt x at zero"
+     ]
     },
     {
      "main": "Cube root at zero",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Cube root of x"
+     ]
     },
     {
      "main": "x^(2/3) at zero",
@@ -851,20 +1184,32 @@
     },
     {
      "main": "Optimization",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Optimizing",
+      "Maximizing and minimizing"
+     ]
     },
     {
      "main": "Related rates",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Related rate"
+     ]
     },
     {
      "main": "Tangent line",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Tangent line equation"
+     ]
     },
     {
      "main": "Linear approximation",
      "aliases": [
-      "linearization"
+      "linearization",
+      "Tangent line approximation",
+      "Local linearization"
      ],
      "p": 0.042
     },
@@ -874,15 +1219,24 @@
     },
     {
      "main": "Rate of change",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Instantaneous rate of change"
+     ]
     },
     {
      "main": "Newton's method",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Newton-Raphson method"
+     ]
     },
     {
      "main": "Curve sketching",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Graphing"
+     ]
     },
     {
      "main": "Marginal revenue",
@@ -902,11 +1256,17 @@
     },
     {
      "main": "Differentials",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Differential"
+     ]
     },
     {
      "main": "Mean Value Theorem",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "MVT"
+     ]
     },
     {
      "main": "Rolle's theorem",
@@ -914,7 +1274,10 @@
     },
     {
      "main": "Normal line",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Normal"
+     ]
     },
     {
      "main": "Implicit curves",
@@ -947,86 +1310,145 @@
     {
      "main": "Ladder sliding down a wall",
      "aliases": [
-      "sliding ladder"
+      "sliding ladder",
+      "Ladder",
+      "Ladder problem"
      ],
      "p": 0.23
     },
     {
      "main": "Balloon inflating",
      "aliases": [
-      "expanding balloon"
+      "expanding balloon",
+      "Balloon",
+      "Inflating balloon"
      ],
      "p": 0.2
     },
     {
      "main": "Cone filling with water",
      "aliases": [
-      "water tank"
+      "water tank",
+      "Filling cone",
+      "Conical tank"
      ],
      "p": 0.17
     },
     {
      "main": "Shadow of a person walking",
-     "p": 0.056
+     "p": 0.056,
+     "aliases": [
+      "Shadow problem",
+      "Shadow"
+     ]
     },
     {
      "main": "Expanding circle",
      "aliases": [
-      "ripple in a pond"
+      "ripple in a pond",
+      "Ripple",
+      "Expanding ripple"
      ],
      "p": 0.05
     },
     {
      "main": "Two cars moving apart",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Two cars",
+      "Cars moving apart"
+     ]
     },
     {
      "main": "Draining cone",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Draining tank",
+      "Leaking cone"
+     ]
     },
     {
      "main": "Kite string",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Kite"
+     ]
     },
     {
      "main": "Airplane passing over a radar station",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Plane and radar",
+      "Airplane"
+     ]
     },
     {
      "main": "Spotlight on a wall",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Spotlight"
+     ]
     },
     {
      "main": "Baseball diamond runner",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Baseball diamond",
+      "Baseball runner"
+     ]
     },
     {
      "main": "Sand pile cone",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Sand pile",
+      "Conical sand pile"
+     ]
     },
     {
      "main": "Trough filling",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Trough"
+     ]
     },
     {
      "main": "Boat pulled to a dock",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Boat and dock",
+      "Boat"
+     ]
     },
     {
      "main": "Angle of elevation of a rocket",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Rocket launch",
+      "Rocket"
+     ]
     },
     {
      "main": "Melting snowball",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Snowball"
+     ]
     },
     {
      "main": "Cylinder being filled",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Filling cylinder"
+     ]
     },
     {
      "main": "Searchlight rotating",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Rotating searchlight",
+      "Lighthouse beam"
+     ]
     }
    ],
    "decoys": [
@@ -1043,39 +1465,58 @@
     {
      "main": "Box with maximum volume",
      "aliases": [
-      "open box"
+      "open box",
+      "Box problem",
+      "Maximum volume box"
      ],
      "p": 0.21
     },
     {
      "main": "Fence with maximum area",
      "aliases": [
-      "fencing"
+      "fencing",
+      "Fence problem",
+      "Maximum area fence"
      ],
      "p": 0.18
     },
     {
      "main": "Minimum cost",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Minimizing cost"
+     ]
     },
     {
      "main": "Maximum profit",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Maximizing profit"
+     ]
     },
     {
      "main": "Can with minimum surface area",
      "aliases": [
-      "soda can"
+      "soda can",
+      "Can problem",
+      "Tin can"
      ],
      "p": 0.05
     },
     {
      "main": "Closest point on a curve",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Closest point",
+      "Minimum distance"
+     ]
     },
     {
      "main": "Rectangle inscribed in a semicircle",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Inscribed rectangle"
+     ]
     },
     {
      "main": "Window problem",
@@ -1083,27 +1524,47 @@
     },
     {
      "main": "Norman window",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Norman window problem"
+     ]
     },
     {
      "main": "Shortest path across a river",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "River crossing"
+     ]
     },
     {
      "main": "Light refraction Snell's law",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Snell's law",
+      "Refraction"
+     ]
     },
     {
      "main": "Poster with margins",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Poster problem"
+     ]
     },
     {
      "main": "Cylinder inscribed in a cone",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Inscribed cylinder"
+     ]
     },
     {
      "main": "Wire cut into a square and circle",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Wire problem",
+      "Cut wire"
+     ]
     },
     {
      "main": "Maximum light from a window",
@@ -1115,11 +1576,17 @@
     },
     {
      "main": "Pipeline cost",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Pipeline problem"
+     ]
     },
     {
      "main": "Rain gutter cross-section",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Rain gutter"
+     ]
     }
    ],
    "decoys": [
@@ -1135,15 +1602,25 @@
    "answers": [
     {
      "main": "Integral",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Integrals",
+      "Integration"
+     ]
     },
     {
      "main": "Antiderivative",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Primitive"
+     ]
     },
     {
      "main": "Area under the curve",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Area under a curve"
+     ]
     },
     {
      "main": "Definite integral",
@@ -1156,18 +1633,23 @@
     {
      "main": "Constant of integration",
      "aliases": [
-      "+C"
+      "+C",
+      "C"
      ],
      "p": 0.042
     },
     {
      "main": "Riemann sum",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Riemann sums"
+     ]
     },
     {
      "main": "Limits of integration",
      "aliases": [
-      "bounds"
+      "bounds",
+      "Bounds of integration"
      ],
      "p": 0.034
     },
@@ -1177,19 +1659,31 @@
     },
     {
      "main": "Accumulation function",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Accumulation"
+     ]
     },
     {
      "main": "Upper limit",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Upper bound"
+     ]
     },
     {
      "main": "Lower limit",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Lower bound"
+     ]
     },
     {
      "main": "Dummy variable",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Variable of integration"
+     ]
     },
     {
      "main": "Net area",
@@ -1201,7 +1695,10 @@
     },
     {
      "main": "Improper integral",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Improper integrals"
+     ]
     },
     {
      "main": "Integrability",
@@ -1242,28 +1739,40 @@
     {
      "main": "Left Riemann sum",
      "aliases": [
-      "left endpoint"
+      "left endpoint",
+      "Left sum",
+      "LRAM",
+      "Left rectangles"
      ],
      "p": 0.21
     },
     {
      "main": "Right Riemann sum",
      "aliases": [
-      "right endpoint"
+      "right endpoint",
+      "Right sum",
+      "RRAM",
+      "Right rectangles"
      ],
      "p": 0.18
     },
     {
      "main": "Midpoint Riemann sum",
      "aliases": [
-      "midpoint"
+      "midpoint",
+      "Midpoint sum",
+      "MRAM",
+      "Midpoint rule"
      ],
      "p": 0.15
     },
     {
      "main": "Trapezoidal rule",
      "aliases": [
-      "trapezoids"
+      "trapezoids",
+      "Trapezoid rule",
+      "Trapezoidal sum",
+      "Trapezoid sum"
      ],
      "p": 0.13
     },
@@ -1281,7 +1790,10 @@
     },
     {
      "main": "Rectangles",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Rectangle method"
+     ]
     },
     {
      "main": "Overestimate",
@@ -1301,7 +1813,10 @@
     },
     {
      "main": "Sigma notation",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Summation notation"
+     ]
     },
     {
      "main": "Limit of a Riemann sum",
@@ -1309,7 +1824,11 @@
     },
     {
      "main": "Delta x",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Δx",
+      "Width of subinterval"
+     ]
     },
     {
      "main": "Partition",
@@ -1342,13 +1861,18 @@
     {
      "main": "U-substitution",
      "aliases": [
-      "substitution"
+      "substitution",
+      "U sub"
      ],
      "p": 0.24
     },
     {
      "main": "Integration by parts",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "By parts",
+      "IBP"
+     ]
     },
     {
      "main": "Power rule for integrals",
@@ -1356,18 +1880,25 @@
     },
     {
      "main": "Partial fractions",
-     "p": 0.059
+     "p": 0.059,
+     "aliases": [
+      "Partial fraction decomposition"
+     ]
     },
     {
      "main": "Trigonometric substitution",
      "aliases": [
-      "trig substitution"
+      "trig substitution",
+      "Trig sub"
      ],
      "p": 0.052
     },
     {
      "main": "Long division",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Polynomial long division"
+     ]
     },
     {
      "main": "Completing the square",
@@ -1375,19 +1906,32 @@
     },
     {
      "main": "Tabular integration",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Tabular method",
+      "DI method"
+     ]
     },
     {
      "main": "Trig identities",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Trigonometric identities"
+     ]
     },
     {
      "main": "Reverse chain rule",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Inverse chain rule"
+     ]
     },
     {
      "main": "LIATE",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "ILATE"
+     ]
     },
     {
      "main": "Improper integral limits",
@@ -1399,11 +1943,17 @@
     },
     {
      "main": "Reduction formula",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Reduction formulas"
+     ]
     },
     {
      "main": "Weierstrass substitution",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Tangent half-angle substitution"
+     ]
     },
     {
      "main": "Integration of inverse trig",
@@ -1431,42 +1981,62 @@
    "answers": [
     {
      "main": "Area between curves",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Area between two curves"
+     ]
     },
     {
      "main": "Volume",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Volumes"
+     ]
     },
     {
      "main": "Displacement",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Net distance"
+     ]
     },
     {
      "main": "Total distance",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Total distance traveled"
+     ]
     },
     {
      "main": "Average value",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Average value of a function"
+     ]
     },
     {
      "main": "Volume by disks",
      "aliases": [
-      "disk method"
+      "disk method",
+      "Disks",
+      "Disc method"
      ],
      "p": 0.042
     },
     {
      "main": "Volume by washers",
      "aliases": [
-      "washer method"
+      "washer method",
+      "Washers"
      ],
      "p": 0.038
     },
     {
      "main": "Volume by shells",
      "aliases": [
-      "shell method"
+      "shell method",
+      "Shells",
+      "Cylindrical shells"
      ],
      "p": 0.034
     },
@@ -1480,11 +2050,17 @@
     },
     {
      "main": "Volume with known cross sections",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Cross sections"
+     ]
     },
     {
      "main": "Surface area of revolution",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Surface area"
+     ]
     },
     {
      "main": "Work",
@@ -1496,7 +2072,10 @@
     },
     {
      "main": "Center of mass",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Centroid"
+     ]
     },
     {
      "main": "Total change",
@@ -1504,11 +2083,17 @@
     },
     {
      "main": "Net change theorem",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Net change"
+     ]
     },
     {
      "main": "Probability density",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Probability"
+     ]
     },
     {
      "main": "Consumer surplus",
@@ -1536,7 +2121,10 @@
    "answers": [
     {
      "main": "Square",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Squares"
+     ]
     },
     {
      "main": "Rectangle",
@@ -1544,7 +2132,11 @@
     },
     {
      "main": "Semicircle",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Semicircles",
+      "Half circle"
+     ]
     },
     {
      "main": "Triangle",
@@ -1552,11 +2144,17 @@
     },
     {
      "main": "Equilateral triangle",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Equilateral triangles"
+     ]
     },
     {
      "main": "Isosceles right triangle",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Isosceles right triangles"
+     ]
     },
     {
      "main": "Right triangle",
@@ -1576,7 +2174,10 @@
     },
     {
      "main": "Quarter circle",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Quarter circles"
+     ]
     },
     {
      "main": "Trapezoid",
@@ -1588,11 +2189,17 @@
     },
     {
      "main": "Regular hexagon",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Hexagon"
+     ]
     },
     {
      "main": "Half-ellipse",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Semi-ellipse"
+     ]
     },
     {
      "main": "Semi-annulus",
@@ -1612,15 +2219,25 @@
    "answers": [
     {
      "main": "Derivative of an integral is the integrand",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Derivative of the integral gives back the function"
+     ]
     },
     {
      "main": "Integral of a rate gives net change",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Integral of rate of change is net change"
+     ]
     },
     {
      "main": "F(b) - F(a)",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "F(b) minus F(a)",
+      "Evaluate antiderivative at endpoints"
+     ]
     },
     {
      "main": "Antiderivative",
@@ -1636,7 +2253,10 @@
     },
     {
      "main": "Chain rule with variable upper limit",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Chain rule with FTC"
+     ]
     },
     {
      "main": "Net change theorem",
@@ -1644,7 +2264,11 @@
     },
     {
      "main": "Connects differentiation and integration",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Derivatives and integrals are inverses",
+      "Differentiation and integration are inverse operations"
+     ]
     },
     {
      "main": "Variable bounds on both ends",
@@ -1664,11 +2288,19 @@
     },
     {
      "main": "Second FTC",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Second Fundamental Theorem",
+      "FTC part 2"
+     ]
     },
     {
      "main": "Evaluation theorem",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "First FTC",
+      "FTC part 1"
+     ]
     },
     {
      "main": "Existence of antiderivatives for continuous functions",
@@ -1688,19 +2320,33 @@
    "answers": [
     {
      "main": "Additivity",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Additive property",
+      "Additive interval property"
+     ]
     },
     {
      "main": "Reversing limits changes the sign",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Switching bounds changes the sign",
+      "Flip the limits"
+     ]
     },
     {
      "main": "Integral from a to a is zero",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Zero width interval"
+     ]
     },
     {
      "main": "Constant multiple",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Constant multiple rule"
+     ]
     },
     {
      "main": "Sum rule",
@@ -1708,15 +2354,24 @@
     },
     {
      "main": "Odd function integral over symmetric interval is zero",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Odd function symmetry"
+     ]
     },
     {
      "main": "Even function symmetry doubles",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Even function symmetry"
+     ]
     },
     {
      "main": "Comparison property",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Comparison"
+     ]
     },
     {
      "main": "Integral of f + g",
@@ -1732,7 +2387,10 @@
     },
     {
      "main": "Linearity",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Linear property"
+     ]
     },
     {
      "main": "Translation invariance",
@@ -1760,11 +2418,18 @@
    "answers": [
     {
      "main": "Separable",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Separable equation",
+      "Separable differential equation"
+     ]
     },
     {
      "main": "Slope field",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Slope fields"
+     ]
     },
     {
      "main": "Exponential growth",
@@ -1792,7 +2457,10 @@
     },
     {
      "main": "Euler's method",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Euler method"
+     ]
     },
     {
      "main": "Logistic growth",
@@ -1804,11 +2472,17 @@
     },
     {
      "main": "Newton's law of cooling",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Law of cooling"
+     ]
     },
     {
      "main": "First-order linear",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Linear first order"
+     ]
     },
     {
      "main": "Integrating factor",
@@ -1820,11 +2494,17 @@
     },
     {
      "main": "Second-order",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Second order differential equation"
+     ]
     },
     {
      "main": "Equilibrium solution",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Equilibrium"
+     ]
     },
     {
      "main": "dy/dt = ky",
@@ -1856,11 +2536,18 @@
     },
     {
      "main": "S-shaped curve",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "S curve"
+     ]
     },
     {
      "main": "Growth slows down",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Growth slows",
+      "Slows down near carrying capacity"
+     ]
     },
     {
      "main": "Population",
@@ -1872,7 +2559,11 @@
     },
     {
      "main": "Fastest growth at half the carrying capacity",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Fastest at half of L",
+      "Max growth at L/2"
+     ]
     },
     {
      "main": "Inflection point at L/2",
@@ -1896,19 +2587,32 @@
     },
     {
      "main": "Logistic function",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Logistic equation"
+     ]
     },
     {
      "main": "Sigmoid",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Sigmoid curve"
+     ]
     },
     {
      "main": "Verhulst",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Verhulst equation",
+      "Pierre Verhulst"
+     ]
     },
     {
      "main": "Approaches L as t goes to infinity",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Approaches carrying capacity"
+     ]
     },
     {
      "main": "Relative growth rate decreases",
@@ -1932,11 +2636,18 @@
     },
     {
      "main": "Line segments",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Segments",
+      "Tick marks"
+     ]
     },
     {
      "main": "Solution curve",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Solution curves"
+     ]
     },
     {
      "main": "Initial condition",
@@ -1948,7 +2659,11 @@
     },
     {
      "main": "Horizontal segments",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Horizontal slopes",
+      "Zero slope"
+     ]
     },
     {
      "main": "Direction field",
@@ -1956,7 +2671,10 @@
     },
     {
      "main": "Isocline",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Isoclines"
+     ]
     },
     {
      "main": "Slopes depend only on y",
@@ -1980,7 +2698,10 @@
     },
     {
      "main": "Concavity from the field",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Concavity"
+     ]
     },
     {
      "main": "Matching a DE to a field",
@@ -2028,23 +2749,40 @@
     },
     {
      "main": "Total distance traveled",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Total distance",
+      "Distance"
+     ]
     },
     {
      "main": "At rest",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Velocity is zero",
+      "Rest"
+     ]
     },
     {
      "main": "Changes direction",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Direction change"
+     ]
     },
     {
      "main": "Speeding up",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Speeding"
+     ]
     },
     {
      "main": "Slowing down",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Slowing"
+     ]
     },
     {
      "main": "Speed increasing when velocity and acceleration have the same sign",
@@ -2060,7 +2798,10 @@
     },
     {
      "main": "Particle motion",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Particle"
+     ]
     },
     {
      "main": "Jerk",
@@ -2072,7 +2813,10 @@
     },
     {
      "main": "Net change in position",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Net displacement"
+     ]
     },
     {
      "main": "Velocity is the derivative of position",
@@ -2096,31 +2840,54 @@
    "answers": [
     {
      "main": "Polynomial",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Polynomials"
+     ]
     },
     {
      "main": "Exponential",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Exponential functions"
+     ]
     },
     {
      "main": "Logarithmic",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Logarithms",
+      "Log functions"
+     ]
     },
     {
      "main": "Trigonometric",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Trig functions",
+      "Trig"
+     ]
     },
     {
      "main": "Rational",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Rational functions"
+     ]
     },
     {
      "main": "Inverse trigonometric",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Inverse trig"
+     ]
     },
     {
      "main": "Piecewise",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Piecewise functions"
+     ]
     },
     {
      "main": "Absolute value",
@@ -2128,7 +2895,11 @@
     },
     {
      "main": "Radical",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Square root functions",
+      "Root functions"
+     ]
     },
     {
      "main": "Power function",
@@ -2136,7 +2907,10 @@
     },
     {
      "main": "Hyperbolic functions",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Hyperbolic"
+     ]
     },
     {
      "main": "Parametric",
@@ -2144,11 +2918,18 @@
     },
     {
      "main": "Polar",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Polar functions"
+     ]
     },
     {
      "main": "Vector-valued",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Vector functions",
+      "Vector valued functions"
+     ]
     },
     {
      "main": "Logistic",
@@ -2156,15 +2937,24 @@
     },
     {
      "main": "Step function",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Heaviside function"
+     ]
     },
     {
      "main": "Greatest integer function",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Floor function"
+     ]
     },
     {
      "main": "Gaussian",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Bell curve"
+     ]
     },
     {
      "main": "Implicit function",
@@ -2192,46 +2982,76 @@
    "answers": [
     {
      "main": "Ratio test",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Ratio"
+     ]
     },
     {
      "main": "Comparison test",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Comparison"
+     ]
     },
     {
      "main": "Integral test",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Integral"
+     ]
     },
     {
      "main": "nth term test",
      "aliases": [
-      "divergence test"
+      "divergence test",
+      "Nth term test for divergence",
+      "Test for divergence"
      ],
      "p": 0.13
     },
     {
      "main": "Limit comparison test",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "LCT",
+      "Limit comparison"
+     ]
     },
     {
      "main": "Alternating series test",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "AST"
+     ]
     },
     {
      "main": "Root test",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "nth root test"
+     ]
     },
     {
      "main": "Geometric series test",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Geometric test"
+     ]
     },
     {
      "main": "p-series test",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "p test"
+     ]
     },
     {
      "main": "Direct comparison test",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "DCT"
+     ]
     },
     {
      "main": "Absolute convergence test",
@@ -2239,7 +3059,10 @@
     },
     {
      "main": "Telescoping series",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Telescoping"
+     ]
     },
     {
      "main": "Raabe's test",
@@ -2247,7 +3070,10 @@
     },
     {
      "main": "Dirichlet test",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Dirichlet's test"
+     ]
     },
     {
      "main": "Cauchy condensation test",
@@ -2275,23 +3101,39 @@
    "answers": [
     {
      "main": "Geometric series",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Geometric"
+     ]
     },
     {
      "main": "Harmonic series",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Harmonic"
+     ]
     },
     {
      "main": "Taylor series",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Taylor"
+     ]
     },
     {
      "main": "Power series",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Power"
+     ]
     },
     {
      "main": "Maclaurin series",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Maclaurin",
+      "McLaurin series"
+     ]
     },
     {
      "main": "p-series",
@@ -2307,15 +3149,24 @@
     },
     {
      "main": "Alternating harmonic series",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Alternating harmonic"
+     ]
     },
     {
      "main": "Fourier series",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Fourier"
+     ]
     },
     {
      "main": "Binomial series",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Binomial"
+     ]
     },
     {
      "main": "Basel problem",
@@ -2327,7 +3178,10 @@
     },
     {
      "main": "Leibniz series for pi",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Leibniz series"
+     ]
     },
     {
      "main": "Exponential series",
@@ -2339,7 +3193,10 @@
     },
     {
      "main": "Riemann zeta function",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Zeta function"
+     ]
     },
     {
      "main": "Hypergeometric series",
@@ -2379,11 +3236,17 @@
     },
     {
      "main": "1/(1 - x)",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "1 over 1 minus x"
+     ]
     },
     {
      "main": "ln(1 + x)",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "ln of 1 plus x"
+     ]
     },
     {
      "main": "arctan x",
@@ -2391,7 +3254,10 @@
     },
     {
      "main": "1 over 1 plus x",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "1/(1 + x)"
+     ]
     },
     {
      "main": "e to the negative x",
@@ -2407,7 +3273,10 @@
     },
     {
      "main": "(1 + x)^k",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "1 plus x to the k"
+     ]
     },
     {
      "main": "e^(x^2)",
@@ -2415,7 +3284,10 @@
     },
     {
      "main": "sin(x^2)",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "sin of x squared"
+     ]
     },
     {
      "main": "x e^x",
@@ -2423,11 +3295,17 @@
     },
     {
      "main": "ln of 1 minus x",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "ln(1 - x)"
+     ]
     },
     {
      "main": "1/(1 + x^2)",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "1 over 1 plus x squared"
+     ]
     },
     {
      "main": "tan x",
@@ -2455,11 +3333,17 @@
    "answers": [
     {
      "main": "Radius of convergence",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "ROC"
+     ]
     },
     {
      "main": "Interval of convergence",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "IOC"
+     ]
     },
     {
      "main": "Taylor polynomial",
@@ -2467,7 +3351,10 @@
     },
     {
      "main": "Center",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Centered at"
+     ]
     },
     {
      "main": "Error bound",
@@ -2495,15 +3382,25 @@
     },
     {
      "main": "Term-by-term differentiation",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Differentiating term by term"
+     ]
     },
     {
      "main": "Term-by-term integration",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Integrating term by term"
+     ]
     },
     {
      "main": "Remainder",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Remainder term",
+      "Error term"
+     ]
     },
     {
      "main": "Taylor's theorem",
@@ -2515,7 +3412,10 @@
     },
     {
      "main": "nth derivative over n factorial",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "f^(n)(a)/n!"
+     ]
     },
     {
      "main": "Maclaurin polynomial",
@@ -2539,15 +3439,25 @@
    "answers": [
     {
      "main": "Parametric equations",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Parametrics",
+      "Parametric"
+     ]
     },
     {
      "main": "Polar coordinates",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Polar"
+     ]
     },
     {
      "main": "Vectors",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Vector"
+     ]
     },
     {
      "main": "Arc length",
@@ -2559,11 +3469,17 @@
     },
     {
      "main": "Polar area",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Area in polar"
+     ]
     },
     {
      "main": "Velocity vector",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Velocity"
+     ]
     },
     {
      "main": "Speed",
@@ -2571,7 +3487,10 @@
     },
     {
      "main": "Position vector",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Position"
+     ]
     },
     {
      "main": "Second derivative of parametric",
@@ -2591,11 +3510,17 @@
     },
     {
      "main": "Acceleration vector",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Acceleration"
+     ]
     },
     {
      "main": "Magnitude of velocity",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Speed of a particle"
+     ]
     },
     {
      "main": "Cardioid",
@@ -2603,7 +3528,10 @@
     },
     {
      "main": "Rose curve",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Rose"
+     ]
     },
     {
      "main": "Limaçon",
@@ -2649,7 +3577,10 @@
     },
     {
      "main": "Spiral",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Spirals"
+     ]
     },
     {
      "main": "Limaçon",
@@ -2664,7 +3595,10 @@
     },
     {
      "main": "Archimedean spiral",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Spiral of Archimedes"
+     ]
     },
     {
      "main": "Petal curve",
@@ -2688,11 +3622,17 @@
     },
     {
      "main": "Lemniscate of Bernoulli",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Bernoulli lemniscate"
+     ]
     },
     {
      "main": "Four-leaf rose",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Four leaf clover"
+     ]
     },
     {
      "main": "Three-leaf rose",
@@ -2728,23 +3668,39 @@
    "answers": [
     {
      "main": "ln(ab) = ln a + ln b",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Log of a product",
+      "ln of a product"
+     ]
     },
     {
      "main": "Product rule for logs",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Log product rule"
+     ]
     },
     {
      "main": "Quotient rule for logs",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Log quotient rule"
+     ]
     },
     {
      "main": "Power rule for logs",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Log power rule"
+     ]
     },
     {
      "main": "Change of base",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Change of base formula"
+     ]
     },
     {
      "main": "ln e = 1",
@@ -2764,7 +3720,11 @@
     },
     {
      "main": "Natural log",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "ln",
+      "Natural logarithm"
+     ]
     },
     {
      "main": "Logarithmic differentiation",
@@ -2772,7 +3732,10 @@
     },
     {
      "main": "Integral of 1/x is ln|x|",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Integral of 1/x"
+     ]
     },
     {
      "main": "Derivative of a^x",
@@ -2788,7 +3751,10 @@
     },
     {
      "main": "Half-life formula",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Half-life"
+     ]
     },
     {
      "main": "Doubling time",
@@ -2813,41 +3779,73 @@
     {
      "main": "Pythagorean identity",
      "aliases": [
-      "sin squared plus cos squared equals 1"
+      "sin squared plus cos squared equals 1",
+      "sin^2 + cos^2 = 1",
+      "Pythagorean identities"
      ],
      "p": 0.23
     },
     {
      "main": "Double angle formula",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Double angle",
+      "Double-angle identity"
+     ]
     },
     {
      "main": "Half angle formula",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Half angle",
+      "Half-angle identity"
+     ]
     },
     {
      "main": "tan squared plus 1 equals sec squared",
-     "p": 0.056
+     "p": 0.056,
+     "aliases": [
+      "tan^2 + 1 = sec^2"
+     ]
     },
     {
      "main": "1 + cot squared = csc squared",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "1 + cot^2 = csc^2"
+     ]
     },
     {
      "main": "Sum formula",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "Angle addition formula",
+      "Sum identity"
+     ]
     },
     {
      "main": "Difference formula",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Angle subtraction formula",
+      "Difference identity"
+     ]
     },
     {
      "main": "Power-reducing formula",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Power reducing",
+      "Power reduction"
+     ]
     },
     {
      "main": "sin 2x = 2 sin x cos x",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Sine double angle",
+      "sin 2x"
+     ]
     },
     {
      "main": "cos 2x = cos squared - sin squared",
@@ -2863,15 +3861,24 @@
     },
     {
      "main": "Reciprocal identities",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Reciprocal identity"
+     ]
     },
     {
      "main": "Quotient identities",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Quotient identity"
+     ]
     },
     {
      "main": "Cofunction identities",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Cofunction identity"
+     ]
     },
     {
      "main": "Even-odd identities",
@@ -2903,7 +3910,8 @@
     {
      "main": "Gottfried Leibniz",
      "aliases": [
-      "Leibniz"
+      "Leibniz",
+      "Gottfried Wilhelm Leibniz"
      ],
      "p": 0.2
     },
@@ -2921,7 +3929,8 @@
     {
      "main": "Augustin-Louis Cauchy",
      "aliases": [
-      "Cauchy"
+      "Cauchy",
+      "Augustin Cauchy"
      ],
      "p": 0.05
     },
@@ -2942,7 +3951,8 @@
     {
      "main": "Guillaume de l'Hôpital",
      "aliases": [
-      "L'Hopital"
+      "L'Hopital",
+      "L'Hospital"
      ],
      "p": 0.035
     },
@@ -2977,7 +3987,8 @@
     {
      "main": "Joseph-Louis Lagrange",
      "aliases": [
-      "Lagrange"
+      "Lagrange",
+      "Joseph Lagrange"
      ],
      "p": 0.0016
     },
@@ -3004,7 +4015,10 @@
     },
     {
      "main": "Bhaskara II",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Bhaskara"
+     ]
     },
     {
      "main": "Madhava of Sangamagrama",
@@ -3049,11 +4063,17 @@
     },
     {
      "main": "Rational function",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Rational functions"
+     ]
     },
     {
      "main": "Exponential function",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Exponential"
+     ]
     },
     {
      "main": "tan x",
@@ -3069,7 +4089,10 @@
     },
     {
      "main": "Logistic function",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Logistic curve"
+     ]
     },
     {
      "main": "sec x",
@@ -3077,7 +4100,10 @@
     },
     {
      "main": "Hyperbola",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Hyperbolas"
+     ]
     },
     {
      "main": "arctan x",
@@ -3105,15 +4131,25 @@
     },
     {
      "main": "Hyperbolic tangent",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "tanh x",
+      "tanh"
+     ]
     },
     {
      "main": "Error function",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "erf"
+     ]
     },
     {
      "main": "Inverse proportionality",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Inverse variation"
+     ]
     }
    ],
    "decoys": [
@@ -3129,19 +4165,31 @@
    "answers": [
     {
      "main": "Find the domain",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Domain"
+     ]
     },
     {
      "main": "Find intercepts",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Intercepts"
+     ]
     },
     {
      "main": "Find critical points",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Critical points"
+     ]
     },
     {
      "main": "Find asymptotes",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Asymptotes"
+     ]
     },
     {
      "main": "Sign chart",
@@ -3157,15 +4205,24 @@
     },
     {
      "main": "Find inflection points",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Inflection points"
+     ]
     },
     {
      "main": "Symmetry",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Check symmetry"
+     ]
     },
     {
      "main": "End behavior",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Limits at infinity"
+     ]
     },
     {
      "main": "Holes",
@@ -3173,19 +4230,31 @@
     },
     {
      "main": "Intervals of increase",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Increasing and decreasing intervals"
+     ]
     },
     {
      "main": "Intervals of concavity",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Concavity"
+     ]
     },
     {
      "main": "Plot key points",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Plot points"
+     ]
     },
     {
      "main": "Even or odd check",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Even or odd"
+     ]
     },
     {
      "main": "Periodicity",
@@ -3197,11 +4266,18 @@
     },
     {
      "main": "Slant asymptote",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Oblique asymptote"
+     ]
     },
     {
      "main": "Local extrema values",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Local extrema",
+      "Extrema"
+     ]
     }
    ],
    "decoys": [
@@ -3217,11 +4293,17 @@
    "answers": [
     {
      "main": "Total change",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Change in amount"
+     ]
     },
     {
      "main": "Distance",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Distance traveled"
+     ]
     },
     {
      "main": "Amount of water",
@@ -3241,7 +4323,11 @@
     },
     {
      "main": "Amount of medicine in the bloodstream",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Medicine in the bloodstream",
+      "Drug amount"
+     ]
     },
     {
      "main": "Amount of pollution",
@@ -3249,7 +4335,10 @@
     },
     {
      "main": "Cars that pass a point",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Number of cars"
+     ]
     },
     {
      "main": "Rate in minus rate out",
@@ -3257,11 +4346,18 @@
     },
     {
      "main": "Total charge",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Electric charge"
+     ]
     },
     {
      "main": "Volume flowed through a pipe",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Volume of fluid",
+      "Flow"
+     ]
     },
     {
      "main": "Total snowfall",
@@ -3301,19 +4397,34 @@
    "answers": [
     {
      "main": "Euler's number",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Euler number",
+      "Napier's constant"
+     ]
     },
     {
      "main": "About 2.718",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "2.718",
+      "2.71828",
+      "Approximately 2.718"
+     ]
     },
     {
      "main": "Derivative of e^x is e^x",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Its own derivative"
+     ]
     },
     {
      "main": "Natural log base",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Base of the natural log"
+     ]
     },
     {
      "main": "Limit of (1 + 1/n)^n is e",
@@ -3326,7 +4437,10 @@
     },
     {
      "main": "Integral of e^x is e^x",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Its own integral"
+     ]
     },
     {
      "main": "Continuous compounding",
@@ -3346,7 +4460,10 @@
     },
     {
      "main": "Euler's identity",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Euler identity"
+     ]
     },
     {
      "main": "e^(i pi) + 1 = 0",
@@ -3378,7 +4495,11 @@
    "answers": [
     {
      "main": "Integral sign",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "∫",
+      "Integral symbol"
+     ]
     },
     {
      "main": "dx",
@@ -3393,7 +4514,10 @@
     },
     {
      "main": "Delta",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Δ"
+     ]
     },
     {
      "main": "Prime",
@@ -3401,11 +4525,18 @@
     },
     {
      "main": "Sigma",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Σ",
+      "Summation sign"
+     ]
     },
     {
      "main": "Infinity",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "∞"
+     ]
     },
     {
      "main": "dy/dx",
@@ -3417,18 +4548,27 @@
     },
     {
      "main": "Epsilon",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "ε"
+     ]
     },
     {
      "main": "Nabla",
      "aliases": [
-      "del"
+      "del",
+      "∇",
+      "Gradient"
      ],
      "p": 0.0021
     },
     {
      "main": "Partial derivative symbol",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "∂",
+      "Partial"
+     ]
     },
     {
      "main": "Dot notation",
@@ -3440,7 +4580,10 @@
     },
     {
      "main": "Factorial",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "!"
+     ]
     },
     {
      "main": "Absolute value bars",
@@ -3448,11 +4591,15 @@
     },
     {
      "main": "Big O",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Big O notation"
+     ]
     },
     {
      "main": "Approximately equal",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": []
     },
     {
      "main": "Arrow for approaches",
@@ -3472,7 +4619,10 @@
    "answers": [
     {
      "main": "Water in a tank",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Water tank"
+     ]
     },
     {
      "main": "Population",
@@ -3480,7 +4630,10 @@
     },
     {
      "main": "Velocity of a car",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Car velocity"
+     ]
     },
     {
      "main": "Temperature",
@@ -3488,23 +4641,40 @@
     },
     {
      "main": "Cost and revenue",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Cost",
+      "Revenue",
+      "Economics"
+     ]
     },
     {
      "main": "Rate of a leaking tank",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Leaking tank"
+     ]
     },
     {
      "main": "Spread of a rumor",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Rumor spreading"
+     ]
     },
     {
      "main": "Bacteria growth",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Bacterial growth"
+     ]
     },
     {
      "main": "Radioactive decay",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Decay"
+     ]
     },
     {
      "main": "Newton's law of cooling",
@@ -3512,11 +4682,17 @@
     },
     {
      "main": "Drug concentration",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Medicine in the body"
+     ]
     },
     {
      "main": "Snow removal rate",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Snow removal"
+     ]
     },
     {
      "main": "Traffic flow",
@@ -3524,7 +4700,10 @@
     },
     {
      "main": "Oil spill radius",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Oil spill"
+     ]
     },
     {
      "main": "Sand pile",
@@ -3536,19 +4715,31 @@
     },
     {
      "main": "Pumping water out of a tank",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Pumping water"
+     ]
     },
     {
      "main": "Rainfall rate",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Rainfall"
+     ]
     },
     {
      "main": "Gravel conveyor belt",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Gravel"
+     ]
     },
     {
      "main": "Bank account with continuous interest",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Continuous interest"
+     ]
     }
    ],
    "decoys": [
@@ -3564,15 +4755,25 @@
    "answers": [
     {
      "main": "Disk method",
-     "p": 0.24
+     "p": 0.24,
+     "aliases": [
+      "Disc method",
+      "Disks"
+     ]
     },
     {
      "main": "Washer method",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Washers"
+     ]
     },
     {
      "main": "Shell method",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Shells"
+     ]
     },
     {
      "main": "Cylindrical shells",
@@ -3580,11 +4781,17 @@
     },
     {
      "main": "Rotation about the x-axis",
-     "p": 0.052
+     "p": 0.052,
+     "aliases": [
+      "Around the x-axis"
+     ]
     },
     {
      "main": "Rotation about the y-axis",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Around the y-axis"
+     ]
     },
     {
      "main": "Rotation about a horizontal line",
@@ -3604,7 +4811,11 @@
     },
     {
      "main": "Pappus's theorem",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Pappus theorem",
+      "Theorem of Pappus"
+     ]
     },
     {
      "main": "Cavalieri's principle",
@@ -3644,7 +4855,10 @@
     },
     {
      "main": "Constant function",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Constant"
+     ]
     },
     {
      "main": "sin x",
@@ -3660,7 +4874,10 @@
     },
     {
      "main": "Zero function",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "f(x) = 0"
+     ]
     },
     {
      "main": "e^(kx)",
@@ -3716,11 +4933,19 @@
     },
     {
      "main": "Converges",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Convergent",
+      "Convergence"
+     ]
     },
     {
      "main": "Diverges",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Divergent",
+      "Divergence"
+     ]
     },
     {
      "main": "Integral of 1/x squared from 1 to infinity converges",
@@ -3732,7 +4957,10 @@
     },
     {
      "main": "p-integral",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "p-test for integrals"
+     ]
     },
     {
      "main": "Limit as b goes to infinity",
@@ -3740,7 +4968,10 @@
     },
     {
      "main": "Comparison test for integrals",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Comparison test"
+     ]
     },
     {
      "main": "Discontinuous integrand",
@@ -3748,11 +4979,17 @@
     },
     {
      "main": "Gabriel's horn",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Torricelli's trumpet"
+     ]
     },
     {
      "main": "Gaussian integral",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Integral of e^(-x^2)"
+     ]
     },
     {
      "main": "Integral of e^(-x) from 0 to infinity",
@@ -3779,7 +5016,7 @@
   },
   {
    "id": "calculus:property-or-behavior-of-a-graph-near",
-   "prompt": "Name a property or behavior of a graph near a point.",
+   "prompt": "Name a property or behavior of a function's graph.",
    "topic": "Limits",
    "answers": [
     {
@@ -3788,7 +5025,10 @@
     },
     {
      "main": "Differentiable",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Differentiability"
+     ]
     },
     {
      "main": "Increasing",
@@ -3800,7 +5040,10 @@
     },
     {
      "main": "Local linearity",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Locally linear"
+     ]
     },
     {
      "main": "Smooth",
@@ -3820,7 +5063,10 @@
     },
     {
      "main": "Osculating circle",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Circle of curvature"
+     ]
     },
     {
      "main": "Curvature",
@@ -3828,7 +5074,10 @@
     },
     {
      "main": "Monotonic",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Monotone"
+     ]
     },
     {
      "main": "Bounded",
@@ -3836,11 +5085,17 @@
     },
     {
      "main": "Symmetric",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Symmetry"
+     ]
     },
     {
      "main": "Periodic",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Periodicity"
+     ]
     },
     {
      "main": "Asymptotic",
@@ -3852,7 +5107,10 @@
     },
     {
      "main": "Lipschitz continuous",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Lipschitz"
+     ]
     }
    ],
    "decoys": [
@@ -3875,27 +5133,46 @@
     },
     {
      "main": "Riemann sums",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Riemann sum"
+     ]
     },
     {
      "main": "Trapezoidal rule",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Trapezoid rule"
+     ]
     },
     {
      "main": "Euler's method",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Euler method"
+     ]
     },
     {
      "main": "Newton's method",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Newton-Raphson"
+     ]
     },
     {
      "main": "Taylor polynomial",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Taylor polynomials",
+      "Taylor series"
+     ]
     },
     {
      "main": "Midpoint rule",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Midpoint sum"
+     ]
     },
     {
      "main": "Simpson's rule",
@@ -3919,11 +5196,17 @@
     },
     {
      "main": "Bisection method",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Bisection"
+     ]
     },
     {
      "main": "Secant method",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Secant"
+     ]
     },
     {
      "main": "Padé approximant",
@@ -3935,7 +5218,8 @@
     },
     {
      "main": "Small-angle approximation",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": []
     },
     {
      "main": "Maclaurin polynomial",
@@ -3955,11 +5239,17 @@
    "answers": [
     {
      "main": "x squared",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "x^2"
+     ]
     },
     {
      "main": "x cubed",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "x^3"
+     ]
     },
     {
      "main": "sin x",
@@ -3971,7 +5261,10 @@
     },
     {
      "main": "Absolute value",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "x"
+     ]
     },
     {
      "main": "tan x",
@@ -3983,7 +5276,10 @@
     },
     {
      "main": "x^4",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "x to the fourth"
+     ]
     },
     {
      "main": "Constant function",
@@ -4019,11 +5315,17 @@
     },
     {
      "main": "x^5",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "x to the fifth"
+     ]
     },
     {
      "main": "Bell curve",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Gaussian"
+     ]
     },
     {
      "main": "e^(-x^2)",
@@ -4064,11 +5366,17 @@
     },
     {
      "main": "e",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Euler's number"
+     ]
     },
     {
      "main": "Pi",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "π"
+     ]
     },
     {
      "main": "Limit of (1 - cos x)/x equals 0",
@@ -4161,7 +5469,10 @@
    "answers": [
     {
      "main": "Area",
-     "p": 0.22
+     "p": 0.22,
+     "aliases": [
+      "Signed area"
+     ]
     },
     {
      "main": "Increasing where f is positive",
@@ -4189,7 +5500,10 @@
     },
     {
      "main": "g'(x) = f(x)",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "g prime equals f"
+     ]
     },
     {
      "main": "g double prime equals f prime",
@@ -4229,7 +5543,11 @@
    "answers": [
     {
      "main": "Zeno's paradox",
-     "p": 0.24
+     "p": 0.24,
+     "aliases": [
+      "Zeno",
+      "Zeno's paradoxes"
+     ]
     },
     {
      "main": "Gabriel's horn",
@@ -4237,15 +5555,24 @@
     },
     {
      "main": "Infinite series summing to a finite number",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Infinite sum with finite value"
+     ]
     },
     {
      "main": "Achilles and the tortoise",
-     "p": 0.059
+     "p": 0.059,
+     "aliases": [
+      "Achilles"
+     ]
     },
     {
      "main": "Dichotomy paradox",
-     "p": 0.052
+     "p": 0.052,
+     "aliases": [
+      "Dichotomy"
+     ]
     },
     {
      "main": "Harmonic series diverges",
@@ -4253,11 +5580,19 @@
     },
     {
      "main": "0.999... = 1",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "0.999 repeating equals 1",
+      ".999 = 1",
+      "0.9 repeating = 1"
+     ]
     },
     {
      "main": "Painter's paradox",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Gabriel's horn paint"
+     ]
     },
     {
      "main": "Grandi's series",
@@ -4265,11 +5600,17 @@
     },
     {
      "main": "Riemann rearrangement theorem",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Riemann series theorem"
+     ]
     },
     {
      "main": "Koch snowflake",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Koch curve"
+     ]
     },
     {
      "main": "Weierstrass function",
@@ -4281,7 +5622,10 @@
     },
     {
      "main": "Arrow paradox",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Zeno's arrow"
+     ]
     },
     {
      "main": "Thomson's lamp",
@@ -4305,27 +5649,45 @@
    "answers": [
     {
      "main": "Average rate of change",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "AROC"
+     ]
     },
     {
      "main": "Instantaneous rate of change",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "IROC"
+     ]
     },
     {
      "main": "Slope of the secant line",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Secant slope"
+     ]
     },
     {
      "main": "Slope of the tangent line",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Tangent slope"
+     ]
     },
     {
      "main": "Continuous on the closed interval",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Continuous on [a, b]"
+     ]
     },
     {
      "main": "Differentiable on the open interval",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Differentiable on (a, b)"
+     ]
     },
     {
      "main": "Some c in (a, b)",
@@ -4357,7 +5719,10 @@
     },
     {
      "main": "MVT for integrals",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Mean value theorem for integrals"
+     ]
     },
     {
      "main": "Average value of a function",
@@ -4376,24 +5741,37 @@
   },
   {
    "id": "calculus:word-that-describes-how-a-function-behaves",
-   "prompt": "Name a word that describes how a function behaves as x grows large.",
+   "prompt": "Name a word or phrase that describes how a function behaves as x grows large.",
    "topic": "Limits",
    "answers": [
     {
      "main": "End behavior",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "End behaviour"
+     ]
     },
     {
      "main": "Approaches infinity",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Goes to infinity",
+      "Unbounded"
+     ]
     },
     {
      "main": "Approaches zero",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Goes to zero"
+     ]
     },
     {
      "main": "Horizontal asymptote",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Asymptote"
+     ]
     },
     {
      "main": "Grows faster",
@@ -4409,15 +5787,24 @@
     },
     {
      "main": "Oscillates",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Oscillating"
+     ]
     },
     {
      "main": "Diverges",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Divergent"
+     ]
     },
     {
      "main": "Converges",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Convergent"
+     ]
     },
     {
      "main": "Exponential beats polynomial",
@@ -4445,11 +5832,17 @@
     },
     {
      "main": "Levels off",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Plateaus"
+     ]
     },
     {
      "main": "Decays",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Decay"
+     ]
     },
     {
      "main": "Asymptotically equal",
