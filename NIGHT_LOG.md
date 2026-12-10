@@ -88,3 +88,11 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 - `npm run preview` serves `dist/`. The built copy passes the same browser smoke test.
 - `netlify.toml` and `vercel.json` are ready: connect the repo and they build and serve `dist/`. Both free tiers are enough.
 - **GitHub Pages keeps working exactly as now** (it serves the repo files directly; there's no build step). The build is optional and only for Netlify, Vercel or anywhere else.
+
+## Step 11: Accessibility pass
+- Ran the free axe-core checker on every page in all 4 themes (Retro, Snow Bowl, Fright Night, Neon Night). It found and I fixed:
+  - the Sound button's spoken name didn't match its visible text ("Sound" vs "Sound off");
+  - two sport headings on How to Play were too low-contrast (football orange, golf purple), so they're lightened a bit;
+  - the game screen had no page heading, so it now has a hidden one ("Football · Daily") for screen readers;
+  - the playing field canvas is now announced as an image with its description.
+- After the fixes there are **0 violations** on every page and theme. Already in place: labels on every input, the autocomplete as a proper combobox (arrow keys, Enter, Esc), focus outlines, the skip link, and alt text on images.

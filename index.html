@@ -45,7 +45,7 @@
     <a href="#/how" data-nav="how">How to Play</a>
   </nav>
   <div class="tools">
-    <button type="button" class="tbtn" id="muteBtn" aria-pressed="false" aria-label="Sound"><span class="ic" id="muteIc" aria-hidden="true">&#9835;</span><span class="tl" id="muteTl">Sound off</span></button>
+    <button type="button" class="tbtn" id="muteBtn" title="Turn sound on or off"><span class="ic" id="muteIc" aria-hidden="true">&#9835;</span><span class="tl" id="muteTl">Sound off</span></button>
     <button type="button" class="tbtn navtoggle" id="navToggle" aria-expanded="false" aria-controls="topnav"><span class="ic" aria-hidden="true">&#9776;</span><span class="tl">Menu</span></button>
   </div>
 </header>
@@ -208,7 +208,8 @@
   </section>
 
   <!-- Game -->
-  <section class="screen" id="scrGame" aria-label="Game" hidden>
+  <section class="screen" id="scrGame" aria-labelledby="gameH1" hidden>
+    <h1 class="sr" id="gameH1" tabindex="-1">Game</h1>
     <div class="board px" id="board">
       <div class="teamcell" id="teamCell"><span id="sbTeam">HAWKS</span></div>
       <div class="cells" id="cells"></div>
@@ -229,7 +230,7 @@
           <p class="tiers" id="pRule"></p>
         </div>
         <div class="stage px" id="stageBox">
-          <canvas id="field" width="320" height="144" aria-label="Playing field. Tap the crowd or your player for a reaction."></canvas>
+          <canvas id="field" width="320" height="144" role="img" aria-label="Playing field. Tap the crowd or your player for a reaction."></canvas>
           <div class="fx" id="fx" aria-hidden="true"></div>
         </div>
         <form id="playForm" class="playform" autocomplete="off">

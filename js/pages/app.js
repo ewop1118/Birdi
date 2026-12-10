@@ -82,6 +82,7 @@
     // page title and the highlighted menu item
     const label = TITLES[id] === "Game" && G ? `${SPORTS[G.sport].name} · ${G.mode === "daily" ? "Daily" : "Practice"}` : TITLES[id];
     document.title = label ? `${label} · Birdi` : "Birdi · Study like it's game day";
+    if (id === "scrGame") $("#gameH1").textContent = label;
     const navKey = id === "scrGame" || id === "scrResults" ? (G && G.mode === "practice" ? "practice" : "daily") : NAV_OF[id];
     for (const a of document.querySelectorAll("#topnav a")) {
       if (a.dataset.nav === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -825,7 +826,6 @@
   function renderNotFound() { show("scrNotFound"); }
 
   function soundUI() {
-    $("#muteBtn").setAttribute("aria-pressed", String(B.sfx.muted));
     $("#muteTl").textContent = B.sfx.muted ? "Sound off" : "Sound on";
     $("#muteIc").textContent = B.sfx.muted ? "✕" : "♫";
     $("#optSound").checked = !B.sfx.muted;

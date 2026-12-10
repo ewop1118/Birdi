@@ -61,7 +61,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 /* How to play: one card per sport */
 .sportrules { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .srule { margin-top: 0; box-shadow: inset 0 6px 0 var(--sc), inset 3px 3px 0 var(--hi), inset -3px -3px 0 var(--lo); }
-.srule .h3 { display: flex; align-items: center; gap: 8px; color: var(--sc); }
+.srule .h3 { display: flex; align-items: center; gap: 8px; color: color-mix(in srgb, var(--sc) 70%, #fff); }
 .srule img { image-rendering: pixelated; }
 
 /* Stats */
