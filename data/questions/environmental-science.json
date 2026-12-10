@@ -11,7 +11,11 @@
    "answers": [
     {
      "main": "Desert",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Deserts",
+      "Hot desert"
+     ]
     },
     {
      "main": "Rainforest",
@@ -22,19 +26,34 @@
     },
     {
      "main": "Ocean",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Marine",
+      "Marine biome",
+      "Open ocean"
+     ]
     },
     {
      "main": "Forest",
-     "p": 0.09
+     "p": 0.09,
+     "aliases": [
+      "Woodland"
+     ]
     },
     {
      "main": "Grassland",
-     "p": 0.078
+     "p": 0.078,
+     "aliases": [
+      "Grasslands",
+      "Temperate grassland"
+     ]
     },
     {
      "main": "Tundra",
-     "p": 0.067
+     "p": 0.067,
+     "aliases": [
+      "Arctic tundra"
+     ]
     },
     {
      "main": "Savanna",
@@ -46,7 +65,9 @@
     {
      "main": "Taiga",
      "aliases": [
-      "boreal forest"
+      "boreal forest",
+      "Boreal",
+      "Coniferous forest"
      ],
      "p": 0.03
     },
@@ -60,7 +81,11 @@
     },
     {
      "main": "Coral reef",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Coral reefs",
+      "Reef"
+     ]
     },
     {
      "main": "Wetland",
@@ -94,11 +119,18 @@
     },
     {
      "main": "Chaparral",
-     "p": 0.011
+     "p": 0.011,
+     "aliases": [
+      "Mediterranean scrub",
+      "Shrubland"
+     ]
     },
     {
      "main": "Alpine",
-     "p": 0.0095
+     "p": 0.0095,
+     "aliases": [
+      "Alpine tundra"
+     ]
     },
     {
      "main": "Steppe",
@@ -118,15 +150,26 @@
     },
     {
      "main": "Kelp forest",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Kelp forests",
+      "Kelp"
+     ]
     },
     {
      "main": "Hydrothermal vent",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Hydrothermal vents",
+      "Deep sea vent"
+     ]
     },
     {
      "main": "Cloud forest",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Montane cloud forest"
+     ]
     },
     {
      "main": "Temperate rainforest",
@@ -152,11 +195,19 @@
     },
     {
      "main": "Intertidal zone",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "Intertidal",
+      "Tide pools"
+     ]
     },
     {
      "main": "Seagrass meadow",
-     "p": 0.00032
+     "p": 0.00032,
+     "aliases": [
+      "Seagrass",
+      "Seagrass bed"
+     ]
     },
     {
      "main": "Salt marsh",
@@ -168,19 +219,31 @@
     },
     {
      "main": "Riparian zone",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "Riparian"
+     ]
     },
     {
      "main": "Littoral zone",
-     "p": 0.00018
+     "p": 0.00018,
+     "aliases": [
+      "Littoral"
+     ]
     },
     {
      "main": "Benthic zone",
-     "p": 0.00016
+     "p": 0.00016,
+     "aliases": [
+      "Benthic"
+     ]
     },
     {
      "main": "Pelagic zone",
-     "p": 0.00014
+     "p": 0.00014,
+     "aliases": [
+      "Pelagic"
+     ]
     },
     {
      "main": "Moorland",
@@ -199,14 +262,18 @@
     {
      "main": "Solar",
      "aliases": [
-      "solar power"
+      "solar power",
+      "Sun",
+      "Solar energy"
      ],
      "p": 0.2
     },
     {
      "main": "Wind",
      "aliases": [
-      "wind power"
+      "wind power",
+      "Wind energy",
+      "Wind turbines"
      ],
      "p": 0.17
     },
@@ -214,17 +281,27 @@
      "main": "Hydroelectric",
      "aliases": [
       "hydropower",
-      "hydro"
+      "hydro",
+      "Hydroelectricity",
+      "Water power",
+      "Hydroelectric power"
      ],
      "p": 0.15
     },
     {
      "main": "Geothermal",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Geothermal energy",
+      "Geothermal power"
+     ]
     },
     {
      "main": "Biomass",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Biomass energy"
+     ]
     },
     {
      "main": "Tidal energy",
@@ -264,25 +341,36 @@
     },
     {
      "main": "Passive solar",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Passive solar heating"
+     ]
     },
     {
      "main": "Photovoltaic",
      "aliases": [
-      "PV"
+      "PV",
+      "Photovoltaics",
+      "Solar panels",
+      "Solar cells"
      ],
      "p": 0.0016
     },
     {
      "main": "Concentrated solar power",
      "aliases": [
-      "CSP"
+      "CSP",
+      "Concentrating solar power",
+      "Solar thermal"
      ],
      "p": 0.0014
     },
     {
      "main": "Run-of-river hydro",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Run of river"
+     ]
     },
     {
      "main": "Wood",
@@ -290,7 +378,11 @@
     },
     {
      "main": "Biogas",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Methane digester",
+      "Anaerobic digestion"
+     ]
     },
     {
      "main": "Landfill gas",
@@ -298,7 +390,10 @@
     },
     {
      "main": "Green hydrogen",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Hydrogen"
+     ]
     }
    ],
    "decoys": [
@@ -327,7 +422,11 @@
     },
     {
      "main": "Natural gas",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Gas",
+      "Methane"
+     ]
     },
     {
      "main": "Gasoline",
@@ -337,7 +436,9 @@
      "main": "Nuclear",
      "aliases": [
       "nuclear power",
-      "uranium"
+      "uranium",
+      "Nuclear energy",
+      "Nuclear fission"
      ],
      "p": 0.048
     },
@@ -356,7 +457,8 @@
     {
      "main": "Tar sands",
      "aliases": [
-      "oil sands"
+      "oil sands",
+      "Bitumen"
      ],
      "p": 0.03
     },
@@ -366,7 +468,10 @@
     },
     {
      "main": "Bituminous coal",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Bituminous"
+     ]
     },
     {
      "main": "Lignite",
@@ -378,7 +483,10 @@
     },
     {
      "main": "Oil shale",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Shale oil"
+     ]
     },
     {
      "main": "Shale gas",
@@ -386,7 +494,11 @@
     },
     {
      "main": "Methane hydrate",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Methane hydrates",
+      "Methane clathrate"
+     ]
     },
     {
      "main": "Jet fuel",
@@ -395,7 +507,8 @@
     {
      "main": "Fracking",
      "aliases": [
-      "hydraulic fracturing"
+      "hydraulic fracturing",
+      "Fracked gas"
      ],
      "p": 0.00078
     },
@@ -440,14 +553,16 @@
     {
      "main": "Carbon dioxide",
      "aliases": [
-      "CO2"
+      "CO2",
+      "Carbon dioxide gas"
      ],
      "p": 0.26
     },
     {
      "main": "Methane",
      "aliases": [
-      "CH4"
+      "CH4",
+      "Natural gas"
      ],
      "p": 0.22
     },
@@ -480,14 +595,18 @@
      "main": "CFCs",
      "aliases": [
       "chlorofluorocarbons",
-      "freon"
+      "freon",
+      "CFC",
+      "Chlorofluorocarbon"
      ],
      "p": 0.049
     },
     {
      "main": "HFCs",
      "aliases": [
-      "hydrofluorocarbons"
+      "hydrofluorocarbons",
+      "HFC",
+      "Hydrofluorocarbon"
      ],
      "p": 0.0031
     },
@@ -501,13 +620,18 @@
     {
      "main": "Perfluorocarbons",
      "aliases": [
-      "PFCs"
+      "PFCs",
+      "PFC"
      ],
      "p": 0.0023
     },
     {
      "main": "HCFCs",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "HCFC",
+      "Hydrochlorofluorocarbons"
+     ]
     },
     {
      "main": "Nitrogen trifluoride",
@@ -518,15 +642,24 @@
     },
     {
      "main": "Tropospheric ozone",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Ground-level ozone"
+     ]
     },
     {
      "main": "Halons",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Halon"
+     ]
     },
     {
      "main": "Carbon tetrachloride",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "CCl4"
+     ]
     }
    ],
    "decoys": [
@@ -544,21 +677,27 @@
     {
      "main": "Sea level rise",
      "aliases": [
-      "rising sea levels"
+      "rising sea levels",
+      "Rising sea level"
      ],
      "p": 0.17
     },
     {
      "main": "Melting glaciers",
      "aliases": [
-      "melting ice"
+      "melting ice",
+      "Glacier melt",
+      "Glacial retreat",
+      "Melting ice caps"
      ],
      "p": 0.14
     },
     {
      "main": "Hotter temperatures",
      "aliases": [
-      "global warming"
+      "global warming",
+      "Higher temperatures",
+      "Rising temperatures"
      ],
      "p": 0.12
     },
@@ -571,7 +710,11 @@
     },
     {
      "main": "Wildfires",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Wildfire",
+      "Forest fires"
+     ]
     },
     {
      "main": "Ocean acidification",
@@ -583,15 +726,28 @@
     },
     {
      "main": "Stronger hurricanes",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Stronger storms",
+      "More intense hurricanes",
+      "Extreme weather"
+     ]
     },
     {
      "main": "Heat waves",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Heat wave"
+     ]
     },
     {
      "main": "Species extinction",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Extinction",
+      "Extinctions",
+      "Mass extinction"
+     ]
     },
     {
      "main": "Permafrost thaw",
@@ -602,7 +758,10 @@
     },
     {
      "main": "Flooding",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Floods"
+     ]
     },
     {
      "main": "Thermal expansion",
@@ -610,11 +769,19 @@
     },
     {
      "main": "Range shifts",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Species range shifts",
+      "Range shift"
+     ]
     },
     {
      "main": "Phenology changes",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Phenology shifts",
+      "Earlier springs"
+     ]
     },
     {
      "main": "Albedo feedback",
@@ -625,15 +792,25 @@
     },
     {
      "main": "Climate refugees",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Climate migration"
+     ]
     },
     {
      "main": "Ocean deoxygenation",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Deoxygenation"
+     ]
     },
     {
      "main": "Loss of sea ice",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Melting sea ice",
+      "Sea ice loss"
+     ]
     },
     {
      "main": "Saltwater intrusion",
@@ -641,15 +818,25 @@
     },
     {
      "main": "Shifting growing seasons",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Longer growing season"
+     ]
     },
     {
      "main": "Vector-borne disease spread",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Spread of disease",
+      "Vector-borne disease"
+     ]
     },
     {
      "main": "Glacial lake outburst floods",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "GLOF"
+     ]
     },
     {
      "main": "Weakening of the Gulf Stream",
@@ -688,7 +875,10 @@
     },
     {
      "main": "Core",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Earth's core"
+     ]
     },
     {
      "main": "Mesosphere",
@@ -704,7 +894,10 @@
     },
     {
      "main": "Ozone layer",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Ozonosphere"
+     ]
     },
     {
      "main": "Inner core",
@@ -741,7 +934,8 @@
     {
      "main": "Moho",
      "aliases": [
-      "Mohorovicic discontinuity"
+      "Mohorovicic discontinuity",
+      "Moho discontinuity"
      ],
      "p": 0.001
     },
@@ -759,11 +953,17 @@
     },
     {
      "main": "Oceanic crust",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Ocean crust"
+     ]
     },
     {
      "main": "Continental crust",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Continental"
+     ]
     },
     {
      "main": "Hydrosphere",
@@ -806,13 +1006,19 @@
     },
     {
      "main": "Ozone",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Ground-level ozone",
+      "O3"
+     ]
     },
     {
      "main": "Particulate matter",
      "aliases": [
       "PM2.5",
-      "particulates"
+      "particulates",
+      "PM",
+      "Particulate"
      ],
      "p": 0.046
     },
@@ -826,7 +1032,9 @@
     {
      "main": "Nitrogen oxides",
      "aliases": [
-      "NOx"
+      "NOx",
+      "Nitrogen oxide",
+      "NO2"
      ],
      "p": 0.037
     },
@@ -840,7 +1048,9 @@
     {
      "main": "VOCs",
      "aliases": [
-      "volatile organic compounds"
+      "volatile organic compounds",
+      "VOC",
+      "Volatile organic compound"
      ],
      "p": 0.029
     },
@@ -851,7 +1061,8 @@
     {
      "main": "Peroxyacyl nitrates",
      "aliases": [
-      "PANs"
+      "PANs",
+      "PAN"
      ],
      "p": 0.0023
     },
@@ -883,15 +1094,24 @@
     },
     {
      "main": "PM10",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Coarse particulate matter"
+     ]
     },
     {
      "main": "Benzene",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "C6H6"
+     ]
     },
     {
      "main": "Black carbon",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Soot particles"
+     ]
     },
     {
      "main": "Secondary pollutant",
@@ -899,18 +1119,26 @@
     },
     {
      "main": "Photochemical smog",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Brown smog"
+     ]
     },
     {
      "main": "Industrial smog",
      "aliases": [
-      "sulfurous smog"
+      "sulfurous smog",
+      "Gray smog",
+      "Grey smog"
      ],
      "p": 0.0005
     },
     {
      "main": "Ammonia",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "NH3"
+     ]
     },
     {
      "main": "Dioxins",
@@ -952,11 +1180,18 @@
     },
     {
      "main": "Runoff",
-     "p": 0.09
+     "p": 0.09,
+     "aliases": [
+      "Agricultural runoff",
+      "Urban runoff"
+     ]
     },
     {
      "main": "Dissolved oxygen",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "DO"
+     ]
     },
     {
      "main": "Eutrophication",
@@ -965,7 +1200,10 @@
     {
      "main": "Algal bloom",
      "aliases": [
-      "algae bloom"
+      "algae bloom",
+      "Algal blooms",
+      "Harmful algal bloom",
+      "HAB"
      ],
      "p": 0.031
     },
@@ -975,19 +1213,32 @@
     },
     {
      "main": "Turbidity",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Water clarity"
+     ]
     },
     {
      "main": "Nitrates",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Nitrate"
+     ]
     },
     {
      "main": "Phosphates",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Phosphate",
+      "Phosphorus"
+     ]
     },
     {
      "main": "Thermal pollution",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Thermal"
+     ]
     },
     {
      "main": "BOD",
@@ -1012,7 +1263,10 @@
     },
     {
      "main": "Heavy metals",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Heavy metal"
+     ]
     },
     {
      "main": "Mercury",
@@ -1023,7 +1277,10 @@
     },
     {
      "main": "Microplastics",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Microplastic"
+     ]
     },
     {
      "main": "Point source pollution",
@@ -1041,11 +1298,18 @@
     },
     {
      "main": "Endocrine disruptors",
-     "p": 0.00065
+     "p": 0.00065,
+     "aliases": [
+      "Endocrine disruptor"
+     ]
     },
     {
      "main": "PFAS",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Forever chemicals",
+      "PFOA"
+     ]
     },
     {
      "main": "Red tide",
@@ -1057,11 +1321,17 @@
     },
     {
      "main": "Total dissolved solids",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "TDS"
+     ]
     },
     {
      "main": "Conductivity",
-     "p": 0.00032
+     "p": 0.00032,
+     "aliases": [
+      "Electrical conductivity"
+     ]
     }
    ],
    "decoys": [
@@ -1077,7 +1347,11 @@
    "answers": [
     {
      "main": "Filtration",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Filter",
+      "Water filtration"
+     ]
     },
     {
      "main": "Chlorination",
@@ -1114,16 +1388,24 @@
     },
     {
      "main": "Sedimentation",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Settling"
+     ]
     },
     {
      "main": "Aeration",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Aerating"
+     ]
     },
     {
      "main": "UV disinfection",
      "aliases": [
-      "UV light"
+      "UV light",
+      "Ultraviolet disinfection",
+      "UV treatment"
      ],
      "p": 0.025
     },
@@ -1133,31 +1415,52 @@
     },
     {
      "main": "Coagulation",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Coagulants"
+     ]
     },
     {
      "main": "Flocculation",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Floc"
+     ]
     },
     {
      "main": "Activated sludge",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Activated sludge process"
+     ]
     },
     {
      "main": "Trickling filter",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Trickling filters"
+     ]
     },
     {
      "main": "Ozonation",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Ozone treatment"
+     ]
     },
     {
      "main": "Reverse osmosis",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "RO"
+     ]
     },
     {
      "main": "Desalination",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Desalinization"
+     ]
     },
     {
      "main": "Sludge digestion",
@@ -1165,27 +1468,47 @@
     },
     {
      "main": "Constructed wetland",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Constructed wetlands",
+      "Artificial wetland"
+     ]
     },
     {
      "main": "Bar screen",
-     "p": 0.00064
+     "p": 0.00064,
+     "aliases": [
+      "Screening"
+     ]
     },
     {
      "main": "Grit chamber",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Grit removal"
+     ]
     },
     {
      "main": "Leach field",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Drain field"
+     ]
     },
     {
      "main": "Activated carbon",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Charcoal filter",
+      "Carbon filter"
+     ]
     },
     {
      "main": "Fluoridation",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "Fluoride"
+     ]
     }
    ],
    "decoys": [
@@ -1226,11 +1549,17 @@
     },
     {
      "main": "Reservoir",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Reservoirs"
+     ]
     },
     {
      "main": "Aquifer",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Aquifers"
+     ]
     },
     {
      "main": "Water table",
@@ -1238,7 +1567,11 @@
     },
     {
      "main": "Watershed",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Drainage basin",
+      "Catchment"
+     ]
     },
     {
      "main": "Irrigation",
@@ -1253,15 +1586,25 @@
     },
     {
      "main": "Well",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Wells"
+     ]
     },
     {
      "main": "Ogallala Aquifer",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Ogallala",
+      "High Plains Aquifer"
+     ]
     },
     {
      "main": "Recharge zone",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Recharge"
+     ]
     },
     {
      "main": "Cone of depression",
@@ -1273,7 +1616,10 @@
     },
     {
      "main": "Drip irrigation",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Drip"
+     ]
     },
     {
      "main": "Furrow irrigation",
@@ -1297,7 +1643,10 @@
     },
     {
      "main": "Artesian well",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Artesian"
+     ]
     },
     {
      "main": "Virtual water",
@@ -1305,7 +1654,10 @@
     },
     {
      "main": "Water footprint",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Water footprints"
+     ]
     },
     {
      "main": "Subsidence",
@@ -1313,7 +1665,10 @@
     },
     {
      "main": "Gray water",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Greywater"
+     ]
     }
    ],
    "decoys": [
@@ -1349,11 +1704,18 @@
     },
     {
      "main": "O horizon",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "O layer",
+      "Organic horizon"
+     ]
     },
     {
      "main": "A horizon",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "A layer"
+     ]
     },
     {
      "main": "B horizon",
@@ -1364,7 +1726,10 @@
     },
     {
      "main": "C horizon",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "C layer"
+     ]
     },
     {
      "main": "Bedrock",
@@ -1376,15 +1741,26 @@
     },
     {
      "main": "E horizon",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "E layer",
+      "Eluviation"
+     ]
     },
     {
      "main": "R horizon",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "R layer"
+     ]
     },
     {
      "main": "Soil texture triangle",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Soil triangle",
+      "Texture triangle"
+     ]
     },
     {
      "main": "Porosity",
@@ -1396,7 +1772,10 @@
     },
     {
      "main": "Parent material",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Parent rock"
+     ]
     },
     {
      "main": "Leaching",
@@ -1404,15 +1783,24 @@
     },
     {
      "main": "Soil profile",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Soil profiles"
+     ]
     },
     {
      "main": "Cation exchange capacity",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "CEC"
+     ]
     },
     {
      "main": "Organic matter",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Organic material"
+     ]
     },
     {
      "main": "Regolith",
@@ -1424,7 +1812,10 @@
     },
     {
      "main": "Hardpan",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Caliche"
+     ]
     },
     {
      "main": "Saturation",
@@ -1444,12 +1835,16 @@
    "answers": [
     {
      "main": "Wind",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Wind erosion"
+     ]
     },
     {
      "main": "Water",
      "aliases": [
-      "rain"
+      "rain",
+      "Water erosion"
      ],
      "p": 0.15
     },
@@ -1467,7 +1862,10 @@
     },
     {
      "main": "Contour plowing",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Contour farming"
+     ]
     },
     {
      "main": "Crop rotation",
@@ -1476,7 +1874,8 @@
     {
      "main": "No-till farming",
      "aliases": [
-      "no-till"
+      "no-till",
+      "Zero tillage"
      ],
      "p": 0.033
     },
@@ -1489,15 +1888,25 @@
     },
     {
      "main": "Cover crops",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Cover crop",
+      "Cover cropping"
+     ]
     },
     {
      "main": "Strip cropping",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Strip farming"
+     ]
     },
     {
      "main": "Conservation tillage",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Reduced tillage"
+     ]
     },
     {
      "main": "Desertification",
@@ -1513,19 +1922,32 @@
     },
     {
      "main": "Riparian buffer",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Buffer strips",
+      "Riparian buffers"
+     ]
     },
     {
      "main": "Mulching",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mulch"
+     ]
     },
     {
      "main": "Agroforestry",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Alley cropping"
+     ]
     },
     {
      "main": "Green manure",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Green manuring"
+     ]
     },
     {
      "main": "Gully erosion",
@@ -1545,7 +1967,10 @@
     },
     {
      "main": "Land degradation",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Soil degradation"
+     ]
     }
    ],
    "decoys": [
@@ -1579,7 +2004,10 @@
     },
     {
      "main": "Organic farming",
-     "p": 0.097
+     "p": 0.097,
+     "aliases": [
+      "Organic agriculture"
+     ]
     },
     {
      "main": "Crop rotation",
@@ -1588,7 +2016,10 @@
     {
      "main": "GMOs",
      "aliases": [
-      "GMO"
+      "GMO",
+      "Genetically modified organisms",
+      "Genetically modified crops",
+      "GM crops"
      ],
      "p": 0.072
     },
@@ -1602,7 +2033,11 @@
     },
     {
      "main": "Industrial agriculture",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Factory farming",
+      "Industrial farming"
+     ]
     },
     {
      "main": "Integrated pest management",
@@ -1614,7 +2049,9 @@
     {
      "main": "CAFO",
      "aliases": [
-      "feedlot"
+      "feedlot",
+      "Concentrated animal feeding operation",
+      "CAFOs"
      ],
      "p": 0.023
     },
@@ -1624,7 +2061,10 @@
     },
     {
      "main": "Slash and burn",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Slash-and-burn agriculture"
+     ]
     },
     {
      "main": "Pesticide resistance",
@@ -1632,11 +2072,17 @@
     },
     {
      "main": "Hydroponics",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Hydroponic"
+     ]
     },
     {
      "main": "Aquaculture",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Fish farming"
+     ]
     },
     {
      "main": "Aquaponics",
@@ -1652,7 +2098,11 @@
     },
     {
      "main": "Synthetic fertilizer",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Synthetic fertilizers",
+      "Chemical fertilizer"
+     ]
     },
     {
      "main": "Manure",
@@ -1668,23 +2118,38 @@
     },
     {
      "main": "Topsoil loss",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Soil erosion"
+     ]
     },
     {
      "main": "Biological control",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Biocontrol"
+     ]
     },
     {
      "main": "Subsistence farming",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Subsistence agriculture"
+     ]
     },
     {
      "main": "Shifting cultivation",
-     "p": 0.0003
+     "p": 0.0003,
+     "aliases": [
+      "Swidden"
+     ]
     },
     {
      "main": "Precision agriculture",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Precision farming"
+     ]
     }
    ],
    "decoys": [
@@ -1713,21 +2178,32 @@
     {
      "main": "Clear-cutting",
      "aliases": [
-      "clearcutting"
+      "clearcutting",
+      "Clear cut"
      ],
      "p": 0.13
     },
     {
      "main": "Selective cutting",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Selective logging"
+     ]
     },
     {
      "main": "Tree plantation",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Tree plantations",
+      "Tree farm"
+     ]
     },
     {
      "main": "National park",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "National parks"
+     ]
     },
     {
      "main": "Urban sprawl",
@@ -1736,17 +2212,25 @@
     {
      "main": "Prescribed burn",
      "aliases": [
-      "controlled burn"
+      "controlled burn",
+      "Prescribed fire",
+      "Prescribed burning"
      ],
      "p": 0.03
     },
     {
      "main": "Shelterwood cutting",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Shelterwood"
+     ]
     },
     {
      "main": "Seed-tree cutting",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Seed tree"
+     ]
     },
     {
      "main": "Afforestation",
@@ -1762,19 +2246,32 @@
     },
     {
      "main": "Old-growth forest",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Old growth"
+     ]
     },
     {
      "main": "Wilderness area",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Wilderness"
+     ]
     },
     {
      "main": "Multiple-use land",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Multiple use",
+      "National forest"
+     ]
     },
     {
      "main": "Mining reclamation",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Reclamation"
+     ]
     },
     {
      "main": "Rangeland",
@@ -1782,7 +2279,10 @@
     },
     {
      "main": "Smart growth",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "New urbanism"
+     ]
     },
     {
      "main": "Brownfield",
@@ -1810,11 +2310,18 @@
    "answers": [
     {
      "main": "Strip mining",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Strip mine",
+      "Surface mining"
+     ]
     },
     {
      "main": "Open-pit mining",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Open pit"
+     ]
     },
     {
      "main": "Coal mining",
@@ -1826,7 +2333,11 @@
     },
     {
      "main": "Mountaintop removal",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Mountaintop removal mining",
+      "MTR"
+     ]
     },
     {
      "main": "Subsurface mining",
@@ -1834,15 +2345,24 @@
     },
     {
      "main": "Tailings",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Mine tailings"
+     ]
     },
     {
      "main": "Acid mine drainage",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "AMD"
+     ]
     },
     {
      "main": "Placer mining",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Placer"
+     ]
     },
     {
      "main": "Reclamation",
@@ -1857,7 +2377,10 @@
     },
     {
      "main": "Overburden",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Overburden removal"
+     ]
     },
     {
      "main": "Spoils",
@@ -1873,7 +2396,10 @@
     },
     {
      "main": "Shaft mining",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Shaft mine"
+     ]
     },
     {
      "main": "Smelting",
@@ -1881,15 +2407,24 @@
     },
     {
      "main": "Black lung disease",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Black lung"
+     ]
     },
     {
      "main": "Heap leaching",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Heap leach"
+     ]
     },
     {
      "main": "Room and pillar mining",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Room and pillar"
+     ]
     },
     {
      "main": "Ore",
@@ -1901,7 +2436,11 @@
     },
     {
      "main": "Mining Law of 1872",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "General Mining Act of 1872",
+      "Mining Act of 1872"
+     ]
     }
    ],
    "decoys": [
@@ -1918,22 +2457,33 @@
     {
      "main": "Panda",
      "aliases": [
-      "giant panda"
+      "giant panda",
+      "Pandas"
      ],
      "p": 0.16
     },
     {
      "main": "Tiger",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Tigers",
+      "Bengal tiger"
+     ]
     },
     {
      "main": "Polar bear",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Polar bears"
+     ]
     },
     {
      "main": "Rhino",
      "aliases": [
-      "rhinoceros"
+      "rhinoceros",
+      "Rhinos",
+      "Black rhino",
+      "White rhino"
      ],
      "p": 0.1
     },
@@ -1947,7 +2497,10 @@
     },
     {
      "main": "Mountain gorilla",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Gorilla"
+     ]
     },
     {
      "main": "Snow leopard",
@@ -1955,7 +2508,11 @@
     },
     {
      "main": "Sea turtle",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Sea turtles",
+      "Leatherback turtle"
+     ]
     },
     {
      "main": "Vaquita",
@@ -1963,15 +2520,25 @@
     },
     {
      "main": "California condor",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Condor"
+     ]
     },
     {
      "main": "Whooping crane",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Whooping cranes"
+     ]
     },
     {
      "main": "Orangutan",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Orangutans",
+      "Bornean orangutan"
+     ]
     },
     {
      "main": "Javan rhino",
@@ -1979,11 +2546,17 @@
     },
     {
      "main": "Amur leopard",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Far Eastern leopard"
+     ]
     },
     {
      "main": "Kakapo",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Owl parrot"
+     ]
     },
     {
      "main": "Axolotl",
@@ -1995,7 +2568,10 @@
     },
     {
      "main": "Pangolin",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Pangolins"
+     ]
     },
     {
      "main": "Black-footed ferret",
@@ -2003,7 +2579,10 @@
     },
     {
      "main": "Red wolf",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Red wolves"
+     ]
     },
     {
      "main": "Northern white rhino",
@@ -2034,7 +2613,10 @@
     },
     {
      "main": "Hawaiian monk seal",
-     "p": 0.00028
+     "p": 0.00028,
+     "aliases": [
+      "Monk seal"
+     ]
     },
     {
      "main": "Saola",
@@ -2079,7 +2661,8 @@
     {
      "main": "Overharvesting",
      "aliases": [
-      "overexploitation"
+      "overexploitation",
+      "Overhunting"
      ],
      "p": 0.042
     },
@@ -2089,7 +2672,10 @@
     },
     {
      "main": "Habitat fragmentation",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Fragmentation"
+     ]
     },
     {
      "main": "Overfishing",
@@ -2101,7 +2687,10 @@
     },
     {
      "main": "HIPPCO",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "HIPPO"
+     ]
     },
     {
      "main": "Bycatch",
@@ -2113,11 +2702,17 @@
     },
     {
      "main": "Genetic bottleneck",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Bottleneck"
+     ]
     },
     {
      "main": "Wildlife trade",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Illegal wildlife trade"
+     ]
     },
     {
      "main": "Light pollution",
@@ -2137,7 +2732,10 @@
     },
     {
      "main": "Inbreeding depression",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Inbreeding"
+     ]
     },
     {
      "main": "Monoculture",
@@ -2161,7 +2759,10 @@
    "answers": [
     {
      "main": "Zebra mussel",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Zebra mussels"
+     ]
     },
     {
      "main": "Kudzu",
@@ -2169,23 +2770,41 @@
     },
     {
      "main": "Asian carp",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Silver carp",
+      "Bighead carp"
+     ]
     },
     {
      "main": "Burmese python",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Burmese pythons",
+      "Python"
+     ]
     },
     {
      "main": "Fire ant",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Fire ants",
+      "Red imported fire ant"
+     ]
     },
     {
      "main": "Emerald ash borer",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Ash borer"
+     ]
     },
     {
      "main": "Cane toad",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Cane toads"
+     ]
     },
     {
      "main": "Starling",
@@ -2196,18 +2815,27 @@
     },
     {
      "main": "Lionfish",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Red lionfish"
+     ]
     },
     {
      "main": "Feral hog",
      "aliases": [
-      "wild pig"
+      "wild pig",
+      "Feral pig",
+      "Wild boar",
+      "Feral swine"
      ],
      "p": 0.025
     },
     {
      "main": "Asian longhorned beetle",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Asian longhorn beetle"
+     ]
     },
     {
      "main": "Water hyacinth",
@@ -2215,7 +2843,10 @@
     },
     {
      "main": "Spotted lanternfly",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Lanternfly"
+     ]
     },
     {
      "main": "Purple loosestrife",
@@ -2223,7 +2854,10 @@
     },
     {
      "main": "Snakehead",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Northern snakehead"
+     ]
     },
     {
      "main": "Brown tree snake",
@@ -2231,11 +2865,17 @@
     },
     {
      "main": "Nutria",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Coypu"
+     ]
     },
     {
      "main": "Quagga mussel",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Quagga mussels"
+     ]
     },
     {
      "main": "Hydrilla",
@@ -2247,11 +2887,17 @@
     },
     {
      "main": "Japanese knotweed",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Knotweed"
+     ]
     },
     {
      "main": "Cheatgrass",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Downy brome"
+     ]
     },
     {
      "main": "Tamarisk",
@@ -2269,15 +2915,25 @@
     },
     {
      "main": "House sparrow",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "English sparrow"
+     ]
     },
     {
      "main": "Sea lamprey",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Lamprey"
+     ]
     },
     {
      "main": "Africanized honey bee",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Killer bee",
+      "Africanized bee"
+     ]
     }
    ],
    "decoys": [
@@ -2300,7 +2956,11 @@
     },
     {
      "main": "Wildlife refuge",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Wildlife refuges",
+      "National wildlife refuge"
+     ]
     },
     {
      "main": "Zoo",
@@ -2319,7 +2979,10 @@
     },
     {
      "main": "Captive breeding",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Captive breeding programs"
+     ]
     },
     {
      "main": "Wildlife corridor",
@@ -2330,19 +2993,33 @@
     },
     {
      "main": "Seed bank",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Seed vault",
+      "Svalbard Global Seed Vault"
+     ]
     },
     {
      "main": "Marine protected area",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "MPA",
+      "Marine reserve"
+     ]
     },
     {
      "main": "Reintroduction",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Species reintroduction"
+     ]
     },
     {
      "main": "Habitat restoration",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Restoration"
+     ]
     },
     {
      "main": "CITES",
@@ -2350,7 +3027,10 @@
     },
     {
      "main": "Biodiversity hotspot",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Hotspot"
+     ]
     },
     {
      "main": "Ecotourism",
@@ -2358,7 +3038,10 @@
     },
     {
      "main": "Debt-for-nature swap",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Debt for nature"
+     ]
     },
     {
      "main": "Lacey Act",
@@ -2378,7 +3061,10 @@
     },
     {
      "main": "Conservation easement",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Easement"
+     ]
     },
     {
      "main": "Gene bank",
@@ -2406,30 +3092,47 @@
    "answers": [
     {
      "main": "Clean Air Act",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "CAA"
+     ]
     },
     {
      "main": "Clean Water Act",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "CWA"
+     ]
     },
     {
      "main": "Endangered Species Act",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "ESA"
+     ]
     },
     {
      "main": "Paris Agreement",
      "aliases": [
-      "Paris Climate Agreement"
+      "Paris Climate Agreement",
+      "Paris Accord",
+      "Paris Climate Accord"
      ],
      "p": 0.13
     },
     {
      "main": "Kyoto Protocol",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Kyoto"
+     ]
     },
     {
      "main": "Montreal Protocol",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Montreal"
+     ]
     },
     {
      "main": "NEPA",
@@ -2447,7 +3150,10 @@
     },
     {
      "main": "Safe Drinking Water Act",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "SDWA"
+     ]
     },
     {
      "main": "RCRA",
@@ -2458,7 +3164,10 @@
     },
     {
      "main": "FIFRA",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Federal Insecticide Fungicide and Rodenticide Act"
+     ]
     },
     {
      "main": "Toxic Substances Control Act",
@@ -2469,7 +3178,10 @@
     },
     {
      "main": "Marine Mammal Protection Act",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "MMPA"
+     ]
     },
     {
      "main": "Lacey Act",
@@ -2481,11 +3193,17 @@
     },
     {
      "main": "Basel Convention",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Basel"
+     ]
     },
     {
      "main": "Stockholm Convention",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Stockholm Convention on POPs"
+     ]
     },
     {
      "main": "Wilderness Act",
@@ -2493,15 +3211,24 @@
     },
     {
      "main": "Ocean Dumping Act",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Marine Protection Research and Sanctuaries Act"
+     ]
     },
     {
      "main": "Surface Mining Control and Reclamation Act",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "SMCRA"
+     ]
     },
     {
      "main": "Food Quality Protection Act",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "FQPA"
+     ]
     },
     {
      "main": "Energy Policy Act",
@@ -2513,7 +3240,10 @@
     },
     {
      "main": "Ramsar Convention",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Ramsar"
+     ]
     }
    ],
    "decoys": [
@@ -2553,19 +3283,31 @@
     },
     {
      "main": "E-waste",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Electronic waste"
+     ]
     },
     {
      "main": "Municipal solid waste",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "MSW"
+     ]
     },
     {
      "main": "Hazardous waste",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Toxic waste"
+     ]
     },
     {
      "main": "Sanitary landfill",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Sanitary landfills"
+     ]
     },
     {
      "main": "Leachate",
@@ -2573,11 +3315,17 @@
     },
     {
      "main": "Waste-to-energy",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "WTE"
+     ]
     },
     {
      "main": "Integrated waste management",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "IWM"
+     ]
     },
     {
      "main": "Source reduction",
@@ -2585,7 +3333,11 @@
     },
     {
      "main": "Life-cycle analysis",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "LCA",
+      "Life-cycle assessment"
+     ]
     },
     {
      "main": "Superfund site",
@@ -2601,7 +3353,10 @@
     },
     {
      "main": "Single-stream recycling",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Single stream"
+     ]
     },
     {
      "main": "Cradle to cradle",
@@ -2617,11 +3372,19 @@
     },
     {
      "main": "Bottle bill",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Container deposit law",
+      "Bottle deposit"
+     ]
     },
     {
      "main": "Great Pacific Garbage Patch",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Pacific garbage patch",
+      "Garbage patch"
+     ]
     }
    ],
    "decoys": [
@@ -2638,7 +3401,9 @@
     {
      "main": "LED bulbs",
      "aliases": [
-      "LED"
+      "LED",
+      "LED lights",
+      "LEDs"
      ],
      "p": 0.17
     },
@@ -2646,7 +3411,9 @@
      "main": "Electric cars",
      "aliases": [
       "electric vehicles",
-      "EVs"
+      "EVs",
+      "Electric car",
+      "EV"
      ],
      "p": 0.15
     },
@@ -2660,26 +3427,42 @@
     },
     {
      "main": "Solar panels",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Solar panel",
+      "Rooftop solar"
+     ]
     },
     {
      "main": "Hybrid car",
      "aliases": [
-      "hybrids"
+      "hybrids",
+      "Hybrid cars",
+      "Hybrid vehicle"
      ],
      "p": 0.041
     },
     {
      "main": "Energy Star",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Energy Star appliances"
+     ]
     },
     {
      "main": "Public transit",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Public transportation",
+      "Mass transit"
+     ]
     },
     {
      "main": "Programmable thermostat",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Smart thermostat"
+     ]
     },
     {
      "main": "Smart grid",
@@ -2691,7 +3474,10 @@
     },
     {
      "main": "Heat pump",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Heat pumps"
+     ]
     },
     {
      "main": "Fuel cell",
@@ -2706,7 +3492,10 @@
     },
     {
      "main": "Green roof",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Green roofs"
+     ]
     },
     {
      "main": "LEED building",
@@ -2717,11 +3506,18 @@
     },
     {
      "main": "CAFE standards",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Fuel economy standards",
+      "CAFE"
+     ]
     },
     {
      "main": "Combined heat and power",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "CHP"
+     ]
     },
     {
      "main": "Carbon capture",
@@ -2732,11 +3528,17 @@
     },
     {
      "main": "Geothermal heat pump",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Ground source heat pump"
+     ]
     },
     {
      "main": "Battery storage",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Batteries"
+     ]
     },
     {
      "main": "Light rail",
@@ -2744,11 +3546,18 @@
     },
     {
      "main": "Phantom load",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Vampire power",
+      "Standby power"
+     ]
     },
     {
      "main": "Weatherization",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Weatherproofing"
+     ]
     }
    ],
    "decoys": [
@@ -2775,7 +3584,10 @@
     },
     {
      "main": "Fission",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Nuclear fission"
+     ]
     },
     {
      "main": "Cooling tower",
@@ -2787,19 +3599,32 @@
     },
     {
      "main": "Fuel rods",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Fuel rod"
+     ]
     },
     {
      "main": "Control rods",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Control rod"
+     ]
     },
     {
      "main": "Meltdown",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Nuclear meltdown"
+     ]
     },
     {
      "main": "Nuclear waste",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Radioactive waste",
+      "Spent fuel"
+     ]
     },
     {
      "main": "Half-life",
@@ -2807,15 +3632,24 @@
     },
     {
      "main": "Chernobyl",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Chernobyl disaster"
+     ]
     },
     {
      "main": "Three Mile Island",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "TMI"
+     ]
     },
     {
      "main": "Fukushima",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Fukushima Daiichi"
+     ]
     },
     {
      "main": "Moderator",
@@ -2827,7 +3661,10 @@
     },
     {
      "main": "Containment structure",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Containment building"
+     ]
     },
     {
      "main": "Uranium-235",
@@ -2838,15 +3675,24 @@
     },
     {
      "main": "Enrichment",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Uranium enrichment"
+     ]
     },
     {
      "main": "Spent fuel pool",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Cooling pool"
+     ]
     },
     {
      "main": "Yucca Mountain",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Yucca"
+     ]
     },
     {
      "main": "Chain reaction",
@@ -2862,7 +3708,10 @@
     },
     {
      "main": "Breeder reactor",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Fast breeder reactor"
+     ]
     },
     {
      "main": "Thermal pollution",
@@ -2915,7 +3764,9 @@
     {
      "main": "Volcano",
      "aliases": [
-      "volcanic eruption"
+      "volcanic eruption",
+      "Volcanoes",
+      "Eruption"
      ],
      "p": 0.086
     },
@@ -2936,7 +3787,10 @@
     },
     {
      "main": "Landslide",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Landslides"
+     ]
     },
     {
      "main": "Blizzard",
@@ -2944,7 +3798,10 @@
     },
     {
      "main": "Avalanche",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Avalanches"
+     ]
     },
     {
      "main": "Heat wave",
@@ -2959,15 +3816,24 @@
     },
     {
      "main": "Sinkhole",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Sinkholes"
+     ]
     },
     {
      "main": "Storm surge",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Storm surges"
+     ]
     },
     {
      "main": "Pyroclastic flow",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Pyroclastic flows"
+     ]
     },
     {
      "main": "Typhoon",
@@ -2975,7 +3841,10 @@
     },
     {
      "main": "Cyclone",
-     "p": 0.00094
+     "p": 0.00094,
+     "aliases": [
+      "Tropical cyclone"
+     ]
     },
     {
      "main": "Derecho",
@@ -2983,7 +3852,10 @@
     },
     {
      "main": "Hailstorm",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Hail"
+     ]
     },
     {
      "main": "Ice storm",
@@ -2999,7 +3871,11 @@
     },
     {
      "main": "Dust storm",
-     "p": 0.00041
+     "p": 0.00041,
+     "aliases": [
+      "Dust storms",
+      "Sandstorm"
+     ]
     },
     {
      "main": "Rogue wave",
@@ -3007,7 +3883,11 @@
     },
     {
      "main": "Volcanic ash cloud",
-     "p": 0.00031
+     "p": 0.00031,
+     "aliases": [
+      "Ash cloud",
+      "Volcanic ash"
+     ]
     }
    ],
    "decoys": [
@@ -3038,7 +3918,11 @@
     },
     {
      "main": "Fault",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Faults",
+      "Fault line"
+     ]
     },
     {
      "main": "Convergent boundary",
@@ -3063,15 +3947,24 @@
     },
     {
      "main": "Subduction",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Subduction zone"
+     ]
     },
     {
      "main": "Mid-ocean ridge",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Mid-Atlantic Ridge"
+     ]
     },
     {
      "main": "Ring of Fire",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Pacific Ring of Fire"
+     ]
     },
     {
      "main": "Hot spot",
@@ -3083,11 +3976,17 @@
     },
     {
      "main": "Rift valley",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Rift"
+     ]
     },
     {
      "main": "Island arc",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Volcanic island arc"
+     ]
     },
     {
      "main": "Ocean trench",
@@ -3102,7 +4001,10 @@
     },
     {
      "main": "Pangaea",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Pangea"
+     ]
     },
     {
      "main": "Continental drift",
@@ -3110,7 +4012,10 @@
     },
     {
      "main": "Convection currents",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Mantle convection"
+     ]
     },
     {
      "main": "Magma",
@@ -3118,7 +4023,10 @@
     },
     {
      "main": "Epicenter",
-     "p": 0.00064
+     "p": 0.00064,
+     "aliases": [
+      "Epicentre"
+     ]
     },
     {
      "main": "Focus",
@@ -3129,19 +4037,33 @@
     },
     {
      "main": "Seismic waves",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Seismic wave",
+      "P waves",
+      "S waves"
+     ]
     },
     {
      "main": "Richter scale",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Richter"
+     ]
     },
     {
      "main": "Moment magnitude scale",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "Moment magnitude"
+     ]
     },
     {
      "main": "Orogeny",
-     "p": 0.00032
+     "p": 0.00032,
+     "aliases": [
+      "Mountain building"
+     ]
     }
    ],
    "decoys": [
@@ -3168,7 +4090,10 @@
     },
     {
      "main": "Ocean currents",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Ocean current"
+     ]
     },
     {
      "main": "Sunlight",
@@ -3183,11 +4108,17 @@
     },
     {
      "main": "Coriolis effect",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Coriolis"
+     ]
     },
     {
      "main": "Jet stream",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Jet streams"
+     ]
     },
     {
      "main": "El Niño",
@@ -3205,7 +4136,10 @@
     },
     {
      "main": "Rain shadow",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Rain shadow effect"
+     ]
     },
     {
      "main": "Albedo",
@@ -3213,11 +4147,18 @@
     },
     {
      "main": "Proximity to water",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Distance from water",
+      "Large bodies of water"
+     ]
     },
     {
      "main": "Hadley cell",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Hadley cells"
+     ]
     },
     {
      "main": "Ferrel cell",
@@ -3229,11 +4170,17 @@
     },
     {
      "main": "ENSO",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "El Nino Southern Oscillation"
+     ]
     },
     {
      "main": "Thermohaline circulation",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Ocean conveyor belt"
+     ]
     },
     {
      "main": "Gulf Stream",
@@ -3245,11 +4192,17 @@
     },
     {
      "main": "Trade winds",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Trade wind"
+     ]
     },
     {
      "main": "Westerlies",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Prevailing westerlies"
+     ]
     },
     {
      "main": "Monsoon",
@@ -3257,7 +4210,10 @@
     },
     {
      "main": "Milankovitch cycles",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Milankovitch"
+     ]
     },
     {
      "main": "Atmospheric convection",
@@ -3265,7 +4221,10 @@
     },
     {
      "main": "Orographic lift",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Orographic effect"
+     ]
     },
     {
      "main": "Insolation",
@@ -3308,7 +4267,10 @@
     },
     {
      "main": "Water purification",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "Water filtration"
+     ]
     },
     {
      "main": "Flood control",
@@ -3316,7 +4278,10 @@
     },
     {
      "main": "Climate regulation",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Climate regulating"
+     ]
     },
     {
      "main": "Timber",
@@ -3339,11 +4304,17 @@
     },
     {
      "main": "Carbon sequestration",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Carbon storage"
+     ]
     },
     {
      "main": "Nutrient cycling",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Nutrient cycle"
+     ]
     },
     {
      "main": "Erosion control",
@@ -3351,23 +4322,38 @@
     },
     {
      "main": "Pest control",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Natural pest control"
+     ]
     },
     {
      "main": "Provisioning services",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Provisioning"
+     ]
     },
     {
      "main": "Regulating services",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Regulating"
+     ]
     },
     {
      "main": "Cultural services",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Cultural"
+     ]
     },
     {
      "main": "Supporting services",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Supporting"
+     ]
     },
     {
      "main": "Decomposition",
@@ -3375,7 +4361,10 @@
     },
     {
      "main": "Habitat provision",
-     "p": 0.00064
+     "p": 0.00064,
+     "aliases": [
+      "Habitat"
+     ]
     },
     {
      "main": "Genetic resources",
@@ -3383,7 +4372,11 @@
     },
     {
      "main": "Aesthetic value",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Aesthetics",
+      "Beauty"
+     ]
     },
     {
      "main": "Ecotourism",
@@ -3411,19 +4404,34 @@
     },
     {
      "main": "Producer",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Producers",
+      "Autotroph"
+     ]
     },
     {
      "main": "Consumer",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Consumers",
+      "Heterotroph"
+     ]
     },
     {
      "main": "Energy pyramid",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Pyramid of energy",
+      "Trophic pyramid"
+     ]
     },
     {
      "main": "Trophic level",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Trophic levels"
+     ]
     },
     {
      "main": "10 percent rule",
@@ -3434,7 +4442,10 @@
     },
     {
      "main": "Primary productivity",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Productivity"
+     ]
     },
     {
      "main": "Biomass",
@@ -3442,7 +4453,10 @@
     },
     {
      "main": "Decomposer",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Decomposers"
+     ]
     },
     {
      "main": "Photosynthesis",
@@ -3496,7 +4510,10 @@
     },
     {
      "main": "Detritus",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Detritivore"
+     ]
     },
     {
      "main": "Secondary productivity",
@@ -3532,11 +4549,17 @@
     },
     {
      "main": "Coral reef",
-     "p": 0.084
+     "p": 0.084,
+     "aliases": [
+      "Coral reefs"
+     ]
     },
     {
      "main": "Wetland",
-     "p": 0.072
+     "p": 0.072,
+     "aliases": [
+      "Wetlands"
+     ]
     },
     {
      "main": "Estuary",
@@ -3559,11 +4582,18 @@
     },
     {
      "main": "Kelp forest",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Kelp"
+     ]
     },
     {
      "main": "Stream",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Streams",
+      "Creek"
+     ]
     },
     {
      "main": "Bog",
@@ -3575,31 +4605,52 @@
     },
     {
      "main": "Intertidal zone",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Intertidal"
+     ]
     },
     {
      "main": "Benthic zone",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Benthic"
+     ]
     },
     {
      "main": "Pelagic zone",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Pelagic"
+     ]
     },
     {
      "main": "Littoral zone",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Littoral"
+     ]
     },
     {
      "main": "Limnetic zone",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Limnetic"
+     ]
     },
     {
      "main": "Profundal zone",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Profundal"
+     ]
     },
     {
      "main": "Abyssal zone",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Abyssal"
+     ]
     },
     {
      "main": "Hydrothermal vent",
@@ -3611,7 +4662,10 @@
     },
     {
      "main": "Seagrass bed",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Seagrass"
+     ]
     },
     {
      "main": "Open ocean",
@@ -3619,15 +4673,24 @@
     },
     {
      "main": "Neritic zone",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Neritic"
+     ]
     },
     {
      "main": "Photic zone",
-     "p": 0.0003
+     "p": 0.0003,
+     "aliases": [
+      "Euphotic zone"
+     ]
     },
     {
      "main": "Aphotic zone",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Aphotic"
+     ]
     }
    ],
    "decoys": [
@@ -3647,7 +4710,10 @@
     },
     {
      "main": "Death rate",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Mortality rate"
+     ]
     },
     {
      "main": "Population growth",
@@ -3666,7 +4732,11 @@
     },
     {
      "main": "Replacement-level fertility",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Replacement level",
+      "Replacement fertility"
+     ]
     },
     {
      "main": "Life expectancy",
@@ -3674,11 +4744,19 @@
     },
     {
      "main": "Infant mortality",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Infant mortality rate",
+      "IMR"
+     ]
     },
     {
      "main": "Demographic transition",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Demographic transition model",
+      "DTM"
+     ]
     },
     {
      "main": "Age structure diagram",
@@ -3693,11 +4771,17 @@
     },
     {
      "main": "Crude birth rate",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "CBR"
+     ]
     },
     {
      "main": "Crude death rate",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "CDR"
+     ]
     },
     {
      "main": "Doubling time",
@@ -3705,7 +4789,10 @@
     },
     {
      "main": "Zero population growth",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "ZPG"
+     ]
     },
     {
      "main": "IPAT equation",
@@ -3723,11 +4810,17 @@
     },
     {
      "main": "Carrying capacity",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "K"
+     ]
     },
     {
      "main": "Ecological footprint",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Footprint"
+     ]
     },
     {
      "main": "Pre-industrial stage",
@@ -3747,11 +4840,17 @@
     },
     {
      "main": "Net migration rate",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Migration rate"
+     ]
     },
     {
      "main": "Dependency ratio",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "Dependency"
+     ]
     }
    ],
    "decoys": [
@@ -3774,7 +4873,10 @@
     },
     {
      "main": "Air pollution",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Smog"
+     ]
     },
     {
      "main": "Mercury",
@@ -3789,7 +4891,10 @@
     },
     {
      "main": "Mosquitoes",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Mosquito"
+     ]
     },
     {
      "main": "Malaria",
@@ -3819,7 +4924,11 @@
     },
     {
      "main": "Lyme disease",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Lyme",
+      "Ticks"
+     ]
     },
     {
      "main": "Dysentery",
@@ -3827,23 +4936,38 @@
     },
     {
      "main": "West Nile virus",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "West Nile"
+     ]
     },
     {
      "main": "Zika virus",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Zika"
+     ]
     },
     {
      "main": "Tuberculosis",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "TB"
+     ]
     },
     {
      "main": "Mesothelioma",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Asbestosis"
+     ]
     },
     {
      "main": "Endocrine disruptors",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Endocrine disruptor"
+     ]
     },
     {
      "main": "BPA",
@@ -3854,19 +4978,31 @@
     },
     {
      "main": "Phthalates",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Phthalate"
+     ]
     },
     {
      "main": "Sick building syndrome",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Indoor air pollution"
+     ]
     },
     {
      "main": "Schistosomiasis",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Bilharzia"
+     ]
     },
     {
      "main": "Dengue fever",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Dengue"
+     ]
     },
     {
      "main": "Arsenic",
@@ -3878,11 +5014,18 @@
     },
     {
      "main": "PCBs",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Polychlorinated biphenyls",
+      "PCB"
+     ]
     },
     {
      "main": "Black lung disease",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Black lung"
+     ]
     }
    ],
    "decoys": [
@@ -3910,15 +5053,25 @@
     },
     {
      "main": "Carcinogen",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Carcinogens"
+     ]
     },
     {
      "main": "LD50",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "Lethal dose 50",
+      "Median lethal dose"
+     ]
     },
     {
      "main": "Dose-response curve",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Dose response"
+     ]
     },
     {
      "main": "Bioaccumulation",
@@ -3934,7 +5087,10 @@
     },
     {
      "main": "Teratogen",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Teratogens"
+     ]
     },
     {
      "main": "Parts per million",
@@ -3945,11 +5101,18 @@
     },
     {
      "main": "Threshold dose",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Threshold"
+     ]
     },
     {
      "main": "Synergism",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Synergy",
+      "Synergistic effect"
+     ]
     },
     {
      "main": "Persistence",
@@ -3965,7 +5128,10 @@
     },
     {
      "main": "ED50",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Effective dose 50"
+     ]
     },
     {
      "main": "Neurotoxin",
@@ -3973,7 +5139,10 @@
     },
     {
      "main": "Endocrine disruptor",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Endocrine disruptors"
+     ]
     },
     {
      "main": "Allergen",
@@ -3985,7 +5154,10 @@
     },
     {
      "main": "Precautionary principle",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Precautionary"
+     ]
     },
     {
      "main": "Parts per billion",
@@ -4023,7 +5195,11 @@
     },
     {
      "main": "Ozone hole",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Hole in the ozone layer",
+      "Antarctic ozone hole"
+     ]
     },
     {
      "main": "CFCs",
@@ -4049,7 +5225,11 @@
     },
     {
      "main": "Aerosol cans",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Aerosols",
+      "Aerosol sprays"
+     ]
     },
     {
      "main": "Halons",
@@ -4083,7 +5263,10 @@
     },
     {
      "main": "Methyl bromide",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "CH3Br"
+     ]
     },
     {
      "main": "HCFCs",
@@ -4095,11 +5278,18 @@
     },
     {
      "main": "Polar stratospheric clouds",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "PSCs"
+     ]
     },
     {
      "main": "Dobson unit",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Dobson units",
+      "DU"
+     ]
     },
     {
      "main": "Freon",
@@ -4107,11 +5297,17 @@
     },
     {
      "main": "Methyl chloroform",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Trichloroethane"
+     ]
     },
     {
      "main": "Polar vortex",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Antarctic vortex"
+     ]
     }
    ],
    "decoys": [
@@ -4148,27 +5344,49 @@
     },
     {
      "main": "Car exhaust",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Vehicle emissions",
+      "Exhaust"
+     ]
     },
     {
      "main": "Dead lakes",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Acidified lakes",
+      "Lake acidification"
+     ]
     },
     {
      "main": "Damaged forests",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Forest damage",
+      "Dead trees"
+     ]
     },
     {
      "main": "Corroded buildings",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Building damage",
+      "Corrosion"
+     ]
     },
     {
      "main": "Sulfuric acid",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "H2SO4"
+     ]
     },
     {
      "main": "Nitric acid",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "HNO3"
+     ]
     },
     {
      "main": "Low pH",
@@ -4176,7 +5394,10 @@
     },
     {
      "main": "Aluminum leaching",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Aluminum toxicity"
+     ]
     },
     {
      "main": "Calcium depletion",
@@ -4184,15 +5405,25 @@
     },
     {
      "main": "Limestone buffering",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Buffering"
+     ]
     },
     {
      "main": "Liming lakes",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Liming"
+     ]
     },
     {
      "main": "Scrubbers",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Scrubber",
+      "Flue gas desulfurization"
+     ]
     },
     {
      "main": "Acid deposition",
@@ -4208,7 +5439,10 @@
     },
     {
      "main": "Catalytic converter",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Catalytic converters"
+     ]
     },
     {
      "main": "Cap-and-trade",
@@ -4216,7 +5450,10 @@
     },
     {
      "main": "Statue erosion",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Damaged statues"
+     ]
     },
     {
      "main": "Mobilized heavy metals",
@@ -4245,13 +5482,17 @@
     {
      "main": "Fish farming",
      "aliases": [
-      "aquaculture"
+      "aquaculture",
+      "Fish farms"
      ],
      "p": 0.14
     },
     {
      "main": "Trawling",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Trawlers"
+     ]
     },
     {
      "main": "Bottom trawling",
@@ -4259,27 +5500,48 @@
     },
     {
      "main": "Longline fishing",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Longlining",
+      "Longlines"
+     ]
     },
     {
      "main": "Drift nets",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Driftnet fishing"
+     ]
     },
     {
      "main": "Purse seine",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Purse seining",
+      "Purse seine nets"
+     ]
     },
     {
      "main": "Fishery collapse",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Fisheries collapse",
+      "Collapse"
+     ]
     },
     {
      "main": "Dynamite fishing",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Blast fishing"
+     ]
     },
     {
      "main": "Ghost nets",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Ghost fishing"
+     ]
     },
     {
      "main": "Tragedy of the commons",
@@ -4287,7 +5549,10 @@
     },
     {
      "main": "Maximum sustainable yield",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "MSY"
+     ]
     },
     {
      "main": "Fishing down the food web",
@@ -4306,7 +5571,10 @@
     },
     {
      "main": "Gill nets",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Gillnetting"
+     ]
     },
     {
      "main": "Cyanide fishing",
@@ -4314,19 +5582,31 @@
     },
     {
      "main": "Shark finning",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Finning"
+     ]
     },
     {
      "main": "Grand Banks cod collapse",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Cod collapse"
+     ]
     },
     {
      "main": "Pole and line fishing",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Pole and line"
+     ]
     },
     {
      "main": "Marine Stewardship Council",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "MSC"
+     ]
     }
    ],
    "decoys": [
@@ -4354,35 +5634,62 @@
     },
     {
      "main": "Subsidies",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Subsidy"
+     ]
     },
     {
      "main": "Cap and trade",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Emissions trading"
+     ]
     },
     {
      "main": "Tradable permits",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Tradeable permits",
+      "Marketable permits"
+     ]
     },
     {
      "main": "Green taxes",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Green tax",
+      "Environmental tax"
+     ]
     },
     {
      "main": "Environmental impact statement",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "EIS",
+      "Environmental impact assessment"
+     ]
     },
     {
      "main": "Externalities",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Externality"
+     ]
     },
     {
      "main": "Pigouvian tax",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Pigovian tax"
+     ]
     },
     {
      "main": "Polluter pays principle",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Polluter pays"
+     ]
     },
     {
      "main": "Command and control",
@@ -4390,7 +5697,10 @@
     },
     {
      "main": "Market-based approach",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Market based"
+     ]
     },
     {
      "main": "Triple bottom line",
@@ -4402,7 +5712,10 @@
     },
     {
      "main": "Full-cost pricing",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Full cost accounting"
+     ]
     },
     {
      "main": "Ecosystem valuation",
@@ -4425,7 +5738,11 @@
     },
     {
      "main": "Carbon offsets",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Carbon offset",
+      "Offsets"
+     ]
     },
     {
      "main": "Feed-in tariff",
@@ -4450,13 +5767,17 @@
     {
      "main": "Deepwater Horizon",
      "aliases": [
-      "BP oil spill"
+      "BP oil spill",
+      "Gulf oil spill"
      ],
      "p": 0.17
     },
     {
      "main": "Exxon Valdez",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Exxon Valdez oil spill"
+     ]
     },
     {
      "main": "Dust Bowl",
@@ -4468,15 +5789,24 @@
     },
     {
      "main": "Love Canal",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Love Canal disaster"
+     ]
     },
     {
      "main": "Three Mile Island",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "TMI"
+     ]
     },
     {
      "main": "Flint water crisis",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Flint"
+     ]
     },
     {
      "main": "Bhopal disaster",
@@ -4494,19 +5824,32 @@
     },
     {
      "main": "Cuyahoga River fire",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Cuyahoga"
+     ]
     },
     {
      "main": "Great Smog of London",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "London smog",
+      "Great Smog"
+     ]
     },
     {
      "main": "Aral Sea",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Aral Sea disaster"
+     ]
     },
     {
      "main": "Donora smog",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Donora"
+     ]
     },
     {
      "main": "Times Beach",
@@ -4514,27 +5857,45 @@
     },
     {
      "main": "Seveso disaster",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Seveso"
+     ]
     },
     {
      "main": "Kuwaiti oil fires",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Kuwait oil fires"
+     ]
     },
     {
      "main": "Lake Nyos",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Lake Nyos disaster"
+     ]
     },
     {
      "main": "Centralia mine fire",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Centralia"
+     ]
     },
     {
      "main": "Kingston coal ash spill",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Kingston Fossil Plant"
+     ]
     },
     {
      "main": "East Palestine derailment",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "East Palestine"
+     ]
     },
     {
      "main": "Dead Sea shrinking",
@@ -4575,7 +5936,10 @@
     },
     {
      "main": "Al Gore",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Albert Gore"
+     ]
     },
     {
      "main": "Aldo Leopold",
@@ -4607,7 +5971,10 @@
     },
     {
      "main": "Theodore Roosevelt",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "TR"
+     ]
     },
     {
      "main": "Gifford Pinchot",
@@ -4659,7 +6026,8 @@
     {
      "main": "Jacques Cousteau",
      "aliases": [
-      "Cousteau"
+      "Cousteau",
+      "Jacques-Yves Cousteau"
      ],
      "p": 0.00087
     },
@@ -4712,30 +6080,46 @@
     },
     {
      "main": "Calorie",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Calories"
+     ]
     },
     {
      "main": "Kilowatt",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "kW"
+     ]
     },
     {
      "main": "Megawatt",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "MW"
+     ]
     },
     {
      "main": "BTU",
      "aliases": [
-      "British thermal unit"
+      "British thermal unit",
+      "BTUs"
      ],
      "p": 0.038
     },
     {
      "main": "Horsepower",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "HP"
+     ]
     },
     {
      "main": "Gigawatt",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "GW"
+     ]
     },
     {
      "main": "Therm",
@@ -4743,11 +6127,17 @@
     },
     {
      "main": "Quad",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Quadrillion BTU"
+     ]
     },
     {
      "main": "Terawatt-hour",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "TWh"
+     ]
     },
     {
      "main": "Erg",
@@ -4755,11 +6145,17 @@
     },
     {
      "main": "Electron volt",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "eV"
+     ]
     },
     {
      "main": "Barrel of oil equivalent",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "BOE"
+     ]
     },
     {
      "main": "Ton of coal equivalent",
@@ -4767,15 +6163,24 @@
     },
     {
      "main": "Foot-pound",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "ft-lb"
+     ]
     },
     {
      "main": "Megajoule",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "MJ"
+     ]
     },
     {
      "main": "Kilocalorie",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "kcal"
+     ]
     }
    ],
    "decoys": [
@@ -4804,7 +6209,10 @@
     },
     {
      "main": "Skyscrapers",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Tall buildings"
+     ]
     },
     {
      "main": "Parks",
@@ -4812,11 +6220,19 @@
     },
     {
      "main": "Urban heat island",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Heat island",
+      "Urban heat island effect"
+     ]
     },
     {
      "main": "Impervious surfaces",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Impervious surface",
+      "Pavement"
+     ]
     },
     {
      "main": "Urban sprawl",
@@ -4824,15 +6240,24 @@
     },
     {
      "main": "Public transportation",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Public transit"
+     ]
     },
     {
      "main": "Green space",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Green spaces"
+     ]
     },
     {
      "main": "Stormwater runoff",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Storm water"
+     ]
     },
     {
      "main": "Smart growth",
@@ -4852,35 +6277,59 @@
     },
     {
      "main": "Infill development",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Infill"
+     ]
     },
     {
      "main": "Mixed-use zoning",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mixed use"
+     ]
     },
     {
      "main": "Bioswale",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Bioswales"
+     ]
     },
     {
      "main": "Rain garden",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Rain gardens"
+     ]
     },
     {
      "main": "Urban growth boundary",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Growth boundary"
+     ]
     },
     {
      "main": "Transit-oriented development",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "TOD"
+     ]
     },
     {
      "main": "Permeable pavement",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Porous pavement"
+     ]
     },
     {
      "main": "Combined sewer overflow",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "CSO"
+     ]
     }
    ],
    "decoys": [
@@ -4907,11 +6356,17 @@
     },
     {
      "main": "Plants",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Vegetation"
+     ]
     },
     {
      "main": "Fossil fuels",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Fossil fuel"
+     ]
     },
     {
      "main": "Soil",
@@ -4923,11 +6378,18 @@
     },
     {
      "main": "Limestone",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Calcium carbonate"
+     ]
     },
     {
      "main": "Sediments",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Sediment",
+      "Sedimentary rock"
+     ]
     },
     {
      "main": "Animals",
@@ -4939,7 +6401,10 @@
     },
     {
      "main": "Carbonate rocks",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Carbonate rock"
+     ]
     },
     {
      "main": "Marine sediments",
@@ -4947,7 +6412,10 @@
     },
     {
      "main": "Peat bogs",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Peat"
+     ]
     },
     {
      "main": "Deep ocean",
@@ -4967,7 +6435,10 @@
     },
     {
      "main": "Methane hydrates",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Methane hydrate"
+     ]
     },
     {
      "main": "Biomass",
@@ -4995,7 +6466,10 @@
    "answers": [
     {
      "main": "Nitrogen fixation",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Fixation"
+     ]
     },
     {
      "main": "Fertilizer",
@@ -5014,11 +6488,17 @@
     },
     {
      "main": "Nitrification",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "Nitrifying bacteria"
+     ]
     },
     {
      "main": "Denitrification",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Denitrifying bacteria"
+     ]
     },
     {
      "main": "Ammonia",
@@ -5030,7 +6510,10 @@
     },
     {
      "main": "Ammonification",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Mineralization"
+     ]
     },
     {
      "main": "Phosphate",
@@ -5050,7 +6533,10 @@
     },
     {
      "main": "Root nodules",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Nodules"
+     ]
     },
     {
      "main": "Nitrite",
@@ -5062,7 +6548,11 @@
     },
     {
      "main": "Haber-Bosch process",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Haber process",
+      "Haber-Bosch"
+     ]
     },
     {
      "main": "Weathering",
@@ -5078,7 +6568,10 @@
     },
     {
      "main": "Legumes",
-     "p": 0.00064
+     "p": 0.00064,
+     "aliases": [
+      "Legume"
+     ]
     },
     {
      "main": "Ammonium",
@@ -5086,7 +6579,10 @@
     },
     {
      "main": "Nitrosomonas",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Nitrobacter"
+     ]
     },
     {
      "main": "Eutrophication",
@@ -5128,15 +6624,24 @@
     },
     {
      "main": "Mayflies",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Mayfly"
+     ]
     },
     {
      "main": "Stoneflies",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Stonefly"
+     ]
     },
     {
      "main": "Caddisflies",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Caddisfly"
+     ]
     },
     {
      "main": "Trout",
@@ -5152,7 +6657,10 @@
     },
     {
      "main": "Freshwater mussels",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Mussels"
+     ]
     },
     {
      "main": "Spotted owl",
@@ -5164,7 +6672,10 @@
     },
     {
      "main": "Macroinvertebrates",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Benthic macroinvertebrates"
+     ]
     },
     {
      "main": "Species richness",
@@ -5176,11 +6687,18 @@
     },
     {
      "main": "Shannon diversity index",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Shannon index",
+      "Diversity index"
+     ]
     },
     {
      "main": "Keystone species",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Keystone"
+     ]
     },
     {
      "main": "Coral health",
@@ -5228,15 +6746,24 @@
     },
     {
      "main": "Control group",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Control"
+     ]
     },
     {
      "main": "Independent variable",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "IV"
+     ]
     },
     {
      "main": "Dependent variable",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "DV"
+     ]
     },
     {
      "main": "Sample size",
@@ -5248,15 +6775,25 @@
     },
     {
      "main": "Quadrat sampling",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Quadrat"
+     ]
     },
     {
      "main": "Transect",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Line transect"
+     ]
     },
     {
      "main": "Mark and recapture",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Capture-recapture",
+      "Mark recapture"
+     ]
     },
     {
      "main": "Natural experiment",
@@ -5276,7 +6813,10 @@
     },
     {
      "main": "GIS",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Geographic information system"
+     ]
     },
     {
      "main": "Uncertainty",
@@ -5288,7 +6828,10 @@
     },
     {
      "main": "Model",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Modeling"
+     ]
     },
     {
      "main": "Bias",
@@ -5316,11 +6859,17 @@
     },
     {
      "main": "Tides",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Tide"
+     ]
     },
     {
      "main": "Waves",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Wave"
+     ]
     },
     {
      "main": "Coral reef",
@@ -5336,7 +6885,11 @@
     },
     {
      "main": "Gyre",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Gyres",
+      "Ocean gyre"
+     ]
     },
     {
      "main": "Continental shelf",
@@ -5344,7 +6897,10 @@
     },
     {
      "main": "Thermohaline circulation",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Ocean conveyor belt"
+     ]
     },
     {
      "main": "Kuroshio Current",
@@ -5368,11 +6924,17 @@
     },
     {
      "main": "Antarctic Circumpolar Current",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "ACC"
+     ]
     },
     {
      "main": "Ekman transport",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Ekman spiral"
+     ]
     },
     {
      "main": "Mariana Trench",
@@ -5380,7 +6942,10 @@
     },
     {
      "main": "Abyssal plain",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Abyssal plains"
+     ]
     },
     {
      "main": "Downwelling",
@@ -5388,7 +6953,11 @@
     },
     {
      "main": "Great Ocean Conveyor Belt",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Global conveyor belt",
+      "Conveyor belt"
+     ]
     },
     {
      "main": "Benguela Current",
@@ -5419,15 +6988,26 @@
     },
     {
      "main": "Plastic bottles",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Plastic",
+      "Plastics"
+     ]
     },
     {
      "main": "Glass",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Glass bottles",
+      "Glass jars"
+     ]
     },
     {
      "main": "Cardboard",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Corrugated cardboard"
+     ]
     },
     {
      "main": "Steel cans",
@@ -5438,15 +7018,24 @@
     },
     {
      "main": "Newspaper",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Newspapers"
+     ]
     },
     {
      "main": "Electronics",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "E-waste"
+     ]
     },
     {
      "main": "Batteries",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Battery"
+     ]
     },
     {
      "main": "Motor oil",
@@ -5454,7 +7043,10 @@
     },
     {
      "main": "Tires",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Tyres"
+     ]
     },
     {
      "main": "Scrap metal",
@@ -5467,7 +7059,8 @@
     {
      "main": "Textiles",
      "aliases": [
-      "clothing"
+      "clothing",
+      "Fabric"
      ],
      "p": 0.0016
     },
@@ -5489,23 +7082,39 @@
     },
     {
      "main": "Food scraps",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Food waste"
+     ]
     },
     {
      "main": "Yard waste",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Yard trimmings"
+     ]
     },
     {
      "main": "Printer cartridges",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Ink cartridges"
+     ]
     },
     {
      "main": "PET",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "PETE",
+      "Polyethylene terephthalate"
+     ]
     },
     {
      "main": "HDPE",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "High-density polyethylene"
+     ]
     },
     {
      "main": "Styrofoam",
@@ -5532,15 +7141,27 @@
    "answers": [
     {
      "main": "Coal plant",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Coal-fired power plant",
+      "Coal power plant"
+     ]
     },
     {
      "main": "Nuclear plant",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Nuclear power plant",
+      "Nuclear reactor"
+     ]
     },
     {
      "main": "Wind turbine",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Wind turbines",
+      "Wind farm"
+     ]
     },
     {
      "main": "Solar panel",
@@ -5549,17 +7170,25 @@
     {
      "main": "Hydroelectric dam",
      "aliases": [
-      "dam"
+      "dam",
+      "Hydroelectric plant"
      ],
      "p": 0.096
     },
     {
      "main": "Natural gas plant",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Gas plant",
+      "Gas-fired plant"
+     ]
     },
     {
      "main": "Geothermal plant",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Geothermal power plant"
+     ]
     },
     {
      "main": "Generator",
@@ -5571,23 +7200,41 @@
     },
     {
      "main": "Photovoltaic cell",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "PV cell",
+      "Solar cell"
+     ]
     },
     {
      "main": "Combined cycle plant",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Combined cycle gas turbine",
+      "CCGT"
+     ]
     },
     {
      "main": "Peaker plant",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Peaker",
+      "Peaking power plant"
+     ]
     },
     {
      "main": "Tidal barrage",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Tidal power plant"
+     ]
     },
     {
      "main": "Concentrated solar plant",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Solar thermal plant"
+     ]
     },
     {
      "main": "Run-of-river",
@@ -5595,7 +7242,10 @@
     },
     {
      "main": "Pumped storage",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Pumped hydro"
+     ]
     },
     {
      "main": "Fuel cell",
@@ -5607,7 +7257,10 @@
     },
     {
      "main": "Cogeneration plant",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "CHP plant"
+     ]
     },
     {
      "main": "Biomass plant",
@@ -5615,7 +7268,10 @@
     },
     {
      "main": "Offshore wind farm",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Offshore wind"
+     ]
     },
     {
      "main": "Microgrid",
@@ -5651,15 +7307,24 @@
     },
     {
      "main": "Ecological footprint",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Footprint"
+     ]
     },
     {
      "main": "Carbon footprint",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Carbon footprints"
+     ]
     },
     {
      "main": "Sustainable development",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Sustainable growth"
+     ]
     },
     {
      "main": "Preservation",
@@ -5679,7 +7344,10 @@
     },
     {
      "main": "Circular economy",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Circularity"
+     ]
     },
     {
      "main": "Cradle to grave",
@@ -5691,11 +7359,17 @@
     },
     {
      "main": "Intergenerational equity",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Intergenerational justice"
+     ]
     },
     {
      "main": "Ecosystem-based management",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Ecosystem management"
+     ]
     },
     {
      "main": "Biocapacity",
@@ -5703,15 +7377,27 @@
     },
     {
      "main": "Overshoot",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Ecological overshoot",
+      "Earth Overshoot Day"
+     ]
     },
     {
      "main": "Brundtland Report",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Our Common Future",
+      "Brundtland Commission"
+     ]
     },
     {
      "main": "Life-cycle assessment",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "LCA",
+      "Life cycle analysis"
+     ]
     },
     {
      "main": "Precautionary principle",
@@ -5747,15 +7433,25 @@
     },
     {
      "main": "High pressure",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "High pressure system",
+      "Anticyclone"
+     ]
     },
     {
      "main": "Low pressure",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Low pressure system"
+     ]
     },
     {
      "main": "Air mass",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Air masses"
+     ]
     },
     {
      "main": "Dew point",
@@ -5771,11 +7467,17 @@
     },
     {
      "main": "Maritime tropical",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "mT"
+     ]
     },
     {
      "main": "Continental polar",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "cP"
+     ]
     },
     {
      "main": "Inversion",
@@ -5786,15 +7488,25 @@
     },
     {
      "main": "Adiabatic cooling",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Adiabatic"
+     ]
     },
     {
      "main": "Lapse rate",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Environmental lapse rate"
+     ]
     },
     {
      "main": "Barometric pressure",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Air pressure",
+      "Atmospheric pressure"
+     ]
     },
     {
      "main": "Relative humidity",
@@ -5802,23 +7514,38 @@
     },
     {
      "main": "Cumulonimbus",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Thunderstorm clouds"
+     ]
     },
     {
      "main": "Isobar",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Isobars"
+     ]
     },
     {
      "main": "Orographic precipitation",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Orographic rainfall"
+     ]
     },
     {
      "main": "Sea breeze",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Land breeze"
+     ]
     },
     {
      "main": "Katabatic wind",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Katabatic"
+     ]
     }
    ],
    "decoys": [
@@ -5834,15 +7561,24 @@
    "answers": [
     {
      "main": "Igneous",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Igneous rock"
+     ]
     },
     {
      "main": "Sedimentary",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Sedimentary rock"
+     ]
     },
     {
      "main": "Metamorphic",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Metamorphic rock"
+     ]
     },
     {
      "main": "Weathering",
@@ -5894,7 +7630,10 @@
     },
     {
      "main": "Lithification",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Lithify"
+     ]
     },
     {
      "main": "Obsidian",
@@ -5930,15 +7669,26 @@
     },
     {
      "main": "Uplift",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Tectonic uplift"
+     ]
     },
     {
      "main": "Extrusive",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Extrusive igneous",
+      "Volcanic rock"
+     ]
     },
     {
      "main": "Intrusive",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Intrusive igneous",
+      "Plutonic"
+     ]
     }
    ],
    "decoys": [
