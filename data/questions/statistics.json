@@ -22,7 +22,10 @@
     },
     {
      "main": "Mode",
-     "p": 0.097
+     "p": 0.097,
+     "aliases": [
+      "Modal value"
+     ]
     },
     {
      "main": "Range",
@@ -45,15 +48,26 @@
     },
     {
      "main": "Standard deviation",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "SD",
+      "Std dev",
+      "Standard dev"
+     ]
     },
     {
      "main": "Variance",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Var"
+     ]
     },
     {
      "main": "Outlier",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Outliers"
+     ]
     },
     {
      "main": "Sample",
@@ -65,7 +79,10 @@
     },
     {
      "main": "Histogram",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Histograms"
+     ]
     },
     {
      "main": "Scatter plot",
@@ -76,7 +93,10 @@
     },
     {
      "main": "Correlation",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Correlation coefficient"
+     ]
     },
     {
      "main": "Quartile",
@@ -94,7 +114,10 @@
     },
     {
      "main": "Bias",
-     "p": 0.0098
+     "p": 0.0098,
+     "aliases": [
+      "Biased"
+     ]
     },
     {
      "main": "Normal distribution",
@@ -105,7 +128,11 @@
     },
     {
      "main": "Margin of error",
-     "p": 0.0078
+     "p": 0.0078,
+     "aliases": [
+      "MOE",
+      "ME"
+     ]
     },
     {
      "main": "Frequency",
@@ -113,7 +140,10 @@
     },
     {
      "main": "Regression",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Linear regression"
+     ]
     },
     {
      "main": "Z-score",
@@ -131,11 +161,18 @@
     },
     {
      "main": "Null hypothesis",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Ho",
+      "H0"
+     ]
     },
     {
      "main": "Confidence interval",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "CI"
+     ]
     },
     {
      "main": "Interquartile range",
@@ -157,15 +194,24 @@
     },
     {
      "main": "Binomial distribution",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Binomial"
+     ]
     },
     {
      "main": "Poisson distribution",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Poisson"
+     ]
     },
     {
      "main": "Expected value",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "EV"
+     ]
     },
     {
      "main": "Chi-square",
@@ -183,7 +229,10 @@
     },
     {
      "main": "Standard error",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "SE"
+     ]
     },
     {
      "main": "Bayes theorem",
@@ -194,7 +243,10 @@
     },
     {
      "main": "Central limit theorem",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "CLT"
+     ]
     },
     {
      "main": "Covariance",
@@ -202,7 +254,10 @@
     },
     {
      "main": "Residual",
-     "p": 0.00015
+     "p": 0.00015,
+     "aliases": [
+      "Residuals"
+     ]
     },
     {
      "main": "Stratified sample",
@@ -213,19 +268,34 @@
     },
     {
      "main": "Type I error",
-     "p": 0.00011
+     "p": 0.00011,
+     "aliases": [
+      "Type 1 error",
+      "False positive"
+     ]
     },
     {
      "main": "Type II error",
-     "p": 0.000097
+     "p": 0.000097,
+     "aliases": [
+      "Type 2 error",
+      "False negative"
+     ]
     },
     {
      "main": "Degrees of freedom",
-     "p": 0.000084
+     "p": 0.000084,
+     "aliases": [
+      "df",
+      "DOF"
+     ]
     },
     {
      "main": "Percentile",
-     "p": 0.000073
+     "p": 0.000073,
+     "aliases": [
+      "Percentiles"
+     ]
     }
    ]
   },
@@ -255,7 +325,11 @@
     },
     {
      "main": "Standard deviation",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "SD",
+      "Std dev"
+     ]
     },
     {
      "main": "Interquartile range",
@@ -281,11 +355,17 @@
     },
     {
      "main": "Trimmed mean",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Truncated mean"
+     ]
     },
     {
      "main": "Weighted mean",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Weighted average"
+     ]
     },
     {
      "main": "Midrange",
@@ -304,11 +384,17 @@
     },
     {
      "main": "Coefficient of variation",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "CV"
+     ]
     },
     {
      "main": "Semi-interquartile range",
-     "p": 0.00095
+     "p": 0.00095,
+     "aliases": [
+      "Quartile deviation"
+     ]
     },
     {
      "main": "Geometric mean",
@@ -324,7 +410,10 @@
     },
     {
      "main": "Population standard deviation",
-     "p": 0.00054
+     "p": 0.00054,
+     "aliases": [
+      "Sigma"
+     ]
     }
    ],
    "decoys": [
@@ -347,7 +436,11 @@
     },
     {
      "main": "Pie chart",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Pie graph",
+      "Circle graph"
+     ]
     },
     {
      "main": "Histogram",
@@ -355,7 +448,11 @@
     },
     {
      "main": "Line graph",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Line chart",
+      "Line plot"
+     ]
     },
     {
      "main": "Scatterplot",
@@ -388,11 +485,18 @@
     },
     {
      "main": "Two-way table",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Contingency table"
+     ]
     },
     {
      "main": "Time plot",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Time series plot",
+      "Time series graph"
+     ]
     },
     {
      "main": "Cumulative relative frequency plot",
@@ -403,7 +507,11 @@
     },
     {
      "main": "Segmented bar graph",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Stacked bar graph",
+      "Segmented bar chart"
+     ]
     },
     {
      "main": "Mosaic plot",
@@ -411,31 +519,53 @@
     },
     {
      "main": "Residual plot",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Residuals plot"
+     ]
     },
     {
      "main": "Normal probability plot",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Normal quantile plot",
+      "QQ plot"
+     ]
     },
     {
      "main": "Parallel box plots",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Side-by-side box plots"
+     ]
     },
     {
      "main": "Back-to-back stemplot",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Back-to-back stem-and-leaf"
+     ]
     },
     {
      "main": "Side-by-side bar graph",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Clustered bar graph"
+     ]
     },
     {
      "main": "Frequency polygon",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Frequency polygons"
+     ]
     },
     {
      "main": "Pictograph",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Pictogram"
+     ]
     },
     {
      "main": "Heat map",
@@ -455,19 +585,33 @@
    "answers": [
     {
      "main": "Symmetric",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Symmetrical"
+     ]
     },
     {
      "main": "Skewed",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Skew"
+     ]
     },
     {
      "main": "Skewed left",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Left-skewed",
+      "Negative skew"
+     ]
     },
     {
      "main": "Skewed right",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Right-skewed",
+      "Positive skew"
+     ]
     },
     {
      "main": "Bell-shaped",
@@ -478,15 +622,24 @@
     },
     {
      "main": "Unimodal",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "One peak"
+     ]
     },
     {
      "main": "Bimodal",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Two peaks"
+     ]
     },
     {
      "main": "Uniform",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Flat"
+     ]
     },
     {
      "main": "Outlier",
@@ -501,15 +654,24 @@
     },
     {
      "main": "Multimodal",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Many peaks"
+     ]
     },
     {
      "main": "Gaps",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Gap"
+     ]
     },
     {
      "main": "Clusters",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Cluster"
+     ]
     },
     {
      "main": "Mound-shaped",
@@ -525,11 +687,19 @@
     },
     {
      "main": "Heavy-tailed",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Heavy tails",
+      "Fat-tailed"
+     ]
     },
     {
      "main": "Light-tailed",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Light tails",
+      "Thin-tailed"
+     ]
     },
     {
      "main": "Kurtosis",
@@ -573,7 +743,10 @@
     },
     {
      "main": "Z-score",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Standard score"
+     ]
     },
     {
      "main": "Empirical rule",
@@ -584,11 +757,18 @@
     },
     {
      "main": "Standard normal distribution",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Standard normal",
+      "N(0,1)"
+     ]
     },
     {
      "main": "Symmetric about the mean",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Symmetric"
+     ]
     },
     {
      "main": "Area under the curve",
@@ -600,7 +780,10 @@
     },
     {
      "main": "Inflection points at one standard deviation",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Inflection points"
+     ]
     },
     {
      "main": "Normal probability plot",
@@ -615,7 +798,10 @@
     },
     {
      "main": "Inverse normal",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Inverse norm"
+     ]
     },
     {
      "main": "Normalcdf",
@@ -627,15 +813,25 @@
     },
     {
      "main": "Mean equals median",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mean = median"
+     ]
     },
     {
      "main": "Total area equals 1",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Total area is 1",
+      "Area equals 1"
+     ]
     },
     {
      "main": "Standardizing",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Standardize"
+     ]
     },
     {
      "main": "Tails",
@@ -643,7 +839,10 @@
     },
     {
      "main": "Central Limit Theorem",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "CLT"
+     ]
     }
    ],
    "decoys": [
@@ -663,15 +862,26 @@
     },
     {
      "main": "Positive association",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Positive correlation",
+      "Positive"
+     ]
     },
     {
      "main": "Negative association",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Negative correlation",
+      "Negative"
+     ]
     },
     {
      "main": "Linear",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Linear relationship"
+     ]
     },
     {
      "main": "Outlier",
@@ -709,7 +919,10 @@
     },
     {
      "main": "Y-intercept",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Intercept"
+     ]
     },
     {
      "main": "Coefficient of determination",
@@ -728,19 +941,33 @@
     },
     {
      "main": "Influential point",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Influential points",
+      "Influential observation"
+     ]
     },
     {
      "main": "High leverage point",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Leverage point",
+      "Leverage"
+     ]
     },
     {
      "main": "Extrapolation",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Extrapolate"
+     ]
     },
     {
      "main": "Lurking variable",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Confounding variable"
+     ]
     },
     {
      "main": "Standard deviation of residuals",
@@ -763,11 +990,19 @@
     },
     {
      "main": "Explanatory variable",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Independent variable",
+      "x variable"
+     ]
     },
     {
      "main": "Response variable",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Dependent variable",
+      "y variable"
+     ]
     }
    ],
    "decoys": [
@@ -794,23 +1029,38 @@
     },
     {
      "main": "Coincidence",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Chance"
+     ]
     },
     {
      "main": "Reverse causation",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Reverse causality"
+     ]
     },
     {
      "main": "Common response",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Common cause"
+     ]
     },
     {
      "main": "Third variable",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Third variable problem"
+     ]
     },
     {
      "main": "Not an experiment",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "No experiment"
+     ]
     },
     {
      "main": "Observational study",
@@ -818,7 +1068,10 @@
     },
     {
      "main": "Spurious correlation",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Spurious"
+     ]
     },
     {
      "main": "Simpson's paradox",
@@ -834,19 +1087,32 @@
     },
     {
      "main": "Omitted variable bias",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Omitted variable"
+     ]
     },
     {
      "main": "Small sample",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Small sample size"
+     ]
     },
     {
      "main": "Data dredging",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "P-hacking",
+      "Data mining"
+     ]
     },
     {
      "main": "Regression to the mean",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Regression toward the mean"
+     ]
     },
     {
      "main": "Collider bias",
@@ -877,7 +1143,11 @@
     },
     {
      "main": "Square root",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Sqrt",
+      "Square root transformation"
+     ]
     },
     {
      "main": "Square",
@@ -885,15 +1155,24 @@
     },
     {
      "main": "Reciprocal",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Inverse"
+     ]
     },
     {
      "main": "Exponential model",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Exponential"
+     ]
     },
     {
      "main": "Power model",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Power"
+     ]
     },
     {
      "main": "Natural log",
@@ -904,15 +1183,24 @@
     },
     {
      "main": "Log-log transformation",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Log-log"
+     ]
     },
     {
      "main": "Semi-log plot",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Semi-log"
+     ]
     },
     {
      "main": "Log of y",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Log y"
+     ]
     },
     {
      "main": "Log of x and y",
@@ -924,11 +1212,17 @@
     },
     {
      "main": "Box-Cox transformation",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Box-Cox"
+     ]
     },
     {
      "main": "Re-expression",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Re-express"
+     ]
     },
     {
      "main": "Ladder of powers",
@@ -957,49 +1251,60 @@
     {
      "main": "Simple random sample",
      "aliases": [
-      "SRS"
+      "SRS",
+      "Simple random sampling",
+      "Random sample"
      ],
      "p": 0.21
     },
     {
      "main": "Stratified random sample",
      "aliases": [
-      "stratified"
+      "stratified",
+      "Stratified random sampling",
+      "Stratified sample"
      ],
      "p": 0.18
     },
     {
      "main": "Cluster sample",
      "aliases": [
-      "cluster"
+      "cluster",
+      "Cluster sampling"
      ],
      "p": 0.15
     },
     {
      "main": "Systematic random sample",
      "aliases": [
-      "systematic"
+      "systematic",
+      "Systematic sampling",
+      "Systematic sample"
      ],
      "p": 0.13
     },
     {
      "main": "Convenience sample",
      "aliases": [
-      "convenience sampling"
+      "convenience sampling",
+      "Convenience"
      ],
      "p": 0.05
     },
     {
      "main": "Voluntary response sample",
      "aliases": [
-      "voluntary response"
+      "voluntary response",
+      "Voluntary sample",
+      "Self-selected sample"
      ],
      "p": 0.044
     },
     {
      "main": "Multistage sample",
      "aliases": [
-      "multistage"
+      "multistage",
+      "Multistage sampling"
      ],
      "p": 0.039
     },
@@ -1009,19 +1314,33 @@
     },
     {
      "main": "Quota sampling",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Quota sample"
+     ]
     },
     {
      "main": "Snowball sampling",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Snowball sample",
+      "Snowball"
+     ]
     },
     {
      "main": "Probability sample",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Probability sampling"
+     ]
     },
     {
      "main": "Judgment sampling",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Judgement sampling",
+      "Judgment sample"
+     ]
     },
     {
      "main": "Sampling with replacement",
@@ -1033,7 +1352,10 @@
     },
     {
      "main": "Random digit dialing",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "RDD"
+     ]
     },
     {
      "main": "Proportional stratified sample",
@@ -1041,7 +1363,10 @@
     },
     {
      "main": "Purposive sampling",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Purposive"
+     ]
     }
    ],
    "decoys": [
@@ -1061,7 +1386,10 @@
     },
     {
      "main": "Undercoverage",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Undercoverage bias"
+     ]
     },
     {
      "main": "Nonresponse bias",
@@ -1072,11 +1400,17 @@
     },
     {
      "main": "Response bias",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Response"
+     ]
     },
     {
      "main": "Voluntary response bias",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Voluntary bias"
+     ]
     },
     {
      "main": "Convenience sampling bias",
@@ -1091,39 +1425,66 @@
     },
     {
      "main": "Selection bias",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Selection"
+     ]
     },
     {
      "main": "Sampling bias",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Sample bias"
+     ]
     },
     {
      "main": "Social desirability bias",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Social desirability"
+     ]
     },
     {
      "main": "Interviewer bias",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Interviewer effect"
+     ]
     },
     {
      "main": "Leading question",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Leading questions"
+     ]
     },
     {
      "main": "Recall bias",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Recall"
+     ]
     },
     {
      "main": "Survivorship bias",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Survivor bias"
+     ]
     },
     {
      "main": "Acquiescence bias",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Yes bias"
+     ]
     },
     {
      "main": "Order effect",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Question order effect"
+     ]
     },
     {
      "main": "Self-selection bias",
@@ -1135,7 +1496,10 @@
     },
     {
      "main": "Measurement bias",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Measurement error"
+     ]
     }
    ],
    "decoys": [
@@ -1162,11 +1526,17 @@
     },
     {
      "main": "Replication",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Replicate"
+     ]
     },
     {
      "main": "Treatment",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Treatments"
+     ]
     },
     {
      "main": "Placebo",
@@ -1174,7 +1544,10 @@
     },
     {
      "main": "Blinding",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Blind"
+     ]
     },
     {
      "main": "Double-blind",
@@ -1182,15 +1555,24 @@
     },
     {
      "main": "Blocking",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Block"
+     ]
     },
     {
      "main": "Experimental unit",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Experimental units"
+     ]
     },
     {
      "main": "Factor",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Factors"
+     ]
     },
     {
      "main": "Response variable",
@@ -1202,15 +1584,25 @@
     },
     {
      "main": "Randomized block design",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Block design",
+      "RBD"
+     ]
     },
     {
      "main": "Matched pairs design",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Matched pairs"
+     ]
     },
     {
      "main": "Completely randomized design",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "CRD"
+     ]
     },
     {
      "main": "Placebo effect",
@@ -1222,15 +1614,24 @@
     },
     {
      "main": "Level of a factor",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Levels"
+     ]
     },
     {
      "main": "Subjects",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Participants"
+     ]
     },
     {
      "main": "Statistically significant",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Statistical significance"
+     ]
     },
     {
      "main": "Single-blind",
@@ -1266,7 +1667,10 @@
    "answers": [
     {
      "main": "Experiment",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Experimental study"
+     ]
     },
     {
      "main": "Observational study",
@@ -1282,11 +1686,18 @@
     },
     {
      "main": "Randomized controlled experiment",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Randomized controlled trial",
+      "RCT"
+     ]
     },
     {
      "main": "Sample survey",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Survey sample"
+     ]
     },
     {
      "main": "Case-control study",
@@ -1294,23 +1705,38 @@
     },
     {
      "main": "Cohort study",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Cohort"
+     ]
     },
     {
      "main": "Prospective study",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Prospective"
+     ]
     },
     {
      "main": "Retrospective study",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Retrospective"
+     ]
     },
     {
      "main": "Cross-sectional study",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Cross sectional"
+     ]
     },
     {
      "main": "Longitudinal study",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Longitudinal"
+     ]
     },
     {
      "main": "Matched pairs design",
@@ -1322,7 +1748,10 @@
     },
     {
      "main": "Natural experiment",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Natural"
+     ]
     },
     {
      "main": "Meta-analysis",
@@ -1354,11 +1783,17 @@
     },
     {
      "main": "Event",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Events"
+     ]
     },
     {
      "main": "Outcome",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Outcomes"
+     ]
     },
     {
      "main": "Sample space",
@@ -1366,19 +1801,31 @@
     },
     {
      "main": "Complement",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Complement of an event"
+     ]
     },
     {
      "main": "Addition rule",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Sum rule"
+     ]
     },
     {
      "main": "Multiplication rule",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Product rule"
+     ]
     },
     {
      "main": "Independent events",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Independence"
+     ]
     },
     {
      "main": "Mutually exclusive",
@@ -1389,7 +1836,10 @@
     },
     {
      "main": "Conditional probability",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Conditional"
+     ]
     },
     {
      "main": "Union",
@@ -1409,7 +1859,10 @@
     },
     {
      "main": "Bayes' theorem",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Bayes rule"
+     ]
     },
     {
      "main": "Tree diagram",
@@ -1421,11 +1874,17 @@
     },
     {
      "main": "Law of large numbers",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "LLN"
+     ]
     },
     {
      "main": "Law of total probability",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Total probability"
+     ]
     },
     {
      "main": "Odds",
@@ -1441,11 +1900,17 @@
     },
     {
      "main": "Joint probability",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Joint"
+     ]
     },
     {
      "main": "Marginal probability",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Marginal"
+     ]
     }
    ],
    "decoys": [
@@ -1461,35 +1926,59 @@
    "answers": [
     {
      "main": "Normal distribution",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Normal"
+     ]
     },
     {
      "main": "Binomial distribution",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Binomial"
+     ]
     },
     {
      "main": "Discrete random variable",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Discrete"
+     ]
     },
     {
      "main": "Continuous random variable",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Continuous"
+     ]
     },
     {
      "main": "Geometric distribution",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Geometric"
+     ]
     },
     {
      "main": "Uniform distribution",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Uniform"
+     ]
     },
     {
      "main": "t-distribution",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Student's t"
+     ]
     },
     {
      "main": "Chi-square distribution",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Chi-squared distribution"
+     ]
     },
     {
      "main": "Sampling distribution",
@@ -1497,11 +1986,17 @@
     },
     {
      "main": "Poisson distribution",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Poisson"
+     ]
     },
     {
      "main": "Exponential distribution",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Exponential"
+     ]
     },
     {
      "main": "F distribution",
@@ -1509,19 +2004,31 @@
     },
     {
      "main": "Bernoulli distribution",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Bernoulli"
+     ]
     },
     {
      "main": "Hypergeometric distribution",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Hypergeometric"
+     ]
     },
     {
      "main": "Negative binomial distribution",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Negative binomial"
+     ]
     },
     {
      "main": "Standard normal",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Z distribution"
+     ]
     },
     {
      "main": "Multinomial distribution",
@@ -1533,7 +2040,11 @@
     },
     {
      "main": "Probability density function",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "PDF",
+      "Density function"
+     ]
     }
    ],
    "decoys": [
@@ -1549,7 +2060,10 @@
    "answers": [
     {
      "main": "Fixed number of trials",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Fixed n"
+     ]
     },
     {
      "main": "Two outcomes",
@@ -1560,11 +2074,17 @@
     },
     {
      "main": "Independent trials",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Trials are independent"
+     ]
     },
     {
      "main": "Same probability of success",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Constant probability"
+     ]
     },
     {
      "main": "BINS",
@@ -1580,7 +2100,10 @@
     },
     {
      "main": "10 percent condition",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "10% condition"
+     ]
     },
     {
      "main": "Binary",
@@ -1608,11 +2131,17 @@
     },
     {
      "main": "Bernoulli trials",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Bernoulli"
+     ]
     },
     {
      "main": "Large counts condition for normal approximation",
-     "p": 0.00094
+     "p": 0.00094,
+     "aliases": [
+      "Large counts"
+     ]
     }
    ],
    "decoys": [
@@ -1647,23 +2176,39 @@
     },
     {
      "main": "E(X) = sum of x times p",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "E(X) = Σxp",
+      "Sum of x times p(x)"
+     ]
     },
     {
      "main": "Variance adds for independent variables",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Variances add"
+     ]
     },
     {
      "main": "Linear transformation",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Linear transformations"
+     ]
     },
     {
      "main": "Mean of a sum",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Means add"
+     ]
     },
     {
      "main": "Var(aX + b) = a squared Var(X)",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Var(aX+b) = a²Var(X)"
+     ]
     },
     {
      "main": "Mean of a difference",
@@ -1671,15 +2216,25 @@
     },
     {
      "main": "Variance of a difference adds",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Variances add for differences"
+     ]
     },
     {
      "main": "Binomial mean np",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "np"
+     ]
     },
     {
      "main": "Binomial standard deviation sqrt(np(1-p))",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "sqrt(np(1-p))",
+      "√(np(1−p))"
+     ]
     },
     {
      "main": "Geometric distribution mean 1/p",
@@ -1687,11 +2242,17 @@
     },
     {
      "main": "Cumulative distribution function",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "CDF"
+     ]
     },
     {
      "main": "Probability density curve",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Density curve"
+     ]
     },
     {
      "main": "Fair game",
@@ -1699,7 +2260,10 @@
     },
     {
      "main": "Law of large numbers",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "LLN"
+     ]
     }
    ],
    "decoys": [
@@ -1715,35 +2279,59 @@
    "answers": [
     {
      "main": "Central Limit Theorem",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "CLT"
+     ]
     },
     {
      "main": "Sample mean",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "x-bar"
+     ]
     },
     {
      "main": "Sample proportion",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "p-hat"
+     ]
     },
     {
      "main": "Standard error",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "SE"
+     ]
     },
     {
      "main": "Unbiased estimator",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Unbiased"
+     ]
     },
     {
      "main": "Sampling variability",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Sampling variation"
+     ]
     },
     {
      "main": "Larger sample means less variability",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Larger samples less variability"
+     ]
     },
     {
      "main": "Approximately normal",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Normal"
+     ]
     },
     {
      "main": "Standard deviation of x-bar = sigma over sqrt(n)",
@@ -1755,19 +2343,31 @@
     },
     {
      "main": "10 percent condition",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "10% condition"
+     ]
     },
     {
      "main": "Large counts condition",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Large counts"
+     ]
     },
     {
      "main": "n at least 30",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "n ≥ 30"
+     ]
     },
     {
      "main": "Biased estimator",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Biased"
+     ]
     },
     {
      "main": "Variability of a statistic",
@@ -1843,7 +2443,10 @@
     },
     {
      "main": "Chi-square",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Chi squared"
+     ]
     },
     {
      "main": "t",
@@ -1851,7 +2454,10 @@
     },
     {
      "main": "df",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Degrees of freedom"
+     ]
     },
     {
      "main": "H0",
@@ -1881,15 +2487,24 @@
     },
     {
      "main": "b0",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "b sub 0"
+     ]
     },
     {
      "main": "b1",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "b sub 1"
+     ]
     },
     {
      "main": "SE",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Standard error"
+     ]
     },
     {
      "main": "Lambda",
@@ -1909,15 +2524,24 @@
    "answers": [
     {
      "main": "Point estimate",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Statistic"
+     ]
     },
     {
      "main": "Margin of error",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "MOE"
+     ]
     },
     {
      "main": "Confidence level",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Level of confidence"
+     ]
     },
     {
      "main": "Interval",
@@ -1925,11 +2549,17 @@
     },
     {
      "main": "Critical value",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Critical values"
+     ]
     },
     {
      "main": "Standard error",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "SE"
+     ]
     },
     {
      "main": "Z-star",
@@ -1947,11 +2577,18 @@
     },
     {
      "main": "95 percent",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "95% confidence",
+      "95%"
+     ]
     },
     {
      "main": "Degrees of freedom",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "df"
+     ]
     },
     {
      "main": "Interpretation",
@@ -1959,7 +2596,10 @@
     },
     {
      "main": "Conditions",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Checking conditions"
+     ]
     },
     {
      "main": "Random condition",
@@ -1979,7 +2619,10 @@
     },
     {
      "main": "Plus four interval",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Plus 4"
+     ]
     },
     {
      "main": "Two-sample interval",
@@ -2016,33 +2659,54 @@
     {
      "main": "Larger sample size",
      "aliases": [
-      "bigger sample"
+      "bigger sample",
+      "Increase sample size",
+      "Larger n"
      ],
      "p": 0.26
     },
     {
      "main": "Lower confidence level",
-     "p": 0.22
+     "p": 0.22,
+     "aliases": [
+      "Decrease confidence level",
+      "Smaller confidence level"
+     ]
     },
     {
      "main": "Less variability",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Lower variability"
+     ]
     },
     {
      "main": "Smaller standard deviation",
-     "p": 0.062
+     "p": 0.062,
+     "aliases": [
+      "Lower standard deviation"
+     ]
     },
     {
      "main": "Smaller critical value",
-     "p": 0.055
+     "p": 0.055,
+     "aliases": [
+      "Lower critical value"
+     ]
     },
     {
      "main": "Smaller standard error",
-     "p": 0.049
+     "p": 0.049,
+     "aliases": [
+      "Lower standard error"
+     ]
     },
     {
      "main": "Quadrupling the sample size halves the width",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Quadruple sample size"
+     ]
     },
     {
      "main": "Stratification",
@@ -2050,15 +2714,24 @@
     },
     {
      "main": "Matched pairs design",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Matched pairs"
+     ]
     },
     {
      "main": "Reducing measurement error",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Less measurement error"
+     ]
     },
     {
      "main": "Proportion farther from 0.5",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "p far from 0.5"
+     ]
     },
     {
      "main": "Blocking",
@@ -2066,7 +2739,10 @@
     },
     {
      "main": "Smaller margin of error",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Lower margin of error"
+     ]
     }
    ],
    "decoys": [
@@ -2082,11 +2758,19 @@
    "answers": [
     {
      "main": "Null hypothesis",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Ho",
+      "H0"
+     ]
     },
     {
      "main": "Alternative hypothesis",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Ha",
+      "H1"
+     ]
     },
     {
      "main": "P-value",
@@ -2101,7 +2785,10 @@
     },
     {
      "main": "Test statistic",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "Test stat"
+     ]
     },
     {
      "main": "Conclusion",
@@ -2109,11 +2796,17 @@
     },
     {
      "main": "Reject the null",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Reject H0"
+     ]
     },
     {
      "main": "Fail to reject the null",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Fail to reject H0"
+     ]
     },
     {
      "main": "Conditions",
@@ -2121,27 +2814,47 @@
     },
     {
      "main": "Standardized test statistic",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Standardized statistic"
+     ]
     },
     {
      "main": "One-sided test",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "One-tailed test",
+      "One sided"
+     ]
     },
     {
      "main": "Two-sided test",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Two-tailed test",
+      "Two sided"
+     ]
     },
     {
      "main": "Type I error",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Type 1 error"
+     ]
     },
     {
      "main": "Type II error",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Type 2 error"
+     ]
     },
     {
      "main": "Power",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Power of a test"
+     ]
     },
     {
      "main": "Critical value",
@@ -2149,7 +2862,10 @@
     },
     {
      "main": "Rejection region",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Critical region"
+     ]
     },
     {
      "main": "Statistically significant",
@@ -2161,7 +2877,11 @@
     },
     {
      "main": "State-Plan-Do-Conclude",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "SPDC",
+      "4-step process"
+     ]
     },
     {
      "main": "Parameter of interest",
@@ -2169,7 +2889,10 @@
     },
     {
      "main": "Sampling distribution under H0",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Null distribution"
+     ]
     },
     {
      "main": "Effect size",
@@ -2189,23 +2912,39 @@
    "answers": [
     {
      "main": "Type I error",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Type 1 error"
+     ]
     },
     {
      "main": "Type II error",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Type 2 error"
+     ]
     },
     {
      "main": "False positive",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "False positives"
+     ]
     },
     {
      "main": "False negative",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "False negatives"
+     ]
     },
     {
      "main": "Power",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Statistical power",
+      "1 - beta = Power equals 1 minus beta"
+     ]
     },
     {
      "main": "Alpha",
@@ -2237,7 +2976,10 @@
     },
     {
      "main": "Trade-off between Type I and Type II",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Tradeoff"
+     ]
     },
     {
      "main": "Consequences of errors",
@@ -2253,11 +2995,17 @@
     },
     {
      "main": "Familywise error rate",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "FWER"
+     ]
     },
     {
      "main": "Bonferroni correction",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Bonferroni"
+     ]
     }
    ],
    "decoys": [
@@ -2273,15 +3021,25 @@
    "answers": [
     {
      "main": "One-sample z test for a proportion",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "One-proportion z test",
+      "1-prop z test"
+     ]
     },
     {
      "main": "One-sample t test for a mean",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "One-sample t test"
+     ]
     },
     {
      "main": "Chi-square test",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Chi-squared test"
+     ]
     },
     {
      "main": "Two-sample t test",
@@ -2289,7 +3047,11 @@
     },
     {
      "main": "Two-sample z test for proportions",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Two-proportion z test",
+      "2-prop z test"
+     ]
     },
     {
      "main": "Paired t test",
@@ -2300,27 +3062,48 @@
     },
     {
      "main": "Chi-square goodness of fit test",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Goodness of fit test",
+      "GOF test"
+     ]
     },
     {
      "main": "Chi-square test for independence",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Test for independence",
+      "Test of independence"
+     ]
     },
     {
      "main": "Chi-square test for homogeneity",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Test for homogeneity"
+     ]
     },
     {
      "main": "t test for the slope",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Slope t test",
+      "t test for slope"
+     ]
     },
     {
      "main": "Linear regression t test",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "LinRegTTest"
+     ]
     },
     {
      "main": "ANOVA",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Analysis of variance"
+     ]
     },
     {
      "main": "F test",
@@ -2332,19 +3115,33 @@
     },
     {
      "main": "Fisher's exact test",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Fisher exact test"
+     ]
     },
     {
      "main": "Wilcoxon signed-rank test",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Wilcoxon test",
+      "Signed-rank test"
+     ]
     },
     {
      "main": "Mann-Whitney U test",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Mann-Whitney",
+      "Wilcoxon rank-sum test"
+     ]
     },
     {
      "main": "Kruskal-Wallis test",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Kruskal-Wallis"
+     ]
     },
     {
      "main": "Permutation test",
@@ -2368,15 +3165,24 @@
    "answers": [
     {
      "main": "Random",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Randomness"
+     ]
     },
     {
      "main": "Independent",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Independence"
+     ]
     },
     {
      "main": "Normal",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Normality"
+     ]
     },
     {
      "main": "Sample size",
@@ -2384,15 +3190,24 @@
     },
     {
      "main": "10 percent condition",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "10% condition"
+     ]
     },
     {
      "main": "Large counts condition",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Large counts"
+     ]
     },
     {
      "main": "Nearly normal",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Nearly normal condition"
+     ]
     },
     {
      "main": "Random assignment",
@@ -2404,27 +3219,46 @@
     },
     {
      "main": "Expected counts at least 5",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Expected counts ≥ 5",
+      "All expected counts at least 5"
+     ]
     },
     {
      "main": "n at least 30",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "n ≥ 30"
+     ]
     },
     {
      "main": "No strong skewness or outliers",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "No outliers"
+     ]
     },
     {
      "main": "Linear relationship",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Linearity"
+     ]
     },
     {
      "main": "Constant variance",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Equal spread"
+     ]
     },
     {
      "main": "Normal residuals",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Residuals normal"
+     ]
     },
     {
      "main": "Independent observations",
@@ -2432,7 +3266,10 @@
     },
     {
      "main": "Equal variance",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Homoscedasticity"
+     ]
     },
     {
      "main": "Success-failure condition",
@@ -2440,7 +3277,10 @@
     },
     {
      "main": "Population at least 10n",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "N ≥ 10n"
+     ]
     }
    ],
    "decoys": [
@@ -2456,31 +3296,52 @@
    "answers": [
     {
      "main": "Chi-square",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Chi-squared"
+     ]
     },
     {
      "main": "Observed counts",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Observed"
+     ]
     },
     {
      "main": "Expected counts",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Expected"
+     ]
     },
     {
      "main": "Degrees of freedom",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "df"
+     ]
     },
     {
      "main": "Goodness of fit",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "GOF"
+     ]
     },
     {
      "main": "Test for independence",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Independence test"
+     ]
     },
     {
      "main": "Test for homogeneity",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Homogeneity test"
+     ]
     },
     {
      "main": "Contingency table",
@@ -2491,15 +3352,24 @@
     },
     {
      "main": "Chi-square statistic",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Chi-square test statistic"
+     ]
     },
     {
      "main": "Components of chi-square",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Chi-square components"
+     ]
     },
     {
      "main": "Largest contributor",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Largest component"
+     ]
     },
     {
      "main": "Expected count formula row total times column total over table total",
@@ -2511,11 +3381,18 @@
     },
     {
      "main": "Right-skewed distribution",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Right-skewed",
+      "Skewed right"
+     ]
     },
     {
      "main": "Categorical variable",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Categorical variables"
+     ]
     },
     {
      "main": "Expected counts at least 5",
@@ -2547,7 +3424,10 @@
     },
     {
      "main": "Standard error of the slope",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "SE of slope"
+     ]
     },
     {
      "main": "t test for slope",
@@ -2555,7 +3435,10 @@
     },
     {
      "main": "Confidence interval for slope",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "CI for slope"
+     ]
     },
     {
      "main": "Residual plot",
@@ -2563,7 +3446,10 @@
     },
     {
      "main": "LINER conditions",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "LINER"
+     ]
     },
     {
      "main": "Degrees of freedom n - 2",
@@ -2571,11 +3457,17 @@
     },
     {
      "main": "Population regression line",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "True regression line"
+     ]
     },
     {
      "main": "Computer output",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Regression output"
+     ]
     },
     {
      "main": "SE b",
@@ -2590,11 +3482,17 @@
     },
     {
      "main": "Linear condition",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Linear"
+     ]
     },
     {
      "main": "Independent condition",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Independent"
+     ]
     },
     {
      "main": "Normal residuals",
@@ -2602,11 +3500,17 @@
     },
     {
      "main": "Equal variance",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Equal SD"
+     ]
     },
     {
      "main": "Random condition",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Random"
+     ]
     },
     {
      "main": "Root mean square error",
@@ -2617,15 +3521,24 @@
     },
     {
      "main": "Coefficient of determination",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "r squared"
+     ]
     },
     {
      "main": "Prediction interval",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Prediction intervals"
+     ]
     },
     {
      "main": "Influential points",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Influential point"
+     ]
     }
    ],
    "decoys": [
@@ -2655,11 +3568,17 @@
     },
     {
      "main": "Discrete",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Discrete variable"
+     ]
     },
     {
      "main": "Continuous",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Continuous variable"
+     ]
     },
     {
      "main": "Explanatory variable",
@@ -2677,35 +3596,59 @@
     },
     {
      "main": "Lurking variable",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Lurking"
+     ]
     },
     {
      "main": "Confounding variable",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Confounder"
+     ]
     },
     {
      "main": "Ordinal",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Ordinal variable"
+     ]
     },
     {
      "main": "Nominal",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Nominal variable"
+     ]
     },
     {
      "main": "Interval",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Interval variable"
+     ]
     },
     {
      "main": "Ratio",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Ratio variable"
+     ]
     },
     {
      "main": "Binary",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Dichotomous"
+     ]
     },
     {
      "main": "Indicator variable",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Indicator"
+     ]
     },
     {
      "main": "Random variable",
@@ -2713,19 +3656,31 @@
     },
     {
      "main": "Dummy variable",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Dummy"
+     ]
     },
     {
      "main": "Latent variable",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Latent"
+     ]
     },
     {
      "main": "Control variable",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Controlled variable"
+     ]
     },
     {
      "main": "Extraneous variable",
-     "p": 0.00061
+     "p": 0.00061,
+     "aliases": [
+      "Extraneous"
+     ]
     },
     {
      "main": "Identifier variable",
@@ -2749,7 +3704,11 @@
     },
     {
      "main": "LinReg",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "LinReg(ax+b)",
+      "Linear regression"
+     ]
     },
     {
      "main": "normalcdf",
@@ -2805,11 +3764,18 @@
     },
     {
      "main": "Chi2GOF",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "χ²GOF",
+      "Chi-square GOF"
+     ]
     },
     {
      "main": "Chi2Test",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "χ²Test"
+     ]
     },
     {
      "main": "LinRegTTest",
@@ -2852,7 +3818,11 @@
    "answers": [
     {
      "main": "Coin flip",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Coin toss",
+      "Flipping a coin"
+     ]
     },
     {
      "main": "Rolling dice",
@@ -2863,15 +3833,25 @@
     },
     {
      "main": "Random number generator",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "RNG"
+     ]
     },
     {
      "main": "Drawing cards",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Deck of cards"
+     ]
     },
     {
      "main": "Random digit table",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Table of random digits",
+      "Random number table"
+     ]
     },
     {
      "main": "Spinner",
@@ -2879,7 +3859,10 @@
     },
     {
      "main": "Drawing slips from a hat",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Names from a hat"
+     ]
     },
     {
      "main": "randInt",
@@ -2887,11 +3870,17 @@
     },
     {
      "main": "Monte Carlo simulation",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Monte Carlo"
+     ]
     },
     {
      "main": "Bootstrapping",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Bootstrap"
+     ]
     },
     {
      "main": "Permutation simulation",
@@ -2907,7 +3896,10 @@
     },
     {
      "main": "Spreadsheet RAND function",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "RAND"
+     ]
     },
     {
      "main": "Urn model",
@@ -2919,7 +3911,10 @@
     },
     {
      "main": "Applet simulation",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Applet"
+     ]
     },
     {
      "main": "Random walk",
@@ -2940,7 +3935,8 @@
     {
      "main": "Florence Nightingale",
      "aliases": [
-      "Nightingale"
+      "Nightingale",
+      "F. Nightingale"
      ],
      "p": 0.23
     },
@@ -3039,12 +4035,16 @@
     },
     {
      "main": "Egon Pearson",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "E. Pearson"
+     ]
     },
     {
      "main": "W. Edwards Deming",
      "aliases": [
-      "Deming"
+      "Deming",
+      "Edwards Deming"
      ],
      "p": 0.0011
     },
@@ -3064,11 +4064,17 @@
     },
     {
      "main": "Nate Silver",
-     "p": 0.0007
+     "p": 0.0007,
+     "aliases": [
+      "Silver"
+     ]
     },
     {
      "main": "Hans Rosling",
-     "p": 0.00061
+     "p": 0.00061,
+     "aliases": [
+      "Rosling"
+     ]
     }
    ],
    "decoys": [
@@ -3091,11 +4097,19 @@
     },
     {
      "main": "Weather forecast",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Weather forecasting",
+      "Weather"
+     ]
     },
     {
      "main": "Sports statistics",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Sports stats",
+      "Sports"
+     ]
     },
     {
      "main": "Medical studies",
@@ -3110,7 +4124,10 @@
     },
     {
      "main": "Insurance rates",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Insurance"
+     ]
     },
     {
      "main": "Quality control",
@@ -3118,31 +4135,53 @@
     },
     {
      "main": "Election predictions",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Election forecasts"
+     ]
     },
     {
      "main": "Batting average",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Batting averages"
+     ]
     },
     {
      "main": "Unemployment rate",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Unemployment"
+     ]
     },
     {
      "main": "Stock market analysis",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Stock market"
+     ]
     },
     {
      "main": "A/B testing",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "A/B tests",
+      "AB testing"
+     ]
     },
     {
      "main": "Credit scores",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Credit score"
+     ]
     },
     {
      "main": "Actuarial science",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Actuaries"
+     ]
     },
     {
      "main": "Epidemiology",
@@ -3150,15 +4189,24 @@
     },
     {
      "main": "Sabermetrics",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Moneyball"
+     ]
     },
     {
      "main": "Spam filters",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Spam filter"
+     ]
     },
     {
      "main": "Recommendation systems",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Recommendations"
+     ]
     },
     {
      "main": "Weather ensemble models",
@@ -3166,19 +4214,31 @@
     },
     {
      "main": "Nielsen ratings",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "TV ratings"
+     ]
     },
     {
      "main": "Drug trials",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Drug testing"
+     ]
     },
     {
      "main": "Crime statistics",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Crime rates"
+     ]
     },
     {
      "main": "Fantasy sports projections",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Fantasy sports"
+     ]
     }
    ],
    "decoys": [
@@ -3194,7 +4254,10 @@
    "answers": [
     {
      "main": "Small sample",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Small sample size"
+     ]
     },
     {
      "main": "Biased question",
@@ -3205,15 +4268,24 @@
     },
     {
      "main": "Not random",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Nonrandom sample"
+     ]
     },
     {
      "main": "Low response rate",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Nonresponse"
+     ]
     },
     {
      "main": "Voluntary response",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Voluntary response bias"
+     ]
     },
     {
      "main": "Undercoverage",
@@ -3221,7 +4293,10 @@
     },
     {
      "main": "Misleading graph",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Misleading graphs"
+     ]
     },
     {
      "main": "Cherry-picking",
@@ -3233,15 +4308,24 @@
     },
     {
      "main": "Truncated axis",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Truncated y-axis"
+     ]
     },
     {
      "main": "Self-selection",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Self-selection bias"
+     ]
     },
     {
      "main": "Push poll",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Push polling"
+     ]
     },
     {
      "main": "Margin of error ignored",
@@ -3261,7 +4345,10 @@
     },
     {
      "main": "Social desirability",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Social desirability bias"
+     ]
     },
     {
      "main": "Weighting errors",
@@ -3269,7 +4356,10 @@
     },
     {
      "main": "Order of questions",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Question order"
+     ]
     }
    ],
    "decoys": [
@@ -3301,7 +4391,10 @@
     },
     {
      "main": "Estimate",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Estimation"
+     ]
     },
     {
      "main": "Estimator",
@@ -3309,11 +4402,17 @@
     },
     {
      "main": "Unbiased",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Unbiased estimator"
+     ]
     },
     {
      "main": "Biased",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Biased estimator"
+     ]
     },
     {
      "main": "Population mean",
@@ -3321,11 +4420,17 @@
     },
     {
      "main": "Sample mean",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "x-bar"
+     ]
     },
     {
      "main": "Point estimator",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Point estimate"
+     ]
     },
     {
      "main": "Sampling frame",
@@ -3361,7 +4466,10 @@
     },
     {
      "main": "Sample proportion",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "p-hat"
+     ]
     }
    ],
    "decoys": [
@@ -3389,7 +4497,10 @@
     },
     {
      "main": "Outliers",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Outlier"
+     ]
     },
     {
      "main": "Median",
@@ -3421,7 +4532,10 @@
     },
     {
      "main": "Unusual features",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Unusual"
+     ]
     },
     {
      "main": "Gaps",
@@ -3433,7 +4547,10 @@
     },
     {
      "main": "Modes",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Mode"
+     ]
     },
     {
      "main": "Context",
@@ -3441,11 +4558,17 @@
     },
     {
      "main": "Comparative language",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Comparison words"
+     ]
     },
     {
      "main": "Variability",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Variation"
+     ]
     },
     {
      "main": "Percentiles",
@@ -3473,7 +4596,11 @@
    "answers": [
     {
      "main": "1.5 IQR rule",
-     "p": 0.23
+     "p": 0.23,
+     "aliases": [
+      "1.5 × IQR",
+      "1.5 x IQR"
+     ]
     },
     {
      "main": "Two standard deviations",
@@ -3493,11 +4620,17 @@
     },
     {
      "main": "Upper fence",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "Upper bound"
+     ]
     },
     {
      "main": "Lower fence",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Lower bound"
+     ]
     },
     {
      "main": "Modified box plot",
@@ -3537,7 +4670,10 @@
     },
     {
      "main": "Dixon's Q test",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Dixon Q test"
+     ]
     }
    ],
    "decoys": [
@@ -3561,11 +4697,17 @@
     },
     {
      "main": "Spread stays the same",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Spread unchanged"
+     ]
     },
     {
      "main": "Standard deviation multiplies",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "SD multiplies"
+     ]
     },
     {
      "main": "Adding a constant changes center not spread",
@@ -3589,23 +4731,38 @@
     },
     {
      "main": "Shape unchanged",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Shape stays the same"
+     ]
     },
     {
      "main": "Z-scores unchanged",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Z-scores stay the same"
+     ]
     },
     {
      "main": "Correlation unchanged",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "r unchanged"
+     ]
     },
     {
      "main": "Unit conversion",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Changing units"
+     ]
     },
     {
      "main": "Linear transformation",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Linear transformations"
+     ]
     },
     {
      "main": "Mean of Y = a + b mean of X",
@@ -3629,27 +4786,45 @@
    "answers": [
     {
      "main": "Standardized score",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Standard score"
+     ]
     },
     {
      "main": "Number of standard deviations from the mean",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Standard deviations from the mean"
+     ]
     },
     {
      "main": "Positive z above the mean",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Positive means above"
+     ]
     },
     {
      "main": "Negative z below the mean",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Negative means below"
+     ]
     },
     {
      "main": "Mean of z-scores is 0",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Mean of 0"
+     ]
     },
     {
      "main": "Standard deviation of z-scores is 1",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "SD of 1"
+     ]
     },
     {
      "main": "z = (x - mean) / standard deviation",
@@ -3662,7 +4837,10 @@
     },
     {
      "main": "Compare across distributions",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Compare different distributions"
+     ]
     },
     {
      "main": "Percentile from z-table",
@@ -3670,15 +4848,24 @@
     },
     {
      "main": "z of 1.96 for 95 percent",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "1.96"
+     ]
     },
     {
      "main": "z of 1.645 for 90 percent",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "1.645"
+     ]
     },
     {
      "main": "z of 2.576 for 99 percent",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "2.576"
+     ]
     },
     {
      "main": "Unitless",
@@ -3690,7 +4877,10 @@
     },
     {
      "main": "Chebyshev's inequality",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Chebyshev"
+     ]
     },
     {
      "main": "Outlier if beyond 3",
@@ -3710,11 +4900,17 @@
    "answers": [
     {
      "main": "Reject",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Reject H0"
+     ]
     },
     {
      "main": "Fail to reject",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Fail to reject H0"
+     ]
     },
     {
      "main": "Evidence",
@@ -3726,7 +4922,10 @@
     },
     {
      "main": "Convincing evidence",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Convincing"
+     ]
     },
     {
      "main": "Context",
@@ -3734,7 +4933,10 @@
     },
     {
      "main": "P-value less than alpha",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "p < alpha"
+     ]
     },
     {
      "main": "Alternative hypothesis",
@@ -3762,7 +4964,10 @@
     },
     {
      "main": "Not accept the null",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Never accept the null"
+     ]
     },
     {
      "main": "Statistically significant at the 5 percent level",
@@ -3790,11 +4995,17 @@
    "answers": [
     {
      "main": "Permutation",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Permutations"
+     ]
     },
     {
      "main": "Combination",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Combinations"
+     ]
     },
     {
      "main": "Tree diagram",
@@ -3802,19 +5013,33 @@
     },
     {
      "main": "Factorial",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Factorials"
+     ]
     },
     {
      "main": "Fundamental counting principle",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Counting principle",
+      "Multiplication principle"
+     ]
     },
     {
      "main": "nCr",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "n choose r",
+      "Choose"
+     ]
     },
     {
      "main": "nPr",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "n permute r"
+     ]
     },
     {
      "main": "Two-way table",
@@ -3830,15 +5055,24 @@
     },
     {
      "main": "Binomial coefficient",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Binomial coefficients"
+     ]
     },
     {
      "main": "With replacement",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Sampling with replacement"
+     ]
     },
     {
      "main": "Without replacement",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Sampling without replacement"
+     ]
     },
     {
      "main": "Geometric probability",
@@ -3846,7 +5080,10 @@
     },
     {
      "main": "Equally likely outcomes",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Equally likely"
+     ]
     },
     {
      "main": "Relative frequency",
@@ -3858,7 +5095,10 @@
     },
     {
      "main": "Pigeonhole principle",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Pigeonhole"
+     ]
     },
     {
      "main": "Multinomial coefficient",
@@ -3878,27 +5118,50 @@
    "answers": [
     {
      "main": "Coin toss",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Coin flip",
+      "Flipping a coin"
+     ]
     },
     {
      "main": "Rolling a die",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Dice",
+      "Die roll",
+      "Rolling dice"
+     ]
     },
     {
      "main": "Deck of cards",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Cards",
+      "Playing cards"
+     ]
     },
     {
      "main": "Lottery",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Lotto"
+     ]
     },
     {
      "main": "Birthday problem",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Birthday paradox"
+     ]
     },
     {
      "main": "Monty Hall problem",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Monty Hall",
+      "Let's Make a Deal"
+     ]
     },
     {
      "main": "Roulette",
@@ -3910,15 +5173,26 @@
     },
     {
      "main": "Galton board",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Plinko",
+      "Bean machine",
+      "Quincunx"
+     ]
     },
     {
      "main": "Buffon's needle",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Buffon needle"
+     ]
     },
     {
      "main": "Hot hand fallacy",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Hot hand"
+     ]
     },
     {
      "main": "St. Petersburg paradox",
@@ -3930,15 +5204,24 @@
     },
     {
      "main": "Coupon collector's problem",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Coupon collector"
+     ]
     },
     {
      "main": "Secretary problem",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Marriage problem"
+     ]
     },
     {
      "main": "Boy or girl paradox",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Two child problem"
+     ]
     },
     {
      "main": "Prosecutor's fallacy",
@@ -3946,7 +5229,10 @@
     },
     {
      "main": "Base rate fallacy",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Base rate neglect"
+     ]
     }
    ],
    "decoys": [
@@ -3962,35 +5248,59 @@
    "answers": [
     {
      "main": "Row",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Rows"
+     ]
     },
     {
      "main": "Column",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Columns"
+     ]
     },
     {
      "main": "Total",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Totals"
+     ]
     },
     {
      "main": "Percentage",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Percent"
+     ]
     },
     {
      "main": "Marginal distribution",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Marginal"
+     ]
     },
     {
      "main": "Conditional distribution",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Conditional"
+     ]
     },
     {
      "main": "Joint distribution",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Joint"
+     ]
     },
     {
      "main": "Segmented bar graph",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Stacked bar graph"
+     ]
     },
     {
      "main": "Association",
@@ -4014,7 +5324,10 @@
     },
     {
      "main": "Contingency table",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Two-way table"
+     ]
     },
     {
      "main": "Independence check",
@@ -4030,11 +5343,17 @@
     },
     {
      "main": "Row percentages",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Row percents"
+     ]
     },
     {
      "main": "Column percentages",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Column percents"
+     ]
     }
    ],
    "decoys": [
@@ -4061,15 +5380,25 @@
     },
     {
      "main": "R-squared",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "R-sq"
+     ]
     },
     {
      "main": "Standard error",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "SE"
+     ]
     },
     {
      "main": "Coefficient",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Coef",
+      "Coefficients"
+     ]
     },
     {
      "main": "Predictor",
@@ -4077,11 +5406,17 @@
     },
     {
      "main": "SE Coef",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "SE coefficient"
+     ]
     },
     {
      "main": "T-value",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "T-stat"
+     ]
     },
     {
      "main": "P-value",
@@ -4096,11 +5431,18 @@
     },
     {
      "main": "R-sq adjusted",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Adjusted R-squared",
+      "R-sq(adj)"
+     ]
     },
     {
      "main": "Degrees of freedom",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "DF"
+     ]
     },
     {
      "main": "Residual standard error",
@@ -4116,15 +5458,24 @@
     },
     {
      "main": "Sum of squares",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "SS"
+     ]
     },
     {
      "main": "Mean square error",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "MSE"
+     ]
     },
     {
      "main": "Variance inflation factor",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "VIF"
+     ]
     }
    ],
    "decoys": [
@@ -4163,7 +5514,10 @@
     },
     {
      "main": "Very strong",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Extremely strong"
+     ]
     },
     {
      "main": "Fairly strong",
@@ -4175,11 +5529,17 @@
     },
     {
      "main": "r close to 1",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "r near 1"
+     ]
     },
     {
      "main": "r close to 0",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "r near 0"
+     ]
     },
     {
      "main": "Tight",
@@ -4195,7 +5555,10 @@
     },
     {
      "main": "Near-perfect",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Nearly perfect"
+     ]
     },
     {
      "main": "Moderately weak",
@@ -4219,11 +5582,18 @@
    "answers": [
     {
      "main": "Between -1 and 1",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "-1 to 1",
+      "Between negative 1 and 1"
+     ]
     },
     {
      "main": "Measures linear association",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Linear association only"
+     ]
     },
     {
      "main": "Unitless",
@@ -4231,19 +5601,32 @@
     },
     {
      "main": "Sign shows direction",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Sign gives direction"
+     ]
     },
     {
      "main": "Not resistant to outliers",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Not resistant",
+      "Affected by outliers"
+     ]
     },
     {
      "main": "Unchanged by changing units",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "No units change"
+     ]
     },
     {
      "main": "Symmetric in x and y",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Symmetric"
+     ]
     },
     {
      "main": "r squared is the fraction of variation explained",
@@ -4259,15 +5642,25 @@
     },
     {
      "main": "Same sign as the slope",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Same sign as slope"
+     ]
     },
     {
      "main": "Slope = r times sy over sx",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "b = r sy/sx",
+      "slope = r(sy/sx)"
+     ]
     },
     {
      "main": "Pearson correlation",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Pearson's r"
+     ]
     },
     {
      "main": "Sensitive to influential points",
@@ -4279,7 +5672,10 @@
     },
     {
      "main": "Average product of z-scores",
-     "p": 0.00094
+     "p": 0.00094,
+     "aliases": [
+      "Product of z-scores"
+     ]
     }
    ],
    "decoys": [
@@ -4295,15 +5691,24 @@
    "answers": [
     {
      "main": "Passes through the mean of x and mean of y",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Passes through (x-bar, y-bar)"
+     ]
     },
     {
      "main": "Minimizes squared residuals",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Minimizes the sum of squared residuals"
+     ]
     },
     {
      "main": "Slope",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "r sy / sx = b = r(sy/sx)"
+     ]
     },
     {
      "main": "Intercept",
@@ -4311,7 +5716,10 @@
     },
     {
      "main": "Sum of residuals is zero",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Residuals sum to zero"
+     ]
     },
     {
      "main": "Predicted value",
@@ -4319,7 +5727,11 @@
     },
     {
      "main": "y-hat = a + bx",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "ŷ = a + bx",
+      "y hat = a + bx"
+     ]
     },
     {
      "main": "Slope = r sy / sx",
@@ -4335,15 +5747,25 @@
     },
     {
      "main": "Extrapolation danger",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Extrapolation"
+     ]
     },
     {
      "main": "Regression toward the mean",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Regression to the mean"
+     ]
     },
     {
      "main": "Residual = observed - predicted",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Observed minus predicted",
+      "Residual = y - ŷ"
+     ]
     },
     {
      "main": "Different line if you swap x and y",
@@ -4351,11 +5773,17 @@
     },
     {
      "main": "Line of best fit",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Best-fit line"
+     ]
     },
     {
      "main": "Least squares criterion",
-     "p": 0.00094
+     "p": 0.00094,
+     "aliases": [
+      "Least squares"
+     ]
     }
    ],
    "decoys": [
@@ -4383,7 +5811,10 @@
     },
     {
      "main": "Chi-square",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Chi-squared"
+     ]
     },
     {
      "main": "Geometric",
@@ -4458,7 +5889,10 @@
    "answers": [
     {
      "main": "Law of large numbers",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "LLN"
+     ]
     },
     {
      "main": "Long run",
@@ -4474,11 +5908,17 @@
     },
     {
      "main": "Short-run unpredictability",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Short run"
+     ]
     },
     {
      "main": "Long-run regularity",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Long-run pattern"
+     ]
     },
     {
      "main": "Gambler's fallacy",
@@ -4486,7 +5926,10 @@
     },
     {
      "main": "Many trials",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Repeated trials"
+     ]
     },
     {
      "main": "Strong law of large numbers",
@@ -4502,11 +5945,17 @@
     },
     {
      "main": "Expected value",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Expected"
+     ]
     },
     {
      "main": "Empirical probability",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Experimental probability"
+     ]
     },
     {
      "main": "Theoretical probability",
@@ -4522,7 +5971,10 @@
     },
     {
      "main": "Monte Carlo",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Monte Carlo simulation"
+     ]
     }
    ],
    "decoys": [
@@ -4538,7 +5990,11 @@
    "answers": [
     {
      "main": "Larger sample size",
-     "p": 0.26
+     "p": 0.26,
+     "aliases": [
+      "Increase sample size",
+      "Bigger sample"
+     ]
     },
     {
      "main": "Larger alpha",
@@ -4549,23 +6005,38 @@
     },
     {
      "main": "Larger effect size",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Bigger effect size"
+     ]
     },
     {
      "main": "Less variability",
-     "p": 0.062
+     "p": 0.062,
+     "aliases": [
+      "Lower variability"
+     ]
     },
     {
      "main": "One-sided test",
-     "p": 0.055
+     "p": 0.055,
+     "aliases": [
+      "One-tailed test"
+     ]
     },
     {
      "main": "Smaller standard deviation",
-     "p": 0.049
+     "p": 0.049,
+     "aliases": [
+      "Lower standard deviation"
+     ]
     },
     {
      "main": "Matched pairs design",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Matched pairs"
+     ]
     },
     {
      "main": "Blocking",
@@ -4577,11 +6048,17 @@
     },
     {
      "main": "Alternative farther from the null",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Larger difference from the null"
+     ]
     },
     {
      "main": "Increasing Type I error rate",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Increase alpha"
+     ]
     },
     {
      "main": "Better experimental control",
@@ -4605,23 +6082,41 @@
    "answers": [
     {
      "main": "Reduce bias",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Avoid bias",
+      "Eliminate bias"
+     ]
     },
     {
      "main": "Generalize to the population",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Generalization",
+      "Generalize"
+     ]
     },
     {
      "main": "Make groups similar",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Similar groups"
+     ]
     },
     {
      "main": "Show cause and effect",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Causation",
+      "Cause and effect"
+     ]
     },
     {
      "main": "Balance confounding variables",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Control confounding"
+     ]
     },
     {
      "main": "Allow inference",
@@ -4629,15 +6124,24 @@
     },
     {
      "main": "Representative sample",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Representative"
+     ]
     },
     {
      "main": "Avoid selection bias",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "No selection bias"
+     ]
     },
     {
      "main": "Create comparable treatment groups",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Comparable groups"
+     ]
     },
     {
      "main": "Justify use of probability models",
@@ -4657,11 +6161,17 @@
     },
     {
      "main": "Scope of inference",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Scope"
+     ]
     },
     {
      "main": "Basis for causal conclusions",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Causal conclusions"
+     ]
     }
    ],
    "decoys": [
@@ -4677,15 +6187,25 @@
    "answers": [
     {
      "main": "Predicted",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Prediction"
+     ]
     },
     {
      "main": "On average",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Average"
+     ]
     },
     {
      "main": "For each additional",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "For every additional",
+      "For each one-unit increase"
+     ]
     },
     {
      "main": "Increase",
@@ -4697,15 +6217,24 @@
     },
     {
      "main": "Percent of the variation",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Percent of variation"
+     ]
     },
     {
      "main": "Explained by the linear model",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Explained by the model"
+     ]
     },
     {
      "main": "Per unit",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Per one unit"
+     ]
     },
     {
      "main": "Approximately",
@@ -4725,11 +6254,17 @@
     },
     {
      "main": "Typical prediction error",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Typical error"
+     ]
     },
     {
      "main": "Average change in predicted y",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Predicted change"
+     ]
     },
     {
      "main": "Holding other factors constant",
@@ -4737,11 +6272,17 @@
     },
     {
      "main": "Expected change",
-     "p": 0.00095
+     "p": 0.00095,
+     "aliases": [
+      "Expected"
+     ]
     },
     {
      "main": "Association not causation",
-     "p": 0.00083
+     "p": 0.00083,
+     "aliases": [
+      "Correlation not causation"
+     ]
     }
    ],
    "decoys": [
