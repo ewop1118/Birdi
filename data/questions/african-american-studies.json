@@ -32,22 +32,37 @@
     },
     {
      "main": "Egypt",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Ancient Egypt",
+      "Kemet"
+     ]
     },
     {
      "main": "Kush",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Kingdom of Kush",
+      "Kushite Kingdom",
+      "Kushites"
+     ]
     },
     {
      "main": "Aksum",
      "aliases": [
-      "Axum"
+      "Axum",
+      "Kingdom of Aksum",
+      "Axumite Empire",
+      "Aksumite Empire"
      ],
      "p": 0.042
     },
     {
      "main": "Great Zimbabwe",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Zimbabwe"
+     ]
     },
     {
      "main": "Kingdom of Kongo",
@@ -65,15 +80,27 @@
     },
     {
      "main": "Nubia",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Nubian kingdom",
+      "Nubians"
+     ]
     },
     {
      "main": "Kanem-Bornu",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Kanem",
+      "Bornu",
+      "Kanem Bornu Empire"
+     ]
     },
     {
      "main": "Oyo Empire",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Oyo"
+     ]
     },
     {
      "main": "Ashanti Empire",
@@ -84,31 +111,58 @@
     },
     {
      "main": "Dahomey",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Kingdom of Dahomey"
+     ]
     },
     {
      "main": "Ethiopian Empire",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Ethiopia",
+      "Abyssinia"
+     ]
     },
     {
      "main": "Mutapa",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Mwenemutapa",
+      "Monomotapa",
+      "Kingdom of Mutapa"
+     ]
     },
     {
      "main": "Swahili city-states",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Swahili coast",
+      "Swahili"
+     ]
     },
     {
      "main": "Kilwa Sultanate",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Kilwa"
+     ]
     },
     {
      "main": "Hausa city-states",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Hausa kingdoms",
+      "Hausa states"
+     ]
     },
     {
      "main": "Ife",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Ile-Ife",
+      "Kingdom of Ife"
+     ]
     },
     {
      "main": "Carthage",
@@ -116,20 +170,32 @@
     },
     {
      "main": "Kingdom of Ndongo",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Ndongo"
+     ]
     },
     {
      "main": "Wolof Empire",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Jolof Empire",
+      "Jolof"
+     ]
     },
     {
      "main": "Zulu Kingdom",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Zulu Empire",
+      "Zulu"
+     ]
     },
     {
      "main": "Meroë",
      "aliases": [
-      "Meroe"
+      "Meroe",
+      "Kingdom of Meroe"
      ],
      "p": 0.0003
     }
@@ -147,7 +213,10 @@
    "answers": [
     {
      "main": "Mansa Musa",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Musa I"
+     ]
     },
     {
      "main": "Sundiata Keita",
@@ -165,22 +234,35 @@
     },
     {
      "main": "Cleopatra",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Cleopatra VII"
+     ]
     },
     {
      "main": "Sonni Ali",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Sunni Ali",
+      "Sonni Ali Ber"
+     ]
     },
     {
      "main": "Askia Muhammad",
      "aliases": [
-      "Askia the Great"
+      "Askia the Great",
+      "Askia",
+      "Muhammad Askia",
+      "Askia Muhammad I"
      ],
      "p": 0.041
     },
     {
      "main": "Ezana",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "King Ezana"
+     ]
     },
     {
      "main": "Afonso I of Kongo",
@@ -191,15 +273,26 @@
     },
     {
      "main": "Hatshepsut",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Queen Hatshepsut"
+     ]
     },
     {
      "main": "Ramses II",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Ramesses II",
+      "Ramses the Great",
+      "Ramses"
+     ]
     },
     {
      "main": "Ahmed Baba",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Ahmad Baba"
+     ]
     },
     {
      "main": "Idris Alooma",
@@ -208,7 +301,8 @@
     {
      "main": "Amina of Zazzau",
      "aliases": [
-      "Queen Amina"
+      "Queen Amina",
+      "Amina"
      ],
      "p": 0.0015
     },
@@ -222,11 +316,17 @@
     },
     {
      "main": "Piye",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Piankhi"
+     ]
     },
     {
      "main": "Menelik I",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Menelik"
+     ]
     },
     {
      "main": "Makeda",
@@ -237,7 +337,10 @@
     },
     {
      "main": "Ewuare the Great",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Ewuare"
+     ]
     },
     {
      "main": "Tenkamenin",
@@ -274,24 +377,34 @@
     {
      "main": "Djenné",
      "aliases": [
-      "Djenne"
+      "Djenne",
+      "Jenne"
      ],
      "p": 0.14
     },
     {
      "main": "Trans-Saharan trade",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Trans Saharan trade route",
+      "Saharan trade"
+     ]
     },
     {
      "main": "Sankore University",
      "aliases": [
-      "Sankore Mosque"
+      "Sankore Mosque",
+      "Sankore",
+      "University of Sankore"
      ],
      "p": 0.046
     },
     {
      "main": "Great Mosque of Djenné",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Djenne mosque"
+     ]
     },
     {
      "main": "Niani",
@@ -299,19 +412,34 @@
     },
     {
      "main": "Koumbi Saleh",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Kumbi Saleh"
+     ]
     },
     {
      "main": "Salt and gold trade",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Gold and salt trade",
+      "Gold-salt trade"
+     ]
     },
     {
      "main": "Griots",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Griot",
+      "Jeli"
+     ]
     },
     {
      "main": "Djinguereber Mosque",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Djinguereber",
+      "Djingareyber Mosque"
+     ]
     },
     {
      "main": "Walata",
@@ -327,15 +455,25 @@
     },
     {
      "main": "Epic of Sundiata",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Sundiata epic",
+      "Sunjata"
+     ]
     },
     {
      "main": "Timbuktu manuscripts",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Manuscripts of Timbuktu"
+     ]
     },
     {
      "main": "Caravans",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Camel caravans"
+     ]
     },
     {
      "main": "Camel trade",
@@ -347,11 +485,18 @@
     },
     {
      "main": "Kola nuts",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Kola"
+     ]
     },
     {
      "main": "Benin Bronzes",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Benin bronze",
+      "Bronzes of Benin"
+     ]
     },
     {
      "main": "Ife heads",
@@ -359,7 +504,11 @@
     },
     {
      "main": "Nok culture",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Nok",
+      "Nok terracottas"
+     ]
     }
    ],
    "decoys": [
@@ -379,7 +528,10 @@
     },
     {
      "main": "Triangular trade",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Triangle trade"
+     ]
     },
     {
      "main": "Slave ships",
@@ -387,15 +539,25 @@
     },
     {
      "main": "Plantations",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Plantation system"
+     ]
     },
     {
      "main": "Chattel slavery",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Chattel"
+     ]
     },
     {
      "main": "Slave auction",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Auction block",
+      "Slave market"
+     ]
     },
     {
      "main": "Enslaved Africans",
@@ -403,7 +565,10 @@
     },
     {
      "main": "Elmina Castle",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Elmina"
+     ]
     },
     {
      "main": "Door of No Return",
@@ -415,23 +580,40 @@
     },
     {
      "main": "Gorée Island",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Goree",
+      "Isle of Goree",
+      "House of Slaves"
+     ]
     },
     {
      "main": "Cape Coast Castle",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Cape Coast"
+     ]
     },
     {
      "main": "Zong massacre",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Zong"
+     ]
     },
     {
      "main": "Clotilda",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Clotilde"
+     ]
     },
     {
      "main": "Amistad",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "La Amistad"
+     ]
     },
     {
      "main": "Seasoning",
@@ -443,15 +625,25 @@
     },
     {
      "main": "Royal African Company",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "RAC"
+     ]
     },
     {
      "main": "Slave Trade Act of 1807",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Abolition of the Slave Trade Act",
+      "Slave Trade Act"
+     ]
     },
     {
      "main": "Asiento",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Asiento de negros"
+     ]
     },
     {
      "main": "Factor",
@@ -459,15 +651,25 @@
     },
     {
      "main": "Coffle",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Slave coffle"
+     ]
     },
     {
      "main": "Barracoon",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Barracoons"
+     ]
     },
     {
      "main": "Domestic slave trade",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Internal slave trade",
+      "Second Middle Passage"
+     ]
     }
    ],
    "decoys": [
@@ -484,24 +686,39 @@
     {
      "main": "Running away",
      "aliases": [
-      "escape"
+      "escape",
+      "Escaping",
+      "Fleeing",
+      "Runaways",
+      "Fugitives"
      ],
      "p": 0.19
     },
     {
      "main": "Revolts",
      "aliases": [
-      "rebellion"
+      "rebellion",
+      "Slave revolts",
+      "Uprisings",
+      "Insurrection"
      ],
      "p": 0.17
     },
     {
      "main": "Underground Railroad",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "UGRR"
+     ]
     },
     {
      "main": "Work slowdowns",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Slowdowns",
+      "Working slowly",
+      "Slowing down work"
+     ]
     },
     {
      "main": "Maroon communities",
@@ -516,23 +733,42 @@
     },
     {
      "main": "Breaking tools",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Tool breaking"
+     ]
     },
     {
      "main": "Learning to read",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Secret literacy",
+      "Reading and writing"
+     ]
     },
     {
      "main": "Spirituals with hidden messages",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Spirituals",
+      "Coded spirituals"
+     ]
     },
     {
      "main": "Feigning illness",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Faking illness",
+      "Pretending to be sick"
+     ]
     },
     {
      "main": "Day-to-day resistance",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Everyday resistance",
+      "Daily resistance"
+     ]
     },
     {
      "main": "Petitions for freedom",
@@ -540,7 +776,11 @@
     },
     {
      "main": "Freedom suits",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Freedom lawsuits",
+      "Suing for freedom"
+     ]
     },
     {
      "main": "Infanticide",
@@ -548,11 +788,18 @@
     },
     {
      "main": "Arson",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Setting fires"
+     ]
     },
     {
      "main": "Preserving African culture",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Keeping African traditions",
+      "Cultural preservation"
+     ]
     },
     {
      "main": "Ring shout",
@@ -560,23 +807,41 @@
     },
     {
      "main": "Code songs",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Coded songs"
+     ]
     },
     {
      "main": "Self-purchase",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Buying freedom",
+      "Buying their freedom"
+     ]
     },
     {
      "main": "Shipboard revolts",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Ship revolts",
+      "Mutiny"
+     ]
     },
     {
      "main": "Hush harbors",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Hush arbors",
+      "Secret worship"
+     ]
     },
     {
      "main": "Escape narratives",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Slave narratives"
+     ]
     }
    ],
    "decoys": [
@@ -592,65 +857,117 @@
    "answers": [
     {
      "main": "Nat Turner's Rebellion",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Nat Turner",
+      "Southampton insurrection",
+      "Nat Turner Rebellion"
+     ]
     },
     {
      "main": "Haitian Revolution",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Haiti revolution",
+      "Saint-Domingue revolution"
+     ]
     },
     {
      "main": "Amistad revolt",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Amistad",
+      "Amistad rebellion",
+      "Amistad mutiny"
+     ]
     },
     {
      "main": "Stono Rebellion",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Stono",
+      "Stono revolt"
+     ]
     },
     {
      "main": "German Coast Uprising",
      "aliases": [
-      "1811 Slave Revolt"
+      "1811 Slave Revolt",
+      "German Coast",
+      "Charles Deslondes revolt"
      ],
      "p": 0.05
     },
     {
      "main": "Denmark Vesey conspiracy",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Denmark Vesey",
+      "Vesey plot",
+      "Vesey conspiracy"
+     ]
     },
     {
      "main": "Gabriel's Rebellion",
      "aliases": [
-      "Gabriel Prosser"
+      "Gabriel Prosser",
+      "Gabriel's conspiracy",
+      "Gabriel's revolt"
      ],
      "p": 0.039
     },
     {
      "main": "New York Slave Revolt of 1712",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "New York revolt of 1712",
+      "1712 New York revolt"
+     ]
     },
     {
      "main": "Creole revolt",
-     "p": 0.0025
+     "p": 0.0025,
+     "aliases": [
+      "Creole case",
+      "Creole mutiny"
+     ]
     },
     {
      "main": "New York Conspiracy of 1741",
-     "p": 0.0022
+     "p": 0.0022,
+     "aliases": [
+      "1741 New York conspiracy"
+     ]
     },
     {
      "main": "Tacky's Revolt",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Tacky's War",
+      "Tacky"
+     ]
     },
     {
      "main": "Bussa's Rebellion",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Bussa"
+     ]
     },
     {
      "main": "Baptist War",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Christmas Rebellion",
+      "Sam Sharpe rebellion"
+     ]
     },
     {
      "main": "Demerara rebellion",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Demerara"
+     ]
     },
     {
      "main": "Malê revolt",
@@ -658,19 +975,34 @@
     },
     {
      "main": "Berbice slave uprising",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Berbice revolt",
+      "Berbice"
+     ]
     },
     {
      "main": "Pointe Coupee conspiracy",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Pointe Coupee"
+     ]
     },
     {
      "main": "Harpers Ferry raid",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Harpers Ferry",
+      "John Brown's raid"
+     ]
     },
     {
      "main": "Christiana Resistance",
-     "p": 0.00061
+     "p": 0.00061,
+     "aliases": [
+      "Christiana riot",
+      "Christiana"
+     ]
     }
    ],
    "decoys": [
@@ -715,13 +1047,17 @@
     {
      "main": "Olaudah Equiano",
      "aliases": [
-      "Equiano"
+      "Equiano",
+      "Gustavus Vassa"
      ],
      "p": 0.048
     },
     {
      "main": "Sojourner Truth",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Isabella Baumfree"
+     ]
     },
     {
      "main": "William Wells Brown",
@@ -730,7 +1066,8 @@
     {
      "main": "Henry \"Box\" Brown",
      "aliases": [
-      "Henry Box Brown"
+      "Henry Box Brown",
+      "Box Brown"
      ],
      "p": 0.034
     },
@@ -759,7 +1096,12 @@
     },
     {
      "main": "Ellen and William Craft",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Ellen Craft",
+      "William Craft",
+      "The Crafts"
+     ]
     },
     {
      "main": "Mary Prince",
@@ -767,7 +1109,10 @@
     },
     {
      "main": "Frances Harper",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Frances Ellen Watkins Harper"
+     ]
     },
     {
      "main": "Martin Delany",
@@ -783,11 +1128,17 @@
     },
     {
      "main": "Ottobah Cugoano",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Quobna Ottobah Cugoano"
+     ]
     },
     {
      "main": "James Pennington",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "James W.C. Pennington"
+     ]
     },
     {
      "main": "Venture Smith",
@@ -808,7 +1159,8 @@
     {
      "main": "Harriet Tubman",
      "aliases": [
-      "Tubman"
+      "Tubman",
+      "Moses"
      ],
      "p": 0.2
     },
@@ -854,7 +1206,10 @@
     },
     {
      "main": "Harriet Forten Purvis",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Hattie Purvis"
+     ]
     },
     {
      "main": "James Forten",
@@ -870,7 +1225,10 @@
     },
     {
      "main": "Mary Ann Shadd Cary",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mary Ann Shadd"
+     ]
     },
     {
      "main": "Lewis Hayden",
@@ -878,11 +1236,18 @@
     },
     {
      "main": "Jermain Loguen",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Jermain Wesley Loguen",
+      "J.W. Loguen"
+     ]
     },
     {
      "main": "John Parker",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "John P. Parker"
+     ]
     },
     {
      "main": "Henry Bibb",
@@ -910,7 +1275,11 @@
    "answers": [
     {
      "main": "Fugitive Slave Act",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Fugitive Slave Law",
+      "Fugitive Slave Act of 1850"
+     ]
     },
     {
      "main": "Dred Scott v. Sandford",
@@ -921,71 +1290,130 @@
     },
     {
      "main": "Missouri Compromise",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Compromise of 1820"
+     ]
     },
     {
      "main": "Three-Fifths Compromise",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "3/5 compromise",
+      "Three-Fifths Clause",
+      "3/5 clause"
+     ]
     },
     {
      "main": "Kansas-Nebraska Act",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Kansas Nebraska"
+     ]
     },
     {
      "main": "Compromise of 1850",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "1850 Compromise"
+     ]
     },
     {
      "main": "Northwest Ordinance",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Northwest Ordinance of 1787"
+     ]
     },
     {
      "main": "Act Prohibiting Importation of Slaves",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Act Prohibiting the Importation of Slaves",
+      "Slave Trade Act of 1807",
+      "1807 ban on slave importation"
+     ]
     },
     {
      "main": "Prigg v. Pennsylvania",
-     "p": 0.0025
+     "p": 0.0025,
+     "aliases": [
+      "Prigg"
+     ]
     },
     {
      "main": "Gag rule",
-     "p": 0.0022
+     "p": 0.0022,
+     "aliases": [
+      "Gag rules"
+     ]
     },
     {
      "main": "Fugitive Slave Act of 1793",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Fugitive Slave Law of 1793"
+     ]
     },
     {
      "main": "Somerset v. Stewart",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Somerset case",
+      "Somersett's case"
+     ]
     },
     {
      "main": "Commonwealth v. Aves",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Med's case"
+     ]
     },
     {
      "main": "Elizabeth Freeman's freedom suit",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Elizabeth Freeman",
+      "Mum Bett",
+      "Brom and Bett v. Ashley"
+     ]
     },
     {
      "main": "Quock Walker case",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Quock Walker"
+     ]
     },
     {
      "main": "Personal liberty laws",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Personal liberty law"
+     ]
     },
     {
      "main": "Virginia slave codes of 1705",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Virginia slave codes",
+      "Slave codes of 1705"
+     ]
     },
     {
      "main": "Partus sequitur ventrem",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Partus"
+     ]
     },
     {
      "main": "Lemmon v. New York",
-     "p": 0.00061
+     "p": 0.00061,
+     "aliases": [
+      "Lemmon slave case"
+     ]
     }
    ],
    "decoys": [
@@ -1013,7 +1441,10 @@
     },
     {
      "main": "Freedmen's Bureau",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Bureau of Refugees, Freedmen, and Abandoned Lands"
+     ]
     },
     {
      "main": "Emancipation Proclamation",
@@ -1029,7 +1460,11 @@
     },
     {
      "main": "Sharecropping",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Sharecroppers",
+      "Tenant farming"
+     ]
     },
     {
      "main": "Forty acres and a mule",
@@ -1037,11 +1472,20 @@
     },
     {
      "main": "Field Order No. 15",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Special Field Order No. 15",
+      "Sherman's Field Order"
+     ]
     },
     {
      "main": "Black elected officials",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Black politicians",
+      "Black legislators",
+      "Black congressmen"
+     ]
     },
     {
      "main": "Hiram Revels",
@@ -1057,7 +1501,11 @@
     },
     {
      "main": "Freedman's Savings Bank",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Freedman's Bank",
+      "Freedmen's Bank"
+     ]
     },
     {
      "main": "Colfax massacre",
@@ -1069,15 +1517,25 @@
     },
     {
      "main": "Civil Rights Act of 1875",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "1875 Civil Rights Act"
+     ]
     },
     {
      "main": "Compromise of 1877",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "1877 Compromise"
+     ]
     },
     {
      "main": "Enforcement Acts",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Ku Klux Klan Act",
+      "Force Acts"
+     ]
     },
     {
      "main": "Exodusters",
@@ -1085,11 +1543,17 @@
     },
     {
      "main": "Port Royal Experiment",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Port Royal"
+     ]
     },
     {
      "main": "Freedmen's schools",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Freedmen schools"
+     ]
     },
     {
      "main": "Joseph Rainey",
@@ -1109,106 +1573,191 @@
    "answers": [
     {
      "main": "Howard University",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Howard"
+     ]
     },
     {
      "main": "Spelman College",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Spelman"
+     ]
     },
     {
      "main": "Morehouse College",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Morehouse"
+     ]
     },
     {
      "main": "Tuskegee University",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Tuskegee",
+      "Tuskegee Institute"
+     ]
     },
     {
      "main": "Hampton University",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Hampton",
+      "Hampton Institute"
+     ]
     },
     {
      "main": "Fisk University",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Fisk"
+     ]
     },
     {
      "main": "Florida A&M",
      "aliases": [
-      "FAMU"
+      "FAMU",
+      "Florida A&M University",
+      "Florida Agricultural and Mechanical University"
      ],
      "p": 0.037
     },
     {
      "main": "North Carolina A&T",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "NC A&T",
+      "NCAT",
+      "North Carolina A&T State University"
+     ]
     },
     {
      "main": "Xavier University of Louisiana",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Xavier",
+      "Xavier University"
+     ]
     },
     {
      "main": "Clark Atlanta University",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Clark Atlanta",
+      "CAU"
+     ]
     },
     {
      "main": "Lincoln University",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Lincoln"
+     ]
     },
     {
      "main": "Cheyney University",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Cheyney"
+     ]
     },
     {
      "main": "Wilberforce University",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Wilberforce"
+     ]
     },
     {
      "main": "Dillard University",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Dillard"
+     ]
     },
     {
      "main": "Prairie View A&M",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "PVAMU",
+      "Prairie View"
+     ]
     },
     {
      "main": "Southern University",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Southern"
+     ]
     },
     {
      "main": "Grambling State",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Grambling",
+      "Grambling State University"
+     ]
     },
     {
      "main": "Jackson State University",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Jackson State",
+      "JSU"
+     ]
     },
     {
      "main": "Tennessee State",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Tennessee State University",
+      "TSU"
+     ]
     },
     {
      "main": "Bethune-Cookman",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Bethune-Cookman University",
+      "BCU"
+     ]
     },
     {
      "main": "Morgan State",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Morgan State University"
+     ]
     },
     {
      "main": "Shaw University",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Shaw"
+     ]
     },
     {
      "main": "Claflin University",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Claflin"
+     ]
     },
     {
      "main": "Tougaloo College",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Tougaloo"
+     ]
     },
     {
      "main": "Meharry Medical College",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Meharry"
+     ]
     }
    ],
    "decoys": [
@@ -1228,15 +1777,24 @@
     },
     {
      "main": "Separate but equal",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Separate-but-equal doctrine"
+     ]
     },
     {
      "main": "Plessy v. Ferguson",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Plessy"
+     ]
     },
     {
      "main": "Lynching",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Lynchings"
+     ]
     },
     {
      "main": "Poll tax",
@@ -1244,11 +1802,17 @@
     },
     {
      "main": "Literacy tests",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Literacy test"
+     ]
     },
     {
      "main": "Grandfather clause",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Grandfather clauses"
+     ]
     },
     {
      "main": "White primary",
@@ -1256,19 +1820,33 @@
     },
     {
      "main": "Sundown towns",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Sundown town"
+     ]
     },
     {
      "main": "Colored entrances",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Colored only signs",
+      "Whites only signs",
+      "Separate entrances"
+     ]
     },
     {
      "main": "Segregated schools",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "School segregation"
+     ]
     },
     {
      "main": "Convict leasing",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Convict lease system"
+     ]
     },
     {
      "main": "Redlining",
@@ -1280,7 +1858,11 @@
     },
     {
      "main": "Disenfranchisement",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Disfranchisement",
+      "Voter disenfranchisement"
+     ]
     },
     {
      "main": "Racial etiquette",
@@ -1288,31 +1870,55 @@
     },
     {
      "main": "Anti-miscegenation laws",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Anti-miscegenation",
+      "Interracial marriage bans"
+     ]
     },
     {
      "main": "Debt peonage",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Peonage"
+     ]
     },
     {
      "main": "Green Book",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "The Negro Motorist Green Book"
+     ]
     },
     {
      "main": "Restrictive covenants",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Racial covenants",
+      "Housing covenants"
+     ]
     },
     {
      "main": "Williams v. Mississippi",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Williams"
+     ]
     },
     {
      "main": "Cumming v. Board of Education",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Cumming v. Richmond County Board of Education"
+     ]
     },
     {
      "main": "Atlanta race riot",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Atlanta massacre of 1906",
+      "Atlanta riot of 1906"
+     ]
     }
    ],
    "decoys": [
@@ -1328,7 +1934,10 @@
    "answers": [
     {
      "main": "NAACP",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "National Association for the Advancement of Colored People"
+     ]
     },
     {
      "main": "Booker T. Washington",
@@ -1340,7 +1949,10 @@
     },
     {
      "main": "Ida B. Wells",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Ida B. Wells-Barnett"
+     ]
     },
     {
      "main": "Niagara Movement",
@@ -1348,7 +1960,11 @@
     },
     {
      "main": "Atlanta Compromise",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Atlanta Exposition speech",
+      "Atlanta Compromise speech"
+     ]
     },
     {
      "main": "The Souls of Black Folk",
@@ -1364,15 +1980,25 @@
     },
     {
      "main": "Anti-lynching campaign",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Anti-lynching crusade",
+      "Anti-lynching movement"
+     ]
     },
     {
      "main": "Southern Horrors",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Southern Horrors: Lynch Law in All Its Phases"
+     ]
     },
     {
      "main": "The Crisis",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Crisis magazine"
+     ]
     },
     {
      "main": "Double consciousness",
@@ -1384,11 +2010,18 @@
     },
     {
      "main": "Tuskegee Institute",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Tuskegee"
+     ]
     },
     {
      "main": "National Association of Colored Women",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "NACW",
+      "National Association of Colored Women's Clubs"
+     ]
     },
     {
      "main": "Mary Church Terrell",
@@ -1400,15 +2033,24 @@
     },
     {
      "main": "Afro-American League",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "National Afro-American League"
+     ]
     },
     {
      "main": "Black women's club movement",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Women's club movement"
+     ]
     },
     {
      "main": "Universal Negro Improvement Association",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "UNIA"
+     ]
     }
    ],
    "decoys": [
@@ -1424,11 +2066,21 @@
    "answers": [
     {
      "main": "Jobs in Northern factories",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Factory jobs",
+      "Industrial jobs",
+      "Northern jobs",
+      "Jobs"
+     ]
     },
     {
      "main": "Escape Jim Crow",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Escaping Jim Crow",
+      "Escaping segregation"
+     ]
     },
     {
      "main": "Chicago",
@@ -1448,11 +2100,18 @@
     },
     {
      "main": "Boll weevil",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Boll weevils"
+     ]
     },
     {
      "main": "World War I labor shortage",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Labor shortage",
+      "WWI labor shortage"
+     ]
     },
     {
      "main": "Chicago Defender",
@@ -1460,7 +2119,10 @@
     },
     {
      "main": "Black urban communities",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Urban Black communities"
+     ]
     },
     {
      "main": "Redlining",
@@ -1472,23 +2134,41 @@
     },
     {
      "main": "Red Summer of 1919",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Red Summer"
+     ]
     },
     {
      "main": "Chicago race riot of 1919",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Chicago riot of 1919",
+      "1919 Chicago race riot"
+     ]
     },
     {
      "main": "East St. Louis riot",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "East St. Louis massacre",
+      "East St. Louis riots of 1917"
+     ]
     },
     {
      "main": "Tulsa race massacre",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Tulsa massacre",
+      "Tulsa race riot"
+     ]
     },
     {
      "main": "Kitchenette apartments",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Kitchenettes"
+     ]
     },
     {
      "main": "Bronzeville",
@@ -1500,15 +2180,24 @@
     },
     {
      "main": "Jacob Lawrence's Migration Series",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Migration Series"
+     ]
     },
     {
      "main": "Pullman porters",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Pullman porter"
+     ]
     },
     {
      "main": "Rise of Black political power in the North",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Black political power"
+     ]
     }
    ],
    "decoys": [
@@ -1644,7 +2333,10 @@
     },
     {
      "main": "Their Eyes Were Watching God",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Their Eyes"
+     ]
     },
     {
      "main": "Harlem",
@@ -1664,7 +2356,10 @@
     },
     {
      "main": "Mother to Son",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Mother to Son poem"
+     ]
     },
     {
      "main": "Passing",
@@ -1676,11 +2371,17 @@
     },
     {
      "main": "I, Too",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "I Too Sing America"
+     ]
     },
     {
      "main": "Home to Harlem",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Home to Harlem novel"
+     ]
     },
     {
      "main": "The Weary Blues",
@@ -1716,7 +2417,10 @@
     },
     {
      "main": "Aspects of Negro Life",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Aspects of Negro Life murals"
+     ]
     },
     {
      "main": "God's Trombones",
@@ -1745,13 +2449,18 @@
     {
      "main": "Hip-hop",
      "aliases": [
-      "hip hop"
+      "hip hop",
+      "Rap",
+      "Rap music"
      ],
      "p": 0.13
     },
     {
      "main": "Gospel",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Gospel music"
+     ]
     },
     {
      "main": "R&B",
@@ -1762,11 +2471,18 @@
     },
     {
      "main": "Spirituals",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Negro spirituals",
+      "Spiritual music"
+     ]
     },
     {
      "main": "Soul",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Soul music"
+     ]
     },
     {
      "main": "Funk",
@@ -1778,7 +2494,10 @@
     },
     {
      "main": "Rock and roll",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Rock n roll"
+     ]
     },
     {
      "main": "Motown",
@@ -1786,11 +2505,18 @@
     },
     {
      "main": "Bebop",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Bop"
+     ]
     },
     {
      "main": "Work songs",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Field hollers",
+      "Work song"
+     ]
     },
     {
      "main": "Ring shout",
@@ -1798,11 +2524,17 @@
     },
     {
      "main": "Go-go",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Go go music"
+     ]
     },
     {
      "main": "House music",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "House"
+     ]
     },
     {
      "main": "Techno",
@@ -1838,7 +2570,10 @@
     },
     {
      "main": "Afrobeat",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Afrobeats"
+     ]
     },
     {
      "main": "Boogie-woogie",
@@ -1858,15 +2593,25 @@
    "answers": [
     {
      "main": "Louis Armstrong",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Satchmo"
+     ]
     },
     {
      "main": "Aretha Franklin",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Queen of Soul"
+     ]
     },
     {
      "main": "Michael Jackson",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "MJ",
+      "King of Pop"
+     ]
     },
     {
      "main": "Duke Ellington",
@@ -1881,11 +2626,17 @@
     },
     {
      "main": "Billie Holiday",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Lady Day"
+     ]
     },
     {
      "main": "Ella Fitzgerald",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "First Lady of Song"
+     ]
     },
     {
      "main": "Ray Charles",
@@ -1897,7 +2648,10 @@
     },
     {
      "main": "James Brown",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Godfather of Soul"
+     ]
     },
     {
      "main": "Nina Simone",
@@ -1921,7 +2675,11 @@
     },
     {
      "main": "Charlie Parker",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Bird",
+      "Charlie Bird Parker"
+     ]
     },
     {
      "main": "Miles Davis",
@@ -1937,7 +2695,10 @@
     },
     {
      "main": "Mahalia Jackson",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Queen of Gospel"
+     ]
     },
     {
      "main": "Scott Joplin",
@@ -1957,11 +2718,17 @@
     },
     {
      "main": "DJ Kool Herc",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Kool Herc"
+     ]
     },
     {
      "main": "Grandmaster Flash",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Grandmaster Flash and the Furious Five"
+     ]
     },
     {
      "main": "Kendrick Lamar",
@@ -1985,7 +2752,10 @@
    "answers": [
     {
      "main": "NAACP",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "National Association for the Advancement of Colored People"
+     ]
     },
     {
      "main": "SCLC",
@@ -2010,47 +2780,85 @@
     },
     {
      "main": "National Urban League",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Urban League",
+      "NUL"
+     ]
     },
     {
      "main": "Black Panther Party",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Black Panthers",
+      "BPP",
+      "Panthers"
+     ]
     },
     {
      "main": "Nation of Islam",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "NOI"
+     ]
     },
     {
      "main": "Montgomery Improvement Association",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "MIA"
+     ]
     },
     {
      "main": "NAACP Legal Defense Fund",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "LDF",
+      "Legal Defense Fund",
+      "NAACP LDF"
+     ]
     },
     {
      "main": "Mississippi Freedom Democratic Party",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "MFDP"
+     ]
     },
     {
      "main": "Council of Federated Organizations",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "COFO"
+     ]
     },
     {
      "main": "Women's Political Council",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "WPC"
+     ]
     },
     {
      "main": "National Council of Negro Women",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "NCNW"
+     ]
     },
     {
      "main": "Deacons for Defense and Justice",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Deacons for Defense"
+     ]
     },
     {
      "main": "Organization of Afro-American Unity",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "OAAU"
+     ]
     },
     {
      "main": "Combahee River Collective",
@@ -2058,15 +2866,25 @@
     },
     {
      "main": "Black Lives Matter",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "BLM"
+     ]
     },
     {
      "main": "Brotherhood of Sleeping Car Porters",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "BSCP",
+      "Sleeping Car Porters"
+     ]
     },
     {
      "main": "Highlander Folk School",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Highlander"
+     ]
     }
    ],
    "decoys": [
@@ -2083,7 +2901,8 @@
     {
      "main": "Martin Luther King Jr.",
      "aliases": [
-      "MLK"
+      "MLK",
+      "Dr. King"
      ],
      "p": 0.17
     },
@@ -2093,7 +2912,11 @@
     },
     {
      "main": "Malcolm X",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "El-Hajj Malik El-Shabazz",
+      "Malcolm Little"
+     ]
     },
     {
      "main": "John Lewis",
@@ -2141,7 +2964,10 @@
     },
     {
      "main": "Jo Ann Robinson",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Jo Ann Gibson Robinson"
+     ]
     },
     {
      "main": "Stokely Carmichael",
@@ -2172,7 +2998,11 @@
     },
     {
      "main": "Bob Moses",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Robert Moses",
+      "Robert Parris Moses"
+     ]
     },
     {
      "main": "Claudette Colvin",
@@ -2205,13 +3035,19 @@
     {
      "main": "Nonviolence",
      "aliases": [
-      "nonviolent resistance"
+      "nonviolent resistance",
+      "Nonviolent protest",
+      "Peaceful protest"
      ],
      "p": 0.17
     },
     {
      "main": "Boycotts",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Boycott",
+      "Bus boycott"
+     ]
     },
     {
      "main": "Sit-ins",
@@ -2219,15 +3055,25 @@
     },
     {
      "main": "Marches",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Protest marches",
+      "Protests"
+     ]
     },
     {
      "main": "Voter registration",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Voter registration drives"
+     ]
     },
     {
      "main": "Freedom Rides",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Freedom Riders"
+     ]
     },
     {
      "main": "Civil disobedience",
@@ -2235,7 +3081,12 @@
     },
     {
      "main": "Litigation",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Lawsuits",
+      "Legal challenges",
+      "Court cases"
+     ]
     },
     {
      "main": "Mass meetings",
@@ -2243,7 +3094,10 @@
     },
     {
      "main": "Freedom songs",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Protest songs"
+     ]
     },
     {
      "main": "Jail, no bail",
@@ -2263,19 +3117,32 @@
     },
     {
      "main": "Economic pressure",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Economic boycotts"
+     ]
     },
     {
      "main": "Media strategy",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Television coverage",
+      "Media coverage"
+     ]
     },
     {
      "main": "Direct action",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Nonviolent direct action"
+     ]
     },
     {
      "main": "Children's Crusade",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Children's March"
+     ]
     },
     {
      "main": "Citizenship schools",
@@ -2283,7 +3150,10 @@
     },
     {
      "main": "Armed self-defense",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Self-defense"
+     ]
     },
     {
      "main": "Freedom Summer",
@@ -2311,31 +3181,61 @@
    "answers": [
     {
      "main": "Montgomery Bus Boycott",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Montgomery boycott",
+      "Bus boycott"
+     ]
     },
     {
      "main": "March on Washington",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "March on Washington for Jobs and Freedom",
+      "1963 March on Washington"
+     ]
     },
     {
      "main": "Brown v. Board of Education",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Brown v. Board",
+      "Brown"
+     ]
     },
     {
      "main": "Selma to Montgomery march",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Selma march",
+      "Selma to Montgomery marches",
+      "Selma"
+     ]
     },
     {
      "main": "Little Rock Nine",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Little Rock",
+      "Integration of Central High"
+     ]
     },
     {
      "main": "Greensboro sit-ins",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Greensboro",
+      "Greensboro Four",
+      "Woolworth sit-in"
+     ]
     },
     {
      "main": "Birmingham campaign",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Birmingham",
+      "Project C"
+     ]
     },
     {
      "main": "Freedom Summer",
@@ -2343,27 +3243,50 @@
     },
     {
      "main": "Emmett Till's murder",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Emmett Till",
+      "Murder of Emmett Till"
+     ]
     },
     {
      "main": "Bloody Sunday",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Edmund Pettus Bridge"
+     ]
     },
     {
      "main": "Albany Movement",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Albany"
+     ]
     },
     {
      "main": "Ole Miss integration",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "James Meredith",
+      "Ole Miss riot"
+     ]
     },
     {
      "main": "16th Street Baptist Church bombing",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Birmingham church bombing",
+      "Sixteenth Street bombing"
+     ]
     },
     {
      "main": "Mississippi Freedom Summer murders",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Freedom Summer murders",
+      "Mississippi Burning",
+      "Chaney, Goodman and Schwerner"
+     ]
     },
     {
      "main": "Orangeburg massacre",
@@ -2371,15 +3294,25 @@
     },
     {
      "main": "Memphis sanitation strike",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Memphis sanitation workers' strike",
+      "I Am a Man strike"
+     ]
     },
     {
      "main": "Assassination of Medgar Evers",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Medgar Evers"
+     ]
     },
     {
      "main": "Nashville sit-ins",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Nashville"
+     ]
     },
     {
      "main": "Poor People's Campaign",
@@ -2387,15 +3320,27 @@
     },
     {
      "main": "Watts uprising",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Watts riots",
+      "Watts"
+     ]
     },
     {
      "main": "Detroit 1967",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Detroit riot",
+      "1967 Detroit riot",
+      "12th Street riot"
+     ]
     },
     {
      "main": "Stand in the Schoolhouse Door",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Schoolhouse door"
+     ]
     }
    ],
    "decoys": [
@@ -2423,7 +3368,10 @@
     },
     {
      "main": "Black is beautiful",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Black is Beautiful movement"
+     ]
     },
     {
      "main": "Stokely Carmichael",
@@ -2450,15 +3398,27 @@
     },
     {
      "main": "Free Breakfast for Children program",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Free Breakfast program",
+      "Free Breakfast for Children",
+      "Breakfast program"
+     ]
     },
     {
      "main": "Ten-Point Program",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Ten Point Plan"
+     ]
     },
     {
      "main": "Black Arts Movement",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "BAM",
+      "Black Arts"
+     ]
     },
     {
      "main": "Amiri Baraka",
@@ -2474,7 +3434,11 @@
     },
     {
      "main": "H. Rap Brown",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Jamil Abdullah Al-Amin",
+      "Rap Brown"
+     ]
     },
     {
      "main": "Assata Shakur",
@@ -2490,7 +3454,10 @@
     },
     {
      "main": "Afrocentricity",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Afrocentrism"
+     ]
     },
     {
      "main": "Black nationalism",
@@ -2498,15 +3465,26 @@
     },
     {
      "main": "1968 Olympics Black Power salute",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Black Power salute",
+      "Olympic salute",
+      "Tommie Smith and John Carlos"
+     ]
     },
     {
      "main": "COINTELPRO",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Counterintelligence Program"
+     ]
     },
     {
      "main": "Republic of New Afrika",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Republic of New Africa"
+     ]
     }
    ],
    "decoys": [
@@ -2559,7 +3537,8 @@
     {
      "main": "Léopold Senghor",
      "aliases": [
-      "Senghor"
+      "Senghor",
+      "Leopold Sedar Senghor"
      ],
      "p": 0.038
     },
@@ -2573,7 +3552,10 @@
     },
     {
      "main": "Edward Wilmot Blyden",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Edward Blyden"
+     ]
     },
     {
      "main": "Paul Cuffe",
@@ -2597,7 +3579,10 @@
     },
     {
      "main": "Amy Jacques Garvey",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Amy Jacques"
+     ]
     },
     {
      "main": "Walter Rodney",
@@ -2657,7 +3642,10 @@
     },
     {
      "main": "bell hooks",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Gloria Jean Watkins"
+     ]
     },
     {
      "main": "Audre Lorde",
@@ -2673,7 +3661,10 @@
     },
     {
      "main": "Octavia Butler",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Octavia E. Butler"
+     ]
     },
     {
      "main": "Angela Davis",
@@ -2737,7 +3728,10 @@
     },
     {
      "main": "Frances Ellen Watkins Harper",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Frances Harper"
+     ]
     }
    ],
    "decoys": [
@@ -2785,7 +3779,10 @@
     },
     {
      "main": "Amiri Baraka",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "LeRoi Jones"
+     ]
     },
     {
      "main": "Countee Cullen",
@@ -2797,7 +3794,10 @@
     },
     {
      "main": "Charles Chesnutt",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Charles W. Chesnutt"
+     ]
     },
     {
      "main": "Jean Toomer",
@@ -2825,7 +3825,10 @@
     },
     {
      "main": "Henry Louis Gates Jr.",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Skip Gates"
+     ]
     },
     {
      "main": "Carter G. Woodson",
@@ -2988,7 +3991,10 @@
     },
     {
      "main": "Muhammad Ali",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Cassius Clay"
+     ]
     },
     {
      "main": "Serena Williams",
@@ -3016,7 +4022,10 @@
     },
     {
      "main": "Jack Johnson",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Galveston Giant"
+     ]
     },
     {
      "main": "Bill Russell",
@@ -3028,11 +4037,18 @@
     },
     {
      "main": "Moses Fleetwood Walker",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Fleet Walker",
+      "Fleetwood Walker"
+     ]
     },
     {
      "main": "Major Taylor",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Marshall Taylor"
+     ]
     },
     {
      "main": "Alice Coachman",
@@ -3068,7 +4084,10 @@
     },
     {
      "main": "Tiger Woods",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Eldrick Woods"
+     ]
     },
     {
      "main": "Venus Williams",
@@ -3108,7 +4127,12 @@
     },
     {
      "main": "Madam C.J. Walker",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Madam Walker",
+      "CJ Walker",
+      "Sarah Breedlove"
+     ]
     },
     {
      "main": "Benjamin Banneker",
@@ -3188,11 +4212,17 @@
     },
     {
      "main": "Kizzmekia Corbett",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Kizzmekia Corbett-Helaire"
+     ]
     },
     {
      "main": "Neil deGrasse Tyson",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Neil Tyson"
+     ]
     }
    ],
    "decoys": [
@@ -3224,7 +4254,10 @@
     },
     {
      "main": "Hiram Revels",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Hiram Rhodes Revels"
+     ]
     },
     {
      "main": "Thurgood Marshall",
@@ -3248,7 +4281,10 @@
     },
     {
      "main": "Blanche Bruce",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Blanche K. Bruce"
+     ]
     },
     {
      "main": "Robert Smalls",
@@ -3276,7 +4312,10 @@
     },
     {
      "main": "Douglas Wilder",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "L. Douglas Wilder"
+     ]
     },
     {
      "main": "Maxine Waters",
@@ -3320,39 +4359,72 @@
    "answers": [
     {
      "main": "Brown v. Board of Education",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Brown v. Board",
+      "Brown"
+     ]
     },
     {
      "main": "Plessy v. Ferguson",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Plessy"
+     ]
     },
     {
      "main": "Civil Rights Act of 1964",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "1964 Civil Rights Act",
+      "Civil Rights Act"
+     ]
     },
     {
      "main": "Voting Rights Act of 1965",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "1965 Voting Rights Act",
+      "Voting Rights Act",
+      "VRA"
+     ]
     },
     {
      "main": "Dred Scott v. Sandford",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Dred Scott",
+      "Dred Scott decision"
+     ]
     },
     {
      "main": "Loving v. Virginia",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Loving"
+     ]
     },
     {
      "main": "Fair Housing Act",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Civil Rights Act of 1968",
+      "Fair Housing Act of 1968"
+     ]
     },
     {
      "main": "Shelley v. Kraemer",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Shelley"
+     ]
     },
     {
      "main": "Sweatt v. Painter",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Sweatt"
+     ]
     },
     {
      "main": "Morgan v. Virginia",
@@ -3368,7 +4440,11 @@
     },
     {
      "main": "Missouri ex rel. Gaines v. Canada",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Gaines v. Canada",
+      "Missouri v. Gaines"
+     ]
     },
     {
      "main": "Browder v. Gayle",
@@ -3380,15 +4456,26 @@
     },
     {
      "main": "Heart of Atlanta Motel v. United States",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Heart of Atlanta Motel",
+      "Heart of Atlanta"
+     ]
     },
     {
      "main": "Swann v. Charlotte-Mecklenburg",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Swann",
+      "Swann v. Charlotte-Mecklenburg Board of Education"
+     ]
     },
     {
      "main": "Shelby County v. Holder",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Shelby County"
+     ]
     },
     {
      "main": "Batson v. Kentucky",
@@ -3396,7 +4483,11 @@
     },
     {
      "main": "Regents v. Bakke",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Regents of the University of California v. Bakke",
+      "Bakke"
+     ]
     },
     {
      "main": "Buchanan v. Warley",
@@ -3420,11 +4511,17 @@
    "answers": [
     {
      "main": "Ebony",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Ebony magazine"
+     ]
     },
     {
      "main": "Jet",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Jet magazine"
+     ]
     },
     {
      "main": "Motown Records",
@@ -3446,11 +4543,17 @@
     },
     {
      "main": "The Crisis",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Crisis magazine"
+     ]
     },
     {
      "main": "Essence",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Essence magazine"
+     ]
     },
     {
      "main": "Freedom's Journal",
@@ -3462,12 +4565,17 @@
     },
     {
      "main": "Negro Leagues",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Negro League baseball",
+      "Negro National League"
+     ]
     },
     {
      "main": "AME Church",
      "aliases": [
-      "African Methodist Episcopal Church"
+      "African Methodist Episcopal Church",
+      "AME"
      ],
      "p": 0.0023
     },
@@ -3477,19 +4585,32 @@
     },
     {
      "main": "Amsterdam News",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "New York Amsterdam News"
+     ]
     },
     {
      "main": "Johnson Publishing Company",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Johnson Publishing"
+     ]
     },
     {
      "main": "Black Wall Street",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Greenwood"
+     ]
     },
     {
      "main": "North Carolina Mutual Life Insurance",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "North Carolina Mutual",
+      "NC Mutual"
+     ]
     },
     {
      "main": "Independence Federal Savings Bank",
@@ -3497,23 +4618,38 @@
     },
     {
      "main": "Schomburg Center",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Schomburg Center for Research in Black Culture"
+     ]
     },
     {
      "main": "Alpha Phi Alpha",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Alphas"
+     ]
     },
     {
      "main": "Delta Sigma Theta",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Deltas"
+     ]
     },
     {
      "main": "Prince Hall Freemasonry",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Prince Hall Masons"
+     ]
     },
     {
      "main": "Apollo Theater",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "The Apollo"
+     ]
     }
    ],
    "decoys": [
@@ -3534,7 +4670,8 @@
     {
      "main": "Greenwood",
      "aliases": [
-      "Black Wall Street"
+      "Black Wall Street",
+      "Greenwood District"
      ],
      "p": 0.17
     },
@@ -3548,7 +4685,10 @@
     },
     {
      "main": "Sweet Auburn",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Auburn Avenue"
+     ]
     },
     {
      "main": "Eatonville",
@@ -3561,17 +4701,24 @@
     {
      "main": "U Street",
      "aliases": [
-      "Black Broadway"
+      "Black Broadway",
+      "U Street Corridor"
      ],
      "p": 0.033
     },
     {
      "main": "Hayti",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Hayti District"
+     ]
     },
     {
      "main": "Treme",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Faubourg Treme"
+     ]
     },
     {
      "main": "Weeksville",
@@ -3587,7 +4734,10 @@
     },
     {
      "main": "Freedmen's Town Houston",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Freedmen's Town"
+     ]
     },
     {
      "main": "Jackson Ward",
@@ -3615,7 +4765,10 @@
     },
     {
      "main": "Black Bottom",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Black Bottom Detroit"
+     ]
     },
     {
      "main": "Sugar Hill",
@@ -3623,11 +4776,17 @@
     },
     {
      "main": "Fillmore District",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "The Fillmore"
+     ]
     },
     {
      "main": "Fifth Ward",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Houston Fifth Ward"
+     ]
     }
    ],
    "decoys": [
@@ -3651,7 +4810,10 @@
     },
     {
      "main": "Black History Month",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "African American History Month"
+     ]
     },
     {
      "main": "Soul food",
@@ -3659,27 +4821,47 @@
     },
     {
      "main": "Step shows",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Stepping",
+      "Step show"
+     ]
     },
     {
      "main": "Homecoming",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "HBCU homecoming"
+     ]
     },
     {
      "main": "Second line parades",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Second line"
+     ]
     },
     {
      "main": "Jumping the broom",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Jump the broom"
+     ]
     },
     {
      "main": "Watch Night",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Watch Night service",
+      "Freedom's Eve"
+     ]
     },
     {
      "main": "Gospel choirs",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Gospel choir"
+     ]
     },
     {
      "main": "Hush harbors",
@@ -3699,7 +4881,10 @@
     },
     {
      "main": "Family reunions",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Family reunion"
+     ]
     },
     {
      "main": "Sunday dinner",
@@ -3707,11 +4892,18 @@
     },
     {
      "main": "Gullah traditions",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Gullah",
+      "Gullah Geechee"
+     ]
     },
     {
      "main": "Mardi Gras Indians",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Black Masking Indians"
+     ]
     },
     {
      "main": "Hair braiding traditions",
@@ -3723,7 +4915,10 @@
     },
     {
      "main": "Double Dutch",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Double Dutch jump rope"
+     ]
     },
     {
      "main": "Bid whist",
@@ -3731,7 +4926,11 @@
     },
     {
      "main": "Libation ceremony",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Pouring libations",
+      "Libation"
+     ]
     }
    ],
    "decoys": [
@@ -3747,7 +4946,10 @@
    "answers": [
     {
      "main": "Diaspora",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "African diaspora"
+     ]
     },
     {
      "main": "Double consciousness",
@@ -3759,7 +4961,11 @@
     },
     {
      "main": "Systemic racism",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Structural racism",
+      "Institutional racism"
+     ]
     },
     {
      "main": "Racial capitalism",
@@ -3771,7 +4977,10 @@
     },
     {
      "main": "Critical race theory",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "CRT"
+     ]
     },
     {
      "main": "Talented Tenth",
@@ -3787,7 +4996,10 @@
     },
     {
      "main": "Afrocentricity",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Afrocentrism"
+     ]
     },
     {
      "main": "Black feminism",
@@ -3831,7 +5043,10 @@
     },
     {
      "main": "Signifyin'",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Signifying"
+     ]
     },
     {
      "main": "Racial uplift",
@@ -3859,15 +5074,26 @@
     },
     {
      "main": "Buffalo Soldiers",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Buffalo Soldier"
+     ]
     },
     {
      "main": "54th Massachusetts Regiment",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "54th Massachusetts",
+      "54th Massachusetts Infantry"
+     ]
     },
     {
      "main": "Harlem Hellfighters",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "369th Infantry Regiment",
+      "Hellfighters"
+     ]
     },
     {
      "main": "Crispus Attucks",
@@ -3875,7 +5101,11 @@
     },
     {
      "main": "United States Colored Troops",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "USCT",
+      "Colored Troops"
+     ]
     },
     {
      "main": "Red Ball Express",
@@ -3883,15 +5113,26 @@
     },
     {
      "main": "761st Tank Battalion",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Black Panthers tank battalion"
+     ]
     },
     {
      "main": "Double V campaign",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Double V",
+      "Double Victory"
+     ]
     },
     {
      "main": "Executive Order 9981",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "EO 9981",
+      "Desegregation of the military"
+     ]
     },
     {
      "main": "1st Rhode Island Regiment",
@@ -3899,30 +5140,48 @@
     },
     {
      "main": "Doris Miller",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Dorie Miller"
+     ]
     },
     {
      "main": "Six Triple Eight",
      "aliases": [
-      "6888th Battalion"
+      "6888th Battalion",
+      "6888th Central Postal Directory Battalion",
+      "6888"
      ],
      "p": 0.0018
     },
     {
      "main": "Montford Point Marines",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Montford Point"
+     ]
     },
     {
      "main": "Port Chicago disaster",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Port Chicago",
+      "Port Chicago mutiny"
+     ]
     },
     {
      "main": "Henry Johnson",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Sergeant Henry Johnson"
+     ]
     },
     {
      "main": "William Carney",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Sgt. William Carney"
+     ]
     },
     {
      "main": "Benjamin O. Davis Sr.",
@@ -3942,7 +5201,11 @@
     },
     {
      "main": "Houston riot of 1917",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Camp Logan riot",
+      "Houston riot"
+     ]
     }
    ],
    "decoys": [
@@ -3958,7 +5221,12 @@
    "answers": [
     {
      "main": "Tulsa race massacre",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Tulsa massacre",
+      "Tulsa race riot",
+      "Black Wall Street massacre"
+     ]
     },
     {
      "main": "Lynching of Emmett Till",
@@ -3969,11 +5237,17 @@
     },
     {
      "main": "Red Summer",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Red Summer of 1919"
+     ]
     },
     {
      "main": "16th Street Baptist Church bombing",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Birmingham church bombing"
+     ]
     },
     {
      "main": "Colfax massacre",
@@ -3981,19 +5255,33 @@
     },
     {
      "main": "Rosewood massacre",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Rosewood"
+     ]
     },
     {
      "main": "Wilmington coup of 1898",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Wilmington massacre",
+      "Wilmington insurrection"
+     ]
     },
     {
      "main": "Elaine massacre",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Elaine race riot"
+     ]
     },
     {
      "main": "Atlanta race riot of 1906",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Atlanta massacre of 1906",
+      "Atlanta race riot"
+     ]
     },
     {
      "main": "East St. Louis riot",
@@ -4017,7 +5305,10 @@
     },
     {
      "main": "Slocum massacre",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Slocum"
+     ]
     },
     {
      "main": "Detroit race riot of 1943",
@@ -4025,15 +5316,25 @@
     },
     {
      "main": "Mother Emanuel church shooting",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Charleston church shooting",
+      "Emanuel AME shooting"
+     ]
     },
     {
      "main": "Ocoee massacre",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Ocoee"
+     ]
     },
     {
      "main": "Hamburg massacre",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Hamburg"
+     ]
     },
     {
      "main": "Clinton massacre",
@@ -4041,7 +5342,10 @@
     },
     {
      "main": "Thibodaux massacre",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Thibodaux"
+     ]
     }
    ],
    "decoys": [
@@ -4057,11 +5361,18 @@
    "answers": [
     {
      "main": "Mass incarceration",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Prison system",
+      "Incarceration"
+     ]
     },
     {
      "main": "Police brutality",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Police violence"
+     ]
     },
     {
      "main": "Voting rights",
@@ -4069,7 +5380,10 @@
     },
     {
      "main": "Racial wealth gap",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Wealth gap"
+     ]
     },
     {
      "main": "Black Lives Matter",
@@ -4077,15 +5391,25 @@
     },
     {
      "main": "Education inequality",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Educational inequality",
+      "School inequality"
+     ]
     },
     {
      "main": "Health disparities",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Health inequality"
+     ]
     },
     {
      "main": "Housing discrimination",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Housing inequality"
+     ]
     },
     {
      "main": "Gentrification",
@@ -4109,11 +5433,17 @@
     },
     {
      "main": "Maternal mortality gap",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Maternal mortality"
+     ]
     },
     {
      "main": "Redlining legacy",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Redlining"
+     ]
     },
     {
      "main": "Voter suppression",
@@ -4121,15 +5451,24 @@
     },
     {
      "main": "Criminal justice reform",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Prison reform"
+     ]
     },
     {
      "main": "Affirmative action debates",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Affirmative action"
+     ]
     },
     {
      "main": "Representation in media",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Media representation"
+     ]
     },
     {
      "main": "The New Jim Crow",
@@ -4161,7 +5500,10 @@
    "answers": [
     {
      "main": "Haiti",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Saint-Domingue"
+     ]
     },
     {
      "main": "Jamaica",
@@ -4181,7 +5523,10 @@
     },
     {
      "main": "Trinidad and Tobago",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Trinidad"
+     ]
     },
     {
      "main": "Barbados",
@@ -4201,15 +5546,25 @@
     },
     {
      "main": "Bahia",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Bahia Brazil"
+     ]
     },
     {
      "main": "Salvador",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Salvador da Bahia"
+     ]
     },
     {
      "main": "Palmares",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Quilombo dos Palmares",
+      "Quilombo"
+     ]
     },
     {
      "main": "Suriname",
@@ -4253,11 +5608,18 @@
     },
     {
      "main": "Garifuna communities",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Garifuna"
+     ]
     },
     {
      "main": "Cartagena",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "San Basilio de Palenque",
+      "Palenque"
+     ]
     },
     {
      "main": "Martinique",
@@ -4282,13 +5644,18 @@
     {
      "main": "AME Church",
      "aliases": [
-      "African Methodist Episcopal Church"
+      "African Methodist Episcopal Church",
+      "AME"
      ],
      "p": 0.17
     },
     {
      "main": "Baptist church",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Black Baptist church",
+      "Baptists"
+     ]
     },
     {
      "main": "Nation of Islam",
@@ -4304,11 +5671,18 @@
     },
     {
      "main": "Islam in West Africa",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Islam"
+     ]
     },
     {
      "main": "Vodou",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Voodoo",
+      "Vodun"
+     ]
     },
     {
      "main": "Gospel music",
@@ -4316,11 +5690,17 @@
     },
     {
      "main": "Rastafari",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Rastafarianism"
+     ]
     },
     {
      "main": "Santería",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Lucumi"
+     ]
     },
     {
      "main": "Candomblé",
@@ -4328,19 +5708,32 @@
     },
     {
      "main": "Hoodoo",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Rootwork",
+      "Conjure"
+     ]
     },
     {
      "main": "Moorish Science Temple",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Moorish Science Temple of America"
+     ]
     },
     {
      "main": "AME Zion Church",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "AME Zion"
+     ]
     },
     {
      "main": "Mother Bethel AME",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Mother Bethel"
+     ]
     },
     {
      "main": "Richard Allen",
@@ -4356,7 +5749,10 @@
     },
     {
      "main": "Black liberation theology",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Liberation theology"
+     ]
     },
     {
      "main": "James Cone",
@@ -4368,7 +5764,11 @@
     },
     {
      "main": "Five Percent Nation",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Five Percenters",
+      "Nation of Gods and Earths"
+     ]
     },
     {
      "main": "Father Divine",
@@ -4388,7 +5788,10 @@
    "answers": [
     {
      "main": "Spoken word",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Slam poetry"
+     ]
     },
     {
      "main": "Poetry",
@@ -4412,19 +5815,35 @@
     },
     {
      "main": "Breakdancing",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Breaking",
+      "B-boying"
+     ]
     },
     {
      "main": "Stepping",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Step dance",
+      "Step"
+     ]
     },
     {
      "main": "Tap dance",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Tap dancing",
+      "Tap"
+     ]
     },
     {
      "main": "Gee's Bend quilts",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Gee's Bend",
+      "Quilts of Gee's Bend"
+     ]
     },
     {
      "main": "Photography",
@@ -4436,7 +5855,11 @@
     },
     {
      "main": "Juba dance",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Juba",
+      "Pattin' Juba"
+     ]
     },
     {
      "main": "Cakewalk",
@@ -4444,15 +5867,25 @@
     },
     {
      "main": "Lindy Hop",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Lindy"
+     ]
     },
     {
      "main": "Krumping",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Krump"
+     ]
     },
     {
      "main": "Vogueing",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Voguing",
+      "Vogue"
+     ]
     },
     {
      "main": "Afrofuturist art",
@@ -4472,7 +5905,10 @@
     },
     {
      "main": "Signifying",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Signifyin'"
+     ]
     },
     {
      "main": "Call and response",
@@ -4480,11 +5916,19 @@
     },
     {
      "main": "Freestyle rap",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Freestyling",
+      "Rap"
+     ]
     },
     {
      "main": "Griot storytelling",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Griots",
+      "Storytelling"
+     ]
     }
    ],
    "decoys": [
@@ -4500,11 +5944,18 @@
    "answers": [
     {
      "main": "Brotherhood of Sleeping Car Porters",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "BSCP",
+      "Sleeping Car Porters"
+     ]
     },
     {
      "main": "Memphis sanitation strike",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "I Am a Man strike"
+     ]
     },
     {
      "main": "Black Wall Street",
@@ -4516,7 +5967,10 @@
     },
     {
      "main": "March on Washington Movement",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "MOWM"
+     ]
     },
     {
      "main": "Colored Farmers' Alliance",
@@ -4524,23 +5978,38 @@
     },
     {
      "main": "Buy Black campaigns",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Buy Black"
+     ]
     },
     {
      "main": "Don't Buy Where You Can't Work",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Don't Shop Where You Can't Work"
+     ]
     },
     {
      "main": "Atlanta washerwomen's strike",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Washerwomen's strike"
+     ]
     },
     {
      "main": "Southern Tenant Farmers' Union",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "STFU"
+     ]
     },
     {
      "main": "Dodge Revolutionary Union Movement",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "DRUM"
+     ]
     },
     {
      "main": "National Negro Business League",
@@ -4548,7 +6017,10 @@
     },
     {
      "main": "Freedom Farm Cooperative",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Freedom Farm"
+     ]
     },
     {
      "main": "Operation Breadbasket",
@@ -4556,15 +6028,26 @@
     },
     {
      "main": "Rainbow PUSH",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Rainbow PUSH Coalition",
+      "Operation PUSH"
+     ]
     },
     {
      "main": "Maggie Walker's bank",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "St. Luke Penny Savings Bank",
+      "Maggie Walker"
+     ]
     },
     {
      "main": "Black Cooperative movement",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Cooperative movement"
+     ]
     },
     {
      "main": "Pullman porters' union",
@@ -4584,11 +6067,19 @@
    "answers": [
     {
      "main": "National Museum of African American History and Culture",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "NMAAHC",
+      "African American History Museum",
+      "Smithsonian African American museum"
+     ]
     },
     {
      "main": "Martin Luther King Jr. Memorial",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "MLK Memorial"
+     ]
     },
     {
      "main": "Underground Railroad sites",
@@ -4596,11 +6087,17 @@
     },
     {
      "main": "Lorraine Motel",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Lorraine Motel Memphis"
+     ]
     },
     {
      "main": "National Civil Rights Museum",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Civil Rights Museum"
+     ]
     },
     {
      "main": "Edmund Pettus Bridge",
@@ -4612,19 +6109,31 @@
     },
     {
      "main": "Harriet Tubman Underground Railroad National Historical Park",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Harriet Tubman park"
+     ]
     },
     {
      "main": "Schomburg Center",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Schomburg Center for Research in Black Culture"
+     ]
     },
     {
      "main": "DuSable Museum",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "DuSable Museum of African American History"
+     ]
     },
     {
      "main": "National Memorial for Peace and Justice",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Lynching memorial"
+     ]
     },
     {
      "main": "Legacy Museum",
@@ -4632,7 +6141,10 @@
     },
     {
      "main": "Birmingham Civil Rights Institute",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "BCRI"
+     ]
     },
     {
      "main": "Greenwood Rising",
@@ -4640,11 +6152,17 @@
     },
     {
      "main": "African Burial Ground National Monument",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "African Burial Ground"
+     ]
     },
     {
      "main": "Brown v. Board National Historical Park",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Monroe Elementary School"
+     ]
     },
     {
      "main": "Tuskegee Airmen National Historic Site",
@@ -4652,19 +6170,33 @@
     },
     {
      "main": "Little Rock Central High School",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Central High School",
+      "Little Rock Central High"
+     ]
     },
     {
      "main": "Charles H. Wright Museum",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Charles H. Wright Museum of African American History",
+      "Wright Museum"
+     ]
     },
     {
      "main": "Fort Mose",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Gracia Real de Santa Teresa de Mose"
+     ]
     },
     {
      "main": "Emmett Till Interpretive Center",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Emmett Till center"
+     ]
     }
    ],
    "decoys": [
@@ -4732,7 +6264,10 @@
     },
     {
      "main": "Eyes on the Prize",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Eyes on the Prize documentary"
+     ]
     },
     {
      "main": "13th",
@@ -4748,7 +6283,10 @@
     },
     {
      "main": "Ma Rainey's Black Bottom",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Ma Rainey"
+     ]
     },
     {
      "main": "Fruitvale Station",
@@ -4772,7 +6310,10 @@
     },
     {
      "main": "For Colored Girls",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "For Colored Girls Who Have Considered Suicide"
+     ]
     },
     {
      "main": "Daughters of the Dust",
@@ -4787,6 +6328,10 @@
     "Gone with the Wind",
     "The Birth of a Nation",
     "Casablanca"
+   ],
+   "reject": [
+    "Black Panthers",
+    "Black Panther Party"
    ]
   },
   {
@@ -4808,7 +6353,10 @@
     },
     {
      "main": "Mae Jemison",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Mae C. Jemison"
+     ]
     },
     {
      "main": "Shirley Chisholm",
@@ -4824,7 +6372,10 @@
     },
     {
      "main": "Guion Bluford",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Guy Bluford"
+     ]
     },
     {
      "main": "Colin Powell",
@@ -4840,7 +6391,10 @@
     },
     {
      "main": "Rebecca Lee Crumpler",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Rebecca Crumpler"
+     ]
     },
     {
      "main": "Edward Bouchet",
@@ -4864,7 +6418,10 @@
     },
     {
      "main": "Constance Baker Motley",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Constance Motley"
+     ]
     },
     {
      "main": "Robert C. Weaver",
@@ -4896,7 +6453,10 @@
     },
     {
      "main": "Matthew Henson",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Matthew Alexander Henson"
+     ]
     }
    ],
    "decoys": [
@@ -4912,15 +6472,26 @@
    "answers": [
     {
      "main": "Narrative of the Life of Frederick Douglass",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Narrative of the Life",
+      "Douglass's Narrative"
+     ]
     },
     {
      "main": "Letter from Birmingham Jail",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Letter from a Birmingham Jail",
+      "Birmingham letter"
+     ]
     },
     {
      "main": "I Have a Dream",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "I Have a Dream speech"
+     ]
     },
     {
      "main": "Emancipation Proclamation",
@@ -4928,7 +6499,10 @@
     },
     {
      "main": "Ain't I a Woman",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Ain't I a Woman speech"
+     ]
     },
     {
      "main": "The Souls of Black Folk",
@@ -4936,19 +6510,33 @@
     },
     {
      "main": "Appeal to the Coloured Citizens of the World",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Walker's Appeal",
+      "David Walker's Appeal"
+     ]
     },
     {
      "main": "What to the Slave Is the Fourth of July",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Fourth of July speech"
+     ]
     },
     {
      "main": "Atlanta Exposition Address",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Atlanta Compromise speech",
+      "Atlanta Compromise"
+     ]
     },
     {
      "main": "Incidents in the Life of a Slave Girl",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Incidents in the Life"
+     ]
     },
     {
      "main": "Southern Horrors",
@@ -4960,7 +6548,10 @@
     },
     {
      "main": "Combahee River Collective Statement",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Combahee River Collective"
+     ]
     },
     {
      "main": "The Fire Next Time",
@@ -4972,11 +6563,17 @@
     },
     {
      "main": "Ten-Point Program",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Black Panther Ten-Point Program"
+     ]
     },
     {
      "main": "Field Order No. 15",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Special Field Order No. 15"
+     ]
     },
     {
      "main": "Freedom's Journal first issue",
@@ -4988,7 +6585,10 @@
     },
     {
      "main": "The Talented Tenth essay",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "The Talented Tenth"
+     ]
     },
     {
      "main": "Notes of a Native Son",
@@ -5020,7 +6620,10 @@
     },
     {
      "main": "Mac and cheese",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Macaroni and cheese"
+     ]
     },
     {
      "main": "Sweet potato pie",
@@ -5047,15 +6650,24 @@
     },
     {
      "main": "Hoppin' John",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Hopping John"
+     ]
     },
     {
      "main": "Red beans and rice",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Beans and rice"
+     ]
     },
     {
      "main": "Jollof rice",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Jollof"
+     ]
     },
     {
      "main": "Red drink",
@@ -5067,7 +6679,10 @@
     },
     {
      "main": "Benne wafers",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Benne seed wafers"
+     ]
     },
     {
      "main": "Peach cobbler",
@@ -5075,11 +6690,17 @@
     },
     {
      "main": "Smothered pork chops",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Smothered chops"
+     ]
     },
     {
      "main": "Candied yams",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Yams"
+     ]
     },
     {
      "main": "Shrimp and grits",
@@ -5087,7 +6708,11 @@
     },
     {
      "main": "Barbecue",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "BBQ",
+      "Bar-b-q"
+     ]
     },
     {
      "main": "Fried catfish",
@@ -5095,11 +6720,17 @@
     },
     {
      "main": "Oxtails",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Oxtail"
+     ]
     },
     {
      "main": "Pot likker",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Pot liquor"
+     ]
     },
     {
      "main": "Red velvet cake",
@@ -5107,7 +6738,10 @@
     },
     {
      "main": "Johnnycakes",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Hoecakes"
+     ]
     }
    ],
    "decoys": [
@@ -5123,19 +6757,31 @@
    "answers": [
     {
      "main": "Segregated schools",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "School segregation"
+     ]
     },
     {
      "main": "Segregated buses",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Bus segregation"
+     ]
     },
     {
      "main": "Segregated lunch counters",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Lunch counters"
+     ]
     },
     {
      "main": "Segregated swimming pools",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Segregated pools"
+     ]
     },
     {
      "main": "Segregated trains",
@@ -5147,11 +6793,18 @@
     },
     {
      "main": "Segregated military",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Military segregation"
+     ]
     },
     {
      "main": "Housing covenants",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Restrictive covenants",
+      "Racial covenants"
+     ]
     },
     {
      "main": "Segregated universities",
@@ -5183,7 +6836,10 @@
     },
     {
      "main": "White primaries",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "White primary"
+     ]
     },
     {
      "main": "Segregated juries",
@@ -5195,7 +6851,10 @@
     },
     {
      "main": "Segregated sports leagues",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Segregated sports"
+     ]
     },
     {
      "main": "Segregated unions",
@@ -5215,7 +6874,10 @@
    "answers": [
     {
      "main": "Kinship networks",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Kinship"
+     ]
     },
     {
      "main": "Extended family",
@@ -5231,11 +6893,17 @@
     },
     {
      "main": "Fictive kin",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Fictive kinship"
+     ]
     },
     {
      "main": "Mutual aid societies",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Mutual aid"
+     ]
     },
     {
      "main": "Naming practices",
@@ -5251,7 +6919,12 @@
     },
     {
      "main": "Gullah Geechee culture",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Gullah",
+      "Geechee",
+      "Gullah Geechee"
+     ]
     },
     {
      "main": "Creole identity",
@@ -5259,7 +6932,11 @@
     },
     {
      "main": "Afro-Latino identity",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Afro-Latino",
+      "Afro Latinx"
+     ]
     },
     {
      "main": "Black immigrant communities",
@@ -5267,15 +6944,25 @@
     },
     {
      "main": "Freedom colonies",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Freedmen's settlements"
+     ]
     },
     {
      "main": "Lodges and fraternal orders",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Fraternal orders",
+      "Lodges"
+     ]
     },
     {
      "main": "Women's clubs",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Black women's clubs"
+     ]
     },
     {
      "main": "Benevolent societies",
@@ -5291,7 +6978,11 @@
     },
     {
      "main": "Last Seen ads",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Information Wanted ads",
+      "Last Seen"
+     ]
     }
    ],
    "decoys": [
@@ -5319,7 +7010,10 @@
     },
     {
      "main": "Haitian Creole",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Kreyol"
+     ]
     },
     {
      "main": "Igbo",
@@ -5343,7 +7037,11 @@
     },
     {
      "main": "Gullah",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Geechee",
+      "Gullah Geechee"
+     ]
     },
     {
      "main": "Twi",
@@ -5355,15 +7053,27 @@
     },
     {
      "main": "Fula",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Fulani",
+      "Fulfulde",
+      "Pulaar"
+     ]
     },
     {
      "main": "Mandinka",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Mandingo",
+      "Mande"
+     ]
     },
     {
      "main": "Kikongo",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Kongo language"
+     ]
     },
     {
      "main": "Ewe",
@@ -5371,7 +7081,10 @@
     },
     {
      "main": "Bantu languages",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Bantu"
+     ]
     },
     {
      "main": "Niger-Congo",
@@ -5391,7 +7104,12 @@
     },
     {
      "main": "Jamaican Patois",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Patois",
+      "Jamaican Creole",
+      "Patwa"
+     ]
     },
     {
      "main": "Louisiana Creole",
