@@ -6,130 +6,130 @@
    "topic": "Vocabulary: Family",
    "answers": [
     {
-     "name": "Madre",
-     "tier": "broad",
+     "main": "Madre",
      "aliases": [
       "mamá"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Padre",
-     "tier": "broad",
+     "main": "Padre",
      "aliases": [
       "papá"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Hermano",
-     "tier": "broad"
+     "main": "Hermano",
+     "p": 0.11
     },
     {
-     "name": "Hermana",
-     "tier": "broad"
+     "main": "Hermana",
+     "p": 0.096
     },
     {
-     "name": "Abuelo",
-     "tier": "broad"
+     "main": "Abuelo",
+     "p": 0.082
     },
     {
-     "name": "Abuela",
-     "tier": "broad"
+     "main": "Abuela",
+     "p": 0.071
     },
     {
-     "name": "Hijo",
-     "tier": "medium"
+     "main": "Hijo",
+     "p": 0.036
     },
     {
-     "name": "Hija",
-     "tier": "medium"
+     "main": "Hija",
+     "p": 0.032
     },
     {
-     "name": "Tío",
-     "tier": "medium"
+     "main": "Tío",
+     "p": 0.029
     },
     {
-     "name": "Tía",
-     "tier": "medium"
+     "main": "Tía",
+     "p": 0.025
     },
     {
-     "name": "Primo",
-     "tier": "medium"
+     "main": "Primo",
+     "p": 0.023
     },
     {
-     "name": "Prima",
-     "tier": "medium"
+     "main": "Prima",
+     "p": 0.02
     },
     {
-     "name": "Esposo",
-     "tier": "medium"
+     "main": "Esposo",
+     "p": 0.018
     },
     {
-     "name": "Esposa",
-     "tier": "medium"
+     "main": "Esposa",
+     "p": 0.016
     },
     {
-     "name": "Sobrino",
-     "tier": "niche"
+     "main": "Sobrino",
+     "p": 0.0018
     },
     {
-     "name": "Sobrina",
-     "tier": "niche"
+     "main": "Sobrina",
+     "p": 0.0016
     },
     {
-     "name": "Nieto",
-     "tier": "niche"
+     "main": "Nieto",
+     "p": 0.0014
     },
     {
-     "name": "Nieta",
-     "tier": "niche"
+     "main": "Nieta",
+     "p": 0.0012
     },
     {
-     "name": "Suegro",
-     "tier": "niche"
+     "main": "Suegro",
+     "p": 0.001
     },
     {
-     "name": "Suegra",
-     "tier": "niche"
+     "main": "Suegra",
+     "p": 0.0009
     },
     {
-     "name": "Cuñado",
-     "tier": "niche"
+     "main": "Cuñado",
+     "p": 0.00078
     },
     {
-     "name": "Cuñada",
-     "tier": "niche"
+     "main": "Cuñada",
+     "p": 0.00068
     },
     {
-     "name": "Yerno",
-     "tier": "niche"
+     "main": "Yerno",
+     "p": 0.00059
     },
     {
-     "name": "Nuera",
-     "tier": "niche"
+     "main": "Nuera",
+     "p": 0.00051
     },
     {
-     "name": "Padrastro",
-     "tier": "niche"
+     "main": "Padrastro",
+     "p": 0.00045
     },
     {
-     "name": "Madrastra",
-     "tier": "niche"
+     "main": "Madrastra",
+     "p": 0.00039
     },
     {
-     "name": "Bisabuelo",
-     "tier": "niche"
+     "main": "Bisabuelo",
+     "p": 0.00034
     },
     {
-     "name": "Gemelo",
-     "tier": "niche"
+     "main": "Gemelo",
+     "p": 0.00029
     },
     {
-     "name": "Padrino",
-     "tier": "niche"
+     "main": "Padrino",
+     "p": 0.00026
     },
     {
-     "name": "Madrina",
-     "tier": "niche"
+     "main": "Madrina",
+     "p": 0.00022
     }
    ],
    "decoys": [
@@ -143,140 +143,140 @@
    "topic": "Vocabulary: Food",
    "answers": [
     {
-     "name": "Pan",
-     "tier": "broad"
+     "main": "Pan",
+     "p": 0.14
     },
     {
-     "name": "Queso",
-     "tier": "broad"
+     "main": "Queso",
+     "p": 0.12
     },
     {
-     "name": "Pollo",
-     "tier": "broad"
+     "main": "Pollo",
+     "p": 0.1
     },
     {
-     "name": "Arroz",
-     "tier": "broad"
+     "main": "Arroz",
+     "p": 0.088
     },
     {
-     "name": "Leche",
-     "tier": "broad"
+     "main": "Leche",
+     "p": 0.075
     },
     {
-     "name": "Taco",
-     "tier": "broad"
+     "main": "Taco",
+     "p": 0.065
     },
     {
-     "name": "Huevo",
-     "tier": "broad"
+     "main": "Huevo",
+     "p": 0.056
     },
     {
-     "name": "Manzana",
-     "tier": "medium"
+     "main": "Manzana",
+     "p": 0.033
     },
     {
-     "name": "Carne",
-     "tier": "medium"
+     "main": "Carne",
+     "p": 0.029
     },
     {
-     "name": "Pescado",
-     "tier": "medium"
+     "main": "Pescado",
+     "p": 0.026
     },
     {
-     "name": "Frijoles",
-     "tier": "medium"
+     "main": "Frijoles",
+     "p": 0.023
     },
     {
-     "name": "Ensalada",
-     "tier": "medium"
+     "main": "Ensalada",
+     "p": 0.021
     },
     {
-     "name": "Sopa",
-     "tier": "medium"
+     "main": "Sopa",
+     "p": 0.018
     },
     {
-     "name": "Paella",
-     "tier": "medium"
+     "main": "Paella",
+     "p": 0.016
     },
     {
-     "name": "Tortilla",
-     "tier": "medium"
+     "main": "Tortilla",
+     "p": 0.015
     },
     {
-     "name": "Jamón",
-     "tier": "medium"
+     "main": "Jamón",
+     "p": 0.013
     },
     {
-     "name": "Empanada",
-     "tier": "niche"
+     "main": "Empanada",
+     "p": 0.0017
     },
     {
-     "name": "Churros",
-     "tier": "niche"
+     "main": "Churros",
+     "p": 0.0014
     },
     {
-     "name": "Gazpacho",
-     "tier": "niche"
+     "main": "Gazpacho",
+     "p": 0.0013
     },
     {
-     "name": "Tamales",
-     "tier": "niche"
+     "main": "Tamales",
+     "p": 0.0011
     },
     {
-     "name": "Mole",
-     "tier": "niche"
+     "main": "Mole",
+     "p": 0.00095
     },
     {
-     "name": "Arepa",
-     "tier": "niche"
+     "main": "Arepa",
+     "p": 0.00083
     },
     {
-     "name": "Ceviche",
-     "tier": "niche"
+     "main": "Ceviche",
+     "p": 0.00072
     },
     {
-     "name": "Pupusa",
-     "tier": "niche"
+     "main": "Pupusa",
+     "p": 0.00062
     },
     {
-     "name": "Flan",
-     "tier": "niche"
+     "main": "Flan",
+     "p": 0.00054
     },
     {
-     "name": "Chorizo",
-     "tier": "niche"
+     "main": "Chorizo",
+     "p": 0.00047
     },
     {
-     "name": "Mantequilla",
-     "tier": "niche"
+     "main": "Mantequilla",
+     "p": 0.00041
     },
     {
-     "name": "Zanahoria",
-     "tier": "niche"
+     "main": "Zanahoria",
+     "p": 0.00036
     },
     {
-     "name": "Cebolla",
-     "tier": "niche"
+     "main": "Cebolla",
+     "p": 0.00031
     },
     {
-     "name": "Fresa",
-     "tier": "niche"
+     "main": "Fresa",
+     "p": 0.00027
     },
     {
-     "name": "Guisantes",
-     "tier": "niche"
+     "main": "Guisantes",
+     "p": 0.00024
     },
     {
-     "name": "Aguacate",
-     "tier": "niche"
+     "main": "Aguacate",
+     "p": 0.00021
     },
     {
-     "name": "Lechuga",
-     "tier": "niche"
+     "main": "Lechuga",
+     "p": 0.00018
     },
     {
-     "name": "Uvas",
-     "tier": "niche"
+     "main": "Uvas",
+     "p": 0.00016
     }
    ],
    "decoys": [
@@ -290,113 +290,113 @@
    "topic": "Vocabulary: Colors",
    "answers": [
     {
-     "name": "Rojo",
-     "tier": "broad"
+     "main": "Rojo",
+     "p": 0.16
     },
     {
-     "name": "Azul",
-     "tier": "broad"
+     "main": "Azul",
+     "p": 0.14
     },
     {
-     "name": "Verde",
-     "tier": "broad"
+     "main": "Verde",
+     "p": 0.12
     },
     {
-     "name": "Amarillo",
-     "tier": "broad"
+     "main": "Amarillo",
+     "p": 0.1
     },
     {
-     "name": "Negro",
-     "tier": "broad"
+     "main": "Negro",
+     "p": 0.088
     },
     {
-     "name": "Blanco",
-     "tier": "broad"
+     "main": "Blanco",
+     "p": 0.076
     },
     {
-     "name": "Morado",
-     "tier": "medium"
+     "main": "Morado",
+     "p": 0.039
     },
     {
-     "name": "Rosado",
-     "tier": "medium",
+     "main": "Rosado",
      "aliases": [
       "rosa"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Anaranjado",
-     "tier": "medium",
+     "main": "Anaranjado",
      "aliases": [
       "naranja"
-     ]
+     ],
+     "p": 0.031
     },
     {
-     "name": "Gris",
-     "tier": "medium"
+     "main": "Gris",
+     "p": 0.027
     },
     {
-     "name": "Marrón",
-     "tier": "medium",
+     "main": "Marrón",
      "aliases": [
       "café"
-     ]
+     ],
+     "p": 0.024
     },
     {
-     "name": "Violeta",
-     "tier": "niche"
+     "main": "Violeta",
+     "p": 0.0019
     },
     {
-     "name": "Dorado",
-     "tier": "niche"
+     "main": "Dorado",
+     "p": 0.0017
     },
     {
-     "name": "Plateado",
-     "tier": "niche"
+     "main": "Plateado",
+     "p": 0.0015
     },
     {
-     "name": "Celeste",
-     "tier": "niche"
+     "main": "Celeste",
+     "p": 0.0013
     },
     {
-     "name": "Beige",
-     "tier": "niche"
+     "main": "Beige",
+     "p": 0.0011
     },
     {
-     "name": "Turquesa",
-     "tier": "niche"
+     "main": "Turquesa",
+     "p": 0.00096
     },
     {
-     "name": "Castaño",
-     "tier": "niche"
+     "main": "Castaño",
+     "p": 0.00084
     },
     {
-     "name": "Granate",
-     "tier": "niche"
+     "main": "Granate",
+     "p": 0.00073
     },
     {
-     "name": "Azul marino",
-     "tier": "niche"
+     "main": "Azul marino",
+     "p": 0.00063
     },
     {
-     "name": "Pardo",
-     "tier": "niche"
+     "main": "Pardo",
+     "p": 0.00055
     },
     {
-     "name": "Bermejo",
-     "tier": "niche"
+     "main": "Bermejo",
+     "p": 0.00048
     },
     {
-     "name": "Carmesí",
-     "tier": "niche"
+     "main": "Carmesí",
+     "p": 0.00042
     },
     {
-     "name": "Lila",
-     "tier": "niche"
+     "main": "Lila",
+     "p": 0.00036
     },
     {
-     "name": "Ocre",
-     "tier": "niche"
+     "main": "Ocre",
+     "p": 0.00032
     }
    ],
    "decoys": [
@@ -410,139 +410,139 @@
    "topic": "Vocabulary: Body",
    "answers": [
     {
-     "name": "Cabeza",
-     "tier": "broad"
+     "main": "Cabeza",
+     "p": 0.14
     },
     {
-     "name": "Mano",
-     "tier": "broad"
+     "main": "Mano",
+     "p": 0.12
     },
     {
-     "name": "Pie",
-     "tier": "broad"
+     "main": "Pie",
+     "p": 0.1
     },
     {
-     "name": "Ojo",
-     "tier": "broad"
+     "main": "Ojo",
+     "p": 0.089
     },
     {
-     "name": "Boca",
-     "tier": "broad"
+     "main": "Boca",
+     "p": 0.077
     },
     {
-     "name": "Brazo",
-     "tier": "broad"
+     "main": "Brazo",
+     "p": 0.066
     },
     {
-     "name": "Nariz",
-     "tier": "broad"
+     "main": "Nariz",
+     "p": 0.057
     },
     {
-     "name": "Pierna",
-     "tier": "medium"
+     "main": "Pierna",
+     "p": 0.034
     },
     {
-     "name": "Oreja",
-     "tier": "medium"
+     "main": "Oreja",
+     "p": 0.03
     },
     {
-     "name": "Dedo",
-     "tier": "medium"
+     "main": "Dedo",
+     "p": 0.027
     },
     {
-     "name": "Estómago",
-     "tier": "medium"
+     "main": "Estómago",
+     "p": 0.024
     },
     {
-     "name": "Espalda",
-     "tier": "medium"
+     "main": "Espalda",
+     "p": 0.021
     },
     {
-     "name": "Corazón",
-     "tier": "medium"
+     "main": "Corazón",
+     "p": 0.019
     },
     {
-     "name": "Pelo",
-     "tier": "medium",
+     "main": "Pelo",
      "aliases": [
       "cabello"
-     ]
+     ],
+     "p": 0.017
     },
     {
-     "name": "Diente",
-     "tier": "medium"
+     "main": "Diente",
+     "p": 0.015
     },
     {
-     "name": "Rodilla",
-     "tier": "niche"
+     "main": "Rodilla",
+     "p": 0.0017
     },
     {
-     "name": "Codo",
-     "tier": "niche"
+     "main": "Codo",
+     "p": 0.0015
     },
     {
-     "name": "Hombro",
-     "tier": "niche"
+     "main": "Hombro",
+     "p": 0.0013
     },
     {
-     "name": "Cuello",
-     "tier": "niche"
+     "main": "Cuello",
+     "p": 0.0011
     },
     {
-     "name": "Garganta",
-     "tier": "niche"
+     "main": "Garganta",
+     "p": 0.00096
     },
     {
-     "name": "Tobillo",
-     "tier": "niche"
+     "main": "Tobillo",
+     "p": 0.00084
     },
     {
-     "name": "Muñeca",
-     "tier": "niche"
+     "main": "Muñeca",
+     "p": 0.00073
     },
     {
-     "name": "Cadera",
-     "tier": "niche"
+     "main": "Cadera",
+     "p": 0.00063
     },
     {
-     "name": "Ceja",
-     "tier": "niche"
+     "main": "Ceja",
+     "p": 0.00055
     },
     {
-     "name": "Pestaña",
-     "tier": "niche"
+     "main": "Pestaña",
+     "p": 0.00048
     },
     {
-     "name": "Mejilla",
-     "tier": "niche"
+     "main": "Mejilla",
+     "p": 0.00042
     },
     {
-     "name": "Barbilla",
-     "tier": "niche"
+     "main": "Barbilla",
+     "p": 0.00036
     },
     {
-     "name": "Pulmón",
-     "tier": "niche"
+     "main": "Pulmón",
+     "p": 0.00032
     },
     {
-     "name": "Hígado",
-     "tier": "niche"
+     "main": "Hígado",
+     "p": 0.00028
     },
     {
-     "name": "Uña",
-     "tier": "niche"
+     "main": "Uña",
+     "p": 0.00024
     },
     {
-     "name": "Frente",
-     "tier": "niche"
+     "main": "Frente",
+     "p": 0.00021
     },
     {
-     "name": "Labio",
-     "tier": "niche"
+     "main": "Labio",
+     "p": 0.00018
     },
     {
-     "name": "Lengua",
-     "tier": "niche"
+     "main": "Lengua",
+     "p": 0.00016
     }
    ],
    "decoys": [
@@ -556,135 +556,135 @@
    "topic": "Vocabulary: Places",
    "answers": [
     {
-     "name": "Escuela",
-     "tier": "broad"
+     "main": "Escuela",
+     "p": 0.14
     },
     {
-     "name": "Casa",
-     "tier": "broad"
+     "main": "Casa",
+     "p": 0.12
     },
     {
-     "name": "Biblioteca",
-     "tier": "broad"
+     "main": "Biblioteca",
+     "p": 0.1
     },
     {
-     "name": "Restaurante",
-     "tier": "broad"
+     "main": "Restaurante",
+     "p": 0.088
     },
     {
-     "name": "Parque",
-     "tier": "broad"
+     "main": "Parque",
+     "p": 0.076
     },
     {
-     "name": "Hospital",
-     "tier": "broad"
+     "main": "Hospital",
+     "p": 0.065
     },
     {
-     "name": "Tienda",
-     "tier": "broad"
+     "main": "Tienda",
+     "p": 0.056
     },
     {
-     "name": "Iglesia",
-     "tier": "medium"
+     "main": "Iglesia",
+     "p": 0.033
     },
     {
-     "name": "Banco",
-     "tier": "medium"
+     "main": "Banco",
+     "p": 0.029
     },
     {
-     "name": "Mercado",
-     "tier": "medium"
+     "main": "Mercado",
+     "p": 0.026
     },
     {
-     "name": "Supermercado",
-     "tier": "medium"
+     "main": "Supermercado",
+     "p": 0.023
     },
     {
-     "name": "Museo",
-     "tier": "medium"
+     "main": "Museo",
+     "p": 0.021
     },
     {
-     "name": "Playa",
-     "tier": "medium"
+     "main": "Playa",
+     "p": 0.019
     },
     {
-     "name": "Cine",
-     "tier": "medium"
+     "main": "Cine",
+     "p": 0.016
     },
     {
-     "name": "Plaza",
-     "tier": "medium"
+     "main": "Plaza",
+     "p": 0.015
     },
     {
-     "name": "Aeropuerto",
-     "tier": "medium"
+     "main": "Aeropuerto",
+     "p": 0.013
     },
     {
-     "name": "Ayuntamiento",
-     "tier": "niche"
+     "main": "Ayuntamiento",
+     "p": 0.0017
     },
     {
-     "name": "Farmacia",
-     "tier": "niche"
+     "main": "Farmacia",
+     "p": 0.0014
     },
     {
-     "name": "Panadería",
-     "tier": "niche"
+     "main": "Panadería",
+     "p": 0.0013
     },
     {
-     "name": "Carnicería",
-     "tier": "niche"
+     "main": "Carnicería",
+     "p": 0.0011
     },
     {
-     "name": "Correo",
-     "tier": "niche",
+     "main": "Correo",
      "aliases": [
       "oficina de correos"
-     ]
+     ],
+     "p": 0.00095
     },
     {
-     "name": "Estación de tren",
-     "tier": "niche"
+     "main": "Estación de tren",
+     "p": 0.00083
     },
     {
-     "name": "Comisaría",
-     "tier": "niche"
+     "main": "Comisaría",
+     "p": 0.00072
     },
     {
-     "name": "Gasolinera",
-     "tier": "niche"
+     "main": "Gasolinera",
+     "p": 0.00062
     },
     {
-     "name": "Estadio",
-     "tier": "niche"
+     "main": "Estadio",
+     "p": 0.00054
     },
     {
-     "name": "Librería",
-     "tier": "niche"
+     "main": "Librería",
+     "p": 0.00047
     },
     {
-     "name": "Zapatería",
-     "tier": "niche"
+     "main": "Zapatería",
+     "p": 0.00041
     },
     {
-     "name": "Peluquería",
-     "tier": "niche"
+     "main": "Peluquería",
+     "p": 0.00036
     },
     {
-     "name": "Gimnasio",
-     "tier": "niche"
+     "main": "Gimnasio",
+     "p": 0.00031
     },
     {
-     "name": "Catedral",
-     "tier": "niche"
+     "main": "Catedral",
+     "p": 0.00027
     },
     {
-     "name": "Hotel",
-     "tier": "niche"
+     "main": "Hotel",
+     "p": 0.00024
     },
     {
-     "name": "Fábrica",
-     "tier": "niche"
+     "main": "Fábrica",
+     "p": 0.00021
     }
    ],
    "decoys": [
@@ -698,147 +698,147 @@
    "topic": "Vocabulary: Animals",
    "answers": [
     {
-     "name": "Perro",
-     "tier": "broad"
+     "main": "Perro",
+     "p": 0.15
     },
     {
-     "name": "Gato",
-     "tier": "broad"
+     "main": "Gato",
+     "p": 0.13
     },
     {
-     "name": "Caballo",
-     "tier": "broad"
+     "main": "Caballo",
+     "p": 0.11
     },
     {
-     "name": "Pájaro",
-     "tier": "broad"
+     "main": "Pájaro",
+     "p": 0.093
     },
     {
-     "name": "Pez",
-     "tier": "broad"
+     "main": "Pez",
+     "p": 0.08
     },
     {
-     "name": "Vaca",
-     "tier": "broad"
+     "main": "Vaca",
+     "p": 0.068
     },
     {
-     "name": "Cerdo",
-     "tier": "medium"
+     "main": "Cerdo",
+     "p": 0.035
     },
     {
-     "name": "Oveja",
-     "tier": "medium"
+     "main": "Oveja",
+     "p": 0.031
     },
     {
-     "name": "Ratón",
-     "tier": "medium"
+     "main": "Ratón",
+     "p": 0.028
     },
     {
-     "name": "Pato",
-     "tier": "medium"
+     "main": "Pato",
+     "p": 0.025
     },
     {
-     "name": "Gallina",
-     "tier": "medium"
+     "main": "Gallina",
+     "p": 0.022
     },
     {
-     "name": "León",
-     "tier": "medium"
+     "main": "León",
+     "p": 0.02
     },
     {
-     "name": "Tigre",
-     "tier": "medium"
+     "main": "Tigre",
+     "p": 0.017
     },
     {
-     "name": "Elefante",
-     "tier": "medium"
+     "main": "Elefante",
+     "p": 0.015
     },
     {
-     "name": "Mono",
-     "tier": "medium"
+     "main": "Mono",
+     "p": 0.014
     },
     {
-     "name": "Oso",
-     "tier": "medium"
+     "main": "Oso",
+     "p": 0.012
     },
     {
-     "name": "Conejo",
-     "tier": "niche"
+     "main": "Conejo",
+     "p": 0.0017
     },
     {
-     "name": "Tortuga",
-     "tier": "niche"
+     "main": "Tortuga",
+     "p": 0.0015
     },
     {
-     "name": "Serpiente",
-     "tier": "niche",
+     "main": "Serpiente",
      "aliases": [
       "culebra"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Ballena",
-     "tier": "niche"
+     "main": "Ballena",
+     "p": 0.0012
     },
     {
-     "name": "Delfín",
-     "tier": "niche"
+     "main": "Delfín",
+     "p": 0.001
     },
     {
-     "name": "Águila",
-     "tier": "niche"
+     "main": "Águila",
+     "p": 0.00087
     },
     {
-     "name": "Lobo",
-     "tier": "niche"
+     "main": "Lobo",
+     "p": 0.00076
     },
     {
-     "name": "Zorro",
-     "tier": "niche"
+     "main": "Zorro",
+     "p": 0.00066
     },
     {
-     "name": "Ardilla",
-     "tier": "niche"
+     "main": "Ardilla",
+     "p": 0.00057
     },
     {
-     "name": "Mariposa",
-     "tier": "niche"
+     "main": "Mariposa",
+     "p": 0.0005
     },
     {
-     "name": "Abeja",
-     "tier": "niche"
+     "main": "Abeja",
+     "p": 0.00043
     },
     {
-     "name": "Hormiga",
-     "tier": "niche"
+     "main": "Hormiga",
+     "p": 0.00038
     },
     {
-     "name": "Jirafa",
-     "tier": "niche"
+     "main": "Jirafa",
+     "p": 0.00033
     },
     {
-     "name": "Cocodrilo",
-     "tier": "niche"
+     "main": "Cocodrilo",
+     "p": 0.00029
     },
     {
-     "name": "Cabra",
-     "tier": "niche"
+     "main": "Cabra",
+     "p": 0.00025
     },
     {
-     "name": "Burro",
-     "tier": "niche"
+     "main": "Burro",
+     "p": 0.00022
     },
     {
-     "name": "Rana",
-     "tier": "niche"
+     "main": "Rana",
+     "p": 0.00019
     },
     {
-     "name": "Murciélago",
-     "tier": "niche"
+     "main": "Murciélago",
+     "p": 0.00016
     },
     {
-     "name": "Búho",
-     "tier": "niche"
+     "main": "Búho",
+     "p": 0.00014
     }
    ],
    "decoys": [
@@ -852,127 +852,127 @@
    "topic": "Vocabulary: Clothing",
    "answers": [
     {
-     "name": "Camisa",
-     "tier": "broad"
+     "main": "Camisa",
+     "p": 0.16
     },
     {
-     "name": "Pantalones",
-     "tier": "broad"
+     "main": "Pantalones",
+     "p": 0.14
     },
     {
-     "name": "Zapatos",
-     "tier": "broad"
+     "main": "Zapatos",
+     "p": 0.12
     },
     {
-     "name": "Vestido",
-     "tier": "broad"
+     "main": "Vestido",
+     "p": 0.1
     },
     {
-     "name": "Sombrero",
-     "tier": "broad"
+     "main": "Sombrero",
+     "p": 0.088
     },
     {
-     "name": "Falda",
-     "tier": "medium"
+     "main": "Falda",
+     "p": 0.039
     },
     {
-     "name": "Chaqueta",
-     "tier": "medium"
+     "main": "Chaqueta",
+     "p": 0.034
     },
     {
-     "name": "Abrigo",
-     "tier": "medium"
+     "main": "Abrigo",
+     "p": 0.031
     },
     {
-     "name": "Calcetines",
-     "tier": "medium"
+     "main": "Calcetines",
+     "p": 0.027
     },
     {
-     "name": "Camiseta",
-     "tier": "medium"
+     "main": "Camiseta",
+     "p": 0.024
     },
     {
-     "name": "Suéter",
-     "tier": "medium"
+     "main": "Suéter",
+     "p": 0.022
     },
     {
-     "name": "Gorra",
-     "tier": "medium"
+     "main": "Gorra",
+     "p": 0.019
     },
     {
-     "name": "Corbata",
-     "tier": "medium"
+     "main": "Corbata",
+     "p": 0.017
     },
     {
-     "name": "Bufanda",
-     "tier": "medium"
+     "main": "Bufanda",
+     "p": 0.015
     },
     {
-     "name": "Guantes",
-     "tier": "niche"
+     "main": "Guantes",
+     "p": 0.0019
     },
     {
-     "name": "Cinturón",
-     "tier": "niche"
+     "main": "Cinturón",
+     "p": 0.0017
     },
     {
-     "name": "Botas",
-     "tier": "niche"
+     "main": "Botas",
+     "p": 0.0015
     },
     {
-     "name": "Sandalias",
-     "tier": "niche"
+     "main": "Sandalias",
+     "p": 0.0013
     },
     {
-     "name": "Traje de baño",
-     "tier": "niche"
+     "main": "Traje de baño",
+     "p": 0.0011
     },
     {
-     "name": "Pijama",
-     "tier": "niche"
+     "main": "Pijama",
+     "p": 0.00096
     },
     {
-     "name": "Blusa",
-     "tier": "niche"
+     "main": "Blusa",
+     "p": 0.00084
     },
     {
-     "name": "Chaleco",
-     "tier": "niche"
+     "main": "Chaleco",
+     "p": 0.00073
     },
     {
-     "name": "Impermeable",
-     "tier": "niche"
+     "main": "Impermeable",
+     "p": 0.00063
     },
     {
-     "name": "Pañuelo",
-     "tier": "niche"
+     "main": "Pañuelo",
+     "p": 0.00055
     },
     {
-     "name": "Vaqueros",
-     "tier": "niche",
+     "main": "Vaqueros",
      "aliases": [
       "jeans"
-     ]
+     ],
+     "p": 0.00048
     },
     {
-     "name": "Sudadera",
-     "tier": "niche"
+     "main": "Sudadera",
+     "p": 0.00042
     },
     {
-     "name": "Medias",
-     "tier": "niche"
+     "main": "Medias",
+     "p": 0.00036
     },
     {
-     "name": "Traje",
-     "tier": "niche"
+     "main": "Traje",
+     "p": 0.00032
     },
     {
-     "name": "Zapatillas",
-     "tier": "niche"
+     "main": "Zapatillas",
+     "p": 0.00027
     },
     {
-     "name": "Bolso",
-     "tier": "niche"
+     "main": "Bolso",
+     "p": 0.00024
     }
    ],
    "decoys": [
@@ -986,116 +986,116 @@
    "topic": "Vocabulary: Weather",
    "answers": [
     {
-     "name": "Sol",
-     "tier": "broad"
+     "main": "Sol",
+     "p": 0.16
     },
     {
-     "name": "Lluvia",
-     "tier": "broad"
+     "main": "Lluvia",
+     "p": 0.13
     },
     {
-     "name": "Nieve",
-     "tier": "broad"
+     "main": "Nieve",
+     "p": 0.12
     },
     {
-     "name": "Viento",
-     "tier": "broad"
+     "main": "Viento",
+     "p": 0.1
     },
     {
-     "name": "Calor",
-     "tier": "broad"
+     "main": "Calor",
+     "p": 0.086
     },
     {
-     "name": "Frío",
-     "tier": "broad"
+     "main": "Frío",
+     "p": 0.074
     },
     {
-     "name": "Nublado",
-     "tier": "medium"
+     "main": "Nublado",
+     "p": 0.038
     },
     {
-     "name": "Tormenta",
-     "tier": "medium"
+     "main": "Tormenta",
+     "p": 0.033
     },
     {
-     "name": "Niebla",
-     "tier": "medium"
+     "main": "Niebla",
+     "p": 0.03
     },
     {
-     "name": "Llover",
-     "tier": "medium"
+     "main": "Llover",
+     "p": 0.026
     },
     {
-     "name": "Nevar",
-     "tier": "medium"
+     "main": "Nevar",
+     "p": 0.024
     },
     {
-     "name": "Hace buen tiempo",
-     "tier": "medium"
+     "main": "Hace buen tiempo",
+     "p": 0.021
     },
     {
-     "name": "Relámpago",
-     "tier": "niche"
+     "main": "Relámpago",
+     "p": 0.0019
     },
     {
-     "name": "Trueno",
-     "tier": "niche"
+     "main": "Trueno",
+     "p": 0.0016
     },
     {
-     "name": "Granizo",
-     "tier": "niche"
+     "main": "Granizo",
+     "p": 0.0014
     },
     {
-     "name": "Huracán",
-     "tier": "niche"
+     "main": "Huracán",
+     "p": 0.0012
     },
     {
-     "name": "Neblina",
-     "tier": "niche"
+     "main": "Neblina",
+     "p": 0.0011
     },
     {
-     "name": "Llovizna",
-     "tier": "niche"
+     "main": "Llovizna",
+     "p": 0.00094
     },
     {
-     "name": "Despejado",
-     "tier": "niche"
+     "main": "Despejado",
+     "p": 0.00081
     },
     {
-     "name": "Húmedo",
-     "tier": "niche"
+     "main": "Húmedo",
+     "p": 0.00071
     },
     {
-     "name": "Fresco",
-     "tier": "niche"
+     "main": "Fresco",
+     "p": 0.00062
     },
     {
-     "name": "Hace mal tiempo",
-     "tier": "niche"
+     "main": "Hace mal tiempo",
+     "p": 0.00054
     },
     {
-     "name": "Arco iris",
-     "tier": "niche"
+     "main": "Arco iris",
+     "p": 0.00047
     },
     {
-     "name": "Ola de calor",
-     "tier": "niche"
+     "main": "Ola de calor",
+     "p": 0.00041
     },
     {
-     "name": "Sequía",
-     "tier": "niche"
+     "main": "Sequía",
+     "p": 0.00035
     },
     {
-     "name": "Tornado",
-     "tier": "niche"
+     "main": "Tornado",
+     "p": 0.00031
     },
     {
-     "name": "Escarcha",
-     "tier": "niche"
+     "main": "Escarcha",
+     "p": 0.00027
     },
     {
-     "name": "Brisa",
-     "tier": "niche"
+     "main": "Brisa",
+     "p": 0.00023
     }
    ],
    "decoys": [
@@ -1109,130 +1109,130 @@
    "topic": "Vocabulary: School",
    "answers": [
     {
-     "name": "Libro",
-     "tier": "broad"
+     "main": "Libro",
+     "p": 0.15
     },
     {
-     "name": "Lápiz",
-     "tier": "broad"
+     "main": "Lápiz",
+     "p": 0.13
     },
     {
-     "name": "Mesa",
-     "tier": "broad"
+     "main": "Mesa",
+     "p": 0.11
     },
     {
-     "name": "Silla",
-     "tier": "broad"
+     "main": "Silla",
+     "p": 0.097
     },
     {
-     "name": "Cuaderno",
-     "tier": "broad"
+     "main": "Cuaderno",
+     "p": 0.084
     },
     {
-     "name": "Pizarra",
-     "tier": "broad"
+     "main": "Pizarra",
+     "p": 0.072
     },
     {
-     "name": "Bolígrafo",
-     "tier": "medium",
+     "main": "Bolígrafo",
      "aliases": [
       "pluma"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Mochila",
-     "tier": "medium"
+     "main": "Mochila",
+     "p": 0.033
     },
     {
-     "name": "Papel",
-     "tier": "medium"
+     "main": "Papel",
+     "p": 0.029
     },
     {
-     "name": "Reloj",
-     "tier": "medium"
+     "main": "Reloj",
+     "p": 0.026
     },
     {
-     "name": "Computadora",
-     "tier": "medium",
+     "main": "Computadora",
      "aliases": [
       "ordenador"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Borrador",
-     "tier": "medium"
+     "main": "Borrador",
+     "p": 0.021
     },
     {
-     "name": "Escritorio",
-     "tier": "medium"
+     "main": "Escritorio",
+     "p": 0.018
     },
     {
-     "name": "Tiza",
-     "tier": "niche"
+     "main": "Tiza",
+     "p": 0.0018
     },
     {
-     "name": "Regla",
-     "tier": "niche"
+     "main": "Regla",
+     "p": 0.0016
     },
     {
-     "name": "Tijeras",
-     "tier": "niche"
+     "main": "Tijeras",
+     "p": 0.0014
     },
     {
-     "name": "Calculadora",
-     "tier": "niche"
+     "main": "Calculadora",
+     "p": 0.0012
     },
     {
-     "name": "Diccionario",
-     "tier": "niche"
+     "main": "Diccionario",
+     "p": 0.0011
     },
     {
-     "name": "Carpeta",
-     "tier": "niche"
+     "main": "Carpeta",
+     "p": 0.00092
     },
     {
-     "name": "Sacapuntas",
-     "tier": "niche"
+     "main": "Sacapuntas",
+     "p": 0.0008
     },
     {
-     "name": "Pegamento",
-     "tier": "niche"
+     "main": "Pegamento",
+     "p": 0.00069
     },
     {
-     "name": "Grapadora",
-     "tier": "niche"
+     "main": "Grapadora",
+     "p": 0.0006
     },
     {
-     "name": "Marcador",
-     "tier": "niche"
+     "main": "Marcador",
+     "p": 0.00052
     },
     {
-     "name": "Ventana",
-     "tier": "niche"
+     "main": "Ventana",
+     "p": 0.00046
     },
     {
-     "name": "Puerta",
-     "tier": "niche"
+     "main": "Puerta",
+     "p": 0.0004
     },
     {
-     "name": "Mapa",
-     "tier": "niche"
+     "main": "Mapa",
+     "p": 0.00035
     },
     {
-     "name": "Bandera",
-     "tier": "niche"
+     "main": "Bandera",
+     "p": 0.0003
     },
     {
-     "name": "Calendario",
-     "tier": "niche"
+     "main": "Calendario",
+     "p": 0.00026
     },
     {
-     "name": "Basurero",
-     "tier": "niche"
+     "main": "Basurero",
+     "p": 0.00023
     },
     {
-     "name": "Estante",
-     "tier": "niche"
+     "main": "Estante",
+     "p": 0.0002
     }
    ],
    "decoys": [
@@ -1246,116 +1246,116 @@
    "topic": "Vocabulary: School",
    "answers": [
     {
-     "name": "Matemáticas",
-     "tier": "broad"
+     "main": "Matemáticas",
+     "p": 0.15
     },
     {
-     "name": "Ciencias",
-     "tier": "broad"
+     "main": "Ciencias",
+     "p": 0.13
     },
     {
-     "name": "Historia",
-     "tier": "broad"
+     "main": "Historia",
+     "p": 0.11
     },
     {
-     "name": "Inglés",
-     "tier": "broad"
+     "main": "Inglés",
+     "p": 0.097
     },
     {
-     "name": "Español",
-     "tier": "broad"
+     "main": "Español",
+     "p": 0.084
     },
     {
-     "name": "Arte",
-     "tier": "broad"
+     "main": "Arte",
+     "p": 0.072
     },
     {
-     "name": "Música",
-     "tier": "medium"
+     "main": "Música",
+     "p": 0.037
     },
     {
-     "name": "Educación física",
-     "tier": "medium"
+     "main": "Educación física",
+     "p": 0.033
     },
     {
-     "name": "Biología",
-     "tier": "medium"
+     "main": "Biología",
+     "p": 0.029
     },
     {
-     "name": "Química",
-     "tier": "medium"
+     "main": "Química",
+     "p": 0.026
     },
     {
-     "name": "Física",
-     "tier": "medium"
+     "main": "Física",
+     "p": 0.023
     },
     {
-     "name": "Geografía",
-     "tier": "medium"
+     "main": "Geografía",
+     "p": 0.021
     },
     {
-     "name": "Literatura",
-     "tier": "medium"
+     "main": "Literatura",
+     "p": 0.018
     },
     {
-     "name": "Álgebra",
-     "tier": "niche"
+     "main": "Álgebra",
+     "p": 0.0018
     },
     {
-     "name": "Geometría",
-     "tier": "niche"
+     "main": "Geometría",
+     "p": 0.0016
     },
     {
-     "name": "Cálculo",
-     "tier": "niche"
+     "main": "Cálculo",
+     "p": 0.0014
     },
     {
-     "name": "Informática",
-     "tier": "niche"
+     "main": "Informática",
+     "p": 0.0012
     },
     {
-     "name": "Economía",
-     "tier": "niche"
+     "main": "Economía",
+     "p": 0.0011
     },
     {
-     "name": "Filosofía",
-     "tier": "niche"
+     "main": "Filosofía",
+     "p": 0.00092
     },
     {
-     "name": "Psicología",
-     "tier": "niche"
+     "main": "Psicología",
+     "p": 0.0008
     },
     {
-     "name": "Francés",
-     "tier": "niche"
+     "main": "Francés",
+     "p": 0.00069
     },
     {
-     "name": "Alemán",
-     "tier": "niche"
+     "main": "Alemán",
+     "p": 0.0006
     },
     {
-     "name": "Latín",
-     "tier": "niche"
+     "main": "Latín",
+     "p": 0.00052
     },
     {
-     "name": "Estudios sociales",
-     "tier": "niche"
+     "main": "Estudios sociales",
+     "p": 0.00046
     },
     {
-     "name": "Contabilidad",
-     "tier": "niche"
+     "main": "Contabilidad",
+     "p": 0.0004
     },
     {
-     "name": "Dibujo",
-     "tier": "niche"
+     "main": "Dibujo",
+     "p": 0.00035
     },
     {
-     "name": "Teatro",
-     "tier": "niche"
+     "main": "Teatro",
+     "p": 0.0003
     },
     {
-     "name": "Ciencias políticas",
-     "tier": "niche"
+     "main": "Ciencias políticas",
+     "p": 0.00026
     }
    ],
    "decoys": [
@@ -1369,143 +1369,143 @@
    "topic": "Vocabulary: Professions",
    "answers": [
     {
-     "name": "Maestro",
-     "tier": "broad",
+     "main": "Maestro",
      "aliases": [
       "profesor"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Médico",
-     "tier": "broad",
+     "main": "Médico",
      "aliases": [
       "doctor"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Policía",
-     "tier": "broad"
+     "main": "Policía",
+     "p": 0.12
     },
     {
-     "name": "Bombero",
-     "tier": "broad"
+     "main": "Bombero",
+     "p": 0.1
     },
     {
-     "name": "Abogado",
-     "tier": "broad"
+     "main": "Abogado",
+     "p": 0.09
     },
     {
-     "name": "Enfermero",
-     "tier": "medium",
+     "main": "Enfermero",
      "aliases": [
       "enfermera"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Ingeniero",
-     "tier": "medium"
+     "main": "Ingeniero",
+     "p": 0.035
     },
     {
-     "name": "Cocinero",
-     "tier": "medium"
+     "main": "Cocinero",
+     "p": 0.031
     },
     {
-     "name": "Camarero",
-     "tier": "medium",
+     "main": "Camarero",
      "aliases": [
       "mesero"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Dentista",
-     "tier": "medium"
+     "main": "Dentista",
+     "p": 0.025
     },
     {
-     "name": "Cantante",
-     "tier": "medium"
+     "main": "Cantante",
+     "p": 0.022
     },
     {
-     "name": "Actor",
-     "tier": "medium"
+     "main": "Actor",
+     "p": 0.02
     },
     {
-     "name": "Veterinario",
-     "tier": "medium"
+     "main": "Veterinario",
+     "p": 0.017
     },
     {
-     "name": "Carpintero",
-     "tier": "niche"
+     "main": "Carpintero",
+     "p": 0.002
     },
     {
-     "name": "Panadero",
-     "tier": "niche"
+     "main": "Panadero",
+     "p": 0.0017
     },
     {
-     "name": "Carnicero",
-     "tier": "niche"
+     "main": "Carnicero",
+     "p": 0.0015
     },
     {
-     "name": "Fontanero",
-     "tier": "niche",
+     "main": "Fontanero",
      "aliases": [
       "plomero"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Peluquero",
-     "tier": "niche"
+     "main": "Peluquero",
+     "p": 0.0011
     },
     {
-     "name": "Periodista",
-     "tier": "niche"
+     "main": "Periodista",
+     "p": 0.00098
     },
     {
-     "name": "Arquitecto",
-     "tier": "niche"
+     "main": "Arquitecto",
+     "p": 0.00085
     },
     {
-     "name": "Contador",
-     "tier": "niche"
+     "main": "Contador",
+     "p": 0.00074
     },
     {
-     "name": "Cartero",
-     "tier": "niche"
+     "main": "Cartero",
+     "p": 0.00064
     },
     {
-     "name": "Granjero",
-     "tier": "niche"
+     "main": "Granjero",
+     "p": 0.00056
     },
     {
-     "name": "Piloto",
-     "tier": "niche"
+     "main": "Piloto",
+     "p": 0.00049
     },
     {
-     "name": "Programador",
-     "tier": "niche"
+     "main": "Programador",
+     "p": 0.00042
     },
     {
-     "name": "Electricista",
-     "tier": "niche"
+     "main": "Electricista",
+     "p": 0.00037
     },
     {
-     "name": "Mecánico",
-     "tier": "niche"
+     "main": "Mecánico",
+     "p": 0.00032
     },
     {
-     "name": "Juez",
-     "tier": "niche"
+     "main": "Juez",
+     "p": 0.00028
     },
     {
-     "name": "Científico",
-     "tier": "niche"
+     "main": "Científico",
+     "p": 0.00024
     },
     {
-     "name": "Traductor",
-     "tier": "niche"
+     "main": "Traductor",
+     "p": 0.00021
     },
     {
-     "name": "Bibliotecario",
-     "tier": "niche"
+     "main": "Bibliotecario",
+     "p": 0.00018
     }
    ],
    "decoys": [
@@ -1519,138 +1519,138 @@
    "topic": "Vocabulary: Home",
    "answers": [
     {
-     "name": "Cocina",
-     "tier": "broad"
+     "main": "Cocina",
+     "p": 0.16
     },
     {
-     "name": "Baño",
-     "tier": "broad"
+     "main": "Baño",
+     "p": 0.14
     },
     {
-     "name": "Dormitorio",
-     "tier": "broad",
+     "main": "Dormitorio",
      "aliases": [
       "habitación"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Sala",
-     "tier": "broad"
+     "main": "Sala",
+     "p": 0.1
     },
     {
-     "name": "Cama",
-     "tier": "broad"
+     "main": "Cama",
+     "p": 0.09
     },
     {
-     "name": "Comedor",
-     "tier": "medium"
+     "main": "Comedor",
+     "p": 0.039
     },
     {
-     "name": "Garaje",
-     "tier": "medium"
+     "main": "Garaje",
+     "p": 0.035
     },
     {
-     "name": "Jardín",
-     "tier": "medium"
+     "main": "Jardín",
+     "p": 0.031
     },
     {
-     "name": "Sofá",
-     "tier": "medium"
+     "main": "Sofá",
+     "p": 0.028
     },
     {
-     "name": "Mesa",
-     "tier": "medium"
+     "main": "Mesa",
+     "p": 0.025
     },
     {
-     "name": "Lámpara",
-     "tier": "medium"
+     "main": "Lámpara",
+     "p": 0.022
     },
     {
-     "name": "Refrigerador",
-     "tier": "medium",
+     "main": "Refrigerador",
      "aliases": [
       "nevera"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Escalera",
-     "tier": "medium"
+     "main": "Escalera",
+     "p": 0.017
     },
     {
-     "name": "Sótano",
-     "tier": "niche"
+     "main": "Sótano",
+     "p": 0.002
     },
     {
-     "name": "Ático",
-     "tier": "niche"
+     "main": "Ático",
+     "p": 0.0017
     },
     {
-     "name": "Pasillo",
-     "tier": "niche"
+     "main": "Pasillo",
+     "p": 0.0015
     },
     {
-     "name": "Ducha",
-     "tier": "niche"
+     "main": "Ducha",
+     "p": 0.0013
     },
     {
-     "name": "Bañera",
-     "tier": "niche"
+     "main": "Bañera",
+     "p": 0.0011
     },
     {
-     "name": "Espejo",
-     "tier": "niche"
+     "main": "Espejo",
+     "p": 0.00098
     },
     {
-     "name": "Almohada",
-     "tier": "niche"
+     "main": "Almohada",
+     "p": 0.00085
     },
     {
-     "name": "Manta",
-     "tier": "niche"
+     "main": "Manta",
+     "p": 0.00074
     },
     {
-     "name": "Horno",
-     "tier": "niche"
+     "main": "Horno",
+     "p": 0.00064
     },
     {
-     "name": "Estufa",
-     "tier": "niche"
+     "main": "Estufa",
+     "p": 0.00056
     },
     {
-     "name": "Lavaplatos",
-     "tier": "niche"
+     "main": "Lavaplatos",
+     "p": 0.00049
     },
     {
-     "name": "Armario",
-     "tier": "niche"
+     "main": "Armario",
+     "p": 0.00042
     },
     {
-     "name": "Cortinas",
-     "tier": "niche"
+     "main": "Cortinas",
+     "p": 0.00037
     },
     {
-     "name": "Alfombra",
-     "tier": "niche"
+     "main": "Alfombra",
+     "p": 0.00032
     },
     {
-     "name": "Estante",
-     "tier": "niche"
+     "main": "Estante",
+     "p": 0.00028
     },
     {
-     "name": "Microondas",
-     "tier": "niche"
+     "main": "Microondas",
+     "p": 0.00024
     },
     {
-     "name": "Techo",
-     "tier": "niche"
+     "main": "Techo",
+     "p": 0.00021
     },
     {
-     "name": "Suelo",
-     "tier": "niche"
+     "main": "Suelo",
+     "p": 0.00018
     },
     {
-     "name": "Chimenea",
-     "tier": "niche"
+     "main": "Chimenea",
+     "p": 0.00016
     }
    ],
    "decoys": [
@@ -1664,108 +1664,108 @@
    "topic": "Vocabulary: Daily Routine",
    "answers": [
     {
-     "name": "Despertarse",
-     "tier": "broad"
+     "main": "Despertarse",
+     "p": 0.15
     },
     {
-     "name": "Levantarse",
-     "tier": "broad"
+     "main": "Levantarse",
+     "p": 0.13
     },
     {
-     "name": "Ducharse",
-     "tier": "broad"
+     "main": "Ducharse",
+     "p": 0.11
     },
     {
-     "name": "Vestirse",
-     "tier": "broad"
+     "main": "Vestirse",
+     "p": 0.097
     },
     {
-     "name": "Comer",
-     "tier": "broad"
+     "main": "Comer",
+     "p": 0.084
     },
     {
-     "name": "Dormir",
-     "tier": "broad"
+     "main": "Dormir",
+     "p": 0.072
     },
     {
-     "name": "Lavarse",
-     "tier": "medium"
+     "main": "Lavarse",
+     "p": 0.037
     },
     {
-     "name": "Cepillarse los dientes",
-     "tier": "medium"
+     "main": "Cepillarse los dientes",
+     "p": 0.033
     },
     {
-     "name": "Peinarse",
-     "tier": "medium"
+     "main": "Peinarse",
+     "p": 0.029
     },
     {
-     "name": "Desayunar",
-     "tier": "medium"
+     "main": "Desayunar",
+     "p": 0.026
     },
     {
-     "name": "Almorzar",
-     "tier": "medium"
+     "main": "Almorzar",
+     "p": 0.023
     },
     {
-     "name": "Cenar",
-     "tier": "medium"
+     "main": "Cenar",
+     "p": 0.021
     },
     {
-     "name": "Acostarse",
-     "tier": "medium"
+     "main": "Acostarse",
+     "p": 0.018
     },
     {
-     "name": "Afeitarse",
-     "tier": "niche"
+     "main": "Afeitarse",
+     "p": 0.0018
     },
     {
-     "name": "Maquillarse",
-     "tier": "niche"
+     "main": "Maquillarse",
+     "p": 0.0016
     },
     {
-     "name": "Bañarse",
-     "tier": "niche"
+     "main": "Bañarse",
+     "p": 0.0014
     },
     {
-     "name": "Ponerse",
-     "tier": "niche"
+     "main": "Ponerse",
+     "p": 0.0012
     },
     {
-     "name": "Quitarse",
-     "tier": "niche"
+     "main": "Quitarse",
+     "p": 0.0011
     },
     {
-     "name": "Secarse",
-     "tier": "niche"
+     "main": "Secarse",
+     "p": 0.00092
     },
     {
-     "name": "Arreglarse",
-     "tier": "niche"
+     "main": "Arreglarse",
+     "p": 0.0008
     },
     {
-     "name": "Prepararse",
-     "tier": "niche"
+     "main": "Prepararse",
+     "p": 0.00069
     },
     {
-     "name": "Relajarse",
-     "tier": "niche"
+     "main": "Relajarse",
+     "p": 0.0006
     },
     {
-     "name": "Dormirse",
-     "tier": "niche"
+     "main": "Dormirse",
+     "p": 0.00053
     },
     {
-     "name": "Sentarse",
-     "tier": "niche"
+     "main": "Sentarse",
+     "p": 0.00046
     },
     {
-     "name": "Irse",
-     "tier": "niche"
+     "main": "Irse",
+     "p": 0.0004
     },
     {
-     "name": "Estirarse",
-     "tier": "niche"
+     "main": "Estirarse",
+     "p": 0.00035
     }
    ],
    "decoys": [
@@ -1779,127 +1779,127 @@
    "topic": "Vocabulary: Leisure",
    "answers": [
     {
-     "name": "Fútbol",
-     "tier": "broad"
+     "main": "Fútbol",
+     "p": 0.16
     },
     {
-     "name": "Béisbol",
-     "tier": "broad"
+     "main": "Béisbol",
+     "p": 0.14
     },
     {
-     "name": "Baloncesto",
-     "tier": "broad",
+     "main": "Baloncesto",
      "aliases": [
       "básquetbol"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Tenis",
-     "tier": "broad"
+     "main": "Tenis",
+     "p": 0.1
     },
     {
-     "name": "Nadar",
-     "tier": "broad"
+     "main": "Nadar",
+     "p": 0.09
     },
     {
-     "name": "Natación",
-     "tier": "medium"
+     "main": "Natación",
+     "p": 0.039
     },
     {
-     "name": "Ciclismo",
-     "tier": "medium"
+     "main": "Ciclismo",
+     "p": 0.035
     },
     {
-     "name": "Leer",
-     "tier": "medium"
+     "main": "Leer",
+     "p": 0.031
     },
     {
-     "name": "Bailar",
-     "tier": "medium"
+     "main": "Bailar",
+     "p": 0.028
     },
     {
-     "name": "Cantar",
-     "tier": "medium"
+     "main": "Cantar",
+     "p": 0.025
     },
     {
-     "name": "Pintar",
-     "tier": "medium"
+     "main": "Pintar",
+     "p": 0.022
     },
     {
-     "name": "Correr",
-     "tier": "medium"
+     "main": "Correr",
+     "p": 0.02
     },
     {
-     "name": "Esquiar",
-     "tier": "medium"
+     "main": "Esquiar",
+     "p": 0.017
     },
     {
-     "name": "Voleibol",
-     "tier": "niche"
+     "main": "Voleibol",
+     "p": 0.002
     },
     {
-     "name": "Golf",
-     "tier": "niche"
+     "main": "Golf",
+     "p": 0.0017
     },
     {
-     "name": "Boxeo",
-     "tier": "niche"
+     "main": "Boxeo",
+     "p": 0.0015
     },
     {
-     "name": "Ajedrez",
-     "tier": "niche"
+     "main": "Ajedrez",
+     "p": 0.0013
     },
     {
-     "name": "Senderismo",
-     "tier": "niche"
+     "main": "Senderismo",
+     "p": 0.0011
     },
     {
-     "name": "Patinar",
-     "tier": "niche"
+     "main": "Patinar",
+     "p": 0.00098
     },
     {
-     "name": "Pescar",
-     "tier": "niche"
+     "main": "Pescar",
+     "p": 0.00085
     },
     {
-     "name": "Acampar",
-     "tier": "niche"
+     "main": "Acampar",
+     "p": 0.00074
     },
     {
-     "name": "Surf",
-     "tier": "niche"
+     "main": "Surf",
+     "p": 0.00065
     },
     {
-     "name": "Atletismo",
-     "tier": "niche"
+     "main": "Atletismo",
+     "p": 0.00056
     },
     {
-     "name": "Lucha libre",
-     "tier": "niche"
+     "main": "Lucha libre",
+     "p": 0.00049
     },
     {
-     "name": "Coleccionar sellos",
-     "tier": "niche"
+     "main": "Coleccionar sellos",
+     "p": 0.00042
     },
     {
-     "name": "Tocar la guitarra",
-     "tier": "niche"
+     "main": "Tocar la guitarra",
+     "p": 0.00037
     },
     {
-     "name": "Jardinería",
-     "tier": "niche"
+     "main": "Jardinería",
+     "p": 0.00032
     },
     {
-     "name": "Fotografía",
-     "tier": "niche"
+     "main": "Fotografía",
+     "p": 0.00028
     },
     {
-     "name": "Cocinar",
-     "tier": "niche"
+     "main": "Cocinar",
+     "p": 0.00024
     },
     {
-     "name": "Montar a caballo",
-     "tier": "niche"
+     "main": "Montar a caballo",
+     "p": 0.00021
     }
    ],
    "decoys": [
@@ -1913,140 +1913,140 @@
    "topic": "Vocabulary: Descriptions",
    "answers": [
     {
-     "name": "Alto",
-     "tier": "broad"
+     "main": "Alto",
+     "p": 0.15
     },
     {
-     "name": "Bajo",
-     "tier": "broad"
+     "main": "Bajo",
+     "p": 0.13
     },
     {
-     "name": "Simpático",
-     "tier": "broad"
+     "main": "Simpático",
+     "p": 0.11
     },
     {
-     "name": "Inteligente",
-     "tier": "broad"
+     "main": "Inteligente",
+     "p": 0.093
     },
     {
-     "name": "Bonito",
-     "tier": "broad"
+     "main": "Bonito",
+     "p": 0.08
     },
     {
-     "name": "Grande",
-     "tier": "broad"
+     "main": "Grande",
+     "p": 0.068
     },
     {
-     "name": "Guapo",
-     "tier": "medium"
+     "main": "Guapo",
+     "p": 0.035
     },
     {
-     "name": "Feo",
-     "tier": "medium"
+     "main": "Feo",
+     "p": 0.031
     },
     {
-     "name": "Gordo",
-     "tier": "medium"
+     "main": "Gordo",
+     "p": 0.028
     },
     {
-     "name": "Delgado",
-     "tier": "medium"
+     "main": "Delgado",
+     "p": 0.025
     },
     {
-     "name": "Joven",
-     "tier": "medium"
+     "main": "Joven",
+     "p": 0.022
     },
     {
-     "name": "Viejo",
-     "tier": "medium"
+     "main": "Viejo",
+     "p": 0.02
     },
     {
-     "name": "Trabajador",
-     "tier": "medium"
+     "main": "Trabajador",
+     "p": 0.017
     },
     {
-     "name": "Perezoso",
-     "tier": "medium"
+     "main": "Perezoso",
+     "p": 0.015
     },
     {
-     "name": "Divertido",
-     "tier": "medium"
+     "main": "Divertido",
+     "p": 0.014
     },
     {
-     "name": "Antipático",
-     "tier": "medium"
+     "main": "Antipático",
+     "p": 0.012
     },
     {
-     "name": "Cariñoso",
-     "tier": "niche"
+     "main": "Cariñoso",
+     "p": 0.0017
     },
     {
-     "name": "Tímido",
-     "tier": "niche"
+     "main": "Tímido",
+     "p": 0.0015
     },
     {
-     "name": "Extrovertido",
-     "tier": "niche"
+     "main": "Extrovertido",
+     "p": 0.0013
     },
     {
-     "name": "Gracioso",
-     "tier": "niche"
+     "main": "Gracioso",
+     "p": 0.0012
     },
     {
-     "name": "Aburrido",
-     "tier": "niche"
+     "main": "Aburrido",
+     "p": 0.001
     },
     {
-     "name": "Generoso",
-     "tier": "niche"
+     "main": "Generoso",
+     "p": 0.00087
     },
     {
-     "name": "Egoísta",
-     "tier": "niche"
+     "main": "Egoísta",
+     "p": 0.00076
     },
     {
-     "name": "Honesto",
-     "tier": "niche"
+     "main": "Honesto",
+     "p": 0.00066
     },
     {
-     "name": "Paciente",
-     "tier": "niche"
+     "main": "Paciente",
+     "p": 0.00057
     },
     {
-     "name": "Impaciente",
-     "tier": "niche"
+     "main": "Impaciente",
+     "p": 0.0005
     },
     {
-     "name": "Responsable",
-     "tier": "niche"
+     "main": "Responsable",
+     "p": 0.00043
     },
     {
-     "name": "Travieso",
-     "tier": "niche"
+     "main": "Travieso",
+     "p": 0.00038
     },
     {
-     "name": "Valiente",
-     "tier": "niche"
+     "main": "Valiente",
+     "p": 0.00033
     },
     {
-     "name": "Orgulloso",
-     "tier": "niche"
+     "main": "Orgulloso",
+     "p": 0.00029
     },
     {
-     "name": "Amable",
-     "tier": "niche"
+     "main": "Amable",
+     "p": 0.00025
     },
     {
-     "name": "Serio",
-     "tier": "niche"
+     "main": "Serio",
+     "p": 0.00022
     },
     {
-     "name": "Testarudo",
-     "tier": "niche"
+     "main": "Testarudo",
+     "p": 0.00019
     },
     {
-     "name": "Atrevido",
-     "tier": "niche"
+     "main": "Atrevido",
+     "p": 0.00016
     }
    ],
    "decoys": [
@@ -2060,112 +2060,112 @@
    "topic": "Vocabulary: Greetings",
    "answers": [
     {
-     "name": "Hola",
-     "tier": "broad"
+     "main": "Hola",
+     "p": 0.17
     },
     {
-     "name": "Adiós",
-     "tier": "broad"
+     "main": "Adiós",
+     "p": 0.14
     },
     {
-     "name": "Gracias",
-     "tier": "broad"
+     "main": "Gracias",
+     "p": 0.12
     },
     {
-     "name": "Por favor",
-     "tier": "broad"
+     "main": "Por favor",
+     "p": 0.11
     },
     {
-     "name": "Buenos días",
-     "tier": "broad"
+     "main": "Buenos días",
+     "p": 0.092
     },
     {
-     "name": "Buenas tardes",
-     "tier": "medium"
+     "main": "Buenas tardes",
+     "p": 0.04
     },
     {
-     "name": "Buenas noches",
-     "tier": "medium"
+     "main": "Buenas noches",
+     "p": 0.036
     },
     {
-     "name": "De nada",
-     "tier": "medium"
+     "main": "De nada",
+     "p": 0.032
     },
     {
-     "name": "Hasta luego",
-     "tier": "medium"
+     "main": "Hasta luego",
+     "p": 0.028
     },
     {
-     "name": "Lo siento",
-     "tier": "medium"
+     "main": "Lo siento",
+     "p": 0.025
     },
     {
-     "name": "Perdón",
-     "tier": "medium"
+     "main": "Perdón",
+     "p": 0.022
     },
     {
-     "name": "¿Qué tal?",
-     "tier": "medium"
+     "main": "¿Qué tal?",
+     "p": 0.02
     },
     {
-     "name": "Mucho gusto",
-     "tier": "niche"
+     "main": "Mucho gusto",
+     "p": 0.002
     },
     {
-     "name": "Encantado",
-     "tier": "niche"
+     "main": "Encantado",
+     "p": 0.0017
     },
     {
-     "name": "Hasta mañana",
-     "tier": "niche"
+     "main": "Hasta mañana",
+     "p": 0.0015
     },
     {
-     "name": "Hasta pronto",
-     "tier": "niche"
+     "main": "Hasta pronto",
+     "p": 0.0013
     },
     {
-     "name": "Con permiso",
-     "tier": "niche"
+     "main": "Con permiso",
+     "p": 0.0012
     },
     {
-     "name": "Disculpe",
-     "tier": "niche"
+     "main": "Disculpe",
+     "p": 0.001
     },
     {
-     "name": "¿Cómo estás?",
-     "tier": "niche"
+     "main": "¿Cómo estás?",
+     "p": 0.00087
     },
     {
-     "name": "¿Cómo está usted?",
-     "tier": "niche"
+     "main": "¿Cómo está usted?",
+     "p": 0.00076
     },
     {
-     "name": "Igualmente",
-     "tier": "niche"
+     "main": "Igualmente",
+     "p": 0.00066
     },
     {
-     "name": "Bienvenido",
-     "tier": "niche"
+     "main": "Bienvenido",
+     "p": 0.00057
     },
     {
-     "name": "Chao",
-     "tier": "niche"
+     "main": "Chao",
+     "p": 0.0005
     },
     {
-     "name": "Nos vemos",
-     "tier": "niche"
+     "main": "Nos vemos",
+     "p": 0.00043
     },
     {
-     "name": "Que te vaya bien",
-     "tier": "niche"
+     "main": "Que te vaya bien",
+     "p": 0.00038
     },
     {
-     "name": "Salud",
-     "tier": "niche"
+     "main": "Salud",
+     "p": 0.00033
     },
     {
-     "name": "Buen provecho",
-     "tier": "niche"
+     "main": "Buen provecho",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2179,110 +2179,110 @@
    "topic": "Vocabulary: Travel",
    "answers": [
     {
-     "name": "Coche",
-     "tier": "broad",
+     "main": "Coche",
      "aliases": [
       "carro"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Autobús",
-     "tier": "broad"
+     "main": "Autobús",
+     "p": 0.15
     },
     {
-     "name": "Tren",
-     "tier": "broad"
+     "main": "Tren",
+     "p": 0.13
     },
     {
-     "name": "Avión",
-     "tier": "broad"
+     "main": "Avión",
+     "p": 0.11
     },
     {
-     "name": "Bicicleta",
-     "tier": "broad"
+     "main": "Bicicleta",
+     "p": 0.096
     },
     {
-     "name": "Barco",
-     "tier": "medium"
+     "main": "Barco",
+     "p": 0.042
     },
     {
-     "name": "Metro",
-     "tier": "medium"
+     "main": "Metro",
+     "p": 0.038
     },
     {
-     "name": "Taxi",
-     "tier": "medium"
+     "main": "Taxi",
+     "p": 0.033
     },
     {
-     "name": "Moto",
-     "tier": "medium",
+     "main": "Moto",
      "aliases": [
       "motocicleta"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Camión",
-     "tier": "medium"
+     "main": "Camión",
+     "p": 0.027
     },
     {
-     "name": "Tranvía",
-     "tier": "niche"
+     "main": "Tranvía",
+     "p": 0.0021
     },
     {
-     "name": "Helicóptero",
-     "tier": "niche"
+     "main": "Helicóptero",
+     "p": 0.0018
     },
     {
-     "name": "Velero",
-     "tier": "niche"
+     "main": "Velero",
+     "p": 0.0016
     },
     {
-     "name": "Ferry",
-     "tier": "niche"
+     "main": "Ferry",
+     "p": 0.0014
     },
     {
-     "name": "Patineta",
-     "tier": "niche"
+     "main": "Patineta",
+     "p": 0.0012
     },
     {
-     "name": "Monopatín",
-     "tier": "niche"
+     "main": "Monopatín",
+     "p": 0.0011
     },
     {
-     "name": "Furgoneta",
-     "tier": "niche"
+     "main": "Furgoneta",
+     "p": 0.00092
     },
     {
-     "name": "Ambulancia",
-     "tier": "niche"
+     "main": "Ambulancia",
+     "p": 0.0008
     },
     {
-     "name": "Cohete",
-     "tier": "niche"
+     "main": "Cohete",
+     "p": 0.00069
     },
     {
-     "name": "Crucero",
-     "tier": "niche"
+     "main": "Crucero",
+     "p": 0.0006
     },
     {
-     "name": "Canoa",
-     "tier": "niche"
+     "main": "Canoa",
+     "p": 0.00052
     },
     {
-     "name": "Teleférico",
-     "tier": "niche"
+     "main": "Teleférico",
+     "p": 0.00046
     },
     {
-     "name": "Camioneta",
-     "tier": "niche"
+     "main": "Camioneta",
+     "p": 0.0004
     },
     {
-     "name": "Avioneta",
-     "tier": "niche"
+     "main": "Avioneta",
+     "p": 0.00035
     },
     {
-     "name": "Lancha",
-     "tier": "niche"
+     "main": "Lancha",
+     "p": 0.0003
     }
    ],
    "decoys": [
@@ -2296,119 +2296,119 @@
    "topic": "Vocabulary: Travel",
    "answers": [
     {
-     "name": "Pasaporte",
-     "tier": "broad"
+     "main": "Pasaporte",
+     "p": 0.17
     },
     {
-     "name": "Maleta",
-     "tier": "broad"
+     "main": "Maleta",
+     "p": 0.14
     },
     {
-     "name": "Boleto",
-     "tier": "broad",
+     "main": "Boleto",
      "aliases": [
       "billete"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Hotel",
-     "tier": "broad"
+     "main": "Hotel",
+     "p": 0.11
     },
     {
-     "name": "Vacaciones",
-     "tier": "broad"
+     "main": "Vacaciones",
+     "p": 0.091
     },
     {
-     "name": "Aeropuerto",
-     "tier": "medium"
+     "main": "Aeropuerto",
+     "p": 0.04
     },
     {
-     "name": "Equipaje",
-     "tier": "medium"
+     "main": "Equipaje",
+     "p": 0.036
     },
     {
-     "name": "Vuelo",
-     "tier": "medium"
+     "main": "Vuelo",
+     "p": 0.032
     },
     {
-     "name": "Aduana",
-     "tier": "medium"
+     "main": "Aduana",
+     "p": 0.028
     },
     {
-     "name": "Reserva",
-     "tier": "medium"
+     "main": "Reserva",
+     "p": 0.025
     },
     {
-     "name": "Mapa",
-     "tier": "medium"
+     "main": "Mapa",
+     "p": 0.022
     },
     {
-     "name": "Turista",
-     "tier": "medium"
+     "main": "Turista",
+     "p": 0.02
     },
     {
-     "name": "Tarjeta de embarque",
-     "tier": "niche"
+     "main": "Tarjeta de embarque",
+     "p": 0.002
     },
     {
-     "name": "Puerta de embarque",
-     "tier": "niche"
+     "main": "Puerta de embarque",
+     "p": 0.0017
     },
     {
-     "name": "Asiento de ventanilla",
-     "tier": "niche"
+     "main": "Asiento de ventanilla",
+     "p": 0.0015
     },
     {
-     "name": "Asiento de pasillo",
-     "tier": "niche"
+     "main": "Asiento de pasillo",
+     "p": 0.0013
     },
     {
-     "name": "Facturar",
-     "tier": "niche"
+     "main": "Facturar",
+     "p": 0.0011
     },
     {
-     "name": "Aterrizar",
-     "tier": "niche"
+     "main": "Aterrizar",
+     "p": 0.001
     },
     {
-     "name": "Despegar",
-     "tier": "niche"
+     "main": "Despegar",
+     "p": 0.00087
     },
     {
-     "name": "Azafata",
-     "tier": "niche"
+     "main": "Azafata",
+     "p": 0.00076
     },
     {
-     "name": "Piloto",
-     "tier": "niche"
+     "main": "Piloto",
+     "p": 0.00066
     },
     {
-     "name": "Retraso",
-     "tier": "niche"
+     "main": "Retraso",
+     "p": 0.00057
     },
     {
-     "name": "Llegada",
-     "tier": "niche"
+     "main": "Llegada",
+     "p": 0.0005
     },
     {
-     "name": "Salida",
-     "tier": "niche"
+     "main": "Salida",
+     "p": 0.00043
     },
     {
-     "name": "Habitación doble",
-     "tier": "niche"
+     "main": "Habitación doble",
+     "p": 0.00038
     },
     {
-     "name": "Recepción",
-     "tier": "niche"
+     "main": "Recepción",
+     "p": 0.00033
     },
     {
-     "name": "Mochilero",
-     "tier": "niche"
+     "main": "Mochilero",
+     "p": 0.00029
     },
     {
-     "name": "Albergue juvenil",
-     "tier": "niche"
+     "main": "Albergue juvenil",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -2422,132 +2422,132 @@
    "topic": "Vocabulary: Numbers",
    "answers": [
     {
-     "name": "Uno",
-     "tier": "broad"
+     "main": "Uno",
+     "p": 0.15
     },
     {
-     "name": "Dos",
-     "tier": "broad"
+     "main": "Dos",
+     "p": 0.13
     },
     {
-     "name": "Tres",
-     "tier": "broad"
+     "main": "Tres",
+     "p": 0.11
     },
     {
-     "name": "Cuatro",
-     "tier": "broad"
+     "main": "Cuatro",
+     "p": 0.096
     },
     {
-     "name": "Cinco",
-     "tier": "broad"
+     "main": "Cinco",
+     "p": 0.082
     },
     {
-     "name": "Diez",
-     "tier": "broad"
+     "main": "Diez",
+     "p": 0.071
     },
     {
-     "name": "Seis",
-     "tier": "medium"
+     "main": "Seis",
+     "p": 0.036
     },
     {
-     "name": "Siete",
-     "tier": "medium"
+     "main": "Siete",
+     "p": 0.032
     },
     {
-     "name": "Ocho",
-     "tier": "medium"
+     "main": "Ocho",
+     "p": 0.029
     },
     {
-     "name": "Nueve",
-     "tier": "medium"
+     "main": "Nueve",
+     "p": 0.025
     },
     {
-     "name": "Once",
-     "tier": "medium"
+     "main": "Once",
+     "p": 0.023
     },
     {
-     "name": "Doce",
-     "tier": "medium"
+     "main": "Doce",
+     "p": 0.02
     },
     {
-     "name": "Veinte",
-     "tier": "medium"
+     "main": "Veinte",
+     "p": 0.018
     },
     {
-     "name": "Cien",
-     "tier": "medium"
+     "main": "Cien",
+     "p": 0.016
     },
     {
-     "name": "Trece",
-     "tier": "niche"
+     "main": "Trece",
+     "p": 0.0018
     },
     {
-     "name": "Catorce",
-     "tier": "niche"
+     "main": "Catorce",
+     "p": 0.0016
     },
     {
-     "name": "Quince",
-     "tier": "niche"
+     "main": "Quince",
+     "p": 0.0014
     },
     {
-     "name": "Dieciséis",
-     "tier": "niche"
+     "main": "Dieciséis",
+     "p": 0.0012
     },
     {
-     "name": "Diecisiete",
-     "tier": "niche"
+     "main": "Diecisiete",
+     "p": 0.001
     },
     {
-     "name": "Dieciocho",
-     "tier": "niche"
+     "main": "Dieciocho",
+     "p": 0.0009
     },
     {
-     "name": "Diecinueve",
-     "tier": "niche"
+     "main": "Diecinueve",
+     "p": 0.00078
     },
     {
-     "name": "Treinta",
-     "tier": "niche"
+     "main": "Treinta",
+     "p": 0.00068
     },
     {
-     "name": "Cuarenta",
-     "tier": "niche"
+     "main": "Cuarenta",
+     "p": 0.00059
     },
     {
-     "name": "Cincuenta",
-     "tier": "niche"
+     "main": "Cincuenta",
+     "p": 0.00051
     },
     {
-     "name": "Sesenta",
-     "tier": "niche"
+     "main": "Sesenta",
+     "p": 0.00045
     },
     {
-     "name": "Setenta",
-     "tier": "niche"
+     "main": "Setenta",
+     "p": 0.00039
     },
     {
-     "name": "Ochenta",
-     "tier": "niche"
+     "main": "Ochenta",
+     "p": 0.00034
     },
     {
-     "name": "Noventa",
-     "tier": "niche"
+     "main": "Noventa",
+     "p": 0.00029
     },
     {
-     "name": "Quinientos",
-     "tier": "niche"
+     "main": "Quinientos",
+     "p": 0.00026
     },
     {
-     "name": "Mil",
-     "tier": "niche"
+     "main": "Mil",
+     "p": 0.00022
     },
     {
-     "name": "Millón",
-     "tier": "niche"
+     "main": "Millón",
+     "p": 0.00019
     },
     {
-     "name": "Setecientos",
-     "tier": "niche"
+     "main": "Setecientos",
+     "p": 0.00017
     }
    ],
    "decoys": [
@@ -2561,111 +2561,111 @@
    "topic": "Vocabulary: Calendar",
    "answers": [
     {
-     "name": "Lunes",
-     "tier": "broad"
+     "main": "Lunes",
+     "p": 0.16
     },
     {
-     "name": "Viernes",
-     "tier": "broad"
+     "main": "Viernes",
+     "p": 0.14
     },
     {
-     "name": "Sábado",
-     "tier": "broad"
+     "main": "Sábado",
+     "p": 0.12
     },
     {
-     "name": "Domingo",
-     "tier": "broad"
+     "main": "Domingo",
+     "p": 0.1
     },
     {
-     "name": "Enero",
-     "tier": "broad"
+     "main": "Enero",
+     "p": 0.09
     },
     {
-     "name": "Martes",
-     "tier": "medium"
+     "main": "Martes",
+     "p": 0.039
     },
     {
-     "name": "Miércoles",
-     "tier": "medium"
+     "main": "Miércoles",
+     "p": 0.035
     },
     {
-     "name": "Jueves",
-     "tier": "medium"
+     "main": "Jueves",
+     "p": 0.031
     },
     {
-     "name": "Febrero",
-     "tier": "medium"
+     "main": "Febrero",
+     "p": 0.028
     },
     {
-     "name": "Marzo",
-     "tier": "medium"
+     "main": "Marzo",
+     "p": 0.025
     },
     {
-     "name": "Abril",
-     "tier": "medium"
+     "main": "Abril",
+     "p": 0.022
     },
     {
-     "name": "Mayo",
-     "tier": "medium"
+     "main": "Mayo",
+     "p": 0.02
     },
     {
-     "name": "Diciembre",
-     "tier": "medium"
+     "main": "Diciembre",
+     "p": 0.017
     },
     {
-     "name": "Junio",
-     "tier": "niche"
+     "main": "Junio",
+     "p": 0.002
     },
     {
-     "name": "Julio",
-     "tier": "niche"
+     "main": "Julio",
+     "p": 0.0017
     },
     {
-     "name": "Agosto",
-     "tier": "niche"
+     "main": "Agosto",
+     "p": 0.0015
     },
     {
-     "name": "Septiembre",
-     "tier": "niche",
+     "main": "Septiembre",
      "aliases": [
       "setiembre"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Octubre",
-     "tier": "niche"
+     "main": "Octubre",
+     "p": 0.0011
     },
     {
-     "name": "Noviembre",
-     "tier": "niche"
+     "main": "Noviembre",
+     "p": 0.00098
     },
     {
-     "name": "Fin de semana",
-     "tier": "niche"
+     "main": "Fin de semana",
+     "p": 0.00085
     },
     {
-     "name": "Mañana",
-     "tier": "niche"
+     "main": "Mañana",
+     "p": 0.00074
     },
     {
-     "name": "Ayer",
-     "tier": "niche"
+     "main": "Ayer",
+     "p": 0.00065
     },
     {
-     "name": "Hoy",
-     "tier": "niche"
+     "main": "Hoy",
+     "p": 0.00056
     },
     {
-     "name": "Pasado mañana",
-     "tier": "niche"
+     "main": "Pasado mañana",
+     "p": 0.00049
     },
     {
-     "name": "Anteayer",
-     "tier": "niche"
+     "main": "Anteayer",
+     "p": 0.00043
     },
     {
-     "name": "Quincena",
-     "tier": "niche"
+     "main": "Quincena",
+     "p": 0.00037
     }
    ],
    "decoys": [
@@ -2679,56 +2679,56 @@
    "topic": "Grammar: Pronouns",
    "answers": [
     {
-     "name": "Yo",
-     "tier": "broad"
+     "main": "Yo",
+     "p": 0.18
     },
     {
-     "name": "Tú",
-     "tier": "broad"
+     "main": "Tú",
+     "p": 0.15
     },
     {
-     "name": "Él",
-     "tier": "broad"
+     "main": "Él",
+     "p": 0.13
     },
     {
-     "name": "Ella",
-     "tier": "broad"
+     "main": "Ella",
+     "p": 0.11
     },
     {
-     "name": "Nosotros",
-     "tier": "broad"
+     "main": "Nosotros",
+     "p": 0.097
     },
     {
-     "name": "Usted",
-     "tier": "medium"
+     "main": "Usted",
+     "p": 0.043
     },
     {
-     "name": "Ustedes",
-     "tier": "medium"
+     "main": "Ustedes",
+     "p": 0.038
     },
     {
-     "name": "Ellos",
-     "tier": "medium"
+     "main": "Ellos",
+     "p": 0.034
     },
     {
-     "name": "Ellas",
-     "tier": "medium"
+     "main": "Ellas",
+     "p": 0.03
     },
     {
-     "name": "Nosotras",
-     "tier": "medium"
+     "main": "Nosotras",
+     "p": 0.027
     },
     {
-     "name": "Vosotros",
-     "tier": "niche"
+     "main": "Vosotros",
+     "p": 0.0021
     },
     {
-     "name": "Vosotras",
-     "tier": "niche"
+     "main": "Vosotras",
+     "p": 0.0019
     },
     {
-     "name": "Vos",
-     "tier": "niche"
+     "main": "Vos",
+     "p": 0.0016
     }
    ],
    "decoys": [
@@ -2742,80 +2742,80 @@
    "topic": "Grammar: Pronouns",
    "answers": [
     {
-     "name": "Me",
-     "tier": "broad"
+     "main": "Me",
+     "p": 0.16
     },
     {
-     "name": "Te",
-     "tier": "broad"
+     "main": "Te",
+     "p": 0.14
     },
     {
-     "name": "Lo",
-     "tier": "broad"
+     "main": "Lo",
+     "p": 0.12
     },
     {
-     "name": "La",
-     "tier": "broad"
+     "main": "La",
+     "p": 0.1
     },
     {
-     "name": "Le",
-     "tier": "broad"
+     "main": "Le",
+     "p": 0.088
     },
     {
-     "name": "Se",
-     "tier": "broad"
+     "main": "Se",
+     "p": 0.076
     },
     {
-     "name": "Nos",
-     "tier": "medium"
+     "main": "Nos",
+     "p": 0.039
     },
     {
-     "name": "Los",
-     "tier": "medium"
+     "main": "Los",
+     "p": 0.034
     },
     {
-     "name": "Las",
-     "tier": "medium"
+     "main": "Las",
+     "p": 0.031
     },
     {
-     "name": "Les",
-     "tier": "medium"
+     "main": "Les",
+     "p": 0.027
     },
     {
-     "name": "Os",
-     "tier": "medium"
+     "main": "Os",
+     "p": 0.024
     },
     {
-     "name": "Mí",
-     "tier": "niche"
+     "main": "Mí",
+     "p": 0.0019
     },
     {
-     "name": "Ti",
-     "tier": "niche"
+     "main": "Ti",
+     "p": 0.0017
     },
     {
-     "name": "Conmigo",
-     "tier": "niche"
+     "main": "Conmigo",
+     "p": 0.0015
     },
     {
-     "name": "Contigo",
-     "tier": "niche"
+     "main": "Contigo",
+     "p": 0.0013
     },
     {
-     "name": "Consigo",
-     "tier": "niche"
+     "main": "Consigo",
+     "p": 0.0011
     },
     {
-     "name": "Sí mismo",
-     "tier": "niche"
+     "main": "Sí mismo",
+     "p": 0.00096
     },
     {
-     "name": "Se lo",
-     "tier": "niche"
+     "main": "Se lo",
+     "p": 0.00084
     },
     {
-     "name": "Se la",
-     "tier": "niche"
+     "main": "Se la",
+     "p": 0.00073
     }
    ],
    "decoys": [
@@ -2829,96 +2829,96 @@
    "topic": "Grammar: Tenses",
    "answers": [
     {
-     "name": "Presente",
-     "tier": "broad"
+     "main": "Presente",
+     "p": 0.19
     },
     {
-     "name": "Pretérito",
-     "tier": "broad"
+     "main": "Pretérito",
+     "p": 0.17
     },
     {
-     "name": "Imperfecto",
-     "tier": "broad"
+     "main": "Imperfecto",
+     "p": 0.14
     },
     {
-     "name": "Futuro",
-     "tier": "broad"
+     "main": "Futuro",
+     "p": 0.12
     },
     {
-     "name": "Condicional",
-     "tier": "medium"
+     "main": "Condicional",
+     "p": 0.046
     },
     {
-     "name": "Subjuntivo",
-     "tier": "medium"
+     "main": "Subjuntivo",
+     "p": 0.041
     },
     {
-     "name": "Imperativo",
-     "tier": "medium"
+     "main": "Imperativo",
+     "p": 0.037
     },
     {
-     "name": "Presente perfecto",
-     "tier": "medium"
+     "main": "Presente perfecto",
+     "p": 0.033
     },
     {
-     "name": "Pluscuamperfecto",
-     "tier": "medium"
+     "main": "Pluscuamperfecto",
+     "p": 0.029
     },
     {
-     "name": "Progresivo",
-     "tier": "medium"
+     "main": "Progresivo",
+     "p": 0.026
     },
     {
-     "name": "Futuro perfecto",
-     "tier": "niche"
+     "main": "Futuro perfecto",
+     "p": 0.0023
     },
     {
-     "name": "Condicional perfecto",
-     "tier": "niche"
+     "main": "Condicional perfecto",
+     "p": 0.002
     },
     {
-     "name": "Imperfecto de subjuntivo",
-     "tier": "niche"
+     "main": "Imperfecto de subjuntivo",
+     "p": 0.0018
     },
     {
-     "name": "Pluscuamperfecto de subjuntivo",
-     "tier": "niche"
+     "main": "Pluscuamperfecto de subjuntivo",
+     "p": 0.0015
     },
     {
-     "name": "Presente de subjuntivo",
-     "tier": "niche"
+     "main": "Presente de subjuntivo",
+     "p": 0.0013
     },
     {
-     "name": "Pretérito anterior",
-     "tier": "niche"
+     "main": "Pretérito anterior",
+     "p": 0.0012
     },
     {
-     "name": "Indicativo",
-     "tier": "niche"
+     "main": "Indicativo",
+     "p": 0.001
     },
     {
-     "name": "Infinitivo",
-     "tier": "niche"
+     "main": "Infinitivo",
+     "p": 0.00087
     },
     {
-     "name": "Gerundio",
-     "tier": "niche"
+     "main": "Gerundio",
+     "p": 0.00076
     },
     {
-     "name": "Participio",
-     "tier": "niche"
+     "main": "Participio",
+     "p": 0.00066
     },
     {
-     "name": "Futuro próximo",
-     "tier": "niche"
+     "main": "Futuro próximo",
+     "p": 0.00057
     },
     {
-     "name": "Mandato informal",
-     "tier": "niche"
+     "main": "Mandato informal",
+     "p": 0.0005
     },
     {
-     "name": "Mandato formal",
-     "tier": "niche"
+     "main": "Mandato formal",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -2932,132 +2932,132 @@
    "topic": "Grammar: Verbs",
    "answers": [
     {
-     "name": "Ser",
-     "tier": "broad"
+     "main": "Ser",
+     "p": 0.16
     },
     {
-     "name": "Estar",
-     "tier": "broad"
+     "main": "Estar",
+     "p": 0.14
     },
     {
-     "name": "Ir",
-     "tier": "broad"
+     "main": "Ir",
+     "p": 0.12
     },
     {
-     "name": "Tener",
-     "tier": "broad"
+     "main": "Tener",
+     "p": 0.1
     },
     {
-     "name": "Hacer",
-     "tier": "broad"
+     "main": "Hacer",
+     "p": 0.088
     },
     {
-     "name": "Poder",
-     "tier": "medium"
+     "main": "Poder",
+     "p": 0.039
     },
     {
-     "name": "Querer",
-     "tier": "medium"
+     "main": "Querer",
+     "p": 0.034
     },
     {
-     "name": "Decir",
-     "tier": "medium"
+     "main": "Decir",
+     "p": 0.031
     },
     {
-     "name": "Venir",
-     "tier": "medium"
+     "main": "Venir",
+     "p": 0.027
     },
     {
-     "name": "Saber",
-     "tier": "medium"
+     "main": "Saber",
+     "p": 0.024
     },
     {
-     "name": "Poner",
-     "tier": "medium"
+     "main": "Poner",
+     "p": 0.022
     },
     {
-     "name": "Salir",
-     "tier": "medium"
+     "main": "Salir",
+     "p": 0.019
     },
     {
-     "name": "Ver",
-     "tier": "medium"
+     "main": "Ver",
+     "p": 0.017
     },
     {
-     "name": "Dar",
-     "tier": "medium"
+     "main": "Dar",
+     "p": 0.015
     },
     {
-     "name": "Conocer",
-     "tier": "niche"
+     "main": "Conocer",
+     "p": 0.0019
     },
     {
-     "name": "Traer",
-     "tier": "niche"
+     "main": "Traer",
+     "p": 0.0017
     },
     {
-     "name": "Oír",
-     "tier": "niche"
+     "main": "Oír",
+     "p": 0.0015
     },
     {
-     "name": "Caber",
-     "tier": "niche"
+     "main": "Caber",
+     "p": 0.0013
     },
     {
-     "name": "Valer",
-     "tier": "niche"
+     "main": "Valer",
+     "p": 0.0011
     },
     {
-     "name": "Andar",
-     "tier": "niche"
+     "main": "Andar",
+     "p": 0.00096
     },
     {
-     "name": "Conducir",
-     "tier": "niche"
+     "main": "Conducir",
+     "p": 0.00084
     },
     {
-     "name": "Traducir",
-     "tier": "niche"
+     "main": "Traducir",
+     "p": 0.00073
     },
     {
-     "name": "Producir",
-     "tier": "niche"
+     "main": "Producir",
+     "p": 0.00063
     },
     {
-     "name": "Caer",
-     "tier": "niche"
+     "main": "Caer",
+     "p": 0.00055
     },
     {
-     "name": "Haber",
-     "tier": "niche"
+     "main": "Haber",
+     "p": 0.00048
     },
     {
-     "name": "Seguir",
-     "tier": "niche"
+     "main": "Seguir",
+     "p": 0.00042
     },
     {
-     "name": "Pedir",
-     "tier": "niche"
+     "main": "Pedir",
+     "p": 0.00036
     },
     {
-     "name": "Dormir",
-     "tier": "niche"
+     "main": "Dormir",
+     "p": 0.00032
     },
     {
-     "name": "Morir",
-     "tier": "niche"
+     "main": "Morir",
+     "p": 0.00027
     },
     {
-     "name": "Jugar",
-     "tier": "niche"
+     "main": "Jugar",
+     "p": 0.00024
     },
     {
-     "name": "Huir",
-     "tier": "niche"
+     "main": "Huir",
+     "p": 0.00021
     },
     {
-     "name": "Construir",
-     "tier": "niche"
+     "main": "Construir",
+     "p": 0.00018
     }
    ],
    "decoys": [
@@ -3071,136 +3071,136 @@
    "topic": "Grammar: Verbs",
    "answers": [
     {
-     "name": "Querer",
-     "tier": "broad"
+     "main": "Querer",
+     "p": 0.16
     },
     {
-     "name": "Poder",
-     "tier": "broad"
+     "main": "Poder",
+     "p": 0.14
     },
     {
-     "name": "Dormir",
-     "tier": "broad"
+     "main": "Dormir",
+     "p": 0.12
     },
     {
-     "name": "Jugar",
-     "tier": "broad"
+     "main": "Jugar",
+     "p": 0.1
     },
     {
-     "name": "Pedir",
-     "tier": "broad"
+     "main": "Pedir",
+     "p": 0.088
     },
     {
-     "name": "Pensar",
-     "tier": "medium"
+     "main": "Pensar",
+     "p": 0.039
     },
     {
-     "name": "Empezar",
-     "tier": "medium"
+     "main": "Empezar",
+     "p": 0.034
     },
     {
-     "name": "Volver",
-     "tier": "medium"
+     "main": "Volver",
+     "p": 0.031
     },
     {
-     "name": "Entender",
-     "tier": "medium"
+     "main": "Entender",
+     "p": 0.027
     },
     {
-     "name": "Preferir",
-     "tier": "medium"
+     "main": "Preferir",
+     "p": 0.024
     },
     {
-     "name": "Servir",
-     "tier": "medium"
+     "main": "Servir",
+     "p": 0.022
     },
     {
-     "name": "Repetir",
-     "tier": "medium"
+     "main": "Repetir",
+     "p": 0.019
     },
     {
-     "name": "Almorzar",
-     "tier": "medium"
+     "main": "Almorzar",
+     "p": 0.017
     },
     {
-     "name": "Cerrar",
-     "tier": "medium"
+     "main": "Cerrar",
+     "p": 0.015
     },
     {
-     "name": "Comenzar",
-     "tier": "niche"
+     "main": "Comenzar",
+     "p": 0.0019
     },
     {
-     "name": "Despertar",
-     "tier": "niche"
+     "main": "Despertar",
+     "p": 0.0017
     },
     {
-     "name": "Encontrar",
-     "tier": "niche"
+     "main": "Encontrar",
+     "p": 0.0015
     },
     {
-     "name": "Contar",
-     "tier": "niche"
+     "main": "Contar",
+     "p": 0.0013
     },
     {
-     "name": "Costar",
-     "tier": "niche"
+     "main": "Costar",
+     "p": 0.0011
     },
     {
-     "name": "Mostrar",
-     "tier": "niche"
+     "main": "Mostrar",
+     "p": 0.00096
     },
     {
-     "name": "Recordar",
-     "tier": "niche"
+     "main": "Recordar",
+     "p": 0.00084
     },
     {
-     "name": "Soñar",
-     "tier": "niche"
+     "main": "Soñar",
+     "p": 0.00073
     },
     {
-     "name": "Llover",
-     "tier": "niche"
+     "main": "Llover",
+     "p": 0.00063
     },
     {
-     "name": "Nevar",
-     "tier": "niche"
+     "main": "Nevar",
+     "p": 0.00055
     },
     {
-     "name": "Morir",
-     "tier": "niche"
+     "main": "Morir",
+     "p": 0.00048
     },
     {
-     "name": "Mentir",
-     "tier": "niche"
+     "main": "Mentir",
+     "p": 0.00042
     },
     {
-     "name": "Sentir",
-     "tier": "niche"
+     "main": "Sentir",
+     "p": 0.00036
     },
     {
-     "name": "Vestir",
-     "tier": "niche"
+     "main": "Vestir",
+     "p": 0.00032
     },
     {
-     "name": "Seguir",
-     "tier": "niche"
+     "main": "Seguir",
+     "p": 0.00027
     },
     {
-     "name": "Elegir",
-     "tier": "niche"
+     "main": "Elegir",
+     "p": 0.00024
     },
     {
-     "name": "Perder",
-     "tier": "niche"
+     "main": "Perder",
+     "p": 0.00021
     },
     {
-     "name": "Devolver",
-     "tier": "niche"
+     "main": "Devolver",
+     "p": 0.00018
     },
     {
-     "name": "Probar",
-     "tier": "niche"
+     "main": "Probar",
+     "p": 0.00016
     }
    ],
    "decoys": [
@@ -3214,144 +3214,144 @@
    "topic": "Grammar: Verbs",
    "answers": [
     {
-     "name": "Hablar",
-     "tier": "broad"
+     "main": "Hablar",
+     "p": 0.15
     },
     {
-     "name": "Estudiar",
-     "tier": "broad"
+     "main": "Estudiar",
+     "p": 0.13
     },
     {
-     "name": "Trabajar",
-     "tier": "broad"
+     "main": "Trabajar",
+     "p": 0.11
     },
     {
-     "name": "Bailar",
-     "tier": "broad"
+     "main": "Bailar",
+     "p": 0.093
     },
     {
-     "name": "Cantar",
-     "tier": "broad"
+     "main": "Cantar",
+     "p": 0.08
     },
     {
-     "name": "Caminar",
-     "tier": "broad"
+     "main": "Caminar",
+     "p": 0.068
     },
     {
-     "name": "Escuchar",
-     "tier": "medium"
+     "main": "Escuchar",
+     "p": 0.035
     },
     {
-     "name": "Mirar",
-     "tier": "medium"
+     "main": "Mirar",
+     "p": 0.031
     },
     {
-     "name": "Nadar",
-     "tier": "medium"
+     "main": "Nadar",
+     "p": 0.028
     },
     {
-     "name": "Comprar",
-     "tier": "medium"
+     "main": "Comprar",
+     "p": 0.025
     },
     {
-     "name": "Tomar",
-     "tier": "medium"
+     "main": "Tomar",
+     "p": 0.022
     },
     {
-     "name": "Llamar",
-     "tier": "medium"
+     "main": "Llamar",
+     "p": 0.02
     },
     {
-     "name": "Cocinar",
-     "tier": "medium"
+     "main": "Cocinar",
+     "p": 0.017
     },
     {
-     "name": "Limpiar",
-     "tier": "medium"
+     "main": "Limpiar",
+     "p": 0.015
     },
     {
-     "name": "Viajar",
-     "tier": "medium"
+     "main": "Viajar",
+     "p": 0.014
     },
     {
-     "name": "Ayudar",
-     "tier": "medium"
+     "main": "Ayudar",
+     "p": 0.012
     },
     {
-     "name": "Enseñar",
-     "tier": "niche"
+     "main": "Enseñar",
+     "p": 0.0017
     },
     {
-     "name": "Necesitar",
-     "tier": "niche"
+     "main": "Necesitar",
+     "p": 0.0015
     },
     {
-     "name": "Desear",
-     "tier": "niche"
+     "main": "Desear",
+     "p": 0.0013
     },
     {
-     "name": "Ganar",
-     "tier": "niche"
+     "main": "Ganar",
+     "p": 0.0012
     },
     {
-     "name": "Lavar",
-     "tier": "niche"
+     "main": "Lavar",
+     "p": 0.001
     },
     {
-     "name": "Llegar",
-     "tier": "niche"
+     "main": "Llegar",
+     "p": 0.00087
     },
     {
-     "name": "Llevar",
-     "tier": "niche"
+     "main": "Llevar",
+     "p": 0.00076
     },
     {
-     "name": "Preguntar",
-     "tier": "niche"
+     "main": "Preguntar",
+     "p": 0.00066
     },
     {
-     "name": "Terminar",
-     "tier": "niche"
+     "main": "Terminar",
+     "p": 0.00057
     },
     {
-     "name": "Usar",
-     "tier": "niche"
+     "main": "Usar",
+     "p": 0.0005
     },
     {
-     "name": "Visitar",
-     "tier": "niche"
+     "main": "Visitar",
+     "p": 0.00043
     },
     {
-     "name": "Esperar",
-     "tier": "niche"
+     "main": "Esperar",
+     "p": 0.00038
     },
     {
-     "name": "Descansar",
-     "tier": "niche"
+     "main": "Descansar",
+     "p": 0.00033
     },
     {
-     "name": "Dibujar",
-     "tier": "niche"
+     "main": "Dibujar",
+     "p": 0.00029
     },
     {
-     "name": "Manejar",
-     "tier": "niche"
+     "main": "Manejar",
+     "p": 0.00025
     },
     {
-     "name": "Montar",
-     "tier": "niche"
+     "main": "Montar",
+     "p": 0.00022
     },
     {
-     "name": "Sacar",
-     "tier": "niche"
+     "main": "Sacar",
+     "p": 0.00019
     },
     {
-     "name": "Practicar",
-     "tier": "niche"
+     "main": "Practicar",
+     "p": 0.00016
     },
     {
-     "name": "Regresar",
-     "tier": "niche"
+     "main": "Regresar",
+     "p": 0.00014
     }
    ],
    "decoys": [
@@ -3365,132 +3365,132 @@
    "topic": "Grammar: Verbs",
    "answers": [
     {
-     "name": "Comer",
-     "tier": "broad"
+     "main": "Comer",
+     "p": 0.16
     },
     {
-     "name": "Beber",
-     "tier": "broad"
+     "main": "Beber",
+     "p": 0.14
     },
     {
-     "name": "Vivir",
-     "tier": "broad"
+     "main": "Vivir",
+     "p": 0.12
     },
     {
-     "name": "Escribir",
-     "tier": "broad"
+     "main": "Escribir",
+     "p": 0.1
     },
     {
-     "name": "Leer",
-     "tier": "broad"
+     "main": "Leer",
+     "p": 0.09
     },
     {
-     "name": "Aprender",
-     "tier": "medium"
+     "main": "Aprender",
+     "p": 0.039
     },
     {
-     "name": "Correr",
-     "tier": "medium"
+     "main": "Correr",
+     "p": 0.035
     },
     {
-     "name": "Comprender",
-     "tier": "medium"
+     "main": "Comprender",
+     "p": 0.031
     },
     {
-     "name": "Abrir",
-     "tier": "medium"
+     "main": "Abrir",
+     "p": 0.028
     },
     {
-     "name": "Recibir",
-     "tier": "medium"
+     "main": "Recibir",
+     "p": 0.025
     },
     {
-     "name": "Vender",
-     "tier": "medium"
+     "main": "Vender",
+     "p": 0.022
     },
     {
-     "name": "Asistir",
-     "tier": "medium"
+     "main": "Asistir",
+     "p": 0.02
     },
     {
-     "name": "Decidir",
-     "tier": "medium"
+     "main": "Decidir",
+     "p": 0.017
     },
     {
-     "name": "Deber",
-     "tier": "niche"
+     "main": "Deber",
+     "p": 0.002
     },
     {
-     "name": "Creer",
-     "tier": "niche"
+     "main": "Creer",
+     "p": 0.0017
     },
     {
-     "name": "Romper",
-     "tier": "niche"
+     "main": "Romper",
+     "p": 0.0015
     },
     {
-     "name": "Temer",
-     "tier": "niche"
+     "main": "Temer",
+     "p": 0.0013
     },
     {
-     "name": "Meter",
-     "tier": "niche"
+     "main": "Meter",
+     "p": 0.0011
     },
     {
-     "name": "Barrer",
-     "tier": "niche"
+     "main": "Barrer",
+     "p": 0.00098
     },
     {
-     "name": "Toser",
-     "tier": "niche"
+     "main": "Toser",
+     "p": 0.00085
     },
     {
-     "name": "Cubrir",
-     "tier": "niche"
+     "main": "Cubrir",
+     "p": 0.00074
     },
     {
-     "name": "Describir",
-     "tier": "niche"
+     "main": "Describir",
+     "p": 0.00064
     },
     {
-     "name": "Discutir",
-     "tier": "niche"
+     "main": "Discutir",
+     "p": 0.00056
     },
     {
-     "name": "Subir",
-     "tier": "niche"
+     "main": "Subir",
+     "p": 0.00049
     },
     {
-     "name": "Compartir",
-     "tier": "niche"
+     "main": "Compartir",
+     "p": 0.00042
     },
     {
-     "name": "Permitir",
-     "tier": "niche"
+     "main": "Permitir",
+     "p": 0.00037
     },
     {
-     "name": "Sufrir",
-     "tier": "niche"
+     "main": "Sufrir",
+     "p": 0.00032
     },
     {
-     "name": "Insistir",
-     "tier": "niche"
+     "main": "Insistir",
+     "p": 0.00028
     },
     {
-     "name": "Existir",
-     "tier": "niche"
+     "main": "Existir",
+     "p": 0.00024
     },
     {
-     "name": "Unir",
-     "tier": "niche"
+     "main": "Unir",
+     "p": 0.00021
     },
     {
-     "name": "Partir",
-     "tier": "niche"
+     "main": "Partir",
+     "p": 0.00018
     },
     {
-     "name": "Responder",
-     "tier": "niche"
+     "main": "Responder",
+     "p": 0.00016
     }
    ],
    "decoys": [
@@ -3504,112 +3504,112 @@
    "topic": "Grammar: Subjunctive",
    "answers": [
     {
-     "name": "Quiero que",
-     "tier": "broad"
+     "main": "Quiero que",
+     "p": 0.19
     },
     {
-     "name": "Espero que",
-     "tier": "broad"
+     "main": "Espero que",
+     "p": 0.16
     },
     {
-     "name": "Ojalá",
-     "tier": "broad"
+     "main": "Ojalá",
+     "p": 0.14
     },
     {
-     "name": "Es importante que",
-     "tier": "broad"
+     "main": "Es importante que",
+     "p": 0.12
     },
     {
-     "name": "Para que",
-     "tier": "medium"
+     "main": "Para que",
+     "p": 0.045
     },
     {
-     "name": "Antes de que",
-     "tier": "medium"
+     "main": "Antes de que",
+     "p": 0.04
     },
     {
-     "name": "Dudo que",
-     "tier": "medium"
+     "main": "Dudo que",
+     "p": 0.036
     },
     {
-     "name": "Es necesario que",
-     "tier": "medium"
+     "main": "Es necesario que",
+     "p": 0.032
     },
     {
-     "name": "Me alegra que",
-     "tier": "medium"
+     "main": "Me alegra que",
+     "p": 0.028
     },
     {
-     "name": "Ojalá que",
-     "tier": "medium"
+     "main": "Ojalá que",
+     "p": 0.025
     },
     {
-     "name": "Recomiendo que",
-     "tier": "medium"
+     "main": "Recomiendo que",
+     "p": 0.022
     },
     {
-     "name": "A menos que",
-     "tier": "niche"
+     "main": "A menos que",
+     "p": 0.0022
     },
     {
-     "name": "Con tal de que",
-     "tier": "niche"
+     "main": "Con tal de que",
+     "p": 0.002
     },
     {
-     "name": "Sin que",
-     "tier": "niche"
+     "main": "Sin que",
+     "p": 0.0017
     },
     {
-     "name": "En caso de que",
-     "tier": "niche"
+     "main": "En caso de que",
+     "p": 0.0015
     },
     {
-     "name": "Es posible que",
-     "tier": "niche"
+     "main": "Es posible que",
+     "p": 0.0013
     },
     {
-     "name": "No creo que",
-     "tier": "niche"
+     "main": "No creo que",
+     "p": 0.0011
     },
     {
-     "name": "Temo que",
-     "tier": "niche"
+     "main": "Temo que",
+     "p": 0.00098
     },
     {
-     "name": "Sugiero que",
-     "tier": "niche"
+     "main": "Sugiero que",
+     "p": 0.00085
     },
     {
-     "name": "Insisto en que",
-     "tier": "niche"
+     "main": "Insisto en que",
+     "p": 0.00074
     },
     {
-     "name": "Prefiero que",
-     "tier": "niche"
+     "main": "Prefiero que",
+     "p": 0.00064
     },
     {
-     "name": "Es triste que",
-     "tier": "niche"
+     "main": "Es triste que",
+     "p": 0.00056
     },
     {
-     "name": "Cuando",
-     "tier": "niche"
+     "main": "Cuando",
+     "p": 0.00049
     },
     {
-     "name": "Aunque",
-     "tier": "niche"
+     "main": "Aunque",
+     "p": 0.00042
     },
     {
-     "name": "Tal vez",
-     "tier": "niche"
+     "main": "Tal vez",
+     "p": 0.00037
     },
     {
-     "name": "Quizás",
-     "tier": "niche"
+     "main": "Quizás",
+     "p": 0.00032
     },
     {
-     "name": "Es una lástima que",
-     "tier": "niche"
+     "main": "Es una lástima que",
+     "p": 0.00028
     }
    ],
    "decoys": [
@@ -3623,94 +3623,94 @@
    "topic": "Grammar: Ser vs. Estar",
    "answers": [
     {
-     "name": "Description",
-     "tier": "broad"
+     "main": "Description",
+     "p": 0.17
     },
     {
-     "name": "Origin",
-     "tier": "broad"
+     "main": "Origin",
+     "p": 0.15
     },
     {
-     "name": "Time",
-     "tier": "broad"
+     "main": "Time",
+     "p": 0.13
     },
     {
-     "name": "Date",
-     "tier": "broad"
+     "main": "Date",
+     "p": 0.11
     },
     {
-     "name": "Profession",
-     "tier": "broad",
+     "main": "Profession",
      "aliases": [
       "occupation"
-     ]
+     ],
+     "p": 0.094
     },
     {
-     "name": "Characteristics",
-     "tier": "medium"
+     "main": "Characteristics",
+     "p": 0.041
     },
     {
-     "name": "Nationality",
-     "tier": "medium"
+     "main": "Nationality",
+     "p": 0.037
     },
     {
-     "name": "Relationship",
-     "tier": "medium"
+     "main": "Relationship",
+     "p": 0.033
     },
     {
-     "name": "Possession",
-     "tier": "medium"
+     "main": "Possession",
+     "p": 0.029
     },
     {
-     "name": "Material",
-     "tier": "medium"
+     "main": "Material",
+     "p": 0.026
     },
     {
-     "name": "Identity",
-     "tier": "medium"
+     "main": "Identity",
+     "p": 0.023
     },
     {
-     "name": "Events take place",
-     "tier": "niche",
+     "main": "Events take place",
      "aliases": [
       "location of events"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Personality traits",
-     "tier": "niche"
+     "main": "Personality traits",
+     "p": 0.0018
     },
     {
-     "name": "Religion",
-     "tier": "niche"
+     "main": "Religion",
+     "p": 0.0016
     },
     {
-     "name": "Political affiliation",
-     "tier": "niche"
+     "main": "Political affiliation",
+     "p": 0.0014
     },
     {
-     "name": "Passive voice",
-     "tier": "niche"
+     "main": "Passive voice",
+     "p": 0.0012
     },
     {
-     "name": "Telling price total",
-     "tier": "niche"
+     "main": "Telling price total",
+     "p": 0.001
     },
     {
-     "name": "DOCTOR acronym",
-     "tier": "niche"
+     "main": "DOCTOR acronym",
+     "p": 0.00089
     },
     {
-     "name": "Physical description",
-     "tier": "niche"
+     "main": "Physical description",
+     "p": 0.00078
     },
     {
-     "name": "Inherent qualities",
-     "tier": "niche"
+     "main": "Inherent qualities",
+     "p": 0.00068
     },
     {
-     "name": "Expressions like es necesario",
-     "tier": "niche"
+     "main": "Expressions like es necesario",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -3724,90 +3724,90 @@
    "topic": "Grammar: Ser vs. Estar",
    "answers": [
     {
-     "name": "Location",
-     "tier": "broad"
+     "main": "Location",
+     "p": 0.2
     },
     {
-     "name": "Emotions",
-     "tier": "broad",
+     "main": "Emotions",
      "aliases": [
       "feelings"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Health",
-     "tier": "broad"
+     "main": "Health",
+     "p": 0.15
     },
     {
-     "name": "Conditions",
-     "tier": "broad"
+     "main": "Conditions",
+     "p": 0.13
     },
     {
-     "name": "Progressive tenses",
-     "tier": "medium",
+     "main": "Progressive tenses",
      "aliases": [
       "present progressive"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Temporary states",
-     "tier": "medium"
+     "main": "Temporary states",
+     "p": 0.043
     },
     {
-     "name": "Current condition",
-     "tier": "medium"
+     "main": "Current condition",
+     "p": 0.038
     },
     {
-     "name": "PLACE acronym",
-     "tier": "medium"
+     "main": "PLACE acronym",
+     "p": 0.034
     },
     {
-     "name": "Results of an action",
-     "tier": "medium"
+     "main": "Results of an action",
+     "p": 0.03
     },
     {
-     "name": "Estar muerto",
-     "tier": "niche"
+     "main": "Estar muerto",
+     "p": 0.0024
     },
     {
-     "name": "Estar de acuerdo",
-     "tier": "niche"
+     "main": "Estar de acuerdo",
+     "p": 0.0021
     },
     {
-     "name": "Estar de vacaciones",
-     "tier": "niche"
+     "main": "Estar de vacaciones",
+     "p": 0.0018
     },
     {
-     "name": "Estar a dieta",
-     "tier": "niche"
+     "main": "Estar a dieta",
+     "p": 0.0016
     },
     {
-     "name": "Estar de pie",
-     "tier": "niche"
+     "main": "Estar de pie",
+     "p": 0.0014
     },
     {
-     "name": "Estar listo",
-     "tier": "niche"
+     "main": "Estar listo",
+     "p": 0.0012
     },
     {
-     "name": "Estar bien",
-     "tier": "niche"
+     "main": "Estar bien",
+     "p": 0.001
     },
     {
-     "name": "Estar embarazada",
-     "tier": "niche"
+     "main": "Estar embarazada",
+     "p": 0.0009
     },
     {
-     "name": "Opinions about taste",
-     "tier": "niche"
+     "main": "Opinions about taste",
+     "p": 0.00078
     },
     {
-     "name": "Estar para",
-     "tier": "niche"
+     "main": "Estar para",
+     "p": 0.00068
     },
     {
-     "name": "Location of people",
-     "tier": "niche"
+     "main": "Location of people",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -3821,132 +3821,132 @@
    "topic": "Grammar: Prepositions",
    "answers": [
     {
-     "name": "En",
-     "tier": "broad"
+     "main": "En",
+     "p": 0.15
     },
     {
-     "name": "De",
-     "tier": "broad"
+     "main": "De",
+     "p": 0.13
     },
     {
-     "name": "Con",
-     "tier": "broad"
+     "main": "Con",
+     "p": 0.11
     },
     {
-     "name": "Por",
-     "tier": "broad"
+     "main": "Por",
+     "p": 0.093
     },
     {
-     "name": "Para",
-     "tier": "broad"
+     "main": "Para",
+     "p": 0.08
     },
     {
-     "name": "A",
-     "tier": "broad"
+     "main": "A",
+     "p": 0.069
     },
     {
-     "name": "Sin",
-     "tier": "medium"
+     "main": "Sin",
+     "p": 0.035
     },
     {
-     "name": "Sobre",
-     "tier": "medium"
+     "main": "Sobre",
+     "p": 0.031
     },
     {
-     "name": "Entre",
-     "tier": "medium"
+     "main": "Entre",
+     "p": 0.028
     },
     {
-     "name": "Hasta",
-     "tier": "medium"
+     "main": "Hasta",
+     "p": 0.025
     },
     {
-     "name": "Desde",
-     "tier": "medium"
+     "main": "Desde",
+     "p": 0.022
     },
     {
-     "name": "Hacia",
-     "tier": "medium"
+     "main": "Hacia",
+     "p": 0.02
     },
     {
-     "name": "Debajo de",
-     "tier": "medium"
+     "main": "Debajo de",
+     "p": 0.017
     },
     {
-     "name": "Encima de",
-     "tier": "medium"
+     "main": "Encima de",
+     "p": 0.015
     },
     {
-     "name": "Cerca de",
-     "tier": "medium"
+     "main": "Cerca de",
+     "p": 0.014
     },
     {
-     "name": "Lejos de",
-     "tier": "medium"
+     "main": "Lejos de",
+     "p": 0.012
     },
     {
-     "name": "Ante",
-     "tier": "niche"
+     "main": "Ante",
+     "p": 0.0017
     },
     {
-     "name": "Bajo",
-     "tier": "niche"
+     "main": "Bajo",
+     "p": 0.0015
     },
     {
-     "name": "Contra",
-     "tier": "niche"
+     "main": "Contra",
+     "p": 0.0013
     },
     {
-     "name": "Durante",
-     "tier": "niche"
+     "main": "Durante",
+     "p": 0.0012
     },
     {
-     "name": "Mediante",
-     "tier": "niche"
+     "main": "Mediante",
+     "p": 0.001
     },
     {
-     "name": "Según",
-     "tier": "niche"
+     "main": "Según",
+     "p": 0.00087
     },
     {
-     "name": "Tras",
-     "tier": "niche"
+     "main": "Tras",
+     "p": 0.00076
     },
     {
-     "name": "Al lado de",
-     "tier": "niche"
+     "main": "Al lado de",
+     "p": 0.00066
     },
     {
-     "name": "Delante de",
-     "tier": "niche"
+     "main": "Delante de",
+     "p": 0.00057
     },
     {
-     "name": "Detrás de",
-     "tier": "niche"
+     "main": "Detrás de",
+     "p": 0.0005
     },
     {
-     "name": "Dentro de",
-     "tier": "niche"
+     "main": "Dentro de",
+     "p": 0.00043
     },
     {
-     "name": "Fuera de",
-     "tier": "niche"
+     "main": "Fuera de",
+     "p": 0.00038
     },
     {
-     "name": "Enfrente de",
-     "tier": "niche"
+     "main": "Enfrente de",
+     "p": 0.00033
     },
     {
-     "name": "A través de",
-     "tier": "niche"
+     "main": "A través de",
+     "p": 0.00029
     },
     {
-     "name": "Alrededor de",
-     "tier": "niche"
+     "main": "Alrededor de",
+     "p": 0.00025
     },
     {
-     "name": "Junto a",
-     "tier": "niche"
+     "main": "Junto a",
+     "p": 0.00022
     }
    ],
    "decoys": [
@@ -3960,100 +3960,100 @@
    "topic": "Grammar: Questions",
    "answers": [
     {
-     "name": "¿Qué?",
-     "tier": "broad"
+     "main": "¿Qué?",
+     "p": 0.16
     },
     {
-     "name": "¿Quién?",
-     "tier": "broad"
+     "main": "¿Quién?",
+     "p": 0.13
     },
     {
-     "name": "¿Dónde?",
-     "tier": "broad"
+     "main": "¿Dónde?",
+     "p": 0.12
     },
     {
-     "name": "¿Cuándo?",
-     "tier": "broad"
+     "main": "¿Cuándo?",
+     "p": 0.1
     },
     {
-     "name": "¿Por qué?",
-     "tier": "broad"
+     "main": "¿Por qué?",
+     "p": 0.086
     },
     {
-     "name": "¿Cómo?",
-     "tier": "broad"
+     "main": "¿Cómo?",
+     "p": 0.074
     },
     {
-     "name": "¿Cuál?",
-     "tier": "medium"
+     "main": "¿Cuál?",
+     "p": 0.038
     },
     {
-     "name": "¿Cuánto?",
-     "tier": "medium"
+     "main": "¿Cuánto?",
+     "p": 0.033
     },
     {
-     "name": "¿Cuántos?",
-     "tier": "medium"
+     "main": "¿Cuántos?",
+     "p": 0.03
     },
     {
-     "name": "¿Adónde?",
-     "tier": "medium"
+     "main": "¿Adónde?",
+     "p": 0.027
     },
     {
-     "name": "¿De dónde?",
-     "tier": "medium"
+     "main": "¿De dónde?",
+     "p": 0.024
     },
     {
-     "name": "¿Quiénes?",
-     "tier": "medium"
+     "main": "¿Quiénes?",
+     "p": 0.021
     },
     {
-     "name": "¿Cuáles?",
-     "tier": "niche"
+     "main": "¿Cuáles?",
+     "p": 0.0019
     },
     {
-     "name": "¿Cuánta?",
-     "tier": "niche"
+     "main": "¿Cuánta?",
+     "p": 0.0016
     },
     {
-     "name": "¿Cuántas?",
-     "tier": "niche"
+     "main": "¿Cuántas?",
+     "p": 0.0014
     },
     {
-     "name": "¿Para qué?",
-     "tier": "niche"
+     "main": "¿Para qué?",
+     "p": 0.0012
     },
     {
-     "name": "¿De quién?",
-     "tier": "niche"
+     "main": "¿De quién?",
+     "p": 0.0011
     },
     {
-     "name": "¿Para quién?",
-     "tier": "niche"
+     "main": "¿Para quién?",
+     "p": 0.00094
     },
     {
-     "name": "¿Con quién?",
-     "tier": "niche"
+     "main": "¿Con quién?",
+     "p": 0.00082
     },
     {
-     "name": "¿Desde cuándo?",
-     "tier": "niche"
+     "main": "¿Desde cuándo?",
+     "p": 0.00071
     },
     {
-     "name": "¿Hasta cuándo?",
-     "tier": "niche"
+     "main": "¿Hasta cuándo?",
+     "p": 0.00062
     },
     {
-     "name": "¿Qué tal?",
-     "tier": "niche"
+     "main": "¿Qué tal?",
+     "p": 0.00054
     },
     {
-     "name": "¿A qué hora?",
-     "tier": "niche"
+     "main": "¿A qué hora?",
+     "p": 0.00047
     },
     {
-     "name": "¿Por dónde?",
-     "tier": "niche"
+     "main": "¿Por dónde?",
+     "p": 0.00041
     }
    ],
    "decoys": [
@@ -4067,104 +4067,104 @@
    "topic": "Grammar: Idioms",
    "answers": [
     {
-     "name": "Tener hambre",
-     "tier": "broad"
+     "main": "Tener hambre",
+     "p": 0.17
     },
     {
-     "name": "Tener sed",
-     "tier": "broad"
+     "main": "Tener sed",
+     "p": 0.15
     },
     {
-     "name": "Tener frío",
-     "tier": "broad"
+     "main": "Tener frío",
+     "p": 0.13
     },
     {
-     "name": "Tener calor",
-     "tier": "broad"
+     "main": "Tener calor",
+     "p": 0.11
     },
     {
-     "name": "Tener años",
-     "tier": "broad"
+     "main": "Tener años",
+     "p": 0.094
     },
     {
-     "name": "Tener sueño",
-     "tier": "medium"
+     "main": "Tener sueño",
+     "p": 0.041
     },
     {
-     "name": "Tener miedo",
-     "tier": "medium"
+     "main": "Tener miedo",
+     "p": 0.037
     },
     {
-     "name": "Tener prisa",
-     "tier": "medium"
+     "main": "Tener prisa",
+     "p": 0.033
     },
     {
-     "name": "Tener razón",
-     "tier": "medium"
+     "main": "Tener razón",
+     "p": 0.029
     },
     {
-     "name": "Tener suerte",
-     "tier": "medium"
+     "main": "Tener suerte",
+     "p": 0.026
     },
     {
-     "name": "Tener que",
-     "tier": "medium"
+     "main": "Tener que",
+     "p": 0.023
     },
     {
-     "name": "Tener ganas de",
-     "tier": "niche"
+     "main": "Tener ganas de",
+     "p": 0.0021
     },
     {
-     "name": "Tener cuidado",
-     "tier": "niche"
+     "main": "Tener cuidado",
+     "p": 0.0018
     },
     {
-     "name": "Tener éxito",
-     "tier": "niche"
+     "main": "Tener éxito",
+     "p": 0.0016
     },
     {
-     "name": "Tener vergüenza",
-     "tier": "niche"
+     "main": "Tener vergüenza",
+     "p": 0.0014
     },
     {
-     "name": "Tener celos",
-     "tier": "niche"
+     "main": "Tener celos",
+     "p": 0.0012
     },
     {
-     "name": "Tener la culpa",
-     "tier": "niche"
+     "main": "Tener la culpa",
+     "p": 0.001
     },
     {
-     "name": "Tener lugar",
-     "tier": "niche"
+     "main": "Tener lugar",
+     "p": 0.00089
     },
     {
-     "name": "Tener en cuenta",
-     "tier": "niche"
+     "main": "Tener en cuenta",
+     "p": 0.00078
     },
     {
-     "name": "No tener razón",
-     "tier": "niche"
+     "main": "No tener razón",
+     "p": 0.00068
     },
     {
-     "name": "Tener dolor de cabeza",
-     "tier": "niche"
+     "main": "Tener dolor de cabeza",
+     "p": 0.00059
     },
     {
-     "name": "Tener fiebre",
-     "tier": "niche"
+     "main": "Tener fiebre",
+     "p": 0.00051
     },
     {
-     "name": "Tener paciencia",
-     "tier": "niche"
+     "main": "Tener paciencia",
+     "p": 0.00044
     },
     {
-     "name": "Tener confianza",
-     "tier": "niche"
+     "main": "Tener confianza",
+     "p": 0.00039
     },
     {
-     "name": "Tener ojo",
-     "tier": "niche"
+     "main": "Tener ojo",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -4178,106 +4178,106 @@
    "topic": "Culture: Geography",
    "answers": [
     {
-     "name": "Mexico",
-     "tier": "broad",
+     "main": "Mexico",
      "aliases": [
       "México"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Spain",
-     "tier": "broad",
+     "main": "Spain",
      "aliases": [
       "España"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Argentina",
-     "tier": "broad"
+     "main": "Argentina",
+     "p": 0.11
     },
     {
-     "name": "Colombia",
-     "tier": "broad"
+     "main": "Colombia",
+     "p": 0.098
     },
     {
-     "name": "Peru",
-     "tier": "broad",
+     "main": "Peru",
      "aliases": [
       "Perú"
-     ]
+     ],
+     "p": 0.084
     },
     {
-     "name": "Cuba",
-     "tier": "broad"
+     "main": "Cuba",
+     "p": 0.072
     },
     {
-     "name": "Chile",
-     "tier": "medium"
+     "main": "Chile",
+     "p": 0.037
     },
     {
-     "name": "Venezuela",
-     "tier": "medium"
+     "main": "Venezuela",
+     "p": 0.033
     },
     {
-     "name": "Ecuador",
-     "tier": "medium"
+     "main": "Ecuador",
+     "p": 0.029
     },
     {
-     "name": "Bolivia",
-     "tier": "medium"
+     "main": "Bolivia",
+     "p": 0.026
     },
     {
-     "name": "Guatemala",
-     "tier": "medium"
+     "main": "Guatemala",
+     "p": 0.023
     },
     {
-     "name": "Puerto Rico",
-     "tier": "medium"
+     "main": "Puerto Rico",
+     "p": 0.021
     },
     {
-     "name": "Dominican Republic",
-     "tier": "medium",
+     "main": "Dominican Republic",
      "aliases": [
       "República Dominicana"
-     ]
+     ],
+     "p": 0.018
     },
     {
-     "name": "Honduras",
-     "tier": "niche"
+     "main": "Honduras",
+     "p": 0.0018
     },
     {
-     "name": "El Salvador",
-     "tier": "niche"
+     "main": "El Salvador",
+     "p": 0.0016
     },
     {
-     "name": "Nicaragua",
-     "tier": "niche"
+     "main": "Nicaragua",
+     "p": 0.0014
     },
     {
-     "name": "Costa Rica",
-     "tier": "niche"
+     "main": "Costa Rica",
+     "p": 0.0012
     },
     {
-     "name": "Panama",
-     "tier": "niche",
+     "main": "Panama",
      "aliases": [
       "Panamá"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Paraguay",
-     "tier": "niche"
+     "main": "Paraguay",
+     "p": 0.00092
     },
     {
-     "name": "Uruguay",
-     "tier": "niche"
+     "main": "Uruguay",
+     "p": 0.0008
     },
     {
-     "name": "Equatorial Guinea",
-     "tier": "niche",
+     "main": "Equatorial Guinea",
      "aliases": [
       "Guinea Ecuatorial"
-     ]
+     ],
+     "p": 0.0007
     }
    ],
    "decoys": [
@@ -4291,104 +4291,104 @@
    "topic": "Culture: Geography",
    "answers": [
     {
-     "name": "Madrid",
-     "tier": "broad"
+     "main": "Madrid",
+     "p": 0.17
     },
     {
-     "name": "Mexico City",
-     "tier": "broad",
+     "main": "Mexico City",
      "aliases": [
       "Ciudad de México"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Buenos Aires",
-     "tier": "broad"
+     "main": "Buenos Aires",
+     "p": 0.12
     },
     {
-     "name": "Havana",
-     "tier": "broad",
+     "main": "Havana",
      "aliases": [
       "La Habana"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Lima",
-     "tier": "broad"
+     "main": "Lima",
+     "p": 0.092
     },
     {
-     "name": "Bogotá",
-     "tier": "medium"
+     "main": "Bogotá",
+     "p": 0.04
     },
     {
-     "name": "Santiago",
-     "tier": "medium"
+     "main": "Santiago",
+     "p": 0.036
     },
     {
-     "name": "Caracas",
-     "tier": "medium"
+     "main": "Caracas",
+     "p": 0.032
     },
     {
-     "name": "Quito",
-     "tier": "medium"
+     "main": "Quito",
+     "p": 0.028
     },
     {
-     "name": "San Juan",
-     "tier": "medium"
+     "main": "San Juan",
+     "p": 0.025
     },
     {
-     "name": "Santo Domingo",
-     "tier": "medium"
+     "main": "Santo Domingo",
+     "p": 0.022
     },
     {
-     "name": "Montevideo",
-     "tier": "medium"
+     "main": "Montevideo",
+     "p": 0.02
     },
     {
-     "name": "La Paz",
-     "tier": "niche"
+     "main": "La Paz",
+     "p": 0.002
     },
     {
-     "name": "Sucre",
-     "tier": "niche"
+     "main": "Sucre",
+     "p": 0.0018
     },
     {
-     "name": "Asunción",
-     "tier": "niche"
+     "main": "Asunción",
+     "p": 0.0015
     },
     {
-     "name": "Guatemala City",
-     "tier": "niche",
+     "main": "Guatemala City",
      "aliases": [
       "Ciudad de Guatemala"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "San Salvador",
-     "tier": "niche"
+     "main": "San Salvador",
+     "p": 0.0012
     },
     {
-     "name": "Tegucigalpa",
-     "tier": "niche"
+     "main": "Tegucigalpa",
+     "p": 0.001
     },
     {
-     "name": "Managua",
-     "tier": "niche"
+     "main": "Managua",
+     "p": 0.00087
     },
     {
-     "name": "San José",
-     "tier": "niche"
+     "main": "San José",
+     "p": 0.00076
     },
     {
-     "name": "Panama City",
-     "tier": "niche",
+     "main": "Panama City",
      "aliases": [
       "Ciudad de Panamá"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Malabo",
-     "tier": "niche"
+     "main": "Malabo",
+     "p": 0.00057
     }
    ],
    "decoys": [
@@ -4402,105 +4402,105 @@
    "topic": "Culture: Traditions",
    "answers": [
     {
-     "name": "Día de los Muertos",
-     "tier": "broad",
+     "main": "Día de los Muertos",
      "aliases": [
       "Day of the Dead"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Cinco de Mayo",
-     "tier": "broad"
+     "main": "Cinco de Mayo",
+     "p": 0.17
     },
     {
-     "name": "Navidad",
-     "tier": "broad"
+     "main": "Navidad",
+     "p": 0.14
     },
     {
-     "name": "Quinceañera",
-     "tier": "broad"
+     "main": "Quinceañera",
+     "p": 0.12
     },
     {
-     "name": "Semana Santa",
-     "tier": "medium"
+     "main": "Semana Santa",
+     "p": 0.046
     },
     {
-     "name": "La Tomatina",
-     "tier": "medium"
+     "main": "La Tomatina",
+     "p": 0.041
     },
     {
-     "name": "San Fermín",
-     "tier": "medium",
+     "main": "San Fermín",
      "aliases": [
       "Running of the Bulls"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Carnaval",
-     "tier": "medium"
+     "main": "Carnaval",
+     "p": 0.033
     },
     {
-     "name": "Las Posadas",
-     "tier": "medium"
+     "main": "Las Posadas",
+     "p": 0.029
     },
     {
-     "name": "Día de los Reyes Magos",
-     "tier": "medium",
+     "main": "Día de los Reyes Magos",
      "aliases": [
       "Three Kings Day"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Las Fallas",
-     "tier": "niche"
+     "main": "Las Fallas",
+     "p": 0.0023
     },
     {
-     "name": "Inti Raymi",
-     "tier": "niche"
+     "main": "Inti Raymi",
+     "p": 0.002
     },
     {
-     "name": "Feria de Abril",
-     "tier": "niche"
+     "main": "Feria de Abril",
+     "p": 0.0018
     },
     {
-     "name": "Día de la Independencia",
-     "tier": "niche"
+     "main": "Día de la Independencia",
+     "p": 0.0015
     },
     {
-     "name": "Día de la Hispanidad",
-     "tier": "niche"
+     "main": "Día de la Hispanidad",
+     "p": 0.0013
     },
     {
-     "name": "Nochebuena",
-     "tier": "niche"
+     "main": "Nochebuena",
+     "p": 0.0012
     },
     {
-     "name": "Guelaguetza",
-     "tier": "niche"
+     "main": "Guelaguetza",
+     "p": 0.001
     },
     {
-     "name": "Día de San Juan",
-     "tier": "niche"
+     "main": "Día de San Juan",
+     "p": 0.00087
     },
     {
-     "name": "Grito de Dolores",
-     "tier": "niche"
+     "main": "Grito de Dolores",
+     "p": 0.00076
     },
     {
-     "name": "Día de la Raza",
-     "tier": "niche"
+     "main": "Día de la Raza",
+     "p": 0.00066
     },
     {
-     "name": "Fiesta de la Candelaria",
-     "tier": "niche"
+     "main": "Fiesta de la Candelaria",
+     "p": 0.00057
     },
     {
-     "name": "Festival de la Vendimia",
-     "tier": "niche"
+     "main": "Festival de la Vendimia",
+     "p": 0.0005
     },
     {
-     "name": "Corpus Christi",
-     "tier": "niche"
+     "main": "Corpus Christi",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -4514,147 +4514,147 @@
    "topic": "Culture: Arts",
    "answers": [
     {
-     "name": "Frida Kahlo",
-     "tier": "broad"
+     "main": "Frida Kahlo",
+     "p": 0.17
     },
     {
-     "name": "Pablo Picasso",
-     "tier": "broad",
+     "main": "Pablo Picasso",
      "aliases": [
       "Picasso"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Diego Rivera",
-     "tier": "broad"
+     "main": "Diego Rivera",
+     "p": 0.13
     },
     {
-     "name": "Salvador Dalí",
-     "tier": "broad",
+     "main": "Salvador Dalí",
      "aliases": [
       "Dalí"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Shakira",
-     "tier": "broad"
+     "main": "Shakira",
+     "p": 0.094
     },
     {
-     "name": "Gabriel García Márquez",
-     "tier": "medium",
+     "main": "Gabriel García Márquez",
      "aliases": [
       "García Márquez"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Miguel de Cervantes",
-     "tier": "medium",
+     "main": "Miguel de Cervantes",
      "aliases": [
       "Cervantes"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Pablo Neruda",
-     "tier": "medium",
+     "main": "Pablo Neruda",
      "aliases": [
       "Neruda"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Francisco Goya",
-     "tier": "medium",
+     "main": "Francisco Goya",
      "aliases": [
       "Goya"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Diego Velázquez",
-     "tier": "medium",
+     "main": "Diego Velázquez",
      "aliases": [
       "Velázquez"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Selena",
-     "tier": "medium"
+     "main": "Selena",
+     "p": 0.023
     },
     {
-     "name": "Jorge Luis Borges",
-     "tier": "niche",
+     "main": "Jorge Luis Borges",
      "aliases": [
       "Borges"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Isabel Allende",
-     "tier": "niche"
+     "main": "Isabel Allende",
+     "p": 0.0018
     },
     {
-     "name": "Octavio Paz",
-     "tier": "niche"
+     "main": "Octavio Paz",
+     "p": 0.0016
     },
     {
-     "name": "Federico García Lorca",
-     "tier": "niche",
+     "main": "Federico García Lorca",
      "aliases": [
       "Lorca"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Gabriela Mistral",
-     "tier": "niche"
+     "main": "Gabriela Mistral",
+     "p": 0.0012
     },
     {
-     "name": "Joan Miró",
-     "tier": "niche",
+     "main": "Joan Miró",
      "aliases": [
       "Miró"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "El Greco",
-     "tier": "niche"
+     "main": "El Greco",
+     "p": 0.00089
     },
     {
-     "name": "Antoni Gaudí",
-     "tier": "niche",
+     "main": "Antoni Gaudí",
      "aliases": [
       "Gaudí"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Julio Cortázar",
-     "tier": "niche",
+     "main": "Julio Cortázar",
      "aliases": [
       "Cortázar"
-     ]
+     ],
+     "p": 0.00067
     },
     {
-     "name": "Mario Vargas Llosa",
-     "tier": "niche"
+     "main": "Mario Vargas Llosa",
+     "p": 0.00059
     },
     {
-     "name": "Celia Cruz",
-     "tier": "niche"
+     "main": "Celia Cruz",
+     "p": 0.00051
     },
     {
-     "name": "Fernando Botero",
-     "tier": "niche",
+     "main": "Fernando Botero",
      "aliases": [
       "Botero"
-     ]
+     ],
+     "p": 0.00044
     },
     {
-     "name": "Juan Rulfo",
-     "tier": "niche"
+     "main": "Juan Rulfo",
+     "p": 0.00039
     },
     {
-     "name": "Laura Esquivel",
-     "tier": "niche"
+     "main": "Laura Esquivel",
+     "p": 0.00034
     },
     {
-     "name": "Sandra Cisneros",
-     "tier": "niche"
+     "main": "Sandra Cisneros",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -4668,116 +4668,116 @@
    "topic": "Culture: Arts",
    "answers": [
     {
-     "name": "Salsa",
-     "tier": "broad"
+     "main": "Salsa",
+     "p": 0.17
     },
     {
-     "name": "Tango",
-     "tier": "broad"
+     "main": "Tango",
+     "p": 0.14
     },
     {
-     "name": "Flamenco",
-     "tier": "broad"
+     "main": "Flamenco",
+     "p": 0.12
     },
     {
-     "name": "Mariachi",
-     "tier": "broad"
+     "main": "Mariachi",
+     "p": 0.11
     },
     {
-     "name": "Reggaeton",
-     "tier": "broad"
+     "main": "Reggaeton",
+     "p": 0.091
     },
     {
-     "name": "Merengue",
-     "tier": "medium"
+     "main": "Merengue",
+     "p": 0.04
     },
     {
-     "name": "Cumbia",
-     "tier": "medium"
+     "main": "Cumbia",
+     "p": 0.036
     },
     {
-     "name": "Bachata",
-     "tier": "medium"
+     "main": "Bachata",
+     "p": 0.032
     },
     {
-     "name": "Mambo",
-     "tier": "medium"
+     "main": "Mambo",
+     "p": 0.028
     },
     {
-     "name": "Cha-cha-chá",
-     "tier": "medium"
+     "main": "Cha-cha-chá",
+     "p": 0.025
     },
     {
-     "name": "Rumba",
-     "tier": "medium"
+     "main": "Rumba",
+     "p": 0.022
     },
     {
-     "name": "Bolero",
-     "tier": "medium"
+     "main": "Bolero",
+     "p": 0.02
     },
     {
-     "name": "Son jarocho",
-     "tier": "niche"
+     "main": "Son jarocho",
+     "p": 0.002
     },
     {
-     "name": "Ranchera",
-     "tier": "niche"
+     "main": "Ranchera",
+     "p": 0.0017
     },
     {
-     "name": "Norteño",
-     "tier": "niche"
+     "main": "Norteño",
+     "p": 0.0015
     },
     {
-     "name": "Tejano",
-     "tier": "niche"
+     "main": "Tejano",
+     "p": 0.0013
     },
     {
-     "name": "Bomba",
-     "tier": "niche"
+     "main": "Bomba",
+     "p": 0.0011
     },
     {
-     "name": "Plena",
-     "tier": "niche"
+     "main": "Plena",
+     "p": 0.001
     },
     {
-     "name": "Joropo",
-     "tier": "niche"
+     "main": "Joropo",
+     "p": 0.00087
     },
     {
-     "name": "Vallenato",
-     "tier": "niche"
+     "main": "Vallenato",
+     "p": 0.00076
     },
     {
-     "name": "Sevillanas",
-     "tier": "niche"
+     "main": "Sevillanas",
+     "p": 0.00066
     },
     {
-     "name": "Jota",
-     "tier": "niche"
+     "main": "Jota",
+     "p": 0.00057
     },
     {
-     "name": "Paso doble",
-     "tier": "niche"
+     "main": "Paso doble",
+     "p": 0.0005
     },
     {
-     "name": "Huapango",
-     "tier": "niche"
+     "main": "Huapango",
+     "p": 0.00043
     },
     {
-     "name": "Banda",
-     "tier": "niche"
+     "main": "Banda",
+     "p": 0.00038
     },
     {
-     "name": "Corrido",
-     "tier": "niche"
+     "main": "Corrido",
+     "p": 0.00033
     },
     {
-     "name": "Zapateado",
-     "tier": "niche"
+     "main": "Zapateado",
+     "p": 0.00029
     },
     {
-     "name": "Danzón",
-     "tier": "niche"
+     "main": "Danzón",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -4791,117 +4791,117 @@
    "topic": "Culture: Geography",
    "answers": [
     {
-     "name": "Machu Picchu",
-     "tier": "broad"
+     "main": "Machu Picchu",
+     "p": 0.19
     },
     {
-     "name": "Chichén Itzá",
-     "tier": "broad"
+     "main": "Chichén Itzá",
+     "p": 0.17
     },
     {
-     "name": "Sagrada Familia",
-     "tier": "broad"
+     "main": "Sagrada Familia",
+     "p": 0.14
     },
     {
-     "name": "Alhambra",
-     "tier": "broad"
+     "main": "Alhambra",
+     "p": 0.12
     },
     {
-     "name": "Teotihuacán",
-     "tier": "medium"
+     "main": "Teotihuacán",
+     "p": 0.046
     },
     {
-     "name": "Prado Museum",
-     "tier": "medium",
+     "main": "Prado Museum",
      "aliases": [
       "Museo del Prado"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Angel Falls",
-     "tier": "medium",
+     "main": "Angel Falls",
      "aliases": [
       "Salto Ángel"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Galápagos Islands",
-     "tier": "medium"
+     "main": "Galápagos Islands",
+     "p": 0.033
     },
     {
-     "name": "Easter Island",
-     "tier": "medium",
+     "main": "Easter Island",
      "aliases": [
       "Isla de Pascua"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Panama Canal",
-     "tier": "medium"
+     "main": "Panama Canal",
+     "p": 0.026
     },
     {
-     "name": "Park Güell",
-     "tier": "niche"
+     "main": "Park Güell",
+     "p": 0.0023
     },
     {
-     "name": "Plaza Mayor",
-     "tier": "niche"
+     "main": "Plaza Mayor",
+     "p": 0.002
     },
     {
-     "name": "Iguazú Falls",
-     "tier": "niche"
+     "main": "Iguazú Falls",
+     "p": 0.0017
     },
     {
-     "name": "Atacama Desert",
-     "tier": "niche"
+     "main": "Atacama Desert",
+     "p": 0.0015
     },
     {
-     "name": "Patagonia",
-     "tier": "niche"
+     "main": "Patagonia",
+     "p": 0.0013
     },
     {
-     "name": "Tikal",
-     "tier": "niche"
+     "main": "Tikal",
+     "p": 0.0012
     },
     {
-     "name": "Lake Titicaca",
-     "tier": "niche"
+     "main": "Lake Titicaca",
+     "p": 0.001
     },
     {
-     "name": "Salar de Uyuni",
-     "tier": "niche"
+     "main": "Salar de Uyuni",
+     "p": 0.00087
     },
     {
-     "name": "Torres del Paine",
-     "tier": "niche"
+     "main": "Torres del Paine",
+     "p": 0.00076
     },
     {
-     "name": "El Escorial",
-     "tier": "niche"
+     "main": "El Escorial",
+     "p": 0.00066
     },
     {
-     "name": "Mezquita of Córdoba",
-     "tier": "niche"
+     "main": "Mezquita of Córdoba",
+     "p": 0.00057
     },
     {
-     "name": "Palenque",
-     "tier": "niche"
+     "main": "Palenque",
+     "p": 0.0005
     },
     {
-     "name": "Zócalo",
-     "tier": "niche"
+     "main": "Zócalo",
+     "p": 0.00043
     },
     {
-     "name": "El Morro",
-     "tier": "niche"
+     "main": "El Morro",
+     "p": 0.00038
     },
     {
-     "name": "Perito Moreno Glacier",
-     "tier": "niche"
+     "main": "Perito Moreno Glacier",
+     "p": 0.00033
     },
     {
-     "name": "Guggenheim Bilbao",
-     "tier": "niche"
+     "main": "Guggenheim Bilbao",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -4915,116 +4915,116 @@
    "topic": "Vocabulary: Emotions",
    "answers": [
     {
-     "name": "Feliz",
-     "tier": "broad"
+     "main": "Feliz",
+     "p": 0.17
     },
     {
-     "name": "Triste",
-     "tier": "broad"
+     "main": "Triste",
+     "p": 0.14
     },
     {
-     "name": "Enojado",
-     "tier": "broad"
+     "main": "Enojado",
+     "p": 0.12
     },
     {
-     "name": "Cansado",
-     "tier": "broad"
+     "main": "Cansado",
+     "p": 0.11
     },
     {
-     "name": "Contento",
-     "tier": "broad"
+     "main": "Contento",
+     "p": 0.091
     },
     {
-     "name": "Nervioso",
-     "tier": "medium"
+     "main": "Nervioso",
+     "p": 0.04
     },
     {
-     "name": "Preocupado",
-     "tier": "medium"
+     "main": "Preocupado",
+     "p": 0.036
     },
     {
-     "name": "Aburrido",
-     "tier": "medium"
+     "main": "Aburrido",
+     "p": 0.032
     },
     {
-     "name": "Emocionado",
-     "tier": "medium"
+     "main": "Emocionado",
+     "p": 0.028
     },
     {
-     "name": "Tranquilo",
-     "tier": "medium"
+     "main": "Tranquilo",
+     "p": 0.025
     },
     {
-     "name": "Celoso",
-     "tier": "medium"
+     "main": "Celoso",
+     "p": 0.022
     },
     {
-     "name": "Enfermo",
-     "tier": "medium"
+     "main": "Enfermo",
+     "p": 0.02
     },
     {
-     "name": "Avergonzado",
-     "tier": "niche"
+     "main": "Avergonzado",
+     "p": 0.002
     },
     {
-     "name": "Asustado",
-     "tier": "niche"
+     "main": "Asustado",
+     "p": 0.0017
     },
     {
-     "name": "Orgulloso",
-     "tier": "niche"
+     "main": "Orgulloso",
+     "p": 0.0015
     },
     {
-     "name": "Sorprendido",
-     "tier": "niche"
+     "main": "Sorprendido",
+     "p": 0.0013
     },
     {
-     "name": "Confundido",
-     "tier": "niche"
+     "main": "Confundido",
+     "p": 0.0011
     },
     {
-     "name": "Deprimido",
-     "tier": "niche"
+     "main": "Deprimido",
+     "p": 0.001
     },
     {
-     "name": "Frustrado",
-     "tier": "niche"
+     "main": "Frustrado",
+     "p": 0.00087
     },
     {
-     "name": "Agradecido",
-     "tier": "niche"
+     "main": "Agradecido",
+     "p": 0.00076
     },
     {
-     "name": "Decepcionado",
-     "tier": "niche"
+     "main": "Decepcionado",
+     "p": 0.00066
     },
     {
-     "name": "Ansioso",
-     "tier": "niche"
+     "main": "Ansioso",
+     "p": 0.00057
     },
     {
-     "name": "Alegre",
-     "tier": "niche"
+     "main": "Alegre",
+     "p": 0.0005
     },
     {
-     "name": "Furioso",
-     "tier": "niche"
+     "main": "Furioso",
+     "p": 0.00043
     },
     {
-     "name": "Harto",
-     "tier": "niche"
+     "main": "Harto",
+     "p": 0.00038
     },
     {
-     "name": "Satisfecho",
-     "tier": "niche"
+     "main": "Satisfecho",
+     "p": 0.00033
     },
     {
-     "name": "Ilusionado",
-     "tier": "niche"
+     "main": "Ilusionado",
+     "p": 0.00029
     },
     {
-     "name": "Asombrado",
-     "tier": "niche"
+     "main": "Asombrado",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -5038,123 +5038,123 @@
    "topic": "Vocabulary: Technology",
    "answers": [
     {
-     "name": "Teléfono",
-     "tier": "broad",
+     "main": "Teléfono",
      "aliases": [
       "celular"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Computadora",
-     "tier": "broad"
+     "main": "Computadora",
+     "p": 0.14
     },
     {
-     "name": "Internet",
-     "tier": "broad"
+     "main": "Internet",
+     "p": 0.12
     },
     {
-     "name": "Televisión",
-     "tier": "broad"
+     "main": "Televisión",
+     "p": 0.11
     },
     {
-     "name": "Correo electrónico",
-     "tier": "broad"
+     "main": "Correo electrónico",
+     "p": 0.091
     },
     {
-     "name": "Pantalla",
-     "tier": "medium"
+     "main": "Pantalla",
+     "p": 0.04
     },
     {
-     "name": "Teclado",
-     "tier": "medium"
+     "main": "Teclado",
+     "p": 0.036
     },
     {
-     "name": "Ratón",
-     "tier": "medium"
+     "main": "Ratón",
+     "p": 0.032
     },
     {
-     "name": "Contraseña",
-     "tier": "medium"
+     "main": "Contraseña",
+     "p": 0.028
     },
     {
-     "name": "Aplicación",
-     "tier": "medium"
+     "main": "Aplicación",
+     "p": 0.025
     },
     {
-     "name": "Red social",
-     "tier": "medium"
+     "main": "Red social",
+     "p": 0.022
     },
     {
-     "name": "Mensaje de texto",
-     "tier": "medium"
+     "main": "Mensaje de texto",
+     "p": 0.02
     },
     {
-     "name": "Impresora",
-     "tier": "niche"
+     "main": "Impresora",
+     "p": 0.002
     },
     {
-     "name": "Cargador",
-     "tier": "niche"
+     "main": "Cargador",
+     "p": 0.0017
     },
     {
-     "name": "Archivo",
-     "tier": "niche"
+     "main": "Archivo",
+     "p": 0.0015
     },
     {
-     "name": "Descargar",
-     "tier": "niche"
+     "main": "Descargar",
+     "p": 0.0013
     },
     {
-     "name": "Subir",
-     "tier": "niche"
+     "main": "Subir",
+     "p": 0.0011
     },
     {
-     "name": "Guardar",
-     "tier": "niche"
+     "main": "Guardar",
+     "p": 0.001
     },
     {
-     "name": "Navegador",
-     "tier": "niche"
+     "main": "Navegador",
+     "p": 0.00087
     },
     {
-     "name": "Página web",
-     "tier": "niche"
+     "main": "Página web",
+     "p": 0.00076
     },
     {
-     "name": "Enlace",
-     "tier": "niche"
+     "main": "Enlace",
+     "p": 0.00066
     },
     {
-     "name": "Auriculares",
-     "tier": "niche"
+     "main": "Auriculares",
+     "p": 0.00057
     },
     {
-     "name": "Altavoz",
-     "tier": "niche"
+     "main": "Altavoz",
+     "p": 0.0005
     },
     {
-     "name": "Batería",
-     "tier": "niche"
+     "main": "Batería",
+     "p": 0.00043
     },
     {
-     "name": "Videojuego",
-     "tier": "niche"
+     "main": "Videojuego",
+     "p": 0.00038
     },
     {
-     "name": "Inteligencia artificial",
-     "tier": "niche"
+     "main": "Inteligencia artificial",
+     "p": 0.00033
     },
     {
-     "name": "Usuario",
-     "tier": "niche"
+     "main": "Usuario",
+     "p": 0.00029
     },
     {
-     "name": "Bloguero",
-     "tier": "niche"
+     "main": "Bloguero",
+     "p": 0.00025
     },
     {
-     "name": "Wifi",
-     "tier": "niche"
+     "main": "Wifi",
+     "p": 0.00022
     }
    ],
    "decoys": [
@@ -5168,128 +5168,128 @@
    "topic": "Vocabulary: Environment",
    "answers": [
     {
-     "name": "Árbol",
-     "tier": "broad"
+     "main": "Árbol",
+     "p": 0.15
     },
     {
-     "name": "Flor",
-     "tier": "broad"
+     "main": "Flor",
+     "p": 0.13
     },
     {
-     "name": "Río",
-     "tier": "broad"
+     "main": "Río",
+     "p": 0.11
     },
     {
-     "name": "Mar",
-     "tier": "broad"
+     "main": "Mar",
+     "p": 0.096
     },
     {
-     "name": "Montaña",
-     "tier": "broad"
+     "main": "Montaña",
+     "p": 0.082
     },
     {
-     "name": "Bosque",
-     "tier": "broad"
+     "main": "Bosque",
+     "p": 0.071
     },
     {
-     "name": "Contaminación",
-     "tier": "medium"
+     "main": "Contaminación",
+     "p": 0.036
     },
     {
-     "name": "Reciclar",
-     "tier": "medium"
+     "main": "Reciclar",
+     "p": 0.032
     },
     {
-     "name": "Medio ambiente",
-     "tier": "medium"
+     "main": "Medio ambiente",
+     "p": 0.029
     },
     {
-     "name": "Selva",
-     "tier": "medium"
+     "main": "Selva",
+     "p": 0.025
     },
     {
-     "name": "Desierto",
-     "tier": "medium"
+     "main": "Desierto",
+     "p": 0.023
     },
     {
-     "name": "Lago",
-     "tier": "medium"
+     "main": "Lago",
+     "p": 0.02
     },
     {
-     "name": "Playa",
-     "tier": "medium"
+     "main": "Playa",
+     "p": 0.018
     },
     {
-     "name": "Isla",
-     "tier": "medium"
+     "main": "Isla",
+     "p": 0.016
     },
     {
-     "name": "Calentamiento global",
-     "tier": "niche"
+     "main": "Calentamiento global",
+     "p": 0.0018
     },
     {
-     "name": "Cambio climático",
-     "tier": "niche"
+     "main": "Cambio climático",
+     "p": 0.0016
     },
     {
-     "name": "Deforestación",
-     "tier": "niche"
+     "main": "Deforestación",
+     "p": 0.0014
     },
     {
-     "name": "Energía solar",
-     "tier": "niche"
+     "main": "Energía solar",
+     "p": 0.0012
     },
     {
-     "name": "Basura",
-     "tier": "niche"
+     "main": "Basura",
+     "p": 0.001
     },
     {
-     "name": "Especies en peligro de extinción",
-     "tier": "niche"
+     "main": "Especies en peligro de extinción",
+     "p": 0.0009
     },
     {
-     "name": "Capa de ozono",
-     "tier": "niche"
+     "main": "Capa de ozono",
+     "p": 0.00078
     },
     {
-     "name": "Sequía",
-     "tier": "niche"
+     "main": "Sequía",
+     "p": 0.00068
     },
     {
-     "name": "Volcán",
-     "tier": "niche"
+     "main": "Volcán",
+     "p": 0.00059
     },
     {
-     "name": "Valle",
-     "tier": "niche"
+     "main": "Valle",
+     "p": 0.00051
     },
     {
-     "name": "Costa",
-     "tier": "niche"
+     "main": "Costa",
+     "p": 0.00045
     },
     {
-     "name": "Cascada",
-     "tier": "niche"
+     "main": "Cascada",
+     "p": 0.00039
     },
     {
-     "name": "Reciclaje",
-     "tier": "niche"
+     "main": "Reciclaje",
+     "p": 0.00034
     },
     {
-     "name": "Conservación",
-     "tier": "niche"
+     "main": "Conservación",
+     "p": 0.00029
     },
     {
-     "name": "Ecosistema",
-     "tier": "niche"
+     "main": "Ecosistema",
+     "p": 0.00026
     },
     {
-     "name": "Energía renovable",
-     "tier": "niche"
+     "main": "Energía renovable",
+     "p": 0.00022
     },
     {
-     "name": "Huella de carbono",
-     "tier": "niche"
+     "main": "Huella de carbono",
+     "p": 0.00019
     }
    ],
    "decoys": [
@@ -5303,128 +5303,128 @@
    "topic": "Vocabulary: Health",
    "answers": [
     {
-     "name": "Médico",
-     "tier": "broad"
+     "main": "Médico",
+     "p": 0.16
     },
     {
-     "name": "Hospital",
-     "tier": "broad"
+     "main": "Hospital",
+     "p": 0.14
     },
     {
-     "name": "Enfermo",
-     "tier": "broad"
+     "main": "Enfermo",
+     "p": 0.12
     },
     {
-     "name": "Medicina",
-     "tier": "broad"
+     "main": "Medicina",
+     "p": 0.1
     },
     {
-     "name": "Dolor",
-     "tier": "broad"
+     "main": "Dolor",
+     "p": 0.09
     },
     {
-     "name": "Fiebre",
-     "tier": "medium"
+     "main": "Fiebre",
+     "p": 0.039
     },
     {
-     "name": "Gripe",
-     "tier": "medium"
+     "main": "Gripe",
+     "p": 0.035
     },
     {
-     "name": "Resfriado",
-     "tier": "medium"
+     "main": "Resfriado",
+     "p": 0.031
     },
     {
-     "name": "Receta",
-     "tier": "medium"
+     "main": "Receta",
+     "p": 0.028
     },
     {
-     "name": "Pastilla",
-     "tier": "medium"
+     "main": "Pastilla",
+     "p": 0.025
     },
     {
-     "name": "Farmacia",
-     "tier": "medium"
+     "main": "Farmacia",
+     "p": 0.022
     },
     {
-     "name": "Tos",
-     "tier": "medium"
+     "main": "Tos",
+     "p": 0.02
     },
     {
-     "name": "Alergia",
-     "tier": "medium"
+     "main": "Alergia",
+     "p": 0.017
     },
     {
-     "name": "Inyección",
-     "tier": "niche"
+     "main": "Inyección",
+     "p": 0.002
     },
     {
-     "name": "Vacuna",
-     "tier": "niche"
+     "main": "Vacuna",
+     "p": 0.0017
     },
     {
-     "name": "Termómetro",
-     "tier": "niche"
+     "main": "Termómetro",
+     "p": 0.0015
     },
     {
-     "name": "Radiografía",
-     "tier": "niche"
+     "main": "Radiografía",
+     "p": 0.0013
     },
     {
-     "name": "Sala de emergencias",
-     "tier": "niche"
+     "main": "Sala de emergencias",
+     "p": 0.0011
     },
     {
-     "name": "Ambulancia",
-     "tier": "niche"
+     "main": "Ambulancia",
+     "p": 0.00098
     },
     {
-     "name": "Venda",
-     "tier": "niche"
+     "main": "Venda",
+     "p": 0.00085
     },
     {
-     "name": "Yeso",
-     "tier": "niche"
+     "main": "Yeso",
+     "p": 0.00074
     },
     {
-     "name": "Estornudar",
-     "tier": "niche"
+     "main": "Estornudar",
+     "p": 0.00064
     },
     {
-     "name": "Toser",
-     "tier": "niche"
+     "main": "Toser",
+     "p": 0.00056
     },
     {
-     "name": "Mareado",
-     "tier": "niche"
+     "main": "Mareado",
+     "p": 0.00049
     },
     {
-     "name": "Náuseas",
-     "tier": "niche"
+     "main": "Náuseas",
+     "p": 0.00042
     },
     {
-     "name": "Herida",
-     "tier": "niche"
+     "main": "Herida",
+     "p": 0.00037
     },
     {
-     "name": "Fractura",
-     "tier": "niche"
+     "main": "Fractura",
+     "p": 0.00032
     },
     {
-     "name": "Jarabe",
-     "tier": "niche"
+     "main": "Jarabe",
+     "p": 0.00028
     },
     {
-     "name": "Cita médica",
-     "tier": "niche"
+     "main": "Cita médica",
+     "p": 0.00024
     },
     {
-     "name": "Enfermera",
-     "tier": "niche"
+     "main": "Enfermera",
+     "p": 0.00021
     },
     {
-     "name": "Síntoma",
-     "tier": "niche"
+     "main": "Síntoma",
+     "p": 0.00018
     }
    ],
    "decoys": [
@@ -5438,116 +5438,116 @@
    "topic": "Vocabulary: Cognates",
    "answers": [
     {
-     "name": "Embarazada",
-     "tier": "broad"
+     "main": "Embarazada",
+     "p": 0.19
     },
     {
-     "name": "Éxito",
-     "tier": "broad"
+     "main": "Éxito",
+     "p": 0.16
     },
     {
-     "name": "Carpeta",
-     "tier": "broad"
+     "main": "Carpeta",
+     "p": 0.14
     },
     {
-     "name": "Librería",
-     "tier": "broad"
+     "main": "Librería",
+     "p": 0.12
     },
     {
-     "name": "Sopa",
-     "tier": "medium"
+     "main": "Sopa",
+     "p": 0.045
     },
     {
-     "name": "Ropa",
-     "tier": "medium"
+     "main": "Ropa",
+     "p": 0.04
     },
     {
-     "name": "Asistir",
-     "tier": "medium"
+     "main": "Asistir",
+     "p": 0.036
     },
     {
-     "name": "Realizar",
-     "tier": "medium"
+     "main": "Realizar",
+     "p": 0.032
     },
     {
-     "name": "Constipado",
-     "tier": "medium"
+     "main": "Constipado",
+     "p": 0.028
     },
     {
-     "name": "Actual",
-     "tier": "medium"
+     "main": "Actual",
+     "p": 0.025
     },
     {
-     "name": "Largo",
-     "tier": "medium"
+     "main": "Largo",
+     "p": 0.022
     },
     {
-     "name": "Recordar",
-     "tier": "niche"
+     "main": "Recordar",
+     "p": 0.0022
     },
     {
-     "name": "Sensible",
-     "tier": "niche"
+     "main": "Sensible",
+     "p": 0.002
     },
     {
-     "name": "Molestar",
-     "tier": "niche"
+     "main": "Molestar",
+     "p": 0.0017
     },
     {
-     "name": "Colegio",
-     "tier": "niche"
+     "main": "Colegio",
+     "p": 0.0015
     },
     {
-     "name": "Pariente",
-     "tier": "niche"
+     "main": "Pariente",
+     "p": 0.0013
     },
     {
-     "name": "Fábrica",
-     "tier": "niche"
+     "main": "Fábrica",
+     "p": 0.0011
     },
     {
-     "name": "Bizarro",
-     "tier": "niche"
+     "main": "Bizarro",
+     "p": 0.00098
     },
     {
-     "name": "Contestar",
-     "tier": "niche"
+     "main": "Contestar",
+     "p": 0.00085
     },
     {
-     "name": "Decepción",
-     "tier": "niche"
+     "main": "Decepción",
+     "p": 0.00074
     },
     {
-     "name": "Introducir",
-     "tier": "niche"
+     "main": "Introducir",
+     "p": 0.00064
     },
     {
-     "name": "Lectura",
-     "tier": "niche"
+     "main": "Lectura",
+     "p": 0.00056
     },
     {
-     "name": "Suceso",
-     "tier": "niche"
+     "main": "Suceso",
+     "p": 0.00049
     },
     {
-     "name": "Vaso",
-     "tier": "niche"
+     "main": "Vaso",
+     "p": 0.00042
     },
     {
-     "name": "Codo",
-     "tier": "niche"
+     "main": "Codo",
+     "p": 0.00037
     },
     {
-     "name": "Firma",
-     "tier": "niche"
+     "main": "Firma",
+     "p": 0.00032
     },
     {
-     "name": "Dormitorio",
-     "tier": "niche"
+     "main": "Dormitorio",
+     "p": 0.00028
     },
     {
-     "name": "Campo",
-     "tier": "niche"
+     "main": "Campo",
+     "p": 0.00024
     }
    ],
    "decoys": [
@@ -5561,120 +5561,120 @@
    "topic": "Vocabulary: Shopping",
    "answers": [
     {
-     "name": "Dinero",
-     "tier": "broad"
+     "main": "Dinero",
+     "p": 0.15
     },
     {
-     "name": "Precio",
-     "tier": "broad"
+     "main": "Precio",
+     "p": 0.13
     },
     {
-     "name": "Tienda",
-     "tier": "broad"
+     "main": "Tienda",
+     "p": 0.11
     },
     {
-     "name": "Comprar",
-     "tier": "broad"
+     "main": "Comprar",
+     "p": 0.097
     },
     {
-     "name": "Barato",
-     "tier": "broad"
+     "main": "Barato",
+     "p": 0.084
     },
     {
-     "name": "Caro",
-     "tier": "broad"
+     "main": "Caro",
+     "p": 0.072
     },
     {
-     "name": "Rebajas",
-     "tier": "medium"
+     "main": "Rebajas",
+     "p": 0.037
     },
     {
-     "name": "Descuento",
-     "tier": "medium"
+     "main": "Descuento",
+     "p": 0.033
     },
     {
-     "name": "Tarjeta de crédito",
-     "tier": "medium"
+     "main": "Tarjeta de crédito",
+     "p": 0.029
     },
     {
-     "name": "Efectivo",
-     "tier": "medium"
+     "main": "Efectivo",
+     "p": 0.026
     },
     {
-     "name": "Cajero",
-     "tier": "medium"
+     "main": "Cajero",
+     "p": 0.023
     },
     {
-     "name": "Recibo",
-     "tier": "medium"
+     "main": "Recibo",
+     "p": 0.021
     },
     {
-     "name": "Talla",
-     "tier": "medium"
+     "main": "Talla",
+     "p": 0.018
     },
     {
-     "name": "Probador",
-     "tier": "niche"
+     "main": "Probador",
+     "p": 0.0018
     },
     {
-     "name": "Vendedor",
-     "tier": "niche"
+     "main": "Vendedor",
+     "p": 0.0016
     },
     {
-     "name": "Dependiente",
-     "tier": "niche"
+     "main": "Dependiente",
+     "p": 0.0014
     },
     {
-     "name": "Centro comercial",
-     "tier": "niche"
+     "main": "Centro comercial",
+     "p": 0.0012
     },
     {
-     "name": "Escaparate",
-     "tier": "niche"
+     "main": "Escaparate",
+     "p": 0.0011
     },
     {
-     "name": "Regatear",
-     "tier": "niche"
+     "main": "Regatear",
+     "p": 0.00092
     },
     {
-     "name": "Ganga",
-     "tier": "niche"
+     "main": "Ganga",
+     "p": 0.0008
     },
     {
-     "name": "Oferta",
-     "tier": "niche"
+     "main": "Oferta",
+     "p": 0.00069
     },
     {
-     "name": "Cambio",
-     "tier": "niche"
+     "main": "Cambio",
+     "p": 0.0006
     },
     {
-     "name": "Devolver",
-     "tier": "niche"
+     "main": "Devolver",
+     "p": 0.00052
     },
     {
-     "name": "Pagar a plazos",
-     "tier": "niche"
+     "main": "Pagar a plazos",
+     "p": 0.00046
     },
     {
-     "name": "Cartera",
-     "tier": "niche"
+     "main": "Cartera",
+     "p": 0.0004
     },
     {
-     "name": "Monedero",
-     "tier": "niche"
+     "main": "Monedero",
+     "p": 0.00035
     },
     {
-     "name": "Caja",
-     "tier": "niche"
+     "main": "Caja",
+     "p": 0.0003
     },
     {
-     "name": "Bolsa",
-     "tier": "niche"
+     "main": "Bolsa",
+     "p": 0.00026
     },
     {
-     "name": "Cuenta",
-     "tier": "niche"
+     "main": "Cuenta",
+     "p": 0.00023
     }
    ],
    "decoys": [
@@ -5688,116 +5688,116 @@
    "topic": "Grammar: Connectors",
    "answers": [
     {
-     "name": "Y",
-     "tier": "broad"
+     "main": "Y",
+     "p": 0.17
     },
     {
-     "name": "Pero",
-     "tier": "broad"
+     "main": "Pero",
+     "p": 0.14
     },
     {
-     "name": "O",
-     "tier": "broad"
+     "main": "O",
+     "p": 0.12
     },
     {
-     "name": "Porque",
-     "tier": "broad"
+     "main": "Porque",
+     "p": 0.11
     },
     {
-     "name": "También",
-     "tier": "broad"
+     "main": "También",
+     "p": 0.091
     },
     {
-     "name": "Sin embargo",
-     "tier": "medium"
+     "main": "Sin embargo",
+     "p": 0.04
     },
     {
-     "name": "Además",
-     "tier": "medium"
+     "main": "Además",
+     "p": 0.036
     },
     {
-     "name": "Entonces",
-     "tier": "medium"
+     "main": "Entonces",
+     "p": 0.032
     },
     {
-     "name": "Por eso",
-     "tier": "medium"
+     "main": "Por eso",
+     "p": 0.028
     },
     {
-     "name": "Aunque",
-     "tier": "medium"
+     "main": "Aunque",
+     "p": 0.025
     },
     {
-     "name": "Luego",
-     "tier": "medium"
+     "main": "Luego",
+     "p": 0.022
     },
     {
-     "name": "Después",
-     "tier": "medium"
+     "main": "Después",
+     "p": 0.02
     },
     {
-     "name": "Por lo tanto",
-     "tier": "niche"
+     "main": "Por lo tanto",
+     "p": 0.002
     },
     {
-     "name": "No obstante",
-     "tier": "niche"
+     "main": "No obstante",
+     "p": 0.0017
     },
     {
-     "name": "Mientras",
-     "tier": "niche"
+     "main": "Mientras",
+     "p": 0.0015
     },
     {
-     "name": "Primero",
-     "tier": "niche"
+     "main": "Primero",
+     "p": 0.0013
     },
     {
-     "name": "Finalmente",
-     "tier": "niche"
+     "main": "Finalmente",
+     "p": 0.0011
     },
     {
-     "name": "Por fin",
-     "tier": "niche"
+     "main": "Por fin",
+     "p": 0.001
     },
     {
-     "name": "Es decir",
-     "tier": "niche"
+     "main": "Es decir",
+     "p": 0.00087
     },
     {
-     "name": "En cambio",
-     "tier": "niche"
+     "main": "En cambio",
+     "p": 0.00076
     },
     {
-     "name": "Por otro lado",
-     "tier": "niche"
+     "main": "Por otro lado",
+     "p": 0.00066
     },
     {
-     "name": "Así que",
-     "tier": "niche"
+     "main": "Así que",
+     "p": 0.00057
     },
     {
-     "name": "Sino",
-     "tier": "niche"
+     "main": "Sino",
+     "p": 0.0005
     },
     {
-     "name": "Ya que",
-     "tier": "niche"
+     "main": "Ya que",
+     "p": 0.00043
     },
     {
-     "name": "Puesto que",
-     "tier": "niche"
+     "main": "Puesto que",
+     "p": 0.00038
     },
     {
-     "name": "En resumen",
-     "tier": "niche"
+     "main": "En resumen",
+     "p": 0.00033
     },
     {
-     "name": "A pesar de",
-     "tier": "niche"
+     "main": "A pesar de",
+     "p": 0.00029
     },
     {
-     "name": "De hecho",
-     "tier": "niche"
+     "main": "De hecho",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -5811,120 +5811,120 @@
    "topic": "Vocabulary: Food",
    "answers": [
     {
-     "name": "Desayuno",
-     "tier": "broad"
+     "main": "Desayuno",
+     "p": 0.15
     },
     {
-     "name": "Almuerzo",
-     "tier": "broad"
+     "main": "Almuerzo",
+     "p": 0.13
     },
     {
-     "name": "Cena",
-     "tier": "broad"
+     "main": "Cena",
+     "p": 0.11
     },
     {
-     "name": "Plato",
-     "tier": "broad"
+     "main": "Plato",
+     "p": 0.097
     },
     {
-     "name": "Vaso",
-     "tier": "broad"
+     "main": "Vaso",
+     "p": 0.084
     },
     {
-     "name": "Tenedor",
-     "tier": "broad"
+     "main": "Tenedor",
+     "p": 0.072
     },
     {
-     "name": "Cuchara",
-     "tier": "medium"
+     "main": "Cuchara",
+     "p": 0.037
     },
     {
-     "name": "Cuchillo",
-     "tier": "medium"
+     "main": "Cuchillo",
+     "p": 0.033
     },
     {
-     "name": "Servilleta",
-     "tier": "medium"
+     "main": "Servilleta",
+     "p": 0.029
     },
     {
-     "name": "Taza",
-     "tier": "medium"
+     "main": "Taza",
+     "p": 0.026
     },
     {
-     "name": "Mantel",
-     "tier": "medium"
+     "main": "Mantel",
+     "p": 0.023
     },
     {
-     "name": "Merienda",
-     "tier": "medium"
+     "main": "Merienda",
+     "p": 0.021
     },
     {
-     "name": "Postre",
-     "tier": "medium"
+     "main": "Postre",
+     "p": 0.018
     },
     {
-     "name": "Copa",
-     "tier": "niche"
+     "main": "Copa",
+     "p": 0.0018
     },
     {
-     "name": "Platillo",
-     "tier": "niche"
+     "main": "Platillo",
+     "p": 0.0016
     },
     {
-     "name": "Bandeja",
-     "tier": "niche"
+     "main": "Bandeja",
+     "p": 0.0014
     },
     {
-     "name": "Salero",
-     "tier": "niche"
+     "main": "Salero",
+     "p": 0.0012
     },
     {
-     "name": "Pimentero",
-     "tier": "niche"
+     "main": "Pimentero",
+     "p": 0.0011
     },
     {
-     "name": "Jarra",
-     "tier": "niche"
+     "main": "Jarra",
+     "p": 0.00092
     },
     {
-     "name": "Cucharita",
-     "tier": "niche"
+     "main": "Cucharita",
+     "p": 0.0008
     },
     {
-     "name": "Aperitivo",
-     "tier": "niche"
+     "main": "Aperitivo",
+     "p": 0.00069
     },
     {
-     "name": "Tapas",
-     "tier": "niche"
+     "main": "Tapas",
+     "p": 0.0006
     },
     {
-     "name": "Entremés",
-     "tier": "niche"
+     "main": "Entremés",
+     "p": 0.00052
     },
     {
-     "name": "Sobremesa",
-     "tier": "niche"
+     "main": "Sobremesa",
+     "p": 0.00046
     },
     {
-     "name": "Propina",
-     "tier": "niche"
+     "main": "Propina",
+     "p": 0.0004
     },
     {
-     "name": "La cuenta",
-     "tier": "niche"
+     "main": "La cuenta",
+     "p": 0.00035
     },
     {
-     "name": "Menú del día",
-     "tier": "niche"
+     "main": "Menú del día",
+     "p": 0.0003
     },
     {
-     "name": "Primer plato",
-     "tier": "niche"
+     "main": "Primer plato",
+     "p": 0.00026
     },
     {
-     "name": "Segundo plato",
-     "tier": "niche"
+     "main": "Segundo plato",
+     "p": 0.00023
     }
    ],
    "decoys": [
@@ -5938,116 +5938,116 @@
    "topic": "Grammar: Terms",
    "answers": [
     {
-     "name": "Verbo",
-     "tier": "broad"
+     "main": "Verbo",
+     "p": 0.17
     },
     {
-     "name": "Sustantivo",
-     "tier": "broad"
+     "main": "Sustantivo",
+     "p": 0.14
     },
     {
-     "name": "Adjetivo",
-     "tier": "broad"
+     "main": "Adjetivo",
+     "p": 0.12
     },
     {
-     "name": "Artículo",
-     "tier": "broad"
+     "main": "Artículo",
+     "p": 0.11
     },
     {
-     "name": "Pronombre",
-     "tier": "broad"
+     "main": "Pronombre",
+     "p": 0.091
     },
     {
-     "name": "Adverbio",
-     "tier": "medium"
+     "main": "Adverbio",
+     "p": 0.04
     },
     {
-     "name": "Preposición",
-     "tier": "medium"
+     "main": "Preposición",
+     "p": 0.036
     },
     {
-     "name": "Conjunción",
-     "tier": "medium"
+     "main": "Conjunción",
+     "p": 0.032
     },
     {
-     "name": "Sujeto",
-     "tier": "medium"
+     "main": "Sujeto",
+     "p": 0.028
     },
     {
-     "name": "Conjugación",
-     "tier": "medium"
+     "main": "Conjugación",
+     "p": 0.025
     },
     {
-     "name": "Acento",
-     "tier": "medium"
+     "main": "Acento",
+     "p": 0.022
     },
     {
-     "name": "Infinitivo",
-     "tier": "medium"
+     "main": "Infinitivo",
+     "p": 0.02
     },
     {
-     "name": "Complemento directo",
-     "tier": "niche"
+     "main": "Complemento directo",
+     "p": 0.002
     },
     {
-     "name": "Complemento indirecto",
-     "tier": "niche"
+     "main": "Complemento indirecto",
+     "p": 0.0017
     },
     {
-     "name": "Gerundio",
-     "tier": "niche"
+     "main": "Gerundio",
+     "p": 0.0015
     },
     {
-     "name": "Participio pasado",
-     "tier": "niche"
+     "main": "Participio pasado",
+     "p": 0.0013
     },
     {
-     "name": "Tilde",
-     "tier": "niche"
+     "main": "Tilde",
+     "p": 0.0011
     },
     {
-     "name": "Diéresis",
-     "tier": "niche"
+     "main": "Diéresis",
+     "p": 0.001
     },
     {
-     "name": "Concordancia",
-     "tier": "niche"
+     "main": "Concordancia",
+     "p": 0.00087
     },
     {
-     "name": "Género",
-     "tier": "niche"
+     "main": "Género",
+     "p": 0.00076
     },
     {
-     "name": "Número",
-     "tier": "niche"
+     "main": "Número",
+     "p": 0.00066
     },
     {
-     "name": "Raíz",
-     "tier": "niche"
+     "main": "Raíz",
+     "p": 0.00057
     },
     {
-     "name": "Terminación",
-     "tier": "niche"
+     "main": "Terminación",
+     "p": 0.0005
     },
     {
-     "name": "Sílaba",
-     "tier": "niche"
+     "main": "Sílaba",
+     "p": 0.00043
     },
     {
-     "name": "Interjección",
-     "tier": "niche"
+     "main": "Interjección",
+     "p": 0.00038
     },
     {
-     "name": "Voz pasiva",
-     "tier": "niche"
+     "main": "Voz pasiva",
+     "p": 0.00033
     },
     {
-     "name": "Oración subordinada",
-     "tier": "niche"
+     "main": "Oración subordinada",
+     "p": 0.00029
     },
     {
-     "name": "Cláusula",
-     "tier": "niche"
+     "main": "Cláusula",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -6061,108 +6061,108 @@
    "topic": "Culture: Traditions",
    "answers": [
     {
-     "name": "Cumpleaños",
-     "tier": "broad"
+     "main": "Cumpleaños",
+     "p": 0.17
     },
     {
-     "name": "Boda",
-     "tier": "broad"
+     "main": "Boda",
+     "p": 0.15
     },
     {
-     "name": "Navidad",
-     "tier": "broad"
+     "main": "Navidad",
+     "p": 0.13
     },
     {
-     "name": "Fiesta",
-     "tier": "broad"
+     "main": "Fiesta",
+     "p": 0.11
     },
     {
-     "name": "Quinceañera",
-     "tier": "broad"
+     "main": "Quinceañera",
+     "p": 0.094
     },
     {
-     "name": "Bautizo",
-     "tier": "medium"
+     "main": "Bautizo",
+     "p": 0.041
     },
     {
-     "name": "Graduación",
-     "tier": "medium"
+     "main": "Graduación",
+     "p": 0.037
     },
     {
-     "name": "Aniversario",
-     "tier": "medium"
+     "main": "Aniversario",
+     "p": 0.033
     },
     {
-     "name": "Primera comunión",
-     "tier": "medium"
+     "main": "Primera comunión",
+     "p": 0.029
     },
     {
-     "name": "Santo",
-     "tier": "medium"
+     "main": "Santo",
+     "p": 0.026
     },
     {
-     "name": "Año Nuevo",
-     "tier": "medium"
+     "main": "Año Nuevo",
+     "p": 0.023
     },
     {
-     "name": "Compromiso",
-     "tier": "niche"
+     "main": "Compromiso",
+     "p": 0.0021
     },
     {
-     "name": "Luna de miel",
-     "tier": "niche"
+     "main": "Luna de miel",
+     "p": 0.0018
     },
     {
-     "name": "Despedida de soltero",
-     "tier": "niche"
+     "main": "Despedida de soltero",
+     "p": 0.0016
     },
     {
-     "name": "Velorio",
-     "tier": "niche"
+     "main": "Velorio",
+     "p": 0.0014
     },
     {
-     "name": "Funeral",
-     "tier": "niche"
+     "main": "Funeral",
+     "p": 0.0012
     },
     {
-     "name": "Jubilación",
-     "tier": "niche"
+     "main": "Jubilación",
+     "p": 0.001
     },
     {
-     "name": "Baby shower",
-     "tier": "niche"
+     "main": "Baby shower",
+     "p": 0.00089
     },
     {
-     "name": "Piñata",
-     "tier": "niche"
+     "main": "Piñata",
+     "p": 0.00078
     },
     {
-     "name": "Serenata",
-     "tier": "niche"
+     "main": "Serenata",
+     "p": 0.00067
     },
     {
-     "name": "Brindis",
-     "tier": "niche"
+     "main": "Brindis",
+     "p": 0.00059
     },
     {
-     "name": "Día de la Madre",
-     "tier": "niche"
+     "main": "Día de la Madre",
+     "p": 0.00051
     },
     {
-     "name": "Día del Padre",
-     "tier": "niche"
+     "main": "Día del Padre",
+     "p": 0.00044
     },
     {
-     "name": "Nochevieja",
-     "tier": "niche"
+     "main": "Nochevieja",
+     "p": 0.00039
     },
     {
-     "name": "Día del Santo",
-     "tier": "niche"
+     "main": "Día del Santo",
+     "p": 0.00034
     },
     {
-     "name": "Uvas de la suerte",
-     "tier": "niche"
+     "main": "Uvas de la suerte",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -6176,132 +6176,132 @@
    "topic": "Grammar: Adverbs",
    "answers": [
     {
-     "name": "Muy",
-     "tier": "broad"
+     "main": "Muy",
+     "p": 0.15
     },
     {
-     "name": "Bien",
-     "tier": "broad"
+     "main": "Bien",
+     "p": 0.13
     },
     {
-     "name": "Mal",
-     "tier": "broad"
+     "main": "Mal",
+     "p": 0.11
     },
     {
-     "name": "Siempre",
-     "tier": "broad"
+     "main": "Siempre",
+     "p": 0.094
     },
     {
-     "name": "Nunca",
-     "tier": "broad"
+     "main": "Nunca",
+     "p": 0.081
     },
     {
-     "name": "Rápidamente",
-     "tier": "broad"
+     "main": "Rápidamente",
+     "p": 0.069
     },
     {
-     "name": "Ahora",
-     "tier": "medium"
+     "main": "Ahora",
+     "p": 0.035
     },
     {
-     "name": "Aquí",
-     "tier": "medium"
+     "main": "Aquí",
+     "p": 0.032
     },
     {
-     "name": "Allí",
-     "tier": "medium"
+     "main": "Allí",
+     "p": 0.028
     },
     {
-     "name": "Mucho",
-     "tier": "medium"
+     "main": "Mucho",
+     "p": 0.025
     },
     {
-     "name": "Poco",
-     "tier": "medium"
+     "main": "Poco",
+     "p": 0.022
     },
     {
-     "name": "Temprano",
-     "tier": "medium"
+     "main": "Temprano",
+     "p": 0.02
     },
     {
-     "name": "Tarde",
-     "tier": "medium"
+     "main": "Tarde",
+     "p": 0.018
     },
     {
-     "name": "Ya",
-     "tier": "medium"
+     "main": "Ya",
+     "p": 0.016
     },
     {
-     "name": "Todavía",
-     "tier": "medium"
+     "main": "Todavía",
+     "p": 0.014
     },
     {
-     "name": "Jamás",
-     "tier": "niche"
+     "main": "Jamás",
+     "p": 0.0018
     },
     {
-     "name": "Despacio",
-     "tier": "niche"
+     "main": "Despacio",
+     "p": 0.0015
     },
     {
-     "name": "Pronto",
-     "tier": "niche"
+     "main": "Pronto",
+     "p": 0.0013
     },
     {
-     "name": "Apenas",
-     "tier": "niche"
+     "main": "Apenas",
+     "p": 0.0012
     },
     {
-     "name": "Casi",
-     "tier": "niche"
+     "main": "Casi",
+     "p": 0.001
     },
     {
-     "name": "Demasiado",
-     "tier": "niche"
+     "main": "Demasiado",
+     "p": 0.00088
     },
     {
-     "name": "Bastante",
-     "tier": "niche"
+     "main": "Bastante",
+     "p": 0.00077
     },
     {
-     "name": "Lentamente",
-     "tier": "niche"
+     "main": "Lentamente",
+     "p": 0.00067
     },
     {
-     "name": "Fácilmente",
-     "tier": "niche"
+     "main": "Fácilmente",
+     "p": 0.00058
     },
     {
-     "name": "Claramente",
-     "tier": "niche"
+     "main": "Claramente",
+     "p": 0.00051
     },
     {
-     "name": "Constantemente",
-     "tier": "niche"
+     "main": "Constantemente",
+     "p": 0.00044
     },
     {
-     "name": "Afortunadamente",
-     "tier": "niche"
+     "main": "Afortunadamente",
+     "p": 0.00038
     },
     {
-     "name": "Anoche",
-     "tier": "niche"
+     "main": "Anoche",
+     "p": 0.00033
     },
     {
-     "name": "Enseguida",
-     "tier": "niche"
+     "main": "Enseguida",
+     "p": 0.00029
     },
     {
-     "name": "Quizás",
-     "tier": "niche"
+     "main": "Quizás",
+     "p": 0.00025
     },
     {
-     "name": "Acá",
-     "tier": "niche"
+     "main": "Acá",
+     "p": 0.00022
     },
     {
-     "name": "Allá",
-     "tier": "niche"
+     "main": "Allá",
+     "p": 0.00019
     }
    ],
    "decoys": [

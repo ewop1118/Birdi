@@ -6,92 +6,92 @@
    "topic": "Primitive Types",
    "answers": [
     {
-     "name": "int",
-     "tier": "broad"
+     "main": "int",
+     "p": 0.17
     },
     {
-     "name": "double",
-     "tier": "broad"
+     "main": "double",
+     "p": 0.14
     },
     {
-     "name": "boolean",
-     "tier": "broad"
+     "main": "boolean",
+     "p": 0.12
     },
     {
-     "name": "String",
-     "tier": "broad"
+     "main": "String",
+     "p": 0.11
     },
     {
-     "name": "char",
-     "tier": "broad"
+     "main": "char",
+     "p": 0.092
     },
     {
-     "name": "long",
-     "tier": "medium"
+     "main": "long",
+     "p": 0.04
     },
     {
-     "name": "float",
-     "tier": "medium"
+     "main": "float",
+     "p": 0.036
     },
     {
-     "name": "short",
-     "tier": "medium"
+     "main": "short",
+     "p": 0.032
     },
     {
-     "name": "byte",
-     "tier": "medium"
+     "main": "byte",
+     "p": 0.028
     },
     {
-     "name": "ArrayList",
-     "tier": "medium"
+     "main": "ArrayList",
+     "p": 0.025
     },
     {
-     "name": "Array",
-     "tier": "medium"
+     "main": "Array",
+     "p": 0.022
     },
     {
-     "name": "Object",
-     "tier": "medium"
+     "main": "Object",
+     "p": 0.02
     },
     {
-     "name": "Integer",
-     "tier": "niche"
+     "main": "Integer",
+     "p": 0.002
     },
     {
-     "name": "Character",
-     "tier": "niche"
+     "main": "Character",
+     "p": 0.0018
     },
     {
-     "name": "Scanner",
-     "tier": "niche"
+     "main": "Scanner",
+     "p": 0.0015
     },
     {
-     "name": "StringBuilder",
-     "tier": "niche"
+     "main": "StringBuilder",
+     "p": 0.0013
     },
     {
-     "name": "2D int array",
-     "tier": "niche"
+     "main": "2D int array",
+     "p": 0.0012
     },
     {
-     "name": "List",
-     "tier": "niche"
+     "main": "List",
+     "p": 0.001
     },
     {
-     "name": "Random",
-     "tier": "niche"
+     "main": "Random",
+     "p": 0.00087
     },
     {
-     "name": "Wrapper class",
-     "tier": "niche"
+     "main": "Wrapper class",
+     "p": 0.00076
     },
     {
-     "name": "Enum",
-     "tier": "niche"
+     "main": "Enum",
+     "p": 0.00066
     },
     {
-     "name": "Interface type",
-     "tier": "niche"
+     "main": "Interface type",
+     "p": 0.00057
     }
    ],
    "decoys": [
@@ -106,140 +106,140 @@
    "topic": "Java Syntax",
    "answers": [
     {
-     "name": "public",
-     "tier": "broad"
+     "main": "public",
+     "p": 0.13
     },
     {
-     "name": "class",
-     "tier": "broad"
+     "main": "class",
+     "p": 0.11
     },
     {
-     "name": "static",
-     "tier": "broad"
+     "main": "static",
+     "p": 0.098
     },
     {
-     "name": "void",
-     "tier": "broad"
+     "main": "void",
+     "p": 0.084
     },
     {
-     "name": "int",
-     "tier": "broad"
+     "main": "int",
+     "p": 0.072
     },
     {
-     "name": "if",
-     "tier": "broad"
+     "main": "if",
+     "p": 0.062
     },
     {
-     "name": "else",
-     "tier": "broad"
+     "main": "else",
+     "p": 0.054
     },
     {
-     "name": "return",
-     "tier": "broad"
+     "main": "return",
+     "p": 0.046
     },
     {
-     "name": "private",
-     "tier": "medium"
+     "main": "private",
+     "p": 0.032
     },
     {
-     "name": "new",
-     "tier": "medium"
+     "main": "new",
+     "p": 0.028
     },
     {
-     "name": "for",
-     "tier": "medium"
+     "main": "for",
+     "p": 0.025
     },
     {
-     "name": "while",
-     "tier": "medium"
+     "main": "while",
+     "p": 0.022
     },
     {
-     "name": "boolean",
-     "tier": "medium"
+     "main": "boolean",
+     "p": 0.02
     },
     {
-     "name": "double",
-     "tier": "medium"
+     "main": "double",
+     "p": 0.018
     },
     {
-     "name": "this",
-     "tier": "medium"
+     "main": "this",
+     "p": 0.016
     },
     {
-     "name": "final",
-     "tier": "medium"
+     "main": "final",
+     "p": 0.014
     },
     {
-     "name": "extends",
-     "tier": "niche"
+     "main": "extends",
+     "p": 0.0016
     },
     {
-     "name": "super",
-     "tier": "niche"
+     "main": "super",
+     "p": 0.0014
     },
     {
-     "name": "implements",
-     "tier": "niche"
+     "main": "implements",
+     "p": 0.0012
     },
     {
-     "name": "interface",
-     "tier": "niche"
+     "main": "interface",
+     "p": 0.001
     },
     {
-     "name": "abstract",
-     "tier": "niche"
+     "main": "abstract",
+     "p": 0.00091
     },
     {
-     "name": "instanceof",
-     "tier": "niche"
+     "main": "instanceof",
+     "p": 0.00079
     },
     {
-     "name": "break",
-     "tier": "niche"
+     "main": "break",
+     "p": 0.00069
     },
     {
-     "name": "continue",
-     "tier": "niche"
+     "main": "continue",
+     "p": 0.0006
     },
     {
-     "name": "null",
-     "tier": "niche"
+     "main": "null",
+     "p": 0.00052
     },
     {
-     "name": "protected",
-     "tier": "niche"
+     "main": "protected",
+     "p": 0.00045
     },
     {
-     "name": "switch",
-     "tier": "niche"
+     "main": "switch",
+     "p": 0.0004
     },
     {
-     "name": "case",
-     "tier": "niche"
+     "main": "case",
+     "p": 0.00034
     },
     {
-     "name": "try",
-     "tier": "niche"
+     "main": "try",
+     "p": 0.0003
     },
     {
-     "name": "catch",
-     "tier": "niche"
+     "main": "catch",
+     "p": 0.00026
     },
     {
-     "name": "throw",
-     "tier": "niche"
+     "main": "throw",
+     "p": 0.00023
     },
     {
-     "name": "import",
-     "tier": "niche"
+     "main": "import",
+     "p": 0.0002
     },
     {
-     "name": "package",
-     "tier": "niche"
+     "main": "package",
+     "p": 0.00017
     },
     {
-     "name": "do",
-     "tier": "niche"
+     "main": "do",
+     "p": 0.00015
     }
    ],
    "decoys": [
@@ -255,125 +255,125 @@
    "topic": "Expressions",
    "answers": [
     {
-     "name": "Addition",
-     "tier": "broad"
+     "main": "Addition",
+     "p": 0.16
     },
     {
-     "name": "Subtraction",
-     "tier": "broad"
+     "main": "Subtraction",
+     "p": 0.14
     },
     {
-     "name": "Multiplication",
-     "tier": "broad"
+     "main": "Multiplication",
+     "p": 0.12
     },
     {
-     "name": "Division",
-     "tier": "broad"
+     "main": "Division",
+     "p": 0.1
     },
     {
-     "name": "Assignment",
-     "tier": "broad"
+     "main": "Assignment",
+     "p": 0.09
     },
     {
-     "name": "Modulus",
-     "tier": "medium",
+     "main": "Modulus",
      "aliases": [
       "modulo",
       "remainder"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Equality",
-     "tier": "medium",
+     "main": "Equality",
      "aliases": [
       "equals operator"
-     ]
+     ],
+     "p": 0.035
     },
     {
-     "name": "Not equal",
-     "tier": "medium"
+     "main": "Not equal",
+     "p": 0.031
     },
     {
-     "name": "Less than",
-     "tier": "medium"
+     "main": "Less than",
+     "p": 0.028
     },
     {
-     "name": "Greater than",
-     "tier": "medium"
+     "main": "Greater than",
+     "p": 0.025
     },
     {
-     "name": "Logical AND",
-     "tier": "medium"
+     "main": "Logical AND",
+     "p": 0.022
     },
     {
-     "name": "Logical OR",
-     "tier": "medium"
+     "main": "Logical OR",
+     "p": 0.02
     },
     {
-     "name": "Logical NOT",
-     "tier": "medium"
+     "main": "Logical NOT",
+     "p": 0.017
     },
     {
-     "name": "Less than or equal",
-     "tier": "niche"
+     "main": "Less than or equal",
+     "p": 0.002
     },
     {
-     "name": "Greater than or equal",
-     "tier": "niche"
+     "main": "Greater than or equal",
+     "p": 0.0017
     },
     {
-     "name": "Increment",
-     "tier": "niche"
+     "main": "Increment",
+     "p": 0.0015
     },
     {
-     "name": "Decrement",
-     "tier": "niche"
+     "main": "Decrement",
+     "p": 0.0013
     },
     {
-     "name": "Compound assignment",
-     "tier": "niche"
+     "main": "Compound assignment",
+     "p": 0.0011
     },
     {
-     "name": "Plus-equals",
-     "tier": "niche"
+     "main": "Plus-equals",
+     "p": 0.00098
     },
     {
-     "name": "Ternary operator",
-     "tier": "niche",
+     "main": "Ternary operator",
      "aliases": [
       "conditional operator"
-     ]
+     ],
+     "p": 0.00085
     },
     {
-     "name": "Cast operator",
-     "tier": "niche",
+     "main": "Cast operator",
      "aliases": [
       "casting"
-     ]
+     ],
+     "p": 0.00074
     },
     {
-     "name": "instanceof",
-     "tier": "niche"
+     "main": "instanceof",
+     "p": 0.00065
     },
     {
-     "name": "String concatenation",
-     "tier": "niche"
+     "main": "String concatenation",
+     "p": 0.00056
     },
     {
-     "name": "Unary minus",
-     "tier": "niche"
+     "main": "Unary minus",
+     "p": 0.00049
     },
     {
-     "name": "Dot operator",
-     "tier": "niche"
+     "main": "Dot operator",
+     "p": 0.00043
     },
     {
-     "name": "Bitwise AND",
-     "tier": "niche"
+     "main": "Bitwise AND",
+     "p": 0.00037
     },
     {
-     "name": "Left shift",
-     "tier": "niche"
+     "main": "Left shift",
+     "p": 0.00032
     }
    ],
    "decoys": [
@@ -387,100 +387,100 @@
    "topic": "String Methods",
    "answers": [
     {
-     "name": "length",
-     "tier": "broad"
+     "main": "length",
+     "p": 0.19
     },
     {
-     "name": "substring",
-     "tier": "broad"
+     "main": "substring",
+     "p": 0.17
     },
     {
-     "name": "equals",
-     "tier": "broad"
+     "main": "equals",
+     "p": 0.14
     },
     {
-     "name": "indexOf",
-     "tier": "broad"
+     "main": "indexOf",
+     "p": 0.12
     },
     {
-     "name": "charAt",
-     "tier": "medium"
+     "main": "charAt",
+     "p": 0.046
     },
     {
-     "name": "compareTo",
-     "tier": "medium"
+     "main": "compareTo",
+     "p": 0.041
     },
     {
-     "name": "toUpperCase",
-     "tier": "medium"
+     "main": "toUpperCase",
+     "p": 0.037
     },
     {
-     "name": "toLowerCase",
-     "tier": "medium"
+     "main": "toLowerCase",
+     "p": 0.033
     },
     {
-     "name": "concat",
-     "tier": "medium"
+     "main": "concat",
+     "p": 0.029
     },
     {
-     "name": "contains",
-     "tier": "medium"
+     "main": "contains",
+     "p": 0.026
     },
     {
-     "name": "equalsIgnoreCase",
-     "tier": "niche"
+     "main": "equalsIgnoreCase",
+     "p": 0.0023
     },
     {
-     "name": "trim",
-     "tier": "niche"
+     "main": "trim",
+     "p": 0.002
     },
     {
-     "name": "split",
-     "tier": "niche"
+     "main": "split",
+     "p": 0.0017
     },
     {
-     "name": "replace",
-     "tier": "niche"
+     "main": "replace",
+     "p": 0.0015
     },
     {
-     "name": "startsWith",
-     "tier": "niche"
+     "main": "startsWith",
+     "p": 0.0013
     },
     {
-     "name": "endsWith",
-     "tier": "niche"
+     "main": "endsWith",
+     "p": 0.0012
     },
     {
-     "name": "lastIndexOf",
-     "tier": "niche"
+     "main": "lastIndexOf",
+     "p": 0.001
     },
     {
-     "name": "isEmpty",
-     "tier": "niche"
+     "main": "isEmpty",
+     "p": 0.00087
     },
     {
-     "name": "toCharArray",
-     "tier": "niche"
+     "main": "toCharArray",
+     "p": 0.00076
     },
     {
-     "name": "valueOf",
-     "tier": "niche"
+     "main": "valueOf",
+     "p": 0.00066
     },
     {
-     "name": "strip",
-     "tier": "niche"
+     "main": "strip",
+     "p": 0.00057
     },
     {
-     "name": "charAt index out of bounds",
-     "tier": "niche"
+     "main": "charAt index out of bounds",
+     "p": 0.0005
     },
     {
-     "name": "compareToIgnoreCase",
-     "tier": "niche"
+     "main": "compareToIgnoreCase",
+     "p": 0.00043
     },
     {
-     "name": "matches",
-     "tier": "niche"
+     "main": "matches",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -495,88 +495,88 @@
    "topic": "Using Objects",
    "answers": [
     {
-     "name": "Math.random",
-     "tier": "broad"
+     "main": "Math.random",
+     "p": 0.2
     },
     {
-     "name": "Math.abs",
-     "tier": "broad"
+     "main": "Math.abs",
+     "p": 0.17
     },
     {
-     "name": "Math.pow",
-     "tier": "broad"
+     "main": "Math.pow",
+     "p": 0.15
     },
     {
-     "name": "Math.sqrt",
-     "tier": "broad"
+     "main": "Math.sqrt",
+     "p": 0.13
     },
     {
-     "name": "Math.max",
-     "tier": "medium"
+     "main": "Math.max",
+     "p": 0.048
     },
     {
-     "name": "Math.min",
-     "tier": "medium"
+     "main": "Math.min",
+     "p": 0.042
     },
     {
-     "name": "Math.round",
-     "tier": "medium"
+     "main": "Math.round",
+     "p": 0.038
     },
     {
-     "name": "Math.floor",
-     "tier": "medium"
+     "main": "Math.floor",
+     "p": 0.034
     },
     {
-     "name": "Math.ceil",
-     "tier": "medium"
+     "main": "Math.ceil",
+     "p": 0.03
     },
     {
-     "name": "Math.PI",
-     "tier": "niche"
+     "main": "Math.PI",
+     "p": 0.0024
     },
     {
-     "name": "Math.E",
-     "tier": "niche"
+     "main": "Math.E",
+     "p": 0.0021
     },
     {
-     "name": "Math.log",
-     "tier": "niche"
+     "main": "Math.log",
+     "p": 0.0018
     },
     {
-     "name": "Math.exp",
-     "tier": "niche"
+     "main": "Math.exp",
+     "p": 0.0016
     },
     {
-     "name": "Math.sin",
-     "tier": "niche"
+     "main": "Math.sin",
+     "p": 0.0014
     },
     {
-     "name": "Math.cos",
-     "tier": "niche"
+     "main": "Math.cos",
+     "p": 0.0012
     },
     {
-     "name": "Math.toRadians",
-     "tier": "niche"
+     "main": "Math.toRadians",
+     "p": 0.001
     },
     {
-     "name": "Math.hypot",
-     "tier": "niche"
+     "main": "Math.hypot",
+     "p": 0.0009
     },
     {
-     "name": "Math.cbrt",
-     "tier": "niche"
+     "main": "Math.cbrt",
+     "p": 0.00078
     },
     {
-     "name": "Math.signum",
-     "tier": "niche"
+     "main": "Math.signum",
+     "p": 0.00068
     },
     {
-     "name": "Math.floorDiv",
-     "tier": "niche"
+     "main": "Math.floorDiv",
+     "p": 0.00059
     },
     {
-     "name": "Math.log10",
-     "tier": "niche"
+     "main": "Math.log10",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -590,96 +590,96 @@
    "topic": "ArrayList",
    "answers": [
     {
-     "name": "add",
-     "tier": "broad"
+     "main": "add",
+     "p": 0.18
     },
     {
-     "name": "get",
-     "tier": "broad"
+     "main": "get",
+     "p": 0.15
     },
     {
-     "name": "size",
-     "tier": "broad"
+     "main": "size",
+     "p": 0.13
     },
     {
-     "name": "remove",
-     "tier": "broad"
+     "main": "remove",
+     "p": 0.11
     },
     {
-     "name": "set",
-     "tier": "broad"
+     "main": "set",
+     "p": 0.096
     },
     {
-     "name": "contains",
-     "tier": "medium"
+     "main": "contains",
+     "p": 0.042
     },
     {
-     "name": "indexOf",
-     "tier": "medium"
+     "main": "indexOf",
+     "p": 0.038
     },
     {
-     "name": "isEmpty",
-     "tier": "medium"
+     "main": "isEmpty",
+     "p": 0.034
     },
     {
-     "name": "clear",
-     "tier": "medium"
+     "main": "clear",
+     "p": 0.03
     },
     {
-     "name": "add at index",
-     "tier": "medium"
+     "main": "add at index",
+     "p": 0.027
     },
     {
-     "name": "addAll",
-     "tier": "niche"
+     "main": "addAll",
+     "p": 0.0021
     },
     {
-     "name": "removeAll",
-     "tier": "niche"
+     "main": "removeAll",
+     "p": 0.0018
     },
     {
-     "name": "lastIndexOf",
-     "tier": "niche"
+     "main": "lastIndexOf",
+     "p": 0.0016
     },
     {
-     "name": "toArray",
-     "tier": "niche"
+     "main": "toArray",
+     "p": 0.0014
     },
     {
-     "name": "sort",
-     "tier": "niche"
+     "main": "sort",
+     "p": 0.0012
     },
     {
-     "name": "iterator",
-     "tier": "niche"
+     "main": "iterator",
+     "p": 0.0011
     },
     {
-     "name": "subList",
-     "tier": "niche"
+     "main": "subList",
+     "p": 0.00092
     },
     {
-     "name": "ensureCapacity",
-     "tier": "niche"
+     "main": "ensureCapacity",
+     "p": 0.0008
     },
     {
-     "name": "trimToSize",
-     "tier": "niche"
+     "main": "trimToSize",
+     "p": 0.00069
     },
     {
-     "name": "equals",
-     "tier": "niche"
+     "main": "equals",
+     "p": 0.0006
     },
     {
-     "name": "forEach",
-     "tier": "niche"
+     "main": "forEach",
+     "p": 0.00053
     },
     {
-     "name": "removeIf",
-     "tier": "niche"
+     "main": "removeIf",
+     "p": 0.00046
     },
     {
-     "name": "listIterator",
-     "tier": "niche"
+     "main": "listIterator",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -694,95 +694,95 @@
    "topic": "Iteration",
    "answers": [
     {
-     "name": "for loop",
-     "tier": "broad"
+     "main": "for loop",
+     "p": 0.2
     },
     {
-     "name": "while loop",
-     "tier": "broad"
+     "main": "while loop",
+     "p": 0.17
     },
     {
-     "name": "Loop",
-     "tier": "broad"
+     "main": "Loop",
+     "p": 0.15
     },
     {
-     "name": "Iteration",
-     "tier": "broad"
+     "main": "Iteration",
+     "p": 0.13
     },
     {
-     "name": "Enhanced for loop",
-     "tier": "medium",
+     "main": "Enhanced for loop",
      "aliases": [
       "for-each loop"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Nested loop",
-     "tier": "medium"
+     "main": "Nested loop",
+     "p": 0.042
     },
     {
-     "name": "Infinite loop",
-     "tier": "medium"
+     "main": "Infinite loop",
+     "p": 0.038
     },
     {
-     "name": "Loop counter",
-     "tier": "medium"
+     "main": "Loop counter",
+     "p": 0.034
     },
     {
-     "name": "do-while loop",
-     "tier": "medium"
+     "main": "do-while loop",
+     "p": 0.03
     },
     {
-     "name": "Off-by-one error",
-     "tier": "niche"
+     "main": "Off-by-one error",
+     "p": 0.0024
     },
     {
-     "name": "Loop condition",
-     "tier": "niche"
+     "main": "Loop condition",
+     "p": 0.0021
     },
     {
-     "name": "Loop body",
-     "tier": "niche"
+     "main": "Loop body",
+     "p": 0.0018
     },
     {
-     "name": "Loop control variable",
-     "tier": "niche"
+     "main": "Loop control variable",
+     "p": 0.0016
     },
     {
-     "name": "Sentinel value",
-     "tier": "niche"
+     "main": "Sentinel value",
+     "p": 0.0014
     },
     {
-     "name": "break",
-     "tier": "niche"
+     "main": "break",
+     "p": 0.0012
     },
     {
-     "name": "continue",
-     "tier": "niche"
+     "main": "continue",
+     "p": 0.001
     },
     {
-     "name": "Accumulator",
-     "tier": "niche"
+     "main": "Accumulator",
+     "p": 0.0009
     },
     {
-     "name": "Traversal",
-     "tier": "niche"
+     "main": "Traversal",
+     "p": 0.00078
     },
     {
-     "name": "Loop invariant",
-     "tier": "niche"
+     "main": "Loop invariant",
+     "p": 0.00068
     },
     {
-     "name": "Early exit",
-     "tier": "niche"
+     "main": "Early exit",
+     "p": 0.00059
     },
     {
-     "name": "Counting loop",
-     "tier": "niche"
+     "main": "Counting loop",
+     "p": 0.00052
     },
     {
-     "name": "Statement execution count",
-     "tier": "niche"
+     "main": "Statement execution count",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -796,92 +796,92 @@
    "topic": "Selection",
    "answers": [
     {
-     "name": "if statement",
-     "tier": "broad"
+     "main": "if statement",
+     "p": 0.17
     },
     {
-     "name": "else",
-     "tier": "broad"
+     "main": "else",
+     "p": 0.15
     },
     {
-     "name": "Boolean",
-     "tier": "broad"
+     "main": "Boolean",
+     "p": 0.13
     },
     {
-     "name": "true",
-     "tier": "broad"
+     "main": "true",
+     "p": 0.11
     },
     {
-     "name": "false",
-     "tier": "broad"
+     "main": "false",
+     "p": 0.094
     },
     {
-     "name": "else if",
-     "tier": "medium"
+     "main": "else if",
+     "p": 0.041
     },
     {
-     "name": "Nested if",
-     "tier": "medium"
+     "main": "Nested if",
+     "p": 0.037
     },
     {
-     "name": "Logical AND",
-     "tier": "medium"
+     "main": "Logical AND",
+     "p": 0.033
     },
     {
-     "name": "Logical OR",
-     "tier": "medium"
+     "main": "Logical OR",
+     "p": 0.029
     },
     {
-     "name": "Logical NOT",
-     "tier": "medium"
+     "main": "Logical NOT",
+     "p": 0.026
     },
     {
-     "name": "Relational operator",
-     "tier": "medium"
+     "main": "Relational operator",
+     "p": 0.023
     },
     {
-     "name": "De Morgan's laws",
-     "tier": "niche"
+     "main": "De Morgan's laws",
+     "p": 0.0021
     },
     {
-     "name": "Short-circuit evaluation",
-     "tier": "niche"
+     "main": "Short-circuit evaluation",
+     "p": 0.0018
     },
     {
-     "name": "Truth table",
-     "tier": "niche"
+     "main": "Truth table",
+     "p": 0.0016
     },
     {
-     "name": "Ternary operator",
-     "tier": "niche"
+     "main": "Ternary operator",
+     "p": 0.0014
     },
     {
-     "name": "switch statement",
-     "tier": "niche"
+     "main": "switch statement",
+     "p": 0.0012
     },
     {
-     "name": "Dangling else",
-     "tier": "niche"
+     "main": "Dangling else",
+     "p": 0.001
     },
     {
-     "name": "Equivalent Boolean expressions",
-     "tier": "niche"
+     "main": "Equivalent Boolean expressions",
+     "p": 0.00089
     },
     {
-     "name": "Compound Boolean expression",
-     "tier": "niche"
+     "main": "Compound Boolean expression",
+     "p": 0.00078
     },
     {
-     "name": "Boolean variable",
-     "tier": "niche"
+     "main": "Boolean variable",
+     "p": 0.00068
     },
     {
-     "name": "Precedence of operators",
-     "tier": "niche"
+     "main": "Precedence of operators",
+     "p": 0.00059
     },
     {
-     "name": "Guard condition",
-     "tier": "niche"
+     "main": "Guard condition",
+     "p": 0.00051
     }
    ],
    "decoys": [
@@ -895,114 +895,114 @@
    "topic": "Classes",
    "answers": [
     {
-     "name": "Class",
-     "tier": "broad"
+     "main": "Class",
+     "p": 0.17
     },
     {
-     "name": "Object",
-     "tier": "broad"
+     "main": "Object",
+     "p": 0.15
     },
     {
-     "name": "Method",
-     "tier": "broad"
+     "main": "Method",
+     "p": 0.13
     },
     {
-     "name": "Inheritance",
-     "tier": "broad"
+     "main": "Inheritance",
+     "p": 0.11
     },
     {
-     "name": "Constructor",
-     "tier": "broad"
+     "main": "Constructor",
+     "p": 0.094
     },
     {
-     "name": "Instance variable",
-     "tier": "medium"
+     "main": "Instance variable",
+     "p": 0.041
     },
     {
-     "name": "Encapsulation",
-     "tier": "medium"
+     "main": "Encapsulation",
+     "p": 0.037
     },
     {
-     "name": "Polymorphism",
-     "tier": "medium"
+     "main": "Polymorphism",
+     "p": 0.033
     },
     {
-     "name": "Abstraction",
-     "tier": "medium"
+     "main": "Abstraction",
+     "p": 0.029
     },
     {
-     "name": "Instance",
-     "tier": "medium"
+     "main": "Instance",
+     "p": 0.026
     },
     {
-     "name": "Interface",
-     "tier": "medium"
+     "main": "Interface",
+     "p": 0.023
     },
     {
-     "name": "Superclass",
-     "tier": "niche"
+     "main": "Superclass",
+     "p": 0.0021
     },
     {
-     "name": "Subclass",
-     "tier": "niche"
+     "main": "Subclass",
+     "p": 0.0018
     },
     {
-     "name": "Overriding",
-     "tier": "niche"
+     "main": "Overriding",
+     "p": 0.0016
     },
     {
-     "name": "Overloading",
-     "tier": "niche"
+     "main": "Overloading",
+     "p": 0.0014
     },
     {
-     "name": "Accessor method",
-     "tier": "niche",
+     "main": "Accessor method",
      "aliases": [
       "getter"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Mutator method",
-     "tier": "niche",
+     "main": "Mutator method",
      "aliases": [
       "setter"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Static method",
-     "tier": "niche"
+     "main": "Static method",
+     "p": 0.00089
     },
     {
-     "name": "Static variable",
-     "tier": "niche"
+     "main": "Static variable",
+     "p": 0.00078
     },
     {
-     "name": "this keyword",
-     "tier": "niche"
+     "main": "this keyword",
+     "p": 0.00067
     },
     {
-     "name": "super keyword",
-     "tier": "niche"
+     "main": "super keyword",
+     "p": 0.00059
     },
     {
-     "name": "Abstract class",
-     "tier": "niche"
+     "main": "Abstract class",
+     "p": 0.00051
     },
     {
-     "name": "Dynamic binding",
-     "tier": "niche"
+     "main": "Dynamic binding",
+     "p": 0.00044
     },
     {
-     "name": "Is-a relationship",
-     "tier": "niche"
+     "main": "Is-a relationship",
+     "p": 0.00039
     },
     {
-     "name": "Has-a relationship",
-     "tier": "niche"
+     "main": "Has-a relationship",
+     "p": 0.00034
     },
     {
-     "name": "Composition",
-     "tier": "niche"
+     "main": "Composition",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1016,95 +1016,95 @@
    "topic": "Classes",
    "answers": [
     {
-     "name": "Class header",
-     "tier": "broad"
+     "main": "Class header",
+     "p": 0.2
     },
     {
-     "name": "Instance variables",
-     "tier": "broad",
+     "main": "Instance variables",
      "aliases": [
       "fields"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Constructor",
-     "tier": "broad"
+     "main": "Constructor",
+     "p": 0.15
     },
     {
-     "name": "Methods",
-     "tier": "broad"
+     "main": "Methods",
+     "p": 0.13
     },
     {
-     "name": "Access modifier",
-     "tier": "medium"
+     "main": "Access modifier",
+     "p": 0.048
     },
     {
-     "name": "private",
-     "tier": "medium"
+     "main": "private",
+     "p": 0.042
     },
     {
-     "name": "public",
-     "tier": "medium"
+     "main": "public",
+     "p": 0.038
     },
     {
-     "name": "Return type",
-     "tier": "medium"
+     "main": "Return type",
+     "p": 0.034
     },
     {
-     "name": "Parameters",
-     "tier": "medium"
+     "main": "Parameters",
+     "p": 0.03
     },
     {
-     "name": "Method signature",
-     "tier": "niche"
+     "main": "Method signature",
+     "p": 0.0024
     },
     {
-     "name": "Default constructor",
-     "tier": "niche"
+     "main": "Default constructor",
+     "p": 0.0021
     },
     {
-     "name": "Overloaded constructor",
-     "tier": "niche"
+     "main": "Overloaded constructor",
+     "p": 0.0018
     },
     {
-     "name": "Static field",
-     "tier": "niche"
+     "main": "Static field",
+     "p": 0.0016
     },
     {
-     "name": "Final field",
-     "tier": "niche"
+     "main": "Final field",
+     "p": 0.0014
     },
     {
-     "name": "Javadoc comment",
-     "tier": "niche"
+     "main": "Javadoc comment",
+     "p": 0.0012
     },
     {
-     "name": "Precondition",
-     "tier": "niche"
+     "main": "Precondition",
+     "p": 0.001
     },
     {
-     "name": "Postcondition",
-     "tier": "niche"
+     "main": "Postcondition",
+     "p": 0.0009
     },
     {
-     "name": "toString method",
-     "tier": "niche"
+     "main": "toString method",
+     "p": 0.00078
     },
     {
-     "name": "equals method",
-     "tier": "niche"
+     "main": "equals method",
+     "p": 0.00068
     },
     {
-     "name": "Class body braces",
-     "tier": "niche"
+     "main": "Class body braces",
+     "p": 0.00059
     },
     {
-     "name": "Package declaration",
-     "tier": "niche"
+     "main": "Package declaration",
+     "p": 0.00052
     },
     {
-     "name": "Import statement",
-     "tier": "niche"
+     "main": "Import statement",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -1118,60 +1118,60 @@
    "topic": "Classes",
    "answers": [
     {
-     "name": "public",
-     "tier": "broad"
+     "main": "public",
+     "p": 0.33
     },
     {
-     "name": "private",
-     "tier": "broad"
+     "main": "private",
+     "p": 0.28
     },
     {
-     "name": "protected",
-     "tier": "medium"
+     "main": "protected",
+     "p": 0.079
     },
     {
-     "name": "static",
-     "tier": "medium"
+     "main": "static",
+     "p": 0.071
     },
     {
-     "name": "final",
-     "tier": "medium"
+     "main": "final",
+     "p": 0.063
     },
     {
-     "name": "Package-private",
-     "tier": "niche"
+     "main": "Package-private",
+     "p": 0.004
     },
     {
-     "name": "abstract",
-     "tier": "niche"
+     "main": "abstract",
+     "p": 0.0035
     },
     {
-     "name": "transient",
-     "tier": "niche"
+     "main": "transient",
+     "p": 0.003
     },
     {
-     "name": "volatile",
-     "tier": "niche"
+     "main": "volatile",
+     "p": 0.0026
     },
     {
-     "name": "synchronized",
-     "tier": "niche"
+     "main": "synchronized",
+     "p": 0.0023
     },
     {
-     "name": "native",
-     "tier": "niche"
+     "main": "native",
+     "p": 0.002
     },
     {
-     "name": "sealed",
-     "tier": "niche"
+     "main": "sealed",
+     "p": 0.0017
     },
     {
-     "name": "Encapsulation",
-     "tier": "niche"
+     "main": "Encapsulation",
+     "p": 0.0015
     },
     {
-     "name": "Information hiding",
-     "tier": "niche"
+     "main": "Information hiding",
+     "p": 0.0013
     }
    ],
    "decoys": [
@@ -1185,96 +1185,96 @@
    "topic": "Methods",
    "answers": [
     {
-     "name": "Method",
-     "tier": "broad"
+     "main": "Method",
+     "p": 0.18
     },
     {
-     "name": "Parameter",
-     "tier": "broad"
+     "main": "Parameter",
+     "p": 0.15
     },
     {
-     "name": "Return value",
-     "tier": "broad"
+     "main": "Return value",
+     "p": 0.13
     },
     {
-     "name": "Argument",
-     "tier": "broad"
+     "main": "Argument",
+     "p": 0.11
     },
     {
-     "name": "Method call",
-     "tier": "broad"
+     "main": "Method call",
+     "p": 0.096
     },
     {
-     "name": "Return type",
-     "tier": "medium"
+     "main": "Return type",
+     "p": 0.042
     },
     {
-     "name": "void method",
-     "tier": "medium"
+     "main": "void method",
+     "p": 0.038
     },
     {
-     "name": "Method header",
-     "tier": "medium"
+     "main": "Method header",
+     "p": 0.034
     },
     {
-     "name": "Method signature",
-     "tier": "medium"
+     "main": "Method signature",
+     "p": 0.03
     },
     {
-     "name": "Overloading",
-     "tier": "medium"
+     "main": "Overloading",
+     "p": 0.027
     },
     {
-     "name": "Formal parameter",
-     "tier": "niche"
+     "main": "Formal parameter",
+     "p": 0.0021
     },
     {
-     "name": "Actual parameter",
-     "tier": "niche"
+     "main": "Actual parameter",
+     "p": 0.0018
     },
     {
-     "name": "Pass by value",
-     "tier": "niche"
+     "main": "Pass by value",
+     "p": 0.0016
     },
     {
-     "name": "Local variable",
-     "tier": "niche"
+     "main": "Local variable",
+     "p": 0.0014
     },
     {
-     "name": "Scope",
-     "tier": "niche"
+     "main": "Scope",
+     "p": 0.0012
     },
     {
-     "name": "Static method",
-     "tier": "niche"
+     "main": "Static method",
+     "p": 0.0011
     },
     {
-     "name": "Instance method",
-     "tier": "niche"
+     "main": "Instance method",
+     "p": 0.00092
     },
     {
-     "name": "Precondition",
-     "tier": "niche"
+     "main": "Precondition",
+     "p": 0.0008
     },
     {
-     "name": "Postcondition",
-     "tier": "niche"
+     "main": "Postcondition",
+     "p": 0.00069
     },
     {
-     "name": "Helper method",
-     "tier": "niche"
+     "main": "Helper method",
+     "p": 0.0006
     },
     {
-     "name": "Side effect",
-     "tier": "niche"
+     "main": "Side effect",
+     "p": 0.00053
     },
     {
-     "name": "Procedural abstraction",
-     "tier": "niche"
+     "main": "Procedural abstraction",
+     "p": 0.00046
     },
     {
-     "name": "Call stack",
-     "tier": "niche"
+     "main": "Call stack",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -1288,78 +1288,78 @@
    "topic": "Errors",
    "answers": [
     {
-     "name": "NullPointerException",
-     "tier": "broad"
+     "main": "NullPointerException",
+     "p": 0.24
     },
     {
-     "name": "ArrayIndexOutOfBoundsException",
-     "tier": "broad",
+     "main": "ArrayIndexOutOfBoundsException",
      "aliases": [
       "array index out of bounds"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "ArithmeticException",
-     "tier": "broad",
+     "main": "ArithmeticException",
      "aliases": [
       "divide by zero"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "IndexOutOfBoundsException",
-     "tier": "medium"
+     "main": "IndexOutOfBoundsException",
+     "p": 0.059
     },
     {
-     "name": "StringIndexOutOfBoundsException",
-     "tier": "medium"
+     "main": "StringIndexOutOfBoundsException",
+     "p": 0.052
     },
     {
-     "name": "ClassCastException",
-     "tier": "medium"
+     "main": "ClassCastException",
+     "p": 0.046
     },
     {
-     "name": "InputMismatchException",
-     "tier": "medium"
+     "main": "InputMismatchException",
+     "p": 0.041
     },
     {
-     "name": "ConcurrentModificationException",
-     "tier": "niche"
+     "main": "ConcurrentModificationException",
+     "p": 0.0029
     },
     {
-     "name": "IllegalArgumentException",
-     "tier": "niche"
+     "main": "IllegalArgumentException",
+     "p": 0.0025
     },
     {
-     "name": "IllegalStateException",
-     "tier": "niche"
+     "main": "IllegalStateException",
+     "p": 0.0022
     },
     {
-     "name": "NumberFormatException",
-     "tier": "niche"
+     "main": "NumberFormatException",
+     "p": 0.0019
     },
     {
-     "name": "StackOverflowError",
-     "tier": "niche"
+     "main": "StackOverflowError",
+     "p": 0.0017
     },
     {
-     "name": "OutOfMemoryError",
-     "tier": "niche"
+     "main": "OutOfMemoryError",
+     "p": 0.0015
     },
     {
-     "name": "FileNotFoundException",
-     "tier": "niche"
+     "main": "FileNotFoundException",
+     "p": 0.0013
     },
     {
-     "name": "NegativeArraySizeException",
-     "tier": "niche"
+     "main": "NegativeArraySizeException",
+     "p": 0.0011
     },
     {
-     "name": "UnsupportedOperationException",
-     "tier": "niche"
+     "main": "UnsupportedOperationException",
+     "p": 0.00096
     },
     {
-     "name": "NoSuchElementException",
-     "tier": "niche"
+     "main": "NoSuchElementException",
+     "p": 0.00084
     }
    ],
    "decoys": [
@@ -1373,84 +1373,84 @@
    "topic": "Errors",
    "answers": [
     {
-     "name": "Syntax error",
-     "tier": "broad"
+     "main": "Syntax error",
+     "p": 0.2
     },
     {
-     "name": "Logic error",
-     "tier": "broad"
+     "main": "Logic error",
+     "p": 0.17
     },
     {
-     "name": "Runtime error",
-     "tier": "broad"
+     "main": "Runtime error",
+     "p": 0.15
     },
     {
-     "name": "Bug",
-     "tier": "broad"
+     "main": "Bug",
+     "p": 0.13
     },
     {
-     "name": "Compile-time error",
-     "tier": "medium"
+     "main": "Compile-time error",
+     "p": 0.048
     },
     {
-     "name": "Exception",
-     "tier": "medium"
+     "main": "Exception",
+     "p": 0.043
     },
     {
-     "name": "Off-by-one error",
-     "tier": "medium"
+     "main": "Off-by-one error",
+     "p": 0.038
     },
     {
-     "name": "Infinite loop",
-     "tier": "medium"
+     "main": "Infinite loop",
+     "p": 0.034
     },
     {
-     "name": "Typo",
-     "tier": "medium"
+     "main": "Typo",
+     "p": 0.03
     },
     {
-     "name": "Type mismatch",
-     "tier": "niche"
+     "main": "Type mismatch",
+     "p": 0.0024
     },
     {
-     "name": "Missing semicolon",
-     "tier": "niche"
+     "main": "Missing semicolon",
+     "p": 0.0021
     },
     {
-     "name": "Uninitialized variable",
-     "tier": "niche"
+     "main": "Uninitialized variable",
+     "p": 0.0018
     },
     {
-     "name": "Integer overflow",
-     "tier": "niche"
+     "main": "Integer overflow",
+     "p": 0.0016
     },
     {
-     "name": "Round-off error",
-     "tier": "niche"
+     "main": "Round-off error",
+     "p": 0.0014
     },
     {
-     "name": "Null reference",
-     "tier": "niche"
+     "main": "Null reference",
+     "p": 0.0012
     },
     {
-     "name": "Infinite recursion",
-     "tier": "niche"
+     "main": "Infinite recursion",
+     "p": 0.001
     },
     {
-     "name": "Shadowing",
-     "tier": "niche"
+     "main": "Shadowing",
+     "p": 0.0009
     },
     {
-     "name": "Dangling else",
-     "tier": "niche"
+     "main": "Dangling else",
+     "p": 0.00078
     },
     {
-     "name": "Integer division truncation",
-     "tier": "niche"
+     "main": "Integer division truncation",
+     "p": 0.00068
     },
     {
-     "name": "Wrong comparison of Strings with =",
-     "tier": "niche"
+     "main": "Wrong comparison of Strings with =",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -1464,88 +1464,88 @@
    "topic": "Arrays",
    "answers": [
     {
-     "name": "Array",
-     "tier": "broad"
+     "main": "Array",
+     "p": 0.2
     },
     {
-     "name": "Index",
-     "tier": "broad"
+     "main": "Index",
+     "p": 0.17
     },
     {
-     "name": "Element",
-     "tier": "broad"
+     "main": "Element",
+     "p": 0.15
     },
     {
-     "name": "Length",
-     "tier": "broad"
+     "main": "Length",
+     "p": 0.13
     },
     {
-     "name": "Traversal",
-     "tier": "medium"
+     "main": "Traversal",
+     "p": 0.048
     },
     {
-     "name": "Zero-based indexing",
-     "tier": "medium"
+     "main": "Zero-based indexing",
+     "p": 0.042
     },
     {
-     "name": "Array declaration",
-     "tier": "medium"
+     "main": "Array declaration",
+     "p": 0.038
     },
     {
-     "name": "Initializer list",
-     "tier": "medium"
+     "main": "Initializer list",
+     "p": 0.034
     },
     {
-     "name": "Enhanced for loop",
-     "tier": "medium"
+     "main": "Enhanced for loop",
+     "p": 0.03
     },
     {
-     "name": "ArrayIndexOutOfBoundsException",
-     "tier": "niche"
+     "main": "ArrayIndexOutOfBoundsException",
+     "p": 0.0024
     },
     {
-     "name": "Default values",
-     "tier": "niche"
+     "main": "Default values",
+     "p": 0.0021
     },
     {
-     "name": "Parallel arrays",
-     "tier": "niche"
+     "main": "Parallel arrays",
+     "p": 0.0018
     },
     {
-     "name": "Fixed size",
-     "tier": "niche"
+     "main": "Fixed size",
+     "p": 0.0016
     },
     {
-     "name": "Reference type",
-     "tier": "niche"
+     "main": "Reference type",
+     "p": 0.0014
     },
     {
-     "name": "Shallow copy",
-     "tier": "niche"
+     "main": "Shallow copy",
+     "p": 0.0012
     },
     {
-     "name": "Array of objects",
-     "tier": "niche"
+     "main": "Array of objects",
+     "p": 0.001
     },
     {
-     "name": "null element",
-     "tier": "niche"
+     "main": "null element",
+     "p": 0.0009
     },
     {
-     "name": "Sequential access",
-     "tier": "niche"
+     "main": "Sequential access",
+     "p": 0.00078
     },
     {
-     "name": "Random access",
-     "tier": "niche"
+     "main": "Random access",
+     "p": 0.00068
     },
     {
-     "name": "arr.length",
-     "tier": "niche"
+     "main": "arr.length",
+     "p": 0.00059
     },
     {
-     "name": "Arrays.toString",
-     "tier": "niche"
+     "main": "Arrays.toString",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -1559,90 +1559,90 @@
    "topic": "2D Arrays",
    "answers": [
     {
-     "name": "2D array",
-     "tier": "broad",
+     "main": "2D array",
      "aliases": [
       "two-dimensional array"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Row",
-     "tier": "broad"
+     "main": "Row",
+     "p": 0.17
     },
     {
-     "name": "Column",
-     "tier": "broad"
+     "main": "Column",
+     "p": 0.15
     },
     {
-     "name": "Nested loop",
-     "tier": "broad"
+     "main": "Nested loop",
+     "p": 0.13
     },
     {
-     "name": "Row-major order",
-     "tier": "medium"
+     "main": "Row-major order",
+     "p": 0.048
     },
     {
-     "name": "Column-major order",
-     "tier": "medium"
+     "main": "Column-major order",
+     "p": 0.043
     },
     {
-     "name": "Grid",
-     "tier": "medium",
+     "main": "Grid",
      "aliases": [
       "matrix"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "arr.length for rows",
-     "tier": "medium"
+     "main": "arr.length for rows",
+     "p": 0.034
     },
     {
-     "name": "arr[0].length for columns",
-     "tier": "medium"
+     "main": "arr[0].length for columns",
+     "p": 0.03
     },
     {
-     "name": "Jagged array",
-     "tier": "niche"
+     "main": "Jagged array",
+     "p": 0.0024
     },
     {
-     "name": "Array of arrays",
-     "tier": "niche"
+     "main": "Array of arrays",
+     "p": 0.0021
     },
     {
-     "name": "Row traversal",
-     "tier": "niche"
+     "main": "Row traversal",
+     "p": 0.0018
     },
     {
-     "name": "Column traversal",
-     "tier": "niche"
+     "main": "Column traversal",
+     "p": 0.0016
     },
     {
-     "name": "Diagonal traversal",
-     "tier": "niche"
+     "main": "Diagonal traversal",
+     "p": 0.0014
     },
     {
-     "name": "Neighbor cells",
-     "tier": "niche"
+     "main": "Neighbor cells",
+     "p": 0.0012
     },
     {
-     "name": "Boundary check",
-     "tier": "niche"
+     "main": "Boundary check",
+     "p": 0.001
     },
     {
-     "name": "Enhanced for over rows",
-     "tier": "niche"
+     "main": "Enhanced for over rows",
+     "p": 0.0009
     },
     {
-     "name": "Transpose",
-     "tier": "niche"
+     "main": "Transpose",
+     "p": 0.00078
     },
     {
-     "name": "Image as a 2D array of pixels",
-     "tier": "niche"
+     "main": "Image as a 2D array of pixels",
+     "p": 0.00068
     },
     {
-     "name": "Spiral traversal",
-     "tier": "niche"
+     "main": "Spiral traversal",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -1656,95 +1656,95 @@
    "topic": "Algorithms",
    "answers": [
     {
-     "name": "Find the maximum",
-     "tier": "broad"
+     "main": "Find the maximum",
+     "p": 0.17
     },
     {
-     "name": "Find the minimum",
-     "tier": "broad"
+     "main": "Find the minimum",
+     "p": 0.15
     },
     {
-     "name": "Sum",
-     "tier": "broad"
+     "main": "Sum",
+     "p": 0.13
     },
     {
-     "name": "Average",
-     "tier": "broad"
+     "main": "Average",
+     "p": 0.11
     },
     {
-     "name": "Search",
-     "tier": "broad"
+     "main": "Search",
+     "p": 0.094
     },
     {
-     "name": "Linear search",
-     "tier": "medium",
+     "main": "Linear search",
      "aliases": [
       "sequential search"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Count occurrences",
-     "tier": "medium"
+     "main": "Count occurrences",
+     "p": 0.037
     },
     {
-     "name": "Reverse an array",
-     "tier": "medium"
+     "main": "Reverse an array",
+     "p": 0.033
     },
     {
-     "name": "Shift elements",
-     "tier": "medium"
+     "main": "Shift elements",
+     "p": 0.029
     },
     {
-     "name": "Rotate",
-     "tier": "medium"
+     "main": "Rotate",
+     "p": 0.026
     },
     {
-     "name": "Remove duplicates",
-     "tier": "medium"
+     "main": "Remove duplicates",
+     "p": 0.023
     },
     {
-     "name": "Check if sorted",
-     "tier": "niche"
+     "main": "Check if sorted",
+     "p": 0.0021
     },
     {
-     "name": "Find mode",
-     "tier": "niche"
+     "main": "Find mode",
+     "p": 0.0018
     },
     {
-     "name": "Check for duplicates",
-     "tier": "niche"
+     "main": "Check for duplicates",
+     "p": 0.0016
     },
     {
-     "name": "Insert in order",
-     "tier": "niche"
+     "main": "Insert in order",
+     "p": 0.0014
     },
     {
-     "name": "Remove while traversing",
-     "tier": "niche"
+     "main": "Remove while traversing",
+     "p": 0.0012
     },
     {
-     "name": "Swap elements",
-     "tier": "niche"
+     "main": "Swap elements",
+     "p": 0.001
     },
     {
-     "name": "Running total",
-     "tier": "niche"
+     "main": "Running total",
+     "p": 0.00089
     },
     {
-     "name": "Consecutive pairs",
-     "tier": "niche"
+     "main": "Consecutive pairs",
+     "p": 0.00078
     },
     {
-     "name": "Accumulate a String",
-     "tier": "niche"
+     "main": "Accumulate a String",
+     "p": 0.00068
     },
     {
-     "name": "Filter into new list",
-     "tier": "niche"
+     "main": "Filter into new list",
+     "p": 0.00059
     },
     {
-     "name": "Frequency count",
-     "tier": "niche"
+     "main": "Frequency count",
+     "p": 0.00051
     }
    ],
    "decoys": [
@@ -1758,84 +1758,84 @@
    "topic": "Algorithms",
    "answers": [
     {
-     "name": "Linear search",
-     "tier": "broad"
+     "main": "Linear search",
+     "p": 0.19
     },
     {
-     "name": "Binary search",
-     "tier": "broad"
+     "main": "Binary search",
+     "p": 0.16
     },
     {
-     "name": "Selection sort",
-     "tier": "broad"
+     "main": "Selection sort",
+     "p": 0.14
     },
     {
-     "name": "Insertion sort",
-     "tier": "broad"
+     "main": "Insertion sort",
+     "p": 0.12
     },
     {
-     "name": "Merge sort",
-     "tier": "broad"
+     "main": "Merge sort",
+     "p": 0.1
     },
     {
-     "name": "Bubble sort",
-     "tier": "medium"
+     "main": "Bubble sort",
+     "p": 0.045
     },
     {
-     "name": "Quicksort",
-     "tier": "medium"
+     "main": "Quicksort",
+     "p": 0.04
     },
     {
-     "name": "Sequential search",
-     "tier": "medium"
+     "main": "Sequential search",
+     "p": 0.036
     },
     {
-     "name": "Heap sort",
-     "tier": "niche"
+     "main": "Heap sort",
+     "p": 0.0023
     },
     {
-     "name": "Radix sort",
-     "tier": "niche"
+     "main": "Radix sort",
+     "p": 0.002
     },
     {
-     "name": "Counting sort",
-     "tier": "niche"
+     "main": "Counting sort",
+     "p": 0.0017
     },
     {
-     "name": "Shell sort",
-     "tier": "niche"
+     "main": "Shell sort",
+     "p": 0.0015
     },
     {
-     "name": "Bogosort",
-     "tier": "niche"
+     "main": "Bogosort",
+     "p": 0.0013
     },
     {
-     "name": "Timsort",
-     "tier": "niche"
+     "main": "Timsort",
+     "p": 0.0011
     },
     {
-     "name": "Bucket sort",
-     "tier": "niche"
+     "main": "Bucket sort",
+     "p": 0.00098
     },
     {
-     "name": "Interpolation search",
-     "tier": "niche"
+     "main": "Interpolation search",
+     "p": 0.00085
     },
     {
-     "name": "Jump search",
-     "tier": "niche"
+     "main": "Jump search",
+     "p": 0.00074
     },
     {
-     "name": "Cocktail shaker sort",
-     "tier": "niche"
+     "main": "Cocktail shaker sort",
+     "p": 0.00065
     },
     {
-     "name": "Comb sort",
-     "tier": "niche"
+     "main": "Comb sort",
+     "p": 0.00056
     },
     {
-     "name": "Gnome sort",
-     "tier": "niche"
+     "main": "Gnome sort",
+     "p": 0.00049
     }
    ],
    "decoys": [
@@ -1849,67 +1849,67 @@
    "topic": "Algorithms",
    "answers": [
     {
-     "name": "Requires a sorted array",
-     "tier": "broad"
+     "main": "Requires a sorted array",
+     "p": 0.21
     },
     {
-     "name": "Halves the search space",
-     "tier": "broad"
+     "main": "Halves the search space",
+     "p": 0.18
     },
     {
-     "name": "Faster than linear search",
-     "tier": "broad"
+     "main": "Faster than linear search",
+     "p": 0.15
     },
     {
-     "name": "Middle element",
-     "tier": "broad"
+     "main": "Middle element",
+     "p": 0.13
     },
     {
-     "name": "Logarithmic time",
-     "tier": "medium",
+     "main": "Logarithmic time",
      "aliases": [
       "O(log n)"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Low and high pointers",
-     "tier": "medium"
+     "main": "Low and high pointers",
+     "p": 0.044
     },
     {
-     "name": "Recursive version",
-     "tier": "medium"
+     "main": "Recursive version",
+     "p": 0.039
     },
     {
-     "name": "Iterative version",
-     "tier": "medium"
+     "main": "Iterative version",
+     "p": 0.035
     },
     {
-     "name": "At most about log2 n comparisons",
-     "tier": "niche"
+     "main": "At most about log2 n comparisons",
+     "p": 0.0025
     },
     {
-     "name": "Returns -1 if not found",
-     "tier": "niche"
+     "main": "Returns -1 if not found",
+     "p": 0.0022
     },
     {
-     "name": "Divide and conquer",
-     "tier": "niche"
+     "main": "Divide and conquer",
+     "p": 0.0019
     },
     {
-     "name": "Integer overflow in / 2",
-     "tier": "niche"
+     "main": "Integer overflow in / 2",
+     "p": 0.0016
     },
     {
-     "name": "Midpoint index",
-     "tier": "niche"
+     "main": "Midpoint index",
+     "p": 0.0014
     },
     {
-     "name": "Number of iterations for 1000 elements is about 10",
-     "tier": "niche"
+     "main": "Number of iterations for 1000 elements is about 10",
+     "p": 0.0012
     },
     {
-     "name": "Works on ArrayList too",
-     "tier": "niche"
+     "main": "Works on ArrayList too",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -1923,87 +1923,87 @@
    "topic": "Recursion",
    "answers": [
     {
-     "name": "Recursion",
-     "tier": "broad"
+     "main": "Recursion",
+     "p": 0.21
     },
     {
-     "name": "Base case",
-     "tier": "broad"
+     "main": "Base case",
+     "p": 0.18
     },
     {
-     "name": "Recursive call",
-     "tier": "broad"
+     "main": "Recursive call",
+     "p": 0.15
     },
     {
-     "name": "Recursive case",
-     "tier": "broad"
+     "main": "Recursive case",
+     "p": 0.13
     },
     {
-     "name": "Stack overflow",
-     "tier": "medium",
+     "main": "Stack overflow",
      "aliases": [
       "StackOverflowError"
-     ]
+     ],
+     "p": 0.049
     },
     {
-     "name": "Call stack",
-     "tier": "medium"
+     "main": "Call stack",
+     "p": 0.044
     },
     {
-     "name": "Factorial",
-     "tier": "medium"
+     "main": "Factorial",
+     "p": 0.039
     },
     {
-     "name": "Fibonacci",
-     "tier": "medium"
+     "main": "Fibonacci",
+     "p": 0.035
     },
     {
-     "name": "Infinite recursion",
-     "tier": "niche"
+     "main": "Infinite recursion",
+     "p": 0.0025
     },
     {
-     "name": "Tracing recursive calls",
-     "tier": "niche"
+     "main": "Tracing recursive calls",
+     "p": 0.0022
     },
     {
-     "name": "Recursive merge sort",
-     "tier": "niche"
+     "main": "Recursive merge sort",
+     "p": 0.0019
     },
     {
-     "name": "Recursive binary search",
-     "tier": "niche"
+     "main": "Recursive binary search",
+     "p": 0.0016
     },
     {
-     "name": "Tail recursion",
-     "tier": "niche"
+     "main": "Tail recursion",
+     "p": 0.0014
     },
     {
-     "name": "Helper method with extra parameters",
-     "tier": "niche"
+     "main": "Helper method with extra parameters",
+     "p": 0.0012
     },
     {
-     "name": "Unwinding",
-     "tier": "niche"
+     "main": "Unwinding",
+     "p": 0.0011
     },
     {
-     "name": "Divide and conquer",
-     "tier": "niche"
+     "main": "Divide and conquer",
+     "p": 0.00093
     },
     {
-     "name": "Recursion vs iteration",
-     "tier": "niche"
+     "main": "Recursion vs iteration",
+     "p": 0.00081
     },
     {
-     "name": "Mutual recursion",
-     "tier": "niche"
+     "main": "Mutual recursion",
+     "p": 0.00071
     },
     {
-     "name": "Towers of Hanoi",
-     "tier": "niche"
+     "main": "Towers of Hanoi",
+     "p": 0.00061
     },
     {
-     "name": "Palindrome check",
-     "tier": "niche"
+     "main": "Palindrome check",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -2017,87 +2017,87 @@
    "topic": "Recursion",
    "answers": [
     {
-     "name": "Factorial",
-     "tier": "broad"
+     "main": "Factorial",
+     "p": 0.2
     },
     {
-     "name": "Fibonacci",
-     "tier": "broad"
+     "main": "Fibonacci",
+     "p": 0.17
     },
     {
-     "name": "Towers of Hanoi",
-     "tier": "broad"
+     "main": "Towers of Hanoi",
+     "p": 0.15
     },
     {
-     "name": "Sum of digits",
-     "tier": "broad"
+     "main": "Sum of digits",
+     "p": 0.13
     },
     {
-     "name": "Palindrome check",
-     "tier": "medium"
+     "main": "Palindrome check",
+     "p": 0.048
     },
     {
-     "name": "Reverse a string",
-     "tier": "medium"
+     "main": "Reverse a string",
+     "p": 0.043
     },
     {
-     "name": "Power function",
-     "tier": "medium"
+     "main": "Power function",
+     "p": 0.038
     },
     {
-     "name": "Binary search",
-     "tier": "medium"
+     "main": "Binary search",
+     "p": 0.034
     },
     {
-     "name": "Merge sort",
-     "tier": "medium"
+     "main": "Merge sort",
+     "p": 0.03
     },
     {
-     "name": "Greatest common divisor",
-     "tier": "niche",
+     "main": "Greatest common divisor",
      "aliases": [
       "GCD"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Permutations",
-     "tier": "niche"
+     "main": "Permutations",
+     "p": 0.0021
     },
     {
-     "name": "Flood fill",
-     "tier": "niche"
+     "main": "Flood fill",
+     "p": 0.0018
     },
     {
-     "name": "Count paths in a grid",
-     "tier": "niche"
+     "main": "Count paths in a grid",
+     "p": 0.0016
     },
     {
-     "name": "Subsets",
-     "tier": "niche"
+     "main": "Subsets",
+     "p": 0.0014
     },
     {
-     "name": "N-Queens",
-     "tier": "niche"
+     "main": "N-Queens",
+     "p": 0.0012
     },
     {
-     "name": "Ackermann function",
-     "tier": "niche"
+     "main": "Ackermann function",
+     "p": 0.001
     },
     {
-     "name": "Maze solving",
-     "tier": "niche"
+     "main": "Maze solving",
+     "p": 0.0009
     },
     {
-     "name": "Fractal drawing",
-     "tier": "niche"
+     "main": "Fractal drawing",
+     "p": 0.00078
     },
     {
-     "name": "Binary representation",
-     "tier": "niche"
+     "main": "Binary representation",
+     "p": 0.00068
     },
     {
-     "name": "Collatz sequence",
-     "tier": "niche"
+     "main": "Collatz sequence",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -2111,101 +2111,101 @@
    "topic": "Inheritance",
    "answers": [
     {
-     "name": "Inheritance",
-     "tier": "broad"
+     "main": "Inheritance",
+     "p": 0.2
     },
     {
-     "name": "Superclass",
-     "tier": "broad",
+     "main": "Superclass",
      "aliases": [
       "parent class"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Subclass",
-     "tier": "broad",
+     "main": "Subclass",
      "aliases": [
       "child class"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "extends",
-     "tier": "broad"
+     "main": "extends",
+     "p": 0.13
     },
     {
-     "name": "super",
-     "tier": "medium"
+     "main": "super",
+     "p": 0.048
     },
     {
-     "name": "Method overriding",
-     "tier": "medium",
+     "main": "Method overriding",
      "aliases": [
       "override"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "is-a relationship",
-     "tier": "medium"
+     "main": "is-a relationship",
+     "p": 0.038
     },
     {
-     "name": "Polymorphism",
-     "tier": "medium"
+     "main": "Polymorphism",
+     "p": 0.034
     },
     {
-     "name": "Object class",
-     "tier": "medium"
+     "main": "Object class",
+     "p": 0.03
     },
     {
-     "name": "super() constructor call",
-     "tier": "niche"
+     "main": "super() constructor call",
+     "p": 0.0024
     },
     {
-     "name": "Dynamic binding",
-     "tier": "niche"
+     "main": "Dynamic binding",
+     "p": 0.0021
     },
     {
-     "name": "Static type",
-     "tier": "niche"
+     "main": "Static type",
+     "p": 0.0018
     },
     {
-     "name": "Dynamic type",
-     "tier": "niche"
+     "main": "Dynamic type",
+     "p": 0.0016
     },
     {
-     "name": "Casting",
-     "tier": "niche"
+     "main": "Casting",
+     "p": 0.0014
     },
     {
-     "name": "Inherited methods",
-     "tier": "niche"
+     "main": "Inherited methods",
+     "p": 0.0012
     },
     {
-     "name": "Hierarchy",
-     "tier": "niche"
+     "main": "Hierarchy",
+     "p": 0.001
     },
     {
-     "name": "Abstract class",
-     "tier": "niche"
+     "main": "Abstract class",
+     "p": 0.0009
     },
     {
-     "name": "Implicit super call",
-     "tier": "niche"
+     "main": "Implicit super call",
+     "p": 0.00078
     },
     {
-     "name": "Method resolution",
-     "tier": "niche"
+     "main": "Method resolution",
+     "p": 0.00068
     },
     {
-     "name": "toString override",
-     "tier": "niche"
+     "main": "toString override",
+     "p": 0.00059
     },
     {
-     "name": "equals override",
-     "tier": "niche"
+     "main": "equals override",
+     "p": 0.00052
     },
     {
-     "name": "Class hierarchy diagram",
-     "tier": "niche"
+     "main": "Class hierarchy diagram",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -2219,98 +2219,98 @@
    "topic": "Using Objects",
    "answers": [
     {
-     "name": "System.out.println",
-     "tier": "broad",
+     "main": "System.out.println",
      "aliases": [
       "println"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "System.out.print",
-     "tier": "broad",
+     "main": "System.out.print",
      "aliases": [
       "print"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "nextInt",
-     "tier": "broad"
+     "main": "nextInt",
+     "p": 0.14
     },
     {
-     "name": "nextLine",
-     "tier": "broad"
+     "main": "nextLine",
+     "p": 0.12
     },
     {
-     "name": "next",
-     "tier": "medium"
+     "main": "next",
+     "p": 0.046
     },
     {
-     "name": "nextDouble",
-     "tier": "medium"
+     "main": "nextDouble",
+     "p": 0.041
     },
     {
-     "name": "hasNext",
-     "tier": "medium"
+     "main": "hasNext",
+     "p": 0.037
     },
     {
-     "name": "printf",
-     "tier": "medium"
+     "main": "printf",
+     "p": 0.033
     },
     {
-     "name": "Scanner",
-     "tier": "medium"
+     "main": "Scanner",
+     "p": 0.029
     },
     {
-     "name": "close",
-     "tier": "medium"
+     "main": "close",
+     "p": 0.026
     },
     {
-     "name": "hasNextInt",
-     "tier": "niche"
+     "main": "hasNextInt",
+     "p": 0.0023
     },
     {
-     "name": "nextBoolean",
-     "tier": "niche"
+     "main": "nextBoolean",
+     "p": 0.002
     },
     {
-     "name": "hasNextLine",
-     "tier": "niche"
+     "main": "hasNextLine",
+     "p": 0.0018
     },
     {
-     "name": "System.in",
-     "tier": "niche"
+     "main": "System.in",
+     "p": 0.0015
     },
     {
-     "name": "String.format",
-     "tier": "niche"
+     "main": "String.format",
+     "p": 0.0013
     },
     {
-     "name": "System.err.println",
-     "tier": "niche"
+     "main": "System.err.println",
+     "p": 0.0012
     },
     {
-     "name": "BufferedReader",
-     "tier": "niche"
+     "main": "BufferedReader",
+     "p": 0.001
     },
     {
-     "name": "readLine",
-     "tier": "niche"
+     "main": "readLine",
+     "p": 0.00087
     },
     {
-     "name": "PrintWriter",
-     "tier": "niche"
+     "main": "PrintWriter",
+     "p": 0.00076
     },
     {
-     "name": "FileReader",
-     "tier": "niche"
+     "main": "FileReader",
+     "p": 0.00066
     },
     {
-     "name": "nextLong",
-     "tier": "niche"
+     "main": "nextLong",
+     "p": 0.00057
     },
     {
-     "name": "useDelimiter",
-     "tier": "niche"
+     "main": "useDelimiter",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -2325,80 +2325,80 @@
    "topic": "Using Objects",
    "answers": [
     {
-     "name": "Integer",
-     "tier": "broad"
+     "main": "Integer",
+     "p": 0.21
     },
     {
-     "name": "Double",
-     "tier": "broad"
+     "main": "Double",
+     "p": 0.18
     },
     {
-     "name": "Boolean",
-     "tier": "broad"
+     "main": "Boolean",
+     "p": 0.15
     },
     {
-     "name": "Character",
-     "tier": "broad"
+     "main": "Character",
+     "p": 0.13
     },
     {
-     "name": "Autoboxing",
-     "tier": "medium"
+     "main": "Autoboxing",
+     "p": 0.05
     },
     {
-     "name": "Unboxing",
-     "tier": "medium"
+     "main": "Unboxing",
+     "p": 0.044
     },
     {
-     "name": "Wrapper class",
-     "tier": "medium"
+     "main": "Wrapper class",
+     "p": 0.039
     },
     {
-     "name": "Integer.parseInt",
-     "tier": "medium"
+     "main": "Integer.parseInt",
+     "p": 0.035
     },
     {
-     "name": "Long",
-     "tier": "niche"
+     "main": "Long",
+     "p": 0.0025
     },
     {
-     "name": "Float",
-     "tier": "niche"
+     "main": "Float",
+     "p": 0.0022
     },
     {
-     "name": "Short",
-     "tier": "niche"
+     "main": "Short",
+     "p": 0.0019
     },
     {
-     "name": "Byte",
-     "tier": "niche"
+     "main": "Byte",
+     "p": 0.0016
     },
     {
-     "name": "Integer.MAX_VALUE",
-     "tier": "niche"
+     "main": "Integer.MAX_VALUE",
+     "p": 0.0014
     },
     {
-     "name": "Integer.MIN_VALUE",
-     "tier": "niche"
+     "main": "Integer.MIN_VALUE",
+     "p": 0.0012
     },
     {
-     "name": "Double.parseDouble",
-     "tier": "niche"
+     "main": "Double.parseDouble",
+     "p": 0.0011
     },
     {
-     "name": "Integer.valueOf",
-     "tier": "niche"
+     "main": "Integer.valueOf",
+     "p": 0.00093
     },
     {
-     "name": "intValue",
-     "tier": "niche"
+     "main": "intValue",
+     "p": 0.00081
     },
     {
-     "name": "doubleValue",
-     "tier": "niche"
+     "main": "doubleValue",
+     "p": 0.00071
     },
     {
-     "name": "NullPointerException on unboxing",
-     "tier": "niche"
+     "main": "NullPointerException on unboxing",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -2412,76 +2412,76 @@
    "topic": "Primitive Types",
    "answers": [
     {
-     "name": "true",
-     "tier": "broad"
+     "main": "true",
+     "p": 0.21
     },
     {
-     "name": "false",
-     "tier": "broad"
+     "main": "false",
+     "p": 0.18
     },
     {
-     "name": "null",
-     "tier": "broad"
+     "main": "null",
+     "p": 0.15
     },
     {
-     "name": "0",
-     "tier": "broad"
+     "main": "0",
+     "p": 0.13
     },
     {
-     "name": "Integer.MAX_VALUE",
-     "tier": "medium"
+     "main": "Integer.MAX_VALUE",
+     "p": 0.05
     },
     {
-     "name": "Integer.MIN_VALUE",
-     "tier": "medium"
+     "main": "Integer.MIN_VALUE",
+     "p": 0.044
     },
     {
-     "name": "Math.PI",
-     "tier": "medium"
+     "main": "Math.PI",
+     "p": 0.039
     },
     {
-     "name": "Math.E",
-     "tier": "medium"
+     "main": "Math.E",
+     "p": 0.035
     },
     {
-     "name": "Double.MAX_VALUE",
-     "tier": "niche"
+     "main": "Double.MAX_VALUE",
+     "p": 0.0025
     },
     {
-     "name": "Double.MIN_VALUE",
-     "tier": "niche"
+     "main": "Double.MIN_VALUE",
+     "p": 0.0022
     },
     {
-     "name": "Long.MAX_VALUE",
-     "tier": "niche"
+     "main": "Long.MAX_VALUE",
+     "p": 0.0019
     },
     {
-     "name": "Character.MAX_VALUE",
-     "tier": "niche"
+     "main": "Character.MAX_VALUE",
+     "p": 0.0016
     },
     {
-     "name": "NaN",
-     "tier": "niche"
+     "main": "NaN",
+     "p": 0.0014
     },
     {
-     "name": "Infinity",
-     "tier": "niche"
+     "main": "Infinity",
+     "p": 0.0012
     },
     {
-     "name": "Empty string",
-     "tier": "niche"
+     "main": "Empty string",
+     "p": 0.0011
     },
     {
-     "name": "Escape sequence",
-     "tier": "niche"
+     "main": "Escape sequence",
+     "p": 0.00093
     },
     {
-     "name": "Newline character",
-     "tier": "niche"
+     "main": "Newline character",
+     "p": 0.00081
     },
     {
-     "name": "Tab character",
-     "tier": "niche"
+     "main": "Tab character",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -2495,64 +2495,64 @@
    "topic": "String Methods",
    "answers": [
     {
-     "name": "Newline",
-     "tier": "broad"
+     "main": "Newline",
+     "p": 0.22
     },
     {
-     "name": "Tab",
-     "tier": "broad"
+     "main": "Tab",
+     "p": 0.19
     },
     {
-     "name": "Backslash",
-     "tier": "broad"
+     "main": "Backslash",
+     "p": 0.16
     },
     {
-     "name": "Double quote",
-     "tier": "broad"
+     "main": "Double quote",
+     "p": 0.14
     },
     {
-     "name": "Single quote",
-     "tier": "medium"
+     "main": "Single quote",
+     "p": 0.052
     },
     {
-     "name": "Carriage return",
-     "tier": "medium"
+     "main": "Carriage return",
+     "p": 0.046
     },
     {
-     "name": "Unicode escape",
-     "tier": "medium"
+     "main": "Unicode escape",
+     "p": 0.041
     },
     {
-     "name": "Backspace",
-     "tier": "niche"
+     "main": "Backspace",
+     "p": 0.0026
     },
     {
-     "name": "Form feed",
-     "tier": "niche"
+     "main": "Form feed",
+     "p": 0.0023
     },
     {
-     "name": "Null character",
-     "tier": "niche"
+     "main": "Null character",
+     "p": 0.002
     },
     {
-     "name": "Octal escape",
-     "tier": "niche"
+     "main": "Octal escape",
+     "p": 0.0017
     },
     {
-     "name": "Text block",
-     "tier": "niche"
+     "main": "Text block",
+     "p": 0.0015
     },
     {
-     "name": "String concatenation with +",
-     "tier": "niche"
+     "main": "String concatenation with +",
+     "p": 0.0013
     },
     {
-     "name": "Empty string",
-     "tier": "niche"
+     "main": "Empty string",
+     "p": 0.0011
     },
     {
-     "name": "Character literal",
-     "tier": "niche"
+     "main": "Character literal",
+     "p": 0.00098
     }
    ],
    "decoys": [
@@ -2566,99 +2566,99 @@
    "topic": "Primitive Types",
    "answers": [
     {
-     "name": "Variable",
-     "tier": "broad"
+     "main": "Variable",
+     "p": 0.18
     },
     {
-     "name": "Declaration",
-     "tier": "broad"
+     "main": "Declaration",
+     "p": 0.15
     },
     {
-     "name": "Assignment",
-     "tier": "broad"
+     "main": "Assignment",
+     "p": 0.13
     },
     {
-     "name": "Initialization",
-     "tier": "broad"
+     "main": "Initialization",
+     "p": 0.11
     },
     {
-     "name": "Data type",
-     "tier": "broad"
+     "main": "Data type",
+     "p": 0.096
     },
     {
-     "name": "Primitive type",
-     "tier": "medium"
+     "main": "Primitive type",
+     "p": 0.042
     },
     {
-     "name": "Reference type",
-     "tier": "medium"
+     "main": "Reference type",
+     "p": 0.038
     },
     {
-     "name": "Constant",
-     "tier": "medium",
+     "main": "Constant",
      "aliases": [
       "final variable"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Casting",
-     "tier": "medium"
+     "main": "Casting",
+     "p": 0.03
     },
     {
-     "name": "Scope",
-     "tier": "medium"
+     "main": "Scope",
+     "p": 0.027
     },
     {
-     "name": "Local variable",
-     "tier": "niche"
+     "main": "Local variable",
+     "p": 0.0021
     },
     {
-     "name": "Instance variable",
-     "tier": "niche"
+     "main": "Instance variable",
+     "p": 0.0018
     },
     {
-     "name": "Static variable",
-     "tier": "niche"
+     "main": "Static variable",
+     "p": 0.0016
     },
     {
-     "name": "Widening conversion",
-     "tier": "niche"
+     "main": "Widening conversion",
+     "p": 0.0014
     },
     {
-     "name": "Narrowing conversion",
-     "tier": "niche"
+     "main": "Narrowing conversion",
+     "p": 0.0012
     },
     {
-     "name": "Truncation",
-     "tier": "niche"
+     "main": "Truncation",
+     "p": 0.0011
     },
     {
-     "name": "Integer overflow",
-     "tier": "niche"
+     "main": "Integer overflow",
+     "p": 0.00092
     },
     {
-     "name": "Default value",
-     "tier": "niche"
+     "main": "Default value",
+     "p": 0.0008
     },
     {
-     "name": "Literal",
-     "tier": "niche"
+     "main": "Literal",
+     "p": 0.00069
     },
     {
-     "name": "Identifier",
-     "tier": "niche"
+     "main": "Identifier",
+     "p": 0.0006
     },
     {
-     "name": "Camel case",
-     "tier": "niche"
+     "main": "Camel case",
+     "p": 0.00053
     },
     {
-     "name": "Aliasing",
-     "tier": "niche"
+     "main": "Aliasing",
+     "p": 0.00046
     },
     {
-     "name": "Garbage collection",
-     "tier": "niche"
+     "main": "Garbage collection",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -2672,99 +2672,99 @@
    "topic": "Algorithms",
    "answers": [
     {
-     "name": "O(n)",
-     "tier": "broad",
+     "main": "O(n)",
      "aliases": [
       "linear time"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "O(1)",
-     "tier": "broad",
+     "main": "O(1)",
      "aliases": [
       "constant time"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "O(log n)",
-     "tier": "broad",
+     "main": "O(log n)",
      "aliases": [
       "logarithmic time"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "O(n squared)",
-     "tier": "broad",
+     "main": "O(n squared)",
      "aliases": [
       "quadratic time"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "O(n log n)",
-     "tier": "medium"
+     "main": "O(n log n)",
+     "p": 0.048
     },
     {
-     "name": "Best case",
-     "tier": "medium"
+     "main": "Best case",
+     "p": 0.043
     },
     {
-     "name": "Worst case",
-     "tier": "medium"
+     "main": "Worst case",
+     "p": 0.038
     },
     {
-     "name": "Average case",
-     "tier": "medium"
+     "main": "Average case",
+     "p": 0.034
     },
     {
-     "name": "Statement execution count",
-     "tier": "medium"
+     "main": "Statement execution count",
+     "p": 0.03
     },
     {
-     "name": "Exponential time",
-     "tier": "niche",
+     "main": "Exponential time",
      "aliases": [
       "O(2^n)"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Factorial time",
-     "tier": "niche"
+     "main": "Factorial time",
+     "p": 0.0021
     },
     {
-     "name": "Cubic time",
-     "tier": "niche"
+     "main": "Cubic time",
+     "p": 0.0018
     },
     {
-     "name": "Space complexity",
-     "tier": "niche"
+     "main": "Space complexity",
+     "p": 0.0016
     },
     {
-     "name": "Time complexity",
-     "tier": "niche"
+     "main": "Time complexity",
+     "p": 0.0014
     },
     {
-     "name": "Asymptotic analysis",
-     "tier": "niche"
+     "main": "Asymptotic analysis",
+     "p": 0.0012
     },
     {
-     "name": "Big Omega",
-     "tier": "niche"
+     "main": "Big Omega",
+     "p": 0.001
     },
     {
-     "name": "Big Theta",
-     "tier": "niche"
+     "main": "Big Theta",
+     "p": 0.0009
     },
     {
-     "name": "Amortized",
-     "tier": "niche"
+     "main": "Amortized",
+     "p": 0.00078
     },
     {
-     "name": "Polynomial time",
-     "tier": "niche"
+     "main": "Polynomial time",
+     "p": 0.00068
     },
     {
-     "name": "Tight bound",
-     "tier": "niche"
+     "main": "Tight bound",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -2778,95 +2778,95 @@
    "topic": "Program Design",
    "answers": [
     {
-     "name": "Design",
-     "tier": "broad"
+     "main": "Design",
+     "p": 0.2
     },
     {
-     "name": "Coding",
-     "tier": "broad",
+     "main": "Coding",
      "aliases": [
       "implementation"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Testing",
-     "tier": "broad"
+     "main": "Testing",
+     "p": 0.15
     },
     {
-     "name": "Debugging",
-     "tier": "broad"
+     "main": "Debugging",
+     "p": 0.13
     },
     {
-     "name": "Requirements",
-     "tier": "medium"
+     "main": "Requirements",
+     "p": 0.048
     },
     {
-     "name": "Pseudocode",
-     "tier": "medium"
+     "main": "Pseudocode",
+     "p": 0.042
     },
     {
-     "name": "Flowchart",
-     "tier": "medium"
+     "main": "Flowchart",
+     "p": 0.038
     },
     {
-     "name": "Documentation",
-     "tier": "medium"
+     "main": "Documentation",
+     "p": 0.034
     },
     {
-     "name": "Maintenance",
-     "tier": "medium"
+     "main": "Maintenance",
+     "p": 0.03
     },
     {
-     "name": "Top-down design",
-     "tier": "niche"
+     "main": "Top-down design",
+     "p": 0.0024
     },
     {
-     "name": "Bottom-up design",
-     "tier": "niche"
+     "main": "Bottom-up design",
+     "p": 0.0021
     },
     {
-     "name": "Iterative development",
-     "tier": "niche"
+     "main": "Iterative development",
+     "p": 0.0018
     },
     {
-     "name": "Code review",
-     "tier": "niche"
+     "main": "Code review",
+     "p": 0.0016
     },
     {
-     "name": "Refactoring",
-     "tier": "niche"
+     "main": "Refactoring",
+     "p": 0.0014
     },
     {
-     "name": "Unit testing",
-     "tier": "niche"
+     "main": "Unit testing",
+     "p": 0.0012
     },
     {
-     "name": "Test cases",
-     "tier": "niche"
+     "main": "Test cases",
+     "p": 0.001
     },
     {
-     "name": "Edge cases",
-     "tier": "niche"
+     "main": "Edge cases",
+     "p": 0.0009
     },
     {
-     "name": "Version control",
-     "tier": "niche"
+     "main": "Version control",
+     "p": 0.00078
     },
     {
-     "name": "Specification",
-     "tier": "niche"
+     "main": "Specification",
+     "p": 0.00068
     },
     {
-     "name": "User stories",
-     "tier": "niche"
+     "main": "User stories",
+     "p": 0.00059
     },
     {
-     "name": "Agile",
-     "tier": "niche"
+     "main": "Agile",
+     "p": 0.00052
     },
     {
-     "name": "Prototype",
-     "tier": "niche"
+     "main": "Prototype",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -2880,94 +2880,94 @@
    "topic": "Program Design",
    "answers": [
     {
-     "name": "Print statements",
-     "tier": "broad",
+     "main": "Print statements",
      "aliases": [
       "println debugging"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Test cases",
-     "tier": "broad"
+     "main": "Test cases",
+     "p": 0.17
     },
     {
-     "name": "Debugger",
-     "tier": "broad"
+     "main": "Debugger",
+     "p": 0.15
     },
     {
-     "name": "Tracing",
-     "tier": "broad"
+     "main": "Tracing",
+     "p": 0.13
     },
     {
-     "name": "Edge cases",
-     "tier": "medium"
+     "main": "Edge cases",
+     "p": 0.048
     },
     {
-     "name": "Breakpoints",
-     "tier": "medium"
+     "main": "Breakpoints",
+     "p": 0.042
     },
     {
-     "name": "Unit tests",
-     "tier": "medium"
+     "main": "Unit tests",
+     "p": 0.038
     },
     {
-     "name": "Hand trace",
-     "tier": "medium",
+     "main": "Hand trace",
      "aliases": [
       "desk check"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Boundary values",
-     "tier": "medium"
+     "main": "Boundary values",
+     "p": 0.03
     },
     {
-     "name": "Rubber duck debugging",
-     "tier": "niche"
+     "main": "Rubber duck debugging",
+     "p": 0.0024
     },
     {
-     "name": "Assertions",
-     "tier": "niche"
+     "main": "Assertions",
+     "p": 0.0021
     },
     {
-     "name": "Code walkthrough",
-     "tier": "niche"
+     "main": "Code walkthrough",
+     "p": 0.0018
     },
     {
-     "name": "Stepping through code",
-     "tier": "niche"
+     "main": "Stepping through code",
+     "p": 0.0016
     },
     {
-     "name": "Logging",
-     "tier": "niche"
+     "main": "Logging",
+     "p": 0.0014
     },
     {
-     "name": "Regression testing",
-     "tier": "niche"
+     "main": "Regression testing",
+     "p": 0.0012
     },
     {
-     "name": "JUnit",
-     "tier": "niche"
+     "main": "JUnit",
+     "p": 0.001
     },
     {
-     "name": "Watch variables",
-     "tier": "niche"
+     "main": "Watch variables",
+     "p": 0.0009
     },
     {
-     "name": "Black-box testing",
-     "tier": "niche"
+     "main": "Black-box testing",
+     "p": 0.00078
     },
     {
-     "name": "White-box testing",
-     "tier": "niche"
+     "main": "White-box testing",
+     "p": 0.00068
     },
     {
-     "name": "Stack trace",
-     "tier": "niche"
+     "main": "Stack trace",
+     "p": 0.00059
     },
     {
-     "name": "Binary search debugging",
-     "tier": "niche"
+     "main": "Binary search debugging",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -2981,102 +2981,102 @@
    "topic": "Java Platform",
    "answers": [
     {
-     "name": "Object-oriented",
-     "tier": "broad"
+     "main": "Object-oriented",
+     "p": 0.19
     },
     {
-     "name": "Platform independent",
-     "tier": "broad"
+     "main": "Platform independent",
+     "p": 0.17
     },
     {
-     "name": "Compiler",
-     "tier": "broad"
+     "main": "Compiler",
+     "p": 0.14
     },
     {
-     "name": "JVM",
-     "tier": "broad",
+     "main": "JVM",
      "aliases": [
       "Java Virtual Machine"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Bytecode",
-     "tier": "medium"
+     "main": "Bytecode",
+     "p": 0.046
     },
     {
-     "name": "Garbage collection",
-     "tier": "medium"
+     "main": "Garbage collection",
+     "p": 0.041
     },
     {
-     "name": "Strongly typed",
-     "tier": "medium"
+     "main": "Strongly typed",
+     "p": 0.037
     },
     {
-     "name": "JDK",
-     "tier": "medium"
+     "main": "JDK",
+     "p": 0.033
     },
     {
-     "name": "JRE",
-     "tier": "medium"
+     "main": "JRE",
+     "p": 0.029
     },
     {
-     "name": "Write once, run anywhere",
-     "tier": "medium"
+     "main": "Write once, run anywhere",
+     "p": 0.026
     },
     {
-     "name": "Javadoc",
-     "tier": "niche"
+     "main": "Javadoc",
+     "p": 0.0023
     },
     {
-     "name": "Java API",
-     "tier": "niche"
+     "main": "Java API",
+     "p": 0.002
     },
     {
-     "name": "Just-in-time compilation",
-     "tier": "niche",
+     "main": "Just-in-time compilation",
      "aliases": [
       "JIT"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Static typing",
-     "tier": "niche"
+     "main": "Static typing",
+     "p": 0.0015
     },
     {
-     "name": "Exception handling",
-     "tier": "niche"
+     "main": "Exception handling",
+     "p": 0.0013
     },
     {
-     "name": "Packages",
-     "tier": "niche"
+     "main": "Packages",
+     "p": 0.0012
     },
     {
-     "name": "Classpath",
-     "tier": "niche"
+     "main": "Classpath",
+     "p": 0.001
     },
     {
-     "name": "main method",
-     "tier": "niche"
+     "main": "main method",
+     "p": 0.00087
     },
     {
-     "name": "Generics",
-     "tier": "niche"
+     "main": "Generics",
+     "p": 0.00076
     },
     {
-     "name": "Lambda expressions",
-     "tier": "niche"
+     "main": "Lambda expressions",
+     "p": 0.00066
     },
     {
-     "name": "Streams",
-     "tier": "niche"
+     "main": "Streams",
+     "p": 0.00057
     },
     {
-     "name": "Multithreading",
-     "tier": "niche"
+     "main": "Multithreading",
+     "p": 0.0005
     },
     {
-     "name": "Unicode support",
-     "tier": "niche"
+     "main": "Unicode support",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -3090,84 +3090,84 @@
    "topic": "String Methods",
    "answers": [
     {
-     "name": "Reverse a string",
-     "tier": "broad"
+     "main": "Reverse a string",
+     "p": 0.2
     },
     {
-     "name": "Count vowels",
-     "tier": "broad"
+     "main": "Count vowels",
+     "p": 0.17
     },
     {
-     "name": "Find a substring",
-     "tier": "broad"
+     "main": "Find a substring",
+     "p": 0.15
     },
     {
-     "name": "Check palindrome",
-     "tier": "broad"
+     "main": "Check palindrome",
+     "p": 0.13
     },
     {
-     "name": "Count occurrences of a character",
-     "tier": "medium"
+     "main": "Count occurrences of a character",
+     "p": 0.048
     },
     {
-     "name": "Replace characters",
-     "tier": "medium"
+     "main": "Replace characters",
+     "p": 0.043
     },
     {
-     "name": "Capitalize words",
-     "tier": "medium"
+     "main": "Capitalize words",
+     "p": 0.038
     },
     {
-     "name": "Remove spaces",
-     "tier": "medium"
+     "main": "Remove spaces",
+     "p": 0.034
     },
     {
-     "name": "Compare strings alphabetically",
-     "tier": "medium"
+     "main": "Compare strings alphabetically",
+     "p": 0.03
     },
     {
-     "name": "Split into words",
-     "tier": "niche"
+     "main": "Split into words",
+     "p": 0.0024
     },
     {
-     "name": "Find the longest word",
-     "tier": "niche"
+     "main": "Find the longest word",
+     "p": 0.0021
     },
     {
-     "name": "Caesar cipher",
-     "tier": "niche"
+     "main": "Caesar cipher",
+     "p": 0.0018
     },
     {
-     "name": "Pig Latin",
-     "tier": "niche"
+     "main": "Pig Latin",
+     "p": 0.0016
     },
     {
-     "name": "Anagram check",
-     "tier": "niche"
+     "main": "Anagram check",
+     "p": 0.0014
     },
     {
-     "name": "Character frequency",
-     "tier": "niche"
+     "main": "Character frequency",
+     "p": 0.0012
     },
     {
-     "name": "Remove duplicates",
-     "tier": "niche"
+     "main": "Remove duplicates",
+     "p": 0.001
     },
     {
-     "name": "Insert into a string",
-     "tier": "niche"
+     "main": "Insert into a string",
+     "p": 0.0009
     },
     {
-     "name": "Parse numbers from a string",
-     "tier": "niche"
+     "main": "Parse numbers from a string",
+     "p": 0.00078
     },
     {
-     "name": "Find all indexes",
-     "tier": "niche"
+     "main": "Find all indexes",
+     "p": 0.00068
     },
     {
-     "name": "Count words",
-     "tier": "niche"
+     "main": "Count words",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -3181,83 +3181,83 @@
    "topic": "Using Objects",
    "answers": [
     {
-     "name": "Reference",
-     "tier": "broad"
+     "main": "Reference",
+     "p": 0.21
     },
     {
-     "name": "Object",
-     "tier": "broad"
+     "main": "Object",
+     "p": 0.18
     },
     {
-     "name": "null",
-     "tier": "broad"
+     "main": "null",
+     "p": 0.15
     },
     {
-     "name": "new",
-     "tier": "broad"
+     "main": "new",
+     "p": 0.13
     },
     {
-     "name": "Aliasing",
-     "tier": "medium"
+     "main": "Aliasing",
+     "p": 0.05
     },
     {
-     "name": "Garbage collection",
-     "tier": "medium"
+     "main": "Garbage collection",
+     "p": 0.044
     },
     {
-     "name": "Heap",
-     "tier": "medium"
+     "main": "Heap",
+     "p": 0.039
     },
     {
-     "name": "Instantiation",
-     "tier": "medium"
+     "main": "Instantiation",
+     "p": 0.035
     },
     {
-     "name": "Reference equality (",
-     "tier": "niche",
+     "main": "Reference equality (",
      "aliases": [
       ")"
-     ]
+     ],
+     "p": 0.0025
     },
     {
-     "name": "Content equality",
-     "tier": "niche"
+     "main": "Content equality",
+     "p": 0.0022
     },
     {
-     "name": "Null reference",
-     "tier": "niche"
+     "main": "Null reference",
+     "p": 0.0019
     },
     {
-     "name": "Immutable object",
-     "tier": "niche"
+     "main": "Immutable object",
+     "p": 0.0016
     },
     {
-     "name": "Mutable object",
-     "tier": "niche"
+     "main": "Mutable object",
+     "p": 0.0014
     },
     {
-     "name": "Shallow copy",
-     "tier": "niche"
+     "main": "Shallow copy",
+     "p": 0.0012
     },
     {
-     "name": "Deep copy",
-     "tier": "niche"
+     "main": "Deep copy",
+     "p": 0.0011
     },
     {
-     "name": "Pass by value of references",
-     "tier": "niche"
+     "main": "Pass by value of references",
+     "p": 0.00093
     },
     {
-     "name": "Stack memory",
-     "tier": "niche"
+     "main": "Stack memory",
+     "p": 0.00081
     },
     {
-     "name": "Dangling reference",
-     "tier": "niche"
+     "main": "Dangling reference",
+     "p": 0.00071
     },
     {
-     "name": "Object identity",
-     "tier": "niche"
+     "main": "Object identity",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -3271,72 +3271,72 @@
    "topic": "Using Objects",
    "answers": [
     {
-     "name": "String",
-     "tier": "broad"
+     "main": "String",
+     "p": 0.24
     },
     {
-     "name": "Integer",
-     "tier": "broad"
+     "main": "Integer",
+     "p": 0.21
     },
     {
-     "name": "Immutable",
-     "tier": "broad"
+     "main": "Immutable",
+     "p": 0.18
     },
     {
-     "name": "Double",
-     "tier": "medium"
+     "main": "Double",
+     "p": 0.059
     },
     {
-     "name": "Boolean",
-     "tier": "medium"
+     "main": "Boolean",
+     "p": 0.052
     },
     {
-     "name": "Character",
-     "tier": "medium"
+     "main": "Character",
+     "p": 0.046
     },
     {
-     "name": "final keyword",
-     "tier": "medium"
+     "main": "final keyword",
+     "p": 0.041
     },
     {
-     "name": "Wrapper classes",
-     "tier": "niche"
+     "main": "Wrapper classes",
+     "p": 0.0029
     },
     {
-     "name": "String pool",
-     "tier": "niche"
+     "main": "String pool",
+     "p": 0.0025
     },
     {
-     "name": "LocalDate",
-     "tier": "niche"
+     "main": "LocalDate",
+     "p": 0.0022
     },
     {
-     "name": "BigInteger",
-     "tier": "niche"
+     "main": "BigInteger",
+     "p": 0.0019
     },
     {
-     "name": "BigDecimal",
-     "tier": "niche"
+     "main": "BigDecimal",
+     "p": 0.0017
     },
     {
-     "name": "Records",
-     "tier": "niche"
+     "main": "Records",
+     "p": 0.0015
     },
     {
-     "name": "Defensive copy",
-     "tier": "niche"
+     "main": "Defensive copy",
+     "p": 0.0013
     },
     {
-     "name": "Unmodifiable list",
-     "tier": "niche"
+     "main": "Unmodifiable list",
+     "p": 0.0011
     },
     {
-     "name": "Constant",
-     "tier": "niche"
+     "main": "Constant",
+     "p": 0.00096
     },
     {
-     "name": "Thread safety",
-     "tier": "niche"
+     "main": "Thread safety",
+     "p": 0.00084
     }
    ],
    "decoys": [
@@ -3350,84 +3350,84 @@
    "topic": "Exam Skills",
    "answers": [
     {
-     "name": "Methods and control structures",
-     "tier": "broad"
+     "main": "Methods and control structures",
+     "p": 0.2
     },
     {
-     "name": "Class design",
-     "tier": "broad"
+     "main": "Class design",
+     "p": 0.17
     },
     {
-     "name": "Array or ArrayList",
-     "tier": "broad"
+     "main": "Array or ArrayList",
+     "p": 0.15
     },
     {
-     "name": "2D array",
-     "tier": "broad"
+     "main": "2D array",
+     "p": 0.13
     },
     {
-     "name": "Write a method",
-     "tier": "medium"
+     "main": "Write a method",
+     "p": 0.048
     },
     {
-     "name": "Write a class",
-     "tier": "medium"
+     "main": "Write a class",
+     "p": 0.043
     },
     {
-     "name": "Use provided methods",
-     "tier": "medium"
+     "main": "Use provided methods",
+     "p": 0.038
     },
     {
-     "name": "Preconditions",
-     "tier": "medium"
+     "main": "Preconditions",
+     "p": 0.034
     },
     {
-     "name": "Postconditions",
-     "tier": "medium"
+     "main": "Postconditions",
+     "p": 0.03
     },
     {
-     "name": "Partial credit rubric",
-     "tier": "niche"
+     "main": "Partial credit rubric",
+     "p": 0.0024
     },
     {
-     "name": "Helper methods",
-     "tier": "niche"
+     "main": "Helper methods",
+     "p": 0.0021
     },
     {
-     "name": "Do not destroy persistent data",
-     "tier": "niche"
+     "main": "Do not destroy persistent data",
+     "p": 0.0018
     },
     {
-     "name": "Return statement",
-     "tier": "niche"
+     "main": "Return statement",
+     "p": 0.0016
     },
     {
-     "name": "Loop bounds",
-     "tier": "niche"
+     "main": "Loop bounds",
+     "p": 0.0014
     },
     {
-     "name": "Penalties",
-     "tier": "niche"
+     "main": "Penalties",
+     "p": 0.0012
     },
     {
-     "name": "Canonical solution",
-     "tier": "niche"
+     "main": "Canonical solution",
+     "p": 0.001
     },
     {
-     "name": "Method header given",
-     "tier": "niche"
+     "main": "Method header given",
+     "p": 0.0009
     },
     {
-     "name": "Traversal",
-     "tier": "niche"
+     "main": "Traversal",
+     "p": 0.00078
     },
     {
-     "name": "Accessor method call",
-     "tier": "niche"
+     "main": "Accessor method call",
+     "p": 0.00068
     },
     {
-     "name": "Constructor implementation",
-     "tier": "niche"
+     "main": "Constructor implementation",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -3441,156 +3441,156 @@
    "topic": "History",
    "answers": [
     {
-     "name": "Alan Turing",
-     "tier": "broad",
+     "main": "Alan Turing",
      "aliases": [
       "Turing"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Ada Lovelace",
-     "tier": "broad",
+     "main": "Ada Lovelace",
      "aliases": [
       "Lovelace"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Bill Gates",
-     "tier": "broad",
+     "main": "Bill Gates",
      "aliases": [
       "Gates"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Steve Jobs",
-     "tier": "broad",
+     "main": "Steve Jobs",
      "aliases": [
       "Jobs"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Grace Hopper",
-     "tier": "medium",
+     "main": "Grace Hopper",
      "aliases": [
       "Hopper"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Charles Babbage",
-     "tier": "medium",
+     "main": "Charles Babbage",
      "aliases": [
       "Babbage"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "James Gosling",
-     "tier": "medium",
+     "main": "James Gosling",
      "aliases": [
       "Gosling"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Tim Berners-Lee",
-     "tier": "medium",
+     "main": "Tim Berners-Lee",
      "aliases": [
       "Berners-Lee"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "John von Neumann",
-     "tier": "medium",
+     "main": "John von Neumann",
      "aliases": [
       "von Neumann"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Donald Knuth",
-     "tier": "niche",
+     "main": "Donald Knuth",
      "aliases": [
       "Knuth"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Dennis Ritchie",
-     "tier": "niche",
+     "main": "Dennis Ritchie",
      "aliases": [
       "Ritchie"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Ken Thompson",
-     "tier": "niche"
+     "main": "Ken Thompson",
+     "p": 0.0018
     },
     {
-     "name": "Edsger Dijkstra",
-     "tier": "niche",
+     "main": "Edsger Dijkstra",
      "aliases": [
       "Dijkstra"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Margaret Hamilton",
-     "tier": "niche",
+     "main": "Margaret Hamilton",
      "aliases": [
       "Hamilton"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Linus Torvalds",
-     "tier": "niche",
+     "main": "Linus Torvalds",
      "aliases": [
       "Torvalds"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Barbara Liskov",
-     "tier": "niche",
+     "main": "Barbara Liskov",
      "aliases": [
       "Liskov"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Alan Kay",
-     "tier": "niche",
+     "main": "Alan Kay",
      "aliases": [
       "Kay"
-     ]
+     ],
+     "p": 0.0009
     },
     {
-     "name": "John McCarthy",
-     "tier": "niche",
+     "main": "John McCarthy",
      "aliases": [
       "McCarthy"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Claude Shannon",
-     "tier": "niche",
+     "main": "Claude Shannon",
      "aliases": [
       "Shannon"
-     ]
+     ],
+     "p": 0.00068
     },
     {
-     "name": "Katherine Johnson",
-     "tier": "niche"
+     "main": "Katherine Johnson",
+     "p": 0.00059
     },
     {
-     "name": "Bjarne Stroustrup",
-     "tier": "niche",
+     "main": "Bjarne Stroustrup",
      "aliases": [
       "Stroustrup"
-     ]
+     ],
+     "p": 0.00052
     },
     {
-     "name": "Guido van Rossum",
-     "tier": "niche"
+     "main": "Guido van Rossum",
+     "p": 0.00045
     },
     {
-     "name": "Steve Wozniak",
-     "tier": "niche",
+     "main": "Steve Wozniak",
      "aliases": [
       "Wozniak"
-     ]
+     ],
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -3604,127 +3604,127 @@
    "topic": "History",
    "answers": [
     {
-     "name": "Java",
-     "tier": "broad"
+     "main": "Java",
+     "p": 0.19
     },
     {
-     "name": "Python",
-     "tier": "broad"
+     "main": "Python",
+     "p": 0.16
     },
     {
-     "name": "JavaScript",
-     "tier": "broad"
+     "main": "JavaScript",
+     "p": 0.14
     },
     {
-     "name": "C++",
-     "tier": "broad",
+     "main": "C++",
      "aliases": [
       "C plus plus",
       "cpp"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "C",
-     "tier": "medium"
+     "main": "C",
+     "p": 0.045
     },
     {
-     "name": "C#",
-     "tier": "medium",
+     "main": "C#",
      "aliases": [
       "C sharp"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Ruby",
-     "tier": "medium"
+     "main": "Ruby",
+     "p": 0.036
     },
     {
-     "name": "Swift",
-     "tier": "medium"
+     "main": "Swift",
+     "p": 0.032
     },
     {
-     "name": "Kotlin",
-     "tier": "medium"
+     "main": "Kotlin",
+     "p": 0.028
     },
     {
-     "name": "PHP",
-     "tier": "medium"
+     "main": "PHP",
+     "p": 0.025
     },
     {
-     "name": "Scratch",
-     "tier": "medium"
+     "main": "Scratch",
+     "p": 0.022
     },
     {
-     "name": "Fortran",
-     "tier": "niche"
+     "main": "Fortran",
+     "p": 0.0022
     },
     {
-     "name": "COBOL",
-     "tier": "niche"
+     "main": "COBOL",
+     "p": 0.002
     },
     {
-     "name": "Lisp",
-     "tier": "niche"
+     "main": "Lisp",
+     "p": 0.0017
     },
     {
-     "name": "Haskell",
-     "tier": "niche"
+     "main": "Haskell",
+     "p": 0.0015
     },
     {
-     "name": "Rust",
-     "tier": "niche"
+     "main": "Rust",
+     "p": 0.0013
     },
     {
-     "name": "Go",
-     "tier": "niche"
+     "main": "Go",
+     "p": 0.0011
     },
     {
-     "name": "Scala",
-     "tier": "niche"
+     "main": "Scala",
+     "p": 0.00097
     },
     {
-     "name": "Perl",
-     "tier": "niche"
+     "main": "Perl",
+     "p": 0.00085
     },
     {
-     "name": "Pascal",
-     "tier": "niche"
+     "main": "Pascal",
+     "p": 0.00074
     },
     {
-     "name": "Assembly",
-     "tier": "niche"
+     "main": "Assembly",
+     "p": 0.00064
     },
     {
-     "name": "BASIC",
-     "tier": "niche"
+     "main": "BASIC",
+     "p": 0.00056
     },
     {
-     "name": "R",
-     "tier": "niche"
+     "main": "R",
+     "p": 0.00049
     },
     {
-     "name": "MATLAB",
-     "tier": "niche"
+     "main": "MATLAB",
+     "p": 0.00042
     },
     {
-     "name": "Julia",
-     "tier": "niche"
+     "main": "Julia",
+     "p": 0.00037
     },
     {
-     "name": "Prolog",
-     "tier": "niche"
+     "main": "Prolog",
+     "p": 0.00032
     },
     {
-     "name": "Smalltalk",
-     "tier": "niche"
+     "main": "Smalltalk",
+     "p": 0.00028
     },
     {
-     "name": "Ada",
-     "tier": "niche"
+     "main": "Ada",
+     "p": 0.00024
     },
     {
-     "name": "TypeScript",
-     "tier": "niche"
+     "main": "TypeScript",
+     "p": 0.00021
     }
    ],
    "decoys": [
@@ -3739,96 +3739,96 @@
    "topic": "Data Representation",
    "answers": [
     {
-     "name": "Binary",
-     "tier": "broad"
+     "main": "Binary",
+     "p": 0.18
     },
     {
-     "name": "Decimal",
-     "tier": "broad"
+     "main": "Decimal",
+     "p": 0.15
     },
     {
-     "name": "Hexadecimal",
-     "tier": "broad"
+     "main": "Hexadecimal",
+     "p": 0.13
     },
     {
-     "name": "Bit",
-     "tier": "broad"
+     "main": "Bit",
+     "p": 0.11
     },
     {
-     "name": "Byte",
-     "tier": "broad"
+     "main": "Byte",
+     "p": 0.096
     },
     {
-     "name": "Octal",
-     "tier": "medium"
+     "main": "Octal",
+     "p": 0.042
     },
     {
-     "name": "Base 2",
-     "tier": "medium"
+     "main": "Base 2",
+     "p": 0.038
     },
     {
-     "name": "Base 16",
-     "tier": "medium"
+     "main": "Base 16",
+     "p": 0.034
     },
     {
-     "name": "Two's complement",
-     "tier": "medium"
+     "main": "Two's complement",
+     "p": 0.03
     },
     {
-     "name": "Overflow",
-     "tier": "medium"
+     "main": "Overflow",
+     "p": 0.027
     },
     {
-     "name": "Most significant bit",
-     "tier": "niche"
+     "main": "Most significant bit",
+     "p": 0.0021
     },
     {
-     "name": "Least significant bit",
-     "tier": "niche"
+     "main": "Least significant bit",
+     "p": 0.0018
     },
     {
-     "name": "Nibble",
-     "tier": "niche"
+     "main": "Nibble",
+     "p": 0.0016
     },
     {
-     "name": "ASCII",
-     "tier": "niche"
+     "main": "ASCII",
+     "p": 0.0014
     },
     {
-     "name": "Unicode",
-     "tier": "niche"
+     "main": "Unicode",
+     "p": 0.0012
     },
     {
-     "name": "Floating point",
-     "tier": "niche"
+     "main": "Floating point",
+     "p": 0.0011
     },
     {
-     "name": "Sign bit",
-     "tier": "niche"
+     "main": "Sign bit",
+     "p": 0.00092
     },
     {
-     "name": "Bitwise AND",
-     "tier": "niche"
+     "main": "Bitwise AND",
+     "p": 0.0008
     },
     {
-     "name": "Bitwise OR",
-     "tier": "niche"
+     "main": "Bitwise OR",
+     "p": 0.00069
     },
     {
-     "name": "Bit shift",
-     "tier": "niche"
+     "main": "Bit shift",
+     "p": 0.0006
     },
     {
-     "name": "Integer.toBinaryString",
-     "tier": "niche"
+     "main": "Integer.toBinaryString",
+     "p": 0.00053
     },
     {
-     "name": "Kilobyte",
-     "tier": "niche"
+     "main": "Kilobyte",
+     "p": 0.00046
     },
     {
-     "name": "Round-off error",
-     "tier": "niche"
+     "main": "Round-off error",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -3842,99 +3842,99 @@
    "topic": "Data Structures",
    "answers": [
     {
-     "name": "Array",
-     "tier": "broad"
+     "main": "Array",
+     "p": 0.18
     },
     {
-     "name": "ArrayList",
-     "tier": "broad"
+     "main": "ArrayList",
+     "p": 0.15
     },
     {
-     "name": "List",
-     "tier": "broad"
+     "main": "List",
+     "p": 0.13
     },
     {
-     "name": "Stack",
-     "tier": "broad"
+     "main": "Stack",
+     "p": 0.11
     },
     {
-     "name": "Queue",
-     "tier": "broad"
+     "main": "Queue",
+     "p": 0.096
     },
     {
-     "name": "Linked list",
-     "tier": "medium"
+     "main": "Linked list",
+     "p": 0.042
     },
     {
-     "name": "Hash map",
-     "tier": "medium",
+     "main": "Hash map",
      "aliases": [
       "HashMap"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Tree",
-     "tier": "medium"
+     "main": "Tree",
+     "p": 0.034
     },
     {
-     "name": "Set",
-     "tier": "medium"
+     "main": "Set",
+     "p": 0.03
     },
     {
-     "name": "2D array",
-     "tier": "medium"
+     "main": "2D array",
+     "p": 0.027
     },
     {
-     "name": "Binary search tree",
-     "tier": "niche"
+     "main": "Binary search tree",
+     "p": 0.0021
     },
     {
-     "name": "Heap",
-     "tier": "niche"
+     "main": "Heap",
+     "p": 0.0018
     },
     {
-     "name": "Graph",
-     "tier": "niche"
+     "main": "Graph",
+     "p": 0.0016
     },
     {
-     "name": "Deque",
-     "tier": "niche"
+     "main": "Deque",
+     "p": 0.0014
     },
     {
-     "name": "Priority queue",
-     "tier": "niche"
+     "main": "Priority queue",
+     "p": 0.0012
     },
     {
-     "name": "Hash table",
-     "tier": "niche"
+     "main": "Hash table",
+     "p": 0.0011
     },
     {
-     "name": "Trie",
-     "tier": "niche"
+     "main": "Trie",
+     "p": 0.00092
     },
     {
-     "name": "HashSet",
-     "tier": "niche"
+     "main": "HashSet",
+     "p": 0.0008
     },
     {
-     "name": "TreeMap",
-     "tier": "niche"
+     "main": "TreeMap",
+     "p": 0.00069
     },
     {
-     "name": "Circular buffer",
-     "tier": "niche"
+     "main": "Circular buffer",
+     "p": 0.0006
     },
     {
-     "name": "Adjacency matrix",
-     "tier": "niche"
+     "main": "Adjacency matrix",
+     "p": 0.00053
     },
     {
-     "name": "Adjacency list",
-     "tier": "niche"
+     "main": "Adjacency list",
+     "p": 0.00046
     },
     {
-     "name": "Red-black tree",
-     "tier": "niche"
+     "main": "Red-black tree",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -3948,96 +3948,96 @@
    "topic": "Java Platform",
    "answers": [
     {
-     "name": "String",
-     "tier": "broad"
+     "main": "String",
+     "p": 0.2
     },
     {
-     "name": "Math",
-     "tier": "broad"
+     "main": "Math",
+     "p": 0.17
     },
     {
-     "name": "Scanner",
-     "tier": "broad"
+     "main": "Scanner",
+     "p": 0.15
     },
     {
-     "name": "ArrayList",
-     "tier": "broad"
+     "main": "ArrayList",
+     "p": 0.13
     },
     {
-     "name": "Integer",
-     "tier": "medium"
+     "main": "Integer",
+     "p": 0.048
     },
     {
-     "name": "Double",
-     "tier": "medium"
+     "main": "Double",
+     "p": 0.042
     },
     {
-     "name": "Random",
-     "tier": "medium"
+     "main": "Random",
+     "p": 0.038
     },
     {
-     "name": "Arrays",
-     "tier": "medium"
+     "main": "Arrays",
+     "p": 0.034
     },
     {
-     "name": "System",
-     "tier": "medium"
+     "main": "System",
+     "p": 0.03
     },
     {
-     "name": "StringBuilder",
-     "tier": "niche"
+     "main": "StringBuilder",
+     "p": 0.0024
     },
     {
-     "name": "HashMap",
-     "tier": "niche"
+     "main": "HashMap",
+     "p": 0.0021
     },
     {
-     "name": "HashSet",
-     "tier": "niche"
+     "main": "HashSet",
+     "p": 0.0018
     },
     {
-     "name": "LinkedList",
-     "tier": "niche"
+     "main": "LinkedList",
+     "p": 0.0016
     },
     {
-     "name": "Collections",
-     "tier": "niche"
+     "main": "Collections",
+     "p": 0.0014
     },
     {
-     "name": "Character",
-     "tier": "niche"
+     "main": "Character",
+     "p": 0.0012
     },
     {
-     "name": "Object",
-     "tier": "niche"
+     "main": "Object",
+     "p": 0.001
     },
     {
-     "name": "Exception",
-     "tier": "niche"
+     "main": "Exception",
+     "p": 0.0009
     },
     {
-     "name": "File",
-     "tier": "niche"
+     "main": "File",
+     "p": 0.00078
     },
     {
-     "name": "LocalDate",
-     "tier": "niche"
+     "main": "LocalDate",
+     "p": 0.00068
     },
     {
-     "name": "Thread",
-     "tier": "niche"
+     "main": "Thread",
+     "p": 0.00059
     },
     {
-     "name": "Iterator",
-     "tier": "niche"
+     "main": "Iterator",
+     "p": 0.00052
     },
     {
-     "name": "TreeMap",
-     "tier": "niche"
+     "main": "TreeMap",
+     "p": 0.00045
     },
     {
-     "name": "PrintWriter",
-     "tier": "niche"
+     "main": "PrintWriter",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -4051,68 +4051,68 @@
    "topic": "Iteration",
    "answers": [
     {
-     "name": "Condition never false",
-     "tier": "broad"
+     "main": "Condition never false",
+     "p": 0.21
     },
     {
-     "name": "Forgetting to update the loop variable",
-     "tier": "broad"
+     "main": "Forgetting to update the loop variable",
+     "p": 0.18
     },
     {
-     "name": "while(true)",
-     "tier": "broad"
+     "main": "while(true)",
+     "p": 0.15
     },
     {
-     "name": "Wrong comparison",
-     "tier": "broad"
+     "main": "Wrong comparison",
+     "p": 0.13
     },
     {
-     "name": "Decrementing instead of incrementing",
-     "tier": "medium"
+     "main": "Decrementing instead of incrementing",
+     "p": 0.05
     },
     {
-     "name": "Semicolon after while",
-     "tier": "medium"
+     "main": "Semicolon after while",
+     "p": 0.044
     },
     {
-     "name": "Resetting the counter inside the loop",
-     "tier": "medium"
+     "main": "Resetting the counter inside the loop",
+     "p": 0.039
     },
     {
-     "name": "Using = instead of =",
-     "tier": "medium"
+     "main": "Using = instead of =",
+     "p": 0.035
     },
     {
-     "name": "Floating-point equality check",
-     "tier": "niche"
+     "main": "Floating-point equality check",
+     "p": 0.0025
     },
     {
-     "name": "Off-by-one with !",
-     "tier": "niche"
+     "main": "Off-by-one with !",
+     "p": 0.0022
     },
     {
-     "name": "Integer overflow wraparound",
-     "tier": "niche"
+     "main": "Integer overflow wraparound",
+     "p": 0.0019
     },
     {
-     "name": "Modifying a list while looping",
-     "tier": "niche"
+     "main": "Modifying a list while looping",
+     "p": 0.0016
     },
     {
-     "name": "Missing break",
-     "tier": "niche"
+     "main": "Missing break",
+     "p": 0.0014
     },
     {
-     "name": "Recursion without base case",
-     "tier": "niche"
+     "main": "Recursion without base case",
+     "p": 0.0012
     },
     {
-     "name": "Sentinel never entered",
-     "tier": "niche"
+     "main": "Sentinel never entered",
+     "p": 0.0011
     },
     {
-     "name": "Wrong loop variable updated",
-     "tier": "niche"
+     "main": "Wrong loop variable updated",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -4126,87 +4126,87 @@
    "topic": "Selection",
    "answers": [
     {
-     "name": "De Morgan's laws",
-     "tier": "broad"
+     "main": "De Morgan's laws",
+     "p": 0.18
     },
     {
-     "name": "Truth table",
-     "tier": "broad"
+     "main": "Truth table",
+     "p": 0.15
     },
     {
-     "name": "AND",
-     "tier": "broad"
+     "main": "AND",
+     "p": 0.13
     },
     {
-     "name": "OR",
-     "tier": "broad"
+     "main": "OR",
+     "p": 0.11
     },
     {
-     "name": "NOT",
-     "tier": "broad"
+     "main": "NOT",
+     "p": 0.097
     },
     {
-     "name": "Double negation",
-     "tier": "medium"
+     "main": "Double negation",
+     "p": 0.042
     },
     {
-     "name": "Commutative law",
-     "tier": "medium"
+     "main": "Commutative law",
+     "p": 0.038
     },
     {
-     "name": "Associative law",
-     "tier": "medium"
+     "main": "Associative law",
+     "p": 0.034
     },
     {
-     "name": "Distributive law",
-     "tier": "medium"
+     "main": "Distributive law",
+     "p": 0.03
     },
     {
-     "name": "Short-circuit",
-     "tier": "medium"
+     "main": "Short-circuit",
+     "p": 0.027
     },
     {
-     "name": "Absorption law",
-     "tier": "niche"
+     "main": "Absorption law",
+     "p": 0.0021
     },
     {
-     "name": "Idempotent law",
-     "tier": "niche"
+     "main": "Idempotent law",
+     "p": 0.0018
     },
     {
-     "name": "Identity law",
-     "tier": "niche"
+     "main": "Identity law",
+     "p": 0.0016
     },
     {
-     "name": "Complement law",
-     "tier": "niche"
+     "main": "Complement law",
+     "p": 0.0014
     },
     {
-     "name": "Exclusive or",
-     "tier": "niche",
+     "main": "Exclusive or",
      "aliases": [
       "XOR"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Implication",
-     "tier": "niche"
+     "main": "Implication",
+     "p": 0.0011
     },
     {
-     "name": "Contrapositive",
-     "tier": "niche"
+     "main": "Contrapositive",
+     "p": 0.00092
     },
     {
-     "name": "Equivalent expressions",
-     "tier": "niche"
+     "main": "Equivalent expressions",
+     "p": 0.0008
     },
     {
-     "name": "NAND",
-     "tier": "niche"
+     "main": "NAND",
+     "p": 0.0007
     },
     {
-     "name": "NOR",
-     "tier": "niche"
+     "main": "NOR",
+     "p": 0.0006
     }
    ],
    "decoys": [
@@ -4220,91 +4220,91 @@
    "topic": "Program Design",
    "answers": [
     {
-     "name": "Comments",
-     "tier": "broad"
+     "main": "Comments",
+     "p": 0.2
     },
     {
-     "name": "Meaningful variable names",
-     "tier": "broad"
+     "main": "Meaningful variable names",
+     "p": 0.17
     },
     {
-     "name": "Indentation",
-     "tier": "broad"
+     "main": "Indentation",
+     "p": 0.15
     },
     {
-     "name": "Encapsulation",
-     "tier": "broad"
+     "main": "Encapsulation",
+     "p": 0.13
     },
     {
-     "name": "Code reuse",
-     "tier": "medium"
+     "main": "Code reuse",
+     "p": 0.048
     },
     {
-     "name": "Modularity",
-     "tier": "medium"
+     "main": "Modularity",
+     "p": 0.042
     },
     {
-     "name": "DRY",
-     "tier": "medium",
+     "main": "DRY",
      "aliases": [
       "don't repeat yourself"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Abstraction",
-     "tier": "medium"
+     "main": "Abstraction",
+     "p": 0.034
     },
     {
-     "name": "Helper methods",
-     "tier": "medium"
+     "main": "Helper methods",
+     "p": 0.03
     },
     {
-     "name": "Single responsibility principle",
-     "tier": "niche"
+     "main": "Single responsibility principle",
+     "p": 0.0024
     },
     {
-     "name": "Information hiding",
-     "tier": "niche"
+     "main": "Information hiding",
+     "p": 0.0021
     },
     {
-     "name": "Low coupling",
-     "tier": "niche"
+     "main": "Low coupling",
+     "p": 0.0018
     },
     {
-     "name": "High cohesion",
-     "tier": "niche"
+     "main": "High cohesion",
+     "p": 0.0016
     },
     {
-     "name": "Magic numbers avoided",
-     "tier": "niche"
+     "main": "Magic numbers avoided",
+     "p": 0.0014
     },
     {
-     "name": "Consistent naming",
-     "tier": "niche"
+     "main": "Consistent naming",
+     "p": 0.0012
     },
     {
-     "name": "Javadoc",
-     "tier": "niche"
+     "main": "Javadoc",
+     "p": 0.001
     },
     {
-     "name": "Preconditions and postconditions",
-     "tier": "niche"
+     "main": "Preconditions and postconditions",
+     "p": 0.0009
     },
     {
-     "name": "Defensive programming",
-     "tier": "niche"
+     "main": "Defensive programming",
+     "p": 0.00078
     },
     {
-     "name": "Refactoring",
-     "tier": "niche"
+     "main": "Refactoring",
+     "p": 0.00068
     },
     {
-     "name": "Avoid global state",
-     "tier": "niche"
+     "main": "Avoid global state",
+     "p": 0.00059
     },
     {
-     "name": "Testing edge cases",
-     "tier": "niche"
+     "main": "Testing edge cases",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -4318,88 +4318,88 @@
    "topic": "Ethics",
    "answers": [
     {
-     "name": "Privacy",
-     "tier": "broad"
+     "main": "Privacy",
+     "p": 0.2
     },
     {
-     "name": "Hacking",
-     "tier": "broad"
+     "main": "Hacking",
+     "p": 0.17
     },
     {
-     "name": "Cyberbullying",
-     "tier": "broad"
+     "main": "Cyberbullying",
+     "p": 0.15
     },
     {
-     "name": "Copyright",
-     "tier": "broad"
+     "main": "Copyright",
+     "p": 0.13
     },
     {
-     "name": "Data security",
-     "tier": "medium"
+     "main": "Data security",
+     "p": 0.048
     },
     {
-     "name": "Digital divide",
-     "tier": "medium"
+     "main": "Digital divide",
+     "p": 0.042
     },
     {
-     "name": "Algorithmic bias",
-     "tier": "medium"
+     "main": "Algorithmic bias",
+     "p": 0.038
     },
     {
-     "name": "Piracy",
-     "tier": "medium"
+     "main": "Piracy",
+     "p": 0.034
     },
     {
-     "name": "Intellectual property",
-     "tier": "medium"
+     "main": "Intellectual property",
+     "p": 0.03
     },
     {
-     "name": "Open source licensing",
-     "tier": "niche"
+     "main": "Open source licensing",
+     "p": 0.0024
     },
     {
-     "name": "Surveillance",
-     "tier": "niche"
+     "main": "Surveillance",
+     "p": 0.0021
     },
     {
-     "name": "Accessibility",
-     "tier": "niche"
+     "main": "Accessibility",
+     "p": 0.0018
     },
     {
-     "name": "Net neutrality",
-     "tier": "niche"
+     "main": "Net neutrality",
+     "p": 0.0016
     },
     {
-     "name": "Deepfakes",
-     "tier": "niche"
+     "main": "Deepfakes",
+     "p": 0.0014
     },
     {
-     "name": "Misinformation",
-     "tier": "niche"
+     "main": "Misinformation",
+     "p": 0.0012
     },
     {
-     "name": "Automation and jobs",
-     "tier": "niche"
+     "main": "Automation and jobs",
+     "p": 0.001
     },
     {
-     "name": "Data breaches",
-     "tier": "niche"
+     "main": "Data breaches",
+     "p": 0.0009
     },
     {
-     "name": "Phishing",
-     "tier": "niche"
+     "main": "Phishing",
+     "p": 0.00078
     },
     {
-     "name": "Ransomware",
-     "tier": "niche"
+     "main": "Ransomware",
+     "p": 0.00068
     },
     {
-     "name": "Right to be forgotten",
-     "tier": "niche"
+     "main": "Right to be forgotten",
+     "p": 0.00059
     },
     {
-     "name": "Environmental impact of computing",
-     "tier": "niche"
+     "main": "Environmental impact of computing",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -4413,84 +4413,84 @@
    "topic": "Java Platform",
    "answers": [
     {
-     "name": "Compile",
-     "tier": "broad"
+     "main": "Compile",
+     "p": 0.2
     },
     {
-     "name": "Run",
-     "tier": "broad"
+     "main": "Run",
+     "p": 0.17
     },
     {
-     "name": "Source code",
-     "tier": "broad"
+     "main": "Source code",
+     "p": 0.15
     },
     {
-     "name": "Bytecode",
-     "tier": "broad"
+     "main": "Bytecode",
+     "p": 0.13
     },
     {
-     "name": "javac",
-     "tier": "medium"
+     "main": "javac",
+     "p": 0.048
     },
     {
-     "name": "java command",
-     "tier": "medium"
+     "main": "java command",
+     "p": 0.043
     },
     {
-     "name": ".java file",
-     "tier": "medium"
+     "main": ".java file",
+     "p": 0.038
     },
     {
-     "name": ".class file",
-     "tier": "medium"
+     "main": ".class file",
+     "p": 0.034
     },
     {
-     "name": "JVM",
-     "tier": "medium"
+     "main": "JVM",
+     "p": 0.03
     },
     {
-     "name": "Interpreter",
-     "tier": "niche"
+     "main": "Interpreter",
+     "p": 0.0024
     },
     {
-     "name": "Just-in-time compiler",
-     "tier": "niche"
+     "main": "Just-in-time compiler",
+     "p": 0.0021
     },
     {
-     "name": "Class loader",
-     "tier": "niche"
+     "main": "Class loader",
+     "p": 0.0018
     },
     {
-     "name": "Linker",
-     "tier": "niche"
+     "main": "Linker",
+     "p": 0.0016
     },
     {
-     "name": "Main method entry point",
-     "tier": "niche"
+     "main": "Main method entry point",
+     "p": 0.0014
     },
     {
-     "name": "Command-line arguments",
-     "tier": "niche"
+     "main": "Command-line arguments",
+     "p": 0.0012
     },
     {
-     "name": "Classpath",
-     "tier": "niche"
+     "main": "Classpath",
+     "p": 0.001
     },
     {
-     "name": "Garbage collector",
-     "tier": "niche"
+     "main": "Garbage collector",
+     "p": 0.0009
     },
     {
-     "name": "Heap",
-     "tier": "niche"
+     "main": "Heap",
+     "p": 0.00078
     },
     {
-     "name": "Stack frame",
-     "tier": "niche"
+     "main": "Stack frame",
+     "p": 0.00068
     },
     {
-     "name": "Runtime environment",
-     "tier": "niche"
+     "main": "Runtime environment",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -4504,84 +4504,84 @@
    "topic": "Selection",
    "answers": [
     {
-     "name": "if",
-     "tier": "broad"
+     "main": "if",
+     "p": 0.18
     },
     {
-     "name": "else",
-     "tier": "broad"
+     "main": "else",
+     "p": 0.15
     },
     {
-     "name": "for",
-     "tier": "broad"
+     "main": "for",
+     "p": 0.13
     },
     {
-     "name": "while",
-     "tier": "broad"
+     "main": "while",
+     "p": 0.11
     },
     {
-     "name": "return",
-     "tier": "broad"
+     "main": "return",
+     "p": 0.097
     },
     {
-     "name": "break",
-     "tier": "medium"
+     "main": "break",
+     "p": 0.042
     },
     {
-     "name": "continue",
-     "tier": "medium"
+     "main": "continue",
+     "p": 0.038
     },
     {
-     "name": "switch",
-     "tier": "medium"
+     "main": "switch",
+     "p": 0.034
     },
     {
-     "name": "do-while",
-     "tier": "medium"
+     "main": "do-while",
+     "p": 0.03
     },
     {
-     "name": "method call",
-     "tier": "medium"
+     "main": "method call",
+     "p": 0.027
     },
     {
-     "name": "try",
-     "tier": "niche"
+     "main": "try",
+     "p": 0.0021
     },
     {
-     "name": "catch",
-     "tier": "niche"
+     "main": "catch",
+     "p": 0.0018
     },
     {
-     "name": "throw",
-     "tier": "niche"
+     "main": "throw",
+     "p": 0.0016
     },
     {
-     "name": "finally",
-     "tier": "niche"
+     "main": "finally",
+     "p": 0.0014
     },
     {
-     "name": "Ternary operator",
-     "tier": "niche"
+     "main": "Ternary operator",
+     "p": 0.0012
     },
     {
-     "name": "Recursion",
-     "tier": "niche"
+     "main": "Recursion",
+     "p": 0.0011
     },
     {
-     "name": "Labeled break",
-     "tier": "niche"
+     "main": "Labeled break",
+     "p": 0.00092
     },
     {
-     "name": "yield",
-     "tier": "niche"
+     "main": "yield",
+     "p": 0.0008
     },
     {
-     "name": "Enhanced for",
-     "tier": "niche"
+     "main": "Enhanced for",
+     "p": 0.0007
     },
     {
-     "name": "Exception propagation",
-     "tier": "niche"
+     "main": "Exception propagation",
+     "p": 0.0006
     }
    ],
    "decoys": [
@@ -4595,81 +4595,81 @@
    "topic": "Expressions",
    "answers": [
     {
-     "name": "Integer division",
-     "tier": "broad",
+     "main": "Integer division",
      "aliases": [
       "7 / 2 is 3"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Modulus",
-     "tier": "broad",
+     "main": "Modulus",
      "aliases": [
       "remainder"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Round-off error",
-     "tier": "broad"
+     "main": "Round-off error",
+     "p": 0.15
     },
     {
-     "name": "Overflow",
-     "tier": "broad"
+     "main": "Overflow",
+     "p": 0.13
     },
     {
-     "name": "Casting truncates",
-     "tier": "medium"
+     "main": "Casting truncates",
+     "p": 0.05
     },
     {
-     "name": "1 / 3 is 0",
-     "tier": "medium"
+     "main": "1 / 3 is 0",
+     "p": 0.044
     },
     {
-     "name": "Double precision error",
-     "tier": "medium",
+     "main": "Double precision error",
      "aliases": [
       "0.1 + 0.2"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Divide by zero exception",
-     "tier": "medium"
+     "main": "Divide by zero exception",
+     "p": 0.035
     },
     {
-     "name": "Integer overflow wraps negative",
-     "tier": "niche"
+     "main": "Integer overflow wraps negative",
+     "p": 0.0025
     },
     {
-     "name": "Dividing double by zero gives Infinity",
-     "tier": "niche"
+     "main": "Dividing double by zero gives Infinity",
+     "p": 0.0022
     },
     {
-     "name": "NaN",
-     "tier": "niche"
+     "main": "NaN",
+     "p": 0.0019
     },
     {
-     "name": "Math.round returns long",
-     "tier": "niche"
+     "main": "Math.round returns long",
+     "p": 0.0016
     },
     {
-     "name": "Compound assignment casts",
-     "tier": "niche"
+     "main": "Compound assignment casts",
+     "p": 0.0014
     },
     {
-     "name": "Negative modulus",
-     "tier": "niche"
+     "main": "Negative modulus",
+     "p": 0.0012
     },
     {
-     "name": "Char arithmetic",
-     "tier": "niche"
+     "main": "Char arithmetic",
+     "p": 0.0011
     },
     {
-     "name": "String concatenation of numbers",
-     "tier": "niche"
+     "main": "String concatenation of numbers",
+     "p": 0.00094
     },
     {
-     "name": "Precedence errors",
-     "tier": "niche"
+     "main": "Precedence errors",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -4683,76 +4683,76 @@
    "topic": "Inheritance",
    "answers": [
     {
-     "name": "Interface",
-     "tier": "broad"
+     "main": "Interface",
+     "p": 0.21
     },
     {
-     "name": "Abstract class",
-     "tier": "broad"
+     "main": "Abstract class",
+     "p": 0.18
     },
     {
-     "name": "implements",
-     "tier": "broad"
+     "main": "implements",
+     "p": 0.15
     },
     {
-     "name": "abstract method",
-     "tier": "broad"
+     "main": "abstract method",
+     "p": 0.13
     },
     {
-     "name": "Comparable",
-     "tier": "medium"
+     "main": "Comparable",
+     "p": 0.05
     },
     {
-     "name": "compareTo",
-     "tier": "medium"
+     "main": "compareTo",
+     "p": 0.044
     },
     {
-     "name": "Polymorphism",
-     "tier": "medium"
+     "main": "Polymorphism",
+     "p": 0.039
     },
     {
-     "name": "Contract",
-     "tier": "medium"
+     "main": "Contract",
+     "p": 0.035
     },
     {
-     "name": "List interface",
-     "tier": "niche"
+     "main": "List interface",
+     "p": 0.0025
     },
     {
-     "name": "Default method",
-     "tier": "niche"
+     "main": "Default method",
+     "p": 0.0022
     },
     {
-     "name": "Functional interface",
-     "tier": "niche"
+     "main": "Functional interface",
+     "p": 0.0019
     },
     {
-     "name": "Concrete class",
-     "tier": "niche"
+     "main": "Concrete class",
+     "p": 0.0016
     },
     {
-     "name": "Cannot instantiate an abstract class",
-     "tier": "niche"
+     "main": "Cannot instantiate an abstract class",
+     "p": 0.0014
     },
     {
-     "name": "Multiple interfaces",
-     "tier": "niche"
+     "main": "Multiple interfaces",
+     "p": 0.0012
     },
     {
-     "name": "Comparator",
-     "tier": "niche"
+     "main": "Comparator",
+     "p": 0.0011
     },
     {
-     "name": "Iterable",
-     "tier": "niche"
+     "main": "Iterable",
+     "p": 0.00093
     },
     {
-     "name": "Runnable",
-     "tier": "niche"
+     "main": "Runnable",
+     "p": 0.00081
     },
     {
-     "name": "Abstract method has no body",
-     "tier": "niche"
+     "main": "Abstract method has no body",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -4766,79 +4766,79 @@
    "topic": "Iteration",
    "answers": [
     {
-     "name": "for loop",
-     "tier": "broad"
+     "main": "for loop",
+     "p": 0.21
     },
     {
-     "name": "Enhanced for loop",
-     "tier": "broad",
+     "main": "Enhanced for loop",
      "aliases": [
       "for-each"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "while loop",
-     "tier": "broad"
+     "main": "while loop",
+     "p": 0.15
     },
     {
-     "name": "Index",
-     "tier": "broad"
+     "main": "Index",
+     "p": 0.13
     },
     {
-     "name": "Iterator",
-     "tier": "medium"
+     "main": "Iterator",
+     "p": 0.05
     },
     {
-     "name": "Nested loops",
-     "tier": "medium"
+     "main": "Nested loops",
+     "p": 0.044
     },
     {
-     "name": "Recursion",
-     "tier": "medium"
+     "main": "Recursion",
+     "p": 0.039
     },
     {
-     "name": "Reverse traversal",
-     "tier": "medium"
+     "main": "Reverse traversal",
+     "p": 0.035
     },
     {
-     "name": "Row-major traversal",
-     "tier": "niche"
+     "main": "Row-major traversal",
+     "p": 0.0025
     },
     {
-     "name": "Column-major traversal",
-     "tier": "niche"
+     "main": "Column-major traversal",
+     "p": 0.0022
     },
     {
-     "name": "Two-pointer technique",
-     "tier": "niche"
+     "main": "Two-pointer technique",
+     "p": 0.0019
     },
     {
-     "name": "Skip every other element",
-     "tier": "niche"
+     "main": "Skip every other element",
+     "p": 0.0016
     },
     {
-     "name": "Traverse while removing",
-     "tier": "niche"
+     "main": "Traverse while removing",
+     "p": 0.0014
     },
     {
-     "name": "Diagonal traversal",
-     "tier": "niche"
+     "main": "Diagonal traversal",
+     "p": 0.0012
     },
     {
-     "name": "Snake traversal",
-     "tier": "niche"
+     "main": "Snake traversal",
+     "p": 0.0011
     },
     {
-     "name": "Depth-first",
-     "tier": "niche"
+     "main": "Depth-first",
+     "p": 0.00093
     },
     {
-     "name": "Breadth-first",
-     "tier": "niche"
+     "main": "Breadth-first",
+     "p": 0.00081
     },
     {
-     "name": "Sliding window",
-     "tier": "niche"
+     "main": "Sliding window",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -4852,120 +4852,120 @@
    "topic": "Classes",
    "answers": [
     {
-     "name": "Student",
-     "tier": "broad"
+     "main": "Student",
+     "p": 0.15
     },
     {
-     "name": "BankAccount",
-     "tier": "broad"
+     "main": "BankAccount",
+     "p": 0.13
     },
     {
-     "name": "Car",
-     "tier": "broad"
+     "main": "Car",
+     "p": 0.11
     },
     {
-     "name": "Dog",
-     "tier": "broad"
+     "main": "Dog",
+     "p": 0.096
     },
     {
-     "name": "Animal",
-     "tier": "broad"
+     "main": "Animal",
+     "p": 0.082
     },
     {
-     "name": "Person",
-     "tier": "broad"
+     "main": "Person",
+     "p": 0.071
     },
     {
-     "name": "Point",
-     "tier": "medium"
+     "main": "Point",
+     "p": 0.036
     },
     {
-     "name": "Rectangle",
-     "tier": "medium"
+     "main": "Rectangle",
+     "p": 0.032
     },
     {
-     "name": "Circle",
-     "tier": "medium"
+     "main": "Circle",
+     "p": 0.029
     },
     {
-     "name": "Book",
-     "tier": "medium"
+     "main": "Book",
+     "p": 0.025
     },
     {
-     "name": "Card",
-     "tier": "medium"
+     "main": "Card",
+     "p": 0.023
     },
     {
-     "name": "Deck",
-     "tier": "medium"
+     "main": "Deck",
+     "p": 0.02
     },
     {
-     "name": "Employee",
-     "tier": "medium"
+     "main": "Employee",
+     "p": 0.018
     },
     {
-     "name": "Fraction",
-     "tier": "medium"
+     "main": "Fraction",
+     "p": 0.016
     },
     {
-     "name": "Playlist",
-     "tier": "niche"
+     "main": "Playlist",
+     "p": 0.0018
     },
     {
-     "name": "Song",
-     "tier": "niche"
+     "main": "Song",
+     "p": 0.0016
     },
     {
-     "name": "Die",
-     "tier": "niche"
+     "main": "Die",
+     "p": 0.0014
     },
     {
-     "name": "Coin",
-     "tier": "niche"
+     "main": "Coin",
+     "p": 0.0012
     },
     {
-     "name": "Clock",
-     "tier": "niche"
+     "main": "Clock",
+     "p": 0.001
     },
     {
-     "name": "Time",
-     "tier": "niche"
+     "main": "Time",
+     "p": 0.0009
     },
     {
-     "name": "Thermostat",
-     "tier": "niche"
+     "main": "Thermostat",
+     "p": 0.00078
     },
     {
-     "name": "Library",
-     "tier": "niche"
+     "main": "Library",
+     "p": 0.00068
     },
     {
-     "name": "Inventory",
-     "tier": "niche"
+     "main": "Inventory",
+     "p": 0.00059
     },
     {
-     "name": "Ticket",
-     "tier": "niche"
+     "main": "Ticket",
+     "p": 0.00051
     },
     {
-     "name": "GradeBook",
-     "tier": "niche"
+     "main": "GradeBook",
+     "p": 0.00045
     },
     {
-     "name": "Pet",
-     "tier": "niche"
+     "main": "Pet",
+     "p": 0.00039
     },
     {
-     "name": "Shape",
-     "tier": "niche"
+     "main": "Shape",
+     "p": 0.00034
     },
     {
-     "name": "Robot",
-     "tier": "niche"
+     "main": "Robot",
+     "p": 0.00029
     },
     {
-     "name": "TicTacToe board",
-     "tier": "niche"
+     "main": "TicTacToe board",
+     "p": 0.00026
     }
    ],
    "decoys": [

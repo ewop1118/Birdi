@@ -407,7 +407,9 @@ window.B = window.B || {};
   function shake(ms = 400) { if (!RM) { shakeT = ms; kick(); } }
   function cheer(ms = 1600, sound = "cheer") { crowd.cheer = ms; B.sfx.play(sound); kick(); }
   function wave(fromX) { crowd.wave = fromX; kick(); }
-  const tierColor = (t) => ({ broad: "#9be37b", medium: "#ffd84a", niche: "#ff86d4", inc: "#ff7a6b" })[t] || "#fff";
+  // BIG: this play is Legendary (shake, roar, fireworks). Rare plays use the "niche" moves without those.
+  let BIG = false;
+  const tierColor = (t) => (BIG && t === "niche" ? "#ffe14d" : ({ broad: "#9be37b", medium: "#ffd84a", niche: "#ff86d4", inc: "#ff7a6b" })[t] || "#fff");
 
   // Ball flight along an arc. h = peak height in px. spin rotates the sprite.
   function flyBall(spr, x0, y0, x1, y1, h, ms, spin = true) {
@@ -460,8 +462,8 @@ window.B = window.B || {};
     B.sfx.play("hike");
     await wait(160);
     if (tier) {
-      const gained = s.yl - prev.yl, slow = tier === "niche" ? 2.1 : 1;
-      if (tier === "niche") { shake(500); cheer(2000, "roar"); }
+      const gained = s.yl - prev.yl, slow = BIG ? 2.1 : tier === "niche" ? 1.4 : 1;
+      if (BIG) { shake(500); cheer(2000, "roar"); } else if (tier === "niche") cheer(1400);
       p.run = true;
       const ms = (260 + gained * 24) * slow;
       // defenders chase and (on big plays) get left on the turf
@@ -478,7 +480,7 @@ window.B = window.B || {};
         await wait(200); B.sfx.play("chains");
         await tween(chains, { a: FB.X(s.series), b: FB.X(s.fd) }, 600, "inout");
       } else if (r.banner) banner(r.banner, "#ffd84a");
-      if (tier !== "niche") cheer(900);
+      if (tier !== "niche" && !BIG) cheer(900);
     } else {
       // incomplete: drop back, throw, wobble, drop
       p.hasBall = false;
@@ -543,7 +545,7 @@ window.B = window.B || {};
     await tween(p, { x: tx, y: ty }, 420, "out");
     p.run = false;
     if (tier) {
-      if (tier === "niche") { shake(300); }
+      if (BIG) { shake(300); }
       p.hasBall = false; p.sy = 6;
       await flyBall("basketball", p.x + 4, p.y - 18, 303, 88, tier === "niche" ? 40 : 28, tier === "niche" ? 900 : 650);
       p.sy = 0;
@@ -552,7 +554,7 @@ window.B = window.B || {};
       burst(303, 94, 10, ["#ffffff", "#e8e8e8"], { speed: 0.8, grav: 0.06, life: 24 });
       await tween(ball, { y: 104 }, 200, "in");
       pop(r.gain, 296, 60, tierColor(tier));
-      cheer(tier === "niche" ? 1800 : 900, tier === "niche" ? "roar" : "cheer");
+      cheer(BIG ? 1800 : tier === "niche" ? 1200 : 900, BIG ? "roar" : "cheer");
       ball = null; p.hasBall = true;
       if (s.done === "win") { banner("GAME!", "#ffd84a", 2000); confetti(90); fireworks(3); B.sfx.play("win"); await celebrate(p); }
     } else {
@@ -577,7 +579,7 @@ window.B = window.B || {};
     if (tier) {
       B.sfx.play("crack");
       const target = { broad: [86, 66, 18], medium: [252, 52, 26], niche: [200, 6, 46] }[tier];
-      if (tier === "niche") { banner(r.banner || "HOME RUN!", "#ff86d4", 1800); shake(400); cheer(2200, "roar"); fireworks(3); }
+      if (tier === "niche") { banner(r.banner || "HOME RUN!", BIG ? "#ffe14d" : "#ff86d4", 1800); if (BIG) { shake(400); cheer(2200, "roar"); fireworks(3); } else cheer(1400); }
       const fly = flyBall("baseball", 156, 128, target[0], target[1], target[2], tier === "niche" ? 1000 : 700);
       // runners advance around the bases
       const n = { broad: 1, medium: 2, niche: 4 }[tier];
@@ -621,7 +623,7 @@ window.B = window.B || {};
     const p = me(), d = actors.find((a) => a.role === "def"), k = actors.find((a) => a.role === "keeper");
     if (tier) {
       if (r.goal) {
-        if (tier === "niche") { shake(300); }
+        if (BIG) { shake(300); }
         const ex = tier === "niche" ? p.x : 250;
         p.run = true; await tween(p, { x: ex }, tier === "niche" ? 200 : 500, "out"); p.run = false;
         p.hasBall = false; B.sfx.play("kick");
@@ -663,7 +665,7 @@ window.B = window.B || {};
     B.sfx.play("kick");
     if (tier) {
       const x1 = GX(s.left), h = Math.max(8, (x1 - x0) * 0.35);
-      if (tier === "niche") { shake(250); }
+      if (BIG) { shake(250); }
       await flyBall("golfball", x0, 91, s.done === "holed" ? 293 : x1, s.done === "holed" ? 92 : 91, h, 500 + (x1 - x0) * 4, false);
       if (s.done === "holed") {
         ball.vis = false;
@@ -689,8 +691,11 @@ window.B = window.B || {};
 
   async function play(prev, s, tier, r) {
     ST = JSON.parse(JSON.stringify(s));
+    BIG = tier === "legend";
+    if (BIG) tier = "niche";
     const fn = { football: fbPlay, basketball: bkPlay, baseball: bbPlay, soccer: scPlay, golf: gfPlay }[SPORT];
     try { await fn(prev, s, tier, r); } catch (e) { console.error(e); }
+    BIG = false;
     kick();
   }
 

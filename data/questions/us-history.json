@@ -6,340 +6,340 @@
    "topic": "Presidents",
    "answers": [
     {
-     "name": "George Washington",
-     "tier": "broad",
+     "main": "George Washington",
      "aliases": [
       "Washington"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Abraham Lincoln",
-     "tier": "broad",
+     "main": "Abraham Lincoln",
      "aliases": [
       "Lincoln",
       "Abe Lincoln",
       "Honest Abe"
-     ]
+     ],
+     "p": 0.091
     },
     {
-     "name": "Thomas Jefferson",
-     "tier": "broad",
+     "main": "Thomas Jefferson",
      "aliases": [
       "Jefferson"
-     ]
+     ],
+     "p": 0.078
     },
     {
-     "name": "John F. Kennedy",
-     "tier": "broad",
+     "main": "John F. Kennedy",
      "aliases": [
       "JFK",
       "Kennedy",
       "John Kennedy"
-     ]
+     ],
+     "p": 0.067
     },
     {
-     "name": "Franklin D. Roosevelt",
-     "tier": "broad",
+     "main": "Franklin D. Roosevelt",
      "aliases": [
       "FDR",
       "Franklin Roosevelt"
-     ]
+     ],
+     "p": 0.058
     },
     {
-     "name": "Theodore Roosevelt",
-     "tier": "broad",
+     "main": "Theodore Roosevelt",
      "aliases": [
       "Teddy Roosevelt",
       "Teddy",
       "TR"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Barack Obama",
-     "tier": "broad",
+     "main": "Barack Obama",
      "aliases": [
       "Obama"
-     ]
+     ],
+     "p": 0.043
     },
     {
-     "name": "Donald Trump",
-     "tier": "broad",
+     "main": "Donald Trump",
      "aliases": [
       "Trump"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Joe Biden",
-     "tier": "broad",
+     "main": "Joe Biden",
      "aliases": [
       "Biden"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "George W. Bush",
-     "tier": "broad",
+     "main": "George W. Bush",
      "aliases": [
       "W",
       "Dubya",
       "George Bush Jr",
       "W Bush"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Ronald Reagan",
-     "tier": "broad",
+     "main": "Ronald Reagan",
      "aliases": [
       "Reagan"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Bill Clinton",
-     "tier": "broad",
+     "main": "Bill Clinton",
      "aliases": [
       "Clinton"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Richard Nixon",
-     "tier": "broad",
+     "main": "Richard Nixon",
      "aliases": [
       "Nixon"
-     ]
+     ],
+     "p": 0.017
     },
     {
-     "name": "John Adams",
-     "tier": "medium",
+     "main": "John Adams",
      "aliases": [
       "Adams"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "James Madison",
-     "tier": "medium",
+     "main": "James Madison",
      "aliases": [
       "Madison"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "James Monroe",
-     "tier": "medium",
+     "main": "James Monroe",
      "aliases": [
       "Monroe"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Andrew Jackson",
-     "tier": "medium",
+     "main": "Andrew Jackson",
      "aliases": [
       "Jackson"
-     ]
+     ],
+     "p": 0.018
     },
     {
-     "name": "Ulysses S. Grant",
-     "tier": "medium",
+     "main": "Ulysses S. Grant",
      "aliases": [
       "Grant",
       "Ulysses Grant"
-     ]
+     ],
+     "p": 0.016
     },
     {
-     "name": "Woodrow Wilson",
-     "tier": "medium",
+     "main": "Woodrow Wilson",
      "aliases": [
       "Wilson"
-     ]
+     ],
+     "p": 0.014
     },
     {
-     "name": "Harry S. Truman",
-     "tier": "medium",
+     "main": "Harry S. Truman",
      "aliases": [
       "Truman",
       "Harry Truman"
-     ]
+     ],
+     "p": 0.013
     },
     {
-     "name": "Dwight D. Eisenhower",
-     "tier": "medium",
+     "main": "Dwight D. Eisenhower",
      "aliases": [
       "Eisenhower",
       "Ike"
-     ]
+     ],
+     "p": 0.011
     },
     {
-     "name": "Lyndon B. Johnson",
-     "tier": "medium",
+     "main": "Lyndon B. Johnson",
      "aliases": [
       "LBJ",
       "Lyndon Johnson"
-     ]
+     ],
+     "p": 0.01
     },
     {
-     "name": "Jimmy Carter",
-     "tier": "medium",
+     "main": "Jimmy Carter",
      "aliases": [
       "Carter"
-     ]
+     ],
+     "p": 0.0089
     },
     {
-     "name": "Gerald Ford",
-     "tier": "medium",
+     "main": "Gerald Ford",
      "aliases": [
       "Ford"
-     ]
+     ],
+     "p": 0.0079
     },
     {
-     "name": "George H. W. Bush",
-     "tier": "medium",
+     "main": "George H. W. Bush",
      "aliases": [
       "George HW Bush",
       "HW Bush",
       "Bush Sr",
       "George Bush Sr"
-     ]
+     ],
+     "p": 0.0071
     },
     {
-     "name": "John Quincy Adams",
-     "tier": "medium",
+     "main": "John Quincy Adams",
      "aliases": [
       "JQA",
       "Quincy Adams"
-     ]
+     ],
+     "p": 0.0063
     },
     {
-     "name": "Herbert Hoover",
-     "tier": "medium",
+     "main": "Herbert Hoover",
      "aliases": [
       "Hoover"
-     ]
+     ],
+     "p": 0.0056
     },
     {
-     "name": "Calvin Coolidge",
-     "tier": "medium",
+     "main": "Calvin Coolidge",
      "aliases": [
       "Coolidge"
-     ]
+     ],
+     "p": 0.005
     },
     {
-     "name": "Martin Van Buren",
-     "tier": "niche",
+     "main": "Martin Van Buren",
      "aliases": [
       "Van Buren"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "William Henry Harrison",
-     "tier": "niche",
+     "main": "William Henry Harrison",
      "aliases": [
       "William Harrison"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "John Tyler",
-     "tier": "niche",
+     "main": "John Tyler",
      "aliases": [
       "Tyler"
-     ]
+     ],
+     "p": 0.00096
     },
     {
-     "name": "James K. Polk",
-     "tier": "niche",
+     "main": "James K. Polk",
      "aliases": [
       "Polk",
       "James Polk"
-     ]
+     ],
+     "p": 0.00084
     },
     {
-     "name": "Zachary Taylor",
-     "tier": "niche",
+     "main": "Zachary Taylor",
      "aliases": [
       "Taylor"
-     ]
+     ],
+     "p": 0.00073
     },
     {
-     "name": "Millard Fillmore",
-     "tier": "niche",
+     "main": "Millard Fillmore",
      "aliases": [
       "Fillmore"
-     ]
+     ],
+     "p": 0.00063
     },
     {
-     "name": "Franklin Pierce",
-     "tier": "niche",
+     "main": "Franklin Pierce",
      "aliases": [
       "Pierce"
-     ]
+     ],
+     "p": 0.00055
     },
     {
-     "name": "James Buchanan",
-     "tier": "niche",
+     "main": "James Buchanan",
      "aliases": [
       "Buchanan"
-     ]
+     ],
+     "p": 0.00048
     },
     {
-     "name": "Andrew Johnson",
-     "tier": "niche"
+     "main": "Andrew Johnson",
+     "p": 0.00042
     },
     {
-     "name": "Rutherford B. Hayes",
-     "tier": "niche",
+     "main": "Rutherford B. Hayes",
      "aliases": [
       "Hayes",
       "Rutherford Hayes"
-     ]
+     ],
+     "p": 0.00036
     },
     {
-     "name": "James A. Garfield",
-     "tier": "niche",
+     "main": "James A. Garfield",
      "aliases": [
       "Garfield",
       "James Garfield"
-     ]
+     ],
+     "p": 0.00032
     },
     {
-     "name": "Chester A. Arthur",
-     "tier": "niche",
+     "main": "Chester A. Arthur",
      "aliases": [
       "Arthur",
       "Chester Arthur"
-     ]
+     ],
+     "p": 0.00027
     },
     {
-     "name": "Grover Cleveland",
-     "tier": "niche",
+     "main": "Grover Cleveland",
      "aliases": [
       "Cleveland"
-     ]
+     ],
+     "p": 0.00024
     },
     {
-     "name": "Benjamin Harrison",
-     "tier": "niche",
+     "main": "Benjamin Harrison",
      "aliases": [
       "Ben Harrison"
-     ]
+     ],
+     "p": 0.00021
     },
     {
-     "name": "William McKinley",
-     "tier": "niche",
+     "main": "William McKinley",
      "aliases": [
       "McKinley"
-     ]
+     ],
+     "p": 0.00018
     },
     {
-     "name": "William Howard Taft",
-     "tier": "niche",
+     "main": "William Howard Taft",
      "aliases": [
       "Taft",
       "William Taft"
-     ]
+     ],
+     "p": 0.00016
     },
     {
-     "name": "Warren G. Harding",
-     "tier": "niche",
+     "main": "Warren G. Harding",
      "aliases": [
       "Harding",
       "Warren Harding"
-     ]
+     ],
+     "p": 0.00014
     }
    ]
   },
@@ -348,218 +348,218 @@
    "topic": "American Revolution",
    "answers": [
     {
-     "name": "George Washington",
-     "tier": "broad",
+     "main": "George Washington",
      "aliases": [
       "washington"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Thomas Jefferson",
-     "tier": "broad",
+     "main": "Thomas Jefferson",
      "aliases": [
       "jefferson"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Benjamin Franklin",
-     "tier": "broad",
+     "main": "Benjamin Franklin",
      "aliases": [
       "ben franklin",
       "franklin"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "John Adams",
-     "tier": "broad"
+     "main": "John Adams",
+     "p": 0.098
     },
     {
-     "name": "Alexander Hamilton",
-     "tier": "broad",
+     "main": "Alexander Hamilton",
      "aliases": [
       "hamilton"
-     ]
+     ],
+     "p": 0.084
     },
     {
-     "name": "James Madison",
-     "tier": "medium",
+     "main": "James Madison",
      "aliases": [
       "madison"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "John Hancock",
-     "tier": "medium",
+     "main": "John Hancock",
      "aliases": [
       "hancock"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Samuel Adams",
-     "tier": "medium",
+     "main": "Samuel Adams",
      "aliases": [
       "sam adams"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Paul Revere",
-     "tier": "medium",
+     "main": "Paul Revere",
      "aliases": [
       "revere"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Patrick Henry",
-     "tier": "medium"
+     "main": "Patrick Henry",
+     "p": 0.023
     },
     {
-     "name": "John Jay",
-     "tier": "medium"
+     "main": "John Jay",
+     "p": 0.021
     },
     {
-     "name": "Thomas Paine",
-     "tier": "medium",
+     "main": "Thomas Paine",
      "aliases": [
       "paine"
-     ]
+     ],
+     "p": 0.018
     },
     {
-     "name": "Marquis de Lafayette",
-     "tier": "medium",
+     "main": "Marquis de Lafayette",
      "aliases": [
       "lafayette"
-     ]
+     ],
+     "p": 0.016
     },
     {
-     "name": "Abigail Adams",
-     "tier": "medium"
+     "main": "Abigail Adams",
+     "p": 0.015
     },
     {
-     "name": "Benedict Arnold",
-     "tier": "medium"
+     "main": "Benedict Arnold",
+     "p": 0.013
     },
     {
-     "name": "James Monroe",
-     "tier": "medium"
+     "main": "James Monroe",
+     "p": 0.012
     },
     {
-     "name": "Betsy Ross",
-     "tier": "medium"
+     "main": "Betsy Ross",
+     "p": 0.01
     },
     {
-     "name": "Gouverneur Morris",
-     "tier": "niche"
+     "main": "Gouverneur Morris",
+     "p": 0.0018
     },
     {
-     "name": "Roger Sherman",
-     "tier": "niche"
+     "main": "Roger Sherman",
+     "p": 0.0016
     },
     {
-     "name": "George Mason",
-     "tier": "niche"
+     "main": "George Mason",
+     "p": 0.0014
     },
     {
-     "name": "John Dickinson",
-     "tier": "niche"
+     "main": "John Dickinson",
+     "p": 0.0012
     },
     {
-     "name": "Robert Morris",
-     "tier": "niche"
+     "main": "Robert Morris",
+     "p": 0.0011
     },
     {
-     "name": "Elbridge Gerry",
-     "tier": "niche",
+     "main": "Elbridge Gerry",
      "aliases": [
       "gerry"
-     ]
+     ],
+     "p": 0.00092
     },
     {
-     "name": "Charles Carroll",
-     "tier": "niche"
+     "main": "Charles Carroll",
+     "p": 0.0008
     },
     {
-     "name": "Richard Henry Lee",
-     "tier": "niche"
+     "main": "Richard Henry Lee",
+     "p": 0.0007
     },
     {
-     "name": "Button Gwinnett",
-     "tier": "niche"
+     "main": "Button Gwinnett",
+     "p": 0.00061
     },
     {
-     "name": "Nathanael Greene",
-     "tier": "niche",
+     "main": "Nathanael Greene",
      "aliases": [
       "nathaniel greene"
-     ]
+     ],
+     "p": 0.00053
     },
     {
-     "name": "Henry Knox",
-     "tier": "niche",
+     "main": "Henry Knox",
      "aliases": [
       "knox"
-     ]
+     ],
+     "p": 0.00046
     },
     {
-     "name": "Baron von Steuben",
-     "tier": "niche",
+     "main": "Baron von Steuben",
      "aliases": [
       "von steuben",
       "steuben"
-     ]
+     ],
+     "p": 0.0004
     },
     {
-     "name": "Crispus Attucks",
-     "tier": "niche",
+     "main": "Crispus Attucks",
      "aliases": [
       "attucks"
-     ]
+     ],
+     "p": 0.00035
     },
     {
-     "name": "Mercy Otis Warren",
-     "tier": "niche"
+     "main": "Mercy Otis Warren",
+     "p": 0.0003
     },
     {
-     "name": "Haym Salomon",
-     "tier": "niche"
+     "main": "Haym Salomon",
+     "p": 0.00026
     },
     {
-     "name": "Caesar Rodney",
-     "tier": "niche"
+     "main": "Caesar Rodney",
+     "p": 0.00023
     },
     {
-     "name": "Joseph Warren",
-     "tier": "niche"
+     "main": "Joseph Warren",
+     "p": 0.0002
     },
     {
-     "name": "Nathan Hale",
-     "tier": "niche"
+     "main": "Nathan Hale",
+     "p": 0.00017
     },
     {
-     "name": "John Paul Jones",
-     "tier": "niche"
+     "main": "John Paul Jones",
+     "p": 0.00015
     },
     {
-     "name": "Ethan Allen",
-     "tier": "niche"
+     "main": "Ethan Allen",
+     "p": 0.00013
     },
     {
-     "name": "Peyton Randolph",
-     "tier": "niche"
+     "main": "Peyton Randolph",
+     "p": 0.00011
     },
     {
-     "name": "Edmund Randolph",
-     "tier": "niche"
+     "main": "Edmund Randolph",
+     "p": 0.000099
     },
     {
-     "name": "Francis Marion",
-     "tier": "niche",
+     "main": "Francis Marion",
      "aliases": [
       "swamp fox"
-     ]
+     ],
+     "p": 0.000086
     },
     {
-     "name": "Deborah Sampson",
-     "tier": "niche"
+     "main": "Deborah Sampson",
+     "p": 0.000075
     }
    ]
   },
@@ -568,80 +568,80 @@
    "topic": "Colonial America",
    "answers": [
     {
-     "name": "Virginia",
-     "tier": "broad"
+     "main": "Virginia",
+     "p": 0.17
     },
     {
-     "name": "Massachusetts",
-     "tier": "broad"
+     "main": "Massachusetts",
+     "p": 0.15
     },
     {
-     "name": "New York",
-     "tier": "broad"
+     "main": "New York",
+     "p": 0.13
     },
     {
-     "name": "Pennsylvania",
-     "tier": "broad"
+     "main": "Pennsylvania",
+     "p": 0.11
     },
     {
-     "name": "Georgia",
-     "tier": "broad"
+     "main": "Georgia",
+     "p": 0.094
     },
     {
-     "name": "Maryland",
-     "tier": "medium"
+     "main": "Maryland",
+     "p": 0.041
     },
     {
-     "name": "New Jersey",
-     "tier": "medium"
+     "main": "New Jersey",
+     "p": 0.037
     },
     {
-     "name": "Connecticut",
-     "tier": "medium"
+     "main": "Connecticut",
+     "p": 0.033
     },
     {
-     "name": "North Carolina",
-     "tier": "medium"
+     "main": "North Carolina",
+     "p": 0.029
     },
     {
-     "name": "South Carolina",
-     "tier": "medium"
+     "main": "South Carolina",
+     "p": 0.026
     },
     {
-     "name": "Delaware",
-     "tier": "medium"
+     "main": "Delaware",
+     "p": 0.023
     },
     {
-     "name": "New Hampshire",
-     "tier": "niche"
+     "main": "New Hampshire",
+     "p": 0.0021
     },
     {
-     "name": "Rhode Island",
-     "tier": "niche"
+     "main": "Rhode Island",
+     "p": 0.0018
     },
     {
-     "name": "Massachusetts Bay",
-     "tier": "niche"
+     "main": "Massachusetts Bay",
+     "p": 0.0016
     },
     {
-     "name": "Plymouth Colony",
-     "tier": "niche"
+     "main": "Plymouth Colony",
+     "p": 0.0014
     },
     {
-     "name": "Province of Carolina",
-     "tier": "niche"
+     "main": "Province of Carolina",
+     "p": 0.0012
     },
     {
-     "name": "Connecticut Colony",
-     "tier": "niche"
+     "main": "Connecticut Colony",
+     "p": 0.001
     },
     {
-     "name": "New Haven Colony",
-     "tier": "niche"
+     "main": "New Haven Colony",
+     "p": 0.00089
     },
     {
-     "name": "Providence Plantations",
-     "tier": "niche"
+     "main": "Providence Plantations",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -656,91 +656,91 @@
    "topic": "American Revolution",
    "answers": [
     {
-     "name": "Taxation without representation",
-     "tier": "broad"
+     "main": "Taxation without representation",
+     "p": 0.19
     },
     {
-     "name": "Stamp Act",
-     "tier": "broad"
+     "main": "Stamp Act",
+     "p": 0.17
     },
     {
-     "name": "Boston Tea Party",
-     "tier": "broad"
+     "main": "Boston Tea Party",
+     "p": 0.14
     },
     {
-     "name": "Tea Act",
-     "tier": "broad"
+     "main": "Tea Act",
+     "p": 0.12
     },
     {
-     "name": "Townshend Acts",
-     "tier": "medium"
+     "main": "Townshend Acts",
+     "p": 0.046
     },
     {
-     "name": "Intolerable Acts",
-     "tier": "medium",
+     "main": "Intolerable Acts",
      "aliases": [
       "Coercive Acts"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Boston Massacre",
-     "tier": "medium"
+     "main": "Boston Massacre",
+     "p": 0.037
     },
     {
-     "name": "Proclamation of 1763",
-     "tier": "medium"
+     "main": "Proclamation of 1763",
+     "p": 0.033
     },
     {
-     "name": "Quartering Act",
-     "tier": "medium"
+     "main": "Quartering Act",
+     "p": 0.029
     },
     {
-     "name": "Sugar Act",
-     "tier": "medium"
+     "main": "Sugar Act",
+     "p": 0.026
     },
     {
-     "name": "Salutary neglect ending",
-     "tier": "niche"
+     "main": "Salutary neglect ending",
+     "p": 0.0023
     },
     {
-     "name": "Declaratory Act",
-     "tier": "niche"
+     "main": "Declaratory Act",
+     "p": 0.002
     },
     {
-     "name": "Writs of assistance",
-     "tier": "niche"
+     "main": "Writs of assistance",
+     "p": 0.0018
     },
     {
-     "name": "Navigation Acts",
-     "tier": "niche"
+     "main": "Navigation Acts",
+     "p": 0.0015
     },
     {
-     "name": "French and Indian War debt",
-     "tier": "niche"
+     "main": "French and Indian War debt",
+     "p": 0.0013
     },
     {
-     "name": "Committees of Correspondence",
-     "tier": "niche"
+     "main": "Committees of Correspondence",
+     "p": 0.0012
     },
     {
-     "name": "Common Sense",
-     "tier": "niche"
+     "main": "Common Sense",
+     "p": 0.001
     },
     {
-     "name": "Gaspee Affair",
-     "tier": "niche"
+     "main": "Gaspee Affair",
+     "p": 0.00087
     },
     {
-     "name": "Currency Act",
-     "tier": "niche"
+     "main": "Currency Act",
+     "p": 0.00076
     },
     {
-     "name": "Quebec Act",
-     "tier": "niche"
+     "main": "Quebec Act",
+     "p": 0.00066
     },
     {
-     "name": "Enlightenment ideas",
-     "tier": "niche"
+     "main": "Enlightenment ideas",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -754,100 +754,100 @@
    "topic": "American Revolution",
    "answers": [
     {
-     "name": "Lexington and Concord",
-     "tier": "broad",
+     "main": "Lexington and Concord",
      "aliases": [
       "Lexington",
       "Concord"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Bunker Hill",
-     "tier": "broad"
+     "main": "Bunker Hill",
+     "p": 0.17
     },
     {
-     "name": "Yorktown",
-     "tier": "broad"
+     "main": "Yorktown",
+     "p": 0.14
     },
     {
-     "name": "Saratoga",
-     "tier": "broad"
+     "main": "Saratoga",
+     "p": 0.12
     },
     {
-     "name": "Trenton",
-     "tier": "medium"
+     "main": "Trenton",
+     "p": 0.046
     },
     {
-     "name": "Valley Forge",
-     "tier": "medium"
+     "main": "Valley Forge",
+     "p": 0.041
     },
     {
-     "name": "Princeton",
-     "tier": "medium"
+     "main": "Princeton",
+     "p": 0.037
     },
     {
-     "name": "Brandywine",
-     "tier": "medium"
+     "main": "Brandywine",
+     "p": 0.033
     },
     {
-     "name": "Long Island",
-     "tier": "medium"
+     "main": "Long Island",
+     "p": 0.029
     },
     {
-     "name": "Ticonderoga",
-     "tier": "medium"
+     "main": "Ticonderoga",
+     "p": 0.026
     },
     {
-     "name": "Cowpens",
-     "tier": "niche"
+     "main": "Cowpens",
+     "p": 0.0023
     },
     {
-     "name": "Kings Mountain",
-     "tier": "niche"
+     "main": "Kings Mountain",
+     "p": 0.002
     },
     {
-     "name": "Monmouth",
-     "tier": "niche"
+     "main": "Monmouth",
+     "p": 0.0018
     },
     {
-     "name": "Camden",
-     "tier": "niche"
+     "main": "Camden",
+     "p": 0.0015
     },
     {
-     "name": "Guilford Courthouse",
-     "tier": "niche"
+     "main": "Guilford Courthouse",
+     "p": 0.0013
     },
     {
-     "name": "Germantown",
-     "tier": "niche"
+     "main": "Germantown",
+     "p": 0.0012
     },
     {
-     "name": "Moore's Creek Bridge",
-     "tier": "niche"
+     "main": "Moore's Creek Bridge",
+     "p": 0.001
     },
     {
-     "name": "Bennington",
-     "tier": "niche"
+     "main": "Bennington",
+     "p": 0.00087
     },
     {
-     "name": "Oriskany",
-     "tier": "niche"
+     "main": "Oriskany",
+     "p": 0.00076
     },
     {
-     "name": "Fort Washington",
-     "tier": "niche"
+     "main": "Fort Washington",
+     "p": 0.00066
     },
     {
-     "name": "Charleston",
-     "tier": "niche"
+     "main": "Charleston",
+     "p": 0.00057
     },
     {
-     "name": "White Plains",
-     "tier": "niche"
+     "main": "White Plains",
+     "p": 0.0005
     },
     {
-     "name": "Quebec",
-     "tier": "niche"
+     "main": "Quebec",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -861,72 +861,72 @@
    "topic": "Early Republic",
    "answers": [
     {
-     "name": "No power to tax",
-     "tier": "broad"
+     "main": "No power to tax",
+     "p": 0.2
     },
     {
-     "name": "Weak central government",
-     "tier": "broad"
+     "main": "Weak central government",
+     "p": 0.17
     },
     {
-     "name": "No president",
-     "tier": "broad"
+     "main": "No president",
+     "p": 0.15
     },
     {
-     "name": "No national army",
-     "tier": "broad"
+     "main": "No national army",
+     "p": 0.13
     },
     {
-     "name": "No national court system",
-     "tier": "medium"
+     "main": "No national court system",
+     "p": 0.048
     },
     {
-     "name": "Couldn't regulate trade",
-     "tier": "medium"
+     "main": "Couldn't regulate trade",
+     "p": 0.043
     },
     {
-     "name": "Unanimous vote to amend",
-     "tier": "medium"
+     "main": "Unanimous vote to amend",
+     "p": 0.038
     },
     {
-     "name": "Each state one vote",
-     "tier": "medium"
+     "main": "Each state one vote",
+     "p": 0.034
     },
     {
-     "name": "Shays' Rebellion",
-     "tier": "medium"
+     "main": "Shays' Rebellion",
+     "p": 0.03
     },
     {
-     "name": "Nine of thirteen to pass laws",
-     "tier": "niche"
+     "main": "Nine of thirteen to pass laws",
+     "p": 0.0024
     },
     {
-     "name": "No common currency",
-     "tier": "niche"
+     "main": "No common currency",
+     "p": 0.0021
     },
     {
-     "name": "Couldn't enforce laws",
-     "tier": "niche"
+     "main": "Couldn't enforce laws",
+     "p": 0.0018
     },
     {
-     "name": "States printed money",
-     "tier": "niche"
+     "main": "States printed money",
+     "p": 0.0016
     },
     {
-     "name": "Couldn't force states to pay",
-     "tier": "niche"
+     "main": "Couldn't force states to pay",
+     "p": 0.0014
     },
     {
-     "name": "Interstate trade disputes",
-     "tier": "niche"
+     "main": "Interstate trade disputes",
+     "p": 0.0012
     },
     {
-     "name": "No executive branch",
-     "tier": "niche"
+     "main": "No executive branch",
+     "p": 0.001
     },
     {
-     "name": "Foreign policy weakness",
-     "tier": "niche"
+     "main": "Foreign policy weakness",
+     "p": 0.0009
     }
    ],
    "decoys": [
@@ -940,87 +940,87 @@
    "topic": "Early Republic",
    "answers": [
     {
-     "name": "Great Compromise",
-     "tier": "broad",
+     "main": "Great Compromise",
      "aliases": [
       "Connecticut Compromise"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Three-Fifths Compromise",
-     "tier": "broad"
+     "main": "Three-Fifths Compromise",
+     "p": 0.17
     },
     {
-     "name": "Virginia Plan",
-     "tier": "broad"
+     "main": "Virginia Plan",
+     "p": 0.15
     },
     {
-     "name": "New Jersey Plan",
-     "tier": "broad"
+     "main": "New Jersey Plan",
+     "p": 0.13
     },
     {
-     "name": "Electoral College",
-     "tier": "medium"
+     "main": "Electoral College",
+     "p": 0.048
     },
     {
-     "name": "Federalists vs. Anti-Federalists",
-     "tier": "medium"
+     "main": "Federalists vs. Anti-Federalists",
+     "p": 0.043
     },
     {
-     "name": "Bill of Rights debate",
-     "tier": "medium"
+     "main": "Bill of Rights debate",
+     "p": 0.038
     },
     {
-     "name": "Slave Trade Compromise",
-     "tier": "medium"
+     "main": "Slave Trade Compromise",
+     "p": 0.034
     },
     {
-     "name": "Commerce Compromise",
-     "tier": "medium"
+     "main": "Commerce Compromise",
+     "p": 0.03
     },
     {
-     "name": "Bicameral legislature",
-     "tier": "niche"
+     "main": "Bicameral legislature",
+     "p": 0.0024
     },
     {
-     "name": "Separation of powers",
-     "tier": "niche"
+     "main": "Separation of powers",
+     "p": 0.0021
     },
     {
-     "name": "Checks and balances",
-     "tier": "niche"
+     "main": "Checks and balances",
+     "p": 0.0018
     },
     {
-     "name": "Federalism",
-     "tier": "niche"
+     "main": "Federalism",
+     "p": 0.0016
     },
     {
-     "name": "Hamilton's plan",
-     "tier": "niche"
+     "main": "Hamilton's plan",
+     "p": 0.0014
     },
     {
-     "name": "Federalist Papers",
-     "tier": "niche"
+     "main": "Federalist Papers",
+     "p": 0.0012
     },
     {
-     "name": "Ratification",
-     "tier": "niche"
+     "main": "Ratification",
+     "p": 0.001
     },
     {
-     "name": "Supremacy clause",
-     "tier": "niche"
+     "main": "Supremacy clause",
+     "p": 0.0009
     },
     {
-     "name": "Fugitive slave clause",
-     "tier": "niche"
+     "main": "Fugitive slave clause",
+     "p": 0.00078
     },
     {
-     "name": "Necessary and proper clause",
-     "tier": "niche"
+     "main": "Necessary and proper clause",
+     "p": 0.00068
     },
     {
-     "name": "Executive veto",
-     "tier": "niche"
+     "main": "Executive veto",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -1034,84 +1034,84 @@
    "topic": "Early Republic",
    "answers": [
     {
-     "name": "Whiskey Rebellion",
-     "tier": "broad"
+     "main": "Whiskey Rebellion",
+     "p": 0.19
     },
     {
-     "name": "Farewell Address",
-     "tier": "broad"
+     "main": "Farewell Address",
+     "p": 0.17
     },
     {
-     "name": "Alien and Sedition Acts",
-     "tier": "broad"
+     "main": "Alien and Sedition Acts",
+     "p": 0.14
     },
     {
-     "name": "XYZ Affair",
-     "tier": "broad"
+     "main": "XYZ Affair",
+     "p": 0.12
     },
     {
-     "name": "Hamilton's financial plan",
-     "tier": "medium"
+     "main": "Hamilton's financial plan",
+     "p": 0.046
     },
     {
-     "name": "First Bank of the United States",
-     "tier": "medium"
+     "main": "First Bank of the United States",
+     "p": 0.041
     },
     {
-     "name": "Neutrality Proclamation",
-     "tier": "medium"
+     "main": "Neutrality Proclamation",
+     "p": 0.037
     },
     {
-     "name": "Jay's Treaty",
-     "tier": "medium"
+     "main": "Jay's Treaty",
+     "p": 0.033
     },
     {
-     "name": "Pinckney's Treaty",
-     "tier": "medium"
+     "main": "Pinckney's Treaty",
+     "p": 0.029
     },
     {
-     "name": "Quasi-War",
-     "tier": "medium"
+     "main": "Quasi-War",
+     "p": 0.026
     },
     {
-     "name": "Assumption of state debts",
-     "tier": "niche"
+     "main": "Assumption of state debts",
+     "p": 0.0023
     },
     {
-     "name": "Cabinet",
-     "tier": "niche"
+     "main": "Cabinet",
+     "p": 0.002
     },
     {
-     "name": "Judiciary Act of 1789",
-     "tier": "niche"
+     "main": "Judiciary Act of 1789",
+     "p": 0.0018
     },
     {
-     "name": "Kentucky and Virginia Resolutions",
-     "tier": "niche"
+     "main": "Kentucky and Virginia Resolutions",
+     "p": 0.0015
     },
     {
-     "name": "Midnight judges",
-     "tier": "niche"
+     "main": "Midnight judges",
+     "p": 0.0013
     },
     {
-     "name": "Battle of Fallen Timbers",
-     "tier": "niche"
+     "main": "Battle of Fallen Timbers",
+     "p": 0.0012
     },
     {
-     "name": "Treaty of Greenville",
-     "tier": "niche"
+     "main": "Treaty of Greenville",
+     "p": 0.001
     },
     {
-     "name": "Citizen Genêt affair",
-     "tier": "niche"
+     "main": "Citizen Genêt affair",
+     "p": 0.00087
     },
     {
-     "name": "Residence Act",
-     "tier": "niche"
+     "main": "Residence Act",
+     "p": 0.00076
     },
     {
-     "name": "Excise tax on whiskey",
-     "tier": "niche"
+     "main": "Excise tax on whiskey",
+     "p": 0.00066
     }
    ],
    "decoys": [
@@ -1125,91 +1125,91 @@
    "topic": "Early Republic",
    "answers": [
     {
-     "name": "Louisiana Purchase",
-     "tier": "broad"
+     "main": "Louisiana Purchase",
+     "p": 0.19
     },
     {
-     "name": "Lewis and Clark Expedition",
-     "tier": "broad",
+     "main": "Lewis and Clark Expedition",
      "aliases": [
       "Lewis and Clark"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "War of 1812",
-     "tier": "broad"
+     "main": "War of 1812",
+     "p": 0.14
     },
     {
-     "name": "Marbury v. Madison",
-     "tier": "broad"
+     "main": "Marbury v. Madison",
+     "p": 0.12
     },
     {
-     "name": "Embargo Act",
-     "tier": "medium"
+     "main": "Embargo Act",
+     "p": 0.046
     },
     {
-     "name": "Barbary Wars",
-     "tier": "medium"
+     "main": "Barbary Wars",
+     "p": 0.041
     },
     {
-     "name": "Hartford Convention",
-     "tier": "medium"
+     "main": "Hartford Convention",
+     "p": 0.037
     },
     {
-     "name": "Burning of Washington",
-     "tier": "medium"
+     "main": "Burning of Washington",
+     "p": 0.033
     },
     {
-     "name": "Battle of New Orleans",
-     "tier": "medium"
+     "main": "Battle of New Orleans",
+     "p": 0.029
     },
     {
-     "name": "Star-Spangled Banner",
-     "tier": "medium"
+     "main": "Star-Spangled Banner",
+     "p": 0.026
     },
     {
-     "name": "Non-Intercourse Act",
-     "tier": "niche"
+     "main": "Non-Intercourse Act",
+     "p": 0.0023
     },
     {
-     "name": "Impressment",
-     "tier": "niche"
+     "main": "Impressment",
+     "p": 0.002
     },
     {
-     "name": "Chesapeake-Leopard affair",
-     "tier": "niche"
+     "main": "Chesapeake-Leopard affair",
+     "p": 0.0018
     },
     {
-     "name": "Tecumseh's Confederacy",
-     "tier": "niche"
+     "main": "Tecumseh's Confederacy",
+     "p": 0.0015
     },
     {
-     "name": "Battle of Tippecanoe",
-     "tier": "niche"
+     "main": "Battle of Tippecanoe",
+     "p": 0.0013
     },
     {
-     "name": "Treaty of Ghent",
-     "tier": "niche"
+     "main": "Treaty of Ghent",
+     "p": 0.0012
     },
     {
-     "name": "Battle of Lake Erie",
-     "tier": "niche"
+     "main": "Battle of Lake Erie",
+     "p": 0.001
     },
     {
-     "name": "Revolution of 1800",
-     "tier": "niche"
+     "main": "Revolution of 1800",
+     "p": 0.00087
     },
     {
-     "name": "Second Bank of the United States",
-     "tier": "niche"
+     "main": "Second Bank of the United States",
+     "p": 0.00076
     },
     {
-     "name": "Macon's Bill No. 2",
-     "tier": "niche"
+     "main": "Macon's Bill No. 2",
+     "p": 0.00066
     },
     {
-     "name": "Pike expedition",
-     "tier": "niche"
+     "main": "Pike expedition",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -1223,92 +1223,92 @@
    "topic": "Jacksonian Democracy",
    "answers": [
     {
-     "name": "Trail of Tears",
-     "tier": "broad"
+     "main": "Trail of Tears",
+     "p": 0.19
     },
     {
-     "name": "Indian Removal Act",
-     "tier": "broad"
+     "main": "Indian Removal Act",
+     "p": 0.17
     },
     {
-     "name": "Bank War",
-     "tier": "broad"
+     "main": "Bank War",
+     "p": 0.14
     },
     {
-     "name": "Spoils system",
-     "tier": "broad"
+     "main": "Spoils system",
+     "p": 0.12
     },
     {
-     "name": "Nullification Crisis",
-     "tier": "medium"
+     "main": "Nullification Crisis",
+     "p": 0.046
     },
     {
-     "name": "Tariff of Abominations",
-     "tier": "medium"
+     "main": "Tariff of Abominations",
+     "p": 0.041
     },
     {
-     "name": "Kitchen Cabinet",
-     "tier": "medium"
+     "main": "Kitchen Cabinet",
+     "p": 0.037
     },
     {
-     "name": "Worcester v. Georgia",
-     "tier": "medium"
+     "main": "Worcester v. Georgia",
+     "p": 0.033
     },
     {
-     "name": "Panic of 1837",
-     "tier": "medium"
+     "main": "Panic of 1837",
+     "p": 0.029
     },
     {
-     "name": "Universal white male suffrage",
-     "tier": "medium"
+     "main": "Universal white male suffrage",
+     "p": 0.026
     },
     {
-     "name": "Corrupt Bargain",
-     "tier": "niche"
+     "main": "Corrupt Bargain",
+     "p": 0.0023
     },
     {
-     "name": "Specie Circular",
-     "tier": "niche"
+     "main": "Specie Circular",
+     "p": 0.002
     },
     {
-     "name": "Pet banks",
-     "tier": "niche"
+     "main": "Pet banks",
+     "p": 0.0018
     },
     {
-     "name": "Second Party System",
-     "tier": "niche"
+     "main": "Second Party System",
+     "p": 0.0015
     },
     {
-     "name": "Whig Party",
-     "tier": "niche"
+     "main": "Whig Party",
+     "p": 0.0013
     },
     {
-     "name": "Peggy Eaton affair",
-     "tier": "niche"
+     "main": "Peggy Eaton affair",
+     "p": 0.0012
     },
     {
-     "name": "Force Bill",
-     "tier": "niche"
+     "main": "Force Bill",
+     "p": 0.001
     },
     {
-     "name": "Webster-Hayne debate",
-     "tier": "niche"
+     "main": "Webster-Hayne debate",
+     "p": 0.00087
     },
     {
-     "name": "Maysville Road veto",
-     "tier": "niche"
+     "main": "Maysville Road veto",
+     "p": 0.00076
     },
     {
-     "name": "Black Hawk War",
-     "tier": "niche"
+     "main": "Black Hawk War",
+     "p": 0.00066
     },
     {
-     "name": "Seminole Wars",
-     "tier": "niche"
+     "main": "Seminole Wars",
+     "p": 0.00057
     },
     {
-     "name": "Nominating conventions",
-     "tier": "niche"
+     "main": "Nominating conventions",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -1322,102 +1322,102 @@
    "topic": "Antebellum Reform",
    "answers": [
     {
-     "name": "Abolition",
-     "tier": "broad",
+     "main": "Abolition",
      "aliases": [
       "abolitionism"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Women's suffrage",
-     "tier": "broad"
+     "main": "Women's suffrage",
+     "p": 0.17
     },
     {
-     "name": "Temperance movement",
-     "tier": "broad",
+     "main": "Temperance movement",
      "aliases": [
       "temperance"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Second Great Awakening",
-     "tier": "broad"
+     "main": "Second Great Awakening",
+     "p": 0.12
     },
     {
-     "name": "Seneca Falls Convention",
-     "tier": "medium"
+     "main": "Seneca Falls Convention",
+     "p": 0.046
     },
     {
-     "name": "Public education movement",
-     "tier": "medium"
+     "main": "Public education movement",
+     "p": 0.041
     },
     {
-     "name": "Prison reform",
-     "tier": "medium"
+     "main": "Prison reform",
+     "p": 0.037
     },
     {
-     "name": "Asylum reform",
-     "tier": "medium"
+     "main": "Asylum reform",
+     "p": 0.033
     },
     {
-     "name": "Utopian communities",
-     "tier": "medium"
+     "main": "Utopian communities",
+     "p": 0.029
     },
     {
-     "name": "Transcendentalism",
-     "tier": "medium"
+     "main": "Transcendentalism",
+     "p": 0.026
     },
     {
-     "name": "Declaration of Sentiments",
-     "tier": "niche"
+     "main": "Declaration of Sentiments",
+     "p": 0.0023
     },
     {
-     "name": "Dorothea Dix",
-     "tier": "niche"
+     "main": "Dorothea Dix",
+     "p": 0.002
     },
     {
-     "name": "Horace Mann",
-     "tier": "niche"
+     "main": "Horace Mann",
+     "p": 0.0018
     },
     {
-     "name": "American Colonization Society",
-     "tier": "niche"
+     "main": "American Colonization Society",
+     "p": 0.0015
     },
     {
-     "name": "Oneida Community",
-     "tier": "niche"
+     "main": "Oneida Community",
+     "p": 0.0013
     },
     {
-     "name": "Brook Farm",
-     "tier": "niche"
+     "main": "Brook Farm",
+     "p": 0.0012
     },
     {
-     "name": "Shakers",
-     "tier": "niche"
+     "main": "Shakers",
+     "p": 0.001
     },
     {
-     "name": "Mormons",
-     "tier": "niche"
+     "main": "Mormons",
+     "p": 0.00087
     },
     {
-     "name": "Lyceum movement",
-     "tier": "niche"
+     "main": "Lyceum movement",
+     "p": 0.00076
     },
     {
-     "name": "Underground Railroad",
-     "tier": "niche"
+     "main": "Underground Railroad",
+     "p": 0.00066
     },
     {
-     "name": "Liberator newspaper",
-     "tier": "niche"
+     "main": "Liberator newspaper",
+     "p": 0.00057
     },
     {
-     "name": "Burned-over district",
-     "tier": "niche"
+     "main": "Burned-over district",
+     "p": 0.0005
     },
     {
-     "name": "Cult of domesticity",
-     "tier": "niche"
+     "main": "Cult of domesticity",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -1431,114 +1431,114 @@
    "topic": "Antebellum Reform",
    "answers": [
     {
-     "name": "Frederick Douglass",
-     "tier": "broad",
+     "main": "Frederick Douglass",
      "aliases": [
       "Douglass"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Harriet Tubman",
-     "tier": "broad",
+     "main": "Harriet Tubman",
      "aliases": [
       "Tubman"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "John Brown",
-     "tier": "broad"
+     "main": "John Brown",
+     "p": 0.15
     },
     {
-     "name": "Sojourner Truth",
-     "tier": "broad"
+     "main": "Sojourner Truth",
+     "p": 0.13
     },
     {
-     "name": "William Lloyd Garrison",
-     "tier": "medium",
+     "main": "William Lloyd Garrison",
      "aliases": [
       "Garrison"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Harriet Beecher Stowe",
-     "tier": "medium",
+     "main": "Harriet Beecher Stowe",
      "aliases": [
       "Stowe"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Nat Turner",
-     "tier": "medium"
+     "main": "Nat Turner",
+     "p": 0.038
     },
     {
-     "name": "Lucretia Mott",
-     "tier": "medium",
+     "main": "Lucretia Mott",
      "aliases": [
       "Mott"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Elijah Lovejoy",
-     "tier": "medium"
+     "main": "Elijah Lovejoy",
+     "p": 0.03
     },
     {
-     "name": "Angelina Grimké",
-     "tier": "niche",
+     "main": "Angelina Grimké",
      "aliases": [
       "Angelina Grimke"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Sarah Grimké",
-     "tier": "niche"
+     "main": "Sarah Grimké",
+     "p": 0.0021
     },
     {
-     "name": "Theodore Weld",
-     "tier": "niche"
+     "main": "Theodore Weld",
+     "p": 0.0018
     },
     {
-     "name": "David Walker",
-     "tier": "niche"
+     "main": "David Walker",
+     "p": 0.0016
     },
     {
-     "name": "Henry Highland Garnet",
-     "tier": "niche"
+     "main": "Henry Highland Garnet",
+     "p": 0.0014
     },
     {
-     "name": "Wendell Phillips",
-     "tier": "niche"
+     "main": "Wendell Phillips",
+     "p": 0.0012
     },
     {
-     "name": "Lewis Tappan",
-     "tier": "niche"
+     "main": "Lewis Tappan",
+     "p": 0.001
     },
     {
-     "name": "Arthur Tappan",
-     "tier": "niche"
+     "main": "Arthur Tappan",
+     "p": 0.0009
     },
     {
-     "name": "Lydia Maria Child",
-     "tier": "niche"
+     "main": "Lydia Maria Child",
+     "p": 0.00078
     },
     {
-     "name": "Robert Purvis",
-     "tier": "niche"
+     "main": "Robert Purvis",
+     "p": 0.00068
     },
     {
-     "name": "William Still",
-     "tier": "niche"
+     "main": "William Still",
+     "p": 0.00059
     },
     {
-     "name": "Charles Sumner",
-     "tier": "niche"
+     "main": "Charles Sumner",
+     "p": 0.00052
     },
     {
-     "name": "Thaddeus Stevens",
-     "tier": "niche"
+     "main": "Thaddeus Stevens",
+     "p": 0.00045
     },
     {
-     "name": "Frances Harper",
-     "tier": "niche"
+     "main": "Frances Harper",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -1552,102 +1552,102 @@
    "topic": "Sectional Crisis",
    "answers": [
     {
-     "name": "Missouri Compromise",
-     "tier": "broad"
+     "main": "Missouri Compromise",
+     "p": 0.17
     },
     {
-     "name": "Compromise of 1850",
-     "tier": "broad"
+     "main": "Compromise of 1850",
+     "p": 0.15
     },
     {
-     "name": "Kansas-Nebraska Act",
-     "tier": "broad"
+     "main": "Kansas-Nebraska Act",
+     "p": 0.13
     },
     {
-     "name": "Dred Scott decision",
-     "tier": "broad",
+     "main": "Dred Scott decision",
      "aliases": [
       "Dred Scott v. Sandford"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Election of 1860",
-     "tier": "broad"
+     "main": "Election of 1860",
+     "p": 0.094
     },
     {
-     "name": "Fugitive Slave Act",
-     "tier": "medium"
+     "main": "Fugitive Slave Act",
+     "p": 0.041
     },
     {
-     "name": "Bleeding Kansas",
-     "tier": "medium"
+     "main": "Bleeding Kansas",
+     "p": 0.037
     },
     {
-     "name": "John Brown's raid",
-     "tier": "medium",
+     "main": "John Brown's raid",
      "aliases": [
       "Harpers Ferry"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Uncle Tom's Cabin",
-     "tier": "medium"
+     "main": "Uncle Tom's Cabin",
+     "p": 0.029
     },
     {
-     "name": "Lincoln-Douglas debates",
-     "tier": "medium"
+     "main": "Lincoln-Douglas debates",
+     "p": 0.026
     },
     {
-     "name": "Secession of South Carolina",
-     "tier": "medium"
+     "main": "Secession of South Carolina",
+     "p": 0.023
     },
     {
-     "name": "Wilmot Proviso",
-     "tier": "niche"
+     "main": "Wilmot Proviso",
+     "p": 0.0021
     },
     {
-     "name": "Caning of Charles Sumner",
-     "tier": "niche"
+     "main": "Caning of Charles Sumner",
+     "p": 0.0018
     },
     {
-     "name": "Lecompton Constitution",
-     "tier": "niche"
+     "main": "Lecompton Constitution",
+     "p": 0.0016
     },
     {
-     "name": "Ostend Manifesto",
-     "tier": "niche"
+     "main": "Ostend Manifesto",
+     "p": 0.0014
     },
     {
-     "name": "Nashville Convention",
-     "tier": "niche"
+     "main": "Nashville Convention",
+     "p": 0.0012
     },
     {
-     "name": "Free Soil Party",
-     "tier": "niche"
+     "main": "Free Soil Party",
+     "p": 0.001
     },
     {
-     "name": "Popular sovereignty",
-     "tier": "niche"
+     "main": "Popular sovereignty",
+     "p": 0.00089
     },
     {
-     "name": "Gag rule",
-     "tier": "niche"
+     "main": "Gag rule",
+     "p": 0.00078
     },
     {
-     "name": "Crittenden Compromise",
-     "tier": "niche"
+     "main": "Crittenden Compromise",
+     "p": 0.00068
     },
     {
-     "name": "Fort Sumter",
-     "tier": "niche"
+     "main": "Fort Sumter",
+     "p": 0.00059
     },
     {
-     "name": "Know-Nothing Party",
-     "tier": "niche"
+     "main": "Know-Nothing Party",
+     "p": 0.00051
     },
     {
-     "name": "Freeport Doctrine",
-     "tier": "niche"
+     "main": "Freeport Doctrine",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -1661,106 +1661,106 @@
    "topic": "Civil War",
    "answers": [
     {
-     "name": "Gettysburg",
-     "tier": "broad"
+     "main": "Gettysburg",
+     "p": 0.19
     },
     {
-     "name": "Fort Sumter",
-     "tier": "broad"
+     "main": "Fort Sumter",
+     "p": 0.17
     },
     {
-     "name": "Antietam",
-     "tier": "broad"
+     "main": "Antietam",
+     "p": 0.14
     },
     {
-     "name": "Bull Run",
-     "tier": "broad",
+     "main": "Bull Run",
      "aliases": [
       "Manassas"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Shiloh",
-     "tier": "medium"
+     "main": "Shiloh",
+     "p": 0.046
     },
     {
-     "name": "Vicksburg",
-     "tier": "medium"
+     "main": "Vicksburg",
+     "p": 0.041
     },
     {
-     "name": "Fredericksburg",
-     "tier": "medium"
+     "main": "Fredericksburg",
+     "p": 0.037
     },
     {
-     "name": "Chancellorsville",
-     "tier": "medium"
+     "main": "Chancellorsville",
+     "p": 0.033
     },
     {
-     "name": "Atlanta",
-     "tier": "medium"
+     "main": "Atlanta",
+     "p": 0.029
     },
     {
-     "name": "Appomattox Court House",
-     "tier": "medium",
+     "main": "Appomattox Court House",
      "aliases": [
       "Appomattox"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Chickamauga",
-     "tier": "niche"
+     "main": "Chickamauga",
+     "p": 0.0023
     },
     {
-     "name": "Wilderness",
-     "tier": "niche"
+     "main": "Wilderness",
+     "p": 0.002
     },
     {
-     "name": "Spotsylvania",
-     "tier": "niche"
+     "main": "Spotsylvania",
+     "p": 0.0017
     },
     {
-     "name": "Cold Harbor",
-     "tier": "niche"
+     "main": "Cold Harbor",
+     "p": 0.0015
     },
     {
-     "name": "Petersburg",
-     "tier": "niche"
+     "main": "Petersburg",
+     "p": 0.0013
     },
     {
-     "name": "Fort Wagner",
-     "tier": "niche"
+     "main": "Fort Wagner",
+     "p": 0.0012
     },
     {
-     "name": "Monitor vs. Merrimack",
-     "tier": "niche"
+     "main": "Monitor vs. Merrimack",
+     "p": 0.001
     },
     {
-     "name": "Mobile Bay",
-     "tier": "niche"
+     "main": "Mobile Bay",
+     "p": 0.00087
     },
     {
-     "name": "Franklin",
-     "tier": "niche"
+     "main": "Franklin",
+     "p": 0.00076
     },
     {
-     "name": "Nashville",
-     "tier": "niche"
+     "main": "Nashville",
+     "p": 0.00066
     },
     {
-     "name": "Seven Days Battles",
-     "tier": "niche"
+     "main": "Seven Days Battles",
+     "p": 0.00057
     },
     {
-     "name": "Second Bull Run",
-     "tier": "niche"
+     "main": "Second Bull Run",
+     "p": 0.0005
     },
     {
-     "name": "Fort Pillow",
-     "tier": "niche"
+     "main": "Fort Pillow",
+     "p": 0.00043
     },
     {
-     "name": "Cedar Creek",
-     "tier": "niche"
+     "main": "Cedar Creek",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -1774,132 +1774,132 @@
    "topic": "Civil War",
    "answers": [
     {
-     "name": "Abraham Lincoln",
-     "tier": "broad",
+     "main": "Abraham Lincoln",
      "aliases": [
       "Lincoln"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Ulysses S. Grant",
-     "tier": "broad",
+     "main": "Ulysses S. Grant",
      "aliases": [
       "Grant"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Robert E. Lee",
-     "tier": "broad",
+     "main": "Robert E. Lee",
      "aliases": [
       "Lee"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Jefferson Davis",
-     "tier": "broad"
+     "main": "Jefferson Davis",
+     "p": 0.13
     },
     {
-     "name": "William Tecumseh Sherman",
-     "tier": "medium",
+     "main": "William Tecumseh Sherman",
      "aliases": [
       "Sherman"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Stonewall Jackson",
-     "tier": "medium"
+     "main": "Stonewall Jackson",
+     "p": 0.042
     },
     {
-     "name": "George McClellan",
-     "tier": "medium",
+     "main": "George McClellan",
      "aliases": [
       "McClellan"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "J.E.B. Stuart",
-     "tier": "medium"
+     "main": "J.E.B. Stuart",
+     "p": 0.034
     },
     {
-     "name": "George Meade",
-     "tier": "medium",
+     "main": "George Meade",
      "aliases": [
       "Meade"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "James Longstreet",
-     "tier": "niche",
+     "main": "James Longstreet",
      "aliases": [
       "Longstreet"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Philip Sheridan",
-     "tier": "niche",
+     "main": "Philip Sheridan",
      "aliases": [
       "Sheridan"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "George Pickett",
-     "tier": "niche",
+     "main": "George Pickett",
      "aliases": [
       "Pickett"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Ambrose Burnside",
-     "tier": "niche",
+     "main": "Ambrose Burnside",
      "aliases": [
       "Burnside"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Joseph Hooker",
-     "tier": "niche",
+     "main": "Joseph Hooker",
      "aliases": [
       "Hooker"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Braxton Bragg",
-     "tier": "niche"
+     "main": "Braxton Bragg",
+     "p": 0.0012
     },
     {
-     "name": "Nathan Bedford Forrest",
-     "tier": "niche"
+     "main": "Nathan Bedford Forrest",
+     "p": 0.001
     },
     {
-     "name": "P.G.T. Beauregard",
-     "tier": "niche",
+     "main": "P.G.T. Beauregard",
      "aliases": [
       "Beauregard"
-     ]
+     ],
+     "p": 0.0009
     },
     {
-     "name": "Albert Sidney Johnston",
-     "tier": "niche"
+     "main": "Albert Sidney Johnston",
+     "p": 0.00078
     },
     {
-     "name": "Joseph E. Johnston",
-     "tier": "niche"
+     "main": "Joseph E. Johnston",
+     "p": 0.00068
     },
     {
-     "name": "Winfield Scott",
-     "tier": "niche"
+     "main": "Winfield Scott",
+     "p": 0.00059
     },
     {
-     "name": "George Thomas",
-     "tier": "niche"
+     "main": "George Thomas",
+     "p": 0.00052
     },
     {
-     "name": "Alexander Stephens",
-     "tier": "niche"
+     "main": "Alexander Stephens",
+     "p": 0.00045
     },
     {
-     "name": "Robert Gould Shaw",
-     "tier": "niche"
+     "main": "Robert Gould Shaw",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -1913,100 +1913,100 @@
    "topic": "Reconstruction",
    "answers": [
     {
-     "name": "13th Amendment",
-     "tier": "broad"
+     "main": "13th Amendment",
+     "p": 0.19
     },
     {
-     "name": "14th Amendment",
-     "tier": "broad"
+     "main": "14th Amendment",
+     "p": 0.16
     },
     {
-     "name": "15th Amendment",
-     "tier": "broad"
+     "main": "15th Amendment",
+     "p": 0.14
     },
     {
-     "name": "Freedmen's Bureau",
-     "tier": "broad"
+     "main": "Freedmen's Bureau",
+     "p": 0.12
     },
     {
-     "name": "Black codes",
-     "tier": "medium"
+     "main": "Black codes",
+     "p": 0.045
     },
     {
-     "name": "Sharecropping",
-     "tier": "medium"
+     "main": "Sharecropping",
+     "p": 0.04
     },
     {
-     "name": "Carpetbaggers",
-     "tier": "medium"
+     "main": "Carpetbaggers",
+     "p": 0.036
     },
     {
-     "name": "Scalawags",
-     "tier": "medium"
+     "main": "Scalawags",
+     "p": 0.032
     },
     {
-     "name": "Ku Klux Klan",
-     "tier": "medium"
+     "main": "Ku Klux Klan",
+     "p": 0.028
     },
     {
-     "name": "Radical Republicans",
-     "tier": "medium"
+     "main": "Radical Republicans",
+     "p": 0.025
     },
     {
-     "name": "Andrew Johnson impeachment",
-     "tier": "medium"
+     "main": "Andrew Johnson impeachment",
+     "p": 0.022
     },
     {
-     "name": "Ten Percent Plan",
-     "tier": "niche"
+     "main": "Ten Percent Plan",
+     "p": 0.0023
     },
     {
-     "name": "Wade-Davis Bill",
-     "tier": "niche"
+     "main": "Wade-Davis Bill",
+     "p": 0.002
     },
     {
-     "name": "Reconstruction Acts",
-     "tier": "niche"
+     "main": "Reconstruction Acts",
+     "p": 0.0017
     },
     {
-     "name": "Compromise of 1877",
-     "tier": "niche"
+     "main": "Compromise of 1877",
+     "p": 0.0015
     },
     {
-     "name": "Enforcement Acts",
-     "tier": "niche"
+     "main": "Enforcement Acts",
+     "p": 0.0013
     },
     {
-     "name": "Civil Rights Act of 1866",
-     "tier": "niche"
+     "main": "Civil Rights Act of 1866",
+     "p": 0.0011
     },
     {
-     "name": "Tenure of Office Act",
-     "tier": "niche"
+     "main": "Tenure of Office Act",
+     "p": 0.00098
     },
     {
-     "name": "Redeemers",
-     "tier": "niche"
+     "main": "Redeemers",
+     "p": 0.00085
     },
     {
-     "name": "Hiram Revels",
-     "tier": "niche"
+     "main": "Hiram Revels",
+     "p": 0.00074
     },
     {
-     "name": "Forty acres and a mule",
-     "tier": "niche"
+     "main": "Forty acres and a mule",
+     "p": 0.00064
     },
     {
-     "name": "Military districts",
-     "tier": "niche"
+     "main": "Military districts",
+     "p": 0.00056
     },
     {
-     "name": "Slaughterhouse Cases",
-     "tier": "niche"
+     "main": "Slaughterhouse Cases",
+     "p": 0.00049
     },
     {
-     "name": "Colfax massacre",
-     "tier": "niche"
+     "main": "Colfax massacre",
+     "p": 0.00042
     }
    ],
    "decoys": [
@@ -2020,107 +2020,107 @@
    "topic": "Westward Expansion",
    "answers": [
     {
-     "name": "Manifest Destiny",
-     "tier": "broad"
+     "main": "Manifest Destiny",
+     "p": 0.17
     },
     {
-     "name": "Oregon Trail",
-     "tier": "broad"
+     "main": "Oregon Trail",
+     "p": 0.15
     },
     {
-     "name": "Gold Rush",
-     "tier": "broad",
+     "main": "Gold Rush",
      "aliases": [
       "California Gold Rush"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Homestead Act",
-     "tier": "broad"
+     "main": "Homestead Act",
+     "p": 0.11
     },
     {
-     "name": "Transcontinental Railroad",
-     "tier": "broad"
+     "main": "Transcontinental Railroad",
+     "p": 0.094
     },
     {
-     "name": "Mexican-American War",
-     "tier": "medium"
+     "main": "Mexican-American War",
+     "p": 0.041
     },
     {
-     "name": "Texas annexation",
-     "tier": "medium"
+     "main": "Texas annexation",
+     "p": 0.037
     },
     {
-     "name": "Alamo",
-     "tier": "medium"
+     "main": "Alamo",
+     "p": 0.033
     },
     {
-     "name": "Pony Express",
-     "tier": "medium"
+     "main": "Pony Express",
+     "p": 0.029
     },
     {
-     "name": "Battle of Little Bighorn",
-     "tier": "medium"
+     "main": "Battle of Little Bighorn",
+     "p": 0.026
     },
     {
-     "name": "Wounded Knee",
-     "tier": "medium"
+     "main": "Wounded Knee",
+     "p": 0.023
     },
     {
-     "name": "Treaty of Guadalupe Hidalgo",
-     "tier": "niche"
+     "main": "Treaty of Guadalupe Hidalgo",
+     "p": 0.0021
     },
     {
-     "name": "Gadsden Purchase",
-     "tier": "niche"
+     "main": "Gadsden Purchase",
+     "p": 0.0018
     },
     {
-     "name": "Dawes Act",
-     "tier": "niche"
+     "main": "Dawes Act",
+     "p": 0.0016
     },
     {
-     "name": "Pacific Railway Act",
-     "tier": "niche"
+     "main": "Pacific Railway Act",
+     "p": 0.0014
     },
     {
-     "name": "Mormon Trail",
-     "tier": "niche"
+     "main": "Mormon Trail",
+     "p": 0.0012
     },
     {
-     "name": "Donner Party",
-     "tier": "niche"
+     "main": "Donner Party",
+     "p": 0.001
     },
     {
-     "name": "Santa Fe Trail",
-     "tier": "niche"
+     "main": "Santa Fe Trail",
+     "p": 0.00089
     },
     {
-     "name": "Frontier thesis",
-     "tier": "niche"
+     "main": "Frontier thesis",
+     "p": 0.00078
     },
     {
-     "name": "Sand Creek massacre",
-     "tier": "niche"
+     "main": "Sand Creek massacre",
+     "p": 0.00068
     },
     {
-     "name": "Exodusters",
-     "tier": "niche"
+     "main": "Exodusters",
+     "p": 0.00059
     },
     {
-     "name": "Buffalo slaughter",
-     "tier": "niche"
+     "main": "Buffalo slaughter",
+     "p": 0.00051
     },
     {
-     "name": "Comstock Lode",
-     "tier": "niche"
+     "main": "Comstock Lode",
+     "p": 0.00044
     },
     {
-     "name": "Oklahoma Land Rush",
-     "tier": "niche"
+     "main": "Oklahoma Land Rush",
+     "p": 0.00039
     },
     {
-     "name": "Morrill Act",
-     "tier": "niche"
+     "main": "Morrill Act",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -2134,107 +2134,107 @@
    "topic": "Native American History",
    "answers": [
     {
-     "name": "Sitting Bull",
-     "tier": "broad"
+     "main": "Sitting Bull",
+     "p": 0.18
     },
     {
-     "name": "Crazy Horse",
-     "tier": "broad"
+     "main": "Crazy Horse",
+     "p": 0.15
     },
     {
-     "name": "Geronimo",
-     "tier": "broad"
+     "main": "Geronimo",
+     "p": 0.13
     },
     {
-     "name": "Pocahontas",
-     "tier": "broad"
+     "main": "Pocahontas",
+     "p": 0.11
     },
     {
-     "name": "Sacagawea",
-     "tier": "broad"
+     "main": "Sacagawea",
+     "p": 0.096
     },
     {
-     "name": "Tecumseh",
-     "tier": "medium"
+     "main": "Tecumseh",
+     "p": 0.042
     },
     {
-     "name": "Chief Joseph",
-     "tier": "medium"
+     "main": "Chief Joseph",
+     "p": 0.038
     },
     {
-     "name": "Squanto",
-     "tier": "medium"
+     "main": "Squanto",
+     "p": 0.033
     },
     {
-     "name": "Red Cloud",
-     "tier": "medium"
+     "main": "Red Cloud",
+     "p": 0.03
     },
     {
-     "name": "Sequoyah",
-     "tier": "medium"
+     "main": "Sequoyah",
+     "p": 0.027
     },
     {
-     "name": "Pontiac",
-     "tier": "niche"
+     "main": "Pontiac",
+     "p": 0.0021
     },
     {
-     "name": "Metacom",
-     "tier": "niche",
+     "main": "Metacom",
      "aliases": [
       "King Philip"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Black Hawk",
-     "tier": "niche"
+     "main": "Black Hawk",
+     "p": 0.0016
     },
     {
-     "name": "Osceola",
-     "tier": "niche"
+     "main": "Osceola",
+     "p": 0.0014
     },
     {
-     "name": "Powhatan",
-     "tier": "niche"
+     "main": "Powhatan",
+     "p": 0.0012
     },
     {
-     "name": "Massasoit",
-     "tier": "niche"
+     "main": "Massasoit",
+     "p": 0.0011
     },
     {
-     "name": "Wovoka",
-     "tier": "niche"
+     "main": "Wovoka",
+     "p": 0.00092
     },
     {
-     "name": "Quanah Parker",
-     "tier": "niche"
+     "main": "Quanah Parker",
+     "p": 0.0008
     },
     {
-     "name": "Cochise",
-     "tier": "niche"
+     "main": "Cochise",
+     "p": 0.00069
     },
     {
-     "name": "John Ross",
-     "tier": "niche"
+     "main": "John Ross",
+     "p": 0.0006
     },
     {
-     "name": "Joseph Brant",
-     "tier": "niche"
+     "main": "Joseph Brant",
+     "p": 0.00052
     },
     {
-     "name": "Wilma Mankiller",
-     "tier": "niche"
+     "main": "Wilma Mankiller",
+     "p": 0.00046
     },
     {
-     "name": "Russell Means",
-     "tier": "niche"
+     "main": "Russell Means",
+     "p": 0.0004
     },
     {
-     "name": "Standing Bear",
-     "tier": "niche"
+     "main": "Standing Bear",
+     "p": 0.00035
     },
     {
-     "name": "Manuelito",
-     "tier": "niche"
+     "main": "Manuelito",
+     "p": 0.0003
     }
    ],
    "decoys": [
@@ -2248,116 +2248,116 @@
    "topic": "Gilded Age",
    "answers": [
     {
-     "name": "John D. Rockefeller",
-     "tier": "broad",
+     "main": "John D. Rockefeller",
      "aliases": [
       "Rockefeller"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Andrew Carnegie",
-     "tier": "broad",
+     "main": "Andrew Carnegie",
      "aliases": [
       "Carnegie"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "J.P. Morgan",
-     "tier": "broad",
+     "main": "J.P. Morgan",
      "aliases": [
       "Morgan"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Cornelius Vanderbilt",
-     "tier": "broad",
+     "main": "Cornelius Vanderbilt",
      "aliases": [
       "Vanderbilt"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Monopoly",
-     "tier": "broad"
+     "main": "Monopoly",
+     "p": 0.094
     },
     {
-     "name": "Robber barons",
-     "tier": "medium"
+     "main": "Robber barons",
+     "p": 0.041
     },
     {
-     "name": "Captains of industry",
-     "tier": "medium"
+     "main": "Captains of industry",
+     "p": 0.037
     },
     {
-     "name": "Trust",
-     "tier": "medium"
+     "main": "Trust",
+     "p": 0.033
     },
     {
-     "name": "Standard Oil",
-     "tier": "medium"
+     "main": "Standard Oil",
+     "p": 0.029
     },
     {
-     "name": "Vertical integration",
-     "tier": "medium"
+     "main": "Vertical integration",
+     "p": 0.026
     },
     {
-     "name": "Horizontal integration",
-     "tier": "medium"
+     "main": "Horizontal integration",
+     "p": 0.023
     },
     {
-     "name": "Social Darwinism",
-     "tier": "niche"
+     "main": "Social Darwinism",
+     "p": 0.0021
     },
     {
-     "name": "Gospel of Wealth",
-     "tier": "niche"
+     "main": "Gospel of Wealth",
+     "p": 0.0018
     },
     {
-     "name": "Laissez-faire",
-     "tier": "niche"
+     "main": "Laissez-faire",
+     "p": 0.0016
     },
     {
-     "name": "Leland Stanford",
-     "tier": "niche"
+     "main": "Leland Stanford",
+     "p": 0.0014
     },
     {
-     "name": "Jay Gould",
-     "tier": "niche"
+     "main": "Jay Gould",
+     "p": 0.0012
     },
     {
-     "name": "Interlocking directorates",
-     "tier": "niche"
+     "main": "Interlocking directorates",
+     "p": 0.001
     },
     {
-     "name": "Holding company",
-     "tier": "niche"
+     "main": "Holding company",
+     "p": 0.00089
     },
     {
-     "name": "Pools",
-     "tier": "niche"
+     "main": "Pools",
+     "p": 0.00078
     },
     {
-     "name": "Sherman Antitrust Act",
-     "tier": "niche"
+     "main": "Sherman Antitrust Act",
+     "p": 0.00068
     },
     {
-     "name": "Interstate Commerce Act",
-     "tier": "niche"
+     "main": "Interstate Commerce Act",
+     "p": 0.00059
     },
     {
-     "name": "Credit Mobilier",
-     "tier": "niche"
+     "main": "Credit Mobilier",
+     "p": 0.00051
     },
     {
-     "name": "Tammany Hall",
-     "tier": "niche"
+     "main": "Tammany Hall",
+     "p": 0.00044
     },
     {
-     "name": "Boss Tweed",
-     "tier": "niche"
+     "main": "Boss Tweed",
+     "p": 0.00039
     },
     {
-     "name": "Conspicuous consumption",
-     "tier": "niche"
+     "main": "Conspicuous consumption",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -2371,112 +2371,112 @@
    "topic": "Gilded Age",
    "answers": [
     {
-     "name": "Pullman Strike",
-     "tier": "broad"
+     "main": "Pullman Strike",
+     "p": 0.2
     },
     {
-     "name": "AFL",
-     "tier": "broad",
+     "main": "AFL",
      "aliases": [
       "American Federation of Labor"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Knights of Labor",
-     "tier": "broad"
+     "main": "Knights of Labor",
+     "p": 0.15
     },
     {
-     "name": "Haymarket Affair",
-     "tier": "broad",
+     "main": "Haymarket Affair",
      "aliases": [
       "Haymarket Riot"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Homestead Strike",
-     "tier": "medium"
+     "main": "Homestead Strike",
+     "p": 0.048
     },
     {
-     "name": "Samuel Gompers",
-     "tier": "medium",
+     "main": "Samuel Gompers",
      "aliases": [
       "Gompers"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Eugene Debs",
-     "tier": "medium",
+     "main": "Eugene Debs",
      "aliases": [
       "Debs"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Great Railroad Strike of 1877",
-     "tier": "medium"
+     "main": "Great Railroad Strike of 1877",
+     "p": 0.034
     },
     {
-     "name": "Triangle Shirtwaist Fire",
-     "tier": "medium"
+     "main": "Triangle Shirtwaist Fire",
+     "p": 0.03
     },
     {
-     "name": "IWW",
-     "tier": "niche",
+     "main": "IWW",
      "aliases": [
       "Industrial Workers of the World",
       "Wobblies"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Mother Jones",
-     "tier": "niche"
+     "main": "Mother Jones",
+     "p": 0.0021
     },
     {
-     "name": "Terence Powderly",
-     "tier": "niche"
+     "main": "Terence Powderly",
+     "p": 0.0018
     },
     {
-     "name": "CIO",
-     "tier": "niche"
+     "main": "CIO",
+     "p": 0.0016
     },
     {
-     "name": "Lawrence textile strike",
-     "tier": "niche"
+     "main": "Lawrence textile strike",
+     "p": 0.0014
     },
     {
-     "name": "Ludlow Massacre",
-     "tier": "niche"
+     "main": "Ludlow Massacre",
+     "p": 0.0012
     },
     {
-     "name": "John L. Lewis",
-     "tier": "niche"
+     "main": "John L. Lewis",
+     "p": 0.001
     },
     {
-     "name": "Cesar Chavez",
-     "tier": "niche"
+     "main": "Cesar Chavez",
+     "p": 0.0009
     },
     {
-     "name": "United Farm Workers",
-     "tier": "niche"
+     "main": "United Farm Workers",
+     "p": 0.00078
     },
     {
-     "name": "Wagner Act",
-     "tier": "niche"
+     "main": "Wagner Act",
+     "p": 0.00068
     },
     {
-     "name": "Taft-Hartley Act",
-     "tier": "niche"
+     "main": "Taft-Hartley Act",
+     "p": 0.00059
     },
     {
-     "name": "Flint sit-down strike",
-     "tier": "niche"
+     "main": "Flint sit-down strike",
+     "p": 0.00052
     },
     {
-     "name": "Molly Maguires",
-     "tier": "niche"
+     "main": "Molly Maguires",
+     "p": 0.00045
     },
     {
-     "name": "Coal strike of 1902",
-     "tier": "niche"
+     "main": "Coal strike of 1902",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -2490,114 +2490,114 @@
    "topic": "Progressive Era",
    "answers": [
     {
-     "name": "Theodore Roosevelt",
-     "tier": "broad"
+     "main": "Theodore Roosevelt",
+     "p": 0.19
     },
     {
-     "name": "Muckrakers",
-     "tier": "broad"
+     "main": "Muckrakers",
+     "p": 0.17
     },
     {
-     "name": "Pure Food and Drug Act",
-     "tier": "broad"
+     "main": "Pure Food and Drug Act",
+     "p": 0.14
     },
     {
-     "name": "19th Amendment",
-     "tier": "broad"
+     "main": "19th Amendment",
+     "p": 0.12
     },
     {
-     "name": "Upton Sinclair",
-     "tier": "medium",
+     "main": "Upton Sinclair",
      "aliases": [
       "Sinclair"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Jane Addams",
-     "tier": "medium",
+     "main": "Jane Addams",
      "aliases": [
       "Addams"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Meat Inspection Act",
-     "tier": "medium"
+     "main": "Meat Inspection Act",
+     "p": 0.037
     },
     {
-     "name": "17th Amendment",
-     "tier": "medium"
+     "main": "17th Amendment",
+     "p": 0.033
     },
     {
-     "name": "Ida Tarbell",
-     "tier": "medium"
+     "main": "Ida Tarbell",
+     "p": 0.029
     },
     {
-     "name": "Hull House",
-     "tier": "medium"
+     "main": "Hull House",
+     "p": 0.026
     },
     {
-     "name": "Initiative",
-     "tier": "niche"
+     "main": "Initiative",
+     "p": 0.0023
     },
     {
-     "name": "Referendum",
-     "tier": "niche"
+     "main": "Referendum",
+     "p": 0.002
     },
     {
-     "name": "Recall",
-     "tier": "niche"
+     "main": "Recall",
+     "p": 0.0017
     },
     {
-     "name": "Square Deal",
-     "tier": "niche"
+     "main": "Square Deal",
+     "p": 0.0015
     },
     {
-     "name": "New Freedom",
-     "tier": "niche"
+     "main": "New Freedom",
+     "p": 0.0013
     },
     {
-     "name": "Federal Reserve Act",
-     "tier": "niche"
+     "main": "Federal Reserve Act",
+     "p": 0.0012
     },
     {
-     "name": "Clayton Antitrust Act",
-     "tier": "niche"
+     "main": "Clayton Antitrust Act",
+     "p": 0.001
     },
     {
-     "name": "Jacob Riis",
-     "tier": "niche"
+     "main": "Jacob Riis",
+     "p": 0.00087
     },
     {
-     "name": "Lincoln Steffens",
-     "tier": "niche"
+     "main": "Lincoln Steffens",
+     "p": 0.00076
     },
     {
-     "name": "Robert La Follette",
-     "tier": "niche"
+     "main": "Robert La Follette",
+     "p": 0.00066
     },
     {
-     "name": "Muller v. Oregon",
-     "tier": "niche"
+     "main": "Muller v. Oregon",
+     "p": 0.00057
     },
     {
-     "name": "Settlement houses",
-     "tier": "niche"
+     "main": "Settlement houses",
+     "p": 0.0005
     },
     {
-     "name": "Ida B. Wells",
-     "tier": "niche"
+     "main": "Ida B. Wells",
+     "p": 0.00043
     },
     {
-     "name": "Florence Kelley",
-     "tier": "niche"
+     "main": "Florence Kelley",
+     "p": 0.00038
     },
     {
-     "name": "16th Amendment",
-     "tier": "niche"
+     "main": "16th Amendment",
+     "p": 0.00033
     },
     {
-     "name": "Keating-Owen Act",
-     "tier": "niche"
+     "main": "Keating-Owen Act",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2611,96 +2611,96 @@
    "topic": "Imperialism",
    "answers": [
     {
-     "name": "Spanish-American War",
-     "tier": "broad"
+     "main": "Spanish-American War",
+     "p": 0.19
     },
     {
-     "name": "Annexation of Hawaii",
-     "tier": "broad"
+     "main": "Annexation of Hawaii",
+     "p": 0.17
     },
     {
-     "name": "Panama Canal",
-     "tier": "broad"
+     "main": "Panama Canal",
+     "p": 0.14
     },
     {
-     "name": "USS Maine",
-     "tier": "broad"
+     "main": "USS Maine",
+     "p": 0.12
     },
     {
-     "name": "Yellow journalism",
-     "tier": "medium"
+     "main": "Yellow journalism",
+     "p": 0.046
     },
     {
-     "name": "Rough Riders",
-     "tier": "medium"
+     "main": "Rough Riders",
+     "p": 0.041
     },
     {
-     "name": "Philippine-American War",
-     "tier": "medium"
+     "main": "Philippine-American War",
+     "p": 0.037
     },
     {
-     "name": "Open Door Policy",
-     "tier": "medium"
+     "main": "Open Door Policy",
+     "p": 0.033
     },
     {
-     "name": "Roosevelt Corollary",
-     "tier": "medium"
+     "main": "Roosevelt Corollary",
+     "p": 0.029
     },
     {
-     "name": "Big Stick diplomacy",
-     "tier": "medium"
+     "main": "Big Stick diplomacy",
+     "p": 0.026
     },
     {
-     "name": "Alfred Thayer Mahan",
-     "tier": "niche"
+     "main": "Alfred Thayer Mahan",
+     "p": 0.0023
     },
     {
-     "name": "Platt Amendment",
-     "tier": "niche"
+     "main": "Platt Amendment",
+     "p": 0.002
     },
     {
-     "name": "Teller Amendment",
-     "tier": "niche"
+     "main": "Teller Amendment",
+     "p": 0.0018
     },
     {
-     "name": "Insular Cases",
-     "tier": "niche"
+     "main": "Insular Cases",
+     "p": 0.0015
     },
     {
-     "name": "Dollar diplomacy",
-     "tier": "niche"
+     "main": "Dollar diplomacy",
+     "p": 0.0013
     },
     {
-     "name": "Boxer Rebellion",
-     "tier": "niche"
+     "main": "Boxer Rebellion",
+     "p": 0.0012
     },
     {
-     "name": "Queen Liliuokalani",
-     "tier": "niche"
+     "main": "Queen Liliuokalani",
+     "p": 0.001
     },
     {
-     "name": "Purchase of Alaska",
-     "tier": "niche"
+     "main": "Purchase of Alaska",
+     "p": 0.00087
     },
     {
-     "name": "Seward's Folly",
-     "tier": "niche"
+     "main": "Seward's Folly",
+     "p": 0.00076
     },
     {
-     "name": "Anti-Imperialist League",
-     "tier": "niche"
+     "main": "Anti-Imperialist League",
+     "p": 0.00066
     },
     {
-     "name": "Moral diplomacy",
-     "tier": "niche"
+     "main": "Moral diplomacy",
+     "p": 0.00057
     },
     {
-     "name": "Treaty of Paris 1898",
-     "tier": "niche"
+     "main": "Treaty of Paris 1898",
+     "p": 0.0005
     },
     {
-     "name": "Great White Fleet",
-     "tier": "niche"
+     "main": "Great White Fleet",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -2714,92 +2714,92 @@
    "topic": "World War I",
    "answers": [
     {
-     "name": "Lusitania",
-     "tier": "broad"
+     "main": "Lusitania",
+     "p": 0.19
     },
     {
-     "name": "Zimmermann Telegram",
-     "tier": "broad"
+     "main": "Zimmermann Telegram",
+     "p": 0.17
     },
     {
-     "name": "Unrestricted submarine warfare",
-     "tier": "broad"
+     "main": "Unrestricted submarine warfare",
+     "p": 0.14
     },
     {
-     "name": "Fourteen Points",
-     "tier": "broad"
+     "main": "Fourteen Points",
+     "p": 0.12
     },
     {
-     "name": "Treaty of Versailles",
-     "tier": "medium"
+     "main": "Treaty of Versailles",
+     "p": 0.046
     },
     {
-     "name": "League of Nations",
-     "tier": "medium"
+     "main": "League of Nations",
+     "p": 0.041
     },
     {
-     "name": "Selective Service Act",
-     "tier": "medium"
+     "main": "Selective Service Act",
+     "p": 0.037
     },
     {
-     "name": "Espionage Act",
-     "tier": "medium"
+     "main": "Espionage Act",
+     "p": 0.033
     },
     {
-     "name": "Sedition Act",
-     "tier": "medium"
+     "main": "Sedition Act",
+     "p": 0.029
     },
     {
-     "name": "American Expeditionary Forces",
-     "tier": "medium"
+     "main": "American Expeditionary Forces",
+     "p": 0.026
     },
     {
-     "name": "Schenck v. United States",
-     "tier": "niche"
+     "main": "Schenck v. United States",
+     "p": 0.0023
     },
     {
-     "name": "Committee on Public Information",
-     "tier": "niche"
+     "main": "Committee on Public Information",
+     "p": 0.002
     },
     {
-     "name": "War Industries Board",
-     "tier": "niche"
+     "main": "War Industries Board",
+     "p": 0.0018
     },
     {
-     "name": "Great Migration",
-     "tier": "niche"
+     "main": "Great Migration",
+     "p": 0.0015
     },
     {
-     "name": "Red Scare",
-     "tier": "niche"
+     "main": "Red Scare",
+     "p": 0.0013
     },
     {
-     "name": "Palmer Raids",
-     "tier": "niche"
+     "main": "Palmer Raids",
+     "p": 0.0012
     },
     {
-     "name": "John J. Pershing",
-     "tier": "niche"
+     "main": "John J. Pershing",
+     "p": 0.001
     },
     {
-     "name": "Sussex Pledge",
-     "tier": "niche"
+     "main": "Sussex Pledge",
+     "p": 0.00087
     },
     {
-     "name": "Harlem Hellfighters",
-     "tier": "niche"
+     "main": "Harlem Hellfighters",
+     "p": 0.00076
     },
     {
-     "name": "Henry Cabot Lodge",
-     "tier": "niche"
+     "main": "Henry Cabot Lodge",
+     "p": 0.00066
     },
     {
-     "name": "Irreconcilables",
-     "tier": "niche"
+     "main": "Irreconcilables",
+     "p": 0.00057
     },
     {
-     "name": "Liberty bonds",
-     "tier": "niche"
+     "main": "Liberty bonds",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -2813,100 +2813,100 @@
    "topic": "1920s",
    "answers": [
     {
-     "name": "Prohibition",
-     "tier": "broad"
+     "main": "Prohibition",
+     "p": 0.17
     },
     {
-     "name": "Jazz Age",
-     "tier": "broad"
+     "main": "Jazz Age",
+     "p": 0.15
     },
     {
-     "name": "Flappers",
-     "tier": "broad"
+     "main": "Flappers",
+     "p": 0.13
     },
     {
-     "name": "Harlem Renaissance",
-     "tier": "broad"
+     "main": "Harlem Renaissance",
+     "p": 0.11
     },
     {
-     "name": "Model T",
-     "tier": "broad"
+     "main": "Model T",
+     "p": 0.094
     },
     {
-     "name": "Scopes Trial",
-     "tier": "medium"
+     "main": "Scopes Trial",
+     "p": 0.041
     },
     {
-     "name": "Red Scare",
-     "tier": "medium"
+     "main": "Red Scare",
+     "p": 0.037
     },
     {
-     "name": "Speakeasies",
-     "tier": "medium"
+     "main": "Speakeasies",
+     "p": 0.033
     },
     {
-     "name": "19th Amendment",
-     "tier": "medium"
+     "main": "19th Amendment",
+     "p": 0.029
     },
     {
-     "name": "Stock market speculation",
-     "tier": "medium"
+     "main": "Stock market speculation",
+     "p": 0.026
     },
     {
-     "name": "Ku Klux Klan revival",
-     "tier": "medium"
+     "main": "Ku Klux Klan revival",
+     "p": 0.023
     },
     {
-     "name": "Sacco and Vanzetti",
-     "tier": "niche"
+     "main": "Sacco and Vanzetti",
+     "p": 0.0021
     },
     {
-     "name": "Teapot Dome scandal",
-     "tier": "niche"
+     "main": "Teapot Dome scandal",
+     "p": 0.0018
     },
     {
-     "name": "Emergency Quota Act",
-     "tier": "niche"
+     "main": "Emergency Quota Act",
+     "p": 0.0016
     },
     {
-     "name": "Immigration Act of 1924",
-     "tier": "niche"
+     "main": "Immigration Act of 1924",
+     "p": 0.0014
     },
     {
-     "name": "Bootleggers",
-     "tier": "niche"
+     "main": "Bootleggers",
+     "p": 0.0012
     },
     {
-     "name": "Al Capone",
-     "tier": "niche"
+     "main": "Al Capone",
+     "p": 0.001
     },
     {
-     "name": "Lost Generation",
-     "tier": "niche"
+     "main": "Lost Generation",
+     "p": 0.00089
     },
     {
-     "name": "Return to normalcy",
-     "tier": "niche"
+     "main": "Return to normalcy",
+     "p": 0.00078
     },
     {
-     "name": "Buying on margin",
-     "tier": "niche"
+     "main": "Buying on margin",
+     "p": 0.00068
     },
     {
-     "name": "Installment plan",
-     "tier": "niche"
+     "main": "Installment plan",
+     "p": 0.00059
     },
     {
-     "name": "Charles Lindbergh",
-     "tier": "niche"
+     "main": "Charles Lindbergh",
+     "p": 0.00051
     },
     {
-     "name": "Marcus Garvey",
-     "tier": "niche"
+     "main": "Marcus Garvey",
+     "p": 0.00044
     },
     {
-     "name": "Fundamentalism",
-     "tier": "niche"
+     "main": "Fundamentalism",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -2920,92 +2920,92 @@
    "topic": "Great Depression",
    "answers": [
     {
-     "name": "Stock market crash of 1929",
-     "tier": "broad"
+     "main": "Stock market crash of 1929",
+     "p": 0.17
     },
     {
-     "name": "Bank failures",
-     "tier": "broad"
+     "main": "Bank failures",
+     "p": 0.15
     },
     {
-     "name": "Dust Bowl",
-     "tier": "broad"
+     "main": "Dust Bowl",
+     "p": 0.13
     },
     {
-     "name": "Unemployment",
-     "tier": "broad"
+     "main": "Unemployment",
+     "p": 0.11
     },
     {
-     "name": "Hoovervilles",
-     "tier": "broad"
+     "main": "Hoovervilles",
+     "p": 0.094
     },
     {
-     "name": "Buying on margin",
-     "tier": "medium"
+     "main": "Buying on margin",
+     "p": 0.041
     },
     {
-     "name": "Overproduction",
-     "tier": "medium"
+     "main": "Overproduction",
+     "p": 0.037
     },
     {
-     "name": "Smoot-Hawley Tariff",
-     "tier": "medium"
+     "main": "Smoot-Hawley Tariff",
+     "p": 0.033
     },
     {
-     "name": "Bonus Army",
-     "tier": "medium"
+     "main": "Bonus Army",
+     "p": 0.029
     },
     {
-     "name": "Breadlines",
-     "tier": "medium"
+     "main": "Breadlines",
+     "p": 0.026
     },
     {
-     "name": "Black Tuesday",
-     "tier": "medium"
+     "main": "Black Tuesday",
+     "p": 0.023
     },
     {
-     "name": "Underconsumption",
-     "tier": "niche"
+     "main": "Underconsumption",
+     "p": 0.0021
     },
     {
-     "name": "Uneven distribution of wealth",
-     "tier": "niche"
+     "main": "Uneven distribution of wealth",
+     "p": 0.0018
     },
     {
-     "name": "Reconstruction Finance Corporation",
-     "tier": "niche"
+     "main": "Reconstruction Finance Corporation",
+     "p": 0.0016
     },
     {
-     "name": "Okies",
-     "tier": "niche"
+     "main": "Okies",
+     "p": 0.0014
     },
     {
-     "name": "The Grapes of Wrath",
-     "tier": "niche"
+     "main": "The Grapes of Wrath",
+     "p": 0.0012
     },
     {
-     "name": "Farm foreclosures",
-     "tier": "niche"
+     "main": "Farm foreclosures",
+     "p": 0.001
     },
     {
-     "name": "Hawley-Smoot",
-     "tier": "niche"
+     "main": "Hawley-Smoot",
+     "p": 0.00089
     },
     {
-     "name": "Federal Reserve tight money",
-     "tier": "niche"
+     "main": "Federal Reserve tight money",
+     "p": 0.00078
     },
     {
-     "name": "Bank runs",
-     "tier": "niche"
+     "main": "Bank runs",
+     "p": 0.00068
     },
     {
-     "name": "Migrant workers",
-     "tier": "niche"
+     "main": "Migrant workers",
+     "p": 0.00059
     },
     {
-     "name": "Deflation",
-     "tier": "niche"
+     "main": "Deflation",
+     "p": 0.00051
     }
    ],
    "decoys": [
@@ -3019,120 +3019,120 @@
    "topic": "Great Depression",
    "answers": [
     {
-     "name": "Social Security",
-     "tier": "broad"
+     "main": "Social Security",
+     "p": 0.19
     },
     {
-     "name": "CCC",
-     "tier": "broad",
+     "main": "CCC",
      "aliases": [
       "Civilian Conservation Corps"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "WPA",
-     "tier": "broad",
+     "main": "WPA",
      "aliases": [
       "Works Progress Administration"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "TVA",
-     "tier": "broad",
+     "main": "TVA",
      "aliases": [
       "Tennessee Valley Authority"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "FDIC",
-     "tier": "medium"
+     "main": "FDIC",
+     "p": 0.046
     },
     {
-     "name": "SEC",
-     "tier": "medium"
+     "main": "SEC",
+     "p": 0.041
     },
     {
-     "name": "AAA",
-     "tier": "medium",
+     "main": "AAA",
      "aliases": [
       "Agricultural Adjustment Act"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "NRA",
-     "tier": "medium",
+     "main": "NRA",
      "aliases": [
       "National Recovery Administration"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Fireside chats",
-     "tier": "medium"
+     "main": "Fireside chats",
+     "p": 0.029
     },
     {
-     "name": "Emergency Banking Act",
-     "tier": "medium"
+     "main": "Emergency Banking Act",
+     "p": 0.026
     },
     {
-     "name": "PWA",
-     "tier": "niche",
+     "main": "PWA",
      "aliases": [
       "Public Works Administration"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "FERA",
-     "tier": "niche"
+     "main": "FERA",
+     "p": 0.002
     },
     {
-     "name": "HOLC",
-     "tier": "niche"
+     "main": "HOLC",
+     "p": 0.0018
     },
     {
-     "name": "FHA",
-     "tier": "niche"
+     "main": "FHA",
+     "p": 0.0015
     },
     {
-     "name": "Wagner Act",
-     "tier": "niche",
+     "main": "Wagner Act",
      "aliases": [
       "National Labor Relations Act"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Fair Labor Standards Act",
-     "tier": "niche"
+     "main": "Fair Labor Standards Act",
+     "p": 0.0012
     },
     {
-     "name": "REA",
-     "tier": "niche",
+     "main": "REA",
      "aliases": [
       "Rural Electrification Administration"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "CWA",
-     "tier": "niche"
+     "main": "CWA",
+     "p": 0.00087
     },
     {
-     "name": "Glass-Steagall Act",
-     "tier": "niche"
+     "main": "Glass-Steagall Act",
+     "p": 0.00076
     },
     {
-     "name": "Federal Writers' Project",
-     "tier": "niche"
+     "main": "Federal Writers' Project",
+     "p": 0.00066
     },
     {
-     "name": "Court-packing plan",
-     "tier": "niche"
+     "main": "Court-packing plan",
+     "p": 0.00057
     },
     {
-     "name": "Bank holiday",
-     "tier": "niche"
+     "main": "Bank holiday",
+     "p": 0.0005
     },
     {
-     "name": "Indian Reorganization Act",
-     "tier": "niche"
+     "main": "Indian Reorganization Act",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -3146,110 +3146,110 @@
    "topic": "World War II",
    "answers": [
     {
-     "name": "Pearl Harbor",
-     "tier": "broad"
+     "main": "Pearl Harbor",
+     "p": 0.19
     },
     {
-     "name": "D-Day",
-     "tier": "broad"
+     "main": "D-Day",
+     "p": 0.17
     },
     {
-     "name": "Atomic bomb",
-     "tier": "broad",
+     "main": "Atomic bomb",
      "aliases": [
       "Hiroshima"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Japanese American internment",
-     "tier": "broad",
+     "main": "Japanese American internment",
      "aliases": [
       "internment"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Lend-Lease",
-     "tier": "medium"
+     "main": "Lend-Lease",
+     "p": 0.046
     },
     {
-     "name": "Battle of Midway",
-     "tier": "medium"
+     "main": "Battle of Midway",
+     "p": 0.041
     },
     {
-     "name": "Manhattan Project",
-     "tier": "medium"
+     "main": "Manhattan Project",
+     "p": 0.037
     },
     {
-     "name": "Rosie the Riveter",
-     "tier": "medium"
+     "main": "Rosie the Riveter",
+     "p": 0.033
     },
     {
-     "name": "Battle of the Bulge",
-     "tier": "medium"
+     "main": "Battle of the Bulge",
+     "p": 0.029
     },
     {
-     "name": "Island hopping",
-     "tier": "medium"
+     "main": "Island hopping",
+     "p": 0.026
     },
     {
-     "name": "Cash and carry",
-     "tier": "niche"
+     "main": "Cash and carry",
+     "p": 0.0023
     },
     {
-     "name": "Neutrality Acts",
-     "tier": "niche"
+     "main": "Neutrality Acts",
+     "p": 0.002
     },
     {
-     "name": "Atlantic Charter",
-     "tier": "niche"
+     "main": "Atlantic Charter",
+     "p": 0.0017
     },
     {
-     "name": "Korematsu v. United States",
-     "tier": "niche"
+     "main": "Korematsu v. United States",
+     "p": 0.0015
     },
     {
-     "name": "Tuskegee Airmen",
-     "tier": "niche"
+     "main": "Tuskegee Airmen",
+     "p": 0.0013
     },
     {
-     "name": "Navajo code talkers",
-     "tier": "niche"
+     "main": "Navajo code talkers",
+     "p": 0.0012
     },
     {
-     "name": "Double V campaign",
-     "tier": "niche"
+     "main": "Double V campaign",
+     "p": 0.001
     },
     {
-     "name": "Battle of Guadalcanal",
-     "tier": "niche"
+     "main": "Battle of Guadalcanal",
+     "p": 0.00087
     },
     {
-     "name": "Iwo Jima",
-     "tier": "niche"
+     "main": "Iwo Jima",
+     "p": 0.00076
     },
     {
-     "name": "Okinawa",
-     "tier": "niche"
+     "main": "Okinawa",
+     "p": 0.00066
     },
     {
-     "name": "Yalta Conference",
-     "tier": "niche"
+     "main": "Yalta Conference",
+     "p": 0.00057
     },
     {
-     "name": "Potsdam Conference",
-     "tier": "niche"
+     "main": "Potsdam Conference",
+     "p": 0.0005
     },
     {
-     "name": "Bracero Program",
-     "tier": "niche"
+     "main": "Bracero Program",
+     "p": 0.00043
     },
     {
-     "name": "War Production Board",
-     "tier": "niche"
+     "main": "War Production Board",
+     "p": 0.00038
     },
     {
-     "name": "Executive Order 9066",
-     "tier": "niche"
+     "main": "Executive Order 9066",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -3263,112 +3263,112 @@
    "topic": "Cold War",
    "answers": [
     {
-     "name": "Cuban Missile Crisis",
-     "tier": "broad"
+     "main": "Cuban Missile Crisis",
+     "p": 0.17
     },
     {
-     "name": "Marshall Plan",
-     "tier": "broad"
+     "main": "Marshall Plan",
+     "p": 0.14
     },
     {
-     "name": "NATO",
-     "tier": "broad"
+     "main": "NATO",
+     "p": 0.12
     },
     {
-     "name": "Korean War",
-     "tier": "broad"
+     "main": "Korean War",
+     "p": 0.11
     },
     {
-     "name": "Space race",
-     "tier": "broad"
+     "main": "Space race",
+     "p": 0.092
     },
     {
-     "name": "Containment",
-     "tier": "medium"
+     "main": "Containment",
+     "p": 0.04
     },
     {
-     "name": "Truman Doctrine",
-     "tier": "medium"
+     "main": "Truman Doctrine",
+     "p": 0.036
     },
     {
-     "name": "Berlin Airlift",
-     "tier": "medium"
+     "main": "Berlin Airlift",
+     "p": 0.032
     },
     {
-     "name": "McCarthyism",
-     "tier": "medium"
+     "main": "McCarthyism",
+     "p": 0.028
     },
     {
-     "name": "Red Scare",
-     "tier": "medium"
+     "main": "Red Scare",
+     "p": 0.025
     },
     {
-     "name": "Domino theory",
-     "tier": "medium"
+     "main": "Domino theory",
+     "p": 0.022
     },
     {
-     "name": "Iron Curtain",
-     "tier": "medium"
+     "main": "Iron Curtain",
+     "p": 0.02
     },
     {
-     "name": "Sputnik",
-     "tier": "niche"
+     "main": "Sputnik",
+     "p": 0.002
     },
     {
-     "name": "Bay of Pigs",
-     "tier": "niche"
+     "main": "Bay of Pigs",
+     "p": 0.0017
     },
     {
-     "name": "U-2 incident",
-     "tier": "niche"
+     "main": "U-2 incident",
+     "p": 0.0015
     },
     {
-     "name": "Eisenhower Doctrine",
-     "tier": "niche"
+     "main": "Eisenhower Doctrine",
+     "p": 0.0013
     },
     {
-     "name": "Brinkmanship",
-     "tier": "niche"
+     "main": "Brinkmanship",
+     "p": 0.0012
     },
     {
-     "name": "Massive retaliation",
-     "tier": "niche"
+     "main": "Massive retaliation",
+     "p": 0.001
     },
     {
-     "name": "HUAC",
-     "tier": "niche"
+     "main": "HUAC",
+     "p": 0.00087
     },
     {
-     "name": "Rosenbergs",
-     "tier": "niche"
+     "main": "Rosenbergs",
+     "p": 0.00076
     },
     {
-     "name": "Détente",
-     "tier": "niche"
+     "main": "Détente",
+     "p": 0.00066
     },
     {
-     "name": "SALT",
-     "tier": "niche"
+     "main": "SALT",
+     "p": 0.00057
     },
     {
-     "name": "Berlin Wall",
-     "tier": "niche"
+     "main": "Berlin Wall",
+     "p": 0.0005
     },
     {
-     "name": "Hollywood Ten",
-     "tier": "niche"
+     "main": "Hollywood Ten",
+     "p": 0.00043
     },
     {
-     "name": "National Security Act",
-     "tier": "niche"
+     "main": "National Security Act",
+     "p": 0.00038
     },
     {
-     "name": "Strategic Defense Initiative",
-     "tier": "niche"
+     "main": "Strategic Defense Initiative",
+     "p": 0.00033
     },
     {
-     "name": "Iran-Contra",
-     "tier": "niche"
+     "main": "Iran-Contra",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -3382,104 +3382,104 @@
    "topic": "Cold War",
    "answers": [
     {
-     "name": "Tet Offensive",
-     "tier": "broad"
+     "main": "Tet Offensive",
+     "p": 0.17
     },
     {
-     "name": "Gulf of Tonkin Resolution",
-     "tier": "broad"
+     "main": "Gulf of Tonkin Resolution",
+     "p": 0.15
     },
     {
-     "name": "My Lai Massacre",
-     "tier": "broad"
+     "main": "My Lai Massacre",
+     "p": 0.13
     },
     {
-     "name": "Draft",
-     "tier": "broad"
+     "main": "Draft",
+     "p": 0.11
     },
     {
-     "name": "Antiwar protests",
-     "tier": "broad"
+     "main": "Antiwar protests",
+     "p": 0.094
     },
     {
-     "name": "Kent State shooting",
-     "tier": "medium"
+     "main": "Kent State shooting",
+     "p": 0.041
     },
     {
-     "name": "Pentagon Papers",
-     "tier": "medium"
+     "main": "Pentagon Papers",
+     "p": 0.037
     },
     {
-     "name": "Vietnamization",
-     "tier": "medium"
+     "main": "Vietnamization",
+     "p": 0.033
     },
     {
-     "name": "Domino theory",
-     "tier": "medium"
+     "main": "Domino theory",
+     "p": 0.029
     },
     {
-     "name": "Viet Cong",
-     "tier": "medium"
+     "main": "Viet Cong",
+     "p": 0.026
     },
     {
-     "name": "Ho Chi Minh",
-     "tier": "medium"
+     "main": "Ho Chi Minh",
+     "p": 0.023
     },
     {
-     "name": "Fall of Saigon",
-     "tier": "niche"
+     "main": "Fall of Saigon",
+     "p": 0.0021
     },
     {
-     "name": "War Powers Resolution",
-     "tier": "niche"
+     "main": "War Powers Resolution",
+     "p": 0.0018
     },
     {
-     "name": "Operation Rolling Thunder",
-     "tier": "niche"
+     "main": "Operation Rolling Thunder",
+     "p": 0.0016
     },
     {
-     "name": "Agent Orange",
-     "tier": "niche"
+     "main": "Agent Orange",
+     "p": 0.0014
     },
     {
-     "name": "Ho Chi Minh Trail",
-     "tier": "niche"
+     "main": "Ho Chi Minh Trail",
+     "p": 0.0012
     },
     {
-     "name": "Credibility gap",
-     "tier": "niche"
+     "main": "Credibility gap",
+     "p": 0.001
     },
     {
-     "name": "Hawks and doves",
-     "tier": "niche"
+     "main": "Hawks and doves",
+     "p": 0.00089
     },
     {
-     "name": "26th Amendment",
-     "tier": "niche"
+     "main": "26th Amendment",
+     "p": 0.00078
     },
     {
-     "name": "Dien Bien Phu",
-     "tier": "niche"
+     "main": "Dien Bien Phu",
+     "p": 0.00068
     },
     {
-     "name": "Paris Peace Accords",
-     "tier": "niche"
+     "main": "Paris Peace Accords",
+     "p": 0.00059
     },
     {
-     "name": "Silent majority",
-     "tier": "niche"
+     "main": "Silent majority",
+     "p": 0.00051
     },
     {
-     "name": "Napalm",
-     "tier": "niche"
+     "main": "Napalm",
+     "p": 0.00044
     },
     {
-     "name": "Search and destroy",
-     "tier": "niche"
+     "main": "Search and destroy",
+     "p": 0.00039
     },
     {
-     "name": "Cambodia invasion",
-     "tier": "niche"
+     "main": "Cambodia invasion",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -3493,96 +3493,96 @@
    "topic": "Civil Rights",
    "answers": [
     {
-     "name": "Brown v. Board of Education",
-     "tier": "broad"
+     "main": "Brown v. Board of Education",
+     "p": 0.19
     },
     {
-     "name": "Montgomery Bus Boycott",
-     "tier": "broad"
+     "main": "Montgomery Bus Boycott",
+     "p": 0.17
     },
     {
-     "name": "March on Washington",
-     "tier": "broad"
+     "main": "March on Washington",
+     "p": 0.14
     },
     {
-     "name": "Civil Rights Act of 1964",
-     "tier": "broad"
+     "main": "Civil Rights Act of 1964",
+     "p": 0.12
     },
     {
-     "name": "Little Rock Nine",
-     "tier": "medium"
+     "main": "Little Rock Nine",
+     "p": 0.046
     },
     {
-     "name": "Greensboro sit-ins",
-     "tier": "medium"
+     "main": "Greensboro sit-ins",
+     "p": 0.041
     },
     {
-     "name": "Freedom Rides",
-     "tier": "medium"
+     "main": "Freedom Rides",
+     "p": 0.037
     },
     {
-     "name": "Selma to Montgomery marches",
-     "tier": "medium"
+     "main": "Selma to Montgomery marches",
+     "p": 0.033
     },
     {
-     "name": "Voting Rights Act of 1965",
-     "tier": "medium"
+     "main": "Voting Rights Act of 1965",
+     "p": 0.029
     },
     {
-     "name": "Birmingham campaign",
-     "tier": "medium"
+     "main": "Birmingham campaign",
+     "p": 0.026
     },
     {
-     "name": "Emmett Till",
-     "tier": "niche"
+     "main": "Emmett Till",
+     "p": 0.0023
     },
     {
-     "name": "Freedom Summer",
-     "tier": "niche"
+     "main": "Freedom Summer",
+     "p": 0.002
     },
     {
-     "name": "Letter from Birmingham Jail",
-     "tier": "niche"
+     "main": "Letter from Birmingham Jail",
+     "p": 0.0018
     },
     {
-     "name": "Bloody Sunday",
-     "tier": "niche"
+     "main": "Bloody Sunday",
+     "p": 0.0015
     },
     {
-     "name": "16th Street Baptist Church bombing",
-     "tier": "niche"
+     "main": "16th Street Baptist Church bombing",
+     "p": 0.0013
     },
     {
-     "name": "Albany Movement",
-     "tier": "niche"
+     "main": "Albany Movement",
+     "p": 0.0012
     },
     {
-     "name": "Watts riots",
-     "tier": "niche"
+     "main": "Watts riots",
+     "p": 0.001
     },
     {
-     "name": "SNCC founding",
-     "tier": "niche"
+     "main": "SNCC founding",
+     "p": 0.00087
     },
     {
-     "name": "Mississippi Freedom Democratic Party",
-     "tier": "niche"
+     "main": "Mississippi Freedom Democratic Party",
+     "p": 0.00076
     },
     {
-     "name": "Fair Housing Act",
-     "tier": "niche"
+     "main": "Fair Housing Act",
+     "p": 0.00066
     },
     {
-     "name": "24th Amendment",
-     "tier": "niche"
+     "main": "24th Amendment",
+     "p": 0.00057
     },
     {
-     "name": "Southern Manifesto",
-     "tier": "niche"
+     "main": "Southern Manifesto",
+     "p": 0.0005
     },
     {
-     "name": "Loving v. Virginia",
-     "tier": "niche"
+     "main": "Loving v. Virginia",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -3596,107 +3596,107 @@
    "topic": "1960s and 1970s",
    "answers": [
     {
-     "name": "Civil rights movement",
-     "tier": "broad"
+     "main": "Civil rights movement",
+     "p": 0.19
     },
     {
-     "name": "Women's movement",
-     "tier": "broad",
+     "main": "Women's movement",
      "aliases": [
       "feminism"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Antiwar movement",
-     "tier": "broad"
+     "main": "Antiwar movement",
+     "p": 0.14
     },
     {
-     "name": "Environmental movement",
-     "tier": "broad"
+     "main": "Environmental movement",
+     "p": 0.12
     },
     {
-     "name": "Black Power",
-     "tier": "medium"
+     "main": "Black Power",
+     "p": 0.046
     },
     {
-     "name": "Chicano movement",
-     "tier": "medium"
+     "main": "Chicano movement",
+     "p": 0.041
     },
     {
-     "name": "American Indian Movement",
-     "tier": "medium",
+     "main": "American Indian Movement",
      "aliases": [
       "AIM"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Gay rights movement",
-     "tier": "medium",
+     "main": "Gay rights movement",
      "aliases": [
       "Stonewall"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Counterculture",
-     "tier": "medium",
+     "main": "Counterculture",
      "aliases": [
       "hippies"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Free Speech Movement",
-     "tier": "medium"
+     "main": "Free Speech Movement",
+     "p": 0.026
     },
     {
-     "name": "Second-wave feminism",
-     "tier": "niche"
+     "main": "Second-wave feminism",
+     "p": 0.0023
     },
     {
-     "name": "Equal Rights Amendment",
-     "tier": "niche"
+     "main": "Equal Rights Amendment",
+     "p": 0.002
     },
     {
-     "name": "Roe v. Wade",
-     "tier": "niche"
+     "main": "Roe v. Wade",
+     "p": 0.0018
     },
     {
-     "name": "NOW",
-     "tier": "niche"
+     "main": "NOW",
+     "p": 0.0015
     },
     {
-     "name": "United Farm Workers",
-     "tier": "niche"
+     "main": "United Farm Workers",
+     "p": 0.0013
     },
     {
-     "name": "Young Lords",
-     "tier": "niche"
+     "main": "Young Lords",
+     "p": 0.0012
     },
     {
-     "name": "Earth Day",
-     "tier": "niche"
+     "main": "Earth Day",
+     "p": 0.001
     },
     {
-     "name": "Silent Spring",
-     "tier": "niche"
+     "main": "Silent Spring",
+     "p": 0.00087
     },
     {
-     "name": "Occupation of Alcatraz",
-     "tier": "niche"
+     "main": "Occupation of Alcatraz",
+     "p": 0.00076
     },
     {
-     "name": "Students for a Democratic Society",
-     "tier": "niche",
+     "main": "Students for a Democratic Society",
      "aliases": [
       "SDS"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Disability rights movement",
-     "tier": "niche"
+     "main": "Disability rights movement",
+     "p": 0.00057
     },
     {
-     "name": "Asian American movement",
-     "tier": "niche"
+     "main": "Asian American movement",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -3710,87 +3710,87 @@
    "topic": "1960s and 1970s",
    "answers": [
     {
-     "name": "Medicare",
-     "tier": "broad"
+     "main": "Medicare",
+     "p": 0.2
     },
     {
-     "name": "Medicaid",
-     "tier": "broad"
+     "main": "Medicaid",
+     "p": 0.17
     },
     {
-     "name": "War on Poverty",
-     "tier": "broad"
+     "main": "War on Poverty",
+     "p": 0.15
     },
     {
-     "name": "Head Start",
-     "tier": "broad"
+     "main": "Head Start",
+     "p": 0.13
     },
     {
-     "name": "Civil Rights Act of 1964",
-     "tier": "medium"
+     "main": "Civil Rights Act of 1964",
+     "p": 0.048
     },
     {
-     "name": "Voting Rights Act",
-     "tier": "medium"
+     "main": "Voting Rights Act",
+     "p": 0.043
     },
     {
-     "name": "Immigration and Nationality Act of 1965",
-     "tier": "medium"
+     "main": "Immigration and Nationality Act of 1965",
+     "p": 0.038
     },
     {
-     "name": "Job Corps",
-     "tier": "medium"
+     "main": "Job Corps",
+     "p": 0.034
     },
     {
-     "name": "Food stamps",
-     "tier": "medium"
+     "main": "Food stamps",
+     "p": 0.03
     },
     {
-     "name": "Elementary and Secondary Education Act",
-     "tier": "niche"
+     "main": "Elementary and Secondary Education Act",
+     "p": 0.0024
     },
     {
-     "name": "Higher Education Act",
-     "tier": "niche"
+     "main": "Higher Education Act",
+     "p": 0.0021
     },
     {
-     "name": "VISTA",
-     "tier": "niche"
+     "main": "VISTA",
+     "p": 0.0018
     },
     {
-     "name": "Department of Housing and Urban Development",
-     "tier": "niche",
+     "main": "Department of Housing and Urban Development",
      "aliases": [
       "HUD"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Department of Transportation",
-     "tier": "niche"
+     "main": "Department of Transportation",
+     "p": 0.0014
     },
     {
-     "name": "National Endowment for the Arts",
-     "tier": "niche"
+     "main": "National Endowment for the Arts",
+     "p": 0.0012
     },
     {
-     "name": "Public Broadcasting Act",
-     "tier": "niche"
+     "main": "Public Broadcasting Act",
+     "p": 0.001
     },
     {
-     "name": "Economic Opportunity Act",
-     "tier": "niche"
+     "main": "Economic Opportunity Act",
+     "p": 0.0009
     },
     {
-     "name": "Model Cities",
-     "tier": "niche"
+     "main": "Model Cities",
+     "p": 0.00078
     },
     {
-     "name": "Clean Air Act of 1963",
-     "tier": "niche"
+     "main": "Clean Air Act of 1963",
+     "p": 0.00068
     },
     {
-     "name": "Highway Safety Act",
-     "tier": "niche"
+     "main": "Highway Safety Act",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -3804,99 +3804,99 @@
    "topic": "1970s",
    "answers": [
     {
-     "name": "Watergate",
-     "tier": "broad"
+     "main": "Watergate",
+     "p": 0.19
     },
     {
-     "name": "Moon landing",
-     "tier": "broad"
+     "main": "Moon landing",
+     "p": 0.17
     },
     {
-     "name": "Iran hostage crisis",
-     "tier": "broad"
+     "main": "Iran hostage crisis",
+     "p": 0.14
     },
     {
-     "name": "Nixon's resignation",
-     "tier": "broad"
+     "main": "Nixon's resignation",
+     "p": 0.12
     },
     {
-     "name": "Visit to China",
-     "tier": "medium"
+     "main": "Visit to China",
+     "p": 0.046
     },
     {
-     "name": "Détente",
-     "tier": "medium"
+     "main": "Détente",
+     "p": 0.041
     },
     {
-     "name": "EPA created",
-     "tier": "medium"
+     "main": "EPA created",
+     "p": 0.037
     },
     {
-     "name": "Camp David Accords",
-     "tier": "medium"
+     "main": "Camp David Accords",
+     "p": 0.033
     },
     {
-     "name": "Oil embargo",
-     "tier": "medium",
+     "main": "Oil embargo",
      "aliases": [
       "energy crisis"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Stagflation",
-     "tier": "medium"
+     "main": "Stagflation",
+     "p": 0.026
     },
     {
-     "name": "SALT I",
-     "tier": "niche"
+     "main": "SALT I",
+     "p": 0.0023
     },
     {
-     "name": "Pentagon Papers",
-     "tier": "niche"
+     "main": "Pentagon Papers",
+     "p": 0.002
     },
     {
-     "name": "Saturday Night Massacre",
-     "tier": "niche"
+     "main": "Saturday Night Massacre",
+     "p": 0.0018
     },
     {
-     "name": "United States v. Nixon",
-     "tier": "niche"
+     "main": "United States v. Nixon",
+     "p": 0.0015
     },
     {
-     "name": "Pardon of Nixon",
-     "tier": "niche"
+     "main": "Pardon of Nixon",
+     "p": 0.0013
     },
     {
-     "name": "Whip Inflation Now",
-     "tier": "niche"
+     "main": "Whip Inflation Now",
+     "p": 0.0012
     },
     {
-     "name": "Panama Canal treaties",
-     "tier": "niche"
+     "main": "Panama Canal treaties",
+     "p": 0.001
     },
     {
-     "name": "Three Mile Island",
-     "tier": "niche"
+     "main": "Three Mile Island",
+     "p": 0.00087
     },
     {
-     "name": "Malaise speech",
-     "tier": "niche"
+     "main": "Malaise speech",
+     "p": 0.00076
     },
     {
-     "name": "Southern strategy",
-     "tier": "niche"
+     "main": "Southern strategy",
+     "p": 0.00066
     },
     {
-     "name": "Kent State",
-     "tier": "niche"
+     "main": "Kent State",
+     "p": 0.00057
     },
     {
-     "name": "Title IX",
-     "tier": "niche"
+     "main": "Title IX",
+     "p": 0.0005
     },
     {
-     "name": "Wage and price controls",
-     "tier": "niche"
+     "main": "Wage and price controls",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -3910,92 +3910,92 @@
    "topic": "Late 20th Century",
    "answers": [
     {
-     "name": "Fall of the Berlin Wall",
-     "tier": "broad"
+     "main": "Fall of the Berlin Wall",
+     "p": 0.19
     },
     {
-     "name": "Gulf War",
-     "tier": "broad"
+     "main": "Gulf War",
+     "p": 0.17
     },
     {
-     "name": "Reaganomics",
-     "tier": "broad"
+     "main": "Reaganomics",
+     "p": 0.14
     },
     {
-     "name": "End of the Cold War",
-     "tier": "broad"
+     "main": "End of the Cold War",
+     "p": 0.12
     },
     {
-     "name": "Iran-Contra affair",
-     "tier": "medium"
+     "main": "Iran-Contra affair",
+     "p": 0.046
     },
     {
-     "name": "Challenger disaster",
-     "tier": "medium"
+     "main": "Challenger disaster",
+     "p": 0.041
     },
     {
-     "name": "NAFTA",
-     "tier": "medium"
+     "main": "NAFTA",
+     "p": 0.037
     },
     {
-     "name": "Clinton impeachment",
-     "tier": "medium"
+     "main": "Clinton impeachment",
+     "p": 0.033
     },
     {
-     "name": "Oklahoma City bombing",
-     "tier": "medium"
+     "main": "Oklahoma City bombing",
+     "p": 0.029
     },
     {
-     "name": "Contract with America",
-     "tier": "medium"
+     "main": "Contract with America",
+     "p": 0.026
     },
     {
-     "name": "Strategic Defense Initiative",
-     "tier": "niche"
+     "main": "Strategic Defense Initiative",
+     "p": 0.0023
     },
     {
-     "name": "Air traffic controllers strike",
-     "tier": "niche"
+     "main": "Air traffic controllers strike",
+     "p": 0.002
     },
     {
-     "name": "Tax Reform Act of 1986",
-     "tier": "niche"
+     "main": "Tax Reform Act of 1986",
+     "p": 0.0018
     },
     {
-     "name": "Savings and loan crisis",
-     "tier": "niche"
+     "main": "Savings and loan crisis",
+     "p": 0.0015
     },
     {
-     "name": "Americans with Disabilities Act",
-     "tier": "niche"
+     "main": "Americans with Disabilities Act",
+     "p": 0.0013
     },
     {
-     "name": "Don't Ask Don't Tell",
-     "tier": "niche"
+     "main": "Don't Ask Don't Tell",
+     "p": 0.0012
     },
     {
-     "name": "Welfare reform 1996",
-     "tier": "niche"
+     "main": "Welfare reform 1996",
+     "p": 0.001
     },
     {
-     "name": "Dot-com boom",
-     "tier": "niche"
+     "main": "Dot-com boom",
+     "p": 0.00087
     },
     {
-     "name": "Rodney King riots",
-     "tier": "niche"
+     "main": "Rodney King riots",
+     "p": 0.00076
     },
     {
-     "name": "Bosnia intervention",
-     "tier": "niche"
+     "main": "Bosnia intervention",
+     "p": 0.00066
     },
     {
-     "name": "Brady Bill",
-     "tier": "niche"
+     "main": "Brady Bill",
+     "p": 0.00057
     },
     {
-     "name": "Sandra Day O'Connor appointed",
-     "tier": "niche"
+     "main": "Sandra Day O'Connor appointed",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -4009,102 +4009,102 @@
    "topic": "Recent History",
    "answers": [
     {
-     "name": "September 11 attacks",
-     "tier": "broad",
+     "main": "September 11 attacks",
      "aliases": [
       "9/11"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "War in Afghanistan",
-     "tier": "broad"
+     "main": "War in Afghanistan",
+     "p": 0.15
     },
     {
-     "name": "Iraq War",
-     "tier": "broad"
+     "main": "Iraq War",
+     "p": 0.13
     },
     {
-     "name": "Great Recession",
-     "tier": "broad"
+     "main": "Great Recession",
+     "p": 0.11
     },
     {
-     "name": "Obama elected",
-     "tier": "broad"
+     "main": "Obama elected",
+     "p": 0.094
     },
     {
-     "name": "Hurricane Katrina",
-     "tier": "medium"
+     "main": "Hurricane Katrina",
+     "p": 0.041
     },
     {
-     "name": "Affordable Care Act",
-     "tier": "medium",
+     "main": "Affordable Care Act",
      "aliases": [
       "Obamacare"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Patriot Act",
-     "tier": "medium"
+     "main": "Patriot Act",
+     "p": 0.033
     },
     {
-     "name": "Department of Homeland Security",
-     "tier": "medium"
+     "main": "Department of Homeland Security",
+     "p": 0.029
     },
     {
-     "name": "Occupy Wall Street",
-     "tier": "medium"
+     "main": "Occupy Wall Street",
+     "p": 0.026
     },
     {
-     "name": "COVID-19 pandemic",
-     "tier": "medium"
+     "main": "COVID-19 pandemic",
+     "p": 0.023
     },
     {
-     "name": "Bush v. Gore",
-     "tier": "niche"
+     "main": "Bush v. Gore",
+     "p": 0.0021
     },
     {
-     "name": "No Child Left Behind",
-     "tier": "niche"
+     "main": "No Child Left Behind",
+     "p": 0.0018
     },
     {
-     "name": "TARP",
-     "tier": "niche"
+     "main": "TARP",
+     "p": 0.0016
     },
     {
-     "name": "Dodd-Frank Act",
-     "tier": "niche"
+     "main": "Dodd-Frank Act",
+     "p": 0.0014
     },
     {
-     "name": "Obergefell v. Hodges",
-     "tier": "niche"
+     "main": "Obergefell v. Hodges",
+     "p": 0.0012
     },
     {
-     "name": "Death of Osama bin Laden",
-     "tier": "niche"
+     "main": "Death of Osama bin Laden",
+     "p": 0.001
     },
     {
-     "name": "Black Lives Matter",
-     "tier": "niche"
+     "main": "Black Lives Matter",
+     "p": 0.00089
     },
     {
-     "name": "Citizens United",
-     "tier": "niche"
+     "main": "Citizens United",
+     "p": 0.00078
     },
     {
-     "name": "Capitol riot of January 6",
-     "tier": "niche"
+     "main": "Capitol riot of January 6",
+     "p": 0.00068
     },
     {
-     "name": "Tea Party movement",
-     "tier": "niche"
+     "main": "Tea Party movement",
+     "p": 0.00059
     },
     {
-     "name": "Arab Spring response",
-     "tier": "niche"
+     "main": "Arab Spring response",
+     "p": 0.00051
     },
     {
-     "name": "Paris Agreement",
-     "tier": "niche"
+     "main": "Paris Agreement",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -4118,107 +4118,107 @@
    "topic": "Technology",
    "answers": [
     {
-     "name": "Telephone",
-     "tier": "broad"
+     "main": "Telephone",
+     "p": 0.17
     },
     {
-     "name": "Light bulb",
-     "tier": "broad"
+     "main": "Light bulb",
+     "p": 0.15
     },
     {
-     "name": "Airplane",
-     "tier": "broad"
+     "main": "Airplane",
+     "p": 0.13
     },
     {
-     "name": "Assembly line",
-     "tier": "broad"
+     "main": "Assembly line",
+     "p": 0.11
     },
     {
-     "name": "Cotton gin",
-     "tier": "broad"
+     "main": "Cotton gin",
+     "p": 0.094
     },
     {
-     "name": "Telegraph",
-     "tier": "medium"
+     "main": "Telegraph",
+     "p": 0.041
     },
     {
-     "name": "Phonograph",
-     "tier": "medium"
+     "main": "Phonograph",
+     "p": 0.037
     },
     {
-     "name": "Steel plow",
-     "tier": "medium"
+     "main": "Steel plow",
+     "p": 0.033
     },
     {
-     "name": "Interchangeable parts",
-     "tier": "medium"
+     "main": "Interchangeable parts",
+     "p": 0.029
     },
     {
-     "name": "Mechanical reaper",
-     "tier": "medium"
+     "main": "Mechanical reaper",
+     "p": 0.026
     },
     {
-     "name": "Television",
-     "tier": "medium"
+     "main": "Television",
+     "p": 0.023
     },
     {
-     "name": "Vulcanized rubber",
-     "tier": "niche"
+     "main": "Vulcanized rubber",
+     "p": 0.0021
     },
     {
-     "name": "Sewing machine",
-     "tier": "niche"
+     "main": "Sewing machine",
+     "p": 0.0018
     },
     {
-     "name": "Elevator brake",
-     "tier": "niche"
+     "main": "Elevator brake",
+     "p": 0.0016
     },
     {
-     "name": "Transistor",
-     "tier": "niche"
+     "main": "Transistor",
+     "p": 0.0014
     },
     {
-     "name": "Polio vaccine",
-     "tier": "niche"
+     "main": "Polio vaccine",
+     "p": 0.0012
     },
     {
-     "name": "Personal computer",
-     "tier": "niche"
+     "main": "Personal computer",
+     "p": 0.001
     },
     {
-     "name": "Internet",
-     "tier": "niche",
+     "main": "Internet",
      "aliases": [
       "ARPANET"
-     ]
+     ],
+     "p": 0.00089
     },
     {
-     "name": "Bessemer process",
-     "tier": "niche"
+     "main": "Bessemer process",
+     "p": 0.00078
     },
     {
-     "name": "Air brake",
-     "tier": "niche"
+     "main": "Air brake",
+     "p": 0.00068
     },
     {
-     "name": "Typewriter",
-     "tier": "niche"
+     "main": "Typewriter",
+     "p": 0.00059
     },
     {
-     "name": "Refrigerated railcar",
-     "tier": "niche"
+     "main": "Refrigerated railcar",
+     "p": 0.00051
     },
     {
-     "name": "Kinetoscope",
-     "tier": "niche"
+     "main": "Kinetoscope",
+     "p": 0.00044
     },
     {
-     "name": "Morse code",
-     "tier": "niche"
+     "main": "Morse code",
+     "p": 0.00039
     },
     {
-     "name": "Revolver",
-     "tier": "niche"
+     "main": "Revolver",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -4232,92 +4232,92 @@
    "topic": "Founding Documents",
    "answers": [
     {
-     "name": "Declaration of Independence",
-     "tier": "broad"
+     "main": "Declaration of Independence",
+     "p": 0.19
     },
     {
-     "name": "Constitution",
-     "tier": "broad"
+     "main": "Constitution",
+     "p": 0.17
     },
     {
-     "name": "Bill of Rights",
-     "tier": "broad"
+     "main": "Bill of Rights",
+     "p": 0.14
     },
     {
-     "name": "Emancipation Proclamation",
-     "tier": "broad"
+     "main": "Emancipation Proclamation",
+     "p": 0.12
     },
     {
-     "name": "Mayflower Compact",
-     "tier": "medium"
+     "main": "Mayflower Compact",
+     "p": 0.046
     },
     {
-     "name": "Articles of Confederation",
-     "tier": "medium"
+     "main": "Articles of Confederation",
+     "p": 0.041
     },
     {
-     "name": "Federalist Papers",
-     "tier": "medium"
+     "main": "Federalist Papers",
+     "p": 0.037
     },
     {
-     "name": "Monroe Doctrine",
-     "tier": "medium"
+     "main": "Monroe Doctrine",
+     "p": 0.033
     },
     {
-     "name": "Gettysburg Address",
-     "tier": "medium"
+     "main": "Gettysburg Address",
+     "p": 0.029
     },
     {
-     "name": "Common Sense",
-     "tier": "medium"
+     "main": "Common Sense",
+     "p": 0.026
     },
     {
-     "name": "Northwest Ordinance",
-     "tier": "niche"
+     "main": "Northwest Ordinance",
+     "p": 0.0023
     },
     {
-     "name": "Albany Plan of Union",
-     "tier": "niche"
+     "main": "Albany Plan of Union",
+     "p": 0.002
     },
     {
-     "name": "Declaration of Sentiments",
-     "tier": "niche"
+     "main": "Declaration of Sentiments",
+     "p": 0.0018
     },
     {
-     "name": "Fundamental Orders of Connecticut",
-     "tier": "niche"
+     "main": "Fundamental Orders of Connecticut",
+     "p": 0.0015
     },
     {
-     "name": "Virginia Declaration of Rights",
-     "tier": "niche"
+     "main": "Virginia Declaration of Rights",
+     "p": 0.0013
     },
     {
-     "name": "Olive Branch Petition",
-     "tier": "niche"
+     "main": "Olive Branch Petition",
+     "p": 0.0012
     },
     {
-     "name": "Washington's Farewell Address",
-     "tier": "niche"
+     "main": "Washington's Farewell Address",
+     "p": 0.001
     },
     {
-     "name": "Seneca Falls Declaration",
-     "tier": "niche"
+     "main": "Seneca Falls Declaration",
+     "p": 0.00087
     },
     {
-     "name": "Atlantic Charter",
-     "tier": "niche"
+     "main": "Atlantic Charter",
+     "p": 0.00076
     },
     {
-     "name": "Letter from Birmingham Jail",
-     "tier": "niche"
+     "main": "Letter from Birmingham Jail",
+     "p": 0.00066
     },
     {
-     "name": "Port Huron Statement",
-     "tier": "niche"
+     "main": "Port Huron Statement",
+     "p": 0.00057
     },
     {
-     "name": "Treaty of Paris 1783",
-     "tier": "niche"
+     "main": "Treaty of Paris 1783",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -4331,78 +4331,78 @@
    "topic": "Colonial America",
    "answers": [
     {
-     "name": "England",
-     "tier": "broad",
+     "main": "England",
      "aliases": [
       "Britain"
-     ]
+     ],
+     "p": 0.22
     },
     {
-     "name": "Spain",
-     "tier": "broad"
+     "main": "Spain",
+     "p": 0.19
     },
     {
-     "name": "France",
-     "tier": "broad"
+     "main": "France",
+     "p": 0.16
     },
     {
-     "name": "Netherlands",
-     "tier": "broad",
+     "main": "Netherlands",
      "aliases": [
       "Dutch"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Sweden",
-     "tier": "medium"
+     "main": "Sweden",
+     "p": 0.052
     },
     {
-     "name": "Russia",
-     "tier": "medium"
+     "main": "Russia",
+     "p": 0.046
     },
     {
-     "name": "Portugal",
-     "tier": "medium"
+     "main": "Portugal",
+     "p": 0.041
     },
     {
-     "name": "New Netherland",
-     "tier": "niche"
+     "main": "New Netherland",
+     "p": 0.0026
     },
     {
-     "name": "New France",
-     "tier": "niche"
+     "main": "New France",
+     "p": 0.0022
     },
     {
-     "name": "New Spain",
-     "tier": "niche"
+     "main": "New Spain",
+     "p": 0.002
     },
     {
-     "name": "Russian America",
-     "tier": "niche"
+     "main": "Russian America",
+     "p": 0.0017
     },
     {
-     "name": "New Sweden",
-     "tier": "niche"
+     "main": "New Sweden",
+     "p": 0.0015
     },
     {
-     "name": "Hudson's Bay Company",
-     "tier": "niche"
+     "main": "Hudson's Bay Company",
+     "p": 0.0013
     },
     {
-     "name": "Dutch West India Company",
-     "tier": "niche"
+     "main": "Dutch West India Company",
+     "p": 0.0011
     },
     {
-     "name": "Virginia Company",
-     "tier": "niche"
+     "main": "Virginia Company",
+     "p": 0.00097
     },
     {
-     "name": "Massachusetts Bay Company",
-     "tier": "niche"
+     "main": "Massachusetts Bay Company",
+     "p": 0.00085
     },
     {
-     "name": "Courland",
-     "tier": "niche"
+     "main": "Courland",
+     "p": 0.00074
     }
    ],
    "decoys": [
@@ -4416,100 +4416,100 @@
    "topic": "Colonial America",
    "answers": [
     {
-     "name": "Jamestown",
-     "tier": "broad"
+     "main": "Jamestown",
+     "p": 0.17
     },
     {
-     "name": "Plymouth",
-     "tier": "broad"
+     "main": "Plymouth",
+     "p": 0.15
     },
     {
-     "name": "Roanoke",
-     "tier": "broad"
+     "main": "Roanoke",
+     "p": 0.13
     },
     {
-     "name": "Salem witch trials",
-     "tier": "broad"
+     "main": "Salem witch trials",
+     "p": 0.11
     },
     {
-     "name": "Mayflower",
-     "tier": "broad"
+     "main": "Mayflower",
+     "p": 0.094
     },
     {
-     "name": "Pilgrims",
-     "tier": "medium"
+     "main": "Pilgrims",
+     "p": 0.041
     },
     {
-     "name": "Puritans",
-     "tier": "medium"
+     "main": "Puritans",
+     "p": 0.037
     },
     {
-     "name": "Bacon's Rebellion",
-     "tier": "medium"
+     "main": "Bacon's Rebellion",
+     "p": 0.033
     },
     {
-     "name": "King Philip's War",
-     "tier": "medium"
+     "main": "King Philip's War",
+     "p": 0.029
     },
     {
-     "name": "Starving Time",
-     "tier": "medium"
+     "main": "Starving Time",
+     "p": 0.026
     },
     {
-     "name": "Great Awakening",
-     "tier": "medium"
+     "main": "Great Awakening",
+     "p": 0.023
     },
     {
-     "name": "House of Burgesses",
-     "tier": "niche"
+     "main": "House of Burgesses",
+     "p": 0.0021
     },
     {
-     "name": "Pueblo Revolt",
-     "tier": "niche"
+     "main": "Pueblo Revolt",
+     "p": 0.0018
     },
     {
-     "name": "Stono Rebellion",
-     "tier": "niche"
+     "main": "Stono Rebellion",
+     "p": 0.0016
     },
     {
-     "name": "Halfway Covenant",
-     "tier": "niche"
+     "main": "Halfway Covenant",
+     "p": 0.0014
     },
     {
-     "name": "Salutary neglect",
-     "tier": "niche"
+     "main": "Salutary neglect",
+     "p": 0.0012
     },
     {
-     "name": "Dominion of New England",
-     "tier": "niche"
+     "main": "Dominion of New England",
+     "p": 0.001
     },
     {
-     "name": "Leisler's Rebellion",
-     "tier": "niche"
+     "main": "Leisler's Rebellion",
+     "p": 0.00089
     },
     {
-     "name": "Zenger trial",
-     "tier": "niche"
+     "main": "Zenger trial",
+     "p": 0.00078
     },
     {
-     "name": "Middle Passage",
-     "tier": "niche"
+     "main": "Middle Passage",
+     "p": 0.00068
     },
     {
-     "name": "Indentured servitude",
-     "tier": "niche"
+     "main": "Indentured servitude",
+     "p": 0.00059
     },
     {
-     "name": "Headright system",
-     "tier": "niche"
+     "main": "Headright system",
+     "p": 0.00051
     },
     {
-     "name": "Mercantilism",
-     "tier": "niche"
+     "main": "Mercantilism",
+     "p": 0.00044
     },
     {
-     "name": "Half-Way Covenant",
-     "tier": "niche"
+     "main": "Half-Way Covenant",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -4523,96 +4523,96 @@
    "topic": "Market Revolution",
    "answers": [
     {
-     "name": "Erie Canal",
-     "tier": "broad"
+     "main": "Erie Canal",
+     "p": 0.17
     },
     {
-     "name": "Railroads",
-     "tier": "broad"
+     "main": "Railroads",
+     "p": 0.15
     },
     {
-     "name": "Factories",
-     "tier": "broad"
+     "main": "Factories",
+     "p": 0.13
     },
     {
-     "name": "Steamboat",
-     "tier": "broad"
+     "main": "Steamboat",
+     "p": 0.11
     },
     {
-     "name": "Cotton gin",
-     "tier": "broad"
+     "main": "Cotton gin",
+     "p": 0.094
     },
     {
-     "name": "Lowell mills",
-     "tier": "medium"
+     "main": "Lowell mills",
+     "p": 0.041
     },
     {
-     "name": "Interchangeable parts",
-     "tier": "medium"
+     "main": "Interchangeable parts",
+     "p": 0.037
     },
     {
-     "name": "Telegraph",
-     "tier": "medium"
+     "main": "Telegraph",
+     "p": 0.033
     },
     {
-     "name": "National Road",
-     "tier": "medium"
+     "main": "National Road",
+     "p": 0.029
     },
     {
-     "name": "Industrialization",
-     "tier": "medium"
+     "main": "Industrialization",
+     "p": 0.026
     },
     {
-     "name": "Urbanization",
-     "tier": "medium"
+     "main": "Urbanization",
+     "p": 0.023
     },
     {
-     "name": "American System",
-     "tier": "niche"
+     "main": "American System",
+     "p": 0.0021
     },
     {
-     "name": "Lowell girls",
-     "tier": "niche"
+     "main": "Lowell girls",
+     "p": 0.0018
     },
     {
-     "name": "Putting-out system",
-     "tier": "niche"
+     "main": "Putting-out system",
+     "p": 0.0016
     },
     {
-     "name": "Second Bank of the United States",
-     "tier": "niche"
+     "main": "Second Bank of the United States",
+     "p": 0.0014
     },
     {
-     "name": "Gibbons v. Ogden",
-     "tier": "niche"
+     "main": "Gibbons v. Ogden",
+     "p": 0.0012
     },
     {
-     "name": "Tariff of 1816",
-     "tier": "niche"
+     "main": "Tariff of 1816",
+     "p": 0.001
     },
     {
-     "name": "McCormick reaper",
-     "tier": "niche"
+     "main": "McCormick reaper",
+     "p": 0.00089
     },
     {
-     "name": "John Deere steel plow",
-     "tier": "niche"
+     "main": "John Deere steel plow",
+     "p": 0.00078
     },
     {
-     "name": "Waltham system",
-     "tier": "niche"
+     "main": "Waltham system",
+     "p": 0.00068
     },
     {
-     "name": "Clipper ships",
-     "tier": "niche"
+     "main": "Clipper ships",
+     "p": 0.00059
     },
     {
-     "name": "Cult of domesticity",
-     "tier": "niche"
+     "main": "Cult of domesticity",
+     "p": 0.00051
     },
     {
-     "name": "Commercial farming",
-     "tier": "niche"
+     "main": "Commercial farming",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -4626,109 +4626,109 @@
    "topic": "Political Parties",
    "answers": [
     {
-     "name": "Democratic Party",
-     "tier": "broad",
+     "main": "Democratic Party",
      "aliases": [
       "Democrats"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Republican Party",
-     "tier": "broad",
+     "main": "Republican Party",
      "aliases": [
       "Republicans"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Federalist Party",
-     "tier": "broad",
+     "main": "Federalist Party",
      "aliases": [
       "Federalists"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Whig Party",
-     "tier": "broad",
+     "main": "Whig Party",
      "aliases": [
       "Whigs"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Democratic-Republican Party",
-     "tier": "medium"
+     "main": "Democratic-Republican Party",
+     "p": 0.048
     },
     {
-     "name": "Know-Nothing Party",
-     "tier": "medium"
+     "main": "Know-Nothing Party",
+     "p": 0.042
     },
     {
-     "name": "Free Soil Party",
-     "tier": "medium"
+     "main": "Free Soil Party",
+     "p": 0.038
     },
     {
-     "name": "Populist Party",
-     "tier": "medium",
+     "main": "Populist Party",
      "aliases": [
       "People's Party"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Progressive Party",
-     "tier": "medium",
+     "main": "Progressive Party",
      "aliases": [
       "Bull Moose Party"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Liberty Party",
-     "tier": "niche"
+     "main": "Liberty Party",
+     "p": 0.0024
     },
     {
-     "name": "Anti-Masonic Party",
-     "tier": "niche"
+     "main": "Anti-Masonic Party",
+     "p": 0.0021
     },
     {
-     "name": "Constitutional Union Party",
-     "tier": "niche"
+     "main": "Constitutional Union Party",
+     "p": 0.0018
     },
     {
-     "name": "Greenback Party",
-     "tier": "niche"
+     "main": "Greenback Party",
+     "p": 0.0016
     },
     {
-     "name": "Dixiecrats",
-     "tier": "niche",
+     "main": "Dixiecrats",
      "aliases": [
       "States' Rights Democratic Party"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Socialist Party",
-     "tier": "niche"
+     "main": "Socialist Party",
+     "p": 0.0012
     },
     {
-     "name": "American Independent Party",
-     "tier": "niche"
+     "main": "American Independent Party",
+     "p": 0.001
     },
     {
-     "name": "Reform Party",
-     "tier": "niche"
+     "main": "Reform Party",
+     "p": 0.0009
     },
     {
-     "name": "Green Party",
-     "tier": "niche"
+     "main": "Green Party",
+     "p": 0.00078
     },
     {
-     "name": "Libertarian Party",
-     "tier": "niche"
+     "main": "Libertarian Party",
+     "p": 0.00068
     },
     {
-     "name": "National Republicans",
-     "tier": "niche"
+     "main": "National Republicans",
+     "p": 0.00059
     },
     {
-     "name": "Prohibition Party",
-     "tier": "niche"
+     "main": "Prohibition Party",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -4742,108 +4742,108 @@
    "topic": "Founding Documents",
    "answers": [
     {
-     "name": "First Amendment",
-     "tier": "broad"
+     "main": "First Amendment",
+     "p": 0.17
     },
     {
-     "name": "Second Amendment",
-     "tier": "broad"
+     "main": "Second Amendment",
+     "p": 0.15
     },
     {
-     "name": "13th Amendment",
-     "tier": "broad"
+     "main": "13th Amendment",
+     "p": 0.13
     },
     {
-     "name": "19th Amendment",
-     "tier": "broad"
+     "main": "19th Amendment",
+     "p": 0.11
     },
     {
-     "name": "Fifth Amendment",
-     "tier": "broad"
+     "main": "Fifth Amendment",
+     "p": 0.094
     },
     {
-     "name": "14th Amendment",
-     "tier": "medium"
+     "main": "14th Amendment",
+     "p": 0.041
     },
     {
-     "name": "15th Amendment",
-     "tier": "medium"
+     "main": "15th Amendment",
+     "p": 0.037
     },
     {
-     "name": "18th Amendment",
-     "tier": "medium",
+     "main": "18th Amendment",
      "aliases": [
       "Prohibition"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "21st Amendment",
-     "tier": "medium"
+     "main": "21st Amendment",
+     "p": 0.029
     },
     {
-     "name": "26th Amendment",
-     "tier": "medium"
+     "main": "26th Amendment",
+     "p": 0.026
     },
     {
-     "name": "22nd Amendment",
-     "tier": "medium"
+     "main": "22nd Amendment",
+     "p": 0.023
     },
     {
-     "name": "16th Amendment",
-     "tier": "niche",
+     "main": "16th Amendment",
      "aliases": [
       "income tax"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "17th Amendment",
-     "tier": "niche",
+     "main": "17th Amendment",
      "aliases": [
       "direct election of senators"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "20th Amendment",
-     "tier": "niche"
+     "main": "20th Amendment",
+     "p": 0.0016
     },
     {
-     "name": "23rd Amendment",
-     "tier": "niche"
+     "main": "23rd Amendment",
+     "p": 0.0014
     },
     {
-     "name": "24th Amendment",
-     "tier": "niche",
+     "main": "24th Amendment",
      "aliases": [
       "poll tax ban"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "25th Amendment",
-     "tier": "niche"
+     "main": "25th Amendment",
+     "p": 0.001
     },
     {
-     "name": "27th Amendment",
-     "tier": "niche"
+     "main": "27th Amendment",
+     "p": 0.00089
     },
     {
-     "name": "Third Amendment",
-     "tier": "niche"
+     "main": "Third Amendment",
+     "p": 0.00078
     },
     {
-     "name": "12th Amendment",
-     "tier": "niche"
+     "main": "12th Amendment",
+     "p": 0.00068
     },
     {
-     "name": "11th Amendment",
-     "tier": "niche"
+     "main": "11th Amendment",
+     "p": 0.00059
     },
     {
-     "name": "Eighth Amendment",
-     "tier": "niche"
+     "main": "Eighth Amendment",
+     "p": 0.00051
     },
     {
-     "name": "Tenth Amendment",
-     "tier": "niche"
+     "main": "Tenth Amendment",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -4857,104 +4857,104 @@
    "topic": "Social History",
    "answers": [
     {
-     "name": "Susan B. Anthony",
-     "tier": "broad"
+     "main": "Susan B. Anthony",
+     "p": 0.17
     },
     {
-     "name": "Harriet Tubman",
-     "tier": "broad"
+     "main": "Harriet Tubman",
+     "p": 0.15
     },
     {
-     "name": "Eleanor Roosevelt",
-     "tier": "broad"
+     "main": "Eleanor Roosevelt",
+     "p": 0.13
     },
     {
-     "name": "Rosa Parks",
-     "tier": "broad"
+     "main": "Rosa Parks",
+     "p": 0.11
     },
     {
-     "name": "Amelia Earhart",
-     "tier": "broad"
+     "main": "Amelia Earhart",
+     "p": 0.094
     },
     {
-     "name": "Elizabeth Cady Stanton",
-     "tier": "medium"
+     "main": "Elizabeth Cady Stanton",
+     "p": 0.041
     },
     {
-     "name": "Sojourner Truth",
-     "tier": "medium"
+     "main": "Sojourner Truth",
+     "p": 0.037
     },
     {
-     "name": "Abigail Adams",
-     "tier": "medium"
+     "main": "Abigail Adams",
+     "p": 0.033
     },
     {
-     "name": "Jane Addams",
-     "tier": "medium"
+     "main": "Jane Addams",
+     "p": 0.029
     },
     {
-     "name": "Clara Barton",
-     "tier": "medium"
+     "main": "Clara Barton",
+     "p": 0.026
     },
     {
-     "name": "Betty Friedan",
-     "tier": "medium"
+     "main": "Betty Friedan",
+     "p": 0.023
     },
     {
-     "name": "Alice Paul",
-     "tier": "niche"
+     "main": "Alice Paul",
+     "p": 0.0021
     },
     {
-     "name": "Carrie Chapman Catt",
-     "tier": "niche"
+     "main": "Carrie Chapman Catt",
+     "p": 0.0018
     },
     {
-     "name": "Frances Perkins",
-     "tier": "niche"
+     "main": "Frances Perkins",
+     "p": 0.0016
     },
     {
-     "name": "Fannie Lou Hamer",
-     "tier": "niche"
+     "main": "Fannie Lou Hamer",
+     "p": 0.0014
     },
     {
-     "name": "Shirley Chisholm",
-     "tier": "niche"
+     "main": "Shirley Chisholm",
+     "p": 0.0012
     },
     {
-     "name": "Phyllis Schlafly",
-     "tier": "niche"
+     "main": "Phyllis Schlafly",
+     "p": 0.001
     },
     {
-     "name": "Gloria Steinem",
-     "tier": "niche"
+     "main": "Gloria Steinem",
+     "p": 0.00089
     },
     {
-     "name": "Margaret Sanger",
-     "tier": "niche"
+     "main": "Margaret Sanger",
+     "p": 0.00078
     },
     {
-     "name": "Dolores Huerta",
-     "tier": "niche"
+     "main": "Dolores Huerta",
+     "p": 0.00068
     },
     {
-     "name": "Mary McLeod Bethune",
-     "tier": "niche"
+     "main": "Mary McLeod Bethune",
+     "p": 0.00059
     },
     {
-     "name": "Ida B. Wells",
-     "tier": "niche"
+     "main": "Ida B. Wells",
+     "p": 0.00051
     },
     {
-     "name": "Sandra Day O'Connor",
-     "tier": "niche"
+     "main": "Sandra Day O'Connor",
+     "p": 0.00044
     },
     {
-     "name": "Lucretia Mott",
-     "tier": "niche"
+     "main": "Lucretia Mott",
+     "p": 0.00039
     },
     {
-     "name": "Ella Baker",
-     "tier": "niche"
+     "main": "Ella Baker",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -4968,104 +4968,104 @@
    "topic": "Immigration",
    "answers": [
     {
-     "name": "Irish immigrants",
-     "tier": "broad"
+     "main": "Irish immigrants",
+     "p": 0.17
     },
     {
-     "name": "Italian immigrants",
-     "tier": "broad"
+     "main": "Italian immigrants",
+     "p": 0.15
     },
     {
-     "name": "German immigrants",
-     "tier": "broad"
+     "main": "German immigrants",
+     "p": 0.13
     },
     {
-     "name": "Chinese immigrants",
-     "tier": "broad"
+     "main": "Chinese immigrants",
+     "p": 0.11
     },
     {
-     "name": "Mexican immigrants",
-     "tier": "broad"
+     "main": "Mexican immigrants",
+     "p": 0.094
     },
     {
-     "name": "Ellis Island",
-     "tier": "medium"
+     "main": "Ellis Island",
+     "p": 0.041
     },
     {
-     "name": "Angel Island",
-     "tier": "medium"
+     "main": "Angel Island",
+     "p": 0.037
     },
     {
-     "name": "Chinese Exclusion Act",
-     "tier": "medium"
+     "main": "Chinese Exclusion Act",
+     "p": 0.033
     },
     {
-     "name": "Nativism",
-     "tier": "medium"
+     "main": "Nativism",
+     "p": 0.029
     },
     {
-     "name": "Jewish immigrants",
-     "tier": "medium"
+     "main": "Jewish immigrants",
+     "p": 0.026
     },
     {
-     "name": "Polish immigrants",
-     "tier": "medium"
+     "main": "Polish immigrants",
+     "p": 0.023
     },
     {
-     "name": "Gentlemen's Agreement",
-     "tier": "niche"
+     "main": "Gentlemen's Agreement",
+     "p": 0.0021
     },
     {
-     "name": "Immigration Act of 1924",
-     "tier": "niche"
+     "main": "Immigration Act of 1924",
+     "p": 0.0018
     },
     {
-     "name": "Quota system",
-     "tier": "niche"
+     "main": "Quota system",
+     "p": 0.0016
     },
     {
-     "name": "Hart-Celler Act",
-     "tier": "niche"
+     "main": "Hart-Celler Act",
+     "p": 0.0014
     },
     {
-     "name": "Bracero Program",
-     "tier": "niche"
+     "main": "Bracero Program",
+     "p": 0.0012
     },
     {
-     "name": "Irish Potato Famine",
-     "tier": "niche"
+     "main": "Irish Potato Famine",
+     "p": 0.001
     },
     {
-     "name": "Know-Nothings",
-     "tier": "niche"
+     "main": "Know-Nothings",
+     "p": 0.00089
     },
     {
-     "name": "Old immigrants",
-     "tier": "niche"
+     "main": "Old immigrants",
+     "p": 0.00078
     },
     {
-     "name": "New immigrants",
-     "tier": "niche"
+     "main": "New immigrants",
+     "p": 0.00068
     },
     {
-     "name": "Melting pot",
-     "tier": "niche"
+     "main": "Melting pot",
+     "p": 0.00059
     },
     {
-     "name": "Tenements",
-     "tier": "niche"
+     "main": "Tenements",
+     "p": 0.00051
     },
     {
-     "name": "Settlement houses",
-     "tier": "niche"
+     "main": "Settlement houses",
+     "p": 0.00044
     },
     {
-     "name": "Japanese immigrants",
-     "tier": "niche"
+     "main": "Japanese immigrants",
+     "p": 0.00039
     },
     {
-     "name": "Vietnamese refugees",
-     "tier": "niche"
+     "main": "Vietnamese refugees",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -5079,92 +5079,92 @@
    "topic": "Foreign Policy",
    "answers": [
     {
-     "name": "Monroe Doctrine",
-     "tier": "broad"
+     "main": "Monroe Doctrine",
+     "p": 0.19
     },
     {
-     "name": "Truman Doctrine",
-     "tier": "broad"
+     "main": "Truman Doctrine",
+     "p": 0.17
     },
     {
-     "name": "Containment",
-     "tier": "broad"
+     "main": "Containment",
+     "p": 0.14
     },
     {
-     "name": "Isolationism",
-     "tier": "broad"
+     "main": "Isolationism",
+     "p": 0.12
     },
     {
-     "name": "Roosevelt Corollary",
-     "tier": "medium"
+     "main": "Roosevelt Corollary",
+     "p": 0.046
     },
     {
-     "name": "Open Door Policy",
-     "tier": "medium"
+     "main": "Open Door Policy",
+     "p": 0.041
     },
     {
-     "name": "Good Neighbor Policy",
-     "tier": "medium"
+     "main": "Good Neighbor Policy",
+     "p": 0.037
     },
     {
-     "name": "Eisenhower Doctrine",
-     "tier": "medium"
+     "main": "Eisenhower Doctrine",
+     "p": 0.033
     },
     {
-     "name": "Dollar diplomacy",
-     "tier": "medium"
+     "main": "Dollar diplomacy",
+     "p": 0.029
     },
     {
-     "name": "Big Stick diplomacy",
-     "tier": "medium"
+     "main": "Big Stick diplomacy",
+     "p": 0.026
     },
     {
-     "name": "Nixon Doctrine",
-     "tier": "niche"
+     "main": "Nixon Doctrine",
+     "p": 0.0023
     },
     {
-     "name": "Carter Doctrine",
-     "tier": "niche"
+     "main": "Carter Doctrine",
+     "p": 0.002
     },
     {
-     "name": "Reagan Doctrine",
-     "tier": "niche"
+     "main": "Reagan Doctrine",
+     "p": 0.0018
     },
     {
-     "name": "Bush Doctrine",
-     "tier": "niche"
+     "main": "Bush Doctrine",
+     "p": 0.0015
     },
     {
-     "name": "Détente",
-     "tier": "niche"
+     "main": "Détente",
+     "p": 0.0013
     },
     {
-     "name": "Brinkmanship",
-     "tier": "niche"
+     "main": "Brinkmanship",
+     "p": 0.0012
     },
     {
-     "name": "Massive retaliation",
-     "tier": "niche"
+     "main": "Massive retaliation",
+     "p": 0.001
     },
     {
-     "name": "Flexible response",
-     "tier": "niche"
+     "main": "Flexible response",
+     "p": 0.00087
     },
     {
-     "name": "Neutrality",
-     "tier": "niche"
+     "main": "Neutrality",
+     "p": 0.00076
     },
     {
-     "name": "Washington's Farewell Address warning",
-     "tier": "niche"
+     "main": "Washington's Farewell Address warning",
+     "p": 0.00066
     },
     {
-     "name": "Moral diplomacy",
-     "tier": "niche"
+     "main": "Moral diplomacy",
+     "p": 0.00057
     },
     {
-     "name": "Manifest Destiny",
-     "tier": "niche"
+     "main": "Manifest Destiny",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -5178,103 +5178,103 @@
    "topic": "Supreme Court",
    "answers": [
     {
-     "name": "Marbury v. Madison",
-     "tier": "broad"
+     "main": "Marbury v. Madison",
+     "p": 0.17
     },
     {
-     "name": "Brown v. Board of Education",
-     "tier": "broad"
+     "main": "Brown v. Board of Education",
+     "p": 0.15
     },
     {
-     "name": "Plessy v. Ferguson",
-     "tier": "broad"
+     "main": "Plessy v. Ferguson",
+     "p": 0.13
     },
     {
-     "name": "Dred Scott v. Sandford",
-     "tier": "broad",
+     "main": "Dred Scott v. Sandford",
      "aliases": [
       "Dred Scott"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Roe v. Wade",
-     "tier": "broad"
+     "main": "Roe v. Wade",
+     "p": 0.094
     },
     {
-     "name": "McCulloch v. Maryland",
-     "tier": "medium"
+     "main": "McCulloch v. Maryland",
+     "p": 0.041
     },
     {
-     "name": "Gibbons v. Ogden",
-     "tier": "medium"
+     "main": "Gibbons v. Ogden",
+     "p": 0.037
     },
     {
-     "name": "Worcester v. Georgia",
-     "tier": "medium"
+     "main": "Worcester v. Georgia",
+     "p": 0.033
     },
     {
-     "name": "Korematsu v. United States",
-     "tier": "medium"
+     "main": "Korematsu v. United States",
+     "p": 0.029
     },
     {
-     "name": "Miranda v. Arizona",
-     "tier": "medium"
+     "main": "Miranda v. Arizona",
+     "p": 0.026
     },
     {
-     "name": "Gideon v. Wainwright",
-     "tier": "medium"
+     "main": "Gideon v. Wainwright",
+     "p": 0.023
     },
     {
-     "name": "Schenck v. United States",
-     "tier": "niche"
+     "main": "Schenck v. United States",
+     "p": 0.0021
     },
     {
-     "name": "Lochner v. New York",
-     "tier": "niche"
+     "main": "Lochner v. New York",
+     "p": 0.0018
     },
     {
-     "name": "Muller v. Oregon",
-     "tier": "niche"
+     "main": "Muller v. Oregon",
+     "p": 0.0016
     },
     {
-     "name": "Engel v. Vitale",
-     "tier": "niche"
+     "main": "Engel v. Vitale",
+     "p": 0.0014
     },
     {
-     "name": "Mapp v. Ohio",
-     "tier": "niche"
+     "main": "Mapp v. Ohio",
+     "p": 0.0012
     },
     {
-     "name": "Tinker v. Des Moines",
-     "tier": "niche"
+     "main": "Tinker v. Des Moines",
+     "p": 0.001
     },
     {
-     "name": "Loving v. Virginia",
-     "tier": "niche"
+     "main": "Loving v. Virginia",
+     "p": 0.00089
     },
     {
-     "name": "United States v. Nixon",
-     "tier": "niche"
+     "main": "United States v. Nixon",
+     "p": 0.00078
     },
     {
-     "name": "Regents v. Bakke",
-     "tier": "niche"
+     "main": "Regents v. Bakke",
+     "p": 0.00068
     },
     {
-     "name": "Bush v. Gore",
-     "tier": "niche"
+     "main": "Bush v. Gore",
+     "p": 0.00059
     },
     {
-     "name": "Cherokee Nation v. Georgia",
-     "tier": "niche"
+     "main": "Cherokee Nation v. Georgia",
+     "p": 0.00051
     },
     {
-     "name": "Wabash v. Illinois",
-     "tier": "niche"
+     "main": "Wabash v. Illinois",
+     "p": 0.00044
     },
     {
-     "name": "Dartmouth College v. Woodward",
-     "tier": "niche"
+     "main": "Dartmouth College v. Woodward",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -5288,100 +5288,100 @@
    "topic": "Military History",
    "answers": [
     {
-     "name": "Revolutionary War",
-     "tier": "broad"
+     "main": "Revolutionary War",
+     "p": 0.17
     },
     {
-     "name": "Civil War",
-     "tier": "broad"
+     "main": "Civil War",
+     "p": 0.15
     },
     {
-     "name": "World War I",
-     "tier": "broad"
+     "main": "World War I",
+     "p": 0.13
     },
     {
-     "name": "World War II",
-     "tier": "broad"
+     "main": "World War II",
+     "p": 0.11
     },
     {
-     "name": "Vietnam War",
-     "tier": "broad"
+     "main": "Vietnam War",
+     "p": 0.094
     },
     {
-     "name": "War of 1812",
-     "tier": "medium"
+     "main": "War of 1812",
+     "p": 0.041
     },
     {
-     "name": "Mexican-American War",
-     "tier": "medium"
+     "main": "Mexican-American War",
+     "p": 0.037
     },
     {
-     "name": "Spanish-American War",
-     "tier": "medium"
+     "main": "Spanish-American War",
+     "p": 0.033
     },
     {
-     "name": "Korean War",
-     "tier": "medium"
+     "main": "Korean War",
+     "p": 0.029
     },
     {
-     "name": "Gulf War",
-     "tier": "medium"
+     "main": "Gulf War",
+     "p": 0.026
     },
     {
-     "name": "Iraq War",
-     "tier": "medium"
+     "main": "Iraq War",
+     "p": 0.023
     },
     {
-     "name": "French and Indian War",
-     "tier": "niche"
+     "main": "French and Indian War",
+     "p": 0.0021
     },
     {
-     "name": "Quasi-War",
-     "tier": "niche"
+     "main": "Quasi-War",
+     "p": 0.0018
     },
     {
-     "name": "Barbary Wars",
-     "tier": "niche"
+     "main": "Barbary Wars",
+     "p": 0.0016
     },
     {
-     "name": "Philippine-American War",
-     "tier": "niche"
+     "main": "Philippine-American War",
+     "p": 0.0014
     },
     {
-     "name": "Seminole Wars",
-     "tier": "niche"
+     "main": "Seminole Wars",
+     "p": 0.0012
     },
     {
-     "name": "Black Hawk War",
-     "tier": "niche"
+     "main": "Black Hawk War",
+     "p": 0.001
     },
     {
-     "name": "King Philip's War",
-     "tier": "niche"
+     "main": "King Philip's War",
+     "p": 0.00089
     },
     {
-     "name": "Pequot War",
-     "tier": "niche"
+     "main": "Pequot War",
+     "p": 0.00078
     },
     {
-     "name": "War in Afghanistan",
-     "tier": "niche"
+     "main": "War in Afghanistan",
+     "p": 0.00068
     },
     {
-     "name": "Invasion of Grenada",
-     "tier": "niche"
+     "main": "Invasion of Grenada",
+     "p": 0.00059
     },
     {
-     "name": "Invasion of Panama",
-     "tier": "niche"
+     "main": "Invasion of Panama",
+     "p": 0.00051
     },
     {
-     "name": "Kosovo War",
-     "tier": "niche"
+     "main": "Kosovo War",
+     "p": 0.00044
     },
     {
-     "name": "Dakota War",
-     "tier": "niche"
+     "main": "Dakota War",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -5395,107 +5395,107 @@
    "topic": "Social History",
    "answers": [
     {
-     "name": "Martin Luther King Jr.",
-     "tier": "broad",
+     "main": "Martin Luther King Jr.",
      "aliases": [
       "MLK"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Frederick Douglass",
-     "tier": "broad"
+     "main": "Frederick Douglass",
+     "p": 0.15
     },
     {
-     "name": "Rosa Parks",
-     "tier": "broad"
+     "main": "Rosa Parks",
+     "p": 0.13
     },
     {
-     "name": "Malcolm X",
-     "tier": "broad"
+     "main": "Malcolm X",
+     "p": 0.11
     },
     {
-     "name": "Harriet Tubman",
-     "tier": "broad"
+     "main": "Harriet Tubman",
+     "p": 0.094
     },
     {
-     "name": "W.E.B. Du Bois",
-     "tier": "medium"
+     "main": "W.E.B. Du Bois",
+     "p": 0.041
     },
     {
-     "name": "Booker T. Washington",
-     "tier": "medium"
+     "main": "Booker T. Washington",
+     "p": 0.037
     },
     {
-     "name": "Thurgood Marshall",
-     "tier": "medium"
+     "main": "Thurgood Marshall",
+     "p": 0.033
     },
     {
-     "name": "John Lewis",
-     "tier": "medium"
+     "main": "John Lewis",
+     "p": 0.029
     },
     {
-     "name": "Ida B. Wells",
-     "tier": "medium"
+     "main": "Ida B. Wells",
+     "p": 0.026
     },
     {
-     "name": "Medgar Evers",
-     "tier": "medium"
+     "main": "Medgar Evers",
+     "p": 0.023
     },
     {
-     "name": "A. Philip Randolph",
-     "tier": "niche"
+     "main": "A. Philip Randolph",
+     "p": 0.0021
     },
     {
-     "name": "Bayard Rustin",
-     "tier": "niche"
+     "main": "Bayard Rustin",
+     "p": 0.0018
     },
     {
-     "name": "Ella Baker",
-     "tier": "niche"
+     "main": "Ella Baker",
+     "p": 0.0016
     },
     {
-     "name": "Fannie Lou Hamer",
-     "tier": "niche"
+     "main": "Fannie Lou Hamer",
+     "p": 0.0014
     },
     {
-     "name": "Marcus Garvey",
-     "tier": "niche"
+     "main": "Marcus Garvey",
+     "p": 0.0012
     },
     {
-     "name": "Stokely Carmichael",
-     "tier": "niche"
+     "main": "Stokely Carmichael",
+     "p": 0.001
     },
     {
-     "name": "Mary McLeod Bethune",
-     "tier": "niche"
+     "main": "Mary McLeod Bethune",
+     "p": 0.00089
     },
     {
-     "name": "Shirley Chisholm",
-     "tier": "niche"
+     "main": "Shirley Chisholm",
+     "p": 0.00078
     },
     {
-     "name": "Jesse Jackson",
-     "tier": "niche"
+     "main": "Jesse Jackson",
+     "p": 0.00068
     },
     {
-     "name": "Hiram Revels",
-     "tier": "niche"
+     "main": "Hiram Revels",
+     "p": 0.00059
     },
     {
-     "name": "Robert Smalls",
-     "tier": "niche"
+     "main": "Robert Smalls",
+     "p": 0.00051
     },
     {
-     "name": "Diane Nash",
-     "tier": "niche"
+     "main": "Diane Nash",
+     "p": 0.00044
     },
     {
-     "name": "Dorothy Height",
-     "tier": "niche"
+     "main": "Dorothy Height",
+     "p": 0.00039
     },
     {
-     "name": "Huey Newton",
-     "tier": "niche"
+     "main": "Huey Newton",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -5509,84 +5509,84 @@
    "topic": "Economic History",
    "answers": [
     {
-     "name": "Great Depression",
-     "tier": "broad"
+     "main": "Great Depression",
+     "p": 0.2
     },
     {
-     "name": "Stock market crash of 1929",
-     "tier": "broad"
+     "main": "Stock market crash of 1929",
+     "p": 0.17
     },
     {
-     "name": "Great Recession",
-     "tier": "broad"
+     "main": "Great Recession",
+     "p": 0.15
     },
     {
-     "name": "Panic of 1837",
-     "tier": "broad"
+     "main": "Panic of 1837",
+     "p": 0.13
     },
     {
-     "name": "Panic of 1873",
-     "tier": "medium"
+     "main": "Panic of 1873",
+     "p": 0.048
     },
     {
-     "name": "Panic of 1893",
-     "tier": "medium"
+     "main": "Panic of 1893",
+     "p": 0.043
     },
     {
-     "name": "Panic of 1819",
-     "tier": "medium"
+     "main": "Panic of 1819",
+     "p": 0.038
     },
     {
-     "name": "Panic of 1907",
-     "tier": "medium"
+     "main": "Panic of 1907",
+     "p": 0.034
     },
     {
-     "name": "Dust Bowl",
-     "tier": "medium"
+     "main": "Dust Bowl",
+     "p": 0.03
     },
     {
-     "name": "Savings and loan crisis",
-     "tier": "niche"
+     "main": "Savings and loan crisis",
+     "p": 0.0024
     },
     {
-     "name": "Black Monday 1987",
-     "tier": "niche"
+     "main": "Black Monday 1987",
+     "p": 0.0021
     },
     {
-     "name": "Dot-com bubble",
-     "tier": "niche"
+     "main": "Dot-com bubble",
+     "p": 0.0018
     },
     {
-     "name": "Stagflation",
-     "tier": "niche"
+     "main": "Stagflation",
+     "p": 0.0016
     },
     {
-     "name": "1970s oil crisis",
-     "tier": "niche"
+     "main": "1970s oil crisis",
+     "p": 0.0014
     },
     {
-     "name": "Panic of 1857",
-     "tier": "niche"
+     "main": "Panic of 1857",
+     "p": 0.0012
     },
     {
-     "name": "Subprime mortgage crisis",
-     "tier": "niche"
+     "main": "Subprime mortgage crisis",
+     "p": 0.001
     },
     {
-     "name": "Bank War aftermath",
-     "tier": "niche"
+     "main": "Bank War aftermath",
+     "p": 0.0009
     },
     {
-     "name": "Crime of '73",
-     "tier": "niche"
+     "main": "Crime of '73",
+     "p": 0.00078
     },
     {
-     "name": "Free silver debate",
-     "tier": "niche"
+     "main": "Free silver debate",
+     "p": 0.00068
     },
     {
-     "name": "COVID-19 recession",
-     "tier": "niche"
+     "main": "COVID-19 recession",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -5600,88 +5600,88 @@
    "topic": "Primary Sources",
    "answers": [
     {
-     "name": "Give me liberty, or give me death",
-     "tier": "broad"
+     "main": "Give me liberty, or give me death",
+     "p": 0.2
     },
     {
-     "name": "I have a dream",
-     "tier": "broad"
+     "main": "I have a dream",
+     "p": 0.17
     },
     {
-     "name": "Four score and seven years ago",
-     "tier": "broad"
+     "main": "Four score and seven years ago",
+     "p": 0.15
     },
     {
-     "name": "Ask not what your country can do for you",
-     "tier": "broad"
+     "main": "Ask not what your country can do for you",
+     "p": 0.13
     },
     {
-     "name": "The only thing we have to fear is fear itself",
-     "tier": "medium"
+     "main": "The only thing we have to fear is fear itself",
+     "p": 0.048
     },
     {
-     "name": "A house divided against itself cannot stand",
-     "tier": "medium"
+     "main": "A house divided against itself cannot stand",
+     "p": 0.042
     },
     {
-     "name": "Speak softly and carry a big stick",
-     "tier": "medium"
+     "main": "Speak softly and carry a big stick",
+     "p": 0.038
     },
     {
-     "name": "Tear down this wall",
-     "tier": "medium"
+     "main": "Tear down this wall",
+     "p": 0.034
     },
     {
-     "name": "Remember the Alamo",
-     "tier": "medium"
+     "main": "Remember the Alamo",
+     "p": 0.03
     },
     {
-     "name": "Fifty-four forty or fight",
-     "tier": "niche"
+     "main": "Fifty-four forty or fight",
+     "p": 0.0024
     },
     {
-     "name": "Tippecanoe and Tyler too",
-     "tier": "niche"
+     "main": "Tippecanoe and Tyler too",
+     "p": 0.0021
     },
     {
-     "name": "Read my lips",
-     "tier": "niche"
+     "main": "Read my lips",
+     "p": 0.0018
     },
     {
-     "name": "Make the world safe for democracy",
-     "tier": "niche"
+     "main": "Make the world safe for democracy",
+     "p": 0.0016
     },
     {
-     "name": "Day of infamy",
-     "tier": "niche"
+     "main": "Day of infamy",
+     "p": 0.0014
     },
     {
-     "name": "Ain't I a woman",
-     "tier": "niche"
+     "main": "Ain't I a woman",
+     "p": 0.0012
     },
     {
-     "name": "Separate but equal",
-     "tier": "niche"
+     "main": "Separate but equal",
+     "p": 0.001
     },
     {
-     "name": "Iron curtain",
-     "tier": "niche"
+     "main": "Iron curtain",
+     "p": 0.0009
     },
     {
-     "name": "Cross of gold",
-     "tier": "niche"
+     "main": "Cross of gold",
+     "p": 0.00078
     },
     {
-     "name": "We shall overcome",
-     "tier": "niche"
+     "main": "We shall overcome",
+     "p": 0.00068
     },
     {
-     "name": "Remember the Maine",
-     "tier": "niche"
+     "main": "Remember the Maine",
+     "p": 0.00059
     },
     {
-     "name": "Return to normalcy",
-     "tier": "niche"
+     "main": "Return to normalcy",
+     "p": 0.00052
     }
    ],
    "decoys": [

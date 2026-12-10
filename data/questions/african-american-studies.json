@@ -6,128 +6,128 @@
    "topic": "Origins of the African Diaspora",
    "answers": [
     {
-     "name": "Mali Empire",
-     "tier": "broad",
+     "main": "Mali Empire",
      "aliases": [
       "Mali"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Ghana Empire",
-     "tier": "broad",
+     "main": "Ghana Empire",
      "aliases": [
       "Ghana"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Songhai Empire",
-     "tier": "broad",
+     "main": "Songhai Empire",
      "aliases": [
       "Songhai"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Egypt",
-     "tier": "broad"
+     "main": "Egypt",
+     "p": 0.11
     },
     {
-     "name": "Kush",
-     "tier": "broad"
+     "main": "Kush",
+     "p": 0.096
     },
     {
-     "name": "Aksum",
-     "tier": "medium",
+     "main": "Aksum",
      "aliases": [
       "Axum"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Great Zimbabwe",
-     "tier": "medium"
+     "main": "Great Zimbabwe",
+     "p": 0.038
     },
     {
-     "name": "Kingdom of Kongo",
-     "tier": "medium",
+     "main": "Kingdom of Kongo",
      "aliases": [
       "Kongo"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Benin Empire",
-     "tier": "medium",
+     "main": "Benin Empire",
      "aliases": [
       "Benin"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Nubia",
-     "tier": "medium"
+     "main": "Nubia",
+     "p": 0.027
     },
     {
-     "name": "Kanem-Bornu",
-     "tier": "niche"
+     "main": "Kanem-Bornu",
+     "p": 0.0021
     },
     {
-     "name": "Oyo Empire",
-     "tier": "niche"
+     "main": "Oyo Empire",
+     "p": 0.0018
     },
     {
-     "name": "Ashanti Empire",
-     "tier": "niche",
+     "main": "Ashanti Empire",
      "aliases": [
       "Asante"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Dahomey",
-     "tier": "niche"
+     "main": "Dahomey",
+     "p": 0.0014
     },
     {
-     "name": "Ethiopian Empire",
-     "tier": "niche"
+     "main": "Ethiopian Empire",
+     "p": 0.0012
     },
     {
-     "name": "Mutapa",
-     "tier": "niche"
+     "main": "Mutapa",
+     "p": 0.0011
     },
     {
-     "name": "Swahili city-states",
-     "tier": "niche"
+     "main": "Swahili city-states",
+     "p": 0.00092
     },
     {
-     "name": "Kilwa Sultanate",
-     "tier": "niche"
+     "main": "Kilwa Sultanate",
+     "p": 0.0008
     },
     {
-     "name": "Hausa city-states",
-     "tier": "niche"
+     "main": "Hausa city-states",
+     "p": 0.00069
     },
     {
-     "name": "Ife",
-     "tier": "niche"
+     "main": "Ife",
+     "p": 0.0006
     },
     {
-     "name": "Carthage",
-     "tier": "niche"
+     "main": "Carthage",
+     "p": 0.00052
     },
     {
-     "name": "Kingdom of Ndongo",
-     "tier": "niche"
+     "main": "Kingdom of Ndongo",
+     "p": 0.00046
     },
     {
-     "name": "Wolof Empire",
-     "tier": "niche"
+     "main": "Wolof Empire",
+     "p": 0.0004
     },
     {
-     "name": "Zulu Kingdom",
-     "tier": "niche"
+     "main": "Zulu Kingdom",
+     "p": 0.00035
     },
     {
-     "name": "Meroë",
-     "tier": "niche",
+     "main": "Meroë",
      "aliases": [
       "Meroe"
-     ]
+     ],
+     "p": 0.0003
     }
    ],
    "decoys": [
@@ -141,121 +141,121 @@
    "topic": "Origins of the African Diaspora",
    "answers": [
     {
-     "name": "Mansa Musa",
-     "tier": "broad"
+     "main": "Mansa Musa",
+     "p": 0.19
     },
     {
-     "name": "Sundiata Keita",
-     "tier": "broad",
+     "main": "Sundiata Keita",
      "aliases": [
       "Sundiata"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Queen Nzinga",
-     "tier": "broad",
+     "main": "Queen Nzinga",
      "aliases": [
       "Nzinga"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Cleopatra",
-     "tier": "broad"
+     "main": "Cleopatra",
+     "p": 0.12
     },
     {
-     "name": "Sonni Ali",
-     "tier": "medium"
+     "main": "Sonni Ali",
+     "p": 0.046
     },
     {
-     "name": "Askia Muhammad",
-     "tier": "medium",
+     "main": "Askia Muhammad",
      "aliases": [
       "Askia the Great"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Ezana",
-     "tier": "medium"
+     "main": "Ezana",
+     "p": 0.037
     },
     {
-     "name": "Afonso I of Kongo",
-     "tier": "medium",
+     "main": "Afonso I of Kongo",
      "aliases": [
       "Afonso I"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Hatshepsut",
-     "tier": "medium"
+     "main": "Hatshepsut",
+     "p": 0.029
     },
     {
-     "name": "Ramses II",
-     "tier": "medium"
+     "main": "Ramses II",
+     "p": 0.026
     },
     {
-     "name": "Ahmed Baba",
-     "tier": "niche"
+     "main": "Ahmed Baba",
+     "p": 0.0023
     },
     {
-     "name": "Idris Alooma",
-     "tier": "niche"
+     "main": "Idris Alooma",
+     "p": 0.002
     },
     {
-     "name": "Shaka Zulu",
-     "tier": "niche",
+     "main": "Shaka Zulu",
      "aliases": [
       "Shaka"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Amina of Zazzau",
-     "tier": "niche",
+     "main": "Amina of Zazzau",
      "aliases": [
       "Queen Amina"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Yaa Asantewaa",
-     "tier": "niche"
+     "main": "Yaa Asantewaa",
+     "p": 0.0013
     },
     {
-     "name": "Osei Tutu",
-     "tier": "niche"
+     "main": "Osei Tutu",
+     "p": 0.0012
     },
     {
-     "name": "Taharqa",
-     "tier": "niche"
+     "main": "Taharqa",
+     "p": 0.001
     },
     {
-     "name": "Piye",
-     "tier": "niche"
+     "main": "Piye",
+     "p": 0.00087
     },
     {
-     "name": "Menelik I",
-     "tier": "niche"
+     "main": "Menelik I",
+     "p": 0.00076
     },
     {
-     "name": "Makeda",
-     "tier": "niche",
+     "main": "Makeda",
      "aliases": [
       "Queen of Sheba"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Ewuare the Great",
-     "tier": "niche"
+     "main": "Ewuare the Great",
+     "p": 0.00057
     },
     {
-     "name": "Tenkamenin",
-     "tier": "niche"
+     "main": "Tenkamenin",
+     "p": 0.0005
     },
     {
-     "name": "Kandake Amanirenas",
-     "tier": "niche"
+     "main": "Kandake Amanirenas",
+     "p": 0.00043
     },
     {
-     "name": "Mutota",
-     "tier": "niche"
+     "main": "Mutota",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -269,102 +269,102 @@
    "topic": "Origins of the African Diaspora",
    "answers": [
     {
-     "name": "Timbuktu",
-     "tier": "broad"
+     "main": "Timbuktu",
+     "p": 0.19
     },
     {
-     "name": "Gao",
-     "tier": "broad"
+     "main": "Gao",
+     "p": 0.17
     },
     {
-     "name": "Djenné",
-     "tier": "broad",
+     "main": "Djenné",
      "aliases": [
       "Djenne"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Trans-Saharan trade",
-     "tier": "broad"
+     "main": "Trans-Saharan trade",
+     "p": 0.12
     },
     {
-     "name": "Sankore University",
-     "tier": "medium",
+     "main": "Sankore University",
      "aliases": [
       "Sankore Mosque"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Great Mosque of Djenné",
-     "tier": "medium"
+     "main": "Great Mosque of Djenné",
+     "p": 0.041
     },
     {
-     "name": "Niani",
-     "tier": "medium"
+     "main": "Niani",
+     "p": 0.037
     },
     {
-     "name": "Koumbi Saleh",
-     "tier": "medium"
+     "main": "Koumbi Saleh",
+     "p": 0.033
     },
     {
-     "name": "Salt and gold trade",
-     "tier": "medium"
+     "main": "Salt and gold trade",
+     "p": 0.029
     },
     {
-     "name": "Griots",
-     "tier": "medium"
+     "main": "Griots",
+     "p": 0.026
     },
     {
-     "name": "Djinguereber Mosque",
-     "tier": "niche"
+     "main": "Djinguereber Mosque",
+     "p": 0.0023
     },
     {
-     "name": "Walata",
-     "tier": "niche"
+     "main": "Walata",
+     "p": 0.002
     },
     {
-     "name": "Kano",
-     "tier": "niche"
+     "main": "Kano",
+     "p": 0.0018
     },
     {
-     "name": "Oral tradition",
-     "tier": "niche"
+     "main": "Oral tradition",
+     "p": 0.0015
     },
     {
-     "name": "Epic of Sundiata",
-     "tier": "niche"
+     "main": "Epic of Sundiata",
+     "p": 0.0013
     },
     {
-     "name": "Timbuktu manuscripts",
-     "tier": "niche"
+     "main": "Timbuktu manuscripts",
+     "p": 0.0012
     },
     {
-     "name": "Caravans",
-     "tier": "niche"
+     "main": "Caravans",
+     "p": 0.001
     },
     {
-     "name": "Camel trade",
-     "tier": "niche"
+     "main": "Camel trade",
+     "p": 0.00087
     },
     {
-     "name": "Cowrie shells",
-     "tier": "niche"
+     "main": "Cowrie shells",
+     "p": 0.00076
     },
     {
-     "name": "Kola nuts",
-     "tier": "niche"
+     "main": "Kola nuts",
+     "p": 0.00066
     },
     {
-     "name": "Benin Bronzes",
-     "tier": "niche"
+     "main": "Benin Bronzes",
+     "p": 0.00057
     },
     {
-     "name": "Ife heads",
-     "tier": "niche"
+     "main": "Ife heads",
+     "p": 0.0005
     },
     {
-     "name": "Nok culture",
-     "tier": "niche"
+     "main": "Nok culture",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -378,100 +378,100 @@
    "topic": "Slavery",
    "answers": [
     {
-     "name": "Middle Passage",
-     "tier": "broad"
+     "main": "Middle Passage",
+     "p": 0.19
     },
     {
-     "name": "Triangular trade",
-     "tier": "broad"
+     "main": "Triangular trade",
+     "p": 0.17
     },
     {
-     "name": "Slave ships",
-     "tier": "broad"
+     "main": "Slave ships",
+     "p": 0.14
     },
     {
-     "name": "Plantations",
-     "tier": "broad"
+     "main": "Plantations",
+     "p": 0.12
     },
     {
-     "name": "Chattel slavery",
-     "tier": "medium"
+     "main": "Chattel slavery",
+     "p": 0.046
     },
     {
-     "name": "Slave auction",
-     "tier": "medium"
+     "main": "Slave auction",
+     "p": 0.041
     },
     {
-     "name": "Enslaved Africans",
-     "tier": "medium"
+     "main": "Enslaved Africans",
+     "p": 0.037
     },
     {
-     "name": "Elmina Castle",
-     "tier": "medium"
+     "main": "Elmina Castle",
+     "p": 0.033
     },
     {
-     "name": "Door of No Return",
-     "tier": "medium"
+     "main": "Door of No Return",
+     "p": 0.029
     },
     {
-     "name": "Slave codes",
-     "tier": "medium"
+     "main": "Slave codes",
+     "p": 0.026
     },
     {
-     "name": "Gorée Island",
-     "tier": "niche"
+     "main": "Gorée Island",
+     "p": 0.0023
     },
     {
-     "name": "Cape Coast Castle",
-     "tier": "niche"
+     "main": "Cape Coast Castle",
+     "p": 0.002
     },
     {
-     "name": "Zong massacre",
-     "tier": "niche"
+     "main": "Zong massacre",
+     "p": 0.0017
     },
     {
-     "name": "Clotilda",
-     "tier": "niche"
+     "main": "Clotilda",
+     "p": 0.0015
     },
     {
-     "name": "Amistad",
-     "tier": "niche"
+     "main": "Amistad",
+     "p": 0.0013
     },
     {
-     "name": "Seasoning",
-     "tier": "niche"
+     "main": "Seasoning",
+     "p": 0.0012
     },
     {
-     "name": "Tight packing",
-     "tier": "niche"
+     "main": "Tight packing",
+     "p": 0.001
     },
     {
-     "name": "Royal African Company",
-     "tier": "niche"
+     "main": "Royal African Company",
+     "p": 0.00087
     },
     {
-     "name": "Slave Trade Act of 1807",
-     "tier": "niche"
+     "main": "Slave Trade Act of 1807",
+     "p": 0.00076
     },
     {
-     "name": "Asiento",
-     "tier": "niche"
+     "main": "Asiento",
+     "p": 0.00066
     },
     {
-     "name": "Factor",
-     "tier": "niche"
+     "main": "Factor",
+     "p": 0.00057
     },
     {
-     "name": "Coffle",
-     "tier": "niche"
+     "main": "Coffle",
+     "p": 0.0005
     },
     {
-     "name": "Barracoon",
-     "tier": "niche"
+     "main": "Barracoon",
+     "p": 0.00043
     },
     {
-     "name": "Domestic slave trade",
-     "tier": "niche"
+     "main": "Domestic slave trade",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -485,101 +485,101 @@
    "topic": "Slavery",
    "answers": [
     {
-     "name": "Running away",
-     "tier": "broad",
+     "main": "Running away",
      "aliases": [
       "escape"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Revolts",
-     "tier": "broad",
+     "main": "Revolts",
      "aliases": [
       "rebellion"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Underground Railroad",
-     "tier": "broad"
+     "main": "Underground Railroad",
+     "p": 0.14
     },
     {
-     "name": "Work slowdowns",
-     "tier": "broad"
+     "main": "Work slowdowns",
+     "p": 0.12
     },
     {
-     "name": "Maroon communities",
-     "tier": "medium",
+     "main": "Maroon communities",
      "aliases": [
       "maroons"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Sabotage",
-     "tier": "medium"
+     "main": "Sabotage",
+     "p": 0.041
     },
     {
-     "name": "Breaking tools",
-     "tier": "medium"
+     "main": "Breaking tools",
+     "p": 0.037
     },
     {
-     "name": "Learning to read",
-     "tier": "medium"
+     "main": "Learning to read",
+     "p": 0.033
     },
     {
-     "name": "Spirituals with hidden messages",
-     "tier": "medium"
+     "main": "Spirituals with hidden messages",
+     "p": 0.029
     },
     {
-     "name": "Feigning illness",
-     "tier": "medium"
+     "main": "Feigning illness",
+     "p": 0.026
     },
     {
-     "name": "Day-to-day resistance",
-     "tier": "niche"
+     "main": "Day-to-day resistance",
+     "p": 0.0023
     },
     {
-     "name": "Petitions for freedom",
-     "tier": "niche"
+     "main": "Petitions for freedom",
+     "p": 0.002
     },
     {
-     "name": "Freedom suits",
-     "tier": "niche"
+     "main": "Freedom suits",
+     "p": 0.0018
     },
     {
-     "name": "Infanticide",
-     "tier": "niche"
+     "main": "Infanticide",
+     "p": 0.0015
     },
     {
-     "name": "Arson",
-     "tier": "niche"
+     "main": "Arson",
+     "p": 0.0013
     },
     {
-     "name": "Preserving African culture",
-     "tier": "niche"
+     "main": "Preserving African culture",
+     "p": 0.0012
     },
     {
-     "name": "Ring shout",
-     "tier": "niche"
+     "main": "Ring shout",
+     "p": 0.001
     },
     {
-     "name": "Code songs",
-     "tier": "niche"
+     "main": "Code songs",
+     "p": 0.00087
     },
     {
-     "name": "Self-purchase",
-     "tier": "niche"
+     "main": "Self-purchase",
+     "p": 0.00076
     },
     {
-     "name": "Shipboard revolts",
-     "tier": "niche"
+     "main": "Shipboard revolts",
+     "p": 0.00066
     },
     {
-     "name": "Hush harbors",
-     "tier": "niche"
+     "main": "Hush harbors",
+     "p": 0.00057
     },
     {
-     "name": "Escape narratives",
-     "tier": "niche"
+     "main": "Escape narratives",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -593,86 +593,86 @@
    "topic": "Slavery",
    "answers": [
     {
-     "name": "Nat Turner's Rebellion",
-     "tier": "broad"
+     "main": "Nat Turner's Rebellion",
+     "p": 0.21
     },
     {
-     "name": "Haitian Revolution",
-     "tier": "broad"
+     "main": "Haitian Revolution",
+     "p": 0.18
     },
     {
-     "name": "Amistad revolt",
-     "tier": "broad"
+     "main": "Amistad revolt",
+     "p": 0.15
     },
     {
-     "name": "Stono Rebellion",
-     "tier": "broad"
+     "main": "Stono Rebellion",
+     "p": 0.13
     },
     {
-     "name": "German Coast Uprising",
-     "tier": "medium",
+     "main": "German Coast Uprising",
      "aliases": [
       "1811 Slave Revolt"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Denmark Vesey conspiracy",
-     "tier": "medium"
+     "main": "Denmark Vesey conspiracy",
+     "p": 0.044
     },
     {
-     "name": "Gabriel's Rebellion",
-     "tier": "medium",
+     "main": "Gabriel's Rebellion",
      "aliases": [
       "Gabriel Prosser"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "New York Slave Revolt of 1712",
-     "tier": "medium"
+     "main": "New York Slave Revolt of 1712",
+     "p": 0.035
     },
     {
-     "name": "Creole revolt",
-     "tier": "niche"
+     "main": "Creole revolt",
+     "p": 0.0025
     },
     {
-     "name": "New York Conspiracy of 1741",
-     "tier": "niche"
+     "main": "New York Conspiracy of 1741",
+     "p": 0.0022
     },
     {
-     "name": "Tacky's Revolt",
-     "tier": "niche"
+     "main": "Tacky's Revolt",
+     "p": 0.0019
     },
     {
-     "name": "Bussa's Rebellion",
-     "tier": "niche"
+     "main": "Bussa's Rebellion",
+     "p": 0.0016
     },
     {
-     "name": "Baptist War",
-     "tier": "niche"
+     "main": "Baptist War",
+     "p": 0.0014
     },
     {
-     "name": "Demerara rebellion",
-     "tier": "niche"
+     "main": "Demerara rebellion",
+     "p": 0.0012
     },
     {
-     "name": "Malê revolt",
-     "tier": "niche"
+     "main": "Malê revolt",
+     "p": 0.0011
     },
     {
-     "name": "Berbice slave uprising",
-     "tier": "niche"
+     "main": "Berbice slave uprising",
+     "p": 0.00093
     },
     {
-     "name": "Pointe Coupee conspiracy",
-     "tier": "niche"
+     "main": "Pointe Coupee conspiracy",
+     "p": 0.00081
     },
     {
-     "name": "Harpers Ferry raid",
-     "tier": "niche"
+     "main": "Harpers Ferry raid",
+     "p": 0.00071
     },
     {
-     "name": "Christiana Resistance",
-     "tier": "niche"
+     "main": "Christiana Resistance",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -686,114 +686,114 @@
    "topic": "Slavery",
    "answers": [
     {
-     "name": "Frederick Douglass",
-     "tier": "broad",
+     "main": "Frederick Douglass",
      "aliases": [
       "Douglass"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Harriet Jacobs",
-     "tier": "broad",
+     "main": "Harriet Jacobs",
      "aliases": [
       "Jacobs"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Phillis Wheatley",
-     "tier": "broad",
+     "main": "Phillis Wheatley",
      "aliases": [
       "Wheatley"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Solomon Northup",
-     "tier": "broad",
+     "main": "Solomon Northup",
      "aliases": [
       "Northup"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Olaudah Equiano",
-     "tier": "medium",
+     "main": "Olaudah Equiano",
      "aliases": [
       "Equiano"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Sojourner Truth",
-     "tier": "medium"
+     "main": "Sojourner Truth",
+     "p": 0.042
     },
     {
-     "name": "William Wells Brown",
-     "tier": "medium"
+     "main": "William Wells Brown",
+     "p": 0.038
     },
     {
-     "name": "Henry \"Box\" Brown",
-     "tier": "medium",
+     "main": "Henry \"Box\" Brown",
      "aliases": [
       "Henry Box Brown"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "David Walker",
-     "tier": "medium"
+     "main": "David Walker",
+     "p": 0.03
     },
     {
-     "name": "Harriet Wilson",
-     "tier": "niche"
+     "main": "Harriet Wilson",
+     "p": 0.0024
     },
     {
-     "name": "Jupiter Hammon",
-     "tier": "niche"
+     "main": "Jupiter Hammon",
+     "p": 0.0021
     },
     {
-     "name": "Lucy Terry",
-     "tier": "niche"
+     "main": "Lucy Terry",
+     "p": 0.0018
     },
     {
-     "name": "Briton Hammon",
-     "tier": "niche"
+     "main": "Briton Hammon",
+     "p": 0.0016
     },
     {
-     "name": "Ellen and William Craft",
-     "tier": "niche"
+     "main": "Ellen and William Craft",
+     "p": 0.0014
     },
     {
-     "name": "Mary Prince",
-     "tier": "niche"
+     "main": "Mary Prince",
+     "p": 0.0012
     },
     {
-     "name": "Frances Harper",
-     "tier": "niche"
+     "main": "Frances Harper",
+     "p": 0.001
     },
     {
-     "name": "Martin Delany",
-     "tier": "niche"
+     "main": "Martin Delany",
+     "p": 0.0009
     },
     {
-     "name": "Josiah Henson",
-     "tier": "niche"
+     "main": "Josiah Henson",
+     "p": 0.00078
     },
     {
-     "name": "Moses Roper",
-     "tier": "niche"
+     "main": "Moses Roper",
+     "p": 0.00068
     },
     {
-     "name": "Harriet E. Wilson",
-     "tier": "niche"
+     "main": "Harriet E. Wilson",
+     "p": 0.00059
     },
     {
-     "name": "Ottobah Cugoano",
-     "tier": "niche"
+     "main": "Ottobah Cugoano",
+     "p": 0.00052
     },
     {
-     "name": "James Pennington",
-     "tier": "niche"
+     "main": "James Pennington",
+     "p": 0.00045
     },
     {
-     "name": "Venture Smith",
-     "tier": "niche"
+     "main": "Venture Smith",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -807,95 +807,95 @@
    "topic": "Abolition",
    "answers": [
     {
-     "name": "Harriet Tubman",
-     "tier": "broad",
+     "main": "Harriet Tubman",
      "aliases": [
       "Tubman"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Frederick Douglass",
-     "tier": "broad"
+     "main": "Frederick Douglass",
+     "p": 0.17
     },
     {
-     "name": "Sojourner Truth",
-     "tier": "broad"
+     "main": "Sojourner Truth",
+     "p": 0.15
     },
     {
-     "name": "John Brown",
-     "tier": "broad"
+     "main": "John Brown",
+     "p": 0.13
     },
     {
-     "name": "William Still",
-     "tier": "medium"
+     "main": "William Still",
+     "p": 0.048
     },
     {
-     "name": "Levi Coffin",
-     "tier": "medium"
+     "main": "Levi Coffin",
+     "p": 0.042
     },
     {
-     "name": "Henry Highland Garnet",
-     "tier": "medium"
+     "main": "Henry Highland Garnet",
+     "p": 0.038
     },
     {
-     "name": "Robert Purvis",
-     "tier": "medium"
+     "main": "Robert Purvis",
+     "p": 0.034
     },
     {
-     "name": "William Lloyd Garrison",
-     "tier": "medium"
+     "main": "William Lloyd Garrison",
+     "p": 0.03
     },
     {
-     "name": "David Ruggles",
-     "tier": "niche"
+     "main": "David Ruggles",
+     "p": 0.0024
     },
     {
-     "name": "Thomas Garrett",
-     "tier": "niche"
+     "main": "Thomas Garrett",
+     "p": 0.0021
     },
     {
-     "name": "Harriet Forten Purvis",
-     "tier": "niche"
+     "main": "Harriet Forten Purvis",
+     "p": 0.0018
     },
     {
-     "name": "James Forten",
-     "tier": "niche"
+     "main": "James Forten",
+     "p": 0.0016
     },
     {
-     "name": "Charles Lenox Remond",
-     "tier": "niche"
+     "main": "Charles Lenox Remond",
+     "p": 0.0014
     },
     {
-     "name": "Sarah Parker Remond",
-     "tier": "niche"
+     "main": "Sarah Parker Remond",
+     "p": 0.0012
     },
     {
-     "name": "Mary Ann Shadd Cary",
-     "tier": "niche"
+     "main": "Mary Ann Shadd Cary",
+     "p": 0.001
     },
     {
-     "name": "Lewis Hayden",
-     "tier": "niche"
+     "main": "Lewis Hayden",
+     "p": 0.0009
     },
     {
-     "name": "Jermain Loguen",
-     "tier": "niche"
+     "main": "Jermain Loguen",
+     "p": 0.00078
     },
     {
-     "name": "John Parker",
-     "tier": "niche"
+     "main": "John Parker",
+     "p": 0.00068
     },
     {
-     "name": "Henry Bibb",
-     "tier": "niche"
+     "main": "Henry Bibb",
+     "p": 0.00059
     },
     {
-     "name": "Maria Stewart",
-     "tier": "niche"
+     "main": "Maria Stewart",
+     "p": 0.00052
     },
     {
-     "name": "Samuel Ringgold Ward",
-     "tier": "niche"
+     "main": "Samuel Ringgold Ward",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -909,83 +909,83 @@
    "topic": "Abolition",
    "answers": [
     {
-     "name": "Fugitive Slave Act",
-     "tier": "broad"
+     "main": "Fugitive Slave Act",
+     "p": 0.21
     },
     {
-     "name": "Dred Scott v. Sandford",
-     "tier": "broad",
+     "main": "Dred Scott v. Sandford",
      "aliases": [
       "Dred Scott"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Missouri Compromise",
-     "tier": "broad"
+     "main": "Missouri Compromise",
+     "p": 0.15
     },
     {
-     "name": "Three-Fifths Compromise",
-     "tier": "broad"
+     "main": "Three-Fifths Compromise",
+     "p": 0.13
     },
     {
-     "name": "Kansas-Nebraska Act",
-     "tier": "medium"
+     "main": "Kansas-Nebraska Act",
+     "p": 0.05
     },
     {
-     "name": "Compromise of 1850",
-     "tier": "medium"
+     "main": "Compromise of 1850",
+     "p": 0.044
     },
     {
-     "name": "Northwest Ordinance",
-     "tier": "medium"
+     "main": "Northwest Ordinance",
+     "p": 0.039
     },
     {
-     "name": "Act Prohibiting Importation of Slaves",
-     "tier": "medium"
+     "main": "Act Prohibiting Importation of Slaves",
+     "p": 0.035
     },
     {
-     "name": "Prigg v. Pennsylvania",
-     "tier": "niche"
+     "main": "Prigg v. Pennsylvania",
+     "p": 0.0025
     },
     {
-     "name": "Gag rule",
-     "tier": "niche"
+     "main": "Gag rule",
+     "p": 0.0022
     },
     {
-     "name": "Fugitive Slave Act of 1793",
-     "tier": "niche"
+     "main": "Fugitive Slave Act of 1793",
+     "p": 0.0019
     },
     {
-     "name": "Somerset v. Stewart",
-     "tier": "niche"
+     "main": "Somerset v. Stewart",
+     "p": 0.0016
     },
     {
-     "name": "Commonwealth v. Aves",
-     "tier": "niche"
+     "main": "Commonwealth v. Aves",
+     "p": 0.0014
     },
     {
-     "name": "Elizabeth Freeman's freedom suit",
-     "tier": "niche"
+     "main": "Elizabeth Freeman's freedom suit",
+     "p": 0.0012
     },
     {
-     "name": "Quock Walker case",
-     "tier": "niche"
+     "main": "Quock Walker case",
+     "p": 0.0011
     },
     {
-     "name": "Personal liberty laws",
-     "tier": "niche"
+     "main": "Personal liberty laws",
+     "p": 0.00093
     },
     {
-     "name": "Virginia slave codes of 1705",
-     "tier": "niche"
+     "main": "Virginia slave codes of 1705",
+     "p": 0.00081
     },
     {
-     "name": "Partus sequitur ventrem",
-     "tier": "niche"
+     "main": "Partus sequitur ventrem",
+     "p": 0.00071
     },
     {
-     "name": "Lemmon v. New York",
-     "tier": "niche"
+     "main": "Lemmon v. New York",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -999,100 +999,100 @@
    "topic": "Reconstruction",
    "answers": [
     {
-     "name": "13th Amendment",
-     "tier": "broad"
+     "main": "13th Amendment",
+     "p": 0.17
     },
     {
-     "name": "14th Amendment",
-     "tier": "broad"
+     "main": "14th Amendment",
+     "p": 0.15
     },
     {
-     "name": "15th Amendment",
-     "tier": "broad"
+     "main": "15th Amendment",
+     "p": 0.13
     },
     {
-     "name": "Freedmen's Bureau",
-     "tier": "broad"
+     "main": "Freedmen's Bureau",
+     "p": 0.11
     },
     {
-     "name": "Emancipation Proclamation",
-     "tier": "broad"
+     "main": "Emancipation Proclamation",
+     "p": 0.094
     },
     {
-     "name": "Juneteenth",
-     "tier": "medium"
+     "main": "Juneteenth",
+     "p": 0.041
     },
     {
-     "name": "Black codes",
-     "tier": "medium"
+     "main": "Black codes",
+     "p": 0.037
     },
     {
-     "name": "Sharecropping",
-     "tier": "medium"
+     "main": "Sharecropping",
+     "p": 0.033
     },
     {
-     "name": "Forty acres and a mule",
-     "tier": "medium"
+     "main": "Forty acres and a mule",
+     "p": 0.029
     },
     {
-     "name": "Field Order No. 15",
-     "tier": "medium"
+     "main": "Field Order No. 15",
+     "p": 0.026
     },
     {
-     "name": "Black elected officials",
-     "tier": "medium"
+     "main": "Black elected officials",
+     "p": 0.023
     },
     {
-     "name": "Hiram Revels",
-     "tier": "niche"
+     "main": "Hiram Revels",
+     "p": 0.0021
     },
     {
-     "name": "Blanche K. Bruce",
-     "tier": "niche"
+     "main": "Blanche K. Bruce",
+     "p": 0.0018
     },
     {
-     "name": "Robert Smalls",
-     "tier": "niche"
+     "main": "Robert Smalls",
+     "p": 0.0016
     },
     {
-     "name": "Freedman's Savings Bank",
-     "tier": "niche"
+     "main": "Freedman's Savings Bank",
+     "p": 0.0014
     },
     {
-     "name": "Colfax massacre",
-     "tier": "niche"
+     "main": "Colfax massacre",
+     "p": 0.0012
     },
     {
-     "name": "Memphis massacre",
-     "tier": "niche"
+     "main": "Memphis massacre",
+     "p": 0.001
     },
     {
-     "name": "Civil Rights Act of 1875",
-     "tier": "niche"
+     "main": "Civil Rights Act of 1875",
+     "p": 0.00089
     },
     {
-     "name": "Compromise of 1877",
-     "tier": "niche"
+     "main": "Compromise of 1877",
+     "p": 0.00078
     },
     {
-     "name": "Enforcement Acts",
-     "tier": "niche"
+     "main": "Enforcement Acts",
+     "p": 0.00068
     },
     {
-     "name": "Exodusters",
-     "tier": "niche"
+     "main": "Exodusters",
+     "p": 0.00059
     },
     {
-     "name": "Port Royal Experiment",
-     "tier": "niche"
+     "main": "Port Royal Experiment",
+     "p": 0.00051
     },
     {
-     "name": "Freedmen's schools",
-     "tier": "niche"
+     "main": "Freedmen's schools",
+     "p": 0.00044
     },
     {
-     "name": "Joseph Rainey",
-     "tier": "niche"
+     "main": "Joseph Rainey",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -1106,107 +1106,107 @@
    "topic": "Education",
    "answers": [
     {
-     "name": "Howard University",
-     "tier": "broad"
+     "main": "Howard University",
+     "p": 0.19
     },
     {
-     "name": "Spelman College",
-     "tier": "broad"
+     "main": "Spelman College",
+     "p": 0.17
     },
     {
-     "name": "Morehouse College",
-     "tier": "broad"
+     "main": "Morehouse College",
+     "p": 0.14
     },
     {
-     "name": "Tuskegee University",
-     "tier": "broad"
+     "main": "Tuskegee University",
+     "p": 0.12
     },
     {
-     "name": "Hampton University",
-     "tier": "medium"
+     "main": "Hampton University",
+     "p": 0.046
     },
     {
-     "name": "Fisk University",
-     "tier": "medium"
+     "main": "Fisk University",
+     "p": 0.041
     },
     {
-     "name": "Florida A&M",
-     "tier": "medium",
+     "main": "Florida A&M",
      "aliases": [
       "FAMU"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "North Carolina A&T",
-     "tier": "medium"
+     "main": "North Carolina A&T",
+     "p": 0.033
     },
     {
-     "name": "Xavier University of Louisiana",
-     "tier": "medium"
+     "main": "Xavier University of Louisiana",
+     "p": 0.029
     },
     {
-     "name": "Clark Atlanta University",
-     "tier": "medium"
+     "main": "Clark Atlanta University",
+     "p": 0.026
     },
     {
-     "name": "Lincoln University",
-     "tier": "niche"
+     "main": "Lincoln University",
+     "p": 0.0023
     },
     {
-     "name": "Cheyney University",
-     "tier": "niche"
+     "main": "Cheyney University",
+     "p": 0.002
     },
     {
-     "name": "Wilberforce University",
-     "tier": "niche"
+     "main": "Wilberforce University",
+     "p": 0.0017
     },
     {
-     "name": "Dillard University",
-     "tier": "niche"
+     "main": "Dillard University",
+     "p": 0.0015
     },
     {
-     "name": "Prairie View A&M",
-     "tier": "niche"
+     "main": "Prairie View A&M",
+     "p": 0.0013
     },
     {
-     "name": "Southern University",
-     "tier": "niche"
+     "main": "Southern University",
+     "p": 0.0012
     },
     {
-     "name": "Grambling State",
-     "tier": "niche"
+     "main": "Grambling State",
+     "p": 0.001
     },
     {
-     "name": "Jackson State University",
-     "tier": "niche"
+     "main": "Jackson State University",
+     "p": 0.00087
     },
     {
-     "name": "Tennessee State",
-     "tier": "niche"
+     "main": "Tennessee State",
+     "p": 0.00076
     },
     {
-     "name": "Bethune-Cookman",
-     "tier": "niche"
+     "main": "Bethune-Cookman",
+     "p": 0.00066
     },
     {
-     "name": "Morgan State",
-     "tier": "niche"
+     "main": "Morgan State",
+     "p": 0.00057
     },
     {
-     "name": "Shaw University",
-     "tier": "niche"
+     "main": "Shaw University",
+     "p": 0.0005
     },
     {
-     "name": "Claflin University",
-     "tier": "niche"
+     "main": "Claflin University",
+     "p": 0.00043
     },
     {
-     "name": "Tougaloo College",
-     "tier": "niche"
+     "main": "Tougaloo College",
+     "p": 0.00038
     },
     {
-     "name": "Meharry Medical College",
-     "tier": "niche"
+     "main": "Meharry Medical College",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -1220,96 +1220,96 @@
    "topic": "Jim Crow",
    "answers": [
     {
-     "name": "Segregation",
-     "tier": "broad"
+     "main": "Segregation",
+     "p": 0.17
     },
     {
-     "name": "Separate but equal",
-     "tier": "broad"
+     "main": "Separate but equal",
+     "p": 0.15
     },
     {
-     "name": "Plessy v. Ferguson",
-     "tier": "broad"
+     "main": "Plessy v. Ferguson",
+     "p": 0.13
     },
     {
-     "name": "Lynching",
-     "tier": "broad"
+     "main": "Lynching",
+     "p": 0.11
     },
     {
-     "name": "Poll tax",
-     "tier": "broad"
+     "main": "Poll tax",
+     "p": 0.094
     },
     {
-     "name": "Literacy tests",
-     "tier": "medium"
+     "main": "Literacy tests",
+     "p": 0.041
     },
     {
-     "name": "Grandfather clause",
-     "tier": "medium"
+     "main": "Grandfather clause",
+     "p": 0.037
     },
     {
-     "name": "White primary",
-     "tier": "medium"
+     "main": "White primary",
+     "p": 0.033
     },
     {
-     "name": "Sundown towns",
-     "tier": "medium"
+     "main": "Sundown towns",
+     "p": 0.029
     },
     {
-     "name": "Colored entrances",
-     "tier": "medium"
+     "main": "Colored entrances",
+     "p": 0.026
     },
     {
-     "name": "Segregated schools",
-     "tier": "medium"
+     "main": "Segregated schools",
+     "p": 0.023
     },
     {
-     "name": "Convict leasing",
-     "tier": "niche"
+     "main": "Convict leasing",
+     "p": 0.0021
     },
     {
-     "name": "Redlining",
-     "tier": "niche"
+     "main": "Redlining",
+     "p": 0.0018
     },
     {
-     "name": "Black Codes",
-     "tier": "niche"
+     "main": "Black Codes",
+     "p": 0.0016
     },
     {
-     "name": "Disenfranchisement",
-     "tier": "niche"
+     "main": "Disenfranchisement",
+     "p": 0.0014
     },
     {
-     "name": "Racial etiquette",
-     "tier": "niche"
+     "main": "Racial etiquette",
+     "p": 0.0012
     },
     {
-     "name": "Anti-miscegenation laws",
-     "tier": "niche"
+     "main": "Anti-miscegenation laws",
+     "p": 0.001
     },
     {
-     "name": "Debt peonage",
-     "tier": "niche"
+     "main": "Debt peonage",
+     "p": 0.00089
     },
     {
-     "name": "Green Book",
-     "tier": "niche"
+     "main": "Green Book",
+     "p": 0.00078
     },
     {
-     "name": "Restrictive covenants",
-     "tier": "niche"
+     "main": "Restrictive covenants",
+     "p": 0.00068
     },
     {
-     "name": "Williams v. Mississippi",
-     "tier": "niche"
+     "main": "Williams v. Mississippi",
+     "p": 0.00059
     },
     {
-     "name": "Cumming v. Board of Education",
-     "tier": "niche"
+     "main": "Cumming v. Board of Education",
+     "p": 0.00051
     },
     {
-     "name": "Atlanta race riot",
-     "tier": "niche"
+     "main": "Atlanta race riot",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -1323,88 +1323,88 @@
    "topic": "Jim Crow",
    "answers": [
     {
-     "name": "NAACP",
-     "tier": "broad"
+     "main": "NAACP",
+     "p": 0.19
     },
     {
-     "name": "Booker T. Washington",
-     "tier": "broad"
+     "main": "Booker T. Washington",
+     "p": 0.17
     },
     {
-     "name": "W.E.B. Du Bois",
-     "tier": "broad"
+     "main": "W.E.B. Du Bois",
+     "p": 0.14
     },
     {
-     "name": "Ida B. Wells",
-     "tier": "broad"
+     "main": "Ida B. Wells",
+     "p": 0.12
     },
     {
-     "name": "Niagara Movement",
-     "tier": "medium"
+     "main": "Niagara Movement",
+     "p": 0.046
     },
     {
-     "name": "Atlanta Compromise",
-     "tier": "medium"
+     "main": "Atlanta Compromise",
+     "p": 0.041
     },
     {
-     "name": "The Souls of Black Folk",
-     "tier": "medium"
+     "main": "The Souls of Black Folk",
+     "p": 0.037
     },
     {
-     "name": "Talented Tenth",
-     "tier": "medium"
+     "main": "Talented Tenth",
+     "p": 0.033
     },
     {
-     "name": "National Urban League",
-     "tier": "medium"
+     "main": "National Urban League",
+     "p": 0.029
     },
     {
-     "name": "Anti-lynching campaign",
-     "tier": "medium"
+     "main": "Anti-lynching campaign",
+     "p": 0.026
     },
     {
-     "name": "Southern Horrors",
-     "tier": "niche"
+     "main": "Southern Horrors",
+     "p": 0.0023
     },
     {
-     "name": "The Crisis",
-     "tier": "niche"
+     "main": "The Crisis",
+     "p": 0.002
     },
     {
-     "name": "Double consciousness",
-     "tier": "niche"
+     "main": "Double consciousness",
+     "p": 0.0018
     },
     {
-     "name": "Up from Slavery",
-     "tier": "niche"
+     "main": "Up from Slavery",
+     "p": 0.0015
     },
     {
-     "name": "Tuskegee Institute",
-     "tier": "niche"
+     "main": "Tuskegee Institute",
+     "p": 0.0013
     },
     {
-     "name": "National Association of Colored Women",
-     "tier": "niche"
+     "main": "National Association of Colored Women",
+     "p": 0.0012
     },
     {
-     "name": "Mary Church Terrell",
-     "tier": "niche"
+     "main": "Mary Church Terrell",
+     "p": 0.001
     },
     {
-     "name": "William Monroe Trotter",
-     "tier": "niche"
+     "main": "William Monroe Trotter",
+     "p": 0.00087
     },
     {
-     "name": "Afro-American League",
-     "tier": "niche"
+     "main": "Afro-American League",
+     "p": 0.00076
     },
     {
-     "name": "Black women's club movement",
-     "tier": "niche"
+     "main": "Black women's club movement",
+     "p": 0.00066
     },
     {
-     "name": "Universal Negro Improvement Association",
-     "tier": "niche"
+     "main": "Universal Negro Improvement Association",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -1418,92 +1418,92 @@
    "topic": "Great Migration",
    "answers": [
     {
-     "name": "Jobs in Northern factories",
-     "tier": "broad"
+     "main": "Jobs in Northern factories",
+     "p": 0.17
     },
     {
-     "name": "Escape Jim Crow",
-     "tier": "broad"
+     "main": "Escape Jim Crow",
+     "p": 0.15
     },
     {
-     "name": "Chicago",
-     "tier": "broad"
+     "main": "Chicago",
+     "p": 0.13
     },
     {
-     "name": "Harlem",
-     "tier": "broad"
+     "main": "Harlem",
+     "p": 0.11
     },
     {
-     "name": "Detroit",
-     "tier": "broad"
+     "main": "Detroit",
+     "p": 0.094
     },
     {
-     "name": "Lynching",
-     "tier": "medium"
+     "main": "Lynching",
+     "p": 0.041
     },
     {
-     "name": "Boll weevil",
-     "tier": "medium"
+     "main": "Boll weevil",
+     "p": 0.037
     },
     {
-     "name": "World War I labor shortage",
-     "tier": "medium"
+     "main": "World War I labor shortage",
+     "p": 0.033
     },
     {
-     "name": "Chicago Defender",
-     "tier": "medium"
+     "main": "Chicago Defender",
+     "p": 0.029
     },
     {
-     "name": "Black urban communities",
-     "tier": "medium"
+     "main": "Black urban communities",
+     "p": 0.026
     },
     {
-     "name": "Redlining",
-     "tier": "medium"
+     "main": "Redlining",
+     "p": 0.023
     },
     {
-     "name": "Second Great Migration",
-     "tier": "niche"
+     "main": "Second Great Migration",
+     "p": 0.0021
     },
     {
-     "name": "Red Summer of 1919",
-     "tier": "niche"
+     "main": "Red Summer of 1919",
+     "p": 0.0018
     },
     {
-     "name": "Chicago race riot of 1919",
-     "tier": "niche"
+     "main": "Chicago race riot of 1919",
+     "p": 0.0016
     },
     {
-     "name": "East St. Louis riot",
-     "tier": "niche"
+     "main": "East St. Louis riot",
+     "p": 0.0014
     },
     {
-     "name": "Tulsa race massacre",
-     "tier": "niche"
+     "main": "Tulsa race massacre",
+     "p": 0.0012
     },
     {
-     "name": "Kitchenette apartments",
-     "tier": "niche"
+     "main": "Kitchenette apartments",
+     "p": 0.001
     },
     {
-     "name": "Bronzeville",
-     "tier": "niche"
+     "main": "Bronzeville",
+     "p": 0.00089
     },
     {
-     "name": "The Warmth of Other Suns",
-     "tier": "niche"
+     "main": "The Warmth of Other Suns",
+     "p": 0.00078
     },
     {
-     "name": "Jacob Lawrence's Migration Series",
-     "tier": "niche"
+     "main": "Jacob Lawrence's Migration Series",
+     "p": 0.00068
     },
     {
-     "name": "Pullman porters",
-     "tier": "niche"
+     "main": "Pullman porters",
+     "p": 0.00059
     },
     {
-     "name": "Rise of Black political power in the North",
-     "tier": "niche"
+     "main": "Rise of Black political power in the North",
+     "p": 0.00051
     }
    ],
    "decoys": [
@@ -1517,108 +1517,108 @@
    "topic": "Harlem Renaissance",
    "answers": [
     {
-     "name": "Langston Hughes",
-     "tier": "broad"
+     "main": "Langston Hughes",
+     "p": 0.19
     },
     {
-     "name": "Zora Neale Hurston",
-     "tier": "broad"
+     "main": "Zora Neale Hurston",
+     "p": 0.16
     },
     {
-     "name": "Duke Ellington",
-     "tier": "broad"
+     "main": "Duke Ellington",
+     "p": 0.14
     },
     {
-     "name": "Louis Armstrong",
-     "tier": "broad"
+     "main": "Louis Armstrong",
+     "p": 0.12
     },
     {
-     "name": "Claude McKay",
-     "tier": "medium"
+     "main": "Claude McKay",
+     "p": 0.045
     },
     {
-     "name": "Countee Cullen",
-     "tier": "medium"
+     "main": "Countee Cullen",
+     "p": 0.04
     },
     {
-     "name": "Jean Toomer",
-     "tier": "medium"
+     "main": "Jean Toomer",
+     "p": 0.036
     },
     {
-     "name": "Augusta Savage",
-     "tier": "medium"
+     "main": "Augusta Savage",
+     "p": 0.032
     },
     {
-     "name": "Aaron Douglas",
-     "tier": "medium"
+     "main": "Aaron Douglas",
+     "p": 0.028
     },
     {
-     "name": "Bessie Smith",
-     "tier": "medium"
+     "main": "Bessie Smith",
+     "p": 0.025
     },
     {
-     "name": "Alain Locke",
-     "tier": "medium"
+     "main": "Alain Locke",
+     "p": 0.022
     },
     {
-     "name": "Nella Larsen",
-     "tier": "niche"
+     "main": "Nella Larsen",
+     "p": 0.0023
     },
     {
-     "name": "Jessie Fauset",
-     "tier": "niche"
+     "main": "Jessie Fauset",
+     "p": 0.002
     },
     {
-     "name": "Wallace Thurman",
-     "tier": "niche"
+     "main": "Wallace Thurman",
+     "p": 0.0017
     },
     {
-     "name": "Arna Bontemps",
-     "tier": "niche"
+     "main": "Arna Bontemps",
+     "p": 0.0015
     },
     {
-     "name": "James Weldon Johnson",
-     "tier": "niche"
+     "main": "James Weldon Johnson",
+     "p": 0.0013
     },
     {
-     "name": "Gwendolyn Bennett",
-     "tier": "niche"
+     "main": "Gwendolyn Bennett",
+     "p": 0.0011
     },
     {
-     "name": "Richmond Barthé",
-     "tier": "niche"
+     "main": "Richmond Barthé",
+     "p": 0.00098
     },
     {
-     "name": "Palmer Hayden",
-     "tier": "niche"
+     "main": "Palmer Hayden",
+     "p": 0.00085
     },
     {
-     "name": "Archibald Motley",
-     "tier": "niche"
+     "main": "Archibald Motley",
+     "p": 0.00074
     },
     {
-     "name": "Josephine Baker",
-     "tier": "niche"
+     "main": "Josephine Baker",
+     "p": 0.00064
     },
     {
-     "name": "Ethel Waters",
-     "tier": "niche"
+     "main": "Ethel Waters",
+     "p": 0.00056
     },
     {
-     "name": "Paul Robeson",
-     "tier": "niche"
+     "main": "Paul Robeson",
+     "p": 0.00049
     },
     {
-     "name": "Florence Mills",
-     "tier": "niche"
+     "main": "Florence Mills",
+     "p": 0.00042
     },
     {
-     "name": "A'Lelia Walker",
-     "tier": "niche"
+     "main": "A'Lelia Walker",
+     "p": 0.00037
     },
     {
-     "name": "Lois Mailou Jones",
-     "tier": "niche"
+     "main": "Lois Mailou Jones",
+     "p": 0.00032
     }
    ],
    "decoys": [
@@ -1632,92 +1632,92 @@
    "topic": "Harlem Renaissance",
    "answers": [
     {
-     "name": "The Negro Speaks of Rivers",
-     "tier": "broad"
+     "main": "The Negro Speaks of Rivers",
+     "p": 0.19
     },
     {
-     "name": "Their Eyes Were Watching God",
-     "tier": "broad"
+     "main": "Their Eyes Were Watching God",
+     "p": 0.17
     },
     {
-     "name": "Harlem",
-     "tier": "broad"
+     "main": "Harlem",
+     "p": 0.14
     },
     {
-     "name": "The New Negro",
-     "tier": "broad"
+     "main": "The New Negro",
+     "p": 0.12
     },
     {
-     "name": "Cane",
-     "tier": "medium"
+     "main": "Cane",
+     "p": 0.046
     },
     {
-     "name": "If We Must Die",
-     "tier": "medium"
+     "main": "If We Must Die",
+     "p": 0.041
     },
     {
-     "name": "Mother to Son",
-     "tier": "medium"
+     "main": "Mother to Son",
+     "p": 0.037
     },
     {
-     "name": "Passing",
-     "tier": "medium"
+     "main": "Passing",
+     "p": 0.033
     },
     {
-     "name": "Quicksand",
-     "tier": "medium"
+     "main": "Quicksand",
+     "p": 0.029
     },
     {
-     "name": "I, Too",
-     "tier": "medium"
+     "main": "I, Too",
+     "p": 0.026
     },
     {
-     "name": "Home to Harlem",
-     "tier": "niche"
+     "main": "Home to Harlem",
+     "p": 0.0023
     },
     {
-     "name": "The Weary Blues",
-     "tier": "niche"
+     "main": "The Weary Blues",
+     "p": 0.002
     },
     {
-     "name": "Heritage",
-     "tier": "niche"
+     "main": "Heritage",
+     "p": 0.0018
     },
     {
-     "name": "Yet Do I Marvel",
-     "tier": "niche"
+     "main": "Yet Do I Marvel",
+     "p": 0.0015
     },
     {
-     "name": "The Blacker the Berry",
-     "tier": "niche"
+     "main": "The Blacker the Berry",
+     "p": 0.0013
     },
     {
-     "name": "Infants of the Spring",
-     "tier": "niche"
+     "main": "Infants of the Spring",
+     "p": 0.0012
     },
     {
-     "name": "Fire!!",
-     "tier": "niche"
+     "main": "Fire!!",
+     "p": 0.001
     },
     {
-     "name": "The Book of American Negro Poetry",
-     "tier": "niche"
+     "main": "The Book of American Negro Poetry",
+     "p": 0.00087
     },
     {
-     "name": "Gamin",
-     "tier": "niche"
+     "main": "Gamin",
+     "p": 0.00076
     },
     {
-     "name": "Aspects of Negro Life",
-     "tier": "niche"
+     "main": "Aspects of Negro Life",
+     "p": 0.00066
     },
     {
-     "name": "Lift Every Voice and Sing",
-     "tier": "niche"
+     "main": "Lift Every Voice and Sing",
+     "p": 0.00057
     },
     {
-     "name": "God's Trombones",
-     "tier": "niche"
+     "main": "God's Trombones",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -1731,114 +1731,114 @@
    "topic": "Arts and Culture",
    "answers": [
     {
-     "name": "Jazz",
-     "tier": "broad"
+     "main": "Jazz",
+     "p": 0.17
     },
     {
-     "name": "Blues",
-     "tier": "broad"
+     "main": "Blues",
+     "p": 0.15
     },
     {
-     "name": "Hip-hop",
-     "tier": "broad",
+     "main": "Hip-hop",
      "aliases": [
       "hip hop"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Gospel",
-     "tier": "broad"
+     "main": "Gospel",
+     "p": 0.11
     },
     {
-     "name": "R&B",
-     "tier": "broad",
+     "main": "R&B",
      "aliases": [
       "rhythm and blues"
-     ]
+     ],
+     "p": 0.094
     },
     {
-     "name": "Spirituals",
-     "tier": "medium"
+     "main": "Spirituals",
+     "p": 0.041
     },
     {
-     "name": "Soul",
-     "tier": "medium"
+     "main": "Soul",
+     "p": 0.037
     },
     {
-     "name": "Funk",
-     "tier": "medium"
+     "main": "Funk",
+     "p": 0.033
     },
     {
-     "name": "Ragtime",
-     "tier": "medium"
+     "main": "Ragtime",
+     "p": 0.029
     },
     {
-     "name": "Rock and roll",
-     "tier": "medium"
+     "main": "Rock and roll",
+     "p": 0.026
     },
     {
-     "name": "Motown",
-     "tier": "medium"
+     "main": "Motown",
+     "p": 0.023
     },
     {
-     "name": "Bebop",
-     "tier": "niche"
+     "main": "Bebop",
+     "p": 0.0021
     },
     {
-     "name": "Work songs",
-     "tier": "niche"
+     "main": "Work songs",
+     "p": 0.0018
     },
     {
-     "name": "Ring shout",
-     "tier": "niche"
+     "main": "Ring shout",
+     "p": 0.0016
     },
     {
-     "name": "Go-go",
-     "tier": "niche"
+     "main": "Go-go",
+     "p": 0.0014
     },
     {
-     "name": "House music",
-     "tier": "niche"
+     "main": "House music",
+     "p": 0.0012
     },
     {
-     "name": "Techno",
-     "tier": "niche"
+     "main": "Techno",
+     "p": 0.001
     },
     {
-     "name": "Disco",
-     "tier": "niche"
+     "main": "Disco",
+     "p": 0.00089
     },
     {
-     "name": "Neo-soul",
-     "tier": "niche"
+     "main": "Neo-soul",
+     "p": 0.00078
     },
     {
-     "name": "Doo-wop",
-     "tier": "niche"
+     "main": "Doo-wop",
+     "p": 0.00067
     },
     {
-     "name": "Zydeco",
-     "tier": "niche"
+     "main": "Zydeco",
+     "p": 0.00059
     },
     {
-     "name": "Trap",
-     "tier": "niche"
+     "main": "Trap",
+     "p": 0.00051
     },
     {
-     "name": "Drill",
-     "tier": "niche"
+     "main": "Drill",
+     "p": 0.00044
     },
     {
-     "name": "Crunk",
-     "tier": "niche"
+     "main": "Crunk",
+     "p": 0.00039
     },
     {
-     "name": "Afrobeat",
-     "tier": "niche"
+     "main": "Afrobeat",
+     "p": 0.00034
     },
     {
-     "name": "Boogie-woogie",
-     "tier": "niche"
+     "main": "Boogie-woogie",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1852,119 +1852,119 @@
    "topic": "Arts and Culture",
    "answers": [
     {
-     "name": "Louis Armstrong",
-     "tier": "broad"
+     "main": "Louis Armstrong",
+     "p": 0.17
     },
     {
-     "name": "Aretha Franklin",
-     "tier": "broad"
+     "main": "Aretha Franklin",
+     "p": 0.14
     },
     {
-     "name": "Michael Jackson",
-     "tier": "broad"
+     "main": "Michael Jackson",
+     "p": 0.12
     },
     {
-     "name": "Duke Ellington",
-     "tier": "broad"
+     "main": "Duke Ellington",
+     "p": 0.11
     },
     {
-     "name": "Beyoncé",
-     "tier": "broad",
+     "main": "Beyoncé",
      "aliases": [
       "Beyonce"
-     ]
+     ],
+     "p": 0.091
     },
     {
-     "name": "Billie Holiday",
-     "tier": "medium"
+     "main": "Billie Holiday",
+     "p": 0.04
     },
     {
-     "name": "Ella Fitzgerald",
-     "tier": "medium"
+     "main": "Ella Fitzgerald",
+     "p": 0.036
     },
     {
-     "name": "Ray Charles",
-     "tier": "medium"
+     "main": "Ray Charles",
+     "p": 0.032
     },
     {
-     "name": "Stevie Wonder",
-     "tier": "medium"
+     "main": "Stevie Wonder",
+     "p": 0.028
     },
     {
-     "name": "James Brown",
-     "tier": "medium"
+     "main": "James Brown",
+     "p": 0.025
     },
     {
-     "name": "Nina Simone",
-     "tier": "medium"
+     "main": "Nina Simone",
+     "p": 0.022
     },
     {
-     "name": "Chuck Berry",
-     "tier": "medium"
+     "main": "Chuck Berry",
+     "p": 0.02
     },
     {
-     "name": "Bessie Smith",
-     "tier": "niche"
+     "main": "Bessie Smith",
+     "p": 0.002
     },
     {
-     "name": "Ma Rainey",
-     "tier": "niche"
+     "main": "Ma Rainey",
+     "p": 0.0017
     },
     {
-     "name": "Robert Johnson",
-     "tier": "niche"
+     "main": "Robert Johnson",
+     "p": 0.0015
     },
     {
-     "name": "Charlie Parker",
-     "tier": "niche"
+     "main": "Charlie Parker",
+     "p": 0.0013
     },
     {
-     "name": "Miles Davis",
-     "tier": "niche"
+     "main": "Miles Davis",
+     "p": 0.0011
     },
     {
-     "name": "John Coltrane",
-     "tier": "niche"
+     "main": "John Coltrane",
+     "p": 0.001
     },
     {
-     "name": "Thelonious Monk",
-     "tier": "niche"
+     "main": "Thelonious Monk",
+     "p": 0.00087
     },
     {
-     "name": "Mahalia Jackson",
-     "tier": "niche"
+     "main": "Mahalia Jackson",
+     "p": 0.00076
     },
     {
-     "name": "Scott Joplin",
-     "tier": "niche"
+     "main": "Scott Joplin",
+     "p": 0.00066
     },
     {
-     "name": "Little Richard",
-     "tier": "niche"
+     "main": "Little Richard",
+     "p": 0.00057
     },
     {
-     "name": "Marvin Gaye",
-     "tier": "niche"
+     "main": "Marvin Gaye",
+     "p": 0.0005
     },
     {
-     "name": "Sister Rosetta Tharpe",
-     "tier": "niche"
+     "main": "Sister Rosetta Tharpe",
+     "p": 0.00043
     },
     {
-     "name": "DJ Kool Herc",
-     "tier": "niche"
+     "main": "DJ Kool Herc",
+     "p": 0.00038
     },
     {
-     "name": "Grandmaster Flash",
-     "tier": "niche"
+     "main": "Grandmaster Flash",
+     "p": 0.00033
     },
     {
-     "name": "Kendrick Lamar",
-     "tier": "niche"
+     "main": "Kendrick Lamar",
+     "p": 0.00029
     },
     {
-     "name": "Prince",
-     "tier": "niche"
+     "main": "Prince",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -1978,89 +1978,89 @@
    "topic": "Civil Rights Movement",
    "answers": [
     {
-     "name": "NAACP",
-     "tier": "broad"
+     "main": "NAACP",
+     "p": 0.2
     },
     {
-     "name": "SCLC",
-     "tier": "broad",
+     "main": "SCLC",
      "aliases": [
       "Southern Christian Leadership Conference"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "SNCC",
-     "tier": "broad",
+     "main": "SNCC",
      "aliases": [
       "Student Nonviolent Coordinating Committee"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "CORE",
-     "tier": "broad",
+     "main": "CORE",
      "aliases": [
       "Congress of Racial Equality"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "National Urban League",
-     "tier": "medium"
+     "main": "National Urban League",
+     "p": 0.048
     },
     {
-     "name": "Black Panther Party",
-     "tier": "medium"
+     "main": "Black Panther Party",
+     "p": 0.043
     },
     {
-     "name": "Nation of Islam",
-     "tier": "medium"
+     "main": "Nation of Islam",
+     "p": 0.038
     },
     {
-     "name": "Montgomery Improvement Association",
-     "tier": "medium"
+     "main": "Montgomery Improvement Association",
+     "p": 0.034
     },
     {
-     "name": "NAACP Legal Defense Fund",
-     "tier": "medium"
+     "main": "NAACP Legal Defense Fund",
+     "p": 0.03
     },
     {
-     "name": "Mississippi Freedom Democratic Party",
-     "tier": "niche"
+     "main": "Mississippi Freedom Democratic Party",
+     "p": 0.0024
     },
     {
-     "name": "Council of Federated Organizations",
-     "tier": "niche"
+     "main": "Council of Federated Organizations",
+     "p": 0.0021
     },
     {
-     "name": "Women's Political Council",
-     "tier": "niche"
+     "main": "Women's Political Council",
+     "p": 0.0018
     },
     {
-     "name": "National Council of Negro Women",
-     "tier": "niche"
+     "main": "National Council of Negro Women",
+     "p": 0.0016
     },
     {
-     "name": "Deacons for Defense and Justice",
-     "tier": "niche"
+     "main": "Deacons for Defense and Justice",
+     "p": 0.0014
     },
     {
-     "name": "Organization of Afro-American Unity",
-     "tier": "niche"
+     "main": "Organization of Afro-American Unity",
+     "p": 0.0012
     },
     {
-     "name": "Combahee River Collective",
-     "tier": "niche"
+     "main": "Combahee River Collective",
+     "p": 0.001
     },
     {
-     "name": "Black Lives Matter",
-     "tier": "niche"
+     "main": "Black Lives Matter",
+     "p": 0.0009
     },
     {
-     "name": "Brotherhood of Sleeping Car Porters",
-     "tier": "niche"
+     "main": "Brotherhood of Sleeping Car Porters",
+     "p": 0.00078
     },
     {
-     "name": "Highlander Folk School",
-     "tier": "niche"
+     "main": "Highlander Folk School",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -2074,114 +2074,114 @@
    "topic": "Civil Rights Movement",
    "answers": [
     {
-     "name": "Martin Luther King Jr.",
-     "tier": "broad",
+     "main": "Martin Luther King Jr.",
      "aliases": [
       "MLK"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Rosa Parks",
-     "tier": "broad"
+     "main": "Rosa Parks",
+     "p": 0.15
     },
     {
-     "name": "Malcolm X",
-     "tier": "broad"
+     "main": "Malcolm X",
+     "p": 0.13
     },
     {
-     "name": "John Lewis",
-     "tier": "broad"
+     "main": "John Lewis",
+     "p": 0.11
     },
     {
-     "name": "Thurgood Marshall",
-     "tier": "broad"
+     "main": "Thurgood Marshall",
+     "p": 0.094
     },
     {
-     "name": "Ella Baker",
-     "tier": "medium"
+     "main": "Ella Baker",
+     "p": 0.041
     },
     {
-     "name": "Fannie Lou Hamer",
-     "tier": "medium"
+     "main": "Fannie Lou Hamer",
+     "p": 0.037
     },
     {
-     "name": "Medgar Evers",
-     "tier": "medium"
+     "main": "Medgar Evers",
+     "p": 0.033
     },
     {
-     "name": "Bayard Rustin",
-     "tier": "medium"
+     "main": "Bayard Rustin",
+     "p": 0.029
     },
     {
-     "name": "A. Philip Randolph",
-     "tier": "medium"
+     "main": "A. Philip Randolph",
+     "p": 0.026
     },
     {
-     "name": "Diane Nash",
-     "tier": "medium"
+     "main": "Diane Nash",
+     "p": 0.023
     },
     {
-     "name": "Ralph Abernathy",
-     "tier": "niche"
+     "main": "Ralph Abernathy",
+     "p": 0.0021
     },
     {
-     "name": "Fred Shuttlesworth",
-     "tier": "niche"
+     "main": "Fred Shuttlesworth",
+     "p": 0.0018
     },
     {
-     "name": "Septima Clark",
-     "tier": "niche"
+     "main": "Septima Clark",
+     "p": 0.0016
     },
     {
-     "name": "Jo Ann Robinson",
-     "tier": "niche"
+     "main": "Jo Ann Robinson",
+     "p": 0.0014
     },
     {
-     "name": "Stokely Carmichael",
-     "tier": "niche",
+     "main": "Stokely Carmichael",
      "aliases": [
       "Kwame Ture"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "James Farmer",
-     "tier": "niche"
+     "main": "James Farmer",
+     "p": 0.001
     },
     {
-     "name": "Roy Wilkins",
-     "tier": "niche"
+     "main": "Roy Wilkins",
+     "p": 0.00089
     },
     {
-     "name": "Whitney Young",
-     "tier": "niche"
+     "main": "Whitney Young",
+     "p": 0.00078
     },
     {
-     "name": "Dorothy Height",
-     "tier": "niche"
+     "main": "Dorothy Height",
+     "p": 0.00067
     },
     {
-     "name": "Daisy Bates",
-     "tier": "niche"
+     "main": "Daisy Bates",
+     "p": 0.00059
     },
     {
-     "name": "Bob Moses",
-     "tier": "niche"
+     "main": "Bob Moses",
+     "p": 0.00051
     },
     {
-     "name": "Claudette Colvin",
-     "tier": "niche"
+     "main": "Claudette Colvin",
+     "p": 0.00044
     },
     {
-     "name": "Andrew Young",
-     "tier": "niche"
+     "main": "Andrew Young",
+     "p": 0.00039
     },
     {
-     "name": "James Bevel",
-     "tier": "niche"
+     "main": "James Bevel",
+     "p": 0.00034
     },
     {
-     "name": "Pauli Murray",
-     "tier": "niche"
+     "main": "Pauli Murray",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2195,99 +2195,99 @@
    "topic": "Civil Rights Movement",
    "answers": [
     {
-     "name": "Nonviolence",
-     "tier": "broad",
+     "main": "Nonviolence",
      "aliases": [
       "nonviolent resistance"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Boycotts",
-     "tier": "broad"
+     "main": "Boycotts",
+     "p": 0.15
     },
     {
-     "name": "Sit-ins",
-     "tier": "broad"
+     "main": "Sit-ins",
+     "p": 0.13
     },
     {
-     "name": "Marches",
-     "tier": "broad"
+     "main": "Marches",
+     "p": 0.11
     },
     {
-     "name": "Voter registration",
-     "tier": "broad"
+     "main": "Voter registration",
+     "p": 0.094
     },
     {
-     "name": "Freedom Rides",
-     "tier": "medium"
+     "main": "Freedom Rides",
+     "p": 0.041
     },
     {
-     "name": "Civil disobedience",
-     "tier": "medium"
+     "main": "Civil disobedience",
+     "p": 0.037
     },
     {
-     "name": "Litigation",
-     "tier": "medium"
+     "main": "Litigation",
+     "p": 0.033
     },
     {
-     "name": "Mass meetings",
-     "tier": "medium"
+     "main": "Mass meetings",
+     "p": 0.029
     },
     {
-     "name": "Freedom songs",
-     "tier": "medium"
+     "main": "Freedom songs",
+     "p": 0.026
     },
     {
-     "name": "Jail, no bail",
-     "tier": "medium"
+     "main": "Jail, no bail",
+     "p": 0.023
     },
     {
-     "name": "Freedom Schools",
-     "tier": "niche"
+     "main": "Freedom Schools",
+     "p": 0.0021
     },
     {
-     "name": "Kneel-ins",
-     "tier": "niche"
+     "main": "Kneel-ins",
+     "p": 0.0018
     },
     {
-     "name": "Wade-ins",
-     "tier": "niche"
+     "main": "Wade-ins",
+     "p": 0.0016
     },
     {
-     "name": "Economic pressure",
-     "tier": "niche"
+     "main": "Economic pressure",
+     "p": 0.0014
     },
     {
-     "name": "Media strategy",
-     "tier": "niche"
+     "main": "Media strategy",
+     "p": 0.0012
     },
     {
-     "name": "Direct action",
-     "tier": "niche"
+     "main": "Direct action",
+     "p": 0.001
     },
     {
-     "name": "Children's Crusade",
-     "tier": "niche"
+     "main": "Children's Crusade",
+     "p": 0.00089
     },
     {
-     "name": "Citizenship schools",
-     "tier": "niche"
+     "main": "Citizenship schools",
+     "p": 0.00078
     },
     {
-     "name": "Armed self-defense",
-     "tier": "niche"
+     "main": "Armed self-defense",
+     "p": 0.00068
     },
     {
-     "name": "Freedom Summer",
-     "tier": "niche"
+     "main": "Freedom Summer",
+     "p": 0.00059
     },
     {
-     "name": "Black Power",
-     "tier": "niche"
+     "main": "Black Power",
+     "p": 0.00051
     },
     {
-     "name": "Mass incarceration protests",
-     "tier": "niche"
+     "main": "Mass incarceration protests",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -2301,92 +2301,92 @@
    "topic": "Civil Rights Movement",
    "answers": [
     {
-     "name": "Montgomery Bus Boycott",
-     "tier": "broad"
+     "main": "Montgomery Bus Boycott",
+     "p": 0.19
     },
     {
-     "name": "March on Washington",
-     "tier": "broad"
+     "main": "March on Washington",
+     "p": 0.17
     },
     {
-     "name": "Brown v. Board of Education",
-     "tier": "broad"
+     "main": "Brown v. Board of Education",
+     "p": 0.14
     },
     {
-     "name": "Selma to Montgomery march",
-     "tier": "broad"
+     "main": "Selma to Montgomery march",
+     "p": 0.12
     },
     {
-     "name": "Little Rock Nine",
-     "tier": "medium"
+     "main": "Little Rock Nine",
+     "p": 0.046
     },
     {
-     "name": "Greensboro sit-ins",
-     "tier": "medium"
+     "main": "Greensboro sit-ins",
+     "p": 0.041
     },
     {
-     "name": "Birmingham campaign",
-     "tier": "medium"
+     "main": "Birmingham campaign",
+     "p": 0.037
     },
     {
-     "name": "Freedom Summer",
-     "tier": "medium"
+     "main": "Freedom Summer",
+     "p": 0.033
     },
     {
-     "name": "Emmett Till's murder",
-     "tier": "medium"
+     "main": "Emmett Till's murder",
+     "p": 0.029
     },
     {
-     "name": "Bloody Sunday",
-     "tier": "medium"
+     "main": "Bloody Sunday",
+     "p": 0.026
     },
     {
-     "name": "Albany Movement",
-     "tier": "niche"
+     "main": "Albany Movement",
+     "p": 0.0023
     },
     {
-     "name": "Ole Miss integration",
-     "tier": "niche"
+     "main": "Ole Miss integration",
+     "p": 0.002
     },
     {
-     "name": "16th Street Baptist Church bombing",
-     "tier": "niche"
+     "main": "16th Street Baptist Church bombing",
+     "p": 0.0018
     },
     {
-     "name": "Mississippi Freedom Summer murders",
-     "tier": "niche"
+     "main": "Mississippi Freedom Summer murders",
+     "p": 0.0015
     },
     {
-     "name": "Orangeburg massacre",
-     "tier": "niche"
+     "main": "Orangeburg massacre",
+     "p": 0.0013
     },
     {
-     "name": "Memphis sanitation strike",
-     "tier": "niche"
+     "main": "Memphis sanitation strike",
+     "p": 0.0012
     },
     {
-     "name": "Assassination of Medgar Evers",
-     "tier": "niche"
+     "main": "Assassination of Medgar Evers",
+     "p": 0.001
     },
     {
-     "name": "Nashville sit-ins",
-     "tier": "niche"
+     "main": "Nashville sit-ins",
+     "p": 0.00087
     },
     {
-     "name": "Poor People's Campaign",
-     "tier": "niche"
+     "main": "Poor People's Campaign",
+     "p": 0.00076
     },
     {
-     "name": "Watts uprising",
-     "tier": "niche"
+     "main": "Watts uprising",
+     "p": 0.00066
     },
     {
-     "name": "Detroit 1967",
-     "tier": "niche"
+     "main": "Detroit 1967",
+     "p": 0.00057
     },
     {
-     "name": "Stand in the Schoolhouse Door",
-     "tier": "niche"
+     "main": "Stand in the Schoolhouse Door",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -2400,103 +2400,103 @@
    "topic": "Black Power",
    "answers": [
     {
-     "name": "Black Power",
-     "tier": "broad"
+     "main": "Black Power",
+     "p": 0.19
     },
     {
-     "name": "Malcolm X",
-     "tier": "broad"
+     "main": "Malcolm X",
+     "p": 0.17
     },
     {
-     "name": "Black Panther Party",
-     "tier": "broad"
+     "main": "Black Panther Party",
+     "p": 0.14
     },
     {
-     "name": "Black is beautiful",
-     "tier": "broad"
+     "main": "Black is beautiful",
+     "p": 0.12
     },
     {
-     "name": "Stokely Carmichael",
-     "tier": "medium",
+     "main": "Stokely Carmichael",
      "aliases": [
       "Kwame Ture"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Huey P. Newton",
-     "tier": "medium"
+     "main": "Huey P. Newton",
+     "p": 0.041
     },
     {
-     "name": "Bobby Seale",
-     "tier": "medium"
+     "main": "Bobby Seale",
+     "p": 0.037
     },
     {
-     "name": "Angela Davis",
-     "tier": "medium"
+     "main": "Angela Davis",
+     "p": 0.033
     },
     {
-     "name": "Self-determination",
-     "tier": "medium"
+     "main": "Self-determination",
+     "p": 0.029
     },
     {
-     "name": "Free Breakfast for Children program",
-     "tier": "medium"
+     "main": "Free Breakfast for Children program",
+     "p": 0.026
     },
     {
-     "name": "Ten-Point Program",
-     "tier": "niche"
+     "main": "Ten-Point Program",
+     "p": 0.0023
     },
     {
-     "name": "Black Arts Movement",
-     "tier": "niche"
+     "main": "Black Arts Movement",
+     "p": 0.002
     },
     {
-     "name": "Amiri Baraka",
-     "tier": "niche"
+     "main": "Amiri Baraka",
+     "p": 0.0017
     },
     {
-     "name": "Kathleen Cleaver",
-     "tier": "niche"
+     "main": "Kathleen Cleaver",
+     "p": 0.0015
     },
     {
-     "name": "Fred Hampton",
-     "tier": "niche"
+     "main": "Fred Hampton",
+     "p": 0.0013
     },
     {
-     "name": "H. Rap Brown",
-     "tier": "niche"
+     "main": "H. Rap Brown",
+     "p": 0.0012
     },
     {
-     "name": "Assata Shakur",
-     "tier": "niche"
+     "main": "Assata Shakur",
+     "p": 0.001
     },
     {
-     "name": "Elaine Brown",
-     "tier": "niche"
+     "main": "Elaine Brown",
+     "p": 0.00087
     },
     {
-     "name": "Pan-Africanism",
-     "tier": "niche"
+     "main": "Pan-Africanism",
+     "p": 0.00076
     },
     {
-     "name": "Afrocentricity",
-     "tier": "niche"
+     "main": "Afrocentricity",
+     "p": 0.00066
     },
     {
-     "name": "Black nationalism",
-     "tier": "niche"
+     "main": "Black nationalism",
+     "p": 0.00057
     },
     {
-     "name": "1968 Olympics Black Power salute",
-     "tier": "niche"
+     "main": "1968 Olympics Black Power salute",
+     "p": 0.0005
     },
     {
-     "name": "COINTELPRO",
-     "tier": "niche"
+     "main": "COINTELPRO",
+     "p": 0.00043
     },
     {
-     "name": "Republic of New Afrika",
-     "tier": "niche"
+     "main": "Republic of New Afrika",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -2510,111 +2510,111 @@
    "topic": "Diaspora",
    "answers": [
     {
-     "name": "Marcus Garvey",
-     "tier": "broad",
+     "main": "Marcus Garvey",
      "aliases": [
       "Garvey"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "W.E.B. Du Bois",
-     "tier": "broad"
+     "main": "W.E.B. Du Bois",
+     "p": 0.17
     },
     {
-     "name": "Kwame Nkrumah",
-     "tier": "broad",
+     "main": "Kwame Nkrumah",
      "aliases": [
       "Nkrumah"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Nelson Mandela",
-     "tier": "broad"
+     "main": "Nelson Mandela",
+     "p": 0.13
     },
     {
-     "name": "Frantz Fanon",
-     "tier": "medium",
+     "main": "Frantz Fanon",
      "aliases": [
       "Fanon"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Aimé Césaire",
-     "tier": "medium",
+     "main": "Aimé Césaire",
      "aliases": [
       "Aime Cesaire"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Léopold Senghor",
-     "tier": "medium",
+     "main": "Léopold Senghor",
      "aliases": [
       "Senghor"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Patrice Lumumba",
-     "tier": "medium"
+     "main": "Patrice Lumumba",
+     "p": 0.034
     },
     {
-     "name": "Malcolm X",
-     "tier": "medium"
+     "main": "Malcolm X",
+     "p": 0.03
     },
     {
-     "name": "Edward Wilmot Blyden",
-     "tier": "niche"
+     "main": "Edward Wilmot Blyden",
+     "p": 0.0024
     },
     {
-     "name": "Paul Cuffe",
-     "tier": "niche"
+     "main": "Paul Cuffe",
+     "p": 0.0021
     },
     {
-     "name": "Martin Delany",
-     "tier": "niche"
+     "main": "Martin Delany",
+     "p": 0.0018
     },
     {
-     "name": "Henry Sylvester Williams",
-     "tier": "niche"
+     "main": "Henry Sylvester Williams",
+     "p": 0.0016
     },
     {
-     "name": "George Padmore",
-     "tier": "niche"
+     "main": "George Padmore",
+     "p": 0.0014
     },
     {
-     "name": "C.L.R. James",
-     "tier": "niche"
+     "main": "C.L.R. James",
+     "p": 0.0012
     },
     {
-     "name": "Amy Jacques Garvey",
-     "tier": "niche"
+     "main": "Amy Jacques Garvey",
+     "p": 0.001
     },
     {
-     "name": "Walter Rodney",
-     "tier": "niche"
+     "main": "Walter Rodney",
+     "p": 0.0009
     },
     {
-     "name": "Steve Biko",
-     "tier": "niche"
+     "main": "Steve Biko",
+     "p": 0.00078
     },
     {
-     "name": "Thomas Sankara",
-     "tier": "niche"
+     "main": "Thomas Sankara",
+     "p": 0.00068
     },
     {
-     "name": "Julius Nyerere",
-     "tier": "niche"
+     "main": "Julius Nyerere",
+     "p": 0.00059
     },
     {
-     "name": "Sékou Touré",
-     "tier": "niche"
+     "main": "Sékou Touré",
+     "p": 0.00052
     },
     {
-     "name": "Claudia Jones",
-     "tier": "niche"
+     "main": "Claudia Jones",
+     "p": 0.00045
     },
     {
-     "name": "Arturo Schomburg",
-     "tier": "niche"
+     "main": "Arturo Schomburg",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -2628,104 +2628,104 @@
    "topic": "Literature",
    "answers": [
     {
-     "name": "Maya Angelou",
-     "tier": "broad"
+     "main": "Maya Angelou",
+     "p": 0.19
     },
     {
-     "name": "Toni Morrison",
-     "tier": "broad"
+     "main": "Toni Morrison",
+     "p": 0.17
     },
     {
-     "name": "Zora Neale Hurston",
-     "tier": "broad"
+     "main": "Zora Neale Hurston",
+     "p": 0.14
     },
     {
-     "name": "Alice Walker",
-     "tier": "broad"
+     "main": "Alice Walker",
+     "p": 0.12
     },
     {
-     "name": "bell hooks",
-     "tier": "medium"
+     "main": "bell hooks",
+     "p": 0.046
     },
     {
-     "name": "Audre Lorde",
-     "tier": "medium"
+     "main": "Audre Lorde",
+     "p": 0.041
     },
     {
-     "name": "Lorraine Hansberry",
-     "tier": "medium"
+     "main": "Lorraine Hansberry",
+     "p": 0.037
     },
     {
-     "name": "Gwendolyn Brooks",
-     "tier": "medium"
+     "main": "Gwendolyn Brooks",
+     "p": 0.033
     },
     {
-     "name": "Octavia Butler",
-     "tier": "medium"
+     "main": "Octavia Butler",
+     "p": 0.029
     },
     {
-     "name": "Angela Davis",
-     "tier": "medium"
+     "main": "Angela Davis",
+     "p": 0.026
     },
     {
-     "name": "Anna Julia Cooper",
-     "tier": "niche"
+     "main": "Anna Julia Cooper",
+     "p": 0.0023
     },
     {
-     "name": "Kimberlé Crenshaw",
-     "tier": "niche"
+     "main": "Kimberlé Crenshaw",
+     "p": 0.002
     },
     {
-     "name": "Patricia Hill Collins",
-     "tier": "niche"
+     "main": "Patricia Hill Collins",
+     "p": 0.0017
     },
     {
-     "name": "June Jordan",
-     "tier": "niche"
+     "main": "June Jordan",
+     "p": 0.0015
     },
     {
-     "name": "Nikki Giovanni",
-     "tier": "niche"
+     "main": "Nikki Giovanni",
+     "p": 0.0013
     },
     {
-     "name": "Sonia Sanchez",
-     "tier": "niche"
+     "main": "Sonia Sanchez",
+     "p": 0.0012
     },
     {
-     "name": "Ntozake Shange",
-     "tier": "niche"
+     "main": "Ntozake Shange",
+     "p": 0.001
     },
     {
-     "name": "Jamaica Kincaid",
-     "tier": "niche"
+     "main": "Jamaica Kincaid",
+     "p": 0.00087
     },
     {
-     "name": "Paule Marshall",
-     "tier": "niche"
+     "main": "Paule Marshall",
+     "p": 0.00076
     },
     {
-     "name": "Lucille Clifton",
-     "tier": "niche"
+     "main": "Lucille Clifton",
+     "p": 0.00066
     },
     {
-     "name": "Rita Dove",
-     "tier": "niche"
+     "main": "Rita Dove",
+     "p": 0.00057
     },
     {
-     "name": "Jesmyn Ward",
-     "tier": "niche"
+     "main": "Jesmyn Ward",
+     "p": 0.0005
     },
     {
-     "name": "Isabel Wilkerson",
-     "tier": "niche"
+     "main": "Isabel Wilkerson",
+     "p": 0.00043
     },
     {
-     "name": "Claudia Rankine",
-     "tier": "niche"
+     "main": "Claudia Rankine",
+     "p": 0.00038
     },
     {
-     "name": "Frances Ellen Watkins Harper",
-     "tier": "niche"
+     "main": "Frances Ellen Watkins Harper",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -2739,104 +2739,104 @@
    "topic": "Literature",
    "answers": [
     {
-     "name": "James Baldwin",
-     "tier": "broad"
+     "main": "James Baldwin",
+     "p": 0.18
     },
     {
-     "name": "Langston Hughes",
-     "tier": "broad"
+     "main": "Langston Hughes",
+     "p": 0.15
     },
     {
-     "name": "Ralph Ellison",
-     "tier": "broad"
+     "main": "Ralph Ellison",
+     "p": 0.13
     },
     {
-     "name": "Richard Wright",
-     "tier": "broad"
+     "main": "Richard Wright",
+     "p": 0.11
     },
     {
-     "name": "Frederick Douglass",
-     "tier": "broad"
+     "main": "Frederick Douglass",
+     "p": 0.096
     },
     {
-     "name": "W.E.B. Du Bois",
-     "tier": "medium"
+     "main": "W.E.B. Du Bois",
+     "p": 0.042
     },
     {
-     "name": "August Wilson",
-     "tier": "medium"
+     "main": "August Wilson",
+     "p": 0.038
     },
     {
-     "name": "Ta-Nehisi Coates",
-     "tier": "medium"
+     "main": "Ta-Nehisi Coates",
+     "p": 0.033
     },
     {
-     "name": "Amiri Baraka",
-     "tier": "medium"
+     "main": "Amiri Baraka",
+     "p": 0.03
     },
     {
-     "name": "Countee Cullen",
-     "tier": "medium"
+     "main": "Countee Cullen",
+     "p": 0.027
     },
     {
-     "name": "Paul Laurence Dunbar",
-     "tier": "niche"
+     "main": "Paul Laurence Dunbar",
+     "p": 0.0021
     },
     {
-     "name": "Charles Chesnutt",
-     "tier": "niche"
+     "main": "Charles Chesnutt",
+     "p": 0.0018
     },
     {
-     "name": "Jean Toomer",
-     "tier": "niche"
+     "main": "Jean Toomer",
+     "p": 0.0016
     },
     {
-     "name": "Claude McKay",
-     "tier": "niche"
+     "main": "Claude McKay",
+     "p": 0.0014
     },
     {
-     "name": "Ishmael Reed",
-     "tier": "niche"
+     "main": "Ishmael Reed",
+     "p": 0.0012
     },
     {
-     "name": "Ernest Gaines",
-     "tier": "niche"
+     "main": "Ernest Gaines",
+     "p": 0.0011
     },
     {
-     "name": "Colson Whitehead",
-     "tier": "niche"
+     "main": "Colson Whitehead",
+     "p": 0.00092
     },
     {
-     "name": "Cornel West",
-     "tier": "niche"
+     "main": "Cornel West",
+     "p": 0.0008
     },
     {
-     "name": "Henry Louis Gates Jr.",
-     "tier": "niche"
+     "main": "Henry Louis Gates Jr.",
+     "p": 0.00069
     },
     {
-     "name": "Carter G. Woodson",
-     "tier": "niche"
+     "main": "Carter G. Woodson",
+     "p": 0.0006
     },
     {
-     "name": "Alain Locke",
-     "tier": "niche"
+     "main": "Alain Locke",
+     "p": 0.00052
     },
     {
-     "name": "Kiese Laymon",
-     "tier": "niche"
+     "main": "Kiese Laymon",
+     "p": 0.00046
     },
     {
-     "name": "Yusef Komunyakaa",
-     "tier": "niche"
+     "main": "Yusef Komunyakaa",
+     "p": 0.0004
     },
     {
-     "name": "Ibram X. Kendi",
-     "tier": "niche"
+     "main": "Ibram X. Kendi",
+     "p": 0.00035
     },
     {
-     "name": "Clint Smith",
-     "tier": "niche"
+     "main": "Clint Smith",
+     "p": 0.0003
     }
    ],
    "decoys": [
@@ -2850,107 +2850,107 @@
    "topic": "Arts and Culture",
    "answers": [
     {
-     "name": "Jacob Lawrence",
-     "tier": "broad"
+     "main": "Jacob Lawrence",
+     "p": 0.19
     },
     {
-     "name": "Jean-Michel Basquiat",
-     "tier": "broad",
+     "main": "Jean-Michel Basquiat",
      "aliases": [
       "Basquiat"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Kara Walker",
-     "tier": "broad"
+     "main": "Kara Walker",
+     "p": 0.14
     },
     {
-     "name": "Kehinde Wiley",
-     "tier": "broad"
+     "main": "Kehinde Wiley",
+     "p": 0.12
     },
     {
-     "name": "Augusta Savage",
-     "tier": "medium"
+     "main": "Augusta Savage",
+     "p": 0.046
     },
     {
-     "name": "Romare Bearden",
-     "tier": "medium"
+     "main": "Romare Bearden",
+     "p": 0.041
     },
     {
-     "name": "Faith Ringgold",
-     "tier": "medium"
+     "main": "Faith Ringgold",
+     "p": 0.037
     },
     {
-     "name": "Aaron Douglas",
-     "tier": "medium"
+     "main": "Aaron Douglas",
+     "p": 0.033
     },
     {
-     "name": "Amy Sherald",
-     "tier": "medium"
+     "main": "Amy Sherald",
+     "p": 0.029
     },
     {
-     "name": "Gordon Parks",
-     "tier": "medium"
+     "main": "Gordon Parks",
+     "p": 0.026
     },
     {
-     "name": "Henry Ossawa Tanner",
-     "tier": "niche"
+     "main": "Henry Ossawa Tanner",
+     "p": 0.0023
     },
     {
-     "name": "Elizabeth Catlett",
-     "tier": "niche"
+     "main": "Elizabeth Catlett",
+     "p": 0.002
     },
     {
-     "name": "Alma Thomas",
-     "tier": "niche"
+     "main": "Alma Thomas",
+     "p": 0.0017
     },
     {
-     "name": "Edmonia Lewis",
-     "tier": "niche"
+     "main": "Edmonia Lewis",
+     "p": 0.0015
     },
     {
-     "name": "Archibald Motley",
-     "tier": "niche"
+     "main": "Archibald Motley",
+     "p": 0.0013
     },
     {
-     "name": "Betye Saar",
-     "tier": "niche"
+     "main": "Betye Saar",
+     "p": 0.0012
     },
     {
-     "name": "Carrie Mae Weems",
-     "tier": "niche"
+     "main": "Carrie Mae Weems",
+     "p": 0.001
     },
     {
-     "name": "Kerry James Marshall",
-     "tier": "niche"
+     "main": "Kerry James Marshall",
+     "p": 0.00087
     },
     {
-     "name": "Mickalene Thomas",
-     "tier": "niche"
+     "main": "Mickalene Thomas",
+     "p": 0.00076
     },
     {
-     "name": "Lorna Simpson",
-     "tier": "niche"
+     "main": "Lorna Simpson",
+     "p": 0.00066
     },
     {
-     "name": "Horace Pippin",
-     "tier": "niche"
+     "main": "Horace Pippin",
+     "p": 0.00057
     },
     {
-     "name": "Beauford Delaney",
-     "tier": "niche"
+     "main": "Beauford Delaney",
+     "p": 0.0005
     },
     {
-     "name": "Charles White",
-     "tier": "niche"
+     "main": "Charles White",
+     "p": 0.00043
     },
     {
-     "name": "Bisa Butler",
-     "tier": "niche"
+     "main": "Bisa Butler",
+     "p": 0.00038
     },
     {
-     "name": "Lois Mailou Jones",
-     "tier": "niche"
+     "main": "Lois Mailou Jones",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -2964,108 +2964,108 @@
    "topic": "Arts and Culture",
    "answers": [
     {
-     "name": "Jackie Robinson",
-     "tier": "broad"
+     "main": "Jackie Robinson",
+     "p": 0.17
     },
     {
-     "name": "Jesse Owens",
-     "tier": "broad"
+     "main": "Jesse Owens",
+     "p": 0.15
     },
     {
-     "name": "Muhammad Ali",
-     "tier": "broad"
+     "main": "Muhammad Ali",
+     "p": 0.13
     },
     {
-     "name": "Serena Williams",
-     "tier": "broad"
+     "main": "Serena Williams",
+     "p": 0.11
     },
     {
-     "name": "Michael Jordan",
-     "tier": "broad"
+     "main": "Michael Jordan",
+     "p": 0.094
     },
     {
-     "name": "Althea Gibson",
-     "tier": "medium"
+     "main": "Althea Gibson",
+     "p": 0.041
     },
     {
-     "name": "Arthur Ashe",
-     "tier": "medium"
+     "main": "Arthur Ashe",
+     "p": 0.037
     },
     {
-     "name": "Wilma Rudolph",
-     "tier": "medium"
+     "main": "Wilma Rudolph",
+     "p": 0.033
     },
     {
-     "name": "Joe Louis",
-     "tier": "medium"
+     "main": "Joe Louis",
+     "p": 0.029
     },
     {
-     "name": "Jack Johnson",
-     "tier": "medium"
+     "main": "Jack Johnson",
+     "p": 0.026
     },
     {
-     "name": "Bill Russell",
-     "tier": "medium"
+     "main": "Bill Russell",
+     "p": 0.023
     },
     {
-     "name": "Fritz Pollard",
-     "tier": "niche"
+     "main": "Fritz Pollard",
+     "p": 0.0021
     },
     {
-     "name": "Moses Fleetwood Walker",
-     "tier": "niche"
+     "main": "Moses Fleetwood Walker",
+     "p": 0.0018
     },
     {
-     "name": "Major Taylor",
-     "tier": "niche"
+     "main": "Major Taylor",
+     "p": 0.0016
     },
     {
-     "name": "Alice Coachman",
-     "tier": "niche"
+     "main": "Alice Coachman",
+     "p": 0.0014
     },
     {
-     "name": "Tommie Smith",
-     "tier": "niche"
+     "main": "Tommie Smith",
+     "p": 0.0012
     },
     {
-     "name": "John Carlos",
-     "tier": "niche"
+     "main": "John Carlos",
+     "p": 0.001
     },
     {
-     "name": "Curt Flood",
-     "tier": "niche"
+     "main": "Curt Flood",
+     "p": 0.00089
     },
     {
-     "name": "Kenny Washington",
-     "tier": "niche"
+     "main": "Kenny Washington",
+     "p": 0.00078
     },
     {
-     "name": "Earl Lloyd",
-     "tier": "niche"
+     "main": "Earl Lloyd",
+     "p": 0.00067
     },
     {
-     "name": "Willie O'Ree",
-     "tier": "niche"
+     "main": "Willie O'Ree",
+     "p": 0.00059
     },
     {
-     "name": "Simone Biles",
-     "tier": "niche"
+     "main": "Simone Biles",
+     "p": 0.00051
     },
     {
-     "name": "Tiger Woods",
-     "tier": "niche"
+     "main": "Tiger Woods",
+     "p": 0.00044
     },
     {
-     "name": "Venus Williams",
-     "tier": "niche"
+     "main": "Venus Williams",
+     "p": 0.00039
     },
     {
-     "name": "Wendell Scott",
-     "tier": "niche"
+     "main": "Wendell Scott",
+     "p": 0.00034
     },
     {
-     "name": "Colin Kaepernick",
-     "tier": "niche"
+     "main": "Colin Kaepernick",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -3079,104 +3079,104 @@
    "topic": "Science and Innovation",
    "answers": [
     {
-     "name": "George Washington Carver",
-     "tier": "broad"
+     "main": "George Washington Carver",
+     "p": 0.19
     },
     {
-     "name": "Katherine Johnson",
-     "tier": "broad"
+     "main": "Katherine Johnson",
+     "p": 0.17
     },
     {
-     "name": "Garrett Morgan",
-     "tier": "broad"
+     "main": "Garrett Morgan",
+     "p": 0.14
     },
     {
-     "name": "Madam C.J. Walker",
-     "tier": "broad"
+     "main": "Madam C.J. Walker",
+     "p": 0.12
     },
     {
-     "name": "Benjamin Banneker",
-     "tier": "medium"
+     "main": "Benjamin Banneker",
+     "p": 0.046
     },
     {
-     "name": "Charles Drew",
-     "tier": "medium"
+     "main": "Charles Drew",
+     "p": 0.041
     },
     {
-     "name": "Mae Jemison",
-     "tier": "medium"
+     "main": "Mae Jemison",
+     "p": 0.037
     },
     {
-     "name": "Dorothy Vaughan",
-     "tier": "medium"
+     "main": "Dorothy Vaughan",
+     "p": 0.033
     },
     {
-     "name": "Mary Jackson",
-     "tier": "medium"
+     "main": "Mary Jackson",
+     "p": 0.029
     },
     {
-     "name": "Lewis Latimer",
-     "tier": "medium"
+     "main": "Lewis Latimer",
+     "p": 0.026
     },
     {
-     "name": "Granville Woods",
-     "tier": "niche"
+     "main": "Granville Woods",
+     "p": 0.0023
     },
     {
-     "name": "Elijah McCoy",
-     "tier": "niche"
+     "main": "Elijah McCoy",
+     "p": 0.002
     },
     {
-     "name": "Daniel Hale Williams",
-     "tier": "niche"
+     "main": "Daniel Hale Williams",
+     "p": 0.0017
     },
     {
-     "name": "Percy Julian",
-     "tier": "niche"
+     "main": "Percy Julian",
+     "p": 0.0015
     },
     {
-     "name": "Patricia Bath",
-     "tier": "niche"
+     "main": "Patricia Bath",
+     "p": 0.0013
     },
     {
-     "name": "Gladys West",
-     "tier": "niche"
+     "main": "Gladys West",
+     "p": 0.0012
     },
     {
-     "name": "Mark Dean",
-     "tier": "niche"
+     "main": "Mark Dean",
+     "p": 0.001
     },
     {
-     "name": "Lonnie Johnson",
-     "tier": "niche"
+     "main": "Lonnie Johnson",
+     "p": 0.00087
     },
     {
-     "name": "Shirley Ann Jackson",
-     "tier": "niche"
+     "main": "Shirley Ann Jackson",
+     "p": 0.00076
     },
     {
-     "name": "Ernest Everett Just",
-     "tier": "niche"
+     "main": "Ernest Everett Just",
+     "p": 0.00066
     },
     {
-     "name": "Jan Ernst Matzeliger",
-     "tier": "niche"
+     "main": "Jan Ernst Matzeliger",
+     "p": 0.00057
     },
     {
-     "name": "Alice Ball",
-     "tier": "niche"
+     "main": "Alice Ball",
+     "p": 0.0005
     },
     {
-     "name": "Marie Van Brittan Brown",
-     "tier": "niche"
+     "main": "Marie Van Brittan Brown",
+     "p": 0.00043
     },
     {
-     "name": "Kizzmekia Corbett",
-     "tier": "niche"
+     "main": "Kizzmekia Corbett",
+     "p": 0.00038
     },
     {
-     "name": "Neil deGrasse Tyson",
-     "tier": "niche"
+     "main": "Neil deGrasse Tyson",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -3190,104 +3190,104 @@
    "topic": "Politics",
    "answers": [
     {
-     "name": "Barack Obama",
-     "tier": "broad"
+     "main": "Barack Obama",
+     "p": 0.19
     },
     {
-     "name": "Kamala Harris",
-     "tier": "broad"
+     "main": "Kamala Harris",
+     "p": 0.17
     },
     {
-     "name": "Shirley Chisholm",
-     "tier": "broad"
+     "main": "Shirley Chisholm",
+     "p": 0.14
     },
     {
-     "name": "John Lewis",
-     "tier": "broad"
+     "main": "John Lewis",
+     "p": 0.12
     },
     {
-     "name": "Hiram Revels",
-     "tier": "medium"
+     "main": "Hiram Revels",
+     "p": 0.046
     },
     {
-     "name": "Thurgood Marshall",
-     "tier": "medium"
+     "main": "Thurgood Marshall",
+     "p": 0.041
     },
     {
-     "name": "Colin Powell",
-     "tier": "medium"
+     "main": "Colin Powell",
+     "p": 0.037
     },
     {
-     "name": "Condoleezza Rice",
-     "tier": "medium"
+     "main": "Condoleezza Rice",
+     "p": 0.033
     },
     {
-     "name": "Jesse Jackson",
-     "tier": "medium"
+     "main": "Jesse Jackson",
+     "p": 0.029
     },
     {
-     "name": "Barbara Jordan",
-     "tier": "medium"
+     "main": "Barbara Jordan",
+     "p": 0.026
     },
     {
-     "name": "Blanche Bruce",
-     "tier": "niche"
+     "main": "Blanche Bruce",
+     "p": 0.0023
     },
     {
-     "name": "Robert Smalls",
-     "tier": "niche"
+     "main": "Robert Smalls",
+     "p": 0.002
     },
     {
-     "name": "Joseph Rainey",
-     "tier": "niche"
+     "main": "Joseph Rainey",
+     "p": 0.0017
     },
     {
-     "name": "Oscar De Priest",
-     "tier": "niche"
+     "main": "Oscar De Priest",
+     "p": 0.0015
     },
     {
-     "name": "Adam Clayton Powell Jr.",
-     "tier": "niche"
+     "main": "Adam Clayton Powell Jr.",
+     "p": 0.0013
     },
     {
-     "name": "Edward Brooke",
-     "tier": "niche"
+     "main": "Edward Brooke",
+     "p": 0.0012
     },
     {
-     "name": "Carol Moseley Braun",
-     "tier": "niche"
+     "main": "Carol Moseley Braun",
+     "p": 0.001
     },
     {
-     "name": "Douglas Wilder",
-     "tier": "niche"
+     "main": "Douglas Wilder",
+     "p": 0.00087
     },
     {
-     "name": "Maxine Waters",
-     "tier": "niche"
+     "main": "Maxine Waters",
+     "p": 0.00076
     },
     {
-     "name": "Stacey Abrams",
-     "tier": "niche"
+     "main": "Stacey Abrams",
+     "p": 0.00066
     },
     {
-     "name": "Ketanji Brown Jackson",
-     "tier": "niche"
+     "main": "Ketanji Brown Jackson",
+     "p": 0.00057
     },
     {
-     "name": "Raphael Warnock",
-     "tier": "niche"
+     "main": "Raphael Warnock",
+     "p": 0.0005
     },
     {
-     "name": "Harold Washington",
-     "tier": "niche"
+     "main": "Harold Washington",
+     "p": 0.00043
     },
     {
-     "name": "Shirley Franklin",
-     "tier": "niche"
+     "main": "Shirley Franklin",
+     "p": 0.00038
     },
     {
-     "name": "Clarence Thomas",
-     "tier": "niche"
+     "main": "Clarence Thomas",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -3301,92 +3301,92 @@
    "topic": "Civil Rights Movement",
    "answers": [
     {
-     "name": "Brown v. Board of Education",
-     "tier": "broad"
+     "main": "Brown v. Board of Education",
+     "p": 0.19
     },
     {
-     "name": "Plessy v. Ferguson",
-     "tier": "broad"
+     "main": "Plessy v. Ferguson",
+     "p": 0.17
     },
     {
-     "name": "Civil Rights Act of 1964",
-     "tier": "broad"
+     "main": "Civil Rights Act of 1964",
+     "p": 0.14
     },
     {
-     "name": "Voting Rights Act of 1965",
-     "tier": "broad"
+     "main": "Voting Rights Act of 1965",
+     "p": 0.12
     },
     {
-     "name": "Dred Scott v. Sandford",
-     "tier": "medium"
+     "main": "Dred Scott v. Sandford",
+     "p": 0.046
     },
     {
-     "name": "Loving v. Virginia",
-     "tier": "medium"
+     "main": "Loving v. Virginia",
+     "p": 0.041
     },
     {
-     "name": "Fair Housing Act",
-     "tier": "medium"
+     "main": "Fair Housing Act",
+     "p": 0.037
     },
     {
-     "name": "Shelley v. Kraemer",
-     "tier": "medium"
+     "main": "Shelley v. Kraemer",
+     "p": 0.033
     },
     {
-     "name": "Sweatt v. Painter",
-     "tier": "medium"
+     "main": "Sweatt v. Painter",
+     "p": 0.029
     },
     {
-     "name": "Morgan v. Virginia",
-     "tier": "medium"
+     "main": "Morgan v. Virginia",
+     "p": 0.026
     },
     {
-     "name": "Guinn v. United States",
-     "tier": "niche"
+     "main": "Guinn v. United States",
+     "p": 0.0023
     },
     {
-     "name": "Smith v. Allwright",
-     "tier": "niche"
+     "main": "Smith v. Allwright",
+     "p": 0.002
     },
     {
-     "name": "Missouri ex rel. Gaines v. Canada",
-     "tier": "niche"
+     "main": "Missouri ex rel. Gaines v. Canada",
+     "p": 0.0018
     },
     {
-     "name": "Browder v. Gayle",
-     "tier": "niche"
+     "main": "Browder v. Gayle",
+     "p": 0.0015
     },
     {
-     "name": "Boynton v. Virginia",
-     "tier": "niche"
+     "main": "Boynton v. Virginia",
+     "p": 0.0013
     },
     {
-     "name": "Heart of Atlanta Motel v. United States",
-     "tier": "niche"
+     "main": "Heart of Atlanta Motel v. United States",
+     "p": 0.0012
     },
     {
-     "name": "Swann v. Charlotte-Mecklenburg",
-     "tier": "niche"
+     "main": "Swann v. Charlotte-Mecklenburg",
+     "p": 0.001
     },
     {
-     "name": "Shelby County v. Holder",
-     "tier": "niche"
+     "main": "Shelby County v. Holder",
+     "p": 0.00087
     },
     {
-     "name": "Batson v. Kentucky",
-     "tier": "niche"
+     "main": "Batson v. Kentucky",
+     "p": 0.00076
     },
     {
-     "name": "Regents v. Bakke",
-     "tier": "niche"
+     "main": "Regents v. Bakke",
+     "p": 0.00066
     },
     {
-     "name": "Buchanan v. Warley",
-     "tier": "niche"
+     "main": "Buchanan v. Warley",
+     "p": 0.00057
     },
     {
-     "name": "Mendez v. Westminster",
-     "tier": "niche"
+     "main": "Mendez v. Westminster",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -3400,105 +3400,105 @@
    "topic": "Institutions",
    "answers": [
     {
-     "name": "Ebony",
-     "tier": "broad"
+     "main": "Ebony",
+     "p": 0.19
     },
     {
-     "name": "Jet",
-     "tier": "broad"
+     "main": "Jet",
+     "p": 0.17
     },
     {
-     "name": "Motown Records",
-     "tier": "broad",
+     "main": "Motown Records",
      "aliases": [
       "Motown"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "BET",
-     "tier": "broad",
+     "main": "BET",
      "aliases": [
       "Black Entertainment Television"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Chicago Defender",
-     "tier": "medium"
+     "main": "Chicago Defender",
+     "p": 0.046
     },
     {
-     "name": "The Crisis",
-     "tier": "medium"
+     "main": "The Crisis",
+     "p": 0.041
     },
     {
-     "name": "Essence",
-     "tier": "medium"
+     "main": "Essence",
+     "p": 0.037
     },
     {
-     "name": "Freedom's Journal",
-     "tier": "medium"
+     "main": "Freedom's Journal",
+     "p": 0.033
     },
     {
-     "name": "North Star",
-     "tier": "medium"
+     "main": "North Star",
+     "p": 0.029
     },
     {
-     "name": "Negro Leagues",
-     "tier": "medium"
+     "main": "Negro Leagues",
+     "p": 0.026
     },
     {
-     "name": "AME Church",
-     "tier": "niche",
+     "main": "AME Church",
      "aliases": [
       "African Methodist Episcopal Church"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Pittsburgh Courier",
-     "tier": "niche"
+     "main": "Pittsburgh Courier",
+     "p": 0.002
     },
     {
-     "name": "Amsterdam News",
-     "tier": "niche"
+     "main": "Amsterdam News",
+     "p": 0.0018
     },
     {
-     "name": "Johnson Publishing Company",
-     "tier": "niche"
+     "main": "Johnson Publishing Company",
+     "p": 0.0015
     },
     {
-     "name": "Tuskegee Airmen",
-     "tier": "niche"
+     "main": "Tuskegee Airmen",
+     "p": 0.0013
     },
     {
-     "name": "Black Wall Street",
-     "tier": "niche"
+     "main": "Black Wall Street",
+     "p": 0.0012
     },
     {
-     "name": "North Carolina Mutual Life Insurance",
-     "tier": "niche"
+     "main": "North Carolina Mutual Life Insurance",
+     "p": 0.001
     },
     {
-     "name": "Independence Federal Savings Bank",
-     "tier": "niche"
+     "main": "Independence Federal Savings Bank",
+     "p": 0.00087
     },
     {
-     "name": "Schomburg Center",
-     "tier": "niche"
+     "main": "Schomburg Center",
+     "p": 0.00076
     },
     {
-     "name": "Alpha Phi Alpha",
-     "tier": "niche"
+     "main": "Alpha Phi Alpha",
+     "p": 0.00066
     },
     {
-     "name": "Delta Sigma Theta",
-     "tier": "niche"
+     "main": "Delta Sigma Theta",
+     "p": 0.00057
     },
     {
-     "name": "Prince Hall Freemasonry",
-     "tier": "niche"
+     "main": "Prince Hall Freemasonry",
+     "p": 0.0005
     },
     {
-     "name": "Apollo Theater",
-     "tier": "niche"
+     "main": "Apollo Theater",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -3512,106 +3512,106 @@
    "topic": "Institutions",
    "answers": [
     {
-     "name": "Harlem",
-     "tier": "broad"
+     "main": "Harlem",
+     "p": 0.19
     },
     {
-     "name": "Greenwood",
-     "tier": "broad",
+     "main": "Greenwood",
      "aliases": [
       "Black Wall Street"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Bronzeville",
-     "tier": "broad"
+     "main": "Bronzeville",
+     "p": 0.14
     },
     {
-     "name": "Tulsa",
-     "tier": "broad"
+     "main": "Tulsa",
+     "p": 0.12
     },
     {
-     "name": "Sweet Auburn",
-     "tier": "medium"
+     "main": "Sweet Auburn",
+     "p": 0.046
     },
     {
-     "name": "Eatonville",
-     "tier": "medium"
+     "main": "Eatonville",
+     "p": 0.041
     },
     {
-     "name": "Seneca Village",
-     "tier": "medium"
+     "main": "Seneca Village",
+     "p": 0.037
     },
     {
-     "name": "U Street",
-     "tier": "medium",
+     "main": "U Street",
      "aliases": [
       "Black Broadway"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Hayti",
-     "tier": "medium"
+     "main": "Hayti",
+     "p": 0.029
     },
     {
-     "name": "Treme",
-     "tier": "medium"
+     "main": "Treme",
+     "p": 0.026
     },
     {
-     "name": "Weeksville",
-     "tier": "niche"
+     "main": "Weeksville",
+     "p": 0.0023
     },
     {
-     "name": "Rosewood",
-     "tier": "niche"
+     "main": "Rosewood",
+     "p": 0.002
     },
     {
-     "name": "Africatown",
-     "tier": "niche"
+     "main": "Africatown",
+     "p": 0.0017
     },
     {
-     "name": "Freedmen's Town Houston",
-     "tier": "niche"
+     "main": "Freedmen's Town Houston",
+     "p": 0.0015
     },
     {
-     "name": "Jackson Ward",
-     "tier": "niche"
+     "main": "Jackson Ward",
+     "p": 0.0013
     },
     {
-     "name": "Leimert Park",
-     "tier": "niche"
+     "main": "Leimert Park",
+     "p": 0.0012
     },
     {
-     "name": "Allensworth",
-     "tier": "niche"
+     "main": "Allensworth",
+     "p": 0.001
     },
     {
-     "name": "Nicodemus",
-     "tier": "niche"
+     "main": "Nicodemus",
+     "p": 0.00087
     },
     {
-     "name": "Mound Bayou",
-     "tier": "niche"
+     "main": "Mound Bayou",
+     "p": 0.00076
     },
     {
-     "name": "Hogan's Alley",
-     "tier": "niche"
+     "main": "Hogan's Alley",
+     "p": 0.00066
     },
     {
-     "name": "Black Bottom",
-     "tier": "niche"
+     "main": "Black Bottom",
+     "p": 0.00057
     },
     {
-     "name": "Sugar Hill",
-     "tier": "niche"
+     "main": "Sugar Hill",
+     "p": 0.0005
     },
     {
-     "name": "Fillmore District",
-     "tier": "niche"
+     "main": "Fillmore District",
+     "p": 0.00043
     },
     {
-     "name": "Fifth Ward",
-     "tier": "niche"
+     "main": "Fifth Ward",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -3625,96 +3625,96 @@
    "topic": "Arts and Culture",
    "answers": [
     {
-     "name": "Juneteenth",
-     "tier": "broad"
+     "main": "Juneteenth",
+     "p": 0.19
     },
     {
-     "name": "Kwanzaa",
-     "tier": "broad"
+     "main": "Kwanzaa",
+     "p": 0.17
     },
     {
-     "name": "Black History Month",
-     "tier": "broad"
+     "main": "Black History Month",
+     "p": 0.14
     },
     {
-     "name": "Soul food",
-     "tier": "broad"
+     "main": "Soul food",
+     "p": 0.12
     },
     {
-     "name": "Step shows",
-     "tier": "medium"
+     "main": "Step shows",
+     "p": 0.046
     },
     {
-     "name": "Homecoming",
-     "tier": "medium"
+     "main": "Homecoming",
+     "p": 0.041
     },
     {
-     "name": "Second line parades",
-     "tier": "medium"
+     "main": "Second line parades",
+     "p": 0.037
     },
     {
-     "name": "Jumping the broom",
-     "tier": "medium"
+     "main": "Jumping the broom",
+     "p": 0.033
     },
     {
-     "name": "Watch Night",
-     "tier": "medium"
+     "main": "Watch Night",
+     "p": 0.029
     },
     {
-     "name": "Gospel choirs",
-     "tier": "medium"
+     "main": "Gospel choirs",
+     "p": 0.026
     },
     {
-     "name": "Hush harbors",
-     "tier": "niche"
+     "main": "Hush harbors",
+     "p": 0.0023
     },
     {
-     "name": "Ring shout",
-     "tier": "niche"
+     "main": "Ring shout",
+     "p": 0.002
     },
     {
-     "name": "Pinkster",
-     "tier": "niche"
+     "main": "Pinkster",
+     "p": 0.0018
     },
     {
-     "name": "Negro Election Day",
-     "tier": "niche"
+     "main": "Negro Election Day",
+     "p": 0.0015
     },
     {
-     "name": "Family reunions",
-     "tier": "niche"
+     "main": "Family reunions",
+     "p": 0.0013
     },
     {
-     "name": "Sunday dinner",
-     "tier": "niche"
+     "main": "Sunday dinner",
+     "p": 0.0012
     },
     {
-     "name": "Gullah traditions",
-     "tier": "niche"
+     "main": "Gullah traditions",
+     "p": 0.001
     },
     {
-     "name": "Mardi Gras Indians",
-     "tier": "niche"
+     "main": "Mardi Gras Indians",
+     "p": 0.00087
     },
     {
-     "name": "Hair braiding traditions",
-     "tier": "niche"
+     "main": "Hair braiding traditions",
+     "p": 0.00076
     },
     {
-     "name": "Spades",
-     "tier": "niche"
+     "main": "Spades",
+     "p": 0.00066
     },
     {
-     "name": "Double Dutch",
-     "tier": "niche"
+     "main": "Double Dutch",
+     "p": 0.00057
     },
     {
-     "name": "Bid whist",
-     "tier": "niche"
+     "main": "Bid whist",
+     "p": 0.0005
     },
     {
-     "name": "Libation ceremony",
-     "tier": "niche"
+     "main": "Libation ceremony",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -3728,100 +3728,100 @@
    "topic": "Theory",
    "answers": [
     {
-     "name": "Diaspora",
-     "tier": "broad"
+     "main": "Diaspora",
+     "p": 0.19
     },
     {
-     "name": "Double consciousness",
-     "tier": "broad"
+     "main": "Double consciousness",
+     "p": 0.17
     },
     {
-     "name": "Intersectionality",
-     "tier": "broad"
+     "main": "Intersectionality",
+     "p": 0.14
     },
     {
-     "name": "Systemic racism",
-     "tier": "broad"
+     "main": "Systemic racism",
+     "p": 0.12
     },
     {
-     "name": "Racial capitalism",
-     "tier": "medium"
+     "main": "Racial capitalism",
+     "p": 0.046
     },
     {
-     "name": "Afrofuturism",
-     "tier": "medium"
+     "main": "Afrofuturism",
+     "p": 0.041
     },
     {
-     "name": "Critical race theory",
-     "tier": "medium"
+     "main": "Critical race theory",
+     "p": 0.037
     },
     {
-     "name": "Talented Tenth",
-     "tier": "medium"
+     "main": "Talented Tenth",
+     "p": 0.033
     },
     {
-     "name": "Colorism",
-     "tier": "medium"
+     "main": "Colorism",
+     "p": 0.029
     },
     {
-     "name": "Code-switching",
-     "tier": "medium"
+     "main": "Code-switching",
+     "p": 0.026
     },
     {
-     "name": "Afrocentricity",
-     "tier": "niche"
+     "main": "Afrocentricity",
+     "p": 0.0023
     },
     {
-     "name": "Black feminism",
-     "tier": "niche"
+     "main": "Black feminism",
+     "p": 0.002
     },
     {
-     "name": "Womanism",
-     "tier": "niche"
+     "main": "Womanism",
+     "p": 0.0017
     },
     {
-     "name": "Négritude",
-     "tier": "niche"
+     "main": "Négritude",
+     "p": 0.0015
     },
     {
-     "name": "The color line",
-     "tier": "niche"
+     "main": "The color line",
+     "p": 0.0013
     },
     {
-     "name": "Sankofa",
-     "tier": "niche"
+     "main": "Sankofa",
+     "p": 0.0012
     },
     {
-     "name": "Racial formation",
-     "tier": "niche"
+     "main": "Racial formation",
+     "p": 0.001
     },
     {
-     "name": "Respectability politics",
-     "tier": "niche"
+     "main": "Respectability politics",
+     "p": 0.00087
     },
     {
-     "name": "Black Atlantic",
-     "tier": "niche"
+     "main": "Black Atlantic",
+     "p": 0.00076
     },
     {
-     "name": "Afropessimism",
-     "tier": "niche"
+     "main": "Afropessimism",
+     "p": 0.00066
     },
     {
-     "name": "Misogynoir",
-     "tier": "niche"
+     "main": "Misogynoir",
+     "p": 0.00057
     },
     {
-     "name": "Signifyin'",
-     "tier": "niche"
+     "main": "Signifyin'",
+     "p": 0.0005
     },
     {
-     "name": "Racial uplift",
-     "tier": "niche"
+     "main": "Racial uplift",
+     "p": 0.00043
     },
     {
-     "name": "Racial contract",
-     "tier": "niche"
+     "main": "Racial contract",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -3835,95 +3835,95 @@
    "topic": "Military Service",
    "answers": [
     {
-     "name": "Tuskegee Airmen",
-     "tier": "broad"
+     "main": "Tuskegee Airmen",
+     "p": 0.19
     },
     {
-     "name": "Buffalo Soldiers",
-     "tier": "broad"
+     "main": "Buffalo Soldiers",
+     "p": 0.17
     },
     {
-     "name": "54th Massachusetts Regiment",
-     "tier": "broad"
+     "main": "54th Massachusetts Regiment",
+     "p": 0.14
     },
     {
-     "name": "Harlem Hellfighters",
-     "tier": "broad"
+     "main": "Harlem Hellfighters",
+     "p": 0.12
     },
     {
-     "name": "Crispus Attucks",
-     "tier": "medium"
+     "main": "Crispus Attucks",
+     "p": 0.046
     },
     {
-     "name": "United States Colored Troops",
-     "tier": "medium"
+     "main": "United States Colored Troops",
+     "p": 0.041
     },
     {
-     "name": "Red Ball Express",
-     "tier": "medium"
+     "main": "Red Ball Express",
+     "p": 0.037
     },
     {
-     "name": "761st Tank Battalion",
-     "tier": "medium"
+     "main": "761st Tank Battalion",
+     "p": 0.033
     },
     {
-     "name": "Double V campaign",
-     "tier": "medium"
+     "main": "Double V campaign",
+     "p": 0.029
     },
     {
-     "name": "Executive Order 9981",
-     "tier": "medium"
+     "main": "Executive Order 9981",
+     "p": 0.026
     },
     {
-     "name": "1st Rhode Island Regiment",
-     "tier": "niche"
+     "main": "1st Rhode Island Regiment",
+     "p": 0.0023
     },
     {
-     "name": "Doris Miller",
-     "tier": "niche"
+     "main": "Doris Miller",
+     "p": 0.002
     },
     {
-     "name": "Six Triple Eight",
-     "tier": "niche",
+     "main": "Six Triple Eight",
      "aliases": [
       "6888th Battalion"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Montford Point Marines",
-     "tier": "niche"
+     "main": "Montford Point Marines",
+     "p": 0.0015
     },
     {
-     "name": "Port Chicago disaster",
-     "tier": "niche"
+     "main": "Port Chicago disaster",
+     "p": 0.0013
     },
     {
-     "name": "Henry Johnson",
-     "tier": "niche"
+     "main": "Henry Johnson",
+     "p": 0.0012
     },
     {
-     "name": "William Carney",
-     "tier": "niche"
+     "main": "William Carney",
+     "p": 0.001
     },
     {
-     "name": "Benjamin O. Davis Sr.",
-     "tier": "niche"
+     "main": "Benjamin O. Davis Sr.",
+     "p": 0.00087
     },
     {
-     "name": "Benjamin O. Davis Jr.",
-     "tier": "niche"
+     "main": "Benjamin O. Davis Jr.",
+     "p": 0.00076
     },
     {
-     "name": "Colin Powell",
-     "tier": "niche"
+     "main": "Colin Powell",
+     "p": 0.00066
     },
     {
-     "name": "Golden Thirteen",
-     "tier": "niche"
+     "main": "Golden Thirteen",
+     "p": 0.00057
     },
     {
-     "name": "Houston riot of 1917",
-     "tier": "niche"
+     "main": "Houston riot of 1917",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -3937,91 +3937,91 @@
    "topic": "Jim Crow",
    "answers": [
     {
-     "name": "Tulsa race massacre",
-     "tier": "broad"
+     "main": "Tulsa race massacre",
+     "p": 0.19
     },
     {
-     "name": "Lynching of Emmett Till",
-     "tier": "broad",
+     "main": "Lynching of Emmett Till",
      "aliases": [
       "Emmett Till"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Red Summer",
-     "tier": "broad"
+     "main": "Red Summer",
+     "p": 0.14
     },
     {
-     "name": "16th Street Baptist Church bombing",
-     "tier": "broad"
+     "main": "16th Street Baptist Church bombing",
+     "p": 0.12
     },
     {
-     "name": "Colfax massacre",
-     "tier": "medium"
+     "main": "Colfax massacre",
+     "p": 0.046
     },
     {
-     "name": "Rosewood massacre",
-     "tier": "medium"
+     "main": "Rosewood massacre",
+     "p": 0.041
     },
     {
-     "name": "Wilmington coup of 1898",
-     "tier": "medium"
+     "main": "Wilmington coup of 1898",
+     "p": 0.037
     },
     {
-     "name": "Elaine massacre",
-     "tier": "medium"
+     "main": "Elaine massacre",
+     "p": 0.033
     },
     {
-     "name": "Atlanta race riot of 1906",
-     "tier": "medium"
+     "main": "Atlanta race riot of 1906",
+     "p": 0.029
     },
     {
-     "name": "East St. Louis riot",
-     "tier": "medium"
+     "main": "East St. Louis riot",
+     "p": 0.026
     },
     {
-     "name": "Memphis massacre of 1866",
-     "tier": "niche"
+     "main": "Memphis massacre of 1866",
+     "p": 0.0023
     },
     {
-     "name": "New Orleans massacre of 1866",
-     "tier": "niche"
+     "main": "New Orleans massacre of 1866",
+     "p": 0.002
     },
     {
-     "name": "Springfield race riot of 1908",
-     "tier": "niche"
+     "main": "Springfield race riot of 1908",
+     "p": 0.0018
     },
     {
-     "name": "Chicago race riot of 1919",
-     "tier": "niche"
+     "main": "Chicago race riot of 1919",
+     "p": 0.0015
     },
     {
-     "name": "Slocum massacre",
-     "tier": "niche"
+     "main": "Slocum massacre",
+     "p": 0.0013
     },
     {
-     "name": "Detroit race riot of 1943",
-     "tier": "niche"
+     "main": "Detroit race riot of 1943",
+     "p": 0.0012
     },
     {
-     "name": "Mother Emanuel church shooting",
-     "tier": "niche"
+     "main": "Mother Emanuel church shooting",
+     "p": 0.001
     },
     {
-     "name": "Ocoee massacre",
-     "tier": "niche"
+     "main": "Ocoee massacre",
+     "p": 0.00087
     },
     {
-     "name": "Hamburg massacre",
-     "tier": "niche"
+     "main": "Hamburg massacre",
+     "p": 0.00076
     },
     {
-     "name": "Clinton massacre",
-     "tier": "niche"
+     "main": "Clinton massacre",
+     "p": 0.00066
     },
     {
-     "name": "Thibodaux massacre",
-     "tier": "niche"
+     "main": "Thibodaux massacre",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -4035,96 +4035,96 @@
    "topic": "Contemporary Issues",
    "answers": [
     {
-     "name": "Mass incarceration",
-     "tier": "broad"
+     "main": "Mass incarceration",
+     "p": 0.19
     },
     {
-     "name": "Police brutality",
-     "tier": "broad"
+     "main": "Police brutality",
+     "p": 0.17
     },
     {
-     "name": "Voting rights",
-     "tier": "broad"
+     "main": "Voting rights",
+     "p": 0.14
     },
     {
-     "name": "Racial wealth gap",
-     "tier": "broad"
+     "main": "Racial wealth gap",
+     "p": 0.12
     },
     {
-     "name": "Black Lives Matter",
-     "tier": "medium"
+     "main": "Black Lives Matter",
+     "p": 0.046
     },
     {
-     "name": "Education inequality",
-     "tier": "medium"
+     "main": "Education inequality",
+     "p": 0.041
     },
     {
-     "name": "Health disparities",
-     "tier": "medium"
+     "main": "Health disparities",
+     "p": 0.037
     },
     {
-     "name": "Housing discrimination",
-     "tier": "medium"
+     "main": "Housing discrimination",
+     "p": 0.033
     },
     {
-     "name": "Gentrification",
-     "tier": "medium"
+     "main": "Gentrification",
+     "p": 0.029
     },
     {
-     "name": "Reparations",
-     "tier": "medium"
+     "main": "Reparations",
+     "p": 0.026
     },
     {
-     "name": "School-to-prison pipeline",
-     "tier": "niche"
+     "main": "School-to-prison pipeline",
+     "p": 0.0023
     },
     {
-     "name": "Environmental racism",
-     "tier": "niche"
+     "main": "Environmental racism",
+     "p": 0.002
     },
     {
-     "name": "Food deserts",
-     "tier": "niche"
+     "main": "Food deserts",
+     "p": 0.0018
     },
     {
-     "name": "Maternal mortality gap",
-     "tier": "niche"
+     "main": "Maternal mortality gap",
+     "p": 0.0015
     },
     {
-     "name": "Redlining legacy",
-     "tier": "niche"
+     "main": "Redlining legacy",
+     "p": 0.0013
     },
     {
-     "name": "Voter suppression",
-     "tier": "niche"
+     "main": "Voter suppression",
+     "p": 0.0012
     },
     {
-     "name": "Criminal justice reform",
-     "tier": "niche"
+     "main": "Criminal justice reform",
+     "p": 0.001
     },
     {
-     "name": "Affirmative action debates",
-     "tier": "niche"
+     "main": "Affirmative action debates",
+     "p": 0.00087
     },
     {
-     "name": "Representation in media",
-     "tier": "niche"
+     "main": "Representation in media",
+     "p": 0.00076
     },
     {
-     "name": "The New Jim Crow",
-     "tier": "niche"
+     "main": "The New Jim Crow",
+     "p": 0.00066
     },
     {
-     "name": "Black entrepreneurship",
-     "tier": "niche"
+     "main": "Black entrepreneurship",
+     "p": 0.00057
     },
     {
-     "name": "Digital divide",
-     "tier": "niche"
+     "main": "Digital divide",
+     "p": 0.0005
     },
     {
-     "name": "Colorism",
-     "tier": "niche"
+     "main": "Colorism",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -4138,108 +4138,108 @@
    "topic": "Diaspora",
    "answers": [
     {
-     "name": "Haiti",
-     "tier": "broad"
+     "main": "Haiti",
+     "p": 0.19
     },
     {
-     "name": "Jamaica",
-     "tier": "broad"
+     "main": "Jamaica",
+     "p": 0.17
     },
     {
-     "name": "Brazil",
-     "tier": "broad"
+     "main": "Brazil",
+     "p": 0.14
     },
     {
-     "name": "Caribbean",
-     "tier": "broad"
+     "main": "Caribbean",
+     "p": 0.12
     },
     {
-     "name": "Cuba",
-     "tier": "medium"
+     "main": "Cuba",
+     "p": 0.046
     },
     {
-     "name": "Trinidad and Tobago",
-     "tier": "medium"
+     "main": "Trinidad and Tobago",
+     "p": 0.041
     },
     {
-     "name": "Barbados",
-     "tier": "medium"
+     "main": "Barbados",
+     "p": 0.037
     },
     {
-     "name": "Dominican Republic",
-     "tier": "medium"
+     "main": "Dominican Republic",
+     "p": 0.033
     },
     {
-     "name": "Colombia",
-     "tier": "medium"
+     "main": "Colombia",
+     "p": 0.029
     },
     {
-     "name": "Canada",
-     "tier": "medium"
+     "main": "Canada",
+     "p": 0.026
     },
     {
-     "name": "Bahia",
-     "tier": "niche"
+     "main": "Bahia",
+     "p": 0.0023
     },
     {
-     "name": "Salvador",
-     "tier": "niche"
+     "main": "Salvador",
+     "p": 0.002
     },
     {
-     "name": "Palmares",
-     "tier": "niche"
+     "main": "Palmares",
+     "p": 0.0017
     },
     {
-     "name": "Suriname",
-     "tier": "niche"
+     "main": "Suriname",
+     "p": 0.0015
     },
     {
-     "name": "Guyana",
-     "tier": "niche"
+     "main": "Guyana",
+     "p": 0.0013
     },
     {
-     "name": "Puerto Rico",
-     "tier": "niche"
+     "main": "Puerto Rico",
+     "p": 0.0012
     },
     {
-     "name": "Panama",
-     "tier": "niche"
+     "main": "Panama",
+     "p": 0.001
     },
     {
-     "name": "Belize",
-     "tier": "niche"
+     "main": "Belize",
+     "p": 0.00087
     },
     {
-     "name": "Liberia",
-     "tier": "niche"
+     "main": "Liberia",
+     "p": 0.00076
     },
     {
-     "name": "Sierra Leone",
-     "tier": "niche"
+     "main": "Sierra Leone",
+     "p": 0.00066
     },
     {
-     "name": "Nova Scotia",
-     "tier": "niche"
+     "main": "Nova Scotia",
+     "p": 0.00057
     },
     {
-     "name": "London",
-     "tier": "niche"
+     "main": "London",
+     "p": 0.0005
     },
     {
-     "name": "Paris",
-     "tier": "niche"
+     "main": "Paris",
+     "p": 0.00043
     },
     {
-     "name": "Garifuna communities",
-     "tier": "niche"
+     "main": "Garifuna communities",
+     "p": 0.00038
     },
     {
-     "name": "Cartagena",
-     "tier": "niche"
+     "main": "Cartagena",
+     "p": 0.00033
     },
     {
-     "name": "Martinique",
-     "tier": "niche"
+     "main": "Martinique",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -4253,103 +4253,103 @@
    "topic": "Religion",
    "answers": [
     {
-     "name": "Black church",
-     "tier": "broad"
+     "main": "Black church",
+     "p": 0.19
     },
     {
-     "name": "AME Church",
-     "tier": "broad",
+     "main": "AME Church",
      "aliases": [
       "African Methodist Episcopal Church"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Baptist church",
-     "tier": "broad"
+     "main": "Baptist church",
+     "p": 0.14
     },
     {
-     "name": "Nation of Islam",
-     "tier": "broad"
+     "main": "Nation of Islam",
+     "p": 0.12
     },
     {
-     "name": "Spirituals",
-     "tier": "medium"
+     "main": "Spirituals",
+     "p": 0.046
     },
     {
-     "name": "Hush harbors",
-     "tier": "medium"
+     "main": "Hush harbors",
+     "p": 0.041
     },
     {
-     "name": "Islam in West Africa",
-     "tier": "medium"
+     "main": "Islam in West Africa",
+     "p": 0.037
     },
     {
-     "name": "Vodou",
-     "tier": "medium"
+     "main": "Vodou",
+     "p": 0.033
     },
     {
-     "name": "Gospel music",
-     "tier": "medium"
+     "main": "Gospel music",
+     "p": 0.029
     },
     {
-     "name": "Rastafari",
-     "tier": "medium"
+     "main": "Rastafari",
+     "p": 0.026
     },
     {
-     "name": "Santería",
-     "tier": "niche"
+     "main": "Santería",
+     "p": 0.0023
     },
     {
-     "name": "Candomblé",
-     "tier": "niche"
+     "main": "Candomblé",
+     "p": 0.002
     },
     {
-     "name": "Hoodoo",
-     "tier": "niche"
+     "main": "Hoodoo",
+     "p": 0.0017
     },
     {
-     "name": "Moorish Science Temple",
-     "tier": "niche"
+     "main": "Moorish Science Temple",
+     "p": 0.0015
     },
     {
-     "name": "AME Zion Church",
-     "tier": "niche"
+     "main": "AME Zion Church",
+     "p": 0.0013
     },
     {
-     "name": "Mother Bethel AME",
-     "tier": "niche"
+     "main": "Mother Bethel AME",
+     "p": 0.0012
     },
     {
-     "name": "Richard Allen",
-     "tier": "niche"
+     "main": "Richard Allen",
+     "p": 0.001
     },
     {
-     "name": "Absalom Jones",
-     "tier": "niche"
+     "main": "Absalom Jones",
+     "p": 0.00087
     },
     {
-     "name": "Prince Hall",
-     "tier": "niche"
+     "main": "Prince Hall",
+     "p": 0.00076
     },
     {
-     "name": "Black liberation theology",
-     "tier": "niche"
+     "main": "Black liberation theology",
+     "p": 0.00066
     },
     {
-     "name": "James Cone",
-     "tier": "niche"
+     "main": "James Cone",
+     "p": 0.00057
     },
     {
-     "name": "Ring shout",
-     "tier": "niche"
+     "main": "Ring shout",
+     "p": 0.0005
     },
     {
-     "name": "Five Percent Nation",
-     "tier": "niche"
+     "main": "Five Percent Nation",
+     "p": 0.00043
     },
     {
-     "name": "Father Divine",
-     "tier": "niche"
+     "main": "Father Divine",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -4363,104 +4363,104 @@
    "topic": "Arts and Culture",
    "answers": [
     {
-     "name": "Spoken word",
-     "tier": "broad"
+     "main": "Spoken word",
+     "p": 0.17
     },
     {
-     "name": "Poetry",
-     "tier": "broad"
+     "main": "Poetry",
+     "p": 0.15
     },
     {
-     "name": "Dance",
-     "tier": "broad"
+     "main": "Dance",
+     "p": 0.13
     },
     {
-     "name": "Quilting",
-     "tier": "broad"
+     "main": "Quilting",
+     "p": 0.11
     },
     {
-     "name": "Murals",
-     "tier": "broad"
+     "main": "Murals",
+     "p": 0.094
     },
     {
-     "name": "Graffiti",
-     "tier": "medium"
+     "main": "Graffiti",
+     "p": 0.041
     },
     {
-     "name": "Breakdancing",
-     "tier": "medium"
+     "main": "Breakdancing",
+     "p": 0.037
     },
     {
-     "name": "Stepping",
-     "tier": "medium"
+     "main": "Stepping",
+     "p": 0.033
     },
     {
-     "name": "Tap dance",
-     "tier": "medium"
+     "main": "Tap dance",
+     "p": 0.029
     },
     {
-     "name": "Gee's Bend quilts",
-     "tier": "medium"
+     "main": "Gee's Bend quilts",
+     "p": 0.026
     },
     {
-     "name": "Photography",
-     "tier": "medium"
+     "main": "Photography",
+     "p": 0.023
     },
     {
-     "name": "Ring shout",
-     "tier": "niche"
+     "main": "Ring shout",
+     "p": 0.0021
     },
     {
-     "name": "Juba dance",
-     "tier": "niche"
+     "main": "Juba dance",
+     "p": 0.0018
     },
     {
-     "name": "Cakewalk",
-     "tier": "niche"
+     "main": "Cakewalk",
+     "p": 0.0016
     },
     {
-     "name": "Lindy Hop",
-     "tier": "niche"
+     "main": "Lindy Hop",
+     "p": 0.0014
     },
     {
-     "name": "Krumping",
-     "tier": "niche"
+     "main": "Krumping",
+     "p": 0.0012
     },
     {
-     "name": "Vogueing",
-     "tier": "niche"
+     "main": "Vogueing",
+     "p": 0.001
     },
     {
-     "name": "Afrofuturist art",
-     "tier": "niche"
+     "main": "Afrofuturist art",
+     "p": 0.00089
     },
     {
-     "name": "Collage",
-     "tier": "niche"
+     "main": "Collage",
+     "p": 0.00078
     },
     {
-     "name": "Jazz poetry",
-     "tier": "niche"
+     "main": "Jazz poetry",
+     "p": 0.00068
     },
     {
-     "name": "Blues poetry",
-     "tier": "niche"
+     "main": "Blues poetry",
+     "p": 0.00059
     },
     {
-     "name": "Signifying",
-     "tier": "niche"
+     "main": "Signifying",
+     "p": 0.00051
     },
     {
-     "name": "Call and response",
-     "tier": "niche"
+     "main": "Call and response",
+     "p": 0.00044
     },
     {
-     "name": "Freestyle rap",
-     "tier": "niche"
+     "main": "Freestyle rap",
+     "p": 0.00039
     },
     {
-     "name": "Griot storytelling",
-     "tier": "niche"
+     "main": "Griot storytelling",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -4474,80 +4474,80 @@
    "topic": "Economics",
    "answers": [
     {
-     "name": "Brotherhood of Sleeping Car Porters",
-     "tier": "broad"
+     "main": "Brotherhood of Sleeping Car Porters",
+     "p": 0.2
     },
     {
-     "name": "Memphis sanitation strike",
-     "tier": "broad"
+     "main": "Memphis sanitation strike",
+     "p": 0.17
     },
     {
-     "name": "Black Wall Street",
-     "tier": "broad"
+     "main": "Black Wall Street",
+     "p": 0.15
     },
     {
-     "name": "Freedmen's Bureau",
-     "tier": "broad"
+     "main": "Freedmen's Bureau",
+     "p": 0.13
     },
     {
-     "name": "A. Philip Randolph",
-     "tier": "medium"
+     "main": "A. Philip Randolph",
+     "p": 0.048
     },
     {
-     "name": "March on Washington Movement",
-     "tier": "medium"
+     "main": "March on Washington Movement",
+     "p": 0.043
     },
     {
-     "name": "Colored Farmers' Alliance",
-     "tier": "medium"
+     "main": "Colored Farmers' Alliance",
+     "p": 0.038
     },
     {
-     "name": "Buy Black campaigns",
-     "tier": "medium"
+     "main": "Buy Black campaigns",
+     "p": 0.034
     },
     {
-     "name": "Don't Buy Where You Can't Work",
-     "tier": "medium"
+     "main": "Don't Buy Where You Can't Work",
+     "p": 0.03
     },
     {
-     "name": "Atlanta washerwomen's strike",
-     "tier": "niche"
+     "main": "Atlanta washerwomen's strike",
+     "p": 0.0024
     },
     {
-     "name": "Southern Tenant Farmers' Union",
-     "tier": "niche"
+     "main": "Southern Tenant Farmers' Union",
+     "p": 0.0021
     },
     {
-     "name": "Dodge Revolutionary Union Movement",
-     "tier": "niche"
+     "main": "Dodge Revolutionary Union Movement",
+     "p": 0.0018
     },
     {
-     "name": "National Negro Business League",
-     "tier": "niche"
+     "main": "National Negro Business League",
+     "p": 0.0016
     },
     {
-     "name": "Freedom Farm Cooperative",
-     "tier": "niche"
+     "main": "Freedom Farm Cooperative",
+     "p": 0.0014
     },
     {
-     "name": "Operation Breadbasket",
-     "tier": "niche"
+     "main": "Operation Breadbasket",
+     "p": 0.0012
     },
     {
-     "name": "Rainbow PUSH",
-     "tier": "niche"
+     "main": "Rainbow PUSH",
+     "p": 0.001
     },
     {
-     "name": "Maggie Walker's bank",
-     "tier": "niche"
+     "main": "Maggie Walker's bank",
+     "p": 0.0009
     },
     {
-     "name": "Black Cooperative movement",
-     "tier": "niche"
+     "main": "Black Cooperative movement",
+     "p": 0.00078
     },
     {
-     "name": "Pullman porters' union",
-     "tier": "niche"
+     "main": "Pullman porters' union",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -4561,88 +4561,88 @@
    "topic": "Memory and Place",
    "answers": [
     {
-     "name": "National Museum of African American History and Culture",
-     "tier": "broad"
+     "main": "National Museum of African American History and Culture",
+     "p": 0.19
     },
     {
-     "name": "Martin Luther King Jr. Memorial",
-     "tier": "broad"
+     "main": "Martin Luther King Jr. Memorial",
+     "p": 0.17
     },
     {
-     "name": "Underground Railroad sites",
-     "tier": "broad"
+     "main": "Underground Railroad sites",
+     "p": 0.14
     },
     {
-     "name": "Lorraine Motel",
-     "tier": "broad"
+     "main": "Lorraine Motel",
+     "p": 0.12
     },
     {
-     "name": "National Civil Rights Museum",
-     "tier": "medium"
+     "main": "National Civil Rights Museum",
+     "p": 0.046
     },
     {
-     "name": "Edmund Pettus Bridge",
-     "tier": "medium"
+     "main": "Edmund Pettus Bridge",
+     "p": 0.041
     },
     {
-     "name": "Whitney Plantation",
-     "tier": "medium"
+     "main": "Whitney Plantation",
+     "p": 0.037
     },
     {
-     "name": "Harriet Tubman Underground Railroad National Historical Park",
-     "tier": "medium"
+     "main": "Harriet Tubman Underground Railroad National Historical Park",
+     "p": 0.033
     },
     {
-     "name": "Schomburg Center",
-     "tier": "medium"
+     "main": "Schomburg Center",
+     "p": 0.029
     },
     {
-     "name": "DuSable Museum",
-     "tier": "medium"
+     "main": "DuSable Museum",
+     "p": 0.026
     },
     {
-     "name": "National Memorial for Peace and Justice",
-     "tier": "niche"
+     "main": "National Memorial for Peace and Justice",
+     "p": 0.0023
     },
     {
-     "name": "Legacy Museum",
-     "tier": "niche"
+     "main": "Legacy Museum",
+     "p": 0.002
     },
     {
-     "name": "Birmingham Civil Rights Institute",
-     "tier": "niche"
+     "main": "Birmingham Civil Rights Institute",
+     "p": 0.0018
     },
     {
-     "name": "Greenwood Rising",
-     "tier": "niche"
+     "main": "Greenwood Rising",
+     "p": 0.0015
     },
     {
-     "name": "African Burial Ground National Monument",
-     "tier": "niche"
+     "main": "African Burial Ground National Monument",
+     "p": 0.0013
     },
     {
-     "name": "Brown v. Board National Historical Park",
-     "tier": "niche"
+     "main": "Brown v. Board National Historical Park",
+     "p": 0.0012
     },
     {
-     "name": "Tuskegee Airmen National Historic Site",
-     "tier": "niche"
+     "main": "Tuskegee Airmen National Historic Site",
+     "p": 0.001
     },
     {
-     "name": "Little Rock Central High School",
-     "tier": "niche"
+     "main": "Little Rock Central High School",
+     "p": 0.00087
     },
     {
-     "name": "Charles H. Wright Museum",
-     "tier": "niche"
+     "main": "Charles H. Wright Museum",
+     "p": 0.00076
     },
     {
-     "name": "Fort Mose",
-     "tier": "niche"
+     "main": "Fort Mose",
+     "p": 0.00066
     },
     {
-     "name": "Emmett Till Interpretive Center",
-     "tier": "niche"
+     "main": "Emmett Till Interpretive Center",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -4656,108 +4656,108 @@
    "topic": "Arts and Culture",
    "answers": [
     {
-     "name": "Roots",
-     "tier": "broad"
+     "main": "Roots",
+     "p": 0.17
     },
     {
-     "name": "Selma",
-     "tier": "broad"
+     "main": "Selma",
+     "p": 0.15
     },
     {
-     "name": "Hidden Figures",
-     "tier": "broad"
+     "main": "Hidden Figures",
+     "p": 0.13
     },
     {
-     "name": "12 Years a Slave",
-     "tier": "broad"
+     "main": "12 Years a Slave",
+     "p": 0.11
     },
     {
-     "name": "Black Panther",
-     "tier": "broad"
+     "main": "Black Panther",
+     "p": 0.094
     },
     {
-     "name": "A Raisin in the Sun",
-     "tier": "medium"
+     "main": "A Raisin in the Sun",
+     "p": 0.041
     },
     {
-     "name": "Fences",
-     "tier": "medium"
+     "main": "Fences",
+     "p": 0.037
     },
     {
-     "name": "Glory",
-     "tier": "medium"
+     "main": "Glory",
+     "p": 0.033
     },
     {
-     "name": "Malcolm X",
-     "tier": "medium"
+     "main": "Malcolm X",
+     "p": 0.029
     },
     {
-     "name": "Get Out",
-     "tier": "medium"
+     "main": "Get Out",
+     "p": 0.026
     },
     {
-     "name": "Moonlight",
-     "tier": "medium"
+     "main": "Moonlight",
+     "p": 0.023
     },
     {
-     "name": "Do the Right Thing",
-     "tier": "niche"
+     "main": "Do the Right Thing",
+     "p": 0.0021
     },
     {
-     "name": "The Color Purple",
-     "tier": "niche"
+     "main": "The Color Purple",
+     "p": 0.0018
     },
     {
-     "name": "Eyes on the Prize",
-     "tier": "niche"
+     "main": "Eyes on the Prize",
+     "p": 0.0016
     },
     {
-     "name": "13th",
-     "tier": "niche"
+     "main": "13th",
+     "p": 0.0014
     },
     {
-     "name": "Harriet",
-     "tier": "niche"
+     "main": "Harriet",
+     "p": 0.0012
     },
     {
-     "name": "Judas and the Black Messiah",
-     "tier": "niche"
+     "main": "Judas and the Black Messiah",
+     "p": 0.001
     },
     {
-     "name": "Ma Rainey's Black Bottom",
-     "tier": "niche"
+     "main": "Ma Rainey's Black Bottom",
+     "p": 0.00089
     },
     {
-     "name": "Fruitvale Station",
-     "tier": "niche"
+     "main": "Fruitvale Station",
+     "p": 0.00078
     },
     {
-     "name": "When They See Us",
-     "tier": "niche"
+     "main": "When They See Us",
+     "p": 0.00067
     },
     {
-     "name": "Watchmen",
-     "tier": "niche"
+     "main": "Watchmen",
+     "p": 0.00059
     },
     {
-     "name": "Till",
-     "tier": "niche"
+     "main": "Till",
+     "p": 0.00051
     },
     {
-     "name": "The Piano Lesson",
-     "tier": "niche"
+     "main": "The Piano Lesson",
+     "p": 0.00044
     },
     {
-     "name": "For Colored Girls",
-     "tier": "niche"
+     "main": "For Colored Girls",
+     "p": 0.00039
     },
     {
-     "name": "Daughters of the Dust",
-     "tier": "niche"
+     "main": "Daughters of the Dust",
+     "p": 0.00034
     },
     {
-     "name": "Origin",
-     "tier": "niche"
+     "main": "Origin",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -4771,108 +4771,108 @@
    "topic": "Firsts",
    "answers": [
     {
-     "name": "Jackie Robinson",
-     "tier": "broad"
+     "main": "Jackie Robinson",
+     "p": 0.17
     },
     {
-     "name": "Barack Obama",
-     "tier": "broad"
+     "main": "Barack Obama",
+     "p": 0.15
     },
     {
-     "name": "Thurgood Marshall",
-     "tier": "broad"
+     "main": "Thurgood Marshall",
+     "p": 0.13
     },
     {
-     "name": "Mae Jemison",
-     "tier": "broad"
+     "main": "Mae Jemison",
+     "p": 0.11
     },
     {
-     "name": "Shirley Chisholm",
-     "tier": "broad"
+     "main": "Shirley Chisholm",
+     "p": 0.094
     },
     {
-     "name": "Hattie McDaniel",
-     "tier": "medium"
+     "main": "Hattie McDaniel",
+     "p": 0.041
     },
     {
-     "name": "Sidney Poitier",
-     "tier": "medium"
+     "main": "Sidney Poitier",
+     "p": 0.037
     },
     {
-     "name": "Guion Bluford",
-     "tier": "medium"
+     "main": "Guion Bluford",
+     "p": 0.033
     },
     {
-     "name": "Colin Powell",
-     "tier": "medium"
+     "main": "Colin Powell",
+     "p": 0.029
     },
     {
-     "name": "Oprah Winfrey",
-     "tier": "medium"
+     "main": "Oprah Winfrey",
+     "p": 0.026
     },
     {
-     "name": "Kamala Harris",
-     "tier": "medium"
+     "main": "Kamala Harris",
+     "p": 0.023
     },
     {
-     "name": "Rebecca Lee Crumpler",
-     "tier": "niche"
+     "main": "Rebecca Lee Crumpler",
+     "p": 0.0021
     },
     {
-     "name": "Edward Bouchet",
-     "tier": "niche"
+     "main": "Edward Bouchet",
+     "p": 0.0018
     },
     {
-     "name": "Bessie Coleman",
-     "tier": "niche"
+     "main": "Bessie Coleman",
+     "p": 0.0016
     },
     {
-     "name": "Hiram Revels",
-     "tier": "niche"
+     "main": "Hiram Revels",
+     "p": 0.0014
     },
     {
-     "name": "Ralph Bunche",
-     "tier": "niche"
+     "main": "Ralph Bunche",
+     "p": 0.0012
     },
     {
-     "name": "Gwendolyn Brooks",
-     "tier": "niche"
+     "main": "Gwendolyn Brooks",
+     "p": 0.001
     },
     {
-     "name": "Constance Baker Motley",
-     "tier": "niche"
+     "main": "Constance Baker Motley",
+     "p": 0.00089
     },
     {
-     "name": "Robert C. Weaver",
-     "tier": "niche"
+     "main": "Robert C. Weaver",
+     "p": 0.00078
     },
     {
-     "name": "Halle Berry",
-     "tier": "niche"
+     "main": "Halle Berry",
+     "p": 0.00067
     },
     {
-     "name": "Denzel Washington",
-     "tier": "niche"
+     "main": "Denzel Washington",
+     "p": 0.00059
     },
     {
-     "name": "Ursula Burns",
-     "tier": "niche"
+     "main": "Ursula Burns",
+     "p": 0.00051
     },
     {
-     "name": "Misty Copeland",
-     "tier": "niche"
+     "main": "Misty Copeland",
+     "p": 0.00044
     },
     {
-     "name": "Toni Morrison",
-     "tier": "niche"
+     "main": "Toni Morrison",
+     "p": 0.00039
     },
     {
-     "name": "Ketanji Brown Jackson",
-     "tier": "niche"
+     "main": "Ketanji Brown Jackson",
+     "p": 0.00034
     },
     {
-     "name": "Matthew Henson",
-     "tier": "niche"
+     "main": "Matthew Henson",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -4886,88 +4886,88 @@
    "topic": "Sources",
    "answers": [
     {
-     "name": "Narrative of the Life of Frederick Douglass",
-     "tier": "broad"
+     "main": "Narrative of the Life of Frederick Douglass",
+     "p": 0.2
     },
     {
-     "name": "Letter from Birmingham Jail",
-     "tier": "broad"
+     "main": "Letter from Birmingham Jail",
+     "p": 0.17
     },
     {
-     "name": "I Have a Dream",
-     "tier": "broad"
+     "main": "I Have a Dream",
+     "p": 0.15
     },
     {
-     "name": "Emancipation Proclamation",
-     "tier": "broad"
+     "main": "Emancipation Proclamation",
+     "p": 0.13
     },
     {
-     "name": "Ain't I a Woman",
-     "tier": "medium"
+     "main": "Ain't I a Woman",
+     "p": 0.048
     },
     {
-     "name": "The Souls of Black Folk",
-     "tier": "medium"
+     "main": "The Souls of Black Folk",
+     "p": 0.042
     },
     {
-     "name": "Appeal to the Coloured Citizens of the World",
-     "tier": "medium"
+     "main": "Appeal to the Coloured Citizens of the World",
+     "p": 0.038
     },
     {
-     "name": "What to the Slave Is the Fourth of July",
-     "tier": "medium"
+     "main": "What to the Slave Is the Fourth of July",
+     "p": 0.034
     },
     {
-     "name": "Atlanta Exposition Address",
-     "tier": "medium"
+     "main": "Atlanta Exposition Address",
+     "p": 0.03
     },
     {
-     "name": "Incidents in the Life of a Slave Girl",
-     "tier": "niche"
+     "main": "Incidents in the Life of a Slave Girl",
+     "p": 0.0024
     },
     {
-     "name": "Southern Horrors",
-     "tier": "niche"
+     "main": "Southern Horrors",
+     "p": 0.0021
     },
     {
-     "name": "The Ballot or the Bullet",
-     "tier": "niche"
+     "main": "The Ballot or the Bullet",
+     "p": 0.0018
     },
     {
-     "name": "Combahee River Collective Statement",
-     "tier": "niche"
+     "main": "Combahee River Collective Statement",
+     "p": 0.0016
     },
     {
-     "name": "The Fire Next Time",
-     "tier": "niche"
+     "main": "The Fire Next Time",
+     "p": 0.0014
     },
     {
-     "name": "Black Power manifesto",
-     "tier": "niche"
+     "main": "Black Power manifesto",
+     "p": 0.0012
     },
     {
-     "name": "Ten-Point Program",
-     "tier": "niche"
+     "main": "Ten-Point Program",
+     "p": 0.001
     },
     {
-     "name": "Field Order No. 15",
-     "tier": "niche"
+     "main": "Field Order No. 15",
+     "p": 0.0009
     },
     {
-     "name": "Freedom's Journal first issue",
-     "tier": "niche"
+     "main": "Freedom's Journal first issue",
+     "p": 0.00078
     },
     {
-     "name": "A Voice from the South",
-     "tier": "niche"
+     "main": "A Voice from the South",
+     "p": 0.00068
     },
     {
-     "name": "The Talented Tenth essay",
-     "tier": "niche"
+     "main": "The Talented Tenth essay",
+     "p": 0.00059
     },
     {
-     "name": "Notes of a Native Son",
-     "tier": "niche"
+     "main": "Notes of a Native Son",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -4981,107 +4981,107 @@
    "topic": "Arts and Culture",
    "answers": [
     {
-     "name": "Fried chicken",
-     "tier": "broad"
+     "main": "Fried chicken",
+     "p": 0.17
     },
     {
-     "name": "Collard greens",
-     "tier": "broad"
+     "main": "Collard greens",
+     "p": 0.15
     },
     {
-     "name": "Cornbread",
-     "tier": "broad"
+     "main": "Cornbread",
+     "p": 0.13
     },
     {
-     "name": "Mac and cheese",
-     "tier": "broad"
+     "main": "Mac and cheese",
+     "p": 0.11
     },
     {
-     "name": "Sweet potato pie",
-     "tier": "broad"
+     "main": "Sweet potato pie",
+     "p": 0.094
     },
     {
-     "name": "Black-eyed peas",
-     "tier": "medium"
+     "main": "Black-eyed peas",
+     "p": 0.041
     },
     {
-     "name": "Gumbo",
-     "tier": "medium"
+     "main": "Gumbo",
+     "p": 0.037
     },
     {
-     "name": "Okra",
-     "tier": "medium"
+     "main": "Okra",
+     "p": 0.033
     },
     {
-     "name": "Chitlins",
-     "tier": "medium",
+     "main": "Chitlins",
      "aliases": [
       "chitterlings"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Hoppin' John",
-     "tier": "medium"
+     "main": "Hoppin' John",
+     "p": 0.026
     },
     {
-     "name": "Red beans and rice",
-     "tier": "medium"
+     "main": "Red beans and rice",
+     "p": 0.023
     },
     {
-     "name": "Jollof rice",
-     "tier": "niche"
+     "main": "Jollof rice",
+     "p": 0.0021
     },
     {
-     "name": "Red drink",
-     "tier": "niche"
+     "main": "Red drink",
+     "p": 0.0018
     },
     {
-     "name": "Hush puppies",
-     "tier": "niche"
+     "main": "Hush puppies",
+     "p": 0.0016
     },
     {
-     "name": "Benne wafers",
-     "tier": "niche"
+     "main": "Benne wafers",
+     "p": 0.0014
     },
     {
-     "name": "Peach cobbler",
-     "tier": "niche"
+     "main": "Peach cobbler",
+     "p": 0.0012
     },
     {
-     "name": "Smothered pork chops",
-     "tier": "niche"
+     "main": "Smothered pork chops",
+     "p": 0.001
     },
     {
-     "name": "Candied yams",
-     "tier": "niche"
+     "main": "Candied yams",
+     "p": 0.00089
     },
     {
-     "name": "Shrimp and grits",
-     "tier": "niche"
+     "main": "Shrimp and grits",
+     "p": 0.00078
     },
     {
-     "name": "Barbecue",
-     "tier": "niche"
+     "main": "Barbecue",
+     "p": 0.00068
     },
     {
-     "name": "Fried catfish",
-     "tier": "niche"
+     "main": "Fried catfish",
+     "p": 0.00059
     },
     {
-     "name": "Oxtails",
-     "tier": "niche"
+     "main": "Oxtails",
+     "p": 0.00051
     },
     {
-     "name": "Pot likker",
-     "tier": "niche"
+     "main": "Pot likker",
+     "p": 0.00044
     },
     {
-     "name": "Red velvet cake",
-     "tier": "niche"
+     "main": "Red velvet cake",
+     "p": 0.00039
     },
     {
-     "name": "Johnnycakes",
-     "tier": "niche"
+     "main": "Johnnycakes",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -5095,84 +5095,84 @@
    "topic": "Jim Crow",
    "answers": [
     {
-     "name": "Segregated schools",
-     "tier": "broad"
+     "main": "Segregated schools",
+     "p": 0.19
     },
     {
-     "name": "Segregated buses",
-     "tier": "broad"
+     "main": "Segregated buses",
+     "p": 0.17
     },
     {
-     "name": "Segregated lunch counters",
-     "tier": "broad"
+     "main": "Segregated lunch counters",
+     "p": 0.14
     },
     {
-     "name": "Segregated swimming pools",
-     "tier": "broad"
+     "main": "Segregated swimming pools",
+     "p": 0.12
     },
     {
-     "name": "Segregated trains",
-     "tier": "medium"
+     "main": "Segregated trains",
+     "p": 0.046
     },
     {
-     "name": "Segregated libraries",
-     "tier": "medium"
+     "main": "Segregated libraries",
+     "p": 0.041
     },
     {
-     "name": "Segregated military",
-     "tier": "medium"
+     "main": "Segregated military",
+     "p": 0.037
     },
     {
-     "name": "Housing covenants",
-     "tier": "medium"
+     "main": "Housing covenants",
+     "p": 0.033
     },
     {
-     "name": "Segregated universities",
-     "tier": "medium"
+     "main": "Segregated universities",
+     "p": 0.029
     },
     {
-     "name": "Segregated bus terminals",
-     "tier": "medium"
+     "main": "Segregated bus terminals",
+     "p": 0.026
     },
     {
-     "name": "Segregated hospitals",
-     "tier": "niche"
+     "main": "Segregated hospitals",
+     "p": 0.0023
     },
     {
-     "name": "Segregated churches",
-     "tier": "niche"
+     "main": "Segregated churches",
+     "p": 0.002
     },
     {
-     "name": "Segregated beaches",
-     "tier": "niche"
+     "main": "Segregated beaches",
+     "p": 0.0018
     },
     {
-     "name": "Segregated theaters",
-     "tier": "niche"
+     "main": "Segregated theaters",
+     "p": 0.0015
     },
     {
-     "name": "Segregated parks",
-     "tier": "niche"
+     "main": "Segregated parks",
+     "p": 0.0013
     },
     {
-     "name": "White primaries",
-     "tier": "niche"
+     "main": "White primaries",
+     "p": 0.0012
     },
     {
-     "name": "Segregated juries",
-     "tier": "niche"
+     "main": "Segregated juries",
+     "p": 0.001
     },
     {
-     "name": "Segregated cemeteries",
-     "tier": "niche"
+     "main": "Segregated cemeteries",
+     "p": 0.00087
     },
     {
-     "name": "Segregated sports leagues",
-     "tier": "niche"
+     "main": "Segregated sports leagues",
+     "p": 0.00076
     },
     {
-     "name": "Segregated unions",
-     "tier": "niche"
+     "main": "Segregated unions",
+     "p": 0.00066
     }
    ],
    "decoys": [
@@ -5186,84 +5186,84 @@
    "topic": "Theory",
    "answers": [
     {
-     "name": "Kinship networks",
-     "tier": "broad"
+     "main": "Kinship networks",
+     "p": 0.2
     },
     {
-     "name": "Extended family",
-     "tier": "broad"
+     "main": "Extended family",
+     "p": 0.17
     },
     {
-     "name": "Church community",
-     "tier": "broad"
+     "main": "Church community",
+     "p": 0.15
     },
     {
-     "name": "Black identity",
-     "tier": "broad"
+     "main": "Black identity",
+     "p": 0.13
     },
     {
-     "name": "Fictive kin",
-     "tier": "medium"
+     "main": "Fictive kin",
+     "p": 0.048
     },
     {
-     "name": "Mutual aid societies",
-     "tier": "medium"
+     "main": "Mutual aid societies",
+     "p": 0.043
     },
     {
-     "name": "Naming practices",
-     "tier": "medium"
+     "main": "Naming practices",
+     "p": 0.038
     },
     {
-     "name": "Oral history",
-     "tier": "medium"
+     "main": "Oral history",
+     "p": 0.034
     },
     {
-     "name": "Community uplift",
-     "tier": "medium"
+     "main": "Community uplift",
+     "p": 0.03
     },
     {
-     "name": "Gullah Geechee culture",
-     "tier": "niche"
+     "main": "Gullah Geechee culture",
+     "p": 0.0024
     },
     {
-     "name": "Creole identity",
-     "tier": "niche"
+     "main": "Creole identity",
+     "p": 0.0021
     },
     {
-     "name": "Afro-Latino identity",
-     "tier": "niche"
+     "main": "Afro-Latino identity",
+     "p": 0.0018
     },
     {
-     "name": "Black immigrant communities",
-     "tier": "niche"
+     "main": "Black immigrant communities",
+     "p": 0.0016
     },
     {
-     "name": "Freedom colonies",
-     "tier": "niche"
+     "main": "Freedom colonies",
+     "p": 0.0014
     },
     {
-     "name": "Lodges and fraternal orders",
-     "tier": "niche"
+     "main": "Lodges and fraternal orders",
+     "p": 0.0012
     },
     {
-     "name": "Women's clubs",
-     "tier": "niche"
+     "main": "Women's clubs",
+     "p": 0.001
     },
     {
-     "name": "Benevolent societies",
-     "tier": "niche"
+     "main": "Benevolent societies",
+     "p": 0.0009
     },
     {
-     "name": "Hometown associations",
-     "tier": "niche"
+     "main": "Hometown associations",
+     "p": 0.00078
     },
     {
-     "name": "Family separation under slavery",
-     "tier": "niche"
+     "main": "Family separation under slavery",
+     "p": 0.00068
     },
     {
-     "name": "Last Seen ads",
-     "tier": "niche"
+     "main": "Last Seen ads",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -5277,100 +5277,100 @@
    "topic": "Diaspora",
    "answers": [
     {
-     "name": "Swahili",
-     "tier": "broad"
+     "main": "Swahili",
+     "p": 0.19
     },
     {
-     "name": "Yoruba",
-     "tier": "broad"
+     "main": "Yoruba",
+     "p": 0.17
     },
     {
-     "name": "Arabic",
-     "tier": "broad"
+     "main": "Arabic",
+     "p": 0.14
     },
     {
-     "name": "Haitian Creole",
-     "tier": "broad"
+     "main": "Haitian Creole",
+     "p": 0.12
     },
     {
-     "name": "Igbo",
-     "tier": "medium"
+     "main": "Igbo",
+     "p": 0.046
     },
     {
-     "name": "Hausa",
-     "tier": "medium"
+     "main": "Hausa",
+     "p": 0.041
     },
     {
-     "name": "Wolof",
-     "tier": "medium"
+     "main": "Wolof",
+     "p": 0.037
     },
     {
-     "name": "Zulu",
-     "tier": "medium"
+     "main": "Zulu",
+     "p": 0.033
     },
     {
-     "name": "Amharic",
-     "tier": "medium"
+     "main": "Amharic",
+     "p": 0.029
     },
     {
-     "name": "Gullah",
-     "tier": "medium"
+     "main": "Gullah",
+     "p": 0.026
     },
     {
-     "name": "Twi",
-     "tier": "niche"
+     "main": "Twi",
+     "p": 0.0023
     },
     {
-     "name": "Akan",
-     "tier": "niche"
+     "main": "Akan",
+     "p": 0.002
     },
     {
-     "name": "Fula",
-     "tier": "niche"
+     "main": "Fula",
+     "p": 0.0017
     },
     {
-     "name": "Mandinka",
-     "tier": "niche"
+     "main": "Mandinka",
+     "p": 0.0015
     },
     {
-     "name": "Kikongo",
-     "tier": "niche"
+     "main": "Kikongo",
+     "p": 0.0013
     },
     {
-     "name": "Ewe",
-     "tier": "niche"
+     "main": "Ewe",
+     "p": 0.0012
     },
     {
-     "name": "Bantu languages",
-     "tier": "niche"
+     "main": "Bantu languages",
+     "p": 0.001
     },
     {
-     "name": "Niger-Congo",
-     "tier": "niche"
+     "main": "Niger-Congo",
+     "p": 0.00087
     },
     {
-     "name": "Afro-Asiatic",
-     "tier": "niche"
+     "main": "Afro-Asiatic",
+     "p": 0.00076
     },
     {
-     "name": "Nilo-Saharan",
-     "tier": "niche"
+     "main": "Nilo-Saharan",
+     "p": 0.00066
     },
     {
-     "name": "Papiamento",
-     "tier": "niche"
+     "main": "Papiamento",
+     "p": 0.00057
     },
     {
-     "name": "Jamaican Patois",
-     "tier": "niche"
+     "main": "Jamaican Patois",
+     "p": 0.0005
     },
     {
-     "name": "Louisiana Creole",
-     "tier": "niche"
+     "main": "Louisiana Creole",
+     "p": 0.00043
     },
     {
-     "name": "Garifuna",
-     "tier": "niche"
+     "main": "Garifuna",
+     "p": 0.00038
     }
    ],
    "decoys": [

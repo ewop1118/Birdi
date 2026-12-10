@@ -6,213 +6,213 @@
    "topic": "Cells",
    "answers": [
     {
-     "name": "Nucleus",
-     "tier": "broad"
+     "main": "Nucleus",
+     "p": 0.14
     },
     {
-     "name": "Mitochondria",
-     "tier": "broad",
+     "main": "Mitochondria",
      "aliases": [
       "mitochondrion"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Cell membrane",
-     "tier": "broad",
+     "main": "Cell membrane",
      "aliases": [
       "plasma membrane"
-     ]
+     ],
+     "p": 0.1
     },
     {
-     "name": "Cytoplasm",
-     "tier": "broad"
+     "main": "Cytoplasm",
+     "p": 0.089
     },
     {
-     "name": "Ribosome",
-     "tier": "broad",
+     "main": "Ribosome",
      "aliases": [
       "ribosomes"
-     ]
+     ],
+     "p": 0.077
     },
     {
-     "name": "Chloroplast",
-     "tier": "broad",
+     "main": "Chloroplast",
      "aliases": [
       "chloroplasts"
-     ]
+     ],
+     "p": 0.066
     },
     {
-     "name": "Cell wall",
-     "tier": "broad"
+     "main": "Cell wall",
+     "p": 0.057
     },
     {
-     "name": "Endoplasmic reticulum",
-     "tier": "medium",
+     "main": "Endoplasmic reticulum",
      "aliases": [
       "er",
       "rough er",
       "smooth er",
       "rough endoplasmic reticulum",
       "smooth endoplasmic reticulum"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Golgi apparatus",
-     "tier": "medium",
+     "main": "Golgi apparatus",
      "aliases": [
       "golgi",
       "golgi body",
       "golgi complex"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Lysosome",
-     "tier": "medium",
+     "main": "Lysosome",
      "aliases": [
       "lysosomes"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Vacuole",
-     "tier": "medium",
+     "main": "Vacuole",
      "aliases": [
       "central vacuole"
-     ]
+     ],
+     "p": 0.024
     },
     {
-     "name": "Nucleolus",
-     "tier": "medium"
+     "main": "Nucleolus",
+     "p": 0.021
     },
     {
-     "name": "Cytoskeleton",
-     "tier": "medium"
+     "main": "Cytoskeleton",
+     "p": 0.019
     },
     {
-     "name": "Vesicle",
-     "tier": "medium",
+     "main": "Vesicle",
      "aliases": [
       "vesicles"
-     ]
+     ],
+     "p": 0.017
     },
     {
-     "name": "Nuclear envelope",
-     "tier": "medium",
+     "main": "Nuclear envelope",
      "aliases": [
       "nuclear membrane"
-     ]
+     ],
+     "p": 0.015
     },
     {
-     "name": "Peroxisome",
-     "tier": "niche"
+     "main": "Peroxisome",
+     "p": 0.0017
     },
     {
-     "name": "Centriole",
-     "tier": "niche",
+     "main": "Centriole",
      "aliases": [
       "centrioles"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Centrosome",
-     "tier": "niche"
+     "main": "Centrosome",
+     "p": 0.0013
     },
     {
-     "name": "Cilia",
-     "tier": "niche",
+     "main": "Cilia",
      "aliases": [
       "cilium"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Flagellum",
-     "tier": "niche",
+     "main": "Flagellum",
      "aliases": [
       "flagella"
-     ]
+     ],
+     "p": 0.00096
     },
     {
-     "name": "Microtubule",
-     "tier": "niche",
+     "main": "Microtubule",
      "aliases": [
       "microtubules"
-     ]
+     ],
+     "p": 0.00084
     },
     {
-     "name": "Microfilament",
-     "tier": "niche",
+     "main": "Microfilament",
      "aliases": [
       "microfilaments",
       "actin filaments"
-     ]
+     ],
+     "p": 0.00073
     },
     {
-     "name": "Intermediate filament",
-     "tier": "niche",
+     "main": "Intermediate filament",
      "aliases": [
       "intermediate filaments"
-     ]
+     ],
+     "p": 0.00063
     },
     {
-     "name": "Nuclear pore",
-     "tier": "niche",
+     "main": "Nuclear pore",
      "aliases": [
       "nuclear pores"
-     ]
+     ],
+     "p": 0.00055
     },
     {
-     "name": "Chromatin",
-     "tier": "niche"
+     "main": "Chromatin",
+     "p": 0.00048
     },
     {
-     "name": "Plasmodesmata",
-     "tier": "niche"
+     "main": "Plasmodesmata",
+     "p": 0.00042
     },
     {
-     "name": "Glyoxysome",
-     "tier": "niche"
+     "main": "Glyoxysome",
+     "p": 0.00036
     },
     {
-     "name": "Proteasome",
-     "tier": "niche"
+     "main": "Proteasome",
+     "p": 0.00032
     },
     {
-     "name": "Amyloplast",
-     "tier": "niche"
+     "main": "Amyloplast",
+     "p": 0.00027
     },
     {
-     "name": "Chromoplast",
-     "tier": "niche"
+     "main": "Chromoplast",
+     "p": 0.00024
     },
     {
-     "name": "Leucoplast",
-     "tier": "niche"
+     "main": "Leucoplast",
+     "p": 0.00021
     },
     {
-     "name": "Thylakoid",
-     "tier": "niche",
+     "main": "Thylakoid",
      "aliases": [
       "thylakoids"
-     ]
+     ],
+     "p": 0.00018
     },
     {
-     "name": "Cristae",
-     "tier": "niche"
+     "main": "Cristae",
+     "p": 0.00016
     },
     {
-     "name": "Glycocalyx",
-     "tier": "niche"
+     "main": "Glycocalyx",
+     "p": 0.00014
     },
     {
-     "name": "Basal body",
-     "tier": "niche"
+     "main": "Basal body",
+     "p": 0.00012
     },
     {
-     "name": "Contractile vacuole",
-     "tier": "niche"
+     "main": "Contractile vacuole",
+     "p": 0.0001
     },
     {
-     "name": "Endosome",
-     "tier": "niche"
+     "main": "Endosome",
+     "p": 0.00009
     }
    ]
   },
@@ -221,288 +221,288 @@
    "topic": "Human Anatomy",
    "answers": [
     {
-     "name": "Skull",
-     "tier": "broad"
+     "main": "Skull",
+     "p": 0.14
     },
     {
-     "name": "Femur",
-     "tier": "broad"
+     "main": "Femur",
+     "p": 0.12
     },
     {
-     "name": "Rib",
-     "tier": "broad",
+     "main": "Rib",
      "aliases": [
       "ribs"
-     ]
+     ],
+     "p": 0.1
     },
     {
-     "name": "Spine",
-     "tier": "broad",
+     "main": "Spine",
      "aliases": [
       "vertebra",
       "vertebrae",
       "backbone"
-     ]
+     ],
+     "p": 0.089
     },
     {
-     "name": "Pelvis",
-     "tier": "broad",
+     "main": "Pelvis",
      "aliases": [
       "hip bone"
-     ]
+     ],
+     "p": 0.076
     },
     {
-     "name": "Jaw",
-     "tier": "broad",
+     "main": "Jaw",
      "aliases": [
       "jawbone"
-     ]
+     ],
+     "p": 0.066
     },
     {
-     "name": "Humerus",
-     "tier": "medium"
+     "main": "Humerus",
+     "p": 0.033
     },
     {
-     "name": "Tibia",
-     "tier": "medium"
+     "main": "Tibia",
+     "p": 0.03
     },
     {
-     "name": "Fibula",
-     "tier": "medium"
+     "main": "Fibula",
+     "p": 0.026
     },
     {
-     "name": "Radius",
-     "tier": "medium"
+     "main": "Radius",
+     "p": 0.024
     },
     {
-     "name": "Ulna",
-     "tier": "medium"
+     "main": "Ulna",
+     "p": 0.021
     },
     {
-     "name": "Clavicle",
-     "tier": "medium",
+     "main": "Clavicle",
      "aliases": [
       "collarbone"
-     ]
+     ],
+     "p": 0.019
     },
     {
-     "name": "Scapula",
-     "tier": "medium",
+     "main": "Scapula",
      "aliases": [
       "shoulder blade"
-     ]
+     ],
+     "p": 0.017
     },
     {
-     "name": "Sternum",
-     "tier": "medium",
+     "main": "Sternum",
      "aliases": [
       "breastbone"
-     ]
+     ],
+     "p": 0.015
     },
     {
-     "name": "Patella",
-     "tier": "medium",
+     "main": "Patella",
      "aliases": [
       "kneecap"
-     ]
+     ],
+     "p": 0.013
     },
     {
-     "name": "Mandible",
-     "tier": "medium"
+     "main": "Mandible",
+     "p": 0.012
     },
     {
-     "name": "Cranium",
-     "tier": "medium"
+     "main": "Cranium",
+     "p": 0.01
     },
     {
-     "name": "Coccyx",
-     "tier": "medium",
+     "main": "Coccyx",
      "aliases": [
       "tailbone"
-     ]
+     ],
+     "p": 0.0093
     },
     {
-     "name": "Sacrum",
-     "tier": "medium"
+     "main": "Sacrum",
+     "p": 0.0083
     },
     {
-     "name": "Phalanges",
-     "tier": "medium",
+     "main": "Phalanges",
      "aliases": [
       "phalanx"
-     ]
+     ],
+     "p": 0.0074
     },
     {
-     "name": "Maxilla",
-     "tier": "niche"
+     "main": "Maxilla",
+     "p": 0.0017
     },
     {
-     "name": "Zygomatic",
-     "tier": "niche",
+     "main": "Zygomatic",
      "aliases": [
       "cheekbone",
       "zygomatic bone"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Occipital",
-     "tier": "niche",
+     "main": "Occipital",
      "aliases": [
       "occipital bone"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Parietal",
-     "tier": "niche",
+     "main": "Parietal",
      "aliases": [
       "parietal bone"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Temporal bone",
-     "tier": "niche"
+     "main": "Temporal bone",
+     "p": 0.00096
     },
     {
-     "name": "Frontal bone",
-     "tier": "niche"
+     "main": "Frontal bone",
+     "p": 0.00083
     },
     {
-     "name": "Sphenoid",
-     "tier": "niche"
+     "main": "Sphenoid",
+     "p": 0.00073
     },
     {
-     "name": "Ethmoid",
-     "tier": "niche"
+     "main": "Ethmoid",
+     "p": 0.00063
     },
     {
-     "name": "Hyoid",
-     "tier": "niche"
+     "main": "Hyoid",
+     "p": 0.00055
     },
     {
-     "name": "Malleus",
-     "tier": "niche",
+     "main": "Malleus",
      "aliases": [
       "hammer"
-     ]
+     ],
+     "p": 0.00048
     },
     {
-     "name": "Incus",
-     "tier": "niche",
+     "main": "Incus",
      "aliases": [
       "anvil"
-     ]
+     ],
+     "p": 0.00042
     },
     {
-     "name": "Stapes",
-     "tier": "niche",
+     "main": "Stapes",
      "aliases": [
       "stirrup"
-     ]
+     ],
+     "p": 0.00036
     },
     {
-     "name": "Calcaneus",
-     "tier": "niche",
+     "main": "Calcaneus",
      "aliases": [
       "heel bone"
-     ]
+     ],
+     "p": 0.00031
     },
     {
-     "name": "Talus",
-     "tier": "niche"
+     "main": "Talus",
+     "p": 0.00027
     },
     {
-     "name": "Navicular",
-     "tier": "niche"
+     "main": "Navicular",
+     "p": 0.00024
     },
     {
-     "name": "Cuboid",
-     "tier": "niche"
+     "main": "Cuboid",
+     "p": 0.00021
     },
     {
-     "name": "Cuneiform",
-     "tier": "niche"
+     "main": "Cuneiform",
+     "p": 0.00018
     },
     {
-     "name": "Metatarsal",
-     "tier": "niche",
+     "main": "Metatarsal",
      "aliases": [
       "metatarsals"
-     ]
+     ],
+     "p": 0.00016
     },
     {
-     "name": "Metacarpal",
-     "tier": "niche",
+     "main": "Metacarpal",
      "aliases": [
       "metacarpals"
-     ]
+     ],
+     "p": 0.00014
     },
     {
-     "name": "Scaphoid",
-     "tier": "niche"
+     "main": "Scaphoid",
+     "p": 0.00012
     },
     {
-     "name": "Lunate",
-     "tier": "niche"
+     "main": "Lunate",
+     "p": 0.0001
     },
     {
-     "name": "Triquetrum",
-     "tier": "niche"
+     "main": "Triquetrum",
+     "p": 0.00009
     },
     {
-     "name": "Pisiform",
-     "tier": "niche"
+     "main": "Pisiform",
+     "p": 0.000078
     },
     {
-     "name": "Trapezium",
-     "tier": "niche"
+     "main": "Trapezium",
+     "p": 0.000068
     },
     {
-     "name": "Trapezoid",
-     "tier": "niche"
+     "main": "Trapezoid",
+     "p": 0.000059
     },
     {
-     "name": "Capitate",
-     "tier": "niche"
+     "main": "Capitate",
+     "p": 0.000051
     },
     {
-     "name": "Hamate",
-     "tier": "niche"
+     "main": "Hamate",
+     "p": 0.000045
     },
     {
-     "name": "Ilium",
-     "tier": "niche"
+     "main": "Ilium",
+     "p": 0.000039
     },
     {
-     "name": "Ischium",
-     "tier": "niche"
+     "main": "Ischium",
+     "p": 0.000034
     },
     {
-     "name": "Pubis",
-     "tier": "niche"
+     "main": "Pubis",
+     "p": 0.000029
     },
     {
-     "name": "Atlas",
-     "tier": "niche"
+     "main": "Atlas",
+     "p": 0.000026
     },
     {
-     "name": "Axis",
-     "tier": "niche"
+     "main": "Axis",
+     "p": 0.000022
     },
     {
-     "name": "Vomer",
-     "tier": "niche"
+     "main": "Vomer",
+     "p": 0.000019
     },
     {
-     "name": "Lacrimal bone",
-     "tier": "niche"
+     "main": "Lacrimal bone",
+     "p": 0.000017
     },
     {
-     "name": "Nasal bone",
-     "tier": "niche"
+     "main": "Nasal bone",
+     "p": 0.000015
     },
     {
-     "name": "Palatine bone",
-     "tier": "niche"
+     "main": "Palatine bone",
+     "p": 0.000013
     }
    ]
   },
@@ -511,239 +511,239 @@
    "topic": "Human Anatomy",
    "answers": [
     {
-     "name": "Heart",
-     "tier": "broad"
+     "main": "Heart",
+     "p": 0.13
     },
     {
-     "name": "Brain",
-     "tier": "broad"
+     "main": "Brain",
+     "p": 0.11
     },
     {
-     "name": "Lungs",
-     "tier": "broad",
+     "main": "Lungs",
      "aliases": [
       "lung"
-     ]
+     ],
+     "p": 0.097
     },
     {
-     "name": "Stomach",
-     "tier": "broad"
+     "main": "Stomach",
+     "p": 0.083
     },
     {
-     "name": "Liver",
-     "tier": "broad"
+     "main": "Liver",
+     "p": 0.072
     },
     {
-     "name": "Skin",
-     "tier": "broad"
+     "main": "Skin",
+     "p": 0.061
     },
     {
-     "name": "Kidneys",
-     "tier": "broad",
+     "main": "Kidneys",
      "aliases": [
       "kidney"
-     ]
+     ],
+     "p": 0.053
     },
     {
-     "name": "Pancreas",
-     "tier": "medium"
+     "main": "Pancreas",
+     "p": 0.031
     },
     {
-     "name": "Spleen",
-     "tier": "medium"
+     "main": "Spleen",
+     "p": 0.028
     },
     {
-     "name": "Gallbladder",
-     "tier": "medium"
+     "main": "Gallbladder",
+     "p": 0.025
     },
     {
-     "name": "Small intestine",
-     "tier": "medium"
+     "main": "Small intestine",
+     "p": 0.022
     },
     {
-     "name": "Large intestine",
-     "tier": "medium",
+     "main": "Large intestine",
      "aliases": [
       "colon"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Bladder",
-     "tier": "medium",
+     "main": "Bladder",
      "aliases": [
       "urinary bladder"
-     ]
+     ],
+     "p": 0.018
     },
     {
-     "name": "Esophagus",
-     "tier": "medium"
+     "main": "Esophagus",
+     "p": 0.016
     },
     {
-     "name": "Appendix",
-     "tier": "medium"
+     "main": "Appendix",
+     "p": 0.014
     },
     {
-     "name": "Thyroid",
-     "tier": "medium",
+     "main": "Thyroid",
      "aliases": [
       "thyroid gland"
-     ]
+     ],
+     "p": 0.012
     },
     {
-     "name": "Tongue",
-     "tier": "medium"
+     "main": "Tongue",
+     "p": 0.011
     },
     {
-     "name": "Eyes",
-     "tier": "medium",
+     "main": "Eyes",
      "aliases": [
       "eye"
-     ]
+     ],
+     "p": 0.0098
     },
     {
-     "name": "Uterus",
-     "tier": "medium"
+     "main": "Uterus",
+     "p": 0.0087
     },
     {
-     "name": "Ovaries",
-     "tier": "medium",
+     "main": "Ovaries",
      "aliases": [
       "ovary"
-     ]
+     ],
+     "p": 0.0077
     },
     {
-     "name": "Testes",
-     "tier": "medium",
+     "main": "Testes",
      "aliases": [
       "testicles"
-     ]
+     ],
+     "p": 0.0069
     },
     {
-     "name": "Thymus",
-     "tier": "niche"
+     "main": "Thymus",
+     "p": 0.0016
     },
     {
-     "name": "Adrenal glands",
-     "tier": "niche",
+     "main": "Adrenal glands",
      "aliases": [
       "adrenal gland"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Pituitary gland",
-     "tier": "niche",
+     "main": "Pituitary gland",
      "aliases": [
       "pituitary"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Pineal gland",
-     "tier": "niche",
+     "main": "Pineal gland",
      "aliases": [
       "pineal"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Hypothalamus",
-     "tier": "niche"
+     "main": "Hypothalamus",
+     "p": 0.0009
     },
     {
-     "name": "Larynx",
-     "tier": "niche",
+     "main": "Larynx",
      "aliases": [
       "voice box"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Pharynx",
-     "tier": "niche"
+     "main": "Pharynx",
+     "p": 0.00068
     },
     {
-     "name": "Trachea",
-     "tier": "niche",
+     "main": "Trachea",
      "aliases": [
       "windpipe"
-     ]
+     ],
+     "p": 0.00059
     },
     {
-     "name": "Diaphragm",
-     "tier": "niche"
+     "main": "Diaphragm",
+     "p": 0.00051
     },
     {
-     "name": "Duodenum",
-     "tier": "niche"
+     "main": "Duodenum",
+     "p": 0.00045
     },
     {
-     "name": "Ileum",
-     "tier": "niche"
+     "main": "Ileum",
+     "p": 0.00039
     },
     {
-     "name": "Jejunum",
-     "tier": "niche"
+     "main": "Jejunum",
+     "p": 0.00034
     },
     {
-     "name": "Cecum",
-     "tier": "niche"
+     "main": "Cecum",
+     "p": 0.00029
     },
     {
-     "name": "Rectum",
-     "tier": "niche"
+     "main": "Rectum",
+     "p": 0.00026
     },
     {
-     "name": "Prostate",
-     "tier": "niche"
+     "main": "Prostate",
+     "p": 0.00022
     },
     {
-     "name": "Parathyroid glands",
-     "tier": "niche",
+     "main": "Parathyroid glands",
      "aliases": [
       "parathyroid"
-     ]
+     ],
+     "p": 0.00019
     },
     {
-     "name": "Tonsils",
-     "tier": "niche",
+     "main": "Tonsils",
      "aliases": [
       "tonsil"
-     ]
+     ],
+     "p": 0.00017
     },
     {
-     "name": "Cochlea",
-     "tier": "niche"
+     "main": "Cochlea",
+     "p": 0.00015
     },
     {
-     "name": "Cerebellum",
-     "tier": "niche"
+     "main": "Cerebellum",
+     "p": 0.00013
     },
     {
-     "name": "Medulla oblongata",
-     "tier": "niche"
+     "main": "Medulla oblongata",
+     "p": 0.00011
     },
     {
-     "name": "Ureter",
-     "tier": "niche",
+     "main": "Ureter",
      "aliases": [
       "ureters"
-     ]
+     ],
+     "p": 0.000097
     },
     {
-     "name": "Urethra",
-     "tier": "niche"
+     "main": "Urethra",
+     "p": 0.000084
     },
     {
-     "name": "Mesentery",
-     "tier": "niche"
+     "main": "Mesentery",
+     "p": 0.000073
     },
     {
-     "name": "Lymph nodes",
-     "tier": "niche",
+     "main": "Lymph nodes",
      "aliases": [
       "lymph node"
-     ]
+     ],
+     "p": 0.000064
     },
     {
-     "name": "Bone marrow",
-     "tier": "niche"
+     "main": "Bone marrow",
+     "p": 0.000055
     }
    ]
   },
@@ -752,151 +752,151 @@
    "topic": "Chemistry of Life",
    "answers": [
     {
-     "name": "Protein",
-     "tier": "broad",
+     "main": "Protein",
      "aliases": [
       "proteins"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Carbohydrate",
-     "tier": "broad",
+     "main": "Carbohydrate",
      "aliases": [
       "carbohydrates",
       "carbs"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Lipid",
-     "tier": "broad",
+     "main": "Lipid",
      "aliases": [
       "lipids",
       "fats"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Nucleic acid",
-     "tier": "broad",
+     "main": "Nucleic acid",
      "aliases": [
       "nucleic acids"
-     ]
+     ],
+     "p": 0.093
     },
     {
-     "name": "DNA",
-     "tier": "broad"
+     "main": "DNA",
+     "p": 0.08
     },
     {
-     "name": "RNA",
-     "tier": "broad"
+     "main": "RNA",
+     "p": 0.069
     },
     {
-     "name": "Amino acid",
-     "tier": "medium",
+     "main": "Amino acid",
      "aliases": [
       "amino acids"
-     ]
+     ],
+     "p": 0.035
     },
     {
-     "name": "Glucose",
-     "tier": "medium"
+     "main": "Glucose",
+     "p": 0.031
     },
     {
-     "name": "Monosaccharide",
-     "tier": "medium"
+     "main": "Monosaccharide",
+     "p": 0.028
     },
     {
-     "name": "Nucleotide",
-     "tier": "medium",
+     "main": "Nucleotide",
      "aliases": [
       "nucleotides"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Fatty acid",
-     "tier": "medium",
+     "main": "Fatty acid",
      "aliases": [
       "fatty acids"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Glycerol",
-     "tier": "medium"
+     "main": "Glycerol",
+     "p": 0.02
     },
     {
-     "name": "Starch",
-     "tier": "medium"
+     "main": "Starch",
+     "p": 0.017
     },
     {
-     "name": "Cellulose",
-     "tier": "medium"
+     "main": "Cellulose",
+     "p": 0.015
     },
     {
-     "name": "Glycogen",
-     "tier": "medium"
+     "main": "Glycogen",
+     "p": 0.014
     },
     {
-     "name": "Triglyceride",
-     "tier": "medium"
+     "main": "Triglyceride",
+     "p": 0.012
     },
     {
-     "name": "Phospholipid",
-     "tier": "niche"
+     "main": "Phospholipid",
+     "p": 0.0017
     },
     {
-     "name": "Steroid",
-     "tier": "niche"
+     "main": "Steroid",
+     "p": 0.0015
     },
     {
-     "name": "Chitin",
-     "tier": "niche"
+     "main": "Chitin",
+     "p": 0.0013
     },
     {
-     "name": "Disaccharide",
-     "tier": "niche"
+     "main": "Disaccharide",
+     "p": 0.0012
     },
     {
-     "name": "Polysaccharide",
-     "tier": "niche"
+     "main": "Polysaccharide",
+     "p": 0.001
     },
     {
-     "name": "Polypeptide",
-     "tier": "niche"
+     "main": "Polypeptide",
+     "p": 0.00087
     },
     {
-     "name": "Fructose",
-     "tier": "niche"
+     "main": "Fructose",
+     "p": 0.00076
     },
     {
-     "name": "Galactose",
-     "tier": "niche"
+     "main": "Galactose",
+     "p": 0.00066
     },
     {
-     "name": "Ribose",
-     "tier": "niche"
+     "main": "Ribose",
+     "p": 0.00057
     },
     {
-     "name": "Deoxyribose",
-     "tier": "niche"
+     "main": "Deoxyribose",
+     "p": 0.0005
     },
     {
-     "name": "Sucrose",
-     "tier": "niche"
+     "main": "Sucrose",
+     "p": 0.00043
     },
     {
-     "name": "Lactose",
-     "tier": "niche"
+     "main": "Lactose",
+     "p": 0.00038
     },
     {
-     "name": "Maltose",
-     "tier": "niche"
+     "main": "Maltose",
+     "p": 0.00033
     },
     {
-     "name": "Cholesterol",
-     "tier": "niche"
+     "main": "Cholesterol",
+     "p": 0.00029
     },
     {
-     "name": "Wax",
-     "tier": "niche"
+     "main": "Wax",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -912,91 +912,91 @@
    "topic": "Chemistry of Life",
    "answers": [
     {
-     "name": "Cohesion",
-     "tier": "broad"
+     "main": "Cohesion",
+     "p": 0.2
     },
     {
-     "name": "Adhesion",
-     "tier": "broad"
+     "main": "Adhesion",
+     "p": 0.17
     },
     {
-     "name": "Polarity",
-     "tier": "broad",
+     "main": "Polarity",
      "aliases": [
       "polar"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Universal solvent",
-     "tier": "broad",
+     "main": "Universal solvent",
      "aliases": [
       "solvent"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Surface tension",
-     "tier": "medium"
+     "main": "Surface tension",
+     "p": 0.048
     },
     {
-     "name": "High specific heat",
-     "tier": "medium",
+     "main": "High specific heat",
      "aliases": [
       "specific heat"
-     ]
+     ],
+     "p": 0.043
     },
     {
-     "name": "Capillary action",
-     "tier": "medium"
+     "main": "Capillary action",
+     "p": 0.038
     },
     {
-     "name": "Hydrogen bonding",
-     "tier": "medium",
+     "main": "Hydrogen bonding",
      "aliases": [
       "hydrogen bonds"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Ice floats",
-     "tier": "medium",
+     "main": "Ice floats",
      "aliases": [
       "less dense as a solid",
       "density"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "High heat of vaporization",
-     "tier": "niche",
+     "main": "High heat of vaporization",
      "aliases": [
       "heat of vaporization"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Evaporative cooling",
-     "tier": "niche"
+     "main": "Evaporative cooling",
+     "p": 0.0021
     },
     {
-     "name": "Hydrophilic interactions",
-     "tier": "niche"
+     "main": "Hydrophilic interactions",
+     "p": 0.0018
     },
     {
-     "name": "Hydration shell",
-     "tier": "niche"
+     "main": "Hydration shell",
+     "p": 0.0016
     },
     {
-     "name": "Transparency",
-     "tier": "niche"
+     "main": "Transparency",
+     "p": 0.0014
     },
     {
-     "name": "Amphoteric",
-     "tier": "niche"
+     "main": "Amphoteric",
+     "p": 0.0012
     },
     {
-     "name": "Thermal moderation",
-     "tier": "niche"
+     "main": "Thermal moderation",
+     "p": 0.001
     },
     {
-     "name": "Neutral pH",
-     "tier": "niche"
+     "main": "Neutral pH",
+     "p": 0.0009
     }
    ],
    "decoys": [
@@ -1010,137 +1010,137 @@
    "topic": "Chemistry of Life",
    "answers": [
     {
-     "name": "Temperature",
-     "tier": "broad"
+     "main": "Temperature",
+     "p": 0.18
     },
     {
-     "name": "pH",
-     "tier": "broad"
+     "main": "pH",
+     "p": 0.15
     },
     {
-     "name": "Substrate concentration",
-     "tier": "broad",
+     "main": "Substrate concentration",
      "aliases": [
       "substrate"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Enzyme concentration",
-     "tier": "broad"
+     "main": "Enzyme concentration",
+     "p": 0.11
     },
     {
-     "name": "Inhibitor",
-     "tier": "medium",
+     "main": "Inhibitor",
      "aliases": [
       "inhibitors"
-     ]
+     ],
+     "p": 0.043
     },
     {
-     "name": "Competitive inhibitor",
-     "tier": "medium",
+     "main": "Competitive inhibitor",
      "aliases": [
       "competitive inhibition"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Noncompetitive inhibitor",
-     "tier": "medium",
+     "main": "Noncompetitive inhibitor",
      "aliases": [
       "noncompetitive inhibition"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Cofactor",
-     "tier": "medium",
+     "main": "Cofactor",
      "aliases": [
       "cofactors"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Coenzyme",
-     "tier": "medium",
+     "main": "Coenzyme",
      "aliases": [
       "coenzymes"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Denaturation",
-     "tier": "medium"
+     "main": "Denaturation",
+     "p": 0.024
     },
     {
-     "name": "Amylase",
-     "tier": "medium"
+     "main": "Amylase",
+     "p": 0.021
     },
     {
-     "name": "Lipase",
-     "tier": "medium"
+     "main": "Lipase",
+     "p": 0.019
     },
     {
-     "name": "Protease",
-     "tier": "medium"
+     "main": "Protease",
+     "p": 0.017
     },
     {
-     "name": "Allosteric regulation",
-     "tier": "niche",
+     "main": "Allosteric regulation",
      "aliases": [
       "allosteric"
-     ]
+     ],
+     "p": 0.0022
     },
     {
-     "name": "Feedback inhibition",
-     "tier": "niche"
+     "main": "Feedback inhibition",
+     "p": 0.0019
     },
     {
-     "name": "Activation energy",
-     "tier": "niche"
+     "main": "Activation energy",
+     "p": 0.0016
     },
     {
-     "name": "Active site",
-     "tier": "niche"
+     "main": "Active site",
+     "p": 0.0014
     },
     {
-     "name": "Salt concentration",
-     "tier": "niche"
+     "main": "Salt concentration",
+     "p": 0.0012
     },
     {
-     "name": "Helicase",
-     "tier": "niche"
+     "main": "Helicase",
+     "p": 0.0011
     },
     {
-     "name": "DNA polymerase",
-     "tier": "niche"
+     "main": "DNA polymerase",
+     "p": 0.00093
     },
     {
-     "name": "Ligase",
-     "tier": "niche"
+     "main": "Ligase",
+     "p": 0.00081
     },
     {
-     "name": "Kinase",
-     "tier": "niche"
+     "main": "Kinase",
+     "p": 0.00071
     },
     {
-     "name": "Catalase",
-     "tier": "niche"
+     "main": "Catalase",
+     "p": 0.00062
     },
     {
-     "name": "Pepsin",
-     "tier": "niche"
+     "main": "Pepsin",
+     "p": 0.00054
     },
     {
-     "name": "Lactase",
-     "tier": "niche"
+     "main": "Lactase",
+     "p": 0.00047
     },
     {
-     "name": "ATP synthase",
-     "tier": "niche"
+     "main": "ATP synthase",
+     "p": 0.00041
     },
     {
-     "name": "Rubisco",
-     "tier": "niche"
+     "main": "Rubisco",
+     "p": 0.00035
     },
     {
-     "name": "Induced fit",
-     "tier": "niche"
+     "main": "Induced fit",
+     "p": 0.00031
     }
    ],
    "decoys": [
@@ -1154,131 +1154,131 @@
    "topic": "Cells",
    "answers": [
     {
-     "name": "Diffusion",
-     "tier": "broad"
+     "main": "Diffusion",
+     "p": 0.17
     },
     {
-     "name": "Osmosis",
-     "tier": "broad"
+     "main": "Osmosis",
+     "p": 0.14
     },
     {
-     "name": "Phospholipid bilayer",
-     "tier": "broad",
+     "main": "Phospholipid bilayer",
      "aliases": [
       "lipid bilayer"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Active transport",
-     "tier": "broad"
+     "main": "Active transport",
+     "p": 0.11
     },
     {
-     "name": "Passive transport",
-     "tier": "broad"
+     "main": "Passive transport",
+     "p": 0.092
     },
     {
-     "name": "Facilitated diffusion",
-     "tier": "medium"
+     "main": "Facilitated diffusion",
+     "p": 0.04
     },
     {
-     "name": "Channel protein",
-     "tier": "medium",
+     "main": "Channel protein",
      "aliases": [
       "channel proteins"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Carrier protein",
-     "tier": "medium",
+     "main": "Carrier protein",
      "aliases": [
       "carrier proteins"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Endocytosis",
-     "tier": "medium"
+     "main": "Endocytosis",
+     "p": 0.028
     },
     {
-     "name": "Exocytosis",
-     "tier": "medium"
+     "main": "Exocytosis",
+     "p": 0.025
     },
     {
-     "name": "Sodium-potassium pump",
-     "tier": "medium",
+     "main": "Sodium-potassium pump",
      "aliases": [
       "sodium potassium pump"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Cholesterol",
-     "tier": "medium"
+     "main": "Cholesterol",
+     "p": 0.02
     },
     {
-     "name": "Aquaporin",
-     "tier": "niche",
+     "main": "Aquaporin",
      "aliases": [
       "aquaporins"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Phagocytosis",
-     "tier": "niche"
+     "main": "Phagocytosis",
+     "p": 0.0017
     },
     {
-     "name": "Pinocytosis",
-     "tier": "niche"
+     "main": "Pinocytosis",
+     "p": 0.0015
     },
     {
-     "name": "Receptor-mediated endocytosis",
-     "tier": "niche"
+     "main": "Receptor-mediated endocytosis",
+     "p": 0.0013
     },
     {
-     "name": "Glycoprotein",
-     "tier": "niche",
+     "main": "Glycoprotein",
      "aliases": [
       "glycoproteins"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Glycolipid",
-     "tier": "niche",
+     "main": "Glycolipid",
      "aliases": [
       "glycolipids"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Fluid mosaic model",
-     "tier": "niche"
+     "main": "Fluid mosaic model",
+     "p": 0.00087
     },
     {
-     "name": "Proton pump",
-     "tier": "niche"
+     "main": "Proton pump",
+     "p": 0.00076
     },
     {
-     "name": "Cotransport",
-     "tier": "niche",
+     "main": "Cotransport",
      "aliases": [
       "symport"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Integral protein",
-     "tier": "niche"
+     "main": "Integral protein",
+     "p": 0.00057
     },
     {
-     "name": "Peripheral protein",
-     "tier": "niche"
+     "main": "Peripheral protein",
+     "p": 0.0005
     },
     {
-     "name": "Ion channel",
-     "tier": "niche",
+     "main": "Ion channel",
      "aliases": [
       "ion channels"
-     ]
+     ],
+     "p": 0.00043
     },
     {
-     "name": "Gated channel",
-     "tier": "niche"
+     "main": "Gated channel",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -1293,82 +1293,82 @@
    "topic": "Cells",
    "answers": [
     {
-     "name": "Hypertonic",
-     "tier": "broad"
+     "main": "Hypertonic",
+     "p": 0.23
     },
     {
-     "name": "Hypotonic",
-     "tier": "broad"
+     "main": "Hypotonic",
+     "p": 0.19
     },
     {
-     "name": "Isotonic",
-     "tier": "broad"
+     "main": "Isotonic",
+     "p": 0.17
     },
     {
-     "name": "Solute",
-     "tier": "medium"
+     "main": "Solute",
+     "p": 0.054
     },
     {
-     "name": "Solvent",
-     "tier": "medium"
+     "main": "Solvent",
+     "p": 0.048
     },
     {
-     "name": "Concentration gradient",
-     "tier": "medium"
+     "main": "Concentration gradient",
+     "p": 0.043
     },
     {
-     "name": "Water potential",
-     "tier": "medium"
+     "main": "Water potential",
+     "p": 0.038
     },
     {
-     "name": "Turgor pressure",
-     "tier": "medium",
+     "main": "Turgor pressure",
      "aliases": [
       "turgid"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Plasmolysis",
-     "tier": "medium"
+     "main": "Plasmolysis",
+     "p": 0.03
     },
     {
-     "name": "Solute potential",
-     "tier": "niche"
+     "main": "Solute potential",
+     "p": 0.0027
     },
     {
-     "name": "Pressure potential",
-     "tier": "niche"
+     "main": "Pressure potential",
+     "p": 0.0024
     },
     {
-     "name": "Crenation",
-     "tier": "niche"
+     "main": "Crenation",
+     "p": 0.0021
     },
     {
-     "name": "Lysis",
-     "tier": "niche"
+     "main": "Lysis",
+     "p": 0.0018
     },
     {
-     "name": "Flaccid",
-     "tier": "niche"
+     "main": "Flaccid",
+     "p": 0.0016
     },
     {
-     "name": "Osmolarity",
-     "tier": "niche"
+     "main": "Osmolarity",
+     "p": 0.0014
     },
     {
-     "name": "Selectively permeable",
-     "tier": "niche",
+     "main": "Selectively permeable",
      "aliases": [
       "semipermeable"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Contractile vacuole",
-     "tier": "niche"
+     "main": "Contractile vacuole",
+     "p": 0.001
     },
     {
-     "name": "Tonicity",
-     "tier": "niche"
+     "main": "Tonicity",
+     "p": 0.00089
     }
    ],
    "decoys": [
@@ -1383,141 +1383,141 @@
    "topic": "Cellular Energetics",
    "answers": [
     {
-     "name": "Glycolysis",
-     "tier": "broad"
+     "main": "Glycolysis",
+     "p": 0.15
     },
     {
-     "name": "Krebs cycle",
-     "tier": "broad",
+     "main": "Krebs cycle",
      "aliases": [
       "citric acid cycle",
       "TCA cycle"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "ATP",
-     "tier": "broad"
+     "main": "ATP",
+     "p": 0.11
     },
     {
-     "name": "Glucose",
-     "tier": "broad"
+     "main": "Glucose",
+     "p": 0.096
     },
     {
-     "name": "Oxygen",
-     "tier": "broad"
+     "main": "Oxygen",
+     "p": 0.082
     },
     {
-     "name": "Carbon dioxide",
-     "tier": "broad",
+     "main": "Carbon dioxide",
      "aliases": [
       "CO2"
-     ]
+     ],
+     "p": 0.071
     },
     {
-     "name": "Electron transport chain",
-     "tier": "medium",
+     "main": "Electron transport chain",
      "aliases": [
       "ETC"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Pyruvate",
-     "tier": "medium",
+     "main": "Pyruvate",
      "aliases": [
       "pyruvic acid"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "NADH",
-     "tier": "medium"
+     "main": "NADH",
+     "p": 0.029
     },
     {
-     "name": "FADH2",
-     "tier": "medium"
+     "main": "FADH2",
+     "p": 0.025
     },
     {
-     "name": "Acetyl CoA",
-     "tier": "medium",
+     "main": "Acetyl CoA",
      "aliases": [
       "acetyl-CoA"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Oxidative phosphorylation",
-     "tier": "medium"
+     "main": "Oxidative phosphorylation",
+     "p": 0.02
     },
     {
-     "name": "Mitochondria",
-     "tier": "medium",
+     "main": "Mitochondria",
      "aliases": [
       "mitochondrion"
-     ]
+     ],
+     "p": 0.018
     },
     {
-     "name": "Fermentation",
-     "tier": "medium"
+     "main": "Fermentation",
+     "p": 0.016
     },
     {
-     "name": "Chemiosmosis",
-     "tier": "niche"
+     "main": "Chemiosmosis",
+     "p": 0.0018
     },
     {
-     "name": "ATP synthase",
-     "tier": "niche"
+     "main": "ATP synthase",
+     "p": 0.0016
     },
     {
-     "name": "Pyruvate oxidation",
-     "tier": "niche"
+     "main": "Pyruvate oxidation",
+     "p": 0.0014
     },
     {
-     "name": "Lactic acid fermentation",
-     "tier": "niche",
+     "main": "Lactic acid fermentation",
      "aliases": [
       "lactate"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Alcohol fermentation",
-     "tier": "niche",
+     "main": "Alcohol fermentation",
      "aliases": [
       "ethanol"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Citrate",
-     "tier": "niche"
+     "main": "Citrate",
+     "p": 0.0009
     },
     {
-     "name": "Oxaloacetate",
-     "tier": "niche"
+     "main": "Oxaloacetate",
+     "p": 0.00078
     },
     {
-     "name": "NAD+",
-     "tier": "niche"
+     "main": "NAD+",
+     "p": 0.00068
     },
     {
-     "name": "Cytochrome c",
-     "tier": "niche"
+     "main": "Cytochrome c",
+     "p": 0.00059
     },
     {
-     "name": "Proton gradient",
-     "tier": "niche"
+     "main": "Proton gradient",
+     "p": 0.00052
     },
     {
-     "name": "Substrate-level phosphorylation",
-     "tier": "niche"
+     "main": "Substrate-level phosphorylation",
+     "p": 0.00045
     },
     {
-     "name": "Matrix",
-     "tier": "niche"
+     "main": "Matrix",
+     "p": 0.00039
     },
     {
-     "name": "Intermembrane space",
-     "tier": "niche"
+     "main": "Intermembrane space",
+     "p": 0.00034
     },
     {
-     "name": "Ubiquinone",
-     "tier": "niche"
+     "main": "Ubiquinone",
+     "p": 0.0003
     }
    ],
    "decoys": [
@@ -1532,157 +1532,157 @@
    "topic": "Cellular Energetics",
    "answers": [
     {
-     "name": "Chlorophyll",
-     "tier": "broad"
+     "main": "Chlorophyll",
+     "p": 0.14
     },
     {
-     "name": "Chloroplast",
-     "tier": "broad",
+     "main": "Chloroplast",
      "aliases": [
       "chloroplasts"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Sunlight",
-     "tier": "broad",
+     "main": "Sunlight",
      "aliases": [
       "light"
-     ]
+     ],
+     "p": 0.1
     },
     {
-     "name": "Carbon dioxide",
-     "tier": "broad",
+     "main": "Carbon dioxide",
      "aliases": [
       "CO2"
-     ]
+     ],
+     "p": 0.089
     },
     {
-     "name": "Glucose",
-     "tier": "broad"
+     "main": "Glucose",
+     "p": 0.077
     },
     {
-     "name": "Oxygen",
-     "tier": "broad"
+     "main": "Oxygen",
+     "p": 0.066
     },
     {
-     "name": "Water",
-     "tier": "broad"
+     "main": "Water",
+     "p": 0.057
     },
     {
-     "name": "Calvin cycle",
-     "tier": "medium"
+     "main": "Calvin cycle",
+     "p": 0.034
     },
     {
-     "name": "Light-dependent reactions",
-     "tier": "medium",
+     "main": "Light-dependent reactions",
      "aliases": [
       "light reactions"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Thylakoid",
-     "tier": "medium",
+     "main": "Thylakoid",
      "aliases": [
       "thylakoids"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Stroma",
-     "tier": "medium"
+     "main": "Stroma",
+     "p": 0.024
     },
     {
-     "name": "Stomata",
-     "tier": "medium",
+     "main": "Stomata",
      "aliases": [
       "stoma"
-     ]
+     ],
+     "p": 0.021
     },
     {
-     "name": "NADPH",
-     "tier": "medium"
+     "main": "NADPH",
+     "p": 0.019
     },
     {
-     "name": "ATP",
-     "tier": "medium"
+     "main": "ATP",
+     "p": 0.017
     },
     {
-     "name": "Carotenoid",
-     "tier": "medium",
+     "main": "Carotenoid",
      "aliases": [
       "carotenoids"
-     ]
+     ],
+     "p": 0.015
     },
     {
-     "name": "Rubisco",
-     "tier": "niche"
+     "main": "Rubisco",
+     "p": 0.0017
     },
     {
-     "name": "G3P",
-     "tier": "niche",
+     "main": "G3P",
      "aliases": [
       "glyceraldehyde 3-phosphate"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "RuBP",
-     "tier": "niche"
+     "main": "RuBP",
+     "p": 0.0013
     },
     {
-     "name": "Photosystem I",
-     "tier": "niche"
+     "main": "Photosystem I",
+     "p": 0.0011
     },
     {
-     "name": "Photosystem II",
-     "tier": "niche"
+     "main": "Photosystem II",
+     "p": 0.00096
     },
     {
-     "name": "Grana",
-     "tier": "niche",
+     "main": "Grana",
      "aliases": [
       "granum"
-     ]
+     ],
+     "p": 0.00084
     },
     {
-     "name": "Xanthophyll",
-     "tier": "niche"
+     "main": "Xanthophyll",
+     "p": 0.00073
     },
     {
-     "name": "Chlorophyll b",
-     "tier": "niche"
+     "main": "Chlorophyll b",
+     "p": 0.00063
     },
     {
-     "name": "Chlorophyll a",
-     "tier": "niche"
+     "main": "Chlorophyll a",
+     "p": 0.00055
     },
     {
-     "name": "Photolysis",
-     "tier": "niche"
+     "main": "Photolysis",
+     "p": 0.00048
     },
     {
-     "name": "C4 plants",
-     "tier": "niche",
+     "main": "C4 plants",
      "aliases": [
       "C4"
-     ]
+     ],
+     "p": 0.00042
     },
     {
-     "name": "CAM plants",
-     "tier": "niche",
+     "main": "CAM plants",
      "aliases": [
       "CAM"
-     ]
+     ],
+     "p": 0.00036
     },
     {
-     "name": "Photorespiration",
-     "tier": "niche"
+     "main": "Photorespiration",
+     "p": 0.00032
     },
     {
-     "name": "Carbon fixation",
-     "tier": "niche"
+     "main": "Carbon fixation",
+     "p": 0.00028
     },
     {
-     "name": "Plastocyanin",
-     "tier": "niche"
+     "main": "Plastocyanin",
+     "p": 0.00024
     }
    ],
    "decoys": [
@@ -1697,138 +1697,138 @@
    "topic": "Cell Cycle",
    "answers": [
     {
-     "name": "Prophase",
-     "tier": "broad"
+     "main": "Prophase",
+     "p": 0.17
     },
     {
-     "name": "Metaphase",
-     "tier": "broad"
+     "main": "Metaphase",
+     "p": 0.14
     },
     {
-     "name": "Anaphase",
-     "tier": "broad"
+     "main": "Anaphase",
+     "p": 0.12
     },
     {
-     "name": "Telophase",
-     "tier": "broad"
+     "main": "Telophase",
+     "p": 0.11
     },
     {
-     "name": "Chromosome",
-     "tier": "broad",
+     "main": "Chromosome",
      "aliases": [
       "chromosomes"
-     ]
+     ],
+     "p": 0.092
     },
     {
-     "name": "Cytokinesis",
-     "tier": "medium"
+     "main": "Cytokinesis",
+     "p": 0.04
     },
     {
-     "name": "Interphase",
-     "tier": "medium"
+     "main": "Interphase",
+     "p": 0.036
     },
     {
-     "name": "Centromere",
-     "tier": "medium"
+     "main": "Centromere",
+     "p": 0.032
     },
     {
-     "name": "Spindle fibers",
-     "tier": "medium",
+     "main": "Spindle fibers",
      "aliases": [
       "spindle"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Sister chromatids",
-     "tier": "medium",
+     "main": "Sister chromatids",
      "aliases": [
       "chromatids"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Centrosome",
-     "tier": "medium"
+     "main": "Centrosome",
+     "p": 0.022
     },
     {
-     "name": "Prometaphase",
-     "tier": "medium"
+     "main": "Prometaphase",
+     "p": 0.02
     },
     {
-     "name": "Kinetochore",
-     "tier": "niche"
+     "main": "Kinetochore",
+     "p": 0.002
     },
     {
-     "name": "Centriole",
-     "tier": "niche",
+     "main": "Centriole",
      "aliases": [
       "centrioles"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Cleavage furrow",
-     "tier": "niche"
+     "main": "Cleavage furrow",
+     "p": 0.0015
     },
     {
-     "name": "Cell plate",
-     "tier": "niche"
+     "main": "Cell plate",
+     "p": 0.0013
     },
     {
-     "name": "Metaphase plate",
-     "tier": "niche"
+     "main": "Metaphase plate",
+     "p": 0.0012
     },
     {
-     "name": "G1 phase",
-     "tier": "niche",
+     "main": "G1 phase",
      "aliases": [
       "G1"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "S phase",
-     "tier": "niche"
+     "main": "S phase",
+     "p": 0.00087
     },
     {
-     "name": "G2 phase",
-     "tier": "niche",
+     "main": "G2 phase",
      "aliases": [
       "G2"
-     ]
+     ],
+     "p": 0.00076
     },
     {
-     "name": "G0 phase",
-     "tier": "niche",
+     "main": "G0 phase",
      "aliases": [
       "G0"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Aster",
-     "tier": "niche"
+     "main": "Aster",
+     "p": 0.00057
     },
     {
-     "name": "Cyclin",
-     "tier": "niche"
+     "main": "Cyclin",
+     "p": 0.0005
     },
     {
-     "name": "Cyclin-dependent kinase",
-     "tier": "niche",
+     "main": "Cyclin-dependent kinase",
      "aliases": [
       "CDK"
-     ]
+     ],
+     "p": 0.00043
     },
     {
-     "name": "Checkpoint",
-     "tier": "niche",
+     "main": "Checkpoint",
      "aliases": [
       "checkpoints"
-     ]
+     ],
+     "p": 0.00038
     },
     {
-     "name": "Microtubule",
-     "tier": "niche",
+     "main": "Microtubule",
      "aliases": [
       "microtubules"
-     ]
+     ],
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -1843,120 +1843,120 @@
    "topic": "Heredity",
    "answers": [
     {
-     "name": "Gamete",
-     "tier": "broad",
+     "main": "Gamete",
      "aliases": [
       "gametes"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Sperm",
-     "tier": "broad"
+     "main": "Sperm",
+     "p": 0.13
     },
     {
-     "name": "Egg",
-     "tier": "broad",
+     "main": "Egg",
      "aliases": [
       "ovum"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Haploid",
-     "tier": "broad"
+     "main": "Haploid",
+     "p": 0.097
     },
     {
-     "name": "Diploid",
-     "tier": "broad"
+     "main": "Diploid",
+     "p": 0.084
     },
     {
-     "name": "Fertilization",
-     "tier": "broad"
+     "main": "Fertilization",
+     "p": 0.072
     },
     {
-     "name": "Crossing over",
-     "tier": "medium"
+     "main": "Crossing over",
+     "p": 0.037
     },
     {
-     "name": "Homologous chromosomes",
-     "tier": "medium",
+     "main": "Homologous chromosomes",
      "aliases": [
       "homologs"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Zygote",
-     "tier": "medium"
+     "main": "Zygote",
+     "p": 0.029
     },
     {
-     "name": "Meiosis I",
-     "tier": "medium"
+     "main": "Meiosis I",
+     "p": 0.026
     },
     {
-     "name": "Meiosis II",
-     "tier": "medium"
+     "main": "Meiosis II",
+     "p": 0.023
     },
     {
-     "name": "Independent assortment",
-     "tier": "medium"
+     "main": "Independent assortment",
+     "p": 0.021
     },
     {
-     "name": "Tetrad",
-     "tier": "medium"
+     "main": "Tetrad",
+     "p": 0.018
     },
     {
-     "name": "Synapsis",
-     "tier": "niche"
+     "main": "Synapsis",
+     "p": 0.0018
     },
     {
-     "name": "Chiasma",
-     "tier": "niche",
+     "main": "Chiasma",
      "aliases": [
       "chiasmata"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Nondisjunction",
-     "tier": "niche"
+     "main": "Nondisjunction",
+     "p": 0.0014
     },
     {
-     "name": "Bivalent",
-     "tier": "niche"
+     "main": "Bivalent",
+     "p": 0.0012
     },
     {
-     "name": "Recombination",
-     "tier": "niche"
+     "main": "Recombination",
+     "p": 0.0011
     },
     {
-     "name": "Spermatogenesis",
-     "tier": "niche"
+     "main": "Spermatogenesis",
+     "p": 0.00092
     },
     {
-     "name": "Oogenesis",
-     "tier": "niche"
+     "main": "Oogenesis",
+     "p": 0.0008
     },
     {
-     "name": "Polar body",
-     "tier": "niche"
+     "main": "Polar body",
+     "p": 0.00069
     },
     {
-     "name": "Random fertilization",
-     "tier": "niche"
+     "main": "Random fertilization",
+     "p": 0.0006
     },
     {
-     "name": "Aneuploidy",
-     "tier": "niche"
+     "main": "Aneuploidy",
+     "p": 0.00053
     },
     {
-     "name": "Trisomy",
-     "tier": "niche"
+     "main": "Trisomy",
+     "p": 0.00046
     },
     {
-     "name": "Monosomy",
-     "tier": "niche"
+     "main": "Monosomy",
+     "p": 0.0004
     },
     {
-     "name": "Synaptonemal complex",
-     "tier": "niche"
+     "main": "Synaptonemal complex",
+     "p": 0.00035
     }
    ],
    "decoys": [
@@ -1970,131 +1970,131 @@
    "topic": "Heredity",
    "answers": [
     {
-     "name": "Dominant",
-     "tier": "broad"
+     "main": "Dominant",
+     "p": 0.14
     },
     {
-     "name": "Recessive",
-     "tier": "broad"
+     "main": "Recessive",
+     "p": 0.12
     },
     {
-     "name": "Allele",
-     "tier": "broad",
+     "main": "Allele",
      "aliases": [
       "alleles"
-     ]
+     ],
+     "p": 0.1
     },
     {
-     "name": "Gene",
-     "tier": "broad"
+     "main": "Gene",
+     "p": 0.089
     },
     {
-     "name": "Genotype",
-     "tier": "broad"
+     "main": "Genotype",
+     "p": 0.077
     },
     {
-     "name": "Phenotype",
-     "tier": "broad"
+     "main": "Phenotype",
+     "p": 0.066
     },
     {
-     "name": "Punnett square",
-     "tier": "broad"
+     "main": "Punnett square",
+     "p": 0.057
     },
     {
-     "name": "Homozygous",
-     "tier": "medium"
+     "main": "Homozygous",
+     "p": 0.034
     },
     {
-     "name": "Heterozygous",
-     "tier": "medium"
+     "main": "Heterozygous",
+     "p": 0.03
     },
     {
-     "name": "Monohybrid cross",
-     "tier": "medium"
+     "main": "Monohybrid cross",
+     "p": 0.027
     },
     {
-     "name": "Dihybrid cross",
-     "tier": "medium"
+     "main": "Dihybrid cross",
+     "p": 0.024
     },
     {
-     "name": "Test cross",
-     "tier": "medium"
+     "main": "Test cross",
+     "p": 0.021
     },
     {
-     "name": "Law of segregation",
-     "tier": "medium"
+     "main": "Law of segregation",
+     "p": 0.019
     },
     {
-     "name": "Law of independent assortment",
-     "tier": "medium"
+     "main": "Law of independent assortment",
+     "p": 0.017
     },
     {
-     "name": "Carrier",
-     "tier": "medium"
+     "main": "Carrier",
+     "p": 0.015
     },
     {
-     "name": "Incomplete dominance",
-     "tier": "niche"
+     "main": "Incomplete dominance",
+     "p": 0.0017
     },
     {
-     "name": "Codominance",
-     "tier": "niche"
+     "main": "Codominance",
+     "p": 0.0015
     },
     {
-     "name": "Multiple alleles",
-     "tier": "niche"
+     "main": "Multiple alleles",
+     "p": 0.0013
     },
     {
-     "name": "Polygenic inheritance",
-     "tier": "niche",
+     "main": "Polygenic inheritance",
      "aliases": [
       "polygenic"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Epistasis",
-     "tier": "niche"
+     "main": "Epistasis",
+     "p": 0.00096
     },
     {
-     "name": "Pleiotropy",
-     "tier": "niche"
+     "main": "Pleiotropy",
+     "p": 0.00084
     },
     {
-     "name": "Sex-linked",
-     "tier": "niche",
+     "main": "Sex-linked",
      "aliases": [
       "X-linked"
-     ]
+     ],
+     "p": 0.00073
     },
     {
-     "name": "Linkage",
-     "tier": "niche",
+     "main": "Linkage",
      "aliases": [
       "linked genes"
-     ]
+     ],
+     "p": 0.00064
     },
     {
-     "name": "Pedigree",
-     "tier": "niche"
+     "main": "Pedigree",
+     "p": 0.00055
     },
     {
-     "name": "Chi-square test",
-     "tier": "niche",
+     "main": "Chi-square test",
      "aliases": [
       "chi square"
-     ]
+     ],
+     "p": 0.00048
     },
     {
-     "name": "Penetrance",
-     "tier": "niche"
+     "main": "Penetrance",
+     "p": 0.00042
     },
     {
-     "name": "Recombination frequency",
-     "tier": "niche"
+     "main": "Recombination frequency",
+     "p": 0.00036
     },
     {
-     "name": "Hemizygous",
-     "tier": "niche"
+     "main": "Hemizygous",
+     "p": 0.00032
     }
    ],
    "decoys": [
@@ -2109,121 +2109,121 @@
    "topic": "Heredity",
    "answers": [
     {
-     "name": "Down syndrome",
-     "tier": "broad"
+     "main": "Down syndrome",
+     "p": 0.19
     },
     {
-     "name": "Cystic fibrosis",
-     "tier": "broad"
+     "main": "Cystic fibrosis",
+     "p": 0.16
     },
     {
-     "name": "Sickle cell anemia",
-     "tier": "broad",
+     "main": "Sickle cell anemia",
      "aliases": [
       "sickle cell disease",
       "sickle cell"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Hemophilia",
-     "tier": "broad"
+     "main": "Hemophilia",
+     "p": 0.12
     },
     {
-     "name": "Huntington's disease",
-     "tier": "medium",
+     "main": "Huntington's disease",
      "aliases": [
       "Huntington disease"
-     ]
+     ],
+     "p": 0.045
     },
     {
-     "name": "Color blindness",
-     "tier": "medium",
+     "main": "Color blindness",
      "aliases": [
       "colorblindness"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Tay-Sachs disease",
-     "tier": "medium",
+     "main": "Tay-Sachs disease",
      "aliases": [
       "Tay-Sachs"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Phenylketonuria",
-     "tier": "medium",
+     "main": "Phenylketonuria",
      "aliases": [
       "PKU"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Turner syndrome",
-     "tier": "medium"
+     "main": "Turner syndrome",
+     "p": 0.028
     },
     {
-     "name": "Klinefelter syndrome",
-     "tier": "medium"
+     "main": "Klinefelter syndrome",
+     "p": 0.025
     },
     {
-     "name": "Duchenne muscular dystrophy",
-     "tier": "medium",
+     "main": "Duchenne muscular dystrophy",
      "aliases": [
       "muscular dystrophy"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Fragile X syndrome",
-     "tier": "niche"
+     "main": "Fragile X syndrome",
+     "p": 0.0023
     },
     {
-     "name": "Marfan syndrome",
-     "tier": "niche"
+     "main": "Marfan syndrome",
+     "p": 0.002
     },
     {
-     "name": "Achondroplasia",
-     "tier": "niche"
+     "main": "Achondroplasia",
+     "p": 0.0017
     },
     {
-     "name": "Edwards syndrome",
-     "tier": "niche",
+     "main": "Edwards syndrome",
      "aliases": [
       "trisomy 18"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Patau syndrome",
-     "tier": "niche",
+     "main": "Patau syndrome",
      "aliases": [
       "trisomy 13"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Cri du chat",
-     "tier": "niche"
+     "main": "Cri du chat",
+     "p": 0.0011
     },
     {
-     "name": "Albinism",
-     "tier": "niche"
+     "main": "Albinism",
+     "p": 0.00098
     },
     {
-     "name": "Thalassemia",
-     "tier": "niche"
+     "main": "Thalassemia",
+     "p": 0.00085
     },
     {
-     "name": "Progeria",
-     "tier": "niche"
+     "main": "Progeria",
+     "p": 0.00074
     },
     {
-     "name": "Neurofibromatosis",
-     "tier": "niche"
+     "main": "Neurofibromatosis",
+     "p": 0.00064
     },
     {
-     "name": "Polydactyly",
-     "tier": "niche"
+     "main": "Polydactyly",
+     "p": 0.00056
     },
     {
-     "name": "Galactosemia",
-     "tier": "niche"
+     "main": "Galactosemia",
+     "p": 0.00049
     }
    ],
    "decoys": [
@@ -2238,183 +2238,183 @@
    "topic": "Molecular Genetics",
    "answers": [
     {
-     "name": "Adenine",
-     "tier": "broad"
+     "main": "Adenine",
+     "p": 0.14
     },
     {
-     "name": "Thymine",
-     "tier": "broad"
+     "main": "Thymine",
+     "p": 0.12
     },
     {
-     "name": "Guanine",
-     "tier": "broad"
+     "main": "Guanine",
+     "p": 0.1
     },
     {
-     "name": "Cytosine",
-     "tier": "broad"
+     "main": "Cytosine",
+     "p": 0.088
     },
     {
-     "name": "Uracil",
-     "tier": "broad"
+     "main": "Uracil",
+     "p": 0.076
     },
     {
-     "name": "Double helix",
-     "tier": "broad"
+     "main": "Double helix",
+     "p": 0.065
     },
     {
-     "name": "Nucleotide",
-     "tier": "broad",
+     "main": "Nucleotide",
      "aliases": [
       "nucleotides"
-     ]
+     ],
+     "p": 0.056
     },
     {
-     "name": "Sugar-phosphate backbone",
-     "tier": "medium",
+     "main": "Sugar-phosphate backbone",
      "aliases": [
       "backbone"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Base pair",
-     "tier": "medium",
+     "main": "Base pair",
      "aliases": [
       "base pairs"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "mRNA",
-     "tier": "medium",
+     "main": "mRNA",
      "aliases": [
       "messenger RNA"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "tRNA",
-     "tier": "medium",
+     "main": "tRNA",
      "aliases": [
       "transfer RNA"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "rRNA",
-     "tier": "medium",
+     "main": "rRNA",
      "aliases": [
       "ribosomal RNA"
-     ]
+     ],
+     "p": 0.021
     },
     {
-     "name": "Deoxyribose",
-     "tier": "medium"
+     "main": "Deoxyribose",
+     "p": 0.019
     },
     {
-     "name": "Ribose",
-     "tier": "medium"
+     "main": "Ribose",
+     "p": 0.016
     },
     {
-     "name": "Phosphate group",
-     "tier": "medium",
+     "main": "Phosphate group",
      "aliases": [
       "phosphate"
-     ]
+     ],
+     "p": 0.015
     },
     {
-     "name": "Hydrogen bond",
-     "tier": "medium",
+     "main": "Hydrogen bond",
      "aliases": [
       "hydrogen bonds"
-     ]
+     ],
+     "p": 0.013
     },
     {
-     "name": "Purine",
-     "tier": "niche",
+     "main": "Purine",
      "aliases": [
       "purines"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Pyrimidine",
-     "tier": "niche",
+     "main": "Pyrimidine",
      "aliases": [
       "pyrimidines"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Antiparallel",
-     "tier": "niche"
+     "main": "Antiparallel",
+     "p": 0.0013
     },
     {
-     "name": "5' end",
-     "tier": "niche",
+     "main": "5' end",
      "aliases": [
       "five prime end"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "3' end",
-     "tier": "niche",
+     "main": "3' end",
      "aliases": [
       "three prime end"
-     ]
+     ],
+     "p": 0.00095
     },
     {
-     "name": "Codon",
-     "tier": "niche"
+     "main": "Codon",
+     "p": 0.00083
     },
     {
-     "name": "Anticodon",
-     "tier": "niche"
+     "main": "Anticodon",
+     "p": 0.00072
     },
     {
-     "name": "Promoter",
-     "tier": "niche"
+     "main": "Promoter",
+     "p": 0.00062
     },
     {
-     "name": "Intron",
-     "tier": "niche",
+     "main": "Intron",
      "aliases": [
       "introns"
-     ]
+     ],
+     "p": 0.00054
     },
     {
-     "name": "Exon",
-     "tier": "niche",
+     "main": "Exon",
      "aliases": [
       "exons"
-     ]
+     ],
+     "p": 0.00047
     },
     {
-     "name": "Telomere",
-     "tier": "niche",
+     "main": "Telomere",
      "aliases": [
       "telomeres"
-     ]
+     ],
+     "p": 0.00041
     },
     {
-     "name": "microRNA",
-     "tier": "niche",
+     "main": "microRNA",
      "aliases": [
       "miRNA"
-     ]
+     ],
+     "p": 0.00036
     },
     {
-     "name": "snRNA",
-     "tier": "niche"
+     "main": "snRNA",
+     "p": 0.00031
     },
     {
-     "name": "Histone",
-     "tier": "niche",
+     "main": "Histone",
      "aliases": [
       "histones"
-     ]
+     ],
+     "p": 0.00027
     },
     {
-     "name": "Chromatin",
-     "tier": "niche"
+     "main": "Chromatin",
+     "p": 0.00024
     },
     {
-     "name": "Nucleosome",
-     "tier": "niche"
+     "main": "Nucleosome",
+     "p": 0.00021
     }
    ],
    "decoys": [
@@ -2428,106 +2428,106 @@
    "topic": "Molecular Genetics",
    "answers": [
     {
-     "name": "Helicase",
-     "tier": "broad"
+     "main": "Helicase",
+     "p": 0.17
     },
     {
-     "name": "DNA polymerase",
-     "tier": "broad"
+     "main": "DNA polymerase",
+     "p": 0.15
     },
     {
-     "name": "Replication fork",
-     "tier": "broad"
+     "main": "Replication fork",
+     "p": 0.13
     },
     {
-     "name": "Leading strand",
-     "tier": "broad"
+     "main": "Leading strand",
+     "p": 0.11
     },
     {
-     "name": "Lagging strand",
-     "tier": "broad"
+     "main": "Lagging strand",
+     "p": 0.094
     },
     {
-     "name": "Primase",
-     "tier": "medium"
+     "main": "Primase",
+     "p": 0.041
     },
     {
-     "name": "Ligase",
-     "tier": "medium",
+     "main": "Ligase",
      "aliases": [
       "DNA ligase"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Okazaki fragments",
-     "tier": "medium",
+     "main": "Okazaki fragments",
      "aliases": [
       "Okazaki fragment"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Primer",
-     "tier": "medium",
+     "main": "Primer",
      "aliases": [
       "RNA primer"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Semiconservative replication",
-     "tier": "medium",
+     "main": "Semiconservative replication",
      "aliases": [
       "semiconservative"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Origin of replication",
-     "tier": "medium"
+     "main": "Origin of replication",
+     "p": 0.023
     },
     {
-     "name": "Topoisomerase",
-     "tier": "niche",
+     "main": "Topoisomerase",
      "aliases": [
       "gyrase"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Single-strand binding protein",
-     "tier": "niche",
+     "main": "Single-strand binding protein",
      "aliases": [
       "SSB"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "DNA polymerase III",
-     "tier": "niche"
+     "main": "DNA polymerase III",
+     "p": 0.0016
     },
     {
-     "name": "DNA polymerase I",
-     "tier": "niche"
+     "main": "DNA polymerase I",
+     "p": 0.0014
     },
     {
-     "name": "Telomerase",
-     "tier": "niche"
+     "main": "Telomerase",
+     "p": 0.0012
     },
     {
-     "name": "Proofreading",
-     "tier": "niche"
+     "main": "Proofreading",
+     "p": 0.001
     },
     {
-     "name": "Replication bubble",
-     "tier": "niche"
+     "main": "Replication bubble",
+     "p": 0.00089
     },
     {
-     "name": "Sliding clamp",
-     "tier": "niche"
+     "main": "Sliding clamp",
+     "p": 0.00078
     },
     {
-     "name": "Mismatch repair",
-     "tier": "niche"
+     "main": "Mismatch repair",
+     "p": 0.00068
     },
     {
-     "name": "Exonuclease",
-     "tier": "niche"
+     "main": "Exonuclease",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -2542,140 +2542,140 @@
    "topic": "Molecular Genetics",
    "answers": [
     {
-     "name": "Transcription",
-     "tier": "broad"
+     "main": "Transcription",
+     "p": 0.15
     },
     {
-     "name": "Translation",
-     "tier": "broad"
+     "main": "Translation",
+     "p": 0.13
     },
     {
-     "name": "mRNA",
-     "tier": "broad"
+     "main": "mRNA",
+     "p": 0.11
     },
     {
-     "name": "Ribosome",
-     "tier": "broad"
+     "main": "Ribosome",
+     "p": 0.096
     },
     {
-     "name": "Codon",
-     "tier": "broad"
+     "main": "Codon",
+     "p": 0.082
     },
     {
-     "name": "Amino acid",
-     "tier": "broad"
+     "main": "Amino acid",
+     "p": 0.071
     },
     {
-     "name": "RNA polymerase",
-     "tier": "medium"
+     "main": "RNA polymerase",
+     "p": 0.036
     },
     {
-     "name": "Anticodon",
-     "tier": "medium"
+     "main": "Anticodon",
+     "p": 0.032
     },
     {
-     "name": "tRNA",
-     "tier": "medium"
+     "main": "tRNA",
+     "p": 0.029
     },
     {
-     "name": "Promoter",
-     "tier": "medium"
+     "main": "Promoter",
+     "p": 0.025
     },
     {
-     "name": "Start codon",
-     "tier": "medium",
+     "main": "Start codon",
      "aliases": [
       "AUG"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Stop codon",
-     "tier": "medium"
+     "main": "Stop codon",
+     "p": 0.02
     },
     {
-     "name": "Polypeptide",
-     "tier": "medium"
+     "main": "Polypeptide",
+     "p": 0.018
     },
     {
-     "name": "Peptide bond",
-     "tier": "medium"
+     "main": "Peptide bond",
+     "p": 0.016
     },
     {
-     "name": "TATA box",
-     "tier": "niche"
+     "main": "TATA box",
+     "p": 0.0018
     },
     {
-     "name": "Transcription factor",
-     "tier": "niche",
+     "main": "Transcription factor",
      "aliases": [
       "transcription factors"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "5' cap",
-     "tier": "niche",
+     "main": "5' cap",
      "aliases": [
       "five prime cap"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Poly-A tail",
-     "tier": "niche"
+     "main": "Poly-A tail",
+     "p": 0.0012
     },
     {
-     "name": "RNA splicing",
-     "tier": "niche",
+     "main": "RNA splicing",
      "aliases": [
       "splicing"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Spliceosome",
-     "tier": "niche"
+     "main": "Spliceosome",
+     "p": 0.0009
     },
     {
-     "name": "Intron",
-     "tier": "niche"
+     "main": "Intron",
+     "p": 0.00078
     },
     {
-     "name": "Exon",
-     "tier": "niche"
+     "main": "Exon",
+     "p": 0.00068
     },
     {
-     "name": "A site",
-     "tier": "niche"
+     "main": "A site",
+     "p": 0.00059
     },
     {
-     "name": "P site",
-     "tier": "niche"
+     "main": "P site",
+     "p": 0.00051
     },
     {
-     "name": "E site",
-     "tier": "niche"
+     "main": "E site",
+     "p": 0.00045
     },
     {
-     "name": "Termination",
-     "tier": "niche"
+     "main": "Termination",
+     "p": 0.00039
     },
     {
-     "name": "Elongation",
-     "tier": "niche"
+     "main": "Elongation",
+     "p": 0.00034
     },
     {
-     "name": "Initiation",
-     "tier": "niche"
+     "main": "Initiation",
+     "p": 0.00029
     },
     {
-     "name": "Release factor",
-     "tier": "niche"
+     "main": "Release factor",
+     "p": 0.00026
     },
     {
-     "name": "Operon",
-     "tier": "niche"
+     "main": "Operon",
+     "p": 0.00022
     },
     {
-     "name": "Wobble",
-     "tier": "niche"
+     "main": "Wobble",
+     "p": 0.00019
     }
    ],
    "decoys": [
@@ -2689,116 +2689,116 @@
    "topic": "Molecular Genetics",
    "answers": [
     {
-     "name": "Operon",
-     "tier": "broad"
+     "main": "Operon",
+     "p": 0.19
     },
     {
-     "name": "Promoter",
-     "tier": "broad"
+     "main": "Promoter",
+     "p": 0.16
     },
     {
-     "name": "Repressor",
-     "tier": "broad"
+     "main": "Repressor",
+     "p": 0.14
     },
     {
-     "name": "Gene expression",
-     "tier": "broad"
+     "main": "Gene expression",
+     "p": 0.12
     },
     {
-     "name": "Operator",
-     "tier": "medium"
+     "main": "Operator",
+     "p": 0.045
     },
     {
-     "name": "Lac operon",
-     "tier": "medium"
+     "main": "Lac operon",
+     "p": 0.04
     },
     {
-     "name": "Trp operon",
-     "tier": "medium"
+     "main": "Trp operon",
+     "p": 0.036
     },
     {
-     "name": "Inducer",
-     "tier": "medium"
+     "main": "Inducer",
+     "p": 0.032
     },
     {
-     "name": "Activator",
-     "tier": "medium"
+     "main": "Activator",
+     "p": 0.028
     },
     {
-     "name": "Regulatory gene",
-     "tier": "medium"
+     "main": "Regulatory gene",
+     "p": 0.025
     },
     {
-     "name": "Transcription factor",
-     "tier": "medium"
+     "main": "Transcription factor",
+     "p": 0.022
     },
     {
-     "name": "Corepressor",
-     "tier": "niche"
+     "main": "Corepressor",
+     "p": 0.0023
     },
     {
-     "name": "Inducible operon",
-     "tier": "niche"
+     "main": "Inducible operon",
+     "p": 0.002
     },
     {
-     "name": "Repressible operon",
-     "tier": "niche"
+     "main": "Repressible operon",
+     "p": 0.0017
     },
     {
-     "name": "CAP",
-     "tier": "niche",
+     "main": "CAP",
      "aliases": [
       "catabolite activator protein"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "cAMP",
-     "tier": "niche"
+     "main": "cAMP",
+     "p": 0.0013
     },
     {
-     "name": "Enhancer",
-     "tier": "niche"
+     "main": "Enhancer",
+     "p": 0.0011
     },
     {
-     "name": "Silencer",
-     "tier": "niche"
+     "main": "Silencer",
+     "p": 0.00098
     },
     {
-     "name": "Epigenetics",
-     "tier": "niche"
+     "main": "Epigenetics",
+     "p": 0.00085
     },
     {
-     "name": "DNA methylation",
-     "tier": "niche",
+     "main": "DNA methylation",
      "aliases": [
       "methylation"
-     ]
+     ],
+     "p": 0.00074
     },
     {
-     "name": "Histone acetylation",
-     "tier": "niche",
+     "main": "Histone acetylation",
      "aliases": [
       "acetylation"
-     ]
+     ],
+     "p": 0.00064
     },
     {
-     "name": "Alternative splicing",
-     "tier": "niche"
+     "main": "Alternative splicing",
+     "p": 0.00056
     },
     {
-     "name": "microRNA",
-     "tier": "niche",
+     "main": "microRNA",
      "aliases": [
       "miRNA"
-     ]
+     ],
+     "p": 0.00049
     },
     {
-     "name": "Structural genes",
-     "tier": "niche"
+     "main": "Structural genes",
+     "p": 0.00042
     },
     {
-     "name": "Allolactose",
-     "tier": "niche"
+     "main": "Allolactose",
+     "p": 0.00037
     }
    ],
    "decoys": [
@@ -2812,111 +2812,111 @@
    "topic": "Molecular Genetics",
    "answers": [
     {
-     "name": "Point mutation",
-     "tier": "broad"
+     "main": "Point mutation",
+     "p": 0.19
     },
     {
-     "name": "Substitution",
-     "tier": "broad"
+     "main": "Substitution",
+     "p": 0.16
     },
     {
-     "name": "Insertion",
-     "tier": "broad"
+     "main": "Insertion",
+     "p": 0.14
     },
     {
-     "name": "Deletion",
-     "tier": "broad"
+     "main": "Deletion",
+     "p": 0.12
     },
     {
-     "name": "Frameshift mutation",
-     "tier": "medium",
+     "main": "Frameshift mutation",
      "aliases": [
       "frameshift"
-     ]
+     ],
+     "p": 0.045
     },
     {
-     "name": "Silent mutation",
-     "tier": "medium",
+     "main": "Silent mutation",
      "aliases": [
       "silent"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Missense mutation",
-     "tier": "medium",
+     "main": "Missense mutation",
      "aliases": [
       "missense"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Nonsense mutation",
-     "tier": "medium",
+     "main": "Nonsense mutation",
      "aliases": [
       "nonsense"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Duplication",
-     "tier": "medium"
+     "main": "Duplication",
+     "p": 0.028
     },
     {
-     "name": "Inversion",
-     "tier": "medium"
+     "main": "Inversion",
+     "p": 0.025
     },
     {
-     "name": "Translocation",
-     "tier": "medium"
+     "main": "Translocation",
+     "p": 0.022
     },
     {
-     "name": "Transition",
-     "tier": "niche"
+     "main": "Transition",
+     "p": 0.0023
     },
     {
-     "name": "Transversion",
-     "tier": "niche"
+     "main": "Transversion",
+     "p": 0.002
     },
     {
-     "name": "Nondisjunction",
-     "tier": "niche"
+     "main": "Nondisjunction",
+     "p": 0.0017
     },
     {
-     "name": "Aneuploidy",
-     "tier": "niche"
+     "main": "Aneuploidy",
+     "p": 0.0015
     },
     {
-     "name": "Polyploidy",
-     "tier": "niche"
+     "main": "Polyploidy",
+     "p": 0.0013
     },
     {
-     "name": "Germline mutation",
-     "tier": "niche"
+     "main": "Germline mutation",
+     "p": 0.0011
     },
     {
-     "name": "Somatic mutation",
-     "tier": "niche"
+     "main": "Somatic mutation",
+     "p": 0.00098
     },
     {
-     "name": "Mutagen",
-     "tier": "niche"
+     "main": "Mutagen",
+     "p": 0.00085
     },
     {
-     "name": "Chromosomal mutation",
-     "tier": "niche"
+     "main": "Chromosomal mutation",
+     "p": 0.00074
     },
     {
-     "name": "Trinucleotide repeat expansion",
-     "tier": "niche",
+     "main": "Trinucleotide repeat expansion",
      "aliases": [
       "repeat expansion"
-     ]
+     ],
+     "p": 0.00064
     },
     {
-     "name": "Loss of function",
-     "tier": "niche"
+     "main": "Loss of function",
+     "p": 0.00056
     },
     {
-     "name": "Gain of function",
-     "tier": "niche"
+     "main": "Gain of function",
+     "p": 0.00049
     }
    ],
    "decoys": [
@@ -2930,137 +2930,137 @@
    "topic": "Biotechnology",
    "answers": [
     {
-     "name": "PCR",
-     "tier": "broad",
+     "main": "PCR",
      "aliases": [
       "polymerase chain reaction"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Gel electrophoresis",
-     "tier": "broad"
+     "main": "Gel electrophoresis",
+     "p": 0.13
     },
     {
-     "name": "CRISPR",
-     "tier": "broad",
+     "main": "CRISPR",
      "aliases": [
       "CRISPR-Cas9"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Cloning",
-     "tier": "broad"
+     "main": "Cloning",
+     "p": 0.097
     },
     {
-     "name": "DNA sequencing",
-     "tier": "broad",
+     "main": "DNA sequencing",
      "aliases": [
       "sequencing"
-     ]
+     ],
+     "p": 0.084
     },
     {
-     "name": "Genetic engineering",
-     "tier": "broad"
+     "main": "Genetic engineering",
+     "p": 0.072
     },
     {
-     "name": "Restriction enzyme",
-     "tier": "medium",
+     "main": "Restriction enzyme",
      "aliases": [
       "restriction enzymes"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Plasmid",
-     "tier": "medium",
+     "main": "Plasmid",
      "aliases": [
       "plasmids"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Recombinant DNA",
-     "tier": "medium"
+     "main": "Recombinant DNA",
+     "p": 0.029
     },
     {
-     "name": "Transformation",
-     "tier": "medium"
+     "main": "Transformation",
+     "p": 0.026
     },
     {
-     "name": "DNA fingerprinting",
-     "tier": "medium"
+     "main": "DNA fingerprinting",
+     "p": 0.023
     },
     {
-     "name": "Gene therapy",
-     "tier": "medium"
+     "main": "Gene therapy",
+     "p": 0.021
     },
     {
-     "name": "GMO",
-     "tier": "medium"
+     "main": "GMO",
+     "p": 0.018
     },
     {
-     "name": "Bacterial transformation",
-     "tier": "niche"
+     "main": "Bacterial transformation",
+     "p": 0.0018
     },
     {
-     "name": "Reverse transcriptase",
-     "tier": "niche"
+     "main": "Reverse transcriptase",
+     "p": 0.0016
     },
     {
-     "name": "Southern blot",
-     "tier": "niche"
+     "main": "Southern blot",
+     "p": 0.0014
     },
     {
-     "name": "Western blot",
-     "tier": "niche"
+     "main": "Western blot",
+     "p": 0.0012
     },
     {
-     "name": "ELISA",
-     "tier": "niche"
+     "main": "ELISA",
+     "p": 0.0011
     },
     {
-     "name": "Microarray",
-     "tier": "niche"
+     "main": "Microarray",
+     "p": 0.00092
     },
     {
-     "name": "Sanger sequencing",
-     "tier": "niche"
+     "main": "Sanger sequencing",
+     "p": 0.0008
     },
     {
-     "name": "Ligation",
-     "tier": "niche"
+     "main": "Ligation",
+     "p": 0.00069
     },
     {
-     "name": "Vector",
-     "tier": "niche"
+     "main": "Vector",
+     "p": 0.0006
     },
     {
-     "name": "Taq polymerase",
-     "tier": "niche"
+     "main": "Taq polymerase",
+     "p": 0.00052
     },
     {
-     "name": "Stem cells",
-     "tier": "niche"
+     "main": "Stem cells",
+     "p": 0.00046
     },
     {
-     "name": "Knockout mouse",
-     "tier": "niche",
+     "main": "Knockout mouse",
      "aliases": [
       "knockout"
-     ]
+     ],
+     "p": 0.0004
     },
     {
-     "name": "RNA interference",
-     "tier": "niche",
+     "main": "RNA interference",
      "aliases": [
       "RNAi"
-     ]
+     ],
+     "p": 0.00035
     },
     {
-     "name": "Gel loading dye",
-     "tier": "niche"
+     "main": "Gel loading dye",
+     "p": 0.0003
     },
     {
-     "name": "Marker gene",
-     "tier": "niche"
+     "main": "Marker gene",
+     "p": 0.00026
     }
    ],
    "decoys": [
@@ -3074,110 +3074,110 @@
    "topic": "Evolution",
    "answers": [
     {
-     "name": "Fossil",
-     "tier": "broad",
+     "main": "Fossil",
      "aliases": [
       "fossils"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Fossil record",
-     "tier": "broad"
+     "main": "Fossil record",
+     "p": 0.16
     },
     {
-     "name": "DNA comparison",
-     "tier": "broad",
+     "main": "DNA comparison",
      "aliases": [
       "DNA"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Homologous structures",
-     "tier": "broad"
+     "main": "Homologous structures",
+     "p": 0.12
     },
     {
-     "name": "Comparative anatomy",
-     "tier": "medium"
+     "main": "Comparative anatomy",
+     "p": 0.045
     },
     {
-     "name": "Vestigial structures",
-     "tier": "medium",
+     "main": "Vestigial structures",
      "aliases": [
       "vestigial"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Embryology",
-     "tier": "medium",
+     "main": "Embryology",
      "aliases": [
       "comparative embryology"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Biogeography",
-     "tier": "medium"
+     "main": "Biogeography",
+     "p": 0.032
     },
     {
-     "name": "Analogous structures",
-     "tier": "medium"
+     "main": "Analogous structures",
+     "p": 0.028
     },
     {
-     "name": "Molecular biology",
-     "tier": "medium"
+     "main": "Molecular biology",
+     "p": 0.025
     },
     {
-     "name": "Direct observation",
-     "tier": "medium"
+     "main": "Direct observation",
+     "p": 0.022
     },
     {
-     "name": "Transitional fossil",
-     "tier": "niche",
+     "main": "Transitional fossil",
      "aliases": [
       "transitional fossils"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Radiometric dating",
-     "tier": "niche"
+     "main": "Radiometric dating",
+     "p": 0.002
     },
     {
-     "name": "Endosymbiosis",
-     "tier": "niche"
+     "main": "Endosymbiosis",
+     "p": 0.0017
     },
     {
-     "name": "Pseudogenes",
-     "tier": "niche",
+     "main": "Pseudogenes",
      "aliases": [
       "pseudogene"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Conserved genes",
-     "tier": "niche"
+     "main": "Conserved genes",
+     "p": 0.0013
     },
     {
-     "name": "Antibiotic resistance",
-     "tier": "niche"
+     "main": "Antibiotic resistance",
+     "p": 0.0011
     },
     {
-     "name": "Pesticide resistance",
-     "tier": "niche"
+     "main": "Pesticide resistance",
+     "p": 0.00098
     },
     {
-     "name": "Artificial selection",
-     "tier": "niche"
+     "main": "Artificial selection",
+     "p": 0.00085
     },
     {
-     "name": "Universal genetic code",
-     "tier": "niche"
+     "main": "Universal genetic code",
+     "p": 0.00074
     },
     {
-     "name": "Ring species",
-     "tier": "niche"
+     "main": "Ring species",
+     "p": 0.00064
     },
     {
-     "name": "Phylogenetic tree",
-     "tier": "niche"
+     "main": "Phylogenetic tree",
+     "p": 0.00056
     }
    ],
    "decoys": [
@@ -3191,98 +3191,98 @@
    "topic": "Evolution",
    "answers": [
     {
-     "name": "Natural selection",
-     "tier": "broad"
+     "main": "Natural selection",
+     "p": 0.19
     },
     {
-     "name": "Mutation",
-     "tier": "broad"
+     "main": "Mutation",
+     "p": 0.16
     },
     {
-     "name": "Genetic drift",
-     "tier": "broad"
+     "main": "Genetic drift",
+     "p": 0.14
     },
     {
-     "name": "Gene flow",
-     "tier": "broad",
+     "main": "Gene flow",
      "aliases": [
       "migration"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Sexual selection",
-     "tier": "medium"
+     "main": "Sexual selection",
+     "p": 0.045
     },
     {
-     "name": "Artificial selection",
-     "tier": "medium"
+     "main": "Artificial selection",
+     "p": 0.04
     },
     {
-     "name": "Directional selection",
-     "tier": "medium"
+     "main": "Directional selection",
+     "p": 0.036
     },
     {
-     "name": "Stabilizing selection",
-     "tier": "medium"
+     "main": "Stabilizing selection",
+     "p": 0.032
     },
     {
-     "name": "Disruptive selection",
-     "tier": "medium"
+     "main": "Disruptive selection",
+     "p": 0.028
     },
     {
-     "name": "Bottleneck effect",
-     "tier": "medium"
+     "main": "Bottleneck effect",
+     "p": 0.025
     },
     {
-     "name": "Founder effect",
-     "tier": "medium"
+     "main": "Founder effect",
+     "p": 0.022
     },
     {
-     "name": "Nonrandom mating",
-     "tier": "niche"
+     "main": "Nonrandom mating",
+     "p": 0.0023
     },
     {
-     "name": "Balancing selection",
-     "tier": "niche"
+     "main": "Balancing selection",
+     "p": 0.002
     },
     {
-     "name": "Heterozygote advantage",
-     "tier": "niche"
+     "main": "Heterozygote advantage",
+     "p": 0.0017
     },
     {
-     "name": "Frequency-dependent selection",
-     "tier": "niche"
+     "main": "Frequency-dependent selection",
+     "p": 0.0015
     },
     {
-     "name": "Kin selection",
-     "tier": "niche"
+     "main": "Kin selection",
+     "p": 0.0013
     },
     {
-     "name": "Coevolution",
-     "tier": "niche"
+     "main": "Coevolution",
+     "p": 0.0011
     },
     {
-     "name": "Convergent evolution",
-     "tier": "niche"
+     "main": "Convergent evolution",
+     "p": 0.00098
     },
     {
-     "name": "Divergent evolution",
-     "tier": "niche"
+     "main": "Divergent evolution",
+     "p": 0.00085
     },
     {
-     "name": "Adaptive radiation",
-     "tier": "niche"
+     "main": "Adaptive radiation",
+     "p": 0.00074
     },
     {
-     "name": "Hardy-Weinberg equilibrium",
-     "tier": "niche",
+     "main": "Hardy-Weinberg equilibrium",
      "aliases": [
       "Hardy-Weinberg"
-     ]
+     ],
+     "p": 0.00064
     },
     {
-     "name": "Inbreeding",
-     "tier": "niche"
+     "main": "Inbreeding",
+     "p": 0.00056
     }
    ],
    "decoys": [
@@ -3296,100 +3296,100 @@
    "topic": "Evolution",
    "answers": [
     {
-     "name": "Speciation",
-     "tier": "broad"
+     "main": "Speciation",
+     "p": 0.23
     },
     {
-     "name": "Geographic isolation",
-     "tier": "broad"
+     "main": "Geographic isolation",
+     "p": 0.19
     },
     {
-     "name": "Reproductive isolation",
-     "tier": "broad"
+     "main": "Reproductive isolation",
+     "p": 0.17
     },
     {
-     "name": "Allopatric speciation",
-     "tier": "medium",
+     "main": "Allopatric speciation",
      "aliases": [
       "allopatric"
-     ]
+     ],
+     "p": 0.054
     },
     {
-     "name": "Sympatric speciation",
-     "tier": "medium",
+     "main": "Sympatric speciation",
      "aliases": [
       "sympatric"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Behavioral isolation",
-     "tier": "medium"
+     "main": "Behavioral isolation",
+     "p": 0.043
     },
     {
-     "name": "Temporal isolation",
-     "tier": "medium"
+     "main": "Temporal isolation",
+     "p": 0.038
     },
     {
-     "name": "Habitat isolation",
-     "tier": "medium"
+     "main": "Habitat isolation",
+     "p": 0.034
     },
     {
-     "name": "Mechanical isolation",
-     "tier": "medium"
+     "main": "Mechanical isolation",
+     "p": 0.03
     },
     {
-     "name": "Gametic isolation",
-     "tier": "niche"
+     "main": "Gametic isolation",
+     "p": 0.0027
     },
     {
-     "name": "Hybrid sterility",
-     "tier": "niche"
+     "main": "Hybrid sterility",
+     "p": 0.0024
     },
     {
-     "name": "Hybrid inviability",
-     "tier": "niche"
+     "main": "Hybrid inviability",
+     "p": 0.002
     },
     {
-     "name": "Hybrid breakdown",
-     "tier": "niche"
+     "main": "Hybrid breakdown",
+     "p": 0.0018
     },
     {
-     "name": "Polyploidy",
-     "tier": "niche"
+     "main": "Polyploidy",
+     "p": 0.0015
     },
     {
-     "name": "Prezygotic barrier",
-     "tier": "niche",
+     "main": "Prezygotic barrier",
      "aliases": [
       "prezygotic"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Postzygotic barrier",
-     "tier": "niche",
+     "main": "Postzygotic barrier",
      "aliases": [
       "postzygotic"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Parapatric speciation",
-     "tier": "niche"
+     "main": "Parapatric speciation",
+     "p": 0.001
     },
     {
-     "name": "Peripatric speciation",
-     "tier": "niche"
+     "main": "Peripatric speciation",
+     "p": 0.00089
     },
     {
-     "name": "Punctuated equilibrium",
-     "tier": "niche"
+     "main": "Punctuated equilibrium",
+     "p": 0.00077
     },
     {
-     "name": "Gradualism",
-     "tier": "niche"
+     "main": "Gradualism",
+     "p": 0.00067
     },
     {
-     "name": "Hybrid zone",
-     "tier": "niche"
+     "main": "Hybrid zone",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -3403,184 +3403,184 @@
    "topic": "History of Biology",
    "answers": [
     {
-     "name": "Charles Darwin",
-     "tier": "broad",
+     "main": "Charles Darwin",
      "aliases": [
       "Darwin"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Gregor Mendel",
-     "tier": "broad",
+     "main": "Gregor Mendel",
      "aliases": [
       "Mendel"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Louis Pasteur",
-     "tier": "broad",
+     "main": "Louis Pasteur",
      "aliases": [
       "Pasteur"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Watson and Crick",
-     "tier": "broad",
+     "main": "Watson and Crick",
      "aliases": [
       "James Watson",
       "Watson"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Francis Crick",
-     "tier": "medium",
+     "main": "Francis Crick",
      "aliases": [
       "Crick"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Rosalind Franklin",
-     "tier": "medium",
+     "main": "Rosalind Franklin",
      "aliases": [
       "Franklin"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Alfred Russel Wallace",
-     "tier": "medium",
+     "main": "Alfred Russel Wallace",
      "aliases": [
       "Wallace"
-     ]
+     ],
+     "p": 0.035
     },
     {
-     "name": "Carl Linnaeus",
-     "tier": "medium",
+     "main": "Carl Linnaeus",
      "aliases": [
       "Linnaeus"
-     ]
+     ],
+     "p": 0.031
     },
     {
-     "name": "Robert Hooke",
-     "tier": "medium",
+     "main": "Robert Hooke",
      "aliases": [
       "Hooke"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Antonie van Leeuwenhoek",
-     "tier": "medium",
+     "main": "Antonie van Leeuwenhoek",
      "aliases": [
       "Leeuwenhoek"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Jean-Baptiste Lamarck",
-     "tier": "medium",
+     "main": "Jean-Baptiste Lamarck",
      "aliases": [
       "Lamarck"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Alexander Fleming",
-     "tier": "medium",
+     "main": "Alexander Fleming",
      "aliases": [
       "Fleming"
-     ]
+     ],
+     "p": 0.019
     },
     {
-     "name": "Lynn Margulis",
-     "tier": "niche",
+     "main": "Lynn Margulis",
      "aliases": [
       "Margulis"
-     ]
+     ],
+     "p": 0.0022
     },
     {
-     "name": "Barbara McClintock",
-     "tier": "niche",
+     "main": "Barbara McClintock",
      "aliases": [
       "McClintock"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "Thomas Hunt Morgan",
-     "tier": "niche",
+     "main": "Thomas Hunt Morgan",
      "aliases": [
       "Morgan"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Matthias Schleiden",
-     "tier": "niche",
+     "main": "Matthias Schleiden",
      "aliases": [
       "Schleiden"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Theodor Schwann",
-     "tier": "niche",
+     "main": "Theodor Schwann",
      "aliases": [
       "Schwann"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Rudolf Virchow",
-     "tier": "niche",
+     "main": "Rudolf Virchow",
      "aliases": [
       "Virchow"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Robert Koch",
-     "tier": "niche",
+     "main": "Robert Koch",
      "aliases": [
       "Koch"
-     ]
+     ],
+     "p": 0.00095
     },
     {
-     "name": "Hershey and Chase",
-     "tier": "niche",
+     "main": "Hershey and Chase",
      "aliases": [
       "Alfred Hershey"
-     ]
+     ],
+     "p": 0.00083
     },
     {
-     "name": "Meselson and Stahl",
-     "tier": "niche"
+     "main": "Meselson and Stahl",
+     "p": 0.00072
     },
     {
-     "name": "Frederick Griffith",
-     "tier": "niche",
+     "main": "Frederick Griffith",
      "aliases": [
       "Griffith"
-     ]
+     ],
+     "p": 0.00063
     },
     {
-     "name": "Oswald Avery",
-     "tier": "niche",
+     "main": "Oswald Avery",
      "aliases": [
       "Avery"
-     ]
+     ],
+     "p": 0.00055
     },
     {
-     "name": "Erwin Chargaff",
-     "tier": "niche",
+     "main": "Erwin Chargaff",
      "aliases": [
       "Chargaff"
-     ]
+     ],
+     "p": 0.00048
     },
     {
-     "name": "Jane Goodall",
-     "tier": "niche",
+     "main": "Jane Goodall",
      "aliases": [
       "Goodall"
-     ]
+     ],
+     "p": 0.00041
     },
     {
-     "name": "Edward Jenner",
-     "tier": "niche",
+     "main": "Edward Jenner",
      "aliases": [
       "Jenner"
-     ]
+     ],
+     "p": 0.00036
     }
    ],
    "decoys": [
@@ -3594,76 +3594,76 @@
    "topic": "Diversity of Life",
    "answers": [
     {
-     "name": "Kingdom",
-     "tier": "broad"
+     "main": "Kingdom",
+     "p": 0.21
     },
     {
-     "name": "Species",
-     "tier": "broad"
+     "main": "Species",
+     "p": 0.18
     },
     {
-     "name": "Genus",
-     "tier": "broad"
+     "main": "Genus",
+     "p": 0.15
     },
     {
-     "name": "Domain",
-     "tier": "broad"
+     "main": "Domain",
+     "p": 0.13
     },
     {
-     "name": "Phylum",
-     "tier": "medium"
+     "main": "Phylum",
+     "p": 0.05
     },
     {
-     "name": "Class",
-     "tier": "medium"
+     "main": "Class",
+     "p": 0.044
     },
     {
-     "name": "Order",
-     "tier": "medium"
+     "main": "Order",
+     "p": 0.039
     },
     {
-     "name": "Family",
-     "tier": "medium"
+     "main": "Family",
+     "p": 0.035
     },
     {
-     "name": "Subspecies",
-     "tier": "niche"
+     "main": "Subspecies",
+     "p": 0.0025
     },
     {
-     "name": "Superfamily",
-     "tier": "niche"
+     "main": "Superfamily",
+     "p": 0.0022
     },
     {
-     "name": "Subphylum",
-     "tier": "niche"
+     "main": "Subphylum",
+     "p": 0.0019
     },
     {
-     "name": "Infraorder",
-     "tier": "niche"
+     "main": "Infraorder",
+     "p": 0.0016
     },
     {
-     "name": "Clade",
-     "tier": "niche"
+     "main": "Clade",
+     "p": 0.0014
     },
     {
-     "name": "Tribe",
-     "tier": "niche"
+     "main": "Tribe",
+     "p": 0.0012
     },
     {
-     "name": "Superorder",
-     "tier": "niche"
+     "main": "Superorder",
+     "p": 0.0011
     },
     {
-     "name": "Subclass",
-     "tier": "niche"
+     "main": "Subclass",
+     "p": 0.00093
     },
     {
-     "name": "Division",
-     "tier": "niche"
+     "main": "Division",
+     "p": 0.00081
     },
     {
-     "name": "Strain",
-     "tier": "niche"
+     "main": "Strain",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -3678,83 +3678,83 @@
    "topic": "Diversity of Life",
    "answers": [
     {
-     "name": "Animalia",
-     "tier": "broad",
+     "main": "Animalia",
      "aliases": [
       "animals"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Plantae",
-     "tier": "broad",
+     "main": "Plantae",
      "aliases": [
       "plants"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Fungi",
-     "tier": "broad"
+     "main": "Fungi",
+     "p": 0.15
     },
     {
-     "name": "Bacteria",
-     "tier": "broad"
+     "main": "Bacteria",
+     "p": 0.13
     },
     {
-     "name": "Protista",
-     "tier": "medium",
+     "main": "Protista",
      "aliases": [
       "protists"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Archaea",
-     "tier": "medium"
+     "main": "Archaea",
+     "p": 0.044
     },
     {
-     "name": "Eukarya",
-     "tier": "medium",
+     "main": "Eukarya",
      "aliases": [
       "eukaryotes"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Monera",
-     "tier": "medium"
+     "main": "Monera",
+     "p": 0.035
     },
     {
-     "name": "Eubacteria",
-     "tier": "niche"
+     "main": "Eubacteria",
+     "p": 0.0025
     },
     {
-     "name": "Archaebacteria",
-     "tier": "niche"
+     "main": "Archaebacteria",
+     "p": 0.0022
     },
     {
-     "name": "Chromista",
-     "tier": "niche"
+     "main": "Chromista",
+     "p": 0.0019
     },
     {
-     "name": "Protozoa",
-     "tier": "niche"
+     "main": "Protozoa",
+     "p": 0.0016
     },
     {
-     "name": "Excavata",
-     "tier": "niche"
+     "main": "Excavata",
+     "p": 0.0014
     },
     {
-     "name": "SAR supergroup",
-     "tier": "niche",
+     "main": "SAR supergroup",
      "aliases": [
       "SAR"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Opisthokonta",
-     "tier": "niche"
+     "main": "Opisthokonta",
+     "p": 0.0011
     },
     {
-     "name": "Amoebozoa",
-     "tier": "niche"
+     "main": "Amoebozoa",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -3768,126 +3768,126 @@
    "topic": "Diversity of Life",
    "answers": [
     {
-     "name": "Chordata",
-     "tier": "broad",
+     "main": "Chordata",
      "aliases": [
       "chordates"
-     ]
+     ],
+     "p": 0.23
     },
     {
-     "name": "Arthropoda",
-     "tier": "broad",
+     "main": "Arthropoda",
      "aliases": [
       "arthropods"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Mollusca",
-     "tier": "broad",
+     "main": "Mollusca",
      "aliases": [
       "mollusks",
       "molluscs"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Annelida",
-     "tier": "medium",
+     "main": "Annelida",
      "aliases": [
       "annelids"
-     ]
+     ],
+     "p": 0.054
     },
     {
-     "name": "Cnidaria",
-     "tier": "medium",
+     "main": "Cnidaria",
      "aliases": [
       "cnidarians"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Porifera",
-     "tier": "medium",
+     "main": "Porifera",
      "aliases": [
       "sponges"
-     ]
+     ],
+     "p": 0.043
     },
     {
-     "name": "Echinodermata",
-     "tier": "medium",
+     "main": "Echinodermata",
      "aliases": [
       "echinoderms"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Platyhelminthes",
-     "tier": "medium",
+     "main": "Platyhelminthes",
      "aliases": [
       "flatworms"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Nematoda",
-     "tier": "medium",
+     "main": "Nematoda",
      "aliases": [
       "roundworms"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Rotifera",
-     "tier": "niche",
+     "main": "Rotifera",
      "aliases": [
       "rotifers"
-     ]
+     ],
+     "p": 0.0027
     },
     {
-     "name": "Tardigrada",
-     "tier": "niche",
+     "main": "Tardigrada",
      "aliases": [
       "tardigrades"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Ctenophora",
-     "tier": "niche",
+     "main": "Ctenophora",
      "aliases": [
       "comb jellies"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Bryozoa",
-     "tier": "niche"
+     "main": "Bryozoa",
+     "p": 0.0018
     },
     {
-     "name": "Brachiopoda",
-     "tier": "niche"
+     "main": "Brachiopoda",
+     "p": 0.0016
     },
     {
-     "name": "Nemertea",
-     "tier": "niche",
+     "main": "Nemertea",
      "aliases": [
       "ribbon worms"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Onychophora",
-     "tier": "niche",
+     "main": "Onychophora",
      "aliases": [
       "velvet worms"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Chaetognatha",
-     "tier": "niche",
+     "main": "Chaetognatha",
      "aliases": [
       "arrow worms"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Hemichordata",
-     "tier": "niche"
+     "main": "Hemichordata",
+     "p": 0.00089
     },
     {
-     "name": "Placozoa",
-     "tier": "niche"
+     "main": "Placozoa",
+     "p": 0.00077
     }
    ],
    "decoys": [
@@ -3902,149 +3902,149 @@
    "topic": "Diversity of Life",
    "answers": [
     {
-     "name": "Mammals",
-     "tier": "broad",
+     "main": "Mammals",
      "aliases": [
       "mammalia"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Birds",
-     "tier": "broad",
+     "main": "Birds",
      "aliases": [
       "aves"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Reptiles",
-     "tier": "broad",
+     "main": "Reptiles",
      "aliases": [
       "reptilia"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Amphibians",
-     "tier": "broad",
+     "main": "Amphibians",
      "aliases": [
       "amphibia"
-     ]
+     ],
+     "p": 0.1
     },
     {
-     "name": "Fish",
-     "tier": "broad"
+     "main": "Fish",
+     "p": 0.086
     },
     {
-     "name": "Insects",
-     "tier": "broad",
+     "main": "Insects",
      "aliases": [
       "insecta"
-     ]
+     ],
+     "p": 0.074
     },
     {
-     "name": "Arachnids",
-     "tier": "medium",
+     "main": "Arachnids",
      "aliases": [
       "arachnida"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Crustaceans",
-     "tier": "medium",
+     "main": "Crustaceans",
      "aliases": [
       "crustacea"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Bony fish",
-     "tier": "medium",
+     "main": "Bony fish",
      "aliases": [
       "osteichthyes"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Cartilaginous fish",
-     "tier": "medium",
+     "main": "Cartilaginous fish",
      "aliases": [
       "chondrichthyes"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Centipedes",
-     "tier": "medium",
+     "main": "Centipedes",
      "aliases": [
       "chilopoda"
-     ]
+     ],
+     "p": 0.024
     },
     {
-     "name": "Millipedes",
-     "tier": "medium",
+     "main": "Millipedes",
      "aliases": [
       "diplopoda"
-     ]
+     ],
+     "p": 0.021
     },
     {
-     "name": "Jawless fish",
-     "tier": "niche",
+     "main": "Jawless fish",
      "aliases": [
       "agnatha"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "Ray-finned fish",
-     "tier": "niche",
+     "main": "Ray-finned fish",
      "aliases": [
       "actinopterygii"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Lobe-finned fish",
-     "tier": "niche",
+     "main": "Lobe-finned fish",
      "aliases": [
       "sarcopterygii"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Myriapods",
-     "tier": "niche",
+     "main": "Myriapods",
      "aliases": [
       "myriapoda"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Horseshoe crabs",
-     "tier": "niche",
+     "main": "Horseshoe crabs",
      "aliases": [
       "merostomata"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Trilobites",
-     "tier": "niche"
+     "main": "Trilobites",
+     "p": 0.00094
     },
     {
-     "name": "Sea spiders",
-     "tier": "niche",
+     "main": "Sea spiders",
      "aliases": [
       "pycnogonida"
-     ]
+     ],
+     "p": 0.00082
     },
     {
-     "name": "Springtails",
-     "tier": "niche",
+     "main": "Springtails",
      "aliases": [
       "collembola"
-     ]
+     ],
+     "p": 0.00071
     },
     {
-     "name": "Hagfish",
-     "tier": "niche",
+     "main": "Hagfish",
      "aliases": [
       "myxini"
-     ]
+     ],
+     "p": 0.00062
     },
     {
-     "name": "Lampreys",
-     "tier": "niche"
+     "main": "Lampreys",
+     "p": 0.00054
     }
    ],
    "decoys": [
@@ -4058,128 +4058,128 @@
    "topic": "Plants",
    "answers": [
     {
-     "name": "Petal",
-     "tier": "broad",
+     "main": "Petal",
      "aliases": [
       "petals"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Stem",
-     "tier": "broad"
+     "main": "Stem",
+     "p": 0.14
     },
     {
-     "name": "Pollen",
-     "tier": "broad"
+     "main": "Pollen",
+     "p": 0.12
     },
     {
-     "name": "Seed",
-     "tier": "broad",
+     "main": "Seed",
      "aliases": [
       "seeds"
-     ]
+     ],
+     "p": 0.1
     },
     {
-     "name": "Flower",
-     "tier": "broad"
+     "main": "Flower",
+     "p": 0.087
     },
     {
-     "name": "Stamen",
-     "tier": "medium"
+     "main": "Stamen",
+     "p": 0.038
     },
     {
-     "name": "Pistil",
-     "tier": "medium"
+     "main": "Pistil",
+     "p": 0.034
     },
     {
-     "name": "Anther",
-     "tier": "medium"
+     "main": "Anther",
+     "p": 0.03
     },
     {
-     "name": "Filament",
-     "tier": "medium"
+     "main": "Filament",
+     "p": 0.027
     },
     {
-     "name": "Stigma",
-     "tier": "medium"
+     "main": "Stigma",
+     "p": 0.024
     },
     {
-     "name": "Style",
-     "tier": "medium"
+     "main": "Style",
+     "p": 0.021
     },
     {
-     "name": "Ovary",
-     "tier": "medium"
+     "main": "Ovary",
+     "p": 0.019
     },
     {
-     "name": "Sepal",
-     "tier": "medium",
+     "main": "Sepal",
      "aliases": [
       "sepals"
-     ]
+     ],
+     "p": 0.017
     },
     {
-     "name": "Ovule",
-     "tier": "medium"
+     "main": "Ovule",
+     "p": 0.015
     },
     {
-     "name": "Pollination",
-     "tier": "medium"
+     "main": "Pollination",
+     "p": 0.013
     },
     {
-     "name": "Carpel",
-     "tier": "niche"
+     "main": "Carpel",
+     "p": 0.0019
     },
     {
-     "name": "Receptacle",
-     "tier": "niche"
+     "main": "Receptacle",
+     "p": 0.0017
     },
     {
-     "name": "Double fertilization",
-     "tier": "niche"
+     "main": "Double fertilization",
+     "p": 0.0014
     },
     {
-     "name": "Endosperm",
-     "tier": "niche"
+     "main": "Endosperm",
+     "p": 0.0013
     },
     {
-     "name": "Cotyledon",
-     "tier": "niche",
+     "main": "Cotyledon",
      "aliases": [
       "cotyledons"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Pollen tube",
-     "tier": "niche"
+     "main": "Pollen tube",
+     "p": 0.00095
     },
     {
-     "name": "Megaspore",
-     "tier": "niche"
+     "main": "Megaspore",
+     "p": 0.00082
     },
     {
-     "name": "Microspore",
-     "tier": "niche"
+     "main": "Microspore",
+     "p": 0.00072
     },
     {
-     "name": "Gametophyte",
-     "tier": "niche"
+     "main": "Gametophyte",
+     "p": 0.00062
     },
     {
-     "name": "Sporophyte",
-     "tier": "niche"
+     "main": "Sporophyte",
+     "p": 0.00054
     },
     {
-     "name": "Embryo sac",
-     "tier": "niche"
+     "main": "Embryo sac",
+     "p": 0.00047
     },
     {
-     "name": "Nectary",
-     "tier": "niche"
+     "main": "Nectary",
+     "p": 0.00041
     },
     {
-     "name": "Integument",
-     "tier": "niche"
+     "main": "Integument",
+     "p": 0.00036
     }
    ],
    "decoys": [
@@ -4193,147 +4193,147 @@
    "topic": "Plants",
    "answers": [
     {
-     "name": "Root",
-     "tier": "broad",
+     "main": "Root",
      "aliases": [
       "roots"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Leaf",
-     "tier": "broad",
+     "main": "Leaf",
      "aliases": [
       "leaves"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Stem",
-     "tier": "broad"
+     "main": "Stem",
+     "p": 0.12
     },
     {
-     "name": "Xylem",
-     "tier": "broad"
+     "main": "Xylem",
+     "p": 0.1
     },
     {
-     "name": "Phloem",
-     "tier": "broad"
+     "main": "Phloem",
+     "p": 0.09
     },
     {
-     "name": "Stomata",
-     "tier": "medium",
+     "main": "Stomata",
      "aliases": [
       "stoma"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Guard cells",
-     "tier": "medium",
+     "main": "Guard cells",
      "aliases": [
       "guard cell"
-     ]
+     ],
+     "p": 0.035
     },
     {
-     "name": "Cuticle",
-     "tier": "medium"
+     "main": "Cuticle",
+     "p": 0.031
     },
     {
-     "name": "Auxin",
-     "tier": "medium"
+     "main": "Auxin",
+     "p": 0.028
     },
     {
-     "name": "Gibberellin",
-     "tier": "medium",
+     "main": "Gibberellin",
      "aliases": [
       "gibberellins"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Root hair",
-     "tier": "medium",
+     "main": "Root hair",
      "aliases": [
       "root hairs"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Meristem",
-     "tier": "medium"
+     "main": "Meristem",
+     "p": 0.02
     },
     {
-     "name": "Cambium",
-     "tier": "medium"
+     "main": "Cambium",
+     "p": 0.017
     },
     {
-     "name": "Cytokinin",
-     "tier": "niche",
+     "main": "Cytokinin",
      "aliases": [
       "cytokinins"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Abscisic acid",
-     "tier": "niche",
+     "main": "Abscisic acid",
      "aliases": [
       "ABA"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Ethylene",
-     "tier": "niche"
+     "main": "Ethylene",
+     "p": 0.0015
     },
     {
-     "name": "Mesophyll",
-     "tier": "niche"
+     "main": "Mesophyll",
+     "p": 0.0013
     },
     {
-     "name": "Palisade mesophyll",
-     "tier": "niche"
+     "main": "Palisade mesophyll",
+     "p": 0.0011
     },
     {
-     "name": "Spongy mesophyll",
-     "tier": "niche"
+     "main": "Spongy mesophyll",
+     "p": 0.00098
     },
     {
-     "name": "Epidermis",
-     "tier": "niche"
+     "main": "Epidermis",
+     "p": 0.00085
     },
     {
-     "name": "Tracheid",
-     "tier": "niche",
+     "main": "Tracheid",
      "aliases": [
       "tracheids"
-     ]
+     ],
+     "p": 0.00074
     },
     {
-     "name": "Vessel element",
-     "tier": "niche"
+     "main": "Vessel element",
+     "p": 0.00065
     },
     {
-     "name": "Sieve tube",
-     "tier": "niche"
+     "main": "Sieve tube",
+     "p": 0.00056
     },
     {
-     "name": "Companion cell",
-     "tier": "niche"
+     "main": "Companion cell",
+     "p": 0.00049
     },
     {
-     "name": "Casparian strip",
-     "tier": "niche"
+     "main": "Casparian strip",
+     "p": 0.00042
     },
     {
-     "name": "Endodermis",
-     "tier": "niche"
+     "main": "Endodermis",
+     "p": 0.00037
     },
     {
-     "name": "Pericycle",
-     "tier": "niche"
+     "main": "Pericycle",
+     "p": 0.00032
     },
     {
-     "name": "Lenticel",
-     "tier": "niche"
+     "main": "Lenticel",
+     "p": 0.00028
     },
     {
-     "name": "Apical meristem",
-     "tier": "niche"
+     "main": "Apical meristem",
+     "p": 0.00024
     }
    ],
    "decoys": [
@@ -4347,86 +4347,86 @@
    "topic": "Plants",
    "answers": [
     {
-     "name": "Phototropism",
-     "tier": "broad"
+     "main": "Phototropism",
+     "p": 0.23
     },
     {
-     "name": "Gravitropism",
-     "tier": "broad",
+     "main": "Gravitropism",
      "aliases": [
       "geotropism"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Photosynthesis",
-     "tier": "broad"
+     "main": "Photosynthesis",
+     "p": 0.17
     },
     {
-     "name": "Thigmotropism",
-     "tier": "medium"
+     "main": "Thigmotropism",
+     "p": 0.056
     },
     {
-     "name": "Hydrotropism",
-     "tier": "medium"
+     "main": "Hydrotropism",
+     "p": 0.05
     },
     {
-     "name": "Transpiration",
-     "tier": "medium"
+     "main": "Transpiration",
+     "p": 0.044
     },
     {
-     "name": "Dormancy",
-     "tier": "medium"
+     "main": "Dormancy",
+     "p": 0.04
     },
     {
-     "name": "Germination",
-     "tier": "medium"
+     "main": "Germination",
+     "p": 0.035
     },
     {
-     "name": "Photoperiodism",
-     "tier": "niche"
+     "main": "Photoperiodism",
+     "p": 0.0028
     },
     {
-     "name": "Chemotropism",
-     "tier": "niche"
+     "main": "Chemotropism",
+     "p": 0.0024
     },
     {
-     "name": "Thermotropism",
-     "tier": "niche"
+     "main": "Thermotropism",
+     "p": 0.0021
     },
     {
-     "name": "Nastic movement",
-     "tier": "niche",
+     "main": "Nastic movement",
      "aliases": [
       "nastic"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Etiolation",
-     "tier": "niche"
+     "main": "Etiolation",
+     "p": 0.0016
     },
     {
-     "name": "Vernalization",
-     "tier": "niche"
+     "main": "Vernalization",
+     "p": 0.0014
     },
     {
-     "name": "Abscission",
-     "tier": "niche"
+     "main": "Abscission",
+     "p": 0.0012
     },
     {
-     "name": "Senescence",
-     "tier": "niche"
+     "main": "Senescence",
+     "p": 0.0011
     },
     {
-     "name": "Circadian rhythm",
-     "tier": "niche"
+     "main": "Circadian rhythm",
+     "p": 0.00092
     },
     {
-     "name": "Heliotropism",
-     "tier": "niche"
+     "main": "Heliotropism",
+     "p": 0.0008
     },
     {
-     "name": "Thigmonasty",
-     "tier": "niche"
+     "main": "Thigmonasty",
+     "p": 0.0007
     }
    ],
    "decoys": [
@@ -4440,133 +4440,133 @@
    "topic": "Human Body",
    "answers": [
     {
-     "name": "Stomach",
-     "tier": "broad"
+     "main": "Stomach",
+     "p": 0.15
     },
     {
-     "name": "Small intestine",
-     "tier": "broad"
+     "main": "Small intestine",
+     "p": 0.13
     },
     {
-     "name": "Large intestine",
-     "tier": "broad",
+     "main": "Large intestine",
      "aliases": [
       "colon"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Esophagus",
-     "tier": "broad"
+     "main": "Esophagus",
+     "p": 0.094
     },
     {
-     "name": "Mouth",
-     "tier": "broad"
+     "main": "Mouth",
+     "p": 0.081
     },
     {
-     "name": "Liver",
-     "tier": "broad"
+     "main": "Liver",
+     "p": 0.07
     },
     {
-     "name": "Pancreas",
-     "tier": "medium"
+     "main": "Pancreas",
+     "p": 0.035
     },
     {
-     "name": "Gallbladder",
-     "tier": "medium"
+     "main": "Gallbladder",
+     "p": 0.032
     },
     {
-     "name": "Rectum",
-     "tier": "medium"
+     "main": "Rectum",
+     "p": 0.028
     },
     {
-     "name": "Duodenum",
-     "tier": "medium"
+     "main": "Duodenum",
+     "p": 0.025
     },
     {
-     "name": "Saliva",
-     "tier": "medium"
+     "main": "Saliva",
+     "p": 0.022
     },
     {
-     "name": "Bile",
-     "tier": "medium"
+     "main": "Bile",
+     "p": 0.02
     },
     {
-     "name": "Amylase",
-     "tier": "medium"
+     "main": "Amylase",
+     "p": 0.018
     },
     {
-     "name": "Pepsin",
-     "tier": "medium"
+     "main": "Pepsin",
+     "p": 0.016
     },
     {
-     "name": "Villi",
-     "tier": "medium",
+     "main": "Villi",
      "aliases": [
       "villus"
-     ]
+     ],
+     "p": 0.014
     },
     {
-     "name": "Jejunum",
-     "tier": "niche"
+     "main": "Jejunum",
+     "p": 0.0018
     },
     {
-     "name": "Ileum",
-     "tier": "niche"
+     "main": "Ileum",
+     "p": 0.0015
     },
     {
-     "name": "Cecum",
-     "tier": "niche"
+     "main": "Cecum",
+     "p": 0.0013
     },
     {
-     "name": "Appendix",
-     "tier": "niche"
+     "main": "Appendix",
+     "p": 0.0012
     },
     {
-     "name": "Pyloric sphincter",
-     "tier": "niche"
+     "main": "Pyloric sphincter",
+     "p": 0.001
     },
     {
-     "name": "Epiglottis",
-     "tier": "niche"
+     "main": "Epiglottis",
+     "p": 0.00088
     },
     {
-     "name": "Peristalsis",
-     "tier": "niche"
+     "main": "Peristalsis",
+     "p": 0.00077
     },
     {
-     "name": "Chyme",
-     "tier": "niche"
+     "main": "Chyme",
+     "p": 0.00067
     },
     {
-     "name": "Lipase",
-     "tier": "niche"
+     "main": "Lipase",
+     "p": 0.00058
     },
     {
-     "name": "Trypsin",
-     "tier": "niche"
+     "main": "Trypsin",
+     "p": 0.00051
     },
     {
-     "name": "Microvilli",
-     "tier": "niche"
+     "main": "Microvilli",
+     "p": 0.00044
     },
     {
-     "name": "Hydrochloric acid",
-     "tier": "niche",
+     "main": "Hydrochloric acid",
      "aliases": [
       "HCl"
-     ]
+     ],
+     "p": 0.00038
     },
     {
-     "name": "Lactase",
-     "tier": "niche"
+     "main": "Lactase",
+     "p": 0.00033
     },
     {
-     "name": "Salivary glands",
-     "tier": "niche"
+     "main": "Salivary glands",
+     "p": 0.00029
     },
     {
-     "name": "Bolus",
-     "tier": "niche"
+     "main": "Bolus",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -4581,162 +4581,162 @@
    "topic": "Human Body",
    "answers": [
     {
-     "name": "Heart",
-     "tier": "broad"
+     "main": "Heart",
+     "p": 0.14
     },
     {
-     "name": "Artery",
-     "tier": "broad",
+     "main": "Artery",
      "aliases": [
       "arteries"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Vein",
-     "tier": "broad",
+     "main": "Vein",
      "aliases": [
       "veins"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Capillary",
-     "tier": "broad",
+     "main": "Capillary",
      "aliases": [
       "capillaries"
-     ]
+     ],
+     "p": 0.091
     },
     {
-     "name": "Blood",
-     "tier": "broad"
+     "main": "Blood",
+     "p": 0.079
     },
     {
-     "name": "Aorta",
-     "tier": "broad"
+     "main": "Aorta",
+     "p": 0.068
     },
     {
-     "name": "Atrium",
-     "tier": "medium",
+     "main": "Atrium",
      "aliases": [
       "atria"
-     ]
+     ],
+     "p": 0.035
     },
     {
-     "name": "Ventricle",
-     "tier": "medium",
+     "main": "Ventricle",
      "aliases": [
       "ventricles"
-     ]
+     ],
+     "p": 0.031
     },
     {
-     "name": "Left ventricle",
-     "tier": "medium"
+     "main": "Left ventricle",
+     "p": 0.027
     },
     {
-     "name": "Right atrium",
-     "tier": "medium"
+     "main": "Right atrium",
+     "p": 0.024
     },
     {
-     "name": "Vena cava",
-     "tier": "medium"
+     "main": "Vena cava",
+     "p": 0.022
     },
     {
-     "name": "Pulmonary artery",
-     "tier": "medium"
+     "main": "Pulmonary artery",
+     "p": 0.019
     },
     {
-     "name": "Pulmonary vein",
-     "tier": "medium"
+     "main": "Pulmonary vein",
+     "p": 0.017
     },
     {
-     "name": "Valve",
-     "tier": "medium",
+     "main": "Valve",
      "aliases": [
       "valves"
-     ]
+     ],
+     "p": 0.015
     },
     {
-     "name": "Red blood cells",
-     "tier": "medium",
+     "main": "Red blood cells",
      "aliases": [
       "red blood cell"
-     ]
+     ],
+     "p": 0.014
     },
     {
-     "name": "White blood cells",
-     "tier": "medium"
+     "main": "White blood cells",
+     "p": 0.012
     },
     {
-     "name": "Platelets",
-     "tier": "medium"
+     "main": "Platelets",
+     "p": 0.011
     },
     {
-     "name": "Mitral valve",
-     "tier": "niche",
+     "main": "Mitral valve",
      "aliases": [
       "bicuspid valve"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Tricuspid valve",
-     "tier": "niche"
+     "main": "Tricuspid valve",
+     "p": 0.0015
     },
     {
-     "name": "Aortic valve",
-     "tier": "niche"
+     "main": "Aortic valve",
+     "p": 0.0013
     },
     {
-     "name": "Pulmonary valve",
-     "tier": "niche"
+     "main": "Pulmonary valve",
+     "p": 0.0011
     },
     {
-     "name": "Septum",
-     "tier": "niche"
+     "main": "Septum",
+     "p": 0.00099
     },
     {
-     "name": "SA node",
-     "tier": "niche",
+     "main": "SA node",
      "aliases": [
       "sinoatrial node"
-     ]
+     ],
+     "p": 0.00086
     },
     {
-     "name": "AV node",
-     "tier": "niche",
+     "main": "AV node",
      "aliases": [
       "atrioventricular node"
-     ]
+     ],
+     "p": 0.00075
     },
     {
-     "name": "Bundle of His",
-     "tier": "niche"
+     "main": "Bundle of His",
+     "p": 0.00065
     },
     {
-     "name": "Purkinje fibers",
-     "tier": "niche"
+     "main": "Purkinje fibers",
+     "p": 0.00057
     },
     {
-     "name": "Coronary artery",
-     "tier": "niche"
+     "main": "Coronary artery",
+     "p": 0.00049
     },
     {
-     "name": "Plasma",
-     "tier": "niche"
+     "main": "Plasma",
+     "p": 0.00043
     },
     {
-     "name": "Hemoglobin",
-     "tier": "niche"
+     "main": "Hemoglobin",
+     "p": 0.00037
     },
     {
-     "name": "Carotid artery",
-     "tier": "niche"
+     "main": "Carotid artery",
+     "p": 0.00032
     },
     {
-     "name": "Jugular vein",
-     "tier": "niche"
+     "main": "Jugular vein",
+     "p": 0.00028
     },
     {
-     "name": "Chordae tendineae",
-     "tier": "niche"
+     "main": "Chordae tendineae",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -4750,114 +4750,114 @@
    "topic": "Human Body",
    "answers": [
     {
-     "name": "Lungs",
-     "tier": "broad",
+     "main": "Lungs",
      "aliases": [
       "lung"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Trachea",
-     "tier": "broad",
+     "main": "Trachea",
      "aliases": [
       "windpipe"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Nose",
-     "tier": "broad"
+     "main": "Nose",
+     "p": 0.13
     },
     {
-     "name": "Diaphragm",
-     "tier": "broad"
+     "main": "Diaphragm",
+     "p": 0.11
     },
     {
-     "name": "Mouth",
-     "tier": "broad"
+     "main": "Mouth",
+     "p": 0.094
     },
     {
-     "name": "Bronchi",
-     "tier": "medium",
+     "main": "Bronchi",
      "aliases": [
       "bronchus"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Bronchioles",
-     "tier": "medium",
+     "main": "Bronchioles",
      "aliases": [
       "bronchiole"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Alveoli",
-     "tier": "medium",
+     "main": "Alveoli",
      "aliases": [
       "alveolus"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Larynx",
-     "tier": "medium"
+     "main": "Larynx",
+     "p": 0.029
     },
     {
-     "name": "Pharynx",
-     "tier": "medium"
+     "main": "Pharynx",
+     "p": 0.026
     },
     {
-     "name": "Nasal cavity",
-     "tier": "medium"
+     "main": "Nasal cavity",
+     "p": 0.023
     },
     {
-     "name": "Epiglottis",
-     "tier": "niche"
+     "main": "Epiglottis",
+     "p": 0.0021
     },
     {
-     "name": "Pleura",
-     "tier": "niche",
+     "main": "Pleura",
      "aliases": [
       "pleural membrane"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Intercostal muscles",
-     "tier": "niche"
+     "main": "Intercostal muscles",
+     "p": 0.0016
     },
     {
-     "name": "Cilia",
-     "tier": "niche"
+     "main": "Cilia",
+     "p": 0.0014
     },
     {
-     "name": "Surfactant",
-     "tier": "niche"
+     "main": "Surfactant",
+     "p": 0.0012
     },
     {
-     "name": "Sinuses",
-     "tier": "niche"
+     "main": "Sinuses",
+     "p": 0.001
     },
     {
-     "name": "Vocal cords",
-     "tier": "niche"
+     "main": "Vocal cords",
+     "p": 0.00089
     },
     {
-     "name": "Medulla oblongata",
-     "tier": "niche"
+     "main": "Medulla oblongata",
+     "p": 0.00078
     },
     {
-     "name": "Turbinates",
-     "tier": "niche"
+     "main": "Turbinates",
+     "p": 0.00068
     },
     {
-     "name": "Tidal volume",
-     "tier": "niche"
+     "main": "Tidal volume",
+     "p": 0.00059
     },
     {
-     "name": "Hilum",
-     "tier": "niche"
+     "main": "Hilum",
+     "p": 0.00051
     },
     {
-     "name": "Carina",
-     "tier": "niche"
+     "main": "Carina",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -4871,150 +4871,150 @@
    "topic": "Human Body",
    "answers": [
     {
-     "name": "Brain",
-     "tier": "broad"
+     "main": "Brain",
+     "p": 0.18
     },
     {
-     "name": "Spinal cord",
-     "tier": "broad"
+     "main": "Spinal cord",
+     "p": 0.15
     },
     {
-     "name": "Neuron",
-     "tier": "broad"
+     "main": "Neuron",
+     "p": 0.13
     },
     {
-     "name": "Nerve",
-     "tier": "broad",
+     "main": "Nerve",
      "aliases": [
       "nerves"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Dendrite",
-     "tier": "medium",
+     "main": "Dendrite",
      "aliases": [
       "dendrites"
-     ]
+     ],
+     "p": 0.043
     },
     {
-     "name": "Axon",
-     "tier": "medium"
+     "main": "Axon",
+     "p": 0.038
     },
     {
-     "name": "Cell body",
-     "tier": "medium",
+     "main": "Cell body",
      "aliases": [
       "soma"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Myelin sheath",
-     "tier": "medium",
+     "main": "Myelin sheath",
      "aliases": [
       "myelin"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Synapse",
-     "tier": "medium"
+     "main": "Synapse",
+     "p": 0.027
     },
     {
-     "name": "Neurotransmitter",
-     "tier": "medium",
+     "main": "Neurotransmitter",
      "aliases": [
       "neurotransmitters"
-     ]
+     ],
+     "p": 0.024
     },
     {
-     "name": "Cerebrum",
-     "tier": "medium"
+     "main": "Cerebrum",
+     "p": 0.021
     },
     {
-     "name": "Cerebellum",
-     "tier": "medium"
+     "main": "Cerebellum",
+     "p": 0.019
     },
     {
-     "name": "Brainstem",
-     "tier": "medium",
+     "main": "Brainstem",
      "aliases": [
       "brain stem"
-     ]
+     ],
+     "p": 0.017
     },
     {
-     "name": "Schwann cell",
-     "tier": "niche",
+     "main": "Schwann cell",
      "aliases": [
       "Schwann cells"
-     ]
+     ],
+     "p": 0.0022
     },
     {
-     "name": "Node of Ranvier",
-     "tier": "niche",
+     "main": "Node of Ranvier",
      "aliases": [
       "nodes of Ranvier"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "Axon terminal",
-     "tier": "niche"
+     "main": "Axon terminal",
+     "p": 0.0016
     },
     {
-     "name": "Action potential",
-     "tier": "niche"
+     "main": "Action potential",
+     "p": 0.0014
     },
     {
-     "name": "Resting potential",
-     "tier": "niche"
+     "main": "Resting potential",
+     "p": 0.0012
     },
     {
-     "name": "Medulla oblongata",
-     "tier": "niche",
+     "main": "Medulla oblongata",
      "aliases": [
       "medulla"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Hypothalamus",
-     "tier": "niche"
+     "main": "Hypothalamus",
+     "p": 0.00093
     },
     {
-     "name": "Thalamus",
-     "tier": "niche"
+     "main": "Thalamus",
+     "p": 0.00081
     },
     {
-     "name": "Pons",
-     "tier": "niche"
+     "main": "Pons",
+     "p": 0.00071
     },
     {
-     "name": "Sensory neuron",
-     "tier": "niche"
+     "main": "Sensory neuron",
+     "p": 0.00062
     },
     {
-     "name": "Motor neuron",
-     "tier": "niche"
+     "main": "Motor neuron",
+     "p": 0.00054
     },
     {
-     "name": "Interneuron",
-     "tier": "niche"
+     "main": "Interneuron",
+     "p": 0.00047
     },
     {
-     "name": "Glial cell",
-     "tier": "niche",
+     "main": "Glial cell",
      "aliases": [
       "glia"
-     ]
+     ],
+     "p": 0.00041
     },
     {
-     "name": "Reflex arc",
-     "tier": "niche"
+     "main": "Reflex arc",
+     "p": 0.00035
     },
     {
-     "name": "Autonomic nervous system",
-     "tier": "niche"
+     "main": "Autonomic nervous system",
+     "p": 0.00031
     },
     {
-     "name": "Somatic nervous system",
-     "tier": "niche"
+     "main": "Somatic nervous system",
+     "p": 0.00027
     }
    ],
    "decoys": [
@@ -5028,158 +5028,158 @@
    "topic": "Human Body",
    "answers": [
     {
-     "name": "Insulin",
-     "tier": "broad"
+     "main": "Insulin",
+     "p": 0.15
     },
     {
-     "name": "Adrenaline",
-     "tier": "broad",
+     "main": "Adrenaline",
      "aliases": [
       "epinephrine"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Testosterone",
-     "tier": "broad"
+     "main": "Testosterone",
+     "p": 0.11
     },
     {
-     "name": "Estrogen",
-     "tier": "broad"
+     "main": "Estrogen",
+     "p": 0.094
     },
     {
-     "name": "Thyroid",
-     "tier": "broad",
+     "main": "Thyroid",
      "aliases": [
       "thyroid gland"
-     ]
+     ],
+     "p": 0.081
     },
     {
-     "name": "Pancreas",
-     "tier": "broad"
+     "main": "Pancreas",
+     "p": 0.07
     },
     {
-     "name": "Pituitary gland",
-     "tier": "medium",
+     "main": "Pituitary gland",
      "aliases": [
       "pituitary"
-     ]
+     ],
+     "p": 0.035
     },
     {
-     "name": "Adrenal gland",
-     "tier": "medium",
+     "main": "Adrenal gland",
      "aliases": [
       "adrenal glands"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Hypothalamus",
-     "tier": "medium"
+     "main": "Hypothalamus",
+     "p": 0.028
     },
     {
-     "name": "Glucagon",
-     "tier": "medium"
+     "main": "Glucagon",
+     "p": 0.025
     },
     {
-     "name": "Cortisol",
-     "tier": "medium"
+     "main": "Cortisol",
+     "p": 0.022
     },
     {
-     "name": "Growth hormone",
-     "tier": "medium",
+     "main": "Growth hormone",
      "aliases": [
       "HGH"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Thyroxine",
-     "tier": "medium",
+     "main": "Thyroxine",
      "aliases": [
       "T4"
-     ]
+     ],
+     "p": 0.018
     },
     {
-     "name": "Progesterone",
-     "tier": "medium"
+     "main": "Progesterone",
+     "p": 0.016
     },
     {
-     "name": "Melatonin",
-     "tier": "medium"
+     "main": "Melatonin",
+     "p": 0.014
     },
     {
-     "name": "Pineal gland",
-     "tier": "niche"
+     "main": "Pineal gland",
+     "p": 0.0018
     },
     {
-     "name": "Parathyroid gland",
-     "tier": "niche",
+     "main": "Parathyroid gland",
      "aliases": [
       "parathyroid"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Oxytocin",
-     "tier": "niche"
+     "main": "Oxytocin",
+     "p": 0.0013
     },
     {
-     "name": "ADH",
-     "tier": "niche",
+     "main": "ADH",
      "aliases": [
       "antidiuretic hormone",
       "vasopressin"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "FSH",
-     "tier": "niche",
+     "main": "FSH",
      "aliases": [
       "follicle-stimulating hormone"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "LH",
-     "tier": "niche",
+     "main": "LH",
      "aliases": [
       "luteinizing hormone"
-     ]
+     ],
+     "p": 0.00088
     },
     {
-     "name": "Prolactin",
-     "tier": "niche"
+     "main": "Prolactin",
+     "p": 0.00077
     },
     {
-     "name": "Calcitonin",
-     "tier": "niche"
+     "main": "Calcitonin",
+     "p": 0.00067
     },
     {
-     "name": "Aldosterone",
-     "tier": "niche"
+     "main": "Aldosterone",
+     "p": 0.00058
     },
     {
-     "name": "Thymus",
-     "tier": "niche"
+     "main": "Thymus",
+     "p": 0.00051
     },
     {
-     "name": "Parathyroid hormone",
-     "tier": "niche",
+     "main": "Parathyroid hormone",
      "aliases": [
       "PTH"
-     ]
+     ],
+     "p": 0.00044
     },
     {
-     "name": "TSH",
-     "tier": "niche"
+     "main": "TSH",
+     "p": 0.00038
     },
     {
-     "name": "Leptin",
-     "tier": "niche"
+     "main": "Leptin",
+     "p": 0.00033
     },
     {
-     "name": "Ghrelin",
-     "tier": "niche"
+     "main": "Ghrelin",
+     "p": 0.00029
     },
     {
-     "name": "Norepinephrine",
-     "tier": "niche"
+     "main": "Norepinephrine",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -5193,166 +5193,166 @@
    "topic": "Human Body",
    "answers": [
     {
-     "name": "White blood cells",
-     "tier": "broad",
+     "main": "White blood cells",
      "aliases": [
       "white blood cell"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Antibody",
-     "tier": "broad",
+     "main": "Antibody",
      "aliases": [
       "antibodies"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Skin",
-     "tier": "broad"
+     "main": "Skin",
+     "p": 0.12
     },
     {
-     "name": "Fever",
-     "tier": "broad"
+     "main": "Fever",
+     "p": 0.1
     },
     {
-     "name": "Vaccine",
-     "tier": "broad",
+     "main": "Vaccine",
      "aliases": [
       "vaccines"
-     ]
+     ],
+     "p": 0.088
     },
     {
-     "name": "B cell",
-     "tier": "medium",
+     "main": "B cell",
      "aliases": [
       "B cells"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "T cell",
-     "tier": "medium",
+     "main": "T cell",
      "aliases": [
       "T cells"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Macrophage",
-     "tier": "medium",
+     "main": "Macrophage",
      "aliases": [
       "macrophages"
-     ]
+     ],
+     "p": 0.031
     },
     {
-     "name": "Antigen",
-     "tier": "medium"
+     "main": "Antigen",
+     "p": 0.027
     },
     {
-     "name": "Lymph nodes",
-     "tier": "medium",
+     "main": "Lymph nodes",
      "aliases": [
       "lymph node"
-     ]
+     ],
+     "p": 0.024
     },
     {
-     "name": "Spleen",
-     "tier": "medium"
+     "main": "Spleen",
+     "p": 0.022
     },
     {
-     "name": "Inflammation",
-     "tier": "medium"
+     "main": "Inflammation",
+     "p": 0.019
     },
     {
-     "name": "Mucus",
-     "tier": "medium"
+     "main": "Mucus",
+     "p": 0.017
     },
     {
-     "name": "Memory cells",
-     "tier": "medium"
+     "main": "Memory cells",
+     "p": 0.015
     },
     {
-     "name": "Helper T cell",
-     "tier": "niche",
+     "main": "Helper T cell",
      "aliases": [
       "helper T cells"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "Cytotoxic T cell",
-     "tier": "niche",
+     "main": "Cytotoxic T cell",
      "aliases": [
       "killer T cell"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Neutrophil",
-     "tier": "niche",
+     "main": "Neutrophil",
      "aliases": [
       "neutrophils"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Natural killer cell",
-     "tier": "niche",
+     "main": "Natural killer cell",
      "aliases": [
       "NK cells"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Plasma cell",
-     "tier": "niche",
+     "main": "Plasma cell",
      "aliases": [
       "plasma cells"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Dendritic cell",
-     "tier": "niche"
+     "main": "Dendritic cell",
+     "p": 0.00096
     },
     {
-     "name": "Thymus",
-     "tier": "niche"
+     "main": "Thymus",
+     "p": 0.00084
     },
     {
-     "name": "Bone marrow",
-     "tier": "niche"
+     "main": "Bone marrow",
+     "p": 0.00073
     },
     {
-     "name": "Complement system",
-     "tier": "niche",
+     "main": "Complement system",
      "aliases": [
       "complement"
-     ]
+     ],
+     "p": 0.00063
     },
     {
-     "name": "Interferon",
-     "tier": "niche"
+     "main": "Interferon",
+     "p": 0.00055
     },
     {
-     "name": "Histamine",
-     "tier": "niche"
+     "main": "Histamine",
+     "p": 0.00048
     },
     {
-     "name": "MHC",
-     "tier": "niche"
+     "main": "MHC",
+     "p": 0.00042
     },
     {
-     "name": "Phagocyte",
-     "tier": "niche"
+     "main": "Phagocyte",
+     "p": 0.00036
     },
     {
-     "name": "Eosinophil",
-     "tier": "niche"
+     "main": "Eosinophil",
+     "p": 0.00032
     },
     {
-     "name": "Basophil",
-     "tier": "niche"
+     "main": "Basophil",
+     "p": 0.00027
     },
     {
-     "name": "Cytokine",
-     "tier": "niche",
+     "main": "Cytokine",
      "aliases": [
       "cytokines"
-     ]
+     ],
+     "p": 0.00024
     }
    ],
    "decoys": [
@@ -5366,113 +5366,113 @@
    "topic": "Human Body",
    "answers": [
     {
-     "name": "Kidney",
-     "tier": "broad",
+     "main": "Kidney",
      "aliases": [
       "kidneys"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Bladder",
-     "tier": "broad"
+     "main": "Bladder",
+     "p": 0.17
     },
     {
-     "name": "Urine",
-     "tier": "broad"
+     "main": "Urine",
+     "p": 0.14
     },
     {
-     "name": "Urethra",
-     "tier": "broad"
+     "main": "Urethra",
+     "p": 0.12
     },
     {
-     "name": "Ureter",
-     "tier": "medium",
+     "main": "Ureter",
      "aliases": [
       "ureters"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Nephron",
-     "tier": "medium"
+     "main": "Nephron",
+     "p": 0.041
     },
     {
-     "name": "Filtration",
-     "tier": "medium"
+     "main": "Filtration",
+     "p": 0.037
     },
     {
-     "name": "Glomerulus",
-     "tier": "medium"
+     "main": "Glomerulus",
+     "p": 0.033
     },
     {
-     "name": "Renal artery",
-     "tier": "medium"
+     "main": "Renal artery",
+     "p": 0.029
     },
     {
-     "name": "Renal vein",
-     "tier": "medium"
+     "main": "Renal vein",
+     "p": 0.026
     },
     {
-     "name": "Bowman's capsule",
-     "tier": "niche"
+     "main": "Bowman's capsule",
+     "p": 0.0023
     },
     {
-     "name": "Loop of Henle",
-     "tier": "niche"
+     "main": "Loop of Henle",
+     "p": 0.002
     },
     {
-     "name": "Proximal convoluted tubule",
-     "tier": "niche"
+     "main": "Proximal convoluted tubule",
+     "p": 0.0017
     },
     {
-     "name": "Distal convoluted tubule",
-     "tier": "niche"
+     "main": "Distal convoluted tubule",
+     "p": 0.0015
     },
     {
-     "name": "Collecting duct",
-     "tier": "niche"
+     "main": "Collecting duct",
+     "p": 0.0013
     },
     {
-     "name": "Renal cortex",
-     "tier": "niche"
+     "main": "Renal cortex",
+     "p": 0.0012
     },
     {
-     "name": "Renal medulla",
-     "tier": "niche"
+     "main": "Renal medulla",
+     "p": 0.001
     },
     {
-     "name": "Renal pelvis",
-     "tier": "niche"
+     "main": "Renal pelvis",
+     "p": 0.00087
     },
     {
-     "name": "Urea",
-     "tier": "niche"
+     "main": "Urea",
+     "p": 0.00076
     },
     {
-     "name": "ADH",
-     "tier": "niche",
+     "main": "ADH",
      "aliases": [
       "antidiuretic hormone"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Aldosterone",
-     "tier": "niche"
+     "main": "Aldosterone",
+     "p": 0.00057
     },
     {
-     "name": "Reabsorption",
-     "tier": "niche"
+     "main": "Reabsorption",
+     "p": 0.0005
     },
     {
-     "name": "Secretion",
-     "tier": "niche"
+     "main": "Secretion",
+     "p": 0.00043
     },
     {
-     "name": "Afferent arteriole",
-     "tier": "niche"
+     "main": "Afferent arteriole",
+     "p": 0.00038
     },
     {
-     "name": "Podocyte",
-     "tier": "niche"
+     "main": "Podocyte",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -5486,118 +5486,118 @@
    "topic": "Human Body",
    "answers": [
     {
-     "name": "Skeletal muscle",
-     "tier": "broad"
+     "main": "Skeletal muscle",
+     "p": 0.17
     },
     {
-     "name": "Smooth muscle",
-     "tier": "broad"
+     "main": "Smooth muscle",
+     "p": 0.14
     },
     {
-     "name": "Cardiac muscle",
-     "tier": "broad"
+     "main": "Cardiac muscle",
+     "p": 0.12
     },
     {
-     "name": "Tendon",
-     "tier": "broad"
+     "main": "Tendon",
+     "p": 0.11
     },
     {
-     "name": "Biceps",
-     "tier": "broad"
+     "main": "Biceps",
+     "p": 0.092
     },
     {
-     "name": "Actin",
-     "tier": "medium"
+     "main": "Actin",
+     "p": 0.04
     },
     {
-     "name": "Myosin",
-     "tier": "medium"
+     "main": "Myosin",
+     "p": 0.036
     },
     {
-     "name": "Sarcomere",
-     "tier": "medium"
+     "main": "Sarcomere",
+     "p": 0.032
     },
     {
-     "name": "Muscle fiber",
-     "tier": "medium"
+     "main": "Muscle fiber",
+     "p": 0.028
     },
     {
-     "name": "Calcium",
-     "tier": "medium"
+     "main": "Calcium",
+     "p": 0.025
     },
     {
-     "name": "ATP",
-     "tier": "medium"
+     "main": "ATP",
+     "p": 0.022
     },
     {
-     "name": "Ligament",
-     "tier": "medium"
+     "main": "Ligament",
+     "p": 0.02
     },
     {
-     "name": "Z line",
-     "tier": "niche",
+     "main": "Z line",
      "aliases": [
       "Z disc"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Troponin",
-     "tier": "niche"
+     "main": "Troponin",
+     "p": 0.0017
     },
     {
-     "name": "Tropomyosin",
-     "tier": "niche"
+     "main": "Tropomyosin",
+     "p": 0.0015
     },
     {
-     "name": "Sliding filament theory",
-     "tier": "niche",
+     "main": "Sliding filament theory",
      "aliases": [
       "sliding filament"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Myofibril",
-     "tier": "niche"
+     "main": "Myofibril",
+     "p": 0.0012
     },
     {
-     "name": "Sarcoplasmic reticulum",
-     "tier": "niche"
+     "main": "Sarcoplasmic reticulum",
+     "p": 0.001
     },
     {
-     "name": "Neuromuscular junction",
-     "tier": "niche"
+     "main": "Neuromuscular junction",
+     "p": 0.00087
     },
     {
-     "name": "Acetylcholine",
-     "tier": "niche"
+     "main": "Acetylcholine",
+     "p": 0.00076
     },
     {
-     "name": "Motor unit",
-     "tier": "niche"
+     "main": "Motor unit",
+     "p": 0.00066
     },
     {
-     "name": "Tetanus",
-     "tier": "niche"
+     "main": "Tetanus",
+     "p": 0.00057
     },
     {
-     "name": "Lactic acid",
-     "tier": "niche"
+     "main": "Lactic acid",
+     "p": 0.0005
     },
     {
-     "name": "Antagonistic pair",
-     "tier": "niche"
+     "main": "Antagonistic pair",
+     "p": 0.00043
     },
     {
-     "name": "Origin",
-     "tier": "niche"
+     "main": "Origin",
+     "p": 0.00038
     },
     {
-     "name": "Insertion",
-     "tier": "niche"
+     "main": "Insertion",
+     "p": 0.00033
     },
     {
-     "name": "Fast-twitch fiber",
-     "tier": "niche"
+     "main": "Fast-twitch fiber",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -5611,80 +5611,80 @@
    "topic": "Ecology",
    "answers": [
     {
-     "name": "Organism",
-     "tier": "broad"
+     "main": "Organism",
+     "p": 0.18
     },
     {
-     "name": "Population",
-     "tier": "broad"
+     "main": "Population",
+     "p": 0.16
     },
     {
-     "name": "Community",
-     "tier": "broad"
+     "main": "Community",
+     "p": 0.13
     },
     {
-     "name": "Ecosystem",
-     "tier": "broad"
+     "main": "Ecosystem",
+     "p": 0.12
     },
     {
-     "name": "Biosphere",
-     "tier": "broad"
+     "main": "Biosphere",
+     "p": 0.1
     },
     {
-     "name": "Biome",
-     "tier": "medium"
+     "main": "Biome",
+     "p": 0.044
     },
     {
-     "name": "Species",
-     "tier": "medium"
+     "main": "Species",
+     "p": 0.039
     },
     {
-     "name": "Habitat",
-     "tier": "medium"
+     "main": "Habitat",
+     "p": 0.035
     },
     {
-     "name": "Niche",
-     "tier": "medium"
+     "main": "Niche",
+     "p": 0.031
     },
     {
-     "name": "Cell",
-     "tier": "niche"
+     "main": "Cell",
+     "p": 0.0022
     },
     {
-     "name": "Tissue",
-     "tier": "niche"
+     "main": "Tissue",
+     "p": 0.0019
     },
     {
-     "name": "Organ",
-     "tier": "niche"
+     "main": "Organ",
+     "p": 0.0017
     },
     {
-     "name": "Organ system",
-     "tier": "niche"
+     "main": "Organ system",
+     "p": 0.0014
     },
     {
-     "name": "Metapopulation",
-     "tier": "niche"
+     "main": "Metapopulation",
+     "p": 0.0013
     },
     {
-     "name": "Ecotone",
-     "tier": "niche"
+     "main": "Ecotone",
+     "p": 0.0011
     },
     {
-     "name": "Landscape",
-     "tier": "niche"
+     "main": "Landscape",
+     "p": 0.00095
     },
     {
-     "name": "Guild",
-     "tier": "niche"
+     "main": "Guild",
+     "p": 0.00082
     },
     {
-     "name": "Trophic level",
-     "tier": "niche"
+     "main": "Trophic level",
+     "p": 0.00072
     },
     {
-     "name": "Molecule",
-     "tier": "niche"
+     "main": "Molecule",
+     "p": 0.00062
     }
    ],
    "decoys": [
@@ -5698,145 +5698,145 @@
    "topic": "Ecology",
    "answers": [
     {
-     "name": "Producer",
-     "tier": "broad",
+     "main": "Producer",
      "aliases": [
       "producers"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Consumer",
-     "tier": "broad",
+     "main": "Consumer",
      "aliases": [
       "consumers"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Herbivore",
-     "tier": "broad",
+     "main": "Herbivore",
      "aliases": [
       "herbivores"
-     ]
+     ],
+     "p": 0.1
     },
     {
-     "name": "Carnivore",
-     "tier": "broad",
+     "main": "Carnivore",
      "aliases": [
       "carnivores"
-     ]
+     ],
+     "p": 0.089
     },
     {
-     "name": "Predator",
-     "tier": "broad"
+     "main": "Predator",
+     "p": 0.077
     },
     {
-     "name": "Prey",
-     "tier": "broad"
+     "main": "Prey",
+     "p": 0.066
     },
     {
-     "name": "Decomposer",
-     "tier": "broad",
+     "main": "Decomposer",
      "aliases": [
       "decomposers"
-     ]
+     ],
+     "p": 0.057
     },
     {
-     "name": "Omnivore",
-     "tier": "medium",
+     "main": "Omnivore",
      "aliases": [
       "omnivores"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Primary consumer",
-     "tier": "medium"
+     "main": "Primary consumer",
+     "p": 0.03
     },
     {
-     "name": "Secondary consumer",
-     "tier": "medium"
+     "main": "Secondary consumer",
+     "p": 0.027
     },
     {
-     "name": "Tertiary consumer",
-     "tier": "medium"
+     "main": "Tertiary consumer",
+     "p": 0.024
     },
     {
-     "name": "Apex predator",
-     "tier": "medium",
+     "main": "Apex predator",
      "aliases": [
       "top predator"
-     ]
+     ],
+     "p": 0.021
     },
     {
-     "name": "Scavenger",
-     "tier": "medium"
+     "main": "Scavenger",
+     "p": 0.019
     },
     {
-     "name": "Autotroph",
-     "tier": "medium",
+     "main": "Autotroph",
      "aliases": [
       "autotrophs"
-     ]
+     ],
+     "p": 0.017
     },
     {
-     "name": "Heterotroph",
-     "tier": "medium",
+     "main": "Heterotroph",
      "aliases": [
       "heterotrophs"
-     ]
+     ],
+     "p": 0.015
     },
     {
-     "name": "Detritivore",
-     "tier": "niche",
+     "main": "Detritivore",
      "aliases": [
       "detritivores"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Quaternary consumer",
-     "tier": "niche"
+     "main": "Quaternary consumer",
+     "p": 0.0015
     },
     {
-     "name": "Keystone species",
-     "tier": "niche"
+     "main": "Keystone species",
+     "p": 0.0013
     },
     {
-     "name": "Chemoautotroph",
-     "tier": "niche",
+     "main": "Chemoautotroph",
      "aliases": [
       "chemoautotrophs"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Photoautotroph",
-     "tier": "niche"
+     "main": "Photoautotroph",
+     "p": 0.00096
     },
     {
-     "name": "Saprotroph",
-     "tier": "niche"
+     "main": "Saprotroph",
+     "p": 0.00084
     },
     {
-     "name": "Insectivore",
-     "tier": "niche"
+     "main": "Insectivore",
+     "p": 0.00073
     },
     {
-     "name": "Parasite",
-     "tier": "niche"
+     "main": "Parasite",
+     "p": 0.00064
     },
     {
-     "name": "Mixotroph",
-     "tier": "niche"
+     "main": "Mixotroph",
+     "p": 0.00055
     },
     {
-     "name": "Filter feeder",
-     "tier": "niche"
+     "main": "Filter feeder",
+     "p": 0.00048
     },
     {
-     "name": "Planktivore",
-     "tier": "niche"
+     "main": "Planktivore",
+     "p": 0.00042
     },
     {
-     "name": "Frugivore",
-     "tier": "niche"
+     "main": "Frugivore",
+     "p": 0.00036
     }
    ],
    "decoys": [
@@ -5850,102 +5850,102 @@
    "topic": "Ecology",
    "answers": [
     {
-     "name": "Mutualism",
-     "tier": "broad"
+     "main": "Mutualism",
+     "p": 0.17
     },
     {
-     "name": "Parasitism",
-     "tier": "broad"
+     "main": "Parasitism",
+     "p": 0.15
     },
     {
-     "name": "Commensalism",
-     "tier": "broad"
+     "main": "Commensalism",
+     "p": 0.13
     },
     {
-     "name": "Predation",
-     "tier": "broad"
+     "main": "Predation",
+     "p": 0.11
     },
     {
-     "name": "Competition",
-     "tier": "broad"
+     "main": "Competition",
+     "p": 0.094
     },
     {
-     "name": "Symbiosis",
-     "tier": "medium"
+     "main": "Symbiosis",
+     "p": 0.041
     },
     {
-     "name": "Herbivory",
-     "tier": "medium"
+     "main": "Herbivory",
+     "p": 0.037
     },
     {
-     "name": "Camouflage",
-     "tier": "medium"
+     "main": "Camouflage",
+     "p": 0.033
     },
     {
-     "name": "Mimicry",
-     "tier": "medium"
+     "main": "Mimicry",
+     "p": 0.029
     },
     {
-     "name": "Interspecific competition",
-     "tier": "medium"
+     "main": "Interspecific competition",
+     "p": 0.026
     },
     {
-     "name": "Intraspecific competition",
-     "tier": "medium"
+     "main": "Intraspecific competition",
+     "p": 0.023
     },
     {
-     "name": "Amensalism",
-     "tier": "niche"
+     "main": "Amensalism",
+     "p": 0.0021
     },
     {
-     "name": "Batesian mimicry",
-     "tier": "niche"
+     "main": "Batesian mimicry",
+     "p": 0.0018
     },
     {
-     "name": "Mullerian mimicry",
-     "tier": "niche",
+     "main": "Mullerian mimicry",
      "aliases": [
       "Müllerian mimicry"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Aposematism",
-     "tier": "niche",
+     "main": "Aposematism",
      "aliases": [
       "warning coloration"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Brood parasitism",
-     "tier": "niche"
+     "main": "Brood parasitism",
+     "p": 0.0012
     },
     {
-     "name": "Competitive exclusion",
-     "tier": "niche"
+     "main": "Competitive exclusion",
+     "p": 0.001
     },
     {
-     "name": "Resource partitioning",
-     "tier": "niche"
+     "main": "Resource partitioning",
+     "p": 0.00089
     },
     {
-     "name": "Character displacement",
-     "tier": "niche"
+     "main": "Character displacement",
+     "p": 0.00078
     },
     {
-     "name": "Facilitation",
-     "tier": "niche"
+     "main": "Facilitation",
+     "p": 0.00068
     },
     {
-     "name": "Coevolution",
-     "tier": "niche"
+     "main": "Coevolution",
+     "p": 0.00059
     },
     {
-     "name": "Parasitoid",
-     "tier": "niche"
+     "main": "Parasitoid",
+     "p": 0.00051
     },
     {
-     "name": "Endosymbiosis",
-     "tier": "niche"
+     "main": "Endosymbiosis",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -5959,118 +5959,118 @@
    "topic": "Ecology",
    "answers": [
     {
-     "name": "Carrying capacity",
-     "tier": "broad"
+     "main": "Carrying capacity",
+     "p": 0.19
     },
     {
-     "name": "Population growth",
-     "tier": "broad"
+     "main": "Population growth",
+     "p": 0.16
     },
     {
-     "name": "Birth rate",
-     "tier": "broad"
+     "main": "Birth rate",
+     "p": 0.14
     },
     {
-     "name": "Death rate",
-     "tier": "broad"
+     "main": "Death rate",
+     "p": 0.12
     },
     {
-     "name": "Exponential growth",
-     "tier": "medium"
+     "main": "Exponential growth",
+     "p": 0.045
     },
     {
-     "name": "Logistic growth",
-     "tier": "medium"
+     "main": "Logistic growth",
+     "p": 0.04
     },
     {
-     "name": "Limiting factor",
-     "tier": "medium",
+     "main": "Limiting factor",
      "aliases": [
       "limiting factors"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Population density",
-     "tier": "medium"
+     "main": "Population density",
+     "p": 0.032
     },
     {
-     "name": "Immigration",
-     "tier": "medium"
+     "main": "Immigration",
+     "p": 0.028
     },
     {
-     "name": "Emigration",
-     "tier": "medium"
+     "main": "Emigration",
+     "p": 0.025
     },
     {
-     "name": "Survivorship curve",
-     "tier": "medium"
+     "main": "Survivorship curve",
+     "p": 0.022
     },
     {
-     "name": "Density-dependent factor",
-     "tier": "niche",
+     "main": "Density-dependent factor",
      "aliases": [
       "density dependent"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Density-independent factor",
-     "tier": "niche",
+     "main": "Density-independent factor",
      "aliases": [
       "density independent"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "r-selected",
-     "tier": "niche",
+     "main": "r-selected",
      "aliases": [
       "r strategist"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "K-selected",
-     "tier": "niche",
+     "main": "K-selected",
      "aliases": [
       "K strategist"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Age structure",
-     "tier": "niche"
+     "main": "Age structure",
+     "p": 0.0013
     },
     {
-     "name": "Dispersion",
-     "tier": "niche"
+     "main": "Dispersion",
+     "p": 0.0011
     },
     {
-     "name": "Clumped distribution",
-     "tier": "niche",
+     "main": "Clumped distribution",
      "aliases": [
       "clumped"
-     ]
+     ],
+     "p": 0.00098
     },
     {
-     "name": "Uniform distribution",
-     "tier": "niche"
+     "main": "Uniform distribution",
+     "p": 0.00085
     },
     {
-     "name": "Random distribution",
-     "tier": "niche"
+     "main": "Random distribution",
+     "p": 0.00074
     },
     {
-     "name": "Demographic transition",
-     "tier": "niche"
+     "main": "Demographic transition",
+     "p": 0.00064
     },
     {
-     "name": "Mark and recapture",
-     "tier": "niche"
+     "main": "Mark and recapture",
+     "p": 0.00056
     },
     {
-     "name": "Allee effect",
-     "tier": "niche"
+     "main": "Allee effect",
+     "p": 0.00049
     },
     {
-     "name": "Biotic potential",
-     "tier": "niche"
+     "main": "Biotic potential",
+     "p": 0.00042
     }
    ],
    "decoys": [
@@ -6084,108 +6084,108 @@
    "topic": "Ecology",
    "answers": [
     {
-     "name": "Water cycle",
-     "tier": "broad"
+     "main": "Water cycle",
+     "p": 0.15
     },
     {
-     "name": "Carbon cycle",
-     "tier": "broad"
+     "main": "Carbon cycle",
+     "p": 0.13
     },
     {
-     "name": "Nitrogen cycle",
-     "tier": "broad"
+     "main": "Nitrogen cycle",
+     "p": 0.11
     },
     {
-     "name": "Evaporation",
-     "tier": "broad"
+     "main": "Evaporation",
+     "p": 0.097
     },
     {
-     "name": "Precipitation",
-     "tier": "broad"
+     "main": "Precipitation",
+     "p": 0.084
     },
     {
-     "name": "Condensation",
-     "tier": "broad"
+     "main": "Condensation",
+     "p": 0.072
     },
     {
-     "name": "Phosphorus cycle",
-     "tier": "medium"
+     "main": "Phosphorus cycle",
+     "p": 0.037
     },
     {
-     "name": "Transpiration",
-     "tier": "medium"
+     "main": "Transpiration",
+     "p": 0.033
     },
     {
-     "name": "Nitrogen fixation",
-     "tier": "medium"
+     "main": "Nitrogen fixation",
+     "p": 0.029
     },
     {
-     "name": "Photosynthesis",
-     "tier": "medium"
+     "main": "Photosynthesis",
+     "p": 0.026
     },
     {
-     "name": "Respiration",
-     "tier": "medium"
+     "main": "Respiration",
+     "p": 0.023
     },
     {
-     "name": "Decomposition",
-     "tier": "medium"
+     "main": "Decomposition",
+     "p": 0.021
     },
     {
-     "name": "Combustion",
-     "tier": "medium"
+     "main": "Combustion",
+     "p": 0.018
     },
     {
-     "name": "Nitrification",
-     "tier": "niche"
+     "main": "Nitrification",
+     "p": 0.0018
     },
     {
-     "name": "Denitrification",
-     "tier": "niche"
+     "main": "Denitrification",
+     "p": 0.0016
     },
     {
-     "name": "Ammonification",
-     "tier": "niche"
+     "main": "Ammonification",
+     "p": 0.0014
     },
     {
-     "name": "Assimilation",
-     "tier": "niche"
+     "main": "Assimilation",
+     "p": 0.0012
     },
     {
-     "name": "Infiltration",
-     "tier": "niche"
+     "main": "Infiltration",
+     "p": 0.0011
     },
     {
-     "name": "Runoff",
-     "tier": "niche"
+     "main": "Runoff",
+     "p": 0.00092
     },
     {
-     "name": "Weathering",
-     "tier": "niche"
+     "main": "Weathering",
+     "p": 0.0008
     },
     {
-     "name": "Sedimentation",
-     "tier": "niche"
+     "main": "Sedimentation",
+     "p": 0.00069
     },
     {
-     "name": "Sulfur cycle",
-     "tier": "niche"
+     "main": "Sulfur cycle",
+     "p": 0.0006
     },
     {
-     "name": "Oxygen cycle",
-     "tier": "niche"
+     "main": "Oxygen cycle",
+     "p": 0.00053
     },
     {
-     "name": "Leaching",
-     "tier": "niche"
+     "main": "Leaching",
+     "p": 0.00046
     },
     {
-     "name": "Mineralization",
-     "tier": "niche"
+     "main": "Mineralization",
+     "p": 0.0004
     },
     {
-     "name": "Sublimation",
-     "tier": "niche"
+     "main": "Sublimation",
+     "p": 0.00035
     }
    ],
    "decoys": [
@@ -6199,97 +6199,97 @@
    "topic": "Ecology",
    "answers": [
     {
-     "name": "Primary succession",
-     "tier": "broad"
+     "main": "Primary succession",
+     "p": 0.19
     },
     {
-     "name": "Secondary succession",
-     "tier": "broad"
+     "main": "Secondary succession",
+     "p": 0.17
     },
     {
-     "name": "Wildfire",
-     "tier": "broad",
+     "main": "Wildfire",
      "aliases": [
       "fire"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Flood",
-     "tier": "broad"
+     "main": "Flood",
+     "p": 0.12
     },
     {
-     "name": "Pioneer species",
-     "tier": "medium"
+     "main": "Pioneer species",
+     "p": 0.046
     },
     {
-     "name": "Climax community",
-     "tier": "medium"
+     "main": "Climax community",
+     "p": 0.041
     },
     {
-     "name": "Lichen",
-     "tier": "medium",
+     "main": "Lichen",
      "aliases": [
       "lichens"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Volcanic eruption",
-     "tier": "medium"
+     "main": "Volcanic eruption",
+     "p": 0.033
     },
     {
-     "name": "Deforestation",
-     "tier": "medium"
+     "main": "Deforestation",
+     "p": 0.029
     },
     {
-     "name": "Hurricane",
-     "tier": "medium"
+     "main": "Hurricane",
+     "p": 0.026
     },
     {
-     "name": "Intermediate disturbance hypothesis",
-     "tier": "niche"
+     "main": "Intermediate disturbance hypothesis",
+     "p": 0.0023
     },
     {
-     "name": "Facilitation",
-     "tier": "niche"
+     "main": "Facilitation",
+     "p": 0.002
     },
     {
-     "name": "Inhibition",
-     "tier": "niche"
+     "main": "Inhibition",
+     "p": 0.0018
     },
     {
-     "name": "Tolerance",
-     "tier": "niche"
+     "main": "Tolerance",
+     "p": 0.0015
     },
     {
-     "name": "Seral stage",
-     "tier": "niche",
+     "main": "Seral stage",
      "aliases": [
       "sere"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Glacial retreat",
-     "tier": "niche"
+     "main": "Glacial retreat",
+     "p": 0.0012
     },
     {
-     "name": "Landslide",
-     "tier": "niche"
+     "main": "Landslide",
+     "p": 0.001
     },
     {
-     "name": "Mosses",
-     "tier": "niche"
+     "main": "Mosses",
+     "p": 0.00087
     },
     {
-     "name": "Old-field succession",
-     "tier": "niche"
+     "main": "Old-field succession",
+     "p": 0.00076
     },
     {
-     "name": "Disclimax",
-     "tier": "niche"
+     "main": "Disclimax",
+     "p": 0.00066
     },
     {
-     "name": "Resilience",
-     "tier": "niche"
+     "main": "Resilience",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -6303,127 +6303,127 @@
    "topic": "Microbiology",
    "answers": [
     {
-     "name": "Bacteria",
-     "tier": "broad"
+     "main": "Bacteria",
+     "p": 0.16
     },
     {
-     "name": "Virus",
-     "tier": "broad",
+     "main": "Virus",
      "aliases": [
       "viruses"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Fungus",
-     "tier": "broad",
+     "main": "Fungus",
      "aliases": [
       "fungi"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Yeast",
-     "tier": "broad"
+     "main": "Yeast",
+     "p": 0.1
     },
     {
-     "name": "E. coli",
-     "tier": "broad",
+     "main": "E. coli",
      "aliases": [
       "Escherichia coli"
-     ]
+     ],
+     "p": 0.09
     },
     {
-     "name": "Bacteriophage",
-     "tier": "medium",
+     "main": "Bacteriophage",
      "aliases": [
       "phage"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Retrovirus",
-     "tier": "medium"
+     "main": "Retrovirus",
+     "p": 0.035
     },
     {
-     "name": "Protozoa",
-     "tier": "medium"
+     "main": "Protozoa",
+     "p": 0.031
     },
     {
-     "name": "Amoeba",
-     "tier": "medium"
+     "main": "Amoeba",
+     "p": 0.028
     },
     {
-     "name": "Paramecium",
-     "tier": "medium"
+     "main": "Paramecium",
+     "p": 0.025
     },
     {
-     "name": "Streptococcus",
-     "tier": "medium"
+     "main": "Streptococcus",
+     "p": 0.022
     },
     {
-     "name": "Staphylococcus",
-     "tier": "medium"
+     "main": "Staphylococcus",
+     "p": 0.02
     },
     {
-     "name": "Salmonella",
-     "tier": "medium"
+     "main": "Salmonella",
+     "p": 0.017
     },
     {
-     "name": "Prion",
-     "tier": "niche"
+     "main": "Prion",
+     "p": 0.002
     },
     {
-     "name": "Viroid",
-     "tier": "niche"
+     "main": "Viroid",
+     "p": 0.0017
     },
     {
-     "name": "Cyanobacteria",
-     "tier": "niche"
+     "main": "Cyanobacteria",
+     "p": 0.0015
     },
     {
-     "name": "Euglena",
-     "tier": "niche"
+     "main": "Euglena",
+     "p": 0.0013
     },
     {
-     "name": "Plasmodium",
-     "tier": "niche"
+     "main": "Plasmodium",
+     "p": 0.0011
     },
     {
-     "name": "Lactobacillus",
-     "tier": "niche"
+     "main": "Lactobacillus",
+     "p": 0.00098
     },
     {
-     "name": "Mycobacterium tuberculosis",
-     "tier": "niche"
+     "main": "Mycobacterium tuberculosis",
+     "p": 0.00085
     },
     {
-     "name": "Archaea",
-     "tier": "niche"
+     "main": "Archaea",
+     "p": 0.00074
     },
     {
-     "name": "Diatom",
-     "tier": "niche",
+     "main": "Diatom",
      "aliases": [
       "diatoms"
-     ]
+     ],
+     "p": 0.00065
     },
     {
-     "name": "Bacillus",
-     "tier": "niche"
+     "main": "Bacillus",
+     "p": 0.00056
     },
     {
-     "name": "HIV",
-     "tier": "niche"
+     "main": "HIV",
+     "p": 0.00049
     },
     {
-     "name": "Influenza virus",
-     "tier": "niche"
+     "main": "Influenza virus",
+     "p": 0.00043
     },
     {
-     "name": "Coronavirus",
-     "tier": "niche"
+     "main": "Coronavirus",
+     "p": 0.00037
     },
     {
-     "name": "Giardia",
-     "tier": "niche"
+     "main": "Giardia",
+     "p": 0.00032
     }
    ],
    "decoys": [
@@ -6437,91 +6437,91 @@
    "topic": "Microbiology",
    "answers": [
     {
-     "name": "Binary fission",
-     "tier": "broad"
+     "main": "Binary fission",
+     "p": 0.24
     },
     {
-     "name": "Mutation",
-     "tier": "broad"
+     "main": "Mutation",
+     "p": 0.21
     },
     {
-     "name": "Plasmid",
-     "tier": "broad",
+     "main": "Plasmid",
      "aliases": [
       "plasmids"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Conjugation",
-     "tier": "medium"
+     "main": "Conjugation",
+     "p": 0.059
     },
     {
-     "name": "Transformation",
-     "tier": "medium"
+     "main": "Transformation",
+     "p": 0.052
     },
     {
-     "name": "Transduction",
-     "tier": "medium"
+     "main": "Transduction",
+     "p": 0.046
     },
     {
-     "name": "Endospore",
-     "tier": "medium",
+     "main": "Endospore",
      "aliases": [
       "endospores"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Lytic cycle",
-     "tier": "niche"
+     "main": "Lytic cycle",
+     "p": 0.0029
     },
     {
-     "name": "Lysogenic cycle",
-     "tier": "niche"
+     "main": "Lysogenic cycle",
+     "p": 0.0025
     },
     {
-     "name": "Horizontal gene transfer",
-     "tier": "niche"
+     "main": "Horizontal gene transfer",
+     "p": 0.0022
     },
     {
-     "name": "Sex pilus",
-     "tier": "niche",
+     "main": "Sex pilus",
      "aliases": [
       "pilus"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "F factor",
-     "tier": "niche",
+     "main": "F factor",
      "aliases": [
       "fertility factor"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Prophage",
-     "tier": "niche"
+     "main": "Prophage",
+     "p": 0.0015
     },
     {
-     "name": "R plasmid",
-     "tier": "niche"
+     "main": "R plasmid",
+     "p": 0.0013
     },
     {
-     "name": "Transposon",
-     "tier": "niche",
+     "main": "Transposon",
      "aliases": [
       "transposons"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Antibiotic resistance",
-     "tier": "niche"
+     "main": "Antibiotic resistance",
+     "p": 0.00096
     },
     {
-     "name": "Bacteriophage",
-     "tier": "niche"
+     "main": "Bacteriophage",
+     "p": 0.00084
     },
     {
-     "name": "Competence",
-     "tier": "niche"
+     "main": "Competence",
+     "p": 0.00073
     }
    ],
    "decoys": [
@@ -6535,111 +6535,111 @@
    "topic": "Science Practices",
    "answers": [
     {
-     "name": "Hypothesis",
-     "tier": "broad"
+     "main": "Hypothesis",
+     "p": 0.15
     },
     {
-     "name": "Experiment",
-     "tier": "broad"
+     "main": "Experiment",
+     "p": 0.13
     },
     {
-     "name": "Observation",
-     "tier": "broad"
+     "main": "Observation",
+     "p": 0.11
     },
     {
-     "name": "Conclusion",
-     "tier": "broad"
+     "main": "Conclusion",
+     "p": 0.097
     },
     {
-     "name": "Data",
-     "tier": "broad"
+     "main": "Data",
+     "p": 0.084
     },
     {
-     "name": "Question",
-     "tier": "broad"
+     "main": "Question",
+     "p": 0.072
     },
     {
-     "name": "Independent variable",
-     "tier": "medium"
+     "main": "Independent variable",
+     "p": 0.037
     },
     {
-     "name": "Dependent variable",
-     "tier": "medium"
+     "main": "Dependent variable",
+     "p": 0.033
     },
     {
-     "name": "Control group",
-     "tier": "medium"
+     "main": "Control group",
+     "p": 0.029
     },
     {
-     "name": "Constant",
-     "tier": "medium",
+     "main": "Constant",
      "aliases": [
       "controlled variable"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Prediction",
-     "tier": "medium"
+     "main": "Prediction",
+     "p": 0.023
     },
     {
-     "name": "Analysis",
-     "tier": "medium"
+     "main": "Analysis",
+     "p": 0.021
     },
     {
-     "name": "Graph",
-     "tier": "medium"
+     "main": "Graph",
+     "p": 0.018
     },
     {
-     "name": "Null hypothesis",
-     "tier": "niche"
+     "main": "Null hypothesis",
+     "p": 0.0018
     },
     {
-     "name": "Alternative hypothesis",
-     "tier": "niche"
+     "main": "Alternative hypothesis",
+     "p": 0.0016
     },
     {
-     "name": "Replication",
-     "tier": "niche"
+     "main": "Replication",
+     "p": 0.0014
     },
     {
-     "name": "Peer review",
-     "tier": "niche"
+     "main": "Peer review",
+     "p": 0.0012
     },
     {
-     "name": "Standard deviation",
-     "tier": "niche"
+     "main": "Standard deviation",
+     "p": 0.0011
     },
     {
-     "name": "Error bars",
-     "tier": "niche"
+     "main": "Error bars",
+     "p": 0.00092
     },
     {
-     "name": "Sample size",
-     "tier": "niche"
+     "main": "Sample size",
+     "p": 0.0008
     },
     {
-     "name": "Placebo",
-     "tier": "niche"
+     "main": "Placebo",
+     "p": 0.00069
     },
     {
-     "name": "Double-blind",
-     "tier": "niche"
+     "main": "Double-blind",
+     "p": 0.0006
     },
     {
-     "name": "Chi-square test",
-     "tier": "niche"
+     "main": "Chi-square test",
+     "p": 0.00053
     },
     {
-     "name": "Confounding variable",
-     "tier": "niche"
+     "main": "Confounding variable",
+     "p": 0.00046
     },
     {
-     "name": "Theory",
-     "tier": "niche"
+     "main": "Theory",
+     "p": 0.0004
     },
     {
-     "name": "Law",
-     "tier": "niche"
+     "main": "Law",
+     "p": 0.00035
     }
    ],
    "decoys": [
@@ -6653,104 +6653,104 @@
    "topic": "Ecology",
    "answers": [
     {
-     "name": "Migration",
-     "tier": "broad"
+     "main": "Migration",
+     "p": 0.19
     },
     {
-     "name": "Hibernation",
-     "tier": "broad"
+     "main": "Hibernation",
+     "p": 0.16
     },
     {
-     "name": "Instinct",
-     "tier": "broad"
+     "main": "Instinct",
+     "p": 0.14
     },
     {
-     "name": "Courtship",
-     "tier": "broad"
+     "main": "Courtship",
+     "p": 0.12
     },
     {
-     "name": "Imprinting",
-     "tier": "medium"
+     "main": "Imprinting",
+     "p": 0.045
     },
     {
-     "name": "Learned behavior",
-     "tier": "medium"
+     "main": "Learned behavior",
+     "p": 0.04
     },
     {
-     "name": "Classical conditioning",
-     "tier": "medium"
+     "main": "Classical conditioning",
+     "p": 0.036
     },
     {
-     "name": "Operant conditioning",
-     "tier": "medium"
+     "main": "Operant conditioning",
+     "p": 0.032
     },
     {
-     "name": "Habituation",
-     "tier": "medium"
+     "main": "Habituation",
+     "p": 0.028
     },
     {
-     "name": "Territoriality",
-     "tier": "medium"
+     "main": "Territoriality",
+     "p": 0.025
     },
     {
-     "name": "Kin selection",
-     "tier": "medium"
+     "main": "Kin selection",
+     "p": 0.022
     },
     {
-     "name": "Altruism",
-     "tier": "niche"
+     "main": "Altruism",
+     "p": 0.0023
     },
     {
-     "name": "Fixed action pattern",
-     "tier": "niche"
+     "main": "Fixed action pattern",
+     "p": 0.002
     },
     {
-     "name": "Taxis",
-     "tier": "niche"
+     "main": "Taxis",
+     "p": 0.0017
     },
     {
-     "name": "Kinesis",
-     "tier": "niche"
+     "main": "Kinesis",
+     "p": 0.0015
     },
     {
-     "name": "Pheromones",
-     "tier": "niche"
+     "main": "Pheromones",
+     "p": 0.0013
     },
     {
-     "name": "Estivation",
-     "tier": "niche"
+     "main": "Estivation",
+     "p": 0.0011
     },
     {
-     "name": "Insight learning",
-     "tier": "niche"
+     "main": "Insight learning",
+     "p": 0.00098
     },
     {
-     "name": "Waggle dance",
-     "tier": "niche"
+     "main": "Waggle dance",
+     "p": 0.00085
     },
     {
-     "name": "Reciprocal altruism",
-     "tier": "niche"
+     "main": "Reciprocal altruism",
+     "p": 0.00074
     },
     {
-     "name": "Inclusive fitness",
-     "tier": "niche"
+     "main": "Inclusive fitness",
+     "p": 0.00064
     },
     {
-     "name": "Circadian rhythm",
-     "tier": "niche"
+     "main": "Circadian rhythm",
+     "p": 0.00056
     },
     {
-     "name": "Agonistic behavior",
-     "tier": "niche"
+     "main": "Agonistic behavior",
+     "p": 0.00049
     },
     {
-     "name": "Foraging",
-     "tier": "niche"
+     "main": "Foraging",
+     "p": 0.00042
     },
     {
-     "name": "Signal",
-     "tier": "niche"
+     "main": "Signal",
+     "p": 0.00037
     }
    ],
    "decoys": [
@@ -6764,110 +6764,110 @@
    "topic": "Human Anatomy",
    "answers": [
     {
-     "name": "Muscle tissue",
-     "tier": "broad"
+     "main": "Muscle tissue",
+     "p": 0.19
     },
     {
-     "name": "Nervous tissue",
-     "tier": "broad"
+     "main": "Nervous tissue",
+     "p": 0.16
     },
     {
-     "name": "Epithelial tissue",
-     "tier": "broad",
+     "main": "Epithelial tissue",
      "aliases": [
       "epithelium"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Connective tissue",
-     "tier": "broad"
+     "main": "Connective tissue",
+     "p": 0.12
     },
     {
-     "name": "Blood",
-     "tier": "medium"
+     "main": "Blood",
+     "p": 0.045
     },
     {
-     "name": "Bone",
-     "tier": "medium"
+     "main": "Bone",
+     "p": 0.04
     },
     {
-     "name": "Cartilage",
-     "tier": "medium"
+     "main": "Cartilage",
+     "p": 0.036
     },
     {
-     "name": "Adipose tissue",
-     "tier": "medium",
+     "main": "Adipose tissue",
      "aliases": [
       "fat"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Skeletal muscle",
-     "tier": "medium"
+     "main": "Skeletal muscle",
+     "p": 0.028
     },
     {
-     "name": "Smooth muscle",
-     "tier": "medium"
+     "main": "Smooth muscle",
+     "p": 0.025
     },
     {
-     "name": "Cardiac muscle",
-     "tier": "medium"
+     "main": "Cardiac muscle",
+     "p": 0.022
     },
     {
-     "name": "Squamous epithelium",
-     "tier": "niche"
+     "main": "Squamous epithelium",
+     "p": 0.0023
     },
     {
-     "name": "Cuboidal epithelium",
-     "tier": "niche"
+     "main": "Cuboidal epithelium",
+     "p": 0.002
     },
     {
-     "name": "Columnar epithelium",
-     "tier": "niche"
+     "main": "Columnar epithelium",
+     "p": 0.0017
     },
     {
-     "name": "Stratified epithelium",
-     "tier": "niche"
+     "main": "Stratified epithelium",
+     "p": 0.0015
     },
     {
-     "name": "Areolar tissue",
-     "tier": "niche"
+     "main": "Areolar tissue",
+     "p": 0.0013
     },
     {
-     "name": "Dense regular connective tissue",
-     "tier": "niche"
+     "main": "Dense regular connective tissue",
+     "p": 0.0011
     },
     {
-     "name": "Hyaline cartilage",
-     "tier": "niche"
+     "main": "Hyaline cartilage",
+     "p": 0.00098
     },
     {
-     "name": "Fibrocartilage",
-     "tier": "niche"
+     "main": "Fibrocartilage",
+     "p": 0.00085
     },
     {
-     "name": "Elastic cartilage",
-     "tier": "niche"
+     "main": "Elastic cartilage",
+     "p": 0.00074
     },
     {
-     "name": "Lymph",
-     "tier": "niche"
+     "main": "Lymph",
+     "p": 0.00064
     },
     {
-     "name": "Reticular tissue",
-     "tier": "niche"
+     "main": "Reticular tissue",
+     "p": 0.00056
     },
     {
-     "name": "Neuroglia",
-     "tier": "niche"
+     "main": "Neuroglia",
+     "p": 0.00049
     },
     {
-     "name": "Spongy bone",
-     "tier": "niche"
+     "main": "Spongy bone",
+     "p": 0.00042
     },
     {
-     "name": "Compact bone",
-     "tier": "niche"
+     "main": "Compact bone",
+     "p": 0.00037
     }
    ],
    "decoys": [
@@ -6881,113 +6881,113 @@
    "topic": "Development",
    "answers": [
     {
-     "name": "Embryo",
-     "tier": "broad"
+     "main": "Embryo",
+     "p": 0.19
     },
     {
-     "name": "Fetus",
-     "tier": "broad"
+     "main": "Fetus",
+     "p": 0.17
     },
     {
-     "name": "Zygote",
-     "tier": "broad"
+     "main": "Zygote",
+     "p": 0.14
     },
     {
-     "name": "Stem cell",
-     "tier": "broad",
+     "main": "Stem cell",
      "aliases": [
       "stem cells"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Blastula",
-     "tier": "medium"
+     "main": "Blastula",
+     "p": 0.046
     },
     {
-     "name": "Gastrula",
-     "tier": "medium"
+     "main": "Gastrula",
+     "p": 0.041
     },
     {
-     "name": "Morula",
-     "tier": "medium"
+     "main": "Morula",
+     "p": 0.037
     },
     {
-     "name": "Cleavage",
-     "tier": "medium"
+     "main": "Cleavage",
+     "p": 0.033
     },
     {
-     "name": "Embryonic stem cell",
-     "tier": "medium"
+     "main": "Embryonic stem cell",
+     "p": 0.029
     },
     {
-     "name": "Placenta",
-     "tier": "medium"
+     "main": "Placenta",
+     "p": 0.026
     },
     {
-     "name": "Blastocyst",
-     "tier": "niche"
+     "main": "Blastocyst",
+     "p": 0.0023
     },
     {
-     "name": "Gastrulation",
-     "tier": "niche"
+     "main": "Gastrulation",
+     "p": 0.002
     },
     {
-     "name": "Neurulation",
-     "tier": "niche"
+     "main": "Neurulation",
+     "p": 0.0017
     },
     {
-     "name": "Ectoderm",
-     "tier": "niche"
+     "main": "Ectoderm",
+     "p": 0.0015
     },
     {
-     "name": "Mesoderm",
-     "tier": "niche"
+     "main": "Mesoderm",
+     "p": 0.0013
     },
     {
-     "name": "Endoderm",
-     "tier": "niche"
+     "main": "Endoderm",
+     "p": 0.0012
     },
     {
-     "name": "Totipotent",
-     "tier": "niche"
+     "main": "Totipotent",
+     "p": 0.001
     },
     {
-     "name": "Pluripotent",
-     "tier": "niche"
+     "main": "Pluripotent",
+     "p": 0.00087
     },
     {
-     "name": "Multipotent",
-     "tier": "niche"
+     "main": "Multipotent",
+     "p": 0.00076
     },
     {
-     "name": "Induced pluripotent stem cell",
-     "tier": "niche",
+     "main": "Induced pluripotent stem cell",
      "aliases": [
       "iPSC"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Hox genes",
-     "tier": "niche"
+     "main": "Hox genes",
+     "p": 0.00057
     },
     {
-     "name": "Apoptosis",
-     "tier": "niche"
+     "main": "Apoptosis",
+     "p": 0.0005
     },
     {
-     "name": "Cell differentiation",
-     "tier": "niche",
+     "main": "Cell differentiation",
      "aliases": [
       "differentiation"
-     ]
+     ],
+     "p": 0.00043
     },
     {
-     "name": "Notochord",
-     "tier": "niche"
+     "main": "Notochord",
+     "p": 0.00038
     },
     {
-     "name": "Archenteron",
-     "tier": "niche"
+     "main": "Archenteron",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -7001,121 +7001,121 @@
    "topic": "Human Body",
    "answers": [
     {
-     "name": "Red blood cell",
-     "tier": "broad",
+     "main": "Red blood cell",
      "aliases": [
       "red blood cells"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "White blood cell",
-     "tier": "broad",
+     "main": "White blood cell",
      "aliases": [
       "white blood cells"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Platelet",
-     "tier": "broad",
+     "main": "Platelet",
      "aliases": [
       "platelets"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Plasma",
-     "tier": "broad"
+     "main": "Plasma",
+     "p": 0.097
     },
     {
-     "name": "Type O",
-     "tier": "broad"
+     "main": "Type O",
+     "p": 0.084
     },
     {
-     "name": "Type A",
-     "tier": "broad"
+     "main": "Type A",
+     "p": 0.072
     },
     {
-     "name": "Type B",
-     "tier": "medium"
+     "main": "Type B",
+     "p": 0.037
     },
     {
-     "name": "Type AB",
-     "tier": "medium"
+     "main": "Type AB",
+     "p": 0.033
     },
     {
-     "name": "Hemoglobin",
-     "tier": "medium"
+     "main": "Hemoglobin",
+     "p": 0.029
     },
     {
-     "name": "Rh factor",
-     "tier": "medium"
+     "main": "Rh factor",
+     "p": 0.026
     },
     {
-     "name": "O negative",
-     "tier": "medium"
+     "main": "O negative",
+     "p": 0.023
     },
     {
-     "name": "AB positive",
-     "tier": "medium"
+     "main": "AB positive",
+     "p": 0.021
     },
     {
-     "name": "Lymphocyte",
-     "tier": "medium"
+     "main": "Lymphocyte",
+     "p": 0.018
     },
     {
-     "name": "Erythrocyte",
-     "tier": "niche"
+     "main": "Erythrocyte",
+     "p": 0.0018
     },
     {
-     "name": "Leukocyte",
-     "tier": "niche"
+     "main": "Leukocyte",
+     "p": 0.0016
     },
     {
-     "name": "Thrombocyte",
-     "tier": "niche"
+     "main": "Thrombocyte",
+     "p": 0.0014
     },
     {
-     "name": "Neutrophil",
-     "tier": "niche"
+     "main": "Neutrophil",
+     "p": 0.0012
     },
     {
-     "name": "Monocyte",
-     "tier": "niche"
+     "main": "Monocyte",
+     "p": 0.0011
     },
     {
-     "name": "Eosinophil",
-     "tier": "niche"
+     "main": "Eosinophil",
+     "p": 0.00092
     },
     {
-     "name": "Basophil",
-     "tier": "niche"
+     "main": "Basophil",
+     "p": 0.0008
     },
     {
-     "name": "Fibrinogen",
-     "tier": "niche"
+     "main": "Fibrinogen",
+     "p": 0.00069
     },
     {
-     "name": "Albumin",
-     "tier": "niche"
+     "main": "Albumin",
+     "p": 0.0006
     },
     {
-     "name": "Antigen",
-     "tier": "niche"
+     "main": "Antigen",
+     "p": 0.00052
     },
     {
-     "name": "Universal donor",
-     "tier": "niche"
+     "main": "Universal donor",
+     "p": 0.00046
     },
     {
-     "name": "Universal recipient",
-     "tier": "niche"
+     "main": "Universal recipient",
+     "p": 0.0004
     },
     {
-     "name": "Serum",
-     "tier": "niche"
+     "main": "Serum",
+     "p": 0.00035
     },
     {
-     "name": "Clotting factor",
-     "tier": "niche"
+     "main": "Clotting factor",
+     "p": 0.0003
     }
    ],
    "decoys": [

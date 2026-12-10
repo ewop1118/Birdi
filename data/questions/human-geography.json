@@ -6,188 +6,188 @@
    "topic": "World Regions",
    "answers": [
     {
-     "name": "China",
-     "tier": "broad"
+     "main": "China",
+     "p": 0.12
     },
     {
-     "name": "Japan",
-     "tier": "broad"
+     "main": "Japan",
+     "p": 0.099
     },
     {
-     "name": "India",
-     "tier": "broad"
+     "main": "India",
+     "p": 0.085
     },
     {
-     "name": "South Korea",
-     "tier": "broad",
+     "main": "South Korea",
      "aliases": [
       "korea"
-     ]
+     ],
+     "p": 0.074
     },
     {
-     "name": "Vietnam",
-     "tier": "broad"
+     "main": "Vietnam",
+     "p": 0.063
     },
     {
-     "name": "Thailand",
-     "tier": "broad"
+     "main": "Thailand",
+     "p": 0.054
     },
     {
-     "name": "Indonesia",
-     "tier": "broad"
+     "main": "Indonesia",
+     "p": 0.047
     },
     {
-     "name": "Philippines",
-     "tier": "broad"
+     "main": "Philippines",
+     "p": 0.04
     },
     {
-     "name": "Pakistan",
-     "tier": "broad"
+     "main": "Pakistan",
+     "p": 0.035
     },
     {
-     "name": "North Korea",
-     "tier": "medium"
+     "main": "North Korea",
+     "p": 0.028
     },
     {
-     "name": "Malaysia",
-     "tier": "medium"
+     "main": "Malaysia",
+     "p": 0.025
     },
     {
-     "name": "Singapore",
-     "tier": "medium"
+     "main": "Singapore",
+     "p": 0.022
     },
     {
-     "name": "Bangladesh",
-     "tier": "medium"
+     "main": "Bangladesh",
+     "p": 0.02
     },
     {
-     "name": "Nepal",
-     "tier": "medium"
+     "main": "Nepal",
+     "p": 0.017
     },
     {
-     "name": "Sri Lanka",
-     "tier": "medium"
+     "main": "Sri Lanka",
+     "p": 0.015
     },
     {
-     "name": "Afghanistan",
-     "tier": "medium"
+     "main": "Afghanistan",
+     "p": 0.014
     },
     {
-     "name": "Iran",
-     "tier": "medium"
+     "main": "Iran",
+     "p": 0.012
     },
     {
-     "name": "Iraq",
-     "tier": "medium"
+     "main": "Iraq",
+     "p": 0.011
     },
     {
-     "name": "Saudi Arabia",
-     "tier": "medium"
+     "main": "Saudi Arabia",
+     "p": 0.0097
     },
     {
-     "name": "Israel",
-     "tier": "medium"
+     "main": "Israel",
+     "p": 0.0087
     },
     {
-     "name": "Mongolia",
-     "tier": "medium"
+     "main": "Mongolia",
+     "p": 0.0077
     },
     {
-     "name": "Cambodia",
-     "tier": "medium"
+     "main": "Cambodia",
+     "p": 0.0069
     },
     {
-     "name": "Myanmar",
-     "tier": "medium",
+     "main": "Myanmar",
      "aliases": [
       "burma"
-     ]
+     ],
+     "p": 0.0061
     },
     {
-     "name": "Taiwan",
-     "tier": "medium"
+     "main": "Taiwan",
+     "p": 0.0054
     },
     {
-     "name": "Syria",
-     "tier": "medium"
+     "main": "Syria",
+     "p": 0.0048
     },
     {
-     "name": "Jordan",
-     "tier": "medium"
+     "main": "Jordan",
+     "p": 0.0043
     },
     {
-     "name": "Lebanon",
-     "tier": "medium"
+     "main": "Lebanon",
+     "p": 0.0038
     },
     {
-     "name": "Qatar",
-     "tier": "medium"
+     "main": "Qatar",
+     "p": 0.0034
     },
     {
-     "name": "United Arab Emirates",
-     "tier": "medium",
+     "main": "United Arab Emirates",
      "aliases": [
       "uae"
-     ]
+     ],
+     "p": 0.003
     },
     {
-     "name": "Laos",
-     "tier": "niche"
+     "main": "Laos",
+     "p": 0.0014
     },
     {
-     "name": "Bhutan",
-     "tier": "niche"
+     "main": "Bhutan",
+     "p": 0.0012
     },
     {
-     "name": "Brunei",
-     "tier": "niche"
+     "main": "Brunei",
+     "p": 0.001
     },
     {
-     "name": "Timor-Leste",
-     "tier": "niche",
+     "main": "Timor-Leste",
      "aliases": [
       "east timor"
-     ]
+     ],
+     "p": 0.00091
     },
     {
-     "name": "Maldives",
-     "tier": "niche"
+     "main": "Maldives",
+     "p": 0.00079
     },
     {
-     "name": "Kuwait",
-     "tier": "niche"
+     "main": "Kuwait",
+     "p": 0.00069
     },
     {
-     "name": "Bahrain",
-     "tier": "niche"
+     "main": "Bahrain",
+     "p": 0.0006
     },
     {
-     "name": "Oman",
-     "tier": "niche"
+     "main": "Oman",
+     "p": 0.00052
     },
     {
-     "name": "Yemen",
-     "tier": "niche"
+     "main": "Yemen",
+     "p": 0.00046
     },
     {
-     "name": "Uzbekistan",
-     "tier": "niche"
+     "main": "Uzbekistan",
+     "p": 0.0004
     },
     {
-     "name": "Turkmenistan",
-     "tier": "niche"
+     "main": "Turkmenistan",
+     "p": 0.00034
     },
     {
-     "name": "Tajikistan",
-     "tier": "niche"
+     "main": "Tajikistan",
+     "p": 0.0003
     },
     {
-     "name": "Kyrgyzstan",
-     "tier": "niche"
+     "main": "Kyrgyzstan",
+     "p": 0.00026
     },
     {
-     "name": "Kazakhstan",
-     "tier": "niche"
+     "main": "Kazakhstan",
+     "p": 0.00023
     }
    ]
   },
@@ -196,250 +196,250 @@
    "topic": "World Regions",
    "answers": [
     {
-     "name": "Egypt",
-     "tier": "broad"
+     "main": "Egypt",
+     "p": 0.12
     },
     {
-     "name": "Nigeria",
-     "tier": "broad"
+     "main": "Nigeria",
+     "p": 0.11
     },
     {
-     "name": "South Africa",
-     "tier": "broad"
+     "main": "South Africa",
+     "p": 0.092
     },
     {
-     "name": "Kenya",
-     "tier": "broad"
+     "main": "Kenya",
+     "p": 0.079
     },
     {
-     "name": "Ethiopia",
-     "tier": "broad"
+     "main": "Ethiopia",
+     "p": 0.068
     },
     {
-     "name": "Morocco",
-     "tier": "broad"
+     "main": "Morocco",
+     "p": 0.059
     },
     {
-     "name": "Ghana",
-     "tier": "broad"
+     "main": "Ghana",
+     "p": 0.05
     },
     {
-     "name": "Algeria",
-     "tier": "medium"
+     "main": "Algeria",
+     "p": 0.03
     },
     {
-     "name": "Libya",
-     "tier": "medium"
+     "main": "Libya",
+     "p": 0.027
     },
     {
-     "name": "Tunisia",
-     "tier": "medium"
+     "main": "Tunisia",
+     "p": 0.024
     },
     {
-     "name": "Sudan",
-     "tier": "medium"
+     "main": "Sudan",
+     "p": 0.021
     },
     {
-     "name": "South Sudan",
-     "tier": "medium"
+     "main": "South Sudan",
+     "p": 0.019
     },
     {
-     "name": "Somalia",
-     "tier": "medium"
+     "main": "Somalia",
+     "p": 0.017
     },
     {
-     "name": "Tanzania",
-     "tier": "medium"
+     "main": "Tanzania",
+     "p": 0.015
     },
     {
-     "name": "Uganda",
-     "tier": "medium"
+     "main": "Uganda",
+     "p": 0.013
     },
     {
-     "name": "Rwanda",
-     "tier": "medium"
+     "main": "Rwanda",
+     "p": 0.012
     },
     {
-     "name": "Democratic Republic of the Congo",
-     "tier": "medium",
+     "main": "Democratic Republic of the Congo",
      "aliases": [
       "DRC",
       "DR Congo",
       "Congo Kinshasa",
       "Democratic Republic of Congo",
       "Zaire"
-     ]
+     ],
+     "p": 0.01
     },
     {
-     "name": "Republic of the Congo",
-     "tier": "medium",
+     "main": "Republic of the Congo",
      "aliases": [
       "Congo",
       "Congo Brazzaville",
       "Republic of Congo"
-     ]
+     ],
+     "p": 0.0093
     },
     {
-     "name": "Angola",
-     "tier": "medium"
+     "main": "Angola",
+     "p": 0.0083
     },
     {
-     "name": "Zambia",
-     "tier": "medium"
+     "main": "Zambia",
+     "p": 0.0074
     },
     {
-     "name": "Zimbabwe",
-     "tier": "medium"
+     "main": "Zimbabwe",
+     "p": 0.0066
     },
     {
-     "name": "Mozambique",
-     "tier": "medium"
+     "main": "Mozambique",
+     "p": 0.0059
     },
     {
-     "name": "Madagascar",
-     "tier": "medium"
+     "main": "Madagascar",
+     "p": 0.0052
     },
     {
-     "name": "Namibia",
-     "tier": "medium"
+     "main": "Namibia",
+     "p": 0.0046
     },
     {
-     "name": "Botswana",
-     "tier": "medium"
+     "main": "Botswana",
+     "p": 0.0041
     },
     {
-     "name": "Senegal",
-     "tier": "medium"
+     "main": "Senegal",
+     "p": 0.0037
     },
     {
-     "name": "Mali",
-     "tier": "medium"
+     "main": "Mali",
+     "p": 0.0033
     },
     {
-     "name": "Cameroon",
-     "tier": "medium"
+     "main": "Cameroon",
+     "p": 0.0029
     },
     {
-     "name": "Ivory Coast",
-     "tier": "medium",
+     "main": "Ivory Coast",
      "aliases": [
       "Cote d'Ivoire"
-     ]
+     ],
+     "p": 0.0026
     },
     {
-     "name": "Niger",
-     "tier": "medium"
+     "main": "Niger",
+     "p": 0.0023
     },
     {
-     "name": "Chad",
-     "tier": "medium"
+     "main": "Chad",
+     "p": 0.002
     },
     {
-     "name": "Liberia",
-     "tier": "medium"
+     "main": "Liberia",
+     "p": 0.0018
     },
     {
-     "name": "Sierra Leone",
-     "tier": "medium"
+     "main": "Sierra Leone",
+     "p": 0.0016
     },
     {
-     "name": "Mauritania",
-     "tier": "niche"
+     "main": "Mauritania",
+     "p": 0.0015
     },
     {
-     "name": "Burkina Faso",
-     "tier": "niche"
+     "main": "Burkina Faso",
+     "p": 0.0013
     },
     {
-     "name": "Guinea",
-     "tier": "niche"
+     "main": "Guinea",
+     "p": 0.0011
     },
     {
-     "name": "Guinea-Bissau",
-     "tier": "niche"
+     "main": "Guinea-Bissau",
+     "p": 0.00098
     },
     {
-     "name": "Equatorial Guinea",
-     "tier": "niche"
+     "main": "Equatorial Guinea",
+     "p": 0.00086
     },
     {
-     "name": "Gambia",
-     "tier": "niche",
+     "main": "Gambia",
      "aliases": [
       "The Gambia"
-     ]
+     ],
+     "p": 0.00075
     },
     {
-     "name": "Cape Verde",
-     "tier": "niche",
+     "main": "Cape Verde",
      "aliases": [
       "Cabo Verde"
-     ]
+     ],
+     "p": 0.00065
     },
     {
-     "name": "Benin",
-     "tier": "niche"
+     "main": "Benin",
+     "p": 0.00056
     },
     {
-     "name": "Togo",
-     "tier": "niche"
+     "main": "Togo",
+     "p": 0.00049
     },
     {
-     "name": "Gabon",
-     "tier": "niche"
+     "main": "Gabon",
+     "p": 0.00043
     },
     {
-     "name": "Central African Republic",
-     "tier": "niche",
+     "main": "Central African Republic",
      "aliases": [
       "CAR"
-     ]
+     ],
+     "p": 0.00037
     },
     {
-     "name": "Burundi",
-     "tier": "niche"
+     "main": "Burundi",
+     "p": 0.00032
     },
     {
-     "name": "Djibouti",
-     "tier": "niche"
+     "main": "Djibouti",
+     "p": 0.00028
     },
     {
-     "name": "Eritrea",
-     "tier": "niche"
+     "main": "Eritrea",
+     "p": 0.00024
     },
     {
-     "name": "Malawi",
-     "tier": "niche"
+     "main": "Malawi",
+     "p": 0.00021
     },
     {
-     "name": "Lesotho",
-     "tier": "niche"
+     "main": "Lesotho",
+     "p": 0.00019
     },
     {
-     "name": "Eswatini",
-     "tier": "niche",
+     "main": "Eswatini",
      "aliases": [
       "Swaziland"
-     ]
+     ],
+     "p": 0.00016
     },
     {
-     "name": "Comoros",
-     "tier": "niche"
+     "main": "Comoros",
+     "p": 0.00014
     },
     {
-     "name": "Mauritius",
-     "tier": "niche"
+     "main": "Mauritius",
+     "p": 0.00012
     },
     {
-     "name": "Seychelles",
-     "tier": "niche"
+     "main": "Seychelles",
+     "p": 0.00011
     },
     {
-     "name": "Sao Tome and Principe",
-     "tier": "niche",
+     "main": "Sao Tome and Principe",
      "aliases": [
       "Sao Tome"
-     ]
+     ],
+     "p": 0.000092
     }
    ]
   },
@@ -448,116 +448,116 @@
    "topic": "Thinking Geographically",
    "answers": [
     {
-     "name": "Mercator projection",
-     "tier": "broad",
+     "main": "Mercator projection",
      "aliases": [
       "Mercator"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Robinson projection",
-     "tier": "broad",
+     "main": "Robinson projection",
      "aliases": [
       "Robinson"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Globe",
-     "tier": "broad"
+     "main": "Globe",
+     "p": 0.13
     },
     {
-     "name": "Political map",
-     "tier": "broad"
+     "main": "Political map",
+     "p": 0.11
     },
     {
-     "name": "Physical map",
-     "tier": "broad"
+     "main": "Physical map",
+     "p": 0.094
     },
     {
-     "name": "Peters projection",
-     "tier": "medium",
+     "main": "Peters projection",
      "aliases": [
       "Gall-Peters"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Choropleth map",
-     "tier": "medium"
+     "main": "Choropleth map",
+     "p": 0.037
     },
     {
-     "name": "Dot density map",
-     "tier": "medium"
+     "main": "Dot density map",
+     "p": 0.033
     },
     {
-     "name": "Topographic map",
-     "tier": "medium"
+     "main": "Topographic map",
+     "p": 0.029
     },
     {
-     "name": "Thematic map",
-     "tier": "medium"
+     "main": "Thematic map",
+     "p": 0.026
     },
     {
-     "name": "Reference map",
-     "tier": "medium"
+     "main": "Reference map",
+     "p": 0.023
     },
     {
-     "name": "Goode homolosine",
-     "tier": "niche",
+     "main": "Goode homolosine",
      "aliases": [
       "Goode's"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Winkel tripel",
-     "tier": "niche"
+     "main": "Winkel tripel",
+     "p": 0.0018
     },
     {
-     "name": "Azimuthal projection",
-     "tier": "niche"
+     "main": "Azimuthal projection",
+     "p": 0.0016
     },
     {
-     "name": "Conic projection",
-     "tier": "niche"
+     "main": "Conic projection",
+     "p": 0.0014
     },
     {
-     "name": "Cartogram",
-     "tier": "niche"
+     "main": "Cartogram",
+     "p": 0.0012
     },
     {
-     "name": "Isoline map",
-     "tier": "niche"
+     "main": "Isoline map",
+     "p": 0.001
     },
     {
-     "name": "Proportional symbol map",
-     "tier": "niche"
+     "main": "Proportional symbol map",
+     "p": 0.00089
     },
     {
-     "name": "Flow-line map",
-     "tier": "niche"
+     "main": "Flow-line map",
+     "p": 0.00078
     },
     {
-     "name": "Polyconic projection",
-     "tier": "niche"
+     "main": "Polyconic projection",
+     "p": 0.00068
     },
     {
-     "name": "Dymaxion map",
-     "tier": "niche"
+     "main": "Dymaxion map",
+     "p": 0.00059
     },
     {
-     "name": "Equal-area projection",
-     "tier": "niche"
+     "main": "Equal-area projection",
+     "p": 0.00051
     },
     {
-     "name": "Conformal projection",
-     "tier": "niche"
+     "main": "Conformal projection",
+     "p": 0.00044
     },
     {
-     "name": "Mollweide",
-     "tier": "niche"
+     "main": "Mollweide",
+     "p": 0.00039
     },
     {
-     "name": "Choropleth",
-     "tier": "niche"
+     "main": "Choropleth",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -571,92 +571,92 @@
    "topic": "Thinking Geographically",
    "answers": [
     {
-     "name": "GPS",
-     "tier": "broad"
+     "main": "GPS",
+     "p": 0.18
     },
     {
-     "name": "GIS",
-     "tier": "broad"
+     "main": "GIS",
+     "p": 0.15
     },
     {
-     "name": "Map",
-     "tier": "broad"
+     "main": "Map",
+     "p": 0.13
     },
     {
-     "name": "Satellite imagery",
-     "tier": "broad"
+     "main": "Satellite imagery",
+     "p": 0.11
     },
     {
-     "name": "Census",
-     "tier": "broad"
+     "main": "Census",
+     "p": 0.096
     },
     {
-     "name": "Remote sensing",
-     "tier": "medium"
+     "main": "Remote sensing",
+     "p": 0.042
     },
     {
-     "name": "Latitude and longitude",
-     "tier": "medium"
+     "main": "Latitude and longitude",
+     "p": 0.038
     },
     {
-     "name": "Field observation",
-     "tier": "medium"
+     "main": "Field observation",
+     "p": 0.034
     },
     {
-     "name": "Survey",
-     "tier": "medium"
+     "main": "Survey",
+     "p": 0.03
     },
     {
-     "name": "Aerial photography",
-     "tier": "medium"
+     "main": "Aerial photography",
+     "p": 0.027
     },
     {
-     "name": "LiDAR",
-     "tier": "niche"
+     "main": "LiDAR",
+     "p": 0.0021
     },
     {
-     "name": "Geocaching",
-     "tier": "niche"
+     "main": "Geocaching",
+     "p": 0.0018
     },
     {
-     "name": "Spatial data",
-     "tier": "niche"
+     "main": "Spatial data",
+     "p": 0.0016
     },
     {
-     "name": "Qualitative data",
-     "tier": "niche"
+     "main": "Qualitative data",
+     "p": 0.0014
     },
     {
-     "name": "Quantitative data",
-     "tier": "niche"
+     "main": "Quantitative data",
+     "p": 0.0012
     },
     {
-     "name": "Geotagging",
-     "tier": "niche"
+     "main": "Geotagging",
+     "p": 0.0011
     },
     {
-     "name": "Crowdsourced mapping",
-     "tier": "niche"
+     "main": "Crowdsourced mapping",
+     "p": 0.00092
     },
     {
-     "name": "Drone imagery",
-     "tier": "niche"
+     "main": "Drone imagery",
+     "p": 0.0008
     },
     {
-     "name": "Geodatabase",
-     "tier": "niche"
+     "main": "Geodatabase",
+     "p": 0.00069
     },
     {
-     "name": "Raster data",
-     "tier": "niche"
+     "main": "Raster data",
+     "p": 0.0006
     },
     {
-     "name": "Vector data",
-     "tier": "niche"
+     "main": "Vector data",
+     "p": 0.00053
     },
     {
-     "name": "Global positioning satellites",
-     "tier": "niche"
+     "main": "Global positioning satellites",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -670,100 +670,100 @@
    "topic": "Thinking Geographically",
    "answers": [
     {
-     "name": "Location",
-     "tier": "broad"
+     "main": "Location",
+     "p": 0.17
     },
     {
-     "name": "Place",
-     "tier": "broad"
+     "main": "Place",
+     "p": 0.15
     },
     {
-     "name": "Region",
-     "tier": "broad"
+     "main": "Region",
+     "p": 0.13
     },
     {
-     "name": "Distance",
-     "tier": "broad"
+     "main": "Distance",
+     "p": 0.11
     },
     {
-     "name": "Scale",
-     "tier": "broad"
+     "main": "Scale",
+     "p": 0.094
     },
     {
-     "name": "Absolute location",
-     "tier": "medium"
+     "main": "Absolute location",
+     "p": 0.041
     },
     {
-     "name": "Relative location",
-     "tier": "medium"
+     "main": "Relative location",
+     "p": 0.037
     },
     {
-     "name": "Site",
-     "tier": "medium"
+     "main": "Site",
+     "p": 0.033
     },
     {
-     "name": "Situation",
-     "tier": "medium"
+     "main": "Situation",
+     "p": 0.029
     },
     {
-     "name": "Time-space compression",
-     "tier": "medium"
+     "main": "Time-space compression",
+     "p": 0.026
     },
     {
-     "name": "Distance decay",
-     "tier": "medium"
+     "main": "Distance decay",
+     "p": 0.023
     },
     {
-     "name": "Sense of place",
-     "tier": "niche"
+     "main": "Sense of place",
+     "p": 0.0021
     },
     {
-     "name": "Placelessness",
-     "tier": "niche"
+     "main": "Placelessness",
+     "p": 0.0018
     },
     {
-     "name": "Toponym",
-     "tier": "niche"
+     "main": "Toponym",
+     "p": 0.0016
     },
     {
-     "name": "Friction of distance",
-     "tier": "niche"
+     "main": "Friction of distance",
+     "p": 0.0014
     },
     {
-     "name": "Spatial interaction",
-     "tier": "niche"
+     "main": "Spatial interaction",
+     "p": 0.0012
     },
     {
-     "name": "Connectivity",
-     "tier": "niche"
+     "main": "Connectivity",
+     "p": 0.001
     },
     {
-     "name": "Accessibility",
-     "tier": "niche"
+     "main": "Accessibility",
+     "p": 0.00089
     },
     {
-     "name": "Pattern",
-     "tier": "niche"
+     "main": "Pattern",
+     "p": 0.00078
     },
     {
-     "name": "Clustering",
-     "tier": "niche"
+     "main": "Clustering",
+     "p": 0.00068
     },
     {
-     "name": "Dispersion",
-     "tier": "niche"
+     "main": "Dispersion",
+     "p": 0.00059
     },
     {
-     "name": "Density",
-     "tier": "niche"
+     "main": "Density",
+     "p": 0.00051
     },
     {
-     "name": "Concentration",
-     "tier": "niche"
+     "main": "Concentration",
+     "p": 0.00044
     },
     {
-     "name": "Sustainability",
-     "tier": "niche"
+     "main": "Sustainability",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -777,99 +777,99 @@
    "topic": "Thinking Geographically",
    "answers": [
     {
-     "name": "Formal region",
-     "tier": "broad"
+     "main": "Formal region",
+     "p": 0.18
     },
     {
-     "name": "Functional region",
-     "tier": "broad"
+     "main": "Functional region",
+     "p": 0.15
     },
     {
-     "name": "Perceptual region",
-     "tier": "broad",
+     "main": "Perceptual region",
      "aliases": [
       "vernacular region"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Relocation diffusion",
-     "tier": "broad"
+     "main": "Relocation diffusion",
+     "p": 0.11
     },
     {
-     "name": "Expansion diffusion",
-     "tier": "broad"
+     "main": "Expansion diffusion",
+     "p": 0.096
     },
     {
-     "name": "Hierarchical diffusion",
-     "tier": "medium"
+     "main": "Hierarchical diffusion",
+     "p": 0.042
     },
     {
-     "name": "Contagious diffusion",
-     "tier": "medium"
+     "main": "Contagious diffusion",
+     "p": 0.038
     },
     {
-     "name": "Stimulus diffusion",
-     "tier": "medium"
+     "main": "Stimulus diffusion",
+     "p": 0.034
     },
     {
-     "name": "Reverse hierarchical diffusion",
-     "tier": "medium"
+     "main": "Reverse hierarchical diffusion",
+     "p": 0.03
     },
     {
-     "name": "Hearth",
-     "tier": "medium"
+     "main": "Hearth",
+     "p": 0.027
     },
     {
-     "name": "Cultural hearth",
-     "tier": "niche"
+     "main": "Cultural hearth",
+     "p": 0.0021
     },
     {
-     "name": "Node",
-     "tier": "niche"
+     "main": "Node",
+     "p": 0.0018
     },
     {
-     "name": "Core",
-     "tier": "niche"
+     "main": "Core",
+     "p": 0.0016
     },
     {
-     "name": "Periphery",
-     "tier": "niche"
+     "main": "Periphery",
+     "p": 0.0014
     },
     {
-     "name": "Uniform region",
-     "tier": "niche"
+     "main": "Uniform region",
+     "p": 0.0012
     },
     {
-     "name": "Nodal region",
-     "tier": "niche"
+     "main": "Nodal region",
+     "p": 0.0011
     },
     {
-     "name": "Cultural barrier",
-     "tier": "niche"
+     "main": "Cultural barrier",
+     "p": 0.00092
     },
     {
-     "name": "Time-distance decay",
-     "tier": "niche"
+     "main": "Time-distance decay",
+     "p": 0.0008
     },
     {
-     "name": "Mental map",
-     "tier": "niche"
+     "main": "Mental map",
+     "p": 0.00069
     },
     {
-     "name": "The South as a perceptual region",
-     "tier": "niche"
+     "main": "The South as a perceptual region",
+     "p": 0.0006
     },
     {
-     "name": "Bible Belt",
-     "tier": "niche"
+     "main": "Bible Belt",
+     "p": 0.00053
     },
     {
-     "name": "Rust Belt",
-     "tier": "niche"
+     "main": "Rust Belt",
+     "p": 0.00046
     },
     {
-     "name": "Sun Belt",
-     "tier": "niche"
+     "main": "Sun Belt",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -883,100 +883,100 @@
    "topic": "Population",
    "answers": [
     {
-     "name": "Population density",
-     "tier": "broad"
+     "main": "Population density",
+     "p": 0.17
     },
     {
-     "name": "Birth rate",
-     "tier": "broad"
+     "main": "Birth rate",
+     "p": 0.15
     },
     {
-     "name": "Death rate",
-     "tier": "broad"
+     "main": "Death rate",
+     "p": 0.13
     },
     {
-     "name": "Population pyramid",
-     "tier": "broad"
+     "main": "Population pyramid",
+     "p": 0.11
     },
     {
-     "name": "Overpopulation",
-     "tier": "broad"
+     "main": "Overpopulation",
+     "p": 0.094
     },
     {
-     "name": "Arithmetic density",
-     "tier": "medium"
+     "main": "Arithmetic density",
+     "p": 0.041
     },
     {
-     "name": "Physiological density",
-     "tier": "medium"
+     "main": "Physiological density",
+     "p": 0.037
     },
     {
-     "name": "Agricultural density",
-     "tier": "medium"
+     "main": "Agricultural density",
+     "p": 0.033
     },
     {
-     "name": "Total fertility rate",
-     "tier": "medium"
+     "main": "Total fertility rate",
+     "p": 0.029
     },
     {
-     "name": "Infant mortality rate",
-     "tier": "medium"
+     "main": "Infant mortality rate",
+     "p": 0.026
     },
     {
-     "name": "Life expectancy",
-     "tier": "medium"
+     "main": "Life expectancy",
+     "p": 0.023
     },
     {
-     "name": "Crude birth rate",
-     "tier": "niche"
+     "main": "Crude birth rate",
+     "p": 0.0021
     },
     {
-     "name": "Crude death rate",
-     "tier": "niche"
+     "main": "Crude death rate",
+     "p": 0.0018
     },
     {
-     "name": "Rate of natural increase",
-     "tier": "niche"
+     "main": "Rate of natural increase",
+     "p": 0.0016
     },
     {
-     "name": "Doubling time",
-     "tier": "niche"
+     "main": "Doubling time",
+     "p": 0.0014
     },
     {
-     "name": "Dependency ratio",
-     "tier": "niche"
+     "main": "Dependency ratio",
+     "p": 0.0012
     },
     {
-     "name": "Sex ratio",
-     "tier": "niche"
+     "main": "Sex ratio",
+     "p": 0.001
     },
     {
-     "name": "Ecumene",
-     "tier": "niche"
+     "main": "Ecumene",
+     "p": 0.00089
     },
     {
-     "name": "Carrying capacity",
-     "tier": "niche"
+     "main": "Carrying capacity",
+     "p": 0.00078
     },
     {
-     "name": "Population momentum",
-     "tier": "niche"
+     "main": "Population momentum",
+     "p": 0.00068
     },
     {
-     "name": "Replacement rate",
-     "tier": "niche"
+     "main": "Replacement rate",
+     "p": 0.00059
     },
     {
-     "name": "Anti-natalist policy",
-     "tier": "niche"
+     "main": "Anti-natalist policy",
+     "p": 0.00051
     },
     {
-     "name": "Pro-natalist policy",
-     "tier": "niche"
+     "main": "Pro-natalist policy",
+     "p": 0.00044
     },
     {
-     "name": "Malthusian theory",
-     "tier": "niche"
+     "main": "Malthusian theory",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -990,92 +990,92 @@
    "topic": "Population",
    "answers": [
     {
-     "name": "Stage 1",
-     "tier": "broad"
+     "main": "Stage 1",
+     "p": 0.18
     },
     {
-     "name": "Stage 2",
-     "tier": "broad"
+     "main": "Stage 2",
+     "p": 0.15
     },
     {
-     "name": "Stage 3",
-     "tier": "broad"
+     "main": "Stage 3",
+     "p": 0.13
     },
     {
-     "name": "Stage 4",
-     "tier": "broad"
+     "main": "Stage 4",
+     "p": 0.11
     },
     {
-     "name": "Demographic transition model",
-     "tier": "broad"
+     "main": "Demographic transition model",
+     "p": 0.096
     },
     {
-     "name": "Stage 5",
-     "tier": "medium"
+     "main": "Stage 5",
+     "p": 0.042
     },
     {
-     "name": "High birth and death rates",
-     "tier": "medium"
+     "main": "High birth and death rates",
+     "p": 0.038
     },
     {
-     "name": "Declining death rates",
-     "tier": "medium"
+     "main": "Declining death rates",
+     "p": 0.034
     },
     {
-     "name": "Low birth and death rates",
-     "tier": "medium"
+     "main": "Low birth and death rates",
+     "p": 0.03
     },
     {
-     "name": "Epidemiologic transition model",
-     "tier": "medium"
+     "main": "Epidemiologic transition model",
+     "p": 0.027
     },
     {
-     "name": "Pre-industrial stage",
-     "tier": "niche"
+     "main": "Pre-industrial stage",
+     "p": 0.0021
     },
     {
-     "name": "Transitional stage",
-     "tier": "niche"
+     "main": "Transitional stage",
+     "p": 0.0018
     },
     {
-     "name": "Industrial stage",
-     "tier": "niche"
+     "main": "Industrial stage",
+     "p": 0.0016
     },
     {
-     "name": "Post-industrial stage",
-     "tier": "niche"
+     "main": "Post-industrial stage",
+     "p": 0.0014
     },
     {
-     "name": "Population decline",
-     "tier": "niche"
+     "main": "Population decline",
+     "p": 0.0012
     },
     {
-     "name": "Neo-Malthusians",
-     "tier": "niche"
+     "main": "Neo-Malthusians",
+     "p": 0.0011
     },
     {
-     "name": "Thomas Malthus",
-     "tier": "niche"
+     "main": "Thomas Malthus",
+     "p": 0.00092
     },
     {
-     "name": "Ester Boserup",
-     "tier": "niche"
+     "main": "Ester Boserup",
+     "p": 0.0008
     },
     {
-     "name": "Zero population growth",
-     "tier": "niche"
+     "main": "Zero population growth",
+     "p": 0.00069
     },
     {
-     "name": "Demographic dividend",
-     "tier": "niche"
+     "main": "Demographic dividend",
+     "p": 0.0006
     },
     {
-     "name": "Aging population",
-     "tier": "niche"
+     "main": "Aging population",
+     "p": 0.00053
     },
     {
-     "name": "Pandemics stage",
-     "tier": "niche"
+     "main": "Pandemics stage",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -1089,104 +1089,104 @@
    "topic": "Migration",
    "answers": [
     {
-     "name": "Jobs",
-     "tier": "broad"
+     "main": "Jobs",
+     "p": 0.17
     },
     {
-     "name": "War",
-     "tier": "broad"
+     "main": "War",
+     "p": 0.15
     },
     {
-     "name": "Better schools",
-     "tier": "broad"
+     "main": "Better schools",
+     "p": 0.13
     },
     {
-     "name": "Natural disasters",
-     "tier": "broad"
+     "main": "Natural disasters",
+     "p": 0.11
     },
     {
-     "name": "Family",
-     "tier": "broad"
+     "main": "Family",
+     "p": 0.094
     },
     {
-     "name": "Political persecution",
-     "tier": "medium"
+     "main": "Political persecution",
+     "p": 0.041
     },
     {
-     "name": "Economic opportunity",
-     "tier": "medium"
+     "main": "Economic opportunity",
+     "p": 0.037
     },
     {
-     "name": "Climate change",
-     "tier": "medium"
+     "main": "Climate change",
+     "p": 0.033
     },
     {
-     "name": "Famine",
-     "tier": "medium"
+     "main": "Famine",
+     "p": 0.029
     },
     {
-     "name": "Safety",
-     "tier": "medium"
+     "main": "Safety",
+     "p": 0.026
     },
     {
-     "name": "Religious freedom",
-     "tier": "medium"
+     "main": "Religious freedom",
+     "p": 0.023
     },
     {
-     "name": "Chain migration",
-     "tier": "niche"
+     "main": "Chain migration",
+     "p": 0.0021
     },
     {
-     "name": "Intervening obstacle",
-     "tier": "niche"
+     "main": "Intervening obstacle",
+     "p": 0.0018
     },
     {
-     "name": "Intervening opportunity",
-     "tier": "niche"
+     "main": "Intervening opportunity",
+     "p": 0.0016
     },
     {
-     "name": "Environmental refugees",
-     "tier": "niche"
+     "main": "Environmental refugees",
+     "p": 0.0014
     },
     {
-     "name": "Gravity model",
-     "tier": "niche"
+     "main": "Gravity model",
+     "p": 0.0012
     },
     {
-     "name": "Ravenstein's laws",
-     "tier": "niche"
+     "main": "Ravenstein's laws",
+     "p": 0.001
     },
     {
-     "name": "Remittances",
-     "tier": "niche"
+     "main": "Remittances",
+     "p": 0.00089
     },
     {
-     "name": "Brain drain",
-     "tier": "niche"
+     "main": "Brain drain",
+     "p": 0.00078
     },
     {
-     "name": "Brain gain",
-     "tier": "niche"
+     "main": "Brain gain",
+     "p": 0.00068
     },
     {
-     "name": "Step migration",
-     "tier": "niche"
+     "main": "Step migration",
+     "p": 0.00059
     },
     {
-     "name": "Guest workers",
-     "tier": "niche"
+     "main": "Guest workers",
+     "p": 0.00051
     },
     {
-     "name": "Asylum seekers",
-     "tier": "niche"
+     "main": "Asylum seekers",
+     "p": 0.00044
     },
     {
-     "name": "Forced migration",
-     "tier": "niche"
+     "main": "Forced migration",
+     "p": 0.00039
     },
     {
-     "name": "Voluntary migration",
-     "tier": "niche"
+     "main": "Voluntary migration",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -1200,99 +1200,99 @@
    "topic": "Migration",
    "answers": [
     {
-     "name": "Immigration",
-     "tier": "broad"
+     "main": "Immigration",
+     "p": 0.17
     },
     {
-     "name": "Emigration",
-     "tier": "broad"
+     "main": "Emigration",
+     "p": 0.15
     },
     {
-     "name": "Refugee",
-     "tier": "broad"
+     "main": "Refugee",
+     "p": 0.13
     },
     {
-     "name": "Internal migration",
-     "tier": "broad"
+     "main": "Internal migration",
+     "p": 0.11
     },
     {
-     "name": "International migration",
-     "tier": "broad"
+     "main": "International migration",
+     "p": 0.094
     },
     {
-     "name": "Forced migration",
-     "tier": "medium"
+     "main": "Forced migration",
+     "p": 0.041
     },
     {
-     "name": "Voluntary migration",
-     "tier": "medium"
+     "main": "Voluntary migration",
+     "p": 0.037
     },
     {
-     "name": "Rural-to-urban migration",
-     "tier": "medium"
+     "main": "Rural-to-urban migration",
+     "p": 0.033
     },
     {
-     "name": "Chain migration",
-     "tier": "medium"
+     "main": "Chain migration",
+     "p": 0.029
     },
     {
-     "name": "Seasonal migration",
-     "tier": "medium"
+     "main": "Seasonal migration",
+     "p": 0.026
     },
     {
-     "name": "Asylum seeker",
-     "tier": "medium"
+     "main": "Asylum seeker",
+     "p": 0.023
     },
     {
-     "name": "Internally displaced person",
-     "tier": "niche",
+     "main": "Internally displaced person",
      "aliases": [
       "IDP"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Step migration",
-     "tier": "niche"
+     "main": "Step migration",
+     "p": 0.0018
     },
     {
-     "name": "Circular migration",
-     "tier": "niche"
+     "main": "Circular migration",
+     "p": 0.0016
     },
     {
-     "name": "Transhumance",
-     "tier": "niche"
+     "main": "Transhumance",
+     "p": 0.0014
     },
     {
-     "name": "Interregional migration",
-     "tier": "niche"
+     "main": "Interregional migration",
+     "p": 0.0012
     },
     {
-     "name": "Intraregional migration",
-     "tier": "niche"
+     "main": "Intraregional migration",
+     "p": 0.001
     },
     {
-     "name": "Guest worker",
-     "tier": "niche"
+     "main": "Guest worker",
+     "p": 0.00089
     },
     {
-     "name": "Counterurbanization",
-     "tier": "niche"
+     "main": "Counterurbanization",
+     "p": 0.00078
     },
     {
-     "name": "Return migration",
-     "tier": "niche"
+     "main": "Return migration",
+     "p": 0.00068
     },
     {
-     "name": "Undocumented migrant",
-     "tier": "niche"
+     "main": "Undocumented migrant",
+     "p": 0.00059
     },
     {
-     "name": "Transnational migration",
-     "tier": "niche"
+     "main": "Transnational migration",
+     "p": 0.00051
     },
     {
-     "name": "Great Migration",
-     "tier": "niche"
+     "main": "Great Migration",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -1306,108 +1306,108 @@
    "topic": "Culture",
    "answers": [
     {
-     "name": "Language",
-     "tier": "broad"
+     "main": "Language",
+     "p": 0.16
     },
     {
-     "name": "Religion",
-     "tier": "broad"
+     "main": "Religion",
+     "p": 0.13
     },
     {
-     "name": "Food",
-     "tier": "broad"
+     "main": "Food",
+     "p": 0.12
     },
     {
-     "name": "Music",
-     "tier": "broad"
+     "main": "Music",
+     "p": 0.1
     },
     {
-     "name": "Clothing",
-     "tier": "broad"
+     "main": "Clothing",
+     "p": 0.086
     },
     {
-     "name": "Traditions",
-     "tier": "broad"
+     "main": "Traditions",
+     "p": 0.074
     },
     {
-     "name": "Folk culture",
-     "tier": "medium"
+     "main": "Folk culture",
+     "p": 0.038
     },
     {
-     "name": "Popular culture",
-     "tier": "medium"
+     "main": "Popular culture",
+     "p": 0.033
     },
     {
-     "name": "Ethnicity",
-     "tier": "medium"
+     "main": "Ethnicity",
+     "p": 0.03
     },
     {
-     "name": "Customs",
-     "tier": "medium"
+     "main": "Customs",
+     "p": 0.026
     },
     {
-     "name": "Cultural landscape",
-     "tier": "medium"
+     "main": "Cultural landscape",
+     "p": 0.024
     },
     {
-     "name": "Taboo",
-     "tier": "medium"
+     "main": "Taboo",
+     "p": 0.021
     },
     {
-     "name": "Acculturation",
-     "tier": "niche"
+     "main": "Acculturation",
+     "p": 0.0019
     },
     {
-     "name": "Assimilation",
-     "tier": "niche"
+     "main": "Assimilation",
+     "p": 0.0016
     },
     {
-     "name": "Syncretism",
-     "tier": "niche"
+     "main": "Syncretism",
+     "p": 0.0014
     },
     {
-     "name": "Multiculturalism",
-     "tier": "niche"
+     "main": "Multiculturalism",
+     "p": 0.0012
     },
     {
-     "name": "Cultural relativism",
-     "tier": "niche"
+     "main": "Cultural relativism",
+     "p": 0.0011
     },
     {
-     "name": "Ethnocentrism",
-     "tier": "niche"
+     "main": "Ethnocentrism",
+     "p": 0.00094
     },
     {
-     "name": "Cultural appropriation",
-     "tier": "niche"
+     "main": "Cultural appropriation",
+     "p": 0.00081
     },
     {
-     "name": "Globalization",
-     "tier": "niche"
+     "main": "Globalization",
+     "p": 0.00071
     },
     {
-     "name": "Sequent occupance",
-     "tier": "niche"
+     "main": "Sequent occupance",
+     "p": 0.00062
     },
     {
-     "name": "Placemaking",
-     "tier": "niche"
+     "main": "Placemaking",
+     "p": 0.00054
     },
     {
-     "name": "Ethnic enclave",
-     "tier": "niche"
+     "main": "Ethnic enclave",
+     "p": 0.00047
     },
     {
-     "name": "Cultural convergence",
-     "tier": "niche"
+     "main": "Cultural convergence",
+     "p": 0.00041
     },
     {
-     "name": "Cultural divergence",
-     "tier": "niche"
+     "main": "Cultural divergence",
+     "p": 0.00035
     },
     {
-     "name": "Diaspora",
-     "tier": "niche"
+     "main": "Diaspora",
+     "p": 0.00031
     }
    ],
    "decoys": [
@@ -1421,103 +1421,103 @@
    "topic": "Culture",
    "answers": [
     {
-     "name": "Indo-European",
-     "tier": "broad"
+     "main": "Indo-European",
+     "p": 0.19
     },
     {
-     "name": "Sino-Tibetan",
-     "tier": "broad"
+     "main": "Sino-Tibetan",
+     "p": 0.17
     },
     {
-     "name": "Afro-Asiatic",
-     "tier": "broad"
+     "main": "Afro-Asiatic",
+     "p": 0.14
     },
     {
-     "name": "Niger-Congo",
-     "tier": "broad"
+     "main": "Niger-Congo",
+     "p": 0.12
     },
     {
-     "name": "Austronesian",
-     "tier": "medium"
+     "main": "Austronesian",
+     "p": 0.046
     },
     {
-     "name": "Dravidian",
-     "tier": "medium"
+     "main": "Dravidian",
+     "p": 0.041
     },
     {
-     "name": "Altaic",
-     "tier": "medium"
+     "main": "Altaic",
+     "p": 0.037
     },
     {
-     "name": "Uralic",
-     "tier": "medium"
+     "main": "Uralic",
+     "p": 0.033
     },
     {
-     "name": "Japonic",
-     "tier": "medium"
+     "main": "Japonic",
+     "p": 0.029
     },
     {
-     "name": "Austroasiatic",
-     "tier": "medium"
+     "main": "Austroasiatic",
+     "p": 0.026
     },
     {
-     "name": "Nilo-Saharan",
-     "tier": "niche"
+     "main": "Nilo-Saharan",
+     "p": 0.0023
     },
     {
-     "name": "Khoisan",
-     "tier": "niche"
+     "main": "Khoisan",
+     "p": 0.002
     },
     {
-     "name": "Turkic",
-     "tier": "niche"
+     "main": "Turkic",
+     "p": 0.0017
     },
     {
-     "name": "Koreanic",
-     "tier": "niche"
+     "main": "Koreanic",
+     "p": 0.0015
     },
     {
-     "name": "Tai-Kadai",
-     "tier": "niche"
+     "main": "Tai-Kadai",
+     "p": 0.0013
     },
     {
-     "name": "Na-Dene",
-     "tier": "niche"
+     "main": "Na-Dene",
+     "p": 0.0012
     },
     {
-     "name": "Eskimo-Aleut",
-     "tier": "niche"
+     "main": "Eskimo-Aleut",
+     "p": 0.001
     },
     {
-     "name": "Quechuan",
-     "tier": "niche"
+     "main": "Quechuan",
+     "p": 0.00087
     },
     {
-     "name": "Mayan",
-     "tier": "niche"
+     "main": "Mayan",
+     "p": 0.00076
     },
     {
-     "name": "Uto-Aztecan",
-     "tier": "niche"
+     "main": "Uto-Aztecan",
+     "p": 0.00066
     },
     {
-     "name": "Trans-New Guinea",
-     "tier": "niche"
+     "main": "Trans-New Guinea",
+     "p": 0.00057
     },
     {
-     "name": "Kartvelian",
-     "tier": "niche"
+     "main": "Kartvelian",
+     "p": 0.0005
     },
     {
-     "name": "Basque",
-     "tier": "niche",
+     "main": "Basque",
      "aliases": [
       "language isolate"
-     ]
+     ],
+     "p": 0.00043
     },
     {
-     "name": "Pama-Nyungan",
-     "tier": "niche"
+     "main": "Pama-Nyungan",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -1531,111 +1531,111 @@
    "topic": "Culture",
    "answers": [
     {
-     "name": "Christianity",
-     "tier": "broad"
+     "main": "Christianity",
+     "p": 0.17
     },
     {
-     "name": "Islam",
-     "tier": "broad"
+     "main": "Islam",
+     "p": 0.15
     },
     {
-     "name": "Hinduism",
-     "tier": "broad"
+     "main": "Hinduism",
+     "p": 0.13
     },
     {
-     "name": "Buddhism",
-     "tier": "broad"
+     "main": "Buddhism",
+     "p": 0.11
     },
     {
-     "name": "Judaism",
-     "tier": "broad"
+     "main": "Judaism",
+     "p": 0.094
     },
     {
-     "name": "Sikhism",
-     "tier": "medium"
+     "main": "Sikhism",
+     "p": 0.041
     },
     {
-     "name": "Universalizing religion",
-     "tier": "medium"
+     "main": "Universalizing religion",
+     "p": 0.037
     },
     {
-     "name": "Ethnic religion",
-     "tier": "medium"
+     "main": "Ethnic religion",
+     "p": 0.033
     },
     {
-     "name": "Shinto",
-     "tier": "medium"
+     "main": "Shinto",
+     "p": 0.029
     },
     {
-     "name": "Taoism",
-     "tier": "medium",
+     "main": "Taoism",
      "aliases": [
       "Daoism"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Animism",
-     "tier": "medium"
+     "main": "Animism",
+     "p": 0.023
     },
     {
-     "name": "Confucianism",
-     "tier": "niche"
+     "main": "Confucianism",
+     "p": 0.0021
     },
     {
-     "name": "Jainism",
-     "tier": "niche"
+     "main": "Jainism",
+     "p": 0.0018
     },
     {
-     "name": "Zoroastrianism",
-     "tier": "niche"
+     "main": "Zoroastrianism",
+     "p": 0.0016
     },
     {
-     "name": "Baha'i",
-     "tier": "niche"
+     "main": "Baha'i",
+     "p": 0.0014
     },
     {
-     "name": "Sacred space",
-     "tier": "niche"
+     "main": "Sacred space",
+     "p": 0.0012
     },
     {
-     "name": "Pilgrimage",
-     "tier": "niche"
+     "main": "Pilgrimage",
+     "p": 0.001
     },
     {
-     "name": "Mecca",
-     "tier": "niche"
+     "main": "Mecca",
+     "p": 0.00089
     },
     {
-     "name": "Jerusalem",
-     "tier": "niche"
+     "main": "Jerusalem",
+     "p": 0.00078
     },
     {
-     "name": "Varanasi",
-     "tier": "niche"
+     "main": "Varanasi",
+     "p": 0.00067
     },
     {
-     "name": "Missionaries",
-     "tier": "niche"
+     "main": "Missionaries",
+     "p": 0.00059
     },
     {
-     "name": "Secularism",
-     "tier": "niche"
+     "main": "Secularism",
+     "p": 0.00051
     },
     {
-     "name": "Theravada",
-     "tier": "niche"
+     "main": "Theravada",
+     "p": 0.00044
     },
     {
-     "name": "Mahayana",
-     "tier": "niche"
+     "main": "Mahayana",
+     "p": 0.00039
     },
     {
-     "name": "Sunni",
-     "tier": "niche"
+     "main": "Sunni",
+     "p": 0.00034
     },
     {
-     "name": "Shia",
-     "tier": "niche"
+     "main": "Shia",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1649,104 +1649,104 @@
    "topic": "Culture",
    "answers": [
     {
-     "name": "Buildings",
-     "tier": "broad"
+     "main": "Buildings",
+     "p": 0.17
     },
     {
-     "name": "Roads",
-     "tier": "broad"
+     "main": "Roads",
+     "p": 0.15
     },
     {
-     "name": "Churches",
-     "tier": "broad"
+     "main": "Churches",
+     "p": 0.13
     },
     {
-     "name": "Farms",
-     "tier": "broad"
+     "main": "Farms",
+     "p": 0.11
     },
     {
-     "name": "Statues",
-     "tier": "broad"
+     "main": "Statues",
+     "p": 0.094
     },
     {
-     "name": "Architecture",
-     "tier": "medium"
+     "main": "Architecture",
+     "p": 0.041
     },
     {
-     "name": "Monuments",
-     "tier": "medium"
+     "main": "Monuments",
+     "p": 0.037
     },
     {
-     "name": "Signs",
-     "tier": "medium"
+     "main": "Signs",
+     "p": 0.033
     },
     {
-     "name": "Place names",
-     "tier": "medium"
+     "main": "Place names",
+     "p": 0.029
     },
     {
-     "name": "Cemeteries",
-     "tier": "medium"
+     "main": "Cemeteries",
+     "p": 0.026
     },
     {
-     "name": "Religious structures",
-     "tier": "medium"
+     "main": "Religious structures",
+     "p": 0.023
     },
     {
-     "name": "Sequent occupance",
-     "tier": "niche"
+     "main": "Sequent occupance",
+     "p": 0.0021
     },
     {
-     "name": "Vernacular architecture",
-     "tier": "niche"
+     "main": "Vernacular architecture",
+     "p": 0.0018
     },
     {
-     "name": "Postmodern architecture",
-     "tier": "niche"
+     "main": "Postmodern architecture",
+     "p": 0.0016
     },
     {
-     "name": "Sacred sites",
-     "tier": "niche"
+     "main": "Sacred sites",
+     "p": 0.0014
     },
     {
-     "name": "Shotgun houses",
-     "tier": "niche"
+     "main": "Shotgun houses",
+     "p": 0.0012
     },
     {
-     "name": "Pagodas",
-     "tier": "niche"
+     "main": "Pagodas",
+     "p": 0.001
     },
     {
-     "name": "Minarets",
-     "tier": "niche"
+     "main": "Minarets",
+     "p": 0.00089
     },
     {
-     "name": "Gurdwaras",
-     "tier": "niche"
+     "main": "Gurdwaras",
+     "p": 0.00078
     },
     {
-     "name": "Ethnic neighborhoods",
-     "tier": "niche"
+     "main": "Ethnic neighborhoods",
+     "p": 0.00068
     },
     {
-     "name": "Murals",
-     "tier": "niche"
+     "main": "Murals",
+     "p": 0.00059
     },
     {
-     "name": "Land survey patterns",
-     "tier": "niche"
+     "main": "Land survey patterns",
+     "p": 0.00051
     },
     {
-     "name": "Long lots",
-     "tier": "niche"
+     "main": "Long lots",
+     "p": 0.00044
     },
     {
-     "name": "Metes and bounds",
-     "tier": "niche"
+     "main": "Metes and bounds",
+     "p": 0.00039
     },
     {
-     "name": "Township and range",
-     "tier": "niche"
+     "main": "Township and range",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -1760,97 +1760,97 @@
    "topic": "Political Geography",
    "answers": [
     {
-     "name": "Physical boundary",
-     "tier": "broad",
+     "main": "Physical boundary",
      "aliases": [
       "natural boundary"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Geometric boundary",
-     "tier": "broad"
+     "main": "Geometric boundary",
+     "p": 0.17
     },
     {
-     "name": "Border",
-     "tier": "broad"
+     "main": "Border",
+     "p": 0.15
     },
     {
-     "name": "Cultural boundary",
-     "tier": "broad"
+     "main": "Cultural boundary",
+     "p": 0.13
     },
     {
-     "name": "Antecedent boundary",
-     "tier": "medium"
+     "main": "Antecedent boundary",
+     "p": 0.048
     },
     {
-     "name": "Subsequent boundary",
-     "tier": "medium"
+     "main": "Subsequent boundary",
+     "p": 0.042
     },
     {
-     "name": "Superimposed boundary",
-     "tier": "medium"
+     "main": "Superimposed boundary",
+     "p": 0.038
     },
     {
-     "name": "Relic boundary",
-     "tier": "medium"
+     "main": "Relic boundary",
+     "p": 0.034
     },
     {
-     "name": "Consequent boundary",
-     "tier": "medium"
+     "main": "Consequent boundary",
+     "p": 0.03
     },
     {
-     "name": "Demilitarized zone",
-     "tier": "niche",
+     "main": "Demilitarized zone",
      "aliases": [
       "DMZ"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Ethnographic boundary",
-     "tier": "niche"
+     "main": "Ethnographic boundary",
+     "p": 0.0021
     },
     {
-     "name": "Allocational dispute",
-     "tier": "niche"
+     "main": "Allocational dispute",
+     "p": 0.0018
     },
     {
-     "name": "Definitional dispute",
-     "tier": "niche"
+     "main": "Definitional dispute",
+     "p": 0.0016
     },
     {
-     "name": "Locational dispute",
-     "tier": "niche"
+     "main": "Locational dispute",
+     "p": 0.0014
     },
     {
-     "name": "Operational dispute",
-     "tier": "niche"
+     "main": "Operational dispute",
+     "p": 0.0012
     },
     {
-     "name": "Exclusive economic zone",
-     "tier": "niche",
+     "main": "Exclusive economic zone",
      "aliases": [
       "EEZ"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Territorial sea",
-     "tier": "niche"
+     "main": "Territorial sea",
+     "p": 0.0009
     },
     {
-     "name": "Contiguous zone",
-     "tier": "niche"
+     "main": "Contiguous zone",
+     "p": 0.00078
     },
     {
-     "name": "Law of the Sea",
-     "tier": "niche"
+     "main": "Law of the Sea",
+     "p": 0.00068
     },
     {
-     "name": "Maritime boundary",
-     "tier": "niche"
+     "main": "Maritime boundary",
+     "p": 0.00059
     },
     {
-     "name": "Berlin Wall",
-     "tier": "niche"
+     "main": "Berlin Wall",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -1864,108 +1864,108 @@
    "topic": "Political Geography",
    "answers": [
     {
-     "name": "State",
-     "tier": "broad"
+     "main": "State",
+     "p": 0.17
     },
     {
-     "name": "Nation",
-     "tier": "broad"
+     "main": "Nation",
+     "p": 0.15
     },
     {
-     "name": "Nation-state",
-     "tier": "broad"
+     "main": "Nation-state",
+     "p": 0.13
     },
     {
-     "name": "Sovereignty",
-     "tier": "broad"
+     "main": "Sovereignty",
+     "p": 0.11
     },
     {
-     "name": "Country",
-     "tier": "broad"
+     "main": "Country",
+     "p": 0.094
     },
     {
-     "name": "Multinational state",
-     "tier": "medium"
+     "main": "Multinational state",
+     "p": 0.041
     },
     {
-     "name": "Stateless nation",
-     "tier": "medium"
+     "main": "Stateless nation",
+     "p": 0.037
     },
     {
-     "name": "Colonialism",
-     "tier": "medium"
+     "main": "Colonialism",
+     "p": 0.033
     },
     {
-     "name": "Imperialism",
-     "tier": "medium"
+     "main": "Imperialism",
+     "p": 0.029
     },
     {
-     "name": "Devolution",
-     "tier": "medium"
+     "main": "Devolution",
+     "p": 0.026
     },
     {
-     "name": "Supranational organization",
-     "tier": "medium"
+     "main": "Supranational organization",
+     "p": 0.023
     },
     {
-     "name": "Multistate nation",
-     "tier": "niche"
+     "main": "Multistate nation",
+     "p": 0.0021
     },
     {
-     "name": "Self-determination",
-     "tier": "niche"
+     "main": "Self-determination",
+     "p": 0.0018
     },
     {
-     "name": "Territoriality",
-     "tier": "niche"
+     "main": "Territoriality",
+     "p": 0.0016
     },
     {
-     "name": "Balkanization",
-     "tier": "niche"
+     "main": "Balkanization",
+     "p": 0.0014
     },
     {
-     "name": "Irredentism",
-     "tier": "niche"
+     "main": "Irredentism",
+     "p": 0.0012
     },
     {
-     "name": "Centripetal force",
-     "tier": "niche"
+     "main": "Centripetal force",
+     "p": 0.001
     },
     {
-     "name": "Centrifugal force",
-     "tier": "niche"
+     "main": "Centrifugal force",
+     "p": 0.00089
     },
     {
-     "name": "Unitary state",
-     "tier": "niche"
+     "main": "Unitary state",
+     "p": 0.00078
     },
     {
-     "name": "Federal state",
-     "tier": "niche"
+     "main": "Federal state",
+     "p": 0.00067
     },
     {
-     "name": "Microstate",
-     "tier": "niche"
+     "main": "Microstate",
+     "p": 0.00059
     },
     {
-     "name": "Enclave",
-     "tier": "niche"
+     "main": "Enclave",
+     "p": 0.00051
     },
     {
-     "name": "Exclave",
-     "tier": "niche"
+     "main": "Exclave",
+     "p": 0.00044
     },
     {
-     "name": "Shatterbelt",
-     "tier": "niche"
+     "main": "Shatterbelt",
+     "p": 0.00039
     },
     {
-     "name": "Choke point",
-     "tier": "niche"
+     "main": "Choke point",
+     "p": 0.00034
     },
     {
-     "name": "Autonomous region",
-     "tier": "niche"
+     "main": "Autonomous region",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1979,106 +1979,106 @@
    "topic": "Political Geography",
    "answers": [
     {
-     "name": "Kurds",
-     "tier": "broad"
+     "main": "Kurds",
+     "p": 0.18
     },
     {
-     "name": "Palestinians",
-     "tier": "broad"
+     "main": "Palestinians",
+     "p": 0.15
     },
     {
-     "name": "Catalans",
-     "tier": "broad"
+     "main": "Catalans",
+     "p": 0.13
     },
     {
-     "name": "Basques",
-     "tier": "broad"
+     "main": "Basques",
+     "p": 0.11
     },
     {
-     "name": "Tibetans",
-     "tier": "broad"
+     "main": "Tibetans",
+     "p": 0.096
     },
     {
-     "name": "Scots",
-     "tier": "medium"
+     "main": "Scots",
+     "p": 0.042
     },
     {
-     "name": "Quebecois",
-     "tier": "medium"
+     "main": "Quebecois",
+     "p": 0.038
     },
     {
-     "name": "Chechens",
-     "tier": "medium"
+     "main": "Chechens",
+     "p": 0.033
     },
     {
-     "name": "Uyghurs",
-     "tier": "medium"
+     "main": "Uyghurs",
+     "p": 0.03
     },
     {
-     "name": "Tamils",
-     "tier": "medium"
+     "main": "Tamils",
+     "p": 0.027
     },
     {
-     "name": "Rohingya",
-     "tier": "niche"
+     "main": "Rohingya",
+     "p": 0.0021
     },
     {
-     "name": "Sahrawis",
-     "tier": "niche"
+     "main": "Sahrawis",
+     "p": 0.0018
     },
     {
-     "name": "Flemish",
-     "tier": "niche"
+     "main": "Flemish",
+     "p": 0.0016
     },
     {
-     "name": "Corsicans",
-     "tier": "niche"
+     "main": "Corsicans",
+     "p": 0.0014
     },
     {
-     "name": "Kashmiris",
-     "tier": "niche"
+     "main": "Kashmiris",
+     "p": 0.0012
     },
     {
-     "name": "Baluchis",
-     "tier": "niche"
+     "main": "Baluchis",
+     "p": 0.0011
     },
     {
-     "name": "Igbo",
-     "tier": "niche",
+     "main": "Igbo",
      "aliases": [
       "Biafrans"
-     ]
+     ],
+     "p": 0.00092
     },
     {
-     "name": "Ainu",
-     "tier": "niche"
+     "main": "Ainu",
+     "p": 0.0008
     },
     {
-     "name": "Sami",
-     "tier": "niche"
+     "main": "Sami",
+     "p": 0.00069
     },
     {
-     "name": "Romani",
-     "tier": "niche",
+     "main": "Romani",
      "aliases": [
       "Roma"
-     ]
+     ],
+     "p": 0.0006
     },
     {
-     "name": "Yoruba",
-     "tier": "niche"
+     "main": "Yoruba",
+     "p": 0.00053
     },
     {
-     "name": "Bretons",
-     "tier": "niche"
+     "main": "Bretons",
+     "p": 0.00046
     },
     {
-     "name": "Assyrians",
-     "tier": "niche"
+     "main": "Assyrians",
+     "p": 0.0004
     },
     {
-     "name": "Abkhazians",
-     "tier": "niche"
+     "main": "Abkhazians",
+     "p": 0.00035
     }
    ],
    "decoys": [
@@ -2092,112 +2092,112 @@
    "topic": "Political Geography",
    "answers": [
     {
-     "name": "United Nations",
-     "tier": "broad",
+     "main": "United Nations",
      "aliases": [
       "UN"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "European Union",
-     "tier": "broad",
+     "main": "European Union",
      "aliases": [
       "EU"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "NATO",
-     "tier": "broad"
+     "main": "NATO",
+     "p": 0.14
     },
     {
-     "name": "NAFTA",
-     "tier": "broad",
+     "main": "NAFTA",
      "aliases": [
       "USMCA"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "African Union",
-     "tier": "medium"
+     "main": "African Union",
+     "p": 0.046
     },
     {
-     "name": "ASEAN",
-     "tier": "medium"
+     "main": "ASEAN",
+     "p": 0.041
     },
     {
-     "name": "OPEC",
-     "tier": "medium"
+     "main": "OPEC",
+     "p": 0.037
     },
     {
-     "name": "World Trade Organization",
-     "tier": "medium",
+     "main": "World Trade Organization",
      "aliases": [
       "WTO"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Commonwealth of Nations",
-     "tier": "medium"
+     "main": "Commonwealth of Nations",
+     "p": 0.029
     },
     {
-     "name": "Arab League",
-     "tier": "medium"
+     "main": "Arab League",
+     "p": 0.026
     },
     {
-     "name": "Mercosur",
-     "tier": "niche"
+     "main": "Mercosur",
+     "p": 0.0023
     },
     {
-     "name": "Organization of American States",
-     "tier": "niche"
+     "main": "Organization of American States",
+     "p": 0.002
     },
     {
-     "name": "G7",
-     "tier": "niche"
+     "main": "G7",
+     "p": 0.0017
     },
     {
-     "name": "G20",
-     "tier": "niche"
+     "main": "G20",
+     "p": 0.0015
     },
     {
-     "name": "BRICS",
-     "tier": "niche"
+     "main": "BRICS",
+     "p": 0.0013
     },
     {
-     "name": "Shanghai Cooperation Organisation",
-     "tier": "niche"
+     "main": "Shanghai Cooperation Organisation",
+     "p": 0.0012
     },
     {
-     "name": "IMF",
-     "tier": "niche"
+     "main": "IMF",
+     "p": 0.001
     },
     {
-     "name": "World Bank",
-     "tier": "niche"
+     "main": "World Bank",
+     "p": 0.00087
     },
     {
-     "name": "Council of Europe",
-     "tier": "niche"
+     "main": "Council of Europe",
+     "p": 0.00076
     },
     {
-     "name": "Gulf Cooperation Council",
-     "tier": "niche"
+     "main": "Gulf Cooperation Council",
+     "p": 0.00066
     },
     {
-     "name": "ECOWAS",
-     "tier": "niche"
+     "main": "ECOWAS",
+     "p": 0.00057
     },
     {
-     "name": "APEC",
-     "tier": "niche"
+     "main": "APEC",
+     "p": 0.0005
     },
     {
-     "name": "Andean Community",
-     "tier": "niche"
+     "main": "Andean Community",
+     "p": 0.00043
     },
     {
-     "name": "CARICOM",
-     "tier": "niche"
+     "main": "CARICOM",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -2211,96 +2211,96 @@
    "topic": "Political Geography",
    "answers": [
     {
-     "name": "Compact",
-     "tier": "broad"
+     "main": "Compact",
+     "p": 0.17
     },
     {
-     "name": "Elongated",
-     "tier": "broad"
+     "main": "Elongated",
+     "p": 0.15
     },
     {
-     "name": "Prorupted",
-     "tier": "broad"
+     "main": "Prorupted",
+     "p": 0.13
     },
     {
-     "name": "Fragmented",
-     "tier": "broad"
+     "main": "Fragmented",
+     "p": 0.11
     },
     {
-     "name": "Perforated",
-     "tier": "broad"
+     "main": "Perforated",
+     "p": 0.094
     },
     {
-     "name": "Chile",
-     "tier": "medium"
+     "main": "Chile",
+     "p": 0.041
     },
     {
-     "name": "Italy",
-     "tier": "medium"
+     "main": "Italy",
+     "p": 0.037
     },
     {
-     "name": "Thailand",
-     "tier": "medium"
+     "main": "Thailand",
+     "p": 0.033
     },
     {
-     "name": "Indonesia",
-     "tier": "medium"
+     "main": "Indonesia",
+     "p": 0.029
     },
     {
-     "name": "South Africa",
-     "tier": "medium"
+     "main": "South Africa",
+     "p": 0.026
     },
     {
-     "name": "Poland",
-     "tier": "medium"
+     "main": "Poland",
+     "p": 0.023
     },
     {
-     "name": "Namibia",
-     "tier": "niche"
+     "main": "Namibia",
+     "p": 0.0021
     },
     {
-     "name": "Afghanistan",
-     "tier": "niche"
+     "main": "Afghanistan",
+     "p": 0.0018
     },
     {
-     "name": "Philippines",
-     "tier": "niche"
+     "main": "Philippines",
+     "p": 0.0016
     },
     {
-     "name": "Gambia",
-     "tier": "niche"
+     "main": "Gambia",
+     "p": 0.0014
     },
     {
-     "name": "Lesotho",
-     "tier": "niche"
+     "main": "Lesotho",
+     "p": 0.0012
     },
     {
-     "name": "Vatican City",
-     "tier": "niche"
+     "main": "Vatican City",
+     "p": 0.001
     },
     {
-     "name": "Norway",
-     "tier": "niche"
+     "main": "Norway",
+     "p": 0.00089
     },
     {
-     "name": "Malaysia",
-     "tier": "niche"
+     "main": "Malaysia",
+     "p": 0.00078
     },
     {
-     "name": "Democratic Republic of the Congo",
-     "tier": "niche"
+     "main": "Democratic Republic of the Congo",
+     "p": 0.00068
     },
     {
-     "name": "Rwanda",
-     "tier": "niche"
+     "main": "Rwanda",
+     "p": 0.00059
     },
     {
-     "name": "San Marino",
-     "tier": "niche"
+     "main": "San Marino",
+     "p": 0.00051
     },
     {
-     "name": "Japan",
-     "tier": "niche"
+     "main": "Japan",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -2314,76 +2314,76 @@
    "topic": "Political Geography",
    "answers": [
     {
-     "name": "Heartland theory",
-     "tier": "broad"
+     "main": "Heartland theory",
+     "p": 0.21
     },
     {
-     "name": "Rimland theory",
-     "tier": "broad"
+     "main": "Rimland theory",
+     "p": 0.18
     },
     {
-     "name": "Organic theory",
-     "tier": "broad"
+     "main": "Organic theory",
+     "p": 0.15
     },
     {
-     "name": "Domino theory",
-     "tier": "broad"
+     "main": "Domino theory",
+     "p": 0.13
     },
     {
-     "name": "Halford Mackinder",
-     "tier": "medium"
+     "main": "Halford Mackinder",
+     "p": 0.05
     },
     {
-     "name": "Nicholas Spykman",
-     "tier": "medium"
+     "main": "Nicholas Spykman",
+     "p": 0.044
     },
     {
-     "name": "Friedrich Ratzel",
-     "tier": "medium"
+     "main": "Friedrich Ratzel",
+     "p": 0.039
     },
     {
-     "name": "World-systems theory",
-     "tier": "medium"
+     "main": "World-systems theory",
+     "p": 0.035
     },
     {
-     "name": "Shatterbelt theory",
-     "tier": "niche"
+     "main": "Shatterbelt theory",
+     "p": 0.0025
     },
     {
-     "name": "Core-periphery model",
-     "tier": "niche"
+     "main": "Core-periphery model",
+     "p": 0.0022
     },
     {
-     "name": "Fortress world",
-     "tier": "niche"
+     "main": "Fortress world",
+     "p": 0.0019
     },
     {
-     "name": "Clash of civilizations",
-     "tier": "niche"
+     "main": "Clash of civilizations",
+     "p": 0.0016
     },
     {
-     "name": "Lebensraum",
-     "tier": "niche"
+     "main": "Lebensraum",
+     "p": 0.0014
     },
     {
-     "name": "Geopolitics",
-     "tier": "niche"
+     "main": "Geopolitics",
+     "p": 0.0012
     },
     {
-     "name": "Containment",
-     "tier": "niche"
+     "main": "Containment",
+     "p": 0.0011
     },
     {
-     "name": "Balance of power",
-     "tier": "niche"
+     "main": "Balance of power",
+     "p": 0.00093
     },
     {
-     "name": "Wallerstein",
-     "tier": "niche"
+     "main": "Wallerstein",
+     "p": 0.00081
     },
     {
-     "name": "Semi-periphery",
-     "tier": "niche"
+     "main": "Semi-periphery",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -2397,113 +2397,113 @@
    "topic": "Agriculture",
    "answers": [
     {
-     "name": "Subsistence agriculture",
-     "tier": "broad",
+     "main": "Subsistence agriculture",
      "aliases": [
       "subsistence farming"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Commercial agriculture",
-     "tier": "broad"
+     "main": "Commercial agriculture",
+     "p": 0.15
     },
     {
-     "name": "Organic farming",
-     "tier": "broad"
+     "main": "Organic farming",
+     "p": 0.13
     },
     {
-     "name": "Plantation agriculture",
-     "tier": "broad"
+     "main": "Plantation agriculture",
+     "p": 0.11
     },
     {
-     "name": "Ranching",
-     "tier": "broad"
+     "main": "Ranching",
+     "p": 0.094
     },
     {
-     "name": "Shifting cultivation",
-     "tier": "medium",
+     "main": "Shifting cultivation",
      "aliases": [
       "slash and burn"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Pastoral nomadism",
-     "tier": "medium"
+     "main": "Pastoral nomadism",
+     "p": 0.037
     },
     {
-     "name": "Intensive agriculture",
-     "tier": "medium"
+     "main": "Intensive agriculture",
+     "p": 0.033
     },
     {
-     "name": "Extensive agriculture",
-     "tier": "medium"
+     "main": "Extensive agriculture",
+     "p": 0.029
     },
     {
-     "name": "Mediterranean agriculture",
-     "tier": "medium"
+     "main": "Mediterranean agriculture",
+     "p": 0.026
     },
     {
-     "name": "Mixed crop and livestock",
-     "tier": "medium"
+     "main": "Mixed crop and livestock",
+     "p": 0.023
     },
     {
-     "name": "Truck farming",
-     "tier": "niche",
+     "main": "Truck farming",
      "aliases": [
       "market gardening"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Dairy farming",
-     "tier": "niche"
+     "main": "Dairy farming",
+     "p": 0.0018
     },
     {
-     "name": "Grain farming",
-     "tier": "niche"
+     "main": "Grain farming",
+     "p": 0.0016
     },
     {
-     "name": "Livestock ranching",
-     "tier": "niche"
+     "main": "Livestock ranching",
+     "p": 0.0014
     },
     {
-     "name": "Intensive subsistence",
-     "tier": "niche"
+     "main": "Intensive subsistence",
+     "p": 0.0012
     },
     {
-     "name": "Wet rice farming",
-     "tier": "niche"
+     "main": "Wet rice farming",
+     "p": 0.001
     },
     {
-     "name": "Agribusiness",
-     "tier": "niche"
+     "main": "Agribusiness",
+     "p": 0.00089
     },
     {
-     "name": "Monocropping",
-     "tier": "niche"
+     "main": "Monocropping",
+     "p": 0.00078
     },
     {
-     "name": "Polyculture",
-     "tier": "niche"
+     "main": "Polyculture",
+     "p": 0.00068
     },
     {
-     "name": "Aquaculture",
-     "tier": "niche"
+     "main": "Aquaculture",
+     "p": 0.00059
     },
     {
-     "name": "Terrace farming",
-     "tier": "niche"
+     "main": "Terrace farming",
+     "p": 0.00051
     },
     {
-     "name": "Transhumance",
-     "tier": "niche"
+     "main": "Transhumance",
+     "p": 0.00044
     },
     {
-     "name": "Sustainable agriculture",
-     "tier": "niche"
+     "main": "Sustainable agriculture",
+     "p": 0.00039
     },
     {
-     "name": "Agroforestry",
-     "tier": "niche"
+     "main": "Agroforestry",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -2517,99 +2517,99 @@
    "topic": "Agriculture",
    "answers": [
     {
-     "name": "Neolithic Revolution",
-     "tier": "broad",
+     "main": "Neolithic Revolution",
      "aliases": [
       "First Agricultural Revolution"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Green Revolution",
-     "tier": "broad"
+     "main": "Green Revolution",
+     "p": 0.17
     },
     {
-     "name": "GMOs",
-     "tier": "broad"
+     "main": "GMOs",
+     "p": 0.14
     },
     {
-     "name": "Tractor",
-     "tier": "broad"
+     "main": "Tractor",
+     "p": 0.12
     },
     {
-     "name": "Second Agricultural Revolution",
-     "tier": "medium"
+     "main": "Second Agricultural Revolution",
+     "p": 0.046
     },
     {
-     "name": "Third Agricultural Revolution",
-     "tier": "medium"
+     "main": "Third Agricultural Revolution",
+     "p": 0.041
     },
     {
-     "name": "Columbian Exchange",
-     "tier": "medium"
+     "main": "Columbian Exchange",
+     "p": 0.037
     },
     {
-     "name": "Irrigation",
-     "tier": "medium"
+     "main": "Irrigation",
+     "p": 0.033
     },
     {
-     "name": "Domestication of animals",
-     "tier": "medium"
+     "main": "Domestication of animals",
+     "p": 0.029
     },
     {
-     "name": "Seed drill",
-     "tier": "medium"
+     "main": "Seed drill",
+     "p": 0.026
     },
     {
-     "name": "High-yield varieties",
-     "tier": "niche"
+     "main": "High-yield varieties",
+     "p": 0.0023
     },
     {
-     "name": "Fertilizers",
-     "tier": "niche"
+     "main": "Fertilizers",
+     "p": 0.002
     },
     {
-     "name": "Pesticides",
-     "tier": "niche"
+     "main": "Pesticides",
+     "p": 0.0018
     },
     {
-     "name": "Mechanization",
-     "tier": "niche"
+     "main": "Mechanization",
+     "p": 0.0015
     },
     {
-     "name": "Crop rotation",
-     "tier": "niche"
+     "main": "Crop rotation",
+     "p": 0.0013
     },
     {
-     "name": "Enclosure movement",
-     "tier": "niche"
+     "main": "Enclosure movement",
+     "p": 0.0012
     },
     {
-     "name": "Hydroponics",
-     "tier": "niche"
+     "main": "Hydroponics",
+     "p": 0.001
     },
     {
-     "name": "Vertical farming",
-     "tier": "niche"
+     "main": "Vertical farming",
+     "p": 0.00087
     },
     {
-     "name": "Precision agriculture",
-     "tier": "niche"
+     "main": "Precision agriculture",
+     "p": 0.00076
     },
     {
-     "name": "Center-pivot irrigation",
-     "tier": "niche"
+     "main": "Center-pivot irrigation",
+     "p": 0.00066
     },
     {
-     "name": "Norman Borlaug",
-     "tier": "niche"
+     "main": "Norman Borlaug",
+     "p": 0.00057
     },
     {
-     "name": "Agricultural hearths",
-     "tier": "niche"
+     "main": "Agricultural hearths",
+     "p": 0.0005
     },
     {
-     "name": "Fertile Crescent",
-     "tier": "niche"
+     "main": "Fertile Crescent",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -2623,96 +2623,96 @@
    "topic": "Agriculture",
    "answers": [
     {
-     "name": "Von Thünen model",
-     "tier": "broad"
+     "main": "Von Thünen model",
+     "p": 0.19
     },
     {
-     "name": "Market",
-     "tier": "broad"
+     "main": "Market",
+     "p": 0.17
     },
     {
-     "name": "Transportation cost",
-     "tier": "broad"
+     "main": "Transportation cost",
+     "p": 0.14
     },
     {
-     "name": "Land rent",
-     "tier": "broad"
+     "main": "Land rent",
+     "p": 0.12
     },
     {
-     "name": "Dairy ring",
-     "tier": "medium"
+     "main": "Dairy ring",
+     "p": 0.046
     },
     {
-     "name": "Forest ring",
-     "tier": "medium"
+     "main": "Forest ring",
+     "p": 0.041
     },
     {
-     "name": "Grain ring",
-     "tier": "medium"
+     "main": "Grain ring",
+     "p": 0.037
     },
     {
-     "name": "Ranching ring",
-     "tier": "medium"
+     "main": "Ranching ring",
+     "p": 0.033
     },
     {
-     "name": "Bid-rent theory",
-     "tier": "medium"
+     "main": "Bid-rent theory",
+     "p": 0.029
     },
     {
-     "name": "Isolated state",
-     "tier": "medium"
+     "main": "Isolated state",
+     "p": 0.026
     },
     {
-     "name": "Metes and bounds",
-     "tier": "niche"
+     "main": "Metes and bounds",
+     "p": 0.0023
     },
     {
-     "name": "Township and range",
-     "tier": "niche"
+     "main": "Township and range",
+     "p": 0.002
     },
     {
-     "name": "Long-lot system",
-     "tier": "niche"
+     "main": "Long-lot system",
+     "p": 0.0018
     },
     {
-     "name": "Clustered settlement",
-     "tier": "niche"
+     "main": "Clustered settlement",
+     "p": 0.0015
     },
     {
-     "name": "Dispersed settlement",
-     "tier": "niche"
+     "main": "Dispersed settlement",
+     "p": 0.0013
     },
     {
-     "name": "Linear settlement",
-     "tier": "niche"
+     "main": "Linear settlement",
+     "p": 0.0012
     },
     {
-     "name": "Rural landscape",
-     "tier": "niche"
+     "main": "Rural landscape",
+     "p": 0.001
     },
     {
-     "name": "Commodity chain",
-     "tier": "niche"
+     "main": "Commodity chain",
+     "p": 0.00087
     },
     {
-     "name": "Economies of scale",
-     "tier": "niche"
+     "main": "Economies of scale",
+     "p": 0.00076
     },
     {
-     "name": "Food desert",
-     "tier": "niche"
+     "main": "Food desert",
+     "p": 0.00066
     },
     {
-     "name": "Value-added specialty crops",
-     "tier": "niche"
+     "main": "Value-added specialty crops",
+     "p": 0.00057
     },
     {
-     "name": "Fair trade",
-     "tier": "niche"
+     "main": "Fair trade",
+     "p": 0.0005
     },
     {
-     "name": "Local food movement",
-     "tier": "niche"
+     "main": "Local food movement",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -2726,111 +2726,111 @@
    "topic": "Agriculture",
    "answers": [
     {
-     "name": "Wheat",
-     "tier": "broad"
+     "main": "Wheat",
+     "p": 0.17
     },
     {
-     "name": "Rice",
-     "tier": "broad"
+     "main": "Rice",
+     "p": 0.15
     },
     {
-     "name": "Corn",
-     "tier": "broad",
+     "main": "Corn",
      "aliases": [
       "maize"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Potatoes",
-     "tier": "broad"
+     "main": "Potatoes",
+     "p": 0.11
     },
     {
-     "name": "Barley",
-     "tier": "broad"
+     "main": "Barley",
+     "p": 0.094
     },
     {
-     "name": "Soybeans",
-     "tier": "medium"
+     "main": "Soybeans",
+     "p": 0.041
     },
     {
-     "name": "Millet",
-     "tier": "medium"
+     "main": "Millet",
+     "p": 0.037
     },
     {
-     "name": "Sorghum",
-     "tier": "medium"
+     "main": "Sorghum",
+     "p": 0.033
     },
     {
-     "name": "Squash",
-     "tier": "medium"
+     "main": "Squash",
+     "p": 0.029
     },
     {
-     "name": "Beans",
-     "tier": "medium"
+     "main": "Beans",
+     "p": 0.026
     },
     {
-     "name": "Coffee",
-     "tier": "medium"
+     "main": "Coffee",
+     "p": 0.023
     },
     {
-     "name": "Cassava",
-     "tier": "niche"
+     "main": "Cassava",
+     "p": 0.0021
     },
     {
-     "name": "Yams",
-     "tier": "niche"
+     "main": "Yams",
+     "p": 0.0018
     },
     {
-     "name": "Teff",
-     "tier": "niche"
+     "main": "Teff",
+     "p": 0.0016
     },
     {
-     "name": "Quinoa",
-     "tier": "niche"
+     "main": "Quinoa",
+     "p": 0.0014
     },
     {
-     "name": "Sugarcane",
-     "tier": "niche"
+     "main": "Sugarcane",
+     "p": 0.0012
     },
     {
-     "name": "Cotton",
-     "tier": "niche"
+     "main": "Cotton",
+     "p": 0.001
     },
     {
-     "name": "Tea",
-     "tier": "niche"
+     "main": "Tea",
+     "p": 0.00089
     },
     {
-     "name": "Cacao",
-     "tier": "niche"
+     "main": "Cacao",
+     "p": 0.00078
     },
     {
-     "name": "Taro",
-     "tier": "niche"
+     "main": "Taro",
+     "p": 0.00067
     },
     {
-     "name": "Breadfruit",
-     "tier": "niche"
+     "main": "Breadfruit",
+     "p": 0.00059
     },
     {
-     "name": "Oats",
-     "tier": "niche"
+     "main": "Oats",
+     "p": 0.00051
     },
     {
-     "name": "Rye",
-     "tier": "niche"
+     "main": "Rye",
+     "p": 0.00044
     },
     {
-     "name": "Peanuts",
-     "tier": "niche"
+     "main": "Peanuts",
+     "p": 0.00039
     },
     {
-     "name": "Tomatoes",
-     "tier": "niche"
+     "main": "Tomatoes",
+     "p": 0.00034
     },
     {
-     "name": "Chili peppers",
-     "tier": "niche"
+     "main": "Chili peppers",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2844,88 +2844,88 @@
    "topic": "Cities",
    "answers": [
     {
-     "name": "Concentric zone model",
-     "tier": "broad",
+     "main": "Concentric zone model",
      "aliases": [
       "Burgess model"
-     ]
+     ],
+     "p": 0.24
     },
     {
-     "name": "Sector model",
-     "tier": "broad",
+     "main": "Sector model",
      "aliases": [
       "Hoyt model"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Multiple nuclei model",
-     "tier": "broad"
+     "main": "Multiple nuclei model",
+     "p": 0.18
     },
     {
-     "name": "Galactic city model",
-     "tier": "medium",
+     "main": "Galactic city model",
      "aliases": [
       "edge city model"
-     ]
+     ],
+     "p": 0.059
     },
     {
-     "name": "Latin American city model",
-     "tier": "medium",
+     "main": "Latin American city model",
      "aliases": [
       "Griffin-Ford model"
-     ]
+     ],
+     "p": 0.052
     },
     {
-     "name": "Bid-rent theory",
-     "tier": "medium"
+     "main": "Bid-rent theory",
+     "p": 0.046
     },
     {
-     "name": "Central place theory",
-     "tier": "medium"
+     "main": "Central place theory",
+     "p": 0.041
     },
     {
-     "name": "Southeast Asian city model",
-     "tier": "niche"
+     "main": "Southeast Asian city model",
+     "p": 0.0029
     },
     {
-     "name": "African city model",
-     "tier": "niche"
+     "main": "African city model",
+     "p": 0.0025
     },
     {
-     "name": "Islamic city model",
-     "tier": "niche"
+     "main": "Islamic city model",
+     "p": 0.0022
     },
     {
-     "name": "Rank-size rule",
-     "tier": "niche"
+     "main": "Rank-size rule",
+     "p": 0.0019
     },
     {
-     "name": "Primate city",
-     "tier": "niche"
+     "main": "Primate city",
+     "p": 0.0017
     },
     {
-     "name": "Gravity model",
-     "tier": "niche"
+     "main": "Gravity model",
+     "p": 0.0015
     },
     {
-     "name": "Christaller",
-     "tier": "niche"
+     "main": "Christaller",
+     "p": 0.0013
     },
     {
-     "name": "Harris and Ullman",
-     "tier": "niche"
+     "main": "Harris and Ullman",
+     "p": 0.0011
     },
     {
-     "name": "De Blij model",
-     "tier": "niche"
+     "main": "De Blij model",
+     "p": 0.00096
     },
     {
-     "name": "McGee model",
-     "tier": "niche"
+     "main": "McGee model",
+     "p": 0.00084
     },
     {
-     "name": "Peripheral model",
-     "tier": "niche"
+     "main": "Peripheral model",
+     "p": 0.00073
     }
    ],
    "decoys": [
@@ -2939,115 +2939,115 @@
    "topic": "Cities",
    "answers": [
     {
-     "name": "Suburb",
-     "tier": "broad"
+     "main": "Suburb",
+     "p": 0.17
     },
     {
-     "name": "Urban sprawl",
-     "tier": "broad"
+     "main": "Urban sprawl",
+     "p": 0.15
     },
     {
-     "name": "Gentrification",
-     "tier": "broad"
+     "main": "Gentrification",
+     "p": 0.13
     },
     {
-     "name": "Megacity",
-     "tier": "broad"
+     "main": "Megacity",
+     "p": 0.11
     },
     {
-     "name": "Downtown",
-     "tier": "broad",
+     "main": "Downtown",
      "aliases": [
       "CBD"
-     ]
+     ],
+     "p": 0.094
     },
     {
-     "name": "Central business district",
-     "tier": "medium"
+     "main": "Central business district",
+     "p": 0.041
     },
     {
-     "name": "Edge city",
-     "tier": "medium"
+     "main": "Edge city",
+     "p": 0.037
     },
     {
-     "name": "Smart growth",
-     "tier": "medium"
+     "main": "Smart growth",
+     "p": 0.033
     },
     {
-     "name": "New urbanism",
-     "tier": "medium"
+     "main": "New urbanism",
+     "p": 0.029
     },
     {
-     "name": "Redlining",
-     "tier": "medium"
+     "main": "Redlining",
+     "p": 0.026
     },
     {
-     "name": "Megalopolis",
-     "tier": "medium"
+     "main": "Megalopolis",
+     "p": 0.023
     },
     {
-     "name": "Boomburb",
-     "tier": "niche"
+     "main": "Boomburb",
+     "p": 0.0021
     },
     {
-     "name": "Blockbusting",
-     "tier": "niche"
+     "main": "Blockbusting",
+     "p": 0.0018
     },
     {
-     "name": "Urban renewal",
-     "tier": "niche"
+     "main": "Urban renewal",
+     "p": 0.0016
     },
     {
-     "name": "Squatter settlement",
-     "tier": "niche"
+     "main": "Squatter settlement",
+     "p": 0.0014
     },
     {
-     "name": "Favela",
-     "tier": "niche"
+     "main": "Favela",
+     "p": 0.0012
     },
     {
-     "name": "Brownfield",
-     "tier": "niche"
+     "main": "Brownfield",
+     "p": 0.001
     },
     {
-     "name": "Greenbelt",
-     "tier": "niche"
+     "main": "Greenbelt",
+     "p": 0.00089
     },
     {
-     "name": "Infill",
-     "tier": "niche"
+     "main": "Infill",
+     "p": 0.00078
     },
     {
-     "name": "Mixed-use development",
-     "tier": "niche"
+     "main": "Mixed-use development",
+     "p": 0.00067
     },
     {
-     "name": "Exurb",
-     "tier": "niche"
+     "main": "Exurb",
+     "p": 0.00059
     },
     {
-     "name": "Primate city",
-     "tier": "niche"
+     "main": "Primate city",
+     "p": 0.00051
     },
     {
-     "name": "Rank-size rule",
-     "tier": "niche"
+     "main": "Rank-size rule",
+     "p": 0.00044
     },
     {
-     "name": "World city",
-     "tier": "niche"
+     "main": "World city",
+     "p": 0.00039
     },
     {
-     "name": "Informal sector",
-     "tier": "niche"
+     "main": "Informal sector",
+     "p": 0.00034
     },
     {
-     "name": "Zone in transition",
-     "tier": "niche"
+     "main": "Zone in transition",
+     "p": 0.00029
     },
     {
-     "name": "Disamenity zone",
-     "tier": "niche"
+     "main": "Disamenity zone",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -3061,115 +3061,115 @@
    "topic": "Cities",
    "answers": [
     {
-     "name": "Tokyo",
-     "tier": "broad"
+     "main": "Tokyo",
+     "p": 0.17
     },
     {
-     "name": "New York",
-     "tier": "broad"
+     "main": "New York",
+     "p": 0.14
     },
     {
-     "name": "London",
-     "tier": "broad"
+     "main": "London",
+     "p": 0.12
     },
     {
-     "name": "Mumbai",
-     "tier": "broad"
+     "main": "Mumbai",
+     "p": 0.11
     },
     {
-     "name": "Shanghai",
-     "tier": "broad"
+     "main": "Shanghai",
+     "p": 0.092
     },
     {
-     "name": "Delhi",
-     "tier": "medium"
+     "main": "Delhi",
+     "p": 0.04
     },
     {
-     "name": "São Paulo",
-     "tier": "medium",
+     "main": "São Paulo",
      "aliases": [
       "Sao Paulo"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Mexico City",
-     "tier": "medium"
+     "main": "Mexico City",
+     "p": 0.032
     },
     {
-     "name": "Cairo",
-     "tier": "medium"
+     "main": "Cairo",
+     "p": 0.028
     },
     {
-     "name": "Beijing",
-     "tier": "medium"
+     "main": "Beijing",
+     "p": 0.025
     },
     {
-     "name": "Lagos",
-     "tier": "medium"
+     "main": "Lagos",
+     "p": 0.022
     },
     {
-     "name": "Los Angeles",
-     "tier": "medium"
+     "main": "Los Angeles",
+     "p": 0.02
     },
     {
-     "name": "Dhaka",
-     "tier": "niche"
+     "main": "Dhaka",
+     "p": 0.002
     },
     {
-     "name": "Karachi",
-     "tier": "niche"
+     "main": "Karachi",
+     "p": 0.0017
     },
     {
-     "name": "Kolkata",
-     "tier": "niche"
+     "main": "Kolkata",
+     "p": 0.0015
     },
     {
-     "name": "Istanbul",
-     "tier": "niche"
+     "main": "Istanbul",
+     "p": 0.0013
     },
     {
-     "name": "Manila",
-     "tier": "niche"
+     "main": "Manila",
+     "p": 0.0012
     },
     {
-     "name": "Kinshasa",
-     "tier": "niche"
+     "main": "Kinshasa",
+     "p": 0.001
     },
     {
-     "name": "Buenos Aires",
-     "tier": "niche"
+     "main": "Buenos Aires",
+     "p": 0.00087
     },
     {
-     "name": "Jakarta",
-     "tier": "niche"
+     "main": "Jakarta",
+     "p": 0.00076
     },
     {
-     "name": "Osaka",
-     "tier": "niche"
+     "main": "Osaka",
+     "p": 0.00066
     },
     {
-     "name": "Guangzhou",
-     "tier": "niche"
+     "main": "Guangzhou",
+     "p": 0.00057
     },
     {
-     "name": "Shenzhen",
-     "tier": "niche"
+     "main": "Shenzhen",
+     "p": 0.0005
     },
     {
-     "name": "Chongqing",
-     "tier": "niche"
+     "main": "Chongqing",
+     "p": 0.00043
     },
     {
-     "name": "Tianjin",
-     "tier": "niche"
+     "main": "Tianjin",
+     "p": 0.00038
     },
     {
-     "name": "Lahore",
-     "tier": "niche"
+     "main": "Lahore",
+     "p": 0.00033
     },
     {
-     "name": "Bangalore",
-     "tier": "niche"
+     "main": "Bangalore",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -3183,95 +3183,95 @@
    "topic": "Development",
    "answers": [
     {
-     "name": "GDP",
-     "tier": "broad"
+     "main": "GDP",
+     "p": 0.17
     },
     {
-     "name": "GNP",
-     "tier": "broad"
+     "main": "GNP",
+     "p": 0.15
     },
     {
-     "name": "HDI",
-     "tier": "broad",
+     "main": "HDI",
      "aliases": [
       "Human Development Index"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Literacy rate",
-     "tier": "broad"
+     "main": "Literacy rate",
+     "p": 0.11
     },
     {
-     "name": "Life expectancy",
-     "tier": "broad"
+     "main": "Life expectancy",
+     "p": 0.094
     },
     {
-     "name": "GNI",
-     "tier": "medium"
+     "main": "GNI",
+     "p": 0.041
     },
     {
-     "name": "GNI per capita",
-     "tier": "medium"
+     "main": "GNI per capita",
+     "p": 0.037
     },
     {
-     "name": "GDP per capita",
-     "tier": "medium"
+     "main": "GDP per capita",
+     "p": 0.033
     },
     {
-     "name": "Gender Inequality Index",
-     "tier": "medium"
+     "main": "Gender Inequality Index",
+     "p": 0.029
     },
     {
-     "name": "Infant mortality",
-     "tier": "medium"
+     "main": "Infant mortality",
+     "p": 0.026
     },
     {
-     "name": "PPP",
-     "tier": "medium"
+     "main": "PPP",
+     "p": 0.023
     },
     {
-     "name": "Purchasing power parity",
-     "tier": "niche"
+     "main": "Purchasing power parity",
+     "p": 0.0021
     },
     {
-     "name": "Gini coefficient",
-     "tier": "niche"
+     "main": "Gini coefficient",
+     "p": 0.0018
     },
     {
-     "name": "Multidimensional Poverty Index",
-     "tier": "niche"
+     "main": "Multidimensional Poverty Index",
+     "p": 0.0016
     },
     {
-     "name": "Access to clean water",
-     "tier": "niche"
+     "main": "Access to clean water",
+     "p": 0.0014
     },
     {
-     "name": "Calorie consumption",
-     "tier": "niche"
+     "main": "Calorie consumption",
+     "p": 0.0012
     },
     {
-     "name": "Years of schooling",
-     "tier": "niche"
+     "main": "Years of schooling",
+     "p": 0.001
     },
     {
-     "name": "Gender Development Index",
-     "tier": "niche"
+     "main": "Gender Development Index",
+     "p": 0.00089
     },
     {
-     "name": "Sectoral structure",
-     "tier": "niche"
+     "main": "Sectoral structure",
+     "p": 0.00078
     },
     {
-     "name": "Informal economy",
-     "tier": "niche"
+     "main": "Informal economy",
+     "p": 0.00068
     },
     {
-     "name": "Happy Planet Index",
-     "tier": "niche"
+     "main": "Happy Planet Index",
+     "p": 0.00059
     },
     {
-     "name": "Energy consumption per capita",
-     "tier": "niche"
+     "main": "Energy consumption per capita",
+     "p": 0.00051
     }
    ],
    "decoys": [
@@ -3285,87 +3285,87 @@
    "topic": "Development",
    "answers": [
     {
-     "name": "Rostow's stages of growth",
-     "tier": "broad",
+     "main": "Rostow's stages of growth",
      "aliases": [
       "Rostow"
-     ]
+     ],
+     "p": 0.23
     },
     {
-     "name": "World-systems theory",
-     "tier": "broad"
+     "main": "World-systems theory",
+     "p": 0.2
     },
     {
-     "name": "Dependency theory",
-     "tier": "broad"
+     "main": "Dependency theory",
+     "p": 0.17
     },
     {
-     "name": "Core",
-     "tier": "medium"
+     "main": "Core",
+     "p": 0.056
     },
     {
-     "name": "Periphery",
-     "tier": "medium"
+     "main": "Periphery",
+     "p": 0.05
     },
     {
-     "name": "Semi-periphery",
-     "tier": "medium"
+     "main": "Semi-periphery",
+     "p": 0.044
     },
     {
-     "name": "Take-off stage",
-     "tier": "medium"
+     "main": "Take-off stage",
+     "p": 0.04
     },
     {
-     "name": "High mass consumption",
-     "tier": "medium"
+     "main": "High mass consumption",
+     "p": 0.035
     },
     {
-     "name": "Wallerstein",
-     "tier": "niche"
+     "main": "Wallerstein",
+     "p": 0.0028
     },
     {
-     "name": "Traditional society",
-     "tier": "niche"
+     "main": "Traditional society",
+     "p": 0.0024
     },
     {
-     "name": "Preconditions for take-off",
-     "tier": "niche"
+     "main": "Preconditions for take-off",
+     "p": 0.0021
     },
     {
-     "name": "Drive to maturity",
-     "tier": "niche"
+     "main": "Drive to maturity",
+     "p": 0.0018
     },
     {
-     "name": "Modernization theory",
-     "tier": "niche"
+     "main": "Modernization theory",
+     "p": 0.0016
     },
     {
-     "name": "Neocolonialism",
-     "tier": "niche"
+     "main": "Neocolonialism",
+     "p": 0.0014
     },
     {
-     "name": "Brandt Line",
-     "tier": "niche"
+     "main": "Brandt Line",
+     "p": 0.0012
     },
     {
-     "name": "Commodity dependence",
-     "tier": "niche"
+     "main": "Commodity dependence",
+     "p": 0.0011
     },
     {
-     "name": "Sustainable development",
-     "tier": "niche"
+     "main": "Sustainable development",
+     "p": 0.00092
     },
     {
-     "name": "Microfinance",
-     "tier": "niche"
+     "main": "Microfinance",
+     "p": 0.0008
     },
     {
-     "name": "Neoliberalism",
-     "tier": "niche"
+     "main": "Neoliberalism",
+     "p": 0.0007
     },
     {
-     "name": "Structural adjustment",
-     "tier": "niche"
+     "main": "Structural adjustment",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -3379,96 +3379,96 @@
    "topic": "Development",
    "answers": [
     {
-     "name": "Primary sector",
-     "tier": "broad"
+     "main": "Primary sector",
+     "p": 0.17
     },
     {
-     "name": "Secondary sector",
-     "tier": "broad"
+     "main": "Secondary sector",
+     "p": 0.15
     },
     {
-     "name": "Tertiary sector",
-     "tier": "broad"
+     "main": "Tertiary sector",
+     "p": 0.13
     },
     {
-     "name": "Farming",
-     "tier": "broad"
+     "main": "Farming",
+     "p": 0.11
     },
     {
-     "name": "Manufacturing",
-     "tier": "broad"
+     "main": "Manufacturing",
+     "p": 0.094
     },
     {
-     "name": "Quaternary sector",
-     "tier": "medium"
+     "main": "Quaternary sector",
+     "p": 0.041
     },
     {
-     "name": "Quinary sector",
-     "tier": "medium"
+     "main": "Quinary sector",
+     "p": 0.037
     },
     {
-     "name": "Service sector",
-     "tier": "medium"
+     "main": "Service sector",
+     "p": 0.033
     },
     {
-     "name": "Mining",
-     "tier": "medium"
+     "main": "Mining",
+     "p": 0.029
     },
     {
-     "name": "Fishing",
-     "tier": "medium"
+     "main": "Fishing",
+     "p": 0.026
     },
     {
-     "name": "Retail",
-     "tier": "medium"
+     "main": "Retail",
+     "p": 0.023
     },
     {
-     "name": "Information technology",
-     "tier": "niche"
+     "main": "Information technology",
+     "p": 0.0021
     },
     {
-     "name": "Research and development",
-     "tier": "niche"
+     "main": "Research and development",
+     "p": 0.0018
     },
     {
-     "name": "Government executives",
-     "tier": "niche"
+     "main": "Government executives",
+     "p": 0.0016
     },
     {
-     "name": "Finance",
-     "tier": "niche"
+     "main": "Finance",
+     "p": 0.0014
     },
     {
-     "name": "Education",
-     "tier": "niche"
+     "main": "Education",
+     "p": 0.0012
     },
     {
-     "name": "Health care",
-     "tier": "niche"
+     "main": "Health care",
+     "p": 0.001
     },
     {
-     "name": "Forestry",
-     "tier": "niche"
+     "main": "Forestry",
+     "p": 0.00089
     },
     {
-     "name": "Construction",
-     "tier": "niche"
+     "main": "Construction",
+     "p": 0.00078
     },
     {
-     "name": "Tourism",
-     "tier": "niche"
+     "main": "Tourism",
+     "p": 0.00068
     },
     {
-     "name": "Logistics",
-     "tier": "niche"
+     "main": "Logistics",
+     "p": 0.00059
     },
     {
-     "name": "Consulting",
-     "tier": "niche"
+     "main": "Consulting",
+     "p": 0.00051
     },
     {
-     "name": "Banking",
-     "tier": "niche"
+     "main": "Banking",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -3482,108 +3482,108 @@
    "topic": "Industry",
    "answers": [
     {
-     "name": "Labor",
-     "tier": "broad"
+     "main": "Labor",
+     "p": 0.17
     },
     {
-     "name": "Raw materials",
-     "tier": "broad"
+     "main": "Raw materials",
+     "p": 0.15
     },
     {
-     "name": "Transportation",
-     "tier": "broad"
+     "main": "Transportation",
+     "p": 0.13
     },
     {
-     "name": "Market",
-     "tier": "broad"
+     "main": "Market",
+     "p": 0.11
     },
     {
-     "name": "Energy",
-     "tier": "broad"
+     "main": "Energy",
+     "p": 0.094
     },
     {
-     "name": "Weber's least cost theory",
-     "tier": "medium"
+     "main": "Weber's least cost theory",
+     "p": 0.041
     },
     {
-     "name": "Agglomeration",
-     "tier": "medium"
+     "main": "Agglomeration",
+     "p": 0.037
     },
     {
-     "name": "Break-of-bulk point",
-     "tier": "medium"
+     "main": "Break-of-bulk point",
+     "p": 0.033
     },
     {
-     "name": "Bulk-gaining industry",
-     "tier": "medium"
+     "main": "Bulk-gaining industry",
+     "p": 0.029
     },
     {
-     "name": "Bulk-reducing industry",
-     "tier": "medium"
+     "main": "Bulk-reducing industry",
+     "p": 0.026
     },
     {
-     "name": "Site factors",
-     "tier": "medium"
+     "main": "Site factors",
+     "p": 0.023
     },
     {
-     "name": "Situation factors",
-     "tier": "niche"
+     "main": "Situation factors",
+     "p": 0.0021
     },
     {
-     "name": "Deglomeration",
-     "tier": "niche"
+     "main": "Deglomeration",
+     "p": 0.0018
     },
     {
-     "name": "Just-in-time delivery",
-     "tier": "niche"
+     "main": "Just-in-time delivery",
+     "p": 0.0016
     },
     {
-     "name": "Footloose industry",
-     "tier": "niche"
+     "main": "Footloose industry",
+     "p": 0.0014
     },
     {
-     "name": "Outsourcing",
-     "tier": "niche"
+     "main": "Outsourcing",
+     "p": 0.0012
     },
     {
-     "name": "Offshoring",
-     "tier": "niche"
+     "main": "Offshoring",
+     "p": 0.001
     },
     {
-     "name": "Special economic zone",
-     "tier": "niche"
+     "main": "Special economic zone",
+     "p": 0.00089
     },
     {
-     "name": "Export processing zone",
-     "tier": "niche"
+     "main": "Export processing zone",
+     "p": 0.00078
     },
     {
-     "name": "Maquiladora",
-     "tier": "niche"
+     "main": "Maquiladora",
+     "p": 0.00067
     },
     {
-     "name": "Growth pole",
-     "tier": "niche"
+     "main": "Growth pole",
+     "p": 0.00059
     },
     {
-     "name": "Labor-intensive industry",
-     "tier": "niche"
+     "main": "Labor-intensive industry",
+     "p": 0.00051
     },
     {
-     "name": "Capital-intensive industry",
-     "tier": "niche"
+     "main": "Capital-intensive industry",
+     "p": 0.00044
     },
     {
-     "name": "Fordism",
-     "tier": "niche"
+     "main": "Fordism",
+     "p": 0.00039
     },
     {
-     "name": "Post-Fordism",
-     "tier": "niche"
+     "main": "Post-Fordism",
+     "p": 0.00034
     },
     {
-     "name": "Tax incentives",
-     "tier": "niche"
+     "main": "Tax incentives",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -3597,103 +3597,103 @@
    "topic": "Industry",
    "answers": [
     {
-     "name": "Globalization",
-     "tier": "broad"
+     "main": "Globalization",
+     "p": 0.17
     },
     {
-     "name": "Outsourcing",
-     "tier": "broad"
+     "main": "Outsourcing",
+     "p": 0.15
     },
     {
-     "name": "Multinational corporation",
-     "tier": "broad",
+     "main": "Multinational corporation",
      "aliases": [
       "transnational corporation"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Free trade",
-     "tier": "broad"
+     "main": "Free trade",
+     "p": 0.11
     },
     {
-     "name": "Internet",
-     "tier": "broad"
+     "main": "Internet",
+     "p": 0.094
     },
     {
-     "name": "Offshoring",
-     "tier": "medium"
+     "main": "Offshoring",
+     "p": 0.041
     },
     {
-     "name": "Deindustrialization",
-     "tier": "medium"
+     "main": "Deindustrialization",
+     "p": 0.037
     },
     {
-     "name": "Time-space compression",
-     "tier": "medium"
+     "main": "Time-space compression",
+     "p": 0.033
     },
     {
-     "name": "Comparative advantage",
-     "tier": "medium"
+     "main": "Comparative advantage",
+     "p": 0.029
     },
     {
-     "name": "Complementarity",
-     "tier": "medium"
+     "main": "Complementarity",
+     "p": 0.026
     },
     {
-     "name": "Global supply chain",
-     "tier": "medium"
+     "main": "Global supply chain",
+     "p": 0.023
     },
     {
-     "name": "Neoliberalism",
-     "tier": "niche"
+     "main": "Neoliberalism",
+     "p": 0.0021
     },
     {
-     "name": "Commodity chain",
-     "tier": "niche"
+     "main": "Commodity chain",
+     "p": 0.0018
     },
     {
-     "name": "New international division of labor",
-     "tier": "niche"
+     "main": "New international division of labor",
+     "p": 0.0016
     },
     {
-     "name": "Containerization",
-     "tier": "niche"
+     "main": "Containerization",
+     "p": 0.0014
     },
     {
-     "name": "Special economic zones",
-     "tier": "niche"
+     "main": "Special economic zones",
+     "p": 0.0012
     },
     {
-     "name": "Maquiladoras",
-     "tier": "niche"
+     "main": "Maquiladoras",
+     "p": 0.001
     },
     {
-     "name": "Fair trade",
-     "tier": "niche"
+     "main": "Fair trade",
+     "p": 0.00089
     },
     {
-     "name": "Ecotourism",
-     "tier": "niche"
+     "main": "Ecotourism",
+     "p": 0.00078
     },
     {
-     "name": "McDonaldization",
-     "tier": "niche"
+     "main": "McDonaldization",
+     "p": 0.00068
     },
     {
-     "name": "Global cities",
-     "tier": "niche"
+     "main": "Global cities",
+     "p": 0.00059
     },
     {
-     "name": "Glocalization",
-     "tier": "niche"
+     "main": "Glocalization",
+     "p": 0.00051
     },
     {
-     "name": "Footloose industry",
-     "tier": "niche"
+     "main": "Footloose industry",
+     "p": 0.00044
     },
     {
-     "name": "Trade bloc",
-     "tier": "niche"
+     "main": "Trade bloc",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -3707,92 +3707,92 @@
    "topic": "Cities",
    "answers": [
     {
-     "name": "Jobs",
-     "tier": "broad"
+     "main": "Jobs",
+     "p": 0.18
     },
     {
-     "name": "Industrialization",
-     "tier": "broad"
+     "main": "Industrialization",
+     "p": 0.15
     },
     {
-     "name": "Overcrowding",
-     "tier": "broad"
+     "main": "Overcrowding",
+     "p": 0.13
     },
     {
-     "name": "Pollution",
-     "tier": "broad"
+     "main": "Pollution",
+     "p": 0.11
     },
     {
-     "name": "Traffic",
-     "tier": "broad"
+     "main": "Traffic",
+     "p": 0.096
     },
     {
-     "name": "Rural-to-urban migration",
-     "tier": "medium"
+     "main": "Rural-to-urban migration",
+     "p": 0.042
     },
     {
-     "name": "Slums",
-     "tier": "medium"
+     "main": "Slums",
+     "p": 0.038
     },
     {
-     "name": "Squatter settlements",
-     "tier": "medium"
+     "main": "Squatter settlements",
+     "p": 0.034
     },
     {
-     "name": "Urban heat island",
-     "tier": "medium"
+     "main": "Urban heat island",
+     "p": 0.03
     },
     {
-     "name": "Housing shortage",
-     "tier": "medium"
+     "main": "Housing shortage",
+     "p": 0.027
     },
     {
-     "name": "Informal sector growth",
-     "tier": "niche"
+     "main": "Informal sector growth",
+     "p": 0.0021
     },
     {
-     "name": "Infrastructure strain",
-     "tier": "niche"
+     "main": "Infrastructure strain",
+     "p": 0.0018
     },
     {
-     "name": "Suburbanization",
-     "tier": "niche"
+     "main": "Suburbanization",
+     "p": 0.0016
     },
     {
-     "name": "Primate city growth",
-     "tier": "niche"
+     "main": "Primate city growth",
+     "p": 0.0014
     },
     {
-     "name": "Urban sprawl",
-     "tier": "niche"
+     "main": "Urban sprawl",
+     "p": 0.0012
     },
     {
-     "name": "Counterurbanization",
-     "tier": "niche"
+     "main": "Counterurbanization",
+     "p": 0.0011
     },
     {
-     "name": "Food deserts",
-     "tier": "niche"
+     "main": "Food deserts",
+     "p": 0.00092
     },
     {
-     "name": "Gentrification",
-     "tier": "niche"
+     "main": "Gentrification",
+     "p": 0.0008
     },
     {
-     "name": "Overurbanization",
-     "tier": "niche"
+     "main": "Overurbanization",
+     "p": 0.00069
     },
     {
-     "name": "Urban growth boundaries",
-     "tier": "niche"
+     "main": "Urban growth boundaries",
+     "p": 0.0006
     },
     {
-     "name": "Public transit expansion",
-     "tier": "niche"
+     "main": "Public transit expansion",
+     "p": 0.00053
     },
     {
-     "name": "Sanitation problems",
-     "tier": "niche"
+     "main": "Sanitation problems",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -3806,100 +3806,100 @@
    "topic": "Sustainability",
    "answers": [
     {
-     "name": "Climate change",
-     "tier": "broad"
+     "main": "Climate change",
+     "p": 0.17
     },
     {
-     "name": "Deforestation",
-     "tier": "broad"
+     "main": "Deforestation",
+     "p": 0.15
     },
     {
-     "name": "Pollution",
-     "tier": "broad"
+     "main": "Pollution",
+     "p": 0.13
     },
     {
-     "name": "Desertification",
-     "tier": "broad"
+     "main": "Desertification",
+     "p": 0.11
     },
     {
-     "name": "Water scarcity",
-     "tier": "broad"
+     "main": "Water scarcity",
+     "p": 0.094
     },
     {
-     "name": "Soil erosion",
-     "tier": "medium"
+     "main": "Soil erosion",
+     "p": 0.041
     },
     {
-     "name": "Overfishing",
-     "tier": "medium"
+     "main": "Overfishing",
+     "p": 0.037
     },
     {
-     "name": "Urban sprawl",
-     "tier": "medium"
+     "main": "Urban sprawl",
+     "p": 0.033
     },
     {
-     "name": "Ecological footprint",
-     "tier": "medium"
+     "main": "Ecological footprint",
+     "p": 0.029
     },
     {
-     "name": "Renewable energy",
-     "tier": "medium"
+     "main": "Renewable energy",
+     "p": 0.026
     },
     {
-     "name": "Salinization",
-     "tier": "medium"
+     "main": "Salinization",
+     "p": 0.023
     },
     {
-     "name": "Sustainable development goals",
-     "tier": "niche"
+     "main": "Sustainable development goals",
+     "p": 0.0021
     },
     {
-     "name": "Environmental justice",
-     "tier": "niche"
+     "main": "Environmental justice",
+     "p": 0.0018
     },
     {
-     "name": "Carrying capacity",
-     "tier": "niche"
+     "main": "Carrying capacity",
+     "p": 0.0016
     },
     {
-     "name": "Conservation",
-     "tier": "niche"
+     "main": "Conservation",
+     "p": 0.0014
     },
     {
-     "name": "Preservation",
-     "tier": "niche"
+     "main": "Preservation",
+     "p": 0.0012
     },
     {
-     "name": "Smart growth",
-     "tier": "niche"
+     "main": "Smart growth",
+     "p": 0.001
     },
     {
-     "name": "Food miles",
-     "tier": "niche"
+     "main": "Food miles",
+     "p": 0.00089
     },
     {
-     "name": "Biodiversity loss",
-     "tier": "niche"
+     "main": "Biodiversity loss",
+     "p": 0.00078
     },
     {
-     "name": "Wetland loss",
-     "tier": "niche"
+     "main": "Wetland loss",
+     "p": 0.00068
     },
     {
-     "name": "Aral Sea",
-     "tier": "niche"
+     "main": "Aral Sea",
+     "p": 0.00059
     },
     {
-     "name": "Green Revolution impacts",
-     "tier": "niche"
+     "main": "Green Revolution impacts",
+     "p": 0.00051
     },
     {
-     "name": "Electronic waste export",
-     "tier": "niche"
+     "main": "Electronic waste export",
+     "p": 0.00044
     },
     {
-     "name": "Tragedy of the commons",
-     "tier": "niche"
+     "main": "Tragedy of the commons",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -3913,102 +3913,102 @@
    "topic": "Development",
    "answers": [
     {
-     "name": "Education",
-     "tier": "broad"
+     "main": "Education",
+     "p": 0.19
     },
     {
-     "name": "Employment",
-     "tier": "broad"
+     "main": "Employment",
+     "p": 0.17
     },
     {
-     "name": "Voting rights",
-     "tier": "broad"
+     "main": "Voting rights",
+     "p": 0.14
     },
     {
-     "name": "Birth control",
-     "tier": "broad",
+     "main": "Birth control",
      "aliases": [
       "contraception"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Microloans",
-     "tier": "medium",
+     "main": "Microloans",
      "aliases": [
       "microcredit"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Gender gap",
-     "tier": "medium"
+     "main": "Gender gap",
+     "p": 0.041
     },
     {
-     "name": "Literacy",
-     "tier": "medium"
+     "main": "Literacy",
+     "p": 0.037
     },
     {
-     "name": "Maternal mortality",
-     "tier": "medium"
+     "main": "Maternal mortality",
+     "p": 0.033
     },
     {
-     "name": "Gender Inequality Index",
-     "tier": "medium"
+     "main": "Gender Inequality Index",
+     "p": 0.029
     },
     {
-     "name": "Political representation",
-     "tier": "medium"
+     "main": "Political representation",
+     "p": 0.026
     },
     {
-     "name": "Gender empowerment",
-     "tier": "niche"
+     "main": "Gender empowerment",
+     "p": 0.0023
     },
     {
-     "name": "Female labor force participation",
-     "tier": "niche"
+     "main": "Female labor force participation",
+     "p": 0.002
     },
     {
-     "name": "Grameen Bank",
-     "tier": "niche"
+     "main": "Grameen Bank",
+     "p": 0.0018
     },
     {
-     "name": "Muhammad Yunus",
-     "tier": "niche"
+     "main": "Muhammad Yunus",
+     "p": 0.0015
     },
     {
-     "name": "Sex-selective abortion",
-     "tier": "niche"
+     "main": "Sex-selective abortion",
+     "p": 0.0013
     },
     {
-     "name": "Dowry",
-     "tier": "niche"
+     "main": "Dowry",
+     "p": 0.0012
     },
     {
-     "name": "Child marriage",
-     "tier": "niche"
+     "main": "Child marriage",
+     "p": 0.001
     },
     {
-     "name": "Women in parliament",
-     "tier": "niche"
+     "main": "Women in parliament",
+     "p": 0.00087
     },
     {
-     "name": "Informal economy",
-     "tier": "niche"
+     "main": "Informal economy",
+     "p": 0.00076
     },
     {
-     "name": "Glass ceiling",
-     "tier": "niche"
+     "main": "Glass ceiling",
+     "p": 0.00066
     },
     {
-     "name": "Pay gap",
-     "tier": "niche"
+     "main": "Pay gap",
+     "p": 0.00057
     },
     {
-     "name": "Property rights",
-     "tier": "niche"
+     "main": "Property rights",
+     "p": 0.0005
     },
     {
-     "name": "Feminization of poverty",
-     "tier": "niche"
+     "main": "Feminization of poverty",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -4022,99 +4022,99 @@
    "topic": "Political Geography",
    "answers": [
     {
-     "name": "Israeli-Palestinian conflict",
-     "tier": "broad"
+     "main": "Israeli-Palestinian conflict",
+     "p": 0.19
     },
     {
-     "name": "Northern Ireland",
-     "tier": "broad",
+     "main": "Northern Ireland",
      "aliases": [
       "The Troubles"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Rwandan genocide",
-     "tier": "broad"
+     "main": "Rwandan genocide",
+     "p": 0.14
     },
     {
-     "name": "Kashmir conflict",
-     "tier": "broad"
+     "main": "Kashmir conflict",
+     "p": 0.12
     },
     {
-     "name": "Bosnian War",
-     "tier": "medium"
+     "main": "Bosnian War",
+     "p": 0.046
     },
     {
-     "name": "Sri Lankan Civil War",
-     "tier": "medium"
+     "main": "Sri Lankan Civil War",
+     "p": 0.041
     },
     {
-     "name": "Darfur",
-     "tier": "medium"
+     "main": "Darfur",
+     "p": 0.037
     },
     {
-     "name": "Rohingya crisis",
-     "tier": "medium"
+     "main": "Rohingya crisis",
+     "p": 0.033
     },
     {
-     "name": "Kurdish conflict",
-     "tier": "medium"
+     "main": "Kurdish conflict",
+     "p": 0.029
     },
     {
-     "name": "Cyprus dispute",
-     "tier": "medium"
+     "main": "Cyprus dispute",
+     "p": 0.026
     },
     {
-     "name": "Partition of India",
-     "tier": "niche"
+     "main": "Partition of India",
+     "p": 0.0023
     },
     {
-     "name": "Biafran War",
-     "tier": "niche"
+     "main": "Biafran War",
+     "p": 0.002
     },
     {
-     "name": "Nagorno-Karabakh",
-     "tier": "niche"
+     "main": "Nagorno-Karabakh",
+     "p": 0.0018
     },
     {
-     "name": "Chechen wars",
-     "tier": "niche"
+     "main": "Chechen wars",
+     "p": 0.0015
     },
     {
-     "name": "Tibet",
-     "tier": "niche"
+     "main": "Tibet",
+     "p": 0.0013
     },
     {
-     "name": "Xinjiang",
-     "tier": "niche"
+     "main": "Xinjiang",
+     "p": 0.0012
     },
     {
-     "name": "South Sudan independence",
-     "tier": "niche"
+     "main": "South Sudan independence",
+     "p": 0.001
     },
     {
-     "name": "Ethnic cleansing",
-     "tier": "niche"
+     "main": "Ethnic cleansing",
+     "p": 0.00087
     },
     {
-     "name": "Balkanization",
-     "tier": "niche"
+     "main": "Balkanization",
+     "p": 0.00076
     },
     {
-     "name": "Basque separatism",
-     "tier": "niche"
+     "main": "Basque separatism",
+     "p": 0.00066
     },
     {
-     "name": "Yugoslav wars",
-     "tier": "niche"
+     "main": "Yugoslav wars",
+     "p": 0.00057
     },
     {
-     "name": "Lebanese Civil War",
-     "tier": "niche"
+     "main": "Lebanese Civil War",
+     "p": 0.0005
     },
     {
-     "name": "Kosovo",
-     "tier": "niche"
+     "main": "Kosovo",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -4128,83 +4128,83 @@
    "topic": "Population",
    "answers": [
     {
-     "name": "Overpopulation",
-     "tier": "broad"
+     "main": "Overpopulation",
+     "p": 0.21
     },
     {
-     "name": "Aging population",
-     "tier": "broad"
+     "main": "Aging population",
+     "p": 0.18
     },
     {
-     "name": "Low birth rate",
-     "tier": "broad"
+     "main": "Low birth rate",
+     "p": 0.15
     },
     {
-     "name": "Food shortages",
-     "tier": "broad"
+     "main": "Food shortages",
+     "p": 0.13
     },
     {
-     "name": "China's one-child policy",
-     "tier": "medium",
+     "main": "China's one-child policy",
      "aliases": [
       "one-child policy"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Pro-natalist policy",
-     "tier": "medium"
+     "main": "Pro-natalist policy",
+     "p": 0.044
     },
     {
-     "name": "Anti-natalist policy",
-     "tier": "medium"
+     "main": "Anti-natalist policy",
+     "p": 0.039
     },
     {
-     "name": "Immigration policy",
-     "tier": "medium"
+     "main": "Immigration policy",
+     "p": 0.035
     },
     {
-     "name": "India's sterilization campaigns",
-     "tier": "niche"
+     "main": "India's sterilization campaigns",
+     "p": 0.0025
     },
     {
-     "name": "Singapore's Stop at Two",
-     "tier": "niche"
+     "main": "Singapore's Stop at Two",
+     "p": 0.0022
     },
     {
-     "name": "Russia's maternity capital",
-     "tier": "niche"
+     "main": "Russia's maternity capital",
+     "p": 0.0019
     },
     {
-     "name": "France's family allowances",
-     "tier": "niche"
+     "main": "France's family allowances",
+     "p": 0.0016
     },
     {
-     "name": "Japan's aging crisis",
-     "tier": "niche"
+     "main": "Japan's aging crisis",
+     "p": 0.0014
     },
     {
-     "name": "Sweden's parental leave",
-     "tier": "niche"
+     "main": "Sweden's parental leave",
+     "p": 0.0012
     },
     {
-     "name": "Iran's family planning",
-     "tier": "niche"
+     "main": "Iran's family planning",
+     "p": 0.0011
     },
     {
-     "name": "Romania's Decree 770",
-     "tier": "niche"
+     "main": "Romania's Decree 770",
+     "p": 0.00093
     },
     {
-     "name": "Eugenic policy",
-     "tier": "niche"
+     "main": "Eugenic policy",
+     "p": 0.00081
     },
     {
-     "name": "Replacement-level fertility",
-     "tier": "niche"
+     "main": "Replacement-level fertility",
+     "p": 0.00071
     },
     {
-     "name": "Dependency ratio",
-     "tier": "niche"
+     "main": "Dependency ratio",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -4218,80 +4218,80 @@
    "topic": "Agriculture",
    "answers": [
     {
-     "name": "Clustered settlement",
-     "tier": "broad"
+     "main": "Clustered settlement",
+     "p": 0.23
     },
     {
-     "name": "Dispersed settlement",
-     "tier": "broad"
+     "main": "Dispersed settlement",
+     "p": 0.2
     },
     {
-     "name": "Linear settlement",
-     "tier": "broad"
+     "main": "Linear settlement",
+     "p": 0.17
     },
     {
-     "name": "Township and range",
-     "tier": "medium"
+     "main": "Township and range",
+     "p": 0.056
     },
     {
-     "name": "Metes and bounds",
-     "tier": "medium"
+     "main": "Metes and bounds",
+     "p": 0.05
     },
     {
-     "name": "Long-lot system",
-     "tier": "medium"
+     "main": "Long-lot system",
+     "p": 0.044
     },
     {
-     "name": "Village",
-     "tier": "medium"
+     "main": "Village",
+     "p": 0.04
     },
     {
-     "name": "Hamlet",
-     "tier": "medium"
+     "main": "Hamlet",
+     "p": 0.035
     },
     {
-     "name": "Circular village",
-     "tier": "niche"
+     "main": "Circular village",
+     "p": 0.0028
     },
     {
-     "name": "Grid pattern",
-     "tier": "niche"
+     "main": "Grid pattern",
+     "p": 0.0024
     },
     {
-     "name": "Primogeniture",
-     "tier": "niche"
+     "main": "Primogeniture",
+     "p": 0.0021
     },
     {
-     "name": "Enclosure",
-     "tier": "niche"
+     "main": "Enclosure",
+     "p": 0.0018
     },
     {
-     "name": "Plantation layout",
-     "tier": "niche"
+     "main": "Plantation layout",
+     "p": 0.0016
     },
     {
-     "name": "Strip farms",
-     "tier": "niche"
+     "main": "Strip farms",
+     "p": 0.0014
     },
     {
-     "name": "French long lots",
-     "tier": "niche"
+     "main": "French long lots",
+     "p": 0.0012
     },
     {
-     "name": "Spanish land grants",
-     "tier": "niche"
+     "main": "Spanish land grants",
+     "p": 0.0011
     },
     {
-     "name": "Dispersed farmsteads",
-     "tier": "niche"
+     "main": "Dispersed farmsteads",
+     "p": 0.00092
     },
     {
-     "name": "Nucleated village",
-     "tier": "niche"
+     "main": "Nucleated village",
+     "p": 0.0008
     },
     {
-     "name": "Street village",
-     "tier": "niche"
+     "main": "Street village",
+     "p": 0.0007
     }
    ],
    "decoys": [
@@ -4305,96 +4305,96 @@
    "topic": "Culture",
    "answers": [
     {
-     "name": "Climate",
-     "tier": "broad"
+     "main": "Climate",
+     "p": 0.18
     },
     {
-     "name": "Religion",
-     "tier": "broad"
+     "main": "Religion",
+     "p": 0.15
     },
     {
-     "name": "Tradition",
-     "tier": "broad"
+     "main": "Tradition",
+     "p": 0.13
     },
     {
-     "name": "Local ingredients",
-     "tier": "broad"
+     "main": "Local ingredients",
+     "p": 0.11
     },
     {
-     "name": "Geography",
-     "tier": "broad"
+     "main": "Geography",
+     "p": 0.096
     },
     {
-     "name": "Taboos",
-     "tier": "medium"
+     "main": "Taboos",
+     "p": 0.042
     },
     {
-     "name": "Environment",
-     "tier": "medium"
+     "main": "Environment",
+     "p": 0.038
     },
     {
-     "name": "Ethnicity",
-     "tier": "medium"
+     "main": "Ethnicity",
+     "p": 0.034
     },
     {
-     "name": "Migration",
-     "tier": "medium"
+     "main": "Migration",
+     "p": 0.03
     },
     {
-     "name": "Isolation",
-     "tier": "medium"
+     "main": "Isolation",
+     "p": 0.027
     },
     {
-     "name": "Terroir",
-     "tier": "niche"
+     "main": "Terroir",
+     "p": 0.0021
     },
     {
-     "name": "Diffusion of popular culture",
-     "tier": "niche"
+     "main": "Diffusion of popular culture",
+     "p": 0.0018
     },
     {
-     "name": "Halal",
-     "tier": "niche"
+     "main": "Halal",
+     "p": 0.0016
     },
     {
-     "name": "Kosher",
-     "tier": "niche"
+     "main": "Kosher",
+     "p": 0.0014
     },
     {
-     "name": "Vegetarianism in Hinduism",
-     "tier": "niche"
+     "main": "Vegetarianism in Hinduism",
+     "p": 0.0012
     },
     {
-     "name": "Pork taboo",
-     "tier": "niche"
+     "main": "Pork taboo",
+     "p": 0.0011
     },
     {
-     "name": "Beef taboo",
-     "tier": "niche"
+     "main": "Beef taboo",
+     "p": 0.00092
     },
     {
-     "name": "Folk housing",
-     "tier": "niche"
+     "main": "Folk housing",
+     "p": 0.0008
     },
     {
-     "name": "Cultural ecology",
-     "tier": "niche"
+     "main": "Cultural ecology",
+     "p": 0.00069
     },
     {
-     "name": "Environmental determinism",
-     "tier": "niche"
+     "main": "Environmental determinism",
+     "p": 0.0006
     },
     {
-     "name": "Possibilism",
-     "tier": "niche"
+     "main": "Possibilism",
+     "p": 0.00053
     },
     {
-     "name": "Local food movement",
-     "tier": "niche"
+     "main": "Local food movement",
+     "p": 0.00046
     },
     {
-     "name": "Slow food",
-     "tier": "niche"
+     "main": "Slow food",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -4408,76 +4408,76 @@
    "topic": "Thinking Geographically",
    "answers": [
     {
-     "name": "Environmental determinism",
-     "tier": "broad"
+     "main": "Environmental determinism",
+     "p": 0.21
     },
     {
-     "name": "Possibilism",
-     "tier": "broad"
+     "main": "Possibilism",
+     "p": 0.18
     },
     {
-     "name": "Cultural ecology",
-     "tier": "broad"
+     "main": "Cultural ecology",
+     "p": 0.15
     },
     {
-     "name": "Human-environment interaction",
-     "tier": "broad"
+     "main": "Human-environment interaction",
+     "p": 0.13
     },
     {
-     "name": "Sustainability",
-     "tier": "medium"
+     "main": "Sustainability",
+     "p": 0.05
     },
     {
-     "name": "Carrying capacity",
-     "tier": "medium"
+     "main": "Carrying capacity",
+     "p": 0.044
     },
     {
-     "name": "Ecological footprint",
-     "tier": "medium"
+     "main": "Ecological footprint",
+     "p": 0.039
     },
     {
-     "name": "Adaptation",
-     "tier": "medium"
+     "main": "Adaptation",
+     "p": 0.035
     },
     {
-     "name": "Political ecology",
-     "tier": "niche"
+     "main": "Political ecology",
+     "p": 0.0025
     },
     {
-     "name": "Anthropocene",
-     "tier": "niche"
+     "main": "Anthropocene",
+     "p": 0.0022
     },
     {
-     "name": "Tragedy of the commons",
-     "tier": "niche"
+     "main": "Tragedy of the commons",
+     "p": 0.0019
     },
     {
-     "name": "Neo-Malthusianism",
-     "tier": "niche"
+     "main": "Neo-Malthusianism",
+     "p": 0.0016
     },
     {
-     "name": "Boserup thesis",
-     "tier": "niche"
+     "main": "Boserup thesis",
+     "p": 0.0014
     },
     {
-     "name": "Environmental justice",
-     "tier": "niche"
+     "main": "Environmental justice",
+     "p": 0.0012
     },
     {
-     "name": "Cultural landscape",
-     "tier": "niche"
+     "main": "Cultural landscape",
+     "p": 0.0011
     },
     {
-     "name": "Geographic determinism",
-     "tier": "niche"
+     "main": "Geographic determinism",
+     "p": 0.00093
     },
     {
-     "name": "Resilience",
-     "tier": "niche"
+     "main": "Resilience",
+     "p": 0.00081
     },
     {
-     "name": "Natural hazards research",
-     "tier": "niche"
+     "main": "Natural hazards research",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -4491,88 +4491,88 @@
    "topic": "Political Geography",
    "answers": [
     {
-     "name": "Ethnic separatism",
-     "tier": "broad"
+     "main": "Ethnic separatism",
+     "p": 0.2
     },
     {
-     "name": "Independence movements",
-     "tier": "broad"
+     "main": "Independence movements",
+     "p": 0.17
     },
     {
-     "name": "Economic differences",
-     "tier": "broad"
+     "main": "Economic differences",
+     "p": 0.15
     },
     {
-     "name": "Language differences",
-     "tier": "broad"
+     "main": "Language differences",
+     "p": 0.13
     },
     {
-     "name": "Physical geography isolation",
-     "tier": "medium"
+     "main": "Physical geography isolation",
+     "p": 0.048
     },
     {
-     "name": "Religious differences",
-     "tier": "medium"
+     "main": "Religious differences",
+     "p": 0.042
     },
     {
-     "name": "Terrorism",
-     "tier": "medium"
+     "main": "Terrorism",
+     "p": 0.038
     },
     {
-     "name": "Regional autonomy",
-     "tier": "medium"
+     "main": "Regional autonomy",
+     "p": 0.034
     },
     {
-     "name": "Federalism",
-     "tier": "medium"
+     "main": "Federalism",
+     "p": 0.03
     },
     {
-     "name": "Scotland's parliament",
-     "tier": "niche"
+     "main": "Scotland's parliament",
+     "p": 0.0024
     },
     {
-     "name": "Catalonia referendum",
-     "tier": "niche"
+     "main": "Catalonia referendum",
+     "p": 0.0021
     },
     {
-     "name": "Quebec referendums",
-     "tier": "niche"
+     "main": "Quebec referendums",
+     "p": 0.0018
     },
     {
-     "name": "Breakup of Yugoslavia",
-     "tier": "niche"
+     "main": "Breakup of Yugoslavia",
+     "p": 0.0016
     },
     {
-     "name": "Breakup of the Soviet Union",
-     "tier": "niche"
+     "main": "Breakup of the Soviet Union",
+     "p": 0.0014
     },
     {
-     "name": "Brexit",
-     "tier": "niche"
+     "main": "Brexit",
+     "p": 0.0012
     },
     {
-     "name": "Spatial separation",
-     "tier": "niche"
+     "main": "Spatial separation",
+     "p": 0.001
     },
     {
-     "name": "Balkanization",
-     "tier": "niche"
+     "main": "Balkanization",
+     "p": 0.0009
     },
     {
-     "name": "Irredentism",
-     "tier": "niche"
+     "main": "Irredentism",
+     "p": 0.00078
     },
     {
-     "name": "Northern League in Italy",
-     "tier": "niche"
+     "main": "Northern League in Italy",
+     "p": 0.00068
     },
     {
-     "name": "Flemish nationalism",
-     "tier": "niche"
+     "main": "Flemish nationalism",
+     "p": 0.00059
     },
     {
-     "name": "South Sudan secession",
-     "tier": "niche"
+     "main": "South Sudan secession",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -4586,87 +4586,87 @@
    "topic": "Cities",
    "answers": [
     {
-     "name": "Favelas",
-     "tier": "broad",
+     "main": "Favelas",
      "aliases": [
       "slums"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Spine",
-     "tier": "broad"
+     "main": "Spine",
+     "p": 0.17
     },
     {
-     "name": "Plaza",
-     "tier": "broad"
+     "main": "Plaza",
+     "p": 0.15
     },
     {
-     "name": "Market",
-     "tier": "broad"
+     "main": "Market",
+     "p": 0.13
     },
     {
-     "name": "Zone of maturity",
-     "tier": "medium"
+     "main": "Zone of maturity",
+     "p": 0.048
     },
     {
-     "name": "Zone of in situ accretion",
-     "tier": "medium"
+     "main": "Zone of in situ accretion",
+     "p": 0.043
     },
     {
-     "name": "Disamenity zone",
-     "tier": "medium"
+     "main": "Disamenity zone",
+     "p": 0.038
     },
     {
-     "name": "Elite residential sector",
-     "tier": "medium"
+     "main": "Elite residential sector",
+     "p": 0.034
     },
     {
-     "name": "Port zone",
-     "tier": "medium"
+     "main": "Port zone",
+     "p": 0.03
     },
     {
-     "name": "Periférico",
-     "tier": "niche"
+     "main": "Periférico",
+     "p": 0.0024
     },
     {
-     "name": "Zone of peripheral squatter settlements",
-     "tier": "niche"
+     "main": "Zone of peripheral squatter settlements",
+     "p": 0.0021
     },
     {
-     "name": "Colonial core",
-     "tier": "niche"
+     "main": "Colonial core",
+     "p": 0.0018
     },
     {
-     "name": "Western commercial zone",
-     "tier": "niche"
+     "main": "Western commercial zone",
+     "p": 0.0016
     },
     {
-     "name": "Chinese commercial zone",
-     "tier": "niche"
+     "main": "Chinese commercial zone",
+     "p": 0.0014
     },
     {
-     "name": "Alien commercial zone",
-     "tier": "niche"
+     "main": "Alien commercial zone",
+     "p": 0.0012
     },
     {
-     "name": "Mixed land use zone",
-     "tier": "niche"
+     "main": "Mixed land use zone",
+     "p": 0.001
     },
     {
-     "name": "Government zone",
-     "tier": "niche"
+     "main": "Government zone",
+     "p": 0.0009
     },
     {
-     "name": "Market gardening zone",
-     "tier": "niche"
+     "main": "Market gardening zone",
+     "p": 0.00078
     },
     {
-     "name": "New industrial estate",
-     "tier": "niche"
+     "main": "New industrial estate",
+     "p": 0.00068
     },
     {
-     "name": "Suburbs zone",
-     "tier": "niche"
+     "main": "Suburbs zone",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -4680,96 +4680,96 @@
    "topic": "Cities",
    "answers": [
     {
-     "name": "Public transit",
-     "tier": "broad"
+     "main": "Public transit",
+     "p": 0.18
     },
     {
-     "name": "Subway",
-     "tier": "broad"
+     "main": "Subway",
+     "p": 0.15
     },
     {
-     "name": "Highways",
-     "tier": "broad"
+     "main": "Highways",
+     "p": 0.13
     },
     {
-     "name": "Bus",
-     "tier": "broad"
+     "main": "Bus",
+     "p": 0.11
     },
     {
-     "name": "Light rail",
-     "tier": "broad"
+     "main": "Light rail",
+     "p": 0.096
     },
     {
-     "name": "Transit-oriented development",
-     "tier": "medium"
+     "main": "Transit-oriented development",
+     "p": 0.042
     },
     {
-     "name": "Commuting",
-     "tier": "medium"
+     "main": "Commuting",
+     "p": 0.038
     },
     {
-     "name": "Interstate highway system",
-     "tier": "medium"
+     "main": "Interstate highway system",
+     "p": 0.034
     },
     {
-     "name": "Walkability",
-     "tier": "medium"
+     "main": "Walkability",
+     "p": 0.03
     },
     {
-     "name": "Bike lanes",
-     "tier": "medium"
+     "main": "Bike lanes",
+     "p": 0.027
     },
     {
-     "name": "Hub-and-spoke",
-     "tier": "niche"
+     "main": "Hub-and-spoke",
+     "p": 0.0021
     },
     {
-     "name": "Ring road",
-     "tier": "niche"
+     "main": "Ring road",
+     "p": 0.0018
     },
     {
-     "name": "Beltway",
-     "tier": "niche"
+     "main": "Beltway",
+     "p": 0.0016
     },
     {
-     "name": "Congestion pricing",
-     "tier": "niche"
+     "main": "Congestion pricing",
+     "p": 0.0014
     },
     {
-     "name": "Park and ride",
-     "tier": "niche"
+     "main": "Park and ride",
+     "p": 0.0012
     },
     {
-     "name": "Food deserts",
-     "tier": "niche"
+     "main": "Food deserts",
+     "p": 0.0011
     },
     {
-     "name": "Sanitation",
-     "tier": "niche"
+     "main": "Sanitation",
+     "p": 0.00092
     },
     {
-     "name": "Infrastructure deficit",
-     "tier": "niche"
+     "main": "Infrastructure deficit",
+     "p": 0.0008
     },
     {
-     "name": "Streetcar suburbs",
-     "tier": "niche"
+     "main": "Streetcar suburbs",
+     "p": 0.00069
     },
     {
-     "name": "Automobile suburbs",
-     "tier": "niche"
+     "main": "Automobile suburbs",
+     "p": 0.0006
     },
     {
-     "name": "Tram",
-     "tier": "niche"
+     "main": "Tram",
+     "p": 0.00053
     },
     {
-     "name": "Bus rapid transit",
-     "tier": "niche"
+     "main": "Bus rapid transit",
+     "p": 0.00046
     },
     {
-     "name": "Complete streets",
-     "tier": "niche"
+     "main": "Complete streets",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -4783,108 +4783,108 @@
    "topic": "Population",
    "answers": [
     {
-     "name": "Bangladesh",
-     "tier": "broad"
+     "main": "Bangladesh",
+     "p": 0.16
     },
     {
-     "name": "Singapore",
-     "tier": "broad"
+     "main": "Singapore",
+     "p": 0.13
     },
     {
-     "name": "Monaco",
-     "tier": "broad"
+     "main": "Monaco",
+     "p": 0.12
     },
     {
-     "name": "Mongolia",
-     "tier": "broad"
+     "main": "Mongolia",
+     "p": 0.1
     },
     {
-     "name": "Australia",
-     "tier": "broad"
+     "main": "Australia",
+     "p": 0.086
     },
     {
-     "name": "Canada",
-     "tier": "broad"
+     "main": "Canada",
+     "p": 0.074
     },
     {
-     "name": "Netherlands",
-     "tier": "medium"
+     "main": "Netherlands",
+     "p": 0.038
     },
     {
-     "name": "South Korea",
-     "tier": "medium"
+     "main": "South Korea",
+     "p": 0.033
     },
     {
-     "name": "India",
-     "tier": "medium"
+     "main": "India",
+     "p": 0.03
     },
     {
-     "name": "Japan",
-     "tier": "medium"
+     "main": "Japan",
+     "p": 0.026
     },
     {
-     "name": "Iceland",
-     "tier": "medium"
+     "main": "Iceland",
+     "p": 0.024
     },
     {
-     "name": "Namibia",
-     "tier": "medium"
+     "main": "Namibia",
+     "p": 0.021
     },
     {
-     "name": "Bahrain",
-     "tier": "niche"
+     "main": "Bahrain",
+     "p": 0.0019
     },
     {
-     "name": "Malta",
-     "tier": "niche"
+     "main": "Malta",
+     "p": 0.0016
     },
     {
-     "name": "Taiwan",
-     "tier": "niche"
+     "main": "Taiwan",
+     "p": 0.0014
     },
     {
-     "name": "Rwanda",
-     "tier": "niche"
+     "main": "Rwanda",
+     "p": 0.0012
     },
     {
-     "name": "Libya",
-     "tier": "niche"
+     "main": "Libya",
+     "p": 0.0011
     },
     {
-     "name": "Mauritania",
-     "tier": "niche"
+     "main": "Mauritania",
+     "p": 0.00094
     },
     {
-     "name": "Botswana",
-     "tier": "niche"
+     "main": "Botswana",
+     "p": 0.00081
     },
     {
-     "name": "Guyana",
-     "tier": "niche"
+     "main": "Guyana",
+     "p": 0.00071
     },
     {
-     "name": "Suriname",
-     "tier": "niche"
+     "main": "Suriname",
+     "p": 0.00062
     },
     {
-     "name": "Kazakhstan",
-     "tier": "niche"
+     "main": "Kazakhstan",
+     "p": 0.00054
     },
     {
-     "name": "Vatican City",
-     "tier": "niche"
+     "main": "Vatican City",
+     "p": 0.00047
     },
     {
-     "name": "Hong Kong",
-     "tier": "niche"
+     "main": "Hong Kong",
+     "p": 0.00041
     },
     {
-     "name": "Macau",
-     "tier": "niche"
+     "main": "Macau",
+     "p": 0.00035
     },
     {
-     "name": "Greenland",
-     "tier": "niche"
+     "main": "Greenland",
+     "p": 0.00031
     }
    ],
    "decoys": [
@@ -4898,76 +4898,76 @@
    "topic": "Thinking Geographically",
    "answers": [
     {
-     "name": "Local",
-     "tier": "broad"
+     "main": "Local",
+     "p": 0.21
     },
     {
-     "name": "Regional",
-     "tier": "broad"
+     "main": "Regional",
+     "p": 0.18
     },
     {
-     "name": "National",
-     "tier": "broad"
+     "main": "National",
+     "p": 0.15
     },
     {
-     "name": "Global",
-     "tier": "broad"
+     "main": "Global",
+     "p": 0.13
     },
     {
-     "name": "Small scale",
-     "tier": "medium"
+     "main": "Small scale",
+     "p": 0.05
     },
     {
-     "name": "Large scale",
-     "tier": "medium"
+     "main": "Large scale",
+     "p": 0.044
     },
     {
-     "name": "Cartographic scale",
-     "tier": "medium"
+     "main": "Cartographic scale",
+     "p": 0.039
     },
     {
-     "name": "Scale of analysis",
-     "tier": "medium"
+     "main": "Scale of analysis",
+     "p": 0.035
     },
     {
-     "name": "Representative fraction",
-     "tier": "niche"
+     "main": "Representative fraction",
+     "p": 0.0025
     },
     {
-     "name": "Verbal scale",
-     "tier": "niche"
+     "main": "Verbal scale",
+     "p": 0.0022
     },
     {
-     "name": "Graphic scale",
-     "tier": "niche"
+     "main": "Graphic scale",
+     "p": 0.0019
     },
     {
-     "name": "Continental scale",
-     "tier": "niche"
+     "main": "Continental scale",
+     "p": 0.0016
     },
     {
-     "name": "City scale",
-     "tier": "niche"
+     "main": "City scale",
+     "p": 0.0014
     },
     {
-     "name": "Household scale",
-     "tier": "niche"
+     "main": "Household scale",
+     "p": 0.0012
     },
     {
-     "name": "Neighborhood scale",
-     "tier": "niche"
+     "main": "Neighborhood scale",
+     "p": 0.0011
     },
     {
-     "name": "Glocal",
-     "tier": "niche"
+     "main": "Glocal",
+     "p": 0.00093
     },
     {
-     "name": "Supranational scale",
-     "tier": "niche"
+     "main": "Supranational scale",
+     "p": 0.00081
     },
     {
-     "name": "State scale",
-     "tier": "niche"
+     "main": "State scale",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -4981,100 +4981,100 @@
    "topic": "Culture",
    "answers": [
     {
-     "name": "Sacred space",
-     "tier": "broad"
+     "main": "Sacred space",
+     "p": 0.19
     },
     {
-     "name": "Pilgrimage",
-     "tier": "broad"
+     "main": "Pilgrimage",
+     "p": 0.17
     },
     {
-     "name": "Holy city",
-     "tier": "broad"
+     "main": "Holy city",
+     "p": 0.14
     },
     {
-     "name": "Temple",
-     "tier": "broad"
+     "main": "Temple",
+     "p": 0.12
     },
     {
-     "name": "Mecca",
-     "tier": "medium"
+     "main": "Mecca",
+     "p": 0.046
     },
     {
-     "name": "Jerusalem",
-     "tier": "medium"
+     "main": "Jerusalem",
+     "p": 0.041
     },
     {
-     "name": "Ganges River",
-     "tier": "medium"
+     "main": "Ganges River",
+     "p": 0.037
     },
     {
-     "name": "Vatican",
-     "tier": "medium"
+     "main": "Vatican",
+     "p": 0.033
     },
     {
-     "name": "Missionary",
-     "tier": "medium"
+     "main": "Missionary",
+     "p": 0.029
     },
     {
-     "name": "Diffusion of religion",
-     "tier": "medium"
+     "main": "Diffusion of religion",
+     "p": 0.026
     },
     {
-     "name": "Hajj",
-     "tier": "niche"
+     "main": "Hajj",
+     "p": 0.0023
     },
     {
-     "name": "Varanasi",
-     "tier": "niche"
+     "main": "Varanasi",
+     "p": 0.002
     },
     {
-     "name": "Bodh Gaya",
-     "tier": "niche"
+     "main": "Bodh Gaya",
+     "p": 0.0017
     },
     {
-     "name": "Lumbini",
-     "tier": "niche"
+     "main": "Lumbini",
+     "p": 0.0015
     },
     {
-     "name": "Amritsar",
-     "tier": "niche"
+     "main": "Amritsar",
+     "p": 0.0013
     },
     {
-     "name": "Golden Temple",
-     "tier": "niche"
+     "main": "Golden Temple",
+     "p": 0.0012
     },
     {
-     "name": "Western Wall",
-     "tier": "niche"
+     "main": "Western Wall",
+     "p": 0.001
     },
     {
-     "name": "Dome of the Rock",
-     "tier": "niche"
+     "main": "Dome of the Rock",
+     "p": 0.00087
     },
     {
-     "name": "Lourdes",
-     "tier": "niche"
+     "main": "Lourdes",
+     "p": 0.00076
     },
     {
-     "name": "Santiago de Compostela",
-     "tier": "niche"
+     "main": "Santiago de Compostela",
+     "p": 0.00066
     },
     {
-     "name": "Mount Kailash",
-     "tier": "niche"
+     "main": "Mount Kailash",
+     "p": 0.00057
     },
     {
-     "name": "Ise Grand Shrine",
-     "tier": "niche"
+     "main": "Ise Grand Shrine",
+     "p": 0.0005
     },
     {
-     "name": "Religious toponyms",
-     "tier": "niche"
+     "main": "Religious toponyms",
+     "p": 0.00043
     },
     {
-     "name": "Secularization",
-     "tier": "niche"
+     "main": "Secularization",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -5088,96 +5088,96 @@
    "topic": "Industry",
    "answers": [
     {
-     "name": "Tariff",
-     "tier": "broad"
+     "main": "Tariff",
+     "p": 0.17
     },
     {
-     "name": "Free trade",
-     "tier": "broad"
+     "main": "Free trade",
+     "p": 0.15
     },
     {
-     "name": "Import",
-     "tier": "broad"
+     "main": "Import",
+     "p": 0.13
     },
     {
-     "name": "Export",
-     "tier": "broad"
+     "main": "Export",
+     "p": 0.11
     },
     {
-     "name": "Trade agreement",
-     "tier": "broad"
+     "main": "Trade agreement",
+     "p": 0.094
     },
     {
-     "name": "USMCA",
-     "tier": "medium"
+     "main": "USMCA",
+     "p": 0.041
     },
     {
-     "name": "NAFTA",
-     "tier": "medium"
+     "main": "NAFTA",
+     "p": 0.037
     },
     {
-     "name": "European Union",
-     "tier": "medium"
+     "main": "European Union",
+     "p": 0.033
     },
     {
-     "name": "WTO",
-     "tier": "medium"
+     "main": "WTO",
+     "p": 0.029
     },
     {
-     "name": "Trade deficit",
-     "tier": "medium"
+     "main": "Trade deficit",
+     "p": 0.026
     },
     {
-     "name": "Quota",
-     "tier": "medium"
+     "main": "Quota",
+     "p": 0.023
     },
     {
-     "name": "Mercosur",
-     "tier": "niche"
+     "main": "Mercosur",
+     "p": 0.0021
     },
     {
-     "name": "ASEAN Free Trade Area",
-     "tier": "niche"
+     "main": "ASEAN Free Trade Area",
+     "p": 0.0018
     },
     {
-     "name": "CPTPP",
-     "tier": "niche"
+     "main": "CPTPP",
+     "p": 0.0016
     },
     {
-     "name": "Embargo",
-     "tier": "niche"
+     "main": "Embargo",
+     "p": 0.0014
     },
     {
-     "name": "Subsidy",
-     "tier": "niche"
+     "main": "Subsidy",
+     "p": 0.0012
     },
     {
-     "name": "Comparative advantage",
-     "tier": "niche"
+     "main": "Comparative advantage",
+     "p": 0.001
     },
     {
-     "name": "Absolute advantage",
-     "tier": "niche"
+     "main": "Absolute advantage",
+     "p": 0.00089
     },
     {
-     "name": "Protectionism",
-     "tier": "niche"
+     "main": "Protectionism",
+     "p": 0.00078
     },
     {
-     "name": "Trade surplus",
-     "tier": "niche"
+     "main": "Trade surplus",
+     "p": 0.00068
     },
     {
-     "name": "Trade bloc",
-     "tier": "niche"
+     "main": "Trade bloc",
+     "p": 0.00059
     },
     {
-     "name": "Most favored nation",
-     "tier": "niche"
+     "main": "Most favored nation",
+     "p": 0.00051
     },
     {
-     "name": "Belt and Road Initiative",
-     "tier": "niche"
+     "main": "Belt and Road Initiative",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -5191,136 +5191,136 @@
    "topic": "Thinking Geographically",
    "answers": [
     {
-     "name": "Johann Heinrich von Thünen",
-     "tier": "broad",
+     "main": "Johann Heinrich von Thünen",
      "aliases": [
       "von Thünen"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Walter Christaller",
-     "tier": "broad",
+     "main": "Walter Christaller",
      "aliases": [
       "Christaller"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Thomas Malthus",
-     "tier": "broad",
+     "main": "Thomas Malthus",
      "aliases": [
       "Malthus"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "W.W. Rostow",
-     "tier": "broad",
+     "main": "W.W. Rostow",
      "aliases": [
       "Rostow"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Ernest Burgess",
-     "tier": "medium",
+     "main": "Ernest Burgess",
      "aliases": [
       "Burgess"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Homer Hoyt",
-     "tier": "medium",
+     "main": "Homer Hoyt",
      "aliases": [
       "Hoyt"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Immanuel Wallerstein",
-     "tier": "medium",
+     "main": "Immanuel Wallerstein",
      "aliases": [
       "Wallerstein"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Alfred Weber",
-     "tier": "medium",
+     "main": "Alfred Weber",
      "aliases": [
       "Weber"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Carl Sauer",
-     "tier": "medium",
+     "main": "Carl Sauer",
      "aliases": [
       "Sauer"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Halford Mackinder",
-     "tier": "medium",
+     "main": "Halford Mackinder",
      "aliases": [
       "Mackinder"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Ernst Ravenstein",
-     "tier": "niche",
+     "main": "Ernst Ravenstein",
      "aliases": [
       "Ravenstein"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Ester Boserup",
-     "tier": "niche",
+     "main": "Ester Boserup",
      "aliases": [
       "Boserup"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Chauncy Harris",
-     "tier": "niche"
+     "main": "Chauncy Harris",
+     "p": 0.0017
     },
     {
-     "name": "Edward Ullman",
-     "tier": "niche"
+     "main": "Edward Ullman",
+     "p": 0.0015
     },
     {
-     "name": "Nicholas Spykman",
-     "tier": "niche"
+     "main": "Nicholas Spykman",
+     "p": 0.0013
     },
     {
-     "name": "Friedrich Ratzel",
-     "tier": "niche"
+     "main": "Friedrich Ratzel",
+     "p": 0.0012
     },
     {
-     "name": "George Zipf",
-     "tier": "niche"
+     "main": "George Zipf",
+     "p": 0.001
     },
     {
-     "name": "Mark Jefferson",
-     "tier": "niche"
+     "main": "Mark Jefferson",
+     "p": 0.00087
     },
     {
-     "name": "Wilbur Zelinsky",
-     "tier": "niche"
+     "main": "Wilbur Zelinsky",
+     "p": 0.00076
     },
     {
-     "name": "Yi-Fu Tuan",
-     "tier": "niche"
+     "main": "Yi-Fu Tuan",
+     "p": 0.00066
     },
     {
-     "name": "Doreen Massey",
-     "tier": "niche"
+     "main": "Doreen Massey",
+     "p": 0.00057
     },
     {
-     "name": "David Harvey",
-     "tier": "niche"
+     "main": "David Harvey",
+     "p": 0.0005
     },
     {
-     "name": "Ellsworth Huntington",
-     "tier": "niche"
+     "main": "Ellsworth Huntington",
+     "p": 0.00043
     },
     {
-     "name": "Paul Vidal de la Blache",
-     "tier": "niche"
+     "main": "Paul Vidal de la Blache",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -5334,103 +5334,103 @@
    "topic": "Culture",
    "answers": [
     {
-     "name": "McDonald's",
-     "tier": "broad"
+     "main": "McDonald's",
+     "p": 0.17
     },
     {
-     "name": "K-pop",
-     "tier": "broad"
+     "main": "K-pop",
+     "p": 0.15
     },
     {
-     "name": "Hollywood movies",
-     "tier": "broad"
+     "main": "Hollywood movies",
+     "p": 0.13
     },
     {
-     "name": "English language",
-     "tier": "broad"
+     "main": "English language",
+     "p": 0.11
     },
     {
-     "name": "Soccer",
-     "tier": "broad",
+     "main": "Soccer",
      "aliases": [
       "football"
-     ]
+     ],
+     "p": 0.094
     },
     {
-     "name": "Coca-Cola",
-     "tier": "medium"
+     "main": "Coca-Cola",
+     "p": 0.041
     },
     {
-     "name": "Starbucks",
-     "tier": "medium"
+     "main": "Starbucks",
+     "p": 0.037
     },
     {
-     "name": "Anime",
-     "tier": "medium"
+     "main": "Anime",
+     "p": 0.033
     },
     {
-     "name": "Hip-hop",
-     "tier": "medium"
+     "main": "Hip-hop",
+     "p": 0.029
     },
     {
-     "name": "Yoga",
-     "tier": "medium"
+     "main": "Yoga",
+     "p": 0.026
     },
     {
-     "name": "Social media",
-     "tier": "medium"
+     "main": "Social media",
+     "p": 0.023
     },
     {
-     "name": "Bollywood",
-     "tier": "niche"
+     "main": "Bollywood",
+     "p": 0.0021
     },
     {
-     "name": "Sushi abroad",
-     "tier": "niche"
+     "main": "Sushi abroad",
+     "p": 0.0018
     },
     {
-     "name": "Halloween abroad",
-     "tier": "niche"
+     "main": "Halloween abroad",
+     "p": 0.0016
     },
     {
-     "name": "Telenovelas",
-     "tier": "niche"
+     "main": "Telenovelas",
+     "p": 0.0014
     },
     {
-     "name": "Reggaeton",
-     "tier": "niche"
+     "main": "Reggaeton",
+     "p": 0.0012
     },
     {
-     "name": "Afrobeats",
-     "tier": "niche"
+     "main": "Afrobeats",
+     "p": 0.001
     },
     {
-     "name": "Chinese New Year abroad",
-     "tier": "niche"
+     "main": "Chinese New Year abroad",
+     "p": 0.00089
     },
     {
-     "name": "Pizza",
-     "tier": "niche"
+     "main": "Pizza",
+     "p": 0.00078
     },
     {
-     "name": "Jeans",
-     "tier": "niche"
+     "main": "Jeans",
+     "p": 0.00068
     },
     {
-     "name": "Disney",
-     "tier": "niche"
+     "main": "Disney",
+     "p": 0.00059
     },
     {
-     "name": "Tacos",
-     "tier": "niche"
+     "main": "Tacos",
+     "p": 0.00051
     },
     {
-     "name": "Video games",
-     "tier": "niche"
+     "main": "Video games",
+     "p": 0.00044
     },
     {
-     "name": "Lingua franca",
-     "tier": "niche"
+     "main": "Lingua franca",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -5444,103 +5444,103 @@
    "topic": "Cities",
    "answers": [
     {
-     "name": "River",
-     "tier": "broad"
+     "main": "River",
+     "p": 0.17
     },
     {
-     "name": "Port",
-     "tier": "broad",
+     "main": "Port",
      "aliases": [
       "harbor"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Trade route",
-     "tier": "broad"
+     "main": "Trade route",
+     "p": 0.13
     },
     {
-     "name": "Defense",
-     "tier": "broad"
+     "main": "Defense",
+     "p": 0.11
     },
     {
-     "name": "Fresh water",
-     "tier": "broad"
+     "main": "Fresh water",
+     "p": 0.094
     },
     {
-     "name": "Hilltop",
-     "tier": "medium"
+     "main": "Hilltop",
+     "p": 0.041
     },
     {
-     "name": "Confluence of rivers",
-     "tier": "medium"
+     "main": "Confluence of rivers",
+     "p": 0.037
     },
     {
-     "name": "Natural resources",
-     "tier": "medium"
+     "main": "Natural resources",
+     "p": 0.033
     },
     {
-     "name": "Crossroads",
-     "tier": "medium"
+     "main": "Crossroads",
+     "p": 0.029
     },
     {
-     "name": "Fertile land",
-     "tier": "medium"
+     "main": "Fertile land",
+     "p": 0.026
     },
     {
-     "name": "Coast",
-     "tier": "medium"
+     "main": "Coast",
+     "p": 0.023
     },
     {
-     "name": "Break-of-bulk point",
-     "tier": "niche"
+     "main": "Break-of-bulk point",
+     "p": 0.0021
     },
     {
-     "name": "Fall line",
-     "tier": "niche"
+     "main": "Fall line",
+     "p": 0.0018
     },
     {
-     "name": "Mountain pass",
-     "tier": "niche"
+     "main": "Mountain pass",
+     "p": 0.0016
     },
     {
-     "name": "Oasis",
-     "tier": "niche"
+     "main": "Oasis",
+     "p": 0.0014
     },
     {
-     "name": "Railroad junction",
-     "tier": "niche"
+     "main": "Railroad junction",
+     "p": 0.0012
     },
     {
-     "name": "Island",
-     "tier": "niche"
+     "main": "Island",
+     "p": 0.001
     },
     {
-     "name": "Peninsula",
-     "tier": "niche"
+     "main": "Peninsula",
+     "p": 0.00089
     },
     {
-     "name": "Bay",
-     "tier": "niche"
+     "main": "Bay",
+     "p": 0.00078
     },
     {
-     "name": "Strait",
-     "tier": "niche"
+     "main": "Strait",
+     "p": 0.00068
     },
     {
-     "name": "Isthmus",
-     "tier": "niche"
+     "main": "Isthmus",
+     "p": 0.00059
     },
     {
-     "name": "Government decision",
-     "tier": "niche"
+     "main": "Government decision",
+     "p": 0.00051
     },
     {
-     "name": "Colonial port",
-     "tier": "niche"
+     "main": "Colonial port",
+     "p": 0.00044
     },
     {
-     "name": "Head of navigation",
-     "tier": "niche"
+     "main": "Head of navigation",
+     "p": 0.00039
     }
    ],
    "decoys": [

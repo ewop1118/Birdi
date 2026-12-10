@@ -1,6 +1,6 @@
 # Birdi
 
-Birdi is a retro sports-arcade study game with five sports: Football, Basketball, Baseball, Soccer and Golf. You pick General Knowledge or a school class, get a prompt, name an answer, and your play gains more ground the more niche your answer is. It runs as plain HTML, CSS and JavaScript, so you can host it on GitHub Pages with no build step.
+Birdi is a retro sports-arcade study game with five sports: Football, Basketball, Baseball, Soccer and Golf. You pick General Knowledge or a school class, get a prompt, name an answer, and your play gains more ground the fewer players would give that answer. It runs as plain HTML, CSS and JavaScript, so you can host it on GitHub Pages with no build step.
 
 ## Files
 
@@ -12,7 +12,10 @@ css/themes.css      page colours for each theme (CSS variables)
 js/storage.js       localStorage wrapper (try/catch) and date helpers
 js/audio.js         chiptune sound effects (Web Audio)
 js/themes.js        theme definitions: Retro (the default) and Snow Bowl
-js/data.js          subject/question loading, answer matching, suggestions, daily and practice decks
+js/config.js        every tunable number: odds blend, points, tier cutoffs, grace window, typo rules
+js/match.js         answer checking (normalising, plurals, typos, aliases, last names, numbers)
+js/odds.js          odds-based scoring: p → points → Common / Solid / Rare / Legendary
+js/data.js          subject/question loading, suggestions, daily and practice decks, answer counts
 js/game.js          the 5 sports' rules and the Game class
 js/badges.js        badges and lifetime stats
 js/skins.js         the 15 skin tones for your player (edit this one list)
@@ -21,6 +24,11 @@ js/home.js          the landing page's rotating pixel stadiums
 js/ui.js            screens, setup, input, results, profile, trophies
 data/subjects.json  General Knowledge plus every category and class (the one config file)
 data/questions/     one question bank per class, e.g. biology.json, plus general.json
+data/answer-stats.json  real answer counts blended into the odds (empty until you merge some in)
+tests/match.test.js     answer-checker tests: node tests/match.test.js
+tools/estimate-odds.js  fills in "p" for new answers from a rough hint
+tools/simulate-odds.js  dev only: 10,000 fake players, prints how often each tier comes up
+tools/merge-stats.js    adds exported answer counts into data/answer-stats.json
 ```
 
 ## Run it locally
@@ -63,23 +71,48 @@ Add an object to the `questions` array of a class file, e.g. `data/questions/bio
   "prompt": "Name a planet or dwarf planet.",
   "topic": "Astronomy",
   "answers": [
-    { "name": "Mars", "tier": "broad" },
-    { "name": "Neptune", "tier": "medium" },
-    { "name": "Haumea", "tier": "niche", "aliases": ["haumea dwarf planet"] }
+    { "main": "Mars", "p": 0.3 },
+    { "main": "Neptune", "p": 0.06 },
+    { "main": "Haumea", "aliases": ["haumea dwarf planet"], "p": 0.004 }
   ],
   "decoys": ["Pluto's moon"]
 }
 ```
 
 - `topic` is the unit shown on the prompt card.
-- `tier`:
-  - `broad` is an answer most people would say;
-  - `medium` is a solid answer;
-  - `niche` is a deep cut.
-- Aim for 15 or more answers per prompt, with a few in each tier.
-- `aliases` are other accepted spellings. Case, accents and punctuation are ignored, and close typos trigger the "Did you mean" chip.
+- `main` is the answer as shown. `aliases` are other accepted spellings (nicknames, abbreviations, other names).
+- `p` is the estimated share of players who'd give this answer: about 0.30 for the most common, 0.01 for obscure, 0.001 or less for real deep cuts. Don't want to guess numbers? Write `"tier": "broad"`, `"medium"` or `"niche"` instead of `p`, then run `node tools/estimate-odds.js`. It fills in `p` for you.
+- Aim for 15 or more answers per prompt, from common to rare.
+- `"people": true` on a question makes a last name alone count (e.g. "Lincoln"). Prompts that mention presidents, scientists, authors and so on get this automatically. `"people": false` turns it off.
 - `decoys` (optional, per question or for the whole file) are believable wrong answers. After 3 letters, up to 3 spelling suggestions appear, drawn from the question's answers and decoys plus other questions on the same `topic`, sorted only by how closely they match. So a suggestion never gives away whether it's right or how rare it is. More decoys make the suggestions harder to read into.
 - Adding or changing questions changes the daily shuffle for that class from that day on.
+- The existing `p` values were estimated from the old broad/medium/niche tiers and each answer's place in its list, so treat them as a first guess. Real counts (below) correct them over time.
+
+## Answer checking
+
+`js/match.js` decides whether a typed answer counts. It ignores capitals, accents, punctuation, extra spaces and a leading "the/a/an", and it accepts:
+
+- plurals and singulars (cells/cell, mitochondria/mitochondrion, teeth/tooth);
+- typos: none for 1–3 letters, one for 4–7 letters, two for 8 or more (a typo is an added, missing, wrong or swapped letter). A typo is not accepted when the typing is just as close to another known term from the subject, such as Iran for Iraq or Austria for Australia, or when two answers are equally close. Numbers must match exactly;
+- shared short forms, listed in `GROUPS` in `js/match.js`: USA/US/United States/America, UK/Britain, FDR, JFK, MLK, WWII, H2O/water, CO2, DNA and more. Add a group there to apply it to every question;
+- names without middle initials or Jr. (Franklin Roosevelt), and a last name alone on people prompts when no other answer shares it ("Lincoln" works; "Roosevelt" doesn't if both Roosevelts are answers);
+- numbers as digits or words (twenty-one = 21, fifth = 5th, World War II = World War 2).
+
+Run the tests after changing it: `node tests/match.test.js`.
+
+**Wrong-answer log.** Every wrong answer is saved on the device with its question id, the typed text and the date. Open **Settings → Answer log**, or go to the site with `#admin` at the end of the address, to see the list, download it as CSV, or clear it. Use it to find right answers that were marked wrong, and add them as `aliases`.
+
+## Scoring
+
+Each accepted answer is scored from its odds, with every number set in `js/config.js`:
+
+- `p = (timesGiven + estimate × 20) / (totalPlays + 20)`: the estimate from the question file, blended with real counts from `data/answer-stats.json` (20 is `blendWeight`).
+- `points = round(100 × min(1, log10(1/p) / 2.5))` (2.5 is `pointsDivisor`).
+- Tiers: **Common** above 0.10, **Solid** up to 0.10, **Rare** up to 0.03, **Legendary** up to 0.005. Legendary also needs at least 50 real plays of the question (`legendaryMinPlays`); until then such answers score as Rare.
+- Football yards and golf distance scale with points. Basketball, baseball and soccer use the tier (Common 1 pt / single / short pass, up to Rare and Legendary 3 pts / home run / goal). Only Legendary gets the big LEGENDARY SHOT! celebration.
+- `node tools/simulate-odds.js` plays 10,000 fake players through every question and prints how often each tier comes up (now: Common ≈67%, Solid ≈24%, Rare ≈8%, Legendary ≈1.6% once enough plays exist).
+
+**Real counts.** GitHub Pages has no server, so answer counts are kept on each device. To use them, export them from **Settings → Answer log → Export answer counts**, then run `node tools/merge-stats.js birdi-answer-counts-*.json`. That adds them to `data/answer-stats.json`; commit that file. Merge each export only once.
 
 ## Add a badge
 
@@ -91,7 +124,7 @@ Add an entry to the `BADGES` array at the top of `js/badges.js`:
 ```
 
 - `test(stats, game, ctx)` runs after every finished game. Return `true` to unlock the badge.
-- `stats` holds lifetime totals: `games`, `wins`, `tds`, `ans.niche`, `sports`, `areas` (by category name, or General Knowledge), `subj` (by class). See `record()` in the same file, and add a counter there if you need a new one.
+- `stats` holds lifetime totals: `games`, `wins`, `tds`, `ans` (answers by tier: `broad` = Common, `medium` = Solid, `niche` = Rare, `legend` = Legendary, `inc` = miss), `sports`, `areas` (by category name, or General Knowledge), `subj` (by class). See `record()` in the same file, and add a counter there if you need a new one.
 - `game` is the game that just finished: its `sport`, `plays`, `result` and `s` (sport state).
 - `ctx` holds streaks (`longest`), `dailyToday` and `themeId`.
 - `tier` is one of `bronze`, `silver` or `gold`.

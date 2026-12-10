@@ -6,104 +6,104 @@
    "topic": "History and Approaches",
    "answers": [
     {
-     "name": "Behaviorism",
-     "tier": "broad"
+     "main": "Behaviorism",
+     "p": 0.19
     },
     {
-     "name": "Psychoanalysis",
-     "tier": "broad",
+     "main": "Psychoanalysis",
      "aliases": [
       "psychodynamic"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Cognitive psychology",
-     "tier": "broad",
+     "main": "Cognitive psychology",
      "aliases": [
       "cognitive"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Humanistic psychology",
-     "tier": "broad",
+     "main": "Humanistic psychology",
      "aliases": [
       "humanistic"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Biological perspective",
-     "tier": "medium",
+     "main": "Biological perspective",
      "aliases": [
       "biopsychology"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Evolutionary psychology",
-     "tier": "medium"
+     "main": "Evolutionary psychology",
+     "p": 0.041
     },
     {
-     "name": "Sociocultural perspective",
-     "tier": "medium"
+     "main": "Sociocultural perspective",
+     "p": 0.037
     },
     {
-     "name": "Structuralism",
-     "tier": "medium"
+     "main": "Structuralism",
+     "p": 0.033
     },
     {
-     "name": "Functionalism",
-     "tier": "medium"
+     "main": "Functionalism",
+     "p": 0.029
     },
     {
-     "name": "Gestalt psychology",
-     "tier": "medium"
+     "main": "Gestalt psychology",
+     "p": 0.026
     },
     {
-     "name": "Biopsychosocial approach",
-     "tier": "niche"
+     "main": "Biopsychosocial approach",
+     "p": 0.0023
     },
     {
-     "name": "Positive psychology",
-     "tier": "niche"
+     "main": "Positive psychology",
+     "p": 0.002
     },
     {
-     "name": "Neuroscience perspective",
-     "tier": "niche"
+     "main": "Neuroscience perspective",
+     "p": 0.0018
     },
     {
-     "name": "Eclectic approach",
-     "tier": "niche"
+     "main": "Eclectic approach",
+     "p": 0.0015
     },
     {
-     "name": "Introspection",
-     "tier": "niche"
+     "main": "Introspection",
+     "p": 0.0013
     },
     {
-     "name": "Cognitive neuroscience",
-     "tier": "niche"
+     "main": "Cognitive neuroscience",
+     "p": 0.0012
     },
     {
-     "name": "Behavioral genetics",
-     "tier": "niche"
+     "main": "Behavioral genetics",
+     "p": 0.001
     },
     {
-     "name": "Social learning theory",
-     "tier": "niche"
+     "main": "Social learning theory",
+     "p": 0.00087
     },
     {
-     "name": "Constructivism",
-     "tier": "niche"
+     "main": "Constructivism",
+     "p": 0.00076
     },
     {
-     "name": "Existential psychology",
-     "tier": "niche"
+     "main": "Existential psychology",
+     "p": 0.00066
     },
     {
-     "name": "Psychology of religion",
-     "tier": "niche"
+     "main": "Psychology of religion",
+     "p": 0.00057
     },
     {
-     "name": "Cross-cultural psychology",
-     "tier": "niche"
+     "main": "Cross-cultural psychology",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -117,194 +117,194 @@
    "topic": "History and Approaches",
    "answers": [
     {
-     "name": "Sigmund Freud",
-     "tier": "broad",
+     "main": "Sigmund Freud",
      "aliases": [
       "Freud"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "B.F. Skinner",
-     "tier": "broad",
+     "main": "B.F. Skinner",
      "aliases": [
       "Skinner"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Ivan Pavlov",
-     "tier": "broad",
+     "main": "Ivan Pavlov",
      "aliases": [
       "Pavlov"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Jean Piaget",
-     "tier": "broad",
+     "main": "Jean Piaget",
      "aliases": [
       "Piaget"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Carl Rogers",
-     "tier": "medium",
+     "main": "Carl Rogers",
      "aliases": [
       "Rogers"
-     ]
+     ],
+     "p": 0.045
     },
     {
-     "name": "Abraham Maslow",
-     "tier": "medium",
+     "main": "Abraham Maslow",
      "aliases": [
       "Maslow"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Albert Bandura",
-     "tier": "medium",
+     "main": "Albert Bandura",
      "aliases": [
       "Bandura"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "William James",
-     "tier": "medium"
+     "main": "William James",
+     "p": 0.032
     },
     {
-     "name": "Wilhelm Wundt",
-     "tier": "medium",
+     "main": "Wilhelm Wundt",
      "aliases": [
       "Wundt"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "John B. Watson",
-     "tier": "medium",
+     "main": "John B. Watson",
      "aliases": [
       "Watson"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Erik Erikson",
-     "tier": "medium",
+     "main": "Erik Erikson",
      "aliases": [
       "Erikson"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Mary Ainsworth",
-     "tier": "niche",
+     "main": "Mary Ainsworth",
      "aliases": [
       "Ainsworth"
-     ]
+     ],
+     "p": 0.0022
     },
     {
-     "name": "Harry Harlow",
-     "tier": "niche",
+     "main": "Harry Harlow",
      "aliases": [
       "Harlow"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Stanley Milgram",
-     "tier": "niche",
+     "main": "Stanley Milgram",
      "aliases": [
       "Milgram"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Philip Zimbardo",
-     "tier": "niche",
+     "main": "Philip Zimbardo",
      "aliases": [
       "Zimbardo"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Solomon Asch",
-     "tier": "niche",
+     "main": "Solomon Asch",
      "aliases": [
       "Asch"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Lev Vygotsky",
-     "tier": "niche",
+     "main": "Lev Vygotsky",
      "aliases": [
       "Vygotsky"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Elizabeth Loftus",
-     "tier": "niche",
+     "main": "Elizabeth Loftus",
      "aliases": [
       "Loftus"
-     ]
+     ],
+     "p": 0.00098
     },
     {
-     "name": "Carl Jung",
-     "tier": "niche",
+     "main": "Carl Jung",
      "aliases": [
       "Jung"
-     ]
+     ],
+     "p": 0.00085
     },
     {
-     "name": "Alfred Adler",
-     "tier": "niche",
+     "main": "Alfred Adler",
      "aliases": [
       "Adler"
-     ]
+     ],
+     "p": 0.00074
     },
     {
-     "name": "Karen Horney",
-     "tier": "niche",
+     "main": "Karen Horney",
      "aliases": [
       "Horney"
-     ]
+     ],
+     "p": 0.00064
     },
     {
-     "name": "Mary Whiton Calkins",
-     "tier": "niche",
+     "main": "Mary Whiton Calkins",
      "aliases": [
       "Calkins"
-     ]
+     ],
+     "p": 0.00056
     },
     {
-     "name": "Margaret Floy Washburn",
-     "tier": "niche"
+     "main": "Margaret Floy Washburn",
+     "p": 0.00049
     },
     {
-     "name": "Leon Festinger",
-     "tier": "niche",
+     "main": "Leon Festinger",
      "aliases": [
       "Festinger"
-     ]
+     ],
+     "p": 0.00042
     },
     {
-     "name": "Daniel Kahneman",
-     "tier": "niche",
+     "main": "Daniel Kahneman",
      "aliases": [
       "Kahneman"
-     ]
+     ],
+     "p": 0.00037
     },
     {
-     "name": "Noam Chomsky",
-     "tier": "niche",
+     "main": "Noam Chomsky",
      "aliases": [
       "Chomsky"
-     ]
+     ],
+     "p": 0.00032
     },
     {
-     "name": "Lawrence Kohlberg",
-     "tier": "niche",
+     "main": "Lawrence Kohlberg",
      "aliases": [
       "Kohlberg"
-     ]
+     ],
+     "p": 0.00028
     },
     {
-     "name": "Hermann Ebbinghaus",
-     "tier": "niche",
+     "main": "Hermann Ebbinghaus",
      "aliases": [
       "Ebbinghaus"
-     ]
+     ],
+     "p": 0.00024
     }
    ],
    "decoys": [
@@ -318,100 +318,100 @@
    "topic": "Research Methods",
    "answers": [
     {
-     "name": "Experiment",
-     "tier": "broad"
+     "main": "Experiment",
+     "p": 0.19
     },
     {
-     "name": "Survey",
-     "tier": "broad"
+     "main": "Survey",
+     "p": 0.17
     },
     {
-     "name": "Case study",
-     "tier": "broad"
+     "main": "Case study",
+     "p": 0.14
     },
     {
-     "name": "Observation",
-     "tier": "broad"
+     "main": "Observation",
+     "p": 0.12
     },
     {
-     "name": "Naturalistic observation",
-     "tier": "medium"
+     "main": "Naturalistic observation",
+     "p": 0.046
     },
     {
-     "name": "Correlational study",
-     "tier": "medium"
+     "main": "Correlational study",
+     "p": 0.041
     },
     {
-     "name": "Longitudinal study",
-     "tier": "medium"
+     "main": "Longitudinal study",
+     "p": 0.037
     },
     {
-     "name": "Cross-sectional study",
-     "tier": "medium"
+     "main": "Cross-sectional study",
+     "p": 0.033
     },
     {
-     "name": "Meta-analysis",
-     "tier": "medium"
+     "main": "Meta-analysis",
+     "p": 0.029
     },
     {
-     "name": "Interview",
-     "tier": "medium"
+     "main": "Interview",
+     "p": 0.026
     },
     {
-     "name": "Double-blind procedure",
-     "tier": "niche"
+     "main": "Double-blind procedure",
+     "p": 0.0023
     },
     {
-     "name": "Random assignment",
-     "tier": "niche"
+     "main": "Random assignment",
+     "p": 0.002
     },
     {
-     "name": "Random sampling",
-     "tier": "niche"
+     "main": "Random sampling",
+     "p": 0.0017
     },
     {
-     "name": "Placebo",
-     "tier": "niche"
+     "main": "Placebo",
+     "p": 0.0015
     },
     {
-     "name": "Operational definition",
-     "tier": "niche"
+     "main": "Operational definition",
+     "p": 0.0013
     },
     {
-     "name": "Quasi-experiment",
-     "tier": "niche"
+     "main": "Quasi-experiment",
+     "p": 0.0012
     },
     {
-     "name": "Twin study",
-     "tier": "niche"
+     "main": "Twin study",
+     "p": 0.001
     },
     {
-     "name": "Adoption study",
-     "tier": "niche"
+     "main": "Adoption study",
+     "p": 0.00087
     },
     {
-     "name": "Cohort-sequential study",
-     "tier": "niche"
+     "main": "Cohort-sequential study",
+     "p": 0.00076
     },
     {
-     "name": "Laboratory observation",
-     "tier": "niche"
+     "main": "Laboratory observation",
+     "p": 0.00066
     },
     {
-     "name": "Self-report",
-     "tier": "niche"
+     "main": "Self-report",
+     "p": 0.00057
     },
     {
-     "name": "Focus group",
-     "tier": "niche"
+     "main": "Focus group",
+     "p": 0.0005
     },
     {
-     "name": "Replication",
-     "tier": "niche"
+     "main": "Replication",
+     "p": 0.00043
     },
     {
-     "name": "Ethnography",
-     "tier": "niche"
+     "main": "Ethnography",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -425,108 +425,108 @@
    "topic": "Research Methods",
    "answers": [
     {
-     "name": "Hypothesis",
-     "tier": "broad"
+     "main": "Hypothesis",
+     "p": 0.17
     },
     {
-     "name": "Independent variable",
-     "tier": "broad"
+     "main": "Independent variable",
+     "p": 0.15
     },
     {
-     "name": "Dependent variable",
-     "tier": "broad"
+     "main": "Dependent variable",
+     "p": 0.13
     },
     {
-     "name": "Control group",
-     "tier": "broad"
+     "main": "Control group",
+     "p": 0.11
     },
     {
-     "name": "Experimental group",
-     "tier": "broad"
+     "main": "Experimental group",
+     "p": 0.094
     },
     {
-     "name": "Confounding variable",
-     "tier": "medium"
+     "main": "Confounding variable",
+     "p": 0.041
     },
     {
-     "name": "Placebo effect",
-     "tier": "medium"
+     "main": "Placebo effect",
+     "p": 0.037
     },
     {
-     "name": "Sample",
-     "tier": "medium"
+     "main": "Sample",
+     "p": 0.033
     },
     {
-     "name": "Population",
-     "tier": "medium"
+     "main": "Population",
+     "p": 0.029
     },
     {
-     "name": "Random assignment",
-     "tier": "medium"
+     "main": "Random assignment",
+     "p": 0.026
     },
     {
-     "name": "Operational definition",
-     "tier": "medium"
+     "main": "Operational definition",
+     "p": 0.023
     },
     {
-     "name": "Experimenter bias",
-     "tier": "niche"
+     "main": "Experimenter bias",
+     "p": 0.0021
     },
     {
-     "name": "Demand characteristics",
-     "tier": "niche"
+     "main": "Demand characteristics",
+     "p": 0.0018
     },
     {
-     "name": "Hawthorne effect",
-     "tier": "niche"
+     "main": "Hawthorne effect",
+     "p": 0.0016
     },
     {
-     "name": "Social desirability bias",
-     "tier": "niche"
+     "main": "Social desirability bias",
+     "p": 0.0014
     },
     {
-     "name": "Statistical significance",
-     "tier": "niche"
+     "main": "Statistical significance",
+     "p": 0.0012
     },
     {
-     "name": "Effect size",
-     "tier": "niche"
+     "main": "Effect size",
+     "p": 0.001
     },
     {
-     "name": "Validity",
-     "tier": "niche"
+     "main": "Validity",
+     "p": 0.00089
     },
     {
-     "name": "Reliability",
-     "tier": "niche"
+     "main": "Reliability",
+     "p": 0.00078
     },
     {
-     "name": "Informed consent",
-     "tier": "niche"
+     "main": "Informed consent",
+     "p": 0.00067
     },
     {
-     "name": "Debriefing",
-     "tier": "niche"
+     "main": "Debriefing",
+     "p": 0.00059
     },
     {
-     "name": "IRB",
-     "tier": "niche"
+     "main": "IRB",
+     "p": 0.00051
     },
     {
-     "name": "Confirmation bias",
-     "tier": "niche"
+     "main": "Confirmation bias",
+     "p": 0.00044
     },
     {
-     "name": "Hindsight bias",
-     "tier": "niche"
+     "main": "Hindsight bias",
+     "p": 0.00039
     },
     {
-     "name": "Single-blind",
-     "tier": "niche"
+     "main": "Single-blind",
+     "p": 0.00034
     },
     {
-     "name": "Double-blind",
-     "tier": "niche"
+     "main": "Double-blind",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -540,119 +540,119 @@
    "topic": "Biological Bases",
    "answers": [
     {
-     "name": "Cerebrum",
-     "tier": "broad"
+     "main": "Cerebrum",
+     "p": 0.16
     },
     {
-     "name": "Cerebellum",
-     "tier": "broad"
+     "main": "Cerebellum",
+     "p": 0.14
     },
     {
-     "name": "Brainstem",
-     "tier": "broad",
+     "main": "Brainstem",
      "aliases": [
       "brain stem"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Frontal lobe",
-     "tier": "broad"
+     "main": "Frontal lobe",
+     "p": 0.1
     },
     {
-     "name": "Hippocampus",
-     "tier": "broad"
+     "main": "Hippocampus",
+     "p": 0.09
     },
     {
-     "name": "Amygdala",
-     "tier": "medium"
+     "main": "Amygdala",
+     "p": 0.039
     },
     {
-     "name": "Hypothalamus",
-     "tier": "medium"
+     "main": "Hypothalamus",
+     "p": 0.035
     },
     {
-     "name": "Thalamus",
-     "tier": "medium"
+     "main": "Thalamus",
+     "p": 0.031
     },
     {
-     "name": "Medulla",
-     "tier": "medium"
+     "main": "Medulla",
+     "p": 0.028
     },
     {
-     "name": "Occipital lobe",
-     "tier": "medium"
+     "main": "Occipital lobe",
+     "p": 0.025
     },
     {
-     "name": "Temporal lobe",
-     "tier": "medium"
+     "main": "Temporal lobe",
+     "p": 0.022
     },
     {
-     "name": "Parietal lobe",
-     "tier": "medium"
+     "main": "Parietal lobe",
+     "p": 0.02
     },
     {
-     "name": "Corpus callosum",
-     "tier": "medium"
+     "main": "Corpus callosum",
+     "p": 0.017
     },
     {
-     "name": "Pons",
-     "tier": "niche"
+     "main": "Pons",
+     "p": 0.002
     },
     {
-     "name": "Reticular formation",
-     "tier": "niche"
+     "main": "Reticular formation",
+     "p": 0.0017
     },
     {
-     "name": "Prefrontal cortex",
-     "tier": "niche"
+     "main": "Prefrontal cortex",
+     "p": 0.0015
     },
     {
-     "name": "Motor cortex",
-     "tier": "niche"
+     "main": "Motor cortex",
+     "p": 0.0013
     },
     {
-     "name": "Somatosensory cortex",
-     "tier": "niche"
+     "main": "Somatosensory cortex",
+     "p": 0.0011
     },
     {
-     "name": "Broca's area",
-     "tier": "niche"
+     "main": "Broca's area",
+     "p": 0.00098
     },
     {
-     "name": "Wernicke's area",
-     "tier": "niche"
+     "main": "Wernicke's area",
+     "p": 0.00085
     },
     {
-     "name": "Limbic system",
-     "tier": "niche"
+     "main": "Limbic system",
+     "p": 0.00074
     },
     {
-     "name": "Basal ganglia",
-     "tier": "niche"
+     "main": "Basal ganglia",
+     "p": 0.00065
     },
     {
-     "name": "Pituitary gland",
-     "tier": "niche"
+     "main": "Pituitary gland",
+     "p": 0.00056
     },
     {
-     "name": "Pineal gland",
-     "tier": "niche"
+     "main": "Pineal gland",
+     "p": 0.00049
     },
     {
-     "name": "Cingulate cortex",
-     "tier": "niche"
+     "main": "Cingulate cortex",
+     "p": 0.00043
     },
     {
-     "name": "Nucleus accumbens",
-     "tier": "niche"
+     "main": "Nucleus accumbens",
+     "p": 0.00037
     },
     {
-     "name": "Insula",
-     "tier": "niche"
+     "main": "Insula",
+     "p": 0.00032
     },
     {
-     "name": "Association areas",
-     "tier": "niche"
+     "main": "Association areas",
+     "p": 0.00028
     }
    ],
    "decoys": [
@@ -666,103 +666,103 @@
    "topic": "Biological Bases",
    "answers": [
     {
-     "name": "Dopamine",
-     "tier": "broad"
+     "main": "Dopamine",
+     "p": 0.19
     },
     {
-     "name": "Serotonin",
-     "tier": "broad"
+     "main": "Serotonin",
+     "p": 0.16
     },
     {
-     "name": "Adrenaline",
-     "tier": "broad",
+     "main": "Adrenaline",
      "aliases": [
       "epinephrine"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Endorphins",
-     "tier": "broad"
+     "main": "Endorphins",
+     "p": 0.12
     },
     {
-     "name": "Acetylcholine",
-     "tier": "medium"
+     "main": "Acetylcholine",
+     "p": 0.045
     },
     {
-     "name": "GABA",
-     "tier": "medium"
+     "main": "GABA",
+     "p": 0.04
     },
     {
-     "name": "Glutamate",
-     "tier": "medium"
+     "main": "Glutamate",
+     "p": 0.036
     },
     {
-     "name": "Norepinephrine",
-     "tier": "medium"
+     "main": "Norepinephrine",
+     "p": 0.032
     },
     {
-     "name": "Oxytocin",
-     "tier": "medium"
+     "main": "Oxytocin",
+     "p": 0.028
     },
     {
-     "name": "Cortisol",
-     "tier": "medium"
+     "main": "Cortisol",
+     "p": 0.025
     },
     {
-     "name": "Melatonin",
-     "tier": "medium"
+     "main": "Melatonin",
+     "p": 0.022
     },
     {
-     "name": "Substance P",
-     "tier": "niche"
+     "main": "Substance P",
+     "p": 0.0023
     },
     {
-     "name": "Ghrelin",
-     "tier": "niche"
+     "main": "Ghrelin",
+     "p": 0.002
     },
     {
-     "name": "Leptin",
-     "tier": "niche"
+     "main": "Leptin",
+     "p": 0.0017
     },
     {
-     "name": "Testosterone",
-     "tier": "niche"
+     "main": "Testosterone",
+     "p": 0.0015
     },
     {
-     "name": "Estrogen",
-     "tier": "niche"
+     "main": "Estrogen",
+     "p": 0.0013
     },
     {
-     "name": "Vasopressin",
-     "tier": "niche"
+     "main": "Vasopressin",
+     "p": 0.0011
     },
     {
-     "name": "Orexin",
-     "tier": "niche"
+     "main": "Orexin",
+     "p": 0.00098
     },
     {
-     "name": "Glycine",
-     "tier": "niche"
+     "main": "Glycine",
+     "p": 0.00085
     },
     {
-     "name": "Histamine",
-     "tier": "niche"
+     "main": "Histamine",
+     "p": 0.00074
     },
     {
-     "name": "Anandamide",
-     "tier": "niche"
+     "main": "Anandamide",
+     "p": 0.00064
     },
     {
-     "name": "Adenosine",
-     "tier": "niche"
+     "main": "Adenosine",
+     "p": 0.00056
     },
     {
-     "name": "Insulin",
-     "tier": "niche"
+     "main": "Insulin",
+     "p": 0.00049
     },
     {
-     "name": "Thyroxine",
-     "tier": "niche"
+     "main": "Thyroxine",
+     "p": 0.00042
     }
    ],
    "decoys": [
@@ -776,120 +776,120 @@
    "topic": "Biological Bases",
    "answers": [
     {
-     "name": "Neuron",
-     "tier": "broad"
+     "main": "Neuron",
+     "p": 0.17
     },
     {
-     "name": "Dendrite",
-     "tier": "broad",
+     "main": "Dendrite",
      "aliases": [
       "dendrites"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Axon",
-     "tier": "broad"
+     "main": "Axon",
+     "p": 0.13
     },
     {
-     "name": "Synapse",
-     "tier": "broad"
+     "main": "Synapse",
+     "p": 0.11
     },
     {
-     "name": "Cell body",
-     "tier": "broad",
+     "main": "Cell body",
      "aliases": [
       "soma"
-     ]
+     ],
+     "p": 0.094
     },
     {
-     "name": "Myelin sheath",
-     "tier": "medium",
+     "main": "Myelin sheath",
      "aliases": [
       "myelin"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Action potential",
-     "tier": "medium"
+     "main": "Action potential",
+     "p": 0.037
     },
     {
-     "name": "Neurotransmitter",
-     "tier": "medium"
+     "main": "Neurotransmitter",
+     "p": 0.033
     },
     {
-     "name": "Terminal buttons",
-     "tier": "medium",
+     "main": "Terminal buttons",
      "aliases": [
       "axon terminals"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Resting potential",
-     "tier": "medium"
+     "main": "Resting potential",
+     "p": 0.026
     },
     {
-     "name": "Reuptake",
-     "tier": "medium"
+     "main": "Reuptake",
+     "p": 0.023
     },
     {
-     "name": "Threshold",
-     "tier": "niche"
+     "main": "Threshold",
+     "p": 0.0021
     },
     {
-     "name": "All-or-none principle",
-     "tier": "niche"
+     "main": "All-or-none principle",
+     "p": 0.0018
     },
     {
-     "name": "Refractory period",
-     "tier": "niche"
+     "main": "Refractory period",
+     "p": 0.0016
     },
     {
-     "name": "Depolarization",
-     "tier": "niche"
+     "main": "Depolarization",
+     "p": 0.0014
     },
     {
-     "name": "Synaptic cleft",
-     "tier": "niche"
+     "main": "Synaptic cleft",
+     "p": 0.0012
     },
     {
-     "name": "Receptor sites",
-     "tier": "niche"
+     "main": "Receptor sites",
+     "p": 0.001
     },
     {
-     "name": "Agonist",
-     "tier": "niche"
+     "main": "Agonist",
+     "p": 0.00089
     },
     {
-     "name": "Antagonist",
-     "tier": "niche"
+     "main": "Antagonist",
+     "p": 0.00078
     },
     {
-     "name": "Glial cells",
-     "tier": "niche"
+     "main": "Glial cells",
+     "p": 0.00067
     },
     {
-     "name": "Excitatory signal",
-     "tier": "niche"
+     "main": "Excitatory signal",
+     "p": 0.00059
     },
     {
-     "name": "Inhibitory signal",
-     "tier": "niche"
+     "main": "Inhibitory signal",
+     "p": 0.00051
     },
     {
-     "name": "Nodes of Ranvier",
-     "tier": "niche"
+     "main": "Nodes of Ranvier",
+     "p": 0.00044
     },
     {
-     "name": "Sensory neuron",
-     "tier": "niche"
+     "main": "Sensory neuron",
+     "p": 0.00039
     },
     {
-     "name": "Motor neuron",
-     "tier": "niche"
+     "main": "Motor neuron",
+     "p": 0.00034
     },
     {
-     "name": "Interneuron",
-     "tier": "niche"
+     "main": "Interneuron",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -903,86 +903,86 @@
    "topic": "Biological Bases",
    "answers": [
     {
-     "name": "MRI",
-     "tier": "broad"
+     "main": "MRI",
+     "p": 0.2
     },
     {
-     "name": "fMRI",
-     "tier": "broad"
+     "main": "fMRI",
+     "p": 0.17
     },
     {
-     "name": "EEG",
-     "tier": "broad"
+     "main": "EEG",
+     "p": 0.15
     },
     {
-     "name": "CT scan",
-     "tier": "broad",
+     "main": "CT scan",
      "aliases": [
       "CAT scan"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "PET scan",
-     "tier": "medium"
+     "main": "PET scan",
+     "p": 0.048
     },
     {
-     "name": "Lesioning",
-     "tier": "medium"
+     "main": "Lesioning",
+     "p": 0.043
     },
     {
-     "name": "Case studies of brain damage",
-     "tier": "medium"
+     "main": "Case studies of brain damage",
+     "p": 0.038
     },
     {
-     "name": "Autopsy",
-     "tier": "medium"
+     "main": "Autopsy",
+     "p": 0.034
     },
     {
-     "name": "Brain stimulation",
-     "tier": "medium"
+     "main": "Brain stimulation",
+     "p": 0.03
     },
     {
-     "name": "MEG",
-     "tier": "niche"
+     "main": "MEG",
+     "p": 0.0024
     },
     {
-     "name": "TMS",
-     "tier": "niche",
+     "main": "TMS",
      "aliases": [
       "transcranial magnetic stimulation"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Deep brain stimulation",
-     "tier": "niche"
+     "main": "Deep brain stimulation",
+     "p": 0.0018
     },
     {
-     "name": "DTI",
-     "tier": "niche"
+     "main": "DTI",
+     "p": 0.0016
     },
     {
-     "name": "Split-brain studies",
-     "tier": "niche"
+     "main": "Split-brain studies",
+     "p": 0.0014
     },
     {
-     "name": "Phineas Gage",
-     "tier": "niche"
+     "main": "Phineas Gage",
+     "p": 0.0012
     },
     {
-     "name": "Single-unit recording",
-     "tier": "niche"
+     "main": "Single-unit recording",
+     "p": 0.001
     },
     {
-     "name": "Optogenetics",
-     "tier": "niche"
+     "main": "Optogenetics",
+     "p": 0.0009
     },
     {
-     "name": "Electrical stimulation of the brain",
-     "tier": "niche"
+     "main": "Electrical stimulation of the brain",
+     "p": 0.00078
     },
     {
-     "name": "Near-infrared spectroscopy",
-     "tier": "niche"
+     "main": "Near-infrared spectroscopy",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -996,109 +996,109 @@
    "topic": "States of Consciousness",
    "answers": [
     {
-     "name": "REM sleep",
-     "tier": "broad",
+     "main": "REM sleep",
      "aliases": [
       "REM"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Insomnia",
-     "tier": "broad"
+     "main": "Insomnia",
+     "p": 0.17
     },
     {
-     "name": "Sleep apnea",
-     "tier": "broad"
+     "main": "Sleep apnea",
+     "p": 0.14
     },
     {
-     "name": "Narcolepsy",
-     "tier": "broad"
+     "main": "Narcolepsy",
+     "p": 0.12
     },
     {
-     "name": "NREM sleep",
-     "tier": "medium"
+     "main": "NREM sleep",
+     "p": 0.046
     },
     {
-     "name": "Stage 1",
-     "tier": "medium"
+     "main": "Stage 1",
+     "p": 0.041
     },
     {
-     "name": "Stage 2",
-     "tier": "medium"
+     "main": "Stage 2",
+     "p": 0.037
     },
     {
-     "name": "Stage 3",
-     "tier": "medium",
+     "main": "Stage 3",
      "aliases": [
       "deep sleep"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Sleepwalking",
-     "tier": "medium",
+     "main": "Sleepwalking",
      "aliases": [
       "somnambulism"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Night terrors",
-     "tier": "medium"
+     "main": "Night terrors",
+     "p": 0.026
     },
     {
-     "name": "Sleep spindles",
-     "tier": "niche"
+     "main": "Sleep spindles",
+     "p": 0.0023
     },
     {
-     "name": "K-complexes",
-     "tier": "niche"
+     "main": "K-complexes",
+     "p": 0.002
     },
     {
-     "name": "Delta waves",
-     "tier": "niche"
+     "main": "Delta waves",
+     "p": 0.0017
     },
     {
-     "name": "Alpha waves",
-     "tier": "niche"
+     "main": "Alpha waves",
+     "p": 0.0015
     },
     {
-     "name": "Beta waves",
-     "tier": "niche"
+     "main": "Beta waves",
+     "p": 0.0013
     },
     {
-     "name": "Theta waves",
-     "tier": "niche"
+     "main": "Theta waves",
+     "p": 0.0012
     },
     {
-     "name": "Hypnagogic sensations",
-     "tier": "niche"
+     "main": "Hypnagogic sensations",
+     "p": 0.001
     },
     {
-     "name": "REM rebound",
-     "tier": "niche"
+     "main": "REM rebound",
+     "p": 0.00087
     },
     {
-     "name": "Circadian rhythm",
-     "tier": "niche"
+     "main": "Circadian rhythm",
+     "p": 0.00076
     },
     {
-     "name": "Suprachiasmatic nucleus",
-     "tier": "niche"
+     "main": "Suprachiasmatic nucleus",
+     "p": 0.00066
     },
     {
-     "name": "REM sleep behavior disorder",
-     "tier": "niche"
+     "main": "REM sleep behavior disorder",
+     "p": 0.00057
     },
     {
-     "name": "Sleep paralysis",
-     "tier": "niche"
+     "main": "Sleep paralysis",
+     "p": 0.0005
     },
     {
-     "name": "Restless legs syndrome",
-     "tier": "niche"
+     "main": "Restless legs syndrome",
+     "p": 0.00043
     },
     {
-     "name": "Activation-synthesis theory",
-     "tier": "niche"
+     "main": "Activation-synthesis theory",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -1112,114 +1112,114 @@
    "topic": "States of Consciousness",
    "answers": [
     {
-     "name": "Caffeine",
-     "tier": "broad"
+     "main": "Caffeine",
+     "p": 0.17
     },
     {
-     "name": "Alcohol",
-     "tier": "broad"
+     "main": "Alcohol",
+     "p": 0.15
     },
     {
-     "name": "Nicotine",
-     "tier": "broad"
+     "main": "Nicotine",
+     "p": 0.13
     },
     {
-     "name": "Stimulant",
-     "tier": "broad"
+     "main": "Stimulant",
+     "p": 0.11
     },
     {
-     "name": "Depressant",
-     "tier": "broad"
+     "main": "Depressant",
+     "p": 0.094
     },
     {
-     "name": "Hallucinogen",
-     "tier": "medium"
+     "main": "Hallucinogen",
+     "p": 0.041
     },
     {
-     "name": "Opioid",
-     "tier": "medium",
+     "main": "Opioid",
      "aliases": [
       "opiates"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Marijuana",
-     "tier": "medium"
+     "main": "Marijuana",
+     "p": 0.033
     },
     {
-     "name": "Cocaine",
-     "tier": "medium"
+     "main": "Cocaine",
+     "p": 0.029
     },
     {
-     "name": "Amphetamines",
-     "tier": "medium"
+     "main": "Amphetamines",
+     "p": 0.026
     },
     {
-     "name": "Ecstasy",
-     "tier": "medium",
+     "main": "Ecstasy",
      "aliases": [
       "MDMA"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Barbiturates",
-     "tier": "niche"
+     "main": "Barbiturates",
+     "p": 0.0021
     },
     {
-     "name": "Benzodiazepines",
-     "tier": "niche"
+     "main": "Benzodiazepines",
+     "p": 0.0018
     },
     {
-     "name": "LSD",
-     "tier": "niche"
+     "main": "LSD",
+     "p": 0.0016
     },
     {
-     "name": "Psilocybin",
-     "tier": "niche"
+     "main": "Psilocybin",
+     "p": 0.0014
     },
     {
-     "name": "Methamphetamine",
-     "tier": "niche"
+     "main": "Methamphetamine",
+     "p": 0.0012
     },
     {
-     "name": "Heroin",
-     "tier": "niche"
+     "main": "Heroin",
+     "p": 0.001
     },
     {
-     "name": "Morphine",
-     "tier": "niche"
+     "main": "Morphine",
+     "p": 0.00089
     },
     {
-     "name": "Fentanyl",
-     "tier": "niche"
+     "main": "Fentanyl",
+     "p": 0.00078
     },
     {
-     "name": "Tolerance",
-     "tier": "niche"
+     "main": "Tolerance",
+     "p": 0.00067
     },
     {
-     "name": "Withdrawal",
-     "tier": "niche"
+     "main": "Withdrawal",
+     "p": 0.00059
     },
     {
-     "name": "Physical dependence",
-     "tier": "niche"
+     "main": "Physical dependence",
+     "p": 0.00051
     },
     {
-     "name": "Psychological dependence",
-     "tier": "niche"
+     "main": "Psychological dependence",
+     "p": 0.00044
     },
     {
-     "name": "Agonist drug",
-     "tier": "niche"
+     "main": "Agonist drug",
+     "p": 0.00039
     },
     {
-     "name": "Antagonist drug",
-     "tier": "niche"
+     "main": "Antagonist drug",
+     "p": 0.00034
     },
     {
-     "name": "Reuptake inhibitor",
-     "tier": "niche"
+     "main": "Reuptake inhibitor",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1233,111 +1233,111 @@
    "topic": "Sensation and Perception",
    "answers": [
     {
-     "name": "Vision",
-     "tier": "broad"
+     "main": "Vision",
+     "p": 0.17
     },
     {
-     "name": "Hearing",
-     "tier": "broad"
+     "main": "Hearing",
+     "p": 0.15
     },
     {
-     "name": "Taste",
-     "tier": "broad"
+     "main": "Taste",
+     "p": 0.13
     },
     {
-     "name": "Smell",
-     "tier": "broad"
+     "main": "Smell",
+     "p": 0.11
     },
     {
-     "name": "Touch",
-     "tier": "broad"
+     "main": "Touch",
+     "p": 0.094
     },
     {
-     "name": "Absolute threshold",
-     "tier": "medium"
+     "main": "Absolute threshold",
+     "p": 0.041
     },
     {
-     "name": "Difference threshold",
-     "tier": "medium",
+     "main": "Difference threshold",
      "aliases": [
       "just noticeable difference"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Sensory adaptation",
-     "tier": "medium"
+     "main": "Sensory adaptation",
+     "p": 0.033
     },
     {
-     "name": "Transduction",
-     "tier": "medium"
+     "main": "Transduction",
+     "p": 0.029
     },
     {
-     "name": "Kinesthesis",
-     "tier": "medium"
+     "main": "Kinesthesis",
+     "p": 0.026
     },
     {
-     "name": "Vestibular sense",
-     "tier": "medium"
+     "main": "Vestibular sense",
+     "p": 0.023
     },
     {
-     "name": "Weber's law",
-     "tier": "niche"
+     "main": "Weber's law",
+     "p": 0.0021
     },
     {
-     "name": "Signal detection theory",
-     "tier": "niche"
+     "main": "Signal detection theory",
+     "p": 0.0018
     },
     {
-     "name": "Sensory interaction",
-     "tier": "niche"
+     "main": "Sensory interaction",
+     "p": 0.0016
     },
     {
-     "name": "Synesthesia",
-     "tier": "niche"
+     "main": "Synesthesia",
+     "p": 0.0014
     },
     {
-     "name": "Gate-control theory",
-     "tier": "niche"
+     "main": "Gate-control theory",
+     "p": 0.0012
     },
     {
-     "name": "Olfaction",
-     "tier": "niche"
+     "main": "Olfaction",
+     "p": 0.001
     },
     {
-     "name": "Gustation",
-     "tier": "niche"
+     "main": "Gustation",
+     "p": 0.00089
     },
     {
-     "name": "Proprioception",
-     "tier": "niche"
+     "main": "Proprioception",
+     "p": 0.00078
     },
     {
-     "name": "Bottom-up processing",
-     "tier": "niche"
+     "main": "Bottom-up processing",
+     "p": 0.00067
     },
     {
-     "name": "Top-down processing",
-     "tier": "niche"
+     "main": "Top-down processing",
+     "p": 0.00059
     },
     {
-     "name": "Selective attention",
-     "tier": "niche"
+     "main": "Selective attention",
+     "p": 0.00051
     },
     {
-     "name": "Inattentional blindness",
-     "tier": "niche"
+     "main": "Inattentional blindness",
+     "p": 0.00044
     },
     {
-     "name": "Change blindness",
-     "tier": "niche"
+     "main": "Change blindness",
+     "p": 0.00039
     },
     {
-     "name": "Cocktail party effect",
-     "tier": "niche"
+     "main": "Cocktail party effect",
+     "p": 0.00034
     },
     {
-     "name": "Perceptual set",
-     "tier": "niche"
+     "main": "Perceptual set",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1351,121 +1351,121 @@
    "topic": "Sensation and Perception",
    "answers": [
     {
-     "name": "Retina",
-     "tier": "broad"
+     "main": "Retina",
+     "p": 0.15
     },
     {
-     "name": "Pupil",
-     "tier": "broad"
+     "main": "Pupil",
+     "p": 0.13
     },
     {
-     "name": "Cornea",
-     "tier": "broad"
+     "main": "Cornea",
+     "p": 0.11
     },
     {
-     "name": "Lens",
-     "tier": "broad"
+     "main": "Lens",
+     "p": 0.097
     },
     {
-     "name": "Eardrum",
-     "tier": "broad"
+     "main": "Eardrum",
+     "p": 0.084
     },
     {
-     "name": "Cochlea",
-     "tier": "broad"
+     "main": "Cochlea",
+     "p": 0.072
     },
     {
-     "name": "Iris",
-     "tier": "medium"
+     "main": "Iris",
+     "p": 0.037
     },
     {
-     "name": "Rods",
-     "tier": "medium"
+     "main": "Rods",
+     "p": 0.033
     },
     {
-     "name": "Cones",
-     "tier": "medium"
+     "main": "Cones",
+     "p": 0.029
     },
     {
-     "name": "Optic nerve",
-     "tier": "medium"
+     "main": "Optic nerve",
+     "p": 0.026
     },
     {
-     "name": "Blind spot",
-     "tier": "medium"
+     "main": "Blind spot",
+     "p": 0.023
     },
     {
-     "name": "Fovea",
-     "tier": "medium"
+     "main": "Fovea",
+     "p": 0.021
     },
     {
-     "name": "Semicircular canals",
-     "tier": "medium"
+     "main": "Semicircular canals",
+     "p": 0.018
     },
     {
-     "name": "Bipolar cells",
-     "tier": "niche"
+     "main": "Bipolar cells",
+     "p": 0.0018
     },
     {
-     "name": "Ganglion cells",
-     "tier": "niche"
+     "main": "Ganglion cells",
+     "p": 0.0016
     },
     {
-     "name": "Optic chiasm",
-     "tier": "niche"
+     "main": "Optic chiasm",
+     "p": 0.0014
     },
     {
-     "name": "Hammer",
-     "tier": "niche",
+     "main": "Hammer",
      "aliases": [
       "malleus"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Anvil",
-     "tier": "niche",
+     "main": "Anvil",
      "aliases": [
       "incus"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Stirrup",
-     "tier": "niche",
+     "main": "Stirrup",
      "aliases": [
       "stapes"
-     ]
+     ],
+     "p": 0.00092
     },
     {
-     "name": "Basilar membrane",
-     "tier": "niche"
+     "main": "Basilar membrane",
+     "p": 0.0008
     },
     {
-     "name": "Hair cells",
-     "tier": "niche"
+     "main": "Hair cells",
+     "p": 0.00069
     },
     {
-     "name": "Oval window",
-     "tier": "niche"
+     "main": "Oval window",
+     "p": 0.0006
     },
     {
-     "name": "Auditory nerve",
-     "tier": "niche"
+     "main": "Auditory nerve",
+     "p": 0.00052
     },
     {
-     "name": "Pinna",
-     "tier": "niche"
+     "main": "Pinna",
+     "p": 0.00046
     },
     {
-     "name": "Auditory canal",
-     "tier": "niche"
+     "main": "Auditory canal",
+     "p": 0.0004
     },
     {
-     "name": "Accommodation",
-     "tier": "niche"
+     "main": "Accommodation",
+     "p": 0.00035
     },
     {
-     "name": "Feature detectors",
-     "tier": "niche"
+     "main": "Feature detectors",
+     "p": 0.0003
     }
    ],
    "decoys": [
@@ -1479,110 +1479,110 @@
    "topic": "Sensation and Perception",
    "answers": [
     {
-     "name": "Proximity",
-     "tier": "broad"
+     "main": "Proximity",
+     "p": 0.17
     },
     {
-     "name": "Similarity",
-     "tier": "broad"
+     "main": "Similarity",
+     "p": 0.15
     },
     {
-     "name": "Closure",
-     "tier": "broad"
+     "main": "Closure",
+     "p": 0.13
     },
     {
-     "name": "Figure-ground",
-     "tier": "broad"
+     "main": "Figure-ground",
+     "p": 0.11
     },
     {
-     "name": "Continuity",
-     "tier": "broad"
+     "main": "Continuity",
+     "p": 0.094
     },
     {
-     "name": "Binocular disparity",
-     "tier": "medium",
+     "main": "Binocular disparity",
      "aliases": [
       "retinal disparity"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Convergence",
-     "tier": "medium"
+     "main": "Convergence",
+     "p": 0.037
     },
     {
-     "name": "Linear perspective",
-     "tier": "medium"
+     "main": "Linear perspective",
+     "p": 0.033
     },
     {
-     "name": "Interposition",
-     "tier": "medium"
+     "main": "Interposition",
+     "p": 0.029
     },
     {
-     "name": "Relative size",
-     "tier": "medium"
+     "main": "Relative size",
+     "p": 0.026
     },
     {
-     "name": "Texture gradient",
-     "tier": "medium"
+     "main": "Texture gradient",
+     "p": 0.023
     },
     {
-     "name": "Relative clarity",
-     "tier": "niche"
+     "main": "Relative clarity",
+     "p": 0.0021
     },
     {
-     "name": "Relative height",
-     "tier": "niche"
+     "main": "Relative height",
+     "p": 0.0018
     },
     {
-     "name": "Relative motion",
-     "tier": "niche",
+     "main": "Relative motion",
      "aliases": [
       "motion parallax"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Light and shadow",
-     "tier": "niche"
+     "main": "Light and shadow",
+     "p": 0.0014
     },
     {
-     "name": "Monocular cues",
-     "tier": "niche"
+     "main": "Monocular cues",
+     "p": 0.0012
     },
     {
-     "name": "Binocular cues",
-     "tier": "niche"
+     "main": "Binocular cues",
+     "p": 0.001
     },
     {
-     "name": "Connectedness",
-     "tier": "niche"
+     "main": "Connectedness",
+     "p": 0.00089
     },
     {
-     "name": "Common fate",
-     "tier": "niche"
+     "main": "Common fate",
+     "p": 0.00078
     },
     {
-     "name": "Prägnanz",
-     "tier": "niche"
+     "main": "Prägnanz",
+     "p": 0.00068
     },
     {
-     "name": "Visual cliff",
-     "tier": "niche"
+     "main": "Visual cliff",
+     "p": 0.00059
     },
     {
-     "name": "Phi phenomenon",
-     "tier": "niche"
+     "main": "Phi phenomenon",
+     "p": 0.00051
     },
     {
-     "name": "Stroboscopic motion",
-     "tier": "niche"
+     "main": "Stroboscopic motion",
+     "p": 0.00044
     },
     {
-     "name": "Perceptual constancy",
-     "tier": "niche"
+     "main": "Perceptual constancy",
+     "p": 0.00039
     },
     {
-     "name": "Size constancy",
-     "tier": "niche"
+     "main": "Size constancy",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -1596,96 +1596,96 @@
    "topic": "Learning",
    "answers": [
     {
-     "name": "Classical conditioning",
-     "tier": "broad"
+     "main": "Classical conditioning",
+     "p": 0.17
     },
     {
-     "name": "Pavlov",
-     "tier": "broad"
+     "main": "Pavlov",
+     "p": 0.14
     },
     {
-     "name": "Conditioned stimulus",
-     "tier": "broad"
+     "main": "Conditioned stimulus",
+     "p": 0.12
     },
     {
-     "name": "Unconditioned stimulus",
-     "tier": "broad"
+     "main": "Unconditioned stimulus",
+     "p": 0.11
     },
     {
-     "name": "Conditioned response",
-     "tier": "broad"
+     "main": "Conditioned response",
+     "p": 0.092
     },
     {
-     "name": "Unconditioned response",
-     "tier": "medium"
+     "main": "Unconditioned response",
+     "p": 0.04
     },
     {
-     "name": "Neutral stimulus",
-     "tier": "medium"
+     "main": "Neutral stimulus",
+     "p": 0.036
     },
     {
-     "name": "Acquisition",
-     "tier": "medium"
+     "main": "Acquisition",
+     "p": 0.032
     },
     {
-     "name": "Extinction",
-     "tier": "medium"
+     "main": "Extinction",
+     "p": 0.028
     },
     {
-     "name": "Spontaneous recovery",
-     "tier": "medium"
+     "main": "Spontaneous recovery",
+     "p": 0.025
     },
     {
-     "name": "Generalization",
-     "tier": "medium"
+     "main": "Generalization",
+     "p": 0.022
     },
     {
-     "name": "Discrimination",
-     "tier": "medium"
+     "main": "Discrimination",
+     "p": 0.02
     },
     {
-     "name": "Higher-order conditioning",
-     "tier": "niche"
+     "main": "Higher-order conditioning",
+     "p": 0.002
     },
     {
-     "name": "Taste aversion",
-     "tier": "niche"
+     "main": "Taste aversion",
+     "p": 0.0017
     },
     {
-     "name": "Little Albert experiment",
-     "tier": "niche"
+     "main": "Little Albert experiment",
+     "p": 0.0015
     },
     {
-     "name": "Counterconditioning",
-     "tier": "niche"
+     "main": "Counterconditioning",
+     "p": 0.0013
     },
     {
-     "name": "Biological preparedness",
-     "tier": "niche"
+     "main": "Biological preparedness",
+     "p": 0.0012
     },
     {
-     "name": "Second-order conditioning",
-     "tier": "niche"
+     "main": "Second-order conditioning",
+     "p": 0.001
     },
     {
-     "name": "Garcia effect",
-     "tier": "niche"
+     "main": "Garcia effect",
+     "p": 0.00087
     },
     {
-     "name": "Contiguity",
-     "tier": "niche"
+     "main": "Contiguity",
+     "p": 0.00076
     },
     {
-     "name": "Contingency",
-     "tier": "niche"
+     "main": "Contingency",
+     "p": 0.00066
     },
     {
-     "name": "Stimulus substitution",
-     "tier": "niche"
+     "main": "Stimulus substitution",
+     "p": 0.00057
     },
     {
-     "name": "Rescorla-Wagner model",
-     "tier": "niche"
+     "main": "Rescorla-Wagner model",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -1699,111 +1699,111 @@
    "topic": "Learning",
    "answers": [
     {
-     "name": "Positive reinforcement",
-     "tier": "broad"
+     "main": "Positive reinforcement",
+     "p": 0.17
     },
     {
-     "name": "Negative reinforcement",
-     "tier": "broad"
+     "main": "Negative reinforcement",
+     "p": 0.14
     },
     {
-     "name": "Punishment",
-     "tier": "broad"
+     "main": "Punishment",
+     "p": 0.12
     },
     {
-     "name": "Reward",
-     "tier": "broad"
+     "main": "Reward",
+     "p": 0.11
     },
     {
-     "name": "B.F. Skinner",
-     "tier": "broad",
+     "main": "B.F. Skinner",
      "aliases": [
       "Skinner"
-     ]
+     ],
+     "p": 0.092
     },
     {
-     "name": "Positive punishment",
-     "tier": "medium"
+     "main": "Positive punishment",
+     "p": 0.04
     },
     {
-     "name": "Negative punishment",
-     "tier": "medium"
+     "main": "Negative punishment",
+     "p": 0.036
     },
     {
-     "name": "Shaping",
-     "tier": "medium"
+     "main": "Shaping",
+     "p": 0.032
     },
     {
-     "name": "Skinner box",
-     "tier": "medium"
+     "main": "Skinner box",
+     "p": 0.028
     },
     {
-     "name": "Primary reinforcer",
-     "tier": "medium"
+     "main": "Primary reinforcer",
+     "p": 0.025
     },
     {
-     "name": "Secondary reinforcer",
-     "tier": "medium"
+     "main": "Secondary reinforcer",
+     "p": 0.022
     },
     {
-     "name": "Law of effect",
-     "tier": "medium"
+     "main": "Law of effect",
+     "p": 0.02
     },
     {
-     "name": "Fixed-ratio schedule",
-     "tier": "niche"
+     "main": "Fixed-ratio schedule",
+     "p": 0.002
     },
     {
-     "name": "Variable-ratio schedule",
-     "tier": "niche"
+     "main": "Variable-ratio schedule",
+     "p": 0.0017
     },
     {
-     "name": "Fixed-interval schedule",
-     "tier": "niche"
+     "main": "Fixed-interval schedule",
+     "p": 0.0015
     },
     {
-     "name": "Variable-interval schedule",
-     "tier": "niche"
+     "main": "Variable-interval schedule",
+     "p": 0.0013
     },
     {
-     "name": "Continuous reinforcement",
-     "tier": "niche"
+     "main": "Continuous reinforcement",
+     "p": 0.0012
     },
     {
-     "name": "Partial reinforcement",
-     "tier": "niche"
+     "main": "Partial reinforcement",
+     "p": 0.001
     },
     {
-     "name": "Token economy",
-     "tier": "niche"
+     "main": "Token economy",
+     "p": 0.00087
     },
     {
-     "name": "Premack principle",
-     "tier": "niche"
+     "main": "Premack principle",
+     "p": 0.00076
     },
     {
-     "name": "Instinctive drift",
-     "tier": "niche"
+     "main": "Instinctive drift",
+     "p": 0.00066
     },
     {
-     "name": "Learned helplessness",
-     "tier": "niche"
+     "main": "Learned helplessness",
+     "p": 0.00057
     },
     {
-     "name": "Overjustification effect",
-     "tier": "niche"
+     "main": "Overjustification effect",
+     "p": 0.0005
     },
     {
-     "name": "Chaining",
-     "tier": "niche"
+     "main": "Chaining",
+     "p": 0.00043
     },
     {
-     "name": "Escape learning",
-     "tier": "niche"
+     "main": "Escape learning",
+     "p": 0.00038
     },
     {
-     "name": "Avoidance learning",
-     "tier": "niche"
+     "main": "Avoidance learning",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -1817,108 +1817,108 @@
    "topic": "Learning",
    "answers": [
     {
-     "name": "Observational learning",
-     "tier": "broad"
+     "main": "Observational learning",
+     "p": 0.19
     },
     {
-     "name": "Classical conditioning",
-     "tier": "broad"
+     "main": "Classical conditioning",
+     "p": 0.17
     },
     {
-     "name": "Operant conditioning",
-     "tier": "broad"
+     "main": "Operant conditioning",
+     "p": 0.14
     },
     {
-     "name": "Albert Bandura",
-     "tier": "broad",
+     "main": "Albert Bandura",
      "aliases": [
       "Bandura"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Modeling",
-     "tier": "medium"
+     "main": "Modeling",
+     "p": 0.046
     },
     {
-     "name": "Latent learning",
-     "tier": "medium"
+     "main": "Latent learning",
+     "p": 0.041
     },
     {
-     "name": "Insight learning",
-     "tier": "medium"
+     "main": "Insight learning",
+     "p": 0.037
     },
     {
-     "name": "Bobo doll experiment",
-     "tier": "medium"
+     "main": "Bobo doll experiment",
+     "p": 0.033
     },
     {
-     "name": "Edward Tolman",
-     "tier": "medium",
+     "main": "Edward Tolman",
      "aliases": [
       "Tolman"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Edward Thorndike",
-     "tier": "medium",
+     "main": "Edward Thorndike",
      "aliases": [
       "Thorndike"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Cognitive map",
-     "tier": "niche"
+     "main": "Cognitive map",
+     "p": 0.0023
     },
     {
-     "name": "Mirror neurons",
-     "tier": "niche"
+     "main": "Mirror neurons",
+     "p": 0.002
     },
     {
-     "name": "Prosocial modeling",
-     "tier": "niche"
+     "main": "Prosocial modeling",
+     "p": 0.0018
     },
     {
-     "name": "Antisocial modeling",
-     "tier": "niche"
+     "main": "Antisocial modeling",
+     "p": 0.0015
     },
     {
-     "name": "Wolfgang Köhler",
-     "tier": "niche",
+     "main": "Wolfgang Köhler",
      "aliases": [
       "Kohler"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Habituation",
-     "tier": "niche"
+     "main": "Habituation",
+     "p": 0.0012
     },
     {
-     "name": "Sensitization",
-     "tier": "niche"
+     "main": "Sensitization",
+     "p": 0.001
     },
     {
-     "name": "Implicit learning",
-     "tier": "niche"
+     "main": "Implicit learning",
+     "p": 0.00087
     },
     {
-     "name": "Vicarious reinforcement",
-     "tier": "niche"
+     "main": "Vicarious reinforcement",
+     "p": 0.00076
     },
     {
-     "name": "Self-efficacy",
-     "tier": "niche"
+     "main": "Self-efficacy",
+     "p": 0.00066
     },
     {
-     "name": "Robert Rescorla",
-     "tier": "niche"
+     "main": "Robert Rescorla",
+     "p": 0.00057
     },
     {
-     "name": "John Garcia",
-     "tier": "niche"
+     "main": "John Garcia",
+     "p": 0.0005
     },
     {
-     "name": "Martin Seligman",
-     "tier": "niche"
+     "main": "Martin Seligman",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -1932,112 +1932,112 @@
    "topic": "Cognition",
    "answers": [
     {
-     "name": "Short-term memory",
-     "tier": "broad"
+     "main": "Short-term memory",
+     "p": 0.17
     },
     {
-     "name": "Long-term memory",
-     "tier": "broad"
+     "main": "Long-term memory",
+     "p": 0.14
     },
     {
-     "name": "Working memory",
-     "tier": "broad"
+     "main": "Working memory",
+     "p": 0.12
     },
     {
-     "name": "Encoding",
-     "tier": "broad"
+     "main": "Encoding",
+     "p": 0.11
     },
     {
-     "name": "Retrieval",
-     "tier": "broad"
+     "main": "Retrieval",
+     "p": 0.092
     },
     {
-     "name": "Sensory memory",
-     "tier": "medium"
+     "main": "Sensory memory",
+     "p": 0.04
     },
     {
-     "name": "Episodic memory",
-     "tier": "medium"
+     "main": "Episodic memory",
+     "p": 0.036
     },
     {
-     "name": "Semantic memory",
-     "tier": "medium"
+     "main": "Semantic memory",
+     "p": 0.032
     },
     {
-     "name": "Procedural memory",
-     "tier": "medium"
+     "main": "Procedural memory",
+     "p": 0.028
     },
     {
-     "name": "Explicit memory",
-     "tier": "medium"
+     "main": "Explicit memory",
+     "p": 0.025
     },
     {
-     "name": "Implicit memory",
-     "tier": "medium"
+     "main": "Implicit memory",
+     "p": 0.022
     },
     {
-     "name": "Storage",
-     "tier": "medium"
+     "main": "Storage",
+     "p": 0.02
     },
     {
-     "name": "Iconic memory",
-     "tier": "niche"
+     "main": "Iconic memory",
+     "p": 0.002
     },
     {
-     "name": "Echoic memory",
-     "tier": "niche"
+     "main": "Echoic memory",
+     "p": 0.0017
     },
     {
-     "name": "Flashbulb memory",
-     "tier": "niche"
+     "main": "Flashbulb memory",
+     "p": 0.0015
     },
     {
-     "name": "Chunking",
-     "tier": "niche"
+     "main": "Chunking",
+     "p": 0.0013
     },
     {
-     "name": "Mnemonic",
-     "tier": "niche"
+     "main": "Mnemonic",
+     "p": 0.0012
     },
     {
-     "name": "Method of loci",
-     "tier": "niche"
+     "main": "Method of loci",
+     "p": 0.001
     },
     {
-     "name": "Serial position effect",
-     "tier": "niche"
+     "main": "Serial position effect",
+     "p": 0.00087
     },
     {
-     "name": "Primacy effect",
-     "tier": "niche"
+     "main": "Primacy effect",
+     "p": 0.00076
     },
     {
-     "name": "Recency effect",
-     "tier": "niche"
+     "main": "Recency effect",
+     "p": 0.00066
     },
     {
-     "name": "Spacing effect",
-     "tier": "niche"
+     "main": "Spacing effect",
+     "p": 0.00057
     },
     {
-     "name": "Testing effect",
-     "tier": "niche"
+     "main": "Testing effect",
+     "p": 0.0005
     },
     {
-     "name": "Priming",
-     "tier": "niche"
+     "main": "Priming",
+     "p": 0.00043
     },
     {
-     "name": "Long-term potentiation",
-     "tier": "niche"
+     "main": "Long-term potentiation",
+     "p": 0.00038
     },
     {
-     "name": "Prospective memory",
-     "tier": "niche"
+     "main": "Prospective memory",
+     "p": 0.00033
     },
     {
-     "name": "Autobiographical memory",
-     "tier": "niche"
+     "main": "Autobiographical memory",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2051,100 +2051,100 @@
    "topic": "Cognition",
    "answers": [
     {
-     "name": "Forgetting",
-     "tier": "broad"
+     "main": "Forgetting",
+     "p": 0.19
     },
     {
-     "name": "Amnesia",
-     "tier": "broad"
+     "main": "Amnesia",
+     "p": 0.17
     },
     {
-     "name": "Interference",
-     "tier": "broad"
+     "main": "Interference",
+     "p": 0.14
     },
     {
-     "name": "Decay",
-     "tier": "broad"
+     "main": "Decay",
+     "p": 0.12
     },
     {
-     "name": "Proactive interference",
-     "tier": "medium"
+     "main": "Proactive interference",
+     "p": 0.046
     },
     {
-     "name": "Retroactive interference",
-     "tier": "medium"
+     "main": "Retroactive interference",
+     "p": 0.041
     },
     {
-     "name": "Retrograde amnesia",
-     "tier": "medium"
+     "main": "Retrograde amnesia",
+     "p": 0.037
     },
     {
-     "name": "Anterograde amnesia",
-     "tier": "medium"
+     "main": "Anterograde amnesia",
+     "p": 0.033
     },
     {
-     "name": "Misinformation effect",
-     "tier": "medium"
+     "main": "Misinformation effect",
+     "p": 0.029
     },
     {
-     "name": "Repression",
-     "tier": "medium"
+     "main": "Repression",
+     "p": 0.026
     },
     {
-     "name": "Forgetting curve",
-     "tier": "niche"
+     "main": "Forgetting curve",
+     "p": 0.0023
     },
     {
-     "name": "Tip-of-the-tongue phenomenon",
-     "tier": "niche"
+     "main": "Tip-of-the-tongue phenomenon",
+     "p": 0.002
     },
     {
-     "name": "Source amnesia",
-     "tier": "niche"
+     "main": "Source amnesia",
+     "p": 0.0017
     },
     {
-     "name": "Encoding failure",
-     "tier": "niche"
+     "main": "Encoding failure",
+     "p": 0.0015
     },
     {
-     "name": "Retrieval failure",
-     "tier": "niche"
+     "main": "Retrieval failure",
+     "p": 0.0013
     },
     {
-     "name": "Imagination inflation",
-     "tier": "niche"
+     "main": "Imagination inflation",
+     "p": 0.0012
     },
     {
-     "name": "False memory",
-     "tier": "niche"
+     "main": "False memory",
+     "p": 0.001
     },
     {
-     "name": "Infantile amnesia",
-     "tier": "niche"
+     "main": "Infantile amnesia",
+     "p": 0.00087
     },
     {
-     "name": "Déjà vu",
-     "tier": "niche"
+     "main": "Déjà vu",
+     "p": 0.00076
     },
     {
-     "name": "Motivated forgetting",
-     "tier": "niche"
+     "main": "Motivated forgetting",
+     "p": 0.00066
     },
     {
-     "name": "Alzheimer's disease",
-     "tier": "niche"
+     "main": "Alzheimer's disease",
+     "p": 0.00057
     },
     {
-     "name": "Korsakoff's syndrome",
-     "tier": "niche"
+     "main": "Korsakoff's syndrome",
+     "p": 0.0005
     },
     {
-     "name": "Elizabeth Loftus",
-     "tier": "niche"
+     "main": "Elizabeth Loftus",
+     "p": 0.00043
     },
     {
-     "name": "Cryptomnesia",
-     "tier": "niche"
+     "main": "Cryptomnesia",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -2158,108 +2158,108 @@
    "topic": "Cognition",
    "answers": [
     {
-     "name": "Algorithm",
-     "tier": "broad"
+     "main": "Algorithm",
+     "p": 0.17
     },
     {
-     "name": "Heuristic",
-     "tier": "broad"
+     "main": "Heuristic",
+     "p": 0.15
     },
     {
-     "name": "Trial and error",
-     "tier": "broad"
+     "main": "Trial and error",
+     "p": 0.13
     },
     {
-     "name": "Insight",
-     "tier": "broad"
+     "main": "Insight",
+     "p": 0.11
     },
     {
-     "name": "Confirmation bias",
-     "tier": "broad"
+     "main": "Confirmation bias",
+     "p": 0.094
     },
     {
-     "name": "Availability heuristic",
-     "tier": "medium"
+     "main": "Availability heuristic",
+     "p": 0.041
     },
     {
-     "name": "Representativeness heuristic",
-     "tier": "medium"
+     "main": "Representativeness heuristic",
+     "p": 0.037
     },
     {
-     "name": "Functional fixedness",
-     "tier": "medium"
+     "main": "Functional fixedness",
+     "p": 0.033
     },
     {
-     "name": "Mental set",
-     "tier": "medium"
+     "main": "Mental set",
+     "p": 0.029
     },
     {
-     "name": "Framing",
-     "tier": "medium"
+     "main": "Framing",
+     "p": 0.026
     },
     {
-     "name": "Overconfidence",
-     "tier": "medium"
+     "main": "Overconfidence",
+     "p": 0.023
     },
     {
-     "name": "Belief perseverance",
-     "tier": "niche"
+     "main": "Belief perseverance",
+     "p": 0.0021
     },
     {
-     "name": "Anchoring effect",
-     "tier": "niche"
+     "main": "Anchoring effect",
+     "p": 0.0018
     },
     {
-     "name": "Sunk cost fallacy",
-     "tier": "niche"
+     "main": "Sunk cost fallacy",
+     "p": 0.0016
     },
     {
-     "name": "Gambler's fallacy",
-     "tier": "niche"
+     "main": "Gambler's fallacy",
+     "p": 0.0014
     },
     {
-     "name": "Hindsight bias",
-     "tier": "niche"
+     "main": "Hindsight bias",
+     "p": 0.0012
     },
     {
-     "name": "Divergent thinking",
-     "tier": "niche"
+     "main": "Divergent thinking",
+     "p": 0.001
     },
     {
-     "name": "Convergent thinking",
-     "tier": "niche"
+     "main": "Convergent thinking",
+     "p": 0.00089
     },
     {
-     "name": "Prototype",
-     "tier": "niche"
+     "main": "Prototype",
+     "p": 0.00078
     },
     {
-     "name": "Schema",
-     "tier": "niche"
+     "main": "Schema",
+     "p": 0.00067
     },
     {
-     "name": "Assimilation",
-     "tier": "niche"
+     "main": "Assimilation",
+     "p": 0.00059
     },
     {
-     "name": "Accommodation",
-     "tier": "niche"
+     "main": "Accommodation",
+     "p": 0.00051
     },
     {
-     "name": "Metacognition",
-     "tier": "niche"
+     "main": "Metacognition",
+     "p": 0.00044
     },
     {
-     "name": "Intuition",
-     "tier": "niche"
+     "main": "Intuition",
+     "p": 0.00039
     },
     {
-     "name": "Executive functions",
-     "tier": "niche"
+     "main": "Executive functions",
+     "p": 0.00034
     },
     {
-     "name": "Nudge",
-     "tier": "niche"
+     "main": "Nudge",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2273,116 +2273,116 @@
    "topic": "Cognition",
    "answers": [
     {
-     "name": "IQ",
-     "tier": "broad"
+     "main": "IQ",
+     "p": 0.19
     },
     {
-     "name": "Intelligence test",
-     "tier": "broad"
+     "main": "Intelligence test",
+     "p": 0.17
     },
     {
-     "name": "General intelligence",
-     "tier": "broad",
+     "main": "General intelligence",
      "aliases": [
       "g factor"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Multiple intelligences",
-     "tier": "broad"
+     "main": "Multiple intelligences",
+     "p": 0.12
     },
     {
-     "name": "Howard Gardner",
-     "tier": "medium",
+     "main": "Howard Gardner",
      "aliases": [
       "Gardner"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Emotional intelligence",
-     "tier": "medium"
+     "main": "Emotional intelligence",
+     "p": 0.041
     },
     {
-     "name": "Robert Sternberg's triarchic theory",
-     "tier": "medium",
+     "main": "Robert Sternberg's triarchic theory",
      "aliases": [
       "triarchic theory"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Stanford-Binet",
-     "tier": "medium"
+     "main": "Stanford-Binet",
+     "p": 0.033
     },
     {
-     "name": "WAIS",
-     "tier": "medium"
+     "main": "WAIS",
+     "p": 0.029
     },
     {
-     "name": "Flynn effect",
-     "tier": "medium"
+     "main": "Flynn effect",
+     "p": 0.026
     },
     {
-     "name": "Charles Spearman",
-     "tier": "niche",
+     "main": "Charles Spearman",
      "aliases": [
       "Spearman"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Fluid intelligence",
-     "tier": "niche"
+     "main": "Fluid intelligence",
+     "p": 0.002
     },
     {
-     "name": "Crystallized intelligence",
-     "tier": "niche"
+     "main": "Crystallized intelligence",
+     "p": 0.0017
     },
     {
-     "name": "Savant syndrome",
-     "tier": "niche"
+     "main": "Savant syndrome",
+     "p": 0.0015
     },
     {
-     "name": "Standardization",
-     "tier": "niche"
+     "main": "Standardization",
+     "p": 0.0013
     },
     {
-     "name": "Normal curve",
-     "tier": "niche"
+     "main": "Normal curve",
+     "p": 0.0012
     },
     {
-     "name": "Reliability",
-     "tier": "niche"
+     "main": "Reliability",
+     "p": 0.001
     },
     {
-     "name": "Validity",
-     "tier": "niche"
+     "main": "Validity",
+     "p": 0.00087
     },
     {
-     "name": "Predictive validity",
-     "tier": "niche"
+     "main": "Predictive validity",
+     "p": 0.00076
     },
     {
-     "name": "Achievement test",
-     "tier": "niche"
+     "main": "Achievement test",
+     "p": 0.00066
     },
     {
-     "name": "Aptitude test",
-     "tier": "niche"
+     "main": "Aptitude test",
+     "p": 0.00057
     },
     {
-     "name": "Stereotype threat",
-     "tier": "niche"
+     "main": "Stereotype threat",
+     "p": 0.0005
     },
     {
-     "name": "Alfred Binet",
-     "tier": "niche"
+     "main": "Alfred Binet",
+     "p": 0.00043
     },
     {
-     "name": "Lewis Terman",
-     "tier": "niche"
+     "main": "Lewis Terman",
+     "p": 0.00038
     },
     {
-     "name": "Cultural bias in testing",
-     "tier": "niche"
+     "main": "Cultural bias in testing",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -2396,100 +2396,100 @@
    "topic": "Development",
    "answers": [
     {
-     "name": "Sensorimotor",
-     "tier": "broad"
+     "main": "Sensorimotor",
+     "p": 0.19
     },
     {
-     "name": "Preoperational",
-     "tier": "broad"
+     "main": "Preoperational",
+     "p": 0.17
     },
     {
-     "name": "Concrete operational",
-     "tier": "broad"
+     "main": "Concrete operational",
+     "p": 0.14
     },
     {
-     "name": "Formal operational",
-     "tier": "broad"
+     "main": "Formal operational",
+     "p": 0.12
     },
     {
-     "name": "Trust vs. mistrust",
-     "tier": "medium"
+     "main": "Trust vs. mistrust",
+     "p": 0.046
     },
     {
-     "name": "Identity vs. role confusion",
-     "tier": "medium"
+     "main": "Identity vs. role confusion",
+     "p": 0.041
     },
     {
-     "name": "Oral stage",
-     "tier": "medium"
+     "main": "Oral stage",
+     "p": 0.037
     },
     {
-     "name": "Anal stage",
-     "tier": "medium"
+     "main": "Anal stage",
+     "p": 0.033
     },
     {
-     "name": "Phallic stage",
-     "tier": "medium"
+     "main": "Phallic stage",
+     "p": 0.029
     },
     {
-     "name": "Genital stage",
-     "tier": "medium"
+     "main": "Genital stage",
+     "p": 0.026
     },
     {
-     "name": "Autonomy vs. shame and doubt",
-     "tier": "niche"
+     "main": "Autonomy vs. shame and doubt",
+     "p": 0.0023
     },
     {
-     "name": "Initiative vs. guilt",
-     "tier": "niche"
+     "main": "Initiative vs. guilt",
+     "p": 0.002
     },
     {
-     "name": "Industry vs. inferiority",
-     "tier": "niche"
+     "main": "Industry vs. inferiority",
+     "p": 0.0017
     },
     {
-     "name": "Intimacy vs. isolation",
-     "tier": "niche"
+     "main": "Intimacy vs. isolation",
+     "p": 0.0015
     },
     {
-     "name": "Generativity vs. stagnation",
-     "tier": "niche"
+     "main": "Generativity vs. stagnation",
+     "p": 0.0013
     },
     {
-     "name": "Integrity vs. despair",
-     "tier": "niche"
+     "main": "Integrity vs. despair",
+     "p": 0.0012
     },
     {
-     "name": "Latency stage",
-     "tier": "niche"
+     "main": "Latency stage",
+     "p": 0.001
     },
     {
-     "name": "Preconventional morality",
-     "tier": "niche"
+     "main": "Preconventional morality",
+     "p": 0.00087
     },
     {
-     "name": "Conventional morality",
-     "tier": "niche"
+     "main": "Conventional morality",
+     "p": 0.00076
     },
     {
-     "name": "Postconventional morality",
-     "tier": "niche"
+     "main": "Postconventional morality",
+     "p": 0.00066
     },
     {
-     "name": "Zone of proximal development",
-     "tier": "niche"
+     "main": "Zone of proximal development",
+     "p": 0.00057
     },
     {
-     "name": "Object permanence",
-     "tier": "niche"
+     "main": "Object permanence",
+     "p": 0.0005
     },
     {
-     "name": "Conservation",
-     "tier": "niche"
+     "main": "Conservation",
+     "p": 0.00043
     },
     {
-     "name": "Egocentrism",
-     "tier": "niche"
+     "main": "Egocentrism",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -2503,104 +2503,104 @@
    "topic": "Development",
    "answers": [
     {
-     "name": "Attachment",
-     "tier": "broad"
+     "main": "Attachment",
+     "p": 0.17
     },
     {
-     "name": "Object permanence",
-     "tier": "broad"
+     "main": "Object permanence",
+     "p": 0.15
     },
     {
-     "name": "Stranger anxiety",
-     "tier": "broad"
+     "main": "Stranger anxiety",
+     "p": 0.13
     },
     {
-     "name": "Temperament",
-     "tier": "broad"
+     "main": "Temperament",
+     "p": 0.11
     },
     {
-     "name": "Imprinting",
-     "tier": "broad"
+     "main": "Imprinting",
+     "p": 0.094
     },
     {
-     "name": "Secure attachment",
-     "tier": "medium"
+     "main": "Secure attachment",
+     "p": 0.041
     },
     {
-     "name": "Insecure attachment",
-     "tier": "medium"
+     "main": "Insecure attachment",
+     "p": 0.037
     },
     {
-     "name": "Strange situation",
-     "tier": "medium"
+     "main": "Strange situation",
+     "p": 0.033
     },
     {
-     "name": "Critical period",
-     "tier": "medium"
+     "main": "Critical period",
+     "p": 0.029
     },
     {
-     "name": "Maturation",
-     "tier": "medium"
+     "main": "Maturation",
+     "p": 0.026
     },
     {
-     "name": "Harlow's monkeys",
-     "tier": "medium"
+     "main": "Harlow's monkeys",
+     "p": 0.023
     },
     {
-     "name": "Avoidant attachment",
-     "tier": "niche"
+     "main": "Avoidant attachment",
+     "p": 0.0021
     },
     {
-     "name": "Anxious-ambivalent attachment",
-     "tier": "niche"
+     "main": "Anxious-ambivalent attachment",
+     "p": 0.0018
     },
     {
-     "name": "Disorganized attachment",
-     "tier": "niche"
+     "main": "Disorganized attachment",
+     "p": 0.0016
     },
     {
-     "name": "Rooting reflex",
-     "tier": "niche"
+     "main": "Rooting reflex",
+     "p": 0.0014
     },
     {
-     "name": "Habituation",
-     "tier": "niche"
+     "main": "Habituation",
+     "p": 0.0012
     },
     {
-     "name": "Teratogens",
-     "tier": "niche"
+     "main": "Teratogens",
+     "p": 0.001
     },
     {
-     "name": "Fetal alcohol syndrome",
-     "tier": "niche"
+     "main": "Fetal alcohol syndrome",
+     "p": 0.00089
     },
     {
-     "name": "Authoritative parenting",
-     "tier": "niche"
+     "main": "Authoritative parenting",
+     "p": 0.00078
     },
     {
-     "name": "Authoritarian parenting",
-     "tier": "niche"
+     "main": "Authoritarian parenting",
+     "p": 0.00068
     },
     {
-     "name": "Permissive parenting",
-     "tier": "niche"
+     "main": "Permissive parenting",
+     "p": 0.00059
     },
     {
-     "name": "Uninvolved parenting",
-     "tier": "niche"
+     "main": "Uninvolved parenting",
+     "p": 0.00051
     },
     {
-     "name": "Theory of mind",
-     "tier": "niche"
+     "main": "Theory of mind",
+     "p": 0.00044
     },
     {
-     "name": "Scaffolding",
-     "tier": "niche"
+     "main": "Scaffolding",
+     "p": 0.00039
     },
     {
-     "name": "Self-concept",
-     "tier": "niche"
+     "main": "Self-concept",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -2614,100 +2614,100 @@
    "topic": "Development",
    "answers": [
     {
-     "name": "Puberty",
-     "tier": "broad"
+     "main": "Puberty",
+     "p": 0.19
     },
     {
-     "name": "Identity",
-     "tier": "broad"
+     "main": "Identity",
+     "p": 0.17
     },
     {
-     "name": "Midlife crisis",
-     "tier": "broad"
+     "main": "Midlife crisis",
+     "p": 0.14
     },
     {
-     "name": "Menopause",
-     "tier": "broad"
+     "main": "Menopause",
+     "p": 0.12
     },
     {
-     "name": "Adolescence",
-     "tier": "medium"
+     "main": "Adolescence",
+     "p": 0.046
     },
     {
-     "name": "Emerging adulthood",
-     "tier": "medium"
+     "main": "Emerging adulthood",
+     "p": 0.041
     },
     {
-     "name": "Social clock",
-     "tier": "medium"
+     "main": "Social clock",
+     "p": 0.037
     },
     {
-     "name": "Crystallized intelligence",
-     "tier": "medium"
+     "main": "Crystallized intelligence",
+     "p": 0.033
     },
     {
-     "name": "Dementia",
-     "tier": "medium"
+     "main": "Dementia",
+     "p": 0.029
     },
     {
-     "name": "Alzheimer's disease",
-     "tier": "medium"
+     "main": "Alzheimer's disease",
+     "p": 0.026
     },
     {
-     "name": "Primary sex characteristics",
-     "tier": "niche"
+     "main": "Primary sex characteristics",
+     "p": 0.0023
     },
     {
-     "name": "Secondary sex characteristics",
-     "tier": "niche"
+     "main": "Secondary sex characteristics",
+     "p": 0.002
     },
     {
-     "name": "Menarche",
-     "tier": "niche"
+     "main": "Menarche",
+     "p": 0.0017
     },
     {
-     "name": "Spermarche",
-     "tier": "niche"
+     "main": "Spermarche",
+     "p": 0.0015
     },
     {
-     "name": "Identity achievement",
-     "tier": "niche"
+     "main": "Identity achievement",
+     "p": 0.0013
     },
     {
-     "name": "Identity diffusion",
-     "tier": "niche"
+     "main": "Identity diffusion",
+     "p": 0.0012
     },
     {
-     "name": "Identity foreclosure",
-     "tier": "niche"
+     "main": "Identity foreclosure",
+     "p": 0.001
     },
     {
-     "name": "Identity moratorium",
-     "tier": "niche"
+     "main": "Identity moratorium",
+     "p": 0.00087
     },
     {
-     "name": "Personal fable",
-     "tier": "niche"
+     "main": "Personal fable",
+     "p": 0.00076
     },
     {
-     "name": "Imaginary audience",
-     "tier": "niche"
+     "main": "Imaginary audience",
+     "p": 0.00066
     },
     {
-     "name": "Kohlberg's moral stages",
-     "tier": "niche"
+     "main": "Kohlberg's moral stages",
+     "p": 0.00057
     },
     {
-     "name": "Carol Gilligan",
-     "tier": "niche"
+     "main": "Carol Gilligan",
+     "p": 0.0005
     },
     {
-     "name": "Kübler-Ross stages of grief",
-     "tier": "niche"
+     "main": "Kübler-Ross stages of grief",
+     "p": 0.00043
     },
     {
-     "name": "Socioemotional selectivity",
-     "tier": "niche"
+     "main": "Socioemotional selectivity",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -2721,102 +2721,102 @@
    "topic": "Motivation and Emotion",
    "answers": [
     {
-     "name": "Maslow's hierarchy of needs",
-     "tier": "broad",
+     "main": "Maslow's hierarchy of needs",
      "aliases": [
       "hierarchy of needs"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Drive-reduction theory",
-     "tier": "broad"
+     "main": "Drive-reduction theory",
+     "p": 0.17
     },
     {
-     "name": "Arousal theory",
-     "tier": "broad"
+     "main": "Arousal theory",
+     "p": 0.14
     },
     {
-     "name": "James-Lange theory",
-     "tier": "broad"
+     "main": "James-Lange theory",
+     "p": 0.12
     },
     {
-     "name": "Cannon-Bard theory",
-     "tier": "medium"
+     "main": "Cannon-Bard theory",
+     "p": 0.046
     },
     {
-     "name": "Schachter-Singer two-factor theory",
-     "tier": "medium",
+     "main": "Schachter-Singer two-factor theory",
      "aliases": [
       "two-factor theory"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Incentive theory",
-     "tier": "medium"
+     "main": "Incentive theory",
+     "p": 0.037
     },
     {
-     "name": "Instinct theory",
-     "tier": "medium"
+     "main": "Instinct theory",
+     "p": 0.033
     },
     {
-     "name": "Yerkes-Dodson law",
-     "tier": "medium"
+     "main": "Yerkes-Dodson law",
+     "p": 0.029
     },
     {
-     "name": "Self-determination theory",
-     "tier": "medium"
+     "main": "Self-determination theory",
+     "p": 0.026
     },
     {
-     "name": "Opponent-process theory",
-     "tier": "niche"
+     "main": "Opponent-process theory",
+     "p": 0.0023
     },
     {
-     "name": "Facial feedback hypothesis",
-     "tier": "niche"
+     "main": "Facial feedback hypothesis",
+     "p": 0.002
     },
     {
-     "name": "Intrinsic motivation",
-     "tier": "niche"
+     "main": "Intrinsic motivation",
+     "p": 0.0018
     },
     {
-     "name": "Extrinsic motivation",
-     "tier": "niche"
+     "main": "Extrinsic motivation",
+     "p": 0.0015
     },
     {
-     "name": "Achievement motivation",
-     "tier": "niche"
+     "main": "Achievement motivation",
+     "p": 0.0013
     },
     {
-     "name": "Homeostasis",
-     "tier": "niche"
+     "main": "Homeostasis",
+     "p": 0.0012
     },
     {
-     "name": "Lazarus cognitive appraisal theory",
-     "tier": "niche"
+     "main": "Lazarus cognitive appraisal theory",
+     "p": 0.001
     },
     {
-     "name": "Zajonc's theory",
-     "tier": "niche"
+     "main": "Zajonc's theory",
+     "p": 0.00087
     },
     {
-     "name": "Flow",
-     "tier": "niche"
+     "main": "Flow",
+     "p": 0.00076
     },
     {
-     "name": "Grit",
-     "tier": "niche"
+     "main": "Grit",
+     "p": 0.00066
     },
     {
-     "name": "Basic emotions",
-     "tier": "niche"
+     "main": "Basic emotions",
+     "p": 0.00057
     },
     {
-     "name": "Display rules",
-     "tier": "niche"
+     "main": "Display rules",
+     "p": 0.0005
     },
     {
-     "name": "Broaden-and-build theory",
-     "tier": "niche"
+     "main": "Broaden-and-build theory",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -2830,115 +2830,115 @@
    "topic": "Personality",
    "answers": [
     {
-     "name": "Introvert",
-     "tier": "broad"
+     "main": "Introvert",
+     "p": 0.16
     },
     {
-     "name": "Extrovert",
-     "tier": "broad",
+     "main": "Extrovert",
      "aliases": [
       "extravert"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Big Five",
-     "tier": "broad"
+     "main": "Big Five",
+     "p": 0.12
     },
     {
-     "name": "Id",
-     "tier": "broad"
+     "main": "Id",
+     "p": 0.1
     },
     {
-     "name": "Ego",
-     "tier": "broad"
+     "main": "Ego",
+     "p": 0.086
     },
     {
-     "name": "Superego",
-     "tier": "broad"
+     "main": "Superego",
+     "p": 0.074
     },
     {
-     "name": "Openness",
-     "tier": "medium"
+     "main": "Openness",
+     "p": 0.038
     },
     {
-     "name": "Conscientiousness",
-     "tier": "medium"
+     "main": "Conscientiousness",
+     "p": 0.033
     },
     {
-     "name": "Agreeableness",
-     "tier": "medium"
+     "main": "Agreeableness",
+     "p": 0.03
     },
     {
-     "name": "Neuroticism",
-     "tier": "medium"
+     "main": "Neuroticism",
+     "p": 0.026
     },
     {
-     "name": "Defense mechanisms",
-     "tier": "medium"
+     "main": "Defense mechanisms",
+     "p": 0.024
     },
     {
-     "name": "Self-actualization",
-     "tier": "medium"
+     "main": "Self-actualization",
+     "p": 0.021
     },
     {
-     "name": "Collective unconscious",
-     "tier": "niche"
+     "main": "Collective unconscious",
+     "p": 0.0019
     },
     {
-     "name": "Inferiority complex",
-     "tier": "niche"
+     "main": "Inferiority complex",
+     "p": 0.0016
     },
     {
-     "name": "Archetypes",
-     "tier": "niche"
+     "main": "Archetypes",
+     "p": 0.0014
     },
     {
-     "name": "Unconditional positive regard",
-     "tier": "niche"
+     "main": "Unconditional positive regard",
+     "p": 0.0012
     },
     {
-     "name": "Self-efficacy",
-     "tier": "niche"
+     "main": "Self-efficacy",
+     "p": 0.0011
     },
     {
-     "name": "Reciprocal determinism",
-     "tier": "niche"
+     "main": "Reciprocal determinism",
+     "p": 0.00094
     },
     {
-     "name": "Locus of control",
-     "tier": "niche"
+     "main": "Locus of control",
+     "p": 0.00081
     },
     {
-     "name": "Trait theory",
-     "tier": "niche"
+     "main": "Trait theory",
+     "p": 0.00071
     },
     {
-     "name": "Myers-Briggs",
-     "tier": "niche"
+     "main": "Myers-Briggs",
+     "p": 0.00062
     },
     {
-     "name": "MMPI",
-     "tier": "niche"
+     "main": "MMPI",
+     "p": 0.00054
     },
     {
-     "name": "Rorschach inkblot test",
-     "tier": "niche"
+     "main": "Rorschach inkblot test",
+     "p": 0.00047
     },
     {
-     "name": "Thematic Apperception Test",
-     "tier": "niche"
+     "main": "Thematic Apperception Test",
+     "p": 0.00041
     },
     {
-     "name": "Barnum effect",
-     "tier": "niche"
+     "main": "Barnum effect",
+     "p": 0.00035
     },
     {
-     "name": "Spotlight effect",
-     "tier": "niche"
+     "main": "Spotlight effect",
+     "p": 0.00031
     },
     {
-     "name": "Self-serving bias",
-     "tier": "niche"
+     "main": "Self-serving bias",
+     "p": 0.00027
     }
    ],
    "decoys": [
@@ -2952,84 +2952,84 @@
    "topic": "Personality",
    "answers": [
     {
-     "name": "Denial",
-     "tier": "broad"
+     "main": "Denial",
+     "p": 0.21
     },
     {
-     "name": "Repression",
-     "tier": "broad"
+     "main": "Repression",
+     "p": 0.18
     },
     {
-     "name": "Projection",
-     "tier": "broad"
+     "main": "Projection",
+     "p": 0.15
     },
     {
-     "name": "Displacement",
-     "tier": "broad"
+     "main": "Displacement",
+     "p": 0.13
     },
     {
-     "name": "Rationalization",
-     "tier": "medium"
+     "main": "Rationalization",
+     "p": 0.049
     },
     {
-     "name": "Regression",
-     "tier": "medium"
+     "main": "Regression",
+     "p": 0.044
     },
     {
-     "name": "Sublimation",
-     "tier": "medium"
+     "main": "Sublimation",
+     "p": 0.039
     },
     {
-     "name": "Reaction formation",
-     "tier": "medium"
+     "main": "Reaction formation",
+     "p": 0.035
     },
     {
-     "name": "Intellectualization",
-     "tier": "niche"
+     "main": "Intellectualization",
+     "p": 0.0025
     },
     {
-     "name": "Undoing",
-     "tier": "niche"
+     "main": "Undoing",
+     "p": 0.0022
     },
     {
-     "name": "Compensation",
-     "tier": "niche"
+     "main": "Compensation",
+     "p": 0.0019
     },
     {
-     "name": "Identification",
-     "tier": "niche"
+     "main": "Identification",
+     "p": 0.0016
     },
     {
-     "name": "Isolation of affect",
-     "tier": "niche"
+     "main": "Isolation of affect",
+     "p": 0.0014
     },
     {
-     "name": "Splitting",
-     "tier": "niche"
+     "main": "Splitting",
+     "p": 0.0012
     },
     {
-     "name": "Dissociation",
-     "tier": "niche"
+     "main": "Dissociation",
+     "p": 0.0011
     },
     {
-     "name": "Acting out",
-     "tier": "niche"
+     "main": "Acting out",
+     "p": 0.00093
     },
     {
-     "name": "Introjection",
-     "tier": "niche"
+     "main": "Introjection",
+     "p": 0.00081
     },
     {
-     "name": "Suppression",
-     "tier": "niche"
+     "main": "Suppression",
+     "p": 0.00071
     },
     {
-     "name": "Fantasy",
-     "tier": "niche"
+     "main": "Fantasy",
+     "p": 0.00061
     },
     {
-     "name": "Passive aggression",
-     "tier": "niche"
+     "main": "Passive aggression",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -3043,124 +3043,124 @@
    "topic": "Psychological Disorders",
    "answers": [
     {
-     "name": "Depression",
-     "tier": "broad",
+     "main": "Depression",
      "aliases": [
       "major depressive disorder"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Anxiety",
-     "tier": "broad",
+     "main": "Anxiety",
      "aliases": [
       "generalized anxiety disorder"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Schizophrenia",
-     "tier": "broad"
+     "main": "Schizophrenia",
+     "p": 0.12
     },
     {
-     "name": "Bipolar disorder",
-     "tier": "broad"
+     "main": "Bipolar disorder",
+     "p": 0.11
     },
     {
-     "name": "ADHD",
-     "tier": "broad"
+     "main": "ADHD",
+     "p": 0.092
     },
     {
-     "name": "OCD",
-     "tier": "medium",
+     "main": "OCD",
      "aliases": [
       "obsessive-compulsive disorder"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "PTSD",
-     "tier": "medium",
+     "main": "PTSD",
      "aliases": [
       "post-traumatic stress disorder"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Panic disorder",
-     "tier": "medium"
+     "main": "Panic disorder",
+     "p": 0.032
     },
     {
-     "name": "Phobia",
-     "tier": "medium"
+     "main": "Phobia",
+     "p": 0.028
     },
     {
-     "name": "Autism spectrum disorder",
-     "tier": "medium"
+     "main": "Autism spectrum disorder",
+     "p": 0.025
     },
     {
-     "name": "Anorexia nervosa",
-     "tier": "medium"
+     "main": "Anorexia nervosa",
+     "p": 0.022
     },
     {
-     "name": "Bulimia nervosa",
-     "tier": "medium"
+     "main": "Bulimia nervosa",
+     "p": 0.02
     },
     {
-     "name": "Dissociative identity disorder",
-     "tier": "niche"
+     "main": "Dissociative identity disorder",
+     "p": 0.002
     },
     {
-     "name": "Borderline personality disorder",
-     "tier": "niche"
+     "main": "Borderline personality disorder",
+     "p": 0.0017
     },
     {
-     "name": "Antisocial personality disorder",
-     "tier": "niche"
+     "main": "Antisocial personality disorder",
+     "p": 0.0015
     },
     {
-     "name": "Narcissistic personality disorder",
-     "tier": "niche"
+     "main": "Narcissistic personality disorder",
+     "p": 0.0013
     },
     {
-     "name": "Persistent depressive disorder",
-     "tier": "niche"
+     "main": "Persistent depressive disorder",
+     "p": 0.0012
     },
     {
-     "name": "Social anxiety disorder",
-     "tier": "niche"
+     "main": "Social anxiety disorder",
+     "p": 0.001
     },
     {
-     "name": "Agoraphobia",
-     "tier": "niche"
+     "main": "Agoraphobia",
+     "p": 0.00087
     },
     {
-     "name": "Binge-eating disorder",
-     "tier": "niche"
+     "main": "Binge-eating disorder",
+     "p": 0.00076
     },
     {
-     "name": "Hoarding disorder",
-     "tier": "niche"
+     "main": "Hoarding disorder",
+     "p": 0.00066
     },
     {
-     "name": "Body dysmorphic disorder",
-     "tier": "niche"
+     "main": "Body dysmorphic disorder",
+     "p": 0.00057
     },
     {
-     "name": "Conversion disorder",
-     "tier": "niche"
+     "main": "Conversion disorder",
+     "p": 0.0005
     },
     {
-     "name": "Illness anxiety disorder",
-     "tier": "niche"
+     "main": "Illness anxiety disorder",
+     "p": 0.00043
     },
     {
-     "name": "Seasonal affective disorder",
-     "tier": "niche"
+     "main": "Seasonal affective disorder",
+     "p": 0.00038
     },
     {
-     "name": "Tourette's syndrome",
-     "tier": "niche"
+     "main": "Tourette's syndrome",
+     "p": 0.00033
     },
     {
-     "name": "Delusional disorder",
-     "tier": "niche"
+     "main": "Delusional disorder",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -3174,100 +3174,100 @@
    "topic": "Psychological Disorders",
    "answers": [
     {
-     "name": "Hallucinations",
-     "tier": "broad"
+     "main": "Hallucinations",
+     "p": 0.19
     },
     {
-     "name": "Delusions",
-     "tier": "broad"
+     "main": "Delusions",
+     "p": 0.17
     },
     {
-     "name": "Anxiety",
-     "tier": "broad"
+     "main": "Anxiety",
+     "p": 0.14
     },
     {
-     "name": "Mood disorders",
-     "tier": "broad"
+     "main": "Mood disorders",
+     "p": 0.12
     },
     {
-     "name": "Positive symptoms",
-     "tier": "medium"
+     "main": "Positive symptoms",
+     "p": 0.046
     },
     {
-     "name": "Negative symptoms",
-     "tier": "medium"
+     "main": "Negative symptoms",
+     "p": 0.041
     },
     {
-     "name": "Flat affect",
-     "tier": "medium"
+     "main": "Flat affect",
+     "p": 0.037
     },
     {
-     "name": "Mania",
-     "tier": "medium"
+     "main": "Mania",
+     "p": 0.033
     },
     {
-     "name": "Obsessions",
-     "tier": "medium"
+     "main": "Obsessions",
+     "p": 0.029
     },
     {
-     "name": "Compulsions",
-     "tier": "medium"
+     "main": "Compulsions",
+     "p": 0.026
     },
     {
-     "name": "DSM-5",
-     "tier": "niche"
+     "main": "DSM-5",
+     "p": 0.0023
     },
     {
-     "name": "Comorbidity",
-     "tier": "niche"
+     "main": "Comorbidity",
+     "p": 0.002
     },
     {
-     "name": "Disorganized speech",
-     "tier": "niche"
+     "main": "Disorganized speech",
+     "p": 0.0017
     },
     {
-     "name": "Catatonia",
-     "tier": "niche"
+     "main": "Catatonia",
+     "p": 0.0015
     },
     {
-     "name": "Anhedonia",
-     "tier": "niche"
+     "main": "Anhedonia",
+     "p": 0.0013
     },
     {
-     "name": "Dissociation",
-     "tier": "niche"
+     "main": "Dissociation",
+     "p": 0.0012
     },
     {
-     "name": "Neurodevelopmental disorders",
-     "tier": "niche"
+     "main": "Neurodevelopmental disorders",
+     "p": 0.001
     },
     {
-     "name": "Somatic symptom disorders",
-     "tier": "niche"
+     "main": "Somatic symptom disorders",
+     "p": 0.00087
     },
     {
-     "name": "Trauma- and stressor-related disorders",
-     "tier": "niche"
+     "main": "Trauma- and stressor-related disorders",
+     "p": 0.00076
     },
     {
-     "name": "Feeding and eating disorders",
-     "tier": "niche"
+     "main": "Feeding and eating disorders",
+     "p": 0.00066
     },
     {
-     "name": "Medical model",
-     "tier": "niche"
+     "main": "Medical model",
+     "p": 0.00057
     },
     {
-     "name": "Diathesis-stress model",
-     "tier": "niche"
+     "main": "Diathesis-stress model",
+     "p": 0.0005
     },
     {
-     "name": "Biopsychosocial model",
-     "tier": "niche"
+     "main": "Biopsychosocial model",
+     "p": 0.00043
     },
     {
-     "name": "Rosenhan study",
-     "tier": "niche"
+     "main": "Rosenhan study",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -3281,122 +3281,122 @@
    "topic": "Treatment",
    "answers": [
     {
-     "name": "Psychotherapy",
-     "tier": "broad",
+     "main": "Psychotherapy",
      "aliases": [
       "talk therapy"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Cognitive behavioral therapy",
-     "tier": "broad",
+     "main": "Cognitive behavioral therapy",
      "aliases": [
       "CBT"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Medication",
-     "tier": "broad"
+     "main": "Medication",
+     "p": 0.14
     },
     {
-     "name": "Group therapy",
-     "tier": "broad"
+     "main": "Group therapy",
+     "p": 0.12
     },
     {
-     "name": "Psychoanalysis",
-     "tier": "medium"
+     "main": "Psychoanalysis",
+     "p": 0.046
     },
     {
-     "name": "Humanistic therapy",
-     "tier": "medium",
+     "main": "Humanistic therapy",
      "aliases": [
       "client-centered therapy"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Exposure therapy",
-     "tier": "medium"
+     "main": "Exposure therapy",
+     "p": 0.037
     },
     {
-     "name": "Systematic desensitization",
-     "tier": "medium"
+     "main": "Systematic desensitization",
+     "p": 0.033
     },
     {
-     "name": "Family therapy",
-     "tier": "medium"
+     "main": "Family therapy",
+     "p": 0.029
     },
     {
-     "name": "Behavior therapy",
-     "tier": "medium"
+     "main": "Behavior therapy",
+     "p": 0.026
     },
     {
-     "name": "Rational emotive behavior therapy",
-     "tier": "niche",
+     "main": "Rational emotive behavior therapy",
      "aliases": [
       "REBT"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Aversive conditioning",
-     "tier": "niche"
+     "main": "Aversive conditioning",
+     "p": 0.002
     },
     {
-     "name": "Token economy",
-     "tier": "niche"
+     "main": "Token economy",
+     "p": 0.0017
     },
     {
-     "name": "Flooding",
-     "tier": "niche"
+     "main": "Flooding",
+     "p": 0.0015
     },
     {
-     "name": "Free association",
-     "tier": "niche"
+     "main": "Free association",
+     "p": 0.0013
     },
     {
-     "name": "Dream analysis",
-     "tier": "niche"
+     "main": "Dream analysis",
+     "p": 0.0012
     },
     {
-     "name": "Active listening",
-     "tier": "niche"
+     "main": "Active listening",
+     "p": 0.001
     },
     {
-     "name": "Dialectical behavior therapy",
-     "tier": "niche",
+     "main": "Dialectical behavior therapy",
      "aliases": [
       "DBT"
-     ]
+     ],
+     "p": 0.00087
     },
     {
-     "name": "Electroconvulsive therapy",
-     "tier": "niche",
+     "main": "Electroconvulsive therapy",
      "aliases": [
       "ECT"
-     ]
+     ],
+     "p": 0.00076
     },
     {
-     "name": "Transcranial magnetic stimulation",
-     "tier": "niche"
+     "main": "Transcranial magnetic stimulation",
+     "p": 0.00066
     },
     {
-     "name": "Lobotomy",
-     "tier": "niche"
+     "main": "Lobotomy",
+     "p": 0.00057
     },
     {
-     "name": "SSRIs",
-     "tier": "niche"
+     "main": "SSRIs",
+     "p": 0.0005
     },
     {
-     "name": "Antipsychotics",
-     "tier": "niche"
+     "main": "Antipsychotics",
+     "p": 0.00043
     },
     {
-     "name": "Lithium",
-     "tier": "niche"
+     "main": "Lithium",
+     "p": 0.00038
     },
     {
-     "name": "Mindfulness-based therapy",
-     "tier": "niche"
+     "main": "Mindfulness-based therapy",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -3410,108 +3410,108 @@
    "topic": "Social Psychology",
    "answers": [
     {
-     "name": "Conformity",
-     "tier": "broad"
+     "main": "Conformity",
+     "p": 0.17
     },
     {
-     "name": "Obedience",
-     "tier": "broad"
+     "main": "Obedience",
+     "p": 0.15
     },
     {
-     "name": "Peer pressure",
-     "tier": "broad"
+     "main": "Peer pressure",
+     "p": 0.13
     },
     {
-     "name": "Stereotype",
-     "tier": "broad"
+     "main": "Stereotype",
+     "p": 0.11
     },
     {
-     "name": "Prejudice",
-     "tier": "broad"
+     "main": "Prejudice",
+     "p": 0.094
     },
     {
-     "name": "Attribution theory",
-     "tier": "medium"
+     "main": "Attribution theory",
+     "p": 0.041
     },
     {
-     "name": "Fundamental attribution error",
-     "tier": "medium"
+     "main": "Fundamental attribution error",
+     "p": 0.037
     },
     {
-     "name": "Cognitive dissonance",
-     "tier": "medium"
+     "main": "Cognitive dissonance",
+     "p": 0.033
     },
     {
-     "name": "Groupthink",
-     "tier": "medium"
+     "main": "Groupthink",
+     "p": 0.029
     },
     {
-     "name": "Bystander effect",
-     "tier": "medium"
+     "main": "Bystander effect",
+     "p": 0.026
     },
     {
-     "name": "Social loafing",
-     "tier": "medium"
+     "main": "Social loafing",
+     "p": 0.023
     },
     {
-     "name": "Group polarization",
-     "tier": "niche"
+     "main": "Group polarization",
+     "p": 0.0021
     },
     {
-     "name": "Deindividuation",
-     "tier": "niche"
+     "main": "Deindividuation",
+     "p": 0.0018
     },
     {
-     "name": "Social facilitation",
-     "tier": "niche"
+     "main": "Social facilitation",
+     "p": 0.0016
     },
     {
-     "name": "Foot-in-the-door",
-     "tier": "niche"
+     "main": "Foot-in-the-door",
+     "p": 0.0014
     },
     {
-     "name": "Door-in-the-face",
-     "tier": "niche"
+     "main": "Door-in-the-face",
+     "p": 0.0012
     },
     {
-     "name": "Mere exposure effect",
-     "tier": "niche"
+     "main": "Mere exposure effect",
+     "p": 0.001
     },
     {
-     "name": "Just-world phenomenon",
-     "tier": "niche"
+     "main": "Just-world phenomenon",
+     "p": 0.00089
     },
     {
-     "name": "Self-fulfilling prophecy",
-     "tier": "niche"
+     "main": "Self-fulfilling prophecy",
+     "p": 0.00078
     },
     {
-     "name": "Ingroup bias",
-     "tier": "niche"
+     "main": "Ingroup bias",
+     "p": 0.00067
     },
     {
-     "name": "Outgroup homogeneity",
-     "tier": "niche"
+     "main": "Outgroup homogeneity",
+     "p": 0.00059
     },
     {
-     "name": "Scapegoat theory",
-     "tier": "niche"
+     "main": "Scapegoat theory",
+     "p": 0.00051
     },
     {
-     "name": "Central route persuasion",
-     "tier": "niche"
+     "main": "Central route persuasion",
+     "p": 0.00044
     },
     {
-     "name": "Peripheral route persuasion",
-     "tier": "niche"
+     "main": "Peripheral route persuasion",
+     "p": 0.00039
     },
     {
-     "name": "Normative social influence",
-     "tier": "niche"
+     "main": "Normative social influence",
+     "p": 0.00034
     },
     {
-     "name": "Informational social influence",
-     "tier": "niche"
+     "main": "Informational social influence",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -3525,95 +3525,95 @@
    "topic": "Social Psychology",
    "answers": [
     {
-     "name": "Milgram obedience experiment",
-     "tier": "broad",
+     "main": "Milgram obedience experiment",
      "aliases": [
       "Milgram experiment"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Stanford prison experiment",
-     "tier": "broad"
+     "main": "Stanford prison experiment",
+     "p": 0.17
     },
     {
-     "name": "Little Albert experiment",
-     "tier": "broad"
+     "main": "Little Albert experiment",
+     "p": 0.15
     },
     {
-     "name": "Pavlov's dogs",
-     "tier": "broad"
+     "main": "Pavlov's dogs",
+     "p": 0.13
     },
     {
-     "name": "Asch conformity experiment",
-     "tier": "medium"
+     "main": "Asch conformity experiment",
+     "p": 0.048
     },
     {
-     "name": "Bobo doll experiment",
-     "tier": "medium"
+     "main": "Bobo doll experiment",
+     "p": 0.042
     },
     {
-     "name": "Harlow's monkey experiment",
-     "tier": "medium"
+     "main": "Harlow's monkey experiment",
+     "p": 0.038
     },
     {
-     "name": "Marshmallow test",
-     "tier": "medium"
+     "main": "Marshmallow test",
+     "p": 0.034
     },
     {
-     "name": "Strange situation",
-     "tier": "medium"
+     "main": "Strange situation",
+     "p": 0.03
     },
     {
-     "name": "Robbers Cave experiment",
-     "tier": "niche"
+     "main": "Robbers Cave experiment",
+     "p": 0.0024
     },
     {
-     "name": "Kitty Genovese case",
-     "tier": "niche"
+     "main": "Kitty Genovese case",
+     "p": 0.0021
     },
     {
-     "name": "Festinger's cognitive dissonance study",
-     "tier": "niche"
+     "main": "Festinger's cognitive dissonance study",
+     "p": 0.0018
     },
     {
-     "name": "Loftus car crash study",
-     "tier": "niche"
+     "main": "Loftus car crash study",
+     "p": 0.0016
     },
     {
-     "name": "Rosenhan experiment",
-     "tier": "niche"
+     "main": "Rosenhan experiment",
+     "p": 0.0014
     },
     {
-     "name": "Clark doll test",
-     "tier": "niche"
+     "main": "Clark doll test",
+     "p": 0.0012
     },
     {
-     "name": "Visual cliff experiment",
-     "tier": "niche"
+     "main": "Visual cliff experiment",
+     "p": 0.001
     },
     {
-     "name": "Good Samaritan experiment",
-     "tier": "niche"
+     "main": "Good Samaritan experiment",
+     "p": 0.0009
     },
     {
-     "name": "Learned helplessness dogs",
-     "tier": "niche"
+     "main": "Learned helplessness dogs",
+     "p": 0.00078
     },
     {
-     "name": "Split-brain studies",
-     "tier": "niche"
+     "main": "Split-brain studies",
+     "p": 0.00068
     },
     {
-     "name": "Seligman's dogs",
-     "tier": "niche"
+     "main": "Seligman's dogs",
+     "p": 0.00059
     },
     {
-     "name": "Rat Park",
-     "tier": "niche"
+     "main": "Rat Park",
+     "p": 0.00052
     },
     {
-     "name": "Hawthorne studies",
-     "tier": "niche"
+     "main": "Hawthorne studies",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -3627,95 +3627,95 @@
    "topic": "Sociology Foundations",
    "answers": [
     {
-     "name": "Functionalism",
-     "tier": "broad",
+     "main": "Functionalism",
      "aliases": [
       "structural functionalism"
-     ]
+     ],
+     "p": 0.23
     },
     {
-     "name": "Conflict theory",
-     "tier": "broad"
+     "main": "Conflict theory",
+     "p": 0.2
     },
     {
-     "name": "Symbolic interactionism",
-     "tier": "broad"
+     "main": "Symbolic interactionism",
+     "p": 0.17
     },
     {
-     "name": "Feminist theory",
-     "tier": "medium"
+     "main": "Feminist theory",
+     "p": 0.056
     },
     {
-     "name": "Social exchange theory",
-     "tier": "medium"
+     "main": "Social exchange theory",
+     "p": 0.05
     },
     {
-     "name": "Rational choice theory",
-     "tier": "medium"
+     "main": "Rational choice theory",
+     "p": 0.044
     },
     {
-     "name": "Critical race theory",
-     "tier": "medium"
+     "main": "Critical race theory",
+     "p": 0.039
     },
     {
-     "name": "Social constructionism",
-     "tier": "medium"
+     "main": "Social constructionism",
+     "p": 0.035
     },
     {
-     "name": "Dramaturgy",
-     "tier": "niche"
+     "main": "Dramaturgy",
+     "p": 0.0028
     },
     {
-     "name": "Labeling theory",
-     "tier": "niche"
+     "main": "Labeling theory",
+     "p": 0.0024
     },
     {
-     "name": "Strain theory",
-     "tier": "niche"
+     "main": "Strain theory",
+     "p": 0.0021
     },
     {
-     "name": "Postmodern theory",
-     "tier": "niche"
+     "main": "Postmodern theory",
+     "p": 0.0018
     },
     {
-     "name": "World-systems theory",
-     "tier": "niche"
+     "main": "World-systems theory",
+     "p": 0.0016
     },
     {
-     "name": "Queer theory",
-     "tier": "niche"
+     "main": "Queer theory",
+     "p": 0.0014
     },
     {
-     "name": "Ethnomethodology",
-     "tier": "niche"
+     "main": "Ethnomethodology",
+     "p": 0.0012
     },
     {
-     "name": "Manifest function",
-     "tier": "niche"
+     "main": "Manifest function",
+     "p": 0.0011
     },
     {
-     "name": "Latent function",
-     "tier": "niche"
+     "main": "Latent function",
+     "p": 0.00092
     },
     {
-     "name": "Dysfunction",
-     "tier": "niche"
+     "main": "Dysfunction",
+     "p": 0.0008
     },
     {
-     "name": "Looking-glass self",
-     "tier": "niche"
+     "main": "Looking-glass self",
+     "p": 0.0007
     },
     {
-     "name": "Sociological imagination",
-     "tier": "niche"
+     "main": "Sociological imagination",
+     "p": 0.00061
     },
     {
-     "name": "Verstehen",
-     "tier": "niche"
+     "main": "Verstehen",
+     "p": 0.00053
     },
     {
-     "name": "Social Darwinism",
-     "tier": "niche"
+     "main": "Social Darwinism",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -3729,157 +3729,157 @@
    "topic": "Sociology Foundations",
    "answers": [
     {
-     "name": "Karl Marx",
-     "tier": "broad",
+     "main": "Karl Marx",
      "aliases": [
       "Marx"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Émile Durkheim",
-     "tier": "broad",
+     "main": "Émile Durkheim",
      "aliases": [
       "Durkheim"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Max Weber",
-     "tier": "broad",
+     "main": "Max Weber",
      "aliases": [
       "Weber"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Auguste Comte",
-     "tier": "broad",
+     "main": "Auguste Comte",
      "aliases": [
       "Comte"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "W.E.B. Du Bois",
-     "tier": "medium"
+     "main": "W.E.B. Du Bois",
+     "p": 0.046
     },
     {
-     "name": "Harriet Martineau",
-     "tier": "medium",
+     "main": "Harriet Martineau",
      "aliases": [
       "Martineau"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Erving Goffman",
-     "tier": "medium",
+     "main": "Erving Goffman",
      "aliases": [
       "Goffman"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "C. Wright Mills",
-     "tier": "medium",
+     "main": "C. Wright Mills",
      "aliases": [
       "Mills"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Robert Merton",
-     "tier": "medium",
+     "main": "Robert Merton",
      "aliases": [
       "Merton"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "George Herbert Mead",
-     "tier": "medium",
+     "main": "George Herbert Mead",
      "aliases": [
       "Mead"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Talcott Parsons",
-     "tier": "niche",
+     "main": "Talcott Parsons",
      "aliases": [
       "Parsons"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Herbert Spencer",
-     "tier": "niche",
+     "main": "Herbert Spencer",
      "aliases": [
       "Spencer"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Jane Addams",
-     "tier": "niche"
+     "main": "Jane Addams",
+     "p": 0.0017
     },
     {
-     "name": "Charles Horton Cooley",
-     "tier": "niche",
+     "main": "Charles Horton Cooley",
      "aliases": [
       "Cooley"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Georg Simmel",
-     "tier": "niche",
+     "main": "Georg Simmel",
      "aliases": [
       "Simmel"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Pierre Bourdieu",
-     "tier": "niche",
+     "main": "Pierre Bourdieu",
      "aliases": [
       "Bourdieu"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Patricia Hill Collins",
-     "tier": "niche"
+     "main": "Patricia Hill Collins",
+     "p": 0.001
     },
     {
-     "name": "Michel Foucault",
-     "tier": "niche",
+     "main": "Michel Foucault",
      "aliases": [
       "Foucault"
-     ]
+     ],
+     "p": 0.00087
     },
     {
-     "name": "Herbert Blumer",
-     "tier": "niche",
+     "main": "Herbert Blumer",
      "aliases": [
       "Blumer"
-     ]
+     ],
+     "p": 0.00076
     },
     {
-     "name": "Ferdinand Tönnies",
-     "tier": "niche",
+     "main": "Ferdinand Tönnies",
      "aliases": [
       "Tonnies"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Anthony Giddens",
-     "tier": "niche",
+     "main": "Anthony Giddens",
      "aliases": [
       "Giddens"
-     ]
+     ],
+     "p": 0.00057
     },
     {
-     "name": "Robert Putnam",
-     "tier": "niche",
+     "main": "Robert Putnam",
      "aliases": [
       "Putnam"
-     ]
+     ],
+     "p": 0.0005
     },
     {
-     "name": "Arlie Hochschild",
-     "tier": "niche"
+     "main": "Arlie Hochschild",
+     "p": 0.00043
     },
     {
-     "name": "Thorstein Veblen",
-     "tier": "niche"
+     "main": "Thorstein Veblen",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -3893,96 +3893,96 @@
    "topic": "Socialization",
    "answers": [
     {
-     "name": "Family",
-     "tier": "broad"
+     "main": "Family",
+     "p": 0.18
     },
     {
-     "name": "School",
-     "tier": "broad"
+     "main": "School",
+     "p": 0.15
     },
     {
-     "name": "Peers",
-     "tier": "broad"
+     "main": "Peers",
+     "p": 0.13
     },
     {
-     "name": "Media",
-     "tier": "broad"
+     "main": "Media",
+     "p": 0.11
     },
     {
-     "name": "Religion",
-     "tier": "broad"
+     "main": "Religion",
+     "p": 0.096
     },
     {
-     "name": "Workplace",
-     "tier": "medium"
+     "main": "Workplace",
+     "p": 0.042
     },
     {
-     "name": "Social media",
-     "tier": "medium"
+     "main": "Social media",
+     "p": 0.038
     },
     {
-     "name": "Community",
-     "tier": "medium"
+     "main": "Community",
+     "p": 0.034
     },
     {
-     "name": "Government",
-     "tier": "medium"
+     "main": "Government",
+     "p": 0.03
     },
     {
-     "name": "Sports teams",
-     "tier": "medium"
+     "main": "Sports teams",
+     "p": 0.027
     },
     {
-     "name": "Mass media",
-     "tier": "niche"
+     "main": "Mass media",
+     "p": 0.0021
     },
     {
-     "name": "Total institutions",
-     "tier": "niche"
+     "main": "Total institutions",
+     "p": 0.0018
     },
     {
-     "name": "Resocialization",
-     "tier": "niche"
+     "main": "Resocialization",
+     "p": 0.0016
     },
     {
-     "name": "Anticipatory socialization",
-     "tier": "niche"
+     "main": "Anticipatory socialization",
+     "p": 0.0014
     },
     {
-     "name": "Primary socialization",
-     "tier": "niche"
+     "main": "Primary socialization",
+     "p": 0.0012
     },
     {
-     "name": "Secondary socialization",
-     "tier": "niche"
+     "main": "Secondary socialization",
+     "p": 0.0011
     },
     {
-     "name": "Gender socialization",
-     "tier": "niche"
+     "main": "Gender socialization",
+     "p": 0.00092
     },
     {
-     "name": "Military",
-     "tier": "niche"
+     "main": "Military",
+     "p": 0.0008
     },
     {
-     "name": "Prison",
-     "tier": "niche"
+     "main": "Prison",
+     "p": 0.00069
     },
     {
-     "name": "Neighborhood",
-     "tier": "niche"
+     "main": "Neighborhood",
+     "p": 0.0006
     },
     {
-     "name": "Generalized other",
-     "tier": "niche"
+     "main": "Generalized other",
+     "p": 0.00053
     },
     {
-     "name": "Significant others",
-     "tier": "niche"
+     "main": "Significant others",
+     "p": 0.00046
     },
     {
-     "name": "Reference groups",
-     "tier": "niche"
+     "main": "Reference groups",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -3996,104 +3996,104 @@
    "topic": "Groups and Organizations",
    "answers": [
     {
-     "name": "Primary group",
-     "tier": "broad"
+     "main": "Primary group",
+     "p": 0.17
     },
     {
-     "name": "Secondary group",
-     "tier": "broad"
+     "main": "Secondary group",
+     "p": 0.15
     },
     {
-     "name": "Ingroup",
-     "tier": "broad"
+     "main": "Ingroup",
+     "p": 0.13
     },
     {
-     "name": "Outgroup",
-     "tier": "broad"
+     "main": "Outgroup",
+     "p": 0.11
     },
     {
-     "name": "Peer group",
-     "tier": "broad"
+     "main": "Peer group",
+     "p": 0.094
     },
     {
-     "name": "Reference group",
-     "tier": "medium"
+     "main": "Reference group",
+     "p": 0.041
     },
     {
-     "name": "Dyad",
-     "tier": "medium"
+     "main": "Dyad",
+     "p": 0.037
     },
     {
-     "name": "Triad",
-     "tier": "medium"
+     "main": "Triad",
+     "p": 0.033
     },
     {
-     "name": "Bureaucracy",
-     "tier": "medium"
+     "main": "Bureaucracy",
+     "p": 0.029
     },
     {
-     "name": "Formal organization",
-     "tier": "medium"
+     "main": "Formal organization",
+     "p": 0.026
     },
     {
-     "name": "Social network",
-     "tier": "medium"
+     "main": "Social network",
+     "p": 0.023
     },
     {
-     "name": "Gemeinschaft",
-     "tier": "niche"
+     "main": "Gemeinschaft",
+     "p": 0.0021
     },
     {
-     "name": "Gesellschaft",
-     "tier": "niche"
+     "main": "Gesellschaft",
+     "p": 0.0018
     },
     {
-     "name": "Iron law of oligarchy",
-     "tier": "niche"
+     "main": "Iron law of oligarchy",
+     "p": 0.0016
     },
     {
-     "name": "McDonaldization",
-     "tier": "niche"
+     "main": "McDonaldization",
+     "p": 0.0014
     },
     {
-     "name": "Iron cage",
-     "tier": "niche"
+     "main": "Iron cage",
+     "p": 0.0012
     },
     {
-     "name": "Ideal type",
-     "tier": "niche"
+     "main": "Ideal type",
+     "p": 0.001
     },
     {
-     "name": "Voluntary association",
-     "tier": "niche"
+     "main": "Voluntary association",
+     "p": 0.00089
     },
     {
-     "name": "Coercive organization",
-     "tier": "niche"
+     "main": "Coercive organization",
+     "p": 0.00078
     },
     {
-     "name": "Utilitarian organization",
-     "tier": "niche"
+     "main": "Utilitarian organization",
+     "p": 0.00068
     },
     {
-     "name": "Groupthink",
-     "tier": "niche"
+     "main": "Groupthink",
+     "p": 0.00059
     },
     {
-     "name": "Expressive leader",
-     "tier": "niche"
+     "main": "Expressive leader",
+     "p": 0.00051
     },
     {
-     "name": "Instrumental leader",
-     "tier": "niche"
+     "main": "Instrumental leader",
+     "p": 0.00044
     },
     {
-     "name": "Weak ties",
-     "tier": "niche"
+     "main": "Weak ties",
+     "p": 0.00039
     },
     {
-     "name": "Social capital",
-     "tier": "niche"
+     "main": "Social capital",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -4107,104 +4107,104 @@
    "topic": "Deviance",
    "answers": [
     {
-     "name": "Deviance",
-     "tier": "broad"
+     "main": "Deviance",
+     "p": 0.17
     },
     {
-     "name": "Crime",
-     "tier": "broad"
+     "main": "Crime",
+     "p": 0.15
     },
     {
-     "name": "Social control",
-     "tier": "broad"
+     "main": "Social control",
+     "p": 0.13
     },
     {
-     "name": "Norms",
-     "tier": "broad"
+     "main": "Norms",
+     "p": 0.11
     },
     {
-     "name": "Sanctions",
-     "tier": "broad"
+     "main": "Sanctions",
+     "p": 0.094
     },
     {
-     "name": "Labeling theory",
-     "tier": "medium"
+     "main": "Labeling theory",
+     "p": 0.041
     },
     {
-     "name": "Strain theory",
-     "tier": "medium"
+     "main": "Strain theory",
+     "p": 0.037
     },
     {
-     "name": "Differential association",
-     "tier": "medium"
+     "main": "Differential association",
+     "p": 0.033
     },
     {
-     "name": "Stigma",
-     "tier": "medium"
+     "main": "Stigma",
+     "p": 0.029
     },
     {
-     "name": "Formal sanctions",
-     "tier": "medium"
+     "main": "Formal sanctions",
+     "p": 0.026
     },
     {
-     "name": "Informal sanctions",
-     "tier": "medium"
+     "main": "Informal sanctions",
+     "p": 0.023
     },
     {
-     "name": "Folkways",
-     "tier": "niche"
+     "main": "Folkways",
+     "p": 0.0021
     },
     {
-     "name": "Mores",
-     "tier": "niche"
+     "main": "Mores",
+     "p": 0.0018
     },
     {
-     "name": "Taboos",
-     "tier": "niche"
+     "main": "Taboos",
+     "p": 0.0016
     },
     {
-     "name": "Anomie",
-     "tier": "niche"
+     "main": "Anomie",
+     "p": 0.0014
     },
     {
-     "name": "Primary deviance",
-     "tier": "niche"
+     "main": "Primary deviance",
+     "p": 0.0012
     },
     {
-     "name": "Secondary deviance",
-     "tier": "niche"
+     "main": "Secondary deviance",
+     "p": 0.001
     },
     {
-     "name": "Control theory",
-     "tier": "niche"
+     "main": "Control theory",
+     "p": 0.00089
     },
     {
-     "name": "Broken windows theory",
-     "tier": "niche"
+     "main": "Broken windows theory",
+     "p": 0.00078
     },
     {
-     "name": "White-collar crime",
-     "tier": "niche"
+     "main": "White-collar crime",
+     "p": 0.00068
     },
     {
-     "name": "Victimless crime",
-     "tier": "niche"
+     "main": "Victimless crime",
+     "p": 0.00059
     },
     {
-     "name": "Recidivism",
-     "tier": "niche"
+     "main": "Recidivism",
+     "p": 0.00051
     },
     {
-     "name": "Restorative justice",
-     "tier": "niche"
+     "main": "Restorative justice",
+     "p": 0.00044
     },
     {
-     "name": "Moral panic",
-     "tier": "niche"
+     "main": "Moral panic",
+     "p": 0.00039
     },
     {
-     "name": "Medicalization of deviance",
-     "tier": "niche"
+     "main": "Medicalization of deviance",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -4218,104 +4218,104 @@
    "topic": "Culture",
    "answers": [
     {
-     "name": "Values",
-     "tier": "broad"
+     "main": "Values",
+     "p": 0.17
     },
     {
-     "name": "Norms",
-     "tier": "broad"
+     "main": "Norms",
+     "p": 0.15
     },
     {
-     "name": "Beliefs",
-     "tier": "broad"
+     "main": "Beliefs",
+     "p": 0.13
     },
     {
-     "name": "Language",
-     "tier": "broad"
+     "main": "Language",
+     "p": 0.11
     },
     {
-     "name": "Symbols",
-     "tier": "broad"
+     "main": "Symbols",
+     "p": 0.094
     },
     {
-     "name": "Material culture",
-     "tier": "medium"
+     "main": "Material culture",
+     "p": 0.041
     },
     {
-     "name": "Nonmaterial culture",
-     "tier": "medium"
+     "main": "Nonmaterial culture",
+     "p": 0.037
     },
     {
-     "name": "Subculture",
-     "tier": "medium"
+     "main": "Subculture",
+     "p": 0.033
     },
     {
-     "name": "Counterculture",
-     "tier": "medium"
+     "main": "Counterculture",
+     "p": 0.029
     },
     {
-     "name": "Ethnocentrism",
-     "tier": "medium"
+     "main": "Ethnocentrism",
+     "p": 0.026
     },
     {
-     "name": "Cultural relativism",
-     "tier": "medium"
+     "main": "Cultural relativism",
+     "p": 0.023
     },
     {
-     "name": "Folkways",
-     "tier": "niche"
+     "main": "Folkways",
+     "p": 0.0021
     },
     {
-     "name": "Mores",
-     "tier": "niche"
+     "main": "Mores",
+     "p": 0.0018
     },
     {
-     "name": "Taboos",
-     "tier": "niche"
+     "main": "Taboos",
+     "p": 0.0016
     },
     {
-     "name": "Cultural lag",
-     "tier": "niche"
+     "main": "Cultural lag",
+     "p": 0.0014
     },
     {
-     "name": "Culture shock",
-     "tier": "niche"
+     "main": "Culture shock",
+     "p": 0.0012
     },
     {
-     "name": "Cultural diffusion",
-     "tier": "niche"
+     "main": "Cultural diffusion",
+     "p": 0.001
     },
     {
-     "name": "Sapir-Whorf hypothesis",
-     "tier": "niche"
+     "main": "Sapir-Whorf hypothesis",
+     "p": 0.00089
     },
     {
-     "name": "High culture",
-     "tier": "niche"
+     "main": "High culture",
+     "p": 0.00078
     },
     {
-     "name": "Popular culture",
-     "tier": "niche"
+     "main": "Popular culture",
+     "p": 0.00068
     },
     {
-     "name": "Cultural universals",
-     "tier": "niche"
+     "main": "Cultural universals",
+     "p": 0.00059
     },
     {
-     "name": "Xenocentrism",
-     "tier": "niche"
+     "main": "Xenocentrism",
+     "p": 0.00051
     },
     {
-     "name": "Multiculturalism",
-     "tier": "niche"
+     "main": "Multiculturalism",
+     "p": 0.00044
     },
     {
-     "name": "Assimilation",
-     "tier": "niche"
+     "main": "Assimilation",
+     "p": 0.00039
     },
     {
-     "name": "Cultural capital",
-     "tier": "niche"
+     "main": "Cultural capital",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -4329,108 +4329,108 @@
    "topic": "Stratification",
    "answers": [
     {
-     "name": "Social class",
-     "tier": "broad"
+     "main": "Social class",
+     "p": 0.17
     },
     {
-     "name": "Poverty",
-     "tier": "broad"
+     "main": "Poverty",
+     "p": 0.15
     },
     {
-     "name": "Inequality",
-     "tier": "broad"
+     "main": "Inequality",
+     "p": 0.13
     },
     {
-     "name": "Wealth",
-     "tier": "broad"
+     "main": "Wealth",
+     "p": 0.11
     },
     {
-     "name": "Income",
-     "tier": "broad"
+     "main": "Income",
+     "p": 0.094
     },
     {
-     "name": "Social mobility",
-     "tier": "medium"
+     "main": "Social mobility",
+     "p": 0.041
     },
     {
-     "name": "Caste system",
-     "tier": "medium"
+     "main": "Caste system",
+     "p": 0.037
     },
     {
-     "name": "Class system",
-     "tier": "medium"
+     "main": "Class system",
+     "p": 0.033
     },
     {
-     "name": "Socioeconomic status",
-     "tier": "medium"
+     "main": "Socioeconomic status",
+     "p": 0.029
     },
     {
-     "name": "Upward mobility",
-     "tier": "medium"
+     "main": "Upward mobility",
+     "p": 0.026
     },
     {
-     "name": "Downward mobility",
-     "tier": "medium"
+     "main": "Downward mobility",
+     "p": 0.023
     },
     {
-     "name": "Meritocracy",
-     "tier": "niche"
+     "main": "Meritocracy",
+     "p": 0.0021
     },
     {
-     "name": "Intergenerational mobility",
-     "tier": "niche"
+     "main": "Intergenerational mobility",
+     "p": 0.0018
     },
     {
-     "name": "Intragenerational mobility",
-     "tier": "niche"
+     "main": "Intragenerational mobility",
+     "p": 0.0016
     },
     {
-     "name": "Structural mobility",
-     "tier": "niche"
+     "main": "Structural mobility",
+     "p": 0.0014
     },
     {
-     "name": "Absolute poverty",
-     "tier": "niche"
+     "main": "Absolute poverty",
+     "p": 0.0012
     },
     {
-     "name": "Relative poverty",
-     "tier": "niche"
+     "main": "Relative poverty",
+     "p": 0.001
     },
     {
-     "name": "Feminization of poverty",
-     "tier": "niche"
+     "main": "Feminization of poverty",
+     "p": 0.00089
     },
     {
-     "name": "Bourgeoisie",
-     "tier": "niche"
+     "main": "Bourgeoisie",
+     "p": 0.00078
     },
     {
-     "name": "Proletariat",
-     "tier": "niche"
+     "main": "Proletariat",
+     "p": 0.00067
     },
     {
-     "name": "Davis-Moore thesis",
-     "tier": "niche"
+     "main": "Davis-Moore thesis",
+     "p": 0.00059
     },
     {
-     "name": "Gini coefficient",
-     "tier": "niche"
+     "main": "Gini coefficient",
+     "p": 0.00051
     },
     {
-     "name": "Cultural capital",
-     "tier": "niche"
+     "main": "Cultural capital",
+     "p": 0.00044
     },
     {
-     "name": "Glass ceiling",
-     "tier": "niche"
+     "main": "Glass ceiling",
+     "p": 0.00039
     },
     {
-     "name": "Status consistency",
-     "tier": "niche"
+     "main": "Status consistency",
+     "p": 0.00034
     },
     {
-     "name": "Life chances",
-     "tier": "niche"
+     "main": "Life chances",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -4444,108 +4444,108 @@
    "topic": "Race and Ethnicity",
    "answers": [
     {
-     "name": "Race",
-     "tier": "broad"
+     "main": "Race",
+     "p": 0.17
     },
     {
-     "name": "Ethnicity",
-     "tier": "broad"
+     "main": "Ethnicity",
+     "p": 0.15
     },
     {
-     "name": "Racism",
-     "tier": "broad"
+     "main": "Racism",
+     "p": 0.13
     },
     {
-     "name": "Discrimination",
-     "tier": "broad"
+     "main": "Discrimination",
+     "p": 0.11
     },
     {
-     "name": "Prejudice",
-     "tier": "broad"
+     "main": "Prejudice",
+     "p": 0.094
     },
     {
-     "name": "Minority group",
-     "tier": "medium"
+     "main": "Minority group",
+     "p": 0.041
     },
     {
-     "name": "Majority group",
-     "tier": "medium"
+     "main": "Majority group",
+     "p": 0.037
     },
     {
-     "name": "Stereotype",
-     "tier": "medium"
+     "main": "Stereotype",
+     "p": 0.033
     },
     {
-     "name": "Segregation",
-     "tier": "medium"
+     "main": "Segregation",
+     "p": 0.029
     },
     {
-     "name": "Assimilation",
-     "tier": "medium"
+     "main": "Assimilation",
+     "p": 0.026
     },
     {
-     "name": "Institutional racism",
-     "tier": "medium"
+     "main": "Institutional racism",
+     "p": 0.023
     },
     {
-     "name": "Pluralism",
-     "tier": "niche"
+     "main": "Pluralism",
+     "p": 0.0021
     },
     {
-     "name": "Amalgamation",
-     "tier": "niche"
+     "main": "Amalgamation",
+     "p": 0.0018
     },
     {
-     "name": "Genocide",
-     "tier": "niche"
+     "main": "Genocide",
+     "p": 0.0016
     },
     {
-     "name": "Expulsion",
-     "tier": "niche"
+     "main": "Expulsion",
+     "p": 0.0014
     },
     {
-     "name": "Scapegoat theory",
-     "tier": "niche"
+     "main": "Scapegoat theory",
+     "p": 0.0012
     },
     {
-     "name": "Contact hypothesis",
-     "tier": "niche"
+     "main": "Contact hypothesis",
+     "p": 0.001
     },
     {
-     "name": "Model minority myth",
-     "tier": "niche"
+     "main": "Model minority myth",
+     "p": 0.00089
     },
     {
-     "name": "White privilege",
-     "tier": "niche"
+     "main": "White privilege",
+     "p": 0.00078
     },
     {
-     "name": "Color-blind racism",
-     "tier": "niche"
+     "main": "Color-blind racism",
+     "p": 0.00067
     },
     {
-     "name": "Racialization",
-     "tier": "niche"
+     "main": "Racialization",
+     "p": 0.00059
     },
     {
-     "name": "Intersectionality",
-     "tier": "niche"
+     "main": "Intersectionality",
+     "p": 0.00051
     },
     {
-     "name": "Redlining",
-     "tier": "niche"
+     "main": "Redlining",
+     "p": 0.00044
     },
     {
-     "name": "Microaggressions",
-     "tier": "niche"
+     "main": "Microaggressions",
+     "p": 0.00039
     },
     {
-     "name": "Ethnic enclave",
-     "tier": "niche"
+     "main": "Ethnic enclave",
+     "p": 0.00034
     },
     {
-     "name": "Racial formation",
-     "tier": "niche"
+     "main": "Racial formation",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -4559,108 +4559,108 @@
    "topic": "Family and Gender",
    "answers": [
     {
-     "name": "Gender roles",
-     "tier": "broad"
+     "main": "Gender roles",
+     "p": 0.17
     },
     {
-     "name": "Nuclear family",
-     "tier": "broad"
+     "main": "Nuclear family",
+     "p": 0.15
     },
     {
-     "name": "Extended family",
-     "tier": "broad"
+     "main": "Extended family",
+     "p": 0.13
     },
     {
-     "name": "Marriage",
-     "tier": "broad"
+     "main": "Marriage",
+     "p": 0.11
     },
     {
-     "name": "Divorce",
-     "tier": "broad"
+     "main": "Divorce",
+     "p": 0.094
     },
     {
-     "name": "Gender socialization",
-     "tier": "medium"
+     "main": "Gender socialization",
+     "p": 0.041
     },
     {
-     "name": "Patriarchy",
-     "tier": "medium"
+     "main": "Patriarchy",
+     "p": 0.037
     },
     {
-     "name": "Matriarchy",
-     "tier": "medium"
+     "main": "Matriarchy",
+     "p": 0.033
     },
     {
-     "name": "Monogamy",
-     "tier": "medium"
+     "main": "Monogamy",
+     "p": 0.029
     },
     {
-     "name": "Polygamy",
-     "tier": "medium"
+     "main": "Polygamy",
+     "p": 0.026
     },
     {
-     "name": "Blended family",
-     "tier": "medium"
+     "main": "Blended family",
+     "p": 0.023
     },
     {
-     "name": "Polygyny",
-     "tier": "niche"
+     "main": "Polygyny",
+     "p": 0.0021
     },
     {
-     "name": "Polyandry",
-     "tier": "niche"
+     "main": "Polyandry",
+     "p": 0.0018
     },
     {
-     "name": "Endogamy",
-     "tier": "niche"
+     "main": "Endogamy",
+     "p": 0.0016
     },
     {
-     "name": "Exogamy",
-     "tier": "niche"
+     "main": "Exogamy",
+     "p": 0.0014
     },
     {
-     "name": "Matrilineal",
-     "tier": "niche"
+     "main": "Matrilineal",
+     "p": 0.0012
     },
     {
-     "name": "Patrilineal",
-     "tier": "niche"
+     "main": "Patrilineal",
+     "p": 0.001
     },
     {
-     "name": "Second shift",
-     "tier": "niche"
+     "main": "Second shift",
+     "p": 0.00089
     },
     {
-     "name": "Gender wage gap",
-     "tier": "niche"
+     "main": "Gender wage gap",
+     "p": 0.00078
     },
     {
-     "name": "Sex vs. gender",
-     "tier": "niche"
+     "main": "Sex vs. gender",
+     "p": 0.00067
     },
     {
-     "name": "Cohabitation",
-     "tier": "niche"
+     "main": "Cohabitation",
+     "p": 0.00059
     },
     {
-     "name": "Family of orientation",
-     "tier": "niche"
+     "main": "Family of orientation",
+     "p": 0.00051
     },
     {
-     "name": "Family of procreation",
-     "tier": "niche"
+     "main": "Family of procreation",
+     "p": 0.00044
     },
     {
-     "name": "Kinship",
-     "tier": "niche"
+     "main": "Kinship",
+     "p": 0.00039
     },
     {
-     "name": "Glass escalator",
-     "tier": "niche"
+     "main": "Glass escalator",
+     "p": 0.00034
     },
     {
-     "name": "Doing gender",
-     "tier": "niche"
+     "main": "Doing gender",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -4674,91 +4674,91 @@
    "topic": "Institutions",
    "answers": [
     {
-     "name": "Family",
-     "tier": "broad"
+     "main": "Family",
+     "p": 0.18
     },
     {
-     "name": "Education",
-     "tier": "broad"
+     "main": "Education",
+     "p": 0.16
     },
     {
-     "name": "Religion",
-     "tier": "broad"
+     "main": "Religion",
+     "p": 0.13
     },
     {
-     "name": "Government",
-     "tier": "broad"
+     "main": "Government",
+     "p": 0.12
     },
     {
-     "name": "Economy",
-     "tier": "broad"
+     "main": "Economy",
+     "p": 0.1
     },
     {
-     "name": "Health care",
-     "tier": "medium",
+     "main": "Health care",
      "aliases": [
       "medicine"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Media",
-     "tier": "medium"
+     "main": "Media",
+     "p": 0.039
     },
     {
-     "name": "Criminal justice system",
-     "tier": "medium"
+     "main": "Criminal justice system",
+     "p": 0.035
     },
     {
-     "name": "Military",
-     "tier": "medium"
+     "main": "Military",
+     "p": 0.031
     },
     {
-     "name": "Mass media",
-     "tier": "niche"
+     "main": "Mass media",
+     "p": 0.0022
     },
     {
-     "name": "Science",
-     "tier": "niche"
+     "main": "Science",
+     "p": 0.0019
     },
     {
-     "name": "Sports",
-     "tier": "niche"
+     "main": "Sports",
+     "p": 0.0017
     },
     {
-     "name": "Law",
-     "tier": "niche"
+     "main": "Law",
+     "p": 0.0014
     },
     {
-     "name": "Politics",
-     "tier": "niche"
+     "main": "Politics",
+     "p": 0.0013
     },
     {
-     "name": "Total institutions",
-     "tier": "niche"
+     "main": "Total institutions",
+     "p": 0.0011
     },
     {
-     "name": "Welfare system",
-     "tier": "niche"
+     "main": "Welfare system",
+     "p": 0.00095
     },
     {
-     "name": "Market",
-     "tier": "niche"
+     "main": "Market",
+     "p": 0.00082
     },
     {
-     "name": "Marriage",
-     "tier": "niche"
+     "main": "Marriage",
+     "p": 0.00072
     },
     {
-     "name": "Bureaucracy",
-     "tier": "niche"
+     "main": "Bureaucracy",
+     "p": 0.00062
     },
     {
-     "name": "Civil society",
-     "tier": "niche"
+     "main": "Civil society",
+     "p": 0.00054
     },
     {
-     "name": "Labor market",
-     "tier": "niche"
+     "main": "Labor market",
+     "p": 0.00047
     }
    ],
    "decoys": [
@@ -4772,96 +4772,96 @@
    "topic": "Institutions",
    "answers": [
     {
-     "name": "Religion",
-     "tier": "broad"
+     "main": "Religion",
+     "p": 0.18
     },
     {
-     "name": "Church",
-     "tier": "broad"
+     "main": "Church",
+     "p": 0.15
     },
     {
-     "name": "Sect",
-     "tier": "broad"
+     "main": "Sect",
+     "p": 0.13
     },
     {
-     "name": "Cult",
-     "tier": "broad"
+     "main": "Cult",
+     "p": 0.11
     },
     {
-     "name": "Secularization",
-     "tier": "broad"
+     "main": "Secularization",
+     "p": 0.096
     },
     {
-     "name": "Denomination",
-     "tier": "medium"
+     "main": "Denomination",
+     "p": 0.042
     },
     {
-     "name": "Sacred",
-     "tier": "medium"
+     "main": "Sacred",
+     "p": 0.038
     },
     {
-     "name": "Profane",
-     "tier": "medium"
+     "main": "Profane",
+     "p": 0.034
     },
     {
-     "name": "Rituals",
-     "tier": "medium"
+     "main": "Rituals",
+     "p": 0.03
     },
     {
-     "name": "Civil religion",
-     "tier": "medium"
+     "main": "Civil religion",
+     "p": 0.027
     },
     {
-     "name": "Ecclesia",
-     "tier": "niche"
+     "main": "Ecclesia",
+     "p": 0.0021
     },
     {
-     "name": "New religious movement",
-     "tier": "niche"
+     "main": "New religious movement",
+     "p": 0.0018
     },
     {
-     "name": "Fundamentalism",
-     "tier": "niche"
+     "main": "Fundamentalism",
+     "p": 0.0016
     },
     {
-     "name": "Protestant ethic",
-     "tier": "niche"
+     "main": "Protestant ethic",
+     "p": 0.0014
     },
     {
-     "name": "Religiosity",
-     "tier": "niche"
+     "main": "Religiosity",
+     "p": 0.0012
     },
     {
-     "name": "Collective effervescence",
-     "tier": "niche"
+     "main": "Collective effervescence",
+     "p": 0.0011
     },
     {
-     "name": "Totem",
-     "tier": "niche"
+     "main": "Totem",
+     "p": 0.00092
     },
     {
-     "name": "Liberation theology",
-     "tier": "niche"
+     "main": "Liberation theology",
+     "p": 0.0008
     },
     {
-     "name": "Religious pluralism",
-     "tier": "niche"
+     "main": "Religious pluralism",
+     "p": 0.00069
     },
     {
-     "name": "Charisma",
-     "tier": "niche"
+     "main": "Charisma",
+     "p": 0.0006
     },
     {
-     "name": "Theodicy",
-     "tier": "niche"
+     "main": "Theodicy",
+     "p": 0.00053
     },
     {
-     "name": "Opium of the people",
-     "tier": "niche"
+     "main": "Opium of the people",
+     "p": 0.00046
     },
     {
-     "name": "Megachurch",
-     "tier": "niche"
+     "main": "Megachurch",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -4875,104 +4875,104 @@
    "topic": "Health Psychology",
    "answers": [
     {
-     "name": "Stress",
-     "tier": "broad"
+     "main": "Stress",
+     "p": 0.19
     },
     {
-     "name": "Coping",
-     "tier": "broad"
+     "main": "Coping",
+     "p": 0.17
     },
     {
-     "name": "Fight or flight",
-     "tier": "broad"
+     "main": "Fight or flight",
+     "p": 0.14
     },
     {
-     "name": "Burnout",
-     "tier": "broad"
+     "main": "Burnout",
+     "p": 0.12
     },
     {
-     "name": "General adaptation syndrome",
-     "tier": "medium"
+     "main": "General adaptation syndrome",
+     "p": 0.046
     },
     {
-     "name": "Alarm reaction",
-     "tier": "medium"
+     "main": "Alarm reaction",
+     "p": 0.041
     },
     {
-     "name": "Resistance",
-     "tier": "medium"
+     "main": "Resistance",
+     "p": 0.037
     },
     {
-     "name": "Exhaustion",
-     "tier": "medium"
+     "main": "Exhaustion",
+     "p": 0.033
     },
     {
-     "name": "Problem-focused coping",
-     "tier": "medium"
+     "main": "Problem-focused coping",
+     "p": 0.029
     },
     {
-     "name": "Emotion-focused coping",
-     "tier": "medium"
+     "main": "Emotion-focused coping",
+     "p": 0.026
     },
     {
-     "name": "Type A personality",
-     "tier": "niche"
+     "main": "Type A personality",
+     "p": 0.0023
     },
     {
-     "name": "Type B personality",
-     "tier": "niche"
+     "main": "Type B personality",
+     "p": 0.002
     },
     {
-     "name": "Psychoneuroimmunology",
-     "tier": "niche"
+     "main": "Psychoneuroimmunology",
+     "p": 0.0017
     },
     {
-     "name": "Eustress",
-     "tier": "niche"
+     "main": "Eustress",
+     "p": 0.0015
     },
     {
-     "name": "Distress",
-     "tier": "niche"
+     "main": "Distress",
+     "p": 0.0013
     },
     {
-     "name": "Approach-approach conflict",
-     "tier": "niche"
+     "main": "Approach-approach conflict",
+     "p": 0.0012
     },
     {
-     "name": "Avoidance-avoidance conflict",
-     "tier": "niche"
+     "main": "Avoidance-avoidance conflict",
+     "p": 0.001
     },
     {
-     "name": "Approach-avoidance conflict",
-     "tier": "niche"
+     "main": "Approach-avoidance conflict",
+     "p": 0.00087
     },
     {
-     "name": "Hans Selye",
-     "tier": "niche"
+     "main": "Hans Selye",
+     "p": 0.00076
     },
     {
-     "name": "Tend and befriend",
-     "tier": "niche"
+     "main": "Tend and befriend",
+     "p": 0.00066
     },
     {
-     "name": "Social support",
-     "tier": "niche"
+     "main": "Social support",
+     "p": 0.00057
     },
     {
-     "name": "Daily hassles",
-     "tier": "niche"
+     "main": "Daily hassles",
+     "p": 0.0005
     },
     {
-     "name": "Catastrophes",
-     "tier": "niche"
+     "main": "Catastrophes",
+     "p": 0.00043
     },
     {
-     "name": "Resilience",
-     "tier": "niche"
+     "main": "Resilience",
+     "p": 0.00038
     },
     {
-     "name": "Learned optimism",
-     "tier": "niche"
+     "main": "Learned optimism",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -4986,96 +4986,96 @@
    "topic": "Social Psychology",
    "answers": [
     {
-     "name": "Attitude",
-     "tier": "broad"
+     "main": "Attitude",
+     "p": 0.19
     },
     {
-     "name": "Persuasion",
-     "tier": "broad"
+     "main": "Persuasion",
+     "p": 0.17
     },
     {
-     "name": "Propaganda",
-     "tier": "broad"
+     "main": "Propaganda",
+     "p": 0.14
     },
     {
-     "name": "Advertising",
-     "tier": "broad"
+     "main": "Advertising",
+     "p": 0.12
     },
     {
-     "name": "Cognitive dissonance",
-     "tier": "medium"
+     "main": "Cognitive dissonance",
+     "p": 0.046
     },
     {
-     "name": "Central route",
-     "tier": "medium"
+     "main": "Central route",
+     "p": 0.041
     },
     {
-     "name": "Peripheral route",
-     "tier": "medium"
+     "main": "Peripheral route",
+     "p": 0.037
     },
     {
-     "name": "Foot-in-the-door technique",
-     "tier": "medium"
+     "main": "Foot-in-the-door technique",
+     "p": 0.033
     },
     {
-     "name": "Door-in-the-face technique",
-     "tier": "medium"
+     "main": "Door-in-the-face technique",
+     "p": 0.029
     },
     {
-     "name": "Elaboration likelihood model",
-     "tier": "medium"
+     "main": "Elaboration likelihood model",
+     "p": 0.026
     },
     {
-     "name": "Low-ball technique",
-     "tier": "niche"
+     "main": "Low-ball technique",
+     "p": 0.0023
     },
     {
-     "name": "Reciprocity norm",
-     "tier": "niche"
+     "main": "Reciprocity norm",
+     "p": 0.002
     },
     {
-     "name": "Mere exposure effect",
-     "tier": "niche"
+     "main": "Mere exposure effect",
+     "p": 0.0018
     },
     {
-     "name": "Role playing",
-     "tier": "niche"
+     "main": "Role playing",
+     "p": 0.0015
     },
     {
-     "name": "Attitude inoculation",
-     "tier": "niche"
+     "main": "Attitude inoculation",
+     "p": 0.0013
     },
     {
-     "name": "Sleeper effect",
-     "tier": "niche"
+     "main": "Sleeper effect",
+     "p": 0.0012
     },
     {
-     "name": "Halo effect",
-     "tier": "niche"
+     "main": "Halo effect",
+     "p": 0.001
     },
     {
-     "name": "Social proof",
-     "tier": "niche"
+     "main": "Social proof",
+     "p": 0.00087
     },
     {
-     "name": "Scarcity principle",
-     "tier": "niche"
+     "main": "Scarcity principle",
+     "p": 0.00076
     },
     {
-     "name": "Consistency principle",
-     "tier": "niche"
+     "main": "Consistency principle",
+     "p": 0.00066
     },
     {
-     "name": "Authority principle",
-     "tier": "niche"
+     "main": "Authority principle",
+     "p": 0.00057
     },
     {
-     "name": "Liking principle",
-     "tier": "niche"
+     "main": "Liking principle",
+     "p": 0.0005
     },
     {
-     "name": "Self-perception theory",
-     "tier": "niche"
+     "main": "Self-perception theory",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -5089,92 +5089,92 @@
    "topic": "Social Psychology",
    "answers": [
     {
-     "name": "Altruism",
-     "tier": "broad"
+     "main": "Altruism",
+     "p": 0.2
     },
     {
-     "name": "Aggression",
-     "tier": "broad"
+     "main": "Aggression",
+     "p": 0.17
     },
     {
-     "name": "Bystander effect",
-     "tier": "broad"
+     "main": "Bystander effect",
+     "p": 0.15
     },
     {
-     "name": "Helping",
-     "tier": "broad"
+     "main": "Helping",
+     "p": 0.13
     },
     {
-     "name": "Diffusion of responsibility",
-     "tier": "medium"
+     "main": "Diffusion of responsibility",
+     "p": 0.048
     },
     {
-     "name": "Frustration-aggression hypothesis",
-     "tier": "medium"
+     "main": "Frustration-aggression hypothesis",
+     "p": 0.042
     },
     {
-     "name": "Social exchange theory",
-     "tier": "medium"
+     "main": "Social exchange theory",
+     "p": 0.038
     },
     {
-     "name": "Reciprocity norm",
-     "tier": "medium"
+     "main": "Reciprocity norm",
+     "p": 0.034
     },
     {
-     "name": "Social responsibility norm",
-     "tier": "medium"
+     "main": "Social responsibility norm",
+     "p": 0.03
     },
     {
-     "name": "Kitty Genovese",
-     "tier": "niche"
+     "main": "Kitty Genovese",
+     "p": 0.0024
     },
     {
-     "name": "Good Samaritan experiment",
-     "tier": "niche"
+     "main": "Good Samaritan experiment",
+     "p": 0.0021
     },
     {
-     "name": "Social trap",
-     "tier": "niche"
+     "main": "Social trap",
+     "p": 0.0018
     },
     {
-     "name": "Superordinate goals",
-     "tier": "niche"
+     "main": "Superordinate goals",
+     "p": 0.0016
     },
     {
-     "name": "GRIT strategy",
-     "tier": "niche"
+     "main": "GRIT strategy",
+     "p": 0.0014
     },
     {
-     "name": "Robbers Cave",
-     "tier": "niche"
+     "main": "Robbers Cave",
+     "p": 0.0012
     },
     {
-     "name": "Relative deprivation",
-     "tier": "niche"
+     "main": "Relative deprivation",
+     "p": 0.001
     },
     {
-     "name": "Hostile aggression",
-     "tier": "niche"
+     "main": "Hostile aggression",
+     "p": 0.0009
     },
     {
-     "name": "Instrumental aggression",
-     "tier": "niche"
+     "main": "Instrumental aggression",
+     "p": 0.00078
     },
     {
-     "name": "Empathy-altruism hypothesis",
-     "tier": "niche"
+     "main": "Empathy-altruism hypothesis",
+     "p": 0.00068
     },
     {
-     "name": "Kin selection",
-     "tier": "niche"
+     "main": "Kin selection",
+     "p": 0.00059
     },
     {
-     "name": "Mirror-image perceptions",
-     "tier": "niche"
+     "main": "Mirror-image perceptions",
+     "p": 0.00052
     },
     {
-     "name": "Peacemaking",
-     "tier": "niche"
+     "main": "Peacemaking",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -5188,110 +5188,110 @@
    "topic": "Cognition",
    "answers": [
     {
-     "name": "Babbling",
-     "tier": "broad"
+     "main": "Babbling",
+     "p": 0.17
     },
     {
-     "name": "Grammar",
-     "tier": "broad"
+     "main": "Grammar",
+     "p": 0.15
     },
     {
-     "name": "Vocabulary",
-     "tier": "broad"
+     "main": "Vocabulary",
+     "p": 0.13
     },
     {
-     "name": "One-word stage",
-     "tier": "broad"
+     "main": "One-word stage",
+     "p": 0.11
     },
     {
-     "name": "Two-word stage",
-     "tier": "broad"
+     "main": "Two-word stage",
+     "p": 0.094
     },
     {
-     "name": "Telegraphic speech",
-     "tier": "medium"
+     "main": "Telegraphic speech",
+     "p": 0.041
     },
     {
-     "name": "Phoneme",
-     "tier": "medium"
+     "main": "Phoneme",
+     "p": 0.037
     },
     {
-     "name": "Morpheme",
-     "tier": "medium"
+     "main": "Morpheme",
+     "p": 0.033
     },
     {
-     "name": "Syntax",
-     "tier": "medium"
+     "main": "Syntax",
+     "p": 0.029
     },
     {
-     "name": "Semantics",
-     "tier": "medium"
+     "main": "Semantics",
+     "p": 0.026
     },
     {
-     "name": "Critical period",
-     "tier": "medium"
+     "main": "Critical period",
+     "p": 0.023
     },
     {
-     "name": "Language acquisition device",
-     "tier": "niche"
+     "main": "Language acquisition device",
+     "p": 0.0021
     },
     {
-     "name": "Universal grammar",
-     "tier": "niche"
+     "main": "Universal grammar",
+     "p": 0.0018
     },
     {
-     "name": "Noam Chomsky",
-     "tier": "niche"
+     "main": "Noam Chomsky",
+     "p": 0.0016
     },
     {
-     "name": "Overgeneralization",
-     "tier": "niche",
+     "main": "Overgeneralization",
      "aliases": [
       "overregularization"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Linguistic relativity",
-     "tier": "niche",
+     "main": "Linguistic relativity",
      "aliases": [
       "Sapir-Whorf hypothesis"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Aphasia",
-     "tier": "niche"
+     "main": "Aphasia",
+     "p": 0.001
     },
     {
-     "name": "Broca's aphasia",
-     "tier": "niche"
+     "main": "Broca's aphasia",
+     "p": 0.00089
     },
     {
-     "name": "Wernicke's aphasia",
-     "tier": "niche"
+     "main": "Wernicke's aphasia",
+     "p": 0.00078
     },
     {
-     "name": "Cooing",
-     "tier": "niche"
+     "main": "Cooing",
+     "p": 0.00068
     },
     {
-     "name": "Pragmatics",
-     "tier": "niche"
+     "main": "Pragmatics",
+     "p": 0.00059
     },
     {
-     "name": "Holophrase",
-     "tier": "niche"
+     "main": "Holophrase",
+     "p": 0.00051
     },
     {
-     "name": "Bilingual advantage",
-     "tier": "niche"
+     "main": "Bilingual advantage",
+     "p": 0.00044
     },
     {
-     "name": "Receptive language",
-     "tier": "niche"
+     "main": "Receptive language",
+     "p": 0.00039
     },
     {
-     "name": "Productive language",
-     "tier": "niche"
+     "main": "Productive language",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -5305,104 +5305,104 @@
    "topic": "Research Methods",
    "answers": [
     {
-     "name": "Survey",
-     "tier": "broad"
+     "main": "Survey",
+     "p": 0.19
     },
     {
-     "name": "Interview",
-     "tier": "broad"
+     "main": "Interview",
+     "p": 0.17
     },
     {
-     "name": "Ethnography",
-     "tier": "broad"
+     "main": "Ethnography",
+     "p": 0.14
     },
     {
-     "name": "Participant observation",
-     "tier": "broad"
+     "main": "Participant observation",
+     "p": 0.12
     },
     {
-     "name": "Secondary data analysis",
-     "tier": "medium"
+     "main": "Secondary data analysis",
+     "p": 0.046
     },
     {
-     "name": "Content analysis",
-     "tier": "medium"
+     "main": "Content analysis",
+     "p": 0.041
     },
     {
-     "name": "Field research",
-     "tier": "medium"
+     "main": "Field research",
+     "p": 0.037
     },
     {
-     "name": "Case study",
-     "tier": "medium"
+     "main": "Case study",
+     "p": 0.033
     },
     {
-     "name": "Focus group",
-     "tier": "medium"
+     "main": "Focus group",
+     "p": 0.029
     },
     {
-     "name": "Census data",
-     "tier": "medium"
+     "main": "Census data",
+     "p": 0.026
     },
     {
-     "name": "Qualitative research",
-     "tier": "niche"
+     "main": "Qualitative research",
+     "p": 0.0023
     },
     {
-     "name": "Quantitative research",
-     "tier": "niche"
+     "main": "Quantitative research",
+     "p": 0.002
     },
     {
-     "name": "Mixed methods",
-     "tier": "niche"
+     "main": "Mixed methods",
+     "p": 0.0017
     },
     {
-     "name": "Informed consent",
-     "tier": "niche"
+     "main": "Informed consent",
+     "p": 0.0015
     },
     {
-     "name": "Confidentiality",
-     "tier": "niche"
+     "main": "Confidentiality",
+     "p": 0.0013
     },
     {
-     "name": "Anonymity",
-     "tier": "niche"
+     "main": "Anonymity",
+     "p": 0.0012
     },
     {
-     "name": "Value neutrality",
-     "tier": "niche"
+     "main": "Value neutrality",
+     "p": 0.001
     },
     {
-     "name": "Hawthorne effect",
-     "tier": "niche"
+     "main": "Hawthorne effect",
+     "p": 0.00087
     },
     {
-     "name": "Grounded theory",
-     "tier": "niche"
+     "main": "Grounded theory",
+     "p": 0.00076
     },
     {
-     "name": "Triangulation",
-     "tier": "niche"
+     "main": "Triangulation",
+     "p": 0.00066
     },
     {
-     "name": "Sampling frame",
-     "tier": "niche"
+     "main": "Sampling frame",
+     "p": 0.00057
     },
     {
-     "name": "Stratified sampling",
-     "tier": "niche"
+     "main": "Stratified sampling",
+     "p": 0.0005
     },
     {
-     "name": "Snowball sampling",
-     "tier": "niche"
+     "main": "Snowball sampling",
+     "p": 0.00043
     },
     {
-     "name": "Longitudinal panel",
-     "tier": "niche"
+     "main": "Longitudinal panel",
+     "p": 0.00038
     },
     {
-     "name": "Code of ethics",
-     "tier": "niche"
+     "main": "Code of ethics",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -5416,103 +5416,103 @@
    "topic": "Social Change",
    "answers": [
     {
-     "name": "Civil rights movement",
-     "tier": "broad"
+     "main": "Civil rights movement",
+     "p": 0.19
     },
     {
-     "name": "Women's movement",
-     "tier": "broad",
+     "main": "Women's movement",
      "aliases": [
       "feminist movement"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Environmental movement",
-     "tier": "broad"
+     "main": "Environmental movement",
+     "p": 0.14
     },
     {
-     "name": "Labor movement",
-     "tier": "broad"
+     "main": "Labor movement",
+     "p": 0.12
     },
     {
-     "name": "Emergence",
-     "tier": "medium"
+     "main": "Emergence",
+     "p": 0.046
     },
     {
-     "name": "Coalescence",
-     "tier": "medium"
+     "main": "Coalescence",
+     "p": 0.041
     },
     {
-     "name": "Bureaucratization",
-     "tier": "medium"
+     "main": "Bureaucratization",
+     "p": 0.037
     },
     {
-     "name": "Decline",
-     "tier": "medium"
+     "main": "Decline",
+     "p": 0.033
     },
     {
-     "name": "Resource mobilization theory",
-     "tier": "medium"
+     "main": "Resource mobilization theory",
+     "p": 0.029
     },
     {
-     "name": "Relative deprivation",
-     "tier": "medium"
+     "main": "Relative deprivation",
+     "p": 0.026
     },
     {
-     "name": "Reform movement",
-     "tier": "niche"
+     "main": "Reform movement",
+     "p": 0.0023
     },
     {
-     "name": "Revolutionary movement",
-     "tier": "niche"
+     "main": "Revolutionary movement",
+     "p": 0.002
     },
     {
-     "name": "Redemptive movement",
-     "tier": "niche"
+     "main": "Redemptive movement",
+     "p": 0.0017
     },
     {
-     "name": "Alternative movement",
-     "tier": "niche"
+     "main": "Alternative movement",
+     "p": 0.0015
     },
     {
-     "name": "Resistance movement",
-     "tier": "niche"
+     "main": "Resistance movement",
+     "p": 0.0013
     },
     {
-     "name": "Collective behavior",
-     "tier": "niche"
+     "main": "Collective behavior",
+     "p": 0.0012
     },
     {
-     "name": "Mass hysteria",
-     "tier": "niche"
+     "main": "Mass hysteria",
+     "p": 0.001
     },
     {
-     "name": "Moral panic",
-     "tier": "niche"
+     "main": "Moral panic",
+     "p": 0.00087
     },
     {
-     "name": "Value-added theory",
-     "tier": "niche"
+     "main": "Value-added theory",
+     "p": 0.00076
     },
     {
-     "name": "Political process theory",
-     "tier": "niche"
+     "main": "Political process theory",
+     "p": 0.00066
     },
     {
-     "name": "New social movements",
-     "tier": "niche"
+     "main": "New social movements",
+     "p": 0.00057
     },
     {
-     "name": "Diffusion of innovations",
-     "tier": "niche"
+     "main": "Diffusion of innovations",
+     "p": 0.0005
     },
     {
-     "name": "Modernization",
-     "tier": "niche"
+     "main": "Modernization",
+     "p": 0.00043
     },
     {
-     "name": "Cultural lag",
-     "tier": "niche"
+     "main": "Cultural lag",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -5526,92 +5526,92 @@
    "topic": "Social Psychology",
    "answers": [
     {
-     "name": "Confirmation bias",
-     "tier": "broad"
+     "main": "Confirmation bias",
+     "p": 0.2
     },
     {
-     "name": "Stereotyping",
-     "tier": "broad"
+     "main": "Stereotyping",
+     "p": 0.17
     },
     {
-     "name": "Hindsight bias",
-     "tier": "broad"
+     "main": "Hindsight bias",
+     "p": 0.15
     },
     {
-     "name": "Overconfidence",
-     "tier": "broad"
+     "main": "Overconfidence",
+     "p": 0.13
     },
     {
-     "name": "Fundamental attribution error",
-     "tier": "medium"
+     "main": "Fundamental attribution error",
+     "p": 0.048
     },
     {
-     "name": "Self-serving bias",
-     "tier": "medium"
+     "main": "Self-serving bias",
+     "p": 0.042
     },
     {
-     "name": "Halo effect",
-     "tier": "medium"
+     "main": "Halo effect",
+     "p": 0.038
     },
     {
-     "name": "Just-world fallacy",
-     "tier": "medium"
+     "main": "Just-world fallacy",
+     "p": 0.034
     },
     {
-     "name": "Actor-observer bias",
-     "tier": "medium"
+     "main": "Actor-observer bias",
+     "p": 0.03
     },
     {
-     "name": "Ingroup bias",
-     "tier": "niche"
+     "main": "Ingroup bias",
+     "p": 0.0024
     },
     {
-     "name": "False consensus effect",
-     "tier": "niche"
+     "main": "False consensus effect",
+     "p": 0.0021
     },
     {
-     "name": "Spotlight effect",
-     "tier": "niche"
+     "main": "Spotlight effect",
+     "p": 0.0018
     },
     {
-     "name": "Illusory correlation",
-     "tier": "niche"
+     "main": "Illusory correlation",
+     "p": 0.0016
     },
     {
-     "name": "Optimism bias",
-     "tier": "niche"
+     "main": "Optimism bias",
+     "p": 0.0014
     },
     {
-     "name": "Dunning-Kruger effect",
-     "tier": "niche"
+     "main": "Dunning-Kruger effect",
+     "p": 0.0012
     },
     {
-     "name": "Bandwagon effect",
-     "tier": "niche"
+     "main": "Bandwagon effect",
+     "p": 0.001
     },
     {
-     "name": "Status quo bias",
-     "tier": "niche"
+     "main": "Status quo bias",
+     "p": 0.0009
     },
     {
-     "name": "Negativity bias",
-     "tier": "niche"
+     "main": "Negativity bias",
+     "p": 0.00078
     },
     {
-     "name": "Belief perseverance",
-     "tier": "niche"
+     "main": "Belief perseverance",
+     "p": 0.00068
     },
     {
-     "name": "Anchoring bias",
-     "tier": "niche"
+     "main": "Anchoring bias",
+     "p": 0.00059
     },
     {
-     "name": "Availability heuristic",
-     "tier": "niche"
+     "main": "Availability heuristic",
+     "p": 0.00052
     },
     {
-     "name": "Planning fallacy",
-     "tier": "niche"
+     "main": "Planning fallacy",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -5625,84 +5625,84 @@
    "topic": "Biological Bases",
    "answers": [
     {
-     "name": "Central nervous system",
-     "tier": "broad"
+     "main": "Central nervous system",
+     "p": 0.21
     },
     {
-     "name": "Peripheral nervous system",
-     "tier": "broad"
+     "main": "Peripheral nervous system",
+     "p": 0.18
     },
     {
-     "name": "Brain",
-     "tier": "broad"
+     "main": "Brain",
+     "p": 0.15
     },
     {
-     "name": "Spinal cord",
-     "tier": "broad"
+     "main": "Spinal cord",
+     "p": 0.13
     },
     {
-     "name": "Autonomic nervous system",
-     "tier": "medium"
+     "main": "Autonomic nervous system",
+     "p": 0.049
     },
     {
-     "name": "Somatic nervous system",
-     "tier": "medium"
+     "main": "Somatic nervous system",
+     "p": 0.044
     },
     {
-     "name": "Sympathetic nervous system",
-     "tier": "medium"
+     "main": "Sympathetic nervous system",
+     "p": 0.039
     },
     {
-     "name": "Parasympathetic nervous system",
-     "tier": "medium"
+     "main": "Parasympathetic nervous system",
+     "p": 0.035
     },
     {
-     "name": "Endocrine system",
-     "tier": "niche"
+     "main": "Endocrine system",
+     "p": 0.0025
     },
     {
-     "name": "Reflex arc",
-     "tier": "niche"
+     "main": "Reflex arc",
+     "p": 0.0022
     },
     {
-     "name": "Afferent neurons",
-     "tier": "niche"
+     "main": "Afferent neurons",
+     "p": 0.0019
     },
     {
-     "name": "Efferent neurons",
-     "tier": "niche"
+     "main": "Efferent neurons",
+     "p": 0.0016
     },
     {
-     "name": "Enteric nervous system",
-     "tier": "niche"
+     "main": "Enteric nervous system",
+     "p": 0.0014
     },
     {
-     "name": "Cranial nerves",
-     "tier": "niche"
+     "main": "Cranial nerves",
+     "p": 0.0012
     },
     {
-     "name": "Spinal nerves",
-     "tier": "niche"
+     "main": "Spinal nerves",
+     "p": 0.0011
     },
     {
-     "name": "Neural networks",
-     "tier": "niche"
+     "main": "Neural networks",
+     "p": 0.00093
     },
     {
-     "name": "Plasticity",
-     "tier": "niche"
+     "main": "Plasticity",
+     "p": 0.00081
     },
     {
-     "name": "Fight or flight response",
-     "tier": "niche"
+     "main": "Fight or flight response",
+     "p": 0.00071
     },
     {
-     "name": "Rest and digest",
-     "tier": "niche"
+     "main": "Rest and digest",
+     "p": 0.00061
     },
     {
-     "name": "Vagus nerve",
-     "tier": "niche"
+     "main": "Vagus nerve",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -5716,84 +5716,84 @@
    "topic": "Social Psychology",
    "answers": [
     {
-     "name": "Proximity",
-     "tier": "broad"
+     "main": "Proximity",
+     "p": 0.2
     },
     {
-     "name": "Physical attractiveness",
-     "tier": "broad"
+     "main": "Physical attractiveness",
+     "p": 0.17
     },
     {
-     "name": "Similarity",
-     "tier": "broad"
+     "main": "Similarity",
+     "p": 0.15
     },
     {
-     "name": "Familiarity",
-     "tier": "broad"
+     "main": "Familiarity",
+     "p": 0.13
     },
     {
-     "name": "Mere exposure effect",
-     "tier": "medium"
+     "main": "Mere exposure effect",
+     "p": 0.048
     },
     {
-     "name": "Reciprocal liking",
-     "tier": "medium"
+     "main": "Reciprocal liking",
+     "p": 0.043
     },
     {
-     "name": "Passionate love",
-     "tier": "medium"
+     "main": "Passionate love",
+     "p": 0.038
     },
     {
-     "name": "Companionate love",
-     "tier": "medium"
+     "main": "Companionate love",
+     "p": 0.034
     },
     {
-     "name": "Self-disclosure",
-     "tier": "medium"
+     "main": "Self-disclosure",
+     "p": 0.03
     },
     {
-     "name": "Equity",
-     "tier": "niche"
+     "main": "Equity",
+     "p": 0.0024
     },
     {
-     "name": "Matching hypothesis",
-     "tier": "niche"
+     "main": "Matching hypothesis",
+     "p": 0.0021
     },
     {
-     "name": "Two-factor theory of love",
-     "tier": "niche"
+     "main": "Two-factor theory of love",
+     "p": 0.0018
     },
     {
-     "name": "Sternberg's triangular theory of love",
-     "tier": "niche"
+     "main": "Sternberg's triangular theory of love",
+     "p": 0.0016
     },
     {
-     "name": "Intimacy",
-     "tier": "niche"
+     "main": "Intimacy",
+     "p": 0.0014
     },
     {
-     "name": "Commitment",
-     "tier": "niche"
+     "main": "Commitment",
+     "p": 0.0012
     },
     {
-     "name": "Attachment style",
-     "tier": "niche"
+     "main": "Attachment style",
+     "p": 0.001
     },
     {
-     "name": "Halo effect",
-     "tier": "niche"
+     "main": "Halo effect",
+     "p": 0.0009
     },
     {
-     "name": "Social exchange",
-     "tier": "niche"
+     "main": "Social exchange",
+     "p": 0.00078
     },
     {
-     "name": "Complementarity",
-     "tier": "niche"
+     "main": "Complementarity",
+     "p": 0.00068
     },
     {
-     "name": "Mere repeated exposure",
-     "tier": "niche"
+     "main": "Mere repeated exposure",
+     "p": 0.00059
     }
    ],
    "decoys": [

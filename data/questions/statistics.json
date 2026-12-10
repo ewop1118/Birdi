@@ -6,222 +6,222 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Mean",
-     "tier": "broad",
+     "main": "Mean",
      "aliases": [
       "average"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Median",
-     "tier": "broad"
+     "main": "Median",
+     "p": 0.11
     },
     {
-     "name": "Mode",
-     "tier": "broad"
+     "main": "Mode",
+     "p": 0.097
     },
     {
-     "name": "Range",
-     "tier": "broad"
+     "main": "Range",
+     "p": 0.083
     },
     {
-     "name": "Graph",
-     "tier": "broad"
+     "main": "Graph",
+     "p": 0.072
     },
     {
-     "name": "Probability",
-     "tier": "broad"
+     "main": "Probability",
+     "p": 0.062
     },
     {
-     "name": "Percent",
-     "tier": "broad",
+     "main": "Percent",
      "aliases": [
       "percentage"
-     ]
+     ],
+     "p": 0.053
     },
     {
-     "name": "Standard deviation",
-     "tier": "medium"
+     "main": "Standard deviation",
+     "p": 0.031
     },
     {
-     "name": "Variance",
-     "tier": "medium"
+     "main": "Variance",
+     "p": 0.028
     },
     {
-     "name": "Outlier",
-     "tier": "medium"
+     "main": "Outlier",
+     "p": 0.025
     },
     {
-     "name": "Sample",
-     "tier": "medium"
+     "main": "Sample",
+     "p": 0.022
     },
     {
-     "name": "Population",
-     "tier": "medium"
+     "main": "Population",
+     "p": 0.02
     },
     {
-     "name": "Histogram",
-     "tier": "medium"
+     "main": "Histogram",
+     "p": 0.018
     },
     {
-     "name": "Scatter plot",
-     "tier": "medium",
+     "main": "Scatter plot",
      "aliases": [
       "scatterplot"
-     ]
+     ],
+     "p": 0.016
     },
     {
-     "name": "Correlation",
-     "tier": "medium"
+     "main": "Correlation",
+     "p": 0.014
     },
     {
-     "name": "Quartile",
-     "tier": "medium",
+     "main": "Quartile",
      "aliases": [
       "quartiles"
-     ]
+     ],
+     "p": 0.012
     },
     {
-     "name": "Box plot",
-     "tier": "medium",
+     "main": "Box plot",
      "aliases": [
       "box and whisker plot"
-     ]
+     ],
+     "p": 0.011
     },
     {
-     "name": "Bias",
-     "tier": "medium"
+     "main": "Bias",
+     "p": 0.0098
     },
     {
-     "name": "Normal distribution",
-     "tier": "medium",
+     "main": "Normal distribution",
      "aliases": [
       "bell curve"
-     ]
+     ],
+     "p": 0.0087
     },
     {
-     "name": "Margin of error",
-     "tier": "medium"
+     "main": "Margin of error",
+     "p": 0.0078
     },
     {
-     "name": "Frequency",
-     "tier": "medium"
+     "main": "Frequency",
+     "p": 0.0069
     },
     {
-     "name": "Regression",
-     "tier": "niche"
+     "main": "Regression",
+     "p": 0.0016
     },
     {
-     "name": "Z-score",
-     "tier": "niche",
+     "main": "Z-score",
      "aliases": [
       "z score"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "P-value",
-     "tier": "niche",
+     "main": "P-value",
      "aliases": [
       "p value"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Null hypothesis",
-     "tier": "niche"
+     "main": "Null hypothesis",
+     "p": 0.001
     },
     {
-     "name": "Confidence interval",
-     "tier": "niche"
+     "main": "Confidence interval",
+     "p": 0.0009
     },
     {
-     "name": "Interquartile range",
-     "tier": "niche",
+     "main": "Interquartile range",
      "aliases": [
       "iqr"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Skewness",
-     "tier": "niche",
+     "main": "Skewness",
      "aliases": [
       "skew"
-     ]
+     ],
+     "p": 0.00068
     },
     {
-     "name": "Kurtosis",
-     "tier": "niche"
+     "main": "Kurtosis",
+     "p": 0.00059
     },
     {
-     "name": "Binomial distribution",
-     "tier": "niche"
+     "main": "Binomial distribution",
+     "p": 0.00051
     },
     {
-     "name": "Poisson distribution",
-     "tier": "niche"
+     "main": "Poisson distribution",
+     "p": 0.00045
     },
     {
-     "name": "Expected value",
-     "tier": "niche"
+     "main": "Expected value",
+     "p": 0.00039
     },
     {
-     "name": "Chi-square",
-     "tier": "niche",
+     "main": "Chi-square",
      "aliases": [
       "chi squared"
-     ]
+     ],
+     "p": 0.00034
     },
     {
-     "name": "T-test",
-     "tier": "niche",
+     "main": "T-test",
      "aliases": [
       "t test"
-     ]
+     ],
+     "p": 0.0003
     },
     {
-     "name": "Standard error",
-     "tier": "niche"
+     "main": "Standard error",
+     "p": 0.00026
     },
     {
-     "name": "Bayes theorem",
-     "tier": "niche",
+     "main": "Bayes theorem",
      "aliases": [
       "bayes"
-     ]
+     ],
+     "p": 0.00022
     },
     {
-     "name": "Central limit theorem",
-     "tier": "niche"
+     "main": "Central limit theorem",
+     "p": 0.00019
     },
     {
-     "name": "Covariance",
-     "tier": "niche"
+     "main": "Covariance",
+     "p": 0.00017
     },
     {
-     "name": "Residual",
-     "tier": "niche"
+     "main": "Residual",
+     "p": 0.00015
     },
     {
-     "name": "Stratified sample",
-     "tier": "niche",
+     "main": "Stratified sample",
      "aliases": [
       "stratified sampling"
-     ]
+     ],
+     "p": 0.00013
     },
     {
-     "name": "Type I error",
-     "tier": "niche"
+     "main": "Type I error",
+     "p": 0.00011
     },
     {
-     "name": "Type II error",
-     "tier": "niche"
+     "main": "Type II error",
+     "p": 0.000097
     },
     {
-     "name": "Degrees of freedom",
-     "tier": "niche"
+     "main": "Degrees of freedom",
+     "p": 0.000084
     },
     {
-     "name": "Percentile",
-     "tier": "niche"
+     "main": "Percentile",
+     "p": 0.000073
     }
    ]
   },
@@ -230,96 +230,96 @@
    "topic": "Exploring Data",
    "answers": [
     {
-     "name": "Mean",
-     "tier": "broad",
+     "main": "Mean",
      "aliases": [
       "average"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Median",
-     "tier": "broad"
+     "main": "Median",
+     "p": 0.16
     },
     {
-     "name": "Mode",
-     "tier": "broad"
+     "main": "Mode",
+     "p": 0.13
     },
     {
-     "name": "Range",
-     "tier": "broad"
+     "main": "Range",
+     "p": 0.12
     },
     {
-     "name": "Standard deviation",
-     "tier": "broad"
+     "main": "Standard deviation",
+     "p": 0.1
     },
     {
-     "name": "Interquartile range",
-     "tier": "medium",
+     "main": "Interquartile range",
      "aliases": [
       "IQR"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Variance",
-     "tier": "medium"
+     "main": "Variance",
+     "p": 0.039
     },
     {
-     "name": "Quartile",
-     "tier": "medium",
+     "main": "Quartile",
      "aliases": [
       "quartiles"
-     ]
+     ],
+     "p": 0.035
     },
     {
-     "name": "Five-number summary",
-     "tier": "medium"
+     "main": "Five-number summary",
+     "p": 0.031
     },
     {
-     "name": "Trimmed mean",
-     "tier": "niche"
+     "main": "Trimmed mean",
+     "p": 0.0022
     },
     {
-     "name": "Weighted mean",
-     "tier": "niche"
+     "main": "Weighted mean",
+     "p": 0.0019
     },
     {
-     "name": "Midrange",
-     "tier": "niche"
+     "main": "Midrange",
+     "p": 0.0017
     },
     {
-     "name": "Mean absolute deviation",
-     "tier": "niche",
+     "main": "Mean absolute deviation",
      "aliases": [
       "MAD"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Percentile",
-     "tier": "niche"
+     "main": "Percentile",
+     "p": 0.0013
     },
     {
-     "name": "Coefficient of variation",
-     "tier": "niche"
+     "main": "Coefficient of variation",
+     "p": 0.0011
     },
     {
-     "name": "Semi-interquartile range",
-     "tier": "niche"
+     "main": "Semi-interquartile range",
+     "p": 0.00095
     },
     {
-     "name": "Geometric mean",
-     "tier": "niche"
+     "main": "Geometric mean",
+     "p": 0.00082
     },
     {
-     "name": "Harmonic mean",
-     "tier": "niche"
+     "main": "Harmonic mean",
+     "p": 0.00072
     },
     {
-     "name": "Sample standard deviation",
-     "tier": "niche"
+     "main": "Sample standard deviation",
+     "p": 0.00062
     },
     {
-     "name": "Population standard deviation",
-     "tier": "niche"
+     "main": "Population standard deviation",
+     "p": 0.00054
     }
    ],
    "decoys": [
@@ -333,107 +333,107 @@
    "topic": "Exploring Data",
    "answers": [
     {
-     "name": "Bar graph",
-     "tier": "broad",
+     "main": "Bar graph",
      "aliases": [
       "bar chart"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Pie chart",
-     "tier": "broad"
+     "main": "Pie chart",
+     "p": 0.15
     },
     {
-     "name": "Histogram",
-     "tier": "broad"
+     "main": "Histogram",
+     "p": 0.13
     },
     {
-     "name": "Line graph",
-     "tier": "broad"
+     "main": "Line graph",
+     "p": 0.11
     },
     {
-     "name": "Scatterplot",
-     "tier": "broad",
+     "main": "Scatterplot",
      "aliases": [
       "scatter plot"
-     ]
+     ],
+     "p": 0.096
     },
     {
-     "name": "Box plot",
-     "tier": "medium",
+     "main": "Box plot",
      "aliases": [
       "boxplot",
       "box and whisker plot"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Dotplot",
-     "tier": "medium",
+     "main": "Dotplot",
      "aliases": [
       "dot plot"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Stemplot",
-     "tier": "medium",
+     "main": "Stemplot",
      "aliases": [
       "stem-and-leaf plot"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Two-way table",
-     "tier": "medium"
+     "main": "Two-way table",
+     "p": 0.03
     },
     {
-     "name": "Time plot",
-     "tier": "medium"
+     "main": "Time plot",
+     "p": 0.027
     },
     {
-     "name": "Cumulative relative frequency plot",
-     "tier": "niche",
+     "main": "Cumulative relative frequency plot",
      "aliases": [
       "ogive"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Segmented bar graph",
-     "tier": "niche"
+     "main": "Segmented bar graph",
+     "p": 0.0018
     },
     {
-     "name": "Mosaic plot",
-     "tier": "niche"
+     "main": "Mosaic plot",
+     "p": 0.0016
     },
     {
-     "name": "Residual plot",
-     "tier": "niche"
+     "main": "Residual plot",
+     "p": 0.0014
     },
     {
-     "name": "Normal probability plot",
-     "tier": "niche"
+     "main": "Normal probability plot",
+     "p": 0.0012
     },
     {
-     "name": "Parallel box plots",
-     "tier": "niche"
+     "main": "Parallel box plots",
+     "p": 0.0011
     },
     {
-     "name": "Back-to-back stemplot",
-     "tier": "niche"
+     "main": "Back-to-back stemplot",
+     "p": 0.00092
     },
     {
-     "name": "Side-by-side bar graph",
-     "tier": "niche"
+     "main": "Side-by-side bar graph",
+     "p": 0.0008
     },
     {
-     "name": "Frequency polygon",
-     "tier": "niche"
+     "main": "Frequency polygon",
+     "p": 0.00069
     },
     {
-     "name": "Pictograph",
-     "tier": "niche"
+     "main": "Pictograph",
+     "p": 0.0006
     },
     {
-     "name": "Heat map",
-     "tier": "niche"
+     "main": "Heat map",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -447,98 +447,98 @@
    "topic": "Exploring Data",
    "answers": [
     {
-     "name": "Symmetric",
-     "tier": "broad"
+     "main": "Symmetric",
+     "p": 0.18
     },
     {
-     "name": "Skewed",
-     "tier": "broad"
+     "main": "Skewed",
+     "p": 0.15
     },
     {
-     "name": "Skewed left",
-     "tier": "broad"
+     "main": "Skewed left",
+     "p": 0.13
     },
     {
-     "name": "Skewed right",
-     "tier": "broad"
+     "main": "Skewed right",
+     "p": 0.11
     },
     {
-     "name": "Bell-shaped",
-     "tier": "broad",
+     "main": "Bell-shaped",
      "aliases": [
       "bell curve"
-     ]
+     ],
+     "p": 0.096
     },
     {
-     "name": "Unimodal",
-     "tier": "medium"
+     "main": "Unimodal",
+     "p": 0.042
     },
     {
-     "name": "Bimodal",
-     "tier": "medium"
+     "main": "Bimodal",
+     "p": 0.038
     },
     {
-     "name": "Uniform",
-     "tier": "medium"
+     "main": "Uniform",
+     "p": 0.034
     },
     {
-     "name": "Outlier",
-     "tier": "medium",
+     "main": "Outlier",
      "aliases": [
       "outliers"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Normal",
-     "tier": "medium"
+     "main": "Normal",
+     "p": 0.027
     },
     {
-     "name": "Multimodal",
-     "tier": "niche"
+     "main": "Multimodal",
+     "p": 0.0021
     },
     {
-     "name": "Gaps",
-     "tier": "niche"
+     "main": "Gaps",
+     "p": 0.0018
     },
     {
-     "name": "Clusters",
-     "tier": "niche"
+     "main": "Clusters",
+     "p": 0.0016
     },
     {
-     "name": "Mound-shaped",
-     "tier": "niche"
+     "main": "Mound-shaped",
+     "p": 0.0014
     },
     {
-     "name": "Positively skewed",
-     "tier": "niche"
+     "main": "Positively skewed",
+     "p": 0.0012
     },
     {
-     "name": "Negatively skewed",
-     "tier": "niche"
+     "main": "Negatively skewed",
+     "p": 0.0011
     },
     {
-     "name": "Heavy-tailed",
-     "tier": "niche"
+     "main": "Heavy-tailed",
+     "p": 0.00092
     },
     {
-     "name": "Light-tailed",
-     "tier": "niche"
+     "main": "Light-tailed",
+     "p": 0.0008
     },
     {
-     "name": "Kurtosis",
-     "tier": "niche"
+     "main": "Kurtosis",
+     "p": 0.00069
     },
     {
-     "name": "Leptokurtic",
-     "tier": "niche"
+     "main": "Leptokurtic",
+     "p": 0.0006
     },
     {
-     "name": "Platykurtic",
-     "tier": "niche"
+     "main": "Platykurtic",
+     "p": 0.00053
     },
     {
-     "name": "Rectangular",
-     "tier": "niche"
+     "main": "Rectangular",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -552,90 +552,90 @@
    "topic": "Normal Distribution",
    "answers": [
     {
-     "name": "Bell curve",
-     "tier": "broad"
+     "main": "Bell curve",
+     "p": 0.2
     },
     {
-     "name": "Mean",
-     "tier": "broad"
+     "main": "Mean",
+     "p": 0.17
     },
     {
-     "name": "Standard deviation",
-     "tier": "broad"
+     "main": "Standard deviation",
+     "p": 0.15
     },
     {
-     "name": "Z-score",
-     "tier": "broad"
+     "main": "Z-score",
+     "p": 0.13
     },
     {
-     "name": "Empirical rule",
-     "tier": "medium",
+     "main": "Empirical rule",
      "aliases": [
       "68-95-99.7 rule"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Standard normal distribution",
-     "tier": "medium"
+     "main": "Standard normal distribution",
+     "p": 0.043
     },
     {
-     "name": "Symmetric about the mean",
-     "tier": "medium"
+     "main": "Symmetric about the mean",
+     "p": 0.038
     },
     {
-     "name": "Area under the curve",
-     "tier": "medium"
+     "main": "Area under the curve",
+     "p": 0.034
     },
     {
-     "name": "Percentile",
-     "tier": "medium"
+     "main": "Percentile",
+     "p": 0.03
     },
     {
-     "name": "Inflection points at one standard deviation",
-     "tier": "niche"
+     "main": "Inflection points at one standard deviation",
+     "p": 0.0024
     },
     {
-     "name": "Normal probability plot",
-     "tier": "niche"
+     "main": "Normal probability plot",
+     "p": 0.0021
     },
     {
-     "name": "Normal table",
-     "tier": "niche",
+     "main": "Normal table",
      "aliases": [
       "z-table"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Inverse normal",
-     "tier": "niche"
+     "main": "Inverse normal",
+     "p": 0.0016
     },
     {
-     "name": "Normalcdf",
-     "tier": "niche"
+     "main": "Normalcdf",
+     "p": 0.0014
     },
     {
-     "name": "Invnorm",
-     "tier": "niche"
+     "main": "Invnorm",
+     "p": 0.0012
     },
     {
-     "name": "Mean equals median",
-     "tier": "niche"
+     "main": "Mean equals median",
+     "p": 0.001
     },
     {
-     "name": "Total area equals 1",
-     "tier": "niche"
+     "main": "Total area equals 1",
+     "p": 0.0009
     },
     {
-     "name": "Standardizing",
-     "tier": "niche"
+     "main": "Standardizing",
+     "p": 0.00078
     },
     {
-     "name": "Tails",
-     "tier": "niche"
+     "main": "Tails",
+     "p": 0.00068
     },
     {
-     "name": "Central Limit Theorem",
-     "tier": "niche"
+     "main": "Central Limit Theorem",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -649,116 +649,116 @@
    "topic": "Regression",
    "answers": [
     {
-     "name": "Correlation",
-     "tier": "broad"
+     "main": "Correlation",
+     "p": 0.17
     },
     {
-     "name": "Positive association",
-     "tier": "broad"
+     "main": "Positive association",
+     "p": 0.14
     },
     {
-     "name": "Negative association",
-     "tier": "broad"
+     "main": "Negative association",
+     "p": 0.12
     },
     {
-     "name": "Linear",
-     "tier": "broad"
+     "main": "Linear",
+     "p": 0.11
     },
     {
-     "name": "Outlier",
-     "tier": "broad"
+     "main": "Outlier",
+     "p": 0.092
     },
     {
-     "name": "Strength",
-     "tier": "medium"
+     "main": "Strength",
+     "p": 0.04
     },
     {
-     "name": "Direction",
-     "tier": "medium"
+     "main": "Direction",
+     "p": 0.036
     },
     {
-     "name": "Form",
-     "tier": "medium"
+     "main": "Form",
+     "p": 0.032
     },
     {
-     "name": "Correlation coefficient",
-     "tier": "medium",
+     "main": "Correlation coefficient",
      "aliases": [
       "r"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Least-squares regression line",
-     "tier": "medium",
+     "main": "Least-squares regression line",
      "aliases": [
       "LSRL"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Slope",
-     "tier": "medium"
+     "main": "Slope",
+     "p": 0.022
     },
     {
-     "name": "Y-intercept",
-     "tier": "medium"
+     "main": "Y-intercept",
+     "p": 0.02
     },
     {
-     "name": "Coefficient of determination",
-     "tier": "niche",
+     "main": "Coefficient of determination",
      "aliases": [
       "r squared"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Residual",
-     "tier": "niche"
+     "main": "Residual",
+     "p": 0.0017
     },
     {
-     "name": "Residual plot",
-     "tier": "niche"
+     "main": "Residual plot",
+     "p": 0.0015
     },
     {
-     "name": "Influential point",
-     "tier": "niche"
+     "main": "Influential point",
+     "p": 0.0013
     },
     {
-     "name": "High leverage point",
-     "tier": "niche"
+     "main": "High leverage point",
+     "p": 0.0012
     },
     {
-     "name": "Extrapolation",
-     "tier": "niche"
+     "main": "Extrapolation",
+     "p": 0.001
     },
     {
-     "name": "Lurking variable",
-     "tier": "niche"
+     "main": "Lurking variable",
+     "p": 0.00087
     },
     {
-     "name": "Standard deviation of residuals",
-     "tier": "niche",
+     "main": "Standard deviation of residuals",
      "aliases": [
       "s"
-     ]
+     ],
+     "p": 0.00076
     },
     {
-     "name": "Nonlinear",
-     "tier": "niche"
+     "main": "Nonlinear",
+     "p": 0.00066
     },
     {
-     "name": "Curved",
-     "tier": "niche"
+     "main": "Curved",
+     "p": 0.00057
     },
     {
-     "name": "Clusters",
-     "tier": "niche"
+     "main": "Clusters",
+     "p": 0.0005
     },
     {
-     "name": "Explanatory variable",
-     "tier": "niche"
+     "main": "Explanatory variable",
+     "p": 0.00043
     },
     {
-     "name": "Response variable",
-     "tier": "niche"
+     "main": "Response variable",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -772,79 +772,79 @@
    "topic": "Regression",
    "answers": [
     {
-     "name": "Lurking variable",
-     "tier": "broad"
+     "main": "Lurking variable",
+     "p": 0.2
     },
     {
-     "name": "Confounding variable",
-     "tier": "broad",
+     "main": "Confounding variable",
      "aliases": [
       "confounding"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Coincidence",
-     "tier": "broad"
+     "main": "Coincidence",
+     "p": 0.15
     },
     {
-     "name": "Reverse causation",
-     "tier": "broad"
+     "main": "Reverse causation",
+     "p": 0.13
     },
     {
-     "name": "Common response",
-     "tier": "medium"
+     "main": "Common response",
+     "p": 0.048
     },
     {
-     "name": "Third variable",
-     "tier": "medium"
+     "main": "Third variable",
+     "p": 0.043
     },
     {
-     "name": "Not an experiment",
-     "tier": "medium"
+     "main": "Not an experiment",
+     "p": 0.038
     },
     {
-     "name": "Observational study",
-     "tier": "medium"
+     "main": "Observational study",
+     "p": 0.034
     },
     {
-     "name": "Spurious correlation",
-     "tier": "medium"
+     "main": "Spurious correlation",
+     "p": 0.03
     },
     {
-     "name": "Simpson's paradox",
-     "tier": "niche"
+     "main": "Simpson's paradox",
+     "p": 0.0024
     },
     {
-     "name": "Selection bias",
-     "tier": "niche"
+     "main": "Selection bias",
+     "p": 0.0021
     },
     {
-     "name": "Ecological fallacy",
-     "tier": "niche"
+     "main": "Ecological fallacy",
+     "p": 0.0018
     },
     {
-     "name": "Omitted variable bias",
-     "tier": "niche"
+     "main": "Omitted variable bias",
+     "p": 0.0016
     },
     {
-     "name": "Small sample",
-     "tier": "niche"
+     "main": "Small sample",
+     "p": 0.0014
     },
     {
-     "name": "Data dredging",
-     "tier": "niche"
+     "main": "Data dredging",
+     "p": 0.0012
     },
     {
-     "name": "Regression to the mean",
-     "tier": "niche"
+     "main": "Regression to the mean",
+     "p": 0.001
     },
     {
-     "name": "Collider bias",
-     "tier": "niche"
+     "main": "Collider bias",
+     "p": 0.0009
     },
     {
-     "name": "Chance variation",
-     "tier": "niche"
+     "main": "Chance variation",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -858,78 +858,78 @@
    "topic": "Regression",
    "answers": [
     {
-     "name": "Logarithm",
-     "tier": "broad",
+     "main": "Logarithm",
      "aliases": [
       "log"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Square root",
-     "tier": "broad"
+     "main": "Square root",
+     "p": 0.18
     },
     {
-     "name": "Square",
-     "tier": "broad"
+     "main": "Square",
+     "p": 0.15
     },
     {
-     "name": "Reciprocal",
-     "tier": "broad"
+     "main": "Reciprocal",
+     "p": 0.13
     },
     {
-     "name": "Exponential model",
-     "tier": "medium"
+     "main": "Exponential model",
+     "p": 0.05
     },
     {
-     "name": "Power model",
-     "tier": "medium"
+     "main": "Power model",
+     "p": 0.044
     },
     {
-     "name": "Natural log",
-     "tier": "medium",
+     "main": "Natural log",
      "aliases": [
       "ln"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Log-log transformation",
-     "tier": "medium"
+     "main": "Log-log transformation",
+     "p": 0.035
     },
     {
-     "name": "Semi-log plot",
-     "tier": "niche"
+     "main": "Semi-log plot",
+     "p": 0.0025
     },
     {
-     "name": "Log of y",
-     "tier": "niche"
+     "main": "Log of y",
+     "p": 0.0022
     },
     {
-     "name": "Log of x and y",
-     "tier": "niche"
+     "main": "Log of x and y",
+     "p": 0.0019
     },
     {
-     "name": "Inverse transformation",
-     "tier": "niche"
+     "main": "Inverse transformation",
+     "p": 0.0016
     },
     {
-     "name": "Box-Cox transformation",
-     "tier": "niche"
+     "main": "Box-Cox transformation",
+     "p": 0.0014
     },
     {
-     "name": "Re-expression",
-     "tier": "niche"
+     "main": "Re-expression",
+     "p": 0.0012
     },
     {
-     "name": "Ladder of powers",
-     "tier": "niche"
+     "main": "Ladder of powers",
+     "p": 0.0011
     },
     {
-     "name": "Linearization",
-     "tier": "niche"
+     "main": "Linearization",
+     "p": 0.00094
     },
     {
-     "name": "Residual plot check",
-     "tier": "niche"
+     "main": "Residual plot check",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -943,93 +943,93 @@
    "topic": "Collecting Data",
    "answers": [
     {
-     "name": "Simple random sample",
-     "tier": "broad",
+     "main": "Simple random sample",
      "aliases": [
       "SRS"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Stratified random sample",
-     "tier": "broad",
+     "main": "Stratified random sample",
      "aliases": [
       "stratified"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Cluster sample",
-     "tier": "broad",
+     "main": "Cluster sample",
      "aliases": [
       "cluster"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Systematic random sample",
-     "tier": "broad",
+     "main": "Systematic random sample",
      "aliases": [
       "systematic"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Convenience sample",
-     "tier": "medium",
+     "main": "Convenience sample",
      "aliases": [
       "convenience sampling"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Voluntary response sample",
-     "tier": "medium",
+     "main": "Voluntary response sample",
      "aliases": [
       "voluntary response"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Multistage sample",
-     "tier": "medium",
+     "main": "Multistage sample",
      "aliases": [
       "multistage"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Census",
-     "tier": "medium"
+     "main": "Census",
+     "p": 0.035
     },
     {
-     "name": "Quota sampling",
-     "tier": "niche"
+     "main": "Quota sampling",
+     "p": 0.0025
     },
     {
-     "name": "Snowball sampling",
-     "tier": "niche"
+     "main": "Snowball sampling",
+     "p": 0.0022
     },
     {
-     "name": "Probability sample",
-     "tier": "niche"
+     "main": "Probability sample",
+     "p": 0.0019
     },
     {
-     "name": "Judgment sampling",
-     "tier": "niche"
+     "main": "Judgment sampling",
+     "p": 0.0016
     },
     {
-     "name": "Sampling with replacement",
-     "tier": "niche"
+     "main": "Sampling with replacement",
+     "p": 0.0014
     },
     {
-     "name": "Sampling without replacement",
-     "tier": "niche"
+     "main": "Sampling without replacement",
+     "p": 0.0012
     },
     {
-     "name": "Random digit dialing",
-     "tier": "niche"
+     "main": "Random digit dialing",
+     "p": 0.0011
     },
     {
-     "name": "Proportional stratified sample",
-     "tier": "niche"
+     "main": "Proportional stratified sample",
+     "p": 0.00094
     },
     {
-     "name": "Purposive sampling",
-     "tier": "niche"
+     "main": "Purposive sampling",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -1043,86 +1043,86 @@
    "topic": "Collecting Data",
    "answers": [
     {
-     "name": "Bias",
-     "tier": "broad"
+     "main": "Bias",
+     "p": 0.2
     },
     {
-     "name": "Undercoverage",
-     "tier": "broad"
+     "main": "Undercoverage",
+     "p": 0.17
     },
     {
-     "name": "Nonresponse bias",
-     "tier": "broad",
+     "main": "Nonresponse bias",
      "aliases": [
       "nonresponse"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Response bias",
-     "tier": "broad"
+     "main": "Response bias",
+     "p": 0.13
     },
     {
-     "name": "Voluntary response bias",
-     "tier": "medium"
+     "main": "Voluntary response bias",
+     "p": 0.048
     },
     {
-     "name": "Convenience sampling bias",
-     "tier": "medium"
+     "main": "Convenience sampling bias",
+     "p": 0.043
     },
     {
-     "name": "Wording of questions",
-     "tier": "medium",
+     "main": "Wording of questions",
      "aliases": [
       "question wording bias"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Selection bias",
-     "tier": "medium"
+     "main": "Selection bias",
+     "p": 0.034
     },
     {
-     "name": "Sampling bias",
-     "tier": "medium"
+     "main": "Sampling bias",
+     "p": 0.03
     },
     {
-     "name": "Social desirability bias",
-     "tier": "niche"
+     "main": "Social desirability bias",
+     "p": 0.0024
     },
     {
-     "name": "Interviewer bias",
-     "tier": "niche"
+     "main": "Interviewer bias",
+     "p": 0.0021
     },
     {
-     "name": "Leading question",
-     "tier": "niche"
+     "main": "Leading question",
+     "p": 0.0018
     },
     {
-     "name": "Recall bias",
-     "tier": "niche"
+     "main": "Recall bias",
+     "p": 0.0016
     },
     {
-     "name": "Survivorship bias",
-     "tier": "niche"
+     "main": "Survivorship bias",
+     "p": 0.0014
     },
     {
-     "name": "Acquiescence bias",
-     "tier": "niche"
+     "main": "Acquiescence bias",
+     "p": 0.0012
     },
     {
-     "name": "Order effect",
-     "tier": "niche"
+     "main": "Order effect",
+     "p": 0.001
     },
     {
-     "name": "Self-selection bias",
-     "tier": "niche"
+     "main": "Self-selection bias",
+     "p": 0.0009
     },
     {
-     "name": "Healthy user bias",
-     "tier": "niche"
+     "main": "Healthy user bias",
+     "p": 0.00078
     },
     {
-     "name": "Measurement bias",
-     "tier": "niche"
+     "main": "Measurement bias",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -1136,107 +1136,107 @@
    "topic": "Collecting Data",
    "answers": [
     {
-     "name": "Control group",
-     "tier": "broad"
+     "main": "Control group",
+     "p": 0.17
     },
     {
-     "name": "Random assignment",
-     "tier": "broad",
+     "main": "Random assignment",
      "aliases": [
       "randomization"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Replication",
-     "tier": "broad"
+     "main": "Replication",
+     "p": 0.12
     },
     {
-     "name": "Treatment",
-     "tier": "broad"
+     "main": "Treatment",
+     "p": 0.11
     },
     {
-     "name": "Placebo",
-     "tier": "broad"
+     "main": "Placebo",
+     "p": 0.092
     },
     {
-     "name": "Blinding",
-     "tier": "medium"
+     "main": "Blinding",
+     "p": 0.04
     },
     {
-     "name": "Double-blind",
-     "tier": "medium"
+     "main": "Double-blind",
+     "p": 0.036
     },
     {
-     "name": "Blocking",
-     "tier": "medium"
+     "main": "Blocking",
+     "p": 0.032
     },
     {
-     "name": "Experimental unit",
-     "tier": "medium"
+     "main": "Experimental unit",
+     "p": 0.028
     },
     {
-     "name": "Factor",
-     "tier": "medium"
+     "main": "Factor",
+     "p": 0.025
     },
     {
-     "name": "Response variable",
-     "tier": "medium"
+     "main": "Response variable",
+     "p": 0.022
     },
     {
-     "name": "Explanatory variable",
-     "tier": "medium"
+     "main": "Explanatory variable",
+     "p": 0.02
     },
     {
-     "name": "Randomized block design",
-     "tier": "niche"
+     "main": "Randomized block design",
+     "p": 0.002
     },
     {
-     "name": "Matched pairs design",
-     "tier": "niche"
+     "main": "Matched pairs design",
+     "p": 0.0017
     },
     {
-     "name": "Completely randomized design",
-     "tier": "niche"
+     "main": "Completely randomized design",
+     "p": 0.0015
     },
     {
-     "name": "Placebo effect",
-     "tier": "niche"
+     "main": "Placebo effect",
+     "p": 0.0013
     },
     {
-     "name": "Confounding",
-     "tier": "niche"
+     "main": "Confounding",
+     "p": 0.0012
     },
     {
-     "name": "Level of a factor",
-     "tier": "niche"
+     "main": "Level of a factor",
+     "p": 0.001
     },
     {
-     "name": "Subjects",
-     "tier": "niche"
+     "main": "Subjects",
+     "p": 0.00087
     },
     {
-     "name": "Statistically significant",
-     "tier": "niche"
+     "main": "Statistically significant",
+     "p": 0.00076
     },
     {
-     "name": "Single-blind",
-     "tier": "niche"
+     "main": "Single-blind",
+     "p": 0.00066
     },
     {
-     "name": "Comparison",
-     "tier": "niche"
+     "main": "Comparison",
+     "p": 0.00057
     },
     {
-     "name": "Control",
-     "tier": "niche"
+     "main": "Control",
+     "p": 0.0005
     },
     {
-     "name": "Generalizability",
-     "tier": "niche"
+     "main": "Generalizability",
+     "p": 0.00043
     },
     {
-     "name": "Lurking variable",
-     "tier": "niche"
+     "main": "Lurking variable",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -1250,76 +1250,76 @@
    "topic": "Collecting Data",
    "answers": [
     {
-     "name": "Experiment",
-     "tier": "broad"
+     "main": "Experiment",
+     "p": 0.21
     },
     {
-     "name": "Observational study",
-     "tier": "broad"
+     "main": "Observational study",
+     "p": 0.18
     },
     {
-     "name": "Survey",
-     "tier": "broad"
+     "main": "Survey",
+     "p": 0.15
     },
     {
-     "name": "Census",
-     "tier": "broad"
+     "main": "Census",
+     "p": 0.13
     },
     {
-     "name": "Randomized controlled experiment",
-     "tier": "medium"
+     "main": "Randomized controlled experiment",
+     "p": 0.05
     },
     {
-     "name": "Sample survey",
-     "tier": "medium"
+     "main": "Sample survey",
+     "p": 0.044
     },
     {
-     "name": "Case-control study",
-     "tier": "medium"
+     "main": "Case-control study",
+     "p": 0.039
     },
     {
-     "name": "Cohort study",
-     "tier": "medium"
+     "main": "Cohort study",
+     "p": 0.035
     },
     {
-     "name": "Prospective study",
-     "tier": "niche"
+     "main": "Prospective study",
+     "p": 0.0025
     },
     {
-     "name": "Retrospective study",
-     "tier": "niche"
+     "main": "Retrospective study",
+     "p": 0.0022
     },
     {
-     "name": "Cross-sectional study",
-     "tier": "niche"
+     "main": "Cross-sectional study",
+     "p": 0.0019
     },
     {
-     "name": "Longitudinal study",
-     "tier": "niche"
+     "main": "Longitudinal study",
+     "p": 0.0016
     },
     {
-     "name": "Matched pairs design",
-     "tier": "niche"
+     "main": "Matched pairs design",
+     "p": 0.0014
     },
     {
-     "name": "Randomized block design",
-     "tier": "niche"
+     "main": "Randomized block design",
+     "p": 0.0012
     },
     {
-     "name": "Natural experiment",
-     "tier": "niche"
+     "main": "Natural experiment",
+     "p": 0.0011
     },
     {
-     "name": "Meta-analysis",
-     "tier": "niche"
+     "main": "Meta-analysis",
+     "p": 0.00093
     },
     {
-     "name": "Quasi-experiment",
-     "tier": "niche"
+     "main": "Quasi-experiment",
+     "p": 0.00081
     },
     {
-     "name": "Crossover design",
-     "tier": "niche"
+     "main": "Crossover design",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -1333,103 +1333,103 @@
    "topic": "Probability",
    "answers": [
     {
-     "name": "Probability",
-     "tier": "broad"
+     "main": "Probability",
+     "p": 0.17
     },
     {
-     "name": "Event",
-     "tier": "broad"
+     "main": "Event",
+     "p": 0.14
     },
     {
-     "name": "Outcome",
-     "tier": "broad"
+     "main": "Outcome",
+     "p": 0.12
     },
     {
-     "name": "Sample space",
-     "tier": "broad"
+     "main": "Sample space",
+     "p": 0.11
     },
     {
-     "name": "Complement",
-     "tier": "broad"
+     "main": "Complement",
+     "p": 0.092
     },
     {
-     "name": "Addition rule",
-     "tier": "medium"
+     "main": "Addition rule",
+     "p": 0.04
     },
     {
-     "name": "Multiplication rule",
-     "tier": "medium"
+     "main": "Multiplication rule",
+     "p": 0.036
     },
     {
-     "name": "Independent events",
-     "tier": "medium"
+     "main": "Independent events",
+     "p": 0.032
     },
     {
-     "name": "Mutually exclusive",
-     "tier": "medium",
+     "main": "Mutually exclusive",
      "aliases": [
       "disjoint"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Conditional probability",
-     "tier": "medium"
+     "main": "Conditional probability",
+     "p": 0.025
     },
     {
-     "name": "Union",
-     "tier": "medium"
+     "main": "Union",
+     "p": 0.022
     },
     {
-     "name": "Intersection",
-     "tier": "medium"
+     "main": "Intersection",
+     "p": 0.02
     },
     {
-     "name": "General addition rule",
-     "tier": "niche"
+     "main": "General addition rule",
+     "p": 0.002
     },
     {
-     "name": "General multiplication rule",
-     "tier": "niche"
+     "main": "General multiplication rule",
+     "p": 0.0017
     },
     {
-     "name": "Bayes' theorem",
-     "tier": "niche"
+     "main": "Bayes' theorem",
+     "p": 0.0015
     },
     {
-     "name": "Tree diagram",
-     "tier": "niche"
+     "main": "Tree diagram",
+     "p": 0.0013
     },
     {
-     "name": "Venn diagram",
-     "tier": "niche"
+     "main": "Venn diagram",
+     "p": 0.0012
     },
     {
-     "name": "Law of large numbers",
-     "tier": "niche"
+     "main": "Law of large numbers",
+     "p": 0.001
     },
     {
-     "name": "Law of total probability",
-     "tier": "niche"
+     "main": "Law of total probability",
+     "p": 0.00087
     },
     {
-     "name": "Odds",
-     "tier": "niche"
+     "main": "Odds",
+     "p": 0.00076
     },
     {
-     "name": "Complement rule",
-     "tier": "niche"
+     "main": "Complement rule",
+     "p": 0.00066
     },
     {
-     "name": "Two-way table",
-     "tier": "niche"
+     "main": "Two-way table",
+     "p": 0.00057
     },
     {
-     "name": "Joint probability",
-     "tier": "niche"
+     "main": "Joint probability",
+     "p": 0.0005
     },
     {
-     "name": "Marginal probability",
-     "tier": "niche"
+     "main": "Marginal probability",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -1443,80 +1443,80 @@
    "topic": "Random Variables",
    "answers": [
     {
-     "name": "Normal distribution",
-     "tier": "broad"
+     "main": "Normal distribution",
+     "p": 0.2
     },
     {
-     "name": "Binomial distribution",
-     "tier": "broad"
+     "main": "Binomial distribution",
+     "p": 0.17
     },
     {
-     "name": "Discrete random variable",
-     "tier": "broad"
+     "main": "Discrete random variable",
+     "p": 0.15
     },
     {
-     "name": "Continuous random variable",
-     "tier": "broad"
+     "main": "Continuous random variable",
+     "p": 0.13
     },
     {
-     "name": "Geometric distribution",
-     "tier": "medium"
+     "main": "Geometric distribution",
+     "p": 0.048
     },
     {
-     "name": "Uniform distribution",
-     "tier": "medium"
+     "main": "Uniform distribution",
+     "p": 0.043
     },
     {
-     "name": "t-distribution",
-     "tier": "medium"
+     "main": "t-distribution",
+     "p": 0.038
     },
     {
-     "name": "Chi-square distribution",
-     "tier": "medium"
+     "main": "Chi-square distribution",
+     "p": 0.034
     },
     {
-     "name": "Sampling distribution",
-     "tier": "medium"
+     "main": "Sampling distribution",
+     "p": 0.03
     },
     {
-     "name": "Poisson distribution",
-     "tier": "niche"
+     "main": "Poisson distribution",
+     "p": 0.0024
     },
     {
-     "name": "Exponential distribution",
-     "tier": "niche"
+     "main": "Exponential distribution",
+     "p": 0.0021
     },
     {
-     "name": "F distribution",
-     "tier": "niche"
+     "main": "F distribution",
+     "p": 0.0018
     },
     {
-     "name": "Bernoulli distribution",
-     "tier": "niche"
+     "main": "Bernoulli distribution",
+     "p": 0.0016
     },
     {
-     "name": "Hypergeometric distribution",
-     "tier": "niche"
+     "main": "Hypergeometric distribution",
+     "p": 0.0014
     },
     {
-     "name": "Negative binomial distribution",
-     "tier": "niche"
+     "main": "Negative binomial distribution",
+     "p": 0.0012
     },
     {
-     "name": "Standard normal",
-     "tier": "niche"
+     "main": "Standard normal",
+     "p": 0.001
     },
     {
-     "name": "Multinomial distribution",
-     "tier": "niche"
+     "main": "Multinomial distribution",
+     "p": 0.0009
     },
     {
-     "name": "Beta distribution",
-     "tier": "niche"
+     "main": "Beta distribution",
+     "p": 0.00078
     },
     {
-     "name": "Probability density function",
-     "tier": "niche"
+     "main": "Probability density function",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -1530,71 +1530,71 @@
    "topic": "Random Variables",
    "answers": [
     {
-     "name": "Fixed number of trials",
-     "tier": "broad"
+     "main": "Fixed number of trials",
+     "p": 0.21
     },
     {
-     "name": "Two outcomes",
-     "tier": "broad",
+     "main": "Two outcomes",
      "aliases": [
       "success or failure"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Independent trials",
-     "tier": "broad"
+     "main": "Independent trials",
+     "p": 0.15
     },
     {
-     "name": "Same probability of success",
-     "tier": "broad"
+     "main": "Same probability of success",
+     "p": 0.13
     },
     {
-     "name": "BINS",
-     "tier": "medium"
+     "main": "BINS",
+     "p": 0.05
     },
     {
-     "name": "n trials",
-     "tier": "medium"
+     "main": "n trials",
+     "p": 0.044
     },
     {
-     "name": "Probability p",
-     "tier": "medium"
+     "main": "Probability p",
+     "p": 0.039
     },
     {
-     "name": "10 percent condition",
-     "tier": "medium"
+     "main": "10 percent condition",
+     "p": 0.035
     },
     {
-     "name": "Binary",
-     "tier": "niche"
+     "main": "Binary",
+     "p": 0.0025
     },
     {
-     "name": "Independence",
-     "tier": "niche"
+     "main": "Independence",
+     "p": 0.0022
     },
     {
-     "name": "Number of trials fixed in advance",
-     "tier": "niche"
+     "main": "Number of trials fixed in advance",
+     "p": 0.0019
     },
     {
-     "name": "Success probability constant",
-     "tier": "niche"
+     "main": "Success probability constant",
+     "p": 0.0016
     },
     {
-     "name": "Count of successes",
-     "tier": "niche"
+     "main": "Count of successes",
+     "p": 0.0014
     },
     {
-     "name": "Sampling without replacement less than 10 percent of population",
-     "tier": "niche"
+     "main": "Sampling without replacement less than 10 percent of population",
+     "p": 0.0012
     },
     {
-     "name": "Bernoulli trials",
-     "tier": "niche"
+     "main": "Bernoulli trials",
+     "p": 0.0011
     },
     {
-     "name": "Large counts condition for normal approximation",
-     "tier": "niche"
+     "main": "Large counts condition for normal approximation",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -1608,79 +1608,79 @@
    "topic": "Random Variables",
    "answers": [
     {
-     "name": "Expected value",
-     "tier": "broad",
+     "main": "Expected value",
      "aliases": [
       "mean of a random variable"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Standard deviation",
-     "tier": "broad"
+     "main": "Standard deviation",
+     "p": 0.18
     },
     {
-     "name": "Variance",
-     "tier": "broad"
+     "main": "Variance",
+     "p": 0.15
     },
     {
-     "name": "Probability distribution",
-     "tier": "broad"
+     "main": "Probability distribution",
+     "p": 0.13
     },
     {
-     "name": "E(X) = sum of x times p",
-     "tier": "medium"
+     "main": "E(X) = sum of x times p",
+     "p": 0.05
     },
     {
-     "name": "Variance adds for independent variables",
-     "tier": "medium"
+     "main": "Variance adds for independent variables",
+     "p": 0.044
     },
     {
-     "name": "Linear transformation",
-     "tier": "medium"
+     "main": "Linear transformation",
+     "p": 0.039
     },
     {
-     "name": "Mean of a sum",
-     "tier": "medium"
+     "main": "Mean of a sum",
+     "p": 0.035
     },
     {
-     "name": "Var(aX + b) = a squared Var(X)",
-     "tier": "niche"
+     "main": "Var(aX + b) = a squared Var(X)",
+     "p": 0.0025
     },
     {
-     "name": "Mean of a difference",
-     "tier": "niche"
+     "main": "Mean of a difference",
+     "p": 0.0022
     },
     {
-     "name": "Variance of a difference adds",
-     "tier": "niche"
+     "main": "Variance of a difference adds",
+     "p": 0.0019
     },
     {
-     "name": "Binomial mean np",
-     "tier": "niche"
+     "main": "Binomial mean np",
+     "p": 0.0016
     },
     {
-     "name": "Binomial standard deviation sqrt(np(1-p))",
-     "tier": "niche"
+     "main": "Binomial standard deviation sqrt(np(1-p))",
+     "p": 0.0014
     },
     {
-     "name": "Geometric mean 1/p",
-     "tier": "niche"
+     "main": "Geometric mean 1/p",
+     "p": 0.0012
     },
     {
-     "name": "Cumulative distribution function",
-     "tier": "niche"
+     "main": "Cumulative distribution function",
+     "p": 0.0011
     },
     {
-     "name": "Probability density curve",
-     "tier": "niche"
+     "main": "Probability density curve",
+     "p": 0.00093
     },
     {
-     "name": "Fair game",
-     "tier": "niche"
+     "main": "Fair game",
+     "p": 0.00081
     },
     {
-     "name": "Law of large numbers",
-     "tier": "niche"
+     "main": "Law of large numbers",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -1694,76 +1694,76 @@
    "topic": "Sampling Distributions",
    "answers": [
     {
-     "name": "Central Limit Theorem",
-     "tier": "broad"
+     "main": "Central Limit Theorem",
+     "p": 0.21
     },
     {
-     "name": "Sample mean",
-     "tier": "broad"
+     "main": "Sample mean",
+     "p": 0.18
     },
     {
-     "name": "Sample proportion",
-     "tier": "broad"
+     "main": "Sample proportion",
+     "p": 0.15
     },
     {
-     "name": "Standard error",
-     "tier": "broad"
+     "main": "Standard error",
+     "p": 0.13
     },
     {
-     "name": "Unbiased estimator",
-     "tier": "medium"
+     "main": "Unbiased estimator",
+     "p": 0.05
     },
     {
-     "name": "Sampling variability",
-     "tier": "medium"
+     "main": "Sampling variability",
+     "p": 0.044
     },
     {
-     "name": "Larger sample means less variability",
-     "tier": "medium"
+     "main": "Larger sample means less variability",
+     "p": 0.039
     },
     {
-     "name": "Approximately normal",
-     "tier": "medium"
+     "main": "Approximately normal",
+     "p": 0.035
     },
     {
-     "name": "Standard deviation of x-bar = sigma over sqrt(n)",
-     "tier": "niche"
+     "main": "Standard deviation of x-bar = sigma over sqrt(n)",
+     "p": 0.0025
     },
     {
-     "name": "Standard deviation of p-hat = sqrt(p(1-p)/n)",
-     "tier": "niche"
+     "main": "Standard deviation of p-hat = sqrt(p(1-p)/n)",
+     "p": 0.0022
     },
     {
-     "name": "10 percent condition",
-     "tier": "niche"
+     "main": "10 percent condition",
+     "p": 0.0019
     },
     {
-     "name": "Large counts condition",
-     "tier": "niche"
+     "main": "Large counts condition",
+     "p": 0.0016
     },
     {
-     "name": "n at least 30",
-     "tier": "niche"
+     "main": "n at least 30",
+     "p": 0.0014
     },
     {
-     "name": "Biased estimator",
-     "tier": "niche"
+     "main": "Biased estimator",
+     "p": 0.0012
     },
     {
-     "name": "Variability of a statistic",
-     "tier": "niche"
+     "main": "Variability of a statistic",
+     "p": 0.0011
     },
     {
-     "name": "Parameter vs statistic",
-     "tier": "niche"
+     "main": "Parameter vs statistic",
+     "p": 0.00093
     },
     {
-     "name": "Simulation",
-     "tier": "niche"
+     "main": "Simulation",
+     "p": 0.00081
     },
     {
-     "name": "Sampling distribution of a difference",
-     "tier": "niche"
+     "main": "Sampling distribution of a difference",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -1777,102 +1777,102 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "x-bar",
-     "tier": "broad"
+     "main": "x-bar",
+     "p": 0.18
     },
     {
-     "name": "Mu",
-     "tier": "broad"
+     "main": "Mu",
+     "p": 0.15
     },
     {
-     "name": "Sigma",
-     "tier": "broad"
+     "main": "Sigma",
+     "p": 0.13
     },
     {
-     "name": "p-hat",
-     "tier": "broad"
+     "main": "p-hat",
+     "p": 0.11
     },
     {
-     "name": "n",
-     "tier": "broad"
+     "main": "n",
+     "p": 0.096
     },
     {
-     "name": "s",
-     "tier": "medium"
+     "main": "s",
+     "p": 0.042
     },
     {
-     "name": "r",
-     "tier": "medium"
+     "main": "r",
+     "p": 0.038
     },
     {
-     "name": "Alpha",
-     "tier": "medium"
+     "main": "Alpha",
+     "p": 0.034
     },
     {
-     "name": "Beta",
-     "tier": "medium"
+     "main": "Beta",
+     "p": 0.03
     },
     {
-     "name": "Z",
-     "tier": "medium"
+     "main": "Z",
+     "p": 0.027
     },
     {
-     "name": "Rho",
-     "tier": "niche"
+     "main": "Rho",
+     "p": 0.0021
     },
     {
-     "name": "Chi-square",
-     "tier": "niche"
+     "main": "Chi-square",
+     "p": 0.0018
     },
     {
-     "name": "t",
-     "tier": "niche"
+     "main": "t",
+     "p": 0.0016
     },
     {
-     "name": "df",
-     "tier": "niche"
+     "main": "df",
+     "p": 0.0014
     },
     {
-     "name": "H0",
-     "tier": "niche",
+     "main": "H0",
      "aliases": [
       "null hypothesis"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Ha",
-     "tier": "niche",
+     "main": "Ha",
      "aliases": [
       "alternative hypothesis"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Sigma squared",
-     "tier": "niche"
+     "main": "Sigma squared",
+     "p": 0.00092
     },
     {
-     "name": "s squared",
-     "tier": "niche"
+     "main": "s squared",
+     "p": 0.0008
     },
     {
-     "name": "Y-hat",
-     "tier": "niche"
+     "main": "Y-hat",
+     "p": 0.00069
     },
     {
-     "name": "b0",
-     "tier": "niche"
+     "main": "b0",
+     "p": 0.0006
     },
     {
-     "name": "b1",
-     "tier": "niche"
+     "main": "b1",
+     "p": 0.00053
     },
     {
-     "name": "SE",
-     "tier": "niche"
+     "main": "SE",
+     "p": 0.00046
     },
     {
-     "name": "Lambda",
-     "tier": "niche"
+     "main": "Lambda",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -1886,98 +1886,98 @@
    "topic": "Confidence Intervals",
    "answers": [
     {
-     "name": "Point estimate",
-     "tier": "broad"
+     "main": "Point estimate",
+     "p": 0.2
     },
     {
-     "name": "Margin of error",
-     "tier": "broad"
+     "main": "Margin of error",
+     "p": 0.17
     },
     {
-     "name": "Confidence level",
-     "tier": "broad"
+     "main": "Confidence level",
+     "p": 0.15
     },
     {
-     "name": "Interval",
-     "tier": "broad"
+     "main": "Interval",
+     "p": 0.13
     },
     {
-     "name": "Critical value",
-     "tier": "medium"
+     "main": "Critical value",
+     "p": 0.048
     },
     {
-     "name": "Standard error",
-     "tier": "medium"
+     "main": "Standard error",
+     "p": 0.042
     },
     {
-     "name": "Z-star",
-     "tier": "medium",
+     "main": "Z-star",
      "aliases": [
       "z*"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "T-star",
-     "tier": "medium",
+     "main": "T-star",
      "aliases": [
       "t*"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "95 percent",
-     "tier": "medium"
+     "main": "95 percent",
+     "p": 0.03
     },
     {
-     "name": "Degrees of freedom",
-     "tier": "niche"
+     "main": "Degrees of freedom",
+     "p": 0.0024
     },
     {
-     "name": "Interpretation",
-     "tier": "niche"
+     "main": "Interpretation",
+     "p": 0.0021
     },
     {
-     "name": "Conditions",
-     "tier": "niche"
+     "main": "Conditions",
+     "p": 0.0018
     },
     {
-     "name": "Random condition",
-     "tier": "niche"
+     "main": "Random condition",
+     "p": 0.0016
     },
     {
-     "name": "Normal condition",
-     "tier": "niche"
+     "main": "Normal condition",
+     "p": 0.0014
     },
     {
-     "name": "Independence condition",
-     "tier": "niche"
+     "main": "Independence condition",
+     "p": 0.0012
     },
     {
-     "name": "Width",
-     "tier": "niche"
+     "main": "Width",
+     "p": 0.001
     },
     {
-     "name": "Plus four interval",
-     "tier": "niche"
+     "main": "Plus four interval",
+     "p": 0.0009
     },
     {
-     "name": "Two-sample interval",
-     "tier": "niche"
+     "main": "Two-sample interval",
+     "p": 0.00078
     },
     {
-     "name": "One-proportion z interval",
-     "tier": "niche"
+     "main": "One-proportion z interval",
+     "p": 0.00068
     },
     {
-     "name": "One-sample t interval",
-     "tier": "niche"
+     "main": "One-sample t interval",
+     "p": 0.00059
     },
     {
-     "name": "Upper bound",
-     "tier": "niche"
+     "main": "Upper bound",
+     "p": 0.00052
     },
     {
-     "name": "Lower bound",
-     "tier": "niche"
+     "main": "Lower bound",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -1991,59 +1991,59 @@
    "topic": "Confidence Intervals",
    "answers": [
     {
-     "name": "Larger sample size",
-     "tier": "broad",
+     "main": "Larger sample size",
      "aliases": [
       "bigger sample"
-     ]
+     ],
+     "p": 0.26
     },
     {
-     "name": "Lower confidence level",
-     "tier": "broad"
+     "main": "Lower confidence level",
+     "p": 0.22
     },
     {
-     "name": "Less variability",
-     "tier": "broad"
+     "main": "Less variability",
+     "p": 0.19
     },
     {
-     "name": "Smaller standard deviation",
-     "tier": "medium"
+     "main": "Smaller standard deviation",
+     "p": 0.062
     },
     {
-     "name": "Smaller critical value",
-     "tier": "medium"
+     "main": "Smaller critical value",
+     "p": 0.055
     },
     {
-     "name": "Smaller standard error",
-     "tier": "medium"
+     "main": "Smaller standard error",
+     "p": 0.049
     },
     {
-     "name": "Quadrupling the sample size halves the width",
-     "tier": "niche"
+     "main": "Quadrupling the sample size halves the width",
+     "p": 0.0031
     },
     {
-     "name": "Stratification",
-     "tier": "niche"
+     "main": "Stratification",
+     "p": 0.0027
     },
     {
-     "name": "Matched pairs design",
-     "tier": "niche"
+     "main": "Matched pairs design",
+     "p": 0.0023
     },
     {
-     "name": "Reducing measurement error",
-     "tier": "niche"
+     "main": "Reducing measurement error",
+     "p": 0.002
     },
     {
-     "name": "Proportion farther from 0.5",
-     "tier": "niche"
+     "main": "Proportion farther from 0.5",
+     "p": 0.0018
     },
     {
-     "name": "Blocking",
-     "tier": "niche"
+     "main": "Blocking",
+     "p": 0.0015
     },
     {
-     "name": "Smaller margin of error",
-     "tier": "niche"
+     "main": "Smaller margin of error",
+     "p": 0.0013
     }
    ],
    "decoys": [
@@ -2057,99 +2057,99 @@
    "topic": "Hypothesis Testing",
    "answers": [
     {
-     "name": "Null hypothesis",
-     "tier": "broad"
+     "main": "Null hypothesis",
+     "p": 0.17
     },
     {
-     "name": "Alternative hypothesis",
-     "tier": "broad"
+     "main": "Alternative hypothesis",
+     "p": 0.14
     },
     {
-     "name": "P-value",
-     "tier": "broad"
+     "main": "P-value",
+     "p": 0.12
     },
     {
-     "name": "Significance level",
-     "tier": "broad",
+     "main": "Significance level",
      "aliases": [
       "alpha"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Test statistic",
-     "tier": "broad"
+     "main": "Test statistic",
+     "p": 0.092
     },
     {
-     "name": "Conclusion",
-     "tier": "medium"
+     "main": "Conclusion",
+     "p": 0.04
     },
     {
-     "name": "Reject the null",
-     "tier": "medium"
+     "main": "Reject the null",
+     "p": 0.036
     },
     {
-     "name": "Fail to reject the null",
-     "tier": "medium"
+     "main": "Fail to reject the null",
+     "p": 0.032
     },
     {
-     "name": "Conditions",
-     "tier": "medium"
+     "main": "Conditions",
+     "p": 0.028
     },
     {
-     "name": "Standardized test statistic",
-     "tier": "medium"
+     "main": "Standardized test statistic",
+     "p": 0.025
     },
     {
-     "name": "One-sided test",
-     "tier": "medium"
+     "main": "One-sided test",
+     "p": 0.022
     },
     {
-     "name": "Two-sided test",
-     "tier": "medium"
+     "main": "Two-sided test",
+     "p": 0.02
     },
     {
-     "name": "Type I error",
-     "tier": "niche"
+     "main": "Type I error",
+     "p": 0.002
     },
     {
-     "name": "Type II error",
-     "tier": "niche"
+     "main": "Type II error",
+     "p": 0.0017
     },
     {
-     "name": "Power",
-     "tier": "niche"
+     "main": "Power",
+     "p": 0.0015
     },
     {
-     "name": "Critical value",
-     "tier": "niche"
+     "main": "Critical value",
+     "p": 0.0013
     },
     {
-     "name": "Rejection region",
-     "tier": "niche"
+     "main": "Rejection region",
+     "p": 0.0012
     },
     {
-     "name": "Statistically significant",
-     "tier": "niche"
+     "main": "Statistically significant",
+     "p": 0.001
     },
     {
-     "name": "Evidence against the null",
-     "tier": "niche"
+     "main": "Evidence against the null",
+     "p": 0.00087
     },
     {
-     "name": "State-Plan-Do-Conclude",
-     "tier": "niche"
+     "main": "State-Plan-Do-Conclude",
+     "p": 0.00076
     },
     {
-     "name": "Parameter of interest",
-     "tier": "niche"
+     "main": "Parameter of interest",
+     "p": 0.00066
     },
     {
-     "name": "Sampling distribution under H0",
-     "tier": "niche"
+     "main": "Sampling distribution under H0",
+     "p": 0.00057
     },
     {
-     "name": "Effect size",
-     "tier": "niche"
+     "main": "Effect size",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -2163,76 +2163,76 @@
    "topic": "Hypothesis Testing",
    "answers": [
     {
-     "name": "Type I error",
-     "tier": "broad"
+     "main": "Type I error",
+     "p": 0.21
     },
     {
-     "name": "Type II error",
-     "tier": "broad"
+     "main": "Type II error",
+     "p": 0.18
     },
     {
-     "name": "False positive",
-     "tier": "broad"
+     "main": "False positive",
+     "p": 0.15
     },
     {
-     "name": "False negative",
-     "tier": "broad"
+     "main": "False negative",
+     "p": 0.13
     },
     {
-     "name": "Power",
-     "tier": "medium"
+     "main": "Power",
+     "p": 0.05
     },
     {
-     "name": "Alpha",
-     "tier": "medium"
+     "main": "Alpha",
+     "p": 0.044
     },
     {
-     "name": "Beta",
-     "tier": "medium"
+     "main": "Beta",
+     "p": 0.039
     },
     {
-     "name": "Significance level",
-     "tier": "medium"
+     "main": "Significance level",
+     "p": 0.035
     },
     {
-     "name": "Power = 1 - beta",
-     "tier": "niche"
+     "main": "Power = 1 - beta",
+     "p": 0.0025
     },
     {
-     "name": "Increasing sample size raises power",
-     "tier": "niche"
+     "main": "Increasing sample size raises power",
+     "p": 0.0022
     },
     {
-     "name": "Effect size",
-     "tier": "niche"
+     "main": "Effect size",
+     "p": 0.0019
     },
     {
-     "name": "Probability of Type I error equals alpha",
-     "tier": "niche"
+     "main": "Probability of Type I error equals alpha",
+     "p": 0.0016
     },
     {
-     "name": "Trade-off between Type I and Type II",
-     "tier": "niche"
+     "main": "Trade-off between Type I and Type II",
+     "p": 0.0014
     },
     {
-     "name": "Consequences of errors",
-     "tier": "niche"
+     "main": "Consequences of errors",
+     "p": 0.0012
     },
     {
-     "name": "Sensitivity",
-     "tier": "niche"
+     "main": "Sensitivity",
+     "p": 0.0011
     },
     {
-     "name": "Specificity",
-     "tier": "niche"
+     "main": "Specificity",
+     "p": 0.00093
     },
     {
-     "name": "Familywise error rate",
-     "tier": "niche"
+     "main": "Familywise error rate",
+     "p": 0.00081
     },
     {
-     "name": "Bonferroni correction",
-     "tier": "niche"
+     "main": "Bonferroni correction",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -2246,87 +2246,87 @@
    "topic": "Hypothesis Testing",
    "answers": [
     {
-     "name": "One-sample z test for a proportion",
-     "tier": "broad"
+     "main": "One-sample z test for a proportion",
+     "p": 0.2
     },
     {
-     "name": "One-sample t test for a mean",
-     "tier": "broad"
+     "main": "One-sample t test for a mean",
+     "p": 0.17
     },
     {
-     "name": "Chi-square test",
-     "tier": "broad"
+     "main": "Chi-square test",
+     "p": 0.15
     },
     {
-     "name": "Two-sample t test",
-     "tier": "broad"
+     "main": "Two-sample t test",
+     "p": 0.13
     },
     {
-     "name": "Two-sample z test for proportions",
-     "tier": "medium"
+     "main": "Two-sample z test for proportions",
+     "p": 0.048
     },
     {
-     "name": "Paired t test",
-     "tier": "medium",
+     "main": "Paired t test",
      "aliases": [
       "matched pairs t test"
-     ]
+     ],
+     "p": 0.043
     },
     {
-     "name": "Chi-square goodness of fit test",
-     "tier": "medium"
+     "main": "Chi-square goodness of fit test",
+     "p": 0.038
     },
     {
-     "name": "Chi-square test for independence",
-     "tier": "medium"
+     "main": "Chi-square test for independence",
+     "p": 0.034
     },
     {
-     "name": "Chi-square test for homogeneity",
-     "tier": "medium"
+     "main": "Chi-square test for homogeneity",
+     "p": 0.03
     },
     {
-     "name": "t test for the slope",
-     "tier": "niche"
+     "main": "t test for the slope",
+     "p": 0.0024
     },
     {
-     "name": "Linear regression t test",
-     "tier": "niche"
+     "main": "Linear regression t test",
+     "p": 0.0021
     },
     {
-     "name": "ANOVA",
-     "tier": "niche"
+     "main": "ANOVA",
+     "p": 0.0018
     },
     {
-     "name": "F test",
-     "tier": "niche"
+     "main": "F test",
+     "p": 0.0016
     },
     {
-     "name": "Sign test",
-     "tier": "niche"
+     "main": "Sign test",
+     "p": 0.0014
     },
     {
-     "name": "Fisher's exact test",
-     "tier": "niche"
+     "main": "Fisher's exact test",
+     "p": 0.0012
     },
     {
-     "name": "Wilcoxon signed-rank test",
-     "tier": "niche"
+     "main": "Wilcoxon signed-rank test",
+     "p": 0.001
     },
     {
-     "name": "Mann-Whitney U test",
-     "tier": "niche"
+     "main": "Mann-Whitney U test",
+     "p": 0.0009
     },
     {
-     "name": "Kruskal-Wallis test",
-     "tier": "niche"
+     "main": "Kruskal-Wallis test",
+     "p": 0.00078
     },
     {
-     "name": "Permutation test",
-     "tier": "niche"
+     "main": "Permutation test",
+     "p": 0.00068
     },
     {
-     "name": "Randomization test",
-     "tier": "niche"
+     "main": "Randomization test",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -2340,80 +2340,80 @@
    "topic": "Inference Conditions",
    "answers": [
     {
-     "name": "Random",
-     "tier": "broad"
+     "main": "Random",
+     "p": 0.2
     },
     {
-     "name": "Independent",
-     "tier": "broad"
+     "main": "Independent",
+     "p": 0.17
     },
     {
-     "name": "Normal",
-     "tier": "broad"
+     "main": "Normal",
+     "p": 0.15
     },
     {
-     "name": "Sample size",
-     "tier": "broad"
+     "main": "Sample size",
+     "p": 0.13
     },
     {
-     "name": "10 percent condition",
-     "tier": "medium"
+     "main": "10 percent condition",
+     "p": 0.048
     },
     {
-     "name": "Large counts condition",
-     "tier": "medium"
+     "main": "Large counts condition",
+     "p": 0.043
     },
     {
-     "name": "Nearly normal",
-     "tier": "medium"
+     "main": "Nearly normal",
+     "p": 0.038
     },
     {
-     "name": "Random assignment",
-     "tier": "medium"
+     "main": "Random assignment",
+     "p": 0.034
     },
     {
-     "name": "Random sampling",
-     "tier": "medium"
+     "main": "Random sampling",
+     "p": 0.03
     },
     {
-     "name": "Expected counts at least 5",
-     "tier": "niche"
+     "main": "Expected counts at least 5",
+     "p": 0.0024
     },
     {
-     "name": "n at least 30",
-     "tier": "niche"
+     "main": "n at least 30",
+     "p": 0.0021
     },
     {
-     "name": "No strong skewness or outliers",
-     "tier": "niche"
+     "main": "No strong skewness or outliers",
+     "p": 0.0018
     },
     {
-     "name": "Linear relationship",
-     "tier": "niche"
+     "main": "Linear relationship",
+     "p": 0.0016
     },
     {
-     "name": "Constant variance",
-     "tier": "niche"
+     "main": "Constant variance",
+     "p": 0.0014
     },
     {
-     "name": "Normal residuals",
-     "tier": "niche"
+     "main": "Normal residuals",
+     "p": 0.0012
     },
     {
-     "name": "Independent observations",
-     "tier": "niche"
+     "main": "Independent observations",
+     "p": 0.001
     },
     {
-     "name": "Equal variance",
-     "tier": "niche"
+     "main": "Equal variance",
+     "p": 0.0009
     },
     {
-     "name": "Success-failure condition",
-     "tier": "niche"
+     "main": "Success-failure condition",
+     "p": 0.00078
     },
     {
-     "name": "Population at least 10n",
-     "tier": "niche"
+     "main": "Population at least 10n",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -2427,79 +2427,79 @@
    "topic": "Inference for Categorical Data",
    "answers": [
     {
-     "name": "Chi-square",
-     "tier": "broad"
+     "main": "Chi-square",
+     "p": 0.2
     },
     {
-     "name": "Observed counts",
-     "tier": "broad"
+     "main": "Observed counts",
+     "p": 0.17
     },
     {
-     "name": "Expected counts",
-     "tier": "broad"
+     "main": "Expected counts",
+     "p": 0.15
     },
     {
-     "name": "Degrees of freedom",
-     "tier": "broad"
+     "main": "Degrees of freedom",
+     "p": 0.13
     },
     {
-     "name": "Goodness of fit",
-     "tier": "medium"
+     "main": "Goodness of fit",
+     "p": 0.048
     },
     {
-     "name": "Test for independence",
-     "tier": "medium"
+     "main": "Test for independence",
+     "p": 0.043
     },
     {
-     "name": "Test for homogeneity",
-     "tier": "medium"
+     "main": "Test for homogeneity",
+     "p": 0.038
     },
     {
-     "name": "Contingency table",
-     "tier": "medium",
+     "main": "Contingency table",
      "aliases": [
       "two-way table"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Chi-square statistic",
-     "tier": "medium"
+     "main": "Chi-square statistic",
+     "p": 0.03
     },
     {
-     "name": "Components of chi-square",
-     "tier": "niche"
+     "main": "Components of chi-square",
+     "p": 0.0024
     },
     {
-     "name": "Largest contributor",
-     "tier": "niche"
+     "main": "Largest contributor",
+     "p": 0.0021
     },
     {
-     "name": "Expected count formula row total times column total over table total",
-     "tier": "niche"
+     "main": "Expected count formula row total times column total over table total",
+     "p": 0.0018
     },
     {
-     "name": "(r-1)(c-1) degrees of freedom",
-     "tier": "niche"
+     "main": "(r-1)(c-1) degrees of freedom",
+     "p": 0.0016
     },
     {
-     "name": "Right-skewed distribution",
-     "tier": "niche"
+     "main": "Right-skewed distribution",
+     "p": 0.0014
     },
     {
-     "name": "Categorical variable",
-     "tier": "niche"
+     "main": "Categorical variable",
+     "p": 0.0012
     },
     {
-     "name": "Expected counts at least 5",
-     "tier": "niche"
+     "main": "Expected counts at least 5",
+     "p": 0.001
     },
     {
-     "name": "Follow-up analysis",
-     "tier": "niche"
+     "main": "Follow-up analysis",
+     "p": 0.0009
     },
     {
-     "name": "Residuals in a chi-square test",
-     "tier": "niche"
+     "main": "Residuals in a chi-square test",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -2513,90 +2513,90 @@
    "topic": "Inference for Regression",
    "answers": [
     {
-     "name": "Slope",
-     "tier": "broad"
+     "main": "Slope",
+     "p": 0.2
     },
     {
-     "name": "Standard error of the slope",
-     "tier": "broad"
+     "main": "Standard error of the slope",
+     "p": 0.17
     },
     {
-     "name": "t test for slope",
-     "tier": "broad"
+     "main": "t test for slope",
+     "p": 0.15
     },
     {
-     "name": "Confidence interval for slope",
-     "tier": "broad"
+     "main": "Confidence interval for slope",
+     "p": 0.13
     },
     {
-     "name": "Residual plot",
-     "tier": "medium"
+     "main": "Residual plot",
+     "p": 0.048
     },
     {
-     "name": "LINER conditions",
-     "tier": "medium"
+     "main": "LINER conditions",
+     "p": 0.043
     },
     {
-     "name": "Degrees of freedom n - 2",
-     "tier": "medium"
+     "main": "Degrees of freedom n - 2",
+     "p": 0.038
     },
     {
-     "name": "Population regression line",
-     "tier": "medium"
+     "main": "Population regression line",
+     "p": 0.034
     },
     {
-     "name": "Computer output",
-     "tier": "medium"
+     "main": "Computer output",
+     "p": 0.03
     },
     {
-     "name": "SE b",
-     "tier": "niche"
+     "main": "SE b",
+     "p": 0.0024
     },
     {
-     "name": "Beta",
-     "tier": "niche",
+     "main": "Beta",
      "aliases": [
       "true slope"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Linear condition",
-     "tier": "niche"
+     "main": "Linear condition",
+     "p": 0.0018
     },
     {
-     "name": "Independent condition",
-     "tier": "niche"
+     "main": "Independent condition",
+     "p": 0.0016
     },
     {
-     "name": "Normal residuals",
-     "tier": "niche"
+     "main": "Normal residuals",
+     "p": 0.0014
     },
     {
-     "name": "Equal variance",
-     "tier": "niche"
+     "main": "Equal variance",
+     "p": 0.0012
     },
     {
-     "name": "Random condition",
-     "tier": "niche"
+     "main": "Random condition",
+     "p": 0.001
     },
     {
-     "name": "Root mean square error",
-     "tier": "niche",
+     "main": "Root mean square error",
      "aliases": [
       "s"
-     ]
+     ],
+     "p": 0.0009
     },
     {
-     "name": "Coefficient of determination",
-     "tier": "niche"
+     "main": "Coefficient of determination",
+     "p": 0.00078
     },
     {
-     "name": "Prediction interval",
-     "tier": "niche"
+     "main": "Prediction interval",
+     "p": 0.00068
     },
     {
-     "name": "Influential points",
-     "tier": "niche"
+     "main": "Influential points",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -2610,96 +2610,96 @@
    "topic": "Exploring Data",
    "answers": [
     {
-     "name": "Categorical",
-     "tier": "broad",
+     "main": "Categorical",
      "aliases": [
       "qualitative"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Quantitative",
-     "tier": "broad",
+     "main": "Quantitative",
      "aliases": [
       "numerical"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Discrete",
-     "tier": "broad"
+     "main": "Discrete",
+     "p": 0.15
     },
     {
-     "name": "Continuous",
-     "tier": "broad"
+     "main": "Continuous",
+     "p": 0.13
     },
     {
-     "name": "Explanatory variable",
-     "tier": "medium",
+     "main": "Explanatory variable",
      "aliases": [
       "independent variable"
-     ]
+     ],
+     "p": 0.049
     },
     {
-     "name": "Response variable",
-     "tier": "medium",
+     "main": "Response variable",
      "aliases": [
       "dependent variable"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Lurking variable",
-     "tier": "medium"
+     "main": "Lurking variable",
+     "p": 0.039
     },
     {
-     "name": "Confounding variable",
-     "tier": "medium"
+     "main": "Confounding variable",
+     "p": 0.035
     },
     {
-     "name": "Ordinal",
-     "tier": "niche"
+     "main": "Ordinal",
+     "p": 0.0025
     },
     {
-     "name": "Nominal",
-     "tier": "niche"
+     "main": "Nominal",
+     "p": 0.0022
     },
     {
-     "name": "Interval",
-     "tier": "niche"
+     "main": "Interval",
+     "p": 0.0019
     },
     {
-     "name": "Ratio",
-     "tier": "niche"
+     "main": "Ratio",
+     "p": 0.0016
     },
     {
-     "name": "Binary",
-     "tier": "niche"
+     "main": "Binary",
+     "p": 0.0014
     },
     {
-     "name": "Indicator variable",
-     "tier": "niche"
+     "main": "Indicator variable",
+     "p": 0.0012
     },
     {
-     "name": "Random variable",
-     "tier": "niche"
+     "main": "Random variable",
+     "p": 0.0011
     },
     {
-     "name": "Dummy variable",
-     "tier": "niche"
+     "main": "Dummy variable",
+     "p": 0.00093
     },
     {
-     "name": "Latent variable",
-     "tier": "niche"
+     "main": "Latent variable",
+     "p": 0.00081
     },
     {
-     "name": "Control variable",
-     "tier": "niche"
+     "main": "Control variable",
+     "p": 0.00071
     },
     {
-     "name": "Extraneous variable",
-     "tier": "niche"
+     "main": "Extraneous variable",
+     "p": 0.00061
     },
     {
-     "name": "Identifier variable",
-     "tier": "niche"
+     "main": "Identifier variable",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -2713,99 +2713,99 @@
    "topic": "Technology",
    "answers": [
     {
-     "name": "1-Var Stats",
-     "tier": "broad"
+     "main": "1-Var Stats",
+     "p": 0.19
     },
     {
-     "name": "LinReg",
-     "tier": "broad"
+     "main": "LinReg",
+     "p": 0.17
     },
     {
-     "name": "normalcdf",
-     "tier": "broad"
+     "main": "normalcdf",
+     "p": 0.14
     },
     {
-     "name": "invNorm",
-     "tier": "broad"
+     "main": "invNorm",
+     "p": 0.12
     },
     {
-     "name": "binompdf",
-     "tier": "medium"
+     "main": "binompdf",
+     "p": 0.046
     },
     {
-     "name": "binomcdf",
-     "tier": "medium"
+     "main": "binomcdf",
+     "p": 0.041
     },
     {
-     "name": "geometpdf",
-     "tier": "medium"
+     "main": "geometpdf",
+     "p": 0.037
     },
     {
-     "name": "geometcdf",
-     "tier": "medium"
+     "main": "geometcdf",
+     "p": 0.033
     },
     {
-     "name": "tcdf",
-     "tier": "medium"
+     "main": "tcdf",
+     "p": 0.029
     },
     {
-     "name": "invT",
-     "tier": "medium"
+     "main": "invT",
+     "p": 0.026
     },
     {
-     "name": "2-SampTTest",
-     "tier": "niche"
+     "main": "2-SampTTest",
+     "p": 0.0023
     },
     {
-     "name": "1-PropZTest",
-     "tier": "niche"
+     "main": "1-PropZTest",
+     "p": 0.002
     },
     {
-     "name": "2-PropZTest",
-     "tier": "niche"
+     "main": "2-PropZTest",
+     "p": 0.0018
     },
     {
-     "name": "TInterval",
-     "tier": "niche"
+     "main": "TInterval",
+     "p": 0.0015
     },
     {
-     "name": "ZInterval",
-     "tier": "niche"
+     "main": "ZInterval",
+     "p": 0.0013
     },
     {
-     "name": "Chi2GOF",
-     "tier": "niche"
+     "main": "Chi2GOF",
+     "p": 0.0012
     },
     {
-     "name": "Chi2Test",
-     "tier": "niche"
+     "main": "Chi2Test",
+     "p": 0.001
     },
     {
-     "name": "LinRegTTest",
-     "tier": "niche"
+     "main": "LinRegTTest",
+     "p": 0.00087
     },
     {
-     "name": "randInt",
-     "tier": "niche"
+     "main": "randInt",
+     "p": 0.00076
     },
     {
-     "name": "randNorm",
-     "tier": "niche"
+     "main": "randNorm",
+     "p": 0.00066
     },
     {
-     "name": "χ2cdf",
-     "tier": "niche",
+     "main": "χ2cdf",
      "aliases": [
       "chi2cdf"
-     ]
+     ],
+     "p": 0.00057
     },
     {
-     "name": "Stat Plot",
-     "tier": "niche"
+     "main": "Stat Plot",
+     "p": 0.0005
     },
     {
-     "name": "SortA",
-     "tier": "niche"
+     "main": "SortA",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -2819,79 +2819,79 @@
    "topic": "Probability",
    "answers": [
     {
-     "name": "Coin flip",
-     "tier": "broad"
+     "main": "Coin flip",
+     "p": 0.21
     },
     {
-     "name": "Rolling dice",
-     "tier": "broad",
+     "main": "Rolling dice",
      "aliases": [
       "dice"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Random number generator",
-     "tier": "broad"
+     "main": "Random number generator",
+     "p": 0.15
     },
     {
-     "name": "Drawing cards",
-     "tier": "broad"
+     "main": "Drawing cards",
+     "p": 0.13
     },
     {
-     "name": "Random digit table",
-     "tier": "medium"
+     "main": "Random digit table",
+     "p": 0.05
     },
     {
-     "name": "Spinner",
-     "tier": "medium"
+     "main": "Spinner",
+     "p": 0.044
     },
     {
-     "name": "Drawing slips from a hat",
-     "tier": "medium"
+     "main": "Drawing slips from a hat",
+     "p": 0.039
     },
     {
-     "name": "randInt",
-     "tier": "medium"
+     "main": "randInt",
+     "p": 0.035
     },
     {
-     "name": "Monte Carlo simulation",
-     "tier": "niche"
+     "main": "Monte Carlo simulation",
+     "p": 0.0025
     },
     {
-     "name": "Bootstrapping",
-     "tier": "niche"
+     "main": "Bootstrapping",
+     "p": 0.0022
     },
     {
-     "name": "Permutation simulation",
-     "tier": "niche"
+     "main": "Permutation simulation",
+     "p": 0.0019
     },
     {
-     "name": "Random number table assignment",
-     "tier": "niche"
+     "main": "Random number table assignment",
+     "p": 0.0016
     },
     {
-     "name": "Repeated trials",
-     "tier": "niche"
+     "main": "Repeated trials",
+     "p": 0.0014
     },
     {
-     "name": "Spreadsheet RAND function",
-     "tier": "niche"
+     "main": "Spreadsheet RAND function",
+     "p": 0.0012
     },
     {
-     "name": "Urn model",
-     "tier": "niche"
+     "main": "Urn model",
+     "p": 0.0011
     },
     {
-     "name": "Seed value",
-     "tier": "niche"
+     "main": "Seed value",
+     "p": 0.00093
     },
     {
-     "name": "Applet simulation",
-     "tier": "niche"
+     "main": "Applet simulation",
+     "p": 0.00081
     },
     {
-     "name": "Random walk",
-     "tier": "niche"
+     "main": "Random walk",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -2905,137 +2905,137 @@
    "topic": "History",
    "answers": [
     {
-     "name": "Florence Nightingale",
-     "tier": "broad",
+     "main": "Florence Nightingale",
      "aliases": [
       "Nightingale"
-     ]
+     ],
+     "p": 0.23
     },
     {
-     "name": "Blaise Pascal",
-     "tier": "broad",
+     "main": "Blaise Pascal",
      "aliases": [
       "Pascal"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Carl Friedrich Gauss",
-     "tier": "broad",
+     "main": "Carl Friedrich Gauss",
      "aliases": [
       "Gauss"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Ronald Fisher",
-     "tier": "medium",
+     "main": "Ronald Fisher",
      "aliases": [
       "R.A. Fisher",
       "Fisher"
-     ]
+     ],
+     "p": 0.056
     },
     {
-     "name": "Karl Pearson",
-     "tier": "medium",
+     "main": "Karl Pearson",
      "aliases": [
       "Pearson"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Thomas Bayes",
-     "tier": "medium",
+     "main": "Thomas Bayes",
      "aliases": [
       "Bayes"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Pierre de Fermat",
-     "tier": "medium",
+     "main": "Pierre de Fermat",
      "aliases": [
       "Fermat"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Francis Galton",
-     "tier": "medium",
+     "main": "Francis Galton",
      "aliases": [
       "Galton"
-     ]
+     ],
+     "p": 0.035
     },
     {
-     "name": "William Sealy Gosset",
-     "tier": "niche",
+     "main": "William Sealy Gosset",
      "aliases": [
       "Gosset",
       "Student"
-     ]
+     ],
+     "p": 0.0028
     },
     {
-     "name": "John Tukey",
-     "tier": "niche",
+     "main": "John Tukey",
      "aliases": [
       "Tukey"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Jacob Bernoulli",
-     "tier": "niche",
+     "main": "Jacob Bernoulli",
      "aliases": [
       "Bernoulli"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Abraham de Moivre",
-     "tier": "niche",
+     "main": "Abraham de Moivre",
      "aliases": [
       "de Moivre"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Pierre-Simon Laplace",
-     "tier": "niche",
+     "main": "Pierre-Simon Laplace",
      "aliases": [
       "Laplace"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Jerzy Neyman",
-     "tier": "niche",
+     "main": "Jerzy Neyman",
      "aliases": [
       "Neyman"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Egon Pearson",
-     "tier": "niche"
+     "main": "Egon Pearson",
+     "p": 0.0012
     },
     {
-     "name": "W. Edwards Deming",
-     "tier": "niche",
+     "main": "W. Edwards Deming",
      "aliases": [
       "Deming"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Andrey Kolmogorov",
-     "tier": "niche",
+     "main": "Andrey Kolmogorov",
      "aliases": [
       "Kolmogorov"
-     ]
+     ],
+     "p": 0.00092
     },
     {
-     "name": "Gertrude Cox",
-     "tier": "niche",
+     "main": "Gertrude Cox",
      "aliases": [
       "Cox"
-     ]
+     ],
+     "p": 0.0008
     },
     {
-     "name": "Nate Silver",
-     "tier": "niche"
+     "main": "Nate Silver",
+     "p": 0.0007
     },
     {
-     "name": "Hans Rosling",
-     "tier": "niche"
+     "main": "Hans Rosling",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -3049,102 +3049,102 @@
    "topic": "Applications",
    "answers": [
     {
-     "name": "Polls",
-     "tier": "broad",
+     "main": "Polls",
      "aliases": [
       "opinion polls"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Weather forecast",
-     "tier": "broad"
+     "main": "Weather forecast",
+     "p": 0.15
     },
     {
-     "name": "Sports statistics",
-     "tier": "broad"
+     "main": "Sports statistics",
+     "p": 0.13
     },
     {
-     "name": "Medical studies",
-     "tier": "broad",
+     "main": "Medical studies",
      "aliases": [
       "clinical trials"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Census",
-     "tier": "broad"
+     "main": "Census",
+     "p": 0.094
     },
     {
-     "name": "Insurance rates",
-     "tier": "medium"
+     "main": "Insurance rates",
+     "p": 0.041
     },
     {
-     "name": "Quality control",
-     "tier": "medium"
+     "main": "Quality control",
+     "p": 0.037
     },
     {
-     "name": "Election predictions",
-     "tier": "medium"
+     "main": "Election predictions",
+     "p": 0.033
     },
     {
-     "name": "Batting average",
-     "tier": "medium"
+     "main": "Batting average",
+     "p": 0.029
     },
     {
-     "name": "Unemployment rate",
-     "tier": "medium"
+     "main": "Unemployment rate",
+     "p": 0.026
     },
     {
-     "name": "Stock market analysis",
-     "tier": "medium"
+     "main": "Stock market analysis",
+     "p": 0.023
     },
     {
-     "name": "A/B testing",
-     "tier": "niche"
+     "main": "A/B testing",
+     "p": 0.0021
     },
     {
-     "name": "Credit scores",
-     "tier": "niche"
+     "main": "Credit scores",
+     "p": 0.0018
     },
     {
-     "name": "Actuarial science",
-     "tier": "niche"
+     "main": "Actuarial science",
+     "p": 0.0016
     },
     {
-     "name": "Epidemiology",
-     "tier": "niche"
+     "main": "Epidemiology",
+     "p": 0.0014
     },
     {
-     "name": "Sabermetrics",
-     "tier": "niche"
+     "main": "Sabermetrics",
+     "p": 0.0012
     },
     {
-     "name": "Spam filters",
-     "tier": "niche"
+     "main": "Spam filters",
+     "p": 0.001
     },
     {
-     "name": "Recommendation systems",
-     "tier": "niche"
+     "main": "Recommendation systems",
+     "p": 0.00089
     },
     {
-     "name": "Weather ensemble models",
-     "tier": "niche"
+     "main": "Weather ensemble models",
+     "p": 0.00078
     },
     {
-     "name": "Nielsen ratings",
-     "tier": "niche"
+     "main": "Nielsen ratings",
+     "p": 0.00068
     },
     {
-     "name": "Drug trials",
-     "tier": "niche"
+     "main": "Drug trials",
+     "p": 0.00059
     },
     {
-     "name": "Crime statistics",
-     "tier": "niche"
+     "main": "Crime statistics",
+     "p": 0.00051
     },
     {
-     "name": "Fantasy sports projections",
-     "tier": "niche"
+     "main": "Fantasy sports projections",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -3158,83 +3158,83 @@
    "topic": "Collecting Data",
    "answers": [
     {
-     "name": "Small sample",
-     "tier": "broad"
+     "main": "Small sample",
+     "p": 0.2
     },
     {
-     "name": "Biased question",
-     "tier": "broad",
+     "main": "Biased question",
      "aliases": [
       "leading question"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Not random",
-     "tier": "broad"
+     "main": "Not random",
+     "p": 0.15
     },
     {
-     "name": "Low response rate",
-     "tier": "broad"
+     "main": "Low response rate",
+     "p": 0.13
     },
     {
-     "name": "Voluntary response",
-     "tier": "medium"
+     "main": "Voluntary response",
+     "p": 0.048
     },
     {
-     "name": "Undercoverage",
-     "tier": "medium"
+     "main": "Undercoverage",
+     "p": 0.043
     },
     {
-     "name": "Misleading graph",
-     "tier": "medium"
+     "main": "Misleading graph",
+     "p": 0.038
     },
     {
-     "name": "Cherry-picking",
-     "tier": "medium"
+     "main": "Cherry-picking",
+     "p": 0.034
     },
     {
-     "name": "Response bias",
-     "tier": "medium"
+     "main": "Response bias",
+     "p": 0.03
     },
     {
-     "name": "Truncated axis",
-     "tier": "niche"
+     "main": "Truncated axis",
+     "p": 0.0024
     },
     {
-     "name": "Self-selection",
-     "tier": "niche"
+     "main": "Self-selection",
+     "p": 0.0021
     },
     {
-     "name": "Push poll",
-     "tier": "niche"
+     "main": "Push poll",
+     "p": 0.0018
     },
     {
-     "name": "Margin of error ignored",
-     "tier": "niche"
+     "main": "Margin of error ignored",
+     "p": 0.0016
     },
     {
-     "name": "Survivorship bias",
-     "tier": "niche"
+     "main": "Survivorship bias",
+     "p": 0.0014
     },
     {
-     "name": "Wrong population",
-     "tier": "niche"
+     "main": "Wrong population",
+     "p": 0.0012
     },
     {
-     "name": "Double-barreled question",
-     "tier": "niche"
+     "main": "Double-barreled question",
+     "p": 0.001
     },
     {
-     "name": "Social desirability",
-     "tier": "niche"
+     "main": "Social desirability",
+     "p": 0.0009
     },
     {
-     "name": "Weighting errors",
-     "tier": "niche"
+     "main": "Weighting errors",
+     "p": 0.00078
     },
     {
-     "name": "Order of questions",
-     "tier": "niche"
+     "main": "Order of questions",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -3248,84 +3248,84 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Parameter",
-     "tier": "broad"
+     "main": "Parameter",
+     "p": 0.19
     },
     {
-     "name": "Statistic",
-     "tier": "broad"
+     "main": "Statistic",
+     "p": 0.17
     },
     {
-     "name": "Population",
-     "tier": "broad"
+     "main": "Population",
+     "p": 0.14
     },
     {
-     "name": "Sample",
-     "tier": "broad"
+     "main": "Sample",
+     "p": 0.12
     },
     {
-     "name": "Estimate",
-     "tier": "medium"
+     "main": "Estimate",
+     "p": 0.046
     },
     {
-     "name": "Estimator",
-     "tier": "medium"
+     "main": "Estimator",
+     "p": 0.041
     },
     {
-     "name": "Unbiased",
-     "tier": "medium"
+     "main": "Unbiased",
+     "p": 0.037
     },
     {
-     "name": "Biased",
-     "tier": "medium"
+     "main": "Biased",
+     "p": 0.033
     },
     {
-     "name": "Population mean",
-     "tier": "medium"
+     "main": "Population mean",
+     "p": 0.029
     },
     {
-     "name": "Sample mean",
-     "tier": "medium"
+     "main": "Sample mean",
+     "p": 0.026
     },
     {
-     "name": "Point estimator",
-     "tier": "niche"
+     "main": "Point estimator",
+     "p": 0.0023
     },
     {
-     "name": "Sampling frame",
-     "tier": "niche"
+     "main": "Sampling frame",
+     "p": 0.002
     },
     {
-     "name": "Variability",
-     "tier": "niche"
+     "main": "Variability",
+     "p": 0.0018
     },
     {
-     "name": "Precision",
-     "tier": "niche"
+     "main": "Precision",
+     "p": 0.0015
     },
     {
-     "name": "Accuracy",
-     "tier": "niche"
+     "main": "Accuracy",
+     "p": 0.0013
     },
     {
-     "name": "Consistent estimator",
-     "tier": "niche"
+     "main": "Consistent estimator",
+     "p": 0.0012
     },
     {
-     "name": "Efficient estimator",
-     "tier": "niche"
+     "main": "Efficient estimator",
+     "p": 0.001
     },
     {
-     "name": "Sufficient statistic",
-     "tier": "niche"
+     "main": "Sufficient statistic",
+     "p": 0.00087
     },
     {
-     "name": "Population proportion",
-     "tier": "niche"
+     "main": "Population proportion",
+     "p": 0.00076
     },
     {
-     "name": "Sample proportion",
-     "tier": "niche"
+     "main": "Sample proportion",
+     "p": 0.00066
     }
    ],
    "decoys": [
@@ -3339,88 +3339,88 @@
    "topic": "Exploring Data",
    "answers": [
     {
-     "name": "Center",
-     "tier": "broad"
+     "main": "Center",
+     "p": 0.19
     },
     {
-     "name": "Spread",
-     "tier": "broad"
+     "main": "Spread",
+     "p": 0.17
     },
     {
-     "name": "Shape",
-     "tier": "broad"
+     "main": "Shape",
+     "p": 0.14
     },
     {
-     "name": "Outliers",
-     "tier": "broad"
+     "main": "Outliers",
+     "p": 0.12
     },
     {
-     "name": "Median",
-     "tier": "medium"
+     "main": "Median",
+     "p": 0.046
     },
     {
-     "name": "IQR",
-     "tier": "medium"
+     "main": "IQR",
+     "p": 0.041
     },
     {
-     "name": "Range",
-     "tier": "medium"
+     "main": "Range",
+     "p": 0.037
     },
     {
-     "name": "Skewness",
-     "tier": "medium"
+     "main": "Skewness",
+     "p": 0.033
     },
     {
-     "name": "Mean",
-     "tier": "medium"
+     "main": "Mean",
+     "p": 0.029
     },
     {
-     "name": "Standard deviation",
-     "tier": "medium"
+     "main": "Standard deviation",
+     "p": 0.026
     },
     {
-     "name": "Overlap",
-     "tier": "niche"
+     "main": "Overlap",
+     "p": 0.0023
     },
     {
-     "name": "Unusual features",
-     "tier": "niche"
+     "main": "Unusual features",
+     "p": 0.002
     },
     {
-     "name": "Gaps",
-     "tier": "niche"
+     "main": "Gaps",
+     "p": 0.0018
     },
     {
-     "name": "Clusters",
-     "tier": "niche"
+     "main": "Clusters",
+     "p": 0.0015
     },
     {
-     "name": "Modes",
-     "tier": "niche"
+     "main": "Modes",
+     "p": 0.0013
     },
     {
-     "name": "Context",
-     "tier": "niche"
+     "main": "Context",
+     "p": 0.0012
     },
     {
-     "name": "Comparative language",
-     "tier": "niche"
+     "main": "Comparative language",
+     "p": 0.001
     },
     {
-     "name": "Variability",
-     "tier": "niche"
+     "main": "Variability",
+     "p": 0.00087
     },
     {
-     "name": "Percentiles",
-     "tier": "niche"
+     "main": "Percentiles",
+     "p": 0.00076
     },
     {
-     "name": "Five-number summary",
-     "tier": "niche"
+     "main": "Five-number summary",
+     "p": 0.00066
     },
     {
-     "name": "Parallel box plots",
-     "tier": "niche"
+     "main": "Parallel box plots",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -3434,72 +3434,72 @@
    "topic": "Exploring Data",
    "answers": [
     {
-     "name": "1.5 IQR rule",
-     "tier": "broad"
+     "main": "1.5 IQR rule",
+     "p": 0.23
     },
     {
-     "name": "Two standard deviations",
-     "tier": "broad"
+     "main": "Two standard deviations",
+     "p": 0.2
     },
     {
-     "name": "Box plot",
-     "tier": "broad"
+     "main": "Box plot",
+     "p": 0.17
     },
     {
-     "name": "Z-score above 2",
-     "tier": "medium"
+     "main": "Z-score above 2",
+     "p": 0.056
     },
     {
-     "name": "Z-score above 3",
-     "tier": "medium"
+     "main": "Z-score above 3",
+     "p": 0.05
     },
     {
-     "name": "Upper fence",
-     "tier": "medium"
+     "main": "Upper fence",
+     "p": 0.045
     },
     {
-     "name": "Lower fence",
-     "tier": "medium"
+     "main": "Lower fence",
+     "p": 0.04
     },
     {
-     "name": "Modified box plot",
-     "tier": "medium"
+     "main": "Modified box plot",
+     "p": 0.035
     },
     {
-     "name": "Q3 + 1.5 IQR",
-     "tier": "niche"
+     "main": "Q3 + 1.5 IQR",
+     "p": 0.0028
     },
     {
-     "name": "Q1 - 1.5 IQR",
-     "tier": "niche"
+     "main": "Q1 - 1.5 IQR",
+     "p": 0.0024
     },
     {
-     "name": "Grubbs' test",
-     "tier": "niche"
+     "main": "Grubbs' test",
+     "p": 0.0021
     },
     {
-     "name": "Residual larger than 2s",
-     "tier": "niche"
+     "main": "Residual larger than 2s",
+     "p": 0.0019
     },
     {
-     "name": "Leverage",
-     "tier": "niche"
+     "main": "Leverage",
+     "p": 0.0016
     },
     {
-     "name": "Cook's distance",
-     "tier": "niche"
+     "main": "Cook's distance",
+     "p": 0.0014
     },
     {
-     "name": "Influential point",
-     "tier": "niche"
+     "main": "Influential point",
+     "p": 0.0012
     },
     {
-     "name": "Studentized residual",
-     "tier": "niche"
+     "main": "Studentized residual",
+     "p": 0.0011
     },
     {
-     "name": "Dixon's Q test",
-     "tier": "niche"
+     "main": "Dixon's Q test",
+     "p": 0.00092
     }
    ],
    "decoys": [
@@ -3513,68 +3513,68 @@
    "topic": "Exploring Data",
    "answers": [
     {
-     "name": "Mean shifts",
-     "tier": "broad"
+     "main": "Mean shifts",
+     "p": 0.21
     },
     {
-     "name": "Median shifts",
-     "tier": "broad"
+     "main": "Median shifts",
+     "p": 0.18
     },
     {
-     "name": "Spread stays the same",
-     "tier": "broad"
+     "main": "Spread stays the same",
+     "p": 0.15
     },
     {
-     "name": "Standard deviation multiplies",
-     "tier": "broad"
+     "main": "Standard deviation multiplies",
+     "p": 0.13
     },
     {
-     "name": "Adding a constant changes center not spread",
-     "tier": "medium"
+     "main": "Adding a constant changes center not spread",
+     "p": 0.05
     },
     {
-     "name": "Multiplying changes center and spread",
-     "tier": "medium"
+     "main": "Multiplying changes center and spread",
+     "p": 0.044
     },
     {
-     "name": "IQR multiplies",
-     "tier": "medium"
+     "main": "IQR multiplies",
+     "p": 0.039
     },
     {
-     "name": "Range multiplies",
-     "tier": "medium"
+     "main": "Range multiplies",
+     "p": 0.035
     },
     {
-     "name": "Variance multiplies by the square",
-     "tier": "niche"
+     "main": "Variance multiplies by the square",
+     "p": 0.0025
     },
     {
-     "name": "Shape unchanged",
-     "tier": "niche"
+     "main": "Shape unchanged",
+     "p": 0.0022
     },
     {
-     "name": "Z-scores unchanged",
-     "tier": "niche"
+     "main": "Z-scores unchanged",
+     "p": 0.0019
     },
     {
-     "name": "Correlation unchanged",
-     "tier": "niche"
+     "main": "Correlation unchanged",
+     "p": 0.0016
     },
     {
-     "name": "Unit conversion",
-     "tier": "niche"
+     "main": "Unit conversion",
+     "p": 0.0014
     },
     {
-     "name": "Linear transformation",
-     "tier": "niche"
+     "main": "Linear transformation",
+     "p": 0.0012
     },
     {
-     "name": "Mean of Y = a + b mean of X",
-     "tier": "niche"
+     "main": "Mean of Y = a + b mean of X",
+     "p": 0.0011
     },
     {
-     "name": "Standard deviation of Y = |b| times standard deviation of X",
-     "tier": "niche"
+     "main": "Standard deviation of Y = |b| times standard deviation of X",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -3588,68 +3588,68 @@
    "topic": "Normal Distribution",
    "answers": [
     {
-     "name": "Standardized score",
-     "tier": "broad"
+     "main": "Standardized score",
+     "p": 0.21
     },
     {
-     "name": "Number of standard deviations from the mean",
-     "tier": "broad"
+     "main": "Number of standard deviations from the mean",
+     "p": 0.18
     },
     {
-     "name": "Positive z above the mean",
-     "tier": "broad"
+     "main": "Positive z above the mean",
+     "p": 0.15
     },
     {
-     "name": "Negative z below the mean",
-     "tier": "broad"
+     "main": "Negative z below the mean",
+     "p": 0.13
     },
     {
-     "name": "Mean of z-scores is 0",
-     "tier": "medium"
+     "main": "Mean of z-scores is 0",
+     "p": 0.05
     },
     {
-     "name": "Standard deviation of z-scores is 1",
-     "tier": "medium"
+     "main": "Standard deviation of z-scores is 1",
+     "p": 0.044
     },
     {
-     "name": "z = / standard deviation",
-     "tier": "medium"
+     "main": "z = / standard deviation",
+     "p": 0.039
     },
     {
-     "name": "Compare across distributions",
-     "tier": "medium"
+     "main": "Compare across distributions",
+     "p": 0.035
     },
     {
-     "name": "Percentile from z-table",
-     "tier": "niche"
+     "main": "Percentile from z-table",
+     "p": 0.0025
     },
     {
-     "name": "z of 1.96 for 95 percent",
-     "tier": "niche"
+     "main": "z of 1.96 for 95 percent",
+     "p": 0.0022
     },
     {
-     "name": "z of 1.645 for 90 percent",
-     "tier": "niche"
+     "main": "z of 1.645 for 90 percent",
+     "p": 0.0019
     },
     {
-     "name": "z of 2.576 for 99 percent",
-     "tier": "niche"
+     "main": "z of 2.576 for 99 percent",
+     "p": 0.0016
     },
     {
-     "name": "Unitless",
-     "tier": "niche"
+     "main": "Unitless",
+     "p": 0.0014
     },
     {
-     "name": "Standard normal",
-     "tier": "niche"
+     "main": "Standard normal",
+     "p": 0.0012
     },
     {
-     "name": "Chebyshev's inequality",
-     "tier": "niche"
+     "main": "Chebyshev's inequality",
+     "p": 0.0011
     },
     {
-     "name": "Outlier if beyond 3",
-     "tier": "niche"
+     "main": "Outlier if beyond 3",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -3663,72 +3663,72 @@
    "topic": "Hypothesis Testing",
    "answers": [
     {
-     "name": "Reject",
-     "tier": "broad"
+     "main": "Reject",
+     "p": 0.2
     },
     {
-     "name": "Fail to reject",
-     "tier": "broad"
+     "main": "Fail to reject",
+     "p": 0.17
     },
     {
-     "name": "Evidence",
-     "tier": "broad"
+     "main": "Evidence",
+     "p": 0.15
     },
     {
-     "name": "Significant",
-     "tier": "broad"
+     "main": "Significant",
+     "p": 0.13
     },
     {
-     "name": "Convincing evidence",
-     "tier": "medium"
+     "main": "Convincing evidence",
+     "p": 0.048
     },
     {
-     "name": "Context",
-     "tier": "medium"
+     "main": "Context",
+     "p": 0.043
     },
     {
-     "name": "P-value less than alpha",
-     "tier": "medium"
+     "main": "P-value less than alpha",
+     "p": 0.038
     },
     {
-     "name": "Alternative hypothesis",
-     "tier": "medium"
+     "main": "Alternative hypothesis",
+     "p": 0.034
     },
     {
-     "name": "Parameter",
-     "tier": "medium"
+     "main": "Parameter",
+     "p": 0.03
     },
     {
-     "name": "There is convincing evidence that",
-     "tier": "niche"
+     "main": "There is convincing evidence that",
+     "p": 0.0024
     },
     {
-     "name": "We do not have convincing evidence that",
-     "tier": "niche"
+     "main": "We do not have convincing evidence that",
+     "p": 0.0021
     },
     {
-     "name": "In context",
-     "tier": "niche"
+     "main": "In context",
+     "p": 0.0018
     },
     {
-     "name": "Population",
-     "tier": "niche"
+     "main": "Population",
+     "p": 0.0016
     },
     {
-     "name": "Not accept the null",
-     "tier": "niche"
+     "main": "Not accept the null",
+     "p": 0.0014
     },
     {
-     "name": "Statistically significant at the 5 percent level",
-     "tier": "niche"
+     "main": "Statistically significant at the 5 percent level",
+     "p": 0.0012
     },
     {
-     "name": "Linked to the alternative",
-     "tier": "niche"
+     "main": "Linked to the alternative",
+     "p": 0.001
     },
     {
-     "name": "Strength of evidence",
-     "tier": "niche"
+     "main": "Strength of evidence",
+     "p": 0.0009
     }
    ],
    "decoys": [
@@ -3742,80 +3742,80 @@
    "topic": "Probability",
    "answers": [
     {
-     "name": "Permutation",
-     "tier": "broad"
+     "main": "Permutation",
+     "p": 0.2
     },
     {
-     "name": "Combination",
-     "tier": "broad"
+     "main": "Combination",
+     "p": 0.17
     },
     {
-     "name": "Tree diagram",
-     "tier": "broad"
+     "main": "Tree diagram",
+     "p": 0.15
     },
     {
-     "name": "Factorial",
-     "tier": "broad"
+     "main": "Factorial",
+     "p": 0.13
     },
     {
-     "name": "Fundamental counting principle",
-     "tier": "medium"
+     "main": "Fundamental counting principle",
+     "p": 0.048
     },
     {
-     "name": "nCr",
-     "tier": "medium"
+     "main": "nCr",
+     "p": 0.043
     },
     {
-     "name": "nPr",
-     "tier": "medium"
+     "main": "nPr",
+     "p": 0.038
     },
     {
-     "name": "Two-way table",
-     "tier": "medium"
+     "main": "Two-way table",
+     "p": 0.034
     },
     {
-     "name": "Venn diagram",
-     "tier": "medium"
+     "main": "Venn diagram",
+     "p": 0.03
     },
     {
-     "name": "Pascal's triangle",
-     "tier": "niche"
+     "main": "Pascal's triangle",
+     "p": 0.0024
     },
     {
-     "name": "Binomial coefficient",
-     "tier": "niche"
+     "main": "Binomial coefficient",
+     "p": 0.0021
     },
     {
-     "name": "With replacement",
-     "tier": "niche"
+     "main": "With replacement",
+     "p": 0.0018
     },
     {
-     "name": "Without replacement",
-     "tier": "niche"
+     "main": "Without replacement",
+     "p": 0.0016
     },
     {
-     "name": "Geometric probability",
-     "tier": "niche"
+     "main": "Geometric probability",
+     "p": 0.0014
     },
     {
-     "name": "Equally likely outcomes",
-     "tier": "niche"
+     "main": "Equally likely outcomes",
+     "p": 0.0012
     },
     {
-     "name": "Relative frequency",
-     "tier": "niche"
+     "main": "Relative frequency",
+     "p": 0.001
     },
     {
-     "name": "Subjective probability",
-     "tier": "niche"
+     "main": "Subjective probability",
+     "p": 0.0009
     },
     {
-     "name": "Pigeonhole principle",
-     "tier": "niche"
+     "main": "Pigeonhole principle",
+     "p": 0.00078
     },
     {
-     "name": "Multinomial coefficient",
-     "tier": "niche"
+     "main": "Multinomial coefficient",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -3829,76 +3829,76 @@
    "topic": "Probability",
    "answers": [
     {
-     "name": "Coin toss",
-     "tier": "broad"
+     "main": "Coin toss",
+     "p": 0.21
     },
     {
-     "name": "Rolling a die",
-     "tier": "broad"
+     "main": "Rolling a die",
+     "p": 0.18
     },
     {
-     "name": "Deck of cards",
-     "tier": "broad"
+     "main": "Deck of cards",
+     "p": 0.15
     },
     {
-     "name": "Lottery",
-     "tier": "broad"
+     "main": "Lottery",
+     "p": 0.13
     },
     {
-     "name": "Birthday problem",
-     "tier": "medium"
+     "main": "Birthday problem",
+     "p": 0.05
     },
     {
-     "name": "Monty Hall problem",
-     "tier": "medium"
+     "main": "Monty Hall problem",
+     "p": 0.044
     },
     {
-     "name": "Roulette",
-     "tier": "medium"
+     "main": "Roulette",
+     "p": 0.039
     },
     {
-     "name": "Gambler's fallacy",
-     "tier": "medium"
+     "main": "Gambler's fallacy",
+     "p": 0.035
     },
     {
-     "name": "Galton board",
-     "tier": "niche"
+     "main": "Galton board",
+     "p": 0.0025
     },
     {
-     "name": "Buffon's needle",
-     "tier": "niche"
+     "main": "Buffon's needle",
+     "p": 0.0022
     },
     {
-     "name": "Hot hand fallacy",
-     "tier": "niche"
+     "main": "Hot hand fallacy",
+     "p": 0.0019
     },
     {
-     "name": "St. Petersburg paradox",
-     "tier": "niche"
+     "main": "St. Petersburg paradox",
+     "p": 0.0016
     },
     {
-     "name": "Bertrand's paradox",
-     "tier": "niche"
+     "main": "Bertrand's paradox",
+     "p": 0.0014
     },
     {
-     "name": "Coupon collector's problem",
-     "tier": "niche"
+     "main": "Coupon collector's problem",
+     "p": 0.0012
     },
     {
-     "name": "Secretary problem",
-     "tier": "niche"
+     "main": "Secretary problem",
+     "p": 0.0011
     },
     {
-     "name": "Boy or girl paradox",
-     "tier": "niche"
+     "main": "Boy or girl paradox",
+     "p": 0.00093
     },
     {
-     "name": "Prosecutor's fallacy",
-     "tier": "niche"
+     "main": "Prosecutor's fallacy",
+     "p": 0.00081
     },
     {
-     "name": "Base rate fallacy",
-     "tier": "niche"
+     "main": "Base rate fallacy",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -3912,80 +3912,80 @@
    "topic": "Exploring Data",
    "answers": [
     {
-     "name": "Row",
-     "tier": "broad"
+     "main": "Row",
+     "p": 0.2
     },
     {
-     "name": "Column",
-     "tier": "broad"
+     "main": "Column",
+     "p": 0.17
     },
     {
-     "name": "Total",
-     "tier": "broad"
+     "main": "Total",
+     "p": 0.15
     },
     {
-     "name": "Percentage",
-     "tier": "broad"
+     "main": "Percentage",
+     "p": 0.13
     },
     {
-     "name": "Marginal distribution",
-     "tier": "medium"
+     "main": "Marginal distribution",
+     "p": 0.048
     },
     {
-     "name": "Conditional distribution",
-     "tier": "medium"
+     "main": "Conditional distribution",
+     "p": 0.043
     },
     {
-     "name": "Joint distribution",
-     "tier": "medium"
+     "main": "Joint distribution",
+     "p": 0.038
     },
     {
-     "name": "Segmented bar graph",
-     "tier": "medium"
+     "main": "Segmented bar graph",
+     "p": 0.034
     },
     {
-     "name": "Association",
-     "tier": "medium"
+     "main": "Association",
+     "p": 0.03
     },
     {
-     "name": "Marginal relative frequency",
-     "tier": "niche"
+     "main": "Marginal relative frequency",
+     "p": 0.0024
     },
     {
-     "name": "Conditional relative frequency",
-     "tier": "niche"
+     "main": "Conditional relative frequency",
+     "p": 0.0021
     },
     {
-     "name": "Simpson's paradox",
-     "tier": "niche"
+     "main": "Simpson's paradox",
+     "p": 0.0018
     },
     {
-     "name": "Mosaic plot",
-     "tier": "niche"
+     "main": "Mosaic plot",
+     "p": 0.0016
     },
     {
-     "name": "Contingency table",
-     "tier": "niche"
+     "main": "Contingency table",
+     "p": 0.0014
     },
     {
-     "name": "Independence check",
-     "tier": "niche"
+     "main": "Independence check",
+     "p": 0.0012
     },
     {
-     "name": "Cell count",
-     "tier": "niche"
+     "main": "Cell count",
+     "p": 0.001
     },
     {
-     "name": "Expected count",
-     "tier": "niche"
+     "main": "Expected count",
+     "p": 0.0009
     },
     {
-     "name": "Row percentages",
-     "tier": "niche"
+     "main": "Row percentages",
+     "p": 0.00078
     },
     {
-     "name": "Column percentages",
-     "tier": "niche"
+     "main": "Column percentages",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -3999,82 +3999,82 @@
    "topic": "Regression",
    "answers": [
     {
-     "name": "Slope",
-     "tier": "broad"
+     "main": "Slope",
+     "p": 0.2
     },
     {
-     "name": "Y-intercept",
-     "tier": "broad",
+     "main": "Y-intercept",
      "aliases": [
       "constant"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "R-squared",
-     "tier": "broad"
+     "main": "R-squared",
+     "p": 0.15
     },
     {
-     "name": "Standard error",
-     "tier": "broad"
+     "main": "Standard error",
+     "p": 0.13
     },
     {
-     "name": "Coefficient",
-     "tier": "medium"
+     "main": "Coefficient",
+     "p": 0.048
     },
     {
-     "name": "Predictor",
-     "tier": "medium"
+     "main": "Predictor",
+     "p": 0.043
     },
     {
-     "name": "SE Coef",
-     "tier": "medium"
+     "main": "SE Coef",
+     "p": 0.038
     },
     {
-     "name": "T-value",
-     "tier": "medium"
+     "main": "T-value",
+     "p": 0.034
     },
     {
-     "name": "P-value",
-     "tier": "medium"
+     "main": "P-value",
+     "p": 0.03
     },
     {
-     "name": "S",
-     "tier": "niche",
+     "main": "S",
      "aliases": [
       "standard deviation of residuals"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "R-sq adjusted",
-     "tier": "niche"
+     "main": "R-sq adjusted",
+     "p": 0.0021
     },
     {
-     "name": "Degrees of freedom",
-     "tier": "niche"
+     "main": "Degrees of freedom",
+     "p": 0.0018
     },
     {
-     "name": "Residual standard error",
-     "tier": "niche"
+     "main": "Residual standard error",
+     "p": 0.0016
     },
     {
-     "name": "Intercept row",
-     "tier": "niche"
+     "main": "Intercept row",
+     "p": 0.0014
     },
     {
-     "name": "F statistic",
-     "tier": "niche"
+     "main": "F statistic",
+     "p": 0.0012
     },
     {
-     "name": "Sum of squares",
-     "tier": "niche"
+     "main": "Sum of squares",
+     "p": 0.001
     },
     {
-     "name": "Mean square error",
-     "tier": "niche"
+     "main": "Mean square error",
+     "p": 0.0009
     },
     {
-     "name": "Variance inflation factor",
-     "tier": "niche"
+     "main": "Variance inflation factor",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -4088,71 +4088,71 @@
    "topic": "Regression",
    "answers": [
     {
-     "name": "Strong",
-     "tier": "broad"
+     "main": "Strong",
+     "p": 0.21
     },
     {
-     "name": "Weak",
-     "tier": "broad"
+     "main": "Weak",
+     "p": 0.18
     },
     {
-     "name": "Moderate",
-     "tier": "broad"
+     "main": "Moderate",
+     "p": 0.15
     },
     {
-     "name": "Perfect",
-     "tier": "broad"
+     "main": "Perfect",
+     "p": 0.13
     },
     {
-     "name": "None",
-     "tier": "medium",
+     "main": "None",
      "aliases": [
       "no correlation"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Very strong",
-     "tier": "medium"
+     "main": "Very strong",
+     "p": 0.044
     },
     {
-     "name": "Fairly strong",
-     "tier": "medium"
+     "main": "Fairly strong",
+     "p": 0.039
     },
     {
-     "name": "Fairly weak",
-     "tier": "medium"
+     "main": "Fairly weak",
+     "p": 0.035
     },
     {
-     "name": "r close to 1",
-     "tier": "niche"
+     "main": "r close to 1",
+     "p": 0.0025
     },
     {
-     "name": "r close to 0",
-     "tier": "niche"
+     "main": "r close to 0",
+     "p": 0.0022
     },
     {
-     "name": "Tight",
-     "tier": "niche"
+     "main": "Tight",
+     "p": 0.0019
     },
     {
-     "name": "Scattered",
-     "tier": "niche"
+     "main": "Scattered",
+     "p": 0.0016
     },
     {
-     "name": "Negligible",
-     "tier": "niche"
+     "main": "Negligible",
+     "p": 0.0014
     },
     {
-     "name": "Near-perfect",
-     "tier": "niche"
+     "main": "Near-perfect",
+     "p": 0.0012
     },
     {
-     "name": "Moderately weak",
-     "tier": "niche"
+     "main": "Moderately weak",
+     "p": 0.0011
     },
     {
-     "name": "Moderately strong",
-     "tier": "niche"
+     "main": "Moderately strong",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -4166,68 +4166,68 @@
    "topic": "Regression",
    "answers": [
     {
-     "name": "Between -1 and 1",
-     "tier": "broad"
+     "main": "Between -1 and 1",
+     "p": 0.21
     },
     {
-     "name": "Measures linear association",
-     "tier": "broad"
+     "main": "Measures linear association",
+     "p": 0.18
     },
     {
-     "name": "Unitless",
-     "tier": "broad"
+     "main": "Unitless",
+     "p": 0.15
     },
     {
-     "name": "Sign shows direction",
-     "tier": "broad"
+     "main": "Sign shows direction",
+     "p": 0.13
     },
     {
-     "name": "Not resistant to outliers",
-     "tier": "medium"
+     "main": "Not resistant to outliers",
+     "p": 0.05
     },
     {
-     "name": "Unchanged by changing units",
-     "tier": "medium"
+     "main": "Unchanged by changing units",
+     "p": 0.044
     },
     {
-     "name": "Symmetric in x and y",
-     "tier": "medium"
+     "main": "Symmetric in x and y",
+     "p": 0.039
     },
     {
-     "name": "r squared is the fraction of variation explained",
-     "tier": "medium"
+     "main": "r squared is the fraction of variation explained",
+     "p": 0.035
     },
     {
-     "name": "Only for quantitative variables",
-     "tier": "niche"
+     "main": "Only for quantitative variables",
+     "p": 0.0025
     },
     {
-     "name": "Doesn't imply causation",
-     "tier": "niche"
+     "main": "Doesn't imply causation",
+     "p": 0.0022
     },
     {
-     "name": "Same sign as the slope",
-     "tier": "niche"
+     "main": "Same sign as the slope",
+     "p": 0.0019
     },
     {
-     "name": "Slope = r times sy over sx",
-     "tier": "niche"
+     "main": "Slope = r times sy over sx",
+     "p": 0.0016
     },
     {
-     "name": "Pearson correlation",
-     "tier": "niche"
+     "main": "Pearson correlation",
+     "p": 0.0014
     },
     {
-     "name": "Sensitive to influential points",
-     "tier": "niche"
+     "main": "Sensitive to influential points",
+     "p": 0.0012
     },
     {
-     "name": "Can be near 0 for a curved relationship",
-     "tier": "niche"
+     "main": "Can be near 0 for a curved relationship",
+     "p": 0.0011
     },
     {
-     "name": "Average product of z-scores",
-     "tier": "niche"
+     "main": "Average product of z-scores",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -4241,68 +4241,68 @@
    "topic": "Regression",
    "answers": [
     {
-     "name": "Passes through the mean of x and mean of y",
-     "tier": "broad"
+     "main": "Passes through the mean of x and mean of y",
+     "p": 0.21
     },
     {
-     "name": "Minimizes squared residuals",
-     "tier": "broad"
+     "main": "Minimizes squared residuals",
+     "p": 0.18
     },
     {
-     "name": "Slope",
-     "tier": "broad"
+     "main": "Slope",
+     "p": 0.15
     },
     {
-     "name": "Intercept",
-     "tier": "broad"
+     "main": "Intercept",
+     "p": 0.13
     },
     {
-     "name": "Sum of residuals is zero",
-     "tier": "medium"
+     "main": "Sum of residuals is zero",
+     "p": 0.05
     },
     {
-     "name": "Predicted value",
-     "tier": "medium"
+     "main": "Predicted value",
+     "p": 0.044
     },
     {
-     "name": "y-hat = a + bx",
-     "tier": "medium"
+     "main": "y-hat = a + bx",
+     "p": 0.039
     },
     {
-     "name": "Slope = r sy / sx",
-     "tier": "medium"
+     "main": "Slope = r sy / sx",
+     "p": 0.035
     },
     {
-     "name": "Not resistant",
-     "tier": "niche"
+     "main": "Not resistant",
+     "p": 0.0025
     },
     {
-     "name": "Interpolation",
-     "tier": "niche"
+     "main": "Interpolation",
+     "p": 0.0022
     },
     {
-     "name": "Extrapolation danger",
-     "tier": "niche"
+     "main": "Extrapolation danger",
+     "p": 0.0019
     },
     {
-     "name": "Regression toward the mean",
-     "tier": "niche"
+     "main": "Regression toward the mean",
+     "p": 0.0016
     },
     {
-     "name": "Residual = observed - predicted",
-     "tier": "niche"
+     "main": "Residual = observed - predicted",
+     "p": 0.0014
     },
     {
-     "name": "Different line if you swap x and y",
-     "tier": "niche"
+     "main": "Different line if you swap x and y",
+     "p": 0.0012
     },
     {
-     "name": "Line of best fit",
-     "tier": "niche"
+     "main": "Line of best fit",
+     "p": 0.0011
     },
     {
-     "name": "Least squares criterion",
-     "tier": "niche"
+     "main": "Least squares criterion",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -4316,79 +4316,79 @@
    "topic": "Random Variables",
    "answers": [
     {
-     "name": "Normal",
-     "tier": "broad"
+     "main": "Normal",
+     "p": 0.21
     },
     {
-     "name": "Binomial",
-     "tier": "broad"
+     "main": "Binomial",
+     "p": 0.18
     },
     {
-     "name": "t",
-     "tier": "broad"
+     "main": "t",
+     "p": 0.15
     },
     {
-     "name": "Chi-square",
-     "tier": "broad"
+     "main": "Chi-square",
+     "p": 0.13
     },
     {
-     "name": "Geometric",
-     "tier": "medium"
+     "main": "Geometric",
+     "p": 0.05
     },
     {
-     "name": "Standard normal",
-     "tier": "medium",
+     "main": "Standard normal",
      "aliases": [
       "z"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Uniform",
-     "tier": "medium"
+     "main": "Uniform",
+     "p": 0.039
     },
     {
-     "name": "Poisson",
-     "tier": "medium"
+     "main": "Poisson",
+     "p": 0.035
     },
     {
-     "name": "F",
-     "tier": "niche"
+     "main": "F",
+     "p": 0.0025
     },
     {
-     "name": "Exponential",
-     "tier": "niche"
+     "main": "Exponential",
+     "p": 0.0022
     },
     {
-     "name": "Hypergeometric",
-     "tier": "niche"
+     "main": "Hypergeometric",
+     "p": 0.0019
     },
     {
-     "name": "Negative binomial",
-     "tier": "niche"
+     "main": "Negative binomial",
+     "p": 0.0016
     },
     {
-     "name": "Weibull",
-     "tier": "niche"
+     "main": "Weibull",
+     "p": 0.0014
     },
     {
-     "name": "Lognormal",
-     "tier": "niche"
+     "main": "Lognormal",
+     "p": 0.0012
     },
     {
-     "name": "Gamma",
-     "tier": "niche"
+     "main": "Gamma",
+     "p": 0.0011
     },
     {
-     "name": "Beta",
-     "tier": "niche"
+     "main": "Beta",
+     "p": 0.00093
     },
     {
-     "name": "Cauchy",
-     "tier": "niche"
+     "main": "Cauchy",
+     "p": 0.00081
     },
     {
-     "name": "Student's t",
-     "tier": "niche"
+     "main": "Student's t",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -4402,72 +4402,72 @@
    "topic": "Probability",
    "answers": [
     {
-     "name": "Law of large numbers",
-     "tier": "broad"
+     "main": "Law of large numbers",
+     "p": 0.21
     },
     {
-     "name": "Long run",
-     "tier": "broad"
+     "main": "Long run",
+     "p": 0.18
     },
     {
-     "name": "Relative frequency",
-     "tier": "broad"
+     "main": "Relative frequency",
+     "p": 0.15
     },
     {
-     "name": "Probability",
-     "tier": "broad"
+     "main": "Probability",
+     "p": 0.13
     },
     {
-     "name": "Short-run unpredictability",
-     "tier": "medium"
+     "main": "Short-run unpredictability",
+     "p": 0.05
     },
     {
-     "name": "Long-run regularity",
-     "tier": "medium"
+     "main": "Long-run regularity",
+     "p": 0.044
     },
     {
-     "name": "Gambler's fallacy",
-     "tier": "medium"
+     "main": "Gambler's fallacy",
+     "p": 0.039
     },
     {
-     "name": "Many trials",
-     "tier": "medium"
+     "main": "Many trials",
+     "p": 0.035
     },
     {
-     "name": "Strong law of large numbers",
-     "tier": "niche"
+     "main": "Strong law of large numbers",
+     "p": 0.0025
     },
     {
-     "name": "Weak law of large numbers",
-     "tier": "niche"
+     "main": "Weak law of large numbers",
+     "p": 0.0022
     },
     {
-     "name": "Convergence",
-     "tier": "niche"
+     "main": "Convergence",
+     "p": 0.0019
     },
     {
-     "name": "Expected value",
-     "tier": "niche"
+     "main": "Expected value",
+     "p": 0.0016
     },
     {
-     "name": "Empirical probability",
-     "tier": "niche"
+     "main": "Empirical probability",
+     "p": 0.0014
     },
     {
-     "name": "Theoretical probability",
-     "tier": "niche"
+     "main": "Theoretical probability",
+     "p": 0.0012
     },
     {
-     "name": "Random",
-     "tier": "niche"
+     "main": "Random",
+     "p": 0.0011
     },
     {
-     "name": "Simulation",
-     "tier": "niche"
+     "main": "Simulation",
+     "p": 0.00094
     },
     {
-     "name": "Monte Carlo",
-     "tier": "niche"
+     "main": "Monte Carlo",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -4481,59 +4481,59 @@
    "topic": "Hypothesis Testing",
    "answers": [
     {
-     "name": "Larger sample size",
-     "tier": "broad"
+     "main": "Larger sample size",
+     "p": 0.26
     },
     {
-     "name": "Larger alpha",
-     "tier": "broad",
+     "main": "Larger alpha",
      "aliases": [
       "higher significance level"
-     ]
+     ],
+     "p": 0.22
     },
     {
-     "name": "Larger effect size",
-     "tier": "broad"
+     "main": "Larger effect size",
+     "p": 0.19
     },
     {
-     "name": "Less variability",
-     "tier": "medium"
+     "main": "Less variability",
+     "p": 0.062
     },
     {
-     "name": "One-sided test",
-     "tier": "medium"
+     "main": "One-sided test",
+     "p": 0.055
     },
     {
-     "name": "Smaller standard deviation",
-     "tier": "medium"
+     "main": "Smaller standard deviation",
+     "p": 0.049
     },
     {
-     "name": "Matched pairs design",
-     "tier": "niche"
+     "main": "Matched pairs design",
+     "p": 0.0031
     },
     {
-     "name": "Blocking",
-     "tier": "niche"
+     "main": "Blocking",
+     "p": 0.0027
     },
     {
-     "name": "Reducing measurement error",
-     "tier": "niche"
+     "main": "Reducing measurement error",
+     "p": 0.0023
     },
     {
-     "name": "Alternative farther from the null",
-     "tier": "niche"
+     "main": "Alternative farther from the null",
+     "p": 0.002
     },
     {
-     "name": "Increasing Type I error rate",
-     "tier": "niche"
+     "main": "Increasing Type I error rate",
+     "p": 0.0018
     },
     {
-     "name": "Better experimental control",
-     "tier": "niche"
+     "main": "Better experimental control",
+     "p": 0.0015
     },
     {
-     "name": "More precise instruments",
-     "tier": "niche"
+     "main": "More precise instruments",
+     "p": 0.0013
     }
    ],
    "decoys": [
@@ -4547,64 +4547,64 @@
    "topic": "Collecting Data",
    "answers": [
     {
-     "name": "Reduce bias",
-     "tier": "broad"
+     "main": "Reduce bias",
+     "p": 0.21
     },
     {
-     "name": "Generalize to the population",
-     "tier": "broad"
+     "main": "Generalize to the population",
+     "p": 0.18
     },
     {
-     "name": "Make groups similar",
-     "tier": "broad"
+     "main": "Make groups similar",
+     "p": 0.15
     },
     {
-     "name": "Show cause and effect",
-     "tier": "broad"
+     "main": "Show cause and effect",
+     "p": 0.13
     },
     {
-     "name": "Balance confounding variables",
-     "tier": "medium"
+     "main": "Balance confounding variables",
+     "p": 0.05
     },
     {
-     "name": "Allow inference",
-     "tier": "medium"
+     "main": "Allow inference",
+     "p": 0.044
     },
     {
-     "name": "Representative sample",
-     "tier": "medium"
+     "main": "Representative sample",
+     "p": 0.039
     },
     {
-     "name": "Avoid selection bias",
-     "tier": "medium"
+     "main": "Avoid selection bias",
+     "p": 0.035
     },
     {
-     "name": "Create comparable treatment groups",
-     "tier": "niche"
+     "main": "Create comparable treatment groups",
+     "p": 0.0025
     },
     {
-     "name": "Justify use of probability models",
-     "tier": "niche"
+     "main": "Justify use of probability models",
+     "p": 0.0022
     },
     {
-     "name": "Remove investigator bias",
-     "tier": "niche"
+     "main": "Remove investigator bias",
+     "p": 0.0019
     },
     {
-     "name": "Validates p-values",
-     "tier": "niche"
+     "main": "Validates p-values",
+     "p": 0.0016
     },
     {
-     "name": "Independence of observations",
-     "tier": "niche"
+     "main": "Independence of observations",
+     "p": 0.0014
     },
     {
-     "name": "Scope of inference",
-     "tier": "niche"
+     "main": "Scope of inference",
+     "p": 0.0012
     },
     {
-     "name": "Basis for causal conclusions",
-     "tier": "niche"
+     "main": "Basis for causal conclusions",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -4618,72 +4618,72 @@
    "topic": "Regression",
    "answers": [
     {
-     "name": "Predicted",
-     "tier": "broad"
+     "main": "Predicted",
+     "p": 0.18
     },
     {
-     "name": "On average",
-     "tier": "broad"
+     "main": "On average",
+     "p": 0.16
     },
     {
-     "name": "For each additional",
-     "tier": "broad"
+     "main": "For each additional",
+     "p": 0.13
     },
     {
-     "name": "Increase",
-     "tier": "broad"
+     "main": "Increase",
+     "p": 0.12
     },
     {
-     "name": "Decrease",
-     "tier": "broad"
+     "main": "Decrease",
+     "p": 0.1
     },
     {
-     "name": "Percent of the variation",
-     "tier": "medium"
+     "main": "Percent of the variation",
+     "p": 0.044
     },
     {
-     "name": "Explained by the linear model",
-     "tier": "medium"
+     "main": "Explained by the linear model",
+     "p": 0.039
     },
     {
-     "name": "Per unit",
-     "tier": "medium"
+     "main": "Per unit",
+     "p": 0.035
     },
     {
-     "name": "Approximately",
-     "tier": "medium"
+     "main": "Approximately",
+     "p": 0.031
     },
     {
-     "name": "The model predicts",
-     "tier": "niche"
+     "main": "The model predicts",
+     "p": 0.0022
     },
     {
-     "name": "Variation in y accounted for by x",
-     "tier": "niche"
+     "main": "Variation in y accounted for by x",
+     "p": 0.0019
     },
     {
-     "name": "Least-squares regression line of y on x",
-     "tier": "niche"
+     "main": "Least-squares regression line of y on x",
+     "p": 0.0017
     },
     {
-     "name": "Typical prediction error",
-     "tier": "niche"
+     "main": "Typical prediction error",
+     "p": 0.0014
     },
     {
-     "name": "Average change in predicted y",
-     "tier": "niche"
+     "main": "Average change in predicted y",
+     "p": 0.0013
     },
     {
-     "name": "Holding other factors constant",
-     "tier": "niche"
+     "main": "Holding other factors constant",
+     "p": 0.0011
     },
     {
-     "name": "Expected change",
-     "tier": "niche"
+     "main": "Expected change",
+     "p": 0.00095
     },
     {
-     "name": "Association not causation",
-     "tier": "niche"
+     "main": "Association not causation",
+     "p": 0.00083
     }
    ],
    "decoys": [

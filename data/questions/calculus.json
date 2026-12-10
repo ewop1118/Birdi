@@ -6,106 +6,106 @@
    "topic": "Limits",
    "answers": [
     {
-     "name": "Limit",
-     "tier": "broad"
+     "main": "Limit",
+     "p": 0.17
     },
     {
-     "name": "One-sided limit",
-     "tier": "broad"
+     "main": "One-sided limit",
+     "p": 0.15
     },
     {
-     "name": "Left-hand limit",
-     "tier": "broad"
+     "main": "Left-hand limit",
+     "p": 0.13
     },
     {
-     "name": "Right-hand limit",
-     "tier": "broad"
+     "main": "Right-hand limit",
+     "p": 0.11
     },
     {
-     "name": "Factoring",
-     "tier": "broad"
+     "main": "Factoring",
+     "p": 0.094
     },
     {
-     "name": "Limit at infinity",
-     "tier": "medium"
+     "main": "Limit at infinity",
+     "p": 0.041
     },
     {
-     "name": "Infinite limit",
-     "tier": "medium"
+     "main": "Infinite limit",
+     "p": 0.037
     },
     {
-     "name": "Squeeze theorem",
-     "tier": "medium",
+     "main": "Squeeze theorem",
      "aliases": [
       "sandwich theorem"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "L'Hôpital's rule",
-     "tier": "medium",
+     "main": "L'Hôpital's rule",
      "aliases": [
       "L'Hopital's rule",
       "L'Hospital's rule"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Direct substitution",
-     "tier": "medium"
+     "main": "Direct substitution",
+     "p": 0.026
     },
     {
-     "name": "Rationalizing",
-     "tier": "medium"
+     "main": "Rationalizing",
+     "p": 0.023
     },
     {
-     "name": "Indeterminate form",
-     "tier": "niche"
+     "main": "Indeterminate form",
+     "p": 0.0021
     },
     {
-     "name": "0/0",
-     "tier": "niche"
+     "main": "0/0",
+     "p": 0.0018
     },
     {
-     "name": "Infinity over infinity",
-     "tier": "niche"
+     "main": "Infinity over infinity",
+     "p": 0.0016
     },
     {
-     "name": "Epsilon-delta definition",
-     "tier": "niche",
+     "main": "Epsilon-delta definition",
      "aliases": [
       "epsilon delta"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Conjugate",
-     "tier": "niche"
+     "main": "Conjugate",
+     "p": 0.0012
     },
     {
-     "name": "Common denominator",
-     "tier": "niche"
+     "main": "Common denominator",
+     "p": 0.001
     },
     {
-     "name": "Dividing by the highest power",
-     "tier": "niche"
+     "main": "Dividing by the highest power",
+     "p": 0.00089
     },
     {
-     "name": "Limit of sin x over x",
-     "tier": "niche"
+     "main": "Limit of sin x over x",
+     "p": 0.00078
     },
     {
-     "name": "Graphical estimation",
-     "tier": "niche"
+     "main": "Graphical estimation",
+     "p": 0.00068
     },
     {
-     "name": "Table of values",
-     "tier": "niche"
+     "main": "Table of values",
+     "p": 0.00059
     },
     {
-     "name": "Horizontal asymptote",
-     "tier": "niche"
+     "main": "Horizontal asymptote",
+     "p": 0.00051
     },
     {
-     "name": "Removable discontinuity",
-     "tier": "niche"
+     "main": "Removable discontinuity",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -119,58 +119,58 @@
    "topic": "Limits",
    "answers": [
     {
-     "name": "0/0",
-     "tier": "broad",
+     "main": "0/0",
      "aliases": [
       "zero over zero"
-     ]
+     ],
+     "p": 0.33
     },
     {
-     "name": "Infinity over infinity",
-     "tier": "broad"
+     "main": "Infinity over infinity",
+     "p": 0.29
     },
     {
-     "name": "Zero times infinity",
-     "tier": "medium"
+     "main": "Zero times infinity",
+     "p": 0.08
     },
     {
-     "name": "Infinity minus infinity",
-     "tier": "medium"
+     "main": "Infinity minus infinity",
+     "p": 0.071
     },
     {
-     "name": "One to the infinity",
-     "tier": "medium",
+     "main": "One to the infinity",
      "aliases": [
       "1 to the infinity"
-     ]
+     ],
+     "p": 0.063
     },
     {
-     "name": "Zero to the zero",
-     "tier": "niche"
+     "main": "Zero to the zero",
+     "p": 0.004
     },
     {
-     "name": "Infinity to the zero",
-     "tier": "niche"
+     "main": "Infinity to the zero",
+     "p": 0.0035
     },
     {
-     "name": "Negative infinity over infinity",
-     "tier": "niche"
+     "main": "Negative infinity over infinity",
+     "p": 0.003
     },
     {
-     "name": "Zero times negative infinity",
-     "tier": "niche"
+     "main": "Zero times negative infinity",
+     "p": 0.0026
     },
     {
-     "name": "Negative infinity plus infinity",
-     "tier": "niche"
+     "main": "Negative infinity plus infinity",
+     "p": 0.0023
     },
     {
-     "name": "Zero over negative zero",
-     "tier": "niche"
+     "main": "Zero over negative zero",
+     "p": 0.002
     },
     {
-     "name": "Negative infinity over negative infinity",
-     "tier": "niche"
+     "main": "Negative infinity over negative infinity",
+     "p": 0.0017
     }
    ],
    "decoys": [
@@ -184,72 +184,72 @@
    "topic": "Limits",
    "answers": [
     {
-     "name": "Continuous",
-     "tier": "broad"
+     "main": "Continuous",
+     "p": 0.21
     },
     {
-     "name": "Discontinuity",
-     "tier": "broad"
+     "main": "Discontinuity",
+     "p": 0.18
     },
     {
-     "name": "Hole",
-     "tier": "broad"
+     "main": "Hole",
+     "p": 0.15
     },
     {
-     "name": "Jump",
-     "tier": "broad"
+     "main": "Jump",
+     "p": 0.13
     },
     {
-     "name": "Removable discontinuity",
-     "tier": "medium"
+     "main": "Removable discontinuity",
+     "p": 0.05
     },
     {
-     "name": "Jump discontinuity",
-     "tier": "medium"
+     "main": "Jump discontinuity",
+     "p": 0.044
     },
     {
-     "name": "Infinite discontinuity",
-     "tier": "medium"
+     "main": "Infinite discontinuity",
+     "p": 0.039
     },
     {
-     "name": "Vertical asymptote",
-     "tier": "medium"
+     "main": "Vertical asymptote",
+     "p": 0.035
     },
     {
-     "name": "Essential discontinuity",
-     "tier": "niche"
+     "main": "Essential discontinuity",
+     "p": 0.0025
     },
     {
-     "name": "Oscillating discontinuity",
-     "tier": "niche"
+     "main": "Oscillating discontinuity",
+     "p": 0.0022
     },
     {
-     "name": "Point discontinuity",
-     "tier": "niche"
+     "main": "Point discontinuity",
+     "p": 0.0019
     },
     {
-     "name": "Continuity on an interval",
-     "tier": "niche"
+     "main": "Continuity on an interval",
+     "p": 0.0016
     },
     {
-     "name": "Three-part definition of continuity",
-     "tier": "niche"
+     "main": "Three-part definition of continuity",
+     "p": 0.0014
     },
     {
-     "name": "Piecewise function",
-     "tier": "niche"
+     "main": "Piecewise function",
+     "p": 0.0012
     },
     {
-     "name": "Continuous from the left",
-     "tier": "niche"
+     "main": "Continuous from the left",
+     "p": 0.0011
     },
     {
-     "name": "Continuous from the right",
-     "tier": "niche"
+     "main": "Continuous from the right",
+     "p": 0.00094
     },
     {
-     "name": "Extended function",
-     "tier": "niche"
+     "main": "Extended function",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -263,95 +263,95 @@
    "topic": "Theorems",
    "answers": [
     {
-     "name": "Fundamental Theorem of Calculus",
-     "tier": "broad",
+     "main": "Fundamental Theorem of Calculus",
      "aliases": [
       "FTC"
-     ]
+     ],
+     "p": 0.24
     },
     {
-     "name": "Mean Value Theorem",
-     "tier": "broad",
+     "main": "Mean Value Theorem",
      "aliases": [
       "MVT"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Intermediate Value Theorem",
-     "tier": "broad",
+     "main": "Intermediate Value Theorem",
      "aliases": [
       "IVT"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Extreme Value Theorem",
-     "tier": "medium",
+     "main": "Extreme Value Theorem",
      "aliases": [
       "EVT"
-     ]
+     ],
+     "p": 0.058
     },
     {
-     "name": "Rolle's theorem",
-     "tier": "medium"
+     "main": "Rolle's theorem",
+     "p": 0.052
     },
     {
-     "name": "Squeeze theorem",
-     "tier": "medium"
+     "main": "Squeeze theorem",
+     "p": 0.046
     },
     {
-     "name": "L'Hôpital's rule",
-     "tier": "medium",
+     "main": "L'Hôpital's rule",
      "aliases": [
       "L'Hopital's rule"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Second Fundamental Theorem of Calculus",
-     "tier": "niche"
+     "main": "Second Fundamental Theorem of Calculus",
+     "p": 0.0029
     },
     {
-     "name": "Mean Value Theorem for integrals",
-     "tier": "niche"
+     "main": "Mean Value Theorem for integrals",
+     "p": 0.0025
     },
     {
-     "name": "Taylor's theorem",
-     "tier": "niche"
+     "main": "Taylor's theorem",
+     "p": 0.0022
     },
     {
-     "name": "Lagrange error bound",
-     "tier": "niche"
+     "main": "Lagrange error bound",
+     "p": 0.0019
     },
     {
-     "name": "Alternating series estimation theorem",
-     "tier": "niche"
+     "main": "Alternating series estimation theorem",
+     "p": 0.0017
     },
     {
-     "name": "Chain rule",
-     "tier": "niche"
+     "main": "Chain rule",
+     "p": 0.0015
     },
     {
-     "name": "Inverse function theorem",
-     "tier": "niche"
+     "main": "Inverse function theorem",
+     "p": 0.0013
     },
     {
-     "name": "Green's theorem",
-     "tier": "niche"
+     "main": "Green's theorem",
+     "p": 0.0011
     },
     {
-     "name": "Stokes' theorem",
-     "tier": "niche"
+     "main": "Stokes' theorem",
+     "p": 0.00096
     },
     {
-     "name": "Divergence theorem",
-     "tier": "niche"
+     "main": "Divergence theorem",
+     "p": 0.00084
     },
     {
-     "name": "Cauchy's mean value theorem",
-     "tier": "niche"
+     "main": "Cauchy's mean value theorem",
+     "p": 0.00073
     },
     {
-     "name": "Darboux's theorem",
-     "tier": "niche"
+     "main": "Darboux's theorem",
+     "p": 0.00063
     }
    ],
    "decoys": [
@@ -365,80 +365,80 @@
    "topic": "Differentiation",
    "answers": [
     {
-     "name": "Power rule",
-     "tier": "broad"
+     "main": "Power rule",
+     "p": 0.2
     },
     {
-     "name": "Product rule",
-     "tier": "broad"
+     "main": "Product rule",
+     "p": 0.17
     },
     {
-     "name": "Quotient rule",
-     "tier": "broad"
+     "main": "Quotient rule",
+     "p": 0.15
     },
     {
-     "name": "Chain rule",
-     "tier": "broad"
+     "main": "Chain rule",
+     "p": 0.13
     },
     {
-     "name": "Constant rule",
-     "tier": "medium"
+     "main": "Constant rule",
+     "p": 0.048
     },
     {
-     "name": "Sum rule",
-     "tier": "medium"
+     "main": "Sum rule",
+     "p": 0.043
     },
     {
-     "name": "Constant multiple rule",
-     "tier": "medium"
+     "main": "Constant multiple rule",
+     "p": 0.038
     },
     {
-     "name": "Implicit differentiation",
-     "tier": "medium"
+     "main": "Implicit differentiation",
+     "p": 0.034
     },
     {
-     "name": "Logarithmic differentiation",
-     "tier": "medium"
+     "main": "Logarithmic differentiation",
+     "p": 0.03
     },
     {
-     "name": "Difference rule",
-     "tier": "niche"
+     "main": "Difference rule",
+     "p": 0.0024
     },
     {
-     "name": "Inverse function derivative",
-     "tier": "niche"
+     "main": "Inverse function derivative",
+     "p": 0.0021
     },
     {
-     "name": "Reciprocal rule",
-     "tier": "niche"
+     "main": "Reciprocal rule",
+     "p": 0.0018
     },
     {
-     "name": "General power rule",
-     "tier": "niche"
+     "main": "General power rule",
+     "p": 0.0016
     },
     {
-     "name": "Leibniz notation",
-     "tier": "niche"
+     "main": "Leibniz notation",
+     "p": 0.0014
     },
     {
-     "name": "Derivative of a composite",
-     "tier": "niche"
+     "main": "Derivative of a composite",
+     "p": 0.0012
     },
     {
-     "name": "Derivative of inverse trig functions",
-     "tier": "niche"
+     "main": "Derivative of inverse trig functions",
+     "p": 0.001
     },
     {
-     "name": "Second derivative test",
-     "tier": "niche"
+     "main": "Second derivative test",
+     "p": 0.0009
     },
     {
-     "name": "Higher-order derivatives",
-     "tier": "niche"
+     "main": "Higher-order derivatives",
+     "p": 0.00078
     },
     {
-     "name": "Related rates",
-     "tier": "niche"
+     "main": "Related rates",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -452,91 +452,91 @@
    "topic": "Differentiation",
    "answers": [
     {
-     "name": "sin x",
-     "tier": "broad"
+     "main": "sin x",
+     "p": 0.17
     },
     {
-     "name": "cos x",
-     "tier": "broad"
+     "main": "cos x",
+     "p": 0.15
     },
     {
-     "name": "e^x",
-     "tier": "broad"
+     "main": "e^x",
+     "p": 0.13
     },
     {
-     "name": "ln x",
-     "tier": "broad"
+     "main": "ln x",
+     "p": 0.11
     },
     {
-     "name": "x squared",
-     "tier": "broad"
+     "main": "x squared",
+     "p": 0.094
     },
     {
-     "name": "tan x",
-     "tier": "medium"
+     "main": "tan x",
+     "p": 0.041
     },
     {
-     "name": "sec x",
-     "tier": "medium"
+     "main": "sec x",
+     "p": 0.037
     },
     {
-     "name": "csc x",
-     "tier": "medium"
+     "main": "csc x",
+     "p": 0.033
     },
     {
-     "name": "cot x",
-     "tier": "medium"
+     "main": "cot x",
+     "p": 0.029
     },
     {
-     "name": "a^x",
-     "tier": "medium"
+     "main": "a^x",
+     "p": 0.026
     },
     {
-     "name": "log base a of x",
-     "tier": "medium"
+     "main": "log base a of x",
+     "p": 0.023
     },
     {
-     "name": "arcsin x",
-     "tier": "niche",
+     "main": "arcsin x",
      "aliases": [
       "inverse sine"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "arccos x",
-     "tier": "niche"
+     "main": "arccos x",
+     "p": 0.0018
     },
     {
-     "name": "arctan x",
-     "tier": "niche"
+     "main": "arctan x",
+     "p": 0.0016
     },
     {
-     "name": "arcsec x",
-     "tier": "niche"
+     "main": "arcsec x",
+     "p": 0.0014
     },
     {
-     "name": "sinh x",
-     "tier": "niche"
+     "main": "sinh x",
+     "p": 0.0012
     },
     {
-     "name": "cosh x",
-     "tier": "niche"
+     "main": "cosh x",
+     "p": 0.001
     },
     {
-     "name": "Square root of x",
-     "tier": "niche"
+     "main": "Square root of x",
+     "p": 0.00089
     },
     {
-     "name": "1/x",
-     "tier": "niche"
+     "main": "1/x",
+     "p": 0.00078
     },
     {
-     "name": "x^n",
-     "tier": "niche"
+     "main": "x^n",
+     "p": 0.00068
     },
     {
-     "name": "e^(kx)",
-     "tier": "niche"
+     "main": "e^(kx)",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -550,70 +550,70 @@
    "topic": "Differentiation",
    "answers": [
     {
-     "name": "f prime of x",
-     "tier": "broad",
+     "main": "f prime of x",
      "aliases": [
       "f'(x)"
-     ]
+     ],
+     "p": 0.24
     },
     {
-     "name": "dy/dx",
-     "tier": "broad"
+     "main": "dy/dx",
+     "p": 0.21
     },
     {
-     "name": "y prime",
-     "tier": "broad",
+     "main": "y prime",
      "aliases": [
       "y'"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "d/dx",
-     "tier": "medium"
+     "main": "d/dx",
+     "p": 0.059
     },
     {
-     "name": "Leibniz notation",
-     "tier": "medium"
+     "main": "Leibniz notation",
+     "p": 0.052
     },
     {
-     "name": "Lagrange notation",
-     "tier": "medium"
+     "main": "Lagrange notation",
+     "p": 0.047
     },
     {
-     "name": "Second derivative",
-     "tier": "medium"
+     "main": "Second derivative",
+     "p": 0.041
     },
     {
-     "name": "Newton's dot notation",
-     "tier": "niche"
+     "main": "Newton's dot notation",
+     "p": 0.0029
     },
     {
-     "name": "Euler's D notation",
-     "tier": "niche"
+     "main": "Euler's D notation",
+     "p": 0.0026
     },
     {
-     "name": "f double prime",
-     "tier": "niche"
+     "main": "f double prime",
+     "p": 0.0022
     },
     {
-     "name": "d2y/dx2",
-     "tier": "niche"
+     "main": "d2y/dx2",
+     "p": 0.0019
     },
     {
-     "name": "Partial derivative notation",
-     "tier": "niche"
+     "main": "Partial derivative notation",
+     "p": 0.0017
     },
     {
-     "name": "Prime notation",
-     "tier": "niche"
+     "main": "Prime notation",
+     "p": 0.0015
     },
     {
-     "name": "Derivative at a point",
-     "tier": "niche"
+     "main": "Derivative at a point",
+     "p": 0.0013
     },
     {
-     "name": "Difference quotient",
-     "tier": "niche"
+     "main": "Difference quotient",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -627,102 +627,102 @@
    "topic": "Applications of Derivatives",
    "answers": [
     {
-     "name": "Slope",
-     "tier": "broad"
+     "main": "Slope",
+     "p": 0.17
     },
     {
-     "name": "Increasing",
-     "tier": "broad"
+     "main": "Increasing",
+     "p": 0.15
     },
     {
-     "name": "Decreasing",
-     "tier": "broad"
+     "main": "Decreasing",
+     "p": 0.13
     },
     {
-     "name": "Maximum",
-     "tier": "broad"
+     "main": "Maximum",
+     "p": 0.11
     },
     {
-     "name": "Minimum",
-     "tier": "broad"
+     "main": "Minimum",
+     "p": 0.094
     },
     {
-     "name": "Concave up",
-     "tier": "medium"
+     "main": "Concave up",
+     "p": 0.041
     },
     {
-     "name": "Concave down",
-     "tier": "medium"
+     "main": "Concave down",
+     "p": 0.037
     },
     {
-     "name": "Inflection point",
-     "tier": "medium"
+     "main": "Inflection point",
+     "p": 0.033
     },
     {
-     "name": "Critical point",
-     "tier": "medium"
+     "main": "Critical point",
+     "p": 0.029
     },
     {
-     "name": "Relative maximum",
-     "tier": "medium",
+     "main": "Relative maximum",
      "aliases": [
       "local maximum"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Relative minimum",
-     "tier": "medium",
+     "main": "Relative minimum",
      "aliases": [
       "local minimum"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Absolute maximum",
-     "tier": "niche"
+     "main": "Absolute maximum",
+     "p": 0.0021
     },
     {
-     "name": "Absolute minimum",
-     "tier": "niche"
+     "main": "Absolute minimum",
+     "p": 0.0018
     },
     {
-     "name": "Stationary point",
-     "tier": "niche"
+     "main": "Stationary point",
+     "p": 0.0016
     },
     {
-     "name": "Horizontal tangent",
-     "tier": "niche"
+     "main": "Horizontal tangent",
+     "p": 0.0014
     },
     {
-     "name": "Vertical tangent",
-     "tier": "niche"
+     "main": "Vertical tangent",
+     "p": 0.0012
     },
     {
-     "name": "Cusp",
-     "tier": "niche"
+     "main": "Cusp",
+     "p": 0.001
     },
     {
-     "name": "Corner",
-     "tier": "niche"
+     "main": "Corner",
+     "p": 0.00089
     },
     {
-     "name": "First derivative test",
-     "tier": "niche"
+     "main": "First derivative test",
+     "p": 0.00078
     },
     {
-     "name": "Second derivative test",
-     "tier": "niche"
+     "main": "Second derivative test",
+     "p": 0.00068
     },
     {
-     "name": "Candidates test",
-     "tier": "niche"
+     "main": "Candidates test",
+     "p": 0.00059
     },
     {
-     "name": "Sign chart",
-     "tier": "niche"
+     "main": "Sign chart",
+     "p": 0.00051
     },
     {
-     "name": "Point of inflection where f'' changes sign",
-     "tier": "niche"
+     "main": "Point of inflection where f'' changes sign",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -736,76 +736,76 @@
    "topic": "Differentiation",
    "answers": [
     {
-     "name": "Corner",
-     "tier": "broad"
+     "main": "Corner",
+     "p": 0.2
     },
     {
-     "name": "Cusp",
-     "tier": "broad"
+     "main": "Cusp",
+     "p": 0.17
     },
     {
-     "name": "Discontinuity",
-     "tier": "broad"
+     "main": "Discontinuity",
+     "p": 0.15
     },
     {
-     "name": "Vertical tangent",
-     "tier": "broad"
+     "main": "Vertical tangent",
+     "p": 0.13
     },
     {
-     "name": "Jump",
-     "tier": "medium"
+     "main": "Jump",
+     "p": 0.048
     },
     {
-     "name": "Hole",
-     "tier": "medium"
+     "main": "Hole",
+     "p": 0.043
     },
     {
-     "name": "Absolute value vertex",
-     "tier": "medium"
+     "main": "Absolute value vertex",
+     "p": 0.038
     },
     {
-     "name": "Sharp point",
-     "tier": "medium"
+     "main": "Sharp point",
+     "p": 0.034
     },
     {
-     "name": "Endpoint",
-     "tier": "medium"
+     "main": "Endpoint",
+     "p": 0.03
     },
     {
-     "name": "Infinite discontinuity",
-     "tier": "niche"
+     "main": "Infinite discontinuity",
+     "p": 0.0024
     },
     {
-     "name": "Oscillation",
-     "tier": "niche"
+     "main": "Oscillation",
+     "p": 0.0021
     },
     {
-     "name": "Nowhere differentiable function",
-     "tier": "niche"
+     "main": "Nowhere differentiable function",
+     "p": 0.0018
     },
     {
-     "name": "Weierstrass function",
-     "tier": "niche"
+     "main": "Weierstrass function",
+     "p": 0.0016
     },
     {
-     "name": "Piecewise mismatch in slope",
-     "tier": "niche"
+     "main": "Piecewise mismatch in slope",
+     "p": 0.0014
     },
     {
-     "name": "Square root at zero",
-     "tier": "niche"
+     "main": "Square root at zero",
+     "p": 0.0012
     },
     {
-     "name": "Cube root at zero",
-     "tier": "niche"
+     "main": "Cube root at zero",
+     "p": 0.001
     },
     {
-     "name": "x^(2/3) at zero",
-     "tier": "niche"
+     "main": "x^(2/3) at zero",
+     "p": 0.0009
     },
     {
-     "name": "Removable discontinuity",
-     "tier": "niche"
+     "main": "Removable discontinuity",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -819,95 +819,95 @@
    "topic": "Applications of Derivatives",
    "answers": [
     {
-     "name": "Velocity",
-     "tier": "broad"
+     "main": "Velocity",
+     "p": 0.18
     },
     {
-     "name": "Acceleration",
-     "tier": "broad"
+     "main": "Acceleration",
+     "p": 0.15
     },
     {
-     "name": "Optimization",
-     "tier": "broad"
+     "main": "Optimization",
+     "p": 0.13
     },
     {
-     "name": "Related rates",
-     "tier": "broad"
+     "main": "Related rates",
+     "p": 0.11
     },
     {
-     "name": "Tangent line",
-     "tier": "broad"
+     "main": "Tangent line",
+     "p": 0.096
     },
     {
-     "name": "Linear approximation",
-     "tier": "medium",
+     "main": "Linear approximation",
      "aliases": [
       "linearization"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Marginal cost",
-     "tier": "medium"
+     "main": "Marginal cost",
+     "p": 0.038
     },
     {
-     "name": "Rate of change",
-     "tier": "medium"
+     "main": "Rate of change",
+     "p": 0.034
     },
     {
-     "name": "Newton's method",
-     "tier": "medium"
+     "main": "Newton's method",
+     "p": 0.03
     },
     {
-     "name": "Curve sketching",
-     "tier": "medium"
+     "main": "Curve sketching",
+     "p": 0.027
     },
     {
-     "name": "Marginal revenue",
-     "tier": "niche"
+     "main": "Marginal revenue",
+     "p": 0.0021
     },
     {
-     "name": "Marginal profit",
-     "tier": "niche"
+     "main": "Marginal profit",
+     "p": 0.0018
     },
     {
-     "name": "Elasticity",
-     "tier": "niche"
+     "main": "Elasticity",
+     "p": 0.0016
     },
     {
-     "name": "L'Hôpital's rule",
-     "tier": "niche"
+     "main": "L'Hôpital's rule",
+     "p": 0.0014
     },
     {
-     "name": "Differentials",
-     "tier": "niche"
+     "main": "Differentials",
+     "p": 0.0012
     },
     {
-     "name": "Mean Value Theorem",
-     "tier": "niche"
+     "main": "Mean Value Theorem",
+     "p": 0.0011
     },
     {
-     "name": "Rolle's theorem",
-     "tier": "niche"
+     "main": "Rolle's theorem",
+     "p": 0.00092
     },
     {
-     "name": "Normal line",
-     "tier": "niche"
+     "main": "Normal line",
+     "p": 0.0008
     },
     {
-     "name": "Implicit curves",
-     "tier": "niche"
+     "main": "Implicit curves",
+     "p": 0.00069
     },
     {
-     "name": "Rate of change of volume",
-     "tier": "niche"
+     "main": "Rate of change of volume",
+     "p": 0.0006
     },
     {
-     "name": "Ladder problem",
-     "tier": "niche"
+     "main": "Ladder problem",
+     "p": 0.00053
     },
     {
-     "name": "Shadow problem",
-     "tier": "niche"
+     "main": "Shadow problem",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -921,88 +921,88 @@
    "topic": "Applications of Derivatives",
    "answers": [
     {
-     "name": "Ladder sliding down a wall",
-     "tier": "broad",
+     "main": "Ladder sliding down a wall",
      "aliases": [
       "sliding ladder"
-     ]
+     ],
+     "p": 0.23
     },
     {
-     "name": "Balloon inflating",
-     "tier": "broad",
+     "main": "Balloon inflating",
      "aliases": [
       "expanding balloon"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Cone filling with water",
-     "tier": "broad",
+     "main": "Cone filling with water",
      "aliases": [
       "water tank"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Shadow of a person walking",
-     "tier": "medium"
+     "main": "Shadow of a person walking",
+     "p": 0.056
     },
     {
-     "name": "Expanding circle",
-     "tier": "medium",
+     "main": "Expanding circle",
      "aliases": [
       "ripple in a pond"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Two cars moving apart",
-     "tier": "medium"
+     "main": "Two cars moving apart",
+     "p": 0.044
     },
     {
-     "name": "Draining cone",
-     "tier": "medium"
+     "main": "Draining cone",
+     "p": 0.04
     },
     {
-     "name": "Kite string",
-     "tier": "medium"
+     "main": "Kite string",
+     "p": 0.035
     },
     {
-     "name": "Airplane passing over a radar station",
-     "tier": "niche"
+     "main": "Airplane passing over a radar station",
+     "p": 0.0028
     },
     {
-     "name": "Spotlight on a wall",
-     "tier": "niche"
+     "main": "Spotlight on a wall",
+     "p": 0.0024
     },
     {
-     "name": "Baseball diamond runner",
-     "tier": "niche"
+     "main": "Baseball diamond runner",
+     "p": 0.0021
     },
     {
-     "name": "Sand pile cone",
-     "tier": "niche"
+     "main": "Sand pile cone",
+     "p": 0.0018
     },
     {
-     "name": "Trough filling",
-     "tier": "niche"
+     "main": "Trough filling",
+     "p": 0.0016
     },
     {
-     "name": "Boat pulled to a dock",
-     "tier": "niche"
+     "main": "Boat pulled to a dock",
+     "p": 0.0014
     },
     {
-     "name": "Angle of elevation of a rocket",
-     "tier": "niche"
+     "main": "Angle of elevation of a rocket",
+     "p": 0.0012
     },
     {
-     "name": "Melting snowball",
-     "tier": "niche"
+     "main": "Melting snowball",
+     "p": 0.0011
     },
     {
-     "name": "Cylinder being filled",
-     "tier": "niche"
+     "main": "Cylinder being filled",
+     "p": 0.00092
     },
     {
-     "name": "Searchlight rotating",
-     "tier": "niche"
+     "main": "Searchlight rotating",
+     "p": 0.0008
     }
    ],
    "decoys": [
@@ -1016,85 +1016,85 @@
    "topic": "Applications of Derivatives",
    "answers": [
     {
-     "name": "Box with maximum volume",
-     "tier": "broad",
+     "main": "Box with maximum volume",
      "aliases": [
       "open box"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Fence with maximum area",
-     "tier": "broad",
+     "main": "Fence with maximum area",
      "aliases": [
       "fencing"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Minimum cost",
-     "tier": "broad"
+     "main": "Minimum cost",
+     "p": 0.15
     },
     {
-     "name": "Maximum profit",
-     "tier": "broad"
+     "main": "Maximum profit",
+     "p": 0.13
     },
     {
-     "name": "Can with minimum surface area",
-     "tier": "medium",
+     "main": "Can with minimum surface area",
      "aliases": [
       "soda can"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Closest point on a curve",
-     "tier": "medium"
+     "main": "Closest point on a curve",
+     "p": 0.044
     },
     {
-     "name": "Rectangle inscribed in a semicircle",
-     "tier": "medium"
+     "main": "Rectangle inscribed in a semicircle",
+     "p": 0.039
     },
     {
-     "name": "Window problem",
-     "tier": "medium"
+     "main": "Window problem",
+     "p": 0.035
     },
     {
-     "name": "Norman window",
-     "tier": "niche"
+     "main": "Norman window",
+     "p": 0.0025
     },
     {
-     "name": "Shortest path across a river",
-     "tier": "niche"
+     "main": "Shortest path across a river",
+     "p": 0.0022
     },
     {
-     "name": "Light refraction Snell's law",
-     "tier": "niche"
+     "main": "Light refraction Snell's law",
+     "p": 0.0019
     },
     {
-     "name": "Poster with margins",
-     "tier": "niche"
+     "main": "Poster with margins",
+     "p": 0.0016
     },
     {
-     "name": "Cylinder inscribed in a cone",
-     "tier": "niche"
+     "main": "Cylinder inscribed in a cone",
+     "p": 0.0014
     },
     {
-     "name": "Wire cut into a square and circle",
-     "tier": "niche"
+     "main": "Wire cut into a square and circle",
+     "p": 0.0012
     },
     {
-     "name": "Maximum light from a window",
-     "tier": "niche"
+     "main": "Maximum light from a window",
+     "p": 0.0011
     },
     {
-     "name": "Minimum time to a point",
-     "tier": "niche"
+     "main": "Minimum time to a point",
+     "p": 0.00093
     },
     {
-     "name": "Pipeline cost",
-     "tier": "niche"
+     "main": "Pipeline cost",
+     "p": 0.00081
     },
     {
-     "name": "Rain gutter cross-section",
-     "tier": "niche"
+     "main": "Rain gutter cross-section",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -1108,98 +1108,98 @@
    "topic": "Integration",
    "answers": [
     {
-     "name": "Integral",
-     "tier": "broad"
+     "main": "Integral",
+     "p": 0.18
     },
     {
-     "name": "Antiderivative",
-     "tier": "broad"
+     "main": "Antiderivative",
+     "p": 0.15
     },
     {
-     "name": "Area under the curve",
-     "tier": "broad"
+     "main": "Area under the curve",
+     "p": 0.13
     },
     {
-     "name": "Definite integral",
-     "tier": "broad"
+     "main": "Definite integral",
+     "p": 0.11
     },
     {
-     "name": "Indefinite integral",
-     "tier": "broad"
+     "main": "Indefinite integral",
+     "p": 0.096
     },
     {
-     "name": "Constant of integration",
-     "tier": "medium",
+     "main": "Constant of integration",
      "aliases": [
       "+C"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Riemann sum",
-     "tier": "medium"
+     "main": "Riemann sum",
+     "p": 0.038
     },
     {
-     "name": "Limits of integration",
-     "tier": "medium",
+     "main": "Limits of integration",
      "aliases": [
       "bounds"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Integrand",
-     "tier": "medium"
+     "main": "Integrand",
+     "p": 0.03
     },
     {
-     "name": "Accumulation function",
-     "tier": "medium"
+     "main": "Accumulation function",
+     "p": 0.027
     },
     {
-     "name": "Upper limit",
-     "tier": "niche"
+     "main": "Upper limit",
+     "p": 0.0021
     },
     {
-     "name": "Lower limit",
-     "tier": "niche"
+     "main": "Lower limit",
+     "p": 0.0018
     },
     {
-     "name": "Dummy variable",
-     "tier": "niche"
+     "main": "Dummy variable",
+     "p": 0.0016
     },
     {
-     "name": "Net area",
-     "tier": "niche"
+     "main": "Net area",
+     "p": 0.0014
     },
     {
-     "name": "Signed area",
-     "tier": "niche"
+     "main": "Signed area",
+     "p": 0.0012
     },
     {
-     "name": "Improper integral",
-     "tier": "niche"
+     "main": "Improper integral",
+     "p": 0.0011
     },
     {
-     "name": "Integrability",
-     "tier": "niche"
+     "main": "Integrability",
+     "p": 0.00092
     },
     {
-     "name": "Partition",
-     "tier": "niche"
+     "main": "Partition",
+     "p": 0.0008
     },
     {
-     "name": "Lower sum",
-     "tier": "niche"
+     "main": "Lower sum",
+     "p": 0.00069
     },
     {
-     "name": "Upper sum",
-     "tier": "niche"
+     "main": "Upper sum",
+     "p": 0.0006
     },
     {
-     "name": "Antiderivative family",
-     "tier": "niche"
+     "main": "Antiderivative family",
+     "p": 0.00053
     },
     {
-     "name": "Definite integral as a limit of a sum",
-     "tier": "niche"
+     "main": "Definite integral as a limit of a sum",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -1213,92 +1213,92 @@
    "topic": "Integration",
    "answers": [
     {
-     "name": "Left Riemann sum",
-     "tier": "broad",
+     "main": "Left Riemann sum",
      "aliases": [
       "left endpoint"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Right Riemann sum",
-     "tier": "broad",
+     "main": "Right Riemann sum",
      "aliases": [
       "right endpoint"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Midpoint Riemann sum",
-     "tier": "broad",
+     "main": "Midpoint Riemann sum",
      "aliases": [
       "midpoint"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Trapezoidal rule",
-     "tier": "broad",
+     "main": "Trapezoidal rule",
      "aliases": [
       "trapezoids"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Upper sum",
-     "tier": "medium"
+     "main": "Upper sum",
+     "p": 0.05
     },
     {
-     "name": "Lower sum",
-     "tier": "medium"
+     "main": "Lower sum",
+     "p": 0.044
     },
     {
-     "name": "Simpson's rule",
-     "tier": "medium"
+     "main": "Simpson's rule",
+     "p": 0.039
     },
     {
-     "name": "Rectangles",
-     "tier": "medium"
+     "main": "Rectangles",
+     "p": 0.035
     },
     {
-     "name": "Overestimate",
-     "tier": "niche"
+     "main": "Overestimate",
+     "p": 0.0025
     },
     {
-     "name": "Underestimate",
-     "tier": "niche"
+     "main": "Underestimate",
+     "p": 0.0022
     },
     {
-     "name": "Uneven subintervals",
-     "tier": "niche"
+     "main": "Uneven subintervals",
+     "p": 0.0019
     },
     {
-     "name": "Table of values",
-     "tier": "niche"
+     "main": "Table of values",
+     "p": 0.0016
     },
     {
-     "name": "Sigma notation",
-     "tier": "niche"
+     "main": "Sigma notation",
+     "p": 0.0014
     },
     {
-     "name": "Limit of a Riemann sum",
-     "tier": "niche"
+     "main": "Limit of a Riemann sum",
+     "p": 0.0012
     },
     {
-     "name": "Delta x",
-     "tier": "niche"
+     "main": "Delta x",
+     "p": 0.0011
     },
     {
-     "name": "Partition",
-     "tier": "niche"
+     "main": "Partition",
+     "p": 0.00093
     },
     {
-     "name": "Subinterval width",
-     "tier": "niche"
+     "main": "Subinterval width",
+     "p": 0.00081
     },
     {
-     "name": "Error bound",
-     "tier": "niche"
+     "main": "Error bound",
+     "p": 0.00071
     },
     {
-     "name": "Newton-Cotes",
-     "tier": "niche"
+     "main": "Newton-Cotes",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -1312,82 +1312,82 @@
    "topic": "Integration",
    "answers": [
     {
-     "name": "U-substitution",
-     "tier": "broad",
+     "main": "U-substitution",
      "aliases": [
       "substitution"
-     ]
+     ],
+     "p": 0.24
     },
     {
-     "name": "Integration by parts",
-     "tier": "broad"
+     "main": "Integration by parts",
+     "p": 0.21
     },
     {
-     "name": "Power rule for integrals",
-     "tier": "broad"
+     "main": "Power rule for integrals",
+     "p": 0.18
     },
     {
-     "name": "Partial fractions",
-     "tier": "medium"
+     "main": "Partial fractions",
+     "p": 0.059
     },
     {
-     "name": "Trigonometric substitution",
-     "tier": "medium",
+     "main": "Trigonometric substitution",
      "aliases": [
       "trig substitution"
-     ]
+     ],
+     "p": 0.052
     },
     {
-     "name": "Long division",
-     "tier": "medium"
+     "main": "Long division",
+     "p": 0.046
     },
     {
-     "name": "Completing the square",
-     "tier": "medium"
+     "main": "Completing the square",
+     "p": 0.041
     },
     {
-     "name": "Tabular integration",
-     "tier": "niche"
+     "main": "Tabular integration",
+     "p": 0.0029
     },
     {
-     "name": "Trig identities",
-     "tier": "niche"
+     "main": "Trig identities",
+     "p": 0.0025
     },
     {
-     "name": "Reverse chain rule",
-     "tier": "niche"
+     "main": "Reverse chain rule",
+     "p": 0.0022
     },
     {
-     "name": "LIATE",
-     "tier": "niche"
+     "main": "LIATE",
+     "p": 0.0019
     },
     {
-     "name": "Improper integral limits",
-     "tier": "niche"
+     "main": "Improper integral limits",
+     "p": 0.0017
     },
     {
-     "name": "Integration by recognition",
-     "tier": "niche"
+     "main": "Integration by recognition",
+     "p": 0.0015
     },
     {
-     "name": "Reduction formula",
-     "tier": "niche"
+     "main": "Reduction formula",
+     "p": 0.0013
     },
     {
-     "name": "Weierstrass substitution",
-     "tier": "niche"
+     "main": "Weierstrass substitution",
+     "p": 0.0011
     },
     {
-     "name": "Integration of inverse trig",
-     "tier": "niche"
+     "main": "Integration of inverse trig",
+     "p": 0.00096
     },
     {
-     "name": "Half-angle identities",
-     "tier": "niche"
+     "main": "Half-angle identities",
+     "p": 0.00084
     },
     {
-     "name": "Symmetry of odd functions",
-     "tier": "niche"
+     "main": "Symmetry of odd functions",
+     "p": 0.00073
     }
    ],
    "decoys": [
@@ -1401,97 +1401,97 @@
    "topic": "Applications of Integrals",
    "answers": [
     {
-     "name": "Area between curves",
-     "tier": "broad"
+     "main": "Area between curves",
+     "p": 0.18
     },
     {
-     "name": "Volume",
-     "tier": "broad"
+     "main": "Volume",
+     "p": 0.15
     },
     {
-     "name": "Displacement",
-     "tier": "broad"
+     "main": "Displacement",
+     "p": 0.13
     },
     {
-     "name": "Total distance",
-     "tier": "broad"
+     "main": "Total distance",
+     "p": 0.11
     },
     {
-     "name": "Average value",
-     "tier": "broad"
+     "main": "Average value",
+     "p": 0.096
     },
     {
-     "name": "Volume by disks",
-     "tier": "medium",
+     "main": "Volume by disks",
      "aliases": [
       "disk method"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Volume by washers",
-     "tier": "medium",
+     "main": "Volume by washers",
      "aliases": [
       "washer method"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Volume by shells",
-     "tier": "medium",
+     "main": "Volume by shells",
      "aliases": [
       "shell method"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Accumulation",
-     "tier": "medium"
+     "main": "Accumulation",
+     "p": 0.03
     },
     {
-     "name": "Arc length",
-     "tier": "medium"
+     "main": "Arc length",
+     "p": 0.027
     },
     {
-     "name": "Volume with known cross sections",
-     "tier": "niche"
+     "main": "Volume with known cross sections",
+     "p": 0.0021
     },
     {
-     "name": "Surface area of revolution",
-     "tier": "niche"
+     "main": "Surface area of revolution",
+     "p": 0.0018
     },
     {
-     "name": "Work",
-     "tier": "niche"
+     "main": "Work",
+     "p": 0.0016
     },
     {
-     "name": "Fluid force",
-     "tier": "niche"
+     "main": "Fluid force",
+     "p": 0.0014
     },
     {
-     "name": "Center of mass",
-     "tier": "niche"
+     "main": "Center of mass",
+     "p": 0.0012
     },
     {
-     "name": "Total change",
-     "tier": "niche"
+     "main": "Total change",
+     "p": 0.0011
     },
     {
-     "name": "Net change theorem",
-     "tier": "niche"
+     "main": "Net change theorem",
+     "p": 0.00092
     },
     {
-     "name": "Probability density",
-     "tier": "niche"
+     "main": "Probability density",
+     "p": 0.0008
     },
     {
-     "name": "Consumer surplus",
-     "tier": "niche"
+     "main": "Consumer surplus",
+     "p": 0.00069
     },
     {
-     "name": "Population from a growth rate",
-     "tier": "niche"
+     "main": "Population from a growth rate",
+     "p": 0.0006
     },
     {
-     "name": "Rate in minus rate out",
-     "tier": "niche"
+     "main": "Rate in minus rate out",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -1505,68 +1505,68 @@
    "topic": "Applications of Integrals",
    "answers": [
     {
-     "name": "Square",
-     "tier": "broad"
+     "main": "Square",
+     "p": 0.21
     },
     {
-     "name": "Rectangle",
-     "tier": "broad"
+     "main": "Rectangle",
+     "p": 0.18
     },
     {
-     "name": "Semicircle",
-     "tier": "broad"
+     "main": "Semicircle",
+     "p": 0.15
     },
     {
-     "name": "Triangle",
-     "tier": "broad"
+     "main": "Triangle",
+     "p": 0.13
     },
     {
-     "name": "Equilateral triangle",
-     "tier": "medium"
+     "main": "Equilateral triangle",
+     "p": 0.05
     },
     {
-     "name": "Isosceles right triangle",
-     "tier": "medium"
+     "main": "Isosceles right triangle",
+     "p": 0.044
     },
     {
-     "name": "Right triangle",
-     "tier": "medium"
+     "main": "Right triangle",
+     "p": 0.039
     },
     {
-     "name": "Circle",
-     "tier": "medium"
+     "main": "Circle",
+     "p": 0.035
     },
     {
-     "name": "Isosceles right triangle with leg on base",
-     "tier": "niche"
+     "main": "Isosceles right triangle with leg on base",
+     "p": 0.0025
     },
     {
-     "name": "Isosceles right triangle with hypotenuse on base",
-     "tier": "niche"
+     "main": "Isosceles right triangle with hypotenuse on base",
+     "p": 0.0022
     },
     {
-     "name": "Quarter circle",
-     "tier": "niche"
+     "main": "Quarter circle",
+     "p": 0.0019
     },
     {
-     "name": "Trapezoid",
-     "tier": "niche"
+     "main": "Trapezoid",
+     "p": 0.0016
     },
     {
-     "name": "Rectangle with height twice base",
-     "tier": "niche"
+     "main": "Rectangle with height twice base",
+     "p": 0.0014
     },
     {
-     "name": "Regular hexagon",
-     "tier": "niche"
+     "main": "Regular hexagon",
+     "p": 0.0012
     },
     {
-     "name": "Half-ellipse",
-     "tier": "niche"
+     "main": "Half-ellipse",
+     "p": 0.0011
     },
     {
-     "name": "Semi-annulus",
-     "tier": "niche"
+     "main": "Semi-annulus",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -1580,68 +1580,68 @@
    "topic": "Integration",
    "answers": [
     {
-     "name": "Derivative of an integral is the integrand",
-     "tier": "broad"
+     "main": "Derivative of an integral is the integrand",
+     "p": 0.21
     },
     {
-     "name": "Integral of a rate gives net change",
-     "tier": "broad"
+     "main": "Integral of a rate gives net change",
+     "p": 0.18
     },
     {
-     "name": "F(b) - F(a)",
-     "tier": "broad"
+     "main": "F(b) - F(a)",
+     "p": 0.15
     },
     {
-     "name": "Antiderivative",
-     "tier": "broad"
+     "main": "Antiderivative",
+     "p": 0.13
     },
     {
-     "name": "Accumulation function",
-     "tier": "medium"
+     "main": "Accumulation function",
+     "p": 0.05
     },
     {
-     "name": "d/dx of integral from a to x of f(t) dt = f(x)",
-     "tier": "medium"
+     "main": "d/dx of integral from a to x of f(t) dt = f(x)",
+     "p": 0.044
     },
     {
-     "name": "Chain rule with variable upper limit",
-     "tier": "medium"
+     "main": "Chain rule with variable upper limit",
+     "p": 0.039
     },
     {
-     "name": "Net change theorem",
-     "tier": "medium"
+     "main": "Net change theorem",
+     "p": 0.035
     },
     {
-     "name": "Connects differentiation and integration",
-     "tier": "niche"
+     "main": "Connects differentiation and integration",
+     "p": 0.0025
     },
     {
-     "name": "Variable bounds on both ends",
-     "tier": "niche"
+     "main": "Variable bounds on both ends",
+     "p": 0.0022
     },
     {
-     "name": "Integral from a to a is zero",
-     "tier": "niche"
+     "main": "Integral from a to a is zero",
+     "p": 0.0019
     },
     {
-     "name": "Reversing limits changes sign",
-     "tier": "niche"
+     "main": "Reversing limits changes sign",
+     "p": 0.0016
     },
     {
-     "name": "Graph of f gives behavior of F",
-     "tier": "niche"
+     "main": "Graph of f gives behavior of F",
+     "p": 0.0014
     },
     {
-     "name": "Second FTC",
-     "tier": "niche"
+     "main": "Second FTC",
+     "p": 0.0012
     },
     {
-     "name": "Evaluation theorem",
-     "tier": "niche"
+     "main": "Evaluation theorem",
+     "p": 0.0011
     },
     {
-     "name": "Existence of antiderivatives for continuous functions",
-     "tier": "niche"
+     "main": "Existence of antiderivatives for continuous functions",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -1655,64 +1655,64 @@
    "topic": "Integration",
    "answers": [
     {
-     "name": "Additivity",
-     "tier": "broad"
+     "main": "Additivity",
+     "p": 0.21
     },
     {
-     "name": "Reversing limits changes the sign",
-     "tier": "broad"
+     "main": "Reversing limits changes the sign",
+     "p": 0.18
     },
     {
-     "name": "Integral from a to a is zero",
-     "tier": "broad"
+     "main": "Integral from a to a is zero",
+     "p": 0.15
     },
     {
-     "name": "Constant multiple",
-     "tier": "broad"
+     "main": "Constant multiple",
+     "p": 0.13
     },
     {
-     "name": "Sum rule",
-     "tier": "medium"
+     "main": "Sum rule",
+     "p": 0.05
     },
     {
-     "name": "Odd function integral over symmetric interval is zero",
-     "tier": "medium"
+     "main": "Odd function integral over symmetric interval is zero",
+     "p": 0.044
     },
     {
-     "name": "Even function symmetry doubles",
-     "tier": "medium"
+     "main": "Even function symmetry doubles",
+     "p": 0.039
     },
     {
-     "name": "Comparison property",
-     "tier": "medium"
+     "main": "Comparison property",
+     "p": 0.035
     },
     {
-     "name": "Integral of f + g",
-     "tier": "niche"
+     "main": "Integral of f + g",
+     "p": 0.0025
     },
     {
-     "name": "Integral splits at an interior point",
-     "tier": "niche"
+     "main": "Integral splits at an interior point",
+     "p": 0.0022
     },
     {
-     "name": "Bounding an integral by max and min",
-     "tier": "niche"
+     "main": "Bounding an integral by max and min",
+     "p": 0.0019
     },
     {
-     "name": "Linearity",
-     "tier": "niche"
+     "main": "Linearity",
+     "p": 0.0016
     },
     {
-     "name": "Translation invariance",
-     "tier": "niche"
+     "main": "Translation invariance",
+     "p": 0.0014
     },
     {
-     "name": "Integral of absolute value for total distance",
-     "tier": "niche"
+     "main": "Integral of absolute value for total distance",
+     "p": 0.0012
     },
     {
-     "name": "Integral of a constant is c(b - a)",
-     "tier": "niche"
+     "main": "Integral of a constant is c(b - a)",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -1726,84 +1726,84 @@
    "topic": "Differential Equations",
    "answers": [
     {
-     "name": "Separable",
-     "tier": "broad"
+     "main": "Separable",
+     "p": 0.2
     },
     {
-     "name": "Slope field",
-     "tier": "broad"
+     "main": "Slope field",
+     "p": 0.17
     },
     {
-     "name": "Exponential growth",
-     "tier": "broad"
+     "main": "Exponential growth",
+     "p": 0.15
     },
     {
-     "name": "Exponential decay",
-     "tier": "broad"
+     "main": "Exponential decay",
+     "p": 0.13
     },
     {
-     "name": "Initial condition",
-     "tier": "medium"
+     "main": "Initial condition",
+     "p": 0.048
     },
     {
-     "name": "General solution",
-     "tier": "medium"
+     "main": "General solution",
+     "p": 0.043
     },
     {
-     "name": "Particular solution",
-     "tier": "medium"
+     "main": "Particular solution",
+     "p": 0.038
     },
     {
-     "name": "Separation of variables",
-     "tier": "medium"
+     "main": "Separation of variables",
+     "p": 0.034
     },
     {
-     "name": "Euler's method",
-     "tier": "medium"
+     "main": "Euler's method",
+     "p": 0.03
     },
     {
-     "name": "Logistic growth",
-     "tier": "niche"
+     "main": "Logistic growth",
+     "p": 0.0024
     },
     {
-     "name": "Carrying capacity",
-     "tier": "niche"
+     "main": "Carrying capacity",
+     "p": 0.0021
     },
     {
-     "name": "Newton's law of cooling",
-     "tier": "niche"
+     "main": "Newton's law of cooling",
+     "p": 0.0018
     },
     {
-     "name": "First-order linear",
-     "tier": "niche"
+     "main": "First-order linear",
+     "p": 0.0016
     },
     {
-     "name": "Integrating factor",
-     "tier": "niche"
+     "main": "Integrating factor",
+     "p": 0.0014
     },
     {
-     "name": "Homogeneous",
-     "tier": "niche"
+     "main": "Homogeneous",
+     "p": 0.0012
     },
     {
-     "name": "Second-order",
-     "tier": "niche"
+     "main": "Second-order",
+     "p": 0.001
     },
     {
-     "name": "Equilibrium solution",
-     "tier": "niche"
+     "main": "Equilibrium solution",
+     "p": 0.0009
     },
     {
-     "name": "dy/dt = ky",
-     "tier": "niche"
+     "main": "dy/dt = ky",
+     "p": 0.00078
     },
     {
-     "name": "Implicit solution",
-     "tier": "niche"
+     "main": "Implicit solution",
+     "p": 0.00068
     },
     {
-     "name": "Direction field",
-     "tier": "niche"
+     "main": "Direction field",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -1817,68 +1817,68 @@
    "topic": "Differential Equations",
    "answers": [
     {
-     "name": "Carrying capacity",
-     "tier": "broad"
+     "main": "Carrying capacity",
+     "p": 0.21
     },
     {
-     "name": "S-shaped curve",
-     "tier": "broad"
+     "main": "S-shaped curve",
+     "p": 0.18
     },
     {
-     "name": "Growth slows down",
-     "tier": "broad"
+     "main": "Growth slows down",
+     "p": 0.15
     },
     {
-     "name": "Population",
-     "tier": "broad"
+     "main": "Population",
+     "p": 0.13
     },
     {
-     "name": "dP/dt = kP(1 - P/L)",
-     "tier": "medium"
+     "main": "dP/dt = kP(1 - P/L)",
+     "p": 0.05
     },
     {
-     "name": "Fastest growth at half the carrying capacity",
-     "tier": "medium"
+     "main": "Fastest growth at half the carrying capacity",
+     "p": 0.044
     },
     {
-     "name": "Inflection point at L/2",
-     "tier": "medium"
+     "main": "Inflection point at L/2",
+     "p": 0.039
     },
     {
-     "name": "Limiting value",
-     "tier": "medium"
+     "main": "Limiting value",
+     "p": 0.035
     },
     {
-     "name": "Equilibrium solutions P = 0 and P = L",
-     "tier": "niche"
+     "main": "Equilibrium solutions P = 0 and P = L",
+     "p": 0.0025
     },
     {
-     "name": "Stable equilibrium",
-     "tier": "niche"
+     "main": "Stable equilibrium",
+     "p": 0.0022
     },
     {
-     "name": "Unstable equilibrium",
-     "tier": "niche"
+     "main": "Unstable equilibrium",
+     "p": 0.0019
     },
     {
-     "name": "Logistic function",
-     "tier": "niche"
+     "main": "Logistic function",
+     "p": 0.0016
     },
     {
-     "name": "Sigmoid",
-     "tier": "niche"
+     "main": "Sigmoid",
+     "p": 0.0014
     },
     {
-     "name": "Verhulst",
-     "tier": "niche"
+     "main": "Verhulst",
+     "p": 0.0012
     },
     {
-     "name": "Approaches L as t goes to infinity",
-     "tier": "niche"
+     "main": "Approaches L as t goes to infinity",
+     "p": 0.0011
     },
     {
-     "name": "Relative growth rate decreases",
-     "tier": "niche"
+     "main": "Relative growth rate decreases",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -1892,72 +1892,72 @@
    "topic": "Differential Equations",
    "answers": [
     {
-     "name": "Slope",
-     "tier": "broad"
+     "main": "Slope",
+     "p": 0.21
     },
     {
-     "name": "Line segments",
-     "tier": "broad"
+     "main": "Line segments",
+     "p": 0.18
     },
     {
-     "name": "Solution curve",
-     "tier": "broad"
+     "main": "Solution curve",
+     "p": 0.15
     },
     {
-     "name": "Initial condition",
-     "tier": "broad"
+     "main": "Initial condition",
+     "p": 0.13
     },
     {
-     "name": "Equilibrium solution",
-     "tier": "medium"
+     "main": "Equilibrium solution",
+     "p": 0.05
     },
     {
-     "name": "Horizontal segments",
-     "tier": "medium"
+     "main": "Horizontal segments",
+     "p": 0.044
     },
     {
-     "name": "Direction field",
-     "tier": "medium"
+     "main": "Direction field",
+     "p": 0.039
     },
     {
-     "name": "Isocline",
-     "tier": "medium"
+     "main": "Isocline",
+     "p": 0.035
     },
     {
-     "name": "Slopes depend only on y",
-     "tier": "niche"
+     "main": "Slopes depend only on y",
+     "p": 0.0025
     },
     {
-     "name": "Slopes depend only on x",
-     "tier": "niche"
+     "main": "Slopes depend only on x",
+     "p": 0.0022
     },
     {
-     "name": "Slopes depend on x and y",
-     "tier": "niche"
+     "main": "Slopes depend on x and y",
+     "p": 0.0019
     },
     {
-     "name": "Stable equilibrium",
-     "tier": "niche"
+     "main": "Stable equilibrium",
+     "p": 0.0016
     },
     {
-     "name": "Unstable equilibrium",
-     "tier": "niche"
+     "main": "Unstable equilibrium",
+     "p": 0.0014
     },
     {
-     "name": "Concavity from the field",
-     "tier": "niche"
+     "main": "Concavity from the field",
+     "p": 0.0012
     },
     {
-     "name": "Matching a DE to a field",
-     "tier": "niche"
+     "main": "Matching a DE to a field",
+     "p": 0.0011
     },
     {
-     "name": "Sketching a particular solution",
-     "tier": "niche"
+     "main": "Sketching a particular solution",
+     "p": 0.00094
     },
     {
-     "name": "Vertical segments where undefined",
-     "tier": "niche"
+     "main": "Vertical segments where undefined",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -1971,80 +1971,80 @@
    "topic": "Applications of Derivatives",
    "answers": [
     {
-     "name": "Position",
-     "tier": "broad"
+     "main": "Position",
+     "p": 0.18
     },
     {
-     "name": "Velocity",
-     "tier": "broad"
+     "main": "Velocity",
+     "p": 0.15
     },
     {
-     "name": "Acceleration",
-     "tier": "broad"
+     "main": "Acceleration",
+     "p": 0.13
     },
     {
-     "name": "Speed",
-     "tier": "broad"
+     "main": "Speed",
+     "p": 0.11
     },
     {
-     "name": "Displacement",
-     "tier": "broad"
+     "main": "Displacement",
+     "p": 0.097
     },
     {
-     "name": "Total distance traveled",
-     "tier": "medium"
+     "main": "Total distance traveled",
+     "p": 0.042
     },
     {
-     "name": "At rest",
-     "tier": "medium"
+     "main": "At rest",
+     "p": 0.038
     },
     {
-     "name": "Changes direction",
-     "tier": "medium"
+     "main": "Changes direction",
+     "p": 0.034
     },
     {
-     "name": "Speeding up",
-     "tier": "medium"
+     "main": "Speeding up",
+     "p": 0.03
     },
     {
-     "name": "Slowing down",
-     "tier": "medium"
+     "main": "Slowing down",
+     "p": 0.027
     },
     {
-     "name": "Speed increasing when velocity and acceleration have the same sign",
-     "tier": "niche"
+     "main": "Speed increasing when velocity and acceleration have the same sign",
+     "p": 0.0021
     },
     {
-     "name": "Average velocity",
-     "tier": "niche"
+     "main": "Average velocity",
+     "p": 0.0018
     },
     {
-     "name": "Instantaneous velocity",
-     "tier": "niche"
+     "main": "Instantaneous velocity",
+     "p": 0.0016
     },
     {
-     "name": "Particle motion",
-     "tier": "niche"
+     "main": "Particle motion",
+     "p": 0.0014
     },
     {
-     "name": "Jerk",
-     "tier": "niche"
+     "main": "Jerk",
+     "p": 0.0012
     },
     {
-     "name": "Integral of absolute velocity",
-     "tier": "niche"
+     "main": "Integral of absolute velocity",
+     "p": 0.0011
     },
     {
-     "name": "Net change in position",
-     "tier": "niche"
+     "main": "Net change in position",
+     "p": 0.00092
     },
     {
-     "name": "Velocity is the derivative of position",
-     "tier": "niche"
+     "main": "Velocity is the derivative of position",
+     "p": 0.0008
     },
     {
-     "name": "Acceleration is the derivative of velocity",
-     "tier": "niche"
+     "main": "Acceleration is the derivative of velocity",
+     "p": 0.0007
     }
    ],
    "decoys": [
@@ -2058,88 +2058,88 @@
    "topic": "Functions",
    "answers": [
     {
-     "name": "Polynomial",
-     "tier": "broad"
+     "main": "Polynomial",
+     "p": 0.18
     },
     {
-     "name": "Exponential",
-     "tier": "broad"
+     "main": "Exponential",
+     "p": 0.15
     },
     {
-     "name": "Logarithmic",
-     "tier": "broad"
+     "main": "Logarithmic",
+     "p": 0.13
     },
     {
-     "name": "Trigonometric",
-     "tier": "broad"
+     "main": "Trigonometric",
+     "p": 0.11
     },
     {
-     "name": "Rational",
-     "tier": "broad"
+     "main": "Rational",
+     "p": 0.096
     },
     {
-     "name": "Inverse trigonometric",
-     "tier": "medium"
+     "main": "Inverse trigonometric",
+     "p": 0.042
     },
     {
-     "name": "Piecewise",
-     "tier": "medium"
+     "main": "Piecewise",
+     "p": 0.038
     },
     {
-     "name": "Absolute value",
-     "tier": "medium"
+     "main": "Absolute value",
+     "p": 0.034
     },
     {
-     "name": "Radical",
-     "tier": "medium"
+     "main": "Radical",
+     "p": 0.03
     },
     {
-     "name": "Power function",
-     "tier": "medium"
+     "main": "Power function",
+     "p": 0.027
     },
     {
-     "name": "Hyperbolic functions",
-     "tier": "niche"
+     "main": "Hyperbolic functions",
+     "p": 0.0021
     },
     {
-     "name": "Parametric",
-     "tier": "niche"
+     "main": "Parametric",
+     "p": 0.0018
     },
     {
-     "name": "Polar",
-     "tier": "niche"
+     "main": "Polar",
+     "p": 0.0016
     },
     {
-     "name": "Vector-valued",
-     "tier": "niche"
+     "main": "Vector-valued",
+     "p": 0.0014
     },
     {
-     "name": "Logistic",
-     "tier": "niche"
+     "main": "Logistic",
+     "p": 0.0012
     },
     {
-     "name": "Step function",
-     "tier": "niche"
+     "main": "Step function",
+     "p": 0.0011
     },
     {
-     "name": "Greatest integer function",
-     "tier": "niche"
+     "main": "Greatest integer function",
+     "p": 0.00092
     },
     {
-     "name": "Gaussian",
-     "tier": "niche"
+     "main": "Gaussian",
+     "p": 0.0008
     },
     {
-     "name": "Implicit function",
-     "tier": "niche"
+     "main": "Implicit function",
+     "p": 0.00069
     },
     {
-     "name": "Composite function",
-     "tier": "niche"
+     "main": "Composite function",
+     "p": 0.0006
     },
     {
-     "name": "Inverse function",
-     "tier": "niche"
+     "main": "Inverse function",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -2153,79 +2153,79 @@
    "topic": "Series",
    "answers": [
     {
-     "name": "Ratio test",
-     "tier": "broad"
+     "main": "Ratio test",
+     "p": 0.2
     },
     {
-     "name": "Comparison test",
-     "tier": "broad"
+     "main": "Comparison test",
+     "p": 0.17
     },
     {
-     "name": "Integral test",
-     "tier": "broad"
+     "main": "Integral test",
+     "p": 0.15
     },
     {
-     "name": "nth term test",
-     "tier": "broad",
+     "main": "nth term test",
      "aliases": [
       "divergence test"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Limit comparison test",
-     "tier": "medium"
+     "main": "Limit comparison test",
+     "p": 0.048
     },
     {
-     "name": "Alternating series test",
-     "tier": "medium"
+     "main": "Alternating series test",
+     "p": 0.043
     },
     {
-     "name": "Root test",
-     "tier": "medium"
+     "main": "Root test",
+     "p": 0.038
     },
     {
-     "name": "Geometric series test",
-     "tier": "medium"
+     "main": "Geometric series test",
+     "p": 0.034
     },
     {
-     "name": "p-series test",
-     "tier": "medium"
+     "main": "p-series test",
+     "p": 0.03
     },
     {
-     "name": "Direct comparison test",
-     "tier": "niche"
+     "main": "Direct comparison test",
+     "p": 0.0024
     },
     {
-     "name": "Absolute convergence test",
-     "tier": "niche"
+     "main": "Absolute convergence test",
+     "p": 0.0021
     },
     {
-     "name": "Telescoping series",
-     "tier": "niche"
+     "main": "Telescoping series",
+     "p": 0.0018
     },
     {
-     "name": "Raabe's test",
-     "tier": "niche"
+     "main": "Raabe's test",
+     "p": 0.0016
     },
     {
-     "name": "Dirichlet test",
-     "tier": "niche"
+     "main": "Dirichlet test",
+     "p": 0.0014
     },
     {
-     "name": "Cauchy condensation test",
-     "tier": "niche"
+     "main": "Cauchy condensation test",
+     "p": 0.0012
     },
     {
-     "name": "Abel's test",
-     "tier": "niche"
+     "main": "Abel's test",
+     "p": 0.001
     },
     {
-     "name": "Leibniz test",
-     "tier": "niche"
+     "main": "Leibniz test",
+     "p": 0.0009
     },
     {
-     "name": "Conditional convergence",
-     "tier": "niche"
+     "main": "Conditional convergence",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -2239,84 +2239,84 @@
    "topic": "Series",
    "answers": [
     {
-     "name": "Geometric series",
-     "tier": "broad"
+     "main": "Geometric series",
+     "p": 0.2
     },
     {
-     "name": "Harmonic series",
-     "tier": "broad"
+     "main": "Harmonic series",
+     "p": 0.17
     },
     {
-     "name": "Taylor series",
-     "tier": "broad"
+     "main": "Taylor series",
+     "p": 0.15
     },
     {
-     "name": "Power series",
-     "tier": "broad"
+     "main": "Power series",
+     "p": 0.13
     },
     {
-     "name": "Maclaurin series",
-     "tier": "medium"
+     "main": "Maclaurin series",
+     "p": 0.048
     },
     {
-     "name": "p-series",
-     "tier": "medium"
+     "main": "p-series",
+     "p": 0.043
     },
     {
-     "name": "Alternating series",
-     "tier": "medium"
+     "main": "Alternating series",
+     "p": 0.038
     },
     {
-     "name": "Telescoping series",
-     "tier": "medium"
+     "main": "Telescoping series",
+     "p": 0.034
     },
     {
-     "name": "Alternating harmonic series",
-     "tier": "medium"
+     "main": "Alternating harmonic series",
+     "p": 0.03
     },
     {
-     "name": "Fourier series",
-     "tier": "niche"
+     "main": "Fourier series",
+     "p": 0.0024
     },
     {
-     "name": "Binomial series",
-     "tier": "niche"
+     "main": "Binomial series",
+     "p": 0.0021
     },
     {
-     "name": "Basel problem",
-     "tier": "niche"
+     "main": "Basel problem",
+     "p": 0.0018
     },
     {
-     "name": "Grandi's series",
-     "tier": "niche"
+     "main": "Grandi's series",
+     "p": 0.0016
     },
     {
-     "name": "Leibniz series for pi",
-     "tier": "niche"
+     "main": "Leibniz series for pi",
+     "p": 0.0014
     },
     {
-     "name": "Exponential series",
-     "tier": "niche"
+     "main": "Exponential series",
+     "p": 0.0012
     },
     {
-     "name": "Laurent series",
-     "tier": "niche"
+     "main": "Laurent series",
+     "p": 0.001
     },
     {
-     "name": "Riemann zeta function",
-     "tier": "niche"
+     "main": "Riemann zeta function",
+     "p": 0.0009
     },
     {
-     "name": "Hypergeometric series",
-     "tier": "niche"
+     "main": "Hypergeometric series",
+     "p": 0.00078
     },
     {
-     "name": "Conditionally convergent series",
-     "tier": "niche"
+     "main": "Conditionally convergent series",
+     "p": 0.00068
     },
     {
-     "name": "Absolutely convergent series",
-     "tier": "niche"
+     "main": "Absolutely convergent series",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -2330,80 +2330,80 @@
    "topic": "Series",
    "answers": [
     {
-     "name": "e^x",
-     "tier": "broad"
+     "main": "e^x",
+     "p": 0.21
     },
     {
-     "name": "sin x",
-     "tier": "broad"
+     "main": "sin x",
+     "p": 0.18
     },
     {
-     "name": "cos x",
-     "tier": "broad"
+     "main": "cos x",
+     "p": 0.15
     },
     {
-     "name": "1/(1 - x)",
-     "tier": "broad"
+     "main": "1/(1 - x)",
+     "p": 0.13
     },
     {
-     "name": "ln(1 + x)",
-     "tier": "medium"
+     "main": "ln(1 + x)",
+     "p": 0.05
     },
     {
-     "name": "arctan x",
-     "tier": "medium"
+     "main": "arctan x",
+     "p": 0.044
     },
     {
-     "name": "1 over 1 plus x",
-     "tier": "medium"
+     "main": "1 over 1 plus x",
+     "p": 0.039
     },
     {
-     "name": "e to the negative x",
-     "tier": "medium"
+     "main": "e to the negative x",
+     "p": 0.035
     },
     {
-     "name": "sinh x",
-     "tier": "niche"
+     "main": "sinh x",
+     "p": 0.0025
     },
     {
-     "name": "cosh x",
-     "tier": "niche"
+     "main": "cosh x",
+     "p": 0.0022
     },
     {
-     "name": "(1 + x)^k",
-     "tier": "niche"
+     "main": "(1 + x)^k",
+     "p": 0.0019
     },
     {
-     "name": "e^(x^2)",
-     "tier": "niche"
+     "main": "e^(x^2)",
+     "p": 0.0016
     },
     {
-     "name": "sin(x^2)",
-     "tier": "niche"
+     "main": "sin(x^2)",
+     "p": 0.0014
     },
     {
-     "name": "x e^x",
-     "tier": "niche"
+     "main": "x e^x",
+     "p": 0.0012
     },
     {
-     "name": "ln of 1 minus x",
-     "tier": "niche"
+     "main": "ln of 1 minus x",
+     "p": 0.0011
     },
     {
-     "name": "1/(1 + x^2)",
-     "tier": "niche"
+     "main": "1/(1 + x^2)",
+     "p": 0.00093
     },
     {
-     "name": "tan x",
-     "tier": "niche"
+     "main": "tan x",
+     "p": 0.00081
     },
     {
-     "name": "sec x",
-     "tier": "niche"
+     "main": "sec x",
+     "p": 0.00071
     },
     {
-     "name": "arcsin x",
-     "tier": "niche"
+     "main": "arcsin x",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -2417,76 +2417,76 @@
    "topic": "Series",
    "answers": [
     {
-     "name": "Radius of convergence",
-     "tier": "broad"
+     "main": "Radius of convergence",
+     "p": 0.2
     },
     {
-     "name": "Interval of convergence",
-     "tier": "broad"
+     "main": "Interval of convergence",
+     "p": 0.17
     },
     {
-     "name": "Taylor polynomial",
-     "tier": "broad"
+     "main": "Taylor polynomial",
+     "p": 0.15
     },
     {
-     "name": "Center",
-     "tier": "broad"
+     "main": "Center",
+     "p": 0.13
     },
     {
-     "name": "Error bound",
-     "tier": "medium"
+     "main": "Error bound",
+     "p": 0.048
     },
     {
-     "name": "Lagrange error bound",
-     "tier": "medium"
+     "main": "Lagrange error bound",
+     "p": 0.043
     },
     {
-     "name": "Alternating series error bound",
-     "tier": "medium"
+     "main": "Alternating series error bound",
+     "p": 0.038
     },
     {
-     "name": "Degree",
-     "tier": "medium"
+     "main": "Degree",
+     "p": 0.034
     },
     {
-     "name": "Coefficient",
-     "tier": "medium"
+     "main": "Coefficient",
+     "p": 0.03
     },
     {
-     "name": "Endpoints of the interval",
-     "tier": "niche"
+     "main": "Endpoints of the interval",
+     "p": 0.0024
     },
     {
-     "name": "Term-by-term differentiation",
-     "tier": "niche"
+     "main": "Term-by-term differentiation",
+     "p": 0.0021
     },
     {
-     "name": "Term-by-term integration",
-     "tier": "niche"
+     "main": "Term-by-term integration",
+     "p": 0.0018
     },
     {
-     "name": "Remainder",
-     "tier": "niche"
+     "main": "Remainder",
+     "p": 0.0016
     },
     {
-     "name": "Taylor's theorem",
-     "tier": "niche"
+     "main": "Taylor's theorem",
+     "p": 0.0014
     },
     {
-     "name": "Approximation",
-     "tier": "niche"
+     "main": "Approximation",
+     "p": 0.0012
     },
     {
-     "name": "nth derivative over n factorial",
-     "tier": "niche"
+     "main": "nth derivative over n factorial",
+     "p": 0.001
     },
     {
-     "name": "Maclaurin polynomial",
-     "tier": "niche"
+     "main": "Maclaurin polynomial",
+     "p": 0.0009
     },
     {
-     "name": "Ratio test for radius",
-     "tier": "niche"
+     "main": "Ratio test for radius",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -2500,87 +2500,87 @@
    "topic": "Parametric and Polar",
    "answers": [
     {
-     "name": "Parametric equations",
-     "tier": "broad"
+     "main": "Parametric equations",
+     "p": 0.2
     },
     {
-     "name": "Polar coordinates",
-     "tier": "broad"
+     "main": "Polar coordinates",
+     "p": 0.17
     },
     {
-     "name": "Vectors",
-     "tier": "broad"
+     "main": "Vectors",
+     "p": 0.15
     },
     {
-     "name": "Arc length",
-     "tier": "broad"
+     "main": "Arc length",
+     "p": 0.13
     },
     {
-     "name": "dy/dx for parametric curves",
-     "tier": "medium"
+     "main": "dy/dx for parametric curves",
+     "p": 0.048
     },
     {
-     "name": "Polar area",
-     "tier": "medium"
+     "main": "Polar area",
+     "p": 0.043
     },
     {
-     "name": "Velocity vector",
-     "tier": "medium"
+     "main": "Velocity vector",
+     "p": 0.038
     },
     {
-     "name": "Speed",
-     "tier": "medium"
+     "main": "Speed",
+     "p": 0.034
     },
     {
-     "name": "Position vector",
-     "tier": "medium"
+     "main": "Position vector",
+     "p": 0.03
     },
     {
-     "name": "Second derivative of parametric",
-     "tier": "niche"
+     "main": "Second derivative of parametric",
+     "p": 0.0024
     },
     {
-     "name": "Area inside a polar curve",
-     "tier": "niche"
+     "main": "Area inside a polar curve",
+     "p": 0.0021
     },
     {
-     "name": "Area between polar curves",
-     "tier": "niche"
+     "main": "Area between polar curves",
+     "p": 0.0018
     },
     {
-     "name": "Tangent to a polar curve",
-     "tier": "niche"
+     "main": "Tangent to a polar curve",
+     "p": 0.0016
     },
     {
-     "name": "Acceleration vector",
-     "tier": "niche"
+     "main": "Acceleration vector",
+     "p": 0.0014
     },
     {
-     "name": "Magnitude of velocity",
-     "tier": "niche"
+     "main": "Magnitude of velocity",
+     "p": 0.0012
     },
     {
-     "name": "Cardioid",
-     "tier": "niche"
+     "main": "Cardioid",
+     "p": 0.001
     },
     {
-     "name": "Rose curve",
-     "tier": "niche"
+     "main": "Rose curve",
+     "p": 0.0009
     },
     {
-     "name": "Limaçon",
-     "tier": "niche",
+     "main": "Limaçon",
      "aliases": [
       "limacon"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Lemniscate",
-     "tier": "niche"
+     "main": "Lemniscate",
+     "p": 0.00068
     },
     {
-     "name": "Spiral of Archimedes",
-     "tier": "niche"
+     "main": "Spiral of Archimedes",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -2594,86 +2594,86 @@
    "topic": "Parametric and Polar",
    "answers": [
     {
-     "name": "Circle",
-     "tier": "broad"
+     "main": "Circle",
+     "p": 0.21
     },
     {
-     "name": "Cardioid",
-     "tier": "broad"
+     "main": "Cardioid",
+     "p": 0.18
     },
     {
-     "name": "Rose curve",
-     "tier": "broad",
+     "main": "Rose curve",
      "aliases": [
       "rose"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Spiral",
-     "tier": "broad"
+     "main": "Spiral",
+     "p": 0.13
     },
     {
-     "name": "Limaçon",
-     "tier": "medium",
+     "main": "Limaçon",
      "aliases": [
       "limacon"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Lemniscate",
-     "tier": "medium"
+     "main": "Lemniscate",
+     "p": 0.044
     },
     {
-     "name": "Archimedean spiral",
-     "tier": "medium"
+     "main": "Archimedean spiral",
+     "p": 0.039
     },
     {
-     "name": "Petal curve",
-     "tier": "medium"
+     "main": "Petal curve",
+     "p": 0.035
     },
     {
-     "name": "Limaçon with inner loop",
-     "tier": "niche"
+     "main": "Limaçon with inner loop",
+     "p": 0.0025
     },
     {
-     "name": "Dimpled limaçon",
-     "tier": "niche"
+     "main": "Dimpled limaçon",
+     "p": 0.0022
     },
     {
-     "name": "Convex limaçon",
-     "tier": "niche"
+     "main": "Convex limaçon",
+     "p": 0.0019
     },
     {
-     "name": "Logarithmic spiral",
-     "tier": "niche"
+     "main": "Logarithmic spiral",
+     "p": 0.0016
     },
     {
-     "name": "Lemniscate of Bernoulli",
-     "tier": "niche"
+     "main": "Lemniscate of Bernoulli",
+     "p": 0.0014
     },
     {
-     "name": "Four-leaf rose",
-     "tier": "niche"
+     "main": "Four-leaf rose",
+     "p": 0.0012
     },
     {
-     "name": "Three-leaf rose",
-     "tier": "niche"
+     "main": "Three-leaf rose",
+     "p": 0.0011
     },
     {
-     "name": "Fermat's spiral",
-     "tier": "niche"
+     "main": "Fermat's spiral",
+     "p": 0.00093
     },
     {
-     "name": "Hyperbolic spiral",
-     "tier": "niche"
+     "main": "Hyperbolic spiral",
+     "p": 0.00081
     },
     {
-     "name": "Conchoid",
-     "tier": "niche"
+     "main": "Conchoid",
+     "p": 0.00071
     },
     {
-     "name": "Butterfly curve",
-     "tier": "niche"
+     "main": "Butterfly curve",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -2687,76 +2687,76 @@
    "topic": "Functions",
    "answers": [
     {
-     "name": "ln(ab) = ln a + ln b",
-     "tier": "broad"
+     "main": "ln(ab) = ln a + ln b",
+     "p": 0.2
     },
     {
-     "name": "Product rule for logs",
-     "tier": "broad"
+     "main": "Product rule for logs",
+     "p": 0.17
     },
     {
-     "name": "Quotient rule for logs",
-     "tier": "broad"
+     "main": "Quotient rule for logs",
+     "p": 0.15
     },
     {
-     "name": "Power rule for logs",
-     "tier": "broad"
+     "main": "Power rule for logs",
+     "p": 0.13
     },
     {
-     "name": "Change of base",
-     "tier": "medium"
+     "main": "Change of base",
+     "p": 0.048
     },
     {
-     "name": "ln e = 1",
-     "tier": "medium"
+     "main": "ln e = 1",
+     "p": 0.043
     },
     {
-     "name": "e^(ln x) = x",
-     "tier": "medium"
+     "main": "e^(ln x) = x",
+     "p": 0.038
     },
     {
-     "name": "ln 1 = 0",
-     "tier": "medium"
+     "main": "ln 1 = 0",
+     "p": 0.034
     },
     {
-     "name": "Derivative of e^x is e^x",
-     "tier": "medium"
+     "main": "Derivative of e^x is e^x",
+     "p": 0.03
     },
     {
-     "name": "Natural log",
-     "tier": "niche"
+     "main": "Natural log",
+     "p": 0.0024
     },
     {
-     "name": "Logarithmic differentiation",
-     "tier": "niche"
+     "main": "Logarithmic differentiation",
+     "p": 0.0021
     },
     {
-     "name": "Integral of 1/x is ln|x|",
-     "tier": "niche"
+     "main": "Integral of 1/x is ln|x|",
+     "p": 0.0018
     },
     {
-     "name": "Derivative of a^x",
-     "tier": "niche"
+     "main": "Derivative of a^x",
+     "p": 0.0016
     },
     {
-     "name": "Exponential growth model",
-     "tier": "niche"
+     "main": "Exponential growth model",
+     "p": 0.0014
     },
     {
-     "name": "Continuous compounding",
-     "tier": "niche"
+     "main": "Continuous compounding",
+     "p": 0.0012
     },
     {
-     "name": "Half-life formula",
-     "tier": "niche"
+     "main": "Half-life formula",
+     "p": 0.001
     },
     {
-     "name": "Doubling time",
-     "tier": "niche"
+     "main": "Doubling time",
+     "p": 0.0009
     },
     {
-     "name": "e as a limit",
-     "tier": "niche"
+     "main": "e as a limit",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -2770,75 +2770,75 @@
    "topic": "Functions",
    "answers": [
     {
-     "name": "Pythagorean identity",
-     "tier": "broad",
+     "main": "Pythagorean identity",
      "aliases": [
       "sin squared plus cos squared equals 1"
-     ]
+     ],
+     "p": 0.23
     },
     {
-     "name": "Double angle formula",
-     "tier": "broad"
+     "main": "Double angle formula",
+     "p": 0.2
     },
     {
-     "name": "Half angle formula",
-     "tier": "broad"
+     "main": "Half angle formula",
+     "p": 0.17
     },
     {
-     "name": "tan squared plus 1 equals sec squared",
-     "tier": "medium"
+     "main": "tan squared plus 1 equals sec squared",
+     "p": 0.056
     },
     {
-     "name": "1 + cot squared = csc squared",
-     "tier": "medium"
+     "main": "1 + cot squared = csc squared",
+     "p": 0.05
     },
     {
-     "name": "Sum formula",
-     "tier": "medium"
+     "main": "Sum formula",
+     "p": 0.045
     },
     {
-     "name": "Difference formula",
-     "tier": "medium"
+     "main": "Difference formula",
+     "p": 0.04
     },
     {
-     "name": "Power-reducing formula",
-     "tier": "medium"
+     "main": "Power-reducing formula",
+     "p": 0.035
     },
     {
-     "name": "sin 2x = 2 sin x cos x",
-     "tier": "niche"
+     "main": "sin 2x = 2 sin x cos x",
+     "p": 0.0028
     },
     {
-     "name": "cos 2x = cos squared - sin squared",
-     "tier": "niche"
+     "main": "cos 2x = cos squared - sin squared",
+     "p": 0.0024
     },
     {
-     "name": "Product-to-sum",
-     "tier": "niche"
+     "main": "Product-to-sum",
+     "p": 0.0021
     },
     {
-     "name": "Sum-to-product",
-     "tier": "niche"
+     "main": "Sum-to-product",
+     "p": 0.0019
     },
     {
-     "name": "Reciprocal identities",
-     "tier": "niche"
+     "main": "Reciprocal identities",
+     "p": 0.0016
     },
     {
-     "name": "Quotient identities",
-     "tier": "niche"
+     "main": "Quotient identities",
+     "p": 0.0014
     },
     {
-     "name": "Cofunction identities",
-     "tier": "niche"
+     "main": "Cofunction identities",
+     "p": 0.0012
     },
     {
-     "name": "Even-odd identities",
-     "tier": "niche"
+     "main": "Even-odd identities",
+     "p": 0.0011
     },
     {
-     "name": "Law of sines",
-     "tier": "niche"
+     "main": "Law of sines",
+     "p": 0.00092
     }
    ],
    "decoys": [
@@ -2852,142 +2852,142 @@
    "topic": "History",
    "answers": [
     {
-     "name": "Isaac Newton",
-     "tier": "broad",
+     "main": "Isaac Newton",
      "aliases": [
       "Newton"
-     ]
+     ],
+     "p": 0.23
     },
     {
-     "name": "Gottfried Leibniz",
-     "tier": "broad",
+     "main": "Gottfried Leibniz",
      "aliases": [
       "Leibniz"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Archimedes",
-     "tier": "broad"
+     "main": "Archimedes",
+     "p": 0.17
     },
     {
-     "name": "Leonhard Euler",
-     "tier": "medium",
+     "main": "Leonhard Euler",
      "aliases": [
       "Euler"
-     ]
+     ],
+     "p": 0.056
     },
     {
-     "name": "Augustin-Louis Cauchy",
-     "tier": "medium",
+     "main": "Augustin-Louis Cauchy",
      "aliases": [
       "Cauchy"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Bernhard Riemann",
-     "tier": "medium",
+     "main": "Bernhard Riemann",
      "aliases": [
       "Riemann"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Pierre de Fermat",
-     "tier": "medium",
+     "main": "Pierre de Fermat",
      "aliases": [
       "Fermat"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Guillaume de l'Hôpital",
-     "tier": "medium",
+     "main": "Guillaume de l'Hôpital",
      "aliases": [
       "L'Hopital"
-     ]
+     ],
+     "p": 0.035
     },
     {
-     "name": "Karl Weierstrass",
-     "tier": "niche",
+     "main": "Karl Weierstrass",
      "aliases": [
       "Weierstrass"
-     ]
+     ],
+     "p": 0.0028
     },
     {
-     "name": "Brook Taylor",
-     "tier": "niche",
+     "main": "Brook Taylor",
      "aliases": [
       "Taylor"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Colin Maclaurin",
-     "tier": "niche",
+     "main": "Colin Maclaurin",
      "aliases": [
       "Maclaurin"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Michel Rolle",
-     "tier": "niche",
+     "main": "Michel Rolle",
      "aliases": [
       "Rolle"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Joseph-Louis Lagrange",
-     "tier": "niche",
+     "main": "Joseph-Louis Lagrange",
      "aliases": [
       "Lagrange"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Johann Bernoulli",
-     "tier": "niche",
+     "main": "Johann Bernoulli",
      "aliases": [
       "Bernoulli"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Isaac Barrow",
-     "tier": "niche",
+     "main": "Isaac Barrow",
      "aliases": [
       "Barrow"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Bonaventura Cavalieri",
-     "tier": "niche",
+     "main": "Bonaventura Cavalieri",
      "aliases": [
       "Cavalieri"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Bhaskara II",
-     "tier": "niche"
+     "main": "Bhaskara II",
+     "p": 0.00092
     },
     {
-     "name": "Madhava of Sangamagrama",
-     "tier": "niche",
+     "main": "Madhava of Sangamagrama",
      "aliases": [
       "Madhava"
-     ]
+     ],
+     "p": 0.0008
     },
     {
-     "name": "Eudoxus",
-     "tier": "niche"
+     "main": "Eudoxus",
+     "p": 0.0007
     },
     {
-     "name": "Maria Agnesi",
-     "tier": "niche",
+     "main": "Maria Agnesi",
      "aliases": [
       "Agnesi"
-     ]
+     ],
+     "p": 0.00061
     },
     {
-     "name": "Henri Lebesgue",
-     "tier": "niche",
+     "main": "Henri Lebesgue",
      "aliases": [
       "Lebesgue"
-     ]
+     ],
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -3001,76 +3001,76 @@
    "topic": "Limits",
    "answers": [
     {
-     "name": "1/x",
-     "tier": "broad"
+     "main": "1/x",
+     "p": 0.2
     },
     {
-     "name": "Rational function",
-     "tier": "broad"
+     "main": "Rational function",
+     "p": 0.17
     },
     {
-     "name": "Exponential function",
-     "tier": "broad"
+     "main": "Exponential function",
+     "p": 0.15
     },
     {
-     "name": "tan x",
-     "tier": "broad"
+     "main": "tan x",
+     "p": 0.13
     },
     {
-     "name": "ln x",
-     "tier": "medium"
+     "main": "ln x",
+     "p": 0.048
     },
     {
-     "name": "e^(-x)",
-     "tier": "medium"
+     "main": "e^(-x)",
+     "p": 0.043
     },
     {
-     "name": "Logistic function",
-     "tier": "medium"
+     "main": "Logistic function",
+     "p": 0.038
     },
     {
-     "name": "sec x",
-     "tier": "medium"
+     "main": "sec x",
+     "p": 0.034
     },
     {
-     "name": "Hyperbola",
-     "tier": "medium"
+     "main": "Hyperbola",
+     "p": 0.03
     },
     {
-     "name": "arctan x",
-     "tier": "niche"
+     "main": "arctan x",
+     "p": 0.0024
     },
     {
-     "name": "cot x",
-     "tier": "niche"
+     "main": "cot x",
+     "p": 0.0021
     },
     {
-     "name": "csc x",
-     "tier": "niche"
+     "main": "csc x",
+     "p": 0.0018
     },
     {
-     "name": "1/(x^2 + 1)",
-     "tier": "niche"
+     "main": "1/(x^2 + 1)",
+     "p": 0.0016
     },
     {
-     "name": "x/(x - 1)",
-     "tier": "niche"
+     "main": "x/(x - 1)",
+     "p": 0.0014
     },
     {
-     "name": "Gompertz curve",
-     "tier": "niche"
+     "main": "Gompertz curve",
+     "p": 0.0012
     },
     {
-     "name": "Hyperbolic tangent",
-     "tier": "niche"
+     "main": "Hyperbolic tangent",
+     "p": 0.001
     },
     {
-     "name": "Error function",
-     "tier": "niche"
+     "main": "Error function",
+     "p": 0.0009
     },
     {
-     "name": "Inverse proportionality",
-     "tier": "niche"
+     "main": "Inverse proportionality",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -3084,80 +3084,80 @@
    "topic": "Applications of Derivatives",
    "answers": [
     {
-     "name": "Find the domain",
-     "tier": "broad"
+     "main": "Find the domain",
+     "p": 0.2
     },
     {
-     "name": "Find intercepts",
-     "tier": "broad"
+     "main": "Find intercepts",
+     "p": 0.17
     },
     {
-     "name": "Find critical points",
-     "tier": "broad"
+     "main": "Find critical points",
+     "p": 0.15
     },
     {
-     "name": "Find asymptotes",
-     "tier": "broad"
+     "main": "Find asymptotes",
+     "p": 0.13
     },
     {
-     "name": "Sign chart",
-     "tier": "medium"
+     "main": "Sign chart",
+     "p": 0.048
     },
     {
-     "name": "First derivative test",
-     "tier": "medium"
+     "main": "First derivative test",
+     "p": 0.043
     },
     {
-     "name": "Second derivative test",
-     "tier": "medium"
+     "main": "Second derivative test",
+     "p": 0.038
     },
     {
-     "name": "Find inflection points",
-     "tier": "medium"
+     "main": "Find inflection points",
+     "p": 0.034
     },
     {
-     "name": "Symmetry",
-     "tier": "medium"
+     "main": "Symmetry",
+     "p": 0.03
     },
     {
-     "name": "End behavior",
-     "tier": "niche"
+     "main": "End behavior",
+     "p": 0.0024
     },
     {
-     "name": "Holes",
-     "tier": "niche"
+     "main": "Holes",
+     "p": 0.0021
     },
     {
-     "name": "Intervals of increase",
-     "tier": "niche"
+     "main": "Intervals of increase",
+     "p": 0.0018
     },
     {
-     "name": "Intervals of concavity",
-     "tier": "niche"
+     "main": "Intervals of concavity",
+     "p": 0.0016
     },
     {
-     "name": "Plot key points",
-     "tier": "niche"
+     "main": "Plot key points",
+     "p": 0.0014
     },
     {
-     "name": "Even or odd check",
-     "tier": "niche"
+     "main": "Even or odd check",
+     "p": 0.0012
     },
     {
-     "name": "Periodicity",
-     "tier": "niche"
+     "main": "Periodicity",
+     "p": 0.001
     },
     {
-     "name": "Check for cusps",
-     "tier": "niche"
+     "main": "Check for cusps",
+     "p": 0.0009
     },
     {
-     "name": "Slant asymptote",
-     "tier": "niche"
+     "main": "Slant asymptote",
+     "p": 0.00078
     },
     {
-     "name": "Local extrema values",
-     "tier": "niche"
+     "main": "Local extrema values",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -3171,76 +3171,76 @@
    "topic": "Applications of Integrals",
    "answers": [
     {
-     "name": "Total change",
-     "tier": "broad"
+     "main": "Total change",
+     "p": 0.2
     },
     {
-     "name": "Distance",
-     "tier": "broad"
+     "main": "Distance",
+     "p": 0.17
     },
     {
-     "name": "Amount of water",
-     "tier": "broad"
+     "main": "Amount of water",
+     "p": 0.15
     },
     {
-     "name": "Population growth",
-     "tier": "broad"
+     "main": "Population growth",
+     "p": 0.13
     },
     {
-     "name": "Net change",
-     "tier": "medium"
+     "main": "Net change",
+     "p": 0.048
     },
     {
-     "name": "Total revenue",
-     "tier": "medium"
+     "main": "Total revenue",
+     "p": 0.043
     },
     {
-     "name": "Amount of medicine in the bloodstream",
-     "tier": "medium"
+     "main": "Amount of medicine in the bloodstream",
+     "p": 0.038
     },
     {
-     "name": "Amount of pollution",
-     "tier": "medium"
+     "main": "Amount of pollution",
+     "p": 0.034
     },
     {
-     "name": "Cars that pass a point",
-     "tier": "medium"
+     "main": "Cars that pass a point",
+     "p": 0.03
     },
     {
-     "name": "Rate in minus rate out",
-     "tier": "niche"
+     "main": "Rate in minus rate out",
+     "p": 0.0024
     },
     {
-     "name": "Total charge",
-     "tier": "niche"
+     "main": "Total charge",
+     "p": 0.0021
     },
     {
-     "name": "Volume flowed through a pipe",
-     "tier": "niche"
+     "main": "Volume flowed through a pipe",
+     "p": 0.0018
     },
     {
-     "name": "Total snowfall",
-     "tier": "niche"
+     "main": "Total snowfall",
+     "p": 0.0016
     },
     {
-     "name": "Total rainfall",
-     "tier": "niche"
+     "main": "Total rainfall",
+     "p": 0.0014
     },
     {
-     "name": "People entering a park",
-     "tier": "niche"
+     "main": "People entering a park",
+     "p": 0.0012
     },
     {
-     "name": "Work done by a variable force",
-     "tier": "niche"
+     "main": "Work done by a variable force",
+     "p": 0.001
     },
     {
-     "name": "Total energy used",
-     "tier": "niche"
+     "main": "Total energy used",
+     "p": 0.0009
     },
     {
-     "name": "Accumulated interest",
-     "tier": "niche"
+     "main": "Accumulated interest",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -3254,64 +3254,64 @@
    "topic": "Functions",
    "answers": [
     {
-     "name": "Euler's number",
-     "tier": "broad"
+     "main": "Euler's number",
+     "p": 0.21
     },
     {
-     "name": "About 2.718",
-     "tier": "broad"
+     "main": "About 2.718",
+     "p": 0.18
     },
     {
-     "name": "Derivative of e^x is e^x",
-     "tier": "broad"
+     "main": "Derivative of e^x is e^x",
+     "p": 0.15
     },
     {
-     "name": "Natural log base",
-     "tier": "broad"
+     "main": "Natural log base",
+     "p": 0.13
     },
     {
-     "name": "Limit of^n",
-     "tier": "medium"
+     "main": "Limit of^n",
+     "p": 0.05
     },
     {
-     "name": "Integral of e^x is e^x",
-     "tier": "medium"
+     "main": "Integral of e^x is e^x",
+     "p": 0.044
     },
     {
-     "name": "Continuous compounding",
-     "tier": "medium"
+     "main": "Continuous compounding",
+     "p": 0.039
     },
     {
-     "name": "Irrational",
-     "tier": "medium"
+     "main": "Irrational",
+     "p": 0.035
     },
     {
-     "name": "Transcendental",
-     "tier": "niche"
+     "main": "Transcendental",
+     "p": 0.0025
     },
     {
-     "name": "Sum of 1/n!",
-     "tier": "niche"
+     "main": "Sum of 1/n!",
+     "p": 0.0022
     },
     {
-     "name": "Euler's identity",
-     "tier": "niche"
+     "main": "Euler's identity",
+     "p": 0.0019
     },
     {
-     "name": "e^(i pi) + 1 = 0",
-     "tier": "niche"
+     "main": "e^(i pi) + 1 = 0",
+     "p": 0.0016
     },
     {
-     "name": "Area under 1/x from 1 to e is 1",
-     "tier": "niche"
+     "main": "Area under 1/x from 1 to e is 1",
+     "p": 0.0014
     },
     {
-     "name": "ln e = 1",
-     "tier": "niche"
+     "main": "ln e = 1",
+     "p": 0.0012
     },
     {
-     "name": "Slope 1 at x = 0",
-     "tier": "niche"
+     "main": "Slope 1 at x = 0",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -3325,86 +3325,86 @@
    "topic": "Notation",
    "answers": [
     {
-     "name": "Integral sign",
-     "tier": "broad"
+     "main": "Integral sign",
+     "p": 0.18
     },
     {
-     "name": "dx",
-     "tier": "broad"
+     "main": "dx",
+     "p": 0.15
     },
     {
-     "name": "Limit",
-     "tier": "broad",
+     "main": "Limit",
      "aliases": [
       "lim"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Delta",
-     "tier": "broad"
+     "main": "Delta",
+     "p": 0.11
     },
     {
-     "name": "Prime",
-     "tier": "broad"
+     "main": "Prime",
+     "p": 0.097
     },
     {
-     "name": "Sigma",
-     "tier": "medium"
+     "main": "Sigma",
+     "p": 0.042
     },
     {
-     "name": "Infinity",
-     "tier": "medium"
+     "main": "Infinity",
+     "p": 0.038
     },
     {
-     "name": "dy/dx",
-     "tier": "medium"
+     "main": "dy/dx",
+     "p": 0.034
     },
     {
-     "name": "f inverse",
-     "tier": "medium"
+     "main": "f inverse",
+     "p": 0.03
     },
     {
-     "name": "Epsilon",
-     "tier": "medium"
+     "main": "Epsilon",
+     "p": 0.027
     },
     {
-     "name": "Nabla",
-     "tier": "niche",
+     "main": "Nabla",
      "aliases": [
       "del"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Partial derivative symbol",
-     "tier": "niche"
+     "main": "Partial derivative symbol",
+     "p": 0.0018
     },
     {
-     "name": "Dot notation",
-     "tier": "niche"
+     "main": "Dot notation",
+     "p": 0.0016
     },
     {
-     "name": "Evaluation bar",
-     "tier": "niche"
+     "main": "Evaluation bar",
+     "p": 0.0014
     },
     {
-     "name": "Factorial",
-     "tier": "niche"
+     "main": "Factorial",
+     "p": 0.0012
     },
     {
-     "name": "Absolute value bars",
-     "tier": "niche"
+     "main": "Absolute value bars",
+     "p": 0.0011
     },
     {
-     "name": "Big O",
-     "tier": "niche"
+     "main": "Big O",
+     "p": 0.00092
     },
     {
-     "name": "Approximately equal",
-     "tier": "niche"
+     "main": "Approximately equal",
+     "p": 0.0008
     },
     {
-     "name": "Arrow for approaches",
-     "tier": "niche"
+     "main": "Arrow for approaches",
+     "p": 0.0007
     }
    ],
    "decoys": [
@@ -3418,84 +3418,84 @@
    "topic": "Applications",
    "answers": [
     {
-     "name": "Water in a tank",
-     "tier": "broad"
+     "main": "Water in a tank",
+     "p": 0.2
     },
     {
-     "name": "Population",
-     "tier": "broad"
+     "main": "Population",
+     "p": 0.17
     },
     {
-     "name": "Velocity of a car",
-     "tier": "broad"
+     "main": "Velocity of a car",
+     "p": 0.15
     },
     {
-     "name": "Temperature",
-     "tier": "broad"
+     "main": "Temperature",
+     "p": 0.13
     },
     {
-     "name": "Cost and revenue",
-     "tier": "medium"
+     "main": "Cost and revenue",
+     "p": 0.048
     },
     {
-     "name": "Rate of a leaking tank",
-     "tier": "medium"
+     "main": "Rate of a leaking tank",
+     "p": 0.043
     },
     {
-     "name": "Spread of a rumor",
-     "tier": "medium"
+     "main": "Spread of a rumor",
+     "p": 0.038
     },
     {
-     "name": "Bacteria growth",
-     "tier": "medium"
+     "main": "Bacteria growth",
+     "p": 0.034
     },
     {
-     "name": "Radioactive decay",
-     "tier": "medium"
+     "main": "Radioactive decay",
+     "p": 0.03
     },
     {
-     "name": "Newton's law of cooling",
-     "tier": "niche"
+     "main": "Newton's law of cooling",
+     "p": 0.0024
     },
     {
-     "name": "Drug concentration",
-     "tier": "niche"
+     "main": "Drug concentration",
+     "p": 0.0021
     },
     {
-     "name": "Snow removal rate",
-     "tier": "niche"
+     "main": "Snow removal rate",
+     "p": 0.0018
     },
     {
-     "name": "Traffic flow",
-     "tier": "niche"
+     "main": "Traffic flow",
+     "p": 0.0016
     },
     {
-     "name": "Oil spill radius",
-     "tier": "niche"
+     "main": "Oil spill radius",
+     "p": 0.0014
     },
     {
-     "name": "Sand pile",
-     "tier": "niche"
+     "main": "Sand pile",
+     "p": 0.0012
     },
     {
-     "name": "Heart rate",
-     "tier": "niche"
+     "main": "Heart rate",
+     "p": 0.001
     },
     {
-     "name": "Pumping water out of a tank",
-     "tier": "niche"
+     "main": "Pumping water out of a tank",
+     "p": 0.0009
     },
     {
-     "name": "Rainfall rate",
-     "tier": "niche"
+     "main": "Rainfall rate",
+     "p": 0.00078
     },
     {
-     "name": "Gravel conveyor belt",
-     "tier": "niche"
+     "main": "Gravel conveyor belt",
+     "p": 0.00068
     },
     {
-     "name": "Bank account with continuous interest",
-     "tier": "niche"
+     "main": "Bank account with continuous interest",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -3509,68 +3509,68 @@
    "topic": "Applications of Integrals",
    "answers": [
     {
-     "name": "Disk method",
-     "tier": "broad"
+     "main": "Disk method",
+     "p": 0.24
     },
     {
-     "name": "Washer method",
-     "tier": "broad"
+     "main": "Washer method",
+     "p": 0.21
     },
     {
-     "name": "Shell method",
-     "tier": "broad"
+     "main": "Shell method",
+     "p": 0.18
     },
     {
-     "name": "Cylindrical shells",
-     "tier": "medium"
+     "main": "Cylindrical shells",
+     "p": 0.059
     },
     {
-     "name": "Rotation about the x-axis",
-     "tier": "medium"
+     "main": "Rotation about the x-axis",
+     "p": 0.052
     },
     {
-     "name": "Rotation about the y-axis",
-     "tier": "medium"
+     "main": "Rotation about the y-axis",
+     "p": 0.046
     },
     {
-     "name": "Rotation about a horizontal line",
-     "tier": "medium"
+     "main": "Rotation about a horizontal line",
+     "p": 0.041
     },
     {
-     "name": "Rotation about a vertical line",
-     "tier": "niche"
+     "main": "Rotation about a vertical line",
+     "p": 0.0029
     },
     {
-     "name": "Outer radius",
-     "tier": "niche"
+     "main": "Outer radius",
+     "p": 0.0026
     },
     {
-     "name": "Inner radius",
-     "tier": "niche"
+     "main": "Inner radius",
+     "p": 0.0022
     },
     {
-     "name": "Pappus's theorem",
-     "tier": "niche"
+     "main": "Pappus's theorem",
+     "p": 0.0019
     },
     {
-     "name": "Cavalieri's principle",
-     "tier": "niche"
+     "main": "Cavalieri's principle",
+     "p": 0.0017
     },
     {
-     "name": "Slicing",
-     "tier": "niche"
+     "main": "Slicing",
+     "p": 0.0015
     },
     {
-     "name": "Radius as a distance",
-     "tier": "niche"
+     "main": "Radius as a distance",
+     "p": 0.0013
     },
     {
-     "name": "Height of a shell",
-     "tier": "niche"
+     "main": "Height of a shell",
+     "p": 0.0011
     },
     {
-     "name": "Thickness dx",
-     "tier": "niche"
+     "main": "Thickness dx",
+     "p": 0.00096
     }
    ],
    "decoys": [
@@ -3584,60 +3584,60 @@
    "topic": "Differentiation",
    "answers": [
     {
-     "name": "e^x",
-     "tier": "broad"
+     "main": "e^x",
+     "p": 0.21
     },
     {
-     "name": "Constant function",
-     "tier": "broad"
+     "main": "Constant function",
+     "p": 0.18
     },
     {
-     "name": "sin x",
-     "tier": "broad"
+     "main": "sin x",
+     "p": 0.15
     },
     {
-     "name": "cos x",
-     "tier": "broad"
+     "main": "cos x",
+     "p": 0.13
     },
     {
-     "name": "C e^x",
-     "tier": "medium"
+     "main": "C e^x",
+     "p": 0.05
     },
     {
-     "name": "Zero function",
-     "tier": "medium"
+     "main": "Zero function",
+     "p": 0.044
     },
     {
-     "name": "e^(kx)",
-     "tier": "medium"
+     "main": "e^(kx)",
+     "p": 0.039
     },
     {
-     "name": "Cyclic derivatives of sine and cosine",
-     "tier": "medium"
+     "main": "Cyclic derivatives of sine and cosine",
+     "p": 0.035
     },
     {
-     "name": "Fourth derivative of sin is sin",
-     "tier": "niche"
+     "main": "Fourth derivative of sin is sin",
+     "p": 0.0025
     },
     {
-     "name": "Polynomial derivatives eventually zero",
-     "tier": "niche"
+     "main": "Polynomial derivatives eventually zero",
+     "p": 0.0022
     },
     {
-     "name": "Second derivative of sin x is -sin x",
-     "tier": "niche"
+     "main": "Second derivative of sin x is -sin x",
+     "p": 0.0019
     },
     {
-     "name": "cosh x and sinh x",
-     "tier": "niche"
+     "main": "cosh x and sinh x",
+     "p": 0.0016
     },
     {
-     "name": "Exponential functions",
-     "tier": "niche"
+     "main": "Exponential functions",
+     "p": 0.0014
     },
     {
-     "name": "Eigenfunction of the derivative",
-     "tier": "niche"
+     "main": "Eigenfunction of the derivative",
+     "p": 0.0012
     }
    ],
    "decoys": [
@@ -3651,68 +3651,68 @@
    "topic": "Integration",
    "answers": [
     {
-     "name": "Infinite limit",
-     "tier": "broad"
+     "main": "Infinite limit",
+     "p": 0.21
     },
     {
-     "name": "Vertical asymptote",
-     "tier": "broad"
+     "main": "Vertical asymptote",
+     "p": 0.18
     },
     {
-     "name": "Converges",
-     "tier": "broad"
+     "main": "Converges",
+     "p": 0.15
     },
     {
-     "name": "Diverges",
-     "tier": "broad"
+     "main": "Diverges",
+     "p": 0.13
     },
     {
-     "name": "Integral of 1/x squared from 1 to infinity converges",
-     "tier": "medium"
+     "main": "Integral of 1/x squared from 1 to infinity converges",
+     "p": 0.05
     },
     {
-     "name": "Integral of 1/x from 1 to infinity diverges",
-     "tier": "medium"
+     "main": "Integral of 1/x from 1 to infinity diverges",
+     "p": 0.044
     },
     {
-     "name": "p-integral",
-     "tier": "medium"
+     "main": "p-integral",
+     "p": 0.039
     },
     {
-     "name": "Limit as b goes to infinity",
-     "tier": "medium"
+     "main": "Limit as b goes to infinity",
+     "p": 0.035
     },
     {
-     "name": "Comparison test for integrals",
-     "tier": "niche"
+     "main": "Comparison test for integrals",
+     "p": 0.0025
     },
     {
-     "name": "Discontinuous integrand",
-     "tier": "niche"
+     "main": "Discontinuous integrand",
+     "p": 0.0022
     },
     {
-     "name": "Gabriel's horn",
-     "tier": "niche"
+     "main": "Gabriel's horn",
+     "p": 0.0019
     },
     {
-     "name": "Gaussian integral",
-     "tier": "niche"
+     "main": "Gaussian integral",
+     "p": 0.0016
     },
     {
-     "name": "Integral of e^(-x) from 0 to infinity",
-     "tier": "niche"
+     "main": "Integral of e^(-x) from 0 to infinity",
+     "p": 0.0014
     },
     {
-     "name": "Cauchy principal value",
-     "tier": "niche"
+     "main": "Cauchy principal value",
+     "p": 0.0012
     },
     {
-     "name": "Absolutely convergent integral",
-     "tier": "niche"
+     "main": "Absolutely convergent integral",
+     "p": 0.0011
     },
     {
-     "name": "Split at the discontinuity",
-     "tier": "niche"
+     "main": "Split at the discontinuity",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -3726,76 +3726,76 @@
    "topic": "Limits",
    "answers": [
     {
-     "name": "Continuous",
-     "tier": "broad"
+     "main": "Continuous",
+     "p": 0.21
     },
     {
-     "name": "Differentiable",
-     "tier": "broad"
+     "main": "Differentiable",
+     "p": 0.18
     },
     {
-     "name": "Increasing",
-     "tier": "broad"
+     "main": "Increasing",
+     "p": 0.15
     },
     {
-     "name": "Decreasing",
-     "tier": "broad"
+     "main": "Decreasing",
+     "p": 0.13
     },
     {
-     "name": "Local linearity",
-     "tier": "medium"
+     "main": "Local linearity",
+     "p": 0.05
     },
     {
-     "name": "Smooth",
-     "tier": "medium"
+     "main": "Smooth",
+     "p": 0.044
     },
     {
-     "name": "Tangent line",
-     "tier": "medium"
+     "main": "Tangent line",
+     "p": 0.039
     },
     {
-     "name": "Concavity",
-     "tier": "medium"
+     "main": "Concavity",
+     "p": 0.035
     },
     {
-     "name": "Locally linear approximation",
-     "tier": "niche"
+     "main": "Locally linear approximation",
+     "p": 0.0025
     },
     {
-     "name": "Osculating circle",
-     "tier": "niche"
+     "main": "Osculating circle",
+     "p": 0.0022
     },
     {
-     "name": "Curvature",
-     "tier": "niche"
+     "main": "Curvature",
+     "p": 0.0019
     },
     {
-     "name": "Monotonic",
-     "tier": "niche"
+     "main": "Monotonic",
+     "p": 0.0016
     },
     {
-     "name": "Bounded",
-     "tier": "niche"
+     "main": "Bounded",
+     "p": 0.0014
     },
     {
-     "name": "Symmetric",
-     "tier": "niche"
+     "main": "Symmetric",
+     "p": 0.0012
     },
     {
-     "name": "Periodic",
-     "tier": "niche"
+     "main": "Periodic",
+     "p": 0.0011
     },
     {
-     "name": "Asymptotic",
-     "tier": "niche"
+     "main": "Asymptotic",
+     "p": 0.00093
     },
     {
-     "name": "Oscillating",
-     "tier": "niche"
+     "main": "Oscillating",
+     "p": 0.00081
     },
     {
-     "name": "Lipschitz continuous",
-     "tier": "niche"
+     "main": "Lipschitz continuous",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -3809,79 +3809,79 @@
    "topic": "Applications of Derivatives",
    "answers": [
     {
-     "name": "Tangent line approximation",
-     "tier": "broad",
+     "main": "Tangent line approximation",
      "aliases": [
       "linear approximation"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Riemann sums",
-     "tier": "broad"
+     "main": "Riemann sums",
+     "p": 0.17
     },
     {
-     "name": "Trapezoidal rule",
-     "tier": "broad"
+     "main": "Trapezoidal rule",
+     "p": 0.15
     },
     {
-     "name": "Euler's method",
-     "tier": "broad"
+     "main": "Euler's method",
+     "p": 0.13
     },
     {
-     "name": "Newton's method",
-     "tier": "medium"
+     "main": "Newton's method",
+     "p": 0.048
     },
     {
-     "name": "Taylor polynomial",
-     "tier": "medium"
+     "main": "Taylor polynomial",
+     "p": 0.043
     },
     {
-     "name": "Midpoint rule",
-     "tier": "medium"
+     "main": "Midpoint rule",
+     "p": 0.038
     },
     {
-     "name": "Simpson's rule",
-     "tier": "medium"
+     "main": "Simpson's rule",
+     "p": 0.034
     },
     {
-     "name": "Differentials",
-     "tier": "medium"
+     "main": "Differentials",
+     "p": 0.03
     },
     {
-     "name": "Local linearization",
-     "tier": "niche"
+     "main": "Local linearization",
+     "p": 0.0024
     },
     {
-     "name": "Linear approximation error",
-     "tier": "niche"
+     "main": "Linear approximation error",
+     "p": 0.0021
     },
     {
-     "name": "Concavity tells over or under estimate",
-     "tier": "niche"
+     "main": "Concavity tells over or under estimate",
+     "p": 0.0018
     },
     {
-     "name": "Bisection method",
-     "tier": "niche"
+     "main": "Bisection method",
+     "p": 0.0016
     },
     {
-     "name": "Secant method",
-     "tier": "niche"
+     "main": "Secant method",
+     "p": 0.0014
     },
     {
-     "name": "Padé approximant",
-     "tier": "niche"
+     "main": "Padé approximant",
+     "p": 0.0012
     },
     {
-     "name": "Fixed-point iteration",
-     "tier": "niche"
+     "main": "Fixed-point iteration",
+     "p": 0.001
     },
     {
-     "name": "Small-angle approximation",
-     "tier": "niche"
+     "main": "Small-angle approximation",
+     "p": 0.0009
     },
     {
-     "name": "Maclaurin polynomial",
-     "tier": "niche"
+     "main": "Maclaurin polynomial",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -3895,84 +3895,84 @@
    "topic": "Functions",
    "answers": [
     {
-     "name": "x squared",
-     "tier": "broad"
+     "main": "x squared",
+     "p": 0.2
     },
     {
-     "name": "x cubed",
-     "tier": "broad"
+     "main": "x cubed",
+     "p": 0.17
     },
     {
-     "name": "sin x",
-     "tier": "broad"
+     "main": "sin x",
+     "p": 0.15
     },
     {
-     "name": "cos x",
-     "tier": "broad"
+     "main": "cos x",
+     "p": 0.13
     },
     {
-     "name": "Absolute value",
-     "tier": "medium"
+     "main": "Absolute value",
+     "p": 0.048
     },
     {
-     "name": "tan x",
-     "tier": "medium"
+     "main": "tan x",
+     "p": 0.043
     },
     {
-     "name": "1/x",
-     "tier": "medium"
+     "main": "1/x",
+     "p": 0.038
     },
     {
-     "name": "x^4",
-     "tier": "medium"
+     "main": "x^4",
+     "p": 0.034
     },
     {
-     "name": "Constant function",
-     "tier": "medium"
+     "main": "Constant function",
+     "p": 0.03
     },
     {
-     "name": "sec x",
-     "tier": "niche"
+     "main": "sec x",
+     "p": 0.0024
     },
     {
-     "name": "csc x",
-     "tier": "niche"
+     "main": "csc x",
+     "p": 0.0021
     },
     {
-     "name": "cot x",
-     "tier": "niche"
+     "main": "cot x",
+     "p": 0.0018
     },
     {
-     "name": "arctan x",
-     "tier": "niche"
+     "main": "arctan x",
+     "p": 0.0016
     },
     {
-     "name": "arcsin x",
-     "tier": "niche"
+     "main": "arcsin x",
+     "p": 0.0014
     },
     {
-     "name": "sinh x",
-     "tier": "niche"
+     "main": "sinh x",
+     "p": 0.0012
     },
     {
-     "name": "cosh x",
-     "tier": "niche"
+     "main": "cosh x",
+     "p": 0.001
     },
     {
-     "name": "x^5",
-     "tier": "niche"
+     "main": "x^5",
+     "p": 0.0009
     },
     {
-     "name": "Bell curve",
-     "tier": "niche"
+     "main": "Bell curve",
+     "p": 0.00078
     },
     {
-     "name": "e^(-x^2)",
-     "tier": "niche"
+     "main": "e^(-x^2)",
+     "p": 0.00068
     },
     {
-     "name": "Zero function",
-     "tier": "niche"
+     "main": "Zero function",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -3986,60 +3986,60 @@
    "topic": "Limits",
    "answers": [
     {
-     "name": "Limit of sin x over x as x goes to 0 equals 1",
-     "tier": "broad"
+     "main": "Limit of sin x over x as x goes to 0 equals 1",
+     "p": 0.22
     },
     {
-     "name": "Limit of 1/x as x goes to infinity equals 0",
-     "tier": "broad"
+     "main": "Limit of 1/x as x goes to infinity equals 0",
+     "p": 0.19
     },
     {
-     "name": "e",
-     "tier": "broad"
+     "main": "e",
+     "p": 0.16
     },
     {
-     "name": "Pi",
-     "tier": "broad"
+     "main": "Pi",
+     "p": 0.14
     },
     {
-     "name": "Limit of/x equals 0",
-     "tier": "medium"
+     "main": "Limit of/x equals 0",
+     "p": 0.052
     },
     {
-     "name": "Limit of^n equals e",
-     "tier": "medium"
+     "main": "Limit of^n equals e",
+     "p": 0.046
     },
     {
-     "name": "Limit of/x equals 1",
-     "tier": "medium"
+     "main": "Limit of/x equals 1",
+     "p": 0.041
     },
     {
-     "name": "Limit of x ln x as x goes to 0 equals 0",
-     "tier": "niche"
+     "main": "Limit of x ln x as x goes to 0 equals 0",
+     "p": 0.0026
     },
     {
-     "name": "Limit of ln x over x equals 0",
-     "tier": "niche"
+     "main": "Limit of ln x over x equals 0",
+     "p": 0.0023
     },
     {
-     "name": "Limit of x^(1/x) equals 1",
-     "tier": "niche"
+     "main": "Limit of x^(1/x) equals 1",
+     "p": 0.002
     },
     {
-     "name": "Limit of tan x over x equals 1",
-     "tier": "niche"
+     "main": "Limit of tan x over x equals 1",
+     "p": 0.0017
     },
     {
-     "name": "Limit of n^(1/n) equals 1",
-     "tier": "niche"
+     "main": "Limit of n^(1/n) equals 1",
+     "p": 0.0015
     },
     {
-     "name": "Limit of^n equals e^k",
-     "tier": "niche"
+     "main": "Limit of^n equals e^k",
+     "p": 0.0013
     },
     {
-     "name": "Limit of x^x at 0 equals 1",
-     "tier": "niche"
+     "main": "Limit of x^x at 0 equals 1",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -4053,60 +4053,60 @@
    "topic": "Integration",
    "answers": [
     {
-     "name": "Area",
-     "tier": "broad"
+     "main": "Area",
+     "p": 0.22
     },
     {
-     "name": "Increasing where f is positive",
-     "tier": "broad"
+     "main": "Increasing where f is positive",
+     "p": 0.19
     },
     {
-     "name": "Decreasing where f is negative",
-     "tier": "broad"
+     "main": "Decreasing where f is negative",
+     "p": 0.16
     },
     {
-     "name": "Maximum where f changes from positive to negative",
-     "tier": "broad"
+     "main": "Maximum where f changes from positive to negative",
+     "p": 0.14
     },
     {
-     "name": "Concave up where f is increasing",
-     "tier": "medium"
+     "main": "Concave up where f is increasing",
+     "p": 0.052
     },
     {
-     "name": "Inflection where f has a max or min",
-     "tier": "medium"
+     "main": "Inflection where f has a max or min",
+     "p": 0.046
     },
     {
-     "name": "Minimum where f changes from negative to positive",
-     "tier": "medium"
+     "main": "Minimum where f changes from negative to positive",
+     "p": 0.041
     },
     {
-     "name": "g'(x) = f(x)",
-     "tier": "niche"
+     "main": "g'(x) = f(x)",
+     "p": 0.0026
     },
     {
-     "name": "g double prime equals f prime",
-     "tier": "niche"
+     "main": "g double prime equals f prime",
+     "p": 0.0023
     },
     {
-     "name": "g(a) = 0 at the lower limit",
-     "tier": "niche"
+     "main": "g(a) = 0 at the lower limit",
+     "p": 0.002
     },
     {
-     "name": "Net signed area",
-     "tier": "niche"
+     "main": "Net signed area",
+     "p": 0.0017
     },
     {
-     "name": "Absolute extrema at endpoints or critical points",
-     "tier": "niche"
+     "main": "Absolute extrema at endpoints or critical points",
+     "p": 0.0015
     },
     {
-     "name": "Candidates test",
-     "tier": "niche"
+     "main": "Candidates test",
+     "p": 0.0013
     },
     {
-     "name": "Concavity from slope of f",
-     "tier": "niche"
+     "main": "Concavity from slope of f",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -4120,72 +4120,72 @@
    "topic": "History",
    "answers": [
     {
-     "name": "Zeno's paradox",
-     "tier": "broad"
+     "main": "Zeno's paradox",
+     "p": 0.24
     },
     {
-     "name": "Gabriel's horn",
-     "tier": "broad"
+     "main": "Gabriel's horn",
+     "p": 0.21
     },
     {
-     "name": "Infinite series summing to a finite number",
-     "tier": "broad"
+     "main": "Infinite series summing to a finite number",
+     "p": 0.18
     },
     {
-     "name": "Achilles and the tortoise",
-     "tier": "medium"
+     "main": "Achilles and the tortoise",
+     "p": 0.059
     },
     {
-     "name": "Dichotomy paradox",
-     "tier": "medium"
+     "main": "Dichotomy paradox",
+     "p": 0.052
     },
     {
-     "name": "Harmonic series diverges",
-     "tier": "medium"
+     "main": "Harmonic series diverges",
+     "p": 0.046
     },
     {
-     "name": "0.999... = 1",
-     "tier": "medium"
+     "main": "0.999... = 1",
+     "p": 0.041
     },
     {
-     "name": "Painter's paradox",
-     "tier": "niche"
+     "main": "Painter's paradox",
+     "p": 0.0029
     },
     {
-     "name": "Grandi's series",
-     "tier": "niche"
+     "main": "Grandi's series",
+     "p": 0.0025
     },
     {
-     "name": "Riemann rearrangement theorem",
-     "tier": "niche"
+     "main": "Riemann rearrangement theorem",
+     "p": 0.0022
     },
     {
-     "name": "Koch snowflake",
-     "tier": "niche"
+     "main": "Koch snowflake",
+     "p": 0.0019
     },
     {
-     "name": "Weierstrass function",
-     "tier": "niche"
+     "main": "Weierstrass function",
+     "p": 0.0017
     },
     {
-     "name": "Staircase paradox",
-     "tier": "niche"
+     "main": "Staircase paradox",
+     "p": 0.0015
     },
     {
-     "name": "Arrow paradox",
-     "tier": "niche"
+     "main": "Arrow paradox",
+     "p": 0.0013
     },
     {
-     "name": "Thomson's lamp",
-     "tier": "niche"
+     "main": "Thomson's lamp",
+     "p": 0.0011
     },
     {
-     "name": "Banach-Tarski paradox",
-     "tier": "niche"
+     "main": "Banach-Tarski paradox",
+     "p": 0.00096
     },
     {
-     "name": "Coastline paradox",
-     "tier": "niche"
+     "main": "Coastline paradox",
+     "p": 0.00084
     }
    ],
    "decoys": [
@@ -4199,68 +4199,68 @@
    "topic": "Theorems",
    "answers": [
     {
-     "name": "Average rate of change",
-     "tier": "broad"
+     "main": "Average rate of change",
+     "p": 0.21
     },
     {
-     "name": "Instantaneous rate of change",
-     "tier": "broad"
+     "main": "Instantaneous rate of change",
+     "p": 0.18
     },
     {
-     "name": "Slope of the secant line",
-     "tier": "broad"
+     "main": "Slope of the secant line",
+     "p": 0.15
     },
     {
-     "name": "Slope of the tangent line",
-     "tier": "broad"
+     "main": "Slope of the tangent line",
+     "p": 0.13
     },
     {
-     "name": "Continuous on the closed interval",
-     "tier": "medium"
+     "main": "Continuous on the closed interval",
+     "p": 0.05
     },
     {
-     "name": "Differentiable on the open interval",
-     "tier": "medium"
+     "main": "Differentiable on the open interval",
+     "p": 0.044
     },
     {
-     "name": "Some c in",
-     "tier": "medium"
+     "main": "Some c in",
+     "p": 0.039
     },
     {
-     "name": "f'(c) = (f(b) - f(a)) /",
-     "tier": "medium"
+     "main": "f'(c) = (f(b) - f(a)) /",
+     "p": 0.035
     },
     {
-     "name": "Rolle's theorem special case",
-     "tier": "niche"
+     "main": "Rolle's theorem special case",
+     "p": 0.0025
     },
     {
-     "name": "Parallel tangent and secant",
-     "tier": "niche"
+     "main": "Parallel tangent and secant",
+     "p": 0.0022
     },
     {
-     "name": "Speed trap example",
-     "tier": "niche"
+     "main": "Speed trap example",
+     "p": 0.0019
     },
     {
-     "name": "Hypotheses must be checked",
-     "tier": "niche"
+     "main": "Hypotheses must be checked",
+     "p": 0.0016
     },
     {
-     "name": "Existence theorem",
-     "tier": "niche"
+     "main": "Existence theorem",
+     "p": 0.0014
     },
     {
-     "name": "MVT for integrals",
-     "tier": "niche"
+     "main": "MVT for integrals",
+     "p": 0.0012
     },
     {
-     "name": "Average value of a function",
-     "tier": "niche"
+     "main": "Average value of a function",
+     "p": 0.0011
     },
     {
-     "name": "Cauchy mean value theorem",
-     "tier": "niche"
+     "main": "Cauchy mean value theorem",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -4274,80 +4274,80 @@
    "topic": "Limits",
    "answers": [
     {
-     "name": "End behavior",
-     "tier": "broad"
+     "main": "End behavior",
+     "p": 0.19
     },
     {
-     "name": "Approaches infinity",
-     "tier": "broad"
+     "main": "Approaches infinity",
+     "p": 0.17
     },
     {
-     "name": "Approaches zero",
-     "tier": "broad"
+     "main": "Approaches zero",
+     "p": 0.14
     },
     {
-     "name": "Horizontal asymptote",
-     "tier": "broad"
+     "main": "Horizontal asymptote",
+     "p": 0.12
     },
     {
-     "name": "Grows faster",
-     "tier": "medium"
+     "main": "Grows faster",
+     "p": 0.046
     },
     {
-     "name": "Dominates",
-     "tier": "medium"
+     "main": "Dominates",
+     "p": 0.041
     },
     {
-     "name": "Bounded",
-     "tier": "medium"
+     "main": "Bounded",
+     "p": 0.037
     },
     {
-     "name": "Oscillates",
-     "tier": "medium"
+     "main": "Oscillates",
+     "p": 0.033
     },
     {
-     "name": "Diverges",
-     "tier": "medium"
+     "main": "Diverges",
+     "p": 0.029
     },
     {
-     "name": "Converges",
-     "tier": "medium"
+     "main": "Converges",
+     "p": 0.026
     },
     {
-     "name": "Exponential beats polynomial",
-     "tier": "niche"
+     "main": "Exponential beats polynomial",
+     "p": 0.0023
     },
     {
-     "name": "Polynomial beats logarithm",
-     "tier": "niche"
+     "main": "Polynomial beats logarithm",
+     "p": 0.002
     },
     {
-     "name": "Big O",
-     "tier": "niche"
+     "main": "Big O",
+     "p": 0.0018
     },
     {
-     "name": "Rate of growth",
-     "tier": "niche"
+     "main": "Rate of growth",
+     "p": 0.0015
     },
     {
-     "name": "Slant asymptote",
-     "tier": "niche"
+     "main": "Slant asymptote",
+     "p": 0.0013
     },
     {
-     "name": "Oblique asymptote",
-     "tier": "niche"
+     "main": "Oblique asymptote",
+     "p": 0.0012
     },
     {
-     "name": "Levels off",
-     "tier": "niche"
+     "main": "Levels off",
+     "p": 0.001
     },
     {
-     "name": "Decays",
-     "tier": "niche"
+     "main": "Decays",
+     "p": 0.00087
     },
     {
-     "name": "Asymptotically equal",
-     "tier": "niche"
+     "main": "Asymptotically equal",
+     "p": 0.00076
     }
    ],
    "decoys": [

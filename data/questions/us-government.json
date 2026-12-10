@@ -6,258 +6,258 @@
    "topic": "Supreme Court",
    "answers": [
     {
-     "name": "Brown v. Board of Education",
-     "tier": "broad",
+     "main": "Brown v. Board of Education",
      "aliases": [
       "brown v board",
       "brown v board of education"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Roe v. Wade",
-     "tier": "broad",
+     "main": "Roe v. Wade",
      "aliases": [
       "roe v wade",
       "roe"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Marbury v. Madison",
-     "tier": "broad",
+     "main": "Marbury v. Madison",
      "aliases": [
       "marbury v madison",
       "marbury"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Miranda v. Arizona",
-     "tier": "medium",
+     "main": "Miranda v. Arizona",
      "aliases": [
       "miranda v arizona",
       "miranda"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Plessy v. Ferguson",
-     "tier": "medium",
+     "main": "Plessy v. Ferguson",
      "aliases": [
       "plessy v ferguson",
       "plessy"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Dred Scott v. Sandford",
-     "tier": "medium",
+     "main": "Dred Scott v. Sandford",
      "aliases": [
       "dred scott",
       "dred scott v sandford"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Gideon v. Wainwright",
-     "tier": "medium",
+     "main": "Gideon v. Wainwright",
      "aliases": [
       "gideon v wainwright",
       "gideon"
-     ]
+     ],
+     "p": 0.035
     },
     {
-     "name": "Obergefell v. Hodges",
-     "tier": "medium",
+     "main": "Obergefell v. Hodges",
      "aliases": [
       "obergefell",
       "obergefell v hodges"
-     ]
+     ],
+     "p": 0.031
     },
     {
-     "name": "Tinker v. Des Moines",
-     "tier": "medium",
+     "main": "Tinker v. Des Moines",
      "aliases": [
       "tinker",
       "tinker v des moines"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "McCulloch v. Maryland",
-     "tier": "medium",
+     "main": "McCulloch v. Maryland",
      "aliases": [
       "mcculloch",
       "mcculloch v maryland"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Citizens United v. FEC",
-     "tier": "medium",
+     "main": "Citizens United v. FEC",
      "aliases": [
       "citizens united"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Mapp v. Ohio",
-     "tier": "medium",
+     "main": "Mapp v. Ohio",
      "aliases": [
       "mapp",
       "mapp v ohio"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Gibbons v. Ogden",
-     "tier": "niche",
+     "main": "Gibbons v. Ogden",
      "aliases": [
       "gibbons v ogden",
       "gibbons"
-     ]
+     ],
+     "p": 0.0025
     },
     {
-     "name": "Korematsu v. United States",
-     "tier": "niche",
+     "main": "Korematsu v. United States",
      "aliases": [
       "korematsu"
-     ]
+     ],
+     "p": 0.0022
     },
     {
-     "name": "Loving v. Virginia",
-     "tier": "niche",
+     "main": "Loving v. Virginia",
      "aliases": [
       "loving v virginia",
       "loving"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "New York Times v. Sullivan",
-     "tier": "niche",
+     "main": "New York Times v. Sullivan",
      "aliases": [
       "nyt v sullivan",
       "times v sullivan"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "United States v. Nixon",
-     "tier": "niche",
+     "main": "United States v. Nixon",
      "aliases": [
       "us v nixon"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Engel v. Vitale",
-     "tier": "niche",
+     "main": "Engel v. Vitale",
      "aliases": [
       "engel v vitale",
       "engel"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Texas v. Johnson",
-     "tier": "niche",
+     "main": "Texas v. Johnson",
      "aliases": [
       "texas v johnson"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Bush v. Gore",
-     "tier": "niche",
+     "main": "Bush v. Gore",
      "aliases": [
       "bush v gore"
-     ]
+     ],
+     "p": 0.00094
     },
     {
-     "name": "Schenck v. United States",
-     "tier": "niche",
+     "main": "Schenck v. United States",
      "aliases": [
       "schenck"
-     ]
+     ],
+     "p": 0.00082
     },
     {
-     "name": "Baker v. Carr",
-     "tier": "niche",
+     "main": "Baker v. Carr",
      "aliases": [
       "baker v carr"
-     ]
+     ],
+     "p": 0.00071
     },
     {
-     "name": "Griswold v. Connecticut",
-     "tier": "niche",
+     "main": "Griswold v. Connecticut",
      "aliases": [
       "griswold"
-     ]
+     ],
+     "p": 0.00062
     },
     {
-     "name": "Regents v. Bakke",
-     "tier": "niche",
+     "main": "Regents v. Bakke",
      "aliases": [
       "bakke"
-     ]
+     ],
+     "p": 0.00054
     },
     {
-     "name": "District of Columbia v. Heller",
-     "tier": "niche",
+     "main": "District of Columbia v. Heller",
      "aliases": [
       "dc v heller",
       "heller"
-     ]
+     ],
+     "p": 0.00047
     },
     {
-     "name": "Worcester v. Georgia",
-     "tier": "niche",
+     "main": "Worcester v. Georgia",
      "aliases": [
       "worcester v georgia"
-     ]
+     ],
+     "p": 0.00041
     },
     {
-     "name": "Lochner v. New York",
-     "tier": "niche",
+     "main": "Lochner v. New York",
      "aliases": [
       "lochner"
-     ]
+     ],
+     "p": 0.00035
     },
     {
-     "name": "Wickard v. Filburn",
-     "tier": "niche",
+     "main": "Wickard v. Filburn",
      "aliases": [
       "wickard"
-     ]
+     ],
+     "p": 0.00031
     },
     {
-     "name": "Terry v. Ohio",
-     "tier": "niche",
+     "main": "Terry v. Ohio",
      "aliases": [
       "terry v ohio"
-     ]
+     ],
+     "p": 0.00027
     },
     {
-     "name": "Hazelwood v. Kuhlmeier",
-     "tier": "niche",
+     "main": "Hazelwood v. Kuhlmeier",
      "aliases": [
       "hazelwood"
-     ]
+     ],
+     "p": 0.00023
     },
     {
-     "name": "Shelby County v. Holder",
-     "tier": "niche",
+     "main": "Shelby County v. Holder",
      "aliases": [
       "shelby county"
-     ]
+     ],
+     "p": 0.0002
     },
     {
-     "name": "Dobbs v. Jackson",
-     "tier": "niche",
+     "main": "Dobbs v. Jackson",
      "aliases": [
       "dobbs"
-     ]
+     ],
+     "p": 0.00018
     },
     {
-     "name": "Gitlow v. New York",
-     "tier": "niche",
+     "main": "Gitlow v. New York",
      "aliases": [
       "gitlow"
-     ]
+     ],
+     "p": 0.00015
     },
     {
-     "name": "Furman v. Georgia",
-     "tier": "niche",
+     "main": "Furman v. Georgia",
      "aliases": [
       "furman"
-     ]
+     ],
+     "p": 0.00013
     }
    ]
   },
@@ -266,88 +266,88 @@
    "topic": "Foundations",
    "answers": [
     {
-     "name": "Separation of powers",
-     "tier": "broad"
+     "main": "Separation of powers",
+     "p": 0.18
     },
     {
-     "name": "Checks and balances",
-     "tier": "broad"
+     "main": "Checks and balances",
+     "p": 0.15
     },
     {
-     "name": "Federalism",
-     "tier": "broad"
+     "main": "Federalism",
+     "p": 0.13
     },
     {
-     "name": "Popular sovereignty",
-     "tier": "broad"
+     "main": "Popular sovereignty",
+     "p": 0.11
     },
     {
-     "name": "Limited government",
-     "tier": "broad"
+     "main": "Limited government",
+     "p": 0.096
     },
     {
-     "name": "Rule of law",
-     "tier": "medium"
+     "main": "Rule of law",
+     "p": 0.042
     },
     {
-     "name": "Individual rights",
-     "tier": "medium"
+     "main": "Individual rights",
+     "p": 0.038
     },
     {
-     "name": "Republicanism",
-     "tier": "medium"
+     "main": "Republicanism",
+     "p": 0.034
     },
     {
-     "name": "Judicial review",
-     "tier": "medium"
+     "main": "Judicial review",
+     "p": 0.03
     },
     {
-     "name": "Natural rights",
-     "tier": "medium"
+     "main": "Natural rights",
+     "p": 0.027
     },
     {
-     "name": "Social contract",
-     "tier": "niche"
+     "main": "Social contract",
+     "p": 0.0021
     },
     {
-     "name": "Enumerated powers",
-     "tier": "niche"
+     "main": "Enumerated powers",
+     "p": 0.0018
     },
     {
-     "name": "Reserved powers",
-     "tier": "niche"
+     "main": "Reserved powers",
+     "p": 0.0016
     },
     {
-     "name": "Concurrent powers",
-     "tier": "niche"
+     "main": "Concurrent powers",
+     "p": 0.0014
     },
     {
-     "name": "Implied powers",
-     "tier": "niche"
+     "main": "Implied powers",
+     "p": 0.0012
     },
     {
-     "name": "Supremacy clause",
-     "tier": "niche"
+     "main": "Supremacy clause",
+     "p": 0.0011
     },
     {
-     "name": "Consent of the governed",
-     "tier": "niche"
+     "main": "Consent of the governed",
+     "p": 0.00092
     },
     {
-     "name": "Majority rule with minority rights",
-     "tier": "niche"
+     "main": "Majority rule with minority rights",
+     "p": 0.0008
     },
     {
-     "name": "Representative democracy",
-     "tier": "niche"
+     "main": "Representative democracy",
+     "p": 0.00069
     },
     {
-     "name": "Due process",
-     "tier": "niche"
+     "main": "Due process",
+     "p": 0.0006
     },
     {
-     "name": "Federal supremacy",
-     "tier": "niche"
+     "main": "Federal supremacy",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -361,72 +361,72 @@
    "topic": "Foundations",
    "answers": [
     {
-     "name": "Declaration of Independence",
-     "tier": "broad"
+     "main": "Declaration of Independence",
+     "p": 0.2
     },
     {
-     "name": "Constitution",
-     "tier": "broad"
+     "main": "Constitution",
+     "p": 0.17
     },
     {
-     "name": "Articles of Confederation",
-     "tier": "broad"
+     "main": "Articles of Confederation",
+     "p": 0.15
     },
     {
-     "name": "Bill of Rights",
-     "tier": "broad"
+     "main": "Bill of Rights",
+     "p": 0.13
     },
     {
-     "name": "Federalist No. 10",
-     "tier": "medium"
+     "main": "Federalist No. 10",
+     "p": 0.048
     },
     {
-     "name": "Federalist No. 51",
-     "tier": "medium"
+     "main": "Federalist No. 51",
+     "p": 0.043
     },
     {
-     "name": "Brutus No. 1",
-     "tier": "medium"
+     "main": "Brutus No. 1",
+     "p": 0.038
     },
     {
-     "name": "Federalist No. 70",
-     "tier": "medium"
+     "main": "Federalist No. 70",
+     "p": 0.034
     },
     {
-     "name": "Federalist No. 78",
-     "tier": "medium"
+     "main": "Federalist No. 78",
+     "p": 0.03
     },
     {
-     "name": "Letter from Birmingham Jail",
-     "tier": "niche"
+     "main": "Letter from Birmingham Jail",
+     "p": 0.0024
     },
     {
-     "name": "Second Treatise of Government",
-     "tier": "niche"
+     "main": "Second Treatise of Government",
+     "p": 0.0021
     },
     {
-     "name": "Federalist Papers",
-     "tier": "niche"
+     "main": "Federalist Papers",
+     "p": 0.0018
     },
     {
-     "name": "Anti-Federalist Papers",
-     "tier": "niche"
+     "main": "Anti-Federalist Papers",
+     "p": 0.0016
     },
     {
-     "name": "Virginia Plan",
-     "tier": "niche"
+     "main": "Virginia Plan",
+     "p": 0.0014
     },
     {
-     "name": "New Jersey Plan",
-     "tier": "niche"
+     "main": "New Jersey Plan",
+     "p": 0.0012
     },
     {
-     "name": "Northwest Ordinance",
-     "tier": "niche"
+     "main": "Northwest Ordinance",
+     "p": 0.001
     },
     {
-     "name": "Spirit of the Laws",
-     "tier": "niche"
+     "main": "Spirit of the Laws",
+     "p": 0.0009
     }
    ],
    "decoys": [
@@ -440,82 +440,82 @@
    "topic": "Foundations",
    "answers": [
     {
-     "name": "Participatory democracy",
-     "tier": "broad"
+     "main": "Participatory democracy",
+     "p": 0.18
     },
     {
-     "name": "Pluralist democracy",
-     "tier": "broad",
+     "main": "Pluralist democracy",
      "aliases": [
       "pluralism"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Elite democracy",
-     "tier": "broad",
+     "main": "Elite democracy",
      "aliases": [
       "elitism"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Direct democracy",
-     "tier": "broad"
+     "main": "Direct democracy",
+     "p": 0.12
     },
     {
-     "name": "Representative democracy",
-     "tier": "broad"
+     "main": "Representative democracy",
+     "p": 0.1
     },
     {
-     "name": "Republic",
-     "tier": "medium"
+     "main": "Republic",
+     "p": 0.044
     },
     {
-     "name": "Hyperpluralism",
-     "tier": "medium"
+     "main": "Hyperpluralism",
+     "p": 0.039
     },
     {
-     "name": "Majoritarianism",
-     "tier": "medium"
+     "main": "Majoritarianism",
+     "p": 0.035
     },
     {
-     "name": "Liberal democracy",
-     "tier": "medium"
+     "main": "Liberal democracy",
+     "p": 0.031
     },
     {
-     "name": "Deliberative democracy",
-     "tier": "niche"
+     "main": "Deliberative democracy",
+     "p": 0.0022
     },
     {
-     "name": "Madisonian democracy",
-     "tier": "niche"
+     "main": "Madisonian democracy",
+     "p": 0.0019
     },
     {
-     "name": "Polyarchy",
-     "tier": "niche"
+     "main": "Polyarchy",
+     "p": 0.0017
     },
     {
-     "name": "Consociationalism",
-     "tier": "niche"
+     "main": "Consociationalism",
+     "p": 0.0014
     },
     {
-     "name": "Iron law of oligarchy",
-     "tier": "niche"
+     "main": "Iron law of oligarchy",
+     "p": 0.0013
     },
     {
-     "name": "Power elite theory",
-     "tier": "niche"
+     "main": "Power elite theory",
+     "p": 0.0011
     },
     {
-     "name": "Interest group pluralism",
-     "tier": "niche"
+     "main": "Interest group pluralism",
+     "p": 0.00095
     },
     {
-     "name": "Constitutional republic",
-     "tier": "niche"
+     "main": "Constitutional republic",
+     "p": 0.00083
     },
     {
-     "name": "Federal republic",
-     "tier": "niche"
+     "main": "Federal republic",
+     "p": 0.00072
     }
    ],
    "decoys": [
@@ -529,105 +529,105 @@
    "topic": "Legislative Branch",
    "answers": [
     {
-     "name": "Make laws",
-     "tier": "broad"
+     "main": "Make laws",
+     "p": 0.17
     },
     {
-     "name": "Declare war",
-     "tier": "broad"
+     "main": "Declare war",
+     "p": 0.15
     },
     {
-     "name": "Tax",
-     "tier": "broad",
+     "main": "Tax",
      "aliases": [
       "levy taxes"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Coin money",
-     "tier": "broad"
+     "main": "Coin money",
+     "p": 0.11
     },
     {
-     "name": "Impeach",
-     "tier": "broad"
+     "main": "Impeach",
+     "p": 0.094
     },
     {
-     "name": "Regulate interstate commerce",
-     "tier": "medium",
+     "main": "Regulate interstate commerce",
      "aliases": [
       "commerce clause"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Raise an army",
-     "tier": "medium"
+     "main": "Raise an army",
+     "p": 0.037
     },
     {
-     "name": "Borrow money",
-     "tier": "medium"
+     "main": "Borrow money",
+     "p": 0.033
     },
     {
-     "name": "Override a veto",
-     "tier": "medium"
+     "main": "Override a veto",
+     "p": 0.029
     },
     {
-     "name": "Approve treaties",
-     "tier": "medium"
+     "main": "Approve treaties",
+     "p": 0.026
     },
     {
-     "name": "Confirm appointments",
-     "tier": "medium"
+     "main": "Confirm appointments",
+     "p": 0.023
     },
     {
-     "name": "Necessary and proper clause",
-     "tier": "niche",
+     "main": "Necessary and proper clause",
      "aliases": [
       "elastic clause"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Power of the purse",
-     "tier": "niche"
+     "main": "Power of the purse",
+     "p": 0.0018
     },
     {
-     "name": "Establish lower courts",
-     "tier": "niche"
+     "main": "Establish lower courts",
+     "p": 0.0016
     },
     {
-     "name": "Naturalization",
-     "tier": "niche"
+     "main": "Naturalization",
+     "p": 0.0014
     },
     {
-     "name": "Post offices",
-     "tier": "niche"
+     "main": "Post offices",
+     "p": 0.0012
     },
     {
-     "name": "Copyrights and patents",
-     "tier": "niche"
+     "main": "Copyrights and patents",
+     "p": 0.001
     },
     {
-     "name": "Oversight",
-     "tier": "niche"
+     "main": "Oversight",
+     "p": 0.00089
     },
     {
-     "name": "Propose amendments",
-     "tier": "niche"
+     "main": "Propose amendments",
+     "p": 0.00078
     },
     {
-     "name": "Admit new states",
-     "tier": "niche"
+     "main": "Admit new states",
+     "p": 0.00068
     },
     {
-     "name": "Govern D.C.",
-     "tier": "niche"
+     "main": "Govern D.C.",
+     "p": 0.00059
     },
     {
-     "name": "Subpoena",
-     "tier": "niche"
+     "main": "Subpoena",
+     "p": 0.00051
     },
     {
-     "name": "Impeachment trial",
-     "tier": "niche"
+     "main": "Impeachment trial",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -641,100 +641,100 @@
    "topic": "Legislative Branch",
    "answers": [
     {
-     "name": "Introduction",
-     "tier": "broad"
+     "main": "Introduction",
+     "p": 0.17
     },
     {
-     "name": "Committee",
-     "tier": "broad"
+     "main": "Committee",
+     "p": 0.15
     },
     {
-     "name": "Vote",
-     "tier": "broad"
+     "main": "Vote",
+     "p": 0.13
     },
     {
-     "name": "Signed by the president",
-     "tier": "broad"
+     "main": "Signed by the president",
+     "p": 0.11
     },
     {
-     "name": "Veto",
-     "tier": "broad"
+     "main": "Veto",
+     "p": 0.094
     },
     {
-     "name": "Subcommittee",
-     "tier": "medium"
+     "main": "Subcommittee",
+     "p": 0.041
     },
     {
-     "name": "Markup",
-     "tier": "medium"
+     "main": "Markup",
+     "p": 0.037
     },
     {
-     "name": "Floor debate",
-     "tier": "medium"
+     "main": "Floor debate",
+     "p": 0.033
     },
     {
-     "name": "Conference committee",
-     "tier": "medium"
+     "main": "Conference committee",
+     "p": 0.029
     },
     {
-     "name": "Pocket veto",
-     "tier": "medium"
+     "main": "Pocket veto",
+     "p": 0.026
     },
     {
-     "name": "Veto override",
-     "tier": "medium"
+     "main": "Veto override",
+     "p": 0.023
     },
     {
-     "name": "Discharge petition",
-     "tier": "niche"
+     "main": "Discharge petition",
+     "p": 0.0021
     },
     {
-     "name": "Rules Committee",
-     "tier": "niche"
+     "main": "Rules Committee",
+     "p": 0.0018
     },
     {
-     "name": "Filibuster",
-     "tier": "niche"
+     "main": "Filibuster",
+     "p": 0.0016
     },
     {
-     "name": "Cloture",
-     "tier": "niche"
+     "main": "Cloture",
+     "p": 0.0014
     },
     {
-     "name": "Hold",
-     "tier": "niche"
+     "main": "Hold",
+     "p": 0.0012
     },
     {
-     "name": "Rider",
-     "tier": "niche"
+     "main": "Rider",
+     "p": 0.001
     },
     {
-     "name": "Unanimous consent",
-     "tier": "niche"
+     "main": "Unanimous consent",
+     "p": 0.00089
     },
     {
-     "name": "Committee of the Whole",
-     "tier": "niche"
+     "main": "Committee of the Whole",
+     "p": 0.00078
     },
     {
-     "name": "Hearings",
-     "tier": "niche"
+     "main": "Hearings",
+     "p": 0.00068
     },
     {
-     "name": "Reported out",
-     "tier": "niche"
+     "main": "Reported out",
+     "p": 0.00059
     },
     {
-     "name": "Engrossed bill",
-     "tier": "niche"
+     "main": "Engrossed bill",
+     "p": 0.00051
     },
     {
-     "name": "Enrolled bill",
-     "tier": "niche"
+     "main": "Enrolled bill",
+     "p": 0.00044
     },
     {
-     "name": "Reconciliation",
-     "tier": "niche"
+     "main": "Reconciliation",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -748,88 +748,88 @@
    "topic": "Legislative Branch",
    "answers": [
     {
-     "name": "Senate has 100 members",
-     "tier": "broad"
+     "main": "Senate has 100 members",
+     "p": 0.19
     },
     {
-     "name": "House has 435 members",
-     "tier": "broad"
+     "main": "House has 435 members",
+     "p": 0.17
     },
     {
-     "name": "Senators serve 6 years",
-     "tier": "broad"
+     "main": "Senators serve 6 years",
+     "p": 0.14
     },
     {
-     "name": "Representatives serve 2 years",
-     "tier": "broad"
+     "main": "Representatives serve 2 years",
+     "p": 0.12
     },
     {
-     "name": "House starts revenue bills",
-     "tier": "medium"
+     "main": "House starts revenue bills",
+     "p": 0.046
     },
     {
-     "name": "Senate confirms appointments",
-     "tier": "medium"
+     "main": "Senate confirms appointments",
+     "p": 0.041
     },
     {
-     "name": "Senate ratifies treaties",
-     "tier": "medium"
+     "main": "Senate ratifies treaties",
+     "p": 0.037
     },
     {
-     "name": "House impeaches",
-     "tier": "medium"
+     "main": "House impeaches",
+     "p": 0.033
     },
     {
-     "name": "Senate holds impeachment trials",
-     "tier": "medium"
+     "main": "Senate holds impeachment trials",
+     "p": 0.029
     },
     {
-     "name": "Filibuster in Senate",
-     "tier": "medium"
+     "main": "Filibuster in Senate",
+     "p": 0.026
     },
     {
-     "name": "Rules Committee in the House",
-     "tier": "niche"
+     "main": "Rules Committee in the House",
+     "p": 0.0023
     },
     {
-     "name": "Speaker of the House",
-     "tier": "niche"
+     "main": "Speaker of the House",
+     "p": 0.002
     },
     {
-     "name": "President pro tempore",
-     "tier": "niche"
+     "main": "President pro tempore",
+     "p": 0.0018
     },
     {
-     "name": "Unlimited debate in Senate",
-     "tier": "niche"
+     "main": "Unlimited debate in Senate",
+     "p": 0.0015
     },
     {
-     "name": "Age 25 vs 30",
-     "tier": "niche"
+     "main": "Age 25 vs 30",
+     "p": 0.0013
     },
     {
-     "name": "Apportionment by population",
-     "tier": "niche"
+     "main": "Apportionment by population",
+     "p": 0.0012
     },
     {
-     "name": "Equal representation",
-     "tier": "niche"
+     "main": "Equal representation",
+     "p": 0.001
     },
     {
-     "name": "Majority leader",
-     "tier": "niche"
+     "main": "Majority leader",
+     "p": 0.00087
     },
     {
-     "name": "Seventeenth Amendment",
-     "tier": "niche"
+     "main": "Seventeenth Amendment",
+     "p": 0.00076
     },
     {
-     "name": "Staggered elections",
-     "tier": "niche"
+     "main": "Staggered elections",
+     "p": 0.00066
     },
     {
-     "name": "Germane amendments",
-     "tier": "niche"
+     "main": "Germane amendments",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -843,76 +843,76 @@
    "topic": "Legislative Branch",
    "answers": [
     {
-     "name": "Speaker of the House",
-     "tier": "broad"
+     "main": "Speaker of the House",
+     "p": 0.21
     },
     {
-     "name": "Senate Majority Leader",
-     "tier": "broad"
+     "main": "Senate Majority Leader",
+     "p": 0.18
     },
     {
-     "name": "Minority Leader",
-     "tier": "broad"
+     "main": "Minority Leader",
+     "p": 0.15
     },
     {
-     "name": "Whip",
-     "tier": "broad"
+     "main": "Whip",
+     "p": 0.13
     },
     {
-     "name": "President pro tempore",
-     "tier": "medium"
+     "main": "President pro tempore",
+     "p": 0.05
     },
     {
-     "name": "Vice President as President of the Senate",
-     "tier": "medium"
+     "main": "Vice President as President of the Senate",
+     "p": 0.044
     },
     {
-     "name": "Committee chair",
-     "tier": "medium"
+     "main": "Committee chair",
+     "p": 0.039
     },
     {
-     "name": "House Majority Leader",
-     "tier": "medium"
+     "main": "House Majority Leader",
+     "p": 0.035
     },
     {
-     "name": "Ranking member",
-     "tier": "niche"
+     "main": "Ranking member",
+     "p": 0.0025
     },
     {
-     "name": "Majority whip",
-     "tier": "niche"
+     "main": "Majority whip",
+     "p": 0.0022
     },
     {
-     "name": "Minority whip",
-     "tier": "niche"
+     "main": "Minority whip",
+     "p": 0.0019
     },
     {
-     "name": "Party caucus",
-     "tier": "niche"
+     "main": "Party caucus",
+     "p": 0.0016
     },
     {
-     "name": "Conference chair",
-     "tier": "niche"
+     "main": "Conference chair",
+     "p": 0.0014
     },
     {
-     "name": "Parliamentarian",
-     "tier": "niche"
+     "main": "Parliamentarian",
+     "p": 0.0012
     },
     {
-     "name": "Sergeant at Arms",
-     "tier": "niche"
+     "main": "Sergeant at Arms",
+     "p": 0.0011
     },
     {
-     "name": "Senate Minority Leader",
-     "tier": "niche"
+     "main": "Senate Minority Leader",
+     "p": 0.00093
     },
     {
-     "name": "Delegate",
-     "tier": "niche"
+     "main": "Delegate",
+     "p": 0.00081
     },
     {
-     "name": "Resident Commissioner",
-     "tier": "niche"
+     "main": "Resident Commissioner",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -926,76 +926,76 @@
    "topic": "Legislative Branch",
    "answers": [
     {
-     "name": "Standing committee",
-     "tier": "broad"
+     "main": "Standing committee",
+     "p": 0.21
     },
     {
-     "name": "Select committee",
-     "tier": "broad"
+     "main": "Select committee",
+     "p": 0.18
     },
     {
-     "name": "Joint committee",
-     "tier": "broad"
+     "main": "Joint committee",
+     "p": 0.15
     },
     {
-     "name": "Conference committee",
-     "tier": "broad"
+     "main": "Conference committee",
+     "p": 0.13
     },
     {
-     "name": "Rules Committee",
-     "tier": "medium"
+     "main": "Rules Committee",
+     "p": 0.05
     },
     {
-     "name": "Ways and Means Committee",
-     "tier": "medium"
+     "main": "Ways and Means Committee",
+     "p": 0.044
     },
     {
-     "name": "Appropriations Committee",
-     "tier": "medium"
+     "main": "Appropriations Committee",
+     "p": 0.039
     },
     {
-     "name": "Subcommittee",
-     "tier": "medium"
+     "main": "Subcommittee",
+     "p": 0.035
     },
     {
-     "name": "House Judiciary Committee",
-     "tier": "niche"
+     "main": "House Judiciary Committee",
+     "p": 0.0025
     },
     {
-     "name": "Senate Judiciary Committee",
-     "tier": "niche"
+     "main": "Senate Judiciary Committee",
+     "p": 0.0022
     },
     {
-     "name": "Armed Services Committee",
-     "tier": "niche"
+     "main": "Armed Services Committee",
+     "p": 0.0019
     },
     {
-     "name": "Foreign Relations Committee",
-     "tier": "niche"
+     "main": "Foreign Relations Committee",
+     "p": 0.0016
     },
     {
-     "name": "Finance Committee",
-     "tier": "niche"
+     "main": "Finance Committee",
+     "p": 0.0014
     },
     {
-     "name": "Budget Committee",
-     "tier": "niche"
+     "main": "Budget Committee",
+     "p": 0.0012
     },
     {
-     "name": "Intelligence Committee",
-     "tier": "niche"
+     "main": "Intelligence Committee",
+     "p": 0.0011
     },
     {
-     "name": "Ethics Committee",
-     "tier": "niche"
+     "main": "Ethics Committee",
+     "p": 0.00093
     },
     {
-     "name": "Oversight Committee",
-     "tier": "niche"
+     "main": "Oversight Committee",
+     "p": 0.00081
     },
     {
-     "name": "Ad hoc committee",
-     "tier": "niche"
+     "main": "Ad hoc committee",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -1009,96 +1009,96 @@
    "topic": "Executive Branch",
    "answers": [
     {
-     "name": "Veto",
-     "tier": "broad"
+     "main": "Veto",
+     "p": 0.18
     },
     {
-     "name": "Commander in chief",
-     "tier": "broad"
+     "main": "Commander in chief",
+     "p": 0.15
     },
     {
-     "name": "Pardon",
-     "tier": "broad"
+     "main": "Pardon",
+     "p": 0.13
     },
     {
-     "name": "Make treaties",
-     "tier": "broad"
+     "main": "Make treaties",
+     "p": 0.11
     },
     {
-     "name": "Executive order",
-     "tier": "broad"
+     "main": "Executive order",
+     "p": 0.096
     },
     {
-     "name": "Appoint judges",
-     "tier": "medium"
+     "main": "Appoint judges",
+     "p": 0.042
     },
     {
-     "name": "Appoint cabinet",
-     "tier": "medium"
+     "main": "Appoint cabinet",
+     "p": 0.038
     },
     {
-     "name": "State of the Union",
-     "tier": "medium"
+     "main": "State of the Union",
+     "p": 0.034
     },
     {
-     "name": "Bully pulpit",
-     "tier": "medium"
+     "main": "Bully pulpit",
+     "p": 0.03
     },
     {
-     "name": "Executive agreement",
-     "tier": "medium"
+     "main": "Executive agreement",
+     "p": 0.027
     },
     {
-     "name": "Signing statement",
-     "tier": "niche"
+     "main": "Signing statement",
+     "p": 0.0021
     },
     {
-     "name": "Executive privilege",
-     "tier": "niche"
+     "main": "Executive privilege",
+     "p": 0.0018
     },
     {
-     "name": "Convene Congress",
-     "tier": "niche"
+     "main": "Convene Congress",
+     "p": 0.0016
     },
     {
-     "name": "Receive ambassadors",
-     "tier": "niche"
+     "main": "Receive ambassadors",
+     "p": 0.0014
     },
     {
-     "name": "Recess appointment",
-     "tier": "niche"
+     "main": "Recess appointment",
+     "p": 0.0012
     },
     {
-     "name": "Pocket veto",
-     "tier": "niche"
+     "main": "Pocket veto",
+     "p": 0.0011
     },
     {
-     "name": "Line-item veto",
-     "tier": "niche"
+     "main": "Line-item veto",
+     "p": 0.00092
     },
     {
-     "name": "Impoundment",
-     "tier": "niche"
+     "main": "Impoundment",
+     "p": 0.0008
     },
     {
-     "name": "Emergency powers",
-     "tier": "niche"
+     "main": "Emergency powers",
+     "p": 0.00069
     },
     {
-     "name": "Chief diplomat",
-     "tier": "niche"
+     "main": "Chief diplomat",
+     "p": 0.0006
     },
     {
-     "name": "Chief executive",
-     "tier": "niche"
+     "main": "Chief executive",
+     "p": 0.00053
     },
     {
-     "name": "Chief of party",
-     "tier": "niche"
+     "main": "Chief of party",
+     "p": 0.00046
     },
     {
-     "name": "Grant reprieves",
-     "tier": "niche"
+     "main": "Grant reprieves",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -1112,86 +1112,86 @@
    "topic": "Executive Branch",
    "answers": [
     {
-     "name": "Department of State",
-     "tier": "broad",
+     "main": "Department of State",
      "aliases": [
       "State Department"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Department of Defense",
-     "tier": "broad"
+     "main": "Department of Defense",
+     "p": 0.15
     },
     {
-     "name": "Department of Education",
-     "tier": "broad"
+     "main": "Department of Education",
+     "p": 0.13
     },
     {
-     "name": "Department of Justice",
-     "tier": "broad"
+     "main": "Department of Justice",
+     "p": 0.11
     },
     {
-     "name": "Treasury",
-     "tier": "broad"
+     "main": "Treasury",
+     "p": 0.094
     },
     {
-     "name": "Department of Homeland Security",
-     "tier": "medium"
+     "main": "Department of Homeland Security",
+     "p": 0.041
     },
     {
-     "name": "Department of Labor",
-     "tier": "medium"
+     "main": "Department of Labor",
+     "p": 0.037
     },
     {
-     "name": "Department of Agriculture",
-     "tier": "medium"
+     "main": "Department of Agriculture",
+     "p": 0.033
     },
     {
-     "name": "Department of Energy",
-     "tier": "medium"
+     "main": "Department of Energy",
+     "p": 0.029
     },
     {
-     "name": "Department of Commerce",
-     "tier": "medium"
+     "main": "Department of Commerce",
+     "p": 0.026
     },
     {
-     "name": "Department of Health and Human Services",
-     "tier": "medium"
+     "main": "Department of Health and Human Services",
+     "p": 0.023
     },
     {
-     "name": "Department of the Interior",
-     "tier": "niche"
+     "main": "Department of the Interior",
+     "p": 0.0021
     },
     {
-     "name": "Department of Transportation",
-     "tier": "niche"
+     "main": "Department of Transportation",
+     "p": 0.0018
     },
     {
-     "name": "Department of Housing and Urban Development",
-     "tier": "niche",
+     "main": "Department of Housing and Urban Development",
      "aliases": [
       "HUD"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Department of Veterans Affairs",
-     "tier": "niche"
+     "main": "Department of Veterans Affairs",
+     "p": 0.0014
     },
     {
-     "name": "Department of War",
-     "tier": "niche"
+     "main": "Department of War",
+     "p": 0.0012
     },
     {
-     "name": "Department of Health, Education, and Welfare",
-     "tier": "niche"
+     "main": "Department of Health, Education, and Welfare",
+     "p": 0.001
     },
     {
-     "name": "Department of the Navy",
-     "tier": "niche"
+     "main": "Department of the Navy",
+     "p": 0.00089
     },
     {
-     "name": "Post Office Department",
-     "tier": "niche"
+     "main": "Post Office Department",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -1205,104 +1205,104 @@
    "topic": "Bureaucracy",
    "answers": [
     {
-     "name": "FBI",
-     "tier": "broad"
+     "main": "FBI",
+     "p": 0.17
     },
     {
-     "name": "CIA",
-     "tier": "broad"
+     "main": "CIA",
+     "p": 0.15
     },
     {
-     "name": "NASA",
-     "tier": "broad"
+     "main": "NASA",
+     "p": 0.13
     },
     {
-     "name": "IRS",
-     "tier": "broad"
+     "main": "IRS",
+     "p": 0.11
     },
     {
-     "name": "EPA",
-     "tier": "broad"
+     "main": "EPA",
+     "p": 0.094
     },
     {
-     "name": "FDA",
-     "tier": "medium"
+     "main": "FDA",
+     "p": 0.041
     },
     {
-     "name": "FCC",
-     "tier": "medium"
+     "main": "FCC",
+     "p": 0.037
     },
     {
-     "name": "SEC",
-     "tier": "medium"
+     "main": "SEC",
+     "p": 0.033
     },
     {
-     "name": "Federal Reserve",
-     "tier": "medium"
+     "main": "Federal Reserve",
+     "p": 0.029
     },
     {
-     "name": "FEMA",
-     "tier": "medium"
+     "main": "FEMA",
+     "p": 0.026
     },
     {
-     "name": "Social Security Administration",
-     "tier": "medium"
+     "main": "Social Security Administration",
+     "p": 0.023
     },
     {
-     "name": "FTC",
-     "tier": "niche"
+     "main": "FTC",
+     "p": 0.0021
     },
     {
-     "name": "NLRB",
-     "tier": "niche"
+     "main": "NLRB",
+     "p": 0.0018
     },
     {
-     "name": "FEC",
-     "tier": "niche"
+     "main": "FEC",
+     "p": 0.0016
     },
     {
-     "name": "NRC",
-     "tier": "niche"
+     "main": "NRC",
+     "p": 0.0014
     },
     {
-     "name": "CDC",
-     "tier": "niche"
+     "main": "CDC",
+     "p": 0.0012
     },
     {
-     "name": "OSHA",
-     "tier": "niche"
+     "main": "OSHA",
+     "p": 0.001
     },
     {
-     "name": "EEOC",
-     "tier": "niche"
+     "main": "EEOC",
+     "p": 0.00089
     },
     {
-     "name": "TSA",
-     "tier": "niche"
+     "main": "TSA",
+     "p": 0.00078
     },
     {
-     "name": "Peace Corps",
-     "tier": "niche"
+     "main": "Peace Corps",
+     "p": 0.00068
     },
     {
-     "name": "USPS",
-     "tier": "niche"
+     "main": "USPS",
+     "p": 0.00059
     },
     {
-     "name": "Amtrak",
-     "tier": "niche"
+     "main": "Amtrak",
+     "p": 0.00051
     },
     {
-     "name": "Consumer Product Safety Commission",
-     "tier": "niche"
+     "main": "Consumer Product Safety Commission",
+     "p": 0.00044
     },
     {
-     "name": "National Transportation Safety Board",
-     "tier": "niche"
+     "main": "National Transportation Safety Board",
+     "p": 0.00039
     },
     {
-     "name": "Office of Management and Budget",
-     "tier": "niche"
+     "main": "Office of Management and Budget",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -1316,96 +1316,96 @@
    "topic": "Bureaucracy",
    "answers": [
     {
-     "name": "Bureaucracy",
-     "tier": "broad"
+     "main": "Bureaucracy",
+     "p": 0.17
     },
     {
-     "name": "Agency",
-     "tier": "broad"
+     "main": "Agency",
+     "p": 0.15
     },
     {
-     "name": "Civil service",
-     "tier": "broad"
+     "main": "Civil service",
+     "p": 0.13
     },
     {
-     "name": "Regulation",
-     "tier": "broad"
+     "main": "Regulation",
+     "p": 0.11
     },
     {
-     "name": "Red tape",
-     "tier": "broad"
+     "main": "Red tape",
+     "p": 0.094
     },
     {
-     "name": "Iron triangle",
-     "tier": "medium"
+     "main": "Iron triangle",
+     "p": 0.041
     },
     {
-     "name": "Issue network",
-     "tier": "medium"
+     "main": "Issue network",
+     "p": 0.037
     },
     {
-     "name": "Patronage",
-     "tier": "medium"
+     "main": "Patronage",
+     "p": 0.033
     },
     {
-     "name": "Spoils system",
-     "tier": "medium"
+     "main": "Spoils system",
+     "p": 0.029
     },
     {
-     "name": "Merit system",
-     "tier": "medium"
+     "main": "Merit system",
+     "p": 0.026
     },
     {
-     "name": "Discretionary authority",
-     "tier": "medium"
+     "main": "Discretionary authority",
+     "p": 0.023
     },
     {
-     "name": "Pendleton Act",
-     "tier": "niche"
+     "main": "Pendleton Act",
+     "p": 0.0021
     },
     {
-     "name": "Hatch Act",
-     "tier": "niche"
+     "main": "Hatch Act",
+     "p": 0.0018
     },
     {
-     "name": "Rule-making authority",
-     "tier": "niche"
+     "main": "Rule-making authority",
+     "p": 0.0016
     },
     {
-     "name": "Congressional oversight",
-     "tier": "niche"
+     "main": "Congressional oversight",
+     "p": 0.0014
     },
     {
-     "name": "Delegated discretionary authority",
-     "tier": "niche"
+     "main": "Delegated discretionary authority",
+     "p": 0.0012
     },
     {
-     "name": "Compliance monitoring",
-     "tier": "niche"
+     "main": "Compliance monitoring",
+     "p": 0.001
     },
     {
-     "name": "Government corporation",
-     "tier": "niche"
+     "main": "Government corporation",
+     "p": 0.00089
     },
     {
-     "name": "Independent executive agency",
-     "tier": "niche"
+     "main": "Independent executive agency",
+     "p": 0.00078
     },
     {
-     "name": "Regulatory commission",
-     "tier": "niche"
+     "main": "Regulatory commission",
+     "p": 0.00068
     },
     {
-     "name": "Federal Register",
-     "tier": "niche"
+     "main": "Federal Register",
+     "p": 0.00059
     },
     {
-     "name": "Administrative law",
-     "tier": "niche"
+     "main": "Administrative law",
+     "p": 0.00051
     },
     {
-     "name": "Revolving door",
-     "tier": "niche"
+     "main": "Revolving door",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -1419,95 +1419,95 @@
    "topic": "Judicial Branch",
    "answers": [
     {
-     "name": "Supreme Court",
-     "tier": "broad"
+     "main": "Supreme Court",
+     "p": 0.2
     },
     {
-     "name": "District court",
-     "tier": "broad"
+     "main": "District court",
+     "p": 0.17
     },
     {
-     "name": "Court of appeals",
-     "tier": "broad",
+     "main": "Court of appeals",
      "aliases": [
       "circuit court"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Federal court",
-     "tier": "broad"
+     "main": "Federal court",
+     "p": 0.13
     },
     {
-     "name": "State court",
-     "tier": "medium"
+     "main": "State court",
+     "p": 0.048
     },
     {
-     "name": "Original jurisdiction",
-     "tier": "medium"
+     "main": "Original jurisdiction",
+     "p": 0.042
     },
     {
-     "name": "Appellate jurisdiction",
-     "tier": "medium"
+     "main": "Appellate jurisdiction",
+     "p": 0.038
     },
     {
-     "name": "Chief Justice",
-     "tier": "medium"
+     "main": "Chief Justice",
+     "p": 0.034
     },
     {
-     "name": "Associate justice",
-     "tier": "medium"
+     "main": "Associate justice",
+     "p": 0.03
     },
     {
-     "name": "Writ of certiorari",
-     "tier": "niche"
+     "main": "Writ of certiorari",
+     "p": 0.0024
     },
     {
-     "name": "Rule of four",
-     "tier": "niche"
+     "main": "Rule of four",
+     "p": 0.0021
     },
     {
-     "name": "Solicitor General",
-     "tier": "niche"
+     "main": "Solicitor General",
+     "p": 0.0018
     },
     {
-     "name": "Amicus curiae brief",
-     "tier": "niche"
+     "main": "Amicus curiae brief",
+     "p": 0.0016
     },
     {
-     "name": "Majority opinion",
-     "tier": "niche"
+     "main": "Majority opinion",
+     "p": 0.0014
     },
     {
-     "name": "Dissenting opinion",
-     "tier": "niche"
+     "main": "Dissenting opinion",
+     "p": 0.0012
     },
     {
-     "name": "Concurring opinion",
-     "tier": "niche"
+     "main": "Concurring opinion",
+     "p": 0.001
     },
     {
-     "name": "Per curiam",
-     "tier": "niche"
+     "main": "Per curiam",
+     "p": 0.0009
     },
     {
-     "name": "Court of Federal Claims",
-     "tier": "niche"
+     "main": "Court of Federal Claims",
+     "p": 0.00078
     },
     {
-     "name": "Bankruptcy court",
-     "tier": "niche"
+     "main": "Bankruptcy court",
+     "p": 0.00068
     },
     {
-     "name": "Tax Court",
-     "tier": "niche"
+     "main": "Tax Court",
+     "p": 0.00059
     },
     {
-     "name": "FISA court",
-     "tier": "niche"
+     "main": "FISA court",
+     "p": 0.00052
     },
     {
-     "name": "Senatorial courtesy",
-     "tier": "niche"
+     "main": "Senatorial courtesy",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -1521,88 +1521,88 @@
    "topic": "Judicial Branch",
    "answers": [
     {
-     "name": "Judicial activism",
-     "tier": "broad"
+     "main": "Judicial activism",
+     "p": 0.2
     },
     {
-     "name": "Judicial restraint",
-     "tier": "broad"
+     "main": "Judicial restraint",
+     "p": 0.17
     },
     {
-     "name": "Judicial review",
-     "tier": "broad"
+     "main": "Judicial review",
+     "p": 0.15
     },
     {
-     "name": "Precedent",
-     "tier": "broad"
+     "main": "Precedent",
+     "p": 0.13
     },
     {
-     "name": "Stare decisis",
-     "tier": "medium"
+     "main": "Stare decisis",
+     "p": 0.048
     },
     {
-     "name": "Originalism",
-     "tier": "medium"
+     "main": "Originalism",
+     "p": 0.042
     },
     {
-     "name": "Living Constitution",
-     "tier": "medium"
+     "main": "Living Constitution",
+     "p": 0.038
     },
     {
-     "name": "Strict constructionism",
-     "tier": "medium"
+     "main": "Strict constructionism",
+     "p": 0.034
     },
     {
-     "name": "Loose constructionism",
-     "tier": "medium"
+     "main": "Loose constructionism",
+     "p": 0.03
     },
     {
-     "name": "Textualism",
-     "tier": "niche"
+     "main": "Textualism",
+     "p": 0.0024
     },
     {
-     "name": "Federalist No. 78",
-     "tier": "niche"
+     "main": "Federalist No. 78",
+     "p": 0.0021
     },
     {
-     "name": "Court packing",
-     "tier": "niche"
+     "main": "Court packing",
+     "p": 0.0018
     },
     {
-     "name": "Litmus test",
-     "tier": "niche"
+     "main": "Litmus test",
+     "p": 0.0016
     },
     {
-     "name": "Ideology of judges",
-     "tier": "niche"
+     "main": "Ideology of judges",
+     "p": 0.0014
     },
     {
-     "name": "Legal realism",
-     "tier": "niche"
+     "main": "Legal realism",
+     "p": 0.0012
     },
     {
-     "name": "Natural law",
-     "tier": "niche"
+     "main": "Natural law",
+     "p": 0.001
     },
     {
-     "name": "Political question doctrine",
-     "tier": "niche"
+     "main": "Political question doctrine",
+     "p": 0.0009
     },
     {
-     "name": "Standing",
-     "tier": "niche"
+     "main": "Standing",
+     "p": 0.00078
     },
     {
-     "name": "Mootness",
-     "tier": "niche"
+     "main": "Mootness",
+     "p": 0.00068
     },
     {
-     "name": "Ripeness",
-     "tier": "niche"
+     "main": "Ripeness",
+     "p": 0.00059
     },
     {
-     "name": "Judicial independence",
-     "tier": "niche"
+     "main": "Judicial independence",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -1616,92 +1616,92 @@
    "topic": "Civil Liberties",
    "answers": [
     {
-     "name": "Freedom of speech",
-     "tier": "broad"
+     "main": "Freedom of speech",
+     "p": 0.18
     },
     {
-     "name": "Freedom of religion",
-     "tier": "broad"
+     "main": "Freedom of religion",
+     "p": 0.15
     },
     {
-     "name": "Freedom of the press",
-     "tier": "broad"
+     "main": "Freedom of the press",
+     "p": 0.13
     },
     {
-     "name": "Freedom of assembly",
-     "tier": "broad"
+     "main": "Freedom of assembly",
+     "p": 0.11
     },
     {
-     "name": "Right to petition",
-     "tier": "broad"
+     "main": "Right to petition",
+     "p": 0.096
     },
     {
-     "name": "Establishment clause",
-     "tier": "medium"
+     "main": "Establishment clause",
+     "p": 0.042
     },
     {
-     "name": "Free exercise clause",
-     "tier": "medium"
+     "main": "Free exercise clause",
+     "p": 0.038
     },
     {
-     "name": "Symbolic speech",
-     "tier": "medium"
+     "main": "Symbolic speech",
+     "p": 0.034
     },
     {
-     "name": "Freedom of association",
-     "tier": "medium"
+     "main": "Freedom of association",
+     "p": 0.03
     },
     {
-     "name": "Prior restraint protection",
-     "tier": "medium"
+     "main": "Prior restraint protection",
+     "p": 0.027
     },
     {
-     "name": "Commercial speech",
-     "tier": "niche"
+     "main": "Commercial speech",
+     "p": 0.0021
     },
     {
-     "name": "Lemon test",
-     "tier": "niche"
+     "main": "Lemon test",
+     "p": 0.0018
     },
     {
-     "name": "Clear and present danger",
-     "tier": "niche"
+     "main": "Clear and present danger",
+     "p": 0.0016
     },
     {
-     "name": "Time, place and manner restrictions",
-     "tier": "niche"
+     "main": "Time, place and manner restrictions",
+     "p": 0.0014
     },
     {
-     "name": "Libel",
-     "tier": "niche"
+     "main": "Libel",
+     "p": 0.0012
     },
     {
-     "name": "Slander",
-     "tier": "niche"
+     "main": "Slander",
+     "p": 0.0011
     },
     {
-     "name": "Obscenity",
-     "tier": "niche"
+     "main": "Obscenity",
+     "p": 0.00092
     },
     {
-     "name": "Fighting words",
-     "tier": "niche"
+     "main": "Fighting words",
+     "p": 0.0008
     },
     {
-     "name": "Incitement",
-     "tier": "niche"
+     "main": "Incitement",
+     "p": 0.00069
     },
     {
-     "name": "Student speech",
-     "tier": "niche"
+     "main": "Student speech",
+     "p": 0.0006
     },
     {
-     "name": "Separation of church and state",
-     "tier": "niche"
+     "main": "Separation of church and state",
+     "p": 0.00053
     },
     {
-     "name": "Expressive conduct",
-     "tier": "niche"
+     "main": "Expressive conduct",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -1715,95 +1715,95 @@
    "topic": "Civil Liberties",
    "answers": [
     {
-     "name": "Right to an attorney",
-     "tier": "broad",
+     "main": "Right to an attorney",
      "aliases": [
       "right to counsel"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Right to remain silent",
-     "tier": "broad"
+     "main": "Right to remain silent",
+     "p": 0.17
     },
     {
-     "name": "Trial by jury",
-     "tier": "broad"
+     "main": "Trial by jury",
+     "p": 0.14
     },
     {
-     "name": "Due process",
-     "tier": "broad"
+     "main": "Due process",
+     "p": 0.12
     },
     {
-     "name": "Protection against self-incrimination",
-     "tier": "medium"
+     "main": "Protection against self-incrimination",
+     "p": 0.046
     },
     {
-     "name": "Protection against double jeopardy",
-     "tier": "medium"
+     "main": "Protection against double jeopardy",
+     "p": 0.041
     },
     {
-     "name": "Speedy and public trial",
-     "tier": "medium"
+     "main": "Speedy and public trial",
+     "p": 0.037
     },
     {
-     "name": "Protection from unreasonable searches",
-     "tier": "medium"
+     "main": "Protection from unreasonable searches",
+     "p": 0.033
     },
     {
-     "name": "No cruel and unusual punishment",
-     "tier": "medium"
+     "main": "No cruel and unusual punishment",
+     "p": 0.029
     },
     {
-     "name": "Miranda rights",
-     "tier": "medium"
+     "main": "Miranda rights",
+     "p": 0.026
     },
     {
-     "name": "Exclusionary rule",
-     "tier": "niche"
+     "main": "Exclusionary rule",
+     "p": 0.0023
     },
     {
-     "name": "Probable cause",
-     "tier": "niche"
+     "main": "Probable cause",
+     "p": 0.002
     },
     {
-     "name": "Search warrant",
-     "tier": "niche"
+     "main": "Search warrant",
+     "p": 0.0018
     },
     {
-     "name": "Habeas corpus",
-     "tier": "niche"
+     "main": "Habeas corpus",
+     "p": 0.0015
     },
     {
-     "name": "Grand jury indictment",
-     "tier": "niche"
+     "main": "Grand jury indictment",
+     "p": 0.0013
     },
     {
-     "name": "Confront witnesses",
-     "tier": "niche"
+     "main": "Confront witnesses",
+     "p": 0.0012
     },
     {
-     "name": "Excessive bail",
-     "tier": "niche"
+     "main": "Excessive bail",
+     "p": 0.001
     },
     {
-     "name": "Presumption of innocence",
-     "tier": "niche"
+     "main": "Presumption of innocence",
+     "p": 0.00087
     },
     {
-     "name": "Right to an impartial jury",
-     "tier": "niche"
+     "main": "Right to an impartial jury",
+     "p": 0.00076
     },
     {
-     "name": "Ex post facto protection",
-     "tier": "niche"
+     "main": "Ex post facto protection",
+     "p": 0.00066
     },
     {
-     "name": "Bill of attainder protection",
-     "tier": "niche"
+     "main": "Bill of attainder protection",
+     "p": 0.00057
     },
     {
-     "name": "Public defender",
-     "tier": "niche"
+     "main": "Public defender",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -1817,94 +1817,94 @@
    "topic": "Civil Rights",
    "answers": [
     {
-     "name": "Civil Rights Act of 1964",
-     "tier": "broad"
+     "main": "Civil Rights Act of 1964",
+     "p": 0.18
     },
     {
-     "name": "Voting Rights Act of 1965",
-     "tier": "broad"
+     "main": "Voting Rights Act of 1965",
+     "p": 0.15
     },
     {
-     "name": "14th Amendment",
-     "tier": "broad"
+     "main": "14th Amendment",
+     "p": 0.13
     },
     {
-     "name": "13th Amendment",
-     "tier": "broad"
+     "main": "13th Amendment",
+     "p": 0.11
     },
     {
-     "name": "19th Amendment",
-     "tier": "broad"
+     "main": "19th Amendment",
+     "p": 0.096
     },
     {
-     "name": "15th Amendment",
-     "tier": "medium"
+     "main": "15th Amendment",
+     "p": 0.042
     },
     {
-     "name": "Title IX",
-     "tier": "medium"
+     "main": "Title IX",
+     "p": 0.038
     },
     {
-     "name": "Americans with Disabilities Act",
-     "tier": "medium",
+     "main": "Americans with Disabilities Act",
      "aliases": [
       "ADA"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "24th Amendment",
-     "tier": "medium"
+     "main": "24th Amendment",
+     "p": 0.03
     },
     {
-     "name": "Civil Rights Act of 1968",
-     "tier": "medium",
+     "main": "Civil Rights Act of 1968",
      "aliases": [
       "Fair Housing Act"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Equal Pay Act",
-     "tier": "niche"
+     "main": "Equal Pay Act",
+     "p": 0.0021
     },
     {
-     "name": "Age Discrimination in Employment Act",
-     "tier": "niche"
+     "main": "Age Discrimination in Employment Act",
+     "p": 0.0018
     },
     {
-     "name": "26th Amendment",
-     "tier": "niche"
+     "main": "26th Amendment",
+     "p": 0.0016
     },
     {
-     "name": "Civil Rights Act of 1957",
-     "tier": "niche"
+     "main": "Civil Rights Act of 1957",
+     "p": 0.0014
     },
     {
-     "name": "Equal Rights Amendment",
-     "tier": "niche"
+     "main": "Equal Rights Amendment",
+     "p": 0.0012
     },
     {
-     "name": "Lilly Ledbetter Fair Pay Act",
-     "tier": "niche"
+     "main": "Lilly Ledbetter Fair Pay Act",
+     "p": 0.0011
     },
     {
-     "name": "Indian Citizenship Act",
-     "tier": "niche"
+     "main": "Indian Citizenship Act",
+     "p": 0.00092
     },
     {
-     "name": "Rehabilitation Act",
-     "tier": "niche"
+     "main": "Rehabilitation Act",
+     "p": 0.0008
     },
     {
-     "name": "Pregnancy Discrimination Act",
-     "tier": "niche"
+     "main": "Pregnancy Discrimination Act",
+     "p": 0.00069
     },
     {
-     "name": "Help America Vote Act",
-     "tier": "niche"
+     "main": "Help America Vote Act",
+     "p": 0.0006
     },
     {
-     "name": "Motor Voter Act",
-     "tier": "niche"
+     "main": "Motor Voter Act",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -1918,80 +1918,80 @@
    "topic": "Civil Rights",
    "answers": [
     {
-     "name": "Equal protection clause",
-     "tier": "broad"
+     "main": "Equal protection clause",
+     "p": 0.21
     },
     {
-     "name": "Due process clause",
-     "tier": "broad"
+     "main": "Due process clause",
+     "p": 0.18
     },
     {
-     "name": "Incorporation",
-     "tier": "broad"
+     "main": "Incorporation",
+     "p": 0.15
     },
     {
-     "name": "Citizenship",
-     "tier": "broad"
+     "main": "Citizenship",
+     "p": 0.13
     },
     {
-     "name": "Selective incorporation",
-     "tier": "medium"
+     "main": "Selective incorporation",
+     "p": 0.05
     },
     {
-     "name": "Privileges or immunities clause",
-     "tier": "medium"
+     "main": "Privileges or immunities clause",
+     "p": 0.044
     },
     {
-     "name": "Substantive due process",
-     "tier": "medium"
+     "main": "Substantive due process",
+     "p": 0.039
     },
     {
-     "name": "Procedural due process",
-     "tier": "medium"
+     "main": "Procedural due process",
+     "p": 0.035
     },
     {
-     "name": "Total incorporation",
-     "tier": "niche"
+     "main": "Total incorporation",
+     "p": 0.0025
     },
     {
-     "name": "Strict scrutiny",
-     "tier": "niche"
+     "main": "Strict scrutiny",
+     "p": 0.0022
     },
     {
-     "name": "Intermediate scrutiny",
-     "tier": "niche"
+     "main": "Intermediate scrutiny",
+     "p": 0.0019
     },
     {
-     "name": "Rational basis test",
-     "tier": "niche"
+     "main": "Rational basis test",
+     "p": 0.0016
     },
     {
-     "name": "Suspect classification",
-     "tier": "niche"
+     "main": "Suspect classification",
+     "p": 0.0014
     },
     {
-     "name": "Affirmative action",
-     "tier": "niche"
+     "main": "Affirmative action",
+     "p": 0.0012
     },
     {
-     "name": "De jure segregation",
-     "tier": "niche"
+     "main": "De jure segregation",
+     "p": 0.0011
     },
     {
-     "name": "De facto segregation",
-     "tier": "niche"
+     "main": "De facto segregation",
+     "p": 0.00093
     },
     {
-     "name": "Gitlow v. New York",
-     "tier": "niche"
+     "main": "Gitlow v. New York",
+     "p": 0.00081
     },
     {
-     "name": "McDonald v. Chicago",
-     "tier": "niche"
+     "main": "McDonald v. Chicago",
+     "p": 0.00071
     },
     {
-     "name": "Palko v. Connecticut",
-     "tier": "niche"
+     "main": "Palko v. Connecticut",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -2005,88 +2005,88 @@
    "topic": "Federalism",
    "answers": [
     {
-     "name": "Dual federalism",
-     "tier": "broad"
+     "main": "Dual federalism",
+     "p": 0.2
     },
     {
-     "name": "Cooperative federalism",
-     "tier": "broad"
+     "main": "Cooperative federalism",
+     "p": 0.17
     },
     {
-     "name": "Block grant",
-     "tier": "broad"
+     "main": "Block grant",
+     "p": 0.15
     },
     {
-     "name": "Categorical grant",
-     "tier": "broad"
+     "main": "Categorical grant",
+     "p": 0.13
     },
     {
-     "name": "Fiscal federalism",
-     "tier": "medium"
+     "main": "Fiscal federalism",
+     "p": 0.048
     },
     {
-     "name": "New federalism",
-     "tier": "medium"
+     "main": "New federalism",
+     "p": 0.042
     },
     {
-     "name": "Unfunded mandate",
-     "tier": "medium"
+     "main": "Unfunded mandate",
+     "p": 0.038
     },
     {
-     "name": "Mandate",
-     "tier": "medium"
+     "main": "Mandate",
+     "p": 0.034
     },
     {
-     "name": "Devolution",
-     "tier": "medium"
+     "main": "Devolution",
+     "p": 0.03
     },
     {
-     "name": "Layer cake federalism",
-     "tier": "niche"
+     "main": "Layer cake federalism",
+     "p": 0.0024
     },
     {
-     "name": "Marble cake federalism",
-     "tier": "niche"
+     "main": "Marble cake federalism",
+     "p": 0.0021
     },
     {
-     "name": "Picket fence federalism",
-     "tier": "niche"
+     "main": "Picket fence federalism",
+     "p": 0.0018
     },
     {
-     "name": "Revenue sharing",
-     "tier": "niche"
+     "main": "Revenue sharing",
+     "p": 0.0016
     },
     {
-     "name": "Project grant",
-     "tier": "niche"
+     "main": "Project grant",
+     "p": 0.0014
     },
     {
-     "name": "Formula grant",
-     "tier": "niche"
+     "main": "Formula grant",
+     "p": 0.0012
     },
     {
-     "name": "Creative federalism",
-     "tier": "niche"
+     "main": "Creative federalism",
+     "p": 0.001
     },
     {
-     "name": "Coercive federalism",
-     "tier": "niche"
+     "main": "Coercive federalism",
+     "p": 0.0009
     },
     {
-     "name": "Preemption",
-     "tier": "niche"
+     "main": "Preemption",
+     "p": 0.00078
     },
     {
-     "name": "Full faith and credit clause",
-     "tier": "niche"
+     "main": "Full faith and credit clause",
+     "p": 0.00068
     },
     {
-     "name": "Privileges and immunities clause",
-     "tier": "niche"
+     "main": "Privileges and immunities clause",
+     "p": 0.00059
     },
     {
-     "name": "Extradition",
-     "tier": "niche"
+     "main": "Extradition",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -2100,100 +2100,100 @@
    "topic": "Elections",
    "answers": [
     {
-     "name": "Primary",
-     "tier": "broad"
+     "main": "Primary",
+     "p": 0.17
     },
     {
-     "name": "General election",
-     "tier": "broad"
+     "main": "General election",
+     "p": 0.15
     },
     {
-     "name": "Midterm election",
-     "tier": "broad"
+     "main": "Midterm election",
+     "p": 0.13
     },
     {
-     "name": "Electoral College",
-     "tier": "broad"
+     "main": "Electoral College",
+     "p": 0.11
     },
     {
-     "name": "Caucus",
-     "tier": "broad"
+     "main": "Caucus",
+     "p": 0.094
     },
     {
-     "name": "Closed primary",
-     "tier": "medium"
+     "main": "Closed primary",
+     "p": 0.041
     },
     {
-     "name": "Open primary",
-     "tier": "medium"
+     "main": "Open primary",
+     "p": 0.037
     },
     {
-     "name": "Winner-take-all",
-     "tier": "medium"
+     "main": "Winner-take-all",
+     "p": 0.033
     },
     {
-     "name": "Runoff",
-     "tier": "medium"
+     "main": "Runoff",
+     "p": 0.029
     },
     {
-     "name": "Recall election",
-     "tier": "medium"
+     "main": "Recall election",
+     "p": 0.026
     },
     {
-     "name": "Popular vote",
-     "tier": "medium"
+     "main": "Popular vote",
+     "p": 0.023
     },
     {
-     "name": "Blanket primary",
-     "tier": "niche"
+     "main": "Blanket primary",
+     "p": 0.0021
     },
     {
-     "name": "Jungle primary",
-     "tier": "niche"
+     "main": "Jungle primary",
+     "p": 0.0018
     },
     {
-     "name": "Superdelegates",
-     "tier": "niche"
+     "main": "Superdelegates",
+     "p": 0.0016
     },
     {
-     "name": "Proportional representation",
-     "tier": "niche"
+     "main": "Proportional representation",
+     "p": 0.0014
     },
     {
-     "name": "Ranked-choice voting",
-     "tier": "niche"
+     "main": "Ranked-choice voting",
+     "p": 0.0012
     },
     {
-     "name": "Plurality",
-     "tier": "niche"
+     "main": "Plurality",
+     "p": 0.001
     },
     {
-     "name": "Majority",
-     "tier": "niche"
+     "main": "Majority",
+     "p": 0.00089
     },
     {
-     "name": "Referendum",
-     "tier": "niche"
+     "main": "Referendum",
+     "p": 0.00078
     },
     {
-     "name": "Initiative",
-     "tier": "niche"
+     "main": "Initiative",
+     "p": 0.00068
     },
     {
-     "name": "Front-loading",
-     "tier": "niche"
+     "main": "Front-loading",
+     "p": 0.00059
     },
     {
-     "name": "Invisible primary",
-     "tier": "niche"
+     "main": "Invisible primary",
+     "p": 0.00051
     },
     {
-     "name": "Faithless elector",
-     "tier": "niche"
+     "main": "Faithless elector",
+     "p": 0.00044
     },
     {
-     "name": "Single-member district",
-     "tier": "niche"
+     "main": "Single-member district",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -2207,100 +2207,100 @@
    "topic": "Political Behavior",
    "answers": [
     {
-     "name": "Age",
-     "tier": "broad"
+     "main": "Age",
+     "p": 0.17
     },
     {
-     "name": "Education",
-     "tier": "broad"
+     "main": "Education",
+     "p": 0.15
     },
     {
-     "name": "Income",
-     "tier": "broad"
+     "main": "Income",
+     "p": 0.13
     },
     {
-     "name": "Party identification",
-     "tier": "broad"
+     "main": "Party identification",
+     "p": 0.11
     },
     {
-     "name": "Race",
-     "tier": "broad"
+     "main": "Race",
+     "p": 0.094
     },
     {
-     "name": "Religion",
-     "tier": "medium"
+     "main": "Religion",
+     "p": 0.041
     },
     {
-     "name": "Gender",
-     "tier": "medium"
+     "main": "Gender",
+     "p": 0.037
     },
     {
-     "name": "Region",
-     "tier": "medium"
+     "main": "Region",
+     "p": 0.033
     },
     {
-     "name": "Candidate's personality",
-     "tier": "medium"
+     "main": "Candidate's personality",
+     "p": 0.029
     },
     {
-     "name": "Issues",
-     "tier": "medium"
+     "main": "Issues",
+     "p": 0.026
     },
     {
-     "name": "Voter ID laws",
-     "tier": "medium"
+     "main": "Voter ID laws",
+     "p": 0.023
     },
     {
-     "name": "Rational choice voting",
-     "tier": "niche"
+     "main": "Rational choice voting",
+     "p": 0.0021
     },
     {
-     "name": "Retrospective voting",
-     "tier": "niche"
+     "main": "Retrospective voting",
+     "p": 0.0018
     },
     {
-     "name": "Prospective voting",
-     "tier": "niche"
+     "main": "Prospective voting",
+     "p": 0.0016
     },
     {
-     "name": "Party-line voting",
-     "tier": "niche"
+     "main": "Party-line voting",
+     "p": 0.0014
     },
     {
-     "name": "Political efficacy",
-     "tier": "niche"
+     "main": "Political efficacy",
+     "p": 0.0012
     },
     {
-     "name": "Registration requirements",
-     "tier": "niche"
+     "main": "Registration requirements",
+     "p": 0.001
     },
     {
-     "name": "Gender gap",
-     "tier": "niche"
+     "main": "Gender gap",
+     "p": 0.00089
     },
     {
-     "name": "Incumbency",
-     "tier": "niche"
+     "main": "Incumbency",
+     "p": 0.00078
     },
     {
-     "name": "Political socialization",
-     "tier": "niche"
+     "main": "Political socialization",
+     "p": 0.00068
     },
     {
-     "name": "Motor Voter Act",
-     "tier": "niche"
+     "main": "Motor Voter Act",
+     "p": 0.00059
     },
     {
-     "name": "Same-day registration",
-     "tier": "niche"
+     "main": "Same-day registration",
+     "p": 0.00051
     },
     {
-     "name": "Early voting",
-     "tier": "niche"
+     "main": "Early voting",
+     "p": 0.00044
     },
     {
-     "name": "Mail-in ballots",
-     "tier": "niche"
+     "main": "Mail-in ballots",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -2314,87 +2314,87 @@
    "topic": "Political Behavior",
    "answers": [
     {
-     "name": "Family",
-     "tier": "broad"
+     "main": "Family",
+     "p": 0.18
     },
     {
-     "name": "School",
-     "tier": "broad"
+     "main": "School",
+     "p": 0.15
     },
     {
-     "name": "Media",
-     "tier": "broad"
+     "main": "Media",
+     "p": 0.13
     },
     {
-     "name": "Peers",
-     "tier": "broad",
+     "main": "Peers",
      "aliases": [
       "friends"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Religion",
-     "tier": "broad"
+     "main": "Religion",
+     "p": 0.097
     },
     {
-     "name": "Social media",
-     "tier": "medium"
+     "main": "Social media",
+     "p": 0.042
     },
     {
-     "name": "Workplace",
-     "tier": "medium"
+     "main": "Workplace",
+     "p": 0.038
     },
     {
-     "name": "Community",
-     "tier": "medium"
+     "main": "Community",
+     "p": 0.034
     },
     {
-     "name": "Generational effects",
-     "tier": "medium"
+     "main": "Generational effects",
+     "p": 0.03
     },
     {
-     "name": "Political events",
-     "tier": "medium"
+     "main": "Political events",
+     "p": 0.027
     },
     {
-     "name": "Civic organizations",
-     "tier": "niche"
+     "main": "Civic organizations",
+     "p": 0.0021
     },
     {
-     "name": "Lifecycle effects",
-     "tier": "niche"
+     "main": "Lifecycle effects",
+     "p": 0.0018
     },
     {
-     "name": "Period effects",
-     "tier": "niche"
+     "main": "Period effects",
+     "p": 0.0016
     },
     {
-     "name": "Globalization",
-     "tier": "niche"
+     "main": "Globalization",
+     "p": 0.0014
     },
     {
-     "name": "Opinion leaders",
-     "tier": "niche"
+     "main": "Opinion leaders",
+     "p": 0.0012
     },
     {
-     "name": "Military service",
-     "tier": "niche"
+     "main": "Military service",
+     "p": 0.0011
     },
     {
-     "name": "Teachers",
-     "tier": "niche"
+     "main": "Teachers",
+     "p": 0.00092
     },
     {
-     "name": "Political campaigns",
-     "tier": "niche"
+     "main": "Political campaigns",
+     "p": 0.0008
     },
     {
-     "name": "Interest groups",
-     "tier": "niche"
+     "main": "Interest groups",
+     "p": 0.0007
     },
     {
-     "name": "Cohort effects",
-     "tier": "niche"
+     "main": "Cohort effects",
+     "p": 0.0006
     }
    ],
    "decoys": [
@@ -2408,100 +2408,100 @@
    "topic": "Political Ideology",
    "answers": [
     {
-     "name": "Liberal",
-     "tier": "broad"
+     "main": "Liberal",
+     "p": 0.17
     },
     {
-     "name": "Conservative",
-     "tier": "broad"
+     "main": "Conservative",
+     "p": 0.15
     },
     {
-     "name": "Moderate",
-     "tier": "broad"
+     "main": "Moderate",
+     "p": 0.13
     },
     {
-     "name": "Libertarian",
-     "tier": "broad"
+     "main": "Libertarian",
+     "p": 0.11
     },
     {
-     "name": "Socialist",
-     "tier": "broad"
+     "main": "Socialist",
+     "p": 0.094
     },
     {
-     "name": "Progressive",
-     "tier": "medium"
+     "main": "Progressive",
+     "p": 0.041
     },
     {
-     "name": "Populist",
-     "tier": "medium"
+     "main": "Populist",
+     "p": 0.037
     },
     {
-     "name": "Left wing",
-     "tier": "medium"
+     "main": "Left wing",
+     "p": 0.033
     },
     {
-     "name": "Right wing",
-     "tier": "medium"
+     "main": "Right wing",
+     "p": 0.029
     },
     {
-     "name": "Centrist",
-     "tier": "medium"
+     "main": "Centrist",
+     "p": 0.026
     },
     {
-     "name": "Independent",
-     "tier": "medium"
+     "main": "Independent",
+     "p": 0.023
     },
     {
-     "name": "Neoconservative",
-     "tier": "niche"
+     "main": "Neoconservative",
+     "p": 0.0021
     },
     {
-     "name": "Neoliberal",
-     "tier": "niche"
+     "main": "Neoliberal",
+     "p": 0.0018
     },
     {
-     "name": "Social conservative",
-     "tier": "niche"
+     "main": "Social conservative",
+     "p": 0.0016
     },
     {
-     "name": "Fiscal conservative",
-     "tier": "niche"
+     "main": "Fiscal conservative",
+     "p": 0.0014
     },
     {
-     "name": "Communitarian",
-     "tier": "niche"
+     "main": "Communitarian",
+     "p": 0.0012
     },
     {
-     "name": "Authoritarian",
-     "tier": "niche"
+     "main": "Authoritarian",
+     "p": 0.001
     },
     {
-     "name": "Democratic socialist",
-     "tier": "niche"
+     "main": "Democratic socialist",
+     "p": 0.00089
     },
     {
-     "name": "Green politics",
-     "tier": "niche"
+     "main": "Green politics",
+     "p": 0.00078
     },
     {
-     "name": "Classical liberalism",
-     "tier": "niche"
+     "main": "Classical liberalism",
+     "p": 0.00068
     },
     {
-     "name": "Paleoconservative",
-     "tier": "niche"
+     "main": "Paleoconservative",
+     "p": 0.00059
     },
     {
-     "name": "Anarchist",
-     "tier": "niche"
+     "main": "Anarchist",
+     "p": 0.00051
     },
     {
-     "name": "Statist",
-     "tier": "niche"
+     "main": "Statist",
+     "p": 0.00044
     },
     {
-     "name": "Nationalist",
-     "tier": "niche"
+     "main": "Nationalist",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -2515,96 +2515,96 @@
    "topic": "Political Behavior",
    "answers": [
     {
-     "name": "Poll",
-     "tier": "broad"
+     "main": "Poll",
+     "p": 0.19
     },
     {
-     "name": "Sample",
-     "tier": "broad"
+     "main": "Sample",
+     "p": 0.17
     },
     {
-     "name": "Margin of error",
-     "tier": "broad"
+     "main": "Margin of error",
+     "p": 0.14
     },
     {
-     "name": "Survey",
-     "tier": "broad"
+     "main": "Survey",
+     "p": 0.12
     },
     {
-     "name": "Random sample",
-     "tier": "medium"
+     "main": "Random sample",
+     "p": 0.046
     },
     {
-     "name": "Exit poll",
-     "tier": "medium"
+     "main": "Exit poll",
+     "p": 0.041
     },
     {
-     "name": "Tracking poll",
-     "tier": "medium"
+     "main": "Tracking poll",
+     "p": 0.037
     },
     {
-     "name": "Push poll",
-     "tier": "medium"
+     "main": "Push poll",
+     "p": 0.033
     },
     {
-     "name": "Benchmark poll",
-     "tier": "medium"
+     "main": "Benchmark poll",
+     "p": 0.029
     },
     {
-     "name": "Sampling error",
-     "tier": "medium"
+     "main": "Sampling error",
+     "p": 0.026
     },
     {
-     "name": "Representative sample",
-     "tier": "niche"
+     "main": "Representative sample",
+     "p": 0.0023
     },
     {
-     "name": "Question wording",
-     "tier": "niche"
+     "main": "Question wording",
+     "p": 0.002
     },
     {
-     "name": "Weighting",
-     "tier": "niche"
+     "main": "Weighting",
+     "p": 0.0018
     },
     {
-     "name": "Opinion poll",
-     "tier": "niche"
+     "main": "Opinion poll",
+     "p": 0.0015
     },
     {
-     "name": "Straw poll",
-     "tier": "niche"
+     "main": "Straw poll",
+     "p": 0.0013
     },
     {
-     "name": "Entrance poll",
-     "tier": "niche"
+     "main": "Entrance poll",
+     "p": 0.0012
     },
     {
-     "name": "Focus group",
-     "tier": "niche"
+     "main": "Focus group",
+     "p": 0.001
     },
     {
-     "name": "Bradley effect",
-     "tier": "niche"
+     "main": "Bradley effect",
+     "p": 0.00087
     },
     {
-     "name": "Undecided voters",
-     "tier": "niche"
+     "main": "Undecided voters",
+     "p": 0.00076
     },
     {
-     "name": "Likely voters",
-     "tier": "niche"
+     "main": "Likely voters",
+     "p": 0.00066
     },
     {
-     "name": "Registered voters",
-     "tier": "niche"
+     "main": "Registered voters",
+     "p": 0.00057
     },
     {
-     "name": "Nonresponse bias",
-     "tier": "niche"
+     "main": "Nonresponse bias",
+     "p": 0.0005
     },
     {
-     "name": "Margin of victory",
-     "tier": "niche"
+     "main": "Margin of victory",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -2618,92 +2618,92 @@
    "topic": "Political Parties",
    "answers": [
     {
-     "name": "Recruit candidates",
-     "tier": "broad"
+     "main": "Recruit candidates",
+     "p": 0.2
     },
     {
-     "name": "Nominate candidates",
-     "tier": "broad"
+     "main": "Nominate candidates",
+     "p": 0.17
     },
     {
-     "name": "Mobilize voters",
-     "tier": "broad"
+     "main": "Mobilize voters",
+     "p": 0.15
     },
     {
-     "name": "Fundraising",
-     "tier": "broad"
+     "main": "Fundraising",
+     "p": 0.13
     },
     {
-     "name": "Party platform",
-     "tier": "medium"
+     "main": "Party platform",
+     "p": 0.048
     },
     {
-     "name": "Organize government",
-     "tier": "medium"
+     "main": "Organize government",
+     "p": 0.042
     },
     {
-     "name": "Educate voters",
-     "tier": "medium"
+     "main": "Educate voters",
+     "p": 0.038
     },
     {
-     "name": "Linkage institution",
-     "tier": "medium"
+     "main": "Linkage institution",
+     "p": 0.034
     },
     {
-     "name": "Opposition",
-     "tier": "medium"
+     "main": "Opposition",
+     "p": 0.03
     },
     {
-     "name": "Party coalition",
-     "tier": "niche"
+     "main": "Party coalition",
+     "p": 0.0024
     },
     {
-     "name": "Realignment",
-     "tier": "niche"
+     "main": "Realignment",
+     "p": 0.0021
     },
     {
-     "name": "Dealignment",
-     "tier": "niche"
+     "main": "Dealignment",
+     "p": 0.0018
     },
     {
-     "name": "Critical election",
-     "tier": "niche"
+     "main": "Critical election",
+     "p": 0.0016
     },
     {
-     "name": "Party machine",
-     "tier": "niche"
+     "main": "Party machine",
+     "p": 0.0014
     },
     {
-     "name": "National convention",
-     "tier": "niche"
+     "main": "National convention",
+     "p": 0.0012
     },
     {
-     "name": "Party polarization",
-     "tier": "niche"
+     "main": "Party polarization",
+     "p": 0.001
     },
     {
-     "name": "Candidate-centered campaigns",
-     "tier": "niche"
+     "main": "Candidate-centered campaigns",
+     "p": 0.0009
     },
     {
-     "name": "Third parties",
-     "tier": "niche"
+     "main": "Third parties",
+     "p": 0.00078
     },
     {
-     "name": "Two-party system",
-     "tier": "niche"
+     "main": "Two-party system",
+     "p": 0.00068
     },
     {
-     "name": "Winner-take-all effect",
-     "tier": "niche"
+     "main": "Winner-take-all effect",
+     "p": 0.00059
     },
     {
-     "name": "Duverger's law",
-     "tier": "niche"
+     "main": "Duverger's law",
+     "p": 0.00052
     },
     {
-     "name": "Party-in-the-electorate",
-     "tier": "niche"
+     "main": "Party-in-the-electorate",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -2717,103 +2717,103 @@
    "topic": "Interest Groups",
    "answers": [
     {
-     "name": "Lobbying",
-     "tier": "broad"
+     "main": "Lobbying",
+     "p": 0.19
     },
     {
-     "name": "Interest group",
-     "tier": "broad"
+     "main": "Interest group",
+     "p": 0.17
     },
     {
-     "name": "PAC",
-     "tier": "broad",
+     "main": "PAC",
      "aliases": [
       "political action committee"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Super PAC",
-     "tier": "broad"
+     "main": "Super PAC",
+     "p": 0.12
     },
     {
-     "name": "Grassroots lobbying",
-     "tier": "medium"
+     "main": "Grassroots lobbying",
+     "p": 0.046
     },
     {
-     "name": "Amicus brief",
-     "tier": "medium"
+     "main": "Amicus brief",
+     "p": 0.041
     },
     {
-     "name": "Litigation",
-     "tier": "medium"
+     "main": "Litigation",
+     "p": 0.037
     },
     {
-     "name": "Campaign contributions",
-     "tier": "medium"
+     "main": "Campaign contributions",
+     "p": 0.033
     },
     {
-     "name": "Single-issue group",
-     "tier": "medium"
+     "main": "Single-issue group",
+     "p": 0.029
     },
     {
-     "name": "Public interest group",
-     "tier": "medium"
+     "main": "Public interest group",
+     "p": 0.026
     },
     {
-     "name": "Iron triangle",
-     "tier": "niche"
+     "main": "Iron triangle",
+     "p": 0.0023
     },
     {
-     "name": "Issue network",
-     "tier": "niche"
+     "main": "Issue network",
+     "p": 0.002
     },
     {
-     "name": "Free rider problem",
-     "tier": "niche"
+     "main": "Free rider problem",
+     "p": 0.0017
     },
     {
-     "name": "Revolving door",
-     "tier": "niche"
+     "main": "Revolving door",
+     "p": 0.0015
     },
     {
-     "name": "527 group",
-     "tier": "niche"
+     "main": "527 group",
+     "p": 0.0013
     },
     {
-     "name": "Dark money",
-     "tier": "niche"
+     "main": "Dark money",
+     "p": 0.0012
     },
     {
-     "name": "Astroturfing",
-     "tier": "niche"
+     "main": "Astroturfing",
+     "p": 0.001
     },
     {
-     "name": "Trade association",
-     "tier": "niche"
+     "main": "Trade association",
+     "p": 0.00087
     },
     {
-     "name": "Labor union",
-     "tier": "niche"
+     "main": "Labor union",
+     "p": 0.00076
     },
     {
-     "name": "Professional association",
-     "tier": "niche"
+     "main": "Professional association",
+     "p": 0.00066
     },
     {
-     "name": "Direct lobbying",
-     "tier": "niche"
+     "main": "Direct lobbying",
+     "p": 0.00057
     },
     {
-     "name": "Grassroots mobilization",
-     "tier": "niche"
+     "main": "Grassroots mobilization",
+     "p": 0.0005
     },
     {
-     "name": "Endorsements",
-     "tier": "niche"
+     "main": "Endorsements",
+     "p": 0.00043
     },
     {
-     "name": "Protest",
-     "tier": "niche"
+     "main": "Protest",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -2827,91 +2827,91 @@
    "topic": "Elections",
    "answers": [
     {
-     "name": "Campaign finance",
-     "tier": "broad"
+     "main": "Campaign finance",
+     "p": 0.2
     },
     {
-     "name": "Super PAC",
-     "tier": "broad"
+     "main": "Super PAC",
+     "p": 0.17
     },
     {
-     "name": "PAC",
-     "tier": "broad"
+     "main": "PAC",
+     "p": 0.15
     },
     {
-     "name": "Donations",
-     "tier": "broad"
+     "main": "Donations",
+     "p": 0.13
     },
     {
-     "name": "Citizens United v. FEC",
-     "tier": "medium"
+     "main": "Citizens United v. FEC",
+     "p": 0.048
     },
     {
-     "name": "Bipartisan Campaign Reform Act",
-     "tier": "medium",
+     "main": "Bipartisan Campaign Reform Act",
      "aliases": [
       "McCain-Feingold"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Soft money",
-     "tier": "medium"
+     "main": "Soft money",
+     "p": 0.038
     },
     {
-     "name": "Hard money",
-     "tier": "medium"
+     "main": "Hard money",
+     "p": 0.034
     },
     {
-     "name": "FEC",
-     "tier": "medium"
+     "main": "FEC",
+     "p": 0.03
     },
     {
-     "name": "501(c)(4)",
-     "tier": "niche"
+     "main": "501(c)(4)",
+     "p": 0.0024
     },
     {
-     "name": "Dark money",
-     "tier": "niche"
+     "main": "Dark money",
+     "p": 0.0021
     },
     {
-     "name": "Independent expenditure",
-     "tier": "niche"
+     "main": "Independent expenditure",
+     "p": 0.0018
     },
     {
-     "name": "Matching funds",
-     "tier": "niche"
+     "main": "Matching funds",
+     "p": 0.0016
     },
     {
-     "name": "Buckley v. Valeo",
-     "tier": "niche"
+     "main": "Buckley v. Valeo",
+     "p": 0.0014
     },
     {
-     "name": "Federal Election Campaign Act",
-     "tier": "niche"
+     "main": "Federal Election Campaign Act",
+     "p": 0.0012
     },
     {
-     "name": "Bundling",
-     "tier": "niche"
+     "main": "Bundling",
+     "p": 0.001
     },
     {
-     "name": "Issue ads",
-     "tier": "niche"
+     "main": "Issue ads",
+     "p": 0.0009
     },
     {
-     "name": "Stand by Your Ad provision",
-     "tier": "niche"
+     "main": "Stand by Your Ad provision",
+     "p": 0.00078
     },
     {
-     "name": "Contribution limits",
-     "tier": "niche"
+     "main": "Contribution limits",
+     "p": 0.00068
     },
     {
-     "name": "Public financing",
-     "tier": "niche"
+     "main": "Public financing",
+     "p": 0.00059
     },
     {
-     "name": "SpeechNow.org v. FEC",
-     "tier": "niche"
+     "main": "SpeechNow.org v. FEC",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -2925,100 +2925,100 @@
    "topic": "Media",
    "answers": [
     {
-     "name": "Television",
-     "tier": "broad"
+     "main": "Television",
+     "p": 0.17
     },
     {
-     "name": "Social media",
-     "tier": "broad"
+     "main": "Social media",
+     "p": 0.15
     },
     {
-     "name": "Newspapers",
-     "tier": "broad"
+     "main": "Newspapers",
+     "p": 0.13
     },
     {
-     "name": "Radio",
-     "tier": "broad"
+     "main": "Radio",
+     "p": 0.11
     },
     {
-     "name": "Internet",
-     "tier": "broad"
+     "main": "Internet",
+     "p": 0.094
     },
     {
-     "name": "Agenda setting",
-     "tier": "medium"
+     "main": "Agenda setting",
+     "p": 0.041
     },
     {
-     "name": "Horse-race journalism",
-     "tier": "medium"
+     "main": "Horse-race journalism",
+     "p": 0.037
     },
     {
-     "name": "Bias",
-     "tier": "medium"
+     "main": "Bias",
+     "p": 0.033
     },
     {
-     "name": "Watchdog role",
-     "tier": "medium"
+     "main": "Watchdog role",
+     "p": 0.029
     },
     {
-     "name": "Gatekeeper",
-     "tier": "medium"
+     "main": "Gatekeeper",
+     "p": 0.026
     },
     {
-     "name": "Fake news",
-     "tier": "medium"
+     "main": "Fake news",
+     "p": 0.023
     },
     {
-     "name": "Framing",
-     "tier": "niche"
+     "main": "Framing",
+     "p": 0.0021
     },
     {
-     "name": "Priming",
-     "tier": "niche"
+     "main": "Priming",
+     "p": 0.0018
     },
     {
-     "name": "Echo chamber",
-     "tier": "niche"
+     "main": "Echo chamber",
+     "p": 0.0016
     },
     {
-     "name": "Media consolidation",
-     "tier": "niche"
+     "main": "Media consolidation",
+     "p": 0.0014
     },
     {
-     "name": "Narrowcasting",
-     "tier": "niche"
+     "main": "Narrowcasting",
+     "p": 0.0012
     },
     {
-     "name": "Sound bite",
-     "tier": "niche"
+     "main": "Sound bite",
+     "p": 0.001
     },
     {
-     "name": "Partisan news",
-     "tier": "niche"
+     "main": "Partisan news",
+     "p": 0.00089
     },
     {
-     "name": "Investigative journalism",
-     "tier": "niche"
+     "main": "Investigative journalism",
+     "p": 0.00078
     },
     {
-     "name": "Fairness doctrine",
-     "tier": "niche"
+     "main": "Fairness doctrine",
+     "p": 0.00068
     },
     {
-     "name": "Equal time rule",
-     "tier": "niche"
+     "main": "Equal time rule",
+     "p": 0.00059
     },
     {
-     "name": "Scorekeeper",
-     "tier": "niche"
+     "main": "Scorekeeper",
+     "p": 0.00051
     },
     {
-     "name": "Misinformation",
-     "tier": "niche"
+     "main": "Misinformation",
+     "p": 0.00044
     },
     {
-     "name": "Filter bubble",
-     "tier": "niche"
+     "main": "Filter bubble",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -3032,84 +3032,84 @@
    "topic": "Elections",
    "answers": [
     {
-     "name": "Gerrymandering",
-     "tier": "broad"
+     "main": "Gerrymandering",
+     "p": 0.2
     },
     {
-     "name": "Redistricting",
-     "tier": "broad"
+     "main": "Redistricting",
+     "p": 0.17
     },
     {
-     "name": "Census",
-     "tier": "broad"
+     "main": "Census",
+     "p": 0.15
     },
     {
-     "name": "Apportionment",
-     "tier": "broad"
+     "main": "Apportionment",
+     "p": 0.13
     },
     {
-     "name": "Racial gerrymandering",
-     "tier": "medium"
+     "main": "Racial gerrymandering",
+     "p": 0.048
     },
     {
-     "name": "Partisan gerrymandering",
-     "tier": "medium"
+     "main": "Partisan gerrymandering",
+     "p": 0.043
     },
     {
-     "name": "Packing",
-     "tier": "medium"
+     "main": "Packing",
+     "p": 0.038
     },
     {
-     "name": "Cracking",
-     "tier": "medium"
+     "main": "Cracking",
+     "p": 0.034
     },
     {
-     "name": "Majority-minority district",
-     "tier": "medium"
+     "main": "Majority-minority district",
+     "p": 0.03
     },
     {
-     "name": "Baker v. Carr",
-     "tier": "niche"
+     "main": "Baker v. Carr",
+     "p": 0.0024
     },
     {
-     "name": "Shaw v. Reno",
-     "tier": "niche"
+     "main": "Shaw v. Reno",
+     "p": 0.0021
     },
     {
-     "name": "One person, one vote",
-     "tier": "niche"
+     "main": "One person, one vote",
+     "p": 0.0018
     },
     {
-     "name": "Reynolds v. Sims",
-     "tier": "niche"
+     "main": "Reynolds v. Sims",
+     "p": 0.0016
     },
     {
-     "name": "Independent redistricting commission",
-     "tier": "niche"
+     "main": "Independent redistricting commission",
+     "p": 0.0014
     },
     {
-     "name": "Compactness",
-     "tier": "niche"
+     "main": "Compactness",
+     "p": 0.0012
     },
     {
-     "name": "Contiguity",
-     "tier": "niche"
+     "main": "Contiguity",
+     "p": 0.001
     },
     {
-     "name": "Rucho v. Common Cause",
-     "tier": "niche"
+     "main": "Rucho v. Common Cause",
+     "p": 0.0009
     },
     {
-     "name": "Malapportionment",
-     "tier": "niche"
+     "main": "Malapportionment",
+     "p": 0.00078
     },
     {
-     "name": "Wesberry v. Sanders",
-     "tier": "niche"
+     "main": "Wesberry v. Sanders",
+     "p": 0.00068
     },
     {
-     "name": "Efficiency gap",
-     "tier": "niche"
+     "main": "Efficiency gap",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -3123,92 +3123,92 @@
    "topic": "Public Policy",
    "answers": [
     {
-     "name": "Taxes",
-     "tier": "broad"
+     "main": "Taxes",
+     "p": 0.19
     },
     {
-     "name": "Government spending",
-     "tier": "broad"
+     "main": "Government spending",
+     "p": 0.17
     },
     {
-     "name": "Interest rates",
-     "tier": "broad"
+     "main": "Interest rates",
+     "p": 0.14
     },
     {
-     "name": "Budget",
-     "tier": "broad"
+     "main": "Budget",
+     "p": 0.12
     },
     {
-     "name": "Federal Reserve",
-     "tier": "medium"
+     "main": "Federal Reserve",
+     "p": 0.046
     },
     {
-     "name": "Discount rate",
-     "tier": "medium"
+     "main": "Discount rate",
+     "p": 0.041
     },
     {
-     "name": "Reserve requirement",
-     "tier": "medium"
+     "main": "Reserve requirement",
+     "p": 0.037
     },
     {
-     "name": "Open market operations",
-     "tier": "medium"
+     "main": "Open market operations",
+     "p": 0.033
     },
     {
-     "name": "Stimulus",
-     "tier": "medium"
+     "main": "Stimulus",
+     "p": 0.029
     },
     {
-     "name": "Deficit",
-     "tier": "medium"
+     "main": "Deficit",
+     "p": 0.026
     },
     {
-     "name": "Mandatory spending",
-     "tier": "niche"
+     "main": "Mandatory spending",
+     "p": 0.0023
     },
     {
-     "name": "Discretionary spending",
-     "tier": "niche"
+     "main": "Discretionary spending",
+     "p": 0.002
     },
     {
-     "name": "Entitlements",
-     "tier": "niche"
+     "main": "Entitlements",
+     "p": 0.0018
     },
     {
-     "name": "Debt ceiling",
-     "tier": "niche"
+     "main": "Debt ceiling",
+     "p": 0.0015
     },
     {
-     "name": "Quantitative easing",
-     "tier": "niche"
+     "main": "Quantitative easing",
+     "p": 0.0013
     },
     {
-     "name": "Federal funds rate",
-     "tier": "niche"
+     "main": "Federal funds rate",
+     "p": 0.0012
     },
     {
-     "name": "Keynesian economics",
-     "tier": "niche"
+     "main": "Keynesian economics",
+     "p": 0.001
     },
     {
-     "name": "Supply-side economics",
-     "tier": "niche"
+     "main": "Supply-side economics",
+     "p": 0.00087
     },
     {
-     "name": "Monetarism",
-     "tier": "niche"
+     "main": "Monetarism",
+     "p": 0.00076
     },
     {
-     "name": "Budget reconciliation",
-     "tier": "niche"
+     "main": "Budget reconciliation",
+     "p": 0.00066
     },
     {
-     "name": "Sequestration",
-     "tier": "niche"
+     "main": "Sequestration",
+     "p": 0.00057
     },
     {
-     "name": "Balanced budget amendment",
-     "tier": "niche"
+     "main": "Balanced budget amendment",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -3222,92 +3222,92 @@
    "topic": "Public Policy",
    "answers": [
     {
-     "name": "Social Security",
-     "tier": "broad"
+     "main": "Social Security",
+     "p": 0.2
     },
     {
-     "name": "Medicare",
-     "tier": "broad"
+     "main": "Medicare",
+     "p": 0.17
     },
     {
-     "name": "Medicaid",
-     "tier": "broad"
+     "main": "Medicaid",
+     "p": 0.15
     },
     {
-     "name": "Food stamps",
-     "tier": "broad",
+     "main": "Food stamps",
      "aliases": [
       "SNAP"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Unemployment insurance",
-     "tier": "medium"
+     "main": "Unemployment insurance",
+     "p": 0.048
     },
     {
-     "name": "Affordable Care Act",
-     "tier": "medium",
+     "main": "Affordable Care Act",
      "aliases": [
       "Obamacare"
-     ]
+     ],
+     "p": 0.043
     },
     {
-     "name": "Welfare",
-     "tier": "medium"
+     "main": "Welfare",
+     "p": 0.038
     },
     {
-     "name": "TANF",
-     "tier": "medium"
+     "main": "TANF",
+     "p": 0.034
     },
     {
-     "name": "CHIP",
-     "tier": "medium"
+     "main": "CHIP",
+     "p": 0.03
     },
     {
-     "name": "Supplemental Security Income",
-     "tier": "niche",
+     "main": "Supplemental Security Income",
      "aliases": [
       "SSI"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "WIC",
-     "tier": "niche"
+     "main": "WIC",
+     "p": 0.0021
     },
     {
-     "name": "Earned Income Tax Credit",
-     "tier": "niche",
+     "main": "Earned Income Tax Credit",
      "aliases": [
       "EITC"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Section 8 housing",
-     "tier": "niche"
+     "main": "Section 8 housing",
+     "p": 0.0016
     },
     {
-     "name": "Pell Grants",
-     "tier": "niche"
+     "main": "Pell Grants",
+     "p": 0.0014
     },
     {
-     "name": "School lunch program",
-     "tier": "niche"
+     "main": "School lunch program",
+     "p": 0.0012
     },
     {
-     "name": "Head Start",
-     "tier": "niche"
+     "main": "Head Start",
+     "p": 0.001
     },
     {
-     "name": "Medicare Part D",
-     "tier": "niche"
+     "main": "Medicare Part D",
+     "p": 0.0009
     },
     {
-     "name": "Disability insurance",
-     "tier": "niche"
+     "main": "Disability insurance",
+     "p": 0.00078
     },
     {
-     "name": "Veterans benefits",
-     "tier": "niche"
+     "main": "Veterans benefits",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -3321,84 +3321,84 @@
    "topic": "Checks and Balances",
    "answers": [
     {
-     "name": "Override a veto",
-     "tier": "broad"
+     "main": "Override a veto",
+     "p": 0.18
     },
     {
-     "name": "Impeachment",
-     "tier": "broad"
+     "main": "Impeachment",
+     "p": 0.15
     },
     {
-     "name": "Senate confirmation",
-     "tier": "broad"
+     "main": "Senate confirmation",
+     "p": 0.13
     },
     {
-     "name": "Declare war",
-     "tier": "broad"
+     "main": "Declare war",
+     "p": 0.11
     },
     {
-     "name": "Power of the purse",
-     "tier": "broad"
+     "main": "Power of the purse",
+     "p": 0.097
     },
     {
-     "name": "Judicial review",
-     "tier": "medium"
+     "main": "Judicial review",
+     "p": 0.042
     },
     {
-     "name": "Refuse to ratify treaties",
-     "tier": "medium"
+     "main": "Refuse to ratify treaties",
+     "p": 0.038
     },
     {
-     "name": "Oversight hearings",
-     "tier": "medium"
+     "main": "Oversight hearings",
+     "p": 0.034
     },
     {
-     "name": "War Powers Resolution",
-     "tier": "medium"
+     "main": "War Powers Resolution",
+     "p": 0.03
     },
     {
-     "name": "Subpoena",
-     "tier": "medium"
+     "main": "Subpoena",
+     "p": 0.027
     },
     {
-     "name": "Rejecting nominees",
-     "tier": "niche"
+     "main": "Rejecting nominees",
+     "p": 0.0021
     },
     {
-     "name": "Cutting appropriations",
-     "tier": "niche"
+     "main": "Cutting appropriations",
+     "p": 0.0018
     },
     {
-     "name": "Legislative veto",
-     "tier": "niche"
+     "main": "Legislative veto",
+     "p": 0.0016
     },
     {
-     "name": "Investigative committees",
-     "tier": "niche"
+     "main": "Investigative committees",
+     "p": 0.0014
     },
     {
-     "name": "United States v. Nixon",
-     "tier": "niche"
+     "main": "United States v. Nixon",
+     "p": 0.0012
     },
     {
-     "name": "Youngstown Sheet & Tube v. Sawyer",
-     "tier": "niche"
+     "main": "Youngstown Sheet & Tube v. Sawyer",
+     "p": 0.0011
     },
     {
-     "name": "Advice and consent",
-     "tier": "niche"
+     "main": "Advice and consent",
+     "p": 0.00092
     },
     {
-     "name": "Removal from office",
-     "tier": "niche"
+     "main": "Removal from office",
+     "p": 0.0008
     },
     {
-     "name": "Amending the Constitution",
-     "tier": "niche"
+     "main": "Amending the Constitution",
+     "p": 0.0007
     },
     {
-     "name": "Congressional Review Act",
-     "tier": "niche"
+     "main": "Congressional Review Act",
+     "p": 0.0006
     }
    ],
    "decoys": [
@@ -3412,80 +3412,80 @@
    "topic": "Checks and Balances",
    "answers": [
     {
-     "name": "Veto",
-     "tier": "broad"
+     "main": "Veto",
+     "p": 0.2
     },
     {
-     "name": "Appoint judges",
-     "tier": "broad"
+     "main": "Appoint judges",
+     "p": 0.17
     },
     {
-     "name": "Pardon",
-     "tier": "broad"
+     "main": "Pardon",
+     "p": 0.15
     },
     {
-     "name": "Executive order",
-     "tier": "broad"
+     "main": "Executive order",
+     "p": 0.13
     },
     {
-     "name": "Pocket veto",
-     "tier": "medium"
+     "main": "Pocket veto",
+     "p": 0.048
     },
     {
-     "name": "Call special sessions",
-     "tier": "medium"
+     "main": "Call special sessions",
+     "p": 0.043
     },
     {
-     "name": "Signing statements",
-     "tier": "medium"
+     "main": "Signing statements",
+     "p": 0.038
     },
     {
-     "name": "Nominate Supreme Court justices",
-     "tier": "medium"
+     "main": "Nominate Supreme Court justices",
+     "p": 0.034
     },
     {
-     "name": "Enforce or refuse to enforce rulings",
-     "tier": "medium"
+     "main": "Enforce or refuse to enforce rulings",
+     "p": 0.03
     },
     {
-     "name": "Recess appointments",
-     "tier": "niche"
+     "main": "Recess appointments",
+     "p": 0.0024
     },
     {
-     "name": "Executive privilege",
-     "tier": "niche"
+     "main": "Executive privilege",
+     "p": 0.0021
     },
     {
-     "name": "Bully pulpit",
-     "tier": "niche"
+     "main": "Bully pulpit",
+     "p": 0.0018
     },
     {
-     "name": "Agenda setting in State of the Union",
-     "tier": "niche"
+     "main": "Agenda setting in State of the Union",
+     "p": 0.0016
     },
     {
-     "name": "Threat of veto",
-     "tier": "niche"
+     "main": "Threat of veto",
+     "p": 0.0014
     },
     {
-     "name": "Executive agreements",
-     "tier": "niche"
+     "main": "Executive agreements",
+     "p": 0.0012
     },
     {
-     "name": "Impoundment",
-     "tier": "niche"
+     "main": "Impoundment",
+     "p": 0.001
     },
     {
-     "name": "Granting clemency",
-     "tier": "niche"
+     "main": "Granting clemency",
+     "p": 0.0009
     },
     {
-     "name": "Commutation",
-     "tier": "niche"
+     "main": "Commutation",
+     "p": 0.00078
     },
     {
-     "name": "Emergency declarations",
-     "tier": "niche"
+     "main": "Emergency declarations",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -3499,96 +3499,96 @@
    "topic": "Constitution",
    "answers": [
     {
-     "name": "Preamble",
-     "tier": "broad"
+     "main": "Preamble",
+     "p": 0.18
     },
     {
-     "name": "Article I",
-     "tier": "broad"
+     "main": "Article I",
+     "p": 0.15
     },
     {
-     "name": "Article II",
-     "tier": "broad"
+     "main": "Article II",
+     "p": 0.13
     },
     {
-     "name": "Article III",
-     "tier": "broad"
+     "main": "Article III",
+     "p": 0.11
     },
     {
-     "name": "Bill of Rights",
-     "tier": "broad"
+     "main": "Bill of Rights",
+     "p": 0.096
     },
     {
-     "name": "Article IV",
-     "tier": "medium"
+     "main": "Article IV",
+     "p": 0.042
     },
     {
-     "name": "Article V",
-     "tier": "medium"
+     "main": "Article V",
+     "p": 0.038
     },
     {
-     "name": "Article VI",
-     "tier": "medium"
+     "main": "Article VI",
+     "p": 0.034
     },
     {
-     "name": "Article VII",
-     "tier": "medium"
+     "main": "Article VII",
+     "p": 0.03
     },
     {
-     "name": "Amendments",
-     "tier": "medium"
+     "main": "Amendments",
+     "p": 0.027
     },
     {
-     "name": "Supremacy clause",
-     "tier": "niche"
+     "main": "Supremacy clause",
+     "p": 0.0021
     },
     {
-     "name": "Commerce clause",
-     "tier": "niche"
+     "main": "Commerce clause",
+     "p": 0.0018
     },
     {
-     "name": "Necessary and proper clause",
-     "tier": "niche"
+     "main": "Necessary and proper clause",
+     "p": 0.0016
     },
     {
-     "name": "Full faith and credit clause",
-     "tier": "niche"
+     "main": "Full faith and credit clause",
+     "p": 0.0014
     },
     {
-     "name": "Privileges and immunities clause",
-     "tier": "niche"
+     "main": "Privileges and immunities clause",
+     "p": 0.0012
     },
     {
-     "name": "Establishment clause",
-     "tier": "niche"
+     "main": "Establishment clause",
+     "p": 0.0011
     },
     {
-     "name": "Due process clause",
-     "tier": "niche"
+     "main": "Due process clause",
+     "p": 0.00092
     },
     {
-     "name": "Equal protection clause",
-     "tier": "niche"
+     "main": "Equal protection clause",
+     "p": 0.0008
     },
     {
-     "name": "Emoluments clause",
-     "tier": "niche"
+     "main": "Emoluments clause",
+     "p": 0.00069
     },
     {
-     "name": "Take care clause",
-     "tier": "niche"
+     "main": "Take care clause",
+     "p": 0.0006
     },
     {
-     "name": "Vesting clause",
-     "tier": "niche"
+     "main": "Vesting clause",
+     "p": 0.00053
     },
     {
-     "name": "Guarantee clause",
-     "tier": "niche"
+     "main": "Guarantee clause",
+     "p": 0.00046
     },
     {
-     "name": "Contract clause",
-     "tier": "niche"
+     "main": "Contract clause",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -3602,64 +3602,64 @@
    "topic": "Constitution",
    "answers": [
     {
-     "name": "Two-thirds of Congress",
-     "tier": "broad"
+     "main": "Two-thirds of Congress",
+     "p": 0.21
     },
     {
-     "name": "Three-fourths of states",
-     "tier": "broad"
+     "main": "Three-fourths of states",
+     "p": 0.18
     },
     {
-     "name": "Constitutional convention",
-     "tier": "broad"
+     "main": "Constitutional convention",
+     "p": 0.15
     },
     {
-     "name": "Ratification",
-     "tier": "broad"
+     "main": "Ratification",
+     "p": 0.13
     },
     {
-     "name": "State legislatures ratify",
-     "tier": "medium"
+     "main": "State legislatures ratify",
+     "p": 0.05
     },
     {
-     "name": "State conventions ratify",
-     "tier": "medium"
+     "main": "State conventions ratify",
+     "p": 0.044
     },
     {
-     "name": "Article V",
-     "tier": "medium"
+     "main": "Article V",
+     "p": 0.039
     },
     {
-     "name": "Proposal and ratification",
-     "tier": "medium"
+     "main": "Proposal and ratification",
+     "p": 0.035
     },
     {
-     "name": "21st Amendment ratified by conventions",
-     "tier": "niche"
+     "main": "21st Amendment ratified by conventions",
+     "p": 0.0025
     },
     {
-     "name": "Balanced budget amendment push",
-     "tier": "niche"
+     "main": "Balanced budget amendment push",
+     "p": 0.0022
     },
     {
-     "name": "Equal Rights Amendment deadline",
-     "tier": "niche"
+     "main": "Equal Rights Amendment deadline",
+     "p": 0.0019
     },
     {
-     "name": "Two-thirds of state legislatures call a convention",
-     "tier": "niche"
+     "main": "Two-thirds of state legislatures call a convention",
+     "p": 0.0016
     },
     {
-     "name": "Informal amendment through judicial interpretation",
-     "tier": "niche"
+     "main": "Informal amendment through judicial interpretation",
+     "p": 0.0014
     },
     {
-     "name": "Time limit on ratification",
-     "tier": "niche"
+     "main": "Time limit on ratification",
+     "p": 0.0012
     },
     {
-     "name": "27th Amendment took 202 years",
-     "tier": "niche"
+     "main": "27th Amendment took 202 years",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -3673,80 +3673,80 @@
    "topic": "Supreme Court",
    "answers": [
     {
-     "name": "Marbury v. Madison",
-     "tier": "broad"
+     "main": "Marbury v. Madison",
+     "p": 0.19
     },
     {
-     "name": "McCulloch v. Maryland",
-     "tier": "broad"
+     "main": "McCulloch v. Maryland",
+     "p": 0.17
     },
     {
-     "name": "Brown v. Board of Education",
-     "tier": "broad"
+     "main": "Brown v. Board of Education",
+     "p": 0.14
     },
     {
-     "name": "Citizens United v. FEC",
-     "tier": "broad"
+     "main": "Citizens United v. FEC",
+     "p": 0.12
     },
     {
-     "name": "Engel v. Vitale",
-     "tier": "medium"
+     "main": "Engel v. Vitale",
+     "p": 0.046
     },
     {
-     "name": "Wisconsin v. Yoder",
-     "tier": "medium"
+     "main": "Wisconsin v. Yoder",
+     "p": 0.041
     },
     {
-     "name": "Tinker v. Des Moines",
-     "tier": "medium"
+     "main": "Tinker v. Des Moines",
+     "p": 0.037
     },
     {
-     "name": "Schenck v. United States",
-     "tier": "medium"
+     "main": "Schenck v. United States",
+     "p": 0.033
     },
     {
-     "name": "Gideon v. Wainwright",
-     "tier": "medium"
+     "main": "Gideon v. Wainwright",
+     "p": 0.029
     },
     {
-     "name": "Roe v. Wade",
-     "tier": "medium"
+     "main": "Roe v. Wade",
+     "p": 0.026
     },
     {
-     "name": "United States v. Lopez",
-     "tier": "niche"
+     "main": "United States v. Lopez",
+     "p": 0.0023
     },
     {
-     "name": "New York Times Co. v. United States",
-     "tier": "niche"
+     "main": "New York Times Co. v. United States",
+     "p": 0.002
     },
     {
-     "name": "McDonald v. Chicago",
-     "tier": "niche"
+     "main": "McDonald v. Chicago",
+     "p": 0.0018
     },
     {
-     "name": "Baker v. Carr",
-     "tier": "niche"
+     "main": "Baker v. Carr",
+     "p": 0.0015
     },
     {
-     "name": "Shaw v. Reno",
-     "tier": "niche"
+     "main": "Shaw v. Reno",
+     "p": 0.0013
     },
     {
-     "name": "Dobbs v. Jackson Women's Health Organization",
-     "tier": "niche"
+     "main": "Dobbs v. Jackson Women's Health Organization",
+     "p": 0.0012
     },
     {
-     "name": "Gitlow v. New York",
-     "tier": "niche"
+     "main": "Gitlow v. New York",
+     "p": 0.001
     },
     {
-     "name": "Miranda v. Arizona",
-     "tier": "niche"
+     "main": "Miranda v. Arizona",
+     "p": 0.00087
     },
     {
-     "name": "Mapp v. Ohio",
-     "tier": "niche"
+     "main": "Mapp v. Ohio",
+     "p": 0.00076
     }
    ],
    "decoys": [
@@ -3760,87 +3760,87 @@
    "topic": "Elections",
    "answers": [
     {
-     "name": "Electoral College",
-     "tier": "broad"
+     "main": "Electoral College",
+     "p": 0.2
     },
     {
-     "name": "Electors",
-     "tier": "broad"
+     "main": "Electors",
+     "p": 0.17
     },
     {
-     "name": "270",
-     "tier": "broad"
+     "main": "270",
+     "p": 0.15
     },
     {
-     "name": "Swing state",
-     "tier": "broad",
+     "main": "Swing state",
      "aliases": [
       "battleground state"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Winner-take-all",
-     "tier": "medium"
+     "main": "Winner-take-all",
+     "p": 0.048
     },
     {
-     "name": "Faithless elector",
-     "tier": "medium"
+     "main": "Faithless elector",
+     "p": 0.043
     },
     {
-     "name": "Popular vote",
-     "tier": "medium"
+     "main": "Popular vote",
+     "p": 0.038
     },
     {
-     "name": "Safe state",
-     "tier": "medium"
+     "main": "Safe state",
+     "p": 0.034
     },
     {
-     "name": "Contingent election",
-     "tier": "medium"
+     "main": "Contingent election",
+     "p": 0.03
     },
     {
-     "name": "12th Amendment",
-     "tier": "niche"
+     "main": "12th Amendment",
+     "p": 0.0024
     },
     {
-     "name": "23rd Amendment",
-     "tier": "niche"
+     "main": "23rd Amendment",
+     "p": 0.0021
     },
     {
-     "name": "National Popular Vote Interstate Compact",
-     "tier": "niche"
+     "main": "National Popular Vote Interstate Compact",
+     "p": 0.0018
     },
     {
-     "name": "Maine and Nebraska split",
-     "tier": "niche"
+     "main": "Maine and Nebraska split",
+     "p": 0.0016
     },
     {
-     "name": "Congressional district method",
-     "tier": "niche"
+     "main": "Congressional district method",
+     "p": 0.0014
     },
     {
-     "name": "Electoral votes equal senators plus representatives",
-     "tier": "niche"
+     "main": "Electoral votes equal senators plus representatives",
+     "p": 0.0012
     },
     {
-     "name": "Bush v. Gore",
-     "tier": "niche"
+     "main": "Bush v. Gore",
+     "p": 0.001
     },
     {
-     "name": "Election of 1824",
-     "tier": "niche"
+     "main": "Election of 1824",
+     "p": 0.0009
     },
     {
-     "name": "Election of 2000",
-     "tier": "niche"
+     "main": "Election of 2000",
+     "p": 0.00078
     },
     {
-     "name": "Election of 2016",
-     "tier": "niche"
+     "main": "Election of 2016",
+     "p": 0.00068
     },
     {
-     "name": "Certification",
-     "tier": "niche"
+     "main": "Certification",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -3854,96 +3854,96 @@
    "topic": "Comparative Concepts",
    "answers": [
     {
-     "name": "Democracy",
-     "tier": "broad"
+     "main": "Democracy",
+     "p": 0.17
     },
     {
-     "name": "Monarchy",
-     "tier": "broad"
+     "main": "Monarchy",
+     "p": 0.15
     },
     {
-     "name": "Dictatorship",
-     "tier": "broad"
+     "main": "Dictatorship",
+     "p": 0.13
     },
     {
-     "name": "Republic",
-     "tier": "broad"
+     "main": "Republic",
+     "p": 0.11
     },
     {
-     "name": "Oligarchy",
-     "tier": "broad"
+     "main": "Oligarchy",
+     "p": 0.094
     },
     {
-     "name": "Theocracy",
-     "tier": "medium"
+     "main": "Theocracy",
+     "p": 0.041
     },
     {
-     "name": "Totalitarianism",
-     "tier": "medium"
+     "main": "Totalitarianism",
+     "p": 0.037
     },
     {
-     "name": "Authoritarianism",
-     "tier": "medium"
+     "main": "Authoritarianism",
+     "p": 0.033
     },
     {
-     "name": "Constitutional monarchy",
-     "tier": "medium"
+     "main": "Constitutional monarchy",
+     "p": 0.029
     },
     {
-     "name": "Parliamentary system",
-     "tier": "medium"
+     "main": "Parliamentary system",
+     "p": 0.026
     },
     {
-     "name": "Presidential system",
-     "tier": "medium"
+     "main": "Presidential system",
+     "p": 0.023
     },
     {
-     "name": "Federal system",
-     "tier": "niche"
+     "main": "Federal system",
+     "p": 0.0021
     },
     {
-     "name": "Unitary system",
-     "tier": "niche"
+     "main": "Unitary system",
+     "p": 0.0018
     },
     {
-     "name": "Confederation",
-     "tier": "niche"
+     "main": "Confederation",
+     "p": 0.0016
     },
     {
-     "name": "Anarchy",
-     "tier": "niche"
+     "main": "Anarchy",
+     "p": 0.0014
     },
     {
-     "name": "Plutocracy",
-     "tier": "niche"
+     "main": "Plutocracy",
+     "p": 0.0012
     },
     {
-     "name": "Aristocracy",
-     "tier": "niche"
+     "main": "Aristocracy",
+     "p": 0.001
     },
     {
-     "name": "Junta",
-     "tier": "niche"
+     "main": "Junta",
+     "p": 0.00089
     },
     {
-     "name": "Technocracy",
-     "tier": "niche"
+     "main": "Technocracy",
+     "p": 0.00078
     },
     {
-     "name": "Kleptocracy",
-     "tier": "niche"
+     "main": "Kleptocracy",
+     "p": 0.00068
     },
     {
-     "name": "Semi-presidential system",
-     "tier": "niche"
+     "main": "Semi-presidential system",
+     "p": 0.00059
     },
     {
-     "name": "Absolute monarchy",
-     "tier": "niche"
+     "main": "Absolute monarchy",
+     "p": 0.00051
     },
     {
-     "name": "Direct democracy",
-     "tier": "niche"
+     "main": "Direct democracy",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -3957,93 +3957,93 @@
    "topic": "Foundations",
    "answers": [
     {
-     "name": "John Locke",
-     "tier": "broad",
+     "main": "John Locke",
      "aliases": [
       "Locke"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Montesquieu",
-     "tier": "broad"
+     "main": "Montesquieu",
+     "p": 0.18
     },
     {
-     "name": "Thomas Hobbes",
-     "tier": "broad",
+     "main": "Thomas Hobbes",
      "aliases": [
       "Hobbes"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Jean-Jacques Rousseau",
-     "tier": "broad",
+     "main": "Jean-Jacques Rousseau",
      "aliases": [
       "Rousseau"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Voltaire",
-     "tier": "medium"
+     "main": "Voltaire",
+     "p": 0.05
     },
     {
-     "name": "Adam Smith",
-     "tier": "medium"
+     "main": "Adam Smith",
+     "p": 0.044
     },
     {
-     "name": "William Blackstone",
-     "tier": "medium",
+     "main": "William Blackstone",
      "aliases": [
       "Blackstone"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Thomas Paine",
-     "tier": "medium"
+     "main": "Thomas Paine",
+     "p": 0.035
     },
     {
-     "name": "Cesare Beccaria",
-     "tier": "niche",
+     "main": "Cesare Beccaria",
      "aliases": [
       "Beccaria"
-     ]
+     ],
+     "p": 0.0025
     },
     {
-     "name": "David Hume",
-     "tier": "niche",
+     "main": "David Hume",
      "aliases": [
       "Hume"
-     ]
+     ],
+     "p": 0.0022
     },
     {
-     "name": "Hugo Grotius",
-     "tier": "niche",
+     "main": "Hugo Grotius",
      "aliases": [
       "Grotius"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "Algernon Sidney",
-     "tier": "niche"
+     "main": "Algernon Sidney",
+     "p": 0.0016
     },
     {
-     "name": "James Harrington",
-     "tier": "niche"
+     "main": "James Harrington",
+     "p": 0.0014
     },
     {
-     "name": "Baron d'Holbach",
-     "tier": "niche"
+     "main": "Baron d'Holbach",
+     "p": 0.0012
     },
     {
-     "name": "Denis Diderot",
-     "tier": "niche"
+     "main": "Denis Diderot",
+     "p": 0.0011
     },
     {
-     "name": "Mary Wollstonecraft",
-     "tier": "niche"
+     "main": "Mary Wollstonecraft",
+     "p": 0.00094
     },
     {
-     "name": "Immanuel Kant",
-     "tier": "niche"
+     "main": "Immanuel Kant",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -4057,92 +4057,92 @@
    "topic": "State and Local Government",
    "answers": [
     {
-     "name": "Governor",
-     "tier": "broad"
+     "main": "Governor",
+     "p": 0.19
     },
     {
-     "name": "Mayor",
-     "tier": "broad"
+     "main": "Mayor",
+     "p": 0.17
     },
     {
-     "name": "State legislature",
-     "tier": "broad"
+     "main": "State legislature",
+     "p": 0.14
     },
     {
-     "name": "City council",
-     "tier": "broad"
+     "main": "City council",
+     "p": 0.12
     },
     {
-     "name": "Lieutenant governor",
-     "tier": "medium"
+     "main": "Lieutenant governor",
+     "p": 0.046
     },
     {
-     "name": "State attorney general",
-     "tier": "medium"
+     "main": "State attorney general",
+     "p": 0.041
     },
     {
-     "name": "County commissioner",
-     "tier": "medium"
+     "main": "County commissioner",
+     "p": 0.037
     },
     {
-     "name": "School board",
-     "tier": "medium"
+     "main": "School board",
+     "p": 0.033
     },
     {
-     "name": "Sheriff",
-     "tier": "medium"
+     "main": "Sheriff",
+     "p": 0.029
     },
     {
-     "name": "Secretary of state",
-     "tier": "medium"
+     "main": "Secretary of state",
+     "p": 0.026
     },
     {
-     "name": "State treasurer",
-     "tier": "niche"
+     "main": "State treasurer",
+     "p": 0.0023
     },
     {
-     "name": "Comptroller",
-     "tier": "niche"
+     "main": "Comptroller",
+     "p": 0.002
     },
     {
-     "name": "City manager",
-     "tier": "niche"
+     "main": "City manager",
+     "p": 0.0018
     },
     {
-     "name": "Alderman",
-     "tier": "niche"
+     "main": "Alderman",
+     "p": 0.0015
     },
     {
-     "name": "County clerk",
-     "tier": "niche"
+     "main": "County clerk",
+     "p": 0.0013
     },
     {
-     "name": "District attorney",
-     "tier": "niche"
+     "main": "District attorney",
+     "p": 0.0012
     },
     {
-     "name": "Township trustee",
-     "tier": "niche"
+     "main": "Township trustee",
+     "p": 0.001
     },
     {
-     "name": "Board of supervisors",
-     "tier": "niche"
+     "main": "Board of supervisors",
+     "p": 0.00087
     },
     {
-     "name": "State supreme court",
-     "tier": "niche"
+     "main": "State supreme court",
+     "p": 0.00076
     },
     {
-     "name": "Special district",
-     "tier": "niche"
+     "main": "Special district",
+     "p": 0.00066
     },
     {
-     "name": "Home rule",
-     "tier": "niche"
+     "main": "Home rule",
+     "p": 0.00057
     },
     {
-     "name": "Dillon's rule",
-     "tier": "niche"
+     "main": "Dillon's rule",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -4156,92 +4156,92 @@
    "topic": "Public Policy",
    "answers": [
     {
-     "name": "Economic policy",
-     "tier": "broad"
+     "main": "Economic policy",
+     "p": 0.17
     },
     {
-     "name": "Foreign policy",
-     "tier": "broad"
+     "main": "Foreign policy",
+     "p": 0.15
     },
     {
-     "name": "Health care policy",
-     "tier": "broad"
+     "main": "Health care policy",
+     "p": 0.13
     },
     {
-     "name": "Education policy",
-     "tier": "broad"
+     "main": "Education policy",
+     "p": 0.11
     },
     {
-     "name": "Environmental policy",
-     "tier": "broad"
+     "main": "Environmental policy",
+     "p": 0.094
     },
     {
-     "name": "Immigration policy",
-     "tier": "medium"
+     "main": "Immigration policy",
+     "p": 0.041
     },
     {
-     "name": "Social policy",
-     "tier": "medium"
+     "main": "Social policy",
+     "p": 0.037
     },
     {
-     "name": "Defense policy",
-     "tier": "medium"
+     "main": "Defense policy",
+     "p": 0.033
     },
     {
-     "name": "Energy policy",
-     "tier": "medium"
+     "main": "Energy policy",
+     "p": 0.029
     },
     {
-     "name": "Fiscal policy",
-     "tier": "medium"
+     "main": "Fiscal policy",
+     "p": 0.026
     },
     {
-     "name": "Monetary policy",
-     "tier": "medium"
+     "main": "Monetary policy",
+     "p": 0.023
     },
     {
-     "name": "Trade policy",
-     "tier": "niche"
+     "main": "Trade policy",
+     "p": 0.0021
     },
     {
-     "name": "Regulatory policy",
-     "tier": "niche"
+     "main": "Regulatory policy",
+     "p": 0.0018
     },
     {
-     "name": "Distributive policy",
-     "tier": "niche"
+     "main": "Distributive policy",
+     "p": 0.0016
     },
     {
-     "name": "Redistributive policy",
-     "tier": "niche"
+     "main": "Redistributive policy",
+     "p": 0.0014
     },
     {
-     "name": "Agricultural policy",
-     "tier": "niche"
+     "main": "Agricultural policy",
+     "p": 0.0012
     },
     {
-     "name": "Criminal justice policy",
-     "tier": "niche"
+     "main": "Criminal justice policy",
+     "p": 0.001
     },
     {
-     "name": "Housing policy",
-     "tier": "niche"
+     "main": "Housing policy",
+     "p": 0.00089
     },
     {
-     "name": "Technology policy",
-     "tier": "niche"
+     "main": "Technology policy",
+     "p": 0.00078
     },
     {
-     "name": "Labor policy",
-     "tier": "niche"
+     "main": "Labor policy",
+     "p": 0.00068
     },
     {
-     "name": "Civil rights policy",
-     "tier": "niche"
+     "main": "Civil rights policy",
+     "p": 0.00059
     },
     {
-     "name": "Transportation policy",
-     "tier": "niche"
+     "main": "Transportation policy",
+     "p": 0.00051
     }
    ],
    "decoys": [
@@ -4255,79 +4255,79 @@
    "topic": "Elections",
    "answers": [
     {
-     "name": "15th Amendment",
-     "tier": "broad"
+     "main": "15th Amendment",
+     "p": 0.21
     },
     {
-     "name": "19th Amendment",
-     "tier": "broad"
+     "main": "19th Amendment",
+     "p": 0.18
     },
     {
-     "name": "26th Amendment",
-     "tier": "broad"
+     "main": "26th Amendment",
+     "p": 0.15
     },
     {
-     "name": "Voting Rights Act",
-     "tier": "broad"
+     "main": "Voting Rights Act",
+     "p": 0.13
     },
     {
-     "name": "24th Amendment",
-     "tier": "medium"
+     "main": "24th Amendment",
+     "p": 0.05
     },
     {
-     "name": "17th Amendment",
-     "tier": "medium"
+     "main": "17th Amendment",
+     "p": 0.044
     },
     {
-     "name": "23rd Amendment",
-     "tier": "medium"
+     "main": "23rd Amendment",
+     "p": 0.039
     },
     {
-     "name": "National Voter Registration Act",
-     "tier": "medium",
+     "main": "National Voter Registration Act",
      "aliases": [
       "Motor Voter Act"
-     ]
+     ],
+     "p": 0.035
     },
     {
-     "name": "Help America Vote Act",
-     "tier": "niche"
+     "main": "Help America Vote Act",
+     "p": 0.0025
     },
     {
-     "name": "Shelby County v. Holder",
-     "tier": "niche"
+     "main": "Shelby County v. Holder",
+     "p": 0.0022
     },
     {
-     "name": "Literacy test ban",
-     "tier": "niche"
+     "main": "Literacy test ban",
+     "p": 0.0019
     },
     {
-     "name": "Poll tax ban",
-     "tier": "niche"
+     "main": "Poll tax ban",
+     "p": 0.0016
     },
     {
-     "name": "Preclearance",
-     "tier": "niche"
+     "main": "Preclearance",
+     "p": 0.0014
     },
     {
-     "name": "Section 5 of the Voting Rights Act",
-     "tier": "niche"
+     "main": "Section 5 of the Voting Rights Act",
+     "p": 0.0012
     },
     {
-     "name": "Section 2 of the Voting Rights Act",
-     "tier": "niche"
+     "main": "Section 2 of the Voting Rights Act",
+     "p": 0.0011
     },
     {
-     "name": "Grandfather clause ban",
-     "tier": "niche"
+     "main": "Grandfather clause ban",
+     "p": 0.00093
     },
     {
-     "name": "Smith v. Allwright",
-     "tier": "niche"
+     "main": "Smith v. Allwright",
+     "p": 0.00081
     },
     {
-     "name": "Harper v. Virginia Board of Elections",
-     "tier": "niche"
+     "main": "Harper v. Virginia Board of Elections",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -4341,87 +4341,87 @@
    "topic": "Legislative Branch",
    "answers": [
     {
-     "name": "Incumbency advantage",
-     "tier": "broad"
+     "main": "Incumbency advantage",
+     "p": 0.2
     },
     {
-     "name": "Casework",
-     "tier": "broad"
+     "main": "Casework",
+     "p": 0.17
     },
     {
-     "name": "Pork barrel spending",
-     "tier": "broad",
+     "main": "Pork barrel spending",
      "aliases": [
       "pork"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Earmarks",
-     "tier": "broad"
+     "main": "Earmarks",
+     "p": 0.13
     },
     {
-     "name": "Franking privilege",
-     "tier": "medium"
+     "main": "Franking privilege",
+     "p": 0.048
     },
     {
-     "name": "Name recognition",
-     "tier": "medium"
+     "main": "Name recognition",
+     "p": 0.043
     },
     {
-     "name": "Constituent service",
-     "tier": "medium"
+     "main": "Constituent service",
+     "p": 0.038
     },
     {
-     "name": "Logrolling",
-     "tier": "medium"
+     "main": "Logrolling",
+     "p": 0.034
     },
     {
-     "name": "Credit claiming",
-     "tier": "medium"
+     "main": "Credit claiming",
+     "p": 0.03
     },
     {
-     "name": "Gerrymandered safe seats",
-     "tier": "niche"
+     "main": "Gerrymandered safe seats",
+     "p": 0.0024
     },
     {
-     "name": "Position taking",
-     "tier": "niche"
+     "main": "Position taking",
+     "p": 0.0021
     },
     {
-     "name": "Advertising",
-     "tier": "niche"
+     "main": "Advertising",
+     "p": 0.0018
     },
     {
-     "name": "Campaign war chest",
-     "tier": "niche"
+     "main": "Campaign war chest",
+     "p": 0.0016
     },
     {
-     "name": "Committee assignments",
-     "tier": "niche"
+     "main": "Committee assignments",
+     "p": 0.0014
     },
     {
-     "name": "Delegate model",
-     "tier": "niche"
+     "main": "Delegate model",
+     "p": 0.0012
     },
     {
-     "name": "Trustee model",
-     "tier": "niche"
+     "main": "Trustee model",
+     "p": 0.001
     },
     {
-     "name": "Politico model",
-     "tier": "niche"
+     "main": "Politico model",
+     "p": 0.0009
     },
     {
-     "name": "Home style",
-     "tier": "niche"
+     "main": "Home style",
+     "p": 0.00078
     },
     {
-     "name": "Scaring off challengers",
-     "tier": "niche"
+     "main": "Scaring off challengers",
+     "p": 0.00068
     },
     {
-     "name": "Bringing home federal projects",
-     "tier": "niche"
+     "main": "Bringing home federal projects",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -4435,88 +4435,88 @@
    "topic": "Civil Liberties",
    "answers": [
     {
-     "name": "Patriot Act",
-     "tier": "broad"
+     "main": "Patriot Act",
+     "p": 0.2
     },
     {
-     "name": "Surveillance",
-     "tier": "broad"
+     "main": "Surveillance",
+     "p": 0.17
     },
     {
-     "name": "Privacy",
-     "tier": "broad"
+     "main": "Privacy",
+     "p": 0.15
     },
     {
-     "name": "National security",
-     "tier": "broad"
+     "main": "National security",
+     "p": 0.13
     },
     {
-     "name": "Habeas corpus",
-     "tier": "medium"
+     "main": "Habeas corpus",
+     "p": 0.048
     },
     {
-     "name": "Wiretapping",
-     "tier": "medium"
+     "main": "Wiretapping",
+     "p": 0.042
     },
     {
-     "name": "NSA",
-     "tier": "medium"
+     "main": "NSA",
+     "p": 0.038
     },
     {
-     "name": "Probable cause",
-     "tier": "medium"
+     "main": "Probable cause",
+     "p": 0.034
     },
     {
-     "name": "Fourth Amendment",
-     "tier": "medium"
+     "main": "Fourth Amendment",
+     "p": 0.03
     },
     {
-     "name": "FISA",
-     "tier": "niche"
+     "main": "FISA",
+     "p": 0.0024
     },
     {
-     "name": "Guantanamo Bay",
-     "tier": "niche"
+     "main": "Guantanamo Bay",
+     "p": 0.0021
     },
     {
-     "name": "Enemy combatants",
-     "tier": "niche"
+     "main": "Enemy combatants",
+     "p": 0.0018
     },
     {
-     "name": "Boumediene v. Bush",
-     "tier": "niche"
+     "main": "Boumediene v. Bush",
+     "p": 0.0016
     },
     {
-     "name": "Hamdi v. Rumsfeld",
-     "tier": "niche"
+     "main": "Hamdi v. Rumsfeld",
+     "p": 0.0014
     },
     {
-     "name": "Korematsu v. United States",
-     "tier": "niche"
+     "main": "Korematsu v. United States",
+     "p": 0.0012
     },
     {
-     "name": "Clear and present danger",
-     "tier": "niche"
+     "main": "Clear and present danger",
+     "p": 0.001
     },
     {
-     "name": "Implied right to privacy",
-     "tier": "niche"
+     "main": "Implied right to privacy",
+     "p": 0.0009
     },
     {
-     "name": "Griswold v. Connecticut",
-     "tier": "niche"
+     "main": "Griswold v. Connecticut",
+     "p": 0.00078
     },
     {
-     "name": "Carpenter v. United States",
-     "tier": "niche"
+     "main": "Carpenter v. United States",
+     "p": 0.00068
     },
     {
-     "name": "National Security Letter",
-     "tier": "niche"
+     "main": "National Security Letter",
+     "p": 0.00059
     },
     {
-     "name": "Due process",
-     "tier": "niche"
+     "main": "Due process",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -4530,79 +4530,79 @@
    "topic": "Federalism",
    "answers": [
     {
-     "name": "Expressed powers",
-     "tier": "broad",
+     "main": "Expressed powers",
      "aliases": [
       "enumerated powers"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Implied powers",
-     "tier": "broad"
+     "main": "Implied powers",
+     "p": 0.18
     },
     {
-     "name": "Reserved powers",
-     "tier": "broad"
+     "main": "Reserved powers",
+     "p": 0.15
     },
     {
-     "name": "Concurrent powers",
-     "tier": "broad"
+     "main": "Concurrent powers",
+     "p": 0.13
     },
     {
-     "name": "Inherent powers",
-     "tier": "medium"
+     "main": "Inherent powers",
+     "p": 0.05
     },
     {
-     "name": "Delegated powers",
-     "tier": "medium"
+     "main": "Delegated powers",
+     "p": 0.044
     },
     {
-     "name": "Police powers",
-     "tier": "medium"
+     "main": "Police powers",
+     "p": 0.039
     },
     {
-     "name": "Denied powers",
-     "tier": "medium"
+     "main": "Denied powers",
+     "p": 0.035
     },
     {
-     "name": "Tenth Amendment",
-     "tier": "niche"
+     "main": "Tenth Amendment",
+     "p": 0.0025
     },
     {
-     "name": "Elastic clause",
-     "tier": "niche"
+     "main": "Elastic clause",
+     "p": 0.0022
     },
     {
-     "name": "Exclusive powers",
-     "tier": "niche"
+     "main": "Exclusive powers",
+     "p": 0.0019
     },
     {
-     "name": "Supremacy clause",
-     "tier": "niche"
+     "main": "Supremacy clause",
+     "p": 0.0016
     },
     {
-     "name": "Commerce clause",
-     "tier": "niche"
+     "main": "Commerce clause",
+     "p": 0.0014
     },
     {
-     "name": "Spending power",
-     "tier": "niche"
+     "main": "Spending power",
+     "p": 0.0012
     },
     {
-     "name": "Taxing power",
-     "tier": "niche"
+     "main": "Taxing power",
+     "p": 0.0011
     },
     {
-     "name": "Necessary and proper clause",
-     "tier": "niche"
+     "main": "Necessary and proper clause",
+     "p": 0.00093
     },
     {
-     "name": "Plenary power",
-     "tier": "niche"
+     "main": "Plenary power",
+     "p": 0.00081
     },
     {
-     "name": "Emergency powers",
-     "tier": "niche"
+     "main": "Emergency powers",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -4616,80 +4616,80 @@
    "topic": "Executive Branch",
    "answers": [
     {
-     "name": "Emancipation Proclamation",
-     "tier": "broad"
+     "main": "Emancipation Proclamation",
+     "p": 0.2
     },
     {
-     "name": "Executive Order 9066",
-     "tier": "broad"
+     "main": "Executive Order 9066",
+     "p": 0.17
     },
     {
-     "name": "Integration of the military",
-     "tier": "broad"
+     "main": "Integration of the military",
+     "p": 0.15
     },
     {
-     "name": "Louisiana Purchase",
-     "tier": "broad"
+     "main": "Louisiana Purchase",
+     "p": 0.13
     },
     {
-     "name": "Andrew Jackson's bank veto",
-     "tier": "medium"
+     "main": "Andrew Jackson's bank veto",
+     "p": 0.048
     },
     {
-     "name": "Lincoln suspending habeas corpus",
-     "tier": "medium"
+     "main": "Lincoln suspending habeas corpus",
+     "p": 0.043
     },
     {
-     "name": "Truman seizing steel mills",
-     "tier": "medium"
+     "main": "Truman seizing steel mills",
+     "p": 0.038
     },
     {
-     "name": "Nixon's pardon by Ford",
-     "tier": "medium"
+     "main": "Nixon's pardon by Ford",
+     "p": 0.034
     },
     {
-     "name": "DACA",
-     "tier": "medium"
+     "main": "DACA",
+     "p": 0.03
     },
     {
-     "name": "Executive Order 8802",
-     "tier": "niche"
+     "main": "Executive Order 8802",
+     "p": 0.0024
     },
     {
-     "name": "Executive Order 9981",
-     "tier": "niche"
+     "main": "Executive Order 9981",
+     "p": 0.0021
     },
     {
-     "name": "Executive Order 11246",
-     "tier": "niche"
+     "main": "Executive Order 11246",
+     "p": 0.0018
     },
     {
-     "name": "Taft-Hartley veto override",
-     "tier": "niche"
+     "main": "Taft-Hartley veto override",
+     "p": 0.0016
     },
     {
-     "name": "Clinton's line-item vetoes",
-     "tier": "niche"
+     "main": "Clinton's line-item vetoes",
+     "p": 0.0014
     },
     {
-     "name": "Obama's DAPA",
-     "tier": "niche"
+     "main": "Obama's DAPA",
+     "p": 0.0012
     },
     {
-     "name": "Reagan firing air traffic controllers",
-     "tier": "niche"
+     "main": "Reagan firing air traffic controllers",
+     "p": 0.001
     },
     {
-     "name": "Eisenhower sending troops to Little Rock",
-     "tier": "niche"
+     "main": "Eisenhower sending troops to Little Rock",
+     "p": 0.0009
     },
     {
-     "name": "Trump's travel ban",
-     "tier": "niche"
+     "main": "Trump's travel ban",
+     "p": 0.00078
     },
     {
-     "name": "FDR's bank holiday",
-     "tier": "niche"
+     "main": "FDR's bank holiday",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -4703,76 +4703,76 @@
    "topic": "Political Behavior",
    "answers": [
     {
-     "name": "Political parties",
-     "tier": "broad"
+     "main": "Political parties",
+     "p": 0.21
     },
     {
-     "name": "Interest groups",
-     "tier": "broad"
+     "main": "Interest groups",
+     "p": 0.18
     },
     {
-     "name": "Elections",
-     "tier": "broad"
+     "main": "Elections",
+     "p": 0.15
     },
     {
-     "name": "Media",
-     "tier": "broad"
+     "main": "Media",
+     "p": 0.13
     },
     {
-     "name": "Social media",
-     "tier": "medium"
+     "main": "Social media",
+     "p": 0.05
     },
     {
-     "name": "Campaigns",
-     "tier": "medium"
+     "main": "Campaigns",
+     "p": 0.044
     },
     {
-     "name": "Polling organizations",
-     "tier": "medium"
+     "main": "Polling organizations",
+     "p": 0.039
     },
     {
-     "name": "Advocacy groups",
-     "tier": "medium"
+     "main": "Advocacy groups",
+     "p": 0.035
     },
     {
-     "name": "PACs",
-     "tier": "niche"
+     "main": "PACs",
+     "p": 0.0025
     },
     {
-     "name": "Super PACs",
-     "tier": "niche"
+     "main": "Super PACs",
+     "p": 0.0022
     },
     {
-     "name": "Labor unions",
-     "tier": "niche"
+     "main": "Labor unions",
+     "p": 0.0019
     },
     {
-     "name": "Think tanks",
-     "tier": "niche"
+     "main": "Think tanks",
+     "p": 0.0016
     },
     {
-     "name": "Party conventions",
-     "tier": "niche"
+     "main": "Party conventions",
+     "p": 0.0014
     },
     {
-     "name": "Town hall meetings",
-     "tier": "niche"
+     "main": "Town hall meetings",
+     "p": 0.0012
     },
     {
-     "name": "Grassroots organizations",
-     "tier": "niche"
+     "main": "Grassroots organizations",
+     "p": 0.0011
     },
     {
-     "name": "Online petitions",
-     "tier": "niche"
+     "main": "Online petitions",
+     "p": 0.00093
     },
     {
-     "name": "Public comment periods",
-     "tier": "niche"
+     "main": "Public comment periods",
+     "p": 0.00081
     },
     {
-     "name": "Political blogs",
-     "tier": "niche"
+     "main": "Political blogs",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -4786,80 +4786,80 @@
    "topic": "Constitution",
    "answers": [
     {
-     "name": "President must be 35",
-     "tier": "broad"
+     "main": "President must be 35",
+     "p": 0.2
     },
     {
-     "name": "Natural-born citizen",
-     "tier": "broad"
+     "main": "Natural-born citizen",
+     "p": 0.17
     },
     {
-     "name": "Senators must be 30",
-     "tier": "broad"
+     "main": "Senators must be 30",
+     "p": 0.15
     },
     {
-     "name": "Representatives must be 25",
-     "tier": "broad"
+     "main": "Representatives must be 25",
+     "p": 0.13
     },
     {
-     "name": "Two-term limit",
-     "tier": "medium"
+     "main": "Two-term limit",
+     "p": 0.048
     },
     {
-     "name": "14 years residency",
-     "tier": "medium"
+     "main": "14 years residency",
+     "p": 0.043
     },
     {
-     "name": "Live in the state you represent",
-     "tier": "medium"
+     "main": "Live in the state you represent",
+     "p": 0.038
     },
     {
-     "name": "9 years a citizen for senators",
-     "tier": "medium"
+     "main": "9 years a citizen for senators",
+     "p": 0.034
     },
     {
-     "name": "7 years a citizen for representatives",
-     "tier": "medium"
+     "main": "7 years a citizen for representatives",
+     "p": 0.03
     },
     {
-     "name": "22nd Amendment",
-     "tier": "niche"
+     "main": "22nd Amendment",
+     "p": 0.0024
     },
     {
-     "name": "No religious test",
-     "tier": "niche"
+     "main": "No religious test",
+     "p": 0.0021
     },
     {
-     "name": "Emoluments clause",
-     "tier": "niche"
+     "main": "Emoluments clause",
+     "p": 0.0018
     },
     {
-     "name": "Incompatibility clause",
-     "tier": "niche"
+     "main": "Incompatibility clause",
+     "p": 0.0016
     },
     {
-     "name": "Ineligibility clause",
-     "tier": "niche"
+     "main": "Ineligibility clause",
+     "p": 0.0014
     },
     {
-     "name": "25th Amendment succession",
-     "tier": "niche"
+     "main": "25th Amendment succession",
+     "p": 0.0012
     },
     {
-     "name": "20th Amendment term start dates",
-     "tier": "niche"
+     "main": "20th Amendment term start dates",
+     "p": 0.001
     },
     {
-     "name": "Oath of office",
-     "tier": "niche"
+     "main": "Oath of office",
+     "p": 0.0009
     },
     {
-     "name": "Presidential Succession Act",
-     "tier": "niche"
+     "main": "Presidential Succession Act",
+     "p": 0.00078
     },
     {
-     "name": "Lifetime appointment during good behavior",
-     "tier": "niche"
+     "main": "Lifetime appointment during good behavior",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -4873,92 +4873,92 @@
    "topic": "Political Behavior",
    "answers": [
     {
-     "name": "Voting",
-     "tier": "broad"
+     "main": "Voting",
+     "p": 0.18
     },
     {
-     "name": "Protesting",
-     "tier": "broad"
+     "main": "Protesting",
+     "p": 0.15
     },
     {
-     "name": "Donating to a campaign",
-     "tier": "broad"
+     "main": "Donating to a campaign",
+     "p": 0.13
     },
     {
-     "name": "Volunteering",
-     "tier": "broad"
+     "main": "Volunteering",
+     "p": 0.11
     },
     {
-     "name": "Running for office",
-     "tier": "broad"
+     "main": "Running for office",
+     "p": 0.096
     },
     {
-     "name": "Contacting an elected official",
-     "tier": "medium"
+     "main": "Contacting an elected official",
+     "p": 0.042
     },
     {
-     "name": "Signing a petition",
-     "tier": "medium"
+     "main": "Signing a petition",
+     "p": 0.038
     },
     {
-     "name": "Joining an interest group",
-     "tier": "medium"
+     "main": "Joining an interest group",
+     "p": 0.034
     },
     {
-     "name": "Attending a town hall",
-     "tier": "medium"
+     "main": "Attending a town hall",
+     "p": 0.03
     },
     {
-     "name": "Boycotting",
-     "tier": "medium"
+     "main": "Boycotting",
+     "p": 0.027
     },
     {
-     "name": "Civil disobedience",
-     "tier": "niche"
+     "main": "Civil disobedience",
+     "p": 0.0021
     },
     {
-     "name": "Social media activism",
-     "tier": "niche"
+     "main": "Social media activism",
+     "p": 0.0018
     },
     {
-     "name": "Canvassing",
-     "tier": "niche"
+     "main": "Canvassing",
+     "p": 0.0016
     },
     {
-     "name": "Phone banking",
-     "tier": "niche"
+     "main": "Phone banking",
+     "p": 0.0014
     },
     {
-     "name": "Buycotting",
-     "tier": "niche"
+     "main": "Buycotting",
+     "p": 0.0012
     },
     {
-     "name": "Writing letters to the editor",
-     "tier": "niche"
+     "main": "Writing letters to the editor",
+     "p": 0.0011
     },
     {
-     "name": "Serving on a jury",
-     "tier": "niche"
+     "main": "Serving on a jury",
+     "p": 0.00092
     },
     {
-     "name": "Attending a party convention",
-     "tier": "niche"
+     "main": "Attending a party convention",
+     "p": 0.0008
     },
     {
-     "name": "Lobbying",
-     "tier": "niche"
+     "main": "Lobbying",
+     "p": 0.00069
     },
     {
-     "name": "Strikes",
-     "tier": "niche"
+     "main": "Strikes",
+     "p": 0.0006
     },
     {
-     "name": "Sit-ins",
-     "tier": "niche"
+     "main": "Sit-ins",
+     "p": 0.00053
     },
     {
-     "name": "Testifying at a public hearing",
-     "tier": "niche"
+     "main": "Testifying at a public hearing",
+     "p": 0.00046
     }
    ],
    "decoys": [

@@ -1,6 +1,6 @@
 /* Birdi · ui.js
    Screens and interactions: team setup, subject picker, menu, the game (typing, suggestion list,
-   "did you mean" chip, hold-to-snap, audible, play clock), results, profile and trophy case.
+   one-press submit, audible, play clock), results, profile and trophy case.
    Drawing lives in render.js. */
 {
   const $ = (s) => document.querySelector(s);
@@ -12,15 +12,14 @@
   const DEFAULT_TEAM = { team: "Hawks", city: "Riverside", c1: "#d23a2a", c2: "#f2c14e", celeb: "spike", skin: "#E0A579" };
   // Landing-page sport cards: each sport's colour, one-line scoring summary, ball sprite and card animation.
   const LOOK = {
-    football: { col: "#ff5b3a", tag: "Broad 5 yds · Niche 40-yard bomb", ball: "football" },
-    basketball: { col: "#ff9f1c", tag: "Broad 1 pt · Niche from downtown", ball: "basketball" },
-    baseball: { col: "#3fa7ff", tag: "Broad single · Niche home run", ball: "baseball" },
-    soccer: { col: "#3ddc84", tag: "Broad pass · Niche screamer", ball: "soccer" },
-    golf: { col: "#c07bff", tag: "Broad wedge · Niche 280-yd drive", ball: "golfball" },
+    football: { col: "#ff5b3a", tag: "Rarer answers gain more yards", ball: "football" },
+    basketball: { col: "#ff9f1c", tag: "Common 1 pt · Rare from downtown", ball: "basketball" },
+    baseball: { col: "#3fa7ff", tag: "Common single · Rare home run", ball: "baseball" },
+    soccer: { col: "#3ddc84", tag: "Common pass · Rare screamer", ball: "soccer" },
+    golf: { col: "#c07bff", tag: "Rarer answers hit farther", ball: "golfball" },
   };
   const ballURL = (id) => B.stage.sprURL(LOOK[id].ball, {}, id === "golf" ? 4 : id === "baseball" ? 5 : 4);
-  const SQ = { broad: "🟩", medium: "🟨", niche: "🟪", inc: "⬛" };
-  const HOLD_MS = 380;
+  const SQ = { broad: "🟩", medium: "🟨", niche: "🟪", legend: "🌟", inc: "⬛" };
 
   let TEAM = S.get("team", null);
   let mode = S.get("mode", "daily") === "practice" ? "practice" : "daily";
@@ -33,7 +32,7 @@
   let pending = null;   // what a first-time player tapped (e.g. Play today's daily) before making a team / picking a subject
 
   let navId = 0;   // bumps when the player leaves a game, so a play that is still animating stops there
-  let G = null, busy = false, chip = null, t0 = null, pcLeft = PC_SECS, pcTimer = 0, sugT = 0, current = "";
+  let G = null, busy = false, t0 = null, pcLeft = PC_SECS, pcTimer = 0, sugT = 0, current = "";
   let sug = [], sugActive = -1;
   const team = () => TEAM || DEFAULT_TEAM;
   // Today's finished dailies for one set, keyed by sport. Stored as days[date]["<set>:<sport>"].
@@ -304,20 +303,20 @@
     const live = md === "daily" ? S.get(liveKey(sp), null) : null;
     G = new B.Game({ sport: sp, mode: md, set, saved: live && live.date === T.dateKey() ? live : null });
     G.playClock = opt.playClock;
-    t0 = null; busy = false;
+    t0 = null; busy = false; lockedPid = null;
     applySkin();
     B.stage.setScene(sp, G.s, team(), B.themes.id());
     $("#board").classList.remove("flash");
     show("scrGame");
     renderBoard(); renderPrompt(); renderLog();
-    msg(G.plays.length ? "Game restored. Keep going!" : `${SPORTS[sp].name}: type your answer, then hold Snap.`);
+    msg(G.plays.length ? "Game restored. Keep going!" : `${SPORTS[sp].name}: type your answer and press Enter or Submit.`);
     setInput(true);
     resetPlayClock();
   }
   function renderBoard() {
     $("#cells").innerHTML = G.sp.board(G.s).map(([l, v, w]) => `<div class="cell${w ? " wide" : ""}"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
   }
-  const ruleHTML = (r) => esc(r).replace(/^Broad/, '<b class="t-broad">Broad</b>').replace("Medium", '<b class="t-medium">Medium</b>').replace("Niche", '<b class="t-niche">Niche</b>');
+  const ruleHTML = (r) => esc(r).replace("Common", '<b class="t-broad">Common</b>').replace("Solid", '<b class="t-medium">Solid</b>').replace("Rare", '<b class="t-niche">Rare</b>').replace("Legendary", '<b class="t-legend">Legendary</b>');
   function renderPrompt() {
     const p = G.prompt;
     $("#pSubject").textContent = p.set === "general" ? `Trivia · ${p.subject}` : `${p.subject}${p.topic ? " · " + p.topic : ""}`;
@@ -338,6 +337,7 @@
   function msg(html, cls = "") { const m = $("#msg"); m.className = "msg " + cls; m.innerHTML = html; }
   function setInput(on) {
     $("#ans").disabled = !on;
+    if (on) $("#ans").placeholder = "Type your answer";
     if (!on) closeSug();
     $("#snapBtn").disabled = !on;
     $("#audibleBtn").disabled = !on || (G && G.audible);
@@ -351,7 +351,8 @@
 
   // Game clock: starts on the first keystroke of the game.
   const clockNow = () => (G ? G.elapsed + (t0 ? (Date.now() - t0) / 1000 : 0) : 0);
-  function syncClock() { if (G && t0) { G.elapsed = clockNow(); t0 = Date.now(); } }
+  // at: when the answer was locked in, so time spent animating afterwards isn't counted
+  function syncClock(at = Date.now()) { if (G && t0) { G.elapsed += Math.max(0, at - t0) / 1000; t0 = at; } }
   setInterval(() => {
     if (!G || current !== "scrGame") return;
     const t = T.fmtTime(clockNow());
@@ -371,7 +372,7 @@
     fill.style.transform = `scaleX(${Math.max(0, pcLeft) / PC_SECS})`;
   }
   function resetPlayClock() {
-    clearInterval(pcTimer);
+    stopPlayClock();
     const el = $("#pTimer"), fill = $("#ptFill");
     el.classList.toggle("off", !opt.playClock);
     $("#ptLbl").textContent = opt.playClock ? "Play clock" : "Game time";
@@ -387,10 +388,21 @@
       pcLeft--;
       paintClock();
       if (pcLeft <= 5 && pcLeft > 0) B.sfx.play(pcLeft <= 2 ? "tock" : "tick");
-      if (pcLeft <= 0) { clearInterval(pcTimer); B.sfx.play("buzzer"); doPlay(null, $("#ans").value.trim() || "(no answer)", "clock"); }
+      if (pcLeft <= 0) {
+        // Time's up, but a press in the next CONFIG.graceMs still counts.
+        clearInterval(pcTimer);
+        expired = performance.now();
+        const pid = G.pid;
+        graceT = setTimeout(() => {
+          if (!G || G.pid !== pid || lockedPid === pid || busy || current !== "scrGame") return;
+          lockedPid = pid;
+          B.sfx.play("buzzer");
+          doPlay(null, $("#ans").value.trim() || "(no answer)", "clock");
+        }, B.CONFIG.graceMs);
+      }
     }, 1000);
   }
-  function stopPlayClock() { clearInterval(pcTimer); }
+  function stopPlayClock() { clearInterval(pcTimer); clearTimeout(graceT); expired = 0; }
 
   // Suggestion list while typing (3+ letters, at most 3 items). B.data.suggest mixes this prompt's answers
   // with related terms from the same subject, so it never gives away what counts or how rare it is.
@@ -440,79 +452,95 @@
     const name = sug[i];
     if (name == null) return;
     $("#ans").value = name;
-    closeSug(); hideChip();
+    closeSug();
     B.sfx.play("click");
     $("#ans").focus({ preventScroll: true });
   }
 
-  function showChip(a) { chip = a; const c = $("#sugChip"); c.textContent = `Did you mean ${a.name}?`; c.hidden = false; }
-  function hideChip() { chip = null; $("#sugChip").hidden = true; }
-  function acceptChip(andPlay) {
-    if (!chip) return;
-    const a = chip;
-    $("#ans").value = a.name;
-    hideChip();
-    if (andPlay) doPlay(a, a.name, "chip");
-    else $("#ans").focus();
-  }
-
-  function snap() {
-    if (busy || !G || G.over) return;
-    const raw = $("#ans").value.trim();
+  /* ---------- Submitting ----------
+     One Enter press, or one tap on Submit, locks in the answer: the text and the time are taken
+     at the press and scored as they were. Enter on a highlighted suggestion picks it AND submits.
+     Each prompt takes one submit (no doubles). When the play clock hits 0 the box stays live for
+     CONFIG.graceMs, so a press right at the buzzer still counts. */
+  let lockedPid = null, expired = 0, graceT = 0;
+  function submit(text) {
+    const at = Date.now();
+    if (busy || !G || G.over || lockedPid === G.pid) return;
+    if (expired && performance.now() - expired > B.CONFIG.graceMs) return;
+    const raw = String(text != null ? text : $("#ans").value).trim();
     if (!raw) { wiggle(); msg("Type an answer first.", "warn"); return; }
+    lockedPid = G.pid;
     B.sfx.unlock();
+    lockedIn();
     const m = B.data.match(G.prompt, raw);
-    if (m.kind === "exact") return doPlay(m.a, raw, "typed");
-    if (m.kind === "auto") return doPlay(m.a, raw, "auto");
-    if (m.kind === "suggest") {
-      showChip(m.a); wiggle();
-      msg(`Not sure about <b>${esc(raw)}</b>. Did you mean <b>${esc(m.a.name)}</b>? Tap the chip or press Enter.`, "warn");
-      return;
-    }
-    doPlay(null, raw, "typed");
+    const a = m.kind === "exact" || m.kind === "plural" || m.kind === "typo" ? m.a : null;
+    doPlay(a, raw, a ? m.kind : "miss", at);
+  }
+  // Instant feedback on the press
+  function lockedIn() {
+    const b = $("#snapBtn");
+    b.classList.remove("locked"); void b.offsetWidth; b.classList.add("locked");
+    b.querySelector(".lbl").textContent = "Locked in!";
+    $("#ans").placeholder = "LOCKED IN!";
+    setTimeout(() => { b.classList.remove("locked"); b.querySelector(".lbl").textContent = "Submit"; }, 700);
   }
 
-  async function doPlay(a, raw, how) {
+  // Answers given on this device: counts per prompt (exportable, for data/answer-stats.json),
+  // and a log of every wrong answer so answers the checker should have taken can be found.
+  function logAnswer(p, raw, a, how) {
+    const c = S.get("counts", {});
+    const q = c[p.id] || (c[p.id] = { plays: 0, given: {} });
+    q.plays++;
+    if (a) q.given[a.name] = (q.given[a.name] || 0) + 1;
+    S.set("counts", c);
+    if (a || raw === "(no answer)") return;
+    const log = S.get("misses", []);
+    log.push({ id: p.id, prompt: p.prompt, set: p.set, typed: raw, date: new Date().toISOString(), clock: how === "clock" || undefined });
+    S.set("misses", log.slice(-B.CONFIG.missLogMax));
+  }
+
+  async function doPlay(a, raw, how, at = Date.now()) {
     if (busy || !G || G.over) return;
     busy = true;
-    stopPlayClock(); setInput(false); hideChip();
+    stopPlayClock(); setInput(false);
     $("#ans").value = "";
     B.sfx.play("snap");
-    if (!t0 && !G.elapsed) t0 = Date.now();
-    syncClock();
+    if (!t0 && !G.elapsed) t0 = at;
+    syncClock(at);
     const prompt = G.prompt;
     const nav = navId;
     const { r, play, prev } = G.submit(a, raw, how);
+    logAnswer(prompt, raw, a, how);
     if (G.sport === "baseball" && r.banner === "GRAND SLAM") play.slam = true;
     if (G.over) { syncClock(); t0 = null; G.result.time = Math.round(G.elapsed); }
-    setTimeout(() => B.sfx.play(a ? a.tier : "miss"), 140);
-    const note = how === "auto" ? `Auto-corrected to <b>${esc(a.name)}</b>. ` : "";
-    if (a) msg(`${note}<b>${esc(a.name)}</b> · <span class="t-${a.tier}">${B.TIER[a.tier]}</span> · ${esc(r.gain)}. ${esc(r.msg || "")}`, r.bad ? "bad" : "");
+    setTimeout(() => B.sfx.play(a ? play.tier : "miss"), 140);
+    const note = a && B.data.norm(raw) !== B.data.norm(a.name) ? ` <span class="muted">(you typed ${esc(raw)})</span>` : "";
+    if (a) msg(`<b>${esc(a.name)}</b>${note} · <span class="t-${play.tier}">${B.TIER[play.tier]}</span> · ${play.pts} pts · ${esc(r.gain)}. ${esc(r.msg || "")}`, r.bad ? "bad" : "");
     else if (how === "clock") msg(`Delay! The play clock ran out. ${esc(r.msg)}`, "bad");
     else msg(`<b>${esc(raw)}</b> doesn't fit “${esc(prompt.prompt)}” ${esc(r.msg)}`, "bad");
     renderLog();
-    if (a) fx(a.tier);
-    await B.stage.play(prev, G.s, a ? a.tier : null, r);
+    if (a) fx(play.tier, play.pts);
+    await B.stage.play(prev, G.s, a ? play.tier : null, r);
     if (nav !== navId) { if (G.over) finishGame(nav); return; }
     renderBoard();
     if (G.over) return finishGame(nav);
     if (G.mode === "daily") S.set(liveKey(G.sport, G.set), G.snapshot());
     renderPrompt();
-    busy = false;
+    busy = false; lockedPid = null;
     setInput(true);
     resetPlayClock();
   }
 
-  // Page-level reaction over the field: LEGENDARY SHOT! with pixel confetti and a shake for niche
-  // answers, a smaller pop for medium and broad. Plain CSS, removed when done.
-  function fx(tier) {
+  // Page-level reaction over the field: LEGENDARY SHOT! with pixel confetti and a shake only for
+  // Legendary answers, a bigger RARE! pop for Rare, and a simple pop for Solid and Common.
+  function fx(tier, pts) {
     const box = $("#fx"), stage = $("#stageBox");
-    const big = tier === "niche";
+    const big = tier === "legend";
     const el = document.createElement("div");
     el.className = `fxb ${tier}`;
-    el.textContent = big ? "LEGENDARY SHOT!" : tier === "medium" ? "GREAT!" : "NICE!";
+    el.textContent = big ? "LEGENDARY SHOT!" : tier === "niche" ? `RARE! +${pts}` : tier === "medium" ? `SOLID +${pts}` : `+${pts}`;
     box.appendChild(el);
-    setTimeout(() => el.remove(), big ? 1900 : 1000);
+    setTimeout(() => el.remove(), big ? 1900 : tier === "niche" ? 1300 : 1000);
     if (!big || B.stage.reduced) return;
     stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake");
     const cols = ["#ffe14d", "#ff7ad9", "#3fa7ff", "#3ddc84", "#ff9f1c", "#ffffff"];
@@ -592,14 +620,14 @@
     }
     const d = g.deepestCut();
     $("#rDeep").innerHTML = d
-      ? `<p class="deep"><b class="t-${d.tier}">${esc(d.name)}</b></p><p class="muted">${B.TIER[d.tier]} answer to “${esc(d.prompt)}” (${esc(d.subject)})</p>`
+      ? `<p class="deep"><b class="t-${d.tier}">${esc(d.name)}</b></p><p class="muted">${B.TIER[d.tier]}${d.pts ? ` · ${d.pts} pts` : ""} · answer to “${esc(d.prompt)}” (${esc(d.subject)})</p>`
       : '<p class="muted">No valid answers this time. The study list below has some to learn.</p>';
     $("#rBadges").innerHTML = fresh.length
       ? `<h3 class="h3">Trophies unlocked</h3><ul class="newb">${fresh.map((b) => `<li><img src="${trophyURL(b.tier)}" alt="" width="32" height="32"><span><b>${esc(b.name)}</b> ${esc(b.desc)}</span></li>`).join("")}</ul>`
       : "";
     $("#rStudy").innerHTML = g.plays.map((p) => {
       const miss = g.missedNiche(p);
-      return `<li><p class="q">${esc(p.prompt)} <span class="chip">${esc(p.subject)}</span></p><p>You played <b class="t-${p.tier}">${esc(p.name || "no answer")}</b> <span class="muted">(${p.tier === "inc" ? "miss" : B.TIER[p.tier].toLowerCase()})</span></p>${miss.length ? `<p class="mn">Niche answers: <b>${miss.map(esc).join(" · ")}</b></p>` : ""}</li>`;
+      return `<li><p class="q">${esc(p.prompt)} <span class="chip">${esc(p.subject)}</span></p><p>You played <b class="t-${p.tier}">${esc(p.name || "no answer")}</b> <span class="muted">(${p.tier === "inc" ? "miss" : `${B.TIER[p.tier].toLowerCase()}, ${p.pts || 0} pts`})</span></p>${miss.length ? `<p class="mn">Rare answers: <b>${miss.map(esc).join(" · ")}</b></p>` : ""}</li>`;
     }).join("");
     $("#shareBtn").dataset.text = `Birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${fc ? `\nBetter than ${fc.pct}% of players` : ""}`;
     $("#shareBtn").textContent = navigator.share ? "Share result" : "Copy result";
@@ -633,7 +661,7 @@
   /* ---------- Profile and trophies ---------- */
   function renderProfile() {
     const t = team(), s = B.badges.getStats(), st = B.badges.streaks();
-    const total = s.ans.broad + s.ans.medium + s.ans.niche + s.ans.inc;
+    const rare = s.ans.niche + (s.ans.legend || 0), total = s.ans.broad + s.ans.medium + rare + s.ans.inc;
     const got = Object.keys(B.badges.unlocked()).length;
     B.stage.setTeam(t);
     $("#prPlayer").src = B.stage.sprURL("stand", B.stage.playerPal("me"), 6);
@@ -643,7 +671,7 @@
     $("#prCeleb").textContent = `${CELEBS[t.celeb] || "Spike"} celebration · ${B.skinName(t.skin)} skin`;
     const rows = [
       ["Games played", s.games], ["Wins", s.wins], ["Touchdowns", s.tds],
-      ["Niche-answer rate", total ? `${Math.round((s.ans.niche / total) * 100)}%` : "—"],
+      ["Rare-answer rate", total ? `${Math.round((rare / total) * 100)}%` : "—"],
       ["Best subject", B.badges.bestSubject(s) || "Play more to find out"],
       ["Current subject", setName()],
       ["Current streak", `${st.streak} day${st.streak === 1 ? "" : "s"}`], ["Longest streak", `${st.longest} day${st.longest === 1 ? "" : "s"}`],
@@ -683,7 +711,7 @@
   // The BIRDI logo always goes home, even in the middle of a play. An unfinished daily is saved.
   function goHome() {
     if (current === "scrGame" && G && G.mode === "daily" && !G.over) { syncClock(); S.set(liveKey(G.sport, G.set), G.snapshot()); }
-    navId++; busy = false; hideChip();
+    navId++; busy = false; stopPlayClock();
     for (const id of ["#settings", "#help"]) if (!$(id).hidden) closeOverlay(id);
     if (B.data.config) goMenu();
     else location.reload();
@@ -698,6 +726,40 @@
   for (const id of ["#trophyBtn", "#trophyBtn2", "#prTrophies"]) $(id).addEventListener("click", () => { if (!busy) renderTrophies(); });
   $("#prBack").addEventListener("click", goMenu);
   $("#trBack").addEventListener("click", goMenu);
+
+  /* ---------- Answer log (Settings → Answer log, or open the site with #admin) ----------
+     Wrong answers from this device, a CSV download, and an export of answer counts in the
+     data/answer-stats.json format (merge several with tools/merge-stats.js). */
+  function renderAdmin() {
+    const log = S.get("misses", []).slice().reverse();
+    const counts = S.get("counts", {});
+    const plays = Object.values(counts).reduce((n, q) => n + q.plays, 0);
+    $("#admSum").textContent = `${log.length} wrong answer${log.length === 1 ? "" : "s"} logged · ${plays} answer${plays === 1 ? "" : "s"} counted on ${Object.keys(counts).length} prompts.`;
+    $("#admRows").innerHTML = log.length
+      ? log.map((m) => `<tr><td>${esc(m.date.slice(0, 10))}</td><td>${esc(m.typed)}${m.clock ? " ⏱" : ""}</td><td>${esc(m.prompt)}</td><td>${esc(m.id)}</td></tr>`).join("")
+      : '<tr><td colspan="4">No wrong answers logged yet.</td></tr>';
+    show("scrAdmin");
+  }
+  function download(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const csvCell = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+  $("#admCsv").addEventListener("click", () => {
+    const rows = [["date", "question_id", "set", "prompt", "typed", "clock"], ...S.get("misses", []).map((m) => [m.date, m.id, m.set, m.prompt, m.typed, m.clock ? "yes" : ""])];
+    download(`birdi-wrong-answers-${T.dateKey()}.csv`, rows.map((r) => r.map(csvCell).join(",")).join("\n"), "text/csv");
+  });
+  $("#admCounts").addEventListener("click", () => {
+    download(`birdi-answer-counts-${T.dateKey()}.json`, JSON.stringify({ questions: S.get("counts", {}) }, null, 1), "application/json");
+  });
+  $("#admClear").addEventListener("click", () => {
+    if (!confirm("Clear the wrong-answer log on this device? Answer counts are kept.")) return;
+    S.set("misses", []); renderAdmin();
+  });
+  $("#admBack").addEventListener("click", () => { if (location.hash === "#admin") history.replaceState(null, "", location.pathname); goMenu(); });
+  $("#setLog").addEventListener("click", () => { closeOverlay("#settings"); if (!busy) renderAdmin(); });
   $("#editTeamBtn").addEventListener("click", () => renderSetup(true));
   $("#howBtn").addEventListener("click", openHelp);
   $("#helpClose").addEventListener("click", () => { closeOverlay("#help"); S.set("seenHelp", true); });
@@ -735,11 +797,10 @@
   });
   $("#setupCancel").addEventListener("click", goMenu);
 
-  // Typing, chip, snap
+  // Typing and submitting
   const ans = $("#ans");
   ans.addEventListener("input", () => {
     if (G && !G.over && !t0) t0 = Date.now();
-    if (chip) hideChip();
     clearTimeout(sugT);
     sugT = setTimeout(updateSug, 60);
   });
@@ -747,12 +808,14 @@
     const open = !$("#sugList").hidden;
     if (open && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); moveSug(e.key === "ArrowDown" ? 1 : -1); }
     else if (open && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeSug(); }
-    else if (e.key === "Tab" && chip) { e.preventDefault(); acceptChip(false); }
     else if (e.key === "Enter") {
+      // one press submits; holding Enter down doesn't repeat it
       e.preventDefault();
-      if (open && sugActive >= 0) pickSug(sugActive);
-      else if (chip) acceptChip(true);
-      else { closeSug(); snap(); }
+      if (e.repeat || e.isComposing) return;
+      const pick = open && sugActive >= 0 ? sug[sugActive] : null;
+      if (pick != null) ans.value = pick;
+      closeSug();
+      submit(pick);
     }
   });
   ans.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== ans) closeSug(); }, 120));
@@ -760,47 +823,25 @@
   // pointerdown + preventDefault keeps the input focused, so the phone keyboard stays open.
   $("#sugList").addEventListener("pointerdown", (e) => { const li = e.target.closest("li[data-i]"); if (!li) return; e.preventDefault(); pickSug(Number(li.dataset.i)); });
   $("#sugList").addEventListener("click", (e) => { const li = e.target.closest("li[data-i]"); if (li && e.detail === 0) pickSug(Number(li.dataset.i)); });
-  $("#playForm").addEventListener("submit", (e) => { e.preventDefault(); snap(); });
-  $("#sugChip").addEventListener("click", () => acceptChip(false));
+  $("#playForm").addEventListener("submit", (e) => { e.preventDefault(); closeSug(); submit(); });
   $("#audibleBtn").addEventListener("click", () => {
     if (busy || !G || !G.useAudible()) return;
     B.sfx.play("whistle");
     B.stage.banner("AUDIBLE!", "#7fe0ff", 1000);
-    renderPrompt(); hideChip(); closeSug();
+    renderPrompt(); closeSug();
     msg("Audible! New prompt, same down.", "warn");
     resetPlayClock();
     setInput(true);
   });
-  // Hold-to-snap
+  // Submit button: one tap, instant (on pointerdown, so the phone keyboard stays open)
   const snapBtn = $("#snapBtn");
-  let holdStart = 0, holdRaf = 0;
-  const holdLoop = (t) => {
-    const p = Math.min(1, (t - holdStart) / HOLD_MS);
-    snapBtn.style.setProperty("--p", p);
-    if (p >= 1) return endHold(true);
-    holdRaf = requestAnimationFrame(holdLoop);
-  };
-  function endHold(done) {
-    if (!holdStart) return;
-    cancelAnimationFrame(holdRaf);
-    const held = performance.now() - holdStart;
-    holdStart = 0;
-    snapBtn.classList.remove("holding");
-    snapBtn.style.setProperty("--p", 0);
-    if (done) snap();
-    else if (held > 60) msg("Keep holding to snap the ball!", "warn");
-  }
   snapBtn.addEventListener("pointerdown", (e) => {
-    if (busy || snapBtn.disabled) return;
-    e.preventDefault(); // keep the keyboard open on phones
-    B.sfx.unlock(); B.sfx.play("click");
-    holdStart = performance.now();
-    snapBtn.classList.add("holding");
-    holdRaf = requestAnimationFrame(holdLoop);
+    if (e.button > 0 || snapBtn.disabled) return;
+    e.preventDefault();
+    closeSug();
+    submit();
   });
-  for (const ev of ["pointerup", "pointerleave", "pointercancel"]) snapBtn.addEventListener(ev, () => endHold(false));
-  snapBtn.addEventListener("click", (e) => { if (e.detail === 0) snap(); }); // keyboard activation
-  snapBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+  snapBtn.addEventListener("click", (e) => { if (e.detail === 0) { closeSug(); submit(); } }); // keyboard activation
 
   // Settings
   $("#settingsBtn").addEventListener("click", () => {
@@ -852,10 +893,10 @@
   $("#howI2").src = B.stage.sprURL("target", {}, 4);
   $("#howI3").src = B.stage.sprURL("star", {}, 4);
   applySkin(); soundUI();
-  B.data.loadConfig().then(async () => {
+  Promise.all([B.data.loadConfig(), B.data.loadStats()]).then(async () => {
     if (!B.data.info(set)) set = "";
     if (set) { try { await B.data.loadSet(set); } catch (e) { /* the home screen offers Pick */ } }
-    goMenu();
+    if (location.hash === "#admin") renderAdmin(); else goMenu();
   }).catch(() => {
     show("scrHome");
     $("#greet").textContent = "Couldn't load the questions.";

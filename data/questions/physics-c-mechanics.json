@@ -6,102 +6,102 @@
    "topic": "Kinematics with Calculus",
    "answers": [
     {
-     "name": "Position and velocity",
-     "tier": "broad"
+     "main": "Position and velocity",
+     "p": 0.17
     },
     {
-     "name": "Velocity and acceleration",
-     "tier": "broad"
+     "main": "Velocity and acceleration",
+     "p": 0.15
     },
     {
-     "name": "Displacement",
-     "tier": "broad"
+     "main": "Displacement",
+     "p": 0.13
     },
     {
-     "name": "Derivative",
-     "tier": "broad"
+     "main": "Derivative",
+     "p": 0.11
     },
     {
-     "name": "Integral",
-     "tier": "broad"
+     "main": "Integral",
+     "p": 0.094
     },
     {
-     "name": "Acceleration and jerk",
-     "tier": "medium"
+     "main": "Acceleration and jerk",
+     "p": 0.041
     },
     {
-     "name": "Slope",
-     "tier": "medium"
+     "main": "Slope",
+     "p": 0.037
     },
     {
-     "name": "Area under the curve",
-     "tier": "medium"
+     "main": "Area under the curve",
+     "p": 0.033
     },
     {
-     "name": "Antiderivative",
-     "tier": "medium"
+     "main": "Antiderivative",
+     "p": 0.029
     },
     {
-     "name": "Instantaneous velocity",
-     "tier": "medium"
+     "main": "Instantaneous velocity",
+     "p": 0.026
     },
     {
-     "name": "Instantaneous acceleration",
-     "tier": "medium"
+     "main": "Instantaneous acceleration",
+     "p": 0.023
     },
     {
-     "name": "dx/dt",
-     "tier": "niche",
+     "main": "dx/dt",
      "aliases": [
       "dx dt"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "dv/dt",
-     "tier": "niche",
+     "main": "dv/dt",
      "aliases": [
       "dv dt"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Second derivative of position",
-     "tier": "niche"
+     "main": "Second derivative of position",
+     "p": 0.0016
     },
     {
-     "name": "Chain rule",
-     "tier": "niche"
+     "main": "Chain rule",
+     "p": 0.0014
     },
     {
-     "name": "v dv/dx",
-     "tier": "niche"
+     "main": "v dv/dx",
+     "p": 0.0012
     },
     {
-     "name": "Definite integral",
-     "tier": "niche"
+     "main": "Definite integral",
+     "p": 0.001
     },
     {
-     "name": "Initial conditions",
-     "tier": "niche"
+     "main": "Initial conditions",
+     "p": 0.00089
     },
     {
-     "name": "Constant of integration",
-     "tier": "niche"
+     "main": "Constant of integration",
+     "p": 0.00078
     },
     {
-     "name": "Jerk",
-     "tier": "niche"
+     "main": "Jerk",
+     "p": 0.00068
     },
     {
-     "name": "Snap",
-     "tier": "niche"
+     "main": "Snap",
+     "p": 0.00059
     },
     {
-     "name": "Separation of variables",
-     "tier": "niche"
+     "main": "Separation of variables",
+     "p": 0.00051
     },
     {
-     "name": "Fundamental theorem of calculus",
-     "tier": "niche"
+     "main": "Fundamental theorem of calculus",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -115,98 +115,98 @@
    "topic": "Kinematics with Calculus",
    "answers": [
     {
-     "name": "Parabola",
-     "tier": "broad"
+     "main": "Parabola",
+     "p": 0.19
     },
     {
-     "name": "Linear",
-     "tier": "broad",
+     "main": "Linear",
      "aliases": [
       "straight line"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Constant velocity",
-     "tier": "broad"
+     "main": "Constant velocity",
+     "p": 0.14
     },
     {
-     "name": "Constant acceleration",
-     "tier": "broad"
+     "main": "Constant acceleration",
+     "p": 0.12
     },
     {
-     "name": "Cubic",
-     "tier": "medium"
+     "main": "Cubic",
+     "p": 0.046
     },
     {
-     "name": "Sinusoidal",
-     "tier": "medium",
+     "main": "Sinusoidal",
      "aliases": [
       "sine"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Exponential",
-     "tier": "medium"
+     "main": "Exponential",
+     "p": 0.037
     },
     {
-     "name": "Maximum",
-     "tier": "medium"
+     "main": "Maximum",
+     "p": 0.033
     },
     {
-     "name": "Minimum",
-     "tier": "medium"
+     "main": "Minimum",
+     "p": 0.029
     },
     {
-     "name": "Turning point",
-     "tier": "medium"
+     "main": "Turning point",
+     "p": 0.026
     },
     {
-     "name": "Inflection point",
-     "tier": "niche"
+     "main": "Inflection point",
+     "p": 0.0023
     },
     {
-     "name": "Concave up",
-     "tier": "niche"
+     "main": "Concave up",
+     "p": 0.002
     },
     {
-     "name": "Concave down",
-     "tier": "niche"
+     "main": "Concave down",
+     "p": 0.0018
     },
     {
-     "name": "Critical point",
-     "tier": "niche"
+     "main": "Critical point",
+     "p": 0.0015
     },
     {
-     "name": "Zero velocity",
-     "tier": "niche"
+     "main": "Zero velocity",
+     "p": 0.0013
     },
     {
-     "name": "Changing acceleration",
-     "tier": "niche"
+     "main": "Changing acceleration",
+     "p": 0.0012
     },
     {
-     "name": "Polynomial",
-     "tier": "niche"
+     "main": "Polynomial",
+     "p": 0.001
     },
     {
-     "name": "Exponential decay",
-     "tier": "niche"
+     "main": "Exponential decay",
+     "p": 0.00087
     },
     {
-     "name": "Logarithmic",
-     "tier": "niche"
+     "main": "Logarithmic",
+     "p": 0.00076
     },
     {
-     "name": "Asymptote",
-     "tier": "niche"
+     "main": "Asymptote",
+     "p": 0.00066
     },
     {
-     "name": "Velocity sign change",
-     "tier": "niche"
+     "main": "Velocity sign change",
+     "p": 0.00057
     },
     {
-     "name": "Speed increasing when v and a share sign",
-     "tier": "niche"
+     "main": "Speed increasing when v and a share sign",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -220,76 +220,76 @@
    "topic": "Dynamics",
    "answers": [
     {
-     "name": "Air resistance",
-     "tier": "broad",
+     "main": "Air resistance",
      "aliases": [
       "drag"
-     ]
+     ],
+     "p": 0.24
     },
     {
-     "name": "Friction in fluids",
-     "tier": "broad",
+     "main": "Friction in fluids",
      "aliases": [
       "fluid friction"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Drag force",
-     "tier": "broad"
+     "main": "Drag force",
+     "p": 0.18
     },
     {
-     "name": "Linear drag",
-     "tier": "medium",
+     "main": "Linear drag",
      "aliases": [
       "bv"
-     ]
+     ],
+     "p": 0.059
     },
     {
-     "name": "Quadratic drag",
-     "tier": "medium",
+     "main": "Quadratic drag",
      "aliases": [
       "bv squared"
-     ]
+     ],
+     "p": 0.052
     },
     {
-     "name": "Viscous drag",
-     "tier": "medium"
+     "main": "Viscous drag",
+     "p": 0.047
     },
     {
-     "name": "Magnetic force",
-     "tier": "medium"
+     "main": "Magnetic force",
+     "p": 0.041
     },
     {
-     "name": "Stokes' drag",
-     "tier": "niche"
+     "main": "Stokes' drag",
+     "p": 0.0029
     },
     {
-     "name": "Lorentz force",
-     "tier": "niche"
+     "main": "Lorentz force",
+     "p": 0.0026
     },
     {
-     "name": "Coriolis force",
-     "tier": "niche"
+     "main": "Coriolis force",
+     "p": 0.0022
     },
     {
-     "name": "Terminal velocity regime",
-     "tier": "niche"
+     "main": "Terminal velocity regime",
+     "p": 0.0019
     },
     {
-     "name": "Damping force",
-     "tier": "niche"
+     "main": "Damping force",
+     "p": 0.0017
     },
     {
-     "name": "Eddy current braking",
-     "tier": "niche"
+     "main": "Eddy current braking",
+     "p": 0.0015
     },
     {
-     "name": "Velocity-dependent resistive force",
-     "tier": "niche"
+     "main": "Velocity-dependent resistive force",
+     "p": 0.0013
     },
     {
-     "name": "Lift",
-     "tier": "niche"
+     "main": "Lift",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -304,83 +304,83 @@
    "topic": "Dynamics",
    "answers": [
     {
-     "name": "Terminal velocity",
-     "tier": "broad"
+     "main": "Terminal velocity",
+     "p": 0.23
     },
     {
-     "name": "Exponential",
-     "tier": "broad"
+     "main": "Exponential",
+     "p": 0.2
     },
     {
-     "name": "Drag coefficient",
-     "tier": "broad",
+     "main": "Drag coefficient",
      "aliases": [
       "b"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Time constant",
-     "tier": "medium",
+     "main": "Time constant",
      "aliases": [
       "tau",
       "m over b"
-     ]
+     ],
+     "p": 0.056
     },
     {
-     "name": "Differential equation",
-     "tier": "medium"
+     "main": "Differential equation",
+     "p": 0.05
     },
     {
-     "name": "Exponential decay",
-     "tier": "medium"
+     "main": "Exponential decay",
+     "p": 0.044
     },
     {
-     "name": "Approaches a limit",
-     "tier": "medium"
+     "main": "Approaches a limit",
+     "p": 0.04
     },
     {
-     "name": "Asymptote",
-     "tier": "medium"
+     "main": "Asymptote",
+     "p": 0.035
     },
     {
-     "name": "v = vT(1 - e^(-t/tau))",
-     "tier": "niche"
+     "main": "v = vT(1 - e^(-t/tau))",
+     "p": 0.0028
     },
     {
-     "name": "Separation of variables",
-     "tier": "niche"
+     "main": "Separation of variables",
+     "p": 0.0024
     },
     {
-     "name": "Natural log",
-     "tier": "niche"
+     "main": "Natural log",
+     "p": 0.0021
     },
     {
-     "name": "mg = bv at terminal velocity",
-     "tier": "niche"
+     "main": "mg = bv at terminal velocity",
+     "p": 0.0018
     },
     {
-     "name": "63 percent",
-     "tier": "niche"
+     "main": "63 percent",
+     "p": 0.0016
     },
     {
-     "name": "Characteristic time",
-     "tier": "niche"
+     "main": "Characteristic time",
+     "p": 0.0014
     },
     {
-     "name": "Integrating factor",
-     "tier": "niche"
+     "main": "Integrating factor",
+     "p": 0.0012
     },
     {
-     "name": "Velocity never quite reaches vT",
-     "tier": "niche"
+     "main": "Velocity never quite reaches vT",
+     "p": 0.0011
     },
     {
-     "name": "Acceleration decays exponentially",
-     "tier": "niche"
+     "main": "Acceleration decays exponentially",
+     "p": 0.00092
     },
     {
-     "name": "Stokes' law",
-     "tier": "niche"
+     "main": "Stokes' law",
+     "p": 0.0008
     }
    ],
    "decoys": [
@@ -394,94 +394,94 @@
    "topic": "Dynamics",
    "answers": [
     {
-     "name": "Atwood machine",
-     "tier": "broad"
+     "main": "Atwood machine",
+     "p": 0.19
     },
     {
-     "name": "Inclined plane",
-     "tier": "broad",
+     "main": "Inclined plane",
      "aliases": [
       "incline"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Pulley",
-     "tier": "broad"
+     "main": "Pulley",
+     "p": 0.14
     },
     {
-     "name": "Elevator",
-     "tier": "broad"
+     "main": "Elevator",
+     "p": 0.12
     },
     {
-     "name": "Block on a block",
-     "tier": "medium",
+     "main": "Block on a block",
      "aliases": [
       "stacked blocks"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Two blocks connected by a string",
-     "tier": "medium"
+     "main": "Two blocks connected by a string",
+     "p": 0.041
     },
     {
-     "name": "Modified Atwood machine",
-     "tier": "medium"
+     "main": "Modified Atwood machine",
+     "p": 0.037
     },
     {
-     "name": "Banked curve",
-     "tier": "medium"
+     "main": "Banked curve",
+     "p": 0.033
     },
     {
-     "name": "Conical pendulum",
-     "tier": "medium"
+     "main": "Conical pendulum",
+     "p": 0.029
     },
     {
-     "name": "Tension in a rope",
-     "tier": "medium"
+     "main": "Tension in a rope",
+     "p": 0.026
     },
     {
-     "name": "Accelerating incline",
-     "tier": "niche"
+     "main": "Accelerating incline",
+     "p": 0.0023
     },
     {
-     "name": "Rope with mass",
-     "tier": "niche"
+     "main": "Rope with mass",
+     "p": 0.002
     },
     {
-     "name": "Massive pulley",
-     "tier": "niche"
+     "main": "Massive pulley",
+     "p": 0.0018
     },
     {
-     "name": "Block on a wedge",
-     "tier": "niche"
+     "main": "Block on a wedge",
+     "p": 0.0015
     },
     {
-     "name": "Hanging chain",
-     "tier": "niche"
+     "main": "Hanging chain",
+     "p": 0.0013
     },
     {
-     "name": "Car on a hill crest",
-     "tier": "niche"
+     "main": "Car on a hill crest",
+     "p": 0.0012
     },
     {
-     "name": "Vertical circle",
-     "tier": "niche"
+     "main": "Vertical circle",
+     "p": 0.001
     },
     {
-     "name": "Monkey and bananas problem",
-     "tier": "niche"
+     "main": "Monkey and bananas problem",
+     "p": 0.00087
     },
     {
-     "name": "Frictionless pulley",
-     "tier": "niche"
+     "main": "Frictionless pulley",
+     "p": 0.00076
     },
     {
-     "name": "Normal force on a curve",
-     "tier": "niche"
+     "main": "Normal force on a curve",
+     "p": 0.00066
     },
     {
-     "name": "Apparent weight in an accelerating elevator",
-     "tier": "niche"
+     "main": "Apparent weight in an accelerating elevator",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -495,86 +495,86 @@
    "topic": "Work and Energy",
    "answers": [
     {
-     "name": "Work",
-     "tier": "broad"
+     "main": "Work",
+     "p": 0.2
     },
     {
-     "name": "Integral of F dx",
-     "tier": "broad",
+     "main": "Integral of F dx",
      "aliases": [
       "integral"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Area under force-position graph",
-     "tier": "broad"
+     "main": "Area under force-position graph",
+     "p": 0.15
     },
     {
-     "name": "Spring",
-     "tier": "broad"
+     "main": "Spring",
+     "p": 0.13
     },
     {
-     "name": "Hooke's law",
-     "tier": "medium"
+     "main": "Hooke's law",
+     "p": 0.048
     },
     {
-     "name": "Work done by a spring",
-     "tier": "medium",
+     "main": "Work done by a spring",
      "aliases": [
       "one half kx squared"
-     ]
+     ],
+     "p": 0.043
     },
     {
-     "name": "Variable force",
-     "tier": "medium"
+     "main": "Variable force",
+     "p": 0.038
     },
     {
-     "name": "Line integral",
-     "tier": "medium"
+     "main": "Line integral",
+     "p": 0.034
     },
     {
-     "name": "Dot product",
-     "tier": "medium"
+     "main": "Dot product",
+     "p": 0.03
     },
     {
-     "name": "Path independent",
-     "tier": "niche"
+     "main": "Path independent",
+     "p": 0.0024
     },
     {
-     "name": "Conservative force",
-     "tier": "niche"
+     "main": "Conservative force",
+     "p": 0.0021
     },
     {
-     "name": "Work-energy theorem",
-     "tier": "niche"
+     "main": "Work-energy theorem",
+     "p": 0.0018
     },
     {
-     "name": "Power = F dot v",
-     "tier": "niche"
+     "main": "Power = F dot v",
+     "p": 0.0016
     },
     {
-     "name": "Power = dW/dt",
-     "tier": "niche"
+     "main": "Power = dW/dt",
+     "p": 0.0014
     },
     {
-     "name": "Nonconservative work",
-     "tier": "niche"
+     "main": "Nonconservative work",
+     "p": 0.0012
     },
     {
-     "name": "Gravitational work at large distances",
-     "tier": "niche"
+     "main": "Gravitational work at large distances",
+     "p": 0.001
     },
     {
-     "name": "Force as negative gradient of potential",
-     "tier": "niche"
+     "main": "Force as negative gradient of potential",
+     "p": 0.0009
     },
     {
-     "name": "Path integral",
-     "tier": "niche"
+     "main": "Path integral",
+     "p": 0.00078
     },
     {
-     "name": "Work along a closed path is zero",
-     "tier": "niche"
+     "main": "Work along a closed path is zero",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -588,84 +588,84 @@
    "topic": "Work and Energy",
    "answers": [
     {
-     "name": "Potential energy",
-     "tier": "broad"
+     "main": "Potential energy",
+     "p": 0.2
     },
     {
-     "name": "Force",
-     "tier": "broad"
+     "main": "Force",
+     "p": 0.17
     },
     {
-     "name": "Slope",
-     "tier": "broad"
+     "main": "Slope",
+     "p": 0.15
     },
     {
-     "name": "Negative derivative",
-     "tier": "broad"
+     "main": "Negative derivative",
+     "p": 0.13
     },
     {
-     "name": "F = -dU/dx",
-     "tier": "medium"
+     "main": "F = -dU/dx",
+     "p": 0.048
     },
     {
-     "name": "Equilibrium",
-     "tier": "medium"
+     "main": "Equilibrium",
+     "p": 0.043
     },
     {
-     "name": "Stable equilibrium",
-     "tier": "medium"
+     "main": "Stable equilibrium",
+     "p": 0.038
     },
     {
-     "name": "Unstable equilibrium",
-     "tier": "medium"
+     "main": "Unstable equilibrium",
+     "p": 0.034
     },
     {
-     "name": "Potential energy curve",
-     "tier": "medium"
+     "main": "Potential energy curve",
+     "p": 0.03
     },
     {
-     "name": "Neutral equilibrium",
-     "tier": "niche"
+     "main": "Neutral equilibrium",
+     "p": 0.0024
     },
     {
-     "name": "Turning points",
-     "tier": "niche"
+     "main": "Turning points",
+     "p": 0.0021
     },
     {
-     "name": "Potential well",
-     "tier": "niche"
+     "main": "Potential well",
+     "p": 0.0018
     },
     {
-     "name": "Gradient",
-     "tier": "niche"
+     "main": "Gradient",
+     "p": 0.0016
     },
     {
-     "name": "Bound orbit",
-     "tier": "niche"
+     "main": "Bound orbit",
+     "p": 0.0014
     },
     {
-     "name": "Unbound orbit",
-     "tier": "niche"
+     "main": "Unbound orbit",
+     "p": 0.0012
     },
     {
-     "name": "Second derivative test",
-     "tier": "niche"
+     "main": "Second derivative test",
+     "p": 0.001
     },
     {
-     "name": "Conservative force field",
-     "tier": "niche"
+     "main": "Conservative force field",
+     "p": 0.0009
     },
     {
-     "name": "Classically forbidden region",
-     "tier": "niche"
+     "main": "Classically forbidden region",
+     "p": 0.00078
     },
     {
-     "name": "Lennard-Jones potential",
-     "tier": "niche"
+     "main": "Lennard-Jones potential",
+     "p": 0.00068
     },
     {
-     "name": "Effective potential",
-     "tier": "niche"
+     "main": "Effective potential",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -679,76 +679,76 @@
    "topic": "Work and Energy",
    "answers": [
     {
-     "name": "Stable",
-     "tier": "broad"
+     "main": "Stable",
+     "p": 0.24
     },
     {
-     "name": "Unstable",
-     "tier": "broad"
+     "main": "Unstable",
+     "p": 0.21
     },
     {
-     "name": "Neutral",
-     "tier": "broad"
+     "main": "Neutral",
+     "p": 0.18
     },
     {
-     "name": "Minimum of potential energy",
-     "tier": "medium"
+     "main": "Minimum of potential energy",
+     "p": 0.059
     },
     {
-     "name": "Maximum of potential energy",
-     "tier": "medium"
+     "main": "Maximum of potential energy",
+     "p": 0.052
     },
     {
-     "name": "Flat potential energy",
-     "tier": "medium"
+     "main": "Flat potential energy",
+     "p": 0.046
     },
     {
-     "name": "Restoring force",
-     "tier": "medium"
+     "main": "Restoring force",
+     "p": 0.041
     },
     {
-     "name": "Second derivative positive",
-     "tier": "niche"
+     "main": "Second derivative positive",
+     "p": 0.0029
     },
     {
-     "name": "Second derivative negative",
-     "tier": "niche"
+     "main": "Second derivative negative",
+     "p": 0.0025
     },
     {
-     "name": "Metastable",
-     "tier": "niche"
+     "main": "Metastable",
+     "p": 0.0022
     },
     {
-     "name": "Saddle point",
-     "tier": "niche"
+     "main": "Saddle point",
+     "p": 0.0019
     },
     {
-     "name": "Small oscillations about a minimum",
-     "tier": "niche"
+     "main": "Small oscillations about a minimum",
+     "p": 0.0017
     },
     {
-     "name": "Ball in a bowl",
-     "tier": "niche"
+     "main": "Ball in a bowl",
+     "p": 0.0015
     },
     {
-     "name": "Pencil on its tip",
-     "tier": "niche"
+     "main": "Pencil on its tip",
+     "p": 0.0013
     },
     {
-     "name": "Ball on a flat table",
-     "tier": "niche"
+     "main": "Ball on a flat table",
+     "p": 0.0011
     },
     {
-     "name": "Static equilibrium",
-     "tier": "niche"
+     "main": "Static equilibrium",
+     "p": 0.00096
     },
     {
-     "name": "Translational equilibrium",
-     "tier": "niche"
+     "main": "Translational equilibrium",
+     "p": 0.00084
     },
     {
-     "name": "Rotational equilibrium",
-     "tier": "niche"
+     "main": "Rotational equilibrium",
+     "p": 0.00073
     }
    ],
    "decoys": [
@@ -762,76 +762,76 @@
    "topic": "Work and Energy",
    "answers": [
     {
-     "name": "Power",
-     "tier": "broad"
+     "main": "Power",
+     "p": 0.21
     },
     {
-     "name": "Watt",
-     "tier": "broad"
+     "main": "Watt",
+     "p": 0.18
     },
     {
-     "name": "Horsepower",
-     "tier": "broad"
+     "main": "Horsepower",
+     "p": 0.15
     },
     {
-     "name": "Rate of doing work",
-     "tier": "broad"
+     "main": "Rate of doing work",
+     "p": 0.13
     },
     {
-     "name": "P = Fv",
-     "tier": "medium"
+     "main": "P = Fv",
+     "p": 0.05
     },
     {
-     "name": "Average power",
-     "tier": "medium"
+     "main": "Average power",
+     "p": 0.044
     },
     {
-     "name": "Instantaneous power",
-     "tier": "medium"
+     "main": "Instantaneous power",
+     "p": 0.039
     },
     {
-     "name": "Efficiency",
-     "tier": "medium"
+     "main": "Efficiency",
+     "p": 0.035
     },
     {
-     "name": "P = dW/dt",
-     "tier": "niche"
+     "main": "P = dW/dt",
+     "p": 0.0025
     },
     {
-     "name": "P = dE/dt",
-     "tier": "niche"
+     "main": "P = dE/dt",
+     "p": 0.0022
     },
     {
-     "name": "Power delivered by an engine",
-     "tier": "niche"
+     "main": "Power delivered by an engine",
+     "p": 0.0019
     },
     {
-     "name": "Power against drag",
-     "tier": "niche"
+     "main": "Power against drag",
+     "p": 0.0016
     },
     {
-     "name": "Integral of power over time",
-     "tier": "niche"
+     "main": "Integral of power over time",
+     "p": 0.0014
     },
     {
-     "name": "Torque times angular velocity",
-     "tier": "niche"
+     "main": "Torque times angular velocity",
+     "p": 0.0012
     },
     {
-     "name": "Rotational power",
-     "tier": "niche"
+     "main": "Rotational power",
+     "p": 0.0011
     },
     {
-     "name": "Joules per second",
-     "tier": "niche"
+     "main": "Joules per second",
+     "p": 0.00093
     },
     {
-     "name": "Power of a pump",
-     "tier": "niche"
+     "main": "Power of a pump",
+     "p": 0.00081
     },
     {
-     "name": "Dot product F dot v",
-     "tier": "niche"
+     "main": "Dot product F dot v",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -845,89 +845,89 @@
    "topic": "Systems of Particles",
    "answers": [
     {
-     "name": "Center of mass",
-     "tier": "broad"
+     "main": "Center of mass",
+     "p": 0.23
     },
     {
-     "name": "Weighted average",
-     "tier": "broad"
+     "main": "Weighted average",
+     "p": 0.2
     },
     {
-     "name": "Symmetry",
-     "tier": "broad"
+     "main": "Symmetry",
+     "p": 0.17
     },
     {
-     "name": "Integral of x dm",
-     "tier": "medium"
+     "main": "Integral of x dm",
+     "p": 0.056
     },
     {
-     "name": "Sum of m x over total mass",
-     "tier": "medium"
+     "main": "Sum of m x over total mass",
+     "p": 0.05
     },
     {
-     "name": "Linear mass density",
-     "tier": "medium",
+     "main": "Linear mass density",
      "aliases": [
       "lambda"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Uniform rod",
-     "tier": "medium"
+     "main": "Uniform rod",
+     "p": 0.04
     },
     {
-     "name": "Composite object",
-     "tier": "medium"
+     "main": "Composite object",
+     "p": 0.035
     },
     {
-     "name": "Nonuniform rod",
-     "tier": "niche"
+     "main": "Nonuniform rod",
+     "p": 0.0028
     },
     {
-     "name": "Surface mass density",
-     "tier": "niche",
+     "main": "Surface mass density",
      "aliases": [
       "sigma"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Volume mass density",
-     "tier": "niche",
+     "main": "Volume mass density",
      "aliases": [
       "rho"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Triangle centroid",
-     "tier": "niche"
+     "main": "Triangle centroid",
+     "p": 0.0018
     },
     {
-     "name": "Semicircle",
-     "tier": "niche"
+     "main": "Semicircle",
+     "p": 0.0016
     },
     {
-     "name": "Hemisphere",
-     "tier": "niche"
+     "main": "Hemisphere",
+     "p": 0.0014
     },
     {
-     "name": "Cone",
-     "tier": "niche"
+     "main": "Cone",
+     "p": 0.0012
     },
     {
-     "name": "dm = lambda dx",
-     "tier": "niche"
+     "main": "dm = lambda dx",
+     "p": 0.0011
     },
     {
-     "name": "Negative mass method",
-     "tier": "niche"
+     "main": "Negative mass method",
+     "p": 0.00092
     },
     {
-     "name": "Moment of a mass distribution",
-     "tier": "niche"
+     "main": "Moment of a mass distribution",
+     "p": 0.0008
     },
     {
-     "name": "Center of gravity",
-     "tier": "niche"
+     "main": "Center of gravity",
+     "p": 0.0007
     }
    ],
    "decoys": [
@@ -941,80 +941,80 @@
    "topic": "Systems of Particles",
    "answers": [
     {
-     "name": "Momentum",
-     "tier": "broad"
+     "main": "Momentum",
+     "p": 0.2
     },
     {
-     "name": "External force",
-     "tier": "broad"
+     "main": "External force",
+     "p": 0.17
     },
     {
-     "name": "Constant velocity",
-     "tier": "broad"
+     "main": "Constant velocity",
+     "p": 0.15
     },
     {
-     "name": "Internal forces cancel",
-     "tier": "broad"
+     "main": "Internal forces cancel",
+     "p": 0.13
     },
     {
-     "name": "Net external force = M a_cm",
-     "tier": "medium"
+     "main": "Net external force = M a_cm",
+     "p": 0.048
     },
     {
-     "name": "Conservation of momentum",
-     "tier": "medium"
+     "main": "Conservation of momentum",
+     "p": 0.043
     },
     {
-     "name": "Isolated system",
-     "tier": "medium"
+     "main": "Isolated system",
+     "p": 0.038
     },
     {
-     "name": "Explosion",
-     "tier": "medium"
+     "main": "Explosion",
+     "p": 0.034
     },
     {
-     "name": "Projectile fragments",
-     "tier": "medium"
+     "main": "Projectile fragments",
+     "p": 0.03
     },
     {
-     "name": "Center of mass frame",
-     "tier": "niche"
+     "main": "Center of mass frame",
+     "p": 0.0024
     },
     {
-     "name": "Reduced mass",
-     "tier": "niche"
+     "main": "Reduced mass",
+     "p": 0.0021
     },
     {
-     "name": "Rocket equation",
-     "tier": "niche"
+     "main": "Rocket equation",
+     "p": 0.0018
     },
     {
-     "name": "Variable mass system",
-     "tier": "niche"
+     "main": "Variable mass system",
+     "p": 0.0016
     },
     {
-     "name": "Thrust",
-     "tier": "niche"
+     "main": "Thrust",
+     "p": 0.0014
     },
     {
-     "name": "Two-body problem",
-     "tier": "niche"
+     "main": "Two-body problem",
+     "p": 0.0012
     },
     {
-     "name": "Person walking on a boat",
-     "tier": "niche"
+     "main": "Person walking on a boat",
+     "p": 0.001
     },
     {
-     "name": "Center of mass follows a parabola",
-     "tier": "niche"
+     "main": "Center of mass follows a parabola",
+     "p": 0.0009
     },
     {
-     "name": "Velocity of center of mass",
-     "tier": "niche"
+     "main": "Velocity of center of mass",
+     "p": 0.00078
     },
     {
-     "name": "Total momentum = M v_cm",
-     "tier": "niche"
+     "main": "Total momentum = M v_cm",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -1028,76 +1028,76 @@
    "topic": "Momentum",
    "answers": [
     {
-     "name": "Impulse",
-     "tier": "broad"
+     "main": "Impulse",
+     "p": 0.21
     },
     {
-     "name": "Integral of F dt",
-     "tier": "broad"
+     "main": "Integral of F dt",
+     "p": 0.18
     },
     {
-     "name": "Area under force-time graph",
-     "tier": "broad"
+     "main": "Area under force-time graph",
+     "p": 0.15
     },
     {
-     "name": "Change in momentum",
-     "tier": "broad"
+     "main": "Change in momentum",
+     "p": 0.13
     },
     {
-     "name": "Impulse-momentum theorem",
-     "tier": "medium"
+     "main": "Impulse-momentum theorem",
+     "p": 0.05
     },
     {
-     "name": "Average force",
-     "tier": "medium"
+     "main": "Average force",
+     "p": 0.044
     },
     {
-     "name": "Collision time",
-     "tier": "medium"
+     "main": "Collision time",
+     "p": 0.039
     },
     {
-     "name": "Newton-second",
-     "tier": "medium"
+     "main": "Newton-second",
+     "p": 0.035
     },
     {
-     "name": "F = dp/dt",
-     "tier": "niche"
+     "main": "F = dp/dt",
+     "p": 0.0025
     },
     {
-     "name": "Variable mass",
-     "tier": "niche"
+     "main": "Variable mass",
+     "p": 0.0022
     },
     {
-     "name": "Rocket thrust",
-     "tier": "niche"
+     "main": "Rocket thrust",
+     "p": 0.0019
     },
     {
-     "name": "Ballistic pendulum",
-     "tier": "niche"
+     "main": "Ballistic pendulum",
+     "p": 0.0016
     },
     {
-     "name": "Coefficient of restitution",
-     "tier": "niche"
+     "main": "Coefficient of restitution",
+     "p": 0.0014
     },
     {
-     "name": "Elastic collision in center of mass frame",
-     "tier": "niche"
+     "main": "Elastic collision in center of mass frame",
+     "p": 0.0012
     },
     {
-     "name": "Momentum flux",
-     "tier": "niche"
+     "main": "Momentum flux",
+     "p": 0.0011
     },
     {
-     "name": "Impulse approximation",
-     "tier": "niche"
+     "main": "Impulse approximation",
+     "p": 0.00093
     },
     {
-     "name": "Delta p",
-     "tier": "niche"
+     "main": "Delta p",
+     "p": 0.00081
     },
     {
-     "name": "Peak force",
-     "tier": "niche"
+     "main": "Peak force",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -1111,84 +1111,84 @@
    "topic": "Momentum",
    "answers": [
     {
-     "name": "Conservation of momentum",
-     "tier": "broad"
+     "main": "Conservation of momentum",
+     "p": 0.19
     },
     {
-     "name": "Elastic collision",
-     "tier": "broad"
+     "main": "Elastic collision",
+     "p": 0.17
     },
     {
-     "name": "Inelastic collision",
-     "tier": "broad"
+     "main": "Inelastic collision",
+     "p": 0.14
     },
     {
-     "name": "Perfectly inelastic collision",
-     "tier": "broad"
+     "main": "Perfectly inelastic collision",
+     "p": 0.12
     },
     {
-     "name": "Kinetic energy conserved",
-     "tier": "medium"
+     "main": "Kinetic energy conserved",
+     "p": 0.046
     },
     {
-     "name": "Kinetic energy lost",
-     "tier": "medium"
+     "main": "Kinetic energy lost",
+     "p": 0.041
     },
     {
-     "name": "Final velocity",
-     "tier": "medium"
+     "main": "Final velocity",
+     "p": 0.037
     },
     {
-     "name": "Stick together",
-     "tier": "medium"
+     "main": "Stick together",
+     "p": 0.033
     },
     {
-     "name": "Two-dimensional collision",
-     "tier": "medium"
+     "main": "Two-dimensional collision",
+     "p": 0.029
     },
     {
-     "name": "Components",
-     "tier": "medium"
+     "main": "Components",
+     "p": 0.026
     },
     {
-     "name": "Relative velocity reverses",
-     "tier": "niche"
+     "main": "Relative velocity reverses",
+     "p": 0.0023
     },
     {
-     "name": "Equal masses exchange velocities",
-     "tier": "niche"
+     "main": "Equal masses exchange velocities",
+     "p": 0.002
     },
     {
-     "name": "Coefficient of restitution",
-     "tier": "niche"
+     "main": "Coefficient of restitution",
+     "p": 0.0018
     },
     {
-     "name": "Center of mass velocity",
-     "tier": "niche"
+     "main": "Center of mass velocity",
+     "p": 0.0015
     },
     {
-     "name": "Glancing angle 90 degrees",
-     "tier": "niche"
+     "main": "Glancing angle 90 degrees",
+     "p": 0.0013
     },
     {
-     "name": "Ballistic pendulum",
-     "tier": "niche"
+     "main": "Ballistic pendulum",
+     "p": 0.0012
     },
     {
-     "name": "Recoil velocity",
-     "tier": "niche"
+     "main": "Recoil velocity",
+     "p": 0.001
     },
     {
-     "name": "Kinetic energy fraction lost",
-     "tier": "niche"
+     "main": "Kinetic energy fraction lost",
+     "p": 0.00087
     },
     {
-     "name": "Momentum vector diagram",
-     "tier": "niche"
+     "main": "Momentum vector diagram",
+     "p": 0.00076
     },
     {
-     "name": "Impulse on each object equal and opposite",
-     "tier": "niche"
+     "main": "Impulse on each object equal and opposite",
+     "p": 0.00066
     }
    ],
    "decoys": [
@@ -1202,96 +1202,96 @@
    "topic": "Rotation",
    "answers": [
     {
-     "name": "Angular position",
-     "tier": "broad",
+     "main": "Angular position",
      "aliases": [
       "theta"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Angular velocity",
-     "tier": "broad",
+     "main": "Angular velocity",
      "aliases": [
       "omega"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Angular acceleration",
-     "tier": "broad",
+     "main": "Angular acceleration",
      "aliases": [
       "alpha"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Radian",
-     "tier": "broad",
+     "main": "Radian",
      "aliases": [
       "radians"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Angular displacement",
-     "tier": "medium"
+     "main": "Angular displacement",
+     "p": 0.046
     },
     {
-     "name": "Tangential speed",
-     "tier": "medium"
+     "main": "Tangential speed",
+     "p": 0.041
     },
     {
-     "name": "Tangential acceleration",
-     "tier": "medium"
+     "main": "Tangential acceleration",
+     "p": 0.037
     },
     {
-     "name": "Centripetal acceleration",
-     "tier": "medium"
+     "main": "Centripetal acceleration",
+     "p": 0.033
     },
     {
-     "name": "Period",
-     "tier": "medium"
+     "main": "Period",
+     "p": 0.029
     },
     {
-     "name": "Frequency",
-     "tier": "medium"
+     "main": "Frequency",
+     "p": 0.026
     },
     {
-     "name": "v = r omega",
-     "tier": "niche"
+     "main": "v = r omega",
+     "p": 0.0023
     },
     {
-     "name": "a_t = r alpha",
-     "tier": "niche"
+     "main": "a_t = r alpha",
+     "p": 0.002
     },
     {
-     "name": "a_c = omega squared r",
-     "tier": "niche"
+     "main": "a_c = omega squared r",
+     "p": 0.0018
     },
     {
-     "name": "Revolutions per second",
-     "tier": "niche"
+     "main": "Revolutions per second",
+     "p": 0.0015
     },
     {
-     "name": "dtheta/dt",
-     "tier": "niche"
+     "main": "dtheta/dt",
+     "p": 0.0013
     },
     {
-     "name": "domega/dt",
-     "tier": "niche"
+     "main": "domega/dt",
+     "p": 0.0012
     },
     {
-     "name": "Angular jerk",
-     "tier": "niche"
+     "main": "Angular jerk",
+     "p": 0.001
     },
     {
-     "name": "Constant angular acceleration",
-     "tier": "niche"
+     "main": "Constant angular acceleration",
+     "p": 0.00087
     },
     {
-     "name": "Arc length",
-     "tier": "niche"
+     "main": "Arc length",
+     "p": 0.00076
     },
     {
-     "name": "Right-hand rule",
-     "tier": "niche"
+     "main": "Right-hand rule",
+     "p": 0.00066
     }
    ],
    "decoys": [
@@ -1305,102 +1305,102 @@
    "topic": "Rotation",
    "answers": [
     {
-     "name": "Solid sphere",
-     "tier": "broad"
+     "main": "Solid sphere",
+     "p": 0.18
     },
     {
-     "name": "Hollow sphere",
-     "tier": "broad",
+     "main": "Hollow sphere",
      "aliases": [
       "spherical shell"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Solid cylinder",
-     "tier": "broad",
+     "main": "Solid cylinder",
      "aliases": [
       "disk"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Rod",
-     "tier": "broad"
+     "main": "Rod",
+     "p": 0.11
     },
     {
-     "name": "Hoop",
-     "tier": "broad",
+     "main": "Hoop",
      "aliases": [
       "ring"
-     ]
+     ],
+     "p": 0.097
     },
     {
-     "name": "Rod about center",
-     "tier": "medium",
+     "main": "Rod about center",
      "aliases": [
       "one twelfth M L squared"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Rod about end",
-     "tier": "medium",
+     "main": "Rod about end",
      "aliases": [
       "one third M L squared"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Solid sphere two fifths M R squared",
-     "tier": "medium"
+     "main": "Solid sphere two fifths M R squared",
+     "p": 0.034
     },
     {
-     "name": "Hoop M R squared",
-     "tier": "medium"
+     "main": "Hoop M R squared",
+     "p": 0.03
     },
     {
-     "name": "Disk one half M R squared",
-     "tier": "medium"
+     "main": "Disk one half M R squared",
+     "p": 0.027
     },
     {
-     "name": "Hollow sphere two thirds M R squared",
-     "tier": "niche"
+     "main": "Hollow sphere two thirds M R squared",
+     "p": 0.0021
     },
     {
-     "name": "Rectangular plate",
-     "tier": "niche"
+     "main": "Rectangular plate",
+     "p": 0.0018
     },
     {
-     "name": "Thin-walled cylinder",
-     "tier": "niche"
+     "main": "Thin-walled cylinder",
+     "p": 0.0016
     },
     {
-     "name": "Thick-walled cylinder",
-     "tier": "niche",
+     "main": "Thick-walled cylinder",
      "aliases": [
       "annular cylinder"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Point mass M R squared",
-     "tier": "niche"
+     "main": "Point mass M R squared",
+     "p": 0.0012
     },
     {
-     "name": "Cone",
-     "tier": "niche"
+     "main": "Cone",
+     "p": 0.0011
     },
     {
-     "name": "Solid cube",
-     "tier": "niche"
+     "main": "Solid cube",
+     "p": 0.00092
     },
     {
-     "name": "Hoop about a diameter",
-     "tier": "niche"
+     "main": "Hoop about a diameter",
+     "p": 0.0008
     },
     {
-     "name": "Disk about a diameter",
-     "tier": "niche"
+     "main": "Disk about a diameter",
+     "p": 0.0007
     },
     {
-     "name": "Triangular plate",
-     "tier": "niche"
+     "main": "Triangular plate",
+     "p": 0.0006
     }
    ],
    "decoys": [
@@ -1414,76 +1414,76 @@
    "topic": "Rotation",
    "answers": [
     {
-     "name": "Integral of r squared dm",
-     "tier": "broad"
+     "main": "Integral of r squared dm",
+     "p": 0.24
     },
     {
-     "name": "Parallel axis theorem",
-     "tier": "broad"
+     "main": "Parallel axis theorem",
+     "p": 0.21
     },
     {
-     "name": "Sum of m r squared",
-     "tier": "broad"
+     "main": "Sum of m r squared",
+     "p": 0.18
     },
     {
-     "name": "Perpendicular axis theorem",
-     "tier": "medium"
+     "main": "Perpendicular axis theorem",
+     "p": 0.059
     },
     {
-     "name": "Linear mass density",
-     "tier": "medium"
+     "main": "Linear mass density",
+     "p": 0.052
     },
     {
-     "name": "Composite objects",
-     "tier": "medium"
+     "main": "Composite objects",
+     "p": 0.046
     },
     {
-     "name": "Symmetry",
-     "tier": "medium"
+     "main": "Symmetry",
+     "p": 0.041
     },
     {
-     "name": "Radius of gyration",
-     "tier": "niche"
+     "main": "Radius of gyration",
+     "p": 0.0029
     },
     {
-     "name": "Subtracting a hole",
-     "tier": "niche"
+     "main": "Subtracting a hole",
+     "p": 0.0025
     },
     {
-     "name": "Shell method",
-     "tier": "niche"
+     "main": "Shell method",
+     "p": 0.0022
     },
     {
-     "name": "Slicing into disks",
-     "tier": "niche"
+     "main": "Slicing into disks",
+     "p": 0.0019
     },
     {
-     "name": "dm = lambda dx",
-     "tier": "niche"
+     "main": "dm = lambda dx",
+     "p": 0.0017
     },
     {
-     "name": "dm = sigma dA",
-     "tier": "niche"
+     "main": "dm = sigma dA",
+     "p": 0.0015
     },
     {
-     "name": "dm = rho dV",
-     "tier": "niche"
+     "main": "dm = rho dV",
+     "p": 0.0013
     },
     {
-     "name": "Polar coordinates",
-     "tier": "niche"
+     "main": "Polar coordinates",
+     "p": 0.0011
     },
     {
-     "name": "Spherical coordinates",
-     "tier": "niche"
+     "main": "Spherical coordinates",
+     "p": 0.00096
     },
     {
-     "name": "Experimental torque method",
-     "tier": "niche"
+     "main": "Experimental torque method",
+     "p": 0.00084
     },
     {
-     "name": "Physical pendulum period",
-     "tier": "niche"
+     "main": "Physical pendulum period",
+     "p": 0.00073
     }
    ],
    "decoys": [
@@ -1497,80 +1497,80 @@
    "topic": "Rotation",
    "answers": [
     {
-     "name": "Torque",
-     "tier": "broad"
+     "main": "Torque",
+     "p": 0.2
     },
     {
-     "name": "Lever arm",
-     "tier": "broad"
+     "main": "Lever arm",
+     "p": 0.17
     },
     {
-     "name": "Moment of inertia",
-     "tier": "broad"
+     "main": "Moment of inertia",
+     "p": 0.15
     },
     {
-     "name": "Net torque",
-     "tier": "broad"
+     "main": "Net torque",
+     "p": 0.13
     },
     {
-     "name": "Torque = I alpha",
-     "tier": "medium"
+     "main": "Torque = I alpha",
+     "p": 0.048
     },
     {
-     "name": "Cross product",
-     "tier": "medium"
+     "main": "Cross product",
+     "p": 0.043
     },
     {
-     "name": "r cross F",
-     "tier": "medium"
+     "main": "r cross F",
+     "p": 0.038
     },
     {
-     "name": "Rotational inertia",
-     "tier": "medium"
+     "main": "Rotational inertia",
+     "p": 0.034
     },
     {
-     "name": "Pivot",
-     "tier": "medium"
+     "main": "Pivot",
+     "p": 0.03
     },
     {
-     "name": "Right-hand rule",
-     "tier": "niche"
+     "main": "Right-hand rule",
+     "p": 0.0024
     },
     {
-     "name": "Torque = r F sin theta",
-     "tier": "niche"
+     "main": "Torque = r F sin theta",
+     "p": 0.0021
     },
     {
-     "name": "Line of action",
-     "tier": "niche"
+     "main": "Line of action",
+     "p": 0.0018
     },
     {
-     "name": "Couple",
-     "tier": "niche"
+     "main": "Couple",
+     "p": 0.0016
     },
     {
-     "name": "Static equilibrium conditions",
-     "tier": "niche"
+     "main": "Static equilibrium conditions",
+     "p": 0.0014
     },
     {
-     "name": "Sum of torques equals zero",
-     "tier": "niche"
+     "main": "Sum of torques equals zero",
+     "p": 0.0012
     },
     {
-     "name": "Massive pulley",
-     "tier": "niche"
+     "main": "Massive pulley",
+     "p": 0.001
     },
     {
-     "name": "Rotational analog of Newton's second law",
-     "tier": "niche"
+     "main": "Rotational analog of Newton's second law",
+     "p": 0.0009
     },
     {
-     "name": "Torque vector direction",
-     "tier": "niche"
+     "main": "Torque vector direction",
+     "p": 0.00078
     },
     {
-     "name": "Free-body diagram with lever arms",
-     "tier": "niche"
+     "main": "Free-body diagram with lever arms",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -1584,88 +1584,88 @@
    "topic": "Rotation",
    "answers": [
     {
-     "name": "Ball",
-     "tier": "broad"
+     "main": "Ball",
+     "p": 0.18
     },
     {
-     "name": "Wheel",
-     "tier": "broad"
+     "main": "Wheel",
+     "p": 0.15
     },
     {
-     "name": "Cylinder",
-     "tier": "broad"
+     "main": "Cylinder",
+     "p": 0.13
     },
     {
-     "name": "Hoop",
-     "tier": "broad"
+     "main": "Hoop",
+     "p": 0.11
     },
     {
-     "name": "Yo-yo",
-     "tier": "broad"
+     "main": "Yo-yo",
+     "p": 0.096
     },
     {
-     "name": "Rolling without slipping",
-     "tier": "medium"
+     "main": "Rolling without slipping",
+     "p": 0.042
     },
     {
-     "name": "v = r omega",
-     "tier": "medium"
+     "main": "v = r omega",
+     "p": 0.038
     },
     {
-     "name": "Static friction",
-     "tier": "medium"
+     "main": "Static friction",
+     "p": 0.034
     },
     {
-     "name": "Rolling down an incline",
-     "tier": "medium"
+     "main": "Rolling down an incline",
+     "p": 0.03
     },
     {
-     "name": "Bowling ball",
-     "tier": "medium"
+     "main": "Bowling ball",
+     "p": 0.027
     },
     {
-     "name": "Translational plus rotational kinetic energy",
-     "tier": "niche"
+     "main": "Translational plus rotational kinetic energy",
+     "p": 0.0021
     },
     {
-     "name": "Contact point at rest",
-     "tier": "niche"
+     "main": "Contact point at rest",
+     "p": 0.0018
     },
     {
-     "name": "Instantaneous axis of rotation",
-     "tier": "niche"
+     "main": "Instantaneous axis of rotation",
+     "p": 0.0016
     },
     {
-     "name": "Hollow vs solid race",
-     "tier": "niche"
+     "main": "Hollow vs solid race",
+     "p": 0.0014
     },
     {
-     "name": "Solid sphere wins",
-     "tier": "niche"
+     "main": "Solid sphere wins",
+     "p": 0.0012
     },
     {
-     "name": "Spool",
-     "tier": "niche"
+     "main": "Spool",
+     "p": 0.0011
     },
     {
-     "name": "Skidding to rolling",
-     "tier": "niche"
+     "main": "Skidding to rolling",
+     "p": 0.00092
     },
     {
-     "name": "Rolling resistance",
-     "tier": "niche"
+     "main": "Rolling resistance",
+     "p": 0.0008
     },
     {
-     "name": "Kinetic energy split depends on shape",
-     "tier": "niche"
+     "main": "Kinetic energy split depends on shape",
+     "p": 0.00069
     },
     {
-     "name": "Billiard ball",
-     "tier": "niche"
+     "main": "Billiard ball",
+     "p": 0.0006
     },
     {
-     "name": "Coin rolling",
-     "tier": "niche"
+     "main": "Coin rolling",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -1679,91 +1679,91 @@
    "topic": "Angular Momentum",
    "answers": [
     {
-     "name": "Angular momentum",
-     "tier": "broad"
+     "main": "Angular momentum",
+     "p": 0.19
     },
     {
-     "name": "Conservation of angular momentum",
-     "tier": "broad"
+     "main": "Conservation of angular momentum",
+     "p": 0.17
     },
     {
-     "name": "Spinning skater",
-     "tier": "broad",
+     "main": "Spinning skater",
      "aliases": [
       "figure skater"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Moment of inertia",
-     "tier": "broad"
+     "main": "Moment of inertia",
+     "p": 0.12
     },
     {
-     "name": "L = I omega",
-     "tier": "medium"
+     "main": "L = I omega",
+     "p": 0.046
     },
     {
-     "name": "r cross p",
-     "tier": "medium"
+     "main": "r cross p",
+     "p": 0.041
     },
     {
-     "name": "Torque = dL/dt",
-     "tier": "medium"
+     "main": "Torque = dL/dt",
+     "p": 0.037
     },
     {
-     "name": "Gyroscope",
-     "tier": "medium"
+     "main": "Gyroscope",
+     "p": 0.033
     },
     {
-     "name": "Precession",
-     "tier": "medium"
+     "main": "Precession",
+     "p": 0.029
     },
     {
-     "name": "Spin",
-     "tier": "medium"
+     "main": "Spin",
+     "p": 0.026
     },
     {
-     "name": "Angular impulse",
-     "tier": "niche"
+     "main": "Angular impulse",
+     "p": 0.0023
     },
     {
-     "name": "Kepler's second law",
-     "tier": "niche"
+     "main": "Kepler's second law",
+     "p": 0.002
     },
     {
-     "name": "Equal areas in equal times",
-     "tier": "niche"
+     "main": "Equal areas in equal times",
+     "p": 0.0018
     },
     {
-     "name": "Collision with a rod",
-     "tier": "niche"
+     "main": "Collision with a rod",
+     "p": 0.0015
     },
     {
-     "name": "Ballistic rod",
-     "tier": "niche"
+     "main": "Ballistic rod",
+     "p": 0.0013
     },
     {
-     "name": "Merry-go-round person walks inward",
-     "tier": "niche"
+     "main": "Merry-go-round person walks inward",
+     "p": 0.0012
     },
     {
-     "name": "Orbital angular momentum",
-     "tier": "niche"
+     "main": "Orbital angular momentum",
+     "p": 0.001
     },
     {
-     "name": "Point particle angular momentum",
-     "tier": "niche"
+     "main": "Point particle angular momentum",
+     "p": 0.00087
     },
     {
-     "name": "Torque-free motion",
-     "tier": "niche"
+     "main": "Torque-free motion",
+     "p": 0.00076
     },
     {
-     "name": "Precession frequency",
-     "tier": "niche"
+     "main": "Precession frequency",
+     "p": 0.00066
     },
     {
-     "name": "Neutron star spin-up",
-     "tier": "niche"
+     "main": "Neutron star spin-up",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -1777,83 +1777,83 @@
    "topic": "Angular Momentum",
    "answers": [
     {
-     "name": "Figure skater pulling in arms",
-     "tier": "broad"
+     "main": "Figure skater pulling in arms",
+     "p": 0.2
     },
     {
-     "name": "Diver tucking",
-     "tier": "broad"
+     "main": "Diver tucking",
+     "p": 0.17
     },
     {
-     "name": "Spinning chair with weights",
-     "tier": "broad"
+     "main": "Spinning chair with weights",
+     "p": 0.15
     },
     {
-     "name": "Planet orbits",
-     "tier": "broad"
+     "main": "Planet orbits",
+     "p": 0.13
     },
     {
-     "name": "Cat landing on its feet",
-     "tier": "medium"
+     "main": "Cat landing on its feet",
+     "p": 0.048
     },
     {
-     "name": "Gymnast flipping",
-     "tier": "medium"
+     "main": "Gymnast flipping",
+     "p": 0.043
     },
     {
-     "name": "Hurricane spin-up",
-     "tier": "medium"
+     "main": "Hurricane spin-up",
+     "p": 0.038
     },
     {
-     "name": "Neutron star",
-     "tier": "medium",
+     "main": "Neutron star",
      "aliases": [
       "pulsar"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Merry-go-round",
-     "tier": "medium"
+     "main": "Merry-go-round",
+     "p": 0.03
     },
     {
-     "name": "Collapsing star",
-     "tier": "niche"
+     "main": "Collapsing star",
+     "p": 0.0024
     },
     {
-     "name": "Comet speeding near the Sun",
-     "tier": "niche"
+     "main": "Comet speeding near the Sun",
+     "p": 0.0021
     },
     {
-     "name": "Helicopter tail rotor",
-     "tier": "niche"
+     "main": "Helicopter tail rotor",
+     "p": 0.0018
     },
     {
-     "name": "Bicycle wheel experiment",
-     "tier": "niche"
+     "main": "Bicycle wheel experiment",
+     "p": 0.0016
     },
     {
-     "name": "Clay hitting a rotating disk",
-     "tier": "niche"
+     "main": "Clay hitting a rotating disk",
+     "p": 0.0014
     },
     {
-     "name": "Earth-Moon tides",
-     "tier": "niche"
+     "main": "Earth-Moon tides",
+     "p": 0.0012
     },
     {
-     "name": "Ballerina pirouette",
-     "tier": "niche"
+     "main": "Ballerina pirouette",
+     "p": 0.001
     },
     {
-     "name": "Trapeze artist",
-     "tier": "niche"
+     "main": "Trapeze artist",
+     "p": 0.0009
     },
     {
-     "name": "Rotating space station",
-     "tier": "niche"
+     "main": "Rotating space station",
+     "p": 0.00078
     },
     {
-     "name": "Accretion disk",
-     "tier": "niche"
+     "main": "Accretion disk",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -1867,91 +1867,91 @@
    "topic": "Oscillations",
    "answers": [
     {
-     "name": "Sine",
-     "tier": "broad"
+     "main": "Sine",
+     "p": 0.18
     },
     {
-     "name": "Cosine",
-     "tier": "broad"
+     "main": "Cosine",
+     "p": 0.15
     },
     {
-     "name": "Period",
-     "tier": "broad"
+     "main": "Period",
+     "p": 0.13
     },
     {
-     "name": "Frequency",
-     "tier": "broad"
+     "main": "Frequency",
+     "p": 0.11
     },
     {
-     "name": "Amplitude",
-     "tier": "broad"
+     "main": "Amplitude",
+     "p": 0.096
     },
     {
-     "name": "Angular frequency",
-     "tier": "medium",
+     "main": "Angular frequency",
      "aliases": [
       "omega"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Differential equation",
-     "tier": "medium"
+     "main": "Differential equation",
+     "p": 0.038
     },
     {
-     "name": "Second derivative",
-     "tier": "medium"
+     "main": "Second derivative",
+     "p": 0.034
     },
     {
-     "name": "Restoring force proportional to displacement",
-     "tier": "medium"
+     "main": "Restoring force proportional to displacement",
+     "p": 0.03
     },
     {
-     "name": "x(t) = A cos(omega t + phi)",
-     "tier": "medium"
+     "main": "x(t) = A cos(omega t + phi)",
+     "p": 0.027
     },
     {
-     "name": "d2x/dt2 = -omega squared x",
-     "tier": "niche"
+     "main": "d2x/dt2 = -omega squared x",
+     "p": 0.0021
     },
     {
-     "name": "omega = sqrt(k/m)",
-     "tier": "niche"
+     "main": "omega = sqrt(k/m)",
+     "p": 0.0018
     },
     {
-     "name": "Phase constant",
-     "tier": "niche"
+     "main": "Phase constant",
+     "p": 0.0016
     },
     {
-     "name": "Energy one half k A squared",
-     "tier": "niche"
+     "main": "Energy one half k A squared",
+     "p": 0.0014
     },
     {
-     "name": "Maximum speed A omega",
-     "tier": "niche"
+     "main": "Maximum speed A omega",
+     "p": 0.0012
     },
     {
-     "name": "Maximum acceleration A omega squared",
-     "tier": "niche"
+     "main": "Maximum acceleration A omega squared",
+     "p": 0.0011
     },
     {
-     "name": "Physical pendulum",
-     "tier": "niche"
+     "main": "Physical pendulum",
+     "p": 0.00092
     },
     {
-     "name": "Torsion pendulum",
-     "tier": "niche"
+     "main": "Torsion pendulum",
+     "p": 0.0008
     },
     {
-     "name": "Small-angle approximation",
-     "tier": "niche"
+     "main": "Small-angle approximation",
+     "p": 0.00069
     },
     {
-     "name": "Equivalent spring constant",
-     "tier": "niche"
+     "main": "Equivalent spring constant",
+     "p": 0.0006
     },
     {
-     "name": "Phase space",
-     "tier": "niche"
+     "main": "Phase space",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -1965,84 +1965,84 @@
    "topic": "Oscillations",
    "answers": [
     {
-     "name": "Mass on a spring",
-     "tier": "broad"
+     "main": "Mass on a spring",
+     "p": 0.18
     },
     {
-     "name": "Simple pendulum",
-     "tier": "broad"
+     "main": "Simple pendulum",
+     "p": 0.15
     },
     {
-     "name": "Spring constant",
-     "tier": "broad"
+     "main": "Spring constant",
+     "p": 0.13
     },
     {
-     "name": "Mass",
-     "tier": "broad"
+     "main": "Mass",
+     "p": 0.11
     },
     {
-     "name": "Length",
-     "tier": "broad"
+     "main": "Length",
+     "p": 0.097
     },
     {
-     "name": "Physical pendulum",
-     "tier": "medium"
+     "main": "Physical pendulum",
+     "p": 0.042
     },
     {
-     "name": "Torsion pendulum",
-     "tier": "medium"
+     "main": "Torsion pendulum",
+     "p": 0.038
     },
     {
-     "name": "Vertical spring",
-     "tier": "medium"
+     "main": "Vertical spring",
+     "p": 0.034
     },
     {
-     "name": "Springs in series",
-     "tier": "medium"
+     "main": "Springs in series",
+     "p": 0.03
     },
     {
-     "name": "Springs in parallel",
-     "tier": "medium"
+     "main": "Springs in parallel",
+     "p": 0.027
     },
     {
-     "name": "Moment of inertia",
-     "tier": "niche"
+     "main": "Moment of inertia",
+     "p": 0.0021
     },
     {
-     "name": "Distance to center of mass",
-     "tier": "niche"
+     "main": "Distance to center of mass",
+     "p": 0.0018
     },
     {
-     "name": "Torsion constant",
-     "tier": "niche"
+     "main": "Torsion constant",
+     "p": 0.0016
     },
     {
-     "name": "Effective spring constant",
-     "tier": "niche"
+     "main": "Effective spring constant",
+     "p": 0.0014
     },
     {
-     "name": "Floating object bobbing",
-     "tier": "niche"
+     "main": "Floating object bobbing",
+     "p": 0.0012
     },
     {
-     "name": "U-tube of liquid",
-     "tier": "niche"
+     "main": "U-tube of liquid",
+     "p": 0.0011
     },
     {
-     "name": "Ball in a bowl",
-     "tier": "niche"
+     "main": "Ball in a bowl",
+     "p": 0.00092
     },
     {
-     "name": "Tunnel through the Earth",
-     "tier": "niche"
+     "main": "Tunnel through the Earth",
+     "p": 0.0008
     },
     {
-     "name": "Gravitational acceleration",
-     "tier": "niche"
+     "main": "Gravitational acceleration",
+     "p": 0.0007
     },
     {
-     "name": "LC circuit analog",
-     "tier": "niche"
+     "main": "LC circuit analog",
+     "p": 0.0006
     }
    ],
    "decoys": [
@@ -2056,88 +2056,88 @@
    "topic": "Gravitation",
    "answers": [
     {
-     "name": "Gravitational force",
-     "tier": "broad"
+     "main": "Gravitational force",
+     "p": 0.2
     },
     {
-     "name": "Universal gravitation",
-     "tier": "broad"
+     "main": "Universal gravitation",
+     "p": 0.17
     },
     {
-     "name": "Inverse square law",
-     "tier": "broad"
+     "main": "Inverse square law",
+     "p": 0.15
     },
     {
-     "name": "Orbit",
-     "tier": "broad"
+     "main": "Orbit",
+     "p": 0.13
     },
     {
-     "name": "Gravitational potential energy = -GMm/r",
-     "tier": "medium"
+     "main": "Gravitational potential energy = -GMm/r",
+     "p": 0.048
     },
     {
-     "name": "Escape velocity",
-     "tier": "medium"
+     "main": "Escape velocity",
+     "p": 0.042
     },
     {
-     "name": "Orbital velocity",
-     "tier": "medium"
+     "main": "Orbital velocity",
+     "p": 0.038
     },
     {
-     "name": "Kepler's third law",
-     "tier": "medium"
+     "main": "Kepler's third law",
+     "p": 0.034
     },
     {
-     "name": "Circular orbit",
-     "tier": "medium"
+     "main": "Circular orbit",
+     "p": 0.03
     },
     {
-     "name": "Shell theorem",
-     "tier": "niche"
+     "main": "Shell theorem",
+     "p": 0.0024
     },
     {
-     "name": "Gravity inside a uniform sphere",
-     "tier": "niche"
+     "main": "Gravity inside a uniform sphere",
+     "p": 0.0021
     },
     {
-     "name": "Gravitational field",
-     "tier": "niche"
+     "main": "Gravitational field",
+     "p": 0.0018
     },
     {
-     "name": "Elliptical orbit",
-     "tier": "niche"
+     "main": "Elliptical orbit",
+     "p": 0.0016
     },
     {
-     "name": "Total mechanical energy of an orbit = -GMm/2r",
-     "tier": "niche"
+     "main": "Total mechanical energy of an orbit = -GMm/2r",
+     "p": 0.0014
     },
     {
-     "name": "Bound orbit",
-     "tier": "niche"
+     "main": "Bound orbit",
+     "p": 0.0012
     },
     {
-     "name": "Angular momentum in orbits",
-     "tier": "niche"
+     "main": "Angular momentum in orbits",
+     "p": 0.001
     },
     {
-     "name": "Effective potential",
-     "tier": "niche"
+     "main": "Effective potential",
+     "p": 0.0009
     },
     {
-     "name": "Semimajor axis",
-     "tier": "niche"
+     "main": "Semimajor axis",
+     "p": 0.00078
     },
     {
-     "name": "Vis-viva equation",
-     "tier": "niche"
+     "main": "Vis-viva equation",
+     "p": 0.00068
     },
     {
-     "name": "Geosynchronous radius",
-     "tier": "niche"
+     "main": "Geosynchronous radius",
+     "p": 0.00059
     },
     {
-     "name": "Binding energy",
-     "tier": "niche"
+     "main": "Binding energy",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -2151,87 +2151,87 @@
    "topic": "Gravitation",
    "answers": [
     {
-     "name": "Ellipse",
-     "tier": "broad"
+     "main": "Ellipse",
+     "p": 0.2
     },
     {
-     "name": "Focus",
-     "tier": "broad",
+     "main": "Focus",
      "aliases": [
       "foci"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Kepler's laws",
-     "tier": "broad"
+     "main": "Kepler's laws",
+     "p": 0.15
     },
     {
-     "name": "Faster when closer",
-     "tier": "broad"
+     "main": "Faster when closer",
+     "p": 0.13
     },
     {
-     "name": "Perihelion",
-     "tier": "medium"
+     "main": "Perihelion",
+     "p": 0.048
     },
     {
-     "name": "Aphelion",
-     "tier": "medium"
+     "main": "Aphelion",
+     "p": 0.043
     },
     {
-     "name": "Semimajor axis",
-     "tier": "medium"
+     "main": "Semimajor axis",
+     "p": 0.038
     },
     {
-     "name": "Eccentricity",
-     "tier": "medium"
+     "main": "Eccentricity",
+     "p": 0.034
     },
     {
-     "name": "Equal areas in equal times",
-     "tier": "medium"
+     "main": "Equal areas in equal times",
+     "p": 0.03
     },
     {
-     "name": "Angular momentum conserved",
-     "tier": "niche"
+     "main": "Angular momentum conserved",
+     "p": 0.0024
     },
     {
-     "name": "Mechanical energy conserved",
-     "tier": "niche"
+     "main": "Mechanical energy conserved",
+     "p": 0.0021
     },
     {
-     "name": "Perigee",
-     "tier": "niche"
+     "main": "Perigee",
+     "p": 0.0018
     },
     {
-     "name": "Apogee",
-     "tier": "niche"
+     "main": "Apogee",
+     "p": 0.0016
     },
     {
-     "name": "Period depends only on semimajor axis",
-     "tier": "niche"
+     "main": "Period depends only on semimajor axis",
+     "p": 0.0014
     },
     {
-     "name": "Vis-viva equation",
-     "tier": "niche"
+     "main": "Vis-viva equation",
+     "p": 0.0012
     },
     {
-     "name": "Hohmann transfer orbit",
-     "tier": "niche"
+     "main": "Hohmann transfer orbit",
+     "p": 0.001
     },
     {
-     "name": "Kepler's third law T squared proportional to a cubed",
-     "tier": "niche"
+     "main": "Kepler's third law T squared proportional to a cubed",
+     "p": 0.0009
     },
     {
-     "name": "Speed ratio inverse of distance ratio at extremes",
-     "tier": "niche"
+     "main": "Speed ratio inverse of distance ratio at extremes",
+     "p": 0.00078
     },
     {
-     "name": "Sun at one focus",
-     "tier": "niche"
+     "main": "Sun at one focus",
+     "p": 0.00068
     },
     {
-     "name": "Conic section",
-     "tier": "niche"
+     "main": "Conic section",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -2245,84 +2245,84 @@
    "topic": "Kinematics with Calculus",
    "answers": [
     {
-     "name": "Reference frame",
-     "tier": "broad"
+     "main": "Reference frame",
+     "p": 0.2
     },
     {
-     "name": "Relative velocity",
-     "tier": "broad"
+     "main": "Relative velocity",
+     "p": 0.17
     },
     {
-     "name": "Observer",
-     "tier": "broad"
+     "main": "Observer",
+     "p": 0.15
     },
     {
-     "name": "Inertial frame",
-     "tier": "broad"
+     "main": "Inertial frame",
+     "p": 0.13
     },
     {
-     "name": "Noninertial frame",
-     "tier": "medium"
+     "main": "Noninertial frame",
+     "p": 0.048
     },
     {
-     "name": "Galilean transformation",
-     "tier": "medium"
+     "main": "Galilean transformation",
+     "p": 0.043
     },
     {
-     "name": "Velocity addition",
-     "tier": "medium"
+     "main": "Velocity addition",
+     "p": 0.038
     },
     {
-     "name": "Boat crossing a river",
-     "tier": "medium"
+     "main": "Boat crossing a river",
+     "p": 0.034
     },
     {
-     "name": "Airplane in wind",
-     "tier": "medium"
+     "main": "Airplane in wind",
+     "p": 0.03
     },
     {
-     "name": "Fictitious force",
-     "tier": "niche"
+     "main": "Fictitious force",
+     "p": 0.0024
     },
     {
-     "name": "Centrifugal force",
-     "tier": "niche"
+     "main": "Centrifugal force",
+     "p": 0.0021
     },
     {
-     "name": "Coriolis force",
-     "tier": "niche"
+     "main": "Coriolis force",
+     "p": 0.0018
     },
     {
-     "name": "Accelerating frame",
-     "tier": "niche"
+     "main": "Accelerating frame",
+     "p": 0.0016
     },
     {
-     "name": "Rotating frame",
-     "tier": "niche"
+     "main": "Rotating frame",
+     "p": 0.0014
     },
     {
-     "name": "Frame of the center of mass",
-     "tier": "niche"
+     "main": "Frame of the center of mass",
+     "p": 0.0012
     },
     {
-     "name": "Relative acceleration",
-     "tier": "niche"
+     "main": "Relative acceleration",
+     "p": 0.001
     },
     {
-     "name": "Pseudoforce",
-     "tier": "niche"
+     "main": "Pseudoforce",
+     "p": 0.0009
     },
     {
-     "name": "Ground frame",
-     "tier": "niche"
+     "main": "Ground frame",
+     "p": 0.00078
     },
     {
-     "name": "Rain on a moving car",
-     "tier": "niche"
+     "main": "Rain on a moving car",
+     "p": 0.00068
     },
     {
-     "name": "Equivalence principle",
-     "tier": "niche"
+     "main": "Equivalence principle",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -2336,92 +2336,92 @@
    "topic": "Math Tools",
    "answers": [
     {
-     "name": "Derivative",
-     "tier": "broad"
+     "main": "Derivative",
+     "p": 0.19
     },
     {
-     "name": "Integral",
-     "tier": "broad"
+     "main": "Integral",
+     "p": 0.17
     },
     {
-     "name": "Vector",
-     "tier": "broad"
+     "main": "Vector",
+     "p": 0.14
     },
     {
-     "name": "Trigonometry",
-     "tier": "broad"
+     "main": "Trigonometry",
+     "p": 0.12
     },
     {
-     "name": "Dot product",
-     "tier": "medium"
+     "main": "Dot product",
+     "p": 0.046
     },
     {
-     "name": "Cross product",
-     "tier": "medium"
+     "main": "Cross product",
+     "p": 0.041
     },
     {
-     "name": "Differential equation",
-     "tier": "medium"
+     "main": "Differential equation",
+     "p": 0.037
     },
     {
-     "name": "Unit vector",
-     "tier": "medium"
+     "main": "Unit vector",
+     "p": 0.033
     },
     {
-     "name": "Components",
-     "tier": "medium"
+     "main": "Components",
+     "p": 0.029
     },
     {
-     "name": "Chain rule",
-     "tier": "medium"
+     "main": "Chain rule",
+     "p": 0.026
     },
     {
-     "name": "Separation of variables",
-     "tier": "niche"
+     "main": "Separation of variables",
+     "p": 0.0023
     },
     {
-     "name": "Partial derivative",
-     "tier": "niche"
+     "main": "Partial derivative",
+     "p": 0.002
     },
     {
-     "name": "Gradient",
-     "tier": "niche"
+     "main": "Gradient",
+     "p": 0.0018
     },
     {
-     "name": "Exponential function",
-     "tier": "niche"
+     "main": "Exponential function",
+     "p": 0.0015
     },
     {
-     "name": "Natural logarithm",
-     "tier": "niche"
+     "main": "Natural logarithm",
+     "p": 0.0013
     },
     {
-     "name": "Taylor approximation",
-     "tier": "niche"
+     "main": "Taylor approximation",
+     "p": 0.0012
     },
     {
-     "name": "Small-angle approximation",
-     "tier": "niche"
+     "main": "Small-angle approximation",
+     "p": 0.001
     },
     {
-     "name": "Line integral",
-     "tier": "niche"
+     "main": "Line integral",
+     "p": 0.00087
     },
     {
-     "name": "Polar coordinates",
-     "tier": "niche"
+     "main": "Polar coordinates",
+     "p": 0.00076
     },
     {
-     "name": "Product rule",
-     "tier": "niche"
+     "main": "Product rule",
+     "p": 0.00066
     },
     {
-     "name": "Integration by substitution",
-     "tier": "niche"
+     "main": "Integration by substitution",
+     "p": 0.00057
     },
     {
-     "name": "Dimensional analysis",
-     "tier": "niche"
+     "main": "Dimensional analysis",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -2435,75 +2435,75 @@
    "topic": "Rotation",
    "answers": [
     {
-     "name": "Torque",
-     "tier": "broad"
+     "main": "Torque",
+     "p": 0.21
     },
     {
-     "name": "Angular momentum",
-     "tier": "broad"
+     "main": "Angular momentum",
+     "p": 0.18
     },
     {
-     "name": "Work",
-     "tier": "broad"
+     "main": "Work",
+     "p": 0.15
     },
     {
-     "name": "Energy",
-     "tier": "broad"
+     "main": "Energy",
+     "p": 0.13
     },
     {
-     "name": "Moment of inertia",
-     "tier": "medium",
+     "main": "Moment of inertia",
      "aliases": [
       "kg m squared"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Rotational kinetic energy",
-     "tier": "medium"
+     "main": "Rotational kinetic energy",
+     "p": 0.044
     },
     {
-     "name": "Angular impulse",
-     "tier": "medium"
+     "main": "Angular impulse",
+     "p": 0.039
     },
     {
-     "name": "Moment of force",
-     "tier": "medium"
+     "main": "Moment of force",
+     "p": 0.035
     },
     {
-     "name": "Planck's constant",
-     "tier": "niche"
+     "main": "Planck's constant",
+     "p": 0.0025
     },
     {
-     "name": "Action",
-     "tier": "niche"
+     "main": "Action",
+     "p": 0.0022
     },
     {
-     "name": "Torsion constant",
-     "tier": "niche"
+     "main": "Torsion constant",
+     "p": 0.0019
     },
     {
-     "name": "Joule",
-     "tier": "niche"
+     "main": "Joule",
+     "p": 0.0016
     },
     {
-     "name": "Newton-meter",
-     "tier": "niche"
+     "main": "Newton-meter",
+     "p": 0.0014
     },
     {
-     "name": "Kilogram meter squared per second",
-     "tier": "niche"
+     "main": "Kilogram meter squared per second",
+     "p": 0.0012
     },
     {
-     "name": "Spin angular momentum",
-     "tier": "niche"
+     "main": "Spin angular momentum",
+     "p": 0.0011
     },
     {
-     "name": "Couple",
-     "tier": "niche"
+     "main": "Couple",
+     "p": 0.00094
     },
     {
-     "name": "Potential energy",
-     "tier": "niche"
+     "main": "Potential energy",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -2517,80 +2517,80 @@
    "topic": "Work and Energy",
    "answers": [
     {
-     "name": "Initial energy",
-     "tier": "broad"
+     "main": "Initial energy",
+     "p": 0.2
     },
     {
-     "name": "Final energy",
-     "tier": "broad"
+     "main": "Final energy",
+     "p": 0.17
     },
     {
-     "name": "Kinetic energy",
-     "tier": "broad"
+     "main": "Kinetic energy",
+     "p": 0.15
     },
     {
-     "name": "Potential energy",
-     "tier": "broad"
+     "main": "Potential energy",
+     "p": 0.13
     },
     {
-     "name": "Choose a system",
-     "tier": "medium"
+     "main": "Choose a system",
+     "p": 0.048
     },
     {
-     "name": "Choose a zero of potential energy",
-     "tier": "medium"
+     "main": "Choose a zero of potential energy",
+     "p": 0.043
     },
     {
-     "name": "Account for friction",
-     "tier": "medium"
+     "main": "Account for friction",
+     "p": 0.038
     },
     {
-     "name": "Work done by nonconservative forces",
-     "tier": "medium"
+     "main": "Work done by nonconservative forces",
+     "p": 0.034
     },
     {
-     "name": "Include rotational kinetic energy",
-     "tier": "medium"
+     "main": "Include rotational kinetic energy",
+     "p": 0.03
     },
     {
-     "name": "Spring potential energy",
-     "tier": "niche"
+     "main": "Spring potential energy",
+     "p": 0.0024
     },
     {
-     "name": "Gravitational potential energy at large r",
-     "tier": "niche"
+     "main": "Gravitational potential energy at large r",
+     "p": 0.0021
     },
     {
-     "name": "Energy bar chart",
-     "tier": "niche"
+     "main": "Energy bar chart",
+     "p": 0.0018
     },
     {
-     "name": "Mechanical energy is conserved only if forces are conservative",
-     "tier": "niche"
+     "main": "Mechanical energy is conserved only if forces are conservative",
+     "p": 0.0016
     },
     {
-     "name": "Thermal energy",
-     "tier": "niche"
+     "main": "Thermal energy",
+     "p": 0.0014
     },
     {
-     "name": "Check limiting cases",
-     "tier": "niche"
+     "main": "Check limiting cases",
+     "p": 0.0012
     },
     {
-     "name": "Solve for speed",
-     "tier": "niche"
+     "main": "Solve for speed",
+     "p": 0.001
     },
     {
-     "name": "Work-energy theorem with friction integral",
-     "tier": "niche"
+     "main": "Work-energy theorem with friction integral",
+     "p": 0.0009
     },
     {
-     "name": "Loop-the-loop minimum height",
-     "tier": "niche"
+     "main": "Loop-the-loop minimum height",
+     "p": 0.00078
     },
     {
-     "name": "Turning points",
-     "tier": "niche"
+     "main": "Turning points",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -2604,84 +2604,84 @@
    "topic": "Applications",
    "answers": [
     {
-     "name": "Atwood machine",
-     "tier": "broad"
+     "main": "Atwood machine",
+     "p": 0.2
     },
     {
-     "name": "Block on an incline",
-     "tier": "broad"
+     "main": "Block on an incline",
+     "p": 0.17
     },
     {
-     "name": "Pendulum",
-     "tier": "broad"
+     "main": "Pendulum",
+     "p": 0.15
     },
     {
-     "name": "Spring-mass system",
-     "tier": "broad"
+     "main": "Spring-mass system",
+     "p": 0.13
     },
     {
-     "name": "Rolling ball down a ramp",
-     "tier": "medium"
+     "main": "Rolling ball down a ramp",
+     "p": 0.048
     },
     {
-     "name": "Ballistic pendulum",
-     "tier": "medium"
+     "main": "Ballistic pendulum",
+     "p": 0.043
     },
     {
-     "name": "Rod pivoting about one end",
-     "tier": "medium"
+     "main": "Rod pivoting about one end",
+     "p": 0.038
     },
     {
-     "name": "Loop-the-loop",
-     "tier": "medium"
+     "main": "Loop-the-loop",
+     "p": 0.034
     },
     {
-     "name": "Satellite in orbit",
-     "tier": "medium"
+     "main": "Satellite in orbit",
+     "p": 0.03
     },
     {
-     "name": "Falling with drag",
-     "tier": "niche"
+     "main": "Falling with drag",
+     "p": 0.0024
     },
     {
-     "name": "Yo-yo unwinding",
-     "tier": "niche"
+     "main": "Yo-yo unwinding",
+     "p": 0.0021
     },
     {
-     "name": "Ladder against a wall",
-     "tier": "niche"
+     "main": "Ladder against a wall",
+     "p": 0.0018
     },
     {
-     "name": "Bead on a rotating hoop",
-     "tier": "niche"
+     "main": "Bead on a rotating hoop",
+     "p": 0.0016
     },
     {
-     "name": "Conical pendulum",
-     "tier": "niche"
+     "main": "Conical pendulum",
+     "p": 0.0014
     },
     {
-     "name": "Rocket with variable mass",
-     "tier": "niche"
+     "main": "Rocket with variable mass",
+     "p": 0.0012
     },
     {
-     "name": "Chain falling off a table",
-     "tier": "niche"
+     "main": "Chain falling off a table",
+     "p": 0.001
     },
     {
-     "name": "Rotating platform with person",
-     "tier": "niche"
+     "main": "Rotating platform with person",
+     "p": 0.0009
     },
     {
-     "name": "Sliding then rolling bowling ball",
-     "tier": "niche"
+     "main": "Sliding then rolling bowling ball",
+     "p": 0.00078
     },
     {
-     "name": "Physical pendulum",
-     "tier": "niche"
+     "main": "Physical pendulum",
+     "p": 0.00068
     },
     {
-     "name": "Torsion pendulum",
-     "tier": "niche"
+     "main": "Torsion pendulum",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -2695,72 +2695,72 @@
    "topic": "Kinematics with Calculus",
    "answers": [
     {
-     "name": "Velocity",
-     "tier": "broad"
+     "main": "Velocity",
+     "p": 0.21
     },
     {
-     "name": "Acceleration",
-     "tier": "broad"
+     "main": "Acceleration",
+     "p": 0.18
     },
     {
-     "name": "Force",
-     "tier": "broad"
+     "main": "Force",
+     "p": 0.15
     },
     {
-     "name": "Power",
-     "tier": "broad"
+     "main": "Power",
+     "p": 0.13
     },
     {
-     "name": "Jerk",
-     "tier": "medium"
+     "main": "Jerk",
+     "p": 0.05
     },
     {
-     "name": "Angular velocity",
-     "tier": "medium"
+     "main": "Angular velocity",
+     "p": 0.044
     },
     {
-     "name": "Angular acceleration",
-     "tier": "medium"
+     "main": "Angular acceleration",
+     "p": 0.039
     },
     {
-     "name": "Torque",
-     "tier": "medium"
+     "main": "Torque",
+     "p": 0.035
     },
     {
-     "name": "Snap",
-     "tier": "niche"
+     "main": "Snap",
+     "p": 0.0025
     },
     {
-     "name": "Mass flow rate",
-     "tier": "niche"
+     "main": "Mass flow rate",
+     "p": 0.0022
     },
     {
-     "name": "Current",
-     "tier": "niche"
+     "main": "Current",
+     "p": 0.0019
     },
     {
-     "name": "Rate of change of momentum",
-     "tier": "niche"
+     "main": "Rate of change of momentum",
+     "p": 0.0016
     },
     {
-     "name": "Rate of change of angular momentum",
-     "tier": "niche"
+     "main": "Rate of change of angular momentum",
+     "p": 0.0014
     },
     {
-     "name": "Rate of change of energy",
-     "tier": "niche"
+     "main": "Rate of change of energy",
+     "p": 0.0012
     },
     {
-     "name": "Rate of change of kinetic energy",
-     "tier": "niche"
+     "main": "Rate of change of kinetic energy",
+     "p": 0.0011
     },
     {
-     "name": "Volume flow rate",
-     "tier": "niche"
+     "main": "Volume flow rate",
+     "p": 0.00094
     },
     {
-     "name": "Thrust",
-     "tier": "niche"
+     "main": "Thrust",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -2774,80 +2774,80 @@
    "topic": "Kinematics with Calculus",
    "answers": [
     {
-     "name": "Displacement",
-     "tier": "broad"
+     "main": "Displacement",
+     "p": 0.2
     },
     {
-     "name": "Velocity",
-     "tier": "broad"
+     "main": "Velocity",
+     "p": 0.17
     },
     {
-     "name": "Work",
-     "tier": "broad"
+     "main": "Work",
+     "p": 0.15
     },
     {
-     "name": "Impulse",
-     "tier": "broad"
+     "main": "Impulse",
+     "p": 0.13
     },
     {
-     "name": "Change in kinetic energy",
-     "tier": "medium"
+     "main": "Change in kinetic energy",
+     "p": 0.048
     },
     {
-     "name": "Change in momentum",
-     "tier": "medium"
+     "main": "Change in momentum",
+     "p": 0.043
     },
     {
-     "name": "Distance traveled",
-     "tier": "medium"
+     "main": "Distance traveled",
+     "p": 0.038
     },
     {
-     "name": "Angular displacement",
-     "tier": "medium"
+     "main": "Angular displacement",
+     "p": 0.034
     },
     {
-     "name": "Angular impulse",
-     "tier": "medium"
+     "main": "Angular impulse",
+     "p": 0.03
     },
     {
-     "name": "Change in angular momentum",
-     "tier": "niche"
+     "main": "Change in angular momentum",
+     "p": 0.0024
     },
     {
-     "name": "Energy from power",
-     "tier": "niche"
+     "main": "Energy from power",
+     "p": 0.0021
     },
     {
-     "name": "Change in potential energy",
-     "tier": "niche"
+     "main": "Change in potential energy",
+     "p": 0.0018
     },
     {
-     "name": "Mass from density",
-     "tier": "niche"
+     "main": "Mass from density",
+     "p": 0.0016
     },
     {
-     "name": "Center of mass",
-     "tier": "niche"
+     "main": "Center of mass",
+     "p": 0.0014
     },
     {
-     "name": "Moment of inertia",
-     "tier": "niche"
+     "main": "Moment of inertia",
+     "p": 0.0012
     },
     {
-     "name": "Total charge",
-     "tier": "niche"
+     "main": "Total charge",
+     "p": 0.001
     },
     {
-     "name": "Area under a graph",
-     "tier": "niche"
+     "main": "Area under a graph",
+     "p": 0.0009
     },
     {
-     "name": "Average value",
-     "tier": "niche"
+     "main": "Average value",
+     "p": 0.00078
     },
     {
-     "name": "Net change theorem",
-     "tier": "niche"
+     "main": "Net change theorem",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -2861,76 +2861,76 @@
    "topic": "Work and Energy",
    "answers": [
     {
-     "name": "Gravity",
-     "tier": "broad"
+     "main": "Gravity",
+     "p": 0.21
     },
     {
-     "name": "Spring force",
-     "tier": "broad"
+     "main": "Spring force",
+     "p": 0.18
     },
     {
-     "name": "Path independent",
-     "tier": "broad"
+     "main": "Path independent",
+     "p": 0.15
     },
     {
-     "name": "Has a potential energy",
-     "tier": "broad"
+     "main": "Has a potential energy",
+     "p": 0.13
     },
     {
-     "name": "Work around a closed loop is zero",
-     "tier": "medium"
+     "main": "Work around a closed loop is zero",
+     "p": 0.05
     },
     {
-     "name": "Electric force",
-     "tier": "medium"
+     "main": "Electric force",
+     "p": 0.044
     },
     {
-     "name": "Elastic force",
-     "tier": "medium"
+     "main": "Elastic force",
+     "p": 0.039
     },
     {
-     "name": "F = -dU/dx",
-     "tier": "medium"
+     "main": "F = -dU/dx",
+     "p": 0.035
     },
     {
-     "name": "Curl is zero",
-     "tier": "niche"
+     "main": "Curl is zero",
+     "p": 0.0025
     },
     {
-     "name": "Force depends only on position",
-     "tier": "niche"
+     "main": "Force depends only on position",
+     "p": 0.0022
     },
     {
-     "name": "Central force",
-     "tier": "niche"
+     "main": "Central force",
+     "p": 0.0019
     },
     {
-     "name": "Work depends only on endpoints",
-     "tier": "niche"
+     "main": "Work depends only on endpoints",
+     "p": 0.0016
     },
     {
-     "name": "Mechanical energy conserved",
-     "tier": "niche"
+     "main": "Mechanical energy conserved",
+     "p": 0.0014
     },
     {
-     "name": "Gradient of a scalar field",
-     "tier": "niche"
+     "main": "Gradient of a scalar field",
+     "p": 0.0012
     },
     {
-     "name": "Gravitational field",
-     "tier": "niche"
+     "main": "Gravitational field",
+     "p": 0.0011
     },
     {
-     "name": "Coulomb force",
-     "tier": "niche"
+     "main": "Coulomb force",
+     "p": 0.00093
     },
     {
-     "name": "Not friction",
-     "tier": "niche"
+     "main": "Not friction",
+     "p": 0.00081
     },
     {
-     "name": "Not drag",
-     "tier": "niche"
+     "main": "Not drag",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -2944,64 +2944,64 @@
    "topic": "Work and Energy",
    "answers": [
     {
-     "name": "Normal force",
-     "tier": "broad"
+     "main": "Normal force",
+     "p": 0.22
     },
     {
-     "name": "Centripetal force",
-     "tier": "broad"
+     "main": "Centripetal force",
+     "p": 0.19
     },
     {
-     "name": "Tension in a pendulum",
-     "tier": "broad"
+     "main": "Tension in a pendulum",
+     "p": 0.16
     },
     {
-     "name": "Magnetic force",
-     "tier": "broad"
+     "main": "Magnetic force",
+     "p": 0.14
     },
     {
-     "name": "Force perpendicular to motion",
-     "tier": "medium"
+     "main": "Force perpendicular to motion",
+     "p": 0.052
     },
     {
-     "name": "Gravity on horizontal motion",
-     "tier": "medium"
+     "main": "Gravity on horizontal motion",
+     "p": 0.046
     },
     {
-     "name": "Static friction in rolling without slipping",
-     "tier": "medium"
+     "main": "Static friction in rolling without slipping",
+     "p": 0.041
     },
     {
-     "name": "Lorentz magnetic force",
-     "tier": "niche"
+     "main": "Lorentz magnetic force",
+     "p": 0.0026
     },
     {
-     "name": "Constraint force",
-     "tier": "niche"
+     "main": "Constraint force",
+     "p": 0.0023
     },
     {
-     "name": "Force on a satellite in a circular orbit",
-     "tier": "niche"
+     "main": "Force on a satellite in a circular orbit",
+     "p": 0.002
     },
     {
-     "name": "Normal force on a fixed curved track",
-     "tier": "niche"
+     "main": "Normal force on a fixed curved track",
+     "p": 0.0017
     },
     {
-     "name": "String tension in a conical pendulum",
-     "tier": "niche"
+     "main": "String tension in a conical pendulum",
+     "p": 0.0015
     },
     {
-     "name": "Holding a weight still",
-     "tier": "niche"
+     "main": "Holding a weight still",
+     "p": 0.0013
     },
     {
-     "name": "Force with zero displacement",
-     "tier": "niche"
+     "main": "Force with zero displacement",
+     "p": 0.0011
     },
     {
-     "name": "Pivot force",
-     "tier": "niche"
+     "main": "Pivot force",
+     "p": 0.00098
     }
    ],
    "decoys": [
@@ -3015,88 +3015,88 @@
    "topic": "Lab Skills",
    "answers": [
     {
-     "name": "Linearization",
-     "tier": "broad"
+     "main": "Linearization",
+     "p": 0.2
     },
     {
-     "name": "Slope",
-     "tier": "broad"
+     "main": "Slope",
+     "p": 0.17
     },
     {
-     "name": "Best-fit line",
-     "tier": "broad"
+     "main": "Best-fit line",
+     "p": 0.15
     },
     {
-     "name": "Graph",
-     "tier": "broad"
+     "main": "Graph",
+     "p": 0.13
     },
     {
-     "name": "Uncertainty",
-     "tier": "medium"
+     "main": "Uncertainty",
+     "p": 0.048
     },
     {
-     "name": "Percent error",
-     "tier": "medium"
+     "main": "Percent error",
+     "p": 0.042
     },
     {
-     "name": "Log-log plot",
-     "tier": "medium"
+     "main": "Log-log plot",
+     "p": 0.038
     },
     {
-     "name": "Semi-log plot",
-     "tier": "medium"
+     "main": "Semi-log plot",
+     "p": 0.034
     },
     {
-     "name": "y-intercept",
-     "tier": "medium"
+     "main": "y-intercept",
+     "p": 0.03
     },
     {
-     "name": "Propagation of uncertainty",
-     "tier": "niche"
+     "main": "Propagation of uncertainty",
+     "p": 0.0024
     },
     {
-     "name": "Residuals",
-     "tier": "niche"
+     "main": "Residuals",
+     "p": 0.0021
     },
     {
-     "name": "Error bars",
-     "tier": "niche"
+     "main": "Error bars",
+     "p": 0.0018
     },
     {
-     "name": "R squared",
-     "tier": "niche"
+     "main": "R squared",
+     "p": 0.0016
     },
     {
-     "name": "Least squares regression",
-     "tier": "niche"
+     "main": "Least squares regression",
+     "p": 0.0014
     },
     {
-     "name": "Dimensional analysis",
-     "tier": "niche"
+     "main": "Dimensional analysis",
+     "p": 0.0012
     },
     {
-     "name": "Curve fitting",
-     "tier": "niche"
+     "main": "Curve fitting",
+     "p": 0.001
     },
     {
-     "name": "Exponential fit",
-     "tier": "niche"
+     "main": "Exponential fit",
+     "p": 0.0009
     },
     {
-     "name": "Power law fit",
-     "tier": "niche"
+     "main": "Power law fit",
+     "p": 0.00078
     },
     {
-     "name": "Systematic error",
-     "tier": "niche"
+     "main": "Systematic error",
+     "p": 0.00068
     },
     {
-     "name": "Random error",
-     "tier": "niche"
+     "main": "Random error",
+     "p": 0.00059
     },
     {
-     "name": "Significant figures",
-     "tier": "niche"
+     "main": "Significant figures",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -3110,96 +3110,96 @@
    "topic": "Lab Skills",
    "answers": [
     {
-     "name": "Cart",
-     "tier": "broad"
+     "main": "Cart",
+     "p": 0.17
     },
     {
-     "name": "Track",
-     "tier": "broad"
+     "main": "Track",
+     "p": 0.15
     },
     {
-     "name": "Photogate",
-     "tier": "broad"
+     "main": "Photogate",
+     "p": 0.13
     },
     {
-     "name": "Motion sensor",
-     "tier": "broad"
+     "main": "Motion sensor",
+     "p": 0.11
     },
     {
-     "name": "Force sensor",
-     "tier": "broad"
+     "main": "Force sensor",
+     "p": 0.094
     },
     {
-     "name": "Rotary motion sensor",
-     "tier": "medium"
+     "main": "Rotary motion sensor",
+     "p": 0.041
     },
     {
-     "name": "Spring",
-     "tier": "medium"
+     "main": "Spring",
+     "p": 0.037
     },
     {
-     "name": "Pulley",
-     "tier": "medium"
+     "main": "Pulley",
+     "p": 0.033
     },
     {
-     "name": "Pendulum",
-     "tier": "medium"
+     "main": "Pendulum",
+     "p": 0.029
     },
     {
-     "name": "Stopwatch",
-     "tier": "medium"
+     "main": "Stopwatch",
+     "p": 0.026
     },
     {
-     "name": "Meter stick",
-     "tier": "medium"
+     "main": "Meter stick",
+     "p": 0.023
     },
     {
-     "name": "Ballistic pendulum",
-     "tier": "niche"
+     "main": "Ballistic pendulum",
+     "p": 0.0021
     },
     {
-     "name": "Air track",
-     "tier": "niche"
+     "main": "Air track",
+     "p": 0.0018
     },
     {
-     "name": "Turntable",
-     "tier": "niche"
+     "main": "Turntable",
+     "p": 0.0016
     },
     {
-     "name": "Smart pulley",
-     "tier": "niche"
+     "main": "Smart pulley",
+     "p": 0.0014
     },
     {
-     "name": "Accelerometer",
-     "tier": "niche"
+     "main": "Accelerometer",
+     "p": 0.0012
     },
     {
-     "name": "Video analysis software",
-     "tier": "niche"
+     "main": "Video analysis software",
+     "p": 0.001
     },
     {
-     "name": "Force table",
-     "tier": "niche"
+     "main": "Force table",
+     "p": 0.00089
     },
     {
-     "name": "Inclined plane",
-     "tier": "niche"
+     "main": "Inclined plane",
+     "p": 0.00078
     },
     {
-     "name": "Torsion balance",
-     "tier": "niche"
+     "main": "Torsion balance",
+     "p": 0.00068
     },
     {
-     "name": "Rotational inertia apparatus",
-     "tier": "niche"
+     "main": "Rotational inertia apparatus",
+     "p": 0.00059
     },
     {
-     "name": "Picket fence",
-     "tier": "niche"
+     "main": "Picket fence",
+     "p": 0.00051
     },
     {
-     "name": "Launch spring",
-     "tier": "niche"
+     "main": "Launch spring",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -3213,68 +3213,68 @@
    "topic": "Gravitation",
    "answers": [
     {
-     "name": "Speed",
-     "tier": "broad"
+     "main": "Speed",
+     "p": 0.21
     },
     {
-     "name": "Radius",
-     "tier": "broad"
+     "main": "Radius",
+     "p": 0.18
     },
     {
-     "name": "Period",
-     "tier": "broad"
+     "main": "Period",
+     "p": 0.15
     },
     {
-     "name": "Kinetic energy",
-     "tier": "broad"
+     "main": "Kinetic energy",
+     "p": 0.13
     },
     {
-     "name": "Angular momentum",
-     "tier": "medium"
+     "main": "Angular momentum",
+     "p": 0.05
     },
     {
-     "name": "Potential energy",
-     "tier": "medium"
+     "main": "Potential energy",
+     "p": 0.044
     },
     {
-     "name": "Total mechanical energy",
-     "tier": "medium"
+     "main": "Total mechanical energy",
+     "p": 0.039
     },
     {
-     "name": "Angular velocity",
-     "tier": "medium"
+     "main": "Angular velocity",
+     "p": 0.035
     },
     {
-     "name": "Magnitude of acceleration",
-     "tier": "niche"
+     "main": "Magnitude of acceleration",
+     "p": 0.0025
     },
     {
-     "name": "Magnitude of gravitational force",
-     "tier": "niche"
+     "main": "Magnitude of gravitational force",
+     "p": 0.0022
     },
     {
-     "name": "Orbital frequency",
-     "tier": "niche"
+     "main": "Orbital frequency",
+     "p": 0.0019
     },
     {
-     "name": "Altitude",
-     "tier": "niche"
+     "main": "Altitude",
+     "p": 0.0016
     },
     {
-     "name": "Distance from center",
-     "tier": "niche"
+     "main": "Distance from center",
+     "p": 0.0014
     },
     {
-     "name": "Magnitude of momentum",
-     "tier": "niche"
+     "main": "Magnitude of momentum",
+     "p": 0.0012
     },
     {
-     "name": "Ratio of KE to PE",
-     "tier": "niche"
+     "main": "Ratio of KE to PE",
+     "p": 0.0011
     },
     {
-     "name": "Areal velocity",
-     "tier": "niche"
+     "main": "Areal velocity",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -3288,83 +3288,83 @@
    "topic": "Momentum",
    "answers": [
     {
-     "name": "Rocket",
-     "tier": "broad"
+     "main": "Rocket",
+     "p": 0.21
     },
     {
-     "name": "Thrust",
-     "tier": "broad"
+     "main": "Thrust",
+     "p": 0.18
     },
     {
-     "name": "Exhaust",
-     "tier": "broad"
+     "main": "Exhaust",
+     "p": 0.15
     },
     {
-     "name": "Fuel",
-     "tier": "broad"
+     "main": "Fuel",
+     "p": 0.13
     },
     {
-     "name": "Rocket equation",
-     "tier": "medium",
+     "main": "Rocket equation",
      "aliases": [
       "Tsiolkovsky equation"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Exhaust velocity",
-     "tier": "medium"
+     "main": "Exhaust velocity",
+     "p": 0.044
     },
     {
-     "name": "Mass flow rate",
-     "tier": "medium"
+     "main": "Mass flow rate",
+     "p": 0.039
     },
     {
-     "name": "Conveyor belt with falling sand",
-     "tier": "medium"
+     "main": "Conveyor belt with falling sand",
+     "p": 0.035
     },
     {
-     "name": "Delta-v",
-     "tier": "niche"
+     "main": "Delta-v",
+     "p": 0.0025
     },
     {
-     "name": "Specific impulse",
-     "tier": "niche"
+     "main": "Specific impulse",
+     "p": 0.0022
     },
     {
-     "name": "Raindrop growing as it falls",
-     "tier": "niche"
+     "main": "Raindrop growing as it falls",
+     "p": 0.0019
     },
     {
-     "name": "Leaky bucket",
-     "tier": "niche"
+     "main": "Leaky bucket",
+     "p": 0.0016
     },
     {
-     "name": "Chain falling onto a scale",
-     "tier": "niche"
+     "main": "Chain falling onto a scale",
+     "p": 0.0014
     },
     {
-     "name": "Multistage rocket",
-     "tier": "niche"
+     "main": "Multistage rocket",
+     "p": 0.0012
     },
     {
-     "name": "Jet engine",
-     "tier": "niche"
+     "main": "Jet engine",
+     "p": 0.0011
     },
     {
-     "name": "Water rocket",
-     "tier": "niche"
+     "main": "Water rocket",
+     "p": 0.00093
     },
     {
-     "name": "Fire hose recoil",
-     "tier": "niche"
+     "main": "Fire hose recoil",
+     "p": 0.00081
     },
     {
-     "name": "Natural log of mass ratio",
-     "tier": "niche"
+     "main": "Natural log of mass ratio",
+     "p": 0.00071
     },
     {
-     "name": "Momentum flux",
-     "tier": "niche"
+     "main": "Momentum flux",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -3378,68 +3378,68 @@
    "topic": "Rotation",
    "answers": [
     {
-     "name": "Rotational kinetic energy",
-     "tier": "broad"
+     "main": "Rotational kinetic energy",
+     "p": 0.21
     },
     {
-     "name": "Work done by torque",
-     "tier": "broad"
+     "main": "Work done by torque",
+     "p": 0.18
     },
     {
-     "name": "Moment of inertia",
-     "tier": "broad"
+     "main": "Moment of inertia",
+     "p": 0.15
     },
     {
-     "name": "Angular velocity",
-     "tier": "broad"
+     "main": "Angular velocity",
+     "p": 0.13
     },
     {
-     "name": "K = one half I omega squared",
-     "tier": "medium"
+     "main": "K = one half I omega squared",
+     "p": 0.05
     },
     {
-     "name": "W = integral of torque dtheta",
-     "tier": "medium"
+     "main": "W = integral of torque dtheta",
+     "p": 0.044
     },
     {
-     "name": "Power = torque times omega",
-     "tier": "medium"
+     "main": "Power = torque times omega",
+     "p": 0.039
     },
     {
-     "name": "Flywheel",
-     "tier": "medium"
+     "main": "Flywheel",
+     "p": 0.035
     },
     {
-     "name": "Rolling kinetic energy",
-     "tier": "niche"
+     "main": "Rolling kinetic energy",
+     "p": 0.0025
     },
     {
-     "name": "Energy stored in a flywheel",
-     "tier": "niche"
+     "main": "Energy stored in a flywheel",
+     "p": 0.0022
     },
     {
-     "name": "Rotational work-energy theorem",
-     "tier": "niche"
+     "main": "Rotational work-energy theorem",
+     "p": 0.0019
     },
     {
-     "name": "Torque-angle graph",
-     "tier": "niche"
+     "main": "Torque-angle graph",
+     "p": 0.0016
     },
     {
-     "name": "Pulley with mass in energy problems",
-     "tier": "niche"
+     "main": "Pulley with mass in energy problems",
+     "p": 0.0014
     },
     {
-     "name": "Rod falling from vertical",
-     "tier": "niche"
+     "main": "Rod falling from vertical",
+     "p": 0.0012
     },
     {
-     "name": "Spinning top",
-     "tier": "niche"
+     "main": "Spinning top",
+     "p": 0.0011
     },
     {
-     "name": "Energy split between translation and rotation",
-     "tier": "niche"
+     "main": "Energy split between translation and rotation",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -3453,76 +3453,76 @@
    "topic": "Kinematics with Calculus",
    "answers": [
     {
-     "name": "Velocity-time graph",
-     "tier": "broad"
+     "main": "Velocity-time graph",
+     "p": 0.2
     },
     {
-     "name": "Position-time graph",
-     "tier": "broad"
+     "main": "Position-time graph",
+     "p": 0.17
     },
     {
-     "name": "Force-time graph",
-     "tier": "broad"
+     "main": "Force-time graph",
+     "p": 0.15
     },
     {
-     "name": "Force-position graph",
-     "tier": "broad"
+     "main": "Force-position graph",
+     "p": 0.13
     },
     {
-     "name": "Area equals impulse",
-     "tier": "medium"
+     "main": "Area equals impulse",
+     "p": 0.048
     },
     {
-     "name": "Area equals work",
-     "tier": "medium"
+     "main": "Area equals work",
+     "p": 0.043
     },
     {
-     "name": "Slope equals acceleration",
-     "tier": "medium"
+     "main": "Slope equals acceleration",
+     "p": 0.038
     },
     {
-     "name": "Slope equals velocity",
-     "tier": "medium"
+     "main": "Slope equals velocity",
+     "p": 0.034
     },
     {
-     "name": "Potential energy graph",
-     "tier": "medium"
+     "main": "Potential energy graph",
+     "p": 0.03
     },
     {
-     "name": "Power-time graph",
-     "tier": "niche"
+     "main": "Power-time graph",
+     "p": 0.0024
     },
     {
-     "name": "Torque-angle graph",
-     "tier": "niche"
+     "main": "Torque-angle graph",
+     "p": 0.0021
     },
     {
-     "name": "Slope of momentum-time graph is force",
-     "tier": "niche"
+     "main": "Slope of momentum-time graph is force",
+     "p": 0.0018
     },
     {
-     "name": "Area under acceleration-time is change in velocity",
-     "tier": "niche"
+     "main": "Area under acceleration-time is change in velocity",
+     "p": 0.0016
     },
     {
-     "name": "Concavity",
-     "tier": "niche"
+     "main": "Concavity",
+     "p": 0.0014
     },
     {
-     "name": "Tangent line",
-     "tier": "niche"
+     "main": "Tangent line",
+     "p": 0.0012
     },
     {
-     "name": "Linearized graph",
-     "tier": "niche"
+     "main": "Linearized graph",
+     "p": 0.001
     },
     {
-     "name": "Phase-space plot",
-     "tier": "niche"
+     "main": "Phase-space plot",
+     "p": 0.0009
     },
     {
-     "name": "Slope of U(x) gives force",
-     "tier": "niche"
+     "main": "Slope of U(x) gives force",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -3536,80 +3536,80 @@
    "topic": "Dynamics",
    "answers": [
     {
-     "name": "Car turning a corner",
-     "tier": "broad"
+     "main": "Car turning a corner",
+     "p": 0.2
     },
     {
-     "name": "Walking",
-     "tier": "broad"
+     "main": "Walking",
+     "p": 0.17
     },
     {
-     "name": "Book on an incline",
-     "tier": "broad"
+     "main": "Book on an incline",
+     "p": 0.15
     },
     {
-     "name": "Rolling without slipping",
-     "tier": "broad"
+     "main": "Rolling without slipping",
+     "p": 0.13
     },
     {
-     "name": "Maximum static friction",
-     "tier": "medium"
+     "main": "Maximum static friction",
+     "p": 0.048
     },
     {
-     "name": "Coefficient of static friction",
-     "tier": "medium"
+     "main": "Coefficient of static friction",
+     "p": 0.043
     },
     {
-     "name": "Block on an accelerating truck",
-     "tier": "medium"
+     "main": "Block on an accelerating truck",
+     "p": 0.038
     },
     {
-     "name": "Stacked blocks moving together",
-     "tier": "medium"
+     "main": "Stacked blocks moving together",
+     "p": 0.034
     },
     {
-     "name": "Ladder against a wall",
-     "tier": "medium"
+     "main": "Ladder against a wall",
+     "p": 0.03
     },
     {
-     "name": "Rotor ride",
-     "tier": "niche"
+     "main": "Rotor ride",
+     "p": 0.0024
     },
     {
-     "name": "Banked curve without friction limit",
-     "tier": "niche"
+     "main": "Banked curve without friction limit",
+     "p": 0.0021
     },
     {
-     "name": "Car accelerating from rest",
-     "tier": "niche"
+     "main": "Car accelerating from rest",
+     "p": 0.0018
     },
     {
-     "name": "Tire grip",
-     "tier": "niche"
+     "main": "Tire grip",
+     "p": 0.0016
     },
     {
-     "name": "Box on an accelerating conveyor",
-     "tier": "niche"
+     "main": "Box on an accelerating conveyor",
+     "p": 0.0014
     },
     {
-     "name": "Friction provides centripetal force",
-     "tier": "niche"
+     "main": "Friction provides centripetal force",
+     "p": 0.0012
     },
     {
-     "name": "Impending motion",
-     "tier": "niche"
+     "main": "Impending motion",
+     "p": 0.001
     },
     {
-     "name": "Tipping vs sliding",
-     "tier": "niche"
+     "main": "Tipping vs sliding",
+     "p": 0.0009
     },
     {
-     "name": "Self-adjusting force",
-     "tier": "niche"
+     "main": "Self-adjusting force",
+     "p": 0.00078
     },
     {
-     "name": "Angle of repose",
-     "tier": "niche"
+     "main": "Angle of repose",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -3623,76 +3623,76 @@
    "topic": "Rotation",
    "answers": [
     {
-     "name": "Moment of inertia",
-     "tier": "broad"
+     "main": "Moment of inertia",
+     "p": 0.21
     },
     {
-     "name": "Rotational inertia",
-     "tier": "broad"
+     "main": "Rotational inertia",
+     "p": 0.18
     },
     {
-     "name": "Rod about its end",
-     "tier": "broad"
+     "main": "Rod about its end",
+     "p": 0.15
     },
     {
-     "name": "Physical pendulum",
-     "tier": "broad"
+     "main": "Physical pendulum",
+     "p": 0.13
     },
     {
-     "name": "Axis through center of mass",
-     "tier": "medium"
+     "main": "Axis through center of mass",
+     "p": 0.05
     },
     {
-     "name": "Distance between axes",
-     "tier": "medium"
+     "main": "Distance between axes",
+     "p": 0.044
     },
     {
-     "name": "M d squared",
-     "tier": "medium"
+     "main": "M d squared",
+     "p": 0.039
     },
     {
-     "name": "Composite bodies",
-     "tier": "medium"
+     "main": "Composite bodies",
+     "p": 0.035
     },
     {
-     "name": "Radius of gyration",
-     "tier": "niche"
+     "main": "Radius of gyration",
+     "p": 0.0025
     },
     {
-     "name": "Disk about its edge",
-     "tier": "niche"
+     "main": "Disk about its edge",
+     "p": 0.0022
     },
     {
-     "name": "Sphere about a tangent",
-     "tier": "niche"
+     "main": "Sphere about a tangent",
+     "p": 0.0019
     },
     {
-     "name": "Door rotating on hinges",
-     "tier": "niche"
+     "main": "Door rotating on hinges",
+     "p": 0.0016
     },
     {
-     "name": "Swinging leg",
-     "tier": "niche"
+     "main": "Swinging leg",
+     "p": 0.0014
     },
     {
-     "name": "Baseball bat",
-     "tier": "niche"
+     "main": "Baseball bat",
+     "p": 0.0012
     },
     {
-     "name": "Hula hoop about its edge",
-     "tier": "niche"
+     "main": "Hula hoop about its edge",
+     "p": 0.0011
     },
     {
-     "name": "Pendulum with extended bob",
-     "tier": "niche"
+     "main": "Pendulum with extended bob",
+     "p": 0.00093
     },
     {
-     "name": "Thin plate about an edge",
-     "tier": "niche"
+     "main": "Thin plate about an edge",
+     "p": 0.00081
     },
     {
-     "name": "Dumbbell",
-     "tier": "niche"
+     "main": "Dumbbell",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -3706,130 +3706,130 @@
    "topic": "History of Physics",
    "answers": [
     {
-     "name": "Isaac Newton",
-     "tier": "broad",
+     "main": "Isaac Newton",
      "aliases": [
       "Newton"
-     ]
+     ],
+     "p": 0.24
     },
     {
-     "name": "Galileo Galilei",
-     "tier": "broad",
+     "main": "Galileo Galilei",
      "aliases": [
       "Galileo"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Johannes Kepler",
-     "tier": "broad",
+     "main": "Johannes Kepler",
      "aliases": [
       "Kepler"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Gottfried Leibniz",
-     "tier": "medium",
+     "main": "Gottfried Leibniz",
      "aliases": [
       "Leibniz"
-     ]
+     ],
+     "p": 0.059
     },
     {
-     "name": "Robert Hooke",
-     "tier": "medium",
+     "main": "Robert Hooke",
      "aliases": [
       "Hooke"
-     ]
+     ],
+     "p": 0.052
     },
     {
-     "name": "Christiaan Huygens",
-     "tier": "medium",
+     "main": "Christiaan Huygens",
      "aliases": [
       "Huygens"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Henry Cavendish",
-     "tier": "medium",
+     "main": "Henry Cavendish",
      "aliases": [
       "Cavendish"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Joseph-Louis Lagrange",
-     "tier": "niche",
+     "main": "Joseph-Louis Lagrange",
      "aliases": [
       "Lagrange"
-     ]
+     ],
+     "p": 0.0029
     },
     {
-     "name": "William Rowan Hamilton",
-     "tier": "niche",
+     "main": "William Rowan Hamilton",
      "aliases": [
       "Hamilton"
-     ]
+     ],
+     "p": 0.0025
     },
     {
-     "name": "Leonhard Euler",
-     "tier": "niche",
+     "main": "Leonhard Euler",
      "aliases": [
       "Euler"
-     ]
+     ],
+     "p": 0.0022
     },
     {
-     "name": "Pierre-Simon Laplace",
-     "tier": "niche",
+     "main": "Pierre-Simon Laplace",
      "aliases": [
       "Laplace"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "Emmy Noether",
-     "tier": "niche",
+     "main": "Emmy Noether",
      "aliases": [
       "Noether"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Gaspard-Gustave Coriolis",
-     "tier": "niche",
+     "main": "Gaspard-Gustave Coriolis",
      "aliases": [
       "Coriolis"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Leon Foucault",
-     "tier": "niche",
+     "main": "Leon Foucault",
      "aliases": [
       "Foucault"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Tycho Brahe",
-     "tier": "niche",
+     "main": "Tycho Brahe",
      "aliases": [
       "Brahe"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Daniel Bernoulli",
-     "tier": "niche",
+     "main": "Daniel Bernoulli",
      "aliases": [
       "Bernoulli"
-     ]
+     ],
+     "p": 0.00096
     },
     {
-     "name": "Ernst Mach",
-     "tier": "niche",
+     "main": "Ernst Mach",
      "aliases": [
       "Mach"
-     ]
+     ],
+     "p": 0.00084
     },
     {
-     "name": "Jean d'Alembert",
-     "tier": "niche",
+     "main": "Jean d'Alembert",
      "aliases": [
       "d'Alembert"
-     ]
+     ],
+     "p": 0.00073
     }
    ],
    "decoys": [
@@ -3843,80 +3843,80 @@
    "topic": "Work and Energy",
    "answers": [
     {
-     "name": "Work",
-     "tier": "broad"
+     "main": "Work",
+     "p": 0.2
     },
     {
-     "name": "Kinetic energy",
-     "tier": "broad"
+     "main": "Kinetic energy",
+     "p": 0.17
     },
     {
-     "name": "Potential energy",
-     "tier": "broad"
+     "main": "Potential energy",
+     "p": 0.15
     },
     {
-     "name": "Heat",
-     "tier": "broad"
+     "main": "Heat",
+     "p": 0.13
     },
     {
-     "name": "Torque times angle",
-     "tier": "medium"
+     "main": "Torque times angle",
+     "p": 0.048
     },
     {
-     "name": "Force times distance",
-     "tier": "medium"
+     "main": "Force times distance",
+     "p": 0.043
     },
     {
-     "name": "Power times time",
-     "tier": "medium"
+     "main": "Power times time",
+     "p": 0.038
     },
     {
-     "name": "One half m v squared",
-     "tier": "medium"
+     "main": "One half m v squared",
+     "p": 0.034
     },
     {
-     "name": "m g h",
-     "tier": "medium"
+     "main": "m g h",
+     "p": 0.03
     },
     {
-     "name": "p squared over 2m",
-     "tier": "niche"
+     "main": "p squared over 2m",
+     "p": 0.0024
     },
     {
-     "name": "One half I omega squared",
-     "tier": "niche"
+     "main": "One half I omega squared",
+     "p": 0.0021
     },
     {
-     "name": "One half k x squared",
-     "tier": "niche"
+     "main": "One half k x squared",
+     "p": 0.0018
     },
     {
-     "name": "GMm over r",
-     "tier": "niche"
+     "main": "GMm over r",
+     "p": 0.0016
     },
     {
-     "name": "Electron volt",
-     "tier": "niche"
+     "main": "Electron volt",
+     "p": 0.0014
     },
     {
-     "name": "Mechanical energy",
-     "tier": "niche"
+     "main": "Mechanical energy",
+     "p": 0.0012
     },
     {
-     "name": "Rotational kinetic energy",
-     "tier": "niche"
+     "main": "Rotational kinetic energy",
+     "p": 0.001
     },
     {
-     "name": "Binding energy",
-     "tier": "niche"
+     "main": "Binding energy",
+     "p": 0.0009
     },
     {
-     "name": "Erg",
-     "tier": "niche"
+     "main": "Erg",
+     "p": 0.00078
     },
     {
-     "name": "Foot-pound",
-     "tier": "niche"
+     "main": "Foot-pound",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -3930,64 +3930,64 @@
    "topic": "Kinematics with Calculus",
    "answers": [
     {
-     "name": "Velocity",
-     "tier": "broad"
+     "main": "Velocity",
+     "p": 0.21
     },
     {
-     "name": "Speed",
-     "tier": "broad"
+     "main": "Speed",
+     "p": 0.18
     },
     {
-     "name": "Kinetic energy",
-     "tier": "broad"
+     "main": "Kinetic energy",
+     "p": 0.15
     },
     {
-     "name": "Momentum",
-     "tier": "broad"
+     "main": "Momentum",
+     "p": 0.13
     },
     {
-     "name": "Vertical velocity",
-     "tier": "medium"
+     "main": "Vertical velocity",
+     "p": 0.05
     },
     {
-     "name": "Derivative of position",
-     "tier": "medium"
+     "main": "Derivative of position",
+     "p": 0.044
     },
     {
-     "name": "Derivative of potential energy",
-     "tier": "medium"
+     "main": "Derivative of potential energy",
+     "p": 0.039
     },
     {
-     "name": "Instantaneous velocity",
-     "tier": "medium"
+     "main": "Instantaneous velocity",
+     "p": 0.035
     },
     {
-     "name": "Rate of change of height",
-     "tier": "niche"
+     "main": "Rate of change of height",
+     "p": 0.0025
     },
     {
-     "name": "Velocity at turning points",
-     "tier": "niche"
+     "main": "Velocity at turning points",
+     "p": 0.0022
     },
     {
-     "name": "Power delivered by gravity",
-     "tier": "niche"
+     "main": "Power delivered by gravity",
+     "p": 0.0019
     },
     {
-     "name": "Linear momentum at amplitude",
-     "tier": "niche"
+     "main": "Linear momentum at amplitude",
+     "p": 0.0016
     },
     {
-     "name": "Rate of change of potential energy",
-     "tier": "niche"
+     "main": "Rate of change of potential energy",
+     "p": 0.0014
     },
     {
-     "name": "Angular velocity of a pendulum at max angle",
-     "tier": "niche"
+     "main": "Angular velocity of a pendulum at max angle",
+     "p": 0.0012
     },
     {
-     "name": "Tangent slope of x(t)",
-     "tier": "niche"
+     "main": "Tangent slope of x(t)",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -4002,84 +4002,84 @@
    "topic": "Dynamics",
    "answers": [
     {
-     "name": "Massless string",
-     "tier": "broad"
+     "main": "Massless string",
+     "p": 0.2
     },
     {
-     "name": "Frictionless surface",
-     "tier": "broad"
+     "main": "Frictionless surface",
+     "p": 0.17
     },
     {
-     "name": "Massless pulley",
-     "tier": "broad"
+     "main": "Massless pulley",
+     "p": 0.15
     },
     {
-     "name": "No air resistance",
-     "tier": "broad"
+     "main": "No air resistance",
+     "p": 0.13
     },
     {
-     "name": "Inextensible string",
-     "tier": "medium"
+     "main": "Inextensible string",
+     "p": 0.048
     },
     {
-     "name": "Rigid body",
-     "tier": "medium"
+     "main": "Rigid body",
+     "p": 0.043
     },
     {
-     "name": "Point mass",
-     "tier": "medium"
+     "main": "Point mass",
+     "p": 0.038
     },
     {
-     "name": "Uniform density",
-     "tier": "medium"
+     "main": "Uniform density",
+     "p": 0.034
     },
     {
-     "name": "Small angles",
-     "tier": "medium"
+     "main": "Small angles",
+     "p": 0.03
     },
     {
-     "name": "Rolling without slipping",
-     "tier": "niche"
+     "main": "Rolling without slipping",
+     "p": 0.0024
     },
     {
-     "name": "Ideal spring",
-     "tier": "niche"
+     "main": "Ideal spring",
+     "p": 0.0021
     },
     {
-     "name": "Constant g",
-     "tier": "niche"
+     "main": "Constant g",
+     "p": 0.0018
     },
     {
-     "name": "Neglect rotational inertia of pulley",
-     "tier": "niche"
+     "main": "Neglect rotational inertia of pulley",
+     "p": 0.0016
     },
     {
-     "name": "Instantaneous collision",
-     "tier": "niche"
+     "main": "Instantaneous collision",
+     "p": 0.0014
     },
     {
-     "name": "Isolated system",
-     "tier": "niche"
+     "main": "Isolated system",
+     "p": 0.0012
     },
     {
-     "name": "Inertial frame",
-     "tier": "niche"
+     "main": "Inertial frame",
+     "p": 0.001
     },
     {
-     "name": "Uniform gravitational field",
-     "tier": "niche"
+     "main": "Uniform gravitational field",
+     "p": 0.0009
     },
     {
-     "name": "Perfectly elastic",
-     "tier": "niche"
+     "main": "Perfectly elastic",
+     "p": 0.00078
     },
     {
-     "name": "Thin rod",
-     "tier": "niche"
+     "main": "Thin rod",
+     "p": 0.00068
     },
     {
-     "name": "Smooth pivot",
-     "tier": "niche"
+     "main": "Smooth pivot",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -4093,76 +4093,76 @@
    "topic": "Oscillations",
    "answers": [
     {
-     "name": "Simple harmonic motion",
-     "tier": "broad"
+     "main": "Simple harmonic motion",
+     "p": 0.23
     },
     {
-     "name": "Falling with drag",
-     "tier": "broad"
+     "main": "Falling with drag",
+     "p": 0.2
     },
     {
-     "name": "Damped oscillation",
-     "tier": "broad"
+     "main": "Damped oscillation",
+     "p": 0.17
     },
     {
-     "name": "Exponential decay",
-     "tier": "medium"
+     "main": "Exponential decay",
+     "p": 0.056
     },
     {
-     "name": "Driven oscillation",
-     "tier": "medium"
+     "main": "Driven oscillation",
+     "p": 0.05
     },
     {
-     "name": "Critically damped motion",
-     "tier": "medium"
+     "main": "Critically damped motion",
+     "p": 0.044
     },
     {
-     "name": "Overdamped motion",
-     "tier": "medium"
+     "main": "Overdamped motion",
+     "p": 0.04
     },
     {
-     "name": "Underdamped motion",
-     "tier": "medium"
+     "main": "Underdamped motion",
+     "p": 0.035
     },
     {
-     "name": "Resonance",
-     "tier": "niche"
+     "main": "Resonance",
+     "p": 0.0028
     },
     {
-     "name": "Terminal velocity approach",
-     "tier": "niche"
+     "main": "Terminal velocity approach",
+     "p": 0.0024
     },
     {
-     "name": "Rocket motion",
-     "tier": "niche"
+     "main": "Rocket motion",
+     "p": 0.0021
     },
     {
-     "name": "Pendulum",
-     "tier": "niche"
+     "main": "Pendulum",
+     "p": 0.0018
     },
     {
-     "name": "Coupled oscillators",
-     "tier": "niche"
+     "main": "Coupled oscillators",
+     "p": 0.0016
     },
     {
-     "name": "Logarithmic decrement",
-     "tier": "niche"
+     "main": "Logarithmic decrement",
+     "p": 0.0014
     },
     {
-     "name": "Q factor",
-     "tier": "niche"
+     "main": "Q factor",
+     "p": 0.0012
     },
     {
-     "name": "Transient response",
-     "tier": "niche"
+     "main": "Transient response",
+     "p": 0.0011
     },
     {
-     "name": "Steady-state response",
-     "tier": "niche"
+     "main": "Steady-state response",
+     "p": 0.00092
     },
     {
-     "name": "Beat frequency",
-     "tier": "niche"
+     "main": "Beat frequency",
+     "p": 0.0008
     }
    ],
    "decoys": [
@@ -4176,68 +4176,68 @@
    "topic": "Oscillations",
    "answers": [
     {
-     "name": "Kinetic energy",
-     "tier": "broad"
+     "main": "Kinetic energy",
+     "p": 0.21
     },
     {
-     "name": "Potential energy",
-     "tier": "broad"
+     "main": "Potential energy",
+     "p": 0.18
     },
     {
-     "name": "Total energy",
-     "tier": "broad"
+     "main": "Total energy",
+     "p": 0.15
     },
     {
-     "name": "Amplitude",
-     "tier": "broad"
+     "main": "Amplitude",
+     "p": 0.13
     },
     {
-     "name": "One half k A squared",
-     "tier": "medium"
+     "main": "One half k A squared",
+     "p": 0.05
     },
     {
-     "name": "Energy constant",
-     "tier": "medium"
+     "main": "Energy constant",
+     "p": 0.044
     },
     {
-     "name": "Maximum kinetic energy at equilibrium",
-     "tier": "medium"
+     "main": "Maximum kinetic energy at equilibrium",
+     "p": 0.039
     },
     {
-     "name": "Maximum potential energy at amplitude",
-     "tier": "medium"
+     "main": "Maximum potential energy at amplitude",
+     "p": 0.035
     },
     {
-     "name": "Energy oscillates at twice the frequency",
-     "tier": "niche"
+     "main": "Energy oscillates at twice the frequency",
+     "p": 0.0025
     },
     {
-     "name": "Average kinetic energy equals average potential energy",
-     "tier": "niche"
+     "main": "Average kinetic energy equals average potential energy",
+     "p": 0.0022
     },
     {
-     "name": "Energy-position graph",
-     "tier": "niche"
+     "main": "Energy-position graph",
+     "p": 0.0019
     },
     {
-     "name": "Parabolic potential well",
-     "tier": "niche"
+     "main": "Parabolic potential well",
+     "p": 0.0016
     },
     {
-     "name": "Speed as function of position",
-     "tier": "niche"
+     "main": "Speed as function of position",
+     "p": 0.0014
     },
     {
-     "name": "v = omega sqrt(A squared - x squared)",
-     "tier": "niche"
+     "main": "v = omega sqrt(A squared - x squared)",
+     "p": 0.0012
     },
     {
-     "name": "Damping loses energy",
-     "tier": "niche"
+     "main": "Damping loses energy",
+     "p": 0.0011
     },
     {
-     "name": "Energy proportional to amplitude squared",
-     "tier": "niche"
+     "main": "Energy proportional to amplitude squared",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -4251,76 +4251,76 @@
    "topic": "Conservation Laws",
    "answers": [
     {
-     "name": "Conservation of energy",
-     "tier": "broad"
+     "main": "Conservation of energy",
+     "p": 0.21
     },
     {
-     "name": "Conservation of momentum",
-     "tier": "broad"
+     "main": "Conservation of momentum",
+     "p": 0.18
     },
     {
-     "name": "Conservation of angular momentum",
-     "tier": "broad"
+     "main": "Conservation of angular momentum",
+     "p": 0.15
     },
     {
-     "name": "Conservation of mass",
-     "tier": "broad"
+     "main": "Conservation of mass",
+     "p": 0.13
     },
     {
-     "name": "Mechanical energy",
-     "tier": "medium"
+     "main": "Mechanical energy",
+     "p": 0.05
     },
     {
-     "name": "Linear momentum in an isolated system",
-     "tier": "medium"
+     "main": "Linear momentum in an isolated system",
+     "p": 0.044
     },
     {
-     "name": "Angular momentum with no external torque",
-     "tier": "medium"
+     "main": "Angular momentum with no external torque",
+     "p": 0.039
     },
     {
-     "name": "Center of mass velocity",
-     "tier": "medium"
+     "main": "Center of mass velocity",
+     "p": 0.035
     },
     {
-     "name": "Noether's theorem",
-     "tier": "niche"
+     "main": "Noether's theorem",
+     "p": 0.0025
     },
     {
-     "name": "Time symmetry",
-     "tier": "niche"
+     "main": "Time symmetry",
+     "p": 0.0022
     },
     {
-     "name": "Translational symmetry",
-     "tier": "niche"
+     "main": "Translational symmetry",
+     "p": 0.0019
     },
     {
-     "name": "Rotational symmetry",
-     "tier": "niche"
+     "main": "Rotational symmetry",
+     "p": 0.0016
     },
     {
-     "name": "Galilean invariance",
-     "tier": "niche"
+     "main": "Galilean invariance",
+     "p": 0.0014
     },
     {
-     "name": "Energy in the center of mass frame",
-     "tier": "niche"
+     "main": "Energy in the center of mass frame",
+     "p": 0.0012
     },
     {
-     "name": "Areal velocity",
-     "tier": "niche"
+     "main": "Areal velocity",
+     "p": 0.0011
     },
     {
-     "name": "Impulse-momentum",
-     "tier": "niche"
+     "main": "Impulse-momentum",
+     "p": 0.00093
     },
     {
-     "name": "Work-energy",
-     "tier": "niche"
+     "main": "Work-energy",
+     "p": 0.00081
     },
     {
-     "name": "Momentum in each direction separately",
-     "tier": "niche"
+     "main": "Momentum in each direction separately",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -4334,75 +4334,75 @@
    "topic": "Oscillations",
    "answers": [
     {
-     "name": "Moment of inertia",
-     "tier": "broad"
+     "main": "Moment of inertia",
+     "p": 0.21
     },
     {
-     "name": "Mass",
-     "tier": "broad"
+     "main": "Mass",
+     "p": 0.18
     },
     {
-     "name": "Gravity",
-     "tier": "broad",
+     "main": "Gravity",
      "aliases": [
       "g"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Distance to center of mass",
-     "tier": "broad"
+     "main": "Distance to center of mass",
+     "p": 0.13
     },
     {
-     "name": "Pivot point",
-     "tier": "medium"
+     "main": "Pivot point",
+     "p": 0.05
     },
     {
-     "name": "Parallel axis theorem",
-     "tier": "medium"
+     "main": "Parallel axis theorem",
+     "p": 0.044
     },
     {
-     "name": "Small-angle approximation",
-     "tier": "medium"
+     "main": "Small-angle approximation",
+     "p": 0.039
     },
     {
-     "name": "Torque",
-     "tier": "medium"
+     "main": "Torque",
+     "p": 0.035
     },
     {
-     "name": "Radius of gyration",
-     "tier": "niche"
+     "main": "Radius of gyration",
+     "p": 0.0025
     },
     {
-     "name": "Center of percussion",
-     "tier": "niche"
+     "main": "Center of percussion",
+     "p": 0.0022
     },
     {
-     "name": "Equivalent simple pendulum length",
-     "tier": "niche"
+     "main": "Equivalent simple pendulum length",
+     "p": 0.0019
     },
     {
-     "name": "Angular frequency",
-     "tier": "niche"
+     "main": "Angular frequency",
+     "p": 0.0016
     },
     {
-     "name": "Restoring torque",
-     "tier": "niche"
+     "main": "Restoring torque",
+     "p": 0.0014
     },
     {
-     "name": "Shape of the object",
-     "tier": "niche"
+     "main": "Shape of the object",
+     "p": 0.0012
     },
     {
-     "name": "T = 2 pi sqrt(I / mgd)",
-     "tier": "niche"
+     "main": "T = 2 pi sqrt(I / mgd)",
+     "p": 0.0011
     },
     {
-     "name": "Rotational inertia about the pivot",
-     "tier": "niche"
+     "main": "Rotational inertia about the pivot",
+     "p": 0.00094
     },
     {
-     "name": "Linearized sine",
-     "tier": "niche"
+     "main": "Linearized sine",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -4416,96 +4416,96 @@
    "topic": "Rotation",
    "answers": [
     {
-     "name": "Wheel",
-     "tier": "broad"
+     "main": "Wheel",
+     "p": 0.17
     },
     {
-     "name": "Door",
-     "tier": "broad"
+     "main": "Door",
+     "p": 0.15
     },
     {
-     "name": "Rod",
-     "tier": "broad"
+     "main": "Rod",
+     "p": 0.13
     },
     {
-     "name": "Seesaw",
-     "tier": "broad"
+     "main": "Seesaw",
+     "p": 0.11
     },
     {
-     "name": "Ladder",
-     "tier": "broad"
+     "main": "Ladder",
+     "p": 0.094
     },
     {
-     "name": "Pulley",
-     "tier": "medium"
+     "main": "Pulley",
+     "p": 0.041
     },
     {
-     "name": "Flywheel",
-     "tier": "medium"
+     "main": "Flywheel",
+     "p": 0.037
     },
     {
-     "name": "Merry-go-round",
-     "tier": "medium"
+     "main": "Merry-go-round",
+     "p": 0.033
     },
     {
-     "name": "Baseball bat",
-     "tier": "medium"
+     "main": "Baseball bat",
+     "p": 0.029
     },
     {
-     "name": "Bridge",
-     "tier": "medium"
+     "main": "Bridge",
+     "p": 0.026
     },
     {
-     "name": "Beam",
-     "tier": "medium"
+     "main": "Beam",
+     "p": 0.023
     },
     {
-     "name": "Gyroscope",
-     "tier": "niche"
+     "main": "Gyroscope",
+     "p": 0.0021
     },
     {
-     "name": "Spinning top",
-     "tier": "niche"
+     "main": "Spinning top",
+     "p": 0.0018
     },
     {
-     "name": "Crane boom",
-     "tier": "niche"
+     "main": "Crane boom",
+     "p": 0.0016
     },
     {
-     "name": "Diving board",
-     "tier": "niche"
+     "main": "Diving board",
+     "p": 0.0014
     },
     {
-     "name": "Turntable",
-     "tier": "niche"
+     "main": "Turntable",
+     "p": 0.0012
     },
     {
-     "name": "Wind turbine blade",
-     "tier": "niche"
+     "main": "Wind turbine blade",
+     "p": 0.001
     },
     {
-     "name": "Hinged sign",
-     "tier": "niche"
+     "main": "Hinged sign",
+     "p": 0.00089
     },
     {
-     "name": "Drawbridge",
-     "tier": "niche"
+     "main": "Drawbridge",
+     "p": 0.00078
     },
     {
-     "name": "Rotating space station",
-     "tier": "niche"
+     "main": "Rotating space station",
+     "p": 0.00068
     },
     {
-     "name": "Yo-yo",
-     "tier": "niche"
+     "main": "Yo-yo",
+     "p": 0.00059
     },
     {
-     "name": "Compound pendulum",
-     "tier": "niche"
+     "main": "Compound pendulum",
+     "p": 0.00051
     },
     {
-     "name": "Tetherball pole",
-     "tier": "niche"
+     "main": "Tetherball pole",
+     "p": 0.00044
     }
    ],
    "decoys": [

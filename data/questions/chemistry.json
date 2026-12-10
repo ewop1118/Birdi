@@ -6,833 +6,833 @@
    "topic": "Atomic Structure",
    "answers": [
     {
-     "name": "Hydrogen",
-     "tier": "broad",
+     "main": "Hydrogen",
      "aliases": [
       "H"
-     ]
+     ],
+     "p": 0.091
     },
     {
-     "name": "Helium",
-     "tier": "broad",
+     "main": "Helium",
      "aliases": [
       "He"
-     ]
+     ],
+     "p": 0.078
     },
     {
-     "name": "Carbon",
-     "tier": "broad",
+     "main": "Carbon",
      "aliases": [
       "C"
-     ]
+     ],
+     "p": 0.068
     },
     {
-     "name": "Nitrogen",
-     "tier": "broad",
+     "main": "Nitrogen",
      "aliases": [
       "N"
-     ]
+     ],
+     "p": 0.058
     },
     {
-     "name": "Oxygen",
-     "tier": "broad",
+     "main": "Oxygen",
      "aliases": [
       "O"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Sodium",
-     "tier": "broad",
+     "main": "Sodium",
      "aliases": [
       "Na"
-     ]
+     ],
+     "p": 0.043
     },
     {
-     "name": "Aluminum",
-     "tier": "broad",
+     "main": "Aluminum",
      "aliases": [
       "Al",
       "Aluminium"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Silicon",
-     "tier": "broad",
+     "main": "Silicon",
      "aliases": [
       "Si"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Chlorine",
-     "tier": "broad",
+     "main": "Chlorine",
      "aliases": [
       "Cl"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Potassium",
-     "tier": "broad",
+     "main": "Potassium",
      "aliases": [
       "K"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Calcium",
-     "tier": "broad",
+     "main": "Calcium",
      "aliases": [
       "Ca"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Iron",
-     "tier": "broad",
+     "main": "Iron",
      "aliases": [
       "Fe"
-     ]
+     ],
+     "p": 0.017
     },
     {
-     "name": "Copper",
-     "tier": "broad",
+     "main": "Copper",
      "aliases": [
       "Cu"
-     ]
+     ],
+     "p": 0.015
     },
     {
-     "name": "Zinc",
-     "tier": "broad",
+     "main": "Zinc",
      "aliases": [
       "Zn"
-     ]
+     ],
+     "p": 0.013
     },
     {
-     "name": "Silver",
-     "tier": "broad",
+     "main": "Silver",
      "aliases": [
       "Ag"
-     ]
+     ],
+     "p": 0.011
     },
     {
-     "name": "Gold",
-     "tier": "broad",
+     "main": "Gold",
      "aliases": [
       "Au"
-     ]
+     ],
+     "p": 0.0095
     },
     {
-     "name": "Mercury",
-     "tier": "broad",
+     "main": "Mercury",
      "aliases": [
       "Hg"
-     ]
+     ],
+     "p": 0.0082
     },
     {
-     "name": "Lead",
-     "tier": "broad",
+     "main": "Lead",
      "aliases": [
       "Pb"
-     ]
+     ],
+     "p": 0.007
     },
     {
-     "name": "Neon",
-     "tier": "broad",
+     "main": "Neon",
      "aliases": [
       "Ne"
-     ]
+     ],
+     "p": 0.006
     },
     {
-     "name": "Uranium",
-     "tier": "broad",
+     "main": "Uranium",
      "aliases": [
       "U"
-     ]
+     ],
+     "p": 0.0052
     },
     {
-     "name": "Tin",
-     "tier": "broad",
+     "main": "Tin",
      "aliases": [
       "Sn"
-     ]
+     ],
+     "p": 0.0045
     },
     {
-     "name": "Sulfur",
-     "tier": "broad",
+     "main": "Sulfur",
      "aliases": [
       "S",
       "Sulphur"
-     ]
+     ],
+     "p": 0.0038
     },
     {
-     "name": "Phosphorus",
-     "tier": "broad",
+     "main": "Phosphorus",
      "aliases": [
       "P"
-     ]
+     ],
+     "p": 0.0033
     },
     {
-     "name": "Nickel",
-     "tier": "broad",
+     "main": "Nickel",
      "aliases": [
       "Ni"
-     ]
+     ],
+     "p": 0.0028
     },
     {
-     "name": "Magnesium",
-     "tier": "broad",
+     "main": "Magnesium",
      "aliases": [
       "Mg"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Lithium",
-     "tier": "broad",
+     "main": "Lithium",
      "aliases": [
       "Li"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Iodine",
-     "tier": "broad",
+     "main": "Iodine",
      "aliases": [
       "I"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Platinum",
-     "tier": "broad",
+     "main": "Platinum",
      "aliases": [
       "Pt"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Titanium",
-     "tier": "broad",
+     "main": "Titanium",
      "aliases": [
       "Ti"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Fluorine",
-     "tier": "broad",
+     "main": "Fluorine",
      "aliases": [
       "F"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Beryllium",
-     "tier": "medium",
+     "main": "Beryllium",
      "aliases": [
       "Be"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Boron",
-     "tier": "medium",
+     "main": "Boron",
      "aliases": [
       "B"
-     ]
+     ],
+     "p": 0.019
     },
     {
-     "name": "Argon",
-     "tier": "medium",
+     "main": "Argon",
      "aliases": [
       "Ar"
-     ]
+     ],
+     "p": 0.017
     },
     {
-     "name": "Chromium",
-     "tier": "medium",
+     "main": "Chromium",
      "aliases": [
       "Cr"
-     ]
+     ],
+     "p": 0.015
     },
     {
-     "name": "Manganese",
-     "tier": "medium",
+     "main": "Manganese",
      "aliases": [
       "Mn"
-     ]
+     ],
+     "p": 0.014
     },
     {
-     "name": "Cobalt",
-     "tier": "medium",
+     "main": "Cobalt",
      "aliases": [
       "Co"
-     ]
+     ],
+     "p": 0.012
     },
     {
-     "name": "Arsenic",
-     "tier": "medium",
+     "main": "Arsenic",
      "aliases": [
       "As"
-     ]
+     ],
+     "p": 0.011
     },
     {
-     "name": "Bromine",
-     "tier": "medium",
+     "main": "Bromine",
      "aliases": [
       "Br"
-     ]
+     ],
+     "p": 0.0097
     },
     {
-     "name": "Krypton",
-     "tier": "medium",
+     "main": "Krypton",
      "aliases": [
       "Kr"
-     ]
+     ],
+     "p": 0.0086
     },
     {
-     "name": "Strontium",
-     "tier": "medium",
+     "main": "Strontium",
      "aliases": [
       "Sr"
-     ]
+     ],
+     "p": 0.0077
     },
     {
-     "name": "Tungsten",
-     "tier": "medium",
+     "main": "Tungsten",
      "aliases": [
       "W"
-     ]
+     ],
+     "p": 0.0068
     },
     {
-     "name": "Xenon",
-     "tier": "medium",
+     "main": "Xenon",
      "aliases": [
       "Xe"
-     ]
+     ],
+     "p": 0.0061
     },
     {
-     "name": "Radon",
-     "tier": "medium",
+     "main": "Radon",
      "aliases": [
       "Rn"
-     ]
+     ],
+     "p": 0.0054
     },
     {
-     "name": "Radium",
-     "tier": "medium",
+     "main": "Radium",
      "aliases": [
       "Ra"
-     ]
+     ],
+     "p": 0.0048
     },
     {
-     "name": "Plutonium",
-     "tier": "medium",
+     "main": "Plutonium",
      "aliases": [
       "Pu"
-     ]
+     ],
+     "p": 0.0043
     },
     {
-     "name": "Cesium",
-     "tier": "medium",
+     "main": "Cesium",
      "aliases": [
       "Cs",
       "Caesium"
-     ]
+     ],
+     "p": 0.0038
     },
     {
-     "name": "Barium",
-     "tier": "medium",
+     "main": "Barium",
      "aliases": [
       "Ba"
-     ]
+     ],
+     "p": 0.0034
     },
     {
-     "name": "Bismuth",
-     "tier": "medium",
+     "main": "Bismuth",
      "aliases": [
       "Bi"
-     ]
+     ],
+     "p": 0.003
     },
     {
-     "name": "Vanadium",
-     "tier": "medium",
+     "main": "Vanadium",
      "aliases": [
       "V"
-     ]
+     ],
+     "p": 0.0027
     },
     {
-     "name": "Gallium",
-     "tier": "medium",
+     "main": "Gallium",
      "aliases": [
       "Ga"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Germanium",
-     "tier": "medium",
+     "main": "Germanium",
      "aliases": [
       "Ge"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Selenium",
-     "tier": "medium",
+     "main": "Selenium",
      "aliases": [
       "Se"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "Zirconium",
-     "tier": "medium",
+     "main": "Zirconium",
      "aliases": [
       "Zr"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Palladium",
-     "tier": "medium",
+     "main": "Palladium",
      "aliases": [
       "Pd"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Cadmium",
-     "tier": "medium",
+     "main": "Cadmium",
      "aliases": [
       "Cd"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Antimony",
-     "tier": "medium",
+     "main": "Antimony",
      "aliases": [
       "Sb"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Polonium",
-     "tier": "medium",
+     "main": "Polonium",
      "aliases": [
       "Po"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Rubidium",
-     "tier": "medium",
+     "main": "Rubidium",
      "aliases": [
       "Rb"
-     ]
+     ],
+     "p": 0.00094
     },
     {
-     "name": "Molybdenum",
-     "tier": "medium",
+     "main": "Molybdenum",
      "aliases": [
       "Mo"
-     ]
+     ],
+     "p": 0.00084
     },
     {
-     "name": "Iridium",
-     "tier": "medium",
+     "main": "Iridium",
      "aliases": [
       "Ir"
-     ]
+     ],
+     "p": 0.00075
     },
     {
-     "name": "Osmium",
-     "tier": "medium",
+     "main": "Osmium",
      "aliases": [
       "Os"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Neodymium",
-     "tier": "medium",
+     "main": "Neodymium",
      "aliases": [
       "Nd"
-     ]
+     ],
+     "p": 0.00059
     },
     {
-     "name": "Thorium",
-     "tier": "medium",
+     "main": "Thorium",
      "aliases": [
       "Th"
-     ]
+     ],
+     "p": 0.00053
     },
     {
-     "name": "Scandium",
-     "tier": "medium",
+     "main": "Scandium",
      "aliases": [
       "Sc"
-     ]
+     ],
+     "p": 0.00047
     },
     {
-     "name": "Tellurium",
-     "tier": "medium",
+     "main": "Tellurium",
      "aliases": [
       "Te"
-     ]
+     ],
+     "p": 0.00042
     },
     {
-     "name": "Francium",
-     "tier": "medium",
+     "main": "Francium",
      "aliases": [
       "Fr"
-     ]
+     ],
+     "p": 0.00037
     },
     {
-     "name": "Americium",
-     "tier": "medium",
+     "main": "Americium",
      "aliases": [
       "Am"
-     ]
+     ],
+     "p": 0.00033
     },
     {
-     "name": "Einsteinium",
-     "tier": "medium",
+     "main": "Einsteinium",
      "aliases": [
       "Es"
-     ]
+     ],
+     "p": 0.00029
     },
     {
-     "name": "Yttrium",
-     "tier": "niche",
+     "main": "Yttrium",
      "aliases": [
       "Y"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Niobium",
-     "tier": "niche",
+     "main": "Niobium",
      "aliases": [
       "Nb"
-     ]
+     ],
+     "p": 0.00095
     },
     {
-     "name": "Technetium",
-     "tier": "niche",
+     "main": "Technetium",
      "aliases": [
       "Tc"
-     ]
+     ],
+     "p": 0.00083
     },
     {
-     "name": "Ruthenium",
-     "tier": "niche",
+     "main": "Ruthenium",
      "aliases": [
       "Ru"
-     ]
+     ],
+     "p": 0.00072
     },
     {
-     "name": "Rhodium",
-     "tier": "niche",
+     "main": "Rhodium",
      "aliases": [
       "Rh"
-     ]
+     ],
+     "p": 0.00063
     },
     {
-     "name": "Indium",
-     "tier": "niche",
+     "main": "Indium",
      "aliases": [
       "In"
-     ]
+     ],
+     "p": 0.00055
     },
     {
-     "name": "Lanthanum",
-     "tier": "niche",
+     "main": "Lanthanum",
      "aliases": [
       "La"
-     ]
+     ],
+     "p": 0.00047
     },
     {
-     "name": "Cerium",
-     "tier": "niche",
+     "main": "Cerium",
      "aliases": [
       "Ce"
-     ]
+     ],
+     "p": 0.00041
     },
     {
-     "name": "Praseodymium",
-     "tier": "niche",
+     "main": "Praseodymium",
      "aliases": [
       "Pr"
-     ]
+     ],
+     "p": 0.00036
     },
     {
-     "name": "Promethium",
-     "tier": "niche",
+     "main": "Promethium",
      "aliases": [
       "Pm"
-     ]
+     ],
+     "p": 0.00031
     },
     {
-     "name": "Samarium",
-     "tier": "niche",
+     "main": "Samarium",
      "aliases": [
       "Sm"
-     ]
+     ],
+     "p": 0.00027
     },
     {
-     "name": "Europium",
-     "tier": "niche",
+     "main": "Europium",
      "aliases": [
       "Eu"
-     ]
+     ],
+     "p": 0.00024
     },
     {
-     "name": "Gadolinium",
-     "tier": "niche",
+     "main": "Gadolinium",
      "aliases": [
       "Gd"
-     ]
+     ],
+     "p": 0.00021
     },
     {
-     "name": "Terbium",
-     "tier": "niche",
+     "main": "Terbium",
      "aliases": [
       "Tb"
-     ]
+     ],
+     "p": 0.00018
     },
     {
-     "name": "Dysprosium",
-     "tier": "niche",
+     "main": "Dysprosium",
      "aliases": [
       "Dy"
-     ]
+     ],
+     "p": 0.00016
     },
     {
-     "name": "Holmium",
-     "tier": "niche",
+     "main": "Holmium",
      "aliases": [
       "Ho"
-     ]
+     ],
+     "p": 0.00014
     },
     {
-     "name": "Erbium",
-     "tier": "niche",
+     "main": "Erbium",
      "aliases": [
       "Er"
-     ]
+     ],
+     "p": 0.00012
     },
     {
-     "name": "Thulium",
-     "tier": "niche",
+     "main": "Thulium",
      "aliases": [
       "Tm"
-     ]
+     ],
+     "p": 0.0001
     },
     {
-     "name": "Ytterbium",
-     "tier": "niche",
+     "main": "Ytterbium",
      "aliases": [
       "Yb"
-     ]
+     ],
+     "p": 0.000089
     },
     {
-     "name": "Lutetium",
-     "tier": "niche",
+     "main": "Lutetium",
      "aliases": [
       "Lu"
-     ]
+     ],
+     "p": 0.000078
     },
     {
-     "name": "Hafnium",
-     "tier": "niche",
+     "main": "Hafnium",
      "aliases": [
       "Hf"
-     ]
+     ],
+     "p": 0.000068
     },
     {
-     "name": "Tantalum",
-     "tier": "niche",
+     "main": "Tantalum",
      "aliases": [
       "Ta"
-     ]
+     ],
+     "p": 0.000059
     },
     {
-     "name": "Rhenium",
-     "tier": "niche",
+     "main": "Rhenium",
      "aliases": [
       "Re"
-     ]
+     ],
+     "p": 0.000051
     },
     {
-     "name": "Thallium",
-     "tier": "niche",
+     "main": "Thallium",
      "aliases": [
       "Tl"
-     ]
+     ],
+     "p": 0.000045
     },
     {
-     "name": "Astatine",
-     "tier": "niche",
+     "main": "Astatine",
      "aliases": [
       "At"
-     ]
+     ],
+     "p": 0.000039
     },
     {
-     "name": "Actinium",
-     "tier": "niche",
+     "main": "Actinium",
      "aliases": [
       "Ac"
-     ]
+     ],
+     "p": 0.000034
     },
     {
-     "name": "Protactinium",
-     "tier": "niche",
+     "main": "Protactinium",
      "aliases": [
       "Pa"
-     ]
+     ],
+     "p": 0.000029
     },
     {
-     "name": "Neptunium",
-     "tier": "niche",
+     "main": "Neptunium",
      "aliases": [
       "Np"
-     ]
+     ],
+     "p": 0.000025
     },
     {
-     "name": "Curium",
-     "tier": "niche",
+     "main": "Curium",
      "aliases": [
       "Cm"
-     ]
+     ],
+     "p": 0.000022
     },
     {
-     "name": "Berkelium",
-     "tier": "niche",
+     "main": "Berkelium",
      "aliases": [
       "Bk"
-     ]
+     ],
+     "p": 0.000019
     },
     {
-     "name": "Californium",
-     "tier": "niche",
+     "main": "Californium",
      "aliases": [
       "Cf"
-     ]
+     ],
+     "p": 0.000017
     },
     {
-     "name": "Fermium",
-     "tier": "niche",
+     "main": "Fermium",
      "aliases": [
       "Fm"
-     ]
+     ],
+     "p": 0.000015
     },
     {
-     "name": "Mendelevium",
-     "tier": "niche",
+     "main": "Mendelevium",
      "aliases": [
       "Md"
-     ]
+     ],
+     "p": 0.000013
     },
     {
-     "name": "Nobelium",
-     "tier": "niche",
+     "main": "Nobelium",
      "aliases": [
       "No"
-     ]
+     ],
+     "p": 0.000011
     },
     {
-     "name": "Lawrencium",
-     "tier": "niche",
+     "main": "Lawrencium",
      "aliases": [
       "Lr"
-     ]
+     ],
+     "p": 0.0000096
     },
     {
-     "name": "Rutherfordium",
-     "tier": "niche",
+     "main": "Rutherfordium",
      "aliases": [
       "Rf"
-     ]
+     ],
+     "p": 0.0000084
     },
     {
-     "name": "Dubnium",
-     "tier": "niche",
+     "main": "Dubnium",
      "aliases": [
       "Db"
-     ]
+     ],
+     "p": 0.0000073
     },
     {
-     "name": "Seaborgium",
-     "tier": "niche",
+     "main": "Seaborgium",
      "aliases": [
       "Sg"
-     ]
+     ],
+     "p": 0.0000063
     },
     {
-     "name": "Bohrium",
-     "tier": "niche",
+     "main": "Bohrium",
      "aliases": [
       "Bh"
-     ]
+     ],
+     "p": 0.0000055
     },
     {
-     "name": "Hassium",
-     "tier": "niche",
+     "main": "Hassium",
      "aliases": [
       "Hs"
-     ]
+     ],
+     "p": 0.0000048
     },
     {
-     "name": "Meitnerium",
-     "tier": "niche",
+     "main": "Meitnerium",
      "aliases": [
       "Mt"
-     ]
+     ],
+     "p": 0.0000042
     },
     {
-     "name": "Darmstadtium",
-     "tier": "niche",
+     "main": "Darmstadtium",
      "aliases": [
       "Ds"
-     ]
+     ],
+     "p": 0.0000036
     },
     {
-     "name": "Roentgenium",
-     "tier": "niche",
+     "main": "Roentgenium",
      "aliases": [
       "Rg"
-     ]
+     ],
+     "p": 0.0000032
     },
     {
-     "name": "Copernicium",
-     "tier": "niche",
+     "main": "Copernicium",
      "aliases": [
       "Cn"
-     ]
+     ],
+     "p": 0.0000027
     },
     {
-     "name": "Nihonium",
-     "tier": "niche",
+     "main": "Nihonium",
      "aliases": [
       "Nh"
-     ]
+     ],
+     "p": 0.0000024
     },
     {
-     "name": "Flerovium",
-     "tier": "niche",
+     "main": "Flerovium",
      "aliases": [
       "Fl"
-     ]
+     ],
+     "p": 0.0000021
     },
     {
-     "name": "Moscovium",
-     "tier": "niche",
+     "main": "Moscovium",
      "aliases": [
       "Mc"
-     ]
+     ],
+     "p": 0.0000018
     },
     {
-     "name": "Livermorium",
-     "tier": "niche",
+     "main": "Livermorium",
      "aliases": [
       "Lv"
-     ]
+     ],
+     "p": 0.0000016
     },
     {
-     "name": "Tennessine",
-     "tier": "niche",
+     "main": "Tennessine",
      "aliases": [
       "Ts"
-     ]
+     ],
+     "p": 0.0000014
     },
     {
-     "name": "Oganesson",
-     "tier": "niche",
+     "main": "Oganesson",
      "aliases": [
       "Og"
-     ]
+     ],
+     "p": 0.0000012
     }
    ]
   },
@@ -841,117 +841,117 @@
    "topic": "Atomic Structure",
    "answers": [
     {
-     "name": "Proton",
-     "tier": "broad",
+     "main": "Proton",
      "aliases": [
       "protons"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Neutron",
-     "tier": "broad",
+     "main": "Neutron",
      "aliases": [
       "neutrons"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Electron",
-     "tier": "broad",
+     "main": "Electron",
      "aliases": [
       "electrons"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Nucleus",
-     "tier": "broad"
+     "main": "Nucleus",
+     "p": 0.13
     },
     {
-     "name": "Electron cloud",
-     "tier": "medium"
+     "main": "Electron cloud",
+     "p": 0.048
     },
     {
-     "name": "Orbital",
-     "tier": "medium",
+     "main": "Orbital",
      "aliases": [
       "orbitals"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Energy level",
-     "tier": "medium",
+     "main": "Energy level",
      "aliases": [
       "shell"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Valence electron",
-     "tier": "medium",
+     "main": "Valence electron",
      "aliases": [
       "valence electrons"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Quark",
-     "tier": "medium",
+     "main": "Quark",
      "aliases": [
       "quarks"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Positron",
-     "tier": "niche"
+     "main": "Positron",
+     "p": 0.0024
     },
     {
-     "name": "Neutrino",
-     "tier": "niche"
+     "main": "Neutrino",
+     "p": 0.0021
     },
     {
-     "name": "Up quark",
-     "tier": "niche"
+     "main": "Up quark",
+     "p": 0.0018
     },
     {
-     "name": "Down quark",
-     "tier": "niche"
+     "main": "Down quark",
+     "p": 0.0016
     },
     {
-     "name": "Gluon",
-     "tier": "niche"
+     "main": "Gluon",
+     "p": 0.0014
     },
     {
-     "name": "Nucleon",
-     "tier": "niche"
+     "main": "Nucleon",
+     "p": 0.0012
     },
     {
-     "name": "Photon",
-     "tier": "niche"
+     "main": "Photon",
+     "p": 0.001
     },
     {
-     "name": "Subshell",
-     "tier": "niche"
+     "main": "Subshell",
+     "p": 0.0009
     },
     {
-     "name": "s orbital",
-     "tier": "niche"
+     "main": "s orbital",
+     "p": 0.00078
     },
     {
-     "name": "p orbital",
-     "tier": "niche"
+     "main": "p orbital",
+     "p": 0.00068
     },
     {
-     "name": "d orbital",
-     "tier": "niche"
+     "main": "d orbital",
+     "p": 0.00059
     },
     {
-     "name": "f orbital",
-     "tier": "niche"
+     "main": "f orbital",
+     "p": 0.00052
     },
     {
-     "name": "Muon",
-     "tier": "niche"
+     "main": "Muon",
+     "p": 0.00045
     },
     {
-     "name": "Alpha particle",
-     "tier": "niche"
+     "main": "Alpha particle",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -965,145 +965,145 @@
    "topic": "Atomic Structure",
    "answers": [
     {
-     "name": "John Dalton",
-     "tier": "broad",
+     "main": "John Dalton",
      "aliases": [
       "Dalton"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "J.J. Thomson",
-     "tier": "broad",
+     "main": "J.J. Thomson",
      "aliases": [
       "Thomson"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Ernest Rutherford",
-     "tier": "broad",
+     "main": "Ernest Rutherford",
      "aliases": [
       "Rutherford"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Niels Bohr",
-     "tier": "broad",
+     "main": "Niels Bohr",
      "aliases": [
       "Bohr"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Democritus",
-     "tier": "medium"
+     "main": "Democritus",
+     "p": 0.048
     },
     {
-     "name": "Erwin Schrödinger",
-     "tier": "medium",
+     "main": "Erwin Schrödinger",
      "aliases": [
       "Schrodinger"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "James Chadwick",
-     "tier": "medium",
+     "main": "James Chadwick",
      "aliases": [
       "Chadwick"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Robert Millikan",
-     "tier": "medium",
+     "main": "Robert Millikan",
      "aliases": [
       "Millikan"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Dmitri Mendeleev",
-     "tier": "medium",
+     "main": "Dmitri Mendeleev",
      "aliases": [
       "Mendeleev"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Werner Heisenberg",
-     "tier": "niche",
+     "main": "Werner Heisenberg",
      "aliases": [
       "Heisenberg"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Louis de Broglie",
-     "tier": "niche",
+     "main": "Louis de Broglie",
      "aliases": [
       "de Broglie"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Max Planck",
-     "tier": "niche",
+     "main": "Max Planck",
      "aliases": [
       "Planck"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Wolfgang Pauli",
-     "tier": "niche",
+     "main": "Wolfgang Pauli",
      "aliases": [
       "Pauli"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Henry Moseley",
-     "tier": "niche",
+     "main": "Henry Moseley",
      "aliases": [
       "Moseley"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Antoine Lavoisier",
-     "tier": "niche",
+     "main": "Antoine Lavoisier",
      "aliases": [
       "Lavoisier"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Joseph Proust",
-     "tier": "niche",
+     "main": "Joseph Proust",
      "aliases": [
       "Proust"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Marie Curie",
-     "tier": "niche",
+     "main": "Marie Curie",
      "aliases": [
       "Curie"
-     ]
+     ],
+     "p": 0.0009
     },
     {
-     "name": "Hans Geiger",
-     "tier": "niche",
+     "main": "Hans Geiger",
      "aliases": [
       "Geiger"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Friedrich Hund",
-     "tier": "niche",
+     "main": "Friedrich Hund",
      "aliases": [
       "Hund"
-     ]
+     ],
+     "p": 0.00068
     },
     {
-     "name": "Amedeo Avogadro",
-     "tier": "niche",
+     "main": "Amedeo Avogadro",
      "aliases": [
       "Avogadro"
-     ]
+     ],
+     "p": 0.00059
     },
     {
-     "name": "Leucippus",
-     "tier": "niche"
+     "main": "Leucippus",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -1117,109 +1117,109 @@
    "topic": "Periodic Table",
    "answers": [
     {
-     "name": "Noble gases",
-     "tier": "broad"
+     "main": "Noble gases",
+     "p": 0.18
     },
     {
-     "name": "Alkali metals",
-     "tier": "broad"
+     "main": "Alkali metals",
+     "p": 0.15
     },
     {
-     "name": "Halogens",
-     "tier": "broad"
+     "main": "Halogens",
+     "p": 0.13
     },
     {
-     "name": "Metals",
-     "tier": "broad"
+     "main": "Metals",
+     "p": 0.11
     },
     {
-     "name": "Nonmetals",
-     "tier": "broad"
+     "main": "Nonmetals",
+     "p": 0.096
     },
     {
-     "name": "Alkaline earth metals",
-     "tier": "medium"
+     "main": "Alkaline earth metals",
+     "p": 0.042
     },
     {
-     "name": "Transition metals",
-     "tier": "medium"
+     "main": "Transition metals",
+     "p": 0.038
     },
     {
-     "name": "Metalloids",
-     "tier": "medium"
+     "main": "Metalloids",
+     "p": 0.034
     },
     {
-     "name": "Lanthanides",
-     "tier": "medium"
+     "main": "Lanthanides",
+     "p": 0.03
     },
     {
-     "name": "Actinides",
-     "tier": "medium"
+     "main": "Actinides",
+     "p": 0.027
     },
     {
-     "name": "Chalcogens",
-     "tier": "niche",
+     "main": "Chalcogens",
      "aliases": [
       "oxygen family"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Pnictogens",
-     "tier": "niche",
+     "main": "Pnictogens",
      "aliases": [
       "nitrogen family"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Carbon group",
-     "tier": "niche",
+     "main": "Carbon group",
      "aliases": [
       "tetrels"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Boron group",
-     "tier": "niche",
+     "main": "Boron group",
      "aliases": [
       "triels"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Rare earth elements",
-     "tier": "niche",
+     "main": "Rare earth elements",
      "aliases": [
       "rare earth metals"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Post-transition metals",
-     "tier": "niche"
+     "main": "Post-transition metals",
+     "p": 0.0011
     },
     {
-     "name": "Platinum group metals",
-     "tier": "niche",
+     "main": "Platinum group metals",
      "aliases": [
       "platinum group"
-     ]
+     ],
+     "p": 0.00092
     },
     {
-     "name": "Coinage metals",
-     "tier": "niche"
+     "main": "Coinage metals",
+     "p": 0.0008
     },
     {
-     "name": "Inner transition metals",
-     "tier": "niche"
+     "main": "Inner transition metals",
+     "p": 0.00069
     },
     {
-     "name": "Main group elements",
-     "tier": "niche",
+     "main": "Main group elements",
      "aliases": [
       "representative elements"
-     ]
+     ],
+     "p": 0.0006
     },
     {
-     "name": "Transuranium elements",
-     "tier": "niche"
+     "main": "Transuranium elements",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -1233,83 +1233,83 @@
    "topic": "Periodic Table",
    "answers": [
     {
-     "name": "Atomic radius",
-     "tier": "broad"
+     "main": "Atomic radius",
+     "p": 0.2
     },
     {
-     "name": "Electronegativity",
-     "tier": "broad"
+     "main": "Electronegativity",
+     "p": 0.17
     },
     {
-     "name": "Ionization energy",
-     "tier": "broad"
+     "main": "Ionization energy",
+     "p": 0.15
     },
     {
-     "name": "Reactivity",
-     "tier": "broad"
+     "main": "Reactivity",
+     "p": 0.13
     },
     {
-     "name": "Electron affinity",
-     "tier": "medium"
+     "main": "Electron affinity",
+     "p": 0.048
     },
     {
-     "name": "Metallic character",
-     "tier": "medium"
+     "main": "Metallic character",
+     "p": 0.043
     },
     {
-     "name": "Ionic radius",
-     "tier": "medium"
+     "main": "Ionic radius",
+     "p": 0.038
     },
     {
-     "name": "Effective nuclear charge",
-     "tier": "medium"
+     "main": "Effective nuclear charge",
+     "p": 0.034
     },
     {
-     "name": "Shielding",
-     "tier": "medium",
+     "main": "Shielding",
      "aliases": [
       "electron shielding"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Zeff",
-     "tier": "niche"
+     "main": "Zeff",
+     "p": 0.0024
     },
     {
-     "name": "Second ionization energy",
-     "tier": "niche"
+     "main": "Second ionization energy",
+     "p": 0.0021
     },
     {
-     "name": "Nonmetallic character",
-     "tier": "niche"
+     "main": "Nonmetallic character",
+     "p": 0.0018
     },
     {
-     "name": "Polarizability",
-     "tier": "niche"
+     "main": "Polarizability",
+     "p": 0.0016
     },
     {
-     "name": "Diagonal relationship",
-     "tier": "niche"
+     "main": "Diagonal relationship",
+     "p": 0.0014
     },
     {
-     "name": "Lanthanide contraction",
-     "tier": "niche"
+     "main": "Lanthanide contraction",
+     "p": 0.0012
     },
     {
-     "name": "Coulomb's law",
-     "tier": "niche"
+     "main": "Coulomb's law",
+     "p": 0.001
     },
     {
-     "name": "Successive ionization energies",
-     "tier": "niche"
+     "main": "Successive ionization energies",
+     "p": 0.0009
     },
     {
-     "name": "Atomic volume",
-     "tier": "niche"
+     "main": "Atomic volume",
+     "p": 0.00078
     },
     {
-     "name": "Covalent radius",
-     "tier": "niche"
+     "main": "Covalent radius",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -1323,52 +1323,52 @@
    "topic": "Periodic Table",
    "answers": [
     {
-     "name": "Oxygen",
-     "tier": "broad"
+     "main": "Oxygen",
+     "p": 0.21
     },
     {
-     "name": "Nitrogen",
-     "tier": "broad"
+     "main": "Nitrogen",
+     "p": 0.18
     },
     {
-     "name": "Hydrogen",
-     "tier": "broad"
+     "main": "Hydrogen",
+     "p": 0.15
     },
     {
-     "name": "Helium",
-     "tier": "broad"
+     "main": "Helium",
+     "p": 0.13
     },
     {
-     "name": "Neon",
-     "tier": "medium"
+     "main": "Neon",
+     "p": 0.05
     },
     {
-     "name": "Argon",
-     "tier": "medium"
+     "main": "Argon",
+     "p": 0.044
     },
     {
-     "name": "Chlorine",
-     "tier": "medium"
+     "main": "Chlorine",
+     "p": 0.04
     },
     {
-     "name": "Fluorine",
-     "tier": "medium"
+     "main": "Fluorine",
+     "p": 0.035
     },
     {
-     "name": "Krypton",
-     "tier": "niche"
+     "main": "Krypton",
+     "p": 0.0025
     },
     {
-     "name": "Xenon",
-     "tier": "niche"
+     "main": "Xenon",
+     "p": 0.0022
     },
     {
-     "name": "Radon",
-     "tier": "niche"
+     "main": "Radon",
+     "p": 0.0019
     },
     {
-     "name": "Oganesson",
-     "tier": "niche"
+     "main": "Oganesson",
+     "p": 0.0016
     }
    ],
    "decoys": [
@@ -1384,133 +1384,133 @@
    "topic": "Chemical Bonding",
    "answers": [
     {
-     "name": "Hydroxide",
-     "tier": "broad",
+     "main": "Hydroxide",
      "aliases": [
       "OH-"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Sulfate",
-     "tier": "broad",
+     "main": "Sulfate",
      "aliases": [
       "SO4"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Nitrate",
-     "tier": "broad",
+     "main": "Nitrate",
      "aliases": [
       "NO3"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Carbonate",
-     "tier": "broad",
+     "main": "Carbonate",
      "aliases": [
       "CO3"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Ammonium",
-     "tier": "broad",
+     "main": "Ammonium",
      "aliases": [
       "NH4"
-     ]
+     ],
+     "p": 0.094
     },
     {
-     "name": "Phosphate",
-     "tier": "medium",
+     "main": "Phosphate",
      "aliases": [
       "PO4"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Bicarbonate",
-     "tier": "medium",
+     "main": "Bicarbonate",
      "aliases": [
       "hydrogen carbonate",
       "HCO3"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Acetate",
-     "tier": "medium"
+     "main": "Acetate",
+     "p": 0.033
     },
     {
-     "name": "Nitrite",
-     "tier": "medium"
+     "main": "Nitrite",
+     "p": 0.029
     },
     {
-     "name": "Sulfite",
-     "tier": "medium"
+     "main": "Sulfite",
+     "p": 0.026
     },
     {
-     "name": "Cyanide",
-     "tier": "medium"
+     "main": "Cyanide",
+     "p": 0.023
     },
     {
-     "name": "Permanganate",
-     "tier": "niche"
+     "main": "Permanganate",
+     "p": 0.0021
     },
     {
-     "name": "Dichromate",
-     "tier": "niche"
+     "main": "Dichromate",
+     "p": 0.0018
     },
     {
-     "name": "Chromate",
-     "tier": "niche"
+     "main": "Chromate",
+     "p": 0.0016
     },
     {
-     "name": "Perchlorate",
-     "tier": "niche"
+     "main": "Perchlorate",
+     "p": 0.0014
     },
     {
-     "name": "Chlorate",
-     "tier": "niche"
+     "main": "Chlorate",
+     "p": 0.0012
     },
     {
-     "name": "Chlorite",
-     "tier": "niche"
+     "main": "Chlorite",
+     "p": 0.001
     },
     {
-     "name": "Hypochlorite",
-     "tier": "niche"
+     "main": "Hypochlorite",
+     "p": 0.00089
     },
     {
-     "name": "Oxalate",
-     "tier": "niche"
+     "main": "Oxalate",
+     "p": 0.00078
     },
     {
-     "name": "Thiosulfate",
-     "tier": "niche"
+     "main": "Thiosulfate",
+     "p": 0.00067
     },
     {
-     "name": "Peroxide",
-     "tier": "niche"
+     "main": "Peroxide",
+     "p": 0.00059
     },
     {
-     "name": "Hydronium",
-     "tier": "niche"
+     "main": "Hydronium",
+     "p": 0.00051
     },
     {
-     "name": "Hydrogen sulfate",
-     "tier": "niche",
+     "main": "Hydrogen sulfate",
      "aliases": [
       "bisulfate"
-     ]
+     ],
+     "p": 0.00044
     },
     {
-     "name": "Dihydrogen phosphate",
-     "tier": "niche"
+     "main": "Dihydrogen phosphate",
+     "p": 0.00039
     },
     {
-     "name": "Thiocyanate",
-     "tier": "niche"
+     "main": "Thiocyanate",
+     "p": 0.00034
     },
     {
-     "name": "Silicate",
-     "tier": "niche"
+     "main": "Silicate",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1524,126 +1524,126 @@
    "topic": "Chemical Bonding",
    "answers": [
     {
-     "name": "Ionic bond",
-     "tier": "broad",
+     "main": "Ionic bond",
      "aliases": [
       "ionic"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Covalent bond",
-     "tier": "broad",
+     "main": "Covalent bond",
      "aliases": [
       "covalent"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Hydrogen bond",
-     "tier": "broad",
+     "main": "Hydrogen bond",
      "aliases": [
       "hydrogen bonding"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Metallic bond",
-     "tier": "broad",
+     "main": "Metallic bond",
      "aliases": [
       "metallic"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Polar covalent bond",
-     "tier": "medium",
+     "main": "Polar covalent bond",
      "aliases": [
       "polar covalent"
-     ]
+     ],
+     "p": 0.045
     },
     {
-     "name": "Nonpolar covalent bond",
-     "tier": "medium",
+     "main": "Nonpolar covalent bond",
      "aliases": [
       "nonpolar covalent"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "London dispersion forces",
-     "tier": "medium",
+     "main": "London dispersion forces",
      "aliases": [
       "dispersion forces",
       "London forces"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Dipole-dipole forces",
-     "tier": "medium",
+     "main": "Dipole-dipole forces",
      "aliases": [
       "dipole dipole"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Van der Waals forces",
-     "tier": "medium",
+     "main": "Van der Waals forces",
      "aliases": [
       "van der Waals"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Double bond",
-     "tier": "medium"
+     "main": "Double bond",
+     "p": 0.025
     },
     {
-     "name": "Triple bond",
-     "tier": "medium"
+     "main": "Triple bond",
+     "p": 0.022
     },
     {
-     "name": "Coordinate covalent bond",
-     "tier": "niche",
+     "main": "Coordinate covalent bond",
      "aliases": [
       "dative bond"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Ion-dipole forces",
-     "tier": "niche",
+     "main": "Ion-dipole forces",
      "aliases": [
       "ion dipole"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Sigma bond",
-     "tier": "niche"
+     "main": "Sigma bond",
+     "p": 0.0017
     },
     {
-     "name": "Pi bond",
-     "tier": "niche"
+     "main": "Pi bond",
+     "p": 0.0015
     },
     {
-     "name": "Single bond",
-     "tier": "niche"
+     "main": "Single bond",
+     "p": 0.0013
     },
     {
-     "name": "Resonance",
-     "tier": "niche"
+     "main": "Resonance",
+     "p": 0.0011
     },
     {
-     "name": "Delocalized electrons",
-     "tier": "niche"
+     "main": "Delocalized electrons",
+     "p": 0.00098
     },
     {
-     "name": "Network covalent",
-     "tier": "niche"
+     "main": "Network covalent",
+     "p": 0.00085
     },
     {
-     "name": "Induced dipole",
-     "tier": "niche"
+     "main": "Induced dipole",
+     "p": 0.00074
     },
     {
-     "name": "Banana bond",
-     "tier": "niche"
+     "main": "Banana bond",
+     "p": 0.00064
     },
     {
-     "name": "Hydrophobic interaction",
-     "tier": "niche"
+     "main": "Hydrophobic interaction",
+     "p": 0.00056
     }
    ],
    "decoys": [
@@ -1657,64 +1657,64 @@
    "topic": "Chemical Bonding",
    "answers": [
     {
-     "name": "Linear",
-     "tier": "broad"
+     "main": "Linear",
+     "p": 0.24
     },
     {
-     "name": "Bent",
-     "tier": "broad"
+     "main": "Bent",
+     "p": 0.21
     },
     {
-     "name": "Tetrahedral",
-     "tier": "broad"
+     "main": "Tetrahedral",
+     "p": 0.18
     },
     {
-     "name": "Trigonal planar",
-     "tier": "medium"
+     "main": "Trigonal planar",
+     "p": 0.059
     },
     {
-     "name": "Trigonal pyramidal",
-     "tier": "medium"
+     "main": "Trigonal pyramidal",
+     "p": 0.052
     },
     {
-     "name": "Octahedral",
-     "tier": "medium"
+     "main": "Octahedral",
+     "p": 0.047
     },
     {
-     "name": "Trigonal bipyramidal",
-     "tier": "medium"
+     "main": "Trigonal bipyramidal",
+     "p": 0.041
     },
     {
-     "name": "Seesaw",
-     "tier": "niche"
+     "main": "Seesaw",
+     "p": 0.0029
     },
     {
-     "name": "T-shaped",
-     "tier": "niche"
+     "main": "T-shaped",
+     "p": 0.0026
     },
     {
-     "name": "Square planar",
-     "tier": "niche"
+     "main": "Square planar",
+     "p": 0.0022
     },
     {
-     "name": "Square pyramidal",
-     "tier": "niche"
+     "main": "Square pyramidal",
+     "p": 0.0019
     },
     {
-     "name": "Pentagonal bipyramidal",
-     "tier": "niche"
+     "main": "Pentagonal bipyramidal",
+     "p": 0.0017
     },
     {
-     "name": "Bent 120",
-     "tier": "niche"
+     "main": "Bent 120",
+     "p": 0.0015
     },
     {
-     "name": "Bent 109.5",
-     "tier": "niche"
+     "main": "Bent 109.5",
+     "p": 0.0013
     },
     {
-     "name": "Square antiprismatic",
-     "tier": "niche"
+     "main": "Square antiprismatic",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -1728,105 +1728,105 @@
    "topic": "Chemical Bonding",
    "answers": [
     {
-     "name": "Lewis structure",
-     "tier": "broad",
+     "main": "Lewis structure",
      "aliases": [
       "Lewis dot structure"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Octet rule",
-     "tier": "broad"
+     "main": "Octet rule",
+     "p": 0.17
     },
     {
-     "name": "Lone pair",
-     "tier": "broad",
+     "main": "Lone pair",
      "aliases": [
       "lone pairs"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Valence electrons",
-     "tier": "broad"
+     "main": "Valence electrons",
+     "p": 0.12
     },
     {
-     "name": "sp",
-     "tier": "medium"
+     "main": "sp",
+     "p": 0.046
     },
     {
-     "name": "sp2",
-     "tier": "medium"
+     "main": "sp2",
+     "p": 0.041
     },
     {
-     "name": "sp3",
-     "tier": "medium"
+     "main": "sp3",
+     "p": 0.037
     },
     {
-     "name": "Bond angle",
-     "tier": "medium"
+     "main": "Bond angle",
+     "p": 0.033
     },
     {
-     "name": "Formal charge",
-     "tier": "medium"
+     "main": "Formal charge",
+     "p": 0.029
     },
     {
-     "name": "Resonance structure",
-     "tier": "medium",
+     "main": "Resonance structure",
      "aliases": [
       "resonance"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "sp3d",
-     "tier": "niche"
+     "main": "sp3d",
+     "p": 0.0023
     },
     {
-     "name": "sp3d2",
-     "tier": "niche"
+     "main": "sp3d2",
+     "p": 0.002
     },
     {
-     "name": "Expanded octet",
-     "tier": "niche"
+     "main": "Expanded octet",
+     "p": 0.0018
     },
     {
-     "name": "Molecular orbital theory",
-     "tier": "niche"
+     "main": "Molecular orbital theory",
+     "p": 0.0015
     },
     {
-     "name": "Bond order",
-     "tier": "niche"
+     "main": "Bond order",
+     "p": 0.0013
     },
     {
-     "name": "Sigma bond",
-     "tier": "niche"
+     "main": "Sigma bond",
+     "p": 0.0012
     },
     {
-     "name": "Pi bond",
-     "tier": "niche"
+     "main": "Pi bond",
+     "p": 0.001
     },
     {
-     "name": "Electron domain",
-     "tier": "niche"
+     "main": "Electron domain",
+     "p": 0.00087
     },
     {
-     "name": "Duet rule",
-     "tier": "niche"
+     "main": "Duet rule",
+     "p": 0.00076
     },
     {
-     "name": "Incomplete octet",
-     "tier": "niche"
+     "main": "Incomplete octet",
+     "p": 0.00066
     },
     {
-     "name": "Antibonding orbital",
-     "tier": "niche"
+     "main": "Antibonding orbital",
+     "p": 0.00057
     },
     {
-     "name": "Paramagnetism",
-     "tier": "niche"
+     "main": "Paramagnetism",
+     "p": 0.0005
     },
     {
-     "name": "Diamagnetism",
-     "tier": "niche"
+     "main": "Diamagnetism",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -1840,133 +1840,133 @@
    "topic": "Chemical Bonding",
    "answers": [
     {
-     "name": "Water",
-     "tier": "broad",
+     "main": "Water",
      "aliases": [
       "H2O"
-     ]
+     ],
+     "p": 0.23
     },
     {
-     "name": "Ammonia",
-     "tier": "broad",
+     "main": "Ammonia",
      "aliases": [
       "NH3"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Hydrogen chloride",
-     "tier": "broad",
+     "main": "Hydrogen chloride",
      "aliases": [
       "HCl",
       "hydrochloric acid"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Hydrogen fluoride",
-     "tier": "medium",
+     "main": "Hydrogen fluoride",
      "aliases": [
       "HF"
-     ]
+     ],
+     "p": 0.054
     },
     {
-     "name": "Sulfur dioxide",
-     "tier": "medium",
+     "main": "Sulfur dioxide",
      "aliases": [
       "SO2"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Methanol",
-     "tier": "medium"
+     "main": "Methanol",
+     "p": 0.043
     },
     {
-     "name": "Ethanol",
-     "tier": "medium"
+     "main": "Ethanol",
+     "p": 0.038
     },
     {
-     "name": "Hydrogen sulfide",
-     "tier": "medium",
+     "main": "Hydrogen sulfide",
      "aliases": [
       "H2S"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Chloroform",
-     "tier": "medium",
+     "main": "Chloroform",
      "aliases": [
       "CHCl3"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Phosphorus trichloride",
-     "tier": "niche",
+     "main": "Phosphorus trichloride",
      "aliases": [
       "PCl3"
-     ]
+     ],
+     "p": 0.0027
     },
     {
-     "name": "Formaldehyde",
-     "tier": "niche"
+     "main": "Formaldehyde",
+     "p": 0.0024
     },
     {
-     "name": "Acetone",
-     "tier": "niche"
+     "main": "Acetone",
+     "p": 0.002
     },
     {
-     "name": "Dichloromethane",
-     "tier": "niche",
+     "main": "Dichloromethane",
      "aliases": [
       "methylene chloride"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Nitrogen dioxide",
-     "tier": "niche",
+     "main": "Nitrogen dioxide",
      "aliases": [
       "NO2"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Ozone",
-     "tier": "niche",
+     "main": "Ozone",
      "aliases": [
       "O3"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Carbon monoxide",
-     "tier": "niche",
+     "main": "Carbon monoxide",
      "aliases": [
       "CO"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Sulfur tetrafluoride",
-     "tier": "niche",
+     "main": "Sulfur tetrafluoride",
      "aliases": [
       "SF4"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Chlorine trifluoride",
-     "tier": "niche",
+     "main": "Chlorine trifluoride",
      "aliases": [
       "ClF3"
-     ]
+     ],
+     "p": 0.00089
     },
     {
-     "name": "Hydrogen cyanide",
-     "tier": "niche",
+     "main": "Hydrogen cyanide",
      "aliases": [
       "HCN"
-     ]
+     ],
+     "p": 0.00077
     },
     {
-     "name": "Phosphine",
-     "tier": "niche",
+     "main": "Phosphine",
      "aliases": [
       "PH3"
-     ]
+     ],
+     "p": 0.00067
     }
    ],
    "decoys": [
@@ -1981,116 +1981,116 @@
    "topic": "Chemical Reactions",
    "answers": [
     {
-     "name": "Synthesis",
-     "tier": "broad",
+     "main": "Synthesis",
      "aliases": [
       "combination"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Decomposition",
-     "tier": "broad"
+     "main": "Decomposition",
+     "p": 0.15
     },
     {
-     "name": "Combustion",
-     "tier": "broad"
+     "main": "Combustion",
+     "p": 0.13
     },
     {
-     "name": "Single replacement",
-     "tier": "broad",
+     "main": "Single replacement",
      "aliases": [
       "single displacement"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Double replacement",
-     "tier": "broad",
+     "main": "Double replacement",
      "aliases": [
       "double displacement"
-     ]
+     ],
+     "p": 0.096
     },
     {
-     "name": "Acid-base reaction",
-     "tier": "medium",
+     "main": "Acid-base reaction",
      "aliases": [
       "neutralization"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Redox",
-     "tier": "medium",
+     "main": "Redox",
      "aliases": [
       "oxidation-reduction"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Precipitation",
-     "tier": "medium"
+     "main": "Precipitation",
+     "p": 0.034
     },
     {
-     "name": "Exothermic reaction",
-     "tier": "medium",
+     "main": "Exothermic reaction",
      "aliases": [
       "exothermic"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Endothermic reaction",
-     "tier": "medium",
+     "main": "Endothermic reaction",
      "aliases": [
       "endothermic"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Disproportionation",
-     "tier": "niche"
+     "main": "Disproportionation",
+     "p": 0.0021
     },
     {
-     "name": "Hydrolysis",
-     "tier": "niche"
+     "main": "Hydrolysis",
+     "p": 0.0018
     },
     {
-     "name": "Condensation reaction",
-     "tier": "niche",
+     "main": "Condensation reaction",
      "aliases": [
       "dehydration synthesis"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Polymerization",
-     "tier": "niche"
+     "main": "Polymerization",
+     "p": 0.0014
     },
     {
-     "name": "Esterification",
-     "tier": "niche"
+     "main": "Esterification",
+     "p": 0.0012
     },
     {
-     "name": "Saponification",
-     "tier": "niche"
+     "main": "Saponification",
+     "p": 0.0011
     },
     {
-     "name": "Substitution reaction",
-     "tier": "niche"
+     "main": "Substitution reaction",
+     "p": 0.00092
     },
     {
-     "name": "Addition reaction",
-     "tier": "niche"
+     "main": "Addition reaction",
+     "p": 0.0008
     },
     {
-     "name": "Elimination reaction",
-     "tier": "niche"
+     "main": "Elimination reaction",
+     "p": 0.00069
     },
     {
-     "name": "Fermentation",
-     "tier": "niche"
+     "main": "Fermentation",
+     "p": 0.0006
     },
     {
-     "name": "Complexation",
-     "tier": "niche"
+     "main": "Complexation",
+     "p": 0.00053
     },
     {
-     "name": "Comproportionation",
-     "tier": "niche"
+     "main": "Comproportionation",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -2104,84 +2104,84 @@
    "topic": "Chemical Reactions",
    "answers": [
     {
-     "name": "Color change",
-     "tier": "broad"
+     "main": "Color change",
+     "p": 0.21
     },
     {
-     "name": "Gas produced",
-     "tier": "broad",
+     "main": "Gas produced",
      "aliases": [
       "bubbles",
       "gas"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Temperature change",
-     "tier": "broad",
+     "main": "Temperature change",
      "aliases": [
       "heat"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Light",
-     "tier": "broad",
+     "main": "Light",
      "aliases": [
       "light given off"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Precipitate",
-     "tier": "medium",
+     "main": "Precipitate",
      "aliases": [
       "precipitate forms"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Odor",
-     "tier": "medium",
+     "main": "Odor",
      "aliases": [
       "smell"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Fizzing",
-     "tier": "medium"
+     "main": "Fizzing",
+     "p": 0.039
     },
     {
-     "name": "Energy change",
-     "tier": "medium"
+     "main": "Energy change",
+     "p": 0.035
     },
     {
-     "name": "Sound",
-     "tier": "niche"
+     "main": "Sound",
+     "p": 0.0025
     },
     {
-     "name": "Change in pH",
-     "tier": "niche"
+     "main": "Change in pH",
+     "p": 0.0022
     },
     {
-     "name": "Change in conductivity",
-     "tier": "niche"
+     "main": "Change in conductivity",
+     "p": 0.0019
     },
     {
-     "name": "Smoke",
-     "tier": "niche"
+     "main": "Smoke",
+     "p": 0.0016
     },
     {
-     "name": "Flame",
-     "tier": "niche"
+     "main": "Flame",
+     "p": 0.0014
     },
     {
-     "name": "Spark",
-     "tier": "niche"
+     "main": "Spark",
+     "p": 0.0012
     },
     {
-     "name": "Effervescence",
-     "tier": "niche"
+     "main": "Effervescence",
+     "p": 0.0011
     },
     {
-     "name": "Irreversibility",
-     "tier": "niche"
+     "main": "Irreversibility",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -2195,140 +2195,140 @@
    "topic": "Chemical Reactions",
    "answers": [
     {
-     "name": "Water",
-     "tier": "broad",
+     "main": "Water",
      "aliases": [
       "H2O"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Table salt",
-     "tier": "broad",
+     "main": "Table salt",
      "aliases": [
       "salt",
       "sodium chloride",
       "NaCl"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Baking soda",
-     "tier": "broad",
+     "main": "Baking soda",
      "aliases": [
       "sodium bicarbonate"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Vinegar",
-     "tier": "broad",
+     "main": "Vinegar",
      "aliases": [
       "acetic acid"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Sugar",
-     "tier": "broad",
+     "main": "Sugar",
      "aliases": [
       "sucrose"
-     ]
+     ],
+     "p": 0.096
     },
     {
-     "name": "Bleach",
-     "tier": "medium",
+     "main": "Bleach",
      "aliases": [
       "sodium hypochlorite"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Ammonia",
-     "tier": "medium"
+     "main": "Ammonia",
+     "p": 0.038
     },
     {
-     "name": "Hydrogen peroxide",
-     "tier": "medium",
+     "main": "Hydrogen peroxide",
      "aliases": [
       "H2O2"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Rubbing alcohol",
-     "tier": "medium",
+     "main": "Rubbing alcohol",
      "aliases": [
       "isopropyl alcohol"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Lye",
-     "tier": "medium",
+     "main": "Lye",
      "aliases": [
       "sodium hydroxide",
       "NaOH"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Epsom salt",
-     "tier": "niche",
+     "main": "Epsom salt",
      "aliases": [
       "magnesium sulfate"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Borax",
-     "tier": "niche"
+     "main": "Borax",
+     "p": 0.0018
     },
     {
-     "name": "Citric acid",
-     "tier": "niche"
+     "main": "Citric acid",
+     "p": 0.0016
     },
     {
-     "name": "Cream of tartar",
-     "tier": "niche",
+     "main": "Cream of tartar",
      "aliases": [
       "potassium bitartrate"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Washing soda",
-     "tier": "niche",
+     "main": "Washing soda",
      "aliases": [
       "sodium carbonate"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Calcium carbonate",
-     "tier": "niche",
+     "main": "Calcium carbonate",
      "aliases": [
       "chalk"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Muriatic acid",
-     "tier": "niche",
+     "main": "Muriatic acid",
      "aliases": [
       "hydrochloric acid"
-     ]
+     ],
+     "p": 0.00092
     },
     {
-     "name": "Acetone",
-     "tier": "niche"
+     "main": "Acetone",
+     "p": 0.0008
     },
     {
-     "name": "Ethylene glycol",
-     "tier": "niche",
+     "main": "Ethylene glycol",
      "aliases": [
       "antifreeze"
-     ]
+     ],
+     "p": 0.00069
     },
     {
-     "name": "Sodium fluoride",
-     "tier": "niche"
+     "main": "Sodium fluoride",
+     "p": 0.0006
     },
     {
-     "name": "Calcium hypochlorite",
-     "tier": "niche"
+     "main": "Calcium hypochlorite",
+     "p": 0.00053
     },
     {
-     "name": "Trisodium phosphate",
-     "tier": "niche"
+     "main": "Trisodium phosphate",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -2342,104 +2342,104 @@
    "topic": "Stoichiometry",
    "answers": [
     {
-     "name": "Mole",
-     "tier": "broad",
+     "main": "Mole",
      "aliases": [
       "moles"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Molar mass",
-     "tier": "broad"
+     "main": "Molar mass",
+     "p": 0.16
     },
     {
-     "name": "Mass",
-     "tier": "broad"
+     "main": "Mass",
+     "p": 0.14
     },
     {
-     "name": "Grams",
-     "tier": "broad"
+     "main": "Grams",
+     "p": 0.12
     },
     {
-     "name": "Avogadro's number",
-     "tier": "medium"
+     "main": "Avogadro's number",
+     "p": 0.045
     },
     {
-     "name": "Limiting reactant",
-     "tier": "medium",
+     "main": "Limiting reactant",
      "aliases": [
       "limiting reagent"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Excess reactant",
-     "tier": "medium"
+     "main": "Excess reactant",
+     "p": 0.036
     },
     {
-     "name": "Percent yield",
-     "tier": "medium"
+     "main": "Percent yield",
+     "p": 0.032
     },
     {
-     "name": "Theoretical yield",
-     "tier": "medium"
+     "main": "Theoretical yield",
+     "p": 0.028
     },
     {
-     "name": "Coefficient",
-     "tier": "medium",
+     "main": "Coefficient",
      "aliases": [
       "coefficients"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Mole ratio",
-     "tier": "medium"
+     "main": "Mole ratio",
+     "p": 0.022
     },
     {
-     "name": "Actual yield",
-     "tier": "niche"
+     "main": "Actual yield",
+     "p": 0.0023
     },
     {
-     "name": "Empirical formula",
-     "tier": "niche"
+     "main": "Empirical formula",
+     "p": 0.002
     },
     {
-     "name": "Molecular formula",
-     "tier": "niche"
+     "main": "Molecular formula",
+     "p": 0.0017
     },
     {
-     "name": "Percent composition",
-     "tier": "niche"
+     "main": "Percent composition",
+     "p": 0.0015
     },
     {
-     "name": "Molarity",
-     "tier": "niche"
+     "main": "Molarity",
+     "p": 0.0013
     },
     {
-     "name": "Formula mass",
-     "tier": "niche"
+     "main": "Formula mass",
+     "p": 0.0011
     },
     {
-     "name": "Atomic mass unit",
-     "tier": "niche",
+     "main": "Atomic mass unit",
      "aliases": [
       "amu"
-     ]
+     ],
+     "p": 0.00098
     },
     {
-     "name": "Molar volume",
-     "tier": "niche"
+     "main": "Molar volume",
+     "p": 0.00085
     },
     {
-     "name": "Dalton",
-     "tier": "niche"
+     "main": "Dalton",
+     "p": 0.00074
     },
     {
-     "name": "Representative particle",
-     "tier": "niche"
+     "main": "Representative particle",
+     "p": 0.00064
     },
     {
-     "name": "Stoichiometric ratio",
-     "tier": "niche"
+     "main": "Stoichiometric ratio",
+     "p": 0.00056
     }
    ],
    "decoys": [
@@ -2453,121 +2453,121 @@
    "topic": "Acids and Bases",
    "answers": [
     {
-     "name": "Hydrochloric acid",
-     "tier": "broad",
+     "main": "Hydrochloric acid",
      "aliases": [
       "HCl"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Sulfuric acid",
-     "tier": "broad",
+     "main": "Sulfuric acid",
      "aliases": [
       "H2SO4"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Citric acid",
-     "tier": "broad"
+     "main": "Citric acid",
+     "p": 0.14
     },
     {
-     "name": "Acetic acid",
-     "tier": "broad",
+     "main": "Acetic acid",
      "aliases": [
       "vinegar"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Nitric acid",
-     "tier": "medium",
+     "main": "Nitric acid",
      "aliases": [
       "HNO3"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Phosphoric acid",
-     "tier": "medium"
+     "main": "Phosphoric acid",
+     "p": 0.041
     },
     {
-     "name": "Carbonic acid",
-     "tier": "medium"
+     "main": "Carbonic acid",
+     "p": 0.037
     },
     {
-     "name": "Lactic acid",
-     "tier": "medium"
+     "main": "Lactic acid",
+     "p": 0.033
     },
     {
-     "name": "Hydrofluoric acid",
-     "tier": "medium",
+     "main": "Hydrofluoric acid",
      "aliases": [
       "HF"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Formic acid",
-     "tier": "medium"
+     "main": "Formic acid",
+     "p": 0.026
     },
     {
-     "name": "Perchloric acid",
-     "tier": "niche"
+     "main": "Perchloric acid",
+     "p": 0.0023
     },
     {
-     "name": "Hydrobromic acid",
-     "tier": "niche",
+     "main": "Hydrobromic acid",
      "aliases": [
       "HBr"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Hydroiodic acid",
-     "tier": "niche",
+     "main": "Hydroiodic acid",
      "aliases": [
       "HI"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Chloric acid",
-     "tier": "niche"
+     "main": "Chloric acid",
+     "p": 0.0015
     },
     {
-     "name": "Oxalic acid",
-     "tier": "niche"
+     "main": "Oxalic acid",
+     "p": 0.0013
     },
     {
-     "name": "Benzoic acid",
-     "tier": "niche"
+     "main": "Benzoic acid",
+     "p": 0.0012
     },
     {
-     "name": "Ascorbic acid",
-     "tier": "niche"
+     "main": "Ascorbic acid",
+     "p": 0.001
     },
     {
-     "name": "Hypochlorous acid",
-     "tier": "niche"
+     "main": "Hypochlorous acid",
+     "p": 0.00087
     },
     {
-     "name": "Boric acid",
-     "tier": "niche"
+     "main": "Boric acid",
+     "p": 0.00076
     },
     {
-     "name": "Nitrous acid",
-     "tier": "niche"
+     "main": "Nitrous acid",
+     "p": 0.00066
     },
     {
-     "name": "Sulfurous acid",
-     "tier": "niche"
+     "main": "Sulfurous acid",
+     "p": 0.00057
     },
     {
-     "name": "Hydrocyanic acid",
-     "tier": "niche"
+     "main": "Hydrocyanic acid",
+     "p": 0.0005
     },
     {
-     "name": "Tartaric acid",
-     "tier": "niche"
+     "main": "Tartaric acid",
+     "p": 0.00043
     },
     {
-     "name": "Malic acid",
-     "tier": "niche"
+     "main": "Malic acid",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -2581,105 +2581,105 @@
    "topic": "Acids and Bases",
    "answers": [
     {
-     "name": "Sodium hydroxide",
-     "tier": "broad",
+     "main": "Sodium hydroxide",
      "aliases": [
       "NaOH",
       "lye"
-     ]
+     ],
+     "p": 0.23
     },
     {
-     "name": "Ammonia",
-     "tier": "broad",
+     "main": "Ammonia",
      "aliases": [
       "NH3"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Baking soda",
-     "tier": "broad",
+     "main": "Baking soda",
      "aliases": [
       "sodium bicarbonate"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Potassium hydroxide",
-     "tier": "medium",
+     "main": "Potassium hydroxide",
      "aliases": [
       "KOH"
-     ]
+     ],
+     "p": 0.056
     },
     {
-     "name": "Calcium hydroxide",
-     "tier": "medium",
+     "main": "Calcium hydroxide",
      "aliases": [
       "slaked lime"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Magnesium hydroxide",
-     "tier": "medium",
+     "main": "Magnesium hydroxide",
      "aliases": [
       "milk of magnesia"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Bleach",
-     "tier": "medium"
+     "main": "Bleach",
+     "p": 0.04
     },
     {
-     "name": "Soap",
-     "tier": "medium"
+     "main": "Soap",
+     "p": 0.035
     },
     {
-     "name": "Lithium hydroxide",
-     "tier": "niche"
+     "main": "Lithium hydroxide",
+     "p": 0.0028
     },
     {
-     "name": "Barium hydroxide",
-     "tier": "niche"
+     "main": "Barium hydroxide",
+     "p": 0.0024
     },
     {
-     "name": "Strontium hydroxide",
-     "tier": "niche"
+     "main": "Strontium hydroxide",
+     "p": 0.0021
     },
     {
-     "name": "Cesium hydroxide",
-     "tier": "niche"
+     "main": "Cesium hydroxide",
+     "p": 0.0018
     },
     {
-     "name": "Calcium oxide",
-     "tier": "niche",
+     "main": "Calcium oxide",
      "aliases": [
       "quicklime"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Sodium carbonate",
-     "tier": "niche",
+     "main": "Sodium carbonate",
      "aliases": [
       "washing soda"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Methylamine",
-     "tier": "niche"
+     "main": "Methylamine",
+     "p": 0.0012
     },
     {
-     "name": "Pyridine",
-     "tier": "niche"
+     "main": "Pyridine",
+     "p": 0.0011
     },
     {
-     "name": "Hydroxide ion",
-     "tier": "niche"
+     "main": "Hydroxide ion",
+     "p": 0.00092
     },
     {
-     "name": "Aniline",
-     "tier": "niche"
+     "main": "Aniline",
+     "p": 0.0008
     },
     {
-     "name": "Rubidium hydroxide",
-     "tier": "niche"
+     "main": "Rubidium hydroxide",
+     "p": 0.0007
     }
    ],
    "decoys": [
@@ -2693,121 +2693,121 @@
    "topic": "Acids and Bases",
    "answers": [
     {
-     "name": "pH",
-     "tier": "broad"
+     "main": "pH",
+     "p": 0.17
     },
     {
-     "name": "Acid",
-     "tier": "broad"
+     "main": "Acid",
+     "p": 0.14
     },
     {
-     "name": "Base",
-     "tier": "broad"
+     "main": "Base",
+     "p": 0.12
     },
     {
-     "name": "Neutralization",
-     "tier": "broad"
+     "main": "Neutralization",
+     "p": 0.11
     },
     {
-     "name": "Indicator",
-     "tier": "broad"
+     "main": "Indicator",
+     "p": 0.092
     },
     {
-     "name": "pOH",
-     "tier": "medium"
+     "main": "pOH",
+     "p": 0.04
     },
     {
-     "name": "Titration",
-     "tier": "medium"
+     "main": "Titration",
+     "p": 0.036
     },
     {
-     "name": "Buffer",
-     "tier": "medium"
+     "main": "Buffer",
+     "p": 0.032
     },
     {
-     "name": "Strong acid",
-     "tier": "medium"
+     "main": "Strong acid",
+     "p": 0.028
     },
     {
-     "name": "Weak acid",
-     "tier": "medium"
+     "main": "Weak acid",
+     "p": 0.025
     },
     {
-     "name": "Litmus paper",
-     "tier": "medium"
+     "main": "Litmus paper",
+     "p": 0.022
     },
     {
-     "name": "Phenolphthalein",
-     "tier": "medium"
+     "main": "Phenolphthalein",
+     "p": 0.02
     },
     {
-     "name": "Ka",
-     "tier": "niche",
+     "main": "Ka",
      "aliases": [
       "acid dissociation constant"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Kb",
-     "tier": "niche"
+     "main": "Kb",
+     "p": 0.0017
     },
     {
-     "name": "Kw",
-     "tier": "niche"
+     "main": "Kw",
+     "p": 0.0015
     },
     {
-     "name": "pKa",
-     "tier": "niche"
+     "main": "pKa",
+     "p": 0.0013
     },
     {
-     "name": "Conjugate acid",
-     "tier": "niche"
+     "main": "Conjugate acid",
+     "p": 0.0012
     },
     {
-     "name": "Conjugate base",
-     "tier": "niche"
+     "main": "Conjugate base",
+     "p": 0.001
     },
     {
-     "name": "Equivalence point",
-     "tier": "niche"
+     "main": "Equivalence point",
+     "p": 0.00087
     },
     {
-     "name": "Endpoint",
-     "tier": "niche"
+     "main": "Endpoint",
+     "p": 0.00076
     },
     {
-     "name": "Amphoteric",
-     "tier": "niche"
+     "main": "Amphoteric",
+     "p": 0.00066
     },
     {
-     "name": "Henderson-Hasselbalch equation",
-     "tier": "niche",
+     "main": "Henderson-Hasselbalch equation",
      "aliases": [
       "Henderson-Hasselbalch"
-     ]
+     ],
+     "p": 0.00057
     },
     {
-     "name": "Bronsted-Lowry",
-     "tier": "niche",
+     "main": "Bronsted-Lowry",
      "aliases": [
       "Brønsted-Lowry"
-     ]
+     ],
+     "p": 0.0005
     },
     {
-     "name": "Arrhenius acid",
-     "tier": "niche"
+     "main": "Arrhenius acid",
+     "p": 0.00043
     },
     {
-     "name": "Lewis acid",
-     "tier": "niche"
+     "main": "Lewis acid",
+     "p": 0.00038
     },
     {
-     "name": "Hydronium ion",
-     "tier": "niche"
+     "main": "Hydronium ion",
+     "p": 0.00033
     },
     {
-     "name": "Polyprotic acid",
-     "tier": "niche"
+     "main": "Polyprotic acid",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2821,112 +2821,112 @@
    "topic": "Gases",
    "answers": [
     {
-     "name": "Pressure",
-     "tier": "broad"
+     "main": "Pressure",
+     "p": 0.17
     },
     {
-     "name": "Volume",
-     "tier": "broad"
+     "main": "Volume",
+     "p": 0.14
     },
     {
-     "name": "Temperature",
-     "tier": "broad"
+     "main": "Temperature",
+     "p": 0.12
     },
     {
-     "name": "Boyle's law",
-     "tier": "broad"
+     "main": "Boyle's law",
+     "p": 0.11
     },
     {
-     "name": "Charles's law",
-     "tier": "broad",
+     "main": "Charles's law",
      "aliases": [
       "Charles law"
-     ]
+     ],
+     "p": 0.092
     },
     {
-     "name": "Ideal gas law",
-     "tier": "medium",
+     "main": "Ideal gas law",
      "aliases": [
       "PV equals nRT"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Gay-Lussac's law",
-     "tier": "medium"
+     "main": "Gay-Lussac's law",
+     "p": 0.036
     },
     {
-     "name": "Avogadro's law",
-     "tier": "medium"
+     "main": "Avogadro's law",
+     "p": 0.032
     },
     {
-     "name": "Combined gas law",
-     "tier": "medium"
+     "main": "Combined gas law",
+     "p": 0.028
     },
     {
-     "name": "Moles",
-     "tier": "medium"
+     "main": "Moles",
+     "p": 0.025
     },
     {
-     "name": "Gas constant",
-     "tier": "medium",
+     "main": "Gas constant",
      "aliases": [
       "R"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Kelvin",
-     "tier": "medium"
+     "main": "Kelvin",
+     "p": 0.02
     },
     {
-     "name": "Dalton's law of partial pressures",
-     "tier": "niche",
+     "main": "Dalton's law of partial pressures",
      "aliases": [
       "Dalton's law"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Partial pressure",
-     "tier": "niche"
+     "main": "Partial pressure",
+     "p": 0.0017
     },
     {
-     "name": "Graham's law",
-     "tier": "niche"
+     "main": "Graham's law",
+     "p": 0.0015
     },
     {
-     "name": "Van der Waals equation",
-     "tier": "niche"
+     "main": "Van der Waals equation",
+     "p": 0.0013
     },
     {
-     "name": "Kinetic molecular theory",
-     "tier": "niche"
+     "main": "Kinetic molecular theory",
+     "p": 0.0012
     },
     {
-     "name": "STP",
-     "tier": "niche"
+     "main": "STP",
+     "p": 0.001
     },
     {
-     "name": "Effusion",
-     "tier": "niche"
+     "main": "Effusion",
+     "p": 0.00087
     },
     {
-     "name": "Diffusion",
-     "tier": "niche"
+     "main": "Diffusion",
+     "p": 0.00076
     },
     {
-     "name": "Mole fraction",
-     "tier": "niche"
+     "main": "Mole fraction",
+     "p": 0.00066
     },
     {
-     "name": "Real gas",
-     "tier": "niche"
+     "main": "Real gas",
+     "p": 0.00057
     },
     {
-     "name": "Compressibility factor",
-     "tier": "niche"
+     "main": "Compressibility factor",
+     "p": 0.0005
     },
     {
-     "name": "Root mean square speed",
-     "tier": "niche"
+     "main": "Root mean square speed",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -2940,101 +2940,101 @@
    "topic": "Gases",
    "answers": [
     {
-     "name": "Celsius",
-     "tier": "broad"
+     "main": "Celsius",
+     "p": 0.18
     },
     {
-     "name": "Fahrenheit",
-     "tier": "broad"
+     "main": "Fahrenheit",
+     "p": 0.15
     },
     {
-     "name": "Kelvin",
-     "tier": "broad"
+     "main": "Kelvin",
+     "p": 0.13
     },
     {
-     "name": "Atmosphere",
-     "tier": "broad",
+     "main": "Atmosphere",
      "aliases": [
       "atm"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Pascal",
-     "tier": "broad",
+     "main": "Pascal",
      "aliases": [
       "Pa"
-     ]
+     ],
+     "p": 0.097
     },
     {
-     "name": "Kilopascal",
-     "tier": "medium",
+     "main": "Kilopascal",
      "aliases": [
       "kPa"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "mmHg",
-     "tier": "medium",
+     "main": "mmHg",
      "aliases": [
       "millimeters of mercury"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Torr",
-     "tier": "medium"
+     "main": "Torr",
+     "p": 0.034
     },
     {
-     "name": "PSI",
-     "tier": "medium",
+     "main": "PSI",
      "aliases": [
       "pounds per square inch"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Bar",
-     "tier": "medium"
+     "main": "Bar",
+     "p": 0.027
     },
     {
-     "name": "Millibar",
-     "tier": "niche"
+     "main": "Millibar",
+     "p": 0.0021
     },
     {
-     "name": "Rankine",
-     "tier": "niche"
+     "main": "Rankine",
+     "p": 0.0018
     },
     {
-     "name": "Inches of mercury",
-     "tier": "niche",
+     "main": "Inches of mercury",
      "aliases": [
       "inHg"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Hectopascal",
-     "tier": "niche"
+     "main": "Hectopascal",
+     "p": 0.0014
     },
     {
-     "name": "Megapascal",
-     "tier": "niche"
+     "main": "Megapascal",
+     "p": 0.0012
     },
     {
-     "name": "Barye",
-     "tier": "niche"
+     "main": "Barye",
+     "p": 0.0011
     },
     {
-     "name": "Réaumur",
-     "tier": "niche",
+     "main": "Réaumur",
      "aliases": [
       "Reaumur"
-     ]
+     ],
+     "p": 0.00092
     },
     {
-     "name": "Dyne per square centimeter",
-     "tier": "niche"
+     "main": "Dyne per square centimeter",
+     "p": 0.0008
     },
     {
-     "name": "Centimeters of water",
-     "tier": "niche"
+     "main": "Centimeters of water",
+     "p": 0.0007
     }
    ],
    "decoys": [
@@ -3049,102 +3049,102 @@
    "topic": "States of Matter",
    "answers": [
     {
-     "name": "Melting",
-     "tier": "broad"
+     "main": "Melting",
+     "p": 0.18
     },
     {
-     "name": "Freezing",
-     "tier": "broad"
+     "main": "Freezing",
+     "p": 0.15
     },
     {
-     "name": "Boiling",
-     "tier": "broad",
+     "main": "Boiling",
      "aliases": [
       "vaporization"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Condensation",
-     "tier": "broad"
+     "main": "Condensation",
+     "p": 0.11
     },
     {
-     "name": "Evaporation",
-     "tier": "broad"
+     "main": "Evaporation",
+     "p": 0.096
     },
     {
-     "name": "Sublimation",
-     "tier": "medium"
+     "main": "Sublimation",
+     "p": 0.042
     },
     {
-     "name": "Deposition",
-     "tier": "medium"
+     "main": "Deposition",
+     "p": 0.038
     },
     {
-     "name": "Melting point",
-     "tier": "medium"
+     "main": "Melting point",
+     "p": 0.034
     },
     {
-     "name": "Boiling point",
-     "tier": "medium"
+     "main": "Boiling point",
+     "p": 0.03
     },
     {
-     "name": "Triple point",
-     "tier": "medium"
+     "main": "Triple point",
+     "p": 0.027
     },
     {
-     "name": "Critical point",
-     "tier": "niche"
+     "main": "Critical point",
+     "p": 0.0021
     },
     {
-     "name": "Supercritical fluid",
-     "tier": "niche"
+     "main": "Supercritical fluid",
+     "p": 0.0018
     },
     {
-     "name": "Heat of fusion",
-     "tier": "niche",
+     "main": "Heat of fusion",
      "aliases": [
       "enthalpy of fusion"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Heat of vaporization",
-     "tier": "niche"
+     "main": "Heat of vaporization",
+     "p": 0.0014
     },
     {
-     "name": "Vapor pressure",
-     "tier": "niche"
+     "main": "Vapor pressure",
+     "p": 0.0012
     },
     {
-     "name": "Normal boiling point",
-     "tier": "niche"
+     "main": "Normal boiling point",
+     "p": 0.0011
     },
     {
-     "name": "Supercooling",
-     "tier": "niche"
+     "main": "Supercooling",
+     "p": 0.00092
     },
     {
-     "name": "Superheating",
-     "tier": "niche"
+     "main": "Superheating",
+     "p": 0.0008
     },
     {
-     "name": "Heating curve",
-     "tier": "niche"
+     "main": "Heating curve",
+     "p": 0.00069
     },
     {
-     "name": "Plasma",
-     "tier": "niche"
+     "main": "Plasma",
+     "p": 0.0006
     },
     {
-     "name": "Ionization",
-     "tier": "niche"
+     "main": "Ionization",
+     "p": 0.00053
     },
     {
-     "name": "Recombination",
-     "tier": "niche"
+     "main": "Recombination",
+     "p": 0.00046
     },
     {
-     "name": "Phase boundary",
-     "tier": "niche"
+     "main": "Phase boundary",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -3158,79 +3158,79 @@
    "topic": "States of Matter",
    "answers": [
     {
-     "name": "Solid",
-     "tier": "broad"
+     "main": "Solid",
+     "p": 0.21
     },
     {
-     "name": "Liquid",
-     "tier": "broad"
+     "main": "Liquid",
+     "p": 0.18
     },
     {
-     "name": "Gas",
-     "tier": "broad"
+     "main": "Gas",
+     "p": 0.15
     },
     {
-     "name": "Plasma",
-     "tier": "broad"
+     "main": "Plasma",
+     "p": 0.13
     },
     {
-     "name": "Bose-Einstein condensate",
-     "tier": "medium"
+     "main": "Bose-Einstein condensate",
+     "p": 0.05
     },
     {
-     "name": "Supercritical fluid",
-     "tier": "medium"
+     "main": "Supercritical fluid",
+     "p": 0.044
     },
     {
-     "name": "Crystal",
-     "tier": "medium",
+     "main": "Crystal",
      "aliases": [
       "crystalline solid"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Amorphous solid",
-     "tier": "medium"
+     "main": "Amorphous solid",
+     "p": 0.035
     },
     {
-     "name": "Liquid crystal",
-     "tier": "niche"
+     "main": "Liquid crystal",
+     "p": 0.0025
     },
     {
-     "name": "Superfluid",
-     "tier": "niche"
+     "main": "Superfluid",
+     "p": 0.0022
     },
     {
-     "name": "Fermionic condensate",
-     "tier": "niche"
+     "main": "Fermionic condensate",
+     "p": 0.0019
     },
     {
-     "name": "Quark-gluon plasma",
-     "tier": "niche"
+     "main": "Quark-gluon plasma",
+     "p": 0.0016
     },
     {
-     "name": "Degenerate matter",
-     "tier": "niche"
+     "main": "Degenerate matter",
+     "p": 0.0014
     },
     {
-     "name": "Glass",
-     "tier": "niche"
+     "main": "Glass",
+     "p": 0.0012
     },
     {
-     "name": "Colloid",
-     "tier": "niche"
+     "main": "Colloid",
+     "p": 0.0011
     },
     {
-     "name": "Gel",
-     "tier": "niche"
+     "main": "Gel",
+     "p": 0.00093
     },
     {
-     "name": "Neutron-degenerate matter",
-     "tier": "niche"
+     "main": "Neutron-degenerate matter",
+     "p": 0.00081
     },
     {
-     "name": "Time crystal",
-     "tier": "niche"
+     "main": "Time crystal",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -3244,114 +3244,114 @@
    "topic": "Solutions",
    "answers": [
     {
-     "name": "Filtration",
-     "tier": "broad"
+     "main": "Filtration",
+     "p": 0.17
     },
     {
-     "name": "Distillation",
-     "tier": "broad"
+     "main": "Distillation",
+     "p": 0.14
     },
     {
-     "name": "Solution",
-     "tier": "broad"
+     "main": "Solution",
+     "p": 0.12
     },
     {
-     "name": "Evaporation",
-     "tier": "broad"
+     "main": "Evaporation",
+     "p": 0.11
     },
     {
-     "name": "Magnet",
-     "tier": "broad"
+     "main": "Magnet",
+     "p": 0.092
     },
     {
-     "name": "Chromatography",
-     "tier": "medium"
+     "main": "Chromatography",
+     "p": 0.04
     },
     {
-     "name": "Decanting",
-     "tier": "medium",
+     "main": "Decanting",
      "aliases": [
       "decantation"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Centrifuge",
-     "tier": "medium",
+     "main": "Centrifuge",
      "aliases": [
       "centrifugation"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Suspension",
-     "tier": "medium"
+     "main": "Suspension",
+     "p": 0.028
     },
     {
-     "name": "Colloid",
-     "tier": "medium"
+     "main": "Colloid",
+     "p": 0.025
     },
     {
-     "name": "Homogeneous mixture",
-     "tier": "medium"
+     "main": "Homogeneous mixture",
+     "p": 0.022
     },
     {
-     "name": "Heterogeneous mixture",
-     "tier": "medium"
+     "main": "Heterogeneous mixture",
+     "p": 0.02
     },
     {
-     "name": "Fractional distillation",
-     "tier": "niche"
+     "main": "Fractional distillation",
+     "p": 0.002
     },
     {
-     "name": "Crystallization",
-     "tier": "niche"
+     "main": "Crystallization",
+     "p": 0.0017
     },
     {
-     "name": "Sublimation",
-     "tier": "niche"
+     "main": "Sublimation",
+     "p": 0.0015
     },
     {
-     "name": "Emulsion",
-     "tier": "niche"
+     "main": "Emulsion",
+     "p": 0.0013
     },
     {
-     "name": "Sieving",
-     "tier": "niche"
+     "main": "Sieving",
+     "p": 0.0012
     },
     {
-     "name": "Paper chromatography",
-     "tier": "niche"
+     "main": "Paper chromatography",
+     "p": 0.001
     },
     {
-     "name": "Gas chromatography",
-     "tier": "niche"
+     "main": "Gas chromatography",
+     "p": 0.00087
     },
     {
-     "name": "Extraction",
-     "tier": "niche"
+     "main": "Extraction",
+     "p": 0.00076
     },
     {
-     "name": "Froth flotation",
-     "tier": "niche"
+     "main": "Froth flotation",
+     "p": 0.00066
     },
     {
-     "name": "Tyndall effect",
-     "tier": "niche"
+     "main": "Tyndall effect",
+     "p": 0.00057
     },
     {
-     "name": "Alloy",
-     "tier": "niche"
+     "main": "Alloy",
+     "p": 0.0005
     },
     {
-     "name": "Aerosol",
-     "tier": "niche"
+     "main": "Aerosol",
+     "p": 0.00043
     },
     {
-     "name": "Foam",
-     "tier": "niche"
+     "main": "Foam",
+     "p": 0.00038
     },
     {
-     "name": "Gel",
-     "tier": "niche"
+     "main": "Gel",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -3365,111 +3365,111 @@
    "topic": "Solutions",
    "answers": [
     {
-     "name": "Solute",
-     "tier": "broad"
+     "main": "Solute",
+     "p": 0.17
     },
     {
-     "name": "Solvent",
-     "tier": "broad"
+     "main": "Solvent",
+     "p": 0.14
     },
     {
-     "name": "Concentration",
-     "tier": "broad"
+     "main": "Concentration",
+     "p": 0.12
     },
     {
-     "name": "Saturated",
-     "tier": "broad"
+     "main": "Saturated",
+     "p": 0.11
     },
     {
-     "name": "Dilute",
-     "tier": "broad"
+     "main": "Dilute",
+     "p": 0.092
     },
     {
-     "name": "Molarity",
-     "tier": "medium"
+     "main": "Molarity",
+     "p": 0.04
     },
     {
-     "name": "Molality",
-     "tier": "medium"
+     "main": "Molality",
+     "p": 0.036
     },
     {
-     "name": "Unsaturated",
-     "tier": "medium"
+     "main": "Unsaturated",
+     "p": 0.032
     },
     {
-     "name": "Supersaturated",
-     "tier": "medium"
+     "main": "Supersaturated",
+     "p": 0.028
     },
     {
-     "name": "Solubility",
-     "tier": "medium"
+     "main": "Solubility",
+     "p": 0.025
     },
     {
-     "name": "Concentrated",
-     "tier": "medium"
+     "main": "Concentrated",
+     "p": 0.022
     },
     {
-     "name": "Parts per million",
-     "tier": "medium",
+     "main": "Parts per million",
      "aliases": [
       "ppm"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Mole fraction",
-     "tier": "niche"
+     "main": "Mole fraction",
+     "p": 0.002
     },
     {
-     "name": "Percent by mass",
-     "tier": "niche"
+     "main": "Percent by mass",
+     "p": 0.0017
     },
     {
-     "name": "Normality",
-     "tier": "niche"
+     "main": "Normality",
+     "p": 0.0015
     },
     {
-     "name": "Colligative properties",
-     "tier": "niche"
+     "main": "Colligative properties",
+     "p": 0.0013
     },
     {
-     "name": "Boiling point elevation",
-     "tier": "niche"
+     "main": "Boiling point elevation",
+     "p": 0.0012
     },
     {
-     "name": "Freezing point depression",
-     "tier": "niche"
+     "main": "Freezing point depression",
+     "p": 0.001
     },
     {
-     "name": "Osmotic pressure",
-     "tier": "niche"
+     "main": "Osmotic pressure",
+     "p": 0.00087
     },
     {
-     "name": "Henry's law",
-     "tier": "niche"
+     "main": "Henry's law",
+     "p": 0.00076
     },
     {
-     "name": "Solubility curve",
-     "tier": "niche"
+     "main": "Solubility curve",
+     "p": 0.00066
     },
     {
-     "name": "Miscible",
-     "tier": "niche"
+     "main": "Miscible",
+     "p": 0.00057
     },
     {
-     "name": "Immiscible",
-     "tier": "niche"
+     "main": "Immiscible",
+     "p": 0.0005
     },
     {
-     "name": "Electrolyte",
-     "tier": "niche"
+     "main": "Electrolyte",
+     "p": 0.00043
     },
     {
-     "name": "Van 't Hoff factor",
-     "tier": "niche"
+     "main": "Van 't Hoff factor",
+     "p": 0.00038
     },
     {
-     "name": "Dilution formula",
-     "tier": "niche"
+     "main": "Dilution formula",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -3483,83 +3483,83 @@
    "topic": "Kinetics",
    "answers": [
     {
-     "name": "Temperature",
-     "tier": "broad"
+     "main": "Temperature",
+     "p": 0.2
     },
     {
-     "name": "Concentration",
-     "tier": "broad"
+     "main": "Concentration",
+     "p": 0.17
     },
     {
-     "name": "Catalyst",
-     "tier": "broad"
+     "main": "Catalyst",
+     "p": 0.15
     },
     {
-     "name": "Surface area",
-     "tier": "broad"
+     "main": "Surface area",
+     "p": 0.13
     },
     {
-     "name": "Pressure",
-     "tier": "medium"
+     "main": "Pressure",
+     "p": 0.048
     },
     {
-     "name": "Activation energy",
-     "tier": "medium"
+     "main": "Activation energy",
+     "p": 0.043
     },
     {
-     "name": "Inhibitor",
-     "tier": "medium"
+     "main": "Inhibitor",
+     "p": 0.038
     },
     {
-     "name": "Stirring",
-     "tier": "medium"
+     "main": "Stirring",
+     "p": 0.034
     },
     {
-     "name": "Particle size",
-     "tier": "medium"
+     "main": "Particle size",
+     "p": 0.03
     },
     {
-     "name": "Nature of reactants",
-     "tier": "niche"
+     "main": "Nature of reactants",
+     "p": 0.0024
     },
     {
-     "name": "Collision frequency",
-     "tier": "niche"
+     "main": "Collision frequency",
+     "p": 0.0021
     },
     {
-     "name": "Orientation of collisions",
-     "tier": "niche",
+     "main": "Orientation of collisions",
      "aliases": [
       "orientation"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Enzyme",
-     "tier": "niche"
+     "main": "Enzyme",
+     "p": 0.0016
     },
     {
-     "name": "Light",
-     "tier": "niche"
+     "main": "Light",
+     "p": 0.0014
     },
     {
-     "name": "Rate constant",
-     "tier": "niche"
+     "main": "Rate constant",
+     "p": 0.0012
     },
     {
-     "name": "Solvent",
-     "tier": "niche"
+     "main": "Solvent",
+     "p": 0.001
     },
     {
-     "name": "Ionic strength",
-     "tier": "niche"
+     "main": "Ionic strength",
+     "p": 0.0009
     },
     {
-     "name": "Homogeneous catalyst",
-     "tier": "niche"
+     "main": "Homogeneous catalyst",
+     "p": 0.00078
     },
     {
-     "name": "Heterogeneous catalyst",
-     "tier": "niche"
+     "main": "Heterogeneous catalyst",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -3573,105 +3573,105 @@
    "topic": "Kinetics",
    "answers": [
     {
-     "name": "Reaction rate",
-     "tier": "broad",
+     "main": "Reaction rate",
      "aliases": [
       "rate"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Catalyst",
-     "tier": "broad"
+     "main": "Catalyst",
+     "p": 0.17
     },
     {
-     "name": "Activation energy",
-     "tier": "broad"
+     "main": "Activation energy",
+     "p": 0.14
     },
     {
-     "name": "Collision theory",
-     "tier": "broad"
+     "main": "Collision theory",
+     "p": 0.12
     },
     {
-     "name": "Rate law",
-     "tier": "medium"
+     "main": "Rate law",
+     "p": 0.046
     },
     {
-     "name": "Rate constant",
-     "tier": "medium"
+     "main": "Rate constant",
+     "p": 0.041
     },
     {
-     "name": "Reaction order",
-     "tier": "medium"
+     "main": "Reaction order",
+     "p": 0.037
     },
     {
-     "name": "Half-life",
-     "tier": "medium"
+     "main": "Half-life",
+     "p": 0.033
     },
     {
-     "name": "Activated complex",
-     "tier": "medium",
+     "main": "Activated complex",
      "aliases": [
       "transition state"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Intermediate",
-     "tier": "medium"
+     "main": "Intermediate",
+     "p": 0.026
     },
     {
-     "name": "Rate-determining step",
-     "tier": "niche",
+     "main": "Rate-determining step",
      "aliases": [
       "rate-limiting step"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Elementary step",
-     "tier": "niche"
+     "main": "Elementary step",
+     "p": 0.002
     },
     {
-     "name": "Reaction mechanism",
-     "tier": "niche"
+     "main": "Reaction mechanism",
+     "p": 0.0018
     },
     {
-     "name": "Arrhenius equation",
-     "tier": "niche"
+     "main": "Arrhenius equation",
+     "p": 0.0015
     },
     {
-     "name": "Zero order",
-     "tier": "niche"
+     "main": "Zero order",
+     "p": 0.0013
     },
     {
-     "name": "First order",
-     "tier": "niche"
+     "main": "First order",
+     "p": 0.0012
     },
     {
-     "name": "Second order",
-     "tier": "niche"
+     "main": "Second order",
+     "p": 0.001
     },
     {
-     "name": "Frequency factor",
-     "tier": "niche"
+     "main": "Frequency factor",
+     "p": 0.00087
     },
     {
-     "name": "Integrated rate law",
-     "tier": "niche"
+     "main": "Integrated rate law",
+     "p": 0.00076
     },
     {
-     "name": "Pseudo-first-order",
-     "tier": "niche"
+     "main": "Pseudo-first-order",
+     "p": 0.00066
     },
     {
-     "name": "Molecularity",
-     "tier": "niche"
+     "main": "Molecularity",
+     "p": 0.00057
     },
     {
-     "name": "Energy diagram",
-     "tier": "niche"
+     "main": "Energy diagram",
+     "p": 0.0005
     },
     {
-     "name": "Enzyme kinetics",
-     "tier": "niche"
+     "main": "Enzyme kinetics",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -3685,108 +3685,108 @@
    "topic": "Equilibrium",
    "answers": [
     {
-     "name": "Equilibrium",
-     "tier": "broad"
+     "main": "Equilibrium",
+     "p": 0.17
     },
     {
-     "name": "Le Chatelier's principle",
-     "tier": "broad",
+     "main": "Le Chatelier's principle",
      "aliases": [
       "Le Chatelier"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Temperature",
-     "tier": "broad"
+     "main": "Temperature",
+     "p": 0.13
     },
     {
-     "name": "Pressure",
-     "tier": "broad"
+     "main": "Pressure",
+     "p": 0.11
     },
     {
-     "name": "Concentration",
-     "tier": "broad"
+     "main": "Concentration",
+     "p": 0.094
     },
     {
-     "name": "Equilibrium constant",
-     "tier": "medium",
+     "main": "Equilibrium constant",
      "aliases": [
       "K"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Keq",
-     "tier": "medium"
+     "main": "Keq",
+     "p": 0.037
     },
     {
-     "name": "Reversible reaction",
-     "tier": "medium"
+     "main": "Reversible reaction",
+     "p": 0.033
     },
     {
-     "name": "Dynamic equilibrium",
-     "tier": "medium"
+     "main": "Dynamic equilibrium",
+     "p": 0.029
     },
     {
-     "name": "Kc",
-     "tier": "medium"
+     "main": "Kc",
+     "p": 0.026
     },
     {
-     "name": "Kp",
-     "tier": "medium"
+     "main": "Kp",
+     "p": 0.023
     },
     {
-     "name": "Reaction quotient",
-     "tier": "niche",
+     "main": "Reaction quotient",
      "aliases": [
       "Q"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Ksp",
-     "tier": "niche",
+     "main": "Ksp",
      "aliases": [
       "solubility product"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Common ion effect",
-     "tier": "niche"
+     "main": "Common ion effect",
+     "p": 0.0016
     },
     {
-     "name": "ICE table",
-     "tier": "niche"
+     "main": "ICE table",
+     "p": 0.0014
     },
     {
-     "name": "Adding a catalyst",
-     "tier": "niche"
+     "main": "Adding a catalyst",
+     "p": 0.0012
     },
     {
-     "name": "Inert gas",
-     "tier": "niche"
+     "main": "Inert gas",
+     "p": 0.001
     },
     {
-     "name": "Ka",
-     "tier": "niche"
+     "main": "Ka",
+     "p": 0.00089
     },
     {
-     "name": "Kb",
-     "tier": "niche"
+     "main": "Kb",
+     "p": 0.00078
     },
     {
-     "name": "Kw",
-     "tier": "niche"
+     "main": "Kw",
+     "p": 0.00068
     },
     {
-     "name": "Homogeneous equilibrium",
-     "tier": "niche"
+     "main": "Homogeneous equilibrium",
+     "p": 0.00059
     },
     {
-     "name": "Heterogeneous equilibrium",
-     "tier": "niche"
+     "main": "Heterogeneous equilibrium",
+     "p": 0.00051
     },
     {
-     "name": "Kf",
-     "tier": "niche"
+     "main": "Kf",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -3800,120 +3800,120 @@
    "topic": "Thermochemistry",
    "answers": [
     {
-     "name": "Heat",
-     "tier": "broad"
+     "main": "Heat",
+     "p": 0.17
     },
     {
-     "name": "Energy",
-     "tier": "broad"
+     "main": "Energy",
+     "p": 0.14
     },
     {
-     "name": "Temperature",
-     "tier": "broad"
+     "main": "Temperature",
+     "p": 0.12
     },
     {
-     "name": "Exothermic",
-     "tier": "broad"
+     "main": "Exothermic",
+     "p": 0.11
     },
     {
-     "name": "Endothermic",
-     "tier": "broad"
+     "main": "Endothermic",
+     "p": 0.092
     },
     {
-     "name": "Enthalpy",
-     "tier": "medium"
+     "main": "Enthalpy",
+     "p": 0.04
     },
     {
-     "name": "Entropy",
-     "tier": "medium"
+     "main": "Entropy",
+     "p": 0.036
     },
     {
-     "name": "Specific heat",
-     "tier": "medium"
+     "main": "Specific heat",
+     "p": 0.032
     },
     {
-     "name": "Calorimetry",
-     "tier": "medium",
+     "main": "Calorimetry",
      "aliases": [
       "calorimeter"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Joule",
-     "tier": "medium"
+     "main": "Joule",
+     "p": 0.025
     },
     {
-     "name": "Calorie",
-     "tier": "medium"
+     "main": "Calorie",
+     "p": 0.022
     },
     {
-     "name": "Gibbs free energy",
-     "tier": "medium",
+     "main": "Gibbs free energy",
      "aliases": [
       "free energy"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Hess's law",
-     "tier": "niche"
+     "main": "Hess's law",
+     "p": 0.002
     },
     {
-     "name": "Heat of formation",
-     "tier": "niche",
+     "main": "Heat of formation",
      "aliases": [
       "enthalpy of formation"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Heat capacity",
-     "tier": "niche"
+     "main": "Heat capacity",
+     "p": 0.0015
     },
     {
-     "name": "Bond enthalpy",
-     "tier": "niche",
+     "main": "Bond enthalpy",
      "aliases": [
       "bond energy"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Spontaneous",
-     "tier": "niche"
+     "main": "Spontaneous",
+     "p": 0.0012
     },
     {
-     "name": "State function",
-     "tier": "niche"
+     "main": "State function",
+     "p": 0.001
     },
     {
-     "name": "Standard conditions",
-     "tier": "niche"
+     "main": "Standard conditions",
+     "p": 0.00087
     },
     {
-     "name": "Adiabatic",
-     "tier": "niche"
+     "main": "Adiabatic",
+     "p": 0.00076
     },
     {
-     "name": "First law of thermodynamics",
-     "tier": "niche"
+     "main": "First law of thermodynamics",
+     "p": 0.00066
     },
     {
-     "name": "Second law of thermodynamics",
-     "tier": "niche"
+     "main": "Second law of thermodynamics",
+     "p": 0.00057
     },
     {
-     "name": "Third law of thermodynamics",
-     "tier": "niche"
+     "main": "Third law of thermodynamics",
+     "p": 0.0005
     },
     {
-     "name": "Coffee-cup calorimeter",
-     "tier": "niche"
+     "main": "Coffee-cup calorimeter",
+     "p": 0.00043
     },
     {
-     "name": "Bomb calorimeter",
-     "tier": "niche"
+     "main": "Bomb calorimeter",
+     "p": 0.00038
     },
     {
-     "name": "Heat of combustion",
-     "tier": "niche"
+     "main": "Heat of combustion",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -3927,121 +3927,121 @@
    "topic": "Electrochemistry",
    "answers": [
     {
-     "name": "Oxidation",
-     "tier": "broad"
+     "main": "Oxidation",
+     "p": 0.17
     },
     {
-     "name": "Reduction",
-     "tier": "broad"
+     "main": "Reduction",
+     "p": 0.14
     },
     {
-     "name": "Battery",
-     "tier": "broad"
+     "main": "Battery",
+     "p": 0.12
     },
     {
-     "name": "Electrode",
-     "tier": "broad",
+     "main": "Electrode",
      "aliases": [
       "electrodes"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Electrolysis",
-     "tier": "broad"
+     "main": "Electrolysis",
+     "p": 0.092
     },
     {
-     "name": "Anode",
-     "tier": "medium"
+     "main": "Anode",
+     "p": 0.04
     },
     {
-     "name": "Cathode",
-     "tier": "medium"
+     "main": "Cathode",
+     "p": 0.036
     },
     {
-     "name": "Oxidation number",
-     "tier": "medium",
+     "main": "Oxidation number",
      "aliases": [
       "oxidation state"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Oxidizing agent",
-     "tier": "medium"
+     "main": "Oxidizing agent",
+     "p": 0.028
     },
     {
-     "name": "Reducing agent",
-     "tier": "medium"
+     "main": "Reducing agent",
+     "p": 0.025
     },
     {
-     "name": "Galvanic cell",
-     "tier": "medium",
+     "main": "Galvanic cell",
      "aliases": [
       "voltaic cell"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Salt bridge",
-     "tier": "medium"
+     "main": "Salt bridge",
+     "p": 0.02
     },
     {
-     "name": "Electrolytic cell",
-     "tier": "niche"
+     "main": "Electrolytic cell",
+     "p": 0.002
     },
     {
-     "name": "Half-reaction",
-     "tier": "niche",
+     "main": "Half-reaction",
      "aliases": [
       "half reaction"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Standard reduction potential",
-     "tier": "niche"
+     "main": "Standard reduction potential",
+     "p": 0.0015
     },
     {
-     "name": "Cell potential",
-     "tier": "niche",
+     "main": "Cell potential",
      "aliases": [
       "EMF"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Nernst equation",
-     "tier": "niche"
+     "main": "Nernst equation",
+     "p": 0.0012
     },
     {
-     "name": "Faraday constant",
-     "tier": "niche",
+     "main": "Faraday constant",
      "aliases": [
       "Faraday's constant"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Standard hydrogen electrode",
-     "tier": "niche"
+     "main": "Standard hydrogen electrode",
+     "p": 0.00087
     },
     {
-     "name": "Corrosion",
-     "tier": "niche"
+     "main": "Corrosion",
+     "p": 0.00076
     },
     {
-     "name": "Electroplating",
-     "tier": "niche"
+     "main": "Electroplating",
+     "p": 0.00066
     },
     {
-     "name": "LEO says GER",
-     "tier": "niche",
+     "main": "LEO says GER",
      "aliases": [
       "OIL RIG"
-     ]
+     ],
+     "p": 0.00057
     },
     {
-     "name": "Concentration cell",
-     "tier": "niche"
+     "main": "Concentration cell",
+     "p": 0.0005
     },
     {
-     "name": "Sacrificial anode",
-     "tier": "niche"
+     "main": "Sacrificial anode",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -4055,122 +4055,122 @@
    "topic": "Nuclear Chemistry",
    "answers": [
     {
-     "name": "Alpha decay",
-     "tier": "broad",
+     "main": "Alpha decay",
      "aliases": [
       "alpha"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Beta decay",
-     "tier": "broad",
+     "main": "Beta decay",
      "aliases": [
       "beta"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Gamma ray",
-     "tier": "broad",
+     "main": "Gamma ray",
      "aliases": [
       "gamma"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Half-life",
-     "tier": "broad"
+     "main": "Half-life",
+     "p": 0.11
     },
     {
-     "name": "Radiation",
-     "tier": "broad"
+     "main": "Radiation",
+     "p": 0.096
     },
     {
-     "name": "Fission",
-     "tier": "medium",
+     "main": "Fission",
      "aliases": [
       "nuclear fission"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Fusion",
-     "tier": "medium",
+     "main": "Fusion",
      "aliases": [
       "nuclear fusion"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Isotope",
-     "tier": "medium",
+     "main": "Isotope",
      "aliases": [
       "isotopes"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Radioactivity",
-     "tier": "medium"
+     "main": "Radioactivity",
+     "p": 0.03
     },
     {
-     "name": "Positron emission",
-     "tier": "medium"
+     "main": "Positron emission",
+     "p": 0.027
     },
     {
-     "name": "Electron capture",
-     "tier": "niche"
+     "main": "Electron capture",
+     "p": 0.0021
     },
     {
-     "name": "Beta plus decay",
-     "tier": "niche"
+     "main": "Beta plus decay",
+     "p": 0.0018
     },
     {
-     "name": "Beta minus decay",
-     "tier": "niche"
+     "main": "Beta minus decay",
+     "p": 0.0016
     },
     {
-     "name": "Chain reaction",
-     "tier": "niche"
+     "main": "Chain reaction",
+     "p": 0.0014
     },
     {
-     "name": "Critical mass",
-     "tier": "niche"
+     "main": "Critical mass",
+     "p": 0.0012
     },
     {
-     "name": "Transmutation",
-     "tier": "niche"
+     "main": "Transmutation",
+     "p": 0.0011
     },
     {
-     "name": "Mass defect",
-     "tier": "niche"
+     "main": "Mass defect",
+     "p": 0.00092
     },
     {
-     "name": "Binding energy",
-     "tier": "niche"
+     "main": "Binding energy",
+     "p": 0.0008
     },
     {
-     "name": "Radioisotope",
-     "tier": "niche"
+     "main": "Radioisotope",
+     "p": 0.00069
     },
     {
-     "name": "Carbon dating",
-     "tier": "niche",
+     "main": "Carbon dating",
      "aliases": [
       "carbon-14 dating",
       "radiocarbon dating"
-     ]
+     ],
+     "p": 0.0006
     },
     {
-     "name": "Geiger counter",
-     "tier": "niche"
+     "main": "Geiger counter",
+     "p": 0.00053
     },
     {
-     "name": "Neutron emission",
-     "tier": "niche"
+     "main": "Neutron emission",
+     "p": 0.00046
     },
     {
-     "name": "Band of stability",
-     "tier": "niche"
+     "main": "Band of stability",
+     "p": 0.0004
     },
     {
-     "name": "Daughter nucleus",
-     "tier": "niche"
+     "main": "Daughter nucleus",
+     "p": 0.00035
     }
    ],
    "decoys": [
@@ -4184,143 +4184,143 @@
    "topic": "Lab Skills",
    "answers": [
     {
-     "name": "Beaker",
-     "tier": "broad"
+     "main": "Beaker",
+     "p": 0.15
     },
     {
-     "name": "Test tube",
-     "tier": "broad"
+     "main": "Test tube",
+     "p": 0.13
     },
     {
-     "name": "Bunsen burner",
-     "tier": "broad"
+     "main": "Bunsen burner",
+     "p": 0.11
     },
     {
-     "name": "Goggles",
-     "tier": "broad",
+     "main": "Goggles",
      "aliases": [
       "safety goggles"
-     ]
+     ],
+     "p": 0.094
     },
     {
-     "name": "Graduated cylinder",
-     "tier": "broad"
+     "main": "Graduated cylinder",
+     "p": 0.081
     },
     {
-     "name": "Thermometer",
-     "tier": "broad"
+     "main": "Thermometer",
+     "p": 0.07
     },
     {
-     "name": "Erlenmeyer flask",
-     "tier": "medium"
+     "main": "Erlenmeyer flask",
+     "p": 0.035
     },
     {
-     "name": "Pipette",
-     "tier": "medium",
+     "main": "Pipette",
      "aliases": [
       "pipet"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Burette",
-     "tier": "medium",
+     "main": "Burette",
      "aliases": [
       "buret"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Funnel",
-     "tier": "medium"
+     "main": "Funnel",
+     "p": 0.025
     },
     {
-     "name": "Balance",
-     "tier": "medium",
+     "main": "Balance",
      "aliases": [
       "scale"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Ring stand",
-     "tier": "medium"
+     "main": "Ring stand",
+     "p": 0.02
     },
     {
-     "name": "Test tube rack",
-     "tier": "medium"
+     "main": "Test tube rack",
+     "p": 0.018
     },
     {
-     "name": "Crucible",
-     "tier": "medium"
+     "main": "Crucible",
+     "p": 0.016
     },
     {
-     "name": "Volumetric flask",
-     "tier": "medium"
+     "main": "Volumetric flask",
+     "p": 0.014
     },
     {
-     "name": "Florence flask",
-     "tier": "niche"
+     "main": "Florence flask",
+     "p": 0.0018
     },
     {
-     "name": "Evaporating dish",
-     "tier": "niche"
+     "main": "Evaporating dish",
+     "p": 0.0015
     },
     {
-     "name": "Watch glass",
-     "tier": "niche"
+     "main": "Watch glass",
+     "p": 0.0013
     },
     {
-     "name": "Desiccator",
-     "tier": "niche"
+     "main": "Desiccator",
+     "p": 0.0012
     },
     {
-     "name": "Mortar and pestle",
-     "tier": "niche"
+     "main": "Mortar and pestle",
+     "p": 0.001
     },
     {
-     "name": "Clay triangle",
-     "tier": "niche"
+     "main": "Clay triangle",
+     "p": 0.00088
     },
     {
-     "name": "Wire gauze",
-     "tier": "niche"
+     "main": "Wire gauze",
+     "p": 0.00077
     },
     {
-     "name": "Fume hood",
-     "tier": "niche"
+     "main": "Fume hood",
+     "p": 0.00067
     },
     {
-     "name": "Condenser",
-     "tier": "niche"
+     "main": "Condenser",
+     "p": 0.00058
     },
     {
-     "name": "Separatory funnel",
-     "tier": "niche"
+     "main": "Separatory funnel",
+     "p": 0.00051
     },
     {
-     "name": "Büchner funnel",
-     "tier": "niche",
+     "main": "Büchner funnel",
      "aliases": [
       "Buchner funnel"
-     ]
+     ],
+     "p": 0.00044
     },
     {
-     "name": "Wash bottle",
-     "tier": "niche"
+     "main": "Wash bottle",
+     "p": 0.00038
     },
     {
-     "name": "Crucible tongs",
-     "tier": "niche"
+     "main": "Crucible tongs",
+     "p": 0.00033
     },
     {
-     "name": "Spatula",
-     "tier": "niche"
+     "main": "Spatula",
+     "p": 0.00029
     },
     {
-     "name": "Scoopula",
-     "tier": "niche"
+     "main": "Scoopula",
+     "p": 0.00025
     },
     {
-     "name": "Hot plate",
-     "tier": "niche"
+     "main": "Hot plate",
+     "p": 0.00022
     }
    ],
    "decoys": [
@@ -4334,105 +4334,105 @@
    "topic": "Lab Skills",
    "answers": [
     {
-     "name": "Goggles",
-     "tier": "broad"
+     "main": "Goggles",
+     "p": 0.17
     },
     {
-     "name": "Lab coat",
-     "tier": "broad"
+     "main": "Lab coat",
+     "p": 0.15
     },
     {
-     "name": "Gloves",
-     "tier": "broad"
+     "main": "Gloves",
+     "p": 0.13
     },
     {
-     "name": "Fire extinguisher",
-     "tier": "broad"
+     "main": "Fire extinguisher",
+     "p": 0.11
     },
     {
-     "name": "No eating",
-     "tier": "broad",
+     "main": "No eating",
      "aliases": [
       "no food or drink"
-     ]
+     ],
+     "p": 0.094
     },
     {
-     "name": "Eyewash station",
-     "tier": "medium",
+     "main": "Eyewash station",
      "aliases": [
       "eye wash"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Safety shower",
-     "tier": "medium"
+     "main": "Safety shower",
+     "p": 0.037
     },
     {
-     "name": "Fire blanket",
-     "tier": "medium"
+     "main": "Fire blanket",
+     "p": 0.033
     },
     {
-     "name": "Fume hood",
-     "tier": "medium"
+     "main": "Fume hood",
+     "p": 0.029
     },
     {
-     "name": "Tie back long hair",
-     "tier": "medium"
+     "main": "Tie back long hair",
+     "p": 0.026
     },
     {
-     "name": "Closed-toe shoes",
-     "tier": "medium"
+     "main": "Closed-toe shoes",
+     "p": 0.023
     },
     {
-     "name": "SDS",
-     "tier": "niche",
+     "main": "SDS",
      "aliases": [
       "safety data sheet",
       "MSDS"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "First aid kit",
-     "tier": "niche"
+     "main": "First aid kit",
+     "p": 0.0018
     },
     {
-     "name": "Waft to smell",
-     "tier": "niche",
+     "main": "Waft to smell",
      "aliases": [
       "wafting"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Add acid to water",
-     "tier": "niche"
+     "main": "Add acid to water",
+     "p": 0.0014
     },
     {
-     "name": "Never pipette by mouth",
-     "tier": "niche"
+     "main": "Never pipette by mouth",
+     "p": 0.0012
     },
     {
-     "name": "Sharps container",
-     "tier": "niche"
+     "main": "Sharps container",
+     "p": 0.001
     },
     {
-     "name": "Spill kit",
-     "tier": "niche"
+     "main": "Spill kit",
+     "p": 0.00089
     },
     {
-     "name": "Broken glass container",
-     "tier": "niche"
+     "main": "Broken glass container",
+     "p": 0.00078
     },
     {
-     "name": "Label all containers",
-     "tier": "niche"
+     "main": "Label all containers",
+     "p": 0.00068
     },
     {
-     "name": "Never return chemicals to stock bottle",
-     "tier": "niche"
+     "main": "Never return chemicals to stock bottle",
+     "p": 0.00059
     },
     {
-     "name": "GHS pictograms",
-     "tier": "niche"
+     "main": "GHS pictograms",
+     "p": 0.00051
     }
    ],
    "decoys": [
@@ -4446,122 +4446,122 @@
    "topic": "Organic Chemistry",
    "answers": [
     {
-     "name": "Alcohol",
-     "tier": "broad",
+     "main": "Alcohol",
      "aliases": [
       "hydroxyl"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Carboxylic acid",
-     "tier": "broad",
+     "main": "Carboxylic acid",
      "aliases": [
       "carboxyl"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Amine",
-     "tier": "broad",
+     "main": "Amine",
      "aliases": [
       "amino"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Aldehyde",
-     "tier": "medium"
+     "main": "Aldehyde",
+     "p": 0.051
     },
     {
-     "name": "Ketone",
-     "tier": "medium"
+     "main": "Ketone",
+     "p": 0.045
     },
     {
-     "name": "Ester",
-     "tier": "medium"
+     "main": "Ester",
+     "p": 0.04
     },
     {
-     "name": "Ether",
-     "tier": "medium"
+     "main": "Ether",
+     "p": 0.036
     },
     {
-     "name": "Amide",
-     "tier": "medium"
+     "main": "Amide",
+     "p": 0.032
     },
     {
-     "name": "Alkene",
-     "tier": "medium"
+     "main": "Alkene",
+     "p": 0.028
     },
     {
-     "name": "Alkyne",
-     "tier": "medium"
+     "main": "Alkyne",
+     "p": 0.025
     },
     {
-     "name": "Alkane",
-     "tier": "medium"
+     "main": "Alkane",
+     "p": 0.023
     },
     {
-     "name": "Carbonyl",
-     "tier": "niche"
+     "main": "Carbonyl",
+     "p": 0.0026
     },
     {
-     "name": "Nitrile",
-     "tier": "niche"
+     "main": "Nitrile",
+     "p": 0.0022
     },
     {
-     "name": "Thiol",
-     "tier": "niche",
+     "main": "Thiol",
      "aliases": [
       "sulfhydryl"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "Phenyl",
-     "tier": "niche",
+     "main": "Phenyl",
      "aliases": [
       "phenol"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Halide",
-     "tier": "niche",
+     "main": "Halide",
      "aliases": [
       "haloalkane",
       "alkyl halide"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Anhydride",
-     "tier": "niche"
+     "main": "Anhydride",
+     "p": 0.0013
     },
     {
-     "name": "Imine",
-     "tier": "niche"
+     "main": "Imine",
+     "p": 0.0011
     },
     {
-     "name": "Nitro group",
-     "tier": "niche",
+     "main": "Nitro group",
      "aliases": [
       "nitro"
-     ]
+     ],
+     "p": 0.00096
     },
     {
-     "name": "Phosphate group",
-     "tier": "niche"
+     "main": "Phosphate group",
+     "p": 0.00084
     },
     {
-     "name": "Sulfonic acid",
-     "tier": "niche"
+     "main": "Sulfonic acid",
+     "p": 0.00073
     },
     {
-     "name": "Acyl chloride",
-     "tier": "niche"
+     "main": "Acyl chloride",
+     "p": 0.00063
     },
     {
-     "name": "Epoxide",
-     "tier": "niche"
+     "main": "Epoxide",
+     "p": 0.00055
     },
     {
-     "name": "Azide",
-     "tier": "niche"
+     "main": "Azide",
+     "p": 0.00048
     }
    ],
    "decoys": [
@@ -4575,114 +4575,114 @@
    "topic": "Organic Chemistry",
    "answers": [
     {
-     "name": "Methane",
-     "tier": "broad"
+     "main": "Methane",
+     "p": 0.17
     },
     {
-     "name": "Ethane",
-     "tier": "broad"
+     "main": "Ethane",
+     "p": 0.14
     },
     {
-     "name": "Propane",
-     "tier": "broad"
+     "main": "Propane",
+     "p": 0.12
     },
     {
-     "name": "Butane",
-     "tier": "broad"
+     "main": "Butane",
+     "p": 0.11
     },
     {
-     "name": "Octane",
-     "tier": "broad"
+     "main": "Octane",
+     "p": 0.092
     },
     {
-     "name": "Pentane",
-     "tier": "medium"
+     "main": "Pentane",
+     "p": 0.04
     },
     {
-     "name": "Hexane",
-     "tier": "medium"
+     "main": "Hexane",
+     "p": 0.036
     },
     {
-     "name": "Heptane",
-     "tier": "medium"
+     "main": "Heptane",
+     "p": 0.032
     },
     {
-     "name": "Benzene",
-     "tier": "medium"
+     "main": "Benzene",
+     "p": 0.028
     },
     {
-     "name": "Ethylene",
-     "tier": "medium",
+     "main": "Ethylene",
      "aliases": [
       "ethene"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Acetylene",
-     "tier": "medium",
+     "main": "Acetylene",
      "aliases": [
       "ethyne"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Propene",
-     "tier": "medium"
+     "main": "Propene",
+     "p": 0.02
     },
     {
-     "name": "Nonane",
-     "tier": "niche"
+     "main": "Nonane",
+     "p": 0.002
     },
     {
-     "name": "Decane",
-     "tier": "niche"
+     "main": "Decane",
+     "p": 0.0017
     },
     {
-     "name": "Isobutane",
-     "tier": "niche"
+     "main": "Isobutane",
+     "p": 0.0015
     },
     {
-     "name": "Cyclohexane",
-     "tier": "niche"
+     "main": "Cyclohexane",
+     "p": 0.0013
     },
     {
-     "name": "Toluene",
-     "tier": "niche"
+     "main": "Toluene",
+     "p": 0.0012
     },
     {
-     "name": "Naphthalene",
-     "tier": "niche"
+     "main": "Naphthalene",
+     "p": 0.001
     },
     {
-     "name": "Isoprene",
-     "tier": "niche"
+     "main": "Isoprene",
+     "p": 0.00087
     },
     {
-     "name": "Butadiene",
-     "tier": "niche"
+     "main": "Butadiene",
+     "p": 0.00076
     },
     {
-     "name": "Xylene",
-     "tier": "niche"
+     "main": "Xylene",
+     "p": 0.00066
     },
     {
-     "name": "Cyclopropane",
-     "tier": "niche"
+     "main": "Cyclopropane",
+     "p": 0.00057
     },
     {
-     "name": "Styrene",
-     "tier": "niche"
+     "main": "Styrene",
+     "p": 0.0005
     },
     {
-     "name": "Undecane",
-     "tier": "niche"
+     "main": "Undecane",
+     "p": 0.00043
     },
     {
-     "name": "Eicosane",
-     "tier": "niche"
+     "main": "Eicosane",
+     "p": 0.00038
     },
     {
-     "name": "Anthracene",
-     "tier": "niche"
+     "main": "Anthracene",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -4696,145 +4696,145 @@
    "topic": "Organic Chemistry",
    "answers": [
     {
-     "name": "Plastic",
-     "tier": "broad"
+     "main": "Plastic",
+     "p": 0.16
     },
     {
-     "name": "Nylon",
-     "tier": "broad"
+     "main": "Nylon",
+     "p": 0.14
     },
     {
-     "name": "Rubber",
-     "tier": "broad"
+     "main": "Rubber",
+     "p": 0.12
     },
     {
-     "name": "Polyester",
-     "tier": "broad"
+     "main": "Polyester",
+     "p": 0.1
     },
     {
-     "name": "Polyethylene",
-     "tier": "broad"
+     "main": "Polyethylene",
+     "p": 0.088
     },
     {
-     "name": "PVC",
-     "tier": "medium",
+     "main": "PVC",
      "aliases": [
       "polyvinyl chloride"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Polystyrene",
-     "tier": "medium",
+     "main": "Polystyrene",
      "aliases": [
       "styrofoam"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Teflon",
-     "tier": "medium",
+     "main": "Teflon",
      "aliases": [
       "PTFE"
-     ]
+     ],
+     "p": 0.031
     },
     {
-     "name": "Kevlar",
-     "tier": "medium"
+     "main": "Kevlar",
+     "p": 0.027
     },
     {
-     "name": "Silicone",
-     "tier": "medium"
+     "main": "Silicone",
+     "p": 0.024
     },
     {
-     "name": "Polypropylene",
-     "tier": "medium"
+     "main": "Polypropylene",
+     "p": 0.022
     },
     {
-     "name": "Cellulose",
-     "tier": "medium"
+     "main": "Cellulose",
+     "p": 0.019
     },
     {
-     "name": "Protein",
-     "tier": "medium",
+     "main": "Protein",
      "aliases": [
       "proteins"
-     ]
+     ],
+     "p": 0.017
     },
     {
-     "name": "DNA",
-     "tier": "medium"
+     "main": "DNA",
+     "p": 0.015
     },
     {
-     "name": "Polycarbonate",
-     "tier": "niche"
+     "main": "Polycarbonate",
+     "p": 0.0019
     },
     {
-     "name": "PET",
-     "tier": "niche",
+     "main": "PET",
      "aliases": [
       "polyethylene terephthalate"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Bakelite",
-     "tier": "niche"
+     "main": "Bakelite",
+     "p": 0.0015
     },
     {
-     "name": "Acrylic",
-     "tier": "niche",
+     "main": "Acrylic",
      "aliases": [
       "plexiglass",
       "PMMA"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Neoprene",
-     "tier": "niche"
+     "main": "Neoprene",
+     "p": 0.0011
     },
     {
-     "name": "Spandex",
-     "tier": "niche",
+     "main": "Spandex",
      "aliases": [
       "lycra"
-     ]
+     ],
+     "p": 0.00096
     },
     {
-     "name": "Starch",
-     "tier": "niche"
+     "main": "Starch",
+     "p": 0.00084
     },
     {
-     "name": "Chitin",
-     "tier": "niche"
+     "main": "Chitin",
+     "p": 0.00073
     },
     {
-     "name": "Polyurethane",
-     "tier": "niche"
+     "main": "Polyurethane",
+     "p": 0.00063
     },
     {
-     "name": "Vulcanized rubber",
-     "tier": "niche"
+     "main": "Vulcanized rubber",
+     "p": 0.00055
     },
     {
-     "name": "HDPE",
-     "tier": "niche"
+     "main": "HDPE",
+     "p": 0.00048
     },
     {
-     "name": "LDPE",
-     "tier": "niche"
+     "main": "LDPE",
+     "p": 0.00042
     },
     {
-     "name": "Epoxy",
-     "tier": "niche"
+     "main": "Epoxy",
+     "p": 0.00036
     },
     {
-     "name": "Polylactic acid",
-     "tier": "niche",
+     "main": "Polylactic acid",
      "aliases": [
       "PLA"
-     ]
+     ],
+     "p": 0.00032
     },
     {
-     "name": "Saran",
-     "tier": "niche"
+     "main": "Saran",
+     "p": 0.00027
     }
    ],
    "decoys": [
@@ -4848,169 +4848,169 @@
    "topic": "History of Chemistry",
    "answers": [
     {
-     "name": "Dmitri Mendeleev",
-     "tier": "broad",
+     "main": "Dmitri Mendeleev",
      "aliases": [
       "Mendeleev"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Marie Curie",
-     "tier": "broad",
+     "main": "Marie Curie",
      "aliases": [
       "Curie"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Antoine Lavoisier",
-     "tier": "broad",
+     "main": "Antoine Lavoisier",
      "aliases": [
       "Lavoisier"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "John Dalton",
-     "tier": "broad",
+     "main": "John Dalton",
      "aliases": [
       "Dalton"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Robert Boyle",
-     "tier": "medium",
+     "main": "Robert Boyle",
      "aliases": [
       "Boyle"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Jacques Charles",
-     "tier": "medium",
+     "main": "Jacques Charles",
      "aliases": [
       "Charles"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Amedeo Avogadro",
-     "tier": "medium",
+     "main": "Amedeo Avogadro",
      "aliases": [
       "Avogadro"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Linus Pauling",
-     "tier": "medium",
+     "main": "Linus Pauling",
      "aliases": [
       "Pauling"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Gilbert Lewis",
-     "tier": "medium",
+     "main": "Gilbert Lewis",
      "aliases": [
       "G.N. Lewis"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Henri Le Chatelier",
-     "tier": "niche",
+     "main": "Henri Le Chatelier",
      "aliases": [
       "Le Chatelier"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Svante Arrhenius",
-     "tier": "niche",
+     "main": "Svante Arrhenius",
      "aliases": [
       "Arrhenius"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Fritz Haber",
-     "tier": "niche",
+     "main": "Fritz Haber",
      "aliases": [
       "Haber"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Michael Faraday",
-     "tier": "niche",
+     "main": "Michael Faraday",
      "aliases": [
       "Faraday"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Humphry Davy",
-     "tier": "niche",
+     "main": "Humphry Davy",
      "aliases": [
       "Davy"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Joseph Priestley",
-     "tier": "niche",
+     "main": "Joseph Priestley",
      "aliases": [
       "Priestley"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Henry Cavendish",
-     "tier": "niche",
+     "main": "Henry Cavendish",
      "aliases": [
       "Cavendish"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Joseph Gay-Lussac",
-     "tier": "niche",
+     "main": "Joseph Gay-Lussac",
      "aliases": [
       "Gay-Lussac"
-     ]
+     ],
+     "p": 0.0009
     },
     {
-     "name": "Josiah Willard Gibbs",
-     "tier": "niche",
+     "main": "Josiah Willard Gibbs",
      "aliases": [
       "Gibbs"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Rosalind Franklin",
-     "tier": "niche"
+     "main": "Rosalind Franklin",
+     "p": 0.00068
     },
     {
-     "name": "Dorothy Hodgkin",
-     "tier": "niche",
+     "main": "Dorothy Hodgkin",
      "aliases": [
       "Hodgkin"
-     ]
+     ],
+     "p": 0.00059
     },
     {
-     "name": "Glenn Seaborg",
-     "tier": "niche",
+     "main": "Glenn Seaborg",
      "aliases": [
       "Seaborg"
-     ]
+     ],
+     "p": 0.00052
     },
     {
-     "name": "Alfred Nobel",
-     "tier": "niche",
+     "main": "Alfred Nobel",
      "aliases": [
       "Nobel"
-     ]
+     ],
+     "p": 0.00045
     },
     {
-     "name": "Germain Hess",
-     "tier": "niche",
+     "main": "Germain Hess",
      "aliases": [
       "Hess"
-     ]
+     ],
+     "p": 0.00039
     },
     {
-     "name": "Walther Nernst",
-     "tier": "niche",
+     "main": "Walther Nernst",
      "aliases": [
       "Nernst"
-     ]
+     ],
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -5024,116 +5024,116 @@
    "topic": "Periodic Table",
    "answers": [
     {
-     "name": "Americium",
-     "tier": "broad"
+     "main": "Americium",
+     "p": 0.19
     },
     {
-     "name": "Francium",
-     "tier": "broad"
+     "main": "Francium",
+     "p": 0.17
     },
     {
-     "name": "Germanium",
-     "tier": "broad"
+     "main": "Germanium",
+     "p": 0.14
     },
     {
-     "name": "Polonium",
-     "tier": "broad"
+     "main": "Polonium",
+     "p": 0.12
     },
     {
-     "name": "Californium",
-     "tier": "medium"
+     "main": "Californium",
+     "p": 0.046
     },
     {
-     "name": "Berkelium",
-     "tier": "medium"
+     "main": "Berkelium",
+     "p": 0.041
     },
     {
-     "name": "Europium",
-     "tier": "medium"
+     "main": "Europium",
+     "p": 0.037
     },
     {
-     "name": "Gallium",
-     "tier": "medium"
+     "main": "Gallium",
+     "p": 0.033
     },
     {
-     "name": "Scandium",
-     "tier": "medium"
+     "main": "Scandium",
+     "p": 0.029
     },
     {
-     "name": "Ruthenium",
-     "tier": "medium"
+     "main": "Ruthenium",
+     "p": 0.026
     },
     {
-     "name": "Strontium",
-     "tier": "niche"
+     "main": "Strontium",
+     "p": 0.0023
     },
     {
-     "name": "Ytterbium",
-     "tier": "niche"
+     "main": "Ytterbium",
+     "p": 0.002
     },
     {
-     "name": "Yttrium",
-     "tier": "niche"
+     "main": "Yttrium",
+     "p": 0.0017
     },
     {
-     "name": "Terbium",
-     "tier": "niche"
+     "main": "Terbium",
+     "p": 0.0015
     },
     {
-     "name": "Erbium",
-     "tier": "niche"
+     "main": "Erbium",
+     "p": 0.0013
     },
     {
-     "name": "Holmium",
-     "tier": "niche"
+     "main": "Holmium",
+     "p": 0.0012
     },
     {
-     "name": "Lutetium",
-     "tier": "niche"
+     "main": "Lutetium",
+     "p": 0.001
     },
     {
-     "name": "Hafnium",
-     "tier": "niche"
+     "main": "Hafnium",
+     "p": 0.00087
     },
     {
-     "name": "Thulium",
-     "tier": "niche"
+     "main": "Thulium",
+     "p": 0.00076
     },
     {
-     "name": "Darmstadtium",
-     "tier": "niche"
+     "main": "Darmstadtium",
+     "p": 0.00066
     },
     {
-     "name": "Dubnium",
-     "tier": "niche"
+     "main": "Dubnium",
+     "p": 0.00057
     },
     {
-     "name": "Hassium",
-     "tier": "niche"
+     "main": "Hassium",
+     "p": 0.0005
     },
     {
-     "name": "Nihonium",
-     "tier": "niche"
+     "main": "Nihonium",
+     "p": 0.00043
     },
     {
-     "name": "Moscovium",
-     "tier": "niche"
+     "main": "Moscovium",
+     "p": 0.00038
     },
     {
-     "name": "Tennessine",
-     "tier": "niche"
+     "main": "Tennessine",
+     "p": 0.00033
     },
     {
-     "name": "Magnesium",
-     "tier": "niche"
+     "main": "Magnesium",
+     "p": 0.00029
     },
     {
-     "name": "Copper",
-     "tier": "niche"
+     "main": "Copper",
+     "p": 0.00025
     },
     {
-     "name": "Rhenium",
-     "tier": "niche"
+     "main": "Rhenium",
+     "p": 0.00022
     }
    ],
    "decoys": [
@@ -5148,76 +5148,76 @@
    "topic": "Periodic Table",
    "answers": [
     {
-     "name": "Einsteinium",
-     "tier": "broad"
+     "main": "Einsteinium",
+     "p": 0.23
     },
     {
-     "name": "Curium",
-     "tier": "broad"
+     "main": "Curium",
+     "p": 0.2
     },
     {
-     "name": "Nobelium",
-     "tier": "broad"
+     "main": "Nobelium",
+     "p": 0.17
     },
     {
-     "name": "Mendelevium",
-     "tier": "medium"
+     "main": "Mendelevium",
+     "p": 0.056
     },
     {
-     "name": "Fermium",
-     "tier": "medium"
+     "main": "Fermium",
+     "p": 0.05
     },
     {
-     "name": "Lawrencium",
-     "tier": "medium"
+     "main": "Lawrencium",
+     "p": 0.044
     },
     {
-     "name": "Seaborgium",
-     "tier": "medium"
+     "main": "Seaborgium",
+     "p": 0.04
     },
     {
-     "name": "Bohrium",
-     "tier": "medium"
+     "main": "Bohrium",
+     "p": 0.035
     },
     {
-     "name": "Rutherfordium",
-     "tier": "niche"
+     "main": "Rutherfordium",
+     "p": 0.0028
     },
     {
-     "name": "Meitnerium",
-     "tier": "niche"
+     "main": "Meitnerium",
+     "p": 0.0024
     },
     {
-     "name": "Roentgenium",
-     "tier": "niche"
+     "main": "Roentgenium",
+     "p": 0.0021
     },
     {
-     "name": "Copernicium",
-     "tier": "niche"
+     "main": "Copernicium",
+     "p": 0.0018
     },
     {
-     "name": "Flerovium",
-     "tier": "niche"
+     "main": "Flerovium",
+     "p": 0.0016
     },
     {
-     "name": "Oganesson",
-     "tier": "niche"
+     "main": "Oganesson",
+     "p": 0.0014
     },
     {
-     "name": "Gadolinium",
-     "tier": "niche"
+     "main": "Gadolinium",
+     "p": 0.0012
     },
     {
-     "name": "Samarium",
-     "tier": "niche"
+     "main": "Samarium",
+     "p": 0.0011
     },
     {
-     "name": "Thorium",
-     "tier": "niche"
+     "main": "Thorium",
+     "p": 0.00092
     },
     {
-     "name": "Promethium",
-     "tier": "niche"
+     "main": "Promethium",
+     "p": 0.0008
     }
    ],
    "decoys": [
@@ -5232,84 +5232,84 @@
    "topic": "Periodic Table",
    "answers": [
     {
-     "name": "Gold",
-     "tier": "broad"
+     "main": "Gold",
+     "p": 0.19
     },
     {
-     "name": "Silver",
-     "tier": "broad"
+     "main": "Silver",
+     "p": 0.17
     },
     {
-     "name": "Copper",
-     "tier": "broad"
+     "main": "Copper",
+     "p": 0.14
     },
     {
-     "name": "Platinum",
-     "tier": "broad"
+     "main": "Platinum",
+     "p": 0.12
     },
     {
-     "name": "Nickel",
-     "tier": "medium"
+     "main": "Nickel",
+     "p": 0.046
     },
     {
-     "name": "Zinc",
-     "tier": "medium"
+     "main": "Zinc",
+     "p": 0.041
     },
     {
-     "name": "Palladium",
-     "tier": "medium"
+     "main": "Palladium",
+     "p": 0.037
     },
     {
-     "name": "Aluminum",
-     "tier": "medium"
+     "main": "Aluminum",
+     "p": 0.033
     },
     {
-     "name": "Bronze",
-     "tier": "medium"
+     "main": "Bronze",
+     "p": 0.029
     },
     {
-     "name": "Brass",
-     "tier": "medium"
+     "main": "Brass",
+     "p": 0.026
     },
     {
-     "name": "Rhodium",
-     "tier": "niche"
+     "main": "Rhodium",
+     "p": 0.0023
     },
     {
-     "name": "Iridium",
-     "tier": "niche"
+     "main": "Iridium",
+     "p": 0.002
     },
     {
-     "name": "Osmium",
-     "tier": "niche"
+     "main": "Osmium",
+     "p": 0.0018
     },
     {
-     "name": "Ruthenium",
-     "tier": "niche"
+     "main": "Ruthenium",
+     "p": 0.0015
     },
     {
-     "name": "Manganese",
-     "tier": "niche"
+     "main": "Manganese",
+     "p": 0.0013
     },
     {
-     "name": "Tin",
-     "tier": "niche"
+     "main": "Tin",
+     "p": 0.0012
     },
     {
-     "name": "Cupronickel",
-     "tier": "niche"
+     "main": "Cupronickel",
+     "p": 0.001
     },
     {
-     "name": "Electrum",
-     "tier": "niche"
+     "main": "Electrum",
+     "p": 0.00087
     },
     {
-     "name": "Iron",
-     "tier": "niche"
+     "main": "Iron",
+     "p": 0.00076
     },
     {
-     "name": "Steel",
-     "tier": "niche"
+     "main": "Steel",
+     "p": 0.00066
     }
    ],
    "decoys": [
@@ -5324,94 +5324,94 @@
    "topic": "Chemical Bonding",
    "answers": [
     {
-     "name": "Diamond",
-     "tier": "broad"
+     "main": "Diamond",
+     "p": 0.23
     },
     {
-     "name": "Graphite",
-     "tier": "broad"
+     "main": "Graphite",
+     "p": 0.2
     },
     {
-     "name": "Ozone",
-     "tier": "broad"
+     "main": "Ozone",
+     "p": 0.17
     },
     {
-     "name": "Graphene",
-     "tier": "medium"
+     "main": "Graphene",
+     "p": 0.056
     },
     {
-     "name": "Buckminsterfullerene",
-     "tier": "medium",
+     "main": "Buckminsterfullerene",
      "aliases": [
       "buckyball",
       "C60"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Carbon nanotube",
-     "tier": "medium",
+     "main": "Carbon nanotube",
      "aliases": [
       "nanotubes"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Oxygen",
-     "tier": "medium",
+     "main": "Oxygen",
      "aliases": [
       "O2"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Charcoal",
-     "tier": "medium"
+     "main": "Charcoal",
+     "p": 0.035
     },
     {
-     "name": "White phosphorus",
-     "tier": "niche"
+     "main": "White phosphorus",
+     "p": 0.0028
     },
     {
-     "name": "Red phosphorus",
-     "tier": "niche"
+     "main": "Red phosphorus",
+     "p": 0.0024
     },
     {
-     "name": "Black phosphorus",
-     "tier": "niche"
+     "main": "Black phosphorus",
+     "p": 0.0021
     },
     {
-     "name": "Rhombic sulfur",
-     "tier": "niche"
+     "main": "Rhombic sulfur",
+     "p": 0.0018
     },
     {
-     "name": "Monoclinic sulfur",
-     "tier": "niche"
+     "main": "Monoclinic sulfur",
+     "p": 0.0016
     },
     {
-     "name": "Gray tin",
-     "tier": "niche"
+     "main": "Gray tin",
+     "p": 0.0014
     },
     {
-     "name": "White tin",
-     "tier": "niche"
+     "main": "White tin",
+     "p": 0.0012
     },
     {
-     "name": "Lonsdaleite",
-     "tier": "niche"
+     "main": "Lonsdaleite",
+     "p": 0.0011
     },
     {
-     "name": "Amorphous carbon",
-     "tier": "niche"
+     "main": "Amorphous carbon",
+     "p": 0.00092
     },
     {
-     "name": "Fullerene",
-     "tier": "niche"
+     "main": "Fullerene",
+     "p": 0.0008
     },
     {
-     "name": "Tetraoxygen",
-     "tier": "niche"
+     "main": "Tetraoxygen",
+     "p": 0.0007
     },
     {
-     "name": "Plastic sulfur",
-     "tier": "niche"
+     "main": "Plastic sulfur",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -5425,104 +5425,104 @@
    "topic": "Organic Chemistry",
    "answers": [
     {
-     "name": "Isomer",
-     "tier": "broad"
+     "main": "Isomer",
+     "p": 0.24
     },
     {
-     "name": "Structural isomer",
-     "tier": "broad",
+     "main": "Structural isomer",
      "aliases": [
       "structural"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Geometric isomer",
-     "tier": "broad",
+     "main": "Geometric isomer",
      "aliases": [
       "geometric"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Cis isomer",
-     "tier": "medium",
+     "main": "Cis isomer",
      "aliases": [
       "cis"
-     ]
+     ],
+     "p": 0.058
     },
     {
-     "name": "Trans isomer",
-     "tier": "medium",
+     "main": "Trans isomer",
      "aliases": [
       "trans"
-     ]
+     ],
+     "p": 0.052
     },
     {
-     "name": "Stereoisomer",
-     "tier": "medium",
+     "main": "Stereoisomer",
      "aliases": [
       "stereoisomers"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Optical isomer",
-     "tier": "medium",
+     "main": "Optical isomer",
      "aliases": [
       "enantiomer"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Diastereomer",
-     "tier": "niche"
+     "main": "Diastereomer",
+     "p": 0.0029
     },
     {
-     "name": "Chirality",
-     "tier": "niche",
+     "main": "Chirality",
      "aliases": [
       "chiral"
-     ]
+     ],
+     "p": 0.0025
     },
     {
-     "name": "Racemic mixture",
-     "tier": "niche"
+     "main": "Racemic mixture",
+     "p": 0.0022
     },
     {
-     "name": "Conformational isomer",
-     "tier": "niche",
+     "main": "Conformational isomer",
      "aliases": [
       "conformer"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "Constitutional isomer",
-     "tier": "niche"
+     "main": "Constitutional isomer",
+     "p": 0.0017
     },
     {
-     "name": "Positional isomer",
-     "tier": "niche"
+     "main": "Positional isomer",
+     "p": 0.0015
     },
     {
-     "name": "Functional group isomer",
-     "tier": "niche"
+     "main": "Functional group isomer",
+     "p": 0.0013
     },
     {
-     "name": "Tautomer",
-     "tier": "niche"
+     "main": "Tautomer",
+     "p": 0.0011
     },
     {
-     "name": "Meso compound",
-     "tier": "niche"
+     "main": "Meso compound",
+     "p": 0.00096
     },
     {
-     "name": "E/Z isomer",
-     "tier": "niche"
+     "main": "E/Z isomer",
+     "p": 0.00084
     },
     {
-     "name": "Epimer",
-     "tier": "niche"
+     "main": "Epimer",
+     "p": 0.00073
     },
     {
-     "name": "Anomer",
-     "tier": "niche"
+     "main": "Anomer",
+     "p": 0.00063
     }
    ],
    "decoys": [
@@ -5536,113 +5536,113 @@
    "topic": "Periodic Table",
    "answers": [
     {
-     "name": "Shiny",
-     "tier": "broad",
+     "main": "Shiny",
      "aliases": [
       "luster",
       "lustrous"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Conductive",
-     "tier": "broad",
+     "main": "Conductive",
      "aliases": [
       "conductivity"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Malleable",
-     "tier": "broad",
+     "main": "Malleable",
      "aliases": [
       "malleability"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Ductile",
-     "tier": "broad",
+     "main": "Ductile",
      "aliases": [
       "ductility"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Electrical conductivity",
-     "tier": "medium"
+     "main": "Electrical conductivity",
+     "p": 0.046
     },
     {
-     "name": "Thermal conductivity",
-     "tier": "medium"
+     "main": "Thermal conductivity",
+     "p": 0.041
     },
     {
-     "name": "High melting point",
-     "tier": "medium"
+     "main": "High melting point",
+     "p": 0.037
     },
     {
-     "name": "Dense",
-     "tier": "medium",
+     "main": "Dense",
      "aliases": [
       "high density"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Sonorous",
-     "tier": "medium"
+     "main": "Sonorous",
+     "p": 0.029
     },
     {
-     "name": "Lose electrons",
-     "tier": "medium"
+     "main": "Lose electrons",
+     "p": 0.026
     },
     {
-     "name": "Low ionization energy",
-     "tier": "niche"
+     "main": "Low ionization energy",
+     "p": 0.0023
     },
     {
-     "name": "Low electronegativity",
-     "tier": "niche"
+     "main": "Low electronegativity",
+     "p": 0.002
     },
     {
-     "name": "Forms cations",
-     "tier": "niche",
+     "main": "Forms cations",
      "aliases": [
       "cations"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Basic oxides",
-     "tier": "niche"
+     "main": "Basic oxides",
+     "p": 0.0015
     },
     {
-     "name": "Sea of electrons",
-     "tier": "niche",
+     "main": "Sea of electrons",
      "aliases": [
       "delocalized electrons"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Metallic bonding",
-     "tier": "niche"
+     "main": "Metallic bonding",
+     "p": 0.0012
     },
     {
-     "name": "Opaque",
-     "tier": "niche"
+     "main": "Opaque",
+     "p": 0.001
     },
     {
-     "name": "Corrodes",
-     "tier": "niche",
+     "main": "Corrodes",
      "aliases": [
       "corrosion"
-     ]
+     ],
+     "p": 0.00087
     },
     {
-     "name": "Alloys",
-     "tier": "niche"
+     "main": "Alloys",
+     "p": 0.00076
     },
     {
-     "name": "Tensile strength",
-     "tier": "niche"
+     "main": "Tensile strength",
+     "p": 0.00066
     },
     {
-     "name": "Work function",
-     "tier": "niche"
+     "main": "Work function",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -5656,109 +5656,109 @@
    "topic": "Lab Skills",
    "answers": [
     {
-     "name": "Flame test",
-     "tier": "broad"
+     "main": "Flame test",
+     "p": 0.2
     },
     {
-     "name": "Titration",
-     "tier": "broad"
+     "main": "Titration",
+     "p": 0.17
     },
     {
-     "name": "Elephant toothpaste",
-     "tier": "broad"
+     "main": "Elephant toothpaste",
+     "p": 0.15
     },
     {
-     "name": "Volcano",
-     "tier": "broad",
+     "main": "Volcano",
      "aliases": [
       "baking soda volcano"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Gold foil experiment",
-     "tier": "medium",
+     "main": "Gold foil experiment",
      "aliases": [
       "Rutherford gold foil"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Cathode ray tube experiment",
-     "tier": "medium",
+     "main": "Cathode ray tube experiment",
      "aliases": [
       "cathode ray"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Oil drop experiment",
-     "tier": "medium",
+     "main": "Oil drop experiment",
      "aliases": [
       "Millikan oil drop"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Electrolysis of water",
-     "tier": "medium"
+     "main": "Electrolysis of water",
+     "p": 0.034
     },
     {
-     "name": "Iodine clock reaction",
-     "tier": "medium",
+     "main": "Iodine clock reaction",
      "aliases": [
       "iodine clock"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Thermite reaction",
-     "tier": "niche",
+     "main": "Thermite reaction",
      "aliases": [
       "thermite"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Mentos and Coke",
-     "tier": "niche"
+     "main": "Mentos and Coke",
+     "p": 0.0021
     },
     {
-     "name": "Briggs-Rauscher reaction",
-     "tier": "niche"
+     "main": "Briggs-Rauscher reaction",
+     "p": 0.0018
     },
     {
-     "name": "Barking dog reaction",
-     "tier": "niche"
+     "main": "Barking dog reaction",
+     "p": 0.0016
     },
     {
-     "name": "Silver mirror test",
-     "tier": "niche",
+     "main": "Silver mirror test",
      "aliases": [
       "Tollens' test"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Pharaoh's serpent",
-     "tier": "niche"
+     "main": "Pharaoh's serpent",
+     "p": 0.0012
     },
     {
-     "name": "Golden rain",
-     "tier": "niche"
+     "main": "Golden rain",
+     "p": 0.001
     },
     {
-     "name": "Traffic light reaction",
-     "tier": "niche"
+     "main": "Traffic light reaction",
+     "p": 0.0009
     },
     {
-     "name": "Blue bottle experiment",
-     "tier": "niche"
+     "main": "Blue bottle experiment",
+     "p": 0.00078
     },
     {
-     "name": "Miller-Urey experiment",
-     "tier": "niche"
+     "main": "Miller-Urey experiment",
+     "p": 0.00068
     },
     {
-     "name": "Bomb calorimetry",
-     "tier": "niche"
+     "main": "Bomb calorimetry",
+     "p": 0.00059
     },
     {
-     "name": "Chromatography of ink",
-     "tier": "niche"
+     "main": "Chromatography of ink",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -5772,143 +5772,143 @@
    "topic": "Chemical Bonding",
    "answers": [
     {
-     "name": "Calcium ion",
-     "tier": "broad",
+     "main": "Calcium ion",
      "aliases": [
       "Ca2+"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Magnesium ion",
-     "tier": "broad",
+     "main": "Magnesium ion",
      "aliases": [
       "Mg2+"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Oxide",
-     "tier": "broad",
+     "main": "Oxide",
      "aliases": [
       "O2-"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Sulfide",
-     "tier": "broad",
+     "main": "Sulfide",
      "aliases": [
       "S2-"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Sulfate",
-     "tier": "medium",
+     "main": "Sulfate",
      "aliases": [
       "SO4 2-"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Carbonate",
-     "tier": "medium",
+     "main": "Carbonate",
      "aliases": [
       "CO3 2-"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Iron(II)",
-     "tier": "medium",
+     "main": "Iron(II)",
      "aliases": [
       "ferrous"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Copper(II)",
-     "tier": "medium",
+     "main": "Copper(II)",
      "aliases": [
       "cupric"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Zinc ion",
-     "tier": "medium",
+     "main": "Zinc ion",
      "aliases": [
       "Zn2+"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Barium ion",
-     "tier": "medium",
+     "main": "Barium ion",
      "aliases": [
       "Ba2+"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Strontium ion",
-     "tier": "niche"
+     "main": "Strontium ion",
+     "p": 0.0023
     },
     {
-     "name": "Beryllium ion",
-     "tier": "niche"
+     "main": "Beryllium ion",
+     "p": 0.002
     },
     {
-     "name": "Lead(II)",
-     "tier": "niche",
+     "main": "Lead(II)",
      "aliases": [
       "plumbous"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Tin(II)",
-     "tier": "niche",
+     "main": "Tin(II)",
      "aliases": [
       "stannous"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Nickel(II)",
-     "tier": "niche"
+     "main": "Nickel(II)",
+     "p": 0.0013
     },
     {
-     "name": "Cobalt(II)",
-     "tier": "niche"
+     "main": "Cobalt(II)",
+     "p": 0.0012
     },
     {
-     "name": "Manganese(II)",
-     "tier": "niche"
+     "main": "Manganese(II)",
+     "p": 0.001
     },
     {
-     "name": "Mercury(I)",
-     "tier": "niche",
+     "main": "Mercury(I)",
      "aliases": [
       "mercurous"
-     ]
+     ],
+     "p": 0.00087
     },
     {
-     "name": "Chromate",
-     "tier": "niche"
+     "main": "Chromate",
+     "p": 0.00076
     },
     {
-     "name": "Dichromate",
-     "tier": "niche"
+     "main": "Dichromate",
+     "p": 0.00066
     },
     {
-     "name": "Oxalate",
-     "tier": "niche"
+     "main": "Oxalate",
+     "p": 0.00057
     },
     {
-     "name": "Peroxide",
-     "tier": "niche"
+     "main": "Peroxide",
+     "p": 0.0005
     },
     {
-     "name": "Selenide",
-     "tier": "niche"
+     "main": "Selenide",
+     "p": 0.00043
     },
     {
-     "name": "Thiosulfate",
-     "tier": "niche"
+     "main": "Thiosulfate",
+     "p": 0.00038
     },
     {
-     "name": "Cadmium ion",
-     "tier": "niche"
+     "main": "Cadmium ion",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -5923,103 +5923,103 @@
    "topic": "Stoichiometry",
    "answers": [
     {
-     "name": "Gram",
-     "tier": "broad"
+     "main": "Gram",
+     "p": 0.17
     },
     {
-     "name": "Liter",
-     "tier": "broad"
+     "main": "Liter",
+     "p": 0.15
     },
     {
-     "name": "Mole",
-     "tier": "broad"
+     "main": "Mole",
+     "p": 0.13
     },
     {
-     "name": "Kelvin",
-     "tier": "broad"
+     "main": "Kelvin",
+     "p": 0.11
     },
     {
-     "name": "Celsius",
-     "tier": "broad"
+     "main": "Celsius",
+     "p": 0.094
     },
     {
-     "name": "Molarity",
-     "tier": "medium"
+     "main": "Molarity",
+     "p": 0.041
     },
     {
-     "name": "Joule",
-     "tier": "medium"
+     "main": "Joule",
+     "p": 0.037
     },
     {
-     "name": "Calorie",
-     "tier": "medium"
+     "main": "Calorie",
+     "p": 0.033
     },
     {
-     "name": "Atmosphere",
-     "tier": "medium"
+     "main": "Atmosphere",
+     "p": 0.029
     },
     {
-     "name": "Milliliter",
-     "tier": "medium"
+     "main": "Milliliter",
+     "p": 0.026
     },
     {
-     "name": "Atomic mass unit",
-     "tier": "medium",
+     "main": "Atomic mass unit",
      "aliases": [
       "amu"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Kilojoules per mole",
-     "tier": "niche"
+     "main": "Kilojoules per mole",
+     "p": 0.0021
     },
     {
-     "name": "Grams per mole",
-     "tier": "niche"
+     "main": "Grams per mole",
+     "p": 0.0018
     },
     {
-     "name": "Pascal",
-     "tier": "niche"
+     "main": "Pascal",
+     "p": 0.0016
     },
     {
-     "name": "Torr",
-     "tier": "niche"
+     "main": "Torr",
+     "p": 0.0014
     },
     {
-     "name": "Coulomb",
-     "tier": "niche"
+     "main": "Coulomb",
+     "p": 0.0012
     },
     {
-     "name": "Volt",
-     "tier": "niche"
+     "main": "Volt",
+     "p": 0.001
     },
     {
-     "name": "Faraday",
-     "tier": "niche"
+     "main": "Faraday",
+     "p": 0.00089
     },
     {
-     "name": "Molality",
-     "tier": "niche"
+     "main": "Molality",
+     "p": 0.00078
     },
     {
-     "name": "Dalton",
-     "tier": "niche"
+     "main": "Dalton",
+     "p": 0.00068
     },
     {
-     "name": "Debye",
-     "tier": "niche"
+     "main": "Debye",
+     "p": 0.00059
     },
     {
-     "name": "Angstrom",
-     "tier": "niche"
+     "main": "Angstrom",
+     "p": 0.00051
     },
     {
-     "name": "Electron volt",
-     "tier": "niche"
+     "main": "Electron volt",
+     "p": 0.00044
     },
     {
-     "name": "Parts per billion",
-     "tier": "niche"
+     "main": "Parts per billion",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -6034,96 +6034,96 @@
    "topic": "Solutions",
    "answers": [
     {
-     "name": "Sodium chloride",
-     "tier": "broad",
+     "main": "Sodium chloride",
      "aliases": [
       "NaCl",
       "salt"
-     ]
+     ],
+     "p": 0.23
     },
     {
-     "name": "Hydrochloric acid",
-     "tier": "broad",
+     "main": "Hydrochloric acid",
      "aliases": [
       "HCl"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Sodium hydroxide",
-     "tier": "broad",
+     "main": "Sodium hydroxide",
      "aliases": [
       "NaOH"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Potassium chloride",
-     "tier": "medium",
+     "main": "Potassium chloride",
      "aliases": [
       "KCl"
-     ]
+     ],
+     "p": 0.056
     },
     {
-     "name": "Sulfuric acid",
-     "tier": "medium"
+     "main": "Sulfuric acid",
+     "p": 0.05
     },
     {
-     "name": "Nitric acid",
-     "tier": "medium"
+     "main": "Nitric acid",
+     "p": 0.044
     },
     {
-     "name": "Potassium hydroxide",
-     "tier": "medium",
+     "main": "Potassium hydroxide",
      "aliases": [
       "KOH"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Calcium chloride",
-     "tier": "medium"
+     "main": "Calcium chloride",
+     "p": 0.035
     },
     {
-     "name": "Magnesium sulfate",
-     "tier": "niche"
+     "main": "Magnesium sulfate",
+     "p": 0.0028
     },
     {
-     "name": "Ammonium nitrate",
-     "tier": "niche"
+     "main": "Ammonium nitrate",
+     "p": 0.0024
     },
     {
-     "name": "Potassium nitrate",
-     "tier": "niche"
+     "main": "Potassium nitrate",
+     "p": 0.0021
     },
     {
-     "name": "Hydrobromic acid",
-     "tier": "niche"
+     "main": "Hydrobromic acid",
+     "p": 0.0018
     },
     {
-     "name": "Hydroiodic acid",
-     "tier": "niche"
+     "main": "Hydroiodic acid",
+     "p": 0.0016
     },
     {
-     "name": "Perchloric acid",
-     "tier": "niche"
+     "main": "Perchloric acid",
+     "p": 0.0014
     },
     {
-     "name": "Barium hydroxide",
-     "tier": "niche"
+     "main": "Barium hydroxide",
+     "p": 0.0012
     },
     {
-     "name": "Sodium sulfate",
-     "tier": "niche"
+     "main": "Sodium sulfate",
+     "p": 0.0011
     },
     {
-     "name": "Lithium chloride",
-     "tier": "niche"
+     "main": "Lithium chloride",
+     "p": 0.00092
     },
     {
-     "name": "Calcium hydroxide",
-     "tier": "niche"
+     "main": "Calcium hydroxide",
+     "p": 0.0008
     },
     {
-     "name": "Sodium acetate",
-     "tier": "niche"
+     "main": "Sodium acetate",
+     "p": 0.0007
     }
    ],
    "decoys": [
@@ -6138,102 +6138,102 @@
    "topic": "States of Matter",
    "answers": [
     {
-     "name": "Ionic solid",
-     "tier": "broad",
+     "main": "Ionic solid",
      "aliases": [
       "ionic crystal"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Metallic solid",
-     "tier": "broad"
+     "main": "Metallic solid",
+     "p": 0.18
     },
     {
-     "name": "Molecular solid",
-     "tier": "broad"
+     "main": "Molecular solid",
+     "p": 0.15
     },
     {
-     "name": "Crystal lattice",
-     "tier": "broad",
+     "main": "Crystal lattice",
      "aliases": [
       "lattice"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Network covalent solid",
-     "tier": "medium",
+     "main": "Network covalent solid",
      "aliases": [
       "covalent network"
-     ]
+     ],
+     "p": 0.049
     },
     {
-     "name": "Amorphous solid",
-     "tier": "medium"
+     "main": "Amorphous solid",
+     "p": 0.044
     },
     {
-     "name": "Unit cell",
-     "tier": "medium"
+     "main": "Unit cell",
+     "p": 0.039
     },
     {
-     "name": "Simple cubic",
-     "tier": "medium"
+     "main": "Simple cubic",
+     "p": 0.035
     },
     {
-     "name": "Body-centered cubic",
-     "tier": "niche",
+     "main": "Body-centered cubic",
      "aliases": [
       "BCC"
-     ]
+     ],
+     "p": 0.0025
     },
     {
-     "name": "Face-centered cubic",
-     "tier": "niche",
+     "main": "Face-centered cubic",
      "aliases": [
       "FCC"
-     ]
+     ],
+     "p": 0.0022
     },
     {
-     "name": "Hexagonal close-packed",
-     "tier": "niche",
+     "main": "Hexagonal close-packed",
      "aliases": [
       "HCP"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "Coordination number",
-     "tier": "niche"
+     "main": "Coordination number",
+     "p": 0.0016
     },
     {
-     "name": "Lattice energy",
-     "tier": "niche"
+     "main": "Lattice energy",
+     "p": 0.0014
     },
     {
-     "name": "Alloy",
-     "tier": "niche"
+     "main": "Alloy",
+     "p": 0.0012
     },
     {
-     "name": "Interstitial alloy",
-     "tier": "niche"
+     "main": "Interstitial alloy",
+     "p": 0.0011
     },
     {
-     "name": "Substitutional alloy",
-     "tier": "niche"
+     "main": "Substitutional alloy",
+     "p": 0.00093
     },
     {
-     "name": "Polymorph",
-     "tier": "niche"
+     "main": "Polymorph",
+     "p": 0.00081
     },
     {
-     "name": "Quasicrystal",
-     "tier": "niche"
+     "main": "Quasicrystal",
+     "p": 0.00071
     },
     {
-     "name": "Semiconductor",
-     "tier": "niche"
+     "main": "Semiconductor",
+     "p": 0.00061
     },
     {
-     "name": "Doping",
-     "tier": "niche"
+     "main": "Doping",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -6247,95 +6247,95 @@
    "topic": "Lab Skills",
    "answers": [
     {
-     "name": "Red",
-     "tier": "broad"
+     "main": "Red",
+     "p": 0.16
     },
     {
-     "name": "Orange",
-     "tier": "broad"
+     "main": "Orange",
+     "p": 0.13
     },
     {
-     "name": "Yellow",
-     "tier": "broad"
+     "main": "Yellow",
+     "p": 0.12
     },
     {
-     "name": "Green",
-     "tier": "broad"
+     "main": "Green",
+     "p": 0.1
     },
     {
-     "name": "Blue",
-     "tier": "broad"
+     "main": "Blue",
+     "p": 0.086
     },
     {
-     "name": "Purple",
-     "tier": "broad",
+     "main": "Purple",
      "aliases": [
       "violet"
-     ]
+     ],
+     "p": 0.074
     },
     {
-     "name": "Crimson",
-     "tier": "medium"
+     "main": "Crimson",
+     "p": 0.038
     },
     {
-     "name": "Lilac",
-     "tier": "medium"
+     "main": "Lilac",
+     "p": 0.033
     },
     {
-     "name": "Brick red",
-     "tier": "medium"
+     "main": "Brick red",
+     "p": 0.03
     },
     {
-     "name": "Blue-green",
-     "tier": "medium"
+     "main": "Blue-green",
+     "p": 0.027
     },
     {
-     "name": "Yellow-orange",
-     "tier": "medium"
+     "main": "Yellow-orange",
+     "p": 0.024
     },
     {
-     "name": "Pink",
-     "tier": "medium"
+     "main": "Pink",
+     "p": 0.021
     },
     {
-     "name": "Apple green",
-     "tier": "niche"
+     "main": "Apple green",
+     "p": 0.0019
     },
     {
-     "name": "Scarlet",
-     "tier": "niche"
+     "main": "Scarlet",
+     "p": 0.0016
     },
     {
-     "name": "Magenta",
-     "tier": "niche"
+     "main": "Magenta",
+     "p": 0.0014
     },
     {
-     "name": "Lavender",
-     "tier": "niche"
+     "main": "Lavender",
+     "p": 0.0012
     },
     {
-     "name": "Golden yellow",
-     "tier": "niche"
+     "main": "Golden yellow",
+     "p": 0.0011
     },
     {
-     "name": "Pale green",
-     "tier": "niche"
+     "main": "Pale green",
+     "p": 0.00094
     },
     {
-     "name": "Turquoise",
-     "tier": "niche"
+     "main": "Turquoise",
+     "p": 0.00082
     },
     {
-     "name": "Carmine",
-     "tier": "niche"
+     "main": "Carmine",
+     "p": 0.00071
     },
     {
-     "name": "Light blue",
-     "tier": "niche"
+     "main": "Light blue",
+     "p": 0.00062
     },
     {
-     "name": "White",
-     "tier": "niche"
+     "main": "White",
+     "p": 0.00054
     }
    ],
    "decoys": [
@@ -6349,94 +6349,94 @@
    "topic": "Periodic Table",
    "answers": [
     {
-     "name": "Sodium",
-     "tier": "broad"
+     "main": "Sodium",
+     "p": 0.17
     },
     {
-     "name": "Potassium",
-     "tier": "broad"
+     "main": "Potassium",
+     "p": 0.15
     },
     {
-     "name": "Lithium",
-     "tier": "broad"
+     "main": "Lithium",
+     "p": 0.13
     },
     {
-     "name": "Hydrogen gas",
-     "tier": "broad",
+     "main": "Hydrogen gas",
      "aliases": [
       "hydrogen"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Calcium",
-     "tier": "broad"
+     "main": "Calcium",
+     "p": 0.094
     },
     {
-     "name": "Rubidium",
-     "tier": "medium"
+     "main": "Rubidium",
+     "p": 0.041
     },
     {
-     "name": "Cesium",
-     "tier": "medium",
+     "main": "Cesium",
      "aliases": [
       "caesium"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Sodium hydroxide",
-     "tier": "medium"
+     "main": "Sodium hydroxide",
+     "p": 0.033
     },
     {
-     "name": "Potassium hydroxide",
-     "tier": "medium"
+     "main": "Potassium hydroxide",
+     "p": 0.029
     },
     {
-     "name": "Magnesium",
-     "tier": "medium"
+     "main": "Magnesium",
+     "p": 0.026
     },
     {
-     "name": "Barium",
-     "tier": "medium"
+     "main": "Barium",
+     "p": 0.023
     },
     {
-     "name": "Strontium",
-     "tier": "niche"
+     "main": "Strontium",
+     "p": 0.0021
     },
     {
-     "name": "Francium",
-     "tier": "niche"
+     "main": "Francium",
+     "p": 0.0018
     },
     {
-     "name": "Lithium hydroxide",
-     "tier": "niche"
+     "main": "Lithium hydroxide",
+     "p": 0.0016
     },
     {
-     "name": "Calcium hydroxide",
-     "tier": "niche"
+     "main": "Calcium hydroxide",
+     "p": 0.0014
     },
     {
-     "name": "Steam",
-     "tier": "niche"
+     "main": "Steam",
+     "p": 0.0012
     },
     {
-     "name": "Heat",
-     "tier": "niche"
+     "main": "Heat",
+     "p": 0.001
     },
     {
-     "name": "Rubidium hydroxide",
-     "tier": "niche"
+     "main": "Rubidium hydroxide",
+     "p": 0.00089
     },
     {
-     "name": "Cesium hydroxide",
-     "tier": "niche"
+     "main": "Cesium hydroxide",
+     "p": 0.00078
     },
     {
-     "name": "Beryllium",
-     "tier": "niche"
+     "main": "Beryllium",
+     "p": 0.00068
     },
     {
-     "name": "Radium",
-     "tier": "niche"
+     "main": "Radium",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -6451,104 +6451,104 @@
    "topic": "Atomic Structure",
    "answers": [
     {
-     "name": "Electron configuration",
-     "tier": "broad"
+     "main": "Electron configuration",
+     "p": 0.19
     },
     {
-     "name": "Orbital",
-     "tier": "broad"
+     "main": "Orbital",
+     "p": 0.17
     },
     {
-     "name": "Energy level",
-     "tier": "broad"
+     "main": "Energy level",
+     "p": 0.14
     },
     {
-     "name": "Aufbau principle",
-     "tier": "broad"
+     "main": "Aufbau principle",
+     "p": 0.12
     },
     {
-     "name": "Principal quantum number",
-     "tier": "medium",
+     "main": "Principal quantum number",
      "aliases": [
       "n"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Angular momentum quantum number",
-     "tier": "medium",
+     "main": "Angular momentum quantum number",
      "aliases": [
       "azimuthal quantum number"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Magnetic quantum number",
-     "tier": "medium"
+     "main": "Magnetic quantum number",
+     "p": 0.037
     },
     {
-     "name": "Spin quantum number",
-     "tier": "medium",
+     "main": "Spin quantum number",
      "aliases": [
       "spin"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Hund's rule",
-     "tier": "medium"
+     "main": "Hund's rule",
+     "p": 0.029
     },
     {
-     "name": "Pauli exclusion principle",
-     "tier": "medium"
+     "main": "Pauli exclusion principle",
+     "p": 0.026
     },
     {
-     "name": "Noble gas notation",
-     "tier": "niche",
+     "main": "Noble gas notation",
      "aliases": [
       "shorthand configuration"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Orbital diagram",
-     "tier": "niche"
+     "main": "Orbital diagram",
+     "p": 0.002
     },
     {
-     "name": "Subshell",
-     "tier": "niche"
+     "main": "Subshell",
+     "p": 0.0018
     },
     {
-     "name": "Degenerate orbitals",
-     "tier": "niche"
+     "main": "Degenerate orbitals",
+     "p": 0.0015
     },
     {
-     "name": "Ground state",
-     "tier": "niche"
+     "main": "Ground state",
+     "p": 0.0013
     },
     {
-     "name": "Excited state",
-     "tier": "niche"
+     "main": "Excited state",
+     "p": 0.0012
     },
     {
-     "name": "Paramagnetic",
-     "tier": "niche"
+     "main": "Paramagnetic",
+     "p": 0.001
     },
     {
-     "name": "Diamagnetic",
-     "tier": "niche"
+     "main": "Diamagnetic",
+     "p": 0.00087
     },
     {
-     "name": "Heisenberg uncertainty principle",
-     "tier": "niche"
+     "main": "Heisenberg uncertainty principle",
+     "p": 0.00076
     },
     {
-     "name": "Wave function",
-     "tier": "niche"
+     "main": "Wave function",
+     "p": 0.00066
     },
     {
-     "name": "Node",
-     "tier": "niche"
+     "main": "Node",
+     "p": 0.00057
     },
     {
-     "name": "Madelung rule",
-     "tier": "niche"
+     "main": "Madelung rule",
+     "p": 0.0005
     }
    ],
    "decoys": [

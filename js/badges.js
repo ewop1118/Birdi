@@ -9,10 +9,10 @@ window.B = window.B || {};
   const BADGES = [
     { id: "kickoff", name: "Kickoff", desc: "Finish your first game.", tier: "bronze", test: (s) => s.games >= 1 },
     { id: "six", name: "Six Points", desc: "Score your first touchdown.", tier: "bronze", test: (s) => s.tds >= 1 },
-    { id: "deep10", name: "Deep Cut", desc: "Give 10 niche answers.", tier: "bronze", test: (s) => s.ans.niche >= 10 },
-    { id: "deep50", name: "Walking Encyclopedia", desc: "Give 50 niche answers.", tier: "gold", test: (s) => s.ans.niche >= 50 },
+    { id: "deep10", name: "Deep Cut", desc: "Give 10 Rare or Legendary answers.", tier: "bronze", test: (s) => s.ans.niche + (s.ans.legend || 0) >= 10 },
+    { id: "deep50", name: "Walking Encyclopedia", desc: "Give 50 Rare or Legendary answers.", tier: "gold", test: (s) => s.ans.niche + (s.ans.legend || 0) >= 50 },
     { id: "perfect", name: "Perfect Drive", desc: "Score a touchdown without a single incomplete.", tier: "gold", test: (s, g) => g && g.sport === "football" && g.s.done === "td" && g.plays.every((p) => p.tier !== "inc") },
-    { id: "bigplay3", name: "Highlight Reel", desc: "Make 3 niche plays in one game.", tier: "silver", test: (s, g) => g && g.plays.filter((p) => p.tier === "niche").length >= 3 },
+    { id: "bigplay3", name: "Highlight Reel", desc: "Give 3 Rare or Legendary answers in one game.", tier: "silver", test: (s, g) => g && g.plays.filter((p) => p.tier === "niche" || p.tier === "legend").length >= 3 },
     { id: "streak3", name: "On a Roll", desc: "Play a daily 3 days in a row.", tier: "bronze", test: (s, g, c) => c.longest >= 3 },
     { id: "streak7", name: "Iron Streak", desc: "Play a daily 7 days in a row.", tier: "gold", test: (s, g, c) => c.longest >= 7 },
     { id: "allfive", name: "Five-Sport Athlete", desc: "Finish all five sport dailies for one subject in one day.", tier: "silver", test: (s, g, c) => c.dailyToday >= 5 },
@@ -28,7 +28,7 @@ window.B = window.B || {};
     { id: "games25", name: "Season Ticket", desc: "Play 25 games.", tier: "gold", test: (s) => s.games >= 25 },
   ];
 
-  const blank = () => ({ games: 0, wins: 0, tds: 0, plays: 0, ans: { broad: 0, medium: 0, niche: 0, inc: 0 }, subj: {}, areas: {}, sports: {} });
+  const blank = () => ({ games: 0, wins: 0, tds: 0, plays: 0, ans: { broad: 0, medium: 0, niche: 0, legend: 0, inc: 0 }, subj: {}, areas: {}, sports: {} });
   const getStats = () => ({ ...blank(), ...B.store.get("stats", {}) });
 
   // Days with at least one finished daily, walking back from today (or yesterday).
@@ -57,7 +57,7 @@ window.B = window.B || {};
       const valid = p.tier !== "inc" ? 1 : 0;
       for (const [bucket, key] of [[s.subj, p.subject], [s.areas, p.area]]) {
         const b = bucket[key] || (bucket[key] = { n: 0, valid: 0, niche: 0 });
-        b.n++; b.valid += valid; if (p.tier === "niche") b.niche++;
+        b.n++; b.valid += valid; if (p.tier === "niche" || p.tier === "legend") b.niche++;
       }
     }
     B.store.set("stats", s);

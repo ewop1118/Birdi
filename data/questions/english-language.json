@@ -6,310 +6,310 @@
    "topic": "Rhetoric",
    "answers": [
     {
-     "name": "Metaphor",
-     "tier": "broad"
+     "main": "Metaphor",
+     "p": 0.11
     },
     {
-     "name": "Simile",
-     "tier": "broad"
+     "main": "Simile",
+     "p": 0.095
     },
     {
-     "name": "Alliteration",
-     "tier": "broad"
+     "main": "Alliteration",
+     "p": 0.081
     },
     {
-     "name": "Personification",
-     "tier": "broad"
+     "main": "Personification",
+     "p": 0.07
     },
     {
-     "name": "Hyperbole",
-     "tier": "broad"
+     "main": "Hyperbole",
+     "p": 0.06
     },
     {
-     "name": "Onomatopoeia",
-     "tier": "broad"
+     "main": "Onomatopoeia",
+     "p": 0.052
     },
     {
-     "name": "Rhyme",
-     "tier": "broad"
+     "main": "Rhyme",
+     "p": 0.044
     },
     {
-     "name": "Imagery",
-     "tier": "broad"
+     "main": "Imagery",
+     "p": 0.038
     },
     {
-     "name": "Foreshadowing",
-     "tier": "broad"
+     "main": "Foreshadowing",
+     "p": 0.033
     },
     {
-     "name": "Irony",
-     "tier": "broad"
+     "main": "Irony",
+     "p": 0.028
     },
     {
-     "name": "Symbolism",
-     "tier": "medium",
+     "main": "Symbolism",
      "aliases": [
       "Symbol"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Oxymoron",
-     "tier": "medium"
+     "main": "Oxymoron",
+     "p": 0.023
     },
     {
-     "name": "Flashback",
-     "tier": "medium"
+     "main": "Flashback",
+     "p": 0.021
     },
     {
-     "name": "Allusion",
-     "tier": "medium"
+     "main": "Allusion",
+     "p": 0.019
     },
     {
-     "name": "Assonance",
-     "tier": "medium"
+     "main": "Assonance",
+     "p": 0.017
     },
     {
-     "name": "Consonance",
-     "tier": "medium"
+     "main": "Consonance",
+     "p": 0.015
     },
     {
-     "name": "Repetition",
-     "tier": "medium"
+     "main": "Repetition",
+     "p": 0.013
     },
     {
-     "name": "Paradox",
-     "tier": "medium"
+     "main": "Paradox",
+     "p": 0.012
     },
     {
-     "name": "Juxtaposition",
-     "tier": "medium"
+     "main": "Juxtaposition",
+     "p": 0.01
     },
     {
-     "name": "Satire",
-     "tier": "medium"
+     "main": "Satire",
+     "p": 0.0092
     },
     {
-     "name": "Euphemism",
-     "tier": "medium"
+     "main": "Euphemism",
+     "p": 0.0082
     },
     {
-     "name": "Idiom",
-     "tier": "medium"
+     "main": "Idiom",
+     "p": 0.0073
     },
     {
-     "name": "Pun",
-     "tier": "medium"
+     "main": "Pun",
+     "p": 0.0065
     },
     {
-     "name": "Analogy",
-     "tier": "medium"
+     "main": "Analogy",
+     "p": 0.0058
     },
     {
-     "name": "Allegory",
-     "tier": "medium"
+     "main": "Allegory",
+     "p": 0.0052
     },
     {
-     "name": "Motif",
-     "tier": "medium"
+     "main": "Motif",
+     "p": 0.0046
     },
     {
-     "name": "Dramatic Irony",
-     "tier": "medium"
+     "main": "Dramatic Irony",
+     "p": 0.0041
     },
     {
-     "name": "Situational Irony",
-     "tier": "medium"
+     "main": "Situational Irony",
+     "p": 0.0036
     },
     {
-     "name": "Verbal Irony",
-     "tier": "medium"
+     "main": "Verbal Irony",
+     "p": 0.0032
     },
     {
-     "name": "Point of View",
-     "tier": "medium"
+     "main": "Point of View",
+     "p": 0.0029
     },
     {
-     "name": "Characterization",
-     "tier": "medium"
+     "main": "Characterization",
+     "p": 0.0026
     },
     {
-     "name": "Suspense",
-     "tier": "medium"
+     "main": "Suspense",
+     "p": 0.0023
     },
     {
-     "name": "Cliffhanger",
-     "tier": "medium"
+     "main": "Cliffhanger",
+     "p": 0.002
     },
     {
-     "name": "Rhetorical Question",
-     "tier": "medium"
+     "main": "Rhetorical Question",
+     "p": 0.0018
     },
     {
-     "name": "Anaphora",
-     "tier": "medium"
+     "main": "Anaphora",
+     "p": 0.0016
     },
     {
-     "name": "Enjambment",
-     "tier": "medium"
+     "main": "Enjambment",
+     "p": 0.0014
     },
     {
-     "name": "Synecdoche",
-     "tier": "niche"
+     "main": "Synecdoche",
+     "p": 0.0013
     },
     {
-     "name": "Metonymy",
-     "tier": "niche"
+     "main": "Metonymy",
+     "p": 0.0011
     },
     {
-     "name": "Litotes",
-     "tier": "niche"
+     "main": "Litotes",
+     "p": 0.001
     },
     {
-     "name": "Chiasmus",
-     "tier": "niche"
+     "main": "Chiasmus",
+     "p": 0.00087
     },
     {
-     "name": "Zeugma",
-     "tier": "niche"
+     "main": "Zeugma",
+     "p": 0.00076
     },
     {
-     "name": "Apostrophe",
-     "tier": "niche"
+     "main": "Apostrophe",
+     "p": 0.00066
     },
     {
-     "name": "Anthropomorphism",
-     "tier": "niche"
+     "main": "Anthropomorphism",
+     "p": 0.00057
     },
     {
-     "name": "Antithesis",
-     "tier": "niche"
+     "main": "Antithesis",
+     "p": 0.0005
     },
     {
-     "name": "Asyndeton",
-     "tier": "niche"
+     "main": "Asyndeton",
+     "p": 0.00043
     },
     {
-     "name": "Polysyndeton",
-     "tier": "niche"
+     "main": "Polysyndeton",
+     "p": 0.00038
     },
     {
-     "name": "Epistrophe",
-     "tier": "niche"
+     "main": "Epistrophe",
+     "p": 0.00033
     },
     {
-     "name": "Anastrophe",
-     "tier": "niche"
+     "main": "Anastrophe",
+     "p": 0.00029
     },
     {
-     "name": "Hyperbaton",
-     "tier": "niche"
+     "main": "Hyperbaton",
+     "p": 0.00025
     },
     {
-     "name": "Aposiopesis",
-     "tier": "niche"
+     "main": "Aposiopesis",
+     "p": 0.00022
     },
     {
-     "name": "Bathos",
-     "tier": "niche"
+     "main": "Bathos",
+     "p": 0.00019
     },
     {
-     "name": "Pathetic Fallacy",
-     "tier": "niche"
+     "main": "Pathetic Fallacy",
+     "p": 0.00016
     },
     {
-     "name": "Kenning",
-     "tier": "niche"
+     "main": "Kenning",
+     "p": 0.00014
     },
     {
-     "name": "Caesura",
-     "tier": "niche"
+     "main": "Caesura",
+     "p": 0.00012
     },
     {
-     "name": "Tmesis",
-     "tier": "niche"
+     "main": "Tmesis",
+     "p": 0.00011
     },
     {
-     "name": "Epithet",
-     "tier": "niche"
+     "main": "Epithet",
+     "p": 0.000094
     },
     {
-     "name": "Malapropism",
-     "tier": "niche"
+     "main": "Malapropism",
+     "p": 0.000081
     },
     {
-     "name": "Spoonerism",
-     "tier": "niche"
+     "main": "Spoonerism",
+     "p": 0.000071
     },
     {
-     "name": "Periphrasis",
-     "tier": "niche"
+     "main": "Periphrasis",
+     "p": 0.000062
     },
     {
-     "name": "Meiosis",
-     "tier": "niche"
+     "main": "Meiosis",
+     "p": 0.000054
     },
     {
-     "name": "In Medias Res",
-     "tier": "niche"
+     "main": "In Medias Res",
+     "p": 0.000047
     },
     {
-     "name": "Deus Ex Machina",
-     "tier": "niche"
+     "main": "Deus Ex Machina",
+     "p": 0.000041
     },
     {
-     "name": "Chekhov's Gun",
-     "tier": "niche"
+     "main": "Chekhov's Gun",
+     "p": 0.000035
     },
     {
-     "name": "Red Herring",
-     "tier": "niche"
+     "main": "Red Herring",
+     "p": 0.000031
     },
     {
-     "name": "Frame Story",
-     "tier": "niche",
+     "main": "Frame Story",
      "aliases": [
       "Frame Narrative"
-     ]
+     ],
+     "p": 0.000027
     },
     {
-     "name": "Stream of Consciousness",
-     "tier": "niche"
+     "main": "Stream of Consciousness",
+     "p": 0.000023
     },
     {
-     "name": "Unreliable Narrator",
-     "tier": "niche"
+     "main": "Unreliable Narrator",
+     "p": 0.00002
     },
     {
-     "name": "Verisimilitude",
-     "tier": "niche"
+     "main": "Verisimilitude",
+     "p": 0.000018
     },
     {
-     "name": "Hamartia",
-     "tier": "niche"
+     "main": "Hamartia",
+     "p": 0.000015
     },
     {
-     "name": "Catharsis",
-     "tier": "niche"
+     "main": "Catharsis",
+     "p": 0.000013
     },
     {
-     "name": "Anagnorisis",
-     "tier": "niche"
+     "main": "Anagnorisis",
+     "p": 0.000012
     },
     {
-     "name": "Synesthesia",
-     "tier": "niche"
+     "main": "Synesthesia",
+     "p": 0.00001
     },
     {
-     "name": "Sibilance",
-     "tier": "niche"
+     "main": "Sibilance",
+     "p": 0.0000088
     },
     {
-     "name": "Cacophony",
-     "tier": "niche"
+     "main": "Cacophony",
+     "p": 0.0000076
     },
     {
-     "name": "Euphony",
-     "tier": "niche"
+     "main": "Euphony",
+     "p": 0.0000066
     }
    ]
   },
@@ -318,211 +318,211 @@
    "topic": "Grammar",
    "answers": [
     {
-     "name": "Noun",
-     "tier": "broad"
+     "main": "Noun",
+     "p": 0.14
     },
     {
-     "name": "Verb",
-     "tier": "broad"
+     "main": "Verb",
+     "p": 0.12
     },
     {
-     "name": "Adjective",
-     "tier": "broad"
+     "main": "Adjective",
+     "p": 0.1
     },
     {
-     "name": "Adverb",
-     "tier": "broad"
+     "main": "Adverb",
+     "p": 0.088
     },
     {
-     "name": "Pronoun",
-     "tier": "broad"
+     "main": "Pronoun",
+     "p": 0.076
     },
     {
-     "name": "Sentence",
-     "tier": "broad"
+     "main": "Sentence",
+     "p": 0.065
     },
     {
-     "name": "Preposition",
-     "tier": "medium"
+     "main": "Preposition",
+     "p": 0.033
     },
     {
-     "name": "Conjunction",
-     "tier": "medium"
+     "main": "Conjunction",
+     "p": 0.03
     },
     {
-     "name": "Interjection",
-     "tier": "medium"
+     "main": "Interjection",
+     "p": 0.026
     },
     {
-     "name": "Article",
-     "tier": "medium"
+     "main": "Article",
+     "p": 0.023
     },
     {
-     "name": "Subject",
-     "tier": "medium"
+     "main": "Subject",
+     "p": 0.021
     },
     {
-     "name": "Predicate",
-     "tier": "medium"
+     "main": "Predicate",
+     "p": 0.019
     },
     {
-     "name": "Clause",
-     "tier": "medium"
+     "main": "Clause",
+     "p": 0.016
     },
     {
-     "name": "Phrase",
-     "tier": "medium"
+     "main": "Phrase",
+     "p": 0.015
     },
     {
-     "name": "Direct object",
-     "tier": "medium"
+     "main": "Direct object",
+     "p": 0.013
     },
     {
-     "name": "Tense",
-     "tier": "medium"
+     "main": "Tense",
+     "p": 0.012
     },
     {
-     "name": "Gerund",
-     "tier": "medium"
+     "main": "Gerund",
+     "p": 0.01
     },
     {
-     "name": "Participle",
-     "tier": "medium"
+     "main": "Participle",
+     "p": 0.0092
     },
     {
-     "name": "Infinitive",
-     "tier": "medium"
+     "main": "Infinitive",
+     "p": 0.0082
     },
     {
-     "name": "Prefix",
-     "tier": "medium"
+     "main": "Prefix",
+     "p": 0.0073
     },
     {
-     "name": "Suffix",
-     "tier": "medium"
+     "main": "Suffix",
+     "p": 0.0065
     },
     {
-     "name": "Indirect object",
-     "tier": "niche"
+     "main": "Indirect object",
+     "p": 0.0017
     },
     {
-     "name": "Appositive",
-     "tier": "niche"
+     "main": "Appositive",
+     "p": 0.0014
     },
     {
-     "name": "Subjunctive",
-     "tier": "niche",
+     "main": "Subjunctive",
      "aliases": [
       "subjunctive mood"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Imperative",
-     "tier": "niche",
+     "main": "Imperative",
      "aliases": [
       "imperative mood"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Indicative",
-     "tier": "niche",
+     "main": "Indicative",
      "aliases": [
       "indicative mood"
-     ]
+     ],
+     "p": 0.00095
     },
     {
-     "name": "Auxiliary verb",
-     "tier": "niche",
+     "main": "Auxiliary verb",
      "aliases": [
       "helping verb"
-     ]
+     ],
+     "p": 0.00083
     },
     {
-     "name": "Modal verb",
-     "tier": "niche"
+     "main": "Modal verb",
+     "p": 0.00072
     },
     {
-     "name": "Dependent clause",
-     "tier": "niche",
+     "main": "Dependent clause",
      "aliases": [
       "subordinate clause"
-     ]
+     ],
+     "p": 0.00063
     },
     {
-     "name": "Independent clause",
-     "tier": "niche"
+     "main": "Independent clause",
+     "p": 0.00054
     },
     {
-     "name": "Relative clause",
-     "tier": "niche"
+     "main": "Relative clause",
+     "p": 0.00047
     },
     {
-     "name": "Predicate nominative",
-     "tier": "niche"
+     "main": "Predicate nominative",
+     "p": 0.00041
     },
     {
-     "name": "Predicate adjective",
-     "tier": "niche"
+     "main": "Predicate adjective",
+     "p": 0.00036
     },
     {
-     "name": "Determiner",
-     "tier": "niche"
+     "main": "Determiner",
+     "p": 0.00031
     },
     {
-     "name": "Antecedent",
-     "tier": "niche"
+     "main": "Antecedent",
+     "p": 0.00027
     },
     {
-     "name": "Dangling modifier",
-     "tier": "niche"
+     "main": "Dangling modifier",
+     "p": 0.00024
     },
     {
-     "name": "Split infinitive",
-     "tier": "niche"
+     "main": "Split infinitive",
+     "p": 0.00021
     },
     {
-     "name": "Passive voice",
-     "tier": "niche"
+     "main": "Passive voice",
+     "p": 0.00018
     },
     {
-     "name": "Active voice",
-     "tier": "niche"
+     "main": "Active voice",
+     "p": 0.00016
     },
     {
-     "name": "Transitive verb",
-     "tier": "niche"
+     "main": "Transitive verb",
+     "p": 0.00014
     },
     {
-     "name": "Intransitive verb",
-     "tier": "niche"
+     "main": "Intransitive verb",
+     "p": 0.00012
     },
     {
-     "name": "Linking verb",
-     "tier": "niche"
+     "main": "Linking verb",
+     "p": 0.0001
     },
     {
-     "name": "Possessive",
-     "tier": "niche"
+     "main": "Possessive",
+     "p": 0.000089
     },
     {
-     "name": "Comma splice",
-     "tier": "niche"
+     "main": "Comma splice",
+     "p": 0.000078
     },
     {
-     "name": "Conjunctive adverb",
-     "tier": "niche"
+     "main": "Conjunctive adverb",
+     "p": 0.000067
     },
     {
-     "name": "Expletive",
-     "tier": "niche"
+     "main": "Expletive",
+     "p": 0.000059
     },
     {
-     "name": "Morpheme",
-     "tier": "niche"
+     "main": "Morpheme",
+     "p": 0.000051
     },
     {
-     "name": "Syntax",
-     "tier": "niche"
+     "main": "Syntax",
+     "p": 0.000044
     }
    ]
   },
@@ -531,96 +531,96 @@
    "topic": "Rhetorical Situation",
    "answers": [
     {
-     "name": "Ethos",
-     "tier": "broad"
+     "main": "Ethos",
+     "p": 0.17
     },
     {
-     "name": "Pathos",
-     "tier": "broad"
+     "main": "Pathos",
+     "p": 0.15
     },
     {
-     "name": "Logos",
-     "tier": "broad"
+     "main": "Logos",
+     "p": 0.13
     },
     {
-     "name": "Audience",
-     "tier": "broad"
+     "main": "Audience",
+     "p": 0.11
     },
     {
-     "name": "Purpose",
-     "tier": "broad"
+     "main": "Purpose",
+     "p": 0.094
     },
     {
-     "name": "Speaker",
-     "tier": "medium"
+     "main": "Speaker",
+     "p": 0.041
     },
     {
-     "name": "Exigence",
-     "tier": "medium"
+     "main": "Exigence",
+     "p": 0.037
     },
     {
-     "name": "Context",
-     "tier": "medium"
+     "main": "Context",
+     "p": 0.033
     },
     {
-     "name": "Message",
-     "tier": "medium"
+     "main": "Message",
+     "p": 0.029
     },
     {
-     "name": "Kairos",
-     "tier": "medium"
+     "main": "Kairos",
+     "p": 0.026
     },
     {
-     "name": "Occasion",
-     "tier": "medium"
+     "main": "Occasion",
+     "p": 0.023
     },
     {
-     "name": "Rhetorical triangle",
-     "tier": "niche"
+     "main": "Rhetorical triangle",
+     "p": 0.0021
     },
     {
-     "name": "SOAPSTone",
-     "tier": "niche"
+     "main": "SOAPSTone",
+     "p": 0.0018
     },
     {
-     "name": "Subject",
-     "tier": "niche"
+     "main": "Subject",
+     "p": 0.0016
     },
     {
-     "name": "Tone",
-     "tier": "niche"
+     "main": "Tone",
+     "p": 0.0014
     },
     {
-     "name": "Constraints",
-     "tier": "niche"
+     "main": "Constraints",
+     "p": 0.0012
     },
     {
-     "name": "Persona",
-     "tier": "niche"
+     "main": "Persona",
+     "p": 0.001
     },
     {
-     "name": "Medium",
-     "tier": "niche"
+     "main": "Medium",
+     "p": 0.00089
     },
     {
-     "name": "Genre",
-     "tier": "niche"
+     "main": "Genre",
+     "p": 0.00078
     },
     {
-     "name": "Stakes",
-     "tier": "niche"
+     "main": "Stakes",
+     "p": 0.00068
     },
     {
-     "name": "Rhetor",
-     "tier": "niche"
+     "main": "Rhetor",
+     "p": 0.00059
     },
     {
-     "name": "Telos",
-     "tier": "niche"
+     "main": "Telos",
+     "p": 0.00051
     },
     {
-     "name": "Mythos",
-     "tier": "niche"
+     "main": "Mythos",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -634,106 +634,106 @@
    "topic": "Argument",
    "answers": [
     {
-     "name": "Deductive reasoning",
-     "tier": "broad",
+     "main": "Deductive reasoning",
      "aliases": [
       "deduction"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Inductive reasoning",
-     "tier": "broad",
+     "main": "Inductive reasoning",
      "aliases": [
       "induction"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Claim",
-     "tier": "broad"
+     "main": "Claim",
+     "p": 0.13
     },
     {
-     "name": "Evidence",
-     "tier": "broad"
+     "main": "Evidence",
+     "p": 0.11
     },
     {
-     "name": "Counterargument",
-     "tier": "broad"
+     "main": "Counterargument",
+     "p": 0.094
     },
     {
-     "name": "Syllogism",
-     "tier": "medium"
+     "main": "Syllogism",
+     "p": 0.041
     },
     {
-     "name": "Rebuttal",
-     "tier": "medium"
+     "main": "Rebuttal",
+     "p": 0.037
     },
     {
-     "name": "Concession",
-     "tier": "medium"
+     "main": "Concession",
+     "p": 0.033
     },
     {
-     "name": "Refutation",
-     "tier": "medium"
+     "main": "Refutation",
+     "p": 0.029
     },
     {
-     "name": "Warrant",
-     "tier": "medium"
+     "main": "Warrant",
+     "p": 0.026
     },
     {
-     "name": "Thesis",
-     "tier": "medium"
+     "main": "Thesis",
+     "p": 0.023
     },
     {
-     "name": "Enthymeme",
-     "tier": "niche"
+     "main": "Enthymeme",
+     "p": 0.0021
     },
     {
-     "name": "Toulmin model",
-     "tier": "niche"
+     "main": "Toulmin model",
+     "p": 0.0018
     },
     {
-     "name": "Rogerian argument",
-     "tier": "niche"
+     "main": "Rogerian argument",
+     "p": 0.0016
     },
     {
-     "name": "Classical argument",
-     "tier": "niche"
+     "main": "Classical argument",
+     "p": 0.0014
     },
     {
-     "name": "Abductive reasoning",
-     "tier": "niche"
+     "main": "Abductive reasoning",
+     "p": 0.0012
     },
     {
-     "name": "Qualifier",
-     "tier": "niche"
+     "main": "Qualifier",
+     "p": 0.001
     },
     {
-     "name": "Backing",
-     "tier": "niche"
+     "main": "Backing",
+     "p": 0.00089
     },
     {
-     "name": "Line of reasoning",
-     "tier": "niche"
+     "main": "Line of reasoning",
+     "p": 0.00078
     },
     {
-     "name": "Analogy",
-     "tier": "niche"
+     "main": "Analogy",
+     "p": 0.00068
     },
     {
-     "name": "Causal argument",
-     "tier": "niche"
+     "main": "Causal argument",
+     "p": 0.00059
     },
     {
-     "name": "Proposal argument",
-     "tier": "niche"
+     "main": "Proposal argument",
+     "p": 0.00051
     },
     {
-     "name": "Definition argument",
-     "tier": "niche"
+     "main": "Definition argument",
+     "p": 0.00044
     },
     {
-     "name": "Evaluation argument",
-     "tier": "niche"
+     "main": "Evaluation argument",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -747,118 +747,118 @@
    "topic": "Argument",
    "answers": [
     {
-     "name": "Ad hominem",
-     "tier": "broad"
+     "main": "Ad hominem",
+     "p": 0.18
     },
     {
-     "name": "Straw man",
-     "tier": "broad"
+     "main": "Straw man",
+     "p": 0.15
     },
     {
-     "name": "Slippery slope",
-     "tier": "broad"
+     "main": "Slippery slope",
+     "p": 0.13
     },
     {
-     "name": "Bandwagon",
-     "tier": "broad"
+     "main": "Bandwagon",
+     "p": 0.11
     },
     {
-     "name": "Red herring",
-     "tier": "broad"
+     "main": "Red herring",
+     "p": 0.096
     },
     {
-     "name": "False dilemma",
-     "tier": "medium",
+     "main": "False dilemma",
      "aliases": [
       "either-or fallacy",
       "false dichotomy"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Circular reasoning",
-     "tier": "medium",
+     "main": "Circular reasoning",
      "aliases": [
       "begging the question"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Hasty generalization",
-     "tier": "medium"
+     "main": "Hasty generalization",
+     "p": 0.033
     },
     {
-     "name": "Appeal to authority",
-     "tier": "medium"
+     "main": "Appeal to authority",
+     "p": 0.03
     },
     {
-     "name": "Post hoc",
-     "tier": "medium",
+     "main": "Post hoc",
      "aliases": [
       "post hoc ergo propter hoc"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Tu quoque",
-     "tier": "niche"
+     "main": "Tu quoque",
+     "p": 0.0021
     },
     {
-     "name": "Appeal to ignorance",
-     "tier": "niche"
+     "main": "Appeal to ignorance",
+     "p": 0.0018
     },
     {
-     "name": "Non sequitur",
-     "tier": "niche"
+     "main": "Non sequitur",
+     "p": 0.0016
     },
     {
-     "name": "Genetic fallacy",
-     "tier": "niche"
+     "main": "Genetic fallacy",
+     "p": 0.0014
     },
     {
-     "name": "No true Scotsman",
-     "tier": "niche"
+     "main": "No true Scotsman",
+     "p": 0.0012
     },
     {
-     "name": "Loaded question",
-     "tier": "niche"
+     "main": "Loaded question",
+     "p": 0.0011
     },
     {
-     "name": "Equivocation",
-     "tier": "niche"
+     "main": "Equivocation",
+     "p": 0.00092
     },
     {
-     "name": "Appeal to tradition",
-     "tier": "niche"
+     "main": "Appeal to tradition",
+     "p": 0.0008
     },
     {
-     "name": "Appeal to nature",
-     "tier": "niche"
+     "main": "Appeal to nature",
+     "p": 0.00069
     },
     {
-     "name": "Sunk cost fallacy",
-     "tier": "niche"
+     "main": "Sunk cost fallacy",
+     "p": 0.0006
     },
     {
-     "name": "Texas sharpshooter",
-     "tier": "niche"
+     "main": "Texas sharpshooter",
+     "p": 0.00052
     },
     {
-     "name": "Composition fallacy",
-     "tier": "niche"
+     "main": "Composition fallacy",
+     "p": 0.00046
     },
     {
-     "name": "Division fallacy",
-     "tier": "niche"
+     "main": "Division fallacy",
+     "p": 0.0004
     },
     {
-     "name": "Middle ground fallacy",
-     "tier": "niche"
+     "main": "Middle ground fallacy",
+     "p": 0.00035
     },
     {
-     "name": "Gish gallop",
-     "tier": "niche"
+     "main": "Gish gallop",
+     "p": 0.0003
     },
     {
-     "name": "Whataboutism",
-     "tier": "niche"
+     "main": "Whataboutism",
+     "p": 0.00026
     }
    ],
    "decoys": [
@@ -872,136 +872,136 @@
    "topic": "Style",
    "answers": [
     {
-     "name": "Sarcastic",
-     "tier": "broad"
+     "main": "Sarcastic",
+     "p": 0.15
     },
     {
-     "name": "Serious",
-     "tier": "broad"
+     "main": "Serious",
+     "p": 0.13
     },
     {
-     "name": "Humorous",
-     "tier": "broad"
+     "main": "Humorous",
+     "p": 0.11
     },
     {
-     "name": "Angry",
-     "tier": "broad"
+     "main": "Angry",
+     "p": 0.095
     },
     {
-     "name": "Hopeful",
-     "tier": "broad"
+     "main": "Hopeful",
+     "p": 0.082
     },
     {
-     "name": "Sad",
-     "tier": "broad"
+     "main": "Sad",
+     "p": 0.071
     },
     {
-     "name": "Ironic",
-     "tier": "medium"
+     "main": "Ironic",
+     "p": 0.036
     },
     {
-     "name": "Nostalgic",
-     "tier": "medium"
+     "main": "Nostalgic",
+     "p": 0.032
     },
     {
-     "name": "Optimistic",
-     "tier": "medium"
+     "main": "Optimistic",
+     "p": 0.029
     },
     {
-     "name": "Pessimistic",
-     "tier": "medium"
+     "main": "Pessimistic",
+     "p": 0.025
     },
     {
-     "name": "Formal",
-     "tier": "medium"
+     "main": "Formal",
+     "p": 0.023
     },
     {
-     "name": "Informal",
-     "tier": "medium"
+     "main": "Informal",
+     "p": 0.02
     },
     {
-     "name": "Critical",
-     "tier": "medium"
+     "main": "Critical",
+     "p": 0.018
     },
     {
-     "name": "Sincere",
-     "tier": "medium"
+     "main": "Sincere",
+     "p": 0.016
     },
     {
-     "name": "Sardonic",
-     "tier": "niche"
+     "main": "Sardonic",
+     "p": 0.0018
     },
     {
-     "name": "Wry",
-     "tier": "niche"
+     "main": "Wry",
+     "p": 0.0016
     },
     {
-     "name": "Didactic",
-     "tier": "niche"
+     "main": "Didactic",
+     "p": 0.0014
     },
     {
-     "name": "Indignant",
-     "tier": "niche"
+     "main": "Indignant",
+     "p": 0.0012
     },
     {
-     "name": "Reverent",
-     "tier": "niche"
+     "main": "Reverent",
+     "p": 0.001
     },
     {
-     "name": "Condescending",
-     "tier": "niche"
+     "main": "Condescending",
+     "p": 0.0009
     },
     {
-     "name": "Melancholy",
-     "tier": "niche"
+     "main": "Melancholy",
+     "p": 0.00078
     },
     {
-     "name": "Somber",
-     "tier": "niche"
+     "main": "Somber",
+     "p": 0.00068
     },
     {
-     "name": "Whimsical",
-     "tier": "niche"
+     "main": "Whimsical",
+     "p": 0.00059
     },
     {
-     "name": "Contemptuous",
-     "tier": "niche"
+     "main": "Contemptuous",
+     "p": 0.00051
     },
     {
-     "name": "Ambivalent",
-     "tier": "niche"
+     "main": "Ambivalent",
+     "p": 0.00045
     },
     {
-     "name": "Incredulous",
-     "tier": "niche"
+     "main": "Incredulous",
+     "p": 0.00039
     },
     {
-     "name": "Earnest",
-     "tier": "niche"
+     "main": "Earnest",
+     "p": 0.00034
     },
     {
-     "name": "Cynical",
-     "tier": "niche"
+     "main": "Cynical",
+     "p": 0.00029
     },
     {
-     "name": "Laudatory",
-     "tier": "niche"
+     "main": "Laudatory",
+     "p": 0.00026
     },
     {
-     "name": "Scathing",
-     "tier": "niche"
+     "main": "Scathing",
+     "p": 0.00022
     },
     {
-     "name": "Elegiac",
-     "tier": "niche"
+     "main": "Elegiac",
+     "p": 0.00019
     },
     {
-     "name": "Urgent",
-     "tier": "niche"
+     "main": "Urgent",
+     "p": 0.00017
     },
     {
-     "name": "Conciliatory",
-     "tier": "niche"
+     "main": "Conciliatory",
+     "p": 0.00015
     }
    ],
    "decoys": [
@@ -1015,98 +1015,98 @@
    "topic": "Syntax",
    "answers": [
     {
-     "name": "Simple sentence",
-     "tier": "broad"
+     "main": "Simple sentence",
+     "p": 0.19
     },
     {
-     "name": "Compound sentence",
-     "tier": "broad"
+     "main": "Compound sentence",
+     "p": 0.17
     },
     {
-     "name": "Complex sentence",
-     "tier": "broad"
+     "main": "Complex sentence",
+     "p": 0.14
     },
     {
-     "name": "Question",
-     "tier": "broad",
+     "main": "Question",
      "aliases": [
       "interrogative"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Compound-complex sentence",
-     "tier": "medium"
+     "main": "Compound-complex sentence",
+     "p": 0.046
     },
     {
-     "name": "Declarative",
-     "tier": "medium"
+     "main": "Declarative",
+     "p": 0.041
     },
     {
-     "name": "Imperative",
-     "tier": "medium"
+     "main": "Imperative",
+     "p": 0.037
     },
     {
-     "name": "Exclamatory",
-     "tier": "medium"
+     "main": "Exclamatory",
+     "p": 0.033
     },
     {
-     "name": "Fragment",
-     "tier": "medium"
+     "main": "Fragment",
+     "p": 0.029
     },
     {
-     "name": "Run-on",
-     "tier": "medium"
+     "main": "Run-on",
+     "p": 0.026
     },
     {
-     "name": "Periodic sentence",
-     "tier": "niche"
+     "main": "Periodic sentence",
+     "p": 0.0023
     },
     {
-     "name": "Loose sentence",
-     "tier": "niche",
+     "main": "Loose sentence",
      "aliases": [
       "cumulative sentence"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Balanced sentence",
-     "tier": "niche"
+     "main": "Balanced sentence",
+     "p": 0.0018
     },
     {
-     "name": "Parallel structure",
-     "tier": "niche"
+     "main": "Parallel structure",
+     "p": 0.0015
     },
     {
-     "name": "Rhetorical question",
-     "tier": "niche"
+     "main": "Rhetorical question",
+     "p": 0.0013
     },
     {
-     "name": "Comma splice",
-     "tier": "niche"
+     "main": "Comma splice",
+     "p": 0.0012
     },
     {
-     "name": "Telegraphic sentence",
-     "tier": "niche"
+     "main": "Telegraphic sentence",
+     "p": 0.001
     },
     {
-     "name": "Inverted syntax",
-     "tier": "niche"
+     "main": "Inverted syntax",
+     "p": 0.00087
     },
     {
-     "name": "Antithetical sentence",
-     "tier": "niche"
+     "main": "Antithetical sentence",
+     "p": 0.00076
     },
     {
-     "name": "Chiasmus",
-     "tier": "niche"
+     "main": "Chiasmus",
+     "p": 0.00066
     },
     {
-     "name": "Asyndeton",
-     "tier": "niche"
+     "main": "Asyndeton",
+     "p": 0.00057
     },
     {
-     "name": "Polysyndeton",
-     "tier": "niche"
+     "main": "Polysyndeton",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -1120,103 +1120,103 @@
    "topic": "Mechanics",
    "answers": [
     {
-     "name": "Period",
-     "tier": "broad"
+     "main": "Period",
+     "p": 0.17
     },
     {
-     "name": "Comma",
-     "tier": "broad"
+     "main": "Comma",
+     "p": 0.15
     },
     {
-     "name": "Question mark",
-     "tier": "broad"
+     "main": "Question mark",
+     "p": 0.13
     },
     {
-     "name": "Exclamation point",
-     "tier": "broad",
+     "main": "Exclamation point",
      "aliases": [
       "exclamation mark"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Apostrophe",
-     "tier": "broad"
+     "main": "Apostrophe",
+     "p": 0.094
     },
     {
-     "name": "Semicolon",
-     "tier": "medium"
+     "main": "Semicolon",
+     "p": 0.041
     },
     {
-     "name": "Colon",
-     "tier": "medium"
+     "main": "Colon",
+     "p": 0.037
     },
     {
-     "name": "Quotation marks",
-     "tier": "medium"
+     "main": "Quotation marks",
+     "p": 0.033
     },
     {
-     "name": "Parentheses",
-     "tier": "medium"
+     "main": "Parentheses",
+     "p": 0.029
     },
     {
-     "name": "Hyphen",
-     "tier": "medium"
+     "main": "Hyphen",
+     "p": 0.026
     },
     {
-     "name": "Dash",
-     "tier": "medium"
+     "main": "Dash",
+     "p": 0.023
     },
     {
-     "name": "Em dash",
-     "tier": "niche"
+     "main": "Em dash",
+     "p": 0.0021
     },
     {
-     "name": "En dash",
-     "tier": "niche"
+     "main": "En dash",
+     "p": 0.0018
     },
     {
-     "name": "Ellipsis",
-     "tier": "niche"
+     "main": "Ellipsis",
+     "p": 0.0016
     },
     {
-     "name": "Brackets",
-     "tier": "niche"
+     "main": "Brackets",
+     "p": 0.0014
     },
     {
-     "name": "Slash",
-     "tier": "niche"
+     "main": "Slash",
+     "p": 0.0012
     },
     {
-     "name": "Interrobang",
-     "tier": "niche"
+     "main": "Interrobang",
+     "p": 0.001
     },
     {
-     "name": "Guillemets",
-     "tier": "niche"
+     "main": "Guillemets",
+     "p": 0.00089
     },
     {
-     "name": "Asterisk",
-     "tier": "niche"
+     "main": "Asterisk",
+     "p": 0.00078
     },
     {
-     "name": "Braces",
-     "tier": "niche"
+     "main": "Braces",
+     "p": 0.00068
     },
     {
-     "name": "Pilcrow",
-     "tier": "niche"
+     "main": "Pilcrow",
+     "p": 0.00059
     },
     {
-     "name": "Section sign",
-     "tier": "niche"
+     "main": "Section sign",
+     "p": 0.00051
     },
     {
-     "name": "Interpunct",
-     "tier": "niche"
+     "main": "Interpunct",
+     "p": 0.00044
     },
     {
-     "name": "Tilde",
-     "tier": "niche"
+     "main": "Tilde",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -1230,112 +1230,112 @@
    "topic": "Genres of Nonfiction",
    "answers": [
     {
-     "name": "Argumentative essay",
-     "tier": "broad"
+     "main": "Argumentative essay",
+     "p": 0.17
     },
     {
-     "name": "Persuasive essay",
-     "tier": "broad"
+     "main": "Persuasive essay",
+     "p": 0.14
     },
     {
-     "name": "Narrative essay",
-     "tier": "broad"
+     "main": "Narrative essay",
+     "p": 0.12
     },
     {
-     "name": "Expository essay",
-     "tier": "broad"
+     "main": "Expository essay",
+     "p": 0.11
     },
     {
-     "name": "Research paper",
-     "tier": "broad"
+     "main": "Research paper",
+     "p": 0.092
     },
     {
-     "name": "Rhetorical analysis",
-     "tier": "medium"
+     "main": "Rhetorical analysis",
+     "p": 0.04
     },
     {
-     "name": "Synthesis essay",
-     "tier": "medium"
+     "main": "Synthesis essay",
+     "p": 0.036
     },
     {
-     "name": "Compare and contrast essay",
-     "tier": "medium"
+     "main": "Compare and contrast essay",
+     "p": 0.032
     },
     {
-     "name": "Cause and effect essay",
-     "tier": "medium"
+     "main": "Cause and effect essay",
+     "p": 0.028
     },
     {
-     "name": "Memoir",
-     "tier": "medium"
+     "main": "Memoir",
+     "p": 0.025
     },
     {
-     "name": "Op-ed",
-     "tier": "medium"
+     "main": "Op-ed",
+     "p": 0.022
     },
     {
-     "name": "Speech",
-     "tier": "medium"
+     "main": "Speech",
+     "p": 0.02
     },
     {
-     "name": "Personal essay",
-     "tier": "niche"
+     "main": "Personal essay",
+     "p": 0.002
     },
     {
-     "name": "Satire",
-     "tier": "niche"
+     "main": "Satire",
+     "p": 0.0017
     },
     {
-     "name": "Manifesto",
-     "tier": "niche"
+     "main": "Manifesto",
+     "p": 0.0015
     },
     {
-     "name": "Editorial",
-     "tier": "niche"
+     "main": "Editorial",
+     "p": 0.0013
     },
     {
-     "name": "Letter to the editor",
-     "tier": "niche"
+     "main": "Letter to the editor",
+     "p": 0.0012
     },
     {
-     "name": "Commencement address",
-     "tier": "niche"
+     "main": "Commencement address",
+     "p": 0.001
     },
     {
-     "name": "Sermon",
-     "tier": "niche"
+     "main": "Sermon",
+     "p": 0.00087
     },
     {
-     "name": "Elegy",
-     "tier": "niche"
+     "main": "Elegy",
+     "p": 0.00076
     },
     {
-     "name": "Polemic",
-     "tier": "niche"
+     "main": "Polemic",
+     "p": 0.00066
     },
     {
-     "name": "Treatise",
-     "tier": "niche"
+     "main": "Treatise",
+     "p": 0.00057
     },
     {
-     "name": "Profile",
-     "tier": "niche"
+     "main": "Profile",
+     "p": 0.0005
     },
     {
-     "name": "Lyric essay",
-     "tier": "niche"
+     "main": "Lyric essay",
+     "p": 0.00043
     },
     {
-     "name": "Personal statement",
-     "tier": "niche"
+     "main": "Personal statement",
+     "p": 0.00038
     },
     {
-     "name": "Annotated bibliography",
-     "tier": "niche"
+     "main": "Annotated bibliography",
+     "p": 0.00033
     },
     {
-     "name": "Literature review",
-     "tier": "niche"
+     "main": "Literature review",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1349,99 +1349,99 @@
    "topic": "Historical Rhetoric",
    "answers": [
     {
-     "name": "I Have a Dream",
-     "tier": "broad"
+     "main": "I Have a Dream",
+     "p": 0.19
     },
     {
-     "name": "Gettysburg Address",
-     "tier": "broad"
+     "main": "Gettysburg Address",
+     "p": 0.17
     },
     {
-     "name": "Inaugural address",
-     "tier": "broad",
+     "main": "Inaugural address",
      "aliases": [
       "JFK inaugural"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Pearl Harbor speech",
-     "tier": "broad"
+     "main": "Pearl Harbor speech",
+     "p": 0.12
     },
     {
-     "name": "Ain't I a Woman",
-     "tier": "medium"
+     "main": "Ain't I a Woman",
+     "p": 0.046
     },
     {
-     "name": "Give me liberty or give me death",
-     "tier": "medium"
+     "main": "Give me liberty or give me death",
+     "p": 0.041
     },
     {
-     "name": "A House Divided",
-     "tier": "medium"
+     "main": "A House Divided",
+     "p": 0.037
     },
     {
-     "name": "Farewell Address",
-     "tier": "medium"
+     "main": "Farewell Address",
+     "p": 0.033
     },
     {
-     "name": "The Ballot or the Bullet",
-     "tier": "medium"
+     "main": "The Ballot or the Bullet",
+     "p": 0.029
     },
     {
-     "name": "Day of Infamy",
-     "tier": "medium"
+     "main": "Day of Infamy",
+     "p": 0.026
     },
     {
-     "name": "Second Inaugural Address",
-     "tier": "niche"
+     "main": "Second Inaugural Address",
+     "p": 0.0023
     },
     {
-     "name": "Four Freedoms",
-     "tier": "niche"
+     "main": "Four Freedoms",
+     "p": 0.002
     },
     {
-     "name": "What to the Slave Is the Fourth of July",
-     "tier": "niche"
+     "main": "What to the Slave Is the Fourth of July",
+     "p": 0.0018
     },
     {
-     "name": "Cross of Gold",
-     "tier": "niche"
+     "main": "Cross of Gold",
+     "p": 0.0015
     },
     {
-     "name": "I've Been to the Mountaintop",
-     "tier": "niche"
+     "main": "I've Been to the Mountaintop",
+     "p": 0.0013
     },
     {
-     "name": "Checkers speech",
-     "tier": "niche"
+     "main": "Checkers speech",
+     "p": 0.0012
     },
     {
-     "name": "Tear down this wall",
-     "tier": "niche"
+     "main": "Tear down this wall",
+     "p": 0.001
     },
     {
-     "name": "Challenger disaster speech",
-     "tier": "niche"
+     "main": "Challenger disaster speech",
+     "p": 0.00087
     },
     {
-     "name": "Ich bin ein Berliner",
-     "tier": "niche"
+     "main": "Ich bin ein Berliner",
+     "p": 0.00076
     },
     {
-     "name": "Women's Rights Are Human Rights",
-     "tier": "niche"
+     "main": "Women's Rights Are Human Rights",
+     "p": 0.00066
     },
     {
-     "name": "A More Perfect Union",
-     "tier": "niche"
+     "main": "A More Perfect Union",
+     "p": 0.00057
     },
     {
-     "name": "Atlanta Exposition Address",
-     "tier": "niche"
+     "main": "Atlanta Exposition Address",
+     "p": 0.0005
     },
     {
-     "name": "Learning to Read",
-     "tier": "niche"
+     "main": "Learning to Read",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -1455,178 +1455,178 @@
    "topic": "Authors of Nonfiction",
    "answers": [
     {
-     "name": "Ralph Waldo Emerson",
-     "tier": "broad",
+     "main": "Ralph Waldo Emerson",
      "aliases": [
       "Emerson"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Henry David Thoreau",
-     "tier": "broad",
+     "main": "Henry David Thoreau",
      "aliases": [
       "Thoreau"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Martin Luther King Jr.",
-     "tier": "broad",
+     "main": "Martin Luther King Jr.",
      "aliases": [
       "MLK"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Frederick Douglass",
-     "tier": "broad",
+     "main": "Frederick Douglass",
      "aliases": [
       "Douglass"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "George Orwell",
-     "tier": "broad",
+     "main": "George Orwell",
      "aliases": [
       "Orwell"
-     ]
+     ],
+     "p": 0.092
     },
     {
-     "name": "James Baldwin",
-     "tier": "medium",
+     "main": "James Baldwin",
      "aliases": [
       "Baldwin"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Joan Didion",
-     "tier": "medium",
+     "main": "Joan Didion",
      "aliases": [
       "Didion"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Mark Twain",
-     "tier": "medium",
+     "main": "Mark Twain",
      "aliases": [
       "Twain"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Virginia Woolf",
-     "tier": "medium",
+     "main": "Virginia Woolf",
      "aliases": [
       "Woolf"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "E.B. White",
-     "tier": "medium"
+     "main": "E.B. White",
+     "p": 0.025
     },
     {
-     "name": "Jonathan Swift",
-     "tier": "medium",
+     "main": "Jonathan Swift",
      "aliases": [
       "Swift"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Rachel Carson",
-     "tier": "medium",
+     "main": "Rachel Carson",
      "aliases": [
       "Carson"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Annie Dillard",
-     "tier": "niche",
+     "main": "Annie Dillard",
      "aliases": [
       "Dillard"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Zora Neale Hurston",
-     "tier": "niche",
+     "main": "Zora Neale Hurston",
      "aliases": [
       "Hurston"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Michel de Montaigne",
-     "tier": "niche",
+     "main": "Michel de Montaigne",
      "aliases": [
       "Montaigne"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Francis Bacon",
-     "tier": "niche",
+     "main": "Francis Bacon",
      "aliases": [
       "Bacon"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Susan Sontag",
-     "tier": "niche",
+     "main": "Susan Sontag",
      "aliases": [
       "Sontag"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Ta-Nehisi Coates",
-     "tier": "niche",
+     "main": "Ta-Nehisi Coates",
      "aliases": [
       "Coates"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Malcolm Gladwell",
-     "tier": "niche",
+     "main": "Malcolm Gladwell",
      "aliases": [
       "Gladwell"
-     ]
+     ],
+     "p": 0.00087
     },
     {
-     "name": "David Foster Wallace",
-     "tier": "niche"
+     "main": "David Foster Wallace",
+     "p": 0.00076
     },
     {
-     "name": "Brent Staples",
-     "tier": "niche",
+     "main": "Brent Staples",
      "aliases": [
       "Staples"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Richard Rodriguez",
-     "tier": "niche"
+     "main": "Richard Rodriguez",
+     "p": 0.00057
     },
     {
-     "name": "Mary Wollstonecraft",
-     "tier": "niche",
+     "main": "Mary Wollstonecraft",
      "aliases": [
       "Wollstonecraft"
-     ]
+     ],
+     "p": 0.0005
     },
     {
-     "name": "Samuel Johnson",
-     "tier": "niche"
+     "main": "Samuel Johnson",
+     "p": 0.00043
     },
     {
-     "name": "Gloria Anzaldua",
-     "tier": "niche",
+     "main": "Gloria Anzaldua",
      "aliases": [
       "Anzaldúa"
-     ]
+     ],
+     "p": 0.00038
     },
     {
-     "name": "bell hooks",
-     "tier": "niche"
+     "main": "bell hooks",
+     "p": 0.00033
     },
     {
-     "name": "Jamaica Kincaid",
-     "tier": "niche",
+     "main": "Jamaica Kincaid",
      "aliases": [
       "Kincaid"
-     ]
+     ],
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1640,103 +1640,103 @@
    "topic": "Composition",
    "answers": [
     {
-     "name": "Introduction",
-     "tier": "broad"
+     "main": "Introduction",
+     "p": 0.17
     },
     {
-     "name": "Thesis statement",
-     "tier": "broad",
+     "main": "Thesis statement",
      "aliases": [
       "thesis"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Body paragraph",
-     "tier": "broad"
+     "main": "Body paragraph",
+     "p": 0.13
     },
     {
-     "name": "Conclusion",
-     "tier": "broad"
+     "main": "Conclusion",
+     "p": 0.11
     },
     {
-     "name": "Topic sentence",
-     "tier": "broad"
+     "main": "Topic sentence",
+     "p": 0.094
     },
     {
-     "name": "Hook",
-     "tier": "medium"
+     "main": "Hook",
+     "p": 0.041
     },
     {
-     "name": "Evidence",
-     "tier": "medium"
+     "main": "Evidence",
+     "p": 0.037
     },
     {
-     "name": "Commentary",
-     "tier": "medium"
+     "main": "Commentary",
+     "p": 0.033
     },
     {
-     "name": "Transition",
-     "tier": "medium"
+     "main": "Transition",
+     "p": 0.029
     },
     {
-     "name": "Counterargument",
-     "tier": "medium"
+     "main": "Counterargument",
+     "p": 0.026
     },
     {
-     "name": "Line of reasoning",
-     "tier": "medium"
+     "main": "Line of reasoning",
+     "p": 0.023
     },
     {
-     "name": "Claim",
-     "tier": "niche"
+     "main": "Claim",
+     "p": 0.0021
     },
     {
-     "name": "Warrant",
-     "tier": "niche"
+     "main": "Warrant",
+     "p": 0.0018
     },
     {
-     "name": "Concession",
-     "tier": "niche"
+     "main": "Concession",
+     "p": 0.0016
     },
     {
-     "name": "Rebuttal",
-     "tier": "niche"
+     "main": "Rebuttal",
+     "p": 0.0014
     },
     {
-     "name": "Context",
-     "tier": "niche"
+     "main": "Context",
+     "p": 0.0012
     },
     {
-     "name": "Lead-in",
-     "tier": "niche"
+     "main": "Lead-in",
+     "p": 0.001
     },
     {
-     "name": "Embedded quotation",
-     "tier": "niche"
+     "main": "Embedded quotation",
+     "p": 0.00089
     },
     {
-     "name": "Citation",
-     "tier": "niche"
+     "main": "Citation",
+     "p": 0.00078
     },
     {
-     "name": "Signal phrase",
-     "tier": "niche"
+     "main": "Signal phrase",
+     "p": 0.00068
     },
     {
-     "name": "Analysis",
-     "tier": "niche"
+     "main": "Analysis",
+     "p": 0.00059
     },
     {
-     "name": "Sophistication point",
-     "tier": "niche"
+     "main": "Sophistication point",
+     "p": 0.00051
     },
     {
-     "name": "Complexity",
-     "tier": "niche"
+     "main": "Complexity",
+     "p": 0.00044
     },
     {
-     "name": "So what",
-     "tier": "niche"
+     "main": "So what",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -1750,116 +1750,116 @@
    "topic": "Composition",
    "answers": [
     {
-     "name": "However",
-     "tier": "broad"
+     "main": "However",
+     "p": 0.15
     },
     {
-     "name": "Therefore",
-     "tier": "broad"
+     "main": "Therefore",
+     "p": 0.13
     },
     {
-     "name": "First",
-     "tier": "broad"
+     "main": "First",
+     "p": 0.11
     },
     {
-     "name": "Finally",
-     "tier": "broad"
+     "main": "Finally",
+     "p": 0.097
     },
     {
-     "name": "Also",
-     "tier": "broad"
+     "main": "Also",
+     "p": 0.084
     },
     {
-     "name": "Because",
-     "tier": "broad"
+     "main": "Because",
+     "p": 0.072
     },
     {
-     "name": "Furthermore",
-     "tier": "medium"
+     "main": "Furthermore",
+     "p": 0.037
     },
     {
-     "name": "Moreover",
-     "tier": "medium"
+     "main": "Moreover",
+     "p": 0.033
     },
     {
-     "name": "In addition",
-     "tier": "medium"
+     "main": "In addition",
+     "p": 0.029
     },
     {
-     "name": "Consequently",
-     "tier": "medium"
+     "main": "Consequently",
+     "p": 0.026
     },
     {
-     "name": "Meanwhile",
-     "tier": "medium"
+     "main": "Meanwhile",
+     "p": 0.023
     },
     {
-     "name": "Nevertheless",
-     "tier": "medium"
+     "main": "Nevertheless",
+     "p": 0.021
     },
     {
-     "name": "For example",
-     "tier": "medium"
+     "main": "For example",
+     "p": 0.018
     },
     {
-     "name": "Conversely",
-     "tier": "niche"
+     "main": "Conversely",
+     "p": 0.0018
     },
     {
-     "name": "Notwithstanding",
-     "tier": "niche"
+     "main": "Notwithstanding",
+     "p": 0.0016
     },
     {
-     "name": "Accordingly",
-     "tier": "niche"
+     "main": "Accordingly",
+     "p": 0.0014
     },
     {
-     "name": "Subsequently",
-     "tier": "niche"
+     "main": "Subsequently",
+     "p": 0.0012
     },
     {
-     "name": "Hence",
-     "tier": "niche"
+     "main": "Hence",
+     "p": 0.0011
     },
     {
-     "name": "Thus",
-     "tier": "niche"
+     "main": "Thus",
+     "p": 0.00092
     },
     {
-     "name": "Likewise",
-     "tier": "niche"
+     "main": "Likewise",
+     "p": 0.0008
     },
     {
-     "name": "Similarly",
-     "tier": "niche"
+     "main": "Similarly",
+     "p": 0.00069
     },
     {
-     "name": "In contrast",
-     "tier": "niche"
+     "main": "In contrast",
+     "p": 0.0006
     },
     {
-     "name": "On the other hand",
-     "tier": "niche"
+     "main": "On the other hand",
+     "p": 0.00052
     },
     {
-     "name": "To illustrate",
-     "tier": "niche"
+     "main": "To illustrate",
+     "p": 0.00046
     },
     {
-     "name": "Admittedly",
-     "tier": "niche"
+     "main": "Admittedly",
+     "p": 0.0004
     },
     {
-     "name": "Granted",
-     "tier": "niche"
+     "main": "Granted",
+     "p": 0.00035
     },
     {
-     "name": "Ultimately",
-     "tier": "niche"
+     "main": "Ultimately",
+     "p": 0.0003
     },
     {
-     "name": "Whereas",
-     "tier": "niche"
+     "main": "Whereas",
+     "p": 0.00026
     }
    ],
    "decoys": [
@@ -1873,95 +1873,95 @@
    "topic": "Rhetoric",
    "answers": [
     {
-     "name": "Repetition",
-     "tier": "broad"
+     "main": "Repetition",
+     "p": 0.2
     },
     {
-     "name": "Alliteration",
-     "tier": "broad"
+     "main": "Alliteration",
+     "p": 0.17
     },
     {
-     "name": "Anaphora",
-     "tier": "broad"
+     "main": "Anaphora",
+     "p": 0.15
     },
     {
-     "name": "Rhyme",
-     "tier": "broad"
+     "main": "Rhyme",
+     "p": 0.13
     },
     {
-     "name": "Epistrophe",
-     "tier": "medium"
+     "main": "Epistrophe",
+     "p": 0.048
     },
     {
-     "name": "Parallelism",
-     "tier": "medium"
+     "main": "Parallelism",
+     "p": 0.042
     },
     {
-     "name": "Assonance",
-     "tier": "medium"
+     "main": "Assonance",
+     "p": 0.038
     },
     {
-     "name": "Consonance",
-     "tier": "medium"
+     "main": "Consonance",
+     "p": 0.034
     },
     {
-     "name": "Refrain",
-     "tier": "medium"
+     "main": "Refrain",
+     "p": 0.03
     },
     {
-     "name": "Anadiplosis",
-     "tier": "niche"
+     "main": "Anadiplosis",
+     "p": 0.0024
     },
     {
-     "name": "Antimetabole",
-     "tier": "niche"
+     "main": "Antimetabole",
+     "p": 0.0021
     },
     {
-     "name": "Chiasmus",
-     "tier": "niche"
+     "main": "Chiasmus",
+     "p": 0.0018
     },
     {
-     "name": "Polyptoton",
-     "tier": "niche"
+     "main": "Polyptoton",
+     "p": 0.0016
     },
     {
-     "name": "Symploce",
-     "tier": "niche"
+     "main": "Symploce",
+     "p": 0.0014
     },
     {
-     "name": "Epanalepsis",
-     "tier": "niche"
+     "main": "Epanalepsis",
+     "p": 0.0012
     },
     {
-     "name": "Epizeuxis",
-     "tier": "niche"
+     "main": "Epizeuxis",
+     "p": 0.001
     },
     {
-     "name": "Climax",
-     "tier": "niche",
+     "main": "Climax",
      "aliases": [
       "gradatio"
-     ]
+     ],
+     "p": 0.0009
     },
     {
-     "name": "Diacope",
-     "tier": "niche"
+     "main": "Diacope",
+     "p": 0.00078
     },
     {
-     "name": "Polysyndeton",
-     "tier": "niche"
+     "main": "Polysyndeton",
+     "p": 0.00068
     },
     {
-     "name": "Tricolon",
-     "tier": "niche"
+     "main": "Tricolon",
+     "p": 0.00059
     },
     {
-     "name": "Isocolon",
-     "tier": "niche"
+     "main": "Isocolon",
+     "p": 0.00052
     },
     {
-     "name": "Anaphora in a speech",
-     "tier": "niche"
+     "main": "Anaphora in a speech",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -1975,99 +1975,99 @@
    "topic": "Rhetoric",
    "answers": [
     {
-     "name": "Metaphor",
-     "tier": "broad"
+     "main": "Metaphor",
+     "p": 0.19
     },
     {
-     "name": "Simile",
-     "tier": "broad"
+     "main": "Simile",
+     "p": 0.17
     },
     {
-     "name": "Personification",
-     "tier": "broad"
+     "main": "Personification",
+     "p": 0.14
     },
     {
-     "name": "Analogy",
-     "tier": "broad"
+     "main": "Analogy",
+     "p": 0.12
     },
     {
-     "name": "Metonymy",
-     "tier": "medium"
+     "main": "Metonymy",
+     "p": 0.046
     },
     {
-     "name": "Synecdoche",
-     "tier": "medium"
+     "main": "Synecdoche",
+     "p": 0.041
     },
     {
-     "name": "Allusion",
-     "tier": "medium"
+     "main": "Allusion",
+     "p": 0.037
     },
     {
-     "name": "Extended metaphor",
-     "tier": "medium"
+     "main": "Extended metaphor",
+     "p": 0.033
     },
     {
-     "name": "Hyperbole",
-     "tier": "medium"
+     "main": "Hyperbole",
+     "p": 0.029
     },
     {
-     "name": "Understatement",
-     "tier": "medium"
+     "main": "Understatement",
+     "p": 0.026
     },
     {
-     "name": "Litotes",
-     "tier": "niche"
+     "main": "Litotes",
+     "p": 0.0023
     },
     {
-     "name": "Conceit",
-     "tier": "niche"
+     "main": "Conceit",
+     "p": 0.002
     },
     {
-     "name": "Apostrophe",
-     "tier": "niche"
+     "main": "Apostrophe",
+     "p": 0.0018
     },
     {
-     "name": "Euphemism",
-     "tier": "niche"
+     "main": "Euphemism",
+     "p": 0.0015
     },
     {
-     "name": "Dysphemism",
-     "tier": "niche"
+     "main": "Dysphemism",
+     "p": 0.0013
     },
     {
-     "name": "Kenning",
-     "tier": "niche"
+     "main": "Kenning",
+     "p": 0.0012
     },
     {
-     "name": "Catachresis",
-     "tier": "niche"
+     "main": "Catachresis",
+     "p": 0.001
     },
     {
-     "name": "Antonomasia",
-     "tier": "niche"
+     "main": "Antonomasia",
+     "p": 0.00087
     },
     {
-     "name": "Periphrasis",
-     "tier": "niche"
+     "main": "Periphrasis",
+     "p": 0.00076
     },
     {
-     "name": "Zeugma",
-     "tier": "niche"
+     "main": "Zeugma",
+     "p": 0.00066
     },
     {
-     "name": "Syllepsis",
-     "tier": "niche"
+     "main": "Syllepsis",
+     "p": 0.00057
     },
     {
-     "name": "Transferred epithet",
-     "tier": "niche",
+     "main": "Transferred epithet",
      "aliases": [
       "hypallage"
-     ]
+     ],
+     "p": 0.0005
     },
     {
-     "name": "Mixed metaphor",
-     "tier": "niche"
+     "main": "Mixed metaphor",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -2081,116 +2081,116 @@
    "topic": "Style",
    "answers": [
     {
-     "name": "Formal",
-     "tier": "broad"
+     "main": "Formal",
+     "p": 0.17
     },
     {
-     "name": "Informal",
-     "tier": "broad"
+     "main": "Informal",
+     "p": 0.14
     },
     {
-     "name": "Slang",
-     "tier": "broad"
+     "main": "Slang",
+     "p": 0.12
     },
     {
-     "name": "Simple",
-     "tier": "broad"
+     "main": "Simple",
+     "p": 0.11
     },
     {
-     "name": "Complex",
-     "tier": "broad"
+     "main": "Complex",
+     "p": 0.091
     },
     {
-     "name": "Colloquial",
-     "tier": "medium"
+     "main": "Colloquial",
+     "p": 0.04
     },
     {
-     "name": "Abstract",
-     "tier": "medium"
+     "main": "Abstract",
+     "p": 0.036
     },
     {
-     "name": "Concrete",
-     "tier": "medium"
+     "main": "Concrete",
+     "p": 0.032
     },
     {
-     "name": "Jargon",
-     "tier": "medium"
+     "main": "Jargon",
+     "p": 0.028
     },
     {
-     "name": "Archaic",
-     "tier": "medium"
+     "main": "Archaic",
+     "p": 0.025
     },
     {
-     "name": "Connotative",
-     "tier": "medium"
+     "main": "Connotative",
+     "p": 0.022
     },
     {
-     "name": "Denotative",
-     "tier": "medium"
+     "main": "Denotative",
+     "p": 0.02
     },
     {
-     "name": "Pedantic",
-     "tier": "niche"
+     "main": "Pedantic",
+     "p": 0.002
     },
     {
-     "name": "Euphonious",
-     "tier": "niche"
+     "main": "Euphonious",
+     "p": 0.0017
     },
     {
-     "name": "Cacophonous",
-     "tier": "niche"
+     "main": "Cacophonous",
+     "p": 0.0015
     },
     {
-     "name": "Monosyllabic",
-     "tier": "niche"
+     "main": "Monosyllabic",
+     "p": 0.0013
     },
     {
-     "name": "Polysyllabic",
-     "tier": "niche"
+     "main": "Polysyllabic",
+     "p": 0.0011
     },
     {
-     "name": "Vernacular",
-     "tier": "niche"
+     "main": "Vernacular",
+     "p": 0.001
     },
     {
-     "name": "Esoteric",
-     "tier": "niche"
+     "main": "Esoteric",
+     "p": 0.00087
     },
     {
-     "name": "Ornate",
-     "tier": "niche"
+     "main": "Ornate",
+     "p": 0.00076
     },
     {
-     "name": "Plain",
-     "tier": "niche"
+     "main": "Plain",
+     "p": 0.00066
     },
     {
-     "name": "Pretentious",
-     "tier": "niche"
+     "main": "Pretentious",
+     "p": 0.00057
     },
     {
-     "name": "Elevated",
-     "tier": "niche"
+     "main": "Elevated",
+     "p": 0.0005
     },
     {
-     "name": "Clinical",
-     "tier": "niche"
+     "main": "Clinical",
+     "p": 0.00043
     },
     {
-     "name": "Technical",
-     "tier": "niche"
+     "main": "Technical",
+     "p": 0.00038
     },
     {
-     "name": "Poetic",
-     "tier": "niche"
+     "main": "Poetic",
+     "p": 0.00033
     },
     {
-     "name": "Latinate",
-     "tier": "niche"
+     "main": "Latinate",
+     "p": 0.00029
     },
     {
-     "name": "Anglo-Saxon",
-     "tier": "niche"
+     "main": "Anglo-Saxon",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -2204,151 +2204,151 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Pre",
-     "tier": "broad"
+     "main": "Pre",
+     "p": 0.15
     },
     {
-     "name": "Un",
-     "tier": "broad"
+     "main": "Un",
+     "p": 0.13
     },
     {
-     "name": "Re",
-     "tier": "broad"
+     "main": "Re",
+     "p": 0.11
     },
     {
-     "name": "Bio",
-     "tier": "broad"
+     "main": "Bio",
+     "p": 0.095
     },
     {
-     "name": "Tele",
-     "tier": "broad"
+     "main": "Tele",
+     "p": 0.082
     },
     {
-     "name": "Auto",
-     "tier": "broad"
+     "main": "Auto",
+     "p": 0.071
     },
     {
-     "name": "Graph",
-     "tier": "medium"
+     "main": "Graph",
+     "p": 0.036
     },
     {
-     "name": "Phon",
-     "tier": "medium"
+     "main": "Phon",
+     "p": 0.032
     },
     {
-     "name": "Port",
-     "tier": "medium"
+     "main": "Port",
+     "p": 0.029
     },
     {
-     "name": "Dict",
-     "tier": "medium"
+     "main": "Dict",
+     "p": 0.025
     },
     {
-     "name": "Spect",
-     "tier": "medium"
+     "main": "Spect",
+     "p": 0.023
     },
     {
-     "name": "Logy",
-     "tier": "medium"
+     "main": "Logy",
+     "p": 0.02
     },
     {
-     "name": "Ology",
-     "tier": "medium"
+     "main": "Ology",
+     "p": 0.018
     },
     {
-     "name": "Anti",
-     "tier": "medium"
+     "main": "Anti",
+     "p": 0.016
     },
     {
-     "name": "Mal",
-     "tier": "niche"
+     "main": "Mal",
+     "p": 0.0018
     },
     {
-     "name": "Bene",
-     "tier": "niche"
+     "main": "Bene",
+     "p": 0.0016
     },
     {
-     "name": "Chron",
-     "tier": "niche"
+     "main": "Chron",
+     "p": 0.0014
     },
     {
-     "name": "Cred",
-     "tier": "niche"
+     "main": "Cred",
+     "p": 0.0012
     },
     {
-     "name": "Duc",
-     "tier": "niche"
+     "main": "Duc",
+     "p": 0.001
     },
     {
-     "name": "Mis",
-     "tier": "niche"
+     "main": "Mis",
+     "p": 0.0009
     },
     {
-     "name": "Phil",
-     "tier": "niche"
+     "main": "Phil",
+     "p": 0.00078
     },
     {
-     "name": "Morph",
-     "tier": "niche"
+     "main": "Morph",
+     "p": 0.00068
     },
     {
-     "name": "Path",
-     "tier": "niche"
+     "main": "Path",
+     "p": 0.00059
     },
     {
-     "name": "Ject",
-     "tier": "niche"
+     "main": "Ject",
+     "p": 0.00051
     },
     {
-     "name": "Scrib",
-     "tier": "niche",
+     "main": "Scrib",
      "aliases": [
       "script"
-     ]
+     ],
+     "p": 0.00045
     },
     {
-     "name": "Tract",
-     "tier": "niche"
+     "main": "Tract",
+     "p": 0.00039
     },
     {
-     "name": "Vert",
-     "tier": "niche"
+     "main": "Vert",
+     "p": 0.00034
     },
     {
-     "name": "Voc",
-     "tier": "niche"
+     "main": "Voc",
+     "p": 0.00029
     },
     {
-     "name": "Hydr",
-     "tier": "niche"
+     "main": "Hydr",
+     "p": 0.00026
     },
     {
-     "name": "Geo",
-     "tier": "niche"
+     "main": "Geo",
+     "p": 0.00022
     },
     {
-     "name": "Ambi",
-     "tier": "niche"
+     "main": "Ambi",
+     "p": 0.00019
     },
     {
-     "name": "Circum",
-     "tier": "niche"
+     "main": "Circum",
+     "p": 0.00017
     },
     {
-     "name": "Omni",
-     "tier": "niche"
+     "main": "Omni",
+     "p": 0.00015
     },
     {
-     "name": "Poly",
-     "tier": "niche"
+     "main": "Poly",
+     "p": 0.00013
     },
     {
-     "name": "Neo",
-     "tier": "niche"
+     "main": "Neo",
+     "p": 0.00011
     },
     {
-     "name": "Pseudo",
-     "tier": "niche"
+     "main": "Pseudo",
+     "p": 0.000097
     }
    ],
    "decoys": [
@@ -2362,116 +2362,116 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Criticize",
-     "tier": "broad"
+     "main": "Criticize",
+     "p": 0.19
     },
     {
-     "name": "Praise",
-     "tier": "broad"
+     "main": "Praise",
+     "p": 0.17
     },
     {
-     "name": "Blame",
-     "tier": "broad"
+     "main": "Blame",
+     "p": 0.14
     },
     {
-     "name": "Compliment",
-     "tier": "broad"
+     "main": "Compliment",
+     "p": 0.12
     },
     {
-     "name": "Condemn",
-     "tier": "medium"
+     "main": "Condemn",
+     "p": 0.046
     },
     {
-     "name": "Denounce",
-     "tier": "medium"
+     "main": "Denounce",
+     "p": 0.041
     },
     {
-     "name": "Commend",
-     "tier": "medium"
+     "main": "Commend",
+     "p": 0.037
     },
     {
-     "name": "Applaud",
-     "tier": "medium"
+     "main": "Applaud",
+     "p": 0.033
     },
     {
-     "name": "Scold",
-     "tier": "medium"
+     "main": "Scold",
+     "p": 0.029
     },
     {
-     "name": "Admire",
-     "tier": "medium"
+     "main": "Admire",
+     "p": 0.026
     },
     {
-     "name": "Castigate",
-     "tier": "niche"
+     "main": "Castigate",
+     "p": 0.0023
     },
     {
-     "name": "Berate",
-     "tier": "niche"
+     "main": "Berate",
+     "p": 0.002
     },
     {
-     "name": "Excoriate",
-     "tier": "niche"
+     "main": "Excoriate",
+     "p": 0.0017
     },
     {
-     "name": "Lambaste",
-     "tier": "niche"
+     "main": "Lambaste",
+     "p": 0.0015
     },
     {
-     "name": "Reprimand",
-     "tier": "niche"
+     "main": "Reprimand",
+     "p": 0.0013
     },
     {
-     "name": "Censure",
-     "tier": "niche"
+     "main": "Censure",
+     "p": 0.0012
     },
     {
-     "name": "Chastise",
-     "tier": "niche"
+     "main": "Chastise",
+     "p": 0.001
     },
     {
-     "name": "Disparage",
-     "tier": "niche"
+     "main": "Disparage",
+     "p": 0.00087
     },
     {
-     "name": "Deride",
-     "tier": "niche"
+     "main": "Deride",
+     "p": 0.00076
     },
     {
-     "name": "Laud",
-     "tier": "niche"
+     "main": "Laud",
+     "p": 0.00066
     },
     {
-     "name": "Extol",
-     "tier": "niche"
+     "main": "Extol",
+     "p": 0.00057
     },
     {
-     "name": "Exalt",
-     "tier": "niche"
+     "main": "Exalt",
+     "p": 0.0005
     },
     {
-     "name": "Eulogize",
-     "tier": "niche"
+     "main": "Eulogize",
+     "p": 0.00043
     },
     {
-     "name": "Acclaim",
-     "tier": "niche"
+     "main": "Acclaim",
+     "p": 0.00038
     },
     {
-     "name": "Rebuke",
-     "tier": "niche"
+     "main": "Rebuke",
+     "p": 0.00033
     },
     {
-     "name": "Upbraid",
-     "tier": "niche"
+     "main": "Upbraid",
+     "p": 0.00029
     },
     {
-     "name": "Vilify",
-     "tier": "niche"
+     "main": "Vilify",
+     "p": 0.00025
     },
     {
-     "name": "Admonish",
-     "tier": "niche"
+     "main": "Admonish",
+     "p": 0.00022
     }
    ],
    "decoys": [
@@ -2485,92 +2485,92 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Short",
-     "tier": "broad"
+     "main": "Short",
+     "p": 0.21
     },
     {
-     "name": "Brief",
-     "tier": "broad"
+     "main": "Brief",
+     "p": 0.18
     },
     {
-     "name": "Temporary",
-     "tier": "broad"
+     "main": "Temporary",
+     "p": 0.15
     },
     {
-     "name": "Quick",
-     "tier": "broad"
+     "main": "Quick",
+     "p": 0.13
     },
     {
-     "name": "Fleeting",
-     "tier": "medium"
+     "main": "Fleeting",
+     "p": 0.049
     },
     {
-     "name": "Momentary",
-     "tier": "medium"
+     "main": "Momentary",
+     "p": 0.044
     },
     {
-     "name": "Passing",
-     "tier": "medium"
+     "main": "Passing",
+     "p": 0.039
     },
     {
-     "name": "Short-lived",
-     "tier": "medium"
+     "main": "Short-lived",
+     "p": 0.035
     },
     {
-     "name": "Ephemeral",
-     "tier": "niche"
+     "main": "Ephemeral",
+     "p": 0.0025
     },
     {
-     "name": "Transient",
-     "tier": "niche"
+     "main": "Transient",
+     "p": 0.0021
     },
     {
-     "name": "Transitory",
-     "tier": "niche"
+     "main": "Transitory",
+     "p": 0.0019
     },
     {
-     "name": "Evanescent",
-     "tier": "niche"
+     "main": "Evanescent",
+     "p": 0.0016
     },
     {
-     "name": "Fugitive",
-     "tier": "niche"
+     "main": "Fugitive",
+     "p": 0.0014
     },
     {
-     "name": "Impermanent",
-     "tier": "niche"
+     "main": "Impermanent",
+     "p": 0.0012
     },
     {
-     "name": "Cursory",
-     "tier": "niche"
+     "main": "Cursory",
+     "p": 0.0011
     },
     {
-     "name": "Terse",
-     "tier": "niche"
+     "main": "Terse",
+     "p": 0.00093
     },
     {
-     "name": "Laconic",
-     "tier": "niche"
+     "main": "Laconic",
+     "p": 0.00081
     },
     {
-     "name": "Succinct",
-     "tier": "niche"
+     "main": "Succinct",
+     "p": 0.00071
     },
     {
-     "name": "Concise",
-     "tier": "niche"
+     "main": "Concise",
+     "p": 0.00061
     },
     {
-     "name": "Pithy",
-     "tier": "niche"
+     "main": "Pithy",
+     "p": 0.00053
     },
     {
-     "name": "Meteoric",
-     "tier": "niche"
+     "main": "Meteoric",
+     "p": 0.00046
     },
     {
-     "name": "Provisional",
-     "tier": "niche"
+     "main": "Provisional",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -2584,100 +2584,100 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Stubborn",
-     "tier": "broad"
+     "main": "Stubborn",
+     "p": 0.19
     },
     {
-     "name": "Persistent",
-     "tier": "broad"
+     "main": "Persistent",
+     "p": 0.17
     },
     {
-     "name": "Determined",
-     "tier": "broad"
+     "main": "Determined",
+     "p": 0.14
     },
     {
-     "name": "Hardheaded",
-     "tier": "broad"
+     "main": "Hardheaded",
+     "p": 0.12
     },
     {
-     "name": "Obstinate",
-     "tier": "medium"
+     "main": "Obstinate",
+     "p": 0.046
     },
     {
-     "name": "Tenacious",
-     "tier": "medium"
+     "main": "Tenacious",
+     "p": 0.041
     },
     {
-     "name": "Relentless",
-     "tier": "medium"
+     "main": "Relentless",
+     "p": 0.037
     },
     {
-     "name": "Unyielding",
-     "tier": "medium"
+     "main": "Unyielding",
+     "p": 0.033
     },
     {
-     "name": "Headstrong",
-     "tier": "medium"
+     "main": "Headstrong",
+     "p": 0.029
     },
     {
-     "name": "Steadfast",
-     "tier": "medium"
+     "main": "Steadfast",
+     "p": 0.026
     },
     {
-     "name": "Intransigent",
-     "tier": "niche"
+     "main": "Intransigent",
+     "p": 0.0023
     },
     {
-     "name": "Obdurate",
-     "tier": "niche"
+     "main": "Obdurate",
+     "p": 0.002
     },
     {
-     "name": "Pertinacious",
-     "tier": "niche"
+     "main": "Pertinacious",
+     "p": 0.0017
     },
     {
-     "name": "Recalcitrant",
-     "tier": "niche"
+     "main": "Recalcitrant",
+     "p": 0.0015
     },
     {
-     "name": "Mulish",
-     "tier": "niche"
+     "main": "Mulish",
+     "p": 0.0013
     },
     {
-     "name": "Dogged",
-     "tier": "niche"
+     "main": "Dogged",
+     "p": 0.0012
     },
     {
-     "name": "Indefatigable",
-     "tier": "niche"
+     "main": "Indefatigable",
+     "p": 0.001
     },
     {
-     "name": "Inflexible",
-     "tier": "niche"
+     "main": "Inflexible",
+     "p": 0.00087
     },
     {
-     "name": "Adamant",
-     "tier": "niche"
+     "main": "Adamant",
+     "p": 0.00076
     },
     {
-     "name": "Intractable",
-     "tier": "niche"
+     "main": "Intractable",
+     "p": 0.00066
     },
     {
-     "name": "Unwavering",
-     "tier": "niche"
+     "main": "Unwavering",
+     "p": 0.00057
     },
     {
-     "name": "Resolute",
-     "tier": "niche"
+     "main": "Resolute",
+     "p": 0.0005
     },
     {
-     "name": "Perseverant",
-     "tier": "niche"
+     "main": "Perseverant",
+     "p": 0.00043
     },
     {
-     "name": "Refractory",
-     "tier": "niche"
+     "main": "Refractory",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -2691,108 +2691,108 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Happy",
-     "tier": "broad"
+     "main": "Happy",
+     "p": 0.17
     },
     {
-     "name": "Glad",
-     "tier": "broad"
+     "main": "Glad",
+     "p": 0.15
     },
     {
-     "name": "Joyful",
-     "tier": "broad"
+     "main": "Joyful",
+     "p": 0.13
     },
     {
-     "name": "Cheerful",
-     "tier": "broad"
+     "main": "Cheerful",
+     "p": 0.11
     },
     {
-     "name": "Excited",
-     "tier": "broad"
+     "main": "Excited",
+     "p": 0.094
     },
     {
-     "name": "Delighted",
-     "tier": "medium"
+     "main": "Delighted",
+     "p": 0.041
     },
     {
-     "name": "Content",
-     "tier": "medium"
+     "main": "Content",
+     "p": 0.037
     },
     {
-     "name": "Elated",
-     "tier": "medium"
+     "main": "Elated",
+     "p": 0.033
     },
     {
-     "name": "Thrilled",
-     "tier": "medium"
+     "main": "Thrilled",
+     "p": 0.029
     },
     {
-     "name": "Pleased",
-     "tier": "medium"
+     "main": "Pleased",
+     "p": 0.026
     },
     {
-     "name": "Merry",
-     "tier": "medium"
+     "main": "Merry",
+     "p": 0.023
     },
     {
-     "name": "Ebullient",
-     "tier": "niche"
+     "main": "Ebullient",
+     "p": 0.0021
     },
     {
-     "name": "Euphoric",
-     "tier": "niche"
+     "main": "Euphoric",
+     "p": 0.0018
     },
     {
-     "name": "Exuberant",
-     "tier": "niche"
+     "main": "Exuberant",
+     "p": 0.0016
     },
     {
-     "name": "Jubilant",
-     "tier": "niche"
+     "main": "Jubilant",
+     "p": 0.0014
     },
     {
-     "name": "Blithe",
-     "tier": "niche"
+     "main": "Blithe",
+     "p": 0.0012
     },
     {
-     "name": "Buoyant",
-     "tier": "niche"
+     "main": "Buoyant",
+     "p": 0.001
     },
     {
-     "name": "Ecstatic",
-     "tier": "niche"
+     "main": "Ecstatic",
+     "p": 0.00089
     },
     {
-     "name": "Exultant",
-     "tier": "niche"
+     "main": "Exultant",
+     "p": 0.00078
     },
     {
-     "name": "Rapturous",
-     "tier": "niche"
+     "main": "Rapturous",
+     "p": 0.00067
     },
     {
-     "name": "Effervescent",
-     "tier": "niche"
+     "main": "Effervescent",
+     "p": 0.00059
     },
     {
-     "name": "Gleeful",
-     "tier": "niche"
+     "main": "Gleeful",
+     "p": 0.00051
     },
     {
-     "name": "Jocund",
-     "tier": "niche"
+     "main": "Jocund",
+     "p": 0.00044
     },
     {
-     "name": "Sanguine",
-     "tier": "niche"
+     "main": "Sanguine",
+     "p": 0.00039
     },
     {
-     "name": "Beatific",
-     "tier": "niche"
+     "main": "Beatific",
+     "p": 0.00034
     },
     {
-     "name": "Halcyon",
-     "tier": "niche"
+     "main": "Halcyon",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2806,96 +2806,96 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Talkative",
-     "tier": "broad"
+     "main": "Talkative",
+     "p": 0.2
     },
     {
-     "name": "Quiet",
-     "tier": "broad"
+     "main": "Quiet",
+     "p": 0.17
     },
     {
-     "name": "Chatty",
-     "tier": "broad"
+     "main": "Chatty",
+     "p": 0.15
     },
     {
-     "name": "Shy",
-     "tier": "broad"
+     "main": "Shy",
+     "p": 0.13
     },
     {
-     "name": "Silent",
-     "tier": "medium"
+     "main": "Silent",
+     "p": 0.048
     },
     {
-     "name": "Wordy",
-     "tier": "medium"
+     "main": "Wordy",
+     "p": 0.042
     },
     {
-     "name": "Reserved",
-     "tier": "medium"
+     "main": "Reserved",
+     "p": 0.038
     },
     {
-     "name": "Outspoken",
-     "tier": "medium"
+     "main": "Outspoken",
+     "p": 0.034
     },
     {
-     "name": "Gabby",
-     "tier": "medium"
+     "main": "Gabby",
+     "p": 0.03
     },
     {
-     "name": "Loquacious",
-     "tier": "niche"
+     "main": "Loquacious",
+     "p": 0.0024
     },
     {
-     "name": "Garrulous",
-     "tier": "niche"
+     "main": "Garrulous",
+     "p": 0.0021
     },
     {
-     "name": "Verbose",
-     "tier": "niche"
+     "main": "Verbose",
+     "p": 0.0018
     },
     {
-     "name": "Voluble",
-     "tier": "niche"
+     "main": "Voluble",
+     "p": 0.0016
     },
     {
-     "name": "Taciturn",
-     "tier": "niche"
+     "main": "Taciturn",
+     "p": 0.0014
     },
     {
-     "name": "Reticent",
-     "tier": "niche"
+     "main": "Reticent",
+     "p": 0.0012
     },
     {
-     "name": "Laconic",
-     "tier": "niche"
+     "main": "Laconic",
+     "p": 0.001
     },
     {
-     "name": "Prolix",
-     "tier": "niche"
+     "main": "Prolix",
+     "p": 0.0009
     },
     {
-     "name": "Effusive",
-     "tier": "niche"
+     "main": "Effusive",
+     "p": 0.00078
     },
     {
-     "name": "Mum",
-     "tier": "niche"
+     "main": "Mum",
+     "p": 0.00068
     },
     {
-     "name": "Tight-lipped",
-     "tier": "niche"
+     "main": "Tight-lipped",
+     "p": 0.00059
     },
     {
-     "name": "Logorrheic",
-     "tier": "niche"
+     "main": "Logorrheic",
+     "p": 0.00052
     },
     {
-     "name": "Glib",
-     "tier": "niche"
+     "main": "Glib",
+     "p": 0.00045
     },
     {
-     "name": "Terse",
-     "tier": "niche"
+     "main": "Terse",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -2909,92 +2909,92 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Lazy",
-     "tier": "broad"
+     "main": "Lazy",
+     "p": 0.21
     },
     {
-     "name": "Hardworking",
-     "tier": "broad"
+     "main": "Hardworking",
+     "p": 0.18
     },
     {
-     "name": "Busy",
-     "tier": "broad"
+     "main": "Busy",
+     "p": 0.15
     },
     {
-     "name": "Idle",
-     "tier": "broad"
+     "main": "Idle",
+     "p": 0.13
     },
     {
-     "name": "Diligent",
-     "tier": "medium"
+     "main": "Diligent",
+     "p": 0.049
     },
     {
-     "name": "Industrious",
-     "tier": "medium"
+     "main": "Industrious",
+     "p": 0.044
     },
     {
-     "name": "Sluggish",
-     "tier": "medium"
+     "main": "Sluggish",
+     "p": 0.039
     },
     {
-     "name": "Productive",
-     "tier": "medium"
+     "main": "Productive",
+     "p": 0.035
     },
     {
-     "name": "Indolent",
-     "tier": "niche"
+     "main": "Indolent",
+     "p": 0.0025
     },
     {
-     "name": "Slothful",
-     "tier": "niche"
+     "main": "Slothful",
+     "p": 0.0021
     },
     {
-     "name": "Lethargic",
-     "tier": "niche"
+     "main": "Lethargic",
+     "p": 0.0019
     },
     {
-     "name": "Torpid",
-     "tier": "niche"
+     "main": "Torpid",
+     "p": 0.0016
     },
     {
-     "name": "Assiduous",
-     "tier": "niche"
+     "main": "Assiduous",
+     "p": 0.0014
     },
     {
-     "name": "Sedulous",
-     "tier": "niche"
+     "main": "Sedulous",
+     "p": 0.0012
     },
     {
-     "name": "Indefatigable",
-     "tier": "niche"
+     "main": "Indefatigable",
+     "p": 0.0011
     },
     {
-     "name": "Languid",
-     "tier": "niche"
+     "main": "Languid",
+     "p": 0.00093
     },
     {
-     "name": "Listless",
-     "tier": "niche"
+     "main": "Listless",
+     "p": 0.00081
     },
     {
-     "name": "Inert",
-     "tier": "niche"
+     "main": "Inert",
+     "p": 0.00071
     },
     {
-     "name": "Lackadaisical",
-     "tier": "niche"
+     "main": "Lackadaisical",
+     "p": 0.00061
     },
     {
-     "name": "Conscientious",
-     "tier": "niche"
+     "main": "Conscientious",
+     "p": 0.00053
     },
     {
-     "name": "Laborious",
-     "tier": "niche"
+     "main": "Laborious",
+     "p": 0.00046
     },
     {
-     "name": "Otiose",
-     "tier": "niche"
+     "main": "Otiose",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -3008,108 +3008,108 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Kind",
-     "tier": "broad"
+     "main": "Kind",
+     "p": 0.17
     },
     {
-     "name": "Mean",
-     "tier": "broad"
+     "main": "Mean",
+     "p": 0.15
     },
     {
-     "name": "Nice",
-     "tier": "broad"
+     "main": "Nice",
+     "p": 0.13
     },
     {
-     "name": "Cruel",
-     "tier": "broad"
+     "main": "Cruel",
+     "p": 0.11
     },
     {
-     "name": "Generous",
-     "tier": "broad"
+     "main": "Generous",
+     "p": 0.094
     },
     {
-     "name": "Compassionate",
-     "tier": "medium"
+     "main": "Compassionate",
+     "p": 0.041
     },
     {
-     "name": "Merciful",
-     "tier": "medium"
+     "main": "Merciful",
+     "p": 0.037
     },
     {
-     "name": "Harsh",
-     "tier": "medium"
+     "main": "Harsh",
+     "p": 0.033
     },
     {
-     "name": "Heartless",
-     "tier": "medium"
+     "main": "Heartless",
+     "p": 0.029
     },
     {
-     "name": "Charitable",
-     "tier": "medium"
+     "main": "Charitable",
+     "p": 0.026
     },
     {
-     "name": "Caring",
-     "tier": "medium"
+     "main": "Caring",
+     "p": 0.023
     },
     {
-     "name": "Benevolent",
-     "tier": "niche"
+     "main": "Benevolent",
+     "p": 0.0021
     },
     {
-     "name": "Magnanimous",
-     "tier": "niche"
+     "main": "Magnanimous",
+     "p": 0.0018
     },
     {
-     "name": "Altruistic",
-     "tier": "niche"
+     "main": "Altruistic",
+     "p": 0.0016
     },
     {
-     "name": "Philanthropic",
-     "tier": "niche"
+     "main": "Philanthropic",
+     "p": 0.0014
     },
     {
-     "name": "Munificent",
-     "tier": "niche"
+     "main": "Munificent",
+     "p": 0.0012
     },
     {
-     "name": "Beneficent",
-     "tier": "niche"
+     "main": "Beneficent",
+     "p": 0.001
     },
     {
-     "name": "Malevolent",
-     "tier": "niche"
+     "main": "Malevolent",
+     "p": 0.00089
     },
     {
-     "name": "Malicious",
-     "tier": "niche"
+     "main": "Malicious",
+     "p": 0.00078
     },
     {
-     "name": "Callous",
-     "tier": "niche"
+     "main": "Callous",
+     "p": 0.00067
     },
     {
-     "name": "Sadistic",
-     "tier": "niche"
+     "main": "Sadistic",
+     "p": 0.00059
     },
     {
-     "name": "Vindictive",
-     "tier": "niche"
+     "main": "Vindictive",
+     "p": 0.00051
     },
     {
-     "name": "Spiteful",
-     "tier": "niche"
+     "main": "Spiteful",
+     "p": 0.00044
     },
     {
-     "name": "Ruthless",
-     "tier": "niche"
+     "main": "Ruthless",
+     "p": 0.00039
     },
     {
-     "name": "Draconian",
-     "tier": "niche"
+     "main": "Draconian",
+     "p": 0.00034
     },
     {
-     "name": "Clement",
-     "tier": "niche"
+     "main": "Clement",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -3123,104 +3123,104 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Confusing",
-     "tier": "broad"
+     "main": "Confusing",
+     "p": 0.2
     },
     {
-     "name": "Clear",
-     "tier": "broad"
+     "main": "Clear",
+     "p": 0.17
     },
     {
-     "name": "Simple",
-     "tier": "broad"
+     "main": "Simple",
+     "p": 0.15
     },
     {
-     "name": "Unclear",
-     "tier": "broad"
+     "main": "Unclear",
+     "p": 0.13
     },
     {
-     "name": "Puzzling",
-     "tier": "medium"
+     "main": "Puzzling",
+     "p": 0.048
     },
     {
-     "name": "Vague",
-     "tier": "medium"
+     "main": "Vague",
+     "p": 0.042
     },
     {
-     "name": "Obvious",
-     "tier": "medium"
+     "main": "Obvious",
+     "p": 0.038
     },
     {
-     "name": "Plain",
-     "tier": "medium"
+     "main": "Plain",
+     "p": 0.034
     },
     {
-     "name": "Straightforward",
-     "tier": "medium"
+     "main": "Straightforward",
+     "p": 0.03
     },
     {
-     "name": "Ambiguous",
-     "tier": "niche"
+     "main": "Ambiguous",
+     "p": 0.0024
     },
     {
-     "name": "Obscure",
-     "tier": "niche"
+     "main": "Obscure",
+     "p": 0.0021
     },
     {
-     "name": "Esoteric",
-     "tier": "niche"
+     "main": "Esoteric",
+     "p": 0.0018
     },
     {
-     "name": "Opaque",
-     "tier": "niche"
+     "main": "Opaque",
+     "p": 0.0016
     },
     {
-     "name": "Abstruse",
-     "tier": "niche"
+     "main": "Abstruse",
+     "p": 0.0014
     },
     {
-     "name": "Convoluted",
-     "tier": "niche"
+     "main": "Convoluted",
+     "p": 0.0012
     },
     {
-     "name": "Enigmatic",
-     "tier": "niche"
+     "main": "Enigmatic",
+     "p": 0.001
     },
     {
-     "name": "Cryptic",
-     "tier": "niche"
+     "main": "Cryptic",
+     "p": 0.0009
     },
     {
-     "name": "Byzantine",
-     "tier": "niche"
+     "main": "Byzantine",
+     "p": 0.00078
     },
     {
-     "name": "Lucid",
-     "tier": "niche"
+     "main": "Lucid",
+     "p": 0.00068
     },
     {
-     "name": "Perspicuous",
-     "tier": "niche"
+     "main": "Perspicuous",
+     "p": 0.00059
     },
     {
-     "name": "Pellucid",
-     "tier": "niche"
+     "main": "Pellucid",
+     "p": 0.00051
     },
     {
-     "name": "Explicit",
-     "tier": "niche"
+     "main": "Explicit",
+     "p": 0.00045
     },
     {
-     "name": "Equivocal",
-     "tier": "niche"
+     "main": "Equivocal",
+     "p": 0.00039
     },
     {
-     "name": "Nebulous",
-     "tier": "niche"
+     "main": "Nebulous",
+     "p": 0.00034
     },
     {
-     "name": "Arcane",
-     "tier": "niche"
+     "main": "Arcane",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -3234,100 +3234,100 @@
    "topic": "Research",
    "answers": [
     {
-     "name": "MLA",
-     "tier": "broad"
+     "main": "MLA",
+     "p": 0.19
     },
     {
-     "name": "APA",
-     "tier": "broad"
+     "main": "APA",
+     "p": 0.16
     },
     {
-     "name": "Works Cited",
-     "tier": "broad"
+     "main": "Works Cited",
+     "p": 0.14
     },
     {
-     "name": "Bibliography",
-     "tier": "broad"
+     "main": "Bibliography",
+     "p": 0.12
     },
     {
-     "name": "Chicago style",
-     "tier": "medium"
+     "main": "Chicago style",
+     "p": 0.045
     },
     {
-     "name": "In-text citation",
-     "tier": "medium"
+     "main": "In-text citation",
+     "p": 0.04
     },
     {
-     "name": "Footnote",
-     "tier": "medium"
+     "main": "Footnote",
+     "p": 0.036
     },
     {
-     "name": "Endnote",
-     "tier": "medium"
+     "main": "Endnote",
+     "p": 0.032
     },
     {
-     "name": "Author",
-     "tier": "medium"
+     "main": "Author",
+     "p": 0.028
     },
     {
-     "name": "Title",
-     "tier": "medium"
+     "main": "Title",
+     "p": 0.025
     },
     {
-     "name": "Publisher",
-     "tier": "medium"
+     "main": "Publisher",
+     "p": 0.022
     },
     {
-     "name": "Parenthetical citation",
-     "tier": "niche"
+     "main": "Parenthetical citation",
+     "p": 0.0023
     },
     {
-     "name": "Hanging indent",
-     "tier": "niche"
+     "main": "Hanging indent",
+     "p": 0.002
     },
     {
-     "name": "DOI",
-     "tier": "niche"
+     "main": "DOI",
+     "p": 0.0017
     },
     {
-     "name": "URL",
-     "tier": "niche"
+     "main": "URL",
+     "p": 0.0015
     },
     {
-     "name": "Date accessed",
-     "tier": "niche"
+     "main": "Date accessed",
+     "p": 0.0013
     },
     {
-     "name": "Annotated bibliography",
-     "tier": "niche"
+     "main": "Annotated bibliography",
+     "p": 0.0011
     },
     {
-     "name": "Turabian",
-     "tier": "niche"
+     "main": "Turabian",
+     "p": 0.00098
     },
     {
-     "name": "Harvard style",
-     "tier": "niche"
+     "main": "Harvard style",
+     "p": 0.00085
     },
     {
-     "name": "IEEE",
-     "tier": "niche"
+     "main": "IEEE",
+     "p": 0.00074
     },
     {
-     "name": "Container",
-     "tier": "niche"
+     "main": "Container",
+     "p": 0.00064
     },
     {
-     "name": "Page number",
-     "tier": "niche"
+     "main": "Page number",
+     "p": 0.00056
     },
     {
-     "name": "Edition",
-     "tier": "niche"
+     "main": "Edition",
+     "p": 0.00049
     },
     {
-     "name": "Volume and issue",
-     "tier": "niche"
+     "main": "Volume and issue",
+     "p": 0.00042
     }
    ],
    "decoys": [
@@ -3341,104 +3341,104 @@
    "topic": "Research",
    "answers": [
     {
-     "name": "Primary source",
-     "tier": "broad"
+     "main": "Primary source",
+     "p": 0.17
     },
     {
-     "name": "Secondary source",
-     "tier": "broad"
+     "main": "Secondary source",
+     "p": 0.15
     },
     {
-     "name": "Credibility",
-     "tier": "broad"
+     "main": "Credibility",
+     "p": 0.13
     },
     {
-     "name": "Website",
-     "tier": "broad"
+     "main": "Website",
+     "p": 0.11
     },
     {
-     "name": "Book",
-     "tier": "broad"
+     "main": "Book",
+     "p": 0.094
     },
     {
-     "name": "Scholarly journal",
-     "tier": "medium"
+     "main": "Scholarly journal",
+     "p": 0.041
     },
     {
-     "name": "Peer-reviewed article",
-     "tier": "medium"
+     "main": "Peer-reviewed article",
+     "p": 0.037
     },
     {
-     "name": "Bias",
-     "tier": "medium"
+     "main": "Bias",
+     "p": 0.033
     },
     {
-     "name": "Database",
-     "tier": "medium"
+     "main": "Database",
+     "p": 0.029
     },
     {
-     "name": "Encyclopedia",
-     "tier": "medium"
+     "main": "Encyclopedia",
+     "p": 0.026
     },
     {
-     "name": "Interview",
-     "tier": "medium"
+     "main": "Interview",
+     "p": 0.023
     },
     {
-     "name": "Tertiary source",
-     "tier": "niche"
+     "main": "Tertiary source",
+     "p": 0.0021
     },
     {
-     "name": "CRAAP test",
-     "tier": "niche"
+     "main": "CRAAP test",
+     "p": 0.0018
     },
     {
-     "name": "Lateral reading",
-     "tier": "niche"
+     "main": "Lateral reading",
+     "p": 0.0016
     },
     {
-     "name": "Currency",
-     "tier": "niche"
+     "main": "Currency",
+     "p": 0.0014
     },
     {
-     "name": "Relevance",
-     "tier": "niche"
+     "main": "Relevance",
+     "p": 0.0012
     },
     {
-     "name": "Authority",
-     "tier": "niche"
+     "main": "Authority",
+     "p": 0.001
     },
     {
-     "name": "Accuracy",
-     "tier": "niche"
+     "main": "Accuracy",
+     "p": 0.00089
     },
     {
-     "name": "Purpose",
-     "tier": "niche"
+     "main": "Purpose",
+     "p": 0.00078
     },
     {
-     "name": "Gray literature",
-     "tier": "niche"
+     "main": "Gray literature",
+     "p": 0.00068
     },
     {
-     "name": "Op-ed",
-     "tier": "niche"
+     "main": "Op-ed",
+     "p": 0.00059
     },
     {
-     "name": "Wire service",
-     "tier": "niche"
+     "main": "Wire service",
+     "p": 0.00051
     },
     {
-     "name": "Press release",
-     "tier": "niche"
+     "main": "Press release",
+     "p": 0.00044
     },
     {
-     "name": "Abstract",
-     "tier": "niche"
+     "main": "Abstract",
+     "p": 0.00039
     },
     {
-     "name": "Primary data",
-     "tier": "niche"
+     "main": "Primary data",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -3452,96 +3452,96 @@
    "topic": "Rhetoric",
    "answers": [
     {
-     "name": "Irony",
-     "tier": "broad"
+     "main": "Irony",
+     "p": 0.17
     },
     {
-     "name": "Oxymoron",
-     "tier": "broad"
+     "main": "Oxymoron",
+     "p": 0.15
     },
     {
-     "name": "Paradox",
-     "tier": "broad"
+     "main": "Paradox",
+     "p": 0.13
     },
     {
-     "name": "Pun",
-     "tier": "broad"
+     "main": "Pun",
+     "p": 0.11
     },
     {
-     "name": "Sarcasm",
-     "tier": "broad"
+     "main": "Sarcasm",
+     "p": 0.094
     },
     {
-     "name": "Verbal irony",
-     "tier": "medium"
+     "main": "Verbal irony",
+     "p": 0.041
     },
     {
-     "name": "Situational irony",
-     "tier": "medium"
+     "main": "Situational irony",
+     "p": 0.037
     },
     {
-     "name": "Dramatic irony",
-     "tier": "medium"
+     "main": "Dramatic irony",
+     "p": 0.033
     },
     {
-     "name": "Juxtaposition",
-     "tier": "medium"
+     "main": "Juxtaposition",
+     "p": 0.029
     },
     {
-     "name": "Antithesis",
-     "tier": "medium"
+     "main": "Antithesis",
+     "p": 0.026
     },
     {
-     "name": "Understatement",
-     "tier": "medium"
+     "main": "Understatement",
+     "p": 0.023
     },
     {
-     "name": "Litotes",
-     "tier": "niche"
+     "main": "Litotes",
+     "p": 0.0021
     },
     {
-     "name": "Double entendre",
-     "tier": "niche"
+     "main": "Double entendre",
+     "p": 0.0018
     },
     {
-     "name": "Malapropism",
-     "tier": "niche"
+     "main": "Malapropism",
+     "p": 0.0016
     },
     {
-     "name": "Zeugma",
-     "tier": "niche"
+     "main": "Zeugma",
+     "p": 0.0014
     },
     {
-     "name": "Paraprosdokian",
-     "tier": "niche"
+     "main": "Paraprosdokian",
+     "p": 0.0012
     },
     {
-     "name": "Hyperbaton",
-     "tier": "niche"
+     "main": "Hyperbaton",
+     "p": 0.001
     },
     {
-     "name": "Meiosis",
-     "tier": "niche"
+     "main": "Meiosis",
+     "p": 0.00089
     },
     {
-     "name": "Socratic irony",
-     "tier": "niche"
+     "main": "Socratic irony",
+     "p": 0.00078
     },
     {
-     "name": "Cosmic irony",
-     "tier": "niche"
+     "main": "Cosmic irony",
+     "p": 0.00068
     },
     {
-     "name": "Bathos",
-     "tier": "niche"
+     "main": "Bathos",
+     "p": 0.00059
     },
     {
-     "name": "Spoonerism",
-     "tier": "niche"
+     "main": "Spoonerism",
+     "p": 0.00051
     },
     {
-     "name": "Auxesis",
-     "tier": "niche"
+     "main": "Auxesis",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -3555,96 +3555,96 @@
    "topic": "Usage",
    "answers": [
     {
-     "name": "Their and there",
-     "tier": "broad"
+     "main": "Their and there",
+     "p": 0.17
     },
     {
-     "name": "Your and you're",
-     "tier": "broad"
+     "main": "Your and you're",
+     "p": 0.15
     },
     {
-     "name": "Its and it's",
-     "tier": "broad"
+     "main": "Its and it's",
+     "p": 0.13
     },
     {
-     "name": "To and too",
-     "tier": "broad"
+     "main": "To and too",
+     "p": 0.11
     },
     {
-     "name": "Then and than",
-     "tier": "broad"
+     "main": "Then and than",
+     "p": 0.094
     },
     {
-     "name": "Affect and effect",
-     "tier": "medium"
+     "main": "Affect and effect",
+     "p": 0.041
     },
     {
-     "name": "Accept and except",
-     "tier": "medium"
+     "main": "Accept and except",
+     "p": 0.037
     },
     {
-     "name": "Lose and loose",
-     "tier": "medium"
+     "main": "Lose and loose",
+     "p": 0.033
     },
     {
-     "name": "Fewer and less",
-     "tier": "medium"
+     "main": "Fewer and less",
+     "p": 0.029
     },
     {
-     "name": "Who and whom",
-     "tier": "medium"
+     "main": "Who and whom",
+     "p": 0.026
     },
     {
-     "name": "Lie and lay",
-     "tier": "medium"
+     "main": "Lie and lay",
+     "p": 0.023
     },
     {
-     "name": "Complement and compliment",
-     "tier": "niche"
+     "main": "Complement and compliment",
+     "p": 0.0021
     },
     {
-     "name": "Principal and principle",
-     "tier": "niche"
+     "main": "Principal and principle",
+     "p": 0.0018
     },
     {
-     "name": "Stationary and stationery",
-     "tier": "niche"
+     "main": "Stationary and stationery",
+     "p": 0.0016
     },
     {
-     "name": "Elicit and illicit",
-     "tier": "niche"
+     "main": "Elicit and illicit",
+     "p": 0.0014
     },
     {
-     "name": "Allusion and illusion",
-     "tier": "niche"
+     "main": "Allusion and illusion",
+     "p": 0.0012
     },
     {
-     "name": "Imply and infer",
-     "tier": "niche"
+     "main": "Imply and infer",
+     "p": 0.001
     },
     {
-     "name": "Discreet and discrete",
-     "tier": "niche"
+     "main": "Discreet and discrete",
+     "p": 0.00089
     },
     {
-     "name": "Farther and further",
-     "tier": "niche"
+     "main": "Farther and further",
+     "p": 0.00078
     },
     {
-     "name": "Ensure and insure",
-     "tier": "niche"
+     "main": "Ensure and insure",
+     "p": 0.00068
     },
     {
-     "name": "Capital and capitol",
-     "tier": "niche"
+     "main": "Capital and capitol",
+     "p": 0.00059
     },
     {
-     "name": "Emigrate and immigrate",
-     "tier": "niche"
+     "main": "Emigrate and immigrate",
+     "p": 0.00051
     },
     {
-     "name": "Disinterested and uninterested",
-     "tier": "niche"
+     "main": "Disinterested and uninterested",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -3658,96 +3658,96 @@
    "topic": "Usage",
    "answers": [
     {
-     "name": "Run-on sentence",
-     "tier": "broad"
+     "main": "Run-on sentence",
+     "p": 0.17
     },
     {
-     "name": "Fragment",
-     "tier": "broad"
+     "main": "Fragment",
+     "p": 0.15
     },
     {
-     "name": "Comma splice",
-     "tier": "broad"
+     "main": "Comma splice",
+     "p": 0.13
     },
     {
-     "name": "Spelling error",
-     "tier": "broad"
+     "main": "Spelling error",
+     "p": 0.11
     },
     {
-     "name": "Double negative",
-     "tier": "broad"
+     "main": "Double negative",
+     "p": 0.094
     },
     {
-     "name": "Subject-verb agreement error",
-     "tier": "medium"
+     "main": "Subject-verb agreement error",
+     "p": 0.041
     },
     {
-     "name": "Pronoun-antecedent agreement error",
-     "tier": "medium"
+     "main": "Pronoun-antecedent agreement error",
+     "p": 0.037
     },
     {
-     "name": "Dangling modifier",
-     "tier": "medium"
+     "main": "Dangling modifier",
+     "p": 0.033
     },
     {
-     "name": "Misplaced modifier",
-     "tier": "medium"
+     "main": "Misplaced modifier",
+     "p": 0.029
     },
     {
-     "name": "Shift in tense",
-     "tier": "medium"
+     "main": "Shift in tense",
+     "p": 0.026
     },
     {
-     "name": "Faulty parallelism",
-     "tier": "medium"
+     "main": "Faulty parallelism",
+     "p": 0.023
     },
     {
-     "name": "Vague pronoun reference",
-     "tier": "niche"
+     "main": "Vague pronoun reference",
+     "p": 0.0021
     },
     {
-     "name": "Split infinitive",
-     "tier": "niche"
+     "main": "Split infinitive",
+     "p": 0.0018
     },
     {
-     "name": "Ending with a preposition",
-     "tier": "niche"
+     "main": "Ending with a preposition",
+     "p": 0.0016
     },
     {
-     "name": "Squinting modifier",
-     "tier": "niche"
+     "main": "Squinting modifier",
+     "p": 0.0014
     },
     {
-     "name": "Faulty comparison",
-     "tier": "niche"
+     "main": "Faulty comparison",
+     "p": 0.0012
     },
     {
-     "name": "Mixed construction",
-     "tier": "niche"
+     "main": "Mixed construction",
+     "p": 0.001
     },
     {
-     "name": "Passive voice overuse",
-     "tier": "niche"
+     "main": "Passive voice overuse",
+     "p": 0.00089
     },
     {
-     "name": "Wordiness",
-     "tier": "niche"
+     "main": "Wordiness",
+     "p": 0.00078
     },
     {
-     "name": "Redundancy",
-     "tier": "niche"
+     "main": "Redundancy",
+     "p": 0.00068
     },
     {
-     "name": "Apostrophe misuse",
-     "tier": "niche"
+     "main": "Apostrophe misuse",
+     "p": 0.00059
     },
     {
-     "name": "Unnecessary comma",
-     "tier": "niche"
+     "main": "Unnecessary comma",
+     "p": 0.00051
     },
     {
-     "name": "Fused sentence",
-     "tier": "niche"
+     "main": "Fused sentence",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -3761,90 +3761,90 @@
    "topic": "Grammar",
    "answers": [
     {
-     "name": "Independent clause",
-     "tier": "broad"
+     "main": "Independent clause",
+     "p": 0.19
     },
     {
-     "name": "Dependent clause",
-     "tier": "broad",
+     "main": "Dependent clause",
      "aliases": [
       "subordinate clause"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Noun phrase",
-     "tier": "broad"
+     "main": "Noun phrase",
+     "p": 0.14
     },
     {
-     "name": "Prepositional phrase",
-     "tier": "broad"
+     "main": "Prepositional phrase",
+     "p": 0.12
     },
     {
-     "name": "Verb phrase",
-     "tier": "medium"
+     "main": "Verb phrase",
+     "p": 0.046
     },
     {
-     "name": "Adjective clause",
-     "tier": "medium",
+     "main": "Adjective clause",
      "aliases": [
       "relative clause"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Adverb clause",
-     "tier": "medium"
+     "main": "Adverb clause",
+     "p": 0.037
     },
     {
-     "name": "Noun clause",
-     "tier": "medium"
+     "main": "Noun clause",
+     "p": 0.033
     },
     {
-     "name": "Participial phrase",
-     "tier": "medium"
+     "main": "Participial phrase",
+     "p": 0.029
     },
     {
-     "name": "Gerund phrase",
-     "tier": "medium"
+     "main": "Gerund phrase",
+     "p": 0.026
     },
     {
-     "name": "Infinitive phrase",
-     "tier": "niche"
+     "main": "Infinitive phrase",
+     "p": 0.0023
     },
     {
-     "name": "Appositive phrase",
-     "tier": "niche"
+     "main": "Appositive phrase",
+     "p": 0.002
     },
     {
-     "name": "Absolute phrase",
-     "tier": "niche"
+     "main": "Absolute phrase",
+     "p": 0.0018
     },
     {
-     "name": "Restrictive clause",
-     "tier": "niche"
+     "main": "Restrictive clause",
+     "p": 0.0015
     },
     {
-     "name": "Nonrestrictive clause",
-     "tier": "niche"
+     "main": "Nonrestrictive clause",
+     "p": 0.0013
     },
     {
-     "name": "Elliptical clause",
-     "tier": "niche"
+     "main": "Elliptical clause",
+     "p": 0.0012
     },
     {
-     "name": "Main clause",
-     "tier": "niche"
+     "main": "Main clause",
+     "p": 0.001
     },
     {
-     "name": "Conditional clause",
-     "tier": "niche"
+     "main": "Conditional clause",
+     "p": 0.00087
     },
     {
-     "name": "Adverbial phrase",
-     "tier": "niche"
+     "main": "Adverbial phrase",
+     "p": 0.00076
     },
     {
-     "name": "Coordinate clause",
-     "tier": "niche"
+     "main": "Coordinate clause",
+     "p": 0.00066
     }
    ],
    "decoys": [
@@ -3858,91 +3858,91 @@
    "topic": "Grammar",
    "answers": [
     {
-     "name": "Past",
-     "tier": "broad"
+     "main": "Past",
+     "p": 0.17
     },
     {
-     "name": "Present",
-     "tier": "broad"
+     "main": "Present",
+     "p": 0.15
     },
     {
-     "name": "Future",
-     "tier": "broad"
+     "main": "Future",
+     "p": 0.13
     },
     {
-     "name": "Past tense",
-     "tier": "broad"
+     "main": "Past tense",
+     "p": 0.11
     },
     {
-     "name": "Present tense",
-     "tier": "broad"
+     "main": "Present tense",
+     "p": 0.094
     },
     {
-     "name": "Present perfect",
-     "tier": "medium"
+     "main": "Present perfect",
+     "p": 0.041
     },
     {
-     "name": "Past perfect",
-     "tier": "medium"
+     "main": "Past perfect",
+     "p": 0.037
     },
     {
-     "name": "Future perfect",
-     "tier": "medium"
+     "main": "Future perfect",
+     "p": 0.033
     },
     {
-     "name": "Present progressive",
-     "tier": "medium",
+     "main": "Present progressive",
      "aliases": [
       "present continuous"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Past progressive",
-     "tier": "medium"
+     "main": "Past progressive",
+     "p": 0.026
     },
     {
-     "name": "Imperative mood",
-     "tier": "medium"
+     "main": "Imperative mood",
+     "p": 0.023
     },
     {
-     "name": "Future perfect progressive",
-     "tier": "niche"
+     "main": "Future perfect progressive",
+     "p": 0.0021
     },
     {
-     "name": "Past perfect progressive",
-     "tier": "niche"
+     "main": "Past perfect progressive",
+     "p": 0.0018
     },
     {
-     "name": "Present perfect progressive",
-     "tier": "niche"
+     "main": "Present perfect progressive",
+     "p": 0.0016
     },
     {
-     "name": "Subjunctive mood",
-     "tier": "niche"
+     "main": "Subjunctive mood",
+     "p": 0.0014
     },
     {
-     "name": "Indicative mood",
-     "tier": "niche"
+     "main": "Indicative mood",
+     "p": 0.0012
     },
     {
-     "name": "Conditional mood",
-     "tier": "niche"
+     "main": "Conditional mood",
+     "p": 0.001
     },
     {
-     "name": "Simple past",
-     "tier": "niche"
+     "main": "Simple past",
+     "p": 0.00089
     },
     {
-     "name": "Simple present",
-     "tier": "niche"
+     "main": "Simple present",
+     "p": 0.00078
     },
     {
-     "name": "Habitual aspect",
-     "tier": "niche"
+     "main": "Habitual aspect",
+     "p": 0.00068
     },
     {
-     "name": "Interrogative mood",
-     "tier": "niche"
+     "main": "Interrogative mood",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -3956,96 +3956,96 @@
    "topic": "Usage",
    "answers": [
     {
-     "name": "Break a leg",
-     "tier": "broad"
+     "main": "Break a leg",
+     "p": 0.17
     },
     {
-     "name": "Piece of cake",
-     "tier": "broad"
+     "main": "Piece of cake",
+     "p": 0.15
     },
     {
-     "name": "Under the weather",
-     "tier": "broad"
+     "main": "Under the weather",
+     "p": 0.13
     },
     {
-     "name": "Hit the books",
-     "tier": "broad"
+     "main": "Hit the books",
+     "p": 0.11
     },
     {
-     "name": "Spill the beans",
-     "tier": "broad"
+     "main": "Spill the beans",
+     "p": 0.094
     },
     {
-     "name": "Bite the bullet",
-     "tier": "medium"
+     "main": "Bite the bullet",
+     "p": 0.041
     },
     {
-     "name": "Cost an arm and a leg",
-     "tier": "medium"
+     "main": "Cost an arm and a leg",
+     "p": 0.037
     },
     {
-     "name": "Once in a blue moon",
-     "tier": "medium"
+     "main": "Once in a blue moon",
+     "p": 0.033
     },
     {
-     "name": "Let the cat out of the bag",
-     "tier": "medium"
+     "main": "Let the cat out of the bag",
+     "p": 0.029
     },
     {
-     "name": "The ball is in your court",
-     "tier": "medium"
+     "main": "The ball is in your court",
+     "p": 0.026
     },
     {
-     "name": "Beat around the bush",
-     "tier": "medium"
+     "main": "Beat around the bush",
+     "p": 0.023
     },
     {
-     "name": "Burn the midnight oil",
-     "tier": "niche"
+     "main": "Burn the midnight oil",
+     "p": 0.0021
     },
     {
-     "name": "Cut corners",
-     "tier": "niche"
+     "main": "Cut corners",
+     "p": 0.0018
     },
     {
-     "name": "Barking up the wrong tree",
-     "tier": "niche"
+     "main": "Barking up the wrong tree",
+     "p": 0.0016
     },
     {
-     "name": "Kill two birds with one stone",
-     "tier": "niche"
+     "main": "Kill two birds with one stone",
+     "p": 0.0014
     },
     {
-     "name": "Add insult to injury",
-     "tier": "niche"
+     "main": "Add insult to injury",
+     "p": 0.0012
     },
     {
-     "name": "Cry over spilled milk",
-     "tier": "niche"
+     "main": "Cry over spilled milk",
+     "p": 0.001
     },
     {
-     "name": "Jump on the bandwagon",
-     "tier": "niche"
+     "main": "Jump on the bandwagon",
+     "p": 0.00089
     },
     {
-     "name": "Hit the nail on the head",
-     "tier": "niche"
+     "main": "Hit the nail on the head",
+     "p": 0.00078
     },
     {
-     "name": "Throw in the towel",
-     "tier": "niche"
+     "main": "Throw in the towel",
+     "p": 0.00068
     },
     {
-     "name": "Bite off more than you can chew",
-     "tier": "niche"
+     "main": "Bite off more than you can chew",
+     "p": 0.00059
     },
     {
-     "name": "Steal someone's thunder",
-     "tier": "niche"
+     "main": "Steal someone's thunder",
+     "p": 0.00051
     },
     {
-     "name": "Red herring",
-     "tier": "niche"
+     "main": "Red herring",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -4059,103 +4059,103 @@
    "topic": "Visual Rhetoric",
    "answers": [
     {
-     "name": "Color",
-     "tier": "broad"
+     "main": "Color",
+     "p": 0.17
     },
     {
-     "name": "Image",
-     "tier": "broad"
+     "main": "Image",
+     "p": 0.15
     },
     {
-     "name": "Text",
-     "tier": "broad"
+     "main": "Text",
+     "p": 0.13
     },
     {
-     "name": "Audience",
-     "tier": "broad"
+     "main": "Audience",
+     "p": 0.11
     },
     {
-     "name": "Layout",
-     "tier": "broad"
+     "main": "Layout",
+     "p": 0.094
     },
     {
-     "name": "Composition",
-     "tier": "medium"
+     "main": "Composition",
+     "p": 0.041
     },
     {
-     "name": "Font",
-     "tier": "medium",
+     "main": "Font",
      "aliases": [
       "typography"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Symbolism",
-     "tier": "medium"
+     "main": "Symbolism",
+     "p": 0.033
     },
     {
-     "name": "Caption",
-     "tier": "medium"
+     "main": "Caption",
+     "p": 0.029
     },
     {
-     "name": "Point of view",
-     "tier": "medium"
+     "main": "Point of view",
+     "p": 0.026
     },
     {
-     "name": "Contrast",
-     "tier": "medium"
+     "main": "Contrast",
+     "p": 0.023
     },
     {
-     "name": "Visual hierarchy",
-     "tier": "niche"
+     "main": "Visual hierarchy",
+     "p": 0.0021
     },
     {
-     "name": "Rule of thirds",
-     "tier": "niche"
+     "main": "Rule of thirds",
+     "p": 0.0018
     },
     {
-     "name": "Juxtaposition",
-     "tier": "niche"
+     "main": "Juxtaposition",
+     "p": 0.0016
     },
     {
-     "name": "White space",
-     "tier": "niche"
+     "main": "White space",
+     "p": 0.0014
     },
     {
-     "name": "Focal point",
-     "tier": "niche"
+     "main": "Focal point",
+     "p": 0.0012
     },
     {
-     "name": "Iconography",
-     "tier": "niche"
+     "main": "Iconography",
+     "p": 0.001
     },
     {
-     "name": "Framing",
-     "tier": "niche"
+     "main": "Framing",
+     "p": 0.00089
     },
     {
-     "name": "Lighting",
-     "tier": "niche"
+     "main": "Lighting",
+     "p": 0.00078
     },
     {
-     "name": "Gaze",
-     "tier": "niche"
+     "main": "Gaze",
+     "p": 0.00068
     },
     {
-     "name": "Logo placement",
-     "tier": "niche"
+     "main": "Logo placement",
+     "p": 0.00059
     },
     {
-     "name": "Visual metaphor",
-     "tier": "niche"
+     "main": "Visual metaphor",
+     "p": 0.00051
     },
     {
-     "name": "Cropping",
-     "tier": "niche"
+     "main": "Cropping",
+     "p": 0.00044
     },
     {
-     "name": "Camera angle",
-     "tier": "niche"
+     "main": "Camera angle",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -4169,113 +4169,113 @@
    "topic": "Satire",
    "answers": [
     {
-     "name": "A Modest Proposal",
-     "tier": "broad"
+     "main": "A Modest Proposal",
+     "p": 0.19
     },
     {
-     "name": "Jonathan Swift",
-     "tier": "broad",
+     "main": "Jonathan Swift",
      "aliases": [
       "Swift"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "The Onion",
-     "tier": "broad"
+     "main": "The Onion",
+     "p": 0.14
     },
     {
-     "name": "Saturday Night Live",
-     "tier": "broad",
+     "main": "Saturday Night Live",
      "aliases": [
       "SNL"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Gulliver's Travels",
-     "tier": "medium"
+     "main": "Gulliver's Travels",
+     "p": 0.045
     },
     {
-     "name": "Animal Farm",
-     "tier": "medium"
+     "main": "Animal Farm",
+     "p": 0.04
     },
     {
-     "name": "Mark Twain",
-     "tier": "medium"
+     "main": "Mark Twain",
+     "p": 0.036
     },
     {
-     "name": "Candide",
-     "tier": "medium"
+     "main": "Candide",
+     "p": 0.032
     },
     {
-     "name": "Voltaire",
-     "tier": "medium"
+     "main": "Voltaire",
+     "p": 0.028
     },
     {
-     "name": "The Daily Show",
-     "tier": "medium"
+     "main": "The Daily Show",
+     "p": 0.025
     },
     {
-     "name": "Catch-22",
-     "tier": "medium"
+     "main": "Catch-22",
+     "p": 0.022
     },
     {
-     "name": "Horace",
-     "tier": "niche"
+     "main": "Horace",
+     "p": 0.0023
     },
     {
-     "name": "Juvenal",
-     "tier": "niche"
+     "main": "Juvenal",
+     "p": 0.002
     },
     {
-     "name": "Aristophanes",
-     "tier": "niche"
+     "main": "Aristophanes",
+     "p": 0.0017
     },
     {
-     "name": "Dr. Strangelove",
-     "tier": "niche"
+     "main": "Dr. Strangelove",
+     "p": 0.0015
     },
     {
-     "name": "Don Quixote",
-     "tier": "niche"
+     "main": "Don Quixote",
+     "p": 0.0013
     },
     {
-     "name": "The Rape of the Lock",
-     "tier": "niche"
+     "main": "The Rape of the Lock",
+     "p": 0.0011
     },
     {
-     "name": "Alexander Pope",
-     "tier": "niche"
+     "main": "Alexander Pope",
+     "p": 0.00098
     },
     {
-     "name": "Brave New World",
-     "tier": "niche"
+     "main": "Brave New World",
+     "p": 0.00085
     },
     {
-     "name": "Kurt Vonnegut",
-     "tier": "niche",
+     "main": "Kurt Vonnegut",
      "aliases": [
       "Vonnegut"
-     ]
+     ],
+     "p": 0.00074
     },
     {
-     "name": "Ambrose Bierce",
-     "tier": "niche"
+     "main": "Ambrose Bierce",
+     "p": 0.00064
     },
     {
-     "name": "H.L. Mencken",
-     "tier": "niche"
+     "main": "H.L. Mencken",
+     "p": 0.00056
     },
     {
-     "name": "Stephen Colbert",
-     "tier": "niche"
+     "main": "Stephen Colbert",
+     "p": 0.00049
     },
     {
-     "name": "Dorothy Parker",
-     "tier": "niche"
+     "main": "Dorothy Parker",
+     "p": 0.00042
     },
     {
-     "name": "The Importance of Being Earnest",
-     "tier": "niche"
+     "main": "The Importance of Being Earnest",
+     "p": 0.00037
     }
    ],
    "decoys": [
@@ -4289,99 +4289,99 @@
    "topic": "Satire",
    "answers": [
     {
-     "name": "Irony",
-     "tier": "broad"
+     "main": "Irony",
+     "p": 0.19
     },
     {
-     "name": "Exaggeration",
-     "tier": "broad",
+     "main": "Exaggeration",
      "aliases": [
       "hyperbole"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Parody",
-     "tier": "broad"
+     "main": "Parody",
+     "p": 0.14
     },
     {
-     "name": "Sarcasm",
-     "tier": "broad"
+     "main": "Sarcasm",
+     "p": 0.12
     },
     {
-     "name": "Horatian satire",
-     "tier": "medium"
+     "main": "Horatian satire",
+     "p": 0.046
     },
     {
-     "name": "Juvenalian satire",
-     "tier": "medium"
+     "main": "Juvenalian satire",
+     "p": 0.041
     },
     {
-     "name": "Caricature",
-     "tier": "medium"
+     "main": "Caricature",
+     "p": 0.037
     },
     {
-     "name": "Burlesque",
-     "tier": "medium"
+     "main": "Burlesque",
+     "p": 0.033
     },
     {
-     "name": "Understatement",
-     "tier": "medium"
+     "main": "Understatement",
+     "p": 0.029
     },
     {
-     "name": "Mockery",
-     "tier": "medium"
+     "main": "Mockery",
+     "p": 0.026
     },
     {
-     "name": "Menippean satire",
-     "tier": "niche"
+     "main": "Menippean satire",
+     "p": 0.0023
     },
     {
-     "name": "Lampoon",
-     "tier": "niche"
+     "main": "Lampoon",
+     "p": 0.002
     },
     {
-     "name": "Travesty",
-     "tier": "niche"
+     "main": "Travesty",
+     "p": 0.0018
     },
     {
-     "name": "Reductio ad absurdum",
-     "tier": "niche"
+     "main": "Reductio ad absurdum",
+     "p": 0.0015
     },
     {
-     "name": "Invective",
-     "tier": "niche"
+     "main": "Invective",
+     "p": 0.0013
     },
     {
-     "name": "Mock-epic",
-     "tier": "niche"
+     "main": "Mock-epic",
+     "p": 0.0012
     },
     {
-     "name": "Mock-heroic",
-     "tier": "niche"
+     "main": "Mock-heroic",
+     "p": 0.001
     },
     {
-     "name": "Pastiche",
-     "tier": "niche"
+     "main": "Pastiche",
+     "p": 0.00087
     },
     {
-     "name": "Deadpan",
-     "tier": "niche"
+     "main": "Deadpan",
+     "p": 0.00076
     },
     {
-     "name": "Incongruity",
-     "tier": "niche"
+     "main": "Incongruity",
+     "p": 0.00066
     },
     {
-     "name": "Bathos",
-     "tier": "niche"
+     "main": "Bathos",
+     "p": 0.00057
     },
     {
-     "name": "Wit",
-     "tier": "niche"
+     "main": "Wit",
+     "p": 0.0005
     },
     {
-     "name": "Farce",
-     "tier": "niche"
+     "main": "Farce",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -4395,104 +4395,104 @@
    "topic": "Grammar",
    "answers": [
     {
-     "name": "And",
-     "tier": "broad"
+     "main": "And",
+     "p": 0.17
     },
     {
-     "name": "But",
-     "tier": "broad"
+     "main": "But",
+     "p": 0.14
     },
     {
-     "name": "Or",
-     "tier": "broad"
+     "main": "Or",
+     "p": 0.12
     },
     {
-     "name": "So",
-     "tier": "broad"
+     "main": "So",
+     "p": 0.11
     },
     {
-     "name": "Because",
-     "tier": "broad"
+     "main": "Because",
+     "p": 0.092
     },
     {
-     "name": "For",
-     "tier": "medium"
+     "main": "For",
+     "p": 0.04
     },
     {
-     "name": "Nor",
-     "tier": "medium"
+     "main": "Nor",
+     "p": 0.036
     },
     {
-     "name": "Yet",
-     "tier": "medium"
+     "main": "Yet",
+     "p": 0.032
     },
     {
-     "name": "Although",
-     "tier": "medium"
+     "main": "Although",
+     "p": 0.028
     },
     {
-     "name": "Since",
-     "tier": "medium"
+     "main": "Since",
+     "p": 0.025
     },
     {
-     "name": "While",
-     "tier": "medium"
+     "main": "While",
+     "p": 0.022
     },
     {
-     "name": "If",
-     "tier": "medium"
+     "main": "If",
+     "p": 0.02
     },
     {
-     "name": "Whereas",
-     "tier": "niche"
+     "main": "Whereas",
+     "p": 0.002
     },
     {
-     "name": "Unless",
-     "tier": "niche"
+     "main": "Unless",
+     "p": 0.0017
     },
     {
-     "name": "Though",
-     "tier": "niche"
+     "main": "Though",
+     "p": 0.0015
     },
     {
-     "name": "Until",
-     "tier": "niche"
+     "main": "Until",
+     "p": 0.0013
     },
     {
-     "name": "Whenever",
-     "tier": "niche"
+     "main": "Whenever",
+     "p": 0.0012
     },
     {
-     "name": "Wherever",
-     "tier": "niche"
+     "main": "Wherever",
+     "p": 0.001
     },
     {
-     "name": "Provided that",
-     "tier": "niche"
+     "main": "Provided that",
+     "p": 0.00087
     },
     {
-     "name": "Even though",
-     "tier": "niche"
+     "main": "Even though",
+     "p": 0.00076
     },
     {
-     "name": "As long as",
-     "tier": "niche"
+     "main": "As long as",
+     "p": 0.00066
     },
     {
-     "name": "In order that",
-     "tier": "niche"
+     "main": "In order that",
+     "p": 0.00057
     },
     {
-     "name": "Once",
-     "tier": "niche"
+     "main": "Once",
+     "p": 0.0005
     },
     {
-     "name": "Lest",
-     "tier": "niche"
+     "main": "Lest",
+     "p": 0.00043
     },
     {
-     "name": "Insofar as",
-     "tier": "niche"
+     "main": "Insofar as",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -4506,88 +4506,88 @@
    "topic": "Composition",
    "answers": [
     {
-     "name": "Hook",
-     "tier": "broad"
+     "main": "Hook",
+     "p": 0.18
     },
     {
-     "name": "Question",
-     "tier": "broad"
+     "main": "Question",
+     "p": 0.15
     },
     {
-     "name": "Quote",
-     "tier": "broad"
+     "main": "Quote",
+     "p": 0.13
     },
     {
-     "name": "Thesis",
-     "tier": "broad"
+     "main": "Thesis",
+     "p": 0.11
     },
     {
-     "name": "Statistic",
-     "tier": "broad"
+     "main": "Statistic",
+     "p": 0.096
     },
     {
-     "name": "Anecdote",
-     "tier": "medium"
+     "main": "Anecdote",
+     "p": 0.042
     },
     {
-     "name": "Background information",
-     "tier": "medium"
+     "main": "Background information",
+     "p": 0.038
     },
     {
-     "name": "Context",
-     "tier": "medium"
+     "main": "Context",
+     "p": 0.034
     },
     {
-     "name": "Startling fact",
-     "tier": "medium"
+     "main": "Startling fact",
+     "p": 0.03
     },
     {
-     "name": "Definition",
-     "tier": "medium"
+     "main": "Definition",
+     "p": 0.027
     },
     {
-     "name": "Funnel structure",
-     "tier": "niche"
+     "main": "Funnel structure",
+     "p": 0.0021
     },
     {
-     "name": "In medias res",
-     "tier": "niche"
+     "main": "In medias res",
+     "p": 0.0018
     },
     {
-     "name": "Analogy",
-     "tier": "niche"
+     "main": "Analogy",
+     "p": 0.0016
     },
     {
-     "name": "Counterintuitive claim",
-     "tier": "niche"
+     "main": "Counterintuitive claim",
+     "p": 0.0014
     },
     {
-     "name": "Vivid scene",
-     "tier": "niche"
+     "main": "Vivid scene",
+     "p": 0.0012
     },
     {
-     "name": "Rhetorical question",
-     "tier": "niche"
+     "main": "Rhetorical question",
+     "p": 0.0011
     },
     {
-     "name": "Contrast",
-     "tier": "niche"
+     "main": "Contrast",
+     "p": 0.00092
     },
     {
-     "name": "Historical context",
-     "tier": "niche"
+     "main": "Historical context",
+     "p": 0.0008
     },
     {
-     "name": "Bold claim",
-     "tier": "niche"
+     "main": "Bold claim",
+     "p": 0.00069
     },
     {
-     "name": "Roadmap",
-     "tier": "niche"
+     "main": "Roadmap",
+     "p": 0.0006
     },
     {
-     "name": "Problem-solution framing",
-     "tier": "niche"
+     "main": "Problem-solution framing",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -4601,88 +4601,88 @@
    "topic": "Composition",
    "answers": [
     {
-     "name": "Chronological order",
-     "tier": "broad"
+     "main": "Chronological order",
+     "p": 0.19
     },
     {
-     "name": "Compare and contrast",
-     "tier": "broad"
+     "main": "Compare and contrast",
+     "p": 0.17
     },
     {
-     "name": "Cause and effect",
-     "tier": "broad"
+     "main": "Cause and effect",
+     "p": 0.14
     },
     {
-     "name": "Problem and solution",
-     "tier": "broad"
+     "main": "Problem and solution",
+     "p": 0.12
     },
     {
-     "name": "Order of importance",
-     "tier": "medium"
+     "main": "Order of importance",
+     "p": 0.046
     },
     {
-     "name": "Spatial order",
-     "tier": "medium"
+     "main": "Spatial order",
+     "p": 0.041
     },
     {
-     "name": "Classification",
-     "tier": "medium"
+     "main": "Classification",
+     "p": 0.037
     },
     {
-     "name": "Definition",
-     "tier": "medium"
+     "main": "Definition",
+     "p": 0.033
     },
     {
-     "name": "Narration",
-     "tier": "medium"
+     "main": "Narration",
+     "p": 0.029
     },
     {
-     "name": "Description",
-     "tier": "medium"
+     "main": "Description",
+     "p": 0.026
     },
     {
-     "name": "Process analysis",
-     "tier": "niche"
+     "main": "Process analysis",
+     "p": 0.0023
     },
     {
-     "name": "Inductive order",
-     "tier": "niche"
+     "main": "Inductive order",
+     "p": 0.002
     },
     {
-     "name": "Deductive order",
-     "tier": "niche"
+     "main": "Deductive order",
+     "p": 0.0018
     },
     {
-     "name": "Point-by-point",
-     "tier": "niche"
+     "main": "Point-by-point",
+     "p": 0.0015
     },
     {
-     "name": "Block method",
-     "tier": "niche"
+     "main": "Block method",
+     "p": 0.0013
     },
     {
-     "name": "Climactic order",
-     "tier": "niche"
+     "main": "Climactic order",
+     "p": 0.0012
     },
     {
-     "name": "General to specific",
-     "tier": "niche"
+     "main": "General to specific",
+     "p": 0.001
     },
     {
-     "name": "Specific to general",
-     "tier": "niche"
+     "main": "Specific to general",
+     "p": 0.00087
     },
     {
-     "name": "Exemplification",
-     "tier": "niche"
+     "main": "Exemplification",
+     "p": 0.00076
     },
     {
-     "name": "Division",
-     "tier": "niche"
+     "main": "Division",
+     "p": 0.00066
     },
     {
-     "name": "Monroe's motivated sequence",
-     "tier": "niche"
+     "main": "Monroe's motivated sequence",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -4696,126 +4696,126 @@
    "topic": "History of English",
    "answers": [
     {
-     "name": "Pizza",
-     "tier": "broad"
+     "main": "Pizza",
+     "p": 0.17
     },
     {
-     "name": "Taco",
-     "tier": "broad"
+     "main": "Taco",
+     "p": 0.14
     },
     {
-     "name": "Ballet",
-     "tier": "broad"
+     "main": "Ballet",
+     "p": 0.12
     },
     {
-     "name": "Kindergarten",
-     "tier": "broad"
+     "main": "Kindergarten",
+     "p": 0.11
     },
     {
-     "name": "Karate",
-     "tier": "broad"
+     "main": "Karate",
+     "p": 0.091
     },
     {
-     "name": "Safari",
-     "tier": "medium"
+     "main": "Safari",
+     "p": 0.04
     },
     {
-     "name": "Tsunami",
-     "tier": "medium"
+     "main": "Tsunami",
+     "p": 0.036
     },
     {
-     "name": "Algebra",
-     "tier": "medium"
+     "main": "Algebra",
+     "p": 0.032
     },
     {
-     "name": "Ketchup",
-     "tier": "medium"
+     "main": "Ketchup",
+     "p": 0.028
     },
     {
-     "name": "Bungalow",
-     "tier": "medium"
+     "main": "Bungalow",
+     "p": 0.025
     },
     {
-     "name": "Shampoo",
-     "tier": "medium"
+     "main": "Shampoo",
+     "p": 0.022
     },
     {
-     "name": "Café",
-     "tier": "medium",
+     "main": "Café",
      "aliases": [
       "cafe"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Schadenfreude",
-     "tier": "niche"
+     "main": "Schadenfreude",
+     "p": 0.002
     },
     {
-     "name": "Zeitgeist",
-     "tier": "niche"
+     "main": "Zeitgeist",
+     "p": 0.0017
     },
     {
-     "name": "Déjà vu",
-     "tier": "niche",
+     "main": "Déjà vu",
      "aliases": [
       "deja vu"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Ennui",
-     "tier": "niche"
+     "main": "Ennui",
+     "p": 0.0013
     },
     {
-     "name": "Juggernaut",
-     "tier": "niche"
+     "main": "Juggernaut",
+     "p": 0.0011
     },
     {
-     "name": "Avatar",
-     "tier": "niche"
+     "main": "Avatar",
+     "p": 0.001
     },
     {
-     "name": "Pajamas",
-     "tier": "niche"
+     "main": "Pajamas",
+     "p": 0.00087
     },
     {
-     "name": "Tycoon",
-     "tier": "niche"
+     "main": "Tycoon",
+     "p": 0.00076
     },
     {
-     "name": "Kayak",
-     "tier": "niche"
+     "main": "Kayak",
+     "p": 0.00066
     },
     {
-     "name": "Moccasin",
-     "tier": "niche"
+     "main": "Moccasin",
+     "p": 0.00057
     },
     {
-     "name": "Boondocks",
-     "tier": "niche"
+     "main": "Boondocks",
+     "p": 0.0005
     },
     {
-     "name": "Hammock",
-     "tier": "niche"
+     "main": "Hammock",
+     "p": 0.00043
     },
     {
-     "name": "Hurricane",
-     "tier": "niche"
+     "main": "Hurricane",
+     "p": 0.00038
     },
     {
-     "name": "Coffee",
-     "tier": "niche"
+     "main": "Coffee",
+     "p": 0.00033
     },
     {
-     "name": "Alcohol",
-     "tier": "niche"
+     "main": "Alcohol",
+     "p": 0.00029
     },
     {
-     "name": "Robot",
-     "tier": "niche"
+     "main": "Robot",
+     "p": 0.00025
     },
     {
-     "name": "Sauna",
-     "tier": "niche"
+     "main": "Sauna",
+     "p": 0.00022
     }
    ],
    "decoys": [
@@ -4830,84 +4830,84 @@
    "topic": "Rhetorical Analysis",
    "answers": [
     {
-     "name": "Thesis",
-     "tier": "broad"
+     "main": "Thesis",
+     "p": 0.18
     },
     {
-     "name": "Rhetorical choices",
-     "tier": "broad"
+     "main": "Rhetorical choices",
+     "p": 0.15
     },
     {
-     "name": "Purpose",
-     "tier": "broad"
+     "main": "Purpose",
+     "p": 0.13
     },
     {
-     "name": "Audience",
-     "tier": "broad"
+     "main": "Audience",
+     "p": 0.11
     },
     {
-     "name": "Evidence",
-     "tier": "broad"
+     "main": "Evidence",
+     "p": 0.097
     },
     {
-     "name": "Commentary",
-     "tier": "medium"
+     "main": "Commentary",
+     "p": 0.042
     },
     {
-     "name": "Speaker",
-     "tier": "medium"
+     "main": "Speaker",
+     "p": 0.038
     },
     {
-     "name": "Context",
-     "tier": "medium"
+     "main": "Context",
+     "p": 0.034
     },
     {
-     "name": "Line of reasoning",
-     "tier": "medium"
+     "main": "Line of reasoning",
+     "p": 0.03
     },
     {
-     "name": "Strong verbs",
-     "tier": "medium"
+     "main": "Strong verbs",
+     "p": 0.027
     },
     {
-     "name": "Exigence",
-     "tier": "niche"
+     "main": "Exigence",
+     "p": 0.0021
     },
     {
-     "name": "Shifts in tone",
-     "tier": "niche"
+     "main": "Shifts in tone",
+     "p": 0.0018
     },
     {
-     "name": "Effect on audience",
-     "tier": "niche"
+     "main": "Effect on audience",
+     "p": 0.0016
     },
     {
-     "name": "Precise verbs like emphasizes or underscores",
-     "tier": "niche"
+     "main": "Precise verbs like emphasizes or underscores",
+     "p": 0.0014
     },
     {
-     "name": "Analysis over summary",
-     "tier": "niche"
+     "main": "Analysis over summary",
+     "p": 0.0012
     },
     {
-     "name": "Chronological organization",
-     "tier": "niche"
+     "main": "Chronological organization",
+     "p": 0.0011
     },
     {
-     "name": "Embedded quotations",
-     "tier": "niche"
+     "main": "Embedded quotations",
+     "p": 0.00092
     },
     {
-     "name": "Situating the text",
-     "tier": "niche"
+     "main": "Situating the text",
+     "p": 0.0008
     },
     {
-     "name": "Sophistication",
-     "tier": "niche"
+     "main": "Sophistication",
+     "p": 0.0007
     },
     {
-     "name": "Tension in the text",
-     "tier": "niche"
+     "main": "Tension in the text",
+     "p": 0.0006
     }
    ],
    "decoys": [
@@ -4921,116 +4921,116 @@
    "topic": "Rhetorical Analysis",
    "answers": [
     {
-     "name": "Argues",
-     "tier": "broad"
+     "main": "Argues",
+     "p": 0.17
     },
     {
-     "name": "Shows",
-     "tier": "broad"
+     "main": "Shows",
+     "p": 0.14
     },
     {
-     "name": "Explains",
-     "tier": "broad"
+     "main": "Explains",
+     "p": 0.12
     },
     {
-     "name": "Describes",
-     "tier": "broad"
+     "main": "Describes",
+     "p": 0.11
     },
     {
-     "name": "Uses",
-     "tier": "broad"
+     "main": "Uses",
+     "p": 0.091
     },
     {
-     "name": "Emphasizes",
-     "tier": "medium"
+     "main": "Emphasizes",
+     "p": 0.04
     },
     {
-     "name": "Illustrates",
-     "tier": "medium"
+     "main": "Illustrates",
+     "p": 0.036
     },
     {
-     "name": "Suggests",
-     "tier": "medium"
+     "main": "Suggests",
+     "p": 0.032
     },
     {
-     "name": "Highlights",
-     "tier": "medium"
+     "main": "Highlights",
+     "p": 0.028
     },
     {
-     "name": "Reveals",
-     "tier": "medium"
+     "main": "Reveals",
+     "p": 0.025
     },
     {
-     "name": "Critiques",
-     "tier": "medium"
+     "main": "Critiques",
+     "p": 0.022
     },
     {
-     "name": "Contrasts",
-     "tier": "medium"
+     "main": "Contrasts",
+     "p": 0.02
     },
     {
-     "name": "Underscores",
-     "tier": "niche"
+     "main": "Underscores",
+     "p": 0.002
     },
     {
-     "name": "Juxtaposes",
-     "tier": "niche"
+     "main": "Juxtaposes",
+     "p": 0.0017
     },
     {
-     "name": "Evokes",
-     "tier": "niche"
+     "main": "Evokes",
+     "p": 0.0015
     },
     {
-     "name": "Elucidates",
-     "tier": "niche"
+     "main": "Elucidates",
+     "p": 0.0013
     },
     {
-     "name": "Refutes",
-     "tier": "niche"
+     "main": "Refutes",
+     "p": 0.0011
     },
     {
-     "name": "Concedes",
-     "tier": "niche"
+     "main": "Concedes",
+     "p": 0.001
     },
     {
-     "name": "Interrogates",
-     "tier": "niche"
+     "main": "Interrogates",
+     "p": 0.00087
     },
     {
-     "name": "Satirizes",
-     "tier": "niche"
+     "main": "Satirizes",
+     "p": 0.00076
     },
     {
-     "name": "Lampoons",
-     "tier": "niche"
+     "main": "Lampoons",
+     "p": 0.00066
     },
     {
-     "name": "Implores",
-     "tier": "niche"
+     "main": "Implores",
+     "p": 0.00057
     },
     {
-     "name": "Bolsters",
-     "tier": "niche"
+     "main": "Bolsters",
+     "p": 0.0005
     },
     {
-     "name": "Undermines",
-     "tier": "niche"
+     "main": "Undermines",
+     "p": 0.00043
     },
     {
-     "name": "Exposes",
-     "tier": "niche"
+     "main": "Exposes",
+     "p": 0.00038
     },
     {
-     "name": "Foreshadows",
-     "tier": "niche"
+     "main": "Foreshadows",
+     "p": 0.00033
     },
     {
-     "name": "Characterizes",
-     "tier": "niche"
+     "main": "Characterizes",
+     "p": 0.00029
     },
     {
-     "name": "Establishes",
-     "tier": "niche"
+     "main": "Establishes",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -5044,96 +5044,96 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Speaker",
-     "tier": "broad"
+     "main": "Speaker",
+     "p": 0.19
     },
     {
-     "name": "Orator",
-     "tier": "broad"
+     "main": "Orator",
+     "p": 0.17
     },
     {
-     "name": "Writer",
-     "tier": "broad"
+     "main": "Writer",
+     "p": 0.14
     },
     {
-     "name": "Liar",
-     "tier": "broad"
+     "main": "Liar",
+     "p": 0.12
     },
     {
-     "name": "Rhetorician",
-     "tier": "medium"
+     "main": "Rhetorician",
+     "p": 0.046
     },
     {
-     "name": "Wordsmith",
-     "tier": "medium"
+     "main": "Wordsmith",
+     "p": 0.041
     },
     {
-     "name": "Debater",
-     "tier": "medium"
+     "main": "Debater",
+     "p": 0.037
     },
     {
-     "name": "Propagandist",
-     "tier": "medium"
+     "main": "Propagandist",
+     "p": 0.033
     },
     {
-     "name": "Demagogue",
-     "tier": "medium"
+     "main": "Demagogue",
+     "p": 0.029
     },
     {
-     "name": "Spin doctor",
-     "tier": "medium"
+     "main": "Spin doctor",
+     "p": 0.026
     },
     {
-     "name": "Sophist",
-     "tier": "niche"
+     "main": "Sophist",
+     "p": 0.0023
     },
     {
-     "name": "Pedant",
-     "tier": "niche"
+     "main": "Pedant",
+     "p": 0.002
     },
     {
-     "name": "Polemicist",
-     "tier": "niche"
+     "main": "Polemicist",
+     "p": 0.0018
     },
     {
-     "name": "Pundit",
-     "tier": "niche"
+     "main": "Pundit",
+     "p": 0.0015
     },
     {
-     "name": "Raconteur",
-     "tier": "niche"
+     "main": "Raconteur",
+     "p": 0.0013
     },
     {
-     "name": "Wit",
-     "tier": "niche"
+     "main": "Wit",
+     "p": 0.0012
     },
     {
-     "name": "Logophile",
-     "tier": "niche"
+     "main": "Logophile",
+     "p": 0.001
     },
     {
-     "name": "Grandiloquent speaker",
-     "tier": "niche"
+     "main": "Grandiloquent speaker",
+     "p": 0.00087
     },
     {
-     "name": "Casuist",
-     "tier": "niche"
+     "main": "Casuist",
+     "p": 0.00076
     },
     {
-     "name": "Charlatan",
-     "tier": "niche"
+     "main": "Charlatan",
+     "p": 0.00066
     },
     {
-     "name": "Lexicographer",
-     "tier": "niche"
+     "main": "Lexicographer",
+     "p": 0.00057
     },
     {
-     "name": "Bard",
-     "tier": "niche"
+     "main": "Bard",
+     "p": 0.0005
     },
     {
-     "name": "Pamphleteer",
-     "tier": "niche"
+     "main": "Pamphleteer",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -5147,103 +5147,103 @@
    "topic": "Argument",
    "answers": [
     {
-     "name": "Bandwagon",
-     "tier": "broad"
+     "main": "Bandwagon",
+     "p": 0.17
     },
     {
-     "name": "Testimonial",
-     "tier": "broad"
+     "main": "Testimonial",
+     "p": 0.15
     },
     {
-     "name": "Fear",
-     "tier": "broad",
+     "main": "Fear",
      "aliases": [
       "fear appeal"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Glittering generalities",
-     "tier": "broad"
+     "main": "Glittering generalities",
+     "p": 0.11
     },
     {
-     "name": "Celebrity endorsement",
-     "tier": "broad"
+     "main": "Celebrity endorsement",
+     "p": 0.094
     },
     {
-     "name": "Name-calling",
-     "tier": "medium"
+     "main": "Name-calling",
+     "p": 0.041
     },
     {
-     "name": "Plain folks",
-     "tier": "medium"
+     "main": "Plain folks",
+     "p": 0.037
     },
     {
-     "name": "Transfer",
-     "tier": "medium"
+     "main": "Transfer",
+     "p": 0.033
     },
     {
-     "name": "Card stacking",
-     "tier": "medium"
+     "main": "Card stacking",
+     "p": 0.029
     },
     {
-     "name": "Repetition",
-     "tier": "medium"
+     "main": "Repetition",
+     "p": 0.026
     },
     {
-     "name": "Emotional appeal",
-     "tier": "medium"
+     "main": "Emotional appeal",
+     "p": 0.023
     },
     {
-     "name": "Snob appeal",
-     "tier": "niche"
+     "main": "Snob appeal",
+     "p": 0.0021
     },
     {
-     "name": "Scapegoating",
-     "tier": "niche"
+     "main": "Scapegoating",
+     "p": 0.0018
     },
     {
-     "name": "Euphemism",
-     "tier": "niche"
+     "main": "Euphemism",
+     "p": 0.0016
     },
     {
-     "name": "Big lie",
-     "tier": "niche"
+     "main": "Big lie",
+     "p": 0.0014
     },
     {
-     "name": "Loaded language",
-     "tier": "niche"
+     "main": "Loaded language",
+     "p": 0.0012
     },
     {
-     "name": "Ad nauseam",
-     "tier": "niche"
+     "main": "Ad nauseam",
+     "p": 0.001
     },
     {
-     "name": "Appeal to fear",
-     "tier": "niche"
+     "main": "Appeal to fear",
+     "p": 0.00089
     },
     {
-     "name": "Whataboutism",
-     "tier": "niche"
+     "main": "Whataboutism",
+     "p": 0.00078
     },
     {
-     "name": "False authority",
-     "tier": "niche"
+     "main": "False authority",
+     "p": 0.00068
     },
     {
-     "name": "Weasel words",
-     "tier": "niche"
+     "main": "Weasel words",
+     "p": 0.00059
     },
     {
-     "name": "Dog whistle",
-     "tier": "niche"
+     "main": "Dog whistle",
+     "p": 0.00051
     },
     {
-     "name": "Doublespeak",
-     "tier": "niche"
+     "main": "Doublespeak",
+     "p": 0.00044
     },
     {
-     "name": "Black-and-white thinking",
-     "tier": "niche"
+     "main": "Black-and-white thinking",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -5257,108 +5257,108 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Worsen",
-     "tier": "broad"
+     "main": "Worsen",
+     "p": 0.17
     },
     {
-     "name": "Improve",
-     "tier": "broad"
+     "main": "Improve",
+     "p": 0.15
     },
     {
-     "name": "Help",
-     "tier": "broad"
+     "main": "Help",
+     "p": 0.13
     },
     {
-     "name": "Hurt",
-     "tier": "broad"
+     "main": "Hurt",
+     "p": 0.11
     },
     {
-     "name": "Fix",
-     "tier": "broad"
+     "main": "Fix",
+     "p": 0.094
     },
     {
-     "name": "Aggravate",
-     "tier": "medium"
+     "main": "Aggravate",
+     "p": 0.041
     },
     {
-     "name": "Enhance",
-     "tier": "medium"
+     "main": "Enhance",
+     "p": 0.037
     },
     {
-     "name": "Repair",
-     "tier": "medium"
+     "main": "Repair",
+     "p": 0.033
     },
     {
-     "name": "Damage",
-     "tier": "medium"
+     "main": "Damage",
+     "p": 0.029
     },
     {
-     "name": "Weaken",
-     "tier": "medium"
+     "main": "Weaken",
+     "p": 0.026
     },
     {
-     "name": "Strengthen",
-     "tier": "medium"
+     "main": "Strengthen",
+     "p": 0.023
     },
     {
-     "name": "Exacerbate",
-     "tier": "niche"
+     "main": "Exacerbate",
+     "p": 0.0021
     },
     {
-     "name": "Ameliorate",
-     "tier": "niche"
+     "main": "Ameliorate",
+     "p": 0.0018
     },
     {
-     "name": "Mitigate",
-     "tier": "niche"
+     "main": "Mitigate",
+     "p": 0.0016
     },
     {
-     "name": "Alleviate",
-     "tier": "niche"
+     "main": "Alleviate",
+     "p": 0.0014
     },
     {
-     "name": "Assuage",
-     "tier": "niche"
+     "main": "Assuage",
+     "p": 0.0012
     },
     {
-     "name": "Undermine",
-     "tier": "niche"
+     "main": "Undermine",
+     "p": 0.001
     },
     {
-     "name": "Bolster",
-     "tier": "niche"
+     "main": "Bolster",
+     "p": 0.00089
     },
     {
-     "name": "Augment",
-     "tier": "niche"
+     "main": "Augment",
+     "p": 0.00078
     },
     {
-     "name": "Impair",
-     "tier": "niche"
+     "main": "Impair",
+     "p": 0.00067
     },
     {
-     "name": "Compound",
-     "tier": "niche"
+     "main": "Compound",
+     "p": 0.00059
     },
     {
-     "name": "Rectify",
-     "tier": "niche"
+     "main": "Rectify",
+     "p": 0.00051
     },
     {
-     "name": "Remedy",
-     "tier": "niche"
+     "main": "Remedy",
+     "p": 0.00044
     },
     {
-     "name": "Palliate",
-     "tier": "niche"
+     "main": "Palliate",
+     "p": 0.00039
     },
     {
-     "name": "Erode",
-     "tier": "niche"
+     "main": "Erode",
+     "p": 0.00034
     },
     {
-     "name": "Vitiate",
-     "tier": "niche"
+     "main": "Vitiate",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -5372,87 +5372,87 @@
    "topic": "Argument",
    "answers": [
     {
-     "name": "Statistics",
-     "tier": "broad",
+     "main": "Statistics",
      "aliases": [
       "data"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Facts",
-     "tier": "broad"
+     "main": "Facts",
+     "p": 0.15
     },
     {
-     "name": "Expert opinion",
-     "tier": "broad"
+     "main": "Expert opinion",
+     "p": 0.13
     },
     {
-     "name": "Examples",
-     "tier": "broad"
+     "main": "Examples",
+     "p": 0.11
     },
     {
-     "name": "Quotes",
-     "tier": "broad"
+     "main": "Quotes",
+     "p": 0.097
     },
     {
-     "name": "Anecdote",
-     "tier": "medium"
+     "main": "Anecdote",
+     "p": 0.042
     },
     {
-     "name": "Personal experience",
-     "tier": "medium"
+     "main": "Personal experience",
+     "p": 0.038
     },
     {
-     "name": "Research studies",
-     "tier": "medium"
+     "main": "Research studies",
+     "p": 0.034
     },
     {
-     "name": "Historical examples",
-     "tier": "medium"
+     "main": "Historical examples",
+     "p": 0.03
     },
     {
-     "name": "Analogy",
-     "tier": "medium"
+     "main": "Analogy",
+     "p": 0.027
     },
     {
-     "name": "Hypothetical example",
-     "tier": "niche"
+     "main": "Hypothetical example",
+     "p": 0.0021
     },
     {
-     "name": "Case study",
-     "tier": "niche"
+     "main": "Case study",
+     "p": 0.0018
     },
     {
-     "name": "Testimony",
-     "tier": "niche"
+     "main": "Testimony",
+     "p": 0.0016
     },
     {
-     "name": "Survey results",
-     "tier": "niche"
+     "main": "Survey results",
+     "p": 0.0014
     },
     {
-     "name": "Primary documents",
-     "tier": "niche"
+     "main": "Primary documents",
+     "p": 0.0012
     },
     {
-     "name": "Expert consensus",
-     "tier": "niche"
+     "main": "Expert consensus",
+     "p": 0.0011
     },
     {
-     "name": "Counterexample",
-     "tier": "niche"
+     "main": "Counterexample",
+     "p": 0.00092
     },
     {
-     "name": "Visual evidence",
-     "tier": "niche"
+     "main": "Visual evidence",
+     "p": 0.0008
     },
     {
-     "name": "Precedent",
-     "tier": "niche"
+     "main": "Precedent",
+     "p": 0.0007
     },
     {
-     "name": "Literary evidence",
-     "tier": "niche"
+     "main": "Literary evidence",
+     "p": 0.0006
     }
    ],
    "decoys": [
@@ -5466,100 +5466,100 @@
    "topic": "Style",
    "answers": [
     {
-     "name": "Short sentences",
-     "tier": "broad"
+     "main": "Short sentences",
+     "p": 0.19
     },
     {
-     "name": "Long sentences",
-     "tier": "broad"
+     "main": "Long sentences",
+     "p": 0.17
     },
     {
-     "name": "Choppy",
-     "tier": "broad"
+     "main": "Choppy",
+     "p": 0.14
     },
     {
-     "name": "Repetitive",
-     "tier": "broad"
+     "main": "Repetitive",
+     "p": 0.12
     },
     {
-     "name": "Complex",
-     "tier": "medium"
+     "main": "Complex",
+     "p": 0.046
     },
     {
-     "name": "Simple",
-     "tier": "medium"
+     "main": "Simple",
+     "p": 0.041
     },
     {
-     "name": "Fragmented",
-     "tier": "medium"
+     "main": "Fragmented",
+     "p": 0.037
     },
     {
-     "name": "Parallel",
-     "tier": "medium"
+     "main": "Parallel",
+     "p": 0.033
     },
     {
-     "name": "Varied",
-     "tier": "medium"
+     "main": "Varied",
+     "p": 0.029
     },
     {
-     "name": "Rhythmic",
-     "tier": "medium"
+     "main": "Rhythmic",
+     "p": 0.026
     },
     {
-     "name": "Periodic",
-     "tier": "niche"
+     "main": "Periodic",
+     "p": 0.0023
     },
     {
-     "name": "Cumulative",
-     "tier": "niche"
+     "main": "Cumulative",
+     "p": 0.002
     },
     {
-     "name": "Balanced",
-     "tier": "niche"
+     "main": "Balanced",
+     "p": 0.0017
     },
     {
-     "name": "Inverted",
-     "tier": "niche"
+     "main": "Inverted",
+     "p": 0.0015
     },
     {
-     "name": "Elliptical",
-     "tier": "niche"
+     "main": "Elliptical",
+     "p": 0.0013
     },
     {
-     "name": "Telegraphic",
-     "tier": "niche"
+     "main": "Telegraphic",
+     "p": 0.0012
     },
     {
-     "name": "Asyndetic",
-     "tier": "niche"
+     "main": "Asyndetic",
+     "p": 0.001
     },
     {
-     "name": "Polysyndetic",
-     "tier": "niche"
+     "main": "Polysyndetic",
+     "p": 0.00087
     },
     {
-     "name": "Convoluted",
-     "tier": "niche"
+     "main": "Convoluted",
+     "p": 0.00076
     },
     {
-     "name": "Terse",
-     "tier": "niche"
+     "main": "Terse",
+     "p": 0.00066
     },
     {
-     "name": "Staccato",
-     "tier": "niche"
+     "main": "Staccato",
+     "p": 0.00057
     },
     {
-     "name": "Paratactic",
-     "tier": "niche"
+     "main": "Paratactic",
+     "p": 0.0005
     },
     {
-     "name": "Hypotactic",
-     "tier": "niche"
+     "main": "Hypotactic",
+     "p": 0.00043
     },
     {
-     "name": "Anaphoric",
-     "tier": "niche"
+     "main": "Anaphoric",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -5573,84 +5573,84 @@
    "topic": "Exam Skills",
    "answers": [
     {
-     "name": "Synthesis essay",
-     "tier": "broad"
+     "main": "Synthesis essay",
+     "p": 0.2
     },
     {
-     "name": "Rhetorical analysis essay",
-     "tier": "broad"
+     "main": "Rhetorical analysis essay",
+     "p": 0.17
     },
     {
-     "name": "Argument essay",
-     "tier": "broad"
+     "main": "Argument essay",
+     "p": 0.15
     },
     {
-     "name": "Multiple choice",
-     "tier": "broad"
+     "main": "Multiple choice",
+     "p": 0.13
     },
     {
-     "name": "Thesis point",
-     "tier": "medium"
+     "main": "Thesis point",
+     "p": 0.048
     },
     {
-     "name": "Evidence and commentary",
-     "tier": "medium"
+     "main": "Evidence and commentary",
+     "p": 0.043
     },
     {
-     "name": "Sophistication",
-     "tier": "medium"
+     "main": "Sophistication",
+     "p": 0.038
     },
     {
-     "name": "Sources",
-     "tier": "medium"
+     "main": "Sources",
+     "p": 0.034
     },
     {
-     "name": "Reading passages",
-     "tier": "medium"
+     "main": "Reading passages",
+     "p": 0.03
     },
     {
-     "name": "Six-point rubric",
-     "tier": "niche"
+     "main": "Six-point rubric",
+     "p": 0.0024
     },
     {
-     "name": "Prompt",
-     "tier": "niche"
+     "main": "Prompt",
+     "p": 0.0021
     },
     {
-     "name": "Line of reasoning",
-     "tier": "niche"
+     "main": "Line of reasoning",
+     "p": 0.0018
     },
     {
-     "name": "Writing section",
-     "tier": "niche"
+     "main": "Writing section",
+     "p": 0.0016
     },
     {
-     "name": "Revision questions",
-     "tier": "niche"
+     "main": "Revision questions",
+     "p": 0.0014
     },
     {
-     "name": "Rhetorical situation",
-     "tier": "niche"
+     "main": "Rhetorical situation",
+     "p": 0.0012
     },
     {
-     "name": "Cite at least three sources",
-     "tier": "niche"
+     "main": "Cite at least three sources",
+     "p": 0.001
     },
     {
-     "name": "Defend, challenge or qualify",
-     "tier": "niche"
+     "main": "Defend, challenge or qualify",
+     "p": 0.0009
     },
     {
-     "name": "Complexity",
-     "tier": "niche"
+     "main": "Complexity",
+     "p": 0.00078
     },
     {
-     "name": "Style",
-     "tier": "niche"
+     "main": "Style",
+     "p": 0.00068
     },
     {
-     "name": "Timed writing",
-     "tier": "niche"
+     "main": "Timed writing",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -5664,92 +5664,92 @@
    "topic": "Rhetoric",
    "answers": [
     {
-     "name": "Asyndeton",
-     "tier": "broad"
+     "main": "Asyndeton",
+     "p": 0.2
     },
     {
-     "name": "Polysyndeton",
-     "tier": "broad"
+     "main": "Polysyndeton",
+     "p": 0.17
     },
     {
-     "name": "Ellipsis",
-     "tier": "broad"
+     "main": "Ellipsis",
+     "p": 0.15
     },
     {
-     "name": "Inversion",
-     "tier": "broad"
+     "main": "Inversion",
+     "p": 0.13
     },
     {
-     "name": "Hyperbaton",
-     "tier": "medium"
+     "main": "Hyperbaton",
+     "p": 0.048
     },
     {
-     "name": "Parallelism",
-     "tier": "medium"
+     "main": "Parallelism",
+     "p": 0.042
     },
     {
-     "name": "Antithesis",
-     "tier": "medium"
+     "main": "Antithesis",
+     "p": 0.038
     },
     {
-     "name": "Chiasmus",
-     "tier": "medium"
+     "main": "Chiasmus",
+     "p": 0.034
     },
     {
-     "name": "Climax",
-     "tier": "medium"
+     "main": "Climax",
+     "p": 0.03
     },
     {
-     "name": "Anacoluthon",
-     "tier": "niche"
+     "main": "Anacoluthon",
+     "p": 0.0024
     },
     {
-     "name": "Aposiopesis",
-     "tier": "niche"
+     "main": "Aposiopesis",
+     "p": 0.0021
     },
     {
-     "name": "Zeugma",
-     "tier": "niche"
+     "main": "Zeugma",
+     "p": 0.0018
     },
     {
-     "name": "Parenthesis",
-     "tier": "niche"
+     "main": "Parenthesis",
+     "p": 0.0016
     },
     {
-     "name": "Hypophora",
-     "tier": "niche"
+     "main": "Hypophora",
+     "p": 0.0014
     },
     {
-     "name": "Anastrophe",
-     "tier": "niche"
+     "main": "Anastrophe",
+     "p": 0.0012
     },
     {
-     "name": "Isocolon",
-     "tier": "niche"
+     "main": "Isocolon",
+     "p": 0.001
     },
     {
-     "name": "Tricolon",
-     "tier": "niche"
+     "main": "Tricolon",
+     "p": 0.0009
     },
     {
-     "name": "Litotes",
-     "tier": "niche"
+     "main": "Litotes",
+     "p": 0.00078
     },
     {
-     "name": "Syllepsis",
-     "tier": "niche"
+     "main": "Syllepsis",
+     "p": 0.00068
     },
     {
-     "name": "Brachylogy",
-     "tier": "niche"
+     "main": "Brachylogy",
+     "p": 0.00059
     },
     {
-     "name": "Enallage",
-     "tier": "niche"
+     "main": "Enallage",
+     "p": 0.00052
     },
     {
-     "name": "Epexegesis",
-     "tier": "niche"
+     "main": "Epexegesis",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -5763,108 +5763,108 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Trick",
-     "tier": "broad"
+     "main": "Trick",
+     "p": 0.17
     },
     {
-     "name": "Lie",
-     "tier": "broad"
+     "main": "Lie",
+     "p": 0.15
     },
     {
-     "name": "Fool",
-     "tier": "broad"
+     "main": "Fool",
+     "p": 0.13
     },
     {
-     "name": "Cheat",
-     "tier": "broad"
+     "main": "Cheat",
+     "p": 0.11
     },
     {
-     "name": "Deceive",
-     "tier": "broad"
+     "main": "Deceive",
+     "p": 0.094
     },
     {
-     "name": "Mislead",
-     "tier": "medium"
+     "main": "Mislead",
+     "p": 0.041
     },
     {
-     "name": "Con",
-     "tier": "medium"
+     "main": "Con",
+     "p": 0.037
     },
     {
-     "name": "Swindle",
-     "tier": "medium"
+     "main": "Swindle",
+     "p": 0.033
     },
     {
-     "name": "Bluff",
-     "tier": "medium"
+     "main": "Bluff",
+     "p": 0.029
     },
     {
-     "name": "Scam",
-     "tier": "medium"
+     "main": "Scam",
+     "p": 0.026
     },
     {
-     "name": "Betray",
-     "tier": "medium"
+     "main": "Betray",
+     "p": 0.023
     },
     {
-     "name": "Hoodwink",
-     "tier": "niche"
+     "main": "Hoodwink",
+     "p": 0.0021
     },
     {
-     "name": "Bamboozle",
-     "tier": "niche"
+     "main": "Bamboozle",
+     "p": 0.0018
     },
     {
-     "name": "Dupe",
-     "tier": "niche"
+     "main": "Dupe",
+     "p": 0.0016
     },
     {
-     "name": "Beguile",
-     "tier": "niche"
+     "main": "Beguile",
+     "p": 0.0014
     },
     {
-     "name": "Delude",
-     "tier": "niche"
+     "main": "Delude",
+     "p": 0.0012
     },
     {
-     "name": "Defraud",
-     "tier": "niche"
+     "main": "Defraud",
+     "p": 0.001
     },
     {
-     "name": "Hornswoggle",
-     "tier": "niche"
+     "main": "Hornswoggle",
+     "p": 0.00089
     },
     {
-     "name": "Gull",
-     "tier": "niche"
+     "main": "Gull",
+     "p": 0.00078
     },
     {
-     "name": "Cozen",
-     "tier": "niche"
+     "main": "Cozen",
+     "p": 0.00067
     },
     {
-     "name": "Chicanery",
-     "tier": "niche"
+     "main": "Chicanery",
+     "p": 0.00059
     },
     {
-     "name": "Subterfuge",
-     "tier": "niche"
+     "main": "Subterfuge",
+     "p": 0.00051
     },
     {
-     "name": "Obfuscate",
-     "tier": "niche"
+     "main": "Obfuscate",
+     "p": 0.00044
     },
     {
-     "name": "Dissemble",
-     "tier": "niche"
+     "main": "Dissemble",
+     "p": 0.00039
     },
     {
-     "name": "Prevaricate",
-     "tier": "niche"
+     "main": "Prevaricate",
+     "p": 0.00034
     },
     {
-     "name": "Equivocate",
-     "tier": "niche"
+     "main": "Equivocate",
+     "p": 0.00029
     }
    ],
    "decoys": [

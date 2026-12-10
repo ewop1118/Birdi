@@ -6,184 +6,184 @@
    "topic": "Ecosystems",
    "answers": [
     {
-     "name": "Desert",
-     "tier": "broad"
+     "main": "Desert",
+     "p": 0.14
     },
     {
-     "name": "Rainforest",
-     "tier": "broad",
+     "main": "Rainforest",
      "aliases": [
       "tropical rainforest"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Ocean",
-     "tier": "broad"
+     "main": "Ocean",
+     "p": 0.11
     },
     {
-     "name": "Forest",
-     "tier": "broad"
+     "main": "Forest",
+     "p": 0.09
     },
     {
-     "name": "Grassland",
-     "tier": "broad"
+     "main": "Grassland",
+     "p": 0.078
     },
     {
-     "name": "Tundra",
-     "tier": "broad"
+     "main": "Tundra",
+     "p": 0.067
     },
     {
-     "name": "Savanna",
-     "tier": "medium",
+     "main": "Savanna",
      "aliases": [
       "savannah"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Taiga",
-     "tier": "medium",
+     "main": "Taiga",
      "aliases": [
       "boreal forest"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Temperate forest",
-     "tier": "medium",
+     "main": "Temperate forest",
      "aliases": [
       "temperate deciduous forest",
       "deciduous forest"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Coral reef",
-     "tier": "medium"
+     "main": "Coral reef",
+     "p": 0.024
     },
     {
-     "name": "Wetland",
-     "tier": "medium",
+     "main": "Wetland",
      "aliases": [
       "wetlands"
-     ]
+     ],
+     "p": 0.021
     },
     {
-     "name": "Swamp",
-     "tier": "medium"
+     "main": "Swamp",
+     "p": 0.019
     },
     {
-     "name": "Marsh",
-     "tier": "medium"
+     "main": "Marsh",
+     "p": 0.017
     },
     {
-     "name": "Prairie",
-     "tier": "medium"
+     "main": "Prairie",
+     "p": 0.015
     },
     {
-     "name": "Mangrove",
-     "tier": "medium",
+     "main": "Mangrove",
      "aliases": [
       "mangroves"
-     ]
+     ],
+     "p": 0.013
     },
     {
-     "name": "Estuary",
-     "tier": "medium"
+     "main": "Estuary",
+     "p": 0.012
     },
     {
-     "name": "Chaparral",
-     "tier": "medium"
+     "main": "Chaparral",
+     "p": 0.011
     },
     {
-     "name": "Alpine",
-     "tier": "medium"
+     "main": "Alpine",
+     "p": 0.0095
     },
     {
-     "name": "Steppe",
-     "tier": "niche"
+     "main": "Steppe",
+     "p": 0.0017
     },
     {
-     "name": "Pampas",
-     "tier": "niche"
+     "main": "Pampas",
+     "p": 0.0015
     },
     {
-     "name": "Bog",
-     "tier": "niche"
+     "main": "Bog",
+     "p": 0.0013
     },
     {
-     "name": "Fen",
-     "tier": "niche"
+     "main": "Fen",
+     "p": 0.0011
     },
     {
-     "name": "Kelp forest",
-     "tier": "niche"
+     "main": "Kelp forest",
+     "p": 0.00098
     },
     {
-     "name": "Hydrothermal vent",
-     "tier": "niche"
+     "main": "Hydrothermal vent",
+     "p": 0.00085
     },
     {
-     "name": "Cloud forest",
-     "tier": "niche"
+     "main": "Cloud forest",
+     "p": 0.00074
     },
     {
-     "name": "Temperate rainforest",
-     "tier": "niche"
+     "main": "Temperate rainforest",
+     "p": 0.00064
     },
     {
-     "name": "Montane grassland",
-     "tier": "niche"
+     "main": "Montane grassland",
+     "p": 0.00056
     },
     {
-     "name": "Polar ice",
-     "tier": "niche",
+     "main": "Polar ice",
      "aliases": [
       "ice cap"
-     ]
+     ],
+     "p": 0.00049
     },
     {
-     "name": "Deep sea",
-     "tier": "niche",
+     "main": "Deep sea",
      "aliases": [
       "abyssal zone"
-     ]
+     ],
+     "p": 0.00042
     },
     {
-     "name": "Intertidal zone",
-     "tier": "niche"
+     "main": "Intertidal zone",
+     "p": 0.00037
     },
     {
-     "name": "Seagrass meadow",
-     "tier": "niche"
+     "main": "Seagrass meadow",
+     "p": 0.00032
     },
     {
-     "name": "Salt marsh",
-     "tier": "niche"
+     "main": "Salt marsh",
+     "p": 0.00028
     },
     {
-     "name": "Xeric shrubland",
-     "tier": "niche"
+     "main": "Xeric shrubland",
+     "p": 0.00024
     },
     {
-     "name": "Riparian zone",
-     "tier": "niche"
+     "main": "Riparian zone",
+     "p": 0.00021
     },
     {
-     "name": "Littoral zone",
-     "tier": "niche"
+     "main": "Littoral zone",
+     "p": 0.00018
     },
     {
-     "name": "Benthic zone",
-     "tier": "niche"
+     "main": "Benthic zone",
+     "p": 0.00016
     },
     {
-     "name": "Pelagic zone",
-     "tier": "niche"
+     "main": "Pelagic zone",
+     "p": 0.00014
     },
     {
-     "name": "Moorland",
-     "tier": "niche",
+     "main": "Moorland",
      "aliases": [
       "heath"
-     ]
+     ],
+     "p": 0.00012
     }
    ]
   },
@@ -192,112 +192,112 @@
    "topic": "Energy Resources",
    "answers": [
     {
-     "name": "Solar",
-     "tier": "broad",
+     "main": "Solar",
      "aliases": [
       "solar power"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Wind",
-     "tier": "broad",
+     "main": "Wind",
      "aliases": [
       "wind power"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Hydroelectric",
-     "tier": "broad",
+     "main": "Hydroelectric",
      "aliases": [
       "hydropower",
       "hydro"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Geothermal",
-     "tier": "broad"
+     "main": "Geothermal",
+     "p": 0.13
     },
     {
-     "name": "Biomass",
-     "tier": "medium"
+     "main": "Biomass",
+     "p": 0.048
     },
     {
-     "name": "Tidal energy",
-     "tier": "medium",
+     "main": "Tidal energy",
      "aliases": [
       "tidal"
-     ]
+     ],
+     "p": 0.043
     },
     {
-     "name": "Wave energy",
-     "tier": "medium",
+     "main": "Wave energy",
      "aliases": [
       "wave power"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Biofuel",
-     "tier": "medium",
+     "main": "Biofuel",
      "aliases": [
       "biofuels"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Ethanol",
-     "tier": "medium"
+     "main": "Ethanol",
+     "p": 0.03
     },
     {
-     "name": "Biodiesel",
-     "tier": "niche"
+     "main": "Biodiesel",
+     "p": 0.0024
     },
     {
-     "name": "Ocean thermal energy conversion",
-     "tier": "niche",
+     "main": "Ocean thermal energy conversion",
      "aliases": [
       "OTEC"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Passive solar",
-     "tier": "niche"
+     "main": "Passive solar",
+     "p": 0.0018
     },
     {
-     "name": "Photovoltaic",
-     "tier": "niche",
+     "main": "Photovoltaic",
      "aliases": [
       "PV"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Concentrated solar power",
-     "tier": "niche",
+     "main": "Concentrated solar power",
      "aliases": [
       "CSP"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Run-of-river hydro",
-     "tier": "niche"
+     "main": "Run-of-river hydro",
+     "p": 0.0012
     },
     {
-     "name": "Wood",
-     "tier": "niche"
+     "main": "Wood",
+     "p": 0.001
     },
     {
-     "name": "Biogas",
-     "tier": "niche"
+     "main": "Biogas",
+     "p": 0.0009
     },
     {
-     "name": "Landfill gas",
-     "tier": "niche"
+     "main": "Landfill gas",
+     "p": 0.00078
     },
     {
-     "name": "Green hydrogen",
-     "tier": "niche"
+     "main": "Green hydrogen",
+     "p": 0.00068
     },
     {
-     "name": "Pumped storage",
-     "tier": "niche"
+     "main": "Pumped storage",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -312,109 +312,109 @@
    "topic": "Energy Resources",
    "answers": [
     {
-     "name": "Coal",
-     "tier": "broad"
+     "main": "Coal",
+     "p": 0.2
     },
     {
-     "name": "Oil",
-     "tier": "broad",
+     "main": "Oil",
      "aliases": [
       "petroleum",
       "crude oil"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Natural gas",
-     "tier": "broad"
+     "main": "Natural gas",
+     "p": 0.15
     },
     {
-     "name": "Gasoline",
-     "tier": "broad"
+     "main": "Gasoline",
+     "p": 0.13
     },
     {
-     "name": "Nuclear",
-     "tier": "medium",
+     "main": "Nuclear",
      "aliases": [
       "nuclear power",
       "uranium"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Diesel",
-     "tier": "medium"
+     "main": "Diesel",
+     "p": 0.042
     },
     {
-     "name": "Propane",
-     "tier": "medium"
+     "main": "Propane",
+     "p": 0.038
     },
     {
-     "name": "Kerosene",
-     "tier": "medium"
+     "main": "Kerosene",
+     "p": 0.034
     },
     {
-     "name": "Tar sands",
-     "tier": "medium",
+     "main": "Tar sands",
      "aliases": [
       "oil sands"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Anthracite",
-     "tier": "niche"
+     "main": "Anthracite",
+     "p": 0.0024
     },
     {
-     "name": "Bituminous coal",
-     "tier": "niche"
+     "main": "Bituminous coal",
+     "p": 0.0021
     },
     {
-     "name": "Lignite",
-     "tier": "niche"
+     "main": "Lignite",
+     "p": 0.0018
     },
     {
-     "name": "Peat",
-     "tier": "niche"
+     "main": "Peat",
+     "p": 0.0016
     },
     {
-     "name": "Oil shale",
-     "tier": "niche"
+     "main": "Oil shale",
+     "p": 0.0014
     },
     {
-     "name": "Shale gas",
-     "tier": "niche"
+     "main": "Shale gas",
+     "p": 0.0012
     },
     {
-     "name": "Methane hydrate",
-     "tier": "niche"
+     "main": "Methane hydrate",
+     "p": 0.001
     },
     {
-     "name": "Jet fuel",
-     "tier": "niche"
+     "main": "Jet fuel",
+     "p": 0.0009
     },
     {
-     "name": "Fracking",
-     "tier": "niche",
+     "main": "Fracking",
      "aliases": [
       "hydraulic fracturing"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Liquefied natural gas",
-     "tier": "niche",
+     "main": "Liquefied natural gas",
      "aliases": [
       "LNG"
-     ]
+     ],
+     "p": 0.00068
     },
     {
-     "name": "Plutonium",
-     "tier": "niche"
+     "main": "Plutonium",
+     "p": 0.00059
     },
     {
-     "name": "Thorium",
-     "tier": "niche"
+     "main": "Thorium",
+     "p": 0.00052
     },
     {
-     "name": "Coal bed methane",
-     "tier": "niche"
+     "main": "Coal bed methane",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -429,87 +429,87 @@
    "topic": "Climate",
    "answers": [
     {
-     "name": "Carbon dioxide",
-     "tier": "broad",
+     "main": "Carbon dioxide",
      "aliases": [
       "CO2"
-     ]
+     ],
+     "p": 0.26
     },
     {
-     "name": "Methane",
-     "tier": "broad",
+     "main": "Methane",
      "aliases": [
       "CH4"
-     ]
+     ],
+     "p": 0.22
     },
     {
-     "name": "Water vapor",
-     "tier": "broad"
+     "main": "Water vapor",
+     "p": 0.19
     },
     {
-     "name": "Nitrous oxide",
-     "tier": "medium",
+     "main": "Nitrous oxide",
      "aliases": [
       "N2O"
-     ]
+     ],
+     "p": 0.062
     },
     {
-     "name": "Ozone",
-     "tier": "medium",
+     "main": "Ozone",
      "aliases": [
       "O3"
-     ]
+     ],
+     "p": 0.055
     },
     {
-     "name": "CFCs",
-     "tier": "medium",
+     "main": "CFCs",
      "aliases": [
       "chlorofluorocarbons"
-     ]
+     ],
+     "p": 0.049
     },
     {
-     "name": "HFCs",
-     "tier": "niche",
+     "main": "HFCs",
      "aliases": [
       "hydrofluorocarbons"
-     ]
+     ],
+     "p": 0.0031
     },
     {
-     "name": "Sulfur hexafluoride",
-     "tier": "niche",
+     "main": "Sulfur hexafluoride",
      "aliases": [
       "SF6"
-     ]
+     ],
+     "p": 0.0027
     },
     {
-     "name": "Perfluorocarbons",
-     "tier": "niche",
+     "main": "Perfluorocarbons",
      "aliases": [
       "PFCs"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "HCFCs",
-     "tier": "niche"
+     "main": "HCFCs",
+     "p": 0.002
     },
     {
-     "name": "Nitrogen trifluoride",
-     "tier": "niche",
+     "main": "Nitrogen trifluoride",
      "aliases": [
       "NF3"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Tropospheric ozone",
-     "tier": "niche"
+     "main": "Tropospheric ozone",
+     "p": 0.0015
     },
     {
-     "name": "Halons",
-     "tier": "niche"
+     "main": "Halons",
+     "p": 0.0013
     },
     {
-     "name": "Carbon tetrachloride",
-     "tier": "niche"
+     "main": "Carbon tetrachloride",
+     "p": 0.0012
     }
    ],
    "decoys": [
@@ -524,121 +524,121 @@
    "topic": "Climate",
    "answers": [
     {
-     "name": "Sea level rise",
-     "tier": "broad",
+     "main": "Sea level rise",
      "aliases": [
       "rising sea levels"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Melting glaciers",
-     "tier": "broad",
+     "main": "Melting glaciers",
      "aliases": [
       "melting ice"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Hotter temperatures",
-     "tier": "broad",
+     "main": "Hotter temperatures",
      "aliases": [
       "global warming"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Droughts",
-     "tier": "broad",
+     "main": "Droughts",
      "aliases": [
       "drought"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Wildfires",
-     "tier": "broad"
+     "main": "Wildfires",
+     "p": 0.092
     },
     {
-     "name": "Ocean acidification",
-     "tier": "medium"
+     "main": "Ocean acidification",
+     "p": 0.04
     },
     {
-     "name": "Coral bleaching",
-     "tier": "medium"
+     "main": "Coral bleaching",
+     "p": 0.036
     },
     {
-     "name": "Stronger hurricanes",
-     "tier": "medium"
+     "main": "Stronger hurricanes",
+     "p": 0.032
     },
     {
-     "name": "Heat waves",
-     "tier": "medium"
+     "main": "Heat waves",
+     "p": 0.028
     },
     {
-     "name": "Species extinction",
-     "tier": "medium"
+     "main": "Species extinction",
+     "p": 0.025
     },
     {
-     "name": "Permafrost thaw",
-     "tier": "medium",
+     "main": "Permafrost thaw",
      "aliases": [
       "melting permafrost"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Flooding",
-     "tier": "medium"
+     "main": "Flooding",
+     "p": 0.02
     },
     {
-     "name": "Thermal expansion",
-     "tier": "niche"
+     "main": "Thermal expansion",
+     "p": 0.002
     },
     {
-     "name": "Range shifts",
-     "tier": "niche"
+     "main": "Range shifts",
+     "p": 0.0017
     },
     {
-     "name": "Phenology changes",
-     "tier": "niche"
+     "main": "Phenology changes",
+     "p": 0.0015
     },
     {
-     "name": "Albedo feedback",
-     "tier": "niche",
+     "main": "Albedo feedback",
      "aliases": [
       "ice-albedo feedback"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Climate refugees",
-     "tier": "niche"
+     "main": "Climate refugees",
+     "p": 0.0012
     },
     {
-     "name": "Ocean deoxygenation",
-     "tier": "niche"
+     "main": "Ocean deoxygenation",
+     "p": 0.001
     },
     {
-     "name": "Loss of sea ice",
-     "tier": "niche"
+     "main": "Loss of sea ice",
+     "p": 0.00087
     },
     {
-     "name": "Saltwater intrusion",
-     "tier": "niche"
+     "main": "Saltwater intrusion",
+     "p": 0.00076
     },
     {
-     "name": "Shifting growing seasons",
-     "tier": "niche"
+     "main": "Shifting growing seasons",
+     "p": 0.00066
     },
     {
-     "name": "Vector-borne disease spread",
-     "tier": "niche"
+     "main": "Vector-borne disease spread",
+     "p": 0.00057
     },
     {
-     "name": "Glacial lake outburst floods",
-     "tier": "niche"
+     "main": "Glacial lake outburst floods",
+     "p": 0.0005
     },
     {
-     "name": "Weakening of the Gulf Stream",
-     "tier": "niche",
+     "main": "Weakening of the Gulf Stream",
      "aliases": [
       "AMOC slowdown"
-     ]
+     ],
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -652,111 +652,111 @@
    "topic": "Earth Systems",
    "answers": [
     {
-     "name": "Troposphere",
-     "tier": "broad"
+     "main": "Troposphere",
+     "p": 0.17
     },
     {
-     "name": "Stratosphere",
-     "tier": "broad"
+     "main": "Stratosphere",
+     "p": 0.14
     },
     {
-     "name": "Crust",
-     "tier": "broad"
+     "main": "Crust",
+     "p": 0.12
     },
     {
-     "name": "Mantle",
-     "tier": "broad"
+     "main": "Mantle",
+     "p": 0.11
     },
     {
-     "name": "Core",
-     "tier": "broad"
+     "main": "Core",
+     "p": 0.092
     },
     {
-     "name": "Mesosphere",
-     "tier": "medium"
+     "main": "Mesosphere",
+     "p": 0.04
     },
     {
-     "name": "Thermosphere",
-     "tier": "medium"
+     "main": "Thermosphere",
+     "p": 0.036
     },
     {
-     "name": "Exosphere",
-     "tier": "medium"
+     "main": "Exosphere",
+     "p": 0.032
     },
     {
-     "name": "Ozone layer",
-     "tier": "medium"
+     "main": "Ozone layer",
+     "p": 0.028
     },
     {
-     "name": "Inner core",
-     "tier": "medium"
+     "main": "Inner core",
+     "p": 0.025
     },
     {
-     "name": "Outer core",
-     "tier": "medium"
+     "main": "Outer core",
+     "p": 0.022
     },
     {
-     "name": "Lithosphere",
-     "tier": "medium"
+     "main": "Lithosphere",
+     "p": 0.02
     },
     {
-     "name": "Asthenosphere",
-     "tier": "niche"
+     "main": "Asthenosphere",
+     "p": 0.002
     },
     {
-     "name": "Ionosphere",
-     "tier": "niche"
+     "main": "Ionosphere",
+     "p": 0.0017
     },
     {
-     "name": "Tropopause",
-     "tier": "niche"
+     "main": "Tropopause",
+     "p": 0.0015
     },
     {
-     "name": "Stratopause",
-     "tier": "niche"
+     "main": "Stratopause",
+     "p": 0.0013
     },
     {
-     "name": "Mesopause",
-     "tier": "niche"
+     "main": "Mesopause",
+     "p": 0.0012
     },
     {
-     "name": "Moho",
-     "tier": "niche",
+     "main": "Moho",
      "aliases": [
       "Mohorovicic discontinuity"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Magnetosphere",
-     "tier": "niche"
+     "main": "Magnetosphere",
+     "p": 0.00087
     },
     {
-     "name": "Lower mantle",
-     "tier": "niche"
+     "main": "Lower mantle",
+     "p": 0.00076
     },
     {
-     "name": "Upper mantle",
-     "tier": "niche"
+     "main": "Upper mantle",
+     "p": 0.00066
     },
     {
-     "name": "Oceanic crust",
-     "tier": "niche"
+     "main": "Oceanic crust",
+     "p": 0.00057
     },
     {
-     "name": "Continental crust",
-     "tier": "niche"
+     "main": "Continental crust",
+     "p": 0.0005
     },
     {
-     "name": "Hydrosphere",
-     "tier": "niche"
+     "main": "Hydrosphere",
+     "p": 0.00043
     },
     {
-     "name": "Biosphere",
-     "tier": "niche"
+     "main": "Biosphere",
+     "p": 0.00038
     },
     {
-     "name": "Pedosphere",
-     "tier": "niche"
+     "main": "Pedosphere",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -770,122 +770,122 @@
    "topic": "Pollution",
    "answers": [
     {
-     "name": "Smog",
-     "tier": "broad"
+     "main": "Smog",
+     "p": 0.19
     },
     {
-     "name": "Carbon monoxide",
-     "tier": "broad",
+     "main": "Carbon monoxide",
      "aliases": [
       "CO"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Smoke",
-     "tier": "broad"
+     "main": "Smoke",
+     "p": 0.14
     },
     {
-     "name": "Ozone",
-     "tier": "broad"
+     "main": "Ozone",
+     "p": 0.12
     },
     {
-     "name": "Particulate matter",
-     "tier": "medium",
+     "main": "Particulate matter",
      "aliases": [
       "PM2.5",
       "particulates"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Sulfur dioxide",
-     "tier": "medium",
+     "main": "Sulfur dioxide",
      "aliases": [
       "SO2"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Nitrogen oxides",
-     "tier": "medium",
+     "main": "Nitrogen oxides",
      "aliases": [
       "NOx"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Lead",
-     "tier": "medium"
+     "main": "Lead",
+     "p": 0.033
     },
     {
-     "name": "VOCs",
-     "tier": "medium",
+     "main": "VOCs",
      "aliases": [
       "volatile organic compounds"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Soot",
-     "tier": "medium"
+     "main": "Soot",
+     "p": 0.026
     },
     {
-     "name": "Peroxyacyl nitrates",
-     "tier": "niche",
+     "main": "Peroxyacyl nitrates",
      "aliases": [
       "PANs"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Mercury",
-     "tier": "niche"
+     "main": "Mercury",
+     "p": 0.002
     },
     {
-     "name": "Radon",
-     "tier": "niche"
+     "main": "Radon",
+     "p": 0.0017
     },
     {
-     "name": "Asbestos",
-     "tier": "niche"
+     "main": "Asbestos",
+     "p": 0.0015
     },
     {
-     "name": "Formaldehyde",
-     "tier": "niche"
+     "main": "Formaldehyde",
+     "p": 0.0013
     },
     {
-     "name": "Nitrogen dioxide",
-     "tier": "niche"
+     "main": "Nitrogen dioxide",
+     "p": 0.0012
     },
     {
-     "name": "PM10",
-     "tier": "niche"
+     "main": "PM10",
+     "p": 0.001
     },
     {
-     "name": "Benzene",
-     "tier": "niche"
+     "main": "Benzene",
+     "p": 0.00087
     },
     {
-     "name": "Black carbon",
-     "tier": "niche"
+     "main": "Black carbon",
+     "p": 0.00076
     },
     {
-     "name": "Secondary pollutant",
-     "tier": "niche"
+     "main": "Secondary pollutant",
+     "p": 0.00066
     },
     {
-     "name": "Photochemical smog",
-     "tier": "niche"
+     "main": "Photochemical smog",
+     "p": 0.00057
     },
     {
-     "name": "Industrial smog",
-     "tier": "niche",
+     "main": "Industrial smog",
      "aliases": [
       "sulfurous smog"
-     ]
+     ],
+     "p": 0.0005
     },
     {
-     "name": "Ammonia",
-     "tier": "niche"
+     "main": "Ammonia",
+     "p": 0.00043
     },
     {
-     "name": "Dioxins",
-     "tier": "niche"
+     "main": "Dioxins",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -899,136 +899,136 @@
    "topic": "Pollution",
    "answers": [
     {
-     "name": "Oil spill",
-     "tier": "broad",
+     "main": "Oil spill",
      "aliases": [
       "oil spills"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Sewage",
-     "tier": "broad"
+     "main": "Sewage",
+     "p": 0.14
     },
     {
-     "name": "Plastic",
-     "tier": "broad",
+     "main": "Plastic",
      "aliases": [
       "plastic pollution"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Trash",
-     "tier": "broad"
+     "main": "Trash",
+     "p": 0.1
     },
     {
-     "name": "Runoff",
-     "tier": "broad"
+     "main": "Runoff",
+     "p": 0.09
     },
     {
-     "name": "Dissolved oxygen",
-     "tier": "medium"
+     "main": "Dissolved oxygen",
+     "p": 0.039
     },
     {
-     "name": "Eutrophication",
-     "tier": "medium"
+     "main": "Eutrophication",
+     "p": 0.035
     },
     {
-     "name": "Algal bloom",
-     "tier": "medium",
+     "main": "Algal bloom",
      "aliases": [
       "algae bloom"
-     ]
+     ],
+     "p": 0.031
     },
     {
-     "name": "pH",
-     "tier": "medium"
+     "main": "pH",
+     "p": 0.028
     },
     {
-     "name": "Turbidity",
-     "tier": "medium"
+     "main": "Turbidity",
+     "p": 0.025
     },
     {
-     "name": "Nitrates",
-     "tier": "medium"
+     "main": "Nitrates",
+     "p": 0.022
     },
     {
-     "name": "Phosphates",
-     "tier": "medium"
+     "main": "Phosphates",
+     "p": 0.02
     },
     {
-     "name": "Thermal pollution",
-     "tier": "medium"
+     "main": "Thermal pollution",
+     "p": 0.017
     },
     {
-     "name": "BOD",
-     "tier": "niche",
+     "main": "BOD",
      "aliases": [
       "biochemical oxygen demand"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Coliform bacteria",
-     "tier": "niche",
+     "main": "Coliform bacteria",
      "aliases": [
       "fecal coliform"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Dead zone",
-     "tier": "niche",
+     "main": "Dead zone",
      "aliases": [
       "hypoxia"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Heavy metals",
-     "tier": "niche"
+     "main": "Heavy metals",
+     "p": 0.0013
     },
     {
-     "name": "Mercury",
-     "tier": "niche"
+     "main": "Mercury",
+     "p": 0.0011
     },
     {
-     "name": "Microplastics",
-     "tier": "niche"
+     "main": "Microplastics",
+     "p": 0.00098
     },
     {
-     "name": "Point source pollution",
-     "tier": "niche",
+     "main": "Point source pollution",
      "aliases": [
       "point source"
-     ]
+     ],
+     "p": 0.00085
     },
     {
-     "name": "Nonpoint source pollution",
-     "tier": "niche",
+     "main": "Nonpoint source pollution",
      "aliases": [
       "nonpoint source"
-     ]
+     ],
+     "p": 0.00074
     },
     {
-     "name": "Endocrine disruptors",
-     "tier": "niche"
+     "main": "Endocrine disruptors",
+     "p": 0.00065
     },
     {
-     "name": "PFAS",
-     "tier": "niche"
+     "main": "PFAS",
+     "p": 0.00056
     },
     {
-     "name": "Red tide",
-     "tier": "niche"
+     "main": "Red tide",
+     "p": 0.00049
     },
     {
-     "name": "Acid mine drainage",
-     "tier": "niche"
+     "main": "Acid mine drainage",
+     "p": 0.00043
     },
     {
-     "name": "Total dissolved solids",
-     "tier": "niche"
+     "main": "Total dissolved solids",
+     "p": 0.00037
     },
     {
-     "name": "Conductivity",
-     "tier": "niche"
+     "main": "Conductivity",
+     "p": 0.00032
     }
    ],
    "decoys": [
@@ -1042,116 +1042,116 @@
    "topic": "Water",
    "answers": [
     {
-     "name": "Filtration",
-     "tier": "broad"
+     "main": "Filtration",
+     "p": 0.19
     },
     {
-     "name": "Chlorination",
-     "tier": "broad",
+     "main": "Chlorination",
      "aliases": [
       "chlorine"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Sewage treatment plant",
-     "tier": "broad",
+     "main": "Sewage treatment plant",
      "aliases": [
       "wastewater treatment plant"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Septic tank",
-     "tier": "broad",
+     "main": "Septic tank",
      "aliases": [
       "septic system"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Primary treatment",
-     "tier": "medium"
+     "main": "Primary treatment",
+     "p": 0.045
     },
     {
-     "name": "Secondary treatment",
-     "tier": "medium"
+     "main": "Secondary treatment",
+     "p": 0.04
     },
     {
-     "name": "Tertiary treatment",
-     "tier": "medium"
+     "main": "Tertiary treatment",
+     "p": 0.036
     },
     {
-     "name": "Sedimentation",
-     "tier": "medium"
+     "main": "Sedimentation",
+     "p": 0.032
     },
     {
-     "name": "Aeration",
-     "tier": "medium"
+     "main": "Aeration",
+     "p": 0.028
     },
     {
-     "name": "UV disinfection",
-     "tier": "medium",
+     "main": "UV disinfection",
      "aliases": [
       "UV light"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Boiling",
-     "tier": "medium"
+     "main": "Boiling",
+     "p": 0.022
     },
     {
-     "name": "Coagulation",
-     "tier": "niche"
+     "main": "Coagulation",
+     "p": 0.0023
     },
     {
-     "name": "Flocculation",
-     "tier": "niche"
+     "main": "Flocculation",
+     "p": 0.002
     },
     {
-     "name": "Activated sludge",
-     "tier": "niche"
+     "main": "Activated sludge",
+     "p": 0.0017
     },
     {
-     "name": "Trickling filter",
-     "tier": "niche"
+     "main": "Trickling filter",
+     "p": 0.0015
     },
     {
-     "name": "Ozonation",
-     "tier": "niche"
+     "main": "Ozonation",
+     "p": 0.0013
     },
     {
-     "name": "Reverse osmosis",
-     "tier": "niche"
+     "main": "Reverse osmosis",
+     "p": 0.0011
     },
     {
-     "name": "Desalination",
-     "tier": "niche"
+     "main": "Desalination",
+     "p": 0.00098
     },
     {
-     "name": "Sludge digestion",
-     "tier": "niche"
+     "main": "Sludge digestion",
+     "p": 0.00085
     },
     {
-     "name": "Constructed wetland",
-     "tier": "niche"
+     "main": "Constructed wetland",
+     "p": 0.00074
     },
     {
-     "name": "Bar screen",
-     "tier": "niche"
+     "main": "Bar screen",
+     "p": 0.00064
     },
     {
-     "name": "Grit chamber",
-     "tier": "niche"
+     "main": "Grit chamber",
+     "p": 0.00056
     },
     {
-     "name": "Leach field",
-     "tier": "niche"
+     "main": "Leach field",
+     "p": 0.00049
     },
     {
-     "name": "Activated carbon",
-     "tier": "niche"
+     "main": "Activated carbon",
+     "p": 0.00042
     },
     {
-     "name": "Fluoridation",
-     "tier": "niche"
+     "main": "Fluoridation",
+     "p": 0.00037
     }
    ],
    "decoys": [
@@ -1165,120 +1165,120 @@
    "topic": "Water",
    "answers": [
     {
-     "name": "River",
-     "tier": "broad",
+     "main": "River",
      "aliases": [
       "rivers"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Lake",
-     "tier": "broad",
+     "main": "Lake",
      "aliases": [
       "lakes"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Groundwater",
-     "tier": "broad"
+     "main": "Groundwater",
+     "p": 0.13
     },
     {
-     "name": "Glacier",
-     "tier": "broad",
+     "main": "Glacier",
      "aliases": [
       "glaciers"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Reservoir",
-     "tier": "broad"
+     "main": "Reservoir",
+     "p": 0.094
     },
     {
-     "name": "Aquifer",
-     "tier": "medium"
+     "main": "Aquifer",
+     "p": 0.041
     },
     {
-     "name": "Water table",
-     "tier": "medium"
+     "main": "Water table",
+     "p": 0.037
     },
     {
-     "name": "Watershed",
-     "tier": "medium"
+     "main": "Watershed",
+     "p": 0.033
     },
     {
-     "name": "Irrigation",
-     "tier": "medium"
+     "main": "Irrigation",
+     "p": 0.029
     },
     {
-     "name": "Wetland",
-     "tier": "medium",
+     "main": "Wetland",
      "aliases": [
       "wetlands"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Well",
-     "tier": "medium"
+     "main": "Well",
+     "p": 0.023
     },
     {
-     "name": "Ogallala Aquifer",
-     "tier": "niche"
+     "main": "Ogallala Aquifer",
+     "p": 0.0021
     },
     {
-     "name": "Recharge zone",
-     "tier": "niche"
+     "main": "Recharge zone",
+     "p": 0.0018
     },
     {
-     "name": "Cone of depression",
-     "tier": "niche"
+     "main": "Cone of depression",
+     "p": 0.0016
     },
     {
-     "name": "Saltwater intrusion",
-     "tier": "niche"
+     "main": "Saltwater intrusion",
+     "p": 0.0014
     },
     {
-     "name": "Drip irrigation",
-     "tier": "niche"
+     "main": "Drip irrigation",
+     "p": 0.0012
     },
     {
-     "name": "Furrow irrigation",
-     "tier": "niche"
+     "main": "Furrow irrigation",
+     "p": 0.001
     },
     {
-     "name": "Flood irrigation",
-     "tier": "niche"
+     "main": "Flood irrigation",
+     "p": 0.00089
     },
     {
-     "name": "Spray irrigation",
-     "tier": "niche"
+     "main": "Spray irrigation",
+     "p": 0.00078
     },
     {
-     "name": "Confined aquifer",
-     "tier": "niche"
+     "main": "Confined aquifer",
+     "p": 0.00067
     },
     {
-     "name": "Unconfined aquifer",
-     "tier": "niche"
+     "main": "Unconfined aquifer",
+     "p": 0.00059
     },
     {
-     "name": "Artesian well",
-     "tier": "niche"
+     "main": "Artesian well",
+     "p": 0.00051
     },
     {
-     "name": "Virtual water",
-     "tier": "niche"
+     "main": "Virtual water",
+     "p": 0.00044
     },
     {
-     "name": "Water footprint",
-     "tier": "niche"
+     "main": "Water footprint",
+     "p": 0.00039
     },
     {
-     "name": "Subsidence",
-     "tier": "niche"
+     "main": "Subsidence",
+     "p": 0.00034
     },
     {
-     "name": "Gray water",
-     "tier": "niche"
+     "main": "Gray water",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1292,107 +1292,107 @@
    "topic": "Land and Soil",
    "answers": [
     {
-     "name": "Sand",
-     "tier": "broad"
+     "main": "Sand",
+     "p": 0.17
     },
     {
-     "name": "Silt",
-     "tier": "broad"
+     "main": "Silt",
+     "p": 0.15
     },
     {
-     "name": "Clay",
-     "tier": "broad"
+     "main": "Clay",
+     "p": 0.13
     },
     {
-     "name": "Humus",
-     "tier": "broad"
+     "main": "Humus",
+     "p": 0.11
     },
     {
-     "name": "Topsoil",
-     "tier": "broad"
+     "main": "Topsoil",
+     "p": 0.094
     },
     {
-     "name": "O horizon",
-     "tier": "medium"
+     "main": "O horizon",
+     "p": 0.041
     },
     {
-     "name": "A horizon",
-     "tier": "medium"
+     "main": "A horizon",
+     "p": 0.037
     },
     {
-     "name": "B horizon",
-     "tier": "medium",
+     "main": "B horizon",
      "aliases": [
       "subsoil"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "C horizon",
-     "tier": "medium"
+     "main": "C horizon",
+     "p": 0.029
     },
     {
-     "name": "Bedrock",
-     "tier": "medium"
+     "main": "Bedrock",
+     "p": 0.026
     },
     {
-     "name": "Loam",
-     "tier": "medium"
+     "main": "Loam",
+     "p": 0.023
     },
     {
-     "name": "E horizon",
-     "tier": "niche"
+     "main": "E horizon",
+     "p": 0.0021
     },
     {
-     "name": "R horizon",
-     "tier": "niche"
+     "main": "R horizon",
+     "p": 0.0018
     },
     {
-     "name": "Soil texture triangle",
-     "tier": "niche"
+     "main": "Soil texture triangle",
+     "p": 0.0016
     },
     {
-     "name": "Porosity",
-     "tier": "niche"
+     "main": "Porosity",
+     "p": 0.0014
     },
     {
-     "name": "Permeability",
-     "tier": "niche"
+     "main": "Permeability",
+     "p": 0.0012
     },
     {
-     "name": "Parent material",
-     "tier": "niche"
+     "main": "Parent material",
+     "p": 0.001
     },
     {
-     "name": "Leaching",
-     "tier": "niche"
+     "main": "Leaching",
+     "p": 0.00089
     },
     {
-     "name": "Soil profile",
-     "tier": "niche"
+     "main": "Soil profile",
+     "p": 0.00078
     },
     {
-     "name": "Cation exchange capacity",
-     "tier": "niche"
+     "main": "Cation exchange capacity",
+     "p": 0.00068
     },
     {
-     "name": "Organic matter",
-     "tier": "niche"
+     "main": "Organic matter",
+     "p": 0.00059
     },
     {
-     "name": "Regolith",
-     "tier": "niche"
+     "main": "Regolith",
+     "p": 0.00051
     },
     {
-     "name": "Loess",
-     "tier": "niche"
+     "main": "Loess",
+     "p": 0.00044
     },
     {
-     "name": "Hardpan",
-     "tier": "niche"
+     "main": "Hardpan",
+     "p": 0.00039
     },
     {
-     "name": "Saturation",
-     "tier": "niche"
+     "main": "Saturation",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -1406,109 +1406,109 @@
    "topic": "Land and Soil",
    "answers": [
     {
-     "name": "Wind",
-     "tier": "broad"
+     "main": "Wind",
+     "p": 0.17
     },
     {
-     "name": "Water",
-     "tier": "broad",
+     "main": "Water",
      "aliases": [
       "rain"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Overgrazing",
-     "tier": "broad"
+     "main": "Overgrazing",
+     "p": 0.13
     },
     {
-     "name": "Deforestation",
-     "tier": "broad"
+     "main": "Deforestation",
+     "p": 0.11
     },
     {
-     "name": "Terracing",
-     "tier": "broad"
+     "main": "Terracing",
+     "p": 0.094
     },
     {
-     "name": "Contour plowing",
-     "tier": "medium"
+     "main": "Contour plowing",
+     "p": 0.041
     },
     {
-     "name": "Crop rotation",
-     "tier": "medium"
+     "main": "Crop rotation",
+     "p": 0.037
     },
     {
-     "name": "No-till farming",
-     "tier": "medium",
+     "main": "No-till farming",
      "aliases": [
       "no-till"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Windbreaks",
-     "tier": "medium",
+     "main": "Windbreaks",
      "aliases": [
       "shelterbelts"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Cover crops",
-     "tier": "medium"
+     "main": "Cover crops",
+     "p": 0.026
     },
     {
-     "name": "Strip cropping",
-     "tier": "medium"
+     "main": "Strip cropping",
+     "p": 0.023
     },
     {
-     "name": "Conservation tillage",
-     "tier": "niche"
+     "main": "Conservation tillage",
+     "p": 0.0021
     },
     {
-     "name": "Desertification",
-     "tier": "niche"
+     "main": "Desertification",
+     "p": 0.0018
     },
     {
-     "name": "Salinization",
-     "tier": "niche"
+     "main": "Salinization",
+     "p": 0.0016
     },
     {
-     "name": "Perennial crops",
-     "tier": "niche"
+     "main": "Perennial crops",
+     "p": 0.0014
     },
     {
-     "name": "Riparian buffer",
-     "tier": "niche"
+     "main": "Riparian buffer",
+     "p": 0.0012
     },
     {
-     "name": "Mulching",
-     "tier": "niche"
+     "main": "Mulching",
+     "p": 0.001
     },
     {
-     "name": "Agroforestry",
-     "tier": "niche"
+     "main": "Agroforestry",
+     "p": 0.00089
     },
     {
-     "name": "Green manure",
-     "tier": "niche"
+     "main": "Green manure",
+     "p": 0.00078
     },
     {
-     "name": "Gully erosion",
-     "tier": "niche"
+     "main": "Gully erosion",
+     "p": 0.00068
     },
     {
-     "name": "Sheet erosion",
-     "tier": "niche"
+     "main": "Sheet erosion",
+     "p": 0.00059
     },
     {
-     "name": "Rill erosion",
-     "tier": "niche"
+     "main": "Rill erosion",
+     "p": 0.00051
     },
     {
-     "name": "Intercropping",
-     "tier": "niche"
+     "main": "Intercropping",
+     "p": 0.00044
     },
     {
-     "name": "Land degradation",
-     "tier": "niche"
+     "main": "Land degradation",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -1522,131 +1522,131 @@
    "topic": "Agriculture",
    "answers": [
     {
-     "name": "Irrigation",
-     "tier": "broad"
+     "main": "Irrigation",
+     "p": 0.15
     },
     {
-     "name": "Fertilizer",
-     "tier": "broad",
+     "main": "Fertilizer",
      "aliases": [
       "fertilizers"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Pesticides",
-     "tier": "broad",
+     "main": "Pesticides",
      "aliases": [
       "pesticide"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Organic farming",
-     "tier": "broad"
+     "main": "Organic farming",
+     "p": 0.097
     },
     {
-     "name": "Crop rotation",
-     "tier": "broad"
+     "main": "Crop rotation",
+     "p": 0.084
     },
     {
-     "name": "GMOs",
-     "tier": "broad",
+     "main": "GMOs",
      "aliases": [
       "GMO"
-     ]
+     ],
+     "p": 0.072
     },
     {
-     "name": "Monoculture",
-     "tier": "medium"
+     "main": "Monoculture",
+     "p": 0.037
     },
     {
-     "name": "Green Revolution",
-     "tier": "medium"
+     "main": "Green Revolution",
+     "p": 0.033
     },
     {
-     "name": "Industrial agriculture",
-     "tier": "medium"
+     "main": "Industrial agriculture",
+     "p": 0.029
     },
     {
-     "name": "Integrated pest management",
-     "tier": "medium",
+     "main": "Integrated pest management",
      "aliases": [
       "IPM"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "CAFO",
-     "tier": "medium",
+     "main": "CAFO",
      "aliases": [
       "feedlot"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Polyculture",
-     "tier": "medium"
+     "main": "Polyculture",
+     "p": 0.021
     },
     {
-     "name": "Slash and burn",
-     "tier": "medium"
+     "main": "Slash and burn",
+     "p": 0.018
     },
     {
-     "name": "Pesticide resistance",
-     "tier": "niche"
+     "main": "Pesticide resistance",
+     "p": 0.0018
     },
     {
-     "name": "Hydroponics",
-     "tier": "niche"
+     "main": "Hydroponics",
+     "p": 0.0016
     },
     {
-     "name": "Aquaculture",
-     "tier": "niche"
+     "main": "Aquaculture",
+     "p": 0.0014
     },
     {
-     "name": "Aquaponics",
-     "tier": "niche"
+     "main": "Aquaponics",
+     "p": 0.0012
     },
     {
-     "name": "Agroforestry",
-     "tier": "niche"
+     "main": "Agroforestry",
+     "p": 0.0011
     },
     {
-     "name": "Pesticide treadmill",
-     "tier": "niche"
+     "main": "Pesticide treadmill",
+     "p": 0.00092
     },
     {
-     "name": "Synthetic fertilizer",
-     "tier": "niche"
+     "main": "Synthetic fertilizer",
+     "p": 0.0008
     },
     {
-     "name": "Manure",
-     "tier": "niche"
+     "main": "Manure",
+     "p": 0.00069
     },
     {
-     "name": "Salinization",
-     "tier": "niche"
+     "main": "Salinization",
+     "p": 0.0006
     },
     {
-     "name": "Waterlogging",
-     "tier": "niche"
+     "main": "Waterlogging",
+     "p": 0.00052
     },
     {
-     "name": "Topsoil loss",
-     "tier": "niche"
+     "main": "Topsoil loss",
+     "p": 0.00046
     },
     {
-     "name": "Biological control",
-     "tier": "niche"
+     "main": "Biological control",
+     "p": 0.0004
     },
     {
-     "name": "Subsistence farming",
-     "tier": "niche"
+     "main": "Subsistence farming",
+     "p": 0.00035
     },
     {
-     "name": "Shifting cultivation",
-     "tier": "niche"
+     "main": "Shifting cultivation",
+     "p": 0.0003
     },
     {
-     "name": "Precision agriculture",
-     "tier": "niche"
+     "main": "Precision agriculture",
+     "p": 0.00026
     }
    ],
    "decoys": [
@@ -1660,102 +1660,102 @@
    "topic": "Land and Soil",
    "answers": [
     {
-     "name": "Logging",
-     "tier": "broad"
+     "main": "Logging",
+     "p": 0.2
     },
     {
-     "name": "Deforestation",
-     "tier": "broad"
+     "main": "Deforestation",
+     "p": 0.17
     },
     {
-     "name": "Reforestation",
-     "tier": "broad"
+     "main": "Reforestation",
+     "p": 0.15
     },
     {
-     "name": "Clear-cutting",
-     "tier": "broad",
+     "main": "Clear-cutting",
      "aliases": [
       "clearcutting"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Selective cutting",
-     "tier": "medium"
+     "main": "Selective cutting",
+     "p": 0.048
     },
     {
-     "name": "Tree plantation",
-     "tier": "medium"
+     "main": "Tree plantation",
+     "p": 0.042
     },
     {
-     "name": "National park",
-     "tier": "medium"
+     "main": "National park",
+     "p": 0.038
     },
     {
-     "name": "Urban sprawl",
-     "tier": "medium"
+     "main": "Urban sprawl",
+     "p": 0.034
     },
     {
-     "name": "Prescribed burn",
-     "tier": "medium",
+     "main": "Prescribed burn",
      "aliases": [
       "controlled burn"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Shelterwood cutting",
-     "tier": "niche"
+     "main": "Shelterwood cutting",
+     "p": 0.0024
     },
     {
-     "name": "Seed-tree cutting",
-     "tier": "niche"
+     "main": "Seed-tree cutting",
+     "p": 0.0021
     },
     {
-     "name": "Afforestation",
-     "tier": "niche"
+     "main": "Afforestation",
+     "p": 0.0018
     },
     {
-     "name": "Sustainable forestry",
-     "tier": "niche"
+     "main": "Sustainable forestry",
+     "p": 0.0016
     },
     {
-     "name": "Ecologically sustainable forestry",
-     "tier": "niche"
+     "main": "Ecologically sustainable forestry",
+     "p": 0.0014
     },
     {
-     "name": "Old-growth forest",
-     "tier": "niche"
+     "main": "Old-growth forest",
+     "p": 0.0012
     },
     {
-     "name": "Wilderness area",
-     "tier": "niche"
+     "main": "Wilderness area",
+     "p": 0.001
     },
     {
-     "name": "Multiple-use land",
-     "tier": "niche"
+     "main": "Multiple-use land",
+     "p": 0.0009
     },
     {
-     "name": "Mining reclamation",
-     "tier": "niche"
+     "main": "Mining reclamation",
+     "p": 0.00078
     },
     {
-     "name": "Rangeland",
-     "tier": "niche"
+     "main": "Rangeland",
+     "p": 0.00068
     },
     {
-     "name": "Smart growth",
-     "tier": "niche"
+     "main": "Smart growth",
+     "p": 0.00059
     },
     {
-     "name": "Brownfield",
-     "tier": "niche"
+     "main": "Brownfield",
+     "p": 0.00052
     },
     {
-     "name": "Greenbelt",
-     "tier": "niche"
+     "main": "Greenbelt",
+     "p": 0.00045
     },
     {
-     "name": "Fire suppression",
-     "tier": "niche"
+     "main": "Fire suppression",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -1769,99 +1769,99 @@
    "topic": "Land and Soil",
    "answers": [
     {
-     "name": "Strip mining",
-     "tier": "broad"
+     "main": "Strip mining",
+     "p": 0.19
     },
     {
-     "name": "Open-pit mining",
-     "tier": "broad"
+     "main": "Open-pit mining",
+     "p": 0.17
     },
     {
-     "name": "Coal mining",
-     "tier": "broad"
+     "main": "Coal mining",
+     "p": 0.14
     },
     {
-     "name": "Underground mining",
-     "tier": "broad"
+     "main": "Underground mining",
+     "p": 0.12
     },
     {
-     "name": "Mountaintop removal",
-     "tier": "medium"
+     "main": "Mountaintop removal",
+     "p": 0.046
     },
     {
-     "name": "Subsurface mining",
-     "tier": "medium"
+     "main": "Subsurface mining",
+     "p": 0.041
     },
     {
-     "name": "Tailings",
-     "tier": "medium"
+     "main": "Tailings",
+     "p": 0.037
     },
     {
-     "name": "Acid mine drainage",
-     "tier": "medium"
+     "main": "Acid mine drainage",
+     "p": 0.033
     },
     {
-     "name": "Placer mining",
-     "tier": "medium"
+     "main": "Placer mining",
+     "p": 0.029
     },
     {
-     "name": "Reclamation",
-     "tier": "medium"
+     "main": "Reclamation",
+     "p": 0.026
     },
     {
-     "name": "Surface Mining Control and Reclamation Act",
-     "tier": "niche",
+     "main": "Surface Mining Control and Reclamation Act",
      "aliases": [
       "SMCRA"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Overburden",
-     "tier": "niche"
+     "main": "Overburden",
+     "p": 0.002
     },
     {
-     "name": "Spoils",
-     "tier": "niche"
+     "main": "Spoils",
+     "p": 0.0018
     },
     {
-     "name": "Slag",
-     "tier": "niche"
+     "main": "Slag",
+     "p": 0.0015
     },
     {
-     "name": "Subsidence",
-     "tier": "niche"
+     "main": "Subsidence",
+     "p": 0.0013
     },
     {
-     "name": "Shaft mining",
-     "tier": "niche"
+     "main": "Shaft mining",
+     "p": 0.0012
     },
     {
-     "name": "Smelting",
-     "tier": "niche"
+     "main": "Smelting",
+     "p": 0.001
     },
     {
-     "name": "Black lung disease",
-     "tier": "niche"
+     "main": "Black lung disease",
+     "p": 0.00087
     },
     {
-     "name": "Heap leaching",
-     "tier": "niche"
+     "main": "Heap leaching",
+     "p": 0.00076
     },
     {
-     "name": "Room and pillar mining",
-     "tier": "niche"
+     "main": "Room and pillar mining",
+     "p": 0.00066
     },
     {
-     "name": "Ore",
-     "tier": "niche"
+     "main": "Ore",
+     "p": 0.00057
     },
     {
-     "name": "Gangue",
-     "tier": "niche"
+     "main": "Gangue",
+     "p": 0.0005
     },
     {
-     "name": "Mining Law of 1872",
-     "tier": "niche"
+     "main": "Mining Law of 1872",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -1875,129 +1875,129 @@
    "topic": "Biodiversity",
    "answers": [
     {
-     "name": "Panda",
-     "tier": "broad",
+     "main": "Panda",
      "aliases": [
       "giant panda"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Tiger",
-     "tier": "broad"
+     "main": "Tiger",
+     "p": 0.14
     },
     {
-     "name": "Polar bear",
-     "tier": "broad"
+     "main": "Polar bear",
+     "p": 0.12
     },
     {
-     "name": "Rhino",
-     "tier": "broad",
+     "main": "Rhino",
      "aliases": [
       "rhinoceros"
-     ]
+     ],
+     "p": 0.1
     },
     {
-     "name": "Dodo",
-     "tier": "broad"
+     "main": "Dodo",
+     "p": 0.09
     },
     {
-     "name": "Passenger pigeon",
-     "tier": "medium"
+     "main": "Passenger pigeon",
+     "p": 0.039
     },
     {
-     "name": "Mountain gorilla",
-     "tier": "medium"
+     "main": "Mountain gorilla",
+     "p": 0.035
     },
     {
-     "name": "Snow leopard",
-     "tier": "medium"
+     "main": "Snow leopard",
+     "p": 0.031
     },
     {
-     "name": "Sea turtle",
-     "tier": "medium"
+     "main": "Sea turtle",
+     "p": 0.028
     },
     {
-     "name": "Vaquita",
-     "tier": "medium"
+     "main": "Vaquita",
+     "p": 0.025
     },
     {
-     "name": "California condor",
-     "tier": "medium"
+     "main": "California condor",
+     "p": 0.022
     },
     {
-     "name": "Whooping crane",
-     "tier": "medium"
+     "main": "Whooping crane",
+     "p": 0.02
     },
     {
-     "name": "Orangutan",
-     "tier": "medium"
+     "main": "Orangutan",
+     "p": 0.017
     },
     {
-     "name": "Javan rhino",
-     "tier": "niche"
+     "main": "Javan rhino",
+     "p": 0.002
     },
     {
-     "name": "Amur leopard",
-     "tier": "niche"
+     "main": "Amur leopard",
+     "p": 0.0017
     },
     {
-     "name": "Kakapo",
-     "tier": "niche"
+     "main": "Kakapo",
+     "p": 0.0015
     },
     {
-     "name": "Axolotl",
-     "tier": "niche"
+     "main": "Axolotl",
+     "p": 0.0013
     },
     {
-     "name": "Hawksbill turtle",
-     "tier": "niche"
+     "main": "Hawksbill turtle",
+     "p": 0.0011
     },
     {
-     "name": "Pangolin",
-     "tier": "niche"
+     "main": "Pangolin",
+     "p": 0.00098
     },
     {
-     "name": "Black-footed ferret",
-     "tier": "niche"
+     "main": "Black-footed ferret",
+     "p": 0.00085
     },
     {
-     "name": "Red wolf",
-     "tier": "niche"
+     "main": "Red wolf",
+     "p": 0.00074
     },
     {
-     "name": "Northern white rhino",
-     "tier": "niche"
+     "main": "Northern white rhino",
+     "p": 0.00065
     },
     {
-     "name": "Thylacine",
-     "tier": "niche",
+     "main": "Thylacine",
      "aliases": [
       "Tasmanian tiger"
-     ]
+     ],
+     "p": 0.00056
     },
     {
-     "name": "Great auk",
-     "tier": "niche"
+     "main": "Great auk",
+     "p": 0.00049
     },
     {
-     "name": "Quagga",
-     "tier": "niche"
+     "main": "Quagga",
+     "p": 0.00042
     },
     {
-     "name": "Golden toad",
-     "tier": "niche"
+     "main": "Golden toad",
+     "p": 0.00037
     },
     {
-     "name": "Ivory-billed woodpecker",
-     "tier": "niche"
+     "main": "Ivory-billed woodpecker",
+     "p": 0.00032
     },
     {
-     "name": "Hawaiian monk seal",
-     "tier": "niche"
+     "main": "Hawaiian monk seal",
+     "p": 0.00028
     },
     {
-     "name": "Saola",
-     "tier": "niche"
+     "main": "Saola",
+     "p": 0.00024
     }
    ],
    "decoys": [
@@ -2012,98 +2012,98 @@
    "topic": "Biodiversity",
    "answers": [
     {
-     "name": "Habitat loss",
-     "tier": "broad",
+     "main": "Habitat loss",
      "aliases": [
       "habitat destruction"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Pollution",
-     "tier": "broad"
+     "main": "Pollution",
+     "p": 0.15
     },
     {
-     "name": "Climate change",
-     "tier": "broad"
+     "main": "Climate change",
+     "p": 0.13
     },
     {
-     "name": "Hunting",
-     "tier": "broad"
+     "main": "Hunting",
+     "p": 0.11
     },
     {
-     "name": "Invasive species",
-     "tier": "broad"
+     "main": "Invasive species",
+     "p": 0.096
     },
     {
-     "name": "Overharvesting",
-     "tier": "medium",
+     "main": "Overharvesting",
      "aliases": [
       "overexploitation"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "Poaching",
-     "tier": "medium"
+     "main": "Poaching",
+     "p": 0.038
     },
     {
-     "name": "Habitat fragmentation",
-     "tier": "medium"
+     "main": "Habitat fragmentation",
+     "p": 0.034
     },
     {
-     "name": "Overfishing",
-     "tier": "medium"
+     "main": "Overfishing",
+     "p": 0.03
     },
     {
-     "name": "Disease",
-     "tier": "medium"
+     "main": "Disease",
+     "p": 0.027
     },
     {
-     "name": "HIPPCO",
-     "tier": "niche"
+     "main": "HIPPCO",
+     "p": 0.0021
     },
     {
-     "name": "Bycatch",
-     "tier": "niche"
+     "main": "Bycatch",
+     "p": 0.0018
     },
     {
-     "name": "Edge effect",
-     "tier": "niche"
+     "main": "Edge effect",
+     "p": 0.0016
     },
     {
-     "name": "Genetic bottleneck",
-     "tier": "niche"
+     "main": "Genetic bottleneck",
+     "p": 0.0014
     },
     {
-     "name": "Wildlife trade",
-     "tier": "niche"
+     "main": "Wildlife trade",
+     "p": 0.0012
     },
     {
-     "name": "Light pollution",
-     "tier": "niche"
+     "main": "Light pollution",
+     "p": 0.0011
     },
     {
-     "name": "Noise pollution",
-     "tier": "niche"
+     "main": "Noise pollution",
+     "p": 0.00092
     },
     {
-     "name": "Ocean acidification",
-     "tier": "niche"
+     "main": "Ocean acidification",
+     "p": 0.0008
     },
     {
-     "name": "Biomagnification",
-     "tier": "niche"
+     "main": "Biomagnification",
+     "p": 0.00069
     },
     {
-     "name": "Inbreeding depression",
-     "tier": "niche"
+     "main": "Inbreeding depression",
+     "p": 0.0006
     },
     {
-     "name": "Monoculture",
-     "tier": "niche"
+     "main": "Monoculture",
+     "p": 0.00053
     },
     {
-     "name": "Urban sprawl",
-     "tier": "niche"
+     "main": "Urban sprawl",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -2117,124 +2117,124 @@
    "topic": "Biodiversity",
    "answers": [
     {
-     "name": "Zebra mussel",
-     "tier": "broad"
+     "main": "Zebra mussel",
+     "p": 0.17
     },
     {
-     "name": "Kudzu",
-     "tier": "broad"
+     "main": "Kudzu",
+     "p": 0.14
     },
     {
-     "name": "Asian carp",
-     "tier": "broad"
+     "main": "Asian carp",
+     "p": 0.12
     },
     {
-     "name": "Burmese python",
-     "tier": "broad"
+     "main": "Burmese python",
+     "p": 0.11
     },
     {
-     "name": "Fire ant",
-     "tier": "broad"
+     "main": "Fire ant",
+     "p": 0.092
     },
     {
-     "name": "Emerald ash borer",
-     "tier": "medium"
+     "main": "Emerald ash borer",
+     "p": 0.04
     },
     {
-     "name": "Cane toad",
-     "tier": "medium"
+     "main": "Cane toad",
+     "p": 0.036
     },
     {
-     "name": "Starling",
-     "tier": "medium",
+     "main": "Starling",
      "aliases": [
       "European starling"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Lionfish",
-     "tier": "medium"
+     "main": "Lionfish",
+     "p": 0.028
     },
     {
-     "name": "Feral hog",
-     "tier": "medium",
+     "main": "Feral hog",
      "aliases": [
       "wild pig"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Asian longhorned beetle",
-     "tier": "medium"
+     "main": "Asian longhorned beetle",
+     "p": 0.022
     },
     {
-     "name": "Water hyacinth",
-     "tier": "medium"
+     "main": "Water hyacinth",
+     "p": 0.02
     },
     {
-     "name": "Spotted lanternfly",
-     "tier": "niche"
+     "main": "Spotted lanternfly",
+     "p": 0.002
     },
     {
-     "name": "Purple loosestrife",
-     "tier": "niche"
+     "main": "Purple loosestrife",
+     "p": 0.0017
     },
     {
-     "name": "Snakehead",
-     "tier": "niche"
+     "main": "Snakehead",
+     "p": 0.0015
     },
     {
-     "name": "Brown tree snake",
-     "tier": "niche"
+     "main": "Brown tree snake",
+     "p": 0.0013
     },
     {
-     "name": "Nutria",
-     "tier": "niche"
+     "main": "Nutria",
+     "p": 0.0012
     },
     {
-     "name": "Quagga mussel",
-     "tier": "niche"
+     "main": "Quagga mussel",
+     "p": 0.001
     },
     {
-     "name": "Hydrilla",
-     "tier": "niche"
+     "main": "Hydrilla",
+     "p": 0.00087
     },
     {
-     "name": "Garlic mustard",
-     "tier": "niche"
+     "main": "Garlic mustard",
+     "p": 0.00076
     },
     {
-     "name": "Japanese knotweed",
-     "tier": "niche"
+     "main": "Japanese knotweed",
+     "p": 0.00066
     },
     {
-     "name": "Cheatgrass",
-     "tier": "niche"
+     "main": "Cheatgrass",
+     "p": 0.00057
     },
     {
-     "name": "Tamarisk",
-     "tier": "niche",
+     "main": "Tamarisk",
      "aliases": [
       "salt cedar"
-     ]
+     ],
+     "p": 0.0005
     },
     {
-     "name": "Gypsy moth",
-     "tier": "niche",
+     "main": "Gypsy moth",
      "aliases": [
       "spongy moth"
-     ]
+     ],
+     "p": 0.00043
     },
     {
-     "name": "House sparrow",
-     "tier": "niche"
+     "main": "House sparrow",
+     "p": 0.00038
     },
     {
-     "name": "Sea lamprey",
-     "tier": "niche"
+     "main": "Sea lamprey",
+     "p": 0.00033
     },
     {
-     "name": "Africanized honey bee",
-     "tier": "niche"
+     "main": "Africanized honey bee",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2248,109 +2248,109 @@
    "topic": "Biodiversity",
    "answers": [
     {
-     "name": "National park",
-     "tier": "broad",
+     "main": "National park",
      "aliases": [
       "national parks"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Wildlife refuge",
-     "tier": "broad"
+     "main": "Wildlife refuge",
+     "p": 0.15
     },
     {
-     "name": "Zoo",
-     "tier": "broad",
+     "main": "Zoo",
      "aliases": [
       "zoos"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Recycling",
-     "tier": "broad"
+     "main": "Recycling",
+     "p": 0.11
     },
     {
-     "name": "Endangered Species Act",
-     "tier": "broad"
+     "main": "Endangered Species Act",
+     "p": 0.094
     },
     {
-     "name": "Captive breeding",
-     "tier": "medium"
+     "main": "Captive breeding",
+     "p": 0.041
     },
     {
-     "name": "Wildlife corridor",
-     "tier": "medium",
+     "main": "Wildlife corridor",
      "aliases": [
       "habitat corridor"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Seed bank",
-     "tier": "medium"
+     "main": "Seed bank",
+     "p": 0.033
     },
     {
-     "name": "Marine protected area",
-     "tier": "medium"
+     "main": "Marine protected area",
+     "p": 0.029
     },
     {
-     "name": "Reintroduction",
-     "tier": "medium"
+     "main": "Reintroduction",
+     "p": 0.026
     },
     {
-     "name": "Habitat restoration",
-     "tier": "medium"
+     "main": "Habitat restoration",
+     "p": 0.023
     },
     {
-     "name": "CITES",
-     "tier": "niche"
+     "main": "CITES",
+     "p": 0.0021
     },
     {
-     "name": "Biodiversity hotspot",
-     "tier": "niche"
+     "main": "Biodiversity hotspot",
+     "p": 0.0018
     },
     {
-     "name": "Ecotourism",
-     "tier": "niche"
+     "main": "Ecotourism",
+     "p": 0.0016
     },
     {
-     "name": "Debt-for-nature swap",
-     "tier": "niche"
+     "main": "Debt-for-nature swap",
+     "p": 0.0014
     },
     {
-     "name": "Lacey Act",
-     "tier": "niche"
+     "main": "Lacey Act",
+     "p": 0.0012
     },
     {
-     "name": "Marine Mammal Protection Act",
-     "tier": "niche"
+     "main": "Marine Mammal Protection Act",
+     "p": 0.001
     },
     {
-     "name": "Island biogeography",
-     "tier": "niche"
+     "main": "Island biogeography",
+     "p": 0.00089
     },
     {
-     "name": "Umbrella species",
-     "tier": "niche"
+     "main": "Umbrella species",
+     "p": 0.00078
     },
     {
-     "name": "Flagship species",
-     "tier": "niche"
+     "main": "Flagship species",
+     "p": 0.00068
     },
     {
-     "name": "Conservation easement",
-     "tier": "niche"
+     "main": "Conservation easement",
+     "p": 0.00059
     },
     {
-     "name": "Gene bank",
-     "tier": "niche"
+     "main": "Gene bank",
+     "p": 0.00051
     },
     {
-     "name": "Assisted migration",
-     "tier": "niche"
+     "main": "Assisted migration",
+     "p": 0.00044
     },
     {
-     "name": "Rewilding",
-     "tier": "niche"
+     "main": "Rewilding",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -2364,115 +2364,115 @@
    "topic": "Policy",
    "answers": [
     {
-     "name": "Clean Air Act",
-     "tier": "broad"
+     "main": "Clean Air Act",
+     "p": 0.2
     },
     {
-     "name": "Clean Water Act",
-     "tier": "broad"
+     "main": "Clean Water Act",
+     "p": 0.17
     },
     {
-     "name": "Endangered Species Act",
-     "tier": "broad"
+     "main": "Endangered Species Act",
+     "p": 0.15
     },
     {
-     "name": "Paris Agreement",
-     "tier": "broad",
+     "main": "Paris Agreement",
      "aliases": [
       "Paris Climate Agreement"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Kyoto Protocol",
-     "tier": "medium"
+     "main": "Kyoto Protocol",
+     "p": 0.048
     },
     {
-     "name": "Montreal Protocol",
-     "tier": "medium"
+     "main": "Montreal Protocol",
+     "p": 0.042
     },
     {
-     "name": "NEPA",
-     "tier": "medium",
+     "main": "NEPA",
      "aliases": [
       "National Environmental Policy Act"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Superfund",
-     "tier": "medium",
+     "main": "Superfund",
      "aliases": [
       "CERCLA"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Safe Drinking Water Act",
-     "tier": "medium"
+     "main": "Safe Drinking Water Act",
+     "p": 0.03
     },
     {
-     "name": "RCRA",
-     "tier": "niche",
+     "main": "RCRA",
      "aliases": [
       "Resource Conservation and Recovery Act"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "FIFRA",
-     "tier": "niche"
+     "main": "FIFRA",
+     "p": 0.0021
     },
     {
-     "name": "Toxic Substances Control Act",
-     "tier": "niche",
+     "main": "Toxic Substances Control Act",
      "aliases": [
       "TSCA"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Marine Mammal Protection Act",
-     "tier": "niche"
+     "main": "Marine Mammal Protection Act",
+     "p": 0.0016
     },
     {
-     "name": "Lacey Act",
-     "tier": "niche"
+     "main": "Lacey Act",
+     "p": 0.0014
     },
     {
-     "name": "CITES",
-     "tier": "niche"
+     "main": "CITES",
+     "p": 0.0012
     },
     {
-     "name": "Basel Convention",
-     "tier": "niche"
+     "main": "Basel Convention",
+     "p": 0.001
     },
     {
-     "name": "Stockholm Convention",
-     "tier": "niche"
+     "main": "Stockholm Convention",
+     "p": 0.0009
     },
     {
-     "name": "Wilderness Act",
-     "tier": "niche"
+     "main": "Wilderness Act",
+     "p": 0.00078
     },
     {
-     "name": "Ocean Dumping Act",
-     "tier": "niche"
+     "main": "Ocean Dumping Act",
+     "p": 0.00068
     },
     {
-     "name": "Surface Mining Control and Reclamation Act",
-     "tier": "niche"
+     "main": "Surface Mining Control and Reclamation Act",
+     "p": 0.00059
     },
     {
-     "name": "Food Quality Protection Act",
-     "tier": "niche"
+     "main": "Food Quality Protection Act",
+     "p": 0.00052
     },
     {
-     "name": "Energy Policy Act",
-     "tier": "niche"
+     "main": "Energy Policy Act",
+     "p": 0.00045
     },
     {
-     "name": "Rio Declaration",
-     "tier": "niche"
+     "main": "Rio Declaration",
+     "p": 0.00039
     },
     {
-     "name": "Ramsar Convention",
-     "tier": "niche"
+     "main": "Ramsar Convention",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -2486,100 +2486,100 @@
    "topic": "Waste",
    "answers": [
     {
-     "name": "Recycling",
-     "tier": "broad"
+     "main": "Recycling",
+     "p": 0.17
     },
     {
-     "name": "Composting",
-     "tier": "broad"
+     "main": "Composting",
+     "p": 0.15
     },
     {
-     "name": "Landfill",
-     "tier": "broad"
+     "main": "Landfill",
+     "p": 0.13
     },
     {
-     "name": "Reuse",
-     "tier": "broad"
+     "main": "Reuse",
+     "p": 0.11
     },
     {
-     "name": "Reduce",
-     "tier": "broad"
+     "main": "Reduce",
+     "p": 0.094
     },
     {
-     "name": "Incineration",
-     "tier": "medium"
+     "main": "Incineration",
+     "p": 0.041
     },
     {
-     "name": "E-waste",
-     "tier": "medium"
+     "main": "E-waste",
+     "p": 0.037
     },
     {
-     "name": "Municipal solid waste",
-     "tier": "medium"
+     "main": "Municipal solid waste",
+     "p": 0.033
     },
     {
-     "name": "Hazardous waste",
-     "tier": "medium"
+     "main": "Hazardous waste",
+     "p": 0.029
     },
     {
-     "name": "Sanitary landfill",
-     "tier": "medium"
+     "main": "Sanitary landfill",
+     "p": 0.026
     },
     {
-     "name": "Leachate",
-     "tier": "medium"
+     "main": "Leachate",
+     "p": 0.023
     },
     {
-     "name": "Waste-to-energy",
-     "tier": "niche"
+     "main": "Waste-to-energy",
+     "p": 0.0021
     },
     {
-     "name": "Integrated waste management",
-     "tier": "niche"
+     "main": "Integrated waste management",
+     "p": 0.0018
     },
     {
-     "name": "Source reduction",
-     "tier": "niche"
+     "main": "Source reduction",
+     "p": 0.0016
     },
     {
-     "name": "Life-cycle analysis",
-     "tier": "niche"
+     "main": "Life-cycle analysis",
+     "p": 0.0014
     },
     {
-     "name": "Superfund site",
-     "tier": "niche"
+     "main": "Superfund site",
+     "p": 0.0012
     },
     {
-     "name": "Open dump",
-     "tier": "niche"
+     "main": "Open dump",
+     "p": 0.001
     },
     {
-     "name": "Methane capture",
-     "tier": "niche"
+     "main": "Methane capture",
+     "p": 0.00089
     },
     {
-     "name": "Single-stream recycling",
-     "tier": "niche"
+     "main": "Single-stream recycling",
+     "p": 0.00078
     },
     {
-     "name": "Cradle to cradle",
-     "tier": "niche"
+     "main": "Cradle to cradle",
+     "p": 0.00068
     },
     {
-     "name": "Upcycling",
-     "tier": "niche"
+     "main": "Upcycling",
+     "p": 0.00059
     },
     {
-     "name": "Planned obsolescence",
-     "tier": "niche"
+     "main": "Planned obsolescence",
+     "p": 0.00051
     },
     {
-     "name": "Bottle bill",
-     "tier": "niche"
+     "main": "Bottle bill",
+     "p": 0.00044
     },
     {
-     "name": "Great Pacific Garbage Patch",
-     "tier": "niche"
+     "main": "Great Pacific Garbage Patch",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -2593,119 +2593,119 @@
    "topic": "Energy Resources",
    "answers": [
     {
-     "name": "LED bulbs",
-     "tier": "broad",
+     "main": "LED bulbs",
      "aliases": [
       "LED"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Electric cars",
-     "tier": "broad",
+     "main": "Electric cars",
      "aliases": [
       "electric vehicles",
       "EVs"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Insulation",
-     "tier": "broad"
+     "main": "Insulation",
+     "p": 0.13
     },
     {
-     "name": "Carpooling",
-     "tier": "broad"
+     "main": "Carpooling",
+     "p": 0.11
     },
     {
-     "name": "Solar panels",
-     "tier": "broad"
+     "main": "Solar panels",
+     "p": 0.094
     },
     {
-     "name": "Hybrid car",
-     "tier": "medium",
+     "main": "Hybrid car",
      "aliases": [
       "hybrids"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Energy Star",
-     "tier": "medium"
+     "main": "Energy Star",
+     "p": 0.037
     },
     {
-     "name": "Public transit",
-     "tier": "medium"
+     "main": "Public transit",
+     "p": 0.033
     },
     {
-     "name": "Programmable thermostat",
-     "tier": "medium"
+     "main": "Programmable thermostat",
+     "p": 0.029
     },
     {
-     "name": "Smart grid",
-     "tier": "medium"
+     "main": "Smart grid",
+     "p": 0.026
     },
     {
-     "name": "Cogeneration",
-     "tier": "medium"
+     "main": "Cogeneration",
+     "p": 0.023
     },
     {
-     "name": "Heat pump",
-     "tier": "niche"
+     "main": "Heat pump",
+     "p": 0.0021
     },
     {
-     "name": "Fuel cell",
-     "tier": "niche",
+     "main": "Fuel cell",
      "aliases": [
       "hydrogen fuel cell"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Passive solar design",
-     "tier": "niche"
+     "main": "Passive solar design",
+     "p": 0.0016
     },
     {
-     "name": "Green roof",
-     "tier": "niche"
+     "main": "Green roof",
+     "p": 0.0014
     },
     {
-     "name": "LEED building",
-     "tier": "niche",
+     "main": "LEED building",
      "aliases": [
       "LEED"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "CAFE standards",
-     "tier": "niche"
+     "main": "CAFE standards",
+     "p": 0.001
     },
     {
-     "name": "Combined heat and power",
-     "tier": "niche"
+     "main": "Combined heat and power",
+     "p": 0.00089
     },
     {
-     "name": "Carbon capture",
-     "tier": "niche",
+     "main": "Carbon capture",
      "aliases": [
       "carbon capture and storage"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Geothermal heat pump",
-     "tier": "niche"
+     "main": "Geothermal heat pump",
+     "p": 0.00068
     },
     {
-     "name": "Battery storage",
-     "tier": "niche"
+     "main": "Battery storage",
+     "p": 0.00059
     },
     {
-     "name": "Light rail",
-     "tier": "niche"
+     "main": "Light rail",
+     "p": 0.00051
     },
     {
-     "name": "Phantom load",
-     "tier": "niche"
+     "main": "Phantom load",
+     "p": 0.00044
     },
     {
-     "name": "Weatherization",
-     "tier": "niche"
+     "main": "Weatherization",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -2719,111 +2719,111 @@
    "topic": "Energy Resources",
    "answers": [
     {
-     "name": "Uranium",
-     "tier": "broad"
+     "main": "Uranium",
+     "p": 0.17
     },
     {
-     "name": "Reactor",
-     "tier": "broad"
+     "main": "Reactor",
+     "p": 0.14
     },
     {
-     "name": "Fission",
-     "tier": "broad"
+     "main": "Fission",
+     "p": 0.12
     },
     {
-     "name": "Cooling tower",
-     "tier": "broad"
+     "main": "Cooling tower",
+     "p": 0.11
     },
     {
-     "name": "Radiation",
-     "tier": "broad"
+     "main": "Radiation",
+     "p": 0.092
     },
     {
-     "name": "Fuel rods",
-     "tier": "medium"
+     "main": "Fuel rods",
+     "p": 0.04
     },
     {
-     "name": "Control rods",
-     "tier": "medium"
+     "main": "Control rods",
+     "p": 0.036
     },
     {
-     "name": "Meltdown",
-     "tier": "medium"
+     "main": "Meltdown",
+     "p": 0.032
     },
     {
-     "name": "Nuclear waste",
-     "tier": "medium"
+     "main": "Nuclear waste",
+     "p": 0.028
     },
     {
-     "name": "Half-life",
-     "tier": "medium"
+     "main": "Half-life",
+     "p": 0.025
     },
     {
-     "name": "Chernobyl",
-     "tier": "medium"
+     "main": "Chernobyl",
+     "p": 0.022
     },
     {
-     "name": "Three Mile Island",
-     "tier": "medium"
+     "main": "Three Mile Island",
+     "p": 0.02
     },
     {
-     "name": "Fukushima",
-     "tier": "niche"
+     "main": "Fukushima",
+     "p": 0.002
     },
     {
-     "name": "Moderator",
-     "tier": "niche"
+     "main": "Moderator",
+     "p": 0.0017
     },
     {
-     "name": "Coolant",
-     "tier": "niche"
+     "main": "Coolant",
+     "p": 0.0015
     },
     {
-     "name": "Containment structure",
-     "tier": "niche"
+     "main": "Containment structure",
+     "p": 0.0013
     },
     {
-     "name": "Uranium-235",
-     "tier": "niche",
+     "main": "Uranium-235",
      "aliases": [
       "U-235"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Enrichment",
-     "tier": "niche"
+     "main": "Enrichment",
+     "p": 0.001
     },
     {
-     "name": "Spent fuel pool",
-     "tier": "niche"
+     "main": "Spent fuel pool",
+     "p": 0.00087
     },
     {
-     "name": "Yucca Mountain",
-     "tier": "niche"
+     "main": "Yucca Mountain",
+     "p": 0.00076
     },
     {
-     "name": "Chain reaction",
-     "tier": "niche"
+     "main": "Chain reaction",
+     "p": 0.00066
     },
     {
-     "name": "Steam turbine",
-     "tier": "niche"
+     "main": "Steam turbine",
+     "p": 0.00057
     },
     {
-     "name": "Generator",
-     "tier": "niche"
+     "main": "Generator",
+     "p": 0.0005
     },
     {
-     "name": "Breeder reactor",
-     "tier": "niche"
+     "main": "Breeder reactor",
+     "p": 0.00043
     },
     {
-     "name": "Thermal pollution",
-     "tier": "niche"
+     "main": "Thermal pollution",
+     "p": 0.00038
     },
     {
-     "name": "Radioactive decay",
-     "tier": "niche"
+     "main": "Radioactive decay",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -2837,129 +2837,129 @@
    "topic": "Earth Systems",
    "answers": [
     {
-     "name": "Earthquake",
-     "tier": "broad",
+     "main": "Earthquake",
      "aliases": [
       "earthquakes"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Hurricane",
-     "tier": "broad",
+     "main": "Hurricane",
      "aliases": [
       "hurricanes"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Tornado",
-     "tier": "broad",
+     "main": "Tornado",
      "aliases": [
       "tornadoes"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Flood",
-     "tier": "broad",
+     "main": "Flood",
      "aliases": [
       "floods"
-     ]
+     ],
+     "p": 0.1
     },
     {
-     "name": "Volcano",
-     "tier": "broad",
+     "main": "Volcano",
      "aliases": [
       "volcanic eruption"
-     ]
+     ],
+     "p": 0.086
     },
     {
-     "name": "Tsunami",
-     "tier": "broad"
+     "main": "Tsunami",
+     "p": 0.074
     },
     {
-     "name": "Wildfire",
-     "tier": "medium",
+     "main": "Wildfire",
      "aliases": [
       "wildfires"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Drought",
-     "tier": "medium"
+     "main": "Drought",
+     "p": 0.033
     },
     {
-     "name": "Landslide",
-     "tier": "medium"
+     "main": "Landslide",
+     "p": 0.03
     },
     {
-     "name": "Blizzard",
-     "tier": "medium"
+     "main": "Blizzard",
+     "p": 0.026
     },
     {
-     "name": "Avalanche",
-     "tier": "medium"
+     "main": "Avalanche",
+     "p": 0.024
     },
     {
-     "name": "Heat wave",
-     "tier": "medium"
+     "main": "Heat wave",
+     "p": 0.021
     },
     {
-     "name": "Mudslide",
-     "tier": "niche",
+     "main": "Mudslide",
      "aliases": [
       "lahar"
-     ]
+     ],
+     "p": 0.0019
     },
     {
-     "name": "Sinkhole",
-     "tier": "niche"
+     "main": "Sinkhole",
+     "p": 0.0016
     },
     {
-     "name": "Storm surge",
-     "tier": "niche"
+     "main": "Storm surge",
+     "p": 0.0014
     },
     {
-     "name": "Pyroclastic flow",
-     "tier": "niche"
+     "main": "Pyroclastic flow",
+     "p": 0.0012
     },
     {
-     "name": "Typhoon",
-     "tier": "niche"
+     "main": "Typhoon",
+     "p": 0.0011
     },
     {
-     "name": "Cyclone",
-     "tier": "niche"
+     "main": "Cyclone",
+     "p": 0.00094
     },
     {
-     "name": "Derecho",
-     "tier": "niche"
+     "main": "Derecho",
+     "p": 0.00081
     },
     {
-     "name": "Hailstorm",
-     "tier": "niche"
+     "main": "Hailstorm",
+     "p": 0.00071
     },
     {
-     "name": "Ice storm",
-     "tier": "niche"
+     "main": "Ice storm",
+     "p": 0.00062
     },
     {
-     "name": "Liquefaction",
-     "tier": "niche"
+     "main": "Liquefaction",
+     "p": 0.00054
     },
     {
-     "name": "Monsoon flooding",
-     "tier": "niche"
+     "main": "Monsoon flooding",
+     "p": 0.00047
     },
     {
-     "name": "Dust storm",
-     "tier": "niche"
+     "main": "Dust storm",
+     "p": 0.00041
     },
     {
-     "name": "Rogue wave",
-     "tier": "niche"
+     "main": "Rogue wave",
+     "p": 0.00035
     },
     {
-     "name": "Volcanic ash cloud",
-     "tier": "niche"
+     "main": "Volcanic ash cloud",
+     "p": 0.00031
     }
    ],
    "decoys": [
@@ -2973,126 +2973,126 @@
    "topic": "Earth Systems",
    "answers": [
     {
-     "name": "Plate",
-     "tier": "broad",
+     "main": "Plate",
      "aliases": [
       "tectonic plates"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Earthquake",
-     "tier": "broad"
+     "main": "Earthquake",
+     "p": 0.16
     },
     {
-     "name": "Volcano",
-     "tier": "broad"
+     "main": "Volcano",
+     "p": 0.14
     },
     {
-     "name": "Fault",
-     "tier": "broad"
+     "main": "Fault",
+     "p": 0.12
     },
     {
-     "name": "Convergent boundary",
-     "tier": "medium",
+     "main": "Convergent boundary",
      "aliases": [
       "convergent"
-     ]
+     ],
+     "p": 0.045
     },
     {
-     "name": "Divergent boundary",
-     "tier": "medium",
+     "main": "Divergent boundary",
      "aliases": [
       "divergent"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Transform boundary",
-     "tier": "medium",
+     "main": "Transform boundary",
      "aliases": [
       "transform"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Subduction",
-     "tier": "medium"
+     "main": "Subduction",
+     "p": 0.032
     },
     {
-     "name": "Mid-ocean ridge",
-     "tier": "medium"
+     "main": "Mid-ocean ridge",
+     "p": 0.028
     },
     {
-     "name": "Ring of Fire",
-     "tier": "medium"
+     "main": "Ring of Fire",
+     "p": 0.025
     },
     {
-     "name": "Hot spot",
-     "tier": "medium"
+     "main": "Hot spot",
+     "p": 0.022
     },
     {
-     "name": "Seafloor spreading",
-     "tier": "niche"
+     "main": "Seafloor spreading",
+     "p": 0.0023
     },
     {
-     "name": "Rift valley",
-     "tier": "niche"
+     "main": "Rift valley",
+     "p": 0.002
     },
     {
-     "name": "Island arc",
-     "tier": "niche"
+     "main": "Island arc",
+     "p": 0.0017
     },
     {
-     "name": "Ocean trench",
-     "tier": "niche",
+     "main": "Ocean trench",
      "aliases": [
       "trench"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "San Andreas Fault",
-     "tier": "niche"
+     "main": "San Andreas Fault",
+     "p": 0.0013
     },
     {
-     "name": "Pangaea",
-     "tier": "niche"
+     "main": "Pangaea",
+     "p": 0.0011
     },
     {
-     "name": "Continental drift",
-     "tier": "niche"
+     "main": "Continental drift",
+     "p": 0.00098
     },
     {
-     "name": "Convection currents",
-     "tier": "niche"
+     "main": "Convection currents",
+     "p": 0.00085
     },
     {
-     "name": "Magma",
-     "tier": "niche"
+     "main": "Magma",
+     "p": 0.00074
     },
     {
-     "name": "Epicenter",
-     "tier": "niche"
+     "main": "Epicenter",
+     "p": 0.00064
     },
     {
-     "name": "Focus",
-     "tier": "niche",
+     "main": "Focus",
      "aliases": [
       "hypocenter"
-     ]
+     ],
+     "p": 0.00056
     },
     {
-     "name": "Seismic waves",
-     "tier": "niche"
+     "main": "Seismic waves",
+     "p": 0.00049
     },
     {
-     "name": "Richter scale",
-     "tier": "niche"
+     "main": "Richter scale",
+     "p": 0.00042
     },
     {
-     "name": "Moment magnitude scale",
-     "tier": "niche"
+     "main": "Moment magnitude scale",
+     "p": 0.00037
     },
     {
-     "name": "Orogeny",
-     "tier": "niche"
+     "main": "Orogeny",
+     "p": 0.00032
     }
    ],
    "decoys": [
@@ -3106,127 +3106,127 @@
    "topic": "Earth Systems",
    "answers": [
     {
-     "name": "Latitude",
-     "tier": "broad"
+     "main": "Latitude",
+     "p": 0.17
     },
     {
-     "name": "Altitude",
-     "tier": "broad",
+     "main": "Altitude",
      "aliases": [
       "elevation"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Ocean currents",
-     "tier": "broad"
+     "main": "Ocean currents",
+     "p": 0.12
     },
     {
-     "name": "Sunlight",
-     "tier": "broad",
+     "main": "Sunlight",
      "aliases": [
       "solar radiation"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Wind",
-     "tier": "broad"
+     "main": "Wind",
+     "p": 0.092
     },
     {
-     "name": "Coriolis effect",
-     "tier": "medium"
+     "main": "Coriolis effect",
+     "p": 0.04
     },
     {
-     "name": "Jet stream",
-     "tier": "medium"
+     "main": "Jet stream",
+     "p": 0.036
     },
     {
-     "name": "El Niño",
-     "tier": "medium",
+     "main": "El Niño",
      "aliases": [
       "El Nino"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "La Niña",
-     "tier": "medium",
+     "main": "La Niña",
      "aliases": [
       "La Nina"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Rain shadow",
-     "tier": "medium"
+     "main": "Rain shadow",
+     "p": 0.025
     },
     {
-     "name": "Albedo",
-     "tier": "medium"
+     "main": "Albedo",
+     "p": 0.022
     },
     {
-     "name": "Proximity to water",
-     "tier": "medium"
+     "main": "Proximity to water",
+     "p": 0.02
     },
     {
-     "name": "Hadley cell",
-     "tier": "niche"
+     "main": "Hadley cell",
+     "p": 0.002
     },
     {
-     "name": "Ferrel cell",
-     "tier": "niche"
+     "main": "Ferrel cell",
+     "p": 0.0017
     },
     {
-     "name": "Polar cell",
-     "tier": "niche"
+     "main": "Polar cell",
+     "p": 0.0015
     },
     {
-     "name": "ENSO",
-     "tier": "niche"
+     "main": "ENSO",
+     "p": 0.0013
     },
     {
-     "name": "Thermohaline circulation",
-     "tier": "niche"
+     "main": "Thermohaline circulation",
+     "p": 0.0012
     },
     {
-     "name": "Gulf Stream",
-     "tier": "niche"
+     "main": "Gulf Stream",
+     "p": 0.001
     },
     {
-     "name": "Upwelling",
-     "tier": "niche"
+     "main": "Upwelling",
+     "p": 0.00087
     },
     {
-     "name": "Trade winds",
-     "tier": "niche"
+     "main": "Trade winds",
+     "p": 0.00076
     },
     {
-     "name": "Westerlies",
-     "tier": "niche"
+     "main": "Westerlies",
+     "p": 0.00066
     },
     {
-     "name": "Monsoon",
-     "tier": "niche"
+     "main": "Monsoon",
+     "p": 0.00057
     },
     {
-     "name": "Milankovitch cycles",
-     "tier": "niche"
+     "main": "Milankovitch cycles",
+     "p": 0.0005
     },
     {
-     "name": "Atmospheric convection",
-     "tier": "niche"
+     "main": "Atmospheric convection",
+     "p": 0.00043
     },
     {
-     "name": "Orographic lift",
-     "tier": "niche"
+     "main": "Orographic lift",
+     "p": 0.00038
     },
     {
-     "name": "Insolation",
-     "tier": "niche"
+     "main": "Insolation",
+     "p": 0.00033
     },
     {
-     "name": "Intertropical convergence zone",
-     "tier": "niche",
+     "main": "Intertropical convergence zone",
      "aliases": [
       "ITCZ"
-     ]
+     ],
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -3240,103 +3240,103 @@
    "topic": "Ecosystems",
    "answers": [
     {
-     "name": "Pollination",
-     "tier": "broad"
+     "main": "Pollination",
+     "p": 0.19
     },
     {
-     "name": "Clean air",
-     "tier": "broad"
+     "main": "Clean air",
+     "p": 0.16
     },
     {
-     "name": "Clean water",
-     "tier": "broad"
+     "main": "Clean water",
+     "p": 0.14
     },
     {
-     "name": "Food",
-     "tier": "broad"
+     "main": "Food",
+     "p": 0.12
     },
     {
-     "name": "Water purification",
-     "tier": "medium"
+     "main": "Water purification",
+     "p": 0.045
     },
     {
-     "name": "Flood control",
-     "tier": "medium"
+     "main": "Flood control",
+     "p": 0.04
     },
     {
-     "name": "Climate regulation",
-     "tier": "medium"
+     "main": "Climate regulation",
+     "p": 0.036
     },
     {
-     "name": "Timber",
-     "tier": "medium",
+     "main": "Timber",
      "aliases": [
       "wood"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Medicine",
-     "tier": "medium"
+     "main": "Medicine",
+     "p": 0.028
     },
     {
-     "name": "Recreation",
-     "tier": "medium"
+     "main": "Recreation",
+     "p": 0.025
     },
     {
-     "name": "Soil formation",
-     "tier": "medium"
+     "main": "Soil formation",
+     "p": 0.022
     },
     {
-     "name": "Carbon sequestration",
-     "tier": "niche"
+     "main": "Carbon sequestration",
+     "p": 0.0023
     },
     {
-     "name": "Nutrient cycling",
-     "tier": "niche"
+     "main": "Nutrient cycling",
+     "p": 0.002
     },
     {
-     "name": "Erosion control",
-     "tier": "niche"
+     "main": "Erosion control",
+     "p": 0.0017
     },
     {
-     "name": "Pest control",
-     "tier": "niche"
+     "main": "Pest control",
+     "p": 0.0015
     },
     {
-     "name": "Provisioning services",
-     "tier": "niche"
+     "main": "Provisioning services",
+     "p": 0.0013
     },
     {
-     "name": "Regulating services",
-     "tier": "niche"
+     "main": "Regulating services",
+     "p": 0.0011
     },
     {
-     "name": "Cultural services",
-     "tier": "niche"
+     "main": "Cultural services",
+     "p": 0.00098
     },
     {
-     "name": "Supporting services",
-     "tier": "niche"
+     "main": "Supporting services",
+     "p": 0.00085
     },
     {
-     "name": "Decomposition",
-     "tier": "niche"
+     "main": "Decomposition",
+     "p": 0.00074
     },
     {
-     "name": "Habitat provision",
-     "tier": "niche"
+     "main": "Habitat provision",
+     "p": 0.00064
     },
     {
-     "name": "Genetic resources",
-     "tier": "niche"
+     "main": "Genetic resources",
+     "p": 0.00056
     },
     {
-     "name": "Aesthetic value",
-     "tier": "niche"
+     "main": "Aesthetic value",
+     "p": 0.00049
     },
     {
-     "name": "Ecotourism",
-     "tier": "niche"
+     "main": "Ecotourism",
+     "p": 0.00042
     }
    ],
    "decoys": [
@@ -3350,105 +3350,105 @@
    "topic": "Ecosystems",
    "answers": [
     {
-     "name": "Food chain",
-     "tier": "broad"
+     "main": "Food chain",
+     "p": 0.17
     },
     {
-     "name": "Food web",
-     "tier": "broad"
+     "main": "Food web",
+     "p": 0.15
     },
     {
-     "name": "Producer",
-     "tier": "broad"
+     "main": "Producer",
+     "p": 0.13
     },
     {
-     "name": "Consumer",
-     "tier": "broad"
+     "main": "Consumer",
+     "p": 0.11
     },
     {
-     "name": "Energy pyramid",
-     "tier": "broad"
+     "main": "Energy pyramid",
+     "p": 0.094
     },
     {
-     "name": "Trophic level",
-     "tier": "medium"
+     "main": "Trophic level",
+     "p": 0.041
     },
     {
-     "name": "10 percent rule",
-     "tier": "medium",
+     "main": "10 percent rule",
      "aliases": [
       "10% rule"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Primary productivity",
-     "tier": "medium"
+     "main": "Primary productivity",
+     "p": 0.033
     },
     {
-     "name": "Biomass",
-     "tier": "medium"
+     "main": "Biomass",
+     "p": 0.029
     },
     {
-     "name": "Decomposer",
-     "tier": "medium"
+     "main": "Decomposer",
+     "p": 0.026
     },
     {
-     "name": "Photosynthesis",
-     "tier": "medium"
+     "main": "Photosynthesis",
+     "p": 0.023
     },
     {
-     "name": "Gross primary productivity",
-     "tier": "niche",
+     "main": "Gross primary productivity",
      "aliases": [
       "GPP"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Net primary productivity",
-     "tier": "niche",
+     "main": "Net primary productivity",
      "aliases": [
       "NPP"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Pyramid of numbers",
-     "tier": "niche"
+     "main": "Pyramid of numbers",
+     "p": 0.0016
     },
     {
-     "name": "Pyramid of biomass",
-     "tier": "niche"
+     "main": "Pyramid of biomass",
+     "p": 0.0014
     },
     {
-     "name": "Second law of thermodynamics",
-     "tier": "niche"
+     "main": "Second law of thermodynamics",
+     "p": 0.0012
     },
     {
-     "name": "Biomagnification",
-     "tier": "niche"
+     "main": "Biomagnification",
+     "p": 0.001
     },
     {
-     "name": "Bioaccumulation",
-     "tier": "niche"
+     "main": "Bioaccumulation",
+     "p": 0.00089
     },
     {
-     "name": "Chemosynthesis",
-     "tier": "niche"
+     "main": "Chemosynthesis",
+     "p": 0.00078
     },
     {
-     "name": "Assimilation efficiency",
-     "tier": "niche"
+     "main": "Assimilation efficiency",
+     "p": 0.00068
     },
     {
-     "name": "Respiration loss",
-     "tier": "niche"
+     "main": "Respiration loss",
+     "p": 0.00059
     },
     {
-     "name": "Detritus",
-     "tier": "niche"
+     "main": "Detritus",
+     "p": 0.00051
     },
     {
-     "name": "Secondary productivity",
-     "tier": "niche"
+     "main": "Secondary productivity",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -3462,119 +3462,119 @@
    "topic": "Ecosystems",
    "answers": [
     {
-     "name": "Ocean",
-     "tier": "broad"
+     "main": "Ocean",
+     "p": 0.15
     },
     {
-     "name": "Lake",
-     "tier": "broad"
+     "main": "Lake",
+     "p": 0.13
     },
     {
-     "name": "River",
-     "tier": "broad"
+     "main": "River",
+     "p": 0.11
     },
     {
-     "name": "Pond",
-     "tier": "broad"
+     "main": "Pond",
+     "p": 0.097
     },
     {
-     "name": "Coral reef",
-     "tier": "broad"
+     "main": "Coral reef",
+     "p": 0.084
     },
     {
-     "name": "Wetland",
-     "tier": "broad"
+     "main": "Wetland",
+     "p": 0.072
     },
     {
-     "name": "Estuary",
-     "tier": "medium"
+     "main": "Estuary",
+     "p": 0.037
     },
     {
-     "name": "Marsh",
-     "tier": "medium"
+     "main": "Marsh",
+     "p": 0.033
     },
     {
-     "name": "Swamp",
-     "tier": "medium"
+     "main": "Swamp",
+     "p": 0.029
     },
     {
-     "name": "Mangrove",
-     "tier": "medium",
+     "main": "Mangrove",
      "aliases": [
       "mangroves"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Kelp forest",
-     "tier": "medium"
+     "main": "Kelp forest",
+     "p": 0.023
     },
     {
-     "name": "Stream",
-     "tier": "medium"
+     "main": "Stream",
+     "p": 0.021
     },
     {
-     "name": "Bog",
-     "tier": "medium"
+     "main": "Bog",
+     "p": 0.018
     },
     {
-     "name": "Salt marsh",
-     "tier": "niche"
+     "main": "Salt marsh",
+     "p": 0.0018
     },
     {
-     "name": "Intertidal zone",
-     "tier": "niche"
+     "main": "Intertidal zone",
+     "p": 0.0016
     },
     {
-     "name": "Benthic zone",
-     "tier": "niche"
+     "main": "Benthic zone",
+     "p": 0.0014
     },
     {
-     "name": "Pelagic zone",
-     "tier": "niche"
+     "main": "Pelagic zone",
+     "p": 0.0012
     },
     {
-     "name": "Littoral zone",
-     "tier": "niche"
+     "main": "Littoral zone",
+     "p": 0.0011
     },
     {
-     "name": "Limnetic zone",
-     "tier": "niche"
+     "main": "Limnetic zone",
+     "p": 0.00092
     },
     {
-     "name": "Profundal zone",
-     "tier": "niche"
+     "main": "Profundal zone",
+     "p": 0.0008
     },
     {
-     "name": "Abyssal zone",
-     "tier": "niche"
+     "main": "Abyssal zone",
+     "p": 0.00069
     },
     {
-     "name": "Hydrothermal vent",
-     "tier": "niche"
+     "main": "Hydrothermal vent",
+     "p": 0.0006
     },
     {
-     "name": "Fen",
-     "tier": "niche"
+     "main": "Fen",
+     "p": 0.00052
     },
     {
-     "name": "Seagrass bed",
-     "tier": "niche"
+     "main": "Seagrass bed",
+     "p": 0.00046
     },
     {
-     "name": "Open ocean",
-     "tier": "niche"
+     "main": "Open ocean",
+     "p": 0.0004
     },
     {
-     "name": "Neritic zone",
-     "tier": "niche"
+     "main": "Neritic zone",
+     "p": 0.00035
     },
     {
-     "name": "Photic zone",
-     "tier": "niche"
+     "main": "Photic zone",
+     "p": 0.0003
     },
     {
-     "name": "Aphotic zone",
-     "tier": "niche"
+     "main": "Aphotic zone",
+     "p": 0.00026
     }
    ],
    "decoys": [
@@ -3588,116 +3588,116 @@
    "topic": "Human Population",
    "answers": [
     {
-     "name": "Birth rate",
-     "tier": "broad"
+     "main": "Birth rate",
+     "p": 0.19
     },
     {
-     "name": "Death rate",
-     "tier": "broad"
+     "main": "Death rate",
+     "p": 0.16
     },
     {
-     "name": "Population growth",
-     "tier": "broad"
+     "main": "Population growth",
+     "p": 0.14
     },
     {
-     "name": "Overpopulation",
-     "tier": "broad"
+     "main": "Overpopulation",
+     "p": 0.12
     },
     {
-     "name": "Total fertility rate",
-     "tier": "medium",
+     "main": "Total fertility rate",
      "aliases": [
       "fertility rate"
-     ]
+     ],
+     "p": 0.045
     },
     {
-     "name": "Replacement-level fertility",
-     "tier": "medium"
+     "main": "Replacement-level fertility",
+     "p": 0.04
     },
     {
-     "name": "Life expectancy",
-     "tier": "medium"
+     "main": "Life expectancy",
+     "p": 0.036
     },
     {
-     "name": "Infant mortality",
-     "tier": "medium"
+     "main": "Infant mortality",
+     "p": 0.032
     },
     {
-     "name": "Demographic transition",
-     "tier": "medium"
+     "main": "Demographic transition",
+     "p": 0.028
     },
     {
-     "name": "Age structure diagram",
-     "tier": "medium",
+     "main": "Age structure diagram",
      "aliases": [
       "population pyramid"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Rule of 70",
-     "tier": "medium"
+     "main": "Rule of 70",
+     "p": 0.022
     },
     {
-     "name": "Crude birth rate",
-     "tier": "niche"
+     "main": "Crude birth rate",
+     "p": 0.0023
     },
     {
-     "name": "Crude death rate",
-     "tier": "niche"
+     "main": "Crude death rate",
+     "p": 0.002
     },
     {
-     "name": "Doubling time",
-     "tier": "niche"
+     "main": "Doubling time",
+     "p": 0.0017
     },
     {
-     "name": "Zero population growth",
-     "tier": "niche"
+     "main": "Zero population growth",
+     "p": 0.0015
     },
     {
-     "name": "IPAT equation",
-     "tier": "niche",
+     "main": "IPAT equation",
      "aliases": [
       "IPAT"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Thomas Malthus",
-     "tier": "niche",
+     "main": "Thomas Malthus",
      "aliases": [
       "Malthus"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Carrying capacity",
-     "tier": "niche"
+     "main": "Carrying capacity",
+     "p": 0.00098
     },
     {
-     "name": "Ecological footprint",
-     "tier": "niche"
+     "main": "Ecological footprint",
+     "p": 0.00085
     },
     {
-     "name": "Pre-industrial stage",
-     "tier": "niche"
+     "main": "Pre-industrial stage",
+     "p": 0.00074
     },
     {
-     "name": "Transitional stage",
-     "tier": "niche"
+     "main": "Transitional stage",
+     "p": 0.00064
     },
     {
-     "name": "Industrial stage",
-     "tier": "niche"
+     "main": "Industrial stage",
+     "p": 0.00056
     },
     {
-     "name": "Post-industrial stage",
-     "tier": "niche"
+     "main": "Post-industrial stage",
+     "p": 0.00049
     },
     {
-     "name": "Net migration rate",
-     "tier": "niche"
+     "main": "Net migration rate",
+     "p": 0.00042
     },
     {
-     "name": "Dependency ratio",
-     "tier": "niche"
+     "main": "Dependency ratio",
+     "p": 0.00037
     }
    ],
    "decoys": [
@@ -3711,117 +3711,117 @@
    "topic": "Health",
    "answers": [
     {
-     "name": "Lead poisoning",
-     "tier": "broad",
+     "main": "Lead poisoning",
      "aliases": [
       "lead"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Air pollution",
-     "tier": "broad"
+     "main": "Air pollution",
+     "p": 0.15
     },
     {
-     "name": "Mercury",
-     "tier": "broad"
+     "main": "Mercury",
+     "p": 0.13
     },
     {
-     "name": "Asbestos",
-     "tier": "broad"
+     "main": "Asbestos",
+     "p": 0.11
     },
     {
-     "name": "Mosquitoes",
-     "tier": "broad"
+     "main": "Mosquitoes",
+     "p": 0.094
     },
     {
-     "name": "Malaria",
-     "tier": "medium"
+     "main": "Malaria",
+     "p": 0.041
     },
     {
-     "name": "Radon",
-     "tier": "medium"
+     "main": "Radon",
+     "p": 0.037
     },
     {
-     "name": "Smoking",
-     "tier": "medium",
+     "main": "Smoking",
      "aliases": [
       "tobacco smoke"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Pesticides",
-     "tier": "medium"
+     "main": "Pesticides",
+     "p": 0.029
     },
     {
-     "name": "Cholera",
-     "tier": "medium"
+     "main": "Cholera",
+     "p": 0.026
     },
     {
-     "name": "Lyme disease",
-     "tier": "medium"
+     "main": "Lyme disease",
+     "p": 0.023
     },
     {
-     "name": "Dysentery",
-     "tier": "niche"
+     "main": "Dysentery",
+     "p": 0.0021
     },
     {
-     "name": "West Nile virus",
-     "tier": "niche"
+     "main": "West Nile virus",
+     "p": 0.0018
     },
     {
-     "name": "Zika virus",
-     "tier": "niche"
+     "main": "Zika virus",
+     "p": 0.0016
     },
     {
-     "name": "Tuberculosis",
-     "tier": "niche"
+     "main": "Tuberculosis",
+     "p": 0.0014
     },
     {
-     "name": "Mesothelioma",
-     "tier": "niche"
+     "main": "Mesothelioma",
+     "p": 0.0012
     },
     {
-     "name": "Endocrine disruptors",
-     "tier": "niche"
+     "main": "Endocrine disruptors",
+     "p": 0.001
     },
     {
-     "name": "BPA",
-     "tier": "niche",
+     "main": "BPA",
      "aliases": [
       "bisphenol A"
-     ]
+     ],
+     "p": 0.00089
     },
     {
-     "name": "Phthalates",
-     "tier": "niche"
+     "main": "Phthalates",
+     "p": 0.00078
     },
     {
-     "name": "Sick building syndrome",
-     "tier": "niche"
+     "main": "Sick building syndrome",
+     "p": 0.00067
     },
     {
-     "name": "Schistosomiasis",
-     "tier": "niche"
+     "main": "Schistosomiasis",
+     "p": 0.00059
     },
     {
-     "name": "Dengue fever",
-     "tier": "niche"
+     "main": "Dengue fever",
+     "p": 0.00051
     },
     {
-     "name": "Arsenic",
-     "tier": "niche"
+     "main": "Arsenic",
+     "p": 0.00044
     },
     {
-     "name": "Carbon monoxide",
-     "tier": "niche"
+     "main": "Carbon monoxide",
+     "p": 0.00039
     },
     {
-     "name": "PCBs",
-     "tier": "niche"
+     "main": "PCBs",
+     "p": 0.00034
     },
     {
-     "name": "Black lung disease",
-     "tier": "niche"
+     "main": "Black lung disease",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -3835,113 +3835,113 @@
    "topic": "Health",
    "answers": [
     {
-     "name": "Toxin",
-     "tier": "broad"
+     "main": "Toxin",
+     "p": 0.19
     },
     {
-     "name": "Dose",
-     "tier": "broad"
+     "main": "Dose",
+     "p": 0.16
     },
     {
-     "name": "Exposure",
-     "tier": "broad"
+     "main": "Exposure",
+     "p": 0.14
     },
     {
-     "name": "Carcinogen",
-     "tier": "broad"
+     "main": "Carcinogen",
+     "p": 0.12
     },
     {
-     "name": "LD50",
-     "tier": "medium"
+     "main": "LD50",
+     "p": 0.045
     },
     {
-     "name": "Dose-response curve",
-     "tier": "medium"
+     "main": "Dose-response curve",
+     "p": 0.04
     },
     {
-     "name": "Bioaccumulation",
-     "tier": "medium"
+     "main": "Bioaccumulation",
+     "p": 0.036
     },
     {
-     "name": "Biomagnification",
-     "tier": "medium"
+     "main": "Biomagnification",
+     "p": 0.032
     },
     {
-     "name": "Mutagen",
-     "tier": "medium"
+     "main": "Mutagen",
+     "p": 0.028
     },
     {
-     "name": "Teratogen",
-     "tier": "medium"
+     "main": "Teratogen",
+     "p": 0.025
     },
     {
-     "name": "Parts per million",
-     "tier": "medium",
+     "main": "Parts per million",
      "aliases": [
       "ppm"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Threshold dose",
-     "tier": "niche"
+     "main": "Threshold dose",
+     "p": 0.0023
     },
     {
-     "name": "Synergism",
-     "tier": "niche"
+     "main": "Synergism",
+     "p": 0.002
     },
     {
-     "name": "Persistence",
-     "tier": "niche"
+     "main": "Persistence",
+     "p": 0.0017
     },
     {
-     "name": "Acute toxicity",
-     "tier": "niche"
+     "main": "Acute toxicity",
+     "p": 0.0015
     },
     {
-     "name": "Chronic toxicity",
-     "tier": "niche"
+     "main": "Chronic toxicity",
+     "p": 0.0013
     },
     {
-     "name": "ED50",
-     "tier": "niche"
+     "main": "ED50",
+     "p": 0.0011
     },
     {
-     "name": "Neurotoxin",
-     "tier": "niche"
+     "main": "Neurotoxin",
+     "p": 0.00098
     },
     {
-     "name": "Endocrine disruptor",
-     "tier": "niche"
+     "main": "Endocrine disruptor",
+     "p": 0.00085
     },
     {
-     "name": "Allergen",
-     "tier": "niche"
+     "main": "Allergen",
+     "p": 0.00074
     },
     {
-     "name": "Risk assessment",
-     "tier": "niche"
+     "main": "Risk assessment",
+     "p": 0.00064
     },
     {
-     "name": "Precautionary principle",
-     "tier": "niche"
+     "main": "Precautionary principle",
+     "p": 0.00056
     },
     {
-     "name": "Parts per billion",
-     "tier": "niche",
+     "main": "Parts per billion",
      "aliases": [
       "ppb"
-     ]
+     ],
+     "p": 0.00049
     },
     {
-     "name": "Half-life",
-     "tier": "niche"
+     "main": "Half-life",
+     "p": 0.00042
     },
     {
-     "name": "Persistent organic pollutant",
-     "tier": "niche",
+     "main": "Persistent organic pollutant",
      "aliases": [
       "POP"
-     ]
+     ],
+     "p": 0.00037
     }
    ],
    "decoys": [
@@ -3955,97 +3955,97 @@
    "topic": "Pollution",
    "answers": [
     {
-     "name": "Ozone layer",
-     "tier": "broad"
+     "main": "Ozone layer",
+     "p": 0.2
     },
     {
-     "name": "Ozone hole",
-     "tier": "broad"
+     "main": "Ozone hole",
+     "p": 0.17
     },
     {
-     "name": "CFCs",
-     "tier": "broad",
+     "main": "CFCs",
      "aliases": [
       "chlorofluorocarbons"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "UV radiation",
-     "tier": "broad",
+     "main": "UV radiation",
      "aliases": [
       "ultraviolet"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Montreal Protocol",
-     "tier": "medium"
+     "main": "Montreal Protocol",
+     "p": 0.048
     },
     {
-     "name": "Stratosphere",
-     "tier": "medium"
+     "main": "Stratosphere",
+     "p": 0.042
     },
     {
-     "name": "Aerosol cans",
-     "tier": "medium"
+     "main": "Aerosol cans",
+     "p": 0.038
     },
     {
-     "name": "Halons",
-     "tier": "medium"
+     "main": "Halons",
+     "p": 0.034
     },
     {
-     "name": "Antarctica",
-     "tier": "medium"
+     "main": "Antarctica",
+     "p": 0.03
     },
     {
-     "name": "UV-B",
-     "tier": "niche"
+     "main": "UV-B",
+     "p": 0.0024
     },
     {
-     "name": "UV-C",
-     "tier": "niche"
+     "main": "UV-C",
+     "p": 0.0021
     },
     {
-     "name": "Chlorine radical",
-     "tier": "niche",
+     "main": "Chlorine radical",
      "aliases": [
       "chlorine"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Bromine",
-     "tier": "niche"
+     "main": "Bromine",
+     "p": 0.0016
     },
     {
-     "name": "Methyl bromide",
-     "tier": "niche"
+     "main": "Methyl bromide",
+     "p": 0.0014
     },
     {
-     "name": "HCFCs",
-     "tier": "niche"
+     "main": "HCFCs",
+     "p": 0.0012
     },
     {
-     "name": "Carbon tetrachloride",
-     "tier": "niche"
+     "main": "Carbon tetrachloride",
+     "p": 0.001
     },
     {
-     "name": "Polar stratospheric clouds",
-     "tier": "niche"
+     "main": "Polar stratospheric clouds",
+     "p": 0.0009
     },
     {
-     "name": "Dobson unit",
-     "tier": "niche"
+     "main": "Dobson unit",
+     "p": 0.00078
     },
     {
-     "name": "Freon",
-     "tier": "niche"
+     "main": "Freon",
+     "p": 0.00068
     },
     {
-     "name": "Methyl chloroform",
-     "tier": "niche"
+     "main": "Methyl chloroform",
+     "p": 0.00059
     },
     {
-     "name": "Polar vortex",
-     "tier": "niche"
+     "main": "Polar vortex",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -4059,101 +4059,101 @@
    "topic": "Pollution",
    "answers": [
     {
-     "name": "Sulfur dioxide",
-     "tier": "broad",
+     "main": "Sulfur dioxide",
      "aliases": [
       "SO2"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Nitrogen oxides",
-     "tier": "broad",
+     "main": "Nitrogen oxides",
      "aliases": [
       "NOx"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Coal power plants",
-     "tier": "broad",
+     "main": "Coal power plants",
      "aliases": [
       "coal"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Car exhaust",
-     "tier": "broad"
+     "main": "Car exhaust",
+     "p": 0.12
     },
     {
-     "name": "Dead lakes",
-     "tier": "medium"
+     "main": "Dead lakes",
+     "p": 0.046
     },
     {
-     "name": "Damaged forests",
-     "tier": "medium"
+     "main": "Damaged forests",
+     "p": 0.041
     },
     {
-     "name": "Corroded buildings",
-     "tier": "medium"
+     "main": "Corroded buildings",
+     "p": 0.037
     },
     {
-     "name": "Sulfuric acid",
-     "tier": "medium"
+     "main": "Sulfuric acid",
+     "p": 0.033
     },
     {
-     "name": "Nitric acid",
-     "tier": "medium"
+     "main": "Nitric acid",
+     "p": 0.029
     },
     {
-     "name": "Low pH",
-     "tier": "medium"
+     "main": "Low pH",
+     "p": 0.026
     },
     {
-     "name": "Aluminum leaching",
-     "tier": "niche"
+     "main": "Aluminum leaching",
+     "p": 0.0023
     },
     {
-     "name": "Calcium depletion",
-     "tier": "niche"
+     "main": "Calcium depletion",
+     "p": 0.002
     },
     {
-     "name": "Limestone buffering",
-     "tier": "niche"
+     "main": "Limestone buffering",
+     "p": 0.0018
     },
     {
-     "name": "Liming lakes",
-     "tier": "niche"
+     "main": "Liming lakes",
+     "p": 0.0015
     },
     {
-     "name": "Scrubbers",
-     "tier": "niche"
+     "main": "Scrubbers",
+     "p": 0.0013
     },
     {
-     "name": "Acid deposition",
-     "tier": "niche"
+     "main": "Acid deposition",
+     "p": 0.0012
     },
     {
-     "name": "Dry deposition",
-     "tier": "niche"
+     "main": "Dry deposition",
+     "p": 0.001
     },
     {
-     "name": "Wet deposition",
-     "tier": "niche"
+     "main": "Wet deposition",
+     "p": 0.00087
     },
     {
-     "name": "Catalytic converter",
-     "tier": "niche"
+     "main": "Catalytic converter",
+     "p": 0.00076
     },
     {
-     "name": "Cap-and-trade",
-     "tier": "niche"
+     "main": "Cap-and-trade",
+     "p": 0.00066
     },
     {
-     "name": "Statue erosion",
-     "tier": "niche"
+     "main": "Statue erosion",
+     "p": 0.00057
     },
     {
-     "name": "Mobilized heavy metals",
-     "tier": "niche"
+     "main": "Mobilized heavy metals",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -4167,98 +4167,98 @@
    "topic": "Ecosystems",
    "answers": [
     {
-     "name": "Overfishing",
-     "tier": "broad"
+     "main": "Overfishing",
+     "p": 0.19
     },
     {
-     "name": "Bycatch",
-     "tier": "broad"
+     "main": "Bycatch",
+     "p": 0.17
     },
     {
-     "name": "Fish farming",
-     "tier": "broad",
+     "main": "Fish farming",
      "aliases": [
       "aquaculture"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Trawling",
-     "tier": "broad"
+     "main": "Trawling",
+     "p": 0.12
     },
     {
-     "name": "Bottom trawling",
-     "tier": "medium"
+     "main": "Bottom trawling",
+     "p": 0.046
     },
     {
-     "name": "Longline fishing",
-     "tier": "medium"
+     "main": "Longline fishing",
+     "p": 0.041
     },
     {
-     "name": "Drift nets",
-     "tier": "medium"
+     "main": "Drift nets",
+     "p": 0.037
     },
     {
-     "name": "Purse seine",
-     "tier": "medium"
+     "main": "Purse seine",
+     "p": 0.033
     },
     {
-     "name": "Fishery collapse",
-     "tier": "medium"
+     "main": "Fishery collapse",
+     "p": 0.029
     },
     {
-     "name": "Dynamite fishing",
-     "tier": "medium"
+     "main": "Dynamite fishing",
+     "p": 0.026
     },
     {
-     "name": "Ghost nets",
-     "tier": "niche"
+     "main": "Ghost nets",
+     "p": 0.0023
     },
     {
-     "name": "Tragedy of the commons",
-     "tier": "niche"
+     "main": "Tragedy of the commons",
+     "p": 0.002
     },
     {
-     "name": "Maximum sustainable yield",
-     "tier": "niche"
+     "main": "Maximum sustainable yield",
+     "p": 0.0018
     },
     {
-     "name": "Fishing down the food web",
-     "tier": "niche"
+     "main": "Fishing down the food web",
+     "p": 0.0015
     },
     {
-     "name": "Exclusive economic zone",
-     "tier": "niche",
+     "main": "Exclusive economic zone",
      "aliases": [
       "EEZ"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Catch shares",
-     "tier": "niche"
+     "main": "Catch shares",
+     "p": 0.0012
     },
     {
-     "name": "Gill nets",
-     "tier": "niche"
+     "main": "Gill nets",
+     "p": 0.001
     },
     {
-     "name": "Cyanide fishing",
-     "tier": "niche"
+     "main": "Cyanide fishing",
+     "p": 0.00087
     },
     {
-     "name": "Shark finning",
-     "tier": "niche"
+     "main": "Shark finning",
+     "p": 0.00076
     },
     {
-     "name": "Grand Banks cod collapse",
-     "tier": "niche"
+     "main": "Grand Banks cod collapse",
+     "p": 0.00066
     },
     {
-     "name": "Pole and line fishing",
-     "tier": "niche"
+     "main": "Pole and line fishing",
+     "p": 0.00057
     },
     {
-     "name": "Marine Stewardship Council",
-     "tier": "niche"
+     "main": "Marine Stewardship Council",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -4272,95 +4272,95 @@
    "topic": "Policy",
    "answers": [
     {
-     "name": "Carbon tax",
-     "tier": "broad"
+     "main": "Carbon tax",
+     "p": 0.2
     },
     {
-     "name": "Recycling programs",
-     "tier": "broad"
+     "main": "Recycling programs",
+     "p": 0.17
     },
     {
-     "name": "Regulations",
-     "tier": "broad"
+     "main": "Regulations",
+     "p": 0.15
     },
     {
-     "name": "Subsidies",
-     "tier": "broad"
+     "main": "Subsidies",
+     "p": 0.13
     },
     {
-     "name": "Cap and trade",
-     "tier": "medium"
+     "main": "Cap and trade",
+     "p": 0.048
     },
     {
-     "name": "Tradable permits",
-     "tier": "medium"
+     "main": "Tradable permits",
+     "p": 0.042
     },
     {
-     "name": "Green taxes",
-     "tier": "medium"
+     "main": "Green taxes",
+     "p": 0.038
     },
     {
-     "name": "Environmental impact statement",
-     "tier": "medium"
+     "main": "Environmental impact statement",
+     "p": 0.034
     },
     {
-     "name": "Externalities",
-     "tier": "medium"
+     "main": "Externalities",
+     "p": 0.03
     },
     {
-     "name": "Pigouvian tax",
-     "tier": "niche"
+     "main": "Pigouvian tax",
+     "p": 0.0024
     },
     {
-     "name": "Polluter pays principle",
-     "tier": "niche"
+     "main": "Polluter pays principle",
+     "p": 0.0021
     },
     {
-     "name": "Command and control",
-     "tier": "niche"
+     "main": "Command and control",
+     "p": 0.0018
     },
     {
-     "name": "Market-based approach",
-     "tier": "niche"
+     "main": "Market-based approach",
+     "p": 0.0016
     },
     {
-     "name": "Triple bottom line",
-     "tier": "niche"
+     "main": "Triple bottom line",
+     "p": 0.0014
     },
     {
-     "name": "Natural capital",
-     "tier": "niche"
+     "main": "Natural capital",
+     "p": 0.0012
     },
     {
-     "name": "Full-cost pricing",
-     "tier": "niche"
+     "main": "Full-cost pricing",
+     "p": 0.001
     },
     {
-     "name": "Ecosystem valuation",
-     "tier": "niche"
+     "main": "Ecosystem valuation",
+     "p": 0.0009
     },
     {
-     "name": "Tragedy of the commons",
-     "tier": "niche"
+     "main": "Tragedy of the commons",
+     "p": 0.00078
     },
     {
-     "name": "Sustainable development goals",
-     "tier": "niche",
+     "main": "Sustainable development goals",
      "aliases": [
       "SDGs"
-     ]
+     ],
+     "p": 0.00068
     },
     {
-     "name": "Environmental justice",
-     "tier": "niche"
+     "main": "Environmental justice",
+     "p": 0.00059
     },
     {
-     "name": "Carbon offsets",
-     "tier": "niche"
+     "main": "Carbon offsets",
+     "p": 0.00052
     },
     {
-     "name": "Feed-in tariff",
-     "tier": "niche"
+     "main": "Feed-in tariff",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -4374,101 +4374,101 @@
    "topic": "History",
    "answers": [
     {
-     "name": "Chernobyl",
-     "tier": "broad"
+     "main": "Chernobyl",
+     "p": 0.2
     },
     {
-     "name": "Deepwater Horizon",
-     "tier": "broad",
+     "main": "Deepwater Horizon",
      "aliases": [
       "BP oil spill"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Exxon Valdez",
-     "tier": "broad"
+     "main": "Exxon Valdez",
+     "p": 0.15
     },
     {
-     "name": "Dust Bowl",
-     "tier": "broad"
+     "main": "Dust Bowl",
+     "p": 0.13
     },
     {
-     "name": "Fukushima",
-     "tier": "medium"
+     "main": "Fukushima",
+     "p": 0.048
     },
     {
-     "name": "Love Canal",
-     "tier": "medium"
+     "main": "Love Canal",
+     "p": 0.042
     },
     {
-     "name": "Three Mile Island",
-     "tier": "medium"
+     "main": "Three Mile Island",
+     "p": 0.038
     },
     {
-     "name": "Flint water crisis",
-     "tier": "medium"
+     "main": "Flint water crisis",
+     "p": 0.034
     },
     {
-     "name": "Bhopal disaster",
-     "tier": "medium",
+     "main": "Bhopal disaster",
      "aliases": [
       "Bhopal"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Minamata disease",
-     "tier": "niche",
+     "main": "Minamata disease",
      "aliases": [
       "Minamata"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Cuyahoga River fire",
-     "tier": "niche"
+     "main": "Cuyahoga River fire",
+     "p": 0.0021
     },
     {
-     "name": "Great Smog of London",
-     "tier": "niche"
+     "main": "Great Smog of London",
+     "p": 0.0018
     },
     {
-     "name": "Aral Sea",
-     "tier": "niche"
+     "main": "Aral Sea",
+     "p": 0.0016
     },
     {
-     "name": "Donora smog",
-     "tier": "niche"
+     "main": "Donora smog",
+     "p": 0.0014
     },
     {
-     "name": "Times Beach",
-     "tier": "niche"
+     "main": "Times Beach",
+     "p": 0.0012
     },
     {
-     "name": "Seveso disaster",
-     "tier": "niche"
+     "main": "Seveso disaster",
+     "p": 0.001
     },
     {
-     "name": "Kuwaiti oil fires",
-     "tier": "niche"
+     "main": "Kuwaiti oil fires",
+     "p": 0.0009
     },
     {
-     "name": "Lake Nyos",
-     "tier": "niche"
+     "main": "Lake Nyos",
+     "p": 0.00078
     },
     {
-     "name": "Centralia mine fire",
-     "tier": "niche"
+     "main": "Centralia mine fire",
+     "p": 0.00068
     },
     {
-     "name": "Kingston coal ash spill",
-     "tier": "niche"
+     "main": "Kingston coal ash spill",
+     "p": 0.00059
     },
     {
-     "name": "East Palestine derailment",
-     "tier": "niche"
+     "main": "East Palestine derailment",
+     "p": 0.00052
     },
     {
-     "name": "Dead Sea shrinking",
-     "tier": "niche"
+     "main": "Dead Sea shrinking",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -4482,135 +4482,135 @@
    "topic": "History",
    "answers": [
     {
-     "name": "Rachel Carson",
-     "tier": "broad",
+     "main": "Rachel Carson",
      "aliases": [
       "Carson"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "John Muir",
-     "tier": "broad",
+     "main": "John Muir",
      "aliases": [
       "Muir"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Greta Thunberg",
-     "tier": "broad",
+     "main": "Greta Thunberg",
      "aliases": [
       "Thunberg"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Al Gore",
-     "tier": "broad"
+     "main": "Al Gore",
+     "p": 0.12
     },
     {
-     "name": "Aldo Leopold",
-     "tier": "medium",
+     "main": "Aldo Leopold",
      "aliases": [
       "Leopold"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Henry David Thoreau",
-     "tier": "medium",
+     "main": "Henry David Thoreau",
      "aliases": [
       "Thoreau"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Jane Goodall",
-     "tier": "medium",
+     "main": "Jane Goodall",
      "aliases": [
       "Goodall"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Wangari Maathai",
-     "tier": "medium",
+     "main": "Wangari Maathai",
      "aliases": [
       "Maathai"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Theodore Roosevelt",
-     "tier": "medium"
+     "main": "Theodore Roosevelt",
+     "p": 0.029
     },
     {
-     "name": "Gifford Pinchot",
-     "tier": "medium",
+     "main": "Gifford Pinchot",
      "aliases": [
       "Pinchot"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Garrett Hardin",
-     "tier": "niche",
+     "main": "Garrett Hardin",
      "aliases": [
       "Hardin"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Paul Ehrlich",
-     "tier": "niche",
+     "main": "Paul Ehrlich",
      "aliases": [
       "Ehrlich"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Edward O. Wilson",
-     "tier": "niche",
+     "main": "Edward O. Wilson",
      "aliases": [
       "E.O. Wilson"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Ansel Adams",
-     "tier": "niche"
+     "main": "Ansel Adams",
+     "p": 0.0015
     },
     {
-     "name": "Thomas Malthus",
-     "tier": "niche"
+     "main": "Thomas Malthus",
+     "p": 0.0013
     },
     {
-     "name": "Gaylord Nelson",
-     "tier": "niche"
+     "main": "Gaylord Nelson",
+     "p": 0.0012
     },
     {
-     "name": "David Attenborough",
-     "tier": "niche",
+     "main": "David Attenborough",
      "aliases": [
       "Attenborough"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Jacques Cousteau",
-     "tier": "niche",
+     "main": "Jacques Cousteau",
      "aliases": [
       "Cousteau"
-     ]
+     ],
+     "p": 0.00087
     },
     {
-     "name": "Chico Mendes",
-     "tier": "niche"
+     "main": "Chico Mendes",
+     "p": 0.00076
     },
     {
-     "name": "Lois Gibbs",
-     "tier": "niche"
+     "main": "Lois Gibbs",
+     "p": 0.00066
     },
     {
-     "name": "Sylvia Earle",
-     "tier": "niche"
+     "main": "Sylvia Earle",
+     "p": 0.00057
     },
     {
-     "name": "Dian Fossey",
-     "tier": "niche"
+     "main": "Dian Fossey",
+     "p": 0.0005
     },
     {
-     "name": "Ken Saro-Wiwa",
-     "tier": "niche"
+     "main": "Ken Saro-Wiwa",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -4624,86 +4624,86 @@
    "topic": "Energy Resources",
    "answers": [
     {
-     "name": "Watt",
-     "tier": "broad"
+     "main": "Watt",
+     "p": 0.2
     },
     {
-     "name": "Kilowatt-hour",
-     "tier": "broad",
+     "main": "Kilowatt-hour",
      "aliases": [
       "kWh"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Joule",
-     "tier": "broad"
+     "main": "Joule",
+     "p": 0.15
     },
     {
-     "name": "Calorie",
-     "tier": "broad"
+     "main": "Calorie",
+     "p": 0.13
     },
     {
-     "name": "Kilowatt",
-     "tier": "medium"
+     "main": "Kilowatt",
+     "p": 0.048
     },
     {
-     "name": "Megawatt",
-     "tier": "medium"
+     "main": "Megawatt",
+     "p": 0.043
     },
     {
-     "name": "BTU",
-     "tier": "medium",
+     "main": "BTU",
      "aliases": [
       "British thermal unit"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Horsepower",
-     "tier": "medium"
+     "main": "Horsepower",
+     "p": 0.034
     },
     {
-     "name": "Gigawatt",
-     "tier": "medium"
+     "main": "Gigawatt",
+     "p": 0.03
     },
     {
-     "name": "Therm",
-     "tier": "niche"
+     "main": "Therm",
+     "p": 0.0024
     },
     {
-     "name": "Quad",
-     "tier": "niche"
+     "main": "Quad",
+     "p": 0.0021
     },
     {
-     "name": "Terawatt-hour",
-     "tier": "niche"
+     "main": "Terawatt-hour",
+     "p": 0.0018
     },
     {
-     "name": "Erg",
-     "tier": "niche"
+     "main": "Erg",
+     "p": 0.0016
     },
     {
-     "name": "Electron volt",
-     "tier": "niche"
+     "main": "Electron volt",
+     "p": 0.0014
     },
     {
-     "name": "Barrel of oil equivalent",
-     "tier": "niche"
+     "main": "Barrel of oil equivalent",
+     "p": 0.0012
     },
     {
-     "name": "Ton of coal equivalent",
-     "tier": "niche"
+     "main": "Ton of coal equivalent",
+     "p": 0.001
     },
     {
-     "name": "Foot-pound",
-     "tier": "niche"
+     "main": "Foot-pound",
+     "p": 0.0009
     },
     {
-     "name": "Megajoule",
-     "tier": "niche"
+     "main": "Megajoule",
+     "p": 0.00078
     },
     {
-     "name": "Kilocalorie",
-     "tier": "niche"
+     "main": "Kilocalorie",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -4718,96 +4718,96 @@
    "topic": "Land and Soil",
    "answers": [
     {
-     "name": "Pollution",
-     "tier": "broad"
+     "main": "Pollution",
+     "p": 0.17
     },
     {
-     "name": "Traffic",
-     "tier": "broad"
+     "main": "Traffic",
+     "p": 0.15
     },
     {
-     "name": "Concrete",
-     "tier": "broad"
+     "main": "Concrete",
+     "p": 0.13
     },
     {
-     "name": "Skyscrapers",
-     "tier": "broad"
+     "main": "Skyscrapers",
+     "p": 0.11
     },
     {
-     "name": "Parks",
-     "tier": "broad"
+     "main": "Parks",
+     "p": 0.094
     },
     {
-     "name": "Urban heat island",
-     "tier": "medium"
+     "main": "Urban heat island",
+     "p": 0.041
     },
     {
-     "name": "Impervious surfaces",
-     "tier": "medium"
+     "main": "Impervious surfaces",
+     "p": 0.037
     },
     {
-     "name": "Urban sprawl",
-     "tier": "medium"
+     "main": "Urban sprawl",
+     "p": 0.033
     },
     {
-     "name": "Public transportation",
-     "tier": "medium"
+     "main": "Public transportation",
+     "p": 0.029
     },
     {
-     "name": "Green space",
-     "tier": "medium"
+     "main": "Green space",
+     "p": 0.026
     },
     {
-     "name": "Stormwater runoff",
-     "tier": "medium"
+     "main": "Stormwater runoff",
+     "p": 0.023
     },
     {
-     "name": "Smart growth",
-     "tier": "niche"
+     "main": "Smart growth",
+     "p": 0.0021
     },
     {
-     "name": "Light pollution",
-     "tier": "niche"
+     "main": "Light pollution",
+     "p": 0.0018
     },
     {
-     "name": "Green roof",
-     "tier": "niche"
+     "main": "Green roof",
+     "p": 0.0016
     },
     {
-     "name": "Brownfield",
-     "tier": "niche"
+     "main": "Brownfield",
+     "p": 0.0014
     },
     {
-     "name": "Infill development",
-     "tier": "niche"
+     "main": "Infill development",
+     "p": 0.0012
     },
     {
-     "name": "Mixed-use zoning",
-     "tier": "niche"
+     "main": "Mixed-use zoning",
+     "p": 0.001
     },
     {
-     "name": "Bioswale",
-     "tier": "niche"
+     "main": "Bioswale",
+     "p": 0.00089
     },
     {
-     "name": "Rain garden",
-     "tier": "niche"
+     "main": "Rain garden",
+     "p": 0.00078
     },
     {
-     "name": "Urban growth boundary",
-     "tier": "niche"
+     "main": "Urban growth boundary",
+     "p": 0.00068
     },
     {
-     "name": "Transit-oriented development",
-     "tier": "niche"
+     "main": "Transit-oriented development",
+     "p": 0.00059
     },
     {
-     "name": "Permeable pavement",
-     "tier": "niche"
+     "main": "Permeable pavement",
+     "p": 0.00051
     },
     {
-     "name": "Combined sewer overflow",
-     "tier": "niche"
+     "main": "Combined sewer overflow",
+     "p": 0.00044
     }
    ],
    "decoys": [
@@ -4821,91 +4821,91 @@
    "topic": "Earth Systems",
    "answers": [
     {
-     "name": "Atmosphere",
-     "tier": "broad"
+     "main": "Atmosphere",
+     "p": 0.18
     },
     {
-     "name": "Ocean",
-     "tier": "broad",
+     "main": "Ocean",
      "aliases": [
       "oceans"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Plants",
-     "tier": "broad"
+     "main": "Plants",
+     "p": 0.13
     },
     {
-     "name": "Fossil fuels",
-     "tier": "broad"
+     "main": "Fossil fuels",
+     "p": 0.11
     },
     {
-     "name": "Soil",
-     "tier": "broad"
+     "main": "Soil",
+     "p": 0.096
     },
     {
-     "name": "Forests",
-     "tier": "medium"
+     "main": "Forests",
+     "p": 0.042
     },
     {
-     "name": "Limestone",
-     "tier": "medium"
+     "main": "Limestone",
+     "p": 0.038
     },
     {
-     "name": "Sediments",
-     "tier": "medium"
+     "main": "Sediments",
+     "p": 0.034
     },
     {
-     "name": "Animals",
-     "tier": "medium"
+     "main": "Animals",
+     "p": 0.03
     },
     {
-     "name": "Permafrost",
-     "tier": "medium"
+     "main": "Permafrost",
+     "p": 0.027
     },
     {
-     "name": "Carbonate rocks",
-     "tier": "niche"
+     "main": "Carbonate rocks",
+     "p": 0.0021
     },
     {
-     "name": "Marine sediments",
-     "tier": "niche"
+     "main": "Marine sediments",
+     "p": 0.0018
     },
     {
-     "name": "Peat bogs",
-     "tier": "niche"
+     "main": "Peat bogs",
+     "p": 0.0016
     },
     {
-     "name": "Deep ocean",
-     "tier": "niche"
+     "main": "Deep ocean",
+     "p": 0.0014
     },
     {
-     "name": "Phytoplankton",
-     "tier": "niche"
+     "main": "Phytoplankton",
+     "p": 0.0012
     },
     {
-     "name": "Shells",
-     "tier": "niche"
+     "main": "Shells",
+     "p": 0.0011
     },
     {
-     "name": "Coral",
-     "tier": "niche"
+     "main": "Coral",
+     "p": 0.00092
     },
     {
-     "name": "Methane hydrates",
-     "tier": "niche"
+     "main": "Methane hydrates",
+     "p": 0.0008
     },
     {
-     "name": "Biomass",
-     "tier": "niche"
+     "main": "Biomass",
+     "p": 0.00069
     },
     {
-     "name": "Detritus",
-     "tier": "niche"
+     "main": "Detritus",
+     "p": 0.0006
     },
     {
-     "name": "Lithosphere",
-     "tier": "niche"
+     "main": "Lithosphere",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -4919,103 +4919,103 @@
    "topic": "Earth Systems",
    "answers": [
     {
-     "name": "Nitrogen fixation",
-     "tier": "broad"
+     "main": "Nitrogen fixation",
+     "p": 0.19
     },
     {
-     "name": "Fertilizer",
-     "tier": "broad"
+     "main": "Fertilizer",
+     "p": 0.16
     },
     {
-     "name": "Bacteria",
-     "tier": "broad"
+     "main": "Bacteria",
+     "p": 0.14
     },
     {
-     "name": "Nitrogen gas",
-     "tier": "broad",
+     "main": "Nitrogen gas",
      "aliases": [
       "N2"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Nitrification",
-     "tier": "medium"
+     "main": "Nitrification",
+     "p": 0.045
     },
     {
-     "name": "Denitrification",
-     "tier": "medium"
+     "main": "Denitrification",
+     "p": 0.04
     },
     {
-     "name": "Ammonia",
-     "tier": "medium"
+     "main": "Ammonia",
+     "p": 0.036
     },
     {
-     "name": "Nitrate",
-     "tier": "medium"
+     "main": "Nitrate",
+     "p": 0.032
     },
     {
-     "name": "Ammonification",
-     "tier": "medium"
+     "main": "Ammonification",
+     "p": 0.028
     },
     {
-     "name": "Phosphate",
-     "tier": "medium"
+     "main": "Phosphate",
+     "p": 0.025
     },
     {
-     "name": "Rocks",
-     "tier": "medium"
+     "main": "Rocks",
+     "p": 0.022
     },
     {
-     "name": "Assimilation",
-     "tier": "niche"
+     "main": "Assimilation",
+     "p": 0.0023
     },
     {
-     "name": "Rhizobium",
-     "tier": "niche"
+     "main": "Rhizobium",
+     "p": 0.002
     },
     {
-     "name": "Root nodules",
-     "tier": "niche"
+     "main": "Root nodules",
+     "p": 0.0017
     },
     {
-     "name": "Nitrite",
-     "tier": "niche"
+     "main": "Nitrite",
+     "p": 0.0015
     },
     {
-     "name": "Lightning",
-     "tier": "niche"
+     "main": "Lightning",
+     "p": 0.0013
     },
     {
-     "name": "Haber-Bosch process",
-     "tier": "niche"
+     "main": "Haber-Bosch process",
+     "p": 0.0011
     },
     {
-     "name": "Weathering",
-     "tier": "niche"
+     "main": "Weathering",
+     "p": 0.00098
     },
     {
-     "name": "Guano",
-     "tier": "niche"
+     "main": "Guano",
+     "p": 0.00085
     },
     {
-     "name": "Sedimentation",
-     "tier": "niche"
+     "main": "Sedimentation",
+     "p": 0.00074
     },
     {
-     "name": "Legumes",
-     "tier": "niche"
+     "main": "Legumes",
+     "p": 0.00064
     },
     {
-     "name": "Ammonium",
-     "tier": "niche"
+     "main": "Ammonium",
+     "p": 0.00056
     },
     {
-     "name": "Nitrosomonas",
-     "tier": "niche"
+     "main": "Nitrosomonas",
+     "p": 0.00049
     },
     {
-     "name": "Eutrophication",
-     "tier": "niche"
+     "main": "Eutrophication",
+     "p": 0.00042
     }
    ],
    "decoys": [
@@ -5029,98 +5029,98 @@
    "topic": "Biodiversity",
    "answers": [
     {
-     "name": "Frogs",
-     "tier": "broad",
+     "main": "Frogs",
      "aliases": [
       "frog"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Lichen",
-     "tier": "broad",
+     "main": "Lichen",
      "aliases": [
       "lichens"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Biodiversity",
-     "tier": "broad"
+     "main": "Biodiversity",
+     "p": 0.14
     },
     {
-     "name": "Clean water",
-     "tier": "broad"
+     "main": "Clean water",
+     "p": 0.12
     },
     {
-     "name": "Mayflies",
-     "tier": "medium"
+     "main": "Mayflies",
+     "p": 0.046
     },
     {
-     "name": "Stoneflies",
-     "tier": "medium"
+     "main": "Stoneflies",
+     "p": 0.041
     },
     {
-     "name": "Caddisflies",
-     "tier": "medium"
+     "main": "Caddisflies",
+     "p": 0.037
     },
     {
-     "name": "Trout",
-     "tier": "medium"
+     "main": "Trout",
+     "p": 0.033
     },
     {
-     "name": "Amphibians",
-     "tier": "medium"
+     "main": "Amphibians",
+     "p": 0.029
     },
     {
-     "name": "Salamanders",
-     "tier": "medium"
+     "main": "Salamanders",
+     "p": 0.026
     },
     {
-     "name": "Freshwater mussels",
-     "tier": "niche"
+     "main": "Freshwater mussels",
+     "p": 0.0023
     },
     {
-     "name": "Spotted owl",
-     "tier": "niche"
+     "main": "Spotted owl",
+     "p": 0.002
     },
     {
-     "name": "Bull trout",
-     "tier": "niche"
+     "main": "Bull trout",
+     "p": 0.0018
     },
     {
-     "name": "Macroinvertebrates",
-     "tier": "niche"
+     "main": "Macroinvertebrates",
+     "p": 0.0015
     },
     {
-     "name": "Species richness",
-     "tier": "niche"
+     "main": "Species richness",
+     "p": 0.0013
     },
     {
-     "name": "Species evenness",
-     "tier": "niche"
+     "main": "Species evenness",
+     "p": 0.0012
     },
     {
-     "name": "Shannon diversity index",
-     "tier": "niche"
+     "main": "Shannon diversity index",
+     "p": 0.001
     },
     {
-     "name": "Keystone species",
-     "tier": "niche"
+     "main": "Keystone species",
+     "p": 0.00087
     },
     {
-     "name": "Coral health",
-     "tier": "niche"
+     "main": "Coral health",
+     "p": 0.00076
     },
     {
-     "name": "Eelgrass",
-     "tier": "niche"
+     "main": "Eelgrass",
+     "p": 0.00066
     },
     {
-     "name": "Peregrine falcon",
-     "tier": "niche"
+     "main": "Peregrine falcon",
+     "p": 0.00057
     },
     {
-     "name": "River otter",
-     "tier": "niche"
+     "main": "River otter",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -5134,92 +5134,92 @@
    "topic": "Science Practices",
    "answers": [
     {
-     "name": "Hypothesis",
-     "tier": "broad"
+     "main": "Hypothesis",
+     "p": 0.2
     },
     {
-     "name": "Observation",
-     "tier": "broad"
+     "main": "Observation",
+     "p": 0.17
     },
     {
-     "name": "Experiment",
-     "tier": "broad"
+     "main": "Experiment",
+     "p": 0.15
     },
     {
-     "name": "Data",
-     "tier": "broad"
+     "main": "Data",
+     "p": 0.13
     },
     {
-     "name": "Control group",
-     "tier": "medium"
+     "main": "Control group",
+     "p": 0.048
     },
     {
-     "name": "Independent variable",
-     "tier": "medium"
+     "main": "Independent variable",
+     "p": 0.042
     },
     {
-     "name": "Dependent variable",
-     "tier": "medium"
+     "main": "Dependent variable",
+     "p": 0.038
     },
     {
-     "name": "Sample size",
-     "tier": "medium"
+     "main": "Sample size",
+     "p": 0.034
     },
     {
-     "name": "Field study",
-     "tier": "medium"
+     "main": "Field study",
+     "p": 0.03
     },
     {
-     "name": "Quadrat sampling",
-     "tier": "niche"
+     "main": "Quadrat sampling",
+     "p": 0.0024
     },
     {
-     "name": "Transect",
-     "tier": "niche"
+     "main": "Transect",
+     "p": 0.0021
     },
     {
-     "name": "Mark and recapture",
-     "tier": "niche"
+     "main": "Mark and recapture",
+     "p": 0.0018
     },
     {
-     "name": "Natural experiment",
-     "tier": "niche"
+     "main": "Natural experiment",
+     "p": 0.0016
     },
     {
-     "name": "Replication",
-     "tier": "niche"
+     "main": "Replication",
+     "p": 0.0014
     },
     {
-     "name": "Peer review",
-     "tier": "niche"
+     "main": "Peer review",
+     "p": 0.0012
     },
     {
-     "name": "Remote sensing",
-     "tier": "niche"
+     "main": "Remote sensing",
+     "p": 0.001
     },
     {
-     "name": "GIS",
-     "tier": "niche"
+     "main": "GIS",
+     "p": 0.0009
     },
     {
-     "name": "Uncertainty",
-     "tier": "niche"
+     "main": "Uncertainty",
+     "p": 0.00078
     },
     {
-     "name": "Correlation",
-     "tier": "niche"
+     "main": "Correlation",
+     "p": 0.00068
     },
     {
-     "name": "Model",
-     "tier": "niche"
+     "main": "Model",
+     "p": 0.00059
     },
     {
-     "name": "Bias",
-     "tier": "niche"
+     "main": "Bias",
+     "p": 0.00052
     },
     {
-     "name": "Baseline data",
-     "tier": "niche"
+     "main": "Baseline data",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -5233,88 +5233,88 @@
    "topic": "Earth Systems",
    "answers": [
     {
-     "name": "Gulf Stream",
-     "tier": "broad"
+     "main": "Gulf Stream",
+     "p": 0.2
     },
     {
-     "name": "Tides",
-     "tier": "broad"
+     "main": "Tides",
+     "p": 0.17
     },
     {
-     "name": "Waves",
-     "tier": "broad"
+     "main": "Waves",
+     "p": 0.15
     },
     {
-     "name": "Coral reef",
-     "tier": "broad"
+     "main": "Coral reef",
+     "p": 0.13
     },
     {
-     "name": "Upwelling",
-     "tier": "medium"
+     "main": "Upwelling",
+     "p": 0.048
     },
     {
-     "name": "El Niño",
-     "tier": "medium"
+     "main": "El Niño",
+     "p": 0.042
     },
     {
-     "name": "Gyre",
-     "tier": "medium"
+     "main": "Gyre",
+     "p": 0.038
     },
     {
-     "name": "Continental shelf",
-     "tier": "medium"
+     "main": "Continental shelf",
+     "p": 0.034
     },
     {
-     "name": "Thermohaline circulation",
-     "tier": "medium"
+     "main": "Thermohaline circulation",
+     "p": 0.03
     },
     {
-     "name": "Kuroshio Current",
-     "tier": "niche"
+     "main": "Kuroshio Current",
+     "p": 0.0024
     },
     {
-     "name": "California Current",
-     "tier": "niche"
+     "main": "California Current",
+     "p": 0.0021
     },
     {
-     "name": "Humboldt Current",
-     "tier": "niche"
+     "main": "Humboldt Current",
+     "p": 0.0018
     },
     {
-     "name": "Labrador Current",
-     "tier": "niche"
+     "main": "Labrador Current",
+     "p": 0.0016
     },
     {
-     "name": "North Atlantic Drift",
-     "tier": "niche"
+     "main": "North Atlantic Drift",
+     "p": 0.0014
     },
     {
-     "name": "Antarctic Circumpolar Current",
-     "tier": "niche"
+     "main": "Antarctic Circumpolar Current",
+     "p": 0.0012
     },
     {
-     "name": "Ekman transport",
-     "tier": "niche"
+     "main": "Ekman transport",
+     "p": 0.001
     },
     {
-     "name": "Mariana Trench",
-     "tier": "niche"
+     "main": "Mariana Trench",
+     "p": 0.0009
     },
     {
-     "name": "Abyssal plain",
-     "tier": "niche"
+     "main": "Abyssal plain",
+     "p": 0.00078
     },
     {
-     "name": "Downwelling",
-     "tier": "niche"
+     "main": "Downwelling",
+     "p": 0.00068
     },
     {
-     "name": "Great Ocean Conveyor Belt",
-     "tier": "niche"
+     "main": "Great Ocean Conveyor Belt",
+     "p": 0.00059
     },
     {
-     "name": "Benguela Current",
-     "tier": "niche"
+     "main": "Benguela Current",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -5328,116 +5328,116 @@
    "topic": "Waste",
    "answers": [
     {
-     "name": "Aluminum cans",
-     "tier": "broad",
+     "main": "Aluminum cans",
      "aliases": [
       "aluminum"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Paper",
-     "tier": "broad"
+     "main": "Paper",
+     "p": 0.15
     },
     {
-     "name": "Plastic bottles",
-     "tier": "broad"
+     "main": "Plastic bottles",
+     "p": 0.13
     },
     {
-     "name": "Glass",
-     "tier": "broad"
+     "main": "Glass",
+     "p": 0.11
     },
     {
-     "name": "Cardboard",
-     "tier": "broad"
+     "main": "Cardboard",
+     "p": 0.094
     },
     {
-     "name": "Steel cans",
-     "tier": "medium",
+     "main": "Steel cans",
      "aliases": [
       "steel"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Newspaper",
-     "tier": "medium"
+     "main": "Newspaper",
+     "p": 0.037
     },
     {
-     "name": "Electronics",
-     "tier": "medium"
+     "main": "Electronics",
+     "p": 0.033
     },
     {
-     "name": "Batteries",
-     "tier": "medium"
+     "main": "Batteries",
+     "p": 0.029
     },
     {
-     "name": "Motor oil",
-     "tier": "medium"
+     "main": "Motor oil",
+     "p": 0.026
     },
     {
-     "name": "Tires",
-     "tier": "medium"
+     "main": "Tires",
+     "p": 0.023
     },
     {
-     "name": "Scrap metal",
-     "tier": "niche"
+     "main": "Scrap metal",
+     "p": 0.0021
     },
     {
-     "name": "Copper wire",
-     "tier": "niche"
+     "main": "Copper wire",
+     "p": 0.0018
     },
     {
-     "name": "Textiles",
-     "tier": "niche",
+     "main": "Textiles",
      "aliases": [
       "clothing"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Lead-acid batteries",
-     "tier": "niche"
+     "main": "Lead-acid batteries",
+     "p": 0.0014
     },
     {
-     "name": "Construction debris",
-     "tier": "niche"
+     "main": "Construction debris",
+     "p": 0.0012
     },
     {
-     "name": "Asphalt",
-     "tier": "niche"
+     "main": "Asphalt",
+     "p": 0.001
     },
     {
-     "name": "Concrete",
-     "tier": "niche"
+     "main": "Concrete",
+     "p": 0.00089
     },
     {
-     "name": "Food scraps",
-     "tier": "niche"
+     "main": "Food scraps",
+     "p": 0.00078
     },
     {
-     "name": "Yard waste",
-     "tier": "niche"
+     "main": "Yard waste",
+     "p": 0.00068
     },
     {
-     "name": "Printer cartridges",
-     "tier": "niche"
+     "main": "Printer cartridges",
+     "p": 0.00059
     },
     {
-     "name": "PET",
-     "tier": "niche"
+     "main": "PET",
+     "p": 0.00051
     },
     {
-     "name": "HDPE",
-     "tier": "niche"
+     "main": "HDPE",
+     "p": 0.00044
     },
     {
-     "name": "Styrofoam",
-     "tier": "niche",
+     "main": "Styrofoam",
      "aliases": [
       "polystyrene"
-     ]
+     ],
+     "p": 0.00039
     },
     {
-     "name": "Car parts",
-     "tier": "niche"
+     "main": "Car parts",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -5451,95 +5451,95 @@
    "topic": "Energy Resources",
    "answers": [
     {
-     "name": "Coal plant",
-     "tier": "broad"
+     "main": "Coal plant",
+     "p": 0.18
     },
     {
-     "name": "Nuclear plant",
-     "tier": "broad"
+     "main": "Nuclear plant",
+     "p": 0.15
     },
     {
-     "name": "Wind turbine",
-     "tier": "broad"
+     "main": "Wind turbine",
+     "p": 0.13
     },
     {
-     "name": "Solar panel",
-     "tier": "broad"
+     "main": "Solar panel",
+     "p": 0.11
     },
     {
-     "name": "Hydroelectric dam",
-     "tier": "broad",
+     "main": "Hydroelectric dam",
      "aliases": [
       "dam"
-     ]
+     ],
+     "p": 0.096
     },
     {
-     "name": "Natural gas plant",
-     "tier": "medium"
+     "main": "Natural gas plant",
+     "p": 0.042
     },
     {
-     "name": "Geothermal plant",
-     "tier": "medium"
+     "main": "Geothermal plant",
+     "p": 0.038
     },
     {
-     "name": "Generator",
-     "tier": "medium"
+     "main": "Generator",
+     "p": 0.034
     },
     {
-     "name": "Turbine",
-     "tier": "medium"
+     "main": "Turbine",
+     "p": 0.03
     },
     {
-     "name": "Photovoltaic cell",
-     "tier": "medium"
+     "main": "Photovoltaic cell",
+     "p": 0.027
     },
     {
-     "name": "Combined cycle plant",
-     "tier": "niche"
+     "main": "Combined cycle plant",
+     "p": 0.0021
     },
     {
-     "name": "Peaker plant",
-     "tier": "niche"
+     "main": "Peaker plant",
+     "p": 0.0018
     },
     {
-     "name": "Tidal barrage",
-     "tier": "niche"
+     "main": "Tidal barrage",
+     "p": 0.0016
     },
     {
-     "name": "Concentrated solar plant",
-     "tier": "niche"
+     "main": "Concentrated solar plant",
+     "p": 0.0014
     },
     {
-     "name": "Run-of-river",
-     "tier": "niche"
+     "main": "Run-of-river",
+     "p": 0.0012
     },
     {
-     "name": "Pumped storage",
-     "tier": "niche"
+     "main": "Pumped storage",
+     "p": 0.0011
     },
     {
-     "name": "Fuel cell",
-     "tier": "niche"
+     "main": "Fuel cell",
+     "p": 0.00092
     },
     {
-     "name": "Steam turbine",
-     "tier": "niche"
+     "main": "Steam turbine",
+     "p": 0.0008
     },
     {
-     "name": "Cogeneration plant",
-     "tier": "niche"
+     "main": "Cogeneration plant",
+     "p": 0.00069
     },
     {
-     "name": "Biomass plant",
-     "tier": "niche"
+     "main": "Biomass plant",
+     "p": 0.0006
     },
     {
-     "name": "Offshore wind farm",
-     "tier": "niche"
+     "main": "Offshore wind farm",
+     "p": 0.00053
     },
     {
-     "name": "Microgrid",
-     "tier": "niche"
+     "main": "Microgrid",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -5553,88 +5553,88 @@
    "topic": "Policy",
    "answers": [
     {
-     "name": "Sustainability",
-     "tier": "broad"
+     "main": "Sustainability",
+     "p": 0.2
     },
     {
-     "name": "Conservation",
-     "tier": "broad"
+     "main": "Conservation",
+     "p": 0.17
     },
     {
-     "name": "Recycling",
-     "tier": "broad"
+     "main": "Recycling",
+     "p": 0.15
     },
     {
-     "name": "Renewable",
-     "tier": "broad"
+     "main": "Renewable",
+     "p": 0.13
     },
     {
-     "name": "Ecological footprint",
-     "tier": "medium"
+     "main": "Ecological footprint",
+     "p": 0.048
     },
     {
-     "name": "Carbon footprint",
-     "tier": "medium"
+     "main": "Carbon footprint",
+     "p": 0.042
     },
     {
-     "name": "Sustainable development",
-     "tier": "medium"
+     "main": "Sustainable development",
+     "p": 0.038
     },
     {
-     "name": "Preservation",
-     "tier": "medium"
+     "main": "Preservation",
+     "p": 0.034
     },
     {
-     "name": "Stewardship",
-     "tier": "medium"
+     "main": "Stewardship",
+     "p": 0.03
     },
     {
-     "name": "Tragedy of the commons",
-     "tier": "niche"
+     "main": "Tragedy of the commons",
+     "p": 0.0024
     },
     {
-     "name": "Triple bottom line",
-     "tier": "niche"
+     "main": "Triple bottom line",
+     "p": 0.0021
     },
     {
-     "name": "Circular economy",
-     "tier": "niche"
+     "main": "Circular economy",
+     "p": 0.0018
     },
     {
-     "name": "Cradle to grave",
-     "tier": "niche"
+     "main": "Cradle to grave",
+     "p": 0.0016
     },
     {
-     "name": "Natural capital",
-     "tier": "niche"
+     "main": "Natural capital",
+     "p": 0.0014
     },
     {
-     "name": "Intergenerational equity",
-     "tier": "niche"
+     "main": "Intergenerational equity",
+     "p": 0.0012
     },
     {
-     "name": "Ecosystem-based management",
-     "tier": "niche"
+     "main": "Ecosystem-based management",
+     "p": 0.001
     },
     {
-     "name": "Biocapacity",
-     "tier": "niche"
+     "main": "Biocapacity",
+     "p": 0.0009
     },
     {
-     "name": "Overshoot",
-     "tier": "niche"
+     "main": "Overshoot",
+     "p": 0.00078
     },
     {
-     "name": "Brundtland Report",
-     "tier": "niche"
+     "main": "Brundtland Report",
+     "p": 0.00068
     },
     {
-     "name": "Life-cycle assessment",
-     "tier": "niche"
+     "main": "Life-cycle assessment",
+     "p": 0.00059
     },
     {
-     "name": "Precautionary principle",
-     "tier": "niche"
+     "main": "Precautionary principle",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -5648,95 +5648,95 @@
    "topic": "Earth Systems",
    "answers": [
     {
-     "name": "Cold front",
-     "tier": "broad"
+     "main": "Cold front",
+     "p": 0.19
     },
     {
-     "name": "Warm front",
-     "tier": "broad"
+     "main": "Warm front",
+     "p": 0.17
     },
     {
-     "name": "Humidity",
-     "tier": "broad"
+     "main": "Humidity",
+     "p": 0.14
     },
     {
-     "name": "Precipitation",
-     "tier": "broad"
+     "main": "Precipitation",
+     "p": 0.12
     },
     {
-     "name": "High pressure",
-     "tier": "medium"
+     "main": "High pressure",
+     "p": 0.046
     },
     {
-     "name": "Low pressure",
-     "tier": "medium"
+     "main": "Low pressure",
+     "p": 0.041
     },
     {
-     "name": "Air mass",
-     "tier": "medium"
+     "main": "Air mass",
+     "p": 0.037
     },
     {
-     "name": "Dew point",
-     "tier": "medium"
+     "main": "Dew point",
+     "p": 0.033
     },
     {
-     "name": "Stationary front",
-     "tier": "medium"
+     "main": "Stationary front",
+     "p": 0.029
     },
     {
-     "name": "Occluded front",
-     "tier": "medium"
+     "main": "Occluded front",
+     "p": 0.026
     },
     {
-     "name": "Maritime tropical",
-     "tier": "niche"
+     "main": "Maritime tropical",
+     "p": 0.0023
     },
     {
-     "name": "Continental polar",
-     "tier": "niche"
+     "main": "Continental polar",
+     "p": 0.002
     },
     {
-     "name": "Inversion",
-     "tier": "niche",
+     "main": "Inversion",
      "aliases": [
       "temperature inversion"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Adiabatic cooling",
-     "tier": "niche"
+     "main": "Adiabatic cooling",
+     "p": 0.0015
     },
     {
-     "name": "Lapse rate",
-     "tier": "niche"
+     "main": "Lapse rate",
+     "p": 0.0013
     },
     {
-     "name": "Barometric pressure",
-     "tier": "niche"
+     "main": "Barometric pressure",
+     "p": 0.0012
     },
     {
-     "name": "Relative humidity",
-     "tier": "niche"
+     "main": "Relative humidity",
+     "p": 0.001
     },
     {
-     "name": "Cumulonimbus",
-     "tier": "niche"
+     "main": "Cumulonimbus",
+     "p": 0.00087
     },
     {
-     "name": "Isobar",
-     "tier": "niche"
+     "main": "Isobar",
+     "p": 0.00076
     },
     {
-     "name": "Orographic precipitation",
-     "tier": "niche"
+     "main": "Orographic precipitation",
+     "p": 0.00066
     },
     {
-     "name": "Sea breeze",
-     "tier": "niche"
+     "main": "Sea breeze",
+     "p": 0.00057
     },
     {
-     "name": "Katabatic wind",
-     "tier": "niche"
+     "main": "Katabatic wind",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -5750,112 +5750,112 @@
    "topic": "Earth Systems",
    "answers": [
     {
-     "name": "Igneous",
-     "tier": "broad"
+     "main": "Igneous",
+     "p": 0.17
     },
     {
-     "name": "Sedimentary",
-     "tier": "broad"
+     "main": "Sedimentary",
+     "p": 0.14
     },
     {
-     "name": "Metamorphic",
-     "tier": "broad"
+     "main": "Metamorphic",
+     "p": 0.12
     },
     {
-     "name": "Weathering",
-     "tier": "broad"
+     "main": "Weathering",
+     "p": 0.11
     },
     {
-     "name": "Erosion",
-     "tier": "broad"
+     "main": "Erosion",
+     "p": 0.092
     },
     {
-     "name": "Granite",
-     "tier": "medium"
+     "main": "Granite",
+     "p": 0.04
     },
     {
-     "name": "Basalt",
-     "tier": "medium"
+     "main": "Basalt",
+     "p": 0.036
     },
     {
-     "name": "Limestone",
-     "tier": "medium"
+     "main": "Limestone",
+     "p": 0.032
     },
     {
-     "name": "Sandstone",
-     "tier": "medium"
+     "main": "Sandstone",
+     "p": 0.028
     },
     {
-     "name": "Marble",
-     "tier": "medium"
+     "main": "Marble",
+     "p": 0.025
     },
     {
-     "name": "Melting",
-     "tier": "medium"
+     "main": "Melting",
+     "p": 0.022
     },
     {
-     "name": "Deposition",
-     "tier": "medium"
+     "main": "Deposition",
+     "p": 0.02
     },
     {
-     "name": "Compaction",
-     "tier": "niche"
+     "main": "Compaction",
+     "p": 0.002
     },
     {
-     "name": "Cementation",
-     "tier": "niche"
+     "main": "Cementation",
+     "p": 0.0017
     },
     {
-     "name": "Crystallization",
-     "tier": "niche"
+     "main": "Crystallization",
+     "p": 0.0015
     },
     {
-     "name": "Lithification",
-     "tier": "niche"
+     "main": "Lithification",
+     "p": 0.0013
     },
     {
-     "name": "Obsidian",
-     "tier": "niche"
+     "main": "Obsidian",
+     "p": 0.0012
     },
     {
-     "name": "Pumice",
-     "tier": "niche"
+     "main": "Pumice",
+     "p": 0.001
     },
     {
-     "name": "Shale",
-     "tier": "niche"
+     "main": "Shale",
+     "p": 0.00087
     },
     {
-     "name": "Slate",
-     "tier": "niche"
+     "main": "Slate",
+     "p": 0.00076
     },
     {
-     "name": "Gneiss",
-     "tier": "niche"
+     "main": "Gneiss",
+     "p": 0.00066
     },
     {
-     "name": "Schist",
-     "tier": "niche"
+     "main": "Schist",
+     "p": 0.00057
     },
     {
-     "name": "Quartzite",
-     "tier": "niche"
+     "main": "Quartzite",
+     "p": 0.0005
     },
     {
-     "name": "Conglomerate",
-     "tier": "niche"
+     "main": "Conglomerate",
+     "p": 0.00043
     },
     {
-     "name": "Uplift",
-     "tier": "niche"
+     "main": "Uplift",
+     "p": 0.00038
     },
     {
-     "name": "Extrusive",
-     "tier": "niche"
+     "main": "Extrusive",
+     "p": 0.00033
     },
     {
-     "name": "Intrusive",
-     "tier": "niche"
+     "main": "Intrusive",
+     "p": 0.00029
     }
    ],
    "decoys": [

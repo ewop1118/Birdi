@@ -6,92 +6,92 @@
    "topic": "Gauss's Law",
    "answers": [
     {
-     "name": "Point charge",
-     "tier": "broad"
+     "main": "Point charge",
+     "p": 0.2
     },
     {
-     "name": "Sphere",
-     "tier": "broad"
+     "main": "Sphere",
+     "p": 0.17
     },
     {
-     "name": "Infinite line of charge",
-     "tier": "broad",
+     "main": "Infinite line of charge",
      "aliases": [
       "line of charge"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Infinite plane",
-     "tier": "broad",
+     "main": "Infinite plane",
      "aliases": [
       "plane of charge"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Solid sphere",
-     "tier": "medium",
+     "main": "Solid sphere",
      "aliases": [
       "uniformly charged sphere"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Spherical shell",
-     "tier": "medium"
+     "main": "Spherical shell",
+     "p": 0.043
     },
     {
-     "name": "Infinite cylinder",
-     "tier": "medium"
+     "main": "Infinite cylinder",
+     "p": 0.038
     },
     {
-     "name": "Coaxial cable",
-     "tier": "medium"
+     "main": "Coaxial cable",
+     "p": 0.034
     },
     {
-     "name": "Parallel plates",
-     "tier": "medium"
+     "main": "Parallel plates",
+     "p": 0.03
     },
     {
-     "name": "Thick spherical shell",
-     "tier": "niche"
+     "main": "Thick spherical shell",
+     "p": 0.0024
     },
     {
-     "name": "Nonuniform sphere",
-     "tier": "niche",
+     "main": "Nonuniform sphere",
      "aliases": [
       "sphere with rho(r)"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Conducting sphere",
-     "tier": "niche"
+     "main": "Conducting sphere",
+     "p": 0.0018
     },
     {
-     "name": "Insulating sphere",
-     "tier": "niche"
+     "main": "Insulating sphere",
+     "p": 0.0016
     },
     {
-     "name": "Infinite slab",
-     "tier": "niche"
+     "main": "Infinite slab",
+     "p": 0.0014
     },
     {
-     "name": "Cylindrical shell",
-     "tier": "niche"
+     "main": "Cylindrical shell",
+     "p": 0.0012
     },
     {
-     "name": "Concentric spheres",
-     "tier": "niche"
+     "main": "Concentric spheres",
+     "p": 0.001
     },
     {
-     "name": "Conductor with a cavity",
-     "tier": "niche"
+     "main": "Conductor with a cavity",
+     "p": 0.0009
     },
     {
-     "name": "Charged sheet with thickness",
-     "tier": "niche"
+     "main": "Charged sheet with thickness",
+     "p": 0.00078
     },
     {
-     "name": "Two infinite planes",
-     "tier": "niche"
+     "main": "Two infinite planes",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -105,68 +105,68 @@
    "topic": "Gauss's Law",
    "answers": [
     {
-     "name": "Sphere",
-     "tier": "broad"
+     "main": "Sphere",
+     "p": 0.21
     },
     {
-     "name": "Cylinder",
-     "tier": "broad"
+     "main": "Cylinder",
+     "p": 0.18
     },
     {
-     "name": "Cube",
-     "tier": "broad"
+     "main": "Cube",
+     "p": 0.15
     },
     {
-     "name": "Pillbox",
-     "tier": "broad"
+     "main": "Pillbox",
+     "p": 0.13
     },
     {
-     "name": "Spherical surface",
-     "tier": "medium"
+     "main": "Spherical surface",
+     "p": 0.05
     },
     {
-     "name": "Cylindrical surface",
-     "tier": "medium"
+     "main": "Cylindrical surface",
+     "p": 0.044
     },
     {
-     "name": "Box",
-     "tier": "medium"
+     "main": "Box",
+     "p": 0.039
     },
     {
-     "name": "Closed surface",
-     "tier": "medium"
+     "main": "Closed surface",
+     "p": 0.035
     },
     {
-     "name": "Concentric sphere",
-     "tier": "niche"
+     "main": "Concentric sphere",
+     "p": 0.0025
     },
     {
-     "name": "Coaxial cylinder",
-     "tier": "niche"
+     "main": "Coaxial cylinder",
+     "p": 0.0022
     },
     {
-     "name": "Rectangular box",
-     "tier": "niche"
+     "main": "Rectangular box",
+     "p": 0.0019
     },
     {
-     "name": "Pillbox spanning a sheet",
-     "tier": "niche"
+     "main": "Pillbox spanning a sheet",
+     "p": 0.0016
     },
     {
-     "name": "Surface inside a conductor",
-     "tier": "niche"
+     "main": "Surface inside a conductor",
+     "p": 0.0014
     },
     {
-     "name": "Hemisphere closed with a disk",
-     "tier": "niche"
+     "main": "Hemisphere closed with a disk",
+     "p": 0.0012
     },
     {
-     "name": "Imaginary surface",
-     "tier": "niche"
+     "main": "Imaginary surface",
+     "p": 0.0011
     },
     {
-     "name": "Surface of symmetry",
-     "tier": "niche"
+     "main": "Surface of symmetry",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -180,76 +180,76 @@
    "topic": "Conductors",
    "answers": [
     {
-     "name": "Electric field inside is zero",
-     "tier": "broad"
+     "main": "Electric field inside is zero",
+     "p": 0.2
     },
     {
-     "name": "Charge on the surface",
-     "tier": "broad"
+     "main": "Charge on the surface",
+     "p": 0.17
     },
     {
-     "name": "Equipotential",
-     "tier": "broad"
+     "main": "Equipotential",
+     "p": 0.15
     },
     {
-     "name": "Field perpendicular to surface",
-     "tier": "broad"
+     "main": "Field perpendicular to surface",
+     "p": 0.13
     },
     {
-     "name": "Excess charge resides on the outer surface",
-     "tier": "medium"
+     "main": "Excess charge resides on the outer surface",
+     "p": 0.048
     },
     {
-     "name": "Field just outside = sigma over epsilon naught",
-     "tier": "medium"
+     "main": "Field just outside = sigma over epsilon naught",
+     "p": 0.043
     },
     {
-     "name": "Charge concentrates at sharp points",
-     "tier": "medium"
+     "main": "Charge concentrates at sharp points",
+     "p": 0.038
     },
     {
-     "name": "Faraday cage",
-     "tier": "medium"
+     "main": "Faraday cage",
+     "p": 0.034
     },
     {
-     "name": "Shielding",
-     "tier": "medium"
+     "main": "Shielding",
+     "p": 0.03
     },
     {
-     "name": "Induced charge on inner surface of a cavity",
-     "tier": "niche"
+     "main": "Induced charge on inner surface of a cavity",
+     "p": 0.0024
     },
     {
-     "name": "Potential constant throughout",
-     "tier": "niche"
+     "main": "Potential constant throughout",
+     "p": 0.0021
     },
     {
-     "name": "Lightning rod",
-     "tier": "niche"
+     "main": "Lightning rod",
+     "p": 0.0018
     },
     {
-     "name": "Grounded conductor",
-     "tier": "niche"
+     "main": "Grounded conductor",
+     "p": 0.0016
     },
     {
-     "name": "Charging by induction",
-     "tier": "niche"
+     "main": "Charging by induction",
+     "p": 0.0014
     },
     {
-     "name": "Corona discharge",
-     "tier": "niche"
+     "main": "Corona discharge",
+     "p": 0.0012
     },
     {
-     "name": "Surface charge density higher where curvature is greater",
-     "tier": "niche"
+     "main": "Surface charge density higher where curvature is greater",
+     "p": 0.001
     },
     {
-     "name": "No net force on interior charges",
-     "tier": "niche"
+     "main": "No net force on interior charges",
+     "p": 0.0009
     },
     {
-     "name": "Electrostatic shielding",
-     "tier": "niche"
+     "main": "Electrostatic shielding",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -263,84 +263,84 @@
    "topic": "Electric Fields",
    "answers": [
     {
-     "name": "Finite rod",
-     "tier": "broad",
+     "main": "Finite rod",
      "aliases": [
       "finite line of charge"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Ring of charge",
-     "tier": "broad",
+     "main": "Ring of charge",
      "aliases": [
       "ring"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Disk of charge",
-     "tier": "broad",
+     "main": "Disk of charge",
      "aliases": [
       "disk"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Arc of charge",
-     "tier": "broad",
+     "main": "Arc of charge",
      "aliases": [
       "arc"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Semicircle of charge",
-     "tier": "medium"
+     "main": "Semicircle of charge",
+     "p": 0.05
     },
     {
-     "name": "Point on the axis of a ring",
-     "tier": "medium"
+     "main": "Point on the axis of a ring",
+     "p": 0.044
     },
     {
-     "name": "Point on the axis of a disk",
-     "tier": "medium"
+     "main": "Point on the axis of a disk",
+     "p": 0.039
     },
     {
-     "name": "Nonuniform rod",
-     "tier": "medium"
+     "main": "Nonuniform rod",
+     "p": 0.035
     },
     {
-     "name": "Rod with lambda = kx",
-     "tier": "niche"
+     "main": "Rod with lambda = kx",
+     "p": 0.0025
     },
     {
-     "name": "Quarter circle",
-     "tier": "niche"
+     "main": "Quarter circle",
+     "p": 0.0022
     },
     {
-     "name": "Square loop of charge",
-     "tier": "niche"
+     "main": "Square loop of charge",
+     "p": 0.0019
     },
     {
-     "name": "Finite plate",
-     "tier": "niche"
+     "main": "Finite plate",
+     "p": 0.0016
     },
     {
-     "name": "Charged wire segment",
-     "tier": "niche"
+     "main": "Charged wire segment",
+     "p": 0.0014
     },
     {
-     "name": "Field at the center of an arc",
-     "tier": "niche"
+     "main": "Field at the center of an arc",
+     "p": 0.0012
     },
     {
-     "name": "Field off-axis of a rod",
-     "tier": "niche"
+     "main": "Field off-axis of a rod",
+     "p": 0.0011
     },
     {
-     "name": "Dipole far field",
-     "tier": "niche"
+     "main": "Dipole far field",
+     "p": 0.00094
     },
     {
-     "name": "Superposition of point charges",
-     "tier": "niche"
+     "main": "Superposition of point charges",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -354,89 +354,89 @@
    "topic": "Electric Fields",
    "answers": [
     {
-     "name": "dq",
-     "tier": "broad"
+     "main": "dq",
+     "p": 0.2
     },
     {
-     "name": "Coulomb's law",
-     "tier": "broad"
+     "main": "Coulomb's law",
+     "p": 0.17
     },
     {
-     "name": "Integrate",
-     "tier": "broad"
+     "main": "Integrate",
+     "p": 0.15
     },
     {
-     "name": "Symmetry",
-     "tier": "broad"
+     "main": "Symmetry",
+     "p": 0.13
     },
     {
-     "name": "Linear charge density",
-     "tier": "medium",
+     "main": "Linear charge density",
      "aliases": [
       "lambda"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Surface charge density",
-     "tier": "medium",
+     "main": "Surface charge density",
      "aliases": [
       "sigma"
-     ]
+     ],
+     "p": 0.043
     },
     {
-     "name": "Volume charge density",
-     "tier": "medium",
+     "main": "Volume charge density",
      "aliases": [
       "rho"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "dE = k dq / r squared",
-     "tier": "medium"
+     "main": "dE = k dq / r squared",
+     "p": 0.034
     },
     {
-     "name": "Components",
-     "tier": "medium"
+     "main": "Components",
+     "p": 0.03
     },
     {
-     "name": "Cancel components by symmetry",
-     "tier": "niche"
+     "main": "Cancel components by symmetry",
+     "p": 0.0024
     },
     {
-     "name": "Choose a variable of integration",
-     "tier": "niche"
+     "main": "Choose a variable of integration",
+     "p": 0.0021
     },
     {
-     "name": "Limits of integration",
-     "tier": "niche"
+     "main": "Limits of integration",
+     "p": 0.0018
     },
     {
-     "name": "dq = lambda dx",
-     "tier": "niche"
+     "main": "dq = lambda dx",
+     "p": 0.0016
     },
     {
-     "name": "dq = sigma dA",
-     "tier": "niche"
+     "main": "dq = sigma dA",
+     "p": 0.0014
     },
     {
-     "name": "dq = rho dV",
-     "tier": "niche"
+     "main": "dq = rho dV",
+     "p": 0.0012
     },
     {
-     "name": "Trig substitution",
-     "tier": "niche"
+     "main": "Trig substitution",
+     "p": 0.001
     },
     {
-     "name": "Unit vector r hat",
-     "tier": "niche"
+     "main": "Unit vector r hat",
+     "p": 0.0009
     },
     {
-     "name": "Superposition principle",
-     "tier": "niche"
+     "main": "Superposition principle",
+     "p": 0.00078
     },
     {
-     "name": "Express r in terms of x",
-     "tier": "niche"
+     "main": "Express r in terms of x",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -450,87 +450,87 @@
    "topic": "Electric Potential",
    "answers": [
     {
-     "name": "Voltage",
-     "tier": "broad"
+     "main": "Voltage",
+     "p": 0.2
     },
     {
-     "name": "Electric potential",
-     "tier": "broad"
+     "main": "Electric potential",
+     "p": 0.17
     },
     {
-     "name": "Volt",
-     "tier": "broad"
+     "main": "Volt",
+     "p": 0.15
     },
     {
-     "name": "Potential difference",
-     "tier": "broad"
+     "main": "Potential difference",
+     "p": 0.13
     },
     {
-     "name": "Equipotential surface",
-     "tier": "medium",
+     "main": "Equipotential surface",
      "aliases": [
       "equipotential"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Potential energy",
-     "tier": "medium"
+     "main": "Potential energy",
+     "p": 0.043
     },
     {
-     "name": "V = kq/r",
-     "tier": "medium"
+     "main": "V = kq/r",
+     "p": 0.038
     },
     {
-     "name": "Electron volt",
-     "tier": "medium"
+     "main": "Electron volt",
+     "p": 0.034
     },
     {
-     "name": "Work per unit charge",
-     "tier": "medium"
+     "main": "Work per unit charge",
+     "p": 0.03
     },
     {
-     "name": "E = -dV/dx",
-     "tier": "niche"
+     "main": "E = -dV/dx",
+     "p": 0.0024
     },
     {
-     "name": "Gradient",
-     "tier": "niche"
+     "main": "Gradient",
+     "p": 0.0021
     },
     {
-     "name": "Line integral of E",
-     "tier": "niche"
+     "main": "Line integral of E",
+     "p": 0.0018
     },
     {
-     "name": "Potential of a sphere",
-     "tier": "niche"
+     "main": "Potential of a sphere",
+     "p": 0.0016
     },
     {
-     "name": "Potential of a ring",
-     "tier": "niche"
+     "main": "Potential of a ring",
+     "p": 0.0014
     },
     {
-     "name": "Potential of a dipole",
-     "tier": "niche"
+     "main": "Potential of a dipole",
+     "p": 0.0012
     },
     {
-     "name": "Reference point at infinity",
-     "tier": "niche"
+     "main": "Reference point at infinity",
+     "p": 0.001
     },
     {
-     "name": "Superposition of potentials",
-     "tier": "niche"
+     "main": "Superposition of potentials",
+     "p": 0.0009
     },
     {
-     "name": "Equipotential lines perpendicular to field lines",
-     "tier": "niche"
+     "main": "Equipotential lines perpendicular to field lines",
+     "p": 0.00078
     },
     {
-     "name": "Potential inside a conductor is constant",
-     "tier": "niche"
+     "main": "Potential inside a conductor is constant",
+     "p": 0.00068
     },
     {
-     "name": "Scalar field",
-     "tier": "niche"
+     "main": "Scalar field",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -544,68 +544,68 @@
    "topic": "Electric Potential",
    "answers": [
     {
-     "name": "Field points from high to low potential",
-     "tier": "broad"
+     "main": "Field points from high to low potential",
+     "p": 0.21
     },
     {
-     "name": "E = -dV/dr",
-     "tier": "broad"
+     "main": "E = -dV/dr",
+     "p": 0.18
     },
     {
-     "name": "Gradient",
-     "tier": "broad"
+     "main": "Gradient",
+     "p": 0.15
     },
     {
-     "name": "Volts per meter",
-     "tier": "broad"
+     "main": "Volts per meter",
+     "p": 0.13
     },
     {
-     "name": "V = -integral of E dot dl",
-     "tier": "medium"
+     "main": "V = -integral of E dot dl",
+     "p": 0.05
     },
     {
-     "name": "Equipotentials perpendicular to field",
-     "tier": "medium"
+     "main": "Equipotentials perpendicular to field",
+     "p": 0.044
     },
     {
-     "name": "Field is zero where V is flat",
-     "tier": "medium"
+     "main": "Field is zero where V is flat",
+     "p": 0.039
     },
     {
-     "name": "Uniform field V = Ed",
-     "tier": "medium"
+     "main": "Uniform field V = Ed",
+     "p": 0.035
     },
     {
-     "name": "Negative gradient",
-     "tier": "niche"
+     "main": "Negative gradient",
+     "p": 0.0025
     },
     {
-     "name": "Partial derivatives",
-     "tier": "niche"
+     "main": "Partial derivatives",
+     "p": 0.0022
     },
     {
-     "name": "Path independence",
-     "tier": "niche"
+     "main": "Path independence",
+     "p": 0.0019
     },
     {
-     "name": "Conservative field",
-     "tier": "niche"
+     "main": "Conservative field",
+     "p": 0.0016
     },
     {
-     "name": "Steeper potential means stronger field",
-     "tier": "niche"
+     "main": "Steeper potential means stronger field",
+     "p": 0.0014
     },
     {
-     "name": "Potential is continuous",
-     "tier": "niche"
+     "main": "Potential is continuous",
+     "p": 0.0012
     },
     {
-     "name": "Field lines go downhill",
-     "tier": "niche"
+     "main": "Field lines go downhill",
+     "p": 0.0011
     },
     {
-     "name": "Line integral from infinity",
-     "tier": "niche"
+     "main": "Line integral from infinity",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -619,91 +619,91 @@
    "topic": "Capacitance",
    "answers": [
     {
-     "name": "Parallel plate capacitor",
-     "tier": "broad",
+     "main": "Parallel plate capacitor",
      "aliases": [
       "parallel plates"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Plate area",
-     "tier": "broad",
+     "main": "Plate area",
      "aliases": [
       "area"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Plate separation",
-     "tier": "broad",
+     "main": "Plate separation",
      "aliases": [
       "distance between plates"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Dielectric",
-     "tier": "broad"
+     "main": "Dielectric",
+     "p": 0.13
     },
     {
-     "name": "Cylindrical capacitor",
-     "tier": "medium",
+     "main": "Cylindrical capacitor",
      "aliases": [
       "coaxial"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "Spherical capacitor",
-     "tier": "medium"
+     "main": "Spherical capacitor",
+     "p": 0.044
     },
     {
-     "name": "Dielectric constant",
-     "tier": "medium",
+     "main": "Dielectric constant",
      "aliases": [
       "kappa"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Epsilon naught",
-     "tier": "medium"
+     "main": "Epsilon naught",
+     "p": 0.035
     },
     {
-     "name": "Partially filled dielectric",
-     "tier": "niche"
+     "main": "Partially filled dielectric",
+     "p": 0.0025
     },
     {
-     "name": "Dielectric slab inserted",
-     "tier": "niche"
+     "main": "Dielectric slab inserted",
+     "p": 0.0022
     },
     {
-     "name": "Conductor slab inserted",
-     "tier": "niche"
+     "main": "Conductor slab inserted",
+     "p": 0.0019
     },
     {
-     "name": "Isolated sphere capacitance",
-     "tier": "niche"
+     "main": "Isolated sphere capacitance",
+     "p": 0.0016
     },
     {
-     "name": "Variable capacitor",
-     "tier": "niche"
+     "main": "Variable capacitor",
+     "p": 0.0014
     },
     {
-     "name": "Capacitors in series",
-     "tier": "niche"
+     "main": "Capacitors in series",
+     "p": 0.0012
     },
     {
-     "name": "Capacitors in parallel",
-     "tier": "niche"
+     "main": "Capacitors in parallel",
+     "p": 0.0011
     },
     {
-     "name": "Fringe fields",
-     "tier": "niche"
+     "main": "Fringe fields",
+     "p": 0.00093
     },
     {
-     "name": "Polarization of dielectric",
-     "tier": "niche"
+     "main": "Polarization of dielectric",
+     "p": 0.00081
     },
     {
-     "name": "Dielectric breakdown",
-     "tier": "niche"
+     "main": "Dielectric breakdown",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -717,72 +717,72 @@
    "topic": "Capacitance",
    "answers": [
     {
-     "name": "Capacitance",
-     "tier": "broad"
+     "main": "Capacitance",
+     "p": 0.21
     },
     {
-     "name": "Voltage",
-     "tier": "broad"
+     "main": "Voltage",
+     "p": 0.18
     },
     {
-     "name": "Charge",
-     "tier": "broad"
+     "main": "Charge",
+     "p": 0.15
     },
     {
-     "name": "Electric field",
-     "tier": "broad"
+     "main": "Electric field",
+     "p": 0.13
     },
     {
-     "name": "Energy stored",
-     "tier": "medium"
+     "main": "Energy stored",
+     "p": 0.05
     },
     {
-     "name": "Dielectric constant",
-     "tier": "medium"
+     "main": "Dielectric constant",
+     "p": 0.044
     },
     {
-     "name": "Capacitance increases by kappa",
-     "tier": "medium"
+     "main": "Capacitance increases by kappa",
+     "p": 0.039
     },
     {
-     "name": "Field inside decreases",
-     "tier": "medium"
+     "main": "Field inside decreases",
+     "p": 0.035
     },
     {
-     "name": "Induced surface charge",
-     "tier": "niche"
+     "main": "Induced surface charge",
+     "p": 0.0025
     },
     {
-     "name": "Polarization",
-     "tier": "niche"
+     "main": "Polarization",
+     "p": 0.0022
     },
     {
-     "name": "Bound charge",
-     "tier": "niche"
+     "main": "Bound charge",
+     "p": 0.0019
     },
     {
-     "name": "Energy density",
-     "tier": "niche"
+     "main": "Energy density",
+     "p": 0.0016
     },
     {
-     "name": "Force pulling the slab in",
-     "tier": "niche"
+     "main": "Force pulling the slab in",
+     "p": 0.0014
     },
     {
-     "name": "Voltage drops if isolated",
-     "tier": "niche"
+     "main": "Voltage drops if isolated",
+     "p": 0.0012
     },
     {
-     "name": "Charge increases if connected to a battery",
-     "tier": "niche"
+     "main": "Charge increases if connected to a battery",
+     "p": 0.0011
     },
     {
-     "name": "Permittivity",
-     "tier": "niche"
+     "main": "Permittivity",
+     "p": 0.00094
     },
     {
-     "name": "Electric displacement",
-     "tier": "niche"
+     "main": "Electric displacement",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -796,68 +796,68 @@
    "topic": "Capacitance",
    "answers": [
     {
-     "name": "One half CV squared",
-     "tier": "broad"
+     "main": "One half CV squared",
+     "p": 0.21
     },
     {
-     "name": "One half QV",
-     "tier": "broad"
+     "main": "One half QV",
+     "p": 0.18
     },
     {
-     "name": "Q squared over 2C",
-     "tier": "broad"
+     "main": "Q squared over 2C",
+     "p": 0.15
     },
     {
-     "name": "Energy density",
-     "tier": "broad"
+     "main": "Energy density",
+     "p": 0.13
     },
     {
-     "name": "u = one half epsilon naught E squared",
-     "tier": "medium"
+     "main": "u = one half epsilon naught E squared",
+     "p": 0.05
     },
     {
-     "name": "Work to charge a capacitor",
-     "tier": "medium"
+     "main": "Work to charge a capacitor",
+     "p": 0.044
     },
     {
-     "name": "Integral of V dq",
-     "tier": "medium"
+     "main": "Integral of V dq",
+     "p": 0.039
     },
     {
-     "name": "Energy of a charged sphere",
-     "tier": "medium"
+     "main": "Energy of a charged sphere",
+     "p": 0.035
     },
     {
-     "name": "Self-energy",
-     "tier": "niche"
+     "main": "Self-energy",
+     "p": 0.0025
     },
     {
-     "name": "Energy of a system of point charges",
-     "tier": "niche"
+     "main": "Energy of a system of point charges",
+     "p": 0.0022
     },
     {
-     "name": "Energy in a dielectric",
-     "tier": "niche"
+     "main": "Energy in a dielectric",
+     "p": 0.0019
     },
     {
-     "name": "Energy lost when capacitors share charge",
-     "tier": "niche"
+     "main": "Energy lost when capacitors share charge",
+     "p": 0.0016
     },
     {
-     "name": "Volume integral of energy density",
-     "tier": "niche"
+     "main": "Volume integral of energy density",
+     "p": 0.0014
     },
     {
-     "name": "Electrostatic potential energy",
-     "tier": "niche"
+     "main": "Electrostatic potential energy",
+     "p": 0.0012
     },
     {
-     "name": "Field energy",
-     "tier": "niche"
+     "main": "Field energy",
+     "p": 0.0011
     },
     {
-     "name": "Pressure on plates",
-     "tier": "niche"
+     "main": "Pressure on plates",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -871,95 +871,95 @@
    "topic": "Current and Resistance",
    "answers": [
     {
-     "name": "Current",
-     "tier": "broad"
+     "main": "Current",
+     "p": 0.18
     },
     {
-     "name": "Resistance",
-     "tier": "broad"
+     "main": "Resistance",
+     "p": 0.15
     },
     {
-     "name": "Ohm's law",
-     "tier": "broad"
+     "main": "Ohm's law",
+     "p": 0.13
     },
     {
-     "name": "Ampere",
-     "tier": "broad",
+     "main": "Ampere",
      "aliases": [
       "amp"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Resistor",
-     "tier": "broad"
+     "main": "Resistor",
+     "p": 0.096
     },
     {
-     "name": "Resistivity",
-     "tier": "medium"
+     "main": "Resistivity",
+     "p": 0.042
     },
     {
-     "name": "Conductivity",
-     "tier": "medium"
+     "main": "Conductivity",
+     "p": 0.038
     },
     {
-     "name": "Current density",
-     "tier": "medium"
+     "main": "Current density",
+     "p": 0.034
     },
     {
-     "name": "Drift velocity",
-     "tier": "medium"
+     "main": "Drift velocity",
+     "p": 0.03
     },
     {
-     "name": "Ohm",
-     "tier": "medium"
+     "main": "Ohm",
+     "p": 0.027
     },
     {
-     "name": "R = rho L / A",
-     "tier": "niche"
+     "main": "R = rho L / A",
+     "p": 0.0021
     },
     {
-     "name": "J = sigma E",
-     "tier": "niche"
+     "main": "J = sigma E",
+     "p": 0.0018
     },
     {
-     "name": "Charge carrier density",
-     "tier": "niche"
+     "main": "Charge carrier density",
+     "p": 0.0016
     },
     {
-     "name": "Temperature coefficient of resistivity",
-     "tier": "niche"
+     "main": "Temperature coefficient of resistivity",
+     "p": 0.0014
     },
     {
-     "name": "Superconductor",
-     "tier": "niche"
+     "main": "Superconductor",
+     "p": 0.0012
     },
     {
-     "name": "Semiconductor",
-     "tier": "niche"
+     "main": "Semiconductor",
+     "p": 0.0011
     },
     {
-     "name": "Nonohmic device",
-     "tier": "niche"
+     "main": "Nonohmic device",
+     "p": 0.00092
     },
     {
-     "name": "Resistance of a cone",
-     "tier": "niche"
+     "main": "Resistance of a cone",
+     "p": 0.0008
     },
     {
-     "name": "Integral of dR",
-     "tier": "niche"
+     "main": "Integral of dR",
+     "p": 0.00069
     },
     {
-     "name": "Mean free time",
-     "tier": "niche"
+     "main": "Mean free time",
+     "p": 0.0006
     },
     {
-     "name": "I = dQ/dt",
-     "tier": "niche"
+     "main": "I = dQ/dt",
+     "p": 0.00053
     },
     {
-     "name": "Cross-sectional area",
-     "tier": "niche"
+     "main": "Cross-sectional area",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -973,96 +973,96 @@
    "topic": "Circuits",
    "answers": [
     {
-     "name": "Ohm's law",
-     "tier": "broad"
+     "main": "Ohm's law",
+     "p": 0.18
     },
     {
-     "name": "Kirchhoff's loop rule",
-     "tier": "broad"
+     "main": "Kirchhoff's loop rule",
+     "p": 0.15
     },
     {
-     "name": "Kirchhoff's junction rule",
-     "tier": "broad"
+     "main": "Kirchhoff's junction rule",
+     "p": 0.13
     },
     {
-     "name": "Series",
-     "tier": "broad"
+     "main": "Series",
+     "p": 0.11
     },
     {
-     "name": "Parallel",
-     "tier": "broad"
+     "main": "Parallel",
+     "p": 0.096
     },
     {
-     "name": "Equivalent resistance",
-     "tier": "medium"
+     "main": "Equivalent resistance",
+     "p": 0.042
     },
     {
-     "name": "Voltage divider",
-     "tier": "medium"
+     "main": "Voltage divider",
+     "p": 0.038
     },
     {
-     "name": "Current divider",
-     "tier": "medium"
+     "main": "Current divider",
+     "p": 0.034
     },
     {
-     "name": "Node",
-     "tier": "medium"
+     "main": "Node",
+     "p": 0.03
     },
     {
-     "name": "Loop",
-     "tier": "medium"
+     "main": "Loop",
+     "p": 0.027
     },
     {
-     "name": "Internal resistance",
-     "tier": "niche"
+     "main": "Internal resistance",
+     "p": 0.0021
     },
     {
-     "name": "Terminal voltage",
-     "tier": "niche"
+     "main": "Terminal voltage",
+     "p": 0.0018
     },
     {
-     "name": "EMF",
-     "tier": "niche"
+     "main": "EMF",
+     "p": 0.0016
     },
     {
-     "name": "Superposition",
-     "tier": "niche"
+     "main": "Superposition",
+     "p": 0.0014
     },
     {
-     "name": "Thevenin equivalent",
-     "tier": "niche"
+     "main": "Thevenin equivalent",
+     "p": 0.0012
     },
     {
-     "name": "Wheatstone bridge",
-     "tier": "niche"
+     "main": "Wheatstone bridge",
+     "p": 0.0011
     },
     {
-     "name": "Ideal ammeter",
-     "tier": "niche"
+     "main": "Ideal ammeter",
+     "p": 0.00092
     },
     {
-     "name": "Ideal voltmeter",
-     "tier": "niche"
+     "main": "Ideal voltmeter",
+     "p": 0.0008
     },
     {
-     "name": "Mesh analysis",
-     "tier": "niche"
+     "main": "Mesh analysis",
+     "p": 0.00069
     },
     {
-     "name": "Nodal analysis",
-     "tier": "niche"
+     "main": "Nodal analysis",
+     "p": 0.0006
     },
     {
-     "name": "Power P = I squared R",
-     "tier": "niche"
+     "main": "Power P = I squared R",
+     "p": 0.00053
     },
     {
-     "name": "Short circuit",
-     "tier": "niche"
+     "main": "Short circuit",
+     "p": 0.00046
     },
     {
-     "name": "Open circuit",
-     "tier": "niche"
+     "main": "Open circuit",
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -1076,80 +1076,80 @@
    "topic": "RC Circuits",
    "answers": [
     {
-     "name": "Time constant",
-     "tier": "broad"
+     "main": "Time constant",
+     "p": 0.2
     },
     {
-     "name": "Exponential",
-     "tier": "broad"
+     "main": "Exponential",
+     "p": 0.17
     },
     {
-     "name": "Charging",
-     "tier": "broad"
+     "main": "Charging",
+     "p": 0.15
     },
     {
-     "name": "Discharging",
-     "tier": "broad"
+     "main": "Discharging",
+     "p": 0.13
     },
     {
-     "name": "Tau = RC",
-     "tier": "medium"
+     "main": "Tau = RC",
+     "p": 0.048
     },
     {
-     "name": "Capacitor acts like a wire at first",
-     "tier": "medium"
+     "main": "Capacitor acts like a wire at first",
+     "p": 0.043
     },
     {
-     "name": "Capacitor acts like an open circuit eventually",
-     "tier": "medium"
+     "main": "Capacitor acts like an open circuit eventually",
+     "p": 0.038
     },
     {
-     "name": "63 percent",
-     "tier": "medium"
+     "main": "63 percent",
+     "p": 0.034
     },
     {
-     "name": "Current decays",
-     "tier": "medium"
+     "main": "Current decays",
+     "p": 0.03
     },
     {
-     "name": "Q(t) = C emf (1 - e^(-t/RC))",
-     "tier": "niche"
+     "main": "Q(t) = C emf (1 - e^(-t/RC))",
+     "p": 0.0024
     },
     {
-     "name": "I(t) = e^(-t/RC)",
-     "tier": "niche"
+     "main": "I(t) = e^(-t/RC)",
+     "p": 0.0021
     },
     {
-     "name": "Differential equation",
-     "tier": "niche"
+     "main": "Differential equation",
+     "p": 0.0018
     },
     {
-     "name": "Half-life ln 2 times RC",
-     "tier": "niche"
+     "main": "Half-life ln 2 times RC",
+     "p": 0.0016
     },
     {
-     "name": "37 percent",
-     "tier": "niche"
+     "main": "37 percent",
+     "p": 0.0014
     },
     {
-     "name": "Energy dissipated in resistor",
-     "tier": "niche"
+     "main": "Energy dissipated in resistor",
+     "p": 0.0012
     },
     {
-     "name": "Energy stored in capacitor",
-     "tier": "niche"
+     "main": "Energy stored in capacitor",
+     "p": 0.001
     },
     {
-     "name": "Steady state",
-     "tier": "niche"
+     "main": "Steady state",
+     "p": 0.0009
     },
     {
-     "name": "Transient",
-     "tier": "niche"
+     "main": "Transient",
+     "p": 0.00078
     },
     {
-     "name": "Initial current emf over R",
-     "tier": "niche"
+     "main": "Initial current emf over R",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -1163,88 +1163,88 @@
    "topic": "Magnetic Fields",
    "answers": [
     {
-     "name": "Magnet",
-     "tier": "broad"
+     "main": "Magnet",
+     "p": 0.18
     },
     {
-     "name": "Current",
-     "tier": "broad"
+     "main": "Current",
+     "p": 0.15
     },
     {
-     "name": "Wire",
-     "tier": "broad"
+     "main": "Wire",
+     "p": 0.13
     },
     {
-     "name": "Electromagnet",
-     "tier": "broad"
+     "main": "Electromagnet",
+     "p": 0.11
     },
     {
-     "name": "Earth",
-     "tier": "broad"
+     "main": "Earth",
+     "p": 0.096
     },
     {
-     "name": "Moving charge",
-     "tier": "medium"
+     "main": "Moving charge",
+     "p": 0.042
     },
     {
-     "name": "Solenoid",
-     "tier": "medium"
+     "main": "Solenoid",
+     "p": 0.038
     },
     {
-     "name": "Current loop",
-     "tier": "medium"
+     "main": "Current loop",
+     "p": 0.034
     },
     {
-     "name": "Toroid",
-     "tier": "medium"
+     "main": "Toroid",
+     "p": 0.03
     },
     {
-     "name": "Bar magnet",
-     "tier": "medium"
+     "main": "Bar magnet",
+     "p": 0.027
     },
     {
-     "name": "Electron spin",
-     "tier": "niche"
+     "main": "Electron spin",
+     "p": 0.0021
     },
     {
-     "name": "Magnetic dipole",
-     "tier": "niche"
+     "main": "Magnetic dipole",
+     "p": 0.0018
     },
     {
-     "name": "Changing electric field",
-     "tier": "niche"
+     "main": "Changing electric field",
+     "p": 0.0016
     },
     {
-     "name": "Displacement current",
-     "tier": "niche"
+     "main": "Displacement current",
+     "p": 0.0014
     },
     {
-     "name": "Neutron star",
-     "tier": "niche"
+     "main": "Neutron star",
+     "p": 0.0012
     },
     {
-     "name": "Sun",
-     "tier": "niche"
+     "main": "Sun",
+     "p": 0.0011
     },
     {
-     "name": "Atomic orbital motion",
-     "tier": "niche"
+     "main": "Atomic orbital motion",
+     "p": 0.00092
     },
     {
-     "name": "Ferromagnet",
-     "tier": "niche"
+     "main": "Ferromagnet",
+     "p": 0.0008
     },
     {
-     "name": "Superconducting magnet",
-     "tier": "niche"
+     "main": "Superconducting magnet",
+     "p": 0.00069
     },
     {
-     "name": "Helmholtz coil",
-     "tier": "niche"
+     "main": "Helmholtz coil",
+     "p": 0.0006
     },
     {
-     "name": "Long straight wire",
-     "tier": "niche"
+     "main": "Long straight wire",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -1258,84 +1258,84 @@
    "topic": "Magnetic Forces",
    "answers": [
     {
-     "name": "F = qv cross B",
-     "tier": "broad"
+     "main": "F = qv cross B",
+     "p": 0.2
     },
     {
-     "name": "Right-hand rule",
-     "tier": "broad"
+     "main": "Right-hand rule",
+     "p": 0.17
     },
     {
-     "name": "Perpendicular to velocity",
-     "tier": "broad"
+     "main": "Perpendicular to velocity",
+     "p": 0.15
     },
     {
-     "name": "Circular motion",
-     "tier": "broad"
+     "main": "Circular motion",
+     "p": 0.13
     },
     {
-     "name": "F = IL cross B",
-     "tier": "medium"
+     "main": "F = IL cross B",
+     "p": 0.048
     },
     {
-     "name": "No work done",
-     "tier": "medium"
+     "main": "No work done",
+     "p": 0.043
     },
     {
-     "name": "Radius r = mv / qB",
-     "tier": "medium"
+     "main": "Radius r = mv / qB",
+     "p": 0.038
     },
     {
-     "name": "Cyclotron",
-     "tier": "medium"
+     "main": "Cyclotron",
+     "p": 0.034
     },
     {
-     "name": "Helix",
-     "tier": "medium"
+     "main": "Helix",
+     "p": 0.03
     },
     {
-     "name": "Cyclotron frequency",
-     "tier": "niche"
+     "main": "Cyclotron frequency",
+     "p": 0.0024
     },
     {
-     "name": "Velocity selector",
-     "tier": "niche"
+     "main": "Velocity selector",
+     "p": 0.0021
     },
     {
-     "name": "Mass spectrometer",
-     "tier": "niche"
+     "main": "Mass spectrometer",
+     "p": 0.0018
     },
     {
-     "name": "Hall effect",
-     "tier": "niche"
+     "main": "Hall effect",
+     "p": 0.0016
     },
     {
-     "name": "Lorentz force",
-     "tier": "niche"
+     "main": "Lorentz force",
+     "p": 0.0014
     },
     {
-     "name": "Force between parallel wires",
-     "tier": "niche"
+     "main": "Force between parallel wires",
+     "p": 0.0012
     },
     {
-     "name": "Torque on a current loop",
-     "tier": "niche"
+     "main": "Torque on a current loop",
+     "p": 0.001
     },
     {
-     "name": "Magnetic dipole moment",
-     "tier": "niche"
+     "main": "Magnetic dipole moment",
+     "p": 0.0009
     },
     {
-     "name": "Wires with parallel currents attract",
-     "tier": "niche"
+     "main": "Wires with parallel currents attract",
+     "p": 0.00078
     },
     {
-     "name": "Antiparallel currents repel",
-     "tier": "niche"
+     "main": "Antiparallel currents repel",
+     "p": 0.00068
     },
     {
-     "name": "Magnetic bottle",
-     "tier": "niche"
+     "main": "Magnetic bottle",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -1349,86 +1349,86 @@
    "topic": "Magnetic Forces",
    "answers": [
     {
-     "name": "Electric motor",
-     "tier": "broad",
+     "main": "Electric motor",
      "aliases": [
       "motor"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Speaker",
-     "tier": "broad",
+     "main": "Speaker",
      "aliases": [
       "loudspeaker"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "MRI",
-     "tier": "broad"
+     "main": "MRI",
+     "p": 0.15
     },
     {
-     "name": "Compass",
-     "tier": "broad"
+     "main": "Compass",
+     "p": 0.13
     },
     {
-     "name": "Mass spectrometer",
-     "tier": "medium"
+     "main": "Mass spectrometer",
+     "p": 0.048
     },
     {
-     "name": "Cyclotron",
-     "tier": "medium"
+     "main": "Cyclotron",
+     "p": 0.043
     },
     {
-     "name": "Galvanometer",
-     "tier": "medium"
+     "main": "Galvanometer",
+     "p": 0.038
     },
     {
-     "name": "Particle accelerator",
-     "tier": "medium"
+     "main": "Particle accelerator",
+     "p": 0.034
     },
     {
-     "name": "Hall probe",
-     "tier": "medium"
+     "main": "Hall probe",
+     "p": 0.03
     },
     {
-     "name": "Velocity selector",
-     "tier": "niche"
+     "main": "Velocity selector",
+     "p": 0.0024
     },
     {
-     "name": "Railgun",
-     "tier": "niche"
+     "main": "Railgun",
+     "p": 0.0021
     },
     {
-     "name": "Maglev train",
-     "tier": "niche"
+     "main": "Maglev train",
+     "p": 0.0018
     },
     {
-     "name": "Cathode ray tube",
-     "tier": "niche"
+     "main": "Cathode ray tube",
+     "p": 0.0016
     },
     {
-     "name": "Ammeter coil",
-     "tier": "niche"
+     "main": "Ammeter coil",
+     "p": 0.0014
     },
     {
-     "name": "Magnetron",
-     "tier": "niche"
+     "main": "Magnetron",
+     "p": 0.0012
     },
     {
-     "name": "Hard drive read head",
-     "tier": "niche"
+     "main": "Hard drive read head",
+     "p": 0.001
     },
     {
-     "name": "Tokamak",
-     "tier": "niche"
+     "main": "Tokamak",
+     "p": 0.0009
     },
     {
-     "name": "Hall effect sensor",
-     "tier": "niche"
+     "main": "Hall effect sensor",
+     "p": 0.00078
     },
     {
-     "name": "Aurora",
-     "tier": "niche"
+     "main": "Aurora",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -1442,85 +1442,85 @@
    "topic": "Biot-Savart Law",
    "answers": [
     {
-     "name": "Straight wire",
-     "tier": "broad",
+     "main": "Straight wire",
      "aliases": [
       "finite wire"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Circular loop",
-     "tier": "broad",
+     "main": "Circular loop",
      "aliases": [
       "current loop"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Arc of current",
-     "tier": "broad",
+     "main": "Arc of current",
      "aliases": [
       "arc"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Center of a loop",
-     "tier": "broad"
+     "main": "Center of a loop",
+     "p": 0.13
     },
     {
-     "name": "Point on the axis of a loop",
-     "tier": "medium"
+     "main": "Point on the axis of a loop",
+     "p": 0.048
     },
     {
-     "name": "Semicircular wire",
-     "tier": "medium"
+     "main": "Semicircular wire",
+     "p": 0.043
     },
     {
-     "name": "Square loop",
-     "tier": "medium"
+     "main": "Square loop",
+     "p": 0.038
     },
     {
-     "name": "Finite segment",
-     "tier": "medium"
+     "main": "Finite segment",
+     "p": 0.034
     },
     {
-     "name": "Helmholtz coils",
-     "tier": "medium"
+     "main": "Helmholtz coils",
+     "p": 0.03
     },
     {
-     "name": "Field at the center of an arc",
-     "tier": "niche"
+     "main": "Field at the center of an arc",
+     "p": 0.0024
     },
     {
-     "name": "Rotating charged disk",
-     "tier": "niche"
+     "main": "Rotating charged disk",
+     "p": 0.0021
     },
     {
-     "name": "Spiral of wire",
-     "tier": "niche"
+     "main": "Spiral of wire",
+     "p": 0.0018
     },
     {
-     "name": "Polygon loop",
-     "tier": "niche"
+     "main": "Polygon loop",
+     "p": 0.0016
     },
     {
-     "name": "Hairpin wire",
-     "tier": "niche"
+     "main": "Hairpin wire",
+     "p": 0.0014
     },
     {
-     "name": "Moving point charge",
-     "tier": "niche"
+     "main": "Moving point charge",
+     "p": 0.0012
     },
     {
-     "name": "Dipole field far away",
-     "tier": "niche"
+     "main": "Dipole field far away",
+     "p": 0.001
     },
     {
-     "name": "Superposition of segments",
-     "tier": "niche"
+     "main": "Superposition of segments",
+     "p": 0.0009
     },
     {
-     "name": "Field at a corner",
-     "tier": "niche"
+     "main": "Field at a corner",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -1534,74 +1534,74 @@
    "topic": "Ampère's Law",
    "answers": [
     {
-     "name": "Long straight wire",
-     "tier": "broad",
+     "main": "Long straight wire",
      "aliases": [
       "infinite wire"
-     ]
+     ],
+     "p": 0.24
     },
     {
-     "name": "Solenoid",
-     "tier": "broad"
+     "main": "Solenoid",
+     "p": 0.21
     },
     {
-     "name": "Toroid",
-     "tier": "broad"
+     "main": "Toroid",
+     "p": 0.18
     },
     {
-     "name": "Coaxial cable",
-     "tier": "medium"
+     "main": "Coaxial cable",
+     "p": 0.059
     },
     {
-     "name": "Thick wire",
-     "tier": "medium",
+     "main": "Thick wire",
      "aliases": [
       "solid cylinder"
-     ]
+     ],
+     "p": 0.052
     },
     {
-     "name": "Infinite sheet of current",
-     "tier": "medium"
+     "main": "Infinite sheet of current",
+     "p": 0.046
     },
     {
-     "name": "Hollow cylinder",
-     "tier": "medium"
+     "main": "Hollow cylinder",
+     "p": 0.041
     },
     {
-     "name": "Nonuniform current density in a wire",
-     "tier": "niche"
+     "main": "Nonuniform current density in a wire",
+     "p": 0.0029
     },
     {
-     "name": "Field inside a wire",
-     "tier": "niche"
+     "main": "Field inside a wire",
+     "p": 0.0026
     },
     {
-     "name": "Field outside a coax",
-     "tier": "niche"
+     "main": "Field outside a coax",
+     "p": 0.0022
     },
     {
-     "name": "Thick slab of current",
-     "tier": "niche"
+     "main": "Thick slab of current",
+     "p": 0.0019
     },
     {
-     "name": "Current sheet pair",
-     "tier": "niche"
+     "main": "Current sheet pair",
+     "p": 0.0017
     },
     {
-     "name": "Amperian loop",
-     "tier": "niche"
+     "main": "Amperian loop",
+     "p": 0.0015
     },
     {
-     "name": "Ideal solenoid",
-     "tier": "niche"
+     "main": "Ideal solenoid",
+     "p": 0.0013
     },
     {
-     "name": "Rectangular Amperian loop",
-     "tier": "niche"
+     "main": "Rectangular Amperian loop",
+     "p": 0.0011
     },
     {
-     "name": "Circular Amperian loop",
-     "tier": "niche"
+     "main": "Circular Amperian loop",
+     "p": 0.00096
     }
    ],
    "decoys": [
@@ -1615,84 +1615,84 @@
    "topic": "Biot-Savart Law",
    "answers": [
     {
-     "name": "Magnetic field",
-     "tier": "broad"
+     "main": "Magnetic field",
+     "p": 0.2
     },
     {
-     "name": "Current",
-     "tier": "broad"
+     "main": "Current",
+     "p": 0.17
     },
     {
-     "name": "Permeability",
-     "tier": "broad"
+     "main": "Permeability",
+     "p": 0.15
     },
     {
-     "name": "Mu naught",
-     "tier": "broad"
+     "main": "Mu naught",
+     "p": 0.13
     },
     {
-     "name": "Amperian loop",
-     "tier": "medium"
+     "main": "Amperian loop",
+     "p": 0.048
     },
     {
-     "name": "Enclosed current",
-     "tier": "medium"
+     "main": "Enclosed current",
+     "p": 0.043
     },
     {
-     "name": "Line integral of B",
-     "tier": "medium"
+     "main": "Line integral of B",
+     "p": 0.038
     },
     {
-     "name": "Right-hand rule",
-     "tier": "medium"
+     "main": "Right-hand rule",
+     "p": 0.034
     },
     {
-     "name": "Cross product",
-     "tier": "medium"
+     "main": "Cross product",
+     "p": 0.03
     },
     {
-     "name": "dB = mu0 I dl cross r hat / 4 pi r squared",
-     "tier": "niche"
+     "main": "dB = mu0 I dl cross r hat / 4 pi r squared",
+     "p": 0.0024
     },
     {
-     "name": "Current density",
-     "tier": "niche"
+     "main": "Current density",
+     "p": 0.0021
     },
     {
-     "name": "Displacement current",
-     "tier": "niche"
+     "main": "Displacement current",
+     "p": 0.0018
     },
     {
-     "name": "Ampère-Maxwell law",
-     "tier": "niche"
+     "main": "Ampère-Maxwell law",
+     "p": 0.0016
     },
     {
-     "name": "Superposition",
-     "tier": "niche"
+     "main": "Superposition",
+     "p": 0.0014
     },
     {
-     "name": "n turns per length",
-     "tier": "niche"
+     "main": "n turns per length",
+     "p": 0.0012
     },
     {
-     "name": "B = mu0 n I",
-     "tier": "niche"
+     "main": "B = mu0 n I",
+     "p": 0.001
     },
     {
-     "name": "B = mu0 I / 2 pi r",
-     "tier": "niche"
+     "main": "B = mu0 I / 2 pi r",
+     "p": 0.0009
     },
     {
-     "name": "Closed path",
-     "tier": "niche"
+     "main": "Closed path",
+     "p": 0.00078
     },
     {
-     "name": "Magnetic constant",
-     "tier": "niche"
+     "main": "Magnetic constant",
+     "p": 0.00068
     },
     {
-     "name": "Tesla",
-     "tier": "niche"
+     "main": "Tesla",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -1706,84 +1706,84 @@
    "topic": "Electromagnetic Induction",
    "answers": [
     {
-     "name": "Move a magnet",
-     "tier": "broad"
+     "main": "Move a magnet",
+     "p": 0.2
     },
     {
-     "name": "Move a coil",
-     "tier": "broad"
+     "main": "Move a coil",
+     "p": 0.17
     },
     {
-     "name": "Change the magnetic field",
-     "tier": "broad"
+     "main": "Change the magnetic field",
+     "p": 0.15
     },
     {
-     "name": "Rotate a loop",
-     "tier": "broad"
+     "main": "Rotate a loop",
+     "p": 0.13
     },
     {
-     "name": "Change the area of a loop",
-     "tier": "medium"
+     "main": "Change the area of a loop",
+     "p": 0.048
     },
     {
-     "name": "Change the angle",
-     "tier": "medium"
+     "main": "Change the angle",
+     "p": 0.043
     },
     {
-     "name": "Moving rod on rails",
-     "tier": "medium"
+     "main": "Moving rod on rails",
+     "p": 0.038
     },
     {
-     "name": "Changing current in a nearby coil",
-     "tier": "medium"
+     "main": "Changing current in a nearby coil",
+     "p": 0.034
     },
     {
-     "name": "Generator",
-     "tier": "medium"
+     "main": "Generator",
+     "p": 0.03
     },
     {
-     "name": "Motional EMF",
-     "tier": "niche"
+     "main": "Motional EMF",
+     "p": 0.0024
     },
     {
-     "name": "Mutual inductance",
-     "tier": "niche"
+     "main": "Mutual inductance",
+     "p": 0.0021
     },
     {
-     "name": "Self-inductance",
-     "tier": "niche"
+     "main": "Self-inductance",
+     "p": 0.0018
     },
     {
-     "name": "Eddy currents",
-     "tier": "niche"
+     "main": "Eddy currents",
+     "p": 0.0016
     },
     {
-     "name": "Changing flux",
-     "tier": "niche"
+     "main": "Changing flux",
+     "p": 0.0014
     },
     {
-     "name": "Transformer",
-     "tier": "niche"
+     "main": "Transformer",
+     "p": 0.0012
     },
     {
-     "name": "Sliding bar",
-     "tier": "niche"
+     "main": "Sliding bar",
+     "p": 0.001
     },
     {
-     "name": "Expanding loop",
-     "tier": "niche"
+     "main": "Expanding loop",
+     "p": 0.0009
     },
     {
-     "name": "Spinning disk",
-     "tier": "niche"
+     "main": "Spinning disk",
+     "p": 0.00078
     },
     {
-     "name": "Pulling a loop out of a field",
-     "tier": "niche"
+     "main": "Pulling a loop out of a field",
+     "p": 0.00068
     },
     {
-     "name": "Time-varying B field",
-     "tier": "niche"
+     "main": "Time-varying B field",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -1797,88 +1797,88 @@
    "topic": "Electromagnetic Induction",
    "answers": [
     {
-     "name": "Magnetic flux",
-     "tier": "broad"
+     "main": "Magnetic flux",
+     "p": 0.18
     },
     {
-     "name": "Induced EMF",
-     "tier": "broad"
+     "main": "Induced EMF",
+     "p": 0.15
     },
     {
-     "name": "Faraday's law",
-     "tier": "broad"
+     "main": "Faraday's law",
+     "p": 0.13
     },
     {
-     "name": "Lenz's law",
-     "tier": "broad"
+     "main": "Lenz's law",
+     "p": 0.11
     },
     {
-     "name": "Induced current",
-     "tier": "broad"
+     "main": "Induced current",
+     "p": 0.096
     },
     {
-     "name": "Weber",
-     "tier": "medium"
+     "main": "Weber",
+     "p": 0.042
     },
     {
-     "name": "Rate of change of flux",
-     "tier": "medium"
+     "main": "Rate of change of flux",
+     "p": 0.038
     },
     {
-     "name": "Motional EMF = BLv",
-     "tier": "medium"
+     "main": "Motional EMF = BLv",
+     "p": 0.034
     },
     {
-     "name": "Opposes the change",
-     "tier": "medium"
+     "main": "Opposes the change",
+     "p": 0.03
     },
     {
-     "name": "Coil with N turns",
-     "tier": "medium"
+     "main": "Coil with N turns",
+     "p": 0.027
     },
     {
-     "name": "EMF = -d(Phi)/dt",
-     "tier": "niche"
+     "main": "EMF = -d(Phi)/dt",
+     "p": 0.0021
     },
     {
-     "name": "Induced electric field",
-     "tier": "niche"
+     "main": "Induced electric field",
+     "p": 0.0018
     },
     {
-     "name": "Nonconservative electric field",
-     "tier": "niche"
+     "main": "Nonconservative electric field",
+     "p": 0.0016
     },
     {
-     "name": "Eddy current braking",
-     "tier": "niche"
+     "main": "Eddy current braking",
+     "p": 0.0014
     },
     {
-     "name": "Magnetic damping",
-     "tier": "niche"
+     "main": "Magnetic damping",
+     "p": 0.0012
     },
     {
-     "name": "Back EMF",
-     "tier": "niche"
+     "main": "Back EMF",
+     "p": 0.0011
     },
     {
-     "name": "Flux linkage",
-     "tier": "niche"
+     "main": "Flux linkage",
+     "p": 0.00092
     },
     {
-     "name": "Line integral of E equals minus dPhi/dt",
-     "tier": "niche"
+     "main": "Line integral of E equals minus dPhi/dt",
+     "p": 0.0008
     },
     {
-     "name": "Jumping ring",
-     "tier": "niche"
+     "main": "Jumping ring",
+     "p": 0.00069
     },
     {
-     "name": "Magnet falling through a copper tube",
-     "tier": "niche"
+     "main": "Magnet falling through a copper tube",
+     "p": 0.0006
     },
     {
-     "name": "Conservation of energy",
-     "tier": "niche"
+     "main": "Conservation of energy",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -1892,87 +1892,87 @@
    "topic": "Electromagnetic Induction",
    "answers": [
     {
-     "name": "Generator",
-     "tier": "broad"
+     "main": "Generator",
+     "p": 0.2
     },
     {
-     "name": "Transformer",
-     "tier": "broad"
+     "main": "Transformer",
+     "p": 0.17
     },
     {
-     "name": "Induction cooktop",
-     "tier": "broad"
+     "main": "Induction cooktop",
+     "p": 0.15
     },
     {
-     "name": "Wireless charger",
-     "tier": "broad"
+     "main": "Wireless charger",
+     "p": 0.13
     },
     {
-     "name": "Electric guitar pickup",
-     "tier": "medium"
+     "main": "Electric guitar pickup",
+     "p": 0.048
     },
     {
-     "name": "Metal detector",
-     "tier": "medium"
+     "main": "Metal detector",
+     "p": 0.043
     },
     {
-     "name": "Eddy current brakes",
-     "tier": "medium"
+     "main": "Eddy current brakes",
+     "p": 0.038
     },
     {
-     "name": "Credit card chip reader",
-     "tier": "medium"
+     "main": "Credit card chip reader",
+     "p": 0.034
     },
     {
-     "name": "Microphone",
-     "tier": "medium"
+     "main": "Microphone",
+     "p": 0.03
     },
     {
-     "name": "Magnetic levitation",
-     "tier": "niche"
+     "main": "Magnetic levitation",
+     "p": 0.0024
     },
     {
-     "name": "Induction furnace",
-     "tier": "niche"
+     "main": "Induction furnace",
+     "p": 0.0021
     },
     {
-     "name": "Ground fault interrupter",
-     "tier": "niche",
+     "main": "Ground fault interrupter",
      "aliases": [
       "GFCI"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Seismometer",
-     "tier": "niche"
+     "main": "Seismometer",
+     "p": 0.0016
     },
     {
-     "name": "Shake flashlight",
-     "tier": "niche"
+     "main": "Shake flashlight",
+     "p": 0.0014
     },
     {
-     "name": "Traffic loop detector",
-     "tier": "niche"
+     "main": "Traffic loop detector",
+     "p": 0.0012
     },
     {
-     "name": "Regenerative braking",
-     "tier": "niche"
+     "main": "Regenerative braking",
+     "p": 0.001
     },
     {
-     "name": "Jumping ring",
-     "tier": "niche"
+     "main": "Jumping ring",
+     "p": 0.0009
     },
     {
-     "name": "Tape player head",
-     "tier": "niche"
+     "main": "Tape player head",
+     "p": 0.00078
     },
     {
-     "name": "Alternator",
-     "tier": "niche"
+     "main": "Alternator",
+     "p": 0.00068
     },
     {
-     "name": "Induction motor",
-     "tier": "niche"
+     "main": "Induction motor",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -1986,80 +1986,80 @@
    "topic": "Inductance",
    "answers": [
     {
-     "name": "Inductor",
-     "tier": "broad"
+     "main": "Inductor",
+     "p": 0.2
     },
     {
-     "name": "Inductance",
-     "tier": "broad"
+     "main": "Inductance",
+     "p": 0.17
     },
     {
-     "name": "Henry",
-     "tier": "broad"
+     "main": "Henry",
+     "p": 0.15
     },
     {
-     "name": "Self-inductance",
-     "tier": "broad"
+     "main": "Self-inductance",
+     "p": 0.13
     },
     {
-     "name": "Mutual inductance",
-     "tier": "medium"
+     "main": "Mutual inductance",
+     "p": 0.048
     },
     {
-     "name": "EMF = -L dI/dt",
-     "tier": "medium"
+     "main": "EMF = -L dI/dt",
+     "p": 0.043
     },
     {
-     "name": "Back EMF",
-     "tier": "medium"
+     "main": "Back EMF",
+     "p": 0.038
     },
     {
-     "name": "Solenoid inductance",
-     "tier": "medium"
+     "main": "Solenoid inductance",
+     "p": 0.034
     },
     {
-     "name": "Energy in an inductor",
-     "tier": "medium"
+     "main": "Energy in an inductor",
+     "p": 0.03
     },
     {
-     "name": "L = N Phi / I",
-     "tier": "niche"
+     "main": "L = N Phi / I",
+     "p": 0.0024
     },
     {
-     "name": "One half L I squared",
-     "tier": "niche"
+     "main": "One half L I squared",
+     "p": 0.0021
     },
     {
-     "name": "Magnetic energy density",
-     "tier": "niche"
+     "main": "Magnetic energy density",
+     "p": 0.0018
     },
     {
-     "name": "u = B squared over 2 mu0",
-     "tier": "niche"
+     "main": "u = B squared over 2 mu0",
+     "p": 0.0016
     },
     {
-     "name": "Inductance of a toroid",
-     "tier": "niche"
+     "main": "Inductance of a toroid",
+     "p": 0.0014
     },
     {
-     "name": "Coupled coils",
-     "tier": "niche"
+     "main": "Coupled coils",
+     "p": 0.0012
     },
     {
-     "name": "Inductor resists change in current",
-     "tier": "niche"
+     "main": "Inductor resists change in current",
+     "p": 0.001
     },
     {
-     "name": "Inductors in series",
-     "tier": "niche"
+     "main": "Inductors in series",
+     "p": 0.0009
     },
     {
-     "name": "Inductors in parallel",
-     "tier": "niche"
+     "main": "Inductors in parallel",
+     "p": 0.00078
     },
     {
-     "name": "Coefficient of coupling",
-     "tier": "niche"
+     "main": "Coefficient of coupling",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -2073,68 +2073,68 @@
    "topic": "Inductance",
    "answers": [
     {
-     "name": "Time constant",
-     "tier": "broad"
+     "main": "Time constant",
+     "p": 0.21
     },
     {
-     "name": "L over R",
-     "tier": "broad"
+     "main": "L over R",
+     "p": 0.18
     },
     {
-     "name": "Exponential",
-     "tier": "broad"
+     "main": "Exponential",
+     "p": 0.15
     },
     {
-     "name": "Current grows",
-     "tier": "broad"
+     "main": "Current grows",
+     "p": 0.13
     },
     {
-     "name": "Inductor acts like an open circuit at first",
-     "tier": "medium"
+     "main": "Inductor acts like an open circuit at first",
+     "p": 0.05
     },
     {
-     "name": "Inductor acts like a wire eventually",
-     "tier": "medium"
+     "main": "Inductor acts like a wire eventually",
+     "p": 0.044
     },
     {
-     "name": "Current decays when disconnected",
-     "tier": "medium"
+     "main": "Current decays when disconnected",
+     "p": 0.039
     },
     {
-     "name": "Back EMF",
-     "tier": "medium"
+     "main": "Back EMF",
+     "p": 0.035
     },
     {
-     "name": "I(t) =(1 - e^(-Rt/L))",
-     "tier": "niche"
+     "main": "I(t) =(1 - e^(-Rt/L))",
+     "p": 0.0025
     },
     {
-     "name": "Energy stored in the inductor",
-     "tier": "niche"
+     "main": "Energy stored in the inductor",
+     "p": 0.0022
     },
     {
-     "name": "Spark when switch opens",
-     "tier": "niche"
+     "main": "Spark when switch opens",
+     "p": 0.0019
     },
     {
-     "name": "Differential equation",
-     "tier": "niche"
+     "main": "Differential equation",
+     "p": 0.0016
     },
     {
-     "name": "63 percent",
-     "tier": "niche"
+     "main": "63 percent",
+     "p": 0.0014
     },
     {
-     "name": "Steady-state current",
-     "tier": "niche"
+     "main": "Steady-state current",
+     "p": 0.0012
     },
     {
-     "name": "Voltage across inductor decays",
-     "tier": "niche"
+     "main": "Voltage across inductor decays",
+     "p": 0.0011
     },
     {
-     "name": "Transient response",
-     "tier": "niche"
+     "main": "Transient response",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -2148,72 +2148,72 @@
    "topic": "Inductance",
    "answers": [
     {
-     "name": "Oscillation",
-     "tier": "broad"
+     "main": "Oscillation",
+     "p": 0.21
     },
     {
-     "name": "Resonance",
-     "tier": "broad"
+     "main": "Resonance",
+     "p": 0.18
     },
     {
-     "name": "Frequency",
-     "tier": "broad"
+     "main": "Frequency",
+     "p": 0.15
     },
     {
-     "name": "Energy sloshes",
-     "tier": "broad"
+     "main": "Energy sloshes",
+     "p": 0.13
     },
     {
-     "name": "omega = 1 / sqrt(LC)",
-     "tier": "medium"
+     "main": "omega = 1 / sqrt(LC)",
+     "p": 0.05
     },
     {
-     "name": "Charge oscillates sinusoidally",
-     "tier": "medium"
+     "main": "Charge oscillates sinusoidally",
+     "p": 0.044
     },
     {
-     "name": "Energy shifts between capacitor and inductor",
-     "tier": "medium"
+     "main": "Energy shifts between capacitor and inductor",
+     "p": 0.039
     },
     {
-     "name": "Analog to a mass on a spring",
-     "tier": "medium"
+     "main": "Analog to a mass on a spring",
+     "p": 0.035
     },
     {
-     "name": "Q(t) = Q max cos(omega t)",
-     "tier": "niche"
+     "main": "Q(t) = Q max cos(omega t)",
+     "p": 0.0025
     },
     {
-     "name": "Current is maximum when charge is zero",
-     "tier": "niche"
+     "main": "Current is maximum when charge is zero",
+     "p": 0.0022
     },
     {
-     "name": "Total energy constant",
-     "tier": "niche"
+     "main": "Total energy constant",
+     "p": 0.0019
     },
     {
-     "name": "Differential equation like SHM",
-     "tier": "niche"
+     "main": "Differential equation like SHM",
+     "p": 0.0016
     },
     {
-     "name": "LRC damping",
-     "tier": "niche"
+     "main": "LRC damping",
+     "p": 0.0014
     },
     {
-     "name": "Tuning circuit",
-     "tier": "niche"
+     "main": "Tuning circuit",
+     "p": 0.0012
     },
     {
-     "name": "Radio receiver",
-     "tier": "niche"
+     "main": "Radio receiver",
+     "p": 0.0011
     },
     {
-     "name": "Period 2 pi sqrt(LC)",
-     "tier": "niche"
+     "main": "Period 2 pi sqrt(LC)",
+     "p": 0.00094
     },
     {
-     "name": "Phase difference between Q and I",
-     "tier": "niche"
+     "main": "Phase difference between Q and I",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -2227,83 +2227,83 @@
    "topic": "Maxwell's Equations",
    "answers": [
     {
-     "name": "Gauss's law",
-     "tier": "broad"
+     "main": "Gauss's law",
+     "p": 0.2
     },
     {
-     "name": "Faraday's law",
-     "tier": "broad"
+     "main": "Faraday's law",
+     "p": 0.17
     },
     {
-     "name": "Ampère's law",
-     "tier": "broad",
+     "main": "Ampère's law",
      "aliases": [
       "Ampere's law"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Gauss's law for magnetism",
-     "tier": "broad"
+     "main": "Gauss's law for magnetism",
+     "p": 0.13
     },
     {
-     "name": "Ampère-Maxwell law",
-     "tier": "medium"
+     "main": "Ampère-Maxwell law",
+     "p": 0.048
     },
     {
-     "name": "Displacement current",
-     "tier": "medium"
+     "main": "Displacement current",
+     "p": 0.043
     },
     {
-     "name": "Electric flux",
-     "tier": "medium"
+     "main": "Electric flux",
+     "p": 0.038
     },
     {
-     "name": "Magnetic flux",
-     "tier": "medium"
+     "main": "Magnetic flux",
+     "p": 0.034
     },
     {
-     "name": "No magnetic monopoles",
-     "tier": "medium"
+     "main": "No magnetic monopoles",
+     "p": 0.03
     },
     {
-     "name": "Divergence",
-     "tier": "niche"
+     "main": "Divergence",
+     "p": 0.0024
     },
     {
-     "name": "Curl",
-     "tier": "niche"
+     "main": "Curl",
+     "p": 0.0021
     },
     {
-     "name": "Epsilon naught",
-     "tier": "niche"
+     "main": "Epsilon naught",
+     "p": 0.0018
     },
     {
-     "name": "Mu naught",
-     "tier": "niche"
+     "main": "Mu naught",
+     "p": 0.0016
     },
     {
-     "name": "Speed of light = 1 / sqrt(mu0 epsilon0)",
-     "tier": "niche"
+     "main": "Speed of light = 1 / sqrt(mu0 epsilon0)",
+     "p": 0.0014
     },
     {
-     "name": "Electromagnetic waves",
-     "tier": "niche"
+     "main": "Electromagnetic waves",
+     "p": 0.0012
     },
     {
-     "name": "Integral form",
-     "tier": "niche"
+     "main": "Integral form",
+     "p": 0.001
     },
     {
-     "name": "Differential form",
-     "tier": "niche"
+     "main": "Differential form",
+     "p": 0.0009
     },
     {
-     "name": "Changing electric field creates magnetic field",
-     "tier": "niche"
+     "main": "Changing electric field creates magnetic field",
+     "p": 0.00078
     },
     {
-     "name": "Changing magnetic field creates electric field",
-     "tier": "niche"
+     "main": "Changing magnetic field creates electric field",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -2317,95 +2317,95 @@
    "topic": "Units",
    "answers": [
     {
-     "name": "Volt",
-     "tier": "broad"
+     "main": "Volt",
+     "p": 0.18
     },
     {
-     "name": "Ampere",
-     "tier": "broad",
+     "main": "Ampere",
      "aliases": [
       "amp"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Ohm",
-     "tier": "broad"
+     "main": "Ohm",
+     "p": 0.13
     },
     {
-     "name": "Coulomb",
-     "tier": "broad"
+     "main": "Coulomb",
+     "p": 0.11
     },
     {
-     "name": "Watt",
-     "tier": "broad"
+     "main": "Watt",
+     "p": 0.096
     },
     {
-     "name": "Farad",
-     "tier": "medium"
+     "main": "Farad",
+     "p": 0.042
     },
     {
-     "name": "Henry",
-     "tier": "medium"
+     "main": "Henry",
+     "p": 0.038
     },
     {
-     "name": "Tesla",
-     "tier": "medium"
+     "main": "Tesla",
+     "p": 0.034
     },
     {
-     "name": "Weber",
-     "tier": "medium"
+     "main": "Weber",
+     "p": 0.03
     },
     {
-     "name": "Siemens",
-     "tier": "medium"
+     "main": "Siemens",
+     "p": 0.027
     },
     {
-     "name": "Gauss",
-     "tier": "niche"
+     "main": "Gauss",
+     "p": 0.0021
     },
     {
-     "name": "Electron volt",
-     "tier": "niche"
+     "main": "Electron volt",
+     "p": 0.0018
     },
     {
-     "name": "Volts per meter",
-     "tier": "niche"
+     "main": "Volts per meter",
+     "p": 0.0016
     },
     {
-     "name": "Newtons per coulomb",
-     "tier": "niche"
+     "main": "Newtons per coulomb",
+     "p": 0.0014
     },
     {
-     "name": "Coulombs per square meter",
-     "tier": "niche"
+     "main": "Coulombs per square meter",
+     "p": 0.0012
     },
     {
-     "name": "Ohm-meter",
-     "tier": "niche"
+     "main": "Ohm-meter",
+     "p": 0.0011
     },
     {
-     "name": "Ampere-hour",
-     "tier": "niche"
+     "main": "Ampere-hour",
+     "p": 0.00092
     },
     {
-     "name": "Joules per coulomb",
-     "tier": "niche"
+     "main": "Joules per coulomb",
+     "p": 0.0008
     },
     {
-     "name": "Webers per square meter",
-     "tier": "niche"
+     "main": "Webers per square meter",
+     "p": 0.00069
     },
     {
-     "name": "Henrys per meter",
-     "tier": "niche"
+     "main": "Henrys per meter",
+     "p": 0.0006
     },
     {
-     "name": "Farads per meter",
-     "tier": "niche"
+     "main": "Farads per meter",
+     "p": 0.00053
     },
     {
-     "name": "Maxwell",
-     "tier": "niche"
+     "main": "Maxwell",
+     "p": 0.00046
     }
    ],
    "decoys": [
@@ -2420,83 +2420,83 @@
    "topic": "Units",
    "answers": [
     {
-     "name": "Coulomb's constant",
-     "tier": "broad",
+     "main": "Coulomb's constant",
      "aliases": [
       "k"
-     ]
+     ],
+     "p": 0.24
     },
     {
-     "name": "Elementary charge",
-     "tier": "broad",
+     "main": "Elementary charge",
      "aliases": [
       "e"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "Speed of light",
-     "tier": "broad",
+     "main": "Speed of light",
      "aliases": [
       "c"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "Permittivity of free space",
-     "tier": "medium",
+     "main": "Permittivity of free space",
      "aliases": [
       "epsilon naught"
-     ]
+     ],
+     "p": 0.059
     },
     {
-     "name": "Permeability of free space",
-     "tier": "medium",
+     "main": "Permeability of free space",
      "aliases": [
       "mu naught"
-     ]
+     ],
+     "p": 0.052
     },
     {
-     "name": "Electron mass",
-     "tier": "medium"
+     "main": "Electron mass",
+     "p": 0.046
     },
     {
-     "name": "Proton mass",
-     "tier": "medium"
+     "main": "Proton mass",
+     "p": 0.041
     },
     {
-     "name": "8.85 x 10^-12",
-     "tier": "niche"
+     "main": "8.85 x 10^-12",
+     "p": 0.0029
     },
     {
-     "name": "4 pi x 10^-7",
-     "tier": "niche"
+     "main": "4 pi x 10^-7",
+     "p": 0.0026
     },
     {
-     "name": "9 x 10^9",
-     "tier": "niche"
+     "main": "9 x 10^9",
+     "p": 0.0022
     },
     {
-     "name": "1.6 x 10^-19",
-     "tier": "niche"
+     "main": "1.6 x 10^-19",
+     "p": 0.0019
     },
     {
-     "name": "Faraday constant",
-     "tier": "niche"
+     "main": "Faraday constant",
+     "p": 0.0017
     },
     {
-     "name": "Bohr magneton",
-     "tier": "niche"
+     "main": "Bohr magneton",
+     "p": 0.0015
     },
     {
-     "name": "Fine-structure constant",
-     "tier": "niche"
+     "main": "Fine-structure constant",
+     "p": 0.0013
     },
     {
-     "name": "Impedance of free space",
-     "tier": "niche"
+     "main": "Impedance of free space",
+     "p": 0.0011
     },
     {
-     "name": "Electron charge-to-mass ratio",
-     "tier": "niche"
+     "main": "Electron charge-to-mass ratio",
+     "p": 0.00096
     }
    ],
    "decoys": [
@@ -2510,76 +2510,76 @@
    "topic": "Electric Fields",
    "answers": [
     {
-     "name": "Two opposite charges",
-     "tier": "broad"
+     "main": "Two opposite charges",
+     "p": 0.2
     },
     {
-     "name": "Dipole moment",
-     "tier": "broad"
+     "main": "Dipole moment",
+     "p": 0.17
     },
     {
-     "name": "Torque in a field",
-     "tier": "broad"
+     "main": "Torque in a field",
+     "p": 0.15
     },
     {
-     "name": "Water molecule",
-     "tier": "broad"
+     "main": "Water molecule",
+     "p": 0.13
     },
     {
-     "name": "p = qd",
-     "tier": "medium"
+     "main": "p = qd",
+     "p": 0.048
     },
     {
-     "name": "Torque = p cross E",
-     "tier": "medium"
+     "main": "Torque = p cross E",
+     "p": 0.043
     },
     {
-     "name": "Potential energy U = -p dot E",
-     "tier": "medium"
+     "main": "Potential energy U = -p dot E",
+     "p": 0.038
     },
     {
-     "name": "Field falls off as 1/r cubed",
-     "tier": "medium"
+     "main": "Field falls off as 1/r cubed",
+     "p": 0.034
     },
     {
-     "name": "Stable alignment with the field",
-     "tier": "medium"
+     "main": "Stable alignment with the field",
+     "p": 0.03
     },
     {
-     "name": "Net force zero in a uniform field",
-     "tier": "niche"
+     "main": "Net force zero in a uniform field",
+     "p": 0.0024
     },
     {
-     "name": "Net force in a nonuniform field",
-     "tier": "niche"
+     "main": "Net force in a nonuniform field",
+     "p": 0.0021
     },
     {
-     "name": "Dipole potential falls as 1/r squared",
-     "tier": "niche"
+     "main": "Dipole potential falls as 1/r squared",
+     "p": 0.0018
     },
     {
-     "name": "Polarization",
-     "tier": "niche"
+     "main": "Polarization",
+     "p": 0.0016
     },
     {
-     "name": "Induced dipole",
-     "tier": "niche"
+     "main": "Induced dipole",
+     "p": 0.0014
     },
     {
-     "name": "Field on the axis",
-     "tier": "niche"
+     "main": "Field on the axis",
+     "p": 0.0012
     },
     {
-     "name": "Field on the perpendicular bisector",
-     "tier": "niche"
+     "main": "Field on the perpendicular bisector",
+     "p": 0.001
     },
     {
-     "name": "Oscillation of a dipole in a field",
-     "tier": "niche"
+     "main": "Oscillation of a dipole in a field",
+     "p": 0.0009
     },
     {
-     "name": "Polar molecule",
-     "tier": "niche"
+     "main": "Polar molecule",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -2593,76 +2593,76 @@
    "topic": "Magnetic Forces",
    "answers": [
     {
-     "name": "Current loop",
-     "tier": "broad"
+     "main": "Current loop",
+     "p": 0.21
     },
     {
-     "name": "Bar magnet",
-     "tier": "broad"
+     "main": "Bar magnet",
+     "p": 0.18
     },
     {
-     "name": "North and south poles",
-     "tier": "broad"
+     "main": "North and south poles",
+     "p": 0.15
     },
     {
-     "name": "Magnetic moment",
-     "tier": "broad"
+     "main": "Magnetic moment",
+     "p": 0.13
     },
     {
-     "name": "mu = I A",
-     "tier": "medium"
+     "main": "mu = I A",
+     "p": 0.05
     },
     {
-     "name": "Torque = mu cross B",
-     "tier": "medium"
+     "main": "Torque = mu cross B",
+     "p": 0.044
     },
     {
-     "name": "Potential energy U = -mu dot B",
-     "tier": "medium"
+     "main": "Potential energy U = -mu dot B",
+     "p": 0.039
     },
     {
-     "name": "Aligns with the field",
-     "tier": "medium"
+     "main": "Aligns with the field",
+     "p": 0.035
     },
     {
-     "name": "Gyromagnetic ratio",
-     "tier": "niche"
+     "main": "Gyromagnetic ratio",
+     "p": 0.0025
     },
     {
-     "name": "Electron spin magnetic moment",
-     "tier": "niche"
+     "main": "Electron spin magnetic moment",
+     "p": 0.0022
     },
     {
-     "name": "Field falls off as 1/r cubed",
-     "tier": "niche"
+     "main": "Field falls off as 1/r cubed",
+     "p": 0.0019
     },
     {
-     "name": "Galvanometer coil",
-     "tier": "niche"
+     "main": "Galvanometer coil",
+     "p": 0.0016
     },
     {
-     "name": "Motor coil",
-     "tier": "niche"
+     "main": "Motor coil",
+     "p": 0.0014
     },
     {
-     "name": "Precession in a field",
-     "tier": "niche"
+     "main": "Precession in a field",
+     "p": 0.0012
     },
     {
-     "name": "No net force in a uniform field",
-     "tier": "niche"
+     "main": "No net force in a uniform field",
+     "p": 0.0011
     },
     {
-     "name": "Solenoid as a bar magnet",
-     "tier": "niche"
+     "main": "Solenoid as a bar magnet",
+     "p": 0.00093
     },
     {
-     "name": "Right-hand rule for the moment",
-     "tier": "niche"
+     "main": "Right-hand rule for the moment",
+     "p": 0.00081
     },
     {
-     "name": "Bohr magneton",
-     "tier": "niche"
+     "main": "Bohr magneton",
+     "p": 0.00071
     }
    ],
    "decoys": [
@@ -2676,91 +2676,91 @@
    "topic": "Magnetic Materials",
    "answers": [
     {
-     "name": "Ferromagnetic",
-     "tier": "broad"
+     "main": "Ferromagnetic",
+     "p": 0.2
     },
     {
-     "name": "Permanent magnet",
-     "tier": "broad"
+     "main": "Permanent magnet",
+     "p": 0.17
     },
     {
-     "name": "Iron",
-     "tier": "broad"
+     "main": "Iron",
+     "p": 0.15
     },
     {
-     "name": "Magnetic domain",
-     "tier": "broad",
+     "main": "Magnetic domain",
      "aliases": [
       "domains"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Paramagnetic",
-     "tier": "medium"
+     "main": "Paramagnetic",
+     "p": 0.048
     },
     {
-     "name": "Diamagnetic",
-     "tier": "medium"
+     "main": "Diamagnetic",
+     "p": 0.042
     },
     {
-     "name": "Electromagnet",
-     "tier": "medium"
+     "main": "Electromagnet",
+     "p": 0.038
     },
     {
-     "name": "Curie temperature",
-     "tier": "medium"
+     "main": "Curie temperature",
+     "p": 0.034
     },
     {
-     "name": "Magnetization",
-     "tier": "medium"
+     "main": "Magnetization",
+     "p": 0.03
     },
     {
-     "name": "Hysteresis",
-     "tier": "niche"
+     "main": "Hysteresis",
+     "p": 0.0024
     },
     {
-     "name": "Superconductor",
-     "tier": "niche"
+     "main": "Superconductor",
+     "p": 0.0021
     },
     {
-     "name": "Antiferromagnetic",
-     "tier": "niche"
+     "main": "Antiferromagnetic",
+     "p": 0.0018
     },
     {
-     "name": "Ferrimagnetic",
-     "tier": "niche"
+     "main": "Ferrimagnetic",
+     "p": 0.0016
     },
     {
-     "name": "Relative permeability",
-     "tier": "niche"
+     "main": "Relative permeability",
+     "p": 0.0014
     },
     {
-     "name": "Magnetic susceptibility",
-     "tier": "niche"
+     "main": "Magnetic susceptibility",
+     "p": 0.0012
     },
     {
-     "name": "Remanence",
-     "tier": "niche"
+     "main": "Remanence",
+     "p": 0.001
     },
     {
-     "name": "Coercivity",
-     "tier": "niche"
+     "main": "Coercivity",
+     "p": 0.0009
     },
     {
-     "name": "Soft iron core",
-     "tier": "niche"
+     "main": "Soft iron core",
+     "p": 0.00078
     },
     {
-     "name": "Neodymium magnet",
-     "tier": "niche"
+     "main": "Neodymium magnet",
+     "p": 0.00068
     },
     {
-     "name": "Ferrite",
-     "tier": "niche"
+     "main": "Ferrite",
+     "p": 0.00059
     },
     {
-     "name": "Levitating frog",
-     "tier": "niche"
+     "main": "Levitating frog",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -2774,76 +2774,76 @@
    "topic": "Electric Fields",
    "answers": [
     {
-     "name": "Two point charges",
-     "tier": "broad"
+     "main": "Two point charges",
+     "p": 0.2
     },
     {
-     "name": "Dipole",
-     "tier": "broad"
+     "main": "Dipole",
+     "p": 0.17
     },
     {
-     "name": "Square of charges",
-     "tier": "broad"
+     "main": "Square of charges",
+     "p": 0.15
     },
     {
-     "name": "Triangle of charges",
-     "tier": "broad"
+     "main": "Triangle of charges",
+     "p": 0.13
     },
     {
-     "name": "Field at the midpoint",
-     "tier": "medium"
+     "main": "Field at the midpoint",
+     "p": 0.048
     },
     {
-     "name": "Null point where E = 0",
-     "tier": "medium"
+     "main": "Null point where E = 0",
+     "p": 0.043
     },
     {
-     "name": "Ring plus point charge",
-     "tier": "medium"
+     "main": "Ring plus point charge",
+     "p": 0.038
     },
     {
-     "name": "Sphere inside a shell",
-     "tier": "medium"
+     "main": "Sphere inside a shell",
+     "p": 0.034
     },
     {
-     "name": "Line of charges",
-     "tier": "medium"
+     "main": "Line of charges",
+     "p": 0.03
     },
     {
-     "name": "Charged sphere with a cavity",
-     "tier": "niche"
+     "main": "Charged sphere with a cavity",
+     "p": 0.0024
     },
     {
-     "name": "Disk with a hole",
-     "tier": "niche"
+     "main": "Disk with a hole",
+     "p": 0.0021
     },
     {
-     "name": "Two infinite planes",
-     "tier": "niche"
+     "main": "Two infinite planes",
+     "p": 0.0018
     },
     {
-     "name": "Field between oppositely charged plates",
-     "tier": "niche"
+     "main": "Field between oppositely charged plates",
+     "p": 0.0016
     },
     {
-     "name": "Potential of a charge configuration",
-     "tier": "niche"
+     "main": "Potential of a charge configuration",
+     "p": 0.0014
     },
     {
-     "name": "Work to assemble charges",
-     "tier": "niche"
+     "main": "Work to assemble charges",
+     "p": 0.0012
     },
     {
-     "name": "Rod plus point charge",
-     "tier": "niche"
+     "main": "Rod plus point charge",
+     "p": 0.001
     },
     {
-     "name": "Image charge method",
-     "tier": "niche"
+     "main": "Image charge method",
+     "p": 0.0009
     },
     {
-     "name": "Quadrupole",
-     "tier": "niche"
+     "main": "Quadrupole",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -2857,60 +2857,60 @@
    "topic": "Gauss's Law",
    "answers": [
     {
-     "name": "Electric field",
-     "tier": "broad"
+     "main": "Electric field",
+     "p": 0.21
     },
     {
-     "name": "Net force on a charge",
-     "tier": "broad"
+     "main": "Net force on a charge",
+     "p": 0.18
     },
     {
-     "name": "Enclosed charge",
-     "tier": "broad"
+     "main": "Enclosed charge",
+     "p": 0.15
     },
     {
-     "name": "Electric flux through a Gaussian surface inside",
-     "tier": "broad"
+     "main": "Electric flux through a Gaussian surface inside",
+     "p": 0.13
     },
     {
-     "name": "Potential gradient",
-     "tier": "medium"
+     "main": "Potential gradient",
+     "p": 0.05
     },
     {
-     "name": "Field from the shell",
-     "tier": "medium"
+     "main": "Field from the shell",
+     "p": 0.044
     },
     {
-     "name": "Rate of change of potential",
-     "tier": "medium"
+     "main": "Rate of change of potential",
+     "p": 0.039
     },
     {
-     "name": "Charge density inside",
-     "tier": "medium"
+     "main": "Charge density inside",
+     "p": 0.035
     },
     {
-     "name": "Divergence of E inside",
-     "tier": "niche"
+     "main": "Divergence of E inside",
+     "p": 0.0025
     },
     {
-     "name": "Work to move a charge inside",
-     "tier": "niche"
+     "main": "Work to move a charge inside",
+     "p": 0.0022
     },
     {
-     "name": "Force on a test charge",
-     "tier": "niche"
+     "main": "Force on a test charge",
+     "p": 0.0019
     },
     {
-     "name": "Field lines inside",
-     "tier": "niche"
+     "main": "Field lines inside",
+     "p": 0.0016
     },
     {
-     "name": "Induced charge inside",
-     "tier": "niche"
+     "main": "Induced charge inside",
+     "p": 0.0014
     },
     {
-     "name": "dV/dr inside",
-     "tier": "niche"
+     "main": "dV/dr inside",
+     "p": 0.0012
     }
    ],
    "decoys": [
@@ -2924,72 +2924,72 @@
    "topic": "Circuits",
    "answers": [
     {
-     "name": "Current",
-     "tier": "broad"
+     "main": "Current",
+     "p": 0.21
     },
     {
-     "name": "Voltage",
-     "tier": "broad"
+     "main": "Voltage",
+     "p": 0.18
     },
     {
-     "name": "Resistance",
-     "tier": "broad"
+     "main": "Resistance",
+     "p": 0.15
     },
     {
-     "name": "Power",
-     "tier": "broad"
+     "main": "Power",
+     "p": 0.13
     },
     {
-     "name": "Potential difference",
-     "tier": "medium"
+     "main": "Potential difference",
+     "p": 0.05
     },
     {
-     "name": "Capacitance",
-     "tier": "medium"
+     "main": "Capacitance",
+     "p": 0.044
     },
     {
-     "name": "EMF",
-     "tier": "medium"
+     "main": "EMF",
+     "p": 0.039
     },
     {
-     "name": "Frequency",
-     "tier": "medium"
+     "main": "Frequency",
+     "p": 0.035
     },
     {
-     "name": "Internal resistance",
-     "tier": "niche"
+     "main": "Internal resistance",
+     "p": 0.0025
     },
     {
-     "name": "Inductance",
-     "tier": "niche"
+     "main": "Inductance",
+     "p": 0.0022
     },
     {
-     "name": "Impedance",
-     "tier": "niche"
+     "main": "Impedance",
+     "p": 0.0019
     },
     {
-     "name": "Terminal voltage",
-     "tier": "niche"
+     "main": "Terminal voltage",
+     "p": 0.0016
     },
     {
-     "name": "Charge",
-     "tier": "niche"
+     "main": "Charge",
+     "p": 0.0014
     },
     {
-     "name": "Time constant",
-     "tier": "niche"
+     "main": "Time constant",
+     "p": 0.0012
     },
     {
-     "name": "Peak voltage",
-     "tier": "niche"
+     "main": "Peak voltage",
+     "p": 0.0011
     },
     {
-     "name": "RMS voltage",
-     "tier": "niche"
+     "main": "RMS voltage",
+     "p": 0.00094
     },
     {
-     "name": "Phase angle",
-     "tier": "niche"
+     "main": "Phase angle",
+     "p": 0.00081
     }
    ],
    "decoys": [
@@ -3003,100 +3003,100 @@
    "topic": "Lab Skills",
    "answers": [
     {
-     "name": "Multimeter",
-     "tier": "broad"
+     "main": "Multimeter",
+     "p": 0.17
     },
     {
-     "name": "Battery",
-     "tier": "broad"
+     "main": "Battery",
+     "p": 0.14
     },
     {
-     "name": "Resistor",
-     "tier": "broad"
+     "main": "Resistor",
+     "p": 0.12
     },
     {
-     "name": "Capacitor",
-     "tier": "broad"
+     "main": "Capacitor",
+     "p": 0.11
     },
     {
-     "name": "Breadboard",
-     "tier": "broad"
+     "main": "Breadboard",
+     "p": 0.092
     },
     {
-     "name": "Voltmeter",
-     "tier": "medium"
+     "main": "Voltmeter",
+     "p": 0.04
     },
     {
-     "name": "Ammeter",
-     "tier": "medium"
+     "main": "Ammeter",
+     "p": 0.036
     },
     {
-     "name": "Oscilloscope",
-     "tier": "medium"
+     "main": "Oscilloscope",
+     "p": 0.032
     },
     {
-     "name": "Power supply",
-     "tier": "medium"
+     "main": "Power supply",
+     "p": 0.028
     },
     {
-     "name": "Galvanometer",
-     "tier": "medium"
+     "main": "Galvanometer",
+     "p": 0.025
     },
     {
-     "name": "Solenoid",
-     "tier": "medium"
+     "main": "Solenoid",
+     "p": 0.022
     },
     {
-     "name": "Compass",
-     "tier": "medium"
+     "main": "Compass",
+     "p": 0.02
     },
     {
-     "name": "Function generator",
-     "tier": "niche"
+     "main": "Function generator",
+     "p": 0.002
     },
     {
-     "name": "Hall probe",
-     "tier": "niche"
+     "main": "Hall probe",
+     "p": 0.0017
     },
     {
-     "name": "Van de Graaff generator",
-     "tier": "niche"
+     "main": "Van de Graaff generator",
+     "p": 0.0015
     },
     {
-     "name": "Electroscope",
-     "tier": "niche"
+     "main": "Electroscope",
+     "p": 0.0013
     },
     {
-     "name": "Faraday ice pail",
-     "tier": "niche"
+     "main": "Faraday ice pail",
+     "p": 0.0012
     },
     {
-     "name": "Coil and magnet",
-     "tier": "niche"
+     "main": "Coil and magnet",
+     "p": 0.001
     },
     {
-     "name": "Current balance",
-     "tier": "niche"
+     "main": "Current balance",
+     "p": 0.00087
     },
     {
-     "name": "Electrometer",
-     "tier": "niche"
+     "main": "Electrometer",
+     "p": 0.00076
     },
     {
-     "name": "Potentiometer",
-     "tier": "niche"
+     "main": "Potentiometer",
+     "p": 0.00066
     },
     {
-     "name": "Wheatstone bridge",
-     "tier": "niche"
+     "main": "Wheatstone bridge",
+     "p": 0.00057
     },
     {
-     "name": "Conductive paper",
-     "tier": "niche"
+     "main": "Conductive paper",
+     "p": 0.0005
     },
     {
-     "name": "Electric field mapping kit",
-     "tier": "niche"
+     "main": "Electric field mapping kit",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -3110,165 +3110,165 @@
    "topic": "History of Physics",
    "answers": [
     {
-     "name": "Michael Faraday",
-     "tier": "broad",
+     "main": "Michael Faraday",
      "aliases": [
       "Faraday"
-     ]
+     ],
+     "p": 0.18
     },
     {
-     "name": "James Clerk Maxwell",
-     "tier": "broad",
+     "main": "James Clerk Maxwell",
      "aliases": [
       "Maxwell"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Benjamin Franklin",
-     "tier": "broad",
+     "main": "Benjamin Franklin",
      "aliases": [
       "Franklin"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Nikola Tesla",
-     "tier": "broad",
+     "main": "Nikola Tesla",
      "aliases": [
       "Tesla"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Thomas Edison",
-     "tier": "broad",
+     "main": "Thomas Edison",
      "aliases": [
       "Edison"
-     ]
+     ],
+     "p": 0.096
     },
     {
-     "name": "Charles-Augustin de Coulomb",
-     "tier": "medium",
+     "main": "Charles-Augustin de Coulomb",
      "aliases": [
       "Coulomb"
-     ]
+     ],
+     "p": 0.042
     },
     {
-     "name": "André-Marie Ampère",
-     "tier": "medium",
+     "main": "André-Marie Ampère",
      "aliases": [
       "Ampere"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Alessandro Volta",
-     "tier": "medium",
+     "main": "Alessandro Volta",
      "aliases": [
       "Volta"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Georg Ohm",
-     "tier": "medium",
+     "main": "Georg Ohm",
      "aliases": [
       "Ohm"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Hans Christian Ørsted",
-     "tier": "medium",
+     "main": "Hans Christian Ørsted",
      "aliases": [
       "Oersted"
-     ]
+     ],
+     "p": 0.027
     },
     {
-     "name": "Joseph Henry",
-     "tier": "niche",
+     "main": "Joseph Henry",
      "aliases": [
       "Henry"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Heinrich Lenz",
-     "tier": "niche",
+     "main": "Heinrich Lenz",
      "aliases": [
       "Lenz"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Carl Friedrich Gauss",
-     "tier": "niche",
+     "main": "Carl Friedrich Gauss",
      "aliases": [
       "Gauss"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Gustav Kirchhoff",
-     "tier": "niche",
+     "main": "Gustav Kirchhoff",
      "aliases": [
       "Kirchhoff"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Heinrich Hertz",
-     "tier": "niche",
+     "main": "Heinrich Hertz",
      "aliases": [
       "Hertz"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Jean-Baptiste Biot",
-     "tier": "niche",
+     "main": "Jean-Baptiste Biot",
      "aliases": [
       "Biot"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Félix Savart",
-     "tier": "niche",
+     "main": "Félix Savart",
      "aliases": [
       "Savart"
-     ]
+     ],
+     "p": 0.00092
     },
     {
-     "name": "Hendrik Lorentz",
-     "tier": "niche",
+     "main": "Hendrik Lorentz",
      "aliases": [
       "Lorentz"
-     ]
+     ],
+     "p": 0.0008
     },
     {
-     "name": "Wilhelm Weber",
-     "tier": "niche",
+     "main": "Wilhelm Weber",
      "aliases": [
       "Weber"
-     ]
+     ],
+     "p": 0.00069
     },
     {
-     "name": "Robert Millikan",
-     "tier": "niche",
+     "main": "Robert Millikan",
      "aliases": [
       "Millikan"
-     ]
+     ],
+     "p": 0.0006
     },
     {
-     "name": "Luigi Galvani",
-     "tier": "niche",
+     "main": "Luigi Galvani",
      "aliases": [
       "Galvani"
-     ]
+     ],
+     "p": 0.00053
     },
     {
-     "name": "William Gilbert",
-     "tier": "niche",
+     "main": "William Gilbert",
      "aliases": [
       "Gilbert"
-     ]
+     ],
+     "p": 0.00046
     },
     {
-     "name": "Oliver Heaviside",
-     "tier": "niche",
+     "main": "Oliver Heaviside",
      "aliases": [
       "Heaviside"
-     ]
+     ],
+     "p": 0.0004
     }
    ],
    "decoys": [
@@ -3282,84 +3282,84 @@
    "topic": "History of Physics",
    "answers": [
     {
-     "name": "Coulomb's law",
-     "tier": "broad"
+     "main": "Coulomb's law",
+     "p": 0.2
     },
     {
-     "name": "Ohm's law",
-     "tier": "broad"
+     "main": "Ohm's law",
+     "p": 0.17
     },
     {
-     "name": "Faraday's law",
-     "tier": "broad"
+     "main": "Faraday's law",
+     "p": 0.15
     },
     {
-     "name": "Gauss's law",
-     "tier": "broad"
+     "main": "Gauss's law",
+     "p": 0.13
     },
     {
-     "name": "Ampère's law",
-     "tier": "medium"
+     "main": "Ampère's law",
+     "p": 0.048
     },
     {
-     "name": "Lenz's law",
-     "tier": "medium"
+     "main": "Lenz's law",
+     "p": 0.043
     },
     {
-     "name": "Biot-Savart law",
-     "tier": "medium"
+     "main": "Biot-Savart law",
+     "p": 0.038
     },
     {
-     "name": "Kirchhoff's rules",
-     "tier": "medium"
+     "main": "Kirchhoff's rules",
+     "p": 0.034
     },
     {
-     "name": "Maxwell's equations",
-     "tier": "medium"
+     "main": "Maxwell's equations",
+     "p": 0.03
     },
     {
-     "name": "Lorentz force law",
-     "tier": "niche"
+     "main": "Lorentz force law",
+     "p": 0.0024
     },
     {
-     "name": "Ampère-Maxwell law",
-     "tier": "niche"
+     "main": "Ampère-Maxwell law",
+     "p": 0.0021
     },
     {
-     "name": "Joule's law of heating",
-     "tier": "niche"
+     "main": "Joule's law of heating",
+     "p": 0.0018
     },
     {
-     "name": "Hall effect",
-     "tier": "niche"
+     "main": "Hall effect",
+     "p": 0.0016
     },
     {
-     "name": "Fleming's left-hand rule",
-     "tier": "niche"
+     "main": "Fleming's left-hand rule",
+     "p": 0.0014
     },
     {
-     "name": "Thevenin's theorem",
-     "tier": "niche"
+     "main": "Thevenin's theorem",
+     "p": 0.0012
     },
     {
-     "name": "Norton's theorem",
-     "tier": "niche"
+     "main": "Norton's theorem",
+     "p": 0.001
     },
     {
-     "name": "Poynting vector",
-     "tier": "niche"
+     "main": "Poynting vector",
+     "p": 0.0009
     },
     {
-     "name": "Curie's law",
-     "tier": "niche"
+     "main": "Curie's law",
+     "p": 0.00078
     },
     {
-     "name": "Meissner effect",
-     "tier": "niche"
+     "main": "Meissner effect",
+     "p": 0.00068
     },
     {
-     "name": "Faraday's law of electrolysis",
-     "tier": "niche"
+     "main": "Faraday's law of electrolysis",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -3373,80 +3373,80 @@
    "topic": "Electromagnetic Waves",
    "answers": [
     {
-     "name": "Speed of light",
-     "tier": "broad"
+     "main": "Speed of light",
+     "p": 0.2
     },
     {
-     "name": "Transverse",
-     "tier": "broad"
+     "main": "Transverse",
+     "p": 0.17
     },
     {
-     "name": "Wavelength",
-     "tier": "broad"
+     "main": "Wavelength",
+     "p": 0.15
     },
     {
-     "name": "Frequency",
-     "tier": "broad"
+     "main": "Frequency",
+     "p": 0.13
     },
     {
-     "name": "E and B perpendicular",
-     "tier": "medium"
+     "main": "E and B perpendicular",
+     "p": 0.048
     },
     {
-     "name": "Travels in a vacuum",
-     "tier": "medium"
+     "main": "Travels in a vacuum",
+     "p": 0.043
     },
     {
-     "name": "c = 1 / sqrt(mu0 epsilon0)",
-     "tier": "medium"
+     "main": "c = 1 / sqrt(mu0 epsilon0)",
+     "p": 0.038
     },
     {
-     "name": "Polarization",
-     "tier": "medium"
+     "main": "Polarization",
+     "p": 0.034
     },
     {
-     "name": "Energy",
-     "tier": "medium"
+     "main": "Energy",
+     "p": 0.03
     },
     {
-     "name": "E = cB",
-     "tier": "niche"
+     "main": "E = cB",
+     "p": 0.0024
     },
     {
-     "name": "Poynting vector",
-     "tier": "niche"
+     "main": "Poynting vector",
+     "p": 0.0021
     },
     {
-     "name": "Intensity",
-     "tier": "niche"
+     "main": "Intensity",
+     "p": 0.0018
     },
     {
-     "name": "Radiation pressure",
-     "tier": "niche"
+     "main": "Radiation pressure",
+     "p": 0.0016
     },
     {
-     "name": "Momentum",
-     "tier": "niche"
+     "main": "Momentum",
+     "p": 0.0014
     },
     {
-     "name": "In phase E and B",
-     "tier": "niche"
+     "main": "In phase E and B",
+     "p": 0.0012
     },
     {
-     "name": "Produced by accelerating charges",
-     "tier": "niche"
+     "main": "Produced by accelerating charges",
+     "p": 0.001
     },
     {
-     "name": "Electromagnetic spectrum",
-     "tier": "niche"
+     "main": "Electromagnetic spectrum",
+     "p": 0.0009
     },
     {
-     "name": "Index of refraction",
-     "tier": "niche"
+     "main": "Index of refraction",
+     "p": 0.00078
     },
     {
-     "name": "Wave equation",
-     "tier": "niche"
+     "main": "Wave equation",
+     "p": 0.00068
     }
    ],
    "decoys": [
@@ -3460,52 +3460,52 @@
    "topic": "Electric Potential",
    "answers": [
     {
-     "name": "Electric potential",
-     "tier": "broad"
+     "main": "Electric potential",
+     "p": 0.26
     },
     {
-     "name": "Voltage",
-     "tier": "broad"
+     "main": "Voltage",
+     "p": 0.22
     },
     {
-     "name": "Potential energy of a test charge",
-     "tier": "broad"
+     "main": "Potential energy of a test charge",
+     "p": 0.19
     },
     {
-     "name": "No work moving along it",
-     "tier": "medium"
+     "main": "No work moving along it",
+     "p": 0.062
     },
     {
-     "name": "Potential difference zero along it",
-     "tier": "medium"
+     "main": "Potential difference zero along it",
+     "p": 0.055
     },
     {
-     "name": "Surface of a conductor",
-     "tier": "medium"
+     "main": "Surface of a conductor",
+     "p": 0.049
     },
     {
-     "name": "Field perpendicular to it",
-     "tier": "niche"
+     "main": "Field perpendicular to it",
+     "p": 0.0031
     },
     {
-     "name": "Tangential field zero",
-     "tier": "niche"
+     "main": "Tangential field zero",
+     "p": 0.0027
     },
     {
-     "name": "Constant V contour",
-     "tier": "niche"
+     "main": "Constant V contour",
+     "p": 0.0023
     },
     {
-     "name": "Isopotential line",
-     "tier": "niche"
+     "main": "Isopotential line",
+     "p": 0.002
     },
     {
-     "name": "Gradient is normal to the surface",
-     "tier": "niche"
+     "main": "Gradient is normal to the surface",
+     "p": 0.0018
     },
     {
-     "name": "Charge moves freely without work",
-     "tier": "niche"
+     "main": "Charge moves freely without work",
+     "p": 0.0015
     }
    ],
    "decoys": [
@@ -3519,72 +3519,72 @@
    "topic": "Magnetic Forces",
    "answers": [
     {
-     "name": "Charged particle circling in a field",
-     "tier": "broad"
+     "main": "Charged particle circling in a field",
+     "p": 0.2
     },
     {
-     "name": "Cyclotron",
-     "tier": "broad"
+     "main": "Cyclotron",
+     "p": 0.17
     },
     {
-     "name": "Electron in a magnetic field",
-     "tier": "broad"
+     "main": "Electron in a magnetic field",
+     "p": 0.15
     },
     {
-     "name": "Aurora",
-     "tier": "broad"
+     "main": "Aurora",
+     "p": 0.13
     },
     {
-     "name": "Helical motion",
-     "tier": "medium"
+     "main": "Helical motion",
+     "p": 0.048
     },
     {
-     "name": "Mass spectrometer",
-     "tier": "medium"
+     "main": "Mass spectrometer",
+     "p": 0.043
     },
     {
-     "name": "Bubble chamber tracks",
-     "tier": "medium"
+     "main": "Bubble chamber tracks",
+     "p": 0.038
     },
     {
-     "name": "Magnetic mirror",
-     "tier": "medium"
+     "main": "Magnetic mirror",
+     "p": 0.034
     },
     {
-     "name": "Van Allen belts",
-     "tier": "medium"
+     "main": "Van Allen belts",
+     "p": 0.03
     },
     {
-     "name": "Particle trapped in a magnetic bottle",
-     "tier": "niche"
+     "main": "Particle trapped in a magnetic bottle",
+     "p": 0.0024
     },
     {
-     "name": "Cosmic rays deflected by Earth",
-     "tier": "niche"
+     "main": "Cosmic rays deflected by Earth",
+     "p": 0.0021
     },
     {
-     "name": "Proton in an MRI field",
-     "tier": "niche"
+     "main": "Proton in an MRI field",
+     "p": 0.0018
     },
     {
-     "name": "Electron beam in a CRT",
-     "tier": "niche"
+     "main": "Electron beam in a CRT",
+     "p": 0.0016
     },
     {
-     "name": "Synchrotron",
-     "tier": "niche"
+     "main": "Synchrotron",
+     "p": 0.0014
     },
     {
-     "name": "Tokamak plasma",
-     "tier": "niche"
+     "main": "Tokamak plasma",
+     "p": 0.0012
     },
     {
-     "name": "Velocity unchanged in magnitude",
-     "tier": "niche"
+     "main": "Velocity unchanged in magnitude",
+     "p": 0.001
     },
     {
-     "name": "Kinetic energy constant",
-     "tier": "niche"
+     "main": "Kinetic energy constant",
+     "p": 0.0009
     }
    ],
    "decoys": [
@@ -3598,68 +3598,68 @@
    "topic": "Gauss's Law",
    "answers": [
     {
-     "name": "Electric field",
-     "tier": "broad"
+     "main": "Electric field",
+     "p": 0.22
     },
     {
-     "name": "Electric potential",
-     "tier": "broad"
+     "main": "Electric potential",
+     "p": 0.19
     },
     {
-     "name": "Normal component of E",
-     "tier": "broad"
+     "main": "Normal component of E",
+     "p": 0.16
     },
     {
-     "name": "Tangential component of E",
-     "tier": "broad"
+     "main": "Tangential component of E",
+     "p": 0.14
     },
     {
-     "name": "Potential is continuous",
-     "tier": "medium"
+     "main": "Potential is continuous",
+     "p": 0.052
     },
     {
-     "name": "Normal E jumps by sigma over epsilon naught",
-     "tier": "medium"
+     "main": "Normal E jumps by sigma over epsilon naught",
+     "p": 0.046
     },
     {
-     "name": "Tangential E is continuous",
-     "tier": "medium"
+     "main": "Tangential E is continuous",
+     "p": 0.041
     },
     {
-     "name": "Displacement field D",
-     "tier": "niche"
+     "main": "Displacement field D",
+     "p": 0.0026
     },
     {
-     "name": "Boundary conditions",
-     "tier": "niche"
+     "main": "Boundary conditions",
+     "p": 0.0022
     },
     {
-     "name": "Surface charge density",
-     "tier": "niche"
+     "main": "Surface charge density",
+     "p": 0.002
     },
     {
-     "name": "Pillbox argument",
-     "tier": "niche"
+     "main": "Pillbox argument",
+     "p": 0.0017
     },
     {
-     "name": "Loop argument",
-     "tier": "niche"
+     "main": "Loop argument",
+     "p": 0.0015
     },
     {
-     "name": "Normal B continuous",
-     "tier": "niche"
+     "main": "Normal B continuous",
+     "p": 0.0013
     },
     {
-     "name": "Tangential B jumps at surface current",
-     "tier": "niche"
+     "main": "Tangential B jumps at surface current",
+     "p": 0.0011
     },
     {
-     "name": "Flux continuity",
-     "tier": "niche"
+     "main": "Flux continuity",
+     "p": 0.00098
     },
     {
-     "name": "Gradient discontinuity",
-     "tier": "niche"
+     "main": "Gradient discontinuity",
+     "p": 0.00085
     }
    ],
    "decoys": [
@@ -3673,80 +3673,80 @@
    "topic": "Current and Resistance",
    "answers": [
     {
-     "name": "Charge density",
-     "tier": "broad"
+     "main": "Charge density",
+     "p": 0.18
     },
     {
-     "name": "Current density",
-     "tier": "broad"
+     "main": "Current density",
+     "p": 0.15
     },
     {
-     "name": "Length",
-     "tier": "broad"
+     "main": "Length",
+     "p": 0.13
     },
     {
-     "name": "Area",
-     "tier": "broad"
+     "main": "Area",
+     "p": 0.11
     },
     {
-     "name": "Volume",
-     "tier": "broad"
+     "main": "Volume",
+     "p": 0.097
     },
     {
-     "name": "dq = lambda dl",
-     "tier": "medium"
+     "main": "dq = lambda dl",
+     "p": 0.042
     },
     {
-     "name": "dq = sigma dA",
-     "tier": "medium"
+     "main": "dq = sigma dA",
+     "p": 0.038
     },
     {
-     "name": "dq = rho dV",
-     "tier": "medium"
+     "main": "dq = rho dV",
+     "p": 0.034
     },
     {
-     "name": "dI = J dA",
-     "tier": "medium"
+     "main": "dI = J dA",
+     "p": 0.03
     },
     {
-     "name": "Radius",
-     "tier": "medium"
+     "main": "Radius",
+     "p": 0.027
     },
     {
-     "name": "Shell of thickness dr",
-     "tier": "niche"
+     "main": "Shell of thickness dr",
+     "p": 0.0021
     },
     {
-     "name": "Ring of width dr",
-     "tier": "niche"
+     "main": "Ring of width dr",
+     "p": 0.0018
     },
     {
-     "name": "Strip of width dx",
-     "tier": "niche"
+     "main": "Strip of width dx",
+     "p": 0.0016
     },
     {
-     "name": "Angle dtheta",
-     "tier": "niche"
+     "main": "Angle dtheta",
+     "p": 0.0014
     },
     {
-     "name": "Time for current I dt",
-     "tier": "niche"
+     "main": "Time for current I dt",
+     "p": 0.0012
     },
     {
-     "name": "Nonuniform density rho(r)",
-     "tier": "niche"
+     "main": "Nonuniform density rho(r)",
+     "p": 0.0011
     },
     {
-     "name": "Cylindrical shell",
-     "tier": "niche"
+     "main": "Cylindrical shell",
+     "p": 0.00092
     },
     {
-     "name": "Spherical shell",
-     "tier": "niche"
+     "main": "Spherical shell",
+     "p": 0.0008
     },
     {
-     "name": "Washer method",
-     "tier": "niche"
+     "main": "Washer method",
+     "p": 0.0007
     }
    ],
    "decoys": [
@@ -3760,68 +3760,68 @@
    "topic": "Capacitance",
    "answers": [
     {
-     "name": "Parallel capacitors add",
-     "tier": "broad"
+     "main": "Parallel capacitors add",
+     "p": 0.21
     },
     {
-     "name": "Series capacitors add as reciprocals",
-     "tier": "broad"
+     "main": "Series capacitors add as reciprocals",
+     "p": 0.18
     },
     {
-     "name": "Same voltage in parallel",
-     "tier": "broad"
+     "main": "Same voltage in parallel",
+     "p": 0.15
     },
     {
-     "name": "Same charge in series",
-     "tier": "broad"
+     "main": "Same charge in series",
+     "p": 0.13
     },
     {
-     "name": "Equivalent capacitance",
-     "tier": "medium"
+     "main": "Equivalent capacitance",
+     "p": 0.05
     },
     {
-     "name": "1 / C eq = sum of 1 / C",
-     "tier": "medium"
+     "main": "1 / C eq = sum of 1 / C",
+     "p": 0.044
     },
     {
-     "name": "C eq = sum of C",
-     "tier": "medium"
+     "main": "C eq = sum of C",
+     "p": 0.039
     },
     {
-     "name": "Voltage divides in series",
-     "tier": "medium"
+     "main": "Voltage divides in series",
+     "p": 0.035
     },
     {
-     "name": "Smaller capacitor gets larger voltage in series",
-     "tier": "niche"
+     "main": "Smaller capacitor gets larger voltage in series",
+     "p": 0.0025
     },
     {
-     "name": "Total charge shared in parallel",
-     "tier": "niche"
+     "main": "Total charge shared in parallel",
+     "p": 0.0022
     },
     {
-     "name": "Charge conservation when connecting",
-     "tier": "niche"
+     "main": "Charge conservation when connecting",
+     "p": 0.0019
     },
     {
-     "name": "Energy loss when connecting charged capacitors",
-     "tier": "niche"
+     "main": "Energy loss when connecting charged capacitors",
+     "p": 0.0016
     },
     {
-     "name": "Capacitor network",
-     "tier": "niche"
+     "main": "Capacitor network",
+     "p": 0.0014
     },
     {
-     "name": "Bridge circuit",
-     "tier": "niche"
+     "main": "Bridge circuit",
+     "p": 0.0012
     },
     {
-     "name": "Dielectric in series layers",
-     "tier": "niche"
+     "main": "Dielectric in series layers",
+     "p": 0.0011
     },
     {
-     "name": "Dielectric in parallel halves",
-     "tier": "niche"
+     "main": "Dielectric in parallel halves",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -3835,68 +3835,68 @@
    "topic": "Electromagnetic Induction",
    "answers": [
     {
-     "name": "Motional EMF",
-     "tier": "broad"
+     "main": "Motional EMF",
+     "p": 0.21
     },
     {
-     "name": "Induced current",
-     "tier": "broad"
+     "main": "Induced current",
+     "p": 0.18
     },
     {
-     "name": "Magnetic braking",
-     "tier": "broad"
+     "main": "Magnetic braking",
+     "p": 0.15
     },
     {
-     "name": "Terminal velocity",
-     "tier": "broad"
+     "main": "Terminal velocity",
+     "p": 0.13
     },
     {
-     "name": "EMF = BLv",
-     "tier": "medium"
+     "main": "EMF = BLv",
+     "p": 0.05
     },
     {
-     "name": "Force F = ILB",
-     "tier": "medium"
+     "main": "Force F = ILB",
+     "p": 0.044
     },
     {
-     "name": "Resistor across the rails",
-     "tier": "medium"
+     "main": "Resistor across the rails",
+     "p": 0.039
     },
     {
-     "name": "Lenz's law opposes motion",
-     "tier": "medium"
+     "main": "Lenz's law opposes motion",
+     "p": 0.035
     },
     {
-     "name": "Bar falling on vertical rails",
-     "tier": "niche"
+     "main": "Bar falling on vertical rails",
+     "p": 0.0025
     },
     {
-     "name": "Exponential velocity decay",
-     "tier": "niche"
+     "main": "Exponential velocity decay",
+     "p": 0.0022
     },
     {
-     "name": "Power dissipated equals force times velocity",
-     "tier": "niche"
+     "main": "Power dissipated equals force times velocity",
+     "p": 0.0019
     },
     {
-     "name": "Energy conservation with resistor heating",
-     "tier": "niche"
+     "main": "Energy conservation with resistor heating",
+     "p": 0.0016
     },
     {
-     "name": "Constant applied force",
-     "tier": "niche"
+     "main": "Constant applied force",
+     "p": 0.0014
     },
     {
-     "name": "Time constant m R / B squared L squared",
-     "tier": "niche"
+     "main": "Time constant m R / B squared L squared",
+     "p": 0.0012
     },
     {
-     "name": "Bar with initial velocity",
-     "tier": "niche"
+     "main": "Bar with initial velocity",
+     "p": 0.0011
     },
     {
-     "name": "Induced current direction by right-hand rule",
-     "tier": "niche"
+     "main": "Induced current direction by right-hand rule",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -3910,92 +3910,92 @@
    "topic": "Math Tools",
    "answers": [
     {
-     "name": "Integral",
-     "tier": "broad"
+     "main": "Integral",
+     "p": 0.19
     },
     {
-     "name": "Derivative",
-     "tier": "broad"
+     "main": "Derivative",
+     "p": 0.17
     },
     {
-     "name": "Line integral",
-     "tier": "broad"
+     "main": "Line integral",
+     "p": 0.14
     },
     {
-     "name": "Surface integral",
-     "tier": "broad"
+     "main": "Surface integral",
+     "p": 0.12
     },
     {
-     "name": "Flux integral",
-     "tier": "medium"
+     "main": "Flux integral",
+     "p": 0.046
     },
     {
-     "name": "Exponential",
-     "tier": "medium"
+     "main": "Exponential",
+     "p": 0.041
     },
     {
-     "name": "Natural logarithm",
-     "tier": "medium"
+     "main": "Natural logarithm",
+     "p": 0.037
     },
     {
-     "name": "Differential equation",
-     "tier": "medium"
+     "main": "Differential equation",
+     "p": 0.033
     },
     {
-     "name": "Dot product",
-     "tier": "medium"
+     "main": "Dot product",
+     "p": 0.029
     },
     {
-     "name": "Cross product",
-     "tier": "medium"
+     "main": "Cross product",
+     "p": 0.026
     },
     {
-     "name": "Gradient",
-     "tier": "niche"
+     "main": "Gradient",
+     "p": 0.0023
     },
     {
-     "name": "Divergence",
-     "tier": "niche"
+     "main": "Divergence",
+     "p": 0.002
     },
     {
-     "name": "Curl",
-     "tier": "niche"
+     "main": "Curl",
+     "p": 0.0018
     },
     {
-     "name": "Separation of variables",
-     "tier": "niche"
+     "main": "Separation of variables",
+     "p": 0.0015
     },
     {
-     "name": "Partial derivative",
-     "tier": "niche"
+     "main": "Partial derivative",
+     "p": 0.0013
     },
     {
-     "name": "Polar coordinates",
-     "tier": "niche"
+     "main": "Polar coordinates",
+     "p": 0.0012
     },
     {
-     "name": "Cylindrical coordinates",
-     "tier": "niche"
+     "main": "Cylindrical coordinates",
+     "p": 0.001
     },
     {
-     "name": "Spherical coordinates",
-     "tier": "niche"
+     "main": "Spherical coordinates",
+     "p": 0.00087
     },
     {
-     "name": "Trig substitution",
-     "tier": "niche"
+     "main": "Trig substitution",
+     "p": 0.00076
     },
     {
-     "name": "Volume integral",
-     "tier": "niche"
+     "main": "Volume integral",
+     "p": 0.00066
     },
     {
-     "name": "Closed loop integral",
-     "tier": "niche"
+     "main": "Closed loop integral",
+     "p": 0.00057
     },
     {
-     "name": "Integrating factor",
-     "tier": "niche"
+     "main": "Integrating factor",
+     "p": 0.0005
     }
    ],
    "decoys": [
@@ -4009,76 +4009,76 @@
    "topic": "Circuits",
    "answers": [
     {
-     "name": "Battery to light",
-     "tier": "broad"
+     "main": "Battery to light",
+     "p": 0.2
     },
     {
-     "name": "Resistor heating",
-     "tier": "broad"
+     "main": "Resistor heating",
+     "p": 0.17
     },
     {
-     "name": "Motor turning",
-     "tier": "broad"
+     "main": "Motor turning",
+     "p": 0.15
     },
     {
-     "name": "Capacitor storing energy",
-     "tier": "broad"
+     "main": "Capacitor storing energy",
+     "p": 0.13
     },
     {
-     "name": "Joule heating",
-     "tier": "medium"
+     "main": "Joule heating",
+     "p": 0.048
     },
     {
-     "name": "Chemical to electrical",
-     "tier": "medium"
+     "main": "Chemical to electrical",
+     "p": 0.043
     },
     {
-     "name": "Electrical to thermal",
-     "tier": "medium"
+     "main": "Electrical to thermal",
+     "p": 0.038
     },
     {
-     "name": "Electrical to mechanical",
-     "tier": "medium"
+     "main": "Electrical to mechanical",
+     "p": 0.034
     },
     {
-     "name": "Inductor storing magnetic energy",
-     "tier": "medium"
+     "main": "Inductor storing magnetic energy",
+     "p": 0.03
     },
     {
-     "name": "Power P = IV",
-     "tier": "niche"
+     "main": "Power P = IV",
+     "p": 0.0024
     },
     {
-     "name": "Power P = V squared over R",
-     "tier": "niche"
+     "main": "Power P = V squared over R",
+     "p": 0.0021
     },
     {
-     "name": "Energy dissipated in an RC circuit",
-     "tier": "niche"
+     "main": "Energy dissipated in an RC circuit",
+     "p": 0.0018
     },
     {
-     "name": "Back EMF in a motor",
-     "tier": "niche"
+     "main": "Back EMF in a motor",
+     "p": 0.0016
     },
     {
-     "name": "Regenerative braking",
-     "tier": "niche"
+     "main": "Regenerative braking",
+     "p": 0.0014
     },
     {
-     "name": "Electrical to light in an LED",
-     "tier": "niche"
+     "main": "Electrical to light in an LED",
+     "p": 0.0012
     },
     {
-     "name": "Thermoelectric effect",
-     "tier": "niche"
+     "main": "Thermoelectric effect",
+     "p": 0.001
     },
     {
-     "name": "Piezoelectric conversion",
-     "tier": "niche"
+     "main": "Piezoelectric conversion",
+     "p": 0.0009
     },
     {
-     "name": "Energy in an LC oscillation",
-     "tier": "niche"
+     "main": "Energy in an LC oscillation",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -4092,64 +4092,64 @@
    "topic": "Ampère's Law",
    "answers": [
     {
-     "name": "Uniform field inside",
-     "tier": "broad"
+     "main": "Uniform field inside",
+     "p": 0.21
     },
     {
-     "name": "Field is nearly zero outside",
-     "tier": "broad"
+     "main": "Field is nearly zero outside",
+     "p": 0.18
     },
     {
-     "name": "B = mu0 n I",
-     "tier": "broad"
+     "main": "B = mu0 n I",
+     "p": 0.15
     },
     {
-     "name": "Turns per length",
-     "tier": "broad"
+     "main": "Turns per length",
+     "p": 0.13
     },
     {
-     "name": "Flux through one turn",
-     "tier": "medium"
+     "main": "Flux through one turn",
+     "p": 0.05
     },
     {
-     "name": "Inductance L = mu0 n squared A l",
-     "tier": "medium"
+     "main": "Inductance L = mu0 n squared A l",
+     "p": 0.044
     },
     {
-     "name": "Toroid field depends on 1/r",
-     "tier": "medium"
+     "main": "Toroid field depends on 1/r",
+     "p": 0.039
     },
     {
-     "name": "Iron core increases field",
-     "tier": "medium"
+     "main": "Iron core increases field",
+     "p": 0.035
     },
     {
-     "name": "Field outside an ideal toroid is zero",
-     "tier": "niche"
+     "main": "Field outside an ideal toroid is zero",
+     "p": 0.0025
     },
     {
-     "name": "Amperian rectangle through a solenoid",
-     "tier": "niche"
+     "main": "Amperian rectangle through a solenoid",
+     "p": 0.0022
     },
     {
-     "name": "Fringe field at the ends",
-     "tier": "niche"
+     "main": "Fringe field at the ends",
+     "p": 0.0019
     },
     {
-     "name": "Energy stored in a solenoid",
-     "tier": "niche"
+     "main": "Energy stored in a solenoid",
+     "p": 0.0016
     },
     {
-     "name": "Flux linkage N Phi",
-     "tier": "niche"
+     "main": "Flux linkage N Phi",
+     "p": 0.0014
     },
     {
-     "name": "Mutual inductance of coaxial solenoids",
-     "tier": "niche"
+     "main": "Mutual inductance of coaxial solenoids",
+     "p": 0.0012
     },
     {
-     "name": "Self-inductance per length",
-     "tier": "niche"
+     "main": "Self-inductance per length",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -4163,64 +4163,64 @@
    "topic": "Units",
    "answers": [
     {
-     "name": "Magnetic field",
-     "tier": "broad"
+     "main": "Magnetic field",
+     "p": 0.21
     },
     {
-     "name": "Magnetic flux",
-     "tier": "broad"
+     "main": "Magnetic flux",
+     "p": 0.18
     },
     {
-     "name": "Tesla",
-     "tier": "broad"
+     "main": "Tesla",
+     "p": 0.15
     },
     {
-     "name": "Weber",
-     "tier": "broad"
+     "main": "Weber",
+     "p": 0.13
     },
     {
-     "name": "Magnetic flux density",
-     "tier": "medium"
+     "main": "Magnetic flux density",
+     "p": 0.05
     },
     {
-     "name": "Gauss",
-     "tier": "medium"
+     "main": "Gauss",
+     "p": 0.044
     },
     {
-     "name": "Volt-seconds",
-     "tier": "medium"
+     "main": "Volt-seconds",
+     "p": 0.039
     },
     {
-     "name": "Webers per square meter",
-     "tier": "medium"
+     "main": "Webers per square meter",
+     "p": 0.035
     },
     {
-     "name": "Nanotesla",
-     "tier": "niche"
+     "main": "Nanotesla",
+     "p": 0.0025
     },
     {
-     "name": "Earth's field about 50 microtesla",
-     "tier": "niche"
+     "main": "Earth's field about 50 microtesla",
+     "p": 0.0022
     },
     {
-     "name": "Maxwell",
-     "tier": "niche"
+     "main": "Maxwell",
+     "p": 0.0019
     },
     {
-     "name": "Flux linkage",
-     "tier": "niche"
+     "main": "Flux linkage",
+     "p": 0.0016
     },
     {
-     "name": "Magnetic vector potential",
-     "tier": "niche"
+     "main": "Magnetic vector potential",
+     "p": 0.0014
     },
     {
-     "name": "Newton per ampere-meter",
-     "tier": "niche"
+     "main": "Newton per ampere-meter",
+     "p": 0.0012
     },
     {
-     "name": "Henry times ampere",
-     "tier": "niche"
+     "main": "Henry times ampere",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -4234,64 +4234,64 @@
    "topic": "Gauss's Law",
    "answers": [
     {
-     "name": "Spherical symmetry",
-     "tier": "broad"
+     "main": "Spherical symmetry",
+     "p": 0.24
     },
     {
-     "name": "Cylindrical symmetry",
-     "tier": "broad"
+     "main": "Cylindrical symmetry",
+     "p": 0.21
     },
     {
-     "name": "Planar symmetry",
-     "tier": "broad"
+     "main": "Planar symmetry",
+     "p": 0.18
     },
     {
-     "name": "Field must be radial",
-     "tier": "medium"
+     "main": "Field must be radial",
+     "p": 0.059
     },
     {
-     "name": "Components cancel",
-     "tier": "medium"
+     "main": "Components cancel",
+     "p": 0.052
     },
     {
-     "name": "Field constant on the Gaussian surface",
-     "tier": "medium"
+     "main": "Field constant on the Gaussian surface",
+     "p": 0.047
     },
     {
-     "name": "Infinite length assumption",
-     "tier": "medium"
+     "main": "Infinite length assumption",
+     "p": 0.041
     },
     {
-     "name": "Translational symmetry",
-     "tier": "niche"
+     "main": "Translational symmetry",
+     "p": 0.0029
     },
     {
-     "name": "Rotational symmetry",
-     "tier": "niche"
+     "main": "Rotational symmetry",
+     "p": 0.0026
     },
     {
-     "name": "Reflection symmetry",
-     "tier": "niche"
+     "main": "Reflection symmetry",
+     "p": 0.0022
     },
     {
-     "name": "Field perpendicular to a plane",
-     "tier": "niche"
+     "main": "Field perpendicular to a plane",
+     "p": 0.0019
     },
     {
-     "name": "Amperian loop symmetry",
-     "tier": "niche"
+     "main": "Amperian loop symmetry",
+     "p": 0.0017
     },
     {
-     "name": "No preferred direction",
-     "tier": "niche"
+     "main": "No preferred direction",
+     "p": 0.0015
     },
     {
-     "name": "Field cannot depend on z for an infinite wire",
-     "tier": "niche"
+     "main": "Field cannot depend on z for an infinite wire",
+     "p": 0.0013
     },
     {
-     "name": "Superposition with symmetry",
-     "tier": "niche"
+     "main": "Superposition with symmetry",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -4305,68 +4305,68 @@
    "topic": "Magnetic Forces",
    "answers": [
     {
-     "name": "Right-hand rule",
-     "tier": "broad"
+     "main": "Right-hand rule",
+     "p": 0.21
     },
     {
-     "name": "Conventional current",
-     "tier": "broad"
+     "main": "Conventional current",
+     "p": 0.18
     },
     {
-     "name": "Field lines out of positive",
-     "tier": "broad"
+     "main": "Field lines out of positive",
+     "p": 0.15
     },
     {
-     "name": "North to south outside a magnet",
-     "tier": "broad"
+     "main": "North to south outside a magnet",
+     "p": 0.13
     },
     {
-     "name": "Current flows from high to low potential through a resistor",
-     "tier": "medium"
+     "main": "Current flows from high to low potential through a resistor",
+     "p": 0.05
     },
     {
-     "name": "Lenz's law direction",
-     "tier": "medium"
+     "main": "Lenz's law direction",
+     "p": 0.044
     },
     {
-     "name": "Dot means out of page",
-     "tier": "medium"
+     "main": "Dot means out of page",
+     "p": 0.039
     },
     {
-     "name": "X means into page",
-     "tier": "medium"
+     "main": "X means into page",
+     "p": 0.035
     },
     {
-     "name": "Potential drops across a resistor in the current direction",
-     "tier": "niche"
+     "main": "Potential drops across a resistor in the current direction",
+     "p": 0.0025
     },
     {
-     "name": "EMF rises from negative to positive terminal",
-     "tier": "niche"
+     "main": "EMF rises from negative to positive terminal",
+     "p": 0.0022
     },
     {
-     "name": "Normal vector for flux",
-     "tier": "niche"
+     "main": "Normal vector for flux",
+     "p": 0.0019
     },
     {
-     "name": "Right-hand curl rule",
-     "tier": "niche"
+     "main": "Right-hand curl rule",
+     "p": 0.0016
     },
     {
-     "name": "Fleming's left-hand rule",
-     "tier": "niche"
+     "main": "Fleming's left-hand rule",
+     "p": 0.0014
     },
     {
-     "name": "Electron flow opposite to current",
-     "tier": "niche"
+     "main": "Electron flow opposite to current",
+     "p": 0.0012
     },
     {
-     "name": "Sign of work by the field",
-     "tier": "niche"
+     "main": "Sign of work by the field",
+     "p": 0.0011
     },
     {
-     "name": "Loop direction in Kirchhoff's rule",
-     "tier": "niche"
+     "main": "Loop direction in Kirchhoff's rule",
+     "p": 0.00094
     }
    ],
    "decoys": [

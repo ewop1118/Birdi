@@ -1,10 +1,12 @@
 /* Birdi · game.js
-   Game rules only (no drawing). Each sport turns an answer tier, or a miss, into progress.
+   Game rules only (no drawing). Each sport turns an accepted answer (its tier and points, from
+   js/odds.js), or a miss, into progress.
    Every play in a game uses a NEW prompt; a prompt never repeats within one game.
 
    Sport interface:
      init() → state
-     play(state, tier|null) → { gain, val, msg, sfx, banner, bad, ctx }
+     play(state, tier|null, points) → { gain, val, msg, sfx, banner, bad, ctx }
+       tier: broad (Common) · medium (Solid) · niche (Rare) · legend (Legendary)
      done(state) → bool
      result(state, plays) → { title, sub, score, unit, win, rank, stats:[[label, value]] }
      board(state) → [[label, value, wide?]] for the scoreboard
@@ -12,26 +14,32 @@
 window.B = window.B || {};
 {
   const ord = (n) => ["1st", "2nd", "3rd", "4th"][n - 1] || "4th";
-  const TIER = { broad: "Broad", medium: "Medium", niche: "Niche" };
+  const TIER = B.odds.LABEL;
+  const CFG = B.CONFIG;
+  // Points for a tier when no points are given (the simulated field of other players)
+  const PTS = { broad: 22, medium: 48, niche: 72, legend: 96 };
+  // Legendary plays like Rare in sports without distance (the celebration is what's bigger)
+  const eff = (t) => (t === "legend" ? "niche" : t);
+  const fbYards = (pts) => Math.max(CFG.football.min, Math.round(pts * CFG.football.perPoint + CFG.football.offset));
+  const gfYards = (pts) => Math.round(CFG.golf.base + pts * CFG.golf.perPoint);
 
   const SPORTS = {
     football: {
       name: "Football", icon: "football", chart: "field", emoji: "🏈",
-      rule: "Broad 5 yds · Medium 15 yds · Niche 40 yds. Four downs to gain 10. Reach the end zone.",
+      rule: "Rarer answers gain more yards: Common about 5, Solid 15, Rare 25, Legendary 35+. Four downs to gain 10.",
       rules: [
         "You start on your own 20 with 4 downs. Gain 10+ yards for a fresh set of downs.",
-        "Broad answers gain 5 yards, medium 15, niche 40 (a LEGENDARY SHOT).",
+        "Every answer is worth 0–100 points by how few players give it, and yards follow points: Common about 5, Solid 15, Rare 25, Legendary 35+.",
         "A miss is an incomplete pass and costs a down.",
         "Touchdown = 7. Stall inside the opponent's 40 and you kick a field goal for 3.",
       ],
-      Y: { broad: 5, medium: 15, niche: 40 },
       init: () => ({ yl: 20, down: 1, fd: 30, gained: 0, series: 20 }),
-      play(s, t) {
+      play(s, t, pts = PTS[t]) {
         const ctx = `${ord(s.down)} & ${s.fd >= 100 ? "G" : s.fd - s.yl}`;
         let out;
         if (t) {
           const from = s.yl;
-          s.yl = Math.min(100, s.yl + this.Y[t]);
+          s.yl = Math.min(100, s.yl + fbYards(pts));
           const g = s.yl - from;
           s.gained += g;
           if (s.yl >= 100) { s.done = "td"; out = { gain: `+${g}`, val: g, msg: "Touchdown!" }; }
@@ -47,7 +55,7 @@ window.B = window.B || {};
       },
       done: (s) => !!s.done,
       result(s, plays) {
-        const stats = [["Plays", plays.length], ["Yards", s.gained], ["Yds/play", (s.gained / Math.max(1, plays.length)).toFixed(1)], ["Niche", plays.filter((p) => p.tier === "niche").length]];
+        const stats = [["Plays", plays.length], ["Yards", s.gained], ["Yds/play", (s.gained / Math.max(1, plays.length)).toFixed(1)], ["Rare+", plays.filter((p) => p.tier === "niche" || p.tier === "legend").length]];
         if (s.done === "td") return { stats, unit: "PTS", title: "Touchdown!", sub: "Drive complete. Six plus the extra point.", score: 7, rank: 7, win: true };
         if (s.done === "fg") return { stats, unit: "PTS", title: "Field goal", sub: `Stalled on 4th down. The kick is good from ${100 - s.yl + 17} yards.`, score: 3, rank: 3, win: false };
         return { stats, unit: "PTS", title: "Turnover on downs", sub: "Four downs without a first down.", score: 0, rank: 0, win: false };
@@ -61,12 +69,13 @@ window.B = window.B || {};
 
     basketball: {
       name: "Basketball", icon: "basketball", chart: "bars", emoji: "🏀",
-      rule: "Broad 1 pt · Medium 2 pts · Niche 3 pts. First to 21. Three turnovers and it's over.",
-      rules: ["Every valid answer is a made basket: broad = free throw (1), medium = jump shot (2), niche = three-pointer (3).", "A miss is a turnover. Three turnovers ends the game.", "Reach 21 points to win."],
+      rule: "Common 1 pt · Solid 2 pts · Rare 3 pts. First to 21. Three turnovers and it's over.",
+      rules: ["Every valid answer is a made basket: Common = free throw (1), Solid = jump shot (2), Rare or Legendary = three-pointer (3).", "A miss is a turnover. Three turnovers ends the game.", "Reach 21 points to win."],
       P: { broad: 1, medium: 2, niche: 3 },
       init: () => ({ pts: 0, to: 0, shots: 0, threes: 0, last: "start" }),
-      play(s, t) {
+      play(s, t0) {
         const ctx = `${s.pts}-${s.to}TO`;
+        const t = eff(t0);
         s.shots++;
         if (t) {
           const v = this.P[t];
@@ -92,11 +101,12 @@ window.B = window.B || {};
 
     baseball: {
       name: "Baseball", icon: "baseball", chart: "bars", emoji: "⚾",
-      rule: "Broad single · Medium double · Niche home run. Three outs ends the inning. Score 3+ runs.",
-      rules: ["Every valid answer is a hit: broad = single, medium = double, niche = home run. Runners advance as far as the batter.", "A miss is an out. Three outs ends your inning.", "Score 3 or more runs for a big inning. 10 runs ends it early (mercy rule)."],
+      rule: "Common single · Solid double · Rare home run. Three outs ends the inning. Score 3+ runs.",
+      rules: ["Every valid answer is a hit: Common = single, Solid = double, Rare or Legendary = home run. Runners advance as far as the batter.", "A miss is an out. Three outs ends your inning.", "Score 3 or more runs for a big inning. 10 runs ends it early (mercy rule)."],
       init: () => ({ runs: 0, outs: 0, bases: [0, 0, 0], ab: 0, hits: 0, hr: 0 }),
-      play(s, t) {
+      play(s, t0) {
         const ctx = `${s.outs} out`;
+        const t = eff(t0);
         s.ab++;
         if (t) {
           const n = { broad: 1, medium: 2, niche: 4 }[t];
@@ -126,11 +136,12 @@ window.B = window.B || {};
 
     soccer: {
       name: "Soccer", icon: "soccer", chart: "bars", emoji: "⚽",
-      rule: "Broad short pass · Medium through ball · Niche shot (always scores). 10 plays. Score 2+ goals.",
-      rules: ["You attack from midfield. Broad moves the ball one zone, medium two, and niche is a long-range strike that scores from anywhere.", "Get the ball past the box and it's a goal. Then you restart from midfield.", "A miss loses the ball, which goes back to midfield.", "10 plays make a 90-minute match. Score 2 or more goals to win."],
+      rule: "Common short pass · Solid through ball · Rare shot (always scores). 10 plays. Score 2+ goals.",
+      rules: ["You attack from midfield. Common moves the ball one zone, Solid two, and Rare or Legendary is a long-range strike that scores from anywhere.", "Get the ball past the box and it's a goal. Then you restart from midfield.", "A miss loses the ball, which goes back to midfield.", "10 plays make a 90-minute match. Score 2 or more goals to win."],
       init: () => ({ goals: 0, zone: 0, n: 0, lost: 0, passes: 0 }),
-      play(s, t) {
+      play(s, t0) {
         const ctx = `${s.n * 9}'`;
+        const t = eff(t0);
         s.n++;
         let out;
         if (t) {
@@ -155,19 +166,18 @@ window.B = window.B || {};
 
     golf: {
       name: "Golf", icon: "golf", chart: "bars", emoji: "⛳",
-      rule: "Broad wedge 70 yds · Medium iron 160 · Niche driver 280. Par 5, 540 yards. Beat par.",
-      rules: ["One hole: a 540-yard par 5. Every answer is a stroke.", "Broad = wedge (70 yds), medium = iron (160 yds), niche = driver (280 yds). Reach the cup to hole out.", "A miss finds the water: the stroke counts and the ball doesn't move.", "Par or better wins. Pick up after 10 strokes."],
-      D: { broad: 70, medium: 160, niche: 280 },
+      rule: "Rarer answers hit farther: Common about 90 yds, Solid 150, Rare 200, Legendary 260+. Par 5, 540 yards.",
+      rules: ["One hole: a 540-yard par 5. Every answer is a stroke.", "Distance follows the answer's points: Common about 90 yds (wedge), Solid 150 (iron), Rare 200 (wood), Legendary 260+ (driver). Reach the cup to hole out.", "A miss finds the water: the stroke counts and the ball doesn't move.", "Par or better wins. Pick up after 10 strokes."],
       init: () => ({ left: 540, strokes: 0, par: 5, water: 0, longest: 0 }),
-      play(s, t) {
+      play(s, t, pts = PTS[t]) {
         const ctx = `Shot ${s.strokes + 1}`;
         s.strokes++;
         let out;
         if (t) {
           const from = s.left;
-          s.left = Math.max(0, s.left - this.D[t]);
+          s.left = Math.max(0, s.left - gfYards(pts));
           s.longest = Math.max(s.longest, from - s.left);
-          const club = { broad: "Wedge", medium: "Iron", niche: "Driver" }[t];
+          const club = { broad: "Wedge", medium: "Iron", niche: "Wood", legend: "Driver" }[t];
           if (s.left === 0) { s.done = "holed"; out = { gain: "Cup", val: from, msg: `${club}... in the cup!` }; }
           else out = { gain: `${from - s.left}y`, val: from - s.left, msg: `${club}. ${s.left} yards to the pin.`, banner: s.left <= 70 ? "ON THE GREEN" : null };
         } else { s.water++; out = { gain: "H2O", val: 0, msg: "In the water. The stroke counts.", bad: true }; }
@@ -225,21 +235,23 @@ window.B = window.B || {};
       this.draw();
       return true;
     }
-    // a = matched answer (or null for a miss). how = "typed" | "auto" | "chip" | "clock"
+    // a = matched answer (or null for a miss). how = "exact" | "plural" | "typo" | "clock"
     submit(a, typed, how) {
       const p = this.prompt;
       const prev = JSON.parse(JSON.stringify(this.s));
-      const r = this.sp.play(this.s, a ? a.tier : null);
+      const sc = a ? B.data.scoreAnswer(p, a) : null;
+      const r = this.sp.play(this.s, sc ? sc.tier : null, sc ? sc.points : 0);
       const play = {
         pid: p.id, subject: p.subject, area: p.area, prompt: p.prompt,
-        name: a ? a.name : typed, ai: a ? a.i : -1, tier: a ? a.tier : "inc", how,
+        name: a ? a.name : typed, typed, ai: a ? a.i : -1, tier: sc ? sc.tier : "inc", how,
+        pts: sc ? sc.points : 0, p: sc ? Number(sc.p.toPrecision(3)) : null,
         gain: r.gain, val: r.val || 0, ctx: r.ctx,
         from: this.sport === "football" ? prev.yl : null, to: this.sport === "football" ? this.s.yl : null,
       };
       this.plays.push(play);
       if (this.sp.done(this.s)) this.finish();
       else this.draw();
-      return { r, play, prev };
+      return { r, play, prev, sc };
     }
     finish() {
       this.over = true;
@@ -253,18 +265,21 @@ window.B = window.B || {};
       const { sp, deck, ...rest } = this;
       return JSON.parse(JSON.stringify(rest));
     }
-    // Three niche answers the player didn't give, the same three each time for a prompt.
+    // Three rare answers the player didn't give, the same three each time for a prompt:
+    // picked from the rarer half of the list, so they are real deep cuts but not the very rarest.
     missedNiche(play, n = 3) {
       const p = B.data.get(play.pid);
       if (!p) return [];
-      const pool = p.answers.filter((a) => a.tier === "niche" && a.i !== play.ai);
+      const byP = p.answers.filter((a) => a.i !== play.ai).sort((a, b) => B.odds.estimate(a) - B.odds.estimate(b));
+      const pool = byP.slice(0, Math.max(n, Math.ceil(byP.length / 2)));
       const r = B.data.rng(B.data.hash(p.id));
       for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
       return pool.slice(0, n).map((a) => a.name);
     }
+    // The rarest answer given in this game (most points)
     deepestCut() {
-      const order = { niche: 3, medium: 2, broad: 1 };
-      return this.plays.filter((p) => order[p.tier]).sort((a, b) => order[b.tier] - order[a.tier] || b.name.length - a.name.length)[0] || null;
+      const order = { legend: 4, niche: 3, medium: 2, broad: 1 };
+      return this.plays.filter((p) => order[p.tier]).sort((a, b) => (b.pts || 0) - (a.pts || 0) || order[b.tier] - order[a.tier])[0] || null;
     }
   }
 

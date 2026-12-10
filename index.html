@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261211">
-<link rel="stylesheet" href="css/themes.css?v=20261211">
-<link rel="stylesheet" href="css/landing.css?v=20261211">
+<link rel="stylesheet" href="css/style.css?v=20261212">
+<link rel="stylesheet" href="css/themes.css?v=20261212">
+<link rel="stylesheet" href="css/landing.css?v=20261212">
 </head>
 <body data-skin="retro" class="crt">
 <header class="bar">
@@ -100,7 +100,7 @@
         <h2 class="h3">How a playbook works</h2>
         <ol class="steps">
           <li><span class="stn">1</span><span><b>Get a prompt.</b> Like "Name an element on the periodic table." Every play is a new question.</span></li>
-          <li><span class="stn">2</span><span><b>Name an answer.</b> Type anything that fits. Close spellings count, and you'll get a "Did you mean" hint.</span></li>
+          <li><span class="stn">2</span><span><b>Name an answer.</b> Type anything that fits and press Enter. Small typos, plurals and nicknames count.</span></li>
           <li><span class="stn">3</span><span><b>Go deep.</b> Common answers gain a little. Rare answers make a BIG PLAY. Wrong answers cost you a down.</span></li>
         </ol>
         <p class="pk-sub">Your playbook is used for both Daily and Practice. Daily is the same set for everyone each day; Practice is unlimited. You can switch playbooks any time from the menu.</p>
@@ -171,8 +171,8 @@
       <h2 class="sec"><span>How to play</span></h2>
       <ol class="how3">
         <li class="px"><img id="howI1" alt="" width="48" height="28"><b>Type an answer</b><span>Every play is a new prompt. Name anything that fits.</span></li>
-        <li class="px"><img id="howI2" alt="" width="48" height="48"><b>Go niche</b><span>Common answers are short gains. Rare ones fly further.</span></li>
-        <li class="px"><img id="howI3" alt="" width="48" height="48"><b>Score big</b><span>Niche answers are LEGENDARY SHOTS. Misses cost you.</span></li>
+        <li class="px"><img id="howI2" alt="" width="48" height="48"><b>Go rare</b><span>The fewer players who'd say it, the more points and the further it flies.</span></li>
+        <li class="px"><img id="howI3" alt="" width="48" height="48"><b>Score big</b><span>The rarest answers are LEGENDARY SHOTS. Misses cost you.</span></li>
       </ol>
       <div class="row center quick">
         <button type="button" class="btn" id="howBtn">Full rules</button>
@@ -211,14 +211,13 @@
           <div class="inrow">
             <label for="ans" class="sr">Your answer</label>
             <input id="ans" type="text" placeholder="Type your answer" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="60" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugList">
-            <button type="button" class="chipbtn" id="sugChip" hidden></button>
             <ul class="suglist" id="sugList" role="listbox" aria-label="Suggestions" hidden></ul>
           </div>
           <div class="btnrow">
             <button type="button" class="btn audible" id="audibleBtn">Audible</button>
-            <button type="button" class="btn snap" id="snapBtn" aria-describedby="snapHint"><span class="fill"></span><span class="lbl">Hold to snap</span></button>
+            <button type="button" class="btn snap" id="snapBtn" aria-describedby="snapHint"><span class="lbl">Submit</span></button>
           </div>
-          <p class="hint" id="snapHint">Spelling help pops up after 3 letters (it includes wrong answers too). Hold Snap, or press Enter.</p>
+          <p class="hint" id="snapHint">Press Enter or tap Submit. Spelling help pops up after 3 letters (it includes wrong answers too).</p>
         </form>
         <p id="msg" class="msg" role="status" aria-live="polite"></p>
       </div>
@@ -265,7 +264,7 @@
       </div>
       <div class="px card">
         <h2 class="h2">Study list</h2>
-        <p class="muted">Three niche answers you could have used on each prompt.</p>
+        <p class="muted">Three rare answers you could have used on each prompt.</p>
         <ol id="rStudy" class="study"></ol>
       </div>
       <div class="row center">
@@ -299,6 +298,20 @@
   </section>
 
   <!-- Trophies -->
+  <section class="screen" id="scrAdmin" aria-labelledby="admTitle" hidden>
+    <div class="wrap">
+      <h1 class="h1" id="admTitle">Answer log</h1>
+      <p class="lead">Wrong answers typed on this device, newest first. Look for right answers the checker missed and add them as aliases. Answer counts can be exported for <code>data/answer-stats.json</code>.</p>
+      <div class="row center">
+        <button type="button" class="btn" id="admCsv">Download CSV</button>
+        <button type="button" class="btn" id="admCounts">Export answer counts</button>
+        <button type="button" class="btn" id="admClear">Clear log</button>
+        <button type="button" class="btn go" id="admBack">Back</button>
+      </div>
+      <p class="muted" id="admSum"></p>
+      <div class="admscroll"><table class="admtab"><thead><tr><th>Date</th><th>Typed</th><th>Prompt</th><th>Question id</th></tr></thead><tbody id="admRows"></tbody></table></div>
+    </div>
+  </section>
   <section class="screen" id="scrTrophies" aria-labelledby="trTitle" hidden>
     <div class="wrap">
       <h1 class="h1" id="trTitle">Trophy case</h1>
@@ -322,6 +335,7 @@
     <label class="toggle"><input type="checkbox" id="optMotion"> Reduce motion</label>
     <div class="row">
       <button type="button" class="btn" id="setEdit">Edit team</button>
+      <button type="button" class="btn" id="setLog">Answer log</button>
       <button type="button" class="btn go" id="setClose">Done</button>
     </div>
   </div>
@@ -332,11 +346,11 @@
   <div class="modal px" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <h2 class="h2" id="helpTitle">How to play</h2>
     <ul class="rules">
-      <li>Every play is a <b>new prompt</b>. Type any answer that fits, then <b>hold Snap</b> (or press Enter).</li>
-      <li><b class="t-broad">Broad</b> answers are safe, <b class="t-medium">medium</b> go further and <b class="t-niche">niche</b> answers are LEGENDARY SHOTS.</li>
+      <li>Every play is a <b>new prompt</b>. Type any answer that fits and press <b>Enter</b> (or tap <b>Submit</b>). One press locks it in.</li>
+      <li>Every answer scores <b>0–100 points</b> by how few players would give it: <b class="t-broad">Common</b>, <b class="t-medium">Solid</b>, <b class="t-niche">Rare</b> and, for the very rarest, <b class="t-legend">Legendary</b>. More points go further.</li>
       <li>Wrong or made-up answers are a miss: an incomplete pass, a turnover, an out, a lost ball or a water hazard.</li>
-      <li>After 3 letters, up to <b>3 spelling suggestions</b> appear. They mix right and wrong answers, so they fix spelling without giving anything away. Use the arrow keys and Enter, tap one, or press Esc to close.</li>
-      <li>Typos get a <b>Did you mean…?</b> chip. Tap it, or press Tab or Enter.</li>
+      <li>After 3 letters, up to <b>3 spelling suggestions</b> appear. They mix right and wrong answers, so they fix spelling without giving anything away. Arrow to one and press Enter to pick it and submit, tap one to fill it in, or press Esc to close.</li>
+      <li>Answers are checked kindly: capitals, accents, punctuation, "the", plurals, a small typo, digits or words for numbers, common short forms (USA, FDR, H2O) and, for people, a last name alone all count.</li>
       <li>One <b>Audible</b> per game swaps the prompt without using a play.</li>
       <li>Pick <b>General Knowledge</b> or a <b>school class</b>. <b>Change</b> next to your playbook on the home screen switches it.</li>
       <li><b>Daily</b>: the same prompts for everyone today, one game per sport for each subject. Resets at midnight. <b>Practice</b>: unlimited games; questions don't repeat until you've seen them all.</li>
@@ -349,16 +363,19 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="js/storage.js?v=20261211"></script>
-<script src="js/audio.js?v=20261211"></script>
-<script src="js/themes.js?v=20261211"></script>
-<script src="js/data.js?v=20261211"></script>
-<script src="js/game.js?v=20261211"></script>
-<script src="js/field.js?v=20261211"></script>
-<script src="js/badges.js?v=20261211"></script>
-<script src="js/skins.js?v=20261211"></script>
-<script src="js/render.js?v=20261211"></script>
-<script src="js/home.js?v=20261211"></script>
-<script src="js/ui.js?v=20261211"></script>
+<script src="js/storage.js?v=20261212"></script>
+<script src="js/audio.js?v=20261212"></script>
+<script src="js/themes.js?v=20261212"></script>
+<script src="js/config.js?v=20261212"></script>
+<script src="js/match.js?v=20261212"></script>
+<script src="js/odds.js?v=20261212"></script>
+<script src="js/data.js?v=20261212"></script>
+<script src="js/game.js?v=20261212"></script>
+<script src="js/field.js?v=20261212"></script>
+<script src="js/badges.js?v=20261212"></script>
+<script src="js/skins.js?v=20261212"></script>
+<script src="js/render.js?v=20261212"></script>
+<script src="js/home.js?v=20261212"></script>
+<script src="js/ui.js?v=20261212"></script>
 </body>
 </html>

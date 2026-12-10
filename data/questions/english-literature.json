@@ -6,97 +6,96 @@
    "topic": "Drama",
    "answers": [
     {
-     "name": "Romeo and Juliet",
-     "tier": "broad"
+     "main": "Romeo and Juliet",
+     "p": 0.13
     },
     {
-     "name": "Hamlet",
-     "tier": "broad"
+     "main": "Hamlet",
+     "p": 0.11
     },
     {
-     "name": "Macbeth",
-     "tier": "broad"
+     "main": "Macbeth",
+     "p": 0.098
     },
     {
-     "name": "Othello",
-     "tier": "broad"
+     "main": "Othello",
+     "p": 0.085
     },
     {
-     "name": "A Midsummer Night's Dream",
-     "tier": "broad",
+     "main": "A Midsummer Night's Dream",
      "aliases": [
       "Midsummer"
-     ]
+     ],
+     "p": 0.073
     },
     {
-     "name": "King Lear",
-     "tier": "broad",
+     "main": "King Lear",
      "aliases": [
       "Lear"
-     ]
+     ],
+     "p": 0.063
     },
     {
-     "name": "Julius Caesar",
-     "tier": "broad"
+     "main": "Julius Caesar",
+     "p": 0.054
     },
     {
-     "name": "The Tempest",
-     "tier": "medium"
+     "main": "The Tempest",
+     "p": 0.032
     },
     {
-     "name": "Much Ado About Nothing",
-     "tier": "medium",
+     "main": "Much Ado About Nothing",
      "aliases": [
       "Much Ado"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Twelfth Night",
-     "tier": "medium"
+     "main": "Twelfth Night",
+     "p": 0.025
     },
     {
-     "name": "The Merchant of Venice",
-     "tier": "medium"
+     "main": "The Merchant of Venice",
+     "p": 0.023
     },
     {
-     "name": "The Taming of the Shrew",
-     "tier": "medium"
+     "main": "The Taming of the Shrew",
+     "p": 0.02
     },
     {
-     "name": "As You Like It",
-     "tier": "medium"
+     "main": "As You Like It",
+     "p": 0.018
     },
     {
-     "name": "Richard III",
-     "tier": "medium",
+     "main": "Richard III",
      "aliases": [
       "Richard the Third",
       "Richard 3"
-     ]
+     ],
+     "p": 0.016
     },
     {
-     "name": "Henry V",
-     "tier": "medium",
+     "main": "Henry V",
      "aliases": [
       "Henry the Fifth",
       "Henry 5"
-     ]
+     ],
+     "p": 0.014
     },
     {
-     "name": "Antony and Cleopatra",
-     "tier": "medium"
+     "main": "Antony and Cleopatra",
+     "p": 0.013
     },
     {
-     "name": "The Comedy of Errors",
-     "tier": "medium"
+     "main": "The Comedy of Errors",
+     "p": 0.011
     },
     {
-     "name": "The Winter's Tale",
-     "tier": "medium"
+     "main": "The Winter's Tale",
+     "p": 0.01
     },
     {
-     "name": "Henry IV, Part 1",
-     "tier": "medium",
+     "main": "Henry IV, Part 1",
      "aliases": [
       "Henry IV",
       "Henry 4",
@@ -104,116 +103,117 @@
       "Henry the Fourth",
       "1 Henry IV",
       "Henry 4 Part 1"
-     ]
+     ],
+     "p": 0.0089
     },
     {
-     "name": "Coriolanus",
-     "tier": "niche"
+     "main": "Coriolanus",
+     "p": 0.0016
     },
     {
-     "name": "Titus Andronicus",
-     "tier": "niche"
+     "main": "Titus Andronicus",
+     "p": 0.0014
     },
     {
-     "name": "Timon of Athens",
-     "tier": "niche"
+     "main": "Timon of Athens",
+     "p": 0.0012
     },
     {
-     "name": "Pericles",
-     "tier": "niche",
+     "main": "Pericles",
      "aliases": [
       "Pericles Prince of Tyre"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Cymbeline",
-     "tier": "niche"
+     "main": "Cymbeline",
+     "p": 0.00092
     },
     {
-     "name": "Troilus and Cressida",
-     "tier": "niche"
+     "main": "Troilus and Cressida",
+     "p": 0.0008
     },
     {
-     "name": "Measure for Measure",
-     "tier": "niche"
+     "main": "Measure for Measure",
+     "p": 0.00069
     },
     {
-     "name": "All's Well That Ends Well",
-     "tier": "niche"
+     "main": "All's Well That Ends Well",
+     "p": 0.0006
     },
     {
-     "name": "Love's Labour's Lost",
-     "tier": "niche",
+     "main": "Love's Labour's Lost",
      "aliases": [
       "Loves Labors Lost"
-     ]
+     ],
+     "p": 0.00052
     },
     {
-     "name": "The Two Gentlemen of Verona",
-     "tier": "niche"
+     "main": "The Two Gentlemen of Verona",
+     "p": 0.00046
     },
     {
-     "name": "The Merry Wives of Windsor",
-     "tier": "niche"
+     "main": "The Merry Wives of Windsor",
+     "p": 0.0004
     },
     {
-     "name": "King John",
-     "tier": "niche"
+     "main": "King John",
+     "p": 0.00035
     },
     {
-     "name": "Richard II",
-     "tier": "niche",
+     "main": "Richard II",
      "aliases": [
       "Richard the Second",
       "Richard 2"
-     ]
+     ],
+     "p": 0.0003
     },
     {
-     "name": "Henry IV, Part 2",
-     "tier": "niche",
+     "main": "Henry IV, Part 2",
      "aliases": [
       "Henry IV Part Two",
       "2 Henry IV",
       "Henry 4 Part 2"
-     ]
+     ],
+     "p": 0.00026
     },
     {
-     "name": "Henry VI, Part 1",
-     "tier": "niche",
+     "main": "Henry VI, Part 1",
      "aliases": [
       "Henry VI",
       "Henry 6",
       "1 Henry VI",
       "Henry 6 Part 1"
-     ]
+     ],
+     "p": 0.00023
     },
     {
-     "name": "Henry VI, Part 2",
-     "tier": "niche",
+     "main": "Henry VI, Part 2",
      "aliases": [
       "2 Henry VI",
       "Henry 6 Part 2"
-     ]
+     ],
+     "p": 0.0002
     },
     {
-     "name": "Henry VI, Part 3",
-     "tier": "niche",
+     "main": "Henry VI, Part 3",
      "aliases": [
       "3 Henry VI",
       "Henry 6 Part 3"
-     ]
+     ],
+     "p": 0.00017
     },
     {
-     "name": "Henry VIII",
-     "tier": "niche",
+     "main": "Henry VIII",
      "aliases": [
       "Henry the Eighth",
       "Henry 8"
-     ]
+     ],
+     "p": 0.00015
     },
     {
-     "name": "The Two Noble Kinsmen",
-     "tier": "niche"
+     "main": "The Two Noble Kinsmen",
+     "p": 0.00013
     }
    ]
   },
@@ -222,176 +222,176 @@
    "topic": "Poetry",
    "answers": [
     {
-     "name": "Haiku",
-     "tier": "broad"
+     "main": "Haiku",
+     "p": 0.14
     },
     {
-     "name": "Sonnet",
-     "tier": "broad"
+     "main": "Sonnet",
+     "p": 0.12
     },
     {
-     "name": "Limerick",
-     "tier": "broad"
+     "main": "Limerick",
+     "p": 0.11
     },
     {
-     "name": "Free verse",
-     "tier": "broad"
+     "main": "Free verse",
+     "p": 0.09
     },
     {
-     "name": "Ballad",
-     "tier": "broad"
+     "main": "Ballad",
+     "p": 0.078
     },
     {
-     "name": "Ode",
-     "tier": "broad"
+     "main": "Ode",
+     "p": 0.067
     },
     {
-     "name": "Iambic pentameter",
-     "tier": "medium"
+     "main": "Iambic pentameter",
+     "p": 0.034
     },
     {
-     "name": "Villanelle",
-     "tier": "medium"
+     "main": "Villanelle",
+     "p": 0.03
     },
     {
-     "name": "Elegy",
-     "tier": "medium"
+     "main": "Elegy",
+     "p": 0.027
     },
     {
-     "name": "Epic",
-     "tier": "medium"
+     "main": "Epic",
+     "p": 0.024
     },
     {
-     "name": "Couplet",
-     "tier": "medium"
+     "main": "Couplet",
+     "p": 0.021
     },
     {
-     "name": "Quatrain",
-     "tier": "medium"
+     "main": "Quatrain",
+     "p": 0.019
     },
     {
-     "name": "Blank verse",
-     "tier": "medium"
+     "main": "Blank verse",
+     "p": 0.017
     },
     {
-     "name": "Acrostic",
-     "tier": "medium"
+     "main": "Acrostic",
+     "p": 0.015
     },
     {
-     "name": "Sestina",
-     "tier": "medium"
+     "main": "Sestina",
+     "p": 0.013
     },
     {
-     "name": "Cinquain",
-     "tier": "medium"
+     "main": "Cinquain",
+     "p": 0.012
     },
     {
-     "name": "Tanka",
-     "tier": "medium"
+     "main": "Tanka",
+     "p": 0.011
     },
     {
-     "name": "Epigram",
-     "tier": "medium"
+     "main": "Epigram",
+     "p": 0.0095
     },
     {
-     "name": "Terza rima",
-     "tier": "niche"
+     "main": "Terza rima",
+     "p": 0.0017
     },
     {
-     "name": "Ghazal",
-     "tier": "niche"
+     "main": "Ghazal",
+     "p": 0.0015
     },
     {
-     "name": "Pantoum",
-     "tier": "niche"
+     "main": "Pantoum",
+     "p": 0.0013
     },
     {
-     "name": "Rondeau",
-     "tier": "niche"
+     "main": "Rondeau",
+     "p": 0.0011
     },
     {
-     "name": "Triolet",
-     "tier": "niche"
+     "main": "Triolet",
+     "p": 0.00098
     },
     {
-     "name": "Ottava rima",
-     "tier": "niche"
+     "main": "Ottava rima",
+     "p": 0.00085
     },
     {
-     "name": "Rhyme royal",
-     "tier": "niche"
+     "main": "Rhyme royal",
+     "p": 0.00074
     },
     {
-     "name": "Spenserian stanza",
-     "tier": "niche"
+     "main": "Spenserian stanza",
+     "p": 0.00064
     },
     {
-     "name": "Dactylic hexameter",
-     "tier": "niche"
+     "main": "Dactylic hexameter",
+     "p": 0.00056
     },
     {
-     "name": "Trochaic tetrameter",
-     "tier": "niche"
+     "main": "Trochaic tetrameter",
+     "p": 0.00049
     },
     {
-     "name": "Anapestic tetrameter",
-     "tier": "niche"
+     "main": "Anapestic tetrameter",
+     "p": 0.00042
     },
     {
-     "name": "Alexandrine",
-     "tier": "niche"
+     "main": "Alexandrine",
+     "p": 0.00037
     },
     {
-     "name": "Heroic couplet",
-     "tier": "niche"
+     "main": "Heroic couplet",
+     "p": 0.00032
     },
     {
-     "name": "Sapphic stanza",
-     "tier": "niche"
+     "main": "Sapphic stanza",
+     "p": 0.00028
     },
     {
-     "name": "Ballade",
-     "tier": "niche"
+     "main": "Ballade",
+     "p": 0.00024
     },
     {
-     "name": "Rondel",
-     "tier": "niche"
+     "main": "Rondel",
+     "p": 0.00021
     },
     {
-     "name": "Canzone",
-     "tier": "niche"
+     "main": "Canzone",
+     "p": 0.00018
     },
     {
-     "name": "Concrete poetry",
-     "tier": "niche"
+     "main": "Concrete poetry",
+     "p": 0.00016
     },
     {
-     "name": "Prose poem",
-     "tier": "niche"
+     "main": "Prose poem",
+     "p": 0.00014
     },
     {
-     "name": "Dramatic monologue",
-     "tier": "niche"
+     "main": "Dramatic monologue",
+     "p": 0.00012
     },
     {
-     "name": "Aubade",
-     "tier": "niche"
+     "main": "Aubade",
+     "p": 0.00011
     },
     {
-     "name": "Pastoral",
-     "tier": "niche"
+     "main": "Pastoral",
+     "p": 0.000091
     },
     {
-     "name": "Renga",
-     "tier": "niche"
+     "main": "Renga",
+     "p": 0.00008
     },
     {
-     "name": "Clerihew",
-     "tier": "niche"
+     "main": "Clerihew",
+     "p": 0.000069
     },
     {
-     "name": "Ekphrasis",
-     "tier": "niche"
+     "main": "Ekphrasis",
+     "p": 0.00006
     }
    ]
   },
@@ -400,234 +400,234 @@
    "topic": "Genre",
    "answers": [
     {
-     "name": "Mystery",
-     "tier": "broad"
+     "main": "Mystery",
+     "p": 0.13
     },
     {
-     "name": "Fantasy",
-     "tier": "broad"
+     "main": "Fantasy",
+     "p": 0.11
     },
     {
-     "name": "Science fiction",
-     "tier": "broad",
+     "main": "Science fiction",
      "aliases": [
       "sci-fi",
       "scifi"
-     ]
+     ],
+     "p": 0.096
     },
     {
-     "name": "Romance",
-     "tier": "broad"
+     "main": "Romance",
+     "p": 0.083
     },
     {
-     "name": "Horror",
-     "tier": "broad"
+     "main": "Horror",
+     "p": 0.071
     },
     {
-     "name": "Poetry",
-     "tier": "broad"
+     "main": "Poetry",
+     "p": 0.061
     },
     {
-     "name": "Biography",
-     "tier": "broad"
+     "main": "Biography",
+     "p": 0.053
     },
     {
-     "name": "Autobiography",
-     "tier": "medium"
+     "main": "Autobiography",
+     "p": 0.031
     },
     {
-     "name": "Memoir",
-     "tier": "medium"
+     "main": "Memoir",
+     "p": 0.028
     },
     {
-     "name": "Historical fiction",
-     "tier": "medium"
+     "main": "Historical fiction",
+     "p": 0.025
     },
     {
-     "name": "Dystopian",
-     "tier": "medium",
+     "main": "Dystopian",
      "aliases": [
       "dystopia",
       "dystopian fiction"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Thriller",
-     "tier": "medium"
+     "main": "Thriller",
+     "p": 0.02
     },
     {
-     "name": "Adventure",
-     "tier": "medium"
+     "main": "Adventure",
+     "p": 0.017
     },
     {
-     "name": "Fable",
-     "tier": "medium"
+     "main": "Fable",
+     "p": 0.015
     },
     {
-     "name": "Myth",
-     "tier": "medium",
+     "main": "Myth",
      "aliases": [
       "mythology"
-     ]
+     ],
+     "p": 0.014
     },
     {
-     "name": "Folktale",
-     "tier": "medium",
+     "main": "Folktale",
      "aliases": [
       "folk tale"
-     ]
+     ],
+     "p": 0.012
     },
     {
-     "name": "Tragedy",
-     "tier": "medium"
+     "main": "Tragedy",
+     "p": 0.011
     },
     {
-     "name": "Comedy",
-     "tier": "medium"
+     "main": "Comedy",
+     "p": 0.0097
     },
     {
-     "name": "Satire",
-     "tier": "medium"
+     "main": "Satire",
+     "p": 0.0086
     },
     {
-     "name": "Drama",
-     "tier": "medium"
+     "main": "Drama",
+     "p": 0.0077
     },
     {
-     "name": "Graphic novel",
-     "tier": "medium"
+     "main": "Graphic novel",
+     "p": 0.0068
     },
     {
-     "name": "Fairy tale",
-     "tier": "medium"
+     "main": "Fairy tale",
+     "p": 0.0061
     },
     {
-     "name": "Gothic",
-     "tier": "niche",
+     "main": "Gothic",
      "aliases": [
       "gothic fiction"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Epistolary",
-     "tier": "niche",
+     "main": "Epistolary",
      "aliases": [
       "epistolary novel"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Bildungsroman",
-     "tier": "niche",
+     "main": "Bildungsroman",
      "aliases": [
       "coming of age"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Magical realism",
-     "tier": "niche"
+     "main": "Magical realism",
+     "p": 0.001
     },
     {
-     "name": "Picaresque",
-     "tier": "niche"
+     "main": "Picaresque",
+     "p": 0.00089
     },
     {
-     "name": "Allegory",
-     "tier": "niche"
+     "main": "Allegory",
+     "p": 0.00078
     },
     {
-     "name": "Parody",
-     "tier": "niche"
+     "main": "Parody",
+     "p": 0.00068
     },
     {
-     "name": "Utopian",
-     "tier": "niche",
+     "main": "Utopian",
      "aliases": [
       "utopia"
-     ]
+     ],
+     "p": 0.00059
     },
     {
-     "name": "Noir",
-     "tier": "niche",
+     "main": "Noir",
      "aliases": [
       "crime noir"
-     ]
+     ],
+     "p": 0.00051
     },
     {
-     "name": "Cyberpunk",
-     "tier": "niche"
+     "main": "Cyberpunk",
+     "p": 0.00044
     },
     {
-     "name": "Steampunk",
-     "tier": "niche"
+     "main": "Steampunk",
+     "p": 0.00039
     },
     {
-     "name": "Space opera",
-     "tier": "niche"
+     "main": "Space opera",
+     "p": 0.00034
     },
     {
-     "name": "Southern Gothic",
-     "tier": "niche"
+     "main": "Southern Gothic",
+     "p": 0.00029
     },
     {
-     "name": "Hard-boiled",
-     "tier": "niche",
+     "main": "Hard-boiled",
      "aliases": [
       "hardboiled"
-     ]
+     ],
+     "p": 0.00025
     },
     {
-     "name": "Tragicomedy",
-     "tier": "niche"
+     "main": "Tragicomedy",
+     "p": 0.00022
     },
     {
-     "name": "Farce",
-     "tier": "niche"
+     "main": "Farce",
+     "p": 0.00019
     },
     {
-     "name": "Epic",
-     "tier": "niche",
+     "main": "Epic",
      "aliases": [
       "epic poetry"
-     ]
+     ],
+     "p": 0.00017
     },
     {
-     "name": "Elegy",
-     "tier": "niche"
+     "main": "Elegy",
+     "p": 0.00015
     },
     {
-     "name": "Novella",
-     "tier": "niche"
+     "main": "Novella",
+     "p": 0.00013
     },
     {
-     "name": "Bodice ripper",
-     "tier": "niche"
+     "main": "Bodice ripper",
+     "p": 0.00011
     },
     {
-     "name": "Absurdist",
-     "tier": "niche",
+     "main": "Absurdist",
      "aliases": [
       "theatre of the absurd"
-     ]
+     ],
+     "p": 0.000096
     },
     {
-     "name": "Metafiction",
-     "tier": "niche"
+     "main": "Metafiction",
+     "p": 0.000084
     },
     {
-     "name": "Postmodern fiction",
-     "tier": "niche"
+     "main": "Postmodern fiction",
+     "p": 0.000073
     },
     {
-     "name": "Pastoral",
-     "tier": "niche"
+     "main": "Pastoral",
+     "p": 0.000063
     },
     {
-     "name": "Melodrama",
-     "tier": "niche"
+     "main": "Melodrama",
+     "p": 0.000055
     },
     {
-     "name": "Speculative fiction",
-     "tier": "niche"
+     "main": "Speculative fiction",
+     "p": 0.000048
     }
    ]
   },
@@ -636,320 +636,320 @@
    "topic": "Prose Fiction",
    "answers": [
     {
-     "name": "Mark Twain",
-     "tier": "broad",
+     "main": "Mark Twain",
      "aliases": [
       "twain"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Charles Dickens",
-     "tier": "broad",
+     "main": "Charles Dickens",
      "aliases": [
       "dickens"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Jane Austen",
-     "tier": "broad",
+     "main": "Jane Austen",
      "aliases": [
       "austen"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "J.R.R. Tolkien",
-     "tier": "broad",
+     "main": "J.R.R. Tolkien",
      "aliases": [
       "tolkien",
       "jrr tolkien"
-     ]
+     ],
+     "p": 0.095
     },
     {
-     "name": "George Orwell",
-     "tier": "broad",
+     "main": "George Orwell",
      "aliases": [
       "orwell"
-     ]
+     ],
+     "p": 0.082
     },
     {
-     "name": "F. Scott Fitzgerald",
-     "tier": "medium",
+     "main": "F. Scott Fitzgerald",
      "aliases": [
       "fitzgerald",
       "scott fitzgerald"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Ernest Hemingway",
-     "tier": "medium",
+     "main": "Ernest Hemingway",
      "aliases": [
       "hemingway"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Harper Lee",
-     "tier": "medium"
+     "main": "Harper Lee",
+     "p": 0.028
     },
     {
-     "name": "John Steinbeck",
-     "tier": "medium",
+     "main": "John Steinbeck",
      "aliases": [
       "steinbeck"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Mary Shelley",
-     "tier": "medium"
+     "main": "Mary Shelley",
+     "p": 0.023
     },
     {
-     "name": "Charlotte Bronte",
-     "tier": "medium"
+     "main": "Charlotte Bronte",
+     "p": 0.02
     },
     {
-     "name": "Emily Bronte",
-     "tier": "medium"
+     "main": "Emily Bronte",
+     "p": 0.018
     },
     {
-     "name": "Edgar Allan Poe",
-     "tier": "medium",
+     "main": "Edgar Allan Poe",
      "aliases": [
       "poe"
-     ]
+     ],
+     "p": 0.016
     },
     {
-     "name": "Leo Tolstoy",
-     "tier": "medium",
+     "main": "Leo Tolstoy",
      "aliases": [
       "tolstoy"
-     ]
+     ],
+     "p": 0.014
     },
     {
-     "name": "Fyodor Dostoevsky",
-     "tier": "medium",
+     "main": "Fyodor Dostoevsky",
      "aliases": [
       "dostoevsky"
-     ]
+     ],
+     "p": 0.013
     },
     {
-     "name": "Herman Melville",
-     "tier": "medium",
+     "main": "Herman Melville",
      "aliases": [
       "melville"
-     ]
+     ],
+     "p": 0.011
     },
     {
-     "name": "Louisa May Alcott",
-     "tier": "medium",
+     "main": "Louisa May Alcott",
      "aliases": [
       "alcott"
-     ]
+     ],
+     "p": 0.01
     },
     {
-     "name": "Toni Morrison",
-     "tier": "medium"
+     "main": "Toni Morrison",
+     "p": 0.0089
     },
     {
-     "name": "Victor Hugo",
-     "tier": "medium",
+     "main": "Victor Hugo",
      "aliases": [
       "hugo"
-     ]
+     ],
+     "p": 0.0079
     },
     {
-     "name": "Oscar Wilde",
-     "tier": "medium"
+     "main": "Oscar Wilde",
+     "p": 0.007
     },
     {
-     "name": "Gabriel Garcia Marquez",
-     "tier": "niche",
+     "main": "Gabriel Garcia Marquez",
      "aliases": [
       "garcia marquez",
       "marquez"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Virginia Woolf",
-     "tier": "niche",
+     "main": "Virginia Woolf",
      "aliases": [
       "woolf"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "James Joyce",
-     "tier": "niche",
+     "main": "James Joyce",
      "aliases": [
       "joyce"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Franz Kafka",
-     "tier": "niche",
+     "main": "Franz Kafka",
      "aliases": [
       "kafka"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Chinua Achebe",
-     "tier": "niche",
+     "main": "Chinua Achebe",
      "aliases": [
       "achebe"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Zora Neale Hurston",
-     "tier": "niche",
+     "main": "Zora Neale Hurston",
      "aliases": [
       "hurston"
-     ]
+     ],
+     "p": 0.0009
     },
     {
-     "name": "Nathaniel Hawthorne",
-     "tier": "niche",
+     "main": "Nathaniel Hawthorne",
      "aliases": [
       "hawthorne"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Thomas Hardy",
-     "tier": "niche",
+     "main": "Thomas Hardy",
      "aliases": [
       "hardy"
-     ]
+     ],
+     "p": 0.00068
     },
     {
-     "name": "George Eliot",
-     "tier": "niche"
+     "main": "George Eliot",
+     "p": 0.00059
     },
     {
-     "name": "Joseph Conrad",
-     "tier": "niche",
+     "main": "Joseph Conrad",
      "aliases": [
       "conrad"
-     ]
+     ],
+     "p": 0.00051
     },
     {
-     "name": "William Faulkner",
-     "tier": "niche",
+     "main": "William Faulkner",
      "aliases": [
       "faulkner"
-     ]
+     ],
+     "p": 0.00045
     },
     {
-     "name": "Kurt Vonnegut",
-     "tier": "niche",
+     "main": "Kurt Vonnegut",
      "aliases": [
       "vonnegut"
-     ]
+     ],
+     "p": 0.00039
     },
     {
-     "name": "Ralph Ellison",
-     "tier": "niche",
+     "main": "Ralph Ellison",
      "aliases": [
       "ellison"
-     ]
+     ],
+     "p": 0.00034
     },
     {
-     "name": "Alexandre Dumas",
-     "tier": "niche",
+     "main": "Alexandre Dumas",
      "aliases": [
       "dumas"
-     ]
+     ],
+     "p": 0.00029
     },
     {
-     "name": "Jules Verne",
-     "tier": "niche",
+     "main": "Jules Verne",
      "aliases": [
       "verne"
-     ]
+     ],
+     "p": 0.00026
     },
     {
-     "name": "Miguel de Cervantes",
-     "tier": "niche",
+     "main": "Miguel de Cervantes",
      "aliases": [
       "cervantes"
-     ]
+     ],
+     "p": 0.00022
     },
     {
-     "name": "Gustave Flaubert",
-     "tier": "niche",
+     "main": "Gustave Flaubert",
      "aliases": [
       "flaubert"
-     ]
+     ],
+     "p": 0.00019
     },
     {
-     "name": "Anton Chekhov",
-     "tier": "niche",
+     "main": "Anton Chekhov",
      "aliases": [
       "chekhov"
-     ]
+     ],
+     "p": 0.00017
     },
     {
-     "name": "Bram Stoker",
-     "tier": "niche",
+     "main": "Bram Stoker",
      "aliases": [
       "stoker"
-     ]
+     ],
+     "p": 0.00015
     },
     {
-     "name": "H. G. Wells",
-     "tier": "niche",
+     "main": "H. G. Wells",
      "aliases": [
       "hg wells",
       "wells"
-     ]
+     ],
+     "p": 0.00013
     },
     {
-     "name": "Aldous Huxley",
-     "tier": "niche",
+     "main": "Aldous Huxley",
      "aliases": [
       "huxley"
-     ]
+     ],
+     "p": 0.00011
     },
     {
-     "name": "Ray Bradbury",
-     "tier": "niche",
+     "main": "Ray Bradbury",
      "aliases": [
       "bradbury"
-     ]
+     ],
+     "p": 0.000097
     },
     {
-     "name": "Willa Cather",
-     "tier": "niche",
+     "main": "Willa Cather",
      "aliases": [
       "cather"
-     ]
+     ],
+     "p": 0.000084
     },
     {
-     "name": "Edith Wharton",
-     "tier": "niche",
+     "main": "Edith Wharton",
      "aliases": [
       "wharton"
-     ]
+     ],
+     "p": 0.000073
     },
     {
-     "name": "Henry James",
-     "tier": "niche"
+     "main": "Henry James",
+     "p": 0.000064
     },
     {
-     "name": "Murasaki Shikibu",
-     "tier": "niche",
+     "main": "Murasaki Shikibu",
      "aliases": [
       "murasaki"
-     ]
+     ],
+     "p": 0.000055
     },
     {
-     "name": "Kazuo Ishiguro",
-     "tier": "niche",
+     "main": "Kazuo Ishiguro",
      "aliases": [
       "ishiguro"
-     ]
+     ],
+     "p": 0.000048
     },
     {
-     "name": "Albert Camus",
-     "tier": "niche",
+     "main": "Albert Camus",
      "aliases": [
       "camus"
-     ]
+     ],
+     "p": 0.000042
     }
    ]
   },
@@ -958,100 +958,100 @@
    "topic": "Prose Fiction",
    "answers": [
     {
-     "name": "Exposition",
-     "tier": "broad"
+     "main": "Exposition",
+     "p": 0.18
     },
     {
-     "name": "Rising action",
-     "tier": "broad"
+     "main": "Rising action",
+     "p": 0.15
     },
     {
-     "name": "Climax",
-     "tier": "broad"
+     "main": "Climax",
+     "p": 0.13
     },
     {
-     "name": "Falling action",
-     "tier": "broad"
+     "main": "Falling action",
+     "p": 0.11
     },
     {
-     "name": "Resolution",
-     "tier": "broad"
+     "main": "Resolution",
+     "p": 0.096
     },
     {
-     "name": "Conflict",
-     "tier": "medium"
+     "main": "Conflict",
+     "p": 0.042
     },
     {
-     "name": "Denouement",
-     "tier": "medium"
+     "main": "Denouement",
+     "p": 0.038
     },
     {
-     "name": "Inciting incident",
-     "tier": "medium"
+     "main": "Inciting incident",
+     "p": 0.033
     },
     {
-     "name": "Freytag's pyramid",
-     "tier": "medium"
+     "main": "Freytag's pyramid",
+     "p": 0.03
     },
     {
-     "name": "Twist",
-     "tier": "medium"
+     "main": "Twist",
+     "p": 0.027
     },
     {
-     "name": "Complication",
-     "tier": "niche"
+     "main": "Complication",
+     "p": 0.0021
     },
     {
-     "name": "Crisis",
-     "tier": "niche"
+     "main": "Crisis",
+     "p": 0.0018
     },
     {
-     "name": "Catastrophe",
-     "tier": "niche"
+     "main": "Catastrophe",
+     "p": 0.0016
     },
     {
-     "name": "Peripeteia",
-     "tier": "niche"
+     "main": "Peripeteia",
+     "p": 0.0014
     },
     {
-     "name": "Anagnorisis",
-     "tier": "niche"
+     "main": "Anagnorisis",
+     "p": 0.0012
     },
     {
-     "name": "In medias res",
-     "tier": "niche"
+     "main": "In medias res",
+     "p": 0.0011
     },
     {
-     "name": "Frame narrative",
-     "tier": "niche"
+     "main": "Frame narrative",
+     "p": 0.00092
     },
     {
-     "name": "Subplot",
-     "tier": "niche"
+     "main": "Subplot",
+     "p": 0.0008
     },
     {
-     "name": "Deus ex machina",
-     "tier": "niche"
+     "main": "Deus ex machina",
+     "p": 0.00069
     },
     {
-     "name": "Cliffhanger",
-     "tier": "niche"
+     "main": "Cliffhanger",
+     "p": 0.0006
     },
     {
-     "name": "Foreshadowing",
-     "tier": "niche"
+     "main": "Foreshadowing",
+     "p": 0.00053
     },
     {
-     "name": "Flashback",
-     "tier": "niche"
+     "main": "Flashback",
+     "p": 0.00046
     },
     {
-     "name": "Epilogue",
-     "tier": "niche"
+     "main": "Epilogue",
+     "p": 0.0004
     },
     {
-     "name": "Prologue",
-     "tier": "niche"
+     "main": "Prologue",
+     "p": 0.00035
     }
    ],
    "decoys": [
@@ -1065,84 +1065,84 @@
    "topic": "Prose Fiction",
    "answers": [
     {
-     "name": "Person vs. person",
-     "tier": "broad",
+     "main": "Person vs. person",
      "aliases": [
       "man vs man"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Person vs. nature",
-     "tier": "broad",
+     "main": "Person vs. nature",
      "aliases": [
       "man vs nature"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Person vs. self",
-     "tier": "broad",
+     "main": "Person vs. self",
      "aliases": [
       "man vs self"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Person vs. society",
-     "tier": "broad",
+     "main": "Person vs. society",
      "aliases": [
       "man vs society"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Internal conflict",
-     "tier": "medium"
+     "main": "Internal conflict",
+     "p": 0.048
     },
     {
-     "name": "External conflict",
-     "tier": "medium"
+     "main": "External conflict",
+     "p": 0.043
     },
     {
-     "name": "Person vs. technology",
-     "tier": "medium"
+     "main": "Person vs. technology",
+     "p": 0.038
     },
     {
-     "name": "Person vs. supernatural",
-     "tier": "medium"
+     "main": "Person vs. supernatural",
+     "p": 0.034
     },
     {
-     "name": "Person vs. fate",
-     "tier": "medium"
+     "main": "Person vs. fate",
+     "p": 0.03
     },
     {
-     "name": "Person vs. God",
-     "tier": "niche"
+     "main": "Person vs. God",
+     "p": 0.0024
     },
     {
-     "name": "Person vs. the unknown",
-     "tier": "niche"
+     "main": "Person vs. the unknown",
+     "p": 0.0021
     },
     {
-     "name": "Character vs. machine",
-     "tier": "niche"
+     "main": "Character vs. machine",
+     "p": 0.0018
     },
     {
-     "name": "Moral dilemma",
-     "tier": "niche"
+     "main": "Moral dilemma",
+     "p": 0.0016
     },
     {
-     "name": "Psychological conflict",
-     "tier": "niche"
+     "main": "Psychological conflict",
+     "p": 0.0014
     },
     {
-     "name": "Cultural conflict",
-     "tier": "niche"
+     "main": "Cultural conflict",
+     "p": 0.0012
     },
     {
-     "name": "Generational conflict",
-     "tier": "niche"
+     "main": "Generational conflict",
+     "p": 0.001
     },
     {
-     "name": "Interpersonal conflict",
-     "tier": "niche"
+     "main": "Interpersonal conflict",
+     "p": 0.0009
     }
    ],
    "decoys": [
@@ -1156,115 +1156,115 @@
    "topic": "Character",
    "answers": [
     {
-     "name": "Protagonist",
-     "tier": "broad"
+     "main": "Protagonist",
+     "p": 0.17
     },
     {
-     "name": "Antagonist",
-     "tier": "broad"
+     "main": "Antagonist",
+     "p": 0.14
     },
     {
-     "name": "Hero",
-     "tier": "broad"
+     "main": "Hero",
+     "p": 0.12
     },
     {
-     "name": "Villain",
-     "tier": "broad"
+     "main": "Villain",
+     "p": 0.11
     },
     {
-     "name": "Main character",
-     "tier": "broad"
+     "main": "Main character",
+     "p": 0.092
     },
     {
-     "name": "Foil",
-     "tier": "medium"
+     "main": "Foil",
+     "p": 0.04
     },
     {
-     "name": "Round character",
-     "tier": "medium"
+     "main": "Round character",
+     "p": 0.036
     },
     {
-     "name": "Flat character",
-     "tier": "medium"
+     "main": "Flat character",
+     "p": 0.032
     },
     {
-     "name": "Dynamic character",
-     "tier": "medium"
+     "main": "Dynamic character",
+     "p": 0.028
     },
     {
-     "name": "Static character",
-     "tier": "medium"
+     "main": "Static character",
+     "p": 0.025
     },
     {
-     "name": "Narrator",
-     "tier": "medium"
+     "main": "Narrator",
+     "p": 0.022
     },
     {
-     "name": "Sidekick",
-     "tier": "medium"
+     "main": "Sidekick",
+     "p": 0.02
     },
     {
-     "name": "Tragic hero",
-     "tier": "niche"
+     "main": "Tragic hero",
+     "p": 0.002
     },
     {
-     "name": "Antihero",
-     "tier": "niche"
+     "main": "Antihero",
+     "p": 0.0017
     },
     {
-     "name": "Byronic hero",
-     "tier": "niche"
+     "main": "Byronic hero",
+     "p": 0.0015
     },
     {
-     "name": "Stock character",
-     "tier": "niche"
+     "main": "Stock character",
+     "p": 0.0013
     },
     {
-     "name": "Archetype",
-     "tier": "niche"
+     "main": "Archetype",
+     "p": 0.0012
     },
     {
-     "name": "Confidant",
-     "tier": "niche",
+     "main": "Confidant",
      "aliases": [
       "confidante"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Deuteragonist",
-     "tier": "niche"
+     "main": "Deuteragonist",
+     "p": 0.00087
     },
     {
-     "name": "Tritagonist",
-     "tier": "niche"
+     "main": "Tritagonist",
+     "p": 0.00076
     },
     {
-     "name": "Unreliable narrator",
-     "tier": "niche"
+     "main": "Unreliable narrator",
+     "p": 0.00066
     },
     {
-     "name": "Everyman",
-     "tier": "niche"
+     "main": "Everyman",
+     "p": 0.00057
     },
     {
-     "name": "Ingenue",
-     "tier": "niche"
+     "main": "Ingenue",
+     "p": 0.0005
     },
     {
-     "name": "Trickster",
-     "tier": "niche"
+     "main": "Trickster",
+     "p": 0.00043
     },
     {
-     "name": "Mentor",
-     "tier": "niche"
+     "main": "Mentor",
+     "p": 0.00038
     },
     {
-     "name": "Femme fatale",
-     "tier": "niche"
+     "main": "Femme fatale",
+     "p": 0.00033
     },
     {
-     "name": "Doppelganger",
-     "tier": "niche"
+     "main": "Doppelganger",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1278,93 +1278,93 @@
    "topic": "Narration",
    "answers": [
     {
-     "name": "First person",
-     "tier": "broad"
+     "main": "First person",
+     "p": 0.21
     },
     {
-     "name": "Third person",
-     "tier": "broad"
+     "main": "Third person",
+     "p": 0.18
     },
     {
-     "name": "Second person",
-     "tier": "broad"
+     "main": "Second person",
+     "p": 0.15
     },
     {
-     "name": "Narrator",
-     "tier": "broad"
+     "main": "Narrator",
+     "p": 0.13
     },
     {
-     "name": "Third person omniscient",
-     "tier": "medium",
+     "main": "Third person omniscient",
      "aliases": [
       "omniscient"
-     ]
+     ],
+     "p": 0.049
     },
     {
-     "name": "Third person limited",
-     "tier": "medium",
+     "main": "Third person limited",
      "aliases": [
       "limited"
-     ]
+     ],
+     "p": 0.044
     },
     {
-     "name": "Unreliable narrator",
-     "tier": "medium"
+     "main": "Unreliable narrator",
+     "p": 0.039
     },
     {
-     "name": "Objective point of view",
-     "tier": "medium"
+     "main": "Objective point of view",
+     "p": 0.035
     },
     {
-     "name": "Stream of consciousness",
-     "tier": "niche"
+     "main": "Stream of consciousness",
+     "p": 0.0025
     },
     {
-     "name": "Free indirect discourse",
-     "tier": "niche",
+     "main": "Free indirect discourse",
      "aliases": [
       "free indirect style"
-     ]
+     ],
+     "p": 0.0022
     },
     {
-     "name": "Frame narrator",
-     "tier": "niche"
+     "main": "Frame narrator",
+     "p": 0.0019
     },
     {
-     "name": "Epistolary",
-     "tier": "niche"
+     "main": "Epistolary",
+     "p": 0.0016
     },
     {
-     "name": "Multiple narrators",
-     "tier": "niche"
+     "main": "Multiple narrators",
+     "p": 0.0014
     },
     {
-     "name": "Interior monologue",
-     "tier": "niche"
+     "main": "Interior monologue",
+     "p": 0.0012
     },
     {
-     "name": "Retrospective narration",
-     "tier": "niche"
+     "main": "Retrospective narration",
+     "p": 0.0011
     },
     {
-     "name": "Naive narrator",
-     "tier": "niche"
+     "main": "Naive narrator",
+     "p": 0.00093
     },
     {
-     "name": "Intrusive narrator",
-     "tier": "niche"
+     "main": "Intrusive narrator",
+     "p": 0.00081
     },
     {
-     "name": "Focalization",
-     "tier": "niche"
+     "main": "Focalization",
+     "p": 0.00071
     },
     {
-     "name": "Peripheral narrator",
-     "tier": "niche"
+     "main": "Peripheral narrator",
+     "p": 0.00061
     },
     {
-     "name": "Dramatic monologue",
-     "tier": "niche"
+     "main": "Dramatic monologue",
+     "p": 0.00053
     }
    ],
    "decoys": [
@@ -1378,108 +1378,108 @@
    "topic": "Literary Devices",
    "answers": [
     {
-     "name": "Metaphor",
-     "tier": "broad"
+     "main": "Metaphor",
+     "p": 0.17
     },
     {
-     "name": "Simile",
-     "tier": "broad"
+     "main": "Simile",
+     "p": 0.15
     },
     {
-     "name": "Symbolism",
-     "tier": "broad"
+     "main": "Symbolism",
+     "p": 0.13
     },
     {
-     "name": "Imagery",
-     "tier": "broad"
+     "main": "Imagery",
+     "p": 0.11
     },
     {
-     "name": "Foreshadowing",
-     "tier": "broad"
+     "main": "Foreshadowing",
+     "p": 0.094
     },
     {
-     "name": "Irony",
-     "tier": "medium"
+     "main": "Irony",
+     "p": 0.041
     },
     {
-     "name": "Allusion",
-     "tier": "medium"
+     "main": "Allusion",
+     "p": 0.037
     },
     {
-     "name": "Personification",
-     "tier": "medium"
+     "main": "Personification",
+     "p": 0.033
     },
     {
-     "name": "Flashback",
-     "tier": "medium"
+     "main": "Flashback",
+     "p": 0.029
     },
     {
-     "name": "Motif",
-     "tier": "medium"
+     "main": "Motif",
+     "p": 0.026
     },
     {
-     "name": "Juxtaposition",
-     "tier": "medium"
+     "main": "Juxtaposition",
+     "p": 0.023
     },
     {
-     "name": "Synecdoche",
-     "tier": "niche"
+     "main": "Synecdoche",
+     "p": 0.0021
     },
     {
-     "name": "Metonymy",
-     "tier": "niche"
+     "main": "Metonymy",
+     "p": 0.0018
     },
     {
-     "name": "Pathetic fallacy",
-     "tier": "niche"
+     "main": "Pathetic fallacy",
+     "p": 0.0016
     },
     {
-     "name": "Chiaroscuro",
-     "tier": "niche"
+     "main": "Chiaroscuro",
+     "p": 0.0014
     },
     {
-     "name": "Epiphany",
-     "tier": "niche"
+     "main": "Epiphany",
+     "p": 0.0012
     },
     {
-     "name": "Bildungsroman",
-     "tier": "niche"
+     "main": "Bildungsroman",
+     "p": 0.001
     },
     {
-     "name": "Objective correlative",
-     "tier": "niche"
+     "main": "Objective correlative",
+     "p": 0.00089
     },
     {
-     "name": "Verisimilitude",
-     "tier": "niche"
+     "main": "Verisimilitude",
+     "p": 0.00078
     },
     {
-     "name": "Leitmotif",
-     "tier": "niche"
+     "main": "Leitmotif",
+     "p": 0.00067
     },
     {
-     "name": "Mise en abyme",
-     "tier": "niche"
+     "main": "Mise en abyme",
+     "p": 0.00059
     },
     {
-     "name": "Unreliable narration",
-     "tier": "niche"
+     "main": "Unreliable narration",
+     "p": 0.00051
     },
     {
-     "name": "Chekhov's gun",
-     "tier": "niche"
+     "main": "Chekhov's gun",
+     "p": 0.00044
     },
     {
-     "name": "MacGuffin",
-     "tier": "niche"
+     "main": "MacGuffin",
+     "p": 0.00039
     },
     {
-     "name": "Red herring",
-     "tier": "niche"
+     "main": "Red herring",
+     "p": 0.00034
     },
     {
-     "name": "Defamiliarization",
-     "tier": "niche"
+     "main": "Defamiliarization",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1493,108 +1493,108 @@
    "topic": "Theme",
    "answers": [
     {
-     "name": "Love",
-     "tier": "broad"
+     "main": "Love",
+     "p": 0.17
     },
     {
-     "name": "Death",
-     "tier": "broad"
+     "main": "Death",
+     "p": 0.14
     },
     {
-     "name": "Friendship",
-     "tier": "broad"
+     "main": "Friendship",
+     "p": 0.12
     },
     {
-     "name": "Coming of age",
-     "tier": "broad"
+     "main": "Coming of age",
+     "p": 0.11
     },
     {
-     "name": "Good vs. evil",
-     "tier": "broad"
+     "main": "Good vs. evil",
+     "p": 0.092
     },
     {
-     "name": "Power",
-     "tier": "medium"
+     "main": "Power",
+     "p": 0.04
     },
     {
-     "name": "Identity",
-     "tier": "medium"
+     "main": "Identity",
+     "p": 0.036
     },
     {
-     "name": "Revenge",
-     "tier": "medium"
+     "main": "Revenge",
+     "p": 0.032
     },
     {
-     "name": "Freedom",
-     "tier": "medium"
+     "main": "Freedom",
+     "p": 0.028
     },
     {
-     "name": "Isolation",
-     "tier": "medium"
+     "main": "Isolation",
+     "p": 0.025
     },
     {
-     "name": "Betrayal",
-     "tier": "medium"
+     "main": "Betrayal",
+     "p": 0.022
     },
     {
-     "name": "Ambition",
-     "tier": "medium"
+     "main": "Ambition",
+     "p": 0.02
     },
     {
-     "name": "The American Dream",
-     "tier": "niche"
+     "main": "The American Dream",
+     "p": 0.002
     },
     {
-     "name": "Appearance vs. reality",
-     "tier": "niche"
+     "main": "Appearance vs. reality",
+     "p": 0.0017
     },
     {
-     "name": "Loss of innocence",
-     "tier": "niche"
+     "main": "Loss of innocence",
+     "p": 0.0015
     },
     {
-     "name": "Fate vs. free will",
-     "tier": "niche"
+     "main": "Fate vs. free will",
+     "p": 0.0013
     },
     {
-     "name": "Alienation",
-     "tier": "niche"
+     "main": "Alienation",
+     "p": 0.0012
     },
     {
-     "name": "Redemption",
-     "tier": "niche"
+     "main": "Redemption",
+     "p": 0.001
     },
     {
-     "name": "Hubris",
-     "tier": "niche"
+     "main": "Hubris",
+     "p": 0.00087
     },
     {
-     "name": "Man's inhumanity to man",
-     "tier": "niche"
+     "main": "Man's inhumanity to man",
+     "p": 0.00076
     },
     {
-     "name": "The individual vs. society",
-     "tier": "niche"
+     "main": "The individual vs. society",
+     "p": 0.00066
     },
     {
-     "name": "Memory",
-     "tier": "niche"
+     "main": "Memory",
+     "p": 0.00057
     },
     {
-     "name": "Colonialism",
-     "tier": "niche"
+     "main": "Colonialism",
+     "p": 0.0005
     },
     {
-     "name": "Social class",
-     "tier": "niche"
+     "main": "Social class",
+     "p": 0.00043
     },
     {
-     "name": "The corrupting influence of power",
-     "tier": "niche"
+     "main": "The corrupting influence of power",
+     "p": 0.00038
     },
     {
-     "name": "Mortality",
-     "tier": "niche"
+     "main": "Mortality",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -1608,108 +1608,108 @@
    "topic": "Theme",
    "answers": [
     {
-     "name": "Rose",
-     "tier": "broad"
+     "main": "Rose",
+     "p": 0.17
     },
     {
-     "name": "Dove",
-     "tier": "broad"
+     "main": "Dove",
+     "p": 0.14
     },
     {
-     "name": "Heart",
-     "tier": "broad"
+     "main": "Heart",
+     "p": 0.12
     },
     {
-     "name": "Snake",
-     "tier": "broad"
+     "main": "Snake",
+     "p": 0.11
     },
     {
-     "name": "Light",
-     "tier": "broad"
+     "main": "Light",
+     "p": 0.092
     },
     {
-     "name": "Darkness",
-     "tier": "medium"
+     "main": "Darkness",
+     "p": 0.04
     },
     {
-     "name": "Water",
-     "tier": "medium"
+     "main": "Water",
+     "p": 0.036
     },
     {
-     "name": "Mirror",
-     "tier": "medium"
+     "main": "Mirror",
+     "p": 0.032
     },
     {
-     "name": "Crossroads",
-     "tier": "medium"
+     "main": "Crossroads",
+     "p": 0.028
     },
     {
-     "name": "Raven",
-     "tier": "medium"
+     "main": "Raven",
+     "p": 0.025
     },
     {
-     "name": "Green light",
-     "tier": "medium"
+     "main": "Green light",
+     "p": 0.022
     },
     {
-     "name": "Fire",
-     "tier": "medium"
+     "main": "Fire",
+     "p": 0.02
     },
     {
-     "name": "Mockingbird",
-     "tier": "niche"
+     "main": "Mockingbird",
+     "p": 0.002
     },
     {
-     "name": "Scarlet letter",
-     "tier": "niche"
+     "main": "Scarlet letter",
+     "p": 0.0017
     },
     {
-     "name": "Conch shell",
-     "tier": "niche"
+     "main": "Conch shell",
+     "p": 0.0015
     },
     {
-     "name": "White whale",
-     "tier": "niche"
+     "main": "White whale",
+     "p": 0.0013
     },
     {
-     "name": "Albatross",
-     "tier": "niche"
+     "main": "Albatross",
+     "p": 0.0012
     },
     {
-     "name": "Yellow wallpaper",
-     "tier": "niche"
+     "main": "Yellow wallpaper",
+     "p": 0.001
     },
     {
-     "name": "Eyes of Doctor T.J. Eckleburg",
-     "tier": "niche"
+     "main": "Eyes of Doctor T.J. Eckleburg",
+     "p": 0.00087
     },
     {
-     "name": "Garden of Eden",
-     "tier": "niche"
+     "main": "Garden of Eden",
+     "p": 0.00076
     },
     {
-     "name": "Journey",
-     "tier": "niche"
+     "main": "Journey",
+     "p": 0.00066
     },
     {
-     "name": "Seasons",
-     "tier": "niche"
+     "main": "Seasons",
+     "p": 0.00057
     },
     {
-     "name": "Storm",
-     "tier": "niche"
+     "main": "Storm",
+     "p": 0.0005
     },
     {
-     "name": "Blood",
-     "tier": "niche"
+     "main": "Blood",
+     "p": 0.00043
     },
     {
-     "name": "Lamb",
-     "tier": "niche"
+     "main": "Lamb",
+     "p": 0.00038
     },
     {
-     "name": "Labyrinth",
-     "tier": "niche"
+     "main": "Labyrinth",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -1723,116 +1723,116 @@
    "topic": "Prose Fiction",
    "answers": [
     {
-     "name": "To Kill a Mockingbird",
-     "tier": "broad"
+     "main": "To Kill a Mockingbird",
+     "p": 0.17
     },
     {
-     "name": "The Great Gatsby",
-     "tier": "broad"
+     "main": "The Great Gatsby",
+     "p": 0.14
     },
     {
-     "name": "1984",
-     "tier": "broad"
+     "main": "1984",
+     "p": 0.12
     },
     {
-     "name": "Of Mice and Men",
-     "tier": "broad"
+     "main": "Of Mice and Men",
+     "p": 0.11
     },
     {
-     "name": "Lord of the Flies",
-     "tier": "broad"
+     "main": "Lord of the Flies",
+     "p": 0.091
     },
     {
-     "name": "The Scarlet Letter",
-     "tier": "medium"
+     "main": "The Scarlet Letter",
+     "p": 0.04
     },
     {
-     "name": "Fahrenheit 451",
-     "tier": "medium"
+     "main": "Fahrenheit 451",
+     "p": 0.036
     },
     {
-     "name": "Brave New World",
-     "tier": "medium"
+     "main": "Brave New World",
+     "p": 0.032
     },
     {
-     "name": "The Catcher in the Rye",
-     "tier": "medium"
+     "main": "The Catcher in the Rye",
+     "p": 0.028
     },
     {
-     "name": "Frankenstein",
-     "tier": "medium"
+     "main": "Frankenstein",
+     "p": 0.025
     },
     {
-     "name": "Pride and Prejudice",
-     "tier": "medium"
+     "main": "Pride and Prejudice",
+     "p": 0.022
     },
     {
-     "name": "Animal Farm",
-     "tier": "medium"
+     "main": "Animal Farm",
+     "p": 0.02
     },
     {
-     "name": "Beloved",
-     "tier": "niche"
+     "main": "Beloved",
+     "p": 0.002
     },
     {
-     "name": "Their Eyes Were Watching God",
-     "tier": "niche"
+     "main": "Their Eyes Were Watching God",
+     "p": 0.0017
     },
     {
-     "name": "Invisible Man",
-     "tier": "niche"
+     "main": "Invisible Man",
+     "p": 0.0015
     },
     {
-     "name": "The Grapes of Wrath",
-     "tier": "niche"
+     "main": "The Grapes of Wrath",
+     "p": 0.0013
     },
     {
-     "name": "Things Fall Apart",
-     "tier": "niche"
+     "main": "Things Fall Apart",
+     "p": 0.0011
     },
     {
-     "name": "Jane Eyre",
-     "tier": "niche"
+     "main": "Jane Eyre",
+     "p": 0.001
     },
     {
-     "name": "Wuthering Heights",
-     "tier": "niche"
+     "main": "Wuthering Heights",
+     "p": 0.00087
     },
     {
-     "name": "Heart of Darkness",
-     "tier": "niche"
+     "main": "Heart of Darkness",
+     "p": 0.00076
     },
     {
-     "name": "The Kite Runner",
-     "tier": "niche"
+     "main": "The Kite Runner",
+     "p": 0.00066
     },
     {
-     "name": "A Separate Peace",
-     "tier": "niche"
+     "main": "A Separate Peace",
+     "p": 0.00057
     },
     {
-     "name": "Crime and Punishment",
-     "tier": "niche"
+     "main": "Crime and Punishment",
+     "p": 0.0005
     },
     {
-     "name": "Great Expectations",
-     "tier": "niche"
+     "main": "Great Expectations",
+     "p": 0.00043
     },
     {
-     "name": "The Awakening",
-     "tier": "niche"
+     "main": "The Awakening",
+     "p": 0.00038
     },
     {
-     "name": "Native Son",
-     "tier": "niche"
+     "main": "Native Son",
+     "p": 0.00033
     },
     {
-     "name": "The House on Mango Street",
-     "tier": "niche"
+     "main": "The House on Mango Street",
+     "p": 0.00029
     },
     {
-     "name": "Siddhartha",
-     "tier": "niche"
+     "main": "Siddhartha",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -1846,112 +1846,112 @@
    "topic": "Prose Fiction",
    "answers": [
     {
-     "name": "Beloved",
-     "tier": "broad"
+     "main": "Beloved",
+     "p": 0.17
     },
     {
-     "name": "Great Expectations",
-     "tier": "broad"
+     "main": "Great Expectations",
+     "p": 0.14
     },
     {
-     "name": "Pride and Prejudice",
-     "tier": "broad"
+     "main": "Pride and Prejudice",
+     "p": 0.12
     },
     {
-     "name": "A Christmas Carol",
-     "tier": "broad"
+     "main": "A Christmas Carol",
+     "p": 0.11
     },
     {
-     "name": "Oliver Twist",
-     "tier": "broad"
+     "main": "Oliver Twist",
+     "p": 0.092
     },
     {
-     "name": "Song of Solomon",
-     "tier": "medium"
+     "main": "Song of Solomon",
+     "p": 0.04
     },
     {
-     "name": "The Bluest Eye",
-     "tier": "medium"
+     "main": "The Bluest Eye",
+     "p": 0.036
     },
     {
-     "name": "Sula",
-     "tier": "medium"
+     "main": "Sula",
+     "p": 0.032
     },
     {
-     "name": "A Tale of Two Cities",
-     "tier": "medium"
+     "main": "A Tale of Two Cities",
+     "p": 0.028
     },
     {
-     "name": "David Copperfield",
-     "tier": "medium"
+     "main": "David Copperfield",
+     "p": 0.025
     },
     {
-     "name": "Emma",
-     "tier": "medium"
+     "main": "Emma",
+     "p": 0.022
     },
     {
-     "name": "Sense and Sensibility",
-     "tier": "medium"
+     "main": "Sense and Sensibility",
+     "p": 0.02
     },
     {
-     "name": "Jazz",
-     "tier": "niche"
+     "main": "Jazz",
+     "p": 0.002
     },
     {
-     "name": "Paradise",
-     "tier": "niche"
+     "main": "Paradise",
+     "p": 0.0017
     },
     {
-     "name": "Tar Baby",
-     "tier": "niche"
+     "main": "Tar Baby",
+     "p": 0.0015
     },
     {
-     "name": "A Mercy",
-     "tier": "niche"
+     "main": "A Mercy",
+     "p": 0.0013
     },
     {
-     "name": "Home",
-     "tier": "niche"
+     "main": "Home",
+     "p": 0.0012
     },
     {
-     "name": "Bleak House",
-     "tier": "niche"
+     "main": "Bleak House",
+     "p": 0.001
     },
     {
-     "name": "Hard Times",
-     "tier": "niche"
+     "main": "Hard Times",
+     "p": 0.00087
     },
     {
-     "name": "Little Dorrit",
-     "tier": "niche"
+     "main": "Little Dorrit",
+     "p": 0.00076
     },
     {
-     "name": "Our Mutual Friend",
-     "tier": "niche"
+     "main": "Our Mutual Friend",
+     "p": 0.00066
     },
     {
-     "name": "Nicholas Nickleby",
-     "tier": "niche"
+     "main": "Nicholas Nickleby",
+     "p": 0.00057
     },
     {
-     "name": "The Pickwick Papers",
-     "tier": "niche"
+     "main": "The Pickwick Papers",
+     "p": 0.0005
     },
     {
-     "name": "Persuasion",
-     "tier": "niche"
+     "main": "Persuasion",
+     "p": 0.00043
     },
     {
-     "name": "Mansfield Park",
-     "tier": "niche"
+     "main": "Mansfield Park",
+     "p": 0.00038
     },
     {
-     "name": "Northanger Abbey",
-     "tier": "niche"
+     "main": "Northanger Abbey",
+     "p": 0.00033
     },
     {
-     "name": "Barnaby Rudge",
-     "tier": "niche"
+     "main": "Barnaby Rudge",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1965,116 +1965,116 @@
    "topic": "Poetry",
    "answers": [
     {
-     "name": "The Raven",
-     "tier": "broad"
+     "main": "The Raven",
+     "p": 0.19
     },
     {
-     "name": "The Road Not Taken",
-     "tier": "broad"
+     "main": "The Road Not Taken",
+     "p": 0.16
     },
     {
-     "name": "Stopping by Woods on a Snowy Evening",
-     "tier": "broad"
+     "main": "Stopping by Woods on a Snowy Evening",
+     "p": 0.14
     },
     {
-     "name": "Still I Rise",
-     "tier": "broad"
+     "main": "Still I Rise",
+     "p": 0.12
     },
     {
-     "name": "Do Not Go Gentle into That Good Night",
-     "tier": "medium"
+     "main": "Do Not Go Gentle into That Good Night",
+     "p": 0.045
     },
     {
-     "name": "Ozymandias",
-     "tier": "medium"
+     "main": "Ozymandias",
+     "p": 0.04
     },
     {
-     "name": "The Waste Land",
-     "tier": "medium"
+     "main": "The Waste Land",
+     "p": 0.036
     },
     {
-     "name": "Annabel Lee",
-     "tier": "medium"
+     "main": "Annabel Lee",
+     "p": 0.032
     },
     {
-     "name": "Harlem",
-     "tier": "medium"
+     "main": "Harlem",
+     "p": 0.028
     },
     {
-     "name": "I Wandered Lonely as a Cloud",
-     "tier": "medium"
+     "main": "I Wandered Lonely as a Cloud",
+     "p": 0.025
     },
     {
-     "name": "Because I could not stop for Death",
-     "tier": "medium"
+     "main": "Because I could not stop for Death",
+     "p": 0.022
     },
     {
-     "name": "The Love Song of J. Alfred Prufrock",
-     "tier": "niche"
+     "main": "The Love Song of J. Alfred Prufrock",
+     "p": 0.0022
     },
     {
-     "name": "Ode on a Grecian Urn",
-     "tier": "niche"
+     "main": "Ode on a Grecian Urn",
+     "p": 0.002
     },
     {
-     "name": "Ode to a Nightingale",
-     "tier": "niche"
+     "main": "Ode to a Nightingale",
+     "p": 0.0017
     },
     {
-     "name": "Dover Beach",
-     "tier": "niche"
+     "main": "Dover Beach",
+     "p": 0.0015
     },
     {
-     "name": "The Second Coming",
-     "tier": "niche"
+     "main": "The Second Coming",
+     "p": 0.0013
     },
     {
-     "name": "My Last Duchess",
-     "tier": "niche"
+     "main": "My Last Duchess",
+     "p": 0.0011
     },
     {
-     "name": "Kubla Khan",
-     "tier": "niche"
+     "main": "Kubla Khan",
+     "p": 0.00098
     },
     {
-     "name": "The Rime of the Ancient Mariner",
-     "tier": "niche"
+     "main": "The Rime of the Ancient Mariner",
+     "p": 0.00085
     },
     {
-     "name": "Howl",
-     "tier": "niche"
+     "main": "Howl",
+     "p": 0.00074
     },
     {
-     "name": "Song of Myself",
-     "tier": "niche"
+     "main": "Song of Myself",
+     "p": 0.00064
     },
     {
-     "name": "Mending Wall",
-     "tier": "niche"
+     "main": "Mending Wall",
+     "p": 0.00056
     },
     {
-     "name": "We Real Cool",
-     "tier": "niche"
+     "main": "We Real Cool",
+     "p": 0.00049
     },
     {
-     "name": "Sonnet 18",
-     "tier": "niche"
+     "main": "Sonnet 18",
+     "p": 0.00042
     },
     {
-     "name": "Daddy",
-     "tier": "niche"
+     "main": "Daddy",
+     "p": 0.00037
     },
     {
-     "name": "One Art",
-     "tier": "niche"
+     "main": "One Art",
+     "p": 0.00032
     },
     {
-     "name": "Theme for English B",
-     "tier": "niche"
+     "main": "Theme for English B",
+     "p": 0.00028
     },
     {
-     "name": "Ulysses",
-     "tier": "niche"
+     "main": "Ulysses",
+     "p": 0.00024
     }
    ],
    "decoys": [
@@ -2088,195 +2088,195 @@
    "topic": "Poetry",
    "answers": [
     {
-     "name": "William Shakespeare",
-     "tier": "broad",
+     "main": "William Shakespeare",
      "aliases": [
       "Shakespeare"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Emily Dickinson",
-     "tier": "broad",
+     "main": "Emily Dickinson",
      "aliases": [
       "Dickinson"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Robert Frost",
-     "tier": "broad",
+     "main": "Robert Frost",
      "aliases": [
       "Frost"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Edgar Allan Poe",
-     "tier": "broad",
+     "main": "Edgar Allan Poe",
      "aliases": [
       "Poe"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Maya Angelou",
-     "tier": "broad",
+     "main": "Maya Angelou",
      "aliases": [
       "Angelou"
-     ]
+     ],
+     "p": 0.091
     },
     {
-     "name": "Langston Hughes",
-     "tier": "medium",
+     "main": "Langston Hughes",
      "aliases": [
       "Hughes"
-     ]
+     ],
+     "p": 0.04
     },
     {
-     "name": "Walt Whitman",
-     "tier": "medium",
+     "main": "Walt Whitman",
      "aliases": [
       "Whitman"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Sylvia Plath",
-     "tier": "medium",
+     "main": "Sylvia Plath",
      "aliases": [
       "Plath"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "T.S. Eliot",
-     "tier": "medium",
+     "main": "T.S. Eliot",
      "aliases": [
       "Eliot"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "John Keats",
-     "tier": "medium",
+     "main": "John Keats",
      "aliases": [
       "Keats"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "William Wordsworth",
-     "tier": "medium",
+     "main": "William Wordsworth",
      "aliases": [
       "Wordsworth"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Dylan Thomas",
-     "tier": "medium"
+     "main": "Dylan Thomas",
+     "p": 0.02
     },
     {
-     "name": "Gwendolyn Brooks",
-     "tier": "niche",
+     "main": "Gwendolyn Brooks",
      "aliases": [
       "Brooks"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Elizabeth Bishop",
-     "tier": "niche",
+     "main": "Elizabeth Bishop",
      "aliases": [
       "Bishop"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Percy Bysshe Shelley",
-     "tier": "niche",
+     "main": "Percy Bysshe Shelley",
      "aliases": [
       "Shelley"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Lord Byron",
-     "tier": "niche",
+     "main": "Lord Byron",
      "aliases": [
       "Byron"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "John Donne",
-     "tier": "niche",
+     "main": "John Donne",
      "aliases": [
       "Donne"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Samuel Taylor Coleridge",
-     "tier": "niche",
+     "main": "Samuel Taylor Coleridge",
      "aliases": [
       "Coleridge"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "W.B. Yeats",
-     "tier": "niche",
+     "main": "W.B. Yeats",
      "aliases": [
       "Yeats"
-     ]
+     ],
+     "p": 0.00087
     },
     {
-     "name": "Robert Browning",
-     "tier": "niche"
+     "main": "Robert Browning",
+     "p": 0.00076
     },
     {
-     "name": "Elizabeth Barrett Browning",
-     "tier": "niche"
+     "main": "Elizabeth Barrett Browning",
+     "p": 0.00066
     },
     {
-     "name": "Gerard Manley Hopkins",
-     "tier": "niche",
+     "main": "Gerard Manley Hopkins",
      "aliases": [
       "Hopkins"
-     ]
+     ],
+     "p": 0.00057
     },
     {
-     "name": "Wallace Stevens",
-     "tier": "niche",
+     "main": "Wallace Stevens",
      "aliases": [
       "Stevens"
-     ]
+     ],
+     "p": 0.0005
     },
     {
-     "name": "Seamus Heaney",
-     "tier": "niche",
+     "main": "Seamus Heaney",
      "aliases": [
       "Heaney"
-     ]
+     ],
+     "p": 0.00043
     },
     {
-     "name": "Pablo Neruda",
-     "tier": "niche",
+     "main": "Pablo Neruda",
      "aliases": [
       "Neruda"
-     ]
+     ],
+     "p": 0.00038
     },
     {
-     "name": "Ocean Vuong",
-     "tier": "niche"
+     "main": "Ocean Vuong",
+     "p": 0.00033
     },
     {
-     "name": "Joy Harjo",
-     "tier": "niche",
+     "main": "Joy Harjo",
      "aliases": [
       "Harjo"
-     ]
+     ],
+     "p": 0.00029
     },
     {
-     "name": "Christina Rossetti",
-     "tier": "niche",
+     "main": "Christina Rossetti",
      "aliases": [
       "Rossetti"
-     ]
+     ],
+     "p": 0.00025
     },
     {
-     "name": "Allen Ginsberg",
-     "tier": "niche",
+     "main": "Allen Ginsberg",
      "aliases": [
       "Ginsberg"
-     ]
+     ],
+     "p": 0.00022
     }
    ],
    "decoys": [
@@ -2290,99 +2290,99 @@
    "topic": "Poetry",
    "answers": [
     {
-     "name": "Rhyme",
-     "tier": "broad"
+     "main": "Rhyme",
+     "p": 0.19
     },
     {
-     "name": "Alliteration",
-     "tier": "broad"
+     "main": "Alliteration",
+     "p": 0.17
     },
     {
-     "name": "Onomatopoeia",
-     "tier": "broad"
+     "main": "Onomatopoeia",
+     "p": 0.14
     },
     {
-     "name": "Rhyme scheme",
-     "tier": "broad"
+     "main": "Rhyme scheme",
+     "p": 0.12
     },
     {
-     "name": "Assonance",
-     "tier": "medium"
+     "main": "Assonance",
+     "p": 0.046
     },
     {
-     "name": "Consonance",
-     "tier": "medium"
+     "main": "Consonance",
+     "p": 0.041
     },
     {
-     "name": "Slant rhyme",
-     "tier": "medium",
+     "main": "Slant rhyme",
      "aliases": [
       "near rhyme"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Internal rhyme",
-     "tier": "medium"
+     "main": "Internal rhyme",
+     "p": 0.033
     },
     {
-     "name": "End rhyme",
-     "tier": "medium"
+     "main": "End rhyme",
+     "p": 0.029
     },
     {
-     "name": "Repetition",
-     "tier": "medium"
+     "main": "Repetition",
+     "p": 0.026
     },
     {
-     "name": "Eye rhyme",
-     "tier": "niche"
+     "main": "Eye rhyme",
+     "p": 0.0023
     },
     {
-     "name": "Masculine rhyme",
-     "tier": "niche"
+     "main": "Masculine rhyme",
+     "p": 0.002
     },
     {
-     "name": "Feminine rhyme",
-     "tier": "niche"
+     "main": "Feminine rhyme",
+     "p": 0.0018
     },
     {
-     "name": "Euphony",
-     "tier": "niche"
+     "main": "Euphony",
+     "p": 0.0015
     },
     {
-     "name": "Cacophony",
-     "tier": "niche"
+     "main": "Cacophony",
+     "p": 0.0013
     },
     {
-     "name": "Sibilance",
-     "tier": "niche"
+     "main": "Sibilance",
+     "p": 0.0012
     },
     {
-     "name": "Caesura",
-     "tier": "niche"
+     "main": "Caesura",
+     "p": 0.001
     },
     {
-     "name": "Enjambment",
-     "tier": "niche"
+     "main": "Enjambment",
+     "p": 0.00087
     },
     {
-     "name": "End-stopped line",
-     "tier": "niche"
+     "main": "End-stopped line",
+     "p": 0.00076
     },
     {
-     "name": "Identical rhyme",
-     "tier": "niche"
+     "main": "Identical rhyme",
+     "p": 0.00066
     },
     {
-     "name": "Rich rhyme",
-     "tier": "niche"
+     "main": "Rich rhyme",
+     "p": 0.00057
     },
     {
-     "name": "Holorhyme",
-     "tier": "niche"
+     "main": "Holorhyme",
+     "p": 0.0005
     },
     {
-     "name": "Refrain",
-     "tier": "niche"
+     "main": "Refrain",
+     "p": 0.00043
     }
    ],
    "decoys": [
@@ -2396,67 +2396,67 @@
    "topic": "Poetry",
    "answers": [
     {
-     "name": "Iamb",
-     "tier": "broad"
+     "main": "Iamb",
+     "p": 0.33
     },
     {
-     "name": "Trochee",
-     "tier": "broad"
+     "main": "Trochee",
+     "p": 0.28
     },
     {
-     "name": "Spondee",
-     "tier": "medium"
+     "main": "Spondee",
+     "p": 0.079
     },
     {
-     "name": "Dactyl",
-     "tier": "medium"
+     "main": "Dactyl",
+     "p": 0.071
     },
     {
-     "name": "Anapest",
-     "tier": "medium"
+     "main": "Anapest",
+     "p": 0.063
     },
     {
-     "name": "Pyrrhic",
-     "tier": "niche"
+     "main": "Pyrrhic",
+     "p": 0.004
     },
     {
-     "name": "Amphibrach",
-     "tier": "niche"
+     "main": "Amphibrach",
+     "p": 0.0034
     },
     {
-     "name": "Choriamb",
-     "tier": "niche"
+     "main": "Choriamb",
+     "p": 0.003
     },
     {
-     "name": "Molossus",
-     "tier": "niche"
+     "main": "Molossus",
+     "p": 0.0026
     },
     {
-     "name": "Tribrach",
-     "tier": "niche"
+     "main": "Tribrach",
+     "p": 0.0023
     },
     {
-     "name": "Bacchius",
-     "tier": "niche"
+     "main": "Bacchius",
+     "p": 0.002
     },
     {
-     "name": "Antibacchius",
-     "tier": "niche"
+     "main": "Antibacchius",
+     "p": 0.0017
     },
     {
-     "name": "Cretic",
-     "tier": "niche",
+     "main": "Cretic",
      "aliases": [
       "amphimacer"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Paeon",
-     "tier": "niche"
+     "main": "Paeon",
+     "p": 0.0013
     },
     {
-     "name": "Dibrach",
-     "tier": "niche"
+     "main": "Dibrach",
+     "p": 0.0011
     }
    ],
    "decoys": [
@@ -2470,95 +2470,95 @@
    "topic": "Poetry",
    "answers": [
     {
-     "name": "Couplet",
-     "tier": "broad"
+     "main": "Couplet",
+     "p": 0.23
     },
     {
-     "name": "Quatrain",
-     "tier": "broad"
+     "main": "Quatrain",
+     "p": 0.19
     },
     {
-     "name": "Stanza",
-     "tier": "broad"
+     "main": "Stanza",
+     "p": 0.17
     },
     {
-     "name": "Tercet",
-     "tier": "medium"
+     "main": "Tercet",
+     "p": 0.054
     },
     {
-     "name": "Sestet",
-     "tier": "medium"
+     "main": "Sestet",
+     "p": 0.048
     },
     {
-     "name": "Octave",
-     "tier": "medium"
+     "main": "Octave",
+     "p": 0.043
     },
     {
-     "name": "Cinquain",
-     "tier": "medium"
+     "main": "Cinquain",
+     "p": 0.038
     },
     {
-     "name": "Pentameter",
-     "tier": "medium"
+     "main": "Pentameter",
+     "p": 0.034
     },
     {
-     "name": "Tetrameter",
-     "tier": "medium"
+     "main": "Tetrameter",
+     "p": 0.03
     },
     {
-     "name": "Septet",
-     "tier": "niche"
+     "main": "Septet",
+     "p": 0.0027
     },
     {
-     "name": "Rhyme royal",
-     "tier": "niche"
+     "main": "Rhyme royal",
+     "p": 0.0024
     },
     {
-     "name": "Ottava rima",
-     "tier": "niche"
+     "main": "Ottava rima",
+     "p": 0.002
     },
     {
-     "name": "Terza rima",
-     "tier": "niche"
+     "main": "Terza rima",
+     "p": 0.0018
     },
     {
-     "name": "Spenserian stanza",
-     "tier": "niche"
+     "main": "Spenserian stanza",
+     "p": 0.0015
     },
     {
-     "name": "Heroic couplet",
-     "tier": "niche"
+     "main": "Heroic couplet",
+     "p": 0.0013
     },
     {
-     "name": "Ballad stanza",
-     "tier": "niche"
+     "main": "Ballad stanza",
+     "p": 0.0012
     },
     {
-     "name": "Common meter",
-     "tier": "niche"
+     "main": "Common meter",
+     "p": 0.001
     },
     {
-     "name": "Hexameter",
-     "tier": "niche",
+     "main": "Hexameter",
      "aliases": [
       "alexandrine"
-     ]
+     ],
+     "p": 0.00089
     },
     {
-     "name": "Trimeter",
-     "tier": "niche"
+     "main": "Trimeter",
+     "p": 0.00077
     },
     {
-     "name": "Dimeter",
-     "tier": "niche"
+     "main": "Dimeter",
+     "p": 0.00067
     },
     {
-     "name": "Monometer",
-     "tier": "niche"
+     "main": "Monometer",
+     "p": 0.00058
     },
     {
-     "name": "Heptameter",
-     "tier": "niche"
+     "main": "Heptameter",
+     "p": 0.00051
     }
    ],
    "decoys": [
@@ -2572,108 +2572,108 @@
    "topic": "Drama",
    "answers": [
     {
-     "name": "Act",
-     "tier": "broad"
+     "main": "Act",
+     "p": 0.17
     },
     {
-     "name": "Scene",
-     "tier": "broad"
+     "main": "Scene",
+     "p": 0.14
     },
     {
-     "name": "Dialogue",
-     "tier": "broad"
+     "main": "Dialogue",
+     "p": 0.12
     },
     {
-     "name": "Monologue",
-     "tier": "broad"
+     "main": "Monologue",
+     "p": 0.11
     },
     {
-     "name": "Soliloquy",
-     "tier": "broad"
+     "main": "Soliloquy",
+     "p": 0.092
     },
     {
-     "name": "Aside",
-     "tier": "medium"
+     "main": "Aside",
+     "p": 0.04
     },
     {
-     "name": "Stage directions",
-     "tier": "medium"
+     "main": "Stage directions",
+     "p": 0.036
     },
     {
-     "name": "Chorus",
-     "tier": "medium"
+     "main": "Chorus",
+     "p": 0.032
     },
     {
-     "name": "Dramatic irony",
-     "tier": "medium"
+     "main": "Dramatic irony",
+     "p": 0.028
     },
     {
-     "name": "Tragedy",
-     "tier": "medium"
+     "main": "Tragedy",
+     "p": 0.025
     },
     {
-     "name": "Comedy",
-     "tier": "medium"
+     "main": "Comedy",
+     "p": 0.022
     },
     {
-     "name": "Playwright",
-     "tier": "medium"
+     "main": "Playwright",
+     "p": 0.02
     },
     {
-     "name": "Catharsis",
-     "tier": "niche"
+     "main": "Catharsis",
+     "p": 0.002
     },
     {
-     "name": "Hamartia",
-     "tier": "niche"
+     "main": "Hamartia",
+     "p": 0.0017
     },
     {
-     "name": "Hubris",
-     "tier": "niche"
+     "main": "Hubris",
+     "p": 0.0015
     },
     {
-     "name": "Anagnorisis",
-     "tier": "niche"
+     "main": "Anagnorisis",
+     "p": 0.0013
     },
     {
-     "name": "Peripeteia",
-     "tier": "niche"
+     "main": "Peripeteia",
+     "p": 0.0012
     },
     {
-     "name": "Tragic flaw",
-     "tier": "niche"
+     "main": "Tragic flaw",
+     "p": 0.001
     },
     {
-     "name": "Unities",
-     "tier": "niche"
+     "main": "Unities",
+     "p": 0.00087
     },
     {
-     "name": "Proscenium",
-     "tier": "niche"
+     "main": "Proscenium",
+     "p": 0.00076
     },
     {
-     "name": "Foil",
-     "tier": "niche"
+     "main": "Foil",
+     "p": 0.00066
     },
     {
-     "name": "Denouement",
-     "tier": "niche"
+     "main": "Denouement",
+     "p": 0.00057
     },
     {
-     "name": "Comic relief",
-     "tier": "niche"
+     "main": "Comic relief",
+     "p": 0.0005
     },
     {
-     "name": "Fourth wall",
-     "tier": "niche"
+     "main": "Fourth wall",
+     "p": 0.00043
     },
     {
-     "name": "Exeunt",
-     "tier": "niche"
+     "main": "Exeunt",
+     "p": 0.00038
     },
     {
-     "name": "Deus ex machina",
-     "tier": "niche"
+     "main": "Deus ex machina",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -2687,155 +2687,155 @@
    "topic": "Drama",
    "answers": [
     {
-     "name": "William Shakespeare",
-     "tier": "broad",
+     "main": "William Shakespeare",
      "aliases": [
       "Shakespeare"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Arthur Miller",
-     "tier": "broad",
+     "main": "Arthur Miller",
      "aliases": [
       "Miller"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Tennessee Williams",
-     "tier": "broad",
+     "main": "Tennessee Williams",
      "aliases": [
       "Williams"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Sophocles",
-     "tier": "broad"
+     "main": "Sophocles",
+     "p": 0.12
     },
     {
-     "name": "Lorraine Hansberry",
-     "tier": "medium",
+     "main": "Lorraine Hansberry",
      "aliases": [
       "Hansberry"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Henrik Ibsen",
-     "tier": "medium",
+     "main": "Henrik Ibsen",
      "aliases": [
       "Ibsen"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Oscar Wilde",
-     "tier": "medium",
+     "main": "Oscar Wilde",
      "aliases": [
       "Wilde"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "August Wilson",
-     "tier": "medium",
+     "main": "August Wilson",
      "aliases": [
       "Wilson"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Samuel Beckett",
-     "tier": "medium",
+     "main": "Samuel Beckett",
      "aliases": [
       "Beckett"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Anton Chekhov",
-     "tier": "medium",
+     "main": "Anton Chekhov",
      "aliases": [
       "Chekhov"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Euripides",
-     "tier": "niche"
+     "main": "Euripides",
+     "p": 0.0023
     },
     {
-     "name": "Aeschylus",
-     "tier": "niche"
+     "main": "Aeschylus",
+     "p": 0.002
     },
     {
-     "name": "Aristophanes",
-     "tier": "niche"
+     "main": "Aristophanes",
+     "p": 0.0017
     },
     {
-     "name": "Christopher Marlowe",
-     "tier": "niche",
+     "main": "Christopher Marlowe",
      "aliases": [
       "Marlowe"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Molière",
-     "tier": "niche",
+     "main": "Molière",
      "aliases": [
       "Moliere"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "George Bernard Shaw",
-     "tier": "niche",
+     "main": "George Bernard Shaw",
      "aliases": [
       "Shaw"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Eugene O'Neill",
-     "tier": "niche",
+     "main": "Eugene O'Neill",
      "aliases": [
       "O'Neill"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Thornton Wilder",
-     "tier": "niche",
+     "main": "Thornton Wilder",
      "aliases": [
       "Wilder"
-     ]
+     ],
+     "p": 0.00087
     },
     {
-     "name": "Harold Pinter",
-     "tier": "niche",
+     "main": "Harold Pinter",
      "aliases": [
       "Pinter"
-     ]
+     ],
+     "p": 0.00076
     },
     {
-     "name": "Tom Stoppard",
-     "tier": "niche",
+     "main": "Tom Stoppard",
      "aliases": [
       "Stoppard"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Edward Albee",
-     "tier": "niche",
+     "main": "Edward Albee",
      "aliases": [
       "Albee"
-     ]
+     ],
+     "p": 0.00057
     },
     {
-     "name": "Lin-Manuel Miranda",
-     "tier": "niche"
+     "main": "Lin-Manuel Miranda",
+     "p": 0.0005
     },
     {
-     "name": "Suzan-Lori Parks",
-     "tier": "niche"
+     "main": "Suzan-Lori Parks",
+     "p": 0.00043
     },
     {
-     "name": "Lynn Nottage",
-     "tier": "niche"
+     "main": "Lynn Nottage",
+     "p": 0.00038
     },
     {
-     "name": "Ben Jonson",
-     "tier": "niche"
+     "main": "Ben Jonson",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -2849,112 +2849,112 @@
    "topic": "Drama",
    "answers": [
     {
-     "name": "Death of a Salesman",
-     "tier": "broad"
+     "main": "Death of a Salesman",
+     "p": 0.17
     },
     {
-     "name": "A Raisin in the Sun",
-     "tier": "broad"
+     "main": "A Raisin in the Sun",
+     "p": 0.14
     },
     {
-     "name": "The Crucible",
-     "tier": "broad"
+     "main": "The Crucible",
+     "p": 0.12
     },
     {
-     "name": "Our Town",
-     "tier": "broad"
+     "main": "Our Town",
+     "p": 0.11
     },
     {
-     "name": "Oedipus Rex",
-     "tier": "broad"
+     "main": "Oedipus Rex",
+     "p": 0.092
     },
     {
-     "name": "A Streetcar Named Desire",
-     "tier": "medium"
+     "main": "A Streetcar Named Desire",
+     "p": 0.04
     },
     {
-     "name": "The Glass Menagerie",
-     "tier": "medium"
+     "main": "The Glass Menagerie",
+     "p": 0.036
     },
     {
-     "name": "Fences",
-     "tier": "medium"
+     "main": "Fences",
+     "p": 0.032
     },
     {
-     "name": "Waiting for Godot",
-     "tier": "medium"
+     "main": "Waiting for Godot",
+     "p": 0.028
     },
     {
-     "name": "A Doll's House",
-     "tier": "medium"
+     "main": "A Doll's House",
+     "p": 0.025
     },
     {
-     "name": "The Importance of Being Earnest",
-     "tier": "medium"
+     "main": "The Importance of Being Earnest",
+     "p": 0.022
     },
     {
-     "name": "Antigone",
-     "tier": "medium"
+     "main": "Antigone",
+     "p": 0.02
     },
     {
-     "name": "Long Day's Journey into Night",
-     "tier": "niche"
+     "main": "Long Day's Journey into Night",
+     "p": 0.002
     },
     {
-     "name": "Pygmalion",
-     "tier": "niche"
+     "main": "Pygmalion",
+     "p": 0.0017
     },
     {
-     "name": "The Cherry Orchard",
-     "tier": "niche"
+     "main": "The Cherry Orchard",
+     "p": 0.0015
     },
     {
-     "name": "Hedda Gabler",
-     "tier": "niche"
+     "main": "Hedda Gabler",
+     "p": 0.0013
     },
     {
-     "name": "Medea",
-     "tier": "niche"
+     "main": "Medea",
+     "p": 0.0012
     },
     {
-     "name": "Doctor Faustus",
-     "tier": "niche"
+     "main": "Doctor Faustus",
+     "p": 0.001
     },
     {
-     "name": "Cat on a Hot Tin Roof",
-     "tier": "niche"
+     "main": "Cat on a Hot Tin Roof",
+     "p": 0.00087
     },
     {
-     "name": "Who's Afraid of Virginia Woolf",
-     "tier": "niche"
+     "main": "Who's Afraid of Virginia Woolf",
+     "p": 0.00076
     },
     {
-     "name": "Angels in America",
-     "tier": "niche"
+     "main": "Angels in America",
+     "p": 0.00066
     },
     {
-     "name": "M. Butterfly",
-     "tier": "niche"
+     "main": "M. Butterfly",
+     "p": 0.00057
     },
     {
-     "name": "Trifles",
-     "tier": "niche"
+     "main": "Trifles",
+     "p": 0.0005
     },
     {
-     "name": "The Piano Lesson",
-     "tier": "niche"
+     "main": "The Piano Lesson",
+     "p": 0.00043
     },
     {
-     "name": "Rosencrantz and Guildenstern Are Dead",
-     "tier": "niche"
+     "main": "Rosencrantz and Guildenstern Are Dead",
+     "p": 0.00038
     },
     {
-     "name": "Tartuffe",
-     "tier": "niche"
+     "main": "Tartuffe",
+     "p": 0.00033
     },
     {
-     "name": "Lysistrata",
-     "tier": "niche"
+     "main": "Lysistrata",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2968,132 +2968,132 @@
    "topic": "Drama",
    "answers": [
     {
-     "name": "Hamlet",
-     "tier": "broad"
+     "main": "Hamlet",
+     "p": 0.15
     },
     {
-     "name": "Romeo",
-     "tier": "broad"
+     "main": "Romeo",
+     "p": 0.13
     },
     {
-     "name": "Juliet",
-     "tier": "broad"
+     "main": "Juliet",
+     "p": 0.11
     },
     {
-     "name": "Macbeth",
-     "tier": "broad"
+     "main": "Macbeth",
+     "p": 0.096
     },
     {
-     "name": "Lady Macbeth",
-     "tier": "broad"
+     "main": "Lady Macbeth",
+     "p": 0.082
     },
     {
-     "name": "Othello",
-     "tier": "broad"
+     "main": "Othello",
+     "p": 0.071
     },
     {
-     "name": "Iago",
-     "tier": "medium"
+     "main": "Iago",
+     "p": 0.036
     },
     {
-     "name": "Ophelia",
-     "tier": "medium"
+     "main": "Ophelia",
+     "p": 0.032
     },
     {
-     "name": "Puck",
-     "tier": "medium"
+     "main": "Puck",
+     "p": 0.029
     },
     {
-     "name": "King Lear",
-     "tier": "medium"
+     "main": "King Lear",
+     "p": 0.025
     },
     {
-     "name": "Prospero",
-     "tier": "medium"
+     "main": "Prospero",
+     "p": 0.023
     },
     {
-     "name": "Mercutio",
-     "tier": "medium"
+     "main": "Mercutio",
+     "p": 0.02
     },
     {
-     "name": "Shylock",
-     "tier": "medium"
+     "main": "Shylock",
+     "p": 0.018
     },
     {
-     "name": "Polonius",
-     "tier": "medium"
+     "main": "Polonius",
+     "p": 0.016
     },
     {
-     "name": "Desdemona",
-     "tier": "niche"
+     "main": "Desdemona",
+     "p": 0.0018
     },
     {
-     "name": "Horatio",
-     "tier": "niche"
+     "main": "Horatio",
+     "p": 0.0016
     },
     {
-     "name": "Banquo",
-     "tier": "niche"
+     "main": "Banquo",
+     "p": 0.0014
     },
     {
-     "name": "Cordelia",
-     "tier": "niche"
+     "main": "Cordelia",
+     "p": 0.0012
     },
     {
-     "name": "Falstaff",
-     "tier": "niche"
+     "main": "Falstaff",
+     "p": 0.001
     },
     {
-     "name": "Caliban",
-     "tier": "niche"
+     "main": "Caliban",
+     "p": 0.0009
     },
     {
-     "name": "Ariel",
-     "tier": "niche"
+     "main": "Ariel",
+     "p": 0.00078
     },
     {
-     "name": "Portia",
-     "tier": "niche"
+     "main": "Portia",
+     "p": 0.00068
     },
     {
-     "name": "Malvolio",
-     "tier": "niche"
+     "main": "Malvolio",
+     "p": 0.00059
     },
     {
-     "name": "Viola",
-     "tier": "niche"
+     "main": "Viola",
+     "p": 0.00051
     },
     {
-     "name": "Beatrice",
-     "tier": "niche"
+     "main": "Beatrice",
+     "p": 0.00045
     },
     {
-     "name": "Benedick",
-     "tier": "niche"
+     "main": "Benedick",
+     "p": 0.00039
     },
     {
-     "name": "Titania",
-     "tier": "niche"
+     "main": "Titania",
+     "p": 0.00034
     },
     {
-     "name": "Oberon",
-     "tier": "niche"
+     "main": "Oberon",
+     "p": 0.00029
     },
     {
-     "name": "Brutus",
-     "tier": "niche"
+     "main": "Brutus",
+     "p": 0.00026
     },
     {
-     "name": "Edmund",
-     "tier": "niche"
+     "main": "Edmund",
+     "p": 0.00022
     },
     {
-     "name": "Tybalt",
-     "tier": "niche"
+     "main": "Tybalt",
+     "p": 0.00019
     },
     {
-     "name": "Rosalind",
-     "tier": "niche"
+     "main": "Rosalind",
+     "p": 0.00017
     }
    ],
    "decoys": [
@@ -3107,112 +3107,112 @@
    "topic": "Literary History",
    "answers": [
     {
-     "name": "Romanticism",
-     "tier": "broad"
+     "main": "Romanticism",
+     "p": 0.19
     },
     {
-     "name": "Renaissance",
-     "tier": "broad"
+     "main": "Renaissance",
+     "p": 0.16
     },
     {
-     "name": "Modernism",
-     "tier": "broad"
+     "main": "Modernism",
+     "p": 0.14
     },
     {
-     "name": "Harlem Renaissance",
-     "tier": "broad"
+     "main": "Harlem Renaissance",
+     "p": 0.12
     },
     {
-     "name": "Realism",
-     "tier": "medium"
+     "main": "Realism",
+     "p": 0.045
     },
     {
-     "name": "Naturalism",
-     "tier": "medium"
+     "main": "Naturalism",
+     "p": 0.04
     },
     {
-     "name": "Transcendentalism",
-     "tier": "medium"
+     "main": "Transcendentalism",
+     "p": 0.036
     },
     {
-     "name": "Victorian era",
-     "tier": "medium"
+     "main": "Victorian era",
+     "p": 0.032
     },
     {
-     "name": "Postmodernism",
-     "tier": "medium"
+     "main": "Postmodernism",
+     "p": 0.028
     },
     {
-     "name": "Gothic",
-     "tier": "medium"
+     "main": "Gothic",
+     "p": 0.025
     },
     {
-     "name": "Beat Generation",
-     "tier": "medium"
+     "main": "Beat Generation",
+     "p": 0.022
     },
     {
-     "name": "Enlightenment",
-     "tier": "niche"
+     "main": "Enlightenment",
+     "p": 0.0022
     },
     {
-     "name": "Neoclassicism",
-     "tier": "niche"
+     "main": "Neoclassicism",
+     "p": 0.002
     },
     {
-     "name": "Metaphysical poets",
-     "tier": "niche"
+     "main": "Metaphysical poets",
+     "p": 0.0017
     },
     {
-     "name": "Imagism",
-     "tier": "niche"
+     "main": "Imagism",
+     "p": 0.0015
     },
     {
-     "name": "Lost Generation",
-     "tier": "niche"
+     "main": "Lost Generation",
+     "p": 0.0013
     },
     {
-     "name": "Magical realism",
-     "tier": "niche"
+     "main": "Magical realism",
+     "p": 0.0011
     },
     {
-     "name": "Existentialism",
-     "tier": "niche"
+     "main": "Existentialism",
+     "p": 0.00098
     },
     {
-     "name": "Southern Gothic",
-     "tier": "niche"
+     "main": "Southern Gothic",
+     "p": 0.00085
     },
     {
-     "name": "Symbolism",
-     "tier": "niche"
+     "main": "Symbolism",
+     "p": 0.00074
     },
     {
-     "name": "Dadaism",
-     "tier": "niche"
+     "main": "Dadaism",
+     "p": 0.00064
     },
     {
-     "name": "Surrealism",
-     "tier": "niche"
+     "main": "Surrealism",
+     "p": 0.00056
     },
     {
-     "name": "Confessional poetry",
-     "tier": "niche"
+     "main": "Confessional poetry",
+     "p": 0.00049
     },
     {
-     "name": "Elizabethan era",
-     "tier": "niche"
+     "main": "Elizabethan era",
+     "p": 0.00042
     },
     {
-     "name": "Restoration",
-     "tier": "niche"
+     "main": "Restoration",
+     "p": 0.00037
     },
     {
-     "name": "Pre-Raphaelites",
-     "tier": "niche"
+     "main": "Pre-Raphaelites",
+     "p": 0.00032
     },
     {
-     "name": "Négritude",
-     "tier": "niche"
+     "main": "Négritude",
+     "p": 0.00028
     }
    ],
    "decoys": [
@@ -3226,110 +3226,110 @@
    "topic": "Literary History",
    "answers": [
     {
-     "name": "Langston Hughes",
-     "tier": "broad",
+     "main": "Langston Hughes",
      "aliases": [
       "Hughes"
-     ]
+     ],
+     "p": 0.29
     },
     {
-     "name": "Zora Neale Hurston",
-     "tier": "broad",
+     "main": "Zora Neale Hurston",
      "aliases": [
       "Hurston"
-     ]
+     ],
+     "p": 0.25
     },
     {
-     "name": "Claude McKay",
-     "tier": "medium",
+     "main": "Claude McKay",
      "aliases": [
       "McKay"
-     ]
+     ],
+     "p": 0.07
     },
     {
-     "name": "Countee Cullen",
-     "tier": "medium",
+     "main": "Countee Cullen",
      "aliases": [
       "Cullen"
-     ]
+     ],
+     "p": 0.063
     },
     {
-     "name": "Jean Toomer",
-     "tier": "medium",
+     "main": "Jean Toomer",
      "aliases": [
       "Toomer"
-     ]
+     ],
+     "p": 0.056
     },
     {
-     "name": "Nella Larsen",
-     "tier": "medium",
+     "main": "Nella Larsen",
      "aliases": [
       "Larsen"
-     ]
+     ],
+     "p": 0.05
     },
     {
-     "name": "James Weldon Johnson",
-     "tier": "medium"
+     "main": "James Weldon Johnson",
+     "p": 0.044
     },
     {
-     "name": "Arna Bontemps",
-     "tier": "niche",
+     "main": "Arna Bontemps",
      "aliases": [
       "Bontemps"
-     ]
+     ],
+     "p": 0.0035
     },
     {
-     "name": "Jessie Redmon Fauset",
-     "tier": "niche",
+     "main": "Jessie Redmon Fauset",
      "aliases": [
       "Fauset"
-     ]
+     ],
+     "p": 0.0031
     },
     {
-     "name": "Wallace Thurman",
-     "tier": "niche",
+     "main": "Wallace Thurman",
      "aliases": [
       "Thurman"
-     ]
+     ],
+     "p": 0.0027
     },
     {
-     "name": "Alain Locke",
-     "tier": "niche",
+     "main": "Alain Locke",
      "aliases": [
       "Locke"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Sterling Brown",
-     "tier": "niche"
+     "main": "Sterling Brown",
+     "p": 0.002
     },
     {
-     "name": "Georgia Douglas Johnson",
-     "tier": "niche"
+     "main": "Georgia Douglas Johnson",
+     "p": 0.0018
     },
     {
-     "name": "Rudolph Fisher",
-     "tier": "niche"
+     "main": "Rudolph Fisher",
+     "p": 0.0015
     },
     {
-     "name": "Angelina Weld Grimké",
-     "tier": "niche"
+     "main": "Angelina Weld Grimké",
+     "p": 0.0013
     },
     {
-     "name": "Dorothy West",
-     "tier": "niche"
+     "main": "Dorothy West",
+     "p": 0.0012
     },
     {
-     "name": "Gwendolyn Bennett",
-     "tier": "niche"
+     "main": "Gwendolyn Bennett",
+     "p": 0.001
     },
     {
-     "name": "Anne Spencer",
-     "tier": "niche"
+     "main": "Anne Spencer",
+     "p": 0.00087
     },
     {
-     "name": "Eric Walrond",
-     "tier": "niche"
+     "main": "Eric Walrond",
+     "p": 0.00076
     }
    ],
    "decoys": [
@@ -3343,100 +3343,100 @@
    "topic": "Genre",
    "answers": [
     {
-     "name": "Frankenstein",
-     "tier": "broad"
+     "main": "Frankenstein",
+     "p": 0.19
     },
     {
-     "name": "Dracula",
-     "tier": "broad"
+     "main": "Dracula",
+     "p": 0.17
     },
     {
-     "name": "Haunted house",
-     "tier": "broad"
+     "main": "Haunted house",
+     "p": 0.14
     },
     {
-     "name": "Ghosts",
-     "tier": "broad"
+     "main": "Ghosts",
+     "p": 0.12
     },
     {
-     "name": "The Picture of Dorian Gray",
-     "tier": "medium"
+     "main": "The Picture of Dorian Gray",
+     "p": 0.046
     },
     {
-     "name": "Wuthering Heights",
-     "tier": "medium"
+     "main": "Wuthering Heights",
+     "p": 0.041
     },
     {
-     "name": "Jane Eyre",
-     "tier": "medium"
+     "main": "Jane Eyre",
+     "p": 0.037
     },
     {
-     "name": "Castle",
-     "tier": "medium"
+     "main": "Castle",
+     "p": 0.033
     },
     {
-     "name": "Supernatural",
-     "tier": "medium"
+     "main": "Supernatural",
+     "p": 0.029
     },
     {
-     "name": "The Fall of the House of Usher",
-     "tier": "medium"
+     "main": "The Fall of the House of Usher",
+     "p": 0.026
     },
     {
-     "name": "The Castle of Otranto",
-     "tier": "niche"
+     "main": "The Castle of Otranto",
+     "p": 0.0023
     },
     {
-     "name": "The Monk",
-     "tier": "niche"
+     "main": "The Monk",
+     "p": 0.002
     },
     {
-     "name": "The Mysteries of Udolpho",
-     "tier": "niche"
+     "main": "The Mysteries of Udolpho",
+     "p": 0.0017
     },
     {
-     "name": "Strange Case of Dr Jekyll and Mr Hyde",
-     "tier": "niche"
+     "main": "Strange Case of Dr Jekyll and Mr Hyde",
+     "p": 0.0015
     },
     {
-     "name": "Rebecca",
-     "tier": "niche"
+     "main": "Rebecca",
+     "p": 0.0013
     },
     {
-     "name": "The Turn of the Screw",
-     "tier": "niche"
+     "main": "The Turn of the Screw",
+     "p": 0.0012
     },
     {
-     "name": "Melodrama",
-     "tier": "niche"
+     "main": "Melodrama",
+     "p": 0.001
     },
     {
-     "name": "Doppelganger",
-     "tier": "niche"
+     "main": "Doppelganger",
+     "p": 0.00087
     },
     {
-     "name": "Madwoman in the attic",
-     "tier": "niche"
+     "main": "Madwoman in the attic",
+     "p": 0.00076
     },
     {
-     "name": "Sublime",
-     "tier": "niche"
+     "main": "Sublime",
+     "p": 0.00066
     },
     {
-     "name": "Uncanny",
-     "tier": "niche"
+     "main": "Uncanny",
+     "p": 0.00057
     },
     {
-     "name": "Gothic heroine",
-     "tier": "niche"
+     "main": "Gothic heroine",
+     "p": 0.0005
     },
     {
-     "name": "Byronic hero",
-     "tier": "niche"
+     "main": "Byronic hero",
+     "p": 0.00043
     },
     {
-     "name": "Carmilla",
-     "tier": "niche"
+     "main": "Carmilla",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -3450,100 +3450,100 @@
    "topic": "Genre",
    "answers": [
     {
-     "name": "1984",
-     "tier": "broad"
+     "main": "1984",
+     "p": 0.19
     },
     {
-     "name": "The Hunger Games",
-     "tier": "broad"
+     "main": "The Hunger Games",
+     "p": 0.17
     },
     {
-     "name": "Fahrenheit 451",
-     "tier": "broad"
+     "main": "Fahrenheit 451",
+     "p": 0.14
     },
     {
-     "name": "Brave New World",
-     "tier": "broad"
+     "main": "Brave New World",
+     "p": 0.12
     },
     {
-     "name": "The Handmaid's Tale",
-     "tier": "medium"
+     "main": "The Handmaid's Tale",
+     "p": 0.046
     },
     {
-     "name": "The Giver",
-     "tier": "medium"
+     "main": "The Giver",
+     "p": 0.041
     },
     {
-     "name": "Divergent",
-     "tier": "medium"
+     "main": "Divergent",
+     "p": 0.037
     },
     {
-     "name": "Lord of the Flies",
-     "tier": "medium"
+     "main": "Lord of the Flies",
+     "p": 0.033
     },
     {
-     "name": "Animal Farm",
-     "tier": "medium"
+     "main": "Animal Farm",
+     "p": 0.029
     },
     {
-     "name": "The Road",
-     "tier": "medium"
+     "main": "The Road",
+     "p": 0.026
     },
     {
-     "name": "We",
-     "tier": "niche"
+     "main": "We",
+     "p": 0.0023
     },
     {
-     "name": "A Clockwork Orange",
-     "tier": "niche"
+     "main": "A Clockwork Orange",
+     "p": 0.002
     },
     {
-     "name": "Never Let Me Go",
-     "tier": "niche"
+     "main": "Never Let Me Go",
+     "p": 0.0017
     },
     {
-     "name": "Oryx and Crake",
-     "tier": "niche"
+     "main": "Oryx and Crake",
+     "p": 0.0015
     },
     {
-     "name": "Parable of the Sower",
-     "tier": "niche"
+     "main": "Parable of the Sower",
+     "p": 0.0013
     },
     {
-     "name": "The Maze Runner",
-     "tier": "niche"
+     "main": "The Maze Runner",
+     "p": 0.0012
     },
     {
-     "name": "Station Eleven",
-     "tier": "niche"
+     "main": "Station Eleven",
+     "p": 0.001
     },
     {
-     "name": "Do Androids Dream of Electric Sheep",
-     "tier": "niche"
+     "main": "Do Androids Dream of Electric Sheep",
+     "p": 0.00087
     },
     {
-     "name": "Ready Player One",
-     "tier": "niche"
+     "main": "Ready Player One",
+     "p": 0.00076
     },
     {
-     "name": "Uglies",
-     "tier": "niche"
+     "main": "Uglies",
+     "p": 0.00066
     },
     {
-     "name": "Children of Men",
-     "tier": "niche"
+     "main": "Children of Men",
+     "p": 0.00057
     },
     {
-     "name": "The Time Machine",
-     "tier": "niche"
+     "main": "The Time Machine",
+     "p": 0.0005
     },
     {
-     "name": "Anthem",
-     "tier": "niche"
+     "main": "Anthem",
+     "p": 0.00043
     },
     {
-     "name": "Snow Crash",
-     "tier": "niche"
+     "main": "Snow Crash",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -3557,103 +3557,103 @@
    "topic": "Poetry",
    "answers": [
     {
-     "name": "The Odyssey",
-     "tier": "broad"
+     "main": "The Odyssey",
+     "p": 0.19
     },
     {
-     "name": "The Iliad",
-     "tier": "broad"
+     "main": "The Iliad",
+     "p": 0.17
     },
     {
-     "name": "Beowulf",
-     "tier": "broad"
+     "main": "Beowulf",
+     "p": 0.14
     },
     {
-     "name": "Epic hero",
-     "tier": "broad"
+     "main": "Epic hero",
+     "p": 0.12
     },
     {
-     "name": "The Aeneid",
-     "tier": "medium"
+     "main": "The Aeneid",
+     "p": 0.046
     },
     {
-     "name": "Paradise Lost",
-     "tier": "medium"
+     "main": "Paradise Lost",
+     "p": 0.041
     },
     {
-     "name": "The Divine Comedy",
-     "tier": "medium",
+     "main": "The Divine Comedy",
      "aliases": [
       "Inferno"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Invocation of the muse",
-     "tier": "medium"
+     "main": "Invocation of the muse",
+     "p": 0.033
     },
     {
-     "name": "In medias res",
-     "tier": "medium"
+     "main": "In medias res",
+     "p": 0.029
     },
     {
-     "name": "Epic simile",
-     "tier": "medium"
+     "main": "Epic simile",
+     "p": 0.026
     },
     {
-     "name": "The Epic of Gilgamesh",
-     "tier": "niche"
+     "main": "The Epic of Gilgamesh",
+     "p": 0.0023
     },
     {
-     "name": "The Mahabharata",
-     "tier": "niche"
+     "main": "The Mahabharata",
+     "p": 0.002
     },
     {
-     "name": "The Ramayana",
-     "tier": "niche"
+     "main": "The Ramayana",
+     "p": 0.0017
     },
     {
-     "name": "The Song of Roland",
-     "tier": "niche"
+     "main": "The Song of Roland",
+     "p": 0.0015
     },
     {
-     "name": "The Faerie Queene",
-     "tier": "niche"
+     "main": "The Faerie Queene",
+     "p": 0.0013
     },
     {
-     "name": "Sundiata",
-     "tier": "niche"
+     "main": "Sundiata",
+     "p": 0.0012
     },
     {
-     "name": "Kalevala",
-     "tier": "niche"
+     "main": "Kalevala",
+     "p": 0.001
     },
     {
-     "name": "Epithet",
-     "tier": "niche"
+     "main": "Epithet",
+     "p": 0.00087
     },
     {
-     "name": "Catalog",
-     "tier": "niche"
+     "main": "Catalog",
+     "p": 0.00076
     },
     {
-     "name": "Underworld journey",
-     "tier": "niche"
+     "main": "Underworld journey",
+     "p": 0.00066
     },
     {
-     "name": "Supernatural intervention",
-     "tier": "niche"
+     "main": "Supernatural intervention",
+     "p": 0.00057
     },
     {
-     "name": "Heroic quest",
-     "tier": "niche"
+     "main": "Heroic quest",
+     "p": 0.0005
     },
     {
-     "name": "Elevated style",
-     "tier": "niche"
+     "main": "Elevated style",
+     "p": 0.00043
     },
     {
-     "name": "Don Juan",
-     "tier": "niche"
+     "main": "Don Juan",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -3667,149 +3667,149 @@
    "topic": "Prose Fiction",
    "answers": [
     {
-     "name": "Jay Gatsby",
-     "tier": "broad",
+     "main": "Jay Gatsby",
      "aliases": [
       "Gatsby"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Atticus Finch",
-     "tier": "broad",
+     "main": "Atticus Finch",
      "aliases": [
       "Atticus"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Scout Finch",
-     "tier": "broad",
+     "main": "Scout Finch",
      "aliases": [
       "Scout"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Holden Caulfield",
-     "tier": "broad",
+     "main": "Holden Caulfield",
      "aliases": [
       "Holden"
-     ]
+     ],
+     "p": 0.1
     },
     {
-     "name": "Elizabeth Bennet",
-     "tier": "broad"
+     "main": "Elizabeth Bennet",
+     "p": 0.09
     },
     {
-     "name": "Hester Prynne",
-     "tier": "medium"
+     "main": "Hester Prynne",
+     "p": 0.039
     },
     {
-     "name": "Victor Frankenstein",
-     "tier": "medium"
+     "main": "Victor Frankenstein",
+     "p": 0.035
     },
     {
-     "name": "Captain Ahab",
-     "tier": "medium",
+     "main": "Captain Ahab",
      "aliases": [
       "Ahab"
-     ]
+     ],
+     "p": 0.031
     },
     {
-     "name": "Lennie Small",
-     "tier": "medium",
+     "main": "Lennie Small",
      "aliases": [
       "Lennie"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Jane Eyre",
-     "tier": "medium"
+     "main": "Jane Eyre",
+     "p": 0.025
     },
     {
-     "name": "Heathcliff",
-     "tier": "medium"
+     "main": "Heathcliff",
+     "p": 0.022
     },
     {
-     "name": "Mr. Darcy",
-     "tier": "medium",
+     "main": "Mr. Darcy",
      "aliases": [
       "Darcy"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "Piggy",
-     "tier": "medium"
+     "main": "Piggy",
+     "p": 0.017
     },
     {
-     "name": "Daisy Buchanan",
-     "tier": "niche"
+     "main": "Daisy Buchanan",
+     "p": 0.002
     },
     {
-     "name": "Nick Carraway",
-     "tier": "niche"
+     "main": "Nick Carraway",
+     "p": 0.0017
     },
     {
-     "name": "Boo Radley",
-     "tier": "niche"
+     "main": "Boo Radley",
+     "p": 0.0015
     },
     {
-     "name": "Arthur Dimmesdale",
-     "tier": "niche"
+     "main": "Arthur Dimmesdale",
+     "p": 0.0013
     },
     {
-     "name": "Roger Chillingworth",
-     "tier": "niche"
+     "main": "Roger Chillingworth",
+     "p": 0.0011
     },
     {
-     "name": "Pip",
-     "tier": "niche"
+     "main": "Pip",
+     "p": 0.00098
     },
     {
-     "name": "Miss Havisham",
-     "tier": "niche"
+     "main": "Miss Havisham",
+     "p": 0.00085
     },
     {
-     "name": "Raskolnikov",
-     "tier": "niche"
+     "main": "Raskolnikov",
+     "p": 0.00074
     },
     {
-     "name": "Ishmael",
-     "tier": "niche"
+     "main": "Ishmael",
+     "p": 0.00064
     },
     {
-     "name": "Janie Crawford",
-     "tier": "niche"
+     "main": "Janie Crawford",
+     "p": 0.00056
     },
     {
-     "name": "Sethe",
-     "tier": "niche"
+     "main": "Sethe",
+     "p": 0.00049
     },
     {
-     "name": "Okonkwo",
-     "tier": "niche"
+     "main": "Okonkwo",
+     "p": 0.00042
     },
     {
-     "name": "Edna Pontellier",
-     "tier": "niche"
+     "main": "Edna Pontellier",
+     "p": 0.00037
     },
     {
-     "name": "Winston Smith",
-     "tier": "niche"
+     "main": "Winston Smith",
+     "p": 0.00032
     },
     {
-     "name": "Guy Montag",
-     "tier": "niche"
+     "main": "Guy Montag",
+     "p": 0.00028
     },
     {
-     "name": "Bigger Thomas",
-     "tier": "niche"
+     "main": "Bigger Thomas",
+     "p": 0.00024
     },
     {
-     "name": "Kurtz",
-     "tier": "niche"
+     "main": "Kurtz",
+     "p": 0.00021
     },
     {
-     "name": "Ralph",
-     "tier": "niche"
+     "main": "Ralph",
+     "p": 0.00018
     }
    ],
    "decoys": [
@@ -3823,104 +3823,104 @@
    "topic": "Prose Fiction",
    "answers": [
     {
-     "name": "The Lottery",
-     "tier": "broad"
+     "main": "The Lottery",
+     "p": 0.19
     },
     {
-     "name": "The Tell-Tale Heart",
-     "tier": "broad"
+     "main": "The Tell-Tale Heart",
+     "p": 0.17
     },
     {
-     "name": "The Gift of the Magi",
-     "tier": "broad"
+     "main": "The Gift of the Magi",
+     "p": 0.14
     },
     {
-     "name": "The Most Dangerous Game",
-     "tier": "broad"
+     "main": "The Most Dangerous Game",
+     "p": 0.12
     },
     {
-     "name": "The Cask of Amontillado",
-     "tier": "medium"
+     "main": "The Cask of Amontillado",
+     "p": 0.046
     },
     {
-     "name": "The Yellow Wallpaper",
-     "tier": "medium"
+     "main": "The Yellow Wallpaper",
+     "p": 0.041
     },
     {
-     "name": "A Good Man Is Hard to Find",
-     "tier": "medium"
+     "main": "A Good Man Is Hard to Find",
+     "p": 0.037
     },
     {
-     "name": "Harrison Bergeron",
-     "tier": "medium"
+     "main": "Harrison Bergeron",
+     "p": 0.033
     },
     {
-     "name": "The Necklace",
-     "tier": "medium"
+     "main": "The Necklace",
+     "p": 0.029
     },
     {
-     "name": "The Monkey's Paw",
-     "tier": "medium"
+     "main": "The Monkey's Paw",
+     "p": 0.026
     },
     {
-     "name": "The Story of an Hour",
-     "tier": "niche"
+     "main": "The Story of an Hour",
+     "p": 0.0023
     },
     {
-     "name": "Hills Like White Elephants",
-     "tier": "niche"
+     "main": "Hills Like White Elephants",
+     "p": 0.002
     },
     {
-     "name": "Everyday Use",
-     "tier": "niche"
+     "main": "Everyday Use",
+     "p": 0.0017
     },
     {
-     "name": "Araby",
-     "tier": "niche"
+     "main": "Araby",
+     "p": 0.0015
     },
     {
-     "name": "The Lady or the Tiger",
-     "tier": "niche"
+     "main": "The Lady or the Tiger",
+     "p": 0.0013
     },
     {
-     "name": "Young Goodman Brown",
-     "tier": "niche"
+     "main": "Young Goodman Brown",
+     "p": 0.0012
     },
     {
-     "name": "Bartleby, the Scrivener",
-     "tier": "niche"
+     "main": "Bartleby, the Scrivener",
+     "p": 0.001
     },
     {
-     "name": "A Rose for Emily",
-     "tier": "niche"
+     "main": "A Rose for Emily",
+     "p": 0.00087
     },
     {
-     "name": "Sonny's Blues",
-     "tier": "niche"
+     "main": "Sonny's Blues",
+     "p": 0.00076
     },
     {
-     "name": "The Things They Carried",
-     "tier": "niche"
+     "main": "The Things They Carried",
+     "p": 0.00066
     },
     {
-     "name": "Girl",
-     "tier": "niche"
+     "main": "Girl",
+     "p": 0.00057
     },
     {
-     "name": "Cathedral",
-     "tier": "niche"
+     "main": "Cathedral",
+     "p": 0.0005
     },
     {
-     "name": "The Metamorphosis",
-     "tier": "niche"
+     "main": "The Metamorphosis",
+     "p": 0.00043
     },
     {
-     "name": "The Dead",
-     "tier": "niche"
+     "main": "The Dead",
+     "p": 0.00038
     },
     {
-     "name": "An Occurrence at Owl Creek Bridge",
-     "tier": "niche"
+     "main": "An Occurrence at Owl Creek Bridge",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -3934,104 +3934,104 @@
    "topic": "Literary Criticism",
    "answers": [
     {
-     "name": "Feminist criticism",
-     "tier": "broad",
+     "main": "Feminist criticism",
      "aliases": [
       "feminist lens"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Marxist criticism",
-     "tier": "broad",
+     "main": "Marxist criticism",
      "aliases": [
       "Marxist lens"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Historical criticism",
-     "tier": "broad"
+     "main": "Historical criticism",
+     "p": 0.15
     },
     {
-     "name": "Psychoanalytic criticism",
-     "tier": "broad",
+     "main": "Psychoanalytic criticism",
      "aliases": [
       "psychoanalytic"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Formalism",
-     "tier": "medium",
+     "main": "Formalism",
      "aliases": [
       "New Criticism"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Reader-response",
-     "tier": "medium"
+     "main": "Reader-response",
+     "p": 0.042
     },
     {
-     "name": "Postcolonial criticism",
-     "tier": "medium"
+     "main": "Postcolonial criticism",
+     "p": 0.038
     },
     {
-     "name": "Biographical criticism",
-     "tier": "medium"
+     "main": "Biographical criticism",
+     "p": 0.034
     },
     {
-     "name": "Archetypal criticism",
-     "tier": "medium"
+     "main": "Archetypal criticism",
+     "p": 0.03
     },
     {
-     "name": "Structuralism",
-     "tier": "niche"
+     "main": "Structuralism",
+     "p": 0.0024
     },
     {
-     "name": "Poststructuralism",
-     "tier": "niche"
+     "main": "Poststructuralism",
+     "p": 0.0021
     },
     {
-     "name": "Deconstruction",
-     "tier": "niche"
+     "main": "Deconstruction",
+     "p": 0.0018
     },
     {
-     "name": "New Historicism",
-     "tier": "niche"
+     "main": "New Historicism",
+     "p": 0.0016
     },
     {
-     "name": "Queer theory",
-     "tier": "niche"
+     "main": "Queer theory",
+     "p": 0.0014
     },
     {
-     "name": "Ecocriticism",
-     "tier": "niche"
+     "main": "Ecocriticism",
+     "p": 0.0012
     },
     {
-     "name": "Critical race theory",
-     "tier": "niche"
+     "main": "Critical race theory",
+     "p": 0.001
     },
     {
-     "name": "Cultural studies",
-     "tier": "niche"
+     "main": "Cultural studies",
+     "p": 0.0009
     },
     {
-     "name": "Mythological criticism",
-     "tier": "niche"
+     "main": "Mythological criticism",
+     "p": 0.00078
     },
     {
-     "name": "Gender studies",
-     "tier": "niche"
+     "main": "Gender studies",
+     "p": 0.00068
     },
     {
-     "name": "Disability studies",
-     "tier": "niche"
+     "main": "Disability studies",
+     "p": 0.00059
     },
     {
-     "name": "Semiotics",
-     "tier": "niche"
+     "main": "Semiotics",
+     "p": 0.00052
     },
     {
-     "name": "Russian formalism",
-     "tier": "niche"
+     "main": "Russian formalism",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -4045,80 +4045,80 @@
    "topic": "Literary Devices",
    "answers": [
     {
-     "name": "Verbal irony",
-     "tier": "broad"
+     "main": "Verbal irony",
+     "p": 0.23
     },
     {
-     "name": "Situational irony",
-     "tier": "broad"
+     "main": "Situational irony",
+     "p": 0.2
     },
     {
-     "name": "Dramatic irony",
-     "tier": "broad"
+     "main": "Dramatic irony",
+     "p": 0.17
     },
     {
-     "name": "Sarcasm",
-     "tier": "medium"
+     "main": "Sarcasm",
+     "p": 0.056
     },
     {
-     "name": "Cosmic irony",
-     "tier": "medium"
+     "main": "Cosmic irony",
+     "p": 0.05
     },
     {
-     "name": "Romeo and Juliet's ending",
-     "tier": "medium"
+     "main": "Romeo and Juliet's ending",
+     "p": 0.044
     },
     {
-     "name": "The Gift of the Magi",
-     "tier": "medium"
+     "main": "The Gift of the Magi",
+     "p": 0.04
     },
     {
-     "name": "Oedipus searching for the killer",
-     "tier": "medium"
+     "main": "Oedipus searching for the killer",
+     "p": 0.035
     },
     {
-     "name": "Socratic irony",
-     "tier": "niche"
+     "main": "Socratic irony",
+     "p": 0.0028
     },
     {
-     "name": "Tragic irony",
-     "tier": "niche"
+     "main": "Tragic irony",
+     "p": 0.0024
     },
     {
-     "name": "Structural irony",
-     "tier": "niche"
+     "main": "Structural irony",
+     "p": 0.0021
     },
     {
-     "name": "Romantic irony",
-     "tier": "niche"
+     "main": "Romantic irony",
+     "p": 0.0018
     },
     {
-     "name": "Historical irony",
-     "tier": "niche"
+     "main": "Historical irony",
+     "p": 0.0016
     },
     {
-     "name": "The Cask of Amontillado",
-     "tier": "niche"
+     "main": "The Cask of Amontillado",
+     "p": 0.0014
     },
     {
-     "name": "The Necklace's ending",
-     "tier": "niche"
+     "main": "The Necklace's ending",
+     "p": 0.0012
     },
     {
-     "name": "The Story of an Hour's ending",
-     "tier": "niche"
+     "main": "The Story of an Hour's ending",
+     "p": 0.0011
     },
     {
-     "name": "A Modest Proposal",
-     "tier": "niche"
+     "main": "A Modest Proposal",
+     "p": 0.00092
     },
     {
-     "name": "The Lottery",
-     "tier": "niche"
+     "main": "The Lottery",
+     "p": 0.0008
     },
     {
-     "name": "Unreliable narrator irony",
-     "tier": "niche"
+     "main": "Unreliable narrator irony",
+     "p": 0.0007
     }
    ],
    "decoys": [
@@ -4132,112 +4132,112 @@
    "topic": "Literary Devices",
    "answers": [
     {
-     "name": "Hero",
-     "tier": "broad"
+     "main": "Hero",
+     "p": 0.17
     },
     {
-     "name": "Mentor",
-     "tier": "broad"
+     "main": "Mentor",
+     "p": 0.15
     },
     {
-     "name": "Villain",
-     "tier": "broad"
+     "main": "Villain",
+     "p": 0.13
     },
     {
-     "name": "Quest",
-     "tier": "broad"
+     "main": "Quest",
+     "p": 0.11
     },
     {
-     "name": "Journey",
-     "tier": "broad"
+     "main": "Journey",
+     "p": 0.094
     },
     {
-     "name": "Trickster",
-     "tier": "medium"
+     "main": "Trickster",
+     "p": 0.041
     },
     {
-     "name": "Mother figure",
-     "tier": "medium"
+     "main": "Mother figure",
+     "p": 0.037
     },
     {
-     "name": "Scapegoat",
-     "tier": "medium"
+     "main": "Scapegoat",
+     "p": 0.033
     },
     {
-     "name": "Damsel in distress",
-     "tier": "medium"
+     "main": "Damsel in distress",
+     "p": 0.029
     },
     {
-     "name": "Star-crossed lovers",
-     "tier": "medium"
+     "main": "Star-crossed lovers",
+     "p": 0.026
     },
     {
-     "name": "Rebirth",
-     "tier": "medium"
+     "main": "Rebirth",
+     "p": 0.023
     },
     {
-     "name": "Hero's journey",
-     "tier": "niche"
+     "main": "Hero's journey",
+     "p": 0.0021
     },
     {
-     "name": "Monomyth",
-     "tier": "niche"
+     "main": "Monomyth",
+     "p": 0.0018
     },
     {
-     "name": "Threshold guardian",
-     "tier": "niche"
+     "main": "Threshold guardian",
+     "p": 0.0016
     },
     {
-     "name": "Shadow",
-     "tier": "niche"
+     "main": "Shadow",
+     "p": 0.0014
     },
     {
-     "name": "Herald",
-     "tier": "niche"
+     "main": "Herald",
+     "p": 0.0012
     },
     {
-     "name": "Shapeshifter",
-     "tier": "niche"
+     "main": "Shapeshifter",
+     "p": 0.001
     },
     {
-     "name": "Initiation",
-     "tier": "niche"
+     "main": "Initiation",
+     "p": 0.00089
     },
     {
-     "name": "Fall from grace",
-     "tier": "niche"
+     "main": "Fall from grace",
+     "p": 0.00078
     },
     {
-     "name": "The descent",
-     "tier": "niche"
+     "main": "The descent",
+     "p": 0.00067
     },
     {
-     "name": "Sacrificial redeemer",
-     "tier": "niche"
+     "main": "Sacrificial redeemer",
+     "p": 0.00059
     },
     {
-     "name": "Wise old man",
-     "tier": "niche"
+     "main": "Wise old man",
+     "p": 0.00051
     },
     {
-     "name": "Outcast",
-     "tier": "niche"
+     "main": "Outcast",
+     "p": 0.00044
     },
     {
-     "name": "Temptress",
-     "tier": "niche"
+     "main": "Temptress",
+     "p": 0.00039
     },
     {
-     "name": "Doppelganger",
-     "tier": "niche"
+     "main": "Doppelganger",
+     "p": 0.00034
     },
     {
-     "name": "Innocent",
-     "tier": "niche"
+     "main": "Innocent",
+     "p": 0.00029
     },
     {
-     "name": "Everyman",
-     "tier": "niche"
+     "main": "Everyman",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -4251,100 +4251,100 @@
    "topic": "Poetry",
    "answers": [
     {
-     "name": "Metaphor",
-     "tier": "broad"
+     "main": "Metaphor",
+     "p": 0.17
     },
     {
-     "name": "Simile",
-     "tier": "broad"
+     "main": "Simile",
+     "p": 0.15
     },
     {
-     "name": "Personification",
-     "tier": "broad"
+     "main": "Personification",
+     "p": 0.13
     },
     {
-     "name": "Hyperbole",
-     "tier": "broad"
+     "main": "Hyperbole",
+     "p": 0.11
     },
     {
-     "name": "Imagery",
-     "tier": "broad"
+     "main": "Imagery",
+     "p": 0.094
     },
     {
-     "name": "Apostrophe",
-     "tier": "medium"
+     "main": "Apostrophe",
+     "p": 0.041
     },
     {
-     "name": "Allusion",
-     "tier": "medium"
+     "main": "Allusion",
+     "p": 0.037
     },
     {
-     "name": "Symbol",
-     "tier": "medium"
+     "main": "Symbol",
+     "p": 0.033
     },
     {
-     "name": "Oxymoron",
-     "tier": "medium"
+     "main": "Oxymoron",
+     "p": 0.029
     },
     {
-     "name": "Paradox",
-     "tier": "medium"
+     "main": "Paradox",
+     "p": 0.026
     },
     {
-     "name": "Conceit",
-     "tier": "medium"
+     "main": "Conceit",
+     "p": 0.023
     },
     {
-     "name": "Synecdoche",
-     "tier": "niche"
+     "main": "Synecdoche",
+     "p": 0.0021
     },
     {
-     "name": "Metonymy",
-     "tier": "niche"
+     "main": "Metonymy",
+     "p": 0.0018
     },
     {
-     "name": "Synesthesia",
-     "tier": "niche"
+     "main": "Synesthesia",
+     "p": 0.0016
     },
     {
-     "name": "Litotes",
-     "tier": "niche"
+     "main": "Litotes",
+     "p": 0.0014
     },
     {
-     "name": "Zeugma",
-     "tier": "niche"
+     "main": "Zeugma",
+     "p": 0.0012
     },
     {
-     "name": "Kenning",
-     "tier": "niche"
+     "main": "Kenning",
+     "p": 0.001
     },
     {
-     "name": "Pathetic fallacy",
-     "tier": "niche"
+     "main": "Pathetic fallacy",
+     "p": 0.00089
     },
     {
-     "name": "Metaphysical conceit",
-     "tier": "niche"
+     "main": "Metaphysical conceit",
+     "p": 0.00078
     },
     {
-     "name": "Epithet",
-     "tier": "niche"
+     "main": "Epithet",
+     "p": 0.00068
     },
     {
-     "name": "Anthimeria",
-     "tier": "niche"
+     "main": "Anthimeria",
+     "p": 0.00059
     },
     {
-     "name": "Prosopopoeia",
-     "tier": "niche"
+     "main": "Prosopopoeia",
+     "p": 0.00051
     },
     {
-     "name": "Antithesis",
-     "tier": "niche"
+     "main": "Antithesis",
+     "p": 0.00044
     },
     {
-     "name": "Volta",
-     "tier": "niche"
+     "main": "Volta",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -4358,111 +4358,111 @@
    "topic": "World Literature",
    "answers": [
     {
-     "name": "Things Fall Apart",
-     "tier": "broad"
+     "main": "Things Fall Apart",
+     "p": 0.19
     },
     {
-     "name": "One Hundred Years of Solitude",
-     "tier": "broad"
+     "main": "One Hundred Years of Solitude",
+     "p": 0.16
     },
     {
-     "name": "The Kite Runner",
-     "tier": "broad"
+     "main": "The Kite Runner",
+     "p": 0.14
     },
     {
-     "name": "Americanah",
-     "tier": "broad"
+     "main": "Americanah",
+     "p": 0.12
     },
     {
-     "name": "Like Water for Chocolate",
-     "tier": "medium"
+     "main": "Like Water for Chocolate",
+     "p": 0.045
     },
     {
-     "name": "The House of the Spirits",
-     "tier": "medium"
+     "main": "The House of the Spirits",
+     "p": 0.04
     },
     {
-     "name": "Purple Hibiscus",
-     "tier": "medium"
+     "main": "Purple Hibiscus",
+     "p": 0.036
     },
     {
-     "name": "Half of a Yellow Sun",
-     "tier": "medium"
+     "main": "Half of a Yellow Sun",
+     "p": 0.032
     },
     {
-     "name": "The God of Small Things",
-     "tier": "medium"
+     "main": "The God of Small Things",
+     "p": 0.028
     },
     {
-     "name": "Midnight's Children",
-     "tier": "medium"
+     "main": "Midnight's Children",
+     "p": 0.025
     },
     {
-     "name": "Pedro Páramo",
-     "tier": "medium",
+     "main": "Pedro Páramo",
      "aliases": [
       "Pedro Paramo"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Season of Migration to the North",
-     "tier": "niche"
+     "main": "Season of Migration to the North",
+     "p": 0.0023
     },
     {
-     "name": "Petals of Blood",
-     "tier": "niche"
+     "main": "Petals of Blood",
+     "p": 0.002
     },
     {
-     "name": "Nervous Conditions",
-     "tier": "niche"
+     "main": "Nervous Conditions",
+     "p": 0.0017
     },
     {
-     "name": "Love in the Time of Cholera",
-     "tier": "niche"
+     "main": "Love in the Time of Cholera",
+     "p": 0.0015
     },
     {
-     "name": "Chronicle of a Death Foretold",
-     "tier": "niche"
+     "main": "Chronicle of a Death Foretold",
+     "p": 0.0013
     },
     {
-     "name": "Kafka on the Shore",
-     "tier": "niche"
+     "main": "Kafka on the Shore",
+     "p": 0.0011
     },
     {
-     "name": "The Tale of Genji",
-     "tier": "niche"
+     "main": "The Tale of Genji",
+     "p": 0.00098
     },
     {
-     "name": "Norwegian Wood",
-     "tier": "niche"
+     "main": "Norwegian Wood",
+     "p": 0.00085
     },
     {
-     "name": "Snow Country",
-     "tier": "niche"
+     "main": "Snow Country",
+     "p": 0.00074
     },
     {
-     "name": "Arrow of God",
-     "tier": "niche"
+     "main": "Arrow of God",
+     "p": 0.00064
     },
     {
-     "name": "A Fine Balance",
-     "tier": "niche"
+     "main": "A Fine Balance",
+     "p": 0.00056
     },
     {
-     "name": "The White Tiger",
-     "tier": "niche"
+     "main": "The White Tiger",
+     "p": 0.00049
     },
     {
-     "name": "Disgrace",
-     "tier": "niche"
+     "main": "Disgrace",
+     "p": 0.00042
     },
     {
-     "name": "Cry, the Beloved Country",
-     "tier": "niche"
+     "main": "Cry, the Beloved Country",
+     "p": 0.00037
     },
     {
-     "name": "Palace Walk",
-     "tier": "niche"
+     "main": "Palace Walk",
+     "p": 0.00032
     }
    ],
    "decoys": [
@@ -4476,142 +4476,142 @@
    "topic": "Literary History",
    "answers": [
     {
-     "name": "Mark Twain",
-     "tier": "broad",
+     "main": "Mark Twain",
      "aliases": [
       "Twain"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Edgar Allan Poe",
-     "tier": "broad",
+     "main": "Edgar Allan Poe",
      "aliases": [
       "Poe"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Herman Melville",
-     "tier": "broad",
+     "main": "Herman Melville",
      "aliases": [
       "Melville"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Nathaniel Hawthorne",
-     "tier": "broad",
+     "main": "Nathaniel Hawthorne",
      "aliases": [
       "Hawthorne"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Walt Whitman",
-     "tier": "medium"
+     "main": "Walt Whitman",
+     "p": 0.045
     },
     {
-     "name": "Emily Dickinson",
-     "tier": "medium"
+     "main": "Emily Dickinson",
+     "p": 0.04
     },
     {
-     "name": "Louisa May Alcott",
-     "tier": "medium",
+     "main": "Louisa May Alcott",
      "aliases": [
       "Alcott"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Harriet Beecher Stowe",
-     "tier": "medium",
+     "main": "Harriet Beecher Stowe",
      "aliases": [
       "Stowe"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Henry David Thoreau",
-     "tier": "medium"
+     "main": "Henry David Thoreau",
+     "p": 0.028
     },
     {
-     "name": "Ralph Waldo Emerson",
-     "tier": "medium"
+     "main": "Ralph Waldo Emerson",
+     "p": 0.025
     },
     {
-     "name": "Frederick Douglass",
-     "tier": "medium"
+     "main": "Frederick Douglass",
+     "p": 0.022
     },
     {
-     "name": "Washington Irving",
-     "tier": "niche",
+     "main": "Washington Irving",
      "aliases": [
       "Irving"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "James Fenimore Cooper",
-     "tier": "niche",
+     "main": "James Fenimore Cooper",
      "aliases": [
       "Cooper"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Kate Chopin",
-     "tier": "niche",
+     "main": "Kate Chopin",
      "aliases": [
       "Chopin"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Henry James",
-     "tier": "niche"
+     "main": "Henry James",
+     "p": 0.0015
     },
     {
-     "name": "Stephen Crane",
-     "tier": "niche",
+     "main": "Stephen Crane",
      "aliases": [
       "Crane"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Harriet Jacobs",
-     "tier": "niche",
+     "main": "Harriet Jacobs",
      "aliases": [
       "Jacobs"
-     ]
+     ],
+     "p": 0.0011
     },
     {
-     "name": "Ambrose Bierce",
-     "tier": "niche"
+     "main": "Ambrose Bierce",
+     "p": 0.00098
     },
     {
-     "name": "Charles W. Chesnutt",
-     "tier": "niche",
+     "main": "Charles W. Chesnutt",
      "aliases": [
       "Chesnutt"
-     ]
+     ],
+     "p": 0.00085
     },
     {
-     "name": "Sarah Orne Jewett",
-     "tier": "niche"
+     "main": "Sarah Orne Jewett",
+     "p": 0.00074
     },
     {
-     "name": "William Dean Howells",
-     "tier": "niche"
+     "main": "William Dean Howells",
+     "p": 0.00064
     },
     {
-     "name": "Rebecca Harding Davis",
-     "tier": "niche"
+     "main": "Rebecca Harding Davis",
+     "p": 0.00056
     },
     {
-     "name": "Henry Wadsworth Longfellow",
-     "tier": "niche",
+     "main": "Henry Wadsworth Longfellow",
      "aliases": [
       "Longfellow"
-     ]
+     ],
+     "p": 0.00049
     },
     {
-     "name": "Paul Laurence Dunbar",
-     "tier": "niche",
+     "main": "Paul Laurence Dunbar",
      "aliases": [
       "Dunbar"
-     ]
+     ],
+     "p": 0.00042
     }
    ],
    "decoys": [
@@ -4625,164 +4625,164 @@
    "topic": "Literary History",
    "answers": [
     {
-     "name": "F. Scott Fitzgerald",
-     "tier": "broad",
+     "main": "F. Scott Fitzgerald",
      "aliases": [
       "Fitzgerald"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Ernest Hemingway",
-     "tier": "broad",
+     "main": "Ernest Hemingway",
      "aliases": [
       "Hemingway"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "John Steinbeck",
-     "tier": "broad",
+     "main": "John Steinbeck",
      "aliases": [
       "Steinbeck"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Harper Lee",
-     "tier": "broad"
+     "main": "Harper Lee",
+     "p": 0.12
     },
     {
-     "name": "William Faulkner",
-     "tier": "medium",
+     "main": "William Faulkner",
      "aliases": [
       "Faulkner"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Toni Morrison",
-     "tier": "medium",
+     "main": "Toni Morrison",
      "aliases": [
       "Morrison"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "J.D. Salinger",
-     "tier": "medium",
+     "main": "J.D. Salinger",
      "aliases": [
       "Salinger"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Ray Bradbury",
-     "tier": "medium",
+     "main": "Ray Bradbury",
      "aliases": [
       "Bradbury"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Ralph Ellison",
-     "tier": "medium",
+     "main": "Ralph Ellison",
      "aliases": [
       "Ellison"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Kurt Vonnegut",
-     "tier": "medium",
+     "main": "Kurt Vonnegut",
      "aliases": [
       "Vonnegut"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Zora Neale Hurston",
-     "tier": "niche"
+     "main": "Zora Neale Hurston",
+     "p": 0.0023
     },
     {
-     "name": "Richard Wright",
-     "tier": "niche",
+     "main": "Richard Wright",
      "aliases": [
       "Wright"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Flannery O'Connor",
-     "tier": "niche",
+     "main": "Flannery O'Connor",
      "aliases": [
       "O'Connor"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Cormac McCarthy",
-     "tier": "niche",
+     "main": "Cormac McCarthy",
      "aliases": [
       "McCarthy"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Philip Roth",
-     "tier": "niche",
+     "main": "Philip Roth",
      "aliases": [
       "Roth"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Saul Bellow",
-     "tier": "niche",
+     "main": "Saul Bellow",
      "aliases": [
       "Bellow"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Sylvia Plath",
-     "tier": "niche"
+     "main": "Sylvia Plath",
+     "p": 0.001
     },
     {
-     "name": "Joseph Heller",
-     "tier": "niche",
+     "main": "Joseph Heller",
      "aliases": [
       "Heller"
-     ]
+     ],
+     "p": 0.00087
     },
     {
-     "name": "James Baldwin",
-     "tier": "niche"
+     "main": "James Baldwin",
+     "p": 0.00076
     },
     {
-     "name": "Willa Cather",
-     "tier": "niche",
+     "main": "Willa Cather",
      "aliases": [
       "Cather"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Edith Wharton",
-     "tier": "niche",
+     "main": "Edith Wharton",
      "aliases": [
       "Wharton"
-     ]
+     ],
+     "p": 0.00057
     },
     {
-     "name": "Thomas Pynchon",
-     "tier": "niche",
+     "main": "Thomas Pynchon",
      "aliases": [
       "Pynchon"
-     ]
+     ],
+     "p": 0.0005
     },
     {
-     "name": "Don DeLillo",
-     "tier": "niche",
+     "main": "Don DeLillo",
      "aliases": [
       "DeLillo"
-     ]
+     ],
+     "p": 0.00043
     },
     {
-     "name": "Alice Walker",
-     "tier": "niche",
+     "main": "Alice Walker",
      "aliases": [
       "Walker"
-     ]
+     ],
+     "p": 0.00038
     },
     {
-     "name": "Sinclair Lewis",
-     "tier": "niche"
+     "main": "Sinclair Lewis",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -4796,160 +4796,160 @@
    "topic": "Literary History",
    "answers": [
     {
-     "name": "Charles Dickens",
-     "tier": "broad",
+     "main": "Charles Dickens",
      "aliases": [
       "Dickens"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Jane Austen",
-     "tier": "broad",
+     "main": "Jane Austen",
      "aliases": [
       "Austen"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "J.K. Rowling",
-     "tier": "broad",
+     "main": "J.K. Rowling",
      "aliases": [
       "Rowling"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "George Orwell",
-     "tier": "broad",
+     "main": "George Orwell",
      "aliases": [
       "Orwell"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "William Shakespeare",
-     "tier": "broad"
+     "main": "William Shakespeare",
+     "p": 0.092
     },
     {
-     "name": "Mary Shelley",
-     "tier": "medium"
+     "main": "Mary Shelley",
+     "p": 0.04
     },
     {
-     "name": "Charlotte Brontë",
-     "tier": "medium",
+     "main": "Charlotte Brontë",
      "aliases": [
       "Charlotte Bronte"
-     ]
+     ],
+     "p": 0.036
     },
     {
-     "name": "Emily Brontë",
-     "tier": "medium",
+     "main": "Emily Brontë",
      "aliases": [
       "Emily Bronte"
-     ]
+     ],
+     "p": 0.032
     },
     {
-     "name": "Virginia Woolf",
-     "tier": "medium",
+     "main": "Virginia Woolf",
      "aliases": [
       "Woolf"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Thomas Hardy",
-     "tier": "medium",
+     "main": "Thomas Hardy",
      "aliases": [
       "Hardy"
-     ]
+     ],
+     "p": 0.025
     },
     {
-     "name": "Oscar Wilde",
-     "tier": "medium"
+     "main": "Oscar Wilde",
+     "p": 0.022
     },
     {
-     "name": "Agatha Christie",
-     "tier": "medium",
+     "main": "Agatha Christie",
      "aliases": [
       "Christie"
-     ]
+     ],
+     "p": 0.02
     },
     {
-     "name": "George Eliot",
-     "tier": "niche"
+     "main": "George Eliot",
+     "p": 0.002
     },
     {
-     "name": "Joseph Conrad",
-     "tier": "niche",
+     "main": "Joseph Conrad",
      "aliases": [
       "Conrad"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "E.M. Forster",
-     "tier": "niche",
+     "main": "E.M. Forster",
      "aliases": [
       "Forster"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Aldous Huxley",
-     "tier": "niche",
+     "main": "Aldous Huxley",
      "aliases": [
       "Huxley"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Evelyn Waugh",
-     "tier": "niche",
+     "main": "Evelyn Waugh",
      "aliases": [
       "Waugh"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Kazuo Ishiguro",
-     "tier": "niche",
+     "main": "Kazuo Ishiguro",
      "aliases": [
       "Ishiguro"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Zadie Smith",
-     "tier": "niche"
+     "main": "Zadie Smith",
+     "p": 0.00087
     },
     {
-     "name": "Ian McEwan",
-     "tier": "niche",
+     "main": "Ian McEwan",
      "aliases": [
       "McEwan"
-     ]
+     ],
+     "p": 0.00076
     },
     {
-     "name": "Graham Greene",
-     "tier": "niche"
+     "main": "Graham Greene",
+     "p": 0.00066
     },
     {
-     "name": "D.H. Lawrence",
-     "tier": "niche"
+     "main": "D.H. Lawrence",
+     "p": 0.00057
     },
     {
-     "name": "Daniel Defoe",
-     "tier": "niche",
+     "main": "Daniel Defoe",
      "aliases": [
       "Defoe"
-     ]
+     ],
+     "p": 0.0005
     },
     {
-     "name": "Henry Fielding",
-     "tier": "niche"
+     "main": "Henry Fielding",
+     "p": 0.00043
     },
     {
-     "name": "Samuel Richardson",
-     "tier": "niche"
+     "main": "Samuel Richardson",
+     "p": 0.00038
     },
     {
-     "name": "Laurence Sterne",
-     "tier": "niche"
+     "main": "Laurence Sterne",
+     "p": 0.00033
     },
     {
-     "name": "Doris Lessing",
-     "tier": "niche"
+     "main": "Doris Lessing",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -4963,92 +4963,92 @@
    "topic": "Setting",
    "answers": [
     {
-     "name": "Time",
-     "tier": "broad"
+     "main": "Time",
+     "p": 0.2
     },
     {
-     "name": "Place",
-     "tier": "broad"
+     "main": "Place",
+     "p": 0.17
     },
     {
-     "name": "Mood",
-     "tier": "broad"
+     "main": "Mood",
+     "p": 0.15
     },
     {
-     "name": "Atmosphere",
-     "tier": "broad"
+     "main": "Atmosphere",
+     "p": 0.13
     },
     {
-     "name": "Historical context",
-     "tier": "medium"
+     "main": "Historical context",
+     "p": 0.048
     },
     {
-     "name": "Social setting",
-     "tier": "medium"
+     "main": "Social setting",
+     "p": 0.042
     },
     {
-     "name": "Weather",
-     "tier": "medium"
+     "main": "Weather",
+     "p": 0.038
     },
     {
-     "name": "Backdrop",
-     "tier": "medium"
+     "main": "Backdrop",
+     "p": 0.034
     },
     {
-     "name": "Symbolic setting",
-     "tier": "medium"
+     "main": "Symbolic setting",
+     "p": 0.03
     },
     {
-     "name": "Setting as antagonist",
-     "tier": "niche"
+     "main": "Setting as antagonist",
+     "p": 0.0024
     },
     {
-     "name": "Microcosm",
-     "tier": "niche"
+     "main": "Microcosm",
+     "p": 0.0021
     },
     {
-     "name": "Pathetic fallacy",
-     "tier": "niche"
+     "main": "Pathetic fallacy",
+     "p": 0.0018
     },
     {
-     "name": "Integral setting",
-     "tier": "niche"
+     "main": "Integral setting",
+     "p": 0.0016
     },
     {
-     "name": "Liminal space",
-     "tier": "niche"
+     "main": "Liminal space",
+     "p": 0.0014
     },
     {
-     "name": "Pastoral",
-     "tier": "niche"
+     "main": "Pastoral",
+     "p": 0.0012
     },
     {
-     "name": "Locus amoenus",
-     "tier": "niche"
+     "main": "Locus amoenus",
+     "p": 0.001
     },
     {
-     "name": "Wasteland",
-     "tier": "niche"
+     "main": "Wasteland",
+     "p": 0.0009
     },
     {
-     "name": "Regionalism",
-     "tier": "niche"
+     "main": "Regionalism",
+     "p": 0.00078
     },
     {
-     "name": "Local color",
-     "tier": "niche"
+     "main": "Local color",
+     "p": 0.00068
     },
     {
-     "name": "Chronotope",
-     "tier": "niche"
+     "main": "Chronotope",
+     "p": 0.00059
     },
     {
-     "name": "Utopia",
-     "tier": "niche"
+     "main": "Utopia",
+     "p": 0.00052
     },
     {
-     "name": "Dystopia",
-     "tier": "niche"
+     "main": "Dystopia",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -5062,112 +5062,112 @@
    "topic": "Setting",
    "answers": [
     {
-     "name": "Happy",
-     "tier": "broad"
+     "main": "Happy",
+     "p": 0.17
     },
     {
-     "name": "Sad",
-     "tier": "broad"
+     "main": "Sad",
+     "p": 0.14
     },
     {
-     "name": "Scary",
-     "tier": "broad"
+     "main": "Scary",
+     "p": 0.12
     },
     {
-     "name": "Tense",
-     "tier": "broad"
+     "main": "Tense",
+     "p": 0.11
     },
     {
-     "name": "Peaceful",
-     "tier": "broad"
+     "main": "Peaceful",
+     "p": 0.092
     },
     {
-     "name": "Gloomy",
-     "tier": "medium"
+     "main": "Gloomy",
+     "p": 0.04
     },
     {
-     "name": "Suspenseful",
-     "tier": "medium"
+     "main": "Suspenseful",
+     "p": 0.036
     },
     {
-     "name": "Joyful",
-     "tier": "medium"
+     "main": "Joyful",
+     "p": 0.032
     },
     {
-     "name": "Mysterious",
-     "tier": "medium"
+     "main": "Mysterious",
+     "p": 0.028
     },
     {
-     "name": "Romantic",
-     "tier": "medium"
+     "main": "Romantic",
+     "p": 0.025
     },
     {
-     "name": "Eerie",
-     "tier": "medium"
+     "main": "Eerie",
+     "p": 0.022
     },
     {
-     "name": "Hopeful",
-     "tier": "medium"
+     "main": "Hopeful",
+     "p": 0.02
     },
     {
-     "name": "Melancholic",
-     "tier": "niche"
+     "main": "Melancholic",
+     "p": 0.002
     },
     {
-     "name": "Ominous",
-     "tier": "niche"
+     "main": "Ominous",
+     "p": 0.0017
     },
     {
-     "name": "Foreboding",
-     "tier": "niche"
+     "main": "Foreboding",
+     "p": 0.0015
     },
     {
-     "name": "Whimsical",
-     "tier": "niche"
+     "main": "Whimsical",
+     "p": 0.0013
     },
     {
-     "name": "Desolate",
-     "tier": "niche"
+     "main": "Desolate",
+     "p": 0.0012
     },
     {
-     "name": "Nostalgic",
-     "tier": "niche"
+     "main": "Nostalgic",
+     "p": 0.001
     },
     {
-     "name": "Somber",
-     "tier": "niche"
+     "main": "Somber",
+     "p": 0.00087
     },
     {
-     "name": "Idyllic",
-     "tier": "niche"
+     "main": "Idyllic",
+     "p": 0.00076
     },
     {
-     "name": "Claustrophobic",
-     "tier": "niche"
+     "main": "Claustrophobic",
+     "p": 0.00066
     },
     {
-     "name": "Surreal",
-     "tier": "niche"
+     "main": "Surreal",
+     "p": 0.00057
     },
     {
-     "name": "Macabre",
-     "tier": "niche"
+     "main": "Macabre",
+     "p": 0.0005
     },
     {
-     "name": "Bittersweet",
-     "tier": "niche"
+     "main": "Bittersweet",
+     "p": 0.00043
     },
     {
-     "name": "Elegiac",
-     "tier": "niche"
+     "main": "Elegiac",
+     "p": 0.00038
     },
     {
-     "name": "Menacing",
-     "tier": "niche"
+     "main": "Menacing",
+     "p": 0.00033
     },
     {
-     "name": "Serene",
-     "tier": "niche"
+     "main": "Serene",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -5181,111 +5181,111 @@
    "topic": "Genre",
    "answers": [
     {
-     "name": "Romance",
-     "tier": "broad"
+     "main": "Romance",
+     "p": 0.17
     },
     {
-     "name": "Mystery",
-     "tier": "broad"
+     "main": "Mystery",
+     "p": 0.15
     },
     {
-     "name": "Science fiction",
-     "tier": "broad"
+     "main": "Science fiction",
+     "p": 0.13
     },
     {
-     "name": "Fantasy",
-     "tier": "broad"
+     "main": "Fantasy",
+     "p": 0.11
     },
     {
-     "name": "Historical fiction",
-     "tier": "broad"
+     "main": "Historical fiction",
+     "p": 0.094
     },
     {
-     "name": "Bildungsroman",
-     "tier": "medium",
+     "main": "Bildungsroman",
      "aliases": [
       "coming-of-age novel"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Epistolary novel",
-     "tier": "medium"
+     "main": "Epistolary novel",
+     "p": 0.037
     },
     {
-     "name": "Gothic novel",
-     "tier": "medium"
+     "main": "Gothic novel",
+     "p": 0.033
     },
     {
-     "name": "Dystopian novel",
-     "tier": "medium"
+     "main": "Dystopian novel",
+     "p": 0.029
     },
     {
-     "name": "Picaresque",
-     "tier": "medium"
+     "main": "Picaresque",
+     "p": 0.026
     },
     {
-     "name": "Satire",
-     "tier": "medium"
+     "main": "Satire",
+     "p": 0.023
     },
     {
-     "name": "Roman à clef",
-     "tier": "niche"
+     "main": "Roman à clef",
+     "p": 0.0021
     },
     {
-     "name": "Künstlerroman",
-     "tier": "niche"
+     "main": "Künstlerroman",
+     "p": 0.0018
     },
     {
-     "name": "Novel of manners",
-     "tier": "niche"
+     "main": "Novel of manners",
+     "p": 0.0016
     },
     {
-     "name": "Psychological novel",
-     "tier": "niche"
+     "main": "Psychological novel",
+     "p": 0.0014
     },
     {
-     "name": "Metafiction",
-     "tier": "niche"
+     "main": "Metafiction",
+     "p": 0.0012
     },
     {
-     "name": "Magical realism",
-     "tier": "niche"
+     "main": "Magical realism",
+     "p": 0.001
     },
     {
-     "name": "Allegory",
-     "tier": "niche"
+     "main": "Allegory",
+     "p": 0.00089
     },
     {
-     "name": "Novella",
-     "tier": "niche"
+     "main": "Novella",
+     "p": 0.00078
     },
     {
-     "name": "Graphic novel",
-     "tier": "niche"
+     "main": "Graphic novel",
+     "p": 0.00067
     },
     {
-     "name": "Verse novel",
-     "tier": "niche"
+     "main": "Verse novel",
+     "p": 0.00059
     },
     {
-     "name": "Social protest novel",
-     "tier": "niche"
+     "main": "Social protest novel",
+     "p": 0.00051
     },
     {
-     "name": "Campus novel",
-     "tier": "niche"
+     "main": "Campus novel",
+     "p": 0.00044
     },
     {
-     "name": "Utopian novel",
-     "tier": "niche"
+     "main": "Utopian novel",
+     "p": 0.00039
     },
     {
-     "name": "Picaresque novel",
-     "tier": "niche"
+     "main": "Picaresque novel",
+     "p": 0.00034
     },
     {
-     "name": "Philosophical novel",
-     "tier": "niche"
+     "main": "Philosophical novel",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -5299,84 +5299,84 @@
    "topic": "Literary Devices",
    "answers": [
     {
-     "name": "Animal Farm",
-     "tier": "broad"
+     "main": "Animal Farm",
+     "p": 0.23
     },
     {
-     "name": "Lord of the Flies",
-     "tier": "broad"
+     "main": "Lord of the Flies",
+     "p": 0.2
     },
     {
-     "name": "The Pilgrim's Progress",
-     "tier": "broad"
+     "main": "The Pilgrim's Progress",
+     "p": 0.17
     },
     {
-     "name": "The Allegory of the Cave",
-     "tier": "medium"
+     "main": "The Allegory of the Cave",
+     "p": 0.056
     },
     {
-     "name": "Everyman",
-     "tier": "medium"
+     "main": "Everyman",
+     "p": 0.05
     },
     {
-     "name": "The Faerie Queene",
-     "tier": "medium"
+     "main": "The Faerie Queene",
+     "p": 0.044
     },
     {
-     "name": "The Crucible",
-     "tier": "medium"
+     "main": "The Crucible",
+     "p": 0.04
     },
     {
-     "name": "The Divine Comedy",
-     "tier": "medium"
+     "main": "The Divine Comedy",
+     "p": 0.035
     },
     {
-     "name": "Young Goodman Brown",
-     "tier": "niche"
+     "main": "Young Goodman Brown",
+     "p": 0.0028
     },
     {
-     "name": "Gulliver's Travels",
-     "tier": "niche"
+     "main": "Gulliver's Travels",
+     "p": 0.0024
     },
     {
-     "name": "The Chronicles of Narnia",
-     "tier": "niche"
+     "main": "The Chronicles of Narnia",
+     "p": 0.0021
     },
     {
-     "name": "Moby-Dick",
-     "tier": "niche"
+     "main": "Moby-Dick",
+     "p": 0.0018
     },
     {
-     "name": "The Masque of the Red Death",
-     "tier": "niche"
+     "main": "The Masque of the Red Death",
+     "p": 0.0016
     },
     {
-     "name": "Watership Down",
-     "tier": "niche"
+     "main": "Watership Down",
+     "p": 0.0014
     },
     {
-     "name": "Candide",
-     "tier": "niche"
+     "main": "Candide",
+     "p": 0.0012
     },
     {
-     "name": "Piers Plowman",
-     "tier": "niche"
+     "main": "Piers Plowman",
+     "p": 0.0011
     },
     {
-     "name": "The Little Prince",
-     "tier": "niche"
+     "main": "The Little Prince",
+     "p": 0.00092
     },
     {
-     "name": "Life of Pi",
-     "tier": "niche"
+     "main": "Life of Pi",
+     "p": 0.0008
     },
     {
-     "name": "Rhinoceros",
-     "tier": "niche"
+     "main": "Rhinoceros",
+     "p": 0.0007
     },
     {
-     "name": "The Lottery",
-     "tier": "niche"
+     "main": "The Lottery",
+     "p": 0.00061
     }
    ],
    "decoys": [
@@ -5390,104 +5390,104 @@
    "topic": "Poetry",
    "answers": [
     {
-     "name": "Elegy",
-     "tier": "broad"
+     "main": "Elegy",
+     "p": 0.19
     },
     {
-     "name": "Ode",
-     "tier": "broad"
+     "main": "Ode",
+     "p": 0.17
     },
     {
-     "name": "Love poem",
-     "tier": "broad"
+     "main": "Love poem",
+     "p": 0.14
     },
     {
-     "name": "Ballad",
-     "tier": "broad"
+     "main": "Ballad",
+     "p": 0.12
     },
     {
-     "name": "Epic",
-     "tier": "medium"
+     "main": "Epic",
+     "p": 0.046
     },
     {
-     "name": "Lyric",
-     "tier": "medium"
+     "main": "Lyric",
+     "p": 0.041
     },
     {
-     "name": "Narrative poem",
-     "tier": "medium"
+     "main": "Narrative poem",
+     "p": 0.037
     },
     {
-     "name": "Pastoral",
-     "tier": "medium"
+     "main": "Pastoral",
+     "p": 0.033
     },
     {
-     "name": "Dramatic monologue",
-     "tier": "medium"
+     "main": "Dramatic monologue",
+     "p": 0.029
     },
     {
-     "name": "Aubade",
-     "tier": "medium"
+     "main": "Aubade",
+     "p": 0.026
     },
     {
-     "name": "Epithalamium",
-     "tier": "niche"
+     "main": "Epithalamium",
+     "p": 0.0023
     },
     {
-     "name": "Eclogue",
-     "tier": "niche"
+     "main": "Eclogue",
+     "p": 0.002
     },
     {
-     "name": "Georgic",
-     "tier": "niche"
+     "main": "Georgic",
+     "p": 0.0017
     },
     {
-     "name": "Panegyric",
-     "tier": "niche"
+     "main": "Panegyric",
+     "p": 0.0015
     },
     {
-     "name": "Encomium",
-     "tier": "niche"
+     "main": "Encomium",
+     "p": 0.0013
     },
     {
-     "name": "Threnody",
-     "tier": "niche"
+     "main": "Threnody",
+     "p": 0.0012
     },
     {
-     "name": "Dirge",
-     "tier": "niche"
+     "main": "Dirge",
+     "p": 0.001
     },
     {
-     "name": "Epigram",
-     "tier": "niche"
+     "main": "Epigram",
+     "p": 0.00087
     },
     {
-     "name": "Epitaph",
-     "tier": "niche"
+     "main": "Epitaph",
+     "p": 0.00076
     },
     {
-     "name": "Ars poetica",
-     "tier": "niche"
+     "main": "Ars poetica",
+     "p": 0.00066
     },
     {
-     "name": "Carpe diem poem",
-     "tier": "niche"
+     "main": "Carpe diem poem",
+     "p": 0.00057
     },
     {
-     "name": "Ekphrastic poem",
-     "tier": "niche"
+     "main": "Ekphrastic poem",
+     "p": 0.0005
     },
     {
-     "name": "Nocturne",
-     "tier": "niche"
+     "main": "Nocturne",
+     "p": 0.00043
     },
     {
-     "name": "Prothalamion",
-     "tier": "niche"
+     "main": "Prothalamion",
+     "p": 0.00038
     },
     {
-     "name": "Psalm",
-     "tier": "niche"
+     "main": "Psalm",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -5501,100 +5501,100 @@
    "topic": "World Literature",
    "answers": [
     {
-     "name": "Homer",
-     "tier": "broad"
+     "main": "Homer",
+     "p": 0.2
     },
     {
-     "name": "Sophocles",
-     "tier": "broad"
+     "main": "Sophocles",
+     "p": 0.17
     },
     {
-     "name": "Plato",
-     "tier": "broad"
+     "main": "Plato",
+     "p": 0.15
     },
     {
-     "name": "Virgil",
-     "tier": "broad"
+     "main": "Virgil",
+     "p": 0.13
     },
     {
-     "name": "Aristotle",
-     "tier": "medium"
+     "main": "Aristotle",
+     "p": 0.048
     },
     {
-     "name": "Euripides",
-     "tier": "medium"
+     "main": "Euripides",
+     "p": 0.042
     },
     {
-     "name": "Aeschylus",
-     "tier": "medium"
+     "main": "Aeschylus",
+     "p": 0.038
     },
     {
-     "name": "Ovid",
-     "tier": "medium"
+     "main": "Ovid",
+     "p": 0.034
     },
     {
-     "name": "Sappho",
-     "tier": "medium"
+     "main": "Sappho",
+     "p": 0.03
     },
     {
-     "name": "Aristophanes",
-     "tier": "niche"
+     "main": "Aristophanes",
+     "p": 0.0024
     },
     {
-     "name": "Horace",
-     "tier": "niche"
+     "main": "Horace",
+     "p": 0.0021
     },
     {
-     "name": "Catullus",
-     "tier": "niche"
+     "main": "Catullus",
+     "p": 0.0018
     },
     {
-     "name": "Hesiod",
-     "tier": "niche"
+     "main": "Hesiod",
+     "p": 0.0016
     },
     {
-     "name": "Pindar",
-     "tier": "niche"
+     "main": "Pindar",
+     "p": 0.0014
     },
     {
-     "name": "Lucretius",
-     "tier": "niche"
+     "main": "Lucretius",
+     "p": 0.0012
     },
     {
-     "name": "Seneca",
-     "tier": "niche"
+     "main": "Seneca",
+     "p": 0.001
     },
     {
-     "name": "Juvenal",
-     "tier": "niche"
+     "main": "Juvenal",
+     "p": 0.0009
     },
     {
-     "name": "Plautus",
-     "tier": "niche"
+     "main": "Plautus",
+     "p": 0.00078
     },
     {
-     "name": "Terence",
-     "tier": "niche"
+     "main": "Terence",
+     "p": 0.00068
     },
     {
-     "name": "Apuleius",
-     "tier": "niche"
+     "main": "Apuleius",
+     "p": 0.00059
     },
     {
-     "name": "Petronius",
-     "tier": "niche"
+     "main": "Petronius",
+     "p": 0.00052
     },
     {
-     "name": "Herodotus",
-     "tier": "niche"
+     "main": "Herodotus",
+     "p": 0.00045
     },
     {
-     "name": "Thucydides",
-     "tier": "niche"
+     "main": "Thucydides",
+     "p": 0.00039
     },
     {
-     "name": "Cicero",
-     "tier": "niche"
+     "main": "Cicero",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -5608,76 +5608,76 @@
    "topic": "Prose Fiction",
    "answers": [
     {
-     "name": "Call me Ishmael",
-     "tier": "broad"
+     "main": "Call me Ishmael",
+     "p": 0.2
     },
     {
-     "name": "It was the best of times, it was the worst of times",
-     "tier": "broad"
+     "main": "It was the best of times, it was the worst of times",
+     "p": 0.17
     },
     {
-     "name": "A Tale of Two Cities",
-     "tier": "broad"
+     "main": "A Tale of Two Cities",
+     "p": 0.15
     },
     {
-     "name": "Moby-Dick",
-     "tier": "broad"
+     "main": "Moby-Dick",
+     "p": 0.13
     },
     {
-     "name": "It is a truth universally acknowledged",
-     "tier": "medium"
+     "main": "It is a truth universally acknowledged",
+     "p": 0.048
     },
     {
-     "name": "Pride and Prejudice",
-     "tier": "medium"
+     "main": "Pride and Prejudice",
+     "p": 0.043
     },
     {
-     "name": "All happy families are alike",
-     "tier": "medium"
+     "main": "All happy families are alike",
+     "p": 0.038
     },
     {
-     "name": "Anna Karenina",
-     "tier": "medium"
+     "main": "Anna Karenina",
+     "p": 0.034
     },
     {
-     "name": "It was a bright cold day in April",
-     "tier": "medium"
+     "main": "It was a bright cold day in April",
+     "p": 0.03
     },
     {
-     "name": "In my younger and more vulnerable years",
-     "tier": "niche"
+     "main": "In my younger and more vulnerable years",
+     "p": 0.0024
     },
     {
-     "name": "Many years later, as he faced the firing squad",
-     "tier": "niche"
+     "main": "Many years later, as he faced the firing squad",
+     "p": 0.0021
     },
     {
-     "name": "Mrs. Dalloway said she would buy the flowers herself",
-     "tier": "niche"
+     "main": "Mrs. Dalloway said she would buy the flowers herself",
+     "p": 0.0018
     },
     {
-     "name": "Stately, plump Buck Mulligan",
-     "tier": "niche"
+     "main": "Stately, plump Buck Mulligan",
+     "p": 0.0016
     },
     {
-     "name": "124 was spiteful",
-     "tier": "niche"
+     "main": "124 was spiteful",
+     "p": 0.0014
     },
     {
-     "name": "Happy families are all alike",
-     "tier": "niche"
+     "main": "Happy families are all alike",
+     "p": 0.0012
     },
     {
-     "name": "Last night I dreamt I went to Manderley again",
-     "tier": "niche"
+     "main": "Last night I dreamt I went to Manderley again",
+     "p": 0.001
     },
     {
-     "name": "Lolita, light of my life",
-     "tier": "niche"
+     "main": "Lolita, light of my life",
+     "p": 0.0009
     },
     {
-     "name": "Ships at a distance have every man's wish on board",
-     "tier": "niche"
+     "main": "Ships at a distance have every man's wish on board",
+     "p": 0.00078
     }
    ],
    "decoys": [
@@ -5691,113 +5691,113 @@
    "topic": "Literary History",
    "answers": [
     {
-     "name": "Jane Austen",
-     "tier": "broad"
+     "main": "Jane Austen",
+     "p": 0.19
     },
     {
-     "name": "Mary Shelley",
-     "tier": "broad"
+     "main": "Mary Shelley",
+     "p": 0.17
     },
     {
-     "name": "Virginia Woolf",
-     "tier": "broad"
+     "main": "Virginia Woolf",
+     "p": 0.14
     },
     {
-     "name": "Louisa May Alcott",
-     "tier": "broad"
+     "main": "Louisa May Alcott",
+     "p": 0.12
     },
     {
-     "name": "Charlotte Brontë",
-     "tier": "medium"
+     "main": "Charlotte Brontë",
+     "p": 0.046
     },
     {
-     "name": "Emily Brontë",
-     "tier": "medium"
+     "main": "Emily Brontë",
+     "p": 0.041
     },
     {
-     "name": "George Eliot",
-     "tier": "medium"
+     "main": "George Eliot",
+     "p": 0.037
     },
     {
-     "name": "Edith Wharton",
-     "tier": "medium"
+     "main": "Edith Wharton",
+     "p": 0.033
     },
     {
-     "name": "Zora Neale Hurston",
-     "tier": "medium"
+     "main": "Zora Neale Hurston",
+     "p": 0.029
     },
     {
-     "name": "Willa Cather",
-     "tier": "medium"
+     "main": "Willa Cather",
+     "p": 0.026
     },
     {
-     "name": "Anne Brontë",
-     "tier": "niche",
+     "main": "Anne Brontë",
      "aliases": [
       "Anne Bronte"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Elizabeth Gaskell",
-     "tier": "niche",
+     "main": "Elizabeth Gaskell",
      "aliases": [
       "Gaskell"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Kate Chopin",
-     "tier": "niche"
+     "main": "Kate Chopin",
+     "p": 0.0017
     },
     {
-     "name": "Frances Burney",
-     "tier": "niche",
+     "main": "Frances Burney",
      "aliases": [
       "Fanny Burney"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Mary Wollstonecraft",
-     "tier": "niche"
+     "main": "Mary Wollstonecraft",
+     "p": 0.0013
     },
     {
-     "name": "Nella Larsen",
-     "tier": "niche"
+     "main": "Nella Larsen",
+     "p": 0.0012
     },
     {
-     "name": "Jean Rhys",
-     "tier": "niche"
+     "main": "Jean Rhys",
+     "p": 0.001
     },
     {
-     "name": "Daphne du Maurier",
-     "tier": "niche"
+     "main": "Daphne du Maurier",
+     "p": 0.00087
     },
     {
-     "name": "Pearl S. Buck",
-     "tier": "niche"
+     "main": "Pearl S. Buck",
+     "p": 0.00076
     },
     {
-     "name": "Margaret Mitchell",
-     "tier": "niche"
+     "main": "Margaret Mitchell",
+     "p": 0.00066
     },
     {
-     "name": "Ann Radcliffe",
-     "tier": "niche"
+     "main": "Ann Radcliffe",
+     "p": 0.00057
     },
     {
-     "name": "Gertrude Stein",
-     "tier": "niche"
+     "main": "Gertrude Stein",
+     "p": 0.0005
     },
     {
-     "name": "Murasaki Shikibu",
-     "tier": "niche"
+     "main": "Murasaki Shikibu",
+     "p": 0.00043
     },
     {
-     "name": "Carson McCullers",
-     "tier": "niche"
+     "main": "Carson McCullers",
+     "p": 0.00038
     },
     {
-     "name": "Djuna Barnes",
-     "tier": "niche"
+     "main": "Djuna Barnes",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -5811,89 +5811,89 @@
    "topic": "Literary History",
    "answers": [
     {
-     "name": "Pulitzer Prize",
-     "tier": "broad",
+     "main": "Pulitzer Prize",
      "aliases": [
       "Pulitzer"
-     ]
+     ],
+     "p": 0.24
     },
     {
-     "name": "Nobel Prize in Literature",
-     "tier": "broad",
+     "main": "Nobel Prize in Literature",
      "aliases": [
       "Nobel Prize"
-     ]
+     ],
+     "p": 0.21
     },
     {
-     "name": "National Book Award",
-     "tier": "broad"
+     "main": "National Book Award",
+     "p": 0.18
     },
     {
-     "name": "Booker Prize",
-     "tier": "medium",
+     "main": "Booker Prize",
      "aliases": [
       "Man Booker"
-     ]
+     ],
+     "p": 0.058
     },
     {
-     "name": "Newbery Medal",
-     "tier": "medium"
+     "main": "Newbery Medal",
+     "p": 0.052
     },
     {
-     "name": "Hugo Award",
-     "tier": "medium"
+     "main": "Hugo Award",
+     "p": 0.046
     },
     {
-     "name": "Caldecott Medal",
-     "tier": "medium"
+     "main": "Caldecott Medal",
+     "p": 0.041
     },
     {
-     "name": "Nebula Award",
-     "tier": "niche"
+     "main": "Nebula Award",
+     "p": 0.0029
     },
     {
-     "name": "PEN/Faulkner Award",
-     "tier": "niche"
+     "main": "PEN/Faulkner Award",
+     "p": 0.0025
     },
     {
-     "name": "Edgar Award",
-     "tier": "niche"
+     "main": "Edgar Award",
+     "p": 0.0022
     },
     {
-     "name": "Costa Book Award",
-     "tier": "niche"
+     "main": "Costa Book Award",
+     "p": 0.0019
     },
     {
-     "name": "Women's Prize for Fiction",
-     "tier": "niche"
+     "main": "Women's Prize for Fiction",
+     "p": 0.0017
     },
     {
-     "name": "International Booker Prize",
-     "tier": "niche"
+     "main": "International Booker Prize",
+     "p": 0.0015
     },
     {
-     "name": "Prix Goncourt",
-     "tier": "niche"
+     "main": "Prix Goncourt",
+     "p": 0.0013
     },
     {
-     "name": "Cervantes Prize",
-     "tier": "niche"
+     "main": "Cervantes Prize",
+     "p": 0.0011
     },
     {
-     "name": "National Book Critics Circle Award",
-     "tier": "niche"
+     "main": "National Book Critics Circle Award",
+     "p": 0.00096
     },
     {
-     "name": "Printz Award",
-     "tier": "niche"
+     "main": "Printz Award",
+     "p": 0.00084
     },
     {
-     "name": "Coretta Scott King Award",
-     "tier": "niche"
+     "main": "Coretta Scott King Award",
+     "p": 0.00073
     },
     {
-     "name": "Bollingen Prize",
-     "tier": "niche"
+     "main": "Bollingen Prize",
+     "p": 0.00063
     }
    ],
    "decoys": [
@@ -5907,104 +5907,104 @@
    "topic": "Analysis",
    "answers": [
     {
-     "name": "Annotation",
-     "tier": "broad"
+     "main": "Annotation",
+     "p": 0.17
     },
     {
-     "name": "Diction",
-     "tier": "broad"
+     "main": "Diction",
+     "p": 0.15
     },
     {
-     "name": "Imagery",
-     "tier": "broad"
+     "main": "Imagery",
+     "p": 0.13
     },
     {
-     "name": "Tone",
-     "tier": "broad"
+     "main": "Tone",
+     "p": 0.11
     },
     {
-     "name": "Syntax",
-     "tier": "broad"
+     "main": "Syntax",
+     "p": 0.094
     },
     {
-     "name": "Figurative language",
-     "tier": "medium"
+     "main": "Figurative language",
+     "p": 0.041
     },
     {
-     "name": "Point of view",
-     "tier": "medium"
+     "main": "Point of view",
+     "p": 0.037
     },
     {
-     "name": "Shifts",
-     "tier": "medium"
+     "main": "Shifts",
+     "p": 0.033
     },
     {
-     "name": "Detail",
-     "tier": "medium"
+     "main": "Detail",
+     "p": 0.029
     },
     {
-     "name": "Selection of detail",
-     "tier": "medium"
+     "main": "Selection of detail",
+     "p": 0.026
     },
     {
-     "name": "Structure",
-     "tier": "medium"
+     "main": "Structure",
+     "p": 0.023
     },
     {
-     "name": "Juxtaposition",
-     "tier": "niche"
+     "main": "Juxtaposition",
+     "p": 0.0021
     },
     {
-     "name": "Contrast",
-     "tier": "niche"
+     "main": "Contrast",
+     "p": 0.0018
     },
     {
-     "name": "Motif tracking",
-     "tier": "niche"
+     "main": "Motif tracking",
+     "p": 0.0016
     },
     {
-     "name": "Ambiguity",
-     "tier": "niche"
+     "main": "Ambiguity",
+     "p": 0.0014
     },
     {
-     "name": "Connotation",
-     "tier": "niche"
+     "main": "Connotation",
+     "p": 0.0012
     },
     {
-     "name": "Word choice",
-     "tier": "niche"
+     "main": "Word choice",
+     "p": 0.001
     },
     {
-     "name": "Sentence length",
-     "tier": "niche"
+     "main": "Sentence length",
+     "p": 0.00089
     },
     {
-     "name": "Pacing",
-     "tier": "niche"
+     "main": "Pacing",
+     "p": 0.00078
     },
     {
-     "name": "Repetition",
-     "tier": "niche"
+     "main": "Repetition",
+     "p": 0.00068
     },
     {
-     "name": "Punctuation",
-     "tier": "niche"
+     "main": "Punctuation",
+     "p": 0.00059
     },
     {
-     "name": "Narrative distance",
-     "tier": "niche"
+     "main": "Narrative distance",
+     "p": 0.00051
     },
     {
-     "name": "Characterization methods",
-     "tier": "niche"
+     "main": "Characterization methods",
+     "p": 0.00044
     },
     {
-     "name": "Paraphrase",
-     "tier": "niche"
+     "main": "Paraphrase",
+     "p": 0.00039
     },
     {
-     "name": "Scansion",
-     "tier": "niche"
+     "main": "Scansion",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -6018,84 +6018,84 @@
    "topic": "Character",
    "answers": [
     {
-     "name": "Dialogue",
-     "tier": "broad"
+     "main": "Dialogue",
+     "p": 0.2
     },
     {
-     "name": "Actions",
-     "tier": "broad"
+     "main": "Actions",
+     "p": 0.17
     },
     {
-     "name": "Appearance",
-     "tier": "broad"
+     "main": "Appearance",
+     "p": 0.15
     },
     {
-     "name": "Thoughts",
-     "tier": "broad"
+     "main": "Thoughts",
+     "p": 0.13
     },
     {
-     "name": "Direct characterization",
-     "tier": "medium"
+     "main": "Direct characterization",
+     "p": 0.048
     },
     {
-     "name": "Indirect characterization",
-     "tier": "medium"
+     "main": "Indirect characterization",
+     "p": 0.043
     },
     {
-     "name": "Other characters' reactions",
-     "tier": "medium"
+     "main": "Other characters' reactions",
+     "p": 0.038
     },
     {
-     "name": "Speech",
-     "tier": "medium"
+     "main": "Speech",
+     "p": 0.034
     },
     {
-     "name": "STEAL",
-     "tier": "medium"
+     "main": "STEAL",
+     "p": 0.03
     },
     {
-     "name": "Name symbolism",
-     "tier": "niche"
+     "main": "Name symbolism",
+     "p": 0.0024
     },
     {
-     "name": "Foil comparison",
-     "tier": "niche"
+     "main": "Foil comparison",
+     "p": 0.0021
     },
     {
-     "name": "Setting association",
-     "tier": "niche"
+     "main": "Setting association",
+     "p": 0.0018
     },
     {
-     "name": "Interior monologue",
-     "tier": "niche"
+     "main": "Interior monologue",
+     "p": 0.0016
     },
     {
-     "name": "Free indirect discourse",
-     "tier": "niche"
+     "main": "Free indirect discourse",
+     "p": 0.0014
     },
     {
-     "name": "Effect on others",
-     "tier": "niche"
+     "main": "Effect on others",
+     "p": 0.0012
     },
     {
-     "name": "Backstory",
-     "tier": "niche"
+     "main": "Backstory",
+     "p": 0.001
     },
     {
-     "name": "Epithet",
-     "tier": "niche"
+     "main": "Epithet",
+     "p": 0.0009
     },
     {
-     "name": "Gesture",
-     "tier": "niche"
+     "main": "Gesture",
+     "p": 0.00078
     },
     {
-     "name": "Dramatic irony",
-     "tier": "niche"
+     "main": "Dramatic irony",
+     "p": 0.00068
     },
     {
-     "name": "Unreliable self-description",
-     "tier": "niche"
+     "main": "Unreliable self-description",
+     "p": 0.00059
     }
    ],
    "decoys": [
@@ -6109,112 +6109,112 @@
    "topic": "Setting",
    "answers": [
     {
-     "name": "Hogwarts",
-     "tier": "broad"
+     "main": "Hogwarts",
+     "p": 0.17
     },
     {
-     "name": "Narnia",
-     "tier": "broad"
+     "main": "Narnia",
+     "p": 0.14
     },
     {
-     "name": "Middle-earth",
-     "tier": "broad"
+     "main": "Middle-earth",
+     "p": 0.12
     },
     {
-     "name": "Maycomb",
-     "tier": "broad"
+     "main": "Maycomb",
+     "p": 0.11
     },
     {
-     "name": "West Egg",
-     "tier": "broad"
+     "main": "West Egg",
+     "p": 0.092
     },
     {
-     "name": "Wonderland",
-     "tier": "medium"
+     "main": "Wonderland",
+     "p": 0.04
     },
     {
-     "name": "Neverland",
-     "tier": "medium"
+     "main": "Neverland",
+     "p": 0.036
     },
     {
-     "name": "Oz",
-     "tier": "medium"
+     "main": "Oz",
+     "p": 0.032
     },
     {
-     "name": "Panem",
-     "tier": "medium"
+     "main": "Panem",
+     "p": 0.028
     },
     {
-     "name": "Yoknapatawpha County",
-     "tier": "medium"
+     "main": "Yoknapatawpha County",
+     "p": 0.025
     },
     {
-     "name": "Thornfield Hall",
-     "tier": "medium"
+     "main": "Thornfield Hall",
+     "p": 0.022
     },
     {
-     "name": "Wuthering Heights",
-     "tier": "medium"
+     "main": "Wuthering Heights",
+     "p": 0.02
     },
     {
-     "name": "Macondo",
-     "tier": "niche"
+     "main": "Macondo",
+     "p": 0.002
     },
     {
-     "name": "Pemberley",
-     "tier": "niche"
+     "main": "Pemberley",
+     "p": 0.0017
     },
     {
-     "name": "Manderley",
-     "tier": "niche"
+     "main": "Manderley",
+     "p": 0.0015
     },
     {
-     "name": "Airstrip One",
-     "tier": "niche"
+     "main": "Airstrip One",
+     "p": 0.0013
     },
     {
-     "name": "Lilliput",
-     "tier": "niche"
+     "main": "Lilliput",
+     "p": 0.0012
     },
     {
-     "name": "Brobdingnag",
-     "tier": "niche"
+     "main": "Brobdingnag",
+     "p": 0.001
     },
     {
-     "name": "Satis House",
-     "tier": "niche"
+     "main": "Satis House",
+     "p": 0.00087
     },
     {
-     "name": "Toad Hall",
-     "tier": "niche"
+     "main": "Toad Hall",
+     "p": 0.00076
     },
     {
-     "name": "Gormenghast",
-     "tier": "niche"
+     "main": "Gormenghast",
+     "p": 0.00066
     },
     {
-     "name": "Earthsea",
-     "tier": "niche"
+     "main": "Earthsea",
+     "p": 0.00057
     },
     {
-     "name": "Winesburg, Ohio",
-     "tier": "niche"
+     "main": "Winesburg, Ohio",
+     "p": 0.0005
     },
     {
-     "name": "Sweet Home",
-     "tier": "niche"
+     "main": "Sweet Home",
+     "p": 0.00043
     },
     {
-     "name": "Eatonville",
-     "tier": "niche"
+     "main": "Eatonville",
+     "p": 0.00038
     },
     {
-     "name": "Barsetshire",
-     "tier": "niche"
+     "main": "Barsetshire",
+     "p": 0.00033
     },
     {
-     "name": "Elsinore",
-     "tier": "niche"
+     "main": "Elsinore",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -6228,100 +6228,100 @@
    "topic": "Structure",
    "answers": [
     {
-     "name": "Chapter",
-     "tier": "broad"
+     "main": "Chapter",
+     "p": 0.17
     },
     {
-     "name": "Prologue",
-     "tier": "broad"
+     "main": "Prologue",
+     "p": 0.15
     },
     {
-     "name": "Epilogue",
-     "tier": "broad"
+     "main": "Epilogue",
+     "p": 0.13
     },
     {
-     "name": "Preface",
-     "tier": "broad"
+     "main": "Preface",
+     "p": 0.11
     },
     {
-     "name": "Stanza",
-     "tier": "broad"
+     "main": "Stanza",
+     "p": 0.094
     },
     {
-     "name": "Canto",
-     "tier": "medium"
+     "main": "Canto",
+     "p": 0.041
     },
     {
-     "name": "Book",
-     "tier": "medium"
+     "main": "Book",
+     "p": 0.037
     },
     {
-     "name": "Part",
-     "tier": "medium"
+     "main": "Part",
+     "p": 0.033
     },
     {
-     "name": "Act",
-     "tier": "medium"
+     "main": "Act",
+     "p": 0.029
     },
     {
-     "name": "Interlude",
-     "tier": "medium"
+     "main": "Interlude",
+     "p": 0.026
     },
     {
-     "name": "Afterword",
-     "tier": "medium"
+     "main": "Afterword",
+     "p": 0.023
     },
     {
-     "name": "Frontispiece",
-     "tier": "niche"
+     "main": "Frontispiece",
+     "p": 0.0021
     },
     {
-     "name": "Epigraph",
-     "tier": "niche"
+     "main": "Epigraph",
+     "p": 0.0018
     },
     {
-     "name": "Dedication",
-     "tier": "niche"
+     "main": "Dedication",
+     "p": 0.0016
     },
     {
-     "name": "Foreword",
-     "tier": "niche"
+     "main": "Foreword",
+     "p": 0.0014
     },
     {
-     "name": "Appendix",
-     "tier": "niche"
+     "main": "Appendix",
+     "p": 0.0012
     },
     {
-     "name": "Frame story",
-     "tier": "niche"
+     "main": "Frame story",
+     "p": 0.001
     },
     {
-     "name": "Coda",
-     "tier": "niche"
+     "main": "Coda",
+     "p": 0.00089
     },
     {
-     "name": "Envoi",
-     "tier": "niche"
+     "main": "Envoi",
+     "p": 0.00078
     },
     {
-     "name": "Proem",
-     "tier": "niche"
+     "main": "Proem",
+     "p": 0.00068
     },
     {
-     "name": "Volta",
-     "tier": "niche"
+     "main": "Volta",
+     "p": 0.00059
     },
     {
-     "name": "Refrain",
-     "tier": "niche"
+     "main": "Refrain",
+     "p": 0.00051
     },
     {
-     "name": "Section break",
-     "tier": "niche"
+     "main": "Section break",
+     "p": 0.00044
     },
     {
-     "name": "Postscript",
-     "tier": "niche"
+     "main": "Postscript",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -6335,104 +6335,104 @@
    "topic": "World Literature",
    "answers": [
     {
-     "name": "Cinderella",
-     "tier": "broad"
+     "main": "Cinderella",
+     "p": 0.17
     },
     {
-     "name": "Snow White",
-     "tier": "broad"
+     "main": "Snow White",
+     "p": 0.15
     },
     {
-     "name": "Little Red Riding Hood",
-     "tier": "broad"
+     "main": "Little Red Riding Hood",
+     "p": 0.13
     },
     {
-     "name": "The Tortoise and the Hare",
-     "tier": "broad"
+     "main": "The Tortoise and the Hare",
+     "p": 0.11
     },
     {
-     "name": "Hansel and Gretel",
-     "tier": "broad"
+     "main": "Hansel and Gretel",
+     "p": 0.094
     },
     {
-     "name": "The Boy Who Cried Wolf",
-     "tier": "medium"
+     "main": "The Boy Who Cried Wolf",
+     "p": 0.041
     },
     {
-     "name": "Rumpelstiltskin",
-     "tier": "medium"
+     "main": "Rumpelstiltskin",
+     "p": 0.037
     },
     {
-     "name": "Jack and the Beanstalk",
-     "tier": "medium"
+     "main": "Jack and the Beanstalk",
+     "p": 0.033
     },
     {
-     "name": "Rapunzel",
-     "tier": "medium"
+     "main": "Rapunzel",
+     "p": 0.029
     },
     {
-     "name": "Sleeping Beauty",
-     "tier": "medium"
+     "main": "Sleeping Beauty",
+     "p": 0.026
     },
     {
-     "name": "The Ugly Duckling",
-     "tier": "medium"
+     "main": "The Ugly Duckling",
+     "p": 0.023
     },
     {
-     "name": "The Little Mermaid",
-     "tier": "niche"
+     "main": "The Little Mermaid",
+     "p": 0.0021
     },
     {
-     "name": "The Snow Queen",
-     "tier": "niche"
+     "main": "The Snow Queen",
+     "p": 0.0018
     },
     {
-     "name": "The Emperor's New Clothes",
-     "tier": "niche"
+     "main": "The Emperor's New Clothes",
+     "p": 0.0016
     },
     {
-     "name": "Bluebeard",
-     "tier": "niche"
+     "main": "Bluebeard",
+     "p": 0.0014
     },
     {
-     "name": "The Pied Piper of Hamelin",
-     "tier": "niche"
+     "main": "The Pied Piper of Hamelin",
+     "p": 0.0012
     },
     {
-     "name": "Anansi",
-     "tier": "niche"
+     "main": "Anansi",
+     "p": 0.001
     },
     {
-     "name": "Br'er Rabbit",
-     "tier": "niche"
+     "main": "Br'er Rabbit",
+     "p": 0.00089
     },
     {
-     "name": "The Fox and the Grapes",
-     "tier": "niche"
+     "main": "The Fox and the Grapes",
+     "p": 0.00078
     },
     {
-     "name": "The Ant and the Grasshopper",
-     "tier": "niche"
+     "main": "The Ant and the Grasshopper",
+     "p": 0.00068
     },
     {
-     "name": "Puss in Boots",
-     "tier": "niche"
+     "main": "Puss in Boots",
+     "p": 0.00059
     },
     {
-     "name": "The Twelve Dancing Princesses",
-     "tier": "niche"
+     "main": "The Twelve Dancing Princesses",
+     "p": 0.00051
     },
     {
-     "name": "Beauty and the Beast",
-     "tier": "niche"
+     "main": "Beauty and the Beast",
+     "p": 0.00044
     },
     {
-     "name": "The Frog Prince",
-     "tier": "niche"
+     "main": "The Frog Prince",
+     "p": 0.00039
     },
     {
-     "name": "Baba Yaga",
-     "tier": "niche"
+     "main": "Baba Yaga",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -6446,96 +6446,96 @@
    "topic": "Genre",
    "answers": [
     {
-     "name": "Sherlock Holmes",
-     "tier": "broad"
+     "main": "Sherlock Holmes",
+     "p": 0.2
     },
     {
-     "name": "Agatha Christie",
-     "tier": "broad"
+     "main": "Agatha Christie",
+     "p": 0.17
     },
     {
-     "name": "Hercule Poirot",
-     "tier": "broad"
+     "main": "Hercule Poirot",
+     "p": 0.15
     },
     {
-     "name": "Nancy Drew",
-     "tier": "broad"
+     "main": "Nancy Drew",
+     "p": 0.13
     },
     {
-     "name": "Miss Marple",
-     "tier": "medium"
+     "main": "Miss Marple",
+     "p": 0.048
     },
     {
-     "name": "Arthur Conan Doyle",
-     "tier": "medium"
+     "main": "Arthur Conan Doyle",
+     "p": 0.042
     },
     {
-     "name": "Edgar Allan Poe",
-     "tier": "medium"
+     "main": "Edgar Allan Poe",
+     "p": 0.038
     },
     {
-     "name": "Sam Spade",
-     "tier": "medium"
+     "main": "Sam Spade",
+     "p": 0.034
     },
     {
-     "name": "Philip Marlowe",
-     "tier": "medium"
+     "main": "Philip Marlowe",
+     "p": 0.03
     },
     {
-     "name": "C. Auguste Dupin",
-     "tier": "niche"
+     "main": "C. Auguste Dupin",
+     "p": 0.0024
     },
     {
-     "name": "Dashiell Hammett",
-     "tier": "niche"
+     "main": "Dashiell Hammett",
+     "p": 0.0021
     },
     {
-     "name": "Raymond Chandler",
-     "tier": "niche"
+     "main": "Raymond Chandler",
+     "p": 0.0018
     },
     {
-     "name": "Dorothy L. Sayers",
-     "tier": "niche"
+     "main": "Dorothy L. Sayers",
+     "p": 0.0016
     },
     {
-     "name": "Lord Peter Wimsey",
-     "tier": "niche"
+     "main": "Lord Peter Wimsey",
+     "p": 0.0014
     },
     {
-     "name": "Father Brown",
-     "tier": "niche"
+     "main": "Father Brown",
+     "p": 0.0012
     },
     {
-     "name": "G.K. Chesterton",
-     "tier": "niche"
+     "main": "G.K. Chesterton",
+     "p": 0.001
     },
     {
-     "name": "Nero Wolfe",
-     "tier": "niche"
+     "main": "Nero Wolfe",
+     "p": 0.0009
     },
     {
-     "name": "Lisbeth Salander",
-     "tier": "niche"
+     "main": "Lisbeth Salander",
+     "p": 0.00078
     },
     {
-     "name": "Easy Rawlins",
-     "tier": "niche"
+     "main": "Easy Rawlins",
+     "p": 0.00068
     },
     {
-     "name": "Walter Mosley",
-     "tier": "niche"
+     "main": "Walter Mosley",
+     "p": 0.00059
     },
     {
-     "name": "Precious Ramotswe",
-     "tier": "niche"
+     "main": "Precious Ramotswe",
+     "p": 0.00052
     },
     {
-     "name": "Kinsey Millhone",
-     "tier": "niche"
+     "main": "Kinsey Millhone",
+     "p": 0.00045
     },
     {
-     "name": "Tana French",
-     "tier": "niche"
+     "main": "Tana French",
+     "p": 0.00039
     }
    ],
    "decoys": [

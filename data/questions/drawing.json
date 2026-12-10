@@ -6,64 +6,64 @@
    "topic": "Elements and Principles",
    "answers": [
     {
-     "name": "Line",
-     "tier": "broad"
+     "main": "Line",
+     "p": 0.2
     },
     {
-     "name": "Shape",
-     "tier": "broad"
+     "main": "Shape",
+     "p": 0.17
     },
     {
-     "name": "Color",
-     "tier": "broad"
+     "main": "Color",
+     "p": 0.15
     },
     {
-     "name": "Texture",
-     "tier": "broad"
+     "main": "Texture",
+     "p": 0.13
     },
     {
-     "name": "Space",
-     "tier": "broad"
+     "main": "Space",
+     "p": 0.11
     },
     {
-     "name": "Form",
-     "tier": "medium"
+     "main": "Form",
+     "p": 0.047
     },
     {
-     "name": "Value",
-     "tier": "medium"
+     "main": "Value",
+     "p": 0.042
     },
     {
-     "name": "Light",
-     "tier": "niche"
+     "main": "Light",
+     "p": 0.0024
     },
     {
-     "name": "Tone",
-     "tier": "niche"
+     "main": "Tone",
+     "p": 0.0021
     },
     {
-     "name": "Hue",
-     "tier": "niche"
+     "main": "Hue",
+     "p": 0.0018
     },
     {
-     "name": "Mass",
-     "tier": "niche"
+     "main": "Mass",
+     "p": 0.0016
     },
     {
-     "name": "Volume",
-     "tier": "niche"
+     "main": "Volume",
+     "p": 0.0014
     },
     {
-     "name": "Time and motion",
-     "tier": "niche"
+     "main": "Time and motion",
+     "p": 0.0012
     },
     {
-     "name": "Pattern",
-     "tier": "niche"
+     "main": "Pattern",
+     "p": 0.001
     },
     {
-     "name": "Point",
-     "tier": "niche"
+     "main": "Point",
+     "p": 0.0009
     }
    ],
    "decoys": [
@@ -77,111 +77,111 @@
    "topic": "Elements and Principles",
    "answers": [
     {
-     "name": "Balance",
-     "tier": "broad"
+     "main": "Balance",
+     "p": 0.17
     },
     {
-     "name": "Contrast",
-     "tier": "broad"
+     "main": "Contrast",
+     "p": 0.14
     },
     {
-     "name": "Emphasis",
-     "tier": "broad"
+     "main": "Emphasis",
+     "p": 0.12
     },
     {
-     "name": "Unity",
-     "tier": "broad"
+     "main": "Unity",
+     "p": 0.11
     },
     {
-     "name": "Pattern",
-     "tier": "broad"
+     "main": "Pattern",
+     "p": 0.092
     },
     {
-     "name": "Movement",
-     "tier": "medium"
+     "main": "Movement",
+     "p": 0.04
     },
     {
-     "name": "Rhythm",
-     "tier": "medium"
+     "main": "Rhythm",
+     "p": 0.036
     },
     {
-     "name": "Proportion",
-     "tier": "medium"
+     "main": "Proportion",
+     "p": 0.032
     },
     {
-     "name": "Scale",
-     "tier": "medium"
+     "main": "Scale",
+     "p": 0.028
     },
     {
-     "name": "Variety",
-     "tier": "medium"
+     "main": "Variety",
+     "p": 0.025
     },
     {
-     "name": "Harmony",
-     "tier": "medium"
+     "main": "Harmony",
+     "p": 0.022
     },
     {
-     "name": "Repetition",
-     "tier": "medium"
+     "main": "Repetition",
+     "p": 0.02
     },
     {
-     "name": "Hierarchy",
-     "tier": "niche"
+     "main": "Hierarchy",
+     "p": 0.002
     },
     {
-     "name": "Focal point",
-     "tier": "niche"
+     "main": "Focal point",
+     "p": 0.0017
     },
     {
-     "name": "Alignment",
-     "tier": "niche"
+     "main": "Alignment",
+     "p": 0.0015
     },
     {
-     "name": "Proximity",
-     "tier": "niche"
+     "main": "Proximity",
+     "p": 0.0013
     },
     {
-     "name": "White space",
-     "tier": "niche",
+     "main": "White space",
      "aliases": [
       "negative space"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Gradation",
-     "tier": "niche"
+     "main": "Gradation",
+     "p": 0.001
     },
     {
-     "name": "Dominance",
-     "tier": "niche"
+     "main": "Dominance",
+     "p": 0.00087
     },
     {
-     "name": "Subordination",
-     "tier": "niche"
+     "main": "Subordination",
+     "p": 0.00076
     },
     {
-     "name": "Economy",
-     "tier": "niche"
+     "main": "Economy",
+     "p": 0.00066
     },
     {
-     "name": "Symmetry",
-     "tier": "niche"
+     "main": "Symmetry",
+     "p": 0.00057
     },
     {
-     "name": "Asymmetry",
-     "tier": "niche"
+     "main": "Asymmetry",
+     "p": 0.0005
     },
     {
-     "name": "Radial balance",
-     "tier": "niche"
+     "main": "Radial balance",
+     "p": 0.00043
     },
     {
-     "name": "Golden ratio",
-     "tier": "niche"
+     "main": "Golden ratio",
+     "p": 0.00038
     },
     {
-     "name": "Rule of thirds",
-     "tier": "niche"
+     "main": "Rule of thirds",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -195,139 +195,139 @@
    "topic": "Tools and Materials",
    "answers": [
     {
-     "name": "Pencil",
-     "tier": "broad"
+     "main": "Pencil",
+     "p": 0.15
     },
     {
-     "name": "Eraser",
-     "tier": "broad"
+     "main": "Eraser",
+     "p": 0.13
     },
     {
-     "name": "Charcoal",
-     "tier": "broad"
+     "main": "Charcoal",
+     "p": 0.11
     },
     {
-     "name": "Paper",
-     "tier": "broad"
+     "main": "Paper",
+     "p": 0.097
     },
     {
-     "name": "Pen",
-     "tier": "broad"
+     "main": "Pen",
+     "p": 0.084
     },
     {
-     "name": "Marker",
-     "tier": "broad"
+     "main": "Marker",
+     "p": 0.072
     },
     {
-     "name": "Graphite",
-     "tier": "medium"
+     "main": "Graphite",
+     "p": 0.037
     },
     {
-     "name": "Colored pencils",
-     "tier": "medium"
+     "main": "Colored pencils",
+     "p": 0.033
     },
     {
-     "name": "Pastels",
-     "tier": "medium"
+     "main": "Pastels",
+     "p": 0.029
     },
     {
-     "name": "Sketchbook",
-     "tier": "medium"
+     "main": "Sketchbook",
+     "p": 0.026
     },
     {
-     "name": "Ink",
-     "tier": "medium"
+     "main": "Ink",
+     "p": 0.023
     },
     {
-     "name": "Crayon",
-     "tier": "medium"
+     "main": "Crayon",
+     "p": 0.021
     },
     {
-     "name": "Sharpener",
-     "tier": "medium"
+     "main": "Sharpener",
+     "p": 0.018
     },
     {
-     "name": "Kneaded eraser",
-     "tier": "niche"
+     "main": "Kneaded eraser",
+     "p": 0.0018
     },
     {
-     "name": "Blending stump",
-     "tier": "niche",
+     "main": "Blending stump",
      "aliases": [
       "tortillon"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Conté crayon",
-     "tier": "niche"
+     "main": "Conté crayon",
+     "p": 0.0014
     },
     {
-     "name": "Oil pastels",
-     "tier": "niche"
+     "main": "Oil pastels",
+     "p": 0.0012
     },
     {
-     "name": "Chalk pastels",
-     "tier": "niche"
+     "main": "Chalk pastels",
+     "p": 0.0011
     },
     {
-     "name": "Vine charcoal",
-     "tier": "niche"
+     "main": "Vine charcoal",
+     "p": 0.00091
     },
     {
-     "name": "Compressed charcoal",
-     "tier": "niche"
+     "main": "Compressed charcoal",
+     "p": 0.0008
     },
     {
-     "name": "Fixative",
-     "tier": "niche"
+     "main": "Fixative",
+     "p": 0.00069
     },
     {
-     "name": "Drawing board",
-     "tier": "niche"
+     "main": "Drawing board",
+     "p": 0.0006
     },
     {
-     "name": "Easel",
-     "tier": "niche"
+     "main": "Easel",
+     "p": 0.00052
     },
     {
-     "name": "Ruler",
-     "tier": "niche"
+     "main": "Ruler",
+     "p": 0.00046
     },
     {
-     "name": "T-square",
-     "tier": "niche"
+     "main": "T-square",
+     "p": 0.0004
     },
     {
-     "name": "Compass",
-     "tier": "niche"
+     "main": "Compass",
+     "p": 0.00035
     },
     {
-     "name": "Brush pen",
-     "tier": "niche"
+     "main": "Brush pen",
+     "p": 0.0003
     },
     {
-     "name": "Fineliner",
-     "tier": "niche"
+     "main": "Fineliner",
+     "p": 0.00026
     },
     {
-     "name": "Dip pen",
-     "tier": "niche"
+     "main": "Dip pen",
+     "p": 0.00023
     },
     {
-     "name": "Silverpoint",
-     "tier": "niche"
+     "main": "Silverpoint",
+     "p": 0.0002
     },
     {
-     "name": "Bristol board",
-     "tier": "niche"
+     "main": "Bristol board",
+     "p": 0.00017
     },
     {
-     "name": "Toned paper",
-     "tier": "niche"
+     "main": "Toned paper",
+     "p": 0.00015
     },
     {
-     "name": "Light box",
-     "tier": "niche"
+     "main": "Light box",
+     "p": 0.00013
     }
    ],
    "decoys": [
@@ -341,100 +341,100 @@
    "topic": "Tools and Materials",
    "answers": [
     {
-     "name": "HB",
-     "tier": "broad"
+     "main": "HB",
+     "p": 0.17
     },
     {
-     "name": "2B",
-     "tier": "broad"
+     "main": "2B",
+     "p": 0.15
     },
     {
-     "name": "4B",
-     "tier": "broad"
+     "main": "4B",
+     "p": 0.13
     },
     {
-     "name": "6B",
-     "tier": "broad"
+     "main": "6B",
+     "p": 0.11
     },
     {
-     "name": "2H",
-     "tier": "broad"
+     "main": "2H",
+     "p": 0.094
     },
     {
-     "name": "B",
-     "tier": "medium"
+     "main": "B",
+     "p": 0.041
     },
     {
-     "name": "H",
-     "tier": "medium"
+     "main": "H",
+     "p": 0.037
     },
     {
-     "name": "F",
-     "tier": "medium"
+     "main": "F",
+     "p": 0.033
     },
     {
-     "name": "8B",
-     "tier": "medium"
+     "main": "8B",
+     "p": 0.029
     },
     {
-     "name": "4H",
-     "tier": "medium"
+     "main": "4H",
+     "p": 0.026
     },
     {
-     "name": "3B",
-     "tier": "medium"
+     "main": "3B",
+     "p": 0.023
     },
     {
-     "name": "9B",
-     "tier": "niche"
+     "main": "9B",
+     "p": 0.0021
     },
     {
-     "name": "5B",
-     "tier": "niche"
+     "main": "5B",
+     "p": 0.0018
     },
     {
-     "name": "7B",
-     "tier": "niche"
+     "main": "7B",
+     "p": 0.0016
     },
     {
-     "name": "3H",
-     "tier": "niche"
+     "main": "3H",
+     "p": 0.0014
     },
     {
-     "name": "5H",
-     "tier": "niche"
+     "main": "5H",
+     "p": 0.0012
     },
     {
-     "name": "6H",
-     "tier": "niche"
+     "main": "6H",
+     "p": 0.001
     },
     {
-     "name": "7H",
-     "tier": "niche"
+     "main": "7H",
+     "p": 0.00089
     },
     {
-     "name": "8H",
-     "tier": "niche"
+     "main": "8H",
+     "p": 0.00078
     },
     {
-     "name": "9H",
-     "tier": "niche"
+     "main": "9H",
+     "p": 0.00068
     },
     {
-     "name": "10B",
-     "tier": "niche"
+     "main": "10B",
+     "p": 0.00059
     },
     {
-     "name": "12B",
-     "tier": "niche"
+     "main": "12B",
+     "p": 0.00051
     },
     {
-     "name": "14B",
-     "tier": "niche"
+     "main": "14B",
+     "p": 0.00044
     },
     {
-     "name": "Ebony",
-     "tier": "niche"
+     "main": "Ebony",
+     "p": 0.00039
     }
    ],
    "decoys": [
@@ -448,106 +448,106 @@
    "topic": "Techniques",
    "answers": [
     {
-     "name": "Hatching",
-     "tier": "broad"
+     "main": "Hatching",
+     "p": 0.18
     },
     {
-     "name": "Cross-hatching",
-     "tier": "broad"
+     "main": "Cross-hatching",
+     "p": 0.15
     },
     {
-     "name": "Stippling",
-     "tier": "broad"
+     "main": "Stippling",
+     "p": 0.13
     },
     {
-     "name": "Blending",
-     "tier": "broad"
+     "main": "Blending",
+     "p": 0.11
     },
     {
-     "name": "Shading",
-     "tier": "broad"
+     "main": "Shading",
+     "p": 0.096
     },
     {
-     "name": "Scumbling",
-     "tier": "medium"
+     "main": "Scumbling",
+     "p": 0.042
     },
     {
-     "name": "Smudging",
-     "tier": "medium"
+     "main": "Smudging",
+     "p": 0.038
     },
     {
-     "name": "Contour hatching",
-     "tier": "medium"
+     "main": "Contour hatching",
+     "p": 0.033
     },
     {
-     "name": "Gradient",
-     "tier": "medium",
+     "main": "Gradient",
      "aliases": [
       "gradation"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Back-and-forth stroke",
-     "tier": "medium"
+     "main": "Back-and-forth stroke",
+     "p": 0.027
     },
     {
-     "name": "Circulism",
-     "tier": "niche"
+     "main": "Circulism",
+     "p": 0.0021
     },
     {
-     "name": "Pointillism",
-     "tier": "niche"
+     "main": "Pointillism",
+     "p": 0.0018
     },
     {
-     "name": "Chiaroscuro",
-     "tier": "niche"
+     "main": "Chiaroscuro",
+     "p": 0.0016
     },
     {
-     "name": "Tenebrism",
-     "tier": "niche"
+     "main": "Tenebrism",
+     "p": 0.0014
     },
     {
-     "name": "Sfumato",
-     "tier": "niche"
+     "main": "Sfumato",
+     "p": 0.0012
     },
     {
-     "name": "Burnishing",
-     "tier": "niche"
+     "main": "Burnishing",
+     "p": 0.0011
     },
     {
-     "name": "Reductive drawing",
-     "tier": "niche",
+     "main": "Reductive drawing",
      "aliases": [
       "subtractive drawing"
-     ]
+     ],
+     "p": 0.00092
     },
     {
-     "name": "Layering",
-     "tier": "niche"
+     "main": "Layering",
+     "p": 0.0008
     },
     {
-     "name": "Tonal drawing",
-     "tier": "niche"
+     "main": "Tonal drawing",
+     "p": 0.00069
     },
     {
-     "name": "Dry brush",
-     "tier": "niche"
+     "main": "Dry brush",
+     "p": 0.0006
     },
     {
-     "name": "Wash",
-     "tier": "niche"
+     "main": "Wash",
+     "p": 0.00053
     },
     {
-     "name": "Feathering",
-     "tier": "niche"
+     "main": "Feathering",
+     "p": 0.00046
     },
     {
-     "name": "Crosshatched contour",
-     "tier": "niche"
+     "main": "Crosshatched contour",
+     "p": 0.0004
     },
     {
-     "name": "Random hatching",
-     "tier": "niche"
+     "main": "Random hatching",
+     "p": 0.00035
     }
    ],
    "decoys": [
@@ -561,108 +561,108 @@
    "topic": "Elements and Principles",
    "answers": [
     {
-     "name": "Contour line",
-     "tier": "broad"
+     "main": "Contour line",
+     "p": 0.17
     },
     {
-     "name": "Outline",
-     "tier": "broad"
+     "main": "Outline",
+     "p": 0.15
     },
     {
-     "name": "Horizontal line",
-     "tier": "broad"
+     "main": "Horizontal line",
+     "p": 0.13
     },
     {
-     "name": "Vertical line",
-     "tier": "broad"
+     "main": "Vertical line",
+     "p": 0.11
     },
     {
-     "name": "Diagonal line",
-     "tier": "broad"
+     "main": "Diagonal line",
+     "p": 0.094
     },
     {
-     "name": "Implied line",
-     "tier": "medium"
+     "main": "Implied line",
+     "p": 0.041
     },
     {
-     "name": "Gesture line",
-     "tier": "medium"
+     "main": "Gesture line",
+     "p": 0.037
     },
     {
-     "name": "Cross-contour line",
-     "tier": "medium"
+     "main": "Cross-contour line",
+     "p": 0.033
     },
     {
-     "name": "Curved line",
-     "tier": "medium"
+     "main": "Curved line",
+     "p": 0.029
     },
     {
-     "name": "Zigzag line",
-     "tier": "medium"
+     "main": "Zigzag line",
+     "p": 0.026
     },
     {
-     "name": "Hatching lines",
-     "tier": "medium"
+     "main": "Hatching lines",
+     "p": 0.023
     },
     {
-     "name": "Blind contour",
-     "tier": "niche"
+     "main": "Blind contour",
+     "p": 0.0021
     },
     {
-     "name": "Continuous line",
-     "tier": "niche"
+     "main": "Continuous line",
+     "p": 0.0018
     },
     {
-     "name": "Broken line",
-     "tier": "niche"
+     "main": "Broken line",
+     "p": 0.0016
     },
     {
-     "name": "Dashed line",
-     "tier": "niche"
+     "main": "Dashed line",
+     "p": 0.0014
     },
     {
-     "name": "Organic line",
-     "tier": "niche"
+     "main": "Organic line",
+     "p": 0.0012
     },
     {
-     "name": "Geometric line",
-     "tier": "niche"
+     "main": "Geometric line",
+     "p": 0.001
     },
     {
-     "name": "Thick line",
-     "tier": "niche"
+     "main": "Thick line",
+     "p": 0.00089
     },
     {
-     "name": "Thin line",
-     "tier": "niche"
+     "main": "Thin line",
+     "p": 0.00078
     },
     {
-     "name": "Expressive line",
-     "tier": "niche"
+     "main": "Expressive line",
+     "p": 0.00067
     },
     {
-     "name": "Calligraphic line",
-     "tier": "niche"
+     "main": "Calligraphic line",
+     "p": 0.00059
     },
     {
-     "name": "Construction line",
-     "tier": "niche"
+     "main": "Construction line",
+     "p": 0.00051
     },
     {
-     "name": "Line weight",
-     "tier": "niche"
+     "main": "Line weight",
+     "p": 0.00044
     },
     {
-     "name": "Horizon line",
-     "tier": "niche"
+     "main": "Horizon line",
+     "p": 0.00039
     },
     {
-     "name": "Leading line",
-     "tier": "niche"
+     "main": "Leading line",
+     "p": 0.00034
     },
     {
-     "name": "Psychic line",
-     "tier": "niche"
+     "main": "Psychic line",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -676,108 +676,108 @@
    "topic": "Techniques",
    "answers": [
     {
-     "name": "Contour drawing",
-     "tier": "broad"
+     "main": "Contour drawing",
+     "p": 0.17
     },
     {
-     "name": "Gesture drawing",
-     "tier": "broad"
+     "main": "Gesture drawing",
+     "p": 0.15
     },
     {
-     "name": "Still life",
-     "tier": "broad"
+     "main": "Still life",
+     "p": 0.13
     },
     {
-     "name": "Sketching",
-     "tier": "broad"
+     "main": "Sketching",
+     "p": 0.11
     },
     {
-     "name": "Observational drawing",
-     "tier": "broad"
+     "main": "Observational drawing",
+     "p": 0.094
     },
     {
-     "name": "Blind contour drawing",
-     "tier": "medium"
+     "main": "Blind contour drawing",
+     "p": 0.041
     },
     {
-     "name": "Figure drawing",
-     "tier": "medium"
+     "main": "Figure drawing",
+     "p": 0.037
     },
     {
-     "name": "Value scale",
-     "tier": "medium"
+     "main": "Value scale",
+     "p": 0.033
     },
     {
-     "name": "Negative space drawing",
-     "tier": "medium"
+     "main": "Negative space drawing",
+     "p": 0.029
     },
     {
-     "name": "Grid method",
-     "tier": "medium"
+     "main": "Grid method",
+     "p": 0.026
     },
     {
-     "name": "Thumbnail sketch",
-     "tier": "medium"
+     "main": "Thumbnail sketch",
+     "p": 0.023
     },
     {
-     "name": "Continuous line drawing",
-     "tier": "niche"
+     "main": "Continuous line drawing",
+     "p": 0.0021
     },
     {
-     "name": "Upside-down drawing",
-     "tier": "niche"
+     "main": "Upside-down drawing",
+     "p": 0.0018
     },
     {
-     "name": "Sighting",
-     "tier": "niche"
+     "main": "Sighting",
+     "p": 0.0016
     },
     {
-     "name": "Measuring with a pencil",
-     "tier": "niche"
+     "main": "Measuring with a pencil",
+     "p": 0.0014
     },
     {
-     "name": "Cross-contour drawing",
-     "tier": "niche"
+     "main": "Cross-contour drawing",
+     "p": 0.0012
     },
     {
-     "name": "Envelope method",
-     "tier": "niche"
+     "main": "Envelope method",
+     "p": 0.001
     },
     {
-     "name": "Mass drawing",
-     "tier": "niche"
+     "main": "Mass drawing",
+     "p": 0.00089
     },
     {
-     "name": "Timed sketches",
-     "tier": "niche"
+     "main": "Timed sketches",
+     "p": 0.00078
     },
     {
-     "name": "Croquis",
-     "tier": "niche"
+     "main": "Croquis",
+     "p": 0.00067
     },
     {
-     "name": "Plein air sketching",
-     "tier": "niche"
+     "main": "Plein air sketching",
+     "p": 0.00059
     },
     {
-     "name": "Memory drawing",
-     "tier": "niche"
+     "main": "Memory drawing",
+     "p": 0.00051
     },
     {
-     "name": "Copying old masters",
-     "tier": "niche"
+     "main": "Copying old masters",
+     "p": 0.00044
     },
     {
-     "name": "Master study",
-     "tier": "niche"
+     "main": "Master study",
+     "p": 0.00039
     },
     {
-     "name": "Schematic drawing",
-     "tier": "niche"
+     "main": "Schematic drawing",
+     "p": 0.00034
     },
     {
-     "name": "Studies",
-     "tier": "niche"
+     "main": "Studies",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -791,111 +791,111 @@
    "topic": "Perspective",
    "answers": [
     {
-     "name": "One-point perspective",
-     "tier": "broad"
+     "main": "One-point perspective",
+     "p": 0.17
     },
     {
-     "name": "Two-point perspective",
-     "tier": "broad"
+     "main": "Two-point perspective",
+     "p": 0.15
     },
     {
-     "name": "Three-point perspective",
-     "tier": "broad"
+     "main": "Three-point perspective",
+     "p": 0.13
     },
     {
-     "name": "Vanishing point",
-     "tier": "broad"
+     "main": "Vanishing point",
+     "p": 0.11
     },
     {
-     "name": "Horizon line",
-     "tier": "broad"
+     "main": "Horizon line",
+     "p": 0.094
     },
     {
-     "name": "Linear perspective",
-     "tier": "medium"
+     "main": "Linear perspective",
+     "p": 0.041
     },
     {
-     "name": "Atmospheric perspective",
-     "tier": "medium",
+     "main": "Atmospheric perspective",
      "aliases": [
       "aerial perspective"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Foreshortening",
-     "tier": "medium"
+     "main": "Foreshortening",
+     "p": 0.033
     },
     {
-     "name": "Orthogonal lines",
-     "tier": "medium"
+     "main": "Orthogonal lines",
+     "p": 0.029
     },
     {
-     "name": "Eye level",
-     "tier": "medium"
+     "main": "Eye level",
+     "p": 0.026
     },
     {
-     "name": "Picture plane",
-     "tier": "medium"
+     "main": "Picture plane",
+     "p": 0.023
     },
     {
-     "name": "Isometric drawing",
-     "tier": "niche"
+     "main": "Isometric drawing",
+     "p": 0.0021
     },
     {
-     "name": "Oblique projection",
-     "tier": "niche"
+     "main": "Oblique projection",
+     "p": 0.0018
     },
     {
-     "name": "Orthographic projection",
-     "tier": "niche"
+     "main": "Orthographic projection",
+     "p": 0.0016
     },
     {
-     "name": "Curvilinear perspective",
-     "tier": "niche"
+     "main": "Curvilinear perspective",
+     "p": 0.0014
     },
     {
-     "name": "Four-point perspective",
-     "tier": "niche"
+     "main": "Four-point perspective",
+     "p": 0.0012
     },
     {
-     "name": "Five-point perspective",
-     "tier": "niche"
+     "main": "Five-point perspective",
+     "p": 0.001
     },
     {
-     "name": "Reverse perspective",
-     "tier": "niche"
+     "main": "Reverse perspective",
+     "p": 0.00089
     },
     {
-     "name": "Station point",
-     "tier": "niche"
+     "main": "Station point",
+     "p": 0.00078
     },
     {
-     "name": "Cone of vision",
-     "tier": "niche"
+     "main": "Cone of vision",
+     "p": 0.00067
     },
     {
-     "name": "Ground line",
-     "tier": "niche"
+     "main": "Ground line",
+     "p": 0.00059
     },
     {
-     "name": "Converging lines",
-     "tier": "niche"
+     "main": "Converging lines",
+     "p": 0.00051
     },
     {
-     "name": "Vanishing line",
-     "tier": "niche"
+     "main": "Vanishing line",
+     "p": 0.00044
     },
     {
-     "name": "Overlapping",
-     "tier": "niche"
+     "main": "Overlapping",
+     "p": 0.00039
     },
     {
-     "name": "Diminution",
-     "tier": "niche"
+     "main": "Diminution",
+     "p": 0.00034
     },
     {
-     "name": "Brunelleschi",
-     "tier": "niche"
+     "main": "Brunelleschi",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -909,104 +909,104 @@
    "topic": "Perspective",
    "answers": [
     {
-     "name": "Overlapping",
-     "tier": "broad"
+     "main": "Overlapping",
+     "p": 0.17
     },
     {
-     "name": "Size",
-     "tier": "broad"
+     "main": "Size",
+     "p": 0.15
     },
     {
-     "name": "Shading",
-     "tier": "broad"
+     "main": "Shading",
+     "p": 0.13
     },
     {
-     "name": "Perspective",
-     "tier": "broad"
+     "main": "Perspective",
+     "p": 0.11
     },
     {
-     "name": "Placement",
-     "tier": "broad"
+     "main": "Placement",
+     "p": 0.094
     },
     {
-     "name": "Atmospheric perspective",
-     "tier": "medium"
+     "main": "Atmospheric perspective",
+     "p": 0.041
     },
     {
-     "name": "Linear perspective",
-     "tier": "medium"
+     "main": "Linear perspective",
+     "p": 0.037
     },
     {
-     "name": "Foreshortening",
-     "tier": "medium"
+     "main": "Foreshortening",
+     "p": 0.033
     },
     {
-     "name": "Detail",
-     "tier": "medium"
+     "main": "Detail",
+     "p": 0.029
     },
     {
-     "name": "Value contrast",
-     "tier": "medium"
+     "main": "Value contrast",
+     "p": 0.026
     },
     {
-     "name": "Cast shadows",
-     "tier": "medium"
+     "main": "Cast shadows",
+     "p": 0.023
     },
     {
-     "name": "Converging lines",
-     "tier": "niche"
+     "main": "Converging lines",
+     "p": 0.0021
     },
     {
-     "name": "Relative height",
-     "tier": "niche"
+     "main": "Relative height",
+     "p": 0.0018
     },
     {
-     "name": "Texture gradient",
-     "tier": "niche"
+     "main": "Texture gradient",
+     "p": 0.0016
     },
     {
-     "name": "Color temperature",
-     "tier": "niche"
+     "main": "Color temperature",
+     "p": 0.0014
     },
     {
-     "name": "Warm advancing colors",
-     "tier": "niche"
+     "main": "Warm advancing colors",
+     "p": 0.0012
     },
     {
-     "name": "Cool receding colors",
-     "tier": "niche"
+     "main": "Cool receding colors",
+     "p": 0.001
     },
     {
-     "name": "Blurring background",
-     "tier": "niche"
+     "main": "Blurring background",
+     "p": 0.00089
     },
     {
-     "name": "Line weight variation",
-     "tier": "niche"
+     "main": "Line weight variation",
+     "p": 0.00078
     },
     {
-     "name": "Diminishing size",
-     "tier": "niche"
+     "main": "Diminishing size",
+     "p": 0.00068
     },
     {
-     "name": "Vanishing point",
-     "tier": "niche"
+     "main": "Vanishing point",
+     "p": 0.00059
     },
     {
-     "name": "Horizon line placement",
-     "tier": "niche"
+     "main": "Horizon line placement",
+     "p": 0.00051
     },
     {
-     "name": "Cross-contour lines",
-     "tier": "niche"
+     "main": "Cross-contour lines",
+     "p": 0.00044
     },
     {
-     "name": "Highlights",
-     "tier": "niche"
+     "main": "Highlights",
+     "p": 0.00039
     },
     {
-     "name": "Reflected light",
-     "tier": "niche"
+     "main": "Reflected light",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -1020,94 +1020,94 @@
    "topic": "Value",
    "answers": [
     {
-     "name": "Highlight",
-     "tier": "broad"
+     "main": "Highlight",
+     "p": 0.2
     },
     {
-     "name": "Shadow",
-     "tier": "broad"
+     "main": "Shadow",
+     "p": 0.17
     },
     {
-     "name": "Cast shadow",
-     "tier": "broad"
+     "main": "Cast shadow",
+     "p": 0.15
     },
     {
-     "name": "Midtone",
-     "tier": "broad"
+     "main": "Midtone",
+     "p": 0.13
     },
     {
-     "name": "Core shadow",
-     "tier": "medium"
+     "main": "Core shadow",
+     "p": 0.048
     },
     {
-     "name": "Reflected light",
-     "tier": "medium"
+     "main": "Reflected light",
+     "p": 0.042
     },
     {
-     "name": "Form shadow",
-     "tier": "medium"
+     "main": "Form shadow",
+     "p": 0.038
     },
     {
-     "name": "Light source",
-     "tier": "medium"
+     "main": "Light source",
+     "p": 0.034
     },
     {
-     "name": "Terminator",
-     "tier": "medium",
+     "main": "Terminator",
      "aliases": [
       "shadow edge"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Occlusion shadow",
-     "tier": "niche",
+     "main": "Occlusion shadow",
      "aliases": [
       "contact shadow"
-     ]
+     ],
+     "p": 0.0024
     },
     {
-     "name": "Halftone",
-     "tier": "niche"
+     "main": "Halftone",
+     "p": 0.0021
     },
     {
-     "name": "Penumbra",
-     "tier": "niche"
+     "main": "Penumbra",
+     "p": 0.0018
     },
     {
-     "name": "Umbra",
-     "tier": "niche"
+     "main": "Umbra",
+     "p": 0.0016
     },
     {
-     "name": "Specular highlight",
-     "tier": "niche"
+     "main": "Specular highlight",
+     "p": 0.0014
     },
     {
-     "name": "Bounce light",
-     "tier": "niche"
+     "main": "Bounce light",
+     "p": 0.0012
     },
     {
-     "name": "Core edge",
-     "tier": "niche"
+     "main": "Core edge",
+     "p": 0.001
     },
     {
-     "name": "Light side",
-     "tier": "niche"
+     "main": "Light side",
+     "p": 0.0009
     },
     {
-     "name": "Shadow side",
-     "tier": "niche"
+     "main": "Shadow side",
+     "p": 0.00078
     },
     {
-     "name": "Gradation",
-     "tier": "niche"
+     "main": "Gradation",
+     "p": 0.00068
     },
     {
-     "name": "Rim light",
-     "tier": "niche"
+     "main": "Rim light",
+     "p": 0.00059
     },
     {
-     "name": "Ambient light",
-     "tier": "niche"
+     "main": "Ambient light",
+     "p": 0.00052
     }
    ],
    "decoys": [
@@ -1121,108 +1121,108 @@
    "topic": "Value",
    "answers": [
     {
-     "name": "Value",
-     "tier": "broad"
+     "main": "Value",
+     "p": 0.17
     },
     {
-     "name": "Tint",
-     "tier": "broad"
+     "main": "Tint",
+     "p": 0.15
     },
     {
-     "name": "Shade",
-     "tier": "broad"
+     "main": "Shade",
+     "p": 0.13
     },
     {
-     "name": "Light",
-     "tier": "broad"
+     "main": "Light",
+     "p": 0.11
     },
     {
-     "name": "Dark",
-     "tier": "broad"
+     "main": "Dark",
+     "p": 0.094
     },
     {
-     "name": "Value scale",
-     "tier": "medium"
+     "main": "Value scale",
+     "p": 0.041
     },
     {
-     "name": "Tone",
-     "tier": "medium"
+     "main": "Tone",
+     "p": 0.037
     },
     {
-     "name": "Contrast",
-     "tier": "medium"
+     "main": "Contrast",
+     "p": 0.033
     },
     {
-     "name": "High key",
-     "tier": "medium"
+     "main": "High key",
+     "p": 0.029
     },
     {
-     "name": "Low key",
-     "tier": "medium"
+     "main": "Low key",
+     "p": 0.026
     },
     {
-     "name": "Gradient",
-     "tier": "medium"
+     "main": "Gradient",
+     "p": 0.023
     },
     {
-     "name": "Chiaroscuro",
-     "tier": "niche"
+     "main": "Chiaroscuro",
+     "p": 0.0021
     },
     {
-     "name": "Tenebrism",
-     "tier": "niche"
+     "main": "Tenebrism",
+     "p": 0.0018
     },
     {
-     "name": "Notan",
-     "tier": "niche"
+     "main": "Notan",
+     "p": 0.0016
     },
     {
-     "name": "Middle gray",
-     "tier": "niche"
+     "main": "Middle gray",
+     "p": 0.0014
     },
     {
-     "name": "Tonal range",
-     "tier": "niche"
+     "main": "Tonal range",
+     "p": 0.0012
     },
     {
-     "name": "Value study",
-     "tier": "niche"
+     "main": "Value study",
+     "p": 0.001
     },
     {
-     "name": "Grisaille",
-     "tier": "niche"
+     "main": "Grisaille",
+     "p": 0.00089
     },
     {
-     "name": "Local value",
-     "tier": "niche"
+     "main": "Local value",
+     "p": 0.00078
     },
     {
-     "name": "Value pattern",
-     "tier": "niche"
+     "main": "Value pattern",
+     "p": 0.00067
     },
     {
-     "name": "Squinting",
-     "tier": "niche"
+     "main": "Squinting",
+     "p": 0.00059
     },
     {
-     "name": "Highlights",
-     "tier": "niche"
+     "main": "Highlights",
+     "p": 0.00051
     },
     {
-     "name": "Lowlights",
-     "tier": "niche"
+     "main": "Lowlights",
+     "p": 0.00044
     },
     {
-     "name": "Monochrome",
-     "tier": "niche"
+     "main": "Monochrome",
+     "p": 0.00039
     },
     {
-     "name": "Grayscale",
-     "tier": "niche"
+     "main": "Grayscale",
+     "p": 0.00034
     },
     {
-     "name": "Value contrast",
-     "tier": "niche"
+     "main": "Value contrast",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -1236,122 +1236,122 @@
    "topic": "Color",
    "answers": [
     {
-     "name": "Primary colors",
-     "tier": "broad"
+     "main": "Primary colors",
+     "p": 0.16
     },
     {
-     "name": "Secondary colors",
-     "tier": "broad"
+     "main": "Secondary colors",
+     "p": 0.14
     },
     {
-     "name": "Complementary colors",
-     "tier": "broad"
+     "main": "Complementary colors",
+     "p": 0.12
     },
     {
-     "name": "Warm colors",
-     "tier": "broad"
+     "main": "Warm colors",
+     "p": 0.1
     },
     {
-     "name": "Cool colors",
-     "tier": "broad"
+     "main": "Cool colors",
+     "p": 0.09
     },
     {
-     "name": "Tertiary colors",
-     "tier": "medium",
+     "main": "Tertiary colors",
      "aliases": [
       "intermediate colors"
-     ]
+     ],
+     "p": 0.039
     },
     {
-     "name": "Analogous colors",
-     "tier": "medium"
+     "main": "Analogous colors",
+     "p": 0.035
     },
     {
-     "name": "Monochromatic",
-     "tier": "medium"
+     "main": "Monochromatic",
+     "p": 0.031
     },
     {
-     "name": "Color wheel",
-     "tier": "medium"
+     "main": "Color wheel",
+     "p": 0.028
     },
     {
-     "name": "Hue",
-     "tier": "medium"
+     "main": "Hue",
+     "p": 0.025
     },
     {
-     "name": "Saturation",
-     "tier": "medium",
+     "main": "Saturation",
      "aliases": [
       "intensity"
-     ]
+     ],
+     "p": 0.022
     },
     {
-     "name": "Tint",
-     "tier": "medium"
+     "main": "Tint",
+     "p": 0.02
     },
     {
-     "name": "Shade",
-     "tier": "medium"
+     "main": "Shade",
+     "p": 0.017
     },
     {
-     "name": "Triadic",
-     "tier": "niche"
+     "main": "Triadic",
+     "p": 0.002
     },
     {
-     "name": "Split-complementary",
-     "tier": "niche"
+     "main": "Split-complementary",
+     "p": 0.0017
     },
     {
-     "name": "Tetradic",
-     "tier": "niche"
+     "main": "Tetradic",
+     "p": 0.0015
     },
     {
-     "name": "Neutral colors",
-     "tier": "niche"
+     "main": "Neutral colors",
+     "p": 0.0013
     },
     {
-     "name": "Tone",
-     "tier": "niche"
+     "main": "Tone",
+     "p": 0.0011
     },
     {
-     "name": "Chroma",
-     "tier": "niche"
+     "main": "Chroma",
+     "p": 0.00098
     },
     {
-     "name": "Simultaneous contrast",
-     "tier": "niche"
+     "main": "Simultaneous contrast",
+     "p": 0.00085
     },
     {
-     "name": "Value",
-     "tier": "niche"
+     "main": "Value",
+     "p": 0.00074
     },
     {
-     "name": "Color temperature",
-     "tier": "niche"
+     "main": "Color temperature",
+     "p": 0.00065
     },
     {
-     "name": "Additive color",
-     "tier": "niche"
+     "main": "Additive color",
+     "p": 0.00056
     },
     {
-     "name": "Subtractive color",
-     "tier": "niche"
+     "main": "Subtractive color",
+     "p": 0.00049
     },
     {
-     "name": "RGB",
-     "tier": "niche"
+     "main": "RGB",
+     "p": 0.00043
     },
     {
-     "name": "CMYK",
-     "tier": "niche"
+     "main": "CMYK",
+     "p": 0.00037
     },
     {
-     "name": "Optical mixing",
-     "tier": "niche"
+     "main": "Optical mixing",
+     "p": 0.00032
     },
     {
-     "name": "Local color",
-     "tier": "niche"
+     "main": "Local color",
+     "p": 0.00028
     }
    ],
    "decoys": [
@@ -1365,79 +1365,79 @@
    "topic": "Color",
    "answers": [
     {
-     "name": "Red",
-     "tier": "broad"
+     "main": "Red",
+     "p": 0.16
     },
     {
-     "name": "Blue",
-     "tier": "broad"
+     "main": "Blue",
+     "p": 0.14
     },
     {
-     "name": "Yellow",
-     "tier": "broad"
+     "main": "Yellow",
+     "p": 0.12
     },
     {
-     "name": "Green",
-     "tier": "broad"
+     "main": "Green",
+     "p": 0.1
     },
     {
-     "name": "Orange",
-     "tier": "broad"
+     "main": "Orange",
+     "p": 0.086
     },
     {
-     "name": "Purple",
-     "tier": "broad",
+     "main": "Purple",
      "aliases": [
       "violet"
-     ]
+     ],
+     "p": 0.074
     },
     {
-     "name": "Red-orange",
-     "tier": "medium"
+     "main": "Red-orange",
+     "p": 0.038
     },
     {
-     "name": "Yellow-orange",
-     "tier": "medium"
+     "main": "Yellow-orange",
+     "p": 0.034
     },
     {
-     "name": "Yellow-green",
-     "tier": "medium"
+     "main": "Yellow-green",
+     "p": 0.03
     },
     {
-     "name": "Blue-green",
-     "tier": "medium"
+     "main": "Blue-green",
+     "p": 0.027
     },
     {
-     "name": "Blue-violet",
-     "tier": "medium"
+     "main": "Blue-violet",
+     "p": 0.024
     },
     {
-     "name": "Red-violet",
-     "tier": "medium"
+     "main": "Red-violet",
+     "p": 0.021
     },
     {
-     "name": "Vermilion",
-     "tier": "niche"
+     "main": "Vermilion",
+     "p": 0.0019
     },
     {
-     "name": "Amber",
-     "tier": "niche"
+     "main": "Amber",
+     "p": 0.0016
     },
     {
-     "name": "Chartreuse",
-     "tier": "niche"
+     "main": "Chartreuse",
+     "p": 0.0014
     },
     {
-     "name": "Teal",
-     "tier": "niche"
+     "main": "Teal",
+     "p": 0.0012
     },
     {
-     "name": "Indigo",
-     "tier": "niche"
+     "main": "Indigo",
+     "p": 0.0011
     },
     {
-     "name": "Magenta",
-     "tier": "niche"
+     "main": "Magenta",
+     "p": 0.00094
     }
    ],
    "decoys": [
@@ -1451,103 +1451,103 @@
    "topic": "Elements and Principles",
    "answers": [
     {
-     "name": "Rough",
-     "tier": "broad"
+     "main": "Rough",
+     "p": 0.19
     },
     {
-     "name": "Smooth",
-     "tier": "broad"
+     "main": "Smooth",
+     "p": 0.17
     },
     {
-     "name": "Actual texture",
-     "tier": "broad"
+     "main": "Actual texture",
+     "p": 0.14
     },
     {
-     "name": "Implied texture",
-     "tier": "broad",
+     "main": "Implied texture",
      "aliases": [
       "visual texture"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Soft",
-     "tier": "medium"
+     "main": "Soft",
+     "p": 0.046
     },
     {
-     "name": "Hard",
-     "tier": "medium"
+     "main": "Hard",
+     "p": 0.041
     },
     {
-     "name": "Bumpy",
-     "tier": "medium"
+     "main": "Bumpy",
+     "p": 0.037
     },
     {
-     "name": "Fuzzy",
-     "tier": "medium"
+     "main": "Fuzzy",
+     "p": 0.033
     },
     {
-     "name": "Simulated texture",
-     "tier": "medium"
+     "main": "Simulated texture",
+     "p": 0.029
     },
     {
-     "name": "Invented texture",
-     "tier": "medium"
+     "main": "Invented texture",
+     "p": 0.026
     },
     {
-     "name": "Abstract texture",
-     "tier": "niche"
+     "main": "Abstract texture",
+     "p": 0.0023
     },
     {
-     "name": "Glossy",
-     "tier": "niche"
+     "main": "Glossy",
+     "p": 0.002
     },
     {
-     "name": "Matte",
-     "tier": "niche"
+     "main": "Matte",
+     "p": 0.0017
     },
     {
-     "name": "Grainy",
-     "tier": "niche"
+     "main": "Grainy",
+     "p": 0.0015
     },
     {
-     "name": "Coarse",
-     "tier": "niche"
+     "main": "Coarse",
+     "p": 0.0013
     },
     {
-     "name": "Silky",
-     "tier": "niche"
+     "main": "Silky",
+     "p": 0.0012
     },
     {
-     "name": "Frottage",
-     "tier": "niche"
+     "main": "Frottage",
+     "p": 0.001
     },
     {
-     "name": "Impasto",
-     "tier": "niche"
+     "main": "Impasto",
+     "p": 0.00087
     },
     {
-     "name": "Sgraffito",
-     "tier": "niche"
+     "main": "Sgraffito",
+     "p": 0.00076
     },
     {
-     "name": "Tooth of the paper",
-     "tier": "niche"
+     "main": "Tooth of the paper",
+     "p": 0.00066
     },
     {
-     "name": "Wet-on-wet texture",
-     "tier": "niche"
+     "main": "Wet-on-wet texture",
+     "p": 0.00057
     },
     {
-     "name": "Crosshatched texture",
-     "tier": "niche"
+     "main": "Crosshatched texture",
+     "p": 0.0005
     },
     {
-     "name": "Stippled texture",
-     "tier": "niche"
+     "main": "Stippled texture",
+     "p": 0.00043
     },
     {
-     "name": "Scumbled texture",
-     "tier": "niche"
+     "main": "Scumbled texture",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -1561,119 +1561,119 @@
    "topic": "Elements and Principles",
    "answers": [
     {
-     "name": "Circle",
-     "tier": "broad"
+     "main": "Circle",
+     "p": 0.16
     },
     {
-     "name": "Square",
-     "tier": "broad"
+     "main": "Square",
+     "p": 0.14
     },
     {
-     "name": "Triangle",
-     "tier": "broad"
+     "main": "Triangle",
+     "p": 0.12
     },
     {
-     "name": "Geometric shape",
-     "tier": "broad"
+     "main": "Geometric shape",
+     "p": 0.1
     },
     {
-     "name": "Organic shape",
-     "tier": "broad"
+     "main": "Organic shape",
+     "p": 0.09
     },
     {
-     "name": "Sphere",
-     "tier": "medium"
+     "main": "Sphere",
+     "p": 0.039
     },
     {
-     "name": "Cube",
-     "tier": "medium"
+     "main": "Cube",
+     "p": 0.035
     },
     {
-     "name": "Cone",
-     "tier": "medium"
+     "main": "Cone",
+     "p": 0.031
     },
     {
-     "name": "Cylinder",
-     "tier": "medium"
+     "main": "Cylinder",
+     "p": 0.028
     },
     {
-     "name": "Pyramid",
-     "tier": "medium"
+     "main": "Pyramid",
+     "p": 0.025
     },
     {
-     "name": "Free-form shape",
-     "tier": "medium"
+     "main": "Free-form shape",
+     "p": 0.022
     },
     {
-     "name": "Positive shape",
-     "tier": "medium"
+     "main": "Positive shape",
+     "p": 0.02
     },
     {
-     "name": "Negative shape",
-     "tier": "medium"
+     "main": "Negative shape",
+     "p": 0.017
     },
     {
-     "name": "Rectangle",
-     "tier": "niche"
+     "main": "Rectangle",
+     "p": 0.002
     },
     {
-     "name": "Oval",
-     "tier": "niche",
+     "main": "Oval",
      "aliases": [
       "ellipse"
-     ]
+     ],
+     "p": 0.0017
     },
     {
-     "name": "Hexagon",
-     "tier": "niche"
+     "main": "Hexagon",
+     "p": 0.0015
     },
     {
-     "name": "Pentagon",
-     "tier": "niche"
+     "main": "Pentagon",
+     "p": 0.0013
     },
     {
-     "name": "Trapezoid",
-     "tier": "niche"
+     "main": "Trapezoid",
+     "p": 0.0011
     },
     {
-     "name": "Rhombus",
-     "tier": "niche"
+     "main": "Rhombus",
+     "p": 0.00098
     },
     {
-     "name": "Torus",
-     "tier": "niche"
+     "main": "Torus",
+     "p": 0.00085
     },
     {
-     "name": "Prism",
-     "tier": "niche"
+     "main": "Prism",
+     "p": 0.00074
     },
     {
-     "name": "Biomorphic shape",
-     "tier": "niche"
+     "main": "Biomorphic shape",
+     "p": 0.00065
     },
     {
-     "name": "Abstract shape",
-     "tier": "niche"
+     "main": "Abstract shape",
+     "p": 0.00056
     },
     {
-     "name": "Representational shape",
-     "tier": "niche"
+     "main": "Representational shape",
+     "p": 0.00049
     },
     {
-     "name": "Silhouette",
-     "tier": "niche"
+     "main": "Silhouette",
+     "p": 0.00043
     },
     {
-     "name": "Gestalt",
-     "tier": "niche"
+     "main": "Gestalt",
+     "p": 0.00037
     },
     {
-     "name": "Implied shape",
-     "tier": "niche"
+     "main": "Implied shape",
+     "p": 0.00032
     },
     {
-     "name": "Rectangular prism",
-     "tier": "niche"
+     "main": "Rectangular prism",
+     "p": 0.00028
     }
    ],
    "decoys": [
@@ -1687,124 +1687,124 @@
    "topic": "Subjects",
    "answers": [
     {
-     "name": "Portrait",
-     "tier": "broad"
+     "main": "Portrait",
+     "p": 0.17
     },
     {
-     "name": "Landscape",
-     "tier": "broad"
+     "main": "Landscape",
+     "p": 0.14
     },
     {
-     "name": "Still life",
-     "tier": "broad"
+     "main": "Still life",
+     "p": 0.12
     },
     {
-     "name": "Self-portrait",
-     "tier": "broad"
+     "main": "Self-portrait",
+     "p": 0.11
     },
     {
-     "name": "Figure drawing",
-     "tier": "broad"
+     "main": "Figure drawing",
+     "p": 0.091
     },
     {
-     "name": "Cityscape",
-     "tier": "medium"
+     "main": "Cityscape",
+     "p": 0.04
     },
     {
-     "name": "Seascape",
-     "tier": "medium"
+     "main": "Seascape",
+     "p": 0.036
     },
     {
-     "name": "Animal drawing",
-     "tier": "medium"
+     "main": "Animal drawing",
+     "p": 0.032
     },
     {
-     "name": "Botanical illustration",
-     "tier": "medium"
+     "main": "Botanical illustration",
+     "p": 0.028
     },
     {
-     "name": "Architecture",
-     "tier": "medium"
+     "main": "Architecture",
+     "p": 0.025
     },
     {
-     "name": "Cartoons",
-     "tier": "medium"
+     "main": "Cartoons",
+     "p": 0.022
     },
     {
-     "name": "Caricature",
-     "tier": "medium"
+     "main": "Caricature",
+     "p": 0.02
     },
     {
-     "name": "Interior",
-     "tier": "niche"
+     "main": "Interior",
+     "p": 0.002
     },
     {
-     "name": "Fantasy art",
-     "tier": "niche"
+     "main": "Fantasy art",
+     "p": 0.0017
     },
     {
-     "name": "Concept art",
-     "tier": "niche"
+     "main": "Concept art",
+     "p": 0.0015
     },
     {
-     "name": "Fashion illustration",
-     "tier": "niche"
+     "main": "Fashion illustration",
+     "p": 0.0013
     },
     {
-     "name": "Medical illustration",
-     "tier": "niche"
+     "main": "Medical illustration",
+     "p": 0.0011
     },
     {
-     "name": "Scientific illustration",
-     "tier": "niche"
+     "main": "Scientific illustration",
+     "p": 0.001
     },
     {
-     "name": "Comics",
-     "tier": "niche"
+     "main": "Comics",
+     "p": 0.00087
     },
     {
-     "name": "Manga",
-     "tier": "niche"
+     "main": "Manga",
+     "p": 0.00076
     },
     {
-     "name": "Storyboard",
-     "tier": "niche"
+     "main": "Storyboard",
+     "p": 0.00066
     },
     {
-     "name": "Nude study",
-     "tier": "niche"
+     "main": "Nude study",
+     "p": 0.00057
     },
     {
-     "name": "Genre scene",
-     "tier": "niche"
+     "main": "Genre scene",
+     "p": 0.0005
     },
     {
-     "name": "Vanitas",
-     "tier": "niche"
+     "main": "Vanitas",
+     "p": 0.00043
     },
     {
-     "name": "Trompe-l'oeil",
-     "tier": "niche"
+     "main": "Trompe-l'oeil",
+     "p": 0.00038
     },
     {
-     "name": "Urban sketching",
-     "tier": "niche"
+     "main": "Urban sketching",
+     "p": 0.00033
     },
     {
-     "name": "Mandala",
-     "tier": "niche"
+     "main": "Mandala",
+     "p": 0.00029
     },
     {
-     "name": "Zentangle",
-     "tier": "niche"
+     "main": "Zentangle",
+     "p": 0.00025
     },
     {
-     "name": "Character design",
-     "tier": "niche"
+     "main": "Character design",
+     "p": 0.00022
     },
     {
-     "name": "Calligraphy",
-     "tier": "niche"
+     "main": "Calligraphy",
+     "p": 0.00019
     }
    ],
    "decoys": [
@@ -1818,189 +1818,189 @@
    "topic": "Artists",
    "answers": [
     {
-     "name": "Leonardo da Vinci",
-     "tier": "broad",
+     "main": "Leonardo da Vinci",
      "aliases": [
       "da Vinci"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Michelangelo",
-     "tier": "broad"
+     "main": "Michelangelo",
+     "p": 0.15
     },
     {
-     "name": "Pablo Picasso",
-     "tier": "broad",
+     "main": "Pablo Picasso",
      "aliases": [
       "Picasso"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Vincent van Gogh",
-     "tier": "broad",
+     "main": "Vincent van Gogh",
      "aliases": [
       "van Gogh"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Rembrandt",
-     "tier": "broad"
+     "main": "Rembrandt",
+     "p": 0.094
     },
     {
-     "name": "Albrecht Dürer",
-     "tier": "medium",
+     "main": "Albrecht Dürer",
      "aliases": [
       "Dürer"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Raphael",
-     "tier": "medium"
+     "main": "Raphael",
+     "p": 0.037
     },
     {
-     "name": "M.C. Escher",
-     "tier": "medium",
+     "main": "M.C. Escher",
      "aliases": [
       "Escher"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Edgar Degas",
-     "tier": "medium",
+     "main": "Edgar Degas",
      "aliases": [
       "Degas"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Henri Matisse",
-     "tier": "medium",
+     "main": "Henri Matisse",
      "aliases": [
       "Matisse"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Keith Haring",
-     "tier": "medium",
+     "main": "Keith Haring",
      "aliases": [
       "Haring"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Egon Schiele",
-     "tier": "niche",
+     "main": "Egon Schiele",
      "aliases": [
       "Schiele"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Käthe Kollwitz",
-     "tier": "niche",
+     "main": "Käthe Kollwitz",
      "aliases": [
       "Kollwitz"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Jean-Auguste-Dominique Ingres",
-     "tier": "niche",
+     "main": "Jean-Auguste-Dominique Ingres",
      "aliases": [
       "Ingres"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Hans Holbein",
-     "tier": "niche",
+     "main": "Hans Holbein",
      "aliases": [
       "Holbein"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Peter Paul Rubens",
-     "tier": "niche",
+     "main": "Peter Paul Rubens",
      "aliases": [
       "Rubens"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Francisco Goya",
-     "tier": "niche",
+     "main": "Francisco Goya",
      "aliases": [
       "Goya"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Honoré Daumier",
-     "tier": "niche",
+     "main": "Honoré Daumier",
      "aliases": [
       "Daumier"
-     ]
+     ],
+     "p": 0.00089
     },
     {
-     "name": "Georges Seurat",
-     "tier": "niche",
+     "main": "Georges Seurat",
      "aliases": [
       "Seurat"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Gustav Klimt",
-     "tier": "niche",
+     "main": "Gustav Klimt",
      "aliases": [
       "Klimt"
-     ]
+     ],
+     "p": 0.00067
     },
     {
-     "name": "Alphonse Mucha",
-     "tier": "niche",
+     "main": "Alphonse Mucha",
      "aliases": [
       "Mucha"
-     ]
+     ],
+     "p": 0.00059
     },
     {
-     "name": "Andrew Wyeth",
-     "tier": "niche",
+     "main": "Andrew Wyeth",
      "aliases": [
       "Wyeth"
-     ]
+     ],
+     "p": 0.00051
     },
     {
-     "name": "John Singer Sargent",
-     "tier": "niche",
+     "main": "John Singer Sargent",
      "aliases": [
       "Sargent"
-     ]
+     ],
+     "p": 0.00044
     },
     {
-     "name": "Kara Walker",
-     "tier": "niche"
+     "main": "Kara Walker",
+     "p": 0.00039
     },
     {
-     "name": "Hokusai",
-     "tier": "niche"
+     "main": "Hokusai",
+     "p": 0.00034
     },
     {
-     "name": "William Kentridge",
-     "tier": "niche"
+     "main": "William Kentridge",
+     "p": 0.00029
     },
     {
-     "name": "Paul Klee",
-     "tier": "niche",
+     "main": "Paul Klee",
      "aliases": [
       "Klee"
-     ]
+     ],
+     "p": 0.00025
     },
     {
-     "name": "Aubrey Beardsley",
-     "tier": "niche",
+     "main": "Aubrey Beardsley",
      "aliases": [
       "Beardsley"
-     ]
+     ],
+     "p": 0.00022
     },
     {
-     "name": "Jean-Michel Basquiat",
-     "tier": "niche",
+     "main": "Jean-Michel Basquiat",
      "aliases": [
       "Basquiat"
-     ]
+     ],
+     "p": 0.00019
     }
    ],
    "decoys": [
@@ -2014,140 +2014,140 @@
    "topic": "Art History",
    "answers": [
     {
-     "name": "Renaissance",
-     "tier": "broad"
+     "main": "Renaissance",
+     "p": 0.15
     },
     {
-     "name": "Impressionism",
-     "tier": "broad"
+     "main": "Impressionism",
+     "p": 0.13
     },
     {
-     "name": "Cubism",
-     "tier": "broad"
+     "main": "Cubism",
+     "p": 0.11
     },
     {
-     "name": "Surrealism",
-     "tier": "broad"
+     "main": "Surrealism",
+     "p": 0.095
     },
     {
-     "name": "Pop Art",
-     "tier": "broad"
+     "main": "Pop Art",
+     "p": 0.082
     },
     {
-     "name": "Realism",
-     "tier": "broad"
+     "main": "Realism",
+     "p": 0.071
     },
     {
-     "name": "Baroque",
-     "tier": "medium"
+     "main": "Baroque",
+     "p": 0.036
     },
     {
-     "name": "Romanticism",
-     "tier": "medium"
+     "main": "Romanticism",
+     "p": 0.032
     },
     {
-     "name": "Expressionism",
-     "tier": "medium"
+     "main": "Expressionism",
+     "p": 0.029
     },
     {
-     "name": "Post-Impressionism",
-     "tier": "medium"
+     "main": "Post-Impressionism",
+     "p": 0.025
     },
     {
-     "name": "Abstract Expressionism",
-     "tier": "medium"
+     "main": "Abstract Expressionism",
+     "p": 0.023
     },
     {
-     "name": "Art Nouveau",
-     "tier": "medium"
+     "main": "Art Nouveau",
+     "p": 0.02
     },
     {
-     "name": "Dada",
-     "tier": "medium"
+     "main": "Dada",
+     "p": 0.018
     },
     {
-     "name": "Minimalism",
-     "tier": "medium"
+     "main": "Minimalism",
+     "p": 0.016
     },
     {
-     "name": "Gothic",
-     "tier": "niche"
+     "main": "Gothic",
+     "p": 0.0018
     },
     {
-     "name": "Mannerism",
-     "tier": "niche"
+     "main": "Mannerism",
+     "p": 0.0016
     },
     {
-     "name": "Rococo",
-     "tier": "niche"
+     "main": "Rococo",
+     "p": 0.0014
     },
     {
-     "name": "Neoclassicism",
-     "tier": "niche"
+     "main": "Neoclassicism",
+     "p": 0.0012
     },
     {
-     "name": "Fauvism",
-     "tier": "niche"
+     "main": "Fauvism",
+     "p": 0.001
     },
     {
-     "name": "Futurism",
-     "tier": "niche"
+     "main": "Futurism",
+     "p": 0.0009
     },
     {
-     "name": "Art Deco",
-     "tier": "niche"
+     "main": "Art Deco",
+     "p": 0.00078
     },
     {
-     "name": "Bauhaus",
-     "tier": "niche"
+     "main": "Bauhaus",
+     "p": 0.00068
     },
     {
-     "name": "De Stijl",
-     "tier": "niche"
+     "main": "De Stijl",
+     "p": 0.00059
     },
     {
-     "name": "Constructivism",
-     "tier": "niche"
+     "main": "Constructivism",
+     "p": 0.00051
     },
     {
-     "name": "Op Art",
-     "tier": "niche"
+     "main": "Op Art",
+     "p": 0.00045
     },
     {
-     "name": "Photorealism",
-     "tier": "niche"
+     "main": "Photorealism",
+     "p": 0.00039
     },
     {
-     "name": "Harlem Renaissance",
-     "tier": "niche"
+     "main": "Harlem Renaissance",
+     "p": 0.00034
     },
     {
-     "name": "Pre-Raphaelites",
-     "tier": "niche"
+     "main": "Pre-Raphaelites",
+     "p": 0.00029
     },
     {
-     "name": "Pointillism",
-     "tier": "niche"
+     "main": "Pointillism",
+     "p": 0.00026
     },
     {
-     "name": "Conceptual art",
-     "tier": "niche"
+     "main": "Conceptual art",
+     "p": 0.00022
     },
     {
-     "name": "Street art",
-     "tier": "niche"
+     "main": "Street art",
+     "p": 0.00019
     },
     {
-     "name": "Ukiyo-e",
-     "tier": "niche"
+     "main": "Ukiyo-e",
+     "p": 0.00017
     },
     {
-     "name": "Suprematism",
-     "tier": "niche"
+     "main": "Suprematism",
+     "p": 0.00015
     },
     {
-     "name": "Neo-Expressionism",
-     "tier": "niche"
+     "main": "Neo-Expressionism",
+     "p": 0.00013
     }
    ],
    "decoys": [
@@ -2161,100 +2161,100 @@
    "topic": "Art History",
    "answers": [
     {
-     "name": "Vitruvian Man",
-     "tier": "broad"
+     "main": "Vitruvian Man",
+     "p": 0.19
     },
     {
-     "name": "Mona Lisa",
-     "tier": "broad"
+     "main": "Mona Lisa",
+     "p": 0.17
     },
     {
-     "name": "The Starry Night",
-     "tier": "broad"
+     "main": "The Starry Night",
+     "p": 0.14
     },
     {
-     "name": "Drawing Hands",
-     "tier": "broad"
+     "main": "Drawing Hands",
+     "p": 0.12
     },
     {
-     "name": "Relativity",
-     "tier": "medium"
+     "main": "Relativity",
+     "p": 0.046
     },
     {
-     "name": "Self-Portrait at 13",
-     "tier": "medium"
+     "main": "Self-Portrait at 13",
+     "p": 0.041
     },
     {
-     "name": "Young Hare",
-     "tier": "medium"
+     "main": "Young Hare",
+     "p": 0.037
     },
     {
-     "name": "Praying Hands",
-     "tier": "medium"
+     "main": "Praying Hands",
+     "p": 0.033
     },
     {
-     "name": "The Great Wave off Kanagawa",
-     "tier": "medium"
+     "main": "The Great Wave off Kanagawa",
+     "p": 0.029
     },
     {
-     "name": "Guernica",
-     "tier": "medium"
+     "main": "Guernica",
+     "p": 0.026
     },
     {
-     "name": "Rhinoceros",
-     "tier": "niche"
+     "main": "Rhinoceros",
+     "p": 0.0023
     },
     {
-     "name": "Melencolia I",
-     "tier": "niche"
+     "main": "Melencolia I",
+     "p": 0.002
     },
     {
-     "name": "Study for the Libyan Sibyl",
-     "tier": "niche"
+     "main": "Study for the Libyan Sibyl",
+     "p": 0.0017
     },
     {
-     "name": "Head of a Woman",
-     "tier": "niche"
+     "main": "Head of a Woman",
+     "p": 0.0015
     },
     {
-     "name": "Ascending and Descending",
-     "tier": "niche"
+     "main": "Ascending and Descending",
+     "p": 0.0013
     },
     {
-     "name": "Waterfall",
-     "tier": "niche"
+     "main": "Waterfall",
+     "p": 0.0012
     },
     {
-     "name": "Sky and Water I",
-     "tier": "niche"
+     "main": "Sky and Water I",
+     "p": 0.001
     },
     {
-     "name": "The Scream",
-     "tier": "niche"
+     "main": "The Scream",
+     "p": 0.00087
     },
     {
-     "name": "Les Demoiselles d'Avignon",
-     "tier": "niche"
+     "main": "Les Demoiselles d'Avignon",
+     "p": 0.00076
     },
     {
-     "name": "Knight Death and the Devil",
-     "tier": "niche"
+     "main": "Knight Death and the Devil",
+     "p": 0.00066
     },
     {
-     "name": "Head of a Bear",
-     "tier": "niche"
+     "main": "Head of a Bear",
+     "p": 0.00057
     },
     {
-     "name": "Studies of the Fetus in the Womb",
-     "tier": "niche"
+     "main": "Studies of the Fetus in the Womb",
+     "p": 0.0005
     },
     {
-     "name": "Lady with an Ermine",
-     "tier": "niche"
+     "main": "Lady with an Ermine",
+     "p": 0.00043
     },
     {
-     "name": "Hand with Reflecting Sphere",
-     "tier": "niche"
+     "main": "Hand with Reflecting Sphere",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -2268,112 +2268,112 @@
    "topic": "Figure Drawing",
    "answers": [
     {
-     "name": "Head",
-     "tier": "broad"
+     "main": "Head",
+     "p": 0.17
     },
     {
-     "name": "Hands",
-     "tier": "broad"
+     "main": "Hands",
+     "p": 0.14
     },
     {
-     "name": "Eyes",
-     "tier": "broad"
+     "main": "Eyes",
+     "p": 0.12
     },
     {
-     "name": "Torso",
-     "tier": "broad"
+     "main": "Torso",
+     "p": 0.11
     },
     {
-     "name": "Feet",
-     "tier": "broad"
+     "main": "Feet",
+     "p": 0.092
     },
     {
-     "name": "Skull",
-     "tier": "medium"
+     "main": "Skull",
+     "p": 0.04
     },
     {
-     "name": "Rib cage",
-     "tier": "medium"
+     "main": "Rib cage",
+     "p": 0.036
     },
     {
-     "name": "Pelvis",
-     "tier": "medium"
+     "main": "Pelvis",
+     "p": 0.032
     },
     {
-     "name": "Spine",
-     "tier": "medium"
+     "main": "Spine",
+     "p": 0.028
     },
     {
-     "name": "Shoulders",
-     "tier": "medium"
+     "main": "Shoulders",
+     "p": 0.025
     },
     {
-     "name": "Gesture",
-     "tier": "medium"
+     "main": "Gesture",
+     "p": 0.022
     },
     {
-     "name": "Proportions",
-     "tier": "medium"
+     "main": "Proportions",
+     "p": 0.02
     },
     {
-     "name": "Clavicle",
-     "tier": "niche"
+     "main": "Clavicle",
+     "p": 0.002
     },
     {
-     "name": "Scapula",
-     "tier": "niche"
+     "main": "Scapula",
+     "p": 0.0017
     },
     {
-     "name": "Sternocleidomastoid",
-     "tier": "niche"
+     "main": "Sternocleidomastoid",
+     "p": 0.0015
     },
     {
-     "name": "Deltoid",
-     "tier": "niche"
+     "main": "Deltoid",
+     "p": 0.0013
     },
     {
-     "name": "Biceps",
-     "tier": "niche"
+     "main": "Biceps",
+     "p": 0.0012
     },
     {
-     "name": "Trapezius",
-     "tier": "niche"
+     "main": "Trapezius",
+     "p": 0.001
     },
     {
-     "name": "Patella",
-     "tier": "niche"
+     "main": "Patella",
+     "p": 0.00087
     },
     {
-     "name": "Center line",
-     "tier": "niche"
+     "main": "Center line",
+     "p": 0.00076
     },
     {
-     "name": "Line of action",
-     "tier": "niche"
+     "main": "Line of action",
+     "p": 0.00066
     },
     {
-     "name": "Contrapposto",
-     "tier": "niche"
+     "main": "Contrapposto",
+     "p": 0.00057
     },
     {
-     "name": "Head-height proportions",
-     "tier": "niche"
+     "main": "Head-height proportions",
+     "p": 0.0005
     },
     {
-     "name": "Eight heads tall",
-     "tier": "niche"
+     "main": "Eight heads tall",
+     "p": 0.00043
     },
     {
-     "name": "Mannequin",
-     "tier": "niche"
+     "main": "Mannequin",
+     "p": 0.00038
     },
     {
-     "name": "Loomis method",
-     "tier": "niche"
+     "main": "Loomis method",
+     "p": 0.00033
     },
     {
-     "name": "Planes of the head",
-     "tier": "niche"
+     "main": "Planes of the head",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2387,92 +2387,92 @@
    "topic": "Figure Drawing",
    "answers": [
     {
-     "name": "Eyes halfway down the head",
-     "tier": "broad"
+     "main": "Eyes halfway down the head",
+     "p": 0.2
     },
     {
-     "name": "Symmetry",
-     "tier": "broad"
+     "main": "Symmetry",
+     "p": 0.17
     },
     {
-     "name": "Center line",
-     "tier": "broad"
+     "main": "Center line",
+     "p": 0.15
     },
     {
-     "name": "Proportions",
-     "tier": "broad"
+     "main": "Proportions",
+     "p": 0.13
     },
     {
-     "name": "One eye width between eyes",
-     "tier": "medium"
+     "main": "One eye width between eyes",
+     "p": 0.048
     },
     {
-     "name": "Nose at halfway between eyes and chin",
-     "tier": "medium"
+     "main": "Nose at halfway between eyes and chin",
+     "p": 0.042
     },
     {
-     "name": "Ears line up with eyebrows and nose",
-     "tier": "medium"
+     "main": "Ears line up with eyebrows and nose",
+     "p": 0.038
     },
     {
-     "name": "Hairline",
-     "tier": "medium"
+     "main": "Hairline",
+     "p": 0.034
     },
     {
-     "name": "Mouth one third below nose",
-     "tier": "medium"
+     "main": "Mouth one third below nose",
+     "p": 0.03
     },
     {
-     "name": "Loomis method",
-     "tier": "niche"
+     "main": "Loomis method",
+     "p": 0.0024
     },
     {
-     "name": "Reilly method",
-     "tier": "niche"
+     "main": "Reilly method",
+     "p": 0.0021
     },
     {
-     "name": "Planes of the face",
-     "tier": "niche"
+     "main": "Planes of the face",
+     "p": 0.0018
     },
     {
-     "name": "Asaro head",
-     "tier": "niche"
+     "main": "Asaro head",
+     "p": 0.0016
     },
     {
-     "name": "Head is an egg shape",
-     "tier": "niche"
+     "main": "Head is an egg shape",
+     "p": 0.0014
     },
     {
-     "name": "Corners of mouth line up with pupils",
-     "tier": "niche"
+     "main": "Corners of mouth line up with pupils",
+     "p": 0.0012
     },
     {
-     "name": "Brow line",
-     "tier": "niche"
+     "main": "Brow line",
+     "p": 0.001
     },
     {
-     "name": "Fifths of the face width",
-     "tier": "niche"
+     "main": "Fifths of the face width",
+     "p": 0.0009
     },
     {
-     "name": "Three-quarter view",
-     "tier": "niche"
+     "main": "Three-quarter view",
+     "p": 0.00078
     },
     {
-     "name": "Profile view",
-     "tier": "niche"
+     "main": "Profile view",
+     "p": 0.00068
     },
     {
-     "name": "Foreshortened face",
-     "tier": "niche"
+     "main": "Foreshortened face",
+     "p": 0.00059
     },
     {
-     "name": "Cranial mass",
-     "tier": "niche"
+     "main": "Cranial mass",
+     "p": 0.00052
     },
     {
-     "name": "Jaw line",
-     "tier": "niche"
+     "main": "Jaw line",
+     "p": 0.00045
     }
    ],
    "decoys": [
@@ -2486,116 +2486,116 @@
    "topic": "Composition",
    "answers": [
     {
-     "name": "Rule of thirds",
-     "tier": "broad"
+     "main": "Rule of thirds",
+     "p": 0.17
     },
     {
-     "name": "Focal point",
-     "tier": "broad"
+     "main": "Focal point",
+     "p": 0.14
     },
     {
-     "name": "Balance",
-     "tier": "broad"
+     "main": "Balance",
+     "p": 0.12
     },
     {
-     "name": "Symmetry",
-     "tier": "broad"
+     "main": "Symmetry",
+     "p": 0.11
     },
     {
-     "name": "Framing",
-     "tier": "broad"
+     "main": "Framing",
+     "p": 0.091
     },
     {
-     "name": "Leading lines",
-     "tier": "medium"
+     "main": "Leading lines",
+     "p": 0.04
     },
     {
-     "name": "Asymmetry",
-     "tier": "medium"
+     "main": "Asymmetry",
+     "p": 0.036
     },
     {
-     "name": "Golden ratio",
-     "tier": "medium"
+     "main": "Golden ratio",
+     "p": 0.032
     },
     {
-     "name": "Cropping",
-     "tier": "medium"
+     "main": "Cropping",
+     "p": 0.028
     },
     {
-     "name": "Negative space",
-     "tier": "medium"
+     "main": "Negative space",
+     "p": 0.025
     },
     {
-     "name": "Radial composition",
-     "tier": "medium"
+     "main": "Radial composition",
+     "p": 0.022
     },
     {
-     "name": "Thumbnail sketch",
-     "tier": "medium"
+     "main": "Thumbnail sketch",
+     "p": 0.02
     },
     {
-     "name": "Golden spiral",
-     "tier": "niche"
+     "main": "Golden spiral",
+     "p": 0.002
     },
     {
-     "name": "Triangular composition",
-     "tier": "niche"
+     "main": "Triangular composition",
+     "p": 0.0017
     },
     {
-     "name": "S-curve",
-     "tier": "niche"
+     "main": "S-curve",
+     "p": 0.0015
     },
     {
-     "name": "Rule of odds",
-     "tier": "niche"
+     "main": "Rule of odds",
+     "p": 0.0013
     },
     {
-     "name": "Visual weight",
-     "tier": "niche"
+     "main": "Visual weight",
+     "p": 0.0011
     },
     {
-     "name": "Eye path",
-     "tier": "niche"
+     "main": "Eye path",
+     "p": 0.001
     },
     {
-     "name": "Tangents",
-     "tier": "niche"
+     "main": "Tangents",
+     "p": 0.00087
     },
     {
-     "name": "Overlapping",
-     "tier": "niche"
+     "main": "Overlapping",
+     "p": 0.00076
     },
     {
-     "name": "Close-up",
-     "tier": "niche"
+     "main": "Close-up",
+     "p": 0.00066
     },
     {
-     "name": "Bird's-eye view",
-     "tier": "niche"
+     "main": "Bird's-eye view",
+     "p": 0.00057
     },
     {
-     "name": "Worm's-eye view",
-     "tier": "niche"
+     "main": "Worm's-eye view",
+     "p": 0.0005
     },
     {
-     "name": "Horizon placement",
-     "tier": "niche"
+     "main": "Horizon placement",
+     "p": 0.00043
     },
     {
-     "name": "Directional lines",
-     "tier": "niche"
+     "main": "Directional lines",
+     "p": 0.00038
     },
     {
-     "name": "Open composition",
-     "tier": "niche"
+     "main": "Open composition",
+     "p": 0.00033
     },
     {
-     "name": "Closed composition",
-     "tier": "niche"
+     "main": "Closed composition",
+     "p": 0.00029
     },
     {
-     "name": "Fibonacci sequence",
-     "tier": "niche"
+     "main": "Fibonacci sequence",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -2609,112 +2609,112 @@
    "topic": "Tools and Materials",
    "answers": [
     {
-     "name": "Sketch paper",
-     "tier": "broad"
+     "main": "Sketch paper",
+     "p": 0.17
     },
     {
-     "name": "Drawing paper",
-     "tier": "broad"
+     "main": "Drawing paper",
+     "p": 0.15
     },
     {
-     "name": "Newsprint",
-     "tier": "broad"
+     "main": "Newsprint",
+     "p": 0.13
     },
     {
-     "name": "Cardstock",
-     "tier": "broad"
+     "main": "Cardstock",
+     "p": 0.11
     },
     {
-     "name": "Watercolor paper",
-     "tier": "broad"
+     "main": "Watercolor paper",
+     "p": 0.094
     },
     {
-     "name": "Bristol board",
-     "tier": "medium"
+     "main": "Bristol board",
+     "p": 0.041
     },
     {
-     "name": "Toned paper",
-     "tier": "medium"
+     "main": "Toned paper",
+     "p": 0.037
     },
     {
-     "name": "Tracing paper",
-     "tier": "medium"
+     "main": "Tracing paper",
+     "p": 0.033
     },
     {
-     "name": "Mixed media paper",
-     "tier": "medium"
+     "main": "Mixed media paper",
+     "p": 0.029
     },
     {
-     "name": "Canvas",
-     "tier": "medium"
+     "main": "Canvas",
+     "p": 0.026
     },
     {
-     "name": "Illustration board",
-     "tier": "medium"
+     "main": "Illustration board",
+     "p": 0.023
     },
     {
-     "name": "Vellum",
-     "tier": "niche"
+     "main": "Vellum",
+     "p": 0.0021
     },
     {
-     "name": "Pastel paper",
-     "tier": "niche"
+     "main": "Pastel paper",
+     "p": 0.0018
     },
     {
-     "name": "Sanded paper",
-     "tier": "niche"
+     "main": "Sanded paper",
+     "p": 0.0016
     },
     {
-     "name": "Rice paper",
-     "tier": "niche"
+     "main": "Rice paper",
+     "p": 0.0014
     },
     {
-     "name": "Kraft paper",
-     "tier": "niche"
+     "main": "Kraft paper",
+     "p": 0.0012
     },
     {
-     "name": "Cold-press paper",
-     "tier": "niche"
+     "main": "Cold-press paper",
+     "p": 0.001
     },
     {
-     "name": "Hot-press paper",
-     "tier": "niche"
+     "main": "Hot-press paper",
+     "p": 0.00089
     },
     {
-     "name": "Mat board",
-     "tier": "niche"
+     "main": "Mat board",
+     "p": 0.00078
     },
     {
-     "name": "Scratchboard",
-     "tier": "niche"
+     "main": "Scratchboard",
+     "p": 0.00067
     },
     {
-     "name": "Mylar",
-     "tier": "niche"
+     "main": "Mylar",
+     "p": 0.00059
     },
     {
-     "name": "Grid paper",
-     "tier": "niche"
+     "main": "Grid paper",
+     "p": 0.00051
     },
     {
-     "name": "Dot grid paper",
-     "tier": "niche"
+     "main": "Dot grid paper",
+     "p": 0.00044
     },
     {
-     "name": "Charcoal paper",
-     "tier": "niche"
+     "main": "Charcoal paper",
+     "p": 0.00039
     },
     {
-     "name": "Black paper",
-     "tier": "niche"
+     "main": "Black paper",
+     "p": 0.00034
     },
     {
-     "name": "Parchment",
-     "tier": "niche"
+     "main": "Parchment",
+     "p": 0.00029
     },
     {
-     "name": "Papyrus",
-     "tier": "niche"
+     "main": "Papyrus",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -2728,112 +2728,112 @@
    "topic": "Techniques",
    "answers": [
     {
-     "name": "Hatching",
-     "tier": "broad"
+     "main": "Hatching",
+     "p": 0.17
     },
     {
-     "name": "Cross-hatching",
-     "tier": "broad"
+     "main": "Cross-hatching",
+     "p": 0.15
     },
     {
-     "name": "Stippling",
-     "tier": "broad"
+     "main": "Stippling",
+     "p": 0.13
     },
     {
-     "name": "Line weight",
-     "tier": "broad"
+     "main": "Line weight",
+     "p": 0.11
     },
     {
-     "name": "Outlining",
-     "tier": "broad"
+     "main": "Outlining",
+     "p": 0.094
     },
     {
-     "name": "Ink wash",
-     "tier": "medium"
+     "main": "Ink wash",
+     "p": 0.041
     },
     {
-     "name": "Scribbling",
-     "tier": "medium"
+     "main": "Scribbling",
+     "p": 0.037
     },
     {
-     "name": "Contour lines",
-     "tier": "medium"
+     "main": "Contour lines",
+     "p": 0.033
     },
     {
-     "name": "Spot blacks",
-     "tier": "medium"
+     "main": "Spot blacks",
+     "p": 0.029
     },
     {
-     "name": "Dry brush",
-     "tier": "medium"
+     "main": "Dry brush",
+     "p": 0.026
     },
     {
-     "name": "Feathering",
-     "tier": "medium"
+     "main": "Feathering",
+     "p": 0.023
     },
     {
-     "name": "Pen and ink",
-     "tier": "niche"
+     "main": "Pen and ink",
+     "p": 0.0021
     },
     {
-     "name": "Brush and ink",
-     "tier": "niche"
+     "main": "Brush and ink",
+     "p": 0.0018
     },
     {
-     "name": "Sumi-e",
-     "tier": "niche"
+     "main": "Sumi-e",
+     "p": 0.0016
     },
     {
-     "name": "Calligraphy",
-     "tier": "niche"
+     "main": "Calligraphy",
+     "p": 0.0014
     },
     {
-     "name": "Crow quill",
-     "tier": "niche"
+     "main": "Crow quill",
+     "p": 0.0012
     },
     {
-     "name": "Nib",
-     "tier": "niche"
+     "main": "Nib",
+     "p": 0.001
     },
     {
-     "name": "Splatter",
-     "tier": "niche"
+     "main": "Splatter",
+     "p": 0.00089
     },
     {
-     "name": "Resist",
-     "tier": "niche"
+     "main": "Resist",
+     "p": 0.00078
     },
     {
-     "name": "Wet into wet ink",
-     "tier": "niche"
+     "main": "Wet into wet ink",
+     "p": 0.00067
     },
     {
-     "name": "Inking",
-     "tier": "niche"
+     "main": "Inking",
+     "p": 0.00059
     },
     {
-     "name": "Tight hatching",
-     "tier": "niche"
+     "main": "Tight hatching",
+     "p": 0.00051
     },
     {
-     "name": "Loose hatching",
-     "tier": "niche"
+     "main": "Loose hatching",
+     "p": 0.00044
     },
     {
-     "name": "Brush lettering",
-     "tier": "niche"
+     "main": "Brush lettering",
+     "p": 0.00039
     },
     {
-     "name": "Blotted line",
-     "tier": "niche"
+     "main": "Blotted line",
+     "p": 0.00034
     },
     {
-     "name": "Dot work",
-     "tier": "niche"
+     "main": "Dot work",
+     "p": 0.00029
     },
     {
-     "name": "Zentangle patterns",
-     "tier": "niche"
+     "main": "Zentangle patterns",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -2847,111 +2847,111 @@
    "topic": "Printmaking",
    "answers": [
     {
-     "name": "Woodcut",
-     "tier": "broad"
+     "main": "Woodcut",
+     "p": 0.17
     },
     {
-     "name": "Linocut",
-     "tier": "broad"
+     "main": "Linocut",
+     "p": 0.15
     },
     {
-     "name": "Etching",
-     "tier": "broad"
+     "main": "Etching",
+     "p": 0.13
     },
     {
-     "name": "Screen printing",
-     "tier": "broad"
+     "main": "Screen printing",
+     "p": 0.11
     },
     {
-     "name": "Stamp",
-     "tier": "broad"
+     "main": "Stamp",
+     "p": 0.094
     },
     {
-     "name": "Engraving",
-     "tier": "medium"
+     "main": "Engraving",
+     "p": 0.041
     },
     {
-     "name": "Lithography",
-     "tier": "medium"
+     "main": "Lithography",
+     "p": 0.037
     },
     {
-     "name": "Monotype",
-     "tier": "medium",
+     "main": "Monotype",
      "aliases": [
       "monoprint"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Relief printing",
-     "tier": "medium"
+     "main": "Relief printing",
+     "p": 0.029
     },
     {
-     "name": "Intaglio",
-     "tier": "medium"
+     "main": "Intaglio",
+     "p": 0.026
     },
     {
-     "name": "Block printing",
-     "tier": "medium"
+     "main": "Block printing",
+     "p": 0.023
     },
     {
-     "name": "Drypoint",
-     "tier": "niche"
+     "main": "Drypoint",
+     "p": 0.0021
     },
     {
-     "name": "Aquatint",
-     "tier": "niche"
+     "main": "Aquatint",
+     "p": 0.0018
     },
     {
-     "name": "Mezzotint",
-     "tier": "niche"
+     "main": "Mezzotint",
+     "p": 0.0016
     },
     {
-     "name": "Collagraph",
-     "tier": "niche"
+     "main": "Collagraph",
+     "p": 0.0014
     },
     {
-     "name": "Serigraphy",
-     "tier": "niche"
+     "main": "Serigraphy",
+     "p": 0.0012
     },
     {
-     "name": "Gelatin printing",
-     "tier": "niche"
+     "main": "Gelatin printing",
+     "p": 0.001
     },
     {
-     "name": "Cyanotype",
-     "tier": "niche"
+     "main": "Cyanotype",
+     "p": 0.00089
     },
     {
-     "name": "Chine-collé",
-     "tier": "niche"
+     "main": "Chine-collé",
+     "p": 0.00078
     },
     {
-     "name": "Letterpress",
-     "tier": "niche"
+     "main": "Letterpress",
+     "p": 0.00067
     },
     {
-     "name": "Wood engraving",
-     "tier": "niche"
+     "main": "Wood engraving",
+     "p": 0.00059
     },
     {
-     "name": "Photogravure",
-     "tier": "niche"
+     "main": "Photogravure",
+     "p": 0.00051
     },
     {
-     "name": "Stencil",
-     "tier": "niche"
+     "main": "Stencil",
+     "p": 0.00044
     },
     {
-     "name": "Risograph",
-     "tier": "niche"
+     "main": "Risograph",
+     "p": 0.00039
     },
     {
-     "name": "Planographic printing",
-     "tier": "niche"
+     "main": "Planographic printing",
+     "p": 0.00034
     },
     {
-     "name": "Burin",
-     "tier": "niche"
+     "main": "Burin",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -2965,104 +2965,104 @@
    "topic": "Techniques",
    "answers": [
     {
-     "name": "Blending",
-     "tier": "broad"
+     "main": "Blending",
+     "p": 0.17
     },
     {
-     "name": "Smudging",
-     "tier": "broad"
+     "main": "Smudging",
+     "p": 0.15
     },
     {
-     "name": "Layering",
-     "tier": "broad"
+     "main": "Layering",
+     "p": 0.13
     },
     {
-     "name": "Erasing",
-     "tier": "broad"
+     "main": "Erasing",
+     "p": 0.11
     },
     {
-     "name": "Shading",
-     "tier": "broad"
+     "main": "Shading",
+     "p": 0.094
     },
     {
-     "name": "Scumbling",
-     "tier": "medium"
+     "main": "Scumbling",
+     "p": 0.041
     },
     {
-     "name": "Feathering",
-     "tier": "medium"
+     "main": "Feathering",
+     "p": 0.037
     },
     {
-     "name": "Side strokes",
-     "tier": "medium"
+     "main": "Side strokes",
+     "p": 0.033
     },
     {
-     "name": "Hatching",
-     "tier": "medium"
+     "main": "Hatching",
+     "p": 0.029
     },
     {
-     "name": "Lifting out",
-     "tier": "medium"
+     "main": "Lifting out",
+     "p": 0.026
     },
     {
-     "name": "Burnishing",
-     "tier": "medium"
+     "main": "Burnishing",
+     "p": 0.023
     },
     {
-     "name": "Sgraffito",
-     "tier": "niche"
+     "main": "Sgraffito",
+     "p": 0.0021
     },
     {
-     "name": "Underpainting",
-     "tier": "niche"
+     "main": "Underpainting",
+     "p": 0.0018
     },
     {
-     "name": "Fixing between layers",
-     "tier": "niche"
+     "main": "Fixing between layers",
+     "p": 0.0016
     },
     {
-     "name": "Reductive drawing",
-     "tier": "niche"
+     "main": "Reductive drawing",
+     "p": 0.0014
     },
     {
-     "name": "Toned ground",
-     "tier": "niche"
+     "main": "Toned ground",
+     "p": 0.0012
     },
     {
-     "name": "Charcoal ground",
-     "tier": "niche"
+     "main": "Charcoal ground",
+     "p": 0.001
     },
     {
-     "name": "Broken color",
-     "tier": "niche"
+     "main": "Broken color",
+     "p": 0.00089
     },
     {
-     "name": "Dusting",
-     "tier": "niche"
+     "main": "Dusting",
+     "p": 0.00078
     },
     {
-     "name": "Using a chamois",
-     "tier": "niche"
+     "main": "Using a chamois",
+     "p": 0.00068
     },
     {
-     "name": "Blending stump work",
-     "tier": "niche"
+     "main": "Blending stump work",
+     "p": 0.00059
     },
     {
-     "name": "Highlighting with white chalk",
-     "tier": "niche"
+     "main": "Highlighting with white chalk",
+     "p": 0.00051
     },
     {
-     "name": "Trois crayons",
-     "tier": "niche"
+     "main": "Trois crayons",
+     "p": 0.00044
     },
     {
-     "name": "Erasure drawing",
-     "tier": "niche"
+     "main": "Erasure drawing",
+     "p": 0.00039
     },
     {
-     "name": "Masking",
-     "tier": "niche"
+     "main": "Masking",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -3076,136 +3076,136 @@
    "topic": "Digital Art",
    "answers": [
     {
-     "name": "Tablet",
-     "tier": "broad"
+     "main": "Tablet",
+     "p": 0.16
     },
     {
-     "name": "Stylus",
-     "tier": "broad"
+     "main": "Stylus",
+     "p": 0.14
     },
     {
-     "name": "Layers",
-     "tier": "broad"
+     "main": "Layers",
+     "p": 0.12
     },
     {
-     "name": "Brush",
-     "tier": "broad"
+     "main": "Brush",
+     "p": 0.1
     },
     {
-     "name": "Procreate",
-     "tier": "broad"
+     "main": "Procreate",
+     "p": 0.09
     },
     {
-     "name": "Photoshop",
-     "tier": "medium"
+     "main": "Photoshop",
+     "p": 0.039
     },
     {
-     "name": "Undo",
-     "tier": "medium"
+     "main": "Undo",
+     "p": 0.035
     },
     {
-     "name": "Pixel",
-     "tier": "medium"
+     "main": "Pixel",
+     "p": 0.031
     },
     {
-     "name": "Vector",
-     "tier": "medium"
+     "main": "Vector",
+     "p": 0.028
     },
     {
-     "name": "Raster",
-     "tier": "medium"
+     "main": "Raster",
+     "p": 0.025
     },
     {
-     "name": "Resolution",
-     "tier": "medium"
+     "main": "Resolution",
+     "p": 0.022
     },
     {
-     "name": "Eraser tool",
-     "tier": "medium"
+     "main": "Eraser tool",
+     "p": 0.02
     },
     {
-     "name": "Opacity",
-     "tier": "medium"
+     "main": "Opacity",
+     "p": 0.017
     },
     {
-     "name": "Illustrator",
-     "tier": "niche"
+     "main": "Illustrator",
+     "p": 0.002
     },
     {
-     "name": "Clip Studio Paint",
-     "tier": "niche"
+     "main": "Clip Studio Paint",
+     "p": 0.0017
     },
     {
-     "name": "Krita",
-     "tier": "niche"
+     "main": "Krita",
+     "p": 0.0015
     },
     {
-     "name": "Blend modes",
-     "tier": "niche"
+     "main": "Blend modes",
+     "p": 0.0013
     },
     {
-     "name": "Masking",
-     "tier": "niche"
+     "main": "Masking",
+     "p": 0.0011
     },
     {
-     "name": "Clipping mask",
-     "tier": "niche"
+     "main": "Clipping mask",
+     "p": 0.00098
     },
     {
-     "name": "Lasso tool",
-     "tier": "niche"
+     "main": "Lasso tool",
+     "p": 0.00085
     },
     {
-     "name": "Eyedropper",
-     "tier": "niche"
+     "main": "Eyedropper",
+     "p": 0.00074
     },
     {
-     "name": "DPI",
-     "tier": "niche"
+     "main": "DPI",
+     "p": 0.00064
     },
     {
-     "name": "Canvas size",
-     "tier": "niche"
+     "main": "Canvas size",
+     "p": 0.00056
     },
     {
-     "name": "Pressure sensitivity",
-     "tier": "niche"
+     "main": "Pressure sensitivity",
+     "p": 0.00049
     },
     {
-     "name": "Wacom",
-     "tier": "niche"
+     "main": "Wacom",
+     "p": 0.00042
     },
     {
-     "name": "Stabilizer",
-     "tier": "niche"
+     "main": "Stabilizer",
+     "p": 0.00037
     },
     {
-     "name": "Liquify",
-     "tier": "niche"
+     "main": "Liquify",
+     "p": 0.00032
     },
     {
-     "name": "Gradient tool",
-     "tier": "niche"
+     "main": "Gradient tool",
+     "p": 0.00028
     },
     {
-     "name": "Bucket fill",
-     "tier": "niche"
+     "main": "Bucket fill",
+     "p": 0.00024
     },
     {
-     "name": "Alpha lock",
-     "tier": "niche"
+     "main": "Alpha lock",
+     "p": 0.00021
     },
     {
-     "name": "RGB mode",
-     "tier": "niche"
+     "main": "RGB mode",
+     "p": 0.00018
     },
     {
-     "name": "File formats",
-     "tier": "niche"
+     "main": "File formats",
+     "p": 0.00016
     },
     {
-     "name": "Rendering",
-     "tier": "niche"
+     "main": "Rendering",
+     "p": 0.00014
     }
    ],
    "decoys": [
@@ -3219,104 +3219,104 @@
    "topic": "Practice",
    "answers": [
     {
-     "name": "Practice",
-     "tier": "broad"
+     "main": "Practice",
+     "p": 0.17
     },
     {
-     "name": "Ideas",
-     "tier": "broad"
+     "main": "Ideas",
+     "p": 0.15
     },
     {
-     "name": "Thumbnails",
-     "tier": "broad"
+     "main": "Thumbnails",
+     "p": 0.13
     },
     {
-     "name": "Studies",
-     "tier": "broad"
+     "main": "Studies",
+     "p": 0.11
     },
     {
-     "name": "Planning",
-     "tier": "broad"
+     "main": "Planning",
+     "p": 0.094
     },
     {
-     "name": "Observation",
-     "tier": "medium"
+     "main": "Observation",
+     "p": 0.041
     },
     {
-     "name": "Journaling",
-     "tier": "medium"
+     "main": "Journaling",
+     "p": 0.037
     },
     {
-     "name": "Gesture sketches",
-     "tier": "medium"
+     "main": "Gesture sketches",
+     "p": 0.033
     },
     {
-     "name": "Experimenting with materials",
-     "tier": "medium"
+     "main": "Experimenting with materials",
+     "p": 0.029
     },
     {
-     "name": "Brainstorming",
-     "tier": "medium"
+     "main": "Brainstorming",
+     "p": 0.026
     },
     {
-     "name": "Reference collection",
-     "tier": "medium"
+     "main": "Reference collection",
+     "p": 0.023
     },
     {
-     "name": "Visual diary",
-     "tier": "niche"
+     "main": "Visual diary",
+     "p": 0.0021
     },
     {
-     "name": "Master copies",
-     "tier": "niche"
+     "main": "Master copies",
+     "p": 0.0018
     },
     {
-     "name": "Color notes",
-     "tier": "niche"
+     "main": "Color notes",
+     "p": 0.0016
     },
     {
-     "name": "Value studies",
-     "tier": "niche"
+     "main": "Value studies",
+     "p": 0.0014
     },
     {
-     "name": "Composition studies",
-     "tier": "niche"
+     "main": "Composition studies",
+     "p": 0.0012
     },
     {
-     "name": "Plein air sketches",
-     "tier": "niche"
+     "main": "Plein air sketches",
+     "p": 0.001
     },
     {
-     "name": "Daily drawing habit",
-     "tier": "niche"
+     "main": "Daily drawing habit",
+     "p": 0.00089
     },
     {
-     "name": "Urban sketching",
-     "tier": "niche"
+     "main": "Urban sketching",
+     "p": 0.00078
     },
     {
-     "name": "Inktober",
-     "tier": "niche"
+     "main": "Inktober",
+     "p": 0.00068
     },
     {
-     "name": "Croquis",
-     "tier": "niche"
+     "main": "Croquis",
+     "p": 0.00059
     },
     {
-     "name": "Notes and annotations",
-     "tier": "niche"
+     "main": "Notes and annotations",
+     "p": 0.00051
     },
     {
-     "name": "Collage pages",
-     "tier": "niche"
+     "main": "Collage pages",
+     "p": 0.00044
     },
     {
-     "name": "Process documentation",
-     "tier": "niche"
+     "main": "Process documentation",
+     "p": 0.00039
     },
     {
-     "name": "Portfolio development",
-     "tier": "niche"
+     "main": "Portfolio development",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -3330,108 +3330,108 @@
    "topic": "Practice",
    "answers": [
     {
-     "name": "Brainstorm",
-     "tier": "broad"
+     "main": "Brainstorm",
+     "p": 0.17
     },
     {
-     "name": "Sketch",
-     "tier": "broad"
+     "main": "Sketch",
+     "p": 0.15
     },
     {
-     "name": "Draft",
-     "tier": "broad"
+     "main": "Draft",
+     "p": 0.13
     },
     {
-     "name": "Revise",
-     "tier": "broad"
+     "main": "Revise",
+     "p": 0.11
     },
     {
-     "name": "Final piece",
-     "tier": "broad"
+     "main": "Final piece",
+     "p": 0.094
     },
     {
-     "name": "Research",
-     "tier": "medium"
+     "main": "Research",
+     "p": 0.041
     },
     {
-     "name": "Thumbnails",
-     "tier": "medium"
+     "main": "Thumbnails",
+     "p": 0.037
     },
     {
-     "name": "Reference gathering",
-     "tier": "medium"
+     "main": "Reference gathering",
+     "p": 0.033
     },
     {
-     "name": "Critique",
-     "tier": "medium"
+     "main": "Critique",
+     "p": 0.029
     },
     {
-     "name": "Refine",
-     "tier": "medium"
+     "main": "Refine",
+     "p": 0.026
     },
     {
-     "name": "Present",
-     "tier": "medium"
+     "main": "Present",
+     "p": 0.023
     },
     {
-     "name": "Ideation",
-     "tier": "niche"
+     "main": "Ideation",
+     "p": 0.0021
     },
     {
-     "name": "Concept development",
-     "tier": "niche"
+     "main": "Concept development",
+     "p": 0.0018
     },
     {
-     "name": "Value study",
-     "tier": "niche"
+     "main": "Value study",
+     "p": 0.0016
     },
     {
-     "name": "Color study",
-     "tier": "niche"
+     "main": "Color study",
+     "p": 0.0014
     },
     {
-     "name": "Underdrawing",
-     "tier": "niche"
+     "main": "Underdrawing",
+     "p": 0.0012
     },
     {
-     "name": "Blocking in",
-     "tier": "niche"
+     "main": "Blocking in",
+     "p": 0.001
     },
     {
-     "name": "Rendering",
-     "tier": "niche"
+     "main": "Rendering",
+     "p": 0.00089
     },
     {
-     "name": "Detailing",
-     "tier": "niche"
+     "main": "Detailing",
+     "p": 0.00078
     },
     {
-     "name": "Reflection",
-     "tier": "niche"
+     "main": "Reflection",
+     "p": 0.00067
     },
     {
-     "name": "Artist statement",
-     "tier": "niche"
+     "main": "Artist statement",
+     "p": 0.00059
     },
     {
-     "name": "Exhibit",
-     "tier": "niche"
+     "main": "Exhibit",
+     "p": 0.00051
     },
     {
-     "name": "Documentation",
-     "tier": "niche"
+     "main": "Documentation",
+     "p": 0.00044
     },
     {
-     "name": "Matting",
-     "tier": "niche"
+     "main": "Matting",
+     "p": 0.00039
     },
     {
-     "name": "Framing",
-     "tier": "niche"
+     "main": "Framing",
+     "p": 0.00034
     },
     {
-     "name": "Self-assessment",
-     "tier": "niche"
+     "main": "Self-assessment",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -3445,115 +3445,115 @@
    "topic": "Critique",
    "answers": [
     {
-     "name": "Describe",
-     "tier": "broad"
+     "main": "Describe",
+     "p": 0.17
     },
     {
-     "name": "Analyze",
-     "tier": "broad"
+     "main": "Analyze",
+     "p": 0.15
     },
     {
-     "name": "Interpret",
-     "tier": "broad"
+     "main": "Interpret",
+     "p": 0.13
     },
     {
-     "name": "Judge",
-     "tier": "broad",
+     "main": "Judge",
      "aliases": [
       "evaluate"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Critique",
-     "tier": "broad"
+     "main": "Critique",
+     "p": 0.094
     },
     {
-     "name": "Feedback",
-     "tier": "medium"
+     "main": "Feedback",
+     "p": 0.041
     },
     {
-     "name": "Subject matter",
-     "tier": "medium"
+     "main": "Subject matter",
+     "p": 0.037
     },
     {
-     "name": "Composition",
-     "tier": "medium"
+     "main": "Composition",
+     "p": 0.033
     },
     {
-     "name": "Strengths",
-     "tier": "medium"
+     "main": "Strengths",
+     "p": 0.029
     },
     {
-     "name": "Content",
-     "tier": "medium"
+     "main": "Content",
+     "p": 0.026
     },
     {
-     "name": "Context",
-     "tier": "medium"
+     "main": "Context",
+     "p": 0.023
     },
     {
-     "name": "Formal analysis",
-     "tier": "niche"
+     "main": "Formal analysis",
+     "p": 0.0021
     },
     {
-     "name": "Feldman method",
-     "tier": "niche"
+     "main": "Feldman method",
+     "p": 0.0018
     },
     {
-     "name": "Aesthetic",
-     "tier": "niche"
+     "main": "Aesthetic",
+     "p": 0.0016
     },
     {
-     "name": "Craftsmanship",
-     "tier": "niche"
+     "main": "Craftsmanship",
+     "p": 0.0014
     },
     {
-     "name": "Intent",
-     "tier": "niche"
+     "main": "Intent",
+     "p": 0.0012
     },
     {
-     "name": "Meaning",
-     "tier": "niche"
+     "main": "Meaning",
+     "p": 0.001
     },
     {
-     "name": "Symbolism",
-     "tier": "niche"
+     "main": "Symbolism",
+     "p": 0.00089
     },
     {
-     "name": "Iconography",
-     "tier": "niche"
+     "main": "Iconography",
+     "p": 0.00078
     },
     {
-     "name": "Visual vocabulary",
-     "tier": "niche"
+     "main": "Visual vocabulary",
+     "p": 0.00067
     },
     {
-     "name": "Art criticism",
-     "tier": "niche"
+     "main": "Art criticism",
+     "p": 0.00059
     },
     {
-     "name": "Constructive criticism",
-     "tier": "niche"
+     "main": "Constructive criticism",
+     "p": 0.00051
     },
     {
-     "name": "Artist statement",
-     "tier": "niche"
+     "main": "Artist statement",
+     "p": 0.00044
     },
     {
-     "name": "Medium",
-     "tier": "niche"
+     "main": "Medium",
+     "p": 0.00039
     },
     {
-     "name": "Juxtaposition",
-     "tier": "niche"
+     "main": "Juxtaposition",
+     "p": 0.00034
     },
     {
-     "name": "Visual hierarchy",
-     "tier": "niche"
+     "main": "Visual hierarchy",
+     "p": 0.00029
     },
     {
-     "name": "Narrative",
-     "tier": "niche"
+     "main": "Narrative",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -3567,124 +3567,124 @@
    "topic": "Media",
    "answers": [
     {
-     "name": "Painting",
-     "tier": "broad"
+     "main": "Painting",
+     "p": 0.17
     },
     {
-     "name": "Sculpture",
-     "tier": "broad"
+     "main": "Sculpture",
+     "p": 0.14
     },
     {
-     "name": "Photography",
-     "tier": "broad"
+     "main": "Photography",
+     "p": 0.12
     },
     {
-     "name": "Printmaking",
-     "tier": "broad"
+     "main": "Printmaking",
+     "p": 0.11
     },
     {
-     "name": "Collage",
-     "tier": "broad"
+     "main": "Collage",
+     "p": 0.091
     },
     {
-     "name": "Ceramics",
-     "tier": "medium"
+     "main": "Ceramics",
+     "p": 0.04
     },
     {
-     "name": "Watercolor",
-     "tier": "medium"
+     "main": "Watercolor",
+     "p": 0.036
     },
     {
-     "name": "Acrylic",
-     "tier": "medium"
+     "main": "Acrylic",
+     "p": 0.032
     },
     {
-     "name": "Oil paint",
-     "tier": "medium"
+     "main": "Oil paint",
+     "p": 0.028
     },
     {
-     "name": "Digital art",
-     "tier": "medium"
+     "main": "Digital art",
+     "p": 0.025
     },
     {
-     "name": "Mixed media",
-     "tier": "medium"
+     "main": "Mixed media",
+     "p": 0.022
     },
     {
-     "name": "Textiles",
-     "tier": "medium"
+     "main": "Textiles",
+     "p": 0.02
     },
     {
-     "name": "Gouache",
-     "tier": "niche"
+     "main": "Gouache",
+     "p": 0.002
     },
     {
-     "name": "Encaustic",
-     "tier": "niche"
+     "main": "Encaustic",
+     "p": 0.0017
     },
     {
-     "name": "Fresco",
-     "tier": "niche"
+     "main": "Fresco",
+     "p": 0.0015
     },
     {
-     "name": "Tempera",
-     "tier": "niche"
+     "main": "Tempera",
+     "p": 0.0013
     },
     {
-     "name": "Mosaic",
-     "tier": "niche"
+     "main": "Mosaic",
+     "p": 0.0011
     },
     {
-     "name": "Glassblowing",
-     "tier": "niche"
+     "main": "Glassblowing",
+     "p": 0.001
     },
     {
-     "name": "Metalwork",
-     "tier": "niche"
+     "main": "Metalwork",
+     "p": 0.00087
     },
     {
-     "name": "Installation art",
-     "tier": "niche"
+     "main": "Installation art",
+     "p": 0.00076
     },
     {
-     "name": "Performance art",
-     "tier": "niche"
+     "main": "Performance art",
+     "p": 0.00066
     },
     {
-     "name": "Video art",
-     "tier": "niche"
+     "main": "Video art",
+     "p": 0.00057
     },
     {
-     "name": "Animation",
-     "tier": "niche"
+     "main": "Animation",
+     "p": 0.0005
     },
     {
-     "name": "Assemblage",
-     "tier": "niche"
+     "main": "Assemblage",
+     "p": 0.00043
     },
     {
-     "name": "Land art",
-     "tier": "niche"
+     "main": "Land art",
+     "p": 0.00038
     },
     {
-     "name": "Calligraphy",
-     "tier": "niche"
+     "main": "Calligraphy",
+     "p": 0.00033
     },
     {
-     "name": "Fiber art",
-     "tier": "niche"
+     "main": "Fiber art",
+     "p": 0.00029
     },
     {
-     "name": "Jewelry",
-     "tier": "niche"
+     "main": "Jewelry",
+     "p": 0.00025
     },
     {
-     "name": "Street art",
-     "tier": "niche"
+     "main": "Street art",
+     "p": 0.00022
     },
     {
-     "name": "Printed textiles",
-     "tier": "niche"
+     "main": "Printed textiles",
+     "p": 0.00019
     }
    ],
    "decoys": [
@@ -3698,147 +3698,147 @@
    "topic": "Artists",
    "answers": [
     {
-     "name": "Dr. Seuss",
-     "tier": "broad"
+     "main": "Dr. Seuss",
+     "p": 0.17
     },
     {
-     "name": "Charles Schulz",
-     "tier": "broad",
+     "main": "Charles Schulz",
      "aliases": [
       "Schulz"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Walt Disney",
-     "tier": "broad"
+     "main": "Walt Disney",
+     "p": 0.13
     },
     {
-     "name": "Stan Lee",
-     "tier": "broad"
+     "main": "Stan Lee",
+     "p": 0.11
     },
     {
-     "name": "Jack Kirby",
-     "tier": "broad",
+     "main": "Jack Kirby",
      "aliases": [
       "Kirby"
-     ]
+     ],
+     "p": 0.094
     },
     {
-     "name": "Maurice Sendak",
-     "tier": "medium",
+     "main": "Maurice Sendak",
      "aliases": [
       "Sendak"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Beatrix Potter",
-     "tier": "medium",
+     "main": "Beatrix Potter",
      "aliases": [
       "Potter"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Norman Rockwell",
-     "tier": "medium",
+     "main": "Norman Rockwell",
      "aliases": [
       "Rockwell"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Bill Watterson",
-     "tier": "medium",
+     "main": "Bill Watterson",
      "aliases": [
       "Watterson"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Osamu Tezuka",
-     "tier": "medium",
+     "main": "Osamu Tezuka",
      "aliases": [
       "Tezuka"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Hayao Miyazaki",
-     "tier": "medium",
+     "main": "Hayao Miyazaki",
      "aliases": [
       "Miyazaki"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Quentin Blake",
-     "tier": "niche"
+     "main": "Quentin Blake",
+     "p": 0.0021
     },
     {
-     "name": "Shel Silverstein",
-     "tier": "niche"
+     "main": "Shel Silverstein",
+     "p": 0.0018
     },
     {
-     "name": "Eric Carle",
-     "tier": "niche"
+     "main": "Eric Carle",
+     "p": 0.0016
     },
     {
-     "name": "Akira Toriyama",
-     "tier": "niche",
+     "main": "Akira Toriyama",
      "aliases": [
       "Toriyama"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Hergé",
-     "tier": "niche"
+     "main": "Hergé",
+     "p": 0.0012
     },
     {
-     "name": "Jim Davis",
-     "tier": "niche"
+     "main": "Jim Davis",
+     "p": 0.001
     },
     {
-     "name": "Gary Larson",
-     "tier": "niche"
+     "main": "Gary Larson",
+     "p": 0.00089
     },
     {
-     "name": "Will Eisner",
-     "tier": "niche"
+     "main": "Will Eisner",
+     "p": 0.00078
     },
     {
-     "name": "Art Spiegelman",
-     "tier": "niche"
+     "main": "Art Spiegelman",
+     "p": 0.00067
     },
     {
-     "name": "Chris Van Allsburg",
-     "tier": "niche"
+     "main": "Chris Van Allsburg",
+     "p": 0.00059
     },
     {
-     "name": "Arthur Rackham",
-     "tier": "niche"
+     "main": "Arthur Rackham",
+     "p": 0.00051
     },
     {
-     "name": "John Tenniel",
-     "tier": "niche"
+     "main": "John Tenniel",
+     "p": 0.00044
     },
     {
-     "name": "Mary Blair",
-     "tier": "niche"
+     "main": "Mary Blair",
+     "p": 0.00039
     },
     {
-     "name": "Jim Lee",
-     "tier": "niche"
+     "main": "Jim Lee",
+     "p": 0.00034
     },
     {
-     "name": "Raina Telgemeier",
-     "tier": "niche"
+     "main": "Raina Telgemeier",
+     "p": 0.00029
     },
     {
-     "name": "Gustave Doré",
-     "tier": "niche"
+     "main": "Gustave Doré",
+     "p": 0.00025
     },
     {
-     "name": "Moebius",
-     "tier": "niche"
+     "main": "Moebius",
+     "p": 0.00022
     },
     {
-     "name": "Frank Miller",
-     "tier": "niche"
+     "main": "Frank Miller",
+     "p": 0.00019
     }
    ],
    "decoys": [
@@ -3852,133 +3852,133 @@
    "topic": "Art History",
    "answers": [
     {
-     "name": "Leonardo da Vinci",
-     "tier": "broad",
+     "main": "Leonardo da Vinci",
      "aliases": [
       "da Vinci"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Michelangelo",
-     "tier": "broad"
+     "main": "Michelangelo",
+     "p": 0.17
     },
     {
-     "name": "Raphael",
-     "tier": "broad"
+     "main": "Raphael",
+     "p": 0.15
     },
     {
-     "name": "Donatello",
-     "tier": "broad"
+     "main": "Donatello",
+     "p": 0.13
     },
     {
-     "name": "Sandro Botticelli",
-     "tier": "medium",
+     "main": "Sandro Botticelli",
      "aliases": [
       "Botticelli"
-     ]
+     ],
+     "p": 0.048
     },
     {
-     "name": "Titian",
-     "tier": "medium"
+     "main": "Titian",
+     "p": 0.042
     },
     {
-     "name": "Albrecht Dürer",
-     "tier": "medium",
+     "main": "Albrecht Dürer",
      "aliases": [
       "Dürer"
-     ]
+     ],
+     "p": 0.038
     },
     {
-     "name": "Jan van Eyck",
-     "tier": "medium",
+     "main": "Jan van Eyck",
      "aliases": [
       "van Eyck"
-     ]
+     ],
+     "p": 0.034
     },
     {
-     "name": "Giotto",
-     "tier": "medium"
+     "main": "Giotto",
+     "p": 0.03
     },
     {
-     "name": "Masaccio",
-     "tier": "niche"
+     "main": "Masaccio",
+     "p": 0.0024
     },
     {
-     "name": "Fra Angelico",
-     "tier": "niche"
+     "main": "Fra Angelico",
+     "p": 0.0021
     },
     {
-     "name": "Piero della Francesca",
-     "tier": "niche"
+     "main": "Piero della Francesca",
+     "p": 0.0018
     },
     {
-     "name": "Andrea Mantegna",
-     "tier": "niche",
+     "main": "Andrea Mantegna",
      "aliases": [
       "Mantegna"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Hans Holbein",
-     "tier": "niche",
+     "main": "Hans Holbein",
      "aliases": [
       "Holbein"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Pieter Bruegel",
-     "tier": "niche",
+     "main": "Pieter Bruegel",
      "aliases": [
       "Bruegel"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Hieronymus Bosch",
-     "tier": "niche",
+     "main": "Hieronymus Bosch",
      "aliases": [
       "Bosch"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Filippo Brunelleschi",
-     "tier": "niche",
+     "main": "Filippo Brunelleschi",
      "aliases": [
       "Brunelleschi"
-     ]
+     ],
+     "p": 0.0009
     },
     {
-     "name": "Lorenzo Ghiberti",
-     "tier": "niche",
+     "main": "Lorenzo Ghiberti",
      "aliases": [
       "Ghiberti"
-     ]
+     ],
+     "p": 0.00078
     },
     {
-     "name": "Giorgione",
-     "tier": "niche"
+     "main": "Giorgione",
+     "p": 0.00068
     },
     {
-     "name": "Tintoretto",
-     "tier": "niche"
+     "main": "Tintoretto",
+     "p": 0.00059
     },
     {
-     "name": "Paolo Veronese",
-     "tier": "niche",
+     "main": "Paolo Veronese",
      "aliases": [
       "Veronese"
-     ]
+     ],
+     "p": 0.00052
     },
     {
-     "name": "Correggio",
-     "tier": "niche"
+     "main": "Correggio",
+     "p": 0.00045
     },
     {
-     "name": "Perugino",
-     "tier": "niche"
+     "main": "Perugino",
+     "p": 0.00039
     },
     {
-     "name": "Sofonisba Anguissola",
-     "tier": "niche"
+     "main": "Sofonisba Anguissola",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -3992,170 +3992,170 @@
    "topic": "Art History",
    "answers": [
     {
-     "name": "Andy Warhol",
-     "tier": "broad",
+     "main": "Andy Warhol",
      "aliases": [
       "Warhol"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Frida Kahlo",
-     "tier": "broad",
+     "main": "Frida Kahlo",
      "aliases": [
       "Kahlo"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Salvador Dalí",
-     "tier": "broad",
+     "main": "Salvador Dalí",
      "aliases": [
       "Dalí"
-     ]
+     ],
+     "p": 0.13
     },
     {
-     "name": "Jackson Pollock",
-     "tier": "broad",
+     "main": "Jackson Pollock",
      "aliases": [
       "Pollock"
-     ]
+     ],
+     "p": 0.11
     },
     {
-     "name": "Banksy",
-     "tier": "broad"
+     "main": "Banksy",
+     "p": 0.094
     },
     {
-     "name": "Georgia O'Keeffe",
-     "tier": "medium",
+     "main": "Georgia O'Keeffe",
      "aliases": [
       "O'Keeffe"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Roy Lichtenstein",
-     "tier": "medium",
+     "main": "Roy Lichtenstein",
      "aliases": [
       "Lichtenstein"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Keith Haring",
-     "tier": "medium",
+     "main": "Keith Haring",
      "aliases": [
       "Haring"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Jean-Michel Basquiat",
-     "tier": "medium",
+     "main": "Jean-Michel Basquiat",
      "aliases": [
       "Basquiat"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Yayoi Kusama",
-     "tier": "medium",
+     "main": "Yayoi Kusama",
      "aliases": [
       "Kusama"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "René Magritte",
-     "tier": "medium",
+     "main": "René Magritte",
      "aliases": [
       "Magritte"
-     ]
+     ],
+     "p": 0.023
     },
     {
-     "name": "Mark Rothko",
-     "tier": "niche",
+     "main": "Mark Rothko",
      "aliases": [
       "Rothko"
-     ]
+     ],
+     "p": 0.0021
     },
     {
-     "name": "Piet Mondrian",
-     "tier": "niche",
+     "main": "Piet Mondrian",
      "aliases": [
       "Mondrian"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Wassily Kandinsky",
-     "tier": "niche",
+     "main": "Wassily Kandinsky",
      "aliases": [
       "Kandinsky"
-     ]
+     ],
+     "p": 0.0016
     },
     {
-     "name": "Joan Miró",
-     "tier": "niche",
+     "main": "Joan Miró",
      "aliases": [
       "Miró"
-     ]
+     ],
+     "p": 0.0014
     },
     {
-     "name": "Jacob Lawrence",
-     "tier": "niche"
+     "main": "Jacob Lawrence",
+     "p": 0.0012
     },
     {
-     "name": "Romare Bearden",
-     "tier": "niche"
+     "main": "Romare Bearden",
+     "p": 0.001
     },
     {
-     "name": "Kehinde Wiley",
-     "tier": "niche"
+     "main": "Kehinde Wiley",
+     "p": 0.00089
     },
     {
-     "name": "Kerry James Marshall",
-     "tier": "niche"
+     "main": "Kerry James Marshall",
+     "p": 0.00078
     },
     {
-     "name": "David Hockney",
-     "tier": "niche",
+     "main": "David Hockney",
      "aliases": [
       "Hockney"
-     ]
+     ],
+     "p": 0.00067
     },
     {
-     "name": "Jeff Koons",
-     "tier": "niche",
+     "main": "Jeff Koons",
      "aliases": [
       "Koons"
-     ]
+     ],
+     "p": 0.00059
     },
     {
-     "name": "Ai Weiwei",
-     "tier": "niche"
+     "main": "Ai Weiwei",
+     "p": 0.00051
     },
     {
-     "name": "Takashi Murakami",
-     "tier": "niche",
+     "main": "Takashi Murakami",
      "aliases": [
       "Murakami"
-     ]
+     ],
+     "p": 0.00044
     },
     {
-     "name": "Faith Ringgold",
-     "tier": "niche"
+     "main": "Faith Ringgold",
+     "p": 0.00039
     },
     {
-     "name": "Cindy Sherman",
-     "tier": "niche"
+     "main": "Cindy Sherman",
+     "p": 0.00034
     },
     {
-     "name": "Shepard Fairey",
-     "tier": "niche"
+     "main": "Shepard Fairey",
+     "p": 0.00029
     },
     {
-     "name": "Chuck Close",
-     "tier": "niche"
+     "main": "Chuck Close",
+     "p": 0.00025
     },
     {
-     "name": "Edward Hopper",
-     "tier": "niche",
+     "main": "Edward Hopper",
      "aliases": [
       "Hopper"
-     ]
+     ],
+     "p": 0.00022
     }
    ],
    "decoys": [
@@ -4169,145 +4169,145 @@
    "topic": "Art History",
    "answers": [
     {
-     "name": "Claude Monet",
-     "tier": "broad",
+     "main": "Claude Monet",
      "aliases": [
       "Monet"
-     ]
+     ],
+     "p": 0.19
     },
     {
-     "name": "Vincent van Gogh",
-     "tier": "broad",
+     "main": "Vincent van Gogh",
      "aliases": [
       "van Gogh"
-     ]
+     ],
+     "p": 0.17
     },
     {
-     "name": "Edgar Degas",
-     "tier": "broad",
+     "main": "Edgar Degas",
      "aliases": [
       "Degas"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Pierre-Auguste Renoir",
-     "tier": "broad",
+     "main": "Pierre-Auguste Renoir",
      "aliases": [
       "Renoir"
-     ]
+     ],
+     "p": 0.12
     },
     {
-     "name": "Paul Cézanne",
-     "tier": "medium",
+     "main": "Paul Cézanne",
      "aliases": [
       "Cézanne"
-     ]
+     ],
+     "p": 0.046
     },
     {
-     "name": "Georges Seurat",
-     "tier": "medium",
+     "main": "Georges Seurat",
      "aliases": [
       "Seurat"
-     ]
+     ],
+     "p": 0.041
     },
     {
-     "name": "Paul Gauguin",
-     "tier": "medium",
+     "main": "Paul Gauguin",
      "aliases": [
       "Gauguin"
-     ]
+     ],
+     "p": 0.037
     },
     {
-     "name": "Édouard Manet",
-     "tier": "medium",
+     "main": "Édouard Manet",
      "aliases": [
       "Manet"
-     ]
+     ],
+     "p": 0.033
     },
     {
-     "name": "Mary Cassatt",
-     "tier": "medium",
+     "main": "Mary Cassatt",
      "aliases": [
       "Cassatt"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Camille Pissarro",
-     "tier": "medium",
+     "main": "Camille Pissarro",
      "aliases": [
       "Pissarro"
-     ]
+     ],
+     "p": 0.026
     },
     {
-     "name": "Berthe Morisot",
-     "tier": "niche",
+     "main": "Berthe Morisot",
      "aliases": [
       "Morisot"
-     ]
+     ],
+     "p": 0.0023
     },
     {
-     "name": "Alfred Sisley",
-     "tier": "niche",
+     "main": "Alfred Sisley",
      "aliases": [
       "Sisley"
-     ]
+     ],
+     "p": 0.002
     },
     {
-     "name": "Henri de Toulouse-Lautrec",
-     "tier": "niche",
+     "main": "Henri de Toulouse-Lautrec",
      "aliases": [
       "Toulouse-Lautrec"
-     ]
+     ],
+     "p": 0.0018
     },
     {
-     "name": "Gustave Caillebotte",
-     "tier": "niche",
+     "main": "Gustave Caillebotte",
      "aliases": [
       "Caillebotte"
-     ]
+     ],
+     "p": 0.0015
     },
     {
-     "name": "Paul Signac",
-     "tier": "niche",
+     "main": "Paul Signac",
      "aliases": [
       "Signac"
-     ]
+     ],
+     "p": 0.0013
     },
     {
-     "name": "Henri Rousseau",
-     "tier": "niche",
+     "main": "Henri Rousseau",
      "aliases": [
       "Rousseau"
-     ]
+     ],
+     "p": 0.0012
     },
     {
-     "name": "Frédéric Bazille",
-     "tier": "niche",
+     "main": "Frédéric Bazille",
      "aliases": [
       "Bazille"
-     ]
+     ],
+     "p": 0.001
     },
     {
-     "name": "Childe Hassam",
-     "tier": "niche"
+     "main": "Childe Hassam",
+     "p": 0.00087
     },
     {
-     "name": "Pierre Bonnard",
-     "tier": "niche",
+     "main": "Pierre Bonnard",
      "aliases": [
       "Bonnard"
-     ]
+     ],
+     "p": 0.00076
     },
     {
-     "name": "Édouard Vuillard",
-     "tier": "niche",
+     "main": "Édouard Vuillard",
      "aliases": [
       "Vuillard"
-     ]
+     ],
+     "p": 0.00066
     },
     {
-     "name": "Armand Guillaumin",
-     "tier": "niche"
+     "main": "Armand Guillaumin",
+     "p": 0.00058
     }
    ],
    "decoys": [
@@ -4321,108 +4321,108 @@
    "topic": "Practice",
    "answers": [
     {
-     "name": "Photograph",
-     "tier": "broad"
+     "main": "Photograph",
+     "p": 0.17
     },
     {
-     "name": "Model",
-     "tier": "broad"
+     "main": "Model",
+     "p": 0.15
     },
     {
-     "name": "Mirror",
-     "tier": "broad"
+     "main": "Mirror",
+     "p": 0.13
     },
     {
-     "name": "Still life setup",
-     "tier": "broad"
+     "main": "Still life setup",
+     "p": 0.11
     },
     {
-     "name": "Real life",
-     "tier": "broad"
+     "main": "Real life",
+     "p": 0.094
     },
     {
-     "name": "Live model",
-     "tier": "medium"
+     "main": "Live model",
+     "p": 0.041
     },
     {
-     "name": "Plaster cast",
-     "tier": "medium"
+     "main": "Plaster cast",
+     "p": 0.037
     },
     {
-     "name": "Skeleton",
-     "tier": "medium"
+     "main": "Skeleton",
+     "p": 0.033
     },
     {
-     "name": "Mannequin",
-     "tier": "medium"
+     "main": "Mannequin",
+     "p": 0.029
     },
     {
-     "name": "Nature",
-     "tier": "medium"
+     "main": "Nature",
+     "p": 0.026
     },
     {
-     "name": "Pose reference website",
-     "tier": "medium"
+     "main": "Pose reference website",
+     "p": 0.023
     },
     {
-     "name": "Anatomy book",
-     "tier": "niche"
+     "main": "Anatomy book",
+     "p": 0.0021
     },
     {
-     "name": "Master drawings",
-     "tier": "niche"
+     "main": "Master drawings",
+     "p": 0.0018
     },
     {
-     "name": "3D modeling software",
-     "tier": "niche"
+     "main": "3D modeling software",
+     "p": 0.0016
     },
     {
-     "name": "Gesture timer",
-     "tier": "niche"
+     "main": "Gesture timer",
+     "p": 0.0014
     },
     {
-     "name": "Video frames",
-     "tier": "niche"
+     "main": "Video frames",
+     "p": 0.0012
     },
     {
-     "name": "Museum visit",
-     "tier": "niche"
+     "main": "Museum visit",
+     "p": 0.001
     },
     {
-     "name": "Zoo animals",
-     "tier": "niche"
+     "main": "Zoo animals",
+     "p": 0.00089
     },
     {
-     "name": "Self-portrait mirror",
-     "tier": "niche"
+     "main": "Self-portrait mirror",
+     "p": 0.00078
     },
     {
-     "name": "Thumbnails",
-     "tier": "niche"
+     "main": "Thumbnails",
+     "p": 0.00067
     },
     {
-     "name": "Color swatches",
-     "tier": "niche"
+     "main": "Color swatches",
+     "p": 0.00059
     },
     {
-     "name": "Value finder",
-     "tier": "niche"
+     "main": "Value finder",
+     "p": 0.00051
     },
     {
-     "name": "Viewfinder",
-     "tier": "niche"
+     "main": "Viewfinder",
+     "p": 0.00044
     },
     {
-     "name": "Proportional divider",
-     "tier": "niche"
+     "main": "Proportional divider",
+     "p": 0.00039
     },
     {
-     "name": "Camera lucida",
-     "tier": "niche"
+     "main": "Camera lucida",
+     "p": 0.00034
     },
     {
-     "name": "Camera obscura",
-     "tier": "niche"
+     "main": "Camera obscura",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -4436,104 +4436,104 @@
    "topic": "Tools and Materials",
    "answers": [
     {
-     "name": "Eraser",
-     "tier": "broad"
+     "main": "Eraser",
+     "p": 0.17
     },
     {
-     "name": "Kneaded eraser",
-     "tier": "broad"
+     "main": "Kneaded eraser",
+     "p": 0.15
     },
     {
-     "name": "Erase",
-     "tier": "broad"
+     "main": "Erase",
+     "p": 0.13
     },
     {
-     "name": "Redraw",
-     "tier": "broad"
+     "main": "Redraw",
+     "p": 0.11
     },
     {
-     "name": "White out",
-     "tier": "broad"
+     "main": "White out",
+     "p": 0.094
     },
     {
-     "name": "Electric eraser",
-     "tier": "medium"
+     "main": "Electric eraser",
+     "p": 0.041
     },
     {
-     "name": "Erasing shield",
-     "tier": "medium"
+     "main": "Erasing shield",
+     "p": 0.037
     },
     {
-     "name": "Lifting with tape",
-     "tier": "medium"
+     "main": "Lifting with tape",
+     "p": 0.033
     },
     {
-     "name": "Covering with gouache",
-     "tier": "medium"
+     "main": "Covering with gouache",
+     "p": 0.029
     },
     {
-     "name": "Starting over",
-     "tier": "medium"
+     "main": "Starting over",
+     "p": 0.026
     },
     {
-     "name": "Light layers",
-     "tier": "medium"
+     "main": "Light layers",
+     "p": 0.023
     },
     {
-     "name": "Vinyl eraser",
-     "tier": "niche"
+     "main": "Vinyl eraser",
+     "p": 0.0021
     },
     {
-     "name": "Gum eraser",
-     "tier": "niche"
+     "main": "Gum eraser",
+     "p": 0.0018
     },
     {
-     "name": "Pencil eraser",
-     "tier": "niche"
+     "main": "Pencil eraser",
+     "p": 0.0016
     },
     {
-     "name": "Correction tape",
-     "tier": "niche"
+     "main": "Correction tape",
+     "p": 0.0014
     },
     {
-     "name": "Digital undo",
-     "tier": "niche"
+     "main": "Digital undo",
+     "p": 0.0012
     },
     {
-     "name": "Scraping with a blade",
-     "tier": "niche"
+     "main": "Scraping with a blade",
+     "p": 0.001
     },
     {
-     "name": "Bread crumbs",
-     "tier": "niche"
+     "main": "Bread crumbs",
+     "p": 0.00089
     },
     {
-     "name": "Fixative layer",
-     "tier": "niche"
+     "main": "Fixative layer",
+     "p": 0.00078
     },
     {
-     "name": "Masking",
-     "tier": "niche"
+     "main": "Masking",
+     "p": 0.00068
     },
     {
-     "name": "Tracing onto new paper",
-     "tier": "niche"
+     "main": "Tracing onto new paper",
+     "p": 0.00059
     },
     {
-     "name": "Integrating the mistake",
-     "tier": "niche"
+     "main": "Integrating the mistake",
+     "p": 0.00051
     },
     {
-     "name": "Lightbox transfer",
-     "tier": "niche"
+     "main": "Lightbox transfer",
+     "p": 0.00044
     },
     {
-     "name": "Brush away crumbs",
-     "tier": "niche"
+     "main": "Brush away crumbs",
+     "p": 0.00039
     },
     {
-     "name": "Feather duster",
-     "tier": "niche"
+     "main": "Feather duster",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -4547,117 +4547,117 @@
    "topic": "Art History",
    "answers": [
     {
-     "name": "Louvre",
-     "tier": "broad"
+     "main": "Louvre",
+     "p": 0.19
     },
     {
-     "name": "Metropolitan Museum of Art",
-     "tier": "broad",
+     "main": "Metropolitan Museum of Art",
      "aliases": [
       "the Met"
-     ]
+     ],
+     "p": 0.16
     },
     {
-     "name": "Museum of Modern Art",
-     "tier": "broad",
+     "main": "Museum of Modern Art",
      "aliases": [
       "MoMA"
-     ]
+     ],
+     "p": 0.14
     },
     {
-     "name": "Uffizi",
-     "tier": "broad"
+     "main": "Uffizi",
+     "p": 0.12
     },
     {
-     "name": "Prado",
-     "tier": "medium"
+     "main": "Prado",
+     "p": 0.045
     },
     {
-     "name": "Rijksmuseum",
-     "tier": "medium"
+     "main": "Rijksmuseum",
+     "p": 0.04
     },
     {
-     "name": "Tate Modern",
-     "tier": "medium"
+     "main": "Tate Modern",
+     "p": 0.036
     },
     {
-     "name": "British Museum",
-     "tier": "medium"
+     "main": "British Museum",
+     "p": 0.032
     },
     {
-     "name": "National Gallery",
-     "tier": "medium"
+     "main": "National Gallery",
+     "p": 0.028
     },
     {
-     "name": "Art Institute of Chicago",
-     "tier": "medium"
+     "main": "Art Institute of Chicago",
+     "p": 0.025
     },
     {
-     "name": "Guggenheim",
-     "tier": "medium"
+     "main": "Guggenheim",
+     "p": 0.022
     },
     {
-     "name": "Musée d'Orsay",
-     "tier": "niche"
+     "main": "Musée d'Orsay",
+     "p": 0.0023
     },
     {
-     "name": "Hermitage",
-     "tier": "niche"
+     "main": "Hermitage",
+     "p": 0.002
     },
     {
-     "name": "Van Gogh Museum",
-     "tier": "niche"
+     "main": "Van Gogh Museum",
+     "p": 0.0017
     },
     {
-     "name": "Vatican Museums",
-     "tier": "niche"
+     "main": "Vatican Museums",
+     "p": 0.0015
     },
     {
-     "name": "Getty Center",
-     "tier": "niche"
+     "main": "Getty Center",
+     "p": 0.0013
     },
     {
-     "name": "Whitney Museum",
-     "tier": "niche"
+     "main": "Whitney Museum",
+     "p": 0.0011
     },
     {
-     "name": "Smithsonian American Art Museum",
-     "tier": "niche"
+     "main": "Smithsonian American Art Museum",
+     "p": 0.00098
     },
     {
-     "name": "National Gallery of Art",
-     "tier": "niche"
+     "main": "National Gallery of Art",
+     "p": 0.00085
     },
     {
-     "name": "Centre Pompidou",
-     "tier": "niche"
+     "main": "Centre Pompidou",
+     "p": 0.00074
     },
     {
-     "name": "Albertina",
-     "tier": "niche"
+     "main": "Albertina",
+     "p": 0.00064
     },
     {
-     "name": "Philadelphia Museum of Art",
-     "tier": "niche"
+     "main": "Philadelphia Museum of Art",
+     "p": 0.00056
     },
     {
-     "name": "Los Angeles County Museum of Art",
-     "tier": "niche",
+     "main": "Los Angeles County Museum of Art",
      "aliases": [
       "LACMA"
-     ]
+     ],
+     "p": 0.00049
     },
     {
-     "name": "Frida Kahlo Museum",
-     "tier": "niche"
+     "main": "Frida Kahlo Museum",
+     "p": 0.00042
     },
     {
-     "name": "Broad Museum",
-     "tier": "niche"
+     "main": "Broad Museum",
+     "p": 0.00037
     },
     {
-     "name": "Belvedere",
-     "tier": "niche"
+     "main": "Belvedere",
+     "p": 0.00032
     }
    ],
    "decoys": [
@@ -4671,108 +4671,108 @@
    "topic": "Tools and Materials",
    "answers": [
     {
-     "name": "Round brush",
-     "tier": "broad"
+     "main": "Round brush",
+     "p": 0.17
     },
     {
-     "name": "Flat brush",
-     "tier": "broad"
+     "main": "Flat brush",
+     "p": 0.15
     },
     {
-     "name": "Fan brush",
-     "tier": "broad"
+     "main": "Fan brush",
+     "p": 0.13
     },
     {
-     "name": "Detail brush",
-     "tier": "broad"
+     "main": "Detail brush",
+     "p": 0.11
     },
     {
-     "name": "Stroke",
-     "tier": "broad"
+     "main": "Stroke",
+     "p": 0.094
     },
     {
-     "name": "Filbert brush",
-     "tier": "medium"
+     "main": "Filbert brush",
+     "p": 0.041
     },
     {
-     "name": "Angle brush",
-     "tier": "medium"
+     "main": "Angle brush",
+     "p": 0.037
     },
     {
-     "name": "Liner brush",
-     "tier": "medium"
+     "main": "Liner brush",
+     "p": 0.033
     },
     {
-     "name": "Mop brush",
-     "tier": "medium"
+     "main": "Mop brush",
+     "p": 0.029
     },
     {
-     "name": "Dry brush",
-     "tier": "medium"
+     "main": "Dry brush",
+     "p": 0.026
     },
     {
-     "name": "Wash",
-     "tier": "medium"
+     "main": "Wash",
+     "p": 0.023
     },
     {
-     "name": "Rigger brush",
-     "tier": "niche"
+     "main": "Rigger brush",
+     "p": 0.0021
     },
     {
-     "name": "Sumi brush",
-     "tier": "niche"
+     "main": "Sumi brush",
+     "p": 0.0018
     },
     {
-     "name": "Script liner",
-     "tier": "niche"
+     "main": "Script liner",
+     "p": 0.0016
     },
     {
-     "name": "Dagger brush",
-     "tier": "niche"
+     "main": "Dagger brush",
+     "p": 0.0014
     },
     {
-     "name": "Bright brush",
-     "tier": "niche"
+     "main": "Bright brush",
+     "p": 0.0012
     },
     {
-     "name": "Stippling brush",
-     "tier": "niche"
+     "main": "Stippling brush",
+     "p": 0.001
     },
     {
-     "name": "Sable brush",
-     "tier": "niche"
+     "main": "Sable brush",
+     "p": 0.00089
     },
     {
-     "name": "Synthetic brush",
-     "tier": "niche"
+     "main": "Synthetic brush",
+     "p": 0.00078
     },
     {
-     "name": "Hog bristle",
-     "tier": "niche"
+     "main": "Hog bristle",
+     "p": 0.00067
     },
     {
-     "name": "Impasto stroke",
-     "tier": "niche"
+     "main": "Impasto stroke",
+     "p": 0.00059
     },
     {
-     "name": "Glazing",
-     "tier": "niche"
+     "main": "Glazing",
+     "p": 0.00051
     },
     {
-     "name": "Scumble stroke",
-     "tier": "niche"
+     "main": "Scumble stroke",
+     "p": 0.00044
     },
     {
-     "name": "Splatter",
-     "tier": "niche"
+     "main": "Splatter",
+     "p": 0.00039
     },
     {
-     "name": "Sgraffito stroke",
-     "tier": "niche"
+     "main": "Sgraffito stroke",
+     "p": 0.00034
     },
     {
-     "name": "Calligraphic stroke",
-     "tier": "niche"
+     "main": "Calligraphic stroke",
+     "p": 0.00029
     }
    ],
    "decoys": [
@@ -4786,100 +4786,100 @@
    "topic": "Observation",
    "answers": [
     {
-     "name": "Proportion",
-     "tier": "broad"
+     "main": "Proportion",
+     "p": 0.19
     },
     {
-     "name": "Scale",
-     "tier": "broad"
+     "main": "Scale",
+     "p": 0.17
     },
     {
-     "name": "Measuring",
-     "tier": "broad"
+     "main": "Measuring",
+     "p": 0.14
     },
     {
-     "name": "Sighting",
-     "tier": "broad"
+     "main": "Sighting",
+     "p": 0.12
     },
     {
-     "name": "Comparative measurement",
-     "tier": "medium"
+     "main": "Comparative measurement",
+     "p": 0.046
     },
     {
-     "name": "Plumb line",
-     "tier": "medium"
+     "main": "Plumb line",
+     "p": 0.041
     },
     {
-     "name": "Angle sighting",
-     "tier": "medium"
+     "main": "Angle sighting",
+     "p": 0.037
     },
     {
-     "name": "Grid method",
-     "tier": "medium"
+     "main": "Grid method",
+     "p": 0.033
     },
     {
-     "name": "Ratio",
-     "tier": "medium"
+     "main": "Ratio",
+     "p": 0.029
     },
     {
-     "name": "Unit of measure",
-     "tier": "medium"
+     "main": "Unit of measure",
+     "p": 0.026
     },
     {
-     "name": "Envelope",
-     "tier": "niche"
+     "main": "Envelope",
+     "p": 0.0023
     },
     {
-     "name": "Negative shapes",
-     "tier": "niche"
+     "main": "Negative shapes",
+     "p": 0.002
     },
     {
-     "name": "Landmarks",
-     "tier": "niche"
+     "main": "Landmarks",
+     "p": 0.0017
     },
     {
-     "name": "Triangulation",
-     "tier": "niche"
+     "main": "Triangulation",
+     "p": 0.0015
     },
     {
-     "name": "Sight-size method",
-     "tier": "niche"
+     "main": "Sight-size method",
+     "p": 0.0013
     },
     {
-     "name": "Proportional dividers",
-     "tier": "niche"
+     "main": "Proportional dividers",
+     "p": 0.0012
     },
     {
-     "name": "Thumb measuring",
-     "tier": "niche"
+     "main": "Thumb measuring",
+     "p": 0.001
     },
     {
-     "name": "Head units",
-     "tier": "niche"
+     "main": "Head units",
+     "p": 0.00087
     },
     {
-     "name": "Golden ratio",
-     "tier": "niche"
+     "main": "Golden ratio",
+     "p": 0.00076
     },
     {
-     "name": "Fibonacci sequence",
-     "tier": "niche"
+     "main": "Fibonacci sequence",
+     "p": 0.00066
     },
     {
-     "name": "Foreshortening",
-     "tier": "niche"
+     "main": "Foreshortening",
+     "p": 0.00057
     },
     {
-     "name": "Relative size",
-     "tier": "niche"
+     "main": "Relative size",
+     "p": 0.0005
     },
     {
-     "name": "Viewfinder",
-     "tier": "niche"
+     "main": "Viewfinder",
+     "p": 0.00043
     },
     {
-     "name": "Squaring up",
-     "tier": "niche"
+     "main": "Squaring up",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -4893,106 +4893,106 @@
    "topic": "Art History",
    "answers": [
     {
-     "name": "Japanese ink painting",
-     "tier": "broad",
+     "main": "Japanese ink painting",
      "aliases": [
       "sumi-e"
-     ]
+     ],
+     "p": 0.2
     },
     {
-     "name": "Chinese calligraphy",
-     "tier": "broad"
+     "main": "Chinese calligraphy",
+     "p": 0.17
     },
     {
-     "name": "Ukiyo-e",
-     "tier": "broad"
+     "main": "Ukiyo-e",
+     "p": 0.15
     },
     {
-     "name": "Manga",
-     "tier": "broad"
+     "main": "Manga",
+     "p": 0.13
     },
     {
-     "name": "Mughal miniatures",
-     "tier": "medium"
+     "main": "Mughal miniatures",
+     "p": 0.048
     },
     {
-     "name": "Persian miniatures",
-     "tier": "medium"
+     "main": "Persian miniatures",
+     "p": 0.042
     },
     {
-     "name": "Aboriginal dot painting",
-     "tier": "medium"
+     "main": "Aboriginal dot painting",
+     "p": 0.038
     },
     {
-     "name": "Islamic geometric patterns",
-     "tier": "medium"
+     "main": "Islamic geometric patterns",
+     "p": 0.034
     },
     {
-     "name": "Henna art",
-     "tier": "medium",
+     "main": "Henna art",
      "aliases": [
       "mehndi"
-     ]
+     ],
+     "p": 0.03
     },
     {
-     "name": "Madhubani",
-     "tier": "niche"
+     "main": "Madhubani",
+     "p": 0.0024
     },
     {
-     "name": "Warli painting",
-     "tier": "niche"
+     "main": "Warli painting",
+     "p": 0.0021
     },
     {
-     "name": "Gond art",
-     "tier": "niche"
+     "main": "Gond art",
+     "p": 0.0018
     },
     {
-     "name": "Kalighat painting",
-     "tier": "niche"
+     "main": "Kalighat painting",
+     "p": 0.0016
     },
     {
-     "name": "Thangka",
-     "tier": "niche"
+     "main": "Thangka",
+     "p": 0.0014
     },
     {
-     "name": "Shan shui",
-     "tier": "niche"
+     "main": "Shan shui",
+     "p": 0.0012
     },
     {
-     "name": "Ink wash painting",
-     "tier": "niche"
+     "main": "Ink wash painting",
+     "p": 0.001
     },
     {
-     "name": "Calligraphy in Arabic",
-     "tier": "niche"
+     "main": "Calligraphy in Arabic",
+     "p": 0.0009
     },
     {
-     "name": "Adinkra symbols",
-     "tier": "niche"
+     "main": "Adinkra symbols",
+     "p": 0.00078
     },
     {
-     "name": "Mexican amate painting",
-     "tier": "niche"
+     "main": "Mexican amate painting",
+     "p": 0.00068
     },
     {
-     "name": "Huichol yarn art",
-     "tier": "niche"
+     "main": "Huichol yarn art",
+     "p": 0.00059
     },
     {
-     "name": "Inuit printmaking",
-     "tier": "niche"
+     "main": "Inuit printmaking",
+     "p": 0.00052
     },
     {
-     "name": "Ndebele patterns",
-     "tier": "niche"
+     "main": "Ndebele patterns",
+     "p": 0.00045
     },
     {
-     "name": "Tingatinga",
-     "tier": "niche"
+     "main": "Tingatinga",
+     "p": 0.00039
     },
     {
-     "name": "Haida formline",
-     "tier": "niche"
+     "main": "Haida formline",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -5006,112 +5006,112 @@
    "topic": "Careers",
    "answers": [
     {
-     "name": "Illustrator",
-     "tier": "broad"
+     "main": "Illustrator",
+     "p": 0.17
     },
     {
-     "name": "Animator",
-     "tier": "broad"
+     "main": "Animator",
+     "p": 0.15
     },
     {
-     "name": "Cartoonist",
-     "tier": "broad"
+     "main": "Cartoonist",
+     "p": 0.13
     },
     {
-     "name": "Graphic designer",
-     "tier": "broad"
+     "main": "Graphic designer",
+     "p": 0.11
     },
     {
-     "name": "Tattoo artist",
-     "tier": "broad"
+     "main": "Tattoo artist",
+     "p": 0.094
     },
     {
-     "name": "Concept artist",
-     "tier": "medium"
+     "main": "Concept artist",
+     "p": 0.041
     },
     {
-     "name": "Comic artist",
-     "tier": "medium"
+     "main": "Comic artist",
+     "p": 0.037
     },
     {
-     "name": "Storyboard artist",
-     "tier": "medium"
+     "main": "Storyboard artist",
+     "p": 0.033
     },
     {
-     "name": "Architect",
-     "tier": "medium"
+     "main": "Architect",
+     "p": 0.029
     },
     {
-     "name": "Fashion designer",
-     "tier": "medium"
+     "main": "Fashion designer",
+     "p": 0.026
     },
     {
-     "name": "Courtroom sketch artist",
-     "tier": "medium"
+     "main": "Courtroom sketch artist",
+     "p": 0.023
     },
     {
-     "name": "Medical illustrator",
-     "tier": "niche"
+     "main": "Medical illustrator",
+     "p": 0.0021
     },
     {
-     "name": "Scientific illustrator",
-     "tier": "niche"
+     "main": "Scientific illustrator",
+     "p": 0.0018
     },
     {
-     "name": "Technical illustrator",
-     "tier": "niche"
+     "main": "Technical illustrator",
+     "p": 0.0016
     },
     {
-     "name": "Character designer",
-     "tier": "niche"
+     "main": "Character designer",
+     "p": 0.0014
     },
     {
-     "name": "Children's book illustrator",
-     "tier": "niche"
+     "main": "Children's book illustrator",
+     "p": 0.0012
     },
     {
-     "name": "Forensic artist",
-     "tier": "niche"
+     "main": "Forensic artist",
+     "p": 0.001
     },
     {
-     "name": "Muralist",
-     "tier": "niche"
+     "main": "Muralist",
+     "p": 0.00089
     },
     {
-     "name": "Industrial designer",
-     "tier": "niche"
+     "main": "Industrial designer",
+     "p": 0.00078
     },
     {
-     "name": "Art teacher",
-     "tier": "niche"
+     "main": "Art teacher",
+     "p": 0.00067
     },
     {
-     "name": "Art therapist",
-     "tier": "niche"
+     "main": "Art therapist",
+     "p": 0.00059
     },
     {
-     "name": "Art director",
-     "tier": "niche"
+     "main": "Art director",
+     "p": 0.00051
     },
     {
-     "name": "Caricaturist",
-     "tier": "niche"
+     "main": "Caricaturist",
+     "p": 0.00044
     },
     {
-     "name": "Game artist",
-     "tier": "niche"
+     "main": "Game artist",
+     "p": 0.00039
     },
     {
-     "name": "Drafter",
-     "tier": "niche"
+     "main": "Drafter",
+     "p": 0.00034
     },
     {
-     "name": "Cartographer",
-     "tier": "niche"
+     "main": "Cartographer",
+     "p": 0.00029
     },
     {
-     "name": "Botanical illustrator",
-     "tier": "niche"
+     "main": "Botanical illustrator",
+     "p": 0.00025
     }
    ],
    "decoys": [
@@ -5125,116 +5125,116 @@
    "topic": "Elements and Principles",
    "answers": [
     {
-     "name": "Thick",
-     "tier": "broad"
+     "main": "Thick",
+     "p": 0.15
     },
     {
-     "name": "Thin",
-     "tier": "broad"
+     "main": "Thin",
+     "p": 0.13
     },
     {
-     "name": "Light",
-     "tier": "broad"
+     "main": "Light",
+     "p": 0.11
     },
     {
-     "name": "Dark",
-     "tier": "broad"
+     "main": "Dark",
+     "p": 0.097
     },
     {
-     "name": "Curved",
-     "tier": "broad"
+     "main": "Curved",
+     "p": 0.084
     },
     {
-     "name": "Straight",
-     "tier": "broad"
+     "main": "Straight",
+     "p": 0.072
     },
     {
-     "name": "Bold",
-     "tier": "medium"
+     "main": "Bold",
+     "p": 0.037
     },
     {
-     "name": "Loose",
-     "tier": "medium"
+     "main": "Loose",
+     "p": 0.033
     },
     {
-     "name": "Sketchy",
-     "tier": "medium"
+     "main": "Sketchy",
+     "p": 0.029
     },
     {
-     "name": "Smooth",
-     "tier": "medium"
+     "main": "Smooth",
+     "p": 0.026
     },
     {
-     "name": "Jagged",
-     "tier": "medium"
+     "main": "Jagged",
+     "p": 0.023
     },
     {
-     "name": "Wavy",
-     "tier": "medium"
+     "main": "Wavy",
+     "p": 0.021
     },
     {
-     "name": "Delicate",
-     "tier": "medium"
+     "main": "Delicate",
+     "p": 0.018
     },
     {
-     "name": "Expressive",
-     "tier": "niche"
+     "main": "Expressive",
+     "p": 0.0018
     },
     {
-     "name": "Precise",
-     "tier": "niche"
+     "main": "Precise",
+     "p": 0.0016
     },
     {
-     "name": "Tentative",
-     "tier": "niche"
+     "main": "Tentative",
+     "p": 0.0014
     },
     {
-     "name": "Confident",
-     "tier": "niche"
+     "main": "Confident",
+     "p": 0.0012
     },
     {
-     "name": "Scratchy",
-     "tier": "niche"
+     "main": "Scratchy",
+     "p": 0.0011
     },
     {
-     "name": "Fluid",
-     "tier": "niche"
+     "main": "Fluid",
+     "p": 0.00092
     },
     {
-     "name": "Broken",
-     "tier": "niche"
+     "main": "Broken",
+     "p": 0.0008
     },
     {
-     "name": "Continuous",
-     "tier": "niche"
+     "main": "Continuous",
+     "p": 0.00069
     },
     {
-     "name": "Rhythmic",
-     "tier": "niche"
+     "main": "Rhythmic",
+     "p": 0.0006
     },
     {
-     "name": "Calligraphic",
-     "tier": "niche"
+     "main": "Calligraphic",
+     "p": 0.00052
     },
     {
-     "name": "Tapered",
-     "tier": "niche"
+     "main": "Tapered",
+     "p": 0.00046
     },
     {
-     "name": "Feathered",
-     "tier": "niche"
+     "main": "Feathered",
+     "p": 0.0004
     },
     {
-     "name": "Energetic",
-     "tier": "niche"
+     "main": "Energetic",
+     "p": 0.00035
     },
     {
-     "name": "Hesitant",
-     "tier": "niche"
+     "main": "Hesitant",
+     "p": 0.0003
     },
     {
-     "name": "Rough",
-     "tier": "niche"
+     "main": "Rough",
+     "p": 0.00026
     }
    ],
    "decoys": [
@@ -5248,100 +5248,100 @@
    "topic": "Vocabulary",
    "answers": [
     {
-     "name": "Chiaroscuro",
-     "tier": "broad"
+     "main": "Chiaroscuro",
+     "p": 0.19
     },
     {
-     "name": "Sfumato",
-     "tier": "broad"
+     "main": "Sfumato",
+     "p": 0.17
     },
     {
-     "name": "Plein air",
-     "tier": "broad"
+     "main": "Plein air",
+     "p": 0.14
     },
     {
-     "name": "Trompe-l'oeil",
-     "tier": "broad"
+     "main": "Trompe-l'oeil",
+     "p": 0.12
     },
     {
-     "name": "Pentimento",
-     "tier": "medium"
+     "main": "Pentimento",
+     "p": 0.046
     },
     {
-     "name": "Impasto",
-     "tier": "medium"
+     "main": "Impasto",
+     "p": 0.041
     },
     {
-     "name": "Fresco",
-     "tier": "medium"
+     "main": "Fresco",
+     "p": 0.037
     },
     {
-     "name": "Contrapposto",
-     "tier": "medium"
+     "main": "Contrapposto",
+     "p": 0.033
     },
     {
-     "name": "Croquis",
-     "tier": "medium"
+     "main": "Croquis",
+     "p": 0.029
     },
     {
-     "name": "Tenebrism",
-     "tier": "medium"
+     "main": "Tenebrism",
+     "p": 0.026
     },
     {
-     "name": "Sgraffito",
-     "tier": "niche"
+     "main": "Sgraffito",
+     "p": 0.0023
     },
     {
-     "name": "Grisaille",
-     "tier": "niche"
+     "main": "Grisaille",
+     "p": 0.002
     },
     {
-     "name": "Notan",
-     "tier": "niche"
+     "main": "Notan",
+     "p": 0.0017
     },
     {
-     "name": "Pietà",
-     "tier": "niche"
+     "main": "Pietà",
+     "p": 0.0015
     },
     {
-     "name": "Putto",
-     "tier": "niche"
+     "main": "Putto",
+     "p": 0.0013
     },
     {
-     "name": "Collage",
-     "tier": "niche"
+     "main": "Collage",
+     "p": 0.0012
     },
     {
-     "name": "Frottage",
-     "tier": "niche"
+     "main": "Frottage",
+     "p": 0.001
     },
     {
-     "name": "Papier-collé",
-     "tier": "niche"
+     "main": "Papier-collé",
+     "p": 0.00087
     },
     {
-     "name": "Avant-garde",
-     "tier": "niche"
+     "main": "Avant-garde",
+     "p": 0.00076
     },
     {
-     "name": "Oeuvre",
-     "tier": "niche"
+     "main": "Oeuvre",
+     "p": 0.00066
     },
     {
-     "name": "Camaïeu",
-     "tier": "niche"
+     "main": "Camaïeu",
+     "p": 0.00057
     },
     {
-     "name": "Sotto in su",
-     "tier": "niche"
+     "main": "Sotto in su",
+     "p": 0.0005
     },
     {
-     "name": "Bozzetto",
-     "tier": "niche"
+     "main": "Bozzetto",
+     "p": 0.00043
     },
     {
-     "name": "Cartoon",
-     "tier": "niche"
+     "main": "Cartoon",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -5355,100 +5355,100 @@
    "topic": "Tools and Materials",
    "answers": [
     {
-     "name": "Pressure",
-     "tier": "broad"
+     "main": "Pressure",
+     "p": 0.19
     },
     {
-     "name": "Paper texture",
-     "tier": "broad"
+     "main": "Paper texture",
+     "p": 0.17
     },
     {
-     "name": "Pencil hardness",
-     "tier": "broad"
+     "main": "Pencil hardness",
+     "p": 0.14
     },
     {
-     "name": "Lighting",
-     "tier": "broad"
+     "main": "Lighting",
+     "p": 0.12
     },
     {
-     "name": "Tooth",
-     "tier": "medium"
+     "main": "Tooth",
+     "p": 0.046
     },
     {
-     "name": "Paper weight",
-     "tier": "medium"
+     "main": "Paper weight",
+     "p": 0.041
     },
     {
-     "name": "Grip",
-     "tier": "medium"
+     "main": "Grip",
+     "p": 0.037
     },
     {
-     "name": "Angle of the pencil",
-     "tier": "medium"
+     "main": "Angle of the pencil",
+     "p": 0.033
     },
     {
-     "name": "Sharpness of the point",
-     "tier": "medium"
+     "main": "Sharpness of the point",
+     "p": 0.029
     },
     {
-     "name": "Smudging",
-     "tier": "medium"
+     "main": "Smudging",
+     "p": 0.026
     },
     {
-     "name": "Humidity",
-     "tier": "niche"
+     "main": "Humidity",
+     "p": 0.0023
     },
     {
-     "name": "Paper color",
-     "tier": "niche"
+     "main": "Paper color",
+     "p": 0.002
     },
     {
-     "name": "Hand oils",
-     "tier": "niche"
+     "main": "Hand oils",
+     "p": 0.0017
     },
     {
-     "name": "Fixative",
-     "tier": "niche"
+     "main": "Fixative",
+     "p": 0.0015
     },
     {
-     "name": "Erasing damage",
-     "tier": "niche"
+     "main": "Erasing damage",
+     "p": 0.0013
     },
     {
-     "name": "Speed of stroke",
-     "tier": "niche"
+     "main": "Speed of stroke",
+     "p": 0.0012
     },
     {
-     "name": "Layering order",
-     "tier": "niche"
+     "main": "Layering order",
+     "p": 0.001
     },
     {
-     "name": "Surface sizing",
-     "tier": "niche"
+     "main": "Surface sizing",
+     "p": 0.00087
     },
     {
-     "name": "Cold press vs hot press",
-     "tier": "niche"
+     "main": "Cold press vs hot press",
+     "p": 0.00076
     },
     {
-     "name": "Archival quality",
-     "tier": "niche"
+     "main": "Archival quality",
+     "p": 0.00066
     },
     {
-     "name": "Acid-free paper",
-     "tier": "niche"
+     "main": "Acid-free paper",
+     "p": 0.00057
     },
     {
-     "name": "Mark direction",
-     "tier": "niche"
+     "main": "Mark direction",
+     "p": 0.0005
     },
     {
-     "name": "Lighting temperature",
-     "tier": "niche"
+     "main": "Lighting temperature",
+     "p": 0.00043
     },
     {
-     "name": "Ghost lines",
-     "tier": "niche"
+     "main": "Ghost lines",
+     "p": 0.00038
     }
    ],
    "decoys": [
@@ -5462,104 +5462,104 @@
    "topic": "Art History",
    "answers": [
     {
-     "name": "Cave paintings",
-     "tier": "broad"
+     "main": "Cave paintings",
+     "p": 0.19
     },
     {
-     "name": "Egyptian art",
-     "tier": "broad"
+     "main": "Egyptian art",
+     "p": 0.17
     },
     {
-     "name": "Greek vase painting",
-     "tier": "broad"
+     "main": "Greek vase painting",
+     "p": 0.14
     },
     {
-     "name": "Illuminated manuscripts",
-     "tier": "broad"
+     "main": "Illuminated manuscripts",
+     "p": 0.12
     },
     {
-     "name": "Roman frescoes",
-     "tier": "medium"
+     "main": "Roman frescoes",
+     "p": 0.046
     },
     {
-     "name": "Byzantine icons",
-     "tier": "medium"
+     "main": "Byzantine icons",
+     "p": 0.041
     },
     {
-     "name": "Gothic art",
-     "tier": "medium"
+     "main": "Gothic art",
+     "p": 0.037
     },
     {
-     "name": "Romanesque art",
-     "tier": "medium"
+     "main": "Romanesque art",
+     "p": 0.033
     },
     {
-     "name": "Hieroglyphs",
-     "tier": "medium"
+     "main": "Hieroglyphs",
+     "p": 0.029
     },
     {
-     "name": "Lascaux cave paintings",
-     "tier": "medium"
+     "main": "Lascaux cave paintings",
+     "p": 0.026
     },
     {
-     "name": "Book of Kells",
-     "tier": "niche"
+     "main": "Book of Kells",
+     "p": 0.0023
     },
     {
-     "name": "Black-figure pottery",
-     "tier": "niche"
+     "main": "Black-figure pottery",
+     "p": 0.002
     },
     {
-     "name": "Red-figure pottery",
-     "tier": "niche"
+     "main": "Red-figure pottery",
+     "p": 0.0017
     },
     {
-     "name": "Bayeux Tapestry",
-     "tier": "niche"
+     "main": "Bayeux Tapestry",
+     "p": 0.0015
     },
     {
-     "name": "Minoan frescoes",
-     "tier": "niche"
+     "main": "Minoan frescoes",
+     "p": 0.0013
     },
     {
-     "name": "Mayan codices",
-     "tier": "niche"
+     "main": "Mayan codices",
+     "p": 0.0012
     },
     {
-     "name": "Celtic knotwork",
-     "tier": "niche"
+     "main": "Celtic knotwork",
+     "p": 0.001
     },
     {
-     "name": "Chauvet Cave",
-     "tier": "niche"
+     "main": "Chauvet Cave",
+     "p": 0.00087
     },
     {
-     "name": "Petroglyphs",
-     "tier": "niche"
+     "main": "Petroglyphs",
+     "p": 0.00076
     },
     {
-     "name": "Insular art",
-     "tier": "niche"
+     "main": "Insular art",
+     "p": 0.00066
     },
     {
-     "name": "Carolingian art",
-     "tier": "niche"
+     "main": "Carolingian art",
+     "p": 0.00057
     },
     {
-     "name": "Ottonian art",
-     "tier": "niche"
+     "main": "Ottonian art",
+     "p": 0.0005
     },
     {
-     "name": "Mosaics",
-     "tier": "niche"
+     "main": "Mosaics",
+     "p": 0.00043
     },
     {
-     "name": "Stained glass",
-     "tier": "niche"
+     "main": "Stained glass",
+     "p": 0.00038
     },
     {
-     "name": "Marginalia",
-     "tier": "niche"
+     "main": "Marginalia",
+     "p": 0.00033
     }
    ],
    "decoys": [
@@ -5573,107 +5573,107 @@
    "topic": "Composition",
    "answers": [
     {
-     "name": "Gesture lines",
-     "tier": "broad"
+     "main": "Gesture lines",
+     "p": 0.17
     },
     {
-     "name": "Motion lines",
-     "tier": "broad",
+     "main": "Motion lines",
      "aliases": [
       "speed lines"
-     ]
+     ],
+     "p": 0.15
     },
     {
-     "name": "Blur",
-     "tier": "broad"
+     "main": "Blur",
+     "p": 0.13
     },
     {
-     "name": "Diagonal lines",
-     "tier": "broad"
+     "main": "Diagonal lines",
+     "p": 0.11
     },
     {
-     "name": "Action pose",
-     "tier": "broad"
+     "main": "Action pose",
+     "p": 0.094
     },
     {
-     "name": "Line of action",
-     "tier": "medium"
+     "main": "Line of action",
+     "p": 0.041
     },
     {
-     "name": "Repetition",
-     "tier": "medium"
+     "main": "Repetition",
+     "p": 0.037
     },
     {
-     "name": "Implied movement",
-     "tier": "medium"
+     "main": "Implied movement",
+     "p": 0.033
     },
     {
-     "name": "Overlapping figures",
-     "tier": "medium"
+     "main": "Overlapping figures",
+     "p": 0.029
     },
     {
-     "name": "Loose strokes",
-     "tier": "medium"
+     "main": "Loose strokes",
+     "p": 0.026
     },
     {
-     "name": "Dynamic composition",
-     "tier": "medium"
+     "main": "Dynamic composition",
+     "p": 0.023
     },
     {
-     "name": "Multiple exposure effect",
-     "tier": "niche"
+     "main": "Multiple exposure effect",
+     "p": 0.0021
     },
     {
-     "name": "Futurist lines",
-     "tier": "niche"
+     "main": "Futurist lines",
+     "p": 0.0018
     },
     {
-     "name": "Rhythm",
-     "tier": "niche"
+     "main": "Rhythm",
+     "p": 0.0016
     },
     {
-     "name": "Directional lines",
-     "tier": "niche"
+     "main": "Directional lines",
+     "p": 0.0014
     },
     {
-     "name": "Contrapposto",
-     "tier": "niche"
+     "main": "Contrapposto",
+     "p": 0.0012
     },
     {
-     "name": "Asymmetry",
-     "tier": "niche"
+     "main": "Asymmetry",
+     "p": 0.001
     },
     {
-     "name": "Foreshortening",
-     "tier": "niche"
+     "main": "Foreshortening",
+     "p": 0.00089
     },
     {
-     "name": "Squash and stretch",
-     "tier": "niche"
+     "main": "Squash and stretch",
+     "p": 0.00078
     },
     {
-     "name": "Smudged edges",
-     "tier": "niche"
+     "main": "Smudged edges",
+     "p": 0.00068
     },
     {
-     "name": "Sequential panels",
-     "tier": "niche"
+     "main": "Sequential panels",
+     "p": 0.00059
     },
     {
-     "name": "Afterimages",
-     "tier": "niche"
+     "main": "Afterimages",
+     "p": 0.00051
     },
     {
-     "name": "Leading lines",
-     "tier": "niche"
+     "main": "Leading lines",
+     "p": 0.00044
     },
     {
-     "name": "Wind effects",
-     "tier": "niche"
+     "main": "Wind effects",
+     "p": 0.00039
     },
     {
-     "name": "Flowing hair or fabric",
-     "tier": "niche"
+     "main": "Flowing hair or fabric",
+     "p": 0.00034
     }
    ],
    "decoys": [
@@ -5687,119 +5687,119 @@
    "topic": "Illustration",
    "answers": [
     {
-     "name": "Speech bubble",
-     "tier": "broad"
+     "main": "Speech bubble",
+     "p": 0.17
     },
     {
-     "name": "Panel",
-     "tier": "broad"
+     "main": "Panel",
+     "p": 0.15
     },
     {
-     "name": "Caricature",
-     "tier": "broad"
+     "main": "Caricature",
+     "p": 0.13
     },
     {
-     "name": "Comic strip",
-     "tier": "broad"
+     "main": "Comic strip",
+     "p": 0.11
     },
     {
-     "name": "Exaggeration",
-     "tier": "broad"
+     "main": "Exaggeration",
+     "p": 0.094
     },
     {
-     "name": "Thought bubble",
-     "tier": "medium"
+     "main": "Thought bubble",
+     "p": 0.041
     },
     {
-     "name": "Gutter",
-     "tier": "medium"
+     "main": "Gutter",
+     "p": 0.037
     },
     {
-     "name": "Inking",
-     "tier": "medium"
+     "main": "Inking",
+     "p": 0.033
     },
     {
-     "name": "Sound effects",
-     "tier": "medium",
+     "main": "Sound effects",
      "aliases": [
       "onomatopoeia"
-     ]
+     ],
+     "p": 0.029
     },
     {
-     "name": "Splash page",
-     "tier": "medium"
+     "main": "Splash page",
+     "p": 0.026
     },
     {
-     "name": "Caption box",
-     "tier": "medium"
+     "main": "Caption box",
+     "p": 0.023
     },
     {
-     "name": "Thumbnails",
-     "tier": "niche"
+     "main": "Thumbnails",
+     "p": 0.0021
     },
     {
-     "name": "Pencils",
-     "tier": "niche"
+     "main": "Pencils",
+     "p": 0.0018
     },
     {
-     "name": "Lettering",
-     "tier": "niche"
+     "main": "Lettering",
+     "p": 0.0016
     },
     {
-     "name": "Coloring",
-     "tier": "niche"
+     "main": "Coloring",
+     "p": 0.0014
     },
     {
-     "name": "Crosshatching",
-     "tier": "niche"
+     "main": "Crosshatching",
+     "p": 0.0012
     },
     {
-     "name": "Spot blacks",
-     "tier": "niche"
+     "main": "Spot blacks",
+     "p": 0.001
     },
     {
-     "name": "Speed lines",
-     "tier": "niche"
+     "main": "Speed lines",
+     "p": 0.00089
     },
     {
-     "name": "Emanata",
-     "tier": "niche"
+     "main": "Emanata",
+     "p": 0.00078
     },
     {
-     "name": "Chibi",
-     "tier": "niche"
+     "main": "Chibi",
+     "p": 0.00067
     },
     {
-     "name": "Graphic novel",
-     "tier": "niche"
+     "main": "Graphic novel",
+     "p": 0.00059
     },
     {
-     "name": "Webcomic",
-     "tier": "niche"
+     "main": "Webcomic",
+     "p": 0.00051
     },
     {
-     "name": "Storyboard",
-     "tier": "niche"
+     "main": "Storyboard",
+     "p": 0.00044
     },
     {
-     "name": "Sequential art",
-     "tier": "niche"
+     "main": "Sequential art",
+     "p": 0.00039
     },
     {
-     "name": "Panel transition",
-     "tier": "niche"
+     "main": "Panel transition",
+     "p": 0.00034
     },
     {
-     "name": "Character sheet",
-     "tier": "niche"
+     "main": "Character sheet",
+     "p": 0.00029
     },
     {
-     "name": "Model sheet",
-     "tier": "niche"
+     "main": "Model sheet",
+     "p": 0.00025
     },
     {
-     "name": "Turnaround",
-     "tier": "niche"
+     "main": "Turnaround",
+     "p": 0.00022
     }
    ],
    "decoys": [
@@ -5813,123 +5813,123 @@
    "topic": "Subjects",
    "answers": [
     {
-     "name": "Fruit",
-     "tier": "broad"
+     "main": "Fruit",
+     "p": 0.16
     },
     {
-     "name": "Vase",
-     "tier": "broad"
+     "main": "Vase",
+     "p": 0.14
     },
     {
-     "name": "Bottle",
-     "tier": "broad"
+     "main": "Bottle",
+     "p": 0.12
     },
     {
-     "name": "Apple",
-     "tier": "broad"
+     "main": "Apple",
+     "p": 0.1
     },
     {
-     "name": "Flowers",
-     "tier": "broad"
+     "main": "Flowers",
+     "p": 0.09
     },
     {
-     "name": "Bowl",
-     "tier": "medium"
+     "main": "Bowl",
+     "p": 0.039
     },
     {
-     "name": "Cup",
-     "tier": "medium"
+     "main": "Cup",
+     "p": 0.035
     },
     {
-     "name": "Pitcher",
-     "tier": "medium"
+     "main": "Pitcher",
+     "p": 0.031
     },
     {
-     "name": "Drapery",
-     "tier": "medium",
+     "main": "Drapery",
      "aliases": [
       "fabric"
-     ]
+     ],
+     "p": 0.028
     },
     {
-     "name": "Shoes",
-     "tier": "medium"
+     "main": "Shoes",
+     "p": 0.025
     },
     {
-     "name": "Candle",
-     "tier": "medium"
+     "main": "Candle",
+     "p": 0.022
     },
     {
-     "name": "Book",
-     "tier": "medium"
+     "main": "Book",
+     "p": 0.02
     },
     {
-     "name": "Egg",
-     "tier": "medium"
+     "main": "Egg",
+     "p": 0.017
     },
     {
-     "name": "Skull",
-     "tier": "niche"
+     "main": "Skull",
+     "p": 0.002
     },
     {
-     "name": "Seashell",
-     "tier": "niche"
+     "main": "Seashell",
+     "p": 0.0017
     },
     {
-     "name": "Teapot",
-     "tier": "niche"
+     "main": "Teapot",
+     "p": 0.0015
     },
     {
-     "name": "Wine glass",
-     "tier": "niche"
+     "main": "Wine glass",
+     "p": 0.0013
     },
     {
-     "name": "Pinecone",
-     "tier": "niche"
+     "main": "Pinecone",
+     "p": 0.0011
     },
     {
-     "name": "Onion",
-     "tier": "niche"
+     "main": "Onion",
+     "p": 0.00098
     },
     {
-     "name": "Pepper",
-     "tier": "niche"
+     "main": "Pepper",
+     "p": 0.00085
     },
     {
-     "name": "Lemon",
-     "tier": "niche"
+     "main": "Lemon",
+     "p": 0.00074
     },
     {
-     "name": "Jar",
-     "tier": "niche"
+     "main": "Jar",
+     "p": 0.00065
     },
     {
-     "name": "Kettle",
-     "tier": "niche"
+     "main": "Kettle",
+     "p": 0.00056
     },
     {
-     "name": "Crumpled paper",
-     "tier": "niche"
+     "main": "Crumpled paper",
+     "p": 0.00049
     },
     {
-     "name": "Mirror",
-     "tier": "niche"
+     "main": "Mirror",
+     "p": 0.00042
     },
     {
-     "name": "Glass sphere",
-     "tier": "niche"
+     "main": "Glass sphere",
+     "p": 0.00037
     },
     {
-     "name": "Metal spoon",
-     "tier": "niche"
+     "main": "Metal spoon",
+     "p": 0.00032
     },
     {
-     "name": "Feathers",
-     "tier": "niche"
+     "main": "Feathers",
+     "p": 0.00028
     },
     {
-     "name": "Clock",
-     "tier": "niche"
+     "main": "Clock",
+     "p": 0.00024
     }
    ],
    "decoys": [
@@ -5943,108 +5943,108 @@
    "topic": "Observation",
    "answers": [
     {
-     "name": "Shading",
-     "tier": "broad"
+     "main": "Shading",
+     "p": 0.17
     },
     {
-     "name": "Proportion",
-     "tier": "broad"
+     "main": "Proportion",
+     "p": 0.15
     },
     {
-     "name": "Detail",
-     "tier": "broad"
+     "main": "Detail",
+     "p": 0.13
     },
     {
-     "name": "Perspective",
-     "tier": "broad"
+     "main": "Perspective",
+     "p": 0.11
     },
     {
-     "name": "Texture",
-     "tier": "broad"
+     "main": "Texture",
+     "p": 0.094
     },
     {
-     "name": "Accurate values",
-     "tier": "medium"
+     "main": "Accurate values",
+     "p": 0.041
     },
     {
-     "name": "Light source",
-     "tier": "medium"
+     "main": "Light source",
+     "p": 0.037
     },
     {
-     "name": "Cast shadows",
-     "tier": "medium"
+     "main": "Cast shadows",
+     "p": 0.033
     },
     {
-     "name": "Highlights",
-     "tier": "medium"
+     "main": "Highlights",
+     "p": 0.029
     },
     {
-     "name": "Edges",
-     "tier": "medium"
+     "main": "Edges",
+     "p": 0.026
     },
     {
-     "name": "Foreshortening",
-     "tier": "medium"
+     "main": "Foreshortening",
+     "p": 0.023
     },
     {
-     "name": "Reflected light",
-     "tier": "niche"
+     "main": "Reflected light",
+     "p": 0.0021
     },
     {
-     "name": "Lost and found edges",
-     "tier": "niche"
+     "main": "Lost and found edges",
+     "p": 0.0018
     },
     {
-     "name": "Hard and soft edges",
-     "tier": "niche"
+     "main": "Hard and soft edges",
+     "p": 0.0016
     },
     {
-     "name": "Atmospheric perspective",
-     "tier": "niche"
+     "main": "Atmospheric perspective",
+     "p": 0.0014
     },
     {
-     "name": "Value range",
-     "tier": "niche"
+     "main": "Value range",
+     "p": 0.0012
     },
     {
-     "name": "Surface texture",
-     "tier": "niche"
+     "main": "Surface texture",
+     "p": 0.001
     },
     {
-     "name": "Accurate anatomy",
-     "tier": "niche"
+     "main": "Accurate anatomy",
+     "p": 0.00089
     },
     {
-     "name": "Ellipses",
-     "tier": "niche"
+     "main": "Ellipses",
+     "p": 0.00078
     },
     {
-     "name": "Gradation",
-     "tier": "niche"
+     "main": "Gradation",
+     "p": 0.00067
     },
     {
-     "name": "Contrast",
-     "tier": "niche"
+     "main": "Contrast",
+     "p": 0.00059
     },
     {
-     "name": "Local value",
-     "tier": "niche"
+     "main": "Local value",
+     "p": 0.00051
     },
     {
-     "name": "Occlusion shadows",
-     "tier": "niche"
+     "main": "Occlusion shadows",
+     "p": 0.00044
     },
     {
-     "name": "Planes",
-     "tier": "niche"
+     "main": "Planes",
+     "p": 0.00039
     },
     {
-     "name": "Form shadow",
-     "tier": "niche"
+     "main": "Form shadow",
+     "p": 0.00034
     },
     {
-     "name": "Observation",
-     "tier": "niche"
+     "main": "Observation",
+     "p": 0.00029
     }
    ],
    "decoys": [
