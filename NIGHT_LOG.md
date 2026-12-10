@@ -82,3 +82,9 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 - `404.html` at the root: a matching "Out of bounds!" page for mistyped URLs, with a button back. It works both on GitHub Pages under `/Birdi/` and on a root domain.
 - I kept the existing `claude:search` meta tag as it was (it's your content).
 - **Decide:** the share tags point at `https://ewop1118.github.io/Birdi/`. If you move to Netlify, Vercel or your own domain, update the 4 URLs at the top of `index.html`.
+
+## Step 10: Production build + deploy configs
+- `npm run build` creates `dist/` with no dependencies. It checks the questions, copies only what the game needs, stamps a new version on every file (so players don't get stale cached files after an update), shrinks the question files by about 680 KB, and fails if `index.html` points at a missing file or mentions localhost.
+- `npm run preview` serves `dist/`. The built copy passes the same browser smoke test.
+- `netlify.toml` and `vercel.json` are ready: connect the repo and they build and serve `dist/`. Both free tiers are enough.
+- **GitHub Pages keeps working exactly as now** (it serves the repo files directly; there's no build step). The build is optional and only for Netlify, Vercel or anywhere else.

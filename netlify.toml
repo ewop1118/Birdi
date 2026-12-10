@@ -1,0 +1,13 @@
+# Netlify: connect the repo and these settings are picked up automatically (free tier is enough).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Question files change rarely; the ?v= stamp from the build busts caches when they do.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
