@@ -1,6 +1,16 @@
 /* Birdi · pages/app.js
-   Screens and interactions: team setup, subject picker, menu, the game (typing, suggestion list,
-   one-press submit, audible, play clock), results, profile and trophy case.
+   Screens and interactions: the hash router and top nav, team setup, subject picker, home, the
+   game (typing, suggestion list, one-press submit, audible, play clock), results, profile, stats,
+   trophies, settings, how to play, the tutorial and the 404 page.
+
+   Routes (location.hash):
+     #/              home                 #/profile   team + stats summary
+     #/daily[/sport] today's daily        #/stats     full stats
+     #/practice[/sport] practice game     #/trophies  trophy case
+     #/subjects      pick a playbook      #/settings  settings
+     #/team          edit your team       #/how       how to play
+     #/results       last results         #/admin     answer log
+     anything else → the 404 screen
    Drawing lives in components/stage.js. */
 {
   const $ = (s) => document.querySelector(s);
@@ -24,7 +34,7 @@
   let TEAM = db.team.get();
   let mode = cfg.get("mode") === "practice" ? "practice" : "daily";
   let set = cfg.get("set");   // question set: "general" or a class id
-  let sport = SPORTS[location.hash.slice(1)] ? location.hash.slice(1) : cfg.get("sport");
+  let sport = cfg.get("sport");
   if (!SPORTS[sport]) sport = "football";
   const PC_SECS = 20;
   const opt = { playClock: cfg.get("playClock"), reduce: cfg.get("reduceMotion"), suggest: cfg.get("suggest"), crt: cfg.get("crt") };
@@ -56,14 +66,31 @@
     $("#sbTeam").textContent = t.team.toUpperCase();
     document.body.classList.toggle("rm", B.stage.reduced);
     document.body.classList.toggle("crt", opt.crt);
+    document.body.dataset.ts = cfg.get("textSize");
   }
 
   /* ---------- Screens ---------- */
+  const TITLES = { scrSetup: "Your team", scrSubject: "Subjects", scrGame: "Game", scrResults: "Results", scrProfile: "Profile", scrStats: "Stats", scrTrophies: "Trophy case", scrSettings: "Settings", scrHelp: "How to play", scrAdmin: "Answer log", scrNotFound: "Page not found" };
+  const NAV_OF = { scrHome: "home", scrSubject: "subjects", scrSetup: "profile", scrProfile: "profile", scrStats: "profile", scrTrophies: "profile", scrSettings: "settings", scrAdmin: "settings", scrHelp: "how" };
   function show(id) {
+    const from = current;
     for (const s of document.querySelectorAll(".screen")) s.hidden = s.id !== id;
     current = id;
     if (id !== "scrHome") B.hero.stop();
+    closeNav();
+    // page title and the highlighted menu item
+    const label = TITLES[id] === "Game" && G ? `${SPORTS[G.sport].name} · ${G.mode === "daily" ? "Daily" : "Practice"}` : TITLES[id];
+    document.title = label ? `${label} · Birdi` : "Birdi · Study like it's game day";
+    const navKey = id === "scrGame" || id === "scrResults" ? (G && G.mode === "practice" ? "practice" : "daily") : NAV_OF[id];
+    for (const a of document.querySelectorAll("#topnav a")) {
+      if (a.dataset.nav === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    }
     window.scrollTo(0, 0);
+    // move keyboard / screen-reader focus to the new page's heading (the game focuses the answer box itself)
+    if (from && from !== id && id !== "scrGame") {
+      const h = document.querySelector(`#${id} h1`);
+      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    }
   }
   function toast(html, cls = "") {
     const d = document.createElement("div");
@@ -152,8 +179,13 @@
       sp = IDS.find((id) => !todays()[id]);
       if (!sp) { md = "practice"; sp = sport; toast("All five dailies done today. Here's a practice game!"); }
     }
+    sp = sp || sport;
     mode = md; cfg.set("mode", md);
-    startGame(sp || sport, md);
+    const path = `#/${md}/${sp}`;
+    if (location.hash !== path) history.replaceState(null, "", path);
+    // coming back to a game you left (menu, settings…) picks it up where you were
+    if (G && !G.over && G.sport === sp && G.mode === md && G.set === set && G.date === T.dateKey()) return resumeGame();
+    startGame(sp, md);
   }
   function setMode(md) {
     if (md === mode) return;
@@ -231,8 +263,7 @@
     B.sfx.unlock(); B.sfx.play("whistle");
     toast(`Playbook: <b>${esc(setName(id))}</b>`);
     const p = pending; pending = null;
-    if (p) play(p.md, p.sp); else goMenu();
-    if (!cfg.get("seenHelp")) openHelp();
+    if (p) play(p.md, p.sp); else nav("/");
   }
   $("#scrSubject").addEventListener("click", (e) => {
     const b = e.target.closest("button");
@@ -242,7 +273,7 @@
     else if (b.dataset.cat) subStep(3, b.dataset.cat);
     else if (b.dataset.set) chooseSet(b.dataset.set);
     else if (b.dataset.back) subStep(Number(b.dataset.back));
-    else if (b.id === "subCancel") goMenu();
+    else if (b.id === "subCancel") nav("/");
   });
 
   /* ---------- Team setup ---------- */
@@ -290,7 +321,6 @@
     if (!B.data.loaded(set)) return pickSubject(false);
     sport = sp; mode = md;
     cfg.set("sport", sp); cfg.set("mode", md);
-    if (location.hash !== "#" + sp) history.replaceState(null, "", "#" + sp);
     if (md === "daily") {
       const r = todays()[sp];
       if (r) {
@@ -310,6 +340,24 @@
     msg(G.plays.length ? "Game restored. Keep going!" : `${SPORTS[sp].name}: type your answer and press Enter or Submit.`);
     setInput(true);
     resetPlayClock();
+    if (!cfg.get("seenTutorial")) openTutorial();
+  }
+  function resumeGame() {
+    applySkin();
+    B.stage.setScene(G.sport, G.s, team(), B.themes.id());
+    show("scrGame");
+    renderBoard(); renderPrompt(); renderLog();
+    msg("Welcome back. Keep going!");
+    busy = false; lockedPid = null;
+    setInput(true);
+    resetPlayClock();
+  }
+  // Leaving the game screen for another page: pause it (an unfinished daily is saved).
+  function leaveGame() {
+    if (current !== "scrGame" || !G) return;
+    if (G.mode === "daily" && !G.over) { syncClock(); db.daily.saveLive(G.set, G.sport, G.snapshot()); }
+    t0 = null;
+    navId++; busy = false; stopPlayClock(); closeSug();
   }
   function renderBoard() {
     $("#cells").innerHTML = G.sp.board(G.s).map(([l, v, w]) => `<div class="cell${w ? " wide" : ""}"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
@@ -382,7 +430,7 @@
     void fill.offsetWidth;
     fill.style.transition = "";
     pcTimer = setInterval(() => {
-      if (busy || document.hidden || !$("#settings").hidden || !$("#help").hidden || current !== "scrGame") return;
+      if (busy || document.hidden || !$("#tutorial").hidden || current !== "scrGame") return;
       pcLeft--;
       paintClock();
       if (pcLeft <= 5 && pcLeft > 0) B.sfx.play(pcLeft <= 2 ? "tock" : "tick");
@@ -629,6 +677,8 @@
     $("#rCountdown").hidden = g.mode !== "daily";
     $("#rCountdown").innerHTML = `Next daily in <span class="cd">${T.fmtCountdown(T.msToMidnight())}</span>`;
     stopPlayClock();
+    lastResult = g;
+    history.replaceState(null, "", "#/results");
     show("scrResults");
     if (r.win && !revisit) B.stage.cheer(800);
     fresh.forEach((b, i) => setTimeout(() => { toast(`<img src="${trophyURL(b.tier)}" alt="" width="28" height="28"><span><b>Trophy unlocked</b> ${esc(b.name)}</span>`, "gold"); B.sfx.play("badge"); }, 400 + i * 700));
@@ -680,16 +730,93 @@
     show("scrTrophies");
   }
 
-  /* ---------- Overlays ---------- */
-  let lastFocus = null;
-  function openOverlay(id) { lastFocus = document.activeElement; $(id).hidden = false; const b = $(id).querySelector("select, .btn"); if (b) b.focus(); }
-  function closeOverlay(id) { $(id).hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
-  function openHelp() {
-    const sp = SPORTS[sport];
-    $("#helpSport").textContent = `${sp.name} rules`;
-    $("#helpRules").innerHTML = sp.rules.map((r) => `<li>${esc(r)}</li>`).join("");
-    openOverlay("#help");
+  /* ---------- Stats ---------- */
+  function renderStats() {
+    const s = B.badges.getStats(), st = B.badges.streaks(), bs = bests();
+    const rare = s.ans.niche + (s.ans.legend || 0), valid = s.ans.broad + s.ans.medium + rare, total = valid + s.ans.inc;
+    const pct = (n, d) => (d ? `${Math.round((n / d) * 100)}%` : "—");
+    if (!s.games) {
+      $("#stBody").innerHTML = `<div class="px card empty"><p class="lead">No games yet. Your streaks, best scores and a subject-by-subject breakdown will show up here.</p><div class="row center"><a class="btn big go" href="#/daily">Play today's daily</a><a class="btn big" href="#/practice">Practice</a></div></div>`;
+      return show("scrStats");
+    }
+    const tiles = [["Current streak", `${st.streak} day${st.streak === 1 ? "" : "s"}`], ["Longest streak", `${st.longest} day${st.longest === 1 ? "" : "s"}`], ["Games", s.games], ["Wins", `${s.wins} (${pct(s.wins, s.games)})`], ["Answers", total], ["Valid", pct(valid, total)], ["Rare or better", pct(rare, total)], ["Legendary", s.ans.legend || 0]];
+    const sportRows = IDS.map((id) => `<tr><th scope="row">${SPORTS[id].emoji} ${esc(SPORTS[id].name)}</th><td>${s.sports[id] || 0}</td><td>${bs[id] ? `${esc(bs[id].score)} ${esc(bs[id].unit)}` : "—"}</td></tr>`).join("");
+    const subj = Object.entries(s.subj).sort((x, y) => y[1].n - x[1].n);
+    const subjRows = subj.map(([name, b]) => `<tr><th scope="row">${esc(name)}</th><td>${b.n}</td><td>${pct(b.valid, b.n)}</td><td>${b.niche}</td><td><span class="meter" aria-hidden="true"><i style="width:${b.n ? Math.round((b.valid / b.n) * 100) : 0}%"></i></span></td></tr>`).join("");
+    const tierBar = [["broad", s.ans.broad], ["medium", s.ans.medium], ["niche", s.ans.niche], ["legend", s.ans.legend || 0], ["inc", s.ans.inc]]
+      .map(([t, n]) => (n ? `<i class="t-bg-${t === "inc" ? "inc" : t}" style="flex:${n}" title="${esc(t === "inc" ? "Misses" : B.TIER[t])}: ${n}"></i>` : "")).join("");
+    const recent = [];
+    for (let i = 0, k = T.dateKey(); i < 7; i++, k = T.addDays(k, -1)) recent.push([k, Object.keys(db.daily.on(k)).length]);
+    $("#stBody").innerHTML = `
+      <div class="ledboard sttiles">${tiles.map(([l, v]) => `<div class="lb"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("")}</div>
+      <div class="px card"><h2 class="h3">Your answers</h2><div class="tierbar">${tierBar}</div>
+        <p class="legend"><span class="t-broad">■ Common ${s.ans.broad}</span> <span class="t-medium">■ Solid ${s.ans.medium}</span> <span class="t-niche">■ Rare ${s.ans.niche}</span> <span class="t-legend">■ Legendary ${s.ans.legend || 0}</span> <span class="t-inc">■ Misses ${s.ans.inc}</span></p></div>
+      <div class="px card"><h2 class="h3">Last 7 days of dailies</h2><ol class="week">${recent.reverse().map(([k, n]) => `<li class="${n ? "on" : ""}"><b>${n || "·"}</b><span>${esc(k.slice(5))}</span></li>`).join("")}</ol><p class="muted">Dailies finished per day (any subject). New dailies at midnight Eastern.</p></div>
+      <div class="px card"><h2 class="h3">By sport</h2><div class="tscroll"><table class="stable"><thead><tr><th scope="col">Sport</th><th scope="col">Games</th><th scope="col">Best</th></tr></thead><tbody>${sportRows}</tbody></table></div></div>
+      <div class="px card"><h2 class="h3">By subject</h2>${subj.length ? `<div class="tscroll"><table class="stable"><thead><tr><th scope="col">Subject</th><th scope="col">Answers</th><th scope="col">Valid</th><th scope="col">Rare+</th><th scope="col"><span class="sr">Valid rate</span></th></tr></thead><tbody>${subjRows}</tbody></table></div>` : '<p class="muted">No answers yet.</p>'}</div>
+      <div class="row center"><a class="btn" href="#/trophies">Trophy case</a><a class="btn" href="#/profile">Team profile</a></div>`;
+    show("scrStats");
   }
+
+  /* ---------- Settings ---------- */
+  const themeLabel = (id, t) => `${t.name}${t.plus && !db.premium.has("themes") ? " (Plus)" : ""}`;
+  function renderSettings() {
+    $("#themeSel").innerHTML = `<option value="auto">Auto (seasonal)</option>` + Object.entries(B.themes.list).map(([id, t]) => `<option value="${id}">${esc(themeLabel(id, t))}</option>`).join("");
+    $("#themeSel").value = B.themes.pref;
+    themeHint();
+    $("#optClock").checked = opt.playClock;
+    $("#optMotion").checked = opt.reduce;
+    $("#optSuggest").checked = opt.suggest;
+    $("#optCrt").checked = opt.crt;
+    $("#optPlus").checked = db.premium.isPremium();
+    for (const r of document.querySelectorAll('input[name="ts"]')) r.checked = r.value === cfg.get("textSize");
+    $("#plusList").innerHTML = Object.values(db.premium.FEATURES).map((f) => `<li>${esc(f)}${db.premium.isPremium() ? ' <span class="tag on">on</span>' : ""}</li>`).join("");
+    soundUI();
+    show("scrSettings");
+  }
+  function themeHint() {
+    const t = B.themes.current();
+    $("#themeHint").textContent = B.themes.pref === "auto" ? `Auto picks a theme by the date: Halloween in late October, Snow Bowl in December, Retro the rest of the year. Right now: ${t.name}.` : "";
+  }
+
+  /* ---------- How to play ---------- */
+  function renderHelp() {
+    $("#helpSports").innerHTML = IDS.map((id) => `<div class="px card srule" style="--sc:${LOOK[id].col}"><h3 class="h3"><img src="${ballURL(id)}" alt="" width="20" height="20"> ${esc(SPORTS[id].name)}</h3><ul class="rules">${SPORTS[id].rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>`).join("");
+    show("scrHelp");
+  }
+
+  /* ---------- First-time tutorial (3 short cards, skippable) ---------- */
+  const TUT = [
+    { t: "Type an answer", x: "Every play is a new prompt. Type anything that fits and press Enter, or tap Submit. Small typos and plurals are fine.", img: "kbd" },
+    { t: "Rarer = bigger play", x: "The fewer players who'd say it, the more points: a longer drive in golf, more yards in football, a home run in baseball.", img: "target" },
+    { t: "Beat the clock", x: "You get 20 seconds per answer. A miss costs you a down, an out or a stroke. Spelling help appears after 3 letters.", img: "star" },
+  ];
+  let tutI = 0, tutFocus = null;
+  function paintTut() {
+    const c = TUT[tutI];
+    $("#tutStep").textContent = `${tutI + 1} of ${TUT.length}`;
+    $("#tutTitle").textContent = c.t;
+    $("#tutText").textContent = c.x;
+    $("#tutImg").src = B.stage.sprURL(c.img, {}, 4);
+    $("#tutNext").textContent = tutI === TUT.length - 1 ? "Let's play!" : "Next";
+  }
+  function openTutorial() {
+    tutI = 0; paintTut();
+    tutFocus = document.activeElement;
+    $("#tutorial").hidden = false;
+    $("#tutNext").focus();
+  }
+  function closeTutorial() {
+    $("#tutorial").hidden = true;
+    cfg.set("seenTutorial", true);
+    if (current === "scrGame") setInput(!busy && G && !G.over);
+    else if (tutFocus && tutFocus.focus) tutFocus.focus({ preventScroll: true });
+  }
+  $("#tutNext").addEventListener("click", () => { if (tutI < TUT.length - 1) { tutI++; paintTut(); } else closeTutorial(); });
+  $("#tutSkip").addEventListener("click", closeTutorial);
+
+  function renderNotFound() { show("scrNotFound"); }
+
   function soundUI() {
     $("#muteBtn").setAttribute("aria-pressed", String(B.sfx.muted));
     $("#muteTl").textContent = B.sfx.muted ? "Sound off" : "Sound on";
@@ -697,25 +824,82 @@
     $("#optSound").checked = !B.sfx.muted;
   }
 
+  /* ---------- Router ---------- */
+  let booted = false, lastResult = null;
+  // Go to a route ("/settings"). Pushes a history entry, so the browser Back button works.
+  function nav(path, replace = false) {
+    const h = "#" + path;
+    if (location.hash === h || (path === "/" && (location.hash === "" || location.hash === "#"))) return route();
+    if (replace) { history.replaceState(null, "", h); route(); }
+    else location.hash = path;
+  }
+  // In-app Back: the previous page if there is one inside Birdi, otherwise home.
+  let depth = 0;
+  function back() { if (depth > 0) history.back(); else nav("/", true); }
+  function route() {
+    if (!booted) return;
+    const [a = "", b = ""] = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
+    if (current === "scrGame" && !(a === (G && G.mode) && b === (G && G.sport))) leaveGame();
+    switch (a) {
+      case "": case "home": return goMenu();
+      case "daily": case "practice":
+        if (b && !SPORTS[b]) return renderNotFound();
+        return play(a, b || (a === "practice" ? sport : ""));
+      case "subjects": return pickSubject(true);
+      case "team": return renderSetup(!!TEAM);
+      case "profile": return TEAM ? renderProfile() : renderSetup(false);
+      case "stats": return renderStats();
+      case "trophies": return renderTrophies();
+      case "settings": return renderSettings();
+      case "how": case "help": return renderHelp();
+      case "admin": return renderAdmin();
+      case "results": return lastResult ? showResults(lastResult, [], true) : nav("/", true);
+      default:
+        // old links like birdi/#golf: pick that sport and go home
+        if (SPORTS[a]) { sport = a; cfg.set("sport", a); return nav("/", true); }
+        return renderNotFound();
+    }
+  }
+  window.addEventListener("hashchange", () => { depth++; route(); });
+  // Links to "#/…" always route, even when the address is already that page (e.g. Play Daily twice).
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#/"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+    e.preventDefault();
+    nav(a.getAttribute("href").slice(1));
+  });
+
+  /* ---------- Top menu (a drop-down on phones) ---------- */
+  function closeNav() { $("#topnav").classList.remove("open"); $("#navToggle").setAttribute("aria-expanded", "false"); }
+  $("#navToggle").addEventListener("click", () => {
+    const open = !$("#topnav").classList.contains("open");
+    $("#topnav").classList.toggle("open", open);
+    $("#navToggle").setAttribute("aria-expanded", String(open));
+    if (open) { const first = $("#topnav a"); if (first) first.focus(); }
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest("#topnav, #navToggle")) closeNav(); });
+
+  // Back buttons on every page except home and the game (the game has Quit).
+  for (const sec of document.querySelectorAll(".screen")) {
+    if (["scrHome", "scrGame", "scrLoad"].includes(sec.id)) continue;
+    const bar = document.createElement("div");
+    bar.className = "backbar";
+    bar.innerHTML = '<button type="button" class="link backlink">&larr; Back</button>';
+    sec.prepend(bar);
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest(".backlink")) back(); });
+
   /* ---------- Events ---------- */
   // The BIRDI logo always goes home, even in the middle of a play. An unfinished daily is saved.
   function goHome() {
-    if (current === "scrGame" && G && G.mode === "daily" && !G.over) { syncClock(); db.daily.saveLive(G.set, G.sport, G.snapshot()); }
-    navId++; busy = false; stopPlayClock();
-    for (const id of ["#settings", "#help"]) if (!$(id).hidden) closeOverlay(id);
-    if (B.data.config) goMenu();
-    else location.reload();
+    if (!B.data.config) return location.reload();
+    nav("/");
   }
-  $("#homeBtn").addEventListener("click", goHome);
-  $("#menuBtn").addEventListener("click", goMenu);
+  $("#resHome").addEventListener("click", goHome);
   $("#quitBtn").addEventListener("click", () => {
     if (G && G.mode === "daily" && !G.over) toast("Daily saved. Pick it up any time today.");
     goHome();
   });
-  for (const id of ["#profileBtn", "#profileBtn2"]) $(id).addEventListener("click", () => { if (!busy) renderProfile(); });
-  for (const id of ["#trophyBtn", "#trophyBtn2", "#prTrophies"]) $(id).addEventListener("click", () => { if (!busy) renderTrophies(); });
-  $("#prBack").addEventListener("click", goMenu);
-  $("#trBack").addEventListener("click", goMenu);
 
   /* ---------- Answer log (Settings → Answer log, or open the site with #admin) ----------
      Wrong answers from this device, a CSV download, and an export of answer counts in the
@@ -748,22 +932,19 @@
     if (!confirm("Clear the wrong-answer log on this device? Answer counts are kept.")) return;
     db.answers.clearMisses(); renderAdmin();
   });
-  $("#admBack").addEventListener("click", () => { if (location.hash === "#admin") history.replaceState(null, "", location.pathname); goMenu(); });
-  $("#setLog").addEventListener("click", () => { closeOverlay("#settings"); if (!busy) renderAdmin(); });
-  $("#editTeamBtn").addEventListener("click", () => renderSetup(true));
-  $("#howBtn").addEventListener("click", openHelp);
-  $("#helpClose").addEventListener("click", () => { closeOverlay("#help"); cfg.set("seenHelp", true); });
+  $("#editTeamBtn").addEventListener("click", () => nav("/team"));
+  $("#helpTut").addEventListener("click", openTutorial);
   $("#modeLever").addEventListener("click", () => setMode(mode === "daily" ? "practice" : "daily"));
   $("#lvDaily").addEventListener("click", () => setMode("daily"));
   $("#lvPractice").addEventListener("click", () => setMode("practice"));
-  $("#playDaily").addEventListener("click", () => play("daily"));
-  $("#playPractice").addEventListener("click", () => play("practice", sport));
-  $("#newSubjBtn").addEventListener("click", () => pickSubject(true));
-  $("#changeSubj").addEventListener("click", () => pickSubject(true));
-  $("#sportCards").addEventListener("click", (e) => { const b = e.target.closest("[data-sport]"); if (b) play(mode, b.dataset.sport); });
+  $("#playDaily").addEventListener("click", () => nav("/daily"));
+  $("#playPractice").addEventListener("click", () => nav(`/practice/${sport}`));
+  $("#newSubjBtn").addEventListener("click", () => nav("/subjects"));
+  $("#changeSubj").addEventListener("click", () => nav("/subjects"));
+  $("#sportCards").addEventListener("click", (e) => { const b = e.target.closest("[data-sport]"); if (b) nav(`/${mode}/${b.dataset.sport}`); });
   // Hovering or focusing a sport card shows that sport's stadium in the hero
   for (const ev of ["pointerover", "focusin"]) $("#sportCards").addEventListener(ev, (e) => { const b = e.target.closest("[data-sport]"); if (b) B.hero.show(b.dataset.sport); });
-  $("#againBtn").addEventListener("click", (e) => { const [m, sp] = (e.currentTarget.dataset.go || "practice:football").split(":"); mode = m; startGame(sp, m); });
+  $("#againBtn").addEventListener("click", (e) => { const [m, sp] = (e.currentTarget.dataset.go || "practice:football").split(":"); nav(`/${m}/${sp}`); });
   $("#shareBtn").addEventListener("click", async (e) => {
     const b = e.currentTarget;
     if (navigator.share) { try { await navigator.share({ text: b.dataset.text }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
@@ -783,9 +964,9 @@
     if (first) toast(`Welcome to the league, ${esc(TEAM.city)} ${esc(TEAM.team)}!`, "gold");
     if (!B.data.loaded(set)) pickSubject(false);
     else if (pending) { const p = pending; pending = null; play(p.md, p.sp); }
-    else goMenu();
+    else nav("/");
   });
-  $("#setupCancel").addEventListener("click", goMenu);
+  $("#setupCancel").addEventListener("click", back);
 
   // Typing and submitting
   const ans = $("#ans");
@@ -834,36 +1015,44 @@
   snapBtn.addEventListener("click", (e) => { if (e.detail === 0) { closeSug(); submit(); } }); // keyboard activation
 
   // Settings
-  $("#settingsBtn").addEventListener("click", () => {
-    $("#themeSel").value = B.themes.pref;
-    $("#optClock").checked = opt.playClock;
-    $("#optMotion").checked = opt.reduce;
-    $("#optSuggest").checked = opt.suggest;
-    $("#optCrt").checked = opt.crt;
-    soundUI();
-    openOverlay("#settings");
+  $("#setEdit").addEventListener("click", () => nav("/team"));
+  $("#setTut").addEventListener("click", openTutorial);
+  $("#setReset").addEventListener("click", () => {
+    if (!confirm("Reset Birdi on this device? Your team, streaks, stats, trophies and settings will be deleted.")) return;
+    db.account.resetAll();
+    location.replace(location.pathname);
   });
-  $("#setClose").addEventListener("click", () => closeOverlay("#settings"));
-  $("#setEdit").addEventListener("click", () => { closeOverlay("#settings"); if (!busy) renderSetup(true); });
-  $("#themeSel").innerHTML = Object.entries(B.themes.list).map(([id, t]) => `<option value="${id}">${t.name}</option>`).join("");
   $("#themeSel").addEventListener("change", (e) => {
-    B.themes.pref = e.target.value;
-    applySkin();
-    if (G && current === "scrGame" && !busy) B.stage.setScene(G.sport, G.s, team(), B.themes.id());
-    if (current === "scrHome") goMenu();
+    const id = e.target.value, th = B.themes.list[id];
+    if (th && th.plus && !db.premium.has("themes")) {
+      toast(`<b>${esc(th.name)}</b> is a Birdi Plus theme. Turn on the Plus preview below to try it.`);
+      e.target.value = B.themes.pref;
+      return;
+    }
+    B.themes.pref = id;
+    applySkin(); themeHint();
+  });
+  $("#tsSeg").addEventListener("change", (e) => { if (e.target.name === "ts") { cfg.set("textSize", e.target.value); applySkin(); } });
+  $("#optPlus").addEventListener("change", (e) => {
+    db.premium.setPreview(e.target.checked);
+    if (!e.target.checked && B.themes.current().plus) B.themes.pref = "retro";
+    applySkin(); renderSettings();
   });
   $("#optSound").addEventListener("change", (e) => { B.sfx.muted = !e.target.checked; soundUI(); if (!B.sfx.muted) B.sfx.play("broad"); });
   $("#optClock").addEventListener("change", (e) => {
     opt.playClock = e.target.checked; cfg.set("playClock", opt.playClock);
-    if (G && current === "scrGame" && !busy && !G.over) { G.playClock = G.playClock || opt.playClock; resetPlayClock(); }
-    else if (!opt.playClock) resetPlayClock();
+    if (G && !G.over) G.playClock = G.playClock || opt.playClock;
   });
   $("#optSuggest").addEventListener("change", (e) => { opt.suggest = e.target.checked; cfg.set("suggest", opt.suggest); if (!opt.suggest) closeSug(); });
   $("#optCrt").addEventListener("change", (e) => { opt.crt = e.target.checked; cfg.set("crt", opt.crt); applySkin(); });
-  $("#optMotion").addEventListener("change", (e) => { opt.reduce = e.target.checked; cfg.set("reduceMotion", opt.reduce); B.stage.setReducedMotion(opt.reduce); applySkin(); if (current === "scrHome") goMenu(); });
+  $("#optMotion").addEventListener("change", (e) => { opt.reduce = e.target.checked; cfg.set("reduceMotion", opt.reduce); B.stage.setReducedMotion(opt.reduce); applySkin(); });
   $("#muteBtn").addEventListener("click", () => { B.sfx.muted = !B.sfx.muted; soundUI(); if (!B.sfx.muted) { B.sfx.unlock(); B.sfx.play("broad"); } });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") for (const id of ["#settings", "#help"]) if (!$(id).hidden) closeOverlay(id); });
-  for (const id of ["#settings", "#help"]) $(id).addEventListener("click", (e) => { if (e.target.id === id.slice(1)) closeOverlay(id); });
+  // Esc closes whatever is open: the tutorial, the menu (the suggestion list handles its own Esc)
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (!$("#tutorial").hidden) closeTutorial();
+    else if ($("#topnav").classList.contains("open")) { closeNav(); $("#navToggle").focus(); }
+  });
 
   // Countdowns to the next daily
   setInterval(() => {
@@ -875,7 +1064,6 @@
   /* ---------- Boot ---------- */
   B.stage.init($("#field"));
   if (opt.reduce) B.stage.setReducedMotion(true);
-  $("#trophyIc").src = trophyURL("gold");
   B.hero.init($("#heroBg"), (id) => { $("#nowShow").textContent = `Now showing: ${SPORTS[id].name}`; for (const c of document.querySelectorAll(".scard")) c.classList.toggle("lit", c.dataset.sport === id); });
   const BALL_H = { football: 18, basketball: 24, baseball: 18, soccer: 22, golf: 10 };
   $("#heroBalls").innerHTML = IDS.map((id, i) => `<img src="${ballURL(id)}" alt="" style="--i:${i};--h:${BALL_H[id]}px">`).join("");
@@ -886,7 +1074,8 @@
   Promise.all([B.data.loadConfig(), B.data.loadStats()]).then(async () => {
     if (!B.data.info(set)) set = "";
     if (set) { try { await B.data.loadSet(set); } catch (e) { /* the home screen offers Pick */ } }
-    if (location.hash === "#admin") renderAdmin(); else goMenu();
+    booted = true;
+    route();
   }).catch(() => {
     show("scrHome");
     $("#greet").textContent = "Couldn't load the questions.";

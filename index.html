@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Birdi</title>
+<title>Birdi · Study like it's game day</title>
 <meta name="claude:search" content="Birdi is a 16-bit pixel-art study game where you type answers to school prompts to drive a football down the field, with basketball, baseball, soccer and golf modes too. Pick General Knowledge trivia or a school class (AP-style Biology, Chemistry, Physics, Calculus, U.S. History, Spanish, French and more); every play is a new question; rarer answers make bigger plays. It has a scrolling pixel stadium, chiptune sounds, a custom team with colors and a celebration, trophies, a daily game with a countdown, and snow and Halloween themes. A daily trivia sports game in the spirit of daily word puzzles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,18 +11,25 @@
 <link rel="stylesheet" href="styles/base.css?v=20261212">
 <link rel="stylesheet" href="styles/themes.css?v=20261212">
 <link rel="stylesheet" href="styles/landing.css?v=20261212">
+<link rel="stylesheet" href="styles/pages.css?v=20261212">
 </head>
 <body data-skin="retro" class="crt">
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <button type="button" class="brand" id="homeBtn" aria-label="Birdi home">
-    <span class="logo">BIRDI</span>
-  </button>
-  <nav class="tools" aria-label="Game menu">
-    <button type="button" class="tbtn" id="profileBtn" aria-label="Team profile"><span class="ic">&#9733;</span><span class="tl">Profile</span></button>
-    <button type="button" class="tbtn" id="trophyBtn" aria-label="Trophy case"><img id="trophyIc" alt="" width="20" height="20"><span class="tl">Trophies</span></button>
-    <button type="button" class="tbtn" id="muteBtn" aria-pressed="false" aria-label="Sound"><span class="ic" id="muteIc">&#9835;</span><span class="tl" id="muteTl">Sound off</span></button>
-    <button type="button" class="tbtn" id="settingsBtn" aria-label="Settings"><span class="ic">&#9881;</span><span class="tl">Settings</span></button>
+  <a class="brand" href="#/" id="homeBtn" aria-label="Birdi home"><span class="logo">BIRDI</span></a>
+  <nav class="topnav" id="topnav" aria-label="Main menu">
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/daily" data-nav="daily">Play Daily</a>
+    <a href="#/practice" data-nav="practice">Practice</a>
+    <a href="#/subjects" data-nav="subjects">Subjects</a>
+    <a href="#/profile" data-nav="profile">Profile</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+    <a href="#/how" data-nav="how">How to Play</a>
   </nav>
+  <div class="tools">
+    <button type="button" class="tbtn" id="muteBtn" aria-pressed="false" aria-label="Sound"><span class="ic" id="muteIc" aria-hidden="true">&#9835;</span><span class="tl" id="muteTl">Sound off</span></button>
+    <button type="button" class="tbtn navtoggle" id="navToggle" aria-expanded="false" aria-controls="topnav"><span class="ic" aria-hidden="true">&#9776;</span><span class="tl">Menu</span></button>
+  </div>
 </header>
 
 <main id="main">
@@ -175,9 +182,9 @@
         <li class="px"><img id="howI3" alt="" width="48" height="48"><b>Score big</b><span>The rarest answers are LEGENDARY SHOTS. Misses cost you.</span></li>
       </ol>
       <div class="row center quick">
-        <button type="button" class="btn" id="howBtn">Full rules</button>
-        <button type="button" class="btn" id="profileBtn2">Team profile</button>
-        <button type="button" class="btn" id="trophyBtn2">Trophy case</button>
+        <a class="btn" href="#/how">Full rules</a>
+        <a class="btn" href="#/stats">Your stats</a>
+        <a class="btn" href="#/trophies">Trophy case</a>
       </div>
     </div>
   </section>
@@ -270,7 +277,7 @@
       <div class="row center">
         <button type="button" class="btn big go" id="againBtn">Play again</button>
         <button type="button" class="btn big" id="newSubjBtn">Try another subject</button>
-        <button type="button" class="btn big" id="menuBtn">Home</button>
+        <button type="button" class="btn big" id="resHome">Home</button>
       </div>
     </div>
   </section>
@@ -291,8 +298,8 @@
       </div>
       <div class="row center">
         <button type="button" class="btn go" id="editTeamBtn">Edit team</button>
-        <button type="button" class="btn" id="prTrophies">Trophy case</button>
-        <button type="button" class="btn" id="prBack">Back</button>
+        <a class="btn" href="#/stats">Full stats</a>
+        <a class="btn" href="#/trophies">Trophy case</a>
       </div>
     </div>
   </section>
@@ -306,7 +313,6 @@
         <button type="button" class="btn" id="admCsv">Download CSV</button>
         <button type="button" class="btn" id="admCounts">Export answer counts</button>
         <button type="button" class="btn" id="admClear">Clear log</button>
-        <button type="button" class="btn go" id="admBack">Back</button>
       </div>
       <p class="muted" id="admSum"></p>
       <div class="admscroll"><table class="admtab"><thead><tr><th>Date</th><th>Typed</th><th>Prompt</th><th>Question id</th></tr></thead><tbody id="admRows"></tbody></table></div>
@@ -317,47 +323,104 @@
       <h1 class="h1" id="trTitle">Trophy case</h1>
       <p class="lead" id="trSub"></p>
       <div class="trophies" id="trGrid"></div>
-      <div class="row center"><button type="button" class="btn" id="trBack">Back</button></div>
+    </div>
+  </section>
+  <!-- Stats -->
+  <section class="screen" id="scrStats" aria-labelledby="stTitle" hidden>
+    <div class="wrap">
+      <h1 class="h1" id="stTitle">Your stats</h1>
+      <div id="stBody"></div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section class="screen" id="scrSettings" aria-labelledby="setTitle" hidden>
+    <div class="wrap narrow">
+      <h1 class="h1" id="setTitle">Settings</h1>
+      <div class="px card setcard">
+        <h2 class="h3">Sound and look</h2>
+        <label class="toggle"><input type="checkbox" id="optSound"> Sound effects</label>
+        <label for="themeSel">Theme</label>
+        <select id="themeSel"></select>
+        <p class="hint" id="themeHint"></p>
+        <fieldset class="tsize">
+          <legend>Text size</legend>
+          <div class="seg" id="tsSeg">
+            <label><input type="radio" name="ts" value="s"><span>Small</span></label>
+            <label><input type="radio" name="ts" value="m"><span>Normal</span></label>
+            <label><input type="radio" name="ts" value="l"><span>Large</span></label>
+            <label><input type="radio" name="ts" value="xl"><span>Huge</span></label>
+          </div>
+        </fieldset>
+        <label class="toggle"><input type="checkbox" id="optMotion"> Reduce motion</label>
+        <label class="toggle"><input type="checkbox" id="optCrt"> Retro TV scanlines</label>
+        <h2 class="h3">Gameplay</h2>
+        <label class="toggle"><input type="checkbox" id="optClock"> 20-second play clock</label>
+        <label class="toggle"><input type="checkbox" id="optSuggest"> Show spelling suggestions while typing</label>
+        <h2 class="h3">Team and data</h2>
+        <div class="row">
+          <button type="button" class="btn" id="setEdit">Edit team</button>
+          <button type="button" class="btn" id="setTut">Show the tutorial again</button>
+          <a class="btn" href="#/admin">Answer log</a>
+          <button type="button" class="btn danger" id="setReset">Reset all data</button>
+        </div>
+      </div>
+      <div class="px card pluscard" id="plusCard">
+        <h2 class="h3">Birdi Plus <span class="tag">coming soon</span></h2>
+        <p>Every sport, every subject, the Daily and Practice are free, always. Plus will add a few extras for players who want them:</p>
+        <ul class="pluslist" id="plusList"></ul>
+        <label class="toggle"><input type="checkbox" id="optPlus"> Preview Plus on this device (for testing; there is no payment)</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to play -->
+  <section class="screen" id="scrHelp" aria-labelledby="helpTitle" hidden>
+    <div class="wrap narrow">
+      <h1 class="h1" id="helpTitle">How to play</h1>
+      <div class="px card">
+        <ul class="rules">
+          <li>Every play is a <b>new prompt</b>, like "Name an element on the periodic table." Type any answer that fits and press <b>Enter</b> (or tap <b>Submit</b>). One press locks it in.</li>
+          <li>Every answer scores <b>0–100 points</b> by how few players would give it: <b class="t-broad">Common</b>, <b class="t-medium">Solid</b>, <b class="t-niche">Rare</b> and, for the very rarest, <b class="t-legend">Legendary</b>. More points go further: a longer drive in golf, more yards in football.</li>
+          <li>Answers that don't fit are a miss: an incomplete pass, a turnover, an out, a lost ball or a water hazard.</li>
+          <li>Answers are checked kindly: capitals, accents, punctuation, "the", plurals, a small typo, digits or words for numbers, common short forms (USA, FDR, H2O) and, for people, a last name alone all count.</li>
+          <li>After 3 letters, up to <b>3 spelling suggestions</b> appear. They mix right and wrong answers, so they fix spelling without giving anything away. Arrow keys move through them, Enter picks one and submits, Esc closes the list.</li>
+          <li>Watch the <b>play clock</b>: 20 seconds per answer (you can turn it off in Settings). One <b>Audible</b> per game swaps the prompt.</li>
+          <li>Pick <b>General Knowledge</b> or a <b>school class</b> on the Subjects page.</li>
+          <li><b>Daily</b>: the same prompts for everyone today, one game per sport for each subject. New ones at midnight Eastern (ET). <b>Practice</b>: unlimited games; questions don't repeat until you've seen them all.</li>
+        </ul>
+      </div>
+      <h2 class="h2">The five sports</h2>
+      <div class="sportrules" id="helpSports"></div>
+      <div class="row center">
+        <button type="button" class="btn go" id="helpTut">Show the quick tutorial</button>
+        <a class="btn" href="#/daily">Play today's daily</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 404 -->
+  <section class="screen" id="scrNotFound" aria-labelledby="nfTitle" hidden>
+    <div class="wrap narrow center nf">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="h1" id="nfTitle">Out of bounds!</h1>
+      <p class="lead">That page isn't on the field. Let's get you back in the game.</p>
+      <div class="row center"><a class="btn big go" href="#/">Home</a><a class="btn big" href="#/daily">Play today's daily</a></div>
     </div>
   </section>
 </main>
 
-<!-- Settings -->
-<div class="overlay" id="settings" hidden>
-  <div class="modal px" role="dialog" aria-modal="true" aria-labelledby="setTitle">
-    <h2 class="h2" id="setTitle">Settings</h2>
-    <label for="themeSel">Theme</label>
-    <select id="themeSel"></select>
-    <label class="toggle"><input type="checkbox" id="optSound"> Sound effects</label>
-    <label class="toggle"><input type="checkbox" id="optClock"> 20-second play clock</label>
-    <label class="toggle"><input type="checkbox" id="optSuggest"> Show suggestions while typing</label>
-    <label class="toggle"><input type="checkbox" id="optCrt"> Retro TV scanlines</label>
-    <label class="toggle"><input type="checkbox" id="optMotion"> Reduce motion</label>
+<!-- First-time tutorial (skippable). Settings → "Show the tutorial again" brings it back. -->
+<div class="overlay" id="tutorial" hidden>
+  <div class="modal px tut" role="dialog" aria-modal="true" aria-labelledby="tutTitle" aria-describedby="tutText">
+    <p class="eyebrow" id="tutStep">1 of 3</p>
+    <img id="tutImg" alt="" width="64" height="64">
+    <h2 class="h2" id="tutTitle">Type an answer</h2>
+    <p id="tutText"></p>
     <div class="row">
-      <button type="button" class="btn" id="setEdit">Edit team</button>
-      <button type="button" class="btn" id="setLog">Answer log</button>
-      <button type="button" class="btn go" id="setClose">Done</button>
+      <button type="button" class="btn" id="tutSkip">Skip</button>
+      <button type="button" class="btn go" id="tutNext">Next</button>
     </div>
-  </div>
-</div>
-
-<!-- How to play -->
-<div class="overlay" id="help" hidden>
-  <div class="modal px" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
-    <h2 class="h2" id="helpTitle">How to play</h2>
-    <ul class="rules">
-      <li>Every play is a <b>new prompt</b>. Type any answer that fits and press <b>Enter</b> (or tap <b>Submit</b>). One press locks it in.</li>
-      <li>Every answer scores <b>0–100 points</b> by how few players would give it: <b class="t-broad">Common</b>, <b class="t-medium">Solid</b>, <b class="t-niche">Rare</b> and, for the very rarest, <b class="t-legend">Legendary</b>. More points go further.</li>
-      <li>Wrong or made-up answers are a miss: an incomplete pass, a turnover, an out, a lost ball or a water hazard.</li>
-      <li>After 3 letters, up to <b>3 spelling suggestions</b> appear. They mix right and wrong answers, so they fix spelling without giving anything away. Arrow to one and press Enter to pick it and submit, tap one to fill it in, or press Esc to close.</li>
-      <li>Answers are checked kindly: capitals, accents, punctuation, "the", plurals, a small typo, digits or words for numbers, common short forms (USA, FDR, H2O) and, for people, a last name alone all count.</li>
-      <li>One <b>Audible</b> per game swaps the prompt without using a play.</li>
-      <li>Pick <b>General Knowledge</b> or a <b>school class</b>. <b>Change</b> next to your playbook on the home screen switches it.</li>
-      <li><b>Daily</b>: the same prompts for everyone today, one game per sport for each subject. Resets at midnight Eastern (ET). <b>Practice</b>: unlimited games; questions don't repeat until you've seen them all.</li>
-    </ul>
-    <h3 id="helpSport"></h3>
-    <ul class="rules" id="helpRules"></ul>
-    <div class="row"><button type="button" class="btn go" id="helpClose">Let's play</button></div>
   </div>
 </div>
 

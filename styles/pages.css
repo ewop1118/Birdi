@@ -1,0 +1,99 @@
+/* Birdi · pages.css
+   Top menu, back bar, and the Settings, How to Play, Stats, 404 and tutorial screens.
+   Text size: body[data-ts] zooms the page content (Settings → Text size). */
+
+/* Skip link for keyboard users */
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 10px 14px; background: var(--accent); color: var(--accent-ink); font: 11px "Press Start 2P", monospace; }
+.skip:focus { top: 8px; }
+
+/* Links that look like buttons */
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.btn.danger { background: #8b1e1e; color: #fff; }
+
+/* Top menu: a row on wide screens, a drop-down under the Menu button on phones and tablets */
+.brand { text-decoration: none; }
+.topnav { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.topnav a { display: flex; align-items: center; min-height: 44px; padding: 6px 10px; color: var(--ink); text-decoration: none; font: 9px/1.3 "Press Start 2P", monospace; text-transform: uppercase; border: 3px solid transparent; }
+.topnav a:hover { background: var(--panel2); }
+.topnav a[aria-current="page"] { border-color: var(--edge); background: var(--panel); color: var(--accent); box-shadow: inset 0 -4px 0 var(--accent); }
+.navtoggle { display: none; }
+@media (max-width: 1099px) {
+  .navtoggle { display: flex; }
+  .topnav { display: none; position: absolute; top: 100%; right: 8px; left: 8px; z-index: 30; flex-direction: column; gap: 0; margin: 0; padding: 6px; background: var(--bar); border: 3px solid var(--edge); box-shadow: 0 6px 0 rgba(0, 0, 0, .45); }
+  .topnav.open { display: flex; }
+  .topnav a { min-height: 48px; padding: 10px 12px; font-size: 11px; border-width: 0 0 2px; border-bottom-color: var(--lo); }
+  .topnav a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--accent); border-color: var(--lo); }
+  .tools .navtoggle .tl { display: inline; }
+}
+@media (min-width: 560px) and (max-width: 1099px) { .topnav { left: auto; width: 280px; } }
+
+/* Back bar at the top of every page except home and the game */
+.backbar { max-width: 1080px; margin: 0 auto; padding: 10px 16px 0; }
+.backbar + .wrap { padding-top: 6px; }
+.backlink { margin: 0; min-height: 44px; padding: 8px 4px; font-size: 11px; color: var(--ink); }
+
+/* Headings get focus after a page change (for screen readers); no box on them */
+h1[tabindex="-1"]:focus { outline: none; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn:focus-visible, .tbtn:focus-visible, .topnav a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #000; }
+
+/* Settings */
+.setcard select { width: 100%; min-height: 46px; margin-bottom: 4px; padding: 8px; border: 3px solid var(--edge); background: var(--field); color: var(--ink); font-size: 18px; }
+.setcard > label:not(.toggle) { display: block; margin: 10px 0 4px; color: var(--muted); font-size: 16px; }
+.setcard .h3:first-child { margin-top: 0; }
+.tsize { margin: 12px 0 6px; padding: 0; border: 0; }
+.tsize legend { margin-bottom: 6px; color: var(--muted); font-size: 16px; }
+.tsize .seg { flex-wrap: wrap; }
+.tsize .seg label { flex: 1 1 auto; }
+.tsize .seg input { position: absolute; opacity: 0; }
+.tsize .seg span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 10px; color: var(--muted); font: 10px "Press Start 2P", monospace; cursor: pointer; }
+.tsize .seg label:nth-child(1) span { font-size: 8px; } .tsize .seg label:nth-child(3) span { font-size: 12px; } .tsize .seg label:nth-child(4) span { font-size: 14px; }
+.tsize .seg input:checked + span { background: var(--accent); color: var(--accent-ink); }
+.tsize .seg input:focus-visible + span { outline: 3px solid #fff; outline-offset: -3px; }
+.tag { display: inline-block; padding: 2px 6px; margin-left: 6px; background: var(--panel2); border: 2px solid var(--edge); color: var(--muted); font: 8px/1.4 "Press Start 2P", monospace; vertical-align: middle; text-transform: uppercase; }
+.tag.on { background: var(--broad); color: #111; }
+.pluscard { border-color: #b48a00; box-shadow: inset 0 6px 0 #ffd84a, inset 3px 3px 0 var(--hi), inset -3px -3px 0 var(--lo); }
+.pluslist { margin: 8px 0; padding-left: 1.2em; }
+.lock { color: var(--muted); font-size: 14px; }
+
+/* How to play: one card per sport */
+.sportrules { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.srule { margin-top: 0; box-shadow: inset 0 6px 0 var(--sc), inset 3px 3px 0 var(--hi), inset -3px -3px 0 var(--lo); }
+.srule .h3 { display: flex; align-items: center; gap: 8px; color: var(--sc); }
+.srule img { image-rendering: pixelated; }
+
+/* Stats */
+.sttiles { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); background: var(--board); }
+.sttiles .lb { border-top: 2px solid #23202e; }
+.tierbar { display: flex; height: 22px; border: 3px solid var(--edge); background: var(--panel2); }
+.tierbar i { display: block; min-width: 3px; }
+.t-bg-inc { background: var(--bad); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: 15px; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 4px 0 8px; padding: 0; list-style: none; }
+.week li { display: grid; justify-items: center; gap: 2px; padding: 8px 2px; background: var(--panel2); border: 2px solid var(--edge); }
+.week li.on { background: var(--accent); color: var(--accent-ink); }
+.week b { font: 13px "Press Start 2P", monospace; }
+.week span { font-size: 13px; }
+.tscroll { overflow-x: auto; }
+.stable { width: 100%; border-collapse: collapse; font-size: 16px; }
+.stable th, .stable td { padding: 7px 8px; border-bottom: 2px solid var(--lo); text-align: left; }
+.stable thead th { font: 9px "Press Start 2P", monospace; color: var(--muted); }
+.stable td { font-variant-numeric: tabular-nums; }
+.meter { display: block; width: 90px; height: 10px; background: var(--panel2); border: 2px solid var(--edge); }
+.meter i { display: block; height: 100%; background: var(--broad); }
+.empty { text-align: center; }
+
+/* 404 */
+.nf { padding-top: 40px; text-align: center; }
+
+/* Tutorial */
+.tut { text-align: center; }
+.tut img { display: block; margin: 4px auto 10px; image-rendering: pixelated; }
+.tut .row { justify-content: center; }
+
+/* Text size (Settings). zoom scales layout and text together, so nothing overflows. */
+body[data-ts="s"] main, body[data-ts="s"] .overlay { zoom: .9; }
+body[data-ts="l"] main, body[data-ts="l"] .overlay { zoom: 1.12; }
+body[data-ts="xl"] main, body[data-ts="xl"] .overlay { zoom: 1.25; }

@@ -45,3 +45,19 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 - How to add accounts later is written at the top of `db.js`: keep the interface and swap the storage behind it. It also has an `account` stub with `exportAll()` and `resetAll()`.
 - Premium hook: `B.db.premium.isPremium()` / `has(feature)`. It's off by default and nothing uses it yet; the gated features come in a later step.
 - New `tests/db.test.js`. Lint, tests and the browser smoke test all pass.
+
+## Step 5b: Question ids + validator
+(see the commit "question ids + validator": every question has a stable `id`, each file has a category, and `npm run validate` checks the banks.)
+
+## Step 6: Navigation, pages, tutorial, text size
+- **Router:** every screen now has its own address: `#/`, `#/daily`, `#/practice`, `#/subjects`, `#/team`, `#/profile`, `#/stats`, `#/trophies`, `#/settings`, `#/how`, `#/results`, `#/admin`. The browser Back button works, and links can be bookmarked. Old links (`#football`, `#admin`) still work. Any unknown address shows a friendly "Out of bounds!" 404 screen with a way home.
+- **Top nav on every page:** Home, Play Daily, Practice, Subjects, Profile, Settings, How to Play. On phones it folds into a "Menu" dropdown that Esc closes. The current page is highlighted (and marked for screen readers).
+- **Back button on every screen** except home and the game itself (leaving a game goes through the existing quit flow). There are no dead ends.
+- **Settings is now a full page:** sound, theme, text size (Small/Normal/Large/Huge, saved), reduce motion, scanlines, play clock, spelling suggestions, edit team, show the tutorial again, answer log, reset all data (asks first), and the Plus card.
+- **How to Play page** has the rules plus how each sport turns points into yards, runs, etc.
+- **Stats page:** streak, best streak, games, rarity mix, the last 7 days, and a per-subject table. It has an empty state with buttons to start playing.
+- **First-time tutorial:** 3 short cards shown before your first game. It's skippable, and the play clock is paused while it's open. You can replay it from Settings or How to Play.
+- **Leaving and resuming:** if you leave a daily mid-game and come back, it picks up where you were (this already saved; now navigation respects it).
+- **Accessibility:** skip-to-content link, visible focus outlines, focus moves to each page's heading.
+- Checked: lint, tests, the smoke test, and a nav test that visits every route on desktop and 375px phone (titles, both back buttons, menu + Esc, text size persists, no sideways scrolling, tutorial and skip, leave and resume a game, reload). No console errors.
+- **Decide:** the old settings and help pop-ups were replaced by pages. The old header buttons (profile, trophies, settings) are now in the nav, and Trophies is reached from Profile and Stats.
