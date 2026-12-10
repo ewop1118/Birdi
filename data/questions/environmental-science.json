@@ -1,7 +1,11 @@
 {
  "id": "environmental-science",
+ "name": "Environmental Science",
+ "category": "Science",
+ "categoryId": "science",
  "questions": [
   {
+   "id": "environmental-science:biome-or-type-of-ecosystem",
    "prompt": "Name a biome or type of ecosystem.",
    "topic": "Ecosystems",
    "answers": [
@@ -188,6 +192,7 @@
    ]
   },
   {
+   "id": "environmental-science:renewable-energy-source",
    "prompt": "Name a renewable energy source.",
    "topic": "Energy Resources",
    "answers": [
@@ -308,6 +313,7 @@
    ]
   },
   {
+   "id": "environmental-science:nonrenewable-energy-source-or-fossil-fuel",
    "prompt": "Name a nonrenewable energy source or fossil fuel.",
    "topic": "Energy Resources",
    "answers": [
@@ -425,6 +431,7 @@
    ]
   },
   {
+   "id": "environmental-science:greenhouse-gas",
    "prompt": "Name a greenhouse gas.",
    "topic": "Climate",
    "answers": [
@@ -520,6 +527,7 @@
    ]
   },
   {
+   "id": "environmental-science:effect-of-climate-change",
    "prompt": "Name an effect of climate change.",
    "topic": "Climate",
    "answers": [
@@ -648,6 +656,7 @@
    ]
   },
   {
+   "id": "environmental-science:layer-of-the-atmosphere-or-a-part",
    "prompt": "Name a layer of the atmosphere or a part of Earth's structure.",
    "topic": "Earth Systems",
    "answers": [
@@ -766,6 +775,7 @@
    ]
   },
   {
+   "id": "environmental-science:type-of-air-pollutant",
    "prompt": "Name a type of air pollutant.",
    "topic": "Pollution",
    "answers": [
@@ -895,6 +905,7 @@
    ]
   },
   {
+   "id": "environmental-science:type-of-water-pollution-or-a-water",
    "prompt": "Name a type of water pollution or a water-quality measure.",
    "topic": "Pollution",
    "answers": [
@@ -1038,6 +1049,7 @@
    ]
   },
   {
+   "id": "environmental-science:way-to-treat-wastewater-or-drinking-water",
    "prompt": "Name a way to treat wastewater or drinking water.",
    "topic": "Water",
    "answers": [
@@ -1161,6 +1173,7 @@
    ]
   },
   {
+   "id": "environmental-science:source-of-freshwater-or-a-water-use",
    "prompt": "Name a source of freshwater or a water-use term.",
    "topic": "Water",
    "answers": [
@@ -1288,6 +1301,7 @@
    ]
   },
   {
+   "id": "environmental-science:part-of-soil-or-a-soil-horizon",
    "prompt": "Name a part of soil or a soil horizon.",
    "topic": "Land and Soil",
    "answers": [
@@ -1402,6 +1416,7 @@
    ]
   },
   {
+   "id": "environmental-science:cause-of-soil-erosion-or-a-soil",
    "prompt": "Name a cause of soil erosion or a soil-conservation method.",
    "topic": "Land and Soil",
    "answers": [
@@ -1518,6 +1533,7 @@
    ]
   },
   {
+   "id": "environmental-science:agricultural-practice-or-a-farming-problem",
    "prompt": "Name an agricultural practice or a farming problem.",
    "topic": "Agriculture",
    "answers": [
@@ -1656,6 +1672,7 @@
    ]
   },
   {
+   "id": "environmental-science:type-of-forestry-or-land-use-practice",
    "prompt": "Name a type of forestry or land-use practice.",
    "topic": "Land and Soil",
    "answers": [
@@ -1765,6 +1782,7 @@
    ]
   },
   {
+   "id": "environmental-science:method-of-mining-or-a-mining-impact",
    "prompt": "Name a method of mining or a mining impact.",
    "topic": "Land and Soil",
    "answers": [
@@ -1871,6 +1889,7 @@
    ]
   },
   {
+   "id": "environmental-science:endangered-or-recently-extinct-species",
    "prompt": "Name an endangered or recently extinct species.",
    "topic": "Biodiversity",
    "answers": [
@@ -2008,6 +2027,7 @@
    ]
   },
   {
+   "id": "environmental-science:threat-to-biodiversity",
    "prompt": "Name a threat to biodiversity.",
    "topic": "Biodiversity",
    "answers": [
@@ -2113,6 +2133,7 @@
    ]
   },
   {
+   "id": "environmental-science:invasive-species-in-the-united-states",
    "prompt": "Name an invasive species in the United States.",
    "topic": "Biodiversity",
    "answers": [
@@ -2244,6 +2265,7 @@
    ]
   },
   {
+   "id": "environmental-science:way-to-protect-species-or-ecosystems",
    "prompt": "Name a way to protect species or ecosystems.",
    "topic": "Biodiversity",
    "answers": [
@@ -2360,6 +2382,7 @@
    ]
   },
   {
+   "id": "environmental-science:us-environmental-law-or-international-agreement",
    "prompt": "Name a U.S. environmental law or international agreement.",
    "topic": "Policy",
    "answers": [
@@ -2482,6 +2505,7 @@
    ]
   },
   {
+   "id": "environmental-science:way-to-reduce-waste-or-a-solid",
    "prompt": "Name a way to reduce waste or a solid-waste term.",
    "topic": "Waste",
    "answers": [
@@ -2589,6 +2613,7 @@
    ]
   },
   {
+   "id": "environmental-science:way-to-save-energy-or-a-cleaner",
    "prompt": "Name a way to save energy or a cleaner-energy technology.",
    "topic": "Energy Resources",
    "answers": [
@@ -2715,6 +2740,7 @@
    ]
   },
   {
+   "id": "environmental-science:part-of-a-nuclear-power-plant-or",
    "prompt": "Name a part of a nuclear power plant or a nuclear-energy term.",
    "topic": "Energy Resources",
    "answers": [
@@ -2833,6 +2859,7 @@
    ]
   },
   {
+   "id": "environmental-science:natural-hazard",
    "prompt": "Name a natural hazard.",
    "topic": "Earth Systems",
    "answers": [
@@ -2969,6 +2996,7 @@
    ]
   },
   {
+   "id": "environmental-science:term-from-plate-tectonics",
    "prompt": "Name a term from plate tectonics.",
    "topic": "Earth Systems",
    "answers": [
@@ -3102,6 +3130,7 @@
    ]
   },
   {
+   "id": "environmental-science:factor-that-affects-climate-or-weather",
    "prompt": "Name a factor that affects climate or weather.",
    "topic": "Earth Systems",
    "answers": [
@@ -3236,6 +3265,7 @@
    ]
   },
   {
+   "id": "environmental-science:ecosystem-service",
    "prompt": "Name an ecosystem service.",
    "topic": "Ecosystems",
    "answers": [
@@ -3346,6 +3376,7 @@
    ]
   },
   {
+   "id": "environmental-science:term-about-energy-flow-in-an-ecosystem",
    "prompt": "Name a term about energy flow in an ecosystem.",
    "topic": "Ecosystems",
    "answers": [
@@ -3458,6 +3489,7 @@
    ]
   },
   {
+   "id": "environmental-science:type-of-aquatic-ecosystem",
    "prompt": "Name a type of aquatic ecosystem.",
    "topic": "Ecosystems",
    "answers": [
@@ -3584,6 +3616,7 @@
    ]
   },
   {
+   "id": "environmental-science:population-growth-term-in-environmental-science",
    "prompt": "Name a population-growth term in environmental science.",
    "topic": "Human Population",
    "answers": [
@@ -3707,6 +3740,7 @@
    ]
   },
   {
+   "id": "environmental-science:human-health-hazard-from-the-environment",
    "prompt": "Name a human-health hazard from the environment.",
    "topic": "Health",
    "answers": [
@@ -3831,6 +3865,7 @@
    ]
   },
   {
+   "id": "environmental-science:toxicology-or-pollution-measurement-term",
    "prompt": "Name a toxicology or pollution-measurement term.",
    "topic": "Health",
    "answers": [
@@ -3951,6 +3986,7 @@
    ]
   },
   {
+   "id": "environmental-science:part-of-the-ozone-story-or-an",
    "prompt": "Name a part of the ozone story or an ozone-depleting chemical.",
    "topic": "Pollution",
    "answers": [
@@ -4055,6 +4091,7 @@
    ]
   },
   {
+   "id": "environmental-science:cause-or-effect-of-acid-rain",
    "prompt": "Name a cause or effect of acid rain.",
    "topic": "Pollution",
    "answers": [
@@ -4163,6 +4200,7 @@
    ]
   },
   {
+   "id": "environmental-science:fishing-practice-or-a-problem-with-fisheries",
    "prompt": "Name a fishing practice or a problem with fisheries.",
    "topic": "Ecosystems",
    "answers": [
@@ -4268,6 +4306,7 @@
    ]
   },
   {
+   "id": "environmental-science:economic-or-policy-tool-for-the-environment",
    "prompt": "Name an economic or policy tool for the environment.",
    "topic": "Policy",
    "answers": [
@@ -4370,6 +4409,7 @@
    ]
   },
   {
+   "id": "environmental-science:environmental-disaster-from-history",
    "prompt": "Name an environmental disaster from history.",
    "topic": "History",
    "answers": [
@@ -4478,6 +4518,7 @@
    ]
   },
   {
+   "id": "environmental-science:environmental-scientist-or-activist",
    "prompt": "Name an environmental scientist or activist.",
    "topic": "History",
    "answers": [
@@ -4620,6 +4661,7 @@
    ]
   },
   {
+   "id": "environmental-science:unit-used-to-measure-energy-or-power",
    "prompt": "Name a unit used to measure energy or power.",
    "topic": "Energy Resources",
    "answers": [
@@ -4714,6 +4756,7 @@
    ]
   },
   {
+   "id": "environmental-science:feature-of-an-urban-area-that-affects",
    "prompt": "Name a feature of an urban area that affects the environment.",
    "topic": "Land and Soil",
    "answers": [
@@ -4817,6 +4860,7 @@
    ]
   },
   {
+   "id": "environmental-science:part-of-the-carbon-cycle-where-carbon",
    "prompt": "Name a part of the carbon cycle where carbon is stored.",
    "topic": "Earth Systems",
    "answers": [
@@ -4915,6 +4959,7 @@
    ]
   },
   {
+   "id": "environmental-science:part-of-the-nitrogen-or-phosphorus-cycle",
    "prompt": "Name a part of the nitrogen or phosphorus cycle.",
    "topic": "Earth Systems",
    "answers": [
@@ -5025,6 +5070,7 @@
    ]
   },
   {
+   "id": "environmental-science:indicator-species-or-a-sign-of-a",
    "prompt": "Name an indicator species or a sign of a healthy ecosystem.",
    "topic": "Biodiversity",
    "answers": [
@@ -5130,6 +5176,7 @@
    ]
   },
   {
+   "id": "environmental-science:step-of-the-scientific-process-used-in",
    "prompt": "Name a step of the scientific process used in environmental studies.",
    "topic": "Science Practices",
    "answers": [
@@ -5229,6 +5276,7 @@
    ]
   },
   {
+   "id": "environmental-science:ocean-current-or-ocean-feature",
    "prompt": "Name an ocean current or ocean feature.",
    "topic": "Earth Systems",
    "answers": [
@@ -5324,6 +5372,7 @@
    ]
   },
   {
+   "id": "environmental-science:material-or-product-that-can-be-recycled",
    "prompt": "Name a material or product that can be recycled.",
    "topic": "Waste",
    "answers": [
@@ -5447,6 +5496,7 @@
    ]
   },
   {
+   "id": "environmental-science:type-of-power-plant-or-electricity-generation",
    "prompt": "Name a type of power plant or electricity-generation device.",
    "topic": "Energy Resources",
    "answers": [
@@ -5549,6 +5599,7 @@
    ]
   },
   {
+   "id": "environmental-science:term-from-sustainability",
    "prompt": "Name a term from sustainability.",
    "topic": "Policy",
    "answers": [
@@ -5644,6 +5695,7 @@
    ]
   },
   {
+   "id": "environmental-science:term-about-weather-and-air-masses",
    "prompt": "Name a term about weather and air masses.",
    "topic": "Earth Systems",
    "answers": [
@@ -5746,6 +5798,7 @@
    ]
   },
   {
+   "id": "environmental-science:type-of-rock-or-a-rock-cycle",
    "prompt": "Name a type of rock or a rock-cycle process.",
    "topic": "Earth Systems",
    "answers": [

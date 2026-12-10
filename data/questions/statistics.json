@@ -1,7 +1,11 @@
 {
  "id": "statistics",
+ "name": "Statistics",
+ "category": "Math & Computer Science",
+ "categoryId": "math-cs",
  "questions": [
   {
+   "id": "statistics:term-from-statistics-or-probability",
    "prompt": "Name a term from statistics or probability.",
    "topic": "Vocabulary",
    "answers": [
@@ -226,6 +230,7 @@
    ]
   },
   {
+   "id": "statistics:measure-of-center-or-a-measure-of",
    "prompt": "Name a measure of center or a measure of spread.",
    "topic": "Exploring Data",
    "answers": [
@@ -329,6 +334,7 @@
    ]
   },
   {
+   "id": "statistics:type-of-graph-for-displaying-data",
    "prompt": "Name a type of graph for displaying data.",
    "topic": "Exploring Data",
    "answers": [
@@ -443,6 +449,7 @@
    ]
   },
   {
+   "id": "statistics:word-used-to-describe-the-shape-of",
    "prompt": "Name a word used to describe the shape of a distribution.",
    "topic": "Exploring Data",
    "answers": [
@@ -548,6 +555,7 @@
    ]
   },
   {
+   "id": "statistics:fact-or-rule-about-the-normal-distribution",
    "prompt": "Name a fact or rule about the normal distribution.",
    "topic": "Normal Distribution",
    "answers": [
@@ -645,6 +653,7 @@
    ]
   },
   {
+   "id": "statistics:term-from-describing-relationships-in-a-scatterplot",
    "prompt": "Name a term from describing relationships in a scatterplot.",
    "topic": "Regression",
    "answers": [
@@ -768,6 +777,7 @@
    ]
   },
   {
+   "id": "statistics:reason-correlation-doesnt-imply-causation",
    "prompt": "Name a reason correlation doesn't imply causation.",
    "topic": "Regression",
    "answers": [
@@ -854,6 +864,7 @@
    ]
   },
   {
+   "id": "statistics:way-to-transform-data-to-make-a",
    "prompt": "Name a way to transform data to make a relationship linear.",
    "topic": "Regression",
    "answers": [
@@ -939,6 +950,7 @@
    ]
   },
   {
+   "id": "statistics:type-of-sampling-method",
    "prompt": "Name a type of sampling method.",
    "topic": "Collecting Data",
    "answers": [
@@ -1039,6 +1051,7 @@
    ]
   },
   {
+   "id": "statistics:type-of-bias-in-surveys-or-samples",
    "prompt": "Name a type of bias in surveys or samples.",
    "topic": "Collecting Data",
    "answers": [
@@ -1132,6 +1145,7 @@
    ]
   },
   {
+   "id": "statistics:principle-or-part-of-experimental-design",
    "prompt": "Name a principle or part of experimental design.",
    "topic": "Collecting Data",
    "answers": [
@@ -1246,6 +1260,7 @@
    ]
   },
   {
+   "id": "statistics:type-of-study-design",
    "prompt": "Name a type of study design.",
    "topic": "Collecting Data",
    "answers": [
@@ -1329,6 +1344,7 @@
    ]
   },
   {
+   "id": "statistics:probability-rule-or-term",
    "prompt": "Name a probability rule or term.",
    "topic": "Probability",
    "answers": [
@@ -1439,6 +1455,7 @@
    ]
   },
   {
+   "id": "statistics:type-of-random-variable-or-probability-distribution",
    "prompt": "Name a type of random variable or probability distribution.",
    "topic": "Random Variables",
    "answers": [
@@ -1526,6 +1543,7 @@
    ]
   },
   {
+   "id": "statistics:condition-for-a-binomial-setting",
    "prompt": "Name a condition for a binomial setting.",
    "topic": "Random Variables",
    "answers": [
@@ -1604,6 +1622,7 @@
    ]
   },
   {
+   "id": "statistics:formula-or-property-of-a-random-variable",
    "prompt": "Name a formula or property of a random variable.",
    "topic": "Random Variables",
    "answers": [
@@ -1690,6 +1709,7 @@
    ]
   },
   {
+   "id": "statistics:fact-about-sampling-distributions",
    "prompt": "Name a fact about sampling distributions.",
    "topic": "Sampling Distributions",
    "answers": [
@@ -1773,6 +1793,7 @@
    ]
   },
   {
+   "id": "statistics:symbol-used-in-statistics",
    "prompt": "Name a symbol used in statistics.",
    "topic": "Vocabulary",
    "answers": [
@@ -1882,6 +1903,7 @@
    ]
   },
   {
+   "id": "statistics:part-of-a-confidence-interval",
    "prompt": "Name a part of a confidence interval.",
    "topic": "Confidence Intervals",
    "answers": [
@@ -1987,6 +2009,7 @@
    ]
   },
   {
+   "id": "statistics:name-something-that-makes-a-confidence-interval",
    "prompt": "Name something that makes a confidence interval narrower.",
    "topic": "Confidence Intervals",
    "answers": [
@@ -2053,6 +2076,7 @@
    ]
   },
   {
+   "id": "statistics:part-of-a-significance-test",
    "prompt": "Name a part of a significance test.",
    "topic": "Hypothesis Testing",
    "answers": [
@@ -2159,6 +2183,7 @@
    ]
   },
   {
+   "id": "statistics:type-of-error-or-concept-related-to",
    "prompt": "Name a type of error or concept related to test errors.",
    "topic": "Hypothesis Testing",
    "answers": [
@@ -2242,6 +2267,7 @@
    ]
   },
   {
+   "id": "statistics:significance-test-you-might-run-in-ap",
    "prompt": "Name a significance test you might run in AP Statistics.",
    "topic": "Hypothesis Testing",
    "answers": [
@@ -2336,6 +2362,7 @@
    ]
   },
   {
+   "id": "statistics:condition-you-check-before-inference",
    "prompt": "Name a condition you check before inference.",
    "topic": "Inference Conditions",
    "answers": [
@@ -2423,6 +2450,7 @@
    ]
   },
   {
+   "id": "statistics:term-from-chi-square-procedures",
    "prompt": "Name a term from chi-square procedures.",
    "topic": "Inference for Categorical Data",
    "answers": [
@@ -2509,6 +2537,7 @@
    ]
   },
   {
+   "id": "statistics:term-from-inference-for-regression",
    "prompt": "Name a term from inference for regression.",
    "topic": "Inference for Regression",
    "answers": [
@@ -2606,6 +2635,7 @@
    ]
   },
   {
+   "id": "statistics:type-of-variable",
    "prompt": "Name a type of variable.",
    "topic": "Exploring Data",
    "answers": [
@@ -2709,6 +2739,7 @@
    ]
   },
   {
+   "id": "statistics:ap-statistics-calculator-command",
    "prompt": "Name an AP Statistics calculator command.",
    "topic": "Technology",
    "answers": [
@@ -2815,6 +2846,7 @@
    ]
   },
   {
+   "id": "statistics:way-to-simulate-a-random-process",
    "prompt": "Name a way to simulate a random process.",
    "topic": "Probability",
    "answers": [
@@ -2901,6 +2933,7 @@
    ]
   },
   {
+   "id": "statistics:famous-statistician-or-probability-pioneer",
    "prompt": "Name a famous statistician or probability pioneer.",
    "topic": "History",
    "answers": [
@@ -3045,6 +3078,7 @@
    ]
   },
   {
+   "id": "statistics:everyday-use-of-statistics",
    "prompt": "Name an everyday use of statistics.",
    "topic": "Applications",
    "answers": [
@@ -3154,6 +3188,7 @@
    ]
   },
   {
+   "id": "statistics:reason-a-survey-result-might-be-misleading",
    "prompt": "Name a reason a survey result might be misleading.",
    "topic": "Collecting Data",
    "answers": [
@@ -3244,6 +3279,7 @@
    ]
   },
   {
+   "id": "statistics:word-that-describes-a-statistic-or-parameter",
    "prompt": "Name a word that describes a statistic or parameter.",
    "topic": "Vocabulary",
    "answers": [
@@ -3335,6 +3371,7 @@
    ]
   },
   {
+   "id": "statistics:feature-to-describe-when-comparing-two-distributions",
    "prompt": "Name a feature to describe when comparing two distributions.",
    "topic": "Exploring Data",
    "answers": [
@@ -3430,6 +3467,7 @@
    ]
   },
   {
+   "id": "statistics:rule-for-identifying-outliers-or-unusual-values",
    "prompt": "Name a rule for identifying outliers or unusual values.",
    "topic": "Exploring Data",
    "answers": [
@@ -3509,6 +3547,7 @@
    ]
   },
   {
+   "id": "statistics:effect-of-adding-a-constant-or-multiplying",
    "prompt": "Name an effect of adding a constant or multiplying data.",
    "topic": "Exploring Data",
    "answers": [
@@ -3584,6 +3623,7 @@
    ]
   },
   {
+   "id": "statistics:fact-about-z-scores",
    "prompt": "Name a fact about z-scores.",
    "topic": "Normal Distribution",
    "answers": [
@@ -3659,6 +3699,7 @@
    ]
   },
   {
+   "id": "statistics:word-youd-use-in-a-correct-conclusion",
    "prompt": "Name a word you'd use in a correct conclusion for a hypothesis test.",
    "topic": "Hypothesis Testing",
    "answers": [
@@ -3738,6 +3779,7 @@
    ]
   },
   {
+   "id": "statistics:type-of-probability-model-or-counting-method",
    "prompt": "Name a type of probability model or counting method.",
    "topic": "Probability",
    "answers": [
@@ -3825,6 +3867,7 @@
    ]
   },
   {
+   "id": "statistics:classic-probability-example",
    "prompt": "Name a classic probability example.",
    "topic": "Probability",
    "answers": [
@@ -3908,6 +3951,7 @@
    ]
   },
   {
+   "id": "statistics:term-from-two-way-tables",
    "prompt": "Name a term from two-way tables.",
    "topic": "Exploring Data",
    "answers": [
@@ -3995,6 +4039,7 @@
    ]
   },
   {
+   "id": "statistics:component-of-computer-regression-output",
    "prompt": "Name a component of computer regression output.",
    "topic": "Regression",
    "answers": [
@@ -4084,6 +4129,7 @@
    ]
   },
   {
+   "id": "statistics:word-that-describes-the-strength-of-a",
    "prompt": "Name a word that describes the strength of a correlation.",
    "topic": "Regression",
    "answers": [
@@ -4162,6 +4208,7 @@
    ]
   },
   {
+   "id": "statistics:property-of-the-correlation-coefficient-r",
    "prompt": "Name a property of the correlation coefficient r.",
    "topic": "Regression",
    "answers": [
@@ -4237,6 +4284,7 @@
    ]
   },
   {
+   "id": "statistics:property-of-the-least-squares-regression-line",
    "prompt": "Name a property of the least-squares regression line.",
    "topic": "Regression",
    "answers": [
@@ -4312,6 +4360,7 @@
    ]
   },
   {
+   "id": "statistics:probability-distribution-you-can-compute-with-a",
    "prompt": "Name a probability distribution you can compute with a calculator or table.",
    "topic": "Random Variables",
    "answers": [
@@ -4398,6 +4447,7 @@
    ]
   },
   {
+   "id": "statistics:term-from-the-law-of-large-numbers",
    "prompt": "Name a term from the law of large numbers or long-run behavior.",
    "topic": "Probability",
    "answers": [
@@ -4477,6 +4527,7 @@
    ]
   },
   {
+   "id": "statistics:name-something-that-increases-the-power-of",
    "prompt": "Name something that increases the power of a test.",
    "topic": "Hypothesis Testing",
    "answers": [
@@ -4543,6 +4594,7 @@
    ]
   },
   {
+   "id": "statistics:reason-to-use-random-assignment-or-random",
    "prompt": "Name a reason to use random assignment or random sampling.",
    "topic": "Collecting Data",
    "answers": [
@@ -4614,6 +4666,7 @@
    ]
   },
   {
+   "id": "statistics:word-or-phrase-used-to-interpret-a",
    "prompt": "Name a word or phrase used to interpret a slope or r-squared in context.",
    "topic": "Regression",
    "answers": [

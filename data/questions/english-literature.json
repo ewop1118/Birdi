@@ -1,7 +1,11 @@
 {
  "id": "english-literature",
+ "name": "English Literature",
+ "category": "English",
+ "categoryId": "english",
  "questions": [
   {
+   "id": "english-literature:play-from-shakespeares-canon",
    "prompt": "Name a play from Shakespeare's canon.",
    "topic": "Drama",
    "answers": [
@@ -218,6 +222,7 @@
    ]
   },
   {
+   "id": "english-literature:poetic-form-or-meter",
    "prompt": "Name a poetic form or meter.",
    "topic": "Poetry",
    "answers": [
@@ -396,6 +401,7 @@
    ]
   },
   {
+   "id": "english-literature:literary-genre-or-subgenre",
    "prompt": "Name a literary genre or subgenre.",
    "topic": "Genre",
    "answers": [
@@ -632,6 +638,7 @@
    ]
   },
   {
+   "id": "english-literature:author-of-classic-fiction",
    "prompt": "Name an author of classic fiction.",
    "topic": "Prose Fiction",
    "answers": [
@@ -954,6 +961,7 @@
    ]
   },
   {
+   "id": "english-literature:element-of-plot",
    "prompt": "Name an element of plot.",
    "topic": "Prose Fiction",
    "answers": [
@@ -1061,6 +1069,7 @@
    ]
   },
   {
+   "id": "english-literature:type-of-literary-conflict",
    "prompt": "Name a type of literary conflict.",
    "topic": "Prose Fiction",
    "answers": [
@@ -1152,6 +1161,7 @@
    ]
   },
   {
+   "id": "english-literature:type-of-character-or-character-role",
    "prompt": "Name a type of character or character role.",
    "topic": "Character",
    "answers": [
@@ -1274,6 +1284,7 @@
    ]
   },
   {
+   "id": "english-literature:narrative-point-of-view-or-narration-term",
    "prompt": "Name a narrative point of view or narration term.",
    "topic": "Narration",
    "answers": [
@@ -1374,6 +1385,7 @@
    ]
   },
   {
+   "id": "english-literature:literary-device-used-in-fiction-or-poetry",
    "prompt": "Name a literary device used in fiction or poetry.",
    "topic": "Literary Devices",
    "answers": [
@@ -1489,6 +1501,7 @@
    ]
   },
   {
+   "id": "english-literature:common-literary-theme",
    "prompt": "Name a common literary theme.",
    "topic": "Theme",
    "answers": [
@@ -1604,6 +1617,7 @@
    ]
   },
   {
+   "id": "english-literature:symbol-commonly-found-in-literature",
    "prompt": "Name a symbol commonly found in literature.",
    "topic": "Theme",
    "answers": [
@@ -1719,6 +1733,7 @@
    ]
   },
   {
+   "id": "english-literature:novel-often-taught-in-high-school-english",
    "prompt": "Name a novel often taught in high school English.",
    "topic": "Prose Fiction",
    "answers": [
@@ -1842,6 +1857,7 @@
    ]
   },
   {
+   "id": "english-literature:novel-by-toni-morrison-charles-dickens-or",
    "prompt": "Name a novel by Toni Morrison, Charles Dickens, or Jane Austen.",
    "topic": "Prose Fiction",
    "answers": [
@@ -1961,6 +1977,7 @@
    ]
   },
   {
+   "id": "english-literature:famous-poem",
    "prompt": "Name a famous poem.",
    "topic": "Poetry",
    "answers": [
@@ -2084,6 +2101,7 @@
    ]
   },
   {
+   "id": "english-literature:famous-poet",
    "prompt": "Name a famous poet.",
    "topic": "Poetry",
    "answers": [
@@ -2286,6 +2304,7 @@
    ]
   },
   {
+   "id": "english-literature:kind-of-rhyme-or-a-sound-device",
    "prompt": "Name a kind of rhyme or a sound device in poetry.",
    "topic": "Poetry",
    "answers": [
@@ -2392,6 +2411,7 @@
    ]
   },
   {
+   "id": "english-literature:metrical-foot",
    "prompt": "Name a metrical foot.",
    "topic": "Poetry",
    "answers": [
@@ -2466,6 +2486,7 @@
    ]
   },
   {
+   "id": "english-literature:type-of-stanza-or-line-length",
    "prompt": "Name a type of stanza or line length.",
    "topic": "Poetry",
    "answers": [
@@ -2568,6 +2589,7 @@
    ]
   },
   {
+   "id": "english-literature:term-from-drama",
    "prompt": "Name a term from drama.",
    "topic": "Drama",
    "answers": [
@@ -2683,6 +2705,7 @@
    ]
   },
   {
+   "id": "english-literature:famous-playwright",
    "prompt": "Name a famous playwright.",
    "topic": "Drama",
    "answers": [
@@ -2845,6 +2868,7 @@
    ]
   },
   {
+   "id": "english-literature:famous-play-that-isnt-by-shakespeare",
    "prompt": "Name a famous play that isn't by Shakespeare.",
    "topic": "Drama",
    "answers": [
@@ -2964,6 +2988,7 @@
    ]
   },
   {
+   "id": "english-literature:shakespeare-character",
    "prompt": "Name a Shakespeare character.",
    "topic": "Drama",
    "answers": [
@@ -3103,6 +3128,7 @@
    ]
   },
   {
+   "id": "english-literature:literary-movement-or-period",
    "prompt": "Name a literary movement or period.",
    "topic": "Literary History",
    "answers": [
@@ -3222,6 +3248,7 @@
    ]
   },
   {
+   "id": "english-literature:author-of-the-harlem-renaissance",
    "prompt": "Name an author of the Harlem Renaissance.",
    "topic": "Literary History",
    "answers": [
@@ -3339,6 +3366,7 @@
    ]
   },
   {
+   "id": "english-literature:gothic-novel-or-gothic-element",
    "prompt": "Name a Gothic novel or Gothic element.",
    "topic": "Genre",
    "answers": [
@@ -3446,6 +3474,7 @@
    ]
   },
   {
+   "id": "english-literature:dystopian-novel",
    "prompt": "Name a dystopian novel.",
    "topic": "Genre",
    "answers": [
@@ -3553,6 +3582,7 @@
    ]
   },
   {
+   "id": "english-literature:epic-poem-or-epic-convention",
    "prompt": "Name an epic poem or epic convention.",
    "topic": "Poetry",
    "answers": [
@@ -3663,6 +3693,7 @@
    ]
   },
   {
+   "id": "english-literature:character-from-a-classic-novel",
    "prompt": "Name a character from a classic novel.",
    "topic": "Prose Fiction",
    "answers": [
@@ -3819,6 +3850,7 @@
    ]
   },
   {
+   "id": "english-literature:short-story-often-taught-in-english-class",
    "prompt": "Name a short story often taught in English class.",
    "topic": "Prose Fiction",
    "answers": [
@@ -3930,6 +3962,7 @@
    ]
   },
   {
+   "id": "english-literature:literary-critical-lens-or-theory",
    "prompt": "Name a literary critical lens or theory.",
    "topic": "Literary Criticism",
    "answers": [
@@ -4041,6 +4074,7 @@
    ]
   },
   {
+   "id": "english-literature:type-of-irony-or-a-famous-example",
    "prompt": "Name a type of irony or a famous example of it.",
    "topic": "Literary Devices",
    "answers": [
@@ -4128,6 +4162,7 @@
    ]
   },
   {
+   "id": "english-literature:archetype-found-in-myths-and-literature",
    "prompt": "Name an archetype found in myths and literature.",
    "topic": "Literary Devices",
    "answers": [
@@ -4247,6 +4282,7 @@
    ]
   },
   {
+   "id": "english-literature:figure-of-speech-found-in-poetry",
    "prompt": "Name a figure of speech found in poetry.",
    "topic": "Poetry",
    "answers": [
@@ -4354,6 +4390,7 @@
    ]
   },
   {
+   "id": "english-literature:novel-by-an-author-from-africa-asia",
    "prompt": "Name a novel by an author from Africa, Asia, or Latin America.",
    "topic": "World Literature",
    "answers": [
@@ -4472,6 +4509,7 @@
    ]
   },
   {
+   "id": "english-literature:american-author-of-the-1800s",
    "prompt": "Name an American author of the 1800s.",
    "topic": "Literary History",
    "answers": [
@@ -4621,6 +4659,7 @@
    ]
   },
   {
+   "id": "english-literature:20th-century-american-novelist",
    "prompt": "Name a 20th-century American novelist.",
    "topic": "Literary History",
    "answers": [
@@ -4792,6 +4831,7 @@
    ]
   },
   {
+   "id": "english-literature:british-author",
    "prompt": "Name a British author.",
    "topic": "Literary History",
    "answers": [
@@ -4959,6 +4999,7 @@
    ]
   },
   {
+   "id": "english-literature:setting-element-or-way-setting-functions",
    "prompt": "Name a setting element or way setting functions.",
    "topic": "Setting",
    "answers": [
@@ -5058,6 +5099,7 @@
    ]
   },
   {
+   "id": "english-literature:word-to-describe-the-mood-of-a",
    "prompt": "Name a word to describe the mood of a text.",
    "topic": "Setting",
    "answers": [
@@ -5177,6 +5219,7 @@
    ]
   },
   {
+   "id": "english-literature:type-of-novel",
    "prompt": "Name a type of novel.",
    "topic": "Genre",
    "answers": [
@@ -5295,6 +5338,7 @@
    ]
   },
   {
+   "id": "english-literature:allegory-or-a-work-with-heavy-allegory",
    "prompt": "Name an allegory or a work with heavy allegory.",
    "topic": "Literary Devices",
    "answers": [
@@ -5386,6 +5430,7 @@
    ]
   },
   {
+   "id": "english-literature:type-of-poem-defined-by-its-subject",
    "prompt": "Name a type of poem defined by its subject or purpose.",
    "topic": "Poetry",
    "answers": [
@@ -5497,6 +5542,7 @@
    ]
   },
   {
+   "id": "english-literature:classical-greek-or-roman-author",
    "prompt": "Name a classical Greek or Roman author.",
    "topic": "World Literature",
    "answers": [
@@ -5604,6 +5650,7 @@
    ]
   },
   {
+   "id": "english-literature:famous-opening-lines-book-or-a-famous",
    "prompt": "Name a famous opening line's book or a famous first line.",
    "topic": "Prose Fiction",
    "answers": [
@@ -5687,6 +5734,7 @@
    ]
   },
   {
+   "id": "english-literature:woman-novelist-from-before-1950",
    "prompt": "Name a woman novelist from before 1950.",
    "topic": "Literary History",
    "answers": [
@@ -5807,6 +5855,7 @@
    ]
   },
   {
+   "id": "english-literature:literary-prize-or-award",
    "prompt": "Name a literary prize or award.",
    "topic": "Literary History",
    "answers": [
@@ -5903,6 +5952,7 @@
    ]
   },
   {
+   "id": "english-literature:technique-for-close-reading-a-passage",
    "prompt": "Name a technique for close reading a passage.",
    "topic": "Analysis",
    "answers": [
@@ -6014,6 +6064,7 @@
    ]
   },
   {
+   "id": "english-literature:method-of-characterization",
    "prompt": "Name a method of characterization.",
    "topic": "Character",
    "answers": [
@@ -6105,6 +6156,7 @@
    ]
   },
   {
+   "id": "english-literature:famous-fictional-setting",
    "prompt": "Name a famous fictional setting.",
    "topic": "Setting",
    "answers": [
@@ -6224,6 +6276,7 @@
    ]
   },
   {
+   "id": "english-literature:structural-element-of-a-book-or-long",
    "prompt": "Name a structural element of a book or long poem.",
    "topic": "Structure",
    "answers": [
@@ -6331,6 +6384,7 @@
    ]
   },
   {
+   "id": "english-literature:fable-fairy-tale-or-folktale",
    "prompt": "Name a fable, fairy tale or folktale.",
    "topic": "World Literature",
    "answers": [
@@ -6442,6 +6496,7 @@
    ]
   },
   {
+   "id": "english-literature:famous-fictional-detective-or-mystery-writer",
    "prompt": "Name a famous fictional detective or mystery writer.",
    "topic": "Genre",
    "answers": [

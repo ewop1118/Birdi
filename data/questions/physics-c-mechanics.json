@@ -1,7 +1,11 @@
 {
  "id": "physics-c-mechanics",
+ "name": "Physics C: Mechanics",
+ "category": "Science",
+ "categoryId": "science",
  "questions": [
   {
+   "id": "physics-c-mechanics:pair-of-quantities-related-by-a-derivative",
    "prompt": "Name a pair of quantities related by a derivative or integral in kinematics.",
    "topic": "Kinematics with Calculus",
    "answers": [
@@ -111,6 +115,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:position-function-shape-and-what-its-derivatives",
    "prompt": "Name a position function shape and what its derivatives tell you.",
    "topic": "Kinematics with Calculus",
    "answers": [
@@ -216,6 +221,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:force-that-depends-on-velocity",
    "prompt": "Name a force that depends on velocity.",
    "topic": "Dynamics",
    "answers": [
@@ -300,6 +306,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:feature-of-motion-with-linear-drag-f",
    "prompt": "Name a feature of motion with linear drag (F = -bv).",
    "topic": "Dynamics",
    "answers": [
@@ -390,6 +397,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:situation-solved-with-newtons-second-law-and",
    "prompt": "Name a situation solved with Newton's second law and a system of equations.",
    "topic": "Dynamics",
    "answers": [
@@ -491,6 +499,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:term-from-work-done-by-a-variable",
    "prompt": "Name a term from work done by a variable force.",
    "topic": "Work and Energy",
    "answers": [
@@ -584,6 +593,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:relation-between-force-and-potential-energy",
    "prompt": "Name a relation between force and potential energy.",
    "topic": "Work and Energy",
    "answers": [
@@ -675,6 +685,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:type-of-equilibrium-or-what-tells-you",
    "prompt": "Name a type of equilibrium or what tells you which it is.",
    "topic": "Work and Energy",
    "answers": [
@@ -758,6 +769,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:term-from-power-in-mechanics",
    "prompt": "Name a term from power in mechanics.",
    "topic": "Work and Energy",
    "answers": [
@@ -841,6 +853,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:formula-or-method-for-finding-the-center",
    "prompt": "Name a formula or method for finding the center of mass.",
    "topic": "Systems of Particles",
    "answers": [
@@ -937,6 +950,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:fact-about-the-motion-of-a-systems",
    "prompt": "Name a fact about the motion of a system's center of mass.",
    "topic": "Systems of Particles",
    "answers": [
@@ -1024,6 +1038,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:term-from-impulse-with-a-time-varying",
    "prompt": "Name a term from impulse with a time-varying force.",
    "topic": "Momentum",
    "answers": [
@@ -1107,6 +1122,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:step-or-result-from-analyzing-a-collision",
    "prompt": "Name a step or result from analyzing a collision.",
    "topic": "Momentum",
    "answers": [
@@ -1198,6 +1214,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:rotational-kinematics-quantity",
    "prompt": "Name a rotational kinematics quantity.",
    "topic": "Rotation",
    "answers": [
@@ -1301,6 +1318,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:shape-and-its-moment-of-inertia-formula",
    "prompt": "Name a shape and its moment of inertia formula.",
    "topic": "Rotation",
    "answers": [
@@ -1410,6 +1428,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:method-for-finding-moment-of-inertia",
    "prompt": "Name a method for finding moment of inertia.",
    "topic": "Rotation",
    "answers": [
@@ -1493,6 +1512,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:term-from-torque-and-rotational-dynamics",
    "prompt": "Name a term from torque and rotational dynamics.",
    "topic": "Rotation",
    "answers": [
@@ -1580,6 +1600,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:object-that-rolls-or-a-rolling-motion",
    "prompt": "Name an object that rolls, or a rolling-motion fact.",
    "topic": "Rotation",
    "answers": [
@@ -1675,6 +1696,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:term-from-angular-momentum",
    "prompt": "Name a term from angular momentum.",
    "topic": "Angular Momentum",
    "answers": [
@@ -1773,6 +1795,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:example-of-angular-momentum-being-conserved",
    "prompt": "Name an example of angular momentum being conserved.",
    "topic": "Angular Momentum",
    "answers": [
@@ -1863,6 +1886,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:fact-about-simple-harmonic-motion-with-calculus",
    "prompt": "Name a fact about simple harmonic motion with calculus.",
    "topic": "Oscillations",
    "answers": [
@@ -1961,6 +1985,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:type-of-oscillator-or-what-sets-its",
    "prompt": "Name a type of oscillator or what sets its period.",
    "topic": "Oscillations",
    "answers": [
@@ -2052,6 +2077,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:term-from-universal-gravitation-in-physics-c",
    "prompt": "Name a term from universal gravitation in Physics C.",
    "topic": "Gravitation",
    "answers": [
@@ -2147,6 +2173,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:fact-about-elliptical-orbits",
    "prompt": "Name a fact about elliptical orbits.",
    "topic": "Gravitation",
    "answers": [
@@ -2241,6 +2268,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:term-from-reference-frames-and-relative-motion",
    "prompt": "Name a term from reference frames and relative motion.",
    "topic": "Kinematics with Calculus",
    "answers": [
@@ -2332,6 +2360,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:mathematical-tool-used-in-physics-c-mechanics",
    "prompt": "Name a mathematical tool used in Physics C: Mechanics.",
    "topic": "Math Tools",
    "answers": [
@@ -2431,6 +2460,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:quantity-whose-si-unit-includes-kg-m",
    "prompt": "Name a quantity whose SI unit includes kg·m²/s or N·m.",
    "topic": "Rotation",
    "answers": [
@@ -2513,6 +2543,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:step-in-solving-a-mechanics-problem-with",
    "prompt": "Name a step in solving a mechanics problem with energy conservation.",
    "topic": "Work and Energy",
    "answers": [
@@ -2600,6 +2631,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:famous-problem-or-setup-on-the-physics",
    "prompt": "Name a famous problem or setup on the Physics C: Mechanics exam.",
    "topic": "Applications",
    "answers": [
@@ -2691,6 +2723,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:quantity-that-is-the-time-derivative-of",
    "prompt": "Name a quantity that is the time derivative of another quantity.",
    "topic": "Kinematics with Calculus",
    "answers": [
@@ -2770,6 +2803,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:quantity-found-by-integrating-something-over-time",
    "prompt": "Name a quantity found by integrating something over time or distance.",
    "topic": "Kinematics with Calculus",
    "answers": [
@@ -2857,6 +2891,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:sign-that-a-force-is-conservative",
    "prompt": "Name a sign that a force is conservative.",
    "topic": "Work and Energy",
    "answers": [
@@ -2940,6 +2975,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:force-that-does-no-work",
    "prompt": "Name a force that does no work.",
    "topic": "Work and Energy",
    "answers": [
@@ -3011,6 +3047,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:measurement-or-graph-analysis-technique-used-in",
    "prompt": "Name a measurement or graph analysis technique used in Physics C labs.",
    "topic": "Lab Skills",
    "answers": [
@@ -3106,6 +3143,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:lab-apparatus-used-in-physics-c-mechanics",
    "prompt": "Name a lab apparatus used in Physics C mechanics experiments.",
    "topic": "Lab Skills",
    "answers": [
@@ -3209,6 +3247,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:quantity-that-stays-the-same-for-a",
    "prompt": "Name a quantity that stays the same for a satellite in a circular orbit.",
    "topic": "Gravitation",
    "answers": [
@@ -3284,6 +3323,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:situation-involving-a-variable-mass-or-a",
    "prompt": "Name a situation involving a variable mass or a rocket.",
    "topic": "Momentum",
    "answers": [
@@ -3374,6 +3414,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:term-from-rotational-energy-and-work",
    "prompt": "Name a term from rotational energy and work.",
    "topic": "Rotation",
    "answers": [
@@ -3449,6 +3490,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:type-of-graph-used-to-analyze-motion",
    "prompt": "Name a type of graph used to analyze motion in Physics C, or what its area or slope means.",
    "topic": "Kinematics with Calculus",
    "answers": [
@@ -3532,6 +3574,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:force-or-situation-involving-static-friction",
    "prompt": "Name a force or situation involving static friction.",
    "topic": "Dynamics",
    "answers": [
@@ -3619,6 +3662,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:quantity-for-which-the-parallel-axis-theorem",
    "prompt": "Name a quantity for which the parallel axis theorem or a radius of gyration is used.",
    "topic": "Rotation",
    "answers": [
@@ -3702,6 +3746,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:scientist-whose-work-underlies-classical-mechanics",
    "prompt": "Name a scientist whose work underlies classical mechanics.",
    "topic": "History of Physics",
    "answers": [
@@ -3839,6 +3884,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:quantity-that-has-dimensions-of-energy",
    "prompt": "Name a quantity that has dimensions of energy.",
    "topic": "Work and Energy",
    "answers": [
@@ -3926,6 +3972,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:quantity-that-is-zero-at-the-top",
    "prompt": "Name a quantity that is zero at the top of a vertical toss or at the extreme of an oscillation.",
    "topic": "Kinematics with Calculus",
    "answers": [
@@ -3998,6 +4045,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:constraint-or-assumption-commonly-used-in-mechanics",
    "prompt": "Name a constraint or assumption commonly used in mechanics problems.",
    "topic": "Dynamics",
    "answers": [
@@ -4089,6 +4137,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:type-of-motion-described-by-a-differential",
    "prompt": "Name a type of motion described by a differential equation.",
    "topic": "Oscillations",
    "answers": [
@@ -4172,6 +4221,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:term-related-to-energy-in-simple-harmonic",
    "prompt": "Name a term related to energy in simple harmonic motion.",
    "topic": "Oscillations",
    "answers": [
@@ -4247,6 +4297,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:conservation-law-or-symmetry-used-in-mechanics",
    "prompt": "Name a conservation law or symmetry used in mechanics.",
    "topic": "Conservation Laws",
    "answers": [
@@ -4330,6 +4381,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:quantity-you-need-to-find-the-period",
    "prompt": "Name a quantity you need to find the period of a physical pendulum.",
    "topic": "Oscillations",
    "answers": [
@@ -4412,6 +4464,7 @@
    ]
   },
   {
+   "id": "physics-c-mechanics:object-or-system-modeled-as-a-rigid",
    "prompt": "Name an object or system modeled as a rigid body.",
    "topic": "Rotation",
    "answers": [

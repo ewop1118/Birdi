@@ -1,7 +1,11 @@
 {
  "id": "drawing",
+ "name": "Drawing",
+ "category": "Arts",
+ "categoryId": "arts",
  "questions": [
   {
+   "id": "drawing:element-of-art",
    "prompt": "Name an element of art.",
    "topic": "Elements and Principles",
    "answers": [
@@ -73,6 +77,7 @@
    ]
   },
   {
+   "id": "drawing:principle-of-design",
    "prompt": "Name a principle of design.",
    "topic": "Elements and Principles",
    "answers": [
@@ -191,6 +196,7 @@
    ]
   },
   {
+   "id": "drawing:drawing-tool-or-material",
    "prompt": "Name a drawing tool or material.",
    "topic": "Tools and Materials",
    "answers": [
@@ -337,6 +343,7 @@
    ]
   },
   {
+   "id": "drawing:grade-of-drawing-pencil",
    "prompt": "Name a grade of drawing pencil.",
    "topic": "Tools and Materials",
    "answers": [
@@ -444,6 +451,7 @@
    ]
   },
   {
+   "id": "drawing:shading-technique",
    "prompt": "Name a shading technique.",
    "topic": "Techniques",
    "answers": [
@@ -557,6 +565,7 @@
    ]
   },
   {
+   "id": "drawing:type-of-line-used-in-drawing",
    "prompt": "Name a type of line used in drawing.",
    "topic": "Elements and Principles",
    "answers": [
@@ -672,6 +681,7 @@
    ]
   },
   {
+   "id": "drawing:type-of-drawing-exercise-or-drawing-method",
    "prompt": "Name a type of drawing exercise or drawing method.",
    "topic": "Techniques",
    "answers": [
@@ -787,6 +797,7 @@
    ]
   },
   {
+   "id": "drawing:type-of-perspective-or-perspective-term",
    "prompt": "Name a type of perspective or perspective term.",
    "topic": "Perspective",
    "answers": [
@@ -905,6 +916,7 @@
    ]
   },
   {
+   "id": "drawing:way-to-create-the-illusion-of-depth",
    "prompt": "Name a way to create the illusion of depth in a drawing.",
    "topic": "Perspective",
    "answers": [
@@ -1016,6 +1028,7 @@
    ]
   },
   {
+   "id": "drawing:part-of-a-light-and-shadow-study",
    "prompt": "Name a part of a light-and-shadow study on a sphere.",
    "topic": "Value",
    "answers": [
@@ -1117,6 +1130,7 @@
    ]
   },
   {
+   "id": "drawing:value-or-tone-term",
    "prompt": "Name a value or tone term.",
    "topic": "Value",
    "answers": [
@@ -1232,6 +1246,7 @@
    ]
   },
   {
+   "id": "drawing:color-theory-term",
    "prompt": "Name a color theory term.",
    "topic": "Color",
    "answers": [
@@ -1361,6 +1376,7 @@
    ]
   },
   {
+   "id": "drawing:color-on-a-standard-12-part-color",
    "prompt": "Name a color on a standard 12-part color wheel.",
    "topic": "Color",
    "answers": [
@@ -1447,6 +1463,7 @@
    ]
   },
   {
+   "id": "drawing:type-of-texture-in-art",
    "prompt": "Name a type of texture in art.",
    "topic": "Elements and Principles",
    "answers": [
@@ -1557,6 +1574,7 @@
    ]
   },
   {
+   "id": "drawing:type-of-shape-or-form",
    "prompt": "Name a type of shape or form.",
    "topic": "Elements and Principles",
    "answers": [
@@ -1683,6 +1701,7 @@
    ]
   },
   {
+   "id": "drawing:subject-or-genre-commonly-drawn",
    "prompt": "Name a subject or genre commonly drawn.",
    "topic": "Subjects",
    "answers": [
@@ -1814,6 +1833,7 @@
    ]
   },
   {
+   "id": "drawing:famous-artist-known-for-drawing",
    "prompt": "Name a famous artist known for drawing.",
    "topic": "Artists",
    "answers": [
@@ -2010,6 +2030,7 @@
    ]
   },
   {
+   "id": "drawing:art-movement-or-period",
    "prompt": "Name an art movement or period.",
    "topic": "Art History",
    "answers": [
@@ -2157,6 +2178,7 @@
    ]
   },
   {
+   "id": "drawing:famous-drawing-or-artwork-known-for-its",
    "prompt": "Name a famous drawing or artwork known for its draftsmanship.",
    "topic": "Art History",
    "answers": [
@@ -2264,6 +2286,7 @@
    ]
   },
   {
+   "id": "drawing:part-of-the-human-figure-artists-often",
    "prompt": "Name a part of the human figure artists often study.",
    "topic": "Figure Drawing",
    "answers": [
@@ -2383,6 +2406,7 @@
    ]
   },
   {
+   "id": "drawing:guideline-for-drawing-the-human-face",
    "prompt": "Name a guideline for drawing the human face.",
    "topic": "Figure Drawing",
    "answers": [
@@ -2482,6 +2506,7 @@
    ]
   },
   {
+   "id": "drawing:type-of-composition-or-composition-guideline",
    "prompt": "Name a type of composition or composition guideline.",
    "topic": "Composition",
    "answers": [
@@ -2605,6 +2630,7 @@
    ]
   },
   {
+   "id": "drawing:type-of-paper-or-drawing-surface",
    "prompt": "Name a type of paper or drawing surface.",
    "topic": "Tools and Materials",
    "answers": [
@@ -2724,6 +2750,7 @@
    ]
   },
   {
+   "id": "drawing:ink-or-pen-technique",
    "prompt": "Name an ink or pen technique.",
    "topic": "Techniques",
    "answers": [
@@ -2843,6 +2870,7 @@
    ]
   },
   {
+   "id": "drawing:printmaking-technique",
    "prompt": "Name a printmaking technique.",
    "topic": "Printmaking",
    "answers": [
@@ -2961,6 +2989,7 @@
    ]
   },
   {
+   "id": "drawing:pastel-or-charcoal-technique",
    "prompt": "Name a pastel or charcoal technique.",
    "topic": "Techniques",
    "answers": [
@@ -3072,6 +3101,7 @@
    ]
   },
   {
+   "id": "drawing:digital-art-tool-or-term",
    "prompt": "Name a digital art tool or term.",
    "topic": "Digital Art",
    "answers": [
@@ -3215,6 +3245,7 @@
    ]
   },
   {
+   "id": "drawing:reason-or-way-artists-use-sketchbooks",
    "prompt": "Name a reason or way artists use sketchbooks.",
    "topic": "Practice",
    "answers": [
@@ -3326,6 +3357,7 @@
    ]
   },
   {
+   "id": "drawing:step-in-the-creative-or-art-making",
    "prompt": "Name a step in the creative or art-making process.",
    "topic": "Practice",
    "answers": [
@@ -3441,6 +3473,7 @@
    ]
   },
   {
+   "id": "drawing:term-used-in-art-critique",
    "prompt": "Name a term used in art critique.",
    "topic": "Critique",
    "answers": [
@@ -3563,6 +3596,7 @@
    ]
   },
   {
+   "id": "drawing:art-medium-besides-drawing",
    "prompt": "Name an art medium besides drawing.",
    "topic": "Media",
    "answers": [
@@ -3694,6 +3728,7 @@
    ]
   },
   {
+   "id": "drawing:famous-illustrator-cartoonist-or-comic-artist",
    "prompt": "Name a famous illustrator, cartoonist or comic artist.",
    "topic": "Artists",
    "answers": [
@@ -3848,6 +3883,7 @@
    ]
   },
   {
+   "id": "drawing:renaissance-artist",
    "prompt": "Name a Renaissance artist.",
    "topic": "Art History",
    "answers": [
@@ -3988,6 +4024,7 @@
    ]
   },
   {
+   "id": "drawing:modern-or-contemporary-artist",
    "prompt": "Name a modern or contemporary artist.",
    "topic": "Art History",
    "answers": [
@@ -4165,6 +4202,7 @@
    ]
   },
   {
+   "id": "drawing:impressionist-or-post-impressionist-artist",
    "prompt": "Name an Impressionist or Post-Impressionist artist.",
    "topic": "Art History",
    "answers": [
@@ -4317,6 +4355,7 @@
    ]
   },
   {
+   "id": "drawing:name-something-an-artist-might-use-as",
    "prompt": "Name something an artist might use as a drawing reference.",
    "topic": "Practice",
    "answers": [
@@ -4432,6 +4471,7 @@
    ]
   },
   {
+   "id": "drawing:way-to-fix-a-mistake-or-clean",
    "prompt": "Name a way to fix a mistake or clean up a drawing.",
    "topic": "Tools and Materials",
    "answers": [
@@ -4543,6 +4583,7 @@
    ]
   },
   {
+   "id": "drawing:famous-art-museum",
    "prompt": "Name a famous art museum.",
    "topic": "Art History",
    "answers": [
@@ -4667,6 +4708,7 @@
    ]
   },
   {
+   "id": "drawing:type-of-brush-or-brush-stroke",
    "prompt": "Name a type of brush or brush stroke.",
    "topic": "Tools and Materials",
    "answers": [
@@ -4782,6 +4824,7 @@
    ]
   },
   {
+   "id": "drawing:term-about-proportion-and-measurement-in-drawing",
    "prompt": "Name a term about proportion and measurement in drawing.",
    "topic": "Observation",
    "answers": [
@@ -4889,6 +4932,7 @@
    ]
   },
   {
+   "id": "drawing:non-western-art-tradition-known-for-drawing",
    "prompt": "Name a non-Western art tradition known for drawing or line work.",
    "topic": "Art History",
    "answers": [
@@ -5002,6 +5046,7 @@
    ]
   },
   {
+   "id": "drawing:type-of-illustration-or-drawing-career",
    "prompt": "Name a type of illustration or drawing career.",
    "topic": "Careers",
    "answers": [
@@ -5121,6 +5166,7 @@
    ]
   },
   {
+   "id": "drawing:word-describing-how-a-line-or-mark",
    "prompt": "Name a word describing how a line or mark can look.",
    "topic": "Elements and Principles",
    "answers": [
@@ -5244,6 +5290,7 @@
    ]
   },
   {
+   "id": "drawing:art-term-from-a-foreign-language",
    "prompt": "Name an art term from a foreign language.",
    "topic": "Vocabulary",
    "answers": [
@@ -5351,6 +5398,7 @@
    ]
   },
   {
+   "id": "drawing:name-something-that-affects-how-a-drawing",
    "prompt": "Name something that affects how a drawing looks on paper.",
    "topic": "Tools and Materials",
    "answers": [
@@ -5458,6 +5506,7 @@
    ]
   },
   {
+   "id": "drawing:art-historical-style-of-drawing-from-the",
    "prompt": "Name an art historical style of drawing from the ancient or medieval world.",
    "topic": "Art History",
    "answers": [
@@ -5569,6 +5618,7 @@
    ]
   },
   {
+   "id": "drawing:way-to-show-movement-or-energy-in",
    "prompt": "Name a way to show movement or energy in a drawing.",
    "topic": "Composition",
    "answers": [
@@ -5683,6 +5733,7 @@
    ]
   },
   {
+   "id": "drawing:cartooning-or-comics-term",
    "prompt": "Name a cartooning or comics term.",
    "topic": "Illustration",
    "answers": [
@@ -5809,6 +5860,7 @@
    ]
   },
   {
+   "id": "drawing:object-often-used-in-a-beginner-still",
    "prompt": "Name an object often used in a beginner still life.",
    "topic": "Subjects",
    "answers": [
@@ -5939,6 +5991,7 @@
    ]
   },
   {
+   "id": "drawing:quality-that-makes-a-drawing-look-realistic",
    "prompt": "Name a quality that makes a drawing look realistic.",
    "topic": "Observation",
    "answers": [

@@ -1,7 +1,11 @@
 {
  "id": "chemistry",
+ "name": "Chemistry",
+ "category": "Science",
+ "categoryId": "science",
  "questions": [
   {
+   "id": "chemistry:element-of-the-periodic-table",
    "prompt": "Name an element of the periodic table.",
    "topic": "Atomic Structure",
    "answers": [
@@ -837,6 +841,7 @@
    ]
   },
   {
+   "id": "chemistry:subatomic-particle-or-a-part-of-an",
    "prompt": "Name a subatomic particle or a part of an atom.",
    "topic": "Atomic Structure",
    "answers": [
@@ -961,6 +966,7 @@
    ]
   },
   {
+   "id": "chemistry:scientist-who-shaped-our-model-of-the",
    "prompt": "Name a scientist who shaped our model of the atom.",
    "topic": "Atomic Structure",
    "answers": [
@@ -1113,6 +1119,7 @@
    ]
   },
   {
+   "id": "chemistry:group-or-family-on-the-periodic-table",
    "prompt": "Name a group or family on the periodic table.",
    "topic": "Periodic Table",
    "answers": [
@@ -1229,6 +1236,7 @@
    ]
   },
   {
+   "id": "chemistry:periodic-trend-or-a-property-that-follows",
    "prompt": "Name a periodic trend or a property that follows one.",
    "topic": "Periodic Table",
    "answers": [
@@ -1319,6 +1327,7 @@
    ]
   },
   {
+   "id": "chemistry:element-that-is-a-gas-at-room",
    "prompt": "Name an element that is a gas at room temperature.",
    "topic": "Periodic Table",
    "answers": [
@@ -1380,6 +1389,7 @@
    ]
   },
   {
+   "id": "chemistry:polyatomic-ion",
    "prompt": "Name a polyatomic ion.",
    "topic": "Chemical Bonding",
    "answers": [
@@ -1520,6 +1530,7 @@
    ]
   },
   {
+   "id": "chemistry:type-of-chemical-bond-or-intermolecular-force",
    "prompt": "Name a type of chemical bond or intermolecular force.",
    "topic": "Chemical Bonding",
    "answers": [
@@ -1653,6 +1664,7 @@
    ]
   },
   {
+   "id": "chemistry:molecular-geometry-from-vsepr-theory",
    "prompt": "Name a molecular geometry from VSEPR theory.",
    "topic": "Chemical Bonding",
    "answers": [
@@ -1724,6 +1736,7 @@
    ]
   },
   {
+   "id": "chemistry:type-of-hybridization-or-a-bonding-theory",
    "prompt": "Name a type of hybridization or a bonding-theory term.",
    "topic": "Chemical Bonding",
    "answers": [
@@ -1836,6 +1849,7 @@
    ]
   },
   {
+   "id": "chemistry:molecule-that-is-polar",
    "prompt": "Name a molecule that is polar.",
    "topic": "Chemical Bonding",
    "answers": [
@@ -1977,6 +1991,7 @@
    ]
   },
   {
+   "id": "chemistry:type-of-chemical-reaction",
    "prompt": "Name a type of chemical reaction.",
    "topic": "Chemical Reactions",
    "answers": [
@@ -2100,6 +2115,7 @@
    ]
   },
   {
+   "id": "chemistry:sign-that-a-chemical-reaction-happened",
    "prompt": "Name a sign that a chemical reaction happened.",
    "topic": "Chemical Reactions",
    "answers": [
@@ -2191,6 +2207,7 @@
    ]
   },
   {
+   "id": "chemistry:common-household-chemical-or-compound-by-name",
    "prompt": "Name a common household chemical or compound by name or formula.",
    "topic": "Chemical Reactions",
    "answers": [
@@ -2338,6 +2355,7 @@
    ]
   },
   {
+   "id": "chemistry:quantity-used-in-stoichiometry",
    "prompt": "Name a quantity used in stoichiometry.",
    "topic": "Stoichiometry",
    "answers": [
@@ -2449,6 +2467,7 @@
    ]
   },
   {
+   "id": "chemistry:acid",
    "prompt": "Name an acid.",
    "topic": "Acids and Bases",
    "answers": [
@@ -2577,6 +2596,7 @@
    ]
   },
   {
+   "id": "chemistry:base",
    "prompt": "Name a base.",
    "topic": "Acids and Bases",
    "answers": [
@@ -2689,6 +2709,7 @@
    ]
   },
   {
+   "id": "chemistry:term-from-acid-base-chemistry",
    "prompt": "Name a term from acid-base chemistry.",
    "topic": "Acids and Bases",
    "answers": [
@@ -2817,6 +2838,7 @@
    ]
   },
   {
+   "id": "chemistry:gas-law-or-a-variable-in-one",
    "prompt": "Name a gas law or a variable in one.",
    "topic": "Gases",
    "answers": [
@@ -2936,6 +2958,7 @@
    ]
   },
   {
+   "id": "chemistry:unit-of-pressure-or-temperature",
    "prompt": "Name a unit of pressure or temperature.",
    "topic": "Gases",
    "answers": [
@@ -3045,6 +3068,7 @@
    ]
   },
   {
+   "id": "chemistry:phase-change-or-a-term-from-a",
    "prompt": "Name a phase change or a term from a phase diagram.",
    "topic": "States of Matter",
    "answers": [
@@ -3154,6 +3178,7 @@
    ]
   },
   {
+   "id": "chemistry:state-or-phase-of-matter",
    "prompt": "Name a state or phase of matter.",
    "topic": "States of Matter",
    "answers": [
@@ -3240,6 +3265,7 @@
    ]
   },
   {
+   "id": "chemistry:type-of-mixture-or-a-way-to",
    "prompt": "Name a type of mixture or a way to separate one.",
    "topic": "Solutions",
    "answers": [
@@ -3361,6 +3387,7 @@
    ]
   },
   {
+   "id": "chemistry:solution-concentration-unit-or-a-solution-term",
    "prompt": "Name a solution concentration unit or a solution term.",
    "topic": "Solutions",
    "answers": [
@@ -3479,6 +3506,7 @@
    ]
   },
   {
+   "id": "chemistry:factor-that-changes-the-rate-of-a",
    "prompt": "Name a factor that changes the rate of a reaction.",
    "topic": "Kinetics",
    "answers": [
@@ -3569,6 +3597,7 @@
    ]
   },
   {
+   "id": "chemistry:term-from-chemical-kinetics",
    "prompt": "Name a term from chemical kinetics.",
    "topic": "Kinetics",
    "answers": [
@@ -3681,6 +3710,7 @@
    ]
   },
   {
+   "id": "chemistry:stress-that-shifts-an-equilibrium-or-an",
    "prompt": "Name a stress that shifts an equilibrium, or an equilibrium term.",
    "topic": "Equilibrium",
    "answers": [
@@ -3796,6 +3826,7 @@
    ]
   },
   {
+   "id": "chemistry:thermodynamics-or-thermochemistry-term",
    "prompt": "Name a thermodynamics or thermochemistry term.",
    "topic": "Thermochemistry",
    "answers": [
@@ -3923,6 +3954,7 @@
    ]
   },
   {
+   "id": "chemistry:term-from-redox-or-electrochemistry",
    "prompt": "Name a term from redox or electrochemistry.",
    "topic": "Electrochemistry",
    "answers": [
@@ -4051,6 +4083,7 @@
    ]
   },
   {
+   "id": "chemistry:type-of-radioactive-decay-or-a-nuclear",
    "prompt": "Name a type of radioactive decay or a nuclear-chemistry term.",
    "topic": "Nuclear Chemistry",
    "answers": [
@@ -4180,6 +4213,7 @@
    ]
   },
   {
+   "id": "chemistry:piece-of-chemistry-lab-equipment",
    "prompt": "Name a piece of chemistry lab equipment.",
    "topic": "Lab Skills",
    "answers": [
@@ -4330,6 +4364,7 @@
    ]
   },
   {
+   "id": "chemistry:lab-safety-rule-or-piece-of-safety",
    "prompt": "Name a lab safety rule or piece of safety equipment.",
    "topic": "Lab Skills",
    "answers": [
@@ -4442,6 +4477,7 @@
    ]
   },
   {
+   "id": "chemistry:functional-group-in-organic-chemistry",
    "prompt": "Name a functional group in organic chemistry.",
    "topic": "Organic Chemistry",
    "answers": [
@@ -4571,6 +4607,7 @@
    ]
   },
   {
+   "id": "chemistry:alkane-or-other-hydrocarbon",
    "prompt": "Name an alkane or other hydrocarbon.",
    "topic": "Organic Chemistry",
    "answers": [
@@ -4692,6 +4729,7 @@
    ]
   },
   {
+   "id": "chemistry:polymer-or-plastic",
    "prompt": "Name a polymer or plastic.",
    "topic": "Organic Chemistry",
    "answers": [
@@ -4844,6 +4882,7 @@
    ]
   },
   {
+   "id": "chemistry:scientist-known-for-a-law-or-discovery",
    "prompt": "Name a scientist known for a law or discovery in chemistry.",
    "topic": "History of Chemistry",
    "answers": [
@@ -5020,6 +5059,7 @@
    ]
   },
   {
+   "id": "chemistry:element-named-after-a-place",
    "prompt": "Name an element named after a place.",
    "topic": "Periodic Table",
    "answers": [
@@ -5144,6 +5184,7 @@
    ]
   },
   {
+   "id": "chemistry:element-named-after-a-person",
    "prompt": "Name an element named after a person.",
    "topic": "Periodic Table",
    "answers": [
@@ -5228,6 +5269,7 @@
    ]
   },
   {
+   "id": "chemistry:precious-metal-or-a-metal-used-to",
    "prompt": "Name a precious metal or a metal used to make coins.",
    "topic": "Periodic Table",
    "answers": [
@@ -5320,6 +5362,7 @@
    ]
   },
   {
+   "id": "chemistry:allotrope-of-an-element",
    "prompt": "Name an allotrope of an element.",
    "topic": "Chemical Bonding",
    "answers": [
@@ -5421,6 +5464,7 @@
    ]
   },
   {
+   "id": "chemistry:type-of-isomer-or-isomerism",
    "prompt": "Name a type of isomer or isomerism.",
    "topic": "Organic Chemistry",
    "answers": [
@@ -5532,6 +5576,7 @@
    ]
   },
   {
+   "id": "chemistry:property-of-metals",
    "prompt": "Name a property of metals.",
    "topic": "Periodic Table",
    "answers": [
@@ -5652,6 +5697,7 @@
    ]
   },
   {
+   "id": "chemistry:famous-chemistry-experiment-or-lab-demonstration",
    "prompt": "Name a famous chemistry experiment or lab demonstration.",
    "topic": "Lab Skills",
    "answers": [
@@ -5768,6 +5814,7 @@
    ]
   },
   {
+   "id": "chemistry:ion-with-a-2-plus-charge-or",
    "prompt": "Name an ion with a 2+ charge or a 2- charge.",
    "topic": "Chemical Bonding",
    "answers": [
@@ -5919,6 +5966,7 @@
    ]
   },
   {
+   "id": "chemistry:unit-used-in-chemistry",
    "prompt": "Name a unit used in chemistry.",
    "topic": "Stoichiometry",
    "answers": [
@@ -6030,6 +6078,7 @@
    ]
   },
   {
+   "id": "chemistry:substance-that-is-a-strong-electrolyte",
    "prompt": "Name a substance that is a strong electrolyte.",
    "topic": "Solutions",
    "answers": [
@@ -6134,6 +6183,7 @@
    ]
   },
   {
+   "id": "chemistry:type-of-crystal-or-solid-structure",
    "prompt": "Name a type of crystal or solid structure.",
    "topic": "States of Matter",
    "answers": [
@@ -6243,6 +6293,7 @@
    ]
   },
   {
+   "id": "chemistry:color-that-a-metal-ion-gives-in",
    "prompt": "Name a color that a metal ion gives in a flame test.",
    "topic": "Lab Skills",
    "answers": [
@@ -6345,6 +6396,7 @@
    ]
   },
   {
+   "id": "chemistry:metal-that-reacts-with-water-or-a",
    "prompt": "Name a metal that reacts with water, or a product of that reaction.",
    "topic": "Periodic Table",
    "answers": [
@@ -6447,6 +6499,7 @@
    ]
   },
   {
+   "id": "chemistry:quantum-number-or-electron-configuration-rule",
    "prompt": "Name a quantum number or electron-configuration rule.",
    "topic": "Atomic Structure",
    "answers": [

@@ -1,7 +1,11 @@
 {
  "id": "african-american-studies",
+ "name": "African American Studies",
+ "category": "History & Social Studies",
+ "categoryId": "history-social",
  "questions": [
   {
+   "id": "african-american-studies:early-african-empire-or-kingdom",
    "prompt": "Name an early African empire or kingdom.",
    "topic": "Origins of the African Diaspora",
    "answers": [
@@ -137,6 +141,7 @@
    ]
   },
   {
+   "id": "african-american-studies:african-ruler-leader-or-scholar-before-1800",
    "prompt": "Name an African ruler, leader or scholar before 1800.",
    "topic": "Origins of the African Diaspora",
    "answers": [
@@ -265,6 +270,7 @@
    ]
   },
   {
+   "id": "african-american-studies:center-of-learning-trade-or-culture-in",
    "prompt": "Name a center of learning, trade or culture in early West Africa.",
    "topic": "Origins of the African Diaspora",
    "answers": [
@@ -374,6 +380,7 @@
    ]
   },
   {
+   "id": "african-american-studies:term-related-to-the-transatlantic-slave-trade",
    "prompt": "Name a term related to the transatlantic slave trade.",
    "topic": "Slavery",
    "answers": [
@@ -481,6 +488,7 @@
    ]
   },
   {
+   "id": "african-american-studies:form-of-resistance-to-slavery",
    "prompt": "Name a form of resistance to slavery.",
    "topic": "Slavery",
    "answers": [
@@ -589,6 +597,7 @@
    ]
   },
   {
+   "id": "african-american-studies:slave-revolt-or-rebellion",
    "prompt": "Name a slave revolt or rebellion.",
    "topic": "Slavery",
    "answers": [
@@ -682,6 +691,7 @@
    ]
   },
   {
+   "id": "african-american-studies:author-of-a-slave-narrative-or-early",
    "prompt": "Name an author of a slave narrative or early African American writer.",
    "topic": "Slavery",
    "answers": [
@@ -803,6 +813,7 @@
    ]
   },
   {
+   "id": "african-american-studies:figure-of-the-underground-railroad-or-abolition",
    "prompt": "Name a figure of the Underground Railroad or abolition movement.",
    "topic": "Abolition",
    "answers": [
@@ -905,6 +916,7 @@
    ]
   },
   {
+   "id": "african-american-studies:law-or-court-case-about-slavery-before",
    "prompt": "Name a law or court case about slavery before the Civil War.",
    "topic": "Abolition",
    "answers": [
@@ -995,6 +1007,7 @@
    ]
   },
   {
+   "id": "african-american-studies:event-or-institution-of-reconstruction-tied-to",
    "prompt": "Name an event or institution of Reconstruction tied to Black freedom.",
    "topic": "Reconstruction",
    "answers": [
@@ -1102,6 +1115,7 @@
    ]
   },
   {
+   "id": "african-american-studies:historically-black-college-or-university-hbcu",
    "prompt": "Name a historically Black college or university (HBCU).",
    "topic": "Education",
    "answers": [
@@ -1216,6 +1230,7 @@
    ]
   },
   {
+   "id": "african-american-studies:feature-of-jim-crow-segregation",
    "prompt": "Name a feature of Jim Crow segregation.",
    "topic": "Jim Crow",
    "answers": [
@@ -1319,6 +1334,7 @@
    ]
   },
   {
+   "id": "african-american-studies:response-to-jim-crow-by-black-leaders",
    "prompt": "Name a response to Jim Crow by Black leaders or organizations.",
    "topic": "Jim Crow",
    "answers": [
@@ -1414,6 +1430,7 @@
    ]
   },
   {
+   "id": "african-american-studies:cause-or-result-of-the-great-migration",
    "prompt": "Name a cause or result of the Great Migration.",
    "topic": "Great Migration",
    "answers": [
@@ -1513,6 +1530,7 @@
    ]
   },
   {
+   "id": "african-american-studies:writer-or-artist-of-the-harlem-renaissance",
    "prompt": "Name a writer or artist of the Harlem Renaissance.",
    "topic": "Harlem Renaissance",
    "answers": [
@@ -1628,6 +1646,7 @@
    ]
   },
   {
+   "id": "african-american-studies:work-from-the-harlem-renaissance",
    "prompt": "Name a work from the Harlem Renaissance.",
    "topic": "Harlem Renaissance",
    "answers": [
@@ -1727,6 +1746,7 @@
    ]
   },
   {
+   "id": "african-american-studies:black-musical-genre-or-tradition",
    "prompt": "Name a Black musical genre or tradition.",
    "topic": "Arts and Culture",
    "answers": [
@@ -1848,6 +1868,7 @@
    ]
   },
   {
+   "id": "african-american-studies:black-musician-who-shaped-american-music",
    "prompt": "Name a Black musician who shaped American music.",
    "topic": "Arts and Culture",
    "answers": [
@@ -1974,6 +1995,7 @@
    ]
   },
   {
+   "id": "african-american-studies:civil-rights-organization",
    "prompt": "Name a civil rights organization.",
    "topic": "Civil Rights Movement",
    "answers": [
@@ -2070,6 +2092,7 @@
    ]
   },
   {
+   "id": "african-american-studies:leader-of-the-civil-rights-movement",
    "prompt": "Name a leader of the civil rights movement.",
    "topic": "Civil Rights Movement",
    "answers": [
@@ -2191,6 +2214,7 @@
    ]
   },
   {
+   "id": "african-american-studies:strategy-or-tactic-of-the-civil-rights",
    "prompt": "Name a strategy or tactic of the civil rights movement.",
    "topic": "Civil Rights Movement",
    "answers": [
@@ -2297,6 +2321,7 @@
    ]
   },
   {
+   "id": "african-american-studies:key-event-of-the-civil-rights-movement",
    "prompt": "Name a key event of the civil rights movement.",
    "topic": "Civil Rights Movement",
    "answers": [
@@ -2396,6 +2421,7 @@
    ]
   },
   {
+   "id": "african-american-studies:concept-or-figure-of-the-black-power",
    "prompt": "Name a concept or figure of the Black Power movement.",
    "topic": "Black Power",
    "answers": [
@@ -2506,6 +2532,7 @@
    ]
   },
   {
+   "id": "african-american-studies:thinker-of-pan-africanism-or-the-african",
    "prompt": "Name a thinker of Pan-Africanism or the African diaspora.",
    "topic": "Diaspora",
    "answers": [
@@ -2624,6 +2651,7 @@
    ]
   },
   {
+   "id": "african-american-studies:black-woman-writer-or-thinker",
    "prompt": "Name a Black woman writer or thinker.",
    "topic": "Literature",
    "answers": [
@@ -2735,6 +2763,7 @@
    ]
   },
   {
+   "id": "african-american-studies:black-male-writer-or-thinker",
    "prompt": "Name a Black male writer or thinker.",
    "topic": "Literature",
    "answers": [
@@ -2846,6 +2875,7 @@
    ]
   },
   {
+   "id": "african-american-studies:black-visual-artist",
    "prompt": "Name a Black visual artist.",
    "topic": "Arts and Culture",
    "answers": [
@@ -2960,6 +2990,7 @@
    ]
   },
   {
+   "id": "african-american-studies:black-athlete-who-broke-barriers",
    "prompt": "Name a Black athlete who broke barriers.",
    "topic": "Arts and Culture",
    "answers": [
@@ -3075,6 +3106,7 @@
    ]
   },
   {
+   "id": "african-american-studies:black-scientist-inventor-or-innovator",
    "prompt": "Name a Black scientist, inventor or innovator.",
    "topic": "Science and Innovation",
    "answers": [
@@ -3186,6 +3218,7 @@
    ]
   },
   {
+   "id": "african-american-studies:black-political-leader-or-elected-official",
    "prompt": "Name a Black political leader or elected official.",
    "topic": "Politics",
    "answers": [
@@ -3297,6 +3330,7 @@
    ]
   },
   {
+   "id": "african-american-studies:landmark-court-case-or-law-about-black",
    "prompt": "Name a landmark court case or law about Black civil rights.",
    "topic": "Civil Rights Movement",
    "answers": [
@@ -3396,6 +3430,7 @@
    ]
   },
   {
+   "id": "african-american-studies:black-founded-institution-publication-or-business",
    "prompt": "Name a Black-founded institution, publication or business.",
    "topic": "Institutions",
    "answers": [
@@ -3508,6 +3543,7 @@
    ]
   },
   {
+   "id": "african-american-studies:black-community-or-neighborhood-significant-in-history",
    "prompt": "Name a Black community or neighborhood significant in history.",
    "topic": "Institutions",
    "answers": [
@@ -3621,6 +3657,7 @@
    ]
   },
   {
+   "id": "african-american-studies:cultural-celebration-or-tradition-in-black-communities",
    "prompt": "Name a cultural celebration or tradition in Black communities.",
    "topic": "Arts and Culture",
    "answers": [
@@ -3724,6 +3761,7 @@
    ]
   },
   {
+   "id": "african-american-studies:concept-in-african-american-studies-scholarship",
    "prompt": "Name a concept in African American studies scholarship.",
    "topic": "Theory",
    "answers": [
@@ -3831,6 +3869,7 @@
    ]
   },
   {
+   "id": "african-american-studies:way-black-americans-served-in-a-us",
    "prompt": "Name a way Black Americans served in a U.S. war.",
    "topic": "Military Service",
    "answers": [
@@ -3933,6 +3972,7 @@
    ]
   },
   {
+   "id": "african-american-studies:event-of-racial-violence-in-us-history",
    "prompt": "Name an event of racial violence in U.S. history.",
    "topic": "Jim Crow",
    "answers": [
@@ -4031,6 +4071,7 @@
    ]
   },
   {
+   "id": "african-american-studies:contemporary-issue-studied-in-african-american-studies",
    "prompt": "Name a contemporary issue studied in African American studies.",
    "topic": "Contemporary Issues",
    "answers": [
@@ -4134,6 +4175,7 @@
    ]
   },
   {
+   "id": "african-american-studies:place-in-the-african-diaspora-outside-the",
    "prompt": "Name a place in the African diaspora outside the U.S.",
    "topic": "Diaspora",
    "answers": [
@@ -4249,6 +4291,7 @@
    ]
   },
   {
+   "id": "african-american-studies:religious-tradition-or-institution-important-in-black",
    "prompt": "Name a religious tradition or institution important in Black history.",
    "topic": "Religion",
    "answers": [
@@ -4359,6 +4402,7 @@
    ]
   },
   {
+   "id": "african-american-studies:form-of-black-art-or-creative-expression",
    "prompt": "Name a form of Black art or creative expression.",
    "topic": "Arts and Culture",
    "answers": [
@@ -4470,6 +4514,7 @@
    ]
   },
   {
+   "id": "african-american-studies:black-led-labor-or-economic-movement",
    "prompt": "Name a Black-led labor or economic movement.",
    "topic": "Economics",
    "answers": [
@@ -4557,6 +4602,7 @@
    ]
   },
   {
+   "id": "african-american-studies:museum-memorial-or-site-of-african-american",
    "prompt": "Name a museum, memorial or site of African American history.",
    "topic": "Memory and Place",
    "answers": [
@@ -4652,6 +4698,7 @@
    ]
   },
   {
+   "id": "african-american-studies:film-tv-show-or-play-centered-on",
    "prompt": "Name a film, TV show or play centered on Black history or experience.",
    "topic": "Arts and Culture",
    "answers": [
@@ -4767,6 +4814,7 @@
    ]
   },
   {
+   "id": "african-american-studies:african-american-who-was-first-in-their",
    "prompt": "Name an African American who was first in their field.",
    "topic": "Firsts",
    "answers": [
@@ -4882,6 +4930,7 @@
    ]
   },
   {
+   "id": "african-american-studies:primary-source-from-african-american-history",
    "prompt": "Name a primary source from African American history.",
    "topic": "Sources",
    "answers": [
@@ -4977,6 +5026,7 @@
    ]
   },
   {
+   "id": "african-american-studies:food-or-dish-rooted-in-african-american",
    "prompt": "Name a food or dish rooted in African American foodways.",
    "topic": "Arts and Culture",
    "answers": [
@@ -5091,6 +5141,7 @@
    ]
   },
   {
+   "id": "african-american-studies:form-of-segregation-that-was-challenged-in",
    "prompt": "Name a form of segregation that was challenged in court or by protest.",
    "topic": "Jim Crow",
    "answers": [
@@ -5182,6 +5233,7 @@
    ]
   },
   {
+   "id": "african-american-studies:term-about-black-family-community-or-identity",
    "prompt": "Name a term about Black family, community or identity in history.",
    "topic": "Theory",
    "answers": [
@@ -5273,6 +5325,7 @@
    ]
   },
   {
+   "id": "african-american-studies:african-language-family-or-a-language-spoken",
    "prompt": "Name an African language family or a language spoken in the diaspora.",
    "topic": "Diaspora",
    "answers": [

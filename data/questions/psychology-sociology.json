@@ -1,7 +1,11 @@
 {
  "id": "psychology-sociology",
+ "name": "Psychology & Sociology",
+ "category": "History & Social Studies",
+ "categoryId": "history-social",
  "questions": [
   {
+   "id": "psychology-sociology:major-perspective-or-school-of-thought-in",
    "prompt": "Name a major perspective or school of thought in psychology.",
    "topic": "History and Approaches",
    "answers": [
@@ -113,6 +117,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:famous-psychologist",
    "prompt": "Name a famous psychologist.",
    "topic": "History and Approaches",
    "answers": [
@@ -314,6 +319,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:research-method-used-in-psychology",
    "prompt": "Name a research method used in psychology.",
    "topic": "Research Methods",
    "answers": [
@@ -421,6 +427,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:part-of-an-experiment-or-a-research",
    "prompt": "Name a part of an experiment or a research term.",
    "topic": "Research Methods",
    "answers": [
@@ -536,6 +543,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:part-of-the-brain",
    "prompt": "Name a part of the brain.",
    "topic": "Biological Bases",
    "answers": [
@@ -662,6 +670,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:neurotransmitter-or-hormone-studied-in-psychology",
    "prompt": "Name a neurotransmitter or hormone studied in psychology.",
    "topic": "Biological Bases",
    "answers": [
@@ -772,6 +781,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:part-of-a-neuron-or-a-step",
    "prompt": "Name a part of a neuron or a step in neural communication.",
    "topic": "Biological Bases",
    "answers": [
@@ -899,6 +909,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:brain-imaging-or-brain-study-technique",
    "prompt": "Name a brain-imaging or brain-study technique.",
    "topic": "Biological Bases",
    "answers": [
@@ -992,6 +1003,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:stage-of-sleep-or-a-sleep-disorder",
    "prompt": "Name a stage of sleep or a sleep disorder.",
    "topic": "States of Consciousness",
    "answers": [
@@ -1108,6 +1120,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:type-of-psychoactive-drug",
    "prompt": "Name a type of psychoactive drug.",
    "topic": "States of Consciousness",
    "answers": [
@@ -1229,6 +1242,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:sense-or-a-term-from-sensation-and",
    "prompt": "Name a sense or a term from sensation and perception.",
    "topic": "Sensation and Perception",
    "answers": [
@@ -1347,6 +1361,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:part-of-the-eye-or-ear",
    "prompt": "Name a part of the eye or ear.",
    "topic": "Sensation and Perception",
    "answers": [
@@ -1475,6 +1490,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:gestalt-principle-or-depth-cue",
    "prompt": "Name a Gestalt principle or depth cue.",
    "topic": "Sensation and Perception",
    "answers": [
@@ -1592,6 +1608,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-from-classical-conditioning",
    "prompt": "Name a term from classical conditioning.",
    "topic": "Learning",
    "answers": [
@@ -1695,6 +1712,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-from-operant-conditioning",
    "prompt": "Name a term from operant conditioning.",
    "topic": "Learning",
    "answers": [
@@ -1813,6 +1831,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:type-of-learning-or-a-learning-theorist",
    "prompt": "Name a type of learning or a learning theorist.",
    "topic": "Learning",
    "answers": [
@@ -1928,6 +1947,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:type-of-memory-or-a-memory-process",
    "prompt": "Name a type of memory or a memory process.",
    "topic": "Cognition",
    "answers": [
@@ -2047,6 +2067,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:cause-of-forgetting-or-a-memory-error",
    "prompt": "Name a cause of forgetting or a memory error.",
    "topic": "Cognition",
    "answers": [
@@ -2154,6 +2175,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:problem-solving-strategy-or-a-thinking-bias",
    "prompt": "Name a problem-solving strategy or a thinking bias.",
    "topic": "Cognition",
    "answers": [
@@ -2269,6 +2291,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:theory-or-term-about-intelligence",
    "prompt": "Name a theory or term about intelligence.",
    "topic": "Cognition",
    "answers": [
@@ -2392,6 +2415,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:stage-from-a-developmental-theory",
    "prompt": "Name a stage from a developmental theory.",
    "topic": "Development",
    "answers": [
@@ -2499,6 +2523,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-about-infant-and-child-development",
    "prompt": "Name a term about infant and child development.",
    "topic": "Development",
    "answers": [
@@ -2610,6 +2635,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-about-adolescence-or-adulthood-development",
    "prompt": "Name a term about adolescence or adulthood development.",
    "topic": "Development",
    "answers": [
@@ -2717,6 +2743,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:theory-of-motivation-or-emotion",
    "prompt": "Name a theory of motivation or emotion.",
    "topic": "Motivation and Emotion",
    "answers": [
@@ -2826,6 +2853,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:personality-theory-or-trait",
    "prompt": "Name a personality theory or trait.",
    "topic": "Personality",
    "answers": [
@@ -2948,6 +2976,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:freudian-defense-mechanism",
    "prompt": "Name a Freudian defense mechanism.",
    "topic": "Personality",
    "answers": [
@@ -3039,6 +3068,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:psychological-disorder",
    "prompt": "Name a psychological disorder.",
    "topic": "Psychological Disorders",
    "answers": [
@@ -3170,6 +3200,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:symptom-or-category-in-the-dsm",
    "prompt": "Name a symptom or category in the DSM.",
    "topic": "Psychological Disorders",
    "answers": [
@@ -3277,6 +3308,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:type-of-therapy-or-treatment",
    "prompt": "Name a type of therapy or treatment.",
    "topic": "Treatment",
    "answers": [
@@ -3406,6 +3438,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-from-social-psychology",
    "prompt": "Name a term from social psychology.",
    "topic": "Social Psychology",
    "answers": [
@@ -3521,6 +3554,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:famous-psychology-experiment",
    "prompt": "Name a famous psychology experiment.",
    "topic": "Social Psychology",
    "answers": [
@@ -3623,6 +3657,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:sociological-perspective-or-theory",
    "prompt": "Name a sociological perspective or theory.",
    "topic": "Sociology Foundations",
    "answers": [
@@ -3725,6 +3760,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:famous-sociologist",
    "prompt": "Name a famous sociologist.",
    "topic": "Sociology Foundations",
    "answers": [
@@ -3889,6 +3925,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:agent-of-socialization",
    "prompt": "Name an agent of socialization.",
    "topic": "Socialization",
    "answers": [
@@ -3992,6 +4029,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:type-of-social-group-or-group-concept",
    "prompt": "Name a type of social group or group concept.",
    "topic": "Groups and Organizations",
    "answers": [
@@ -4103,6 +4141,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-about-deviance-and-social-control",
    "prompt": "Name a term about deviance and social control.",
    "topic": "Deviance",
    "answers": [
@@ -4214,6 +4253,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:element-of-culture-studied-in-sociology",
    "prompt": "Name an element of culture studied in sociology.",
    "topic": "Culture",
    "answers": [
@@ -4325,6 +4365,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-about-social-stratification-or-inequality",
    "prompt": "Name a term about social stratification or inequality.",
    "topic": "Stratification",
    "answers": [
@@ -4440,6 +4481,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-about-race-and-ethnicity-in-sociology",
    "prompt": "Name a term about race and ethnicity in sociology.",
    "topic": "Race and Ethnicity",
    "answers": [
@@ -4555,6 +4597,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-about-gender-and-family-in-sociology",
    "prompt": "Name a term about gender and family in sociology.",
    "topic": "Family and Gender",
    "answers": [
@@ -4670,6 +4713,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:social-institution",
    "prompt": "Name a social institution.",
    "topic": "Institutions",
    "answers": [
@@ -4768,6 +4812,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-about-religion-in-sociology",
    "prompt": "Name a term about religion in sociology.",
    "topic": "Institutions",
    "answers": [
@@ -4871,6 +4916,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-about-stress-and-health",
    "prompt": "Name a term about stress and health.",
    "topic": "Health Psychology",
    "answers": [
@@ -4982,6 +5028,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-about-attitudes-and-persuasion",
    "prompt": "Name a term about attitudes and persuasion.",
    "topic": "Social Psychology",
    "answers": [
@@ -5085,6 +5132,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-about-prosocial-or-antisocial-behavior",
    "prompt": "Name a term about prosocial or antisocial behavior.",
    "topic": "Social Psychology",
    "answers": [
@@ -5184,6 +5232,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:term-about-language-development-or-language-theory",
    "prompt": "Name a term about language development or language theory.",
    "topic": "Cognition",
    "answers": [
@@ -5301,6 +5350,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:type-of-sociological-research-method-or-ethics",
    "prompt": "Name a type of sociological research method or ethics concept.",
    "topic": "Research Methods",
    "answers": [
@@ -5412,6 +5462,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:social-movement-or-a-stage-of-social",
    "prompt": "Name a social movement or a stage of social change.",
    "topic": "Social Change",
    "answers": [
@@ -5522,6 +5573,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:cognitive-bias-or-social-thinking-error",
    "prompt": "Name a cognitive bias or social-thinking error.",
    "topic": "Social Psychology",
    "answers": [
@@ -5621,6 +5673,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:part-of-the-nervous-systems-organization",
    "prompt": "Name a part of the nervous system's organization.",
    "topic": "Biological Bases",
    "answers": [
@@ -5712,6 +5765,7 @@
    ]
   },
   {
+   "id": "psychology-sociology:factor-in-attraction-or-relationships",
    "prompt": "Name a factor in attraction or relationships.",
    "topic": "Social Psychology",
    "answers": [

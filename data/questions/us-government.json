@@ -1,7 +1,11 @@
 {
  "id": "us-government",
+ "name": "U.S. Government & Politics",
+ "category": "History & Social Studies",
+ "categoryId": "history-social",
  "questions": [
   {
+   "id": "us-government:landmark-us-supreme-court-case",
    "prompt": "Name a landmark U.S. Supreme Court case.",
    "topic": "Supreme Court",
    "answers": [
@@ -262,6 +266,7 @@
    ]
   },
   {
+   "id": "us-government:principle-of-the-us-constitution",
    "prompt": "Name a principle of the U.S. Constitution.",
    "topic": "Foundations",
    "answers": [
@@ -357,6 +362,7 @@
    ]
   },
   {
+   "id": "us-government:founding-document-required-in-ap-gov",
    "prompt": "Name a founding document required in AP Gov.",
    "topic": "Foundations",
    "answers": [
@@ -436,6 +442,7 @@
    ]
   },
   {
+   "id": "us-government:model-or-theory-of-democracy",
    "prompt": "Name a model or theory of democracy.",
    "topic": "Foundations",
    "answers": [
@@ -525,6 +532,7 @@
    ]
   },
   {
+   "id": "us-government:power-of-congress",
    "prompt": "Name a power of Congress.",
    "topic": "Legislative Branch",
    "answers": [
@@ -637,6 +645,7 @@
    ]
   },
   {
+   "id": "us-government:step-in-how-a-bill-becomes-a",
    "prompt": "Name a step in how a bill becomes a law.",
    "topic": "Legislative Branch",
    "answers": [
@@ -744,6 +753,7 @@
    ]
   },
   {
+   "id": "us-government:difference-between-the-house-and-the-senate",
    "prompt": "Name a difference between the House and the Senate.",
    "topic": "Legislative Branch",
    "answers": [
@@ -839,6 +849,7 @@
    ]
   },
   {
+   "id": "us-government:congressional-leader-or-role",
    "prompt": "Name a congressional leader or role.",
    "topic": "Legislative Branch",
    "answers": [
@@ -922,6 +933,7 @@
    ]
   },
   {
+   "id": "us-government:type-of-congressional-committee",
    "prompt": "Name a type of congressional committee.",
    "topic": "Legislative Branch",
    "answers": [
@@ -1005,6 +1017,7 @@
    ]
   },
   {
+   "id": "us-government:formal-or-informal-power-of-the-president",
    "prompt": "Name a formal or informal power of the president.",
    "topic": "Executive Branch",
    "answers": [
@@ -1108,6 +1121,7 @@
    ]
   },
   {
+   "id": "us-government:cabinet-department",
    "prompt": "Name a cabinet department.",
    "topic": "Executive Branch",
    "answers": [
@@ -1201,6 +1215,7 @@
    ]
   },
   {
+   "id": "us-government:federal-agency-or-independent-regulatory-commission",
    "prompt": "Name a federal agency or independent regulatory commission.",
    "topic": "Bureaucracy",
    "answers": [
@@ -1312,6 +1327,7 @@
    ]
   },
   {
+   "id": "us-government:term-about-the-federal-bureaucracy",
    "prompt": "Name a term about the federal bureaucracy.",
    "topic": "Bureaucracy",
    "answers": [
@@ -1415,6 +1431,7 @@
    ]
   },
   {
+   "id": "us-government:type-of-court-or-a-part-of",
    "prompt": "Name a type of court or a part of the federal judiciary.",
    "topic": "Judicial Branch",
    "answers": [
@@ -1517,6 +1534,7 @@
    ]
   },
   {
+   "id": "us-government:judicial-philosophy-or-a-related-term",
    "prompt": "Name a judicial philosophy or a related term.",
    "topic": "Judicial Branch",
    "answers": [
@@ -1612,6 +1630,7 @@
    ]
   },
   {
+   "id": "us-government:right-protected-by-the-first-amendment",
    "prompt": "Name a right protected by the First Amendment.",
    "topic": "Civil Liberties",
    "answers": [
@@ -1711,6 +1730,7 @@
    ]
   },
   {
+   "id": "us-government:right-of-people-accused-of-a-crime",
    "prompt": "Name a right of people accused of a crime.",
    "topic": "Civil Liberties",
    "answers": [
@@ -1813,6 +1833,7 @@
    ]
   },
   {
+   "id": "us-government:civil-rights-law-or-amendment",
    "prompt": "Name a civil rights law or amendment.",
    "topic": "Civil Rights",
    "answers": [
@@ -1914,6 +1935,7 @@
    ]
   },
   {
+   "id": "us-government:term-about-the-14th-amendment-and-incorporation",
    "prompt": "Name a term about the 14th Amendment and incorporation.",
    "topic": "Civil Rights",
    "answers": [
@@ -2001,6 +2023,7 @@
    ]
   },
   {
+   "id": "us-government:type-of-federalism-or-federal-grant",
    "prompt": "Name a type of federalism or federal grant.",
    "topic": "Federalism",
    "answers": [
@@ -2096,6 +2119,7 @@
    ]
   },
   {
+   "id": "us-government:type-of-election-or-electoral-rule",
    "prompt": "Name a type of election or electoral rule.",
    "topic": "Elections",
    "answers": [
@@ -2203,6 +2227,7 @@
    ]
   },
   {
+   "id": "us-government:factor-that-influences-voter-turnout-or-choice",
    "prompt": "Name a factor that influences voter turnout or choice.",
    "topic": "Political Behavior",
    "answers": [
@@ -2310,6 +2335,7 @@
    ]
   },
   {
+   "id": "us-government:agent-of-political-socialization",
    "prompt": "Name an agent of political socialization.",
    "topic": "Political Behavior",
    "answers": [
@@ -2404,6 +2430,7 @@
    ]
   },
   {
+   "id": "us-government:political-ideology-or-term-on-the-political",
    "prompt": "Name a political ideology or term on the political spectrum.",
    "topic": "Political Ideology",
    "answers": [
@@ -2511,6 +2538,7 @@
    ]
   },
   {
+   "id": "us-government:feature-of-public-opinion-polling",
    "prompt": "Name a feature of public opinion polling.",
    "topic": "Political Behavior",
    "answers": [
@@ -2614,6 +2642,7 @@
    ]
   },
   {
+   "id": "us-government:function-of-political-parties",
    "prompt": "Name a function of political parties.",
    "topic": "Political Parties",
    "answers": [
@@ -2713,6 +2742,7 @@
    ]
   },
   {
+   "id": "us-government:type-of-interest-group-or-a-lobbying",
    "prompt": "Name a type of interest group or a lobbying tactic.",
    "topic": "Interest Groups",
    "answers": [
@@ -2823,6 +2853,7 @@
    ]
   },
   {
+   "id": "us-government:campaign-finance-term-or-law",
    "prompt": "Name a campaign finance term or law.",
    "topic": "Elections",
    "answers": [
@@ -2921,6 +2952,7 @@
    ]
   },
   {
+   "id": "us-government:type-of-media-or-a-media-effect",
    "prompt": "Name a type of media or a media effect on politics.",
    "topic": "Media",
    "answers": [
@@ -3028,6 +3060,7 @@
    ]
   },
   {
+   "id": "us-government:term-related-to-redistricting",
    "prompt": "Name a term related to redistricting.",
    "topic": "Elections",
    "answers": [
@@ -3119,6 +3152,7 @@
    ]
   },
   {
+   "id": "us-government:fiscal-or-monetary-policy-tool",
    "prompt": "Name a fiscal or monetary policy tool.",
    "topic": "Public Policy",
    "answers": [
@@ -3218,6 +3252,7 @@
    ]
   },
   {
+   "id": "us-government:entitlement-or-social-welfare-program",
    "prompt": "Name an entitlement or social welfare program.",
    "topic": "Public Policy",
    "answers": [
@@ -3317,6 +3352,7 @@
    ]
   },
   {
+   "id": "us-government:way-congress-or-the-courts-can-check",
    "prompt": "Name a way Congress or the courts can check the president.",
    "topic": "Checks and Balances",
    "answers": [
@@ -3408,6 +3444,7 @@
    ]
   },
   {
+   "id": "us-government:way-the-president-checks-congress-or-the",
    "prompt": "Name a way the president checks Congress or the courts.",
    "topic": "Checks and Balances",
    "answers": [
@@ -3495,6 +3532,7 @@
    ]
   },
   {
+   "id": "us-government:part-or-article-of-the-constitution",
    "prompt": "Name a part or article of the Constitution.",
    "topic": "Constitution",
    "answers": [
@@ -3598,6 +3636,7 @@
    ]
   },
   {
+   "id": "us-government:way-to-amend-the-constitution",
    "prompt": "Name a way to amend the Constitution.",
    "topic": "Constitution",
    "answers": [
@@ -3669,6 +3708,7 @@
    ]
   },
   {
+   "id": "us-government:landmark-ap-gov-required-supreme-court-case",
    "prompt": "Name a landmark AP Gov required Supreme Court case.",
    "topic": "Supreme Court",
    "answers": [
@@ -3756,6 +3796,7 @@
    ]
   },
   {
+   "id": "us-government:term-about-the-electoral-college",
    "prompt": "Name a term about the Electoral College.",
    "topic": "Elections",
    "answers": [
@@ -3850,6 +3891,7 @@
    ]
   },
   {
+   "id": "us-government:type-of-government-or-political-system",
    "prompt": "Name a type of government or political system.",
    "topic": "Comparative Concepts",
    "answers": [
@@ -3953,6 +3995,7 @@
    ]
   },
   {
+   "id": "us-government:enlightenment-thinker-who-influenced-american-government",
    "prompt": "Name an Enlightenment thinker who influenced American government.",
    "topic": "Foundations",
    "answers": [
@@ -4053,6 +4096,7 @@
    ]
   },
   {
+   "id": "us-government:state-or-local-government-official-or-body",
    "prompt": "Name a state or local government official or body.",
    "topic": "State and Local Government",
    "answers": [
@@ -4152,6 +4196,7 @@
    ]
   },
   {
+   "id": "us-government:type-of-public-policy-area",
    "prompt": "Name a type of public policy area.",
    "topic": "Public Policy",
    "answers": [
@@ -4251,6 +4296,7 @@
    ]
   },
   {
+   "id": "us-government:voting-related-amendment-or-law",
    "prompt": "Name a voting-related amendment or law.",
    "topic": "Elections",
    "answers": [
@@ -4337,6 +4383,7 @@
    ]
   },
   {
+   "id": "us-government:congressional-practice-that-helps-a-member-get",
    "prompt": "Name a congressional practice that helps a member get reelected.",
    "topic": "Legislative Branch",
    "answers": [
@@ -4431,6 +4478,7 @@
    ]
   },
   {
+   "id": "us-government:term-about-civil-liberties-versus-security",
    "prompt": "Name a term about civil liberties versus security.",
    "topic": "Civil Liberties",
    "answers": [
@@ -4526,6 +4574,7 @@
    ]
   },
   {
+   "id": "us-government:type-of-power-under-the-constitution",
    "prompt": "Name a type of power under the Constitution.",
    "topic": "Federalism",
    "answers": [
@@ -4612,6 +4661,7 @@
    ]
   },
   {
+   "id": "us-government:famous-presidential-veto-executive-order-or-action",
    "prompt": "Name a famous presidential veto, executive order or action.",
    "topic": "Executive Branch",
    "answers": [
@@ -4699,6 +4749,7 @@
    ]
   },
   {
+   "id": "us-government:linkage-institution",
    "prompt": "Name a linkage institution.",
    "topic": "Political Behavior",
    "answers": [
@@ -4782,6 +4833,7 @@
    ]
   },
   {
+   "id": "us-government:qualification-or-rule-for-holding-federal-office",
    "prompt": "Name a qualification or rule for holding federal office.",
    "topic": "Constitution",
    "answers": [
@@ -4869,6 +4921,7 @@
    ]
   },
   {
+   "id": "us-government:type-of-political-participation",
    "prompt": "Name a type of political participation.",
    "topic": "Political Behavior",
    "answers": [

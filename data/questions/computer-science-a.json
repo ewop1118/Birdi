@@ -1,7 +1,11 @@
 {
  "id": "computer-science-a",
+ "name": "Computer Science A",
+ "category": "Math & Computer Science",
+ "categoryId": "math-cs",
  "questions": [
   {
+   "id": "computer-science-a:java-data-type-primitive-or-reference",
    "prompt": "Name a Java data type, primitive or reference.",
    "topic": "Primitive Types",
    "answers": [
@@ -102,6 +106,7 @@
    ]
   },
   {
+   "id": "computer-science-a:java-keyword",
    "prompt": "Name a Java keyword.",
    "topic": "Java Syntax",
    "answers": [
@@ -251,6 +256,7 @@
    ]
   },
   {
+   "id": "computer-science-a:java-operator-by-its-name",
    "prompt": "Name a Java operator by its name.",
    "topic": "Expressions",
    "answers": [
@@ -383,6 +389,7 @@
    ]
   },
   {
+   "id": "computer-science-a:method-of-the-java-string-class",
    "prompt": "Name a method of the Java String class.",
    "topic": "String Methods",
    "answers": [
@@ -491,6 +498,7 @@
    ]
   },
   {
+   "id": "computer-science-a:method-from-the-java-math-class",
    "prompt": "Name a method from the Java Math class.",
    "topic": "Using Objects",
    "answers": [
@@ -586,6 +594,7 @@
    ]
   },
   {
+   "id": "computer-science-a:method-of-the-java-arraylist-class",
    "prompt": "Name a method of the Java ArrayList class.",
    "topic": "ArrayList",
    "answers": [
@@ -690,6 +699,7 @@
    ]
   },
   {
+   "id": "computer-science-a:kind-of-loop-or-loop-concept",
    "prompt": "Name a kind of loop or loop concept.",
    "topic": "Iteration",
    "answers": [
@@ -792,6 +802,7 @@
    ]
   },
   {
+   "id": "computer-science-a:conditional-or-boolean-concept-in-java",
    "prompt": "Name a conditional or Boolean concept in Java.",
    "topic": "Selection",
    "answers": [
@@ -891,6 +902,7 @@
    ]
   },
   {
+   "id": "computer-science-a:term-from-object-oriented-programming",
    "prompt": "Name a term from object-oriented programming.",
    "topic": "Classes",
    "answers": [
@@ -1012,6 +1024,7 @@
    ]
   },
   {
+   "id": "computer-science-a:part-of-a-java-class-definition",
    "prompt": "Name a part of a Java class definition.",
    "topic": "Classes",
    "answers": [
@@ -1114,6 +1127,7 @@
    ]
   },
   {
+   "id": "computer-science-a:access-modifier-or-a-related-keyword",
    "prompt": "Name an access modifier or a related keyword.",
    "topic": "Classes",
    "answers": [
@@ -1181,6 +1195,7 @@
    ]
   },
   {
+   "id": "computer-science-a:term-about-methods",
    "prompt": "Name a term about methods.",
    "topic": "Methods",
    "answers": [
@@ -1284,6 +1299,7 @@
    ]
   },
   {
+   "id": "computer-science-a:common-runtime-error-or-exception-in-java",
    "prompt": "Name a common runtime error or exception in Java.",
    "topic": "Errors",
    "answers": [
@@ -1369,6 +1385,7 @@
    ]
   },
   {
+   "id": "computer-science-a:type-of-programming-error",
    "prompt": "Name a type of programming error.",
    "topic": "Errors",
    "answers": [
@@ -1460,6 +1477,7 @@
    ]
   },
   {
+   "id": "computer-science-a:term-about-arrays-in-java",
    "prompt": "Name a term about arrays in Java.",
    "topic": "Arrays",
    "answers": [
@@ -1555,6 +1573,7 @@
    ]
   },
   {
+   "id": "computer-science-a:term-about-2d-arrays",
    "prompt": "Name a term about 2D arrays.",
    "topic": "2D Arrays",
    "answers": [
@@ -1652,6 +1671,7 @@
    ]
   },
   {
+   "id": "computer-science-a:standard-array-or-arraylist-algorithm",
    "prompt": "Name a standard array or ArrayList algorithm.",
    "topic": "Algorithms",
    "answers": [
@@ -1754,6 +1774,7 @@
    ]
   },
   {
+   "id": "computer-science-a:searching-or-sorting-algorithm",
    "prompt": "Name a searching or sorting algorithm.",
    "topic": "Algorithms",
    "answers": [
@@ -1845,6 +1866,7 @@
    ]
   },
   {
+   "id": "computer-science-a:fact-about-binary-search",
    "prompt": "Name a fact about binary search.",
    "topic": "Algorithms",
    "answers": [
@@ -1919,6 +1941,7 @@
    ]
   },
   {
+   "id": "computer-science-a:term-about-recursion",
    "prompt": "Name a term about recursion.",
    "topic": "Recursion",
    "answers": [
@@ -2013,6 +2036,7 @@
    ]
   },
   {
+   "id": "computer-science-a:classic-recursion-problem",
    "prompt": "Name a classic recursion problem.",
    "topic": "Recursion",
    "answers": [
@@ -2107,6 +2131,7 @@
    ]
   },
   {
+   "id": "computer-science-a:term-about-inheritance-in-java",
    "prompt": "Name a term about inheritance in Java.",
    "topic": "Inheritance",
    "answers": [
@@ -2215,6 +2240,7 @@
    ]
   },
   {
+   "id": "computer-science-a:method-used-for-input-or-output-in",
    "prompt": "Name a method used for input or output in Java.",
    "topic": "Using Objects",
    "answers": [
@@ -2321,6 +2347,7 @@
    ]
   },
   {
+   "id": "computer-science-a:wrapper-class-or-a-term-about-boxing",
    "prompt": "Name a wrapper class or a term about boxing in Java.",
    "topic": "Using Objects",
    "answers": [
@@ -2408,6 +2435,7 @@
    ]
   },
   {
+   "id": "computer-science-a:value-or-constant-used-in-java",
    "prompt": "Name a value or constant used in Java.",
    "topic": "Primitive Types",
    "answers": [
@@ -2491,6 +2519,7 @@
    ]
   },
   {
+   "id": "computer-science-a:escape-sequence-or-special-character-in-java",
    "prompt": "Name an escape sequence or special character in Java Strings.",
    "topic": "String Methods",
    "answers": [
@@ -2562,6 +2591,7 @@
    ]
   },
   {
+   "id": "computer-science-a:term-about-variables-and-data",
    "prompt": "Name a term about variables and data.",
    "topic": "Primitive Types",
    "answers": [
@@ -2668,6 +2698,7 @@
    ]
   },
   {
+   "id": "computer-science-a:big-o-running-time-or-complexity-term",
    "prompt": "Name a Big-O running time or complexity term.",
    "topic": "Algorithms",
    "answers": [
@@ -2774,6 +2805,7 @@
    ]
   },
   {
+   "id": "computer-science-a:step-in-the-software-development-process",
    "prompt": "Name a step in the software development process.",
    "topic": "Program Design",
    "answers": [
@@ -2876,6 +2908,7 @@
    ]
   },
   {
+   "id": "computer-science-a:way-to-test-or-debug-code",
    "prompt": "Name a way to test or debug code.",
    "topic": "Program Design",
    "answers": [
@@ -2977,6 +3010,7 @@
    ]
   },
   {
+   "id": "computer-science-a:feature-of-the-java-language-or-platform",
    "prompt": "Name a feature of the Java language or platform.",
    "topic": "Java Platform",
    "answers": [
@@ -3086,6 +3120,7 @@
    ]
   },
   {
+   "id": "computer-science-a:string-processing-task",
    "prompt": "Name a String processing task.",
    "topic": "String Methods",
    "answers": [
@@ -3177,6 +3212,7 @@
    ]
   },
   {
+   "id": "computer-science-a:term-about-references-and-objects-in-memory",
    "prompt": "Name a term about references and objects in memory.",
    "topic": "Using Objects",
    "answers": [
@@ -3267,6 +3303,7 @@
    ]
   },
   {
+   "id": "computer-science-a:immutable-class-or-concept-in-java",
    "prompt": "Name an immutable class or concept in Java.",
    "topic": "Using Objects",
    "answers": [
@@ -3346,6 +3383,7 @@
    ]
   },
   {
+   "id": "computer-science-a:part-of-an-ap-cs-a-free",
    "prompt": "Name a part of an AP CS A free-response question type.",
    "topic": "Exam Skills",
    "answers": [
@@ -3437,6 +3475,7 @@
    ]
   },
   {
+   "id": "computer-science-a:computing-pioneer",
    "prompt": "Name a computing pioneer.",
    "topic": "History",
    "answers": [
@@ -3600,6 +3639,7 @@
    ]
   },
   {
+   "id": "computer-science-a:programming-language",
    "prompt": "Name a programming language.",
    "topic": "History",
    "answers": [
@@ -3735,6 +3775,7 @@
    ]
   },
   {
+   "id": "computer-science-a:number-system-or-a-binary-concept",
    "prompt": "Name a number system or a binary concept.",
    "topic": "Data Representation",
    "answers": [
@@ -3838,6 +3879,7 @@
    ]
   },
   {
+   "id": "computer-science-a:data-structure",
    "prompt": "Name a data structure.",
    "topic": "Data Structures",
    "answers": [
@@ -3944,6 +3986,7 @@
    ]
   },
   {
+   "id": "computer-science-a:class-from-the-java-standard-library",
    "prompt": "Name a class from the Java standard library.",
    "topic": "Java Platform",
    "answers": [
@@ -4047,6 +4090,7 @@
    ]
   },
   {
+   "id": "computer-science-a:name-something-that-causes-an-infinite-loop",
    "prompt": "Name something that causes an infinite loop.",
    "topic": "Iteration",
    "answers": [
@@ -4122,6 +4166,7 @@
    ]
   },
   {
+   "id": "computer-science-a:boolean-logic-law-or-equivalence",
    "prompt": "Name a Boolean logic law or equivalence.",
    "topic": "Selection",
    "answers": [
@@ -4216,6 +4261,7 @@
    ]
   },
   {
+   "id": "computer-science-a:design-principle-or-good-coding-practice",
    "prompt": "Name a design principle or good coding practice.",
    "topic": "Program Design",
    "answers": [
@@ -4314,6 +4360,7 @@
    ]
   },
   {
+   "id": "computer-science-a:ethical-or-social-issue-in-computing",
    "prompt": "Name an ethical or social issue in computing.",
    "topic": "Ethics",
    "answers": [
@@ -4409,6 +4456,7 @@
    ]
   },
   {
+   "id": "computer-science-a:term-from-the-java-compilation-and-execution",
    "prompt": "Name a term from the Java compilation and execution process.",
    "topic": "Java Platform",
    "answers": [
@@ -4500,6 +4548,7 @@
    ]
   },
   {
+   "id": "computer-science-a:statement-or-structure-used-to-control-program",
    "prompt": "Name a statement or structure used to control program flow.",
    "topic": "Selection",
    "answers": [
@@ -4591,6 +4640,7 @@
    ]
   },
   {
+   "id": "computer-science-a:integer-or-double-operation-result-that-surprises",
    "prompt": "Name an Integer or Double operation result that surprises beginners.",
    "topic": "Expressions",
    "answers": [
@@ -4679,6 +4729,7 @@
    ]
   },
   {
+   "id": "computer-science-a:term-about-interfaces-and-abstract-classes",
    "prompt": "Name a term about interfaces and abstract classes.",
    "topic": "Inheritance",
    "answers": [
@@ -4762,6 +4813,7 @@
    ]
   },
   {
+   "id": "computer-science-a:way-to-traverse-a-data-structure",
    "prompt": "Name a way to traverse a data structure.",
    "topic": "Iteration",
    "answers": [
@@ -4848,6 +4900,7 @@
    ]
   },
   {
+   "id": "computer-science-a:class-commonly-written-in-an-intro-java",
    "prompt": "Name a class commonly written in an intro Java course.",
    "topic": "Classes",
    "answers": [

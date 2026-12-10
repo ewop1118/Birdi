@@ -1,7 +1,11 @@
 {
  "id": "french-language",
+ "name": "French Language",
+ "category": "World Languages",
+ "categoryId": "world-languages",
  "questions": [
   {
+   "id": "french-language:french-word-for-a-family-member",
    "prompt": "Name a French word for a family member.",
    "topic": "Vocabulary: Family",
    "answers": [
@@ -146,6 +150,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-a-food-or-dish",
    "prompt": "Name a French word for a food or dish.",
    "topic": "Vocabulary: Food",
    "answers": [
@@ -300,6 +305,7 @@
    ]
   },
   {
+   "id": "french-language:french-color-word",
    "prompt": "Name a French color word.",
    "topic": "Vocabulary: Colors",
    "answers": [
@@ -419,6 +425,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-a-part-of-the",
    "prompt": "Name a French word for a part of the body.",
    "topic": "Vocabulary: Body",
    "answers": [
@@ -576,6 +583,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-a-place-in-a",
    "prompt": "Name a French word for a place in a town or city.",
    "topic": "Vocabulary: Places",
    "answers": [
@@ -734,6 +742,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-an-animal",
    "prompt": "Name a French word for an animal.",
    "topic": "Vocabulary: Animals",
    "answers": [
@@ -889,6 +898,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-an-article-of-clothing",
    "prompt": "Name a French word for an article of clothing.",
    "topic": "Vocabulary: Clothing",
    "answers": [
@@ -1038,6 +1048,7 @@
    ]
   },
   {
+   "id": "french-language:french-weather-expression-or-word",
    "prompt": "Name a French weather expression or word.",
    "topic": "Vocabulary: Weather",
    "answers": [
@@ -1169,6 +1180,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-something-in-a-classroom",
    "prompt": "Name a French word for something in a classroom.",
    "topic": "Vocabulary: School",
    "answers": [
@@ -1312,6 +1324,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-a-school-subject",
    "prompt": "Name a French word for a school subject.",
    "topic": "Vocabulary: School",
    "answers": [
@@ -1448,6 +1461,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-a-job-or-profession",
    "prompt": "Name a French word for a job or profession.",
    "topic": "Vocabulary: Professions",
    "answers": [
@@ -1596,6 +1610,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-a-room-or-item",
    "prompt": "Name a French word for a room or item in a house.",
    "topic": "Vocabulary: Home",
    "answers": [
@@ -1742,6 +1757,7 @@
    ]
   },
   {
+   "id": "french-language:french-reflexive-verb-for-a-daily-routine",
    "prompt": "Name a French reflexive verb for a daily routine.",
    "topic": "Vocabulary: Daily Routine",
    "answers": [
@@ -1857,6 +1873,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-a-sport-or-hobby",
    "prompt": "Name a French word for a sport or hobby.",
    "topic": "Vocabulary: Leisure",
    "answers": [
@@ -2006,6 +2023,7 @@
    ]
   },
   {
+   "id": "french-language:french-adjective-that-describes-a-person",
    "prompt": "Name a French adjective that describes a person.",
    "topic": "Vocabulary: Descriptions",
    "answers": [
@@ -2160,6 +2178,7 @@
    ]
   },
   {
+   "id": "french-language:common-french-greeting-or-courtesy-phrase",
    "prompt": "Name a common French greeting or courtesy phrase.",
    "topic": "Vocabulary: Greetings",
    "answers": [
@@ -2287,6 +2306,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-a-means-of-transportation",
    "prompt": "Name a French word for a means of transportation.",
    "topic": "Vocabulary: Travel",
    "answers": [
@@ -2409,6 +2429,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-related-to-travel-or-the",
    "prompt": "Name a French word related to travel or the airport.",
    "topic": "Vocabulary: Travel",
    "answers": [
@@ -2544,6 +2565,7 @@
    ]
   },
   {
+   "id": "french-language:french-number-word",
    "prompt": "Name a French number word.",
    "topic": "Vocabulary: Numbers",
    "answers": [
@@ -2683,6 +2705,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-a-day-of-the",
    "prompt": "Name a French word for a day of the week or a month.",
    "topic": "Vocabulary: Calendar",
    "answers": [
@@ -2798,6 +2821,7 @@
    ]
   },
   {
+   "id": "french-language:french-subject-or-stressed-pronoun",
    "prompt": "Name a French subject or stressed pronoun.",
    "topic": "Grammar: Pronouns",
    "answers": [
@@ -2877,6 +2901,7 @@
    ]
   },
   {
+   "id": "french-language:french-object-reflexive-or-adverbial-pronoun",
    "prompt": "Name a French object, reflexive or adverbial pronoun.",
    "topic": "Grammar: Pronouns",
    "answers": [
@@ -2964,6 +2989,7 @@
    ]
   },
   {
+   "id": "french-language:french-verb-tense-or-mood",
    "prompt": "Name a French verb tense or mood.",
    "topic": "Grammar: Tenses",
    "answers": [
@@ -3063,6 +3089,7 @@
    ]
   },
   {
+   "id": "french-language:french-irregular-verb",
    "prompt": "Name a French irregular verb.",
    "topic": "Grammar: Verbs",
    "answers": [
@@ -3214,6 +3241,7 @@
    ]
   },
   {
+   "id": "french-language:french-verb-conjugated-with-etre-in-the",
    "prompt": "Name a French verb conjugated with \"être\" in the passé composé.",
    "topic": "Grammar: Verbs",
    "answers": [
@@ -3337,6 +3365,7 @@
    ]
   },
   {
+   "id": "french-language:regular-er-verb-in-french",
    "prompt": "Name a regular -er verb in French.",
    "topic": "Grammar: Verbs",
    "answers": [
@@ -3488,6 +3517,7 @@
    ]
   },
   {
+   "id": "french-language:regular-ir-or-re-verb-in-french",
    "prompt": "Name a regular -ir or -re verb in French.",
    "topic": "Grammar: Verbs",
    "answers": [
@@ -3623,6 +3653,7 @@
    ]
   },
   {
+   "id": "french-language:phrase-that-often-triggers-the-french-subjunctive",
    "prompt": "Name a phrase that often triggers the French subjunctive.",
    "topic": "Grammar: Subjunctive",
    "answers": [
@@ -3730,6 +3761,7 @@
    ]
   },
   {
+   "id": "french-language:french-negation-or-negative-expression",
    "prompt": "Name a French negation or negative expression.",
    "topic": "Grammar: Negation",
    "answers": [
@@ -3841,6 +3873,7 @@
    ]
   },
   {
+   "id": "french-language:french-preposition-or-prepositional-phrase",
    "prompt": "Name a French preposition or prepositional phrase.",
    "topic": "Grammar: Prepositions",
    "answers": [
@@ -3988,6 +4021,7 @@
    ]
   },
   {
+   "id": "french-language:french-question-word-or-phrase",
    "prompt": "Name a French question word or phrase.",
    "topic": "Grammar: Questions",
    "answers": [
@@ -4103,6 +4137,7 @@
    ]
   },
   {
+   "id": "french-language:french-expression-using-avoir",
    "prompt": "Name a French expression using \"avoir\".",
    "topic": "Grammar: Idioms",
    "answers": [
@@ -4214,6 +4249,7 @@
    ]
   },
   {
+   "id": "french-language:french-expression-using-faire",
    "prompt": "Name a French expression using \"faire\".",
    "topic": "Grammar: Idioms",
    "answers": [
@@ -4325,6 +4361,7 @@
    ]
   },
   {
+   "id": "french-language:french-speaking-francophone-country-or-region",
    "prompt": "Name a French-speaking (Francophone) country or region.",
    "topic": "Culture: Francophonie",
    "answers": [
@@ -4539,6 +4576,7 @@
    ]
   },
   {
+   "id": "french-language:city-in-france",
    "prompt": "Name a city in France.",
    "topic": "Culture: Geography",
    "answers": [
@@ -4678,6 +4716,7 @@
    ]
   },
   {
+   "id": "french-language:famous-french-landmark-or-site",
    "prompt": "Name a famous French landmark or site.",
    "topic": "Culture: Geography",
    "answers": [
@@ -4808,6 +4847,7 @@
    ]
   },
   {
+   "id": "french-language:french-holiday-festival-or-tradition",
    "prompt": "Name a French holiday, festival or tradition.",
    "topic": "Culture: Traditions",
    "answers": [
@@ -4943,6 +4983,7 @@
    ]
   },
   {
+   "id": "french-language:famous-french-or-francophone-artist-writer-or",
    "prompt": "Name a famous French or Francophone artist, writer or musician.",
    "topic": "Culture: Arts",
    "answers": [
@@ -5144,6 +5185,7 @@
    ]
   },
   {
+   "id": "french-language:famous-french-historical-figure",
    "prompt": "Name a famous French historical figure.",
    "topic": "Culture: History",
    "answers": [
@@ -5265,6 +5307,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-an-emotion-or-feeling",
    "prompt": "Name a French word for an emotion or feeling.",
    "topic": "Vocabulary: Emotions",
    "answers": [
@@ -5396,6 +5439,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-about-technology-or-media",
    "prompt": "Name a French word about technology or media.",
    "topic": "Vocabulary: Technology",
    "answers": [
@@ -5535,6 +5579,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-about-the-environment-or-nature",
    "prompt": "Name a French word about the environment or nature.",
    "topic": "Vocabulary: Environment",
    "answers": [
@@ -5674,6 +5719,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-about-health-or-the-doctors",
    "prompt": "Name a French word about health or the doctor's office.",
    "topic": "Vocabulary: Health",
    "answers": [
@@ -5809,6 +5855,7 @@
    ]
   },
   {
+   "id": "french-language:french-false-cognate-faux-ami",
    "prompt": "Name a French false cognate (faux ami).",
    "topic": "Vocabulary: Cognates",
    "answers": [
@@ -5940,6 +5987,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-used-when-shopping",
    "prompt": "Name a French word used when shopping.",
    "topic": "Vocabulary: Shopping",
    "answers": [
@@ -6074,6 +6122,7 @@
    ]
   },
   {
+   "id": "french-language:french-connecting-word-or-transition",
    "prompt": "Name a French connecting word or transition.",
    "topic": "Grammar: Connectors",
    "answers": [
@@ -6205,6 +6254,7 @@
    ]
   },
   {
+   "id": "french-language:french-word-for-a-meal-or-something",
    "prompt": "Name a French word for a meal or something on the table.",
    "topic": "Vocabulary: Food",
    "answers": [
@@ -6332,6 +6382,7 @@
    ]
   },
   {
+   "id": "french-language:french-grammar-term",
    "prompt": "Name a French grammar term.",
    "topic": "Grammar: Terms",
    "answers": [
@@ -6467,6 +6518,7 @@
    ]
   },
   {
+   "id": "french-language:french-article-or-determiner",
    "prompt": "Name a French article or determiner.",
    "topic": "Grammar: Articles",
    "answers": [
@@ -6598,6 +6650,7 @@
    ]
   },
   {
+   "id": "french-language:french-adverb",
    "prompt": "Name a French adverb.",
    "topic": "Grammar: Adverbs",
    "answers": [

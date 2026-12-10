@@ -1,7 +1,11 @@
 {
  "id": "general",
+ "name": "General Knowledge",
+ "category": "General Knowledge",
+ "categoryId": "general",
  "questions": [
   {
+   "id": "general:us-state-capital",
    "prompt": "Name a U.S. state capital.",
    "topic": "Geography",
    "answers": [
@@ -211,6 +215,7 @@
    ]
   },
   {
+   "id": "general:sovereign-state-in-europe",
    "prompt": "Name a sovereign state in Europe.",
    "topic": "Geography",
    "answers": [
@@ -445,6 +450,7 @@
    ]
   },
   {
+   "id": "general:sovereign-state-in-north-or-south-america",
    "prompt": "Name a sovereign state in North or South America.",
    "topic": "Geography",
    "answers": [
@@ -614,6 +620,7 @@
    ]
   },
   {
+   "id": "general:major-river-system-of-the-world",
    "prompt": "Name a major river system of the world.",
    "topic": "Geography",
    "answers": [
@@ -999,6 +1006,7 @@
    ]
   },
   {
+   "id": "general:mountain-range-or-major-peak",
    "prompt": "Name a mountain range or major peak.",
    "topic": "Geography",
    "answers": [
@@ -1251,6 +1259,7 @@
    ]
   },
   {
+   "id": "general:ocean-sea-gulf-or-bay",
    "prompt": "Name an ocean, sea, gulf, or bay.",
    "topic": "Geography",
    "answers": [
@@ -1507,6 +1516,7 @@
    ]
   },
   {
+   "id": "general:of-the-88-recognized-constellations",
    "prompt": "Name one of the 88 recognized constellations.",
    "topic": "Space",
    "answers": [
@@ -1880,6 +1890,7 @@
    ]
   },
   {
+   "id": "general:celestial-body-in-our-solar-system",
    "prompt": "Name a celestial body in our solar system.",
    "topic": "Space",
    "answers": [
@@ -2144,6 +2155,7 @@
    ]
   },
   {
+   "id": "general:deity-of-greek-or-roman-mythology",
    "prompt": "Name a deity of Greek or Roman mythology.",
    "topic": "Mythology",
    "answers": [
@@ -2430,6 +2442,7 @@
    ]
   },
   {
+   "id": "general:composer-of-the-baroque-classical-or-romantic",
    "prompt": "Name a composer of the Baroque, Classical or Romantic era.",
    "topic": "Music",
    "answers": [
@@ -2676,6 +2689,7 @@
    ]
   },
   {
+   "id": "general:explorer-or-navigator-from-history",
    "prompt": "Name an explorer or navigator from history.",
    "topic": "History",
    "answers": [
@@ -2944,6 +2958,7 @@
    ]
   },
   {
+   "id": "general:painter-from-the-history-of-western-art",
    "prompt": "Name a painter from the history of Western art.",
    "topic": "Art",
    "answers": [
@@ -3259,6 +3274,7 @@
    ]
   },
   {
+   "id": "general:pizza-topping",
    "prompt": "Name a pizza topping.",
    "topic": "Food",
    "answers": [
@@ -3412,6 +3428,7 @@
    ]
   },
   {
+   "id": "general:fruit",
    "prompt": "Name a fruit.",
    "topic": "Food",
    "answers": [
@@ -3567,6 +3584,7 @@
    ]
   },
   {
+   "id": "general:vegetable",
    "prompt": "Name a vegetable.",
    "topic": "Food",
    "answers": [
@@ -3718,6 +3736,7 @@
    ]
   },
   {
+   "id": "general:breakfast-food",
    "prompt": "Name a breakfast food.",
    "topic": "Food",
    "answers": [
@@ -3865,6 +3884,7 @@
    ]
   },
   {
+   "id": "general:ice-cream-flavor",
    "prompt": "Name an ice cream flavor.",
    "topic": "Food",
    "answers": [
@@ -4004,6 +4024,7 @@
    ]
   },
   {
+   "id": "general:sport-played-with-a-ball",
    "prompt": "Name a sport played with a ball.",
    "topic": "Sports",
    "answers": [
@@ -4157,6 +4178,7 @@
    ]
   },
   {
+   "id": "general:olympic-sport",
    "prompt": "Name an Olympic sport.",
    "topic": "Sports",
    "answers": [
@@ -4319,6 +4341,7 @@
    ]
   },
   {
+   "id": "general:board-game-or-card-game",
    "prompt": "Name a board game or card game.",
    "topic": "Games",
    "answers": [
@@ -4496,6 +4519,7 @@
    ]
   },
   {
+   "id": "general:musical-instrument",
    "prompt": "Name a musical instrument.",
    "topic": "Music",
    "answers": [
@@ -4663,6 +4687,7 @@
    ]
   },
   {
+   "id": "general:pet-that-people-keep-at-home",
    "prompt": "Name a pet that people keep at home.",
    "topic": "Animals",
    "answers": [
@@ -4823,6 +4848,7 @@
    ]
   },
   {
+   "id": "general:animal-you-might-see-at-a-zoo",
    "prompt": "Name an animal you might see at a zoo.",
    "topic": "Animals",
    "answers": [
@@ -4990,6 +5016,7 @@
    ]
   },
   {
+   "id": "general:sea-creature",
    "prompt": "Name a sea creature.",
    "topic": "Animals",
    "answers": [
@@ -5159,6 +5186,7 @@
    ]
   },
   {
+   "id": "general:bird",
    "prompt": "Name a bird.",
    "topic": "Animals",
    "answers": [
@@ -5338,6 +5366,7 @@
    ]
   },
   {
+   "id": "general:insect-or-bug",
    "prompt": "Name an insect or bug.",
    "topic": "Animals",
    "answers": [
@@ -5501,6 +5530,7 @@
    ]
   },
   {
+   "id": "general:dog-breed",
    "prompt": "Name a dog breed.",
    "topic": "Animals",
    "answers": [
@@ -5681,6 +5711,7 @@
    ]
   },
   {
+   "id": "general:holiday-celebrated-in-the-united-states",
    "prompt": "Name a holiday celebrated in the United States.",
    "topic": "Holidays",
    "answers": [
@@ -5838,6 +5869,7 @@
    ]
   },
   {
+   "id": "general:name-something-you-might-find-in-a",
    "prompt": "Name something you might find in a kitchen.",
    "topic": "Home",
    "answers": [
@@ -6004,6 +6036,7 @@
    ]
   },
   {
+   "id": "general:name-something-you-might-find-in-a-bathroom",
    "prompt": "Name something you might find in a bathroom.",
    "topic": "Home",
    "answers": [
@@ -6159,6 +6192,7 @@
    ]
   },
   {
+   "id": "general:name-something-people-take-to-the-beach",
    "prompt": "Name something people take to the beach.",
    "topic": "Outdoors",
    "answers": [
@@ -6310,6 +6344,7 @@
    ]
   },
   {
+   "id": "general:name-something-people-bring-on-a-camping",
    "prompt": "Name something people bring on a camping trip.",
    "topic": "Outdoors",
    "answers": [
@@ -6469,6 +6504,7 @@
    ]
   },
   {
+   "id": "general:type-of-weather-or-weather-event",
    "prompt": "Name a type of weather or weather event.",
    "topic": "Nature",
    "answers": [
@@ -6628,6 +6664,7 @@
    ]
   },
   {
+   "id": "general:profession-or-job",
    "prompt": "Name a profession or job.",
    "topic": "Everyday Life",
    "answers": [
@@ -6803,6 +6840,7 @@
    ]
   },
   {
+   "id": "general:type-of-vehicle",
    "prompt": "Name a type of vehicle.",
    "topic": "Everyday Life",
    "answers": [
@@ -6974,6 +7012,7 @@
    ]
   },
   {
+   "id": "general:famous-fairy-tale-or-childrens-story",
    "prompt": "Name a famous fairy tale or children's story.",
    "topic": "Stories",
    "answers": [
@@ -7121,6 +7160,7 @@
    ]
   },
   {
+   "id": "general:superhero",
    "prompt": "Name a superhero.",
    "topic": "Pop Culture",
    "answers": [
@@ -7292,6 +7332,7 @@
    ]
   },
   {
+   "id": "general:language-spoken-in-the-world",
    "prompt": "Name a language spoken in the world.",
    "topic": "World",
    "answers": [
@@ -7477,6 +7518,7 @@
    ]
   },
   {
+   "id": "general:famous-building-or-landmark-in-the-world",
    "prompt": "Name a famous building or landmark in the world.",
    "topic": "World",
    "answers": [
@@ -7640,6 +7682,7 @@
    ]
   },
   {
+   "id": "general:famous-scientist-or-inventor",
    "prompt": "Name a famous scientist or inventor.",
    "topic": "History",
    "answers": [
@@ -7842,6 +7885,7 @@
    ]
   },
   {
+   "id": "general:body-of-water-or-water-feature",
    "prompt": "Name a body of water or water feature.",
    "topic": "Nature",
    "answers": [
@@ -8009,6 +8053,7 @@
    ]
   },
   {
+   "id": "general:type-of-tree",
    "prompt": "Name a type of tree.",
    "topic": "Nature",
    "answers": [
@@ -8180,6 +8225,7 @@
    ]
   },
   {
+   "id": "general:flower",
    "prompt": "Name a flower.",
    "topic": "Nature",
    "answers": [
@@ -8359,6 +8405,7 @@
    ]
   },
   {
+   "id": "general:color",
    "prompt": "Name a color.",
    "topic": "Everyday Life",
    "answers": [
@@ -8538,6 +8585,7 @@
    ]
   },
   {
+   "id": "general:shape",
    "prompt": "Name a shape.",
    "topic": "Everyday Life",
    "answers": [
@@ -8685,6 +8733,7 @@
    ]
   },
   {
+   "id": "general:body-part",
    "prompt": "Name a body part.",
    "topic": "Everyday Life",
    "answers": [
@@ -8864,6 +8913,7 @@
    ]
   },
   {
+   "id": "general:name-something-associated-with-winter",
    "prompt": "Name something associated with winter.",
    "topic": "Seasons",
    "answers": [
@@ -9023,6 +9073,7 @@
    ]
   },
   {
+   "id": "general:famous-musician-or-band",
    "prompt": "Name a famous musician or band.",
    "topic": "Music",
    "answers": [
@@ -9201,6 +9252,7 @@
    ]
   },
   {
+   "id": "general:type-of-dessert",
    "prompt": "Name a type of dessert.",
    "topic": "Food",
    "answers": [
@@ -9376,6 +9428,7 @@
    ]
   },
   {
+   "id": "general:country-in-africa-or-asia",
    "prompt": "Name a country in Africa or Asia.",
    "topic": "Geography",
    "answers": [

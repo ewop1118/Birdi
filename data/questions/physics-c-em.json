@@ -1,7 +1,11 @@
 {
  "id": "physics-c-em",
+ "name": "Physics C: Electricity and Magnetism",
+ "category": "Science",
+ "categoryId": "science",
  "questions": [
   {
+   "id": "physics-c-em:charge-distribution-whose-electric-field-you-can",
    "prompt": "Name a charge distribution whose electric field you can find with Gauss's law.",
    "topic": "Gauss's Law",
    "answers": [
@@ -101,6 +105,7 @@
    ]
   },
   {
+   "id": "physics-c-em:shape-of-gaussian-surface",
    "prompt": "Name a shape of Gaussian surface.",
    "topic": "Gauss's Law",
    "answers": [
@@ -176,6 +181,7 @@
    ]
   },
   {
+   "id": "physics-c-em:fact-about-conductors-in-electrostatic-equilibrium",
    "prompt": "Name a fact about conductors in electrostatic equilibrium.",
    "topic": "Conductors",
    "answers": [
@@ -259,6 +265,7 @@
    ]
   },
   {
+   "id": "physics-c-em:charge-distribution-whose-field-you-find-by",
    "prompt": "Name a charge distribution whose field you find by integrating (not Gauss's law).",
    "topic": "Electric Fields",
    "answers": [
@@ -350,6 +357,7 @@
    ]
   },
   {
+   "id": "physics-c-em:step-in-setting-up-an-electric-field",
    "prompt": "Name a step in setting up an electric field integral.",
    "topic": "Electric Fields",
    "answers": [
@@ -446,6 +454,7 @@
    ]
   },
   {
+   "id": "physics-c-em:term-about-electric-potential",
    "prompt": "Name a term about electric potential.",
    "topic": "Electric Potential",
    "answers": [
@@ -540,6 +549,7 @@
    ]
   },
   {
+   "id": "physics-c-em:relation-between-electric-field-and-electric-potential",
    "prompt": "Name a relation between electric field and electric potential.",
    "topic": "Electric Potential",
    "answers": [
@@ -615,6 +625,7 @@
    ]
   },
   {
+   "id": "physics-c-em:capacitor-geometry-or-a-factor-that-changes",
    "prompt": "Name a capacitor geometry or a factor that changes capacitance.",
    "topic": "Capacitance",
    "answers": [
@@ -713,6 +724,7 @@
    ]
   },
   {
+   "id": "physics-c-em:quantity-that-changes-when-a-dielectric-is",
    "prompt": "Name a quantity that changes when a dielectric is inserted into a capacitor.",
    "topic": "Capacitance",
    "answers": [
@@ -792,6 +804,7 @@
    ]
   },
   {
+   "id": "physics-c-em:formula-or-idea-for-energy-stored-in",
    "prompt": "Name a formula or idea for energy stored in electric fields.",
    "topic": "Capacitance",
    "answers": [
@@ -867,6 +880,7 @@
    ]
   },
   {
+   "id": "physics-c-em:term-about-current-and-resistance",
    "prompt": "Name a term about current and resistance.",
    "topic": "Current and Resistance",
    "answers": [
@@ -969,6 +983,7 @@
    ]
   },
   {
+   "id": "physics-c-em:tool-or-rule-for-analyzing-dc-circuits",
    "prompt": "Name a tool or rule for analyzing DC circuits.",
    "topic": "Circuits",
    "answers": [
@@ -1072,6 +1087,7 @@
    ]
   },
   {
+   "id": "physics-c-em:fact-about-an-rc-circuit",
    "prompt": "Name a fact about an RC circuit.",
    "topic": "RC Circuits",
    "answers": [
@@ -1159,6 +1175,7 @@
    ]
   },
   {
+   "id": "physics-c-em:source-of-a-magnetic-field",
    "prompt": "Name a source of a magnetic field.",
    "topic": "Magnetic Fields",
    "answers": [
@@ -1254,6 +1271,7 @@
    ]
   },
   {
+   "id": "physics-c-em:fact-about-the-magnetic-force-on-a",
    "prompt": "Name a fact about the magnetic force on a moving charge or wire.",
    "topic": "Magnetic Forces",
    "answers": [
@@ -1345,6 +1363,7 @@
    ]
   },
   {
+   "id": "physics-c-em:device-that-uses-magnetic-forces-on-charges",
    "prompt": "Name a device that uses magnetic forces on charges or currents.",
    "topic": "Magnetic Forces",
    "answers": [
@@ -1438,6 +1457,7 @@
    ]
   },
   {
+   "id": "physics-c-em:current-distribution-whose-field-you-find-with",
    "prompt": "Name a current distribution whose field you find with the Biot-Savart law.",
    "topic": "Biot-Savart Law",
    "answers": [
@@ -1530,6 +1550,7 @@
    ]
   },
   {
+   "id": "physics-c-em:current-distribution-whose-field-you-find-with-amperes-law",
    "prompt": "Name a current distribution whose field you find with Ampère's law.",
    "topic": "Ampère's Law",
    "answers": [
@@ -1611,6 +1632,7 @@
    ]
   },
   {
+   "id": "physics-c-em:term-from-amperes-or-the-biot-savart",
    "prompt": "Name a term from Ampère's or the Biot-Savart law.",
    "topic": "Biot-Savart Law",
    "answers": [
@@ -1702,6 +1724,7 @@
    ]
   },
   {
+   "id": "physics-c-em:way-to-induce-an-emf",
    "prompt": "Name a way to induce an EMF.",
    "topic": "Electromagnetic Induction",
    "answers": [
@@ -1793,6 +1816,7 @@
    ]
   },
   {
+   "id": "physics-c-em:term-from-faradays-and-lenzs-laws",
    "prompt": "Name a term from Faraday's and Lenz's laws.",
    "topic": "Electromagnetic Induction",
    "answers": [
@@ -1888,6 +1912,7 @@
    ]
   },
   {
+   "id": "physics-c-em:device-or-phenomenon-that-uses-electromagnetic-induction",
    "prompt": "Name a device or phenomenon that uses electromagnetic induction.",
    "topic": "Electromagnetic Induction",
    "answers": [
@@ -1982,6 +2007,7 @@
    ]
   },
   {
+   "id": "physics-c-em:term-from-inductance",
    "prompt": "Name a term from inductance.",
    "topic": "Inductance",
    "answers": [
@@ -2069,6 +2095,7 @@
    ]
   },
   {
+   "id": "physics-c-em:fact-about-an-rl-circuit",
    "prompt": "Name a fact about an RL circuit.",
    "topic": "Inductance",
    "answers": [
@@ -2144,6 +2171,7 @@
    ]
   },
   {
+   "id": "physics-c-em:fact-about-an-lc-circuit",
    "prompt": "Name a fact about an LC circuit.",
    "topic": "Inductance",
    "answers": [
@@ -2223,6 +2251,7 @@
    ]
   },
   {
+   "id": "physics-c-em:of-maxwells-equations-or-a-term-in",
    "prompt": "Name one of Maxwell's equations or a term in them.",
    "topic": "Maxwell's Equations",
    "answers": [
@@ -2313,6 +2342,7 @@
    ]
   },
   {
+   "id": "physics-c-em:unit-used-in-electricity-and-magnetism",
    "prompt": "Name a unit used in electricity and magnetism.",
    "topic": "Units",
    "answers": [
@@ -2416,6 +2446,7 @@
    ]
   },
   {
+   "id": "physics-c-em:physical-constant-in-electromagnetism",
    "prompt": "Name a physical constant in electromagnetism.",
    "topic": "Units",
    "answers": [
@@ -2506,6 +2537,7 @@
    ]
   },
   {
+   "id": "physics-c-em:fact-about-electric-dipoles",
    "prompt": "Name a fact about electric dipoles.",
    "topic": "Electric Fields",
    "answers": [
@@ -2589,6 +2621,7 @@
    ]
   },
   {
+   "id": "physics-c-em:fact-about-magnetic-dipoles-or-current-loops",
    "prompt": "Name a fact about magnetic dipoles or current loops.",
    "topic": "Magnetic Forces",
    "answers": [
@@ -2672,6 +2705,7 @@
    ]
   },
   {
+   "id": "physics-c-em:type-of-magnetic-material-or-magnetic-behavior",
    "prompt": "Name a type of magnetic material or magnetic behavior.",
    "topic": "Magnetic Materials",
    "answers": [
@@ -2770,6 +2804,7 @@
    ]
   },
   {
+   "id": "physics-c-em:situation-solved-with-superposition-of-electric-fields",
    "prompt": "Name a situation solved with superposition of electric fields or potentials.",
    "topic": "Electric Fields",
    "answers": [
@@ -2853,6 +2888,7 @@
    ]
   },
   {
+   "id": "physics-c-em:quantity-that-is-zero-inside-a-hollow",
    "prompt": "Name a quantity that is zero inside a hollow uniformly charged spherical shell.",
    "topic": "Gauss's Law",
    "answers": [
@@ -2920,6 +2956,7 @@
    ]
   },
   {
+   "id": "physics-c-em:quantity-in-a-circuit-that-is-measured",
    "prompt": "Name a quantity in a circuit that is measured by a meter.",
    "topic": "Circuits",
    "answers": [
@@ -2999,6 +3036,7 @@
    ]
   },
   {
+   "id": "physics-c-em:piece-of-lab-equipment-used-in-e",
    "prompt": "Name a piece of lab equipment used in E&M experiments.",
    "topic": "Lab Skills",
    "answers": [
@@ -3106,6 +3144,7 @@
    ]
   },
   {
+   "id": "physics-c-em:scientist-known-for-work-in-electricity-and",
    "prompt": "Name a scientist known for work in electricity and magnetism.",
    "topic": "History of Physics",
    "answers": [
@@ -3278,6 +3317,7 @@
    ]
   },
   {
+   "id": "physics-c-em:law-or-principle-of-electromagnetism-named-after",
    "prompt": "Name a law or principle of electromagnetism named after a person.",
    "topic": "History of Physics",
    "answers": [
@@ -3369,6 +3409,7 @@
    ]
   },
   {
+   "id": "physics-c-em:property-of-electromagnetic-waves",
    "prompt": "Name a property of electromagnetic waves.",
    "topic": "Electromagnetic Waves",
    "answers": [
@@ -3456,6 +3497,7 @@
    ]
   },
   {
+   "id": "physics-c-em:quantity-that-is-constant-everywhere-on-an",
    "prompt": "Name a quantity that is constant everywhere on an equipotential surface.",
    "topic": "Electric Potential",
    "answers": [
@@ -3515,6 +3557,7 @@
    ]
   },
   {
+   "id": "physics-c-em:situation-where-a-magnetic-field-does-no",
    "prompt": "Name a situation where a magnetic field does no work but changes direction of motion.",
    "topic": "Magnetic Forces",
    "answers": [
@@ -3594,6 +3637,7 @@
    ]
   },
   {
+   "id": "physics-c-em:quantity-that-is-continuous-or-discontinuous-across",
    "prompt": "Name a quantity that is continuous or discontinuous across a surface charge.",
    "topic": "Gauss's Law",
    "answers": [
@@ -3669,6 +3713,7 @@
    ]
   },
   {
+   "id": "physics-c-em:variable-youd-integrate-over-to-find-total",
    "prompt": "Name a variable you'd integrate over to find total charge or current.",
    "topic": "Current and Resistance",
    "answers": [
@@ -3756,6 +3801,7 @@
    ]
   },
   {
+   "id": "physics-c-em:fact-about-capacitors-in-series-or-in",
    "prompt": "Name a fact about capacitors in series or in parallel.",
    "topic": "Capacitance",
    "answers": [
@@ -3831,6 +3877,7 @@
    ]
   },
   {
+   "id": "physics-c-em:problem-setup-involving-a-sliding-bar-on",
    "prompt": "Name a problem setup involving a sliding bar on rails in a magnetic field.",
    "topic": "Electromagnetic Induction",
    "answers": [
@@ -3906,6 +3953,7 @@
    ]
   },
   {
+   "id": "physics-c-em:calculus-tool-used-in-physics-c-electricity",
    "prompt": "Name a calculus tool used in Physics C: Electricity and Magnetism.",
    "topic": "Math Tools",
    "answers": [
@@ -4005,6 +4053,7 @@
    ]
   },
   {
+   "id": "physics-c-em:energy-conversion-in-an-electric-circuit",
    "prompt": "Name an energy conversion in an electric circuit.",
    "topic": "Circuits",
    "answers": [
@@ -4088,6 +4137,7 @@
    ]
   },
   {
+   "id": "physics-c-em:fact-about-the-field-and-flux-of",
    "prompt": "Name a fact about the field and flux of a solenoid or toroid.",
    "topic": "Ampère's Law",
    "answers": [
@@ -4159,6 +4209,7 @@
    ]
   },
   {
+   "id": "physics-c-em:quantity-measured-in-teslas-or-webers-or",
    "prompt": "Name a quantity measured in teslas or webers, or a related unit.",
    "topic": "Units",
    "answers": [
@@ -4230,6 +4281,7 @@
    ]
   },
   {
+   "id": "physics-c-em:symmetry-argument-used-in-electromagnetism",
    "prompt": "Name a symmetry argument used in electromagnetism.",
    "topic": "Gauss's Law",
    "answers": [
@@ -4301,6 +4353,7 @@
    ]
   },
   {
+   "id": "physics-c-em:sign-convention-or-direction-rule-in-e",
    "prompt": "Name a sign convention or direction rule in E&M.",
    "topic": "Magnetic Forces",
    "answers": [

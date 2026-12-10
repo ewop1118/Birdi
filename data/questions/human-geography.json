@@ -1,7 +1,11 @@
 {
  "id": "human-geography",
+ "name": "Human Geography",
+ "category": "History & Social Studies",
+ "categoryId": "history-social",
  "questions": [
   {
+   "id": "human-geography:sovereign-state-in-asia",
    "prompt": "Name a sovereign state in Asia.",
    "topic": "World Regions",
    "answers": [
@@ -192,6 +196,7 @@
    ]
   },
   {
+   "id": "human-geography:sovereign-state-on-the-african-continent",
    "prompt": "Name a sovereign state on the African continent.",
    "topic": "World Regions",
    "answers": [
@@ -444,6 +449,7 @@
    ]
   },
   {
+   "id": "human-geography:type-of-map-projection-or-map",
    "prompt": "Name a type of map projection or map.",
    "topic": "Thinking Geographically",
    "answers": [
@@ -567,6 +573,7 @@
    ]
   },
   {
+   "id": "human-geography:geospatial-tool-or-kind-of-geographic-data",
    "prompt": "Name a geospatial tool or kind of geographic data.",
    "topic": "Thinking Geographically",
    "answers": [
@@ -666,6 +673,7 @@
    ]
   },
   {
+   "id": "human-geography:geographic-concept-about-space-and-place",
    "prompt": "Name a geographic concept about space and place.",
    "topic": "Thinking Geographically",
    "answers": [
@@ -773,6 +781,7 @@
    ]
   },
   {
+   "id": "human-geography:type-of-region-or-diffusion",
    "prompt": "Name a type of region or diffusion.",
    "topic": "Thinking Geographically",
    "answers": [
@@ -879,6 +888,7 @@
    ]
   },
   {
+   "id": "human-geography:term-from-population-geography",
    "prompt": "Name a term from population geography.",
    "topic": "Population",
    "answers": [
@@ -986,6 +996,7 @@
    ]
   },
   {
+   "id": "human-geography:stage-or-idea-of-the-demographic-transition",
    "prompt": "Name a stage or idea of the demographic transition model.",
    "topic": "Population",
    "answers": [
@@ -1085,6 +1096,7 @@
    ]
   },
   {
+   "id": "human-geography:push-or-pull-factor-of-migration",
    "prompt": "Name a push or pull factor of migration.",
    "topic": "Migration",
    "answers": [
@@ -1196,6 +1208,7 @@
    ]
   },
   {
+   "id": "human-geography:type-of-migration-or-migrant",
    "prompt": "Name a type of migration or migrant.",
    "topic": "Migration",
    "answers": [
@@ -1302,6 +1315,7 @@
    ]
   },
   {
+   "id": "human-geography:component-of-culture-or-a-cultural-term",
    "prompt": "Name a component of culture or a cultural term.",
    "topic": "Culture",
    "answers": [
@@ -1417,6 +1431,7 @@
    ]
   },
   {
+   "id": "human-geography:language-family",
    "prompt": "Name a language family.",
    "topic": "Culture",
    "answers": [
@@ -1527,6 +1542,7 @@
    ]
   },
   {
+   "id": "human-geography:world-religion-or-religious-term-from-human",
    "prompt": "Name a world religion or religious term from human geography.",
    "topic": "Culture",
    "answers": [
@@ -1645,6 +1661,7 @@
    ]
   },
   {
+   "id": "human-geography:feature-of-a-cultural-landscape",
    "prompt": "Name a feature of a cultural landscape.",
    "topic": "Culture",
    "answers": [
@@ -1756,6 +1773,7 @@
    ]
   },
   {
+   "id": "human-geography:type-of-political-boundary",
    "prompt": "Name a type of political boundary.",
    "topic": "Political Geography",
    "answers": [
@@ -1860,6 +1878,7 @@
    ]
   },
   {
+   "id": "human-geography:political-geography-term-about-states-and-nations",
    "prompt": "Name a political-geography term about states and nations.",
    "topic": "Political Geography",
    "answers": [
@@ -1975,6 +1994,7 @@
    ]
   },
   {
+   "id": "human-geography:stateless-nation-or-a-group-seeking-independence",
    "prompt": "Name a stateless nation or a group seeking independence.",
    "topic": "Political Geography",
    "answers": [
@@ -2088,6 +2108,7 @@
    ]
   },
   {
+   "id": "human-geography:supranational-organization",
    "prompt": "Name a supranational organization.",
    "topic": "Political Geography",
    "answers": [
@@ -2207,6 +2228,7 @@
    ]
   },
   {
+   "id": "human-geography:shape-of-state",
    "prompt": "Name a shape of state.",
    "topic": "Political Geography",
    "answers": [
@@ -2310,6 +2332,7 @@
    ]
   },
   {
+   "id": "human-geography:theory-or-model-of-political-geography",
    "prompt": "Name a theory or model of political geography.",
    "topic": "Political Geography",
    "answers": [
@@ -2393,6 +2416,7 @@
    ]
   },
   {
+   "id": "human-geography:type-of-agriculture",
    "prompt": "Name a type of agriculture.",
    "topic": "Agriculture",
    "answers": [
@@ -2513,6 +2537,7 @@
    ]
   },
   {
+   "id": "human-geography:agricultural-revolution-or-innovation",
    "prompt": "Name an agricultural revolution or innovation.",
    "topic": "Agriculture",
    "answers": [
@@ -2619,6 +2644,7 @@
    ]
   },
   {
+   "id": "human-geography:term-from-von-thunens-model-or-rural",
    "prompt": "Name a term from von Thünen's model or rural land use.",
    "topic": "Agriculture",
    "answers": [
@@ -2722,6 +2748,7 @@
    ]
   },
   {
+   "id": "human-geography:crop-domesticated-in-a-specific-hearth",
    "prompt": "Name a crop domesticated in a specific hearth.",
    "topic": "Agriculture",
    "answers": [
@@ -2840,6 +2867,7 @@
    ]
   },
   {
+   "id": "human-geography:urban-model",
    "prompt": "Name an urban model.",
    "topic": "Cities",
    "answers": [
@@ -2935,6 +2963,7 @@
    ]
   },
   {
+   "id": "human-geography:urban-geography-term",
    "prompt": "Name an urban geography term.",
    "topic": "Cities",
    "answers": [
@@ -3057,6 +3086,7 @@
    ]
   },
   {
+   "id": "human-geography:megacity-or-world-city",
    "prompt": "Name a megacity or world city.",
    "topic": "Cities",
    "answers": [
@@ -3179,6 +3209,7 @@
    ]
   },
   {
+   "id": "human-geography:measure-of-economic-or-human-development",
    "prompt": "Name a measure of economic or human development.",
    "topic": "Development",
    "answers": [
@@ -3281,6 +3312,7 @@
    ]
   },
   {
+   "id": "human-geography:theory-or-model-of-economic-development",
    "prompt": "Name a theory or model of economic development.",
    "topic": "Development",
    "answers": [
@@ -3375,6 +3407,7 @@
    ]
   },
   {
+   "id": "human-geography:economic-sector-or-kind-of-job",
    "prompt": "Name an economic sector or kind of job.",
    "topic": "Development",
    "answers": [
@@ -3478,6 +3511,7 @@
    ]
   },
   {
+   "id": "human-geography:factor-in-industrial-location",
    "prompt": "Name a factor in industrial location.",
    "topic": "Industry",
    "answers": [
@@ -3593,6 +3627,7 @@
    ]
   },
   {
+   "id": "human-geography:effect-or-term-related-to-globalization",
    "prompt": "Name an effect or term related to globalization.",
    "topic": "Industry",
    "answers": [
@@ -3703,6 +3738,7 @@
    ]
   },
   {
+   "id": "human-geography:cause-or-effect-of-urbanization",
    "prompt": "Name a cause or effect of urbanization.",
    "topic": "Cities",
    "answers": [
@@ -3802,6 +3838,7 @@
    ]
   },
   {
+   "id": "human-geography:environmental-issue-in-human-geography",
    "prompt": "Name an environmental issue in human geography.",
    "topic": "Sustainability",
    "answers": [
@@ -3909,6 +3946,7 @@
    ]
   },
   {
+   "id": "human-geography:factor-that-changes-womens-roles-in-development",
    "prompt": "Name a factor that changes women's roles in development.",
    "topic": "Development",
    "answers": [
@@ -4018,6 +4056,7 @@
    ]
   },
   {
+   "id": "human-geography:ethnic-or-religious-conflict-studied-in-human",
    "prompt": "Name an ethnic or religious conflict studied in human geography.",
    "topic": "Political Geography",
    "answers": [
@@ -4124,6 +4163,7 @@
    ]
   },
   {
+   "id": "human-geography:reason-a-country-might-have-a-population",
    "prompt": "Name a reason a country might have a population policy.",
    "topic": "Population",
    "answers": [
@@ -4214,6 +4254,7 @@
    ]
   },
   {
+   "id": "human-geography:type-of-rural-settlement-pattern-or-survey",
    "prompt": "Name a type of rural settlement pattern or survey system.",
    "topic": "Agriculture",
    "answers": [
@@ -4301,6 +4342,7 @@
    ]
   },
   {
+   "id": "human-geography:factor-that-shapes-food-preferences-or-folk",
    "prompt": "Name a factor that shapes food preferences or folk culture.",
    "topic": "Culture",
    "answers": [
@@ -4404,6 +4446,7 @@
    ]
   },
   {
+   "id": "human-geography:theory-about-humans-and-the-environment",
    "prompt": "Name a theory about humans and the environment.",
    "topic": "Thinking Geographically",
    "answers": [
@@ -4487,6 +4530,7 @@
    ]
   },
   {
+   "id": "human-geography:cause-or-form-of-devolution",
    "prompt": "Name a cause or form of devolution.",
    "topic": "Political Geography",
    "answers": [
@@ -4582,6 +4626,7 @@
    ]
   },
   {
+   "id": "human-geography:feature-of-latin-american-or-southeast-asian",
    "prompt": "Name a feature of Latin American or Southeast Asian city models.",
    "topic": "Cities",
    "answers": [
@@ -4676,6 +4721,7 @@
    ]
   },
   {
+   "id": "human-geography:urban-transportation-or-infrastructure-term",
    "prompt": "Name an urban transportation or infrastructure term.",
    "topic": "Cities",
    "answers": [
@@ -4779,6 +4825,7 @@
    ]
   },
   {
+   "id": "human-geography:country-with-a-very-high-or-very",
    "prompt": "Name a country with a very high or very low population density.",
    "topic": "Population",
    "answers": [
@@ -4894,6 +4941,7 @@
    ]
   },
   {
+   "id": "human-geography:geographic-scale-or-level-of-analysis",
    "prompt": "Name a geographic scale or level of analysis.",
    "topic": "Thinking Geographically",
    "answers": [
@@ -4977,6 +5025,7 @@
    ]
   },
   {
+   "id": "human-geography:term-about-religion-and-space",
    "prompt": "Name a term about religion and space.",
    "topic": "Culture",
    "answers": [
@@ -5084,6 +5133,7 @@
    ]
   },
   {
+   "id": "human-geography:trade-agreement-or-economic-term-in-globalization",
    "prompt": "Name a trade agreement or economic term in globalization.",
    "topic": "Industry",
    "answers": [
@@ -5187,6 +5237,7 @@
    ]
   },
   {
+   "id": "human-geography:geographer-or-theorist-studied-in-human-geography",
    "prompt": "Name a geographer or theorist studied in human geography.",
    "topic": "Thinking Geographically",
    "answers": [
@@ -5330,6 +5381,7 @@
    ]
   },
   {
+   "id": "human-geography:example-of-cultural-diffusion-through-globalization",
    "prompt": "Name an example of cultural diffusion through globalization.",
    "topic": "Culture",
    "answers": [
@@ -5440,6 +5492,7 @@
    ]
   },
   {
+   "id": "human-geography:reason-for-a-citys-site-or-situation",
    "prompt": "Name a reason for a city's site or situation.",
    "topic": "Cities",
    "answers": [

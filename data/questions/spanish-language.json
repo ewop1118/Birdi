@@ -1,7 +1,11 @@
 {
  "id": "spanish-language",
+ "name": "Spanish Language",
+ "category": "World Languages",
+ "categoryId": "world-languages",
  "questions": [
   {
+   "id": "spanish-language:spanish-word-for-a-family-member",
    "prompt": "Name a Spanish word for a family member.",
    "topic": "Vocabulary: Family",
    "answers": [
@@ -139,6 +143,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-food-or-dish",
    "prompt": "Name a Spanish word for a food or dish.",
    "topic": "Vocabulary: Food",
    "answers": [
@@ -286,6 +291,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-color-word",
    "prompt": "Name a Spanish color word.",
    "topic": "Vocabulary: Colors",
    "answers": [
@@ -406,6 +412,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-part-of-the",
    "prompt": "Name a Spanish word for a part of the body.",
    "topic": "Vocabulary: Body",
    "answers": [
@@ -552,6 +559,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-place-in-a",
    "prompt": "Name a Spanish word for a place in a town or city.",
    "topic": "Vocabulary: Places",
    "answers": [
@@ -694,6 +702,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-an-animal",
    "prompt": "Name a Spanish word for an animal.",
    "topic": "Vocabulary: Animals",
    "answers": [
@@ -848,6 +857,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-an-article-of-clothing",
    "prompt": "Name a Spanish word for an article of clothing.",
    "topic": "Vocabulary: Clothing",
    "answers": [
@@ -982,6 +992,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-type-of-weather",
    "prompt": "Name a Spanish word for a type of weather.",
    "topic": "Vocabulary: Weather",
    "answers": [
@@ -1105,6 +1116,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-something-in-a-classroom",
    "prompt": "Name a Spanish word for something in a classroom.",
    "topic": "Vocabulary: School",
    "answers": [
@@ -1242,6 +1254,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-school-subject",
    "prompt": "Name a Spanish word for a school subject.",
    "topic": "Vocabulary: School",
    "answers": [
@@ -1365,6 +1378,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-job-or-profession",
    "prompt": "Name a Spanish word for a job or profession.",
    "topic": "Vocabulary: Professions",
    "answers": [
@@ -1515,6 +1529,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-room-or-item",
    "prompt": "Name a Spanish word for a room or item in a house.",
    "topic": "Vocabulary: Home",
    "answers": [
@@ -1660,6 +1675,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-verb-for-a-daily-routine",
    "prompt": "Name a Spanish verb for a daily routine.",
    "topic": "Vocabulary: Daily Routine",
    "answers": [
@@ -1775,6 +1791,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-sport-or-hobby",
    "prompt": "Name a Spanish word for a sport or hobby.",
    "topic": "Vocabulary: Leisure",
    "answers": [
@@ -1909,6 +1926,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-adjective-that-describes-a-person",
    "prompt": "Name a Spanish adjective that describes a person.",
    "topic": "Vocabulary: Descriptions",
    "answers": [
@@ -2056,6 +2074,7 @@
    ]
   },
   {
+   "id": "spanish-language:common-spanish-greeting-or-courtesy-phrase",
    "prompt": "Name a common Spanish greeting or courtesy phrase.",
    "topic": "Vocabulary: Greetings",
    "answers": [
@@ -2175,6 +2194,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-means-of-transportation",
    "prompt": "Name a Spanish word for a means of transportation.",
    "topic": "Vocabulary: Travel",
    "answers": [
@@ -2292,6 +2312,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-related-to-travel-or-the",
    "prompt": "Name a Spanish word related to travel or the airport.",
    "topic": "Vocabulary: Travel",
    "answers": [
@@ -2418,6 +2439,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-number-word",
    "prompt": "Name a Spanish number word.",
    "topic": "Vocabulary: Numbers",
    "answers": [
@@ -2557,6 +2579,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-day-of-the",
    "prompt": "Name a Spanish word for a day of the week or a month.",
    "topic": "Vocabulary: Calendar",
    "answers": [
@@ -2675,6 +2698,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-subject-pronoun",
    "prompt": "Name a Spanish subject pronoun.",
    "topic": "Grammar: Pronouns",
    "answers": [
@@ -2738,6 +2762,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-object-or-reflexive-pronoun",
    "prompt": "Name a Spanish object or reflexive pronoun.",
    "topic": "Grammar: Pronouns",
    "answers": [
@@ -2825,6 +2850,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-verb-tense-or-mood",
    "prompt": "Name a Spanish verb tense or mood.",
    "topic": "Grammar: Tenses",
    "answers": [
@@ -2928,6 +2954,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-irregular-verb",
    "prompt": "Name a Spanish irregular verb.",
    "topic": "Grammar: Verbs",
    "answers": [
@@ -3067,6 +3094,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-stem-changing-verb",
    "prompt": "Name a Spanish stem-changing verb.",
    "topic": "Grammar: Verbs",
    "answers": [
@@ -3210,6 +3238,7 @@
    ]
   },
   {
+   "id": "spanish-language:regular-ar-verb-in-spanish",
    "prompt": "Name a regular -ar verb in Spanish.",
    "topic": "Grammar: Verbs",
    "answers": [
@@ -3361,6 +3390,7 @@
    ]
   },
   {
+   "id": "spanish-language:regular-er-or-ir-verb-in-spanish",
    "prompt": "Name a regular -er or -ir verb in Spanish.",
    "topic": "Grammar: Verbs",
    "answers": [
@@ -3500,6 +3530,7 @@
    ]
   },
   {
+   "id": "spanish-language:word-that-often-triggers-the-spanish-subjunctive",
    "prompt": "Name a word that often triggers the Spanish subjunctive.",
    "topic": "Grammar: Subjunctive",
    "answers": [
@@ -3619,6 +3650,7 @@
    ]
   },
   {
+   "id": "spanish-language:use-of-ser-in-spanish",
    "prompt": "Name a use of \"ser\" in Spanish.",
    "topic": "Grammar: Ser vs. Estar",
    "answers": [
@@ -3720,6 +3752,7 @@
    ]
   },
   {
+   "id": "spanish-language:use-of-estar-in-spanish",
    "prompt": "Name a use of \"estar\" in Spanish.",
    "topic": "Grammar: Ser vs. Estar",
    "answers": [
@@ -3817,6 +3850,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-preposition-or-prepositional-phrase",
    "prompt": "Name a Spanish preposition or prepositional phrase.",
    "topic": "Grammar: Prepositions",
    "answers": [
@@ -3956,6 +3990,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-question-word",
    "prompt": "Name a Spanish question word.",
    "topic": "Grammar: Questions",
    "answers": [
@@ -4063,6 +4098,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-expression-using-tener",
    "prompt": "Name a Spanish expression using \"tener\".",
    "topic": "Grammar: Idioms",
    "answers": [
@@ -4174,6 +4210,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-speaking-country",
    "prompt": "Name a Spanish-speaking country.",
    "topic": "Culture: Geography",
    "answers": [
@@ -4287,6 +4324,7 @@
    ]
   },
   {
+   "id": "spanish-language:capital-city-of-a-spanish-speaking-country",
    "prompt": "Name a capital city of a Spanish-speaking country.",
    "topic": "Culture: Geography",
    "answers": [
@@ -4398,6 +4436,7 @@
    ]
   },
   {
+   "id": "spanish-language:hispanic-holiday-festival-or-celebration",
    "prompt": "Name a Hispanic holiday, festival or celebration.",
    "topic": "Culture: Traditions",
    "answers": [
@@ -4510,6 +4549,7 @@
    ]
   },
   {
+   "id": "spanish-language:famous-hispanic-artist-writer-or-musician",
    "prompt": "Name a famous Hispanic artist, writer or musician.",
    "topic": "Culture: Arts",
    "answers": [
@@ -4664,6 +4704,7 @@
    ]
   },
   {
+   "id": "spanish-language:traditional-hispanic-music-or-dance-style",
    "prompt": "Name a traditional Hispanic music or dance style.",
    "topic": "Culture: Arts",
    "answers": [
@@ -4787,6 +4828,7 @@
    ]
   },
   {
+   "id": "spanish-language:famous-landmark-or-site-in-the-spanish",
    "prompt": "Name a famous landmark or site in the Spanish-speaking world.",
    "topic": "Culture: Geography",
    "answers": [
@@ -4911,6 +4953,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-an-emotion-or-feeling",
    "prompt": "Name a Spanish word for an emotion or feeling.",
    "topic": "Vocabulary: Emotions",
    "answers": [
@@ -5034,6 +5077,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-about-technology-or-media",
    "prompt": "Name a Spanish word about technology or media.",
    "topic": "Vocabulary: Technology",
    "answers": [
@@ -5164,6 +5208,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-about-the-environment-or-nature",
    "prompt": "Name a Spanish word about the environment or nature.",
    "topic": "Vocabulary: Environment",
    "answers": [
@@ -5299,6 +5344,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-about-health-or-the-doctors",
    "prompt": "Name a Spanish word about health or the doctor's office.",
    "topic": "Vocabulary: Health",
    "answers": [
@@ -5434,6 +5480,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-false-cognate-a-word-that-looks",
    "prompt": "Name a Spanish false cognate (a word that looks like English but means something else).",
    "topic": "Vocabulary: Cognates",
    "answers": [
@@ -5557,6 +5604,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-shop-item-or",
    "prompt": "Name a Spanish word for a shop item or a word used when shopping.",
    "topic": "Vocabulary: Shopping",
    "answers": [
@@ -5684,6 +5732,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-connecting-word-or-transition",
    "prompt": "Name a Spanish connecting word or transition.",
    "topic": "Grammar: Connectors",
    "answers": [
@@ -5807,6 +5856,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-meal-or-something",
    "prompt": "Name a Spanish word for a meal or something on the table.",
    "topic": "Vocabulary: Food",
    "answers": [
@@ -5934,6 +5984,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-grammar-term",
    "prompt": "Name a Spanish grammar term.",
    "topic": "Grammar: Terms",
    "answers": [
@@ -6057,6 +6108,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-word-for-a-type-of-family",
    "prompt": "Name a Spanish word for a type of family celebration or life event.",
    "topic": "Culture: Traditions",
    "answers": [
@@ -6172,6 +6224,7 @@
    ]
   },
   {
+   "id": "spanish-language:spanish-adverb",
    "prompt": "Name a Spanish adverb.",
    "topic": "Grammar: Adverbs",
    "answers": [

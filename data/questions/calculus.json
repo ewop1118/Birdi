@@ -1,7 +1,11 @@
 {
  "id": "calculus",
+ "name": "Calculus",
+ "category": "Math & Computer Science",
+ "categoryId": "math-cs",
  "questions": [
   {
+   "id": "calculus:type-of-limit-or-a-limit-technique",
    "prompt": "Name a type of limit or a limit technique.",
    "topic": "Limits",
    "answers": [
@@ -115,6 +119,7 @@
    ]
   },
   {
+   "id": "calculus:indeterminate-form",
    "prompt": "Name an indeterminate form.",
    "topic": "Limits",
    "answers": [
@@ -180,6 +185,7 @@
    ]
   },
   {
+   "id": "calculus:type-of-discontinuity-or-a-continuity-term",
    "prompt": "Name a type of discontinuity or a continuity term.",
    "topic": "Limits",
    "answers": [
@@ -259,6 +265,7 @@
    ]
   },
   {
+   "id": "calculus:theorem-from-calculus",
    "prompt": "Name a theorem from calculus.",
    "topic": "Theorems",
    "answers": [
@@ -361,6 +368,7 @@
    ]
   },
   {
+   "id": "calculus:derivative-rule",
    "prompt": "Name a derivative rule.",
    "topic": "Differentiation",
    "answers": [
@@ -448,6 +456,7 @@
    ]
   },
   {
+   "id": "calculus:function-whose-derivative-is-a-common-one",
    "prompt": "Name a function whose derivative is a common one to memorize.",
    "topic": "Differentiation",
    "answers": [
@@ -546,6 +555,7 @@
    ]
   },
   {
+   "id": "calculus:notation-for-a-derivative",
    "prompt": "Name a notation for a derivative.",
    "topic": "Differentiation",
    "answers": [
@@ -623,6 +633,7 @@
    ]
   },
   {
+   "id": "calculus:feature-of-a-graph-that-derivatives-tell",
    "prompt": "Name a feature of a graph that derivatives tell you.",
    "topic": "Applications of Derivatives",
    "answers": [
@@ -732,6 +743,7 @@
    ]
   },
   {
+   "id": "calculus:place-where-a-function-is-not-differentiable",
    "prompt": "Name a place where a function is not differentiable.",
    "topic": "Differentiation",
    "answers": [
@@ -815,6 +827,7 @@
    ]
   },
   {
+   "id": "calculus:application-of-derivatives",
    "prompt": "Name an application of derivatives.",
    "topic": "Applications of Derivatives",
    "answers": [
@@ -917,6 +930,7 @@
    ]
   },
   {
+   "id": "calculus:classic-related-rates-problem",
    "prompt": "Name a classic related-rates problem.",
    "topic": "Applications of Derivatives",
    "answers": [
@@ -1012,6 +1026,7 @@
    ]
   },
   {
+   "id": "calculus:classic-optimization-problem",
    "prompt": "Name a classic optimization problem.",
    "topic": "Applications of Derivatives",
    "answers": [
@@ -1104,6 +1119,7 @@
    ]
   },
   {
+   "id": "calculus:term-from-integrals",
    "prompt": "Name a term from integrals.",
    "topic": "Integration",
    "answers": [
@@ -1209,6 +1225,7 @@
    ]
   },
   {
+   "id": "calculus:riemann-sum-or-approximation-method-for-integrals",
    "prompt": "Name a Riemann sum or approximation method for integrals.",
    "topic": "Integration",
    "answers": [
@@ -1308,6 +1325,7 @@
    ]
   },
   {
+   "id": "calculus:integration-technique",
    "prompt": "Name an integration technique.",
    "topic": "Integration",
    "answers": [
@@ -1397,6 +1415,7 @@
    ]
   },
   {
+   "id": "calculus:application-of-integrals",
    "prompt": "Name an application of integrals.",
    "topic": "Applications of Integrals",
    "answers": [
@@ -1501,6 +1520,7 @@
    ]
   },
   {
+   "id": "calculus:shape-of-known-cross-section-for-volume",
    "prompt": "Name a shape of known cross section for volume problems.",
    "topic": "Applications of Integrals",
    "answers": [
@@ -1576,6 +1596,7 @@
    ]
   },
   {
+   "id": "calculus:fact-about-the-fundamental-theorem-of-calculus",
    "prompt": "Name a fact about the Fundamental Theorem of Calculus.",
    "topic": "Integration",
    "answers": [
@@ -1651,6 +1672,7 @@
    ]
   },
   {
+   "id": "calculus:property-of-definite-integrals",
    "prompt": "Name a property of definite integrals.",
    "topic": "Integration",
    "answers": [
@@ -1722,6 +1744,7 @@
    ]
   },
   {
+   "id": "calculus:type-of-differential-equation-or-a-solving",
    "prompt": "Name a type of differential equation or a solving method.",
    "topic": "Differential Equations",
    "answers": [
@@ -1813,6 +1836,7 @@
    ]
   },
   {
+   "id": "calculus:fact-about-logistic-growth",
    "prompt": "Name a fact about logistic growth.",
    "topic": "Differential Equations",
    "answers": [
@@ -1888,6 +1912,7 @@
    ]
   },
   {
+   "id": "calculus:feature-of-a-slope-field",
    "prompt": "Name a feature of a slope field.",
    "topic": "Differential Equations",
    "answers": [
@@ -1967,6 +1992,7 @@
    ]
   },
   {
+   "id": "calculus:term-from-motion-along-a-line-in",
    "prompt": "Name a term from motion along a line in calculus.",
    "topic": "Applications of Derivatives",
    "answers": [
@@ -2054,6 +2080,7 @@
    ]
   },
   {
+   "id": "calculus:function-family-studied-in-calculus",
    "prompt": "Name a function family studied in calculus.",
    "topic": "Functions",
    "answers": [
@@ -2149,6 +2176,7 @@
    ]
   },
   {
+   "id": "calculus:series-convergence-test",
    "prompt": "Name a series convergence test.",
    "topic": "Series",
    "answers": [
@@ -2235,6 +2263,7 @@
    ]
   },
   {
+   "id": "calculus:famous-series-or-type-of-series",
    "prompt": "Name a famous series or type of series.",
    "topic": "Series",
    "answers": [
@@ -2326,6 +2355,7 @@
    ]
   },
   {
+   "id": "calculus:function-with-a-well-known-maclaurin-series",
    "prompt": "Name a function with a well-known Maclaurin series.",
    "topic": "Series",
    "answers": [
@@ -2413,6 +2443,7 @@
    ]
   },
   {
+   "id": "calculus:term-about-power-series-or-taylor-polynomials",
    "prompt": "Name a term about power series or Taylor polynomials.",
    "topic": "Series",
    "answers": [
@@ -2496,6 +2527,7 @@
    ]
   },
   {
+   "id": "calculus:parametric-polar-or-vector-calculus-topic",
    "prompt": "Name a parametric, polar or vector calculus topic.",
    "topic": "Parametric and Polar",
    "answers": [
@@ -2590,6 +2622,7 @@
    ]
   },
   {
+   "id": "calculus:polar-curve",
    "prompt": "Name a polar curve.",
    "topic": "Parametric and Polar",
    "answers": [
@@ -2683,6 +2716,7 @@
    ]
   },
   {
+   "id": "calculus:exponential-or-logarithm-rule-used-in-calculus",
    "prompt": "Name an exponential or logarithm rule used in calculus.",
    "topic": "Functions",
    "answers": [
@@ -2766,6 +2800,7 @@
    ]
   },
   {
+   "id": "calculus:trigonometric-identity-useful-in-calculus",
    "prompt": "Name a trigonometric identity useful in calculus.",
    "topic": "Functions",
    "answers": [
@@ -2848,6 +2883,7 @@
    ]
   },
   {
+   "id": "calculus:mathematician-important-to-the-history-of-calculus",
    "prompt": "Name a mathematician important to the history of calculus.",
    "topic": "History",
    "answers": [
@@ -2997,6 +3033,7 @@
    ]
   },
   {
+   "id": "calculus:function-or-curve-with-a-vertical-or",
    "prompt": "Name a function or curve with a vertical or horizontal asymptote.",
    "topic": "Limits",
    "answers": [
@@ -3080,6 +3117,7 @@
    ]
   },
   {
+   "id": "calculus:step-in-curve-sketching",
    "prompt": "Name a step in curve sketching.",
    "topic": "Applications of Derivatives",
    "answers": [
@@ -3167,6 +3205,7 @@
    ]
   },
   {
+   "id": "calculus:quantity-found-using-a-definite-integral-of",
    "prompt": "Name a quantity found using a definite integral of a rate.",
    "topic": "Applications of Integrals",
    "answers": [
@@ -3250,6 +3289,7 @@
    ]
   },
   {
+   "id": "calculus:calculus-fact-about-e",
    "prompt": "Name a calculus fact about e.",
    "topic": "Functions",
    "answers": [
@@ -3321,6 +3361,7 @@
    ]
   },
   {
+   "id": "calculus:symbol-or-notation-in-calculus",
    "prompt": "Name a symbol or notation in calculus.",
    "topic": "Notation",
    "answers": [
@@ -3414,6 +3455,7 @@
    ]
   },
   {
+   "id": "calculus:word-problem-context-for-derivatives-or-integrals",
    "prompt": "Name a word problem context for derivatives or integrals.",
    "topic": "Applications",
    "answers": [
@@ -3505,6 +3547,7 @@
    ]
   },
   {
+   "id": "calculus:method-for-finding-volume-of-a-solid",
    "prompt": "Name a method for finding volume of a solid of revolution.",
    "topic": "Applications of Integrals",
    "answers": [
@@ -3580,6 +3623,7 @@
    ]
   },
   {
+   "id": "calculus:function-that-is-its-own-derivative-or",
    "prompt": "Name a function that is its own derivative or has a simple derivative pattern.",
    "topic": "Differentiation",
    "answers": [
@@ -3647,6 +3691,7 @@
    ]
   },
   {
+   "id": "calculus:type-of-improper-integral-or-a-convergence",
    "prompt": "Name a type of improper integral or a convergence idea for integrals.",
    "topic": "Integration",
    "answers": [
@@ -3722,6 +3767,7 @@
    ]
   },
   {
+   "id": "calculus:property-or-behavior-of-a-graph-near",
    "prompt": "Name a property or behavior of a graph near a point.",
    "topic": "Limits",
    "answers": [
@@ -3805,6 +3851,7 @@
    ]
   },
   {
+   "id": "calculus:approximation-technique-from-calculus",
    "prompt": "Name an approximation technique from calculus.",
    "topic": "Applications of Derivatives",
    "answers": [
@@ -3891,6 +3938,7 @@
    ]
   },
   {
+   "id": "calculus:function-that-is-odd-or-even",
    "prompt": "Name a function that is odd or even.",
    "topic": "Functions",
    "answers": [
@@ -3982,6 +4030,7 @@
    ]
   },
   {
+   "id": "calculus:key-value-or-limit-to-memorize",
    "prompt": "Name a key value or limit to memorize.",
    "topic": "Limits",
    "answers": [
@@ -4049,6 +4098,7 @@
    ]
   },
   {
+   "id": "calculus:name-something-an-accumulation-functions-graph-tells",
    "prompt": "Name something an accumulation function's graph tells you.",
    "topic": "Integration",
    "answers": [
@@ -4116,6 +4166,7 @@
    ]
   },
   {
+   "id": "calculus:famous-calculus-paradox-or-puzzling-result",
    "prompt": "Name a famous calculus \"paradox\" or puzzling result.",
    "topic": "History",
    "answers": [
@@ -4195,6 +4246,7 @@
    ]
   },
   {
+   "id": "calculus:quantity-or-idea-from-the-mean-value",
    "prompt": "Name a quantity or idea from the Mean Value Theorem.",
    "topic": "Theorems",
    "answers": [
@@ -4270,6 +4322,7 @@
    ]
   },
   {
+   "id": "calculus:word-that-describes-how-a-function-behaves",
    "prompt": "Name a word that describes how a function behaves as x grows large.",
    "topic": "Limits",
    "answers": [
