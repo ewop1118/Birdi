@@ -188,8 +188,7 @@
      "aliases": [
       "inf/inf",
       "infinity/infinity",
-      "inf over inf",
-      "∞/∞"
+      "inf over inf"
      ],
      "p": 0.29
     },
@@ -207,8 +206,7 @@
     {
      "main": "Infinity minus infinity",
      "aliases": [
-      "infinity take away infinity",
-      "∞ - ∞"
+      "infinity take away infinity"
      ],
      "p": 0.071
     },
@@ -4497,7 +4495,6 @@
      "main": "Integral sign",
      "p": 0.18,
      "aliases": [
-      "∫",
       "Integral symbol"
      ]
     },
@@ -4515,9 +4512,7 @@
     {
      "main": "Delta",
      "p": 0.11,
-     "aliases": [
-      "Δ"
-     ]
+     "aliases": []
     },
     {
      "main": "Prime",
@@ -4527,16 +4522,13 @@
      "main": "Sigma",
      "p": 0.042,
      "aliases": [
-      "Σ",
       "Summation sign"
      ]
     },
     {
      "main": "Infinity",
      "p": 0.038,
-     "aliases": [
-      "∞"
-     ]
+     "aliases": []
     },
     {
      "main": "dy/dx",
@@ -4549,15 +4541,12 @@
     {
      "main": "Epsilon",
      "p": 0.027,
-     "aliases": [
-      "ε"
-     ]
+     "aliases": []
     },
     {
      "main": "Nabla",
      "aliases": [
       "del",
-      "∇",
       "Gradient"
      ],
      "p": 0.0021
@@ -4566,7 +4555,6 @@
      "main": "Partial derivative symbol",
      "p": 0.0018,
      "aliases": [
-      "∂",
       "Partial"
      ]
     },
@@ -4581,9 +4569,7 @@
     {
      "main": "Factorial",
      "p": 0.0012,
-     "aliases": [
-      "!"
-     ]
+     "aliases": []
     },
     {
      "main": "Absolute value bars",
@@ -5374,9 +5360,7 @@
     {
      "main": "Pi",
      "p": 0.14,
-     "aliases": [
-      "π"
-     ]
+     "aliases": []
     },
     {
      "main": "Limit of (1 - cos x)/x equals 0",
