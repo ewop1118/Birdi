@@ -61,21 +61,24 @@
     {
      "main": "Barack Obama",
      "aliases": [
-      "Obama"
+      "Obama",
+      "Barack Hussein Obama"
      ],
      "p": 0.043
     },
     {
      "main": "Donald Trump",
      "aliases": [
-      "Trump"
+      "Trump",
+      "Donald J. Trump"
      ],
      "p": 0.037
     },
     {
      "main": "Joe Biden",
      "aliases": [
-      "Biden"
+      "Biden",
+      "Joseph Biden"
      ],
      "p": 0.032
     },
@@ -99,7 +102,8 @@
     {
      "main": "Bill Clinton",
      "aliases": [
-      "Clinton"
+      "Clinton",
+      "William Clinton"
      ],
      "p": 0.02
     },
@@ -149,7 +153,8 @@
     {
      "main": "Woodrow Wilson",
      "aliases": [
-      "Wilson"
+      "Wilson",
+      "Thomas Woodrow Wilson"
      ],
      "p": 0.014
     },
@@ -180,14 +185,16 @@
     {
      "main": "Jimmy Carter",
      "aliases": [
-      "Carter"
+      "Carter",
+      "James Carter"
      ],
      "p": 0.0089
     },
     {
      "main": "Gerald Ford",
      "aliases": [
-      "Ford"
+      "Ford",
+      "Gerald R. Ford"
      ],
      "p": 0.0079
     },
@@ -282,7 +289,10 @@
     },
     {
      "main": "Andrew Johnson",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "A. Johnson"
+     ]
     },
     {
      "main": "Rutherford B. Hayes",
@@ -311,7 +321,8 @@
     {
      "main": "Grover Cleveland",
      "aliases": [
-      "Cleveland"
+      "Cleveland",
+      "Stephen Grover Cleveland"
      ],
      "p": 0.00024
     },
@@ -376,7 +387,10 @@
     },
     {
      "main": "John Adams",
-     "p": 0.098
+     "p": 0.098,
+     "aliases": [
+      "J. Adams"
+     ]
     },
     {
      "main": "Alexander Hamilton",
@@ -419,7 +433,10 @@
     },
     {
      "main": "John Jay",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Jay"
+     ]
     },
     {
      "main": "Thomas Paine",
@@ -437,7 +454,10 @@
     },
     {
      "main": "Abigail Adams",
-     "p": 0.015
+     "p": 0.015,
+     "aliases": [
+      "Abigail"
+     ]
     },
     {
      "main": "Benedict Arnold",
@@ -453,7 +473,10 @@
     },
     {
      "main": "Gouverneur Morris",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Gouverneur"
+     ]
     },
     {
      "main": "Roger Sherman",
@@ -480,11 +503,17 @@
     },
     {
      "main": "Charles Carroll",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Charles Carroll of Carrollton"
+     ]
     },
     {
      "main": "Richard Henry Lee",
-     "p": 0.0007
+     "p": 0.0007,
+     "aliases": [
+      "R.H. Lee"
+     ]
     },
     {
      "main": "Button Gwinnett",
@@ -521,7 +550,10 @@
     },
     {
      "main": "Mercy Otis Warren",
-     "p": 0.0003
+     "p": 0.0003,
+     "aliases": [
+      "Mercy Warren"
+     ]
     },
     {
      "main": "Haym Salomon",
@@ -541,7 +573,10 @@
     },
     {
      "main": "John Paul Jones",
-     "p": 0.00015
+     "p": 0.00015,
+     "aliases": [
+      "J.P. Jones"
+     ]
     },
     {
      "main": "Ethan Allen",
@@ -579,15 +614,25 @@
     },
     {
      "main": "Massachusetts",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Massachusetts Bay Colony"
+     ]
     },
     {
      "main": "New York",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "New York Colony",
+      "Province of New York"
+     ]
     },
     {
      "main": "Pennsylvania",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Pennsylvania Colony"
+     ]
     },
     {
      "main": "Georgia",
@@ -619,11 +664,17 @@
     },
     {
      "main": "New Hampshire",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Province of New Hampshire"
+     ]
     },
     {
      "main": "Rhode Island",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Rhode Island and Providence Plantations"
+     ]
     },
     {
      "main": "Massachusetts Bay",
@@ -631,7 +682,10 @@
     },
     {
      "main": "Plymouth Colony",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Plymouth"
+     ]
     },
     {
      "main": "Province of Carolina",
@@ -664,11 +718,17 @@
    "answers": [
     {
      "main": "Taxation without representation",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "No taxation without representation"
+     ]
     },
     {
      "main": "Stamp Act",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Stamp Act of 1765"
+     ]
     },
     {
      "main": "Boston Tea Party",
@@ -676,11 +736,17 @@
     },
     {
      "main": "Tea Act",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Tea Act of 1773"
+     ]
     },
     {
      "main": "Townshend Acts",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Townshend Duties"
+     ]
     },
     {
      "main": "Intolerable Acts",
@@ -695,27 +761,47 @@
     },
     {
      "main": "Proclamation of 1763",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Royal Proclamation",
+      "Proclamation Line"
+     ]
     },
     {
      "main": "Quartering Act",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Quartering Acts"
+     ]
     },
     {
      "main": "Sugar Act",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Sugar Act of 1764"
+     ]
     },
     {
      "main": "Salutary neglect ending",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "End of salutary neglect",
+      "Salutary neglect"
+     ]
     },
     {
      "main": "Declaratory Act",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Declaratory"
+     ]
     },
     {
      "main": "Writs of assistance",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Writs"
+     ]
     },
     {
      "main": "Navigation Acts",
@@ -723,11 +809,18 @@
     },
     {
      "main": "French and Indian War debt",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "War debt",
+      "Seven Years' War debt"
+     ]
     },
     {
      "main": "Committees of Correspondence",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Committee of Correspondence"
+     ]
     },
     {
      "main": "Common Sense",
@@ -735,7 +828,10 @@
     },
     {
      "main": "Gaspee Affair",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Gaspee"
+     ]
     },
     {
      "main": "Currency Act",
@@ -747,7 +843,10 @@
     },
     {
      "main": "Enlightenment ideas",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Enlightenment"
+     ]
     }
    ],
    "decoys": [
@@ -771,19 +870,33 @@
     },
     {
      "main": "Bunker Hill",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Breed's Hill",
+      "Battle of Bunker Hill"
+     ]
     },
     {
      "main": "Yorktown",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Siege of Yorktown"
+     ]
     },
     {
      "main": "Saratoga",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Battles of Saratoga"
+     ]
     },
     {
      "main": "Trenton",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Battle of Trenton",
+      "Crossing the Delaware"
+     ]
     },
     {
      "main": "Princeton",
@@ -795,11 +908,17 @@
     },
     {
      "main": "Long Island",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Battle of Brooklyn"
+     ]
     },
     {
      "main": "Ticonderoga",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Fort Ticonderoga"
+     ]
     },
     {
      "main": "Cowpens",
@@ -827,7 +946,10 @@
     },
     {
      "main": "Moore's Creek Bridge",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Moores Creek"
+     ]
     },
     {
      "main": "Bennington",
@@ -843,7 +965,10 @@
     },
     {
      "main": "Charleston",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Siege of Charleston"
+     ]
     },
     {
      "main": "White Plains",
@@ -867,35 +992,64 @@
    "answers": [
     {
      "main": "No power to tax",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Couldn't tax",
+      "Could not tax"
+     ]
     },
     {
      "main": "Weak central government",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Weak national government"
+     ]
     },
     {
      "main": "No president",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "No executive"
+     ]
     },
     {
      "main": "No national army",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "No army",
+      "No standing army"
+     ]
     },
     {
      "main": "No national court system",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "No courts",
+      "No judiciary"
+     ]
     },
     {
      "main": "Couldn't regulate trade",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Could not regulate trade",
+      "No power to regulate commerce"
+     ]
     },
     {
      "main": "Unanimous vote to amend",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Unanimous consent to amend",
+      "Hard to amend"
+     ]
     },
     {
      "main": "Each state one vote",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "One vote per state"
+     ]
     },
     {
      "main": "Shays' Rebellion",
@@ -903,15 +1057,24 @@
     },
     {
      "main": "Nine of thirteen to pass laws",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "9 of 13 states"
+     ]
     },
     {
      "main": "No common currency",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "No national currency"
+     ]
     },
     {
      "main": "Couldn't enforce laws",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Could not enforce laws"
+     ]
     },
     {
      "main": "States printed money",
@@ -954,7 +1117,10 @@
     },
     {
      "main": "Three-Fifths Compromise",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "3/5 Compromise"
+     ]
     },
     {
      "main": "Virginia Plan",
@@ -970,7 +1136,10 @@
     },
     {
      "main": "Federalists vs. Anti-Federalists",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Federalists and Anti-Federalists"
+     ]
     },
     {
      "main": "Bill of Rights debate",
@@ -978,15 +1147,25 @@
     },
     {
      "main": "Slave Trade Compromise",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Slave trade"
+     ]
     },
     {
      "main": "Commerce Compromise",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Commerce and Slave Trade Compromise"
+     ]
     },
     {
      "main": "Bicameral legislature",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Bicameralism",
+      "Bicameral"
+     ]
     },
     {
      "main": "Separation of powers",
@@ -1002,7 +1181,10 @@
     },
     {
      "main": "Hamilton's plan",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "British Plan"
+     ]
     },
     {
      "main": "Federalist Papers",
@@ -1018,15 +1200,24 @@
     },
     {
      "main": "Fugitive slave clause",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Fugitive slave"
+     ]
     },
     {
      "main": "Necessary and proper clause",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Elastic clause"
+     ]
     },
     {
      "main": "Executive veto",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Veto"
+     ]
     }
    ],
    "decoys": [
@@ -1046,35 +1237,62 @@
     },
     {
      "main": "Farewell Address",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Washington's Farewell Address"
+     ]
     },
     {
      "main": "Alien and Sedition Acts",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Alien and Sedition Act",
+      "Sedition Act"
+     ]
     },
     {
      "main": "XYZ Affair",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "XYZ"
+     ]
     },
     {
      "main": "Hamilton's financial plan",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Hamilton's economic plan",
+      "Financial plan"
+     ]
     },
     {
      "main": "First Bank of the United States",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "National bank",
+      "Bank of the United States"
+     ]
     },
     {
      "main": "Neutrality Proclamation",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Proclamation of Neutrality"
+     ]
     },
     {
      "main": "Jay's Treaty",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Jay Treaty"
+     ]
     },
     {
      "main": "Pinckney's Treaty",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Treaty of San Lorenzo"
+     ]
     },
     {
      "main": "Quasi-War",
@@ -1082,7 +1300,11 @@
     },
     {
      "main": "Assumption of state debts",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Assumption plan",
+      "Assumption"
+     ]
     },
     {
      "main": "Cabinet",
@@ -1090,27 +1312,45 @@
     },
     {
      "main": "Judiciary Act of 1789",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Judiciary Act"
+     ]
     },
     {
      "main": "Kentucky and Virginia Resolutions",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Virginia and Kentucky Resolutions"
+     ]
     },
     {
      "main": "Midnight judges",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Midnight appointments"
+     ]
     },
     {
      "main": "Battle of Fallen Timbers",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Fallen Timbers"
+     ]
     },
     {
      "main": "Treaty of Greenville",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Greenville Treaty"
+     ]
     },
     {
      "main": "Citizen Genêt affair",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Citizen Genet"
+     ]
     },
     {
      "main": "Residence Act",
@@ -1118,7 +1358,10 @@
     },
     {
      "main": "Excise tax on whiskey",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Whiskey tax"
+     ]
     }
    ],
    "decoys": [
@@ -1145,7 +1388,10 @@
     },
     {
      "main": "War of 1812",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Mr. Madison's War"
+     ]
     },
     {
      "main": "Marbury v. Madison",
@@ -1153,11 +1399,19 @@
     },
     {
      "main": "Embargo Act",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Embargo Act of 1807",
+      "Embargo"
+     ]
     },
     {
      "main": "Barbary Wars",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Barbary War",
+      "Tripolitan War"
+     ]
     },
     {
      "main": "Hartford Convention",
@@ -1165,11 +1419,17 @@
     },
     {
      "main": "Burning of Washington",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Burning of the White House"
+     ]
     },
     {
      "main": "Battle of New Orleans",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "New Orleans"
+     ]
     },
     {
      "main": "Star-Spangled Banner",
@@ -1181,43 +1441,73 @@
     },
     {
      "main": "Impressment",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Impressment of sailors"
+     ]
     },
     {
      "main": "Chesapeake-Leopard affair",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Chesapeake Affair"
+     ]
     },
     {
      "main": "Tecumseh's Confederacy",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Tecumseh"
+     ]
     },
     {
      "main": "Battle of Tippecanoe",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Tippecanoe"
+     ]
     },
     {
      "main": "Treaty of Ghent",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Ghent"
+     ]
     },
     {
      "main": "Battle of Lake Erie",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Lake Erie"
+     ]
     },
     {
      "main": "Revolution of 1800",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Election of 1800"
+     ]
     },
     {
      "main": "Second Bank of the United States",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Second National Bank"
+     ]
     },
     {
      "main": "Macon's Bill No. 2",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Macon's Bill"
+     ]
     },
     {
      "main": "Pike expedition",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Zebulon Pike"
+     ]
     }
    ],
    "decoys": [
@@ -1237,23 +1527,39 @@
     },
     {
      "main": "Indian Removal Act",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Indian Removal Act of 1830",
+      "Indian removal"
+     ]
     },
     {
      "main": "Bank War",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "War on the Bank"
+     ]
     },
     {
      "main": "Spoils system",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Spoils"
+     ]
     },
     {
      "main": "Nullification Crisis",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Nullification"
+     ]
     },
     {
      "main": "Tariff of Abominations",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Tariff of 1828"
+     ]
     },
     {
      "main": "Kitchen Cabinet",
@@ -1269,19 +1575,32 @@
     },
     {
      "main": "Universal white male suffrage",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "White male suffrage",
+      "Universal manhood suffrage"
+     ]
     },
     {
      "main": "Corrupt Bargain",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Corrupt bargain of 1824"
+     ]
     },
     {
      "main": "Specie Circular",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Specie"
+     ]
     },
     {
      "main": "Pet banks",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Pet bank"
+     ]
     },
     {
      "main": "Second Party System",
@@ -1293,7 +1612,11 @@
     },
     {
      "main": "Peggy Eaton affair",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Petticoat affair",
+      "Eaton affair"
+     ]
     },
     {
      "main": "Force Bill",
@@ -1305,7 +1628,10 @@
     },
     {
      "main": "Maysville Road veto",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Maysville Road"
+     ]
     },
     {
      "main": "Black Hawk War",
@@ -1313,11 +1639,17 @@
     },
     {
      "main": "Seminole Wars",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Seminole War"
+     ]
     },
     {
      "main": "Nominating conventions",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "National conventions"
+     ]
     }
    ],
    "decoys": [
@@ -1340,7 +1672,11 @@
     },
     {
      "main": "Women's suffrage",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Women's rights",
+      "Suffrage"
+     ]
     },
     {
      "main": "Temperance movement",
@@ -1355,11 +1691,18 @@
     },
     {
      "main": "Seneca Falls Convention",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Seneca Falls"
+     ]
     },
     {
      "main": "Public education movement",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Common school movement",
+      "Education reform"
+     ]
     },
     {
      "main": "Prison reform",
@@ -1367,11 +1710,18 @@
     },
     {
      "main": "Asylum reform",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Mental health reform"
+     ]
     },
     {
      "main": "Utopian communities",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Utopian societies",
+      "Utopianism"
+     ]
     },
     {
      "main": "Transcendentalism",
@@ -1379,15 +1729,24 @@
     },
     {
      "main": "Declaration of Sentiments",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Declaration of Sentiments and Resolutions"
+     ]
     },
     {
      "main": "Dorothea Dix",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Dix"
+     ]
     },
     {
      "main": "Horace Mann",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Mann"
+     ]
     },
     {
      "main": "American Colonization Society",
@@ -1395,7 +1754,10 @@
     },
     {
      "main": "Oneida Community",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Oneida"
+     ]
     },
     {
      "main": "Brook Farm",
@@ -1407,11 +1769,18 @@
     },
     {
      "main": "Mormons",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Latter-day Saints",
+      "LDS"
+     ]
     },
     {
      "main": "Lyceum movement",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Lyceum"
+     ]
     },
     {
      "main": "Underground Railroad",
@@ -1419,7 +1788,10 @@
     },
     {
      "main": "Liberator newspaper",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "The Liberator"
+     ]
     },
     {
      "main": "Burned-over district",
@@ -1427,7 +1799,10 @@
     },
     {
      "main": "Cult of domesticity",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Cult of true womanhood"
+     ]
     }
    ],
    "decoys": [
@@ -1529,7 +1904,10 @@
     },
     {
      "main": "Lydia Maria Child",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Lydia Child"
+     ]
     },
     {
      "main": "Robert Purvis",
@@ -1549,7 +1927,10 @@
     },
     {
      "main": "Frances Harper",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Frances Ellen Watkins Harper"
+     ]
     }
    ],
    "decoys": [
@@ -1565,7 +1946,10 @@
    "answers": [
     {
      "main": "Missouri Compromise",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Compromise of 1820"
+     ]
     },
     {
      "main": "Compromise of 1850",
@@ -1584,11 +1968,17 @@
     },
     {
      "main": "Election of 1860",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Lincoln's election"
+     ]
     },
     {
      "main": "Fugitive Slave Act",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Fugitive Slave Law"
+     ]
     },
     {
      "main": "Bleeding Kansas",
@@ -1611,23 +2001,39 @@
     },
     {
      "main": "Secession of South Carolina",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Secession"
+     ]
     },
     {
      "main": "Wilmot Proviso",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Wilmot"
+     ]
     },
     {
      "main": "Caning of Charles Sumner",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Sumner caning",
+      "Caning of Sumner"
+     ]
     },
     {
      "main": "Lecompton Constitution",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Lecompton"
+     ]
     },
     {
      "main": "Ostend Manifesto",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Ostend"
+     ]
     },
     {
      "main": "Nashville Convention",
@@ -1635,7 +2041,10 @@
     },
     {
      "main": "Free Soil Party",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Free Soilers"
+     ]
     },
     {
      "main": "Popular sovereignty",
@@ -1655,11 +2064,17 @@
     },
     {
      "main": "Know-Nothing Party",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Know Nothings"
+     ]
     },
     {
      "main": "Freeport Doctrine",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Freeport"
+     ]
     }
    ],
    "decoys": [
@@ -1675,7 +2090,10 @@
    "answers": [
     {
      "main": "Gettysburg",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Battle of Gettysburg"
+     ]
     },
     {
      "main": "Fort Sumter",
@@ -1683,7 +2101,10 @@
     },
     {
      "main": "Antietam",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Sharpsburg"
+     ]
     },
     {
      "main": "Bull Run",
@@ -1694,11 +2115,17 @@
     },
     {
      "main": "Shiloh",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Pittsburg Landing"
+     ]
     },
     {
      "main": "Vicksburg",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Siege of Vicksburg"
+     ]
     },
     {
      "main": "Fredericksburg",
@@ -1710,7 +2137,11 @@
     },
     {
      "main": "Atlanta",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Sherman's March",
+      "Siege of Atlanta"
+     ]
     },
     {
      "main": "Appomattox Court House",
@@ -1725,11 +2156,17 @@
     },
     {
      "main": "Wilderness",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Battle of the Wilderness"
+     ]
     },
     {
      "main": "Spotsylvania",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Spotsylvania Court House"
+     ]
     },
     {
      "main": "Cold Harbor",
@@ -1737,15 +2174,26 @@
     },
     {
      "main": "Petersburg",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Siege of Petersburg"
+     ]
     },
     {
      "main": "Fort Wagner",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Battery Wagner"
+     ]
     },
     {
      "main": "Monitor vs. Merrimack",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Hampton Roads",
+      "Monitor and Merrimack",
+      "Monitor vs Virginia"
+     ]
     },
     {
      "main": "Mobile Bay",
@@ -1765,7 +2213,10 @@
     },
     {
      "main": "Second Bull Run",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Second Manassas"
+     ]
     },
     {
      "main": "Fort Pillow",
@@ -1821,7 +2272,10 @@
     },
     {
      "main": "Stonewall Jackson",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Thomas Jackson"
+     ]
     },
     {
      "main": "George McClellan",
@@ -1893,11 +2347,17 @@
     },
     {
      "main": "Albert Sidney Johnston",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "A.S. Johnston"
+     ]
     },
     {
      "main": "Joseph E. Johnston",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Joe Johnston"
+     ]
     },
     {
      "main": "Winfield Scott",
@@ -1945,7 +2405,10 @@
     },
     {
      "main": "Black codes",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "Black code"
+     ]
     },
     {
      "main": "Sharecropping",
@@ -1953,27 +2416,46 @@
     },
     {
      "main": "Carpetbaggers",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Carpetbagger"
+     ]
     },
     {
      "main": "Scalawags",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Scalawag"
+     ]
     },
     {
      "main": "Ku Klux Klan",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "KKK",
+      "Klan"
+     ]
     },
     {
      "main": "Radical Republicans",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Radicals"
+     ]
     },
     {
      "main": "Andrew Johnson impeachment",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Johnson's impeachment"
+     ]
     },
     {
      "main": "Ten Percent Plan",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "10% Plan"
+     ]
     },
     {
      "main": "Wade-Davis Bill",
@@ -1985,11 +2467,18 @@
     },
     {
      "main": "Compromise of 1877",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "End of Reconstruction"
+     ]
     },
     {
      "main": "Enforcement Acts",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Force Acts",
+      "Ku Klux Klan Act"
+     ]
     },
     {
      "main": "Civil Rights Act of 1866",
@@ -2001,11 +2490,17 @@
     },
     {
      "main": "Redeemers",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Redemption"
+     ]
     },
     {
      "main": "Hiram Revels",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Revels"
+     ]
     },
     {
      "main": "Forty acres and a mule",
@@ -2013,7 +2508,10 @@
     },
     {
      "main": "Military districts",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Military Reconstruction"
+     ]
     },
     {
      "main": "Slaughterhouse Cases",
@@ -2041,7 +2539,10 @@
     },
     {
      "main": "Oregon Trail",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Oregon"
+     ]
     },
     {
      "main": "Gold Rush",
@@ -2052,23 +2553,38 @@
     },
     {
      "main": "Homestead Act",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Homestead Act of 1862"
+     ]
     },
     {
      "main": "Transcontinental Railroad",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "First transcontinental railroad"
+     ]
     },
     {
      "main": "Mexican-American War",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Mexican War"
+     ]
     },
     {
      "main": "Texas annexation",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Annexation of Texas"
+     ]
     },
     {
      "main": "Alamo",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Battle of the Alamo"
+     ]
     },
     {
      "main": "Pony Express",
@@ -2076,15 +2592,25 @@
     },
     {
      "main": "Battle of Little Bighorn",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Little Bighorn",
+      "Custer's Last Stand"
+     ]
     },
     {
      "main": "Wounded Knee",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Wounded Knee Massacre"
+     ]
     },
     {
      "main": "Treaty of Guadalupe Hidalgo",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Guadalupe Hidalgo"
+     ]
     },
     {
      "main": "Gadsden Purchase",
@@ -2092,7 +2618,10 @@
     },
     {
      "main": "Dawes Act",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Dawes Severalty Act"
+     ]
     },
     {
      "main": "Pacific Railway Act",
@@ -2112,11 +2641,17 @@
     },
     {
      "main": "Frontier thesis",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Turner thesis"
+     ]
     },
     {
      "main": "Sand Creek massacre",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Sand Creek"
+     ]
     },
     {
      "main": "Exodusters",
@@ -2124,7 +2659,10 @@
     },
     {
      "main": "Buffalo slaughter",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Bison slaughter"
+     ]
     },
     {
      "main": "Comstock Lode",
@@ -2132,11 +2670,17 @@
     },
     {
      "main": "Oklahoma Land Rush",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Land Run"
+     ]
     },
     {
      "main": "Morrill Act",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Morrill Land-Grant Act"
+     ]
     }
    ],
    "decoys": [
@@ -2164,11 +2708,17 @@
     },
     {
      "main": "Pocahontas",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Matoaka"
+     ]
     },
     {
      "main": "Sacagawea",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Sacajawea"
+     ]
     },
     {
      "main": "Tecumseh",
@@ -2180,7 +2730,10 @@
     },
     {
      "main": "Squanto",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Tisquantum"
+     ]
     },
     {
      "main": "Red Cloud",
@@ -2188,7 +2741,10 @@
     },
     {
      "main": "Sequoyah",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "George Guess"
+     ]
     },
     {
      "main": "Pontiac",
@@ -2211,7 +2767,10 @@
     },
     {
      "main": "Powhatan",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Wahunsenacawh"
+     ]
     },
     {
      "main": "Massasoit",
@@ -2219,7 +2778,10 @@
     },
     {
      "main": "Wovoka",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Jack Wilson"
+     ]
     },
     {
      "main": "Quanah Parker",
@@ -2235,7 +2797,10 @@
     },
     {
      "main": "Joseph Brant",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Thayendanegea"
+     ]
     },
     {
      "main": "Wilma Mankiller",
@@ -2247,7 +2812,10 @@
     },
     {
      "main": "Standing Bear",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Ponca chief Standing Bear"
+     ]
     },
     {
      "main": "Manuelito",
@@ -2295,19 +2863,31 @@
     },
     {
      "main": "Monopoly",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Monopolies"
+     ]
     },
     {
      "main": "Robber barons",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Robber baron"
+     ]
     },
     {
      "main": "Captains of industry",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Captain of industry"
+     ]
     },
     {
      "main": "Trust",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Trusts"
+     ]
     },
     {
      "main": "Standard Oil",
@@ -2315,11 +2895,17 @@
     },
     {
      "main": "Vertical integration",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Vertical"
+     ]
     },
     {
      "main": "Horizontal integration",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Horizontal"
+     ]
     },
     {
      "main": "Social Darwinism",
@@ -2335,11 +2921,17 @@
     },
     {
      "main": "Leland Stanford",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Stanford"
+     ]
     },
     {
      "main": "Jay Gould",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Gould"
+     ]
     },
     {
      "main": "Interlocking directorates",
@@ -2347,19 +2939,31 @@
     },
     {
      "main": "Holding company",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Holding companies"
+     ]
     },
     {
      "main": "Pools",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Pool"
+     ]
     },
     {
      "main": "Sherman Antitrust Act",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Sherman Act"
+     ]
     },
     {
      "main": "Interstate Commerce Act",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "ICC"
+     ]
     },
     {
      "main": "Credit Mobilier",
@@ -2371,7 +2975,11 @@
     },
     {
      "main": "Boss Tweed",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "William Tweed",
+      "Tweed"
+     ]
     },
     {
      "main": "Conspicuous consumption",
@@ -2391,7 +2999,10 @@
    "answers": [
     {
      "main": "Pullman Strike",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Pullman"
+     ]
     },
     {
      "main": "AFL",
@@ -2402,7 +3013,10 @@
     },
     {
      "main": "Knights of Labor",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Knights"
+     ]
     },
     {
      "main": "Haymarket Affair",
@@ -2413,7 +3027,10 @@
     },
     {
      "main": "Homestead Strike",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Homestead"
+     ]
     },
     {
      "main": "Samuel Gompers",
@@ -2431,11 +3048,19 @@
     },
     {
      "main": "Great Railroad Strike of 1877",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Great Railroad Strike",
+      "Railroad Strike of 1877"
+     ]
     },
     {
      "main": "Triangle Shirtwaist Fire",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Triangle Fire",
+      "Triangle Shirtwaist Factory fire"
+     ]
     },
     {
      "main": "IWW",
@@ -2447,7 +3072,10 @@
     },
     {
      "main": "Mother Jones",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Mary Harris Jones"
+     ]
     },
     {
      "main": "Terence Powderly",
@@ -2455,15 +3083,24 @@
     },
     {
      "main": "CIO",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Congress of Industrial Organizations"
+     ]
     },
     {
      "main": "Lawrence textile strike",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Bread and Roses strike"
+     ]
     },
     {
      "main": "Ludlow Massacre",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Ludlow"
+     ]
     },
     {
      "main": "John L. Lewis",
@@ -2475,19 +3112,31 @@
     },
     {
      "main": "United Farm Workers",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "UFW"
+     ]
     },
     {
      "main": "Wagner Act",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "National Labor Relations Act"
+     ]
     },
     {
      "main": "Taft-Hartley Act",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Taft Hartley"
+     ]
     },
     {
      "main": "Flint sit-down strike",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Flint sit-down"
+     ]
     },
     {
      "main": "Molly Maguires",
@@ -2495,7 +3144,10 @@
     },
     {
      "main": "Coal strike of 1902",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Anthracite coal strike"
+     ]
     }
    ],
    "decoys": [
@@ -2515,11 +3167,17 @@
     },
     {
      "main": "Muckrakers",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Muckraker"
+     ]
     },
     {
      "main": "Pure Food and Drug Act",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Pure Food and Drug Act of 1906"
+     ]
     },
     {
      "main": "19th Amendment",
@@ -2541,7 +3199,10 @@
     },
     {
      "main": "Meat Inspection Act",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Federal Meat Inspection Act"
+     ]
     },
     {
      "main": "17th Amendment",
@@ -2569,11 +3230,17 @@
     },
     {
      "main": "Square Deal",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "TR's Square Deal"
+     ]
     },
     {
      "main": "New Freedom",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Wilson's New Freedom"
+     ]
     },
     {
      "main": "Federal Reserve Act",
@@ -2581,11 +3248,17 @@
     },
     {
      "main": "Clayton Antitrust Act",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Clayton Act"
+     ]
     },
     {
      "main": "Jacob Riis",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "How the Other Half Lives"
+     ]
     },
     {
      "main": "Lincoln Steffens",
@@ -2593,7 +3266,10 @@
     },
     {
      "main": "Robert La Follette",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Fighting Bob"
+     ]
     },
     {
      "main": "Muller v. Oregon",
@@ -2601,7 +3277,10 @@
     },
     {
      "main": "Settlement houses",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Settlement house"
+     ]
     },
     {
      "main": "Ida B. Wells",
@@ -2613,7 +3292,10 @@
     },
     {
      "main": "16th Amendment",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Income tax"
+     ]
     },
     {
      "main": "Keating-Owen Act",
@@ -2637,7 +3319,10 @@
     },
     {
      "main": "Annexation of Hawaii",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Hawaii annexation"
+     ]
     },
     {
      "main": "Panama Canal",
@@ -2645,23 +3330,39 @@
     },
     {
      "main": "USS Maine",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Maine",
+      "Sinking of the Maine"
+     ]
     },
     {
      "main": "Yellow journalism",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Yellow press"
+     ]
     },
     {
      "main": "Rough Riders",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Teddy's Rough Riders"
+     ]
     },
     {
      "main": "Philippine-American War",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Philippine Insurrection"
+     ]
     },
     {
      "main": "Open Door Policy",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Open Door"
+     ]
     },
     {
      "main": "Roosevelt Corollary",
@@ -2669,19 +3370,31 @@
     },
     {
      "main": "Big Stick diplomacy",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Big Stick"
+     ]
     },
     {
      "main": "Alfred Thayer Mahan",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Mahan"
+     ]
     },
     {
      "main": "Platt Amendment",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Platt"
+     ]
     },
     {
      "main": "Teller Amendment",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Teller"
+     ]
     },
     {
      "main": "Insular Cases",
@@ -2689,7 +3402,10 @@
     },
     {
      "main": "Dollar diplomacy",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Taft's dollar diplomacy"
+     ]
     },
     {
      "main": "Boxer Rebellion",
@@ -2697,19 +3413,31 @@
     },
     {
      "main": "Queen Liliuokalani",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Liliuokalani"
+     ]
     },
     {
      "main": "Purchase of Alaska",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Alaska Purchase"
+     ]
     },
     {
      "main": "Seward's Folly",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Seward's Icebox"
+     ]
     },
     {
      "main": "Anti-Imperialist League",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Anti-Imperialists"
+     ]
     },
     {
      "main": "Moral diplomacy",
@@ -2717,11 +3445,17 @@
     },
     {
      "main": "Treaty of Paris 1898",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Treaty of Paris of 1898"
+     ]
     },
     {
      "main": "Great White Fleet",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "White Fleet"
+     ]
     }
    ],
    "decoys": [
@@ -2737,15 +3471,27 @@
    "answers": [
     {
      "main": "Lusitania",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Sinking of the Lusitania",
+      "RMS Lusitania"
+     ]
     },
     {
      "main": "Zimmermann Telegram",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Zimmerman Telegram",
+      "Zimmermann Note"
+     ]
     },
     {
      "main": "Unrestricted submarine warfare",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "U-boats",
+      "Submarine warfare"
+     ]
     },
     {
      "main": "Fourteen Points",
@@ -2753,7 +3499,10 @@
     },
     {
      "main": "Treaty of Versailles",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Versailles"
+     ]
     },
     {
      "main": "League of Nations",
@@ -2761,19 +3510,31 @@
     },
     {
      "main": "Selective Service Act",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Draft"
+     ]
     },
     {
      "main": "Espionage Act",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Espionage Act of 1917"
+     ]
     },
     {
      "main": "Sedition Act",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Sedition Act of 1918"
+     ]
     },
     {
      "main": "American Expeditionary Forces",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "AEF"
+     ]
     },
     {
      "main": "Schenck v. United States",
@@ -2781,11 +3542,18 @@
     },
     {
      "main": "Committee on Public Information",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "CPI",
+      "Creel Committee"
+     ]
     },
     {
      "main": "War Industries Board",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "WIB"
+     ]
     },
     {
      "main": "Great Migration",
@@ -2797,23 +3565,39 @@
     },
     {
      "main": "Palmer Raids",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Palmer"
+     ]
     },
     {
      "main": "John J. Pershing",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Pershing",
+      "Black Jack Pershing"
+     ]
     },
     {
      "main": "Sussex Pledge",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Sussex"
+     ]
     },
     {
      "main": "Harlem Hellfighters",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "369th Infantry"
+     ]
     },
     {
      "main": "Henry Cabot Lodge",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Lodge"
+     ]
     },
     {
      "main": "Irreconcilables",
@@ -2821,7 +3605,10 @@
     },
     {
      "main": "Liberty bonds",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Liberty bond"
+     ]
     }
    ],
    "decoys": [
@@ -2841,11 +3628,17 @@
     },
     {
      "main": "Jazz Age",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Roaring Twenties"
+     ]
     },
     {
      "main": "Flappers",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Flapper"
+     ]
     },
     {
      "main": "Harlem Renaissance",
@@ -2853,11 +3646,18 @@
     },
     {
      "main": "Model T",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Ford Model T"
+     ]
     },
     {
      "main": "Scopes Trial",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Scopes Monkey Trial",
+      "Monkey Trial"
+     ]
     },
     {
      "main": "Red Scare",
@@ -2865,7 +3665,10 @@
     },
     {
      "main": "Speakeasies",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Speakeasy"
+     ]
     },
     {
      "main": "19th Amendment",
@@ -2877,31 +3680,54 @@
     },
     {
      "main": "Ku Klux Klan revival",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "KKK revival",
+      "Second Klan"
+     ]
     },
     {
      "main": "Sacco and Vanzetti",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Sacco-Vanzetti"
+     ]
     },
     {
      "main": "Teapot Dome scandal",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Teapot Dome"
+     ]
     },
     {
      "main": "Emergency Quota Act",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Quota Act of 1921"
+     ]
     },
     {
      "main": "Immigration Act of 1924",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Johnson-Reed Act",
+      "National Origins Act"
+     ]
     },
     {
      "main": "Bootleggers",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Bootlegging"
+     ]
     },
     {
      "main": "Al Capone",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Capone"
+     ]
     },
     {
      "main": "Lost Generation",
@@ -2909,23 +3735,39 @@
     },
     {
      "main": "Return to normalcy",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Normalcy"
+     ]
     },
     {
      "main": "Buying on margin",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Margin buying"
+     ]
     },
     {
      "main": "Installment plan",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Installment buying",
+      "Buying on credit"
+     ]
     },
     {
      "main": "Charles Lindbergh",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Lindbergh"
+     ]
     },
     {
      "main": "Marcus Garvey",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Garvey"
+     ]
     },
     {
      "main": "Fundamentalism",
@@ -2945,11 +3787,18 @@
    "answers": [
     {
      "main": "Stock market crash of 1929",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Crash of 1929",
+      "Stock market crash"
+     ]
     },
     {
      "main": "Bank failures",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Bank failure"
+     ]
     },
     {
      "main": "Dust Bowl",
@@ -2961,7 +3810,10 @@
     },
     {
      "main": "Hoovervilles",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Hooverville"
+     ]
     },
     {
      "main": "Buying on margin",
@@ -2969,11 +3821,17 @@
     },
     {
      "main": "Overproduction",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Overproduction of goods"
+     ]
     },
     {
      "main": "Smoot-Hawley Tariff",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Smoot Hawley"
+     ]
     },
     {
      "main": "Bonus Army",
@@ -2985,7 +3843,10 @@
     },
     {
      "main": "Black Tuesday",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "October 29 1929"
+     ]
     },
     {
      "main": "Underconsumption",
@@ -2993,15 +3854,24 @@
     },
     {
      "main": "Uneven distribution of wealth",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Income inequality"
+     ]
     },
     {
      "main": "Reconstruction Finance Corporation",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "RFC"
+     ]
     },
     {
      "main": "Okies",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Okie"
+     ]
     },
     {
      "main": "The Grapes of Wrath",
@@ -3009,7 +3879,10 @@
     },
     {
      "main": "Farm foreclosures",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Foreclosures"
+     ]
     },
     {
      "main": "Hawley-Smoot",
@@ -3021,11 +3894,17 @@
     },
     {
      "main": "Bank runs",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Run on the banks"
+     ]
     },
     {
      "main": "Migrant workers",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Migrants"
+     ]
     },
     {
      "main": "Deflation",
@@ -3070,11 +3949,17 @@
     },
     {
      "main": "FDIC",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Federal Deposit Insurance Corporation"
+     ]
     },
     {
      "main": "SEC",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Securities and Exchange Commission"
+     ]
     },
     {
      "main": "AAA",
@@ -3092,11 +3977,17 @@
     },
     {
      "main": "Fireside chats",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Fireside chat"
+     ]
     },
     {
      "main": "Emergency Banking Act",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Emergency Banking Relief Act"
+     ]
     },
     {
      "main": "PWA",
@@ -3107,15 +3998,24 @@
     },
     {
      "main": "FERA",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Federal Emergency Relief Administration"
+     ]
     },
     {
      "main": "HOLC",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Home Owners' Loan Corporation"
+     ]
     },
     {
      "main": "FHA",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Federal Housing Administration"
+     ]
     },
     {
      "main": "Wagner Act",
@@ -3126,7 +4026,10 @@
     },
     {
      "main": "Fair Labor Standards Act",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "FLSA"
+     ]
     },
     {
      "main": "REA",
@@ -3137,19 +4040,32 @@
     },
     {
      "main": "CWA",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Civil Works Administration"
+     ]
     },
     {
      "main": "Glass-Steagall Act",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Glass-Steagall",
+      "Banking Act of 1933"
+     ]
     },
     {
      "main": "Federal Writers' Project",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Writers' Project"
+     ]
     },
     {
      "main": "Court-packing plan",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Court packing"
+     ]
     },
     {
      "main": "Bank holiday",
@@ -3157,7 +4073,10 @@
     },
     {
      "main": "Indian Reorganization Act",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Indian New Deal"
+     ]
     }
    ],
    "decoys": [
@@ -3173,11 +4092,19 @@
    "answers": [
     {
      "main": "Pearl Harbor",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Attack on Pearl Harbor"
+     ]
     },
     {
      "main": "D-Day",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Normandy invasion",
+      "Operation Overlord",
+      "Normandy"
+     ]
     },
     {
      "main": "Atomic bomb",
@@ -3195,11 +4122,17 @@
     },
     {
      "main": "Lend-Lease",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Lend Lease Act"
+     ]
     },
     {
      "main": "Battle of Midway",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Midway"
+     ]
     },
     {
      "main": "Manhattan Project",
@@ -3207,15 +4140,24 @@
     },
     {
      "main": "Rosie the Riveter",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Rosie"
+     ]
     },
     {
      "main": "Battle of the Bulge",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "The Bulge"
+     ]
     },
     {
      "main": "Island hopping",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Leapfrogging"
+     ]
     },
     {
      "main": "Cash and carry",
@@ -3223,7 +4165,10 @@
     },
     {
      "main": "Neutrality Acts",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Neutrality Act"
+     ]
     },
     {
      "main": "Atlantic Charter",
@@ -3235,39 +4180,66 @@
     },
     {
      "main": "Tuskegee Airmen",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Tuskegee"
+     ]
     },
     {
      "main": "Navajo code talkers",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Code talkers"
+     ]
     },
     {
      "main": "Double V campaign",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Double V"
+     ]
     },
     {
      "main": "Battle of Guadalcanal",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Guadalcanal"
+     ]
     },
     {
      "main": "Iwo Jima",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Battle of Iwo Jima"
+     ]
     },
     {
      "main": "Okinawa",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Battle of Okinawa"
+     ]
     },
     {
      "main": "Yalta Conference",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Yalta"
+     ]
     },
     {
      "main": "Potsdam Conference",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Potsdam"
+     ]
     },
     {
      "main": "Bracero Program",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Braceros"
+     ]
     },
     {
      "main": "War Production Board",
@@ -3275,7 +4247,10 @@
     },
     {
      "main": "Executive Order 9066",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "EO 9066"
+     ]
     }
    ],
    "decoys": [
@@ -3291,11 +4266,17 @@
    "answers": [
     {
      "main": "Cuban Missile Crisis",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Missile crisis"
+     ]
     },
     {
      "main": "Marshall Plan",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "European Recovery Program"
+     ]
     },
     {
      "main": "NATO",
@@ -3315,19 +4296,32 @@
     },
     {
      "main": "Truman Doctrine",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Truman"
+     ]
     },
     {
      "main": "Berlin Airlift",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Berlin Blockade"
+     ]
     },
     {
      "main": "McCarthyism",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Joseph McCarthy",
+      "McCarthy"
+     ]
     },
     {
      "main": "Red Scare",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Second Red Scare"
+     ]
     },
     {
      "main": "Domino theory",
@@ -3335,7 +4329,10 @@
     },
     {
      "main": "Iron Curtain",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Iron curtain speech"
+     ]
     },
     {
      "main": "Sputnik",
@@ -3343,7 +4340,10 @@
     },
     {
      "main": "Bay of Pigs",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Bay of Pigs invasion"
+     ]
     },
     {
      "main": "U-2 incident",
@@ -3355,7 +4355,10 @@
     },
     {
      "main": "Brinkmanship",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Brinksmanship"
+     ]
     },
     {
      "main": "Massive retaliation",
@@ -3363,11 +4366,18 @@
     },
     {
      "main": "HUAC",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "House Un-American Activities Committee"
+     ]
     },
     {
      "main": "Rosenbergs",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Rosenberg trial",
+      "Julius and Ethel Rosenberg"
+     ]
     },
     {
      "main": "Détente",
@@ -3375,7 +4385,10 @@
     },
     {
      "main": "SALT",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Strategic Arms Limitation Talks"
+     ]
     },
     {
      "main": "Berlin Wall",
@@ -3383,7 +4396,10 @@
     },
     {
      "main": "Hollywood Ten",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Hollywood blacklist"
+     ]
     },
     {
      "main": "National Security Act",
@@ -3391,11 +4407,18 @@
     },
     {
      "main": "Strategic Defense Initiative",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "SDI",
+      "Star Wars"
+     ]
     },
     {
      "main": "Iran-Contra",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Iran-Contra affair"
+     ]
     }
    ],
    "decoys": [
@@ -3411,27 +4434,47 @@
    "answers": [
     {
      "main": "Tet Offensive",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Tet"
+     ]
     },
     {
      "main": "Gulf of Tonkin Resolution",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Gulf of Tonkin",
+      "Tonkin Gulf Resolution"
+     ]
     },
     {
      "main": "My Lai Massacre",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "My Lai"
+     ]
     },
     {
      "main": "Draft",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Draft lottery"
+     ]
     },
     {
      "main": "Antiwar protests",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Antiwar movement"
+     ]
     },
     {
      "main": "Kent State shooting",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Kent State",
+      "Kent State massacre"
+     ]
     },
     {
      "main": "Pentagon Papers",
@@ -3439,7 +4482,10 @@
     },
     {
      "main": "Vietnamization",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Vietnamisation"
+     ]
     },
     {
      "main": "Domino theory",
@@ -3447,7 +4493,10 @@
     },
     {
      "main": "Viet Cong",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "VC"
+     ]
     },
     {
      "main": "Ho Chi Minh",
@@ -3455,15 +4504,24 @@
     },
     {
      "main": "Fall of Saigon",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Saigon"
+     ]
     },
     {
      "main": "War Powers Resolution",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "War Powers Act"
+     ]
     },
     {
      "main": "Operation Rolling Thunder",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Rolling Thunder"
+     ]
     },
     {
      "main": "Agent Orange",
@@ -3479,19 +4537,32 @@
     },
     {
      "main": "Hawks and doves",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Doves",
+      "Hawks"
+     ]
     },
     {
      "main": "26th Amendment",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Twenty-sixth Amendment"
+     ]
     },
     {
      "main": "Dien Bien Phu",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Battle of Dien Bien Phu"
+     ]
     },
     {
      "main": "Paris Peace Accords",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Paris Peace Agreement"
+     ]
     },
     {
      "main": "Silent majority",
@@ -3507,7 +4578,10 @@
     },
     {
      "main": "Cambodia invasion",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Invasion of Cambodia"
+     ]
     }
    ],
    "decoys": [
@@ -3523,47 +4597,84 @@
    "answers": [
     {
      "main": "Brown v. Board of Education",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Brown v. Board"
+     ]
     },
     {
      "main": "Montgomery Bus Boycott",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Montgomery boycott",
+      "Bus boycott"
+     ]
     },
     {
      "main": "March on Washington",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "March on Washington for Jobs and Freedom"
+     ]
     },
     {
      "main": "Civil Rights Act of 1964",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Civil Rights Act"
+     ]
     },
     {
      "main": "Little Rock Nine",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Little Rock"
+     ]
     },
     {
      "main": "Greensboro sit-ins",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Greensboro",
+      "Sit-ins"
+     ]
     },
     {
      "main": "Freedom Rides",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Freedom Riders"
+     ]
     },
     {
      "main": "Selma to Montgomery marches",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Selma",
+      "Selma march"
+     ]
     },
     {
      "main": "Voting Rights Act of 1965",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Voting Rights Act",
+      "VRA"
+     ]
     },
     {
      "main": "Birmingham campaign",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Birmingham"
+     ]
     },
     {
      "main": "Emmett Till",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Till"
+     ]
     },
     {
      "main": "Freedom Summer",
@@ -3575,11 +4686,17 @@
     },
     {
      "main": "Bloody Sunday",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Edmund Pettus Bridge"
+     ]
     },
     {
      "main": "16th Street Baptist Church bombing",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Birmingham church bombing"
+     ]
     },
     {
      "main": "Albany Movement",
@@ -3587,23 +4704,38 @@
     },
     {
      "main": "Watts riots",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Watts"
+     ]
     },
     {
      "main": "SNCC founding",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "SNCC"
+     ]
     },
     {
      "main": "Mississippi Freedom Democratic Party",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "MFDP"
+     ]
     },
     {
      "main": "Fair Housing Act",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Civil Rights Act of 1968"
+     ]
     },
     {
      "main": "24th Amendment",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Twenty-fourth Amendment"
+     ]
     },
     {
      "main": "Southern Manifesto",
@@ -3642,7 +4774,10 @@
     },
     {
      "main": "Environmental movement",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Environmentalism"
+     ]
     },
     {
      "main": "Black Power",
@@ -3650,7 +4785,10 @@
     },
     {
      "main": "Chicano movement",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "El Movimiento"
+     ]
     },
     {
      "main": "American Indian Movement",
@@ -3675,7 +4813,10 @@
     },
     {
      "main": "Free Speech Movement",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "FSM"
+     ]
     },
     {
      "main": "Second-wave feminism",
@@ -3683,7 +4824,10 @@
     },
     {
      "main": "Equal Rights Amendment",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "ERA"
+     ]
     },
     {
      "main": "Roe v. Wade",
@@ -3691,11 +4835,17 @@
     },
     {
      "main": "NOW",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "National Organization for Women"
+     ]
     },
     {
      "main": "United Farm Workers",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "UFW"
+     ]
     },
     {
      "main": "Young Lords",
@@ -3711,7 +4861,10 @@
     },
     {
      "main": "Occupation of Alcatraz",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Alcatraz"
+     ]
     },
     {
      "main": "Students for a Democratic Society",
@@ -3722,7 +4875,10 @@
     },
     {
      "main": "Disability rights movement",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Disability rights"
+     ]
     },
     {
      "main": "Asian American movement",
@@ -3766,7 +4922,11 @@
     },
     {
      "main": "Immigration and Nationality Act of 1965",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Hart-Celler Act",
+      "Immigration Act of 1965"
+     ]
     },
     {
      "main": "Job Corps",
@@ -3774,19 +4934,32 @@
     },
     {
      "main": "Food stamps",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "SNAP",
+      "Food Stamp Act"
+     ]
     },
     {
      "main": "Elementary and Secondary Education Act",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "ESEA"
+     ]
     },
     {
      "main": "Higher Education Act",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Higher Education Act of 1965"
+     ]
     },
     {
      "main": "VISTA",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Volunteers in Service to America"
+     ]
     },
     {
      "main": "Department of Housing and Urban Development",
@@ -3801,19 +4974,32 @@
     },
     {
      "main": "National Endowment for the Arts",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "NEA"
+     ]
     },
     {
      "main": "Public Broadcasting Act",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "PBS",
+      "NPR"
+     ]
     },
     {
      "main": "Economic Opportunity Act",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Office of Economic Opportunity"
+     ]
     },
     {
      "main": "Model Cities",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Model Cities Program"
+     ]
     },
     {
      "main": "Clean Air Act of 1963",
@@ -3837,23 +5023,39 @@
    "answers": [
     {
      "main": "Watergate",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Watergate scandal"
+     ]
     },
     {
      "main": "Moon landing",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Apollo 11"
+     ]
     },
     {
      "main": "Iran hostage crisis",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Hostage crisis"
+     ]
     },
     {
      "main": "Nixon's resignation",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Nixon resigns"
+     ]
     },
     {
      "main": "Visit to China",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Nixon goes to China",
+      "Nixon in China"
+     ]
     },
     {
      "main": "Détente",
@@ -3861,11 +5063,17 @@
     },
     {
      "main": "EPA created",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "EPA"
+     ]
     },
     {
      "main": "Camp David Accords",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Camp David"
+     ]
     },
     {
      "main": "Oil embargo",
@@ -3896,23 +5104,39 @@
     },
     {
      "main": "Pardon of Nixon",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Ford pardons Nixon"
+     ]
     },
     {
      "main": "Whip Inflation Now",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "WIN buttons",
+      "WIN"
+     ]
     },
     {
      "main": "Panama Canal treaties",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Torrijos-Carter Treaties"
+     ]
     },
     {
      "main": "Three Mile Island",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Three Mile Island accident"
+     ]
     },
     {
      "main": "Malaise speech",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Crisis of Confidence speech"
+     ]
     },
     {
      "main": "Southern strategy",
@@ -3920,7 +5144,10 @@
     },
     {
      "main": "Kent State",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Kent State shooting"
+     ]
     },
     {
      "main": "Title IX",
@@ -3928,7 +5155,10 @@
     },
     {
      "main": "Wage and price controls",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Price controls"
+     ]
     }
    ],
    "decoys": [
@@ -3944,51 +5174,91 @@
    "answers": [
     {
      "main": "Fall of the Berlin Wall",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Berlin Wall falls",
+      "Fall of Berlin Wall"
+     ]
     },
     {
      "main": "Gulf War",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Persian Gulf War",
+      "Operation Desert Storm"
+     ]
     },
     {
      "main": "Reaganomics",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Supply-side economics"
+     ]
     },
     {
      "main": "End of the Cold War",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Cold War ends"
+     ]
     },
     {
      "main": "Iran-Contra affair",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Iran-Contra"
+     ]
     },
     {
      "main": "Challenger disaster",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Challenger explosion",
+      "Challenger"
+     ]
     },
     {
      "main": "NAFTA",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "North American Free Trade Agreement"
+     ]
     },
     {
      "main": "Clinton impeachment",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Impeachment of Bill Clinton"
+     ]
     },
     {
      "main": "Oklahoma City bombing",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Oklahoma City"
+     ]
     },
     {
      "main": "Contract with America",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Republican Revolution"
+     ]
     },
     {
      "main": "Strategic Defense Initiative",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "SDI",
+      "Star Wars"
+     ]
     },
     {
      "main": "Air traffic controllers strike",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "PATCO strike"
+     ]
     },
     {
      "main": "Tax Reform Act of 1986",
@@ -3996,19 +5266,31 @@
     },
     {
      "main": "Savings and loan crisis",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "S&L crisis"
+     ]
     },
     {
      "main": "Americans with Disabilities Act",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "ADA"
+     ]
     },
     {
      "main": "Don't Ask Don't Tell",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "DADT"
+     ]
     },
     {
      "main": "Welfare reform 1996",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Welfare reform"
+     ]
     },
     {
      "main": "Dot-com boom",
@@ -4016,7 +5298,11 @@
     },
     {
      "main": "Rodney King riots",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "LA riots",
+      "Los Angeles riots"
+     ]
     },
     {
      "main": "Bosnia intervention",
@@ -4024,7 +5310,10 @@
     },
     {
      "main": "Brady Bill",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Brady Act"
+     ]
     },
     {
      "main": "Sandra Day O'Connor appointed",
@@ -4051,23 +5340,40 @@
     },
     {
      "main": "War in Afghanistan",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Afghanistan War"
+     ]
     },
     {
      "main": "Iraq War",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Second Gulf War",
+      "Operation Iraqi Freedom"
+     ]
     },
     {
      "main": "Great Recession",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "2008 financial crisis",
+      "Financial crisis of 2008"
+     ]
     },
     {
      "main": "Obama elected",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Election of 2008"
+     ]
     },
     {
      "main": "Hurricane Katrina",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Katrina"
+     ]
     },
     {
      "main": "Affordable Care Act",
@@ -4078,19 +5384,33 @@
     },
     {
      "main": "Patriot Act",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "USA PATRIOT Act"
+     ]
     },
     {
      "main": "Department of Homeland Security",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "DHS"
+     ]
     },
     {
      "main": "Occupy Wall Street",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Occupy movement"
+     ]
     },
     {
      "main": "COVID-19 pandemic",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "COVID",
+      "Coronavirus pandemic",
+      "COVID-19"
+     ]
     },
     {
      "main": "Bush v. Gore",
@@ -4098,15 +5418,25 @@
     },
     {
      "main": "No Child Left Behind",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "NCLB"
+     ]
     },
     {
      "main": "TARP",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Troubled Asset Relief Program",
+      "Bank bailout"
+     ]
     },
     {
      "main": "Dodd-Frank Act",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Dodd-Frank"
+     ]
     },
     {
      "main": "Obergefell v. Hodges",
@@ -4114,11 +5444,18 @@
     },
     {
      "main": "Death of Osama bin Laden",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Bin Laden killed",
+      "Bin Laden raid"
+     ]
     },
     {
      "main": "Black Lives Matter",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "BLM"
+     ]
     },
     {
      "main": "Citizens United",
@@ -4126,11 +5463,19 @@
     },
     {
      "main": "Capitol riot of January 6",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "January 6",
+      "Jan. 6",
+      "Capitol attack"
+     ]
     },
     {
      "main": "Tea Party movement",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Tea Party"
+     ]
     },
     {
      "main": "Arab Spring response",
@@ -4138,7 +5483,10 @@
     },
     {
      "main": "Paris Agreement",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Paris Climate Agreement"
+     ]
     }
    ],
    "decoys": [
@@ -4154,19 +5502,32 @@
    "answers": [
     {
      "main": "Telephone",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Phone"
+     ]
     },
     {
      "main": "Light bulb",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Incandescent light bulb"
+     ]
     },
     {
      "main": "Airplane",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Plane",
+      "Aircraft"
+     ]
     },
     {
      "main": "Assembly line",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Moving assembly line"
+     ]
     },
     {
      "main": "Cotton gin",
@@ -4182,7 +5543,10 @@
     },
     {
      "main": "Steel plow",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Steel plough"
+     ]
     },
     {
      "main": "Interchangeable parts",
@@ -4190,15 +5554,25 @@
     },
     {
      "main": "Mechanical reaper",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Reaper",
+      "McCormick reaper"
+     ]
     },
     {
      "main": "Television",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "TV"
+     ]
     },
     {
      "main": "Vulcanized rubber",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Vulcanization"
+     ]
     },
     {
      "main": "Sewing machine",
@@ -4206,7 +5580,10 @@
     },
     {
      "main": "Elevator brake",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Safety elevator"
+     ]
     },
     {
      "main": "Transistor",
@@ -4214,11 +5591,17 @@
     },
     {
      "main": "Polio vaccine",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Salk vaccine"
+     ]
     },
     {
      "main": "Personal computer",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "PC"
+     ]
     },
     {
      "main": "Internet",
@@ -4229,7 +5612,10 @@
     },
     {
      "main": "Bessemer process",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Bessemer"
+     ]
     },
     {
      "main": "Air brake",
@@ -4241,7 +5627,10 @@
     },
     {
      "main": "Refrigerated railcar",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Refrigerator car"
+     ]
     },
     {
      "main": "Kinetoscope",
@@ -4253,7 +5642,10 @@
     },
     {
      "main": "Revolver",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Colt revolver"
+     ]
     }
    ],
    "decoys": [
@@ -4273,7 +5665,10 @@
     },
     {
      "main": "Constitution",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "U.S. Constitution"
+     ]
     },
     {
      "main": "Bill of Rights",
@@ -4285,7 +5680,10 @@
     },
     {
      "main": "Mayflower Compact",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Mayflower"
+     ]
     },
     {
      "main": "Articles of Confederation",
@@ -4293,11 +5691,17 @@
     },
     {
      "main": "Federalist Papers",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "The Federalist"
+     ]
     },
     {
      "main": "Monroe Doctrine",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Monroe"
+     ]
     },
     {
      "main": "Gettysburg Address",
@@ -4305,7 +5709,10 @@
     },
     {
      "main": "Common Sense",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Thomas Paine's Common Sense"
+     ]
     },
     {
      "main": "Northwest Ordinance",
@@ -4313,7 +5720,10 @@
     },
     {
      "main": "Albany Plan of Union",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Albany Plan"
+     ]
     },
     {
      "main": "Declaration of Sentiments",
@@ -4321,19 +5731,31 @@
     },
     {
      "main": "Fundamental Orders of Connecticut",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Fundamental Orders"
+     ]
     },
     {
      "main": "Virginia Declaration of Rights",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Virginia Declaration"
+     ]
     },
     {
      "main": "Olive Branch Petition",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Olive Branch"
+     ]
     },
     {
      "main": "Washington's Farewell Address",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Farewell Address"
+     ]
     },
     {
      "main": "Seneca Falls Declaration",
@@ -4349,11 +5771,17 @@
     },
     {
      "main": "Port Huron Statement",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Port Huron"
+     ]
     },
     {
      "main": "Treaty of Paris 1783",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Treaty of Paris"
+     ]
     }
    ],
    "decoys": [
@@ -4376,11 +5804,17 @@
     },
     {
      "main": "Spain",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Spanish"
+     ]
     },
     {
      "main": "France",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "French"
+     ]
     },
     {
      "main": "Netherlands",
@@ -4391,19 +5825,31 @@
     },
     {
      "main": "Sweden",
-     "p": 0.052
+     "p": 0.052,
+     "aliases": [
+      "Swedish"
+     ]
     },
     {
      "main": "Russia",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Russian"
+     ]
     },
     {
      "main": "Portugal",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Portuguese"
+     ]
     },
     {
      "main": "New Netherland",
-     "p": 0.0026
+     "p": 0.0026,
+     "aliases": [
+      "New Netherlands"
+     ]
     },
     {
      "main": "New France",
@@ -4423,15 +5869,24 @@
     },
     {
      "main": "Hudson's Bay Company",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Hudson Bay Company"
+     ]
     },
     {
      "main": "Dutch West India Company",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "West India Company"
+     ]
     },
     {
      "main": "Virginia Company",
-     "p": 0.00097
+     "p": 0.00097,
+     "aliases": [
+      "Virginia Company of London"
+     ]
     },
     {
      "main": "Massachusetts Bay Company",
@@ -4459,15 +5914,25 @@
     },
     {
      "main": "Plymouth",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Plymouth Colony",
+      "Plymouth Rock"
+     ]
     },
     {
      "main": "Roanoke",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Lost Colony"
+     ]
     },
     {
      "main": "Salem witch trials",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Salem"
+     ]
     },
     {
      "main": "Mayflower",
@@ -4475,19 +5940,31 @@
     },
     {
      "main": "Pilgrims",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Pilgrim"
+     ]
     },
     {
      "main": "Puritans",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Puritan"
+     ]
     },
     {
      "main": "Bacon's Rebellion",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Bacon Rebellion"
+     ]
     },
     {
      "main": "King Philip's War",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Metacom's War"
+     ]
     },
     {
      "main": "Starving Time",
@@ -4495,19 +5972,31 @@
     },
     {
      "main": "Great Awakening",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "First Great Awakening"
+     ]
     },
     {
      "main": "House of Burgesses",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Virginia House of Burgesses"
+     ]
     },
     {
      "main": "Pueblo Revolt",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Popé's Rebellion"
+     ]
     },
     {
      "main": "Stono Rebellion",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Stono"
+     ]
     },
     {
      "main": "Halfway Covenant",
@@ -4522,7 +6011,10 @@
     },
     {
      "main": "Dominion of New England",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Dominion"
+     ]
     },
     {
      "main": "Leisler's Rebellion",
@@ -4530,7 +6022,10 @@
     },
     {
      "main": "Zenger trial",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "John Peter Zenger"
+     ]
     },
     {
      "main": "Middle Passage",
@@ -4538,11 +6033,17 @@
     },
     {
      "main": "Indentured servitude",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Indentured servants"
+     ]
     },
     {
      "main": "Headright system",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Headright"
+     ]
     },
     {
      "main": "Mercantilism",
@@ -4562,19 +6063,32 @@
    "answers": [
     {
      "main": "Erie Canal",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Erie"
+     ]
     },
     {
      "main": "Railroads",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Railroad",
+      "Railways"
+     ]
     },
     {
      "main": "Factories",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Factory"
+     ]
     },
     {
      "main": "Steamboat",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Steamboats"
+     ]
     },
     {
      "main": "Cotton gin",
@@ -4582,7 +6096,10 @@
     },
     {
      "main": "Lowell mills",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Lowell system"
+     ]
     },
     {
      "main": "Interchangeable parts",
@@ -4590,11 +6107,17 @@
     },
     {
      "main": "Telegraph",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Morse telegraph"
+     ]
     },
     {
      "main": "National Road",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Cumberland Road"
+     ]
     },
     {
      "main": "Industrialization",
@@ -4606,11 +6129,17 @@
     },
     {
      "main": "American System",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Clay's American System"
+     ]
     },
     {
      "main": "Lowell girls",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Mill girls"
+     ]
     },
     {
      "main": "Putting-out system",
@@ -4626,23 +6155,38 @@
     },
     {
      "main": "Tariff of 1816",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Tariff"
+     ]
     },
     {
      "main": "McCormick reaper",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Reaper"
+     ]
     },
     {
      "main": "John Deere steel plow",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Steel plow"
+     ]
     },
     {
      "main": "Waltham system",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Boston Associates"
+     ]
     },
     {
      "main": "Clipper ships",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Clipper ship"
+     ]
     },
     {
      "main": "Cult of domesticity",
@@ -4694,15 +6238,26 @@
     },
     {
      "main": "Democratic-Republican Party",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Democratic-Republicans",
+      "Jeffersonian Republicans"
+     ]
     },
     {
      "main": "Know-Nothing Party",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Know-Nothings",
+      "American Party"
+     ]
     },
     {
      "main": "Free Soil Party",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Free Soilers"
+     ]
     },
     {
      "main": "Populist Party",
@@ -4720,19 +6275,31 @@
     },
     {
      "main": "Liberty Party",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Liberty"
+     ]
     },
     {
      "main": "Anti-Masonic Party",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Anti-Masons"
+     ]
     },
     {
      "main": "Constitutional Union Party",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Constitutional Union"
+     ]
     },
     {
      "main": "Greenback Party",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Greenbackers"
+     ]
     },
     {
      "main": "Dixiecrats",
@@ -4743,7 +6310,10 @@
     },
     {
      "main": "Socialist Party",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Socialist Party of America"
+     ]
     },
     {
      "main": "American Independent Party",
@@ -4751,23 +6321,38 @@
     },
     {
      "main": "Reform Party",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Reform"
+     ]
     },
     {
      "main": "Green Party",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Greens"
+     ]
     },
     {
      "main": "Libertarian Party",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Libertarians"
+     ]
     },
     {
      "main": "National Republicans",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "National Republican Party"
+     ]
     },
     {
      "main": "Prohibition Party",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Prohibitionists"
+     ]
     }
    ],
    "decoys": [
@@ -4818,15 +6403,24 @@
     },
     {
      "main": "21st Amendment",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Repeal of Prohibition"
+     ]
     },
     {
      "main": "26th Amendment",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Voting age 18"
+     ]
     },
     {
      "main": "22nd Amendment",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Term limits"
+     ]
     },
     {
      "main": "16th Amendment",
@@ -4899,7 +6493,10 @@
    "answers": [
     {
      "main": "Susan B. Anthony",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Anthony"
+     ]
     },
     {
      "main": "Harriet Tubman",
@@ -4907,19 +6504,31 @@
     },
     {
      "main": "Eleanor Roosevelt",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Eleanor"
+     ]
     },
     {
      "main": "Rosa Parks",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Parks"
+     ]
     },
     {
      "main": "Amelia Earhart",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Earhart"
+     ]
     },
     {
      "main": "Elizabeth Cady Stanton",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Stanton"
+     ]
     },
     {
      "main": "Sojourner Truth",
@@ -4935,51 +6544,87 @@
     },
     {
      "main": "Clara Barton",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Barton"
+     ]
     },
     {
      "main": "Betty Friedan",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Friedan"
+     ]
     },
     {
      "main": "Alice Paul",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Paul"
+     ]
     },
     {
      "main": "Carrie Chapman Catt",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Catt"
+     ]
     },
     {
      "main": "Frances Perkins",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Perkins"
+     ]
     },
     {
      "main": "Fannie Lou Hamer",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Hamer"
+     ]
     },
     {
      "main": "Shirley Chisholm",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Chisholm"
+     ]
     },
     {
      "main": "Phyllis Schlafly",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Schlafly"
+     ]
     },
     {
      "main": "Gloria Steinem",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Steinem"
+     ]
     },
     {
      "main": "Margaret Sanger",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Sanger"
+     ]
     },
     {
      "main": "Dolores Huerta",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Huerta"
+     ]
     },
     {
      "main": "Mary McLeod Bethune",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Bethune"
+     ]
     },
     {
      "main": "Ida B. Wells",
@@ -4987,7 +6632,10 @@
     },
     {
      "main": "Sandra Day O'Connor",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "O'Connor"
+     ]
     },
     {
      "main": "Lucretia Mott",
@@ -4995,7 +6643,10 @@
     },
     {
      "main": "Ella Baker",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Baker"
+     ]
     }
    ],
    "decoys": [
@@ -5011,23 +6662,41 @@
    "answers": [
     {
      "main": "Irish immigrants",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Irish"
+     ]
     },
     {
      "main": "Italian immigrants",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Italians",
+      "Italian"
+     ]
     },
     {
      "main": "German immigrants",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Germans",
+      "German"
+     ]
     },
     {
      "main": "Chinese immigrants",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Chinese"
+     ]
     },
     {
      "main": "Mexican immigrants",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Mexicans",
+      "Mexican"
+     ]
     },
     {
      "main": "Ellis Island",
@@ -5039,35 +6708,61 @@
     },
     {
      "main": "Chinese Exclusion Act",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Chinese Exclusion Act of 1882"
+     ]
     },
     {
      "main": "Nativism",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Nativists"
+     ]
     },
     {
      "main": "Jewish immigrants",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Jews",
+      "Jewish"
+     ]
     },
     {
      "main": "Polish immigrants",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Poles",
+      "Polish"
+     ]
     },
     {
      "main": "Gentlemen's Agreement",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Gentleman's Agreement"
+     ]
     },
     {
      "main": "Immigration Act of 1924",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Johnson-Reed Act"
+     ]
     },
     {
      "main": "Quota system",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Quotas"
+     ]
     },
     {
      "main": "Hart-Celler Act",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Immigration Act of 1965"
+     ]
     },
     {
      "main": "Bracero Program",
@@ -5075,7 +6770,11 @@
     },
     {
      "main": "Irish Potato Famine",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Potato Famine",
+      "Great Famine"
+     ]
     },
     {
      "main": "Know-Nothings",
@@ -5095,7 +6794,10 @@
     },
     {
      "main": "Tenements",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Tenement"
+     ]
     },
     {
      "main": "Settlement houses",
@@ -5103,11 +6805,18 @@
     },
     {
      "main": "Japanese immigrants",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Japanese"
+     ]
     },
     {
      "main": "Vietnamese refugees",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Vietnamese",
+      "Boat people"
+     ]
     }
    ],
    "decoys": [
@@ -5135,7 +6844,10 @@
     },
     {
      "main": "Isolationism",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Isolationist"
+     ]
     },
     {
      "main": "Roosevelt Corollary",
@@ -5147,7 +6859,10 @@
     },
     {
      "main": "Good Neighbor Policy",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Good Neighbor"
+     ]
     },
     {
      "main": "Eisenhower Doctrine",
@@ -5159,7 +6874,10 @@
     },
     {
      "main": "Big Stick diplomacy",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Big Stick"
+     ]
     },
     {
      "main": "Nixon Doctrine",
@@ -5183,7 +6901,10 @@
     },
     {
      "main": "Brinkmanship",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Brinksmanship"
+     ]
     },
     {
      "main": "Massive retaliation",
@@ -5274,11 +6995,17 @@
     },
     {
      "main": "Lochner v. New York",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Lochner"
+     ]
     },
     {
      "main": "Muller v. Oregon",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Muller"
+     ]
     },
     {
      "main": "Engel v. Vitale",
@@ -5310,15 +7037,24 @@
     },
     {
      "main": "Cherokee Nation v. Georgia",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Cherokee Nation"
+     ]
     },
     {
      "main": "Wabash v. Illinois",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Wabash case"
+     ]
     },
     {
      "main": "Dartmouth College v. Woodward",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Dartmouth College case"
+     ]
     }
    ],
    "decoys": [
@@ -5334,11 +7070,19 @@
    "answers": [
     {
      "main": "Revolutionary War",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "American Revolution",
+      "War of Independence"
+     ]
     },
     {
      "main": "Civil War",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "American Civil War",
+      "War Between the States"
+     ]
     },
     {
      "main": "World War I",
@@ -5350,7 +7094,10 @@
     },
     {
      "main": "Vietnam War",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Vietnam"
+     ]
     },
     {
      "main": "War of 1812",
@@ -5358,7 +7105,10 @@
     },
     {
      "main": "Mexican-American War",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Mexican War"
+     ]
     },
     {
      "main": "Spanish-American War",
@@ -5366,19 +7116,32 @@
     },
     {
      "main": "Korean War",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Korea"
+     ]
     },
     {
      "main": "Gulf War",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Persian Gulf War",
+      "Desert Storm"
+     ]
     },
     {
      "main": "Iraq War",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Operation Iraqi Freedom"
+     ]
     },
     {
      "main": "French and Indian War",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Seven Years' War"
+     ]
     },
     {
      "main": "Quasi-War",
@@ -5386,11 +7149,17 @@
     },
     {
      "main": "Barbary Wars",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Barbary War"
+     ]
     },
     {
      "main": "Philippine-American War",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Philippine Insurrection"
+     ]
     },
     {
      "main": "Seminole Wars",
@@ -5410,15 +7179,25 @@
     },
     {
      "main": "War in Afghanistan",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Afghanistan War"
+     ]
     },
     {
      "main": "Invasion of Grenada",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Grenada"
+     ]
     },
     {
      "main": "Invasion of Panama",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Panama",
+      "Operation Just Cause"
+     ]
     },
     {
      "main": "Kosovo War",
@@ -5443,7 +7222,9 @@
     {
      "main": "Martin Luther King Jr.",
      "aliases": [
-      "MLK"
+      "MLK",
+      "MLK Jr.",
+      "Dr. King"
      ],
      "p": 0.17
     },
@@ -5457,7 +7238,11 @@
     },
     {
      "main": "Malcolm X",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Malcolm Little",
+      "El-Hajj Malik El-Shabazz"
+     ]
     },
     {
      "main": "Harriet Tubman",
@@ -5509,7 +7294,10 @@
     },
     {
      "main": "Stokely Carmichael",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Kwame Ture"
+     ]
     },
     {
      "main": "Mary McLeod Bethune",
@@ -5521,7 +7309,10 @@
     },
     {
      "main": "Jesse Jackson",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Rev. Jesse Jackson"
+     ]
     },
     {
      "main": "Hiram Revels",
@@ -5541,7 +7332,10 @@
     },
     {
      "main": "Huey Newton",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Huey P. Newton"
+     ]
     }
    ],
    "decoys": [
@@ -5561,11 +7355,17 @@
     },
     {
      "main": "Stock market crash of 1929",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Crash of 1929"
+     ]
     },
     {
      "main": "Great Recession",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "2008 financial crisis"
+     ]
     },
     {
      "main": "Panic of 1837",
@@ -5593,15 +7393,24 @@
     },
     {
      "main": "Savings and loan crisis",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "S&L crisis"
+     ]
     },
     {
      "main": "Black Monday 1987",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Black Monday"
+     ]
     },
     {
      "main": "Dot-com bubble",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Dot-com crash"
+     ]
     },
     {
      "main": "Stagflation",
@@ -5609,7 +7418,11 @@
     },
     {
      "main": "1970s oil crisis",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Oil crisis",
+      "Oil embargo"
+     ]
     },
     {
      "main": "Panic of 1857",
@@ -5617,7 +7430,11 @@
     },
     {
      "main": "Subprime mortgage crisis",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Subprime crisis",
+      "Housing crisis"
+     ]
     },
     {
      "main": "Bank War aftermath",
@@ -5625,15 +7442,24 @@
     },
     {
      "main": "Crime of '73",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Crime of 1873"
+     ]
     },
     {
      "main": "Free silver debate",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Free silver"
+     ]
     },
     {
      "main": "COVID-19 recession",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "COVID recession"
+     ]
     }
    ],
    "decoys": [
@@ -5653,31 +7479,54 @@
     },
     {
      "main": "I have a dream",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "I Have a Dream speech"
+     ]
     },
     {
      "main": "Four score and seven years ago",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Gettysburg Address",
+      "Four score"
+     ]
     },
     {
      "main": "Ask not what your country can do for you",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Ask not"
+     ]
     },
     {
      "main": "The only thing we have to fear is fear itself",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Nothing to fear but fear itself"
+     ]
     },
     {
      "main": "A house divided against itself cannot stand",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "House Divided speech",
+      "A house divided"
+     ]
     },
     {
      "main": "Speak softly and carry a big stick",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Speak softly"
+     ]
     },
     {
      "main": "Tear down this wall",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Mr. Gorbachev, tear down this wall"
+     ]
     },
     {
      "main": "Remember the Alamo",
@@ -5693,7 +7542,10 @@
     },
     {
      "main": "Read my lips",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Read my lips: no new taxes"
+     ]
     },
     {
      "main": "Make the world safe for democracy",
@@ -5701,7 +7553,10 @@
     },
     {
      "main": "Day of infamy",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "A date which will live in infamy"
+     ]
     },
     {
      "main": "Ain't I a woman",
@@ -5713,7 +7568,10 @@
     },
     {
      "main": "Cross of gold",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Cross of Gold speech"
+     ]
     },
     {
      "main": "We shall overcome",
@@ -5725,7 +7583,10 @@
     },
     {
      "main": "Return to normalcy",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Normalcy"
+     ]
     }
    ],
    "decoys": [
