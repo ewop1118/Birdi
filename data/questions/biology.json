@@ -11,7 +11,10 @@
    "answers": [
     {
      "main": "Nucleus",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Cell nucleus"
+     ]
     },
     {
      "main": "Mitochondria",
@@ -23,18 +26,25 @@
     {
      "main": "Cell membrane",
      "aliases": [
-      "plasma membrane"
+      "plasma membrane",
+      "Cytoplasmic membrane",
+      "Phospholipid bilayer"
      ],
      "p": 0.1
     },
     {
      "main": "Cytoplasm",
-     "p": 0.089
+     "p": 0.089,
+     "aliases": [
+      "Cytosol"
+     ]
     },
     {
      "main": "Ribosome",
      "aliases": [
-      "ribosomes"
+      "ribosomes",
+      "Free ribosome",
+      "Bound ribosome"
      ],
      "p": 0.077
     },
@@ -56,7 +66,9 @@
       "rough er",
       "smooth er",
       "rough endoplasmic reticulum",
-      "smooth endoplasmic reticulum"
+      "smooth endoplasmic reticulum",
+      "RER",
+      "SER"
      ],
      "p": 0.034
     },
@@ -79,22 +91,30 @@
     {
      "main": "Vacuole",
      "aliases": [
-      "central vacuole"
+      "central vacuole",
+      "Large central vacuole"
      ],
      "p": 0.024
     },
     {
      "main": "Nucleolus",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Nucleoli"
+     ]
     },
     {
      "main": "Cytoskeleton",
-     "p": 0.019
+     "p": 0.019,
+     "aliases": [
+      "Cell skeleton"
+     ]
     },
     {
      "main": "Vesicle",
      "aliases": [
-      "vesicles"
+      "vesicles",
+      "Transport vesicle"
      ],
      "p": 0.017
     },
@@ -107,7 +127,11 @@
     },
     {
      "main": "Peroxisome",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Peroxisomes",
+      "Microbody"
+     ]
     },
     {
      "main": "Centriole",
@@ -118,7 +142,11 @@
     },
     {
      "main": "Centrosome",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Microtubule organizing center",
+      "MTOC"
+     ]
     },
     {
      "main": "Cilia",
@@ -169,7 +197,10 @@
     },
     {
      "main": "Plasmodesmata",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Plasmodesma"
+     ]
     },
     {
      "main": "Glyoxysome",
@@ -189,18 +220,26 @@
     },
     {
      "main": "Leucoplast",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "Leukoplast"
+     ]
     },
     {
      "main": "Thylakoid",
      "aliases": [
-      "thylakoids"
+      "thylakoids",
+      "Granum",
+      "Grana"
      ],
      "p": 0.00018
     },
     {
      "main": "Cristae",
-     "p": 0.00016
+     "p": 0.00016,
+     "aliases": [
+      "Crista"
+     ]
     },
     {
      "main": "Glycocalyx",
@@ -227,11 +266,17 @@
    "answers": [
     {
      "main": "Skull",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Cranium bones"
+     ]
     },
     {
      "main": "Femur",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Thigh bone"
+     ]
     },
     {
      "main": "Rib",
@@ -245,35 +290,50 @@
      "aliases": [
       "vertebra",
       "vertebrae",
-      "backbone"
+      "backbone",
+      "Spinal column",
+      "Vertebral column"
      ],
      "p": 0.089
     },
     {
      "main": "Pelvis",
      "aliases": [
-      "hip bone"
+      "hip bone",
+      "Pelvic bone",
+      "Pelvic girdle",
+      "Hip"
      ],
      "p": 0.076
     },
     {
      "main": "Jaw",
      "aliases": [
-      "jawbone"
+      "jawbone",
+      "Lower jaw"
      ],
      "p": 0.066
     },
     {
      "main": "Humerus",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Upper arm bone"
+     ]
     },
     {
      "main": "Tibia",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Shin bone"
+     ]
     },
     {
      "main": "Fibula",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Calf bone"
+     ]
     },
     {
      "main": "Radius",
@@ -313,7 +373,10 @@
     },
     {
      "main": "Mandible",
-     "p": 0.012
+     "p": 0.012,
+     "aliases": [
+      "Lower jawbone"
+     ]
     },
     {
      "main": "Cranium",
@@ -333,13 +396,19 @@
     {
      "main": "Phalanges",
      "aliases": [
-      "phalanx"
+      "phalanx",
+      "Finger bones",
+      "Toe bones"
      ],
      "p": 0.0074
     },
     {
      "main": "Maxilla",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Upper jaw",
+      "Upper jawbone"
+     ]
     },
     {
      "main": "Zygomatic",
@@ -373,15 +442,24 @@
     },
     {
      "main": "Sphenoid",
-     "p": 0.00073
+     "p": 0.00073,
+     "aliases": [
+      "Sphenoid bone"
+     ]
     },
     {
      "main": "Ethmoid",
-     "p": 0.00063
+     "p": 0.00063,
+     "aliases": [
+      "Ethmoid bone"
+     ]
     },
     {
      "main": "Hyoid",
-     "p": 0.00055
+     "p": 0.00055,
+     "aliases": [
+      "Hyoid bone"
+     ]
     },
     {
      "main": "Malleus",
@@ -407,47 +485,70 @@
     {
      "main": "Calcaneus",
      "aliases": [
-      "heel bone"
+      "heel bone",
+      "Heel"
      ],
      "p": 0.00031
     },
     {
      "main": "Talus",
-     "p": 0.00027
+     "p": 0.00027,
+     "aliases": [
+      "Ankle bone",
+      "Astragalus"
+     ]
     },
     {
      "main": "Navicular",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Navicular bone"
+     ]
     },
     {
      "main": "Cuboid",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "Cuboid bone"
+     ]
     },
     {
      "main": "Cuneiform",
-     "p": 0.00018
+     "p": 0.00018,
+     "aliases": [
+      "Cuneiforms",
+      "Cuneiform bones"
+     ]
     },
     {
      "main": "Metatarsal",
      "aliases": [
-      "metatarsals"
+      "metatarsals",
+      "Foot bones"
      ],
      "p": 0.00016
     },
     {
      "main": "Metacarpal",
      "aliases": [
-      "metacarpals"
+      "metacarpals",
+      "Hand bones"
      ],
      "p": 0.00014
     },
     {
      "main": "Scaphoid",
-     "p": 0.00012
+     "p": 0.00012,
+     "aliases": [
+      "Scaphoid bone"
+     ]
     },
     {
      "main": "Lunate",
-     "p": 0.0001
+     "p": 0.0001,
+     "aliases": [
+      "Lunate bone"
+     ]
     },
     {
      "main": "Triquetrum",
@@ -455,7 +556,10 @@
     },
     {
      "main": "Pisiform",
-     "p": 0.000078
+     "p": 0.000078,
+     "aliases": [
+      "Pisiform bone"
+     ]
     },
     {
      "main": "Trapezium",
@@ -467,15 +571,24 @@
     },
     {
      "main": "Capitate",
-     "p": 0.000051
+     "p": 0.000051,
+     "aliases": [
+      "Capitate bone"
+     ]
     },
     {
      "main": "Hamate",
-     "p": 0.000045
+     "p": 0.000045,
+     "aliases": [
+      "Hamate bone"
+     ]
     },
     {
      "main": "Ilium",
-     "p": 0.000039
+     "p": 0.000039,
+     "aliases": [
+      "Iliac bone"
+     ]
     },
     {
      "main": "Ischium",
@@ -483,19 +596,33 @@
     },
     {
      "main": "Pubis",
-     "p": 0.000029
+     "p": 0.000029,
+     "aliases": [
+      "Pubic bone"
+     ]
     },
     {
      "main": "Atlas",
-     "p": 0.000026
+     "p": 0.000026,
+     "aliases": [
+      "C1",
+      "Atlas vertebra"
+     ]
     },
     {
      "main": "Axis",
-     "p": 0.000022
+     "p": 0.000022,
+     "aliases": [
+      "C2",
+      "Axis vertebra"
+     ]
     },
     {
      "main": "Vomer",
-     "p": 0.000019
+     "p": 0.000019,
+     "aliases": [
+      "Vomer bone"
+     ]
     },
     {
      "main": "Lacrimal bone",
@@ -518,7 +645,10 @@
    "answers": [
     {
      "main": "Heart",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Cardiac organ"
+     ]
     },
     {
      "main": "Brain",
@@ -564,12 +694,17 @@
     },
     {
      "main": "Small intestine",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Small bowel"
+     ]
     },
     {
      "main": "Large intestine",
      "aliases": [
-      "colon"
+      "colon",
+      "Large bowel",
+      "Bowel"
      ],
      "p": 0.02
     },
@@ -582,7 +717,12 @@
     },
     {
      "main": "Esophagus",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Oesophagus",
+      "Gullet",
+      "Food pipe"
+     ]
     },
     {
      "main": "Appendix",
@@ -608,7 +748,10 @@
     },
     {
      "main": "Uterus",
-     "p": 0.0087
+     "p": 0.0087,
+     "aliases": [
+      "Womb"
+     ]
     },
     {
      "main": "Ovaries",
@@ -620,7 +763,9 @@
     {
      "main": "Testes",
      "aliases": [
-      "testicles"
+      "testicles",
+      "Testis",
+      "Testicle"
      ],
      "p": 0.0069
     },
@@ -631,7 +776,8 @@
     {
      "main": "Adrenal glands",
      "aliases": [
-      "adrenal gland"
+      "adrenal gland",
+      "Adrenals"
      ],
      "p": 0.0014
     },
@@ -651,7 +797,10 @@
     },
     {
      "main": "Hypothalamus",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Hypothalamus gland"
+     ]
     },
     {
      "main": "Larynx",
@@ -689,7 +838,10 @@
     },
     {
      "main": "Cecum",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Caecum"
+     ]
     },
     {
      "main": "Rectum",
@@ -697,7 +849,10 @@
     },
     {
      "main": "Prostate",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Prostate gland"
+     ]
     },
     {
      "main": "Parathyroid glands",
@@ -723,7 +878,10 @@
     },
     {
      "main": "Medulla oblongata",
-     "p": 0.00011
+     "p": 0.00011,
+     "aliases": [
+      "Medulla"
+     ]
     },
     {
      "main": "Ureter",
@@ -743,13 +901,17 @@
     {
      "main": "Lymph nodes",
      "aliases": [
-      "lymph node"
+      "lymph node",
+      "Lymph glands"
      ],
      "p": 0.000064
     },
     {
      "main": "Bone marrow",
-     "p": 0.000055
+     "p": 0.000055,
+     "aliases": [
+      "Marrow"
+     ]
     }
    ]
   },
@@ -769,7 +931,9 @@
      "main": "Carbohydrate",
      "aliases": [
       "carbohydrates",
-      "carbs"
+      "carbs",
+      "Sugars",
+      "Saccharides"
      ],
      "p": 0.13
     },
@@ -805,11 +969,19 @@
     },
     {
      "main": "Glucose",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Dextrose",
+      "Blood sugar"
+     ]
     },
     {
      "main": "Monosaccharide",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Monosaccharides",
+      "Simple sugar"
+     ]
     },
     {
      "main": "Nucleotide",
@@ -843,15 +1015,25 @@
     },
     {
      "main": "Triglyceride",
-     "p": 0.012
+     "p": 0.012,
+     "aliases": [
+      "Triglycerides",
+      "Triacylglycerol"
+     ]
     },
     {
      "main": "Phospholipid",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Phospholipids"
+     ]
     },
     {
      "main": "Steroid",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Steroids"
+     ]
     },
     {
      "main": "Chitin",
@@ -859,19 +1041,33 @@
     },
     {
      "main": "Disaccharide",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Disaccharides"
+     ]
     },
     {
      "main": "Polysaccharide",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Polysaccharides",
+      "Complex carbohydrate"
+     ]
     },
     {
      "main": "Polypeptide",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Polypeptides",
+      "Peptide"
+     ]
     },
     {
      "main": "Fructose",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Fruit sugar"
+     ]
     },
     {
      "main": "Galactose",
@@ -887,11 +1083,17 @@
     },
     {
      "main": "Sucrose",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Table sugar"
+     ]
     },
     {
      "main": "Lactose",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Milk sugar"
+     ]
     },
     {
      "main": "Maltose",
@@ -903,7 +1105,10 @@
     },
     {
      "main": "Wax",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Waxes"
+     ]
     }
    ],
    "decoys": [
@@ -921,7 +1126,10 @@
    "answers": [
     {
      "main": "Cohesion",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Cohesiveness"
+     ]
     },
     {
      "main": "Adhesion",
@@ -930,14 +1138,18 @@
     {
      "main": "Polarity",
      "aliases": [
-      "polar"
+      "polar",
+      "Polar molecule",
+      "Water is polar"
      ],
      "p": 0.15
     },
     {
      "main": "Universal solvent",
      "aliases": [
-      "solvent"
+      "solvent",
+      "Good solvent",
+      "Dissolves many substances"
      ],
      "p": 0.13
     },
@@ -948,13 +1160,18 @@
     {
      "main": "High specific heat",
      "aliases": [
-      "specific heat"
+      "specific heat",
+      "High heat capacity",
+      "Specific heat capacity"
      ],
      "p": 0.043
     },
     {
      "main": "Capillary action",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Capillarity"
+     ]
     },
     {
      "main": "Hydrogen bonding",
@@ -967,7 +1184,10 @@
      "main": "Ice floats",
      "aliases": [
       "less dense as a solid",
-      "density"
+      "density",
+      "Ice is less dense",
+      "Expansion upon freezing",
+      "Lower density of ice"
      ],
      "p": 0.03
     },
@@ -980,7 +1200,11 @@
     },
     {
      "main": "Evaporative cooling",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Cooling by evaporation",
+      "Sweating"
+     ]
     },
     {
      "main": "Hydrophilic interactions",
@@ -988,11 +1212,18 @@
     },
     {
      "main": "Hydration shell",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Hydration shells",
+      "Solvation"
+     ]
     },
     {
      "main": "Transparency",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Transparent"
+     ]
     },
     {
      "main": "Amphoteric",
@@ -1000,7 +1231,11 @@
     },
     {
      "main": "Thermal moderation",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Moderates temperature",
+      "Temperature moderation"
+     ]
     },
     {
      "main": "Neutral pH",
@@ -1020,7 +1255,10 @@
    "answers": [
     {
      "main": "Temperature",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Heat"
+     ]
     },
     {
      "main": "pH",
@@ -1029,7 +1267,8 @@
     {
      "main": "Substrate concentration",
      "aliases": [
-      "substrate"
+      "substrate",
+      "Substrate amount"
      ],
      "p": 0.13
     },
@@ -1040,41 +1279,51 @@
     {
      "main": "Inhibitor",
      "aliases": [
-      "inhibitors"
+      "inhibitors",
+      "Enzyme inhibitor"
      ],
      "p": 0.043
     },
     {
      "main": "Competitive inhibitor",
      "aliases": [
-      "competitive inhibition"
+      "competitive inhibition",
+      "Competitive"
      ],
      "p": 0.038
     },
     {
      "main": "Noncompetitive inhibitor",
      "aliases": [
-      "noncompetitive inhibition"
+      "noncompetitive inhibition",
+      "Allosteric inhibitor",
+      "Noncompetitive"
      ],
      "p": 0.034
     },
     {
      "main": "Cofactor",
      "aliases": [
-      "cofactors"
+      "cofactors",
+      "Metal ion"
      ],
      "p": 0.03
     },
     {
      "main": "Coenzyme",
      "aliases": [
-      "coenzymes"
+      "coenzymes",
+      "Vitamin"
      ],
      "p": 0.027
     },
     {
      "main": "Denaturation",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Denaturing",
+      "Denatured"
+     ]
     },
     {
      "main": "Amylase",
@@ -1086,18 +1335,27 @@
     },
     {
      "main": "Protease",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Proteases",
+      "Peptidase"
+     ]
     },
     {
      "main": "Allosteric regulation",
      "aliases": [
-      "allosteric"
+      "allosteric",
+      "Allosteric site",
+      "Allosteric activation"
      ],
      "p": 0.0022
     },
     {
      "main": "Feedback inhibition",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Negative feedback"
+     ]
     },
     {
      "main": "Activation energy",
@@ -1109,7 +1367,10 @@
     },
     {
      "main": "Salt concentration",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Salinity"
+     ]
     },
     {
      "main": "Helicase",
@@ -1121,11 +1382,17 @@
     },
     {
      "main": "Ligase",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "DNA ligase"
+     ]
     },
     {
      "main": "Kinase",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Protein kinase"
+     ]
     },
     {
      "main": "Catalase",
@@ -1145,11 +1412,17 @@
     },
     {
      "main": "Rubisco",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Ribulose bisphosphate carboxylase"
+     ]
     },
     {
      "main": "Induced fit",
-     "p": 0.00031
+     "p": 0.00031,
+     "aliases": [
+      "Induced fit model"
+     ]
     }
    ],
    "decoys": [
@@ -1174,7 +1447,9 @@
     {
      "main": "Phospholipid bilayer",
      "aliases": [
-      "lipid bilayer"
+      "lipid bilayer",
+      "Bilayer",
+      "Phospholipids"
      ],
      "p": 0.12
     },
@@ -1188,25 +1463,34 @@
     },
     {
      "main": "Facilitated diffusion",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Facilitated transport"
+     ]
     },
     {
      "main": "Channel protein",
      "aliases": [
-      "channel proteins"
+      "channel proteins",
+      "Channels"
      ],
      "p": 0.036
     },
     {
      "main": "Carrier protein",
      "aliases": [
-      "carrier proteins"
+      "carrier proteins",
+      "Transport protein",
+      "Transporter"
      ],
      "p": 0.032
     },
     {
      "main": "Endocytosis",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Endocytosis vesicles"
+     ]
     },
     {
      "main": "Exocytosis",
@@ -1215,7 +1499,10 @@
     {
      "main": "Sodium-potassium pump",
      "aliases": [
-      "sodium potassium pump"
+      "sodium potassium pump",
+      "Na+/K+ pump",
+      "Na-K pump",
+      "Na K ATPase"
      ],
      "p": 0.022
     },
@@ -1226,17 +1513,24 @@
     {
      "main": "Aquaporin",
      "aliases": [
-      "aquaporins"
+      "aquaporins",
+      "Water channel"
      ],
      "p": 0.002
     },
     {
      "main": "Phagocytosis",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Cell eating"
+     ]
     },
     {
      "main": "Pinocytosis",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Cell drinking"
+     ]
     },
     {
      "main": "Receptor-mediated endocytosis",
@@ -1258,7 +1552,10 @@
     },
     {
      "main": "Fluid mosaic model",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Fluid mosaic"
+     ]
     },
     {
      "main": "Proton pump",
@@ -1267,17 +1564,27 @@
     {
      "main": "Cotransport",
      "aliases": [
-      "symport"
+      "symport",
+      "Symporter",
+      "Antiport",
+      "Coupled transport"
      ],
      "p": 0.00066
     },
     {
      "main": "Integral protein",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Integral membrane protein",
+      "Transmembrane protein"
+     ]
     },
     {
      "main": "Peripheral protein",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Peripheral membrane protein"
+     ]
     },
     {
      "main": "Ion channel",
@@ -1288,7 +1595,11 @@
     },
     {
      "main": "Gated channel",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Voltage-gated channel",
+      "Ligand-gated channel"
+     ]
     }
    ],
    "decoys": [
@@ -1325,22 +1636,32 @@
     },
     {
      "main": "Concentration gradient",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Gradient"
+     ]
     },
     {
      "main": "Water potential",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Psi"
+     ]
     },
     {
      "main": "Turgor pressure",
      "aliases": [
-      "turgid"
+      "turgid",
+      "Turgor"
      ],
      "p": 0.034
     },
     {
      "main": "Plasmolysis",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Plasmolyzed"
+     ]
     },
     {
      "main": "Solute potential",
@@ -1352,24 +1673,39 @@
     },
     {
      "main": "Crenation",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Crenated"
+     ]
     },
     {
      "main": "Lysis",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Cytolysis",
+      "Bursting"
+     ]
     },
     {
      "main": "Flaccid",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Flaccidity"
+     ]
     },
     {
      "main": "Osmolarity",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Osmolality",
+      "Osmotic concentration"
+     ]
     },
     {
      "main": "Selectively permeable",
      "aliases": [
-      "semipermeable"
+      "semipermeable",
+      "Differentially permeable"
      ],
      "p": 0.0012
     },
@@ -1402,7 +1738,8 @@
      "main": "Krebs cycle",
      "aliases": [
       "citric acid cycle",
-      "TCA cycle"
+      "TCA cycle",
+      "Tricarboxylic acid cycle"
      ],
      "p": 0.13
     },
@@ -1428,7 +1765,9 @@
     {
      "main": "Electron transport chain",
      "aliases": [
-      "ETC"
+      "ETC",
+      "Electron transport",
+      "Electron transport system"
      ],
      "p": 0.036
     },
@@ -1441,16 +1780,23 @@
     },
     {
      "main": "NADH",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Nicotinamide adenine dinucleotide"
+     ]
     },
     {
      "main": "FADH2",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "FADH"
+     ]
     },
     {
      "main": "Acetyl CoA",
      "aliases": [
-      "acetyl-CoA"
+      "acetyl-CoA",
+      "Acetyl coenzyme A"
      ],
      "p": 0.023
     },
@@ -1479,29 +1825,43 @@
     },
     {
      "main": "Pyruvate oxidation",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Link reaction",
+      "Transition reaction",
+      "Pyruvate decarboxylation"
+     ]
     },
     {
      "main": "Lactic acid fermentation",
      "aliases": [
-      "lactate"
+      "lactate",
+      "Lactic acid"
      ],
      "p": 0.0012
     },
     {
      "main": "Alcohol fermentation",
      "aliases": [
-      "ethanol"
+      "ethanol",
+      "Ethanol fermentation",
+      "Alcoholic fermentation"
      ],
      "p": 0.001
     },
     {
      "main": "Citrate",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Citric acid"
+     ]
     },
     {
      "main": "Oxaloacetate",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Oxaloacetic acid"
+     ]
     },
     {
      "main": "NAD+",
@@ -1513,7 +1873,10 @@
     },
     {
      "main": "Proton gradient",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "H+ gradient"
+     ]
     },
     {
      "main": "Substrate-level phosphorylation",
@@ -1521,7 +1884,10 @@
     },
     {
      "main": "Matrix",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Mitochondrial matrix"
+     ]
     },
     {
      "main": "Intermembrane space",
@@ -1529,7 +1895,11 @@
     },
     {
      "main": "Ubiquinone",
-     "p": 0.0003
+     "p": 0.0003,
+     "aliases": [
+      "Coenzyme Q",
+      "CoQ"
+     ]
     }
    ],
    "decoys": [
@@ -1546,7 +1916,10 @@
    "answers": [
     {
      "main": "Chlorophyll",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Chlorophylls"
+     ]
     },
     {
      "main": "Chloroplast",
@@ -1558,7 +1931,9 @@
     {
      "main": "Sunlight",
      "aliases": [
-      "light"
+      "light",
+      "Light energy",
+      "Sun"
      ],
      "p": 0.1
     },
@@ -1583,12 +1958,18 @@
     },
     {
      "main": "Calvin cycle",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Light-independent reactions",
+      "Dark reactions",
+      "Calvin-Benson cycle"
+     ]
     },
     {
      "main": "Light-dependent reactions",
      "aliases": [
-      "light reactions"
+      "light reactions",
+      "Light dependent reaction"
      ],
      "p": 0.03
     },
@@ -1632,21 +2013,33 @@
     {
      "main": "G3P",
      "aliases": [
-      "glyceraldehyde 3-phosphate"
+      "glyceraldehyde 3-phosphate",
+      "PGAL"
      ],
      "p": 0.0015
     },
     {
      "main": "RuBP",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Ribulose bisphosphate"
+     ]
     },
     {
      "main": "Photosystem I",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "PSI",
+      "PS1"
+     ]
     },
     {
      "main": "Photosystem II",
-     "p": 0.00096
+     "p": 0.00096,
+     "aliases": [
+      "PSII",
+      "PS2"
+     ]
     },
     {
      "main": "Grana",
@@ -1669,7 +2062,11 @@
     },
     {
      "main": "Photolysis",
-     "p": 0.00048
+     "p": 0.00048,
+     "aliases": [
+      "Splitting of water",
+      "Water splitting"
+     ]
     },
     {
      "main": "C4 plants",
@@ -1691,7 +2088,10 @@
     },
     {
      "main": "Carbon fixation",
-     "p": 0.00028
+     "p": 0.00028,
+     "aliases": [
+      "CO2 fixation"
+     ]
     },
     {
      "main": "Plastocyanin",
@@ -1735,7 +2135,10 @@
     },
     {
      "main": "Cytokinesis",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Cell division"
+     ]
     },
     {
      "main": "Interphase",
@@ -1748,14 +2151,17 @@
     {
      "main": "Spindle fibers",
      "aliases": [
-      "spindle"
+      "spindle",
+      "Mitotic spindle",
+      "Spindle apparatus"
      ],
      "p": 0.028
     },
     {
      "main": "Sister chromatids",
      "aliases": [
-      "chromatids"
+      "chromatids",
+      "Sister chromatid"
      ],
      "p": 0.025
     },
@@ -1780,7 +2186,10 @@
     },
     {
      "main": "Cleavage furrow",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Furrow"
+     ]
     },
     {
      "main": "Cell plate",
@@ -1788,30 +2197,39 @@
     },
     {
      "main": "Metaphase plate",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Equatorial plate"
+     ]
     },
     {
      "main": "G1 phase",
      "aliases": [
-      "G1"
+      "G1",
+      "Gap 1"
      ],
      "p": 0.001
     },
     {
      "main": "S phase",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Synthesis phase"
+     ]
     },
     {
      "main": "G2 phase",
      "aliases": [
-      "G2"
+      "G2",
+      "Gap 2"
      ],
      "p": 0.00076
     },
     {
      "main": "G0 phase",
      "aliases": [
-      "G0"
+      "G0",
+      "Resting phase"
      ],
      "p": 0.00066
     },
@@ -1826,14 +2244,16 @@
     {
      "main": "Cyclin-dependent kinase",
      "aliases": [
-      "CDK"
+      "CDK",
+      "Cdks"
      ],
      "p": 0.00043
     },
     {
      "main": "Checkpoint",
      "aliases": [
-      "checkpoints"
+      "checkpoints",
+      "Cell cycle checkpoint"
      ],
      "p": 0.00038
     },
@@ -1860,18 +2280,27 @@
     {
      "main": "Gamete",
      "aliases": [
-      "gametes"
+      "gametes",
+      "Sex cell",
+      "Sex cells"
      ],
      "p": 0.15
     },
     {
      "main": "Sperm",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Sperm cell",
+      "Spermatozoa"
+     ]
     },
     {
      "main": "Egg",
      "aliases": [
-      "ovum"
+      "ovum",
+      "Egg cell",
+      "Ova",
+      "Oocyte"
      ],
      "p": 0.11
     },
@@ -1885,7 +2314,10 @@
     },
     {
      "main": "Fertilization",
-     "p": 0.072
+     "p": 0.072,
+     "aliases": [
+      "Fertilisation"
+     ]
     },
     {
      "main": "Crossing over",
@@ -1894,7 +2326,9 @@
     {
      "main": "Homologous chromosomes",
      "aliases": [
-      "homologs"
+      "homologs",
+      "Homologous pairs",
+      "Homologues"
      ],
      "p": 0.033
     },
@@ -1916,7 +2350,10 @@
     },
     {
      "main": "Tetrad",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Tetrads"
+     ]
     },
     {
      "main": "Synapsis",
@@ -1939,7 +2376,10 @@
     },
     {
      "main": "Recombination",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Genetic recombination"
+     ]
     },
     {
      "main": "Spermatogenesis",
@@ -1951,7 +2391,10 @@
     },
     {
      "main": "Polar body",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Polar bodies"
+     ]
     },
     {
      "main": "Random fertilization",
@@ -1971,7 +2414,10 @@
     },
     {
      "main": "Synaptonemal complex",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Synaptonemal"
+     ]
     }
    ],
    "decoys": [
@@ -2014,23 +2460,40 @@
     },
     {
      "main": "Punnett square",
-     "p": 0.057
+     "p": 0.057,
+     "aliases": [
+      "Punnet square"
+     ]
     },
     {
      "main": "Homozygous",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Homozygote",
+      "Purebred"
+     ]
     },
     {
      "main": "Heterozygous",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Heterozygote",
+      "Hybrid"
+     ]
     },
     {
      "main": "Monohybrid cross",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Monohybrid"
+     ]
     },
     {
      "main": "Dihybrid cross",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Dihybrid"
+     ]
     },
     {
      "main": "Test cross",
@@ -2038,11 +2501,17 @@
     },
     {
      "main": "Law of segregation",
-     "p": 0.019
+     "p": 0.019,
+     "aliases": [
+      "Segregation"
+     ]
     },
     {
      "main": "Law of independent assortment",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Independent assortment"
+     ]
     },
     {
      "main": "Carrier",
@@ -2050,7 +2519,10 @@
     },
     {
      "main": "Incomplete dominance",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Blending"
+     ]
     },
     {
      "main": "Codominance",
@@ -2078,25 +2550,32 @@
     {
      "main": "Sex-linked",
      "aliases": [
-      "X-linked"
+      "X-linked",
+      "Sex linked inheritance",
+      "X-linked inheritance"
      ],
      "p": 0.00073
     },
     {
      "main": "Linkage",
      "aliases": [
-      "linked genes"
+      "linked genes",
+      "Gene linkage"
      ],
      "p": 0.00064
     },
     {
      "main": "Pedigree",
-     "p": 0.00055
+     "p": 0.00055,
+     "aliases": [
+      "Pedigree chart"
+     ]
     },
     {
      "main": "Chi-square test",
      "aliases": [
-      "chi square"
+      "chi square",
+      "Chi square analysis"
      ],
      "p": 0.00048
     },
@@ -2106,7 +2585,11 @@
     },
     {
      "main": "Recombination frequency",
-     "p": 0.00036
+     "p": 0.00036,
+     "aliases": [
+      "Map units",
+      "Linkage map"
+     ]
     },
     {
      "main": "Hemizygous",
@@ -2127,11 +2610,18 @@
    "answers": [
     {
      "main": "Down syndrome",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Trisomy 21",
+      "Down's syndrome"
+     ]
     },
     {
      "main": "Cystic fibrosis",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "CF"
+     ]
     },
     {
      "main": "Sickle cell anemia",
@@ -2143,19 +2633,27 @@
     },
     {
      "main": "Hemophilia",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Haemophilia"
+     ]
     },
     {
      "main": "Huntington's disease",
      "aliases": [
-      "Huntington disease"
+      "Huntington disease",
+      "Huntington's",
+      "Huntington's chorea",
+      "HD"
      ],
      "p": 0.045
     },
     {
      "main": "Color blindness",
      "aliases": [
-      "colorblindness"
+      "colorblindness",
+      "Red-green color blindness",
+      "Colour blindness"
      ],
      "p": 0.04
     },
@@ -2175,30 +2673,50 @@
     },
     {
      "main": "Turner syndrome",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Turner's syndrome",
+      "XO"
+     ]
     },
     {
      "main": "Klinefelter syndrome",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Klinefelter's syndrome",
+      "XXY"
+     ]
     },
     {
      "main": "Duchenne muscular dystrophy",
      "aliases": [
-      "muscular dystrophy"
+      "muscular dystrophy",
+      "DMD",
+      "Duchenne"
      ],
      "p": 0.022
     },
     {
      "main": "Fragile X syndrome",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Fragile X"
+     ]
     },
     {
      "main": "Marfan syndrome",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Marfan's syndrome",
+      "Marfan"
+     ]
     },
     {
      "main": "Achondroplasia",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Dwarfism"
+     ]
     },
     {
      "main": "Edwards syndrome",
@@ -2216,7 +2734,10 @@
     },
     {
      "main": "Cri du chat",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Cri-du-chat syndrome"
+     ]
     },
     {
      "main": "Albinism",
@@ -2224,7 +2745,10 @@
     },
     {
      "main": "Thalassemia",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Thalassaemia"
+     ]
     },
     {
      "main": "Progeria",
@@ -2232,7 +2756,10 @@
     },
     {
      "main": "Neurofibromatosis",
-     "p": 0.00064
+     "p": 0.00064,
+     "aliases": [
+      "NF1"
+     ]
     },
     {
      "main": "Polydactyly",
@@ -2277,7 +2804,10 @@
     },
     {
      "main": "Double helix",
-     "p": 0.065
+     "p": 0.065,
+     "aliases": [
+      "Helix"
+     ]
     },
     {
      "main": "Nucleotide",
@@ -2417,7 +2947,10 @@
     },
     {
      "main": "snRNA",
-     "p": 0.00031
+     "p": 0.00031,
+     "aliases": [
+      "Small nuclear RNA"
+     ]
     },
     {
      "main": "Histone",
@@ -2432,7 +2965,10 @@
     },
     {
      "main": "Nucleosome",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "Nucleosomes"
+     ]
     }
    ],
    "decoys": [
@@ -2480,7 +3016,8 @@
     {
      "main": "Okazaki fragments",
      "aliases": [
-      "Okazaki fragment"
+      "Okazaki fragment",
+      "Okazaki"
      ],
      "p": 0.033
     },
@@ -2494,35 +3031,51 @@
     {
      "main": "Semiconservative replication",
      "aliases": [
-      "semiconservative"
+      "semiconservative",
+      "Semiconservative model"
      ],
      "p": 0.026
     },
     {
      "main": "Origin of replication",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Origin",
+      "Ori"
+     ]
     },
     {
      "main": "Topoisomerase",
      "aliases": [
-      "gyrase"
+      "gyrase",
+      "DNA gyrase"
      ],
      "p": 0.0021
     },
     {
      "main": "Single-strand binding protein",
      "aliases": [
-      "SSB"
+      "SSB",
+      "SSB proteins",
+      "Single-stranded binding protein"
      ],
      "p": 0.0018
     },
     {
      "main": "DNA polymerase III",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "DNA pol III",
+      "Pol III"
+     ]
     },
     {
      "main": "DNA polymerase I",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "DNA pol I",
+      "Pol I"
+     ]
     },
     {
      "main": "Telomerase",
@@ -2534,11 +3087,17 @@
     },
     {
      "main": "Replication bubble",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Replication bubbles"
+     ]
     },
     {
      "main": "Sliding clamp",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Clamp"
+     ]
     },
     {
      "main": "Mismatch repair",
@@ -2571,7 +3130,10 @@
     },
     {
      "main": "mRNA",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Messenger RNA"
+     ]
     },
     {
      "main": "Ribosome",
@@ -2587,7 +3149,10 @@
     },
     {
      "main": "RNA polymerase",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "RNA pol"
+     ]
     },
     {
      "main": "Anticodon",
@@ -2595,7 +3160,10 @@
     },
     {
      "main": "tRNA",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Transfer RNA"
+     ]
     },
     {
      "main": "Promoter",
@@ -2604,13 +3172,18 @@
     {
      "main": "Start codon",
      "aliases": [
-      "AUG"
+      "AUG",
+      "AUG codon"
      ],
      "p": 0.023
     },
     {
      "main": "Stop codon",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Termination codon",
+      "Nonsense codon"
+     ]
     },
     {
      "main": "Polypeptide",
@@ -2618,7 +3191,10 @@
     },
     {
      "main": "Peptide bond",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Peptide bonds"
+     ]
     },
     {
      "main": "TATA box",
@@ -2634,7 +3210,8 @@
     {
      "main": "5' cap",
      "aliases": [
-      "five prime cap"
+      "five prime cap",
+      "Cap"
      ],
      "p": 0.0014
     },
@@ -2687,7 +3264,10 @@
     },
     {
      "main": "Release factor",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Release factors"
+     ]
     },
     {
      "main": "Operon",
@@ -2719,7 +3299,10 @@
     },
     {
      "main": "Repressor",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Repressor protein"
+     ]
     },
     {
      "main": "Gene expression",
@@ -2731,11 +3314,18 @@
     },
     {
      "main": "Lac operon",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Lac"
+     ]
     },
     {
      "main": "Trp operon",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Trp",
+      "Tryptophan operon"
+     ]
     },
     {
      "main": "Inducer",
@@ -2743,11 +3333,17 @@
     },
     {
      "main": "Activator",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Activator protein"
+     ]
     },
     {
      "main": "Regulatory gene",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Regulator gene"
+     ]
     },
     {
      "main": "Transcription factor",
@@ -2774,7 +3370,10 @@
     },
     {
      "main": "cAMP",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Cyclic AMP"
+     ]
     },
     {
      "main": "Enhancer",
@@ -2815,7 +3414,10 @@
     },
     {
      "main": "Structural genes",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Structural gene"
+     ]
     },
     {
      "main": "Allolactose",
@@ -2835,11 +3437,17 @@
    "answers": [
     {
      "main": "Point mutation",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Point mutations"
+     ]
     },
     {
      "main": "Substitution",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Base substitution"
+     ]
     },
     {
      "main": "Insertion",
@@ -2923,22 +3531,32 @@
     },
     {
      "main": "Chromosomal mutation",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Chromosomal mutations"
+     ]
     },
     {
      "main": "Trinucleotide repeat expansion",
      "aliases": [
-      "repeat expansion"
+      "repeat expansion",
+      "Trinucleotide repeat"
      ],
      "p": 0.00064
     },
     {
      "main": "Loss of function",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Loss-of-function mutation"
+     ]
     },
     {
      "main": "Gain of function",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Gain-of-function mutation"
+     ]
     }
    ],
    "decoys": [
@@ -2966,7 +3584,8 @@
     {
      "main": "CRISPR",
      "aliases": [
-      "CRISPR-Cas9"
+      "CRISPR-Cas9",
+      "Gene editing"
      ],
      "p": 0.11
     },
@@ -2983,12 +3602,16 @@
     },
     {
      "main": "Genetic engineering",
-     "p": 0.072
+     "p": 0.072,
+     "aliases": [
+      "Genetic modification"
+     ]
     },
     {
      "main": "Restriction enzyme",
      "aliases": [
-      "restriction enzymes"
+      "restriction enzymes",
+      "Restriction endonuclease"
      ],
      "p": 0.037
     },
@@ -3001,7 +3624,10 @@
     },
     {
      "main": "Recombinant DNA",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "rDNA"
+     ]
     },
     {
      "main": "Transformation",
@@ -3009,7 +3635,10 @@
     },
     {
      "main": "DNA fingerprinting",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "DNA profiling"
+     ]
     },
     {
      "main": "Gene therapy",
@@ -3017,7 +3646,10 @@
     },
     {
      "main": "GMO",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Genetically modified organism"
+     ]
     },
     {
      "main": "Bacterial transformation",
@@ -3037,11 +3669,17 @@
     },
     {
      "main": "ELISA",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Enzyme-linked immunosorbent assay"
+     ]
     },
     {
      "main": "Microarray",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "DNA microarray"
+     ]
     },
     {
      "main": "Sanger sequencing",
@@ -3053,15 +3691,24 @@
     },
     {
      "main": "Vector",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Cloning vector"
+     ]
     },
     {
      "main": "Taq polymerase",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Taq"
+     ]
     },
     {
      "main": "Stem cells",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Stem cell research"
+     ]
     },
     {
      "main": "Knockout mouse",
@@ -3083,7 +3730,10 @@
     },
     {
      "main": "Marker gene",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Selectable marker"
+     ]
     }
    ],
    "decoys": [
@@ -3111,13 +3761,19 @@
     {
      "main": "DNA comparison",
      "aliases": [
-      "DNA"
+      "DNA",
+      "Molecular evidence",
+      "DNA evidence",
+      "Molecular homology"
      ],
      "p": 0.14
     },
     {
      "main": "Homologous structures",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Homology"
+     ]
     },
     {
      "main": "Comparative anatomy",
@@ -3126,14 +3782,16 @@
     {
      "main": "Vestigial structures",
      "aliases": [
-      "vestigial"
+      "vestigial",
+      "Vestigial organs"
      ],
      "p": 0.04
     },
     {
      "main": "Embryology",
      "aliases": [
-      "comparative embryology"
+      "comparative embryology",
+      "Embryonic development"
      ],
      "p": 0.036
     },
@@ -3143,7 +3801,10 @@
     },
     {
      "main": "Analogous structures",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Analogy"
+     ]
     },
     {
      "main": "Molecular biology",
@@ -3151,18 +3812,26 @@
     },
     {
      "main": "Direct observation",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Observed evolution"
+     ]
     },
     {
      "main": "Transitional fossil",
      "aliases": [
-      "transitional fossils"
+      "transitional fossils",
+      "Missing link"
      ],
      "p": 0.0023
     },
     {
      "main": "Radiometric dating",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Radioactive dating",
+      "Carbon dating"
+     ]
     },
     {
      "main": "Endosymbiosis",
@@ -3181,7 +3850,10 @@
     },
     {
      "main": "Antibiotic resistance",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Antibiotic-resistant bacteria"
+     ]
     },
     {
      "main": "Pesticide resistance",
@@ -3193,7 +3865,10 @@
     },
     {
      "main": "Universal genetic code",
-     "p": 0.00074
+     "p": 0.00074,
+     "aliases": [
+      "Genetic code"
+     ]
     },
     {
      "main": "Ring species",
@@ -3201,7 +3876,10 @@
     },
     {
      "main": "Phylogenetic tree",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Cladogram"
+     ]
     }
    ],
    "decoys": [
@@ -3217,7 +3895,10 @@
    "answers": [
     {
      "main": "Natural selection",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Survival of the fittest"
+     ]
     },
     {
      "main": "Mutation",
@@ -3225,7 +3906,10 @@
     },
     {
      "main": "Genetic drift",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Drift"
+     ]
     },
     {
      "main": "Gene flow",
@@ -3256,11 +3940,18 @@
     },
     {
      "main": "Bottleneck effect",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Bottleneck",
+      "Population bottleneck"
+     ]
     },
     {
      "main": "Founder effect",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Founder"
+     ]
     },
     {
      "main": "Nonrandom mating",
@@ -3272,7 +3963,10 @@
     },
     {
      "main": "Heterozygote advantage",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Heterozygous advantage"
+     ]
     },
     {
      "main": "Frequency-dependent selection",
@@ -3301,13 +3995,17 @@
     {
      "main": "Hardy-Weinberg equilibrium",
      "aliases": [
-      "Hardy-Weinberg"
+      "Hardy-Weinberg",
+      "HWE"
      ],
      "p": 0.00064
     },
     {
      "main": "Inbreeding",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Inbreeding depression"
+     ]
     }
    ],
    "decoys": [
@@ -3327,7 +4025,11 @@
     },
     {
      "main": "Geographic isolation",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Physical isolation",
+      "Geographical barrier"
+     ]
     },
     {
      "main": "Reproductive isolation",
@@ -3349,15 +4051,25 @@
     },
     {
      "main": "Behavioral isolation",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Behavioural isolation",
+      "Sexual isolation"
+     ]
     },
     {
      "main": "Temporal isolation",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Time isolation"
+     ]
     },
     {
      "main": "Habitat isolation",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Ecological isolation"
+     ]
     },
     {
      "main": "Mechanical isolation",
@@ -3365,7 +4077,10 @@
     },
     {
      "main": "Gametic isolation",
-     "p": 0.0027
+     "p": 0.0027,
+     "aliases": [
+      "Gamete isolation"
+     ]
     },
     {
      "main": "Hybrid sterility",
@@ -3386,28 +4101,39 @@
     {
      "main": "Prezygotic barrier",
      "aliases": [
-      "prezygotic"
+      "prezygotic",
+      "Prezygotic isolation"
      ],
      "p": 0.0013
     },
     {
      "main": "Postzygotic barrier",
      "aliases": [
-      "postzygotic"
+      "postzygotic",
+      "Postzygotic isolation"
      ],
      "p": 0.0012
     },
     {
      "main": "Parapatric speciation",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Parapatric"
+     ]
     },
     {
      "main": "Peripatric speciation",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Peripatric"
+     ]
     },
     {
      "main": "Punctuated equilibrium",
-     "p": 0.00077
+     "p": 0.00077,
+     "aliases": [
+      "Punctuated equilibria"
+     ]
     },
     {
      "main": "Gradualism",
@@ -3454,7 +4180,8 @@
      "main": "Watson and Crick",
      "aliases": [
       "James Watson",
-      "Watson"
+      "Watson",
+      "James Watson and Francis Crick"
      ],
      "p": 0.12
     },
@@ -3482,7 +4209,9 @@
     {
      "main": "Carl Linnaeus",
      "aliases": [
-      "Linnaeus"
+      "Linnaeus",
+      "Carl von Linne",
+      "Linne"
      ],
      "p": 0.031
     },
@@ -3496,7 +4225,8 @@
     {
      "main": "Antonie van Leeuwenhoek",
      "aliases": [
-      "Leeuwenhoek"
+      "Leeuwenhoek",
+      "Anton van Leeuwenhoek"
      ],
      "p": 0.025
     },
@@ -3566,13 +4296,20 @@
     {
      "main": "Hershey and Chase",
      "aliases": [
-      "Alfred Hershey"
+      "Alfred Hershey",
+      "Martha Chase",
+      "Hershey-Chase"
      ],
      "p": 0.00083
     },
     {
      "main": "Meselson and Stahl",
-     "p": 0.00072
+     "p": 0.00072,
+     "aliases": [
+      "Matthew Meselson",
+      "Franklin Stahl",
+      "Meselson"
+     ]
     },
     {
      "main": "Frederick Griffith",
@@ -3709,40 +4446,57 @@
     {
      "main": "Animalia",
      "aliases": [
-      "animals"
+      "animals",
+      "Animal kingdom",
+      "Animal"
      ],
      "p": 0.21
     },
     {
      "main": "Plantae",
      "aliases": [
-      "plants"
+      "plants",
+      "Plant kingdom",
+      "Plant"
      ],
      "p": 0.18
     },
     {
      "main": "Fungi",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Fungus",
+      "Fungus kingdom"
+     ]
     },
     {
      "main": "Bacteria",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Eubacteria domain"
+     ]
     },
     {
      "main": "Protista",
      "aliases": [
-      "protists"
+      "protists",
+      "Protist kingdom"
      ],
      "p": 0.05
     },
     {
      "main": "Archaea",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Archaebacteria domain"
+     ]
     },
     {
      "main": "Eukarya",
      "aliases": [
-      "eukaryotes"
+      "eukaryotes",
+      "Eukaryota",
+      "Eukaryote"
      ],
      "p": 0.039
     },
@@ -3800,14 +4554,16 @@
     {
      "main": "Chordata",
      "aliases": [
-      "chordates"
+      "chordates",
+      "Chordate"
      ],
      "p": 0.23
     },
     {
      "main": "Arthropoda",
      "aliases": [
-      "arthropods"
+      "arthropods",
+      "Arthropod"
      ],
      "p": 0.19
     },
@@ -3815,49 +4571,59 @@
      "main": "Mollusca",
      "aliases": [
       "mollusks",
-      "molluscs"
+      "molluscs",
+      "Mollusk",
+      "Mollusc"
      ],
      "p": 0.17
     },
     {
      "main": "Annelida",
      "aliases": [
-      "annelids"
+      "annelids",
+      "Segmented worms"
      ],
      "p": 0.054
     },
     {
      "main": "Cnidaria",
      "aliases": [
-      "cnidarians"
+      "cnidarians",
+      "Jellyfish",
+      "Coelenterata"
      ],
      "p": 0.048
     },
     {
      "main": "Porifera",
      "aliases": [
-      "sponges"
+      "sponges",
+      "Sponge"
      ],
      "p": 0.043
     },
     {
      "main": "Echinodermata",
      "aliases": [
-      "echinoderms"
+      "echinoderms",
+      "Echinoderm"
      ],
      "p": 0.038
     },
     {
      "main": "Platyhelminthes",
      "aliases": [
-      "flatworms"
+      "flatworms",
+      "Flatworm"
      ],
      "p": 0.034
     },
     {
      "main": "Nematoda",
      "aliases": [
-      "roundworms"
+      "roundworms",
+      "Roundworm",
+      "Nematodes"
      ],
      "p": 0.03
     },
@@ -3871,7 +4637,8 @@
     {
      "main": "Tardigrada",
      "aliases": [
-      "tardigrades"
+      "tardigrades",
+      "Water bears"
      ],
      "p": 0.0024
     },
@@ -3935,53 +4702,65 @@
     {
      "main": "Mammals",
      "aliases": [
-      "mammalia"
+      "mammalia",
+      "Mammal"
      ],
      "p": 0.16
     },
     {
      "main": "Birds",
      "aliases": [
-      "aves"
+      "aves",
+      "Bird"
      ],
      "p": 0.13
     },
     {
      "main": "Reptiles",
      "aliases": [
-      "reptilia"
+      "reptilia",
+      "Reptile"
      ],
      "p": 0.12
     },
     {
      "main": "Amphibians",
      "aliases": [
-      "amphibia"
+      "amphibia",
+      "Amphibian"
      ],
      "p": 0.1
     },
     {
      "main": "Fish",
-     "p": 0.086
+     "p": 0.086,
+     "aliases": [
+      "Fishes",
+      "Pisces"
+     ]
     },
     {
      "main": "Insects",
      "aliases": [
-      "insecta"
+      "insecta",
+      "Insect"
      ],
      "p": 0.074
     },
     {
      "main": "Arachnids",
      "aliases": [
-      "arachnida"
+      "arachnida",
+      "Arachnid",
+      "Spiders"
      ],
      "p": 0.038
     },
     {
      "main": "Crustaceans",
      "aliases": [
-      "crustacea"
+      "crustacea",
+      "Crustacean"
      ],
      "p": 0.033
     },
@@ -4117,15 +4896,24 @@
     },
     {
      "main": "Stamen",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Stamens"
+     ]
     },
     {
      "main": "Pistil",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Pistils"
+     ]
     },
     {
      "main": "Anther",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Anthers"
+     ]
     },
     {
      "main": "Filament",
@@ -4141,7 +4929,10 @@
     },
     {
      "main": "Ovary",
-     "p": 0.019
+     "p": 0.019,
+     "aliases": [
+      "Ovaries"
+     ]
     },
     {
      "main": "Sepal",
@@ -4152,15 +4943,24 @@
     },
     {
      "main": "Ovule",
-     "p": 0.015
+     "p": 0.015,
+     "aliases": [
+      "Ovules"
+     ]
     },
     {
      "main": "Pollination",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Pollinators"
+     ]
     },
     {
      "main": "Carpel",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Carpels"
+     ]
     },
     {
      "main": "Receptacle",
@@ -4177,7 +4977,8 @@
     {
      "main": "Cotyledon",
      "aliases": [
-      "cotyledons"
+      "cotyledons",
+      "Seed leaf"
      ],
      "p": 0.0011
     },
@@ -4195,23 +4996,40 @@
     },
     {
      "main": "Gametophyte",
-     "p": 0.00062
+     "p": 0.00062,
+     "aliases": [
+      "Gametophytes"
+     ]
     },
     {
      "main": "Sporophyte",
-     "p": 0.00054
+     "p": 0.00054,
+     "aliases": [
+      "Sporophytes"
+     ]
     },
     {
      "main": "Embryo sac",
-     "p": 0.00047
+     "p": 0.00047,
+     "aliases": [
+      "Female gametophyte"
+     ]
     },
     {
      "main": "Nectary",
-     "p": 0.00041
+     "p": 0.00041,
+     "aliases": [
+      "Nectaries",
+      "Nectar"
+     ]
     },
     {
      "main": "Integument",
-     "p": 0.00036
+     "p": 0.00036,
+     "aliases": [
+      "Integuments",
+      "Seed coat"
+     ]
     }
    ],
    "decoys": [
@@ -4271,12 +5089,18 @@
     },
     {
      "main": "Auxin",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Auxins",
+      "IAA"
+     ]
     },
     {
      "main": "Gibberellin",
      "aliases": [
-      "gibberellins"
+      "gibberellins",
+      "Gibberellic acid",
+      "GA"
      ],
      "p": 0.025
     },
@@ -4289,11 +5113,18 @@
     },
     {
      "main": "Meristem",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Meristems"
+     ]
     },
     {
      "main": "Cambium",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Vascular cambium",
+      "Cork cambium"
+     ]
     },
     {
      "main": "Cytokinin",
@@ -4305,7 +5136,8 @@
     {
      "main": "Abscisic acid",
      "aliases": [
-      "ABA"
+      "ABA",
+      "Abscisic"
      ],
      "p": 0.0017
     },
@@ -4319,11 +5151,17 @@
     },
     {
      "main": "Palisade mesophyll",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Palisade layer"
+     ]
     },
     {
      "main": "Spongy mesophyll",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Spongy layer"
+     ]
     },
     {
      "main": "Epidermis",
@@ -4338,19 +5176,33 @@
     },
     {
      "main": "Vessel element",
-     "p": 0.00065
+     "p": 0.00065,
+     "aliases": [
+      "Vessel elements",
+      "Vessels"
+     ]
     },
     {
      "main": "Sieve tube",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Sieve tube element",
+      "Sieve tube member"
+     ]
     },
     {
      "main": "Companion cell",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Companion cells"
+     ]
     },
     {
      "main": "Casparian strip",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Casparian band"
+     ]
     },
     {
      "main": "Endodermis",
@@ -4362,11 +5214,17 @@
     },
     {
      "main": "Lenticel",
-     "p": 0.00028
+     "p": 0.00028,
+     "aliases": [
+      "Lenticels"
+     ]
     },
     {
      "main": "Apical meristem",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Apical meristems"
+     ]
     }
    ],
    "decoys": [
@@ -4430,7 +5288,9 @@
     {
      "main": "Nastic movement",
      "aliases": [
-      "nastic"
+      "nastic",
+      "Nastic movements",
+      "Nastic response"
      ],
      "p": 0.0018
     },
@@ -4444,7 +5304,11 @@
     },
     {
      "main": "Abscission",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Leaf drop",
+      "Leaf fall"
+     ]
     },
     {
      "main": "Senescence",
@@ -4452,15 +5316,24 @@
     },
     {
      "main": "Circadian rhythm",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Biological clock"
+     ]
     },
     {
      "main": "Heliotropism",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Solar tracking"
+     ]
     },
     {
      "main": "Thigmonasty",
-     "p": 0.0007
+     "p": 0.0007,
+     "aliases": [
+      "Seismonasty"
+     ]
     }
    ],
    "decoys": [
@@ -4480,22 +5353,33 @@
     },
     {
      "main": "Small intestine",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Small bowel"
+     ]
     },
     {
      "main": "Large intestine",
      "aliases": [
-      "colon"
+      "colon",
+      "Large bowel"
      ],
      "p": 0.11
     },
     {
      "main": "Esophagus",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Oesophagus",
+      "Gullet"
+     ]
     },
     {
      "main": "Mouth",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "Oral cavity"
+     ]
     },
     {
      "main": "Liver",
@@ -4519,11 +5403,17 @@
     },
     {
      "main": "Saliva",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Spit"
+     ]
     },
     {
      "main": "Bile",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Gall"
+     ]
     },
     {
      "main": "Amylase",
@@ -4536,7 +5426,8 @@
     {
      "main": "Villi",
      "aliases": [
-      "villus"
+      "villus",
+      "Intestinal villi"
      ],
      "p": 0.014
     },
@@ -4550,7 +5441,10 @@
     },
     {
      "main": "Cecum",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Caecum"
+     ]
     },
     {
      "main": "Appendix",
@@ -4558,7 +5452,10 @@
     },
     {
      "main": "Pyloric sphincter",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Pylorus"
+     ]
     },
     {
      "main": "Epiglottis",
@@ -4582,12 +5479,18 @@
     },
     {
      "main": "Microvilli",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Microvillus",
+      "Brush border"
+     ]
     },
     {
      "main": "Hydrochloric acid",
      "aliases": [
-      "HCl"
+      "HCl",
+      "Stomach acid",
+      "Gastric acid"
      ],
      "p": 0.00038
     },
@@ -4597,7 +5500,10 @@
     },
     {
      "main": "Salivary glands",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Salivary gland"
+     ]
     },
     {
      "main": "Bolus",
@@ -4652,7 +5558,8 @@
     {
      "main": "Atrium",
      "aliases": [
-      "atria"
+      "atria",
+      "Auricle"
      ],
      "p": 0.035
     },
@@ -4673,15 +5580,25 @@
     },
     {
      "main": "Vena cava",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Superior vena cava",
+      "Inferior vena cava"
+     ]
     },
     {
      "main": "Pulmonary artery",
-     "p": 0.019
+     "p": 0.019,
+     "aliases": [
+      "Pulmonary arteries"
+     ]
     },
     {
      "main": "Pulmonary vein",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Pulmonary veins"
+     ]
     },
     {
      "main": "Valve",
@@ -4693,45 +5610,69 @@
     {
      "main": "Red blood cells",
      "aliases": [
-      "red blood cell"
+      "red blood cell",
+      "RBC",
+      "Erythrocytes"
      ],
      "p": 0.014
     },
     {
      "main": "White blood cells",
-     "p": 0.012
+     "p": 0.012,
+     "aliases": [
+      "WBC",
+      "Leukocytes"
+     ]
     },
     {
      "main": "Platelets",
-     "p": 0.011
+     "p": 0.011,
+     "aliases": [
+      "Thrombocytes"
+     ]
     },
     {
      "main": "Mitral valve",
      "aliases": [
-      "bicuspid valve"
+      "bicuspid valve",
+      "Bicuspid"
      ],
      "p": 0.0017
     },
     {
      "main": "Tricuspid valve",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Tricuspid"
+     ]
     },
     {
      "main": "Aortic valve",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Aortic semilunar valve"
+     ]
     },
     {
      "main": "Pulmonary valve",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Pulmonary semilunar valve",
+      "Pulmonic valve"
+     ]
     },
     {
      "main": "Septum",
-     "p": 0.00099
+     "p": 0.00099,
+     "aliases": [
+      "Interventricular septum"
+     ]
     },
     {
      "main": "SA node",
      "aliases": [
-      "sinoatrial node"
+      "sinoatrial node",
+      "Pacemaker"
      ],
      "p": 0.00086
     },
@@ -4744,15 +5685,25 @@
     },
     {
      "main": "Bundle of His",
-     "p": 0.00065
+     "p": 0.00065,
+     "aliases": [
+      "His bundle",
+      "AV bundle"
+     ]
     },
     {
      "main": "Purkinje fibers",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Purkinje fibres"
+     ]
     },
     {
      "main": "Coronary artery",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Coronary arteries"
+     ]
     },
     {
      "main": "Plasma",
@@ -4764,15 +5715,24 @@
     },
     {
      "main": "Carotid artery",
-     "p": 0.00032
+     "p": 0.00032,
+     "aliases": [
+      "Carotid"
+     ]
     },
     {
      "main": "Jugular vein",
-     "p": 0.00028
+     "p": 0.00028,
+     "aliases": [
+      "Jugular"
+     ]
     },
     {
      "main": "Chordae tendineae",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Heart strings"
+     ]
     }
    ],
    "decoys": [
@@ -4835,15 +5795,24 @@
     },
     {
      "main": "Larynx",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Voice box"
+     ]
     },
     {
      "main": "Pharynx",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Throat"
+     ]
     },
     {
      "main": "Nasal cavity",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Nasal passages"
+     ]
     },
     {
      "main": "Epiglottis",
@@ -4852,13 +5821,18 @@
     {
      "main": "Pleura",
      "aliases": [
-      "pleural membrane"
+      "pleural membrane",
+      "Pleural cavity"
      ],
      "p": 0.0018
     },
     {
      "main": "Intercostal muscles",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Intercostals",
+      "Rib muscles"
+     ]
     },
     {
      "main": "Cilia",
@@ -4870,11 +5844,18 @@
     },
     {
      "main": "Sinuses",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Sinus",
+      "Paranasal sinuses"
+     ]
     },
     {
      "main": "Vocal cords",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Vocal folds"
+     ]
     },
     {
      "main": "Medulla oblongata",
@@ -4882,7 +5863,11 @@
     },
     {
      "main": "Turbinates",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Nasal conchae",
+      "Conchae"
+     ]
     },
     {
      "main": "Hilum",
@@ -4910,7 +5895,10 @@
     },
     {
      "main": "Spinal cord",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Spinal chord"
+     ]
     },
     {
      "main": "Neuron",
@@ -4937,7 +5925,8 @@
     {
      "main": "Cell body",
      "aliases": [
-      "soma"
+      "soma",
+      "Perikaryon"
      ],
      "p": 0.034
     },
@@ -4990,7 +5979,12 @@
     },
     {
      "main": "Axon terminal",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Synaptic terminal",
+      "Terminal button",
+      "Synaptic knob"
+     ]
     },
     {
      "main": "Action potential",
@@ -5021,34 +6015,57 @@
     },
     {
      "main": "Sensory neuron",
-     "p": 0.00062
+     "p": 0.00062,
+     "aliases": [
+      "Afferent neuron"
+     ]
     },
     {
      "main": "Motor neuron",
-     "p": 0.00054
+     "p": 0.00054,
+     "aliases": [
+      "Efferent neuron"
+     ]
     },
     {
      "main": "Interneuron",
-     "p": 0.00047
+     "p": 0.00047,
+     "aliases": [
+      "Relay neuron",
+      "Association neuron"
+     ]
     },
     {
      "main": "Glial cell",
      "aliases": [
-      "glia"
+      "glia",
+      "Neuroglia",
+      "Glial cells"
      ],
      "p": 0.00041
     },
     {
      "main": "Reflex arc",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Reflex"
+     ]
     },
     {
      "main": "Autonomic nervous system",
-     "p": 0.00031
+     "p": 0.00031,
+     "aliases": [
+      "ANS",
+      "Sympathetic nervous system",
+      "Parasympathetic nervous system"
+     ]
     },
     {
      "main": "Somatic nervous system",
-     "p": 0.00027
+     "p": 0.00027,
+     "aliases": [
+      "Somatic"
+     ]
     }
    ],
    "decoys": [
@@ -5079,7 +6096,11 @@
     },
     {
      "main": "Estrogen",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Oestrogen",
+      "Estradiol"
+     ]
     },
     {
      "main": "Thyroid",
@@ -5095,14 +6116,17 @@
     {
      "main": "Pituitary gland",
      "aliases": [
-      "pituitary"
+      "pituitary",
+      "Master gland",
+      "Hypophysis"
      ],
      "p": 0.035
     },
     {
      "main": "Adrenal gland",
      "aliases": [
-      "adrenal glands"
+      "adrenal glands",
+      "Adrenals"
      ],
      "p": 0.032
     },
@@ -5121,7 +6145,10 @@
     {
      "main": "Growth hormone",
      "aliases": [
-      "HGH"
+      "HGH",
+      "Human growth hormone",
+      "GH",
+      "Somatotropin"
      ],
      "p": 0.02
     },
@@ -5142,12 +6169,16 @@
     },
     {
      "main": "Pineal gland",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Pineal"
+     ]
     },
     {
      "main": "Parathyroid gland",
      "aliases": [
-      "parathyroid"
+      "parathyroid",
+      "Parathyroid glands"
      ],
      "p": 0.0015
     },
@@ -5202,7 +6233,11 @@
     },
     {
      "main": "TSH",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Thyroid-stimulating hormone",
+      "Thyrotropin"
+     ]
     },
     {
      "main": "Leptin",
@@ -5214,7 +6249,10 @@
     },
     {
      "main": "Norepinephrine",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Noradrenaline"
+     ]
     }
    ],
    "decoys": [
@@ -5231,14 +6269,17 @@
     {
      "main": "White blood cells",
      "aliases": [
-      "white blood cell"
+      "white blood cell",
+      "Leukocytes",
+      "WBCs"
      ],
      "p": 0.16
     },
     {
      "main": "Antibody",
      "aliases": [
-      "antibodies"
+      "antibodies",
+      "Immunoglobulin"
      ],
      "p": 0.14
     },
@@ -5260,14 +6301,18 @@
     {
      "main": "B cell",
      "aliases": [
-      "B cells"
+      "B cells",
+      "B lymphocyte",
+      "B lymphocytes"
      ],
      "p": 0.039
     },
     {
      "main": "T cell",
      "aliases": [
-      "T cells"
+      "T cells",
+      "T lymphocyte",
+      "T lymphocytes"
      ],
      "p": 0.034
     },
@@ -5285,7 +6330,8 @@
     {
      "main": "Lymph nodes",
      "aliases": [
-      "lymph node"
+      "lymph node",
+      "Lymph glands"
      ],
      "p": 0.024
     },
@@ -5299,23 +6345,35 @@
     },
     {
      "main": "Mucus",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Mucous membranes"
+     ]
     },
     {
      "main": "Memory cells",
-     "p": 0.015
+     "p": 0.015,
+     "aliases": [
+      "Memory cell",
+      "Memory B cell",
+      "Memory T cell"
+     ]
     },
     {
      "main": "Helper T cell",
      "aliases": [
-      "helper T cells"
+      "helper T cells",
+      "CD4 T cell",
+      "CD4"
      ],
      "p": 0.0019
     },
     {
      "main": "Cytotoxic T cell",
      "aliases": [
-      "killer T cell"
+      "killer T cell",
+      "CD8 T cell",
+      "CD8"
      ],
      "p": 0.0017
     },
@@ -5329,20 +6387,25 @@
     {
      "main": "Natural killer cell",
      "aliases": [
-      "NK cells"
+      "NK cells",
+      "NK cell"
      ],
      "p": 0.0013
     },
     {
      "main": "Plasma cell",
      "aliases": [
-      "plasma cells"
+      "plasma cells",
+      "Plasma B cell"
      ],
      "p": 0.0011
     },
     {
      "main": "Dendritic cell",
-     "p": 0.00096
+     "p": 0.00096,
+     "aliases": [
+      "Dendritic cells"
+     ]
     },
     {
      "main": "Thymus",
@@ -5355,7 +6418,8 @@
     {
      "main": "Complement system",
      "aliases": [
-      "complement"
+      "complement",
+      "Complement proteins"
      ],
      "p": 0.00063
     },
@@ -5369,11 +6433,17 @@
     },
     {
      "main": "MHC",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Major histocompatibility complex"
+     ]
     },
     {
      "main": "Phagocyte",
-     "p": 0.00036
+     "p": 0.00036,
+     "aliases": [
+      "Phagocytes"
+     ]
     },
     {
      "main": "Eosinophil",
@@ -5386,7 +6456,8 @@
     {
      "main": "Cytokine",
      "aliases": [
-      "cytokines"
+      "cytokines",
+      "Interleukin"
      ],
      "p": 0.00024
     }
@@ -5434,7 +6505,10 @@
     },
     {
      "main": "Filtration",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Glomerular filtration"
+     ]
     },
     {
      "main": "Glomerulus",
@@ -5450,23 +6524,41 @@
     },
     {
      "main": "Bowman's capsule",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Glomerular capsule"
+     ]
     },
     {
      "main": "Loop of Henle",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Henle's loop",
+      "Nephron loop"
+     ]
     },
     {
      "main": "Proximal convoluted tubule",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "PCT",
+      "Proximal tubule"
+     ]
     },
     {
      "main": "Distal convoluted tubule",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "DCT",
+      "Distal tubule"
+     ]
     },
     {
      "main": "Collecting duct",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Collecting ducts"
+     ]
     },
     {
      "main": "Renal cortex",
@@ -5505,11 +6597,17 @@
     },
     {
      "main": "Afferent arteriole",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Afferent arterioles"
+     ]
     },
     {
      "main": "Podocyte",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Podocytes"
+     ]
     }
    ],
    "decoys": [
@@ -5525,15 +6623,26 @@
    "answers": [
     {
      "main": "Skeletal muscle",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Striated muscle",
+      "Voluntary muscle"
+     ]
     },
     {
      "main": "Smooth muscle",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Involuntary muscle",
+      "Visceral muscle"
+     ]
     },
     {
      "main": "Cardiac muscle",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Heart muscle"
+     ]
     },
     {
      "main": "Tendon",
@@ -5557,7 +6666,11 @@
     },
     {
      "main": "Muscle fiber",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Muscle fibre",
+      "Muscle cell"
+     ]
     },
     {
      "main": "Calcium",
@@ -5574,7 +6687,9 @@
     {
      "main": "Z line",
      "aliases": [
-      "Z disc"
+      "Z disc",
+      "Z lines",
+      "Z disk"
      ],
      "p": 0.002
     },
@@ -5589,7 +6704,8 @@
     {
      "main": "Sliding filament theory",
      "aliases": [
-      "sliding filament"
+      "sliding filament",
+      "Sliding filament model"
      ],
      "p": 0.0013
     },
@@ -5599,15 +6715,24 @@
     },
     {
      "main": "Sarcoplasmic reticulum",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "SR"
+     ]
     },
     {
      "main": "Neuromuscular junction",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "NMJ"
+     ]
     },
     {
      "main": "Acetylcholine",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "ACh"
+     ]
     },
     {
      "main": "Motor unit",
@@ -5623,7 +6748,10 @@
     },
     {
      "main": "Antagonistic pair",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Antagonistic muscles"
+     ]
     },
     {
      "main": "Origin",
@@ -5635,7 +6763,11 @@
     },
     {
      "main": "Fast-twitch fiber",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Fast twitch",
+      "Slow-twitch fiber"
+     ]
     }
    ],
    "decoys": [
@@ -5646,7 +6778,7 @@
   },
   {
    "id": "biology:level-of-ecological-organization",
-   "prompt": "Name a level of ecological organization.",
+   "prompt": "Name a level of biological or ecological organization.",
    "topic": "Ecology",
    "answers": [
     {
@@ -5802,7 +6934,8 @@
     {
      "main": "Apex predator",
      "aliases": [
-      "top predator"
+      "top predator",
+      "Top carnivore"
      ],
      "p": 0.021
     },
@@ -5852,7 +6985,11 @@
     },
     {
      "main": "Saprotroph",
-     "p": 0.00084
+     "p": 0.00084,
+     "aliases": [
+      "Saprophyte",
+      "Saprobe"
+     ]
     },
     {
      "main": "Insectivore",
@@ -5868,7 +7005,10 @@
     },
     {
      "main": "Filter feeder",
-     "p": 0.00048
+     "p": 0.00048,
+     "aliases": [
+      "Filter feeders"
+     ]
     },
     {
      "main": "Planktivore",
@@ -5920,7 +7060,10 @@
     },
     {
      "main": "Camouflage",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Cryptic coloration"
+     ]
     },
     {
      "main": "Mimicry",
@@ -5928,11 +7071,17 @@
     },
     {
      "main": "Interspecific competition",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Interspecific"
+     ]
     },
     {
      "main": "Intraspecific competition",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Intraspecific"
+     ]
     },
     {
      "main": "Amensalism",
@@ -5952,7 +7101,8 @@
     {
      "main": "Aposematism",
      "aliases": [
-      "warning coloration"
+      "warning coloration",
+      "Warning colouration"
      ],
      "p": 0.0014
     },
@@ -5962,11 +7112,18 @@
     },
     {
      "main": "Competitive exclusion",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Competitive exclusion principle",
+      "Gause's principle"
+     ]
     },
     {
      "main": "Resource partitioning",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Niche partitioning"
+     ]
     },
     {
      "main": "Character displacement",
@@ -6002,7 +7159,10 @@
    "answers": [
     {
      "main": "Carrying capacity",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "K"
+     ]
     },
     {
      "main": "Population growth",
@@ -6010,19 +7170,33 @@
     },
     {
      "main": "Birth rate",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Natality"
+     ]
     },
     {
      "main": "Death rate",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Mortality"
+     ]
     },
     {
      "main": "Exponential growth",
-     "p": 0.045
+     "p": 0.045,
+     "aliases": [
+      "J-curve",
+      "J-shaped curve"
+     ]
     },
     {
      "main": "Logistic growth",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "S-curve",
+      "S-shaped curve"
+     ]
     },
     {
      "main": "Limiting factor",
@@ -6045,7 +7219,10 @@
     },
     {
      "main": "Survivorship curve",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Survivorship curves"
+     ]
     },
     {
      "main": "Density-dependent factor",
@@ -6064,20 +7241,26 @@
     {
      "main": "r-selected",
      "aliases": [
-      "r strategist"
+      "r strategist",
+      "r-selection"
      ],
      "p": 0.0017
     },
     {
      "main": "K-selected",
      "aliases": [
-      "K strategist"
+      "K strategist",
+      "K-selection"
      ],
      "p": 0.0015
     },
     {
      "main": "Age structure",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Age structure diagram",
+      "Population pyramid"
+     ]
     },
     {
      "main": "Dispersion",
@@ -6104,7 +7287,11 @@
     },
     {
      "main": "Mark and recapture",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Mark-recapture",
+      "Capture-recapture"
+     ]
     },
     {
      "main": "Allee effect",
@@ -6128,7 +7315,10 @@
    "answers": [
     {
      "main": "Water cycle",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Hydrologic cycle"
+     ]
     },
     {
      "main": "Carbon cycle",
@@ -6168,7 +7358,10 @@
     },
     {
      "main": "Respiration",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Cellular respiration"
+     ]
     },
     {
      "main": "Decomposition",
@@ -6176,7 +7369,10 @@
     },
     {
      "main": "Combustion",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Burning"
+     ]
     },
     {
      "main": "Nitrification",
@@ -6200,7 +7396,10 @@
     },
     {
      "main": "Runoff",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Surface runoff"
+     ]
     },
     {
      "main": "Weathering",
@@ -6239,7 +7438,7 @@
   },
   {
    "id": "biology:type-of-ecological-succession-or-disturbance",
-   "prompt": "Name a type of ecological succession or disturbance.",
+   "prompt": "Name a type, stage or example of ecological succession or disturbance.",
    "topic": "Ecology",
    "answers": [
     {
@@ -6253,7 +7452,8 @@
     {
      "main": "Wildfire",
      "aliases": [
-      "fire"
+      "fire",
+      "Forest fire"
      ],
      "p": 0.14
     },
@@ -6263,11 +7463,17 @@
     },
     {
      "main": "Pioneer species",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Pioneers"
+     ]
     },
     {
      "main": "Climax community",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Climax"
+     ]
     },
     {
      "main": "Lichen",
@@ -6278,7 +7484,10 @@
     },
     {
      "main": "Volcanic eruption",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Volcano"
+     ]
     },
     {
      "main": "Deforestation",
@@ -6307,13 +7516,17 @@
     {
      "main": "Seral stage",
      "aliases": [
-      "sere"
+      "sere",
+      "Seral community"
      ],
      "p": 0.0013
     },
     {
      "main": "Glacial retreat",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Glaciers retreating"
+     ]
     },
     {
      "main": "Landslide",
@@ -6372,14 +7585,16 @@
     {
      "main": "E. coli",
      "aliases": [
-      "Escherichia coli"
+      "Escherichia coli",
+      "Escherichia"
      ],
      "p": 0.09
     },
     {
      "main": "Bacteriophage",
      "aliases": [
-      "phage"
+      "phage",
+      "Phages"
      ],
      "p": 0.039
     },
@@ -6389,11 +7604,19 @@
     },
     {
      "main": "Protozoa",
-     "p": 0.031
+     "p": 0.031,
+     "aliases": [
+      "Protozoan",
+      "Protozoans"
+     ]
     },
     {
      "main": "Amoeba",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Amoebas",
+      "Ameba"
+     ]
     },
     {
      "main": "Paramecium",
@@ -6401,11 +7624,17 @@
     },
     {
      "main": "Streptococcus",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Strep"
+     ]
     },
     {
      "main": "Staphylococcus",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Staph"
+     ]
     },
     {
      "main": "Salmonella",
@@ -6421,7 +7650,10 @@
     },
     {
      "main": "Cyanobacteria",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Blue-green algae"
+     ]
     },
     {
      "main": "Euglena",
@@ -6433,11 +7665,19 @@
     },
     {
      "main": "Lactobacillus",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Lactobacilli"
+     ]
     },
     {
      "main": "Mycobacterium tuberculosis",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Tuberculosis",
+      "TB bacterium",
+      "M. tuberculosis"
+     ]
     },
     {
      "main": "Archaea",
@@ -6456,15 +7696,27 @@
     },
     {
      "main": "HIV",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Human immunodeficiency virus"
+     ]
     },
     {
      "main": "Influenza virus",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Flu virus",
+      "Influenza"
+     ]
     },
     {
      "main": "Coronavirus",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "COVID-19",
+      "SARS-CoV-2",
+      "Covid"
+     ]
     },
     {
      "main": "Giardia",
@@ -6484,7 +7736,10 @@
    "answers": [
     {
      "main": "Binary fission",
-     "p": 0.24
+     "p": 0.24,
+     "aliases": [
+      "Fission"
+     ]
     },
     {
      "main": "Mutation",
@@ -6518,27 +7773,38 @@
     },
     {
      "main": "Lytic cycle",
-     "p": 0.0029
+     "p": 0.0029,
+     "aliases": [
+      "Lytic"
+     ]
     },
     {
      "main": "Lysogenic cycle",
-     "p": 0.0025
+     "p": 0.0025,
+     "aliases": [
+      "Lysogenic"
+     ]
     },
     {
      "main": "Horizontal gene transfer",
-     "p": 0.0022
+     "p": 0.0022,
+     "aliases": [
+      "Lateral gene transfer"
+     ]
     },
     {
      "main": "Sex pilus",
      "aliases": [
-      "pilus"
+      "pilus",
+      "Pili"
      ],
      "p": 0.0019
     },
     {
      "main": "F factor",
      "aliases": [
-      "fertility factor"
+      "fertility factor",
+      "F plasmid"
      ],
      "p": 0.0017
     },
@@ -6553,7 +7819,9 @@
     {
      "main": "Transposon",
      "aliases": [
-      "transposons"
+      "transposons",
+      "Jumping genes",
+      "Transposable element"
      ],
      "p": 0.0011
     },
@@ -6578,7 +7846,7 @@
   },
   {
    "id": "biology:step-of-the-scientific-method-or-a",
-   "prompt": "Name a step of the scientific method or a lab skill.",
+   "prompt": "Name a step or term of the scientific method or experimental design.",
    "topic": "Science Practices",
    "answers": [
     {
@@ -6587,19 +7855,31 @@
     },
     {
      "main": "Experiment",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Experimentation"
+     ]
     },
     {
      "main": "Observation",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Observations"
+     ]
     },
     {
      "main": "Conclusion",
-     "p": 0.097
+     "p": 0.097,
+     "aliases": [
+      "Drawing conclusions"
+     ]
     },
     {
      "main": "Data",
-     "p": 0.084
+     "p": 0.084,
+     "aliases": [
+      "Data collection"
+     ]
     },
     {
      "main": "Question",
@@ -6607,20 +7887,33 @@
     },
     {
      "main": "Independent variable",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "IV",
+      "Manipulated variable"
+     ]
     },
     {
      "main": "Dependent variable",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "DV",
+      "Responding variable"
+     ]
     },
     {
      "main": "Control group",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Control"
+     ]
     },
     {
      "main": "Constant",
      "aliases": [
-      "controlled variable"
+      "controlled variable",
+      "Controlled variables",
+      "Constants"
      ],
      "p": 0.026
     },
@@ -6630,7 +7923,10 @@
     },
     {
      "main": "Analysis",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Data analysis"
+     ]
     },
     {
      "main": "Graph",
@@ -6650,7 +7946,10 @@
     },
     {
      "main": "Peer review",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Peer reviewed"
+     ]
     },
     {
      "main": "Standard deviation",
@@ -6658,11 +7957,17 @@
     },
     {
      "main": "Error bars",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Error bar"
+     ]
     },
     {
      "main": "Sample size",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "n"
+     ]
     },
     {
      "main": "Placebo",
@@ -6670,7 +7975,10 @@
     },
     {
      "main": "Double-blind",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Double blind study"
+     ]
     },
     {
      "main": "Chi-square test",
@@ -6678,7 +7986,11 @@
     },
     {
      "main": "Confounding variable",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Confounding variables",
+      "Confounder"
+     ]
     },
     {
      "main": "Theory",
@@ -6697,7 +8009,7 @@
   },
   {
    "id": "biology:animal-behavior",
-   "prompt": "Name an animal behavior.",
+   "prompt": "Name an animal behavior or a term for studying it.",
    "topic": "Ecology",
    "answers": [
     {
@@ -6710,11 +8022,19 @@
     },
     {
      "main": "Instinct",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Innate behavior",
+      "Instinctive behavior"
+     ]
     },
     {
      "main": "Courtship",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Courtship display",
+      "Mating rituals"
+     ]
     },
     {
      "main": "Imprinting",
@@ -6722,15 +8042,24 @@
     },
     {
      "main": "Learned behavior",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Learning"
+     ]
     },
     {
      "main": "Classical conditioning",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Pavlovian conditioning"
+     ]
     },
     {
      "main": "Operant conditioning",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Instrumental conditioning"
+     ]
     },
     {
      "main": "Habituation",
@@ -6738,7 +8067,10 @@
     },
     {
      "main": "Territoriality",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Territorial behavior"
+     ]
     },
     {
      "main": "Kin selection",
@@ -6750,7 +8082,10 @@
     },
     {
      "main": "Fixed action pattern",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "FAP"
+     ]
     },
     {
      "main": "Taxis",
@@ -6762,19 +8097,31 @@
     },
     {
      "main": "Pheromones",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Pheromone"
+     ]
     },
     {
      "main": "Estivation",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Aestivation"
+     ]
     },
     {
      "main": "Insight learning",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Insight"
+     ]
     },
     {
      "main": "Waggle dance",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Bee dance"
+     ]
     },
     {
      "main": "Reciprocal altruism",
@@ -6790,15 +8137,25 @@
     },
     {
      "main": "Agonistic behavior",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Aggression"
+     ]
     },
     {
      "main": "Foraging",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Foraging behavior"
+     ]
     },
     {
      "main": "Signal",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "Communication",
+      "Signaling"
+     ]
     }
    ],
    "decoys": [
@@ -6814,11 +8171,18 @@
    "answers": [
     {
      "main": "Muscle tissue",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Muscle"
+     ]
     },
     {
      "main": "Nervous tissue",
-     "p": 0.16
+     "p": 0.16,
+     "aliases": [
+      "Neural tissue",
+      "Nerve tissue"
+     ]
     },
     {
      "main": "Epithelial tissue",
@@ -6829,7 +8193,10 @@
     },
     {
      "main": "Connective tissue",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Connective"
+     ]
     },
     {
      "main": "Blood",
@@ -6837,7 +8204,11 @@
     },
     {
      "main": "Bone",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Osseous tissue",
+      "Bone tissue"
+     ]
     },
     {
      "main": "Cartilage",
@@ -6864,15 +8235,24 @@
     },
     {
      "main": "Squamous epithelium",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Squamous"
+     ]
     },
     {
      "main": "Cuboidal epithelium",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Cuboidal"
+     ]
     },
     {
      "main": "Columnar epithelium",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Columnar"
+     ]
     },
     {
      "main": "Stratified epithelium",
@@ -6880,15 +8260,25 @@
     },
     {
      "main": "Areolar tissue",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Loose connective tissue",
+      "Areolar"
+     ]
     },
     {
      "main": "Dense regular connective tissue",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Dense connective tissue"
+     ]
     },
     {
      "main": "Hyaline cartilage",
-     "p": 0.00098
+     "p": 0.00098,
+     "aliases": [
+      "Hyaline"
+     ]
     },
     {
      "main": "Fibrocartilage",
@@ -6908,15 +8298,24 @@
     },
     {
      "main": "Neuroglia",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Glia"
+     ]
     },
     {
      "main": "Spongy bone",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Cancellous bone"
+     ]
     },
     {
      "main": "Compact bone",
-     "p": 0.00037
+     "p": 0.00037,
+     "aliases": [
+      "Cortical bone"
+     ]
     }
    ],
    "decoys": [
@@ -6967,7 +8366,11 @@
     },
     {
      "main": "Embryonic stem cell",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "ESC",
+      "Embryonic stem cells"
+     ]
     },
     {
      "main": "Placenta",
@@ -7012,17 +8415,25 @@
     {
      "main": "Induced pluripotent stem cell",
      "aliases": [
-      "iPSC"
+      "iPSC",
+      "iPS cells",
+      "iPSCs"
      ],
      "p": 0.00066
     },
     {
      "main": "Hox genes",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Homeobox genes"
+     ]
     },
     {
      "main": "Apoptosis",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Programmed cell death"
+     ]
     },
     {
      "main": "Cell differentiation",
@@ -7054,14 +8465,16 @@
     {
      "main": "Red blood cell",
      "aliases": [
-      "red blood cells"
+      "red blood cells",
+      "RBC"
      ],
      "p": 0.15
     },
     {
      "main": "White blood cell",
      "aliases": [
-      "white blood cells"
+      "white blood cells",
+      "WBC"
      ],
      "p": 0.13
     },
@@ -7078,19 +8491,35 @@
     },
     {
      "main": "Type O",
-     "p": 0.084
+     "p": 0.084,
+     "aliases": [
+      "O",
+      "Blood type O"
+     ]
     },
     {
      "main": "Type A",
-     "p": 0.072
+     "p": 0.072,
+     "aliases": [
+      "A",
+      "Blood type A"
+     ]
     },
     {
      "main": "Type B",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "B",
+      "Blood type B"
+     ]
     },
     {
      "main": "Type AB",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "AB",
+      "Blood type AB"
+     ]
     },
     {
      "main": "Hemoglobin",
@@ -7098,19 +8527,33 @@
     },
     {
      "main": "Rh factor",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Rhesus factor",
+      "Rh"
+     ]
     },
     {
      "main": "O negative",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "O neg"
+     ]
     },
     {
      "main": "AB positive",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "AB+",
+      "AB pos"
+     ]
     },
     {
      "main": "Lymphocyte",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Lymphocytes"
+     ]
     },
     {
      "main": "Erythrocyte",
@@ -7154,7 +8597,10 @@
     },
     {
      "main": "Universal donor",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "O negative blood"
+     ]
     },
     {
      "main": "Universal recipient",
@@ -7166,7 +8612,10 @@
     },
     {
      "main": "Clotting factor",
-     "p": 0.0003
+     "p": 0.0003,
+     "aliases": [
+      "Clotting factors"
+     ]
     }
    ],
    "decoys": [
