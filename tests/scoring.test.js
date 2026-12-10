@@ -44,10 +44,52 @@ const { t, done } = suite();
     // a miss costs a down / a stroke and gains nothing
     const s = fb.init(); fb.play(s, null); assert.strictEqual(s.yl, 20); assert.strictEqual(s.down, 2);
   });
-  await t("basketball: Common 1, Solid 2, Rare and Legendary 3", () => {
-    const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/data/db.js", "js/core/config.js", "js/core/odds.js", "js/core/game.js"]);
-    const bk = B.SPORTS.basketball;
-    for (const [tier, pts] of [["broad", 1], ["medium", 2], ["niche", 3], ["legend", 3]]) { const s = bk.init(); bk.play(s, tier); assert.strictEqual(s.pts, pts, tier); }
+  const load = () => browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/data/db.js", "js/core/config.js", "js/core/odds.js", "js/core/seed.js", "js/core/game.js"]);
+  await t("basketball: answers move the ball into range, then the next one is the shot", () => {
+    const B = load(), bk = B.SPORTS.basketball;
+    // from half court any right answer reaches the wing or closer; no points yet
+    for (const [tier, spot] of [["broad", 2], ["medium", 3], ["niche", 4], ["legend", 4]]) { const s = bk.init(); bk.play(s, tier); assert.strictEqual(s.spot, spot, tier); assert.strictEqual(s.pts, 0); }
+    // the shot: Rare = 3 (three from the wing, and-one inside), Solid = jumper 2
+    const shot = (move, tier) => { const s = bk.init(); bk.play(s, move); bk.play(s, tier); return s; };
+    assert.strictEqual(shot("broad", "niche").pts, 3);
+    assert.strictEqual(shot("broad", "niche").threes, 1);
+    assert.strictEqual(shot("niche", "niche").pts, 3);
+    assert.strictEqual(shot("niche", "legend").pts, 3);
+    assert.strictEqual(shot("medium", "medium").pts, 2);
+    // a weak shot can miss: it's either 2 or an empty possession, never anything else
+    for (let i = 0; i < 50; i++) { const s = bk.init(); s.seed = i; bk.play(s, "broad"); bk.play(s, "broad", 10); assert.ok(s.pts === 2 || s.to === 1); assert.strictEqual(s.spot, 1); }
+    // wrong answers are steals or blocks; four ends it; 10 points wins
+    const s = bk.init(); for (let i = 0; i < 4; i++) bk.play(s, null);
+    assert.strictEqual(s.done, "lose");
+    const w = bk.init(); while (!w.done) { bk.play(w, "medium"); bk.play(w, "niche"); }
+    assert.strictEqual(w.done, "win"); assert.ok(w.pts >= 10);
+  });
+  await t("soccer and lacrosse: rarer answers pass farther; very common ones lose ground or get picked off", () => {
+    const B = load();
+    for (const id of ["soccer", "lacrosse"]) {
+      const sp = B.SPORTS[id];
+      const gain = (t, pts) => { const s = sp.init(), x0 = s.x; const r = sp.play(s, t, pts); return [s.x - x0, r.kind]; };
+      assert.ok(gain("broad", 25)[0] < gain("medium", 50)[0] && gain("medium", 50)[0] < gain("niche", 80)[0], id);
+      assert.strictEqual(gain("broad", 12)[1], "back", id);
+      assert.ok(gain("broad", 12)[0] < 0, id);
+      assert.strictEqual(gain("broad", 4)[1], "int", id);
+      assert.strictEqual(gain(null, 0)[1], "int", id);
+      // reach range, then the next answer is a shot; Legendary always scores
+      const s2 = sp.init(); while (sp.play(s2, "medium", 45).kind === "pass" && s2.n < 5) if (s2.x >= (id === "soccer" ? 65 : 72)) break;
+      assert.ok(s2.x >= (id === "soccer" ? 65 : 72), id);
+      const r = sp.play(s2, "legend", 97);
+      assert.strictEqual(r.kind, "goal", id); assert.strictEqual(s2.goals, 1);
+      // a shot is a goal or a save, never a pass
+      for (let i = 0; i < 30; i++) { const s3 = sp.init(); s3.seed = i; while (s3.x < (id === "soccer" ? 65 : 72)) sp.play(s3, "medium", 45); assert.ok(["goal", "save"].includes(sp.play(s3, "broad", 30).kind)); }
+    }
+  });
+  await t("soccer is 12 plays, lacrosse 16 (4 quarters); same answers, same result", () => {
+    const B = load();
+    for (const [id, n] of [["soccer", 12], ["lacrosse", 16]]) {
+      const sp = B.SPORTS[id], run = () => { const s = sp.init(); s.seed = 7; let k = 0; while (!sp.done(s)) sp.play(s, ["broad", "medium", "niche", null][k++ % 4], [30, 50, 75, 0][(k - 1) % 4]); return s; };
+      const a = run(), b = run();
+      assert.strictEqual(a.n, n); assert.deepStrictEqual(a, b);
+    }
   });
   done();
 })();

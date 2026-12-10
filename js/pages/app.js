@@ -17,6 +17,7 @@
   const $$ = (s) => document.querySelectorAll(s);
   const db = B.db, cfg = B.db.settings, esc = B.esc, T = B.time;
   const SPORTS = B.SPORTS, IDS = B.SPORT_IDS;
+  const NWORD = (n) => ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] || String(n);
 
   const COLORS = ["#d23a2a", "#ec6a12", "#f2c14e", "#2f9e44", "#0f6b4f", "#118a8a", "#2d5bd1", "#1b2a6b", "#6b3fc4", "#9b1d4a", "#f4f4f4", "#23262b"];
   const CELEBS = { spike: "Spike", backflip: "Backflip", dance: "Dance", leap: "Stands leap" };
@@ -24,12 +25,13 @@
   // Landing-page sport cards: each sport's colour, one-line scoring summary, ball sprite and card animation.
   const LOOK = {
     football: { col: "#ff5b3a", tag: "Rarer answers gain more yards", ball: "football" },
-    basketball: { col: "#ff9f1c", tag: "Common 1 pt · Rare from downtown", ball: "basketball" },
+    basketball: { col: "#ff9f1c", tag: "Drive in · Rare from deep", ball: "basketball" },
     baseball: { col: "#3fa7ff", tag: "Common single · Rare home run", ball: "baseball" },
-    soccer: { col: "#3ddc84", tag: "Common pass · Rare screamer", ball: "soccer" },
+    soccer: { col: "#3ddc84", tag: "Pass up the field · then shoot", ball: "soccer" },
+    lacrosse: { col: "#2fd3c4", tag: "Feed the crease · then shoot", ball: "lacrosse" },
     golf: { col: "#c07bff", tag: "Rarer answers hit farther", ball: "golfball" },
   };
-  const ballURL = (id) => B.stage.sprURL(LOOK[id].ball, {}, id === "golf" ? 4 : id === "baseball" ? 5 : 4);
+  const ballURL = (id) => B.stage.sprURL(LOOK[id].ball, {}, id === "baseball" || id === "lacrosse" ? 5 : 4);
   const SQ = { broad: "🟩", medium: "🟨", niche: "🟪", legend: "🌟", inc: "⬛" };
 
   let TEAM = db.team.get();
@@ -131,8 +133,8 @@
     const info = B.data.info(set);
     $("#greet").textContent = TEAM ? `Welcome back, ${t.city} ${t.team}!` : "The study sports arcade";
     $("#greetSub").textContent = !TEAM
-      ? "Five sports. Daily challenges. The rarer your answer, the bigger the play."
-      : ready ? `${done} of 5 ${setName()} dailies done today` : "Pick a playbook to get started.";
+      ? `${NWORD(IDS.length)} sports. Daily challenges. The rarer your answer, the bigger the play.`
+      : ready ? `${done} of ${IDS.length} ${setName()} dailies done today` : "Pick a playbook to get started.";
     const next = IDS.find((id) => !day[id]);
     $("#playDailyTxt").textContent = ready && !next ? "Dailies done · Practice" : "Play today's daily";
     // Stats board for returning players
@@ -140,7 +142,7 @@
     $("#homeStats").hidden = !played;
     if (played) {
       const best = IDS.filter((id) => bs[id]).map((id) => `${SPORTS[id].name.slice(0, 4)} ${bs[id].score}`)[0];
-      const cells = [["Streak", `${st.streak}`], ["Best streak", `${st.longest}`], ["Games", `${stats.games}`], ["Wins", `${stats.wins}`], ["Today", `${done}/5`]];
+      const cells = [["Streak", `${st.streak}`], ["Best streak", `${st.longest}`], ["Games", `${stats.games}`], ["Wins", `${stats.wins}`], ["Today", `${done}/${IDS.length}`]];
       if (best) cells.push(["Best", best]);
       $("#homeStats").innerHTML = cells.map(([l, v]) => `<div class="lb"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
     }
@@ -161,7 +163,7 @@
       const status = locked
         ? `<span class="st done">${esc(r.score)} ${esc(r.unit)}${r.win ? " ✓" : ""}</span><span class="st cdwrap">Next <span class="cd">${T.fmtCountdown(T.msToMidnight())}</span></span>`
         : `<span class="st go">${mode === "daily" ? "Play today's" : "Play"}</span>`;
-      const prop = id === "golf" ? `<img class="prop" src="${iconFor("golf")}" alt="">` : id === "basketball" ? '<i class="prop hoop"></i>' : "";
+      const prop = id === "golf" ? `<img class="prop" src="${iconFor("golf")}" alt="">` : id === "basketball" ? '<i class="prop hoop"></i>' : id === "lacrosse" ? '<i class="prop laxgoal"></i>' : "";
       return `<button type="button" class="scard px${locked ? " locked" : ""}${id === sport ? " last" : ""}" data-sport="${id}" style="--sc:${L.col}">
         <span class="sc-art a-${id}" aria-hidden="true"><img class="ball" src="${ballURL(id)}" alt="">${prop}</span>
         <b>${sp.name}</b><span class="sc-tag">${esc(L.tag)}</span>
@@ -191,7 +193,7 @@
     if (!B.data.loaded(set)) { pending = { md, sp }; return pickSubject(false); }
     if (md === "daily" && !sp) {
       sp = IDS.find((id) => !todays()[id]);
-      if (!sp) { md = "practice"; sp = sport; toast("All five dailies done today. Here's a practice game!"); }
+      if (!sp) { md = "practice"; sp = sport; toast(`All ${NWORD(IDS.length).toLowerCase()} dailies done today. Here's a practice game!`); }
     }
     sp = sp || sport;
     mode = md; cfg.set("mode", md);
@@ -225,7 +227,7 @@
   };
   const dailyTag = (id) => {
     const n = Object.keys(todays(id)).length;
-    return n ? `${n}/5 today` : "";
+    return n ? `${n}/${IDS.length} today` : "";
   };
   function pickSubject(canCancel) {
     stopPlayClock();
@@ -1183,7 +1185,7 @@
   B.stage.init($("#field"));
   if (opt.reduce) B.stage.setReducedMotion(true);
   B.hero.init($("#heroBg"), (id) => { $("#nowShow").textContent = `Now showing: ${SPORTS[id].name}`; for (const c of document.querySelectorAll(".scard")) c.classList.toggle("lit", c.dataset.sport === id); });
-  const BALL_H = { football: 18, basketball: 24, baseball: 18, soccer: 22, golf: 10 };
+  const BALL_H = { football: 18, basketball: 24, baseball: 18, soccer: 22, lacrosse: 16, golf: 10 };
   $("#heroBalls").innerHTML = IDS.map((id, i) => `<img src="${ballURL(id)}" alt="" style="--i:${i};--h:${BALL_H[id]}px">`).join("");
   $("#howI1").src = B.stage.sprURL("kbd", {}, 4);
   $("#howI2").src = B.stage.sprURL("target", {}, 4);

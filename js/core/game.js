@@ -23,6 +23,65 @@ window.B = window.B || {};
   const fbYards = (pts) => Math.max(CFG.football.min, Math.round(pts * CFG.football.perPoint + CFG.football.offset));
   const gfYards = (pts) => Math.round(CFG.golf.base + pts * CFG.golf.perPoint);
 
+  // A seeded 0–1 roll for one play, so the same answers give the same result (daily games stay fair).
+  const roll = (s, k) => B.seed.rng(B.seed.hash(`${s.seed || "birdi"}|${s.n}|${k}`))();
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* Soccer and lacrosse share a pass-up-the-field model. x = where the ball is, from 0 (your goal
+     line) to 100 (theirs). Every right answer is a pass that gains ground by its points; a very
+     common answer is a back pass (loses ground) or gets picked off. Inside shooting range the
+     next answer is the shot, and its points set the chance to beat the goalie. */
+  function attack(s, t, pts, C) {
+    const from = s.x;
+    s.n++;
+    if (s.x >= C.range) {
+      s.shots++;
+      if (!t) { s.lost++; s.x = C.reset; return { kind: "block", from, gain: "BLK", val: 0, bad: true, msg: C.say.block }; }
+      const chance = t === "legend" ? 1 : clamp(C.c0 + pts * C.c1, 0.1, 0.95);
+      if (roll(s, "shot") < chance) {
+        s.goals++; s.x = C.kickoff;
+        return { kind: "goal", goal: true, from, gain: "GOAL", val: 100 - from, msg: `${C.say.goal[t]} GOAL! ${C.say.after}`, banner: null };
+      }
+      s.saves++; s.x = C.reset;
+      return { kind: "save", from, gain: "SAVE", val: 0, msg: `${C.say.save} A rarer answer beats the goalie more often.` };
+    }
+    if (!t || (t === "broad" && pts < C.intMax)) {
+      s.lost++; s.x = C.reset;
+      return { kind: "int", from, gain: t ? "INT" : "LOST", val: 0, bad: true, msg: t ? C.say.weak : C.say.lost };
+    }
+    if (t === "broad" && pts < C.backMax) {
+      s.x = Math.max(C.min, s.x - C.back);
+      return { kind: "back", from, gain: `-${from - s.x}`, val: 0, msg: C.say.back };
+    }
+    s.x = Math.min(C.max, s.x + Math.round(pts * C.perPt + C.base));
+    s.passes++; s.longest = Math.max(s.longest, s.x - from);
+    const inRange = s.x >= C.range;
+    return { kind: "pass", from, gain: `+${s.x - from}`, val: s.x - from, msg: `${C.say.pass[t]}${inRange ? ` ${C.say.range}` : ""}`, banner: inRange ? C.say.rangeBanner : null };
+  }
+  const SOC_C = {
+    range: 65, kickoff: 40, reset: 35, min: 25, max: 88, perPt: 0.42, base: 4, intMax: 8, backMax: 15, back: 6, c0: 0.32, c1: 0.0072,
+    say: {
+      pass: { broad: "Short pass.", medium: "Pass into space.", niche: "Through ball!", legend: "Defense-splitting through ball!" },
+      goal: { broad: "Scuffed shot...", medium: "Low drive...", niche: "Curler to the top corner...", legend: "Unstoppable strike..." },
+      after: "They kick off and you win it back.", save: "Saved by the goalie.", block: "Blocked! They clear it.",
+      weak: "Too obvious: that pass gets intercepted.", lost: "Lost the ball. You win it back in your half.",
+      back: "Safe pass back. You lose a little ground.", range: "Attacking third: next answer is a shot!", rangeBanner: "ATTACKING THIRD",
+    },
+  };
+  const LAX_C = {
+    range: 72, kickoff: 50, reset: 40, min: 30, max: 90, perPt: 0.4, base: 4, intMax: 8, backMax: 15, back: 6, c0: 0.35, c1: 0.0075,
+    say: {
+      pass: { broad: "Short feed.", medium: "Clean pass up the field.", niche: "Long cross-field feed!", legend: "Full-field outlet pass!" },
+      goal: { broad: "Bounce shot...", medium: "Overhand rip...", niche: "Behind-the-back finish...", legend: "Top-shelf laser..." },
+      after: "Faceoff at midfield.", save: "Stopped by the goalie.", block: "Checked! They clear it.",
+      weak: "Too obvious: that pass gets picked off.", lost: "Ground ball lost. You clear it from your end.",
+      back: "Pass back to the midfield. You lose a little ground.", range: "In shooting range: next answer is a shot!", rangeBanner: "SHOOTING RANGE",
+    },
+  };
+  const socZone = (x) => (x >= 65 ? "ATT THIRD" : x >= 33 ? "MIDFIELD" : "OWN THIRD");
+  const laxZone = (x) => (x >= 72 ? "SHOOTING" : x >= 60 ? "ATTACK" : x >= 40 ? "MIDFIELD" : "DEFENSE");
+  const BK_SPOT = ["BACKCOURT", "HALF COURT", "WING", "ELBOW", "PAINT"];
+
   const SPORTS = {
     football: {
       name: "Football", icon: "football", chart: "field", emoji: "🏈",
@@ -69,34 +128,68 @@ window.B = window.B || {};
 
     basketball: {
       name: "Basketball", icon: "basketball", chart: "bars", emoji: "🏀",
-      rule: "Common 1 pt · Solid 2 pts · Rare 3 pts. First to 21. Three turnovers and it's over.",
-      rules: ["Every valid answer is a made basket: Common = free throw (1), Solid = jump shot (2), Rare or Legendary = three-pointer (3).", "A miss is a turnover. Three turnovers ends the game.", "Reach 21 points to win."],
-      P: { broad: 1, medium: 2, niche: 3 },
-      init: () => ({ pts: 0, to: 0, shots: 0, threes: 0, last: "start" }),
-      play(s, t0) {
-        const ctx = `${s.pts}-${s.to}TO`;
-        const t = eff(t0);
-        s.shots++;
-        if (t) {
-          const v = this.P[t];
-          s.pts += v; s.last = t;
-          if (t === "niche") s.threes++;
-          const name = { broad: "Free throw", medium: "Jump shot", niche: "Three-pointer" }[t];
-          if (s.pts >= 21) { s.done = "win"; return { gain: `+${v}`, val: v, msg: `${name}. Game!`, ctx }; }
-          return { gain: `+${v}`, val: v, msg: `${name}! ${21 - s.pts} to win.`, ctx };
+      rule: "Answers move the ball to the hoop, then the next one is the shot: Rare = three or and-one, Solid = jumper, Common might miss. First to 10.",
+      rules: [
+        "Each possession starts at half court. Answers are passes and dribbles: Common moves the ball one spot, Solid two, Rare or Legendary three (wing, elbow, paint).",
+        "Once you're at the wing or closer, your next answer is the shot. Rare or Legendary = a three-pointer from the arc or a dunk plus the foul shot (3). Solid = a mid-range jumper (2). Common = a contested shot that can miss or get blocked.",
+        "A wrong answer is a steal or a block. Steals, blocks and missed shots are empty possessions: four and the game is over.",
+        "Reach 10 points to win.",
+      ],
+      SPOT: BK_SPOT,
+      init: () => ({ pts: 0, to: 0, shots: 0, made: 0, threes: 0, spot: 1, n: 0, last: "start" }),
+      play(s, t, pts = PTS[t]) {
+        const ctx = `${s.pts}-${s.to}`;
+        const from = s.spot;
+        s.n++;
+        let out;
+        if (s.spot < 2) {
+          if (!t) { s.to++; s.spot = 1; s.last = "steal"; out = { kind: "steal", gain: "STL", val: 0, bad: true, msg: `Stolen! Empty possession ${s.to} of 4.` }; }
+          else {
+            s.spot = Math.min(4, s.spot + { broad: 1, medium: 2, niche: 3, legend: 3 }[t]);
+            s.last = "move";
+            const how = { broad: "Swing pass", medium: "Drive", niche: "Crossover", legend: "Behind-the-back" }[t];
+            out = { kind: "move", gain: this.SPOT[s.spot].split(" ")[0], val: s.spot - from, msg: `${how} to the ${this.SPOT[s.spot].toLowerCase()}. Next answer is the shot.`, banner: "SHOOTING RANGE" };
+          }
+        } else {
+          s.shots++;
+          if (!t) { s.to++; s.last = "block"; out = { kind: "block", gain: "BLK", val: 0, bad: true, msg: `Blocked! Empty possession ${s.to} of 4.` }; }
+          else {
+            let v, name, kind;
+            if (t === "niche" || t === "legend") {
+              v = 3; kind = s.spot === 2 ? "three" : "dunk";
+              name = s.spot === 2 ? (t === "legend" ? "Deep three" : "Three-pointer") : t === "legend" ? "Slam dunk and one" : "Layup and one";
+              if (s.spot === 2) s.threes++;
+            } else if (t === "medium") { v = 2; kind = "jumper"; name = "Mid-range jumper"; }
+            else {
+              const chance = Math.min(0.85, 0.35 + pts * 0.01 + (s.spot - 2) * 0.1);
+              if (roll(s, "shot") < chance) { v = 2; kind = "floater"; name = s.spot === 4 ? "Putback" : "Floater"; }
+              else {
+                const blk = roll(s, "blk") < 0.4;
+                s.to++; s.last = "miss";
+                out = { kind: blk ? "block" : "miss", gain: blk ? "BLK" : "MISS", val: 0, bad: true, msg: `${blk ? "Contested and blocked" : "Rims out"}. A rarer answer gets a cleaner look. Empty possession ${s.to} of 4.` };
+              }
+            }
+            if (!out) {
+              s.pts += v; s.made++; s.last = kind;
+              out = { kind, gain: `+${v}`, val: v, msg: `${name}! ${s.pts >= 10 ? "Game!" : `${10 - s.pts} to win.`}` };
+              if (s.pts >= 10) s.done = "win";
+            }
+          }
+          s.spot = 1;
         }
-        s.to++; s.last = "miss";
-        if (s.to >= 3) s.done = "lose";
-        return { gain: "TO", val: 0, msg: `Turnover ${s.to} of 3.`, bad: true, banner: s.to === 2 ? "LAST CHANCE" : null, ctx };
+        if (!s.done && s.to >= 4) s.done = "lose";
+        else if (!s.done && out.bad && s.to === 3) out.banner = "LAST CHANCE";
+        if (s.n >= 40 && !s.done) s.done = "lose";
+        return { ...out, from, ctx };
       },
       done: (s) => !!s.done,
       result(s) {
-        const stats = [["Shots", s.shots], ["Points", s.pts], ["Pts/shot", (s.pts / Math.max(1, s.shots)).toFixed(1)], ["Threes", s.threes]];
+        const stats = [["Answers", s.n], ["Points", s.pts], ["Shots made", `${s.made}/${s.shots}`], ["Threes", s.threes]];
         return s.done === "win"
-          ? { title: "Game! You hit 21", sub: `Won in ${s.shots} possessions.`, score: s.pts, rank: 100 - s.shots, unit: "PTS", win: true, stats }
-          : { title: "Three turnovers", sub: `You finished with ${s.pts} of 21.`, score: s.pts, rank: s.pts, unit: "PTS", win: false, stats };
+          ? { title: "Game! You hit 10", sub: `Won with ${s.made} baskets in ${s.n} answers.`, score: s.pts, rank: 100 - s.n, unit: "PTS", win: true, stats }
+          : { title: "Four empty trips", sub: `You finished with ${s.pts} of 10.`, score: s.pts, rank: s.pts, unit: "PTS", win: false, stats };
       },
-      board: (s) => [["Points", s.pts], ["To win", Math.max(0, 21 - s.pts)], ["TO", `${s.to}/3`]],
+      board: (s) => [["Points", `${s.pts}/10`], ["Empty", `${s.to}/4`], ["Ball", s.done ? "--" : BK_SPOT[s.spot], true]],
     },
 
     baseball: {
@@ -136,32 +229,53 @@ window.B = window.B || {};
 
     soccer: {
       name: "Soccer", icon: "soccer", chart: "bars", emoji: "⚽",
-      rule: "Common short pass · Solid through ball · Rare shot (always scores). 10 plays. Score 2+ goals.",
-      rules: ["You attack from midfield. Common moves the ball one zone, Solid two, and Rare or Legendary is a long-range strike that scores from anywhere.", "Get the ball past the box and it's a goal. Then you restart from midfield.", "A miss loses the ball, which goes back to midfield.", "10 plays make a 90-minute match. Score 2 or more goals to win."],
-      init: () => ({ goals: 0, zone: 0, n: 0, lost: 0, passes: 0 }),
-      play(s, t0) {
-        const ctx = `${s.n * 9}'`;
-        const t = eff(t0);
-        s.n++;
-        let out;
-        if (t) {
-          const adv = { broad: 1, medium: 2, niche: 4 }[t];
-          s.zone += adv;
-          if (t !== "niche") s.passes++;
-          const name = { broad: "Short pass", medium: "Through ball", niche: "Long-range strike" }[t];
-          if (s.zone >= 4) { s.goals++; s.zone = 0; out = { gain: "GOAL", val: adv, goal: true, msg: `${name}... GOAL! Back to the center circle.` }; }
-          else out = { gain: ["Mid", "3rd", "Edge", "Box"][s.zone], val: adv, msg: `${name}. Ball ${["at midfield", "in the final third", "at the edge of the box", "in the box"][s.zone]}.` };
-        } else { s.zone = 0; s.lost++; out = { gain: "Lost", val: 0, msg: "Lost the ball. Back to midfield.", bad: true }; }
-        if (s.n >= 10) s.done = "ft";
+      rule: "Answers are passes: rarer ones go farther up the field. In the attacking third your next answer is a shot. 12 plays, score 2+.",
+      rules: [
+        "Your team of six moves the ball up a full field. Every answer is a pass: Common goes about 13 yards, Solid 24, Rare 34, Legendary 44+. Very common answers get passed back or intercepted.",
+        "Reach the attacking third and your next answer is a shot. The more points it's worth, the better the chance to beat the goalie (Legendary always scores).",
+        "A miss loses the ball, and you win it back in your own half.",
+        "12 plays make a 90-minute match. Score 2 or more goals to win.",
+      ],
+      init: () => ({ goals: 0, x: 40, n: 0, lost: 0, passes: 0, shots: 0, saves: 0, longest: 0 }),
+      play(s, t, pts = PTS[t]) {
+        const ctx = `${Math.round(s.n * 7.5)}'`;
+        const out = attack(s, t, pts, SOC_C);
+        if (s.n >= 12) s.done = "ft";
         return { ...out, ctx };
       },
       done: (s) => !!s.done,
       result(s) {
         const win = s.goals >= 2;
         const title = s.goals >= 3 ? "Hat trick!" : s.goals === 2 ? "Match won" : s.goals === 1 ? "One goal" : "Goalless";
-        return { title, sub: `Full time: ${s.goals} goal${s.goals === 1 ? "" : "s"} in 90 minutes.`, score: s.goals, rank: s.goals, unit: s.goals === 1 ? "GOAL" : "GOALS", win, stats: [["Plays", s.n], ["Goals", s.goals], ["Passes", s.passes], ["Lost", s.lost]] };
+        return { title, sub: `Full time: ${s.goals} goal${s.goals === 1 ? "" : "s"} from ${s.shots} shot${s.shots === 1 ? "" : "s"}.`, score: s.goals, rank: s.goals, unit: s.goals === 1 ? "GOAL" : "GOALS", win, stats: [["Plays", s.n], ["Goals", s.goals], ["Shots", s.shots], ["Passes", s.passes]] };
       },
-      board: (s) => [["Goals", s.goals], ["Min", `${s.n * 9}'`], ["Ball in", s.done ? "--" : ["MIDFIELD", "FINAL 3RD", "EDGE", "THE BOX"][s.zone], true]],
+      board: (s) => [["Goals", s.goals], ["Min", `${Math.round(s.n * 7.5)}'`], ["Ball in", s.done ? "--" : socZone(s.x), true]],
+    },
+
+    lacrosse: {
+      name: "Lacrosse", icon: "lacrosse", chart: "bars", emoji: "🥍",
+      rule: "Answers are passes: rarer ones carry the ball farther toward the crease. In shooting range your next answer is a shot. 4 quarters, score 3+.",
+      rules: [
+        "You win the faceoff at midfield. Every answer is a pass: Common about 13 yards, Solid 23, Rare 33, Legendary 42+. Very common answers get passed back or picked off.",
+        "Get inside shooting range (near the crease) and your next answer is the shot. More points = a better chance past the goalie (Legendary always scores).",
+        "A miss is a lost ground ball: you clear it from your own end.",
+        "Four quarters of 4 plays each. Score 3 or more goals to win.",
+      ],
+      init: () => ({ goals: 0, x: 50, n: 0, lost: 0, passes: 0, shots: 0, saves: 0, longest: 0 }),
+      play(s, t, pts = PTS[t]) {
+        const ctx = `Q${Math.min(4, Math.floor(s.n / 4) + 1)}`;
+        const out = attack(s, t, pts, LAX_C);
+        if (s.n >= 16) s.done = "ft";
+        else if (s.n % 4 === 0 && !out.banner && out.kind !== "goal") out.banner = `END OF Q${s.n / 4}`;
+        return { ...out, ctx };
+      },
+      done: (s) => !!s.done,
+      result(s) {
+        const win = s.goals >= 3;
+        const title = s.goals >= 5 ? "Blowout!" : s.goals >= 3 ? "Game won" : s.goals > 0 ? "On the board" : "Shut out";
+        return { title, sub: `Final: ${s.goals} goal${s.goals === 1 ? "" : "s"} on ${s.shots} shot${s.shots === 1 ? "" : "s"}.`, score: s.goals, rank: s.goals, unit: s.goals === 1 ? "GOAL" : "GOALS", win, stats: [["Plays", s.n], ["Goals", s.goals], ["Shots", s.shots], ["Passes", s.passes]] };
+      },
+      board: (s) => [["Goals", s.goals], ["Qtr", s.done ? "F" : `Q${Math.min(4, Math.floor(s.n / 4) + 1)}`], ["Ball in", s.done ? "--" : laxZone(s.x), true]],
     },
 
     golf: {
@@ -205,6 +319,8 @@ window.B = window.B || {};
       this.set = set;          // question set: "general" or a class id
       this.date = B.time.dateKey();
       this.s = this.sp.init();
+      // seeds the few chance rolls (shots): the same in a daily game for everyone, fresh in practice
+      this.s.seed = B.data.hash(`${this.date}|${set}|${sport}|${mode === "daily" ? "" : Math.random()}`);
       this.plays = [];
       this.used = [];          // prompt ids already shown in this game
       this.cursor = 0;         // position in today's daily deck
@@ -213,6 +329,8 @@ window.B = window.B || {};
       this.over = false;
       this.result = null;
       if (saved) Object.assign(this, saved, { sp: SPORTS[sport] });
+      // a game saved by an older version: fill in anything the current rules track
+      if (saved) this.s = { ...this.sp.init(), seed: this.s.seed, ...saved.s };
       if (this.mode === "daily") this.deck = B.data.dailyDeck(this.set, sport, this.date);
       if (!this.pid || !B.data.get(this.pid)) this.draw();
     }

@@ -1,6 +1,6 @@
 # Birdi
 
-Birdi is a retro sports-arcade study game with five sports: Football, Basketball, Baseball, Soccer and Golf. You pick General Knowledge or a school class, get a prompt, name an answer, and your play gains more ground the fewer players would give that answer. It runs as plain HTML, CSS and JavaScript, so you can host it on GitHub Pages with no build step.
+Birdi is a retro sports-arcade study game with six sports: Football, Basketball, Baseball, Soccer, Lacrosse and Golf. You pick General Knowledge or a school class, get a prompt, name an answer, and your play gains more ground the fewer players would give that answer. It runs as plain HTML, CSS and JavaScript, so you can host it on GitHub Pages with no build step.
 
 ## Quick start
 
@@ -50,7 +50,7 @@ js/
   data/    db.js (THE data layer: everything saved goes through B.db) · leaderboard.js (daily leaderboard) · questions.js (loading, suggestions,
            daily and practice decks) · themes.js · skins.js (the 15 skin tones)
   core/    config.js (every tunable number) · match.js (answer checking + typo autocorrect) · odds.js (scoring)
-           seed.js (date-seeded daily shuffle) · game.js (the 5 sports' rules) · field.js · badges.js (trophies, stats)
+           seed.js (date-seeded daily shuffle) · game.js (the 6 sports' rules) · field.js · badges.js (trophies, stats)
   components/ audio.js (chiptune sounds) · stage.js (pixel field canvas) · hero.js (landing-page stadium)
   pages/   app.js (router, screens, setup, game input, results, profile, stats, settings, tutorial)
 data/

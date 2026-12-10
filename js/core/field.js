@@ -7,7 +7,7 @@
    `field()` for real scores; the charts only need a list of numbers.
 
    Each sport has its own look: a football field, a hardwood court, a ballpark scoreboard,
-   a soccer pitch and a putting green. */
+   a soccer pitch, a lacrosse field and a putting green. */
 window.B = window.B || {};
 {
   const N = 5000;
@@ -22,9 +22,9 @@ window.B = window.B || {};
       unit: (s) => (s.yl >= 100 ? "touchdown" : `drive ended at the ${s.yl < 50 ? "own " + s.yl : s.yl === 50 ? "50" : "opp " + (100 - s.yl)}`),
     },
     basketball: {
-      metric: (s) => s.pts + (s.pts >= 21 ? (60 - s.shots) / 100 : 0),
-      labels: ["0-2", "3-5", "6-8", "9-11", "12-14", "15-17", "18-20", "21"],
-      bin: (s) => Math.min(7, Math.floor(s.pts / 3)),
+      metric: (s) => s.pts + (s.done === "win" ? (60 - s.n) / 100 : 0),
+      labels: ["0-1", "2-3", "4-5", "6-7", "8-9", "10+"],
+      bin: (s) => Math.min(5, Math.floor(s.pts / 2)),
       unit: (s) => `${s.pts} points`,
     },
     baseball: {
@@ -39,6 +39,12 @@ window.B = window.B || {};
       bin: (s) => Math.min(5, s.goals),
       unit: (s) => `${s.goals} goal${s.goals === 1 ? "" : "s"}`,
     },
+    lacrosse: {
+      metric: (s) => s.goals,
+      labels: ["0", "1", "2", "3", "4", "5", "6+"],
+      bin: (s) => Math.min(6, s.goals),
+      unit: (s) => `${s.goals} goal${s.goals === 1 ? "" : "s"}`,
+    },
     golf: {
       metric: (s) => -(s.done === "pickup" ? 11 : s.strokes),
       bestFirst: true,
@@ -51,10 +57,13 @@ window.B = window.B || {};
   // One simulated game. Skill (0–1) shifts answers from misses and broad toward niche.
   function simGame(sport, rnd) {
     const sp = B.SPORTS[sport], s = sp.init(), u = rnd();
+    s.seed = Math.floor(rnd() * 1e9);
     const pMiss = 0.55 - 0.35 * u, pNiche = 0.02 + 0.12 * u, pMed = 0.16 + 0.14 * u;
+    // points within each tier's range (Common 4–39, Solid 40–61, Rare 62–92)
+    const PT = { broad: [4, 35], medium: [40, 21], niche: [62, 30] };
     for (let i = 0; i < 40 && !sp.done(s); i++) {
-      const r = rnd();
-      sp.play(s, r < pMiss ? null : r < pMiss + pNiche ? "niche" : r < pMiss + pNiche + pMed ? "medium" : "broad");
+      const r = rnd(), t = r < pMiss ? null : r < pMiss + pNiche ? "niche" : r < pMiss + pNiche + pMed ? "medium" : "broad";
+      sp.play(s, t, t ? Math.round(PT[t][0] + rnd() * PT[t][1]) : 0);
     }
     return s;
   }
@@ -100,7 +109,7 @@ window.B = window.B || {};
     return Array.from({ length: n }, (_, i) => ({ cx: x0 + step * (i + 0.5), w: Math.max(8, r4(step - gap)) }));
   }
 
-  /* ---------- the five themes ---------- */
+  /* ---------- one look per sport ---------- */
   const DRAW = {
     football(bins, you, t, pal) {
       const fx = (yd) => 40 + yd * 5.2; // yard 0 → 40, yard 100 → 560
@@ -137,6 +146,16 @@ window.B = window.B || {};
       s += rect(10, top + 8, W - 20, bot - top - 16, "none", `stroke="${line}" stroke-width="3" opacity=".8"`);
       s += `<circle cx="${W / 2}" cy="${(top + bot) / 2}" r="36" fill="none" stroke="${line}" stroke-width="3" opacity=".5"/>` + rect(W / 2 - 1, top + 8, 3, bot - top - 16, line, 'opacity=".5"');
       return { ft: top, fb: bot, s, cols: layout(bins.length, 40, 600, 28), base: bot - 26, top: top + 56, net: true, barC: light(g[0]) ? "#1c2130" : "#f4f4ec", label: line, labelY: bot - 10 };
+    },
+    lacrosse(bins, you, t, pal) {
+      const g = pal.grass, line = pal.line, top = 20, bot = 214, mid = (top + bot) / 2;
+      let s = rect(0, top, W, bot - top, g[0]);
+      for (let x = 0; x < W; x += 80) s += rect(x, top, 40, bot - top, g[1], 'opacity=".5"');
+      s += rect(10, top + 8, W - 20, bot - top - 16, "none", `stroke="${line}" stroke-width="3" opacity=".8"`);
+      s += rect(W / 2 - 1, top + 8, 3, bot - top - 16, line, 'opacity=".6"') + rect(150, top + 8, 3, bot - top - 16, line, 'opacity=".45"') + rect(487, top + 8, 3, bot - top - 16, line, 'opacity=".45"');
+      for (const cx of [70, 570]) s += `<circle cx="${cx}" cy="${mid}" r="26" fill="none" stroke="${line}" stroke-width="3" opacity=".6"/>`;
+      s += rect(W / 2 - 8, mid - 2, 16, 4, line, 'opacity=".6"');
+      return { ft: top, fb: bot, s, cols: layout(bins.length, 30, 610, 22), base: bot - 26, top: top + 56, net: true, barC: light(g[0]) ? "#1c2130" : "#f4f4ec", label: line, labelY: bot - 10 };
     },
     golf(bins, you, t, pal) {
       const g = pal.grass, top = 20, bot = 214;
@@ -205,9 +224,9 @@ window.B = window.B || {};
       } else {
         if (h) {
           let b = rect(x, y, c.w, h, fill, 'stroke="#0b0a10" stroke-width="2"');
-          b += rect(x + 2, y + 2, c.w - 4, 4, "#ffffff", 'opacity=".4"') + rect(x + c.w - 7, y + 6, 5, h - 7, "#000000", 'opacity=".18"');
+          b += rect(x + 2, y + 2, c.w - 4, 4, "#ffffff", 'opacity=".4"') + rect(x + c.w - 7, y + 6, 5, Math.max(0, h - 7), "#000000", 'opacity=".18"');
           if (d.seam) for (let k = y + 12; k < d.base - 2; k += 12) b += rect(x + 2, k, c.w - 9, 2, "#000000", 'opacity=".22"');
-          if (d.net) { for (let k = x + 8; k < x + c.w - 2; k += 8) b += rect(k, y + 6, 1, h - 6, "#0b0a10", 'opacity=".25"'); for (let k = y + 12; k < d.base; k += 8) b += rect(x + 2, k, c.w - 4, 1, "#0b0a10", 'opacity=".25"'); }
+          if (d.net && h > 8) { for (let k = x + 8; k < x + c.w - 2; k += 8) b += rect(k, y + 6, 1, h - 6, "#0b0a10", 'opacity=".25"'); for (let k = y + 12; k < d.base; k += 8) b += rect(x + 2, k, c.w - 4, 1, "#0b0a10", 'opacity=".25"'); }
           if (mine) b += rect(x - 3, y - 3, c.w + 6, h + 5, "none", 'class="glow" stroke="#ffffff" stroke-width="2"');
           s += `<g class="gb" ${delay}>${b}</g>`;
         }

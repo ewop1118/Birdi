@@ -303,3 +303,31 @@ Goal: what a player types should be marked correct only when it really is a righ
 - 4 new matcher tests, 22 in all; all tests and the smoke test pass.
 
 Version 1.2.2, cache stamp `?v=20261215`.
+
+## Sports update (v1.3.0): soccer passing, new Lacrosse, basketball possessions
+Same answer scoring in every sport (points 0–100 from how rare the answer is; Common / Solid / Rare / Legendary). What changed is what a play *does*:
+
+**Soccer** (js/core/game.js, js/components/stage.js)
+- Full field, six a side (a goalie and five outfield players each), defenders marking man to man and a goalie who slides across the goal mouth.
+- Every answer is a pass. The ball travels between teammates while the whole team moves up: Common about 13 yards, Solid 24, Rare 34, Legendary 44+. A very common answer (about 9 points or fewer) is intercepted; 9–15 points is a safe back pass that loses ground.
+- In the attacking third (the shaded part of the field) the next answer is a shot. Its points set the chance to beat the goalie: Common about 48%, Solid 66%, Rare 82%, Legendary always. A weak shot is saved; a wrong answer is blocked.
+- 12 plays, win with 2+ goals.
+
+**Lacrosse** (new, in every sport list: landing cards, sport pick, help, leaderboard, stats, end-of-game chart)
+- Same pass-up-the-field system on its own field: sideways mowing stripes, midline with a faceoff X, wing lines, restraining lines and attack boxes, round creases, orange pipe goals with pyramid nets set in from the end lines. Players wear helmets with cages and carry sticks (goalies have wider heads); the ball is a small yellow one carried in the stick pocket.
+- Faceoff at midfield, shooting range just inside the restraining line. Passes: Common about 13, Solid 23, Rare 33. Shot chance a bit higher than soccer (Common ~51%, Rare ~89%, Legendary always).
+- 4 quarters of 4 plays (16), win with 3+ goals. New gold trophy "Six-Sport Athlete" for finishing all six dailies; the old "Five-Sport Athlete" still counts five.
+
+**Basketball**
+- Each possession starts at half court. The first answer moves the ball: Common = swing pass to the wing, Solid = drive to the elbow, Rare/Legendary = crossover into the paint (the defender falls over).
+- The next answer is the shot: Rare/Legendary = 3 (a three from the wing, or a layup/dunk plus the foul shot), Solid = mid-range jumper 2, Common = contested shot that can miss or get blocked (better odds closer to the hoop and with more points). A wrong answer is a steal or a block.
+- First to 10 points; four empty possessions (steals, blocks, misses) ends it.
+- Five a side with man-to-man defense, a dribbling animation, dunks that shake the rim, and rebounds.
+
+**All three:** an LED scoreboard hangs over the stands (score, clock/quarter, where the ball is). Shot results use a seeded roll, so the same answers give the same result: a daily game is the same for everybody. In-progress games saved by the old version still load.
+
+**Balance** (3,000 simulated games per skill level): a weak player wins about 5–13%, an average one 30–40%, a strong one 70–80% in all three sports.
+
+**Checks:** new rule tests (scoring.test.js: pass distance grows with points, very common answers lose ground or get picked off, shots are goals or saves, Legendary always scores, same answers → same game). Lint, all tests and the browser smoke test pass. I played real games of each sport in a browser and looked at screenshots: no console errors. Also fixed a small chart bug (negative bar heights on tiny bars).
+
+Version 1.3.0, cache stamp `?v=20261216`.
