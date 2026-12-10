@@ -335,13 +335,22 @@ window.B = window.B || {};
       if (!this.pid || !B.data.get(this.pid)) this.draw();
     }
     get prompt() { return B.data.get(this.pid); }
+    // Practice only: rises with each miss, falls with each accepted answer, so a player who keeps
+    // missing gets prompts with more accepted answers. Daily decks stay the same for everyone.
+    get struggle() {
+      if (this.mode === "daily") return 0;
+      const A = B.CONFIG.adaptive;
+      let s = 0;
+      for (const p of this.plays) s = p.tier === "inc" ? Math.min(A.max, s + 1) : Math.max(0, s - A.relief);
+      return s;
+    }
     draw() {
       let id;
       if (this.mode === "daily") {
         while (this.cursor < this.deck.length && this.used.includes(this.deck[this.cursor])) this.cursor++;
         id = this.deck[this.cursor++ % this.deck.length];
       } else {
-        id = B.data.practiceNext(this.set, this.used);
+        id = B.data.practiceNext(this.set, this.used, this.struggle);
       }
       this.pid = id;
       this.used.push(id);

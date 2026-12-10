@@ -57,5 +57,16 @@ const { t, done } = suite();
     // after the whole set, a new cycle starts
     assert.ok(B.data.practiceNext("biology", []));
   });
+  await t("practice gets easier as misses pile up", async () => {
+    const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/data/db.js", "js/core/config.js", "js/core/match.js", "js/core/odds.js", "js/core/seed.js", "js/data/questions.js"]);
+    await B.data.loadConfig();
+    await B.data.loadSet("english-literature");
+    const all = B.data.prompts("english-literature"), avg = (ids) => ids.reduce((a, id) => a + B.data.ease(B.data.get(id)), 0) / ids.length;
+    const draw = (struggle) => { const out = []; for (let i = 0; i < 40; i++) { B.db.practice.saveSeen("english-literature", []); out.push(B.data.practiceNext("english-literature", [], struggle)); } return out; };
+    const cut = [...all].map((p) => B.data.ease(p)).sort((a, b) => b - a)[Math.ceil(all.length * 0.2) - 1];
+    const hard = draw(3);
+    assert.ok(hard.every((id) => B.data.ease(B.data.get(id)) >= cut), "struggle 3 draws only from the easiest 20%");
+    assert.ok(avg(hard) > avg(all.map((p) => p.id)), "struggling draws are easier than average");
+  });
   done();
 })();

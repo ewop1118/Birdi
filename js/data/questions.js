@@ -112,7 +112,27 @@ window.B = window.B || {};
   }
   // Practice: random, never repeats a prompt in this game, and never repeats a prompt in this
   // set until the player has seen every prompt in it (progress is stored in the browser).
-  function practiceNext(set, usedInGame) {
+  // How easy a prompt is to answer at all: more accepted answers = easier. Once real answer counts
+  // exist, the share of plays that hit a listed answer is blended in.
+  function ease(p) {
+    if (p.ease != null) return p.ease;
+    let e = Math.log(1 + p.answers.length);
+    const st = statsFor(p.id);
+    if (st && st.plays >= 10) {
+      const hits = Object.values(st.given || {}).reduce((a, b) => a + b, 0);
+      e *= 0.5 + Math.min(1, hits / st.plays);
+    }
+    return (p.ease = e);
+  }
+  // Keep only the easiest share of a pool for a struggling player (struggle 0 = the whole pool).
+  function easiest(pool, struggle) {
+    const A = (B.CONFIG && B.CONFIG.adaptive) || { easiestShare: [1], minPool: 3 };
+    const share = A.easiestShare[Math.min(Math.max(0, Math.round(struggle || 0)), A.easiestShare.length - 1)];
+    if (share >= 1 || pool.length <= A.minPool) return pool;
+    const n = Math.max(A.minPool, Math.ceil(pool.length * share));
+    return [...pool].sort((a, b) => ease(b) - ease(a)).slice(0, n);
+  }
+  function practiceNext(set, usedInGame, struggle = 0) {
     const all = promptsOf(set);
     let seen = B.db.practice.seen(set);
     let pool = all.filter((p) => !usedInGame.includes(p.id) && !seen.includes(p.id));
@@ -122,6 +142,7 @@ window.B = window.B || {};
       pool = all.filter((p) => !usedInGame.includes(p.id));
     }
     if (!pool.length) pool = all;
+    pool = easiest(pool, struggle);
     const id = pool[Math.floor(Math.random() * pool.length)].id;
     seen.push(id);
     B.db.practice.saveSeen(set, seen);
@@ -180,7 +201,7 @@ window.B = window.B || {};
   }
 
   B.data = {
-    loadConfig, loadSet, loadStats, statsFor, scoreAnswer, norm, lev, match, suggest, dailyDeck, practiceNext, seenCount, rng, hash,
+    loadConfig, loadSet, loadStats, statsFor, scoreAnswer, norm, lev, match, suggest, dailyDeck, practiceNext, seenCount, ease, rng, hash,
     get config() { return CONFIG; },
     info: (id) => INFO[id],
     loaded: (id) => !!SETS[id],

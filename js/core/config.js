@@ -31,6 +31,11 @@
     // Answer checking
     fuzzy: { exactUpTo: 3, oneTypoUpTo: 7 },            // ≤3 letters exact · 4–7 one typo · 8+ two typos
     missLogMax: 500,                                    // wrong answers kept on this device
+
+    // Practice adapts to misses: each miss adds 1 to "struggle", each accepted answer takes off
+    // relief (never below 0, never above max). At struggle n the next prompt comes from the easiest
+    // easiestShare[n] of the prompts left to draw (easier = more accepted answers / more real hits).
+    adaptive: { relief: 1, max: 3, easiestShare: [1, 0.6, 0.35, 0.2], minPool: 3 },
   };
   if (typeof module !== "undefined" && module.exports) module.exports = CONFIG;
   else { root.B = root.B || {}; root.B.CONFIG = CONFIG; }
