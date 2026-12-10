@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Out of bounds! · Birdi</title>
+<meta name="robots" content="noindex">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; place-items: center; background: repeating-linear-gradient(90deg, #0f5a2e 0 60px, #11663a 60px 120px); color: #fbfbf2; font: 700 18px/1.5 system-ui, sans-serif; text-align: center; }
+  .card { max-width: 420px; margin: 16px; padding: 28px 24px; background: #17402a; border: 4px solid #050806; box-shadow: 0 6px 0 #050806; }
+  h1 { margin: 0 0 8px; font: 900 34px/1.1 monospace; color: #ffe14d; text-shadow: 3px 3px 0 #050806; letter-spacing: 1px; }
+  p { margin: 0 0 20px; color: #b7d9c2; }
+  a { display: inline-block; padding: 14px 20px; background: #ffe14d; color: #1a1400; border: 3px solid #050806; box-shadow: 0 4px 0 #050806; text-decoration: none; font-weight: 900; text-transform: uppercase; }
+  a:focus-visible { outline: 3px dashed #fff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>OUT OF BOUNDS!</h1>
+  <p>That page isn't on the field. Let's get you back to the huddle.</p>
+  <a id="home" href="/">Back to Birdi</a>
+</main>
+<script>
+  // Works on GitHub Pages project sites (/Birdi/…) and on a root domain (Netlify, Vercel).
+  var m = location.pathname.match(/^\/Birdi\//i);
+  document.getElementById("home").href = m ? m[0] : "/";
+</script>
+</body>
+</html>

@@ -73,3 +73,12 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 - In team setup, Plus players get an **"Any color"** picker next to the 12 jersey and trim swatches. Free players see a locked "Any color · Plus" chip, and tapping it explains what it is. Core play is never blocked.
 - Both Plus extras (Neon Night and any color) are listed in `B.db.premium.FEATURES` and shown on the Plus card in Settings. "Preview Plus on this device" is a testing switch; **there is no payment code anywhere.**
 - **Decide:** whether these are the right two Plus perks, and whether to keep or hide the preview switch before launch.
+
+## Step 9: SEO, icons, share preview, 404 page
+- `index.html`: a real meta description, theme color, favicon, Apple icon, web manifest, and Open Graph and Twitter tags. Links shared in iMessage, Discord and so on now show a big preview picture.
+- `assets/favicon.svg`: a pixel football on turf. `icon-180.png` and `icon-512.png` are made from it.
+- `assets/og-image.png` (1200×630) is a screenshot of the real title screen. `tools/make-images.js` rebuilds it and the icons (it uses Playwright, which is free and only needed if you want to redo the pictures).
+- `site.webmanifest`: "Add to Home Screen" gets a proper name and icon.
+- `404.html` at the root: a matching "Out of bounds!" page for mistyped URLs, with a button back. It works both on GitHub Pages under `/Birdi/` and on a root domain.
+- I kept the existing `claude:search` meta tag as it was (it's your content).
+- **Decide:** the share tags point at `https://ewop1118.github.io/Birdi/`. If you move to Netlify, Vercel or your own domain, update the 4 URLs at the top of `index.html`.
