@@ -13,7 +13,8 @@
      "main": "Brown v. Board of Education",
      "aliases": [
       "brown v board",
-      "brown v board of education"
+      "brown v board of education",
+      "Brown"
      ],
      "p": 0.21
     },
@@ -92,7 +93,8 @@
     {
      "main": "Citizens United v. FEC",
      "aliases": [
-      "citizens united"
+      "citizens united",
+      "Citizens United v. Federal Election Commission"
      ],
      "p": 0.022
     },
@@ -115,7 +117,8 @@
     {
      "main": "Korematsu v. United States",
      "aliases": [
-      "korematsu"
+      "korematsu",
+      "Korematsu v. US"
      ],
      "p": 0.0022
     },
@@ -131,14 +134,16 @@
      "main": "New York Times v. Sullivan",
      "aliases": [
       "nyt v sullivan",
-      "times v sullivan"
+      "times v sullivan",
+      "Sullivan"
      ],
      "p": 0.0016
     },
     {
      "main": "United States v. Nixon",
      "aliases": [
-      "us v nixon"
+      "us v nixon",
+      "Nixon tapes case"
      ],
      "p": 0.0014
     },
@@ -153,7 +158,8 @@
     {
      "main": "Texas v. Johnson",
      "aliases": [
-      "texas v johnson"
+      "texas v johnson",
+      "Flag burning case"
      ],
      "p": 0.0011
     },
@@ -167,14 +173,16 @@
     {
      "main": "Schenck v. United States",
      "aliases": [
-      "schenck"
+      "schenck",
+      "Schenck v. US"
      ],
      "p": 0.00082
     },
     {
      "main": "Baker v. Carr",
      "aliases": [
-      "baker v carr"
+      "baker v carr",
+      "Baker"
      ],
      "p": 0.00071
     },
@@ -188,7 +196,9 @@
     {
      "main": "Regents v. Bakke",
      "aliases": [
-      "bakke"
+      "bakke",
+      "Regents of the University of California v. Bakke",
+      "UC Regents v. Bakke"
      ],
      "p": 0.00054
     },
@@ -203,14 +213,16 @@
     {
      "main": "Worcester v. Georgia",
      "aliases": [
-      "worcester v georgia"
+      "worcester v georgia",
+      "Worcester"
      ],
      "p": 0.00041
     },
     {
      "main": "Lochner v. New York",
      "aliases": [
-      "lochner"
+      "lochner",
+      "Lochner v NY"
      ],
      "p": 0.00035
     },
@@ -224,35 +236,40 @@
     {
      "main": "Terry v. Ohio",
      "aliases": [
-      "terry v ohio"
+      "terry v ohio",
+      "Terry"
      ],
      "p": 0.00027
     },
     {
      "main": "Hazelwood v. Kuhlmeier",
      "aliases": [
-      "hazelwood"
+      "hazelwood",
+      "Hazelwood School District v. Kuhlmeier"
      ],
      "p": 0.00023
     },
     {
      "main": "Shelby County v. Holder",
      "aliases": [
-      "shelby county"
+      "shelby county",
+      "Shelby v. Holder"
      ],
      "p": 0.0002
     },
     {
      "main": "Dobbs v. Jackson",
      "aliases": [
-      "dobbs"
+      "dobbs",
+      "Dobbs v. Jackson Women's Health"
      ],
      "p": 0.00018
     },
     {
      "main": "Gitlow v. New York",
      "aliases": [
-      "gitlow"
+      "gitlow",
+      "Gitlow v NY"
      ],
      "p": 0.00015
     },
@@ -272,7 +289,10 @@
    "answers": [
     {
      "main": "Separation of powers",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Separation of power"
+     ]
     },
     {
      "main": "Checks and balances",
@@ -284,11 +304,17 @@
     },
     {
      "main": "Popular sovereignty",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Sovereignty of the people"
+     ]
     },
     {
      "main": "Limited government",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Limited"
+     ]
     },
     {
      "main": "Rule of law",
@@ -296,11 +322,17 @@
     },
     {
      "main": "Individual rights",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Individual liberties"
+     ]
     },
     {
      "main": "Republicanism",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Republican government"
+     ]
     },
     {
      "main": "Judicial review",
@@ -308,15 +340,26 @@
     },
     {
      "main": "Natural rights",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Unalienable rights",
+      "Inalienable rights"
+     ]
     },
     {
      "main": "Social contract",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Social contract theory"
+     ]
     },
     {
      "main": "Enumerated powers",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Expressed powers",
+      "Delegated powers"
+     ]
     },
     {
      "main": "Reserved powers",
@@ -332,15 +375,24 @@
     },
     {
      "main": "Supremacy clause",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Supremacy"
+     ]
     },
     {
      "main": "Consent of the governed",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Consent"
+     ]
     },
     {
      "main": "Majority rule with minority rights",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Majority rule"
+     ]
     },
     {
      "main": "Representative democracy",
@@ -348,7 +400,10 @@
     },
     {
      "main": "Due process",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Due process of law"
+     ]
     },
     {
      "main": "Federal supremacy",
@@ -372,11 +427,17 @@
     },
     {
      "main": "Constitution",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "U.S. Constitution"
+     ]
     },
     {
      "main": "Articles of Confederation",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "The Articles"
+     ]
     },
     {
      "main": "Bill of Rights",
@@ -384,35 +445,68 @@
     },
     {
      "main": "Federalist No. 10",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Federalist 10",
+      "Fed 10",
+      "Federalist #10"
+     ]
     },
     {
      "main": "Federalist No. 51",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Federalist 51",
+      "Fed 51",
+      "Federalist #51"
+     ]
     },
     {
      "main": "Brutus No. 1",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Brutus 1",
+      "Brutus #1"
+     ]
     },
     {
      "main": "Federalist No. 70",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Federalist 70",
+      "Fed 70"
+     ]
     },
     {
      "main": "Federalist No. 78",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Federalist 78",
+      "Fed 78"
+     ]
     },
     {
      "main": "Letter from Birmingham Jail",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Letter from a Birmingham Jail",
+      "Birmingham Jail"
+     ]
     },
     {
      "main": "Second Treatise of Government",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Second Treatise",
+      "Two Treatises of Government"
+     ]
     },
     {
      "main": "Federalist Papers",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "The Federalist"
+     ]
     },
     {
      "main": "Anti-Federalist Papers",
@@ -428,7 +522,10 @@
     },
     {
      "main": "Northwest Ordinance",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Northwest Ordinance of 1787"
+     ]
     },
     {
      "main": "Spirit of the Laws",
@@ -448,7 +545,10 @@
    "answers": [
     {
      "main": "Participatory democracy",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Participatory"
+     ]
     },
     {
      "main": "Pluralist democracy",
@@ -466,15 +566,24 @@
     },
     {
      "main": "Direct democracy",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Pure democracy"
+     ]
     },
     {
      "main": "Representative democracy",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Indirect democracy"
+     ]
     },
     {
      "main": "Republic",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Republicanism"
+     ]
     },
     {
      "main": "Hyperpluralism",
@@ -482,7 +591,10 @@
     },
     {
      "main": "Majoritarianism",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Majoritarian"
+     ]
     },
     {
      "main": "Liberal democracy",
@@ -490,11 +602,17 @@
     },
     {
      "main": "Deliberative democracy",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Deliberative"
+     ]
     },
     {
      "main": "Madisonian democracy",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Madisonian model"
+     ]
     },
     {
      "main": "Polyarchy",
@@ -510,7 +628,10 @@
     },
     {
      "main": "Power elite theory",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Power elite"
+     ]
     },
     {
      "main": "Interest group pluralism",
@@ -518,7 +639,10 @@
     },
     {
      "main": "Constitutional republic",
-     "p": 0.00083
+     "p": 0.00083,
+     "aliases": [
+      "Constitutional"
+     ]
     },
     {
      "main": "Federal republic",
@@ -538,11 +662,18 @@
    "answers": [
     {
      "main": "Make laws",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Legislate",
+      "Pass laws"
+     ]
     },
     {
      "main": "Declare war",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Declaring war"
+     ]
     },
     {
      "main": "Tax",
@@ -553,11 +684,17 @@
     },
     {
      "main": "Coin money",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Print money"
+     ]
     },
     {
      "main": "Impeach",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Impeachment"
+     ]
     },
     {
      "main": "Regulate interstate commerce",
@@ -568,23 +705,39 @@
     },
     {
      "main": "Raise an army",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Raise and support armies",
+      "Raise armies"
+     ]
     },
     {
      "main": "Borrow money",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Borrowing"
+     ]
     },
     {
      "main": "Override a veto",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Veto override"
+     ]
     },
     {
      "main": "Approve treaties",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Ratify treaties"
+     ]
     },
     {
      "main": "Confirm appointments",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Confirmation"
+     ]
     },
     {
      "main": "Necessary and proper clause",
@@ -595,11 +748,17 @@
     },
     {
      "main": "Power of the purse",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Appropriations"
+     ]
     },
     {
      "main": "Establish lower courts",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Create lower courts"
+     ]
     },
     {
      "main": "Naturalization",
@@ -607,19 +766,32 @@
     },
     {
      "main": "Post offices",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Post roads"
+     ]
     },
     {
      "main": "Copyrights and patents",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Patents",
+      "Copyrights"
+     ]
     },
     {
      "main": "Oversight",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Congressional oversight"
+     ]
     },
     {
      "main": "Propose amendments",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Propose constitutional amendments"
+     ]
     },
     {
      "main": "Admit new states",
@@ -627,11 +799,17 @@
     },
     {
      "main": "Govern D.C.",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Govern the District of Columbia"
+     ]
     },
     {
      "main": "Subpoena",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Subpoena power"
+     ]
     },
     {
      "main": "Impeachment trial",
@@ -651,11 +829,18 @@
    "answers": [
     {
      "main": "Introduction",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Introduce the bill",
+      "Bill introduced"
+     ]
     },
     {
      "main": "Committee",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Committee review"
+     ]
     },
     {
      "main": "Vote",
@@ -663,7 +848,11 @@
     },
     {
      "main": "Signed by the president",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Presidential signature",
+      "President signs"
+     ]
     },
     {
      "main": "Veto",
@@ -671,7 +860,10 @@
     },
     {
      "main": "Subcommittee",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Subcommittee review"
+     ]
     },
     {
      "main": "Markup",
@@ -679,7 +871,10 @@
     },
     {
      "main": "Floor debate",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Debate"
+     ]
     },
     {
      "main": "Conference committee",
@@ -687,19 +882,31 @@
     },
     {
      "main": "Pocket veto",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Pocket"
+     ]
     },
     {
      "main": "Veto override",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Override"
+     ]
     },
     {
      "main": "Discharge petition",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Discharge"
+     ]
     },
     {
      "main": "Rules Committee",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "House Rules Committee"
+     ]
     },
     {
      "main": "Filibuster",
@@ -707,7 +914,10 @@
     },
     {
      "main": "Cloture",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Cloture vote"
+     ]
     },
     {
      "main": "Hold",
@@ -719,7 +929,10 @@
     },
     {
      "main": "Unanimous consent",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Unanimous consent agreement"
+     ]
     },
     {
      "main": "Committee of the Whole",
@@ -727,11 +940,17 @@
     },
     {
      "main": "Hearings",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Committee hearings"
+     ]
     },
     {
      "main": "Reported out",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Report out"
+     ]
     },
     {
      "main": "Engrossed bill",
@@ -743,7 +962,10 @@
     },
     {
      "main": "Reconciliation",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Budget reconciliation"
+     ]
     }
    ],
    "decoys": [
@@ -759,47 +981,80 @@
    "answers": [
     {
      "main": "Senate has 100 members",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "100 senators"
+     ]
     },
     {
      "main": "House has 435 members",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "435 representatives"
+     ]
     },
     {
      "main": "Senators serve 6 years",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Six-year terms"
+     ]
     },
     {
      "main": "Representatives serve 2 years",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Two-year terms"
+     ]
     },
     {
      "main": "House starts revenue bills",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Revenue bills"
+     ]
     },
     {
      "main": "Senate confirms appointments",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Confirmations"
+     ]
     },
     {
      "main": "Senate ratifies treaties",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Treaties"
+     ]
     },
     {
      "main": "House impeaches",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Impeachment"
+     ]
     },
     {
      "main": "Senate holds impeachment trials",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Impeachment trials"
+     ]
     },
     {
      "main": "Filibuster in Senate",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Filibuster"
+     ]
     },
     {
      "main": "Rules Committee in the House",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Rules Committee"
+     ]
     },
     {
      "main": "Speaker of the House",
@@ -807,7 +1062,10 @@
     },
     {
      "main": "President pro tempore",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "President pro tem"
+     ]
     },
     {
      "main": "Unlimited debate in Senate",
@@ -815,7 +1073,10 @@
     },
     {
      "main": "Age 25 vs 30",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Age requirements"
+     ]
     },
     {
      "main": "Apportionment by population",
@@ -835,7 +1096,10 @@
     },
     {
      "main": "Staggered elections",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Staggered terms"
+     ]
     },
     {
      "main": "Germane amendments",
@@ -855,11 +1119,17 @@
    "answers": [
     {
      "main": "Speaker of the House",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Speaker"
+     ]
     },
     {
      "main": "Senate Majority Leader",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Majority Leader"
+     ]
     },
     {
      "main": "Minority Leader",
@@ -867,19 +1137,34 @@
     },
     {
      "main": "Whip",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Party whip"
+     ]
     },
     {
      "main": "President pro tempore",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "President pro tem",
+      "Pro tem"
+     ]
     },
     {
      "main": "Vice President as President of the Senate",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Vice President",
+      "President of the Senate"
+     ]
     },
     {
      "main": "Committee chair",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Committee chairman",
+      "Chair"
+     ]
     },
     {
      "main": "House Majority Leader",
@@ -899,7 +1184,10 @@
     },
     {
      "main": "Party caucus",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Caucus"
+     ]
     },
     {
      "main": "Conference chair",
@@ -939,31 +1227,53 @@
    "answers": [
     {
      "main": "Standing committee",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Standing"
+     ]
     },
     {
      "main": "Select committee",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Select",
+      "Special committee"
+     ]
     },
     {
      "main": "Joint committee",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Joint"
+     ]
     },
     {
      "main": "Conference committee",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Conference"
+     ]
     },
     {
      "main": "Rules Committee",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "House Rules Committee"
+     ]
     },
     {
      "main": "Ways and Means Committee",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Ways and Means"
+     ]
     },
     {
      "main": "Appropriations Committee",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Appropriations"
+     ]
     },
     {
      "main": "Subcommittee",
@@ -971,7 +1281,10 @@
     },
     {
      "main": "House Judiciary Committee",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Judiciary Committee"
+     ]
     },
     {
      "main": "Senate Judiciary Committee",
@@ -979,15 +1292,24 @@
     },
     {
      "main": "Armed Services Committee",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Armed Services"
+     ]
     },
     {
      "main": "Foreign Relations Committee",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Foreign Relations"
+     ]
     },
     {
      "main": "Finance Committee",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Senate Finance Committee"
+     ]
     },
     {
      "main": "Budget Committee",
@@ -995,7 +1317,10 @@
     },
     {
      "main": "Intelligence Committee",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Intelligence"
+     ]
     },
     {
      "main": "Ethics Committee",
@@ -1003,7 +1328,10 @@
     },
     {
      "main": "Oversight Committee",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Oversight"
+     ]
     },
     {
      "main": "Ad hoc committee",
@@ -1031,27 +1359,46 @@
     },
     {
      "main": "Pardon",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Pardons"
+     ]
     },
     {
      "main": "Make treaties",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Negotiate treaties",
+      "Treaties"
+     ]
     },
     {
      "main": "Executive order",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Executive orders"
+     ]
     },
     {
      "main": "Appoint judges",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Nominate judges"
+     ]
     },
     {
      "main": "Appoint cabinet",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Appoint cabinet members"
+     ]
     },
     {
      "main": "State of the Union",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "State of the Union address"
+     ]
     },
     {
      "main": "Bully pulpit",
@@ -1059,11 +1406,17 @@
     },
     {
      "main": "Executive agreement",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Executive agreements"
+     ]
     },
     {
      "main": "Signing statement",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Signing statements"
+     ]
     },
     {
      "main": "Executive privilege",
@@ -1071,7 +1424,10 @@
     },
     {
      "main": "Convene Congress",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Call special sessions"
+     ]
     },
     {
      "main": "Receive ambassadors",
@@ -1079,7 +1435,10 @@
     },
     {
      "main": "Recess appointment",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Recess appointments"
+     ]
     },
     {
      "main": "Pocket veto",
@@ -1099,7 +1458,10 @@
     },
     {
      "main": "Chief diplomat",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Head of state"
+     ]
     },
     {
      "main": "Chief executive",
@@ -1111,7 +1473,10 @@
     },
     {
      "main": "Grant reprieves",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Reprieves"
+     ]
     }
    ],
    "decoys": [
@@ -1134,51 +1499,97 @@
     },
     {
      "main": "Department of Defense",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Defense Department",
+      "DoD",
+      "Pentagon"
+     ]
     },
     {
      "main": "Department of Education",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Education Department"
+     ]
     },
     {
      "main": "Department of Justice",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Justice Department",
+      "DOJ"
+     ]
     },
     {
      "main": "Treasury",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Department of the Treasury",
+      "Treasury Department"
+     ]
     },
     {
      "main": "Department of Homeland Security",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Homeland Security",
+      "DHS"
+     ]
     },
     {
      "main": "Department of Labor",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Labor Department"
+     ]
     },
     {
      "main": "Department of Agriculture",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Agriculture Department",
+      "USDA"
+     ]
     },
     {
      "main": "Department of Energy",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Energy Department",
+      "DOE"
+     ]
     },
     {
      "main": "Department of Commerce",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Commerce Department"
+     ]
     },
     {
      "main": "Department of Health and Human Services",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "HHS",
+      "Health and Human Services"
+     ]
     },
     {
      "main": "Department of the Interior",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Interior Department",
+      "Interior"
+     ]
     },
     {
      "main": "Department of Transportation",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Transportation Department",
+      "DOT"
+     ]
     },
     {
      "main": "Department of Housing and Urban Development",
@@ -1189,7 +1600,11 @@
     },
     {
      "main": "Department of Veterans Affairs",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Veterans Affairs",
+      "VA"
+     ]
     },
     {
      "main": "Department of War",
@@ -1197,15 +1612,24 @@
     },
     {
      "main": "Department of Health, Education, and Welfare",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "HEW"
+     ]
     },
     {
      "main": "Department of the Navy",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Navy Department"
+     ]
     },
     {
      "main": "Post Office Department",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Post Office"
+     ]
     }
    ],
    "decoys": [
@@ -1221,79 +1645,137 @@
    "answers": [
     {
      "main": "FBI",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Federal Bureau of Investigation"
+     ]
     },
     {
      "main": "CIA",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Central Intelligence Agency"
+     ]
     },
     {
      "main": "NASA",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "National Aeronautics and Space Administration"
+     ]
     },
     {
      "main": "IRS",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Internal Revenue Service"
+     ]
     },
     {
      "main": "EPA",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Environmental Protection Agency"
+     ]
     },
     {
      "main": "FDA",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Food and Drug Administration"
+     ]
     },
     {
      "main": "FCC",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Federal Communications Commission"
+     ]
     },
     {
      "main": "SEC",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Securities and Exchange Commission"
+     ]
     },
     {
      "main": "Federal Reserve",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "The Fed",
+      "Federal Reserve System"
+     ]
     },
     {
      "main": "FEMA",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Federal Emergency Management Agency"
+     ]
     },
     {
      "main": "Social Security Administration",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "SSA"
+     ]
     },
     {
      "main": "FTC",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Federal Trade Commission"
+     ]
     },
     {
      "main": "NLRB",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "National Labor Relations Board"
+     ]
     },
     {
      "main": "FEC",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Federal Election Commission"
+     ]
     },
     {
      "main": "NRC",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Nuclear Regulatory Commission"
+     ]
     },
     {
      "main": "CDC",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Centers for Disease Control"
+     ]
     },
     {
      "main": "OSHA",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Occupational Safety and Health Administration"
+     ]
     },
     {
      "main": "EEOC",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Equal Employment Opportunity Commission"
+     ]
     },
     {
      "main": "TSA",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Transportation Security Administration"
+     ]
     },
     {
      "main": "Peace Corps",
@@ -1301,7 +1783,11 @@
     },
     {
      "main": "USPS",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Postal Service",
+      "U.S. Postal Service"
+     ]
     },
     {
      "main": "Amtrak",
@@ -1309,15 +1795,24 @@
     },
     {
      "main": "Consumer Product Safety Commission",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "CPSC"
+     ]
     },
     {
      "main": "National Transportation Safety Board",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "NTSB"
+     ]
     },
     {
      "main": "Office of Management and Budget",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "OMB"
+     ]
     }
    ],
    "decoys": [
@@ -1337,19 +1832,31 @@
     },
     {
      "main": "Agency",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Agencies"
+     ]
     },
     {
      "main": "Civil service",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Civil servants"
+     ]
     },
     {
      "main": "Regulation",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Regulations"
+     ]
     },
     {
      "main": "Red tape",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Bureaucratic red tape"
+     ]
     },
     {
      "main": "Iron triangle",
@@ -1357,7 +1864,10 @@
     },
     {
      "main": "Issue network",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Issue networks"
+     ]
     },
     {
      "main": "Patronage",
@@ -1365,11 +1875,17 @@
     },
     {
      "main": "Spoils system",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Spoils"
+     ]
     },
     {
      "main": "Merit system",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Merit-based hiring"
+     ]
     },
     {
      "main": "Discretionary authority",
@@ -1377,7 +1893,10 @@
     },
     {
      "main": "Pendleton Act",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Pendleton Civil Service Reform Act"
+     ]
     },
     {
      "main": "Hatch Act",
@@ -1385,15 +1904,24 @@
     },
     {
      "main": "Rule-making authority",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Rulemaking"
+     ]
     },
     {
      "main": "Congressional oversight",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Oversight"
+     ]
     },
     {
      "main": "Delegated discretionary authority",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Delegated authority"
+     ]
     },
     {
      "main": "Compliance monitoring",
@@ -1401,15 +1929,24 @@
     },
     {
      "main": "Government corporation",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Government corporations"
+     ]
     },
     {
      "main": "Independent executive agency",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Independent agency"
+     ]
     },
     {
      "main": "Regulatory commission",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Independent regulatory commission"
+     ]
     },
     {
      "main": "Federal Register",
@@ -1441,7 +1978,11 @@
     },
     {
      "main": "District court",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "District courts",
+      "U.S. District Court"
+     ]
     },
     {
      "main": "Court of appeals",
@@ -1452,31 +1993,53 @@
     },
     {
      "main": "Federal court",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Federal courts"
+     ]
     },
     {
      "main": "State court",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "State courts"
+     ]
     },
     {
      "main": "Original jurisdiction",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Original"
+     ]
     },
     {
      "main": "Appellate jurisdiction",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Appellate"
+     ]
     },
     {
      "main": "Chief Justice",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Chief justice of the United States"
+     ]
     },
     {
      "main": "Associate justice",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Associate justices"
+     ]
     },
     {
      "main": "Writ of certiorari",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Certiorari",
+      "Cert"
+     ]
     },
     {
      "main": "Rule of four",
@@ -1488,7 +2051,11 @@
     },
     {
      "main": "Amicus curiae brief",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Amicus brief",
+      "Amicus curiae"
+     ]
     },
     {
      "main": "Majority opinion",
@@ -1496,15 +2063,24 @@
     },
     {
      "main": "Dissenting opinion",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Dissent"
+     ]
     },
     {
      "main": "Concurring opinion",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Concurrence"
+     ]
     },
     {
      "main": "Per curiam",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Per curiam opinion"
+     ]
     },
     {
      "main": "Court of Federal Claims",
@@ -1520,7 +2096,11 @@
     },
     {
      "main": "FISA court",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "FISC",
+      "Foreign Intelligence Surveillance Court"
+     ]
     },
     {
      "main": "Senatorial courtesy",
@@ -1540,11 +2120,17 @@
    "answers": [
     {
      "main": "Judicial activism",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Activism"
+     ]
     },
     {
      "main": "Judicial restraint",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Restraint"
+     ]
     },
     {
      "main": "Judicial review",
@@ -1552,11 +2138,17 @@
     },
     {
      "main": "Precedent",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Precedents"
+     ]
     },
     {
      "main": "Stare decisis",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Let the decision stand"
+     ]
     },
     {
      "main": "Originalism",
@@ -1564,15 +2156,26 @@
     },
     {
      "main": "Living Constitution",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Living constitutionalism"
+     ]
     },
     {
      "main": "Strict constructionism",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Strict construction",
+      "Strict constructionist"
+     ]
     },
     {
      "main": "Loose constructionism",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Loose construction",
+      "Broad construction"
+     ]
     },
     {
      "main": "Textualism",
@@ -1604,7 +2207,10 @@
     },
     {
      "main": "Political question doctrine",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Political question"
+     ]
     },
     {
      "main": "Standing",
@@ -1620,7 +2226,10 @@
     },
     {
      "main": "Judicial independence",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Independent judiciary"
+     ]
     }
    ],
    "decoys": [
@@ -1636,35 +2245,62 @@
    "answers": [
     {
      "main": "Freedom of speech",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Free speech"
+     ]
     },
     {
      "main": "Freedom of religion",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Religious freedom"
+     ]
     },
     {
      "main": "Freedom of the press",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Free press",
+      "Press"
+     ]
     },
     {
      "main": "Freedom of assembly",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Right to assemble",
+      "Assembly"
+     ]
     },
     {
      "main": "Right to petition",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Petition",
+      "Petition the government"
+     ]
     },
     {
      "main": "Establishment clause",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Establishment"
+     ]
     },
     {
      "main": "Free exercise clause",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Free exercise"
+     ]
     },
     {
      "main": "Symbolic speech",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Symbolic"
+     ]
     },
     {
      "main": "Freedom of association",
@@ -1672,7 +2308,10 @@
     },
     {
      "main": "Prior restraint protection",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Prior restraint"
+     ]
     },
     {
      "main": "Commercial speech",
@@ -1680,15 +2319,24 @@
     },
     {
      "main": "Lemon test",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Lemon v. Kurtzman"
+     ]
     },
     {
      "main": "Clear and present danger",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Clear and present danger test"
+     ]
     },
     {
      "main": "Time, place and manner restrictions",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Time place and manner"
+     ]
     },
     {
      "main": "Libel",
@@ -1716,7 +2364,10 @@
     },
     {
      "main": "Separation of church and state",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Church and state"
+     ]
     },
     {
      "main": "Expressive conduct",
@@ -1743,11 +2394,18 @@
     },
     {
      "main": "Right to remain silent",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Remain silent"
+     ]
     },
     {
      "main": "Trial by jury",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Jury trial",
+      "Right to a jury trial"
+     ]
     },
     {
      "main": "Due process",
@@ -1755,27 +2413,46 @@
     },
     {
      "main": "Protection against self-incrimination",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Self-incrimination",
+      "Pleading the Fifth"
+     ]
     },
     {
      "main": "Protection against double jeopardy",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Double jeopardy"
+     ]
     },
     {
      "main": "Speedy and public trial",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Speedy trial"
+     ]
     },
     {
      "main": "Protection from unreasonable searches",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Unreasonable searches and seizures"
+     ]
     },
     {
      "main": "No cruel and unusual punishment",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Cruel and unusual punishment"
+     ]
     },
     {
      "main": "Miranda rights",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Miranda warning"
+     ]
     },
     {
      "main": "Exclusionary rule",
@@ -1787,7 +2464,10 @@
     },
     {
      "main": "Search warrant",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Warrant"
+     ]
     },
     {
      "main": "Habeas corpus",
@@ -1795,31 +2475,52 @@
     },
     {
      "main": "Grand jury indictment",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Grand jury"
+     ]
     },
     {
      "main": "Confront witnesses",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Confrontation clause"
+     ]
     },
     {
      "main": "Excessive bail",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "No excessive bail"
+     ]
     },
     {
      "main": "Presumption of innocence",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Innocent until proven guilty"
+     ]
     },
     {
      "main": "Right to an impartial jury",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Impartial jury"
+     ]
     },
     {
      "main": "Ex post facto protection",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Ex post facto"
+     ]
     },
     {
      "main": "Bill of attainder protection",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Bill of attainder"
+     ]
     },
     {
      "main": "Public defender",
@@ -1839,11 +2540,19 @@
    "answers": [
     {
      "main": "Civil Rights Act of 1964",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Civil Rights Act",
+      "1964 Civil Rights Act"
+     ]
     },
     {
      "main": "Voting Rights Act of 1965",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Voting Rights Act",
+      "VRA"
+     ]
     },
     {
      "main": "14th Amendment",
@@ -1874,7 +2583,10 @@
     },
     {
      "main": "24th Amendment",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Twenty-fourth Amendment"
+     ]
     },
     {
      "main": "Civil Rights Act of 1968",
@@ -1885,15 +2597,24 @@
     },
     {
      "main": "Equal Pay Act",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Equal Pay Act of 1963"
+     ]
     },
     {
      "main": "Age Discrimination in Employment Act",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "ADEA"
+     ]
     },
     {
      "main": "26th Amendment",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Twenty-sixth Amendment"
+     ]
     },
     {
      "main": "Civil Rights Act of 1957",
@@ -1901,19 +2622,31 @@
     },
     {
      "main": "Equal Rights Amendment",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "ERA"
+     ]
     },
     {
      "main": "Lilly Ledbetter Fair Pay Act",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Lilly Ledbetter Act"
+     ]
     },
     {
      "main": "Indian Citizenship Act",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Indian Citizenship Act of 1924"
+     ]
     },
     {
      "main": "Rehabilitation Act",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Rehabilitation Act of 1973"
+     ]
     },
     {
      "main": "Pregnancy Discrimination Act",
@@ -1921,11 +2654,17 @@
     },
     {
      "main": "Help America Vote Act",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "HAVA"
+     ]
     },
     {
      "main": "Motor Voter Act",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "National Voter Registration Act"
+     ]
     }
    ],
    "decoys": [
@@ -1941,11 +2680,17 @@
    "answers": [
     {
      "main": "Equal protection clause",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Equal protection"
+     ]
     },
     {
      "main": "Due process clause",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Due process"
+     ]
     },
     {
      "main": "Incorporation",
@@ -1957,19 +2702,31 @@
     },
     {
      "main": "Selective incorporation",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Incorporation doctrine"
+     ]
     },
     {
      "main": "Privileges or immunities clause",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Privileges or immunities"
+     ]
     },
     {
      "main": "Substantive due process",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Substantive"
+     ]
     },
     {
      "main": "Procedural due process",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Procedural"
+     ]
     },
     {
      "main": "Total incorporation",
@@ -1985,11 +2742,17 @@
     },
     {
      "main": "Rational basis test",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Rational basis"
+     ]
     },
     {
      "main": "Suspect classification",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Suspect class"
+     ]
     },
     {
      "main": "Affirmative action",
@@ -1997,11 +2760,17 @@
     },
     {
      "main": "De jure segregation",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "De jure"
+     ]
     },
     {
      "main": "De facto segregation",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "De facto"
+     ]
     },
     {
      "main": "Gitlow v. New York",
@@ -2037,11 +2806,17 @@
     },
     {
      "main": "Block grant",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Block grants"
+     ]
     },
     {
      "main": "Categorical grant",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Categorical grants"
+     ]
     },
     {
      "main": "Fiscal federalism",
@@ -2053,11 +2828,17 @@
     },
     {
      "main": "Unfunded mandate",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Unfunded mandates"
+     ]
     },
     {
      "main": "Mandate",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Mandates"
+     ]
     },
     {
      "main": "Devolution",
@@ -2081,11 +2862,17 @@
     },
     {
      "main": "Project grant",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Project grants"
+     ]
     },
     {
      "main": "Formula grant",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Formula grants"
+     ]
     },
     {
      "main": "Creative federalism",
@@ -2101,11 +2888,17 @@
     },
     {
      "main": "Full faith and credit clause",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Full faith and credit"
+     ]
     },
     {
      "main": "Privileges and immunities clause",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Privileges and immunities"
+     ]
     },
     {
      "main": "Extradition",
@@ -2125,7 +2918,10 @@
    "answers": [
     {
      "main": "Primary",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Primary election"
+     ]
     },
     {
      "main": "General election",
@@ -2133,7 +2929,11 @@
     },
     {
      "main": "Midterm election",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Midterms",
+      "Midterm elections"
+     ]
     },
     {
      "main": "Electoral College",
@@ -2145,11 +2945,17 @@
     },
     {
      "main": "Closed primary",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Closed"
+     ]
     },
     {
      "main": "Open primary",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Open"
+     ]
     },
     {
      "main": "Winner-take-all",
@@ -2157,11 +2963,17 @@
     },
     {
      "main": "Runoff",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Runoff election"
+     ]
     },
     {
      "main": "Recall election",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Recall"
+     ]
     },
     {
      "main": "Popular vote",
@@ -2169,23 +2981,39 @@
     },
     {
      "main": "Blanket primary",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Blanket"
+     ]
     },
     {
      "main": "Jungle primary",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Top-two primary"
+     ]
     },
     {
      "main": "Superdelegates",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Superdelegate"
+     ]
     },
     {
      "main": "Proportional representation",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Proportional"
+     ]
     },
     {
      "main": "Ranked-choice voting",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "RCV",
+      "Instant runoff"
+     ]
     },
     {
      "main": "Plurality",
@@ -2213,11 +3041,17 @@
     },
     {
      "main": "Faithless elector",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Faithless electors"
+     ]
     },
     {
      "main": "Single-member district",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Single-member districts"
+     ]
     }
    ],
    "decoys": [
@@ -2245,7 +3079,11 @@
     },
     {
      "main": "Party identification",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Party ID",
+      "Partisanship"
+     ]
     },
     {
      "main": "Race",
@@ -2265,7 +3103,11 @@
     },
     {
      "main": "Candidate's personality",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Candidate characteristics",
+      "Personality"
+     ]
     },
     {
      "main": "Issues",
@@ -2273,31 +3115,52 @@
     },
     {
      "main": "Voter ID laws",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Voter ID"
+     ]
     },
     {
      "main": "Rational choice voting",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Rational choice"
+     ]
     },
     {
      "main": "Retrospective voting",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Retrospective"
+     ]
     },
     {
      "main": "Prospective voting",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Prospective"
+     ]
     },
     {
      "main": "Party-line voting",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Straight-ticket voting"
+     ]
     },
     {
      "main": "Political efficacy",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Efficacy"
+     ]
     },
     {
      "main": "Registration requirements",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Voter registration"
+     ]
     },
     {
      "main": "Gender gap",
@@ -2305,7 +3168,10 @@
     },
     {
      "main": "Incumbency",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Incumbency advantage"
+     ]
     },
     {
      "main": "Political socialization",
@@ -2325,7 +3191,12 @@
     },
     {
      "main": "Mail-in ballots",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Mail-in voting",
+      "Absentee ballots",
+      "Vote by mail"
+     ]
     }
    ],
    "decoys": [
@@ -2376,15 +3247,24 @@
     },
     {
      "main": "Generational effects",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Generational effect"
+     ]
     },
     {
      "main": "Political events",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Major events"
+     ]
     },
     {
      "main": "Civic organizations",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Civic groups"
+     ]
     },
     {
      "main": "Lifecycle effects",
@@ -2392,7 +3272,10 @@
     },
     {
      "main": "Period effects",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Period effect"
+     ]
     },
     {
      "main": "Globalization",
@@ -2400,11 +3283,17 @@
     },
     {
      "main": "Opinion leaders",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Opinion leader"
+     ]
     },
     {
      "main": "Military service",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Military"
+     ]
     },
     {
      "main": "Teachers",
@@ -2420,7 +3309,10 @@
     },
     {
      "main": "Cohort effects",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Cohort effect"
+     ]
     }
    ],
    "decoys": [
@@ -2436,11 +3328,17 @@
    "answers": [
     {
      "main": "Liberal",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Liberalism"
+     ]
     },
     {
      "main": "Conservative",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Conservatism"
+     ]
     },
     {
      "main": "Moderate",
@@ -2448,27 +3346,45 @@
     },
     {
      "main": "Libertarian",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Libertarianism"
+     ]
     },
     {
      "main": "Socialist",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Socialism"
+     ]
     },
     {
      "main": "Progressive",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Progressivism"
+     ]
     },
     {
      "main": "Populist",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Populism"
+     ]
     },
     {
      "main": "Left wing",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Left"
+     ]
     },
     {
      "main": "Right wing",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Right"
+     ]
     },
     {
      "main": "Centrist",
@@ -2480,19 +3396,32 @@
     },
     {
      "main": "Neoconservative",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Neocon",
+      "Neoconservatism"
+     ]
     },
     {
      "main": "Neoliberal",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Neoliberalism"
+     ]
     },
     {
      "main": "Social conservative",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Social conservatism"
+     ]
     },
     {
      "main": "Fiscal conservative",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Fiscal conservatism"
+     ]
     },
     {
      "main": "Communitarian",
@@ -2500,19 +3429,31 @@
     },
     {
      "main": "Authoritarian",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Authoritarianism"
+     ]
     },
     {
      "main": "Democratic socialist",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Democratic socialism"
+     ]
     },
     {
      "main": "Green politics",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Green"
+     ]
     },
     {
      "main": "Classical liberalism",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Classical liberal"
+     ]
     },
     {
      "main": "Paleoconservative",
@@ -2520,7 +3461,10 @@
     },
     {
      "main": "Anarchist",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Anarchism"
+     ]
     },
     {
      "main": "Statist",
@@ -2528,7 +3472,10 @@
     },
     {
      "main": "Nationalist",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Nationalism"
+     ]
     }
    ],
    "decoys": [
@@ -2544,7 +3491,11 @@
    "answers": [
     {
      "main": "Poll",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Polls",
+      "Polling"
+     ]
     },
     {
      "main": "Sample",
@@ -2552,7 +3503,11 @@
     },
     {
      "main": "Margin of error",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "MOE",
+      "Sampling margin"
+     ]
     },
     {
      "main": "Survey",
@@ -2560,23 +3515,38 @@
     },
     {
      "main": "Random sample",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Random sampling"
+     ]
     },
     {
      "main": "Exit poll",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Exit polls"
+     ]
     },
     {
      "main": "Tracking poll",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Tracking polls"
+     ]
     },
     {
      "main": "Push poll",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Push polls"
+     ]
     },
     {
      "main": "Benchmark poll",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Benchmark"
+     ]
     },
     {
      "main": "Sampling error",
@@ -2584,11 +3554,17 @@
     },
     {
      "main": "Representative sample",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Representative"
+     ]
     },
     {
      "main": "Question wording",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Wording"
+     ]
     },
     {
      "main": "Weighting",
@@ -2600,7 +3576,10 @@
     },
     {
      "main": "Straw poll",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Straw polls"
+     ]
     },
     {
      "main": "Entrance poll",
@@ -2608,7 +3587,10 @@
     },
     {
      "main": "Focus group",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Focus groups"
+     ]
     },
     {
      "main": "Bradley effect",
@@ -2620,11 +3602,17 @@
     },
     {
      "main": "Likely voters",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Likely voter"
+     ]
     },
     {
      "main": "Registered voters",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Registered voter"
+     ]
     },
     {
      "main": "Nonresponse bias",
@@ -2648,27 +3636,47 @@
    "answers": [
     {
      "main": "Recruit candidates",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Recruitment"
+     ]
     },
     {
      "main": "Nominate candidates",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Nomination"
+     ]
     },
     {
      "main": "Mobilize voters",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Voter mobilization",
+      "Get out the vote",
+      "GOTV"
+     ]
     },
     {
      "main": "Fundraising",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Raise money"
+     ]
     },
     {
      "main": "Party platform",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Platform"
+     ]
     },
     {
      "main": "Organize government",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Organize Congress"
+     ]
     },
     {
      "main": "Educate voters",
@@ -2684,7 +3692,10 @@
     },
     {
      "main": "Party coalition",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Coalition building"
+     ]
     },
     {
      "main": "Realignment",
@@ -2696,15 +3707,24 @@
     },
     {
      "main": "Critical election",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Realigning election"
+     ]
     },
     {
      "main": "Party machine",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Political machine"
+     ]
     },
     {
      "main": "National convention",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Nominating convention"
+     ]
     },
     {
      "main": "Party polarization",
@@ -2728,7 +3748,10 @@
     },
     {
      "main": "Duverger's law",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Duverger"
+     ]
     },
     {
      "main": "Party-in-the-electorate",
@@ -2748,7 +3771,10 @@
    "answers": [
     {
      "main": "Lobbying",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Lobbyists"
+     ]
     },
     {
      "main": "Interest group",
@@ -2763,11 +3789,17 @@
     },
     {
      "main": "Super PAC",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Super PACs"
+     ]
     },
     {
      "main": "Grassroots lobbying",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Grassroots"
+     ]
     },
     {
      "main": "Amicus brief",
@@ -2775,11 +3807,17 @@
     },
     {
      "main": "Litigation",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Lawsuits"
+     ]
     },
     {
      "main": "Campaign contributions",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Donations"
+     ]
     },
     {
      "main": "Single-issue group",
@@ -2799,7 +3837,10 @@
     },
     {
      "main": "Free rider problem",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Free riders"
+     ]
     },
     {
      "main": "Revolving door",
@@ -2807,7 +3848,11 @@
     },
     {
      "main": "527 group",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "527 groups",
+      "527"
+     ]
     },
     {
      "main": "Dark money",
@@ -2815,7 +3860,10 @@
     },
     {
      "main": "Astroturfing",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Astroturf"
+     ]
     },
     {
      "main": "Trade association",
@@ -2823,7 +3871,11 @@
     },
     {
      "main": "Labor union",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Unions",
+      "Labor unions"
+     ]
     },
     {
      "main": "Professional association",
@@ -2831,7 +3883,10 @@
     },
     {
      "main": "Direct lobbying",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Inside lobbying"
+     ]
     },
     {
      "main": "Grassroots mobilization",
@@ -2839,7 +3894,10 @@
     },
     {
      "main": "Endorsements",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Endorsement"
+     ]
     },
     {
      "main": "Protest",
@@ -2890,15 +3948,24 @@
     },
     {
      "main": "Hard money",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Direct contributions"
+     ]
     },
     {
      "main": "FEC",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Federal Election Commission"
+     ]
     },
     {
      "main": "501(c)(4)",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "501(c)(4) organization"
+     ]
     },
     {
      "main": "Dark money",
@@ -2906,7 +3973,10 @@
     },
     {
      "main": "Independent expenditure",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Independent expenditures"
+     ]
     },
     {
      "main": "Matching funds",
@@ -2914,11 +3984,17 @@
     },
     {
      "main": "Buckley v. Valeo",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Buckley"
+     ]
     },
     {
      "main": "Federal Election Campaign Act",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "FECA"
+     ]
     },
     {
      "main": "Bundling",
@@ -2926,23 +4002,38 @@
     },
     {
      "main": "Issue ads",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Issue advocacy ads"
+     ]
     },
     {
      "main": "Stand by Your Ad provision",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Stand by Your Ad"
+     ]
     },
     {
      "main": "Contribution limits",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Donation limits"
+     ]
     },
     {
      "main": "Public financing",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Public funding"
+     ]
     },
     {
      "main": "SpeechNow.org v. FEC",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "SpeechNow"
+     ]
     }
    ],
    "decoys": [
@@ -2958,7 +4049,10 @@
    "answers": [
     {
      "main": "Television",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "TV"
+     ]
     },
     {
      "main": "Social media",
@@ -2966,7 +4060,11 @@
     },
     {
      "main": "Newspapers",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Newspaper",
+      "Print media"
+     ]
     },
     {
      "main": "Radio",
@@ -2982,19 +4080,31 @@
     },
     {
      "main": "Horse-race journalism",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Horse race coverage"
+     ]
     },
     {
      "main": "Bias",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Media bias"
+     ]
     },
     {
      "main": "Watchdog role",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Watchdog"
+     ]
     },
     {
      "main": "Gatekeeper",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Gatekeeping"
+     ]
     },
     {
      "main": "Fake news",
@@ -3010,7 +4120,10 @@
     },
     {
      "main": "Echo chamber",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Echo chambers"
+     ]
     },
     {
      "main": "Media consolidation",
@@ -3022,11 +4135,17 @@
     },
     {
      "main": "Sound bite",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Sound bites"
+     ]
     },
     {
      "main": "Partisan news",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Partisan media"
+     ]
     },
     {
      "main": "Investigative journalism",
@@ -3038,7 +4157,10 @@
     },
     {
      "main": "Equal time rule",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Equal time"
+     ]
     },
     {
      "main": "Scorekeeper",
@@ -3050,7 +4172,10 @@
     },
     {
      "main": "Filter bubble",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Filter bubbles"
+     ]
     }
    ],
    "decoys": [
@@ -3066,7 +4191,10 @@
    "answers": [
     {
      "main": "Gerrymandering",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Gerrymander"
+     ]
     },
     {
      "main": "Redistricting",
@@ -3082,11 +4210,17 @@
     },
     {
      "main": "Racial gerrymandering",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Racial gerrymander"
+     ]
     },
     {
      "main": "Partisan gerrymandering",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Partisan gerrymander"
+     ]
     },
     {
      "main": "Packing",
@@ -3110,7 +4244,10 @@
     },
     {
      "main": "One person, one vote",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "One man, one vote"
+     ]
     },
     {
      "main": "Reynolds v. Sims",
@@ -3118,7 +4255,10 @@
     },
     {
      "main": "Independent redistricting commission",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Redistricting commission"
+     ]
     },
     {
      "main": "Compactness",
@@ -3158,15 +4298,25 @@
    "answers": [
     {
      "main": "Taxes",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Taxation",
+      "Tax policy"
+     ]
     },
     {
      "main": "Government spending",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Spending"
+     ]
     },
     {
      "main": "Interest rates",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Interest rate"
+     ]
     },
     {
      "main": "Budget",
@@ -3182,15 +4332,25 @@
     },
     {
      "main": "Reserve requirement",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Reserve ratio"
+     ]
     },
     {
      "main": "Open market operations",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Open market",
+      "OMO"
+     ]
     },
     {
      "main": "Stimulus",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Stimulus package"
+     ]
     },
     {
      "main": "Deficit",
@@ -3198,35 +4358,60 @@
     },
     {
      "main": "Mandatory spending",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Mandatory"
+     ]
     },
     {
      "main": "Discretionary spending",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Discretionary"
+     ]
     },
     {
      "main": "Entitlements",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Entitlement programs"
+     ]
     },
     {
      "main": "Debt ceiling",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Debt limit"
+     ]
     },
     {
      "main": "Quantitative easing",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "QE"
+     ]
     },
     {
      "main": "Federal funds rate",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Fed funds rate"
+     ]
     },
     {
      "main": "Keynesian economics",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Keynesian"
+     ]
     },
     {
      "main": "Supply-side economics",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Supply side",
+      "Reaganomics"
+     ]
     },
     {
      "main": "Monetarism",
@@ -3234,11 +4419,17 @@
     },
     {
      "main": "Budget reconciliation",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Reconciliation"
+     ]
     },
     {
      "main": "Sequestration",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Sequester"
+     ]
     },
     {
      "main": "Balanced budget amendment",
@@ -3266,7 +4457,10 @@
     },
     {
      "main": "Medicaid",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Medi-Cal"
+     ]
     },
     {
      "main": "Food stamps",
@@ -3277,7 +4471,11 @@
     },
     {
      "main": "Unemployment insurance",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Unemployment benefits",
+      "Unemployment"
+     ]
     },
     {
      "main": "Affordable Care Act",
@@ -3292,11 +4490,17 @@
     },
     {
      "main": "TANF",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Temporary Assistance for Needy Families"
+     ]
     },
     {
      "main": "CHIP",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Children's Health Insurance Program"
+     ]
     },
     {
      "main": "Supplemental Security Income",
@@ -3307,7 +4511,10 @@
     },
     {
      "main": "WIC",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Women, Infants, and Children"
+     ]
     },
     {
      "main": "Earned Income Tax Credit",
@@ -3318,15 +4525,26 @@
     },
     {
      "main": "Section 8 housing",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Section 8",
+      "Housing vouchers"
+     ]
     },
     {
      "main": "Pell Grants",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Pell Grant"
+     ]
     },
     {
      "main": "School lunch program",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "School lunches",
+      "National School Lunch Program"
+     ]
     },
     {
      "main": "Head Start",
@@ -3334,15 +4552,24 @@
     },
     {
      "main": "Medicare Part D",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Part D"
+     ]
     },
     {
      "main": "Disability insurance",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "SSDI"
+     ]
     },
     {
      "main": "Veterans benefits",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "VA benefits"
+     ]
     }
    ],
    "decoys": [
@@ -3366,11 +4593,17 @@
     },
     {
      "main": "Senate confirmation",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Confirmation"
+     ]
     },
     {
      "main": "Declare war",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "War declaration"
+     ]
     },
     {
      "main": "Power of the purse",
@@ -3382,15 +4615,24 @@
     },
     {
      "main": "Refuse to ratify treaties",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Reject treaties"
+     ]
     },
     {
      "main": "Oversight hearings",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Oversight"
+     ]
     },
     {
      "main": "War Powers Resolution",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "War Powers Act"
+     ]
     },
     {
      "main": "Subpoena",
@@ -3398,11 +4640,17 @@
     },
     {
      "main": "Rejecting nominees",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Reject nominees"
+     ]
     },
     {
      "main": "Cutting appropriations",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Cut funding"
+     ]
     },
     {
      "main": "Legislative veto",
@@ -3410,15 +4658,25 @@
     },
     {
      "main": "Investigative committees",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Investigations"
+     ]
     },
     {
      "main": "United States v. Nixon",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "US v. Nixon"
+     ]
     },
     {
      "main": "Youngstown Sheet & Tube v. Sawyer",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Youngstown",
+      "Steel Seizure Case"
+     ]
     },
     {
      "main": "Advice and consent",
@@ -3426,7 +4684,10 @@
     },
     {
      "main": "Removal from office",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Removal"
+     ]
     },
     {
      "main": "Amending the Constitution",
@@ -3434,7 +4695,10 @@
     },
     {
      "main": "Congressional Review Act",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "CRA"
+     ]
     }
    ],
    "decoys": [
@@ -3454,15 +4718,24 @@
     },
     {
      "main": "Appoint judges",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Nominate judges"
+     ]
     },
     {
      "main": "Pardon",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Pardons"
+     ]
     },
     {
      "main": "Executive order",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Executive orders"
+     ]
     },
     {
      "main": "Pocket veto",
@@ -3470,23 +4743,38 @@
     },
     {
      "main": "Call special sessions",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Special session"
+     ]
     },
     {
      "main": "Signing statements",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Signing statement"
+     ]
     },
     {
      "main": "Nominate Supreme Court justices",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Appoint justices"
+     ]
     },
     {
      "main": "Enforce or refuse to enforce rulings",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Refuse to enforce"
+     ]
     },
     {
      "main": "Recess appointments",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Recess appointment"
+     ]
     },
     {
      "main": "Executive privilege",
@@ -3498,15 +4786,24 @@
     },
     {
      "main": "Agenda setting in State of the Union",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "State of the Union"
+     ]
     },
     {
      "main": "Threat of veto",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Veto threat"
+     ]
     },
     {
      "main": "Executive agreements",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Executive agreement"
+     ]
     },
     {
      "main": "Impoundment",
@@ -3514,15 +4811,24 @@
     },
     {
      "main": "Granting clemency",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Clemency"
+     ]
     },
     {
      "main": "Commutation",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Commute sentences"
+     ]
     },
     {
      "main": "Emergency declarations",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "National emergency"
+     ]
     }
    ],
    "decoys": [
@@ -3542,15 +4848,24 @@
     },
     {
      "main": "Article I",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Legislative article"
+     ]
     },
     {
      "main": "Article II",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Executive article"
+     ]
     },
     {
      "main": "Article III",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Judicial article"
+     ]
     },
     {
      "main": "Bill of Rights",
@@ -3574,27 +4889,45 @@
     },
     {
      "main": "Amendments",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Amendment"
+     ]
     },
     {
      "main": "Supremacy clause",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Supremacy"
+     ]
     },
     {
      "main": "Commerce clause",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Interstate commerce clause"
+     ]
     },
     {
      "main": "Necessary and proper clause",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Elastic clause"
+     ]
     },
     {
      "main": "Full faith and credit clause",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Full faith and credit"
+     ]
     },
     {
      "main": "Privileges and immunities clause",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Privileges and immunities"
+     ]
     },
     {
      "main": "Establishment clause",
@@ -3642,15 +4975,25 @@
    "answers": [
     {
      "main": "Two-thirds of Congress",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "2/3 of Congress"
+     ]
     },
     {
      "main": "Three-fourths of states",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "3/4 of states",
+      "Three quarters of states"
+     ]
     },
     {
      "main": "Constitutional convention",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Convention"
+     ]
     },
     {
      "main": "Ratification",
@@ -3658,11 +5001,17 @@
     },
     {
      "main": "State legislatures ratify",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Ratification by state legislatures"
+     ]
     },
     {
      "main": "State conventions ratify",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Ratification by state conventions"
+     ]
     },
     {
      "main": "Article V",
@@ -3722,11 +5071,17 @@
     },
     {
      "main": "Brown v. Board of Education",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Brown v. Board"
+     ]
     },
     {
      "main": "Citizens United v. FEC",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Citizens United"
+     ]
     },
     {
      "main": "Engel v. Vitale",
@@ -3734,7 +5089,10 @@
     },
     {
      "main": "Wisconsin v. Yoder",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Yoder"
+     ]
     },
     {
      "main": "Tinker v. Des Moines",
@@ -3754,15 +5112,26 @@
     },
     {
      "main": "United States v. Lopez",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "US v. Lopez",
+      "Lopez"
+     ]
     },
     {
      "main": "New York Times Co. v. United States",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Pentagon Papers case",
+      "NYT v. US"
+     ]
     },
     {
      "main": "McDonald v. Chicago",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "McDonald"
+     ]
     },
     {
      "main": "Baker v. Carr",
@@ -3770,11 +5139,18 @@
     },
     {
      "main": "Shaw v. Reno",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Shaw"
+     ]
     },
     {
      "main": "Dobbs v. Jackson Women's Health Organization",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Dobbs",
+      "Dobbs v. Jackson"
+     ]
     },
     {
      "main": "Gitlow v. New York",
@@ -3806,11 +5182,18 @@
     },
     {
      "main": "Electors",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Elector"
+     ]
     },
     {
      "main": "270",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "270 electoral votes",
+      "270 to win"
+     ]
     },
     {
      "main": "Swing state",
@@ -3825,7 +5208,10 @@
     },
     {
      "main": "Faithless elector",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Faithless electors"
+     ]
     },
     {
      "main": "Popular vote",
@@ -3833,11 +5219,17 @@
     },
     {
      "main": "Safe state",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Safe states"
+     ]
     },
     {
      "main": "Contingent election",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "House contingent election"
+     ]
     },
     {
      "main": "12th Amendment",
@@ -3845,19 +5237,32 @@
     },
     {
      "main": "23rd Amendment",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Twenty-third Amendment"
+     ]
     },
     {
      "main": "National Popular Vote Interstate Compact",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "NPVIC",
+      "National Popular Vote"
+     ]
     },
     {
      "main": "Maine and Nebraska split",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Maine and Nebraska"
+     ]
     },
     {
      "main": "Congressional district method",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "District method"
+     ]
     },
     {
      "main": "Electoral votes equal senators plus representatives",
@@ -3901,11 +5306,17 @@
     },
     {
      "main": "Monarchy",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Monarchies"
+     ]
     },
     {
      "main": "Dictatorship",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Dictatorships"
+     ]
     },
     {
      "main": "Republic",
@@ -3921,35 +5332,60 @@
     },
     {
      "main": "Totalitarianism",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Totalitarian"
+     ]
     },
     {
      "main": "Authoritarianism",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Authoritarian"
+     ]
     },
     {
      "main": "Constitutional monarchy",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Constitutional monarchies"
+     ]
     },
     {
      "main": "Parliamentary system",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Parliamentary"
+     ]
     },
     {
      "main": "Presidential system",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Presidential"
+     ]
     },
     {
      "main": "Federal system",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Federal"
+     ]
     },
     {
      "main": "Unitary system",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Unitary"
+     ]
     },
     {
      "main": "Confederation",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Confederacy",
+      "Confederal system"
+     ]
     },
     {
      "main": "Anarchy",
@@ -3977,7 +5413,10 @@
     },
     {
      "main": "Semi-presidential system",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Semi-presidential"
+     ]
     },
     {
      "main": "Absolute monarchy",
@@ -4008,7 +5447,10 @@
     },
     {
      "main": "Montesquieu",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Baron de Montesquieu"
+     ]
     },
     {
      "main": "Thomas Hobbes",
@@ -4026,7 +5468,10 @@
     },
     {
      "main": "Voltaire",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "François-Marie Arouet"
+     ]
     },
     {
      "main": "Adam Smith",
@@ -4074,7 +5519,10 @@
     },
     {
      "main": "Baron d'Holbach",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "d'Holbach"
+     ]
     },
     {
      "main": "Denis Diderot",
@@ -4106,27 +5554,46 @@
     },
     {
      "main": "State legislature",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Legislature",
+      "State legislators"
+     ]
     },
     {
      "main": "City council",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Council"
+     ]
     },
     {
      "main": "Lieutenant governor",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Lt. Governor"
+     ]
     },
     {
      "main": "State attorney general",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Attorney general"
+     ]
     },
     {
      "main": "County commissioner",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "County commission"
+     ]
     },
     {
      "main": "School board",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Board of education"
+     ]
     },
     {
      "main": "Sheriff",
@@ -4134,7 +5601,10 @@
     },
     {
      "main": "Secretary of state",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "State secretary of state"
+     ]
     },
     {
      "main": "State treasurer",
@@ -4150,7 +5620,11 @@
     },
     {
      "main": "Alderman",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Aldermen",
+      "Alderperson"
+     ]
     },
     {
      "main": "County clerk",
@@ -4158,7 +5632,11 @@
     },
     {
      "main": "District attorney",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "DA",
+      "Prosecutor"
+     ]
     },
     {
      "main": "Township trustee",
@@ -4166,11 +5644,17 @@
     },
     {
      "main": "Board of supervisors",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Supervisors"
+     ]
     },
     {
      "main": "State supreme court",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "State high court"
+     ]
     },
     {
      "main": "Special district",
@@ -4182,7 +5666,10 @@
     },
     {
      "main": "Dillon's rule",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Dillon rule"
+     ]
     }
    ],
    "decoys": [
@@ -4206,19 +5693,31 @@
     },
     {
      "main": "Health care policy",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Health policy"
+     ]
     },
     {
      "main": "Education policy",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Education"
+     ]
     },
     {
      "main": "Environmental policy",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Environment"
+     ]
     },
     {
      "main": "Immigration policy",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Immigration"
+     ]
     },
     {
      "main": "Social policy",
@@ -4226,23 +5725,38 @@
     },
     {
      "main": "Defense policy",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "National defense"
+     ]
     },
     {
      "main": "Energy policy",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Energy"
+     ]
     },
     {
      "main": "Fiscal policy",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Fiscal"
+     ]
     },
     {
      "main": "Monetary policy",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Monetary"
+     ]
     },
     {
      "main": "Trade policy",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Trade"
+     ]
     },
     {
      "main": "Regulatory policy",
@@ -4262,11 +5776,17 @@
     },
     {
      "main": "Criminal justice policy",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Criminal justice"
+     ]
     },
     {
      "main": "Housing policy",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Housing"
+     ]
     },
     {
      "main": "Technology policy",
@@ -4306,15 +5826,25 @@
     },
     {
      "main": "26th Amendment",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Twenty-sixth Amendment"
+     ]
     },
     {
      "main": "Voting Rights Act",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "VRA",
+      "Voting Rights Act of 1965"
+     ]
     },
     {
      "main": "24th Amendment",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Twenty-fourth Amendment"
+     ]
     },
     {
      "main": "17th Amendment",
@@ -4322,7 +5852,10 @@
     },
     {
      "main": "23rd Amendment",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Twenty-third Amendment"
+     ]
     },
     {
      "main": "National Voter Registration Act",
@@ -4333,7 +5866,10 @@
     },
     {
      "main": "Help America Vote Act",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "HAVA"
+     ]
     },
     {
      "main": "Shelby County v. Holder",
@@ -4341,11 +5877,17 @@
     },
     {
      "main": "Literacy test ban",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Literacy tests"
+     ]
     },
     {
      "main": "Poll tax ban",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Poll tax"
+     ]
     },
     {
      "main": "Preclearance",
@@ -4361,11 +5903,17 @@
     },
     {
      "main": "Grandfather clause ban",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Grandfather clause"
+     ]
     },
     {
      "main": "Smith v. Allwright",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "White primary case"
+     ]
     },
     {
      "main": "Harper v. Virginia Board of Elections",
@@ -4385,7 +5933,10 @@
    "answers": [
     {
      "main": "Incumbency advantage",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Incumbency"
+     ]
     },
     {
      "main": "Casework",
@@ -4394,17 +5945,24 @@
     {
      "main": "Pork barrel spending",
      "aliases": [
-      "pork"
+      "pork",
+      "Pork barrel"
      ],
      "p": 0.15
     },
     {
      "main": "Earmarks",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Earmark"
+     ]
     },
     {
      "main": "Franking privilege",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Franking"
+     ]
     },
     {
      "main": "Name recognition",
@@ -4412,7 +5970,10 @@
     },
     {
      "main": "Constituent service",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Constituent services"
+     ]
     },
     {
      "main": "Logrolling",
@@ -4420,11 +5981,17 @@
     },
     {
      "main": "Credit claiming",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Claiming credit"
+     ]
     },
     {
      "main": "Gerrymandered safe seats",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Safe seats"
+     ]
     },
     {
      "main": "Position taking",
@@ -4436,23 +6003,38 @@
     },
     {
      "main": "Campaign war chest",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "War chest"
+     ]
     },
     {
      "main": "Committee assignments",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Committees"
+     ]
     },
     {
      "main": "Delegate model",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Delegate"
+     ]
     },
     {
      "main": "Trustee model",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Trustee"
+     ]
     },
     {
      "main": "Politico model",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Politico"
+     ]
     },
     {
      "main": "Home style",
@@ -4480,11 +6062,17 @@
    "answers": [
     {
      "main": "Patriot Act",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "USA PATRIOT Act"
+     ]
     },
     {
      "main": "Surveillance",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Government surveillance"
+     ]
     },
     {
      "main": "Privacy",
@@ -4500,11 +6088,17 @@
     },
     {
      "main": "Wiretapping",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Wiretaps"
+     ]
     },
     {
      "main": "NSA",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "National Security Agency"
+     ]
     },
     {
      "main": "Probable cause",
@@ -4516,15 +6110,25 @@
     },
     {
      "main": "FISA",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Foreign Intelligence Surveillance Act"
+     ]
     },
     {
      "main": "Guantanamo Bay",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Guantanamo",
+      "Gitmo"
+     ]
     },
     {
      "main": "Enemy combatants",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Enemy combatant"
+     ]
     },
     {
      "main": "Boumediene v. Bush",
@@ -4544,7 +6148,10 @@
     },
     {
      "main": "Implied right to privacy",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Right to privacy"
+     ]
     },
     {
      "main": "Griswold v. Connecticut",
@@ -4556,7 +6163,10 @@
     },
     {
      "main": "National Security Letter",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "National Security Letters"
+     ]
     },
     {
      "main": "Due process",
@@ -4595,19 +6205,31 @@
     },
     {
      "main": "Inherent powers",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Inherent"
+     ]
     },
     {
      "main": "Delegated powers",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Delegated"
+     ]
     },
     {
      "main": "Police powers",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Police power"
+     ]
     },
     {
      "main": "Denied powers",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Prohibited powers"
+     ]
     },
     {
      "main": "Tenth Amendment",
@@ -4619,7 +6241,10 @@
     },
     {
      "main": "Exclusive powers",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Exclusive"
+     ]
     },
     {
      "main": "Supremacy clause",
@@ -4631,11 +6256,17 @@
     },
     {
      "main": "Spending power",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Spending clause"
+     ]
     },
     {
      "main": "Taxing power",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Taxing and spending"
+     ]
     },
     {
      "main": "Necessary and proper clause",
@@ -4647,7 +6278,10 @@
     },
     {
      "main": "Emergency powers",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Emergency"
+     ]
     }
    ],
    "decoys": [
@@ -4667,11 +6301,18 @@
     },
     {
      "main": "Executive Order 9066",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "EO 9066",
+      "Japanese internment order"
+     ]
     },
     {
      "main": "Integration of the military",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Desegregation of the military"
+     ]
     },
     {
      "main": "Louisiana Purchase",
@@ -4679,35 +6320,61 @@
     },
     {
      "main": "Andrew Jackson's bank veto",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Bank veto",
+      "Jackson's bank veto"
+     ]
     },
     {
      "main": "Lincoln suspending habeas corpus",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Suspension of habeas corpus"
+     ]
     },
     {
      "main": "Truman seizing steel mills",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Steel seizure"
+     ]
     },
     {
      "main": "Nixon's pardon by Ford",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Ford pardons Nixon",
+      "Pardon of Nixon"
+     ]
     },
     {
      "main": "DACA",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Deferred Action for Childhood Arrivals"
+     ]
     },
     {
      "main": "Executive Order 8802",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "EO 8802"
+     ]
     },
     {
      "main": "Executive Order 9981",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "EO 9981"
+     ]
     },
     {
      "main": "Executive Order 11246",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "EO 11246"
+     ]
     },
     {
      "main": "Taft-Hartley veto override",
@@ -4715,27 +6382,46 @@
     },
     {
      "main": "Clinton's line-item vetoes",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Line-item veto"
+     ]
     },
     {
      "main": "Obama's DAPA",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "DAPA"
+     ]
     },
     {
      "main": "Reagan firing air traffic controllers",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "PATCO strike",
+      "Air traffic controllers"
+     ]
     },
     {
      "main": "Eisenhower sending troops to Little Rock",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Little Rock"
+     ]
     },
     {
      "main": "Trump's travel ban",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Travel ban"
+     ]
     },
     {
      "main": "FDR's bank holiday",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Bank holiday"
+     ]
     }
    ],
    "decoys": [
@@ -4751,19 +6437,32 @@
    "answers": [
     {
      "main": "Political parties",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Parties",
+      "Political party"
+     ]
     },
     {
      "main": "Interest groups",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Interest group"
+     ]
     },
     {
      "main": "Elections",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Election"
+     ]
     },
     {
      "main": "Media",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Mass media"
+     ]
     },
     {
      "main": "Social media",
@@ -4771,11 +6470,17 @@
     },
     {
      "main": "Campaigns",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Campaign"
+     ]
     },
     {
      "main": "Polling organizations",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Pollsters"
+     ]
     },
     {
      "main": "Advocacy groups",
@@ -4791,11 +6496,17 @@
     },
     {
      "main": "Labor unions",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Unions"
+     ]
     },
     {
      "main": "Think tanks",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Think tank"
+     ]
     },
     {
      "main": "Party conventions",
@@ -4803,7 +6514,10 @@
     },
     {
      "main": "Town hall meetings",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Town halls"
+     ]
     },
     {
      "main": "Grassroots organizations",
@@ -4835,7 +6549,11 @@
    "answers": [
     {
      "main": "President must be 35",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "35 years old",
+      "Age 35"
+     ]
     },
     {
      "main": "Natural-born citizen",
@@ -4843,19 +6561,31 @@
     },
     {
      "main": "Senators must be 30",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Age 30"
+     ]
     },
     {
      "main": "Representatives must be 25",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Age 25"
+     ]
     },
     {
      "main": "Two-term limit",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Term limits"
+     ]
     },
     {
      "main": "14 years residency",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "14 years resident"
+     ]
     },
     {
      "main": "Live in the state you represent",
@@ -4871,11 +6601,17 @@
     },
     {
      "main": "22nd Amendment",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Twenty-second Amendment"
+     ]
     },
     {
      "main": "No religious test",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Religious test clause"
+     ]
     },
     {
      "main": "Emoluments clause",
@@ -4891,11 +6627,17 @@
     },
     {
      "main": "25th Amendment succession",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "25th Amendment"
+     ]
     },
     {
      "main": "20th Amendment term start dates",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "20th Amendment"
+     ]
     },
     {
      "main": "Oath of office",
@@ -4903,11 +6645,18 @@
     },
     {
      "main": "Presidential Succession Act",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Line of succession"
+     ]
     },
     {
      "main": "Lifetime appointment during good behavior",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Lifetime appointment",
+      "Life tenure"
+     ]
     }
    ],
    "decoys": [
@@ -4923,43 +6672,76 @@
    "answers": [
     {
      "main": "Voting",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Vote"
+     ]
     },
     {
      "main": "Protesting",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Protest",
+      "Protests"
+     ]
     },
     {
      "main": "Donating to a campaign",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Donating",
+      "Campaign donation"
+     ]
     },
     {
      "main": "Volunteering",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Volunteering for a campaign"
+     ]
     },
     {
      "main": "Running for office",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Run for office"
+     ]
     },
     {
      "main": "Contacting an elected official",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Contacting officials",
+      "Writing to Congress"
+     ]
     },
     {
      "main": "Signing a petition",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Petition"
+     ]
     },
     {
      "main": "Joining an interest group",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Join an interest group"
+     ]
     },
     {
      "main": "Attending a town hall",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Town hall"
+     ]
     },
     {
      "main": "Boycotting",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Boycott"
+     ]
     },
     {
      "main": "Civil disobedience",
@@ -4967,15 +6749,24 @@
     },
     {
      "main": "Social media activism",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Online activism"
+     ]
     },
     {
      "main": "Canvassing",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Door-to-door canvassing"
+     ]
     },
     {
      "main": "Phone banking",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Phone bank"
+     ]
     },
     {
      "main": "Buycotting",
@@ -4983,11 +6774,17 @@
     },
     {
      "main": "Writing letters to the editor",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Letter to the editor"
+     ]
     },
     {
      "main": "Serving on a jury",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Jury duty"
+     ]
     },
     {
      "main": "Attending a party convention",
@@ -4999,11 +6796,17 @@
     },
     {
      "main": "Strikes",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Strike"
+     ]
     },
     {
      "main": "Sit-ins",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Sit-in"
+     ]
     },
     {
      "main": "Testifying at a public hearing",
