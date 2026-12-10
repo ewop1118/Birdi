@@ -21,6 +21,7 @@
   const PC_SECS = 20;
   const opt = { playClock: S.get("playClock", true), reduce: S.get("reduceMotion", false), suggest: S.get("suggest", true) };
 
+  let navId = 0;   // bumps when the player leaves a game, so a play that is still animating stops there
   let G = null, busy = false, chip = null, t0 = null, pcLeft = PC_SECS, pcTimer = 0, sugT = 0, current = "";
   let sug = [], sugActive = -1;
   const team = () => TEAM || DEFAULT_TEAM;
@@ -394,6 +395,7 @@
     if (!t0 && !G.elapsed) t0 = Date.now();
     syncClock();
     const prompt = G.prompt;
+    const nav = navId;
     const { r, play, prev } = G.submit(a, raw, how);
     if (G.sport === "baseball" && r.banner === "GRAND SLAM") play.slam = true;
     if (G.over) { syncClock(); t0 = null; G.result.time = Math.round(G.elapsed); }
@@ -404,8 +406,9 @@
     else msg(`<b>${esc(raw)}</b> doesn't fit “${esc(prompt.prompt)}” ${esc(r.msg)}`, "bad");
     renderLog();
     await B.stage.play(prev, G.s, a ? a.tier : null, r);
+    if (nav !== navId) { if (G.over) finishGame(nav); return; }
     renderBoard();
-    if (G.over) return finishGame();
+    if (G.over) return finishGame(nav);
     if (G.mode === "daily") S.set(liveKey(G.sport, G.set), G.snapshot());
     renderPrompt();
     busy = false;
@@ -413,7 +416,7 @@
     resetPlayClock();
   }
 
-  async function finishGame() {
+  async function finishGame(nav = navId) {
     const g = G;
     g.result.time = Math.round(g.elapsed);
     if (g.mode === "daily") {
@@ -424,7 +427,9 @@
     }
     const fresh = B.badges.record(g);
     if (g.result.win) $("#board").classList.add("flash");
+    if (nav !== navId) { busy = false; return; }
     await wait(B.stage.reduced ? 300 : 1100);
+    if (nav !== navId) { busy = false; return; }
     busy = false;
     showResults(g, fresh);
   }
@@ -547,12 +552,19 @@
   }
 
   /* ---------- Events ---------- */
-  $("#homeBtn").addEventListener("click", () => { if (!busy) goMenu(); });
+  // The BIRDI logo always goes home, even in the middle of a play. An unfinished daily is saved.
+  function goHome() {
+    if (current === "scrGame" && G && G.mode === "daily" && !G.over) { syncClock(); S.set(liveKey(G.sport, G.set), G.snapshot()); }
+    navId++; busy = false; hideChip();
+    for (const id of ["#settings", "#help"]) if (!$(id).hidden) closeOverlay(id);
+    if (B.data.config) goMenu();
+    else location.reload();
+  }
+  $("#homeBtn").addEventListener("click", goHome);
   $("#menuBtn").addEventListener("click", goMenu);
   $("#quitBtn").addEventListener("click", () => {
-    if (busy) return;
-    if (G && G.mode === "daily" && !G.over) { syncClock(); S.set(liveKey(G.sport, G.set), G.snapshot()); toast("Daily saved. Pick it up any time today."); }
-    goMenu();
+    if (G && G.mode === "daily" && !G.over) toast("Daily saved. Pick it up any time today.");
+    goHome();
   });
   for (const id of ["#profileBtn", "#profileBtn2"]) $(id).addEventListener("click", () => { if (!busy) renderProfile(); });
   for (const id of ["#trophyBtn", "#trophyBtn2", "#prTrophies"]) $(id).addEventListener("click", () => { if (!busy) renderTrophies(); });

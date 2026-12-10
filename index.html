@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/style.css?v=20261210">
+<link rel="stylesheet" href="css/themes.css?v=20261210">
 </head>
 <body data-skin="retro">
 <header class="bar">
@@ -25,6 +25,37 @@
 </header>
 
 <main id="main">
+  <!-- Shown until the game has loaded; also shows a message if loading fails -->
+  <section class="screen" id="scrLoad">
+    <div class="wrap narrow loadbox">
+      <h1 class="h1">BIRDI</h1>
+      <p class="lead" id="loadMsg">Loading the stadium…</p>
+      <div class="row center" id="loadBtns" hidden>
+        <button type="button" class="btn big go" id="loadRetry">Reload</button>
+        <button type="button" class="btn" id="loadReset">Reset saved data</button>
+      </div>
+    </div>
+  </section>
+  <script>
+    // If anything breaks before the game shows a screen, show a way out instead of a blank page.
+    (function () {
+      var shown = false;
+      function fail() {
+        if (shown) return; var any = document.querySelector(".screen:not([hidden]):not(#scrLoad)"); if (any) return;
+        shown = true;
+        document.getElementById("loadMsg").textContent = "Birdi didn't load properly. Tap Reload. If it keeps happening, tap Reset saved data (your team and stats will be cleared).";
+        document.getElementById("loadBtns").hidden = false;
+      }
+      window.addEventListener("error", fail);
+      window.addEventListener("unhandledrejection", fail);
+      setTimeout(fail, 12000);
+      document.getElementById("loadRetry").onclick = function () { location.replace(location.pathname + "?r=" + Date.now()); };
+      document.getElementById("loadReset").onclick = function () {
+        try { Object.keys(localStorage).filter(function (k) { return k.indexOf("birdi:") === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+        location.replace(location.pathname + "?r=" + Date.now());
+      };
+    })();
+  </script>
   <!-- First-time team setup (also used to edit the team) -->
   <section class="screen" id="scrSetup" aria-labelledby="setupTitle" hidden>
     <div class="wrap narrow">
@@ -276,14 +307,14 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="js/storage.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/themes.js"></script>
-<script src="js/data.js"></script>
-<script src="js/game.js"></script>
-<script src="js/field.js"></script>
-<script src="js/badges.js"></script>
-<script src="js/render.js"></script>
-<script src="js/ui.js"></script>
+<script src="js/storage.js?v=20261210"></script>
+<script src="js/audio.js?v=20261210"></script>
+<script src="js/themes.js?v=20261210"></script>
+<script src="js/data.js?v=20261210"></script>
+<script src="js/game.js?v=20261210"></script>
+<script src="js/field.js?v=20261210"></script>
+<script src="js/badges.js?v=20261210"></script>
+<script src="js/render.js?v=20261210"></script>
+<script src="js/ui.js?v=20261210"></script>
 </body>
 </html>

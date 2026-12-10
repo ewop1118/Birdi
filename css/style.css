@@ -325,3 +325,7 @@ legend { margin-bottom: 6px; font-size: 16px; color: var(--muted); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 body.rm *, body.rm *::before, body.rm *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+
+/* Loading / error screen */
+.loadbox { text-align: center; padding-top: 12vh; }
+.loadbox .h1 { color: var(--c2); font-size: 32px; }
