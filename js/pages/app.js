@@ -14,6 +14,7 @@
    Drawing lives in components/stage.js. */
 {
   const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
   const db = B.db, cfg = B.db.settings, esc = B.esc, T = B.time;
   const SPORTS = B.SPORTS, IDS = B.SPORT_IDS;
 
@@ -290,6 +291,12 @@
     };
     sw("#fC1", COLORS, "c1", "Main color");
     sw("#fC2", COLORS, "c2", "Trim color");
+    // Birdi Plus (premium gate #2): any jersey color with a color picker. Free players see a locked chip.
+    for (const [id, key, label] of [["#fC1", "c1", "main"], ["#fC2", "c2", "trim"]]) {
+      $(id).insertAdjacentHTML("beforeend", db.premium.has("customColors")
+        ? `<label class="cpk"><input type="color" data-ckey="${key}" value="${esc(draft[key])}" aria-label="Pick any ${label} color"><span>Any color</span></label>`
+        : `<button type="button" class="cpk locked" data-plus="customColors" aria-label="Any ${label} color (Birdi Plus)"><span aria-hidden="true">+</span> Any color <i class="tag">Plus</i></button>`);
+    }
     const cur = B.skinHex(draft.skin).toLowerCase();
     $("#fSkin").innerHTML = B.SKIN_TONES.map((k) => `<label class="sk ${k.kind}" style="--sk:${k.hex}"><input type="radio" name="skin" value="${k.hex}" aria-label="${esc(k.name)}" ${k.hex.toLowerCase() === cur ? "checked" : ""}><span></span></label>`).join("");
     $("#fCeleb").innerHTML = Object.entries(CELEBS).map(([k, n]) => `<label class="ch"><input type="radio" name="celeb" value="${k}" ${draft.celeb === k ? "checked" : ""}><span>${n}</span></label>`).join("");
@@ -952,7 +959,15 @@
   });
 
   // Setup form
-  $("#setupForm").addEventListener("input", () => { readDraft(); updatePreview(); });
+  $("#setupForm").addEventListener("input", (e) => {
+    const k = e.target.dataset.ckey;
+    if (k) { $$(`#setupForm input[name="${k}"]`).forEach((r) => { r.checked = false; }); draft[k] = e.target.value; }
+    readDraft(); updatePreview();
+  });
+  $("#setupForm").addEventListener("click", (e) => {
+    if (!e.target.closest("[data-plus]")) return;
+    toast(`Any jersey color is a <b>Birdi Plus</b> extra. Turn on the Plus preview in Settings to try it.`);
+  });
   $("#setupForm").addEventListener("submit", (e) => {
     e.preventDefault();
     readDraft();

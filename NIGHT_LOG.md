@@ -68,3 +68,8 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 - **Neon Night**, a new bonus theme for **Birdi Plus** (cyan and pink synthwave, glowing title, its own touchdown arpeggio). It's locked unless the Plus preview is on, and if Plus gets turned off you drop back to Retro. This is premium gate #1.
 - **Decide:** **Retro is still the default.** I didn't make Auto the default, because you asked earlier for Retro as the base look. Change `theme: "retro"` to `"auto"` in `js/data/db.js` DEFAULTS if you'd like seasons to switch on their own for everyone.
 - **Decide:** earlier you asked to remove Halloween, but tonight's brief lists it as a seasonal theme, so it's back as an *option* (only on if picked or via Auto in late October).
+
+## Step 8: Premium gate #2: any jersey color
+- In team setup, Plus players get an **"Any color"** picker next to the 12 jersey and trim swatches. Free players see a locked "Any color · Plus" chip, and tapping it explains what it is. Core play is never blocked.
+- Both Plus extras (Neon Night and any color) are listed in `B.db.premium.FEATURES` and shown on the Plus card in Settings. "Preview Plus on this device" is a testing switch; **there is no payment code anywhere.**
+- **Decide:** whether these are the right two Plus perks, and whether to keep or hide the preview switch before launch.
