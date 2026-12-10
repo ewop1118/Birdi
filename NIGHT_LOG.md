@@ -116,7 +116,7 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 
 # Wrap-up (read this first)
 
-**Everything is on the `overnight` branch** (20+ commits), pushed to GitHub. `main` and the live site are untouched. To ship it:
+**Everything is on the `overnight` branch** (30 commits), pushed to GitHub. `main` and the live site are untouched. To ship it:
 ```
 git checkout main && git merge overnight && git push
 ```
@@ -144,7 +144,7 @@ git checkout main && git merge overnight && git push
   - one data layer (`B.db`) with a premium flag gating 2 cosmetic extras;
   - meta description, favicon, icons, social preview picture;
   - `npm run build` to `dist/`, plus Netlify and Vercel configs;
-  - 48 tests (matching, autocorrect, suggestions, scoring, the daily seed and Eastern time, the data layer, themes, the question validator, and a check that every one of the 27,000+ answers and aliases matches itself).
+  - 49 tests (matching, autocorrect, suggestions, scoring, the daily seed and Eastern time, the data layer, themes, the question validator, and a check that every one of the 27,000+ answers and aliases matches itself).
 - **Phase 4:**
   - Fright Night (Halloween) is back, and the new Neon Night (Plus) theme has its own sounds;
   - every animation respects Reduce motion;
@@ -156,6 +156,11 @@ git checkout main && git merge overnight && git push
 - **Real answer counts** are still per-device (GitHub Pages has no server). Odds stay estimates until you merge exports with `tools/merge-stats.js`. Legendary needs 50 real plays per question, so in practice it can't happen yet. That's intentional and unchanged.
 - **Accounts / sign-in:** only a stub (`B.db.account`) with export and reset. `db.js` explains how to plug in a backend later.
 
+- **Later (Steps 21–22):**
+  - fairer typo handling for swapped letters (0 wrong matches across 15,189 test typos);
+  - Stats page polish;
+  - a performance check;
+  - a live check that the daily reset at midnight Eastern really happened tonight at 00:00 EST.
 - **Answer fixes after the wrap-up (Steps 18–20):**
   - 7 garbled answers repaired (lost parentheses, e.g. `Limit of^n`);
   - element symbols, `inf/inf`-style forms, `Ud.`, `==` and similar are now accepted;
@@ -170,7 +175,8 @@ git checkout main && git merge overnight && git push
 2. **Collect real answer counts** from friends or classmates (Settings → Answer log → Export) and merge them, so rarity reflects real players and Legendary unlocks.
 3. **Add mid-rarity answers** to Statistics, Calculus and Physics C, then run `npm run validate`.
 4. **Decide on Plus:** keep or replace the two perks, hide the "Preview Plus" testing switch before launch, and pick a payment provider later (nothing is wired up).
-5. **A small free backend** (e.g. a shared answer-count endpoint) if you want global rarity and leaderboards. `B.db` is the only file that would change.
+5. **Offline play** (a service worker), useful on school Wi-Fi. I didn't add it tonight because a caching mistake can leave players stuck on an old version.
+6. **A small free backend** (e.g. a shared answer-count endpoint) if you want global rarity and leaderboards. `B.db` is the only file that would change.
 
 ## Needs your input
 - **Merging to `main` (= going live).** I left this to you, even with the go-ahead to not wait for approval: it publishes to every player at once, and the branch is one command away from live. Everything is tested, including an upgrade from the current live save data (Step 17), so it should be safe to merge as is.
