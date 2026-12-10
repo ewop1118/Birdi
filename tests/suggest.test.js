@@ -44,5 +44,21 @@ const { t, done } = suite();
     assert.ok(B.data.suggest(p, typo).includes(a.name), `${typo} → ${B.data.suggest(p, typo)}`);
     assert.strictEqual(B.data.match(p, typo).a.name, a.name);
   });
+  await t("always 2–3 suggestions or none, never a lone one", () => {
+    for (const p of prompts) for (const a of p.answers) for (const L of [3, 4, 6]) {
+      const n = B.data.suggest(p, a.name.slice(0, L)).length;
+      assert.ok(n === 0 || (n >= 2 && n <= 3), `${p.id} "${a.name.slice(0, L)}" gave ${n}`);
+    }
+  });
+  await t("typing an alias doesn't list only right answers more often than typing a name", () => {
+    let lists = 0, onlyRight = 0;
+    for (const p of prompts) for (const a of p.answers) for (const al of a.aliases || []) {
+      const out = B.data.suggest(p, al.slice(0, 4));
+      if (!out.length) continue;
+      lists++;
+      if (out.every((n) => B.data.match(p, n).kind !== "none")) onlyRight++;
+    }
+    assert.ok(lists > 50 && onlyRight / lists < 0.5, `${onlyRight}/${lists} alias lists were all right answers`);
+  });
   done();
 })();

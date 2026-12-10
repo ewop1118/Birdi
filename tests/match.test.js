@@ -182,5 +182,14 @@ t("a reject list beats look-alike spellings", () => {
   no(q, "porque"); ok(q, "por que", "¿Por qué?");
 });
 
+t("the request's examples: case, spaces, punctuation, accents, 'the', typos by length", () => {
+  const q = Q("Name a famous physicist.", [{ main: "Erwin Schrödinger", aliases: ["Schrodinger"] }, "Isaac Newton", "Niels Bohr"]);
+  for (const s of ["schrodinger", "  SCHRÖDINGER ", "Schrödinger!", "Erwin  Schrodinger", "Schroedinger", "Shrodinger"]) ok(q, s, "Erwin Schrödinger");
+  ok(q, "the isaac newton", "Isaac Newton");
+  ok(q, "Bohrr", "Niels Bohr");          // 4 letters: one typo allowed
+  const g = Q("Name a gas.", ["Neon", "Argon", "Ozone"]);
+  assert.strictEqual(M.match(g, "Nen").kind, "none");   // 3 letters: must be exact
+  ok(g, "Argn", "Argon");
+});
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

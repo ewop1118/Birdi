@@ -59,7 +59,7 @@ window.B = window.B || {};
     }
     return best;
   }
-  // Up to 3 suggestions once 3+ letters are typed. Candidates: this prompt's answers, its decoys,
+  // 2–3 suggestions (or none) once 3+ letters are typed. Candidates: this prompt's answers, its decoys,
   // the answers and decoys of other prompts on the same topic, and the set's general decoys, so a
   // suggestion showing up never means it's right. Sorted only by spelling closeness, then A–Z.
   // Only close matches are shown (starts with / word starts with / a typo or two); otherwise none.
@@ -67,18 +67,38 @@ window.B = window.B || {};
     const k = norm(raw);
     if (!p || k.length < 3) return [];
     const set = SETS[p.set] || {};
-    const cands = new Map();
-    const add = (name) => { const key = norm(name); if (key && !cands.has(key)) cands.set(key, name); };
-    for (const a of p.answers) add(a.name);
+    const cands = new Map();   // key → { name, alts: other spellings (aliases) that also find it }
+    const add = (name, aliases) => {
+      const key = norm(name);
+      if (!key) return;
+      const c = cands.get(key) || { name, alts: new Set() };
+      for (const al of aliases || []) { const ak = norm(al); if (ak && ak !== key) c.alts.add(ak); }
+      cands.set(key, c);
+    };
+    for (const a of p.answers) add(a.name, a.aliases);
     for (const d of p.decoys || []) add(d);
-    for (const [, name] of (set.topics && set.topics.get(p.topic || "")) || []) add(name);
+    for (const [, name, aliases] of (set.topics && set.topics.get(p.topic || "")) || []) add(name, aliases);
     for (const d of set.decoys || []) add(d);
     const out = [];
-    for (const [key, name] of cands) {
+    for (const [key, c] of cands) {
+      // aliases count the same way for right AND wrong candidates, so typing an alternate name
+      // ("Newton") never brings up only the right answers
       let sc = scoreKey(key, k);
-      // an accepted spelling (alias) that matches counts for its answer's name
-      if (sc === 99) { const a = p.answers.find((x) => norm(x.name) === key); if (a) for (const al of a.aliases || []) sc = Math.min(sc, scoreKey(norm(al), k)); }
-      if (sc <= 3 && key !== k) out.push({ name, sc });
+      for (const ak of c.alts) sc = Math.min(sc, scoreKey(ak, k));
+      if (sc <= 3 && key !== k) out.push({ name: c.name, sc });
+    }
+    if (!out.length) return [];
+    // Always 2–3 or none: a lone suggestion would point straight at one term, so it gets company
+    // from the same-topic terms that look most like the typing (same first letter, nearest spelling).
+    if (out.length === 1) {
+      const fill = [];
+      for (const [key, c] of cands) {
+        if (c.name === out[0].name || key === k || key[0] !== k[0]) continue;
+        fill.push({ name: c.name, sc: 10 + lev(k, key.slice(0, k.length), 99) });
+      }
+      fill.sort((a, b) => a.sc - b.sc || a.name.localeCompare(b.name));
+      out.push(...fill.slice(0, 2));
+      if (out.length < 2) return [];
     }
     return out.sort((a, b) => a.sc - b.sc || a.name.localeCompare(b.name)).slice(0, n).map((x) => x.name);
   }
@@ -149,7 +169,7 @@ window.B = window.B || {};
       const topics = new Map();
       for (const p of prompts) {
         const t = p.topic || "", list = topics.get(t) || [];
-        for (const a of p.answers) list.push([norm(a.name), a.name]);
+        for (const a of p.answers) list.push([norm(a.name), a.name, a.aliases || []]);
         for (const d of p.decoys || []) list.push([norm(d), d]);
         topics.set(t, list);
       }
