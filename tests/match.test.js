@@ -160,5 +160,27 @@ t("a swapped-letter typo beats a wrong answer that is only as close", () => {
   no(c, "Iran", ["Iran"]);                        // a known wrong answer is never stretched into a right one
 });
 
+/* Wrong answers that used to slip through (found by typing every answer into every other prompt) */
+t("math expressions keep their letters", () => {
+  const q = Q("Name a function with a well-known Maclaurin series.", ["x e^x", "ln x", "sin x"]);
+  no(q, "x^x"); no(q, "x x");                     // "e" is not a middle initial
+  const r = Q("Name a log rule.", ["ln 1 = 0"]);
+  no(r, "ln x"); no(r, "ln 10");                  // a trailing x is a letter, not Roman ten; "1 0" is not "10"
+  ok(Q("Name a war.", ["World War II"]), "world war 2", "World War II");
+  ok(Q("Name a number.", ["1,000"]), "1000", "1,000");
+});
+t("œ is oe, not a dropped letter", () => {
+  const q = Q("Name a French family word.", [{ main: "Sœur", aliases: ["soeur"] }, "Frère"]);
+  ok(q, "soeur", "Sœur"); ok(q, "sœur", "Sœur"); no(q, "sur");
+});
+t("'a' and court-case 'v.' may be left out; vs = v.", () => {
+  const q = Q("Name a power of Congress or a case.", ["Override a veto", "Plessy v. Ferguson"]);
+  ok(q, "override veto", "Override a veto"); ok(q, "Plessy vs Ferguson", "Plessy v. Ferguson"); ok(q, "plessy ferguson", "Plessy v. Ferguson");
+});
+t("a reject list beats look-alike spellings", () => {
+  const q = Q("Name a Spanish question word.", ["¿Por qué?", "¿Qué?"], { reject: ["porque"] });
+  no(q, "porque"); ok(q, "por que", "¿Por qué?");
+});
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

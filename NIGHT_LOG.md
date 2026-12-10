@@ -278,3 +278,28 @@ You asked me to triple-check all the questions. All 1,005 prompts and about 23,0
 - The validator now also flags answers that end in a dangling `=`, `/` or `^` (it would have caught 3 of the cut-off answers above).
 - Version is now **1.2.1** and the file stamp is `?v=20261214`, so browsers fetch the corrected questions instead of a cached copy.
 - **Decide (optional):** I was conservative. I left in loosely related answers that a student could reasonably type (e.g. "Related rates" was removed from "derivative rules", but "Activation energy" stays under "factors that affect enzymes"). If you want a stricter pass on any subject, say which.
+
+## Answer checking (v1.2.2): right answers count, wrong ones don't
+Goal: what a player types should be marked correct only when it really is a right answer.
+
+**How it was tested.** A new script tries every other answer, alias and decoy from the same subject on each prompt. That is 1,300,926 wrong answers. It lists every one the game accepts.
+
+**What was wrong.** 83 real but wrong words were passing as typos of a right answer: Hoover for Hooker, Plath for Plato, Adams for Jane Addams, Mandarin for Mandolin, colon for codon, LEED for lead. The typo guard only knew each answer's main name, not its aliases and last names. It now knows them all, and wrong-answer typo matches went from 83 to 0.
+
+**Other matcher fixes** (js/core/match.js):
+- A trailing "x" is only a Roman numeral (10) after words. "ln x" no longer matches "ln 10", and "1 0" isn't squashed into "10".
+- Dropping a middle initial now applies to people's names only. "x^x" no longer matches "x e^x".
+- œ, æ, ß and ø are spelled out (oe, ae, ss, o). French "sur" no longer matches "sœur".
+- "1,000" equals "1000". "vs"/"versus" equals "v.", and a middle "a" or "v." may be left out ("Override veto", "Roe Wade").
+- Questions can now have a `reject` list for look-alikes that are wrong:
+  - Spanish: "porque" on the question-word prompt, "por qué" on the connecting-word prompt;
+  - French: "leurs" on the pronoun prompt, because the pronoun "leur" never takes an s.
+
+**What was kept on purpose.** The remaining 330 acceptances were all reviewed. They are last names (Tubman, Douglass), singular/plural (Outlier/Outliers), and spacing variants (boxplot). All are fair to accept.
+
+**Results:**
+- Typo sweep: 15,157 typos, 0 matched a different answer.
+- Every listed spelling still matches its own answer (27,169 checked).
+- 4 new matcher tests, 22 in all; all tests and the smoke test pass.
+
+Version 1.2.2, cache stamp `?v=20261215`.

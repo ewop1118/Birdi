@@ -55,14 +55,17 @@
 
   function norm(s) {
     let t = String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+      .replace(/(\d),(?=\d{3}(?!\d))/g, "$1").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/ß/g, "ss").replace(/ø/g, "o")
       .replace(/&/g, " and ").replace(/\+/g, " plus ").replace(/#/g, " sharp ")
       .replace(/['’`.]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
     if (!t) return String(s == null ? "" : s).trim().toLowerCase();   // all symbols, e.g. ")": compare as typed
     let w = t.split(" ");
     if (w.length > 1 && (w[0] === "the" || w[0] === "a" || w[0] === "an")) w.shift();
     if (w.length > 1 && PREFIX[w[0]]) w[0] = PREFIX[w[0]];
+    w = w.map((t, i) => ((t === "vs" || t === "versus") && i > 0 && i < w.length - 1 ? "v" : t));   // Roe vs Wade = Roe v. Wade
     w = numberWords(w).map((t) => (ORD.includes(t) ? ordinal(ORD.indexOf(t) + 1) : t));
-    if (w.length > 1) { const r = ROMAN.indexOf(w[w.length - 1]); if (r >= 0) w[w.length - 1] = String(r + 1); }
+    // trailing Roman numeral (World War II, Henry V); a lone "x" stays a letter, since "ln x" is not "ln 10"
+    if (w.length > 1 && w[w.length - 1] !== "x") { const r = ROMAN.indexOf(w[w.length - 1]); if (r >= 0) w[w.length - 1] = String(r + 1); }
     // rivers: "the Nile", "Nile River", "River Thames" are the same answer
     if (w.length > 1 && w[0] === "river") w.shift();
     if (w.length > 1 && w[w.length - 1] === "river") w.pop();
@@ -116,6 +119,8 @@
     const L = key.replace(/ /g, "").length;
     return L <= CONFIG.fuzzy.exactUpTo ? 0 : L <= CONFIG.fuzzy.oneTypoUpTo ? 1 : 2;
   }
+  // spaces removed ("blood cell" = "bloodcell"), except between two numbers ("ln 1 0" is not "ln 10")
+  const squash = (k) => k.replace(/ (?!\d)|(?<!\d) /g, "");
   const digits = (k) => k.replace(/\D+/g, " ").trim();
 
   /* ---------- Shared aliases ---------- */
@@ -152,6 +157,14 @@
     const k = norm(s);
     if (!k) return [];
     const out = new Set([k]);
+    for (const g of GROUP_OF.get(k) || []) out.add(g);
+    // Jr./Sr. and middle initials are only dropped from people's names ("x e^x" is not "x x")
+    if (!looksLikeName(s)) {
+      // but the article "a" and the "v." of a court case may be left out: "Override veto", "Brown Board of Education"
+      const w = k.split(" "), v = w.filter((t, i) => !((t === "a" || t === "v") && i > 0 && i < w.length - 1));
+      if (v.length >= 2 && v.length < w.length) out.add(v.join(" "));
+      return [...out];
+    }
     let w = k.split(" ");
     // drop Jr./Sr.: "martin luther king jr" → "martin luther king"
     if (w.length > 2 && (w[w.length - 1] === "jr" || w[w.length - 1] === "sr")) { w = w.slice(0, -1); out.add(w.join(" ")); }
@@ -192,10 +205,13 @@
     const stems = new Map();     // plural/singular-folded key → answer (null when two answers share it)
     for (const [k, a] of keys) { const s = stem(k); stems.set(s, stems.has(s) && stems.get(s) !== a ? null : a); }
     const compact = new Map();   // spaces removed: "bloodcell" = "blood cell"
-    for (const [k, a] of keys) { const c = k.replace(/ /g, ""); compact.set(c, compact.has(c) && compact.get(c) !== a ? null : a); }
+    for (const [k, a] of keys) { const c = squash(k); compact.set(c, compact.has(c) && compact.get(c) !== a ? null : a); }
     const fuzzy = [];
     for (const [k, a] of keys) if (k.replace(/ /g, "").length >= 4) fuzzy.push([k, stem(k), a]);
-    return { ...p, answers, keys, stems, compact, fuzzy };
+    // "reject" in the data: spellings that are always wrong for this prompt even though they look
+    // like an answer (Spanish "porque" = because, not "¿por qué?" = why)
+    const reject = new Set((p.reject || []).map(norm));
+    return { ...p, answers, keys, stems, compact, fuzzy, reject };
   }
 
   /* ---------- Matching ----------
@@ -204,8 +220,9 @@
   function match(p, raw, vocab) {
     const k = norm(raw);
     if (!k) return { kind: "empty" };
+    if (p.reject && p.reject.has(k)) return { kind: "none" };
     if (p.keys.has(k)) return { kind: "exact", a: p.keys.get(k) };
-    const c = k.replace(/ /g, "");
+    const c = squash(k);
     if (p.compact.get(c)) return { kind: "exact", a: p.compact.get(c) };
     // A term that is a known wrong answer for this prompt is never stretched into a right one.
     const isVocab = vocab && (vocab.has ? vocab.has(k) : vocab.includes(k));

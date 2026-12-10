@@ -114,7 +114,7 @@ window.B = window.B || {};
 
   /* ---------- Loading ---------- */
   async function getJSON(url) {
-    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=20261214");
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=20261215");
     if (!r.ok) throw new Error("HTTP " + r.status + " " + url);
     return r.json();
   }
@@ -139,7 +139,9 @@ window.B = window.B || {};
       }));
       const pool = new Map();
       for (const p of prompts) {
-        for (const a of p.answers) { const k = norm(a.name); if (k && !pool.has(k)) pool.set(k, a.name); }
+        // every spelling the prompt accepts: names, aliases, last names ("Hoover"), initials-free
+        // versions. Otherwise "Hoover" could pass as a typo of "Hooker" on a Civil War prompt.
+        for (const [k, a] of p.keys) if (k && !pool.has(k)) pool.set(k, a.name);
         for (const d of p.decoys || []) { const k = norm(d); if (k && !pool.has(k)) pool.set(k, d); }
       }
       for (const d of j.decoys || []) { const k = norm(d); if (k && !pool.has(k)) pool.set(k, d); }
