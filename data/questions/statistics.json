@@ -3652,7 +3652,12 @@
      "p": 0.044
     },
     {
-     "main": "z = / standard deviation",
+     "main": "z = (x - mean) / standard deviation",
+     "aliases": [
+      "z = (x - mu) / sigma",
+      "(x - mean) / sd",
+      "x minus mean over standard deviation"
+     ],
      "p": 0.039
     },
     {

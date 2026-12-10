@@ -3339,7 +3339,12 @@
      "p": 0.13
     },
     {
-     "main": "Limit of^n",
+     "main": "Limit of (1 + 1/n)^n is e",
+     "aliases": [
+      "(1 + 1/n)^n",
+      "(1+1/n)^n",
+      "limit of 1 plus 1 over n to the n"
+     ],
      "p": 0.05
     },
     {
@@ -4065,10 +4070,19 @@
    "answers": [
     {
      "main": "Limit of sin x over x as x goes to 0 equals 1",
+     "aliases": [
+      "sin x / x",
+      "sinx/x",
+      "sin x over x",
+      "sin(x)/x"
+     ],
      "p": 0.22
     },
     {
      "main": "Limit of 1/x as x goes to infinity equals 0",
+     "aliases": [
+      "1/x"
+     ],
      "p": 0.19
     },
     {
@@ -4080,43 +4094,80 @@
      "p": 0.14
     },
     {
-     "main": "Limit of/x equals 0",
+     "main": "Limit of (1 - cos x)/x equals 0",
+     "aliases": [
+      "(1 - cos x)/x",
+      "1 minus cos x over x"
+     ],
      "p": 0.052
     },
     {
-     "main": "Limit of^n equals e",
+     "main": "Limit of (1 + 1/n)^n equals e",
+     "aliases": [
+      "(1 + 1/n)^n",
+      "(1+1/n)^n"
+     ],
      "p": 0.046
     },
     {
-     "main": "Limit of/x equals 1",
+     "main": "Limit of (e^x - 1)/x equals 1",
+     "aliases": [
+      "(e^x - 1)/x",
+      "e to the x minus 1 over x"
+     ],
      "p": 0.041
     },
     {
      "main": "Limit of x ln x as x goes to 0 equals 0",
+     "aliases": [
+      "x ln x"
+     ],
      "p": 0.02
     },
     {
      "main": "Limit of ln x over x equals 0",
+     "aliases": [
+      "ln x / x",
+      "ln x over x"
+     ],
      "p": 0.013
     },
     {
      "main": "Limit of x^(1/x) equals 1",
+     "aliases": [
+      "x^(1/x)"
+     ],
      "p": 0.008
     },
     {
      "main": "Limit of tan x over x equals 1",
+     "aliases": [
+      "tan x / x",
+      "tanx/x",
+      "tan x over x"
+     ],
      "p": 0.0017
     },
     {
      "main": "Limit of n^(1/n) equals 1",
+     "aliases": [
+      "n^(1/n)"
+     ],
      "p": 0.0015
     },
     {
-     "main": "Limit of^n equals e^k",
+     "main": "Limit of (1 + k/n)^n equals e^k",
+     "aliases": [
+      "(1 + k/n)^n",
+      "(1+k/n)^n"
+     ],
      "p": 0.0013
     },
     {
      "main": "Limit of x^x at 0 equals 1",
+     "aliases": [
+      "x^x"
+     ],
      "p": 0.0011
     }
    ],

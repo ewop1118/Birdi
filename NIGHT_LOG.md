@@ -203,3 +203,16 @@ git checkout main && git merge overnight && git push
   - CS A, access modifiers: `default` / `default access` / `no modifier` for package-private.
 - Known limit: the `∞` symbol isn't recognized (the answer checker drops symbols); typing "infinity" or "inf" works.
 - **Element symbols, more broadly:** 57 more symbol aliases on Chemistry and Environmental Science prompts whose answers are element names: `Au`, `Ag`, `Fe`, `Na`, `K`, `Pb`, `Hg`, `U`… on prompts like precious metals, metals that react with water, elements named after places or people, and pollutants. I skipped `No` (Nobelium), `As` and `Be` because they're everyday words a player might type, and the allotrope prompt, where a bare symbol isn't the answer. The validator still passes, including the check that no decoy gets accepted.
+
+## Step 19: Repaired 7 garbled answers (present since the question files were first created)
+- Some answers had lost text in parentheses when the files were generated, so they read like `Limit of^n`. Restored to what they clearly meant, with short typed forms added as aliases. The exact before and after:
+  - calculus #36: "Limit of^n" → "Limit of (1 + 1/n)^n is e"
+  - calculus #45: "Limit of/x equals 0" → "Limit of (1 - cos x)/x equals 0"
+  - calculus #45: "Limit of^n equals e" → "Limit of (1 + 1/n)^n equals e"
+  - calculus #45: "Limit of/x equals 1" → "Limit of (e^x - 1)/x equals 1"
+  - calculus #45: "Limit of^n equals e^k" → "Limit of (1 + k/n)^n equals e^k"
+  - statistics #36: "z = / standard deviation" → "z = (x - mean) / standard deviation"
+  - computer-science-a #32: "Reference equality (" (aliases [")"]) → "Reference equality (==)"
+- The stray `)` alias on "Reference equality" was a leftover of the same bug; it's replaced by `==`.
+- Also on Calculus "Name a key value or limit to memorize": short forms like `sin x / x`, `tan x / x`, `1/x` and `x^x` now count.
+- **Double-check** my reading of the 4 limit answers: (1 − cos x)/x → 0, (1 + 1/n)^n → e, (eˣ − 1)/x → 1, (1 + k/n)^n → eᵏ. These are the standard ones, and their order and odds fit.
