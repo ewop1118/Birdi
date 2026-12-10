@@ -540,11 +540,11 @@
     },
     {
      "main": "Math.PI",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Math.E",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Math.log",
@@ -744,11 +744,11 @@
     },
     {
      "main": "Off-by-one error",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Loop condition",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Loop body",
@@ -1069,11 +1069,11 @@
     },
     {
      "main": "Method signature",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Default constructor",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Overloaded constructor",
@@ -1153,15 +1153,15 @@
     },
     {
      "main": "Package-private",
-     "p": 0.004
+     "p": 0.02
     },
     {
      "main": "abstract",
-     "p": 0.0035
+     "p": 0.013
     },
     {
      "main": "transient",
-     "p": 0.003
+     "p": 0.008
     },
     {
      "main": "volatile",
@@ -1339,15 +1339,15 @@
     },
     {
      "main": "ConcurrentModificationException",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "IllegalArgumentException",
-     "p": 0.0025
+     "p": 0.013
     },
     {
      "main": "IllegalStateException",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "NumberFormatException",
@@ -1427,11 +1427,11 @@
     },
     {
      "main": "Type mismatch",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Missing semicolon",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Uninitialized variable",
@@ -1519,11 +1519,11 @@
     },
     {
      "main": "ArrayIndexOutOfBoundsException",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Default values",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Parallel arrays",
@@ -1621,11 +1621,11 @@
     },
     {
      "main": "Jagged array",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Array of arrays",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Row traversal",
@@ -1812,15 +1812,15 @@
     },
     {
      "main": "Heap sort",
-     "p": 0.0023
+     "p": 0.02
     },
     {
      "main": "Radix sort",
-     "p": 0.002
+     "p": 0.013
     },
     {
      "main": "Counting sort",
-     "p": 0.0017
+     "p": 0.008
     },
     {
      "main": "Shell sort",
@@ -1907,15 +1907,15 @@
     },
     {
      "main": "At most about log2 n comparisons",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Returns -1 if not found",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Divide and conquer",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Integer overflow in / 2",
@@ -1982,15 +1982,15 @@
     },
     {
      "main": "Infinite recursion",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Tracing recursive calls",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Recursive merge sort",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Recursive binary search",
@@ -2081,11 +2081,11 @@
      "aliases": [
       "GCD"
      ],
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Permutations",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Flood fill",
@@ -2182,11 +2182,11 @@
     },
     {
      "main": "super() constructor call",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Dynamic binding",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Static type",
@@ -2385,15 +2385,15 @@
     },
     {
      "main": "Long",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Float",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Short",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Byte",
@@ -2473,15 +2473,15 @@
     },
     {
      "main": "Double.MAX_VALUE",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Double.MIN_VALUE",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Long.MAX_VALUE",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Character.MAX_VALUE",
@@ -2553,15 +2553,15 @@
     },
     {
      "main": "Backspace",
-     "p": 0.0026
+     "p": 0.02
     },
     {
      "main": "Form feed",
-     "p": 0.0023
+     "p": 0.013
     },
     {
      "main": "Null character",
-     "p": 0.002
+     "p": 0.008
     },
     {
      "main": "Octal escape",
@@ -2755,11 +2755,11 @@
      "aliases": [
       "O(2^n)"
      ],
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Factorial time",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Cubic time",
@@ -2850,11 +2850,11 @@
     },
     {
      "main": "Top-down design",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Bottom-up design",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Iterative development",
@@ -2956,11 +2956,11 @@
     },
     {
      "main": "Rubber duck debugging",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Assertions",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Code walkthrough",
@@ -3162,11 +3162,11 @@
     },
     {
      "main": "Split into words",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Find the longest word",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Caesar cipher",
@@ -3253,15 +3253,15 @@
      "aliases": [
       ")"
      ],
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Content equality",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Null reference",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Immutable object",
@@ -3337,15 +3337,15 @@
     },
     {
      "main": "Wrapper classes",
-     "p": 0.0029
+     "p": 0.02
     },
     {
      "main": "String pool",
-     "p": 0.0025
+     "p": 0.013
     },
     {
      "main": "LocalDate",
-     "p": 0.0022
+     "p": 0.008
     },
     {
      "main": "BigInteger",
@@ -3425,11 +3425,11 @@
     },
     {
      "main": "Partial credit rubric",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Helper methods",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Do not destroy persistent data",
@@ -3547,14 +3547,14 @@
      "aliases": [
       "Knuth"
      ],
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Dennis Ritchie",
      "aliases": [
       "Ritchie"
      ],
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Ken Thompson",
@@ -4028,11 +4028,11 @@
     },
     {
      "main": "StringBuilder",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "HashMap",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "HashSet",
@@ -4128,15 +4128,15 @@
     },
     {
      "main": "Floating-point equality check",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Off-by-one with !",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Integer overflow wraparound",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Modifying a list while looping",
@@ -4306,11 +4306,11 @@
     },
     {
      "main": "Single responsibility principle",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Information hiding",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Low coupling",
@@ -4402,11 +4402,11 @@
     },
     {
      "main": "Open source licensing",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Surveillance",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Accessibility",
@@ -4498,11 +4498,11 @@
     },
     {
      "main": "Interpreter",
-     "p": 0.0024
+     "p": 0.02
     },
     {
      "main": "Just-in-time compiler",
-     "p": 0.0021
+     "p": 0.013
     },
     {
      "main": "Class loader",
@@ -4687,15 +4687,15 @@
     },
     {
      "main": "Integer overflow wraps negative",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Dividing double by zero gives Infinity",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "NaN",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Math.round returns long",
@@ -4767,15 +4767,15 @@
     },
     {
      "main": "List interface",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Default method",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Functional interface",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Concrete class",
@@ -4854,15 +4854,15 @@
     },
     {
      "main": "Row-major traversal",
-     "p": 0.0025
+     "p": 0.02
     },
     {
      "main": "Column-major traversal",
-     "p": 0.0022
+     "p": 0.013
     },
     {
      "main": "Two-pointer technique",
-     "p": 0.0019
+     "p": 0.008
     },
     {
      "main": "Skip every other element",
