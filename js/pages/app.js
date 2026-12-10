@@ -353,7 +353,8 @@
     msg(G.plays.length ? "Game restored. Keep going!" : `${SPORTS[sp].name}: type your answer and press Enter or Submit.`);
     setInput(true);
     resetPlayClock();
-    if (!cfg.get("seenTutorial")) openTutorial();
+    // Players who already closed the old How to Play pop-up (seenHelp) know the game; skip the tutorial for them.
+    if (!cfg.get("seenTutorial") && !cfg.get("seenHelp")) openTutorial();
   }
   function resumeGame() {
     applySkin();

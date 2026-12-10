@@ -184,3 +184,8 @@ git checkout main && git merge overnight && git push
 
 ## Step 16: Cache-busting version bump
 - Every script and stylesheet link (and the question-file fetch) now ends `?v=20261213` instead of `?v=20261212`. GitHub Pages serves the source files directly, and `main` uses the same old number, so without this, returning players could mix cached old scripts with the new page after the merge and see a broken game. **Bump this number whenever you change JS or CSS** (the README says so too; `npm run build` does it automatically for Netlify and Vercel).
+
+## Step 17: Upgrade test (old saves → new version)
+- Played a game on the current live version (`main`), copied its saved data into the new version, and visited every page. Team, theme, stats, best scores, trophies and the answer log all carried over, with no errors.
+- Players who had already closed the old How to Play pop-up now skip the new first-game tutorial (it's still in Settings → Show the tutorial again). New players still see it.
+- Known one-time effect: on the day you merge, a daily played under the old local date can be replayed once if the player's local date and the Eastern date differ (late evening in the Eastern time zone or anywhere west of it). Not worth special code.
