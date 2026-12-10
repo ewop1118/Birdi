@@ -1,4 +1,4 @@
-/* Birdi · skins.js
+/* Birdi · data/skins.js
    Skin tones for your player. Edit this one list to add, remove or rename tones.
    The player stores the chosen hex value, so reordering the list never changes anyone's pick. */
 window.B = window.B || {};

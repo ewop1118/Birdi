@@ -1,4 +1,4 @@
-/* Birdi · odds.js
+/* Birdi · core/odds.js
    Odds-based scoring. Every accepted answer has an estimated share of players who'd give it
    (p in the question data: common ≈ 0.30, obscure ≈ 0.01). Real answer counts, when there are
    any (data/answer-stats.json), are blended in:

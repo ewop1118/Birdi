@@ -6,3 +6,24 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 ## Step 0: Read the codebase, write PLAN.md
 - I read every file. The app runs today, with no console spam and no broken links. The gaps are structure and missing features (see PLAN.md).
 - **Decision:** I'm working on a branch so a half-finished step can never reach the live site. The branch is pushed to GitHub as I go, as a backup.
+
+## Step 1: Folder structure
+- I moved the files into the layout you asked for. Nothing was deleted; every move was done with `git mv`, so history is kept.
+  - `styles/`: base.css (was css/style.css), themes.css, landing.css
+  - `js/utils/`: helpers (store.js, the localStorage wrapper)
+  - `js/data/`: questions.js (was data.js), skins.js, themes.js
+  - `js/core/`: game rules and logic (config, match, odds, game, field, badges)
+  - `js/components/`: audio.js, stage.js (the pixel canvas, was render.js), hero.js (the landing stadium, was home.js)
+  - `js/pages/`: app.js (the screens, was ui.js)
+- `index.html`, the tools and the tests now use the new paths.
+- **Decision:** I kept plain `<script>` files with no bundler. GitHub Pages can keep serving the repo as it is, and you don't need any build step to play.
+
+## Step 2: Tooling
+- `package.json` scripts:
+  - `npm start`: local server (`tools/serve.js`, no dependencies);
+  - `npm test`: all tests;
+  - `npm run lint`: ESLint;
+  - `npm run build`, `npm run validate`.
+- ESLint 10 is added as a dev-only dependency (free). It found 4 small issues: 2 values that were set and never used, and 2 variables flagged as unused when they're only there to drop properties from a copy. All fixed.
+- `.gitignore` now covers node_modules and dist.
+- Checked: lint passes, tests pass, and the browser smoke test (desktop and a 375px phone: first-time setup → subject → a game → results, no console errors) passes.

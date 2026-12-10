@@ -1,7 +1,7 @@
 /* Birdi · tests/match.test.js — answer-checker tests. Run: node tests/match.test.js
    Uses only Node's built-in assert; no install needed. */
 const assert = require("assert");
-const M = require("../js/match.js");
+const M = require("../js/core/match.js");
 
 let pass = 0, fail = 0;
 function t(name, fn) {

@@ -1,4 +1,4 @@
-/* Birdi · config.js
+/* Birdi · core/config.js
    Every tunable number for answer checking, odds and scoring lives here, in one object.
    Loaded first in the browser (as B.CONFIG) and by the Node tools/tests (require("./js/config.js")). */
 (function (root) {

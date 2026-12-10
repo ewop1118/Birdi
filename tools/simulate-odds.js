@@ -6,9 +6,9 @@
      2. the estimates alone, as if every question already had enough real plays
      3. after blending in the simulated players' own counts (what real data would do)
    Usage: node tools/simulate-odds.js [players=10000] [set id, e.g. biology]
-   All numbers come from js/config.js. */
+   All numbers come from js/core/config.js. */
 const fs = require("fs"), path = require("path");
-const CONFIG = require("../js/config.js"), O = require("../js/odds.js");
+const CONFIG = require("../js/core/config.js"), O = require("../js/core/odds.js");
 
 const players = Number(process.argv[2]) || 10000;
 const only = process.argv[3];

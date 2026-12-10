@@ -2,7 +2,7 @@
 VOICE   A retro sports arcade: loud, chunky, friendly. Every sport gets its own colour.
 IDEA    The cartridge's own menus: bevelled pixel panels, lamp scoreboard, chunky buttons.
 PICTURE The scrolling pixel stadium (canvas) with your team on the field.
-COLOUR  Theme palette (css/themes.css) plus your team's two colors (--c1, --c2).
+COLOUR  Theme palette (styles/themes.css) plus your team's two colors (--c1, --c2).
 TYPE    Press Start 2P for scoreboard, headings and buttons; Nunito for reading and questions.
 LAYOUT  Phone: scoreboard, prompt, field, answer box, snap. Laptop: field column plus a play-by-play side panel.
 Performance: no blur, no backdrop-filter, no big soft shadows, few animated elements.

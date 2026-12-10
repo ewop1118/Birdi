@@ -1,4 +1,4 @@
-/* Birdi · match.js
+/* Birdi · core/match.js
    Answer checking. Pure functions with no page access, so Node tests can run them (tests/match.test.js).
 
    A typed answer is accepted when, after normalising both sides, it:

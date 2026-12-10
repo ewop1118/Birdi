@@ -1,4 +1,4 @@
-/* Birdi · home.js
+/* Birdi · components/hero.js
    The landing page's animated background: a pixel stadium for every sport, crossfading every few
    seconds, with a flickering crowd and drifting clouds, snow or twinkling stars (by theme).
    Kept light for school Chromebooks: one 320×144 canvas, pictures built once, about 8 frames a

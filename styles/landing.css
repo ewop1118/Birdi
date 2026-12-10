@@ -1,6 +1,6 @@
 /* Birdi · landing.css
    The landing page (hero, sport cards, how to play), the playbook "choose your team" screen and the
-   trading-card class tiles. Colours come from css/themes.css; each sport card sets its own --sc.
+   trading-card class tiles. Colours come from styles/themes.css; each sport card sets its own --sc.
    Everything animated here uses CSS steps() for a pixel feel and stops under reduced motion. */
 
 /* ---------- Hero ---------- */

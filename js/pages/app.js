@@ -1,7 +1,7 @@
-/* Birdi · ui.js
+/* Birdi · pages/app.js
    Screens and interactions: team setup, subject picker, menu, the game (typing, suggestion list,
    one-press submit, audible, play clock), results, profile and trophy case.
-   Drawing lives in render.js. */
+   Drawing lives in components/stage.js. */
 {
   const $ = (s) => document.querySelector(s);
   const S = B.store, esc = B.esc, T = B.time;

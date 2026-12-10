@@ -1,4 +1,4 @@
-/* Birdi · field.js
+/* Birdi · core/field.js
    "How you stack up": the end-of-game chart that compares your result with the field.
 
    There's no server, so the field is simulated: thousands of games played with the real

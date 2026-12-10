@@ -1,6 +1,6 @@
-/* Birdi · themes.js
+/* Birdi · data/themes.js
    Each theme has: a name, a canvas palette for the
-   field and crowd, ambient effects, and a touchdown sound. Page colours live in css/themes.css
+   field and crowd, ambient effects, and a touchdown sound. Page colours live in styles/themes.css
    under body[data-skin="<id>"]. To add a theme: add an entry here and a block there. */
 window.B = window.B || {};
 {
@@ -20,7 +20,7 @@ window.B = window.B || {};
       side: ["fan"],
       tdSound: "win",
       decor: [],            // sprites either side of the landing-page title
-      title: "",           // extra title style: "" | "snow" (see css/landing.css)
+      title: "",           // extra title style: "" | "snow" (see styles/landing.css)
     },
     christmas: {
       name: "Snow Bowl",

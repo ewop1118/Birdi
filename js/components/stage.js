@@ -1,4 +1,4 @@
-/* Birdi · render.js
+/* Birdi · components/stage.js
    The playing field: one 320×144 canvas, scaled up with crisp pixels.
    Built to run smoothly on low-power Chromebooks:
    - the background (sky, crowd, field, lines) is drawn once into an off-screen canvas;

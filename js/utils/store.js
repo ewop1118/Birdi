@@ -1,4 +1,4 @@
-/* Birdi · storage.js
+/* Birdi · utils/store.js
    Every localStorage read and write goes through here, wrapped in try/catch,
    so the game still runs when storage is blocked (private windows, school policies). */
 window.B = window.B || {};

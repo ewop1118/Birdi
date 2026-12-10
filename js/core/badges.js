@@ -1,4 +1,4 @@
-/* Birdi · badges.js
+/* Birdi · core/badges.js
    Lifetime stats and unlockable trophies.
    To add a badge, add one object to BADGES:
      { id, name, desc, tier: "bronze" | "silver" | "gold", test: (stats, game, ctx) => true/false }
@@ -74,7 +74,7 @@ window.B = window.B || {};
     const fresh = [];
     for (const b of BADGES) {
       if (got[b.id]) continue;
-      let ok = false;
+      let ok;
       try { ok = !!b.test(s, game, ctx); } catch (e) { ok = false; }
       if (ok) { got[b.id] = B.time.dateKey(); fresh.push(b); }
     }

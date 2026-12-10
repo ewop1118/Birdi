@@ -1,4 +1,4 @@
-/* Birdi · data.js
+/* Birdi · data/questions.js
    Loads the subject list (data/subjects.json) and each question set (data/questions/<id>.json)
    on demand, matches typed answers (typos, aliases), suggests answers while typing, and builds
    prompt decks: a seeded deck per set per day for Daily, and a no-repeat draw for Practice. */

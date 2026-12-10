@@ -1,4 +1,4 @@
-/* Birdi · game.js
+/* Birdi · core/game.js
    Game rules only (no drawing). Each sport turns an accepted answer (its tier and points, from
    js/odds.js), or a miss, into progress.
    Every play in a game uses a NEW prompt; a prompt never repeats within one game.
@@ -218,7 +218,7 @@ window.B = window.B || {};
     }
     get prompt() { return B.data.get(this.pid); }
     draw() {
-      let id = null;
+      let id;
       if (this.mode === "daily") {
         while (this.cursor < this.deck.length && this.used.includes(this.deck[this.cursor])) this.cursor++;
         id = this.deck[this.cursor++ % this.deck.length];

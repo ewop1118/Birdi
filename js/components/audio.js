@@ -1,4 +1,4 @@
-/* Birdi · audio.js
+/* Birdi · components/audio.js
    Original chiptune sound effects generated live with Web Audio. No sound files. */
 window.B = window.B || {};
 {
