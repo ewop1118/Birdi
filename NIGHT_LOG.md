@@ -116,7 +116,7 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 
 # Wrap-up (read this first)
 
-**Everything is on the `overnight` branch** (16 commits), pushed to GitHub. `main` and the live site are untouched. To ship it:
+**Everything is on the `overnight` branch** (20+ commits), pushed to GitHub. `main` and the live site are untouched. To ship it:
 ```
 git checkout main && git merge overnight && git push
 ```
@@ -152,7 +152,7 @@ git checkout main && git merge overnight && git push
 - **Checked:** the questions and answers are **byte-for-byte the same** as on `main` (only ids and category fields were added).
 
 ## Half-done / not done
-- **More questions:** I didn't write new questions. Every class was already at about 50, and the overall rarity spread is on target. Statistics, Calculus and both Physics C classes have the fewest "Rare"-band answers (4–6% of their listed answers), so they're the best places to add mid-rarity answers.
+- **More questions:** I didn't write new questions; every class already has 50–52. Instead, Step 15 fixed the rarity spread in the 6 classes where mid-level answers almost never scored as Rare (by re-estimating odds only). Writing more answers is still the best long-term improvement.
 - **Real answer counts** are still per-device (GitHub Pages has no server). Odds stay estimates until you merge exports with `tools/merge-stats.js`. Legendary needs 50 real plays per question, so in practice it can't happen yet. That's intentional and unchanged.
 - **Accounts / sign-in:** only a stub (`B.db.account`) with export and reset. `db.js` explains how to plug in a backend later.
 
@@ -166,7 +166,11 @@ git checkout main && git merge overnight && git push
 4. **Decide on Plus:** keep or replace the two perks, hide the "Preview Plus" testing switch before launch, and pick a payment provider later (nothing is wired up).
 5. **A small free backend** (e.g. a shared answer-count endpoint) if you want global rarity and leaderboards. `B.db` is the only file that would change.
 
+## Needs your input
+- **Merging to `main` (= going live).** I left this to you, even with the go-ahead to not wait for approval: it publishes to every player at once, and the branch is one command away from live. Everything is tested, including an upgrade from the current live save data (Step 17), so it should be safe to merge as is.
+
 ## Decisions to double-check
+- **Odds re-estimated** for 537 answers in Statistics, Calculus, Physics C (both), CS A and US Gov so mid-level answers score as Rare (Step 15). Revert with `git revert 8bcbe96 1d8d02e` if you prefer the old numbers.
 - "No wrong answers" is still handled as before: a wrong answer is a missed play (an incomplete pass, a strike, etc.) rather than being rejected outright. Tell me if you meant something stricter or looser.
 - **Halloween is back** as a theme (only when picked, or via Auto from Oct 15 to 31), even though you'd asked earlier to remove it, because tonight's brief lists it.
 - **Retro stays the default.** Auto (seasonal) is an option. Switch the default in `js/data/db.js` if you prefer Auto.
