@@ -71,6 +71,7 @@ window.B = window.B || {};
     flag: ["rrrr..", "rrrrrr", "rrrr..", "l.....", "l.....", "l.....", "l.....", "l.....", "l.....", "l.....", "l.....", "l....."],
     tree: ["...y...", "..ggg..", ".ggrgg.", "..ggg..", ".grggg.", "ggggrgg", "...t...", "...t..."],
     snowman: ["..www..", ".wkwkw.", "..wnw..", ".wwwww.", "wwwkwww", "wwwwwww", ".wwwww."],
+    ghost: ["..www...", ".wwwww..", "wwkwkww.", "wwwwwww.", "wwwkwww.", "wwwwwww.", "wwwwwww.", "w.ww.w.."],
     pumpkin: ["...gg...", "..aaaa..", ".aaaaaa.", "aakaakaa", "aaaaaaaa", "aakkkkaa", ".aaaaaa.", "..aaaa.."],
     fan: ["..kk..", ".kkkk.", "..ss..", ".jjjj.", "jjjjjj", "j.jj.j", ".o..o."],
     kbd: ["oooooooooooo", "owwowwowwowo", "oooooooooooo", "owowwowwowwo", "oooooooooooo", "owwwwwwwwwwo", "oooooooooooo"],

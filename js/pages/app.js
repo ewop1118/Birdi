@@ -776,7 +776,7 @@
   }
   function themeHint() {
     const t = B.themes.current();
-    $("#themeHint").textContent = B.themes.pref === "auto" ? `Auto picks a theme by the date: Halloween in late October, Snow Bowl in December, Retro the rest of the year. Right now: ${t.name}.` : "";
+    $("#themeHint").textContent = B.themes.pref === "auto" ? `Auto picks a theme by the date: Fright Night (Halloween) from October 15 to 31, Snow Bowl in December, Retro the rest of the year. Right now: ${t.name}.` : "";
   }
 
   /* ---------- How to play ---------- */

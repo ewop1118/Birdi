@@ -27,6 +27,11 @@
 .title[data-deco="snow"] .tword { text-shadow: 4px 4px 0 #d8303a, 8px 8px 0 var(--edge); }
 .title[data-deco="snow"] .tword i { position: relative; }
 .title[data-deco="snow"] .tword i::before { content: ""; position: absolute; left: 6%; right: 18%; top: -6px; height: 9px; background: #fff; box-shadow: 0 3px 0 #cfe3f5; }
+.title[data-deco="spooky"] .tword { text-shadow: 4px 4px 0 #6a2fa8, 8px 8px 0 var(--edge); }
+.title[data-deco="spooky"] .tword i { position: relative; }
+.title[data-deco="spooky"] .tword i::after { content: ""; position: absolute; left: 30%; width: 4px; bottom: -10px; height: 10px; background: #9be37b; box-shadow: 0 4px 0 #9be37b; }
+.title[data-deco="spooky"] .tword i:nth-child(even)::after { left: 60%; height: 6px; bottom: -6px; }
+.title[data-deco="neon"] .tword { color: #fff; text-shadow: 0 0 6px #2ef2ff, 0 0 14px #2ef2ff, 4px 4px 0 #ff3ea5, 8px 8px 0 var(--edge); }
 
 .tagline { margin: 2px 0 6px; font: clamp(12px, 2.6vw, 17px)/1.5 "Press Start 2P", monospace; color: #fff; text-shadow: 3px 3px 0 var(--edge); }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }

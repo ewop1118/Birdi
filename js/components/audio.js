@@ -77,6 +77,12 @@ window.B = window.B || {};
       [1319, 1568, 1319, 1175, 1319, 1568, 1760].forEach((f, i) => { tone(f, i * 0.11, 0.1, "triangle", 0.05); tone(f * 2, i * 0.11, 0.05, "square", 0.012); });
       for (let i = 0; i < 10; i++) hiss(i * 0.08, 0.06, 0.02, 7000, 2);
     },
+    spooky: () => {
+      // Original minor-key organ sting for the Halloween theme.
+      [294, 349, 415, 392, 330, 262].forEach((f, i) => { tone(f, i * 0.14, 0.18, "triangle", 0.06); tone(f / 2, i * 0.14, 0.18, "sawtooth", 0.015); });
+      tone(523, 0.9, 0.6, "sine", 0.04, -260);
+    },
+    neon: () => arp([440, 554, 659, 880, 1109, 1319], 0.08, 0.16, "sawtooth", 0.03),
     badge: () => arp([784, 988, 1175, 1568], 0.08, 0.14, "square", 0.04),
     click: () => tone(660, 0, 0.03, "square", 0.03),
   };

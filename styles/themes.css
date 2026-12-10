@@ -33,3 +33,22 @@ body[data-skin="christmas"] {
   --broad: #9bf07b; --medium: #ffe14d; --niche: #8fd8ff; --bad: #ffb0a6;
   --sky1: #0d1b3d; --sky2: #2a4a80;
 }
+body[data-skin="halloween"] {
+  --bg: #1a0f2a; --bg2: #201334; --bar: #0d0716; --panel: #2a1840; --panel2: #36204f; --field: #0d0716;
+  --edge: #050208; --hi: #563380; --lo: #170c24;
+  --ink: #fbf0e0; --muted: #cdbbe6;
+  --accent: #ff8a1e; --accent-ink: #1a0b00; --accent2: #9be37b;
+  --board: #0b0710; --led: #ff8a1e; --led-dim: #2a1405; --glow: rgba(255, 138, 30, .55);
+  --broad: #9be37b; --medium: #ffc35a; --niche: #d58bff; --bad: #ff9e9e;
+  --sky1: #0b0718; --sky2: #2c1a4a;
+}
+/* Birdi Plus bonus theme */
+body[data-skin="neon"] {
+  --bg: #120a2a; --bg2: #160c33; --bar: #07040f; --panel: #1d1240; --panel2: #281852; --field: #090518;
+  --edge: #020107; --hi: #4a2f8c; --lo: #0e0824;
+  --ink: #f6f2ff; --muted: #bfb3e8;
+  --accent: #2ef2ff; --accent-ink: #001a1d; --accent2: #ff3ea5;
+  --board: #06040e; --led: #ff3ea5; --led-dim: #2a0a1c; --glow: rgba(255, 62, 165, .6);
+  --broad: #7dff8a; --medium: #fff36b; --niche: #ff7ad9; --bad: #ff8a8a;
+  --sky1: #0a0420; --sky2: #3a1060;
+}

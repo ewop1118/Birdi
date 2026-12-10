@@ -40,17 +40,68 @@ window.B = window.B || {};
       decor: ["tree", "snowman"],
       title: "snow",
     },
+    halloween: {
+      name: "Fright Night",
+      season: "Halloween",
+      pal: {
+        sky: ["#0b0718", "#140c28", "#1f1238", "#2c1a4a"],
+        stands: ["#1a1026", "#251733", "#120a1b"],
+        crowd: ["#ff7a00", "#8a4fd6", "#ffffff", "#5fd35f", "#ff7a00", "#3b2457", "#e6e6e6", "#ffb347"],
+        grass: ["#24452a", "#1e3b24"], grassDot: "#18301d", line: "#ff9a3c",
+        wood: ["#4a2e5c", "#3f2650", "#352044"], dirt: ["#5a3a2a", "#4a2f22"],
+        water: ["#3b2369", "#4c2e85"], sand: ["#6b5a3a", "#5c4d31"], rough: ["#16301b", "#122817"],
+        oppJersey: "#2b2b2b", oppTrim: "#ff7a00", light: "rgba(255,190,90,0.10)",
+        ghosts: true,
+      },
+      ambient: "night",
+      side: ["pumpkin", "ghost"],
+      tdSound: "spooky",
+      decor: ["pumpkin", "ghost"],
+      title: "spooky",
+    },
+    neon: {
+      name: "Neon Night",
+      plus: true,            // Birdi Plus bonus theme (see B.db.premium)
+      pal: {
+        sky: ["#0a0420", "#160832", "#260c4a", "#3a1060"],
+        stands: ["#140a2a", "#1c0f38", "#0e0620"],
+        crowd: ["#ff3ea5", "#2ef2ff", "#fff36b", "#a96bff", "#ff3ea5", "#2ef2ff", "#ffffff", "#7dff8a"],
+        grass: ["#10243a", "#0d1f33"], grassDot: "#0a1828", line: "#2ef2ff",
+        wood: ["#3a1f5c", "#321a50", "#2a1644"], dirt: ["#3a2350", "#301d44"],
+        water: ["#1a3a8a", "#2448a6"], sand: ["#4a3a6a", "#40325c"], rough: ["#0c1c2e", "#0a1726"],
+        oppJersey: "#2a2a44", oppTrim: "#ff3ea5", light: "rgba(46,242,255,0.06)",
+      },
+      ambient: "night",
+      side: ["fan"],
+      tdSound: "neon",
+      decor: [],
+      title: "neon",
+    },
   };
 
-  // Retro is the base theme. Others are picked by hand in Settings.
+  /* Auto picks by the date (Eastern, like the daily): Halloween from Oct 15 to Oct 31,
+     Snow Bowl for all of December, Retro the rest of the year. */
+  function autoTheme(dateKey = B.time.dateKey()) {
+    const [, m, d] = dateKey.split("-").map(Number);
+    if (m === 10 && d >= 15) return "halloween";
+    if (m === 12) return "christmas";
+    return "retro";
+  }
+  const ok = (v) => v === "auto" || !!THEMES[v];
+  // A Plus theme falls back to Auto if Plus is off (for example after the preview is turned off).
+  const allowed = (v) => ok(v) && !(THEMES[v] && THEMES[v].plus && !B.db.premium.has("themes"));
+
   let pref = B.db.settings.get("theme");
-  if (!THEMES[pref]) pref = "retro";   // old saves: "auto", "football", or the removed Halloween theme
+  if (pref === "football") pref = "retro";
+  if (!allowed(pref)) pref = "retro";
+  const resolve = () => (pref === "auto" ? autoTheme() : pref);
 
   B.themes = {
     list: THEMES,
     get pref() { return pref; },
-    set pref(v) { pref = THEMES[v] ? v : "retro"; B.db.settings.set("theme", pref); },
-    id: () => pref,
-    current: () => THEMES[pref],
+    set pref(v) { pref = allowed(v) ? v : "retro"; B.db.settings.set("theme", pref); },
+    id: resolve,
+    current: () => THEMES[resolve()],
+    auto: autoTheme,
   };
 }

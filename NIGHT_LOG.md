@@ -61,3 +61,10 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 - **Accessibility:** skip-to-content link, visible focus outlines, focus moves to each page's heading.
 - Checked: lint, tests, the smoke test, and a nav test that visits every route on desktop and 375px phone (titles, both back buttons, menu + Esc, text size persists, no sideways scrolling, tutorial and skip, leave and resume a game, reload). No console errors.
 - **Decide:** the old settings and help pop-ups were replaced by pages. The old header buttons (profile, trophies, settings) are now in the nav, and Trophies is reached from Profile and Stats.
+
+## Step 7: Seasonal themes (Auto, Halloween back) + a Plus theme
+- **Fright Night (Halloween)** is back: a night sky with a moon, pumpkins and ghosts in the stands and beside the title, orange and purple page colors, ghost fans in the crowd, and a new spooky touchdown sting. It reuses the code from before it was removed.
+- **Auto (seasonal)** option in Settings: Fright Night from Oct 15 to 31, Snow Bowl in December, Retro the rest of the year. It uses the Eastern date, like the daily.
+- **Neon Night**, a new bonus theme for **Birdi Plus** (cyan and pink synthwave, glowing title, its own touchdown arpeggio). It's locked unless the Plus preview is on, and if Plus gets turned off you drop back to Retro. This is premium gate #1.
+- **Decide:** **Retro is still the default.** I didn't make Auto the default, because you asked earlier for Retro as the base look. Change `theme: "retro"` to `"auto"` in `js/data/db.js` DEFAULTS if you'd like seasons to switch on their own for everyone.
+- **Decide:** earlier you asked to remove Halloween, but tonight's brief lists it as a seasonal theme, so it's back as an *option* (only on if picked or via Auto in late October).
