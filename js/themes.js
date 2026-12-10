@@ -1,5 +1,5 @@
 /* Birdi · themes.js
-   Each theme has: a name, the dates it switches on automatically, a canvas palette for the
+   Each theme has: a name, a canvas palette for the
    field and crowd, ambient effects, and a touchdown sound. Page colours live in css/themes.css
    under body[data-skin="<id>"]. To add a theme: add an entry here and a block there. */
 window.B = window.B || {};
@@ -7,7 +7,6 @@ window.B = window.B || {};
   const THEMES = {
     retro: {
       name: "Retro",
-      dates: null,
       pal: {
         sky: ["#3f7fd6", "#5d9be6", "#86b9f0", "#b2d6f7"],
         stands: ["#2c2f45", "#3a3e5a", "#24263a"],
@@ -20,10 +19,11 @@ window.B = window.B || {};
       ambient: "clouds",
       side: ["fan"],
       tdSound: "win",
+      decor: [],            // sprites either side of the landing-page title
+      title: "",           // extra title style: "" | "snow" (see css/landing.css)
     },
     christmas: {
       name: "Snow Bowl",
-      dates: [[12, 1], [12, 31]],
       pal: {
         sky: ["#56709a", "#7189b0", "#93a8c8", "#b9c8de"],
         stands: ["#2a3340", "#353f4e", "#202833"],
@@ -37,44 +37,20 @@ window.B = window.B || {};
       ambient: "snow",
       side: ["tree", "snowman"],
       tdSound: "jingle",
-    },
-    halloween: {
-      name: "Fright Night",
-      dates: [[10, 1], [10, 31]],
-      pal: {
-        sky: ["#0b0718", "#140c28", "#1f1238", "#2c1a4a"],
-        stands: ["#1a1026", "#251733", "#120a1b"],
-        crowd: ["#ff7a00", "#8a4fd6", "#ffffff", "#5fd35f", "#ff7a00", "#3b2457", "#e6e6e6", "#ffb347"],
-        grass: ["#24452a", "#1e3b24"], grassDot: "#18301d", line: "#ff9a3c",
-        wood: ["#4a2e5c", "#3f2650", "#352044"], dirt: ["#5a3a2a", "#4a2f22"],
-        water: ["#3b2369", "#4c2e85"], sand: ["#6b5a3a", "#5c4d31"], rough: ["#16301b", "#122817"],
-        oppJersey: "#2b2b2b", oppTrim: "#ff7a00", light: "rgba(255,190,90,0.10)",
-        ghosts: true,
-      },
-      ambient: "night",
-      side: ["pumpkin"],
-      tdSound: "spooky",
+      decor: ["tree", "snowman"],
+      title: "snow",
     },
   };
 
-  function autoTheme(d = new Date()) {
-    const md = (d.getMonth() + 1) * 100 + d.getDate();
-    for (const [id, t] of Object.entries(THEMES)) {
-      if (!t.dates) continue;
-      const [[m1, d1], [m2, d2]] = t.dates;
-      if (md >= m1 * 100 + d1 && md <= m2 * 100 + d2) return id;
-    }
-    return "retro";
-  }
-  let pref = B.store.get("theme", "auto");
-  if (pref === "football") pref = "retro";
-  if (pref !== "auto" && !THEMES[pref]) pref = "auto";
+  // Retro is the base theme. Others are picked by hand in Settings.
+  let pref = B.store.get("theme", "retro");
+  if (!THEMES[pref]) pref = "retro";   // old saves: "auto", "football", or the removed Halloween theme
 
   B.themes = {
     list: THEMES,
     get pref() { return pref; },
-    set pref(v) { pref = THEMES[v] ? v : "auto"; B.store.set("theme", pref); },
-    id: () => (pref === "auto" ? autoTheme() : pref),
-    current: () => THEMES[pref === "auto" ? autoTheme() : pref],
+    set pref(v) { pref = THEMES[v] ? v : "retro"; B.store.set("theme", pref); },
+    id: () => pref,
+    current: () => THEMES[pref],
   };
 }

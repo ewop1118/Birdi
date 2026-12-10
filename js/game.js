@@ -20,7 +20,7 @@ window.B = window.B || {};
       rule: "Broad 5 yds · Medium 15 yds · Niche 40 yds. Four downs to gain 10. Reach the end zone.",
       rules: [
         "You start on your own 20 with 4 downs. Gain 10+ yards for a fresh set of downs.",
-        "Broad answers gain 5 yards, medium 15, niche 40 (a BIG PLAY).",
+        "Broad answers gain 5 yards, medium 15, niche 40 (a LEGENDARY SHOT).",
         "A miss is an incomplete pass and costs a down.",
         "Touchdown = 7. Stall inside the opponent's 40 and you kick a field goal for 3.",
       ],

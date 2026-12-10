@@ -1,0 +1,169 @@
+/* Birdi · landing.css
+   The landing page (hero, sport cards, how to play), the playbook "choose your team" screen and the
+   trading-card class tiles. Colours come from css/themes.css; each sport card sets its own --sc.
+   Everything animated here uses CSS steps() for a pixel feel and stops under reduced motion. */
+
+/* ---------- Hero ---------- */
+.hero { position: relative; display: grid; place-items: center; min-height: min(78vh, 640px); overflow: hidden; border-bottom: 4px solid var(--edge); background: var(--board); }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.hero-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0, 0, 0, .45), rgba(0, 0, 0, .2) 70%), linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, transparent 30%, transparent 70%, rgba(0, 0, 0, .65) 100%); }
+.hero-in { position: relative; display: grid; justify-items: center; gap: 10px; width: min(760px, 100%); padding: 28px 16px 26px; text-align: center; }
+.kicker { margin: 0; padding: 6px 10px; background: rgba(0, 0, 0, .55); border: 2px solid var(--edge); font: 9px/1.6 "Press Start 2P", monospace; color: var(--accent); text-transform: uppercase; }
+
+.balls { display: flex; gap: 14px; align-items: flex-end; height: 34px; margin-top: 4px; }
+.balls img { height: var(--h, 22px); width: auto; animation: ballIn .7s steps(7) both, ballBob 1.6s steps(4) infinite; animation-delay: calc(var(--i) * .22s), calc(.9s + var(--i) * .22s); }
+@keyframes ballIn { from { transform: translateY(-60px); opacity: 0; } 50% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(-14px); } 85% { transform: translateY(0); } 93% { transform: translateY(-4px); } }
+@keyframes ballBob { 50% { transform: translateY(-5px); } }
+
+.title { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; }
+.tword { display: flex; font: clamp(52px, 15vw, 112px)/1 "Press Start 2P", monospace; color: var(--accent); letter-spacing: -.02em; text-shadow: 4px 4px 0 var(--accent2), 8px 8px 0 var(--edge); }
+.tword i { font-style: normal; display: inline-block; animation: tdrop .55s steps(6) both, twave 3.2s steps(4) 1.4s infinite; }
+.tword i:nth-child(2) { animation-delay: .08s, 1.55s; } .tword i:nth-child(3) { animation-delay: .16s, 1.7s; }
+.tword i:nth-child(4) { animation-delay: .24s, 1.85s; } .tword i:nth-child(5) { animation-delay: .32s, 2s; }
+@keyframes tdrop { from { transform: translateY(-80px) scale(1.4); opacity: 0; } 60% { transform: translateY(6px); opacity: 1; } to { transform: none; } }
+@keyframes twave { 0%, 20%, 100% { transform: none; } 10% { transform: translateY(-10px); } }
+.decor { width: clamp(28px, 6vw, 48px); height: auto; }
+/* Theme title decorations */
+.title[data-deco="snow"] .tword { text-shadow: 4px 4px 0 #d8303a, 8px 8px 0 var(--edge); }
+.title[data-deco="snow"] .tword i { position: relative; }
+.title[data-deco="snow"] .tword i::before { content: ""; position: absolute; left: 6%; right: 18%; top: -6px; height: 9px; background: #fff; box-shadow: 0 3px 0 #cfe3f5; }
+
+.tagline { margin: 2px 0 6px; font: clamp(12px, 2.6vw, 17px)/1.5 "Press Start 2P", monospace; color: #fff; text-shadow: 3px 3px 0 var(--edge); }
+.cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.btn.mega { min-height: 72px; padding: 16px 26px; font-size: clamp(13px, 3vw, 18px); animation: megaGlow 1.4s steps(2) infinite; }
+.btn.mega .pl { margin-right: 10px; }
+@keyframes megaGlow { 50% { filter: brightness(1.15); } }
+.cta .btn.big { background: var(--board); color: #fff; }
+.cta-sub { margin: 0; max-width: 520px; color: #fff; font-weight: 800; text-shadow: 2px 2px 0 var(--edge); }
+
+.ledbox { display: inline-grid; justify-items: center; gap: 6px; margin-top: 4px; padding: 10px 18px 12px; border: 3px solid var(--edge); box-shadow: 0 5px 0 var(--edge), inset 0 0 0 2px #23202e; }
+.led-lbl { font: 9px "Press Start 2P", monospace; color: #c9c5d8; text-transform: uppercase; }
+.led-num { font: clamp(22px, 5.4vw, 34px)/1 "Press Start 2P", monospace; color: var(--led); letter-spacing: .06em; text-shadow: 0 0 10px var(--glow), 0 0 2px var(--led); }
+.nowshow { margin: 2px 0 0; min-height: 1.6em; font: 8px/1.6 "Press Start 2P", monospace; color: #fff; text-shadow: 2px 2px 0 #000; text-transform: uppercase; }
+
+/* ---------- Home body ---------- */
+.home { padding-top: 22px; }
+.ledboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); margin: 0 0 18px; border: 3px solid var(--edge); box-shadow: 0 5px 0 var(--edge); }
+.lb { padding: 10px 6px; text-align: center; border-left: 2px solid #23202e; }
+.lb:first-child { border-left: 0; }
+.lb span { display: block; font: 8px/1.6 "Press Start 2P", monospace; color: #9a96aa; text-transform: uppercase; }
+.lb b { display: block; margin-top: 4px; font: 15px/1.2 "Press Start 2P", monospace; color: var(--led); text-shadow: 0 0 8px var(--glow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.homebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.homebar .subjbar { flex: 1 1 300px; margin: 0; }
+.sb-txt b { color: var(--accent); }
+
+/* Daily / Practice stadium lever */
+.lever-wrap { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--panel); border: 3px solid var(--edge); box-shadow: inset 3px 3px 0 var(--hi), inset -3px -3px 0 var(--lo), 0 5px 0 var(--edge); }
+.lv-l { min-height: 44px; padding: 4px 6px; border: 0; background: none; font: 10px "Press Start 2P", monospace; color: var(--muted); text-transform: uppercase; }
+.lv-l.on { color: var(--accent); text-shadow: 0 0 8px var(--glow); }
+.lever { position: relative; width: 86px; height: 48px; padding: 0; border: 3px solid var(--edge); background: var(--board); box-shadow: inset 0 3px 0 #000; }
+.lv-slot { position: absolute; left: 10px; right: 10px; top: 50%; height: 8px; margin-top: -4px; background: #2a2833; border: 2px solid #000; }
+.lv-knob { position: absolute; top: 50%; left: -8px; width: 28px; height: 34px; margin-top: -17px; background: linear-gradient(#ff5b3a 0 55%, #b8321b 55%); border: 3px solid #000; box-shadow: inset 3px 3px 0 rgba(255, 255, 255, .35), 0 3px 0 #000; transition: left .18s steps(4); }
+.lever[aria-checked="true"] .lv-knob { left: calc(100% - 20px); background: linear-gradient(#3fa7ff 0 55%, #1d5fa8 55%); }
+.modehint { margin: 12px 0 0; color: var(--muted); font-size: 16px; }
+
+.sec { display: flex; align-items: center; gap: 12px; margin: 28px 0 14px; font: clamp(13px, 3vw, 16px)/1.4 "Press Start 2P", monospace; color: #fff; text-shadow: 3px 3px 0 var(--edge); }
+.sec::before, .sec::after { content: ""; flex: 1; height: 4px; background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 14px); opacity: .6; }
+
+/* ---------- Sport cards: own colour, animated ball, tilt + light up ---------- */
+.sports { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 0; }
+.scard { --sc: var(--accent); position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; min-height: 230px; padding: 0 10px 16px; overflow: hidden; color: var(--ink); text-align: center; background: var(--panel); border-color: var(--edge); box-shadow: inset 0 6px 0 var(--sc), inset 3px 3px 0 var(--hi), inset -3px -3px 0 var(--lo), 0 6px 0 var(--edge); transition: transform .14s steps(3), box-shadow .14s steps(3); }
+.scard:hover, .scard:focus-visible, .scard.lit { transform: perspective(600px) rotateX(4deg) rotateZ(-1.5deg) translateY(-6px); box-shadow: inset 0 6px 0 var(--sc), inset 0 0 0 3px var(--sc), 0 0 0 3px var(--edge), 0 10px 0 var(--edge), 0 0 24px color-mix(in srgb, var(--sc) 60%, transparent); }
+.scard:nth-child(even):hover, .scard:nth-child(even):focus-visible, .scard:nth-child(even).lit { transform: perspective(600px) rotateX(4deg) rotateZ(1.5deg) translateY(-6px); }
+.scard:active { transform: translateY(4px); }
+.scard b { font: 13px "Press Start 2P", monospace; color: var(--sc); text-shadow: 2px 2px 0 var(--edge); }
+.sc-tag { font-size: 14px; font-weight: 800; color: var(--ink); }
+.sc-sub { font-size: 13px; color: var(--muted); }
+.scard .st { font-size: 15px; color: var(--muted); }
+.scard .st.go { margin-top: auto; padding: 6px 12px; background: var(--sc); color: #111; border: 3px solid var(--edge); box-shadow: 0 3px 0 var(--edge); font: 9px "Press Start 2P", monospace; }
+.scard .st.done { margin-top: auto; color: var(--broad); font-weight: 900; }
+.scard.locked { background: var(--panel2); }
+.scard.last { outline: 0; }
+.scard.last::after { content: "LAST"; position: absolute; top: 12px; right: 8px; padding: 2px 4px; background: var(--edge); color: var(--sc); font: 7px "Press Start 2P", monospace; }
+
+.sc-art { position: relative; display: block; width: 100%; height: 82px; margin-bottom: 4px; background: color-mix(in srgb, var(--sc) 22%, var(--board)); border-bottom: 3px solid var(--edge); overflow: hidden; }
+.sc-art::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .08) 0 12px, transparent 12px 24px); }
+.sc-art .ball { position: absolute; left: 50%; bottom: 14px; height: 24px; width: auto; margin-left: -12px; }
+.a-golf .ball { height: 10px; margin-left: -5px; bottom: 16px; }
+.a-baseball .ball { height: 18px; }
+.sc-art .prop { position: absolute; }
+.a-golf .prop { right: 22%; bottom: 14px; height: 46px; width: auto; }
+.prop.hoop { right: 16%; top: 14px; width: 30px; height: 6px; background: #ff5b3a; border: 2px solid #000; }
+.prop.hoop::before { content: ""; position: absolute; right: -8px; top: -20px; width: 6px; height: 34px; background: #fff; border: 2px solid #000; }
+.prop.hoop::after { content: ""; position: absolute; left: 2px; right: 2px; top: 4px; height: 14px; background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 6px); opacity: .8; }
+
+/* Mini animations: always gently running, faster on hover */
+.a-football .ball { animation: fbArc 2.4s steps(12) infinite; }
+@keyframes fbArc { 0% { transform: translate(-60px, 0) rotate(-20deg); } 50% { transform: translate(0, -40px) rotate(10deg); } 100% { transform: translate(60px, 0) rotate(30deg); } }
+.a-basketball .ball { animation: bkSwish 2.2s steps(11) infinite; }
+@keyframes bkSwish { 0% { transform: translate(-50px, 0); } 45% { transform: translate(20px, -52px); } 60% { transform: translate(34px, -46px); } 80% { transform: translate(34px, -10px); } 100% { transform: translate(34px, 0); opacity: 0; } }
+.a-baseball .ball { animation: bbPop 2s steps(10) infinite; }
+@keyframes bbPop { 0% { transform: translate(-30px, 0) scale(1); } 40% { transform: translate(10px, -50px) scale(.9); } 100% { transform: translate(70px, -70px) scale(.4); opacity: 0; } }
+.a-soccer .ball { animation: scRoll 2.2s steps(11) infinite; }
+@keyframes scRoll { 0% { transform: translateX(-70px) rotate(0); } 70% { transform: translateX(40px) rotate(540deg); } 100% { transform: translateX(70px) rotate(720deg); opacity: 0; } }
+.a-golf .ball { animation: gfRoll 2.6s steps(13) infinite; }
+@keyframes gfRoll { 0% { transform: translateX(-70px); } 80% { transform: translateX(40px); } 88% { transform: translate(44px, 3px); opacity: 1; } 100% { transform: translate(44px, 6px); opacity: 0; } }
+.scard:hover .ball, .scard.lit .ball { animation-duration: 1.2s; }
+
+/* ---------- How to play ---------- */
+.how3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; counter-reset: st; }
+.how3 li { position: relative; display: grid; justify-items: center; gap: 6px; padding: 18px 14px 16px; text-align: center; counter-increment: st; }
+.how3 li::before { content: counter(st); position: absolute; top: -12px; left: -6px; display: grid; place-items: center; width: 32px; height: 32px; background: var(--accent); color: var(--accent-ink); border: 3px solid var(--edge); box-shadow: 0 3px 0 var(--edge); font: 12px "Press Start 2P", monospace; }
+.how3 img { height: 40px; width: auto; }
+.how3 b { font: 11px/1.5 "Press Start 2P", monospace; color: var(--accent); }
+.how3 span { font-size: 15px; color: var(--muted); }
+.quick { margin-top: 24px; }
+
+/* ---------- Playbook: choose your team ---------- */
+.bigpick.vs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 14px; }
+.vsmark { align-self: center; font: clamp(22px, 5vw, 40px) "Press Start 2P", monospace; color: var(--accent); text-shadow: 3px 3px 0 var(--accent2), 6px 6px 0 var(--edge); animation: vsPulse 1s steps(2) infinite; }
+@keyframes vsPulse { 50% { transform: scale(1.12); } }
+.pickbtn { position: relative; min-height: 300px; padding-top: 34px; box-shadow: inset 0 8px 0 var(--pk), inset 3px 3px 0 var(--hi), inset -3px -3px 0 var(--lo), 0 6px 0 var(--edge); }
+.pickbtn.gk { --pk: #3fa7ff; } .pickbtn.sc { --pk: #ff5b3a; }
+.pickbtn b { font-size: clamp(13px, 2.4vw, 16px); color: var(--pk); text-shadow: 2px 2px 0 var(--edge); }
+.pickbtn .pk-ic { width: 76px; height: 76px; background: var(--pk); color: #fff; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .25), 0 4px 0 var(--edge); text-shadow: 2px 2px 0 rgba(0, 0, 0, .4); }
+.pk-p { position: absolute; top: 14px; left: 12px; padding: 3px 6px; background: var(--pk); color: #111; font: 9px "Press Start 2P", monospace; border: 2px solid var(--edge); }
+.pk-go { margin-top: 6px; padding: 8px 14px; background: var(--pk); color: #111; border: 3px solid var(--edge); box-shadow: 0 4px 0 var(--edge); font: 10px "Press Start 2P", monospace; text-transform: uppercase; }
+.pickbtn:hover, .pickbtn:focus-visible { transform: translateY(-6px); box-shadow: inset 0 8px 0 var(--pk), inset 0 0 0 3px var(--pk), 0 10px 0 var(--edge), 0 0 26px color-mix(in srgb, var(--pk) 55%, transparent); }
+.pickbtn:hover .pk-go { animation: blink .5s steps(2) infinite; }
+@media (max-width: 700px) {
+  .bigpick.vs { grid-template-columns: minmax(0, 1fr); }
+  .vsmark { justify-self: center; font-size: 22px; }
+  .pickbtn { min-height: 0; }
+}
+
+/* Categories: each its own colour */
+.catbtn { --cc: var(--accent); box-shadow: inset 0 6px 0 var(--cc), inset 3px 3px 0 var(--hi), inset -3px -3px 0 var(--lo), 0 6px 0 var(--edge); }
+.catbtn .pk-ic { background: var(--cc); color: #111; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .25); }
+.catbtn b { color: var(--cc); text-shadow: 2px 2px 0 var(--edge); }
+.catbtn:hover, .catbtn:focus-visible { box-shadow: inset 0 6px 0 var(--cc), inset 0 0 0 3px var(--cc), 0 9px 0 var(--edge); }
+
+/* Classes: trading cards with a pixel jersey */
+.classgrid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.tcard { --cc: var(--accent); display: grid; justify-items: center; align-content: start; gap: 8px; min-height: 0; padding: 0 0 14px; overflow: hidden; color: var(--ink); text-align: center; background: var(--panel); border: 3px solid var(--edge); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--cc) 70%, #000), 0 6px 0 var(--edge); transition: transform .12s steps(3); }
+.tcard:hover, .tcard:focus-visible { transform: translateY(-5px) rotate(-1deg); box-shadow: inset 0 0 0 3px var(--cc), 0 10px 0 var(--edge), 0 0 20px color-mix(in srgb, var(--cc) 55%, transparent); }
+.tcard:active { transform: translateY(3px); }
+.tc-top { display: flex; align-items: center; gap: 6px; width: 100%; padding: 6px 8px; background: var(--cc); color: #111; border-bottom: 3px solid var(--edge); }
+.tc-ic { display: grid; place-items: center; width: 22px; height: 22px; background: #111; color: var(--cc); font: 800 13px system-ui, sans-serif; }
+.tc-cat { font: 7px/1.5 "Press Start 2P", monospace; text-align: left; text-transform: uppercase; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.jersey { position: relative; display: grid; place-items: center; width: 92px; height: 82px; margin-top: 6px; background: var(--cc); clip-path: polygon(22% 0, 38% 0, 38% 6%, 62% 6%, 62% 0, 78% 0, 100% 18%, 100% 36%, 84% 36%, 84% 100%, 16% 100%, 16% 36%, 0 36%, 0 18%); box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .22), inset 6px 0 0 rgba(255, 255, 255, .22); }
+.jersey span { margin-top: 12px; font: 17px "Press Start 2P", monospace; color: #fff; text-shadow: 2px 2px 0 rgba(0, 0, 0, .55); }
+.tcard b { padding: 0 8px; font: 10px/1.5 "Press Start 2P", monospace; }
+.tcard.cur { outline: 3px dashed var(--accent); outline-offset: -10px; }
+
+@media (max-width: 600px) {
+  .hero { min-height: 0; }
+  .hero-in { padding: 22px 12px 18px; gap: 8px; }
+  .balls img { height: calc(var(--h, 22px) * .85); }
+  .btn.mega { width: 100%; }
+  .cta .btn.big { width: 100%; }
+  .lever-wrap { width: 100%; justify-content: center; }
+  .sports { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .scard { min-height: 210px; padding: 0 6px 12px; }
+  .scard b { font-size: 11px; }
+  .sc-tag { font-size: 13px; }
+  .classgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jersey { width: 76px; height: 68px; }
+  .jersey span { font-size: 14px; }
+}

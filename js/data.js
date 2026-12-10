@@ -78,36 +78,28 @@ window.B = window.B || {};
     }
     return best;
   }
-  function suggest(p, raw, n = 6) {
+  // Up to 3 suggestions once 3+ letters are typed. Candidates: this prompt's answers, its decoys,
+  // the answers and decoys of other prompts on the same topic, and the set's general decoys, so a
+  // suggestion showing up never means it's right. Sorted only by spelling closeness, then A–Z.
+  // Only close matches are shown (starts with / word starts with / a typo or two); otherwise none.
+  function suggest(p, raw, n = 3) {
     const k = norm(raw);
-    if (!p || k.length < 2) return [];
-    const own = [], seen = new Set();
-    for (const a of p.answers) {
-      let sc = 99;
-      for (const s of [a.name, ...(a.aliases || [])]) sc = Math.min(sc, scoreKey(norm(s), k));
-      seen.add(norm(a.name));
-      if (sc < 99) own.push({ name: a.name, sc });
+    if (!p || k.length < 3) return [];
+    const set = SETS[p.set] || {};
+    const cands = new Map();
+    const add = (name) => { const key = norm(name); if (key && !cands.has(key)) cands.set(key, name); };
+    for (const a of p.answers) add(a.name);
+    for (const d of p.decoys || []) add(d);
+    for (const [, name] of (set.topics && set.topics.get(p.topic || "")) || []) add(name);
+    for (const d of set.decoys || []) add(d);
+    const out = [];
+    for (const [key, name] of cands) {
+      let sc = scoreKey(key, k);
+      // an accepted spelling (alias) that matches counts for its answer's name
+      if (sc === 99) { const a = p.answers.find((x) => norm(x.name) === key); if (a) for (const al of a.aliases || []) sc = Math.min(sc, scoreKey(norm(al), k)); }
+      if (sc <= 3 && key !== k) out.push({ name, sc });
     }
-    const other = [];
-    const pool = (SETS[p.set] && SETS[p.set].pool) || [];
-    for (const [key, name] of pool) {
-      if (seen.has(key)) continue;
-      const sc = scoreKey(key, k);
-      if (sc < 99) other.push({ name, sc });
-    }
-    for (const d of p.decoys || []) {
-      const key = norm(d);
-      if (seen.has(key) || pool.some(([pk]) => pk === key)) continue;
-      const sc = scoreKey(key, k);
-      if (sc < 99) other.push({ name: d, sc });
-    }
-    const byFit = (a, b) => a.sc - b.sc || a.name.length - b.name.length || a.name.localeCompare(b.name);
-    own.sort(byFit); other.sort(byFit);
-    // Up to 4 from the accepted answers, the rest from related terms (more of either if the other runs short).
-    let o = Math.min(own.length, 4), x = Math.min(other.length, n - o);
-    o = Math.min(own.length, n - x);
-    const pick = [...own.slice(0, o), ...other.slice(0, x)];
-    return pick.sort((a, b) => a.sc - b.sc || a.name.localeCompare(b.name)).map((s) => s.name);
+    return out.sort((a, b) => a.sc - b.sc || a.name.localeCompare(b.name)).slice(0, n).map((x) => x.name);
   }
 
   /* ---------- Decks ---------- */
@@ -188,8 +180,16 @@ window.B = window.B || {};
         for (const d of p.decoys || []) { const k = norm(d); if (k && !pool.has(k)) pool.set(k, d); }
       }
       for (const d of j.decoys || []) { const k = norm(d); if (k && !pool.has(k)) pool.set(k, d); }
+      // Vocabulary per topic, so suggestions stay on the prompt's topic.
+      const topics = new Map();
+      for (const p of prompts) {
+        const t = p.topic || "", list = topics.get(t) || [];
+        for (const a of p.answers) list.push([norm(a.name), a.name]);
+        for (const d of p.decoys || []) list.push([norm(d), d]);
+        topics.set(t, list);
+      }
       for (const p of prompts) BY_ID[p.id] = p;
-      SETS[id] = { prompts, pool: [...pool] };
+      SETS[id] = { prompts, pool: [...pool], topics, decoys: j.decoys || [] };
       return SETS[id];
     }).finally(() => { delete LOADING[id]; }));
   }

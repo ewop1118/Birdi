@@ -1,20 +1,23 @@
 # Birdi
 
-Birdi is a 16-bit study game with five sports: Football, Basketball, Baseball, Soccer and Golf. You pick General Knowledge or a school class, get a prompt, name an answer, and your play gains more ground the more niche your answer is. It runs as plain HTML, CSS and JavaScript, so you can host it on GitHub Pages with no build step.
+Birdi is a retro sports-arcade study game with five sports: Football, Basketball, Baseball, Soccer and Golf. You pick General Knowledge or a school class, get a prompt, name an answer, and your play gains more ground the more niche your answer is. It runs as plain HTML, CSS and JavaScript, so you can host it on GitHub Pages with no build step.
 
 ## Files
 
 ```
 index.html          the screens and overlays
-css/style.css       16-bit look: panels, buttons, scoreboard, animations
-css/themes.css      page colours for each theme
+css/style.css       16-bit look: panels, buttons, LED scoreboard, game screen, animations
+css/landing.css     landing page, playbook picker, class trading cards
+css/themes.css      page colours for each theme (CSS variables)
 js/storage.js       localStorage wrapper (try/catch) and date helpers
 js/audio.js         chiptune sound effects (Web Audio)
-js/themes.js        theme definitions: Retro, Christmas, Halloween
+js/themes.js        theme definitions: Retro (the default) and Snow Bowl
 js/data.js          subject/question loading, answer matching, suggestions, daily and practice decks
 js/game.js          the 5 sports' rules and the Game class
 js/badges.js        badges and lifetime stats
+js/skins.js         the 15 skin tones for your player (edit this one list)
 js/render.js        the pixel canvas: field, sprites, animations
+js/home.js          the landing page's rotating pixel stadiums
 js/ui.js            screens, setup, input, results, profile, trophies
 data/subjects.json  General Knowledge plus every category and class (the one config file)
 data/questions/     one question bank per class, e.g. biology.json, plus general.json
@@ -75,7 +78,7 @@ Add an object to the `questions` array of a class file, e.g. `data/questions/bio
   - `niche` is a deep cut.
 - Aim for 15 or more answers per prompt, with a few in each tier.
 - `aliases` are other accepted spellings. Case, accents and punctuation are ignored, and close typos trigger the "Did you mean" chip.
-- `decoys` (optional, per question or for the whole file) are believable wrong answers. The suggestion list mixes them in with real answers, so it never gives away which answers are right or how rare they are.
+- `decoys` (optional, per question or for the whole file) are believable wrong answers. After 3 letters, up to 3 spelling suggestions appear, drawn from the question's answers and decoys plus other questions on the same `topic`, sorted only by how closely they match. So a suggestion never gives away whether it's right or how rare it is. More decoys make the suggestions harder to read into.
 - Adding or changing questions changes the daily shuffle for that class from that day on.
 
 ## Add a badge
@@ -97,13 +100,17 @@ Add an entry to the `BADGES` array at the top of `js/badges.js`:
 
 1. **`js/themes.js`:** add an entry to `THEMES`. Copy `retro` and change:
    - `name`;
-   - `dates`: the month/day range when it switches on automatically, e.g. `[[2, 10], [2, 14]]`;
    - `pal`: the canvas colours;
    - `ambient`: `"clouds"`, `"snow"` or `"night"`;
    - `side`: the sideline sprites;
-   - `tdSound`.
+   - `tdSound`;
+   - `decor` and `title`: sprites beside the landing-page title, and an optional title style.
 2. **`css/themes.css`:** add a `body[data-skin="yourid"] { ... }` block with the same variables as the others.
-3. The theme then appears in Settings, next to "Auto".
+3. The theme then appears in Settings. Retro is always the default; other themes are picked by hand.
+
+## Skin tones
+
+Edit the `B.SKIN_TONES` list in `js/skins.js`. Each entry has a `hex` colour, a `name` (read out by screen readers) and a `kind` (`real` or `fun`). Players save the hex value, so you can reorder the list safely.
 
 ## Performance notes
 

@@ -22,7 +22,7 @@ window.B = window.B || {};
     { id: "birdie", name: "Birdie Watcher", desc: "Make birdie or better in golf.", tier: "silver", test: (s, g) => g && g.sport === "golf" && g.s.done === "holed" && g.s.strokes < 5 },
     { id: "hattrick", name: "Hat Trick", desc: "Score 3 goals in one soccer match.", tier: "silver", test: (s, g) => g && g.sport === "soccer" && g.s.goals >= 3 },
     { id: "slam", name: "Grand Slam", desc: "Hit a home run with the bases loaded.", tier: "gold", test: (s, g) => g && g.sport === "baseball" && g.plays.some((p) => p.slam) },
-    { id: "holiday", name: "Holiday Spirit", desc: "Play a game in the Snow Bowl or Fright Night theme.", tier: "bronze", test: (s, g, c) => g && c.themeId !== "retro" },
+    { id: "holiday", name: "Holiday Spirit", desc: "Play a game in the Snow Bowl theme.", tier: "bronze", test: (s, g, c) => g && c.themeId !== "retro" },
     { id: "scholar", name: "Scholar Athlete", desc: "Give a valid answer in every school category.", tier: "silver", test: (s) => B.data.categories().length > 0 && B.data.categories().every((c) => s.areas[c.name] && s.areas[c.name].valid > 0) },
     { id: "trivia", name: "Trivia Night", desc: "Give 25 valid General Knowledge answers.", tier: "bronze", test: (s) => (s.areas["General Knowledge"]?.valid || 0) >= 25 },
     { id: "games25", name: "Season Ticket", desc: "Play 25 games.", tier: "gold", test: (s) => s.games >= 25 },

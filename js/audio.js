@@ -3,7 +3,7 @@
 window.B = window.B || {};
 {
   let AC = null, noise = null;
-  let muted = B.store.get("muted", false);
+  let muted = B.store.get("muted", true);   // sounds start off; the mute button remembers your choice
 
   function ctx() {
     if (!AC) {
@@ -76,7 +76,6 @@ window.B = window.B || {};
       [1319, 1568, 1319, 1175, 1319, 1568, 1760].forEach((f, i) => { tone(f, i * 0.11, 0.1, "triangle", 0.05); tone(f * 2, i * 0.11, 0.05, "square", 0.012); });
       for (let i = 0; i < 10; i++) hiss(i * 0.08, 0.06, 0.02, 7000, 2);
     },
-    spooky: () => { tone(220, 0, 0.9, "triangle", 0.05, -60); tone(233, 0.05, 0.9, "sine", 0.04, 60); },
     badge: () => arp([784, 988, 1175, 1568], 0.08, 0.14, "square", 0.04),
     click: () => tone(660, 0, 0.03, "square", 0.03),
   };

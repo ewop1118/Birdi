@@ -1,25 +1,35 @@
 /* Birdi · themes.css
-   Page colours for each theme. The field's own palette lives in js/themes.js.
-   To add a theme: copy a block, rename data-skin, and add the same id in js/themes.js. */
+   Page colours for each theme. Every colour on the page comes from these variables, so a theme
+   only has to swap values. The canvas palettes (field, crowd, snow…) live in js/themes.js.
+   To add a theme: copy a block, rename data-skin, and add the same id in js/themes.js.
+
+   --bg / --bg2      page background (two tones for the subtle field stripes)
+   --bar             header strip
+   --panel/--panel2  bevelled panels and secondary buttons; --hi / --lo are their bevel light and shade
+   --edge            outlines and hard drop shadows
+   --field           text boxes
+   --ink / --muted   text
+   --accent          main buttons (neon), --accent-ink is the text on them
+   --accent2         second accent (orange) for highlights
+   --led / --led-dim scoreboard digits and their unlit dots; --board is the scoreboard black
+   --glow            LED glow colour
+   --broad / --medium / --niche / --bad  answer tiers */
 
 body, body[data-skin="retro"] {
-  --bg: #12233a; --bar: #0d1a2c; --panel: #1d3352; --panel2: #24406a; --field: #0d1a2c;
-  --edge: #070d17; --hi: #3a5f92; --lo: #0f1f36;
-  --ink: #f4f1e6; --muted: #a9bcd6;
-  --accent: #ffb02e; --accent-ink: #1a1206;
-  --broad: #8fe36a; --medium: #ffd84a; --niche: #ff86d4; --bad: #ff7a6b;
+  --bg: #0f5a2e; --bg2: #11663a; --bar: #0a0c10; --panel: #17402a; --panel2: #1f5236; --field: #0b1a12;
+  --edge: #050806; --hi: #2f7a4c; --lo: #0c2a1a;
+  --ink: #fbfbf2; --muted: #b7d9c2;
+  --accent: #ffe14d; --accent-ink: #1a1400; --accent2: #ff8a1e;
+  --board: #0b0b0e; --led: #ffb21e; --led-dim: #2a1d08; --glow: rgba(255, 178, 30, .55);
+  --broad: #8ff06a; --medium: #ffe14d; --niche: #ff7ad9; --bad: #ff6b5b;
+  --sky1: #2a6fd6; --sky2: #7fb8f2;
 }
 body[data-skin="christmas"] {
-  --bg: #0f2a1e; --bar: #0a1f16; --panel: #1b4030; --panel2: #23513c; --field: #0a1f16;
-  --edge: #04100a; --hi: #3f7a5d; --lo: #0c2418;
-  --ink: #fff8ee; --muted: #b9d8c6;
-  --accent: #e8473f; --accent-ink: #ffffff;
-  --broad: #9be37b; --medium: #ffd84a; --niche: #8fd3ff; --bad: #ffa59c;
-}
-body[data-skin="halloween"] {
-  --bg: #140b20; --bar: #0d0716; --panel: #261638; --panel2: #321d4a; --field: #0d0716;
-  --edge: #050208; --hi: #4f2f73; --lo: #170c24;
-  --ink: #f8ecdc; --muted: #c2afdc;
-  --accent: #ff8a1e; --accent-ink: #1a0b00;
-  --broad: #9be37b; --medium: #ffb347; --niche: #d58bff; --bad: #ff9e9e;
+  --bg: #7a1820; --bg2: #861c25; --bar: #090d0b; --panel: #134a32; --panel2: #1a5c3f; --field: #0b1f15;
+  --edge: #050403; --hi: #2f8058; --lo: #0a2a1b;
+  --ink: #fffaf0; --muted: #cfe8d8;
+  --accent: #ffe14d; --accent-ink: #2a1600; --accent2: #7fe08a;
+  --board: #0b0b0e; --led: #ff4b4b; --led-dim: #2a0b0b; --glow: rgba(255, 75, 75, .55);
+  --broad: #9bf07b; --medium: #ffe14d; --niche: #8fd8ff; --bad: #ffb0a6;
+  --sky1: #0d1b3d; --sky2: #2a4a80;
 }

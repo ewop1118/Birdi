@@ -9,7 +9,16 @@
 
   const COLORS = ["#d23a2a", "#ec6a12", "#f2c14e", "#2f9e44", "#0f6b4f", "#118a8a", "#2d5bd1", "#1b2a6b", "#6b3fc4", "#9b1d4a", "#f4f4f4", "#23262b"];
   const CELEBS = { spike: "Spike", backflip: "Backflip", dance: "Dance", leap: "Stands leap" };
-  const DEFAULT_TEAM = { team: "Hawks", city: "Riverside", c1: "#d23a2a", c2: "#f2c14e", celeb: "spike", skin: 1 };
+  const DEFAULT_TEAM = { team: "Hawks", city: "Riverside", c1: "#d23a2a", c2: "#f2c14e", celeb: "spike", skin: "#E0A579" };
+  // Landing-page sport cards: each sport's colour, one-line scoring summary, ball sprite and card animation.
+  const LOOK = {
+    football: { col: "#ff5b3a", tag: "Broad 5 yds · Niche 40-yard bomb", ball: "football" },
+    basketball: { col: "#ff9f1c", tag: "Broad 1 pt · Niche from downtown", ball: "basketball" },
+    baseball: { col: "#3fa7ff", tag: "Broad single · Niche home run", ball: "baseball" },
+    soccer: { col: "#3ddc84", tag: "Broad pass · Niche screamer", ball: "soccer" },
+    golf: { col: "#c07bff", tag: "Broad wedge · Niche 280-yd drive", ball: "golfball" },
+  };
+  const ballURL = (id) => B.stage.sprURL(LOOK[id].ball, {}, id === "golf" ? 4 : id === "baseball" ? 5 : 4);
   const SQ = { broad: "🟩", medium: "🟨", niche: "🟪", inc: "⬛" };
   const HOLD_MS = 380;
 
@@ -19,7 +28,9 @@
   let sport = SPORTS[location.hash.slice(1)] ? location.hash.slice(1) : S.get("sport", "football");
   if (!SPORTS[sport]) sport = "football";
   const PC_SECS = 20;
-  const opt = { playClock: S.get("playClock", true), reduce: S.get("reduceMotion", false), suggest: S.get("suggest", true) };
+  const sysReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const opt = { playClock: S.get("playClock", true), reduce: S.get("reduceMotion", false), suggest: S.get("suggest", true), crt: S.get("crt", !sysReduce) };
+  let pending = null;   // what a first-time player tapped (e.g. Play today's daily) before making a team / picking a subject
 
   let navId = 0;   // bumps when the player leaves a game, so a play that is still animating stops there
   let G = null, busy = false, chip = null, t0 = null, pcLeft = PC_SECS, pcTimer = 0, sugT = 0, current = "";
@@ -46,12 +57,14 @@
     st.setProperty("--c2ink", B.stage.lum(t.c2) > 0.6 ? "#14101c" : "#ffffff");
     $("#sbTeam").textContent = t.team.toUpperCase();
     document.body.classList.toggle("rm", B.stage.reduced);
+    document.body.classList.toggle("crt", opt.crt);
   }
 
   /* ---------- Screens ---------- */
   function show(id) {
     for (const s of document.querySelectorAll(".screen")) s.hidden = s.id !== id;
     current = id;
+    if (id !== "scrHome") B.hero.stop();
     window.scrollTo(0, 0);
   }
   function toast(html, cls = "") {
@@ -65,48 +78,115 @@
   const iconFor = (sp) => B.stage.sprURL(sp === "golf" ? "flag" : SPORTS[sp].icon, {}, sp === "golf" ? 3 : 5);
   const trophyURL = (tier, locked) => B.stage.sprURL("trophy", { y: locked ? "#5b5f6e" : { gold: "#ffd84a", silver: "#d9dde6", bronze: "#d08a4a" }[tier], w: locked ? "#7a7f90" : "#ffffff" }, 4);
 
-  /* ---------- Menu ---------- */
-  function renderMenu() {
-    const t = team(), st = B.badges.streaks(), done = Object.keys(todays()).length;
-    $("#greet").textContent = TEAM ? `Welcome back, ${t.city} ${t.team}!` : "Welcome to Birdi!";
-    $("#greetSub").textContent = `${done} of 5 ${setName()} dailies done today · streak ${st.streak} day${st.streak === 1 ? "" : "s"} · best ${st.longest}`;
+  /* ---------- Landing page / home ---------- */
+  // Best result per sport, compared by each sport's rank (higher is better, golf included).
+  const bests = () => S.get("bests", {});
+  function saveBest(g) {
+    const all = bests(), r = g.result, cur = all[g.sport];
+    if (!cur || r.rank > cur.rank) { all[g.sport] = { score: r.score, unit: r.unit, rank: r.rank }; S.set("bests", all); }
+  }
+  function renderHome() {
+    const t = team(), st = B.badges.streaks(), stats = B.badges.getStats();
+    const ready = !!TEAM && B.data.loaded(set);
+    const day = ready ? todays() : {}, done = Object.keys(day).length;
     const info = B.data.info(set);
-    $("#subjCat").textContent = info.id === "general" ? "Trivia" : info.category;
-    $("#subjName").textContent = info.name;
-    $("#mDaily").setAttribute("aria-pressed", mode === "daily");
-    $("#mPractice").setAttribute("aria-pressed", mode === "practice");
-    const n = B.data.count(set), seen = B.data.seenCount(set);
-    $("#modeHint").textContent = mode === "daily"
-      ? `Today's ${info.name} prompts are the same for everyone. One game per sport, new ones at midnight.`
-      : `Unlimited games. No repeats until you've seen all ${n} ${info.name} prompts (${seen} seen so far).`;
-    const day = todays();
+    $("#greet").textContent = TEAM ? `Welcome back, ${t.city} ${t.team}!` : "The study sports arcade";
+    $("#greetSub").textContent = !TEAM
+      ? "Five sports. Daily challenges. The rarer your answer, the bigger the play."
+      : ready ? `${done} of 5 ${setName()} dailies done today` : "Pick a playbook to get started.";
+    const next = IDS.find((id) => !day[id]);
+    $("#playDailyTxt").textContent = ready && !next ? "Dailies done · Practice" : "Play today's daily";
+    // Stats board for returning players
+    const bs = bests(), played = stats.games > 0;
+    $("#homeStats").hidden = !played;
+    if (played) {
+      const best = IDS.filter((id) => bs[id]).map((id) => `${SPORTS[id].name.slice(0, 4)} ${bs[id].score}`)[0];
+      const cells = [["Streak", `${st.streak}`], ["Best streak", `${st.longest}`], ["Games", `${stats.games}`], ["Wins", `${stats.wins}`], ["Today", `${done}/5`]];
+      if (best) cells.push(["Best", best]);
+      $("#homeStats").innerHTML = cells.map(([l, v]) => `<div class="lb"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
+    }
+    $("#subjCat").textContent = !info ? "Playbook" : info.id === "general" ? "Playbook · Trivia" : `Playbook · ${info.category}`;
+    $("#subjName").textContent = ready || info ? setName() : "Not picked yet";
+    $("#changeSubj").textContent = info ? "Change" : "Pick";
+    $("#modeLever").setAttribute("aria-checked", String(mode === "practice"));
+    $("#lvDaily").classList.toggle("on", mode === "daily");
+    $("#lvPractice").classList.toggle("on", mode === "practice");
+    if (B.data.loaded(set)) {
+      const n = B.data.count(set), seen = B.data.seenCount(set);
+      $("#modeHint").textContent = mode === "daily"
+        ? `Daily: today's ${info.name} prompts are the same for everyone. One game per sport, new ones at midnight.`
+        : `Practice: unlimited games. No repeats until you've seen all ${n} ${info.name} prompts (${seen} seen).`;
+    } else $("#modeHint").textContent = mode === "daily" ? "Daily: the same prompts for everyone, new ones every midnight." : "Practice: unlimited games, no repeats.";
     $("#sportCards").innerHTML = IDS.map((id) => {
-      const sp = SPORTS[id], r = day[id], locked = mode === "daily" && r;
+      const sp = SPORTS[id], L = LOOK[id], r = day[id], locked = mode === "daily" && r, b = bs[id];
       const status = locked
-        ? `<span class="st done">${esc(r.score)} ${esc(r.unit)} ${r.win ? "✓" : ""}</span><span class="st cdwrap">Next in <span class="cd">${T.fmtCountdown(T.msToMidnight())}</span></span>`
+        ? `<span class="st done">${esc(r.score)} ${esc(r.unit)}${r.win ? " ✓" : ""}</span><span class="st cdwrap">Next <span class="cd">${T.fmtCountdown(T.msToMidnight())}</span></span>`
         : `<span class="st go">${mode === "daily" ? "Play today's" : "Play"}</span>`;
-      return `<button type="button" class="scard px${locked ? " locked" : ""}${id === sport ? " last" : ""}" data-sport="${id}"><img src="${iconFor(id)}" alt=""><b>${sp.name}</b>${status}</button>`;
+      const prop = id === "golf" ? `<img class="prop" src="${iconFor("golf")}" alt="">` : id === "basketball" ? '<i class="prop hoop"></i>' : "";
+      return `<button type="button" class="scard px${locked ? " locked" : ""}${id === sport ? " last" : ""}" data-sport="${id}" style="--sc:${L.col}">
+        <span class="sc-art a-${id}" aria-hidden="true"><img class="ball" src="${ballURL(id)}" alt="">${prop}</span>
+        <b>${sp.name}</b><span class="sc-tag">${esc(L.tag)}</span>
+        <span class="sc-sub">${ready || info ? `Questions: ${esc(setName())}` : "Any subject"}${b ? ` · Best ${esc(b.score)} ${esc(b.unit)}` : ""}</span>
+        ${status}</button>`;
     }).join("");
+    // Theme decorations on the title
+    const th = B.themes.current();
+    $("#heroTitle").dataset.deco = th.title || "";
+    const [dl, dr] = th.decor || [];
+    $("#decorL").hidden = !dl; $("#decorR").hidden = !dr;
+    if (dl) $("#decorL").src = B.stage.sprURL(dl, {}, 4);
+    if (dr) $("#decorR").src = B.stage.sprURL(dr, {}, 4);
   }
   function goMenu() {
     stopPlayClock();
     if (!B.data.config) return;
-    if (!TEAM) return renderSetup(false);
-    if (!B.data.loaded(set)) return pickSubject(false);
     applySkin();
-    renderMenu();
-    show("scrMenu");
+    renderHome();
+    show("scrHome");
+    B.hero.start(team(), B.themes.id());
+  }
+  // Play buttons go through here, so a first-time player is walked through team → playbook first.
+  function play(md, sp) {
+    B.sfx.unlock(); B.sfx.play("click");
+    if (!TEAM) { pending = { md, sp }; return renderSetup(false); }
+    if (!B.data.loaded(set)) { pending = { md, sp }; return pickSubject(false); }
+    if (md === "daily" && !sp) {
+      sp = IDS.find((id) => !todays()[id]);
+      if (!sp) { md = "practice"; sp = sport; toast("All five dailies done today. Here's a practice game!"); }
+    }
+    mode = md; S.set("mode", md);
+    startGame(sp || sport, md);
+  }
+  function setMode(md) {
+    if (md === mode) return;
+    mode = md; S.set("mode", md);
+    B.sfx.play("clank");
+    renderHome();
   }
 
   /* ---------- Subject picker: General Knowledge, or School → category → class ---------- */
   let subCat = null;
+  // Trading-card colours for categories and classes, and a 2–3 letter "jersey number" per class.
+  const CARD_COLS = ["#ff5b3a", "#ff9f1c", "#ffd23a", "#3ddc84", "#2fd0c0", "#3fa7ff", "#6b7bff", "#c07bff", "#ff6bc4", "#ff7a5c", "#8fe36a", "#5ad1ff"];
+  // Spread colours in list order so neighbours never match: categories step by 2, classes by 5.
+  const cardCol = (key) => {
+    const cats = B.data.categories(), ci = cats.findIndex((c) => c.id === key);
+    if (ci >= 0) return CARD_COLS[(ci * 2) % CARD_COLS.length];
+    const all = cats.flatMap((c) => c.classes.map((k) => k.id)), i = all.indexOf(key);
+    return CARD_COLS[((i < 0 ? 0 : i) * 5) % CARD_COLS.length];
+  };
+  const abbr = (name) => {
+    const w = name.replace(/[.&:,]/g, " ").split(/\s+/).filter((x) => x && !/^(and|of|the)$/i.test(x));
+    return (w.length === 1 ? w[0].slice(0, 3) : w.map((x) => x[0]).join("").slice(0, 3)).toUpperCase();
+  };
   const dailyTag = (id) => {
     const n = Object.keys(todays(id)).length;
     return n ? `${n}/5 today` : "";
   };
   function pickSubject(canCancel) {
     stopPlayClock();
-    $("#subCancel").hidden = !canCancel || !B.data.loaded(set);
+    $("#subCancel").hidden = false;
+    $("#subCancel").textContent = "Back to home";
     $("#subMsg").textContent = "";
     const cfg = B.data.config;
     $("#gkBlurb").textContent = cfg.general.blurb || "Everyday trivia.";
@@ -115,7 +195,7 @@
     $("#gkTags").innerHTML = tags(cfg.general.tags || ["Food", "Movies", "Music", "Sports", "Animals", "Places"]);
     const nClasses = cfg.categories.reduce((n, c) => n + c.classes.length, 0);
     $("#schoolTags").innerHTML = tags(cfg.categories.map((c) => c.name)) + `<i class="n">${nClasses} classes</i>`;
-    $("#catGrid").innerHTML = cfg.categories.map((c) => `<button type="button" class="catbtn px${B.data.info(set) && B.data.info(set).catId === c.id ? " cur" : ""}" data-cat="${esc(c.id)}"><span class="pk-ic" aria-hidden="true">${esc(c.icon || "★")}</span><b>${esc(c.name)}</b><span class="pk-sub">${c.classes.length} class${c.classes.length === 1 ? "" : "es"}</span><span class="pk-list">${c.classes.map((k) => esc(k.name)).join(" · ")}</span></button>`).join("");
+    $("#catGrid").innerHTML = cfg.categories.map((c) => `<button type="button" class="catbtn px${B.data.info(set) && B.data.info(set).catId === c.id ? " cur" : ""}" data-cat="${esc(c.id)}" style="--cc:${cardCol(c.id)}"><span class="pk-ic" aria-hidden="true">${esc(c.icon || "★")}</span><b>${esc(c.name)}</b><span class="pk-sub">${c.classes.length} class${c.classes.length === 1 ? "" : "es"}</span><span class="pk-list">${c.classes.map((k) => esc(k.name)).join(" · ")}</span></button>`).join("");
     const cur = B.data.info(set);
     subStep(cur && cur.catId !== cfg.general.id && canCancel ? 3 : 1, cur && cur.catId);
     show("scrSubject");
@@ -130,7 +210,10 @@
       $("#catName").textContent = subCat.name;
       $("#classGrid").innerHTML = subCat.classes.map((k) => {
         const tag = dailyTag(k.id);
-        return `<button type="button" class="classbtn px${k.id === set ? " cur" : ""}" data-set="${esc(k.id)}"><b>${esc(k.name)}</b>${tag || k.id === set ? `<span class="pk-st">${[tag, k.id === set ? "current" : ""].filter(Boolean).join(" · ")}</span>` : ""}</button>`;
+        return `<button type="button" class="classbtn tcard${k.id === set ? " cur" : ""}" data-set="${esc(k.id)}" style="--cc:${cardCol(k.id)}">
+          <span class="tc-top"><span class="tc-ic" aria-hidden="true">${esc(subCat.icon || "★")}</span><span class="tc-cat">${esc(subCat.name)}</span></span>
+          <span class="jersey" aria-hidden="true"><span>${esc(abbr(k.name))}</span></span>
+          <b>${esc(k.name)}</b>${tag || k.id === set ? `<span class="pk-st">${[tag, k.id === set ? "current" : ""].filter(Boolean).join(" · ")}</span>` : ""}</button>`;
       }).join("");
     }
     const first = $(`#subStep${n} button:not(.link)`);
@@ -148,8 +231,9 @@
     }
     set = id; S.set("set", id);
     B.sfx.unlock(); B.sfx.play("whistle");
-    goMenu();
-    toast(`Subject: <b>${esc(setName(id))}</b>`);
+    toast(`Playbook: <b>${esc(setName(id))}</b>`);
+    const p = pending; pending = null;
+    if (p) play(p.md, p.sp); else goMenu();
     if (!S.get("seenHelp", false)) openHelp();
   }
   $("#scrSubject").addEventListener("click", (e) => {
@@ -177,7 +261,8 @@
     };
     sw("#fC1", COLORS, "c1", "Main color");
     sw("#fC2", COLORS, "c2", "Trim color");
-    sw("#fSkin", B.stage.SKINS, "skin", "Skin tone");
+    const cur = B.skinHex(draft.skin).toLowerCase();
+    $("#fSkin").innerHTML = B.SKIN_TONES.map((k) => `<label class="sk ${k.kind}" style="--sk:${k.hex}"><input type="radio" name="skin" value="${k.hex}" aria-label="${esc(k.name)}" ${k.hex.toLowerCase() === cur ? "checked" : ""}><span></span></label>`).join("");
     $("#fCeleb").innerHTML = Object.entries(CELEBS).map(([k, n]) => `<label class="ch"><input type="radio" name="celeb" value="${k}" ${draft.celeb === k ? "checked" : ""}><span>${n}</span></label>`).join("");
     updatePreview();
     show("scrSetup");
@@ -189,7 +274,7 @@
       team: $("#fTeam").value.trim() || "Hawks",
       city: $("#fCity").value.trim() || "Riverside",
       c1: v("c1") || draft.c1, c2: v("c2") || draft.c2,
-      skin: Number(v("skin") ?? draft.skin), celeb: v("celeb") || draft.celeb,
+      skin: v("skin") || B.skinHex(draft.skin), celeb: v("celeb") || draft.celeb,
     };
   }
   function updatePreview() {
@@ -199,6 +284,7 @@
     $("#pvTeam").textContent = (draft.team || "Hawks").toUpperCase();
     $("#pvPlayer").src = B.stage.sprURL("stand", B.stage.playerPal("me"), 6);
     $("#pvCap").textContent = `${draft.city || "Riverside"} ${draft.team || "Hawks"} · celebrates with a ${CELEBS[draft.celeb].toLowerCase()}`;
+    $("#skName").textContent = `· ${B.skinName(draft.skin)}`;
   }
 
   /* ---------- Game ---------- */
@@ -274,11 +360,11 @@
   }, 250);
 
   // Big play clock under the scoreboard: a 20-second countdown with a draining bar that goes
-  // green → yellow → red and pulses in the last 5 seconds. Running out counts as a miss.
+  // green → yellow → red, pulsing in the last 10 seconds and ticking in the last 5. Running out counts as a miss.
   // With the play clock turned off, the same spot shows the game time instead.
   function paintClock() {
     const el = $("#pTimer"), fill = $("#ptFill");
-    const level = pcLeft <= 5 ? "low" : pcLeft <= 10 ? "mid" : "ok";
+    const level = pcLeft <= 10 ? "low" : pcLeft <= 14 ? "mid" : "ok";
     el.dataset.level = level;
     $("#playClock").textContent = Math.max(0, pcLeft);
     el.setAttribute("aria-label", `Play clock: ${Math.max(0, pcLeft)} seconds left`);
@@ -306,12 +392,12 @@
   }
   function stopPlayClock() { clearInterval(pcTimer); }
 
-  // Suggestion list while typing (after 2 letters). B.data.suggest mixes this prompt's answers
+  // Suggestion list while typing (3+ letters, at most 3 items). B.data.suggest mixes this prompt's answers
   // with related terms from the same subject, so it never gives away what counts or how rare it is.
   function updateSug() {
     if (!opt.suggest || !G || G.over || busy) return closeSug();
     const raw = $("#ans").value;
-    sug = B.data.suggest(G.prompt, raw, 6);
+    sug = B.data.suggest(G.prompt, raw, 3);
     sugActive = -1;
     if (!sug.length) return closeSug();
     const q = raw.trim().toLowerCase();
@@ -405,6 +491,7 @@
     else if (how === "clock") msg(`Delay! The play clock ran out. ${esc(r.msg)}`, "bad");
     else msg(`<b>${esc(raw)}</b> doesn't fit “${esc(prompt.prompt)}” ${esc(r.msg)}`, "bad");
     renderLog();
+    if (a) fx(a.tier);
     await B.stage.play(prev, G.s, a ? a.tier : null, r);
     if (nav !== navId) { if (G.over) finishGame(nav); return; }
     renderBoard();
@@ -414,6 +501,31 @@
     busy = false;
     setInput(true);
     resetPlayClock();
+  }
+
+  // Page-level reaction over the field: LEGENDARY SHOT! with pixel confetti and a shake for niche
+  // answers, a smaller pop for medium and broad. Plain CSS, removed when done.
+  function fx(tier) {
+    const box = $("#fx"), stage = $("#stageBox");
+    const big = tier === "niche";
+    const el = document.createElement("div");
+    el.className = `fxb ${tier}`;
+    el.textContent = big ? "LEGENDARY SHOT!" : tier === "medium" ? "GREAT!" : "NICE!";
+    box.appendChild(el);
+    setTimeout(() => el.remove(), big ? 1900 : 1000);
+    if (!big || B.stage.reduced) return;
+    stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake");
+    const cols = ["#ffe14d", "#ff7ad9", "#3fa7ff", "#3ddc84", "#ff9f1c", "#ffffff"];
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 26; i++) {
+      const c = document.createElement("i");
+      c.className = "cf";
+      const ang = (i / 26) * Math.PI * 2, d = 60 + (i % 5) * 22;
+      c.style.cssText = `--dx:${Math.round(Math.cos(ang) * d * 1.6)}px;--dy:${Math.round(Math.sin(ang) * d - 30)}px;background:${cols[i % cols.length]};animation-delay:${(i % 4) * 40}ms`;
+      frag.appendChild(c);
+    }
+    box.appendChild(frag);
+    setTimeout(() => box.querySelectorAll(".cf").forEach((c) => c.remove()), 1500);
   }
 
   async function finishGame(nav = navId) {
@@ -426,6 +538,7 @@
       S.del(liveKey(g.sport, g.set));
     }
     const fresh = B.badges.record(g);
+    saveBest(g);
     if (g.result.win) $("#board").classList.add("flash");
     if (nav !== navId) { busy = false; return; }
     await wait(B.stage.reduced ? 300 : 1100);
@@ -454,7 +567,7 @@
     $("#rEyebrow").textContent = `${t.city} ${t.team} · ${setName(g.set)} · ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}`;
     $("#rTitle").textContent = r.title;
     $("#rSub").textContent = r.sub;
-    $("#rScore").textContent = r.score;
+    countUp($("#rScore"), r.score);
     $("#rUnit").textContent = r.unit;
     $("#rTime").textContent = `${r.plays ?? g.plays.length} plays · time ${T.fmtTime(r.time)}${g.audible ? " · audible used" : ""}`;
     $("#rHead").classList.toggle("win", !!r.win);
@@ -489,7 +602,8 @@
       return `<li><p class="q">${esc(p.prompt)} <span class="chip">${esc(p.subject)}</span></p><p>You played <b class="t-${p.tier}">${esc(p.name || "no answer")}</b> <span class="muted">(${p.tier === "inc" ? "miss" : B.TIER[p.tier].toLowerCase()})</span></p>${miss.length ? `<p class="mn">Niche answers: <b>${miss.map(esc).join(" · ")}</b></p>` : ""}</li>`;
     }).join("");
     $("#shareBtn").dataset.text = `Birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${fc ? `\nBetter than ${fc.pct}% of players` : ""}`;
-    $("#shareBtn").textContent = "Share result";
+    $("#shareBtn").textContent = navigator.share ? "Share result" : "Copy result";
+    $("#shareText").textContent = $("#shareBtn").dataset.text;
     const next = IDS.find((id) => !todays(g.set)[id]);
     const again = $("#againBtn");
     if (g.mode === "daily") { again.textContent = next ? `Next: ${SPORTS[next].name}` : "Practice mode"; again.dataset.go = next ? `daily:${next}` : `practice:${g.sport}`; }
@@ -502,6 +616,20 @@
     fresh.forEach((b, i) => setTimeout(() => { toast(`<img src="${trophyURL(b.tier)}" alt="" width="28" height="28"><span><b>Trophy unlocked</b> ${esc(b.name)}</span>`, "gold"); B.sfx.play("badge"); }, 400 + i * 700));
   }
 
+  // Scoreboard-style count-up for numeric scores ("+2" or "E" in golf just appear).
+  function countUp(el, val) {
+    const n = Number(val);
+    if (!Number.isFinite(n) || n <= 0 || B.stage.reduced) { el.textContent = val; return; }
+    const t0c = performance.now(), dur = Math.min(1400, 300 + n * 60);
+    el.textContent = "0";
+    const step = (now) => {
+      const k = Math.min(1, (now - t0c) / dur), v = Math.round(n * (1 - Math.pow(1 - k, 3)));
+      if (el.textContent !== String(v)) { el.textContent = v; if (v) B.sfx.play("tick"); }
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   /* ---------- Profile and trophies ---------- */
   function renderProfile() {
     const t = team(), s = B.badges.getStats(), st = B.badges.streaks();
@@ -512,7 +640,7 @@
     $("#prCity").textContent = t.city;
     $("#prTitle").textContent = t.team;
     $("#prC1").style.background = t.c1; $("#prC2").style.background = t.c2;
-    $("#prCeleb").textContent = `${CELEBS[t.celeb] || "Spike"} celebration`;
+    $("#prCeleb").textContent = `${CELEBS[t.celeb] || "Spike"} celebration · ${B.skinName(t.skin)} skin`;
     const rows = [
       ["Games played", s.games], ["Wins", s.wins], ["Touchdowns", s.tds],
       ["Niche-answer rate", total ? `${Math.round((s.ans.niche / total) * 100)}%` : "—"],
@@ -546,7 +674,7 @@
   }
   function soundUI() {
     $("#muteBtn").setAttribute("aria-pressed", String(B.sfx.muted));
-    $("#muteTl").textContent = B.sfx.muted ? "Muted" : "Sound on";
+    $("#muteTl").textContent = B.sfx.muted ? "Sound off" : "Sound on";
     $("#muteIc").textContent = B.sfx.muted ? "✕" : "♫";
     $("#optSound").checked = !B.sfx.muted;
   }
@@ -573,13 +701,20 @@
   $("#editTeamBtn").addEventListener("click", () => renderSetup(true));
   $("#howBtn").addEventListener("click", openHelp);
   $("#helpClose").addEventListener("click", () => { closeOverlay("#help"); S.set("seenHelp", true); });
-  $("#mDaily").addEventListener("click", () => { mode = "daily"; S.set("mode", mode); renderMenu(); });
-  $("#mPractice").addEventListener("click", () => { mode = "practice"; S.set("mode", mode); renderMenu(); });
+  $("#modeLever").addEventListener("click", () => setMode(mode === "daily" ? "practice" : "daily"));
+  $("#lvDaily").addEventListener("click", () => setMode("daily"));
+  $("#lvPractice").addEventListener("click", () => setMode("practice"));
+  $("#playDaily").addEventListener("click", () => play("daily"));
+  $("#playPractice").addEventListener("click", () => play("practice", sport));
+  $("#newSubjBtn").addEventListener("click", () => pickSubject(true));
   $("#changeSubj").addEventListener("click", () => pickSubject(true));
-  $("#sportCards").addEventListener("click", (e) => { const b = e.target.closest("[data-sport]"); if (!b) return; B.sfx.unlock(); B.sfx.play("click"); startGame(b.dataset.sport, mode); });
+  $("#sportCards").addEventListener("click", (e) => { const b = e.target.closest("[data-sport]"); if (b) play(mode, b.dataset.sport); });
+  // Hovering or focusing a sport card shows that sport's stadium in the hero
+  for (const ev of ["pointerover", "focusin"]) $("#sportCards").addEventListener(ev, (e) => { const b = e.target.closest("[data-sport]"); if (b) B.hero.show(b.dataset.sport); });
   $("#againBtn").addEventListener("click", (e) => { const [m, sp] = (e.currentTarget.dataset.go || "practice:football").split(":"); mode = m; startGame(sp, m); });
   $("#shareBtn").addEventListener("click", async (e) => {
     const b = e.currentTarget;
+    if (navigator.share) { try { await navigator.share({ text: b.dataset.text }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
     try { await navigator.clipboard.writeText(b.dataset.text); b.textContent = "Copied!"; } catch (err) { b.textContent = "Copy blocked"; }
   });
 
@@ -593,10 +728,10 @@
     S.set("team", TEAM);
     applySkin();
     B.sfx.unlock(); B.sfx.play("badge");
-    if (first || !B.data.loaded(set)) {
-      if (first) toast(`Welcome to the league, ${esc(TEAM.city)} ${esc(TEAM.team)}!`, "gold");
-      pickSubject(false);
-    } else goMenu();
+    if (first) toast(`Welcome to the league, ${esc(TEAM.city)} ${esc(TEAM.team)}!`, "gold");
+    if (!B.data.loaded(set)) pickSubject(false);
+    else if (pending) { const p = pending; pending = null; play(p.md, p.sp); }
+    else goMenu();
   });
   $("#setupCancel").addEventListener("click", goMenu);
 
@@ -621,7 +756,7 @@
     }
   });
   ans.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== ans) closeSug(); }, 120));
-  ans.addEventListener("focus", () => { if (ans.value.trim().length >= 2) updateSug(); });
+  ans.addEventListener("focus", () => { if (ans.value.trim().length >= 3) updateSug(); });
   // pointerdown + preventDefault keeps the input focused, so the phone keyboard stays open.
   $("#sugList").addEventListener("pointerdown", (e) => { const li = e.target.closest("li[data-i]"); if (!li) return; e.preventDefault(); pickSug(Number(li.dataset.i)); });
   $("#sugList").addEventListener("click", (e) => { const li = e.target.closest("li[data-i]"); if (li && e.detail === 0) pickSug(Number(li.dataset.i)); });
@@ -673,16 +808,18 @@
     $("#optClock").checked = opt.playClock;
     $("#optMotion").checked = opt.reduce;
     $("#optSuggest").checked = opt.suggest;
+    $("#optCrt").checked = opt.crt;
     soundUI();
     openOverlay("#settings");
   });
   $("#setClose").addEventListener("click", () => closeOverlay("#settings"));
   $("#setEdit").addEventListener("click", () => { closeOverlay("#settings"); if (!busy) renderSetup(true); });
-  $("#themeSel").innerHTML = `<option value="auto">Auto (by date)</option>` + Object.entries(B.themes.list).map(([id, t]) => `<option value="${id}">${t.name}</option>`).join("");
+  $("#themeSel").innerHTML = Object.entries(B.themes.list).map(([id, t]) => `<option value="${id}">${t.name}</option>`).join("");
   $("#themeSel").addEventListener("change", (e) => {
     B.themes.pref = e.target.value;
     applySkin();
     if (G && current === "scrGame" && !busy) B.stage.setScene(G.sport, G.s, team(), B.themes.id());
+    if (current === "scrHome") goMenu();
   });
   $("#optSound").addEventListener("change", (e) => { B.sfx.muted = !e.target.checked; soundUI(); if (!B.sfx.muted) B.sfx.play("broad"); });
   $("#optClock").addEventListener("change", (e) => {
@@ -691,7 +828,8 @@
     else if (!opt.playClock) resetPlayClock();
   });
   $("#optSuggest").addEventListener("change", (e) => { opt.suggest = e.target.checked; S.set("suggest", opt.suggest); if (!opt.suggest) closeSug(); });
-  $("#optMotion").addEventListener("change", (e) => { opt.reduce = e.target.checked; S.set("reduceMotion", opt.reduce); B.stage.setReducedMotion(opt.reduce); applySkin(); });
+  $("#optCrt").addEventListener("change", (e) => { opt.crt = e.target.checked; S.set("crt", opt.crt); applySkin(); });
+  $("#optMotion").addEventListener("change", (e) => { opt.reduce = e.target.checked; S.set("reduceMotion", opt.reduce); B.stage.setReducedMotion(opt.reduce); applySkin(); if (current === "scrHome") goMenu(); });
   $("#muteBtn").addEventListener("click", () => { B.sfx.muted = !B.sfx.muted; soundUI(); if (!B.sfx.muted) { B.sfx.unlock(); B.sfx.play("broad"); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") for (const id of ["#settings", "#help"]) if (!$(id).hidden) closeOverlay(id); });
   for (const id of ["#settings", "#help"]) $(id).addEventListener("click", (e) => { if (e.target.id === id.slice(1)) closeOverlay(id); });
@@ -700,21 +838,26 @@
   setInterval(() => {
     const left = T.msToMidnight();
     for (const el of document.querySelectorAll(".cd")) el.textContent = T.fmtCountdown(left);
-    if (left < 1000 && current === "scrMenu") setTimeout(renderMenu, 1500);
+    if (left < 1000 && current === "scrHome") setTimeout(renderHome, 1500);
   }, 1000);
 
   /* ---------- Boot ---------- */
   B.stage.init($("#field"));
   if (opt.reduce) B.stage.setReducedMotion(true);
   $("#trophyIc").src = trophyURL("gold");
+  B.hero.init($("#heroBg"), (id) => { $("#nowShow").textContent = `Now showing: ${SPORTS[id].name}`; for (const c of document.querySelectorAll(".scard")) c.classList.toggle("lit", c.dataset.sport === id); });
+  const BALL_H = { football: 18, basketball: 24, baseball: 18, soccer: 22, golf: 10 };
+  $("#heroBalls").innerHTML = IDS.map((id, i) => `<img src="${ballURL(id)}" alt="" style="--i:${i};--h:${BALL_H[id]}px">`).join("");
+  $("#howI1").src = B.stage.sprURL("kbd", {}, 4);
+  $("#howI2").src = B.stage.sprURL("target", {}, 4);
+  $("#howI3").src = B.stage.sprURL("star", {}, 4);
   applySkin(); soundUI();
   B.data.loadConfig().then(async () => {
     if (!B.data.info(set)) set = "";
-    if (!TEAM) return renderSetup(false);
-    if (!set) return pickSubject(false);
-    try { await B.data.loadSet(set); goMenu(); } catch (e) { pickSubject(false); }
+    if (set) { try { await B.data.loadSet(set); } catch (e) { /* the home screen offers Pick */ } }
+    goMenu();
   }).catch(() => {
-    show("scrMenu");
+    show("scrHome");
     $("#greet").textContent = "Couldn't load the questions.";
     $("#greetSub").textContent = "Open Birdi from a web server (GitHub Pages, or python3 -m http.server), not by double-clicking index.html.";
   });

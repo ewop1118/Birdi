@@ -73,6 +73,9 @@ window.B = window.B || {};
     snowman: ["..www..", ".wkwkw.", "..wnw..", ".wwwww.", "wwwkwww", "wwwwwww", ".wwwww."],
     pumpkin: ["...gg...", "..aaaa..", ".aaaaaa.", "aakaakaa", "aaaaaaaa", "aakkkkaa", ".aaaaaa.", "..aaaa.."],
     fan: ["..kk..", ".kkkk.", "..ss..", ".jjjj.", "jjjjjj", "j.jj.j", ".o..o."],
+    kbd: ["oooooooooooo", "owwowwowwowo", "oooooooooooo", "owowwowwowwo", "oooooooooooo", "owwwwwwwwwwo", "oooooooooooo"],
+    target: ["...oooooo...", "..orrrrrro..", ".orrwwwwrro.", "orrwwrrwwrro", "orwwrrrrwwro", "orwrrnnrrwro", "orwrrnnrrwro", "orwwrrrrwwro", "orrwwrrwwrro", ".orrwwwwrro.", "..orrrrrro..", "...oooooo..."],
+    star: [".....oo.....", ".....yo.....", "....oyyo....", "oooooyyooooo", "oyyyyyyyyyyo", ".oyyyyyyyyo.", "..oyyyyyyo..", "..oyyyyyyo..", ".oyyyooyyyo.", ".oyyo..oyyo.", "oyoo....ooyo", "oo........oo"],
     trophy: ["..oooooooo..", "oooyyyyyyooo", "oyoyyyyyyoyo", "oyoyywyyyoyo", ".ooyywyyyoo.", "...oyyyyo...", "....oyyo....", ".....oo.....", "....oyyo....", "...oooooo...", "..oyyyyyyo..", "..oooooooo.."],
   };
   const BASE_PAL = { o: "#14101c", w: "#ffffff", b: "#8a4b22", B: "#5a2c10", a: "#f08a24", A: "#9a4a08", d: "#222", r: "#d8303a", l: "#d9d9d9", g: "#2f8a33", y: "#ffd84a", t: "#6b4226", k: "#1b1b1b", n: "#ff8a1e", s: "#f0b07a" };
@@ -102,14 +105,15 @@ window.B = window.B || {};
   }
 
   /* ---------- Team colours → sprite palettes ---------- */
-  const SKINS = ["#f6cfa6", "#f0b07a", "#c98a5a", "#8d5a3b", "#5c3a24"];
-  let TEAM = { team: "Birdi", city: "Hometown", c1: "#d23a2a", c2: "#f2c14e", celeb: "spike", skin: 1 };
+  // Crowd, teammates and opponents use the realistic tones; your player uses the tone you picked (js/skins.js).
+  const SKINS = B.SKIN_TONES.filter((t) => t.kind === "real").map((t) => t.hex);
+  let TEAM = { team: "Birdi", city: "Hometown", c1: "#d23a2a", c2: "#f2c14e", celeb: "spike", skin: "#E0A579" };
   let THEME = null;
   function playerPal(kind, i = 0) {
     const helmet = SPORT === "football";
     const opp = kind === "opp";
     const j = opp ? THEME.pal.oppJersey : TEAM.c1, t = opp ? THEME.pal.oppTrim : TEAM.c2;
-    const skin = SKINS[(kind === "me" ? TEAM.skin : i * 2 + 1) % SKINS.length];
+    const skin = kind === "me" ? B.skinHex(TEAM.skin) : SKINS[(i * 3 + 2) % SKINS.length];
     const hair = ["#2a1a10", "#5a3418", "#1b1b1b", "#8a5a2b"][i % 4];
     return {
       h: helmet ? j : hair, H: helmet ? shade(j, -0.35) : shade(hair, -0.3), s: helmet ? t : hair, f: helmet ? "#c9c9d1" : skin,
@@ -214,7 +218,7 @@ window.B = window.B || {};
     const side = THEME.side;
     for (let px = 30, i = 0; px < w; px += 52, i++) {
       const n = side[i % side.length];
-      const img = sprImg(n, n === "fan" ? { j: i % 2 ? TEAM.c1 : TEAM.c2, k: ["#2a1a10", "#5a3418", "#1b1b1b"][i % 3], s: SKINS[i % 5] } : {});
+      const img = sprImg(n, n === "fan" ? { j: i % 2 ? TEAM.c1 : TEAM.c2, k: ["#2a1a10", "#5a3418", "#1b1b1b"][i % 3], s: SKINS[(i * 2) % SKINS.length] } : {});
       x.drawImage(img, px, H - img.height - 1);
     }
   }
@@ -259,46 +263,68 @@ window.B = window.B || {};
       for (const gx of [3, worldW - 4]) { x.fillStyle = "#ffd84a"; x.fillRect(gx, 70, 1, 32); x.fillRect(gx - 1, 70, 3, 1); x.fillRect(gx - 1, 101, 3, 1); x.fillStyle = "#b89a20"; x.fillRect(gx + 1, 86, 2, 6); }
       sideline(x, worldW, FIELD_B);
     } else if (SPORT === "basketball") {
+      // Full court: wood planks, both keys, free-throw circles, three-point arcs, half-court line
+      // and center circle. The hoops (backboard, rim, net) are drawn live so the net can swish.
       for (let yy = FIELD_T; yy < H; yy++) { x.fillStyle = P.wood[Math.floor((yy - FIELD_T) / 3) % 3]; x.fillRect(0, yy, W, 1); }
-      x.fillStyle = shade(P.wood[2], -0.12); for (let i = 0; i < 160; i++) x.fillRect(Math.floor(r() * W), FIELD_T + Math.floor(r() * (H - FIELD_T)), 6, 1);
-      x.fillStyle = TEAM.c1; x.fillRect(262, 74, 50, 36);
+      x.fillStyle = shade(P.wood[2], -0.18);
+      for (let row = 0; row * 3 + FIELD_T < H; row++) { const yy = FIELD_T + row * 3; x.fillRect(0, yy, W, 1); for (let px = (row * 37) % 48; px < W; px += 48) x.fillRect(px, yy, 1, 3); }
+      const L = 6, R = 313, T = 46, Bt = 137, CY = 92;
+      x.fillStyle = shade(TEAM.c1, -0.1); x.fillRect(264, 74, R - 264, 36); x.fillRect(L + 1, 74, 56 - L - 1, 36);
       x.fillStyle = "#fff6e0";
       const box = (x0, y0, w0, h0) => { x.fillRect(x0, y0, w0, 1); x.fillRect(x0, y0 + h0 - 1, w0, 1); x.fillRect(x0, y0, 1, h0); x.fillRect(x0 + w0 - 1, y0, 1, h0); };
-      box(6, 46, 308, 94); box(262, 74, 50, 36);
-      for (let a = -90; a <= 90; a += 2) { const rd = (a * Math.PI) / 180; x.fillRect(Math.round(262 + Math.cos(rd + Math.PI) * 14 + 0), Math.round(92 + Math.sin(rd) * 14), 1, 1); x.fillRect(Math.round(304 - Math.cos(rd) * 96), Math.round(92 + Math.sin(rd) * 44), 1, 1); }
-      for (let a = -90; a <= 90; a += 3) { const rd = (a * Math.PI) / 180; x.fillRect(Math.round(6 + Math.cos(rd) * 20), Math.round(92 + Math.sin(rd) * 20), 1, 1); }
-      const t = textImg(TEAM.team.slice(0, 12), TEAM.c2, shade(TEAM.c1, -0.4), 1);
-      x.drawImage(t, 120 - Math.floor(t.width / 2), 88);
-      // hoop
-      x.fillStyle = "#ffffff"; x.fillRect(308, 58, 2, 24); x.fillStyle = "#14101c"; x.fillRect(310, 60, 1, 60);
+      box(L, T, R - L + 1, Bt - T + 1);
+      box(264, 74, R - 264 + 1, 36); box(L, 74, 56 - L + 1, 36);
+      x.fillRect(160, T, 1, Bt - T);
+      const ring = (cx, cy, rx, ry, a0, a1, step, dash) => { for (let a = a0; a <= a1; a += step) { if (dash && Math.floor(a / step) % 2) continue; const rd = (a * Math.PI) / 180; x.fillRect(Math.round(cx + Math.cos(rd) * rx), Math.round(cy + Math.sin(rd) * ry), 1, 1); } };
+      ring(160, CY, 14, 14, 0, 360, 3);
+      x.fillStyle = TEAM.c1; for (let yy = -9; yy <= 9; yy++) { const hw = Math.round(Math.sqrt(81 - yy * yy)); x.fillRect(160 - hw, CY + yy, hw * 2 + 1, 1); }
+      x.fillStyle = "#fff6e0";
+      // free-throw circles: solid half facing mid-court, dashed half inside the key
+      ring(264, CY, 18, 18, 90, 270, 4); ring(264, CY, 18, 18, -90, 90, 4, true);
+      ring(56, CY, 18, 18, -90, 90, 4); ring(56, CY, 18, 18, 90, 270, 4, true);
+      // three-point arcs
+      ring(304, CY, 96, 44, 90, 270, 2); ring(16, CY, 96, 44, -90, 90, 2);
+      const t = textImg(TEAM.team.slice(0, 10), TEAM.c2, shade(TEAM.c1, -0.4), 1);
+      x.drawImage(t, 160 - Math.floor(t.width / 2), 112);
       sideline(x, W, 138);
     } else if (SPORT === "baseball") {
       for (let px = 0; px < W; px += 16) { x.fillStyle = P.grass[(px / 16) % 2]; x.fillRect(px, FIELD_T, 16, H - FIELD_T); }
       grassDots(0, W, FIELD_T, H - FIELD_T);
       // warning track & foul lines
       x.fillStyle = P.dirt[1]; x.fillRect(0, FIELD_T, W, 4);
+      // infield dirt diamond through home, 1B, 2B and 3B, with the infield grass inside
       x.fillStyle = P.dirt[0];
-      for (let yy = 0; yy < 50; yy++) { const half = Math.min(yy, 50 - yy) * 1.3 + 4; x.fillRect(Math.round(160 - half), 88 + yy - 24, Math.round(half * 2), 1); }
+      for (let yy = 56; yy < 141; yy++) { const half = yy <= 98 ? ((yy - 56) * 55) / 42 : ((141 - yy) * 55) / 43 + 6; x.fillRect(Math.round(160 - half), yy, Math.round(half * 2), 1); }
       x.fillStyle = P.grass[0];
-      for (let yy = 0; yy < 30; yy++) { const half = Math.min(yy, 30 - yy) * 1.3; x.fillRect(Math.round(160 - half), 98 + yy - 24, Math.round(half * 2), 1); }
-      x.fillStyle = P.dirt[0]; x.fillRect(156, 90, 8, 4);
+      for (let yy = 74; yy < 128; yy++) { const half = yy <= 100 ? ((yy - 74) * 30) / 26 : ((128 - yy) * 30) / 28; x.fillRect(Math.round(160 - half), yy, Math.round(half * 2), 1); }
+      // pitcher's mound with the rubber
+      x.fillStyle = P.dirt[0]; for (let yy = -4; yy <= 4; yy++) { const hw = Math.round(9 * Math.sqrt(1 - (yy * yy) / 16)); x.fillRect(160 - hw, 92 + yy, hw * 2, 1); }
+      x.fillStyle = shade(P.dirt[0], 0.12); x.fillRect(155, 90, 10, 3);
+      x.fillStyle = "#ffffff"; x.fillRect(158, 91, 4, 1);
       x.fillStyle = P.line;
-      for (let i = 0; i < 90; i++) { x.fillRect(160 - i * 1.6, 138 - i, 1, 1); x.fillRect(160 + i * 1.6, 138 - i, 1, 1); }
+      for (let i = 0; i < 94; i++) { x.fillRect(Math.round(160 - i * 1.125), 138 - i, 1, 1); x.fillRect(Math.round(160 + i * 1.125), 138 - i, 1, 1); }
       for (const [bx, by] of [[205, 98], [160, 66], [115, 98]]) x.fillRect(bx - 2, by - 2, 4, 4);
       x.fillRect(158, 134, 4, 3);
       sideline(x, W, 141);
     } else if (SPORT === "soccer") {
+      // Full pitch: halfway line and center circle, a box and goal with a net at each end.
       for (let px = 0; px < W; px += 20) { x.fillStyle = P.grass[(px / 20) % 2]; x.fillRect(px, FIELD_T, 20, H - FIELD_T); }
       grassDots(0, W, FIELD_T, H - FIELD_T);
       x.fillStyle = P.line;
       const box = (x0, y0, w0, h0) => { x.fillRect(x0, y0, w0, 1); x.fillRect(x0, y0 + h0 - 1, w0, 1); x.fillRect(x0, y0, 1, h0); x.fillRect(x0 + w0 - 1, y0, 1, h0); };
-      box(4, 46, 308, 90); box(262, 66, 50, 50); box(292, 80, 20, 22);
-      for (let a = -90; a <= 90; a += 4) { const rd = (a * Math.PI) / 180; x.fillRect(Math.round(4 + Math.cos(rd) * 22), Math.round(91 + Math.sin(rd) * 22), 1, 1); }
-      // goal + net
-      x.fillStyle = "#ffffff"; x.fillRect(312, 80, 1, 22); x.fillRect(312, 80, 6, 1); x.fillRect(312, 101, 6, 1);
-      x.fillStyle = "rgba(255,255,255,.5)"; for (let yy = 82; yy < 101; yy += 2) x.fillRect(313, yy, 5, 1); for (let px = 314; px < 318; px += 2) x.fillRect(px, 81, 1, 20);
-      const zl = ["MIDFIELD", "FINAL 3RD", "EDGE", "BOX"];
-      [40, 122, 207, 281].forEach((cx, i) => { const t = textImg(zl[i], P.line, null, 1); x.globalAlpha = 0.55; x.drawImage(t, cx - Math.floor(t.width / 2), 126); x.globalAlpha = 1; });
+      box(6, 46, 306, 90); box(262, 66, 50, 50); box(292, 80, 20, 22); box(6, 66, 50, 50); box(6, 80, 20, 22);
+      x.fillRect(159, 46, 1, 90);
+      for (let a = 0; a < 360; a += 4) { const rd = (a * Math.PI) / 180; x.fillRect(Math.round(159 + Math.cos(rd) * 16), Math.round(91 + Math.sin(rd) * 16), 1, 1); }
+      x.fillRect(158, 90, 3, 3);
+      const goal = (gx, dir) => {
+        x.fillStyle = "#ffffff"; x.fillRect(gx, 80, 1, 22); x.fillRect(Math.min(gx, gx + dir * 6), 80, 6, 1); x.fillRect(Math.min(gx, gx + dir * 6), 101, 6, 1);
+        x.fillStyle = "rgba(255,255,255,.5)";
+        for (let yy = 82; yy < 101; yy += 2) x.fillRect(Math.min(gx + dir, gx + dir * 5), yy, 5, 1);
+        for (let k = 2; k < 6; k += 2) x.fillRect(gx + dir * k, 81, 1, 20);
+      };
+      goal(312, 1); goal(6, -1);
+      const zl = ["MID", "3RD", "EDGE", "BOX"];
+      SOC.forEach((cx, i) => { const t = textImg(zl[i], P.line, null, 1); x.globalAlpha = 0.55; x.drawImage(t, cx - Math.floor(t.width / 2), 126); x.globalAlpha = 1; });
       sideline(x, W, 138);
     } else if (SPORT === "golf") {
       x.fillStyle = P.rough[0]; x.fillRect(0, FIELD_T, W, H - FIELD_T);
@@ -311,7 +337,7 @@ window.B = window.B || {};
       ell(150, 120, 26, 8, P.water[0]); ell(150, 118, 18, 4, P.water[1]);
       ell(236, 64, 12, 5, P.sand[0]); ell(110, 64, 10, 4, P.sand[0]);
       ell(290, 90, 22, 15, P.grass[1]); ell(290, 90, 20, 13, shade(P.grass[0], 0.12));
-      x.fillStyle = "#111"; x.fillRect(292, 92, 2, 1);
+      x.fillStyle = "#111"; x.fillRect(291, 92, 5, 2); x.fillRect(292, 91, 3, 1); x.fillStyle = "#3a3a3a"; x.fillRect(292, 94, 3, 1);
       x.fillStyle = "#d9d9d9"; x.fillRect(16, 86, 6, 4);
       for (const d of [100, 200, 300, 400]) { const px = Math.round(20 + ((540 - d) / 540) * 272); const t = textImg(String(d), P.line, null, 1); x.drawImage(t, px - Math.floor(t.width / 2), 47); }
       sideline(x, W, 140);
@@ -322,7 +348,7 @@ window.B = window.B || {};
   const FB = { X: (yl) => (10 + yl) * 8 };
   const BK = { start: [150, 118], broad: [262, 100], medium: [238, 80], niche: [206, 124], miss: [130, 124], win: [262, 100], lose: [130, 124] };
   const BASES = [[160, 136], [205, 98], [160, 66], [115, 98]]; // home, 1B, 2B, 3B
-  const SOC = [40, 122, 207, 281];
+  const SOC = [170, 210, 246, 284]; // ball positions by zone: midfield, final third, edge, box
   const GX = (left) => Math.round(20 + ((540 - left) / 540) * 272);
 
   function setScene(sport, state, team, themeId) {
@@ -435,7 +461,7 @@ window.B = window.B || {};
     await wait(160);
     if (tier) {
       const gained = s.yl - prev.yl, slow = tier === "niche" ? 2.1 : 1;
-      if (tier === "niche") { banner("BIG PLAY!", "#ff86d4", 1500); shake(500); cheer(2000, "roar"); }
+      if (tier === "niche") { shake(500); cheer(2000, "roar"); }
       p.run = true;
       const ms = (260 + gained * 24) * slow;
       // defenders chase and (on big plays) get left on the turf
@@ -517,22 +543,23 @@ window.B = window.B || {};
     await tween(p, { x: tx, y: ty }, 420, "out");
     p.run = false;
     if (tier) {
-      if (tier === "niche") { banner("FROM DOWNTOWN!", "#ff86d4"); shake(300); }
+      if (tier === "niche") { shake(300); }
       p.hasBall = false; p.sy = 6;
-      await flyBall("basketball", p.x + 4, p.y - 18, 303, 72, tier === "niche" ? 40 : 28, tier === "niche" ? 900 : 650);
+      await flyBall("basketball", p.x + 4, p.y - 18, 303, 88, tier === "niche" ? 40 : 28, tier === "niche" ? 900 : 650);
       p.sy = 0;
       B.sfx.play("swish");
-      burst(303, 76, 10, ["#ffffff", "#e8e8e8"], { speed: 0.8, grav: 0.06, life: 24 });
-      await tween(ball, { y: 96 }, 200, "in");
+      netT = RM ? 0 : 500;
+      burst(303, 94, 10, ["#ffffff", "#e8e8e8"], { speed: 0.8, grav: 0.06, life: 24 });
+      await tween(ball, { y: 104 }, 200, "in");
       pop(r.gain, 296, 60, tierColor(tier));
       cheer(tier === "niche" ? 1800 : 900, tier === "niche" ? "roar" : "cheer");
       ball = null; p.hasBall = true;
       if (s.done === "win") { banner("GAME!", "#ffd84a", 2000); confetti(90); fireworks(3); B.sfx.play("win"); await celebrate(p); }
     } else {
       p.hasBall = false;
-      await flyBall("basketball", p.x + 4, p.y - 18, 303, 70, 30, 700);
+      await flyBall("basketball", p.x + 4, p.y - 18, 303, 86, 30, 700);
       B.sfx.play("clank"); B.sfx.play("aww");
-      await flyBall("basketball", 303, 70, 250, 126, 18, 520);
+      await flyBall("basketball", 303, 86, 250, 126, 18, 520);
       pop("TURNOVER", 250, 100, "#ff7a6b");
       d.run = true; await tween(d, { x: 250, y: 126 }, 300, "out"); d.run = false;
       ball = null; p.hasBall = true;
@@ -594,7 +621,7 @@ window.B = window.B || {};
     const p = me(), d = actors.find((a) => a.role === "def"), k = actors.find((a) => a.role === "keeper");
     if (tier) {
       if (r.goal) {
-        if (tier === "niche") { banner("SCREAMER!", "#ff86d4", 1200); shake(300); }
+        if (tier === "niche") { shake(300); }
         const ex = tier === "niche" ? p.x : 250;
         p.run = true; await tween(p, { x: ex }, tier === "niche" ? 200 : 500, "out"); p.run = false;
         p.hasBall = false; B.sfx.play("kick");
@@ -636,7 +663,7 @@ window.B = window.B || {};
     B.sfx.play("kick");
     if (tier) {
       const x1 = GX(s.left), h = Math.max(8, (x1 - x0) * 0.35);
-      if (tier === "niche") { banner("BOMB!", "#ff86d4", 1100); shake(250); }
+      if (tier === "niche") { shake(250); }
       await flyBall("golfball", x0, 91, s.done === "holed" ? 293 : x1, s.done === "holed" ? 92 : 91, h, 500 + (x1 - x0) * 4, false);
       if (s.done === "holed") {
         ball.vis = false;
@@ -691,7 +718,7 @@ window.B = window.B || {};
 
   /* ---------- Frame loop ---------- */
   let raf = 0, last = 0, idleTimer = 0, clock = 0;
-  const busy = () => tweens.length || parts.length || banners.length || pops.length || shakeT > 0 || crowd.cheer > 0 || crowd.wave >= 0 || Math.abs(cam.x - cam.tx) > 0.5 || actors.some((a) => a.run);
+  const busy = () => netT > 0 || tweens.length || parts.length || banners.length || pops.length || shakeT > 0 || crowd.cheer > 0 || crowd.wave >= 0 || Math.abs(cam.x - cam.tx) > 0.5 || actors.some((a) => a.run);
   function kick(now) {
     if (document.hidden || !g) return;
     if (now) { cancelAnimationFrame(raf); clearTimeout(idleTimer); raf = requestAnimationFrame(frame); return; }
@@ -726,6 +753,7 @@ window.B = window.B || {};
     pops = pops.filter((p) => p.t < 900);
     if (shakeT > 0) shakeT -= dt;
     if (crowd.cheer > 0) crowd.cheer -= dt;
+    if (netT > 0) netT = Math.max(0, netT - dt);
     if (crowd.wave >= 0) { crowd.wave += dt * 0.35; if (crowd.wave > W + 400) crowd.wave = -1; }
     if (cam.follow) cam.tx = clampCam(cam.follow.x - 130);
     cam.x += (cam.tx - cam.x) * Math.min(1, dt / 120);
@@ -741,6 +769,24 @@ window.B = window.B || {};
     if (flip) g.scale(-1, 1);
     g.drawImage(img, -Math.round(w / 2), -Math.round(h / 2));
     g.restore();
+  }
+  // Basketball hoop: pole, backboard, orange rim and a white net that wiggles after a make.
+  // side 1 = right end (where you shoot), -1 = left end.
+  let netT = 0;
+  function drawHoop(side, swish) {
+    const bx = side > 0 ? 309 : 10, rim = side > 0 ? 299 : 13;
+    g.fillStyle = "#2a2a33"; g.fillRect(side > 0 ? 312 : 7, 80, 2, 26);
+    g.fillStyle = "#ffffff"; g.fillRect(bx, 80, 2, 16);
+    g.fillStyle = "#d8d8e0"; g.fillRect(bx + (side > 0 ? 1 : 0), 84, 1, 6);
+    const k = swish > 0 ? swish / 500 : 0;
+    const wig = k ? Math.round(Math.sin(clock / 30) * 2 * k) : 0, len = 7 + Math.round(k * 3);
+    g.fillStyle = "#f4f4f4";
+    for (let i = 0; i < 4; i++) {
+      const top = rim + 1 + i * 2, bot = rim + 2 + i + wig;
+      for (let yy = 0; yy < len; yy++) g.fillRect(Math.round(top + ((bot - top) * yy) / len), 92 + yy, 1, 1);
+    }
+    for (let yy = 94; yy < 92 + len; yy += 3) g.fillRect(rim + 2 + (wig >> 1), yy, 5, 1);
+    g.fillStyle = "#ff6a1a"; g.fillRect(rim, 90, 9, 2); g.fillStyle = "#b8400c"; g.fillRect(rim, 91, 9, 1);
   }
   function draw() {
     const cx = Math.round(cam.x);
@@ -765,7 +811,8 @@ window.B = window.B || {};
       g.fillStyle = "#ff7a1a"; g.fillRect(a, cy - 2, 1, 9); g.fillRect(b, cy - 2, 1, 9); g.fillRect(a - 1, cy - 3, 3, 2); g.fillRect(b - 1, cy - 3, 3, 2);
       g.fillStyle = "#d9d9d9"; for (let px = a + 2; px < b; px += 3) g.fillRect(px, cy + 1 + ((px >> 2) % 2), 2, 1);
     }
-    if (SPORT === "soccer" && ST) { const zx = [0, 80, 165, 250][Math.min(ST.zone, 3)]; g.fillStyle = "rgba(255,216,74,.13)"; g.fillRect(zx + 4, 47, [80, 85, 85, 58][Math.min(ST.zone, 3)], 88); }
+    if (SPORT === "basketball") { drawHoop(1, netT); drawHoop(-1, 0); }
+    if (SPORT === "soccer" && ST) { const z = Math.min(ST.zone, 3), zx = [160, 190, 228, 262][z]; g.fillStyle = "rgba(255,216,74,.13)"; g.fillRect(zx, 47, [30, 38, 34, 50][z], 88); }
     // shadows then actors, back to front
     const list = actors.filter((a) => a.vis).sort((a, b) => a.y - b.y);
     g.fillStyle = "rgba(0,0,0,.25)";
@@ -807,7 +854,32 @@ window.B = window.B || {};
     g.restore();
   }
 
+  // A still 320×144 picture of a sport's stadium with your player, for the landing page.
+  // Builds the scene's background off-screen and puts the live stage back exactly as it was.
+  function snapshot(sport, themeId, team) {
+    const keep = { SPORT, THEME, worldW, bg, crowdB, TEAM };
+    SPORT = sport; THEME = B.themes.list[themeId] || B.themes.current(); if (team) TEAM = { ...TEAM, ...team };
+    worldW = sport === "football" ? 960 : W;
+    buildBG();
+    const ox = sport === "football" ? 640 : 0;   // football: the end zone and goal posts
+    const mk = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); x.imageSmoothingEnabled = false; return [c, x]; };
+    const [still, sx] = mk(), [up, ux] = mk();
+    sx.drawImage(bg, ox, 0, W, H, 0, 0, W, H);
+    ux.drawImage(crowdB, ox, 0, W, WALL, 0, 0, W, WALL);
+    const P = (k, i) => playerPal(k, i);
+    const put = (spr, pal, x, y, flip) => { const im = sprImg(spr, pal); sx.save(); if (flip) { sx.translate(x + im.width, y); sx.scale(-1, 1); sx.drawImage(im, 0, 0); } else sx.drawImage(im, x, y); sx.restore(); };
+    const spots = { football: [[150, 84, "run1"], [206, 86, "stand", 1]], basketball: [[150, 88, "run2"], [182, 84, "stand", 1]], baseball: [[146, 112, "stand"], [156, 78, "stand", 1]], soccer: [[140, 80, "run1"], [196, 78, "stand", 1]], golf: [[60, 100, "stand"]] }[sport] || [];
+    spots.forEach(([x, y, spr, opp], i) => put(spr, opp ? P("opp", i + 1) : P("me"), x, y, !!opp));
+    const ballSpr = { football: "football", basketball: "basketball", baseball: "baseball", soccer: "soccer", golf: "golfball" }[sport];
+    if (sport === "golf") put("flag", {}, 293, 80);
+    if (sport === "basketball") { const keepG = g; g = sx; drawHoop(1, 0); drawHoop(-1, 0); g = keepG; }
+    if (ballSpr) { const bi = sprImg(ballSpr); const [bx, by] = { football: [166, 82], basketball: [164, 86], baseball: [170, 70], soccer: [156, 94], golf: [74, 114] }[sport]; sx.drawImage(bi, bx, by); }
+    ({ SPORT, THEME, worldW, bg, crowdB, TEAM } = keep);
+    return { still, up, wall: WALL };
+  }
+
   B.stage = {
+    snapshot,
     init(canvas) {
       cv = canvas; cv.width = W; cv.height = H;
       g = cv.getContext("2d", { alpha: false });
