@@ -54,6 +54,8 @@
   const setName = (id = set) => (B.data.info(id) || {}).name || "General Knowledge";
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  // "2026-12-10" → "Thu" (the key is already an Eastern date; noon UTC keeps the weekday right)
+  const weekday = (k) => new Date(k + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
   // Link in the share text: the page without any #/route, e.g. https://ewop1118.github.io/Birdi/
   const shareURL = () => location.origin + location.pathname.replace(/index\.html$/, "");
 
@@ -767,8 +769,8 @@
     $("#stBody").innerHTML = `
       <div class="ledboard sttiles">${tiles.map(([l, v]) => `<div class="lb"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("")}</div>
       <div class="px card"><h2 class="h3">Your answers</h2><div class="tierbar">${tierBar}</div>
-        <p class="legend"><span class="t-broad">■ Common ${s.ans.broad}</span> <span class="t-medium">■ Solid ${s.ans.medium}</span> <span class="t-niche">■ Rare ${s.ans.niche}</span> <span class="t-legend">■ Legendary ${s.ans.legend || 0}</span> <span class="t-inc">■ Misses ${s.ans.inc}</span></p></div>
-      <div class="px card"><h2 class="h3">Last 7 days of dailies</h2><ol class="week">${recent.reverse().map(([k, n]) => `<li class="${n ? "on" : ""}"><b>${n || "·"}</b><span>${esc(k.slice(5))}</span></li>`).join("")}</ol><p class="muted">Dailies finished per day (any subject). New dailies at midnight Eastern.</p></div>
+        <p class="legend"><span class="t-broad"><i class="lsw t-bg-broad" aria-hidden="true"></i>Common ${s.ans.broad}</span> <span class="t-medium"><i class="lsw t-bg-medium" aria-hidden="true"></i>Solid ${s.ans.medium}</span> <span class="t-niche"><i class="lsw t-bg-niche" aria-hidden="true"></i>Rare ${s.ans.niche}</span> <span class="t-legend"><i class="lsw t-bg-legend" aria-hidden="true"></i>Legendary ${s.ans.legend || 0}</span> <span class="t-inc"><i class="lsw t-bg-inc" aria-hidden="true"></i>Misses ${s.ans.inc}</span></p></div>
+      <div class="px card"><h2 class="h3">Last 7 days of dailies</h2><ol class="week">${recent.reverse().map(([k, n]) => `<li class="${n ? "on" : ""}" title="${esc(k)}"><b>${n || "·"}</b><span>${weekday(k)}</span><span class="wd">${Number(k.slice(8))}</span></li>`).join("")}</ol><p class="muted">Dailies finished per day (any subject). New dailies at midnight Eastern.</p></div>
       <div class="px card"><h2 class="h3">By sport</h2><div class="tscroll"><table class="stable"><thead><tr><th scope="col">Sport</th><th scope="col">Games</th><th scope="col">Best</th></tr></thead><tbody>${sportRows}</tbody></table></div></div>
       <div class="px card"><h2 class="h3">By subject</h2>${subj.length ? `<div class="tscroll"><table class="stable"><thead><tr><th scope="col">Subject</th><th scope="col">Answers</th><th scope="col">Valid</th><th scope="col">Rare+</th><th scope="col"><span class="sr">Valid rate</span></th></tr></thead><tbody>${subjRows}</tbody></table></div>` : '<p class="muted">No answers yet.</p>'}</div>
       <div class="row center"><a class="btn" href="#/trophies">Trophy case</a><a class="btn" href="#/profile">Team profile</a></div>`;

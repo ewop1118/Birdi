@@ -232,3 +232,9 @@ git checkout main && git merge overnight && git push
 - Change in `js/core/match.js`: when the typo is a neighbouring-letter swap of the best answer, it wins over a wrong answer that's only as close by a dropped or added letter. Typing a known wrong answer exactly (Iran for Iraq) is still always wrong. Rejections fell from 116 to 38, still with 0 wrong matches, and a new test in `match.test.js` covers it.
 - The 38 left are deliberate: misspelled number words (`Seventeenht Amendment`, `Secodn`: numbers must be exact), two answers on the same prompt that are one swap apart (`Carte`/`Craie`, `Manger`/`Gagner`, `Ester`/`Ether`), and 3-letter words (`cos`, `csc`).
 - **Decide:** whether misspelled number words should get typo help. I left the existing "numbers must match exactly" rule alone.
+
+## Step 22: Stats page polish (checked with real game data)
+- Played games on desktop and phone, then looked at Stats and Profile with data (no errors, no sideways scrolling).
+- The 7-day strip labels (`12-04`) wrapped onto two lines on phones; they're now a weekday plus day number ("Thu 10"), with the full date on hover.
+- Legendary's color (`#ffd84a`) was nearly the same yellow as Solid (`#ffe14d`). Legendary is now a gold-and-orange stripe everywhere it's drawn as a bar (the Stats rarity bar, the results drive chart), and the legend uses real color swatches.
+- Performance check with the CPU slowed 4×, like a cheap Chromebook: home ready in 0.8 s, a game starts in 0.3 s, the title screen runs at 60 fps, and there's one 330 ms task while the stadium pictures are drawn at load. Nothing to fix.
