@@ -11,11 +11,17 @@
    "answers": [
     {
      "main": "Point charge",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Point"
+     ]
     },
     {
      "main": "Sphere",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Charged sphere"
+     ]
     },
     {
      "main": "Infinite line of charge",
@@ -27,7 +33,10 @@
     {
      "main": "Infinite plane",
      "aliases": [
-      "plane of charge"
+      "plane of charge",
+      "Infinite sheet",
+      "Sheet of charge",
+      "Plane"
      ],
      "p": 0.13
     },
@@ -40,19 +49,33 @@
     },
     {
      "main": "Spherical shell",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Shell",
+      "Hollow sphere"
+     ]
     },
     {
      "main": "Infinite cylinder",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Cylinder",
+      "Long cylinder"
+     ]
     },
     {
      "main": "Coaxial cable",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Coax"
+     ]
     },
     {
      "main": "Parallel plates",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Parallel plate capacitor"
+     ]
     },
     {
      "main": "Thick spherical shell",
@@ -75,19 +98,31 @@
     },
     {
      "main": "Infinite slab",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Slab"
+     ]
     },
     {
      "main": "Cylindrical shell",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Hollow cylinder"
+     ]
     },
     {
      "main": "Concentric spheres",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Concentric shells"
+     ]
     },
     {
      "main": "Conductor with a cavity",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Hollow conductor"
+     ]
     },
     {
      "main": "Charged sheet with thickness",
@@ -111,11 +146,17 @@
    "answers": [
     {
      "main": "Sphere",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Gaussian sphere"
+     ]
     },
     {
      "main": "Cylinder",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Gaussian cylinder"
+     ]
     },
     {
      "main": "Cube",
@@ -123,7 +164,10 @@
     },
     {
      "main": "Pillbox",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Gaussian pillbox"
+     ]
     },
     {
      "main": "Spherical surface",
@@ -135,7 +179,10 @@
     },
     {
      "main": "Box",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Cuboid"
+     ]
     },
     {
      "main": "Closed surface",
@@ -151,7 +198,10 @@
     },
     {
      "main": "Rectangular box",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Rectangular prism"
+     ]
     },
     {
      "main": "Pillbox spanning a sheet",
@@ -167,7 +217,10 @@
     },
     {
      "main": "Imaginary surface",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Imaginary"
+     ]
     },
     {
      "main": "Surface of symmetry",
@@ -187,19 +240,35 @@
    "answers": [
     {
      "main": "Electric field inside is zero",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "E = 0 inside",
+      "Zero field inside",
+      "No field inside"
+     ]
     },
     {
      "main": "Charge on the surface",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Charge resides on the surface",
+      "Charge on surface"
+     ]
     },
     {
      "main": "Equipotential",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Equipotential surface"
+     ]
     },
     {
      "main": "Field perpendicular to surface",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Field normal to surface",
+      "E perpendicular to surface"
+     ]
     },
     {
      "main": "Excess charge resides on the outer surface",
@@ -211,11 +280,18 @@
     },
     {
      "main": "Charge concentrates at sharp points",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Charge at sharp points",
+      "Sharp points"
+     ]
     },
     {
      "main": "Faraday cage",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Faraday shield"
+     ]
     },
     {
      "main": "Shielding",
@@ -227,7 +303,10 @@
     },
     {
      "main": "Potential constant throughout",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Constant potential"
+     ]
     },
     {
      "main": "Lightning rod",
@@ -235,11 +314,17 @@
     },
     {
      "main": "Grounded conductor",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Grounding"
+     ]
     },
     {
      "main": "Charging by induction",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Induction"
+     ]
     },
     {
      "main": "Corona discharge",
@@ -299,15 +384,25 @@
     },
     {
      "main": "Semicircle of charge",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Semicircle",
+      "Semicircular rod"
+     ]
     },
     {
      "main": "Point on the axis of a ring",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Axis of a ring"
+     ]
     },
     {
      "main": "Point on the axis of a disk",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Axis of a disk"
+     ]
     },
     {
      "main": "Nonuniform rod",
@@ -319,11 +414,17 @@
     },
     {
      "main": "Quarter circle",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Quarter circle of charge"
+     ]
     },
     {
      "main": "Square loop of charge",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Square loop"
+     ]
     },
     {
      "main": "Finite plate",
@@ -347,7 +448,10 @@
     },
     {
      "main": "Superposition of point charges",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Superposition"
+     ]
     }
    ],
    "decoys": [
@@ -363,7 +467,14 @@
    "answers": [
     {
      "main": "dq",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Charge element",
+      "Infinitesimal charge",
+      "lambda dx = dq = λ dx",
+      "sigma dA = dq = σ dA",
+      "rho dV = dq = ρ dV"
+     ]
     },
     {
      "main": "Coulomb's law",
@@ -371,7 +482,11 @@
     },
     {
      "main": "Integrate",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Integration",
+      "Integral"
+     ]
     },
     {
      "main": "Symmetry",
@@ -400,39 +515,69 @@
     },
     {
      "main": "dE = k dq / r squared",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "dE = k dq/r^2",
+      "dE = kdq/r²"
+     ]
     },
     {
      "main": "Components",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Break into components",
+      "x and y components"
+     ]
     },
     {
      "main": "Cancel components by symmetry",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Symmetry cancellation"
+     ]
     },
     {
      "main": "Choose a variable of integration",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Variable of integration"
+     ]
     },
     {
      "main": "Limits of integration",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Bounds",
+      "Limits"
+     ]
     },
     {
      "main": "dq = lambda dx",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "dq = λ dx"
+     ]
     },
     {
      "main": "dq = sigma dA",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "dq = σ dA"
+     ]
     },
     {
      "main": "dq = rho dV",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "dq = ρ dV"
+     ]
     },
     {
      "main": "Trig substitution",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Trigonometric substitution"
+     ]
     },
     {
      "main": "Unit vector r hat",
@@ -440,7 +585,10 @@
     },
     {
      "main": "Superposition principle",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Superposition"
+     ]
     },
     {
      "main": "Express r in terms of x",
@@ -477,7 +625,8 @@
     {
      "main": "Equipotential surface",
      "aliases": [
-      "equipotential"
+      "equipotential",
+      "Equipotential surfaces"
      ],
      "p": 0.048
     },
@@ -487,19 +636,32 @@
     },
     {
      "main": "V = kq/r",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "V = kQ/r",
+      "kq/r"
+     ]
     },
     {
      "main": "Electron volt",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "eV"
+     ]
     },
     {
      "main": "Work per unit charge",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Work per charge"
+     ]
     },
     {
      "main": "E = -dV/dx",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "E = -dV/dx (gradient)"
+     ]
     },
     {
      "main": "Gradient",
@@ -507,7 +669,10 @@
     },
     {
      "main": "Line integral of E",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Integral of E dot dl"
+     ]
     },
     {
      "main": "Potential of a sphere",
@@ -523,11 +688,18 @@
     },
     {
      "main": "Reference point at infinity",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Zero at infinity",
+      "V = 0 at infinity"
+     ]
     },
     {
      "main": "Superposition of potentials",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Superposition"
+     ]
     },
     {
      "main": "Equipotential lines perpendicular to field lines",
@@ -539,7 +711,10 @@
     },
     {
      "main": "Scalar field",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Scalar"
+     ]
     }
    ],
    "decoys": [
@@ -555,11 +730,17 @@
    "answers": [
     {
      "main": "Field points from high to low potential",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "High to low potential"
+     ]
     },
     {
      "main": "E = -dV/dr",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "E = -dV/dr (radial)"
+     ]
     },
     {
      "main": "Gradient",
@@ -571,7 +752,11 @@
     },
     {
      "main": "V = -integral of E dot dl",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "V = -∫E·dl",
+      "Delta V = -integral E dl"
+     ]
     },
     {
      "main": "Equipotentials perpendicular to field",
@@ -583,11 +768,19 @@
     },
     {
      "main": "Uniform field V = Ed",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "V = Ed",
+      "ΔV = Ed",
+      "V=Ed"
+     ]
     },
     {
      "main": "Negative gradient",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "E = -grad V"
+     ]
     },
     {
      "main": "Partial derivatives",
@@ -595,11 +788,17 @@
     },
     {
      "main": "Path independence",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Path independent"
+     ]
     },
     {
      "main": "Conservative field",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Conservative"
+     ]
     },
     {
      "main": "Steeper potential means stronger field",
@@ -646,7 +845,8 @@
     {
      "main": "Plate separation",
      "aliases": [
-      "distance between plates"
+      "distance between plates",
+      "Separation"
      ],
      "p": 0.15
     },
@@ -657,7 +857,8 @@
     {
      "main": "Cylindrical capacitor",
      "aliases": [
-      "coaxial"
+      "coaxial",
+      "Coaxial capacitor"
      ],
      "p": 0.05
     },
@@ -668,13 +869,17 @@
     {
      "main": "Dielectric constant",
      "aliases": [
-      "kappa"
+      "kappa",
+      "Relative permittivity"
      ],
      "p": 0.039
     },
     {
      "main": "Epsilon naught",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Permittivity of free space"
+     ]
     },
     {
      "main": "Partially filled dielectric",
@@ -694,27 +899,45 @@
     },
     {
      "main": "Variable capacitor",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Tuning capacitor"
+     ]
     },
     {
      "main": "Capacitors in series",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Series"
+     ]
     },
     {
      "main": "Capacitors in parallel",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Parallel"
+     ]
     },
     {
      "main": "Fringe fields",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Fringing"
+     ]
     },
     {
      "main": "Polarization of dielectric",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Polarization"
+     ]
     },
     {
      "main": "Dielectric breakdown",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Breakdown"
+     ]
     }
    ],
    "decoys": [
@@ -746,7 +969,11 @@
     },
     {
      "main": "Energy stored",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Stored energy",
+      "Potential energy"
+     ]
     },
     {
      "main": "Dielectric constant",
@@ -754,15 +981,25 @@
     },
     {
      "main": "Capacitance increases by kappa",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Capacitance increases"
+     ]
     },
     {
      "main": "Field inside decreases",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Field decreases",
+      "Electric field decreases"
+     ]
     },
     {
      "main": "Induced surface charge",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Induced charge"
+     ]
     },
     {
      "main": "Polarization",
@@ -770,7 +1007,10 @@
     },
     {
      "main": "Bound charge",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Bound charges"
+     ]
     },
     {
      "main": "Energy density",
@@ -782,11 +1022,17 @@
     },
     {
      "main": "Voltage drops if isolated",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Voltage decreases"
+     ]
     },
     {
      "main": "Charge increases if connected to a battery",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Charge increases"
+     ]
     },
     {
      "main": "Permittivity",
@@ -794,7 +1040,11 @@
     },
     {
      "main": "Electric displacement",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "D field",
+      "Displacement field"
+     ]
     }
    ],
    "decoys": [
@@ -810,15 +1060,29 @@
    "answers": [
     {
      "main": "One half CV squared",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "1/2 CV^2",
+      "U = 1/2 CV^2",
+      "Half CV squared",
+      "1/2 C V squared"
+     ]
     },
     {
      "main": "One half QV",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "1/2 QV",
+      "U = 1/2 QV"
+     ]
     },
     {
      "main": "Q squared over 2C",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Q^2/2C",
+      "Q^2/(2C)"
+     ]
     },
     {
      "main": "Energy density",
@@ -834,7 +1098,10 @@
     },
     {
      "main": "Integral of V dq",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "∫V dq"
+     ]
     },
     {
      "main": "Energy of a charged sphere",
@@ -846,7 +1113,10 @@
     },
     {
      "main": "Energy of a system of point charges",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Potential energy of point charges"
+     ]
     },
     {
      "main": "Energy in a dielectric",
@@ -862,7 +1132,10 @@
     },
     {
      "main": "Electrostatic potential energy",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Electric potential energy"
+     ]
     },
     {
      "main": "Field energy",
@@ -894,7 +1167,10 @@
     },
     {
      "main": "Ohm's law",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "V = IR"
+     ]
     },
     {
      "main": "Ampere",
@@ -909,11 +1185,17 @@
     },
     {
      "main": "Resistivity",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Rho"
+     ]
     },
     {
      "main": "Conductivity",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Sigma"
+     ]
     },
     {
      "main": "Current density",
@@ -921,7 +1203,10 @@
     },
     {
      "main": "Drift velocity",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Drift speed"
+     ]
     },
     {
      "main": "Ohm",
@@ -929,23 +1214,40 @@
     },
     {
      "main": "R = rho L / A",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "R = ρL/A",
+      "R = rhoL/A"
+     ]
     },
     {
      "main": "J = sigma E",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "J = σE"
+     ]
     },
     {
      "main": "Charge carrier density",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Carrier density"
+     ]
     },
     {
      "main": "Temperature coefficient of resistivity",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Temperature coefficient",
+      "Alpha"
+     ]
     },
     {
      "main": "Superconductor",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Superconductivity"
+     ]
     },
     {
      "main": "Semiconductor",
@@ -953,7 +1255,10 @@
     },
     {
      "main": "Nonohmic device",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Non-ohmic"
+     ]
     },
     {
      "main": "Resistance of a cone",
@@ -965,11 +1270,17 @@
     },
     {
      "main": "Mean free time",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Collision time"
+     ]
     },
     {
      "main": "I = dQ/dt",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "I = dq/dt"
+     ]
     },
     {
      "main": "Cross-sectional area",
@@ -993,19 +1304,35 @@
     },
     {
      "main": "Kirchhoff's loop rule",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Loop rule",
+      "KVL",
+      "Kirchhoff's voltage law"
+     ]
     },
     {
      "main": "Kirchhoff's junction rule",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Junction rule",
+      "KCL",
+      "Kirchhoff's current law"
+     ]
     },
     {
      "main": "Series",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Series circuit"
+     ]
     },
     {
      "main": "Parallel",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Parallel circuit"
+     ]
     },
     {
      "main": "Equivalent resistance",
@@ -1037,7 +1364,10 @@
     },
     {
      "main": "EMF",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Electromotive force"
+     ]
     },
     {
      "main": "Superposition",
@@ -1045,11 +1375,18 @@
     },
     {
      "main": "Thevenin equivalent",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Thévenin",
+      "Thevenin's theorem"
+     ]
     },
     {
      "main": "Wheatstone bridge",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Wheatstone"
+     ]
     },
     {
      "main": "Ideal ammeter",
@@ -1061,15 +1398,26 @@
     },
     {
      "main": "Mesh analysis",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Mesh current method"
+     ]
     },
     {
      "main": "Nodal analysis",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Node voltage method"
+     ]
     },
     {
      "main": "Power P = I squared R",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "P = I^2 R",
+      "P = I²R",
+      "P=I^2R"
+     ]
     },
     {
      "main": "Short circuit",
@@ -1109,23 +1457,42 @@
     },
     {
      "main": "Tau = RC",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "τ = RC",
+      "tau equals RC",
+      "Time constant RC"
+     ]
     },
     {
      "main": "Capacitor acts like a wire at first",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Short circuit at first",
+      "Acts like a wire"
+     ]
     },
     {
      "main": "Capacitor acts like an open circuit eventually",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Open circuit eventually",
+      "Acts like an open circuit"
+     ]
     },
     {
      "main": "63 percent",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "0.63"
+     ]
     },
     {
      "main": "Current decays",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Current decays exponentially"
+     ]
     },
     {
      "main": "Q(t) = C emf (1 - e^(-t/RC))",
@@ -1141,11 +1508,18 @@
     },
     {
      "main": "Half-life ln 2 times RC",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Half life",
+      "0.693 RC"
+     ]
     },
     {
      "main": "37 percent",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "0.37"
+     ]
     },
     {
      "main": "Energy dissipated in resistor",
@@ -1165,7 +1539,10 @@
     },
     {
      "main": "Initial current emf over R",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Initial current"
+     ]
     }
    ],
    "decoys": [
@@ -1181,15 +1558,24 @@
    "answers": [
     {
      "main": "Magnet",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Permanent magnet"
+     ]
     },
     {
      "main": "Current",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Electric current"
+     ]
     },
     {
      "main": "Wire",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Current-carrying wire"
+     ]
     },
     {
      "main": "Electromagnet",
@@ -1197,11 +1583,17 @@
     },
     {
      "main": "Earth",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Earth's magnetic field"
+     ]
     },
     {
      "main": "Moving charge",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Moving charges"
+     ]
     },
     {
      "main": "Solenoid",
@@ -1209,7 +1601,10 @@
     },
     {
      "main": "Current loop",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Loop of current"
+     ]
     },
     {
      "main": "Toroid",
@@ -1221,7 +1616,10 @@
     },
     {
      "main": "Electron spin",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Spin"
+     ]
     },
     {
      "main": "Magnetic dipole",
@@ -1229,7 +1627,10 @@
     },
     {
      "main": "Changing electric field",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Changing E field"
+     ]
     },
     {
      "main": "Displacement current",
@@ -1257,11 +1658,17 @@
     },
     {
      "main": "Helmholtz coil",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Helmholtz coils"
+     ]
     },
     {
      "main": "Long straight wire",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Straight wire"
+     ]
     }
    ],
    "decoys": [
@@ -1277,15 +1684,26 @@
    "answers": [
     {
      "main": "F = qv cross B",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "F = qv × B",
+      "F = qvB",
+      "F=qvB"
+     ]
     },
     {
      "main": "Right-hand rule",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "RHR"
+     ]
     },
     {
      "main": "Perpendicular to velocity",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Perpendicular"
+     ]
     },
     {
      "main": "Circular motion",
@@ -1293,15 +1711,28 @@
     },
     {
      "main": "F = IL cross B",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "F = IL × B",
+      "F = ILB",
+      "F=ILB"
+     ]
     },
     {
      "main": "No work done",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Does no work",
+      "No work"
+     ]
     },
     {
      "main": "Radius r = mv / qB",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "r = mv/qB",
+      "r = mv/(qB)"
+     ]
     },
     {
      "main": "Cyclotron",
@@ -1309,11 +1740,18 @@
     },
     {
      "main": "Helix",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Helical motion",
+      "Helical path"
+     ]
     },
     {
      "main": "Cyclotron frequency",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "ω = qB/m"
+     ]
     },
     {
      "main": "Velocity selector",
@@ -1329,19 +1767,31 @@
     },
     {
      "main": "Lorentz force",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Lorentz force law"
+     ]
     },
     {
      "main": "Force between parallel wires",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Parallel wires"
+     ]
     },
     {
      "main": "Torque on a current loop",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Torque on a loop"
+     ]
     },
     {
      "main": "Magnetic dipole moment",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Magnetic moment"
+     ]
     },
     {
      "main": "Wires with parallel currents attract",
@@ -1383,7 +1833,10 @@
     },
     {
      "main": "MRI",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Magnetic resonance imaging"
+     ]
     },
     {
      "main": "Compass",
@@ -1399,15 +1852,25 @@
     },
     {
      "main": "Galvanometer",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Galvanometers"
+     ]
     },
     {
      "main": "Particle accelerator",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Accelerator",
+      "Synchrotron"
+     ]
     },
     {
      "main": "Hall probe",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Hall effect probe"
+     ]
     },
     {
      "main": "Velocity selector",
@@ -1419,11 +1882,18 @@
     },
     {
      "main": "Maglev train",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Maglev"
+     ]
     },
     {
      "main": "Cathode ray tube",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "CRT",
+      "Old TV"
+     ]
     },
     {
      "main": "Ammeter coil",
@@ -1435,7 +1905,10 @@
     },
     {
      "main": "Hard drive read head",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Hard drive"
+     ]
     },
     {
      "main": "Tokamak",
@@ -1460,14 +1933,16 @@
     {
      "main": "Straight wire",
      "aliases": [
-      "finite wire"
+      "finite wire",
+      "Wire segment"
      ],
      "p": 0.2
     },
     {
      "main": "Circular loop",
      "aliases": [
-      "current loop"
+      "current loop",
+      "Loop"
      ],
      "p": 0.17
     },
@@ -1484,11 +1959,17 @@
     },
     {
      "main": "Point on the axis of a loop",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Axis of a loop"
+     ]
     },
     {
      "main": "Semicircular wire",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Semicircle"
+     ]
     },
     {
      "main": "Square loop",
@@ -1500,7 +1981,10 @@
     },
     {
      "main": "Helmholtz coils",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Helmholtz coil"
+     ]
     },
     {
      "main": "Field at the center of an arc",
@@ -1524,7 +2008,10 @@
     },
     {
      "main": "Moving point charge",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Moving charge"
+     ]
     },
     {
      "main": "Dipole field far away",
@@ -1553,7 +2040,8 @@
     {
      "main": "Long straight wire",
      "aliases": [
-      "infinite wire"
+      "infinite wire",
+      "Straight wire"
      ],
      "p": 0.24
     },
@@ -1563,11 +2051,17 @@
     },
     {
      "main": "Toroid",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Torus"
+     ]
     },
     {
      "main": "Coaxial cable",
-     "p": 0.059
+     "p": 0.059,
+     "aliases": [
+      "Coax"
+     ]
     },
     {
      "main": "Thick wire",
@@ -1578,11 +2072,17 @@
     },
     {
      "main": "Infinite sheet of current",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Current sheet"
+     ]
     },
     {
      "main": "Hollow cylinder",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Cylindrical shell"
+     ]
     },
     {
      "main": "Nonuniform current density in a wire",
@@ -1606,7 +2106,10 @@
     },
     {
      "main": "Amperian loop",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Amperian path"
+     ]
     },
     {
      "main": "Ideal solenoid",
@@ -1646,7 +2149,10 @@
     },
     {
      "main": "Mu naught",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Mu zero"
+     ]
     },
     {
      "main": "Amperian loop",
@@ -1654,11 +2160,18 @@
     },
     {
      "main": "Enclosed current",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "I enclosed",
+      "I_enc"
+     ]
     },
     {
      "main": "Line integral of B",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "∮B·dl"
+     ]
     },
     {
      "main": "Right-hand rule",
@@ -1690,15 +2203,26 @@
     },
     {
      "main": "n turns per length",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Turns per length"
+     ]
     },
     {
      "main": "B = mu0 n I",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "B = μ0nI",
+      "B = μ0 n I"
+     ]
     },
     {
      "main": "B = mu0 I / 2 pi r",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "B = μ0I/2πr",
+      "B = μ0 I/(2πr)"
+     ]
     },
     {
      "main": "Closed path",
@@ -1706,7 +2230,10 @@
     },
     {
      "main": "Magnetic constant",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Permeability of free space"
+     ]
     },
     {
      "main": "Tesla",
@@ -1726,35 +2253,60 @@
    "answers": [
     {
      "main": "Move a magnet",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Moving a magnet"
+     ]
     },
     {
      "main": "Move a coil",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Moving a coil"
+     ]
     },
     {
      "main": "Change the magnetic field",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Changing magnetic field"
+     ]
     },
     {
      "main": "Rotate a loop",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Rotating a coil",
+      "Rotating loop"
+     ]
     },
     {
      "main": "Change the area of a loop",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Changing area"
+     ]
     },
     {
      "main": "Change the angle",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Changing the angle"
+     ]
     },
     {
      "main": "Moving rod on rails",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Rod on rails"
+     ]
     },
     {
      "main": "Changing current in a nearby coil",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Changing current"
+     ]
     },
     {
      "main": "Generator",
@@ -1774,11 +2326,17 @@
     },
     {
      "main": "Eddy currents",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Eddy current"
+     ]
     },
     {
      "main": "Changing flux",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Changing magnetic flux"
+     ]
     },
     {
      "main": "Transformer",
@@ -1802,7 +2360,10 @@
     },
     {
      "main": "Time-varying B field",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Time varying magnetic field"
+     ]
     }
    ],
    "decoys": [
@@ -1818,11 +2379,18 @@
    "answers": [
     {
      "main": "Magnetic flux",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Phi",
+      "Flux"
+     ]
     },
     {
      "main": "Induced EMF",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Induced voltage"
+     ]
     },
     {
      "main": "Faraday's law",
@@ -1842,15 +2410,26 @@
     },
     {
      "main": "Rate of change of flux",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "dPhi/dt"
+     ]
     },
     {
      "main": "Motional EMF = BLv",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "EMF = BLv",
+      "ε = BLv",
+      "BLv"
+     ]
     },
     {
      "main": "Opposes the change",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Opposes change in flux"
+     ]
     },
     {
      "main": "Coil with N turns",
@@ -1858,7 +2437,10 @@
     },
     {
      "main": "EMF = -d(Phi)/dt",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "EMF = -N dΦ/dt"
+     ]
     },
     {
      "main": "Induced electric field",
@@ -1870,15 +2452,24 @@
     },
     {
      "main": "Eddy current braking",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Eddy current brakes"
+     ]
     },
     {
      "main": "Magnetic damping",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Eddy current damping"
+     ]
     },
     {
      "main": "Back EMF",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Counter EMF"
+     ]
     },
     {
      "main": "Flux linkage",
@@ -1894,7 +2485,10 @@
     },
     {
      "main": "Magnet falling through a copper tube",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Magnet in a copper tube"
+     ]
     },
     {
      "main": "Conservation of energy",
@@ -1922,15 +2516,24 @@
     },
     {
      "main": "Induction cooktop",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Induction stove"
+     ]
     },
     {
      "main": "Wireless charger",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Wireless charging"
+     ]
     },
     {
      "main": "Electric guitar pickup",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Guitar pickup"
+     ]
     },
     {
      "main": "Metal detector",
@@ -1938,11 +2541,17 @@
     },
     {
      "main": "Eddy current brakes",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Eddy current braking"
+     ]
     },
     {
      "main": "Credit card chip reader",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Card reader"
+     ]
     },
     {
      "main": "Microphone",
@@ -1950,7 +2559,10 @@
     },
     {
      "main": "Magnetic levitation",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Maglev"
+     ]
     },
     {
      "main": "Induction furnace",
@@ -1969,11 +2581,17 @@
     },
     {
      "main": "Shake flashlight",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Shake light"
+     ]
     },
     {
      "main": "Traffic loop detector",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Induction loop"
+     ]
     },
     {
      "main": "Regenerative braking",
@@ -1985,7 +2603,10 @@
     },
     {
      "main": "Tape player head",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Tape head"
+     ]
     },
     {
      "main": "Alternator",
@@ -2017,7 +2638,10 @@
     },
     {
      "main": "Henry",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Henries"
+     ]
     },
     {
      "main": "Self-inductance",
@@ -2025,15 +2649,25 @@
     },
     {
      "main": "Mutual inductance",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Mutual"
+     ]
     },
     {
      "main": "EMF = -L dI/dt",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "EMF = -L di/dt",
+      "ε = -L dI/dt"
+     ]
     },
     {
      "main": "Back EMF",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Counter EMF"
+     ]
     },
     {
      "main": "Solenoid inductance",
@@ -2041,15 +2675,26 @@
     },
     {
      "main": "Energy in an inductor",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Inductor energy"
+     ]
     },
     {
      "main": "L = N Phi / I",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "L = NΦ/I"
+     ]
     },
     {
      "main": "One half L I squared",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "1/2 LI^2",
+      "U = 1/2 LI^2",
+      "U = 1/2 L I^2"
+     ]
     },
     {
      "main": "Magnetic energy density",
@@ -2057,7 +2702,11 @@
     },
     {
      "main": "u = B squared over 2 mu0",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "u = B^2/2μ0",
+      "u = B²/(2μ0)"
+     ]
     },
     {
      "main": "Inductance of a toroid",
@@ -2065,7 +2714,10 @@
     },
     {
      "main": "Coupled coils",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Coupling"
+     ]
     },
     {
      "main": "Inductor resists change in current",
@@ -2101,7 +2753,10 @@
     },
     {
      "main": "L over R",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "L/R"
+     ]
     },
     {
      "main": "Exponential",
@@ -2113,19 +2768,32 @@
     },
     {
      "main": "Inductor acts like an open circuit at first",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Open circuit at first"
+     ]
     },
     {
      "main": "Inductor acts like a wire eventually",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Acts like a wire eventually",
+      "Short circuit eventually"
+     ]
     },
     {
      "main": "Current decays when disconnected",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Current decays"
+     ]
     },
     {
      "main": "Back EMF",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Counter EMF"
+     ]
     },
     {
      "main": "I(t) = (emf/R)(1 - e^(-Rt/L))",
@@ -2137,7 +2805,10 @@
     },
     {
      "main": "Spark when switch opens",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Spark"
+     ]
     },
     {
      "main": "Differential equation",
@@ -2145,11 +2816,17 @@
     },
     {
      "main": "63 percent",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "63%"
+     ]
     },
     {
      "main": "Steady-state current",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Steady state"
+     ]
     },
     {
      "main": "Voltage across inductor decays",
@@ -2185,11 +2862,19 @@
     },
     {
      "main": "Energy sloshes",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Energy oscillates"
+     ]
     },
     {
      "main": "omega = 1 / sqrt(LC)",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "ω = 1/√(LC)",
+      "ω = 1/sqrt(LC)",
+      "w = 1/sqrt(LC)"
+     ]
     },
     {
      "main": "Charge oscillates sinusoidally",
@@ -2201,7 +2886,11 @@
     },
     {
      "main": "Analog to a mass on a spring",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Mass on a spring",
+      "Spring analogy"
+     ]
     },
     {
      "main": "Q(t) = Q max cos(omega t)",
@@ -2213,27 +2902,47 @@
     },
     {
      "main": "Total energy constant",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Energy conserved"
+     ]
     },
     {
      "main": "Differential equation like SHM",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "SHM"
+     ]
     },
     {
      "main": "LRC damping",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "RLC damping",
+      "Damping"
+     ]
     },
     {
      "main": "Tuning circuit",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Tuner"
+     ]
     },
     {
      "main": "Radio receiver",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Radio"
+     ]
     },
     {
      "main": "Period 2 pi sqrt(LC)",
-     "p": 0.00094
+     "p": 0.00094,
+     "aliases": [
+      "T = 2π√(LC)",
+      "T = 2pi sqrt(LC)"
+     ]
     },
     {
      "main": "Phase difference between Q and I",
@@ -2268,11 +2977,17 @@
     },
     {
      "main": "Gauss's law for magnetism",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Gauss's law for magnetic fields"
+     ]
     },
     {
      "main": "Ampère-Maxwell law",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Maxwell-Ampere law"
+     ]
     },
     {
      "main": "Displacement current",
@@ -2288,7 +3003,10 @@
     },
     {
      "main": "No magnetic monopoles",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "No monopoles"
+     ]
     },
     {
      "main": "Divergence",
@@ -2312,7 +3030,10 @@
     },
     {
      "main": "Electromagnetic waves",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "EM waves"
+     ]
     },
     {
      "main": "Integral form",
@@ -2344,7 +3065,10 @@
    "answers": [
     {
      "main": "Volt",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Volts"
+     ]
     },
     {
      "main": "Ampere",
@@ -2355,31 +3079,52 @@
     },
     {
      "main": "Ohm",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Ohms"
+     ]
     },
     {
      "main": "Coulomb",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Coulombs"
+     ]
     },
     {
      "main": "Watt",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Watts"
+     ]
     },
     {
      "main": "Farad",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Farads"
+     ]
     },
     {
      "main": "Henry",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Henries"
+     ]
     },
     {
      "main": "Tesla",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Teslas"
+     ]
     },
     {
      "main": "Weber",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Webers"
+     ]
     },
     {
      "main": "Siemens",
@@ -2391,15 +3136,24 @@
     },
     {
      "main": "Electron volt",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "eV"
+     ]
     },
     {
      "main": "Volts per meter",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "V/m"
+     ]
     },
     {
      "main": "Newtons per coulomb",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "N/C"
+     ]
     },
     {
      "main": "Coulombs per square meter",
@@ -2411,15 +3165,25 @@
     },
     {
      "main": "Ampere-hour",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Amp hour",
+      "Ah"
+     ]
     },
     {
      "main": "Joules per coulomb",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "J/C"
+     ]
     },
     {
      "main": "Webers per square meter",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Wb/m²"
+     ]
     },
     {
      "main": "Henrys per meter",
@@ -2483,15 +3247,26 @@
     },
     {
      "main": "Electron mass",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Mass of electron",
+      "9.11 x 10^-31"
+     ]
     },
     {
      "main": "Proton mass",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Mass of proton",
+      "1.67 x 10^-27"
+     ]
     },
     {
      "main": "8.85 x 10^-12",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "8.85e-12"
+     ]
     },
     {
      "main": "4 pi x 10^-7",
@@ -2499,15 +3274,26 @@
     },
     {
      "main": "9 x 10^9",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "8.99 x 10^9",
+      "9e9"
+     ]
     },
     {
      "main": "1.6 x 10^-19",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "1.6e-19",
+      "1.602 x 10^-19"
+     ]
     },
     {
      "main": "Faraday constant",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Faraday's constant"
+     ]
     },
     {
      "main": "Bohr magneton",
@@ -2515,7 +3301,10 @@
     },
     {
      "main": "Fine-structure constant",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Alpha"
+     ]
     },
     {
      "main": "Impedance of free space",
@@ -2523,7 +3312,10 @@
     },
     {
      "main": "Electron charge-to-mass ratio",
-     "p": 0.00096
+     "p": 0.00096,
+     "aliases": [
+      "Charge to mass ratio"
+     ]
     }
    ],
    "decoys": [
@@ -2539,35 +3331,61 @@
    "answers": [
     {
      "main": "Two opposite charges",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Equal and opposite charges"
+     ]
     },
     {
      "main": "Dipole moment",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Electric dipole moment"
+     ]
     },
     {
      "main": "Torque in a field",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Torque"
+     ]
     },
     {
      "main": "Water molecule",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Water"
+     ]
     },
     {
      "main": "p = qd",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "p = q d"
+     ]
     },
     {
      "main": "Torque = p cross E",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "τ = p × E",
+      "torque = pE sin theta"
+     ]
     },
     {
      "main": "Potential energy U = -p dot E",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "U = -p·E",
+      "U = -pE cos theta"
+     ]
     },
     {
      "main": "Field falls off as 1/r cubed",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "1/r^3"
+     ]
     },
     {
      "main": "Stable alignment with the field",
@@ -2575,7 +3393,10 @@
     },
     {
      "main": "Net force zero in a uniform field",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "No net force in uniform field"
+     ]
     },
     {
      "main": "Net force in a nonuniform field",
@@ -2583,7 +3404,10 @@
     },
     {
      "main": "Dipole potential falls as 1/r squared",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "1/r^2"
+     ]
     },
     {
      "main": "Polarization",
@@ -2607,7 +3431,10 @@
     },
     {
      "main": "Polar molecule",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Polar molecules"
+     ]
     }
    ],
    "decoys": [
@@ -2631,27 +3458,47 @@
     },
     {
      "main": "North and south poles",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Poles"
+     ]
     },
     {
      "main": "Magnetic moment",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Magnetic dipole moment"
+     ]
     },
     {
      "main": "mu = I A",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "μ = IA",
+      "mu = IA"
+     ]
     },
     {
      "main": "Torque = mu cross B",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "τ = μ × B",
+      "torque = μB sin theta"
+     ]
     },
     {
      "main": "Potential energy U = -mu dot B",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "U = -μ·B"
+     ]
     },
     {
      "main": "Aligns with the field",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Alignment"
+     ]
     },
     {
      "main": "Gyromagnetic ratio",
@@ -2659,7 +3506,10 @@
     },
     {
      "main": "Electron spin magnetic moment",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Spin magnetic moment"
+     ]
     },
     {
      "main": "Field falls off as 1/r cubed",
@@ -2675,7 +3525,10 @@
     },
     {
      "main": "Precession in a field",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Precession"
+     ]
     },
     {
      "main": "No net force in a uniform field",
@@ -2707,7 +3560,10 @@
    "answers": [
     {
      "main": "Ferromagnetic",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Ferromagnetism"
+     ]
     },
     {
      "main": "Permanent magnet",
@@ -2726,11 +3582,17 @@
     },
     {
      "main": "Paramagnetic",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Paramagnetism"
+     ]
     },
     {
      "main": "Diamagnetic",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Diamagnetism"
+     ]
     },
     {
      "main": "Electromagnet",
@@ -2738,7 +3600,10 @@
     },
     {
      "main": "Curie temperature",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Curie point"
+     ]
     },
     {
      "main": "Magnetization",
@@ -2750,15 +3615,25 @@
     },
     {
      "main": "Superconductor",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Superconductivity",
+      "Meissner effect"
+     ]
     },
     {
      "main": "Antiferromagnetic",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Antiferromagnetism"
+     ]
     },
     {
      "main": "Ferrimagnetic",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Ferrimagnetism"
+     ]
     },
     {
      "main": "Relative permeability",
@@ -2766,11 +3641,17 @@
     },
     {
      "main": "Magnetic susceptibility",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Susceptibility"
+     ]
     },
     {
      "main": "Remanence",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Remanent magnetization"
+     ]
     },
     {
      "main": "Coercivity",
@@ -2778,11 +3659,18 @@
     },
     {
      "main": "Soft iron core",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Iron core"
+     ]
     },
     {
      "main": "Neodymium magnet",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Neodymium",
+      "NdFeB magnet"
+     ]
     },
     {
      "main": "Ferrite",
@@ -2806,7 +3694,10 @@
    "answers": [
     {
      "main": "Two point charges",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Two charges"
+     ]
     },
     {
      "main": "Dipole",
@@ -2814,11 +3705,17 @@
     },
     {
      "main": "Square of charges",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Square"
+     ]
     },
     {
      "main": "Triangle of charges",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Triangle"
+     ]
     },
     {
      "main": "Field at the midpoint",
@@ -2826,7 +3723,12 @@
     },
     {
      "main": "Null point where E = 0",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "Null point",
+      "Zero field point",
+      "Where E = 0"
+     ]
     },
     {
      "main": "Ring plus point charge",
@@ -2862,7 +3764,10 @@
     },
     {
      "main": "Work to assemble charges",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Assembly energy"
+     ]
     },
     {
      "main": "Rod plus point charge",
@@ -2870,11 +3775,17 @@
     },
     {
      "main": "Image charge method",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Method of images"
+     ]
     },
     {
      "main": "Quadrupole",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Electric quadrupole"
+     ]
     }
    ],
    "decoys": [
@@ -2890,7 +3801,10 @@
    "answers": [
     {
      "main": "Electric field",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "E field"
+     ]
     },
     {
      "main": "Net force on a charge",
@@ -2898,7 +3812,10 @@
     },
     {
      "main": "Enclosed charge",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Charge enclosed"
+     ]
     },
     {
      "main": "Electric flux through a Gaussian surface inside",
@@ -2910,7 +3827,10 @@
     },
     {
      "main": "Field from the shell",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Shell field"
+     ]
     },
     {
      "main": "Rate of change of potential",
@@ -2926,11 +3846,17 @@
     },
     {
      "main": "Work to move a charge inside",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Work"
+     ]
     },
     {
      "main": "Force on a test charge",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Force"
+     ]
     },
     {
      "main": "Field lines inside",
@@ -2974,7 +3900,10 @@
     },
     {
      "main": "Potential difference",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Potential"
+     ]
     },
     {
      "main": "Capacitance",
@@ -2982,7 +3911,10 @@
     },
     {
      "main": "EMF",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Electromotive force"
+     ]
     },
     {
      "main": "Frequency",
@@ -3018,7 +3950,10 @@
     },
     {
      "main": "RMS voltage",
-     "p": 0.00094
+     "p": 0.00094,
+     "aliases": [
+      "Vrms"
+     ]
     },
     {
      "main": "Phase angle",
@@ -3070,7 +4005,10 @@
     },
     {
      "main": "Power supply",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "DC power supply"
+     ]
     },
     {
      "main": "Galvanometer",
@@ -3086,7 +4024,10 @@
     },
     {
      "main": "Function generator",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Signal generator"
+     ]
     },
     {
      "main": "Hall probe",
@@ -3094,7 +4035,10 @@
     },
     {
      "main": "Van de Graaff generator",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Van de Graaff"
+     ]
     },
     {
      "main": "Electroscope",
@@ -3102,11 +4046,17 @@
     },
     {
      "main": "Faraday ice pail",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Ice pail"
+     ]
     },
     {
      "main": "Coil and magnet",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Coil"
+     ]
     },
     {
      "main": "Current balance",
@@ -3126,11 +4076,17 @@
     },
     {
      "main": "Conductive paper",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Conducting paper"
+     ]
     },
     {
      "main": "Electric field mapping kit",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Field mapping"
+     ]
     }
    ],
    "decoys": [
@@ -3182,7 +4138,8 @@
     {
      "main": "Charles-Augustin de Coulomb",
      "aliases": [
-      "Coulomb"
+      "Coulomb",
+      "Charles Coulomb"
      ],
      "p": 0.042
     },
@@ -3210,7 +4167,9 @@
     {
      "main": "Hans Christian Ørsted",
      "aliases": [
-      "Oersted"
+      "Oersted",
+      "Hans Christian Oersted",
+      "Ørsted"
      ],
      "p": 0.027
     },
@@ -3224,7 +4183,8 @@
     {
      "main": "Heinrich Lenz",
      "aliases": [
-      "Lenz"
+      "Lenz",
+      "Emil Lenz"
      ],
      "p": 0.0018
     },
@@ -3347,7 +4307,10 @@
     },
     {
      "main": "Kirchhoff's rules",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Kirchhoff's laws"
+     ]
     },
     {
      "main": "Maxwell's equations",
@@ -3355,7 +4318,10 @@
     },
     {
      "main": "Lorentz force law",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Lorentz force"
+     ]
     },
     {
      "main": "Ampère-Maxwell law",
@@ -3363,7 +4329,11 @@
     },
     {
      "main": "Joule's law of heating",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Joule's law",
+      "Joule heating"
+     ]
     },
     {
      "main": "Hall effect",
@@ -3371,7 +4341,10 @@
     },
     {
      "main": "Fleming's left-hand rule",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Fleming's rule"
+     ]
     },
     {
      "main": "Thevenin's theorem",
@@ -3395,7 +4368,10 @@
     },
     {
      "main": "Faraday's law of electrolysis",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Faraday's laws of electrolysis"
+     ]
     }
    ],
    "decoys": [
@@ -3411,7 +4387,10 @@
    "answers": [
     {
      "main": "Speed of light",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "3 x 10^8 m/s"
+     ]
     },
     {
      "main": "Transverse",
@@ -3427,15 +4406,24 @@
     },
     {
      "main": "E and B perpendicular",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "E perpendicular to B"
+     ]
     },
     {
      "main": "Travels in a vacuum",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "No medium needed"
+     ]
     },
     {
      "main": "c = 1 / sqrt(mu0 epsilon0)",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "c = 1/√(μ0ε0)"
+     ]
     },
     {
      "main": "Polarization",
@@ -3447,7 +4435,10 @@
     },
     {
      "main": "E = cB",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "E/B = c"
+     ]
     },
     {
      "main": "Poynting vector",
@@ -3467,11 +4458,17 @@
     },
     {
      "main": "In phase E and B",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "E and B in phase"
+     ]
     },
     {
      "main": "Produced by accelerating charges",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Accelerating charges"
+     ]
     },
     {
      "main": "Electromagnetic spectrum",
@@ -3499,7 +4496,10 @@
    "answers": [
     {
      "main": "Electric potential",
-     "p": 0.26
+     "p": 0.26,
+     "aliases": [
+      "Potential"
+     ]
     },
     {
      "main": "Voltage",
@@ -3511,7 +4511,10 @@
     },
     {
      "main": "No work moving along it",
-     "p": 0.062
+     "p": 0.062,
+     "aliases": [
+      "No work"
+     ]
     },
     {
      "main": "Potential difference zero along it",
@@ -3535,7 +4538,10 @@
     },
     {
      "main": "Isopotential line",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Equipotential line"
+     ]
     },
     {
      "main": "Gradient is normal to the surface",
@@ -3559,7 +4565,10 @@
    "answers": [
     {
      "main": "Charged particle circling in a field",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Circular motion"
+     ]
     },
     {
      "main": "Cyclotron",
@@ -3571,11 +4580,18 @@
     },
     {
      "main": "Aurora",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Northern lights",
+      "Aurora borealis"
+     ]
     },
     {
      "main": "Helical motion",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Helix"
+     ]
     },
     {
      "main": "Mass spectrometer",
@@ -3591,11 +4607,17 @@
     },
     {
      "main": "Van Allen belts",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Van Allen radiation belts"
+     ]
     },
     {
      "main": "Particle trapped in a magnetic bottle",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Magnetic bottle"
+     ]
     },
     {
      "main": "Cosmic rays deflected by Earth",
@@ -3607,7 +4629,10 @@
     },
     {
      "main": "Electron beam in a CRT",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "CRT"
+     ]
     },
     {
      "main": "Synchrotron",
@@ -3623,7 +4648,10 @@
     },
     {
      "main": "Kinetic energy constant",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Constant kinetic energy"
+     ]
     }
    ],
    "decoys": [
@@ -3659,7 +4687,10 @@
     },
     {
      "main": "Normal E jumps by sigma over epsilon naught",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Normal E discontinuous"
+     ]
     },
     {
      "main": "Tangential E is continuous",
@@ -3667,7 +4698,10 @@
     },
     {
      "main": "Displacement field D",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "D field"
+     ]
     },
     {
      "main": "Boundary conditions",
@@ -3679,7 +4713,10 @@
     },
     {
      "main": "Pillbox argument",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Gaussian pillbox"
+     ]
     },
     {
      "main": "Loop argument",
@@ -3735,19 +4772,31 @@
     },
     {
      "main": "dq = lambda dl",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "dq = λ dl"
+     ]
     },
     {
      "main": "dq = sigma dA",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "dq = σ dA"
+     ]
     },
     {
      "main": "dq = rho dV",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "dq = ρ dV"
+     ]
     },
     {
      "main": "dI = J dA",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "dI = J·dA"
+     ]
     },
     {
      "main": "Radius",
@@ -3755,11 +4804,17 @@
     },
     {
      "main": "Shell of thickness dr",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Thin shell"
+     ]
     },
     {
      "main": "Ring of width dr",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Thin ring"
+     ]
     },
     {
      "main": "Strip of width dx",
@@ -3803,11 +4858,17 @@
    "answers": [
     {
      "main": "Parallel capacitors add",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Parallel add directly"
+     ]
     },
     {
      "main": "Series capacitors add as reciprocals",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Series add reciprocally"
+     ]
     },
     {
      "main": "Same voltage in parallel",
@@ -3823,11 +4884,19 @@
     },
     {
      "main": "1 / C eq = sum of 1 / C",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "1/Ceq = Σ1/C",
+      "1/Ceq = 1/C1 + 1/C2"
+     ]
     },
     {
      "main": "C eq = sum of C",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Ceq = ΣC",
+      "Ceq = C1 + C2"
+     ]
     },
     {
      "main": "Voltage divides in series",
@@ -3891,15 +4960,26 @@
     },
     {
      "main": "Terminal velocity",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Terminal speed"
+     ]
     },
     {
      "main": "EMF = BLv",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "ε = BLv",
+      "emf equals BLv"
+     ]
     },
     {
      "main": "Force F = ILB",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "F = ILB",
+      "F=ILB"
+     ]
     },
     {
      "main": "Resistor across the rails",
@@ -3907,7 +4987,10 @@
     },
     {
      "main": "Lenz's law opposes motion",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Lenz's law"
+     ]
     },
     {
      "main": "Bar falling on vertical rails",
@@ -3955,11 +5038,17 @@
    "answers": [
     {
      "main": "Integral",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Integration"
+     ]
     },
     {
      "main": "Derivative",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Differentiation"
+     ]
     },
     {
      "main": "Line integral",
@@ -3979,19 +5068,33 @@
     },
     {
      "main": "Natural logarithm",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "ln",
+      "Natural log"
+     ]
     },
     {
      "main": "Differential equation",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Differential equations",
+      "ODE"
+     ]
     },
     {
      "main": "Dot product",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Scalar product"
+     ]
     },
     {
      "main": "Cross product",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Vector product"
+     ]
     },
     {
      "main": "Gradient",
@@ -4011,7 +5114,10 @@
     },
     {
      "main": "Partial derivative",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Partial derivatives"
+     ]
     },
     {
      "main": "Polar coordinates",
@@ -4027,7 +5133,10 @@
     },
     {
      "main": "Trig substitution",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Trigonometric substitution"
+     ]
     },
     {
      "main": "Volume integral",
@@ -4035,7 +5144,10 @@
     },
     {
      "main": "Closed loop integral",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Closed line integral"
+     ]
     },
     {
      "main": "Integrating factor",
@@ -4055,11 +5167,17 @@
    "answers": [
     {
      "main": "Battery to light",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Light bulb"
+     ]
     },
     {
      "main": "Resistor heating",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Heating"
+     ]
     },
     {
      "main": "Motor turning",
@@ -4071,7 +5189,10 @@
     },
     {
      "main": "Joule heating",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Ohmic heating"
+     ]
     },
     {
      "main": "Chemical to electrical",
@@ -4091,11 +5212,19 @@
     },
     {
      "main": "Power P = IV",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "P = IV",
+      "P=IV"
+     ]
     },
     {
      "main": "Power P = V squared over R",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "P = V^2/R",
+      "P = V²/R"
+     ]
     },
     {
      "main": "Energy dissipated in an RC circuit",
@@ -4111,7 +5240,10 @@
     },
     {
      "main": "Electrical to light in an LED",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "LED"
+     ]
     },
     {
      "main": "Thermoelectric effect",
@@ -4139,15 +5271,24 @@
    "answers": [
     {
      "main": "Uniform field inside",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Uniform field"
+     ]
     },
     {
      "main": "Field is nearly zero outside",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Zero field outside"
+     ]
     },
     {
      "main": "B = mu0 n I",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "B = μ0nI"
+     ]
     },
     {
      "main": "Turns per length",
@@ -4167,7 +5308,10 @@
     },
     {
      "main": "Iron core increases field",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Iron core"
+     ]
     },
     {
      "main": "Field outside an ideal toroid is zero",
@@ -4179,7 +5323,10 @@
     },
     {
      "main": "Fringe field at the ends",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Fringe field"
+     ]
     },
     {
      "main": "Energy stored in a solenoid",
@@ -4211,7 +5358,10 @@
    "answers": [
     {
      "main": "Magnetic field",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "B field"
+     ]
     },
     {
      "main": "Magnetic flux",
@@ -4227,7 +5377,10 @@
     },
     {
      "main": "Magnetic flux density",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Flux density"
+     ]
     },
     {
      "main": "Gauss",
@@ -4239,15 +5392,24 @@
     },
     {
      "main": "Webers per square meter",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Wb/m²"
+     ]
     },
     {
      "main": "Nanotesla",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "nT"
+     ]
     },
     {
      "main": "Earth's field about 50 microtesla",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "50 microtesla"
+     ]
     },
     {
      "main": "Maxwell",
@@ -4263,7 +5425,10 @@
     },
     {
      "main": "Newton per ampere-meter",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "N/(A·m)"
+     ]
     },
     {
      "main": "Henry times ampere",
@@ -4295,19 +5460,31 @@
     },
     {
      "main": "Field must be radial",
-     "p": 0.059
+     "p": 0.059,
+     "aliases": [
+      "Radial field"
+     ]
     },
     {
      "main": "Components cancel",
-     "p": 0.052
+     "p": 0.052,
+     "aliases": [
+      "Cancellation"
+     ]
     },
     {
      "main": "Field constant on the Gaussian surface",
-     "p": 0.047
+     "p": 0.047,
+     "aliases": [
+      "Constant field on surface"
+     ]
     },
     {
      "main": "Infinite length assumption",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Infinite length"
+     ]
     },
     {
      "main": "Translational symmetry",
@@ -4355,19 +5532,31 @@
    "answers": [
     {
      "main": "Right-hand rule",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "RHR"
+     ]
     },
     {
      "main": "Conventional current",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Conventional current direction"
+     ]
     },
     {
      "main": "Field lines out of positive",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Out of positive into negative"
+     ]
     },
     {
      "main": "North to south outside a magnet",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "North to south"
+     ]
     },
     {
      "main": "Current flows from high to low potential through a resistor",
@@ -4379,11 +5568,17 @@
     },
     {
      "main": "Dot means out of page",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Dot out of page"
+     ]
     },
     {
      "main": "X means into page",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Cross into page"
+     ]
     },
     {
      "main": "Potential drops across a resistor in the current direction",
@@ -4399,7 +5594,11 @@
     },
     {
      "main": "Right-hand curl rule",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Curl rule",
+      "Right-hand grip rule"
+     ]
     },
     {
      "main": "Fleming's left-hand rule",
@@ -4407,7 +5606,10 @@
     },
     {
      "main": "Electron flow opposite to current",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Electron flow"
+     ]
     },
     {
      "main": "Sign of work by the field",
