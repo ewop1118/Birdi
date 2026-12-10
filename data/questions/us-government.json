@@ -363,7 +363,7 @@
   },
   {
    "id": "us-government:founding-document-required-in-ap-gov",
-   "prompt": "Name a founding document required in AP Gov.",
+   "prompt": "Name a founding document studied in AP Gov.",
    "topic": "Foundations",
    "answers": [
     {
@@ -3709,7 +3709,7 @@
   },
   {
    "id": "us-government:landmark-ap-gov-required-supreme-court-case",
-   "prompt": "Name a landmark AP Gov required Supreme Court case.",
+   "prompt": "Name a Supreme Court case studied in AP Gov.",
    "topic": "Supreme Court",
    "answers": [
     {
@@ -4083,10 +4083,6 @@
     {
      "main": "Mary Wollstonecraft",
      "p": 0.00094
-    },
-    {
-     "main": "Immanuel Kant",
-     "p": 0.00081
     }
    ],
    "decoys": [

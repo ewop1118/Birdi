@@ -451,28 +451,12 @@
      "p": 0.0016
     },
     {
-     "main": "Leibniz notation",
-     "p": 0.0014
-    },
-    {
      "main": "Derivative of a composite",
      "p": 0.0012
     },
     {
      "main": "Derivative of inverse trig functions",
      "p": 0.001
-    },
-    {
-     "main": "Second derivative test",
-     "p": 0.0009
-    },
-    {
-     "main": "Higher-order derivatives",
-     "p": 0.00078
-    },
-    {
-     "main": "Related rates",
-     "p": 0.00068
     }
    ],
    "decoys": [
@@ -2276,10 +2260,6 @@
     {
      "main": "Leibniz test",
      "p": 0.0009
-    },
-    {
-     "main": "Conditional convergence",
-     "p": 0.00078
     }
    ],
    "decoys": [
@@ -4308,10 +4288,6 @@
      "p": 0.0011
     },
     {
-     "main": "Banach-Tarski paradox",
-     "p": 0.00096
-    },
-    {
      "main": "Coastline paradox",
      "p": 0.00084
     }
@@ -4352,11 +4328,11 @@
      "p": 0.044
     },
     {
-     "main": "Some c in",
+     "main": "Some c in (a, b)",
      "p": 0.039
     },
     {
-     "main": "f'(c) = (f(b) - f(a)) /",
+     "main": "f'(c) = (f(b) - f(a)) / (b - a)",
      "p": 0.035
     },
     {

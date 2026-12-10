@@ -478,10 +478,6 @@
      "p": 0.00057
     },
     {
-     "main": "charAt index out of bounds",
-     "p": 0.0005
-    },
-    {
      "main": "compareToIgnoreCase",
      "p": 0.00043
     },
@@ -499,7 +495,7 @@
   },
   {
    "id": "computer-science-a:method-from-the-java-math-class",
-   "prompt": "Name a method from the Java Math class.",
+   "prompt": "Name a method or constant from the Java Math class.",
    "topic": "Using Objects",
    "answers": [
     {
@@ -1471,7 +1467,7 @@
      "p": 0.00068
     },
     {
-     "main": "Wrong comparison of Strings with =",
+     "main": "Comparing Strings with ==",
      "p": 0.00059
     }
    ],
@@ -1923,7 +1919,7 @@
      "p": 0.008
     },
     {
-     "main": "Integer overflow in / 2",
+     "main": "Integer overflow in (low + high) / 2",
      "p": 0.0016
     },
     {
@@ -2575,10 +2571,6 @@
     {
      "main": "Text block",
      "p": 0.0015
-    },
-    {
-     "main": "String concatenation with +",
-     "p": 0.0013
     },
     {
      "main": "Empty string",
@@ -4129,7 +4121,7 @@
      "p": 0.039
     },
     {
-     "main": "Using = instead of =",
+     "main": "Using = instead of ==",
      "p": 0.035
     },
     {
@@ -4137,7 +4129,7 @@
      "p": 0.02
     },
     {
-     "main": "Off-by-one with !",
+     "main": "Using != with a step that skips the end",
      "p": 0.013
     },
     {

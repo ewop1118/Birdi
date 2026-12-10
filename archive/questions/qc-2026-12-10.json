@@ -1,0 +1,765 @@
+{
+ "note": "Answers and prompts changed by the 2026-12-10 question check. Nothing here is loaded by the game.",
+ "changes": [
+  {
+   "file": "calculus",
+   "question": "calculus:quantity-or-idea-from-the-mean-value",
+   "prompt": "Name a quantity or idea from the Mean Value Theorem.",
+   "reason": "cut-off answer text",
+   "action": "reworded answer",
+   "old": "Some c in",
+   "new": "Some c in (a, b)"
+  },
+  {
+   "file": "calculus",
+   "question": "calculus:quantity-or-idea-from-the-mean-value",
+   "prompt": "Name a quantity or idea from the Mean Value Theorem.",
+   "reason": "cut-off answer text",
+   "action": "reworded answer",
+   "old": "f'(c) = (f(b) - f(a)) /",
+   "new": "f'(c) = (f(b) - f(a)) / (b - a)"
+  },
+  {
+   "file": "calculus",
+   "question": "calculus:series-convergence-test",
+   "prompt": "Name a series convergence test.",
+   "reason": "not a convergence test",
+   "action": "removed answer",
+   "answer": {
+    "main": "Conditional convergence",
+    "p": 0.00078
+   }
+  },
+  {
+   "file": "calculus",
+   "question": "calculus:derivative-rule",
+   "prompt": "Name a derivative rule.",
+   "reason": "not derivative rules",
+   "action": "removed answer",
+   "answer": {
+    "main": "Second derivative test",
+    "p": 0.0009
+   }
+  },
+  {
+   "file": "calculus",
+   "question": "calculus:derivative-rule",
+   "prompt": "Name a derivative rule.",
+   "reason": "not derivative rules",
+   "action": "removed answer",
+   "answer": {
+    "main": "Related rates",
+    "p": 0.00068
+   }
+  },
+  {
+   "file": "calculus",
+   "question": "calculus:derivative-rule",
+   "prompt": "Name a derivative rule.",
+   "reason": "not derivative rules",
+   "action": "removed answer",
+   "answer": {
+    "main": "Leibniz notation",
+    "p": 0.0014
+   }
+  },
+  {
+   "file": "calculus",
+   "question": "calculus:derivative-rule",
+   "prompt": "Name a derivative rule.",
+   "reason": "not derivative rules",
+   "action": "removed answer",
+   "answer": {
+    "main": "Higher-order derivatives",
+    "p": 0.00078
+   }
+  },
+  {
+   "file": "calculus",
+   "question": "calculus:famous-calculus-paradox-or-puzzling-result",
+   "prompt": "Name a famous calculus \"paradox\" or puzzling result.",
+   "reason": "not a calculus result",
+   "action": "removed answer",
+   "answer": {
+    "main": "Banach-Tarski paradox",
+    "p": 0.00096
+   }
+  },
+  {
+   "file": "chemistry",
+   "question": "chemistry:element-that-is-a-gas-at-room",
+   "prompt": "Name an element that is a gas at room temperature.",
+   "reason": "predicted to be a solid at room temperature",
+   "action": "removed answer",
+   "answer": {
+    "main": "Oganesson",
+    "aliases": [
+     "Og"
+    ],
+    "p": 0.0016
+   }
+  },
+  {
+   "file": "chemistry",
+   "question": "chemistry:element-named-after-a-person",
+   "prompt": "Name an element named after a person.",
+   "reason": "named after gods, not people",
+   "action": "removed answer",
+   "answer": {
+    "main": "Thorium",
+    "aliases": [
+     "Th"
+    ],
+    "p": 0.00092
+   }
+  },
+  {
+   "file": "chemistry",
+   "question": "chemistry:element-named-after-a-person",
+   "prompt": "Name an element named after a person.",
+   "reason": "named after gods, not people",
+   "action": "removed answer",
+   "answer": {
+    "main": "Promethium",
+    "p": 0.0008
+   }
+  },
+  {
+   "file": "chemistry",
+   "question": "chemistry:metal-that-reacts-with-water-or-a",
+   "prompt": "Name a metal that reacts with water, or a product of that reaction.",
+   "reason": "does not react with water or steam",
+   "action": "removed answer",
+   "answer": {
+    "main": "Beryllium",
+    "p": 0.00068
+   }
+  },
+  {
+   "file": "chemistry",
+   "question": "chemistry:state-or-phase-of-matter",
+   "prompt": "Name a state or phase of matter.",
+   "reason": "mixtures, not phases of matter",
+   "action": "removed answer",
+   "answer": {
+    "main": "Colloid",
+    "p": 0.0011
+   }
+  },
+  {
+   "file": "chemistry",
+   "question": "chemistry:state-or-phase-of-matter",
+   "prompt": "Name a state or phase of matter.",
+   "reason": "mixtures, not phases of matter",
+   "action": "removed answer",
+   "answer": {
+    "main": "Gel",
+    "p": 0.00093
+   }
+  },
+  {
+   "file": "chemistry",
+   "question": "chemistry:type-of-mixture-or-a-way-to",
+   "prompt": "Name a type of mixture or a way to separate one.",
+   "reason": "an optical effect, not a mixture type or separation method",
+   "action": "removed answer",
+   "answer": {
+    "main": "Tyndall effect",
+    "p": 0.00057
+   }
+  },
+  {
+   "file": "biology",
+   "question": "biology:word-that-describes-a-solution-in-osmosis",
+   "prompt": "Name a word that describes a solution in osmosis.",
+   "reason": "answers include Solute, Plasmolysis, Lysis, which aren't words describing a solution",
+   "action": "reworded prompt",
+   "old": "Name a word that describes a solution in osmosis.",
+   "new": "Name a term from osmosis or tonicity."
+  },
+  {
+   "file": "biology",
+   "question": "biology:part-of-the-respiratory-system",
+   "prompt": "Name a part of the respiratory system.",
+   "reason": "a measurement, not a part of the system",
+   "action": "removed answer",
+   "answer": {
+    "main": "Tidal volume",
+    "p": 0.00059
+   }
+  },
+  {
+   "file": "computer-science-a",
+   "question": "computer-science-a:method-of-the-java-string-class",
+   "prompt": "Name a method of the Java String class.",
+   "reason": "an error, not a String method",
+   "action": "removed answer",
+   "answer": {
+    "main": "charAt index out of bounds",
+    "p": 0.0005
+   }
+  },
+  {
+   "file": "computer-science-a",
+   "question": "computer-science-a:method-from-the-java-math-class",
+   "prompt": "Name a method from the Java Math class.",
+   "reason": "Math.PI and Math.E are constants",
+   "action": "reworded prompt",
+   "old": "Name a method from the Java Math class.",
+   "new": "Name a method or constant from the Java Math class."
+  },
+  {
+   "file": "computer-science-a",
+   "question": "computer-science-a:type-of-programming-error",
+   "prompt": "Name a type of programming error.",
+   "reason": "garbled operator",
+   "action": "reworded answer",
+   "old": "Wrong comparison of Strings with =",
+   "new": "Comparing Strings with =="
+  },
+  {
+   "file": "computer-science-a",
+   "question": "computer-science-a:fact-about-binary-search",
+   "prompt": "Name a fact about binary search.",
+   "reason": "cut-off answer text",
+   "action": "reworded answer",
+   "old": "Integer overflow in / 2",
+   "new": "Integer overflow in (low + high) / 2"
+  },
+  {
+   "file": "computer-science-a",
+   "question": "computer-science-a:escape-sequence-or-special-character-in-java",
+   "prompt": "Name an escape sequence or special character in Java Strings.",
+   "reason": "not an escape sequence",
+   "action": "removed answer",
+   "answer": {
+    "main": "String concatenation with +",
+    "p": 0.0013
+   }
+  },
+  {
+   "file": "computer-science-a",
+   "question": "computer-science-a:name-something-that-causes-an-infinite-loop",
+   "prompt": "Name something that causes an infinite loop.",
+   "reason": "garbled operators",
+   "action": "reworded answer",
+   "old": "Using = instead of =",
+   "new": "Using = instead of =="
+  },
+  {
+   "file": "computer-science-a",
+   "question": "computer-science-a:name-something-that-causes-an-infinite-loop",
+   "prompt": "Name something that causes an infinite loop.",
+   "reason": "garbled operators",
+   "action": "reworded answer",
+   "old": "Off-by-one with !",
+   "new": "Using != with a step that skips the end"
+  },
+  {
+   "file": "drawing",
+   "question": "drawing:printmaking-technique",
+   "prompt": "Name a printmaking technique.",
+   "reason": "a tool, not a printmaking technique",
+   "action": "removed answer",
+   "answer": {
+    "main": "Burin",
+    "p": 0.00029
+   }
+  },
+  {
+   "file": "english-language",
+   "question": "english-language:famous-american-speech-or-address",
+   "prompt": "Name a famous American speech or address.",
+   "reason": "a chapter of Douglass's Narrative, not a speech",
+   "action": "removed answer",
+   "answer": {
+    "main": "Learning to Read",
+    "p": 0.00043
+   }
+  },
+  {
+   "file": "environmental-science",
+   "question": "environmental-science:renewable-energy-source",
+   "prompt": "Name a renewable energy source.",
+   "reason": "energy storage, not an energy source",
+   "action": "removed answer",
+   "answer": {
+    "main": "Pumped storage",
+    "p": 0.00059
+   }
+  },
+  {
+   "file": "environmental-science",
+   "question": "environmental-science:way-to-protect-species-or-ecosystems",
+   "prompt": "Name a way to protect species or ecosystems.",
+   "reason": "a theory, not a way to protect species",
+   "action": "removed answer",
+   "answer": {
+    "main": "Island biogeography",
+    "p": 0.00089
+   }
+  },
+  {
+   "file": "french-language",
+   "question": "french-language:french-object-reflexive-or-adverbial-pronoun",
+   "prompt": "Name a French object, reflexive or adverbial pronoun.",
+   "reason": "Lequel, Dont, Auquel, Duquel are relative pronouns",
+   "action": "reworded prompt",
+   "old": "Name a French object, reflexive or adverbial pronoun.",
+   "new": "Name a French object, reflexive, adverbial or relative pronoun."
+  },
+  {
+   "file": "general",
+   "question": "general:painter-from-the-history-of-western-art",
+   "prompt": "Name a painter from the history of Western art.",
+   "reason": "Japanese, not a Western painter",
+   "action": "removed answer",
+   "answer": {
+    "main": "Hokusai",
+    "p": 0.0001
+   }
+  },
+  {
+   "file": "general",
+   "question": "general:sport-played-with-a-ball",
+   "prompt": "Name a sport played with a ball.",
+   "reason": "played with a shuttlecock, not a ball",
+   "action": "removed answer",
+   "answer": {
+    "main": "Badminton",
+    "p": 0.0009
+   }
+  },
+  {
+   "file": "general",
+   "question": "general:holiday-celebrated-in-the-united-states",
+   "prompt": "Name a holiday celebrated in the United States.",
+   "reason": "not a U.S. holiday",
+   "action": "removed answer",
+   "answer": {
+    "main": "Boxing Day",
+    "p": 0.00011
+   }
+  },
+  {
+   "file": "general",
+   "question": "general:type-of-tree",
+   "prompt": "Name a type of tree.",
+   "reason": "bonsai is a growing technique; bamboo is a grass",
+   "action": "removed answer",
+   "answer": {
+    "main": "Bonsai",
+    "p": 0.00011
+   }
+  },
+  {
+   "file": "general",
+   "question": "general:type-of-tree",
+   "prompt": "Name a type of tree.",
+   "reason": "bonsai is a growing technique; bamboo is a grass",
+   "action": "removed answer",
+   "answer": {
+    "main": "Bamboo",
+    "p": 0.000063
+   }
+  },
+  {
+   "file": "human-geography",
+   "question": "human-geography:push-or-pull-factor-of-migration",
+   "prompt": "Name a push or pull factor of migration.",
+   "reason": "answers include Gravity model, Ravenstein's laws, Step migration",
+   "action": "reworded prompt",
+   "old": "Name a push or pull factor of migration.",
+   "new": "Name a push or pull factor or another migration term."
+  },
+  {
+   "file": "human-geography",
+   "question": "human-geography:type-of-rural-settlement-pattern-or-survey",
+   "prompt": "Name a type of rural settlement pattern or survey system.",
+   "reason": "an inheritance rule, not a settlement pattern",
+   "action": "removed answer",
+   "answer": {
+    "main": "Primogeniture",
+    "p": 0.0021
+   }
+  },
+  {
+   "file": "physics-1",
+   "question": "physics-1:si-unit-base-or-derived",
+   "prompt": "Name an SI unit, base or derived.",
+   "reason": "accepted for use with SI, but not an SI unit",
+   "action": "removed answer",
+   "answer": {
+    "main": "Liter",
+    "aliases": [
+     "litre"
+    ],
+    "p": 0.013
+   }
+  },
+  {
+   "file": "physics-1",
+   "question": "physics-1:name-something-that-affects-the-force-of",
+   "prompt": "Name something that affects the force of friction.",
+   "reason": "doesn't change friction in the standard model (common misconception)",
+   "action": "removed answer",
+   "answer": {
+    "main": "Surface area",
+    "p": 0.0021
+   }
+  },
+  {
+   "file": "physics-1",
+   "question": "physics-1:simple-machine",
+   "prompt": "Name a simple machine.",
+   "reason": "answers include Fulcrum, Effort, Mechanical advantage",
+   "action": "reworded prompt",
+   "old": "Name a simple machine.",
+   "new": "Name a simple machine or a simple-machine term."
+  },
+  {
+   "file": "physics-1",
+   "question": "physics-1:material-that-is-a-good-electrical-conductor",
+   "prompt": "Name a material that is a good electrical conductor or insulator.",
+   "reason": "semiconductors: neither good conductors nor insulators",
+   "action": "removed answer",
+   "answer": {
+    "main": "Silicon",
+    "p": 0.0012
+   }
+  },
+  {
+   "file": "physics-1",
+   "question": "physics-1:material-that-is-a-good-electrical-conductor",
+   "prompt": "Name a material that is a good electrical conductor or insulator.",
+   "reason": "semiconductors: neither good conductors nor insulators",
+   "action": "removed answer",
+   "answer": {
+    "main": "Germanium",
+    "p": 0.0011
+   }
+  },
+  {
+   "file": "physics-1",
+   "question": "physics-1:quantity-that-is-conserved-in-physics",
+   "prompt": "Name a quantity that is conserved in physics.",
+   "reason": "not conserved in general",
+   "action": "removed answer",
+   "answer": {
+    "main": "Parity",
+    "p": 0.0019
+   }
+  },
+  {
+   "file": "physics-1",
+   "question": "physics-1:quantity-that-is-conserved-in-physics",
+   "prompt": "Name a quantity that is conserved in physics.",
+   "reason": "not conserved in general",
+   "action": "removed answer",
+   "answer": {
+    "main": "Spin",
+    "p": 0.00061
+   }
+  },
+  {
+   "file": "physics-1",
+   "question": "physics-1:quantity-that-is-conserved-in-physics",
+   "prompt": "Name a quantity that is conserved in physics.",
+   "reason": "not conserved in general",
+   "action": "removed answer",
+   "answer": {
+    "main": "Magnetic flux",
+    "p": 0.00081
+   }
+  },
+  {
+   "file": "physics-1",
+   "question": "physics-1:situation-where-an-object-is-in-equilibrium",
+   "prompt": "Name a situation where an object is in equilibrium.",
+   "reason": "an orbiting satellite is accelerating, not in equilibrium",
+   "action": "removed answer",
+   "answer": {
+    "main": "Satellite",
+    "p": 0.0009
+   }
+  },
+  {
+   "file": "physics-1",
+   "question": "physics-1:factor-that-affects-the-speed-of-a",
+   "prompt": "Name a factor that affects the speed of a wave.",
+   "reason": "wave speed is set by the medium (common misconception)",
+   "action": "removed answer",
+   "answer": {
+    "main": "Wave frequency",
+    "p": 0.0016
+   }
+  },
+  {
+   "file": "physics-c-mechanics",
+   "question": "physics-c-mechanics:quantity-whose-si-unit-includes-kg-m",
+   "prompt": "Name a quantity whose SI unit includes kg·m²/s or N·m.",
+   "reason": "unit is kg·m², which is neither kg·m²/s nor N·m",
+   "action": "removed answer",
+   "answer": {
+    "main": "Moment of inertia",
+    "aliases": [
+     "kg m squared"
+    ],
+    "p": 0.05
+   }
+  },
+  {
+   "file": "physics-c-mechanics",
+   "question": "physics-c-mechanics:quantity-that-is-zero-at-the-top",
+   "prompt": "Name a quantity that is zero at the top of a vertical toss or at the extreme of an oscillation.",
+   "reason": "dU/dy = mg is not zero at the top",
+   "action": "removed answer",
+   "answer": {
+    "main": "Derivative of potential energy",
+    "p": 0.039
+   }
+  },
+  {
+   "file": "physics-c-em",
+   "question": "physics-c-em:fact-about-an-rc-circuit",
+   "prompt": "Name a fact about an RC circuit.",
+   "reason": "formula missing its amplitude",
+   "action": "reworded answer",
+   "old": "I(t) = e^(-t/RC)",
+   "new": "I(t) = (emf/R) e^(-t/RC)"
+  },
+  {
+   "file": "physics-c-em",
+   "question": "physics-c-em:fact-about-an-rl-circuit",
+   "prompt": "Name a fact about an RL circuit.",
+   "reason": "formula missing its amplitude",
+   "action": "reworded answer",
+   "old": "I(t) =(1 - e^(-Rt/L))",
+   "new": "I(t) = (emf/R)(1 - e^(-Rt/L))"
+  },
+  {
+   "file": "physics-c-em",
+   "question": "physics-c-em:device-that-uses-magnetic-forces-on-charges",
+   "prompt": "Name a device that uses magnetic forces on charges or currents.",
+   "reason": "a natural phenomenon, not a device",
+   "action": "removed answer",
+   "answer": {
+    "main": "Aurora",
+    "p": 0.00068
+   }
+  },
+  {
+   "file": "psychology-sociology",
+   "question": "psychology-sociology:type-of-psychoactive-drug",
+   "prompt": "Name a type of psychoactive drug.",
+   "reason": "answers include Tolerance, Withdrawal",
+   "action": "reworded prompt",
+   "old": "Name a type of psychoactive drug.",
+   "new": "Name a psychoactive drug or a drug-use term."
+  },
+  {
+   "file": "psychology-sociology",
+   "question": "psychology-sociology:part-of-the-eye-or-ear",
+   "prompt": "Name a part of the eye or ear.",
+   "reason": "neurons in the visual cortex, not part of the eye",
+   "action": "removed answer",
+   "answer": {
+    "main": "Feature detectors",
+    "p": 0.0003
+   }
+  },
+  {
+   "file": "psychology-sociology",
+   "question": "psychology-sociology:cause-of-forgetting-or-a-memory-error",
+   "prompt": "Name a cause of forgetting or a memory error.",
+   "reason": "a person, not a cause of forgetting",
+   "action": "removed answer",
+   "answer": {
+    "main": "Elizabeth Loftus",
+    "p": 0.00043
+   }
+  },
+  {
+   "file": "psychology-sociology",
+   "question": "psychology-sociology:symptom-or-category-in-the-dsm",
+   "prompt": "Name a symptom or category in the DSM.",
+   "reason": "a study, not a DSM symptom or category",
+   "action": "removed answer",
+   "answer": {
+    "main": "Rosenhan study",
+    "p": 0.00038
+   }
+  },
+  {
+   "file": "psychology-sociology",
+   "question": "psychology-sociology:famous-psychology-experiment",
+   "prompt": "Name a famous psychology experiment.",
+   "reason": "a news case, not an experiment",
+   "action": "removed answer",
+   "answer": {
+    "main": "Kitty Genovese case",
+    "p": 0.0021
+   }
+  },
+  {
+   "file": "psychology-sociology",
+   "question": "psychology-sociology:agent-of-socialization",
+   "prompt": "Name an agent of socialization.",
+   "reason": "answers include Resocialization, Generalized other",
+   "action": "reworded prompt",
+   "old": "Name an agent of socialization.",
+   "new": "Name an agent of socialization or a socialization term."
+  },
+  {
+   "file": "statistics",
+   "question": "statistics:formula-or-property-of-a-random-variable",
+   "prompt": "Name a formula or property of a random variable.",
+   "reason": "old text reads as the unrelated 'geometric mean'",
+   "action": "reworded answer",
+   "old": "Geometric mean 1/p",
+   "new": "Geometric distribution mean 1/p"
+  },
+  {
+   "file": "us-government",
+   "question": "us-government:founding-document-required-in-ap-gov",
+   "prompt": "Name a founding document required in AP Gov.",
+   "reason": "list goes beyond the 9 required documents",
+   "action": "reworded prompt",
+   "old": "Name a founding document required in AP Gov.",
+   "new": "Name a founding document studied in AP Gov."
+  },
+  {
+   "file": "us-government",
+   "question": "us-government:landmark-ap-gov-required-supreme-court-case",
+   "prompt": "Name a landmark AP Gov required Supreme Court case.",
+   "reason": "Gitlow, Miranda, Mapp, Dobbs aren't on the required list",
+   "action": "reworded prompt",
+   "old": "Name a landmark AP Gov required Supreme Court case.",
+   "new": "Name a Supreme Court case studied in AP Gov."
+  },
+  {
+   "file": "us-government",
+   "question": "us-government:enlightenment-thinker-who-influenced-american-government",
+   "prompt": "Name an Enlightenment thinker who influenced American government.",
+   "reason": "wrote after the founding; little influence on U.S. government",
+   "action": "removed answer",
+   "answer": {
+    "main": "Immanuel Kant",
+    "p": 0.00081
+   }
+  },
+  {
+   "file": "us-history",
+   "question": "us-history:battle-of-the-american-revolution",
+   "prompt": "Name a battle of the American Revolution.",
+   "reason": "a winter encampment, not a battle",
+   "action": "removed answer",
+   "answer": {
+    "main": "Valley Forge",
+    "p": 0.041
+   }
+  },
+  {
+   "file": "us-history",
+   "question": "us-history:colonial-settlement-or-early-colonial-event",
+   "prompt": "Name a colonial settlement or early colonial event.",
+   "reason": "duplicate spelling, kept as an alias",
+   "action": "merged duplicate into alias",
+   "answer": {
+    "main": "Half-Way Covenant",
+    "p": 0.00039
+   },
+   "into": "Halfway Covenant"
+  },
+  {
+   "file": "us-history",
+   "question": "us-history:amendment-to-the-constitution-and-what-it",
+   "prompt": "Name an amendment to the Constitution and what it does.",
+   "reason": "answers are just the amendment names",
+   "action": "reworded prompt",
+   "old": "Name an amendment to the Constitution and what it does.",
+   "new": "Name an amendment to the Constitution."
+  },
+  {
+   "file": "us-history",
+   "question": "us-history:famous-american-speech-slogan-or-quote",
+   "prompt": "Name a famous American speech, slogan or quote.",
+   "reason": "Churchill's phrase; he was British",
+   "action": "removed answer",
+   "answer": {
+    "main": "Iron curtain",
+    "p": 0.0009
+   }
+  },
+  {
+   "file": "african-american-studies",
+   "question": "african-american-studies:african-ruler-leader-or-scholar-before-1800",
+   "prompt": "Name an African ruler, leader or scholar before 1800.",
+   "reason": "both after 1800 (Shaka ruled from 1816; Yaa Asantewaa born c. 1840)",
+   "action": "removed answer",
+   "answer": {
+    "main": "Shaka Zulu",
+    "aliases": [
+     "Shaka"
+    ],
+    "p": 0.0017
+   }
+  },
+  {
+   "file": "african-american-studies",
+   "question": "african-american-studies:african-ruler-leader-or-scholar-before-1800",
+   "prompt": "Name an African ruler, leader or scholar before 1800.",
+   "reason": "both after 1800 (Shaka ruled from 1816; Yaa Asantewaa born c. 1840)",
+   "action": "removed answer",
+   "answer": {
+    "main": "Yaa Asantewaa",
+    "p": 0.0013
+   }
+  },
+  {
+   "file": "african-american-studies",
+   "question": "african-american-studies:author-of-a-slave-narrative-or-early",
+   "prompt": "Name an author of a slave narrative or early African American writer.",
+   "reason": "same person listed twice, kept as an alias",
+   "action": "merged duplicate into alias",
+   "answer": {
+    "main": "Harriet E. Wilson",
+    "p": 0.00059
+   },
+   "into": "Harriet Wilson"
+  },
+  {
+   "file": "african-american-studies",
+   "question": "african-american-studies:work-from-the-harlem-renaissance",
+   "prompt": "Name a work from the Harlem Renaissance.",
+   "reason": "written in 1900, before the Harlem Renaissance",
+   "action": "removed answer",
+   "answer": {
+    "main": "Lift Every Voice and Sing",
+    "p": 0.00057
+   }
+  },
+  {
+   "file": "african-american-studies",
+   "question": "african-american-studies:black-founded-institution-publication-or-business",
+   "prompt": "Name a Black-founded institution, publication or business.",
+   "reason": "a military unit, not a Black-founded institution",
+   "action": "removed answer",
+   "answer": {
+    "main": "Tuskegee Airmen",
+    "p": 0.0013
+   }
+  },
+  {
+   "file": "african-american-studies",
+   "question": "african-american-studies:black-led-labor-or-economic-movement",
+   "prompt": "Name a Black-led labor or economic movement.",
+   "reason": "a federal agency, not Black-led",
+   "action": "removed answer",
+   "answer": {
+    "main": "Freedmen's Bureau",
+    "p": 0.13
+   }
+  }
+ ]
+}

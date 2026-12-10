@@ -265,3 +265,16 @@ git checkout main && git merge overnight && git push
 
 ## Play clock: 25 seconds
 - The play clock is now **25 seconds** per answer (it was 20). Updated everywhere it's mentioned: the clock itself, Settings ("25-second play clock"), How to Play, the tutorial and the "Beat the Clock" trophy. The warning colors still kick in at 14 and 10 seconds, and the ticking at 5. You can still turn the clock off in Settings.
+
+## Question check (v1.2.1): every question, three passes
+You asked me to triple-check all the questions. All 1,005 prompts and about 23,000 answers in the 20 subjects.
+- **Pass 1, reading:** I read every prompt and every answer, subject by subject, checking that each answer really answers its prompt and that the text isn't cut off or garbled.
+- **Pass 2, fixing:** 71 changes, all listed with the reason in `archive/questions/qc-2026-12-10.json` (nothing deleted; removed answers are kept there whole, with their odds).
+  - **50 answers removed** because they're wrong for the prompt. Examples: Valley Forge as a Revolutionary War battle (it was a winter camp), "surface area" as something that changes friction and "wave frequency" as something that changes wave speed (both classic misconceptions), a satellite as an object in equilibrium, Beryllium as a metal that reacts with water, Hokusai as a Western painter, Badminton as a ball sport, Shaka Zulu and Yaa Asantewaa under "before 1800", Churchill's "Iron curtain" as an American quote, "Lift Every Voice and Sing" (1900) as a Harlem Renaissance work.
+  - **9 answers reworded** because their text was cut off or garbled, e.g. calculus `f'(c) = (f(b) - f(a)) /` → `... / (b - a)`, CS A `Using = instead of =` → `Using = instead of ==`, two E&M current formulas missing their `emf/R`.
+  - **10 prompts reworded** so they fit the answers they already accept, instead of removing good answers. E.g. "Name a simple machine" → "Name a simple machine or a simple-machine term" (it accepts Fulcrum, Effort, Mechanical advantage), "Name an amendment to the Constitution and what it does" → "Name an amendment to the Constitution". Question ids are unchanged, so past dailies and stats still line up.
+  - **2 duplicates merged** into aliases ("Half-Way Covenant", "Harriet E. Wilson" was listed separately from "Harriet Wilson").
+- **Pass 3, machine checks:** the question validator (0 errors, 0 warnings), every answer and alias still matches itself (self-match test), the 15,157-typo sweep (0 typos matched a different answer, same 38 deliberate rejections as before), and all unit, lint and browser smoke tests.
+- The validator now also flags answers that end in a dangling `=`, `/` or `^` (it would have caught 3 of the cut-off answers above).
+- Version is now **1.2.1** and the file stamp is `?v=20261214`, so browsers fetch the corrected questions instead of a cached copy.
+- **Decide (optional):** I was conservative. I left in loosely related answers that a student could reasonably type (e.g. "Related rates" was removed from "derivative rules", but "Activation energy" stays under "factors that affect enzymes"). If you want a stricter pass on any subject, say which.

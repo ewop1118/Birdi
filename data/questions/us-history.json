@@ -786,10 +786,6 @@
      "p": 0.046
     },
     {
-     "main": "Valley Forge",
-     "p": 0.041
-    },
-    {
      "main": "Princeton",
      "p": 0.037
     },
@@ -4515,7 +4511,10 @@
     },
     {
      "main": "Halfway Covenant",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Half-Way Covenant"
+     ]
     },
     {
      "main": "Salutary neglect",
@@ -4548,10 +4547,6 @@
     {
      "main": "Mercantilism",
      "p": 0.00044
-    },
-    {
-     "main": "Half-Way Covenant",
-     "p": 0.00039
     }
    ],
    "decoys": [
@@ -4783,7 +4778,7 @@
   },
   {
    "id": "us-history:amendment-to-the-constitution-and-what-it",
-   "prompt": "Name an amendment to the Constitution and what it does.",
+   "prompt": "Name an amendment to the Constitution.",
    "topic": "Founding Documents",
    "answers": [
     {
@@ -5715,10 +5710,6 @@
     {
      "main": "Separate but equal",
      "p": 0.001
-    },
-    {
-     "main": "Iron curtain",
-     "p": 0.0009
     },
     {
      "main": "Cross of gold",

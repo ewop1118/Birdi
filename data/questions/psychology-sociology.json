@@ -1121,7 +1121,7 @@
   },
   {
    "id": "psychology-sociology:type-of-psychoactive-drug",
-   "prompt": "Name a type of psychoactive drug.",
+   "prompt": "Name a psychoactive drug or a drug-use term.",
    "topic": "States of Consciousness",
    "answers": [
     {
@@ -1477,10 +1477,6 @@
     {
      "main": "Accommodation",
      "p": 0.00035
-    },
-    {
-     "main": "Feature detectors",
-     "p": 0.0003
     }
    ],
    "decoys": [
@@ -2158,10 +2154,6 @@
     {
      "main": "Korsakoff's syndrome",
      "p": 0.0005
-    },
-    {
-     "main": "Elizabeth Loftus",
-     "p": 0.00043
     },
     {
      "main": "Cryptomnesia",
@@ -3295,10 +3287,6 @@
     {
      "main": "Biopsychosocial model",
      "p": 0.00043
-    },
-    {
-     "main": "Rosenhan study",
-     "p": 0.00038
     }
    ],
    "decoys": [
@@ -3600,10 +3588,6 @@
     {
      "main": "Robbers Cave experiment",
      "p": 0.0024
-    },
-    {
-     "main": "Kitty Genovese case",
-     "p": 0.0021
     },
     {
      "main": "Festinger's cognitive dissonance study",
@@ -3926,7 +3910,7 @@
   },
   {
    "id": "psychology-sociology:agent-of-socialization",
-   "prompt": "Name an agent of socialization.",
+   "prompt": "Name an agent of socialization or a socialization term.",
    "topic": "Socialization",
    "answers": [
     {

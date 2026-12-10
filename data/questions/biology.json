@@ -1300,7 +1300,7 @@
   },
   {
    "id": "biology:word-that-describes-a-solution-in-osmosis",
-   "prompt": "Name a word that describes a solution in osmosis.",
+   "prompt": "Name a term from osmosis or tonicity.",
    "topic": "Cells",
    "answers": [
     {
@@ -4883,10 +4883,6 @@
     {
      "main": "Turbinates",
      "p": 0.00068
-    },
-    {
-     "main": "Tidal volume",
-     "p": 0.00059
     },
     {
      "main": "Hilum",

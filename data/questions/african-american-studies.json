@@ -206,22 +206,11 @@
      "p": 0.002
     },
     {
-     "main": "Shaka Zulu",
-     "aliases": [
-      "Shaka"
-     ],
-     "p": 0.0017
-    },
-    {
      "main": "Amina of Zazzau",
      "aliases": [
       "Queen Amina"
      ],
      "p": 0.0015
-    },
-    {
-     "main": "Yaa Asantewaa",
-     "p": 0.0013
     },
     {
      "main": "Osei Tutu",
@@ -751,7 +740,10 @@
     },
     {
      "main": "Harriet Wilson",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Harriet E. Wilson"
+     ]
     },
     {
      "main": "Jupiter Hammon",
@@ -788,10 +780,6 @@
     {
      "main": "Moses Roper",
      "p": 0.00068
-    },
-    {
-     "main": "Harriet E. Wilson",
-     "p": 0.00059
     },
     {
      "main": "Ottobah Cugoano",
@@ -1729,10 +1717,6 @@
     {
      "main": "Aspects of Negro Life",
      "p": 0.00066
-    },
-    {
-     "main": "Lift Every Voice and Sing",
-     "p": 0.00057
     },
     {
      "main": "God's Trombones",
@@ -3500,10 +3484,6 @@
      "p": 0.0015
     },
     {
-     "main": "Tuskegee Airmen",
-     "p": 0.0013
-    },
-    {
      "main": "Black Wall Street",
      "p": 0.0012
     },
@@ -4529,10 +4509,6 @@
     {
      "main": "Black Wall Street",
      "p": 0.15
-    },
-    {
-     "main": "Freedmen's Bureau",
-     "p": 0.13
     },
     {
      "main": "A. Philip Randolph",
