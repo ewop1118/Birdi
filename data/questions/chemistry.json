@@ -1333,50 +1333,91 @@
    "answers": [
     {
      "main": "Oxygen",
+     "aliases": [
+      "O2",
+      "O"
+     ],
      "p": 0.21
     },
     {
      "main": "Nitrogen",
+     "aliases": [
+      "N2",
+      "N"
+     ],
      "p": 0.18
     },
     {
      "main": "Hydrogen",
+     "aliases": [
+      "H2",
+      "H"
+     ],
      "p": 0.15
     },
     {
      "main": "Helium",
+     "aliases": [
+      "He"
+     ],
      "p": 0.13
     },
     {
      "main": "Neon",
+     "aliases": [
+      "Ne"
+     ],
      "p": 0.05
     },
     {
      "main": "Argon",
+     "aliases": [
+      "Ar"
+     ],
      "p": 0.044
     },
     {
      "main": "Chlorine",
+     "aliases": [
+      "Cl2",
+      "Cl"
+     ],
      "p": 0.04
     },
     {
      "main": "Fluorine",
+     "aliases": [
+      "F2",
+      "F"
+     ],
      "p": 0.035
     },
     {
      "main": "Krypton",
+     "aliases": [
+      "Kr"
+     ],
      "p": 0.0025
     },
     {
      "main": "Xenon",
+     "aliases": [
+      "Xe"
+     ],
      "p": 0.0022
     },
     {
      "main": "Radon",
+     "aliases": [
+      "Rn"
+     ],
      "p": 0.0019
     },
     {
      "main": "Oganesson",
+     "aliases": [
+      "Og"
+     ],
      "p": 0.0016
     }
    ],

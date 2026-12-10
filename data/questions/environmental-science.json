@@ -451,12 +451,19 @@
     },
     {
      "main": "Water vapor",
+     "aliases": [
+      "H2O",
+      "water",
+      "water vapour"
+     ],
      "p": 0.19
     },
     {
      "main": "Nitrous oxide",
      "aliases": [
-      "N2O"
+      "N2O",
+      "laughing gas",
+      "dinitrogen monoxide"
      ],
      "p": 0.062
     },
@@ -470,7 +477,8 @@
     {
      "main": "CFCs",
      "aliases": [
-      "chlorofluorocarbons"
+      "chlorofluorocarbons",
+      "freon"
      ],
      "p": 0.049
     },

@@ -132,29 +132,58 @@
     },
     {
      "main": "Infinity over infinity",
+     "aliases": [
+      "inf/inf",
+      "infinity/infinity",
+      "inf over inf"
+     ],
      "p": 0.29
     },
     {
      "main": "Zero times infinity",
+     "aliases": [
+      "0*infinity",
+      "0 x infinity",
+      "0*inf",
+      "0 times inf"
+     ],
      "p": 0.08
     },
     {
      "main": "Infinity minus infinity",
+     "aliases": [
+      "infinity - infinity",
+      "inf - inf",
+      "infinity take away infinity"
+     ],
      "p": 0.071
     },
     {
      "main": "One to the infinity",
      "aliases": [
-      "1 to the infinity"
+      "1 to the infinity",
+      "1^infinity",
+      "1^inf",
+      "one to the infinity power",
+      "1 to the infinity power"
      ],
      "p": 0.063
     },
     {
      "main": "Zero to the zero",
+     "aliases": [
+      "0^0",
+      "zero to the zero power"
+     ],
      "p": 0.02
     },
     {
      "main": "Infinity to the zero",
+     "aliases": [
+      "infinity^0",
+      "inf^0",
+      "infinity to the zero power"
+     ],
      "p": 0.013
     },
     {

@@ -193,3 +193,12 @@ git checkout main && git merge overnight && git push
 - Played a game on the current live version (`main`), copied its saved data into the new version, and visited every page. Team, theme, stats, best scores, trophies and the answer log all carried over, with no errors.
 - Players who had already closed the old How to Play pop-up now skip the new first-game tutorial (it's still in Settings → Show the tutorial again). New players still see it.
 - Known one-time effect: on the day you merge, a daily played under the old local date can be replayed once if the player's local date and the Eastern date differ (late evening in the Eastern time zone or anywhere west of it). Not worth special code.
+
+## Step 18: Accept common ways of typing answers on thin prompts
+- I tested realistic typings on the prompts with the fewest answers and found correct answers being marked wrong. I added them as **aliases only** (nothing removed or changed):
+  - Calculus, indeterminate forms: `inf/inf`, `infinity/infinity`, `0*infinity`, `1^infinity`, `infinity^0`, `0^0`, `infinity - infinity` and spoken versions.
+  - Chemistry, gases at room temperature: element symbols and formulas (`O2`, `O`, `He`, `Ne`, `Cl2`, `Rn`…). Checked that wrong symbols like `Na`, `Fe`, `Hg` and `Br` are still rejected.
+  - Environmental Science, greenhouse gases: `water`, `H2O`, `laughing gas`, `freon`.
+  - Spanish, subject pronouns: `Ud.`, `Uds.`, `Vd.`, `Vds.`
+  - CS A, access modifiers: `default` / `default access` / `no modifier` for package-private.
+- Known limit: the `∞` symbol isn't recognized (the answer checker drops symbols); typing "infinity" or "inf" works.
