@@ -11,7 +11,11 @@
    "answers": [
     {
      "main": "China",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "People's Republic of China",
+      "PRC"
+     ]
     },
     {
      "main": "Japan",
@@ -24,7 +28,9 @@
     {
      "main": "South Korea",
      "aliases": [
-      "korea"
+      "korea",
+      "Republic of Korea",
+      "ROK"
      ],
      "p": 0.074
     },
@@ -34,7 +40,10 @@
     },
     {
      "main": "Thailand",
-     "p": 0.054
+     "p": 0.054,
+     "aliases": [
+      "Siam"
+     ]
     },
     {
      "main": "Indonesia",
@@ -50,7 +59,11 @@
     },
     {
      "main": "North Korea",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "DPRK",
+      "Democratic People's Republic of Korea"
+     ]
     },
     {
      "main": "Malaysia",
@@ -70,7 +83,10 @@
     },
     {
      "main": "Sri Lanka",
-     "p": 0.015
+     "p": 0.015,
+     "aliases": [
+      "Ceylon"
+     ]
     },
     {
      "main": "Afghanistan",
@@ -78,7 +94,10 @@
     },
     {
      "main": "Iran",
-     "p": 0.012
+     "p": 0.012,
+     "aliases": [
+      "Persia"
+     ]
     },
     {
      "main": "Iraq",
@@ -86,7 +105,10 @@
     },
     {
      "main": "Saudi Arabia",
-     "p": 0.0097
+     "p": 0.0097,
+     "aliases": [
+      "KSA"
+     ]
     },
     {
      "main": "Israel",
@@ -98,18 +120,26 @@
     },
     {
      "main": "Cambodia",
-     "p": 0.0069
+     "p": 0.0069,
+     "aliases": [
+      "Kampuchea"
+     ]
     },
     {
      "main": "Myanmar",
      "aliases": [
-      "burma"
+      "burma",
+      "Republic of the Union of Myanmar"
      ],
      "p": 0.0061
     },
     {
      "main": "Taiwan",
-     "p": 0.0054
+     "p": 0.0054,
+     "aliases": [
+      "Republic of China",
+      "ROC"
+     ]
     },
     {
      "main": "Syria",
@@ -130,13 +160,17 @@
     {
      "main": "United Arab Emirates",
      "aliases": [
-      "uae"
+      "uae",
+      "Emirates"
      ],
      "p": 0.003
     },
     {
      "main": "Laos",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Lao PDR"
+     ]
     },
     {
      "main": "Bhutan",
@@ -144,7 +178,10 @@
     },
     {
      "main": "Brunei",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Brunei Darussalam"
+     ]
     },
     {
      "main": "Timor-Leste",
@@ -187,7 +224,11 @@
     },
     {
      "main": "Kyrgyzstan",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Kyrgyz Republic",
+      "Kirghizia"
+     ]
     },
     {
      "main": "Kazakhstan",
@@ -202,7 +243,10 @@
    "answers": [
     {
      "main": "Egypt",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Arab Republic of Egypt"
+     ]
     },
     {
      "main": "Nigeria",
@@ -210,7 +254,11 @@
     },
     {
      "main": "South Africa",
-     "p": 0.092
+     "p": 0.092,
+     "aliases": [
+      "RSA",
+      "Republic of South Africa"
+     ]
     },
     {
      "main": "Kenya",
@@ -222,11 +270,17 @@
     },
     {
      "main": "Morocco",
-     "p": 0.059
+     "p": 0.059,
+     "aliases": [
+      "Kingdom of Morocco"
+     ]
     },
     {
      "main": "Ghana",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Gold Coast"
+     ]
     },
     {
      "main": "Algeria",
@@ -254,7 +308,10 @@
     },
     {
      "main": "Tanzania",
-     "p": 0.015
+     "p": 0.015,
+     "aliases": [
+      "United Republic of Tanzania"
+     ]
     },
     {
      "main": "Uganda",
@@ -290,11 +347,17 @@
     },
     {
      "main": "Zambia",
-     "p": 0.0074
+     "p": 0.0074,
+     "aliases": [
+      "Northern Rhodesia"
+     ]
     },
     {
      "main": "Zimbabwe",
-     "p": 0.0066
+     "p": 0.0066,
+     "aliases": [
+      "Rhodesia"
+     ]
     },
     {
      "main": "Mozambique",
@@ -310,7 +373,10 @@
     },
     {
      "main": "Botswana",
-     "p": 0.0041
+     "p": 0.0041,
+     "aliases": [
+      "Bechuanaland"
+     ]
     },
     {
      "main": "Senegal",
@@ -353,7 +419,10 @@
     },
     {
      "main": "Burkina Faso",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Upper Volta"
+     ]
     },
     {
      "main": "Guinea",
@@ -383,7 +452,10 @@
     },
     {
      "main": "Benin",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Dahomey"
+     ]
     },
     {
      "main": "Togo",
@@ -414,16 +486,23 @@
     },
     {
      "main": "Malawi",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "Nyasaland"
+     ]
     },
     {
      "main": "Lesotho",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Basutoland"
+     ]
     },
     {
      "main": "Eswatini",
      "aliases": [
-      "Swaziland"
+      "Swaziland",
+      "Kingdom of Eswatini"
      ],
      "p": 0.00016
     },
@@ -456,14 +535,16 @@
     {
      "main": "Mercator projection",
      "aliases": [
-      "Mercator"
+      "Mercator",
+      "Mercator map"
      ],
      "p": 0.17
     },
     {
      "main": "Robinson projection",
      "aliases": [
-      "Robinson"
+      "Robinson",
+      "Robinson map"
      ],
      "p": 0.15
     },
@@ -473,93 +554,166 @@
     },
     {
      "main": "Political map",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Political"
+     ]
     },
     {
      "main": "Physical map",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Physical"
+     ]
     },
     {
      "main": "Peters projection",
      "aliases": [
-      "Gall-Peters"
+      "Gall-Peters",
+      "Peters",
+      "Gall-Peters projection"
      ],
      "p": 0.041
     },
     {
      "main": "Choropleth map",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Choropleth maps",
+      "Chloropleth map"
+     ]
     },
     {
      "main": "Dot density map",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Dot map",
+      "Dot distribution map"
+     ]
     },
     {
      "main": "Topographic map",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Topo map",
+      "Contour map"
+     ]
     },
     {
      "main": "Thematic map",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Thematic"
+     ]
     },
     {
      "main": "Reference map",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "General reference map"
+     ]
     },
     {
      "main": "Goode homolosine",
      "aliases": [
-      "Goode's"
+      "Goode's",
+      "Goode homolosine projection",
+      "Interrupted projection",
+      "Goode's homolosine"
      ],
      "p": 0.0021
     },
     {
      "main": "Winkel tripel",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Winkel tripel projection",
+      "Winkel triple"
+     ]
     },
     {
      "main": "Azimuthal projection",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Azimuthal",
+      "Planar projection",
+      "Polar projection"
+     ]
     },
     {
      "main": "Conic projection",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Conic",
+      "Conical projection"
+     ]
     },
     {
      "main": "Cartogram",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Cartograms"
+     ]
     },
     {
      "main": "Isoline map",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Isoline",
+      "Isopleth map",
+      "Isarithmic map"
+     ]
     },
     {
      "main": "Proportional symbol map",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Graduated symbol map",
+      "Proportional symbols"
+     ]
     },
     {
      "main": "Flow-line map",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Flow map"
+     ]
     },
     {
      "main": "Polyconic projection",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Polyconic"
+     ]
     },
     {
      "main": "Dymaxion map",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Dymaxion",
+      "Fuller projection"
+     ]
     },
     {
      "main": "Equal-area projection",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Equal-area"
+     ]
     },
     {
      "main": "Conformal projection",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Conformal"
+     ]
     },
     {
      "main": "Mollweide",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Mollweide projection"
+     ]
     },
     {
      "main": "Choropleth",
@@ -579,11 +733,18 @@
    "answers": [
     {
      "main": "GPS",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Global Positioning System"
+     ]
     },
     {
      "main": "GIS",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Geographic Information System",
+      "Geographic information systems"
+     ]
     },
     {
      "main": "Map",
@@ -591,11 +752,18 @@
     },
     {
      "main": "Satellite imagery",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Satellite images",
+      "Satellite photos"
+     ]
     },
     {
      "main": "Census",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Census data"
+     ]
     },
     {
      "main": "Remote sensing",
@@ -603,23 +771,40 @@
     },
     {
      "main": "Latitude and longitude",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Coordinates",
+      "Lat and long"
+     ]
     },
     {
      "main": "Field observation",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Fieldwork"
+     ]
     },
     {
      "main": "Survey",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Surveys"
+     ]
     },
     {
      "main": "Aerial photography",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Aerial photos",
+      "Aerial photographs"
+     ]
     },
     {
      "main": "LiDAR",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Light detection and ranging"
+     ]
     },
     {
      "main": "Geocaching",
@@ -639,15 +824,27 @@
     },
     {
      "main": "Geotagging",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Geotags"
+     ]
     },
     {
      "main": "Crowdsourced mapping",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Crowdsourcing",
+      "Volunteered geographic information",
+      "VGI"
+     ]
     },
     {
      "main": "Drone imagery",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Drones",
+      "UAV imagery"
+     ]
     },
     {
      "main": "Geodatabase",
@@ -655,15 +852,24 @@
     },
     {
      "main": "Raster data",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Raster"
+     ]
     },
     {
      "main": "Vector data",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Vector"
+     ]
     },
     {
      "main": "Global positioning satellites",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "GPS satellites"
+     ]
     }
    ],
    "decoys": [
@@ -699,11 +905,17 @@
     },
     {
      "main": "Absolute location",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Absolute"
+     ]
     },
     {
      "main": "Relative location",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Relative"
+     ]
     },
     {
      "main": "Site",
@@ -715,7 +927,10 @@
     },
     {
      "main": "Time-space compression",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Space-time compression"
+     ]
     },
     {
      "main": "Distance decay",
@@ -727,11 +942,18 @@
     },
     {
      "main": "Placelessness",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Placeless"
+     ]
     },
     {
      "main": "Toponym",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Toponyms",
+      "Place name"
+     ]
     },
     {
      "main": "Friction of distance",
@@ -755,11 +977,18 @@
     },
     {
      "main": "Clustering",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Clustered",
+      "Agglomeration"
+     ]
     },
     {
      "main": "Dispersion",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Dispersed"
+     ]
     },
     {
      "main": "Density",
@@ -802,27 +1031,48 @@
     },
     {
      "main": "Relocation diffusion",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Relocation"
+     ]
     },
     {
      "main": "Expansion diffusion",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Expansion"
+     ]
     },
     {
      "main": "Hierarchical diffusion",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Hierarchical",
+      "Hierarchal diffusion"
+     ]
     },
     {
      "main": "Contagious diffusion",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Contagious",
+      "Contagion diffusion"
+     ]
     },
     {
      "main": "Stimulus diffusion",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Stimulus"
+     ]
     },
     {
      "main": "Reverse hierarchical diffusion",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Reverse hierarchical",
+      "Reverse hierarchy diffusion"
+     ]
     },
     {
      "main": "Hearth",
@@ -830,7 +1080,10 @@
     },
     {
      "main": "Cultural hearth",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Hearths"
+     ]
     },
     {
      "main": "Node",
@@ -838,11 +1091,17 @@
     },
     {
      "main": "Core",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Core region"
+     ]
     },
     {
      "main": "Periphery",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Peripheral region"
+     ]
     },
     {
      "main": "Uniform region",
@@ -858,11 +1117,18 @@
     },
     {
      "main": "Time-distance decay",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Distance decay"
+     ]
     },
     {
      "main": "Mental map",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Mental maps",
+      "Cognitive map"
+     ]
     },
     {
      "main": "The South as a perceptual region",
@@ -894,19 +1160,34 @@
    "answers": [
     {
      "main": "Population density",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Density"
+     ]
     },
     {
      "main": "Birth rate",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Natality"
+     ]
     },
     {
      "main": "Death rate",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Mortality rate",
+      "Mortality"
+     ]
     },
     {
      "main": "Population pyramid",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Age-sex pyramid",
+      "Age structure diagram",
+      "Population pyramids"
+     ]
     },
     {
      "main": "Overpopulation",
@@ -926,11 +1207,19 @@
     },
     {
      "main": "Total fertility rate",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "TFR",
+      "Fertility rate"
+     ]
     },
     {
      "main": "Infant mortality rate",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "IMR",
+      "Infant mortality"
+     ]
     },
     {
      "main": "Life expectancy",
@@ -938,15 +1227,26 @@
     },
     {
      "main": "Crude birth rate",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "CBR"
+     ]
     },
     {
      "main": "Crude death rate",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "CDR"
+     ]
     },
     {
      "main": "Rate of natural increase",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "RNI",
+      "Natural increase rate",
+      "Natural increase"
+     ]
     },
     {
      "main": "Doubling time",
@@ -954,7 +1254,10 @@
     },
     {
      "main": "Dependency ratio",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Dependency"
+     ]
     },
     {
      "main": "Sex ratio",
@@ -974,19 +1277,34 @@
     },
     {
      "main": "Replacement rate",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Replacement level fertility",
+      "Replacement level"
+     ]
     },
     {
      "main": "Anti-natalist policy",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Anti-natalist"
+     ]
     },
     {
      "main": "Pro-natalist policy",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Pro-natalist"
+     ]
     },
     {
      "main": "Malthusian theory",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Malthusian",
+      "Malthusianism",
+      "Malthus"
+     ]
     }
    ],
    "decoys": [
@@ -1018,7 +1336,11 @@
     },
     {
      "main": "Demographic transition model",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "DTM",
+      "Demographic transition"
+     ]
     },
     {
      "main": "Stage 5",
@@ -1038,23 +1360,40 @@
     },
     {
      "main": "Epidemiologic transition model",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Epidemiological transition",
+      "ETM",
+      "Epidemiologic transition"
+     ]
     },
     {
      "main": "Pre-industrial stage",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Pre-industrial"
+     ]
     },
     {
      "main": "Transitional stage",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Transitional"
+     ]
     },
     {
      "main": "Industrial stage",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Industrial"
+     ]
     },
     {
      "main": "Post-industrial stage",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Post-industrial"
+     ]
     },
     {
      "main": "Population decline",
@@ -1062,19 +1401,32 @@
     },
     {
      "main": "Neo-Malthusians",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Neo-Malthusian",
+      "Neo-Malthusianism"
+     ]
     },
     {
      "main": "Thomas Malthus",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Malthus"
+     ]
     },
     {
      "main": "Ester Boserup",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Boserup"
+     ]
     },
     {
      "main": "Zero population growth",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "ZPG"
+     ]
     },
     {
      "main": "Demographic dividend",
@@ -1082,7 +1434,10 @@
     },
     {
      "main": "Aging population",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "Ageing population"
+     ]
     },
     {
      "main": "Pandemics stage",
@@ -1102,11 +1457,19 @@
    "answers": [
     {
      "main": "Jobs",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Employment",
+      "Work"
+     ]
     },
     {
      "main": "War",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Conflict",
+      "Armed conflict"
+     ]
     },
     {
      "main": "Better schools",
@@ -1114,7 +1477,10 @@
     },
     {
      "main": "Natural disasters",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Natural disaster"
+     ]
     },
     {
      "main": "Family",
@@ -1122,11 +1488,17 @@
     },
     {
      "main": "Political persecution",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Persecution"
+     ]
     },
     {
      "main": "Economic opportunity",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Economic opportunities"
+     ]
     },
     {
      "main": "Climate change",
@@ -1150,27 +1522,47 @@
     },
     {
      "main": "Intervening obstacle",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Intervening obstacles"
+     ]
     },
     {
      "main": "Intervening opportunity",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Intervening opportunities"
+     ]
     },
     {
      "main": "Environmental refugees",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Environmental refugee",
+      "Climate refugees"
+     ]
     },
     {
      "main": "Gravity model",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Gravity model of migration"
+     ]
     },
     {
      "main": "Ravenstein's laws",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Ravenstein's laws of migration",
+      "Laws of migration"
+     ]
     },
     {
      "main": "Remittances",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Remittance"
+     ]
     },
     {
      "main": "Brain drain",
@@ -1186,11 +1578,18 @@
     },
     {
      "main": "Guest workers",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Guest worker"
+     ]
     },
     {
      "main": "Asylum seekers",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Asylum seeker",
+      "Asylum"
+     ]
     },
     {
      "main": "Forced migration",
@@ -1214,15 +1613,26 @@
    "answers": [
     {
      "main": "Immigration",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Immigrant",
+      "Immigrants"
+     ]
     },
     {
      "main": "Emigration",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Emigrant",
+      "Emigrants"
+     ]
     },
     {
      "main": "Refugee",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Refugees"
+     ]
     },
     {
      "main": "Internal migration",
@@ -1242,7 +1652,10 @@
     },
     {
      "main": "Rural-to-urban migration",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Urbanward migration"
+     ]
     },
     {
      "main": "Chain migration",
@@ -1250,16 +1663,25 @@
     },
     {
      "main": "Seasonal migration",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Seasonal migrant",
+      "Seasonal workers"
+     ]
     },
     {
      "main": "Asylum seeker",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Asylum seekers"
+     ]
     },
     {
      "main": "Internally displaced person",
      "aliases": [
-      "IDP"
+      "IDP",
+      "Internally displaced people",
+      "IDPs"
      ],
      "p": 0.0021
     },
@@ -1285,11 +1707,18 @@
     },
     {
      "main": "Guest worker",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Guest workers",
+      "Gastarbeiter"
+     ]
     },
     {
      "main": "Counterurbanization",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Counterurbanisation"
+     ]
     },
     {
      "main": "Return migration",
@@ -1297,7 +1726,12 @@
     },
     {
      "main": "Undocumented migrant",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Undocumented immigrant",
+      "Illegal immigrant",
+      "Unauthorized migrant"
+     ]
     },
     {
      "main": "Transnational migration",
@@ -1341,15 +1775,24 @@
     },
     {
      "main": "Traditions",
-     "p": 0.074
+     "p": 0.074,
+     "aliases": [
+      "Tradition"
+     ]
     },
     {
      "main": "Folk culture",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Folk"
+     ]
     },
     {
      "main": "Popular culture",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Pop culture"
+     ]
     },
     {
      "main": "Ethnicity",
@@ -1357,11 +1800,17 @@
     },
     {
      "main": "Customs",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Custom"
+     ]
     },
     {
      "main": "Cultural landscape",
-     "p": 0.024
+     "p": 0.024,
+     "aliases": [
+      "Built environment"
+     ]
     },
     {
      "main": "Taboo",
@@ -1385,7 +1834,10 @@
     },
     {
      "main": "Cultural relativism",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Cultural relativity"
+     ]
     },
     {
      "main": "Ethnocentrism",
@@ -1409,19 +1861,32 @@
     },
     {
      "main": "Ethnic enclave",
-     "p": 0.00047
+     "p": 0.00047,
+     "aliases": [
+      "Ethnic enclaves",
+      "Ethnic neighborhood"
+     ]
     },
     {
      "main": "Cultural convergence",
-     "p": 0.00041
+     "p": 0.00041,
+     "aliases": [
+      "Convergence"
+     ]
     },
     {
      "main": "Cultural divergence",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Divergence"
+     ]
     },
     {
      "main": "Diaspora",
-     "p": 0.00031
+     "p": 0.00031,
+     "aliases": [
+      "Diasporas"
+     ]
     }
    ],
    "decoys": [
@@ -1445,7 +1910,10 @@
     },
     {
      "main": "Afro-Asiatic",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Hamito-Semitic"
+     ]
     },
     {
      "main": "Niger-Congo",
@@ -1469,7 +1937,10 @@
     },
     {
      "main": "Japonic",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Japanese"
+     ]
     },
     {
      "main": "Austroasiatic",
@@ -1481,7 +1952,11 @@
     },
     {
      "main": "Khoisan",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Khoe",
+      "Click languages"
+     ]
     },
     {
      "main": "Turkic",
@@ -1489,11 +1964,17 @@
     },
     {
      "main": "Koreanic",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Korean"
+     ]
     },
     {
      "main": "Tai-Kadai",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Kra-Dai"
+     ]
     },
     {
      "main": "Na-Dene",
@@ -1501,11 +1982,17 @@
     },
     {
      "main": "Eskimo-Aleut",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Eskaleut"
+     ]
     },
     {
      "main": "Quechuan",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Quechua"
+     ]
     },
     {
      "main": "Mayan",
@@ -1548,39 +2035,67 @@
    "answers": [
     {
      "main": "Christianity",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Christian"
+     ]
     },
     {
      "main": "Islam",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Muslim"
+     ]
     },
     {
      "main": "Hinduism",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Hindu"
+     ]
     },
     {
      "main": "Buddhism",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Buddhist"
+     ]
     },
     {
      "main": "Judaism",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Jewish"
+     ]
     },
     {
      "main": "Sikhism",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Sikh"
+     ]
     },
     {
      "main": "Universalizing religion",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Universalizing",
+      "Universal religion"
+     ]
     },
     {
      "main": "Ethnic religion",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Ethnic religions"
+     ]
     },
     {
      "main": "Shinto",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Shintoism"
+     ]
     },
     {
      "main": "Taoism",
@@ -1599,19 +2114,31 @@
     },
     {
      "main": "Jainism",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Jain"
+     ]
     },
     {
      "main": "Zoroastrianism",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Zoroastrian"
+     ]
     },
     {
      "main": "Baha'i",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Baha'i Faith"
+     ]
     },
     {
      "main": "Sacred space",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Sacred site"
+     ]
     },
     {
      "main": "Pilgrimage",
@@ -1619,7 +2146,10 @@
     },
     {
      "main": "Mecca",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Makkah"
+     ]
     },
     {
      "main": "Jerusalem",
@@ -1631,7 +2161,10 @@
     },
     {
      "main": "Missionaries",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Missionary"
+     ]
     },
     {
      "main": "Secularism",
@@ -1639,19 +2172,32 @@
     },
     {
      "main": "Theravada",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Theravada Buddhism"
+     ]
     },
     {
      "main": "Mahayana",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Mahayana Buddhism"
+     ]
     },
     {
      "main": "Sunni",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Sunni Islam"
+     ]
     },
     {
      "main": "Shia",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Shia Islam",
+      "Shiite"
+     ]
     }
    ],
    "decoys": [
@@ -1667,23 +2213,38 @@
    "answers": [
     {
      "main": "Buildings",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Building"
+     ]
     },
     {
      "main": "Roads",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Road"
+     ]
     },
     {
      "main": "Churches",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Church"
+     ]
     },
     {
      "main": "Farms",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Farm"
+     ]
     },
     {
      "main": "Statues",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Statue"
+     ]
     },
     {
      "main": "Architecture",
@@ -1691,11 +2252,17 @@
     },
     {
      "main": "Monuments",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Monument"
+     ]
     },
     {
      "main": "Signs",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Signage"
+     ]
     },
     {
      "main": "Place names",
@@ -1703,7 +2270,11 @@
     },
     {
      "main": "Cemeteries",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Cemetery",
+      "Graveyards"
+     ]
     },
     {
      "main": "Religious structures",
@@ -1727,27 +2298,45 @@
     },
     {
      "main": "Shotgun houses",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Shotgun house"
+     ]
     },
     {
      "main": "Pagodas",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Pagoda"
+     ]
     },
     {
      "main": "Minarets",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Minaret"
+     ]
     },
     {
      "main": "Gurdwaras",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Gurdwara"
+     ]
     },
     {
      "main": "Ethnic neighborhoods",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Ethnic neighborhood"
+     ]
     },
     {
      "main": "Murals",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Mural"
+     ]
     },
     {
      "main": "Land survey patterns",
@@ -1755,7 +2344,10 @@
     },
     {
      "main": "Long lots",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Long lot"
+     ]
     },
     {
      "main": "Metes and bounds",
@@ -1786,7 +2378,10 @@
     },
     {
      "main": "Geometric boundary",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Geometric"
+     ]
     },
     {
      "main": "Border",
@@ -1794,27 +2389,46 @@
     },
     {
      "main": "Cultural boundary",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Cultural"
+     ]
     },
     {
      "main": "Antecedent boundary",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Antecedent"
+     ]
     },
     {
      "main": "Subsequent boundary",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Subsequent"
+     ]
     },
     {
      "main": "Superimposed boundary",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Superimposed"
+     ]
     },
     {
      "main": "Relic boundary",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Relict boundary",
+      "Relic"
+     ]
     },
     {
      "main": "Consequent boundary",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Consequent"
+     ]
     },
     {
      "main": "Demilitarized zone",
@@ -1829,19 +2443,31 @@
     },
     {
      "main": "Allocational dispute",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Allocational boundary dispute"
+     ]
     },
     {
      "main": "Definitional dispute",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Definitional boundary dispute"
+     ]
     },
     {
      "main": "Locational dispute",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Locational boundary dispute"
+     ]
     },
     {
      "main": "Operational dispute",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Operational boundary dispute"
+     ]
     },
     {
      "main": "Exclusive economic zone",
@@ -1852,7 +2478,10 @@
     },
     {
      "main": "Territorial sea",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Territorial waters"
+     ]
     },
     {
      "main": "Contiguous zone",
@@ -1860,7 +2489,11 @@
     },
     {
      "main": "Law of the Sea",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "UNCLOS",
+      "UN Convention on the Law of the Sea"
+     ]
     },
     {
      "main": "Maritime boundary",
@@ -1908,7 +2541,10 @@
     },
     {
      "main": "Stateless nation",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Stateless nations"
+     ]
     },
     {
      "main": "Colonialism",
@@ -1924,7 +2560,11 @@
     },
     {
      "main": "Supranational organization",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Supranationalism",
+      "Supranational organisation"
+     ]
     },
     {
      "main": "Multistate nation",
@@ -1948,19 +2588,32 @@
     },
     {
      "main": "Centripetal force",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Centripetal"
+     ]
     },
     {
      "main": "Centrifugal force",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Centrifugal"
+     ]
     },
     {
      "main": "Unitary state",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Unitary"
+     ]
     },
     {
      "main": "Federal state",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Federal",
+      "Federalism"
+     ]
     },
     {
      "main": "Microstate",
@@ -1984,7 +2637,10 @@
     },
     {
      "main": "Autonomous region",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Autonomous regions"
+     ]
     }
    ],
    "decoys": [
@@ -2000,43 +2656,83 @@
    "answers": [
     {
      "main": "Kurds",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Kurdish",
+      "Kurdistan"
+     ]
     },
     {
      "main": "Palestinians",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Palestinian",
+      "Palestine"
+     ]
     },
     {
      "main": "Catalans",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Catalan",
+      "Catalonia"
+     ]
     },
     {
      "main": "Basques",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Basque",
+      "Basque Country"
+     ]
     },
     {
      "main": "Tibetans",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Tibetan",
+      "Tibet"
+     ]
     },
     {
      "main": "Scots",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Scottish",
+      "Scotland"
+     ]
     },
     {
      "main": "Quebecois",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Quebec"
+     ]
     },
     {
      "main": "Chechens",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Chechen",
+      "Chechnya"
+     ]
     },
     {
      "main": "Uyghurs",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Uyghur",
+      "Uighurs",
+      "Uighur"
+     ]
     },
     {
      "main": "Tamils",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Tamil",
+      "Tamil Eelam"
+     ]
     },
     {
      "main": "Rohingya",
@@ -2044,23 +2740,44 @@
     },
     {
      "main": "Sahrawis",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Sahrawi",
+      "Western Sahara"
+     ]
     },
     {
      "main": "Flemish",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Flanders",
+      "Flemings"
+     ]
     },
     {
      "main": "Corsicans",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Corsican",
+      "Corsica"
+     ]
     },
     {
      "main": "Kashmiris",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Kashmiri",
+      "Kashmir"
+     ]
     },
     {
      "main": "Baluchis",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Baloch",
+      "Balochistan",
+      "Baluchistan"
+     ]
     },
     {
      "main": "Igbo",
@@ -2071,11 +2788,18 @@
     },
     {
      "main": "Ainu",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Ainu people"
+     ]
     },
     {
      "main": "Sami",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Saami",
+      "Lapps"
+     ]
     },
     {
      "main": "Romani",
@@ -2090,15 +2814,26 @@
     },
     {
      "main": "Bretons",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Breton",
+      "Brittany"
+     ]
     },
     {
      "main": "Assyrians",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Assyrian"
+     ]
     },
     {
      "main": "Abkhazians",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Abkhaz",
+      "Abkhazia"
+     ]
     }
    ],
    "decoys": [
@@ -2139,15 +2874,24 @@
     },
     {
      "main": "African Union",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "AU"
+     ]
     },
     {
      "main": "ASEAN",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Association of Southeast Asian Nations"
+     ]
     },
     {
      "main": "OPEC",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Organization of the Petroleum Exporting Countries"
+     ]
     },
     {
      "main": "World Trade Organization",
@@ -2158,27 +2902,46 @@
     },
     {
      "main": "Commonwealth of Nations",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "The Commonwealth",
+      "British Commonwealth"
+     ]
     },
     {
      "main": "Arab League",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "League of Arab States"
+     ]
     },
     {
      "main": "Mercosur",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Mercosul"
+     ]
     },
     {
      "main": "Organization of American States",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "OAS"
+     ]
     },
     {
      "main": "G7",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Group of Seven"
+     ]
     },
     {
      "main": "G20",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Group of Twenty"
+     ]
     },
     {
      "main": "BRICS",
@@ -2186,11 +2949,18 @@
     },
     {
      "main": "Shanghai Cooperation Organisation",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "SCO",
+      "Shanghai Cooperation Organization"
+     ]
     },
     {
      "main": "IMF",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "International Monetary Fund"
+     ]
     },
     {
      "main": "World Bank",
@@ -2198,19 +2968,31 @@
     },
     {
      "main": "Council of Europe",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "CoE"
+     ]
     },
     {
      "main": "Gulf Cooperation Council",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "GCC"
+     ]
     },
     {
      "main": "ECOWAS",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Economic Community of West African States"
+     ]
     },
     {
      "main": "APEC",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Asia-Pacific Economic Cooperation"
+     ]
     },
     {
      "main": "Andean Community",
@@ -2218,7 +3000,10 @@
     },
     {
      "main": "CARICOM",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Caribbean Community"
+     ]
     }
    ],
    "decoys": [
@@ -2234,23 +3019,41 @@
    "answers": [
     {
      "main": "Compact",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Compact state"
+     ]
     },
     {
      "main": "Elongated",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Elongated state",
+      "Attenuated state"
+     ]
     },
     {
      "main": "Prorupted",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Prorupt",
+      "Prorupted state",
+      "Protruded"
+     ]
     },
     {
      "main": "Fragmented",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Fragmented state"
+     ]
     },
     {
      "main": "Perforated",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Perforated state"
+     ]
     },
     {
      "main": "Chile",
@@ -2298,7 +3101,10 @@
     },
     {
      "main": "Vatican City",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Vatican"
+     ]
     },
     {
      "main": "Norway",
@@ -2310,7 +3116,12 @@
     },
     {
      "main": "Democratic Republic of the Congo",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "DRC",
+      "DR Congo",
+      "Congo"
+     ]
     },
     {
      "main": "Rwanda",
@@ -2338,35 +3149,60 @@
    "answers": [
     {
      "main": "Heartland theory",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Heartland",
+      "Mackinder's heartland theory"
+     ]
     },
     {
      "main": "Rimland theory",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Rimland"
+     ]
     },
     {
      "main": "Organic theory",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Organic state theory"
+     ]
     },
     {
      "main": "Domino theory",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Domino effect"
+     ]
     },
     {
      "main": "Halford Mackinder",
-     "p": 0.05
+     "p": 0.05,
+     "aliases": [
+      "Mackinder"
+     ]
     },
     {
      "main": "Nicholas Spykman",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Spykman"
+     ]
     },
     {
      "main": "Friedrich Ratzel",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Ratzel"
+     ]
     },
     {
      "main": "World-systems theory",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "World-system theory"
+     ]
     },
     {
      "main": "Shatterbelt theory",
@@ -2374,7 +3210,10 @@
     },
     {
      "main": "Core-periphery model",
-     "p": 0.0022
+     "p": 0.0022,
+     "aliases": [
+      "Core-periphery"
+     ]
     },
     {
      "main": "Fortress world",
@@ -2382,7 +3221,10 @@
     },
     {
      "main": "Clash of civilizations",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Huntington"
+     ]
     },
     {
      "main": "Lebensraum",
@@ -2402,7 +3244,10 @@
     },
     {
      "main": "Wallerstein",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Immanuel Wallerstein"
+     ]
     },
     {
      "main": "Semi-periphery",
@@ -2429,15 +3274,25 @@
     },
     {
      "main": "Commercial agriculture",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Commercial farming"
+     ]
     },
     {
      "main": "Organic farming",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Organic agriculture"
+     ]
     },
     {
      "main": "Plantation agriculture",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Plantation",
+      "Plantations"
+     ]
     },
     {
      "main": "Ranching",
@@ -2446,29 +3301,48 @@
     {
      "main": "Shifting cultivation",
      "aliases": [
-      "slash and burn"
+      "slash and burn",
+      "Swidden",
+      "Swidden agriculture"
      ],
      "p": 0.041
     },
     {
      "main": "Pastoral nomadism",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Pastoralism",
+      "Nomadic herding"
+     ]
     },
     {
      "main": "Intensive agriculture",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Intensive farming"
+     ]
     },
     {
      "main": "Extensive agriculture",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Extensive farming"
+     ]
     },
     {
      "main": "Mediterranean agriculture",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Mediterranean farming"
+     ]
     },
     {
      "main": "Mixed crop and livestock",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Mixed farming",
+      "Mixed crop and livestock farming"
+     ]
     },
     {
      "main": "Truck farming",
@@ -2495,7 +3369,12 @@
     },
     {
      "main": "Wet rice farming",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Wet rice",
+      "Paddy farming",
+      "Rice paddies"
+     ]
     },
     {
      "main": "Agribusiness",
@@ -2503,7 +3382,10 @@
     },
     {
      "main": "Monocropping",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Monoculture"
+     ]
     },
     {
      "main": "Polyculture",
@@ -2511,11 +3393,17 @@
     },
     {
      "main": "Aquaculture",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Fish farming"
+     ]
     },
     {
      "main": "Terrace farming",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Terracing"
+     ]
     },
     {
      "main": "Transhumance",
@@ -2544,7 +3432,8 @@
     {
      "main": "Neolithic Revolution",
      "aliases": [
-      "First Agricultural Revolution"
+      "First Agricultural Revolution",
+      "Agricultural Revolution"
      ],
      "p": 0.19
     },
@@ -2554,7 +3443,12 @@
     },
     {
      "main": "GMOs",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "GMO",
+      "Genetically modified organisms",
+      "Genetic modification"
+     ]
     },
     {
      "main": "Tractor",
@@ -2578,23 +3472,41 @@
     },
     {
      "main": "Domestication of animals",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Animal domestication"
+     ]
     },
     {
      "main": "Seed drill",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Jethro Tull"
+     ]
     },
     {
      "main": "High-yield varieties",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "HYVs",
+      "High yield seeds",
+      "HYV"
+     ]
     },
     {
      "main": "Fertilizers",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Fertilizer",
+      "Chemical fertilizers"
+     ]
     },
     {
      "main": "Pesticides",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Pesticide"
+     ]
     },
     {
      "main": "Mechanization",
@@ -2626,11 +3538,17 @@
     },
     {
      "main": "Norman Borlaug",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Borlaug"
+     ]
     },
     {
      "main": "Agricultural hearths",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Agricultural hearth"
+     ]
     },
     {
      "main": "Fertile Crescent",
@@ -2650,7 +3568,11 @@
    "answers": [
     {
      "main": "Von Thünen model",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Von Thünen",
+      "Von Thünen's model"
+     ]
     },
     {
      "main": "Market",
@@ -2658,7 +3580,11 @@
     },
     {
      "main": "Transportation cost",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Transportation costs",
+      "Transport costs"
+     ]
     },
     {
      "main": "Land rent",
@@ -2666,23 +3592,40 @@
     },
     {
      "main": "Dairy ring",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Dairy"
+     ]
     },
     {
      "main": "Forest ring",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Forestry ring",
+      "Forest"
+     ]
     },
     {
      "main": "Grain ring",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Grain"
+     ]
     },
     {
      "main": "Ranching ring",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Ranching",
+      "Livestock ring"
+     ]
     },
     {
      "main": "Bid-rent theory",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Bid-rent"
+     ]
     },
     {
      "main": "Isolated state",
@@ -2698,7 +3641,11 @@
     },
     {
      "main": "Long-lot system",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Long lot",
+      "Long lots"
+     ]
     },
     {
      "main": "Clustered settlement",
@@ -2718,15 +3665,24 @@
     },
     {
      "main": "Commodity chain",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Commodity chains"
+     ]
     },
     {
      "main": "Economies of scale",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Economy of scale"
+     ]
     },
     {
      "main": "Food desert",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Food deserts"
+     ]
     },
     {
      "main": "Value-added specialty crops",
@@ -2769,7 +3725,10 @@
     },
     {
      "main": "Potatoes",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Potato"
+     ]
     },
     {
      "main": "Barley",
@@ -2777,7 +3736,12 @@
     },
     {
      "main": "Soybeans",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Soy",
+      "Soya",
+      "Soybean"
+     ]
     },
     {
      "main": "Millet",
@@ -2793,7 +3757,10 @@
     },
     {
      "main": "Beans",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Bean"
+     ]
     },
     {
      "main": "Coffee",
@@ -2801,11 +3768,18 @@
     },
     {
      "main": "Cassava",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Manioc",
+      "Yuca"
+     ]
     },
     {
      "main": "Yams",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Yam"
+     ]
     },
     {
      "main": "Teff",
@@ -2817,7 +3791,10 @@
     },
     {
      "main": "Sugarcane",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Sugar"
+     ]
     },
     {
      "main": "Cotton",
@@ -2829,7 +3806,11 @@
     },
     {
      "main": "Cacao",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Cocoa",
+      "Chocolate"
+     ]
     },
     {
      "main": "Taro",
@@ -2849,15 +3830,28 @@
     },
     {
      "main": "Peanuts",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Peanut",
+      "Groundnuts"
+     ]
     },
     {
      "main": "Tomatoes",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Tomato"
+     ]
     },
     {
      "main": "Chili peppers",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Chili pepper",
+      "Chilies",
+      "Chiles",
+      "Peppers"
+     ]
     }
    ],
    "decoys": [
@@ -2874,32 +3868,42 @@
     {
      "main": "Concentric zone model",
      "aliases": [
-      "Burgess model"
+      "Burgess model",
+      "Concentric zone",
+      "Concentric zones"
      ],
      "p": 0.24
     },
     {
      "main": "Sector model",
      "aliases": [
-      "Hoyt model"
+      "Hoyt model",
+      "Hoyt sector model"
      ],
      "p": 0.21
     },
     {
      "main": "Multiple nuclei model",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Multiple nuclei",
+      "Harris-Ullman model",
+      "Harris and Ullman model"
+     ]
     },
     {
      "main": "Galactic city model",
      "aliases": [
-      "edge city model"
+      "edge city model",
+      "Galactic city"
      ],
      "p": 0.059
     },
     {
      "main": "Latin American city model",
      "aliases": [
-      "Griffin-Ford model"
+      "Griffin-Ford model",
+      "Latin American model"
      ],
      "p": 0.052
     },
@@ -2909,19 +3913,32 @@
     },
     {
      "main": "Central place theory",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Central place"
+     ]
     },
     {
      "main": "Southeast Asian city model",
-     "p": 0.0029
+     "p": 0.0029,
+     "aliases": [
+      "Southeast Asian model"
+     ]
     },
     {
      "main": "African city model",
-     "p": 0.0025
+     "p": 0.0025,
+     "aliases": [
+      "African model"
+     ]
     },
     {
      "main": "Islamic city model",
-     "p": 0.0022
+     "p": 0.0022,
+     "aliases": [
+      "Islamic model",
+      "Middle Eastern city model"
+     ]
     },
     {
      "main": "Rank-size rule",
@@ -2937,7 +3954,10 @@
     },
     {
      "main": "Christaller",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Walter Christaller"
+     ]
     },
     {
      "main": "Harris and Ullman",
@@ -2969,11 +3989,18 @@
    "answers": [
     {
      "main": "Suburb",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Suburbs",
+      "Suburbanization"
+     ]
     },
     {
      "main": "Urban sprawl",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Sprawl"
+     ]
     },
     {
      "main": "Gentrification",
@@ -2981,7 +4008,10 @@
     },
     {
      "main": "Megacity",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Megacities"
+     ]
     },
     {
      "main": "Downtown",
@@ -3016,7 +4046,10 @@
     },
     {
      "main": "Boomburb",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Boomburbs"
+     ]
     },
     {
      "main": "Blockbusting",
@@ -3028,15 +4061,26 @@
     },
     {
      "main": "Squatter settlement",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Squatter settlements",
+      "Shantytown",
+      "Slum"
+     ]
     },
     {
      "main": "Favela",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Favelas"
+     ]
     },
     {
      "main": "Brownfield",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Brownfields"
+     ]
     },
     {
      "main": "Greenbelt",
@@ -3044,15 +4088,24 @@
     },
     {
      "main": "Infill",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Infill development"
+     ]
     },
     {
      "main": "Mixed-use development",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Mixed use"
+     ]
     },
     {
      "main": "Exurb",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Exurbs"
+     ]
     },
     {
      "main": "Primate city",
@@ -3064,19 +4117,32 @@
     },
     {
      "main": "World city",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Global city"
+     ]
     },
     {
      "main": "Informal sector",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Informal economy"
+     ]
     },
     {
      "main": "Zone in transition",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Zone of transition"
+     ]
     },
     {
      "main": "Disamenity zone",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Zones of disamenity",
+      "Disamenity"
+     ]
     }
    ],
    "decoys": [
@@ -3096,7 +4162,10 @@
     },
     {
      "main": "New York",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "New York City"
+     ]
     },
     {
      "main": "London",
@@ -3104,7 +4173,10 @@
     },
     {
      "main": "Mumbai",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Bombay"
+     ]
     },
     {
      "main": "Shanghai",
@@ -3112,7 +4184,10 @@
     },
     {
      "main": "Delhi",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "New Delhi"
+     ]
     },
     {
      "main": "São Paulo",
@@ -3123,7 +4198,11 @@
     },
     {
      "main": "Mexico City",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "CDMX",
+      "Ciudad de México"
+     ]
     },
     {
      "main": "Cairo",
@@ -3131,7 +4210,10 @@
     },
     {
      "main": "Beijing",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Peking"
+     ]
     },
     {
      "main": "Lagos",
@@ -3139,11 +4221,17 @@
     },
     {
      "main": "Los Angeles",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "LA"
+     ]
     },
     {
      "main": "Dhaka",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Dacca"
+     ]
     },
     {
      "main": "Karachi",
@@ -3151,11 +4239,17 @@
     },
     {
      "main": "Kolkata",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Calcutta"
+     ]
     },
     {
      "main": "Istanbul",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Constantinople"
+     ]
     },
     {
      "main": "Manila",
@@ -3179,7 +4273,10 @@
     },
     {
      "main": "Guangzhou",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Canton"
+     ]
     },
     {
      "main": "Shenzhen",
@@ -3187,7 +4284,10 @@
     },
     {
      "main": "Chongqing",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Chungking"
+     ]
     },
     {
      "main": "Tianjin",
@@ -3199,7 +4299,10 @@
     },
     {
      "main": "Bangalore",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Bengaluru"
+     ]
     }
    ],
    "decoys": [
@@ -3219,7 +4322,10 @@
     },
     {
      "main": "GNP",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Gross national product"
+     ]
     },
     {
      "main": "HDI",
@@ -3230,7 +4336,10 @@
     },
     {
      "main": "Literacy rate",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Literacy"
+     ]
     },
     {
      "main": "Life expectancy",
@@ -3238,27 +4347,45 @@
     },
     {
      "main": "GNI",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Gross national income"
+     ]
     },
     {
      "main": "GNI per capita",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Per capita GNI"
+     ]
     },
     {
      "main": "GDP per capita",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Per capita GDP"
+     ]
     },
     {
      "main": "Gender Inequality Index",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "GII"
+     ]
     },
     {
      "main": "Infant mortality",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Infant mortality rate"
+     ]
     },
     {
      "main": "PPP",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Purchasing power"
+     ]
     },
     {
      "main": "Purchasing power parity",
@@ -3266,11 +4393,18 @@
     },
     {
      "main": "Gini coefficient",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Gini index",
+      "Gini"
+     ]
     },
     {
      "main": "Multidimensional Poverty Index",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "MPI"
+     ]
     },
     {
      "main": "Access to clean water",
@@ -3286,7 +4420,10 @@
     },
     {
      "main": "Gender Development Index",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "GDI"
+     ]
     },
     {
      "main": "Sectoral structure",
@@ -3325,11 +4462,17 @@
     },
     {
      "main": "World-systems theory",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "World-system theory"
+     ]
     },
     {
      "main": "Dependency theory",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Dependency"
+     ]
     },
     {
      "main": "Core",
@@ -3345,11 +4488,17 @@
     },
     {
      "main": "Take-off stage",
-     "p": 0.04
+     "p": 0.04,
+     "aliases": [
+      "Takeoff"
+     ]
     },
     {
      "main": "High mass consumption",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Age of high mass consumption"
+     ]
     },
     {
      "main": "Wallerstein",
@@ -3357,7 +4506,10 @@
     },
     {
      "main": "Traditional society",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Traditional"
+     ]
     },
     {
      "main": "Preconditions for take-off",
@@ -3365,11 +4517,17 @@
     },
     {
      "main": "Drive to maturity",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Drive to maturity stage"
+     ]
     },
     {
      "main": "Modernization theory",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Modernization model"
+     ]
     },
     {
      "main": "Neocolonialism",
@@ -3377,7 +4535,11 @@
     },
     {
      "main": "Brandt Line",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "North-South divide",
+      "Global North and South"
+     ]
     },
     {
      "main": "Commodity dependence",
@@ -3389,7 +4551,11 @@
     },
     {
      "main": "Microfinance",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Microcredit",
+      "Microloans"
+     ]
     },
     {
      "main": "Neoliberalism",
@@ -3397,7 +4563,11 @@
     },
     {
      "main": "Structural adjustment",
-     "p": 0.00061
+     "p": 0.00061,
+     "aliases": [
+      "Structural adjustment programs",
+      "SAPs"
+     ]
     }
    ],
    "decoys": [
@@ -3413,15 +4583,24 @@
    "answers": [
     {
      "main": "Primary sector",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Primary"
+     ]
     },
     {
      "main": "Secondary sector",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Secondary"
+     ]
     },
     {
      "main": "Tertiary sector",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Tertiary"
+     ]
     },
     {
      "main": "Farming",
@@ -3433,15 +4612,24 @@
     },
     {
      "main": "Quaternary sector",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Quaternary"
+     ]
     },
     {
      "main": "Quinary sector",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Quinary"
+     ]
     },
     {
      "main": "Service sector",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Services"
+     ]
     },
     {
      "main": "Mining",
@@ -3457,11 +4645,18 @@
     },
     {
      "main": "Information technology",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "IT",
+      "Tech"
+     ]
     },
     {
      "main": "Research and development",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "R&D"
+     ]
     },
     {
      "main": "Government executives",
@@ -3521,7 +4716,10 @@
     },
     {
      "main": "Raw materials",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Raw material"
+     ]
     },
     {
      "main": "Transportation",
@@ -3537,31 +4735,54 @@
     },
     {
      "main": "Weber's least cost theory",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Weber",
+      "Least cost theory",
+      "Weber's model"
+     ]
     },
     {
      "main": "Agglomeration",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Agglomeration economies"
+     ]
     },
     {
      "main": "Break-of-bulk point",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Break of bulk"
+     ]
     },
     {
      "main": "Bulk-gaining industry",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Bulk gaining"
+     ]
     },
     {
      "main": "Bulk-reducing industry",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Bulk reducing"
+     ]
     },
     {
      "main": "Site factors",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Site"
+     ]
     },
     {
      "main": "Situation factors",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Situation"
+     ]
     },
     {
      "main": "Deglomeration",
@@ -3569,11 +4790,18 @@
     },
     {
      "main": "Just-in-time delivery",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Just in time",
+      "JIT"
+     ]
     },
     {
      "main": "Footloose industry",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Footloose"
+     ]
     },
     {
      "main": "Outsourcing",
@@ -3585,27 +4813,48 @@
     },
     {
      "main": "Special economic zone",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "SEZ",
+      "Special economic zones"
+     ]
     },
     {
      "main": "Export processing zone",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "EPZ",
+      "Export processing zones"
+     ]
     },
     {
      "main": "Maquiladora",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Maquiladoras",
+      "Maquila"
+     ]
     },
     {
      "main": "Growth pole",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Growth poles"
+     ]
     },
     {
      "main": "Labor-intensive industry",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Labor intensive"
+     ]
     },
     {
      "main": "Capital-intensive industry",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Capital intensive"
+     ]
     },
     {
      "main": "Fordism",
@@ -3617,7 +4866,10 @@
     },
     {
      "main": "Tax incentives",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Tax breaks"
+     ]
     }
    ],
    "decoys": [
@@ -3642,7 +4894,11 @@
     {
      "main": "Multinational corporation",
      "aliases": [
-      "transnational corporation"
+      "transnational corporation",
+      "MNC",
+      "TNC",
+      "Multinational",
+      "Transnational corporations"
      ],
      "p": 0.13
     },
@@ -3664,7 +4920,10 @@
     },
     {
      "main": "Time-space compression",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Space-time compression"
+     ]
     },
     {
      "main": "Comparative advantage",
@@ -3676,7 +4935,11 @@
     },
     {
      "main": "Global supply chain",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Supply chain",
+      "Global supply chains"
+     ]
     },
     {
      "main": "Neoliberalism",
@@ -3688,19 +4951,33 @@
     },
     {
      "main": "New international division of labor",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "International division of labor",
+      "NIDL"
+     ]
     },
     {
      "main": "Containerization",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Shipping containers"
+     ]
     },
     {
      "main": "Special economic zones",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "SEZ",
+      "SEZs"
+     ]
     },
     {
      "main": "Maquiladoras",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Maquiladora"
+     ]
     },
     {
      "main": "Fair trade",
@@ -3716,11 +4993,18 @@
     },
     {
      "main": "Global cities",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Global city",
+      "World cities"
+     ]
     },
     {
      "main": "Glocalization",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Glocalisation"
+     ]
     },
     {
      "main": "Footloose industry",
@@ -3728,7 +5012,10 @@
     },
     {
      "main": "Trade bloc",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Trade blocs"
+     ]
     }
    ],
    "decoys": [
@@ -3768,19 +5055,33 @@
     },
     {
      "main": "Slums",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Slum"
+     ]
     },
     {
      "main": "Squatter settlements",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Squatter settlement",
+      "Shantytowns"
+     ]
     },
     {
      "main": "Urban heat island",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Heat island",
+      "Urban heat island effect"
+     ]
     },
     {
      "main": "Housing shortage",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Housing shortages"
+     ]
     },
     {
      "main": "Informal sector growth",
@@ -3792,11 +5093,17 @@
     },
     {
      "main": "Suburbanization",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Suburbanisation"
+     ]
     },
     {
      "main": "Primate city growth",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Primate cities"
+     ]
     },
     {
      "main": "Urban sprawl",
@@ -3808,7 +5115,10 @@
     },
     {
      "main": "Food deserts",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "Food desert"
+     ]
     },
     {
      "main": "Gentrification",
@@ -3820,7 +5130,10 @@
     },
     {
      "main": "Urban growth boundaries",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Urban growth boundary"
+     ]
     },
     {
      "main": "Public transit expansion",
@@ -3828,7 +5141,10 @@
     },
     {
      "main": "Sanitation problems",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "Poor sanitation"
+     ]
     }
    ],
    "decoys": [
@@ -3844,7 +5160,10 @@
    "answers": [
     {
      "main": "Climate change",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Global warming"
+     ]
     },
     {
      "main": "Deforestation",
@@ -3860,11 +5179,17 @@
     },
     {
      "main": "Water scarcity",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Water shortage"
+     ]
     },
     {
      "main": "Soil erosion",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Erosion"
+     ]
     },
     {
      "main": "Overfishing",
@@ -3880,7 +5205,10 @@
     },
     {
      "main": "Renewable energy",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Renewables"
+     ]
     },
     {
      "main": "Salinization",
@@ -3888,7 +5216,10 @@
     },
     {
      "main": "Sustainable development goals",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "SDGs"
+     ]
     },
     {
      "main": "Environmental justice",
@@ -3916,11 +5247,18 @@
     },
     {
      "main": "Biodiversity loss",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Loss of biodiversity",
+      "Habitat loss"
+     ]
     },
     {
      "main": "Wetland loss",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Loss of wetlands"
+     ]
     },
     {
      "main": "Aral Sea",
@@ -3932,11 +5270,18 @@
     },
     {
      "main": "Electronic waste export",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "E-waste",
+      "Electronic waste"
+     ]
     },
     {
      "main": "Tragedy of the commons",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Commons"
+     ]
     }
    ],
    "decoys": [
@@ -3960,7 +5305,11 @@
     },
     {
      "main": "Voting rights",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Suffrage",
+      "Right to vote"
+     ]
     },
     {
      "main": "Birth control",
@@ -3972,13 +5321,17 @@
     {
      "main": "Microloans",
      "aliases": [
-      "microcredit"
+      "microcredit",
+      "Microfinance"
      ],
      "p": 0.046
     },
     {
      "main": "Gender gap",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Gender wage gap"
+     ]
     },
     {
      "main": "Literacy",
@@ -3986,7 +5339,10 @@
     },
     {
      "main": "Maternal mortality",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Maternal mortality rate"
+     ]
     },
     {
      "main": "Gender Inequality Index",
@@ -3994,7 +5350,10 @@
     },
     {
      "main": "Political representation",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Women in politics"
+     ]
     },
     {
      "main": "Gender empowerment",
@@ -4002,15 +5361,25 @@
     },
     {
      "main": "Female labor force participation",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Women in the workforce",
+      "Labor force participation"
+     ]
     },
     {
      "main": "Grameen Bank",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Grameen"
+     ]
     },
     {
      "main": "Muhammad Yunus",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Yunus"
+     ]
     },
     {
      "main": "Sex-selective abortion",
@@ -4022,7 +5391,10 @@
     },
     {
      "main": "Child marriage",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Early marriage"
+     ]
     },
     {
      "main": "Women in parliament",
@@ -4038,11 +5410,18 @@
     },
     {
      "main": "Pay gap",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Gender pay gap",
+      "Wage gap"
+     ]
     },
     {
      "main": "Property rights",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Land rights"
+     ]
     },
     {
      "main": "Feminization of poverty",
@@ -4062,7 +5441,11 @@
    "answers": [
     {
      "main": "Israeli-Palestinian conflict",
-     "p": 0.19
+     "p": 0.19,
+     "aliases": [
+      "Israel-Palestine",
+      "Arab-Israeli conflict"
+     ]
     },
     {
      "main": "Northern Ireland",
@@ -4073,51 +5456,92 @@
     },
     {
      "main": "Rwandan genocide",
-     "p": 0.14
+     "p": 0.14,
+     "aliases": [
+      "Rwanda"
+     ]
     },
     {
      "main": "Kashmir conflict",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "Kashmir"
+     ]
     },
     {
      "main": "Bosnian War",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Bosnia",
+      "Bosnian genocide"
+     ]
     },
     {
      "main": "Sri Lankan Civil War",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Sri Lanka"
+     ]
     },
     {
      "main": "Darfur",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Darfur genocide",
+      "War in Darfur"
+     ]
     },
     {
      "main": "Rohingya crisis",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Rohingya",
+      "Rohingya genocide"
+     ]
     },
     {
      "main": "Kurdish conflict",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Kurds"
+     ]
     },
     {
      "main": "Cyprus dispute",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Cyprus"
+     ]
     },
     {
      "main": "Partition of India",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Partition"
+     ]
     },
     {
      "main": "Biafran War",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Nigerian Civil War",
+      "Biafra"
+     ]
     },
     {
      "main": "Nagorno-Karabakh",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Artsakh"
+     ]
     },
     {
      "main": "Chechen wars",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Chechnya",
+      "Chechen War"
+     ]
     },
     {
      "main": "Tibet",
@@ -4145,15 +5569,25 @@
     },
     {
      "main": "Yugoslav wars",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Yugoslavia",
+      "Balkan wars"
+     ]
     },
     {
      "main": "Lebanese Civil War",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Lebanon"
+     ]
     },
     {
      "main": "Kosovo",
-     "p": 0.00043
+     "p": 0.00043,
+     "aliases": [
+      "Kosovo War"
+     ]
     }
    ],
    "decoys": [
@@ -4192,11 +5626,17 @@
     },
     {
      "main": "Pro-natalist policy",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Pronatalist"
+     ]
     },
     {
      "main": "Anti-natalist policy",
-     "p": 0.039
+     "p": 0.039,
+     "aliases": [
+      "Antinatalist"
+     ]
     },
     {
      "main": "Immigration policy",
@@ -4204,19 +5644,32 @@
     },
     {
      "main": "India's sterilization campaigns",
-     "p": 0.0025
+     "p": 0.0025,
+     "aliases": [
+      "Sterilization",
+      "Forced sterilization"
+     ]
     },
     {
      "main": "Singapore's Stop at Two",
-     "p": 0.0022
+     "p": 0.0022,
+     "aliases": [
+      "Stop at Two"
+     ]
     },
     {
      "main": "Russia's maternity capital",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Maternity capital"
+     ]
     },
     {
      "main": "France's family allowances",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Family allowances"
+     ]
     },
     {
      "main": "Japan's aging crisis",
@@ -4224,15 +5677,24 @@
     },
     {
      "main": "Sweden's parental leave",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Parental leave"
+     ]
     },
     {
      "main": "Iran's family planning",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Family planning"
+     ]
     },
     {
      "main": "Romania's Decree 770",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Decree 770"
+     ]
     },
     {
      "main": "Eugenic policy",
@@ -4240,7 +5702,11 @@
     },
     {
      "main": "Replacement-level fertility",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Replacement level",
+      "Replacement rate"
+     ]
     },
     {
      "main": "Dependency ratio",
@@ -4260,19 +5726,33 @@
    "answers": [
     {
      "main": "Clustered settlement",
-     "p": 0.23
+     "p": 0.23,
+     "aliases": [
+      "Clustered",
+      "Nucleated settlement"
+     ]
     },
     {
      "main": "Dispersed settlement",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Dispersed"
+     ]
     },
     {
      "main": "Linear settlement",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Linear"
+     ]
     },
     {
      "main": "Township and range",
-     "p": 0.056
+     "p": 0.056,
+     "aliases": [
+      "Public Land Survey System",
+      "Rectangular survey"
+     ]
     },
     {
      "main": "Metes and bounds",
@@ -4280,7 +5760,11 @@
     },
     {
      "main": "Long-lot system",
-     "p": 0.044
+     "p": 0.044,
+     "aliases": [
+      "Long lots",
+      "Long lot"
+     ]
     },
     {
      "main": "Village",
@@ -4296,7 +5780,10 @@
     },
     {
      "main": "Grid pattern",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Grid"
+     ]
     },
     {
      "main": "Enclosure",
@@ -4308,7 +5795,10 @@
     },
     {
      "main": "Strip farms",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Strip farming"
+     ]
     },
     {
      "main": "French long lots",
@@ -4324,11 +5814,17 @@
     },
     {
      "main": "Nucleated village",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Nucleated"
+     ]
     },
     {
      "main": "Street village",
-     "p": 0.0007
+     "p": 0.0007,
+     "aliases": [
+      "Street villages"
+     ]
     }
    ],
    "decoys": [
@@ -4356,7 +5852,10 @@
     },
     {
      "main": "Local ingredients",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Local food"
+     ]
     },
     {
      "main": "Geography",
@@ -4364,7 +5863,11 @@
     },
     {
      "main": "Taboos",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Taboo",
+      "Food taboos"
+     ]
     },
     {
      "main": "Environment",
@@ -4392,11 +5895,17 @@
     },
     {
      "main": "Halal",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Halal food"
+     ]
     },
     {
      "main": "Kosher",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Kosher food"
+     ]
     },
     {
      "main": "Vegetarianism in Hinduism",
@@ -4404,15 +5913,25 @@
     },
     {
      "main": "Pork taboo",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "No pork"
+     ]
     },
     {
      "main": "Beef taboo",
-     "p": 0.00092
+     "p": 0.00092,
+     "aliases": [
+      "No beef",
+      "Sacred cow"
+     ]
     },
     {
      "main": "Folk housing",
-     "p": 0.0008
+     "p": 0.0008,
+     "aliases": [
+      "Vernacular housing"
+     ]
     },
     {
      "main": "Cultural ecology",
@@ -4420,7 +5939,10 @@
     },
     {
      "main": "Environmental determinism",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Determinism"
+     ]
     },
     {
      "main": "Possibilism",
@@ -4432,7 +5954,10 @@
     },
     {
      "main": "Slow food",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Slow food movement"
+     ]
     }
    ],
    "decoys": [
@@ -4448,7 +5973,10 @@
    "answers": [
     {
      "main": "Environmental determinism",
-     "p": 0.21
+     "p": 0.21,
+     "aliases": [
+      "Determinism"
+     ]
     },
     {
      "main": "Possibilism",
@@ -4460,7 +5988,10 @@
     },
     {
      "main": "Human-environment interaction",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "HEI"
+     ]
     },
     {
      "main": "Sustainability",
@@ -4480,7 +6011,10 @@
     },
     {
      "main": "Political ecology",
-     "p": 0.0025
+     "p": 0.0025,
+     "aliases": [
+      "Political ecologists"
+     ]
     },
     {
      "main": "Anthropocene",
@@ -4488,15 +6022,25 @@
     },
     {
      "main": "Tragedy of the commons",
-     "p": 0.0019
+     "p": 0.0019,
+     "aliases": [
+      "Commons"
+     ]
     },
     {
      "main": "Neo-Malthusianism",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Neo-Malthusian"
+     ]
     },
     {
      "main": "Boserup thesis",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Boserup",
+      "Boserup theory"
+     ]
     },
     {
      "main": "Environmental justice",
@@ -4508,7 +6052,10 @@
     },
     {
      "main": "Geographic determinism",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Climatic determinism"
+     ]
     },
     {
      "main": "Resilience",
@@ -4516,7 +6063,10 @@
     },
     {
      "main": "Natural hazards research",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Natural hazards"
+     ]
     }
    ],
    "decoys": [
@@ -4532,11 +6082,17 @@
    "answers": [
     {
      "main": "Ethnic separatism",
-     "p": 0.2
+     "p": 0.2,
+     "aliases": [
+      "Separatism"
+     ]
     },
     {
      "main": "Independence movements",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Independence movement"
+     ]
     },
     {
      "main": "Economic differences",
@@ -4548,7 +6104,11 @@
     },
     {
      "main": "Physical geography isolation",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "Geographic isolation",
+      "Physical isolation"
+     ]
     },
     {
      "main": "Religious differences",
@@ -4568,23 +6128,42 @@
     },
     {
      "main": "Scotland's parliament",
-     "p": 0.0024
+     "p": 0.0024,
+     "aliases": [
+      "Scottish Parliament",
+      "Scottish independence"
+     ]
     },
     {
      "main": "Catalonia referendum",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Catalan independence",
+      "Catalonia"
+     ]
     },
     {
      "main": "Quebec referendums",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Quebec",
+      "Quebec sovereignty"
+     ]
     },
     {
      "main": "Breakup of Yugoslavia",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Yugoslavia"
+     ]
     },
     {
      "main": "Breakup of the Soviet Union",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Soviet Union",
+      "Collapse of the USSR"
+     ]
     },
     {
      "main": "Brexit",
@@ -4604,15 +6183,25 @@
     },
     {
      "main": "Northern League in Italy",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Northern League",
+      "Lega Nord"
+     ]
     },
     {
      "main": "Flemish nationalism",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Flanders"
+     ]
     },
     {
      "main": "South Sudan secession",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "South Sudan"
+     ]
     }
    ],
    "decoys": [
@@ -4629,13 +6218,18 @@
     {
      "main": "Favelas",
      "aliases": [
-      "slums"
+      "slums",
+      "Favela"
      ],
      "p": 0.2
     },
     {
      "main": "Spine",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Commercial spine",
+      "Spine sector"
+     ]
     },
     {
      "main": "Plaza",
@@ -4651,7 +6245,10 @@
     },
     {
      "main": "Zone of in situ accretion",
-     "p": 0.043
+     "p": 0.043,
+     "aliases": [
+      "In situ accretion"
+     ]
     },
     {
      "main": "Disamenity zone",
@@ -4659,7 +6256,10 @@
     },
     {
      "main": "Elite residential sector",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Elite sector"
+     ]
     },
     {
      "main": "Port zone",
@@ -4671,23 +6271,38 @@
     },
     {
      "main": "Zone of peripheral squatter settlements",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Peripheral squatter settlements"
+     ]
     },
     {
      "main": "Colonial core",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Colonial port zone"
+     ]
     },
     {
      "main": "Western commercial zone",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Western commercial"
+     ]
     },
     {
      "main": "Chinese commercial zone",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Chinese commercial"
+     ]
     },
     {
      "main": "Alien commercial zone",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Alien commercial"
+     ]
     },
     {
      "main": "Mixed land use zone",
@@ -4723,15 +6338,26 @@
    "answers": [
     {
      "main": "Public transit",
-     "p": 0.18
+     "p": 0.18,
+     "aliases": [
+      "Public transportation",
+      "Mass transit"
+     ]
     },
     {
      "main": "Subway",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Metro"
+     ]
     },
     {
      "main": "Highways",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Highway",
+      "Freeways"
+     ]
     },
     {
      "main": "Bus",
@@ -4743,7 +6369,10 @@
     },
     {
      "main": "Transit-oriented development",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "TOD"
+     ]
     },
     {
      "main": "Commuting",
@@ -4751,7 +6380,11 @@
     },
     {
      "main": "Interstate highway system",
-     "p": 0.034
+     "p": 0.034,
+     "aliases": [
+      "Interstate",
+      "Interstates"
+     ]
     },
     {
      "main": "Walkability",
@@ -4759,7 +6392,10 @@
     },
     {
      "main": "Bike lanes",
-     "p": 0.027
+     "p": 0.027,
+     "aliases": [
+      "Bike lane"
+     ]
     },
     {
      "main": "Hub-and-spoke",
@@ -4795,11 +6431,17 @@
     },
     {
      "main": "Streetcar suburbs",
-     "p": 0.00069
+     "p": 0.00069,
+     "aliases": [
+      "Streetcar suburb"
+     ]
     },
     {
      "main": "Automobile suburbs",
-     "p": 0.0006
+     "p": 0.0006,
+     "aliases": [
+      "Car suburbs"
+     ]
     },
     {
      "main": "Tram",
@@ -4807,7 +6449,10 @@
     },
     {
      "main": "Bus rapid transit",
-     "p": 0.00046
+     "p": 0.00046,
+     "aliases": [
+      "BRT"
+     ]
     },
     {
      "main": "Complete streets",
@@ -4851,11 +6496,17 @@
     },
     {
      "main": "Netherlands",
-     "p": 0.038
+     "p": 0.038,
+     "aliases": [
+      "Holland"
+     ]
     },
     {
      "main": "South Korea",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Korea"
+     ]
     },
     {
      "main": "India",
@@ -4915,15 +6566,24 @@
     },
     {
      "main": "Vatican City",
-     "p": 0.00047
+     "p": 0.00047,
+     "aliases": [
+      "Vatican"
+     ]
     },
     {
      "main": "Hong Kong",
-     "p": 0.00041
+     "p": 0.00041,
+     "aliases": [
+      "HK"
+     ]
     },
     {
      "main": "Macau",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Macao"
+     ]
     },
     {
      "main": "Greenland",
@@ -4955,7 +6615,10 @@
     },
     {
      "main": "Global",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Worldwide"
+     ]
     },
     {
      "main": "Small scale",
@@ -4971,11 +6634,17 @@
     },
     {
      "main": "Scale of analysis",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Level of analysis"
+     ]
     },
     {
      "main": "Representative fraction",
-     "p": 0.0025
+     "p": 0.0025,
+     "aliases": [
+      "RF"
+     ]
     },
     {
      "main": "Verbal scale",
@@ -5003,7 +6672,10 @@
     },
     {
      "main": "Glocal",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Glocalization"
+     ]
     },
     {
      "main": "Supranational scale",
@@ -5043,7 +6715,10 @@
     },
     {
      "main": "Mecca",
-     "p": 0.046
+     "p": 0.046,
+     "aliases": [
+      "Makkah"
+     ]
     },
     {
      "main": "Jerusalem",
@@ -5051,11 +6726,17 @@
     },
     {
      "main": "Ganges River",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Ganga"
+     ]
     },
     {
      "main": "Vatican",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Vatican City"
+     ]
     },
     {
      "main": "Missionary",
@@ -5063,11 +6744,17 @@
     },
     {
      "main": "Diffusion of religion",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Religious diffusion"
+     ]
     },
     {
      "main": "Hajj",
-     "p": 0.0023
+     "p": 0.0023,
+     "aliases": [
+      "Hadj"
+     ]
     },
     {
      "main": "Varanasi",
@@ -5087,11 +6774,17 @@
     },
     {
      "main": "Golden Temple",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Harmandir Sahib"
+     ]
     },
     {
      "main": "Western Wall",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Wailing Wall"
+     ]
     },
     {
      "main": "Dome of the Rock",
@@ -5111,7 +6804,10 @@
     },
     {
      "main": "Ise Grand Shrine",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Ise Shrine"
+     ]
     },
     {
      "main": "Religious toponyms",
@@ -5119,7 +6815,10 @@
     },
     {
      "main": "Secularization",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Secularism"
+     ]
     }
    ],
    "decoys": [
@@ -5135,7 +6834,10 @@
    "answers": [
     {
      "main": "Tariff",
-     "p": 0.17
+     "p": 0.17,
+     "aliases": [
+      "Tariffs"
+     ]
     },
     {
      "main": "Free trade",
@@ -5143,11 +6845,17 @@
     },
     {
      "main": "Import",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Imports"
+     ]
     },
     {
      "main": "Export",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Exports"
+     ]
     },
     {
      "main": "Trade agreement",
@@ -5155,11 +6863,17 @@
     },
     {
      "main": "USMCA",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "United States-Mexico-Canada Agreement"
+     ]
     },
     {
      "main": "NAFTA",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "North American Free Trade Agreement"
+     ]
     },
     {
      "main": "European Union",
@@ -5167,7 +6881,10 @@
     },
     {
      "main": "WTO",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "World Trade Organization"
+     ]
     },
     {
      "main": "Trade deficit",
@@ -5175,7 +6892,10 @@
     },
     {
      "main": "Quota",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Quotas"
+     ]
     },
     {
      "main": "Mercosur",
@@ -5183,11 +6903,18 @@
     },
     {
      "main": "ASEAN Free Trade Area",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "AFTA"
+     ]
     },
     {
      "main": "CPTPP",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "TPP",
+      "Trans-Pacific Partnership"
+     ]
     },
     {
      "main": "Embargo",
@@ -5195,7 +6922,10 @@
     },
     {
      "main": "Subsidy",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Subsidies"
+     ]
     },
     {
      "main": "Comparative advantage",
@@ -5219,11 +6949,19 @@
     },
     {
      "main": "Most favored nation",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "MFN"
+     ]
     },
     {
      "main": "Belt and Road Initiative",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Belt and Road",
+      "BRI",
+      "New Silk Road"
+     ]
     }
    ],
    "decoys": [
@@ -5240,7 +6978,8 @@
     {
      "main": "Johann Heinrich von Thünen",
      "aliases": [
-      "von Thünen"
+      "von Thünen",
+      "Johann von Thunen"
      ],
      "p": 0.19
     },
@@ -5261,7 +7000,8 @@
     {
      "main": "W.W. Rostow",
      "aliases": [
-      "Rostow"
+      "Rostow",
+      "Walt Rostow"
      ],
      "p": 0.12
     },
@@ -5367,7 +7107,10 @@
     },
     {
      "main": "Paul Vidal de la Blache",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Vidal de la Blache"
+     ]
     }
    ],
    "decoys": [
@@ -5391,11 +7134,17 @@
     },
     {
      "main": "Hollywood movies",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Hollywood"
+     ]
     },
     {
      "main": "English language",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "English"
+     ]
     },
     {
      "main": "Soccer",
@@ -5406,7 +7155,10 @@
     },
     {
      "main": "Coca-Cola",
-     "p": 0.041
+     "p": 0.041,
+     "aliases": [
+      "Coke"
+     ]
     },
     {
      "main": "Starbucks",
@@ -5414,11 +7166,17 @@
     },
     {
      "main": "Anime",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Manga"
+     ]
     },
     {
      "main": "Hip-hop",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Rap"
+     ]
     },
     {
      "main": "Yoga",
@@ -5426,23 +7184,40 @@
     },
     {
      "main": "Social media",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Facebook",
+      "Instagram",
+      "TikTok"
+     ]
     },
     {
      "main": "Bollywood",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Bollywood movies"
+     ]
     },
     {
      "main": "Sushi abroad",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Sushi"
+     ]
     },
     {
      "main": "Halloween abroad",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Halloween"
+     ]
     },
     {
      "main": "Telenovelas",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Telenovela"
+     ]
     },
     {
      "main": "Reggaeton",
@@ -5450,11 +7225,18 @@
     },
     {
      "main": "Afrobeats",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Afrobeat"
+     ]
     },
     {
      "main": "Chinese New Year abroad",
-     "p": 0.00089
+     "p": 0.00089,
+     "aliases": [
+      "Chinese New Year",
+      "Lunar New Year"
+     ]
     },
     {
      "main": "Pizza",
@@ -5474,7 +7256,10 @@
     },
     {
      "main": "Video games",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Video gaming"
+     ]
     },
     {
      "main": "Lingua franca",
@@ -5513,7 +7298,10 @@
     },
     {
      "main": "Fresh water",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Water supply"
+     ]
     },
     {
      "main": "Hilltop",
@@ -5521,27 +7309,45 @@
     },
     {
      "main": "Confluence of rivers",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Confluence"
+     ]
     },
     {
      "main": "Natural resources",
-     "p": 0.033
+     "p": 0.033,
+     "aliases": [
+      "Resources"
+     ]
     },
     {
      "main": "Crossroads",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Road junction"
+     ]
     },
     {
      "main": "Fertile land",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Fertile soil"
+     ]
     },
     {
      "main": "Coast",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Coastline"
+     ]
     },
     {
      "main": "Break-of-bulk point",
-     "p": 0.0021
+     "p": 0.0021,
+     "aliases": [
+      "Break of bulk"
+     ]
     },
     {
      "main": "Fall line",
@@ -5549,7 +7355,10 @@
     },
     {
      "main": "Mountain pass",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Pass"
+     ]
     },
     {
      "main": "Oasis",
@@ -5557,7 +7366,11 @@
     },
     {
      "main": "Railroad junction",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Rail hub",
+      "Railway junction"
+     ]
     },
     {
      "main": "Island",
@@ -5589,7 +7402,10 @@
     },
     {
      "main": "Head of navigation",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Navigable river"
+     ]
     }
    ],
    "decoys": [
