@@ -217,3 +217,6 @@ git checkout main && git merge overnight && git push
 - Also on Calculus "Name a key value or limit to memorize": short forms like `sin x / x`, `tan x / x`, `1/x` and `x^x` now count.
 - **Double-check** my reading of the 4 limit answers: (1 − cos x)/x → 0, (1 + 1/n)^n → e, (eˣ − 1)/x → 1, (1 + k/n)^n → eᵏ. These are the standard ones, and their order and odds fit.
 - The validator now flags garbled answers like these (unbalanced parentheses, `of^`, `= /`, punctuation-only), so `npm test` catches it if it happens again. Checked that it catches all 7 old strings and none of the real formulas (`(1 + x)^k`, `omega = 1 / sqrt(LC)`, `==`, `¿Qué?`…).
+
+## Step 20: Every answer must match itself (new test)
+- New `tests/selfmatch.test.js` types all 27,224 answers and aliases exactly as written and checks each is accepted as *that* answer. It found 3 problems, all in aliases I'd added in Step 18: the checker treats `-`, `/` and `^` as spaces, so `infinity - infinity` read as "Infinity over infinity" and `0^0` as "0/0". I removed those 3 aliases; spelled-out forms like "infinity minus infinity" and "zero to the zero" still work. Everything else in your files already passed.
