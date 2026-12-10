@@ -1,0 +1,7148 @@
+{
+ "id": "biology",
+ "questions": [
+  {
+   "prompt": "Name an organelle or structure of a eukaryotic cell.",
+   "topic": "Cells",
+   "answers": [
+    {
+     "name": "Nucleus",
+     "tier": "broad"
+    },
+    {
+     "name": "Mitochondria",
+     "tier": "broad",
+     "aliases": [
+      "mitochondrion"
+     ]
+    },
+    {
+     "name": "Cell membrane",
+     "tier": "broad",
+     "aliases": [
+      "plasma membrane"
+     ]
+    },
+    {
+     "name": "Cytoplasm",
+     "tier": "broad"
+    },
+    {
+     "name": "Ribosome",
+     "tier": "broad",
+     "aliases": [
+      "ribosomes"
+     ]
+    },
+    {
+     "name": "Chloroplast",
+     "tier": "broad",
+     "aliases": [
+      "chloroplasts"
+     ]
+    },
+    {
+     "name": "Cell wall",
+     "tier": "broad"
+    },
+    {
+     "name": "Endoplasmic reticulum",
+     "tier": "medium",
+     "aliases": [
+      "er",
+      "rough er",
+      "smooth er",
+      "rough endoplasmic reticulum",
+      "smooth endoplasmic reticulum"
+     ]
+    },
+    {
+     "name": "Golgi apparatus",
+     "tier": "medium",
+     "aliases": [
+      "golgi",
+      "golgi body",
+      "golgi complex"
+     ]
+    },
+    {
+     "name": "Lysosome",
+     "tier": "medium",
+     "aliases": [
+      "lysosomes"
+     ]
+    },
+    {
+     "name": "Vacuole",
+     "tier": "medium",
+     "aliases": [
+      "central vacuole"
+     ]
+    },
+    {
+     "name": "Nucleolus",
+     "tier": "medium"
+    },
+    {
+     "name": "Cytoskeleton",
+     "tier": "medium"
+    },
+    {
+     "name": "Vesicle",
+     "tier": "medium",
+     "aliases": [
+      "vesicles"
+     ]
+    },
+    {
+     "name": "Nuclear envelope",
+     "tier": "medium",
+     "aliases": [
+      "nuclear membrane"
+     ]
+    },
+    {
+     "name": "Peroxisome",
+     "tier": "niche"
+    },
+    {
+     "name": "Centriole",
+     "tier": "niche",
+     "aliases": [
+      "centrioles"
+     ]
+    },
+    {
+     "name": "Centrosome",
+     "tier": "niche"
+    },
+    {
+     "name": "Cilia",
+     "tier": "niche",
+     "aliases": [
+      "cilium"
+     ]
+    },
+    {
+     "name": "Flagellum",
+     "tier": "niche",
+     "aliases": [
+      "flagella"
+     ]
+    },
+    {
+     "name": "Microtubule",
+     "tier": "niche",
+     "aliases": [
+      "microtubules"
+     ]
+    },
+    {
+     "name": "Microfilament",
+     "tier": "niche",
+     "aliases": [
+      "microfilaments",
+      "actin filaments"
+     ]
+    },
+    {
+     "name": "Intermediate filament",
+     "tier": "niche",
+     "aliases": [
+      "intermediate filaments"
+     ]
+    },
+    {
+     "name": "Nuclear pore",
+     "tier": "niche",
+     "aliases": [
+      "nuclear pores"
+     ]
+    },
+    {
+     "name": "Chromatin",
+     "tier": "niche"
+    },
+    {
+     "name": "Plasmodesmata",
+     "tier": "niche"
+    },
+    {
+     "name": "Glyoxysome",
+     "tier": "niche"
+    },
+    {
+     "name": "Proteasome",
+     "tier": "niche"
+    },
+    {
+     "name": "Amyloplast",
+     "tier": "niche"
+    },
+    {
+     "name": "Chromoplast",
+     "tier": "niche"
+    },
+    {
+     "name": "Leucoplast",
+     "tier": "niche"
+    },
+    {
+     "name": "Thylakoid",
+     "tier": "niche",
+     "aliases": [
+      "thylakoids"
+     ]
+    },
+    {
+     "name": "Cristae",
+     "tier": "niche"
+    },
+    {
+     "name": "Glycocalyx",
+     "tier": "niche"
+    },
+    {
+     "name": "Basal body",
+     "tier": "niche"
+    },
+    {
+     "name": "Contractile vacuole",
+     "tier": "niche"
+    },
+    {
+     "name": "Endosome",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a bone of the human skeleton.",
+   "topic": "Human Anatomy",
+   "answers": [
+    {
+     "name": "Skull",
+     "tier": "broad"
+    },
+    {
+     "name": "Femur",
+     "tier": "broad"
+    },
+    {
+     "name": "Rib",
+     "tier": "broad",
+     "aliases": [
+      "ribs"
+     ]
+    },
+    {
+     "name": "Spine",
+     "tier": "broad",
+     "aliases": [
+      "vertebra",
+      "vertebrae",
+      "backbone"
+     ]
+    },
+    {
+     "name": "Pelvis",
+     "tier": "broad",
+     "aliases": [
+      "hip bone"
+     ]
+    },
+    {
+     "name": "Jaw",
+     "tier": "broad",
+     "aliases": [
+      "jawbone"
+     ]
+    },
+    {
+     "name": "Humerus",
+     "tier": "medium"
+    },
+    {
+     "name": "Tibia",
+     "tier": "medium"
+    },
+    {
+     "name": "Fibula",
+     "tier": "medium"
+    },
+    {
+     "name": "Radius",
+     "tier": "medium"
+    },
+    {
+     "name": "Ulna",
+     "tier": "medium"
+    },
+    {
+     "name": "Clavicle",
+     "tier": "medium",
+     "aliases": [
+      "collarbone"
+     ]
+    },
+    {
+     "name": "Scapula",
+     "tier": "medium",
+     "aliases": [
+      "shoulder blade"
+     ]
+    },
+    {
+     "name": "Sternum",
+     "tier": "medium",
+     "aliases": [
+      "breastbone"
+     ]
+    },
+    {
+     "name": "Patella",
+     "tier": "medium",
+     "aliases": [
+      "kneecap"
+     ]
+    },
+    {
+     "name": "Mandible",
+     "tier": "medium"
+    },
+    {
+     "name": "Cranium",
+     "tier": "medium"
+    },
+    {
+     "name": "Coccyx",
+     "tier": "medium",
+     "aliases": [
+      "tailbone"
+     ]
+    },
+    {
+     "name": "Sacrum",
+     "tier": "medium"
+    },
+    {
+     "name": "Phalanges",
+     "tier": "medium",
+     "aliases": [
+      "phalanx"
+     ]
+    },
+    {
+     "name": "Maxilla",
+     "tier": "niche"
+    },
+    {
+     "name": "Zygomatic",
+     "tier": "niche",
+     "aliases": [
+      "cheekbone",
+      "zygomatic bone"
+     ]
+    },
+    {
+     "name": "Occipital",
+     "tier": "niche",
+     "aliases": [
+      "occipital bone"
+     ]
+    },
+    {
+     "name": "Parietal",
+     "tier": "niche",
+     "aliases": [
+      "parietal bone"
+     ]
+    },
+    {
+     "name": "Temporal bone",
+     "tier": "niche"
+    },
+    {
+     "name": "Frontal bone",
+     "tier": "niche"
+    },
+    {
+     "name": "Sphenoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethmoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Malleus",
+     "tier": "niche",
+     "aliases": [
+      "hammer"
+     ]
+    },
+    {
+     "name": "Incus",
+     "tier": "niche",
+     "aliases": [
+      "anvil"
+     ]
+    },
+    {
+     "name": "Stapes",
+     "tier": "niche",
+     "aliases": [
+      "stirrup"
+     ]
+    },
+    {
+     "name": "Calcaneus",
+     "tier": "niche",
+     "aliases": [
+      "heel bone"
+     ]
+    },
+    {
+     "name": "Talus",
+     "tier": "niche"
+    },
+    {
+     "name": "Navicular",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuboid",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuneiform",
+     "tier": "niche"
+    },
+    {
+     "name": "Metatarsal",
+     "tier": "niche",
+     "aliases": [
+      "metatarsals"
+     ]
+    },
+    {
+     "name": "Metacarpal",
+     "tier": "niche",
+     "aliases": [
+      "metacarpals"
+     ]
+    },
+    {
+     "name": "Scaphoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Lunate",
+     "tier": "niche"
+    },
+    {
+     "name": "Triquetrum",
+     "tier": "niche"
+    },
+    {
+     "name": "Pisiform",
+     "tier": "niche"
+    },
+    {
+     "name": "Trapezium",
+     "tier": "niche"
+    },
+    {
+     "name": "Trapezoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Capitate",
+     "tier": "niche"
+    },
+    {
+     "name": "Hamate",
+     "tier": "niche"
+    },
+    {
+     "name": "Ilium",
+     "tier": "niche"
+    },
+    {
+     "name": "Ischium",
+     "tier": "niche"
+    },
+    {
+     "name": "Pubis",
+     "tier": "niche"
+    },
+    {
+     "name": "Atlas",
+     "tier": "niche"
+    },
+    {
+     "name": "Axis",
+     "tier": "niche"
+    },
+    {
+     "name": "Vomer",
+     "tier": "niche"
+    },
+    {
+     "name": "Lacrimal bone",
+     "tier": "niche"
+    },
+    {
+     "name": "Nasal bone",
+     "tier": "niche"
+    },
+    {
+     "name": "Palatine bone",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name an organ of the human body.",
+   "topic": "Human Anatomy",
+   "answers": [
+    {
+     "name": "Heart",
+     "tier": "broad"
+    },
+    {
+     "name": "Brain",
+     "tier": "broad"
+    },
+    {
+     "name": "Lungs",
+     "tier": "broad",
+     "aliases": [
+      "lung"
+     ]
+    },
+    {
+     "name": "Stomach",
+     "tier": "broad"
+    },
+    {
+     "name": "Liver",
+     "tier": "broad"
+    },
+    {
+     "name": "Skin",
+     "tier": "broad"
+    },
+    {
+     "name": "Kidneys",
+     "tier": "broad",
+     "aliases": [
+      "kidney"
+     ]
+    },
+    {
+     "name": "Pancreas",
+     "tier": "medium"
+    },
+    {
+     "name": "Spleen",
+     "tier": "medium"
+    },
+    {
+     "name": "Gallbladder",
+     "tier": "medium"
+    },
+    {
+     "name": "Small intestine",
+     "tier": "medium"
+    },
+    {
+     "name": "Large intestine",
+     "tier": "medium",
+     "aliases": [
+      "colon"
+     ]
+    },
+    {
+     "name": "Bladder",
+     "tier": "medium",
+     "aliases": [
+      "urinary bladder"
+     ]
+    },
+    {
+     "name": "Esophagus",
+     "tier": "medium"
+    },
+    {
+     "name": "Appendix",
+     "tier": "medium"
+    },
+    {
+     "name": "Thyroid",
+     "tier": "medium",
+     "aliases": [
+      "thyroid gland"
+     ]
+    },
+    {
+     "name": "Tongue",
+     "tier": "medium"
+    },
+    {
+     "name": "Eyes",
+     "tier": "medium",
+     "aliases": [
+      "eye"
+     ]
+    },
+    {
+     "name": "Uterus",
+     "tier": "medium"
+    },
+    {
+     "name": "Ovaries",
+     "tier": "medium",
+     "aliases": [
+      "ovary"
+     ]
+    },
+    {
+     "name": "Testes",
+     "tier": "medium",
+     "aliases": [
+      "testicles"
+     ]
+    },
+    {
+     "name": "Thymus",
+     "tier": "niche"
+    },
+    {
+     "name": "Adrenal glands",
+     "tier": "niche",
+     "aliases": [
+      "adrenal gland"
+     ]
+    },
+    {
+     "name": "Pituitary gland",
+     "tier": "niche",
+     "aliases": [
+      "pituitary"
+     ]
+    },
+    {
+     "name": "Pineal gland",
+     "tier": "niche",
+     "aliases": [
+      "pineal"
+     ]
+    },
+    {
+     "name": "Hypothalamus",
+     "tier": "niche"
+    },
+    {
+     "name": "Larynx",
+     "tier": "niche",
+     "aliases": [
+      "voice box"
+     ]
+    },
+    {
+     "name": "Pharynx",
+     "tier": "niche"
+    },
+    {
+     "name": "Trachea",
+     "tier": "niche",
+     "aliases": [
+      "windpipe"
+     ]
+    },
+    {
+     "name": "Diaphragm",
+     "tier": "niche"
+    },
+    {
+     "name": "Duodenum",
+     "tier": "niche"
+    },
+    {
+     "name": "Ileum",
+     "tier": "niche"
+    },
+    {
+     "name": "Jejunum",
+     "tier": "niche"
+    },
+    {
+     "name": "Cecum",
+     "tier": "niche"
+    },
+    {
+     "name": "Rectum",
+     "tier": "niche"
+    },
+    {
+     "name": "Prostate",
+     "tier": "niche"
+    },
+    {
+     "name": "Parathyroid glands",
+     "tier": "niche",
+     "aliases": [
+      "parathyroid"
+     ]
+    },
+    {
+     "name": "Tonsils",
+     "tier": "niche",
+     "aliases": [
+      "tonsil"
+     ]
+    },
+    {
+     "name": "Cochlea",
+     "tier": "niche"
+    },
+    {
+     "name": "Cerebellum",
+     "tier": "niche"
+    },
+    {
+     "name": "Medulla oblongata",
+     "tier": "niche"
+    },
+    {
+     "name": "Ureter",
+     "tier": "niche",
+     "aliases": [
+      "ureters"
+     ]
+    },
+    {
+     "name": "Urethra",
+     "tier": "niche"
+    },
+    {
+     "name": "Mesentery",
+     "tier": "niche"
+    },
+    {
+     "name": "Lymph nodes",
+     "tier": "niche",
+     "aliases": [
+      "lymph node"
+     ]
+    },
+    {
+     "name": "Bone marrow",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a macromolecule or one of its monomers.",
+   "topic": "Chemistry of Life",
+   "answers": [
+    {
+     "name": "Protein",
+     "tier": "broad",
+     "aliases": [
+      "proteins"
+     ]
+    },
+    {
+     "name": "Carbohydrate",
+     "tier": "broad",
+     "aliases": [
+      "carbohydrates",
+      "carbs"
+     ]
+    },
+    {
+     "name": "Lipid",
+     "tier": "broad",
+     "aliases": [
+      "lipids",
+      "fats"
+     ]
+    },
+    {
+     "name": "Nucleic acid",
+     "tier": "broad",
+     "aliases": [
+      "nucleic acids"
+     ]
+    },
+    {
+     "name": "DNA",
+     "tier": "broad"
+    },
+    {
+     "name": "RNA",
+     "tier": "broad"
+    },
+    {
+     "name": "Amino acid",
+     "tier": "medium",
+     "aliases": [
+      "amino acids"
+     ]
+    },
+    {
+     "name": "Glucose",
+     "tier": "medium"
+    },
+    {
+     "name": "Monosaccharide",
+     "tier": "medium"
+    },
+    {
+     "name": "Nucleotide",
+     "tier": "medium",
+     "aliases": [
+      "nucleotides"
+     ]
+    },
+    {
+     "name": "Fatty acid",
+     "tier": "medium",
+     "aliases": [
+      "fatty acids"
+     ]
+    },
+    {
+     "name": "Glycerol",
+     "tier": "medium"
+    },
+    {
+     "name": "Starch",
+     "tier": "medium"
+    },
+    {
+     "name": "Cellulose",
+     "tier": "medium"
+    },
+    {
+     "name": "Glycogen",
+     "tier": "medium"
+    },
+    {
+     "name": "Triglyceride",
+     "tier": "medium"
+    },
+    {
+     "name": "Phospholipid",
+     "tier": "niche"
+    },
+    {
+     "name": "Steroid",
+     "tier": "niche"
+    },
+    {
+     "name": "Chitin",
+     "tier": "niche"
+    },
+    {
+     "name": "Disaccharide",
+     "tier": "niche"
+    },
+    {
+     "name": "Polysaccharide",
+     "tier": "niche"
+    },
+    {
+     "name": "Polypeptide",
+     "tier": "niche"
+    },
+    {
+     "name": "Fructose",
+     "tier": "niche"
+    },
+    {
+     "name": "Galactose",
+     "tier": "niche"
+    },
+    {
+     "name": "Ribose",
+     "tier": "niche"
+    },
+    {
+     "name": "Deoxyribose",
+     "tier": "niche"
+    },
+    {
+     "name": "Sucrose",
+     "tier": "niche"
+    },
+    {
+     "name": "Lactose",
+     "tier": "niche"
+    },
+    {
+     "name": "Maltose",
+     "tier": "niche"
+    },
+    {
+     "name": "Cholesterol",
+     "tier": "niche"
+    },
+    {
+     "name": "Wax",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Glycolysis",
+    "Peptide bond",
+    "Hydrogen bond",
+    "Ester",
+    "Enzyme"
+   ]
+  },
+  {
+   "prompt": "Name a property of water that matters for life.",
+   "topic": "Chemistry of Life",
+   "answers": [
+    {
+     "name": "Cohesion",
+     "tier": "broad"
+    },
+    {
+     "name": "Adhesion",
+     "tier": "broad"
+    },
+    {
+     "name": "Polarity",
+     "tier": "broad",
+     "aliases": [
+      "polar"
+     ]
+    },
+    {
+     "name": "Universal solvent",
+     "tier": "broad",
+     "aliases": [
+      "solvent"
+     ]
+    },
+    {
+     "name": "Surface tension",
+     "tier": "medium"
+    },
+    {
+     "name": "High specific heat",
+     "tier": "medium",
+     "aliases": [
+      "specific heat"
+     ]
+    },
+    {
+     "name": "Capillary action",
+     "tier": "medium"
+    },
+    {
+     "name": "Hydrogen bonding",
+     "tier": "medium",
+     "aliases": [
+      "hydrogen bonds"
+     ]
+    },
+    {
+     "name": "Ice floats",
+     "tier": "medium",
+     "aliases": [
+      "less dense as a solid",
+      "density"
+     ]
+    },
+    {
+     "name": "High heat of vaporization",
+     "tier": "niche",
+     "aliases": [
+      "heat of vaporization"
+     ]
+    },
+    {
+     "name": "Evaporative cooling",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrophilic interactions",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydration shell",
+     "tier": "niche"
+    },
+    {
+     "name": "Transparency",
+     "tier": "niche"
+    },
+    {
+     "name": "Amphoteric",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermal moderation",
+     "tier": "niche"
+    },
+    {
+     "name": "Neutral pH",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Osmosis",
+    "Diffusion",
+    "Turgor"
+   ]
+  },
+  {
+   "prompt": "Name a type of enzyme or a factor that affects enzyme activity.",
+   "topic": "Chemistry of Life",
+   "answers": [
+    {
+     "name": "Temperature",
+     "tier": "broad"
+    },
+    {
+     "name": "pH",
+     "tier": "broad"
+    },
+    {
+     "name": "Substrate concentration",
+     "tier": "broad",
+     "aliases": [
+      "substrate"
+     ]
+    },
+    {
+     "name": "Enzyme concentration",
+     "tier": "broad"
+    },
+    {
+     "name": "Inhibitor",
+     "tier": "medium",
+     "aliases": [
+      "inhibitors"
+     ]
+    },
+    {
+     "name": "Competitive inhibitor",
+     "tier": "medium",
+     "aliases": [
+      "competitive inhibition"
+     ]
+    },
+    {
+     "name": "Noncompetitive inhibitor",
+     "tier": "medium",
+     "aliases": [
+      "noncompetitive inhibition"
+     ]
+    },
+    {
+     "name": "Cofactor",
+     "tier": "medium",
+     "aliases": [
+      "cofactors"
+     ]
+    },
+    {
+     "name": "Coenzyme",
+     "tier": "medium",
+     "aliases": [
+      "coenzymes"
+     ]
+    },
+    {
+     "name": "Denaturation",
+     "tier": "medium"
+    },
+    {
+     "name": "Amylase",
+     "tier": "medium"
+    },
+    {
+     "name": "Lipase",
+     "tier": "medium"
+    },
+    {
+     "name": "Protease",
+     "tier": "medium"
+    },
+    {
+     "name": "Allosteric regulation",
+     "tier": "niche",
+     "aliases": [
+      "allosteric"
+     ]
+    },
+    {
+     "name": "Feedback inhibition",
+     "tier": "niche"
+    },
+    {
+     "name": "Activation energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Active site",
+     "tier": "niche"
+    },
+    {
+     "name": "Salt concentration",
+     "tier": "niche"
+    },
+    {
+     "name": "Helicase",
+     "tier": "niche"
+    },
+    {
+     "name": "DNA polymerase",
+     "tier": "niche"
+    },
+    {
+     "name": "Ligase",
+     "tier": "niche"
+    },
+    {
+     "name": "Kinase",
+     "tier": "niche"
+    },
+    {
+     "name": "Catalase",
+     "tier": "niche"
+    },
+    {
+     "name": "Pepsin",
+     "tier": "niche"
+    },
+    {
+     "name": "Lactase",
+     "tier": "niche"
+    },
+    {
+     "name": "ATP synthase",
+     "tier": "niche"
+    },
+    {
+     "name": "Rubisco",
+     "tier": "niche"
+    },
+    {
+     "name": "Induced fit",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hormone",
+    "Antibody",
+    "Glucose"
+   ]
+  },
+  {
+   "prompt": "Name a part of the cell membrane or a way things cross it.",
+   "topic": "Cells",
+   "answers": [
+    {
+     "name": "Diffusion",
+     "tier": "broad"
+    },
+    {
+     "name": "Osmosis",
+     "tier": "broad"
+    },
+    {
+     "name": "Phospholipid bilayer",
+     "tier": "broad",
+     "aliases": [
+      "lipid bilayer"
+     ]
+    },
+    {
+     "name": "Active transport",
+     "tier": "broad"
+    },
+    {
+     "name": "Passive transport",
+     "tier": "broad"
+    },
+    {
+     "name": "Facilitated diffusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Channel protein",
+     "tier": "medium",
+     "aliases": [
+      "channel proteins"
+     ]
+    },
+    {
+     "name": "Carrier protein",
+     "tier": "medium",
+     "aliases": [
+      "carrier proteins"
+     ]
+    },
+    {
+     "name": "Endocytosis",
+     "tier": "medium"
+    },
+    {
+     "name": "Exocytosis",
+     "tier": "medium"
+    },
+    {
+     "name": "Sodium-potassium pump",
+     "tier": "medium",
+     "aliases": [
+      "sodium potassium pump"
+     ]
+    },
+    {
+     "name": "Cholesterol",
+     "tier": "medium"
+    },
+    {
+     "name": "Aquaporin",
+     "tier": "niche",
+     "aliases": [
+      "aquaporins"
+     ]
+    },
+    {
+     "name": "Phagocytosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Pinocytosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Receptor-mediated endocytosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Glycoprotein",
+     "tier": "niche",
+     "aliases": [
+      "glycoproteins"
+     ]
+    },
+    {
+     "name": "Glycolipid",
+     "tier": "niche",
+     "aliases": [
+      "glycolipids"
+     ]
+    },
+    {
+     "name": "Fluid mosaic model",
+     "tier": "niche"
+    },
+    {
+     "name": "Proton pump",
+     "tier": "niche"
+    },
+    {
+     "name": "Cotransport",
+     "tier": "niche",
+     "aliases": [
+      "symport"
+     ]
+    },
+    {
+     "name": "Integral protein",
+     "tier": "niche"
+    },
+    {
+     "name": "Peripheral protein",
+     "tier": "niche"
+    },
+    {
+     "name": "Ion channel",
+     "tier": "niche",
+     "aliases": [
+      "ion channels"
+     ]
+    },
+    {
+     "name": "Gated channel",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cell wall",
+    "Nucleus",
+    "Ribosome",
+    "Mitosis"
+   ]
+  },
+  {
+   "prompt": "Name a word that describes a solution in osmosis.",
+   "topic": "Cells",
+   "answers": [
+    {
+     "name": "Hypertonic",
+     "tier": "broad"
+    },
+    {
+     "name": "Hypotonic",
+     "tier": "broad"
+    },
+    {
+     "name": "Isotonic",
+     "tier": "broad"
+    },
+    {
+     "name": "Solute",
+     "tier": "medium"
+    },
+    {
+     "name": "Solvent",
+     "tier": "medium"
+    },
+    {
+     "name": "Concentration gradient",
+     "tier": "medium"
+    },
+    {
+     "name": "Water potential",
+     "tier": "medium"
+    },
+    {
+     "name": "Turgor pressure",
+     "tier": "medium",
+     "aliases": [
+      "turgid"
+     ]
+    },
+    {
+     "name": "Plasmolysis",
+     "tier": "medium"
+    },
+    {
+     "name": "Solute potential",
+     "tier": "niche"
+    },
+    {
+     "name": "Pressure potential",
+     "tier": "niche"
+    },
+    {
+     "name": "Crenation",
+     "tier": "niche"
+    },
+    {
+     "name": "Lysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Flaccid",
+     "tier": "niche"
+    },
+    {
+     "name": "Osmolarity",
+     "tier": "niche"
+    },
+    {
+     "name": "Selectively permeable",
+     "tier": "niche",
+     "aliases": [
+      "semipermeable"
+     ]
+    },
+    {
+     "name": "Contractile vacuole",
+     "tier": "niche"
+    },
+    {
+     "name": "Tonicity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Saturated",
+    "Acidic",
+    "Basic",
+    "Polar"
+   ]
+  },
+  {
+   "prompt": "Name a stage or molecule of cellular respiration.",
+   "topic": "Cellular Energetics",
+   "answers": [
+    {
+     "name": "Glycolysis",
+     "tier": "broad"
+    },
+    {
+     "name": "Krebs cycle",
+     "tier": "broad",
+     "aliases": [
+      "citric acid cycle",
+      "TCA cycle"
+     ]
+    },
+    {
+     "name": "ATP",
+     "tier": "broad"
+    },
+    {
+     "name": "Glucose",
+     "tier": "broad"
+    },
+    {
+     "name": "Oxygen",
+     "tier": "broad"
+    },
+    {
+     "name": "Carbon dioxide",
+     "tier": "broad",
+     "aliases": [
+      "CO2"
+     ]
+    },
+    {
+     "name": "Electron transport chain",
+     "tier": "medium",
+     "aliases": [
+      "ETC"
+     ]
+    },
+    {
+     "name": "Pyruvate",
+     "tier": "medium",
+     "aliases": [
+      "pyruvic acid"
+     ]
+    },
+    {
+     "name": "NADH",
+     "tier": "medium"
+    },
+    {
+     "name": "FADH2",
+     "tier": "medium"
+    },
+    {
+     "name": "Acetyl CoA",
+     "tier": "medium",
+     "aliases": [
+      "acetyl-CoA"
+     ]
+    },
+    {
+     "name": "Oxidative phosphorylation",
+     "tier": "medium"
+    },
+    {
+     "name": "Mitochondria",
+     "tier": "medium",
+     "aliases": [
+      "mitochondrion"
+     ]
+    },
+    {
+     "name": "Fermentation",
+     "tier": "medium"
+    },
+    {
+     "name": "Chemiosmosis",
+     "tier": "niche"
+    },
+    {
+     "name": "ATP synthase",
+     "tier": "niche"
+    },
+    {
+     "name": "Pyruvate oxidation",
+     "tier": "niche"
+    },
+    {
+     "name": "Lactic acid fermentation",
+     "tier": "niche",
+     "aliases": [
+      "lactate"
+     ]
+    },
+    {
+     "name": "Alcohol fermentation",
+     "tier": "niche",
+     "aliases": [
+      "ethanol"
+     ]
+    },
+    {
+     "name": "Citrate",
+     "tier": "niche"
+    },
+    {
+     "name": "Oxaloacetate",
+     "tier": "niche"
+    },
+    {
+     "name": "NAD+",
+     "tier": "niche"
+    },
+    {
+     "name": "Cytochrome c",
+     "tier": "niche"
+    },
+    {
+     "name": "Proton gradient",
+     "tier": "niche"
+    },
+    {
+     "name": "Substrate-level phosphorylation",
+     "tier": "niche"
+    },
+    {
+     "name": "Matrix",
+     "tier": "niche"
+    },
+    {
+     "name": "Intermembrane space",
+     "tier": "niche"
+    },
+    {
+     "name": "Ubiquinone",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Calvin cycle",
+    "Rubisco",
+    "Chlorophyll",
+    "Thylakoid"
+   ]
+  },
+  {
+   "prompt": "Name a part, pigment or molecule of photosynthesis.",
+   "topic": "Cellular Energetics",
+   "answers": [
+    {
+     "name": "Chlorophyll",
+     "tier": "broad"
+    },
+    {
+     "name": "Chloroplast",
+     "tier": "broad",
+     "aliases": [
+      "chloroplasts"
+     ]
+    },
+    {
+     "name": "Sunlight",
+     "tier": "broad",
+     "aliases": [
+      "light"
+     ]
+    },
+    {
+     "name": "Carbon dioxide",
+     "tier": "broad",
+     "aliases": [
+      "CO2"
+     ]
+    },
+    {
+     "name": "Glucose",
+     "tier": "broad"
+    },
+    {
+     "name": "Oxygen",
+     "tier": "broad"
+    },
+    {
+     "name": "Water",
+     "tier": "broad"
+    },
+    {
+     "name": "Calvin cycle",
+     "tier": "medium"
+    },
+    {
+     "name": "Light-dependent reactions",
+     "tier": "medium",
+     "aliases": [
+      "light reactions"
+     ]
+    },
+    {
+     "name": "Thylakoid",
+     "tier": "medium",
+     "aliases": [
+      "thylakoids"
+     ]
+    },
+    {
+     "name": "Stroma",
+     "tier": "medium"
+    },
+    {
+     "name": "Stomata",
+     "tier": "medium",
+     "aliases": [
+      "stoma"
+     ]
+    },
+    {
+     "name": "NADPH",
+     "tier": "medium"
+    },
+    {
+     "name": "ATP",
+     "tier": "medium"
+    },
+    {
+     "name": "Carotenoid",
+     "tier": "medium",
+     "aliases": [
+      "carotenoids"
+     ]
+    },
+    {
+     "name": "Rubisco",
+     "tier": "niche"
+    },
+    {
+     "name": "G3P",
+     "tier": "niche",
+     "aliases": [
+      "glyceraldehyde 3-phosphate"
+     ]
+    },
+    {
+     "name": "RuBP",
+     "tier": "niche"
+    },
+    {
+     "name": "Photosystem I",
+     "tier": "niche"
+    },
+    {
+     "name": "Photosystem II",
+     "tier": "niche"
+    },
+    {
+     "name": "Grana",
+     "tier": "niche",
+     "aliases": [
+      "granum"
+     ]
+    },
+    {
+     "name": "Xanthophyll",
+     "tier": "niche"
+    },
+    {
+     "name": "Chlorophyll b",
+     "tier": "niche"
+    },
+    {
+     "name": "Chlorophyll a",
+     "tier": "niche"
+    },
+    {
+     "name": "Photolysis",
+     "tier": "niche"
+    },
+    {
+     "name": "C4 plants",
+     "tier": "niche",
+     "aliases": [
+      "C4"
+     ]
+    },
+    {
+     "name": "CAM plants",
+     "tier": "niche",
+     "aliases": [
+      "CAM"
+     ]
+    },
+    {
+     "name": "Photorespiration",
+     "tier": "niche"
+    },
+    {
+     "name": "Carbon fixation",
+     "tier": "niche"
+    },
+    {
+     "name": "Plastocyanin",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Krebs cycle",
+    "Glycolysis",
+    "Pyruvate",
+    "Mitochondria"
+   ]
+  },
+  {
+   "prompt": "Name a phase or structure involved in mitosis.",
+   "topic": "Cell Cycle",
+   "answers": [
+    {
+     "name": "Prophase",
+     "tier": "broad"
+    },
+    {
+     "name": "Metaphase",
+     "tier": "broad"
+    },
+    {
+     "name": "Anaphase",
+     "tier": "broad"
+    },
+    {
+     "name": "Telophase",
+     "tier": "broad"
+    },
+    {
+     "name": "Chromosome",
+     "tier": "broad",
+     "aliases": [
+      "chromosomes"
+     ]
+    },
+    {
+     "name": "Cytokinesis",
+     "tier": "medium"
+    },
+    {
+     "name": "Interphase",
+     "tier": "medium"
+    },
+    {
+     "name": "Centromere",
+     "tier": "medium"
+    },
+    {
+     "name": "Spindle fibers",
+     "tier": "medium",
+     "aliases": [
+      "spindle"
+     ]
+    },
+    {
+     "name": "Sister chromatids",
+     "tier": "medium",
+     "aliases": [
+      "chromatids"
+     ]
+    },
+    {
+     "name": "Centrosome",
+     "tier": "medium"
+    },
+    {
+     "name": "Prometaphase",
+     "tier": "medium"
+    },
+    {
+     "name": "Kinetochore",
+     "tier": "niche"
+    },
+    {
+     "name": "Centriole",
+     "tier": "niche",
+     "aliases": [
+      "centrioles"
+     ]
+    },
+    {
+     "name": "Cleavage furrow",
+     "tier": "niche"
+    },
+    {
+     "name": "Cell plate",
+     "tier": "niche"
+    },
+    {
+     "name": "Metaphase plate",
+     "tier": "niche"
+    },
+    {
+     "name": "G1 phase",
+     "tier": "niche",
+     "aliases": [
+      "G1"
+     ]
+    },
+    {
+     "name": "S phase",
+     "tier": "niche"
+    },
+    {
+     "name": "G2 phase",
+     "tier": "niche",
+     "aliases": [
+      "G2"
+     ]
+    },
+    {
+     "name": "G0 phase",
+     "tier": "niche",
+     "aliases": [
+      "G0"
+     ]
+    },
+    {
+     "name": "Aster",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyclin",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyclin-dependent kinase",
+     "tier": "niche",
+     "aliases": [
+      "CDK"
+     ]
+    },
+    {
+     "name": "Checkpoint",
+     "tier": "niche",
+     "aliases": [
+      "checkpoints"
+     ]
+    },
+    {
+     "name": "Microtubule",
+     "tier": "niche",
+     "aliases": [
+      "microtubules"
+     ]
+    }
+   ],
+   "decoys": [
+    "Crossing over",
+    "Tetrad",
+    "Synapsis",
+    "Gamete"
+   ]
+  },
+  {
+   "prompt": "Name a term from meiosis or sexual reproduction.",
+   "topic": "Heredity",
+   "answers": [
+    {
+     "name": "Gamete",
+     "tier": "broad",
+     "aliases": [
+      "gametes"
+     ]
+    },
+    {
+     "name": "Sperm",
+     "tier": "broad"
+    },
+    {
+     "name": "Egg",
+     "tier": "broad",
+     "aliases": [
+      "ovum"
+     ]
+    },
+    {
+     "name": "Haploid",
+     "tier": "broad"
+    },
+    {
+     "name": "Diploid",
+     "tier": "broad"
+    },
+    {
+     "name": "Fertilization",
+     "tier": "broad"
+    },
+    {
+     "name": "Crossing over",
+     "tier": "medium"
+    },
+    {
+     "name": "Homologous chromosomes",
+     "tier": "medium",
+     "aliases": [
+      "homologs"
+     ]
+    },
+    {
+     "name": "Zygote",
+     "tier": "medium"
+    },
+    {
+     "name": "Meiosis I",
+     "tier": "medium"
+    },
+    {
+     "name": "Meiosis II",
+     "tier": "medium"
+    },
+    {
+     "name": "Independent assortment",
+     "tier": "medium"
+    },
+    {
+     "name": "Tetrad",
+     "tier": "medium"
+    },
+    {
+     "name": "Synapsis",
+     "tier": "niche"
+    },
+    {
+     "name": "Chiasma",
+     "tier": "niche",
+     "aliases": [
+      "chiasmata"
+     ]
+    },
+    {
+     "name": "Nondisjunction",
+     "tier": "niche"
+    },
+    {
+     "name": "Bivalent",
+     "tier": "niche"
+    },
+    {
+     "name": "Recombination",
+     "tier": "niche"
+    },
+    {
+     "name": "Spermatogenesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Oogenesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar body",
+     "tier": "niche"
+    },
+    {
+     "name": "Random fertilization",
+     "tier": "niche"
+    },
+    {
+     "name": "Aneuploidy",
+     "tier": "niche"
+    },
+    {
+     "name": "Trisomy",
+     "tier": "niche"
+    },
+    {
+     "name": "Monosomy",
+     "tier": "niche"
+    },
+    {
+     "name": "Synaptonemal complex",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cytokinesis",
+    "Prophase",
+    "Binary fission"
+   ]
+  },
+  {
+   "prompt": "Name a term from Mendelian genetics.",
+   "topic": "Heredity",
+   "answers": [
+    {
+     "name": "Dominant",
+     "tier": "broad"
+    },
+    {
+     "name": "Recessive",
+     "tier": "broad"
+    },
+    {
+     "name": "Allele",
+     "tier": "broad",
+     "aliases": [
+      "alleles"
+     ]
+    },
+    {
+     "name": "Gene",
+     "tier": "broad"
+    },
+    {
+     "name": "Genotype",
+     "tier": "broad"
+    },
+    {
+     "name": "Phenotype",
+     "tier": "broad"
+    },
+    {
+     "name": "Punnett square",
+     "tier": "broad"
+    },
+    {
+     "name": "Homozygous",
+     "tier": "medium"
+    },
+    {
+     "name": "Heterozygous",
+     "tier": "medium"
+    },
+    {
+     "name": "Monohybrid cross",
+     "tier": "medium"
+    },
+    {
+     "name": "Dihybrid cross",
+     "tier": "medium"
+    },
+    {
+     "name": "Test cross",
+     "tier": "medium"
+    },
+    {
+     "name": "Law of segregation",
+     "tier": "medium"
+    },
+    {
+     "name": "Law of independent assortment",
+     "tier": "medium"
+    },
+    {
+     "name": "Carrier",
+     "tier": "medium"
+    },
+    {
+     "name": "Incomplete dominance",
+     "tier": "niche"
+    },
+    {
+     "name": "Codominance",
+     "tier": "niche"
+    },
+    {
+     "name": "Multiple alleles",
+     "tier": "niche"
+    },
+    {
+     "name": "Polygenic inheritance",
+     "tier": "niche",
+     "aliases": [
+      "polygenic"
+     ]
+    },
+    {
+     "name": "Epistasis",
+     "tier": "niche"
+    },
+    {
+     "name": "Pleiotropy",
+     "tier": "niche"
+    },
+    {
+     "name": "Sex-linked",
+     "tier": "niche",
+     "aliases": [
+      "X-linked"
+     ]
+    },
+    {
+     "name": "Linkage",
+     "tier": "niche",
+     "aliases": [
+      "linked genes"
+     ]
+    },
+    {
+     "name": "Pedigree",
+     "tier": "niche"
+    },
+    {
+     "name": "Chi-square test",
+     "tier": "niche",
+     "aliases": [
+      "chi square"
+     ]
+    },
+    {
+     "name": "Penetrance",
+     "tier": "niche"
+    },
+    {
+     "name": "Recombination frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Hemizygous",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mutation",
+    "Transcription",
+    "Codon",
+    "Plasmid"
+   ]
+  },
+  {
+   "prompt": "Name a genetic disorder.",
+   "topic": "Heredity",
+   "answers": [
+    {
+     "name": "Down syndrome",
+     "tier": "broad"
+    },
+    {
+     "name": "Cystic fibrosis",
+     "tier": "broad"
+    },
+    {
+     "name": "Sickle cell anemia",
+     "tier": "broad",
+     "aliases": [
+      "sickle cell disease",
+      "sickle cell"
+     ]
+    },
+    {
+     "name": "Hemophilia",
+     "tier": "broad"
+    },
+    {
+     "name": "Huntington's disease",
+     "tier": "medium",
+     "aliases": [
+      "Huntington disease"
+     ]
+    },
+    {
+     "name": "Color blindness",
+     "tier": "medium",
+     "aliases": [
+      "colorblindness"
+     ]
+    },
+    {
+     "name": "Tay-Sachs disease",
+     "tier": "medium",
+     "aliases": [
+      "Tay-Sachs"
+     ]
+    },
+    {
+     "name": "Phenylketonuria",
+     "tier": "medium",
+     "aliases": [
+      "PKU"
+     ]
+    },
+    {
+     "name": "Turner syndrome",
+     "tier": "medium"
+    },
+    {
+     "name": "Klinefelter syndrome",
+     "tier": "medium"
+    },
+    {
+     "name": "Duchenne muscular dystrophy",
+     "tier": "medium",
+     "aliases": [
+      "muscular dystrophy"
+     ]
+    },
+    {
+     "name": "Fragile X syndrome",
+     "tier": "niche"
+    },
+    {
+     "name": "Marfan syndrome",
+     "tier": "niche"
+    },
+    {
+     "name": "Achondroplasia",
+     "tier": "niche"
+    },
+    {
+     "name": "Edwards syndrome",
+     "tier": "niche",
+     "aliases": [
+      "trisomy 18"
+     ]
+    },
+    {
+     "name": "Patau syndrome",
+     "tier": "niche",
+     "aliases": [
+      "trisomy 13"
+     ]
+    },
+    {
+     "name": "Cri du chat",
+     "tier": "niche"
+    },
+    {
+     "name": "Albinism",
+     "tier": "niche"
+    },
+    {
+     "name": "Thalassemia",
+     "tier": "niche"
+    },
+    {
+     "name": "Progeria",
+     "tier": "niche"
+    },
+    {
+     "name": "Neurofibromatosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Polydactyly",
+     "tier": "niche"
+    },
+    {
+     "name": "Galactosemia",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Influenza",
+    "Measles",
+    "Diabetes",
+    "Scurvy"
+   ]
+  },
+  {
+   "prompt": "Name a part or type of DNA or RNA.",
+   "topic": "Molecular Genetics",
+   "answers": [
+    {
+     "name": "Adenine",
+     "tier": "broad"
+    },
+    {
+     "name": "Thymine",
+     "tier": "broad"
+    },
+    {
+     "name": "Guanine",
+     "tier": "broad"
+    },
+    {
+     "name": "Cytosine",
+     "tier": "broad"
+    },
+    {
+     "name": "Uracil",
+     "tier": "broad"
+    },
+    {
+     "name": "Double helix",
+     "tier": "broad"
+    },
+    {
+     "name": "Nucleotide",
+     "tier": "broad",
+     "aliases": [
+      "nucleotides"
+     ]
+    },
+    {
+     "name": "Sugar-phosphate backbone",
+     "tier": "medium",
+     "aliases": [
+      "backbone"
+     ]
+    },
+    {
+     "name": "Base pair",
+     "tier": "medium",
+     "aliases": [
+      "base pairs"
+     ]
+    },
+    {
+     "name": "mRNA",
+     "tier": "medium",
+     "aliases": [
+      "messenger RNA"
+     ]
+    },
+    {
+     "name": "tRNA",
+     "tier": "medium",
+     "aliases": [
+      "transfer RNA"
+     ]
+    },
+    {
+     "name": "rRNA",
+     "tier": "medium",
+     "aliases": [
+      "ribosomal RNA"
+     ]
+    },
+    {
+     "name": "Deoxyribose",
+     "tier": "medium"
+    },
+    {
+     "name": "Ribose",
+     "tier": "medium"
+    },
+    {
+     "name": "Phosphate group",
+     "tier": "medium",
+     "aliases": [
+      "phosphate"
+     ]
+    },
+    {
+     "name": "Hydrogen bond",
+     "tier": "medium",
+     "aliases": [
+      "hydrogen bonds"
+     ]
+    },
+    {
+     "name": "Purine",
+     "tier": "niche",
+     "aliases": [
+      "purines"
+     ]
+    },
+    {
+     "name": "Pyrimidine",
+     "tier": "niche",
+     "aliases": [
+      "pyrimidines"
+     ]
+    },
+    {
+     "name": "Antiparallel",
+     "tier": "niche"
+    },
+    {
+     "name": "5' end",
+     "tier": "niche",
+     "aliases": [
+      "five prime end"
+     ]
+    },
+    {
+     "name": "3' end",
+     "tier": "niche",
+     "aliases": [
+      "three prime end"
+     ]
+    },
+    {
+     "name": "Codon",
+     "tier": "niche"
+    },
+    {
+     "name": "Anticodon",
+     "tier": "niche"
+    },
+    {
+     "name": "Promoter",
+     "tier": "niche"
+    },
+    {
+     "name": "Intron",
+     "tier": "niche",
+     "aliases": [
+      "introns"
+     ]
+    },
+    {
+     "name": "Exon",
+     "tier": "niche",
+     "aliases": [
+      "exons"
+     ]
+    },
+    {
+     "name": "Telomere",
+     "tier": "niche",
+     "aliases": [
+      "telomeres"
+     ]
+    },
+    {
+     "name": "microRNA",
+     "tier": "niche",
+     "aliases": [
+      "miRNA"
+     ]
+    },
+    {
+     "name": "snRNA",
+     "tier": "niche"
+    },
+    {
+     "name": "Histone",
+     "tier": "niche",
+     "aliases": [
+      "histones"
+     ]
+    },
+    {
+     "name": "Chromatin",
+     "tier": "niche"
+    },
+    {
+     "name": "Nucleosome",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Amino acid",
+    "Lipid",
+    "Glucose"
+   ]
+  },
+  {
+   "prompt": "Name an enzyme or step in DNA replication.",
+   "topic": "Molecular Genetics",
+   "answers": [
+    {
+     "name": "Helicase",
+     "tier": "broad"
+    },
+    {
+     "name": "DNA polymerase",
+     "tier": "broad"
+    },
+    {
+     "name": "Replication fork",
+     "tier": "broad"
+    },
+    {
+     "name": "Leading strand",
+     "tier": "broad"
+    },
+    {
+     "name": "Lagging strand",
+     "tier": "broad"
+    },
+    {
+     "name": "Primase",
+     "tier": "medium"
+    },
+    {
+     "name": "Ligase",
+     "tier": "medium",
+     "aliases": [
+      "DNA ligase"
+     ]
+    },
+    {
+     "name": "Okazaki fragments",
+     "tier": "medium",
+     "aliases": [
+      "Okazaki fragment"
+     ]
+    },
+    {
+     "name": "Primer",
+     "tier": "medium",
+     "aliases": [
+      "RNA primer"
+     ]
+    },
+    {
+     "name": "Semiconservative replication",
+     "tier": "medium",
+     "aliases": [
+      "semiconservative"
+     ]
+    },
+    {
+     "name": "Origin of replication",
+     "tier": "medium"
+    },
+    {
+     "name": "Topoisomerase",
+     "tier": "niche",
+     "aliases": [
+      "gyrase"
+     ]
+    },
+    {
+     "name": "Single-strand binding protein",
+     "tier": "niche",
+     "aliases": [
+      "SSB"
+     ]
+    },
+    {
+     "name": "DNA polymerase III",
+     "tier": "niche"
+    },
+    {
+     "name": "DNA polymerase I",
+     "tier": "niche"
+    },
+    {
+     "name": "Telomerase",
+     "tier": "niche"
+    },
+    {
+     "name": "Proofreading",
+     "tier": "niche"
+    },
+    {
+     "name": "Replication bubble",
+     "tier": "niche"
+    },
+    {
+     "name": "Sliding clamp",
+     "tier": "niche"
+    },
+    {
+     "name": "Mismatch repair",
+     "tier": "niche"
+    },
+    {
+     "name": "Exonuclease",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "RNA polymerase",
+    "Ribosome",
+    "Spliceosome",
+    "Codon"
+   ]
+  },
+  {
+   "prompt": "Name a part of gene expression (transcription or translation).",
+   "topic": "Molecular Genetics",
+   "answers": [
+    {
+     "name": "Transcription",
+     "tier": "broad"
+    },
+    {
+     "name": "Translation",
+     "tier": "broad"
+    },
+    {
+     "name": "mRNA",
+     "tier": "broad"
+    },
+    {
+     "name": "Ribosome",
+     "tier": "broad"
+    },
+    {
+     "name": "Codon",
+     "tier": "broad"
+    },
+    {
+     "name": "Amino acid",
+     "tier": "broad"
+    },
+    {
+     "name": "RNA polymerase",
+     "tier": "medium"
+    },
+    {
+     "name": "Anticodon",
+     "tier": "medium"
+    },
+    {
+     "name": "tRNA",
+     "tier": "medium"
+    },
+    {
+     "name": "Promoter",
+     "tier": "medium"
+    },
+    {
+     "name": "Start codon",
+     "tier": "medium",
+     "aliases": [
+      "AUG"
+     ]
+    },
+    {
+     "name": "Stop codon",
+     "tier": "medium"
+    },
+    {
+     "name": "Polypeptide",
+     "tier": "medium"
+    },
+    {
+     "name": "Peptide bond",
+     "tier": "medium"
+    },
+    {
+     "name": "TATA box",
+     "tier": "niche"
+    },
+    {
+     "name": "Transcription factor",
+     "tier": "niche",
+     "aliases": [
+      "transcription factors"
+     ]
+    },
+    {
+     "name": "5' cap",
+     "tier": "niche",
+     "aliases": [
+      "five prime cap"
+     ]
+    },
+    {
+     "name": "Poly-A tail",
+     "tier": "niche"
+    },
+    {
+     "name": "RNA splicing",
+     "tier": "niche",
+     "aliases": [
+      "splicing"
+     ]
+    },
+    {
+     "name": "Spliceosome",
+     "tier": "niche"
+    },
+    {
+     "name": "Intron",
+     "tier": "niche"
+    },
+    {
+     "name": "Exon",
+     "tier": "niche"
+    },
+    {
+     "name": "A site",
+     "tier": "niche"
+    },
+    {
+     "name": "P site",
+     "tier": "niche"
+    },
+    {
+     "name": "E site",
+     "tier": "niche"
+    },
+    {
+     "name": "Termination",
+     "tier": "niche"
+    },
+    {
+     "name": "Elongation",
+     "tier": "niche"
+    },
+    {
+     "name": "Initiation",
+     "tier": "niche"
+    },
+    {
+     "name": "Release factor",
+     "tier": "niche"
+    },
+    {
+     "name": "Operon",
+     "tier": "niche"
+    },
+    {
+     "name": "Wobble",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Helicase",
+    "Okazaki fragment",
+    "Replication fork"
+   ]
+  },
+  {
+   "prompt": "Name a part of a bacterial operon or a gene-regulation term.",
+   "topic": "Molecular Genetics",
+   "answers": [
+    {
+     "name": "Operon",
+     "tier": "broad"
+    },
+    {
+     "name": "Promoter",
+     "tier": "broad"
+    },
+    {
+     "name": "Repressor",
+     "tier": "broad"
+    },
+    {
+     "name": "Gene expression",
+     "tier": "broad"
+    },
+    {
+     "name": "Operator",
+     "tier": "medium"
+    },
+    {
+     "name": "Lac operon",
+     "tier": "medium"
+    },
+    {
+     "name": "Trp operon",
+     "tier": "medium"
+    },
+    {
+     "name": "Inducer",
+     "tier": "medium"
+    },
+    {
+     "name": "Activator",
+     "tier": "medium"
+    },
+    {
+     "name": "Regulatory gene",
+     "tier": "medium"
+    },
+    {
+     "name": "Transcription factor",
+     "tier": "medium"
+    },
+    {
+     "name": "Corepressor",
+     "tier": "niche"
+    },
+    {
+     "name": "Inducible operon",
+     "tier": "niche"
+    },
+    {
+     "name": "Repressible operon",
+     "tier": "niche"
+    },
+    {
+     "name": "CAP",
+     "tier": "niche",
+     "aliases": [
+      "catabolite activator protein"
+     ]
+    },
+    {
+     "name": "cAMP",
+     "tier": "niche"
+    },
+    {
+     "name": "Enhancer",
+     "tier": "niche"
+    },
+    {
+     "name": "Silencer",
+     "tier": "niche"
+    },
+    {
+     "name": "Epigenetics",
+     "tier": "niche"
+    },
+    {
+     "name": "DNA methylation",
+     "tier": "niche",
+     "aliases": [
+      "methylation"
+     ]
+    },
+    {
+     "name": "Histone acetylation",
+     "tier": "niche",
+     "aliases": [
+      "acetylation"
+     ]
+    },
+    {
+     "name": "Alternative splicing",
+     "tier": "niche"
+    },
+    {
+     "name": "microRNA",
+     "tier": "niche",
+     "aliases": [
+      "miRNA"
+     ]
+    },
+    {
+     "name": "Structural genes",
+     "tier": "niche"
+    },
+    {
+     "name": "Allolactose",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Okazaki fragments",
+    "Codon",
+    "Mitosis"
+   ]
+  },
+  {
+   "prompt": "Name a type of mutation.",
+   "topic": "Molecular Genetics",
+   "answers": [
+    {
+     "name": "Point mutation",
+     "tier": "broad"
+    },
+    {
+     "name": "Substitution",
+     "tier": "broad"
+    },
+    {
+     "name": "Insertion",
+     "tier": "broad"
+    },
+    {
+     "name": "Deletion",
+     "tier": "broad"
+    },
+    {
+     "name": "Frameshift mutation",
+     "tier": "medium",
+     "aliases": [
+      "frameshift"
+     ]
+    },
+    {
+     "name": "Silent mutation",
+     "tier": "medium",
+     "aliases": [
+      "silent"
+     ]
+    },
+    {
+     "name": "Missense mutation",
+     "tier": "medium",
+     "aliases": [
+      "missense"
+     ]
+    },
+    {
+     "name": "Nonsense mutation",
+     "tier": "medium",
+     "aliases": [
+      "nonsense"
+     ]
+    },
+    {
+     "name": "Duplication",
+     "tier": "medium"
+    },
+    {
+     "name": "Inversion",
+     "tier": "medium"
+    },
+    {
+     "name": "Translocation",
+     "tier": "medium"
+    },
+    {
+     "name": "Transition",
+     "tier": "niche"
+    },
+    {
+     "name": "Transversion",
+     "tier": "niche"
+    },
+    {
+     "name": "Nondisjunction",
+     "tier": "niche"
+    },
+    {
+     "name": "Aneuploidy",
+     "tier": "niche"
+    },
+    {
+     "name": "Polyploidy",
+     "tier": "niche"
+    },
+    {
+     "name": "Germline mutation",
+     "tier": "niche"
+    },
+    {
+     "name": "Somatic mutation",
+     "tier": "niche"
+    },
+    {
+     "name": "Mutagen",
+     "tier": "niche"
+    },
+    {
+     "name": "Chromosomal mutation",
+     "tier": "niche"
+    },
+    {
+     "name": "Trinucleotide repeat expansion",
+     "tier": "niche",
+     "aliases": [
+      "repeat expansion"
+     ]
+    },
+    {
+     "name": "Loss of function",
+     "tier": "niche"
+    },
+    {
+     "name": "Gain of function",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Crossing over",
+    "Recombination",
+    "Transcription"
+   ]
+  },
+  {
+   "prompt": "Name a tool or technique of biotechnology.",
+   "topic": "Biotechnology",
+   "answers": [
+    {
+     "name": "PCR",
+     "tier": "broad",
+     "aliases": [
+      "polymerase chain reaction"
+     ]
+    },
+    {
+     "name": "Gel electrophoresis",
+     "tier": "broad"
+    },
+    {
+     "name": "CRISPR",
+     "tier": "broad",
+     "aliases": [
+      "CRISPR-Cas9"
+     ]
+    },
+    {
+     "name": "Cloning",
+     "tier": "broad"
+    },
+    {
+     "name": "DNA sequencing",
+     "tier": "broad",
+     "aliases": [
+      "sequencing"
+     ]
+    },
+    {
+     "name": "Genetic engineering",
+     "tier": "broad"
+    },
+    {
+     "name": "Restriction enzyme",
+     "tier": "medium",
+     "aliases": [
+      "restriction enzymes"
+     ]
+    },
+    {
+     "name": "Plasmid",
+     "tier": "medium",
+     "aliases": [
+      "plasmids"
+     ]
+    },
+    {
+     "name": "Recombinant DNA",
+     "tier": "medium"
+    },
+    {
+     "name": "Transformation",
+     "tier": "medium"
+    },
+    {
+     "name": "DNA fingerprinting",
+     "tier": "medium"
+    },
+    {
+     "name": "Gene therapy",
+     "tier": "medium"
+    },
+    {
+     "name": "GMO",
+     "tier": "medium"
+    },
+    {
+     "name": "Bacterial transformation",
+     "tier": "niche"
+    },
+    {
+     "name": "Reverse transcriptase",
+     "tier": "niche"
+    },
+    {
+     "name": "Southern blot",
+     "tier": "niche"
+    },
+    {
+     "name": "Western blot",
+     "tier": "niche"
+    },
+    {
+     "name": "ELISA",
+     "tier": "niche"
+    },
+    {
+     "name": "Microarray",
+     "tier": "niche"
+    },
+    {
+     "name": "Sanger sequencing",
+     "tier": "niche"
+    },
+    {
+     "name": "Ligation",
+     "tier": "niche"
+    },
+    {
+     "name": "Vector",
+     "tier": "niche"
+    },
+    {
+     "name": "Taq polymerase",
+     "tier": "niche"
+    },
+    {
+     "name": "Stem cells",
+     "tier": "niche"
+    },
+    {
+     "name": "Knockout mouse",
+     "tier": "niche",
+     "aliases": [
+      "knockout"
+     ]
+    },
+    {
+     "name": "RNA interference",
+     "tier": "niche",
+     "aliases": [
+      "RNAi"
+     ]
+    },
+    {
+     "name": "Gel loading dye",
+     "tier": "niche"
+    },
+    {
+     "name": "Marker gene",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Microscope",
+    "Centrifuge",
+    "Autoclave"
+   ]
+  },
+  {
+   "prompt": "Name a piece of evidence for evolution.",
+   "topic": "Evolution",
+   "answers": [
+    {
+     "name": "Fossil",
+     "tier": "broad",
+     "aliases": [
+      "fossils"
+     ]
+    },
+    {
+     "name": "Fossil record",
+     "tier": "broad"
+    },
+    {
+     "name": "DNA comparison",
+     "tier": "broad",
+     "aliases": [
+      "DNA"
+     ]
+    },
+    {
+     "name": "Homologous structures",
+     "tier": "broad"
+    },
+    {
+     "name": "Comparative anatomy",
+     "tier": "medium"
+    },
+    {
+     "name": "Vestigial structures",
+     "tier": "medium",
+     "aliases": [
+      "vestigial"
+     ]
+    },
+    {
+     "name": "Embryology",
+     "tier": "medium",
+     "aliases": [
+      "comparative embryology"
+     ]
+    },
+    {
+     "name": "Biogeography",
+     "tier": "medium"
+    },
+    {
+     "name": "Analogous structures",
+     "tier": "medium"
+    },
+    {
+     "name": "Molecular biology",
+     "tier": "medium"
+    },
+    {
+     "name": "Direct observation",
+     "tier": "medium"
+    },
+    {
+     "name": "Transitional fossil",
+     "tier": "niche",
+     "aliases": [
+      "transitional fossils"
+     ]
+    },
+    {
+     "name": "Radiometric dating",
+     "tier": "niche"
+    },
+    {
+     "name": "Endosymbiosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Pseudogenes",
+     "tier": "niche",
+     "aliases": [
+      "pseudogene"
+     ]
+    },
+    {
+     "name": "Conserved genes",
+     "tier": "niche"
+    },
+    {
+     "name": "Antibiotic resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Pesticide resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Artificial selection",
+     "tier": "niche"
+    },
+    {
+     "name": "Universal genetic code",
+     "tier": "niche"
+    },
+    {
+     "name": "Ring species",
+     "tier": "niche"
+    },
+    {
+     "name": "Phylogenetic tree",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Spontaneous generation",
+    "Lamarckism",
+    "Creationism"
+   ]
+  },
+  {
+   "prompt": "Name a mechanism of evolution or a type of selection.",
+   "topic": "Evolution",
+   "answers": [
+    {
+     "name": "Natural selection",
+     "tier": "broad"
+    },
+    {
+     "name": "Mutation",
+     "tier": "broad"
+    },
+    {
+     "name": "Genetic drift",
+     "tier": "broad"
+    },
+    {
+     "name": "Gene flow",
+     "tier": "broad",
+     "aliases": [
+      "migration"
+     ]
+    },
+    {
+     "name": "Sexual selection",
+     "tier": "medium"
+    },
+    {
+     "name": "Artificial selection",
+     "tier": "medium"
+    },
+    {
+     "name": "Directional selection",
+     "tier": "medium"
+    },
+    {
+     "name": "Stabilizing selection",
+     "tier": "medium"
+    },
+    {
+     "name": "Disruptive selection",
+     "tier": "medium"
+    },
+    {
+     "name": "Bottleneck effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Founder effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Nonrandom mating",
+     "tier": "niche"
+    },
+    {
+     "name": "Balancing selection",
+     "tier": "niche"
+    },
+    {
+     "name": "Heterozygote advantage",
+     "tier": "niche"
+    },
+    {
+     "name": "Frequency-dependent selection",
+     "tier": "niche"
+    },
+    {
+     "name": "Kin selection",
+     "tier": "niche"
+    },
+    {
+     "name": "Coevolution",
+     "tier": "niche"
+    },
+    {
+     "name": "Convergent evolution",
+     "tier": "niche"
+    },
+    {
+     "name": "Divergent evolution",
+     "tier": "niche"
+    },
+    {
+     "name": "Adaptive radiation",
+     "tier": "niche"
+    },
+    {
+     "name": "Hardy-Weinberg equilibrium",
+     "tier": "niche",
+     "aliases": [
+      "Hardy-Weinberg"
+     ]
+    },
+    {
+     "name": "Inbreeding",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Spontaneous generation",
+    "Use and disuse",
+    "Photosynthesis"
+   ]
+  },
+  {
+   "prompt": "Name a way new species form or stay separate.",
+   "topic": "Evolution",
+   "answers": [
+    {
+     "name": "Speciation",
+     "tier": "broad"
+    },
+    {
+     "name": "Geographic isolation",
+     "tier": "broad"
+    },
+    {
+     "name": "Reproductive isolation",
+     "tier": "broad"
+    },
+    {
+     "name": "Allopatric speciation",
+     "tier": "medium",
+     "aliases": [
+      "allopatric"
+     ]
+    },
+    {
+     "name": "Sympatric speciation",
+     "tier": "medium",
+     "aliases": [
+      "sympatric"
+     ]
+    },
+    {
+     "name": "Behavioral isolation",
+     "tier": "medium"
+    },
+    {
+     "name": "Temporal isolation",
+     "tier": "medium"
+    },
+    {
+     "name": "Habitat isolation",
+     "tier": "medium"
+    },
+    {
+     "name": "Mechanical isolation",
+     "tier": "medium"
+    },
+    {
+     "name": "Gametic isolation",
+     "tier": "niche"
+    },
+    {
+     "name": "Hybrid sterility",
+     "tier": "niche"
+    },
+    {
+     "name": "Hybrid inviability",
+     "tier": "niche"
+    },
+    {
+     "name": "Hybrid breakdown",
+     "tier": "niche"
+    },
+    {
+     "name": "Polyploidy",
+     "tier": "niche"
+    },
+    {
+     "name": "Prezygotic barrier",
+     "tier": "niche",
+     "aliases": [
+      "prezygotic"
+     ]
+    },
+    {
+     "name": "Postzygotic barrier",
+     "tier": "niche",
+     "aliases": [
+      "postzygotic"
+     ]
+    },
+    {
+     "name": "Parapatric speciation",
+     "tier": "niche"
+    },
+    {
+     "name": "Peripatric speciation",
+     "tier": "niche"
+    },
+    {
+     "name": "Punctuated equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Gradualism",
+     "tier": "niche"
+    },
+    {
+     "name": "Hybrid zone",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mitosis",
+    "Cloning",
+    "Budding"
+   ]
+  },
+  {
+   "prompt": "Name a scientist from the history of biology.",
+   "topic": "History of Biology",
+   "answers": [
+    {
+     "name": "Charles Darwin",
+     "tier": "broad",
+     "aliases": [
+      "Darwin"
+     ]
+    },
+    {
+     "name": "Gregor Mendel",
+     "tier": "broad",
+     "aliases": [
+      "Mendel"
+     ]
+    },
+    {
+     "name": "Louis Pasteur",
+     "tier": "broad",
+     "aliases": [
+      "Pasteur"
+     ]
+    },
+    {
+     "name": "Watson and Crick",
+     "tier": "broad",
+     "aliases": [
+      "James Watson",
+      "Watson"
+     ]
+    },
+    {
+     "name": "Francis Crick",
+     "tier": "medium",
+     "aliases": [
+      "Crick"
+     ]
+    },
+    {
+     "name": "Rosalind Franklin",
+     "tier": "medium",
+     "aliases": [
+      "Franklin"
+     ]
+    },
+    {
+     "name": "Alfred Russel Wallace",
+     "tier": "medium",
+     "aliases": [
+      "Wallace"
+     ]
+    },
+    {
+     "name": "Carl Linnaeus",
+     "tier": "medium",
+     "aliases": [
+      "Linnaeus"
+     ]
+    },
+    {
+     "name": "Robert Hooke",
+     "tier": "medium",
+     "aliases": [
+      "Hooke"
+     ]
+    },
+    {
+     "name": "Antonie van Leeuwenhoek",
+     "tier": "medium",
+     "aliases": [
+      "Leeuwenhoek"
+     ]
+    },
+    {
+     "name": "Jean-Baptiste Lamarck",
+     "tier": "medium",
+     "aliases": [
+      "Lamarck"
+     ]
+    },
+    {
+     "name": "Alexander Fleming",
+     "tier": "medium",
+     "aliases": [
+      "Fleming"
+     ]
+    },
+    {
+     "name": "Lynn Margulis",
+     "tier": "niche",
+     "aliases": [
+      "Margulis"
+     ]
+    },
+    {
+     "name": "Barbara McClintock",
+     "tier": "niche",
+     "aliases": [
+      "McClintock"
+     ]
+    },
+    {
+     "name": "Thomas Hunt Morgan",
+     "tier": "niche",
+     "aliases": [
+      "Morgan"
+     ]
+    },
+    {
+     "name": "Matthias Schleiden",
+     "tier": "niche",
+     "aliases": [
+      "Schleiden"
+     ]
+    },
+    {
+     "name": "Theodor Schwann",
+     "tier": "niche",
+     "aliases": [
+      "Schwann"
+     ]
+    },
+    {
+     "name": "Rudolf Virchow",
+     "tier": "niche",
+     "aliases": [
+      "Virchow"
+     ]
+    },
+    {
+     "name": "Robert Koch",
+     "tier": "niche",
+     "aliases": [
+      "Koch"
+     ]
+    },
+    {
+     "name": "Hershey and Chase",
+     "tier": "niche",
+     "aliases": [
+      "Alfred Hershey"
+     ]
+    },
+    {
+     "name": "Meselson and Stahl",
+     "tier": "niche"
+    },
+    {
+     "name": "Frederick Griffith",
+     "tier": "niche",
+     "aliases": [
+      "Griffith"
+     ]
+    },
+    {
+     "name": "Oswald Avery",
+     "tier": "niche",
+     "aliases": [
+      "Avery"
+     ]
+    },
+    {
+     "name": "Erwin Chargaff",
+     "tier": "niche",
+     "aliases": [
+      "Chargaff"
+     ]
+    },
+    {
+     "name": "Jane Goodall",
+     "tier": "niche",
+     "aliases": [
+      "Goodall"
+     ]
+    },
+    {
+     "name": "Edward Jenner",
+     "tier": "niche",
+     "aliases": [
+      "Jenner"
+     ]
+    }
+   ],
+   "decoys": [
+    "Isaac Newton",
+    "Marie Curie",
+    "Albert Einstein"
+   ]
+  },
+  {
+   "prompt": "Name a level in the classification of life.",
+   "topic": "Diversity of Life",
+   "answers": [
+    {
+     "name": "Kingdom",
+     "tier": "broad"
+    },
+    {
+     "name": "Species",
+     "tier": "broad"
+    },
+    {
+     "name": "Genus",
+     "tier": "broad"
+    },
+    {
+     "name": "Domain",
+     "tier": "broad"
+    },
+    {
+     "name": "Phylum",
+     "tier": "medium"
+    },
+    {
+     "name": "Class",
+     "tier": "medium"
+    },
+    {
+     "name": "Order",
+     "tier": "medium"
+    },
+    {
+     "name": "Family",
+     "tier": "medium"
+    },
+    {
+     "name": "Subspecies",
+     "tier": "niche"
+    },
+    {
+     "name": "Superfamily",
+     "tier": "niche"
+    },
+    {
+     "name": "Subphylum",
+     "tier": "niche"
+    },
+    {
+     "name": "Infraorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Clade",
+     "tier": "niche"
+    },
+    {
+     "name": "Tribe",
+     "tier": "niche"
+    },
+    {
+     "name": "Superorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Subclass",
+     "tier": "niche"
+    },
+    {
+     "name": "Division",
+     "tier": "niche"
+    },
+    {
+     "name": "Strain",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Population",
+    "Community",
+    "Biome",
+    "Ecosystem"
+   ]
+  },
+  {
+   "prompt": "Name a kingdom or domain of life.",
+   "topic": "Diversity of Life",
+   "answers": [
+    {
+     "name": "Animalia",
+     "tier": "broad",
+     "aliases": [
+      "animals"
+     ]
+    },
+    {
+     "name": "Plantae",
+     "tier": "broad",
+     "aliases": [
+      "plants"
+     ]
+    },
+    {
+     "name": "Fungi",
+     "tier": "broad"
+    },
+    {
+     "name": "Bacteria",
+     "tier": "broad"
+    },
+    {
+     "name": "Protista",
+     "tier": "medium",
+     "aliases": [
+      "protists"
+     ]
+    },
+    {
+     "name": "Archaea",
+     "tier": "medium"
+    },
+    {
+     "name": "Eukarya",
+     "tier": "medium",
+     "aliases": [
+      "eukaryotes"
+     ]
+    },
+    {
+     "name": "Monera",
+     "tier": "medium"
+    },
+    {
+     "name": "Eubacteria",
+     "tier": "niche"
+    },
+    {
+     "name": "Archaebacteria",
+     "tier": "niche"
+    },
+    {
+     "name": "Chromista",
+     "tier": "niche"
+    },
+    {
+     "name": "Protozoa",
+     "tier": "niche"
+    },
+    {
+     "name": "Excavata",
+     "tier": "niche"
+    },
+    {
+     "name": "SAR supergroup",
+     "tier": "niche",
+     "aliases": [
+      "SAR"
+     ]
+    },
+    {
+     "name": "Opisthokonta",
+     "tier": "niche"
+    },
+    {
+     "name": "Amoebozoa",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Virus",
+    "Prion",
+    "Mammalia"
+   ]
+  },
+  {
+   "prompt": "Name a phylum of animals.",
+   "topic": "Diversity of Life",
+   "answers": [
+    {
+     "name": "Chordata",
+     "tier": "broad",
+     "aliases": [
+      "chordates"
+     ]
+    },
+    {
+     "name": "Arthropoda",
+     "tier": "broad",
+     "aliases": [
+      "arthropods"
+     ]
+    },
+    {
+     "name": "Mollusca",
+     "tier": "broad",
+     "aliases": [
+      "mollusks",
+      "molluscs"
+     ]
+    },
+    {
+     "name": "Annelida",
+     "tier": "medium",
+     "aliases": [
+      "annelids"
+     ]
+    },
+    {
+     "name": "Cnidaria",
+     "tier": "medium",
+     "aliases": [
+      "cnidarians"
+     ]
+    },
+    {
+     "name": "Porifera",
+     "tier": "medium",
+     "aliases": [
+      "sponges"
+     ]
+    },
+    {
+     "name": "Echinodermata",
+     "tier": "medium",
+     "aliases": [
+      "echinoderms"
+     ]
+    },
+    {
+     "name": "Platyhelminthes",
+     "tier": "medium",
+     "aliases": [
+      "flatworms"
+     ]
+    },
+    {
+     "name": "Nematoda",
+     "tier": "medium",
+     "aliases": [
+      "roundworms"
+     ]
+    },
+    {
+     "name": "Rotifera",
+     "tier": "niche",
+     "aliases": [
+      "rotifers"
+     ]
+    },
+    {
+     "name": "Tardigrada",
+     "tier": "niche",
+     "aliases": [
+      "tardigrades"
+     ]
+    },
+    {
+     "name": "Ctenophora",
+     "tier": "niche",
+     "aliases": [
+      "comb jellies"
+     ]
+    },
+    {
+     "name": "Bryozoa",
+     "tier": "niche"
+    },
+    {
+     "name": "Brachiopoda",
+     "tier": "niche"
+    },
+    {
+     "name": "Nemertea",
+     "tier": "niche",
+     "aliases": [
+      "ribbon worms"
+     ]
+    },
+    {
+     "name": "Onychophora",
+     "tier": "niche",
+     "aliases": [
+      "velvet worms"
+     ]
+    },
+    {
+     "name": "Chaetognatha",
+     "tier": "niche",
+     "aliases": [
+      "arrow worms"
+     ]
+    },
+    {
+     "name": "Hemichordata",
+     "tier": "niche"
+    },
+    {
+     "name": "Placozoa",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mammalia",
+    "Reptilia",
+    "Insecta",
+    "Angiosperms"
+   ]
+  },
+  {
+   "prompt": "Name a class of vertebrates or a group of arthropods.",
+   "topic": "Diversity of Life",
+   "answers": [
+    {
+     "name": "Mammals",
+     "tier": "broad",
+     "aliases": [
+      "mammalia"
+     ]
+    },
+    {
+     "name": "Birds",
+     "tier": "broad",
+     "aliases": [
+      "aves"
+     ]
+    },
+    {
+     "name": "Reptiles",
+     "tier": "broad",
+     "aliases": [
+      "reptilia"
+     ]
+    },
+    {
+     "name": "Amphibians",
+     "tier": "broad",
+     "aliases": [
+      "amphibia"
+     ]
+    },
+    {
+     "name": "Fish",
+     "tier": "broad"
+    },
+    {
+     "name": "Insects",
+     "tier": "broad",
+     "aliases": [
+      "insecta"
+     ]
+    },
+    {
+     "name": "Arachnids",
+     "tier": "medium",
+     "aliases": [
+      "arachnida"
+     ]
+    },
+    {
+     "name": "Crustaceans",
+     "tier": "medium",
+     "aliases": [
+      "crustacea"
+     ]
+    },
+    {
+     "name": "Bony fish",
+     "tier": "medium",
+     "aliases": [
+      "osteichthyes"
+     ]
+    },
+    {
+     "name": "Cartilaginous fish",
+     "tier": "medium",
+     "aliases": [
+      "chondrichthyes"
+     ]
+    },
+    {
+     "name": "Centipedes",
+     "tier": "medium",
+     "aliases": [
+      "chilopoda"
+     ]
+    },
+    {
+     "name": "Millipedes",
+     "tier": "medium",
+     "aliases": [
+      "diplopoda"
+     ]
+    },
+    {
+     "name": "Jawless fish",
+     "tier": "niche",
+     "aliases": [
+      "agnatha"
+     ]
+    },
+    {
+     "name": "Ray-finned fish",
+     "tier": "niche",
+     "aliases": [
+      "actinopterygii"
+     ]
+    },
+    {
+     "name": "Lobe-finned fish",
+     "tier": "niche",
+     "aliases": [
+      "sarcopterygii"
+     ]
+    },
+    {
+     "name": "Myriapods",
+     "tier": "niche",
+     "aliases": [
+      "myriapoda"
+     ]
+    },
+    {
+     "name": "Horseshoe crabs",
+     "tier": "niche",
+     "aliases": [
+      "merostomata"
+     ]
+    },
+    {
+     "name": "Trilobites",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea spiders",
+     "tier": "niche",
+     "aliases": [
+      "pycnogonida"
+     ]
+    },
+    {
+     "name": "Springtails",
+     "tier": "niche",
+     "aliases": [
+      "collembola"
+     ]
+    },
+    {
+     "name": "Hagfish",
+     "tier": "niche",
+     "aliases": [
+      "myxini"
+     ]
+    },
+    {
+     "name": "Lampreys",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Annelids",
+    "Mollusks",
+    "Cnidarians"
+   ]
+  },
+  {
+   "prompt": "Name a part of a flower or plant reproduction.",
+   "topic": "Plants",
+   "answers": [
+    {
+     "name": "Petal",
+     "tier": "broad",
+     "aliases": [
+      "petals"
+     ]
+    },
+    {
+     "name": "Stem",
+     "tier": "broad"
+    },
+    {
+     "name": "Pollen",
+     "tier": "broad"
+    },
+    {
+     "name": "Seed",
+     "tier": "broad",
+     "aliases": [
+      "seeds"
+     ]
+    },
+    {
+     "name": "Flower",
+     "tier": "broad"
+    },
+    {
+     "name": "Stamen",
+     "tier": "medium"
+    },
+    {
+     "name": "Pistil",
+     "tier": "medium"
+    },
+    {
+     "name": "Anther",
+     "tier": "medium"
+    },
+    {
+     "name": "Filament",
+     "tier": "medium"
+    },
+    {
+     "name": "Stigma",
+     "tier": "medium"
+    },
+    {
+     "name": "Style",
+     "tier": "medium"
+    },
+    {
+     "name": "Ovary",
+     "tier": "medium"
+    },
+    {
+     "name": "Sepal",
+     "tier": "medium",
+     "aliases": [
+      "sepals"
+     ]
+    },
+    {
+     "name": "Ovule",
+     "tier": "medium"
+    },
+    {
+     "name": "Pollination",
+     "tier": "medium"
+    },
+    {
+     "name": "Carpel",
+     "tier": "niche"
+    },
+    {
+     "name": "Receptacle",
+     "tier": "niche"
+    },
+    {
+     "name": "Double fertilization",
+     "tier": "niche"
+    },
+    {
+     "name": "Endosperm",
+     "tier": "niche"
+    },
+    {
+     "name": "Cotyledon",
+     "tier": "niche",
+     "aliases": [
+      "cotyledons"
+     ]
+    },
+    {
+     "name": "Pollen tube",
+     "tier": "niche"
+    },
+    {
+     "name": "Megaspore",
+     "tier": "niche"
+    },
+    {
+     "name": "Microspore",
+     "tier": "niche"
+    },
+    {
+     "name": "Gametophyte",
+     "tier": "niche"
+    },
+    {
+     "name": "Sporophyte",
+     "tier": "niche"
+    },
+    {
+     "name": "Embryo sac",
+     "tier": "niche"
+    },
+    {
+     "name": "Nectary",
+     "tier": "niche"
+    },
+    {
+     "name": "Integument",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Xylem",
+    "Root hair",
+    "Stoma"
+   ]
+  },
+  {
+   "prompt": "Name a plant tissue, structure or hormone.",
+   "topic": "Plants",
+   "answers": [
+    {
+     "name": "Root",
+     "tier": "broad",
+     "aliases": [
+      "roots"
+     ]
+    },
+    {
+     "name": "Leaf",
+     "tier": "broad",
+     "aliases": [
+      "leaves"
+     ]
+    },
+    {
+     "name": "Stem",
+     "tier": "broad"
+    },
+    {
+     "name": "Xylem",
+     "tier": "broad"
+    },
+    {
+     "name": "Phloem",
+     "tier": "broad"
+    },
+    {
+     "name": "Stomata",
+     "tier": "medium",
+     "aliases": [
+      "stoma"
+     ]
+    },
+    {
+     "name": "Guard cells",
+     "tier": "medium",
+     "aliases": [
+      "guard cell"
+     ]
+    },
+    {
+     "name": "Cuticle",
+     "tier": "medium"
+    },
+    {
+     "name": "Auxin",
+     "tier": "medium"
+    },
+    {
+     "name": "Gibberellin",
+     "tier": "medium",
+     "aliases": [
+      "gibberellins"
+     ]
+    },
+    {
+     "name": "Root hair",
+     "tier": "medium",
+     "aliases": [
+      "root hairs"
+     ]
+    },
+    {
+     "name": "Meristem",
+     "tier": "medium"
+    },
+    {
+     "name": "Cambium",
+     "tier": "medium"
+    },
+    {
+     "name": "Cytokinin",
+     "tier": "niche",
+     "aliases": [
+      "cytokinins"
+     ]
+    },
+    {
+     "name": "Abscisic acid",
+     "tier": "niche",
+     "aliases": [
+      "ABA"
+     ]
+    },
+    {
+     "name": "Ethylene",
+     "tier": "niche"
+    },
+    {
+     "name": "Mesophyll",
+     "tier": "niche"
+    },
+    {
+     "name": "Palisade mesophyll",
+     "tier": "niche"
+    },
+    {
+     "name": "Spongy mesophyll",
+     "tier": "niche"
+    },
+    {
+     "name": "Epidermis",
+     "tier": "niche"
+    },
+    {
+     "name": "Tracheid",
+     "tier": "niche",
+     "aliases": [
+      "tracheids"
+     ]
+    },
+    {
+     "name": "Vessel element",
+     "tier": "niche"
+    },
+    {
+     "name": "Sieve tube",
+     "tier": "niche"
+    },
+    {
+     "name": "Companion cell",
+     "tier": "niche"
+    },
+    {
+     "name": "Casparian strip",
+     "tier": "niche"
+    },
+    {
+     "name": "Endodermis",
+     "tier": "niche"
+    },
+    {
+     "name": "Pericycle",
+     "tier": "niche"
+    },
+    {
+     "name": "Lenticel",
+     "tier": "niche"
+    },
+    {
+     "name": "Apical meristem",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cartilage",
+    "Neuron",
+    "Pollen tube"
+   ]
+  },
+  {
+   "prompt": "Name a type of plant tropism or plant response.",
+   "topic": "Plants",
+   "answers": [
+    {
+     "name": "Phototropism",
+     "tier": "broad"
+    },
+    {
+     "name": "Gravitropism",
+     "tier": "broad",
+     "aliases": [
+      "geotropism"
+     ]
+    },
+    {
+     "name": "Photosynthesis",
+     "tier": "broad"
+    },
+    {
+     "name": "Thigmotropism",
+     "tier": "medium"
+    },
+    {
+     "name": "Hydrotropism",
+     "tier": "medium"
+    },
+    {
+     "name": "Transpiration",
+     "tier": "medium"
+    },
+    {
+     "name": "Dormancy",
+     "tier": "medium"
+    },
+    {
+     "name": "Germination",
+     "tier": "medium"
+    },
+    {
+     "name": "Photoperiodism",
+     "tier": "niche"
+    },
+    {
+     "name": "Chemotropism",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermotropism",
+     "tier": "niche"
+    },
+    {
+     "name": "Nastic movement",
+     "tier": "niche",
+     "aliases": [
+      "nastic"
+     ]
+    },
+    {
+     "name": "Etiolation",
+     "tier": "niche"
+    },
+    {
+     "name": "Vernalization",
+     "tier": "niche"
+    },
+    {
+     "name": "Abscission",
+     "tier": "niche"
+    },
+    {
+     "name": "Senescence",
+     "tier": "niche"
+    },
+    {
+     "name": "Circadian rhythm",
+     "tier": "niche"
+    },
+    {
+     "name": "Heliotropism",
+     "tier": "niche"
+    },
+    {
+     "name": "Thigmonasty",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Metamorphosis",
+    "Hibernation",
+    "Molting"
+   ]
+  },
+  {
+   "prompt": "Name a part of the human digestive system or a digestive enzyme.",
+   "topic": "Human Body",
+   "answers": [
+    {
+     "name": "Stomach",
+     "tier": "broad"
+    },
+    {
+     "name": "Small intestine",
+     "tier": "broad"
+    },
+    {
+     "name": "Large intestine",
+     "tier": "broad",
+     "aliases": [
+      "colon"
+     ]
+    },
+    {
+     "name": "Esophagus",
+     "tier": "broad"
+    },
+    {
+     "name": "Mouth",
+     "tier": "broad"
+    },
+    {
+     "name": "Liver",
+     "tier": "broad"
+    },
+    {
+     "name": "Pancreas",
+     "tier": "medium"
+    },
+    {
+     "name": "Gallbladder",
+     "tier": "medium"
+    },
+    {
+     "name": "Rectum",
+     "tier": "medium"
+    },
+    {
+     "name": "Duodenum",
+     "tier": "medium"
+    },
+    {
+     "name": "Saliva",
+     "tier": "medium"
+    },
+    {
+     "name": "Bile",
+     "tier": "medium"
+    },
+    {
+     "name": "Amylase",
+     "tier": "medium"
+    },
+    {
+     "name": "Pepsin",
+     "tier": "medium"
+    },
+    {
+     "name": "Villi",
+     "tier": "medium",
+     "aliases": [
+      "villus"
+     ]
+    },
+    {
+     "name": "Jejunum",
+     "tier": "niche"
+    },
+    {
+     "name": "Ileum",
+     "tier": "niche"
+    },
+    {
+     "name": "Cecum",
+     "tier": "niche"
+    },
+    {
+     "name": "Appendix",
+     "tier": "niche"
+    },
+    {
+     "name": "Pyloric sphincter",
+     "tier": "niche"
+    },
+    {
+     "name": "Epiglottis",
+     "tier": "niche"
+    },
+    {
+     "name": "Peristalsis",
+     "tier": "niche"
+    },
+    {
+     "name": "Chyme",
+     "tier": "niche"
+    },
+    {
+     "name": "Lipase",
+     "tier": "niche"
+    },
+    {
+     "name": "Trypsin",
+     "tier": "niche"
+    },
+    {
+     "name": "Microvilli",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrochloric acid",
+     "tier": "niche",
+     "aliases": [
+      "HCl"
+     ]
+    },
+    {
+     "name": "Lactase",
+     "tier": "niche"
+    },
+    {
+     "name": "Salivary glands",
+     "tier": "niche"
+    },
+    {
+     "name": "Bolus",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Alveoli",
+    "Nephron",
+    "Aorta",
+    "Trachea"
+   ]
+  },
+  {
+   "prompt": "Name a part of the human heart or circulatory system.",
+   "topic": "Human Body",
+   "answers": [
+    {
+     "name": "Heart",
+     "tier": "broad"
+    },
+    {
+     "name": "Artery",
+     "tier": "broad",
+     "aliases": [
+      "arteries"
+     ]
+    },
+    {
+     "name": "Vein",
+     "tier": "broad",
+     "aliases": [
+      "veins"
+     ]
+    },
+    {
+     "name": "Capillary",
+     "tier": "broad",
+     "aliases": [
+      "capillaries"
+     ]
+    },
+    {
+     "name": "Blood",
+     "tier": "broad"
+    },
+    {
+     "name": "Aorta",
+     "tier": "broad"
+    },
+    {
+     "name": "Atrium",
+     "tier": "medium",
+     "aliases": [
+      "atria"
+     ]
+    },
+    {
+     "name": "Ventricle",
+     "tier": "medium",
+     "aliases": [
+      "ventricles"
+     ]
+    },
+    {
+     "name": "Left ventricle",
+     "tier": "medium"
+    },
+    {
+     "name": "Right atrium",
+     "tier": "medium"
+    },
+    {
+     "name": "Vena cava",
+     "tier": "medium"
+    },
+    {
+     "name": "Pulmonary artery",
+     "tier": "medium"
+    },
+    {
+     "name": "Pulmonary vein",
+     "tier": "medium"
+    },
+    {
+     "name": "Valve",
+     "tier": "medium",
+     "aliases": [
+      "valves"
+     ]
+    },
+    {
+     "name": "Red blood cells",
+     "tier": "medium",
+     "aliases": [
+      "red blood cell"
+     ]
+    },
+    {
+     "name": "White blood cells",
+     "tier": "medium"
+    },
+    {
+     "name": "Platelets",
+     "tier": "medium"
+    },
+    {
+     "name": "Mitral valve",
+     "tier": "niche",
+     "aliases": [
+      "bicuspid valve"
+     ]
+    },
+    {
+     "name": "Tricuspid valve",
+     "tier": "niche"
+    },
+    {
+     "name": "Aortic valve",
+     "tier": "niche"
+    },
+    {
+     "name": "Pulmonary valve",
+     "tier": "niche"
+    },
+    {
+     "name": "Septum",
+     "tier": "niche"
+    },
+    {
+     "name": "SA node",
+     "tier": "niche",
+     "aliases": [
+      "sinoatrial node"
+     ]
+    },
+    {
+     "name": "AV node",
+     "tier": "niche",
+     "aliases": [
+      "atrioventricular node"
+     ]
+    },
+    {
+     "name": "Bundle of His",
+     "tier": "niche"
+    },
+    {
+     "name": "Purkinje fibers",
+     "tier": "niche"
+    },
+    {
+     "name": "Coronary artery",
+     "tier": "niche"
+    },
+    {
+     "name": "Plasma",
+     "tier": "niche"
+    },
+    {
+     "name": "Hemoglobin",
+     "tier": "niche"
+    },
+    {
+     "name": "Carotid artery",
+     "tier": "niche"
+    },
+    {
+     "name": "Jugular vein",
+     "tier": "niche"
+    },
+    {
+     "name": "Chordae tendineae",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Alveoli",
+    "Bronchus",
+    "Trachea"
+   ]
+  },
+  {
+   "prompt": "Name a part of the respiratory system.",
+   "topic": "Human Body",
+   "answers": [
+    {
+     "name": "Lungs",
+     "tier": "broad",
+     "aliases": [
+      "lung"
+     ]
+    },
+    {
+     "name": "Trachea",
+     "tier": "broad",
+     "aliases": [
+      "windpipe"
+     ]
+    },
+    {
+     "name": "Nose",
+     "tier": "broad"
+    },
+    {
+     "name": "Diaphragm",
+     "tier": "broad"
+    },
+    {
+     "name": "Mouth",
+     "tier": "broad"
+    },
+    {
+     "name": "Bronchi",
+     "tier": "medium",
+     "aliases": [
+      "bronchus"
+     ]
+    },
+    {
+     "name": "Bronchioles",
+     "tier": "medium",
+     "aliases": [
+      "bronchiole"
+     ]
+    },
+    {
+     "name": "Alveoli",
+     "tier": "medium",
+     "aliases": [
+      "alveolus"
+     ]
+    },
+    {
+     "name": "Larynx",
+     "tier": "medium"
+    },
+    {
+     "name": "Pharynx",
+     "tier": "medium"
+    },
+    {
+     "name": "Nasal cavity",
+     "tier": "medium"
+    },
+    {
+     "name": "Epiglottis",
+     "tier": "niche"
+    },
+    {
+     "name": "Pleura",
+     "tier": "niche",
+     "aliases": [
+      "pleural membrane"
+     ]
+    },
+    {
+     "name": "Intercostal muscles",
+     "tier": "niche"
+    },
+    {
+     "name": "Cilia",
+     "tier": "niche"
+    },
+    {
+     "name": "Surfactant",
+     "tier": "niche"
+    },
+    {
+     "name": "Sinuses",
+     "tier": "niche"
+    },
+    {
+     "name": "Vocal cords",
+     "tier": "niche"
+    },
+    {
+     "name": "Medulla oblongata",
+     "tier": "niche"
+    },
+    {
+     "name": "Turbinates",
+     "tier": "niche"
+    },
+    {
+     "name": "Tidal volume",
+     "tier": "niche"
+    },
+    {
+     "name": "Hilum",
+     "tier": "niche"
+    },
+    {
+     "name": "Carina",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Esophagus",
+    "Aorta",
+    "Ventricle"
+   ]
+  },
+  {
+   "prompt": "Name a part of the nervous system or a neuron.",
+   "topic": "Human Body",
+   "answers": [
+    {
+     "name": "Brain",
+     "tier": "broad"
+    },
+    {
+     "name": "Spinal cord",
+     "tier": "broad"
+    },
+    {
+     "name": "Neuron",
+     "tier": "broad"
+    },
+    {
+     "name": "Nerve",
+     "tier": "broad",
+     "aliases": [
+      "nerves"
+     ]
+    },
+    {
+     "name": "Dendrite",
+     "tier": "medium",
+     "aliases": [
+      "dendrites"
+     ]
+    },
+    {
+     "name": "Axon",
+     "tier": "medium"
+    },
+    {
+     "name": "Cell body",
+     "tier": "medium",
+     "aliases": [
+      "soma"
+     ]
+    },
+    {
+     "name": "Myelin sheath",
+     "tier": "medium",
+     "aliases": [
+      "myelin"
+     ]
+    },
+    {
+     "name": "Synapse",
+     "tier": "medium"
+    },
+    {
+     "name": "Neurotransmitter",
+     "tier": "medium",
+     "aliases": [
+      "neurotransmitters"
+     ]
+    },
+    {
+     "name": "Cerebrum",
+     "tier": "medium"
+    },
+    {
+     "name": "Cerebellum",
+     "tier": "medium"
+    },
+    {
+     "name": "Brainstem",
+     "tier": "medium",
+     "aliases": [
+      "brain stem"
+     ]
+    },
+    {
+     "name": "Schwann cell",
+     "tier": "niche",
+     "aliases": [
+      "Schwann cells"
+     ]
+    },
+    {
+     "name": "Node of Ranvier",
+     "tier": "niche",
+     "aliases": [
+      "nodes of Ranvier"
+     ]
+    },
+    {
+     "name": "Axon terminal",
+     "tier": "niche"
+    },
+    {
+     "name": "Action potential",
+     "tier": "niche"
+    },
+    {
+     "name": "Resting potential",
+     "tier": "niche"
+    },
+    {
+     "name": "Medulla oblongata",
+     "tier": "niche",
+     "aliases": [
+      "medulla"
+     ]
+    },
+    {
+     "name": "Hypothalamus",
+     "tier": "niche"
+    },
+    {
+     "name": "Thalamus",
+     "tier": "niche"
+    },
+    {
+     "name": "Pons",
+     "tier": "niche"
+    },
+    {
+     "name": "Sensory neuron",
+     "tier": "niche"
+    },
+    {
+     "name": "Motor neuron",
+     "tier": "niche"
+    },
+    {
+     "name": "Interneuron",
+     "tier": "niche"
+    },
+    {
+     "name": "Glial cell",
+     "tier": "niche",
+     "aliases": [
+      "glia"
+     ]
+    },
+    {
+     "name": "Reflex arc",
+     "tier": "niche"
+    },
+    {
+     "name": "Autonomic nervous system",
+     "tier": "niche"
+    },
+    {
+     "name": "Somatic nervous system",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Nephron",
+    "Alveolus",
+    "Villi"
+   ]
+  },
+  {
+   "prompt": "Name an endocrine gland or a hormone.",
+   "topic": "Human Body",
+   "answers": [
+    {
+     "name": "Insulin",
+     "tier": "broad"
+    },
+    {
+     "name": "Adrenaline",
+     "tier": "broad",
+     "aliases": [
+      "epinephrine"
+     ]
+    },
+    {
+     "name": "Testosterone",
+     "tier": "broad"
+    },
+    {
+     "name": "Estrogen",
+     "tier": "broad"
+    },
+    {
+     "name": "Thyroid",
+     "tier": "broad",
+     "aliases": [
+      "thyroid gland"
+     ]
+    },
+    {
+     "name": "Pancreas",
+     "tier": "broad"
+    },
+    {
+     "name": "Pituitary gland",
+     "tier": "medium",
+     "aliases": [
+      "pituitary"
+     ]
+    },
+    {
+     "name": "Adrenal gland",
+     "tier": "medium",
+     "aliases": [
+      "adrenal glands"
+     ]
+    },
+    {
+     "name": "Hypothalamus",
+     "tier": "medium"
+    },
+    {
+     "name": "Glucagon",
+     "tier": "medium"
+    },
+    {
+     "name": "Cortisol",
+     "tier": "medium"
+    },
+    {
+     "name": "Growth hormone",
+     "tier": "medium",
+     "aliases": [
+      "HGH"
+     ]
+    },
+    {
+     "name": "Thyroxine",
+     "tier": "medium",
+     "aliases": [
+      "T4"
+     ]
+    },
+    {
+     "name": "Progesterone",
+     "tier": "medium"
+    },
+    {
+     "name": "Melatonin",
+     "tier": "medium"
+    },
+    {
+     "name": "Pineal gland",
+     "tier": "niche"
+    },
+    {
+     "name": "Parathyroid gland",
+     "tier": "niche",
+     "aliases": [
+      "parathyroid"
+     ]
+    },
+    {
+     "name": "Oxytocin",
+     "tier": "niche"
+    },
+    {
+     "name": "ADH",
+     "tier": "niche",
+     "aliases": [
+      "antidiuretic hormone",
+      "vasopressin"
+     ]
+    },
+    {
+     "name": "FSH",
+     "tier": "niche",
+     "aliases": [
+      "follicle-stimulating hormone"
+     ]
+    },
+    {
+     "name": "LH",
+     "tier": "niche",
+     "aliases": [
+      "luteinizing hormone"
+     ]
+    },
+    {
+     "name": "Prolactin",
+     "tier": "niche"
+    },
+    {
+     "name": "Calcitonin",
+     "tier": "niche"
+    },
+    {
+     "name": "Aldosterone",
+     "tier": "niche"
+    },
+    {
+     "name": "Thymus",
+     "tier": "niche"
+    },
+    {
+     "name": "Parathyroid hormone",
+     "tier": "niche",
+     "aliases": [
+      "PTH"
+     ]
+    },
+    {
+     "name": "TSH",
+     "tier": "niche"
+    },
+    {
+     "name": "Leptin",
+     "tier": "niche"
+    },
+    {
+     "name": "Ghrelin",
+     "tier": "niche"
+    },
+    {
+     "name": "Norepinephrine",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Amylase",
+    "Hemoglobin",
+    "Bile"
+   ]
+  },
+  {
+   "prompt": "Name a part of the immune system.",
+   "topic": "Human Body",
+   "answers": [
+    {
+     "name": "White blood cells",
+     "tier": "broad",
+     "aliases": [
+      "white blood cell"
+     ]
+    },
+    {
+     "name": "Antibody",
+     "tier": "broad",
+     "aliases": [
+      "antibodies"
+     ]
+    },
+    {
+     "name": "Skin",
+     "tier": "broad"
+    },
+    {
+     "name": "Fever",
+     "tier": "broad"
+    },
+    {
+     "name": "Vaccine",
+     "tier": "broad",
+     "aliases": [
+      "vaccines"
+     ]
+    },
+    {
+     "name": "B cell",
+     "tier": "medium",
+     "aliases": [
+      "B cells"
+     ]
+    },
+    {
+     "name": "T cell",
+     "tier": "medium",
+     "aliases": [
+      "T cells"
+     ]
+    },
+    {
+     "name": "Macrophage",
+     "tier": "medium",
+     "aliases": [
+      "macrophages"
+     ]
+    },
+    {
+     "name": "Antigen",
+     "tier": "medium"
+    },
+    {
+     "name": "Lymph nodes",
+     "tier": "medium",
+     "aliases": [
+      "lymph node"
+     ]
+    },
+    {
+     "name": "Spleen",
+     "tier": "medium"
+    },
+    {
+     "name": "Inflammation",
+     "tier": "medium"
+    },
+    {
+     "name": "Mucus",
+     "tier": "medium"
+    },
+    {
+     "name": "Memory cells",
+     "tier": "medium"
+    },
+    {
+     "name": "Helper T cell",
+     "tier": "niche",
+     "aliases": [
+      "helper T cells"
+     ]
+    },
+    {
+     "name": "Cytotoxic T cell",
+     "tier": "niche",
+     "aliases": [
+      "killer T cell"
+     ]
+    },
+    {
+     "name": "Neutrophil",
+     "tier": "niche",
+     "aliases": [
+      "neutrophils"
+     ]
+    },
+    {
+     "name": "Natural killer cell",
+     "tier": "niche",
+     "aliases": [
+      "NK cells"
+     ]
+    },
+    {
+     "name": "Plasma cell",
+     "tier": "niche",
+     "aliases": [
+      "plasma cells"
+     ]
+    },
+    {
+     "name": "Dendritic cell",
+     "tier": "niche"
+    },
+    {
+     "name": "Thymus",
+     "tier": "niche"
+    },
+    {
+     "name": "Bone marrow",
+     "tier": "niche"
+    },
+    {
+     "name": "Complement system",
+     "tier": "niche",
+     "aliases": [
+      "complement"
+     ]
+    },
+    {
+     "name": "Interferon",
+     "tier": "niche"
+    },
+    {
+     "name": "Histamine",
+     "tier": "niche"
+    },
+    {
+     "name": "MHC",
+     "tier": "niche"
+    },
+    {
+     "name": "Phagocyte",
+     "tier": "niche"
+    },
+    {
+     "name": "Eosinophil",
+     "tier": "niche"
+    },
+    {
+     "name": "Basophil",
+     "tier": "niche"
+    },
+    {
+     "name": "Cytokine",
+     "tier": "niche",
+     "aliases": [
+      "cytokines"
+     ]
+    }
+   ],
+   "decoys": [
+    "Platelet",
+    "Hemoglobin",
+    "Insulin"
+   ]
+  },
+  {
+   "prompt": "Name a part of the kidney or urinary system.",
+   "topic": "Human Body",
+   "answers": [
+    {
+     "name": "Kidney",
+     "tier": "broad",
+     "aliases": [
+      "kidneys"
+     ]
+    },
+    {
+     "name": "Bladder",
+     "tier": "broad"
+    },
+    {
+     "name": "Urine",
+     "tier": "broad"
+    },
+    {
+     "name": "Urethra",
+     "tier": "broad"
+    },
+    {
+     "name": "Ureter",
+     "tier": "medium",
+     "aliases": [
+      "ureters"
+     ]
+    },
+    {
+     "name": "Nephron",
+     "tier": "medium"
+    },
+    {
+     "name": "Filtration",
+     "tier": "medium"
+    },
+    {
+     "name": "Glomerulus",
+     "tier": "medium"
+    },
+    {
+     "name": "Renal artery",
+     "tier": "medium"
+    },
+    {
+     "name": "Renal vein",
+     "tier": "medium"
+    },
+    {
+     "name": "Bowman's capsule",
+     "tier": "niche"
+    },
+    {
+     "name": "Loop of Henle",
+     "tier": "niche"
+    },
+    {
+     "name": "Proximal convoluted tubule",
+     "tier": "niche"
+    },
+    {
+     "name": "Distal convoluted tubule",
+     "tier": "niche"
+    },
+    {
+     "name": "Collecting duct",
+     "tier": "niche"
+    },
+    {
+     "name": "Renal cortex",
+     "tier": "niche"
+    },
+    {
+     "name": "Renal medulla",
+     "tier": "niche"
+    },
+    {
+     "name": "Renal pelvis",
+     "tier": "niche"
+    },
+    {
+     "name": "Urea",
+     "tier": "niche"
+    },
+    {
+     "name": "ADH",
+     "tier": "niche",
+     "aliases": [
+      "antidiuretic hormone"
+     ]
+    },
+    {
+     "name": "Aldosterone",
+     "tier": "niche"
+    },
+    {
+     "name": "Reabsorption",
+     "tier": "niche"
+    },
+    {
+     "name": "Secretion",
+     "tier": "niche"
+    },
+    {
+     "name": "Afferent arteriole",
+     "tier": "niche"
+    },
+    {
+     "name": "Podocyte",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Alveolus",
+    "Villus",
+    "Aorta"
+   ]
+  },
+  {
+   "prompt": "Name a type of muscle or a part of muscle contraction.",
+   "topic": "Human Body",
+   "answers": [
+    {
+     "name": "Skeletal muscle",
+     "tier": "broad"
+    },
+    {
+     "name": "Smooth muscle",
+     "tier": "broad"
+    },
+    {
+     "name": "Cardiac muscle",
+     "tier": "broad"
+    },
+    {
+     "name": "Tendon",
+     "tier": "broad"
+    },
+    {
+     "name": "Biceps",
+     "tier": "broad"
+    },
+    {
+     "name": "Actin",
+     "tier": "medium"
+    },
+    {
+     "name": "Myosin",
+     "tier": "medium"
+    },
+    {
+     "name": "Sarcomere",
+     "tier": "medium"
+    },
+    {
+     "name": "Muscle fiber",
+     "tier": "medium"
+    },
+    {
+     "name": "Calcium",
+     "tier": "medium"
+    },
+    {
+     "name": "ATP",
+     "tier": "medium"
+    },
+    {
+     "name": "Ligament",
+     "tier": "medium"
+    },
+    {
+     "name": "Z line",
+     "tier": "niche",
+     "aliases": [
+      "Z disc"
+     ]
+    },
+    {
+     "name": "Troponin",
+     "tier": "niche"
+    },
+    {
+     "name": "Tropomyosin",
+     "tier": "niche"
+    },
+    {
+     "name": "Sliding filament theory",
+     "tier": "niche",
+     "aliases": [
+      "sliding filament"
+     ]
+    },
+    {
+     "name": "Myofibril",
+     "tier": "niche"
+    },
+    {
+     "name": "Sarcoplasmic reticulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Neuromuscular junction",
+     "tier": "niche"
+    },
+    {
+     "name": "Acetylcholine",
+     "tier": "niche"
+    },
+    {
+     "name": "Motor unit",
+     "tier": "niche"
+    },
+    {
+     "name": "Tetanus",
+     "tier": "niche"
+    },
+    {
+     "name": "Lactic acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Antagonistic pair",
+     "tier": "niche"
+    },
+    {
+     "name": "Origin",
+     "tier": "niche"
+    },
+    {
+     "name": "Insertion",
+     "tier": "niche"
+    },
+    {
+     "name": "Fast-twitch fiber",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cartilage",
+    "Femur",
+    "Nephron"
+   ]
+  },
+  {
+   "prompt": "Name a level of ecological organization.",
+   "topic": "Ecology",
+   "answers": [
+    {
+     "name": "Organism",
+     "tier": "broad"
+    },
+    {
+     "name": "Population",
+     "tier": "broad"
+    },
+    {
+     "name": "Community",
+     "tier": "broad"
+    },
+    {
+     "name": "Ecosystem",
+     "tier": "broad"
+    },
+    {
+     "name": "Biosphere",
+     "tier": "broad"
+    },
+    {
+     "name": "Biome",
+     "tier": "medium"
+    },
+    {
+     "name": "Species",
+     "tier": "medium"
+    },
+    {
+     "name": "Habitat",
+     "tier": "medium"
+    },
+    {
+     "name": "Niche",
+     "tier": "medium"
+    },
+    {
+     "name": "Cell",
+     "tier": "niche"
+    },
+    {
+     "name": "Tissue",
+     "tier": "niche"
+    },
+    {
+     "name": "Organ",
+     "tier": "niche"
+    },
+    {
+     "name": "Organ system",
+     "tier": "niche"
+    },
+    {
+     "name": "Metapopulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecotone",
+     "tier": "niche"
+    },
+    {
+     "name": "Landscape",
+     "tier": "niche"
+    },
+    {
+     "name": "Guild",
+     "tier": "niche"
+    },
+    {
+     "name": "Trophic level",
+     "tier": "niche"
+    },
+    {
+     "name": "Molecule",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Kingdom",
+    "Phylum",
+    "Genus"
+   ]
+  },
+  {
+   "prompt": "Name a role in a food web.",
+   "topic": "Ecology",
+   "answers": [
+    {
+     "name": "Producer",
+     "tier": "broad",
+     "aliases": [
+      "producers"
+     ]
+    },
+    {
+     "name": "Consumer",
+     "tier": "broad",
+     "aliases": [
+      "consumers"
+     ]
+    },
+    {
+     "name": "Herbivore",
+     "tier": "broad",
+     "aliases": [
+      "herbivores"
+     ]
+    },
+    {
+     "name": "Carnivore",
+     "tier": "broad",
+     "aliases": [
+      "carnivores"
+     ]
+    },
+    {
+     "name": "Predator",
+     "tier": "broad"
+    },
+    {
+     "name": "Prey",
+     "tier": "broad"
+    },
+    {
+     "name": "Decomposer",
+     "tier": "broad",
+     "aliases": [
+      "decomposers"
+     ]
+    },
+    {
+     "name": "Omnivore",
+     "tier": "medium",
+     "aliases": [
+      "omnivores"
+     ]
+    },
+    {
+     "name": "Primary consumer",
+     "tier": "medium"
+    },
+    {
+     "name": "Secondary consumer",
+     "tier": "medium"
+    },
+    {
+     "name": "Tertiary consumer",
+     "tier": "medium"
+    },
+    {
+     "name": "Apex predator",
+     "tier": "medium",
+     "aliases": [
+      "top predator"
+     ]
+    },
+    {
+     "name": "Scavenger",
+     "tier": "medium"
+    },
+    {
+     "name": "Autotroph",
+     "tier": "medium",
+     "aliases": [
+      "autotrophs"
+     ]
+    },
+    {
+     "name": "Heterotroph",
+     "tier": "medium",
+     "aliases": [
+      "heterotrophs"
+     ]
+    },
+    {
+     "name": "Detritivore",
+     "tier": "niche",
+     "aliases": [
+      "detritivores"
+     ]
+    },
+    {
+     "name": "Quaternary consumer",
+     "tier": "niche"
+    },
+    {
+     "name": "Keystone species",
+     "tier": "niche"
+    },
+    {
+     "name": "Chemoautotroph",
+     "tier": "niche",
+     "aliases": [
+      "chemoautotrophs"
+     ]
+    },
+    {
+     "name": "Photoautotroph",
+     "tier": "niche"
+    },
+    {
+     "name": "Saprotroph",
+     "tier": "niche"
+    },
+    {
+     "name": "Insectivore",
+     "tier": "niche"
+    },
+    {
+     "name": "Parasite",
+     "tier": "niche"
+    },
+    {
+     "name": "Mixotroph",
+     "tier": "niche"
+    },
+    {
+     "name": "Filter feeder",
+     "tier": "niche"
+    },
+    {
+     "name": "Planktivore",
+     "tier": "niche"
+    },
+    {
+     "name": "Frugivore",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pollinator",
+    "Invasive species",
+    "Mutualist"
+   ]
+  },
+  {
+   "prompt": "Name a type of symbiosis or species interaction.",
+   "topic": "Ecology",
+   "answers": [
+    {
+     "name": "Mutualism",
+     "tier": "broad"
+    },
+    {
+     "name": "Parasitism",
+     "tier": "broad"
+    },
+    {
+     "name": "Commensalism",
+     "tier": "broad"
+    },
+    {
+     "name": "Predation",
+     "tier": "broad"
+    },
+    {
+     "name": "Competition",
+     "tier": "broad"
+    },
+    {
+     "name": "Symbiosis",
+     "tier": "medium"
+    },
+    {
+     "name": "Herbivory",
+     "tier": "medium"
+    },
+    {
+     "name": "Camouflage",
+     "tier": "medium"
+    },
+    {
+     "name": "Mimicry",
+     "tier": "medium"
+    },
+    {
+     "name": "Interspecific competition",
+     "tier": "medium"
+    },
+    {
+     "name": "Intraspecific competition",
+     "tier": "medium"
+    },
+    {
+     "name": "Amensalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Batesian mimicry",
+     "tier": "niche"
+    },
+    {
+     "name": "Mullerian mimicry",
+     "tier": "niche",
+     "aliases": [
+      "Müllerian mimicry"
+     ]
+    },
+    {
+     "name": "Aposematism",
+     "tier": "niche",
+     "aliases": [
+      "warning coloration"
+     ]
+    },
+    {
+     "name": "Brood parasitism",
+     "tier": "niche"
+    },
+    {
+     "name": "Competitive exclusion",
+     "tier": "niche"
+    },
+    {
+     "name": "Resource partitioning",
+     "tier": "niche"
+    },
+    {
+     "name": "Character displacement",
+     "tier": "niche"
+    },
+    {
+     "name": "Facilitation",
+     "tier": "niche"
+    },
+    {
+     "name": "Coevolution",
+     "tier": "niche"
+    },
+    {
+     "name": "Parasitoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Endosymbiosis",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Osmosis",
+    "Transpiration"
+   ]
+  },
+  {
+   "prompt": "Name a term from population ecology.",
+   "topic": "Ecology",
+   "answers": [
+    {
+     "name": "Carrying capacity",
+     "tier": "broad"
+    },
+    {
+     "name": "Population growth",
+     "tier": "broad"
+    },
+    {
+     "name": "Birth rate",
+     "tier": "broad"
+    },
+    {
+     "name": "Death rate",
+     "tier": "broad"
+    },
+    {
+     "name": "Exponential growth",
+     "tier": "medium"
+    },
+    {
+     "name": "Logistic growth",
+     "tier": "medium"
+    },
+    {
+     "name": "Limiting factor",
+     "tier": "medium",
+     "aliases": [
+      "limiting factors"
+     ]
+    },
+    {
+     "name": "Population density",
+     "tier": "medium"
+    },
+    {
+     "name": "Immigration",
+     "tier": "medium"
+    },
+    {
+     "name": "Emigration",
+     "tier": "medium"
+    },
+    {
+     "name": "Survivorship curve",
+     "tier": "medium"
+    },
+    {
+     "name": "Density-dependent factor",
+     "tier": "niche",
+     "aliases": [
+      "density dependent"
+     ]
+    },
+    {
+     "name": "Density-independent factor",
+     "tier": "niche",
+     "aliases": [
+      "density independent"
+     ]
+    },
+    {
+     "name": "r-selected",
+     "tier": "niche",
+     "aliases": [
+      "r strategist"
+     ]
+    },
+    {
+     "name": "K-selected",
+     "tier": "niche",
+     "aliases": [
+      "K strategist"
+     ]
+    },
+    {
+     "name": "Age structure",
+     "tier": "niche"
+    },
+    {
+     "name": "Dispersion",
+     "tier": "niche"
+    },
+    {
+     "name": "Clumped distribution",
+     "tier": "niche",
+     "aliases": [
+      "clumped"
+     ]
+    },
+    {
+     "name": "Uniform distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Random distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Demographic transition",
+     "tier": "niche"
+    },
+    {
+     "name": "Mark and recapture",
+     "tier": "niche"
+    },
+    {
+     "name": "Allee effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Biotic potential",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Trophic level",
+    "Keystone species",
+    "Photosynthesis"
+   ]
+  },
+  {
+   "prompt": "Name a biogeochemical cycle or a process in one.",
+   "topic": "Ecology",
+   "answers": [
+    {
+     "name": "Water cycle",
+     "tier": "broad"
+    },
+    {
+     "name": "Carbon cycle",
+     "tier": "broad"
+    },
+    {
+     "name": "Nitrogen cycle",
+     "tier": "broad"
+    },
+    {
+     "name": "Evaporation",
+     "tier": "broad"
+    },
+    {
+     "name": "Precipitation",
+     "tier": "broad"
+    },
+    {
+     "name": "Condensation",
+     "tier": "broad"
+    },
+    {
+     "name": "Phosphorus cycle",
+     "tier": "medium"
+    },
+    {
+     "name": "Transpiration",
+     "tier": "medium"
+    },
+    {
+     "name": "Nitrogen fixation",
+     "tier": "medium"
+    },
+    {
+     "name": "Photosynthesis",
+     "tier": "medium"
+    },
+    {
+     "name": "Respiration",
+     "tier": "medium"
+    },
+    {
+     "name": "Decomposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Combustion",
+     "tier": "medium"
+    },
+    {
+     "name": "Nitrification",
+     "tier": "niche"
+    },
+    {
+     "name": "Denitrification",
+     "tier": "niche"
+    },
+    {
+     "name": "Ammonification",
+     "tier": "niche"
+    },
+    {
+     "name": "Assimilation",
+     "tier": "niche"
+    },
+    {
+     "name": "Infiltration",
+     "tier": "niche"
+    },
+    {
+     "name": "Runoff",
+     "tier": "niche"
+    },
+    {
+     "name": "Weathering",
+     "tier": "niche"
+    },
+    {
+     "name": "Sedimentation",
+     "tier": "niche"
+    },
+    {
+     "name": "Sulfur cycle",
+     "tier": "niche"
+    },
+    {
+     "name": "Oxygen cycle",
+     "tier": "niche"
+    },
+    {
+     "name": "Leaching",
+     "tier": "niche"
+    },
+    {
+     "name": "Mineralization",
+     "tier": "niche"
+    },
+    {
+     "name": "Sublimation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Glycolysis",
+    "Mitosis",
+    "Osmosis"
+   ]
+  },
+  {
+   "prompt": "Name a type of ecological succession or disturbance.",
+   "topic": "Ecology",
+   "answers": [
+    {
+     "name": "Primary succession",
+     "tier": "broad"
+    },
+    {
+     "name": "Secondary succession",
+     "tier": "broad"
+    },
+    {
+     "name": "Wildfire",
+     "tier": "broad",
+     "aliases": [
+      "fire"
+     ]
+    },
+    {
+     "name": "Flood",
+     "tier": "broad"
+    },
+    {
+     "name": "Pioneer species",
+     "tier": "medium"
+    },
+    {
+     "name": "Climax community",
+     "tier": "medium"
+    },
+    {
+     "name": "Lichen",
+     "tier": "medium",
+     "aliases": [
+      "lichens"
+     ]
+    },
+    {
+     "name": "Volcanic eruption",
+     "tier": "medium"
+    },
+    {
+     "name": "Deforestation",
+     "tier": "medium"
+    },
+    {
+     "name": "Hurricane",
+     "tier": "medium"
+    },
+    {
+     "name": "Intermediate disturbance hypothesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Facilitation",
+     "tier": "niche"
+    },
+    {
+     "name": "Inhibition",
+     "tier": "niche"
+    },
+    {
+     "name": "Tolerance",
+     "tier": "niche"
+    },
+    {
+     "name": "Seral stage",
+     "tier": "niche",
+     "aliases": [
+      "sere"
+     ]
+    },
+    {
+     "name": "Glacial retreat",
+     "tier": "niche"
+    },
+    {
+     "name": "Landslide",
+     "tier": "niche"
+    },
+    {
+     "name": "Mosses",
+     "tier": "niche"
+    },
+    {
+     "name": "Old-field succession",
+     "tier": "niche"
+    },
+    {
+     "name": "Disclimax",
+     "tier": "niche"
+    },
+    {
+     "name": "Resilience",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Carrying capacity",
+    "Biomagnification",
+    "Speciation"
+   ]
+  },
+  {
+   "prompt": "Name a type of virus, bacterium or other microbe.",
+   "topic": "Microbiology",
+   "answers": [
+    {
+     "name": "Bacteria",
+     "tier": "broad"
+    },
+    {
+     "name": "Virus",
+     "tier": "broad",
+     "aliases": [
+      "viruses"
+     ]
+    },
+    {
+     "name": "Fungus",
+     "tier": "broad",
+     "aliases": [
+      "fungi"
+     ]
+    },
+    {
+     "name": "Yeast",
+     "tier": "broad"
+    },
+    {
+     "name": "E. coli",
+     "tier": "broad",
+     "aliases": [
+      "Escherichia coli"
+     ]
+    },
+    {
+     "name": "Bacteriophage",
+     "tier": "medium",
+     "aliases": [
+      "phage"
+     ]
+    },
+    {
+     "name": "Retrovirus",
+     "tier": "medium"
+    },
+    {
+     "name": "Protozoa",
+     "tier": "medium"
+    },
+    {
+     "name": "Amoeba",
+     "tier": "medium"
+    },
+    {
+     "name": "Paramecium",
+     "tier": "medium"
+    },
+    {
+     "name": "Streptococcus",
+     "tier": "medium"
+    },
+    {
+     "name": "Staphylococcus",
+     "tier": "medium"
+    },
+    {
+     "name": "Salmonella",
+     "tier": "medium"
+    },
+    {
+     "name": "Prion",
+     "tier": "niche"
+    },
+    {
+     "name": "Viroid",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyanobacteria",
+     "tier": "niche"
+    },
+    {
+     "name": "Euglena",
+     "tier": "niche"
+    },
+    {
+     "name": "Plasmodium",
+     "tier": "niche"
+    },
+    {
+     "name": "Lactobacillus",
+     "tier": "niche"
+    },
+    {
+     "name": "Mycobacterium tuberculosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Archaea",
+     "tier": "niche"
+    },
+    {
+     "name": "Diatom",
+     "tier": "niche",
+     "aliases": [
+      "diatoms"
+     ]
+    },
+    {
+     "name": "Bacillus",
+     "tier": "niche"
+    },
+    {
+     "name": "HIV",
+     "tier": "niche"
+    },
+    {
+     "name": "Influenza virus",
+     "tier": "niche"
+    },
+    {
+     "name": "Coronavirus",
+     "tier": "niche"
+    },
+    {
+     "name": "Giardia",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mitochondrion",
+    "Pollen",
+    "Spore"
+   ]
+  },
+  {
+   "prompt": "Name a way bacteria reproduce or exchange genes.",
+   "topic": "Microbiology",
+   "answers": [
+    {
+     "name": "Binary fission",
+     "tier": "broad"
+    },
+    {
+     "name": "Mutation",
+     "tier": "broad"
+    },
+    {
+     "name": "Plasmid",
+     "tier": "broad",
+     "aliases": [
+      "plasmids"
+     ]
+    },
+    {
+     "name": "Conjugation",
+     "tier": "medium"
+    },
+    {
+     "name": "Transformation",
+     "tier": "medium"
+    },
+    {
+     "name": "Transduction",
+     "tier": "medium"
+    },
+    {
+     "name": "Endospore",
+     "tier": "medium",
+     "aliases": [
+      "endospores"
+     ]
+    },
+    {
+     "name": "Lytic cycle",
+     "tier": "niche"
+    },
+    {
+     "name": "Lysogenic cycle",
+     "tier": "niche"
+    },
+    {
+     "name": "Horizontal gene transfer",
+     "tier": "niche"
+    },
+    {
+     "name": "Sex pilus",
+     "tier": "niche",
+     "aliases": [
+      "pilus"
+     ]
+    },
+    {
+     "name": "F factor",
+     "tier": "niche",
+     "aliases": [
+      "fertility factor"
+     ]
+    },
+    {
+     "name": "Prophage",
+     "tier": "niche"
+    },
+    {
+     "name": "R plasmid",
+     "tier": "niche"
+    },
+    {
+     "name": "Transposon",
+     "tier": "niche",
+     "aliases": [
+      "transposons"
+     ]
+    },
+    {
+     "name": "Antibiotic resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Bacteriophage",
+     "tier": "niche"
+    },
+    {
+     "name": "Competence",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mitosis",
+    "Meiosis",
+    "Pollination"
+   ]
+  },
+  {
+   "prompt": "Name a step of the scientific method or a lab skill.",
+   "topic": "Science Practices",
+   "answers": [
+    {
+     "name": "Hypothesis",
+     "tier": "broad"
+    },
+    {
+     "name": "Experiment",
+     "tier": "broad"
+    },
+    {
+     "name": "Observation",
+     "tier": "broad"
+    },
+    {
+     "name": "Conclusion",
+     "tier": "broad"
+    },
+    {
+     "name": "Data",
+     "tier": "broad"
+    },
+    {
+     "name": "Question",
+     "tier": "broad"
+    },
+    {
+     "name": "Independent variable",
+     "tier": "medium"
+    },
+    {
+     "name": "Dependent variable",
+     "tier": "medium"
+    },
+    {
+     "name": "Control group",
+     "tier": "medium"
+    },
+    {
+     "name": "Constant",
+     "tier": "medium",
+     "aliases": [
+      "controlled variable"
+     ]
+    },
+    {
+     "name": "Prediction",
+     "tier": "medium"
+    },
+    {
+     "name": "Analysis",
+     "tier": "medium"
+    },
+    {
+     "name": "Graph",
+     "tier": "medium"
+    },
+    {
+     "name": "Null hypothesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Alternative hypothesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Replication",
+     "tier": "niche"
+    },
+    {
+     "name": "Peer review",
+     "tier": "niche"
+    },
+    {
+     "name": "Standard deviation",
+     "tier": "niche"
+    },
+    {
+     "name": "Error bars",
+     "tier": "niche"
+    },
+    {
+     "name": "Sample size",
+     "tier": "niche"
+    },
+    {
+     "name": "Placebo",
+     "tier": "niche"
+    },
+    {
+     "name": "Double-blind",
+     "tier": "niche"
+    },
+    {
+     "name": "Chi-square test",
+     "tier": "niche"
+    },
+    {
+     "name": "Confounding variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Law",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Opinion",
+    "Rumor",
+    "Guess"
+   ]
+  },
+  {
+   "prompt": "Name an animal behavior.",
+   "topic": "Ecology",
+   "answers": [
+    {
+     "name": "Migration",
+     "tier": "broad"
+    },
+    {
+     "name": "Hibernation",
+     "tier": "broad"
+    },
+    {
+     "name": "Instinct",
+     "tier": "broad"
+    },
+    {
+     "name": "Courtship",
+     "tier": "broad"
+    },
+    {
+     "name": "Imprinting",
+     "tier": "medium"
+    },
+    {
+     "name": "Learned behavior",
+     "tier": "medium"
+    },
+    {
+     "name": "Classical conditioning",
+     "tier": "medium"
+    },
+    {
+     "name": "Operant conditioning",
+     "tier": "medium"
+    },
+    {
+     "name": "Habituation",
+     "tier": "medium"
+    },
+    {
+     "name": "Territoriality",
+     "tier": "medium"
+    },
+    {
+     "name": "Kin selection",
+     "tier": "medium"
+    },
+    {
+     "name": "Altruism",
+     "tier": "niche"
+    },
+    {
+     "name": "Fixed action pattern",
+     "tier": "niche"
+    },
+    {
+     "name": "Taxis",
+     "tier": "niche"
+    },
+    {
+     "name": "Kinesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Pheromones",
+     "tier": "niche"
+    },
+    {
+     "name": "Estivation",
+     "tier": "niche"
+    },
+    {
+     "name": "Insight learning",
+     "tier": "niche"
+    },
+    {
+     "name": "Waggle dance",
+     "tier": "niche"
+    },
+    {
+     "name": "Reciprocal altruism",
+     "tier": "niche"
+    },
+    {
+     "name": "Inclusive fitness",
+     "tier": "niche"
+    },
+    {
+     "name": "Circadian rhythm",
+     "tier": "niche"
+    },
+    {
+     "name": "Agonistic behavior",
+     "tier": "niche"
+    },
+    {
+     "name": "Foraging",
+     "tier": "niche"
+    },
+    {
+     "name": "Signal",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Transpiration",
+    "Meiosis"
+   ]
+  },
+  {
+   "prompt": "Name a type of tissue in the human body.",
+   "topic": "Human Anatomy",
+   "answers": [
+    {
+     "name": "Muscle tissue",
+     "tier": "broad"
+    },
+    {
+     "name": "Nervous tissue",
+     "tier": "broad"
+    },
+    {
+     "name": "Epithelial tissue",
+     "tier": "broad",
+     "aliases": [
+      "epithelium"
+     ]
+    },
+    {
+     "name": "Connective tissue",
+     "tier": "broad"
+    },
+    {
+     "name": "Blood",
+     "tier": "medium"
+    },
+    {
+     "name": "Bone",
+     "tier": "medium"
+    },
+    {
+     "name": "Cartilage",
+     "tier": "medium"
+    },
+    {
+     "name": "Adipose tissue",
+     "tier": "medium",
+     "aliases": [
+      "fat"
+     ]
+    },
+    {
+     "name": "Skeletal muscle",
+     "tier": "medium"
+    },
+    {
+     "name": "Smooth muscle",
+     "tier": "medium"
+    },
+    {
+     "name": "Cardiac muscle",
+     "tier": "medium"
+    },
+    {
+     "name": "Squamous epithelium",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuboidal epithelium",
+     "tier": "niche"
+    },
+    {
+     "name": "Columnar epithelium",
+     "tier": "niche"
+    },
+    {
+     "name": "Stratified epithelium",
+     "tier": "niche"
+    },
+    {
+     "name": "Areolar tissue",
+     "tier": "niche"
+    },
+    {
+     "name": "Dense regular connective tissue",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyaline cartilage",
+     "tier": "niche"
+    },
+    {
+     "name": "Fibrocartilage",
+     "tier": "niche"
+    },
+    {
+     "name": "Elastic cartilage",
+     "tier": "niche"
+    },
+    {
+     "name": "Lymph",
+     "tier": "niche"
+    },
+    {
+     "name": "Reticular tissue",
+     "tier": "niche"
+    },
+    {
+     "name": "Neuroglia",
+     "tier": "niche"
+    },
+    {
+     "name": "Spongy bone",
+     "tier": "niche"
+    },
+    {
+     "name": "Compact bone",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Xylem",
+    "Phloem",
+    "Meristem"
+   ]
+  },
+  {
+   "prompt": "Name a type of stem cell or a stage of embryo development.",
+   "topic": "Development",
+   "answers": [
+    {
+     "name": "Embryo",
+     "tier": "broad"
+    },
+    {
+     "name": "Fetus",
+     "tier": "broad"
+    },
+    {
+     "name": "Zygote",
+     "tier": "broad"
+    },
+    {
+     "name": "Stem cell",
+     "tier": "broad",
+     "aliases": [
+      "stem cells"
+     ]
+    },
+    {
+     "name": "Blastula",
+     "tier": "medium"
+    },
+    {
+     "name": "Gastrula",
+     "tier": "medium"
+    },
+    {
+     "name": "Morula",
+     "tier": "medium"
+    },
+    {
+     "name": "Cleavage",
+     "tier": "medium"
+    },
+    {
+     "name": "Embryonic stem cell",
+     "tier": "medium"
+    },
+    {
+     "name": "Placenta",
+     "tier": "medium"
+    },
+    {
+     "name": "Blastocyst",
+     "tier": "niche"
+    },
+    {
+     "name": "Gastrulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Neurulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Ectoderm",
+     "tier": "niche"
+    },
+    {
+     "name": "Mesoderm",
+     "tier": "niche"
+    },
+    {
+     "name": "Endoderm",
+     "tier": "niche"
+    },
+    {
+     "name": "Totipotent",
+     "tier": "niche"
+    },
+    {
+     "name": "Pluripotent",
+     "tier": "niche"
+    },
+    {
+     "name": "Multipotent",
+     "tier": "niche"
+    },
+    {
+     "name": "Induced pluripotent stem cell",
+     "tier": "niche",
+     "aliases": [
+      "iPSC"
+     ]
+    },
+    {
+     "name": "Hox genes",
+     "tier": "niche"
+    },
+    {
+     "name": "Apoptosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Cell differentiation",
+     "tier": "niche",
+     "aliases": [
+      "differentiation"
+     ]
+    },
+    {
+     "name": "Notochord",
+     "tier": "niche"
+    },
+    {
+     "name": "Archenteron",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Metamorphosis",
+    "Pupa",
+    "Molting"
+   ]
+  },
+  {
+   "prompt": "Name a human blood type, blood cell or blood component.",
+   "topic": "Human Body",
+   "answers": [
+    {
+     "name": "Red blood cell",
+     "tier": "broad",
+     "aliases": [
+      "red blood cells"
+     ]
+    },
+    {
+     "name": "White blood cell",
+     "tier": "broad",
+     "aliases": [
+      "white blood cells"
+     ]
+    },
+    {
+     "name": "Platelet",
+     "tier": "broad",
+     "aliases": [
+      "platelets"
+     ]
+    },
+    {
+     "name": "Plasma",
+     "tier": "broad"
+    },
+    {
+     "name": "Type O",
+     "tier": "broad"
+    },
+    {
+     "name": "Type A",
+     "tier": "broad"
+    },
+    {
+     "name": "Type B",
+     "tier": "medium"
+    },
+    {
+     "name": "Type AB",
+     "tier": "medium"
+    },
+    {
+     "name": "Hemoglobin",
+     "tier": "medium"
+    },
+    {
+     "name": "Rh factor",
+     "tier": "medium"
+    },
+    {
+     "name": "O negative",
+     "tier": "medium"
+    },
+    {
+     "name": "AB positive",
+     "tier": "medium"
+    },
+    {
+     "name": "Lymphocyte",
+     "tier": "medium"
+    },
+    {
+     "name": "Erythrocyte",
+     "tier": "niche"
+    },
+    {
+     "name": "Leukocyte",
+     "tier": "niche"
+    },
+    {
+     "name": "Thrombocyte",
+     "tier": "niche"
+    },
+    {
+     "name": "Neutrophil",
+     "tier": "niche"
+    },
+    {
+     "name": "Monocyte",
+     "tier": "niche"
+    },
+    {
+     "name": "Eosinophil",
+     "tier": "niche"
+    },
+    {
+     "name": "Basophil",
+     "tier": "niche"
+    },
+    {
+     "name": "Fibrinogen",
+     "tier": "niche"
+    },
+    {
+     "name": "Albumin",
+     "tier": "niche"
+    },
+    {
+     "name": "Antigen",
+     "tier": "niche"
+    },
+    {
+     "name": "Universal donor",
+     "tier": "niche"
+    },
+    {
+     "name": "Universal recipient",
+     "tier": "niche"
+    },
+    {
+     "name": "Serum",
+     "tier": "niche"
+    },
+    {
+     "name": "Clotting factor",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lymph node",
+    "Spleen",
+    "Alveolus"
+   ]
+  }
+ ],
+ "decoys": [
+  "Photon",
+  "Neutron",
+  "Isotope",
+  "Catalyst",
+  "Electrolysis",
+  "Covalent bond",
+  "Igneous rock",
+  "Tectonic plate",
+  "Momentum",
+  "Ion channel",
+  "Plasma membrane",
+  "Endospore",
+  "Thylakoid",
+  "Stroma",
+  "Cristae",
+  "Vacuole",
+  "Lysosome",
+  "Cytosol"
+ ]
+}

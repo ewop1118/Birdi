@@ -1,0 +1,5565 @@
+{
+ "id": "human-geography",
+ "questions": [
+  {
+   "prompt": "Name a sovereign state in Asia.",
+   "topic": "World Regions",
+   "answers": [
+    {
+     "name": "China",
+     "tier": "broad"
+    },
+    {
+     "name": "Japan",
+     "tier": "broad"
+    },
+    {
+     "name": "India",
+     "tier": "broad"
+    },
+    {
+     "name": "South Korea",
+     "tier": "broad",
+     "aliases": [
+      "korea"
+     ]
+    },
+    {
+     "name": "Vietnam",
+     "tier": "broad"
+    },
+    {
+     "name": "Thailand",
+     "tier": "broad"
+    },
+    {
+     "name": "Indonesia",
+     "tier": "broad"
+    },
+    {
+     "name": "Philippines",
+     "tier": "broad"
+    },
+    {
+     "name": "Pakistan",
+     "tier": "broad"
+    },
+    {
+     "name": "North Korea",
+     "tier": "medium"
+    },
+    {
+     "name": "Malaysia",
+     "tier": "medium"
+    },
+    {
+     "name": "Singapore",
+     "tier": "medium"
+    },
+    {
+     "name": "Bangladesh",
+     "tier": "medium"
+    },
+    {
+     "name": "Nepal",
+     "tier": "medium"
+    },
+    {
+     "name": "Sri Lanka",
+     "tier": "medium"
+    },
+    {
+     "name": "Afghanistan",
+     "tier": "medium"
+    },
+    {
+     "name": "Iran",
+     "tier": "medium"
+    },
+    {
+     "name": "Iraq",
+     "tier": "medium"
+    },
+    {
+     "name": "Saudi Arabia",
+     "tier": "medium"
+    },
+    {
+     "name": "Israel",
+     "tier": "medium"
+    },
+    {
+     "name": "Mongolia",
+     "tier": "medium"
+    },
+    {
+     "name": "Cambodia",
+     "tier": "medium"
+    },
+    {
+     "name": "Myanmar",
+     "tier": "medium",
+     "aliases": [
+      "burma"
+     ]
+    },
+    {
+     "name": "Taiwan",
+     "tier": "medium"
+    },
+    {
+     "name": "Syria",
+     "tier": "medium"
+    },
+    {
+     "name": "Jordan",
+     "tier": "medium"
+    },
+    {
+     "name": "Lebanon",
+     "tier": "medium"
+    },
+    {
+     "name": "Qatar",
+     "tier": "medium"
+    },
+    {
+     "name": "United Arab Emirates",
+     "tier": "medium",
+     "aliases": [
+      "uae"
+     ]
+    },
+    {
+     "name": "Laos",
+     "tier": "niche"
+    },
+    {
+     "name": "Bhutan",
+     "tier": "niche"
+    },
+    {
+     "name": "Brunei",
+     "tier": "niche"
+    },
+    {
+     "name": "Timor-Leste",
+     "tier": "niche",
+     "aliases": [
+      "east timor"
+     ]
+    },
+    {
+     "name": "Maldives",
+     "tier": "niche"
+    },
+    {
+     "name": "Kuwait",
+     "tier": "niche"
+    },
+    {
+     "name": "Bahrain",
+     "tier": "niche"
+    },
+    {
+     "name": "Oman",
+     "tier": "niche"
+    },
+    {
+     "name": "Yemen",
+     "tier": "niche"
+    },
+    {
+     "name": "Uzbekistan",
+     "tier": "niche"
+    },
+    {
+     "name": "Turkmenistan",
+     "tier": "niche"
+    },
+    {
+     "name": "Tajikistan",
+     "tier": "niche"
+    },
+    {
+     "name": "Kyrgyzstan",
+     "tier": "niche"
+    },
+    {
+     "name": "Kazakhstan",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a sovereign state on the African continent.",
+   "topic": "World Regions",
+   "answers": [
+    {
+     "name": "Egypt",
+     "tier": "broad"
+    },
+    {
+     "name": "Nigeria",
+     "tier": "broad"
+    },
+    {
+     "name": "South Africa",
+     "tier": "broad"
+    },
+    {
+     "name": "Kenya",
+     "tier": "broad"
+    },
+    {
+     "name": "Ethiopia",
+     "tier": "broad"
+    },
+    {
+     "name": "Morocco",
+     "tier": "broad"
+    },
+    {
+     "name": "Ghana",
+     "tier": "broad"
+    },
+    {
+     "name": "Algeria",
+     "tier": "medium"
+    },
+    {
+     "name": "Libya",
+     "tier": "medium"
+    },
+    {
+     "name": "Tunisia",
+     "tier": "medium"
+    },
+    {
+     "name": "Sudan",
+     "tier": "medium"
+    },
+    {
+     "name": "South Sudan",
+     "tier": "medium"
+    },
+    {
+     "name": "Somalia",
+     "tier": "medium"
+    },
+    {
+     "name": "Tanzania",
+     "tier": "medium"
+    },
+    {
+     "name": "Uganda",
+     "tier": "medium"
+    },
+    {
+     "name": "Rwanda",
+     "tier": "medium"
+    },
+    {
+     "name": "Democratic Republic of the Congo",
+     "tier": "medium",
+     "aliases": [
+      "DRC",
+      "DR Congo",
+      "Congo Kinshasa",
+      "Democratic Republic of Congo",
+      "Zaire"
+     ]
+    },
+    {
+     "name": "Republic of the Congo",
+     "tier": "medium",
+     "aliases": [
+      "Congo",
+      "Congo Brazzaville",
+      "Republic of Congo"
+     ]
+    },
+    {
+     "name": "Angola",
+     "tier": "medium"
+    },
+    {
+     "name": "Zambia",
+     "tier": "medium"
+    },
+    {
+     "name": "Zimbabwe",
+     "tier": "medium"
+    },
+    {
+     "name": "Mozambique",
+     "tier": "medium"
+    },
+    {
+     "name": "Madagascar",
+     "tier": "medium"
+    },
+    {
+     "name": "Namibia",
+     "tier": "medium"
+    },
+    {
+     "name": "Botswana",
+     "tier": "medium"
+    },
+    {
+     "name": "Senegal",
+     "tier": "medium"
+    },
+    {
+     "name": "Mali",
+     "tier": "medium"
+    },
+    {
+     "name": "Cameroon",
+     "tier": "medium"
+    },
+    {
+     "name": "Ivory Coast",
+     "tier": "medium",
+     "aliases": [
+      "Cote d'Ivoire"
+     ]
+    },
+    {
+     "name": "Niger",
+     "tier": "medium"
+    },
+    {
+     "name": "Chad",
+     "tier": "medium"
+    },
+    {
+     "name": "Liberia",
+     "tier": "medium"
+    },
+    {
+     "name": "Sierra Leone",
+     "tier": "medium"
+    },
+    {
+     "name": "Mauritania",
+     "tier": "niche"
+    },
+    {
+     "name": "Burkina Faso",
+     "tier": "niche"
+    },
+    {
+     "name": "Guinea",
+     "tier": "niche"
+    },
+    {
+     "name": "Guinea-Bissau",
+     "tier": "niche"
+    },
+    {
+     "name": "Equatorial Guinea",
+     "tier": "niche"
+    },
+    {
+     "name": "Gambia",
+     "tier": "niche",
+     "aliases": [
+      "The Gambia"
+     ]
+    },
+    {
+     "name": "Cape Verde",
+     "tier": "niche",
+     "aliases": [
+      "Cabo Verde"
+     ]
+    },
+    {
+     "name": "Benin",
+     "tier": "niche"
+    },
+    {
+     "name": "Togo",
+     "tier": "niche"
+    },
+    {
+     "name": "Gabon",
+     "tier": "niche"
+    },
+    {
+     "name": "Central African Republic",
+     "tier": "niche",
+     "aliases": [
+      "CAR"
+     ]
+    },
+    {
+     "name": "Burundi",
+     "tier": "niche"
+    },
+    {
+     "name": "Djibouti",
+     "tier": "niche"
+    },
+    {
+     "name": "Eritrea",
+     "tier": "niche"
+    },
+    {
+     "name": "Malawi",
+     "tier": "niche"
+    },
+    {
+     "name": "Lesotho",
+     "tier": "niche"
+    },
+    {
+     "name": "Eswatini",
+     "tier": "niche",
+     "aliases": [
+      "Swaziland"
+     ]
+    },
+    {
+     "name": "Comoros",
+     "tier": "niche"
+    },
+    {
+     "name": "Mauritius",
+     "tier": "niche"
+    },
+    {
+     "name": "Seychelles",
+     "tier": "niche"
+    },
+    {
+     "name": "Sao Tome and Principe",
+     "tier": "niche",
+     "aliases": [
+      "Sao Tome"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a type of map projection or map.",
+   "topic": "Thinking Geographically",
+   "answers": [
+    {
+     "name": "Mercator projection",
+     "tier": "broad",
+     "aliases": [
+      "Mercator"
+     ]
+    },
+    {
+     "name": "Robinson projection",
+     "tier": "broad",
+     "aliases": [
+      "Robinson"
+     ]
+    },
+    {
+     "name": "Globe",
+     "tier": "broad"
+    },
+    {
+     "name": "Political map",
+     "tier": "broad"
+    },
+    {
+     "name": "Physical map",
+     "tier": "broad"
+    },
+    {
+     "name": "Peters projection",
+     "tier": "medium",
+     "aliases": [
+      "Gall-Peters"
+     ]
+    },
+    {
+     "name": "Choropleth map",
+     "tier": "medium"
+    },
+    {
+     "name": "Dot density map",
+     "tier": "medium"
+    },
+    {
+     "name": "Topographic map",
+     "tier": "medium"
+    },
+    {
+     "name": "Thematic map",
+     "tier": "medium"
+    },
+    {
+     "name": "Reference map",
+     "tier": "medium"
+    },
+    {
+     "name": "Goode homolosine",
+     "tier": "niche",
+     "aliases": [
+      "Goode's"
+     ]
+    },
+    {
+     "name": "Winkel tripel",
+     "tier": "niche"
+    },
+    {
+     "name": "Azimuthal projection",
+     "tier": "niche"
+    },
+    {
+     "name": "Conic projection",
+     "tier": "niche"
+    },
+    {
+     "name": "Cartogram",
+     "tier": "niche"
+    },
+    {
+     "name": "Isoline map",
+     "tier": "niche"
+    },
+    {
+     "name": "Proportional symbol map",
+     "tier": "niche"
+    },
+    {
+     "name": "Flow-line map",
+     "tier": "niche"
+    },
+    {
+     "name": "Polyconic projection",
+     "tier": "niche"
+    },
+    {
+     "name": "Dymaxion map",
+     "tier": "niche"
+    },
+    {
+     "name": "Equal-area projection",
+     "tier": "niche"
+    },
+    {
+     "name": "Conformal projection",
+     "tier": "niche"
+    },
+    {
+     "name": "Mollweide",
+     "tier": "niche"
+    },
+    {
+     "name": "Choropleth",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pie chart",
+    "Histogram",
+    "Box plot"
+   ]
+  },
+  {
+   "prompt": "Name a geospatial tool or kind of geographic data.",
+   "topic": "Thinking Geographically",
+   "answers": [
+    {
+     "name": "GPS",
+     "tier": "broad"
+    },
+    {
+     "name": "GIS",
+     "tier": "broad"
+    },
+    {
+     "name": "Map",
+     "tier": "broad"
+    },
+    {
+     "name": "Satellite imagery",
+     "tier": "broad"
+    },
+    {
+     "name": "Census",
+     "tier": "broad"
+    },
+    {
+     "name": "Remote sensing",
+     "tier": "medium"
+    },
+    {
+     "name": "Latitude and longitude",
+     "tier": "medium"
+    },
+    {
+     "name": "Field observation",
+     "tier": "medium"
+    },
+    {
+     "name": "Survey",
+     "tier": "medium"
+    },
+    {
+     "name": "Aerial photography",
+     "tier": "medium"
+    },
+    {
+     "name": "LiDAR",
+     "tier": "niche"
+    },
+    {
+     "name": "Geocaching",
+     "tier": "niche"
+    },
+    {
+     "name": "Spatial data",
+     "tier": "niche"
+    },
+    {
+     "name": "Qualitative data",
+     "tier": "niche"
+    },
+    {
+     "name": "Quantitative data",
+     "tier": "niche"
+    },
+    {
+     "name": "Geotagging",
+     "tier": "niche"
+    },
+    {
+     "name": "Crowdsourced mapping",
+     "tier": "niche"
+    },
+    {
+     "name": "Drone imagery",
+     "tier": "niche"
+    },
+    {
+     "name": "Geodatabase",
+     "tier": "niche"
+    },
+    {
+     "name": "Raster data",
+     "tier": "niche"
+    },
+    {
+     "name": "Vector data",
+     "tier": "niche"
+    },
+    {
+     "name": "Global positioning satellites",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Microscope",
+    "Telescope",
+    "Seismograph"
+   ]
+  },
+  {
+   "prompt": "Name a geographic concept about space and place.",
+   "topic": "Thinking Geographically",
+   "answers": [
+    {
+     "name": "Location",
+     "tier": "broad"
+    },
+    {
+     "name": "Place",
+     "tier": "broad"
+    },
+    {
+     "name": "Region",
+     "tier": "broad"
+    },
+    {
+     "name": "Distance",
+     "tier": "broad"
+    },
+    {
+     "name": "Scale",
+     "tier": "broad"
+    },
+    {
+     "name": "Absolute location",
+     "tier": "medium"
+    },
+    {
+     "name": "Relative location",
+     "tier": "medium"
+    },
+    {
+     "name": "Site",
+     "tier": "medium"
+    },
+    {
+     "name": "Situation",
+     "tier": "medium"
+    },
+    {
+     "name": "Time-space compression",
+     "tier": "medium"
+    },
+    {
+     "name": "Distance decay",
+     "tier": "medium"
+    },
+    {
+     "name": "Sense of place",
+     "tier": "niche"
+    },
+    {
+     "name": "Placelessness",
+     "tier": "niche"
+    },
+    {
+     "name": "Toponym",
+     "tier": "niche"
+    },
+    {
+     "name": "Friction of distance",
+     "tier": "niche"
+    },
+    {
+     "name": "Spatial interaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Connectivity",
+     "tier": "niche"
+    },
+    {
+     "name": "Accessibility",
+     "tier": "niche"
+    },
+    {
+     "name": "Pattern",
+     "tier": "niche"
+    },
+    {
+     "name": "Clustering",
+     "tier": "niche"
+    },
+    {
+     "name": "Dispersion",
+     "tier": "niche"
+    },
+    {
+     "name": "Density",
+     "tier": "niche"
+    },
+    {
+     "name": "Concentration",
+     "tier": "niche"
+    },
+    {
+     "name": "Sustainability",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Velocity",
+    "Momentum",
+    "Inertia"
+   ]
+  },
+  {
+   "prompt": "Name a type of region or diffusion.",
+   "topic": "Thinking Geographically",
+   "answers": [
+    {
+     "name": "Formal region",
+     "tier": "broad"
+    },
+    {
+     "name": "Functional region",
+     "tier": "broad"
+    },
+    {
+     "name": "Perceptual region",
+     "tier": "broad",
+     "aliases": [
+      "vernacular region"
+     ]
+    },
+    {
+     "name": "Relocation diffusion",
+     "tier": "broad"
+    },
+    {
+     "name": "Expansion diffusion",
+     "tier": "broad"
+    },
+    {
+     "name": "Hierarchical diffusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Contagious diffusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Stimulus diffusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Reverse hierarchical diffusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Hearth",
+     "tier": "medium"
+    },
+    {
+     "name": "Cultural hearth",
+     "tier": "niche"
+    },
+    {
+     "name": "Node",
+     "tier": "niche"
+    },
+    {
+     "name": "Core",
+     "tier": "niche"
+    },
+    {
+     "name": "Periphery",
+     "tier": "niche"
+    },
+    {
+     "name": "Uniform region",
+     "tier": "niche"
+    },
+    {
+     "name": "Nodal region",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural barrier",
+     "tier": "niche"
+    },
+    {
+     "name": "Time-distance decay",
+     "tier": "niche"
+    },
+    {
+     "name": "Mental map",
+     "tier": "niche"
+    },
+    {
+     "name": "The South as a perceptual region",
+     "tier": "niche"
+    },
+    {
+     "name": "Bible Belt",
+     "tier": "niche"
+    },
+    {
+     "name": "Rust Belt",
+     "tier": "niche"
+    },
+    {
+     "name": "Sun Belt",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Plate boundary",
+    "Trade wind",
+    "Jet stream"
+   ]
+  },
+  {
+   "prompt": "Name a term from population geography.",
+   "topic": "Population",
+   "answers": [
+    {
+     "name": "Population density",
+     "tier": "broad"
+    },
+    {
+     "name": "Birth rate",
+     "tier": "broad"
+    },
+    {
+     "name": "Death rate",
+     "tier": "broad"
+    },
+    {
+     "name": "Population pyramid",
+     "tier": "broad"
+    },
+    {
+     "name": "Overpopulation",
+     "tier": "broad"
+    },
+    {
+     "name": "Arithmetic density",
+     "tier": "medium"
+    },
+    {
+     "name": "Physiological density",
+     "tier": "medium"
+    },
+    {
+     "name": "Agricultural density",
+     "tier": "medium"
+    },
+    {
+     "name": "Total fertility rate",
+     "tier": "medium"
+    },
+    {
+     "name": "Infant mortality rate",
+     "tier": "medium"
+    },
+    {
+     "name": "Life expectancy",
+     "tier": "medium"
+    },
+    {
+     "name": "Crude birth rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Crude death rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Rate of natural increase",
+     "tier": "niche"
+    },
+    {
+     "name": "Doubling time",
+     "tier": "niche"
+    },
+    {
+     "name": "Dependency ratio",
+     "tier": "niche"
+    },
+    {
+     "name": "Sex ratio",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecumene",
+     "tier": "niche"
+    },
+    {
+     "name": "Carrying capacity",
+     "tier": "niche"
+    },
+    {
+     "name": "Population momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "Replacement rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Anti-natalist policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Pro-natalist policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Malthusian theory",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gerrymandering",
+    "Primate city",
+    "Bid-rent theory"
+   ]
+  },
+  {
+   "prompt": "Name a stage or idea of the demographic transition model.",
+   "topic": "Population",
+   "answers": [
+    {
+     "name": "Stage 1",
+     "tier": "broad"
+    },
+    {
+     "name": "Stage 2",
+     "tier": "broad"
+    },
+    {
+     "name": "Stage 3",
+     "tier": "broad"
+    },
+    {
+     "name": "Stage 4",
+     "tier": "broad"
+    },
+    {
+     "name": "Demographic transition model",
+     "tier": "broad"
+    },
+    {
+     "name": "Stage 5",
+     "tier": "medium"
+    },
+    {
+     "name": "High birth and death rates",
+     "tier": "medium"
+    },
+    {
+     "name": "Declining death rates",
+     "tier": "medium"
+    },
+    {
+     "name": "Low birth and death rates",
+     "tier": "medium"
+    },
+    {
+     "name": "Epidemiologic transition model",
+     "tier": "medium"
+    },
+    {
+     "name": "Pre-industrial stage",
+     "tier": "niche"
+    },
+    {
+     "name": "Transitional stage",
+     "tier": "niche"
+    },
+    {
+     "name": "Industrial stage",
+     "tier": "niche"
+    },
+    {
+     "name": "Post-industrial stage",
+     "tier": "niche"
+    },
+    {
+     "name": "Population decline",
+     "tier": "niche"
+    },
+    {
+     "name": "Neo-Malthusians",
+     "tier": "niche"
+    },
+    {
+     "name": "Thomas Malthus",
+     "tier": "niche"
+    },
+    {
+     "name": "Ester Boserup",
+     "tier": "niche"
+    },
+    {
+     "name": "Zero population growth",
+     "tier": "niche"
+    },
+    {
+     "name": "Demographic dividend",
+     "tier": "niche"
+    },
+    {
+     "name": "Aging population",
+     "tier": "niche"
+    },
+    {
+     "name": "Pandemics stage",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rostow's model",
+    "Von Thünen model",
+    "Burgess model"
+   ]
+  },
+  {
+   "prompt": "Name a push or pull factor of migration.",
+   "topic": "Migration",
+   "answers": [
+    {
+     "name": "Jobs",
+     "tier": "broad"
+    },
+    {
+     "name": "War",
+     "tier": "broad"
+    },
+    {
+     "name": "Better schools",
+     "tier": "broad"
+    },
+    {
+     "name": "Natural disasters",
+     "tier": "broad"
+    },
+    {
+     "name": "Family",
+     "tier": "broad"
+    },
+    {
+     "name": "Political persecution",
+     "tier": "medium"
+    },
+    {
+     "name": "Economic opportunity",
+     "tier": "medium"
+    },
+    {
+     "name": "Climate change",
+     "tier": "medium"
+    },
+    {
+     "name": "Famine",
+     "tier": "medium"
+    },
+    {
+     "name": "Safety",
+     "tier": "medium"
+    },
+    {
+     "name": "Religious freedom",
+     "tier": "medium"
+    },
+    {
+     "name": "Chain migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Intervening obstacle",
+     "tier": "niche"
+    },
+    {
+     "name": "Intervening opportunity",
+     "tier": "niche"
+    },
+    {
+     "name": "Environmental refugees",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravity model",
+     "tier": "niche"
+    },
+    {
+     "name": "Ravenstein's laws",
+     "tier": "niche"
+    },
+    {
+     "name": "Remittances",
+     "tier": "niche"
+    },
+    {
+     "name": "Brain drain",
+     "tier": "niche"
+    },
+    {
+     "name": "Brain gain",
+     "tier": "niche"
+    },
+    {
+     "name": "Step migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Guest workers",
+     "tier": "niche"
+    },
+    {
+     "name": "Asylum seekers",
+     "tier": "niche"
+    },
+    {
+     "name": "Forced migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Voluntary migration",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ecumene",
+    "Primogeniture",
+    "Isoline"
+   ]
+  },
+  {
+   "prompt": "Name a type of migration or migrant.",
+   "topic": "Migration",
+   "answers": [
+    {
+     "name": "Immigration",
+     "tier": "broad"
+    },
+    {
+     "name": "Emigration",
+     "tier": "broad"
+    },
+    {
+     "name": "Refugee",
+     "tier": "broad"
+    },
+    {
+     "name": "Internal migration",
+     "tier": "broad"
+    },
+    {
+     "name": "International migration",
+     "tier": "broad"
+    },
+    {
+     "name": "Forced migration",
+     "tier": "medium"
+    },
+    {
+     "name": "Voluntary migration",
+     "tier": "medium"
+    },
+    {
+     "name": "Rural-to-urban migration",
+     "tier": "medium"
+    },
+    {
+     "name": "Chain migration",
+     "tier": "medium"
+    },
+    {
+     "name": "Seasonal migration",
+     "tier": "medium"
+    },
+    {
+     "name": "Asylum seeker",
+     "tier": "medium"
+    },
+    {
+     "name": "Internally displaced person",
+     "tier": "niche",
+     "aliases": [
+      "IDP"
+     ]
+    },
+    {
+     "name": "Step migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Circular migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Transhumance",
+     "tier": "niche"
+    },
+    {
+     "name": "Interregional migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Intraregional migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Guest worker",
+     "tier": "niche"
+    },
+    {
+     "name": "Counterurbanization",
+     "tier": "niche"
+    },
+    {
+     "name": "Return migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Undocumented migrant",
+     "tier": "niche"
+    },
+    {
+     "name": "Transnational migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Great Migration",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hierarchical diffusion",
+    "Stimulus diffusion",
+    "Contagious diffusion"
+   ]
+  },
+  {
+   "prompt": "Name a component of culture or a cultural term.",
+   "topic": "Culture",
+   "answers": [
+    {
+     "name": "Language",
+     "tier": "broad"
+    },
+    {
+     "name": "Religion",
+     "tier": "broad"
+    },
+    {
+     "name": "Food",
+     "tier": "broad"
+    },
+    {
+     "name": "Music",
+     "tier": "broad"
+    },
+    {
+     "name": "Clothing",
+     "tier": "broad"
+    },
+    {
+     "name": "Traditions",
+     "tier": "broad"
+    },
+    {
+     "name": "Folk culture",
+     "tier": "medium"
+    },
+    {
+     "name": "Popular culture",
+     "tier": "medium"
+    },
+    {
+     "name": "Ethnicity",
+     "tier": "medium"
+    },
+    {
+     "name": "Customs",
+     "tier": "medium"
+    },
+    {
+     "name": "Cultural landscape",
+     "tier": "medium"
+    },
+    {
+     "name": "Taboo",
+     "tier": "medium"
+    },
+    {
+     "name": "Acculturation",
+     "tier": "niche"
+    },
+    {
+     "name": "Assimilation",
+     "tier": "niche"
+    },
+    {
+     "name": "Syncretism",
+     "tier": "niche"
+    },
+    {
+     "name": "Multiculturalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural relativism",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethnocentrism",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural appropriation",
+     "tier": "niche"
+    },
+    {
+     "name": "Globalization",
+     "tier": "niche"
+    },
+    {
+     "name": "Sequent occupance",
+     "tier": "niche"
+    },
+    {
+     "name": "Placemaking",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethnic enclave",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural convergence",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural divergence",
+     "tier": "niche"
+    },
+    {
+     "name": "Diaspora",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bid-rent curve",
+    "Demographic transition",
+    "Agricultural hearth"
+   ]
+  },
+  {
+   "prompt": "Name a language family.",
+   "topic": "Culture",
+   "answers": [
+    {
+     "name": "Indo-European",
+     "tier": "broad"
+    },
+    {
+     "name": "Sino-Tibetan",
+     "tier": "broad"
+    },
+    {
+     "name": "Afro-Asiatic",
+     "tier": "broad"
+    },
+    {
+     "name": "Niger-Congo",
+     "tier": "broad"
+    },
+    {
+     "name": "Austronesian",
+     "tier": "medium"
+    },
+    {
+     "name": "Dravidian",
+     "tier": "medium"
+    },
+    {
+     "name": "Altaic",
+     "tier": "medium"
+    },
+    {
+     "name": "Uralic",
+     "tier": "medium"
+    },
+    {
+     "name": "Japonic",
+     "tier": "medium"
+    },
+    {
+     "name": "Austroasiatic",
+     "tier": "medium"
+    },
+    {
+     "name": "Nilo-Saharan",
+     "tier": "niche"
+    },
+    {
+     "name": "Khoisan",
+     "tier": "niche"
+    },
+    {
+     "name": "Turkic",
+     "tier": "niche"
+    },
+    {
+     "name": "Koreanic",
+     "tier": "niche"
+    },
+    {
+     "name": "Tai-Kadai",
+     "tier": "niche"
+    },
+    {
+     "name": "Na-Dene",
+     "tier": "niche"
+    },
+    {
+     "name": "Eskimo-Aleut",
+     "tier": "niche"
+    },
+    {
+     "name": "Quechuan",
+     "tier": "niche"
+    },
+    {
+     "name": "Mayan",
+     "tier": "niche"
+    },
+    {
+     "name": "Uto-Aztecan",
+     "tier": "niche"
+    },
+    {
+     "name": "Trans-New Guinea",
+     "tier": "niche"
+    },
+    {
+     "name": "Kartvelian",
+     "tier": "niche"
+    },
+    {
+     "name": "Basque",
+     "tier": "niche",
+     "aliases": [
+      "language isolate"
+     ]
+    },
+    {
+     "name": "Pama-Nyungan",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Esperanto",
+    "Klingon",
+    "Latin alphabet"
+   ]
+  },
+  {
+   "prompt": "Name a world religion or religious term from human geography.",
+   "topic": "Culture",
+   "answers": [
+    {
+     "name": "Christianity",
+     "tier": "broad"
+    },
+    {
+     "name": "Islam",
+     "tier": "broad"
+    },
+    {
+     "name": "Hinduism",
+     "tier": "broad"
+    },
+    {
+     "name": "Buddhism",
+     "tier": "broad"
+    },
+    {
+     "name": "Judaism",
+     "tier": "broad"
+    },
+    {
+     "name": "Sikhism",
+     "tier": "medium"
+    },
+    {
+     "name": "Universalizing religion",
+     "tier": "medium"
+    },
+    {
+     "name": "Ethnic religion",
+     "tier": "medium"
+    },
+    {
+     "name": "Shinto",
+     "tier": "medium"
+    },
+    {
+     "name": "Taoism",
+     "tier": "medium",
+     "aliases": [
+      "Daoism"
+     ]
+    },
+    {
+     "name": "Animism",
+     "tier": "medium"
+    },
+    {
+     "name": "Confucianism",
+     "tier": "niche"
+    },
+    {
+     "name": "Jainism",
+     "tier": "niche"
+    },
+    {
+     "name": "Zoroastrianism",
+     "tier": "niche"
+    },
+    {
+     "name": "Baha'i",
+     "tier": "niche"
+    },
+    {
+     "name": "Sacred space",
+     "tier": "niche"
+    },
+    {
+     "name": "Pilgrimage",
+     "tier": "niche"
+    },
+    {
+     "name": "Mecca",
+     "tier": "niche"
+    },
+    {
+     "name": "Jerusalem",
+     "tier": "niche"
+    },
+    {
+     "name": "Varanasi",
+     "tier": "niche"
+    },
+    {
+     "name": "Missionaries",
+     "tier": "niche"
+    },
+    {
+     "name": "Secularism",
+     "tier": "niche"
+    },
+    {
+     "name": "Theravada",
+     "tier": "niche"
+    },
+    {
+     "name": "Mahayana",
+     "tier": "niche"
+    },
+    {
+     "name": "Sunni",
+     "tier": "niche"
+    },
+    {
+     "name": "Shia",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Communism",
+    "Feudalism",
+    "Mercantilism"
+   ]
+  },
+  {
+   "prompt": "Name a feature of a cultural landscape.",
+   "topic": "Culture",
+   "answers": [
+    {
+     "name": "Buildings",
+     "tier": "broad"
+    },
+    {
+     "name": "Roads",
+     "tier": "broad"
+    },
+    {
+     "name": "Churches",
+     "tier": "broad"
+    },
+    {
+     "name": "Farms",
+     "tier": "broad"
+    },
+    {
+     "name": "Statues",
+     "tier": "broad"
+    },
+    {
+     "name": "Architecture",
+     "tier": "medium"
+    },
+    {
+     "name": "Monuments",
+     "tier": "medium"
+    },
+    {
+     "name": "Signs",
+     "tier": "medium"
+    },
+    {
+     "name": "Place names",
+     "tier": "medium"
+    },
+    {
+     "name": "Cemeteries",
+     "tier": "medium"
+    },
+    {
+     "name": "Religious structures",
+     "tier": "medium"
+    },
+    {
+     "name": "Sequent occupance",
+     "tier": "niche"
+    },
+    {
+     "name": "Vernacular architecture",
+     "tier": "niche"
+    },
+    {
+     "name": "Postmodern architecture",
+     "tier": "niche"
+    },
+    {
+     "name": "Sacred sites",
+     "tier": "niche"
+    },
+    {
+     "name": "Shotgun houses",
+     "tier": "niche"
+    },
+    {
+     "name": "Pagodas",
+     "tier": "niche"
+    },
+    {
+     "name": "Minarets",
+     "tier": "niche"
+    },
+    {
+     "name": "Gurdwaras",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethnic neighborhoods",
+     "tier": "niche"
+    },
+    {
+     "name": "Murals",
+     "tier": "niche"
+    },
+    {
+     "name": "Land survey patterns",
+     "tier": "niche"
+    },
+    {
+     "name": "Long lots",
+     "tier": "niche"
+    },
+    {
+     "name": "Metes and bounds",
+     "tier": "niche"
+    },
+    {
+     "name": "Township and range",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ocean trench",
+    "Mid-ocean ridge",
+    "Tectonic plate"
+   ]
+  },
+  {
+   "prompt": "Name a type of political boundary.",
+   "topic": "Political Geography",
+   "answers": [
+    {
+     "name": "Physical boundary",
+     "tier": "broad",
+     "aliases": [
+      "natural boundary"
+     ]
+    },
+    {
+     "name": "Geometric boundary",
+     "tier": "broad"
+    },
+    {
+     "name": "Border",
+     "tier": "broad"
+    },
+    {
+     "name": "Cultural boundary",
+     "tier": "broad"
+    },
+    {
+     "name": "Antecedent boundary",
+     "tier": "medium"
+    },
+    {
+     "name": "Subsequent boundary",
+     "tier": "medium"
+    },
+    {
+     "name": "Superimposed boundary",
+     "tier": "medium"
+    },
+    {
+     "name": "Relic boundary",
+     "tier": "medium"
+    },
+    {
+     "name": "Consequent boundary",
+     "tier": "medium"
+    },
+    {
+     "name": "Demilitarized zone",
+     "tier": "niche",
+     "aliases": [
+      "DMZ"
+     ]
+    },
+    {
+     "name": "Ethnographic boundary",
+     "tier": "niche"
+    },
+    {
+     "name": "Allocational dispute",
+     "tier": "niche"
+    },
+    {
+     "name": "Definitional dispute",
+     "tier": "niche"
+    },
+    {
+     "name": "Locational dispute",
+     "tier": "niche"
+    },
+    {
+     "name": "Operational dispute",
+     "tier": "niche"
+    },
+    {
+     "name": "Exclusive economic zone",
+     "tier": "niche",
+     "aliases": [
+      "EEZ"
+     ]
+    },
+    {
+     "name": "Territorial sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Contiguous zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Law of the Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Maritime boundary",
+     "tier": "niche"
+    },
+    {
+     "name": "Berlin Wall",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Isoline",
+    "Contour line",
+    "Equator"
+   ]
+  },
+  {
+   "prompt": "Name a political-geography term about states and nations.",
+   "topic": "Political Geography",
+   "answers": [
+    {
+     "name": "State",
+     "tier": "broad"
+    },
+    {
+     "name": "Nation",
+     "tier": "broad"
+    },
+    {
+     "name": "Nation-state",
+     "tier": "broad"
+    },
+    {
+     "name": "Sovereignty",
+     "tier": "broad"
+    },
+    {
+     "name": "Country",
+     "tier": "broad"
+    },
+    {
+     "name": "Multinational state",
+     "tier": "medium"
+    },
+    {
+     "name": "Stateless nation",
+     "tier": "medium"
+    },
+    {
+     "name": "Colonialism",
+     "tier": "medium"
+    },
+    {
+     "name": "Imperialism",
+     "tier": "medium"
+    },
+    {
+     "name": "Devolution",
+     "tier": "medium"
+    },
+    {
+     "name": "Supranational organization",
+     "tier": "medium"
+    },
+    {
+     "name": "Multistate nation",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-determination",
+     "tier": "niche"
+    },
+    {
+     "name": "Territoriality",
+     "tier": "niche"
+    },
+    {
+     "name": "Balkanization",
+     "tier": "niche"
+    },
+    {
+     "name": "Irredentism",
+     "tier": "niche"
+    },
+    {
+     "name": "Centripetal force",
+     "tier": "niche"
+    },
+    {
+     "name": "Centrifugal force",
+     "tier": "niche"
+    },
+    {
+     "name": "Unitary state",
+     "tier": "niche"
+    },
+    {
+     "name": "Federal state",
+     "tier": "niche"
+    },
+    {
+     "name": "Microstate",
+     "tier": "niche"
+    },
+    {
+     "name": "Enclave",
+     "tier": "niche"
+    },
+    {
+     "name": "Exclave",
+     "tier": "niche"
+    },
+    {
+     "name": "Shatterbelt",
+     "tier": "niche"
+    },
+    {
+     "name": "Choke point",
+     "tier": "niche"
+    },
+    {
+     "name": "Autonomous region",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bid-rent",
+    "Agglomeration",
+    "Primate city"
+   ]
+  },
+  {
+   "prompt": "Name a stateless nation or a group seeking independence.",
+   "topic": "Political Geography",
+   "answers": [
+    {
+     "name": "Kurds",
+     "tier": "broad"
+    },
+    {
+     "name": "Palestinians",
+     "tier": "broad"
+    },
+    {
+     "name": "Catalans",
+     "tier": "broad"
+    },
+    {
+     "name": "Basques",
+     "tier": "broad"
+    },
+    {
+     "name": "Tibetans",
+     "tier": "broad"
+    },
+    {
+     "name": "Scots",
+     "tier": "medium"
+    },
+    {
+     "name": "Quebecois",
+     "tier": "medium"
+    },
+    {
+     "name": "Chechens",
+     "tier": "medium"
+    },
+    {
+     "name": "Uyghurs",
+     "tier": "medium"
+    },
+    {
+     "name": "Tamils",
+     "tier": "medium"
+    },
+    {
+     "name": "Rohingya",
+     "tier": "niche"
+    },
+    {
+     "name": "Sahrawis",
+     "tier": "niche"
+    },
+    {
+     "name": "Flemish",
+     "tier": "niche"
+    },
+    {
+     "name": "Corsicans",
+     "tier": "niche"
+    },
+    {
+     "name": "Kashmiris",
+     "tier": "niche"
+    },
+    {
+     "name": "Baluchis",
+     "tier": "niche"
+    },
+    {
+     "name": "Igbo",
+     "tier": "niche",
+     "aliases": [
+      "Biafrans"
+     ]
+    },
+    {
+     "name": "Ainu",
+     "tier": "niche"
+    },
+    {
+     "name": "Sami",
+     "tier": "niche"
+    },
+    {
+     "name": "Romani",
+     "tier": "niche",
+     "aliases": [
+      "Roma"
+     ]
+    },
+    {
+     "name": "Yoruba",
+     "tier": "niche"
+    },
+    {
+     "name": "Bretons",
+     "tier": "niche"
+    },
+    {
+     "name": "Assyrians",
+     "tier": "niche"
+    },
+    {
+     "name": "Abkhazians",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "French",
+    "Germans",
+    "Japanese"
+   ]
+  },
+  {
+   "prompt": "Name a supranational organization.",
+   "topic": "Political Geography",
+   "answers": [
+    {
+     "name": "United Nations",
+     "tier": "broad",
+     "aliases": [
+      "UN"
+     ]
+    },
+    {
+     "name": "European Union",
+     "tier": "broad",
+     "aliases": [
+      "EU"
+     ]
+    },
+    {
+     "name": "NATO",
+     "tier": "broad"
+    },
+    {
+     "name": "NAFTA",
+     "tier": "broad",
+     "aliases": [
+      "USMCA"
+     ]
+    },
+    {
+     "name": "African Union",
+     "tier": "medium"
+    },
+    {
+     "name": "ASEAN",
+     "tier": "medium"
+    },
+    {
+     "name": "OPEC",
+     "tier": "medium"
+    },
+    {
+     "name": "World Trade Organization",
+     "tier": "medium",
+     "aliases": [
+      "WTO"
+     ]
+    },
+    {
+     "name": "Commonwealth of Nations",
+     "tier": "medium"
+    },
+    {
+     "name": "Arab League",
+     "tier": "medium"
+    },
+    {
+     "name": "Mercosur",
+     "tier": "niche"
+    },
+    {
+     "name": "Organization of American States",
+     "tier": "niche"
+    },
+    {
+     "name": "G7",
+     "tier": "niche"
+    },
+    {
+     "name": "G20",
+     "tier": "niche"
+    },
+    {
+     "name": "BRICS",
+     "tier": "niche"
+    },
+    {
+     "name": "Shanghai Cooperation Organisation",
+     "tier": "niche"
+    },
+    {
+     "name": "IMF",
+     "tier": "niche"
+    },
+    {
+     "name": "World Bank",
+     "tier": "niche"
+    },
+    {
+     "name": "Council of Europe",
+     "tier": "niche"
+    },
+    {
+     "name": "Gulf Cooperation Council",
+     "tier": "niche"
+    },
+    {
+     "name": "ECOWAS",
+     "tier": "niche"
+    },
+    {
+     "name": "APEC",
+     "tier": "niche"
+    },
+    {
+     "name": "Andean Community",
+     "tier": "niche"
+    },
+    {
+     "name": "CARICOM",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "FBI",
+    "NASA",
+    "Supreme Court"
+   ]
+  },
+  {
+   "prompt": "Name a shape of state.",
+   "topic": "Political Geography",
+   "answers": [
+    {
+     "name": "Compact",
+     "tier": "broad"
+    },
+    {
+     "name": "Elongated",
+     "tier": "broad"
+    },
+    {
+     "name": "Prorupted",
+     "tier": "broad"
+    },
+    {
+     "name": "Fragmented",
+     "tier": "broad"
+    },
+    {
+     "name": "Perforated",
+     "tier": "broad"
+    },
+    {
+     "name": "Chile",
+     "tier": "medium"
+    },
+    {
+     "name": "Italy",
+     "tier": "medium"
+    },
+    {
+     "name": "Thailand",
+     "tier": "medium"
+    },
+    {
+     "name": "Indonesia",
+     "tier": "medium"
+    },
+    {
+     "name": "South Africa",
+     "tier": "medium"
+    },
+    {
+     "name": "Poland",
+     "tier": "medium"
+    },
+    {
+     "name": "Namibia",
+     "tier": "niche"
+    },
+    {
+     "name": "Afghanistan",
+     "tier": "niche"
+    },
+    {
+     "name": "Philippines",
+     "tier": "niche"
+    },
+    {
+     "name": "Gambia",
+     "tier": "niche"
+    },
+    {
+     "name": "Lesotho",
+     "tier": "niche"
+    },
+    {
+     "name": "Vatican City",
+     "tier": "niche"
+    },
+    {
+     "name": "Norway",
+     "tier": "niche"
+    },
+    {
+     "name": "Malaysia",
+     "tier": "niche"
+    },
+    {
+     "name": "Democratic Republic of the Congo",
+     "tier": "niche"
+    },
+    {
+     "name": "Rwanda",
+     "tier": "niche"
+    },
+    {
+     "name": "San Marino",
+     "tier": "niche"
+    },
+    {
+     "name": "Japan",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Landlocked",
+    "Archipelago",
+    "Peninsula"
+   ]
+  },
+  {
+   "prompt": "Name a theory or model of political geography.",
+   "topic": "Political Geography",
+   "answers": [
+    {
+     "name": "Heartland theory",
+     "tier": "broad"
+    },
+    {
+     "name": "Rimland theory",
+     "tier": "broad"
+    },
+    {
+     "name": "Organic theory",
+     "tier": "broad"
+    },
+    {
+     "name": "Domino theory",
+     "tier": "broad"
+    },
+    {
+     "name": "Halford Mackinder",
+     "tier": "medium"
+    },
+    {
+     "name": "Nicholas Spykman",
+     "tier": "medium"
+    },
+    {
+     "name": "Friedrich Ratzel",
+     "tier": "medium"
+    },
+    {
+     "name": "World-systems theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Shatterbelt theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Core-periphery model",
+     "tier": "niche"
+    },
+    {
+     "name": "Fortress world",
+     "tier": "niche"
+    },
+    {
+     "name": "Clash of civilizations",
+     "tier": "niche"
+    },
+    {
+     "name": "Lebensraum",
+     "tier": "niche"
+    },
+    {
+     "name": "Geopolitics",
+     "tier": "niche"
+    },
+    {
+     "name": "Containment",
+     "tier": "niche"
+    },
+    {
+     "name": "Balance of power",
+     "tier": "niche"
+    },
+    {
+     "name": "Wallerstein",
+     "tier": "niche"
+    },
+    {
+     "name": "Semi-periphery",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Von Thünen model",
+    "Burgess model",
+    "Rostow's stages"
+   ]
+  },
+  {
+   "prompt": "Name a type of agriculture.",
+   "topic": "Agriculture",
+   "answers": [
+    {
+     "name": "Subsistence agriculture",
+     "tier": "broad",
+     "aliases": [
+      "subsistence farming"
+     ]
+    },
+    {
+     "name": "Commercial agriculture",
+     "tier": "broad"
+    },
+    {
+     "name": "Organic farming",
+     "tier": "broad"
+    },
+    {
+     "name": "Plantation agriculture",
+     "tier": "broad"
+    },
+    {
+     "name": "Ranching",
+     "tier": "broad"
+    },
+    {
+     "name": "Shifting cultivation",
+     "tier": "medium",
+     "aliases": [
+      "slash and burn"
+     ]
+    },
+    {
+     "name": "Pastoral nomadism",
+     "tier": "medium"
+    },
+    {
+     "name": "Intensive agriculture",
+     "tier": "medium"
+    },
+    {
+     "name": "Extensive agriculture",
+     "tier": "medium"
+    },
+    {
+     "name": "Mediterranean agriculture",
+     "tier": "medium"
+    },
+    {
+     "name": "Mixed crop and livestock",
+     "tier": "medium"
+    },
+    {
+     "name": "Truck farming",
+     "tier": "niche",
+     "aliases": [
+      "market gardening"
+     ]
+    },
+    {
+     "name": "Dairy farming",
+     "tier": "niche"
+    },
+    {
+     "name": "Grain farming",
+     "tier": "niche"
+    },
+    {
+     "name": "Livestock ranching",
+     "tier": "niche"
+    },
+    {
+     "name": "Intensive subsistence",
+     "tier": "niche"
+    },
+    {
+     "name": "Wet rice farming",
+     "tier": "niche"
+    },
+    {
+     "name": "Agribusiness",
+     "tier": "niche"
+    },
+    {
+     "name": "Monocropping",
+     "tier": "niche"
+    },
+    {
+     "name": "Polyculture",
+     "tier": "niche"
+    },
+    {
+     "name": "Aquaculture",
+     "tier": "niche"
+    },
+    {
+     "name": "Terrace farming",
+     "tier": "niche"
+    },
+    {
+     "name": "Transhumance",
+     "tier": "niche"
+    },
+    {
+     "name": "Sustainable agriculture",
+     "tier": "niche"
+    },
+    {
+     "name": "Agroforestry",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bid-rent farming",
+    "Gravity model",
+    "Primate city"
+   ]
+  },
+  {
+   "prompt": "Name an agricultural revolution or innovation.",
+   "topic": "Agriculture",
+   "answers": [
+    {
+     "name": "Neolithic Revolution",
+     "tier": "broad",
+     "aliases": [
+      "First Agricultural Revolution"
+     ]
+    },
+    {
+     "name": "Green Revolution",
+     "tier": "broad"
+    },
+    {
+     "name": "GMOs",
+     "tier": "broad"
+    },
+    {
+     "name": "Tractor",
+     "tier": "broad"
+    },
+    {
+     "name": "Second Agricultural Revolution",
+     "tier": "medium"
+    },
+    {
+     "name": "Third Agricultural Revolution",
+     "tier": "medium"
+    },
+    {
+     "name": "Columbian Exchange",
+     "tier": "medium"
+    },
+    {
+     "name": "Irrigation",
+     "tier": "medium"
+    },
+    {
+     "name": "Domestication of animals",
+     "tier": "medium"
+    },
+    {
+     "name": "Seed drill",
+     "tier": "medium"
+    },
+    {
+     "name": "High-yield varieties",
+     "tier": "niche"
+    },
+    {
+     "name": "Fertilizers",
+     "tier": "niche"
+    },
+    {
+     "name": "Pesticides",
+     "tier": "niche"
+    },
+    {
+     "name": "Mechanization",
+     "tier": "niche"
+    },
+    {
+     "name": "Crop rotation",
+     "tier": "niche"
+    },
+    {
+     "name": "Enclosure movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydroponics",
+     "tier": "niche"
+    },
+    {
+     "name": "Vertical farming",
+     "tier": "niche"
+    },
+    {
+     "name": "Precision agriculture",
+     "tier": "niche"
+    },
+    {
+     "name": "Center-pivot irrigation",
+     "tier": "niche"
+    },
+    {
+     "name": "Norman Borlaug",
+     "tier": "niche"
+    },
+    {
+     "name": "Agricultural hearths",
+     "tier": "niche"
+    },
+    {
+     "name": "Fertile Crescent",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Steam engine",
+    "Printing press",
+    "Telegraph"
+   ]
+  },
+  {
+   "prompt": "Name a term from von Thünen's model or rural land use.",
+   "topic": "Agriculture",
+   "answers": [
+    {
+     "name": "Von Thünen model",
+     "tier": "broad"
+    },
+    {
+     "name": "Market",
+     "tier": "broad"
+    },
+    {
+     "name": "Transportation cost",
+     "tier": "broad"
+    },
+    {
+     "name": "Land rent",
+     "tier": "broad"
+    },
+    {
+     "name": "Dairy ring",
+     "tier": "medium"
+    },
+    {
+     "name": "Forest ring",
+     "tier": "medium"
+    },
+    {
+     "name": "Grain ring",
+     "tier": "medium"
+    },
+    {
+     "name": "Ranching ring",
+     "tier": "medium"
+    },
+    {
+     "name": "Bid-rent theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Isolated state",
+     "tier": "medium"
+    },
+    {
+     "name": "Metes and bounds",
+     "tier": "niche"
+    },
+    {
+     "name": "Township and range",
+     "tier": "niche"
+    },
+    {
+     "name": "Long-lot system",
+     "tier": "niche"
+    },
+    {
+     "name": "Clustered settlement",
+     "tier": "niche"
+    },
+    {
+     "name": "Dispersed settlement",
+     "tier": "niche"
+    },
+    {
+     "name": "Linear settlement",
+     "tier": "niche"
+    },
+    {
+     "name": "Rural landscape",
+     "tier": "niche"
+    },
+    {
+     "name": "Commodity chain",
+     "tier": "niche"
+    },
+    {
+     "name": "Economies of scale",
+     "tier": "niche"
+    },
+    {
+     "name": "Food desert",
+     "tier": "niche"
+    },
+    {
+     "name": "Value-added specialty crops",
+     "tier": "niche"
+    },
+    {
+     "name": "Fair trade",
+     "tier": "niche"
+    },
+    {
+     "name": "Local food movement",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Burgess model",
+    "Hoyt sector model",
+    "Multiple nuclei model"
+   ]
+  },
+  {
+   "prompt": "Name a crop domesticated in a specific hearth.",
+   "topic": "Agriculture",
+   "answers": [
+    {
+     "name": "Wheat",
+     "tier": "broad"
+    },
+    {
+     "name": "Rice",
+     "tier": "broad"
+    },
+    {
+     "name": "Corn",
+     "tier": "broad",
+     "aliases": [
+      "maize"
+     ]
+    },
+    {
+     "name": "Potatoes",
+     "tier": "broad"
+    },
+    {
+     "name": "Barley",
+     "tier": "broad"
+    },
+    {
+     "name": "Soybeans",
+     "tier": "medium"
+    },
+    {
+     "name": "Millet",
+     "tier": "medium"
+    },
+    {
+     "name": "Sorghum",
+     "tier": "medium"
+    },
+    {
+     "name": "Squash",
+     "tier": "medium"
+    },
+    {
+     "name": "Beans",
+     "tier": "medium"
+    },
+    {
+     "name": "Coffee",
+     "tier": "medium"
+    },
+    {
+     "name": "Cassava",
+     "tier": "niche"
+    },
+    {
+     "name": "Yams",
+     "tier": "niche"
+    },
+    {
+     "name": "Teff",
+     "tier": "niche"
+    },
+    {
+     "name": "Quinoa",
+     "tier": "niche"
+    },
+    {
+     "name": "Sugarcane",
+     "tier": "niche"
+    },
+    {
+     "name": "Cotton",
+     "tier": "niche"
+    },
+    {
+     "name": "Tea",
+     "tier": "niche"
+    },
+    {
+     "name": "Cacao",
+     "tier": "niche"
+    },
+    {
+     "name": "Taro",
+     "tier": "niche"
+    },
+    {
+     "name": "Breadfruit",
+     "tier": "niche"
+    },
+    {
+     "name": "Oats",
+     "tier": "niche"
+    },
+    {
+     "name": "Rye",
+     "tier": "niche"
+    },
+    {
+     "name": "Peanuts",
+     "tier": "niche"
+    },
+    {
+     "name": "Tomatoes",
+     "tier": "niche"
+    },
+    {
+     "name": "Chili peppers",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ketchup",
+    "Bread",
+    "Tofu"
+   ]
+  },
+  {
+   "prompt": "Name an urban model.",
+   "topic": "Cities",
+   "answers": [
+    {
+     "name": "Concentric zone model",
+     "tier": "broad",
+     "aliases": [
+      "Burgess model"
+     ]
+    },
+    {
+     "name": "Sector model",
+     "tier": "broad",
+     "aliases": [
+      "Hoyt model"
+     ]
+    },
+    {
+     "name": "Multiple nuclei model",
+     "tier": "broad"
+    },
+    {
+     "name": "Galactic city model",
+     "tier": "medium",
+     "aliases": [
+      "edge city model"
+     ]
+    },
+    {
+     "name": "Latin American city model",
+     "tier": "medium",
+     "aliases": [
+      "Griffin-Ford model"
+     ]
+    },
+    {
+     "name": "Bid-rent theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Central place theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Southeast Asian city model",
+     "tier": "niche"
+    },
+    {
+     "name": "African city model",
+     "tier": "niche"
+    },
+    {
+     "name": "Islamic city model",
+     "tier": "niche"
+    },
+    {
+     "name": "Rank-size rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Primate city",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravity model",
+     "tier": "niche"
+    },
+    {
+     "name": "Christaller",
+     "tier": "niche"
+    },
+    {
+     "name": "Harris and Ullman",
+     "tier": "niche"
+    },
+    {
+     "name": "De Blij model",
+     "tier": "niche"
+    },
+    {
+     "name": "McGee model",
+     "tier": "niche"
+    },
+    {
+     "name": "Peripheral model",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Von Thünen model",
+    "Demographic transition model",
+    "Rostow model"
+   ]
+  },
+  {
+   "prompt": "Name an urban geography term.",
+   "topic": "Cities",
+   "answers": [
+    {
+     "name": "Suburb",
+     "tier": "broad"
+    },
+    {
+     "name": "Urban sprawl",
+     "tier": "broad"
+    },
+    {
+     "name": "Gentrification",
+     "tier": "broad"
+    },
+    {
+     "name": "Megacity",
+     "tier": "broad"
+    },
+    {
+     "name": "Downtown",
+     "tier": "broad",
+     "aliases": [
+      "CBD"
+     ]
+    },
+    {
+     "name": "Central business district",
+     "tier": "medium"
+    },
+    {
+     "name": "Edge city",
+     "tier": "medium"
+    },
+    {
+     "name": "Smart growth",
+     "tier": "medium"
+    },
+    {
+     "name": "New urbanism",
+     "tier": "medium"
+    },
+    {
+     "name": "Redlining",
+     "tier": "medium"
+    },
+    {
+     "name": "Megalopolis",
+     "tier": "medium"
+    },
+    {
+     "name": "Boomburb",
+     "tier": "niche"
+    },
+    {
+     "name": "Blockbusting",
+     "tier": "niche"
+    },
+    {
+     "name": "Urban renewal",
+     "tier": "niche"
+    },
+    {
+     "name": "Squatter settlement",
+     "tier": "niche"
+    },
+    {
+     "name": "Favela",
+     "tier": "niche"
+    },
+    {
+     "name": "Brownfield",
+     "tier": "niche"
+    },
+    {
+     "name": "Greenbelt",
+     "tier": "niche"
+    },
+    {
+     "name": "Infill",
+     "tier": "niche"
+    },
+    {
+     "name": "Mixed-use development",
+     "tier": "niche"
+    },
+    {
+     "name": "Exurb",
+     "tier": "niche"
+    },
+    {
+     "name": "Primate city",
+     "tier": "niche"
+    },
+    {
+     "name": "Rank-size rule",
+     "tier": "niche"
+    },
+    {
+     "name": "World city",
+     "tier": "niche"
+    },
+    {
+     "name": "Informal sector",
+     "tier": "niche"
+    },
+    {
+     "name": "Zone in transition",
+     "tier": "niche"
+    },
+    {
+     "name": "Disamenity zone",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ecumene",
+    "Transhumance",
+    "Shifting cultivation"
+   ]
+  },
+  {
+   "prompt": "Name a megacity or world city.",
+   "topic": "Cities",
+   "answers": [
+    {
+     "name": "Tokyo",
+     "tier": "broad"
+    },
+    {
+     "name": "New York",
+     "tier": "broad"
+    },
+    {
+     "name": "London",
+     "tier": "broad"
+    },
+    {
+     "name": "Mumbai",
+     "tier": "broad"
+    },
+    {
+     "name": "Shanghai",
+     "tier": "broad"
+    },
+    {
+     "name": "Delhi",
+     "tier": "medium"
+    },
+    {
+     "name": "São Paulo",
+     "tier": "medium",
+     "aliases": [
+      "Sao Paulo"
+     ]
+    },
+    {
+     "name": "Mexico City",
+     "tier": "medium"
+    },
+    {
+     "name": "Cairo",
+     "tier": "medium"
+    },
+    {
+     "name": "Beijing",
+     "tier": "medium"
+    },
+    {
+     "name": "Lagos",
+     "tier": "medium"
+    },
+    {
+     "name": "Los Angeles",
+     "tier": "medium"
+    },
+    {
+     "name": "Dhaka",
+     "tier": "niche"
+    },
+    {
+     "name": "Karachi",
+     "tier": "niche"
+    },
+    {
+     "name": "Kolkata",
+     "tier": "niche"
+    },
+    {
+     "name": "Istanbul",
+     "tier": "niche"
+    },
+    {
+     "name": "Manila",
+     "tier": "niche"
+    },
+    {
+     "name": "Kinshasa",
+     "tier": "niche"
+    },
+    {
+     "name": "Buenos Aires",
+     "tier": "niche"
+    },
+    {
+     "name": "Jakarta",
+     "tier": "niche"
+    },
+    {
+     "name": "Osaka",
+     "tier": "niche"
+    },
+    {
+     "name": "Guangzhou",
+     "tier": "niche"
+    },
+    {
+     "name": "Shenzhen",
+     "tier": "niche"
+    },
+    {
+     "name": "Chongqing",
+     "tier": "niche"
+    },
+    {
+     "name": "Tianjin",
+     "tier": "niche"
+    },
+    {
+     "name": "Lahore",
+     "tier": "niche"
+    },
+    {
+     "name": "Bangalore",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Reykjavik",
+    "Monaco",
+    "Vatican City"
+   ]
+  },
+  {
+   "prompt": "Name a measure of economic or human development.",
+   "topic": "Development",
+   "answers": [
+    {
+     "name": "GDP",
+     "tier": "broad"
+    },
+    {
+     "name": "GNP",
+     "tier": "broad"
+    },
+    {
+     "name": "HDI",
+     "tier": "broad",
+     "aliases": [
+      "Human Development Index"
+     ]
+    },
+    {
+     "name": "Literacy rate",
+     "tier": "broad"
+    },
+    {
+     "name": "Life expectancy",
+     "tier": "broad"
+    },
+    {
+     "name": "GNI",
+     "tier": "medium"
+    },
+    {
+     "name": "GNI per capita",
+     "tier": "medium"
+    },
+    {
+     "name": "GDP per capita",
+     "tier": "medium"
+    },
+    {
+     "name": "Gender Inequality Index",
+     "tier": "medium"
+    },
+    {
+     "name": "Infant mortality",
+     "tier": "medium"
+    },
+    {
+     "name": "PPP",
+     "tier": "medium"
+    },
+    {
+     "name": "Purchasing power parity",
+     "tier": "niche"
+    },
+    {
+     "name": "Gini coefficient",
+     "tier": "niche"
+    },
+    {
+     "name": "Multidimensional Poverty Index",
+     "tier": "niche"
+    },
+    {
+     "name": "Access to clean water",
+     "tier": "niche"
+    },
+    {
+     "name": "Calorie consumption",
+     "tier": "niche"
+    },
+    {
+     "name": "Years of schooling",
+     "tier": "niche"
+    },
+    {
+     "name": "Gender Development Index",
+     "tier": "niche"
+    },
+    {
+     "name": "Sectoral structure",
+     "tier": "niche"
+    },
+    {
+     "name": "Informal economy",
+     "tier": "niche"
+    },
+    {
+     "name": "Happy Planet Index",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy consumption per capita",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Population pyramid",
+    "Rank-size rule",
+    "Bid-rent"
+   ]
+  },
+  {
+   "prompt": "Name a theory or model of economic development.",
+   "topic": "Development",
+   "answers": [
+    {
+     "name": "Rostow's stages of growth",
+     "tier": "broad",
+     "aliases": [
+      "Rostow"
+     ]
+    },
+    {
+     "name": "World-systems theory",
+     "tier": "broad"
+    },
+    {
+     "name": "Dependency theory",
+     "tier": "broad"
+    },
+    {
+     "name": "Core",
+     "tier": "medium"
+    },
+    {
+     "name": "Periphery",
+     "tier": "medium"
+    },
+    {
+     "name": "Semi-periphery",
+     "tier": "medium"
+    },
+    {
+     "name": "Take-off stage",
+     "tier": "medium"
+    },
+    {
+     "name": "High mass consumption",
+     "tier": "medium"
+    },
+    {
+     "name": "Wallerstein",
+     "tier": "niche"
+    },
+    {
+     "name": "Traditional society",
+     "tier": "niche"
+    },
+    {
+     "name": "Preconditions for take-off",
+     "tier": "niche"
+    },
+    {
+     "name": "Drive to maturity",
+     "tier": "niche"
+    },
+    {
+     "name": "Modernization theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Neocolonialism",
+     "tier": "niche"
+    },
+    {
+     "name": "Brandt Line",
+     "tier": "niche"
+    },
+    {
+     "name": "Commodity dependence",
+     "tier": "niche"
+    },
+    {
+     "name": "Sustainable development",
+     "tier": "niche"
+    },
+    {
+     "name": "Microfinance",
+     "tier": "niche"
+    },
+    {
+     "name": "Neoliberalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Structural adjustment",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Burgess model",
+    "Von Thünen",
+    "Malthusian theory"
+   ]
+  },
+  {
+   "prompt": "Name an economic sector or kind of job.",
+   "topic": "Development",
+   "answers": [
+    {
+     "name": "Primary sector",
+     "tier": "broad"
+    },
+    {
+     "name": "Secondary sector",
+     "tier": "broad"
+    },
+    {
+     "name": "Tertiary sector",
+     "tier": "broad"
+    },
+    {
+     "name": "Farming",
+     "tier": "broad"
+    },
+    {
+     "name": "Manufacturing",
+     "tier": "broad"
+    },
+    {
+     "name": "Quaternary sector",
+     "tier": "medium"
+    },
+    {
+     "name": "Quinary sector",
+     "tier": "medium"
+    },
+    {
+     "name": "Service sector",
+     "tier": "medium"
+    },
+    {
+     "name": "Mining",
+     "tier": "medium"
+    },
+    {
+     "name": "Fishing",
+     "tier": "medium"
+    },
+    {
+     "name": "Retail",
+     "tier": "medium"
+    },
+    {
+     "name": "Information technology",
+     "tier": "niche"
+    },
+    {
+     "name": "Research and development",
+     "tier": "niche"
+    },
+    {
+     "name": "Government executives",
+     "tier": "niche"
+    },
+    {
+     "name": "Finance",
+     "tier": "niche"
+    },
+    {
+     "name": "Education",
+     "tier": "niche"
+    },
+    {
+     "name": "Health care",
+     "tier": "niche"
+    },
+    {
+     "name": "Forestry",
+     "tier": "niche"
+    },
+    {
+     "name": "Construction",
+     "tier": "niche"
+    },
+    {
+     "name": "Tourism",
+     "tier": "niche"
+    },
+    {
+     "name": "Logistics",
+     "tier": "niche"
+    },
+    {
+     "name": "Consulting",
+     "tier": "niche"
+    },
+    {
+     "name": "Banking",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ecumene",
+    "Toponym",
+    "Isoline"
+   ]
+  },
+  {
+   "prompt": "Name a factor in industrial location.",
+   "topic": "Industry",
+   "answers": [
+    {
+     "name": "Labor",
+     "tier": "broad"
+    },
+    {
+     "name": "Raw materials",
+     "tier": "broad"
+    },
+    {
+     "name": "Transportation",
+     "tier": "broad"
+    },
+    {
+     "name": "Market",
+     "tier": "broad"
+    },
+    {
+     "name": "Energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Weber's least cost theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Agglomeration",
+     "tier": "medium"
+    },
+    {
+     "name": "Break-of-bulk point",
+     "tier": "medium"
+    },
+    {
+     "name": "Bulk-gaining industry",
+     "tier": "medium"
+    },
+    {
+     "name": "Bulk-reducing industry",
+     "tier": "medium"
+    },
+    {
+     "name": "Site factors",
+     "tier": "medium"
+    },
+    {
+     "name": "Situation factors",
+     "tier": "niche"
+    },
+    {
+     "name": "Deglomeration",
+     "tier": "niche"
+    },
+    {
+     "name": "Just-in-time delivery",
+     "tier": "niche"
+    },
+    {
+     "name": "Footloose industry",
+     "tier": "niche"
+    },
+    {
+     "name": "Outsourcing",
+     "tier": "niche"
+    },
+    {
+     "name": "Offshoring",
+     "tier": "niche"
+    },
+    {
+     "name": "Special economic zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Export processing zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Maquiladora",
+     "tier": "niche"
+    },
+    {
+     "name": "Growth pole",
+     "tier": "niche"
+    },
+    {
+     "name": "Labor-intensive industry",
+     "tier": "niche"
+    },
+    {
+     "name": "Capital-intensive industry",
+     "tier": "niche"
+    },
+    {
+     "name": "Fordism",
+     "tier": "niche"
+    },
+    {
+     "name": "Post-Fordism",
+     "tier": "niche"
+    },
+    {
+     "name": "Tax incentives",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ecumene",
+    "Transhumance",
+    "Swidden"
+   ]
+  },
+  {
+   "prompt": "Name an effect or term related to globalization.",
+   "topic": "Industry",
+   "answers": [
+    {
+     "name": "Globalization",
+     "tier": "broad"
+    },
+    {
+     "name": "Outsourcing",
+     "tier": "broad"
+    },
+    {
+     "name": "Multinational corporation",
+     "tier": "broad",
+     "aliases": [
+      "transnational corporation"
+     ]
+    },
+    {
+     "name": "Free trade",
+     "tier": "broad"
+    },
+    {
+     "name": "Internet",
+     "tier": "broad"
+    },
+    {
+     "name": "Offshoring",
+     "tier": "medium"
+    },
+    {
+     "name": "Deindustrialization",
+     "tier": "medium"
+    },
+    {
+     "name": "Time-space compression",
+     "tier": "medium"
+    },
+    {
+     "name": "Comparative advantage",
+     "tier": "medium"
+    },
+    {
+     "name": "Complementarity",
+     "tier": "medium"
+    },
+    {
+     "name": "Global supply chain",
+     "tier": "medium"
+    },
+    {
+     "name": "Neoliberalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Commodity chain",
+     "tier": "niche"
+    },
+    {
+     "name": "New international division of labor",
+     "tier": "niche"
+    },
+    {
+     "name": "Containerization",
+     "tier": "niche"
+    },
+    {
+     "name": "Special economic zones",
+     "tier": "niche"
+    },
+    {
+     "name": "Maquiladoras",
+     "tier": "niche"
+    },
+    {
+     "name": "Fair trade",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecotourism",
+     "tier": "niche"
+    },
+    {
+     "name": "McDonaldization",
+     "tier": "niche"
+    },
+    {
+     "name": "Global cities",
+     "tier": "niche"
+    },
+    {
+     "name": "Glocalization",
+     "tier": "niche"
+    },
+    {
+     "name": "Footloose industry",
+     "tier": "niche"
+    },
+    {
+     "name": "Trade bloc",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ecumene",
+    "Long lot",
+    "Sequent occupance"
+   ]
+  },
+  {
+   "prompt": "Name a cause or effect of urbanization.",
+   "topic": "Cities",
+   "answers": [
+    {
+     "name": "Jobs",
+     "tier": "broad"
+    },
+    {
+     "name": "Industrialization",
+     "tier": "broad"
+    },
+    {
+     "name": "Overcrowding",
+     "tier": "broad"
+    },
+    {
+     "name": "Pollution",
+     "tier": "broad"
+    },
+    {
+     "name": "Traffic",
+     "tier": "broad"
+    },
+    {
+     "name": "Rural-to-urban migration",
+     "tier": "medium"
+    },
+    {
+     "name": "Slums",
+     "tier": "medium"
+    },
+    {
+     "name": "Squatter settlements",
+     "tier": "medium"
+    },
+    {
+     "name": "Urban heat island",
+     "tier": "medium"
+    },
+    {
+     "name": "Housing shortage",
+     "tier": "medium"
+    },
+    {
+     "name": "Informal sector growth",
+     "tier": "niche"
+    },
+    {
+     "name": "Infrastructure strain",
+     "tier": "niche"
+    },
+    {
+     "name": "Suburbanization",
+     "tier": "niche"
+    },
+    {
+     "name": "Primate city growth",
+     "tier": "niche"
+    },
+    {
+     "name": "Urban sprawl",
+     "tier": "niche"
+    },
+    {
+     "name": "Counterurbanization",
+     "tier": "niche"
+    },
+    {
+     "name": "Food deserts",
+     "tier": "niche"
+    },
+    {
+     "name": "Gentrification",
+     "tier": "niche"
+    },
+    {
+     "name": "Overurbanization",
+     "tier": "niche"
+    },
+    {
+     "name": "Urban growth boundaries",
+     "tier": "niche"
+    },
+    {
+     "name": "Public transit expansion",
+     "tier": "niche"
+    },
+    {
+     "name": "Sanitation problems",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Shifting cultivation",
+    "Transhumance",
+    "Pastoral nomadism"
+   ]
+  },
+  {
+   "prompt": "Name an environmental issue in human geography.",
+   "topic": "Sustainability",
+   "answers": [
+    {
+     "name": "Climate change",
+     "tier": "broad"
+    },
+    {
+     "name": "Deforestation",
+     "tier": "broad"
+    },
+    {
+     "name": "Pollution",
+     "tier": "broad"
+    },
+    {
+     "name": "Desertification",
+     "tier": "broad"
+    },
+    {
+     "name": "Water scarcity",
+     "tier": "broad"
+    },
+    {
+     "name": "Soil erosion",
+     "tier": "medium"
+    },
+    {
+     "name": "Overfishing",
+     "tier": "medium"
+    },
+    {
+     "name": "Urban sprawl",
+     "tier": "medium"
+    },
+    {
+     "name": "Ecological footprint",
+     "tier": "medium"
+    },
+    {
+     "name": "Renewable energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Salinization",
+     "tier": "medium"
+    },
+    {
+     "name": "Sustainable development goals",
+     "tier": "niche"
+    },
+    {
+     "name": "Environmental justice",
+     "tier": "niche"
+    },
+    {
+     "name": "Carrying capacity",
+     "tier": "niche"
+    },
+    {
+     "name": "Conservation",
+     "tier": "niche"
+    },
+    {
+     "name": "Preservation",
+     "tier": "niche"
+    },
+    {
+     "name": "Smart growth",
+     "tier": "niche"
+    },
+    {
+     "name": "Food miles",
+     "tier": "niche"
+    },
+    {
+     "name": "Biodiversity loss",
+     "tier": "niche"
+    },
+    {
+     "name": "Wetland loss",
+     "tier": "niche"
+    },
+    {
+     "name": "Aral Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Green Revolution impacts",
+     "tier": "niche"
+    },
+    {
+     "name": "Electronic waste export",
+     "tier": "niche"
+    },
+    {
+     "name": "Tragedy of the commons",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gerrymandering",
+    "Primate city",
+    "Devolution"
+   ]
+  },
+  {
+   "prompt": "Name a factor that changes women's roles in development.",
+   "topic": "Development",
+   "answers": [
+    {
+     "name": "Education",
+     "tier": "broad"
+    },
+    {
+     "name": "Employment",
+     "tier": "broad"
+    },
+    {
+     "name": "Voting rights",
+     "tier": "broad"
+    },
+    {
+     "name": "Birth control",
+     "tier": "broad",
+     "aliases": [
+      "contraception"
+     ]
+    },
+    {
+     "name": "Microloans",
+     "tier": "medium",
+     "aliases": [
+      "microcredit"
+     ]
+    },
+    {
+     "name": "Gender gap",
+     "tier": "medium"
+    },
+    {
+     "name": "Literacy",
+     "tier": "medium"
+    },
+    {
+     "name": "Maternal mortality",
+     "tier": "medium"
+    },
+    {
+     "name": "Gender Inequality Index",
+     "tier": "medium"
+    },
+    {
+     "name": "Political representation",
+     "tier": "medium"
+    },
+    {
+     "name": "Gender empowerment",
+     "tier": "niche"
+    },
+    {
+     "name": "Female labor force participation",
+     "tier": "niche"
+    },
+    {
+     "name": "Grameen Bank",
+     "tier": "niche"
+    },
+    {
+     "name": "Muhammad Yunus",
+     "tier": "niche"
+    },
+    {
+     "name": "Sex-selective abortion",
+     "tier": "niche"
+    },
+    {
+     "name": "Dowry",
+     "tier": "niche"
+    },
+    {
+     "name": "Child marriage",
+     "tier": "niche"
+    },
+    {
+     "name": "Women in parliament",
+     "tier": "niche"
+    },
+    {
+     "name": "Informal economy",
+     "tier": "niche"
+    },
+    {
+     "name": "Glass ceiling",
+     "tier": "niche"
+    },
+    {
+     "name": "Pay gap",
+     "tier": "niche"
+    },
+    {
+     "name": "Property rights",
+     "tier": "niche"
+    },
+    {
+     "name": "Feminization of poverty",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bid-rent",
+    "Ecumene",
+    "Long lot"
+   ]
+  },
+  {
+   "prompt": "Name an ethnic or religious conflict studied in human geography.",
+   "topic": "Political Geography",
+   "answers": [
+    {
+     "name": "Israeli-Palestinian conflict",
+     "tier": "broad"
+    },
+    {
+     "name": "Northern Ireland",
+     "tier": "broad",
+     "aliases": [
+      "The Troubles"
+     ]
+    },
+    {
+     "name": "Rwandan genocide",
+     "tier": "broad"
+    },
+    {
+     "name": "Kashmir conflict",
+     "tier": "broad"
+    },
+    {
+     "name": "Bosnian War",
+     "tier": "medium"
+    },
+    {
+     "name": "Sri Lankan Civil War",
+     "tier": "medium"
+    },
+    {
+     "name": "Darfur",
+     "tier": "medium"
+    },
+    {
+     "name": "Rohingya crisis",
+     "tier": "medium"
+    },
+    {
+     "name": "Kurdish conflict",
+     "tier": "medium"
+    },
+    {
+     "name": "Cyprus dispute",
+     "tier": "medium"
+    },
+    {
+     "name": "Partition of India",
+     "tier": "niche"
+    },
+    {
+     "name": "Biafran War",
+     "tier": "niche"
+    },
+    {
+     "name": "Nagorno-Karabakh",
+     "tier": "niche"
+    },
+    {
+     "name": "Chechen wars",
+     "tier": "niche"
+    },
+    {
+     "name": "Tibet",
+     "tier": "niche"
+    },
+    {
+     "name": "Xinjiang",
+     "tier": "niche"
+    },
+    {
+     "name": "South Sudan independence",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethnic cleansing",
+     "tier": "niche"
+    },
+    {
+     "name": "Balkanization",
+     "tier": "niche"
+    },
+    {
+     "name": "Basque separatism",
+     "tier": "niche"
+    },
+    {
+     "name": "Yugoslav wars",
+     "tier": "niche"
+    },
+    {
+     "name": "Lebanese Civil War",
+     "tier": "niche"
+    },
+    {
+     "name": "Kosovo",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hundred Years' War",
+    "War of the Roses",
+    "Peloponnesian War"
+   ]
+  },
+  {
+   "prompt": "Name a reason a country might have a population policy.",
+   "topic": "Population",
+   "answers": [
+    {
+     "name": "Overpopulation",
+     "tier": "broad"
+    },
+    {
+     "name": "Aging population",
+     "tier": "broad"
+    },
+    {
+     "name": "Low birth rate",
+     "tier": "broad"
+    },
+    {
+     "name": "Food shortages",
+     "tier": "broad"
+    },
+    {
+     "name": "China's one-child policy",
+     "tier": "medium",
+     "aliases": [
+      "one-child policy"
+     ]
+    },
+    {
+     "name": "Pro-natalist policy",
+     "tier": "medium"
+    },
+    {
+     "name": "Anti-natalist policy",
+     "tier": "medium"
+    },
+    {
+     "name": "Immigration policy",
+     "tier": "medium"
+    },
+    {
+     "name": "India's sterilization campaigns",
+     "tier": "niche"
+    },
+    {
+     "name": "Singapore's Stop at Two",
+     "tier": "niche"
+    },
+    {
+     "name": "Russia's maternity capital",
+     "tier": "niche"
+    },
+    {
+     "name": "France's family allowances",
+     "tier": "niche"
+    },
+    {
+     "name": "Japan's aging crisis",
+     "tier": "niche"
+    },
+    {
+     "name": "Sweden's parental leave",
+     "tier": "niche"
+    },
+    {
+     "name": "Iran's family planning",
+     "tier": "niche"
+    },
+    {
+     "name": "Romania's Decree 770",
+     "tier": "niche"
+    },
+    {
+     "name": "Eugenic policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Replacement-level fertility",
+     "tier": "niche"
+    },
+    {
+     "name": "Dependency ratio",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Redlining",
+    "Blockbusting",
+    "Gentrification"
+   ]
+  },
+  {
+   "prompt": "Name a type of rural settlement pattern or survey system.",
+   "topic": "Agriculture",
+   "answers": [
+    {
+     "name": "Clustered settlement",
+     "tier": "broad"
+    },
+    {
+     "name": "Dispersed settlement",
+     "tier": "broad"
+    },
+    {
+     "name": "Linear settlement",
+     "tier": "broad"
+    },
+    {
+     "name": "Township and range",
+     "tier": "medium"
+    },
+    {
+     "name": "Metes and bounds",
+     "tier": "medium"
+    },
+    {
+     "name": "Long-lot system",
+     "tier": "medium"
+    },
+    {
+     "name": "Village",
+     "tier": "medium"
+    },
+    {
+     "name": "Hamlet",
+     "tier": "medium"
+    },
+    {
+     "name": "Circular village",
+     "tier": "niche"
+    },
+    {
+     "name": "Grid pattern",
+     "tier": "niche"
+    },
+    {
+     "name": "Primogeniture",
+     "tier": "niche"
+    },
+    {
+     "name": "Enclosure",
+     "tier": "niche"
+    },
+    {
+     "name": "Plantation layout",
+     "tier": "niche"
+    },
+    {
+     "name": "Strip farms",
+     "tier": "niche"
+    },
+    {
+     "name": "French long lots",
+     "tier": "niche"
+    },
+    {
+     "name": "Spanish land grants",
+     "tier": "niche"
+    },
+    {
+     "name": "Dispersed farmsteads",
+     "tier": "niche"
+    },
+    {
+     "name": "Nucleated village",
+     "tier": "niche"
+    },
+    {
+     "name": "Street village",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Concentric zone",
+    "Sector model",
+    "CBD"
+   ]
+  },
+  {
+   "prompt": "Name a factor that shapes food preferences or folk culture.",
+   "topic": "Culture",
+   "answers": [
+    {
+     "name": "Climate",
+     "tier": "broad"
+    },
+    {
+     "name": "Religion",
+     "tier": "broad"
+    },
+    {
+     "name": "Tradition",
+     "tier": "broad"
+    },
+    {
+     "name": "Local ingredients",
+     "tier": "broad"
+    },
+    {
+     "name": "Geography",
+     "tier": "broad"
+    },
+    {
+     "name": "Taboos",
+     "tier": "medium"
+    },
+    {
+     "name": "Environment",
+     "tier": "medium"
+    },
+    {
+     "name": "Ethnicity",
+     "tier": "medium"
+    },
+    {
+     "name": "Migration",
+     "tier": "medium"
+    },
+    {
+     "name": "Isolation",
+     "tier": "medium"
+    },
+    {
+     "name": "Terroir",
+     "tier": "niche"
+    },
+    {
+     "name": "Diffusion of popular culture",
+     "tier": "niche"
+    },
+    {
+     "name": "Halal",
+     "tier": "niche"
+    },
+    {
+     "name": "Kosher",
+     "tier": "niche"
+    },
+    {
+     "name": "Vegetarianism in Hinduism",
+     "tier": "niche"
+    },
+    {
+     "name": "Pork taboo",
+     "tier": "niche"
+    },
+    {
+     "name": "Beef taboo",
+     "tier": "niche"
+    },
+    {
+     "name": "Folk housing",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural ecology",
+     "tier": "niche"
+    },
+    {
+     "name": "Environmental determinism",
+     "tier": "niche"
+    },
+    {
+     "name": "Possibilism",
+     "tier": "niche"
+    },
+    {
+     "name": "Local food movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Slow food",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bid-rent",
+    "Gravity model",
+    "Primate city"
+   ]
+  },
+  {
+   "prompt": "Name a theory about humans and the environment.",
+   "topic": "Thinking Geographically",
+   "answers": [
+    {
+     "name": "Environmental determinism",
+     "tier": "broad"
+    },
+    {
+     "name": "Possibilism",
+     "tier": "broad"
+    },
+    {
+     "name": "Cultural ecology",
+     "tier": "broad"
+    },
+    {
+     "name": "Human-environment interaction",
+     "tier": "broad"
+    },
+    {
+     "name": "Sustainability",
+     "tier": "medium"
+    },
+    {
+     "name": "Carrying capacity",
+     "tier": "medium"
+    },
+    {
+     "name": "Ecological footprint",
+     "tier": "medium"
+    },
+    {
+     "name": "Adaptation",
+     "tier": "medium"
+    },
+    {
+     "name": "Political ecology",
+     "tier": "niche"
+    },
+    {
+     "name": "Anthropocene",
+     "tier": "niche"
+    },
+    {
+     "name": "Tragedy of the commons",
+     "tier": "niche"
+    },
+    {
+     "name": "Neo-Malthusianism",
+     "tier": "niche"
+    },
+    {
+     "name": "Boserup thesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Environmental justice",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural landscape",
+     "tier": "niche"
+    },
+    {
+     "name": "Geographic determinism",
+     "tier": "niche"
+    },
+    {
+     "name": "Resilience",
+     "tier": "niche"
+    },
+    {
+     "name": "Natural hazards research",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rostow's stages",
+    "Burgess model",
+    "Hoyt model"
+   ]
+  },
+  {
+   "prompt": "Name a cause or form of devolution.",
+   "topic": "Political Geography",
+   "answers": [
+    {
+     "name": "Ethnic separatism",
+     "tier": "broad"
+    },
+    {
+     "name": "Independence movements",
+     "tier": "broad"
+    },
+    {
+     "name": "Economic differences",
+     "tier": "broad"
+    },
+    {
+     "name": "Language differences",
+     "tier": "broad"
+    },
+    {
+     "name": "Physical geography isolation",
+     "tier": "medium"
+    },
+    {
+     "name": "Religious differences",
+     "tier": "medium"
+    },
+    {
+     "name": "Terrorism",
+     "tier": "medium"
+    },
+    {
+     "name": "Regional autonomy",
+     "tier": "medium"
+    },
+    {
+     "name": "Federalism",
+     "tier": "medium"
+    },
+    {
+     "name": "Scotland's parliament",
+     "tier": "niche"
+    },
+    {
+     "name": "Catalonia referendum",
+     "tier": "niche"
+    },
+    {
+     "name": "Quebec referendums",
+     "tier": "niche"
+    },
+    {
+     "name": "Breakup of Yugoslavia",
+     "tier": "niche"
+    },
+    {
+     "name": "Breakup of the Soviet Union",
+     "tier": "niche"
+    },
+    {
+     "name": "Brexit",
+     "tier": "niche"
+    },
+    {
+     "name": "Spatial separation",
+     "tier": "niche"
+    },
+    {
+     "name": "Balkanization",
+     "tier": "niche"
+    },
+    {
+     "name": "Irredentism",
+     "tier": "niche"
+    },
+    {
+     "name": "Northern League in Italy",
+     "tier": "niche"
+    },
+    {
+     "name": "Flemish nationalism",
+     "tier": "niche"
+    },
+    {
+     "name": "South Sudan secession",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Unification of Germany",
+    "Annexation",
+    "Colonization"
+   ]
+  },
+  {
+   "prompt": "Name a feature of Latin American or Southeast Asian city models.",
+   "topic": "Cities",
+   "answers": [
+    {
+     "name": "Favelas",
+     "tier": "broad",
+     "aliases": [
+      "slums"
+     ]
+    },
+    {
+     "name": "Spine",
+     "tier": "broad"
+    },
+    {
+     "name": "Plaza",
+     "tier": "broad"
+    },
+    {
+     "name": "Market",
+     "tier": "broad"
+    },
+    {
+     "name": "Zone of maturity",
+     "tier": "medium"
+    },
+    {
+     "name": "Zone of in situ accretion",
+     "tier": "medium"
+    },
+    {
+     "name": "Disamenity zone",
+     "tier": "medium"
+    },
+    {
+     "name": "Elite residential sector",
+     "tier": "medium"
+    },
+    {
+     "name": "Port zone",
+     "tier": "medium"
+    },
+    {
+     "name": "Periférico",
+     "tier": "niche"
+    },
+    {
+     "name": "Zone of peripheral squatter settlements",
+     "tier": "niche"
+    },
+    {
+     "name": "Colonial core",
+     "tier": "niche"
+    },
+    {
+     "name": "Western commercial zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Chinese commercial zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Alien commercial zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Mixed land use zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Government zone",
+     "tier": "niche"
+    },
+    {
+     "name": "Market gardening zone",
+     "tier": "niche"
+    },
+    {
+     "name": "New industrial estate",
+     "tier": "niche"
+    },
+    {
+     "name": "Suburbs zone",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Dairy ring",
+    "Forest ring",
+    "Ranching ring"
+   ]
+  },
+  {
+   "prompt": "Name an urban transportation or infrastructure term.",
+   "topic": "Cities",
+   "answers": [
+    {
+     "name": "Public transit",
+     "tier": "broad"
+    },
+    {
+     "name": "Subway",
+     "tier": "broad"
+    },
+    {
+     "name": "Highways",
+     "tier": "broad"
+    },
+    {
+     "name": "Bus",
+     "tier": "broad"
+    },
+    {
+     "name": "Light rail",
+     "tier": "broad"
+    },
+    {
+     "name": "Transit-oriented development",
+     "tier": "medium"
+    },
+    {
+     "name": "Commuting",
+     "tier": "medium"
+    },
+    {
+     "name": "Interstate highway system",
+     "tier": "medium"
+    },
+    {
+     "name": "Walkability",
+     "tier": "medium"
+    },
+    {
+     "name": "Bike lanes",
+     "tier": "medium"
+    },
+    {
+     "name": "Hub-and-spoke",
+     "tier": "niche"
+    },
+    {
+     "name": "Ring road",
+     "tier": "niche"
+    },
+    {
+     "name": "Beltway",
+     "tier": "niche"
+    },
+    {
+     "name": "Congestion pricing",
+     "tier": "niche"
+    },
+    {
+     "name": "Park and ride",
+     "tier": "niche"
+    },
+    {
+     "name": "Food deserts",
+     "tier": "niche"
+    },
+    {
+     "name": "Sanitation",
+     "tier": "niche"
+    },
+    {
+     "name": "Infrastructure deficit",
+     "tier": "niche"
+    },
+    {
+     "name": "Streetcar suburbs",
+     "tier": "niche"
+    },
+    {
+     "name": "Automobile suburbs",
+     "tier": "niche"
+    },
+    {
+     "name": "Tram",
+     "tier": "niche"
+    },
+    {
+     "name": "Bus rapid transit",
+     "tier": "niche"
+    },
+    {
+     "name": "Complete streets",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Shifting cultivation",
+    "Ecumene",
+    "Long lot"
+   ]
+  },
+  {
+   "prompt": "Name a country with a very high or very low population density.",
+   "topic": "Population",
+   "answers": [
+    {
+     "name": "Bangladesh",
+     "tier": "broad"
+    },
+    {
+     "name": "Singapore",
+     "tier": "broad"
+    },
+    {
+     "name": "Monaco",
+     "tier": "broad"
+    },
+    {
+     "name": "Mongolia",
+     "tier": "broad"
+    },
+    {
+     "name": "Australia",
+     "tier": "broad"
+    },
+    {
+     "name": "Canada",
+     "tier": "broad"
+    },
+    {
+     "name": "Netherlands",
+     "tier": "medium"
+    },
+    {
+     "name": "South Korea",
+     "tier": "medium"
+    },
+    {
+     "name": "India",
+     "tier": "medium"
+    },
+    {
+     "name": "Japan",
+     "tier": "medium"
+    },
+    {
+     "name": "Iceland",
+     "tier": "medium"
+    },
+    {
+     "name": "Namibia",
+     "tier": "medium"
+    },
+    {
+     "name": "Bahrain",
+     "tier": "niche"
+    },
+    {
+     "name": "Malta",
+     "tier": "niche"
+    },
+    {
+     "name": "Taiwan",
+     "tier": "niche"
+    },
+    {
+     "name": "Rwanda",
+     "tier": "niche"
+    },
+    {
+     "name": "Libya",
+     "tier": "niche"
+    },
+    {
+     "name": "Mauritania",
+     "tier": "niche"
+    },
+    {
+     "name": "Botswana",
+     "tier": "niche"
+    },
+    {
+     "name": "Guyana",
+     "tier": "niche"
+    },
+    {
+     "name": "Suriname",
+     "tier": "niche"
+    },
+    {
+     "name": "Kazakhstan",
+     "tier": "niche"
+    },
+    {
+     "name": "Vatican City",
+     "tier": "niche"
+    },
+    {
+     "name": "Hong Kong",
+     "tier": "niche"
+    },
+    {
+     "name": "Macau",
+     "tier": "niche"
+    },
+    {
+     "name": "Greenland",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Atlantis",
+    "Wakanda",
+    "Ruritania"
+   ]
+  },
+  {
+   "prompt": "Name a geographic scale or level of analysis.",
+   "topic": "Thinking Geographically",
+   "answers": [
+    {
+     "name": "Local",
+     "tier": "broad"
+    },
+    {
+     "name": "Regional",
+     "tier": "broad"
+    },
+    {
+     "name": "National",
+     "tier": "broad"
+    },
+    {
+     "name": "Global",
+     "tier": "broad"
+    },
+    {
+     "name": "Small scale",
+     "tier": "medium"
+    },
+    {
+     "name": "Large scale",
+     "tier": "medium"
+    },
+    {
+     "name": "Cartographic scale",
+     "tier": "medium"
+    },
+    {
+     "name": "Scale of analysis",
+     "tier": "medium"
+    },
+    {
+     "name": "Representative fraction",
+     "tier": "niche"
+    },
+    {
+     "name": "Verbal scale",
+     "tier": "niche"
+    },
+    {
+     "name": "Graphic scale",
+     "tier": "niche"
+    },
+    {
+     "name": "Continental scale",
+     "tier": "niche"
+    },
+    {
+     "name": "City scale",
+     "tier": "niche"
+    },
+    {
+     "name": "Household scale",
+     "tier": "niche"
+    },
+    {
+     "name": "Neighborhood scale",
+     "tier": "niche"
+    },
+    {
+     "name": "Glocal",
+     "tier": "niche"
+    },
+    {
+     "name": "Supranational scale",
+     "tier": "niche"
+    },
+    {
+     "name": "State scale",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Richter scale",
+    "Pay scale",
+    "Pentatonic scale"
+   ]
+  },
+  {
+   "prompt": "Name a term about religion and space.",
+   "topic": "Culture",
+   "answers": [
+    {
+     "name": "Sacred space",
+     "tier": "broad"
+    },
+    {
+     "name": "Pilgrimage",
+     "tier": "broad"
+    },
+    {
+     "name": "Holy city",
+     "tier": "broad"
+    },
+    {
+     "name": "Temple",
+     "tier": "broad"
+    },
+    {
+     "name": "Mecca",
+     "tier": "medium"
+    },
+    {
+     "name": "Jerusalem",
+     "tier": "medium"
+    },
+    {
+     "name": "Ganges River",
+     "tier": "medium"
+    },
+    {
+     "name": "Vatican",
+     "tier": "medium"
+    },
+    {
+     "name": "Missionary",
+     "tier": "medium"
+    },
+    {
+     "name": "Diffusion of religion",
+     "tier": "medium"
+    },
+    {
+     "name": "Hajj",
+     "tier": "niche"
+    },
+    {
+     "name": "Varanasi",
+     "tier": "niche"
+    },
+    {
+     "name": "Bodh Gaya",
+     "tier": "niche"
+    },
+    {
+     "name": "Lumbini",
+     "tier": "niche"
+    },
+    {
+     "name": "Amritsar",
+     "tier": "niche"
+    },
+    {
+     "name": "Golden Temple",
+     "tier": "niche"
+    },
+    {
+     "name": "Western Wall",
+     "tier": "niche"
+    },
+    {
+     "name": "Dome of the Rock",
+     "tier": "niche"
+    },
+    {
+     "name": "Lourdes",
+     "tier": "niche"
+    },
+    {
+     "name": "Santiago de Compostela",
+     "tier": "niche"
+    },
+    {
+     "name": "Mount Kailash",
+     "tier": "niche"
+    },
+    {
+     "name": "Ise Grand Shrine",
+     "tier": "niche"
+    },
+    {
+     "name": "Religious toponyms",
+     "tier": "niche"
+    },
+    {
+     "name": "Secularization",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Central business district",
+    "Edge city",
+    "Megalopolis"
+   ]
+  },
+  {
+   "prompt": "Name a trade agreement or economic term in globalization.",
+   "topic": "Industry",
+   "answers": [
+    {
+     "name": "Tariff",
+     "tier": "broad"
+    },
+    {
+     "name": "Free trade",
+     "tier": "broad"
+    },
+    {
+     "name": "Import",
+     "tier": "broad"
+    },
+    {
+     "name": "Export",
+     "tier": "broad"
+    },
+    {
+     "name": "Trade agreement",
+     "tier": "broad"
+    },
+    {
+     "name": "USMCA",
+     "tier": "medium"
+    },
+    {
+     "name": "NAFTA",
+     "tier": "medium"
+    },
+    {
+     "name": "European Union",
+     "tier": "medium"
+    },
+    {
+     "name": "WTO",
+     "tier": "medium"
+    },
+    {
+     "name": "Trade deficit",
+     "tier": "medium"
+    },
+    {
+     "name": "Quota",
+     "tier": "medium"
+    },
+    {
+     "name": "Mercosur",
+     "tier": "niche"
+    },
+    {
+     "name": "ASEAN Free Trade Area",
+     "tier": "niche"
+    },
+    {
+     "name": "CPTPP",
+     "tier": "niche"
+    },
+    {
+     "name": "Embargo",
+     "tier": "niche"
+    },
+    {
+     "name": "Subsidy",
+     "tier": "niche"
+    },
+    {
+     "name": "Comparative advantage",
+     "tier": "niche"
+    },
+    {
+     "name": "Absolute advantage",
+     "tier": "niche"
+    },
+    {
+     "name": "Protectionism",
+     "tier": "niche"
+    },
+    {
+     "name": "Trade surplus",
+     "tier": "niche"
+    },
+    {
+     "name": "Trade bloc",
+     "tier": "niche"
+    },
+    {
+     "name": "Most favored nation",
+     "tier": "niche"
+    },
+    {
+     "name": "Belt and Road Initiative",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ecumene",
+    "Toponym",
+    "Transhumance"
+   ]
+  },
+  {
+   "prompt": "Name a geographer or theorist studied in human geography.",
+   "topic": "Thinking Geographically",
+   "answers": [
+    {
+     "name": "Johann Heinrich von Thünen",
+     "tier": "broad",
+     "aliases": [
+      "von Thünen"
+     ]
+    },
+    {
+     "name": "Walter Christaller",
+     "tier": "broad",
+     "aliases": [
+      "Christaller"
+     ]
+    },
+    {
+     "name": "Thomas Malthus",
+     "tier": "broad",
+     "aliases": [
+      "Malthus"
+     ]
+    },
+    {
+     "name": "W.W. Rostow",
+     "tier": "broad",
+     "aliases": [
+      "Rostow"
+     ]
+    },
+    {
+     "name": "Ernest Burgess",
+     "tier": "medium",
+     "aliases": [
+      "Burgess"
+     ]
+    },
+    {
+     "name": "Homer Hoyt",
+     "tier": "medium",
+     "aliases": [
+      "Hoyt"
+     ]
+    },
+    {
+     "name": "Immanuel Wallerstein",
+     "tier": "medium",
+     "aliases": [
+      "Wallerstein"
+     ]
+    },
+    {
+     "name": "Alfred Weber",
+     "tier": "medium",
+     "aliases": [
+      "Weber"
+     ]
+    },
+    {
+     "name": "Carl Sauer",
+     "tier": "medium",
+     "aliases": [
+      "Sauer"
+     ]
+    },
+    {
+     "name": "Halford Mackinder",
+     "tier": "medium",
+     "aliases": [
+      "Mackinder"
+     ]
+    },
+    {
+     "name": "Ernst Ravenstein",
+     "tier": "niche",
+     "aliases": [
+      "Ravenstein"
+     ]
+    },
+    {
+     "name": "Ester Boserup",
+     "tier": "niche",
+     "aliases": [
+      "Boserup"
+     ]
+    },
+    {
+     "name": "Chauncy Harris",
+     "tier": "niche"
+    },
+    {
+     "name": "Edward Ullman",
+     "tier": "niche"
+    },
+    {
+     "name": "Nicholas Spykman",
+     "tier": "niche"
+    },
+    {
+     "name": "Friedrich Ratzel",
+     "tier": "niche"
+    },
+    {
+     "name": "George Zipf",
+     "tier": "niche"
+    },
+    {
+     "name": "Mark Jefferson",
+     "tier": "niche"
+    },
+    {
+     "name": "Wilbur Zelinsky",
+     "tier": "niche"
+    },
+    {
+     "name": "Yi-Fu Tuan",
+     "tier": "niche"
+    },
+    {
+     "name": "Doreen Massey",
+     "tier": "niche"
+    },
+    {
+     "name": "David Harvey",
+     "tier": "niche"
+    },
+    {
+     "name": "Ellsworth Huntington",
+     "tier": "niche"
+    },
+    {
+     "name": "Paul Vidal de la Blache",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Adam Smith",
+    "Karl Marx",
+    "John Locke"
+   ]
+  },
+  {
+   "prompt": "Name an example of cultural diffusion through globalization.",
+   "topic": "Culture",
+   "answers": [
+    {
+     "name": "McDonald's",
+     "tier": "broad"
+    },
+    {
+     "name": "K-pop",
+     "tier": "broad"
+    },
+    {
+     "name": "Hollywood movies",
+     "tier": "broad"
+    },
+    {
+     "name": "English language",
+     "tier": "broad"
+    },
+    {
+     "name": "Soccer",
+     "tier": "broad",
+     "aliases": [
+      "football"
+     ]
+    },
+    {
+     "name": "Coca-Cola",
+     "tier": "medium"
+    },
+    {
+     "name": "Starbucks",
+     "tier": "medium"
+    },
+    {
+     "name": "Anime",
+     "tier": "medium"
+    },
+    {
+     "name": "Hip-hop",
+     "tier": "medium"
+    },
+    {
+     "name": "Yoga",
+     "tier": "medium"
+    },
+    {
+     "name": "Social media",
+     "tier": "medium"
+    },
+    {
+     "name": "Bollywood",
+     "tier": "niche"
+    },
+    {
+     "name": "Sushi abroad",
+     "tier": "niche"
+    },
+    {
+     "name": "Halloween abroad",
+     "tier": "niche"
+    },
+    {
+     "name": "Telenovelas",
+     "tier": "niche"
+    },
+    {
+     "name": "Reggaeton",
+     "tier": "niche"
+    },
+    {
+     "name": "Afrobeats",
+     "tier": "niche"
+    },
+    {
+     "name": "Chinese New Year abroad",
+     "tier": "niche"
+    },
+    {
+     "name": "Pizza",
+     "tier": "niche"
+    },
+    {
+     "name": "Jeans",
+     "tier": "niche"
+    },
+    {
+     "name": "Disney",
+     "tier": "niche"
+    },
+    {
+     "name": "Tacos",
+     "tier": "niche"
+    },
+    {
+     "name": "Video games",
+     "tier": "niche"
+    },
+    {
+     "name": "Lingua franca",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Folk dance",
+    "Local dialect",
+    "Folk housing"
+   ]
+  },
+  {
+   "prompt": "Name a reason for a city's site or situation.",
+   "topic": "Cities",
+   "answers": [
+    {
+     "name": "River",
+     "tier": "broad"
+    },
+    {
+     "name": "Port",
+     "tier": "broad",
+     "aliases": [
+      "harbor"
+     ]
+    },
+    {
+     "name": "Trade route",
+     "tier": "broad"
+    },
+    {
+     "name": "Defense",
+     "tier": "broad"
+    },
+    {
+     "name": "Fresh water",
+     "tier": "broad"
+    },
+    {
+     "name": "Hilltop",
+     "tier": "medium"
+    },
+    {
+     "name": "Confluence of rivers",
+     "tier": "medium"
+    },
+    {
+     "name": "Natural resources",
+     "tier": "medium"
+    },
+    {
+     "name": "Crossroads",
+     "tier": "medium"
+    },
+    {
+     "name": "Fertile land",
+     "tier": "medium"
+    },
+    {
+     "name": "Coast",
+     "tier": "medium"
+    },
+    {
+     "name": "Break-of-bulk point",
+     "tier": "niche"
+    },
+    {
+     "name": "Fall line",
+     "tier": "niche"
+    },
+    {
+     "name": "Mountain pass",
+     "tier": "niche"
+    },
+    {
+     "name": "Oasis",
+     "tier": "niche"
+    },
+    {
+     "name": "Railroad junction",
+     "tier": "niche"
+    },
+    {
+     "name": "Island",
+     "tier": "niche"
+    },
+    {
+     "name": "Peninsula",
+     "tier": "niche"
+    },
+    {
+     "name": "Bay",
+     "tier": "niche"
+    },
+    {
+     "name": "Strait",
+     "tier": "niche"
+    },
+    {
+     "name": "Isthmus",
+     "tier": "niche"
+    },
+    {
+     "name": "Government decision",
+     "tier": "niche"
+    },
+    {
+     "name": "Colonial port",
+     "tier": "niche"
+    },
+    {
+     "name": "Head of navigation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ecumene",
+    "Long lot",
+    "Sequent occupance"
+   ]
+  }
+ ],
+ "decoys": [
+  "Photosynthesis",
+  "Derivative",
+  "Sonnet",
+  "Mitosis",
+  "Plate tectonics",
+  "Cumulonimbus",
+  "Igneous rock",
+  "Velocity",
+  "Covalent bond",
+  "Enzyme"
+ ]
+}

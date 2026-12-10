@@ -1,0 +1,6326 @@
+{
+ "id": "spanish-language",
+ "questions": [
+  {
+   "prompt": "Name a Spanish word for a family member.",
+   "topic": "Vocabulary: Family",
+   "answers": [
+    {
+     "name": "Madre",
+     "tier": "broad",
+     "aliases": [
+      "mamá"
+     ]
+    },
+    {
+     "name": "Padre",
+     "tier": "broad",
+     "aliases": [
+      "papá"
+     ]
+    },
+    {
+     "name": "Hermano",
+     "tier": "broad"
+    },
+    {
+     "name": "Hermana",
+     "tier": "broad"
+    },
+    {
+     "name": "Abuelo",
+     "tier": "broad"
+    },
+    {
+     "name": "Abuela",
+     "tier": "broad"
+    },
+    {
+     "name": "Hijo",
+     "tier": "medium"
+    },
+    {
+     "name": "Hija",
+     "tier": "medium"
+    },
+    {
+     "name": "Tío",
+     "tier": "medium"
+    },
+    {
+     "name": "Tía",
+     "tier": "medium"
+    },
+    {
+     "name": "Primo",
+     "tier": "medium"
+    },
+    {
+     "name": "Prima",
+     "tier": "medium"
+    },
+    {
+     "name": "Esposo",
+     "tier": "medium"
+    },
+    {
+     "name": "Esposa",
+     "tier": "medium"
+    },
+    {
+     "name": "Sobrino",
+     "tier": "niche"
+    },
+    {
+     "name": "Sobrina",
+     "tier": "niche"
+    },
+    {
+     "name": "Nieto",
+     "tier": "niche"
+    },
+    {
+     "name": "Nieta",
+     "tier": "niche"
+    },
+    {
+     "name": "Suegro",
+     "tier": "niche"
+    },
+    {
+     "name": "Suegra",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuñado",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuñada",
+     "tier": "niche"
+    },
+    {
+     "name": "Yerno",
+     "tier": "niche"
+    },
+    {
+     "name": "Nuera",
+     "tier": "niche"
+    },
+    {
+     "name": "Padrastro",
+     "tier": "niche"
+    },
+    {
+     "name": "Madrastra",
+     "tier": "niche"
+    },
+    {
+     "name": "Bisabuelo",
+     "tier": "niche"
+    },
+    {
+     "name": "Gemelo",
+     "tier": "niche"
+    },
+    {
+     "name": "Padrino",
+     "tier": "niche"
+    },
+    {
+     "name": "Madrina",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mère",
+    "Frère",
+    "Bruder"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a food or dish.",
+   "topic": "Vocabulary: Food",
+   "answers": [
+    {
+     "name": "Pan",
+     "tier": "broad"
+    },
+    {
+     "name": "Queso",
+     "tier": "broad"
+    },
+    {
+     "name": "Pollo",
+     "tier": "broad"
+    },
+    {
+     "name": "Arroz",
+     "tier": "broad"
+    },
+    {
+     "name": "Leche",
+     "tier": "broad"
+    },
+    {
+     "name": "Taco",
+     "tier": "broad"
+    },
+    {
+     "name": "Huevo",
+     "tier": "broad"
+    },
+    {
+     "name": "Manzana",
+     "tier": "medium"
+    },
+    {
+     "name": "Carne",
+     "tier": "medium"
+    },
+    {
+     "name": "Pescado",
+     "tier": "medium"
+    },
+    {
+     "name": "Frijoles",
+     "tier": "medium"
+    },
+    {
+     "name": "Ensalada",
+     "tier": "medium"
+    },
+    {
+     "name": "Sopa",
+     "tier": "medium"
+    },
+    {
+     "name": "Paella",
+     "tier": "medium"
+    },
+    {
+     "name": "Tortilla",
+     "tier": "medium"
+    },
+    {
+     "name": "Jamón",
+     "tier": "medium"
+    },
+    {
+     "name": "Empanada",
+     "tier": "niche"
+    },
+    {
+     "name": "Churros",
+     "tier": "niche"
+    },
+    {
+     "name": "Gazpacho",
+     "tier": "niche"
+    },
+    {
+     "name": "Tamales",
+     "tier": "niche"
+    },
+    {
+     "name": "Mole",
+     "tier": "niche"
+    },
+    {
+     "name": "Arepa",
+     "tier": "niche"
+    },
+    {
+     "name": "Ceviche",
+     "tier": "niche"
+    },
+    {
+     "name": "Pupusa",
+     "tier": "niche"
+    },
+    {
+     "name": "Flan",
+     "tier": "niche"
+    },
+    {
+     "name": "Chorizo",
+     "tier": "niche"
+    },
+    {
+     "name": "Mantequilla",
+     "tier": "niche"
+    },
+    {
+     "name": "Zanahoria",
+     "tier": "niche"
+    },
+    {
+     "name": "Cebolla",
+     "tier": "niche"
+    },
+    {
+     "name": "Fresa",
+     "tier": "niche"
+    },
+    {
+     "name": "Guisantes",
+     "tier": "niche"
+    },
+    {
+     "name": "Aguacate",
+     "tier": "niche"
+    },
+    {
+     "name": "Lechuga",
+     "tier": "niche"
+    },
+    {
+     "name": "Uvas",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pain",
+    "Fromage",
+    "Pomme"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish color word.",
+   "topic": "Vocabulary: Colors",
+   "answers": [
+    {
+     "name": "Rojo",
+     "tier": "broad"
+    },
+    {
+     "name": "Azul",
+     "tier": "broad"
+    },
+    {
+     "name": "Verde",
+     "tier": "broad"
+    },
+    {
+     "name": "Amarillo",
+     "tier": "broad"
+    },
+    {
+     "name": "Negro",
+     "tier": "broad"
+    },
+    {
+     "name": "Blanco",
+     "tier": "broad"
+    },
+    {
+     "name": "Morado",
+     "tier": "medium"
+    },
+    {
+     "name": "Rosado",
+     "tier": "medium",
+     "aliases": [
+      "rosa"
+     ]
+    },
+    {
+     "name": "Anaranjado",
+     "tier": "medium",
+     "aliases": [
+      "naranja"
+     ]
+    },
+    {
+     "name": "Gris",
+     "tier": "medium"
+    },
+    {
+     "name": "Marrón",
+     "tier": "medium",
+     "aliases": [
+      "café"
+     ]
+    },
+    {
+     "name": "Violeta",
+     "tier": "niche"
+    },
+    {
+     "name": "Dorado",
+     "tier": "niche"
+    },
+    {
+     "name": "Plateado",
+     "tier": "niche"
+    },
+    {
+     "name": "Celeste",
+     "tier": "niche"
+    },
+    {
+     "name": "Beige",
+     "tier": "niche"
+    },
+    {
+     "name": "Turquesa",
+     "tier": "niche"
+    },
+    {
+     "name": "Castaño",
+     "tier": "niche"
+    },
+    {
+     "name": "Granate",
+     "tier": "niche"
+    },
+    {
+     "name": "Azul marino",
+     "tier": "niche"
+    },
+    {
+     "name": "Pardo",
+     "tier": "niche"
+    },
+    {
+     "name": "Bermejo",
+     "tier": "niche"
+    },
+    {
+     "name": "Carmesí",
+     "tier": "niche"
+    },
+    {
+     "name": "Lila",
+     "tier": "niche"
+    },
+    {
+     "name": "Ocre",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rouge",
+    "Bleu",
+    "Vert"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a part of the body.",
+   "topic": "Vocabulary: Body",
+   "answers": [
+    {
+     "name": "Cabeza",
+     "tier": "broad"
+    },
+    {
+     "name": "Mano",
+     "tier": "broad"
+    },
+    {
+     "name": "Pie",
+     "tier": "broad"
+    },
+    {
+     "name": "Ojo",
+     "tier": "broad"
+    },
+    {
+     "name": "Boca",
+     "tier": "broad"
+    },
+    {
+     "name": "Brazo",
+     "tier": "broad"
+    },
+    {
+     "name": "Nariz",
+     "tier": "broad"
+    },
+    {
+     "name": "Pierna",
+     "tier": "medium"
+    },
+    {
+     "name": "Oreja",
+     "tier": "medium"
+    },
+    {
+     "name": "Dedo",
+     "tier": "medium"
+    },
+    {
+     "name": "Estómago",
+     "tier": "medium"
+    },
+    {
+     "name": "Espalda",
+     "tier": "medium"
+    },
+    {
+     "name": "Corazón",
+     "tier": "medium"
+    },
+    {
+     "name": "Pelo",
+     "tier": "medium",
+     "aliases": [
+      "cabello"
+     ]
+    },
+    {
+     "name": "Diente",
+     "tier": "medium"
+    },
+    {
+     "name": "Rodilla",
+     "tier": "niche"
+    },
+    {
+     "name": "Codo",
+     "tier": "niche"
+    },
+    {
+     "name": "Hombro",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuello",
+     "tier": "niche"
+    },
+    {
+     "name": "Garganta",
+     "tier": "niche"
+    },
+    {
+     "name": "Tobillo",
+     "tier": "niche"
+    },
+    {
+     "name": "Muñeca",
+     "tier": "niche"
+    },
+    {
+     "name": "Cadera",
+     "tier": "niche"
+    },
+    {
+     "name": "Ceja",
+     "tier": "niche"
+    },
+    {
+     "name": "Pestaña",
+     "tier": "niche"
+    },
+    {
+     "name": "Mejilla",
+     "tier": "niche"
+    },
+    {
+     "name": "Barbilla",
+     "tier": "niche"
+    },
+    {
+     "name": "Pulmón",
+     "tier": "niche"
+    },
+    {
+     "name": "Hígado",
+     "tier": "niche"
+    },
+    {
+     "name": "Uña",
+     "tier": "niche"
+    },
+    {
+     "name": "Frente",
+     "tier": "niche"
+    },
+    {
+     "name": "Labio",
+     "tier": "niche"
+    },
+    {
+     "name": "Lengua",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Tête",
+    "Main",
+    "Pied"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a place in a town or city.",
+   "topic": "Vocabulary: Places",
+   "answers": [
+    {
+     "name": "Escuela",
+     "tier": "broad"
+    },
+    {
+     "name": "Casa",
+     "tier": "broad"
+    },
+    {
+     "name": "Biblioteca",
+     "tier": "broad"
+    },
+    {
+     "name": "Restaurante",
+     "tier": "broad"
+    },
+    {
+     "name": "Parque",
+     "tier": "broad"
+    },
+    {
+     "name": "Hospital",
+     "tier": "broad"
+    },
+    {
+     "name": "Tienda",
+     "tier": "broad"
+    },
+    {
+     "name": "Iglesia",
+     "tier": "medium"
+    },
+    {
+     "name": "Banco",
+     "tier": "medium"
+    },
+    {
+     "name": "Mercado",
+     "tier": "medium"
+    },
+    {
+     "name": "Supermercado",
+     "tier": "medium"
+    },
+    {
+     "name": "Museo",
+     "tier": "medium"
+    },
+    {
+     "name": "Playa",
+     "tier": "medium"
+    },
+    {
+     "name": "Cine",
+     "tier": "medium"
+    },
+    {
+     "name": "Plaza",
+     "tier": "medium"
+    },
+    {
+     "name": "Aeropuerto",
+     "tier": "medium"
+    },
+    {
+     "name": "Ayuntamiento",
+     "tier": "niche"
+    },
+    {
+     "name": "Farmacia",
+     "tier": "niche"
+    },
+    {
+     "name": "Panadería",
+     "tier": "niche"
+    },
+    {
+     "name": "Carnicería",
+     "tier": "niche"
+    },
+    {
+     "name": "Correo",
+     "tier": "niche",
+     "aliases": [
+      "oficina de correos"
+     ]
+    },
+    {
+     "name": "Estación de tren",
+     "tier": "niche"
+    },
+    {
+     "name": "Comisaría",
+     "tier": "niche"
+    },
+    {
+     "name": "Gasolinera",
+     "tier": "niche"
+    },
+    {
+     "name": "Estadio",
+     "tier": "niche"
+    },
+    {
+     "name": "Librería",
+     "tier": "niche"
+    },
+    {
+     "name": "Zapatería",
+     "tier": "niche"
+    },
+    {
+     "name": "Peluquería",
+     "tier": "niche"
+    },
+    {
+     "name": "Gimnasio",
+     "tier": "niche"
+    },
+    {
+     "name": "Catedral",
+     "tier": "niche"
+    },
+    {
+     "name": "Hotel",
+     "tier": "niche"
+    },
+    {
+     "name": "Fábrica",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bibliothèque",
+    "Église",
+    "Gare"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for an animal.",
+   "topic": "Vocabulary: Animals",
+   "answers": [
+    {
+     "name": "Perro",
+     "tier": "broad"
+    },
+    {
+     "name": "Gato",
+     "tier": "broad"
+    },
+    {
+     "name": "Caballo",
+     "tier": "broad"
+    },
+    {
+     "name": "Pájaro",
+     "tier": "broad"
+    },
+    {
+     "name": "Pez",
+     "tier": "broad"
+    },
+    {
+     "name": "Vaca",
+     "tier": "broad"
+    },
+    {
+     "name": "Cerdo",
+     "tier": "medium"
+    },
+    {
+     "name": "Oveja",
+     "tier": "medium"
+    },
+    {
+     "name": "Ratón",
+     "tier": "medium"
+    },
+    {
+     "name": "Pato",
+     "tier": "medium"
+    },
+    {
+     "name": "Gallina",
+     "tier": "medium"
+    },
+    {
+     "name": "León",
+     "tier": "medium"
+    },
+    {
+     "name": "Tigre",
+     "tier": "medium"
+    },
+    {
+     "name": "Elefante",
+     "tier": "medium"
+    },
+    {
+     "name": "Mono",
+     "tier": "medium"
+    },
+    {
+     "name": "Oso",
+     "tier": "medium"
+    },
+    {
+     "name": "Conejo",
+     "tier": "niche"
+    },
+    {
+     "name": "Tortuga",
+     "tier": "niche"
+    },
+    {
+     "name": "Serpiente",
+     "tier": "niche",
+     "aliases": [
+      "culebra"
+     ]
+    },
+    {
+     "name": "Ballena",
+     "tier": "niche"
+    },
+    {
+     "name": "Delfín",
+     "tier": "niche"
+    },
+    {
+     "name": "Águila",
+     "tier": "niche"
+    },
+    {
+     "name": "Lobo",
+     "tier": "niche"
+    },
+    {
+     "name": "Zorro",
+     "tier": "niche"
+    },
+    {
+     "name": "Ardilla",
+     "tier": "niche"
+    },
+    {
+     "name": "Mariposa",
+     "tier": "niche"
+    },
+    {
+     "name": "Abeja",
+     "tier": "niche"
+    },
+    {
+     "name": "Hormiga",
+     "tier": "niche"
+    },
+    {
+     "name": "Jirafa",
+     "tier": "niche"
+    },
+    {
+     "name": "Cocodrilo",
+     "tier": "niche"
+    },
+    {
+     "name": "Cabra",
+     "tier": "niche"
+    },
+    {
+     "name": "Burro",
+     "tier": "niche"
+    },
+    {
+     "name": "Rana",
+     "tier": "niche"
+    },
+    {
+     "name": "Murciélago",
+     "tier": "niche"
+    },
+    {
+     "name": "Búho",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Chien",
+    "Chat",
+    "Cheval"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for an article of clothing.",
+   "topic": "Vocabulary: Clothing",
+   "answers": [
+    {
+     "name": "Camisa",
+     "tier": "broad"
+    },
+    {
+     "name": "Pantalones",
+     "tier": "broad"
+    },
+    {
+     "name": "Zapatos",
+     "tier": "broad"
+    },
+    {
+     "name": "Vestido",
+     "tier": "broad"
+    },
+    {
+     "name": "Sombrero",
+     "tier": "broad"
+    },
+    {
+     "name": "Falda",
+     "tier": "medium"
+    },
+    {
+     "name": "Chaqueta",
+     "tier": "medium"
+    },
+    {
+     "name": "Abrigo",
+     "tier": "medium"
+    },
+    {
+     "name": "Calcetines",
+     "tier": "medium"
+    },
+    {
+     "name": "Camiseta",
+     "tier": "medium"
+    },
+    {
+     "name": "Suéter",
+     "tier": "medium"
+    },
+    {
+     "name": "Gorra",
+     "tier": "medium"
+    },
+    {
+     "name": "Corbata",
+     "tier": "medium"
+    },
+    {
+     "name": "Bufanda",
+     "tier": "medium"
+    },
+    {
+     "name": "Guantes",
+     "tier": "niche"
+    },
+    {
+     "name": "Cinturón",
+     "tier": "niche"
+    },
+    {
+     "name": "Botas",
+     "tier": "niche"
+    },
+    {
+     "name": "Sandalias",
+     "tier": "niche"
+    },
+    {
+     "name": "Traje de baño",
+     "tier": "niche"
+    },
+    {
+     "name": "Pijama",
+     "tier": "niche"
+    },
+    {
+     "name": "Blusa",
+     "tier": "niche"
+    },
+    {
+     "name": "Chaleco",
+     "tier": "niche"
+    },
+    {
+     "name": "Impermeable",
+     "tier": "niche"
+    },
+    {
+     "name": "Pañuelo",
+     "tier": "niche"
+    },
+    {
+     "name": "Vaqueros",
+     "tier": "niche",
+     "aliases": [
+      "jeans"
+     ]
+    },
+    {
+     "name": "Sudadera",
+     "tier": "niche"
+    },
+    {
+     "name": "Medias",
+     "tier": "niche"
+    },
+    {
+     "name": "Traje",
+     "tier": "niche"
+    },
+    {
+     "name": "Zapatillas",
+     "tier": "niche"
+    },
+    {
+     "name": "Bolso",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Chemise",
+    "Chapeau",
+    "Chaussures"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a type of weather.",
+   "topic": "Vocabulary: Weather",
+   "answers": [
+    {
+     "name": "Sol",
+     "tier": "broad"
+    },
+    {
+     "name": "Lluvia",
+     "tier": "broad"
+    },
+    {
+     "name": "Nieve",
+     "tier": "broad"
+    },
+    {
+     "name": "Viento",
+     "tier": "broad"
+    },
+    {
+     "name": "Calor",
+     "tier": "broad"
+    },
+    {
+     "name": "Frío",
+     "tier": "broad"
+    },
+    {
+     "name": "Nublado",
+     "tier": "medium"
+    },
+    {
+     "name": "Tormenta",
+     "tier": "medium"
+    },
+    {
+     "name": "Niebla",
+     "tier": "medium"
+    },
+    {
+     "name": "Llover",
+     "tier": "medium"
+    },
+    {
+     "name": "Nevar",
+     "tier": "medium"
+    },
+    {
+     "name": "Hace buen tiempo",
+     "tier": "medium"
+    },
+    {
+     "name": "Relámpago",
+     "tier": "niche"
+    },
+    {
+     "name": "Trueno",
+     "tier": "niche"
+    },
+    {
+     "name": "Granizo",
+     "tier": "niche"
+    },
+    {
+     "name": "Huracán",
+     "tier": "niche"
+    },
+    {
+     "name": "Neblina",
+     "tier": "niche"
+    },
+    {
+     "name": "Llovizna",
+     "tier": "niche"
+    },
+    {
+     "name": "Despejado",
+     "tier": "niche"
+    },
+    {
+     "name": "Húmedo",
+     "tier": "niche"
+    },
+    {
+     "name": "Fresco",
+     "tier": "niche"
+    },
+    {
+     "name": "Hace mal tiempo",
+     "tier": "niche"
+    },
+    {
+     "name": "Arco iris",
+     "tier": "niche"
+    },
+    {
+     "name": "Ola de calor",
+     "tier": "niche"
+    },
+    {
+     "name": "Sequía",
+     "tier": "niche"
+    },
+    {
+     "name": "Tornado",
+     "tier": "niche"
+    },
+    {
+     "name": "Escarcha",
+     "tier": "niche"
+    },
+    {
+     "name": "Brisa",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pluie",
+    "Neige",
+    "Soleil"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for something in a classroom.",
+   "topic": "Vocabulary: School",
+   "answers": [
+    {
+     "name": "Libro",
+     "tier": "broad"
+    },
+    {
+     "name": "Lápiz",
+     "tier": "broad"
+    },
+    {
+     "name": "Mesa",
+     "tier": "broad"
+    },
+    {
+     "name": "Silla",
+     "tier": "broad"
+    },
+    {
+     "name": "Cuaderno",
+     "tier": "broad"
+    },
+    {
+     "name": "Pizarra",
+     "tier": "broad"
+    },
+    {
+     "name": "Bolígrafo",
+     "tier": "medium",
+     "aliases": [
+      "pluma"
+     ]
+    },
+    {
+     "name": "Mochila",
+     "tier": "medium"
+    },
+    {
+     "name": "Papel",
+     "tier": "medium"
+    },
+    {
+     "name": "Reloj",
+     "tier": "medium"
+    },
+    {
+     "name": "Computadora",
+     "tier": "medium",
+     "aliases": [
+      "ordenador"
+     ]
+    },
+    {
+     "name": "Borrador",
+     "tier": "medium"
+    },
+    {
+     "name": "Escritorio",
+     "tier": "medium"
+    },
+    {
+     "name": "Tiza",
+     "tier": "niche"
+    },
+    {
+     "name": "Regla",
+     "tier": "niche"
+    },
+    {
+     "name": "Tijeras",
+     "tier": "niche"
+    },
+    {
+     "name": "Calculadora",
+     "tier": "niche"
+    },
+    {
+     "name": "Diccionario",
+     "tier": "niche"
+    },
+    {
+     "name": "Carpeta",
+     "tier": "niche"
+    },
+    {
+     "name": "Sacapuntas",
+     "tier": "niche"
+    },
+    {
+     "name": "Pegamento",
+     "tier": "niche"
+    },
+    {
+     "name": "Grapadora",
+     "tier": "niche"
+    },
+    {
+     "name": "Marcador",
+     "tier": "niche"
+    },
+    {
+     "name": "Ventana",
+     "tier": "niche"
+    },
+    {
+     "name": "Puerta",
+     "tier": "niche"
+    },
+    {
+     "name": "Mapa",
+     "tier": "niche"
+    },
+    {
+     "name": "Bandera",
+     "tier": "niche"
+    },
+    {
+     "name": "Calendario",
+     "tier": "niche"
+    },
+    {
+     "name": "Basurero",
+     "tier": "niche"
+    },
+    {
+     "name": "Estante",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Crayon",
+    "Cahier",
+    "Livre"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a school subject.",
+   "topic": "Vocabulary: School",
+   "answers": [
+    {
+     "name": "Matemáticas",
+     "tier": "broad"
+    },
+    {
+     "name": "Ciencias",
+     "tier": "broad"
+    },
+    {
+     "name": "Historia",
+     "tier": "broad"
+    },
+    {
+     "name": "Inglés",
+     "tier": "broad"
+    },
+    {
+     "name": "Español",
+     "tier": "broad"
+    },
+    {
+     "name": "Arte",
+     "tier": "broad"
+    },
+    {
+     "name": "Música",
+     "tier": "medium"
+    },
+    {
+     "name": "Educación física",
+     "tier": "medium"
+    },
+    {
+     "name": "Biología",
+     "tier": "medium"
+    },
+    {
+     "name": "Química",
+     "tier": "medium"
+    },
+    {
+     "name": "Física",
+     "tier": "medium"
+    },
+    {
+     "name": "Geografía",
+     "tier": "medium"
+    },
+    {
+     "name": "Literatura",
+     "tier": "medium"
+    },
+    {
+     "name": "Álgebra",
+     "tier": "niche"
+    },
+    {
+     "name": "Geometría",
+     "tier": "niche"
+    },
+    {
+     "name": "Cálculo",
+     "tier": "niche"
+    },
+    {
+     "name": "Informática",
+     "tier": "niche"
+    },
+    {
+     "name": "Economía",
+     "tier": "niche"
+    },
+    {
+     "name": "Filosofía",
+     "tier": "niche"
+    },
+    {
+     "name": "Psicología",
+     "tier": "niche"
+    },
+    {
+     "name": "Francés",
+     "tier": "niche"
+    },
+    {
+     "name": "Alemán",
+     "tier": "niche"
+    },
+    {
+     "name": "Latín",
+     "tier": "niche"
+    },
+    {
+     "name": "Estudios sociales",
+     "tier": "niche"
+    },
+    {
+     "name": "Contabilidad",
+     "tier": "niche"
+    },
+    {
+     "name": "Dibujo",
+     "tier": "niche"
+    },
+    {
+     "name": "Teatro",
+     "tier": "niche"
+    },
+    {
+     "name": "Ciencias políticas",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mathématiques",
+    "Histoire",
+    "Géographie"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a job or profession.",
+   "topic": "Vocabulary: Professions",
+   "answers": [
+    {
+     "name": "Maestro",
+     "tier": "broad",
+     "aliases": [
+      "profesor"
+     ]
+    },
+    {
+     "name": "Médico",
+     "tier": "broad",
+     "aliases": [
+      "doctor"
+     ]
+    },
+    {
+     "name": "Policía",
+     "tier": "broad"
+    },
+    {
+     "name": "Bombero",
+     "tier": "broad"
+    },
+    {
+     "name": "Abogado",
+     "tier": "broad"
+    },
+    {
+     "name": "Enfermero",
+     "tier": "medium",
+     "aliases": [
+      "enfermera"
+     ]
+    },
+    {
+     "name": "Ingeniero",
+     "tier": "medium"
+    },
+    {
+     "name": "Cocinero",
+     "tier": "medium"
+    },
+    {
+     "name": "Camarero",
+     "tier": "medium",
+     "aliases": [
+      "mesero"
+     ]
+    },
+    {
+     "name": "Dentista",
+     "tier": "medium"
+    },
+    {
+     "name": "Cantante",
+     "tier": "medium"
+    },
+    {
+     "name": "Actor",
+     "tier": "medium"
+    },
+    {
+     "name": "Veterinario",
+     "tier": "medium"
+    },
+    {
+     "name": "Carpintero",
+     "tier": "niche"
+    },
+    {
+     "name": "Panadero",
+     "tier": "niche"
+    },
+    {
+     "name": "Carnicero",
+     "tier": "niche"
+    },
+    {
+     "name": "Fontanero",
+     "tier": "niche",
+     "aliases": [
+      "plomero"
+     ]
+    },
+    {
+     "name": "Peluquero",
+     "tier": "niche"
+    },
+    {
+     "name": "Periodista",
+     "tier": "niche"
+    },
+    {
+     "name": "Arquitecto",
+     "tier": "niche"
+    },
+    {
+     "name": "Contador",
+     "tier": "niche"
+    },
+    {
+     "name": "Cartero",
+     "tier": "niche"
+    },
+    {
+     "name": "Granjero",
+     "tier": "niche"
+    },
+    {
+     "name": "Piloto",
+     "tier": "niche"
+    },
+    {
+     "name": "Programador",
+     "tier": "niche"
+    },
+    {
+     "name": "Electricista",
+     "tier": "niche"
+    },
+    {
+     "name": "Mecánico",
+     "tier": "niche"
+    },
+    {
+     "name": "Juez",
+     "tier": "niche"
+    },
+    {
+     "name": "Científico",
+     "tier": "niche"
+    },
+    {
+     "name": "Traductor",
+     "tier": "niche"
+    },
+    {
+     "name": "Bibliotecario",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Boulanger",
+    "Médecin",
+    "Avocat"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a room or item in a house.",
+   "topic": "Vocabulary: Home",
+   "answers": [
+    {
+     "name": "Cocina",
+     "tier": "broad"
+    },
+    {
+     "name": "Baño",
+     "tier": "broad"
+    },
+    {
+     "name": "Dormitorio",
+     "tier": "broad",
+     "aliases": [
+      "habitación"
+     ]
+    },
+    {
+     "name": "Sala",
+     "tier": "broad"
+    },
+    {
+     "name": "Cama",
+     "tier": "broad"
+    },
+    {
+     "name": "Comedor",
+     "tier": "medium"
+    },
+    {
+     "name": "Garaje",
+     "tier": "medium"
+    },
+    {
+     "name": "Jardín",
+     "tier": "medium"
+    },
+    {
+     "name": "Sofá",
+     "tier": "medium"
+    },
+    {
+     "name": "Mesa",
+     "tier": "medium"
+    },
+    {
+     "name": "Lámpara",
+     "tier": "medium"
+    },
+    {
+     "name": "Refrigerador",
+     "tier": "medium",
+     "aliases": [
+      "nevera"
+     ]
+    },
+    {
+     "name": "Escalera",
+     "tier": "medium"
+    },
+    {
+     "name": "Sótano",
+     "tier": "niche"
+    },
+    {
+     "name": "Ático",
+     "tier": "niche"
+    },
+    {
+     "name": "Pasillo",
+     "tier": "niche"
+    },
+    {
+     "name": "Ducha",
+     "tier": "niche"
+    },
+    {
+     "name": "Bañera",
+     "tier": "niche"
+    },
+    {
+     "name": "Espejo",
+     "tier": "niche"
+    },
+    {
+     "name": "Almohada",
+     "tier": "niche"
+    },
+    {
+     "name": "Manta",
+     "tier": "niche"
+    },
+    {
+     "name": "Horno",
+     "tier": "niche"
+    },
+    {
+     "name": "Estufa",
+     "tier": "niche"
+    },
+    {
+     "name": "Lavaplatos",
+     "tier": "niche"
+    },
+    {
+     "name": "Armario",
+     "tier": "niche"
+    },
+    {
+     "name": "Cortinas",
+     "tier": "niche"
+    },
+    {
+     "name": "Alfombra",
+     "tier": "niche"
+    },
+    {
+     "name": "Estante",
+     "tier": "niche"
+    },
+    {
+     "name": "Microondas",
+     "tier": "niche"
+    },
+    {
+     "name": "Techo",
+     "tier": "niche"
+    },
+    {
+     "name": "Suelo",
+     "tier": "niche"
+    },
+    {
+     "name": "Chimenea",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cuisine",
+    "Chambre",
+    "Salle de bain"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish verb for a daily routine.",
+   "topic": "Vocabulary: Daily Routine",
+   "answers": [
+    {
+     "name": "Despertarse",
+     "tier": "broad"
+    },
+    {
+     "name": "Levantarse",
+     "tier": "broad"
+    },
+    {
+     "name": "Ducharse",
+     "tier": "broad"
+    },
+    {
+     "name": "Vestirse",
+     "tier": "broad"
+    },
+    {
+     "name": "Comer",
+     "tier": "broad"
+    },
+    {
+     "name": "Dormir",
+     "tier": "broad"
+    },
+    {
+     "name": "Lavarse",
+     "tier": "medium"
+    },
+    {
+     "name": "Cepillarse los dientes",
+     "tier": "medium"
+    },
+    {
+     "name": "Peinarse",
+     "tier": "medium"
+    },
+    {
+     "name": "Desayunar",
+     "tier": "medium"
+    },
+    {
+     "name": "Almorzar",
+     "tier": "medium"
+    },
+    {
+     "name": "Cenar",
+     "tier": "medium"
+    },
+    {
+     "name": "Acostarse",
+     "tier": "medium"
+    },
+    {
+     "name": "Afeitarse",
+     "tier": "niche"
+    },
+    {
+     "name": "Maquillarse",
+     "tier": "niche"
+    },
+    {
+     "name": "Bañarse",
+     "tier": "niche"
+    },
+    {
+     "name": "Ponerse",
+     "tier": "niche"
+    },
+    {
+     "name": "Quitarse",
+     "tier": "niche"
+    },
+    {
+     "name": "Secarse",
+     "tier": "niche"
+    },
+    {
+     "name": "Arreglarse",
+     "tier": "niche"
+    },
+    {
+     "name": "Prepararse",
+     "tier": "niche"
+    },
+    {
+     "name": "Relajarse",
+     "tier": "niche"
+    },
+    {
+     "name": "Dormirse",
+     "tier": "niche"
+    },
+    {
+     "name": "Sentarse",
+     "tier": "niche"
+    },
+    {
+     "name": "Irse",
+     "tier": "niche"
+    },
+    {
+     "name": "Estirarse",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Se réveiller",
+    "Manger",
+    "Dormir bien"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a sport or hobby.",
+   "topic": "Vocabulary: Leisure",
+   "answers": [
+    {
+     "name": "Fútbol",
+     "tier": "broad"
+    },
+    {
+     "name": "Béisbol",
+     "tier": "broad"
+    },
+    {
+     "name": "Baloncesto",
+     "tier": "broad",
+     "aliases": [
+      "básquetbol"
+     ]
+    },
+    {
+     "name": "Tenis",
+     "tier": "broad"
+    },
+    {
+     "name": "Nadar",
+     "tier": "broad"
+    },
+    {
+     "name": "Natación",
+     "tier": "medium"
+    },
+    {
+     "name": "Ciclismo",
+     "tier": "medium"
+    },
+    {
+     "name": "Leer",
+     "tier": "medium"
+    },
+    {
+     "name": "Bailar",
+     "tier": "medium"
+    },
+    {
+     "name": "Cantar",
+     "tier": "medium"
+    },
+    {
+     "name": "Pintar",
+     "tier": "medium"
+    },
+    {
+     "name": "Correr",
+     "tier": "medium"
+    },
+    {
+     "name": "Esquiar",
+     "tier": "medium"
+    },
+    {
+     "name": "Voleibol",
+     "tier": "niche"
+    },
+    {
+     "name": "Golf",
+     "tier": "niche"
+    },
+    {
+     "name": "Boxeo",
+     "tier": "niche"
+    },
+    {
+     "name": "Ajedrez",
+     "tier": "niche"
+    },
+    {
+     "name": "Senderismo",
+     "tier": "niche"
+    },
+    {
+     "name": "Patinar",
+     "tier": "niche"
+    },
+    {
+     "name": "Pescar",
+     "tier": "niche"
+    },
+    {
+     "name": "Acampar",
+     "tier": "niche"
+    },
+    {
+     "name": "Surf",
+     "tier": "niche"
+    },
+    {
+     "name": "Atletismo",
+     "tier": "niche"
+    },
+    {
+     "name": "Lucha libre",
+     "tier": "niche"
+    },
+    {
+     "name": "Coleccionar sellos",
+     "tier": "niche"
+    },
+    {
+     "name": "Tocar la guitarra",
+     "tier": "niche"
+    },
+    {
+     "name": "Jardinería",
+     "tier": "niche"
+    },
+    {
+     "name": "Fotografía",
+     "tier": "niche"
+    },
+    {
+     "name": "Cocinar",
+     "tier": "niche"
+    },
+    {
+     "name": "Montar a caballo",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lire",
+    "Nager",
+    "Danser"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish adjective that describes a person.",
+   "topic": "Vocabulary: Descriptions",
+   "answers": [
+    {
+     "name": "Alto",
+     "tier": "broad"
+    },
+    {
+     "name": "Bajo",
+     "tier": "broad"
+    },
+    {
+     "name": "Simpático",
+     "tier": "broad"
+    },
+    {
+     "name": "Inteligente",
+     "tier": "broad"
+    },
+    {
+     "name": "Bonito",
+     "tier": "broad"
+    },
+    {
+     "name": "Grande",
+     "tier": "broad"
+    },
+    {
+     "name": "Guapo",
+     "tier": "medium"
+    },
+    {
+     "name": "Feo",
+     "tier": "medium"
+    },
+    {
+     "name": "Gordo",
+     "tier": "medium"
+    },
+    {
+     "name": "Delgado",
+     "tier": "medium"
+    },
+    {
+     "name": "Joven",
+     "tier": "medium"
+    },
+    {
+     "name": "Viejo",
+     "tier": "medium"
+    },
+    {
+     "name": "Trabajador",
+     "tier": "medium"
+    },
+    {
+     "name": "Perezoso",
+     "tier": "medium"
+    },
+    {
+     "name": "Divertido",
+     "tier": "medium"
+    },
+    {
+     "name": "Antipático",
+     "tier": "medium"
+    },
+    {
+     "name": "Cariñoso",
+     "tier": "niche"
+    },
+    {
+     "name": "Tímido",
+     "tier": "niche"
+    },
+    {
+     "name": "Extrovertido",
+     "tier": "niche"
+    },
+    {
+     "name": "Gracioso",
+     "tier": "niche"
+    },
+    {
+     "name": "Aburrido",
+     "tier": "niche"
+    },
+    {
+     "name": "Generoso",
+     "tier": "niche"
+    },
+    {
+     "name": "Egoísta",
+     "tier": "niche"
+    },
+    {
+     "name": "Honesto",
+     "tier": "niche"
+    },
+    {
+     "name": "Paciente",
+     "tier": "niche"
+    },
+    {
+     "name": "Impaciente",
+     "tier": "niche"
+    },
+    {
+     "name": "Responsable",
+     "tier": "niche"
+    },
+    {
+     "name": "Travieso",
+     "tier": "niche"
+    },
+    {
+     "name": "Valiente",
+     "tier": "niche"
+    },
+    {
+     "name": "Orgulloso",
+     "tier": "niche"
+    },
+    {
+     "name": "Amable",
+     "tier": "niche"
+    },
+    {
+     "name": "Serio",
+     "tier": "niche"
+    },
+    {
+     "name": "Testarudo",
+     "tier": "niche"
+    },
+    {
+     "name": "Atrevido",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Grand",
+    "Petit",
+    "Gentil"
+   ]
+  },
+  {
+   "prompt": "Name a common Spanish greeting or courtesy phrase.",
+   "topic": "Vocabulary: Greetings",
+   "answers": [
+    {
+     "name": "Hola",
+     "tier": "broad"
+    },
+    {
+     "name": "Adiós",
+     "tier": "broad"
+    },
+    {
+     "name": "Gracias",
+     "tier": "broad"
+    },
+    {
+     "name": "Por favor",
+     "tier": "broad"
+    },
+    {
+     "name": "Buenos días",
+     "tier": "broad"
+    },
+    {
+     "name": "Buenas tardes",
+     "tier": "medium"
+    },
+    {
+     "name": "Buenas noches",
+     "tier": "medium"
+    },
+    {
+     "name": "De nada",
+     "tier": "medium"
+    },
+    {
+     "name": "Hasta luego",
+     "tier": "medium"
+    },
+    {
+     "name": "Lo siento",
+     "tier": "medium"
+    },
+    {
+     "name": "Perdón",
+     "tier": "medium"
+    },
+    {
+     "name": "¿Qué tal?",
+     "tier": "medium"
+    },
+    {
+     "name": "Mucho gusto",
+     "tier": "niche"
+    },
+    {
+     "name": "Encantado",
+     "tier": "niche"
+    },
+    {
+     "name": "Hasta mañana",
+     "tier": "niche"
+    },
+    {
+     "name": "Hasta pronto",
+     "tier": "niche"
+    },
+    {
+     "name": "Con permiso",
+     "tier": "niche"
+    },
+    {
+     "name": "Disculpe",
+     "tier": "niche"
+    },
+    {
+     "name": "¿Cómo estás?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿Cómo está usted?",
+     "tier": "niche"
+    },
+    {
+     "name": "Igualmente",
+     "tier": "niche"
+    },
+    {
+     "name": "Bienvenido",
+     "tier": "niche"
+    },
+    {
+     "name": "Chao",
+     "tier": "niche"
+    },
+    {
+     "name": "Nos vemos",
+     "tier": "niche"
+    },
+    {
+     "name": "Que te vaya bien",
+     "tier": "niche"
+    },
+    {
+     "name": "Salud",
+     "tier": "niche"
+    },
+    {
+     "name": "Buen provecho",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bonjour",
+    "Merci",
+    "Au revoir"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a means of transportation.",
+   "topic": "Vocabulary: Travel",
+   "answers": [
+    {
+     "name": "Coche",
+     "tier": "broad",
+     "aliases": [
+      "carro"
+     ]
+    },
+    {
+     "name": "Autobús",
+     "tier": "broad"
+    },
+    {
+     "name": "Tren",
+     "tier": "broad"
+    },
+    {
+     "name": "Avión",
+     "tier": "broad"
+    },
+    {
+     "name": "Bicicleta",
+     "tier": "broad"
+    },
+    {
+     "name": "Barco",
+     "tier": "medium"
+    },
+    {
+     "name": "Metro",
+     "tier": "medium"
+    },
+    {
+     "name": "Taxi",
+     "tier": "medium"
+    },
+    {
+     "name": "Moto",
+     "tier": "medium",
+     "aliases": [
+      "motocicleta"
+     ]
+    },
+    {
+     "name": "Camión",
+     "tier": "medium"
+    },
+    {
+     "name": "Tranvía",
+     "tier": "niche"
+    },
+    {
+     "name": "Helicóptero",
+     "tier": "niche"
+    },
+    {
+     "name": "Velero",
+     "tier": "niche"
+    },
+    {
+     "name": "Ferry",
+     "tier": "niche"
+    },
+    {
+     "name": "Patineta",
+     "tier": "niche"
+    },
+    {
+     "name": "Monopatín",
+     "tier": "niche"
+    },
+    {
+     "name": "Furgoneta",
+     "tier": "niche"
+    },
+    {
+     "name": "Ambulancia",
+     "tier": "niche"
+    },
+    {
+     "name": "Cohete",
+     "tier": "niche"
+    },
+    {
+     "name": "Crucero",
+     "tier": "niche"
+    },
+    {
+     "name": "Canoa",
+     "tier": "niche"
+    },
+    {
+     "name": "Teleférico",
+     "tier": "niche"
+    },
+    {
+     "name": "Camioneta",
+     "tier": "niche"
+    },
+    {
+     "name": "Avioneta",
+     "tier": "niche"
+    },
+    {
+     "name": "Lancha",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Voiture",
+    "Voilier",
+    "Vélo"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word related to travel or the airport.",
+   "topic": "Vocabulary: Travel",
+   "answers": [
+    {
+     "name": "Pasaporte",
+     "tier": "broad"
+    },
+    {
+     "name": "Maleta",
+     "tier": "broad"
+    },
+    {
+     "name": "Boleto",
+     "tier": "broad",
+     "aliases": [
+      "billete"
+     ]
+    },
+    {
+     "name": "Hotel",
+     "tier": "broad"
+    },
+    {
+     "name": "Vacaciones",
+     "tier": "broad"
+    },
+    {
+     "name": "Aeropuerto",
+     "tier": "medium"
+    },
+    {
+     "name": "Equipaje",
+     "tier": "medium"
+    },
+    {
+     "name": "Vuelo",
+     "tier": "medium"
+    },
+    {
+     "name": "Aduana",
+     "tier": "medium"
+    },
+    {
+     "name": "Reserva",
+     "tier": "medium"
+    },
+    {
+     "name": "Mapa",
+     "tier": "medium"
+    },
+    {
+     "name": "Turista",
+     "tier": "medium"
+    },
+    {
+     "name": "Tarjeta de embarque",
+     "tier": "niche"
+    },
+    {
+     "name": "Puerta de embarque",
+     "tier": "niche"
+    },
+    {
+     "name": "Asiento de ventanilla",
+     "tier": "niche"
+    },
+    {
+     "name": "Asiento de pasillo",
+     "tier": "niche"
+    },
+    {
+     "name": "Facturar",
+     "tier": "niche"
+    },
+    {
+     "name": "Aterrizar",
+     "tier": "niche"
+    },
+    {
+     "name": "Despegar",
+     "tier": "niche"
+    },
+    {
+     "name": "Azafata",
+     "tier": "niche"
+    },
+    {
+     "name": "Piloto",
+     "tier": "niche"
+    },
+    {
+     "name": "Retraso",
+     "tier": "niche"
+    },
+    {
+     "name": "Llegada",
+     "tier": "niche"
+    },
+    {
+     "name": "Salida",
+     "tier": "niche"
+    },
+    {
+     "name": "Habitación doble",
+     "tier": "niche"
+    },
+    {
+     "name": "Recepción",
+     "tier": "niche"
+    },
+    {
+     "name": "Mochilero",
+     "tier": "niche"
+    },
+    {
+     "name": "Albergue juvenil",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Valise",
+    "Billet d'avion",
+    "Voyage"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish number word.",
+   "topic": "Vocabulary: Numbers",
+   "answers": [
+    {
+     "name": "Uno",
+     "tier": "broad"
+    },
+    {
+     "name": "Dos",
+     "tier": "broad"
+    },
+    {
+     "name": "Tres",
+     "tier": "broad"
+    },
+    {
+     "name": "Cuatro",
+     "tier": "broad"
+    },
+    {
+     "name": "Cinco",
+     "tier": "broad"
+    },
+    {
+     "name": "Diez",
+     "tier": "broad"
+    },
+    {
+     "name": "Seis",
+     "tier": "medium"
+    },
+    {
+     "name": "Siete",
+     "tier": "medium"
+    },
+    {
+     "name": "Ocho",
+     "tier": "medium"
+    },
+    {
+     "name": "Nueve",
+     "tier": "medium"
+    },
+    {
+     "name": "Once",
+     "tier": "medium"
+    },
+    {
+     "name": "Doce",
+     "tier": "medium"
+    },
+    {
+     "name": "Veinte",
+     "tier": "medium"
+    },
+    {
+     "name": "Cien",
+     "tier": "medium"
+    },
+    {
+     "name": "Trece",
+     "tier": "niche"
+    },
+    {
+     "name": "Catorce",
+     "tier": "niche"
+    },
+    {
+     "name": "Quince",
+     "tier": "niche"
+    },
+    {
+     "name": "Dieciséis",
+     "tier": "niche"
+    },
+    {
+     "name": "Diecisiete",
+     "tier": "niche"
+    },
+    {
+     "name": "Dieciocho",
+     "tier": "niche"
+    },
+    {
+     "name": "Diecinueve",
+     "tier": "niche"
+    },
+    {
+     "name": "Treinta",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuarenta",
+     "tier": "niche"
+    },
+    {
+     "name": "Cincuenta",
+     "tier": "niche"
+    },
+    {
+     "name": "Sesenta",
+     "tier": "niche"
+    },
+    {
+     "name": "Setenta",
+     "tier": "niche"
+    },
+    {
+     "name": "Ochenta",
+     "tier": "niche"
+    },
+    {
+     "name": "Noventa",
+     "tier": "niche"
+    },
+    {
+     "name": "Quinientos",
+     "tier": "niche"
+    },
+    {
+     "name": "Mil",
+     "tier": "niche"
+    },
+    {
+     "name": "Millón",
+     "tier": "niche"
+    },
+    {
+     "name": "Setecientos",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Un",
+    "Deux",
+    "Trois"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a day of the week or a month.",
+   "topic": "Vocabulary: Calendar",
+   "answers": [
+    {
+     "name": "Lunes",
+     "tier": "broad"
+    },
+    {
+     "name": "Viernes",
+     "tier": "broad"
+    },
+    {
+     "name": "Sábado",
+     "tier": "broad"
+    },
+    {
+     "name": "Domingo",
+     "tier": "broad"
+    },
+    {
+     "name": "Enero",
+     "tier": "broad"
+    },
+    {
+     "name": "Martes",
+     "tier": "medium"
+    },
+    {
+     "name": "Miércoles",
+     "tier": "medium"
+    },
+    {
+     "name": "Jueves",
+     "tier": "medium"
+    },
+    {
+     "name": "Febrero",
+     "tier": "medium"
+    },
+    {
+     "name": "Marzo",
+     "tier": "medium"
+    },
+    {
+     "name": "Abril",
+     "tier": "medium"
+    },
+    {
+     "name": "Mayo",
+     "tier": "medium"
+    },
+    {
+     "name": "Diciembre",
+     "tier": "medium"
+    },
+    {
+     "name": "Junio",
+     "tier": "niche"
+    },
+    {
+     "name": "Julio",
+     "tier": "niche"
+    },
+    {
+     "name": "Agosto",
+     "tier": "niche"
+    },
+    {
+     "name": "Septiembre",
+     "tier": "niche",
+     "aliases": [
+      "setiembre"
+     ]
+    },
+    {
+     "name": "Octubre",
+     "tier": "niche"
+    },
+    {
+     "name": "Noviembre",
+     "tier": "niche"
+    },
+    {
+     "name": "Fin de semana",
+     "tier": "niche"
+    },
+    {
+     "name": "Mañana",
+     "tier": "niche"
+    },
+    {
+     "name": "Ayer",
+     "tier": "niche"
+    },
+    {
+     "name": "Hoy",
+     "tier": "niche"
+    },
+    {
+     "name": "Pasado mañana",
+     "tier": "niche"
+    },
+    {
+     "name": "Anteayer",
+     "tier": "niche"
+    },
+    {
+     "name": "Quincena",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lundi",
+    "Mardi",
+    "Janvier"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish subject pronoun.",
+   "topic": "Grammar: Pronouns",
+   "answers": [
+    {
+     "name": "Yo",
+     "tier": "broad"
+    },
+    {
+     "name": "Tú",
+     "tier": "broad"
+    },
+    {
+     "name": "Él",
+     "tier": "broad"
+    },
+    {
+     "name": "Ella",
+     "tier": "broad"
+    },
+    {
+     "name": "Nosotros",
+     "tier": "broad"
+    },
+    {
+     "name": "Usted",
+     "tier": "medium"
+    },
+    {
+     "name": "Ustedes",
+     "tier": "medium"
+    },
+    {
+     "name": "Ellos",
+     "tier": "medium"
+    },
+    {
+     "name": "Ellas",
+     "tier": "medium"
+    },
+    {
+     "name": "Nosotras",
+     "tier": "medium"
+    },
+    {
+     "name": "Vosotros",
+     "tier": "niche"
+    },
+    {
+     "name": "Vosotras",
+     "tier": "niche"
+    },
+    {
+     "name": "Vos",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Je",
+    "Nous",
+    "Vous"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish object or reflexive pronoun.",
+   "topic": "Grammar: Pronouns",
+   "answers": [
+    {
+     "name": "Me",
+     "tier": "broad"
+    },
+    {
+     "name": "Te",
+     "tier": "broad"
+    },
+    {
+     "name": "Lo",
+     "tier": "broad"
+    },
+    {
+     "name": "La",
+     "tier": "broad"
+    },
+    {
+     "name": "Le",
+     "tier": "broad"
+    },
+    {
+     "name": "Se",
+     "tier": "broad"
+    },
+    {
+     "name": "Nos",
+     "tier": "medium"
+    },
+    {
+     "name": "Los",
+     "tier": "medium"
+    },
+    {
+     "name": "Las",
+     "tier": "medium"
+    },
+    {
+     "name": "Les",
+     "tier": "medium"
+    },
+    {
+     "name": "Os",
+     "tier": "medium"
+    },
+    {
+     "name": "Mí",
+     "tier": "niche"
+    },
+    {
+     "name": "Ti",
+     "tier": "niche"
+    },
+    {
+     "name": "Conmigo",
+     "tier": "niche"
+    },
+    {
+     "name": "Contigo",
+     "tier": "niche"
+    },
+    {
+     "name": "Consigo",
+     "tier": "niche"
+    },
+    {
+     "name": "Sí mismo",
+     "tier": "niche"
+    },
+    {
+     "name": "Se lo",
+     "tier": "niche"
+    },
+    {
+     "name": "Se la",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Moi",
+    "Toi",
+    "Leur"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish verb tense or mood.",
+   "topic": "Grammar: Tenses",
+   "answers": [
+    {
+     "name": "Presente",
+     "tier": "broad"
+    },
+    {
+     "name": "Pretérito",
+     "tier": "broad"
+    },
+    {
+     "name": "Imperfecto",
+     "tier": "broad"
+    },
+    {
+     "name": "Futuro",
+     "tier": "broad"
+    },
+    {
+     "name": "Condicional",
+     "tier": "medium"
+    },
+    {
+     "name": "Subjuntivo",
+     "tier": "medium"
+    },
+    {
+     "name": "Imperativo",
+     "tier": "medium"
+    },
+    {
+     "name": "Presente perfecto",
+     "tier": "medium"
+    },
+    {
+     "name": "Pluscuamperfecto",
+     "tier": "medium"
+    },
+    {
+     "name": "Progresivo",
+     "tier": "medium"
+    },
+    {
+     "name": "Futuro perfecto",
+     "tier": "niche"
+    },
+    {
+     "name": "Condicional perfecto",
+     "tier": "niche"
+    },
+    {
+     "name": "Imperfecto de subjuntivo",
+     "tier": "niche"
+    },
+    {
+     "name": "Pluscuamperfecto de subjuntivo",
+     "tier": "niche"
+    },
+    {
+     "name": "Presente de subjuntivo",
+     "tier": "niche"
+    },
+    {
+     "name": "Pretérito anterior",
+     "tier": "niche"
+    },
+    {
+     "name": "Indicativo",
+     "tier": "niche"
+    },
+    {
+     "name": "Infinitivo",
+     "tier": "niche"
+    },
+    {
+     "name": "Gerundio",
+     "tier": "niche"
+    },
+    {
+     "name": "Participio",
+     "tier": "niche"
+    },
+    {
+     "name": "Futuro próximo",
+     "tier": "niche"
+    },
+    {
+     "name": "Mandato informal",
+     "tier": "niche"
+    },
+    {
+     "name": "Mandato formal",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Passé composé",
+    "Imparfait",
+    "Plus-que-parfait"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish irregular verb.",
+   "topic": "Grammar: Verbs",
+   "answers": [
+    {
+     "name": "Ser",
+     "tier": "broad"
+    },
+    {
+     "name": "Estar",
+     "tier": "broad"
+    },
+    {
+     "name": "Ir",
+     "tier": "broad"
+    },
+    {
+     "name": "Tener",
+     "tier": "broad"
+    },
+    {
+     "name": "Hacer",
+     "tier": "broad"
+    },
+    {
+     "name": "Poder",
+     "tier": "medium"
+    },
+    {
+     "name": "Querer",
+     "tier": "medium"
+    },
+    {
+     "name": "Decir",
+     "tier": "medium"
+    },
+    {
+     "name": "Venir",
+     "tier": "medium"
+    },
+    {
+     "name": "Saber",
+     "tier": "medium"
+    },
+    {
+     "name": "Poner",
+     "tier": "medium"
+    },
+    {
+     "name": "Salir",
+     "tier": "medium"
+    },
+    {
+     "name": "Ver",
+     "tier": "medium"
+    },
+    {
+     "name": "Dar",
+     "tier": "medium"
+    },
+    {
+     "name": "Conocer",
+     "tier": "niche"
+    },
+    {
+     "name": "Traer",
+     "tier": "niche"
+    },
+    {
+     "name": "Oír",
+     "tier": "niche"
+    },
+    {
+     "name": "Caber",
+     "tier": "niche"
+    },
+    {
+     "name": "Valer",
+     "tier": "niche"
+    },
+    {
+     "name": "Andar",
+     "tier": "niche"
+    },
+    {
+     "name": "Conducir",
+     "tier": "niche"
+    },
+    {
+     "name": "Traducir",
+     "tier": "niche"
+    },
+    {
+     "name": "Producir",
+     "tier": "niche"
+    },
+    {
+     "name": "Caer",
+     "tier": "niche"
+    },
+    {
+     "name": "Haber",
+     "tier": "niche"
+    },
+    {
+     "name": "Seguir",
+     "tier": "niche"
+    },
+    {
+     "name": "Pedir",
+     "tier": "niche"
+    },
+    {
+     "name": "Dormir",
+     "tier": "niche"
+    },
+    {
+     "name": "Morir",
+     "tier": "niche"
+    },
+    {
+     "name": "Jugar",
+     "tier": "niche"
+    },
+    {
+     "name": "Huir",
+     "tier": "niche"
+    },
+    {
+     "name": "Construir",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Être",
+    "Avoir",
+    "Aller"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish stem-changing verb.",
+   "topic": "Grammar: Verbs",
+   "answers": [
+    {
+     "name": "Querer",
+     "tier": "broad"
+    },
+    {
+     "name": "Poder",
+     "tier": "broad"
+    },
+    {
+     "name": "Dormir",
+     "tier": "broad"
+    },
+    {
+     "name": "Jugar",
+     "tier": "broad"
+    },
+    {
+     "name": "Pedir",
+     "tier": "broad"
+    },
+    {
+     "name": "Pensar",
+     "tier": "medium"
+    },
+    {
+     "name": "Empezar",
+     "tier": "medium"
+    },
+    {
+     "name": "Volver",
+     "tier": "medium"
+    },
+    {
+     "name": "Entender",
+     "tier": "medium"
+    },
+    {
+     "name": "Preferir",
+     "tier": "medium"
+    },
+    {
+     "name": "Servir",
+     "tier": "medium"
+    },
+    {
+     "name": "Repetir",
+     "tier": "medium"
+    },
+    {
+     "name": "Almorzar",
+     "tier": "medium"
+    },
+    {
+     "name": "Cerrar",
+     "tier": "medium"
+    },
+    {
+     "name": "Comenzar",
+     "tier": "niche"
+    },
+    {
+     "name": "Despertar",
+     "tier": "niche"
+    },
+    {
+     "name": "Encontrar",
+     "tier": "niche"
+    },
+    {
+     "name": "Contar",
+     "tier": "niche"
+    },
+    {
+     "name": "Costar",
+     "tier": "niche"
+    },
+    {
+     "name": "Mostrar",
+     "tier": "niche"
+    },
+    {
+     "name": "Recordar",
+     "tier": "niche"
+    },
+    {
+     "name": "Soñar",
+     "tier": "niche"
+    },
+    {
+     "name": "Llover",
+     "tier": "niche"
+    },
+    {
+     "name": "Nevar",
+     "tier": "niche"
+    },
+    {
+     "name": "Morir",
+     "tier": "niche"
+    },
+    {
+     "name": "Mentir",
+     "tier": "niche"
+    },
+    {
+     "name": "Sentir",
+     "tier": "niche"
+    },
+    {
+     "name": "Vestir",
+     "tier": "niche"
+    },
+    {
+     "name": "Seguir",
+     "tier": "niche"
+    },
+    {
+     "name": "Elegir",
+     "tier": "niche"
+    },
+    {
+     "name": "Perder",
+     "tier": "niche"
+    },
+    {
+     "name": "Devolver",
+     "tier": "niche"
+    },
+    {
+     "name": "Probar",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hablar",
+    "Comer",
+    "Vivir"
+   ]
+  },
+  {
+   "prompt": "Name a regular -ar verb in Spanish.",
+   "topic": "Grammar: Verbs",
+   "answers": [
+    {
+     "name": "Hablar",
+     "tier": "broad"
+    },
+    {
+     "name": "Estudiar",
+     "tier": "broad"
+    },
+    {
+     "name": "Trabajar",
+     "tier": "broad"
+    },
+    {
+     "name": "Bailar",
+     "tier": "broad"
+    },
+    {
+     "name": "Cantar",
+     "tier": "broad"
+    },
+    {
+     "name": "Caminar",
+     "tier": "broad"
+    },
+    {
+     "name": "Escuchar",
+     "tier": "medium"
+    },
+    {
+     "name": "Mirar",
+     "tier": "medium"
+    },
+    {
+     "name": "Nadar",
+     "tier": "medium"
+    },
+    {
+     "name": "Comprar",
+     "tier": "medium"
+    },
+    {
+     "name": "Tomar",
+     "tier": "medium"
+    },
+    {
+     "name": "Llamar",
+     "tier": "medium"
+    },
+    {
+     "name": "Cocinar",
+     "tier": "medium"
+    },
+    {
+     "name": "Limpiar",
+     "tier": "medium"
+    },
+    {
+     "name": "Viajar",
+     "tier": "medium"
+    },
+    {
+     "name": "Ayudar",
+     "tier": "medium"
+    },
+    {
+     "name": "Enseñar",
+     "tier": "niche"
+    },
+    {
+     "name": "Necesitar",
+     "tier": "niche"
+    },
+    {
+     "name": "Desear",
+     "tier": "niche"
+    },
+    {
+     "name": "Ganar",
+     "tier": "niche"
+    },
+    {
+     "name": "Lavar",
+     "tier": "niche"
+    },
+    {
+     "name": "Llegar",
+     "tier": "niche"
+    },
+    {
+     "name": "Llevar",
+     "tier": "niche"
+    },
+    {
+     "name": "Preguntar",
+     "tier": "niche"
+    },
+    {
+     "name": "Terminar",
+     "tier": "niche"
+    },
+    {
+     "name": "Usar",
+     "tier": "niche"
+    },
+    {
+     "name": "Visitar",
+     "tier": "niche"
+    },
+    {
+     "name": "Esperar",
+     "tier": "niche"
+    },
+    {
+     "name": "Descansar",
+     "tier": "niche"
+    },
+    {
+     "name": "Dibujar",
+     "tier": "niche"
+    },
+    {
+     "name": "Manejar",
+     "tier": "niche"
+    },
+    {
+     "name": "Montar",
+     "tier": "niche"
+    },
+    {
+     "name": "Sacar",
+     "tier": "niche"
+    },
+    {
+     "name": "Practicar",
+     "tier": "niche"
+    },
+    {
+     "name": "Regresar",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Comer",
+    "Vivir",
+    "Beber"
+   ]
+  },
+  {
+   "prompt": "Name a regular -er or -ir verb in Spanish.",
+   "topic": "Grammar: Verbs",
+   "answers": [
+    {
+     "name": "Comer",
+     "tier": "broad"
+    },
+    {
+     "name": "Beber",
+     "tier": "broad"
+    },
+    {
+     "name": "Vivir",
+     "tier": "broad"
+    },
+    {
+     "name": "Escribir",
+     "tier": "broad"
+    },
+    {
+     "name": "Leer",
+     "tier": "broad"
+    },
+    {
+     "name": "Aprender",
+     "tier": "medium"
+    },
+    {
+     "name": "Correr",
+     "tier": "medium"
+    },
+    {
+     "name": "Comprender",
+     "tier": "medium"
+    },
+    {
+     "name": "Abrir",
+     "tier": "medium"
+    },
+    {
+     "name": "Recibir",
+     "tier": "medium"
+    },
+    {
+     "name": "Vender",
+     "tier": "medium"
+    },
+    {
+     "name": "Asistir",
+     "tier": "medium"
+    },
+    {
+     "name": "Decidir",
+     "tier": "medium"
+    },
+    {
+     "name": "Deber",
+     "tier": "niche"
+    },
+    {
+     "name": "Creer",
+     "tier": "niche"
+    },
+    {
+     "name": "Romper",
+     "tier": "niche"
+    },
+    {
+     "name": "Temer",
+     "tier": "niche"
+    },
+    {
+     "name": "Meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Barrer",
+     "tier": "niche"
+    },
+    {
+     "name": "Toser",
+     "tier": "niche"
+    },
+    {
+     "name": "Cubrir",
+     "tier": "niche"
+    },
+    {
+     "name": "Describir",
+     "tier": "niche"
+    },
+    {
+     "name": "Discutir",
+     "tier": "niche"
+    },
+    {
+     "name": "Subir",
+     "tier": "niche"
+    },
+    {
+     "name": "Compartir",
+     "tier": "niche"
+    },
+    {
+     "name": "Permitir",
+     "tier": "niche"
+    },
+    {
+     "name": "Sufrir",
+     "tier": "niche"
+    },
+    {
+     "name": "Insistir",
+     "tier": "niche"
+    },
+    {
+     "name": "Existir",
+     "tier": "niche"
+    },
+    {
+     "name": "Unir",
+     "tier": "niche"
+    },
+    {
+     "name": "Partir",
+     "tier": "niche"
+    },
+    {
+     "name": "Responder",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hablar",
+    "Cantar",
+    "Bailar"
+   ]
+  },
+  {
+   "prompt": "Name a word that often triggers the Spanish subjunctive.",
+   "topic": "Grammar: Subjunctive",
+   "answers": [
+    {
+     "name": "Quiero que",
+     "tier": "broad"
+    },
+    {
+     "name": "Espero que",
+     "tier": "broad"
+    },
+    {
+     "name": "Ojalá",
+     "tier": "broad"
+    },
+    {
+     "name": "Es importante que",
+     "tier": "broad"
+    },
+    {
+     "name": "Para que",
+     "tier": "medium"
+    },
+    {
+     "name": "Antes de que",
+     "tier": "medium"
+    },
+    {
+     "name": "Dudo que",
+     "tier": "medium"
+    },
+    {
+     "name": "Es necesario que",
+     "tier": "medium"
+    },
+    {
+     "name": "Me alegra que",
+     "tier": "medium"
+    },
+    {
+     "name": "Ojalá que",
+     "tier": "medium"
+    },
+    {
+     "name": "Recomiendo que",
+     "tier": "medium"
+    },
+    {
+     "name": "A menos que",
+     "tier": "niche"
+    },
+    {
+     "name": "Con tal de que",
+     "tier": "niche"
+    },
+    {
+     "name": "Sin que",
+     "tier": "niche"
+    },
+    {
+     "name": "En caso de que",
+     "tier": "niche"
+    },
+    {
+     "name": "Es posible que",
+     "tier": "niche"
+    },
+    {
+     "name": "No creo que",
+     "tier": "niche"
+    },
+    {
+     "name": "Temo que",
+     "tier": "niche"
+    },
+    {
+     "name": "Sugiero que",
+     "tier": "niche"
+    },
+    {
+     "name": "Insisto en que",
+     "tier": "niche"
+    },
+    {
+     "name": "Prefiero que",
+     "tier": "niche"
+    },
+    {
+     "name": "Es triste que",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuando",
+     "tier": "niche"
+    },
+    {
+     "name": "Aunque",
+     "tier": "niche"
+    },
+    {
+     "name": "Tal vez",
+     "tier": "niche"
+    },
+    {
+     "name": "Quizás",
+     "tier": "niche"
+    },
+    {
+     "name": "Es una lástima que",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Creo que",
+    "Es cierto que",
+    "Porque"
+   ]
+  },
+  {
+   "prompt": "Name a use of \"ser\" in Spanish.",
+   "topic": "Grammar: Ser vs. Estar",
+   "answers": [
+    {
+     "name": "Description",
+     "tier": "broad"
+    },
+    {
+     "name": "Origin",
+     "tier": "broad"
+    },
+    {
+     "name": "Time",
+     "tier": "broad"
+    },
+    {
+     "name": "Date",
+     "tier": "broad"
+    },
+    {
+     "name": "Profession",
+     "tier": "broad",
+     "aliases": [
+      "occupation"
+     ]
+    },
+    {
+     "name": "Characteristics",
+     "tier": "medium"
+    },
+    {
+     "name": "Nationality",
+     "tier": "medium"
+    },
+    {
+     "name": "Relationship",
+     "tier": "medium"
+    },
+    {
+     "name": "Possession",
+     "tier": "medium"
+    },
+    {
+     "name": "Material",
+     "tier": "medium"
+    },
+    {
+     "name": "Identity",
+     "tier": "medium"
+    },
+    {
+     "name": "Events take place",
+     "tier": "niche",
+     "aliases": [
+      "location of events"
+     ]
+    },
+    {
+     "name": "Personality traits",
+     "tier": "niche"
+    },
+    {
+     "name": "Religion",
+     "tier": "niche"
+    },
+    {
+     "name": "Political affiliation",
+     "tier": "niche"
+    },
+    {
+     "name": "Passive voice",
+     "tier": "niche"
+    },
+    {
+     "name": "Telling price total",
+     "tier": "niche"
+    },
+    {
+     "name": "DOCTOR acronym",
+     "tier": "niche"
+    },
+    {
+     "name": "Physical description",
+     "tier": "niche"
+    },
+    {
+     "name": "Inherent qualities",
+     "tier": "niche"
+    },
+    {
+     "name": "Expressions like es necesario",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Location of objects",
+    "Emotions",
+    "Progressive tenses"
+   ]
+  },
+  {
+   "prompt": "Name a use of \"estar\" in Spanish.",
+   "topic": "Grammar: Ser vs. Estar",
+   "answers": [
+    {
+     "name": "Location",
+     "tier": "broad"
+    },
+    {
+     "name": "Emotions",
+     "tier": "broad",
+     "aliases": [
+      "feelings"
+     ]
+    },
+    {
+     "name": "Health",
+     "tier": "broad"
+    },
+    {
+     "name": "Conditions",
+     "tier": "broad"
+    },
+    {
+     "name": "Progressive tenses",
+     "tier": "medium",
+     "aliases": [
+      "present progressive"
+     ]
+    },
+    {
+     "name": "Temporary states",
+     "tier": "medium"
+    },
+    {
+     "name": "Current condition",
+     "tier": "medium"
+    },
+    {
+     "name": "PLACE acronym",
+     "tier": "medium"
+    },
+    {
+     "name": "Results of an action",
+     "tier": "medium"
+    },
+    {
+     "name": "Estar muerto",
+     "tier": "niche"
+    },
+    {
+     "name": "Estar de acuerdo",
+     "tier": "niche"
+    },
+    {
+     "name": "Estar de vacaciones",
+     "tier": "niche"
+    },
+    {
+     "name": "Estar a dieta",
+     "tier": "niche"
+    },
+    {
+     "name": "Estar de pie",
+     "tier": "niche"
+    },
+    {
+     "name": "Estar listo",
+     "tier": "niche"
+    },
+    {
+     "name": "Estar bien",
+     "tier": "niche"
+    },
+    {
+     "name": "Estar embarazada",
+     "tier": "niche"
+    },
+    {
+     "name": "Opinions about taste",
+     "tier": "niche"
+    },
+    {
+     "name": "Estar para",
+     "tier": "niche"
+    },
+    {
+     "name": "Location of people",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Origin",
+    "Nationality",
+    "Profession"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish preposition or prepositional phrase.",
+   "topic": "Grammar: Prepositions",
+   "answers": [
+    {
+     "name": "En",
+     "tier": "broad"
+    },
+    {
+     "name": "De",
+     "tier": "broad"
+    },
+    {
+     "name": "Con",
+     "tier": "broad"
+    },
+    {
+     "name": "Por",
+     "tier": "broad"
+    },
+    {
+     "name": "Para",
+     "tier": "broad"
+    },
+    {
+     "name": "A",
+     "tier": "broad"
+    },
+    {
+     "name": "Sin",
+     "tier": "medium"
+    },
+    {
+     "name": "Sobre",
+     "tier": "medium"
+    },
+    {
+     "name": "Entre",
+     "tier": "medium"
+    },
+    {
+     "name": "Hasta",
+     "tier": "medium"
+    },
+    {
+     "name": "Desde",
+     "tier": "medium"
+    },
+    {
+     "name": "Hacia",
+     "tier": "medium"
+    },
+    {
+     "name": "Debajo de",
+     "tier": "medium"
+    },
+    {
+     "name": "Encima de",
+     "tier": "medium"
+    },
+    {
+     "name": "Cerca de",
+     "tier": "medium"
+    },
+    {
+     "name": "Lejos de",
+     "tier": "medium"
+    },
+    {
+     "name": "Ante",
+     "tier": "niche"
+    },
+    {
+     "name": "Bajo",
+     "tier": "niche"
+    },
+    {
+     "name": "Contra",
+     "tier": "niche"
+    },
+    {
+     "name": "Durante",
+     "tier": "niche"
+    },
+    {
+     "name": "Mediante",
+     "tier": "niche"
+    },
+    {
+     "name": "Según",
+     "tier": "niche"
+    },
+    {
+     "name": "Tras",
+     "tier": "niche"
+    },
+    {
+     "name": "Al lado de",
+     "tier": "niche"
+    },
+    {
+     "name": "Delante de",
+     "tier": "niche"
+    },
+    {
+     "name": "Detrás de",
+     "tier": "niche"
+    },
+    {
+     "name": "Dentro de",
+     "tier": "niche"
+    },
+    {
+     "name": "Fuera de",
+     "tier": "niche"
+    },
+    {
+     "name": "Enfrente de",
+     "tier": "niche"
+    },
+    {
+     "name": "A través de",
+     "tier": "niche"
+    },
+    {
+     "name": "Alrededor de",
+     "tier": "niche"
+    },
+    {
+     "name": "Junto a",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Dans",
+    "Avec",
+    "Chez"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish question word.",
+   "topic": "Grammar: Questions",
+   "answers": [
+    {
+     "name": "¿Qué?",
+     "tier": "broad"
+    },
+    {
+     "name": "¿Quién?",
+     "tier": "broad"
+    },
+    {
+     "name": "¿Dónde?",
+     "tier": "broad"
+    },
+    {
+     "name": "¿Cuándo?",
+     "tier": "broad"
+    },
+    {
+     "name": "¿Por qué?",
+     "tier": "broad"
+    },
+    {
+     "name": "¿Cómo?",
+     "tier": "broad"
+    },
+    {
+     "name": "¿Cuál?",
+     "tier": "medium"
+    },
+    {
+     "name": "¿Cuánto?",
+     "tier": "medium"
+    },
+    {
+     "name": "¿Cuántos?",
+     "tier": "medium"
+    },
+    {
+     "name": "¿Adónde?",
+     "tier": "medium"
+    },
+    {
+     "name": "¿De dónde?",
+     "tier": "medium"
+    },
+    {
+     "name": "¿Quiénes?",
+     "tier": "medium"
+    },
+    {
+     "name": "¿Cuáles?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿Cuánta?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿Cuántas?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿Para qué?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿De quién?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿Para quién?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿Con quién?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿Desde cuándo?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿Hasta cuándo?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿Qué tal?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿A qué hora?",
+     "tier": "niche"
+    },
+    {
+     "name": "¿Por dónde?",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pourquoi",
+    "Quand",
+    "Comment"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish expression using \"tener\".",
+   "topic": "Grammar: Idioms",
+   "answers": [
+    {
+     "name": "Tener hambre",
+     "tier": "broad"
+    },
+    {
+     "name": "Tener sed",
+     "tier": "broad"
+    },
+    {
+     "name": "Tener frío",
+     "tier": "broad"
+    },
+    {
+     "name": "Tener calor",
+     "tier": "broad"
+    },
+    {
+     "name": "Tener años",
+     "tier": "broad"
+    },
+    {
+     "name": "Tener sueño",
+     "tier": "medium"
+    },
+    {
+     "name": "Tener miedo",
+     "tier": "medium"
+    },
+    {
+     "name": "Tener prisa",
+     "tier": "medium"
+    },
+    {
+     "name": "Tener razón",
+     "tier": "medium"
+    },
+    {
+     "name": "Tener suerte",
+     "tier": "medium"
+    },
+    {
+     "name": "Tener que",
+     "tier": "medium"
+    },
+    {
+     "name": "Tener ganas de",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener cuidado",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener éxito",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener vergüenza",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener celos",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener la culpa",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener lugar",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener en cuenta",
+     "tier": "niche"
+    },
+    {
+     "name": "No tener razón",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener dolor de cabeza",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener fiebre",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener paciencia",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener confianza",
+     "tier": "niche"
+    },
+    {
+     "name": "Tener ojo",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Avoir faim",
+    "Avoir soif",
+    "Avoir peur"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish-speaking country.",
+   "topic": "Culture: Geography",
+   "answers": [
+    {
+     "name": "Mexico",
+     "tier": "broad",
+     "aliases": [
+      "México"
+     ]
+    },
+    {
+     "name": "Spain",
+     "tier": "broad",
+     "aliases": [
+      "España"
+     ]
+    },
+    {
+     "name": "Argentina",
+     "tier": "broad"
+    },
+    {
+     "name": "Colombia",
+     "tier": "broad"
+    },
+    {
+     "name": "Peru",
+     "tier": "broad",
+     "aliases": [
+      "Perú"
+     ]
+    },
+    {
+     "name": "Cuba",
+     "tier": "broad"
+    },
+    {
+     "name": "Chile",
+     "tier": "medium"
+    },
+    {
+     "name": "Venezuela",
+     "tier": "medium"
+    },
+    {
+     "name": "Ecuador",
+     "tier": "medium"
+    },
+    {
+     "name": "Bolivia",
+     "tier": "medium"
+    },
+    {
+     "name": "Guatemala",
+     "tier": "medium"
+    },
+    {
+     "name": "Puerto Rico",
+     "tier": "medium"
+    },
+    {
+     "name": "Dominican Republic",
+     "tier": "medium",
+     "aliases": [
+      "República Dominicana"
+     ]
+    },
+    {
+     "name": "Honduras",
+     "tier": "niche"
+    },
+    {
+     "name": "El Salvador",
+     "tier": "niche"
+    },
+    {
+     "name": "Nicaragua",
+     "tier": "niche"
+    },
+    {
+     "name": "Costa Rica",
+     "tier": "niche"
+    },
+    {
+     "name": "Panama",
+     "tier": "niche",
+     "aliases": [
+      "Panamá"
+     ]
+    },
+    {
+     "name": "Paraguay",
+     "tier": "niche"
+    },
+    {
+     "name": "Uruguay",
+     "tier": "niche"
+    },
+    {
+     "name": "Equatorial Guinea",
+     "tier": "niche",
+     "aliases": [
+      "Guinea Ecuatorial"
+     ]
+    }
+   ],
+   "decoys": [
+    "Brazil",
+    "Portugal",
+    "Haiti"
+   ]
+  },
+  {
+   "prompt": "Name a capital city of a Spanish-speaking country.",
+   "topic": "Culture: Geography",
+   "answers": [
+    {
+     "name": "Madrid",
+     "tier": "broad"
+    },
+    {
+     "name": "Mexico City",
+     "tier": "broad",
+     "aliases": [
+      "Ciudad de México"
+     ]
+    },
+    {
+     "name": "Buenos Aires",
+     "tier": "broad"
+    },
+    {
+     "name": "Havana",
+     "tier": "broad",
+     "aliases": [
+      "La Habana"
+     ]
+    },
+    {
+     "name": "Lima",
+     "tier": "broad"
+    },
+    {
+     "name": "Bogotá",
+     "tier": "medium"
+    },
+    {
+     "name": "Santiago",
+     "tier": "medium"
+    },
+    {
+     "name": "Caracas",
+     "tier": "medium"
+    },
+    {
+     "name": "Quito",
+     "tier": "medium"
+    },
+    {
+     "name": "San Juan",
+     "tier": "medium"
+    },
+    {
+     "name": "Santo Domingo",
+     "tier": "medium"
+    },
+    {
+     "name": "Montevideo",
+     "tier": "medium"
+    },
+    {
+     "name": "La Paz",
+     "tier": "niche"
+    },
+    {
+     "name": "Sucre",
+     "tier": "niche"
+    },
+    {
+     "name": "Asunción",
+     "tier": "niche"
+    },
+    {
+     "name": "Guatemala City",
+     "tier": "niche",
+     "aliases": [
+      "Ciudad de Guatemala"
+     ]
+    },
+    {
+     "name": "San Salvador",
+     "tier": "niche"
+    },
+    {
+     "name": "Tegucigalpa",
+     "tier": "niche"
+    },
+    {
+     "name": "Managua",
+     "tier": "niche"
+    },
+    {
+     "name": "San José",
+     "tier": "niche"
+    },
+    {
+     "name": "Panama City",
+     "tier": "niche",
+     "aliases": [
+      "Ciudad de Panamá"
+     ]
+    },
+    {
+     "name": "Malabo",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lisbon",
+    "Brasília",
+    "Port-au-Prince"
+   ]
+  },
+  {
+   "prompt": "Name a Hispanic holiday, festival or celebration.",
+   "topic": "Culture: Traditions",
+   "answers": [
+    {
+     "name": "Día de los Muertos",
+     "tier": "broad",
+     "aliases": [
+      "Day of the Dead"
+     ]
+    },
+    {
+     "name": "Cinco de Mayo",
+     "tier": "broad"
+    },
+    {
+     "name": "Navidad",
+     "tier": "broad"
+    },
+    {
+     "name": "Quinceañera",
+     "tier": "broad"
+    },
+    {
+     "name": "Semana Santa",
+     "tier": "medium"
+    },
+    {
+     "name": "La Tomatina",
+     "tier": "medium"
+    },
+    {
+     "name": "San Fermín",
+     "tier": "medium",
+     "aliases": [
+      "Running of the Bulls"
+     ]
+    },
+    {
+     "name": "Carnaval",
+     "tier": "medium"
+    },
+    {
+     "name": "Las Posadas",
+     "tier": "medium"
+    },
+    {
+     "name": "Día de los Reyes Magos",
+     "tier": "medium",
+     "aliases": [
+      "Three Kings Day"
+     ]
+    },
+    {
+     "name": "Las Fallas",
+     "tier": "niche"
+    },
+    {
+     "name": "Inti Raymi",
+     "tier": "niche"
+    },
+    {
+     "name": "Feria de Abril",
+     "tier": "niche"
+    },
+    {
+     "name": "Día de la Independencia",
+     "tier": "niche"
+    },
+    {
+     "name": "Día de la Hispanidad",
+     "tier": "niche"
+    },
+    {
+     "name": "Nochebuena",
+     "tier": "niche"
+    },
+    {
+     "name": "Guelaguetza",
+     "tier": "niche"
+    },
+    {
+     "name": "Día de San Juan",
+     "tier": "niche"
+    },
+    {
+     "name": "Grito de Dolores",
+     "tier": "niche"
+    },
+    {
+     "name": "Día de la Raza",
+     "tier": "niche"
+    },
+    {
+     "name": "Fiesta de la Candelaria",
+     "tier": "niche"
+    },
+    {
+     "name": "Festival de la Vendimia",
+     "tier": "niche"
+    },
+    {
+     "name": "Corpus Christi",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bastille Day",
+    "Thanksgiving",
+    "Oktoberfest"
+   ]
+  },
+  {
+   "prompt": "Name a famous Hispanic artist, writer or musician.",
+   "topic": "Culture: Arts",
+   "answers": [
+    {
+     "name": "Frida Kahlo",
+     "tier": "broad"
+    },
+    {
+     "name": "Pablo Picasso",
+     "tier": "broad",
+     "aliases": [
+      "Picasso"
+     ]
+    },
+    {
+     "name": "Diego Rivera",
+     "tier": "broad"
+    },
+    {
+     "name": "Salvador Dalí",
+     "tier": "broad",
+     "aliases": [
+      "Dalí"
+     ]
+    },
+    {
+     "name": "Shakira",
+     "tier": "broad"
+    },
+    {
+     "name": "Gabriel García Márquez",
+     "tier": "medium",
+     "aliases": [
+      "García Márquez"
+     ]
+    },
+    {
+     "name": "Miguel de Cervantes",
+     "tier": "medium",
+     "aliases": [
+      "Cervantes"
+     ]
+    },
+    {
+     "name": "Pablo Neruda",
+     "tier": "medium",
+     "aliases": [
+      "Neruda"
+     ]
+    },
+    {
+     "name": "Francisco Goya",
+     "tier": "medium",
+     "aliases": [
+      "Goya"
+     ]
+    },
+    {
+     "name": "Diego Velázquez",
+     "tier": "medium",
+     "aliases": [
+      "Velázquez"
+     ]
+    },
+    {
+     "name": "Selena",
+     "tier": "medium"
+    },
+    {
+     "name": "Jorge Luis Borges",
+     "tier": "niche",
+     "aliases": [
+      "Borges"
+     ]
+    },
+    {
+     "name": "Isabel Allende",
+     "tier": "niche"
+    },
+    {
+     "name": "Octavio Paz",
+     "tier": "niche"
+    },
+    {
+     "name": "Federico García Lorca",
+     "tier": "niche",
+     "aliases": [
+      "Lorca"
+     ]
+    },
+    {
+     "name": "Gabriela Mistral",
+     "tier": "niche"
+    },
+    {
+     "name": "Joan Miró",
+     "tier": "niche",
+     "aliases": [
+      "Miró"
+     ]
+    },
+    {
+     "name": "El Greco",
+     "tier": "niche"
+    },
+    {
+     "name": "Antoni Gaudí",
+     "tier": "niche",
+     "aliases": [
+      "Gaudí"
+     ]
+    },
+    {
+     "name": "Julio Cortázar",
+     "tier": "niche",
+     "aliases": [
+      "Cortázar"
+     ]
+    },
+    {
+     "name": "Mario Vargas Llosa",
+     "tier": "niche"
+    },
+    {
+     "name": "Celia Cruz",
+     "tier": "niche"
+    },
+    {
+     "name": "Fernando Botero",
+     "tier": "niche",
+     "aliases": [
+      "Botero"
+     ]
+    },
+    {
+     "name": "Juan Rulfo",
+     "tier": "niche"
+    },
+    {
+     "name": "Laura Esquivel",
+     "tier": "niche"
+    },
+    {
+     "name": "Sandra Cisneros",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Claude Monet",
+    "Victor Hugo",
+    "Edith Piaf"
+   ]
+  },
+  {
+   "prompt": "Name a traditional Hispanic music or dance style.",
+   "topic": "Culture: Arts",
+   "answers": [
+    {
+     "name": "Salsa",
+     "tier": "broad"
+    },
+    {
+     "name": "Tango",
+     "tier": "broad"
+    },
+    {
+     "name": "Flamenco",
+     "tier": "broad"
+    },
+    {
+     "name": "Mariachi",
+     "tier": "broad"
+    },
+    {
+     "name": "Reggaeton",
+     "tier": "broad"
+    },
+    {
+     "name": "Merengue",
+     "tier": "medium"
+    },
+    {
+     "name": "Cumbia",
+     "tier": "medium"
+    },
+    {
+     "name": "Bachata",
+     "tier": "medium"
+    },
+    {
+     "name": "Mambo",
+     "tier": "medium"
+    },
+    {
+     "name": "Cha-cha-chá",
+     "tier": "medium"
+    },
+    {
+     "name": "Rumba",
+     "tier": "medium"
+    },
+    {
+     "name": "Bolero",
+     "tier": "medium"
+    },
+    {
+     "name": "Son jarocho",
+     "tier": "niche"
+    },
+    {
+     "name": "Ranchera",
+     "tier": "niche"
+    },
+    {
+     "name": "Norteño",
+     "tier": "niche"
+    },
+    {
+     "name": "Tejano",
+     "tier": "niche"
+    },
+    {
+     "name": "Bomba",
+     "tier": "niche"
+    },
+    {
+     "name": "Plena",
+     "tier": "niche"
+    },
+    {
+     "name": "Joropo",
+     "tier": "niche"
+    },
+    {
+     "name": "Vallenato",
+     "tier": "niche"
+    },
+    {
+     "name": "Sevillanas",
+     "tier": "niche"
+    },
+    {
+     "name": "Jota",
+     "tier": "niche"
+    },
+    {
+     "name": "Paso doble",
+     "tier": "niche"
+    },
+    {
+     "name": "Huapango",
+     "tier": "niche"
+    },
+    {
+     "name": "Banda",
+     "tier": "niche"
+    },
+    {
+     "name": "Corrido",
+     "tier": "niche"
+    },
+    {
+     "name": "Zapateado",
+     "tier": "niche"
+    },
+    {
+     "name": "Danzón",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Polka",
+    "Waltz",
+    "Ballet"
+   ]
+  },
+  {
+   "prompt": "Name a famous landmark or site in the Spanish-speaking world.",
+   "topic": "Culture: Geography",
+   "answers": [
+    {
+     "name": "Machu Picchu",
+     "tier": "broad"
+    },
+    {
+     "name": "Chichén Itzá",
+     "tier": "broad"
+    },
+    {
+     "name": "Sagrada Familia",
+     "tier": "broad"
+    },
+    {
+     "name": "Alhambra",
+     "tier": "broad"
+    },
+    {
+     "name": "Teotihuacán",
+     "tier": "medium"
+    },
+    {
+     "name": "Prado Museum",
+     "tier": "medium",
+     "aliases": [
+      "Museo del Prado"
+     ]
+    },
+    {
+     "name": "Angel Falls",
+     "tier": "medium",
+     "aliases": [
+      "Salto Ángel"
+     ]
+    },
+    {
+     "name": "Galápagos Islands",
+     "tier": "medium"
+    },
+    {
+     "name": "Easter Island",
+     "tier": "medium",
+     "aliases": [
+      "Isla de Pascua"
+     ]
+    },
+    {
+     "name": "Panama Canal",
+     "tier": "medium"
+    },
+    {
+     "name": "Park Güell",
+     "tier": "niche"
+    },
+    {
+     "name": "Plaza Mayor",
+     "tier": "niche"
+    },
+    {
+     "name": "Iguazú Falls",
+     "tier": "niche"
+    },
+    {
+     "name": "Atacama Desert",
+     "tier": "niche"
+    },
+    {
+     "name": "Patagonia",
+     "tier": "niche"
+    },
+    {
+     "name": "Tikal",
+     "tier": "niche"
+    },
+    {
+     "name": "Lake Titicaca",
+     "tier": "niche"
+    },
+    {
+     "name": "Salar de Uyuni",
+     "tier": "niche"
+    },
+    {
+     "name": "Torres del Paine",
+     "tier": "niche"
+    },
+    {
+     "name": "El Escorial",
+     "tier": "niche"
+    },
+    {
+     "name": "Mezquita of Córdoba",
+     "tier": "niche"
+    },
+    {
+     "name": "Palenque",
+     "tier": "niche"
+    },
+    {
+     "name": "Zócalo",
+     "tier": "niche"
+    },
+    {
+     "name": "El Morro",
+     "tier": "niche"
+    },
+    {
+     "name": "Perito Moreno Glacier",
+     "tier": "niche"
+    },
+    {
+     "name": "Guggenheim Bilbao",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Eiffel Tower",
+    "Louvre",
+    "Colosseum"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for an emotion or feeling.",
+   "topic": "Vocabulary: Emotions",
+   "answers": [
+    {
+     "name": "Feliz",
+     "tier": "broad"
+    },
+    {
+     "name": "Triste",
+     "tier": "broad"
+    },
+    {
+     "name": "Enojado",
+     "tier": "broad"
+    },
+    {
+     "name": "Cansado",
+     "tier": "broad"
+    },
+    {
+     "name": "Contento",
+     "tier": "broad"
+    },
+    {
+     "name": "Nervioso",
+     "tier": "medium"
+    },
+    {
+     "name": "Preocupado",
+     "tier": "medium"
+    },
+    {
+     "name": "Aburrido",
+     "tier": "medium"
+    },
+    {
+     "name": "Emocionado",
+     "tier": "medium"
+    },
+    {
+     "name": "Tranquilo",
+     "tier": "medium"
+    },
+    {
+     "name": "Celoso",
+     "tier": "medium"
+    },
+    {
+     "name": "Enfermo",
+     "tier": "medium"
+    },
+    {
+     "name": "Avergonzado",
+     "tier": "niche"
+    },
+    {
+     "name": "Asustado",
+     "tier": "niche"
+    },
+    {
+     "name": "Orgulloso",
+     "tier": "niche"
+    },
+    {
+     "name": "Sorprendido",
+     "tier": "niche"
+    },
+    {
+     "name": "Confundido",
+     "tier": "niche"
+    },
+    {
+     "name": "Deprimido",
+     "tier": "niche"
+    },
+    {
+     "name": "Frustrado",
+     "tier": "niche"
+    },
+    {
+     "name": "Agradecido",
+     "tier": "niche"
+    },
+    {
+     "name": "Decepcionado",
+     "tier": "niche"
+    },
+    {
+     "name": "Ansioso",
+     "tier": "niche"
+    },
+    {
+     "name": "Alegre",
+     "tier": "niche"
+    },
+    {
+     "name": "Furioso",
+     "tier": "niche"
+    },
+    {
+     "name": "Harto",
+     "tier": "niche"
+    },
+    {
+     "name": "Satisfecho",
+     "tier": "niche"
+    },
+    {
+     "name": "Ilusionado",
+     "tier": "niche"
+    },
+    {
+     "name": "Asombrado",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Heureux",
+    "Fatigué",
+    "Malheureux"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word about technology or media.",
+   "topic": "Vocabulary: Technology",
+   "answers": [
+    {
+     "name": "Teléfono",
+     "tier": "broad",
+     "aliases": [
+      "celular"
+     ]
+    },
+    {
+     "name": "Computadora",
+     "tier": "broad"
+    },
+    {
+     "name": "Internet",
+     "tier": "broad"
+    },
+    {
+     "name": "Televisión",
+     "tier": "broad"
+    },
+    {
+     "name": "Correo electrónico",
+     "tier": "broad"
+    },
+    {
+     "name": "Pantalla",
+     "tier": "medium"
+    },
+    {
+     "name": "Teclado",
+     "tier": "medium"
+    },
+    {
+     "name": "Ratón",
+     "tier": "medium"
+    },
+    {
+     "name": "Contraseña",
+     "tier": "medium"
+    },
+    {
+     "name": "Aplicación",
+     "tier": "medium"
+    },
+    {
+     "name": "Red social",
+     "tier": "medium"
+    },
+    {
+     "name": "Mensaje de texto",
+     "tier": "medium"
+    },
+    {
+     "name": "Impresora",
+     "tier": "niche"
+    },
+    {
+     "name": "Cargador",
+     "tier": "niche"
+    },
+    {
+     "name": "Archivo",
+     "tier": "niche"
+    },
+    {
+     "name": "Descargar",
+     "tier": "niche"
+    },
+    {
+     "name": "Subir",
+     "tier": "niche"
+    },
+    {
+     "name": "Guardar",
+     "tier": "niche"
+    },
+    {
+     "name": "Navegador",
+     "tier": "niche"
+    },
+    {
+     "name": "Página web",
+     "tier": "niche"
+    },
+    {
+     "name": "Enlace",
+     "tier": "niche"
+    },
+    {
+     "name": "Auriculares",
+     "tier": "niche"
+    },
+    {
+     "name": "Altavoz",
+     "tier": "niche"
+    },
+    {
+     "name": "Batería",
+     "tier": "niche"
+    },
+    {
+     "name": "Videojuego",
+     "tier": "niche"
+    },
+    {
+     "name": "Inteligencia artificial",
+     "tier": "niche"
+    },
+    {
+     "name": "Usuario",
+     "tier": "niche"
+    },
+    {
+     "name": "Bloguero",
+     "tier": "niche"
+    },
+    {
+     "name": "Wifi",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ordinateur",
+    "Clavier",
+    "Souris"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word about the environment or nature.",
+   "topic": "Vocabulary: Environment",
+   "answers": [
+    {
+     "name": "Árbol",
+     "tier": "broad"
+    },
+    {
+     "name": "Flor",
+     "tier": "broad"
+    },
+    {
+     "name": "Río",
+     "tier": "broad"
+    },
+    {
+     "name": "Mar",
+     "tier": "broad"
+    },
+    {
+     "name": "Montaña",
+     "tier": "broad"
+    },
+    {
+     "name": "Bosque",
+     "tier": "broad"
+    },
+    {
+     "name": "Contaminación",
+     "tier": "medium"
+    },
+    {
+     "name": "Reciclar",
+     "tier": "medium"
+    },
+    {
+     "name": "Medio ambiente",
+     "tier": "medium"
+    },
+    {
+     "name": "Selva",
+     "tier": "medium"
+    },
+    {
+     "name": "Desierto",
+     "tier": "medium"
+    },
+    {
+     "name": "Lago",
+     "tier": "medium"
+    },
+    {
+     "name": "Playa",
+     "tier": "medium"
+    },
+    {
+     "name": "Isla",
+     "tier": "medium"
+    },
+    {
+     "name": "Calentamiento global",
+     "tier": "niche"
+    },
+    {
+     "name": "Cambio climático",
+     "tier": "niche"
+    },
+    {
+     "name": "Deforestación",
+     "tier": "niche"
+    },
+    {
+     "name": "Energía solar",
+     "tier": "niche"
+    },
+    {
+     "name": "Basura",
+     "tier": "niche"
+    },
+    {
+     "name": "Especies en peligro de extinción",
+     "tier": "niche"
+    },
+    {
+     "name": "Capa de ozono",
+     "tier": "niche"
+    },
+    {
+     "name": "Sequía",
+     "tier": "niche"
+    },
+    {
+     "name": "Volcán",
+     "tier": "niche"
+    },
+    {
+     "name": "Valle",
+     "tier": "niche"
+    },
+    {
+     "name": "Costa",
+     "tier": "niche"
+    },
+    {
+     "name": "Cascada",
+     "tier": "niche"
+    },
+    {
+     "name": "Reciclaje",
+     "tier": "niche"
+    },
+    {
+     "name": "Conservación",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecosistema",
+     "tier": "niche"
+    },
+    {
+     "name": "Energía renovable",
+     "tier": "niche"
+    },
+    {
+     "name": "Huella de carbono",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Arbre",
+    "Fleur",
+    "Rivière"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word about health or the doctor's office.",
+   "topic": "Vocabulary: Health",
+   "answers": [
+    {
+     "name": "Médico",
+     "tier": "broad"
+    },
+    {
+     "name": "Hospital",
+     "tier": "broad"
+    },
+    {
+     "name": "Enfermo",
+     "tier": "broad"
+    },
+    {
+     "name": "Medicina",
+     "tier": "broad"
+    },
+    {
+     "name": "Dolor",
+     "tier": "broad"
+    },
+    {
+     "name": "Fiebre",
+     "tier": "medium"
+    },
+    {
+     "name": "Gripe",
+     "tier": "medium"
+    },
+    {
+     "name": "Resfriado",
+     "tier": "medium"
+    },
+    {
+     "name": "Receta",
+     "tier": "medium"
+    },
+    {
+     "name": "Pastilla",
+     "tier": "medium"
+    },
+    {
+     "name": "Farmacia",
+     "tier": "medium"
+    },
+    {
+     "name": "Tos",
+     "tier": "medium"
+    },
+    {
+     "name": "Alergia",
+     "tier": "medium"
+    },
+    {
+     "name": "Inyección",
+     "tier": "niche"
+    },
+    {
+     "name": "Vacuna",
+     "tier": "niche"
+    },
+    {
+     "name": "Termómetro",
+     "tier": "niche"
+    },
+    {
+     "name": "Radiografía",
+     "tier": "niche"
+    },
+    {
+     "name": "Sala de emergencias",
+     "tier": "niche"
+    },
+    {
+     "name": "Ambulancia",
+     "tier": "niche"
+    },
+    {
+     "name": "Venda",
+     "tier": "niche"
+    },
+    {
+     "name": "Yeso",
+     "tier": "niche"
+    },
+    {
+     "name": "Estornudar",
+     "tier": "niche"
+    },
+    {
+     "name": "Toser",
+     "tier": "niche"
+    },
+    {
+     "name": "Mareado",
+     "tier": "niche"
+    },
+    {
+     "name": "Náuseas",
+     "tier": "niche"
+    },
+    {
+     "name": "Herida",
+     "tier": "niche"
+    },
+    {
+     "name": "Fractura",
+     "tier": "niche"
+    },
+    {
+     "name": "Jarabe",
+     "tier": "niche"
+    },
+    {
+     "name": "Cita médica",
+     "tier": "niche"
+    },
+    {
+     "name": "Enfermera",
+     "tier": "niche"
+    },
+    {
+     "name": "Síntoma",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Médecin",
+    "Malade",
+    "Pharmacie"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish false cognate (a word that looks like English but means something else).",
+   "topic": "Vocabulary: Cognates",
+   "answers": [
+    {
+     "name": "Embarazada",
+     "tier": "broad"
+    },
+    {
+     "name": "Éxito",
+     "tier": "broad"
+    },
+    {
+     "name": "Carpeta",
+     "tier": "broad"
+    },
+    {
+     "name": "Librería",
+     "tier": "broad"
+    },
+    {
+     "name": "Sopa",
+     "tier": "medium"
+    },
+    {
+     "name": "Ropa",
+     "tier": "medium"
+    },
+    {
+     "name": "Asistir",
+     "tier": "medium"
+    },
+    {
+     "name": "Realizar",
+     "tier": "medium"
+    },
+    {
+     "name": "Constipado",
+     "tier": "medium"
+    },
+    {
+     "name": "Actual",
+     "tier": "medium"
+    },
+    {
+     "name": "Largo",
+     "tier": "medium"
+    },
+    {
+     "name": "Recordar",
+     "tier": "niche"
+    },
+    {
+     "name": "Sensible",
+     "tier": "niche"
+    },
+    {
+     "name": "Molestar",
+     "tier": "niche"
+    },
+    {
+     "name": "Colegio",
+     "tier": "niche"
+    },
+    {
+     "name": "Pariente",
+     "tier": "niche"
+    },
+    {
+     "name": "Fábrica",
+     "tier": "niche"
+    },
+    {
+     "name": "Bizarro",
+     "tier": "niche"
+    },
+    {
+     "name": "Contestar",
+     "tier": "niche"
+    },
+    {
+     "name": "Decepción",
+     "tier": "niche"
+    },
+    {
+     "name": "Introducir",
+     "tier": "niche"
+    },
+    {
+     "name": "Lectura",
+     "tier": "niche"
+    },
+    {
+     "name": "Suceso",
+     "tier": "niche"
+    },
+    {
+     "name": "Vaso",
+     "tier": "niche"
+    },
+    {
+     "name": "Codo",
+     "tier": "niche"
+    },
+    {
+     "name": "Firma",
+     "tier": "niche"
+    },
+    {
+     "name": "Dormitorio",
+     "tier": "niche"
+    },
+    {
+     "name": "Campo",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Animal",
+    "Hospital",
+    "Chocolate"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a shop item or a word used when shopping.",
+   "topic": "Vocabulary: Shopping",
+   "answers": [
+    {
+     "name": "Dinero",
+     "tier": "broad"
+    },
+    {
+     "name": "Precio",
+     "tier": "broad"
+    },
+    {
+     "name": "Tienda",
+     "tier": "broad"
+    },
+    {
+     "name": "Comprar",
+     "tier": "broad"
+    },
+    {
+     "name": "Barato",
+     "tier": "broad"
+    },
+    {
+     "name": "Caro",
+     "tier": "broad"
+    },
+    {
+     "name": "Rebajas",
+     "tier": "medium"
+    },
+    {
+     "name": "Descuento",
+     "tier": "medium"
+    },
+    {
+     "name": "Tarjeta de crédito",
+     "tier": "medium"
+    },
+    {
+     "name": "Efectivo",
+     "tier": "medium"
+    },
+    {
+     "name": "Cajero",
+     "tier": "medium"
+    },
+    {
+     "name": "Recibo",
+     "tier": "medium"
+    },
+    {
+     "name": "Talla",
+     "tier": "medium"
+    },
+    {
+     "name": "Probador",
+     "tier": "niche"
+    },
+    {
+     "name": "Vendedor",
+     "tier": "niche"
+    },
+    {
+     "name": "Dependiente",
+     "tier": "niche"
+    },
+    {
+     "name": "Centro comercial",
+     "tier": "niche"
+    },
+    {
+     "name": "Escaparate",
+     "tier": "niche"
+    },
+    {
+     "name": "Regatear",
+     "tier": "niche"
+    },
+    {
+     "name": "Ganga",
+     "tier": "niche"
+    },
+    {
+     "name": "Oferta",
+     "tier": "niche"
+    },
+    {
+     "name": "Cambio",
+     "tier": "niche"
+    },
+    {
+     "name": "Devolver",
+     "tier": "niche"
+    },
+    {
+     "name": "Pagar a plazos",
+     "tier": "niche"
+    },
+    {
+     "name": "Cartera",
+     "tier": "niche"
+    },
+    {
+     "name": "Monedero",
+     "tier": "niche"
+    },
+    {
+     "name": "Caja",
+     "tier": "niche"
+    },
+    {
+     "name": "Bolsa",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuenta",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Argent",
+    "Prix",
+    "Magasin"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish connecting word or transition.",
+   "topic": "Grammar: Connectors",
+   "answers": [
+    {
+     "name": "Y",
+     "tier": "broad"
+    },
+    {
+     "name": "Pero",
+     "tier": "broad"
+    },
+    {
+     "name": "O",
+     "tier": "broad"
+    },
+    {
+     "name": "Porque",
+     "tier": "broad"
+    },
+    {
+     "name": "También",
+     "tier": "broad"
+    },
+    {
+     "name": "Sin embargo",
+     "tier": "medium"
+    },
+    {
+     "name": "Además",
+     "tier": "medium"
+    },
+    {
+     "name": "Entonces",
+     "tier": "medium"
+    },
+    {
+     "name": "Por eso",
+     "tier": "medium"
+    },
+    {
+     "name": "Aunque",
+     "tier": "medium"
+    },
+    {
+     "name": "Luego",
+     "tier": "medium"
+    },
+    {
+     "name": "Después",
+     "tier": "medium"
+    },
+    {
+     "name": "Por lo tanto",
+     "tier": "niche"
+    },
+    {
+     "name": "No obstante",
+     "tier": "niche"
+    },
+    {
+     "name": "Mientras",
+     "tier": "niche"
+    },
+    {
+     "name": "Primero",
+     "tier": "niche"
+    },
+    {
+     "name": "Finalmente",
+     "tier": "niche"
+    },
+    {
+     "name": "Por fin",
+     "tier": "niche"
+    },
+    {
+     "name": "Es decir",
+     "tier": "niche"
+    },
+    {
+     "name": "En cambio",
+     "tier": "niche"
+    },
+    {
+     "name": "Por otro lado",
+     "tier": "niche"
+    },
+    {
+     "name": "Así que",
+     "tier": "niche"
+    },
+    {
+     "name": "Sino",
+     "tier": "niche"
+    },
+    {
+     "name": "Ya que",
+     "tier": "niche"
+    },
+    {
+     "name": "Puesto que",
+     "tier": "niche"
+    },
+    {
+     "name": "En resumen",
+     "tier": "niche"
+    },
+    {
+     "name": "A pesar de",
+     "tier": "niche"
+    },
+    {
+     "name": "De hecho",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mais",
+    "Donc",
+    "Parce que"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a meal or something on the table.",
+   "topic": "Vocabulary: Food",
+   "answers": [
+    {
+     "name": "Desayuno",
+     "tier": "broad"
+    },
+    {
+     "name": "Almuerzo",
+     "tier": "broad"
+    },
+    {
+     "name": "Cena",
+     "tier": "broad"
+    },
+    {
+     "name": "Plato",
+     "tier": "broad"
+    },
+    {
+     "name": "Vaso",
+     "tier": "broad"
+    },
+    {
+     "name": "Tenedor",
+     "tier": "broad"
+    },
+    {
+     "name": "Cuchara",
+     "tier": "medium"
+    },
+    {
+     "name": "Cuchillo",
+     "tier": "medium"
+    },
+    {
+     "name": "Servilleta",
+     "tier": "medium"
+    },
+    {
+     "name": "Taza",
+     "tier": "medium"
+    },
+    {
+     "name": "Mantel",
+     "tier": "medium"
+    },
+    {
+     "name": "Merienda",
+     "tier": "medium"
+    },
+    {
+     "name": "Postre",
+     "tier": "medium"
+    },
+    {
+     "name": "Copa",
+     "tier": "niche"
+    },
+    {
+     "name": "Platillo",
+     "tier": "niche"
+    },
+    {
+     "name": "Bandeja",
+     "tier": "niche"
+    },
+    {
+     "name": "Salero",
+     "tier": "niche"
+    },
+    {
+     "name": "Pimentero",
+     "tier": "niche"
+    },
+    {
+     "name": "Jarra",
+     "tier": "niche"
+    },
+    {
+     "name": "Cucharita",
+     "tier": "niche"
+    },
+    {
+     "name": "Aperitivo",
+     "tier": "niche"
+    },
+    {
+     "name": "Tapas",
+     "tier": "niche"
+    },
+    {
+     "name": "Entremés",
+     "tier": "niche"
+    },
+    {
+     "name": "Sobremesa",
+     "tier": "niche"
+    },
+    {
+     "name": "Propina",
+     "tier": "niche"
+    },
+    {
+     "name": "La cuenta",
+     "tier": "niche"
+    },
+    {
+     "name": "Menú del día",
+     "tier": "niche"
+    },
+    {
+     "name": "Primer plato",
+     "tier": "niche"
+    },
+    {
+     "name": "Segundo plato",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Petit déjeuner",
+    "Fourchette",
+    "Couteau"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish grammar term.",
+   "topic": "Grammar: Terms",
+   "answers": [
+    {
+     "name": "Verbo",
+     "tier": "broad"
+    },
+    {
+     "name": "Sustantivo",
+     "tier": "broad"
+    },
+    {
+     "name": "Adjetivo",
+     "tier": "broad"
+    },
+    {
+     "name": "Artículo",
+     "tier": "broad"
+    },
+    {
+     "name": "Pronombre",
+     "tier": "broad"
+    },
+    {
+     "name": "Adverbio",
+     "tier": "medium"
+    },
+    {
+     "name": "Preposición",
+     "tier": "medium"
+    },
+    {
+     "name": "Conjunción",
+     "tier": "medium"
+    },
+    {
+     "name": "Sujeto",
+     "tier": "medium"
+    },
+    {
+     "name": "Conjugación",
+     "tier": "medium"
+    },
+    {
+     "name": "Acento",
+     "tier": "medium"
+    },
+    {
+     "name": "Infinitivo",
+     "tier": "medium"
+    },
+    {
+     "name": "Complemento directo",
+     "tier": "niche"
+    },
+    {
+     "name": "Complemento indirecto",
+     "tier": "niche"
+    },
+    {
+     "name": "Gerundio",
+     "tier": "niche"
+    },
+    {
+     "name": "Participio pasado",
+     "tier": "niche"
+    },
+    {
+     "name": "Tilde",
+     "tier": "niche"
+    },
+    {
+     "name": "Diéresis",
+     "tier": "niche"
+    },
+    {
+     "name": "Concordancia",
+     "tier": "niche"
+    },
+    {
+     "name": "Género",
+     "tier": "niche"
+    },
+    {
+     "name": "Número",
+     "tier": "niche"
+    },
+    {
+     "name": "Raíz",
+     "tier": "niche"
+    },
+    {
+     "name": "Terminación",
+     "tier": "niche"
+    },
+    {
+     "name": "Sílaba",
+     "tier": "niche"
+    },
+    {
+     "name": "Interjección",
+     "tier": "niche"
+    },
+    {
+     "name": "Voz pasiva",
+     "tier": "niche"
+    },
+    {
+     "name": "Oración subordinada",
+     "tier": "niche"
+    },
+    {
+     "name": "Cláusula",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Accent grave",
+    "Liaison",
+    "Élision"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish word for a type of family celebration or life event.",
+   "topic": "Culture: Traditions",
+   "answers": [
+    {
+     "name": "Cumpleaños",
+     "tier": "broad"
+    },
+    {
+     "name": "Boda",
+     "tier": "broad"
+    },
+    {
+     "name": "Navidad",
+     "tier": "broad"
+    },
+    {
+     "name": "Fiesta",
+     "tier": "broad"
+    },
+    {
+     "name": "Quinceañera",
+     "tier": "broad"
+    },
+    {
+     "name": "Bautizo",
+     "tier": "medium"
+    },
+    {
+     "name": "Graduación",
+     "tier": "medium"
+    },
+    {
+     "name": "Aniversario",
+     "tier": "medium"
+    },
+    {
+     "name": "Primera comunión",
+     "tier": "medium"
+    },
+    {
+     "name": "Santo",
+     "tier": "medium"
+    },
+    {
+     "name": "Año Nuevo",
+     "tier": "medium"
+    },
+    {
+     "name": "Compromiso",
+     "tier": "niche"
+    },
+    {
+     "name": "Luna de miel",
+     "tier": "niche"
+    },
+    {
+     "name": "Despedida de soltero",
+     "tier": "niche"
+    },
+    {
+     "name": "Velorio",
+     "tier": "niche"
+    },
+    {
+     "name": "Funeral",
+     "tier": "niche"
+    },
+    {
+     "name": "Jubilación",
+     "tier": "niche"
+    },
+    {
+     "name": "Baby shower",
+     "tier": "niche"
+    },
+    {
+     "name": "Piñata",
+     "tier": "niche"
+    },
+    {
+     "name": "Serenata",
+     "tier": "niche"
+    },
+    {
+     "name": "Brindis",
+     "tier": "niche"
+    },
+    {
+     "name": "Día de la Madre",
+     "tier": "niche"
+    },
+    {
+     "name": "Día del Padre",
+     "tier": "niche"
+    },
+    {
+     "name": "Nochevieja",
+     "tier": "niche"
+    },
+    {
+     "name": "Día del Santo",
+     "tier": "niche"
+    },
+    {
+     "name": "Uvas de la suerte",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Anniversaire",
+    "Mariage",
+    "Noël"
+   ]
+  },
+  {
+   "prompt": "Name a Spanish adverb.",
+   "topic": "Grammar: Adverbs",
+   "answers": [
+    {
+     "name": "Muy",
+     "tier": "broad"
+    },
+    {
+     "name": "Bien",
+     "tier": "broad"
+    },
+    {
+     "name": "Mal",
+     "tier": "broad"
+    },
+    {
+     "name": "Siempre",
+     "tier": "broad"
+    },
+    {
+     "name": "Nunca",
+     "tier": "broad"
+    },
+    {
+     "name": "Rápidamente",
+     "tier": "broad"
+    },
+    {
+     "name": "Ahora",
+     "tier": "medium"
+    },
+    {
+     "name": "Aquí",
+     "tier": "medium"
+    },
+    {
+     "name": "Allí",
+     "tier": "medium"
+    },
+    {
+     "name": "Mucho",
+     "tier": "medium"
+    },
+    {
+     "name": "Poco",
+     "tier": "medium"
+    },
+    {
+     "name": "Temprano",
+     "tier": "medium"
+    },
+    {
+     "name": "Tarde",
+     "tier": "medium"
+    },
+    {
+     "name": "Ya",
+     "tier": "medium"
+    },
+    {
+     "name": "Todavía",
+     "tier": "medium"
+    },
+    {
+     "name": "Jamás",
+     "tier": "niche"
+    },
+    {
+     "name": "Despacio",
+     "tier": "niche"
+    },
+    {
+     "name": "Pronto",
+     "tier": "niche"
+    },
+    {
+     "name": "Apenas",
+     "tier": "niche"
+    },
+    {
+     "name": "Casi",
+     "tier": "niche"
+    },
+    {
+     "name": "Demasiado",
+     "tier": "niche"
+    },
+    {
+     "name": "Bastante",
+     "tier": "niche"
+    },
+    {
+     "name": "Lentamente",
+     "tier": "niche"
+    },
+    {
+     "name": "Fácilmente",
+     "tier": "niche"
+    },
+    {
+     "name": "Claramente",
+     "tier": "niche"
+    },
+    {
+     "name": "Constantemente",
+     "tier": "niche"
+    },
+    {
+     "name": "Afortunadamente",
+     "tier": "niche"
+    },
+    {
+     "name": "Anoche",
+     "tier": "niche"
+    },
+    {
+     "name": "Enseguida",
+     "tier": "niche"
+    },
+    {
+     "name": "Quizás",
+     "tier": "niche"
+    },
+    {
+     "name": "Acá",
+     "tier": "niche"
+    },
+    {
+     "name": "Allá",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Toujours",
+    "Jamais",
+    "Beaucoup"
+   ]
+  }
+ ],
+ "decoys": [
+  "Bonjour",
+  "Merci",
+  "Fromage",
+  "Château",
+  "Grazie",
+  "Danke",
+  "Kartoffel",
+  "Sayonara",
+  "Ciao",
+  "Obrigado"
+ ]
+}

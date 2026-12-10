@@ -1,0 +1,9572 @@
+{
+ "id": "general",
+ "questions": [
+  {
+   "prompt": "Name a U.S. state capital.",
+   "topic": "Geography",
+   "answers": [
+    {
+     "name": "Boston",
+     "tier": "broad"
+    },
+    {
+     "name": "Atlanta",
+     "tier": "broad"
+    },
+    {
+     "name": "Denver",
+     "tier": "broad"
+    },
+    {
+     "name": "Austin",
+     "tier": "broad"
+    },
+    {
+     "name": "Phoenix",
+     "tier": "broad"
+    },
+    {
+     "name": "Honolulu",
+     "tier": "broad"
+    },
+    {
+     "name": "Nashville",
+     "tier": "broad"
+    },
+    {
+     "name": "Sacramento",
+     "tier": "broad"
+    },
+    {
+     "name": "Salt Lake City",
+     "tier": "medium"
+    },
+    {
+     "name": "Indianapolis",
+     "tier": "medium"
+    },
+    {
+     "name": "Columbus",
+     "tier": "medium"
+    },
+    {
+     "name": "Richmond",
+     "tier": "medium"
+    },
+    {
+     "name": "Raleigh",
+     "tier": "medium"
+    },
+    {
+     "name": "Oklahoma City",
+     "tier": "medium"
+    },
+    {
+     "name": "Saint Paul",
+     "tier": "medium",
+     "aliases": [
+      "st paul"
+     ]
+    },
+    {
+     "name": "Providence",
+     "tier": "medium"
+    },
+    {
+     "name": "Boise",
+     "tier": "medium"
+    },
+    {
+     "name": "Little Rock",
+     "tier": "medium"
+    },
+    {
+     "name": "Hartford",
+     "tier": "medium"
+    },
+    {
+     "name": "Tallahassee",
+     "tier": "medium"
+    },
+    {
+     "name": "Baton Rouge",
+     "tier": "medium"
+    },
+    {
+     "name": "Annapolis",
+     "tier": "medium"
+    },
+    {
+     "name": "Lansing",
+     "tier": "medium"
+    },
+    {
+     "name": "Jackson",
+     "tier": "medium"
+    },
+    {
+     "name": "Albany",
+     "tier": "medium"
+    },
+    {
+     "name": "Harrisburg",
+     "tier": "medium"
+    },
+    {
+     "name": "Madison",
+     "tier": "medium"
+    },
+    {
+     "name": "Santa Fe",
+     "tier": "medium"
+    },
+    {
+     "name": "Springfield",
+     "tier": "medium"
+    },
+    {
+     "name": "Carson City",
+     "tier": "medium"
+    },
+    {
+     "name": "Columbia",
+     "tier": "medium"
+    },
+    {
+     "name": "Charleston",
+     "tier": "medium"
+    },
+    {
+     "name": "Olympia",
+     "tier": "medium"
+    },
+    {
+     "name": "Salem",
+     "tier": "medium"
+    },
+    {
+     "name": "Trenton",
+     "tier": "medium"
+    },
+    {
+     "name": "Lincoln",
+     "tier": "medium"
+    },
+    {
+     "name": "Juneau",
+     "tier": "medium"
+    },
+    {
+     "name": "Cheyenne",
+     "tier": "medium"
+    },
+    {
+     "name": "Montgomery",
+     "tier": "niche"
+    },
+    {
+     "name": "Dover",
+     "tier": "niche"
+    },
+    {
+     "name": "Des Moines",
+     "tier": "niche"
+    },
+    {
+     "name": "Topeka",
+     "tier": "niche"
+    },
+    {
+     "name": "Frankfort",
+     "tier": "niche"
+    },
+    {
+     "name": "Augusta",
+     "tier": "niche"
+    },
+    {
+     "name": "Jefferson City",
+     "tier": "niche"
+    },
+    {
+     "name": "Helena",
+     "tier": "niche"
+    },
+    {
+     "name": "Concord",
+     "tier": "niche"
+    },
+    {
+     "name": "Bismarck",
+     "tier": "niche"
+    },
+    {
+     "name": "Pierre",
+     "tier": "niche"
+    },
+    {
+     "name": "Montpelier",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a sovereign state in Europe.",
+   "topic": "Geography",
+   "answers": [
+    {
+     "name": "France",
+     "tier": "broad"
+    },
+    {
+     "name": "Germany",
+     "tier": "broad"
+    },
+    {
+     "name": "Italy",
+     "tier": "broad"
+    },
+    {
+     "name": "Spain",
+     "tier": "broad"
+    },
+    {
+     "name": "United Kingdom",
+     "tier": "broad",
+     "aliases": [
+      "uk",
+      "britain",
+      "great britain"
+     ]
+    },
+    {
+     "name": "Russia",
+     "tier": "broad"
+    },
+    {
+     "name": "Greece",
+     "tier": "broad"
+    },
+    {
+     "name": "Ireland",
+     "tier": "broad"
+    },
+    {
+     "name": "Portugal",
+     "tier": "medium"
+    },
+    {
+     "name": "Netherlands",
+     "tier": "medium",
+     "aliases": [
+      "holland"
+     ]
+    },
+    {
+     "name": "Belgium",
+     "tier": "medium"
+    },
+    {
+     "name": "Switzerland",
+     "tier": "medium"
+    },
+    {
+     "name": "Austria",
+     "tier": "medium"
+    },
+    {
+     "name": "Poland",
+     "tier": "medium"
+    },
+    {
+     "name": "Sweden",
+     "tier": "medium"
+    },
+    {
+     "name": "Norway",
+     "tier": "medium"
+    },
+    {
+     "name": "Denmark",
+     "tier": "medium"
+    },
+    {
+     "name": "Finland",
+     "tier": "medium"
+    },
+    {
+     "name": "Iceland",
+     "tier": "medium"
+    },
+    {
+     "name": "Ukraine",
+     "tier": "medium"
+    },
+    {
+     "name": "Hungary",
+     "tier": "medium"
+    },
+    {
+     "name": "Czech Republic",
+     "tier": "medium",
+     "aliases": [
+      "czechia"
+     ]
+    },
+    {
+     "name": "Romania",
+     "tier": "medium"
+    },
+    {
+     "name": "Croatia",
+     "tier": "medium"
+    },
+    {
+     "name": "Turkey",
+     "tier": "medium",
+     "aliases": [
+      "turkiye"
+     ]
+    },
+    {
+     "name": "Luxembourg",
+     "tier": "niche"
+    },
+    {
+     "name": "Liechtenstein",
+     "tier": "niche"
+    },
+    {
+     "name": "Monaco",
+     "tier": "niche"
+    },
+    {
+     "name": "San Marino",
+     "tier": "niche"
+    },
+    {
+     "name": "Vatican City",
+     "tier": "niche",
+     "aliases": [
+      "vatican",
+      "holy see"
+     ]
+    },
+    {
+     "name": "Andorra",
+     "tier": "niche"
+    },
+    {
+     "name": "Malta",
+     "tier": "niche"
+    },
+    {
+     "name": "Slovakia",
+     "tier": "niche"
+    },
+    {
+     "name": "Slovenia",
+     "tier": "niche"
+    },
+    {
+     "name": "Bulgaria",
+     "tier": "niche"
+    },
+    {
+     "name": "Serbia",
+     "tier": "niche"
+    },
+    {
+     "name": "Montenegro",
+     "tier": "niche"
+    },
+    {
+     "name": "Bosnia and Herzegovina",
+     "tier": "niche",
+     "aliases": [
+      "bosnia"
+     ]
+    },
+    {
+     "name": "North Macedonia",
+     "tier": "niche",
+     "aliases": [
+      "macedonia"
+     ]
+    },
+    {
+     "name": "Albania",
+     "tier": "niche"
+    },
+    {
+     "name": "Kosovo",
+     "tier": "niche"
+    },
+    {
+     "name": "Moldova",
+     "tier": "niche"
+    },
+    {
+     "name": "Belarus",
+     "tier": "niche"
+    },
+    {
+     "name": "Lithuania",
+     "tier": "niche"
+    },
+    {
+     "name": "Latvia",
+     "tier": "niche"
+    },
+    {
+     "name": "Estonia",
+     "tier": "niche"
+    },
+    {
+     "name": "Georgia",
+     "tier": "niche"
+    },
+    {
+     "name": "Armenia",
+     "tier": "niche"
+    },
+    {
+     "name": "Azerbaijan",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyprus",
+     "tier": "niche"
+    },
+    {
+     "name": "Kazakhstan",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a sovereign state in North or South America.",
+   "topic": "Geography",
+   "answers": [
+    {
+     "name": "United States",
+     "tier": "broad",
+     "aliases": [
+      "usa",
+      "us",
+      "america"
+     ]
+    },
+    {
+     "name": "Canada",
+     "tier": "broad"
+    },
+    {
+     "name": "Mexico",
+     "tier": "broad"
+    },
+    {
+     "name": "Brazil",
+     "tier": "broad"
+    },
+    {
+     "name": "Argentina",
+     "tier": "broad"
+    },
+    {
+     "name": "Peru",
+     "tier": "broad"
+    },
+    {
+     "name": "Chile",
+     "tier": "broad"
+    },
+    {
+     "name": "Colombia",
+     "tier": "broad"
+    },
+    {
+     "name": "Venezuela",
+     "tier": "medium"
+    },
+    {
+     "name": "Ecuador",
+     "tier": "medium"
+    },
+    {
+     "name": "Bolivia",
+     "tier": "medium"
+    },
+    {
+     "name": "Paraguay",
+     "tier": "medium"
+    },
+    {
+     "name": "Uruguay",
+     "tier": "medium"
+    },
+    {
+     "name": "Cuba",
+     "tier": "medium"
+    },
+    {
+     "name": "Jamaica",
+     "tier": "medium"
+    },
+    {
+     "name": "Haiti",
+     "tier": "medium"
+    },
+    {
+     "name": "Dominican Republic",
+     "tier": "medium"
+    },
+    {
+     "name": "Panama",
+     "tier": "medium"
+    },
+    {
+     "name": "Costa Rica",
+     "tier": "medium"
+    },
+    {
+     "name": "Guatemala",
+     "tier": "medium"
+    },
+    {
+     "name": "Honduras",
+     "tier": "medium"
+    },
+    {
+     "name": "Nicaragua",
+     "tier": "medium"
+    },
+    {
+     "name": "El Salvador",
+     "tier": "medium"
+    },
+    {
+     "name": "Bahamas",
+     "tier": "medium",
+     "aliases": [
+      "the bahamas"
+     ]
+    },
+    {
+     "name": "Belize",
+     "tier": "niche"
+    },
+    {
+     "name": "Guyana",
+     "tier": "niche"
+    },
+    {
+     "name": "Suriname",
+     "tier": "niche"
+    },
+    {
+     "name": "Trinidad and Tobago",
+     "tier": "niche",
+     "aliases": [
+      "trinidad"
+     ]
+    },
+    {
+     "name": "Barbados",
+     "tier": "niche"
+    },
+    {
+     "name": "Grenada",
+     "tier": "niche"
+    },
+    {
+     "name": "Saint Lucia",
+     "tier": "niche",
+     "aliases": [
+      "st lucia"
+     ]
+    },
+    {
+     "name": "Saint Vincent and the Grenadines",
+     "tier": "niche",
+     "aliases": [
+      "st vincent"
+     ]
+    },
+    {
+     "name": "Antigua and Barbuda",
+     "tier": "niche",
+     "aliases": [
+      "antigua"
+     ]
+    },
+    {
+     "name": "Dominica",
+     "tier": "niche"
+    },
+    {
+     "name": "Saint Kitts and Nevis",
+     "tier": "niche",
+     "aliases": [
+      "st kitts"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a major river system of the world.",
+   "topic": "Geography",
+   "answers": [
+    {
+     "name": "Nile",
+     "tier": "broad"
+    },
+    {
+     "name": "Amazon",
+     "tier": "broad"
+    },
+    {
+     "name": "Mississippi",
+     "tier": "broad"
+    },
+    {
+     "name": "Thames",
+     "tier": "broad"
+    },
+    {
+     "name": "Rhine",
+     "tier": "broad"
+    },
+    {
+     "name": "Danube",
+     "tier": "broad"
+    },
+    {
+     "name": "Ganges",
+     "tier": "broad",
+     "aliases": [
+      "Ganga"
+     ]
+    },
+    {
+     "name": "Yangtze",
+     "tier": "broad",
+     "aliases": [
+      "Chang Jiang"
+     ]
+    },
+    {
+     "name": "Colorado",
+     "tier": "broad"
+    },
+    {
+     "name": "Hudson",
+     "tier": "broad"
+    },
+    {
+     "name": "Seine",
+     "tier": "broad"
+    },
+    {
+     "name": "Rio Grande",
+     "tier": "broad"
+    },
+    {
+     "name": "Missouri",
+     "tier": "medium"
+    },
+    {
+     "name": "Ohio",
+     "tier": "medium"
+    },
+    {
+     "name": "Columbia",
+     "tier": "medium"
+    },
+    {
+     "name": "Mekong",
+     "tier": "medium"
+    },
+    {
+     "name": "Volga",
+     "tier": "medium"
+    },
+    {
+     "name": "Congo",
+     "tier": "medium"
+    },
+    {
+     "name": "Niger",
+     "tier": "medium"
+    },
+    {
+     "name": "Zambezi",
+     "tier": "medium"
+    },
+    {
+     "name": "Tigris",
+     "tier": "medium"
+    },
+    {
+     "name": "Euphrates",
+     "tier": "medium"
+    },
+    {
+     "name": "Indus",
+     "tier": "medium"
+    },
+    {
+     "name": "Jordan",
+     "tier": "medium"
+    },
+    {
+     "name": "Yellow River",
+     "tier": "medium",
+     "aliases": [
+      "Huang He"
+     ]
+    },
+    {
+     "name": "Tiber",
+     "tier": "medium"
+    },
+    {
+     "name": "Po",
+     "tier": "medium"
+    },
+    {
+     "name": "Loire",
+     "tier": "medium"
+    },
+    {
+     "name": "Elbe",
+     "tier": "medium"
+    },
+    {
+     "name": "Shannon",
+     "tier": "medium"
+    },
+    {
+     "name": "St. Lawrence",
+     "tier": "medium",
+     "aliases": [
+      "Saint Lawrence"
+     ]
+    },
+    {
+     "name": "Yukon",
+     "tier": "medium"
+    },
+    {
+     "name": "Mackenzie",
+     "tier": "medium"
+    },
+    {
+     "name": "Murray",
+     "tier": "medium"
+    },
+    {
+     "name": "Orinoco",
+     "tier": "medium"
+    },
+    {
+     "name": "Potomac",
+     "tier": "medium"
+    },
+    {
+     "name": "Delaware",
+     "tier": "medium"
+    },
+    {
+     "name": "Snake",
+     "tier": "medium"
+    },
+    {
+     "name": "Tennessee",
+     "tier": "medium"
+    },
+    {
+     "name": "Arkansas",
+     "tier": "medium"
+    },
+    {
+     "name": "Parana",
+     "tier": "medium"
+    },
+    {
+     "name": "Brahmaputra",
+     "tier": "medium"
+    },
+    {
+     "name": "Ob",
+     "tier": "niche"
+    },
+    {
+     "name": "Yenisei",
+     "tier": "niche"
+    },
+    {
+     "name": "Lena",
+     "tier": "niche"
+    },
+    {
+     "name": "Amur",
+     "tier": "niche"
+    },
+    {
+     "name": "Irrawaddy",
+     "tier": "niche",
+     "aliases": [
+      "Ayeyarwady"
+     ]
+    },
+    {
+     "name": "Salween",
+     "tier": "niche"
+    },
+    {
+     "name": "Darling",
+     "tier": "niche"
+    },
+    {
+     "name": "Limpopo",
+     "tier": "niche"
+    },
+    {
+     "name": "Orange",
+     "tier": "niche"
+    },
+    {
+     "name": "Senegal",
+     "tier": "niche"
+    },
+    {
+     "name": "Dnieper",
+     "tier": "niche"
+    },
+    {
+     "name": "Don",
+     "tier": "niche"
+    },
+    {
+     "name": "Vistula",
+     "tier": "niche"
+    },
+    {
+     "name": "Oder",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhone",
+     "tier": "niche"
+    },
+    {
+     "name": "Ebro",
+     "tier": "niche"
+    },
+    {
+     "name": "Tagus",
+     "tier": "niche",
+     "aliases": [
+      "Tejo",
+      "Tajo"
+     ]
+    },
+    {
+     "name": "Douro",
+     "tier": "niche"
+    },
+    {
+     "name": "Guadalquivir",
+     "tier": "niche"
+    },
+    {
+     "name": "Shatt al-Arab",
+     "tier": "niche"
+    },
+    {
+     "name": "Kolyma",
+     "tier": "niche"
+    },
+    {
+     "name": "Pechora",
+     "tier": "niche"
+    },
+    {
+     "name": "Ural",
+     "tier": "niche"
+    },
+    {
+     "name": "Amu Darya",
+     "tier": "niche"
+    },
+    {
+     "name": "Syr Darya",
+     "tier": "niche"
+    },
+    {
+     "name": "Ucayali",
+     "tier": "niche"
+    },
+    {
+     "name": "Maranon",
+     "tier": "niche"
+    },
+    {
+     "name": "Madeira",
+     "tier": "niche"
+    },
+    {
+     "name": "Xingu",
+     "tier": "niche"
+    },
+    {
+     "name": "Tocantins",
+     "tier": "niche"
+    },
+    {
+     "name": "Sao Francisco",
+     "tier": "niche"
+    },
+    {
+     "name": "Fraser",
+     "tier": "niche"
+    },
+    {
+     "name": "Platte",
+     "tier": "niche"
+    },
+    {
+     "name": "Sacramento",
+     "tier": "niche"
+    },
+    {
+     "name": "Susquehanna",
+     "tier": "niche"
+    },
+    {
+     "name": "Mohawk",
+     "tier": "niche"
+    },
+    {
+     "name": "Brazos",
+     "tier": "niche"
+    },
+    {
+     "name": "Pecos",
+     "tier": "niche"
+    },
+    {
+     "name": "Chao Phraya",
+     "tier": "niche"
+    },
+    {
+     "name": "Severn",
+     "tier": "niche"
+    },
+    {
+     "name": "Tyne",
+     "tier": "niche"
+    },
+    {
+     "name": "Liffey",
+     "tier": "niche"
+    },
+    {
+     "name": "Moselle",
+     "tier": "niche"
+    },
+    {
+     "name": "Neckar",
+     "tier": "niche"
+    },
+    {
+     "name": "Rubicon",
+     "tier": "niche"
+    },
+    {
+     "name": "Okavango",
+     "tier": "niche"
+    },
+    {
+     "name": "Blue Nile",
+     "tier": "niche"
+    },
+    {
+     "name": "White Nile",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a mountain range or major peak.",
+   "topic": "Geography",
+   "answers": [
+    {
+     "name": "Mount Everest",
+     "tier": "broad",
+     "aliases": [
+      "everest"
+     ]
+    },
+    {
+     "name": "Rocky Mountains",
+     "tier": "broad",
+     "aliases": [
+      "rockies"
+     ]
+    },
+    {
+     "name": "Himalayas",
+     "tier": "broad"
+    },
+    {
+     "name": "Alps",
+     "tier": "broad"
+    },
+    {
+     "name": "Andes",
+     "tier": "broad"
+    },
+    {
+     "name": "Appalachian Mountains",
+     "tier": "broad",
+     "aliases": [
+      "appalachians"
+     ]
+    },
+    {
+     "name": "Mount Kilimanjaro",
+     "tier": "medium",
+     "aliases": [
+      "kilimanjaro"
+     ]
+    },
+    {
+     "name": "K2",
+     "tier": "medium"
+    },
+    {
+     "name": "Mount Fuji",
+     "tier": "medium",
+     "aliases": [
+      "fuji"
+     ]
+    },
+    {
+     "name": "Denali",
+     "tier": "medium",
+     "aliases": [
+      "mount mckinley"
+     ]
+    },
+    {
+     "name": "Mont Blanc",
+     "tier": "medium"
+    },
+    {
+     "name": "Matterhorn",
+     "tier": "medium"
+    },
+    {
+     "name": "Sierra Nevada",
+     "tier": "medium"
+    },
+    {
+     "name": "Urals",
+     "tier": "medium",
+     "aliases": [
+      "ural mountains"
+     ]
+    },
+    {
+     "name": "Pyrenees",
+     "tier": "medium"
+    },
+    {
+     "name": "Atlas Mountains",
+     "tier": "medium",
+     "aliases": [
+      "atlas"
+     ]
+    },
+    {
+     "name": "Cascades",
+     "tier": "medium",
+     "aliases": [
+      "cascade range"
+     ]
+    },
+    {
+     "name": "Mount Rainier",
+     "tier": "medium",
+     "aliases": [
+      "rainier"
+     ]
+    },
+    {
+     "name": "Aconcagua",
+     "tier": "niche"
+    },
+    {
+     "name": "Mount Elbrus",
+     "tier": "niche",
+     "aliases": [
+      "elbrus"
+     ]
+    },
+    {
+     "name": "Mount Vinson",
+     "tier": "niche",
+     "aliases": [
+      "vinson massif"
+     ]
+    },
+    {
+     "name": "Puncak Jaya",
+     "tier": "niche",
+     "aliases": [
+      "carstensz pyramid"
+     ]
+    },
+    {
+     "name": "Hindu Kush",
+     "tier": "niche"
+    },
+    {
+     "name": "Karakoram",
+     "tier": "niche"
+    },
+    {
+     "name": "Caucasus",
+     "tier": "niche",
+     "aliases": [
+      "caucasus mountains"
+     ]
+    },
+    {
+     "name": "Carpathians",
+     "tier": "niche",
+     "aliases": [
+      "carpathian mountains"
+     ]
+    },
+    {
+     "name": "Apennines",
+     "tier": "niche"
+    },
+    {
+     "name": "Dolomites",
+     "tier": "niche"
+    },
+    {
+     "name": "Tian Shan",
+     "tier": "niche"
+    },
+    {
+     "name": "Altai",
+     "tier": "niche",
+     "aliases": [
+      "altai mountains"
+     ]
+    },
+    {
+     "name": "Zagros",
+     "tier": "niche",
+     "aliases": [
+      "zagros mountains"
+     ]
+    },
+    {
+     "name": "Kunlun",
+     "tier": "niche",
+     "aliases": [
+      "kunlun mountains"
+     ]
+    },
+    {
+     "name": "Great Dividing Range",
+     "tier": "niche"
+    },
+    {
+     "name": "Drakensberg",
+     "tier": "niche"
+    },
+    {
+     "name": "Brooks Range",
+     "tier": "niche"
+    },
+    {
+     "name": "Mount Olympus",
+     "tier": "niche",
+     "aliases": [
+      "olympus"
+     ]
+    },
+    {
+     "name": "Kangchenjunga",
+     "tier": "niche"
+    },
+    {
+     "name": "Lhotse",
+     "tier": "niche"
+    },
+    {
+     "name": "Annapurna",
+     "tier": "niche"
+    },
+    {
+     "name": "Mount Whitney",
+     "tier": "niche",
+     "aliases": [
+      "whitney"
+     ]
+    },
+    {
+     "name": "Mauna Kea",
+     "tier": "niche"
+    },
+    {
+     "name": "Mount Kenya",
+     "tier": "niche"
+    },
+    {
+     "name": "Ruwenzori",
+     "tier": "niche",
+     "aliases": [
+      "rwenzori"
+     ]
+    },
+    {
+     "name": "Ben Nevis",
+     "tier": "niche"
+    },
+    {
+     "name": "Mount Ararat",
+     "tier": "niche",
+     "aliases": [
+      "ararat"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name an ocean, sea, gulf, or bay.",
+   "topic": "Geography",
+   "answers": [
+    {
+     "name": "Pacific Ocean",
+     "tier": "broad",
+     "aliases": [
+      "pacific"
+     ]
+    },
+    {
+     "name": "Atlantic Ocean",
+     "tier": "broad",
+     "aliases": [
+      "atlantic"
+     ]
+    },
+    {
+     "name": "Indian Ocean",
+     "tier": "broad"
+    },
+    {
+     "name": "Arctic Ocean",
+     "tier": "broad",
+     "aliases": [
+      "arctic"
+     ]
+    },
+    {
+     "name": "Mediterranean Sea",
+     "tier": "broad",
+     "aliases": [
+      "mediterranean"
+     ]
+    },
+    {
+     "name": "Gulf of Mexico",
+     "tier": "broad",
+     "aliases": [
+      "gulf of america"
+     ]
+    },
+    {
+     "name": "Southern Ocean",
+     "tier": "medium",
+     "aliases": [
+      "antarctic ocean"
+     ]
+    },
+    {
+     "name": "Caribbean Sea",
+     "tier": "medium",
+     "aliases": [
+      "caribbean"
+     ]
+    },
+    {
+     "name": "Red Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Black Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Caspian Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Dead Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "North Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Baltic Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Persian Gulf",
+     "tier": "medium",
+     "aliases": [
+      "arabian gulf"
+     ]
+    },
+    {
+     "name": "Bay of Bengal",
+     "tier": "medium"
+    },
+    {
+     "name": "Arabian Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Hudson Bay",
+     "tier": "medium"
+    },
+    {
+     "name": "South China Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Bering Sea",
+     "tier": "medium"
+    },
+    {
+     "name": "Sea of Japan",
+     "tier": "medium",
+     "aliases": [
+      "east sea"
+     ]
+    },
+    {
+     "name": "Chesapeake Bay",
+     "tier": "medium"
+    },
+    {
+     "name": "Adriatic Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Aegean Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Tyrrhenian Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Ionian Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Ligurian Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Sargasso Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Coral Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Tasman Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Weddell Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Ross Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Barents Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Kara Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Laptev Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Beaufort Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea of Okhotsk",
+     "tier": "niche"
+    },
+    {
+     "name": "Yellow Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "East China Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Philippine Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Java Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Banda Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Andaman Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Gulf of Aden",
+     "tier": "niche"
+    },
+    {
+     "name": "Gulf of Guinea",
+     "tier": "niche"
+    },
+    {
+     "name": "Bay of Biscay",
+     "tier": "niche"
+    },
+    {
+     "name": "Gulf of Bothnia",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea of Marmara",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea of Azov",
+     "tier": "niche"
+    },
+    {
+     "name": "Labrador Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Gulf of California",
+     "tier": "niche",
+     "aliases": [
+      "sea of cortez"
+     ]
+    },
+    {
+     "name": "Gulf of Thailand",
+     "tier": "niche"
+    },
+    {
+     "name": "Celebes Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Arafura Sea",
+     "tier": "niche"
+    },
+    {
+     "name": "Timor Sea",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name one of the 88 recognized constellations.",
+   "topic": "Space",
+   "answers": [
+    {
+     "name": "Orion",
+     "tier": "broad"
+    },
+    {
+     "name": "Ursa Major",
+     "tier": "broad",
+     "aliases": [
+      "great bear"
+     ]
+    },
+    {
+     "name": "Ursa Minor",
+     "tier": "broad",
+     "aliases": [
+      "little bear"
+     ]
+    },
+    {
+     "name": "Leo",
+     "tier": "broad"
+    },
+    {
+     "name": "Scorpius",
+     "tier": "broad",
+     "aliases": [
+      "scorpio"
+     ]
+    },
+    {
+     "name": "Taurus",
+     "tier": "broad"
+    },
+    {
+     "name": "Gemini",
+     "tier": "broad"
+    },
+    {
+     "name": "Cassiopeia",
+     "tier": "broad"
+    },
+    {
+     "name": "Aries",
+     "tier": "medium"
+    },
+    {
+     "name": "Cancer",
+     "tier": "medium"
+    },
+    {
+     "name": "Virgo",
+     "tier": "medium"
+    },
+    {
+     "name": "Libra",
+     "tier": "medium"
+    },
+    {
+     "name": "Sagittarius",
+     "tier": "medium"
+    },
+    {
+     "name": "Capricornus",
+     "tier": "medium",
+     "aliases": [
+      "capricorn"
+     ]
+    },
+    {
+     "name": "Aquarius",
+     "tier": "medium"
+    },
+    {
+     "name": "Pisces",
+     "tier": "medium"
+    },
+    {
+     "name": "Andromeda",
+     "tier": "medium"
+    },
+    {
+     "name": "Perseus",
+     "tier": "medium"
+    },
+    {
+     "name": "Pegasus",
+     "tier": "medium"
+    },
+    {
+     "name": "Cygnus",
+     "tier": "medium"
+    },
+    {
+     "name": "Lyra",
+     "tier": "medium"
+    },
+    {
+     "name": "Draco",
+     "tier": "medium"
+    },
+    {
+     "name": "Hercules",
+     "tier": "medium"
+    },
+    {
+     "name": "Canis Major",
+     "tier": "medium"
+    },
+    {
+     "name": "Canis Minor",
+     "tier": "medium"
+    },
+    {
+     "name": "Crux",
+     "tier": "medium",
+     "aliases": [
+      "southern cross"
+     ]
+    },
+    {
+     "name": "Aquila",
+     "tier": "medium"
+    },
+    {
+     "name": "Centaurus",
+     "tier": "medium"
+    },
+    {
+     "name": "Ophiuchus",
+     "tier": "medium"
+    },
+    {
+     "name": "Cepheus",
+     "tier": "niche"
+    },
+    {
+     "name": "Auriga",
+     "tier": "niche"
+    },
+    {
+     "name": "Bootes",
+     "tier": "niche"
+    },
+    {
+     "name": "Corona Borealis",
+     "tier": "niche"
+    },
+    {
+     "name": "Corona Australis",
+     "tier": "niche"
+    },
+    {
+     "name": "Delphinus",
+     "tier": "niche"
+    },
+    {
+     "name": "Eridanus",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydra",
+     "tier": "niche"
+    },
+    {
+     "name": "Lepus",
+     "tier": "niche"
+    },
+    {
+     "name": "Lupus",
+     "tier": "niche"
+    },
+    {
+     "name": "Monoceros",
+     "tier": "niche"
+    },
+    {
+     "name": "Serpens",
+     "tier": "niche"
+    },
+    {
+     "name": "Sagitta",
+     "tier": "niche"
+    },
+    {
+     "name": "Vulpecula",
+     "tier": "niche"
+    },
+    {
+     "name": "Camelopardalis",
+     "tier": "niche"
+    },
+    {
+     "name": "Carina",
+     "tier": "niche"
+    },
+    {
+     "name": "Puppis",
+     "tier": "niche"
+    },
+    {
+     "name": "Vela",
+     "tier": "niche"
+    },
+    {
+     "name": "Pyxis",
+     "tier": "niche"
+    },
+    {
+     "name": "Antlia",
+     "tier": "niche"
+    },
+    {
+     "name": "Ara",
+     "tier": "niche"
+    },
+    {
+     "name": "Caelum",
+     "tier": "niche"
+    },
+    {
+     "name": "Chamaeleon",
+     "tier": "niche"
+    },
+    {
+     "name": "Circinus",
+     "tier": "niche"
+    },
+    {
+     "name": "Columba",
+     "tier": "niche"
+    },
+    {
+     "name": "Coma Berenices",
+     "tier": "niche"
+    },
+    {
+     "name": "Corvus",
+     "tier": "niche"
+    },
+    {
+     "name": "Crater",
+     "tier": "niche"
+    },
+    {
+     "name": "Dorado",
+     "tier": "niche"
+    },
+    {
+     "name": "Equuleus",
+     "tier": "niche"
+    },
+    {
+     "name": "Fornax",
+     "tier": "niche"
+    },
+    {
+     "name": "Grus",
+     "tier": "niche"
+    },
+    {
+     "name": "Horologium",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrus",
+     "tier": "niche"
+    },
+    {
+     "name": "Indus",
+     "tier": "niche"
+    },
+    {
+     "name": "Lacerta",
+     "tier": "niche"
+    },
+    {
+     "name": "Leo Minor",
+     "tier": "niche"
+    },
+    {
+     "name": "Lynx",
+     "tier": "niche"
+    },
+    {
+     "name": "Mensa",
+     "tier": "niche"
+    },
+    {
+     "name": "Microscopium",
+     "tier": "niche"
+    },
+    {
+     "name": "Musca",
+     "tier": "niche"
+    },
+    {
+     "name": "Norma",
+     "tier": "niche"
+    },
+    {
+     "name": "Octans",
+     "tier": "niche"
+    },
+    {
+     "name": "Pavo",
+     "tier": "niche"
+    },
+    {
+     "name": "Phoenix",
+     "tier": "niche"
+    },
+    {
+     "name": "Pictor",
+     "tier": "niche"
+    },
+    {
+     "name": "Piscis Austrinus",
+     "tier": "niche"
+    },
+    {
+     "name": "Reticulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Sculptor",
+     "tier": "niche"
+    },
+    {
+     "name": "Scutum",
+     "tier": "niche"
+    },
+    {
+     "name": "Sextans",
+     "tier": "niche"
+    },
+    {
+     "name": "Telescopium",
+     "tier": "niche"
+    },
+    {
+     "name": "Triangulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Triangulum Australe",
+     "tier": "niche"
+    },
+    {
+     "name": "Tucana",
+     "tier": "niche"
+    },
+    {
+     "name": "Volans",
+     "tier": "niche"
+    },
+    {
+     "name": "Canes Venatici",
+     "tier": "niche"
+    },
+    {
+     "name": "Cetus",
+     "tier": "niche"
+    },
+    {
+     "name": "Apus",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a celestial body in our solar system.",
+   "topic": "Space",
+   "answers": [
+    {
+     "name": "Sun",
+     "tier": "broad",
+     "aliases": [
+      "The Sun",
+      "Sol"
+     ]
+    },
+    {
+     "name": "Mercury",
+     "tier": "broad"
+    },
+    {
+     "name": "Venus",
+     "tier": "broad"
+    },
+    {
+     "name": "Earth",
+     "tier": "broad"
+    },
+    {
+     "name": "Mars",
+     "tier": "broad"
+    },
+    {
+     "name": "Jupiter",
+     "tier": "broad"
+    },
+    {
+     "name": "Saturn",
+     "tier": "broad"
+    },
+    {
+     "name": "Uranus",
+     "tier": "broad"
+    },
+    {
+     "name": "Neptune",
+     "tier": "broad"
+    },
+    {
+     "name": "Moon",
+     "tier": "broad",
+     "aliases": [
+      "The Moon",
+      "Luna"
+     ]
+    },
+    {
+     "name": "Pluto",
+     "tier": "broad"
+    },
+    {
+     "name": "Ceres",
+     "tier": "medium"
+    },
+    {
+     "name": "Titan",
+     "tier": "medium"
+    },
+    {
+     "name": "Europa",
+     "tier": "medium"
+    },
+    {
+     "name": "Io",
+     "tier": "medium"
+    },
+    {
+     "name": "Ganymede",
+     "tier": "medium"
+    },
+    {
+     "name": "Callisto",
+     "tier": "medium"
+    },
+    {
+     "name": "Phobos",
+     "tier": "medium"
+    },
+    {
+     "name": "Deimos",
+     "tier": "medium"
+    },
+    {
+     "name": "Triton",
+     "tier": "medium"
+    },
+    {
+     "name": "Enceladus",
+     "tier": "medium"
+    },
+    {
+     "name": "Charon",
+     "tier": "medium"
+    },
+    {
+     "name": "Halley's Comet",
+     "tier": "medium",
+     "aliases": [
+      "Halleys Comet",
+      "Comet Halley",
+      "Halley"
+     ]
+    },
+    {
+     "name": "Asteroid Belt",
+     "tier": "medium",
+     "aliases": [
+      "Main Belt"
+     ]
+    },
+    {
+     "name": "Kuiper Belt",
+     "tier": "medium"
+    },
+    {
+     "name": "Oort Cloud",
+     "tier": "medium"
+    },
+    {
+     "name": "Eris",
+     "tier": "niche"
+    },
+    {
+     "name": "Haumea",
+     "tier": "niche"
+    },
+    {
+     "name": "Makemake",
+     "tier": "niche"
+    },
+    {
+     "name": "Sedna",
+     "tier": "niche"
+    },
+    {
+     "name": "Vesta",
+     "tier": "niche"
+    },
+    {
+     "name": "Pallas",
+     "tier": "niche"
+    },
+    {
+     "name": "Juno",
+     "tier": "niche"
+    },
+    {
+     "name": "Hygiea",
+     "tier": "niche"
+    },
+    {
+     "name": "Mimas",
+     "tier": "niche"
+    },
+    {
+     "name": "Iapetus",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhea",
+     "tier": "niche"
+    },
+    {
+     "name": "Dione",
+     "tier": "niche"
+    },
+    {
+     "name": "Tethys",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyperion",
+     "tier": "niche"
+    },
+    {
+     "name": "Phoebe",
+     "tier": "niche"
+    },
+    {
+     "name": "Miranda",
+     "tier": "niche"
+    },
+    {
+     "name": "Ariel",
+     "tier": "niche"
+    },
+    {
+     "name": "Umbriel",
+     "tier": "niche"
+    },
+    {
+     "name": "Titania",
+     "tier": "niche"
+    },
+    {
+     "name": "Oberon",
+     "tier": "niche"
+    },
+    {
+     "name": "Nereid",
+     "tier": "niche"
+    },
+    {
+     "name": "Proteus",
+     "tier": "niche"
+    },
+    {
+     "name": "Amalthea",
+     "tier": "niche"
+    },
+    {
+     "name": "Arrokoth",
+     "tier": "niche",
+     "aliases": [
+      "Ultima Thule"
+     ]
+    },
+    {
+     "name": "Gonggong",
+     "tier": "niche"
+    },
+    {
+     "name": "Quaoar",
+     "tier": "niche"
+    },
+    {
+     "name": "Orcus",
+     "tier": "niche"
+    },
+    {
+     "name": "Psyche",
+     "tier": "niche"
+    },
+    {
+     "name": "Bennu",
+     "tier": "niche"
+    },
+    {
+     "name": "Ryugu",
+     "tier": "niche"
+    },
+    {
+     "name": "Nix",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydra",
+     "tier": "niche"
+    },
+    {
+     "name": "Hale-Bopp",
+     "tier": "niche",
+     "aliases": [
+      "Comet Hale-Bopp"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a deity of Greek or Roman mythology.",
+   "topic": "Mythology",
+   "answers": [
+    {
+     "name": "Zeus",
+     "tier": "broad"
+    },
+    {
+     "name": "Poseidon",
+     "tier": "broad"
+    },
+    {
+     "name": "Hades",
+     "tier": "broad"
+    },
+    {
+     "name": "Athena",
+     "tier": "broad"
+    },
+    {
+     "name": "Apollo",
+     "tier": "broad"
+    },
+    {
+     "name": "Aphrodite",
+     "tier": "broad"
+    },
+    {
+     "name": "Ares",
+     "tier": "broad"
+    },
+    {
+     "name": "Hermes",
+     "tier": "broad"
+    },
+    {
+     "name": "Jupiter",
+     "tier": "broad"
+    },
+    {
+     "name": "Venus",
+     "tier": "broad"
+    },
+    {
+     "name": "Mars",
+     "tier": "broad"
+    },
+    {
+     "name": "Neptune",
+     "tier": "broad"
+    },
+    {
+     "name": "Hera",
+     "tier": "medium"
+    },
+    {
+     "name": "Artemis",
+     "tier": "medium"
+    },
+    {
+     "name": "Demeter",
+     "tier": "medium"
+    },
+    {
+     "name": "Dionysus",
+     "tier": "medium",
+     "aliases": [
+      "dionysos"
+     ]
+    },
+    {
+     "name": "Hephaestus",
+     "tier": "medium"
+    },
+    {
+     "name": "Hestia",
+     "tier": "medium"
+    },
+    {
+     "name": "Persephone",
+     "tier": "medium"
+    },
+    {
+     "name": "Eros",
+     "tier": "medium"
+    },
+    {
+     "name": "Cupid",
+     "tier": "medium"
+    },
+    {
+     "name": "Minerva",
+     "tier": "medium"
+    },
+    {
+     "name": "Juno",
+     "tier": "medium"
+    },
+    {
+     "name": "Mercury",
+     "tier": "medium"
+    },
+    {
+     "name": "Pluto",
+     "tier": "medium"
+    },
+    {
+     "name": "Diana",
+     "tier": "medium"
+    },
+    {
+     "name": "Vulcan",
+     "tier": "medium"
+    },
+    {
+     "name": "Bacchus",
+     "tier": "medium"
+    },
+    {
+     "name": "Ceres",
+     "tier": "medium"
+    },
+    {
+     "name": "Saturn",
+     "tier": "medium"
+    },
+    {
+     "name": "Cronus",
+     "tier": "medium",
+     "aliases": [
+      "kronos"
+     ]
+    },
+    {
+     "name": "Gaia",
+     "tier": "medium",
+     "aliases": [
+      "gaea"
+     ]
+    },
+    {
+     "name": "Nike",
+     "tier": "medium"
+    },
+    {
+     "name": "Pan",
+     "tier": "medium"
+    },
+    {
+     "name": "Uranus",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhea",
+     "tier": "niche"
+    },
+    {
+     "name": "Hecate",
+     "tier": "niche",
+     "aliases": [
+      "hekate"
+     ]
+    },
+    {
+     "name": "Hypnos",
+     "tier": "niche"
+    },
+    {
+     "name": "Thanatos",
+     "tier": "niche"
+    },
+    {
+     "name": "Nemesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Helios",
+     "tier": "niche"
+    },
+    {
+     "name": "Selene",
+     "tier": "niche"
+    },
+    {
+     "name": "Eos",
+     "tier": "niche"
+    },
+    {
+     "name": "Iris",
+     "tier": "niche"
+    },
+    {
+     "name": "Hebe",
+     "tier": "niche"
+    },
+    {
+     "name": "Asclepius",
+     "tier": "niche"
+    },
+    {
+     "name": "Tyche",
+     "tier": "niche"
+    },
+    {
+     "name": "Nyx",
+     "tier": "niche"
+    },
+    {
+     "name": "Erebus",
+     "tier": "niche"
+    },
+    {
+     "name": "Chaos",
+     "tier": "niche"
+    },
+    {
+     "name": "Janus",
+     "tier": "niche"
+    },
+    {
+     "name": "Vesta",
+     "tier": "niche"
+    },
+    {
+     "name": "Fortuna",
+     "tier": "niche"
+    },
+    {
+     "name": "Aurora",
+     "tier": "niche"
+    },
+    {
+     "name": "Somnus",
+     "tier": "niche"
+    },
+    {
+     "name": "Faunus",
+     "tier": "niche"
+    },
+    {
+     "name": "Bellona",
+     "tier": "niche"
+    },
+    {
+     "name": "Proserpina",
+     "tier": "niche"
+    },
+    {
+     "name": "Terminus",
+     "tier": "niche"
+    },
+    {
+     "name": "Quirinus",
+     "tier": "niche"
+    },
+    {
+     "name": "Morpheus",
+     "tier": "niche"
+    },
+    {
+     "name": "Prometheus",
+     "tier": "niche"
+    },
+    {
+     "name": "Atlas",
+     "tier": "niche"
+    },
+    {
+     "name": "Oceanus",
+     "tier": "niche"
+    },
+    {
+     "name": "Themis",
+     "tier": "niche"
+    },
+    {
+     "name": "Mnemosyne",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyperion",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a composer of the Baroque, Classical or Romantic era.",
+   "topic": "Music",
+   "answers": [
+    {
+     "name": "Mozart",
+     "tier": "broad",
+     "aliases": [
+      "wolfgang amadeus mozart"
+     ]
+    },
+    {
+     "name": "Beethoven",
+     "tier": "broad",
+     "aliases": [
+      "ludwig van beethoven"
+     ]
+    },
+    {
+     "name": "Bach",
+     "tier": "broad",
+     "aliases": [
+      "johann sebastian bach",
+      "js bach"
+     ]
+    },
+    {
+     "name": "Chopin",
+     "tier": "broad"
+    },
+    {
+     "name": "Tchaikovsky",
+     "tier": "broad"
+    },
+    {
+     "name": "Vivaldi",
+     "tier": "medium"
+    },
+    {
+     "name": "Handel",
+     "tier": "medium"
+    },
+    {
+     "name": "Haydn",
+     "tier": "medium"
+    },
+    {
+     "name": "Schubert",
+     "tier": "medium"
+    },
+    {
+     "name": "Brahms",
+     "tier": "medium"
+    },
+    {
+     "name": "Wagner",
+     "tier": "medium"
+    },
+    {
+     "name": "Verdi",
+     "tier": "medium"
+    },
+    {
+     "name": "Liszt",
+     "tier": "medium"
+    },
+    {
+     "name": "Mendelssohn",
+     "tier": "medium"
+    },
+    {
+     "name": "Schumann",
+     "tier": "medium",
+     "aliases": [
+      "robert schumann"
+     ]
+    },
+    {
+     "name": "Dvorak",
+     "tier": "medium"
+    },
+    {
+     "name": "Puccini",
+     "tier": "medium"
+    },
+    {
+     "name": "Rossini",
+     "tier": "medium"
+    },
+    {
+     "name": "Debussy",
+     "tier": "medium"
+    },
+    {
+     "name": "Telemann",
+     "tier": "niche"
+    },
+    {
+     "name": "Purcell",
+     "tier": "niche"
+    },
+    {
+     "name": "Corelli",
+     "tier": "niche"
+    },
+    {
+     "name": "Scarlatti",
+     "tier": "niche"
+    },
+    {
+     "name": "Monteverdi",
+     "tier": "niche"
+    },
+    {
+     "name": "Rameau",
+     "tier": "niche"
+    },
+    {
+     "name": "Gluck",
+     "tier": "niche"
+    },
+    {
+     "name": "Clementi",
+     "tier": "niche"
+    },
+    {
+     "name": "Boccherini",
+     "tier": "niche"
+    },
+    {
+     "name": "Berlioz",
+     "tier": "niche"
+    },
+    {
+     "name": "Bizet",
+     "tier": "niche"
+    },
+    {
+     "name": "Grieg",
+     "tier": "niche"
+    },
+    {
+     "name": "Saint-Saens",
+     "tier": "niche"
+    },
+    {
+     "name": "Bruckner",
+     "tier": "niche"
+    },
+    {
+     "name": "Mahler",
+     "tier": "niche"
+    },
+    {
+     "name": "Rachmaninoff",
+     "tier": "niche"
+    },
+    {
+     "name": "Mussorgsky",
+     "tier": "niche"
+    },
+    {
+     "name": "Rimsky-Korsakov",
+     "tier": "niche"
+    },
+    {
+     "name": "Borodin",
+     "tier": "niche"
+    },
+    {
+     "name": "Smetana",
+     "tier": "niche"
+    },
+    {
+     "name": "Sibelius",
+     "tier": "niche"
+    },
+    {
+     "name": "Faure",
+     "tier": "niche"
+    },
+    {
+     "name": "Franck",
+     "tier": "niche"
+    },
+    {
+     "name": "Paganini",
+     "tier": "niche"
+    },
+    {
+     "name": "Bellini",
+     "tier": "niche"
+    },
+    {
+     "name": "Donizetti",
+     "tier": "niche"
+    },
+    {
+     "name": "Weber",
+     "tier": "niche",
+     "aliases": [
+      "carl maria von weber"
+     ]
+    },
+    {
+     "name": "Elgar",
+     "tier": "niche"
+    },
+    {
+     "name": "Clara Schumann",
+     "tier": "niche"
+    },
+    {
+     "name": "Fanny Mendelssohn",
+     "tier": "niche"
+    },
+    {
+     "name": "Offenbach",
+     "tier": "niche"
+    },
+    {
+     "name": "Massenet",
+     "tier": "niche"
+    },
+    {
+     "name": "Gounod",
+     "tier": "niche"
+    },
+    {
+     "name": "Pachelbel",
+     "tier": "niche"
+    },
+    {
+     "name": "Couperin",
+     "tier": "niche"
+    },
+    {
+     "name": "Lully",
+     "tier": "niche"
+    },
+    {
+     "name": "Albinoni",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name an explorer or navigator from history.",
+   "topic": "History",
+   "answers": [
+    {
+     "name": "Christopher Columbus",
+     "tier": "broad",
+     "aliases": [
+      "columbus"
+     ]
+    },
+    {
+     "name": "Ferdinand Magellan",
+     "tier": "broad",
+     "aliases": [
+      "magellan"
+     ]
+    },
+    {
+     "name": "Marco Polo",
+     "tier": "broad"
+    },
+    {
+     "name": "Lewis and Clark",
+     "tier": "broad",
+     "aliases": [
+      "lewis",
+      "clark",
+      "meriwether lewis",
+      "william clark"
+     ]
+    },
+    {
+     "name": "Vasco da Gama",
+     "tier": "medium",
+     "aliases": [
+      "da gama"
+     ]
+    },
+    {
+     "name": "Leif Erikson",
+     "tier": "medium",
+     "aliases": [
+      "leif ericson"
+     ]
+    },
+    {
+     "name": "James Cook",
+     "tier": "medium",
+     "aliases": [
+      "captain cook"
+     ]
+    },
+    {
+     "name": "Amerigo Vespucci",
+     "tier": "medium",
+     "aliases": [
+      "vespucci"
+     ]
+    },
+    {
+     "name": "Hernan Cortes",
+     "tier": "medium",
+     "aliases": [
+      "cortes",
+      "cortez"
+     ]
+    },
+    {
+     "name": "Francisco Pizarro",
+     "tier": "medium",
+     "aliases": [
+      "pizarro"
+     ]
+    },
+    {
+     "name": "Henry Hudson",
+     "tier": "medium",
+     "aliases": [
+      "hudson"
+     ]
+    },
+    {
+     "name": "Sacagawea",
+     "tier": "medium"
+    },
+    {
+     "name": "Ponce de Leon",
+     "tier": "medium",
+     "aliases": [
+      "juan ponce de leon"
+     ]
+    },
+    {
+     "name": "Jacques Cartier",
+     "tier": "medium",
+     "aliases": [
+      "cartier"
+     ]
+    },
+    {
+     "name": "Francis Drake",
+     "tier": "medium",
+     "aliases": [
+      "sir francis drake",
+      "drake"
+     ]
+    },
+    {
+     "name": "Ernest Shackleton",
+     "tier": "medium",
+     "aliases": [
+      "shackleton"
+     ]
+    },
+    {
+     "name": "Roald Amundsen",
+     "tier": "medium",
+     "aliases": [
+      "amundsen"
+     ]
+    },
+    {
+     "name": "Bartolomeu Dias",
+     "tier": "niche",
+     "aliases": [
+      "bartholomew dias",
+      "dias"
+     ]
+    },
+    {
+     "name": "Zheng He",
+     "tier": "niche"
+    },
+    {
+     "name": "Ibn Battuta",
+     "tier": "niche"
+    },
+    {
+     "name": "John Cabot",
+     "tier": "niche",
+     "aliases": [
+      "cabot"
+     ]
+    },
+    {
+     "name": "Samuel de Champlain",
+     "tier": "niche",
+     "aliases": [
+      "champlain"
+     ]
+    },
+    {
+     "name": "Hernando de Soto",
+     "tier": "niche",
+     "aliases": [
+      "de soto"
+     ]
+    },
+    {
+     "name": "Vasco Nunez de Balboa",
+     "tier": "niche",
+     "aliases": [
+      "balboa"
+     ]
+    },
+    {
+     "name": "Francisco de Orellana",
+     "tier": "niche",
+     "aliases": [
+      "orellana"
+     ]
+    },
+    {
+     "name": "Abel Tasman",
+     "tier": "niche",
+     "aliases": [
+      "tasman"
+     ]
+    },
+    {
+     "name": "Robert Falcon Scott",
+     "tier": "niche",
+     "aliases": [
+      "scott"
+     ]
+    },
+    {
+     "name": "Matthew Henson",
+     "tier": "niche",
+     "aliases": [
+      "henson"
+     ]
+    },
+    {
+     "name": "Robert Peary",
+     "tier": "niche",
+     "aliases": [
+      "peary"
+     ]
+    },
+    {
+     "name": "David Livingstone",
+     "tier": "niche",
+     "aliases": [
+      "livingstone"
+     ]
+    },
+    {
+     "name": "Henry the Navigator",
+     "tier": "niche"
+    },
+    {
+     "name": "Willem Barentsz",
+     "tier": "niche",
+     "aliases": [
+      "barentsz"
+     ]
+    },
+    {
+     "name": "Giovanni da Verrazzano",
+     "tier": "niche",
+     "aliases": [
+      "verrazzano"
+     ]
+    },
+    {
+     "name": "Francisco Vasquez de Coronado",
+     "tier": "niche",
+     "aliases": [
+      "coronado"
+     ]
+    },
+    {
+     "name": "Juan Sebastian Elcano",
+     "tier": "niche",
+     "aliases": [
+      "elcano"
+     ]
+    },
+    {
+     "name": "Erik the Red",
+     "tier": "niche"
+    },
+    {
+     "name": "Mungo Park",
+     "tier": "niche"
+    },
+    {
+     "name": "Jacques Marquette",
+     "tier": "niche",
+     "aliases": [
+      "marquette"
+     ]
+    },
+    {
+     "name": "Rene-Robert de La Salle",
+     "tier": "niche",
+     "aliases": [
+      "la salle"
+     ]
+    },
+    {
+     "name": "Xuanzang",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a painter from the history of Western art.",
+   "topic": "Art",
+   "answers": [
+    {
+     "name": "Picasso",
+     "tier": "broad",
+     "aliases": [
+      "pablo picasso"
+     ]
+    },
+    {
+     "name": "Van Gogh",
+     "tier": "broad",
+     "aliases": [
+      "vincent van gogh"
+     ]
+    },
+    {
+     "name": "Monet",
+     "tier": "broad",
+     "aliases": [
+      "claude monet"
+     ]
+    },
+    {
+     "name": "Rembrandt",
+     "tier": "broad"
+    },
+    {
+     "name": "Leonardo da Vinci",
+     "tier": "broad",
+     "aliases": [
+      "da vinci"
+     ]
+    },
+    {
+     "name": "Michelangelo",
+     "tier": "broad"
+    },
+    {
+     "name": "Dali",
+     "tier": "medium",
+     "aliases": [
+      "salvador dali"
+     ]
+    },
+    {
+     "name": "Frida Kahlo",
+     "tier": "medium",
+     "aliases": [
+      "kahlo"
+     ]
+    },
+    {
+     "name": "Matisse",
+     "tier": "medium"
+    },
+    {
+     "name": "Cezanne",
+     "tier": "medium"
+    },
+    {
+     "name": "Renoir",
+     "tier": "medium"
+    },
+    {
+     "name": "Degas",
+     "tier": "medium"
+    },
+    {
+     "name": "Vermeer",
+     "tier": "medium"
+    },
+    {
+     "name": "Warhol",
+     "tier": "medium",
+     "aliases": [
+      "andy warhol"
+     ]
+    },
+    {
+     "name": "Pollock",
+     "tier": "medium",
+     "aliases": [
+      "jackson pollock"
+     ]
+    },
+    {
+     "name": "Klimt",
+     "tier": "medium"
+    },
+    {
+     "name": "Munch",
+     "tier": "medium",
+     "aliases": [
+      "edvard munch"
+     ]
+    },
+    {
+     "name": "Goya",
+     "tier": "medium"
+    },
+    {
+     "name": "Caravaggio",
+     "tier": "medium"
+    },
+    {
+     "name": "Raphael",
+     "tier": "medium"
+    },
+    {
+     "name": "Botticelli",
+     "tier": "medium"
+    },
+    {
+     "name": "Manet",
+     "tier": "medium"
+    },
+    {
+     "name": "Magritte",
+     "tier": "medium"
+    },
+    {
+     "name": "Georgia O'Keeffe",
+     "tier": "medium",
+     "aliases": [
+      "okeeffe",
+      "georgia okeeffe"
+     ]
+    },
+    {
+     "name": "Seurat",
+     "tier": "niche"
+    },
+    {
+     "name": "Gauguin",
+     "tier": "niche"
+    },
+    {
+     "name": "Toulouse-Lautrec",
+     "tier": "niche",
+     "aliases": [
+      "toulouse lautrec"
+     ]
+    },
+    {
+     "name": "Rubens",
+     "tier": "niche"
+    },
+    {
+     "name": "Velazquez",
+     "tier": "niche"
+    },
+    {
+     "name": "El Greco",
+     "tier": "niche"
+    },
+    {
+     "name": "Titian",
+     "tier": "niche"
+    },
+    {
+     "name": "Turner",
+     "tier": "niche",
+     "aliases": [
+      "jmw turner"
+     ]
+    },
+    {
+     "name": "Constable",
+     "tier": "niche"
+    },
+    {
+     "name": "Delacroix",
+     "tier": "niche"
+    },
+    {
+     "name": "Gericault",
+     "tier": "niche"
+    },
+    {
+     "name": "Courbet",
+     "tier": "niche"
+    },
+    {
+     "name": "Ingres",
+     "tier": "niche"
+    },
+    {
+     "name": "Kandinsky",
+     "tier": "niche"
+    },
+    {
+     "name": "Mondrian",
+     "tier": "niche"
+    },
+    {
+     "name": "Rothko",
+     "tier": "niche"
+    },
+    {
+     "name": "Hopper",
+     "tier": "niche",
+     "aliases": [
+      "edward hopper"
+     ]
+    },
+    {
+     "name": "Whistler",
+     "tier": "niche"
+    },
+    {
+     "name": "Sargent",
+     "tier": "niche",
+     "aliases": [
+      "john singer sargent"
+     ]
+    },
+    {
+     "name": "Basquiat",
+     "tier": "niche"
+    },
+    {
+     "name": "Hokusai",
+     "tier": "niche"
+    },
+    {
+     "name": "Caspar David Friedrich",
+     "tier": "niche",
+     "aliases": [
+      "friedrich"
+     ]
+    },
+    {
+     "name": "Bruegel",
+     "tier": "niche",
+     "aliases": [
+      "brueghel"
+     ]
+    },
+    {
+     "name": "Van Eyck",
+     "tier": "niche",
+     "aliases": [
+      "jan van eyck"
+     ]
+    },
+    {
+     "name": "Durer",
+     "tier": "niche"
+    },
+    {
+     "name": "Holbein",
+     "tier": "niche"
+    },
+    {
+     "name": "Artemisia Gentileschi",
+     "tier": "niche",
+     "aliases": [
+      "gentileschi"
+     ]
+    },
+    {
+     "name": "Fragonard",
+     "tier": "niche"
+    },
+    {
+     "name": "Watteau",
+     "tier": "niche"
+    },
+    {
+     "name": "Chagall",
+     "tier": "niche"
+    },
+    {
+     "name": "Miro",
+     "tier": "niche"
+    },
+    {
+     "name": "Klee",
+     "tier": "niche"
+    },
+    {
+     "name": "Modigliani",
+     "tier": "niche"
+    },
+    {
+     "name": "Pissarro",
+     "tier": "niche"
+    },
+    {
+     "name": "Morisot",
+     "tier": "niche",
+     "aliases": [
+      "berthe morisot"
+     ]
+    },
+    {
+     "name": "Cassatt",
+     "tier": "niche",
+     "aliases": [
+      "mary cassatt"
+     ]
+    },
+    {
+     "name": "Schiele",
+     "tier": "niche"
+    },
+    {
+     "name": "Bosch",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a pizza topping.",
+   "topic": "Food",
+   "answers": [
+    {
+     "name": "Pepperoni",
+     "tier": "broad"
+    },
+    {
+     "name": "Cheese",
+     "tier": "broad",
+     "aliases": [
+      "mozzarella"
+     ]
+    },
+    {
+     "name": "Mushrooms",
+     "tier": "broad"
+    },
+    {
+     "name": "Sausage",
+     "tier": "broad"
+    },
+    {
+     "name": "Onions",
+     "tier": "broad"
+    },
+    {
+     "name": "Olives",
+     "tier": "broad"
+    },
+    {
+     "name": "Pineapple",
+     "tier": "medium"
+    },
+    {
+     "name": "Ham",
+     "tier": "medium"
+    },
+    {
+     "name": "Bacon",
+     "tier": "medium"
+    },
+    {
+     "name": "Green peppers",
+     "tier": "medium",
+     "aliases": [
+      "bell peppers"
+     ]
+    },
+    {
+     "name": "Spinach",
+     "tier": "medium"
+    },
+    {
+     "name": "Tomatoes",
+     "tier": "medium"
+    },
+    {
+     "name": "Chicken",
+     "tier": "medium"
+    },
+    {
+     "name": "Jalapeños",
+     "tier": "medium"
+    },
+    {
+     "name": "Anchovies",
+     "tier": "niche"
+    },
+    {
+     "name": "Artichokes",
+     "tier": "niche"
+    },
+    {
+     "name": "Basil",
+     "tier": "niche"
+    },
+    {
+     "name": "Garlic",
+     "tier": "niche"
+    },
+    {
+     "name": "Feta",
+     "tier": "niche"
+    },
+    {
+     "name": "Ricotta",
+     "tier": "niche"
+    },
+    {
+     "name": "Prosciutto",
+     "tier": "niche"
+    },
+    {
+     "name": "Salami",
+     "tier": "niche"
+    },
+    {
+     "name": "Meatballs",
+     "tier": "niche"
+    },
+    {
+     "name": "Arugula",
+     "tier": "niche"
+    },
+    {
+     "name": "Goat cheese",
+     "tier": "niche"
+    },
+    {
+     "name": "Eggplant",
+     "tier": "niche"
+    },
+    {
+     "name": "Broccoli",
+     "tier": "niche"
+    },
+    {
+     "name": "Corn",
+     "tier": "niche"
+    },
+    {
+     "name": "Capers",
+     "tier": "niche"
+    },
+    {
+     "name": "Banana peppers",
+     "tier": "niche"
+    },
+    {
+     "name": "Sun-dried tomatoes",
+     "tier": "niche"
+    },
+    {
+     "name": "Pesto",
+     "tier": "niche"
+    },
+    {
+     "name": "Truffle oil",
+     "tier": "niche"
+    },
+    {
+     "name": "Shrimp",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ketchup",
+    "Marshmallows",
+    "Pancakes"
+   ]
+  },
+  {
+   "prompt": "Name a fruit.",
+   "topic": "Food",
+   "answers": [
+    {
+     "name": "Apple",
+     "tier": "broad"
+    },
+    {
+     "name": "Banana",
+     "tier": "broad"
+    },
+    {
+     "name": "Orange",
+     "tier": "broad"
+    },
+    {
+     "name": "Strawberry",
+     "tier": "broad"
+    },
+    {
+     "name": "Grape",
+     "tier": "broad"
+    },
+    {
+     "name": "Watermelon",
+     "tier": "broad"
+    },
+    {
+     "name": "Pineapple",
+     "tier": "medium"
+    },
+    {
+     "name": "Mango",
+     "tier": "medium"
+    },
+    {
+     "name": "Peach",
+     "tier": "medium"
+    },
+    {
+     "name": "Pear",
+     "tier": "medium"
+    },
+    {
+     "name": "Cherry",
+     "tier": "medium"
+    },
+    {
+     "name": "Blueberry",
+     "tier": "medium"
+    },
+    {
+     "name": "Lemon",
+     "tier": "medium"
+    },
+    {
+     "name": "Kiwi",
+     "tier": "medium"
+    },
+    {
+     "name": "Papaya",
+     "tier": "niche"
+    },
+    {
+     "name": "Pomegranate",
+     "tier": "niche"
+    },
+    {
+     "name": "Fig",
+     "tier": "niche"
+    },
+    {
+     "name": "Apricot",
+     "tier": "niche"
+    },
+    {
+     "name": "Plum",
+     "tier": "niche"
+    },
+    {
+     "name": "Lychee",
+     "tier": "niche"
+    },
+    {
+     "name": "Dragon fruit",
+     "tier": "niche"
+    },
+    {
+     "name": "Guava",
+     "tier": "niche"
+    },
+    {
+     "name": "Passion fruit",
+     "tier": "niche"
+    },
+    {
+     "name": "Persimmon",
+     "tier": "niche"
+    },
+    {
+     "name": "Starfruit",
+     "tier": "niche"
+    },
+    {
+     "name": "Cantaloupe",
+     "tier": "niche"
+    },
+    {
+     "name": "Honeydew",
+     "tier": "niche"
+    },
+    {
+     "name": "Raspberry",
+     "tier": "niche"
+    },
+    {
+     "name": "Blackberry",
+     "tier": "niche"
+    },
+    {
+     "name": "Cranberry",
+     "tier": "niche"
+    },
+    {
+     "name": "Coconut",
+     "tier": "niche"
+    },
+    {
+     "name": "Tangerine",
+     "tier": "niche"
+    },
+    {
+     "name": "Durian",
+     "tier": "niche"
+    },
+    {
+     "name": "Jackfruit",
+     "tier": "niche"
+    },
+    {
+     "name": "Kumquat",
+     "tier": "niche"
+    },
+    {
+     "name": "Gooseberry",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Carrot",
+    "Potato",
+    "Broccoli"
+   ]
+  },
+  {
+   "prompt": "Name a vegetable.",
+   "topic": "Food",
+   "answers": [
+    {
+     "name": "Carrot",
+     "tier": "broad"
+    },
+    {
+     "name": "Broccoli",
+     "tier": "broad"
+    },
+    {
+     "name": "Potato",
+     "tier": "broad"
+    },
+    {
+     "name": "Lettuce",
+     "tier": "broad"
+    },
+    {
+     "name": "Corn",
+     "tier": "broad"
+    },
+    {
+     "name": "Tomato",
+     "tier": "broad"
+    },
+    {
+     "name": "Spinach",
+     "tier": "medium"
+    },
+    {
+     "name": "Celery",
+     "tier": "medium"
+    },
+    {
+     "name": "Cucumber",
+     "tier": "medium"
+    },
+    {
+     "name": "Onion",
+     "tier": "medium"
+    },
+    {
+     "name": "Peas",
+     "tier": "medium"
+    },
+    {
+     "name": "Green beans",
+     "tier": "medium"
+    },
+    {
+     "name": "Cauliflower",
+     "tier": "medium"
+    },
+    {
+     "name": "Pepper",
+     "tier": "medium"
+    },
+    {
+     "name": "Asparagus",
+     "tier": "niche"
+    },
+    {
+     "name": "Brussels sprouts",
+     "tier": "niche"
+    },
+    {
+     "name": "Kale",
+     "tier": "niche"
+    },
+    {
+     "name": "Zucchini",
+     "tier": "niche"
+    },
+    {
+     "name": "Eggplant",
+     "tier": "niche"
+    },
+    {
+     "name": "Radish",
+     "tier": "niche"
+    },
+    {
+     "name": "Beet",
+     "tier": "niche"
+    },
+    {
+     "name": "Turnip",
+     "tier": "niche"
+    },
+    {
+     "name": "Artichoke",
+     "tier": "niche"
+    },
+    {
+     "name": "Leek",
+     "tier": "niche"
+    },
+    {
+     "name": "Okra",
+     "tier": "niche"
+    },
+    {
+     "name": "Parsnip",
+     "tier": "niche"
+    },
+    {
+     "name": "Bok choy",
+     "tier": "niche"
+    },
+    {
+     "name": "Rutabaga",
+     "tier": "niche"
+    },
+    {
+     "name": "Kohlrabi",
+     "tier": "niche"
+    },
+    {
+     "name": "Sweet potato",
+     "tier": "niche"
+    },
+    {
+     "name": "Squash",
+     "tier": "niche"
+    },
+    {
+     "name": "Cabbage",
+     "tier": "niche"
+    },
+    {
+     "name": "Arugula",
+     "tier": "niche"
+    },
+    {
+     "name": "Watercress",
+     "tier": "niche"
+    },
+    {
+     "name": "Fennel",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Banana",
+    "Cherry",
+    "Grape"
+   ]
+  },
+  {
+   "prompt": "Name a breakfast food.",
+   "topic": "Food",
+   "answers": [
+    {
+     "name": "Pancakes",
+     "tier": "broad"
+    },
+    {
+     "name": "Eggs",
+     "tier": "broad"
+    },
+    {
+     "name": "Bacon",
+     "tier": "broad"
+    },
+    {
+     "name": "Cereal",
+     "tier": "broad"
+    },
+    {
+     "name": "Toast",
+     "tier": "broad"
+    },
+    {
+     "name": "Waffles",
+     "tier": "broad"
+    },
+    {
+     "name": "Oatmeal",
+     "tier": "medium"
+    },
+    {
+     "name": "Sausage",
+     "tier": "medium"
+    },
+    {
+     "name": "French toast",
+     "tier": "medium"
+    },
+    {
+     "name": "Bagel",
+     "tier": "medium"
+    },
+    {
+     "name": "Yogurt",
+     "tier": "medium"
+    },
+    {
+     "name": "Muffin",
+     "tier": "medium"
+    },
+    {
+     "name": "Hash browns",
+     "tier": "medium"
+    },
+    {
+     "name": "Omelet",
+     "tier": "medium"
+    },
+    {
+     "name": "Grits",
+     "tier": "niche"
+    },
+    {
+     "name": "Croissant",
+     "tier": "niche"
+    },
+    {
+     "name": "Granola",
+     "tier": "niche"
+    },
+    {
+     "name": "Biscuits and gravy",
+     "tier": "niche"
+    },
+    {
+     "name": "Breakfast burrito",
+     "tier": "niche"
+    },
+    {
+     "name": "Eggs Benedict",
+     "tier": "niche"
+    },
+    {
+     "name": "Smoothie bowl",
+     "tier": "niche"
+    },
+    {
+     "name": "Crepes",
+     "tier": "niche"
+    },
+    {
+     "name": "Donut",
+     "tier": "niche"
+    },
+    {
+     "name": "Cinnamon roll",
+     "tier": "niche"
+    },
+    {
+     "name": "Scone",
+     "tier": "niche"
+    },
+    {
+     "name": "Shakshuka",
+     "tier": "niche"
+    },
+    {
+     "name": "Congee",
+     "tier": "niche"
+    },
+    {
+     "name": "Avocado toast",
+     "tier": "niche"
+    },
+    {
+     "name": "Chilaquiles",
+     "tier": "niche"
+    },
+    {
+     "name": "Quiche",
+     "tier": "niche"
+    },
+    {
+     "name": "Porridge",
+     "tier": "niche"
+    },
+    {
+     "name": "Danish",
+     "tier": "niche"
+    },
+    {
+     "name": "Frittata",
+     "tier": "niche"
+    },
+    {
+     "name": "Huevos rancheros",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lasagna",
+    "Meatloaf",
+    "Sushi"
+   ]
+  },
+  {
+   "prompt": "Name an ice cream flavor.",
+   "topic": "Food",
+   "answers": [
+    {
+     "name": "Vanilla",
+     "tier": "broad"
+    },
+    {
+     "name": "Chocolate",
+     "tier": "broad"
+    },
+    {
+     "name": "Strawberry",
+     "tier": "broad"
+    },
+    {
+     "name": "Mint chocolate chip",
+     "tier": "broad"
+    },
+    {
+     "name": "Cookies and cream",
+     "tier": "broad"
+    },
+    {
+     "name": "Rocky road",
+     "tier": "medium"
+    },
+    {
+     "name": "Cookie dough",
+     "tier": "medium"
+    },
+    {
+     "name": "Butter pecan",
+     "tier": "medium"
+    },
+    {
+     "name": "Neapolitan",
+     "tier": "medium"
+    },
+    {
+     "name": "Coffee",
+     "tier": "medium"
+    },
+    {
+     "name": "Pistachio",
+     "tier": "medium"
+    },
+    {
+     "name": "Chocolate chip",
+     "tier": "medium"
+    },
+    {
+     "name": "Rum raisin",
+     "tier": "niche"
+    },
+    {
+     "name": "Moose tracks",
+     "tier": "niche"
+    },
+    {
+     "name": "Birthday cake",
+     "tier": "niche"
+    },
+    {
+     "name": "Salted caramel",
+     "tier": "niche"
+    },
+    {
+     "name": "Cherry Garcia",
+     "tier": "niche"
+    },
+    {
+     "name": "Black cherry",
+     "tier": "niche"
+    },
+    {
+     "name": "Peach",
+     "tier": "niche"
+    },
+    {
+     "name": "Matcha",
+     "tier": "niche"
+    },
+    {
+     "name": "Coconut",
+     "tier": "niche"
+    },
+    {
+     "name": "Mango",
+     "tier": "niche"
+    },
+    {
+     "name": "Sherbet",
+     "tier": "niche"
+    },
+    {
+     "name": "Spumoni",
+     "tier": "niche"
+    },
+    {
+     "name": "Dulce de leche",
+     "tier": "niche"
+    },
+    {
+     "name": "Ube",
+     "tier": "niche"
+    },
+    {
+     "name": "Lavender",
+     "tier": "niche"
+    },
+    {
+     "name": "Tutti frutti",
+     "tier": "niche"
+    },
+    {
+     "name": "Bubble gum",
+     "tier": "niche"
+    },
+    {
+     "name": "Cotton candy",
+     "tier": "niche"
+    },
+    {
+     "name": "Maple walnut",
+     "tier": "niche"
+    },
+    {
+     "name": "French vanilla",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ketchup",
+    "Mustard",
+    "Garlic bread"
+   ]
+  },
+  {
+   "prompt": "Name a sport played with a ball.",
+   "topic": "Sports",
+   "answers": [
+    {
+     "name": "Soccer",
+     "tier": "broad",
+     "aliases": [
+      "football"
+     ]
+    },
+    {
+     "name": "Basketball",
+     "tier": "broad"
+    },
+    {
+     "name": "Baseball",
+     "tier": "broad"
+    },
+    {
+     "name": "Tennis",
+     "tier": "broad"
+    },
+    {
+     "name": "Volleyball",
+     "tier": "broad"
+    },
+    {
+     "name": "Golf",
+     "tier": "broad"
+    },
+    {
+     "name": "American football",
+     "tier": "medium"
+    },
+    {
+     "name": "Softball",
+     "tier": "medium"
+    },
+    {
+     "name": "Rugby",
+     "tier": "medium"
+    },
+    {
+     "name": "Bowling",
+     "tier": "medium"
+    },
+    {
+     "name": "Cricket",
+     "tier": "medium"
+    },
+    {
+     "name": "Hockey",
+     "tier": "medium"
+    },
+    {
+     "name": "Table tennis",
+     "tier": "medium",
+     "aliases": [
+      "ping pong"
+     ]
+    },
+    {
+     "name": "Kickball",
+     "tier": "medium"
+    },
+    {
+     "name": "Lacrosse",
+     "tier": "niche"
+    },
+    {
+     "name": "Water polo",
+     "tier": "niche"
+    },
+    {
+     "name": "Handball",
+     "tier": "niche"
+    },
+    {
+     "name": "Squash",
+     "tier": "niche"
+    },
+    {
+     "name": "Racquetball",
+     "tier": "niche"
+    },
+    {
+     "name": "Badminton",
+     "tier": "niche"
+    },
+    {
+     "name": "Polo",
+     "tier": "niche"
+    },
+    {
+     "name": "Croquet",
+     "tier": "niche"
+    },
+    {
+     "name": "Pickleball",
+     "tier": "niche"
+    },
+    {
+     "name": "Dodgeball",
+     "tier": "niche"
+    },
+    {
+     "name": "Bocce",
+     "tier": "niche"
+    },
+    {
+     "name": "Netball",
+     "tier": "niche"
+    },
+    {
+     "name": "Field hockey",
+     "tier": "niche"
+    },
+    {
+     "name": "Hurling",
+     "tier": "niche"
+    },
+    {
+     "name": "Sepak takraw",
+     "tier": "niche"
+    },
+    {
+     "name": "Jai alai",
+     "tier": "niche"
+    },
+    {
+     "name": "Billiards",
+     "tier": "niche"
+    },
+    {
+     "name": "Gaelic football",
+     "tier": "niche"
+    },
+    {
+     "name": "Australian rules football",
+     "tier": "niche"
+    },
+    {
+     "name": "Four square",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Swimming",
+    "Archery",
+    "Fencing"
+   ]
+  },
+  {
+   "prompt": "Name an Olympic sport.",
+   "topic": "Sports",
+   "answers": [
+    {
+     "name": "Swimming",
+     "tier": "broad"
+    },
+    {
+     "name": "Gymnastics",
+     "tier": "broad"
+    },
+    {
+     "name": "Track and field",
+     "tier": "broad",
+     "aliases": [
+      "athletics"
+     ]
+    },
+    {
+     "name": "Basketball",
+     "tier": "broad"
+    },
+    {
+     "name": "Soccer",
+     "tier": "broad"
+    },
+    {
+     "name": "Diving",
+     "tier": "broad"
+    },
+    {
+     "name": "Boxing",
+     "tier": "medium"
+    },
+    {
+     "name": "Wrestling",
+     "tier": "medium"
+    },
+    {
+     "name": "Fencing",
+     "tier": "medium"
+    },
+    {
+     "name": "Archery",
+     "tier": "medium"
+    },
+    {
+     "name": "Rowing",
+     "tier": "medium"
+    },
+    {
+     "name": "Cycling",
+     "tier": "medium"
+    },
+    {
+     "name": "Skiing",
+     "tier": "medium"
+    },
+    {
+     "name": "Figure skating",
+     "tier": "medium"
+    },
+    {
+     "name": "Volleyball",
+     "tier": "medium"
+    },
+    {
+     "name": "Curling",
+     "tier": "niche"
+    },
+    {
+     "name": "Biathlon",
+     "tier": "niche"
+    },
+    {
+     "name": "Bobsled",
+     "tier": "niche"
+    },
+    {
+     "name": "Luge",
+     "tier": "niche"
+    },
+    {
+     "name": "Skeleton",
+     "tier": "niche"
+    },
+    {
+     "name": "Modern pentathlon",
+     "tier": "niche"
+    },
+    {
+     "name": "Triathlon",
+     "tier": "niche"
+    },
+    {
+     "name": "Equestrian",
+     "tier": "niche"
+    },
+    {
+     "name": "Judo",
+     "tier": "niche"
+    },
+    {
+     "name": "Taekwondo",
+     "tier": "niche"
+    },
+    {
+     "name": "Weightlifting",
+     "tier": "niche"
+    },
+    {
+     "name": "Canoeing",
+     "tier": "niche"
+    },
+    {
+     "name": "Sailing",
+     "tier": "niche"
+    },
+    {
+     "name": "Shooting",
+     "tier": "niche"
+    },
+    {
+     "name": "Badminton",
+     "tier": "niche"
+    },
+    {
+     "name": "Table tennis",
+     "tier": "niche"
+    },
+    {
+     "name": "Handball",
+     "tier": "niche"
+    },
+    {
+     "name": "Water polo",
+     "tier": "niche"
+    },
+    {
+     "name": "Skateboarding",
+     "tier": "niche"
+    },
+    {
+     "name": "Sport climbing",
+     "tier": "niche"
+    },
+    {
+     "name": "Surfing",
+     "tier": "niche"
+    },
+    {
+     "name": "Breakdancing",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Chess",
+    "Bowling",
+    "Darts"
+   ]
+  },
+  {
+   "prompt": "Name a board game or card game.",
+   "topic": "Games",
+   "answers": [
+    {
+     "name": "Monopoly",
+     "tier": "broad"
+    },
+    {
+     "name": "Chess",
+     "tier": "broad"
+    },
+    {
+     "name": "Checkers",
+     "tier": "broad"
+    },
+    {
+     "name": "Scrabble",
+     "tier": "broad"
+    },
+    {
+     "name": "Uno",
+     "tier": "broad"
+    },
+    {
+     "name": "Clue",
+     "tier": "broad"
+    },
+    {
+     "name": "Poker",
+     "tier": "medium"
+    },
+    {
+     "name": "Go Fish",
+     "tier": "medium"
+    },
+    {
+     "name": "Candy Land",
+     "tier": "medium"
+    },
+    {
+     "name": "Sorry!",
+     "tier": "medium"
+    },
+    {
+     "name": "Connect Four",
+     "tier": "medium"
+    },
+    {
+     "name": "Battleship",
+     "tier": "medium"
+    },
+    {
+     "name": "Solitaire",
+     "tier": "medium"
+    },
+    {
+     "name": "Life",
+     "tier": "medium",
+     "aliases": [
+      "The Game of Life"
+     ]
+    },
+    {
+     "name": "Trivial Pursuit",
+     "tier": "medium"
+    },
+    {
+     "name": "Risk",
+     "tier": "niche"
+    },
+    {
+     "name": "Catan",
+     "tier": "niche",
+     "aliases": [
+      "Settlers of Catan"
+     ]
+    },
+    {
+     "name": "Ticket to Ride",
+     "tier": "niche"
+    },
+    {
+     "name": "Backgammon",
+     "tier": "niche"
+    },
+    {
+     "name": "Mahjong",
+     "tier": "niche"
+    },
+    {
+     "name": "Go",
+     "tier": "niche"
+    },
+    {
+     "name": "Othello",
+     "tier": "niche"
+    },
+    {
+     "name": "Pictionary",
+     "tier": "niche"
+    },
+    {
+     "name": "Apples to Apples",
+     "tier": "niche"
+    },
+    {
+     "name": "Yahtzee",
+     "tier": "niche"
+    },
+    {
+     "name": "Mancala",
+     "tier": "niche"
+    },
+    {
+     "name": "Chutes and Ladders",
+     "tier": "niche"
+    },
+    {
+     "name": "Operation",
+     "tier": "niche"
+    },
+    {
+     "name": "Guess Who",
+     "tier": "niche"
+    },
+    {
+     "name": "Stratego",
+     "tier": "niche"
+    },
+    {
+     "name": "Crazy Eights",
+     "tier": "niche"
+    },
+    {
+     "name": "Rummy",
+     "tier": "niche"
+    },
+    {
+     "name": "Bridge",
+     "tier": "niche"
+    },
+    {
+     "name": "Hearts",
+     "tier": "niche"
+    },
+    {
+     "name": "Spades",
+     "tier": "niche"
+    },
+    {
+     "name": "Old Maid",
+     "tier": "niche"
+    },
+    {
+     "name": "War",
+     "tier": "niche"
+    },
+    {
+     "name": "Pandemic",
+     "tier": "niche"
+    },
+    {
+     "name": "Codenames",
+     "tier": "niche"
+    },
+    {
+     "name": "Exploding Kittens",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hopscotch",
+    "Tag",
+    "Hide and seek"
+   ]
+  },
+  {
+   "prompt": "Name a musical instrument.",
+   "topic": "Music",
+   "answers": [
+    {
+     "name": "Piano",
+     "tier": "broad"
+    },
+    {
+     "name": "Guitar",
+     "tier": "broad"
+    },
+    {
+     "name": "Drums",
+     "tier": "broad"
+    },
+    {
+     "name": "Violin",
+     "tier": "broad"
+    },
+    {
+     "name": "Trumpet",
+     "tier": "broad"
+    },
+    {
+     "name": "Flute",
+     "tier": "broad"
+    },
+    {
+     "name": "Saxophone",
+     "tier": "medium"
+    },
+    {
+     "name": "Cello",
+     "tier": "medium"
+    },
+    {
+     "name": "Clarinet",
+     "tier": "medium"
+    },
+    {
+     "name": "Trombone",
+     "tier": "medium"
+    },
+    {
+     "name": "Harp",
+     "tier": "medium"
+    },
+    {
+     "name": "Ukulele",
+     "tier": "medium"
+    },
+    {
+     "name": "Bass",
+     "tier": "medium"
+    },
+    {
+     "name": "Keyboard",
+     "tier": "medium"
+    },
+    {
+     "name": "Tuba",
+     "tier": "medium"
+    },
+    {
+     "name": "Oboe",
+     "tier": "niche"
+    },
+    {
+     "name": "Bassoon",
+     "tier": "niche"
+    },
+    {
+     "name": "French horn",
+     "tier": "niche"
+    },
+    {
+     "name": "Viola",
+     "tier": "niche"
+    },
+    {
+     "name": "Harmonica",
+     "tier": "niche"
+    },
+    {
+     "name": "Accordion",
+     "tier": "niche"
+    },
+    {
+     "name": "Banjo",
+     "tier": "niche"
+    },
+    {
+     "name": "Mandolin",
+     "tier": "niche"
+    },
+    {
+     "name": "Xylophone",
+     "tier": "niche"
+    },
+    {
+     "name": "Marimba",
+     "tier": "niche"
+    },
+    {
+     "name": "Bagpipes",
+     "tier": "niche"
+    },
+    {
+     "name": "Sitar",
+     "tier": "niche"
+    },
+    {
+     "name": "Didgeridoo",
+     "tier": "niche"
+    },
+    {
+     "name": "Piccolo",
+     "tier": "niche"
+    },
+    {
+     "name": "Tambourine",
+     "tier": "niche"
+    },
+    {
+     "name": "Triangle",
+     "tier": "niche"
+    },
+    {
+     "name": "Timpani",
+     "tier": "niche"
+    },
+    {
+     "name": "Theremin",
+     "tier": "niche"
+    },
+    {
+     "name": "Harpsichord",
+     "tier": "niche"
+    },
+    {
+     "name": "Kazoo",
+     "tier": "niche"
+    },
+    {
+     "name": "Steel drum",
+     "tier": "niche"
+    },
+    {
+     "name": "Bongo",
+     "tier": "niche"
+    },
+    {
+     "name": "Glockenspiel",
+     "tier": "niche"
+    },
+    {
+     "name": "Lute",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Microphone",
+    "Amplifier",
+    "Speaker"
+   ]
+  },
+  {
+   "prompt": "Name a pet that people keep at home.",
+   "topic": "Animals",
+   "answers": [
+    {
+     "name": "Dog",
+     "tier": "broad"
+    },
+    {
+     "name": "Cat",
+     "tier": "broad"
+    },
+    {
+     "name": "Fish",
+     "tier": "broad",
+     "aliases": [
+      "goldfish"
+     ]
+    },
+    {
+     "name": "Hamster",
+     "tier": "broad"
+    },
+    {
+     "name": "Rabbit",
+     "tier": "broad",
+     "aliases": [
+      "bunny"
+     ]
+    },
+    {
+     "name": "Bird",
+     "tier": "broad"
+    },
+    {
+     "name": "Guinea pig",
+     "tier": "medium"
+    },
+    {
+     "name": "Turtle",
+     "tier": "medium"
+    },
+    {
+     "name": "Parrot",
+     "tier": "medium"
+    },
+    {
+     "name": "Snake",
+     "tier": "medium"
+    },
+    {
+     "name": "Lizard",
+     "tier": "medium"
+    },
+    {
+     "name": "Mouse",
+     "tier": "medium"
+    },
+    {
+     "name": "Gerbil",
+     "tier": "medium"
+    },
+    {
+     "name": "Ferret",
+     "tier": "medium"
+    },
+    {
+     "name": "Hermit crab",
+     "tier": "medium"
+    },
+    {
+     "name": "Bearded dragon",
+     "tier": "niche"
+    },
+    {
+     "name": "Gecko",
+     "tier": "niche"
+    },
+    {
+     "name": "Chinchilla",
+     "tier": "niche"
+    },
+    {
+     "name": "Hedgehog",
+     "tier": "niche"
+    },
+    {
+     "name": "Tarantula",
+     "tier": "niche"
+    },
+    {
+     "name": "Axolotl",
+     "tier": "niche"
+    },
+    {
+     "name": "Rat",
+     "tier": "niche"
+    },
+    {
+     "name": "Canary",
+     "tier": "niche"
+    },
+    {
+     "name": "Cockatiel",
+     "tier": "niche"
+    },
+    {
+     "name": "Budgie",
+     "tier": "niche",
+     "aliases": [
+      "parakeet"
+     ]
+    },
+    {
+     "name": "Iguana",
+     "tier": "niche"
+    },
+    {
+     "name": "Frog",
+     "tier": "niche"
+    },
+    {
+     "name": "Sugar glider",
+     "tier": "niche"
+    },
+    {
+     "name": "Chicken",
+     "tier": "niche"
+    },
+    {
+     "name": "Pig",
+     "tier": "niche"
+    },
+    {
+     "name": "Horse",
+     "tier": "niche"
+    },
+    {
+     "name": "Goat",
+     "tier": "niche"
+    },
+    {
+     "name": "Betta fish",
+     "tier": "niche"
+    },
+    {
+     "name": "Tortoise",
+     "tier": "niche"
+    },
+    {
+     "name": "Duck",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lion",
+    "Shark",
+    "Giraffe"
+   ]
+  },
+  {
+   "prompt": "Name an animal you might see at a zoo.",
+   "topic": "Animals",
+   "answers": [
+    {
+     "name": "Lion",
+     "tier": "broad"
+    },
+    {
+     "name": "Tiger",
+     "tier": "broad"
+    },
+    {
+     "name": "Elephant",
+     "tier": "broad"
+    },
+    {
+     "name": "Giraffe",
+     "tier": "broad"
+    },
+    {
+     "name": "Monkey",
+     "tier": "broad"
+    },
+    {
+     "name": "Zebra",
+     "tier": "broad"
+    },
+    {
+     "name": "Bear",
+     "tier": "medium"
+    },
+    {
+     "name": "Penguin",
+     "tier": "medium"
+    },
+    {
+     "name": "Gorilla",
+     "tier": "medium"
+    },
+    {
+     "name": "Hippo",
+     "tier": "medium"
+    },
+    {
+     "name": "Kangaroo",
+     "tier": "medium"
+    },
+    {
+     "name": "Panda",
+     "tier": "medium"
+    },
+    {
+     "name": "Rhino",
+     "tier": "medium"
+    },
+    {
+     "name": "Flamingo",
+     "tier": "medium"
+    },
+    {
+     "name": "Chimpanzee",
+     "tier": "medium"
+    },
+    {
+     "name": "Orangutan",
+     "tier": "niche"
+    },
+    {
+     "name": "Lemur",
+     "tier": "niche"
+    },
+    {
+     "name": "Meerkat",
+     "tier": "niche"
+    },
+    {
+     "name": "Sloth",
+     "tier": "niche"
+    },
+    {
+     "name": "Okapi",
+     "tier": "niche"
+    },
+    {
+     "name": "Red panda",
+     "tier": "niche"
+    },
+    {
+     "name": "Koala",
+     "tier": "niche"
+    },
+    {
+     "name": "Capybara",
+     "tier": "niche"
+    },
+    {
+     "name": "Tapir",
+     "tier": "niche"
+    },
+    {
+     "name": "Anteater",
+     "tier": "niche"
+    },
+    {
+     "name": "Snow leopard",
+     "tier": "niche"
+    },
+    {
+     "name": "Cheetah",
+     "tier": "niche"
+    },
+    {
+     "name": "Jaguar",
+     "tier": "niche"
+    },
+    {
+     "name": "Komodo dragon",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar bear",
+     "tier": "niche"
+    },
+    {
+     "name": "Gibbon",
+     "tier": "niche"
+    },
+    {
+     "name": "Camel",
+     "tier": "niche"
+    },
+    {
+     "name": "Ostrich",
+     "tier": "niche"
+    },
+    {
+     "name": "Peacock",
+     "tier": "niche"
+    },
+    {
+     "name": "Otter",
+     "tier": "niche"
+    },
+    {
+     "name": "Bison",
+     "tier": "niche"
+    },
+    {
+     "name": "Wolf",
+     "tier": "niche"
+    },
+    {
+     "name": "Alligator",
+     "tier": "niche"
+    },
+    {
+     "name": "Hyena",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Dog",
+    "Cat",
+    "Hamster"
+   ]
+  },
+  {
+   "prompt": "Name a sea creature.",
+   "topic": "Animals",
+   "answers": [
+    {
+     "name": "Shark",
+     "tier": "broad"
+    },
+    {
+     "name": "Whale",
+     "tier": "broad"
+    },
+    {
+     "name": "Dolphin",
+     "tier": "broad"
+    },
+    {
+     "name": "Octopus",
+     "tier": "broad"
+    },
+    {
+     "name": "Jellyfish",
+     "tier": "broad"
+    },
+    {
+     "name": "Starfish",
+     "tier": "broad",
+     "aliases": [
+      "sea star"
+     ]
+    },
+    {
+     "name": "Crab",
+     "tier": "medium"
+    },
+    {
+     "name": "Lobster",
+     "tier": "medium"
+    },
+    {
+     "name": "Sea turtle",
+     "tier": "medium"
+    },
+    {
+     "name": "Seal",
+     "tier": "medium"
+    },
+    {
+     "name": "Squid",
+     "tier": "medium"
+    },
+    {
+     "name": "Clownfish",
+     "tier": "medium"
+    },
+    {
+     "name": "Stingray",
+     "tier": "medium"
+    },
+    {
+     "name": "Seahorse",
+     "tier": "medium"
+    },
+    {
+     "name": "Sea urchin",
+     "tier": "medium"
+    },
+    {
+     "name": "Manatee",
+     "tier": "niche"
+    },
+    {
+     "name": "Walrus",
+     "tier": "niche"
+    },
+    {
+     "name": "Narwhal",
+     "tier": "niche"
+    },
+    {
+     "name": "Orca",
+     "tier": "niche",
+     "aliases": [
+      "killer whale"
+     ]
+    },
+    {
+     "name": "Eel",
+     "tier": "niche"
+    },
+    {
+     "name": "Barracuda",
+     "tier": "niche"
+    },
+    {
+     "name": "Swordfish",
+     "tier": "niche"
+    },
+    {
+     "name": "Manta ray",
+     "tier": "niche"
+    },
+    {
+     "name": "Pufferfish",
+     "tier": "niche"
+    },
+    {
+     "name": "Anglerfish",
+     "tier": "niche"
+    },
+    {
+     "name": "Coral",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea anemone",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea cucumber",
+     "tier": "niche"
+    },
+    {
+     "name": "Nudibranch",
+     "tier": "niche"
+    },
+    {
+     "name": "Cuttlefish",
+     "tier": "niche"
+    },
+    {
+     "name": "Krill",
+     "tier": "niche"
+    },
+    {
+     "name": "Hammerhead shark",
+     "tier": "niche"
+    },
+    {
+     "name": "Beluga",
+     "tier": "niche"
+    },
+    {
+     "name": "Blue whale",
+     "tier": "niche"
+    },
+    {
+     "name": "Humpback whale",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea otter",
+     "tier": "niche"
+    },
+    {
+     "name": "Tuna",
+     "tier": "niche"
+    },
+    {
+     "name": "Marlin",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Frog",
+    "Beaver",
+    "Alligator"
+   ]
+  },
+  {
+   "prompt": "Name a bird.",
+   "topic": "Animals",
+   "answers": [
+    {
+     "name": "Eagle",
+     "tier": "broad"
+    },
+    {
+     "name": "Robin",
+     "tier": "broad"
+    },
+    {
+     "name": "Penguin",
+     "tier": "broad"
+    },
+    {
+     "name": "Owl",
+     "tier": "broad"
+    },
+    {
+     "name": "Parrot",
+     "tier": "broad"
+    },
+    {
+     "name": "Pigeon",
+     "tier": "broad"
+    },
+    {
+     "name": "Crow",
+     "tier": "medium"
+    },
+    {
+     "name": "Blue jay",
+     "tier": "medium"
+    },
+    {
+     "name": "Cardinal",
+     "tier": "medium"
+    },
+    {
+     "name": "Flamingo",
+     "tier": "medium"
+    },
+    {
+     "name": "Hawk",
+     "tier": "medium"
+    },
+    {
+     "name": "Hummingbird",
+     "tier": "medium"
+    },
+    {
+     "name": "Duck",
+     "tier": "medium"
+    },
+    {
+     "name": "Swan",
+     "tier": "medium"
+    },
+    {
+     "name": "Peacock",
+     "tier": "medium"
+    },
+    {
+     "name": "Ostrich",
+     "tier": "medium"
+    },
+    {
+     "name": "Pelican",
+     "tier": "niche"
+    },
+    {
+     "name": "Toucan",
+     "tier": "niche"
+    },
+    {
+     "name": "Woodpecker",
+     "tier": "niche"
+    },
+    {
+     "name": "Falcon",
+     "tier": "niche"
+    },
+    {
+     "name": "Vulture",
+     "tier": "niche"
+    },
+    {
+     "name": "Seagull",
+     "tier": "niche"
+    },
+    {
+     "name": "Albatross",
+     "tier": "niche"
+    },
+    {
+     "name": "Heron",
+     "tier": "niche"
+    },
+    {
+     "name": "Stork",
+     "tier": "niche"
+    },
+    {
+     "name": "Crane",
+     "tier": "niche"
+    },
+    {
+     "name": "Kiwi",
+     "tier": "niche"
+    },
+    {
+     "name": "Emu",
+     "tier": "niche"
+    },
+    {
+     "name": "Puffin",
+     "tier": "niche"
+    },
+    {
+     "name": "Sparrow",
+     "tier": "niche"
+    },
+    {
+     "name": "Finch",
+     "tier": "niche"
+    },
+    {
+     "name": "Starling",
+     "tier": "niche"
+    },
+    {
+     "name": "Magpie",
+     "tier": "niche"
+    },
+    {
+     "name": "Kingfisher",
+     "tier": "niche"
+    },
+    {
+     "name": "Condor",
+     "tier": "niche"
+    },
+    {
+     "name": "Roadrunner",
+     "tier": "niche"
+    },
+    {
+     "name": "Cockatoo",
+     "tier": "niche"
+    },
+    {
+     "name": "Macaw",
+     "tier": "niche"
+    },
+    {
+     "name": "Goose",
+     "tier": "niche"
+    },
+    {
+     "name": "Turkey",
+     "tier": "niche"
+    },
+    {
+     "name": "Osprey",
+     "tier": "niche"
+    },
+    {
+     "name": "Loon",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bat",
+    "Butterfly",
+    "Flying squirrel"
+   ]
+  },
+  {
+   "prompt": "Name an insect or bug.",
+   "topic": "Animals",
+   "answers": [
+    {
+     "name": "Ant",
+     "tier": "broad"
+    },
+    {
+     "name": "Bee",
+     "tier": "broad"
+    },
+    {
+     "name": "Butterfly",
+     "tier": "broad"
+    },
+    {
+     "name": "Fly",
+     "tier": "broad"
+    },
+    {
+     "name": "Mosquito",
+     "tier": "broad"
+    },
+    {
+     "name": "Spider",
+     "tier": "broad"
+    },
+    {
+     "name": "Ladybug",
+     "tier": "medium"
+    },
+    {
+     "name": "Grasshopper",
+     "tier": "medium"
+    },
+    {
+     "name": "Cockroach",
+     "tier": "medium"
+    },
+    {
+     "name": "Beetle",
+     "tier": "medium"
+    },
+    {
+     "name": "Dragonfly",
+     "tier": "medium"
+    },
+    {
+     "name": "Moth",
+     "tier": "medium"
+    },
+    {
+     "name": "Wasp",
+     "tier": "medium"
+    },
+    {
+     "name": "Cricket",
+     "tier": "medium"
+    },
+    {
+     "name": "Firefly",
+     "tier": "medium"
+    },
+    {
+     "name": "Praying mantis",
+     "tier": "niche"
+    },
+    {
+     "name": "Termite",
+     "tier": "niche"
+    },
+    {
+     "name": "Flea",
+     "tier": "niche"
+    },
+    {
+     "name": "Tick",
+     "tier": "niche"
+    },
+    {
+     "name": "Stick insect",
+     "tier": "niche"
+    },
+    {
+     "name": "Cicada",
+     "tier": "niche"
+    },
+    {
+     "name": "Earwig",
+     "tier": "niche"
+    },
+    {
+     "name": "Aphid",
+     "tier": "niche"
+    },
+    {
+     "name": "Weevil",
+     "tier": "niche"
+    },
+    {
+     "name": "Silverfish",
+     "tier": "niche"
+    },
+    {
+     "name": "Centipede",
+     "tier": "niche"
+    },
+    {
+     "name": "Millipede",
+     "tier": "niche"
+    },
+    {
+     "name": "Scorpion",
+     "tier": "niche"
+    },
+    {
+     "name": "Hornet",
+     "tier": "niche"
+    },
+    {
+     "name": "Bumblebee",
+     "tier": "niche"
+    },
+    {
+     "name": "Caterpillar",
+     "tier": "niche"
+    },
+    {
+     "name": "Gnat",
+     "tier": "niche"
+    },
+    {
+     "name": "Lice",
+     "tier": "niche"
+    },
+    {
+     "name": "Locust",
+     "tier": "niche"
+    },
+    {
+     "name": "Katydid",
+     "tier": "niche"
+    },
+    {
+     "name": "Water strider",
+     "tier": "niche"
+    },
+    {
+     "name": "Dung beetle",
+     "tier": "niche"
+    },
+    {
+     "name": "Monarch butterfly",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Earthworm",
+    "Snail",
+    "Frog"
+   ]
+  },
+  {
+   "prompt": "Name a dog breed.",
+   "topic": "Animals",
+   "answers": [
+    {
+     "name": "Labrador retriever",
+     "tier": "broad",
+     "aliases": [
+      "lab"
+     ]
+    },
+    {
+     "name": "Golden retriever",
+     "tier": "broad"
+    },
+    {
+     "name": "German shepherd",
+     "tier": "broad"
+    },
+    {
+     "name": "Poodle",
+     "tier": "broad"
+    },
+    {
+     "name": "Bulldog",
+     "tier": "broad"
+    },
+    {
+     "name": "Beagle",
+     "tier": "broad"
+    },
+    {
+     "name": "Chihuahua",
+     "tier": "medium"
+    },
+    {
+     "name": "Pug",
+     "tier": "medium"
+    },
+    {
+     "name": "Dachshund",
+     "tier": "medium"
+    },
+    {
+     "name": "Husky",
+     "tier": "medium",
+     "aliases": [
+      "Siberian husky"
+     ]
+    },
+    {
+     "name": "Boxer",
+     "tier": "medium"
+    },
+    {
+     "name": "Rottweiler",
+     "tier": "medium"
+    },
+    {
+     "name": "Corgi",
+     "tier": "medium"
+    },
+    {
+     "name": "Great Dane",
+     "tier": "medium"
+    },
+    {
+     "name": "Dalmatian",
+     "tier": "medium"
+    },
+    {
+     "name": "Shih Tzu",
+     "tier": "niche"
+    },
+    {
+     "name": "Yorkshire terrier",
+     "tier": "niche",
+     "aliases": [
+      "Yorkie"
+     ]
+    },
+    {
+     "name": "Border collie",
+     "tier": "niche"
+    },
+    {
+     "name": "Australian shepherd",
+     "tier": "niche"
+    },
+    {
+     "name": "Doberman",
+     "tier": "niche"
+    },
+    {
+     "name": "Pit bull",
+     "tier": "niche"
+    },
+    {
+     "name": "Greyhound",
+     "tier": "niche"
+    },
+    {
+     "name": "Basset hound",
+     "tier": "niche"
+    },
+    {
+     "name": "Bloodhound",
+     "tier": "niche"
+    },
+    {
+     "name": "Saint Bernard",
+     "tier": "niche"
+    },
+    {
+     "name": "Newfoundland",
+     "tier": "niche"
+    },
+    {
+     "name": "Bernese mountain dog",
+     "tier": "niche"
+    },
+    {
+     "name": "Shiba Inu",
+     "tier": "niche"
+    },
+    {
+     "name": "Akita",
+     "tier": "niche"
+    },
+    {
+     "name": "Pomeranian",
+     "tier": "niche"
+    },
+    {
+     "name": "Maltese",
+     "tier": "niche"
+    },
+    {
+     "name": "Cocker spaniel",
+     "tier": "niche"
+    },
+    {
+     "name": "Schnauzer",
+     "tier": "niche"
+    },
+    {
+     "name": "Weimaraner",
+     "tier": "niche"
+    },
+    {
+     "name": "Whippet",
+     "tier": "niche"
+    },
+    {
+     "name": "Samoyed",
+     "tier": "niche"
+    },
+    {
+     "name": "Afghan hound",
+     "tier": "niche"
+    },
+    {
+     "name": "Bichon frise",
+     "tier": "niche"
+    },
+    {
+     "name": "Vizsla",
+     "tier": "niche"
+    },
+    {
+     "name": "Chow chow",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Persian",
+    "Siamese",
+    "Maine coon"
+   ]
+  },
+  {
+   "prompt": "Name a holiday celebrated in the United States.",
+   "topic": "Holidays",
+   "answers": [
+    {
+     "name": "Christmas",
+     "tier": "broad"
+    },
+    {
+     "name": "Thanksgiving",
+     "tier": "broad"
+    },
+    {
+     "name": "Halloween",
+     "tier": "broad"
+    },
+    {
+     "name": "Fourth of July",
+     "tier": "broad",
+     "aliases": [
+      "Independence Day"
+     ]
+    },
+    {
+     "name": "New Year's Day",
+     "tier": "broad"
+    },
+    {
+     "name": "Easter",
+     "tier": "broad"
+    },
+    {
+     "name": "Valentine's Day",
+     "tier": "medium"
+    },
+    {
+     "name": "Memorial Day",
+     "tier": "medium"
+    },
+    {
+     "name": "Labor Day",
+     "tier": "medium"
+    },
+    {
+     "name": "Martin Luther King Jr. Day",
+     "tier": "medium",
+     "aliases": [
+      "MLK Day"
+     ]
+    },
+    {
+     "name": "Mother's Day",
+     "tier": "medium"
+    },
+    {
+     "name": "Father's Day",
+     "tier": "medium"
+    },
+    {
+     "name": "St. Patrick's Day",
+     "tier": "medium"
+    },
+    {
+     "name": "Hanukkah",
+     "tier": "medium"
+    },
+    {
+     "name": "Juneteenth",
+     "tier": "niche"
+    },
+    {
+     "name": "Presidents' Day",
+     "tier": "niche"
+    },
+    {
+     "name": "Veterans Day",
+     "tier": "niche"
+    },
+    {
+     "name": "Columbus Day",
+     "tier": "niche"
+    },
+    {
+     "name": "Indigenous Peoples' Day",
+     "tier": "niche"
+    },
+    {
+     "name": "Groundhog Day",
+     "tier": "niche"
+    },
+    {
+     "name": "Kwanzaa",
+     "tier": "niche"
+    },
+    {
+     "name": "Diwali",
+     "tier": "niche"
+    },
+    {
+     "name": "Passover",
+     "tier": "niche"
+    },
+    {
+     "name": "Yom Kippur",
+     "tier": "niche"
+    },
+    {
+     "name": "Rosh Hashanah",
+     "tier": "niche"
+    },
+    {
+     "name": "Eid al-Fitr",
+     "tier": "niche"
+    },
+    {
+     "name": "Lunar New Year",
+     "tier": "niche"
+    },
+    {
+     "name": "Cinco de Mayo",
+     "tier": "niche"
+    },
+    {
+     "name": "Mardi Gras",
+     "tier": "niche"
+    },
+    {
+     "name": "Earth Day",
+     "tier": "niche"
+    },
+    {
+     "name": "Flag Day",
+     "tier": "niche"
+    },
+    {
+     "name": "April Fools' Day",
+     "tier": "niche"
+    },
+    {
+     "name": "Arbor Day",
+     "tier": "niche"
+    },
+    {
+     "name": "Election Day",
+     "tier": "niche"
+    },
+    {
+     "name": "Boxing Day",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bastille Day",
+    "Guy Fawkes Night",
+    "Canada Day"
+   ]
+  },
+  {
+   "prompt": "Name something you might find in a kitchen.",
+   "topic": "Home",
+   "answers": [
+    {
+     "name": "Refrigerator",
+     "tier": "broad",
+     "aliases": [
+      "fridge"
+     ]
+    },
+    {
+     "name": "Stove",
+     "tier": "broad"
+    },
+    {
+     "name": "Oven",
+     "tier": "broad"
+    },
+    {
+     "name": "Microwave",
+     "tier": "broad"
+    },
+    {
+     "name": "Sink",
+     "tier": "broad"
+    },
+    {
+     "name": "Toaster",
+     "tier": "broad"
+    },
+    {
+     "name": "Blender",
+     "tier": "medium"
+    },
+    {
+     "name": "Dishwasher",
+     "tier": "medium"
+    },
+    {
+     "name": "Spatula",
+     "tier": "medium"
+    },
+    {
+     "name": "Pot",
+     "tier": "medium"
+    },
+    {
+     "name": "Pan",
+     "tier": "medium"
+    },
+    {
+     "name": "Kettle",
+     "tier": "medium"
+    },
+    {
+     "name": "Coffee maker",
+     "tier": "medium"
+    },
+    {
+     "name": "Cutting board",
+     "tier": "medium"
+    },
+    {
+     "name": "Knife",
+     "tier": "medium"
+    },
+    {
+     "name": "Colander",
+     "tier": "niche"
+    },
+    {
+     "name": "Whisk",
+     "tier": "niche"
+    },
+    {
+     "name": "Ladle",
+     "tier": "niche"
+    },
+    {
+     "name": "Tongs",
+     "tier": "niche"
+    },
+    {
+     "name": "Can opener",
+     "tier": "niche"
+    },
+    {
+     "name": "Rolling pin",
+     "tier": "niche"
+    },
+    {
+     "name": "Grater",
+     "tier": "niche"
+    },
+    {
+     "name": "Peeler",
+     "tier": "niche"
+    },
+    {
+     "name": "Measuring cups",
+     "tier": "niche"
+    },
+    {
+     "name": "Oven mitts",
+     "tier": "niche"
+    },
+    {
+     "name": "Food processor",
+     "tier": "niche"
+    },
+    {
+     "name": "Stand mixer",
+     "tier": "niche"
+    },
+    {
+     "name": "Air fryer",
+     "tier": "niche"
+    },
+    {
+     "name": "Slow cooker",
+     "tier": "niche"
+    },
+    {
+     "name": "Pressure cooker",
+     "tier": "niche"
+    },
+    {
+     "name": "Waffle iron",
+     "tier": "niche"
+    },
+    {
+     "name": "Garlic press",
+     "tier": "niche"
+    },
+    {
+     "name": "Mortar and pestle",
+     "tier": "niche"
+    },
+    {
+     "name": "Salad spinner",
+     "tier": "niche"
+    },
+    {
+     "name": "Baking sheet",
+     "tier": "niche"
+    },
+    {
+     "name": "Corkscrew",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Timer",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bathtub",
+    "Lawn mower",
+    "Pillow"
+   ]
+  },
+  {
+   "prompt": "Name something you might find in a bathroom.",
+   "topic": "Home",
+   "answers": [
+    {
+     "name": "Toilet",
+     "tier": "broad"
+    },
+    {
+     "name": "Sink",
+     "tier": "broad"
+    },
+    {
+     "name": "Shower",
+     "tier": "broad"
+    },
+    {
+     "name": "Bathtub",
+     "tier": "broad"
+    },
+    {
+     "name": "Toothbrush",
+     "tier": "broad"
+    },
+    {
+     "name": "Towel",
+     "tier": "broad"
+    },
+    {
+     "name": "Toothpaste",
+     "tier": "medium"
+    },
+    {
+     "name": "Soap",
+     "tier": "medium"
+    },
+    {
+     "name": "Mirror",
+     "tier": "medium"
+    },
+    {
+     "name": "Shampoo",
+     "tier": "medium"
+    },
+    {
+     "name": "Toilet paper",
+     "tier": "medium"
+    },
+    {
+     "name": "Comb",
+     "tier": "medium"
+    },
+    {
+     "name": "Hairbrush",
+     "tier": "medium"
+    },
+    {
+     "name": "Bath mat",
+     "tier": "medium"
+    },
+    {
+     "name": "Plunger",
+     "tier": "medium"
+    },
+    {
+     "name": "Conditioner",
+     "tier": "niche"
+    },
+    {
+     "name": "Loofah",
+     "tier": "niche"
+    },
+    {
+     "name": "Razor",
+     "tier": "niche"
+    },
+    {
+     "name": "Shaving cream",
+     "tier": "niche"
+    },
+    {
+     "name": "Floss",
+     "tier": "niche"
+    },
+    {
+     "name": "Mouthwash",
+     "tier": "niche"
+    },
+    {
+     "name": "Hair dryer",
+     "tier": "niche"
+    },
+    {
+     "name": "Cotton swabs",
+     "tier": "niche"
+    },
+    {
+     "name": "Shower curtain",
+     "tier": "niche"
+    },
+    {
+     "name": "Medicine cabinet",
+     "tier": "niche"
+    },
+    {
+     "name": "Scale",
+     "tier": "niche"
+    },
+    {
+     "name": "Washcloth",
+     "tier": "niche"
+    },
+    {
+     "name": "Lotion",
+     "tier": "niche"
+    },
+    {
+     "name": "Deodorant",
+     "tier": "niche"
+    },
+    {
+     "name": "Tissues",
+     "tier": "niche"
+    },
+    {
+     "name": "Rubber duck",
+     "tier": "niche"
+    },
+    {
+     "name": "Toilet brush",
+     "tier": "niche"
+    },
+    {
+     "name": "Nail clippers",
+     "tier": "niche"
+    },
+    {
+     "name": "Tweezers",
+     "tier": "niche"
+    },
+    {
+     "name": "Bath bomb",
+     "tier": "niche"
+    },
+    {
+     "name": "Bidet",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Stapler",
+    "Frying pan",
+    "Lawn chair"
+   ]
+  },
+  {
+   "prompt": "Name something people take to the beach.",
+   "topic": "Outdoors",
+   "answers": [
+    {
+     "name": "Towel",
+     "tier": "broad"
+    },
+    {
+     "name": "Sunscreen",
+     "tier": "broad"
+    },
+    {
+     "name": "Sunglasses",
+     "tier": "broad"
+    },
+    {
+     "name": "Swimsuit",
+     "tier": "broad"
+    },
+    {
+     "name": "Umbrella",
+     "tier": "broad"
+    },
+    {
+     "name": "Bucket",
+     "tier": "broad"
+    },
+    {
+     "name": "Beach ball",
+     "tier": "medium"
+    },
+    {
+     "name": "Shovel",
+     "tier": "medium"
+    },
+    {
+     "name": "Cooler",
+     "tier": "medium"
+    },
+    {
+     "name": "Flip-flops",
+     "tier": "medium"
+    },
+    {
+     "name": "Hat",
+     "tier": "medium"
+    },
+    {
+     "name": "Chair",
+     "tier": "medium"
+    },
+    {
+     "name": "Surfboard",
+     "tier": "medium"
+    },
+    {
+     "name": "Water bottle",
+     "tier": "medium"
+    },
+    {
+     "name": "Snorkel",
+     "tier": "niche"
+    },
+    {
+     "name": "Goggles",
+     "tier": "niche"
+    },
+    {
+     "name": "Boogie board",
+     "tier": "niche"
+    },
+    {
+     "name": "Kite",
+     "tier": "niche"
+    },
+    {
+     "name": "Frisbee",
+     "tier": "niche"
+    },
+    {
+     "name": "Book",
+     "tier": "niche"
+    },
+    {
+     "name": "Speaker",
+     "tier": "niche"
+    },
+    {
+     "name": "Blanket",
+     "tier": "niche"
+    },
+    {
+     "name": "Sand toys",
+     "tier": "niche"
+    },
+    {
+     "name": "Pool noodle",
+     "tier": "niche"
+    },
+    {
+     "name": "Life jacket",
+     "tier": "niche"
+    },
+    {
+     "name": "Tent",
+     "tier": "niche"
+    },
+    {
+     "name": "Inflatable raft",
+     "tier": "niche"
+    },
+    {
+     "name": "Snacks",
+     "tier": "niche"
+    },
+    {
+     "name": "Volleyball",
+     "tier": "niche"
+    },
+    {
+     "name": "Fishing pole",
+     "tier": "niche"
+    },
+    {
+     "name": "Metal detector",
+     "tier": "niche"
+    },
+    {
+     "name": "Wetsuit",
+     "tier": "niche"
+    },
+    {
+     "name": "Paddleboard",
+     "tier": "niche"
+    },
+    {
+     "name": "Aloe vera",
+     "tier": "niche"
+    },
+    {
+     "name": "Cover-up",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Snow boots",
+    "Mittens",
+    "Ice skates"
+   ]
+  },
+  {
+   "prompt": "Name something people bring on a camping trip.",
+   "topic": "Outdoors",
+   "answers": [
+    {
+     "name": "Tent",
+     "tier": "broad"
+    },
+    {
+     "name": "Sleeping bag",
+     "tier": "broad"
+    },
+    {
+     "name": "Flashlight",
+     "tier": "broad"
+    },
+    {
+     "name": "Marshmallows",
+     "tier": "broad"
+    },
+    {
+     "name": "Backpack",
+     "tier": "broad"
+    },
+    {
+     "name": "Water",
+     "tier": "broad"
+    },
+    {
+     "name": "Lantern",
+     "tier": "medium"
+    },
+    {
+     "name": "Matches",
+     "tier": "medium"
+    },
+    {
+     "name": "Firewood",
+     "tier": "medium"
+    },
+    {
+     "name": "Cooler",
+     "tier": "medium"
+    },
+    {
+     "name": "Bug spray",
+     "tier": "medium"
+    },
+    {
+     "name": "First aid kit",
+     "tier": "medium"
+    },
+    {
+     "name": "Map",
+     "tier": "medium"
+    },
+    {
+     "name": "Compass",
+     "tier": "medium"
+    },
+    {
+     "name": "Pillow",
+     "tier": "medium"
+    },
+    {
+     "name": "Hatchet",
+     "tier": "niche"
+    },
+    {
+     "name": "Pocketknife",
+     "tier": "niche"
+    },
+    {
+     "name": "Camp stove",
+     "tier": "niche"
+    },
+    {
+     "name": "Hammock",
+     "tier": "niche"
+    },
+    {
+     "name": "Headlamp",
+     "tier": "niche"
+    },
+    {
+     "name": "Rope",
+     "tier": "niche"
+    },
+    {
+     "name": "Tarp",
+     "tier": "niche"
+    },
+    {
+     "name": "Water filter",
+     "tier": "niche"
+    },
+    {
+     "name": "Trail mix",
+     "tier": "niche"
+    },
+    {
+     "name": "S'mores",
+     "tier": "niche"
+    },
+    {
+     "name": "Fishing gear",
+     "tier": "niche"
+    },
+    {
+     "name": "Binoculars",
+     "tier": "niche"
+    },
+    {
+     "name": "Hiking boots",
+     "tier": "niche"
+    },
+    {
+     "name": "Rain jacket",
+     "tier": "niche"
+    },
+    {
+     "name": "Duct tape",
+     "tier": "niche"
+    },
+    {
+     "name": "Whistle",
+     "tier": "niche"
+    },
+    {
+     "name": "Bear spray",
+     "tier": "niche"
+    },
+    {
+     "name": "Folding chair",
+     "tier": "niche"
+    },
+    {
+     "name": "Sunscreen",
+     "tier": "niche"
+    },
+    {
+     "name": "Toilet paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Portable charger",
+     "tier": "niche"
+    },
+    {
+     "name": "Mess kit",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Television",
+    "Vacuum cleaner",
+    "Dishwasher"
+   ]
+  },
+  {
+   "prompt": "Name a type of weather or weather event.",
+   "topic": "Nature",
+   "answers": [
+    {
+     "name": "Rain",
+     "tier": "broad"
+    },
+    {
+     "name": "Snow",
+     "tier": "broad"
+    },
+    {
+     "name": "Sunny",
+     "tier": "broad"
+    },
+    {
+     "name": "Wind",
+     "tier": "broad"
+    },
+    {
+     "name": "Thunderstorm",
+     "tier": "broad"
+    },
+    {
+     "name": "Tornado",
+     "tier": "broad"
+    },
+    {
+     "name": "Hurricane",
+     "tier": "medium"
+    },
+    {
+     "name": "Fog",
+     "tier": "medium"
+    },
+    {
+     "name": "Hail",
+     "tier": "medium"
+    },
+    {
+     "name": "Lightning",
+     "tier": "medium"
+    },
+    {
+     "name": "Blizzard",
+     "tier": "medium"
+    },
+    {
+     "name": "Sleet",
+     "tier": "medium"
+    },
+    {
+     "name": "Drizzle",
+     "tier": "medium"
+    },
+    {
+     "name": "Cloudy",
+     "tier": "medium"
+    },
+    {
+     "name": "Heat wave",
+     "tier": "medium"
+    },
+    {
+     "name": "Monsoon",
+     "tier": "niche"
+    },
+    {
+     "name": "Typhoon",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyclone",
+     "tier": "niche"
+    },
+    {
+     "name": "Dust storm",
+     "tier": "niche"
+    },
+    {
+     "name": "Sandstorm",
+     "tier": "niche"
+    },
+    {
+     "name": "Ice storm",
+     "tier": "niche"
+    },
+    {
+     "name": "Freezing rain",
+     "tier": "niche"
+    },
+    {
+     "name": "Frost",
+     "tier": "niche"
+    },
+    {
+     "name": "Drought",
+     "tier": "niche"
+    },
+    {
+     "name": "Flash flood",
+     "tier": "niche"
+    },
+    {
+     "name": "Derecho",
+     "tier": "niche"
+    },
+    {
+     "name": "Waterspout",
+     "tier": "niche"
+    },
+    {
+     "name": "Rainbow",
+     "tier": "niche"
+    },
+    {
+     "name": "Dew",
+     "tier": "niche"
+    },
+    {
+     "name": "Mist",
+     "tier": "niche"
+    },
+    {
+     "name": "Haze",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar vortex",
+     "tier": "niche"
+    },
+    {
+     "name": "Nor'easter",
+     "tier": "niche"
+    },
+    {
+     "name": "Squall",
+     "tier": "niche"
+    },
+    {
+     "name": "Graupel",
+     "tier": "niche"
+    },
+    {
+     "name": "Whiteout",
+     "tier": "niche"
+    },
+    {
+     "name": "El Niño",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Earthquake",
+    "Volcano",
+    "Tsunami"
+   ]
+  },
+  {
+   "prompt": "Name a profession or job.",
+   "topic": "Everyday Life",
+   "answers": [
+    {
+     "name": "Doctor",
+     "tier": "broad"
+    },
+    {
+     "name": "Teacher",
+     "tier": "broad"
+    },
+    {
+     "name": "Firefighter",
+     "tier": "broad"
+    },
+    {
+     "name": "Police officer",
+     "tier": "broad"
+    },
+    {
+     "name": "Nurse",
+     "tier": "broad"
+    },
+    {
+     "name": "Chef",
+     "tier": "broad"
+    },
+    {
+     "name": "Lawyer",
+     "tier": "medium"
+    },
+    {
+     "name": "Engineer",
+     "tier": "medium"
+    },
+    {
+     "name": "Dentist",
+     "tier": "medium"
+    },
+    {
+     "name": "Pilot",
+     "tier": "medium"
+    },
+    {
+     "name": "Farmer",
+     "tier": "medium"
+    },
+    {
+     "name": "Mechanic",
+     "tier": "medium"
+    },
+    {
+     "name": "Plumber",
+     "tier": "medium"
+    },
+    {
+     "name": "Electrician",
+     "tier": "medium"
+    },
+    {
+     "name": "Scientist",
+     "tier": "medium"
+    },
+    {
+     "name": "Artist",
+     "tier": "medium"
+    },
+    {
+     "name": "Veterinarian",
+     "tier": "niche"
+    },
+    {
+     "name": "Architect",
+     "tier": "niche"
+    },
+    {
+     "name": "Accountant",
+     "tier": "niche"
+    },
+    {
+     "name": "Pharmacist",
+     "tier": "niche"
+    },
+    {
+     "name": "Librarian",
+     "tier": "niche"
+    },
+    {
+     "name": "Carpenter",
+     "tier": "niche"
+    },
+    {
+     "name": "Journalist",
+     "tier": "niche"
+    },
+    {
+     "name": "Astronaut",
+     "tier": "niche"
+    },
+    {
+     "name": "Barber",
+     "tier": "niche"
+    },
+    {
+     "name": "Florist",
+     "tier": "niche"
+    },
+    {
+     "name": "Lifeguard",
+     "tier": "niche"
+    },
+    {
+     "name": "Mail carrier",
+     "tier": "niche"
+    },
+    {
+     "name": "Paramedic",
+     "tier": "niche"
+    },
+    {
+     "name": "Judge",
+     "tier": "niche"
+    },
+    {
+     "name": "Translator",
+     "tier": "niche"
+    },
+    {
+     "name": "Zookeeper",
+     "tier": "niche"
+    },
+    {
+     "name": "Locksmith",
+     "tier": "niche"
+    },
+    {
+     "name": "Surgeon",
+     "tier": "niche"
+    },
+    {
+     "name": "Therapist",
+     "tier": "niche"
+    },
+    {
+     "name": "Software developer",
+     "tier": "niche"
+    },
+    {
+     "name": "Real estate agent",
+     "tier": "niche"
+    },
+    {
+     "name": "Tailor",
+     "tier": "niche"
+    },
+    {
+     "name": "Welder",
+     "tier": "niche"
+    },
+    {
+     "name": "Baker",
+     "tier": "niche"
+    },
+    {
+     "name": "Butcher",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hobby",
+    "Weekend",
+    "Vacation"
+   ]
+  },
+  {
+   "prompt": "Name a type of vehicle.",
+   "topic": "Everyday Life",
+   "answers": [
+    {
+     "name": "Car",
+     "tier": "broad"
+    },
+    {
+     "name": "Bus",
+     "tier": "broad"
+    },
+    {
+     "name": "Truck",
+     "tier": "broad"
+    },
+    {
+     "name": "Train",
+     "tier": "broad"
+    },
+    {
+     "name": "Airplane",
+     "tier": "broad"
+    },
+    {
+     "name": "Bicycle",
+     "tier": "broad"
+    },
+    {
+     "name": "Motorcycle",
+     "tier": "medium"
+    },
+    {
+     "name": "Boat",
+     "tier": "medium"
+    },
+    {
+     "name": "Helicopter",
+     "tier": "medium"
+    },
+    {
+     "name": "Van",
+     "tier": "medium"
+    },
+    {
+     "name": "Taxi",
+     "tier": "medium"
+    },
+    {
+     "name": "Scooter",
+     "tier": "medium"
+    },
+    {
+     "name": "Subway",
+     "tier": "medium"
+    },
+    {
+     "name": "Tractor",
+     "tier": "medium"
+    },
+    {
+     "name": "Ambulance",
+     "tier": "medium"
+    },
+    {
+     "name": "Fire truck",
+     "tier": "niche"
+    },
+    {
+     "name": "Tank",
+     "tier": "niche"
+    },
+    {
+     "name": "Submarine",
+     "tier": "niche"
+    },
+    {
+     "name": "Hovercraft",
+     "tier": "niche"
+    },
+    {
+     "name": "Blimp",
+     "tier": "niche"
+    },
+    {
+     "name": "Hot air balloon",
+     "tier": "niche"
+    },
+    {
+     "name": "Segway",
+     "tier": "niche"
+    },
+    {
+     "name": "Golf cart",
+     "tier": "niche"
+    },
+    {
+     "name": "Snowmobile",
+     "tier": "niche"
+    },
+    {
+     "name": "Jet ski",
+     "tier": "niche"
+    },
+    {
+     "name": "Forklift",
+     "tier": "niche"
+    },
+    {
+     "name": "Bulldozer",
+     "tier": "niche"
+    },
+    {
+     "name": "Limousine",
+     "tier": "niche"
+    },
+    {
+     "name": "Trolley",
+     "tier": "niche"
+    },
+    {
+     "name": "Tram",
+     "tier": "niche"
+    },
+    {
+     "name": "Rickshaw",
+     "tier": "niche"
+    },
+    {
+     "name": "Unicycle",
+     "tier": "niche"
+    },
+    {
+     "name": "Skateboard",
+     "tier": "niche"
+    },
+    {
+     "name": "Yacht",
+     "tier": "niche"
+    },
+    {
+     "name": "Canoe",
+     "tier": "niche"
+    },
+    {
+     "name": "Kayak",
+     "tier": "niche"
+    },
+    {
+     "name": "Monorail",
+     "tier": "niche"
+    },
+    {
+     "name": "Rocket",
+     "tier": "niche"
+    },
+    {
+     "name": "Cement mixer",
+     "tier": "niche"
+    },
+    {
+     "name": "Garbage truck",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Highway",
+    "Gas station",
+    "Traffic light"
+   ]
+  },
+  {
+   "prompt": "Name a famous fairy tale or children's story.",
+   "topic": "Stories",
+   "answers": [
+    {
+     "name": "Cinderella",
+     "tier": "broad"
+    },
+    {
+     "name": "Snow White",
+     "tier": "broad"
+    },
+    {
+     "name": "Little Red Riding Hood",
+     "tier": "broad"
+    },
+    {
+     "name": "Goldilocks and the Three Bears",
+     "tier": "broad"
+    },
+    {
+     "name": "The Three Little Pigs",
+     "tier": "broad"
+    },
+    {
+     "name": "Jack and the Beanstalk",
+     "tier": "broad"
+    },
+    {
+     "name": "Sleeping Beauty",
+     "tier": "medium"
+    },
+    {
+     "name": "Rapunzel",
+     "tier": "medium"
+    },
+    {
+     "name": "Hansel and Gretel",
+     "tier": "medium"
+    },
+    {
+     "name": "Beauty and the Beast",
+     "tier": "medium"
+    },
+    {
+     "name": "The Little Mermaid",
+     "tier": "medium"
+    },
+    {
+     "name": "Rumpelstiltskin",
+     "tier": "medium"
+    },
+    {
+     "name": "Pinocchio",
+     "tier": "medium"
+    },
+    {
+     "name": "The Ugly Duckling",
+     "tier": "medium"
+    },
+    {
+     "name": "The Princess and the Pea",
+     "tier": "niche"
+    },
+    {
+     "name": "The Frog Prince",
+     "tier": "niche"
+    },
+    {
+     "name": "The Gingerbread Man",
+     "tier": "niche"
+    },
+    {
+     "name": "The Emperor's New Clothes",
+     "tier": "niche"
+    },
+    {
+     "name": "Puss in Boots",
+     "tier": "niche"
+    },
+    {
+     "name": "The Elves and the Shoemaker",
+     "tier": "niche"
+    },
+    {
+     "name": "The Snow Queen",
+     "tier": "niche"
+    },
+    {
+     "name": "Thumbelina",
+     "tier": "niche"
+    },
+    {
+     "name": "The Pied Piper of Hamelin",
+     "tier": "niche"
+    },
+    {
+     "name": "The Tortoise and the Hare",
+     "tier": "niche"
+    },
+    {
+     "name": "The Boy Who Cried Wolf",
+     "tier": "niche"
+    },
+    {
+     "name": "Aladdin",
+     "tier": "niche"
+    },
+    {
+     "name": "Peter Pan",
+     "tier": "niche"
+    },
+    {
+     "name": "Alice in Wonderland",
+     "tier": "niche"
+    },
+    {
+     "name": "The Velveteen Rabbit",
+     "tier": "niche"
+    },
+    {
+     "name": "The Little Match Girl",
+     "tier": "niche"
+    },
+    {
+     "name": "Bluebeard",
+     "tier": "niche"
+    },
+    {
+     "name": "The Twelve Dancing Princesses",
+     "tier": "niche"
+    },
+    {
+     "name": "Chicken Little",
+     "tier": "niche"
+    },
+    {
+     "name": "Stone Soup",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Romeo and Juliet",
+    "Hamlet",
+    "The Odyssey"
+   ]
+  },
+  {
+   "prompt": "Name a superhero.",
+   "topic": "Pop Culture",
+   "answers": [
+    {
+     "name": "Superman",
+     "tier": "broad"
+    },
+    {
+     "name": "Batman",
+     "tier": "broad"
+    },
+    {
+     "name": "Spider-Man",
+     "tier": "broad"
+    },
+    {
+     "name": "Wonder Woman",
+     "tier": "broad"
+    },
+    {
+     "name": "Iron Man",
+     "tier": "broad"
+    },
+    {
+     "name": "Captain America",
+     "tier": "broad"
+    },
+    {
+     "name": "Hulk",
+     "tier": "medium"
+    },
+    {
+     "name": "Thor",
+     "tier": "medium"
+    },
+    {
+     "name": "Black Panther",
+     "tier": "medium"
+    },
+    {
+     "name": "Flash",
+     "tier": "medium"
+    },
+    {
+     "name": "Aquaman",
+     "tier": "medium"
+    },
+    {
+     "name": "Wolverine",
+     "tier": "medium"
+    },
+    {
+     "name": "Black Widow",
+     "tier": "medium"
+    },
+    {
+     "name": "Green Lantern",
+     "tier": "medium"
+    },
+    {
+     "name": "Captain Marvel",
+     "tier": "medium"
+    },
+    {
+     "name": "Doctor Strange",
+     "tier": "niche"
+    },
+    {
+     "name": "Ant-Man",
+     "tier": "niche"
+    },
+    {
+     "name": "Hawkeye",
+     "tier": "niche"
+    },
+    {
+     "name": "Scarlet Witch",
+     "tier": "niche"
+    },
+    {
+     "name": "Vision",
+     "tier": "niche"
+    },
+    {
+     "name": "Daredevil",
+     "tier": "niche"
+    },
+    {
+     "name": "Deadpool",
+     "tier": "niche"
+    },
+    {
+     "name": "Storm",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyclops",
+     "tier": "niche"
+    },
+    {
+     "name": "Green Arrow",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyborg",
+     "tier": "niche"
+    },
+    {
+     "name": "Martian Manhunter",
+     "tier": "niche"
+    },
+    {
+     "name": "Supergirl",
+     "tier": "niche"
+    },
+    {
+     "name": "Batgirl",
+     "tier": "niche"
+    },
+    {
+     "name": "Robin",
+     "tier": "niche"
+    },
+    {
+     "name": "Ms. Marvel",
+     "tier": "niche"
+    },
+    {
+     "name": "Shazam",
+     "tier": "niche"
+    },
+    {
+     "name": "Silver Surfer",
+     "tier": "niche"
+    },
+    {
+     "name": "Falcon",
+     "tier": "niche"
+    },
+    {
+     "name": "Moon Knight",
+     "tier": "niche"
+    },
+    {
+     "name": "Static",
+     "tier": "niche"
+    },
+    {
+     "name": "Nightwing",
+     "tier": "niche"
+    },
+    {
+     "name": "Blue Beetle",
+     "tier": "niche"
+    },
+    {
+     "name": "Miles Morales",
+     "tier": "niche"
+    },
+    {
+     "name": "Gambit",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Joker",
+    "Thanos",
+    "Lex Luthor"
+   ]
+  },
+  {
+   "prompt": "Name a language spoken in the world.",
+   "topic": "World",
+   "answers": [
+    {
+     "name": "English",
+     "tier": "broad"
+    },
+    {
+     "name": "Spanish",
+     "tier": "broad"
+    },
+    {
+     "name": "Chinese",
+     "tier": "broad",
+     "aliases": [
+      "Mandarin"
+     ]
+    },
+    {
+     "name": "French",
+     "tier": "broad"
+    },
+    {
+     "name": "Arabic",
+     "tier": "broad"
+    },
+    {
+     "name": "Hindi",
+     "tier": "broad"
+    },
+    {
+     "name": "Portuguese",
+     "tier": "medium"
+    },
+    {
+     "name": "Russian",
+     "tier": "medium"
+    },
+    {
+     "name": "Japanese",
+     "tier": "medium"
+    },
+    {
+     "name": "German",
+     "tier": "medium"
+    },
+    {
+     "name": "Korean",
+     "tier": "medium"
+    },
+    {
+     "name": "Italian",
+     "tier": "medium"
+    },
+    {
+     "name": "Bengali",
+     "tier": "medium"
+    },
+    {
+     "name": "Urdu",
+     "tier": "medium"
+    },
+    {
+     "name": "Turkish",
+     "tier": "medium"
+    },
+    {
+     "name": "Swahili",
+     "tier": "niche"
+    },
+    {
+     "name": "Vietnamese",
+     "tier": "niche"
+    },
+    {
+     "name": "Tagalog",
+     "tier": "niche"
+    },
+    {
+     "name": "Persian",
+     "tier": "niche",
+     "aliases": [
+      "Farsi"
+     ]
+    },
+    {
+     "name": "Polish",
+     "tier": "niche"
+    },
+    {
+     "name": "Dutch",
+     "tier": "niche"
+    },
+    {
+     "name": "Greek",
+     "tier": "niche"
+    },
+    {
+     "name": "Hebrew",
+     "tier": "niche"
+    },
+    {
+     "name": "Thai",
+     "tier": "niche"
+    },
+    {
+     "name": "Indonesian",
+     "tier": "niche"
+    },
+    {
+     "name": "Tamil",
+     "tier": "niche"
+    },
+    {
+     "name": "Telugu",
+     "tier": "niche"
+    },
+    {
+     "name": "Punjabi",
+     "tier": "niche"
+    },
+    {
+     "name": "Ukrainian",
+     "tier": "niche"
+    },
+    {
+     "name": "Cantonese",
+     "tier": "niche"
+    },
+    {
+     "name": "Yoruba",
+     "tier": "niche"
+    },
+    {
+     "name": "Amharic",
+     "tier": "niche"
+    },
+    {
+     "name": "Zulu",
+     "tier": "niche"
+    },
+    {
+     "name": "Hausa",
+     "tier": "niche"
+    },
+    {
+     "name": "Navajo",
+     "tier": "niche"
+    },
+    {
+     "name": "Quechua",
+     "tier": "niche"
+    },
+    {
+     "name": "Welsh",
+     "tier": "niche"
+    },
+    {
+     "name": "Irish",
+     "tier": "niche"
+    },
+    {
+     "name": "Icelandic",
+     "tier": "niche"
+    },
+    {
+     "name": "Finnish",
+     "tier": "niche"
+    },
+    {
+     "name": "Hungarian",
+     "tier": "niche"
+    },
+    {
+     "name": "Swedish",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Morse code",
+    "Klingon",
+    "Elvish"
+   ]
+  },
+  {
+   "prompt": "Name a famous building or landmark in the world.",
+   "topic": "World",
+   "answers": [
+    {
+     "name": "Eiffel Tower",
+     "tier": "broad"
+    },
+    {
+     "name": "Statue of Liberty",
+     "tier": "broad"
+    },
+    {
+     "name": "Great Wall of China",
+     "tier": "broad"
+    },
+    {
+     "name": "Taj Mahal",
+     "tier": "broad"
+    },
+    {
+     "name": "Pyramids of Giza",
+     "tier": "broad"
+    },
+    {
+     "name": "Colosseum",
+     "tier": "broad"
+    },
+    {
+     "name": "Big Ben",
+     "tier": "medium"
+    },
+    {
+     "name": "Leaning Tower of Pisa",
+     "tier": "medium"
+    },
+    {
+     "name": "Sydney Opera House",
+     "tier": "medium"
+    },
+    {
+     "name": "Machu Picchu",
+     "tier": "medium"
+    },
+    {
+     "name": "Golden Gate Bridge",
+     "tier": "medium"
+    },
+    {
+     "name": "Mount Rushmore",
+     "tier": "medium"
+    },
+    {
+     "name": "Stonehenge",
+     "tier": "medium"
+    },
+    {
+     "name": "Christ the Redeemer",
+     "tier": "medium"
+    },
+    {
+     "name": "Empire State Building",
+     "tier": "medium"
+    },
+    {
+     "name": "Burj Khalifa",
+     "tier": "niche"
+    },
+    {
+     "name": "Petra",
+     "tier": "niche"
+    },
+    {
+     "name": "Angkor Wat",
+     "tier": "niche"
+    },
+    {
+     "name": "Acropolis",
+     "tier": "niche"
+    },
+    {
+     "name": "Parthenon",
+     "tier": "niche"
+    },
+    {
+     "name": "Sagrada Familia",
+     "tier": "niche"
+    },
+    {
+     "name": "Neuschwanstein Castle",
+     "tier": "niche"
+    },
+    {
+     "name": "Kremlin",
+     "tier": "niche"
+    },
+    {
+     "name": "Forbidden City",
+     "tier": "niche"
+    },
+    {
+     "name": "Chichén Itzá",
+     "tier": "niche"
+    },
+    {
+     "name": "Alhambra",
+     "tier": "niche"
+    },
+    {
+     "name": "Hagia Sophia",
+     "tier": "niche"
+    },
+    {
+     "name": "Tower of London",
+     "tier": "niche"
+    },
+    {
+     "name": "Space Needle",
+     "tier": "niche"
+    },
+    {
+     "name": "CN Tower",
+     "tier": "niche"
+    },
+    {
+     "name": "Louvre Pyramid",
+     "tier": "niche"
+    },
+    {
+     "name": "Gateway Arch",
+     "tier": "niche"
+    },
+    {
+     "name": "Brandenburg Gate",
+     "tier": "niche"
+    },
+    {
+     "name": "Moai",
+     "tier": "niche"
+    },
+    {
+     "name": "Arc de Triomphe",
+     "tier": "niche"
+    },
+    {
+     "name": "Buckingham Palace",
+     "tier": "niche"
+    },
+    {
+     "name": "Notre-Dame",
+     "tier": "niche"
+    },
+    {
+     "name": "Tower Bridge",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Grand Canyon",
+    "Niagara Falls",
+    "Mount Everest"
+   ]
+  },
+  {
+   "prompt": "Name a famous scientist or inventor.",
+   "topic": "History",
+   "answers": [
+    {
+     "name": "Albert Einstein",
+     "tier": "broad",
+     "aliases": [
+      "Einstein"
+     ]
+    },
+    {
+     "name": "Isaac Newton",
+     "tier": "broad",
+     "aliases": [
+      "Newton"
+     ]
+    },
+    {
+     "name": "Thomas Edison",
+     "tier": "broad",
+     "aliases": [
+      "Edison"
+     ]
+    },
+    {
+     "name": "Marie Curie",
+     "tier": "broad",
+     "aliases": [
+      "Curie"
+     ]
+    },
+    {
+     "name": "Galileo",
+     "tier": "broad"
+    },
+    {
+     "name": "Charles Darwin",
+     "tier": "broad",
+     "aliases": [
+      "Darwin"
+     ]
+    },
+    {
+     "name": "Nikola Tesla",
+     "tier": "medium",
+     "aliases": [
+      "Tesla"
+     ]
+    },
+    {
+     "name": "Benjamin Franklin",
+     "tier": "medium",
+     "aliases": [
+      "Franklin"
+     ]
+    },
+    {
+     "name": "Alexander Graham Bell",
+     "tier": "medium",
+     "aliases": [
+      "Bell"
+     ]
+    },
+    {
+     "name": "Stephen Hawking",
+     "tier": "medium",
+     "aliases": [
+      "Hawking"
+     ]
+    },
+    {
+     "name": "Wright brothers",
+     "tier": "medium"
+    },
+    {
+     "name": "Leonardo da Vinci",
+     "tier": "medium"
+    },
+    {
+     "name": "Louis Pasteur",
+     "tier": "medium",
+     "aliases": [
+      "Pasteur"
+     ]
+    },
+    {
+     "name": "Ada Lovelace",
+     "tier": "niche"
+    },
+    {
+     "name": "Alan Turing",
+     "tier": "niche"
+    },
+    {
+     "name": "Rosalind Franklin",
+     "tier": "niche"
+    },
+    {
+     "name": "George Washington Carver",
+     "tier": "niche"
+    },
+    {
+     "name": "Johannes Gutenberg",
+     "tier": "niche",
+     "aliases": [
+      "Gutenberg"
+     ]
+    },
+    {
+     "name": "Nicolaus Copernicus",
+     "tier": "niche",
+     "aliases": [
+      "Copernicus"
+     ]
+    },
+    {
+     "name": "Gregor Mendel",
+     "tier": "niche",
+     "aliases": [
+      "Mendel"
+     ]
+    },
+    {
+     "name": "James Watt",
+     "tier": "niche"
+    },
+    {
+     "name": "Michael Faraday",
+     "tier": "niche",
+     "aliases": [
+      "Faraday"
+     ]
+    },
+    {
+     "name": "Archimedes",
+     "tier": "niche"
+    },
+    {
+     "name": "Rachel Carson",
+     "tier": "niche"
+    },
+    {
+     "name": "Katherine Johnson",
+     "tier": "niche"
+    },
+    {
+     "name": "Grace Hopper",
+     "tier": "niche"
+    },
+    {
+     "name": "Tim Berners-Lee",
+     "tier": "niche"
+    },
+    {
+     "name": "Guglielmo Marconi",
+     "tier": "niche",
+     "aliases": [
+      "Marconi"
+     ]
+    },
+    {
+     "name": "Alexander Fleming",
+     "tier": "niche",
+     "aliases": [
+      "Fleming"
+     ]
+    },
+    {
+     "name": "Dmitri Mendeleev",
+     "tier": "niche",
+     "aliases": [
+      "Mendeleev"
+     ]
+    },
+    {
+     "name": "Jane Goodall",
+     "tier": "niche"
+    },
+    {
+     "name": "Hedy Lamarr",
+     "tier": "niche"
+    },
+    {
+     "name": "Eli Whitney",
+     "tier": "niche"
+    },
+    {
+     "name": "Samuel Morse",
+     "tier": "niche"
+    },
+    {
+     "name": "Neil deGrasse Tyson",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "William Shakespeare",
+    "Napoleon",
+    "Mozart"
+   ]
+  },
+  {
+   "prompt": "Name a body of water or water feature.",
+   "topic": "Nature",
+   "answers": [
+    {
+     "name": "Ocean",
+     "tier": "broad"
+    },
+    {
+     "name": "Lake",
+     "tier": "broad"
+    },
+    {
+     "name": "River",
+     "tier": "broad"
+    },
+    {
+     "name": "Pond",
+     "tier": "broad"
+    },
+    {
+     "name": "Sea",
+     "tier": "broad"
+    },
+    {
+     "name": "Waterfall",
+     "tier": "broad"
+    },
+    {
+     "name": "Stream",
+     "tier": "medium"
+    },
+    {
+     "name": "Creek",
+     "tier": "medium"
+    },
+    {
+     "name": "Bay",
+     "tier": "medium"
+    },
+    {
+     "name": "Gulf",
+     "tier": "medium"
+    },
+    {
+     "name": "Lagoon",
+     "tier": "medium"
+    },
+    {
+     "name": "Canal",
+     "tier": "medium"
+    },
+    {
+     "name": "Swamp",
+     "tier": "medium"
+    },
+    {
+     "name": "Marsh",
+     "tier": "medium"
+    },
+    {
+     "name": "Reservoir",
+     "tier": "medium"
+    },
+    {
+     "name": "Fjord",
+     "tier": "niche"
+    },
+    {
+     "name": "Estuary",
+     "tier": "niche"
+    },
+    {
+     "name": "Delta",
+     "tier": "niche"
+    },
+    {
+     "name": "Strait",
+     "tier": "niche"
+    },
+    {
+     "name": "Cove",
+     "tier": "niche"
+    },
+    {
+     "name": "Inlet",
+     "tier": "niche"
+    },
+    {
+     "name": "Geyser",
+     "tier": "niche"
+    },
+    {
+     "name": "Hot spring",
+     "tier": "niche"
+    },
+    {
+     "name": "Oasis",
+     "tier": "niche"
+    },
+    {
+     "name": "Bayou",
+     "tier": "niche"
+    },
+    {
+     "name": "Wetland",
+     "tier": "niche"
+    },
+    {
+     "name": "Brook",
+     "tier": "niche"
+    },
+    {
+     "name": "Rapids",
+     "tier": "niche"
+    },
+    {
+     "name": "Spring",
+     "tier": "niche"
+    },
+    {
+     "name": "Glacier",
+     "tier": "niche"
+    },
+    {
+     "name": "Tributary",
+     "tier": "niche"
+    },
+    {
+     "name": "Channel",
+     "tier": "niche"
+    },
+    {
+     "name": "Sound",
+     "tier": "niche"
+    },
+    {
+     "name": "Atoll",
+     "tier": "niche"
+    },
+    {
+     "name": "Tarn",
+     "tier": "niche"
+    },
+    {
+     "name": "Oxbow lake",
+     "tier": "niche"
+    },
+    {
+     "name": "Aquifer",
+     "tier": "niche"
+    },
+    {
+     "name": "Bog",
+     "tier": "niche"
+    },
+    {
+     "name": "Moat",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Desert",
+    "Mesa",
+    "Canyon"
+   ]
+  },
+  {
+   "prompt": "Name a type of tree.",
+   "topic": "Nature",
+   "answers": [
+    {
+     "name": "Oak",
+     "tier": "broad"
+    },
+    {
+     "name": "Maple",
+     "tier": "broad"
+    },
+    {
+     "name": "Pine",
+     "tier": "broad"
+    },
+    {
+     "name": "Palm",
+     "tier": "broad"
+    },
+    {
+     "name": "Apple",
+     "tier": "broad"
+    },
+    {
+     "name": "Birch",
+     "tier": "broad"
+    },
+    {
+     "name": "Willow",
+     "tier": "medium"
+    },
+    {
+     "name": "Cherry",
+     "tier": "medium"
+    },
+    {
+     "name": "Redwood",
+     "tier": "medium"
+    },
+    {
+     "name": "Spruce",
+     "tier": "medium"
+    },
+    {
+     "name": "Cedar",
+     "tier": "medium"
+    },
+    {
+     "name": "Elm",
+     "tier": "medium"
+    },
+    {
+     "name": "Fir",
+     "tier": "medium"
+    },
+    {
+     "name": "Christmas tree",
+     "tier": "medium"
+    },
+    {
+     "name": "Sequoia",
+     "tier": "medium"
+    },
+    {
+     "name": "Ash",
+     "tier": "niche"
+    },
+    {
+     "name": "Beech",
+     "tier": "niche"
+    },
+    {
+     "name": "Cypress",
+     "tier": "niche"
+    },
+    {
+     "name": "Hickory",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnolia",
+     "tier": "niche"
+    },
+    {
+     "name": "Sycamore",
+     "tier": "niche"
+    },
+    {
+     "name": "Walnut",
+     "tier": "niche"
+    },
+    {
+     "name": "Aspen",
+     "tier": "niche"
+    },
+    {
+     "name": "Poplar",
+     "tier": "niche"
+    },
+    {
+     "name": "Dogwood",
+     "tier": "niche"
+    },
+    {
+     "name": "Baobab",
+     "tier": "niche"
+    },
+    {
+     "name": "Eucalyptus",
+     "tier": "niche"
+    },
+    {
+     "name": "Juniper",
+     "tier": "niche"
+    },
+    {
+     "name": "Hemlock",
+     "tier": "niche"
+    },
+    {
+     "name": "Larch",
+     "tier": "niche"
+    },
+    {
+     "name": "Mahogany",
+     "tier": "niche"
+    },
+    {
+     "name": "Teak",
+     "tier": "niche"
+    },
+    {
+     "name": "Ginkgo",
+     "tier": "niche"
+    },
+    {
+     "name": "Banyan",
+     "tier": "niche"
+    },
+    {
+     "name": "Olive",
+     "tier": "niche"
+    },
+    {
+     "name": "Bonsai",
+     "tier": "niche"
+    },
+    {
+     "name": "Joshua tree",
+     "tier": "niche"
+    },
+    {
+     "name": "Chestnut",
+     "tier": "niche"
+    },
+    {
+     "name": "Sassafras",
+     "tier": "niche"
+    },
+    {
+     "name": "Bamboo",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rose",
+    "Tulip",
+    "Fern"
+   ]
+  },
+  {
+   "prompt": "Name a flower.",
+   "topic": "Nature",
+   "answers": [
+    {
+     "name": "Rose",
+     "tier": "broad"
+    },
+    {
+     "name": "Tulip",
+     "tier": "broad"
+    },
+    {
+     "name": "Daisy",
+     "tier": "broad"
+    },
+    {
+     "name": "Sunflower",
+     "tier": "broad"
+    },
+    {
+     "name": "Lily",
+     "tier": "broad"
+    },
+    {
+     "name": "Daffodil",
+     "tier": "broad"
+    },
+    {
+     "name": "Orchid",
+     "tier": "medium"
+    },
+    {
+     "name": "Carnation",
+     "tier": "medium"
+    },
+    {
+     "name": "Lavender",
+     "tier": "medium"
+    },
+    {
+     "name": "Dandelion",
+     "tier": "medium"
+    },
+    {
+     "name": "Violet",
+     "tier": "medium"
+    },
+    {
+     "name": "Lilac",
+     "tier": "medium"
+    },
+    {
+     "name": "Iris",
+     "tier": "medium"
+    },
+    {
+     "name": "Marigold",
+     "tier": "medium"
+    },
+    {
+     "name": "Poppy",
+     "tier": "medium"
+    },
+    {
+     "name": "Peony",
+     "tier": "medium"
+    },
+    {
+     "name": "Hydrangea",
+     "tier": "niche"
+    },
+    {
+     "name": "Chrysanthemum",
+     "tier": "niche"
+    },
+    {
+     "name": "Begonia",
+     "tier": "niche"
+    },
+    {
+     "name": "Petunia",
+     "tier": "niche"
+    },
+    {
+     "name": "Zinnia",
+     "tier": "niche"
+    },
+    {
+     "name": "Gardenia",
+     "tier": "niche"
+    },
+    {
+     "name": "Jasmine",
+     "tier": "niche"
+    },
+    {
+     "name": "Hibiscus",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnolia",
+     "tier": "niche"
+    },
+    {
+     "name": "Lotus",
+     "tier": "niche"
+    },
+    {
+     "name": "Camellia",
+     "tier": "niche"
+    },
+    {
+     "name": "Azalea",
+     "tier": "niche"
+    },
+    {
+     "name": "Snapdragon",
+     "tier": "niche"
+    },
+    {
+     "name": "Gladiolus",
+     "tier": "niche"
+    },
+    {
+     "name": "Freesia",
+     "tier": "niche"
+    },
+    {
+     "name": "Anemone",
+     "tier": "niche"
+    },
+    {
+     "name": "Dahlia",
+     "tier": "niche"
+    },
+    {
+     "name": "Foxglove",
+     "tier": "niche"
+    },
+    {
+     "name": "Bluebell",
+     "tier": "niche"
+    },
+    {
+     "name": "Forget-me-not",
+     "tier": "niche"
+    },
+    {
+     "name": "Lily of the valley",
+     "tier": "niche"
+    },
+    {
+     "name": "Morning glory",
+     "tier": "niche"
+    },
+    {
+     "name": "Bird of paradise",
+     "tier": "niche"
+    },
+    {
+     "name": "Cosmos",
+     "tier": "niche"
+    },
+    {
+     "name": "Aster",
+     "tier": "niche"
+    },
+    {
+     "name": "Pansy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Oak",
+    "Cactus",
+    "Moss"
+   ]
+  },
+  {
+   "prompt": "Name a color.",
+   "topic": "Everyday Life",
+   "answers": [
+    {
+     "name": "Red",
+     "tier": "broad"
+    },
+    {
+     "name": "Blue",
+     "tier": "broad"
+    },
+    {
+     "name": "Green",
+     "tier": "broad"
+    },
+    {
+     "name": "Yellow",
+     "tier": "broad"
+    },
+    {
+     "name": "Orange",
+     "tier": "broad"
+    },
+    {
+     "name": "Purple",
+     "tier": "broad"
+    },
+    {
+     "name": "Pink",
+     "tier": "medium"
+    },
+    {
+     "name": "Black",
+     "tier": "medium"
+    },
+    {
+     "name": "White",
+     "tier": "medium"
+    },
+    {
+     "name": "Brown",
+     "tier": "medium"
+    },
+    {
+     "name": "Gray",
+     "tier": "medium"
+    },
+    {
+     "name": "Gold",
+     "tier": "medium"
+    },
+    {
+     "name": "Silver",
+     "tier": "medium"
+    },
+    {
+     "name": "Turquoise",
+     "tier": "medium"
+    },
+    {
+     "name": "Navy",
+     "tier": "medium"
+    },
+    {
+     "name": "Magenta",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyan",
+     "tier": "niche"
+    },
+    {
+     "name": "Maroon",
+     "tier": "niche"
+    },
+    {
+     "name": "Teal",
+     "tier": "niche"
+    },
+    {
+     "name": "Lavender",
+     "tier": "niche"
+    },
+    {
+     "name": "Beige",
+     "tier": "niche"
+    },
+    {
+     "name": "Indigo",
+     "tier": "niche"
+    },
+    {
+     "name": "Violet",
+     "tier": "niche"
+    },
+    {
+     "name": "Crimson",
+     "tier": "niche"
+    },
+    {
+     "name": "Scarlet",
+     "tier": "niche"
+    },
+    {
+     "name": "Coral",
+     "tier": "niche"
+    },
+    {
+     "name": "Salmon",
+     "tier": "niche"
+    },
+    {
+     "name": "Olive",
+     "tier": "niche"
+    },
+    {
+     "name": "Khaki",
+     "tier": "niche"
+    },
+    {
+     "name": "Ivory",
+     "tier": "niche"
+    },
+    {
+     "name": "Burgundy",
+     "tier": "niche"
+    },
+    {
+     "name": "Chartreuse",
+     "tier": "niche"
+    },
+    {
+     "name": "Periwinkle",
+     "tier": "niche"
+    },
+    {
+     "name": "Mauve",
+     "tier": "niche"
+    },
+    {
+     "name": "Fuchsia",
+     "tier": "niche"
+    },
+    {
+     "name": "Amber",
+     "tier": "niche"
+    },
+    {
+     "name": "Ochre",
+     "tier": "niche"
+    },
+    {
+     "name": "Taupe",
+     "tier": "niche"
+    },
+    {
+     "name": "Cerulean",
+     "tier": "niche"
+    },
+    {
+     "name": "Vermilion",
+     "tier": "niche"
+    },
+    {
+     "name": "Mint",
+     "tier": "niche"
+    },
+    {
+     "name": "Plum",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Glitter",
+    "Plaid",
+    "Striped"
+   ]
+  },
+  {
+   "prompt": "Name a shape.",
+   "topic": "Everyday Life",
+   "answers": [
+    {
+     "name": "Circle",
+     "tier": "broad"
+    },
+    {
+     "name": "Square",
+     "tier": "broad"
+    },
+    {
+     "name": "Triangle",
+     "tier": "broad"
+    },
+    {
+     "name": "Rectangle",
+     "tier": "broad"
+    },
+    {
+     "name": "Star",
+     "tier": "broad"
+    },
+    {
+     "name": "Heart",
+     "tier": "broad"
+    },
+    {
+     "name": "Oval",
+     "tier": "medium"
+    },
+    {
+     "name": "Diamond",
+     "tier": "medium"
+    },
+    {
+     "name": "Pentagon",
+     "tier": "medium"
+    },
+    {
+     "name": "Hexagon",
+     "tier": "medium"
+    },
+    {
+     "name": "Octagon",
+     "tier": "medium"
+    },
+    {
+     "name": "Rhombus",
+     "tier": "medium"
+    },
+    {
+     "name": "Trapezoid",
+     "tier": "medium"
+    },
+    {
+     "name": "Crescent",
+     "tier": "medium"
+    },
+    {
+     "name": "Parallelogram",
+     "tier": "niche"
+    },
+    {
+     "name": "Heptagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Nonagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Decagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Ellipse",
+     "tier": "niche"
+    },
+    {
+     "name": "Kite",
+     "tier": "niche"
+    },
+    {
+     "name": "Arrow",
+     "tier": "niche"
+    },
+    {
+     "name": "Cross",
+     "tier": "niche"
+    },
+    {
+     "name": "Spiral",
+     "tier": "niche"
+    },
+    {
+     "name": "Semicircle",
+     "tier": "niche"
+    },
+    {
+     "name": "Sphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Cube",
+     "tier": "niche"
+    },
+    {
+     "name": "Pyramid",
+     "tier": "niche"
+    },
+    {
+     "name": "Cone",
+     "tier": "niche"
+    },
+    {
+     "name": "Cylinder",
+     "tier": "niche"
+    },
+    {
+     "name": "Dodecagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Trefoil",
+     "tier": "niche"
+    },
+    {
+     "name": "Teardrop",
+     "tier": "niche"
+    },
+    {
+     "name": "Chevron",
+     "tier": "niche"
+    },
+    {
+     "name": "Ring",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Line segment",
+    "Angle",
+    "Point"
+   ]
+  },
+  {
+   "prompt": "Name a body part.",
+   "topic": "Everyday Life",
+   "answers": [
+    {
+     "name": "Head",
+     "tier": "broad"
+    },
+    {
+     "name": "Hand",
+     "tier": "broad"
+    },
+    {
+     "name": "Foot",
+     "tier": "broad"
+    },
+    {
+     "name": "Arm",
+     "tier": "broad"
+    },
+    {
+     "name": "Leg",
+     "tier": "broad"
+    },
+    {
+     "name": "Eye",
+     "tier": "broad"
+    },
+    {
+     "name": "Nose",
+     "tier": "medium"
+    },
+    {
+     "name": "Mouth",
+     "tier": "medium"
+    },
+    {
+     "name": "Ear",
+     "tier": "medium"
+    },
+    {
+     "name": "Finger",
+     "tier": "medium"
+    },
+    {
+     "name": "Toe",
+     "tier": "medium"
+    },
+    {
+     "name": "Knee",
+     "tier": "medium"
+    },
+    {
+     "name": "Elbow",
+     "tier": "medium"
+    },
+    {
+     "name": "Shoulder",
+     "tier": "medium"
+    },
+    {
+     "name": "Neck",
+     "tier": "medium"
+    },
+    {
+     "name": "Hair",
+     "tier": "medium"
+    },
+    {
+     "name": "Ankle",
+     "tier": "niche"
+    },
+    {
+     "name": "Wrist",
+     "tier": "niche"
+    },
+    {
+     "name": "Chin",
+     "tier": "niche"
+    },
+    {
+     "name": "Cheek",
+     "tier": "niche"
+    },
+    {
+     "name": "Forehead",
+     "tier": "niche"
+    },
+    {
+     "name": "Eyebrow",
+     "tier": "niche"
+    },
+    {
+     "name": "Eyelash",
+     "tier": "niche"
+    },
+    {
+     "name": "Lip",
+     "tier": "niche"
+    },
+    {
+     "name": "Tongue",
+     "tier": "niche"
+    },
+    {
+     "name": "Thumb",
+     "tier": "niche"
+    },
+    {
+     "name": "Heel",
+     "tier": "niche"
+    },
+    {
+     "name": "Hip",
+     "tier": "niche"
+    },
+    {
+     "name": "Thigh",
+     "tier": "niche"
+    },
+    {
+     "name": "Calf",
+     "tier": "niche"
+    },
+    {
+     "name": "Shin",
+     "tier": "niche"
+    },
+    {
+     "name": "Belly button",
+     "tier": "niche"
+    },
+    {
+     "name": "Knuckle",
+     "tier": "niche"
+    },
+    {
+     "name": "Earlobe",
+     "tier": "niche"
+    },
+    {
+     "name": "Nostril",
+     "tier": "niche"
+    },
+    {
+     "name": "Armpit",
+     "tier": "niche"
+    },
+    {
+     "name": "Palm",
+     "tier": "niche"
+    },
+    {
+     "name": "Fingernail",
+     "tier": "niche"
+    },
+    {
+     "name": "Jaw",
+     "tier": "niche"
+    },
+    {
+     "name": "Spine",
+     "tier": "niche"
+    },
+    {
+     "name": "Collarbone",
+     "tier": "niche"
+    },
+    {
+     "name": "Ribs",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Shoe",
+    "Glove",
+    "Hat"
+   ]
+  },
+  {
+   "prompt": "Name something associated with winter.",
+   "topic": "Seasons",
+   "answers": [
+    {
+     "name": "Snow",
+     "tier": "broad"
+    },
+    {
+     "name": "Snowman",
+     "tier": "broad"
+    },
+    {
+     "name": "Ice",
+     "tier": "broad"
+    },
+    {
+     "name": "Hot chocolate",
+     "tier": "broad"
+    },
+    {
+     "name": "Sledding",
+     "tier": "broad"
+    },
+    {
+     "name": "Christmas",
+     "tier": "broad"
+    },
+    {
+     "name": "Mittens",
+     "tier": "medium"
+    },
+    {
+     "name": "Scarf",
+     "tier": "medium"
+    },
+    {
+     "name": "Coat",
+     "tier": "medium"
+    },
+    {
+     "name": "Skiing",
+     "tier": "medium"
+    },
+    {
+     "name": "Ice skating",
+     "tier": "medium"
+    },
+    {
+     "name": "Snowflake",
+     "tier": "medium"
+    },
+    {
+     "name": "Fireplace",
+     "tier": "medium"
+    },
+    {
+     "name": "Snowball fight",
+     "tier": "medium"
+    },
+    {
+     "name": "Icicle",
+     "tier": "medium"
+    },
+    {
+     "name": "Hibernation",
+     "tier": "niche"
+    },
+    {
+     "name": "Blizzard",
+     "tier": "niche"
+    },
+    {
+     "name": "Frostbite",
+     "tier": "niche"
+    },
+    {
+     "name": "Snowboarding",
+     "tier": "niche"
+    },
+    {
+     "name": "Igloo",
+     "tier": "niche"
+    },
+    {
+     "name": "Earmuffs",
+     "tier": "niche"
+    },
+    {
+     "name": "Snow shovel",
+     "tier": "niche"
+    },
+    {
+     "name": "Penguin",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar bear",
+     "tier": "niche"
+    },
+    {
+     "name": "Winter solstice",
+     "tier": "niche"
+    },
+    {
+     "name": "Hanukkah",
+     "tier": "niche"
+    },
+    {
+     "name": "Kwanzaa",
+     "tier": "niche"
+    },
+    {
+     "name": "New Year's Eve",
+     "tier": "niche"
+    },
+    {
+     "name": "Ice fishing",
+     "tier": "niche"
+    },
+    {
+     "name": "Snowplow",
+     "tier": "niche"
+    },
+    {
+     "name": "Frost",
+     "tier": "niche"
+    },
+    {
+     "name": "Sleigh",
+     "tier": "niche"
+    },
+    {
+     "name": "Eggnog",
+     "tier": "niche"
+    },
+    {
+     "name": "Wool socks",
+     "tier": "niche"
+    },
+    {
+     "name": "Snow day",
+     "tier": "niche"
+    },
+    {
+     "name": "Cocoa",
+     "tier": "niche"
+    },
+    {
+     "name": "Groundhog Day",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Beach",
+    "Sunburn",
+    "Lemonade stand"
+   ]
+  },
+  {
+   "prompt": "Name a famous musician or band.",
+   "topic": "Music",
+   "answers": [
+    {
+     "name": "The Beatles",
+     "tier": "broad"
+    },
+    {
+     "name": "Taylor Swift",
+     "tier": "broad"
+    },
+    {
+     "name": "Michael Jackson",
+     "tier": "broad"
+    },
+    {
+     "name": "Elvis Presley",
+     "tier": "broad",
+     "aliases": [
+      "Elvis"
+     ]
+    },
+    {
+     "name": "Beyoncé",
+     "tier": "broad"
+    },
+    {
+     "name": "Drake",
+     "tier": "broad"
+    },
+    {
+     "name": "Queen",
+     "tier": "medium"
+    },
+    {
+     "name": "Madonna",
+     "tier": "medium"
+    },
+    {
+     "name": "Rolling Stones",
+     "tier": "medium"
+    },
+    {
+     "name": "Bob Marley",
+     "tier": "medium"
+    },
+    {
+     "name": "Ed Sheeran",
+     "tier": "medium"
+    },
+    {
+     "name": "Adele",
+     "tier": "medium"
+    },
+    {
+     "name": "Rihanna",
+     "tier": "medium"
+    },
+    {
+     "name": "Bruno Mars",
+     "tier": "medium"
+    },
+    {
+     "name": "Lady Gaga",
+     "tier": "medium"
+    },
+    {
+     "name": "Led Zeppelin",
+     "tier": "niche"
+    },
+    {
+     "name": "Pink Floyd",
+     "tier": "niche"
+    },
+    {
+     "name": "Nirvana",
+     "tier": "niche"
+    },
+    {
+     "name": "ABBA",
+     "tier": "niche"
+    },
+    {
+     "name": "Prince",
+     "tier": "niche"
+    },
+    {
+     "name": "Whitney Houston",
+     "tier": "niche"
+    },
+    {
+     "name": "Aretha Franklin",
+     "tier": "niche"
+    },
+    {
+     "name": "Stevie Wonder",
+     "tier": "niche"
+    },
+    {
+     "name": "David Bowie",
+     "tier": "niche"
+    },
+    {
+     "name": "Frank Sinatra",
+     "tier": "niche"
+    },
+    {
+     "name": "Johnny Cash",
+     "tier": "niche"
+    },
+    {
+     "name": "Dolly Parton",
+     "tier": "niche"
+    },
+    {
+     "name": "Bob Dylan",
+     "tier": "niche"
+    },
+    {
+     "name": "Jimi Hendrix",
+     "tier": "niche"
+    },
+    {
+     "name": "Kendrick Lamar",
+     "tier": "niche"
+    },
+    {
+     "name": "Billie Eilish",
+     "tier": "niche"
+    },
+    {
+     "name": "Bad Bunny",
+     "tier": "niche"
+    },
+    {
+     "name": "BTS",
+     "tier": "niche"
+    },
+    {
+     "name": "Coldplay",
+     "tier": "niche"
+    },
+    {
+     "name": "Ariana Grande",
+     "tier": "niche"
+    },
+    {
+     "name": "Olivia Rodrigo",
+     "tier": "niche"
+    },
+    {
+     "name": "Elton John",
+     "tier": "niche"
+    },
+    {
+     "name": "Louis Armstrong",
+     "tier": "niche"
+    },
+    {
+     "name": "Ray Charles",
+     "tier": "niche"
+    },
+    {
+     "name": "Tupac",
+     "tier": "niche"
+    },
+    {
+     "name": "Eminem",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mozart",
+    "Picasso",
+    "Shakespeare"
+   ]
+  },
+  {
+   "prompt": "Name a type of dessert.",
+   "topic": "Food",
+   "answers": [
+    {
+     "name": "Cake",
+     "tier": "broad"
+    },
+    {
+     "name": "Cookies",
+     "tier": "broad"
+    },
+    {
+     "name": "Ice cream",
+     "tier": "broad"
+    },
+    {
+     "name": "Pie",
+     "tier": "broad"
+    },
+    {
+     "name": "Brownies",
+     "tier": "broad"
+    },
+    {
+     "name": "Cupcake",
+     "tier": "broad"
+    },
+    {
+     "name": "Pudding",
+     "tier": "medium"
+    },
+    {
+     "name": "Cheesecake",
+     "tier": "medium"
+    },
+    {
+     "name": "Donut",
+     "tier": "medium"
+    },
+    {
+     "name": "Muffin",
+     "tier": "medium"
+    },
+    {
+     "name": "Doughnut holes",
+     "tier": "medium"
+    },
+    {
+     "name": "Apple pie",
+     "tier": "medium"
+    },
+    {
+     "name": "Sundae",
+     "tier": "medium"
+    },
+    {
+     "name": "Milkshake",
+     "tier": "medium"
+    },
+    {
+     "name": "Fudge",
+     "tier": "medium"
+    },
+    {
+     "name": "Tiramisu",
+     "tier": "niche"
+    },
+    {
+     "name": "Crème brûlée",
+     "tier": "niche"
+    },
+    {
+     "name": "Baklava",
+     "tier": "niche"
+    },
+    {
+     "name": "Cannoli",
+     "tier": "niche"
+    },
+    {
+     "name": "Churros",
+     "tier": "niche"
+    },
+    {
+     "name": "Flan",
+     "tier": "niche"
+    },
+    {
+     "name": "Mochi",
+     "tier": "niche"
+    },
+    {
+     "name": "Macarons",
+     "tier": "niche"
+    },
+    {
+     "name": "Éclair",
+     "tier": "niche"
+    },
+    {
+     "name": "Panna cotta",
+     "tier": "niche"
+    },
+    {
+     "name": "Gelato",
+     "tier": "niche"
+    },
+    {
+     "name": "Sorbet",
+     "tier": "niche"
+    },
+    {
+     "name": "Trifle",
+     "tier": "niche"
+    },
+    {
+     "name": "Cobbler",
+     "tier": "niche"
+    },
+    {
+     "name": "Crumble",
+     "tier": "niche"
+    },
+    {
+     "name": "Strudel",
+     "tier": "niche"
+    },
+    {
+     "name": "Key lime pie",
+     "tier": "niche"
+    },
+    {
+     "name": "Pavlova",
+     "tier": "niche"
+    },
+    {
+     "name": "Mousse",
+     "tier": "niche"
+    },
+    {
+     "name": "Soufflé",
+     "tier": "niche"
+    },
+    {
+     "name": "Profiteroles",
+     "tier": "niche"
+    },
+    {
+     "name": "Banana split",
+     "tier": "niche"
+    },
+    {
+     "name": "Rice pudding",
+     "tier": "niche"
+    },
+    {
+     "name": "Bread pudding",
+     "tier": "niche"
+    },
+    {
+     "name": "S'mores",
+     "tier": "niche"
+    },
+    {
+     "name": "Lava cake",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "French fries",
+    "Pizza",
+    "Pretzels"
+   ]
+  },
+  {
+   "prompt": "Name a country in Africa or Asia.",
+   "topic": "Geography",
+   "answers": [
+    {
+     "name": "China",
+     "tier": "broad"
+    },
+    {
+     "name": "Japan",
+     "tier": "broad"
+    },
+    {
+     "name": "India",
+     "tier": "broad"
+    },
+    {
+     "name": "Egypt",
+     "tier": "broad"
+    },
+    {
+     "name": "South Africa",
+     "tier": "broad"
+    },
+    {
+     "name": "Nigeria",
+     "tier": "broad"
+    },
+    {
+     "name": "Kenya",
+     "tier": "medium"
+    },
+    {
+     "name": "Vietnam",
+     "tier": "medium"
+    },
+    {
+     "name": "Thailand",
+     "tier": "medium"
+    },
+    {
+     "name": "South Korea",
+     "tier": "medium"
+    },
+    {
+     "name": "Indonesia",
+     "tier": "medium"
+    },
+    {
+     "name": "Philippines",
+     "tier": "medium"
+    },
+    {
+     "name": "Morocco",
+     "tier": "medium"
+    },
+    {
+     "name": "Ethiopia",
+     "tier": "medium"
+    },
+    {
+     "name": "Pakistan",
+     "tier": "medium"
+    },
+    {
+     "name": "Mongolia",
+     "tier": "niche"
+    },
+    {
+     "name": "Nepal",
+     "tier": "niche"
+    },
+    {
+     "name": "Bhutan",
+     "tier": "niche"
+    },
+    {
+     "name": "Laos",
+     "tier": "niche"
+    },
+    {
+     "name": "Cambodia",
+     "tier": "niche"
+    },
+    {
+     "name": "Myanmar",
+     "tier": "niche"
+    },
+    {
+     "name": "Sri Lanka",
+     "tier": "niche"
+    },
+    {
+     "name": "Bangladesh",
+     "tier": "niche"
+    },
+    {
+     "name": "Kazakhstan",
+     "tier": "niche"
+    },
+    {
+     "name": "Uzbekistan",
+     "tier": "niche"
+    },
+    {
+     "name": "Afghanistan",
+     "tier": "niche"
+    },
+    {
+     "name": "Iran",
+     "tier": "niche"
+    },
+    {
+     "name": "Iraq",
+     "tier": "niche"
+    },
+    {
+     "name": "Saudi Arabia",
+     "tier": "niche"
+    },
+    {
+     "name": "Ghana",
+     "tier": "niche"
+    },
+    {
+     "name": "Senegal",
+     "tier": "niche"
+    },
+    {
+     "name": "Tanzania",
+     "tier": "niche"
+    },
+    {
+     "name": "Uganda",
+     "tier": "niche"
+    },
+    {
+     "name": "Rwanda",
+     "tier": "niche"
+    },
+    {
+     "name": "Botswana",
+     "tier": "niche"
+    },
+    {
+     "name": "Namibia",
+     "tier": "niche"
+    },
+    {
+     "name": "Madagascar",
+     "tier": "niche"
+    },
+    {
+     "name": "Zimbabwe",
+     "tier": "niche"
+    },
+    {
+     "name": "Algeria",
+     "tier": "niche"
+    },
+    {
+     "name": "Tunisia",
+     "tier": "niche"
+    },
+    {
+     "name": "Mali",
+     "tier": "niche"
+    },
+    {
+     "name": "Sudan",
+     "tier": "niche"
+    },
+    {
+     "name": "Somalia",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Brazil",
+    "Canada",
+    "Australia"
+   ]
+  }
+ ],
+ "decoys": [
+  "Mitochondria",
+  "Derivative",
+  "Iambic pentameter",
+  "Federalism",
+  "Covalent bond",
+  "Photosynthesis",
+  "Subjunctive",
+  "Hypotenuse"
+ ]
+}

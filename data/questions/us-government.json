@@ -1,0 +1,4984 @@
+{
+ "id": "us-government",
+ "questions": [
+  {
+   "prompt": "Name a landmark U.S. Supreme Court case.",
+   "topic": "Supreme Court",
+   "answers": [
+    {
+     "name": "Brown v. Board of Education",
+     "tier": "broad",
+     "aliases": [
+      "brown v board",
+      "brown v board of education"
+     ]
+    },
+    {
+     "name": "Roe v. Wade",
+     "tier": "broad",
+     "aliases": [
+      "roe v wade",
+      "roe"
+     ]
+    },
+    {
+     "name": "Marbury v. Madison",
+     "tier": "broad",
+     "aliases": [
+      "marbury v madison",
+      "marbury"
+     ]
+    },
+    {
+     "name": "Miranda v. Arizona",
+     "tier": "medium",
+     "aliases": [
+      "miranda v arizona",
+      "miranda"
+     ]
+    },
+    {
+     "name": "Plessy v. Ferguson",
+     "tier": "medium",
+     "aliases": [
+      "plessy v ferguson",
+      "plessy"
+     ]
+    },
+    {
+     "name": "Dred Scott v. Sandford",
+     "tier": "medium",
+     "aliases": [
+      "dred scott",
+      "dred scott v sandford"
+     ]
+    },
+    {
+     "name": "Gideon v. Wainwright",
+     "tier": "medium",
+     "aliases": [
+      "gideon v wainwright",
+      "gideon"
+     ]
+    },
+    {
+     "name": "Obergefell v. Hodges",
+     "tier": "medium",
+     "aliases": [
+      "obergefell",
+      "obergefell v hodges"
+     ]
+    },
+    {
+     "name": "Tinker v. Des Moines",
+     "tier": "medium",
+     "aliases": [
+      "tinker",
+      "tinker v des moines"
+     ]
+    },
+    {
+     "name": "McCulloch v. Maryland",
+     "tier": "medium",
+     "aliases": [
+      "mcculloch",
+      "mcculloch v maryland"
+     ]
+    },
+    {
+     "name": "Citizens United v. FEC",
+     "tier": "medium",
+     "aliases": [
+      "citizens united"
+     ]
+    },
+    {
+     "name": "Mapp v. Ohio",
+     "tier": "medium",
+     "aliases": [
+      "mapp",
+      "mapp v ohio"
+     ]
+    },
+    {
+     "name": "Gibbons v. Ogden",
+     "tier": "niche",
+     "aliases": [
+      "gibbons v ogden",
+      "gibbons"
+     ]
+    },
+    {
+     "name": "Korematsu v. United States",
+     "tier": "niche",
+     "aliases": [
+      "korematsu"
+     ]
+    },
+    {
+     "name": "Loving v. Virginia",
+     "tier": "niche",
+     "aliases": [
+      "loving v virginia",
+      "loving"
+     ]
+    },
+    {
+     "name": "New York Times v. Sullivan",
+     "tier": "niche",
+     "aliases": [
+      "nyt v sullivan",
+      "times v sullivan"
+     ]
+    },
+    {
+     "name": "United States v. Nixon",
+     "tier": "niche",
+     "aliases": [
+      "us v nixon"
+     ]
+    },
+    {
+     "name": "Engel v. Vitale",
+     "tier": "niche",
+     "aliases": [
+      "engel v vitale",
+      "engel"
+     ]
+    },
+    {
+     "name": "Texas v. Johnson",
+     "tier": "niche",
+     "aliases": [
+      "texas v johnson"
+     ]
+    },
+    {
+     "name": "Bush v. Gore",
+     "tier": "niche",
+     "aliases": [
+      "bush v gore"
+     ]
+    },
+    {
+     "name": "Schenck v. United States",
+     "tier": "niche",
+     "aliases": [
+      "schenck"
+     ]
+    },
+    {
+     "name": "Baker v. Carr",
+     "tier": "niche",
+     "aliases": [
+      "baker v carr"
+     ]
+    },
+    {
+     "name": "Griswold v. Connecticut",
+     "tier": "niche",
+     "aliases": [
+      "griswold"
+     ]
+    },
+    {
+     "name": "Regents v. Bakke",
+     "tier": "niche",
+     "aliases": [
+      "bakke"
+     ]
+    },
+    {
+     "name": "District of Columbia v. Heller",
+     "tier": "niche",
+     "aliases": [
+      "dc v heller",
+      "heller"
+     ]
+    },
+    {
+     "name": "Worcester v. Georgia",
+     "tier": "niche",
+     "aliases": [
+      "worcester v georgia"
+     ]
+    },
+    {
+     "name": "Lochner v. New York",
+     "tier": "niche",
+     "aliases": [
+      "lochner"
+     ]
+    },
+    {
+     "name": "Wickard v. Filburn",
+     "tier": "niche",
+     "aliases": [
+      "wickard"
+     ]
+    },
+    {
+     "name": "Terry v. Ohio",
+     "tier": "niche",
+     "aliases": [
+      "terry v ohio"
+     ]
+    },
+    {
+     "name": "Hazelwood v. Kuhlmeier",
+     "tier": "niche",
+     "aliases": [
+      "hazelwood"
+     ]
+    },
+    {
+     "name": "Shelby County v. Holder",
+     "tier": "niche",
+     "aliases": [
+      "shelby county"
+     ]
+    },
+    {
+     "name": "Dobbs v. Jackson",
+     "tier": "niche",
+     "aliases": [
+      "dobbs"
+     ]
+    },
+    {
+     "name": "Gitlow v. New York",
+     "tier": "niche",
+     "aliases": [
+      "gitlow"
+     ]
+    },
+    {
+     "name": "Furman v. Georgia",
+     "tier": "niche",
+     "aliases": [
+      "furman"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a principle of the U.S. Constitution.",
+   "topic": "Foundations",
+   "answers": [
+    {
+     "name": "Separation of powers",
+     "tier": "broad"
+    },
+    {
+     "name": "Checks and balances",
+     "tier": "broad"
+    },
+    {
+     "name": "Federalism",
+     "tier": "broad"
+    },
+    {
+     "name": "Popular sovereignty",
+     "tier": "broad"
+    },
+    {
+     "name": "Limited government",
+     "tier": "broad"
+    },
+    {
+     "name": "Rule of law",
+     "tier": "medium"
+    },
+    {
+     "name": "Individual rights",
+     "tier": "medium"
+    },
+    {
+     "name": "Republicanism",
+     "tier": "medium"
+    },
+    {
+     "name": "Judicial review",
+     "tier": "medium"
+    },
+    {
+     "name": "Natural rights",
+     "tier": "medium"
+    },
+    {
+     "name": "Social contract",
+     "tier": "niche"
+    },
+    {
+     "name": "Enumerated powers",
+     "tier": "niche"
+    },
+    {
+     "name": "Reserved powers",
+     "tier": "niche"
+    },
+    {
+     "name": "Concurrent powers",
+     "tier": "niche"
+    },
+    {
+     "name": "Implied powers",
+     "tier": "niche"
+    },
+    {
+     "name": "Supremacy clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Consent of the governed",
+     "tier": "niche"
+    },
+    {
+     "name": "Majority rule with minority rights",
+     "tier": "niche"
+    },
+    {
+     "name": "Representative democracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Due process",
+     "tier": "niche"
+    },
+    {
+     "name": "Federal supremacy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Divine right",
+    "Absolute monarchy",
+    "Unitary system"
+   ]
+  },
+  {
+   "prompt": "Name a founding document required in AP Gov.",
+   "topic": "Foundations",
+   "answers": [
+    {
+     "name": "Declaration of Independence",
+     "tier": "broad"
+    },
+    {
+     "name": "Constitution",
+     "tier": "broad"
+    },
+    {
+     "name": "Articles of Confederation",
+     "tier": "broad"
+    },
+    {
+     "name": "Bill of Rights",
+     "tier": "broad"
+    },
+    {
+     "name": "Federalist No. 10",
+     "tier": "medium"
+    },
+    {
+     "name": "Federalist No. 51",
+     "tier": "medium"
+    },
+    {
+     "name": "Brutus No. 1",
+     "tier": "medium"
+    },
+    {
+     "name": "Federalist No. 70",
+     "tier": "medium"
+    },
+    {
+     "name": "Federalist No. 78",
+     "tier": "medium"
+    },
+    {
+     "name": "Letter from Birmingham Jail",
+     "tier": "niche"
+    },
+    {
+     "name": "Second Treatise of Government",
+     "tier": "niche"
+    },
+    {
+     "name": "Federalist Papers",
+     "tier": "niche"
+    },
+    {
+     "name": "Anti-Federalist Papers",
+     "tier": "niche"
+    },
+    {
+     "name": "Virginia Plan",
+     "tier": "niche"
+    },
+    {
+     "name": "New Jersey Plan",
+     "tier": "niche"
+    },
+    {
+     "name": "Northwest Ordinance",
+     "tier": "niche"
+    },
+    {
+     "name": "Spirit of the Laws",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Magna Carta",
+    "Communist Manifesto",
+    "Mayflower Compact"
+   ]
+  },
+  {
+   "prompt": "Name a model or theory of democracy.",
+   "topic": "Foundations",
+   "answers": [
+    {
+     "name": "Participatory democracy",
+     "tier": "broad"
+    },
+    {
+     "name": "Pluralist democracy",
+     "tier": "broad",
+     "aliases": [
+      "pluralism"
+     ]
+    },
+    {
+     "name": "Elite democracy",
+     "tier": "broad",
+     "aliases": [
+      "elitism"
+     ]
+    },
+    {
+     "name": "Direct democracy",
+     "tier": "broad"
+    },
+    {
+     "name": "Representative democracy",
+     "tier": "broad"
+    },
+    {
+     "name": "Republic",
+     "tier": "medium"
+    },
+    {
+     "name": "Hyperpluralism",
+     "tier": "medium"
+    },
+    {
+     "name": "Majoritarianism",
+     "tier": "medium"
+    },
+    {
+     "name": "Liberal democracy",
+     "tier": "medium"
+    },
+    {
+     "name": "Deliberative democracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Madisonian democracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Polyarchy",
+     "tier": "niche"
+    },
+    {
+     "name": "Consociationalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Iron law of oligarchy",
+     "tier": "niche"
+    },
+    {
+     "name": "Power elite theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Interest group pluralism",
+     "tier": "niche"
+    },
+    {
+     "name": "Constitutional republic",
+     "tier": "niche"
+    },
+    {
+     "name": "Federal republic",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Monarchy",
+    "Theocracy",
+    "Autocracy"
+   ]
+  },
+  {
+   "prompt": "Name a power of Congress.",
+   "topic": "Legislative Branch",
+   "answers": [
+    {
+     "name": "Make laws",
+     "tier": "broad"
+    },
+    {
+     "name": "Declare war",
+     "tier": "broad"
+    },
+    {
+     "name": "Tax",
+     "tier": "broad",
+     "aliases": [
+      "levy taxes"
+     ]
+    },
+    {
+     "name": "Coin money",
+     "tier": "broad"
+    },
+    {
+     "name": "Impeach",
+     "tier": "broad"
+    },
+    {
+     "name": "Regulate interstate commerce",
+     "tier": "medium",
+     "aliases": [
+      "commerce clause"
+     ]
+    },
+    {
+     "name": "Raise an army",
+     "tier": "medium"
+    },
+    {
+     "name": "Borrow money",
+     "tier": "medium"
+    },
+    {
+     "name": "Override a veto",
+     "tier": "medium"
+    },
+    {
+     "name": "Approve treaties",
+     "tier": "medium"
+    },
+    {
+     "name": "Confirm appointments",
+     "tier": "medium"
+    },
+    {
+     "name": "Necessary and proper clause",
+     "tier": "niche",
+     "aliases": [
+      "elastic clause"
+     ]
+    },
+    {
+     "name": "Power of the purse",
+     "tier": "niche"
+    },
+    {
+     "name": "Establish lower courts",
+     "tier": "niche"
+    },
+    {
+     "name": "Naturalization",
+     "tier": "niche"
+    },
+    {
+     "name": "Post offices",
+     "tier": "niche"
+    },
+    {
+     "name": "Copyrights and patents",
+     "tier": "niche"
+    },
+    {
+     "name": "Oversight",
+     "tier": "niche"
+    },
+    {
+     "name": "Propose amendments",
+     "tier": "niche"
+    },
+    {
+     "name": "Admit new states",
+     "tier": "niche"
+    },
+    {
+     "name": "Govern D.C.",
+     "tier": "niche"
+    },
+    {
+     "name": "Subpoena",
+     "tier": "niche"
+    },
+    {
+     "name": "Impeachment trial",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Veto bills",
+    "Pardon",
+    "Judicial review"
+   ]
+  },
+  {
+   "prompt": "Name a step in how a bill becomes a law.",
+   "topic": "Legislative Branch",
+   "answers": [
+    {
+     "name": "Introduction",
+     "tier": "broad"
+    },
+    {
+     "name": "Committee",
+     "tier": "broad"
+    },
+    {
+     "name": "Vote",
+     "tier": "broad"
+    },
+    {
+     "name": "Signed by the president",
+     "tier": "broad"
+    },
+    {
+     "name": "Veto",
+     "tier": "broad"
+    },
+    {
+     "name": "Subcommittee",
+     "tier": "medium"
+    },
+    {
+     "name": "Markup",
+     "tier": "medium"
+    },
+    {
+     "name": "Floor debate",
+     "tier": "medium"
+    },
+    {
+     "name": "Conference committee",
+     "tier": "medium"
+    },
+    {
+     "name": "Pocket veto",
+     "tier": "medium"
+    },
+    {
+     "name": "Veto override",
+     "tier": "medium"
+    },
+    {
+     "name": "Discharge petition",
+     "tier": "niche"
+    },
+    {
+     "name": "Rules Committee",
+     "tier": "niche"
+    },
+    {
+     "name": "Filibuster",
+     "tier": "niche"
+    },
+    {
+     "name": "Cloture",
+     "tier": "niche"
+    },
+    {
+     "name": "Hold",
+     "tier": "niche"
+    },
+    {
+     "name": "Rider",
+     "tier": "niche"
+    },
+    {
+     "name": "Unanimous consent",
+     "tier": "niche"
+    },
+    {
+     "name": "Committee of the Whole",
+     "tier": "niche"
+    },
+    {
+     "name": "Hearings",
+     "tier": "niche"
+    },
+    {
+     "name": "Reported out",
+     "tier": "niche"
+    },
+    {
+     "name": "Engrossed bill",
+     "tier": "niche"
+    },
+    {
+     "name": "Enrolled bill",
+     "tier": "niche"
+    },
+    {
+     "name": "Reconciliation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Judicial review",
+    "Certiorari",
+    "Amicus brief"
+   ]
+  },
+  {
+   "prompt": "Name a difference between the House and the Senate.",
+   "topic": "Legislative Branch",
+   "answers": [
+    {
+     "name": "Senate has 100 members",
+     "tier": "broad"
+    },
+    {
+     "name": "House has 435 members",
+     "tier": "broad"
+    },
+    {
+     "name": "Senators serve 6 years",
+     "tier": "broad"
+    },
+    {
+     "name": "Representatives serve 2 years",
+     "tier": "broad"
+    },
+    {
+     "name": "House starts revenue bills",
+     "tier": "medium"
+    },
+    {
+     "name": "Senate confirms appointments",
+     "tier": "medium"
+    },
+    {
+     "name": "Senate ratifies treaties",
+     "tier": "medium"
+    },
+    {
+     "name": "House impeaches",
+     "tier": "medium"
+    },
+    {
+     "name": "Senate holds impeachment trials",
+     "tier": "medium"
+    },
+    {
+     "name": "Filibuster in Senate",
+     "tier": "medium"
+    },
+    {
+     "name": "Rules Committee in the House",
+     "tier": "niche"
+    },
+    {
+     "name": "Speaker of the House",
+     "tier": "niche"
+    },
+    {
+     "name": "President pro tempore",
+     "tier": "niche"
+    },
+    {
+     "name": "Unlimited debate in Senate",
+     "tier": "niche"
+    },
+    {
+     "name": "Age 25 vs 30",
+     "tier": "niche"
+    },
+    {
+     "name": "Apportionment by population",
+     "tier": "niche"
+    },
+    {
+     "name": "Equal representation",
+     "tier": "niche"
+    },
+    {
+     "name": "Majority leader",
+     "tier": "niche"
+    },
+    {
+     "name": "Seventeenth Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Staggered elections",
+     "tier": "niche"
+    },
+    {
+     "name": "Germane amendments",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lifetime terms",
+    "Appointed by governors",
+    "Hereditary seats"
+   ]
+  },
+  {
+   "prompt": "Name a congressional leader or role.",
+   "topic": "Legislative Branch",
+   "answers": [
+    {
+     "name": "Speaker of the House",
+     "tier": "broad"
+    },
+    {
+     "name": "Senate Majority Leader",
+     "tier": "broad"
+    },
+    {
+     "name": "Minority Leader",
+     "tier": "broad"
+    },
+    {
+     "name": "Whip",
+     "tier": "broad"
+    },
+    {
+     "name": "President pro tempore",
+     "tier": "medium"
+    },
+    {
+     "name": "Vice President as President of the Senate",
+     "tier": "medium"
+    },
+    {
+     "name": "Committee chair",
+     "tier": "medium"
+    },
+    {
+     "name": "House Majority Leader",
+     "tier": "medium"
+    },
+    {
+     "name": "Ranking member",
+     "tier": "niche"
+    },
+    {
+     "name": "Majority whip",
+     "tier": "niche"
+    },
+    {
+     "name": "Minority whip",
+     "tier": "niche"
+    },
+    {
+     "name": "Party caucus",
+     "tier": "niche"
+    },
+    {
+     "name": "Conference chair",
+     "tier": "niche"
+    },
+    {
+     "name": "Parliamentarian",
+     "tier": "niche"
+    },
+    {
+     "name": "Sergeant at Arms",
+     "tier": "niche"
+    },
+    {
+     "name": "Senate Minority Leader",
+     "tier": "niche"
+    },
+    {
+     "name": "Delegate",
+     "tier": "niche"
+    },
+    {
+     "name": "Resident Commissioner",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Chief Justice",
+    "Attorney General",
+    "Secretary of State"
+   ]
+  },
+  {
+   "prompt": "Name a type of congressional committee.",
+   "topic": "Legislative Branch",
+   "answers": [
+    {
+     "name": "Standing committee",
+     "tier": "broad"
+    },
+    {
+     "name": "Select committee",
+     "tier": "broad"
+    },
+    {
+     "name": "Joint committee",
+     "tier": "broad"
+    },
+    {
+     "name": "Conference committee",
+     "tier": "broad"
+    },
+    {
+     "name": "Rules Committee",
+     "tier": "medium"
+    },
+    {
+     "name": "Ways and Means Committee",
+     "tier": "medium"
+    },
+    {
+     "name": "Appropriations Committee",
+     "tier": "medium"
+    },
+    {
+     "name": "Subcommittee",
+     "tier": "medium"
+    },
+    {
+     "name": "House Judiciary Committee",
+     "tier": "niche"
+    },
+    {
+     "name": "Senate Judiciary Committee",
+     "tier": "niche"
+    },
+    {
+     "name": "Armed Services Committee",
+     "tier": "niche"
+    },
+    {
+     "name": "Foreign Relations Committee",
+     "tier": "niche"
+    },
+    {
+     "name": "Finance Committee",
+     "tier": "niche"
+    },
+    {
+     "name": "Budget Committee",
+     "tier": "niche"
+    },
+    {
+     "name": "Intelligence Committee",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethics Committee",
+     "tier": "niche"
+    },
+    {
+     "name": "Oversight Committee",
+     "tier": "niche"
+    },
+    {
+     "name": "Ad hoc committee",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cabinet",
+    "Electoral college",
+    "Grand jury"
+   ]
+  },
+  {
+   "prompt": "Name a formal or informal power of the president.",
+   "topic": "Executive Branch",
+   "answers": [
+    {
+     "name": "Veto",
+     "tier": "broad"
+    },
+    {
+     "name": "Commander in chief",
+     "tier": "broad"
+    },
+    {
+     "name": "Pardon",
+     "tier": "broad"
+    },
+    {
+     "name": "Make treaties",
+     "tier": "broad"
+    },
+    {
+     "name": "Executive order",
+     "tier": "broad"
+    },
+    {
+     "name": "Appoint judges",
+     "tier": "medium"
+    },
+    {
+     "name": "Appoint cabinet",
+     "tier": "medium"
+    },
+    {
+     "name": "State of the Union",
+     "tier": "medium"
+    },
+    {
+     "name": "Bully pulpit",
+     "tier": "medium"
+    },
+    {
+     "name": "Executive agreement",
+     "tier": "medium"
+    },
+    {
+     "name": "Signing statement",
+     "tier": "niche"
+    },
+    {
+     "name": "Executive privilege",
+     "tier": "niche"
+    },
+    {
+     "name": "Convene Congress",
+     "tier": "niche"
+    },
+    {
+     "name": "Receive ambassadors",
+     "tier": "niche"
+    },
+    {
+     "name": "Recess appointment",
+     "tier": "niche"
+    },
+    {
+     "name": "Pocket veto",
+     "tier": "niche"
+    },
+    {
+     "name": "Line-item veto",
+     "tier": "niche"
+    },
+    {
+     "name": "Impoundment",
+     "tier": "niche"
+    },
+    {
+     "name": "Emergency powers",
+     "tier": "niche"
+    },
+    {
+     "name": "Chief diplomat",
+     "tier": "niche"
+    },
+    {
+     "name": "Chief executive",
+     "tier": "niche"
+    },
+    {
+     "name": "Chief of party",
+     "tier": "niche"
+    },
+    {
+     "name": "Grant reprieves",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Declare war",
+    "Coin money",
+    "Judicial review"
+   ]
+  },
+  {
+   "prompt": "Name a cabinet department.",
+   "topic": "Executive Branch",
+   "answers": [
+    {
+     "name": "Department of State",
+     "tier": "broad",
+     "aliases": [
+      "State Department"
+     ]
+    },
+    {
+     "name": "Department of Defense",
+     "tier": "broad"
+    },
+    {
+     "name": "Department of Education",
+     "tier": "broad"
+    },
+    {
+     "name": "Department of Justice",
+     "tier": "broad"
+    },
+    {
+     "name": "Treasury",
+     "tier": "broad"
+    },
+    {
+     "name": "Department of Homeland Security",
+     "tier": "medium"
+    },
+    {
+     "name": "Department of Labor",
+     "tier": "medium"
+    },
+    {
+     "name": "Department of Agriculture",
+     "tier": "medium"
+    },
+    {
+     "name": "Department of Energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Department of Commerce",
+     "tier": "medium"
+    },
+    {
+     "name": "Department of Health and Human Services",
+     "tier": "medium"
+    },
+    {
+     "name": "Department of the Interior",
+     "tier": "niche"
+    },
+    {
+     "name": "Department of Transportation",
+     "tier": "niche"
+    },
+    {
+     "name": "Department of Housing and Urban Development",
+     "tier": "niche",
+     "aliases": [
+      "HUD"
+     ]
+    },
+    {
+     "name": "Department of Veterans Affairs",
+     "tier": "niche"
+    },
+    {
+     "name": "Department of War",
+     "tier": "niche"
+    },
+    {
+     "name": "Department of Health, Education, and Welfare",
+     "tier": "niche"
+    },
+    {
+     "name": "Department of the Navy",
+     "tier": "niche"
+    },
+    {
+     "name": "Post Office Department",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Department of Magic",
+    "Ministry of Finance",
+    "Home Office"
+   ]
+  },
+  {
+   "prompt": "Name a federal agency or independent regulatory commission.",
+   "topic": "Bureaucracy",
+   "answers": [
+    {
+     "name": "FBI",
+     "tier": "broad"
+    },
+    {
+     "name": "CIA",
+     "tier": "broad"
+    },
+    {
+     "name": "NASA",
+     "tier": "broad"
+    },
+    {
+     "name": "IRS",
+     "tier": "broad"
+    },
+    {
+     "name": "EPA",
+     "tier": "broad"
+    },
+    {
+     "name": "FDA",
+     "tier": "medium"
+    },
+    {
+     "name": "FCC",
+     "tier": "medium"
+    },
+    {
+     "name": "SEC",
+     "tier": "medium"
+    },
+    {
+     "name": "Federal Reserve",
+     "tier": "medium"
+    },
+    {
+     "name": "FEMA",
+     "tier": "medium"
+    },
+    {
+     "name": "Social Security Administration",
+     "tier": "medium"
+    },
+    {
+     "name": "FTC",
+     "tier": "niche"
+    },
+    {
+     "name": "NLRB",
+     "tier": "niche"
+    },
+    {
+     "name": "FEC",
+     "tier": "niche"
+    },
+    {
+     "name": "NRC",
+     "tier": "niche"
+    },
+    {
+     "name": "CDC",
+     "tier": "niche"
+    },
+    {
+     "name": "OSHA",
+     "tier": "niche"
+    },
+    {
+     "name": "EEOC",
+     "tier": "niche"
+    },
+    {
+     "name": "TSA",
+     "tier": "niche"
+    },
+    {
+     "name": "Peace Corps",
+     "tier": "niche"
+    },
+    {
+     "name": "USPS",
+     "tier": "niche"
+    },
+    {
+     "name": "Amtrak",
+     "tier": "niche"
+    },
+    {
+     "name": "Consumer Product Safety Commission",
+     "tier": "niche"
+    },
+    {
+     "name": "National Transportation Safety Board",
+     "tier": "niche"
+    },
+    {
+     "name": "Office of Management and Budget",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "KGB",
+    "MI6",
+    "Scotland Yard"
+   ]
+  },
+  {
+   "prompt": "Name a term about the federal bureaucracy.",
+   "topic": "Bureaucracy",
+   "answers": [
+    {
+     "name": "Bureaucracy",
+     "tier": "broad"
+    },
+    {
+     "name": "Agency",
+     "tier": "broad"
+    },
+    {
+     "name": "Civil service",
+     "tier": "broad"
+    },
+    {
+     "name": "Regulation",
+     "tier": "broad"
+    },
+    {
+     "name": "Red tape",
+     "tier": "broad"
+    },
+    {
+     "name": "Iron triangle",
+     "tier": "medium"
+    },
+    {
+     "name": "Issue network",
+     "tier": "medium"
+    },
+    {
+     "name": "Patronage",
+     "tier": "medium"
+    },
+    {
+     "name": "Spoils system",
+     "tier": "medium"
+    },
+    {
+     "name": "Merit system",
+     "tier": "medium"
+    },
+    {
+     "name": "Discretionary authority",
+     "tier": "medium"
+    },
+    {
+     "name": "Pendleton Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Hatch Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Rule-making authority",
+     "tier": "niche"
+    },
+    {
+     "name": "Congressional oversight",
+     "tier": "niche"
+    },
+    {
+     "name": "Delegated discretionary authority",
+     "tier": "niche"
+    },
+    {
+     "name": "Compliance monitoring",
+     "tier": "niche"
+    },
+    {
+     "name": "Government corporation",
+     "tier": "niche"
+    },
+    {
+     "name": "Independent executive agency",
+     "tier": "niche"
+    },
+    {
+     "name": "Regulatory commission",
+     "tier": "niche"
+    },
+    {
+     "name": "Federal Register",
+     "tier": "niche"
+    },
+    {
+     "name": "Administrative law",
+     "tier": "niche"
+    },
+    {
+     "name": "Revolving door",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Filibuster",
+    "Gerrymandering",
+    "Primary election"
+   ]
+  },
+  {
+   "prompt": "Name a type of court or a part of the federal judiciary.",
+   "topic": "Judicial Branch",
+   "answers": [
+    {
+     "name": "Supreme Court",
+     "tier": "broad"
+    },
+    {
+     "name": "District court",
+     "tier": "broad"
+    },
+    {
+     "name": "Court of appeals",
+     "tier": "broad",
+     "aliases": [
+      "circuit court"
+     ]
+    },
+    {
+     "name": "Federal court",
+     "tier": "broad"
+    },
+    {
+     "name": "State court",
+     "tier": "medium"
+    },
+    {
+     "name": "Original jurisdiction",
+     "tier": "medium"
+    },
+    {
+     "name": "Appellate jurisdiction",
+     "tier": "medium"
+    },
+    {
+     "name": "Chief Justice",
+     "tier": "medium"
+    },
+    {
+     "name": "Associate justice",
+     "tier": "medium"
+    },
+    {
+     "name": "Writ of certiorari",
+     "tier": "niche"
+    },
+    {
+     "name": "Rule of four",
+     "tier": "niche"
+    },
+    {
+     "name": "Solicitor General",
+     "tier": "niche"
+    },
+    {
+     "name": "Amicus curiae brief",
+     "tier": "niche"
+    },
+    {
+     "name": "Majority opinion",
+     "tier": "niche"
+    },
+    {
+     "name": "Dissenting opinion",
+     "tier": "niche"
+    },
+    {
+     "name": "Concurring opinion",
+     "tier": "niche"
+    },
+    {
+     "name": "Per curiam",
+     "tier": "niche"
+    },
+    {
+     "name": "Court of Federal Claims",
+     "tier": "niche"
+    },
+    {
+     "name": "Bankruptcy court",
+     "tier": "niche"
+    },
+    {
+     "name": "Tax Court",
+     "tier": "niche"
+    },
+    {
+     "name": "FISA court",
+     "tier": "niche"
+    },
+    {
+     "name": "Senatorial courtesy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Grand Council",
+    "Star Chamber",
+    "House of Lords"
+   ]
+  },
+  {
+   "prompt": "Name a judicial philosophy or a related term.",
+   "topic": "Judicial Branch",
+   "answers": [
+    {
+     "name": "Judicial activism",
+     "tier": "broad"
+    },
+    {
+     "name": "Judicial restraint",
+     "tier": "broad"
+    },
+    {
+     "name": "Judicial review",
+     "tier": "broad"
+    },
+    {
+     "name": "Precedent",
+     "tier": "broad"
+    },
+    {
+     "name": "Stare decisis",
+     "tier": "medium"
+    },
+    {
+     "name": "Originalism",
+     "tier": "medium"
+    },
+    {
+     "name": "Living Constitution",
+     "tier": "medium"
+    },
+    {
+     "name": "Strict constructionism",
+     "tier": "medium"
+    },
+    {
+     "name": "Loose constructionism",
+     "tier": "medium"
+    },
+    {
+     "name": "Textualism",
+     "tier": "niche"
+    },
+    {
+     "name": "Federalist No. 78",
+     "tier": "niche"
+    },
+    {
+     "name": "Court packing",
+     "tier": "niche"
+    },
+    {
+     "name": "Litmus test",
+     "tier": "niche"
+    },
+    {
+     "name": "Ideology of judges",
+     "tier": "niche"
+    },
+    {
+     "name": "Legal realism",
+     "tier": "niche"
+    },
+    {
+     "name": "Natural law",
+     "tier": "niche"
+    },
+    {
+     "name": "Political question doctrine",
+     "tier": "niche"
+    },
+    {
+     "name": "Standing",
+     "tier": "niche"
+    },
+    {
+     "name": "Mootness",
+     "tier": "niche"
+    },
+    {
+     "name": "Ripeness",
+     "tier": "niche"
+    },
+    {
+     "name": "Judicial independence",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Filibuster",
+    "Pork barrel",
+    "Logrolling"
+   ]
+  },
+  {
+   "prompt": "Name a right protected by the First Amendment.",
+   "topic": "Civil Liberties",
+   "answers": [
+    {
+     "name": "Freedom of speech",
+     "tier": "broad"
+    },
+    {
+     "name": "Freedom of religion",
+     "tier": "broad"
+    },
+    {
+     "name": "Freedom of the press",
+     "tier": "broad"
+    },
+    {
+     "name": "Freedom of assembly",
+     "tier": "broad"
+    },
+    {
+     "name": "Right to petition",
+     "tier": "broad"
+    },
+    {
+     "name": "Establishment clause",
+     "tier": "medium"
+    },
+    {
+     "name": "Free exercise clause",
+     "tier": "medium"
+    },
+    {
+     "name": "Symbolic speech",
+     "tier": "medium"
+    },
+    {
+     "name": "Freedom of association",
+     "tier": "medium"
+    },
+    {
+     "name": "Prior restraint protection",
+     "tier": "medium"
+    },
+    {
+     "name": "Commercial speech",
+     "tier": "niche"
+    },
+    {
+     "name": "Lemon test",
+     "tier": "niche"
+    },
+    {
+     "name": "Clear and present danger",
+     "tier": "niche"
+    },
+    {
+     "name": "Time, place and manner restrictions",
+     "tier": "niche"
+    },
+    {
+     "name": "Libel",
+     "tier": "niche"
+    },
+    {
+     "name": "Slander",
+     "tier": "niche"
+    },
+    {
+     "name": "Obscenity",
+     "tier": "niche"
+    },
+    {
+     "name": "Fighting words",
+     "tier": "niche"
+    },
+    {
+     "name": "Incitement",
+     "tier": "niche"
+    },
+    {
+     "name": "Student speech",
+     "tier": "niche"
+    },
+    {
+     "name": "Separation of church and state",
+     "tier": "niche"
+    },
+    {
+     "name": "Expressive conduct",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Right to bear arms",
+    "Right to counsel",
+    "Protection against double jeopardy"
+   ]
+  },
+  {
+   "prompt": "Name a right of people accused of a crime.",
+   "topic": "Civil Liberties",
+   "answers": [
+    {
+     "name": "Right to an attorney",
+     "tier": "broad",
+     "aliases": [
+      "right to counsel"
+     ]
+    },
+    {
+     "name": "Right to remain silent",
+     "tier": "broad"
+    },
+    {
+     "name": "Trial by jury",
+     "tier": "broad"
+    },
+    {
+     "name": "Due process",
+     "tier": "broad"
+    },
+    {
+     "name": "Protection against self-incrimination",
+     "tier": "medium"
+    },
+    {
+     "name": "Protection against double jeopardy",
+     "tier": "medium"
+    },
+    {
+     "name": "Speedy and public trial",
+     "tier": "medium"
+    },
+    {
+     "name": "Protection from unreasonable searches",
+     "tier": "medium"
+    },
+    {
+     "name": "No cruel and unusual punishment",
+     "tier": "medium"
+    },
+    {
+     "name": "Miranda rights",
+     "tier": "medium"
+    },
+    {
+     "name": "Exclusionary rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Probable cause",
+     "tier": "niche"
+    },
+    {
+     "name": "Search warrant",
+     "tier": "niche"
+    },
+    {
+     "name": "Habeas corpus",
+     "tier": "niche"
+    },
+    {
+     "name": "Grand jury indictment",
+     "tier": "niche"
+    },
+    {
+     "name": "Confront witnesses",
+     "tier": "niche"
+    },
+    {
+     "name": "Excessive bail",
+     "tier": "niche"
+    },
+    {
+     "name": "Presumption of innocence",
+     "tier": "niche"
+    },
+    {
+     "name": "Right to an impartial jury",
+     "tier": "niche"
+    },
+    {
+     "name": "Ex post facto protection",
+     "tier": "niche"
+    },
+    {
+     "name": "Bill of attainder protection",
+     "tier": "niche"
+    },
+    {
+     "name": "Public defender",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Right to vote",
+    "Freedom of religion",
+    "Right to petition"
+   ]
+  },
+  {
+   "prompt": "Name a civil rights law or amendment.",
+   "topic": "Civil Rights",
+   "answers": [
+    {
+     "name": "Civil Rights Act of 1964",
+     "tier": "broad"
+    },
+    {
+     "name": "Voting Rights Act of 1965",
+     "tier": "broad"
+    },
+    {
+     "name": "14th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "13th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "19th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "15th Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "Title IX",
+     "tier": "medium"
+    },
+    {
+     "name": "Americans with Disabilities Act",
+     "tier": "medium",
+     "aliases": [
+      "ADA"
+     ]
+    },
+    {
+     "name": "24th Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "Civil Rights Act of 1968",
+     "tier": "medium",
+     "aliases": [
+      "Fair Housing Act"
+     ]
+    },
+    {
+     "name": "Equal Pay Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Age Discrimination in Employment Act",
+     "tier": "niche"
+    },
+    {
+     "name": "26th Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Civil Rights Act of 1957",
+     "tier": "niche"
+    },
+    {
+     "name": "Equal Rights Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Lilly Ledbetter Fair Pay Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Indian Citizenship Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Rehabilitation Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Pregnancy Discrimination Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Help America Vote Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Motor Voter Act",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Patriot Act",
+    "Sedition Act",
+    "Alien Act"
+   ]
+  },
+  {
+   "prompt": "Name a term about the 14th Amendment and incorporation.",
+   "topic": "Civil Rights",
+   "answers": [
+    {
+     "name": "Equal protection clause",
+     "tier": "broad"
+    },
+    {
+     "name": "Due process clause",
+     "tier": "broad"
+    },
+    {
+     "name": "Incorporation",
+     "tier": "broad"
+    },
+    {
+     "name": "Citizenship",
+     "tier": "broad"
+    },
+    {
+     "name": "Selective incorporation",
+     "tier": "medium"
+    },
+    {
+     "name": "Privileges or immunities clause",
+     "tier": "medium"
+    },
+    {
+     "name": "Substantive due process",
+     "tier": "medium"
+    },
+    {
+     "name": "Procedural due process",
+     "tier": "medium"
+    },
+    {
+     "name": "Total incorporation",
+     "tier": "niche"
+    },
+    {
+     "name": "Strict scrutiny",
+     "tier": "niche"
+    },
+    {
+     "name": "Intermediate scrutiny",
+     "tier": "niche"
+    },
+    {
+     "name": "Rational basis test",
+     "tier": "niche"
+    },
+    {
+     "name": "Suspect classification",
+     "tier": "niche"
+    },
+    {
+     "name": "Affirmative action",
+     "tier": "niche"
+    },
+    {
+     "name": "De jure segregation",
+     "tier": "niche"
+    },
+    {
+     "name": "De facto segregation",
+     "tier": "niche"
+    },
+    {
+     "name": "Gitlow v. New York",
+     "tier": "niche"
+    },
+    {
+     "name": "McDonald v. Chicago",
+     "tier": "niche"
+    },
+    {
+     "name": "Palko v. Connecticut",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Commerce clause",
+    "Elastic clause",
+    "Full faith and credit"
+   ]
+  },
+  {
+   "prompt": "Name a type of federalism or federal grant.",
+   "topic": "Federalism",
+   "answers": [
+    {
+     "name": "Dual federalism",
+     "tier": "broad"
+    },
+    {
+     "name": "Cooperative federalism",
+     "tier": "broad"
+    },
+    {
+     "name": "Block grant",
+     "tier": "broad"
+    },
+    {
+     "name": "Categorical grant",
+     "tier": "broad"
+    },
+    {
+     "name": "Fiscal federalism",
+     "tier": "medium"
+    },
+    {
+     "name": "New federalism",
+     "tier": "medium"
+    },
+    {
+     "name": "Unfunded mandate",
+     "tier": "medium"
+    },
+    {
+     "name": "Mandate",
+     "tier": "medium"
+    },
+    {
+     "name": "Devolution",
+     "tier": "medium"
+    },
+    {
+     "name": "Layer cake federalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Marble cake federalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Picket fence federalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Revenue sharing",
+     "tier": "niche"
+    },
+    {
+     "name": "Project grant",
+     "tier": "niche"
+    },
+    {
+     "name": "Formula grant",
+     "tier": "niche"
+    },
+    {
+     "name": "Creative federalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Coercive federalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Preemption",
+     "tier": "niche"
+    },
+    {
+     "name": "Full faith and credit clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Privileges and immunities clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Extradition",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Unitary system",
+    "Confederation",
+    "Absolute monarchy"
+   ]
+  },
+  {
+   "prompt": "Name a type of election or electoral rule.",
+   "topic": "Elections",
+   "answers": [
+    {
+     "name": "Primary",
+     "tier": "broad"
+    },
+    {
+     "name": "General election",
+     "tier": "broad"
+    },
+    {
+     "name": "Midterm election",
+     "tier": "broad"
+    },
+    {
+     "name": "Electoral College",
+     "tier": "broad"
+    },
+    {
+     "name": "Caucus",
+     "tier": "broad"
+    },
+    {
+     "name": "Closed primary",
+     "tier": "medium"
+    },
+    {
+     "name": "Open primary",
+     "tier": "medium"
+    },
+    {
+     "name": "Winner-take-all",
+     "tier": "medium"
+    },
+    {
+     "name": "Runoff",
+     "tier": "medium"
+    },
+    {
+     "name": "Recall election",
+     "tier": "medium"
+    },
+    {
+     "name": "Popular vote",
+     "tier": "medium"
+    },
+    {
+     "name": "Blanket primary",
+     "tier": "niche"
+    },
+    {
+     "name": "Jungle primary",
+     "tier": "niche"
+    },
+    {
+     "name": "Superdelegates",
+     "tier": "niche"
+    },
+    {
+     "name": "Proportional representation",
+     "tier": "niche"
+    },
+    {
+     "name": "Ranked-choice voting",
+     "tier": "niche"
+    },
+    {
+     "name": "Plurality",
+     "tier": "niche"
+    },
+    {
+     "name": "Majority",
+     "tier": "niche"
+    },
+    {
+     "name": "Referendum",
+     "tier": "niche"
+    },
+    {
+     "name": "Initiative",
+     "tier": "niche"
+    },
+    {
+     "name": "Front-loading",
+     "tier": "niche"
+    },
+    {
+     "name": "Invisible primary",
+     "tier": "niche"
+    },
+    {
+     "name": "Faithless elector",
+     "tier": "niche"
+    },
+    {
+     "name": "Single-member district",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Coronation",
+    "Succession",
+    "Appointment by king"
+   ]
+  },
+  {
+   "prompt": "Name a factor that influences voter turnout or choice.",
+   "topic": "Political Behavior",
+   "answers": [
+    {
+     "name": "Age",
+     "tier": "broad"
+    },
+    {
+     "name": "Education",
+     "tier": "broad"
+    },
+    {
+     "name": "Income",
+     "tier": "broad"
+    },
+    {
+     "name": "Party identification",
+     "tier": "broad"
+    },
+    {
+     "name": "Race",
+     "tier": "broad"
+    },
+    {
+     "name": "Religion",
+     "tier": "medium"
+    },
+    {
+     "name": "Gender",
+     "tier": "medium"
+    },
+    {
+     "name": "Region",
+     "tier": "medium"
+    },
+    {
+     "name": "Candidate's personality",
+     "tier": "medium"
+    },
+    {
+     "name": "Issues",
+     "tier": "medium"
+    },
+    {
+     "name": "Voter ID laws",
+     "tier": "medium"
+    },
+    {
+     "name": "Rational choice voting",
+     "tier": "niche"
+    },
+    {
+     "name": "Retrospective voting",
+     "tier": "niche"
+    },
+    {
+     "name": "Prospective voting",
+     "tier": "niche"
+    },
+    {
+     "name": "Party-line voting",
+     "tier": "niche"
+    },
+    {
+     "name": "Political efficacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Registration requirements",
+     "tier": "niche"
+    },
+    {
+     "name": "Gender gap",
+     "tier": "niche"
+    },
+    {
+     "name": "Incumbency",
+     "tier": "niche"
+    },
+    {
+     "name": "Political socialization",
+     "tier": "niche"
+    },
+    {
+     "name": "Motor Voter Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Same-day registration",
+     "tier": "niche"
+    },
+    {
+     "name": "Early voting",
+     "tier": "niche"
+    },
+    {
+     "name": "Mail-in ballots",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Height",
+    "Shoe size",
+    "Favorite color"
+   ]
+  },
+  {
+   "prompt": "Name an agent of political socialization.",
+   "topic": "Political Behavior",
+   "answers": [
+    {
+     "name": "Family",
+     "tier": "broad"
+    },
+    {
+     "name": "School",
+     "tier": "broad"
+    },
+    {
+     "name": "Media",
+     "tier": "broad"
+    },
+    {
+     "name": "Peers",
+     "tier": "broad",
+     "aliases": [
+      "friends"
+     ]
+    },
+    {
+     "name": "Religion",
+     "tier": "broad"
+    },
+    {
+     "name": "Social media",
+     "tier": "medium"
+    },
+    {
+     "name": "Workplace",
+     "tier": "medium"
+    },
+    {
+     "name": "Community",
+     "tier": "medium"
+    },
+    {
+     "name": "Generational effects",
+     "tier": "medium"
+    },
+    {
+     "name": "Political events",
+     "tier": "medium"
+    },
+    {
+     "name": "Civic organizations",
+     "tier": "niche"
+    },
+    {
+     "name": "Lifecycle effects",
+     "tier": "niche"
+    },
+    {
+     "name": "Period effects",
+     "tier": "niche"
+    },
+    {
+     "name": "Globalization",
+     "tier": "niche"
+    },
+    {
+     "name": "Opinion leaders",
+     "tier": "niche"
+    },
+    {
+     "name": "Military service",
+     "tier": "niche"
+    },
+    {
+     "name": "Teachers",
+     "tier": "niche"
+    },
+    {
+     "name": "Political campaigns",
+     "tier": "niche"
+    },
+    {
+     "name": "Interest groups",
+     "tier": "niche"
+    },
+    {
+     "name": "Cohort effects",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Weather",
+    "Diet",
+    "Sports team"
+   ]
+  },
+  {
+   "prompt": "Name a political ideology or term on the political spectrum.",
+   "topic": "Political Ideology",
+   "answers": [
+    {
+     "name": "Liberal",
+     "tier": "broad"
+    },
+    {
+     "name": "Conservative",
+     "tier": "broad"
+    },
+    {
+     "name": "Moderate",
+     "tier": "broad"
+    },
+    {
+     "name": "Libertarian",
+     "tier": "broad"
+    },
+    {
+     "name": "Socialist",
+     "tier": "broad"
+    },
+    {
+     "name": "Progressive",
+     "tier": "medium"
+    },
+    {
+     "name": "Populist",
+     "tier": "medium"
+    },
+    {
+     "name": "Left wing",
+     "tier": "medium"
+    },
+    {
+     "name": "Right wing",
+     "tier": "medium"
+    },
+    {
+     "name": "Centrist",
+     "tier": "medium"
+    },
+    {
+     "name": "Independent",
+     "tier": "medium"
+    },
+    {
+     "name": "Neoconservative",
+     "tier": "niche"
+    },
+    {
+     "name": "Neoliberal",
+     "tier": "niche"
+    },
+    {
+     "name": "Social conservative",
+     "tier": "niche"
+    },
+    {
+     "name": "Fiscal conservative",
+     "tier": "niche"
+    },
+    {
+     "name": "Communitarian",
+     "tier": "niche"
+    },
+    {
+     "name": "Authoritarian",
+     "tier": "niche"
+    },
+    {
+     "name": "Democratic socialist",
+     "tier": "niche"
+    },
+    {
+     "name": "Green politics",
+     "tier": "niche"
+    },
+    {
+     "name": "Classical liberalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Paleoconservative",
+     "tier": "niche"
+    },
+    {
+     "name": "Anarchist",
+     "tier": "niche"
+    },
+    {
+     "name": "Statist",
+     "tier": "niche"
+    },
+    {
+     "name": "Nationalist",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mercantilist",
+    "Feudalist",
+    "Monarchist"
+   ]
+  },
+  {
+   "prompt": "Name a feature of public opinion polling.",
+   "topic": "Political Behavior",
+   "answers": [
+    {
+     "name": "Poll",
+     "tier": "broad"
+    },
+    {
+     "name": "Sample",
+     "tier": "broad"
+    },
+    {
+     "name": "Margin of error",
+     "tier": "broad"
+    },
+    {
+     "name": "Survey",
+     "tier": "broad"
+    },
+    {
+     "name": "Random sample",
+     "tier": "medium"
+    },
+    {
+     "name": "Exit poll",
+     "tier": "medium"
+    },
+    {
+     "name": "Tracking poll",
+     "tier": "medium"
+    },
+    {
+     "name": "Push poll",
+     "tier": "medium"
+    },
+    {
+     "name": "Benchmark poll",
+     "tier": "medium"
+    },
+    {
+     "name": "Sampling error",
+     "tier": "medium"
+    },
+    {
+     "name": "Representative sample",
+     "tier": "niche"
+    },
+    {
+     "name": "Question wording",
+     "tier": "niche"
+    },
+    {
+     "name": "Weighting",
+     "tier": "niche"
+    },
+    {
+     "name": "Opinion poll",
+     "tier": "niche"
+    },
+    {
+     "name": "Straw poll",
+     "tier": "niche"
+    },
+    {
+     "name": "Entrance poll",
+     "tier": "niche"
+    },
+    {
+     "name": "Focus group",
+     "tier": "niche"
+    },
+    {
+     "name": "Bradley effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Undecided voters",
+     "tier": "niche"
+    },
+    {
+     "name": "Likely voters",
+     "tier": "niche"
+    },
+    {
+     "name": "Registered voters",
+     "tier": "niche"
+    },
+    {
+     "name": "Nonresponse bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Margin of victory",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gerrymander",
+    "Filibuster",
+    "Certiorari"
+   ]
+  },
+  {
+   "prompt": "Name a function of political parties.",
+   "topic": "Political Parties",
+   "answers": [
+    {
+     "name": "Recruit candidates",
+     "tier": "broad"
+    },
+    {
+     "name": "Nominate candidates",
+     "tier": "broad"
+    },
+    {
+     "name": "Mobilize voters",
+     "tier": "broad"
+    },
+    {
+     "name": "Fundraising",
+     "tier": "broad"
+    },
+    {
+     "name": "Party platform",
+     "tier": "medium"
+    },
+    {
+     "name": "Organize government",
+     "tier": "medium"
+    },
+    {
+     "name": "Educate voters",
+     "tier": "medium"
+    },
+    {
+     "name": "Linkage institution",
+     "tier": "medium"
+    },
+    {
+     "name": "Opposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Party coalition",
+     "tier": "niche"
+    },
+    {
+     "name": "Realignment",
+     "tier": "niche"
+    },
+    {
+     "name": "Dealignment",
+     "tier": "niche"
+    },
+    {
+     "name": "Critical election",
+     "tier": "niche"
+    },
+    {
+     "name": "Party machine",
+     "tier": "niche"
+    },
+    {
+     "name": "National convention",
+     "tier": "niche"
+    },
+    {
+     "name": "Party polarization",
+     "tier": "niche"
+    },
+    {
+     "name": "Candidate-centered campaigns",
+     "tier": "niche"
+    },
+    {
+     "name": "Third parties",
+     "tier": "niche"
+    },
+    {
+     "name": "Two-party system",
+     "tier": "niche"
+    },
+    {
+     "name": "Winner-take-all effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Duverger's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Party-in-the-electorate",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Judicial review",
+    "Veto",
+    "Impeachment"
+   ]
+  },
+  {
+   "prompt": "Name a type of interest group or a lobbying tactic.",
+   "topic": "Interest Groups",
+   "answers": [
+    {
+     "name": "Lobbying",
+     "tier": "broad"
+    },
+    {
+     "name": "Interest group",
+     "tier": "broad"
+    },
+    {
+     "name": "PAC",
+     "tier": "broad",
+     "aliases": [
+      "political action committee"
+     ]
+    },
+    {
+     "name": "Super PAC",
+     "tier": "broad"
+    },
+    {
+     "name": "Grassroots lobbying",
+     "tier": "medium"
+    },
+    {
+     "name": "Amicus brief",
+     "tier": "medium"
+    },
+    {
+     "name": "Litigation",
+     "tier": "medium"
+    },
+    {
+     "name": "Campaign contributions",
+     "tier": "medium"
+    },
+    {
+     "name": "Single-issue group",
+     "tier": "medium"
+    },
+    {
+     "name": "Public interest group",
+     "tier": "medium"
+    },
+    {
+     "name": "Iron triangle",
+     "tier": "niche"
+    },
+    {
+     "name": "Issue network",
+     "tier": "niche"
+    },
+    {
+     "name": "Free rider problem",
+     "tier": "niche"
+    },
+    {
+     "name": "Revolving door",
+     "tier": "niche"
+    },
+    {
+     "name": "527 group",
+     "tier": "niche"
+    },
+    {
+     "name": "Dark money",
+     "tier": "niche"
+    },
+    {
+     "name": "Astroturfing",
+     "tier": "niche"
+    },
+    {
+     "name": "Trade association",
+     "tier": "niche"
+    },
+    {
+     "name": "Labor union",
+     "tier": "niche"
+    },
+    {
+     "name": "Professional association",
+     "tier": "niche"
+    },
+    {
+     "name": "Direct lobbying",
+     "tier": "niche"
+    },
+    {
+     "name": "Grassroots mobilization",
+     "tier": "niche"
+    },
+    {
+     "name": "Endorsements",
+     "tier": "niche"
+    },
+    {
+     "name": "Protest",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Executive order",
+    "Pocket veto",
+    "Writ of certiorari"
+   ]
+  },
+  {
+   "prompt": "Name a campaign finance term or law.",
+   "topic": "Elections",
+   "answers": [
+    {
+     "name": "Campaign finance",
+     "tier": "broad"
+    },
+    {
+     "name": "Super PAC",
+     "tier": "broad"
+    },
+    {
+     "name": "PAC",
+     "tier": "broad"
+    },
+    {
+     "name": "Donations",
+     "tier": "broad"
+    },
+    {
+     "name": "Citizens United v. FEC",
+     "tier": "medium"
+    },
+    {
+     "name": "Bipartisan Campaign Reform Act",
+     "tier": "medium",
+     "aliases": [
+      "McCain-Feingold"
+     ]
+    },
+    {
+     "name": "Soft money",
+     "tier": "medium"
+    },
+    {
+     "name": "Hard money",
+     "tier": "medium"
+    },
+    {
+     "name": "FEC",
+     "tier": "medium"
+    },
+    {
+     "name": "501(c)(4)",
+     "tier": "niche"
+    },
+    {
+     "name": "Dark money",
+     "tier": "niche"
+    },
+    {
+     "name": "Independent expenditure",
+     "tier": "niche"
+    },
+    {
+     "name": "Matching funds",
+     "tier": "niche"
+    },
+    {
+     "name": "Buckley v. Valeo",
+     "tier": "niche"
+    },
+    {
+     "name": "Federal Election Campaign Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Bundling",
+     "tier": "niche"
+    },
+    {
+     "name": "Issue ads",
+     "tier": "niche"
+    },
+    {
+     "name": "Stand by Your Ad provision",
+     "tier": "niche"
+    },
+    {
+     "name": "Contribution limits",
+     "tier": "niche"
+    },
+    {
+     "name": "Public financing",
+     "tier": "niche"
+    },
+    {
+     "name": "SpeechNow.org v. FEC",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gerrymandering",
+    "Apportionment",
+    "Filibuster"
+   ]
+  },
+  {
+   "prompt": "Name a type of media or a media effect on politics.",
+   "topic": "Media",
+   "answers": [
+    {
+     "name": "Television",
+     "tier": "broad"
+    },
+    {
+     "name": "Social media",
+     "tier": "broad"
+    },
+    {
+     "name": "Newspapers",
+     "tier": "broad"
+    },
+    {
+     "name": "Radio",
+     "tier": "broad"
+    },
+    {
+     "name": "Internet",
+     "tier": "broad"
+    },
+    {
+     "name": "Agenda setting",
+     "tier": "medium"
+    },
+    {
+     "name": "Horse-race journalism",
+     "tier": "medium"
+    },
+    {
+     "name": "Bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Watchdog role",
+     "tier": "medium"
+    },
+    {
+     "name": "Gatekeeper",
+     "tier": "medium"
+    },
+    {
+     "name": "Fake news",
+     "tier": "medium"
+    },
+    {
+     "name": "Framing",
+     "tier": "niche"
+    },
+    {
+     "name": "Priming",
+     "tier": "niche"
+    },
+    {
+     "name": "Echo chamber",
+     "tier": "niche"
+    },
+    {
+     "name": "Media consolidation",
+     "tier": "niche"
+    },
+    {
+     "name": "Narrowcasting",
+     "tier": "niche"
+    },
+    {
+     "name": "Sound bite",
+     "tier": "niche"
+    },
+    {
+     "name": "Partisan news",
+     "tier": "niche"
+    },
+    {
+     "name": "Investigative journalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Fairness doctrine",
+     "tier": "niche"
+    },
+    {
+     "name": "Equal time rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Scorekeeper",
+     "tier": "niche"
+    },
+    {
+     "name": "Misinformation",
+     "tier": "niche"
+    },
+    {
+     "name": "Filter bubble",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gerrymander",
+    "Filibuster",
+    "Certiorari"
+   ]
+  },
+  {
+   "prompt": "Name a term related to redistricting.",
+   "topic": "Elections",
+   "answers": [
+    {
+     "name": "Gerrymandering",
+     "tier": "broad"
+    },
+    {
+     "name": "Redistricting",
+     "tier": "broad"
+    },
+    {
+     "name": "Census",
+     "tier": "broad"
+    },
+    {
+     "name": "Apportionment",
+     "tier": "broad"
+    },
+    {
+     "name": "Racial gerrymandering",
+     "tier": "medium"
+    },
+    {
+     "name": "Partisan gerrymandering",
+     "tier": "medium"
+    },
+    {
+     "name": "Packing",
+     "tier": "medium"
+    },
+    {
+     "name": "Cracking",
+     "tier": "medium"
+    },
+    {
+     "name": "Majority-minority district",
+     "tier": "medium"
+    },
+    {
+     "name": "Baker v. Carr",
+     "tier": "niche"
+    },
+    {
+     "name": "Shaw v. Reno",
+     "tier": "niche"
+    },
+    {
+     "name": "One person, one vote",
+     "tier": "niche"
+    },
+    {
+     "name": "Reynolds v. Sims",
+     "tier": "niche"
+    },
+    {
+     "name": "Independent redistricting commission",
+     "tier": "niche"
+    },
+    {
+     "name": "Compactness",
+     "tier": "niche"
+    },
+    {
+     "name": "Contiguity",
+     "tier": "niche"
+    },
+    {
+     "name": "Rucho v. Common Cause",
+     "tier": "niche"
+    },
+    {
+     "name": "Malapportionment",
+     "tier": "niche"
+    },
+    {
+     "name": "Wesberry v. Sanders",
+     "tier": "niche"
+    },
+    {
+     "name": "Efficiency gap",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Filibuster",
+    "Logrolling",
+    "Cloture"
+   ]
+  },
+  {
+   "prompt": "Name a fiscal or monetary policy tool.",
+   "topic": "Public Policy",
+   "answers": [
+    {
+     "name": "Taxes",
+     "tier": "broad"
+    },
+    {
+     "name": "Government spending",
+     "tier": "broad"
+    },
+    {
+     "name": "Interest rates",
+     "tier": "broad"
+    },
+    {
+     "name": "Budget",
+     "tier": "broad"
+    },
+    {
+     "name": "Federal Reserve",
+     "tier": "medium"
+    },
+    {
+     "name": "Discount rate",
+     "tier": "medium"
+    },
+    {
+     "name": "Reserve requirement",
+     "tier": "medium"
+    },
+    {
+     "name": "Open market operations",
+     "tier": "medium"
+    },
+    {
+     "name": "Stimulus",
+     "tier": "medium"
+    },
+    {
+     "name": "Deficit",
+     "tier": "medium"
+    },
+    {
+     "name": "Mandatory spending",
+     "tier": "niche"
+    },
+    {
+     "name": "Discretionary spending",
+     "tier": "niche"
+    },
+    {
+     "name": "Entitlements",
+     "tier": "niche"
+    },
+    {
+     "name": "Debt ceiling",
+     "tier": "niche"
+    },
+    {
+     "name": "Quantitative easing",
+     "tier": "niche"
+    },
+    {
+     "name": "Federal funds rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Keynesian economics",
+     "tier": "niche"
+    },
+    {
+     "name": "Supply-side economics",
+     "tier": "niche"
+    },
+    {
+     "name": "Monetarism",
+     "tier": "niche"
+    },
+    {
+     "name": "Budget reconciliation",
+     "tier": "niche"
+    },
+    {
+     "name": "Sequestration",
+     "tier": "niche"
+    },
+    {
+     "name": "Balanced budget amendment",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gerrymandering",
+    "Filibuster",
+    "Writ of habeas corpus"
+   ]
+  },
+  {
+   "prompt": "Name an entitlement or social welfare program.",
+   "topic": "Public Policy",
+   "answers": [
+    {
+     "name": "Social Security",
+     "tier": "broad"
+    },
+    {
+     "name": "Medicare",
+     "tier": "broad"
+    },
+    {
+     "name": "Medicaid",
+     "tier": "broad"
+    },
+    {
+     "name": "Food stamps",
+     "tier": "broad",
+     "aliases": [
+      "SNAP"
+     ]
+    },
+    {
+     "name": "Unemployment insurance",
+     "tier": "medium"
+    },
+    {
+     "name": "Affordable Care Act",
+     "tier": "medium",
+     "aliases": [
+      "Obamacare"
+     ]
+    },
+    {
+     "name": "Welfare",
+     "tier": "medium"
+    },
+    {
+     "name": "TANF",
+     "tier": "medium"
+    },
+    {
+     "name": "CHIP",
+     "tier": "medium"
+    },
+    {
+     "name": "Supplemental Security Income",
+     "tier": "niche",
+     "aliases": [
+      "SSI"
+     ]
+    },
+    {
+     "name": "WIC",
+     "tier": "niche"
+    },
+    {
+     "name": "Earned Income Tax Credit",
+     "tier": "niche",
+     "aliases": [
+      "EITC"
+     ]
+    },
+    {
+     "name": "Section 8 housing",
+     "tier": "niche"
+    },
+    {
+     "name": "Pell Grants",
+     "tier": "niche"
+    },
+    {
+     "name": "School lunch program",
+     "tier": "niche"
+    },
+    {
+     "name": "Head Start",
+     "tier": "niche"
+    },
+    {
+     "name": "Medicare Part D",
+     "tier": "niche"
+    },
+    {
+     "name": "Disability insurance",
+     "tier": "niche"
+    },
+    {
+     "name": "Veterans benefits",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Filibuster",
+    "Writ of certiorari",
+    "Electoral College"
+   ]
+  },
+  {
+   "prompt": "Name a way Congress or the courts can check the president.",
+   "topic": "Checks and Balances",
+   "answers": [
+    {
+     "name": "Override a veto",
+     "tier": "broad"
+    },
+    {
+     "name": "Impeachment",
+     "tier": "broad"
+    },
+    {
+     "name": "Senate confirmation",
+     "tier": "broad"
+    },
+    {
+     "name": "Declare war",
+     "tier": "broad"
+    },
+    {
+     "name": "Power of the purse",
+     "tier": "broad"
+    },
+    {
+     "name": "Judicial review",
+     "tier": "medium"
+    },
+    {
+     "name": "Refuse to ratify treaties",
+     "tier": "medium"
+    },
+    {
+     "name": "Oversight hearings",
+     "tier": "medium"
+    },
+    {
+     "name": "War Powers Resolution",
+     "tier": "medium"
+    },
+    {
+     "name": "Subpoena",
+     "tier": "medium"
+    },
+    {
+     "name": "Rejecting nominees",
+     "tier": "niche"
+    },
+    {
+     "name": "Cutting appropriations",
+     "tier": "niche"
+    },
+    {
+     "name": "Legislative veto",
+     "tier": "niche"
+    },
+    {
+     "name": "Investigative committees",
+     "tier": "niche"
+    },
+    {
+     "name": "United States v. Nixon",
+     "tier": "niche"
+    },
+    {
+     "name": "Youngstown Sheet & Tube v. Sawyer",
+     "tier": "niche"
+    },
+    {
+     "name": "Advice and consent",
+     "tier": "niche"
+    },
+    {
+     "name": "Removal from office",
+     "tier": "niche"
+    },
+    {
+     "name": "Amending the Constitution",
+     "tier": "niche"
+    },
+    {
+     "name": "Congressional Review Act",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pardon",
+    "Executive order",
+    "Veto"
+   ]
+  },
+  {
+   "prompt": "Name a way the president checks Congress or the courts.",
+   "topic": "Checks and Balances",
+   "answers": [
+    {
+     "name": "Veto",
+     "tier": "broad"
+    },
+    {
+     "name": "Appoint judges",
+     "tier": "broad"
+    },
+    {
+     "name": "Pardon",
+     "tier": "broad"
+    },
+    {
+     "name": "Executive order",
+     "tier": "broad"
+    },
+    {
+     "name": "Pocket veto",
+     "tier": "medium"
+    },
+    {
+     "name": "Call special sessions",
+     "tier": "medium"
+    },
+    {
+     "name": "Signing statements",
+     "tier": "medium"
+    },
+    {
+     "name": "Nominate Supreme Court justices",
+     "tier": "medium"
+    },
+    {
+     "name": "Enforce or refuse to enforce rulings",
+     "tier": "medium"
+    },
+    {
+     "name": "Recess appointments",
+     "tier": "niche"
+    },
+    {
+     "name": "Executive privilege",
+     "tier": "niche"
+    },
+    {
+     "name": "Bully pulpit",
+     "tier": "niche"
+    },
+    {
+     "name": "Agenda setting in State of the Union",
+     "tier": "niche"
+    },
+    {
+     "name": "Threat of veto",
+     "tier": "niche"
+    },
+    {
+     "name": "Executive agreements",
+     "tier": "niche"
+    },
+    {
+     "name": "Impoundment",
+     "tier": "niche"
+    },
+    {
+     "name": "Granting clemency",
+     "tier": "niche"
+    },
+    {
+     "name": "Commutation",
+     "tier": "niche"
+    },
+    {
+     "name": "Emergency declarations",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Override veto",
+    "Impeach the president",
+    "Declare laws unconstitutional"
+   ]
+  },
+  {
+   "prompt": "Name a part or article of the Constitution.",
+   "topic": "Constitution",
+   "answers": [
+    {
+     "name": "Preamble",
+     "tier": "broad"
+    },
+    {
+     "name": "Article I",
+     "tier": "broad"
+    },
+    {
+     "name": "Article II",
+     "tier": "broad"
+    },
+    {
+     "name": "Article III",
+     "tier": "broad"
+    },
+    {
+     "name": "Bill of Rights",
+     "tier": "broad"
+    },
+    {
+     "name": "Article IV",
+     "tier": "medium"
+    },
+    {
+     "name": "Article V",
+     "tier": "medium"
+    },
+    {
+     "name": "Article VI",
+     "tier": "medium"
+    },
+    {
+     "name": "Article VII",
+     "tier": "medium"
+    },
+    {
+     "name": "Amendments",
+     "tier": "medium"
+    },
+    {
+     "name": "Supremacy clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Commerce clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Necessary and proper clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Full faith and credit clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Privileges and immunities clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Establishment clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Due process clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Equal protection clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Emoluments clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Take care clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Vesting clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Guarantee clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Contract clause",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Article VIII",
+    "Article XII",
+    "Article X"
+   ]
+  },
+  {
+   "prompt": "Name a way to amend the Constitution.",
+   "topic": "Constitution",
+   "answers": [
+    {
+     "name": "Two-thirds of Congress",
+     "tier": "broad"
+    },
+    {
+     "name": "Three-fourths of states",
+     "tier": "broad"
+    },
+    {
+     "name": "Constitutional convention",
+     "tier": "broad"
+    },
+    {
+     "name": "Ratification",
+     "tier": "broad"
+    },
+    {
+     "name": "State legislatures ratify",
+     "tier": "medium"
+    },
+    {
+     "name": "State conventions ratify",
+     "tier": "medium"
+    },
+    {
+     "name": "Article V",
+     "tier": "medium"
+    },
+    {
+     "name": "Proposal and ratification",
+     "tier": "medium"
+    },
+    {
+     "name": "21st Amendment ratified by conventions",
+     "tier": "niche"
+    },
+    {
+     "name": "Balanced budget amendment push",
+     "tier": "niche"
+    },
+    {
+     "name": "Equal Rights Amendment deadline",
+     "tier": "niche"
+    },
+    {
+     "name": "Two-thirds of state legislatures call a convention",
+     "tier": "niche"
+    },
+    {
+     "name": "Informal amendment through judicial interpretation",
+     "tier": "niche"
+    },
+    {
+     "name": "Time limit on ratification",
+     "tier": "niche"
+    },
+    {
+     "name": "27th Amendment took 202 years",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Presidential decree",
+    "Supreme Court vote",
+    "National referendum"
+   ]
+  },
+  {
+   "prompt": "Name a landmark AP Gov required Supreme Court case.",
+   "topic": "Supreme Court",
+   "answers": [
+    {
+     "name": "Marbury v. Madison",
+     "tier": "broad"
+    },
+    {
+     "name": "McCulloch v. Maryland",
+     "tier": "broad"
+    },
+    {
+     "name": "Brown v. Board of Education",
+     "tier": "broad"
+    },
+    {
+     "name": "Citizens United v. FEC",
+     "tier": "broad"
+    },
+    {
+     "name": "Engel v. Vitale",
+     "tier": "medium"
+    },
+    {
+     "name": "Wisconsin v. Yoder",
+     "tier": "medium"
+    },
+    {
+     "name": "Tinker v. Des Moines",
+     "tier": "medium"
+    },
+    {
+     "name": "Schenck v. United States",
+     "tier": "medium"
+    },
+    {
+     "name": "Gideon v. Wainwright",
+     "tier": "medium"
+    },
+    {
+     "name": "Roe v. Wade",
+     "tier": "medium"
+    },
+    {
+     "name": "United States v. Lopez",
+     "tier": "niche"
+    },
+    {
+     "name": "New York Times Co. v. United States",
+     "tier": "niche"
+    },
+    {
+     "name": "McDonald v. Chicago",
+     "tier": "niche"
+    },
+    {
+     "name": "Baker v. Carr",
+     "tier": "niche"
+    },
+    {
+     "name": "Shaw v. Reno",
+     "tier": "niche"
+    },
+    {
+     "name": "Dobbs v. Jackson Women's Health Organization",
+     "tier": "niche"
+    },
+    {
+     "name": "Gitlow v. New York",
+     "tier": "niche"
+    },
+    {
+     "name": "Miranda v. Arizona",
+     "tier": "niche"
+    },
+    {
+     "name": "Mapp v. Ohio",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Dred Scott v. Sandford",
+    "Plessy v. Ferguson",
+    "Korematsu v. United States"
+   ]
+  },
+  {
+   "prompt": "Name a term about the Electoral College.",
+   "topic": "Elections",
+   "answers": [
+    {
+     "name": "Electoral College",
+     "tier": "broad"
+    },
+    {
+     "name": "Electors",
+     "tier": "broad"
+    },
+    {
+     "name": "270",
+     "tier": "broad"
+    },
+    {
+     "name": "Swing state",
+     "tier": "broad",
+     "aliases": [
+      "battleground state"
+     ]
+    },
+    {
+     "name": "Winner-take-all",
+     "tier": "medium"
+    },
+    {
+     "name": "Faithless elector",
+     "tier": "medium"
+    },
+    {
+     "name": "Popular vote",
+     "tier": "medium"
+    },
+    {
+     "name": "Safe state",
+     "tier": "medium"
+    },
+    {
+     "name": "Contingent election",
+     "tier": "medium"
+    },
+    {
+     "name": "12th Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "23rd Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "National Popular Vote Interstate Compact",
+     "tier": "niche"
+    },
+    {
+     "name": "Maine and Nebraska split",
+     "tier": "niche"
+    },
+    {
+     "name": "Congressional district method",
+     "tier": "niche"
+    },
+    {
+     "name": "Electoral votes equal senators plus representatives",
+     "tier": "niche"
+    },
+    {
+     "name": "Bush v. Gore",
+     "tier": "niche"
+    },
+    {
+     "name": "Election of 1824",
+     "tier": "niche"
+    },
+    {
+     "name": "Election of 2000",
+     "tier": "niche"
+    },
+    {
+     "name": "Election of 2016",
+     "tier": "niche"
+    },
+    {
+     "name": "Certification",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Parliament",
+    "Prime minister",
+    "Coalition government"
+   ]
+  },
+  {
+   "prompt": "Name a type of government or political system.",
+   "topic": "Comparative Concepts",
+   "answers": [
+    {
+     "name": "Democracy",
+     "tier": "broad"
+    },
+    {
+     "name": "Monarchy",
+     "tier": "broad"
+    },
+    {
+     "name": "Dictatorship",
+     "tier": "broad"
+    },
+    {
+     "name": "Republic",
+     "tier": "broad"
+    },
+    {
+     "name": "Oligarchy",
+     "tier": "broad"
+    },
+    {
+     "name": "Theocracy",
+     "tier": "medium"
+    },
+    {
+     "name": "Totalitarianism",
+     "tier": "medium"
+    },
+    {
+     "name": "Authoritarianism",
+     "tier": "medium"
+    },
+    {
+     "name": "Constitutional monarchy",
+     "tier": "medium"
+    },
+    {
+     "name": "Parliamentary system",
+     "tier": "medium"
+    },
+    {
+     "name": "Presidential system",
+     "tier": "medium"
+    },
+    {
+     "name": "Federal system",
+     "tier": "niche"
+    },
+    {
+     "name": "Unitary system",
+     "tier": "niche"
+    },
+    {
+     "name": "Confederation",
+     "tier": "niche"
+    },
+    {
+     "name": "Anarchy",
+     "tier": "niche"
+    },
+    {
+     "name": "Plutocracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Aristocracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Junta",
+     "tier": "niche"
+    },
+    {
+     "name": "Technocracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Kleptocracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Semi-presidential system",
+     "tier": "niche"
+    },
+    {
+     "name": "Absolute monarchy",
+     "tier": "niche"
+    },
+    {
+     "name": "Direct democracy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Capitalism",
+    "Barter",
+    "Mercantilism"
+   ]
+  },
+  {
+   "prompt": "Name an Enlightenment thinker who influenced American government.",
+   "topic": "Foundations",
+   "answers": [
+    {
+     "name": "John Locke",
+     "tier": "broad",
+     "aliases": [
+      "Locke"
+     ]
+    },
+    {
+     "name": "Montesquieu",
+     "tier": "broad"
+    },
+    {
+     "name": "Thomas Hobbes",
+     "tier": "broad",
+     "aliases": [
+      "Hobbes"
+     ]
+    },
+    {
+     "name": "Jean-Jacques Rousseau",
+     "tier": "broad",
+     "aliases": [
+      "Rousseau"
+     ]
+    },
+    {
+     "name": "Voltaire",
+     "tier": "medium"
+    },
+    {
+     "name": "Adam Smith",
+     "tier": "medium"
+    },
+    {
+     "name": "William Blackstone",
+     "tier": "medium",
+     "aliases": [
+      "Blackstone"
+     ]
+    },
+    {
+     "name": "Thomas Paine",
+     "tier": "medium"
+    },
+    {
+     "name": "Cesare Beccaria",
+     "tier": "niche",
+     "aliases": [
+      "Beccaria"
+     ]
+    },
+    {
+     "name": "David Hume",
+     "tier": "niche",
+     "aliases": [
+      "Hume"
+     ]
+    },
+    {
+     "name": "Hugo Grotius",
+     "tier": "niche",
+     "aliases": [
+      "Grotius"
+     ]
+    },
+    {
+     "name": "Algernon Sidney",
+     "tier": "niche"
+    },
+    {
+     "name": "James Harrington",
+     "tier": "niche"
+    },
+    {
+     "name": "Baron d'Holbach",
+     "tier": "niche"
+    },
+    {
+     "name": "Denis Diderot",
+     "tier": "niche"
+    },
+    {
+     "name": "Mary Wollstonecraft",
+     "tier": "niche"
+    },
+    {
+     "name": "Immanuel Kant",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Karl Marx",
+    "Niccolò Machiavelli",
+    "Plato"
+   ]
+  },
+  {
+   "prompt": "Name a state or local government official or body.",
+   "topic": "State and Local Government",
+   "answers": [
+    {
+     "name": "Governor",
+     "tier": "broad"
+    },
+    {
+     "name": "Mayor",
+     "tier": "broad"
+    },
+    {
+     "name": "State legislature",
+     "tier": "broad"
+    },
+    {
+     "name": "City council",
+     "tier": "broad"
+    },
+    {
+     "name": "Lieutenant governor",
+     "tier": "medium"
+    },
+    {
+     "name": "State attorney general",
+     "tier": "medium"
+    },
+    {
+     "name": "County commissioner",
+     "tier": "medium"
+    },
+    {
+     "name": "School board",
+     "tier": "medium"
+    },
+    {
+     "name": "Sheriff",
+     "tier": "medium"
+    },
+    {
+     "name": "Secretary of state",
+     "tier": "medium"
+    },
+    {
+     "name": "State treasurer",
+     "tier": "niche"
+    },
+    {
+     "name": "Comptroller",
+     "tier": "niche"
+    },
+    {
+     "name": "City manager",
+     "tier": "niche"
+    },
+    {
+     "name": "Alderman",
+     "tier": "niche"
+    },
+    {
+     "name": "County clerk",
+     "tier": "niche"
+    },
+    {
+     "name": "District attorney",
+     "tier": "niche"
+    },
+    {
+     "name": "Township trustee",
+     "tier": "niche"
+    },
+    {
+     "name": "Board of supervisors",
+     "tier": "niche"
+    },
+    {
+     "name": "State supreme court",
+     "tier": "niche"
+    },
+    {
+     "name": "Special district",
+     "tier": "niche"
+    },
+    {
+     "name": "Home rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Dillon's rule",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Senator in Parliament",
+    "Prime minister",
+    "Duke"
+   ]
+  },
+  {
+   "prompt": "Name a type of public policy area.",
+   "topic": "Public Policy",
+   "answers": [
+    {
+     "name": "Economic policy",
+     "tier": "broad"
+    },
+    {
+     "name": "Foreign policy",
+     "tier": "broad"
+    },
+    {
+     "name": "Health care policy",
+     "tier": "broad"
+    },
+    {
+     "name": "Education policy",
+     "tier": "broad"
+    },
+    {
+     "name": "Environmental policy",
+     "tier": "broad"
+    },
+    {
+     "name": "Immigration policy",
+     "tier": "medium"
+    },
+    {
+     "name": "Social policy",
+     "tier": "medium"
+    },
+    {
+     "name": "Defense policy",
+     "tier": "medium"
+    },
+    {
+     "name": "Energy policy",
+     "tier": "medium"
+    },
+    {
+     "name": "Fiscal policy",
+     "tier": "medium"
+    },
+    {
+     "name": "Monetary policy",
+     "tier": "medium"
+    },
+    {
+     "name": "Trade policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Regulatory policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Distributive policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Redistributive policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Agricultural policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Criminal justice policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Housing policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Technology policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Labor policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Civil rights policy",
+     "tier": "niche"
+    },
+    {
+     "name": "Transportation policy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Iambic meter",
+    "Sonnet",
+    "Haiku"
+   ]
+  },
+  {
+   "prompt": "Name a voting-related amendment or law.",
+   "topic": "Elections",
+   "answers": [
+    {
+     "name": "15th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "19th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "26th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "Voting Rights Act",
+     "tier": "broad"
+    },
+    {
+     "name": "24th Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "17th Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "23rd Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "National Voter Registration Act",
+     "tier": "medium",
+     "aliases": [
+      "Motor Voter Act"
+     ]
+    },
+    {
+     "name": "Help America Vote Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Shelby County v. Holder",
+     "tier": "niche"
+    },
+    {
+     "name": "Literacy test ban",
+     "tier": "niche"
+    },
+    {
+     "name": "Poll tax ban",
+     "tier": "niche"
+    },
+    {
+     "name": "Preclearance",
+     "tier": "niche"
+    },
+    {
+     "name": "Section 5 of the Voting Rights Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Section 2 of the Voting Rights Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Grandfather clause ban",
+     "tier": "niche"
+    },
+    {
+     "name": "Smith v. Allwright",
+     "tier": "niche"
+    },
+    {
+     "name": "Harper v. Virginia Board of Elections",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Patriot Act",
+    "Taft-Hartley Act",
+    "Dawes Act"
+   ]
+  },
+  {
+   "prompt": "Name a congressional practice that helps a member get reelected.",
+   "topic": "Legislative Branch",
+   "answers": [
+    {
+     "name": "Incumbency advantage",
+     "tier": "broad"
+    },
+    {
+     "name": "Casework",
+     "tier": "broad"
+    },
+    {
+     "name": "Pork barrel spending",
+     "tier": "broad",
+     "aliases": [
+      "pork"
+     ]
+    },
+    {
+     "name": "Earmarks",
+     "tier": "broad"
+    },
+    {
+     "name": "Franking privilege",
+     "tier": "medium"
+    },
+    {
+     "name": "Name recognition",
+     "tier": "medium"
+    },
+    {
+     "name": "Constituent service",
+     "tier": "medium"
+    },
+    {
+     "name": "Logrolling",
+     "tier": "medium"
+    },
+    {
+     "name": "Credit claiming",
+     "tier": "medium"
+    },
+    {
+     "name": "Gerrymandered safe seats",
+     "tier": "niche"
+    },
+    {
+     "name": "Position taking",
+     "tier": "niche"
+    },
+    {
+     "name": "Advertising",
+     "tier": "niche"
+    },
+    {
+     "name": "Campaign war chest",
+     "tier": "niche"
+    },
+    {
+     "name": "Committee assignments",
+     "tier": "niche"
+    },
+    {
+     "name": "Delegate model",
+     "tier": "niche"
+    },
+    {
+     "name": "Trustee model",
+     "tier": "niche"
+    },
+    {
+     "name": "Politico model",
+     "tier": "niche"
+    },
+    {
+     "name": "Home style",
+     "tier": "niche"
+    },
+    {
+     "name": "Scaring off challengers",
+     "tier": "niche"
+    },
+    {
+     "name": "Bringing home federal projects",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Judicial review",
+    "Writ of certiorari",
+    "Executive privilege"
+   ]
+  },
+  {
+   "prompt": "Name a term about civil liberties versus security.",
+   "topic": "Civil Liberties",
+   "answers": [
+    {
+     "name": "Patriot Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Surveillance",
+     "tier": "broad"
+    },
+    {
+     "name": "Privacy",
+     "tier": "broad"
+    },
+    {
+     "name": "National security",
+     "tier": "broad"
+    },
+    {
+     "name": "Habeas corpus",
+     "tier": "medium"
+    },
+    {
+     "name": "Wiretapping",
+     "tier": "medium"
+    },
+    {
+     "name": "NSA",
+     "tier": "medium"
+    },
+    {
+     "name": "Probable cause",
+     "tier": "medium"
+    },
+    {
+     "name": "Fourth Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "FISA",
+     "tier": "niche"
+    },
+    {
+     "name": "Guantanamo Bay",
+     "tier": "niche"
+    },
+    {
+     "name": "Enemy combatants",
+     "tier": "niche"
+    },
+    {
+     "name": "Boumediene v. Bush",
+     "tier": "niche"
+    },
+    {
+     "name": "Hamdi v. Rumsfeld",
+     "tier": "niche"
+    },
+    {
+     "name": "Korematsu v. United States",
+     "tier": "niche"
+    },
+    {
+     "name": "Clear and present danger",
+     "tier": "niche"
+    },
+    {
+     "name": "Implied right to privacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Griswold v. Connecticut",
+     "tier": "niche"
+    },
+    {
+     "name": "Carpenter v. United States",
+     "tier": "niche"
+    },
+    {
+     "name": "National Security Letter",
+     "tier": "niche"
+    },
+    {
+     "name": "Due process",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pork barrel",
+    "Logrolling",
+    "Earmarks"
+   ]
+  },
+  {
+   "prompt": "Name a type of power under the Constitution.",
+   "topic": "Federalism",
+   "answers": [
+    {
+     "name": "Expressed powers",
+     "tier": "broad",
+     "aliases": [
+      "enumerated powers"
+     ]
+    },
+    {
+     "name": "Implied powers",
+     "tier": "broad"
+    },
+    {
+     "name": "Reserved powers",
+     "tier": "broad"
+    },
+    {
+     "name": "Concurrent powers",
+     "tier": "broad"
+    },
+    {
+     "name": "Inherent powers",
+     "tier": "medium"
+    },
+    {
+     "name": "Delegated powers",
+     "tier": "medium"
+    },
+    {
+     "name": "Police powers",
+     "tier": "medium"
+    },
+    {
+     "name": "Denied powers",
+     "tier": "medium"
+    },
+    {
+     "name": "Tenth Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Elastic clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Exclusive powers",
+     "tier": "niche"
+    },
+    {
+     "name": "Supremacy clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Commerce clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Spending power",
+     "tier": "niche"
+    },
+    {
+     "name": "Taxing power",
+     "tier": "niche"
+    },
+    {
+     "name": "Necessary and proper clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Plenary power",
+     "tier": "niche"
+    },
+    {
+     "name": "Emergency powers",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Divine power",
+    "Feudal power",
+    "Royal prerogative"
+   ]
+  },
+  {
+   "prompt": "Name a famous presidential veto, executive order or action.",
+   "topic": "Executive Branch",
+   "answers": [
+    {
+     "name": "Emancipation Proclamation",
+     "tier": "broad"
+    },
+    {
+     "name": "Executive Order 9066",
+     "tier": "broad"
+    },
+    {
+     "name": "Integration of the military",
+     "tier": "broad"
+    },
+    {
+     "name": "Louisiana Purchase",
+     "tier": "broad"
+    },
+    {
+     "name": "Andrew Jackson's bank veto",
+     "tier": "medium"
+    },
+    {
+     "name": "Lincoln suspending habeas corpus",
+     "tier": "medium"
+    },
+    {
+     "name": "Truman seizing steel mills",
+     "tier": "medium"
+    },
+    {
+     "name": "Nixon's pardon by Ford",
+     "tier": "medium"
+    },
+    {
+     "name": "DACA",
+     "tier": "medium"
+    },
+    {
+     "name": "Executive Order 8802",
+     "tier": "niche"
+    },
+    {
+     "name": "Executive Order 9981",
+     "tier": "niche"
+    },
+    {
+     "name": "Executive Order 11246",
+     "tier": "niche"
+    },
+    {
+     "name": "Taft-Hartley veto override",
+     "tier": "niche"
+    },
+    {
+     "name": "Clinton's line-item vetoes",
+     "tier": "niche"
+    },
+    {
+     "name": "Obama's DAPA",
+     "tier": "niche"
+    },
+    {
+     "name": "Reagan firing air traffic controllers",
+     "tier": "niche"
+    },
+    {
+     "name": "Eisenhower sending troops to Little Rock",
+     "tier": "niche"
+    },
+    {
+     "name": "Trump's travel ban",
+     "tier": "niche"
+    },
+    {
+     "name": "FDR's bank holiday",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Marbury decision",
+    "Brown decision",
+    "Bill of Rights"
+   ]
+  },
+  {
+   "prompt": "Name a linkage institution.",
+   "topic": "Political Behavior",
+   "answers": [
+    {
+     "name": "Political parties",
+     "tier": "broad"
+    },
+    {
+     "name": "Interest groups",
+     "tier": "broad"
+    },
+    {
+     "name": "Elections",
+     "tier": "broad"
+    },
+    {
+     "name": "Media",
+     "tier": "broad"
+    },
+    {
+     "name": "Social media",
+     "tier": "medium"
+    },
+    {
+     "name": "Campaigns",
+     "tier": "medium"
+    },
+    {
+     "name": "Polling organizations",
+     "tier": "medium"
+    },
+    {
+     "name": "Advocacy groups",
+     "tier": "medium"
+    },
+    {
+     "name": "PACs",
+     "tier": "niche"
+    },
+    {
+     "name": "Super PACs",
+     "tier": "niche"
+    },
+    {
+     "name": "Labor unions",
+     "tier": "niche"
+    },
+    {
+     "name": "Think tanks",
+     "tier": "niche"
+    },
+    {
+     "name": "Party conventions",
+     "tier": "niche"
+    },
+    {
+     "name": "Town hall meetings",
+     "tier": "niche"
+    },
+    {
+     "name": "Grassroots organizations",
+     "tier": "niche"
+    },
+    {
+     "name": "Online petitions",
+     "tier": "niche"
+    },
+    {
+     "name": "Public comment periods",
+     "tier": "niche"
+    },
+    {
+     "name": "Political blogs",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Supreme Court",
+    "Cabinet",
+    "Bureaucracy"
+   ]
+  },
+  {
+   "prompt": "Name a qualification or rule for holding federal office.",
+   "topic": "Constitution",
+   "answers": [
+    {
+     "name": "President must be 35",
+     "tier": "broad"
+    },
+    {
+     "name": "Natural-born citizen",
+     "tier": "broad"
+    },
+    {
+     "name": "Senators must be 30",
+     "tier": "broad"
+    },
+    {
+     "name": "Representatives must be 25",
+     "tier": "broad"
+    },
+    {
+     "name": "Two-term limit",
+     "tier": "medium"
+    },
+    {
+     "name": "14 years residency",
+     "tier": "medium"
+    },
+    {
+     "name": "Live in the state you represent",
+     "tier": "medium"
+    },
+    {
+     "name": "9 years a citizen for senators",
+     "tier": "medium"
+    },
+    {
+     "name": "7 years a citizen for representatives",
+     "tier": "medium"
+    },
+    {
+     "name": "22nd Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "No religious test",
+     "tier": "niche"
+    },
+    {
+     "name": "Emoluments clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Incompatibility clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Ineligibility clause",
+     "tier": "niche"
+    },
+    {
+     "name": "25th Amendment succession",
+     "tier": "niche"
+    },
+    {
+     "name": "20th Amendment term start dates",
+     "tier": "niche"
+    },
+    {
+     "name": "Oath of office",
+     "tier": "niche"
+    },
+    {
+     "name": "Presidential Succession Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Lifetime appointment during good behavior",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Must own land",
+    "Must be a lawyer",
+    "Must be married"
+   ]
+  },
+  {
+   "prompt": "Name a type of political participation.",
+   "topic": "Political Behavior",
+   "answers": [
+    {
+     "name": "Voting",
+     "tier": "broad"
+    },
+    {
+     "name": "Protesting",
+     "tier": "broad"
+    },
+    {
+     "name": "Donating to a campaign",
+     "tier": "broad"
+    },
+    {
+     "name": "Volunteering",
+     "tier": "broad"
+    },
+    {
+     "name": "Running for office",
+     "tier": "broad"
+    },
+    {
+     "name": "Contacting an elected official",
+     "tier": "medium"
+    },
+    {
+     "name": "Signing a petition",
+     "tier": "medium"
+    },
+    {
+     "name": "Joining an interest group",
+     "tier": "medium"
+    },
+    {
+     "name": "Attending a town hall",
+     "tier": "medium"
+    },
+    {
+     "name": "Boycotting",
+     "tier": "medium"
+    },
+    {
+     "name": "Civil disobedience",
+     "tier": "niche"
+    },
+    {
+     "name": "Social media activism",
+     "tier": "niche"
+    },
+    {
+     "name": "Canvassing",
+     "tier": "niche"
+    },
+    {
+     "name": "Phone banking",
+     "tier": "niche"
+    },
+    {
+     "name": "Buycotting",
+     "tier": "niche"
+    },
+    {
+     "name": "Writing letters to the editor",
+     "tier": "niche"
+    },
+    {
+     "name": "Serving on a jury",
+     "tier": "niche"
+    },
+    {
+     "name": "Attending a party convention",
+     "tier": "niche"
+    },
+    {
+     "name": "Lobbying",
+     "tier": "niche"
+    },
+    {
+     "name": "Strikes",
+     "tier": "niche"
+    },
+    {
+     "name": "Sit-ins",
+     "tier": "niche"
+    },
+    {
+     "name": "Testifying at a public hearing",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Watching sports",
+    "Paying a parking ticket",
+    "Ignoring the news"
+   ]
+  }
+ ],
+ "decoys": [
+  "Photosynthesis",
+  "Derivative",
+  "Sonnet",
+  "Divine right of kings",
+  "Parliament",
+  "Prime minister",
+  "House of Lords",
+  "Absolute monarchy",
+  "Feudalism",
+  "Mercantilism",
+  "Ming dynasty"
+ ]
+}

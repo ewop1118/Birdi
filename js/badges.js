@@ -15,7 +15,7 @@ window.B = window.B || {};
     { id: "bigplay3", name: "Highlight Reel", desc: "Make 3 niche plays in one game.", tier: "silver", test: (s, g) => g && g.plays.filter((p) => p.tier === "niche").length >= 3 },
     { id: "streak3", name: "On a Roll", desc: "Play a daily 3 days in a row.", tier: "bronze", test: (s, g, c) => c.longest >= 3 },
     { id: "streak7", name: "Iron Streak", desc: "Play a daily 7 days in a row.", tier: "gold", test: (s, g, c) => c.longest >= 7 },
-    { id: "allfive", name: "Five-Sport Athlete", desc: "Finish all five dailies in one day.", tier: "silver", test: (s, g, c) => c.dailyToday >= 5 },
+    { id: "allfive", name: "Five-Sport Athlete", desc: "Finish all five sport dailies for one subject in one day.", tier: "silver", test: (s, g, c) => c.dailyToday >= 5 },
     { id: "twomin", name: "Two-Minute Drill", desc: "Win a game in under 2 minutes.", tier: "silver", test: (s, g) => g && g.result.win && g.result.time > 0 && g.result.time < 120 },
     { id: "clock", name: "Beat the Clock", desc: "Win with the 20-second play clock on.", tier: "silver", test: (s, g) => g && g.result.win && g.playClock },
     { id: "audible", name: "Audible Artist", desc: "Win a game after calling an audible.", tier: "bronze", test: (s, g) => g && g.result.win && g.audible },
@@ -23,7 +23,8 @@ window.B = window.B || {};
     { id: "hattrick", name: "Hat Trick", desc: "Score 3 goals in one soccer match.", tier: "silver", test: (s, g) => g && g.sport === "soccer" && g.s.goals >= 3 },
     { id: "slam", name: "Grand Slam", desc: "Hit a home run with the bases loaded.", tier: "gold", test: (s, g) => g && g.sport === "baseball" && g.plays.some((p) => p.slam) },
     { id: "holiday", name: "Holiday Spirit", desc: "Play a game in the Snow Bowl or Fright Night theme.", tier: "bronze", test: (s, g, c) => g && c.themeId !== "retro" },
-    { id: "scholar", name: "Scholar Athlete", desc: "Answer prompts from all five subjects.", tier: "silver", test: (s) => ["Science", "History", "Geography", "English", "Math"].every((a) => s.areas[a] && s.areas[a].valid > 0) },
+    { id: "scholar", name: "Scholar Athlete", desc: "Give a valid answer in every school category.", tier: "silver", test: (s) => B.data.categories().length > 0 && B.data.categories().every((c) => s.areas[c.name] && s.areas[c.name].valid > 0) },
+    { id: "trivia", name: "Trivia Night", desc: "Give 25 valid General Knowledge answers.", tier: "bronze", test: (s) => (s.areas["General Knowledge"]?.valid || 0) >= 25 },
     { id: "games25", name: "Season Ticket", desc: "Play 25 games.", tier: "gold", test: (s) => s.games >= 25 },
   ];
 
@@ -66,7 +67,10 @@ window.B = window.B || {};
     const s = getStats();
     const got = B.store.get("badges", {});
     const st = streaks();
-    const ctx = { ...st, themeId: B.themes.id(), dailyToday: Object.keys(B.store.get("days", {})[B.time.dateKey()] || {}).length };
+    // Most sport dailies finished today within one subject (keys look like "biology:golf").
+    const per = {};
+    for (const k of Object.keys(B.store.get("days", {})[B.time.dateKey()] || {})) { const set = k.includes(":") ? k.split(":")[0] : ""; per[set] = (per[set] || 0) + 1; }
+    const ctx = { ...st, themeId: B.themes.id(), dailyToday: Math.max(0, ...Object.values(per)) };
     const fresh = [];
     for (const b of BADGES) {
       if (got[b.id]) continue;

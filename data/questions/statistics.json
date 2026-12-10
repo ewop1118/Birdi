@@ -1,0 +1,4708 @@
+{
+ "id": "statistics",
+ "questions": [
+  {
+   "prompt": "Name a term from statistics or probability.",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Mean",
+     "tier": "broad",
+     "aliases": [
+      "average"
+     ]
+    },
+    {
+     "name": "Median",
+     "tier": "broad"
+    },
+    {
+     "name": "Mode",
+     "tier": "broad"
+    },
+    {
+     "name": "Range",
+     "tier": "broad"
+    },
+    {
+     "name": "Graph",
+     "tier": "broad"
+    },
+    {
+     "name": "Probability",
+     "tier": "broad"
+    },
+    {
+     "name": "Percent",
+     "tier": "broad",
+     "aliases": [
+      "percentage"
+     ]
+    },
+    {
+     "name": "Standard deviation",
+     "tier": "medium"
+    },
+    {
+     "name": "Variance",
+     "tier": "medium"
+    },
+    {
+     "name": "Outlier",
+     "tier": "medium"
+    },
+    {
+     "name": "Sample",
+     "tier": "medium"
+    },
+    {
+     "name": "Population",
+     "tier": "medium"
+    },
+    {
+     "name": "Histogram",
+     "tier": "medium"
+    },
+    {
+     "name": "Scatter plot",
+     "tier": "medium",
+     "aliases": [
+      "scatterplot"
+     ]
+    },
+    {
+     "name": "Correlation",
+     "tier": "medium"
+    },
+    {
+     "name": "Quartile",
+     "tier": "medium",
+     "aliases": [
+      "quartiles"
+     ]
+    },
+    {
+     "name": "Box plot",
+     "tier": "medium",
+     "aliases": [
+      "box and whisker plot"
+     ]
+    },
+    {
+     "name": "Bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Normal distribution",
+     "tier": "medium",
+     "aliases": [
+      "bell curve"
+     ]
+    },
+    {
+     "name": "Margin of error",
+     "tier": "medium"
+    },
+    {
+     "name": "Frequency",
+     "tier": "medium"
+    },
+    {
+     "name": "Regression",
+     "tier": "niche"
+    },
+    {
+     "name": "Z-score",
+     "tier": "niche",
+     "aliases": [
+      "z score"
+     ]
+    },
+    {
+     "name": "P-value",
+     "tier": "niche",
+     "aliases": [
+      "p value"
+     ]
+    },
+    {
+     "name": "Null hypothesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Confidence interval",
+     "tier": "niche"
+    },
+    {
+     "name": "Interquartile range",
+     "tier": "niche",
+     "aliases": [
+      "iqr"
+     ]
+    },
+    {
+     "name": "Skewness",
+     "tier": "niche",
+     "aliases": [
+      "skew"
+     ]
+    },
+    {
+     "name": "Kurtosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Binomial distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Poisson distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Expected value",
+     "tier": "niche"
+    },
+    {
+     "name": "Chi-square",
+     "tier": "niche",
+     "aliases": [
+      "chi squared"
+     ]
+    },
+    {
+     "name": "T-test",
+     "tier": "niche",
+     "aliases": [
+      "t test"
+     ]
+    },
+    {
+     "name": "Standard error",
+     "tier": "niche"
+    },
+    {
+     "name": "Bayes theorem",
+     "tier": "niche",
+     "aliases": [
+      "bayes"
+     ]
+    },
+    {
+     "name": "Central limit theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Covariance",
+     "tier": "niche"
+    },
+    {
+     "name": "Residual",
+     "tier": "niche"
+    },
+    {
+     "name": "Stratified sample",
+     "tier": "niche",
+     "aliases": [
+      "stratified sampling"
+     ]
+    },
+    {
+     "name": "Type I error",
+     "tier": "niche"
+    },
+    {
+     "name": "Type II error",
+     "tier": "niche"
+    },
+    {
+     "name": "Degrees of freedom",
+     "tier": "niche"
+    },
+    {
+     "name": "Percentile",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a measure of center or a measure of spread.",
+   "topic": "Exploring Data",
+   "answers": [
+    {
+     "name": "Mean",
+     "tier": "broad",
+     "aliases": [
+      "average"
+     ]
+    },
+    {
+     "name": "Median",
+     "tier": "broad"
+    },
+    {
+     "name": "Mode",
+     "tier": "broad"
+    },
+    {
+     "name": "Range",
+     "tier": "broad"
+    },
+    {
+     "name": "Standard deviation",
+     "tier": "broad"
+    },
+    {
+     "name": "Interquartile range",
+     "tier": "medium",
+     "aliases": [
+      "IQR"
+     ]
+    },
+    {
+     "name": "Variance",
+     "tier": "medium"
+    },
+    {
+     "name": "Quartile",
+     "tier": "medium",
+     "aliases": [
+      "quartiles"
+     ]
+    },
+    {
+     "name": "Five-number summary",
+     "tier": "medium"
+    },
+    {
+     "name": "Trimmed mean",
+     "tier": "niche"
+    },
+    {
+     "name": "Weighted mean",
+     "tier": "niche"
+    },
+    {
+     "name": "Midrange",
+     "tier": "niche"
+    },
+    {
+     "name": "Mean absolute deviation",
+     "tier": "niche",
+     "aliases": [
+      "MAD"
+     ]
+    },
+    {
+     "name": "Percentile",
+     "tier": "niche"
+    },
+    {
+     "name": "Coefficient of variation",
+     "tier": "niche"
+    },
+    {
+     "name": "Semi-interquartile range",
+     "tier": "niche"
+    },
+    {
+     "name": "Geometric mean",
+     "tier": "niche"
+    },
+    {
+     "name": "Harmonic mean",
+     "tier": "niche"
+    },
+    {
+     "name": "Sample standard deviation",
+     "tier": "niche"
+    },
+    {
+     "name": "Population standard deviation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Correlation",
+    "Slope",
+    "P-value"
+   ]
+  },
+  {
+   "prompt": "Name a type of graph for displaying data.",
+   "topic": "Exploring Data",
+   "answers": [
+    {
+     "name": "Bar graph",
+     "tier": "broad",
+     "aliases": [
+      "bar chart"
+     ]
+    },
+    {
+     "name": "Pie chart",
+     "tier": "broad"
+    },
+    {
+     "name": "Histogram",
+     "tier": "broad"
+    },
+    {
+     "name": "Line graph",
+     "tier": "broad"
+    },
+    {
+     "name": "Scatterplot",
+     "tier": "broad",
+     "aliases": [
+      "scatter plot"
+     ]
+    },
+    {
+     "name": "Box plot",
+     "tier": "medium",
+     "aliases": [
+      "boxplot",
+      "box and whisker plot"
+     ]
+    },
+    {
+     "name": "Dotplot",
+     "tier": "medium",
+     "aliases": [
+      "dot plot"
+     ]
+    },
+    {
+     "name": "Stemplot",
+     "tier": "medium",
+     "aliases": [
+      "stem-and-leaf plot"
+     ]
+    },
+    {
+     "name": "Two-way table",
+     "tier": "medium"
+    },
+    {
+     "name": "Time plot",
+     "tier": "medium"
+    },
+    {
+     "name": "Cumulative relative frequency plot",
+     "tier": "niche",
+     "aliases": [
+      "ogive"
+     ]
+    },
+    {
+     "name": "Segmented bar graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Mosaic plot",
+     "tier": "niche"
+    },
+    {
+     "name": "Residual plot",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal probability plot",
+     "tier": "niche"
+    },
+    {
+     "name": "Parallel box plots",
+     "tier": "niche"
+    },
+    {
+     "name": "Back-to-back stemplot",
+     "tier": "niche"
+    },
+    {
+     "name": "Side-by-side bar graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Frequency polygon",
+     "tier": "niche"
+    },
+    {
+     "name": "Pictograph",
+     "tier": "niche"
+    },
+    {
+     "name": "Heat map",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Venn diagram",
+    "Flowchart",
+    "Organizational chart"
+   ]
+  },
+  {
+   "prompt": "Name a word used to describe the shape of a distribution.",
+   "topic": "Exploring Data",
+   "answers": [
+    {
+     "name": "Symmetric",
+     "tier": "broad"
+    },
+    {
+     "name": "Skewed",
+     "tier": "broad"
+    },
+    {
+     "name": "Skewed left",
+     "tier": "broad"
+    },
+    {
+     "name": "Skewed right",
+     "tier": "broad"
+    },
+    {
+     "name": "Bell-shaped",
+     "tier": "broad",
+     "aliases": [
+      "bell curve"
+     ]
+    },
+    {
+     "name": "Unimodal",
+     "tier": "medium"
+    },
+    {
+     "name": "Bimodal",
+     "tier": "medium"
+    },
+    {
+     "name": "Uniform",
+     "tier": "medium"
+    },
+    {
+     "name": "Outlier",
+     "tier": "medium",
+     "aliases": [
+      "outliers"
+     ]
+    },
+    {
+     "name": "Normal",
+     "tier": "medium"
+    },
+    {
+     "name": "Multimodal",
+     "tier": "niche"
+    },
+    {
+     "name": "Gaps",
+     "tier": "niche"
+    },
+    {
+     "name": "Clusters",
+     "tier": "niche"
+    },
+    {
+     "name": "Mound-shaped",
+     "tier": "niche"
+    },
+    {
+     "name": "Positively skewed",
+     "tier": "niche"
+    },
+    {
+     "name": "Negatively skewed",
+     "tier": "niche"
+    },
+    {
+     "name": "Heavy-tailed",
+     "tier": "niche"
+    },
+    {
+     "name": "Light-tailed",
+     "tier": "niche"
+    },
+    {
+     "name": "Kurtosis",
+     "tier": "niche"
+    },
+    {
+     "name": "Leptokurtic",
+     "tier": "niche"
+    },
+    {
+     "name": "Platykurtic",
+     "tier": "niche"
+    },
+    {
+     "name": "Rectangular",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Linear",
+    "Exponential",
+    "Correlated"
+   ]
+  },
+  {
+   "prompt": "Name a fact or rule about the normal distribution.",
+   "topic": "Normal Distribution",
+   "answers": [
+    {
+     "name": "Bell curve",
+     "tier": "broad"
+    },
+    {
+     "name": "Mean",
+     "tier": "broad"
+    },
+    {
+     "name": "Standard deviation",
+     "tier": "broad"
+    },
+    {
+     "name": "Z-score",
+     "tier": "broad"
+    },
+    {
+     "name": "Empirical rule",
+     "tier": "medium",
+     "aliases": [
+      "68-95-99.7 rule"
+     ]
+    },
+    {
+     "name": "Standard normal distribution",
+     "tier": "medium"
+    },
+    {
+     "name": "Symmetric about the mean",
+     "tier": "medium"
+    },
+    {
+     "name": "Area under the curve",
+     "tier": "medium"
+    },
+    {
+     "name": "Percentile",
+     "tier": "medium"
+    },
+    {
+     "name": "Inflection points at one standard deviation",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal probability plot",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal table",
+     "tier": "niche",
+     "aliases": [
+      "z-table"
+     ]
+    },
+    {
+     "name": "Inverse normal",
+     "tier": "niche"
+    },
+    {
+     "name": "Normalcdf",
+     "tier": "niche"
+    },
+    {
+     "name": "Invnorm",
+     "tier": "niche"
+    },
+    {
+     "name": "Mean equals median",
+     "tier": "niche"
+    },
+    {
+     "name": "Total area equals 1",
+     "tier": "niche"
+    },
+    {
+     "name": "Standardizing",
+     "tier": "niche"
+    },
+    {
+     "name": "Tails",
+     "tier": "niche"
+    },
+    {
+     "name": "Central Limit Theorem",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Chi-square distribution",
+    "Skewed right",
+    "Uniform"
+   ]
+  },
+  {
+   "prompt": "Name a term from describing relationships in a scatterplot.",
+   "topic": "Regression",
+   "answers": [
+    {
+     "name": "Correlation",
+     "tier": "broad"
+    },
+    {
+     "name": "Positive association",
+     "tier": "broad"
+    },
+    {
+     "name": "Negative association",
+     "tier": "broad"
+    },
+    {
+     "name": "Linear",
+     "tier": "broad"
+    },
+    {
+     "name": "Outlier",
+     "tier": "broad"
+    },
+    {
+     "name": "Strength",
+     "tier": "medium"
+    },
+    {
+     "name": "Direction",
+     "tier": "medium"
+    },
+    {
+     "name": "Form",
+     "tier": "medium"
+    },
+    {
+     "name": "Correlation coefficient",
+     "tier": "medium",
+     "aliases": [
+      "r"
+     ]
+    },
+    {
+     "name": "Least-squares regression line",
+     "tier": "medium",
+     "aliases": [
+      "LSRL"
+     ]
+    },
+    {
+     "name": "Slope",
+     "tier": "medium"
+    },
+    {
+     "name": "Y-intercept",
+     "tier": "medium"
+    },
+    {
+     "name": "Coefficient of determination",
+     "tier": "niche",
+     "aliases": [
+      "r squared"
+     ]
+    },
+    {
+     "name": "Residual",
+     "tier": "niche"
+    },
+    {
+     "name": "Residual plot",
+     "tier": "niche"
+    },
+    {
+     "name": "Influential point",
+     "tier": "niche"
+    },
+    {
+     "name": "High leverage point",
+     "tier": "niche"
+    },
+    {
+     "name": "Extrapolation",
+     "tier": "niche"
+    },
+    {
+     "name": "Lurking variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Standard deviation of residuals",
+     "tier": "niche",
+     "aliases": [
+      "s"
+     ]
+    },
+    {
+     "name": "Nonlinear",
+     "tier": "niche"
+    },
+    {
+     "name": "Curved",
+     "tier": "niche"
+    },
+    {
+     "name": "Clusters",
+     "tier": "niche"
+    },
+    {
+     "name": "Explanatory variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Response variable",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mode",
+    "Margin of error",
+    "Sampling frame"
+   ]
+  },
+  {
+   "prompt": "Name a reason correlation doesn't imply causation.",
+   "topic": "Regression",
+   "answers": [
+    {
+     "name": "Lurking variable",
+     "tier": "broad"
+    },
+    {
+     "name": "Confounding variable",
+     "tier": "broad",
+     "aliases": [
+      "confounding"
+     ]
+    },
+    {
+     "name": "Coincidence",
+     "tier": "broad"
+    },
+    {
+     "name": "Reverse causation",
+     "tier": "broad"
+    },
+    {
+     "name": "Common response",
+     "tier": "medium"
+    },
+    {
+     "name": "Third variable",
+     "tier": "medium"
+    },
+    {
+     "name": "Not an experiment",
+     "tier": "medium"
+    },
+    {
+     "name": "Observational study",
+     "tier": "medium"
+    },
+    {
+     "name": "Spurious correlation",
+     "tier": "medium"
+    },
+    {
+     "name": "Simpson's paradox",
+     "tier": "niche"
+    },
+    {
+     "name": "Selection bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Ecological fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Omitted variable bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Small sample",
+     "tier": "niche"
+    },
+    {
+     "name": "Data dredging",
+     "tier": "niche"
+    },
+    {
+     "name": "Regression to the mean",
+     "tier": "niche"
+    },
+    {
+     "name": "Collider bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Chance variation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Random assignment",
+    "Blinding",
+    "Control group"
+   ]
+  },
+  {
+   "prompt": "Name a way to transform data to make a relationship linear.",
+   "topic": "Regression",
+   "answers": [
+    {
+     "name": "Logarithm",
+     "tier": "broad",
+     "aliases": [
+      "log"
+     ]
+    },
+    {
+     "name": "Square root",
+     "tier": "broad"
+    },
+    {
+     "name": "Square",
+     "tier": "broad"
+    },
+    {
+     "name": "Reciprocal",
+     "tier": "broad"
+    },
+    {
+     "name": "Exponential model",
+     "tier": "medium"
+    },
+    {
+     "name": "Power model",
+     "tier": "medium"
+    },
+    {
+     "name": "Natural log",
+     "tier": "medium",
+     "aliases": [
+      "ln"
+     ]
+    },
+    {
+     "name": "Log-log transformation",
+     "tier": "medium"
+    },
+    {
+     "name": "Semi-log plot",
+     "tier": "niche"
+    },
+    {
+     "name": "Log of y",
+     "tier": "niche"
+    },
+    {
+     "name": "Log of x and y",
+     "tier": "niche"
+    },
+    {
+     "name": "Inverse transformation",
+     "tier": "niche"
+    },
+    {
+     "name": "Box-Cox transformation",
+     "tier": "niche"
+    },
+    {
+     "name": "Re-expression",
+     "tier": "niche"
+    },
+    {
+     "name": "Ladder of powers",
+     "tier": "niche"
+    },
+    {
+     "name": "Linearization",
+     "tier": "niche"
+    },
+    {
+     "name": "Residual plot check",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Adding a constant",
+    "Rounding",
+    "Removing all data"
+   ]
+  },
+  {
+   "prompt": "Name a type of sampling method.",
+   "topic": "Collecting Data",
+   "answers": [
+    {
+     "name": "Simple random sample",
+     "tier": "broad",
+     "aliases": [
+      "SRS"
+     ]
+    },
+    {
+     "name": "Stratified random sample",
+     "tier": "broad",
+     "aliases": [
+      "stratified"
+     ]
+    },
+    {
+     "name": "Cluster sample",
+     "tier": "broad",
+     "aliases": [
+      "cluster"
+     ]
+    },
+    {
+     "name": "Systematic random sample",
+     "tier": "broad",
+     "aliases": [
+      "systematic"
+     ]
+    },
+    {
+     "name": "Convenience sample",
+     "tier": "medium",
+     "aliases": [
+      "convenience sampling"
+     ]
+    },
+    {
+     "name": "Voluntary response sample",
+     "tier": "medium",
+     "aliases": [
+      "voluntary response"
+     ]
+    },
+    {
+     "name": "Multistage sample",
+     "tier": "medium",
+     "aliases": [
+      "multistage"
+     ]
+    },
+    {
+     "name": "Census",
+     "tier": "medium"
+    },
+    {
+     "name": "Quota sampling",
+     "tier": "niche"
+    },
+    {
+     "name": "Snowball sampling",
+     "tier": "niche"
+    },
+    {
+     "name": "Probability sample",
+     "tier": "niche"
+    },
+    {
+     "name": "Judgment sampling",
+     "tier": "niche"
+    },
+    {
+     "name": "Sampling with replacement",
+     "tier": "niche"
+    },
+    {
+     "name": "Sampling without replacement",
+     "tier": "niche"
+    },
+    {
+     "name": "Random digit dialing",
+     "tier": "niche"
+    },
+    {
+     "name": "Proportional stratified sample",
+     "tier": "niche"
+    },
+    {
+     "name": "Purposive sampling",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Matched pairs",
+    "Blinding",
+    "Placebo"
+   ]
+  },
+  {
+   "prompt": "Name a type of bias in surveys or samples.",
+   "topic": "Collecting Data",
+   "answers": [
+    {
+     "name": "Bias",
+     "tier": "broad"
+    },
+    {
+     "name": "Undercoverage",
+     "tier": "broad"
+    },
+    {
+     "name": "Nonresponse bias",
+     "tier": "broad",
+     "aliases": [
+      "nonresponse"
+     ]
+    },
+    {
+     "name": "Response bias",
+     "tier": "broad"
+    },
+    {
+     "name": "Voluntary response bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Convenience sampling bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Wording of questions",
+     "tier": "medium",
+     "aliases": [
+      "question wording bias"
+     ]
+    },
+    {
+     "name": "Selection bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Sampling bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Social desirability bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Interviewer bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Leading question",
+     "tier": "niche"
+    },
+    {
+     "name": "Recall bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Survivorship bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Acquiescence bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Order effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-selection bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Healthy user bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Measurement bias",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Random error",
+    "Sampling variability",
+    "Margin of error"
+   ]
+  },
+  {
+   "prompt": "Name a principle or part of experimental design.",
+   "topic": "Collecting Data",
+   "answers": [
+    {
+     "name": "Control group",
+     "tier": "broad"
+    },
+    {
+     "name": "Random assignment",
+     "tier": "broad",
+     "aliases": [
+      "randomization"
+     ]
+    },
+    {
+     "name": "Replication",
+     "tier": "broad"
+    },
+    {
+     "name": "Treatment",
+     "tier": "broad"
+    },
+    {
+     "name": "Placebo",
+     "tier": "broad"
+    },
+    {
+     "name": "Blinding",
+     "tier": "medium"
+    },
+    {
+     "name": "Double-blind",
+     "tier": "medium"
+    },
+    {
+     "name": "Blocking",
+     "tier": "medium"
+    },
+    {
+     "name": "Experimental unit",
+     "tier": "medium"
+    },
+    {
+     "name": "Factor",
+     "tier": "medium"
+    },
+    {
+     "name": "Response variable",
+     "tier": "medium"
+    },
+    {
+     "name": "Explanatory variable",
+     "tier": "medium"
+    },
+    {
+     "name": "Randomized block design",
+     "tier": "niche"
+    },
+    {
+     "name": "Matched pairs design",
+     "tier": "niche"
+    },
+    {
+     "name": "Completely randomized design",
+     "tier": "niche"
+    },
+    {
+     "name": "Placebo effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Confounding",
+     "tier": "niche"
+    },
+    {
+     "name": "Level of a factor",
+     "tier": "niche"
+    },
+    {
+     "name": "Subjects",
+     "tier": "niche"
+    },
+    {
+     "name": "Statistically significant",
+     "tier": "niche"
+    },
+    {
+     "name": "Single-blind",
+     "tier": "niche"
+    },
+    {
+     "name": "Comparison",
+     "tier": "niche"
+    },
+    {
+     "name": "Control",
+     "tier": "niche"
+    },
+    {
+     "name": "Generalizability",
+     "tier": "niche"
+    },
+    {
+     "name": "Lurking variable",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Stratified sample",
+    "Census",
+    "Survey"
+   ]
+  },
+  {
+   "prompt": "Name a type of study design.",
+   "topic": "Collecting Data",
+   "answers": [
+    {
+     "name": "Experiment",
+     "tier": "broad"
+    },
+    {
+     "name": "Observational study",
+     "tier": "broad"
+    },
+    {
+     "name": "Survey",
+     "tier": "broad"
+    },
+    {
+     "name": "Census",
+     "tier": "broad"
+    },
+    {
+     "name": "Randomized controlled experiment",
+     "tier": "medium"
+    },
+    {
+     "name": "Sample survey",
+     "tier": "medium"
+    },
+    {
+     "name": "Case-control study",
+     "tier": "medium"
+    },
+    {
+     "name": "Cohort study",
+     "tier": "medium"
+    },
+    {
+     "name": "Prospective study",
+     "tier": "niche"
+    },
+    {
+     "name": "Retrospective study",
+     "tier": "niche"
+    },
+    {
+     "name": "Cross-sectional study",
+     "tier": "niche"
+    },
+    {
+     "name": "Longitudinal study",
+     "tier": "niche"
+    },
+    {
+     "name": "Matched pairs design",
+     "tier": "niche"
+    },
+    {
+     "name": "Randomized block design",
+     "tier": "niche"
+    },
+    {
+     "name": "Natural experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Meta-analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Quasi-experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Crossover design",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hypothesis test",
+    "Confidence interval",
+    "Regression line"
+   ]
+  },
+  {
+   "prompt": "Name a probability rule or term.",
+   "topic": "Probability",
+   "answers": [
+    {
+     "name": "Probability",
+     "tier": "broad"
+    },
+    {
+     "name": "Event",
+     "tier": "broad"
+    },
+    {
+     "name": "Outcome",
+     "tier": "broad"
+    },
+    {
+     "name": "Sample space",
+     "tier": "broad"
+    },
+    {
+     "name": "Complement",
+     "tier": "broad"
+    },
+    {
+     "name": "Addition rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Multiplication rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Independent events",
+     "tier": "medium"
+    },
+    {
+     "name": "Mutually exclusive",
+     "tier": "medium",
+     "aliases": [
+      "disjoint"
+     ]
+    },
+    {
+     "name": "Conditional probability",
+     "tier": "medium"
+    },
+    {
+     "name": "Union",
+     "tier": "medium"
+    },
+    {
+     "name": "Intersection",
+     "tier": "medium"
+    },
+    {
+     "name": "General addition rule",
+     "tier": "niche"
+    },
+    {
+     "name": "General multiplication rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Bayes' theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Tree diagram",
+     "tier": "niche"
+    },
+    {
+     "name": "Venn diagram",
+     "tier": "niche"
+    },
+    {
+     "name": "Law of large numbers",
+     "tier": "niche"
+    },
+    {
+     "name": "Law of total probability",
+     "tier": "niche"
+    },
+    {
+     "name": "Odds",
+     "tier": "niche"
+    },
+    {
+     "name": "Complement rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Two-way table",
+     "tier": "niche"
+    },
+    {
+     "name": "Joint probability",
+     "tier": "niche"
+    },
+    {
+     "name": "Marginal probability",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Median",
+    "Box plot",
+    "Slope"
+   ]
+  },
+  {
+   "prompt": "Name a type of random variable or probability distribution.",
+   "topic": "Random Variables",
+   "answers": [
+    {
+     "name": "Normal distribution",
+     "tier": "broad"
+    },
+    {
+     "name": "Binomial distribution",
+     "tier": "broad"
+    },
+    {
+     "name": "Discrete random variable",
+     "tier": "broad"
+    },
+    {
+     "name": "Continuous random variable",
+     "tier": "broad"
+    },
+    {
+     "name": "Geometric distribution",
+     "tier": "medium"
+    },
+    {
+     "name": "Uniform distribution",
+     "tier": "medium"
+    },
+    {
+     "name": "t-distribution",
+     "tier": "medium"
+    },
+    {
+     "name": "Chi-square distribution",
+     "tier": "medium"
+    },
+    {
+     "name": "Sampling distribution",
+     "tier": "medium"
+    },
+    {
+     "name": "Poisson distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Exponential distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "F distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Bernoulli distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Hypergeometric distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Negative binomial distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Standard normal",
+     "tier": "niche"
+    },
+    {
+     "name": "Multinomial distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Beta distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Probability density function",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Scatterplot",
+    "Stemplot",
+    "Pie chart"
+   ]
+  },
+  {
+   "prompt": "Name a condition for a binomial setting.",
+   "topic": "Random Variables",
+   "answers": [
+    {
+     "name": "Fixed number of trials",
+     "tier": "broad"
+    },
+    {
+     "name": "Two outcomes",
+     "tier": "broad",
+     "aliases": [
+      "success or failure"
+     ]
+    },
+    {
+     "name": "Independent trials",
+     "tier": "broad"
+    },
+    {
+     "name": "Same probability of success",
+     "tier": "broad"
+    },
+    {
+     "name": "BINS",
+     "tier": "medium"
+    },
+    {
+     "name": "n trials",
+     "tier": "medium"
+    },
+    {
+     "name": "Probability p",
+     "tier": "medium"
+    },
+    {
+     "name": "10 percent condition",
+     "tier": "medium"
+    },
+    {
+     "name": "Binary",
+     "tier": "niche"
+    },
+    {
+     "name": "Independence",
+     "tier": "niche"
+    },
+    {
+     "name": "Number of trials fixed in advance",
+     "tier": "niche"
+    },
+    {
+     "name": "Success probability constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Count of successes",
+     "tier": "niche"
+    },
+    {
+     "name": "Sampling without replacement less than 10 percent of population",
+     "tier": "niche"
+    },
+    {
+     "name": "Bernoulli trials",
+     "tier": "niche"
+    },
+    {
+     "name": "Large counts condition for normal approximation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Continuous outcomes",
+    "Unlimited trials",
+    "Changing probability"
+   ]
+  },
+  {
+   "prompt": "Name a formula or property of a random variable.",
+   "topic": "Random Variables",
+   "answers": [
+    {
+     "name": "Expected value",
+     "tier": "broad",
+     "aliases": [
+      "mean of a random variable"
+     ]
+    },
+    {
+     "name": "Standard deviation",
+     "tier": "broad"
+    },
+    {
+     "name": "Variance",
+     "tier": "broad"
+    },
+    {
+     "name": "Probability distribution",
+     "tier": "broad"
+    },
+    {
+     "name": "E(X) = sum of x times p",
+     "tier": "medium"
+    },
+    {
+     "name": "Variance adds for independent variables",
+     "tier": "medium"
+    },
+    {
+     "name": "Linear transformation",
+     "tier": "medium"
+    },
+    {
+     "name": "Mean of a sum",
+     "tier": "medium"
+    },
+    {
+     "name": "Var(aX + b) = a squared Var(X)",
+     "tier": "niche"
+    },
+    {
+     "name": "Mean of a difference",
+     "tier": "niche"
+    },
+    {
+     "name": "Variance of a difference adds",
+     "tier": "niche"
+    },
+    {
+     "name": "Binomial mean np",
+     "tier": "niche"
+    },
+    {
+     "name": "Binomial standard deviation sqrt(np(1-p))",
+     "tier": "niche"
+    },
+    {
+     "name": "Geometric mean 1/p",
+     "tier": "niche"
+    },
+    {
+     "name": "Cumulative distribution function",
+     "tier": "niche"
+    },
+    {
+     "name": "Probability density curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Fair game",
+     "tier": "niche"
+    },
+    {
+     "name": "Law of large numbers",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Correlation coefficient",
+    "Least-squares line",
+    "Residual"
+   ]
+  },
+  {
+   "prompt": "Name a fact about sampling distributions.",
+   "topic": "Sampling Distributions",
+   "answers": [
+    {
+     "name": "Central Limit Theorem",
+     "tier": "broad"
+    },
+    {
+     "name": "Sample mean",
+     "tier": "broad"
+    },
+    {
+     "name": "Sample proportion",
+     "tier": "broad"
+    },
+    {
+     "name": "Standard error",
+     "tier": "broad"
+    },
+    {
+     "name": "Unbiased estimator",
+     "tier": "medium"
+    },
+    {
+     "name": "Sampling variability",
+     "tier": "medium"
+    },
+    {
+     "name": "Larger sample means less variability",
+     "tier": "medium"
+    },
+    {
+     "name": "Approximately normal",
+     "tier": "medium"
+    },
+    {
+     "name": "Standard deviation of x-bar = sigma over sqrt(n)",
+     "tier": "niche"
+    },
+    {
+     "name": "Standard deviation of p-hat = sqrt(p(1-p)/n)",
+     "tier": "niche"
+    },
+    {
+     "name": "10 percent condition",
+     "tier": "niche"
+    },
+    {
+     "name": "Large counts condition",
+     "tier": "niche"
+    },
+    {
+     "name": "n at least 30",
+     "tier": "niche"
+    },
+    {
+     "name": "Biased estimator",
+     "tier": "niche"
+    },
+    {
+     "name": "Variability of a statistic",
+     "tier": "niche"
+    },
+    {
+     "name": "Parameter vs statistic",
+     "tier": "niche"
+    },
+    {
+     "name": "Simulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Sampling distribution of a difference",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Scatterplot",
+    "Residual plot",
+    "Two-way table"
+   ]
+  },
+  {
+   "prompt": "Name a symbol used in statistics.",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "x-bar",
+     "tier": "broad"
+    },
+    {
+     "name": "Mu",
+     "tier": "broad"
+    },
+    {
+     "name": "Sigma",
+     "tier": "broad"
+    },
+    {
+     "name": "p-hat",
+     "tier": "broad"
+    },
+    {
+     "name": "n",
+     "tier": "broad"
+    },
+    {
+     "name": "s",
+     "tier": "medium"
+    },
+    {
+     "name": "r",
+     "tier": "medium"
+    },
+    {
+     "name": "Alpha",
+     "tier": "medium"
+    },
+    {
+     "name": "Beta",
+     "tier": "medium"
+    },
+    {
+     "name": "Z",
+     "tier": "medium"
+    },
+    {
+     "name": "Rho",
+     "tier": "niche"
+    },
+    {
+     "name": "Chi-square",
+     "tier": "niche"
+    },
+    {
+     "name": "t",
+     "tier": "niche"
+    },
+    {
+     "name": "df",
+     "tier": "niche"
+    },
+    {
+     "name": "H0",
+     "tier": "niche",
+     "aliases": [
+      "null hypothesis"
+     ]
+    },
+    {
+     "name": "Ha",
+     "tier": "niche",
+     "aliases": [
+      "alternative hypothesis"
+     ]
+    },
+    {
+     "name": "Sigma squared",
+     "tier": "niche"
+    },
+    {
+     "name": "s squared",
+     "tier": "niche"
+    },
+    {
+     "name": "Y-hat",
+     "tier": "niche"
+    },
+    {
+     "name": "b0",
+     "tier": "niche"
+    },
+    {
+     "name": "b1",
+     "tier": "niche"
+    },
+    {
+     "name": "SE",
+     "tier": "niche"
+    },
+    {
+     "name": "Lambda",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Delta x",
+    "Integral sign",
+    "Theta"
+   ]
+  },
+  {
+   "prompt": "Name a part of a confidence interval.",
+   "topic": "Confidence Intervals",
+   "answers": [
+    {
+     "name": "Point estimate",
+     "tier": "broad"
+    },
+    {
+     "name": "Margin of error",
+     "tier": "broad"
+    },
+    {
+     "name": "Confidence level",
+     "tier": "broad"
+    },
+    {
+     "name": "Interval",
+     "tier": "broad"
+    },
+    {
+     "name": "Critical value",
+     "tier": "medium"
+    },
+    {
+     "name": "Standard error",
+     "tier": "medium"
+    },
+    {
+     "name": "Z-star",
+     "tier": "medium",
+     "aliases": [
+      "z*"
+     ]
+    },
+    {
+     "name": "T-star",
+     "tier": "medium",
+     "aliases": [
+      "t*"
+     ]
+    },
+    {
+     "name": "95 percent",
+     "tier": "medium"
+    },
+    {
+     "name": "Degrees of freedom",
+     "tier": "niche"
+    },
+    {
+     "name": "Interpretation",
+     "tier": "niche"
+    },
+    {
+     "name": "Conditions",
+     "tier": "niche"
+    },
+    {
+     "name": "Random condition",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal condition",
+     "tier": "niche"
+    },
+    {
+     "name": "Independence condition",
+     "tier": "niche"
+    },
+    {
+     "name": "Width",
+     "tier": "niche"
+    },
+    {
+     "name": "Plus four interval",
+     "tier": "niche"
+    },
+    {
+     "name": "Two-sample interval",
+     "tier": "niche"
+    },
+    {
+     "name": "One-proportion z interval",
+     "tier": "niche"
+    },
+    {
+     "name": "One-sample t interval",
+     "tier": "niche"
+    },
+    {
+     "name": "Upper bound",
+     "tier": "niche"
+    },
+    {
+     "name": "Lower bound",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "P-value",
+    "Test statistic",
+    "Rejection region"
+   ]
+  },
+  {
+   "prompt": "Name something that makes a confidence interval narrower.",
+   "topic": "Confidence Intervals",
+   "answers": [
+    {
+     "name": "Larger sample size",
+     "tier": "broad",
+     "aliases": [
+      "bigger sample"
+     ]
+    },
+    {
+     "name": "Lower confidence level",
+     "tier": "broad"
+    },
+    {
+     "name": "Less variability",
+     "tier": "broad"
+    },
+    {
+     "name": "Smaller standard deviation",
+     "tier": "medium"
+    },
+    {
+     "name": "Smaller critical value",
+     "tier": "medium"
+    },
+    {
+     "name": "Smaller standard error",
+     "tier": "medium"
+    },
+    {
+     "name": "Quadrupling the sample size halves the width",
+     "tier": "niche"
+    },
+    {
+     "name": "Stratification",
+     "tier": "niche"
+    },
+    {
+     "name": "Matched pairs design",
+     "tier": "niche"
+    },
+    {
+     "name": "Reducing measurement error",
+     "tier": "niche"
+    },
+    {
+     "name": "Proportion farther from 0.5",
+     "tier": "niche"
+    },
+    {
+     "name": "Blocking",
+     "tier": "niche"
+    },
+    {
+     "name": "Smaller margin of error",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Higher confidence level",
+    "Smaller sample",
+    "More variability"
+   ]
+  },
+  {
+   "prompt": "Name a part of a significance test.",
+   "topic": "Hypothesis Testing",
+   "answers": [
+    {
+     "name": "Null hypothesis",
+     "tier": "broad"
+    },
+    {
+     "name": "Alternative hypothesis",
+     "tier": "broad"
+    },
+    {
+     "name": "P-value",
+     "tier": "broad"
+    },
+    {
+     "name": "Significance level",
+     "tier": "broad",
+     "aliases": [
+      "alpha"
+     ]
+    },
+    {
+     "name": "Test statistic",
+     "tier": "broad"
+    },
+    {
+     "name": "Conclusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Reject the null",
+     "tier": "medium"
+    },
+    {
+     "name": "Fail to reject the null",
+     "tier": "medium"
+    },
+    {
+     "name": "Conditions",
+     "tier": "medium"
+    },
+    {
+     "name": "Standardized test statistic",
+     "tier": "medium"
+    },
+    {
+     "name": "One-sided test",
+     "tier": "medium"
+    },
+    {
+     "name": "Two-sided test",
+     "tier": "medium"
+    },
+    {
+     "name": "Type I error",
+     "tier": "niche"
+    },
+    {
+     "name": "Type II error",
+     "tier": "niche"
+    },
+    {
+     "name": "Power",
+     "tier": "niche"
+    },
+    {
+     "name": "Critical value",
+     "tier": "niche"
+    },
+    {
+     "name": "Rejection region",
+     "tier": "niche"
+    },
+    {
+     "name": "Statistically significant",
+     "tier": "niche"
+    },
+    {
+     "name": "Evidence against the null",
+     "tier": "niche"
+    },
+    {
+     "name": "State-Plan-Do-Conclude",
+     "tier": "niche"
+    },
+    {
+     "name": "Parameter of interest",
+     "tier": "niche"
+    },
+    {
+     "name": "Sampling distribution under H0",
+     "tier": "niche"
+    },
+    {
+     "name": "Effect size",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Margin of error",
+    "Confidence level",
+    "Point estimate"
+   ]
+  },
+  {
+   "prompt": "Name a type of error or concept related to test errors.",
+   "topic": "Hypothesis Testing",
+   "answers": [
+    {
+     "name": "Type I error",
+     "tier": "broad"
+    },
+    {
+     "name": "Type II error",
+     "tier": "broad"
+    },
+    {
+     "name": "False positive",
+     "tier": "broad"
+    },
+    {
+     "name": "False negative",
+     "tier": "broad"
+    },
+    {
+     "name": "Power",
+     "tier": "medium"
+    },
+    {
+     "name": "Alpha",
+     "tier": "medium"
+    },
+    {
+     "name": "Beta",
+     "tier": "medium"
+    },
+    {
+     "name": "Significance level",
+     "tier": "medium"
+    },
+    {
+     "name": "Power = 1 - beta",
+     "tier": "niche"
+    },
+    {
+     "name": "Increasing sample size raises power",
+     "tier": "niche"
+    },
+    {
+     "name": "Effect size",
+     "tier": "niche"
+    },
+    {
+     "name": "Probability of Type I error equals alpha",
+     "tier": "niche"
+    },
+    {
+     "name": "Trade-off between Type I and Type II",
+     "tier": "niche"
+    },
+    {
+     "name": "Consequences of errors",
+     "tier": "niche"
+    },
+    {
+     "name": "Sensitivity",
+     "tier": "niche"
+    },
+    {
+     "name": "Specificity",
+     "tier": "niche"
+    },
+    {
+     "name": "Familywise error rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Bonferroni correction",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sampling error",
+    "Standard error",
+    "Residual"
+   ]
+  },
+  {
+   "prompt": "Name a significance test you might run in AP Statistics.",
+   "topic": "Hypothesis Testing",
+   "answers": [
+    {
+     "name": "One-sample z test for a proportion",
+     "tier": "broad"
+    },
+    {
+     "name": "One-sample t test for a mean",
+     "tier": "broad"
+    },
+    {
+     "name": "Chi-square test",
+     "tier": "broad"
+    },
+    {
+     "name": "Two-sample t test",
+     "tier": "broad"
+    },
+    {
+     "name": "Two-sample z test for proportions",
+     "tier": "medium"
+    },
+    {
+     "name": "Paired t test",
+     "tier": "medium",
+     "aliases": [
+      "matched pairs t test"
+     ]
+    },
+    {
+     "name": "Chi-square goodness of fit test",
+     "tier": "medium"
+    },
+    {
+     "name": "Chi-square test for independence",
+     "tier": "medium"
+    },
+    {
+     "name": "Chi-square test for homogeneity",
+     "tier": "medium"
+    },
+    {
+     "name": "t test for the slope",
+     "tier": "niche"
+    },
+    {
+     "name": "Linear regression t test",
+     "tier": "niche"
+    },
+    {
+     "name": "ANOVA",
+     "tier": "niche"
+    },
+    {
+     "name": "F test",
+     "tier": "niche"
+    },
+    {
+     "name": "Sign test",
+     "tier": "niche"
+    },
+    {
+     "name": "Fisher's exact test",
+     "tier": "niche"
+    },
+    {
+     "name": "Wilcoxon signed-rank test",
+     "tier": "niche"
+    },
+    {
+     "name": "Mann-Whitney U test",
+     "tier": "niche"
+    },
+    {
+     "name": "Kruskal-Wallis test",
+     "tier": "niche"
+    },
+    {
+     "name": "Permutation test",
+     "tier": "niche"
+    },
+    {
+     "name": "Randomization test",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Box plot",
+    "Stemplot",
+    "Pie chart"
+   ]
+  },
+  {
+   "prompt": "Name a condition you check before inference.",
+   "topic": "Inference Conditions",
+   "answers": [
+    {
+     "name": "Random",
+     "tier": "broad"
+    },
+    {
+     "name": "Independent",
+     "tier": "broad"
+    },
+    {
+     "name": "Normal",
+     "tier": "broad"
+    },
+    {
+     "name": "Sample size",
+     "tier": "broad"
+    },
+    {
+     "name": "10 percent condition",
+     "tier": "medium"
+    },
+    {
+     "name": "Large counts condition",
+     "tier": "medium"
+    },
+    {
+     "name": "Nearly normal",
+     "tier": "medium"
+    },
+    {
+     "name": "Random assignment",
+     "tier": "medium"
+    },
+    {
+     "name": "Random sampling",
+     "tier": "medium"
+    },
+    {
+     "name": "Expected counts at least 5",
+     "tier": "niche"
+    },
+    {
+     "name": "n at least 30",
+     "tier": "niche"
+    },
+    {
+     "name": "No strong skewness or outliers",
+     "tier": "niche"
+    },
+    {
+     "name": "Linear relationship",
+     "tier": "niche"
+    },
+    {
+     "name": "Constant variance",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal residuals",
+     "tier": "niche"
+    },
+    {
+     "name": "Independent observations",
+     "tier": "niche"
+    },
+    {
+     "name": "Equal variance",
+     "tier": "niche"
+    },
+    {
+     "name": "Success-failure condition",
+     "tier": "niche"
+    },
+    {
+     "name": "Population at least 10n",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Large confidence level",
+    "Small p-value",
+    "Strong correlation"
+   ]
+  },
+  {
+   "prompt": "Name a term from chi-square procedures.",
+   "topic": "Inference for Categorical Data",
+   "answers": [
+    {
+     "name": "Chi-square",
+     "tier": "broad"
+    },
+    {
+     "name": "Observed counts",
+     "tier": "broad"
+    },
+    {
+     "name": "Expected counts",
+     "tier": "broad"
+    },
+    {
+     "name": "Degrees of freedom",
+     "tier": "broad"
+    },
+    {
+     "name": "Goodness of fit",
+     "tier": "medium"
+    },
+    {
+     "name": "Test for independence",
+     "tier": "medium"
+    },
+    {
+     "name": "Test for homogeneity",
+     "tier": "medium"
+    },
+    {
+     "name": "Contingency table",
+     "tier": "medium",
+     "aliases": [
+      "two-way table"
+     ]
+    },
+    {
+     "name": "Chi-square statistic",
+     "tier": "medium"
+    },
+    {
+     "name": "Components of chi-square",
+     "tier": "niche"
+    },
+    {
+     "name": "Largest contributor",
+     "tier": "niche"
+    },
+    {
+     "name": "Expected count formula row total times column total over table total",
+     "tier": "niche"
+    },
+    {
+     "name": "(r-1)(c-1) degrees of freedom",
+     "tier": "niche"
+    },
+    {
+     "name": "Right-skewed distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Categorical variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Expected counts at least 5",
+     "tier": "niche"
+    },
+    {
+     "name": "Follow-up analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Residuals in a chi-square test",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Least squares",
+    "Slope test",
+    "t-star"
+   ]
+  },
+  {
+   "prompt": "Name a term from inference for regression.",
+   "topic": "Inference for Regression",
+   "answers": [
+    {
+     "name": "Slope",
+     "tier": "broad"
+    },
+    {
+     "name": "Standard error of the slope",
+     "tier": "broad"
+    },
+    {
+     "name": "t test for slope",
+     "tier": "broad"
+    },
+    {
+     "name": "Confidence interval for slope",
+     "tier": "broad"
+    },
+    {
+     "name": "Residual plot",
+     "tier": "medium"
+    },
+    {
+     "name": "LINER conditions",
+     "tier": "medium"
+    },
+    {
+     "name": "Degrees of freedom n - 2",
+     "tier": "medium"
+    },
+    {
+     "name": "Population regression line",
+     "tier": "medium"
+    },
+    {
+     "name": "Computer output",
+     "tier": "medium"
+    },
+    {
+     "name": "SE b",
+     "tier": "niche"
+    },
+    {
+     "name": "Beta",
+     "tier": "niche",
+     "aliases": [
+      "true slope"
+     ]
+    },
+    {
+     "name": "Linear condition",
+     "tier": "niche"
+    },
+    {
+     "name": "Independent condition",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal residuals",
+     "tier": "niche"
+    },
+    {
+     "name": "Equal variance",
+     "tier": "niche"
+    },
+    {
+     "name": "Random condition",
+     "tier": "niche"
+    },
+    {
+     "name": "Root mean square error",
+     "tier": "niche",
+     "aliases": [
+      "s"
+     ]
+    },
+    {
+     "name": "Coefficient of determination",
+     "tier": "niche"
+    },
+    {
+     "name": "Prediction interval",
+     "tier": "niche"
+    },
+    {
+     "name": "Influential points",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Expected counts",
+    "Goodness of fit",
+    "Pooled proportion"
+   ]
+  },
+  {
+   "prompt": "Name a type of variable.",
+   "topic": "Exploring Data",
+   "answers": [
+    {
+     "name": "Categorical",
+     "tier": "broad",
+     "aliases": [
+      "qualitative"
+     ]
+    },
+    {
+     "name": "Quantitative",
+     "tier": "broad",
+     "aliases": [
+      "numerical"
+     ]
+    },
+    {
+     "name": "Discrete",
+     "tier": "broad"
+    },
+    {
+     "name": "Continuous",
+     "tier": "broad"
+    },
+    {
+     "name": "Explanatory variable",
+     "tier": "medium",
+     "aliases": [
+      "independent variable"
+     ]
+    },
+    {
+     "name": "Response variable",
+     "tier": "medium",
+     "aliases": [
+      "dependent variable"
+     ]
+    },
+    {
+     "name": "Lurking variable",
+     "tier": "medium"
+    },
+    {
+     "name": "Confounding variable",
+     "tier": "medium"
+    },
+    {
+     "name": "Ordinal",
+     "tier": "niche"
+    },
+    {
+     "name": "Nominal",
+     "tier": "niche"
+    },
+    {
+     "name": "Interval",
+     "tier": "niche"
+    },
+    {
+     "name": "Ratio",
+     "tier": "niche"
+    },
+    {
+     "name": "Binary",
+     "tier": "niche"
+    },
+    {
+     "name": "Indicator variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Random variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Dummy variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Latent variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Control variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Extraneous variable",
+     "tier": "niche"
+    },
+    {
+     "name": "Identifier variable",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Outlier",
+    "Median",
+    "Margin of error"
+   ]
+  },
+  {
+   "prompt": "Name an AP Statistics calculator command.",
+   "topic": "Technology",
+   "answers": [
+    {
+     "name": "1-Var Stats",
+     "tier": "broad"
+    },
+    {
+     "name": "LinReg",
+     "tier": "broad"
+    },
+    {
+     "name": "normalcdf",
+     "tier": "broad"
+    },
+    {
+     "name": "invNorm",
+     "tier": "broad"
+    },
+    {
+     "name": "binompdf",
+     "tier": "medium"
+    },
+    {
+     "name": "binomcdf",
+     "tier": "medium"
+    },
+    {
+     "name": "geometpdf",
+     "tier": "medium"
+    },
+    {
+     "name": "geometcdf",
+     "tier": "medium"
+    },
+    {
+     "name": "tcdf",
+     "tier": "medium"
+    },
+    {
+     "name": "invT",
+     "tier": "medium"
+    },
+    {
+     "name": "2-SampTTest",
+     "tier": "niche"
+    },
+    {
+     "name": "1-PropZTest",
+     "tier": "niche"
+    },
+    {
+     "name": "2-PropZTest",
+     "tier": "niche"
+    },
+    {
+     "name": "TInterval",
+     "tier": "niche"
+    },
+    {
+     "name": "ZInterval",
+     "tier": "niche"
+    },
+    {
+     "name": "Chi2GOF",
+     "tier": "niche"
+    },
+    {
+     "name": "Chi2Test",
+     "tier": "niche"
+    },
+    {
+     "name": "LinRegTTest",
+     "tier": "niche"
+    },
+    {
+     "name": "randInt",
+     "tier": "niche"
+    },
+    {
+     "name": "randNorm",
+     "tier": "niche"
+    },
+    {
+     "name": "χ2cdf",
+     "tier": "niche",
+     "aliases": [
+      "chi2cdf"
+     ]
+    },
+    {
+     "name": "Stat Plot",
+     "tier": "niche"
+    },
+    {
+     "name": "SortA",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Solve",
+    "Derivative",
+    "Integrate"
+   ]
+  },
+  {
+   "prompt": "Name a way to simulate a random process.",
+   "topic": "Probability",
+   "answers": [
+    {
+     "name": "Coin flip",
+     "tier": "broad"
+    },
+    {
+     "name": "Rolling dice",
+     "tier": "broad",
+     "aliases": [
+      "dice"
+     ]
+    },
+    {
+     "name": "Random number generator",
+     "tier": "broad"
+    },
+    {
+     "name": "Drawing cards",
+     "tier": "broad"
+    },
+    {
+     "name": "Random digit table",
+     "tier": "medium"
+    },
+    {
+     "name": "Spinner",
+     "tier": "medium"
+    },
+    {
+     "name": "Drawing slips from a hat",
+     "tier": "medium"
+    },
+    {
+     "name": "randInt",
+     "tier": "medium"
+    },
+    {
+     "name": "Monte Carlo simulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Bootstrapping",
+     "tier": "niche"
+    },
+    {
+     "name": "Permutation simulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Random number table assignment",
+     "tier": "niche"
+    },
+    {
+     "name": "Repeated trials",
+     "tier": "niche"
+    },
+    {
+     "name": "Spreadsheet RAND function",
+     "tier": "niche"
+    },
+    {
+     "name": "Urn model",
+     "tier": "niche"
+    },
+    {
+     "name": "Seed value",
+     "tier": "niche"
+    },
+    {
+     "name": "Applet simulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Random walk",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Asking a friend",
+    "Picking your favorite",
+    "Guessing"
+   ]
+  },
+  {
+   "prompt": "Name a famous statistician or probability pioneer.",
+   "topic": "History",
+   "answers": [
+    {
+     "name": "Florence Nightingale",
+     "tier": "broad",
+     "aliases": [
+      "Nightingale"
+     ]
+    },
+    {
+     "name": "Blaise Pascal",
+     "tier": "broad",
+     "aliases": [
+      "Pascal"
+     ]
+    },
+    {
+     "name": "Carl Friedrich Gauss",
+     "tier": "broad",
+     "aliases": [
+      "Gauss"
+     ]
+    },
+    {
+     "name": "Ronald Fisher",
+     "tier": "medium",
+     "aliases": [
+      "R.A. Fisher",
+      "Fisher"
+     ]
+    },
+    {
+     "name": "Karl Pearson",
+     "tier": "medium",
+     "aliases": [
+      "Pearson"
+     ]
+    },
+    {
+     "name": "Thomas Bayes",
+     "tier": "medium",
+     "aliases": [
+      "Bayes"
+     ]
+    },
+    {
+     "name": "Pierre de Fermat",
+     "tier": "medium",
+     "aliases": [
+      "Fermat"
+     ]
+    },
+    {
+     "name": "Francis Galton",
+     "tier": "medium",
+     "aliases": [
+      "Galton"
+     ]
+    },
+    {
+     "name": "William Sealy Gosset",
+     "tier": "niche",
+     "aliases": [
+      "Gosset",
+      "Student"
+     ]
+    },
+    {
+     "name": "John Tukey",
+     "tier": "niche",
+     "aliases": [
+      "Tukey"
+     ]
+    },
+    {
+     "name": "Jacob Bernoulli",
+     "tier": "niche",
+     "aliases": [
+      "Bernoulli"
+     ]
+    },
+    {
+     "name": "Abraham de Moivre",
+     "tier": "niche",
+     "aliases": [
+      "de Moivre"
+     ]
+    },
+    {
+     "name": "Pierre-Simon Laplace",
+     "tier": "niche",
+     "aliases": [
+      "Laplace"
+     ]
+    },
+    {
+     "name": "Jerzy Neyman",
+     "tier": "niche",
+     "aliases": [
+      "Neyman"
+     ]
+    },
+    {
+     "name": "Egon Pearson",
+     "tier": "niche"
+    },
+    {
+     "name": "W. Edwards Deming",
+     "tier": "niche",
+     "aliases": [
+      "Deming"
+     ]
+    },
+    {
+     "name": "Andrey Kolmogorov",
+     "tier": "niche",
+     "aliases": [
+      "Kolmogorov"
+     ]
+    },
+    {
+     "name": "Gertrude Cox",
+     "tier": "niche",
+     "aliases": [
+      "Cox"
+     ]
+    },
+    {
+     "name": "Nate Silver",
+     "tier": "niche"
+    },
+    {
+     "name": "Hans Rosling",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Isaac Newton",
+    "Euclid",
+    "Pythagoras"
+   ]
+  },
+  {
+   "prompt": "Name an everyday use of statistics.",
+   "topic": "Applications",
+   "answers": [
+    {
+     "name": "Polls",
+     "tier": "broad",
+     "aliases": [
+      "opinion polls"
+     ]
+    },
+    {
+     "name": "Weather forecast",
+     "tier": "broad"
+    },
+    {
+     "name": "Sports statistics",
+     "tier": "broad"
+    },
+    {
+     "name": "Medical studies",
+     "tier": "broad",
+     "aliases": [
+      "clinical trials"
+     ]
+    },
+    {
+     "name": "Census",
+     "tier": "broad"
+    },
+    {
+     "name": "Insurance rates",
+     "tier": "medium"
+    },
+    {
+     "name": "Quality control",
+     "tier": "medium"
+    },
+    {
+     "name": "Election predictions",
+     "tier": "medium"
+    },
+    {
+     "name": "Batting average",
+     "tier": "medium"
+    },
+    {
+     "name": "Unemployment rate",
+     "tier": "medium"
+    },
+    {
+     "name": "Stock market analysis",
+     "tier": "medium"
+    },
+    {
+     "name": "A/B testing",
+     "tier": "niche"
+    },
+    {
+     "name": "Credit scores",
+     "tier": "niche"
+    },
+    {
+     "name": "Actuarial science",
+     "tier": "niche"
+    },
+    {
+     "name": "Epidemiology",
+     "tier": "niche"
+    },
+    {
+     "name": "Sabermetrics",
+     "tier": "niche"
+    },
+    {
+     "name": "Spam filters",
+     "tier": "niche"
+    },
+    {
+     "name": "Recommendation systems",
+     "tier": "niche"
+    },
+    {
+     "name": "Weather ensemble models",
+     "tier": "niche"
+    },
+    {
+     "name": "Nielsen ratings",
+     "tier": "niche"
+    },
+    {
+     "name": "Drug trials",
+     "tier": "niche"
+    },
+    {
+     "name": "Crime statistics",
+     "tier": "niche"
+    },
+    {
+     "name": "Fantasy sports projections",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cooking recipes",
+    "Painting",
+    "Poetry"
+   ]
+  },
+  {
+   "prompt": "Name a reason a survey result might be misleading.",
+   "topic": "Collecting Data",
+   "answers": [
+    {
+     "name": "Small sample",
+     "tier": "broad"
+    },
+    {
+     "name": "Biased question",
+     "tier": "broad",
+     "aliases": [
+      "leading question"
+     ]
+    },
+    {
+     "name": "Not random",
+     "tier": "broad"
+    },
+    {
+     "name": "Low response rate",
+     "tier": "broad"
+    },
+    {
+     "name": "Voluntary response",
+     "tier": "medium"
+    },
+    {
+     "name": "Undercoverage",
+     "tier": "medium"
+    },
+    {
+     "name": "Misleading graph",
+     "tier": "medium"
+    },
+    {
+     "name": "Cherry-picking",
+     "tier": "medium"
+    },
+    {
+     "name": "Response bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Truncated axis",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-selection",
+     "tier": "niche"
+    },
+    {
+     "name": "Push poll",
+     "tier": "niche"
+    },
+    {
+     "name": "Margin of error ignored",
+     "tier": "niche"
+    },
+    {
+     "name": "Survivorship bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Wrong population",
+     "tier": "niche"
+    },
+    {
+     "name": "Double-barreled question",
+     "tier": "niche"
+    },
+    {
+     "name": "Social desirability",
+     "tier": "niche"
+    },
+    {
+     "name": "Weighting errors",
+     "tier": "niche"
+    },
+    {
+     "name": "Order of questions",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Large random sample",
+    "Neutral wording",
+    "High response rate"
+   ]
+  },
+  {
+   "prompt": "Name a word that describes a statistic or parameter.",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Parameter",
+     "tier": "broad"
+    },
+    {
+     "name": "Statistic",
+     "tier": "broad"
+    },
+    {
+     "name": "Population",
+     "tier": "broad"
+    },
+    {
+     "name": "Sample",
+     "tier": "broad"
+    },
+    {
+     "name": "Estimate",
+     "tier": "medium"
+    },
+    {
+     "name": "Estimator",
+     "tier": "medium"
+    },
+    {
+     "name": "Unbiased",
+     "tier": "medium"
+    },
+    {
+     "name": "Biased",
+     "tier": "medium"
+    },
+    {
+     "name": "Population mean",
+     "tier": "medium"
+    },
+    {
+     "name": "Sample mean",
+     "tier": "medium"
+    },
+    {
+     "name": "Point estimator",
+     "tier": "niche"
+    },
+    {
+     "name": "Sampling frame",
+     "tier": "niche"
+    },
+    {
+     "name": "Variability",
+     "tier": "niche"
+    },
+    {
+     "name": "Precision",
+     "tier": "niche"
+    },
+    {
+     "name": "Accuracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Consistent estimator",
+     "tier": "niche"
+    },
+    {
+     "name": "Efficient estimator",
+     "tier": "niche"
+    },
+    {
+     "name": "Sufficient statistic",
+     "tier": "niche"
+    },
+    {
+     "name": "Population proportion",
+     "tier": "niche"
+    },
+    {
+     "name": "Sample proportion",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hypothesis",
+    "Theorem",
+    "Postulate"
+   ]
+  },
+  {
+   "prompt": "Name a feature to describe when comparing two distributions.",
+   "topic": "Exploring Data",
+   "answers": [
+    {
+     "name": "Center",
+     "tier": "broad"
+    },
+    {
+     "name": "Spread",
+     "tier": "broad"
+    },
+    {
+     "name": "Shape",
+     "tier": "broad"
+    },
+    {
+     "name": "Outliers",
+     "tier": "broad"
+    },
+    {
+     "name": "Median",
+     "tier": "medium"
+    },
+    {
+     "name": "IQR",
+     "tier": "medium"
+    },
+    {
+     "name": "Range",
+     "tier": "medium"
+    },
+    {
+     "name": "Skewness",
+     "tier": "medium"
+    },
+    {
+     "name": "Mean",
+     "tier": "medium"
+    },
+    {
+     "name": "Standard deviation",
+     "tier": "medium"
+    },
+    {
+     "name": "Overlap",
+     "tier": "niche"
+    },
+    {
+     "name": "Unusual features",
+     "tier": "niche"
+    },
+    {
+     "name": "Gaps",
+     "tier": "niche"
+    },
+    {
+     "name": "Clusters",
+     "tier": "niche"
+    },
+    {
+     "name": "Modes",
+     "tier": "niche"
+    },
+    {
+     "name": "Context",
+     "tier": "niche"
+    },
+    {
+     "name": "Comparative language",
+     "tier": "niche"
+    },
+    {
+     "name": "Variability",
+     "tier": "niche"
+    },
+    {
+     "name": "Percentiles",
+     "tier": "niche"
+    },
+    {
+     "name": "Five-number summary",
+     "tier": "niche"
+    },
+    {
+     "name": "Parallel box plots",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Slope",
+    "Correlation",
+    "P-value"
+   ]
+  },
+  {
+   "prompt": "Name a rule for identifying outliers or unusual values.",
+   "topic": "Exploring Data",
+   "answers": [
+    {
+     "name": "1.5 IQR rule",
+     "tier": "broad"
+    },
+    {
+     "name": "Two standard deviations",
+     "tier": "broad"
+    },
+    {
+     "name": "Box plot",
+     "tier": "broad"
+    },
+    {
+     "name": "Z-score above 2",
+     "tier": "medium"
+    },
+    {
+     "name": "Z-score above 3",
+     "tier": "medium"
+    },
+    {
+     "name": "Upper fence",
+     "tier": "medium"
+    },
+    {
+     "name": "Lower fence",
+     "tier": "medium"
+    },
+    {
+     "name": "Modified box plot",
+     "tier": "medium"
+    },
+    {
+     "name": "Q3 + 1.5 IQR",
+     "tier": "niche"
+    },
+    {
+     "name": "Q1 - 1.5 IQR",
+     "tier": "niche"
+    },
+    {
+     "name": "Grubbs' test",
+     "tier": "niche"
+    },
+    {
+     "name": "Residual larger than 2s",
+     "tier": "niche"
+    },
+    {
+     "name": "Leverage",
+     "tier": "niche"
+    },
+    {
+     "name": "Cook's distance",
+     "tier": "niche"
+    },
+    {
+     "name": "Influential point",
+     "tier": "niche"
+    },
+    {
+     "name": "Studentized residual",
+     "tier": "niche"
+    },
+    {
+     "name": "Dixon's Q test",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mean equals median",
+    "Symmetric shape",
+    "Unimodal"
+   ]
+  },
+  {
+   "prompt": "Name an effect of adding a constant or multiplying data.",
+   "topic": "Exploring Data",
+   "answers": [
+    {
+     "name": "Mean shifts",
+     "tier": "broad"
+    },
+    {
+     "name": "Median shifts",
+     "tier": "broad"
+    },
+    {
+     "name": "Spread stays the same",
+     "tier": "broad"
+    },
+    {
+     "name": "Standard deviation multiplies",
+     "tier": "broad"
+    },
+    {
+     "name": "Adding a constant changes center not spread",
+     "tier": "medium"
+    },
+    {
+     "name": "Multiplying changes center and spread",
+     "tier": "medium"
+    },
+    {
+     "name": "IQR multiplies",
+     "tier": "medium"
+    },
+    {
+     "name": "Range multiplies",
+     "tier": "medium"
+    },
+    {
+     "name": "Variance multiplies by the square",
+     "tier": "niche"
+    },
+    {
+     "name": "Shape unchanged",
+     "tier": "niche"
+    },
+    {
+     "name": "Z-scores unchanged",
+     "tier": "niche"
+    },
+    {
+     "name": "Correlation unchanged",
+     "tier": "niche"
+    },
+    {
+     "name": "Unit conversion",
+     "tier": "niche"
+    },
+    {
+     "name": "Linear transformation",
+     "tier": "niche"
+    },
+    {
+     "name": "Mean of Y = a + b mean of X",
+     "tier": "niche"
+    },
+    {
+     "name": "Standard deviation of Y = |b| times standard deviation of X",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Shape becomes skewed",
+    "Outliers vanish",
+    "Mode disappears"
+   ]
+  },
+  {
+   "prompt": "Name a fact about z-scores.",
+   "topic": "Normal Distribution",
+   "answers": [
+    {
+     "name": "Standardized score",
+     "tier": "broad"
+    },
+    {
+     "name": "Number of standard deviations from the mean",
+     "tier": "broad"
+    },
+    {
+     "name": "Positive z above the mean",
+     "tier": "broad"
+    },
+    {
+     "name": "Negative z below the mean",
+     "tier": "broad"
+    },
+    {
+     "name": "Mean of z-scores is 0",
+     "tier": "medium"
+    },
+    {
+     "name": "Standard deviation of z-scores is 1",
+     "tier": "medium"
+    },
+    {
+     "name": "z = / standard deviation",
+     "tier": "medium"
+    },
+    {
+     "name": "Compare across distributions",
+     "tier": "medium"
+    },
+    {
+     "name": "Percentile from z-table",
+     "tier": "niche"
+    },
+    {
+     "name": "z of 1.96 for 95 percent",
+     "tier": "niche"
+    },
+    {
+     "name": "z of 1.645 for 90 percent",
+     "tier": "niche"
+    },
+    {
+     "name": "z of 2.576 for 99 percent",
+     "tier": "niche"
+    },
+    {
+     "name": "Unitless",
+     "tier": "niche"
+    },
+    {
+     "name": "Standard normal",
+     "tier": "niche"
+    },
+    {
+     "name": "Chebyshev's inequality",
+     "tier": "niche"
+    },
+    {
+     "name": "Outlier if beyond 3",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Slope of LSRL",
+    "P-value equals alpha",
+    "Degrees of freedom"
+   ]
+  },
+  {
+   "prompt": "Name a word you'd use in a correct conclusion for a hypothesis test.",
+   "topic": "Hypothesis Testing",
+   "answers": [
+    {
+     "name": "Reject",
+     "tier": "broad"
+    },
+    {
+     "name": "Fail to reject",
+     "tier": "broad"
+    },
+    {
+     "name": "Evidence",
+     "tier": "broad"
+    },
+    {
+     "name": "Significant",
+     "tier": "broad"
+    },
+    {
+     "name": "Convincing evidence",
+     "tier": "medium"
+    },
+    {
+     "name": "Context",
+     "tier": "medium"
+    },
+    {
+     "name": "P-value less than alpha",
+     "tier": "medium"
+    },
+    {
+     "name": "Alternative hypothesis",
+     "tier": "medium"
+    },
+    {
+     "name": "Parameter",
+     "tier": "medium"
+    },
+    {
+     "name": "There is convincing evidence that",
+     "tier": "niche"
+    },
+    {
+     "name": "We do not have convincing evidence that",
+     "tier": "niche"
+    },
+    {
+     "name": "In context",
+     "tier": "niche"
+    },
+    {
+     "name": "Population",
+     "tier": "niche"
+    },
+    {
+     "name": "Not accept the null",
+     "tier": "niche"
+    },
+    {
+     "name": "Statistically significant at the 5 percent level",
+     "tier": "niche"
+    },
+    {
+     "name": "Linked to the alternative",
+     "tier": "niche"
+    },
+    {
+     "name": "Strength of evidence",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Prove",
+    "Accept the null",
+    "Certain"
+   ]
+  },
+  {
+   "prompt": "Name a type of probability model or counting method.",
+   "topic": "Probability",
+   "answers": [
+    {
+     "name": "Permutation",
+     "tier": "broad"
+    },
+    {
+     "name": "Combination",
+     "tier": "broad"
+    },
+    {
+     "name": "Tree diagram",
+     "tier": "broad"
+    },
+    {
+     "name": "Factorial",
+     "tier": "broad"
+    },
+    {
+     "name": "Fundamental counting principle",
+     "tier": "medium"
+    },
+    {
+     "name": "nCr",
+     "tier": "medium"
+    },
+    {
+     "name": "nPr",
+     "tier": "medium"
+    },
+    {
+     "name": "Two-way table",
+     "tier": "medium"
+    },
+    {
+     "name": "Venn diagram",
+     "tier": "medium"
+    },
+    {
+     "name": "Pascal's triangle",
+     "tier": "niche"
+    },
+    {
+     "name": "Binomial coefficient",
+     "tier": "niche"
+    },
+    {
+     "name": "With replacement",
+     "tier": "niche"
+    },
+    {
+     "name": "Without replacement",
+     "tier": "niche"
+    },
+    {
+     "name": "Geometric probability",
+     "tier": "niche"
+    },
+    {
+     "name": "Equally likely outcomes",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Subjective probability",
+     "tier": "niche"
+    },
+    {
+     "name": "Pigeonhole principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Multinomial coefficient",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Regression",
+    "Residual",
+    "Outlier"
+   ]
+  },
+  {
+   "prompt": "Name a classic probability example.",
+   "topic": "Probability",
+   "answers": [
+    {
+     "name": "Coin toss",
+     "tier": "broad"
+    },
+    {
+     "name": "Rolling a die",
+     "tier": "broad"
+    },
+    {
+     "name": "Deck of cards",
+     "tier": "broad"
+    },
+    {
+     "name": "Lottery",
+     "tier": "broad"
+    },
+    {
+     "name": "Birthday problem",
+     "tier": "medium"
+    },
+    {
+     "name": "Monty Hall problem",
+     "tier": "medium"
+    },
+    {
+     "name": "Roulette",
+     "tier": "medium"
+    },
+    {
+     "name": "Gambler's fallacy",
+     "tier": "medium"
+    },
+    {
+     "name": "Galton board",
+     "tier": "niche"
+    },
+    {
+     "name": "Buffon's needle",
+     "tier": "niche"
+    },
+    {
+     "name": "Hot hand fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "St. Petersburg paradox",
+     "tier": "niche"
+    },
+    {
+     "name": "Bertrand's paradox",
+     "tier": "niche"
+    },
+    {
+     "name": "Coupon collector's problem",
+     "tier": "niche"
+    },
+    {
+     "name": "Secretary problem",
+     "tier": "niche"
+    },
+    {
+     "name": "Boy or girl paradox",
+     "tier": "niche"
+    },
+    {
+     "name": "Prosecutor's fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Base rate fallacy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pythagorean theorem",
+    "Zeno's paradox",
+    "Fermat's Last Theorem"
+   ]
+  },
+  {
+   "prompt": "Name a term from two-way tables.",
+   "topic": "Exploring Data",
+   "answers": [
+    {
+     "name": "Row",
+     "tier": "broad"
+    },
+    {
+     "name": "Column",
+     "tier": "broad"
+    },
+    {
+     "name": "Total",
+     "tier": "broad"
+    },
+    {
+     "name": "Percentage",
+     "tier": "broad"
+    },
+    {
+     "name": "Marginal distribution",
+     "tier": "medium"
+    },
+    {
+     "name": "Conditional distribution",
+     "tier": "medium"
+    },
+    {
+     "name": "Joint distribution",
+     "tier": "medium"
+    },
+    {
+     "name": "Segmented bar graph",
+     "tier": "medium"
+    },
+    {
+     "name": "Association",
+     "tier": "medium"
+    },
+    {
+     "name": "Marginal relative frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Conditional relative frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Simpson's paradox",
+     "tier": "niche"
+    },
+    {
+     "name": "Mosaic plot",
+     "tier": "niche"
+    },
+    {
+     "name": "Contingency table",
+     "tier": "niche"
+    },
+    {
+     "name": "Independence check",
+     "tier": "niche"
+    },
+    {
+     "name": "Cell count",
+     "tier": "niche"
+    },
+    {
+     "name": "Expected count",
+     "tier": "niche"
+    },
+    {
+     "name": "Row percentages",
+     "tier": "niche"
+    },
+    {
+     "name": "Column percentages",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Slope",
+    "Mean",
+    "Residual"
+   ]
+  },
+  {
+   "prompt": "Name a component of computer regression output.",
+   "topic": "Regression",
+   "answers": [
+    {
+     "name": "Slope",
+     "tier": "broad"
+    },
+    {
+     "name": "Y-intercept",
+     "tier": "broad",
+     "aliases": [
+      "constant"
+     ]
+    },
+    {
+     "name": "R-squared",
+     "tier": "broad"
+    },
+    {
+     "name": "Standard error",
+     "tier": "broad"
+    },
+    {
+     "name": "Coefficient",
+     "tier": "medium"
+    },
+    {
+     "name": "Predictor",
+     "tier": "medium"
+    },
+    {
+     "name": "SE Coef",
+     "tier": "medium"
+    },
+    {
+     "name": "T-value",
+     "tier": "medium"
+    },
+    {
+     "name": "P-value",
+     "tier": "medium"
+    },
+    {
+     "name": "S",
+     "tier": "niche",
+     "aliases": [
+      "standard deviation of residuals"
+     ]
+    },
+    {
+     "name": "R-sq adjusted",
+     "tier": "niche"
+    },
+    {
+     "name": "Degrees of freedom",
+     "tier": "niche"
+    },
+    {
+     "name": "Residual standard error",
+     "tier": "niche"
+    },
+    {
+     "name": "Intercept row",
+     "tier": "niche"
+    },
+    {
+     "name": "F statistic",
+     "tier": "niche"
+    },
+    {
+     "name": "Sum of squares",
+     "tier": "niche"
+    },
+    {
+     "name": "Mean square error",
+     "tier": "niche"
+    },
+    {
+     "name": "Variance inflation factor",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Chi-square statistic",
+    "Expected counts",
+    "Marginal totals"
+   ]
+  },
+  {
+   "prompt": "Name a word that describes the strength of a correlation.",
+   "topic": "Regression",
+   "answers": [
+    {
+     "name": "Strong",
+     "tier": "broad"
+    },
+    {
+     "name": "Weak",
+     "tier": "broad"
+    },
+    {
+     "name": "Moderate",
+     "tier": "broad"
+    },
+    {
+     "name": "Perfect",
+     "tier": "broad"
+    },
+    {
+     "name": "None",
+     "tier": "medium",
+     "aliases": [
+      "no correlation"
+     ]
+    },
+    {
+     "name": "Very strong",
+     "tier": "medium"
+    },
+    {
+     "name": "Fairly strong",
+     "tier": "medium"
+    },
+    {
+     "name": "Fairly weak",
+     "tier": "medium"
+    },
+    {
+     "name": "r close to 1",
+     "tier": "niche"
+    },
+    {
+     "name": "r close to 0",
+     "tier": "niche"
+    },
+    {
+     "name": "Tight",
+     "tier": "niche"
+    },
+    {
+     "name": "Scattered",
+     "tier": "niche"
+    },
+    {
+     "name": "Negligible",
+     "tier": "niche"
+    },
+    {
+     "name": "Near-perfect",
+     "tier": "niche"
+    },
+    {
+     "name": "Moderately weak",
+     "tier": "niche"
+    },
+    {
+     "name": "Moderately strong",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Skewed",
+    "Bimodal",
+    "Uniform"
+   ]
+  },
+  {
+   "prompt": "Name a property of the correlation coefficient r.",
+   "topic": "Regression",
+   "answers": [
+    {
+     "name": "Between -1 and 1",
+     "tier": "broad"
+    },
+    {
+     "name": "Measures linear association",
+     "tier": "broad"
+    },
+    {
+     "name": "Unitless",
+     "tier": "broad"
+    },
+    {
+     "name": "Sign shows direction",
+     "tier": "broad"
+    },
+    {
+     "name": "Not resistant to outliers",
+     "tier": "medium"
+    },
+    {
+     "name": "Unchanged by changing units",
+     "tier": "medium"
+    },
+    {
+     "name": "Symmetric in x and y",
+     "tier": "medium"
+    },
+    {
+     "name": "r squared is the fraction of variation explained",
+     "tier": "medium"
+    },
+    {
+     "name": "Only for quantitative variables",
+     "tier": "niche"
+    },
+    {
+     "name": "Doesn't imply causation",
+     "tier": "niche"
+    },
+    {
+     "name": "Same sign as the slope",
+     "tier": "niche"
+    },
+    {
+     "name": "Slope = r times sy over sx",
+     "tier": "niche"
+    },
+    {
+     "name": "Pearson correlation",
+     "tier": "niche"
+    },
+    {
+     "name": "Sensitive to influential points",
+     "tier": "niche"
+    },
+    {
+     "name": "Can be near 0 for a curved relationship",
+     "tier": "niche"
+    },
+    {
+     "name": "Average product of z-scores",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Greater than 1 for strong data",
+    "Has units",
+    "Resistant to outliers"
+   ]
+  },
+  {
+   "prompt": "Name a property of the least-squares regression line.",
+   "topic": "Regression",
+   "answers": [
+    {
+     "name": "Passes through the mean of x and mean of y",
+     "tier": "broad"
+    },
+    {
+     "name": "Minimizes squared residuals",
+     "tier": "broad"
+    },
+    {
+     "name": "Slope",
+     "tier": "broad"
+    },
+    {
+     "name": "Intercept",
+     "tier": "broad"
+    },
+    {
+     "name": "Sum of residuals is zero",
+     "tier": "medium"
+    },
+    {
+     "name": "Predicted value",
+     "tier": "medium"
+    },
+    {
+     "name": "y-hat = a + bx",
+     "tier": "medium"
+    },
+    {
+     "name": "Slope = r sy / sx",
+     "tier": "medium"
+    },
+    {
+     "name": "Not resistant",
+     "tier": "niche"
+    },
+    {
+     "name": "Interpolation",
+     "tier": "niche"
+    },
+    {
+     "name": "Extrapolation danger",
+     "tier": "niche"
+    },
+    {
+     "name": "Regression toward the mean",
+     "tier": "niche"
+    },
+    {
+     "name": "Residual = observed - predicted",
+     "tier": "niche"
+    },
+    {
+     "name": "Different line if you swap x and y",
+     "tier": "niche"
+    },
+    {
+     "name": "Line of best fit",
+     "tier": "niche"
+    },
+    {
+     "name": "Least squares criterion",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Passes through the origin always",
+    "Maximizes residuals",
+    "Uses medians"
+   ]
+  },
+  {
+   "prompt": "Name a probability distribution you can compute with a calculator or table.",
+   "topic": "Random Variables",
+   "answers": [
+    {
+     "name": "Normal",
+     "tier": "broad"
+    },
+    {
+     "name": "Binomial",
+     "tier": "broad"
+    },
+    {
+     "name": "t",
+     "tier": "broad"
+    },
+    {
+     "name": "Chi-square",
+     "tier": "broad"
+    },
+    {
+     "name": "Geometric",
+     "tier": "medium"
+    },
+    {
+     "name": "Standard normal",
+     "tier": "medium",
+     "aliases": [
+      "z"
+     ]
+    },
+    {
+     "name": "Uniform",
+     "tier": "medium"
+    },
+    {
+     "name": "Poisson",
+     "tier": "medium"
+    },
+    {
+     "name": "F",
+     "tier": "niche"
+    },
+    {
+     "name": "Exponential",
+     "tier": "niche"
+    },
+    {
+     "name": "Hypergeometric",
+     "tier": "niche"
+    },
+    {
+     "name": "Negative binomial",
+     "tier": "niche"
+    },
+    {
+     "name": "Weibull",
+     "tier": "niche"
+    },
+    {
+     "name": "Lognormal",
+     "tier": "niche"
+    },
+    {
+     "name": "Gamma",
+     "tier": "niche"
+    },
+    {
+     "name": "Beta",
+     "tier": "niche"
+    },
+    {
+     "name": "Cauchy",
+     "tier": "niche"
+    },
+    {
+     "name": "Student's t",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pascal triangle",
+    "Fibonacci",
+    "Scatter"
+   ]
+  },
+  {
+   "prompt": "Name a term from the law of large numbers or long-run behavior.",
+   "topic": "Probability",
+   "answers": [
+    {
+     "name": "Law of large numbers",
+     "tier": "broad"
+    },
+    {
+     "name": "Long run",
+     "tier": "broad"
+    },
+    {
+     "name": "Relative frequency",
+     "tier": "broad"
+    },
+    {
+     "name": "Probability",
+     "tier": "broad"
+    },
+    {
+     "name": "Short-run unpredictability",
+     "tier": "medium"
+    },
+    {
+     "name": "Long-run regularity",
+     "tier": "medium"
+    },
+    {
+     "name": "Gambler's fallacy",
+     "tier": "medium"
+    },
+    {
+     "name": "Many trials",
+     "tier": "medium"
+    },
+    {
+     "name": "Strong law of large numbers",
+     "tier": "niche"
+    },
+    {
+     "name": "Weak law of large numbers",
+     "tier": "niche"
+    },
+    {
+     "name": "Convergence",
+     "tier": "niche"
+    },
+    {
+     "name": "Expected value",
+     "tier": "niche"
+    },
+    {
+     "name": "Empirical probability",
+     "tier": "niche"
+    },
+    {
+     "name": "Theoretical probability",
+     "tier": "niche"
+    },
+    {
+     "name": "Random",
+     "tier": "niche"
+    },
+    {
+     "name": "Simulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Monte Carlo",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Law of averages",
+    "Hot hand",
+    "Due for a win"
+   ]
+  },
+  {
+   "prompt": "Name something that increases the power of a test.",
+   "topic": "Hypothesis Testing",
+   "answers": [
+    {
+     "name": "Larger sample size",
+     "tier": "broad"
+    },
+    {
+     "name": "Larger alpha",
+     "tier": "broad",
+     "aliases": [
+      "higher significance level"
+     ]
+    },
+    {
+     "name": "Larger effect size",
+     "tier": "broad"
+    },
+    {
+     "name": "Less variability",
+     "tier": "medium"
+    },
+    {
+     "name": "One-sided test",
+     "tier": "medium"
+    },
+    {
+     "name": "Smaller standard deviation",
+     "tier": "medium"
+    },
+    {
+     "name": "Matched pairs design",
+     "tier": "niche"
+    },
+    {
+     "name": "Blocking",
+     "tier": "niche"
+    },
+    {
+     "name": "Reducing measurement error",
+     "tier": "niche"
+    },
+    {
+     "name": "Alternative farther from the null",
+     "tier": "niche"
+    },
+    {
+     "name": "Increasing Type I error rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Better experimental control",
+     "tier": "niche"
+    },
+    {
+     "name": "More precise instruments",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Smaller sample",
+    "Smaller alpha",
+    "More variability"
+   ]
+  },
+  {
+   "prompt": "Name a reason to use random assignment or random sampling.",
+   "topic": "Collecting Data",
+   "answers": [
+    {
+     "name": "Reduce bias",
+     "tier": "broad"
+    },
+    {
+     "name": "Generalize to the population",
+     "tier": "broad"
+    },
+    {
+     "name": "Make groups similar",
+     "tier": "broad"
+    },
+    {
+     "name": "Show cause and effect",
+     "tier": "broad"
+    },
+    {
+     "name": "Balance confounding variables",
+     "tier": "medium"
+    },
+    {
+     "name": "Allow inference",
+     "tier": "medium"
+    },
+    {
+     "name": "Representative sample",
+     "tier": "medium"
+    },
+    {
+     "name": "Avoid selection bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Create comparable treatment groups",
+     "tier": "niche"
+    },
+    {
+     "name": "Justify use of probability models",
+     "tier": "niche"
+    },
+    {
+     "name": "Remove investigator bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Validates p-values",
+     "tier": "niche"
+    },
+    {
+     "name": "Independence of observations",
+     "tier": "niche"
+    },
+    {
+     "name": "Scope of inference",
+     "tier": "niche"
+    },
+    {
+     "name": "Basis for causal conclusions",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Make the study cheaper",
+    "Guarantee a big effect",
+    "Remove all variability"
+   ]
+  },
+  {
+   "prompt": "Name a word or phrase used to interpret a slope or r-squared in context.",
+   "topic": "Regression",
+   "answers": [
+    {
+     "name": "Predicted",
+     "tier": "broad"
+    },
+    {
+     "name": "On average",
+     "tier": "broad"
+    },
+    {
+     "name": "For each additional",
+     "tier": "broad"
+    },
+    {
+     "name": "Increase",
+     "tier": "broad"
+    },
+    {
+     "name": "Decrease",
+     "tier": "broad"
+    },
+    {
+     "name": "Percent of the variation",
+     "tier": "medium"
+    },
+    {
+     "name": "Explained by the linear model",
+     "tier": "medium"
+    },
+    {
+     "name": "Per unit",
+     "tier": "medium"
+    },
+    {
+     "name": "Approximately",
+     "tier": "medium"
+    },
+    {
+     "name": "The model predicts",
+     "tier": "niche"
+    },
+    {
+     "name": "Variation in y accounted for by x",
+     "tier": "niche"
+    },
+    {
+     "name": "Least-squares regression line of y on x",
+     "tier": "niche"
+    },
+    {
+     "name": "Typical prediction error",
+     "tier": "niche"
+    },
+    {
+     "name": "Average change in predicted y",
+     "tier": "niche"
+    },
+    {
+     "name": "Holding other factors constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Expected change",
+     "tier": "niche"
+    },
+    {
+     "name": "Association not causation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Proves",
+    "Always",
+    "Causes"
+   ]
+  }
+ ],
+ "decoys": [
+  "Derivative",
+  "Integral",
+  "Limit",
+  "Asymptote",
+  "Photosynthesis",
+  "Velocity",
+  "Iambic pentameter",
+  "Mitosis",
+  "Quadratic formula",
+  "Logarithm"
+ ]
+}

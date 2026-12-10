@@ -1,28 +1,36 @@
 /* Birdi · ui.js
-   Screens and interactions: menu, team setup, the game (typing, suggestion chip, hold-to-snap,
-   audible, play clock), results, profile and trophy case. Drawing lives in render.js. */
+   Screens and interactions: team setup, subject picker, menu, the game (typing, suggestion list,
+   "did you mean" chip, hold-to-snap, audible, play clock), results, profile and trophy case.
+   Drawing lives in render.js. */
 {
   const $ = (s) => document.querySelector(s);
   const S = B.store, esc = B.esc, T = B.time;
   const SPORTS = B.SPORTS, IDS = B.SPORT_IDS;
 
   const COLORS = ["#d23a2a", "#ec6a12", "#f2c14e", "#2f9e44", "#0f6b4f", "#118a8a", "#2d5bd1", "#1b2a6b", "#6b3fc4", "#9b1d4a", "#f4f4f4", "#23262b"];
-  const MASCOTS = { bird: "Bird", bear: "Bear", fox: "Fox", bot: "Robot" };
   const CELEBS = { spike: "Spike", backflip: "Backflip", dance: "Dance", leap: "Stands leap" };
-  const DEFAULT_TEAM = { team: "Hawks", city: "Riverside", c1: "#d23a2a", c2: "#f2c14e", mascot: "bird", celeb: "spike", skin: 1 };
+  const DEFAULT_TEAM = { team: "Hawks", city: "Riverside", c1: "#d23a2a", c2: "#f2c14e", celeb: "spike", skin: 1 };
   const SQ = { broad: "🟩", medium: "🟨", niche: "🟪", inc: "⬛" };
   const HOLD_MS = 380;
 
   let TEAM = S.get("team", null);
   let mode = S.get("mode", "daily") === "practice" ? "practice" : "daily";
-  let area = S.get("area", "");
+  let set = S.get("set", "");   // question set: "general" or a class id
   let sport = SPORTS[location.hash.slice(1)] ? location.hash.slice(1) : S.get("sport", "football");
   if (!SPORTS[sport]) sport = "football";
-  const opt = { playClock: S.get("playClock", false), reduce: S.get("reduceMotion", false) };
+  const PC_SECS = 20;
+  const opt = { playClock: S.get("playClock", true), reduce: S.get("reduceMotion", false), suggest: S.get("suggest", true) };
 
-  let G = null, busy = false, chip = null, chipShownFor = "", t0 = null, pcLeft = 20, pcTimer = 0, liveT = 0, current = "";
+  let G = null, busy = false, chip = null, t0 = null, pcLeft = PC_SECS, pcTimer = 0, sugT = 0, current = "";
+  let sug = [], sugActive = -1;
   const team = () => TEAM || DEFAULT_TEAM;
-  const todays = () => S.get("days", {})[T.dateKey()] || {};
+  // Today's finished dailies for one set, keyed by sport. Stored as days[date]["<set>:<sport>"].
+  const todays = (st = set) => {
+    const d = S.get("days", {})[T.dateKey()] || {}, out = {};
+    for (const [k, v] of Object.entries(d)) if (k.startsWith(st + ":")) out[k.slice(st.length + 1)] = v;
+    return out;
+  };
+  const setName = (id = set) => (B.data.info(id) || {}).name || "General Knowledge";
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   /* ---------- Look: theme + team colours ---------- */
@@ -35,8 +43,6 @@
     st.setProperty("--c2", t.c2);
     st.setProperty("--c1ink", B.stage.lum(t.c1) > 0.6 ? "#14101c" : "#ffffff");
     st.setProperty("--c2ink", B.stage.lum(t.c2) > 0.6 ? "#14101c" : "#ffffff");
-    const m = B.stage.sprURL("m_" + t.mascot, B.stage.mascotPal(), 4);
-    $("#brandMascot").src = m; $("#sbMascot").src = m;
     $("#sbTeam").textContent = t.team.toUpperCase();
     document.body.classList.toggle("rm", B.stage.reduced);
   }
@@ -62,13 +68,16 @@
   function renderMenu() {
     const t = team(), st = B.badges.streaks(), done = Object.keys(todays()).length;
     $("#greet").textContent = TEAM ? `Welcome back, ${t.city} ${t.team}!` : "Welcome to Birdi!";
-    $("#greetSub").textContent = `${done} of 5 dailies done today · streak ${st.streak} day${st.streak === 1 ? "" : "s"} · best ${st.longest}`;
+    $("#greetSub").textContent = `${done} of 5 ${setName()} dailies done today · streak ${st.streak} day${st.streak === 1 ? "" : "s"} · best ${st.longest}`;
+    const info = B.data.info(set);
+    $("#subjCat").textContent = info.id === "general" ? "Trivia" : info.category;
+    $("#subjName").textContent = info.name;
     $("#mDaily").setAttribute("aria-pressed", mode === "daily");
     $("#mPractice").setAttribute("aria-pressed", mode === "practice");
-    $("#modeHint").textContent = mode === "daily" ? "Today's prompts are the same for everyone. One game per sport." : "Unlimited games with random prompts. Pick a subject or play them all.";
-    const areas = $("#areas");
-    areas.hidden = mode !== "practice";
-    areas.innerHTML = ["", ...B.data.areas()].map((a) => `<button type="button" class="pill" data-area="${esc(a)}" aria-pressed="${a === area}">${a ? esc(a) : "All subjects"}</button>`).join("");
+    const n = B.data.count(set), seen = B.data.seenCount(set);
+    $("#modeHint").textContent = mode === "daily"
+      ? `Today's ${info.name} prompts are the same for everyone. One game per sport, new ones at midnight.`
+      : `Unlimited games. No repeats until you've seen all ${n} ${info.name} prompts (${seen} seen so far).`;
     const day = todays();
     $("#sportCards").innerHTML = IDS.map((id) => {
       const sp = SPORTS[id], r = day[id], locked = mode === "daily" && r;
@@ -80,17 +89,80 @@
   }
   function goMenu() {
     stopPlayClock();
+    if (!B.data.config) return;
+    if (!TEAM) return renderSetup(false);
+    if (!B.data.loaded(set)) return pickSubject(false);
     applySkin();
     renderMenu();
     show("scrMenu");
   }
+
+  /* ---------- Subject picker: General Knowledge, or School → category → class ---------- */
+  let subCat = null;
+  const dailyTag = (id) => {
+    const n = Object.keys(todays(id)).length;
+    return n ? `${n}/5 today` : "";
+  };
+  function pickSubject(canCancel) {
+    stopPlayClock();
+    $("#subCancel").hidden = !canCancel || !B.data.loaded(set);
+    $("#subMsg").textContent = "";
+    const cfg = B.data.config;
+    $("#gkBlurb").textContent = cfg.general.blurb || "Everyday trivia.";
+    $("#gkStatus").textContent = dailyTag(cfg.general.id) + (set === cfg.general.id ? " · current" : "");
+    $("#catGrid").innerHTML = cfg.categories.map((c) => `<button type="button" class="catbtn px${B.data.info(set) && B.data.info(set).catId === c.id ? " cur" : ""}" data-cat="${esc(c.id)}"><span class="pk-ic" aria-hidden="true">${esc(c.icon || "★")}</span><b>${esc(c.name)}</b><span class="pk-sub">${c.classes.length} class${c.classes.length === 1 ? "" : "es"}</span></button>`).join("");
+    const cur = B.data.info(set);
+    subStep(cur && cur.catId !== cfg.general.id && canCancel ? 3 : 1, cur && cur.catId);
+    show("scrSubject");
+  }
+  function subStep(n, catId) {
+    $("#subStep1").hidden = n !== 1;
+    $("#subStep2").hidden = n !== 2;
+    $("#subStep3").hidden = n !== 3;
+    if (n === 3) {
+      subCat = B.data.categories().find((c) => c.id === catId) || B.data.categories()[0];
+      $("#catName").textContent = subCat.name;
+      $("#classGrid").innerHTML = subCat.classes.map((k) => {
+        const tag = dailyTag(k.id);
+        return `<button type="button" class="classbtn px${k.id === set ? " cur" : ""}" data-set="${esc(k.id)}"><b>${esc(k.name)}</b>${tag || k.id === set ? `<span class="pk-st">${[tag, k.id === set ? "current" : ""].filter(Boolean).join(" · ")}</span>` : ""}</button>`;
+      }).join("");
+    }
+    const first = $(`#subStep${n} button:not(.link)`);
+    if (first && window.matchMedia("(pointer: fine)").matches) first.focus({ preventScroll: true });
+  }
+  async function chooseSet(id) {
+    $("#subMsg").className = "msg";
+    $("#subMsg").textContent = `Loading ${setName(id)}…`;
+    try {
+      await B.data.loadSet(id);
+    } catch (e) {
+      $("#subMsg").className = "msg bad";
+      $("#subMsg").textContent = `Couldn't load ${setName(id)}. Check your connection and try again.`;
+      return;
+    }
+    set = id; S.set("set", id);
+    B.sfx.unlock(); B.sfx.play("whistle");
+    goMenu();
+    toast(`Subject: <b>${esc(setName(id))}</b>`);
+    if (!S.get("seenHelp", false)) openHelp();
+  }
+  $("#scrSubject").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.pick === "general") chooseSet(B.data.config.general.id);
+    else if (b.dataset.pick === "school") subStep(2);
+    else if (b.dataset.cat) subStep(3, b.dataset.cat);
+    else if (b.dataset.set) chooseSet(b.dataset.set);
+    else if (b.dataset.back) subStep(Number(b.dataset.back));
+    else if (b.id === "subCancel") goMenu();
+  });
 
   /* ---------- Team setup ---------- */
   let draft = null;
   function renderSetup(editing) {
     draft = { ...team() };
     $("#setupTitle").textContent = editing ? "Edit your team" : "Build your team";
-    $("#setupLead").textContent = editing ? "Changes show up on the field, scoreboard and end zones right away." : "Pick a name, colors, a mascot and a touchdown celebration. You can change these any time.";
+    $("#setupLead").textContent = editing ? "Changes show up on the field, scoreboard and end zones right away." : "Pick a name, colors and a touchdown celebration. You can change these any time.";
     $("#setupCancel").hidden = !editing;
     $("#fTeam").value = TEAM ? draft.team : "";
     $("#fCity").value = TEAM ? draft.city : "";
@@ -100,7 +172,6 @@
     sw("#fC1", COLORS, "c1", "Main color");
     sw("#fC2", COLORS, "c2", "Trim color");
     sw("#fSkin", B.stage.SKINS, "skin", "Skin tone");
-    $("#fMascot").innerHTML = Object.entries(MASCOTS).map(([k, n]) => `<label class="ch"><input type="radio" name="mascot" value="${k}" ${draft.mascot === k ? "checked" : ""}><span><img data-m="${k}" alt="" width="48" height="48">${n}</span></label>`).join("");
     $("#fCeleb").innerHTML = Object.entries(CELEBS).map(([k, n]) => `<label class="ch"><input type="radio" name="celeb" value="${k}" ${draft.celeb === k ? "checked" : ""}><span>${n}</span></label>`).join("");
     updatePreview();
     show("scrSetup");
@@ -112,7 +183,7 @@
       team: $("#fTeam").value.trim() || "Hawks",
       city: $("#fCity").value.trim() || "Riverside",
       c1: v("c1") || draft.c1, c2: v("c2") || draft.c2,
-      skin: Number(v("skin") ?? draft.skin), mascot: v("mascot") || draft.mascot, celeb: v("celeb") || draft.celeb,
+      skin: Number(v("skin") ?? draft.skin), celeb: v("celeb") || draft.celeb,
     };
   }
   function updatePreview() {
@@ -121,25 +192,25 @@
     $("#pvTeam").style.color = draft.c2;
     $("#pvTeam").textContent = (draft.team || "Hawks").toUpperCase();
     $("#pvPlayer").src = B.stage.sprURL("stand", B.stage.playerPal("me"), 6);
-    $("#pvMascot").src = B.stage.sprURL("m_" + draft.mascot, B.stage.mascotPal(), 6);
-    for (const img of document.querySelectorAll("#fMascot img")) img.src = B.stage.sprURL("m_" + img.dataset.m, B.stage.mascotPal(), 3);
     $("#pvCap").textContent = `${draft.city || "Riverside"} ${draft.team || "Hawks"} · celebrates with a ${CELEBS[draft.celeb].toLowerCase()}`;
   }
 
   /* ---------- Game ---------- */
+  const liveKey = (sp, st = set) => `live3:${st}:${sp}`;
   function startGame(sp, md) {
+    if (!B.data.loaded(set)) return pickSubject(false);
     sport = sp; mode = md;
     S.set("sport", sp); S.set("mode", md);
     if (location.hash !== "#" + sp) history.replaceState(null, "", "#" + sp);
     if (md === "daily") {
       const r = todays()[sp];
       if (r) {
-        if (r.game) return showResults(new B.Game({ sport: sp, mode: "daily", saved: r.game }), [], true);
-        return toast(`You've played today's ${SPORTS[sp].name.toLowerCase()} daily. Next one in ${T.fmtCountdown(T.msToMidnight())}.`);
+        if (r.game) return showResults(new B.Game({ sport: sp, mode: "daily", set, saved: r.game }), [], true);
+        return toast(`You've played today's ${setName()} ${SPORTS[sp].name.toLowerCase()} daily. Next one in ${T.fmtCountdown(T.msToMidnight())}.`);
       }
     }
-    const live = md === "daily" ? S.get("live2:" + sp, null) : null;
-    G = new B.Game({ sport: sp, mode: md, area: md === "practice" ? area : "", saved: live && live.date === T.dateKey() ? live : null });
+    const live = md === "daily" ? S.get(liveKey(sp), null) : null;
+    G = new B.Game({ sport: sp, mode: md, set, saved: live && live.date === T.dateKey() ? live : null });
     G.playClock = opt.playClock;
     t0 = null; busy = false;
     applySkin();
@@ -157,7 +228,7 @@
   const ruleHTML = (r) => esc(r).replace(/^Broad/, '<b class="t-broad">Broad</b>').replace("Medium", '<b class="t-medium">Medium</b>').replace("Niche", '<b class="t-niche">Niche</b>');
   function renderPrompt() {
     const p = G.prompt;
-    $("#pSubject").textContent = `${p.area} · ${p.subject}`;
+    $("#pSubject").textContent = p.set === "general" ? `Trivia · ${p.subject}` : `${p.subject}${p.topic ? " · " + p.topic : ""}`;
     $("#pNum").textContent = `Play ${G.plays.length + 1}`;
     $("#pText").textContent = p.prompt;
     $("#pRule").innerHTML = ruleHTML(G.sp.rule);
@@ -175,6 +246,7 @@
   function msg(html, cls = "") { const m = $("#msg"); m.className = "msg " + cls; m.innerHTML = html; }
   function setInput(on) {
     $("#ans").disabled = !on;
+    if (!on) closeSug();
     $("#snapBtn").disabled = !on;
     $("#audibleBtn").disabled = !on || (G && G.audible);
     if (on && window.matchMedia("(pointer: fine)").matches) $("#ans").focus({ preventScroll: true });
@@ -188,40 +260,101 @@
   // Game clock: starts on the first keystroke of the game.
   const clockNow = () => (G ? G.elapsed + (t0 ? (Date.now() - t0) / 1000 : 0) : 0);
   function syncClock() { if (G && t0) { G.elapsed = clockNow(); t0 = Date.now(); } }
-  setInterval(() => { if (G && current === "scrGame") $("#gameClock").textContent = T.fmtTime(clockNow()); }, 250);
+  setInterval(() => {
+    if (!G || current !== "scrGame") return;
+    const t = T.fmtTime(clockNow());
+    $("#gameClock").textContent = t;
+    if (!opt.playClock) $("#playClock").textContent = t;
+  }, 250);
 
-  // Optional 20-second play clock. Running out counts as a miss.
+  // Big play clock under the scoreboard: a 20-second countdown with a draining bar that goes
+  // green → yellow → red and pulses in the last 5 seconds. Running out counts as a miss.
+  // With the play clock turned off, the same spot shows the game time instead.
+  function paintClock() {
+    const el = $("#pTimer"), fill = $("#ptFill");
+    const level = pcLeft <= 5 ? "low" : pcLeft <= 10 ? "mid" : "ok";
+    el.dataset.level = level;
+    $("#playClock").textContent = Math.max(0, pcLeft);
+    el.setAttribute("aria-label", `Play clock: ${Math.max(0, pcLeft)} seconds left`);
+    fill.style.transform = `scaleX(${Math.max(0, pcLeft) / PC_SECS})`;
+  }
   function resetPlayClock() {
     clearInterval(pcTimer);
-    const cell = $("#playClockCell");
-    cell.hidden = !opt.playClock;
-    cell.classList.remove("low");
-    if (!opt.playClock || !G || G.over) return;
-    pcLeft = 20;
-    $("#playClock").textContent = pcLeft;
+    const el = $("#pTimer"), fill = $("#ptFill");
+    el.classList.toggle("off", !opt.playClock);
+    $("#ptLbl").textContent = opt.playClock ? "Play clock" : "Game time";
+    if (!opt.playClock) { el.dataset.level = "ok"; $("#playClock").textContent = T.fmtTime(clockNow()); return; }
+    if (!G || G.over) return;
+    pcLeft = PC_SECS;
+    fill.style.transition = "none";
+    paintClock();
+    void fill.offsetWidth;
+    fill.style.transition = "";
     pcTimer = setInterval(() => {
       if (busy || document.hidden || !$("#settings").hidden || !$("#help").hidden || current !== "scrGame") return;
       pcLeft--;
-      $("#playClock").textContent = Math.max(0, pcLeft);
-      if (pcLeft <= 5 && pcLeft > 0) { B.sfx.play(pcLeft <= 2 ? "tock" : "tick"); cell.classList.add("low"); }
+      paintClock();
+      if (pcLeft <= 5 && pcLeft > 0) B.sfx.play(pcLeft <= 2 ? "tock" : "tick");
       if (pcLeft <= 0) { clearInterval(pcTimer); B.sfx.play("buzzer"); doPlay(null, $("#ans").value.trim() || "(no answer)", "clock"); }
     }, 1000);
   }
   function stopPlayClock() { clearInterval(pcTimer); }
 
-  // Live "Did you mean…?" chip while typing.
-  function liveCheck() {
-    if (!G || G.over) return;
-    const raw = $("#ans").value.trim();
-    if (raw.length < 3) return hideChip();
-    const m = B.data.match(G.prompt, raw);
-    if (m.kind === "suggest" || m.kind === "auto") {
-      showChip(m.a);
-      if (chipShownFor !== m.a.name) { wiggle(); chipShownFor = m.a.name; }
-    } else hideChip();
+  // Suggestion list while typing (after 2 letters). B.data.suggest mixes this prompt's answers
+  // with related terms from the same subject, so it never gives away what counts or how rare it is.
+  function updateSug() {
+    if (!opt.suggest || !G || G.over || busy) return closeSug();
+    const raw = $("#ans").value;
+    sug = B.data.suggest(G.prompt, raw, 6);
+    sugActive = -1;
+    if (!sug.length) return closeSug();
+    const q = raw.trim().toLowerCase();
+    const mark = (name) => {
+      const i = name.toLowerCase().indexOf(q);
+      if (!q || i < 0 || (i > 0 && /\w/.test(name[i - 1]))) return esc(name);
+      return `${esc(name.slice(0, i))}<b>${esc(name.slice(i, i + q.length))}</b>${esc(name.slice(i + q.length))}`;
+    };
+    $("#sugList").innerHTML = sug.map((n, i) => `<li role="option" id="sug${i}" data-i="${i}" aria-selected="false">${mark(n)}</li>`).join("");
+    const l = $("#sugList");
+    l.classList.remove("up");
+    l.hidden = false;
+    // Open upward when there isn't room below (input near the bottom, or the phone keyboard is up).
+    const vv = window.visualViewport, r = $("#ans").getBoundingClientRect();
+    const viewBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    const viewTop = Math.max(vv ? vv.offsetTop : 0, $(".board").getBoundingClientRect().bottom);
+    const below = viewBottom - r.bottom, above = r.top - viewTop;
+    if (below < l.offsetHeight + 8 && above > below) l.classList.add("up");
+    $("#ans").setAttribute("aria-expanded", "true");
+    $("#ans").removeAttribute("aria-activedescendant");
   }
+  function closeSug() {
+    clearTimeout(sugT);
+    sug = []; sugActive = -1;
+    const l = $("#sugList");
+    if (!l.hidden) { l.hidden = true; l.innerHTML = ""; }
+    $("#ans").setAttribute("aria-expanded", "false");
+    $("#ans").removeAttribute("aria-activedescendant");
+  }
+  function moveSug(d) {
+    if (!sug.length) return;
+    // cycles through -1 (back in the text box), 0 … n-1
+    const n = sug.length + 1;
+    sugActive = ((sugActive + 1 + d + n) % n) - 1;
+    for (const li of $("#sugList").children) li.setAttribute("aria-selected", String(Number(li.dataset.i) === sugActive));
+    if (sugActive >= 0) { $("#ans").setAttribute("aria-activedescendant", "sug" + sugActive); $("#sug" + sugActive).scrollIntoView({ block: "nearest" }); }
+    else $("#ans").removeAttribute("aria-activedescendant");
+  }
+  function pickSug(i) {
+    const name = sug[i];
+    if (name == null) return;
+    $("#ans").value = name;
+    closeSug(); hideChip();
+    B.sfx.play("click");
+    $("#ans").focus({ preventScroll: true });
+  }
+
   function showChip(a) { chip = a; const c = $("#sugChip"); c.textContent = `Did you mean ${a.name}?`; c.hidden = false; }
-  function hideChip() { chip = null; chipShownFor = ""; $("#sugChip").hidden = true; }
+  function hideChip() { chip = null; $("#sugChip").hidden = true; }
   function acceptChip(andPlay) {
     if (!chip) return;
     const a = chip;
@@ -268,7 +401,7 @@
     await B.stage.play(prev, G.s, a ? a.tier : null, r);
     renderBoard();
     if (G.over) return finishGame();
-    if (G.mode === "daily") S.set("live2:" + G.sport, G.snapshot());
+    if (G.mode === "daily") S.set(liveKey(G.sport, G.set), G.snapshot());
     renderPrompt();
     busy = false;
     setInput(true);
@@ -280,9 +413,9 @@
     g.result.time = Math.round(g.elapsed);
     if (g.mode === "daily") {
       const days = S.get("days", {}), k = g.date;
-      days[k] = { ...(days[k] || {}), [g.sport]: { score: g.result.score, unit: g.result.unit, win: g.result.win, title: g.result.title, time: g.result.time, game: g.snapshot() } };
+      days[k] = { ...(days[k] || {}), [`${g.set}:${g.sport}`]: { score: g.result.score, unit: g.result.unit, win: g.result.win, title: g.result.title, time: g.result.time, game: g.snapshot() } };
       S.set("days", days);
-      S.del("live2:" + g.sport);
+      S.del(liveKey(g.sport, g.set));
     }
     const fresh = B.badges.record(g);
     if (g.result.win) $("#board").classList.add("flash");
@@ -308,7 +441,7 @@
   }
   function showResults(g, fresh, revisit = false) {
     const r = g.result, sp = g.sp, t = team();
-    $("#rEyebrow").textContent = `${t.city} ${t.team} · ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}`;
+    $("#rEyebrow").textContent = `${t.city} ${t.team} · ${setName(g.set)} · ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}`;
     $("#rTitle").textContent = r.title;
     $("#rSub").textContent = r.sub;
     $("#rScore").textContent = r.score;
@@ -317,6 +450,23 @@
     $("#rHead").classList.toggle("win", !!r.win);
     $("#rStats").innerHTML = r.stats.map(([l, v]) => `<div><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
     $("#rChart").innerHTML = chartHTML(g);
+    $("#rChartTitle").textContent = sp.chart === "field" ? "Drive chart" : "Play log";
+    const fc = B.field.compare(g, t);
+    $("#fCard").hidden = !fc;
+    if (fc) {
+      $("#fCard").style.setProperty("--rk", fc.rank.col);
+      $("#fcRank").textContent = fc.rank.name;
+      const pctEl = $("#fcPct");
+      if (B.stage.reduced) pctEl.textContent = `${fc.pct}%`;
+      else {
+        const t0c = performance.now(), dur = 900;
+        const step = (now) => { const k = Math.min(1, (now - t0c) / dur); pctEl.textContent = `${Math.round(fc.pct * (1 - Math.pow(1 - k, 3)))}%`; if (k < 1) requestAnimationFrame(step); };
+        pctEl.textContent = "0%"; requestAnimationFrame(step);
+      }
+      $("#fcChart").innerHTML = fc.html;
+      $("#fcSub").textContent = `You: ${fc.you} · Most common: ${fc.common}`;
+      $("#fcNote").textContent = fc.note;
+    }
     const d = g.deepestCut();
     $("#rDeep").innerHTML = d
       ? `<p class="deep"><b class="t-${d.tier}">${esc(d.name)}</b></p><p class="muted">${B.TIER[d.tier]} answer to “${esc(d.prompt)}” (${esc(d.subject)})</p>`
@@ -328,9 +478,9 @@
       const miss = g.missedNiche(p);
       return `<li><p class="q">${esc(p.prompt)} <span class="chip">${esc(p.subject)}</span></p><p>You played <b class="t-${p.tier}">${esc(p.name || "no answer")}</b> <span class="muted">(${p.tier === "inc" ? "miss" : B.TIER[p.tier].toLowerCase()})</span></p>${miss.length ? `<p class="mn">Niche answers: <b>${miss.map(esc).join(" · ")}</b></p>` : ""}</li>`;
     }).join("");
-    $("#shareBtn").dataset.text = `Birdi ${sp.emoji} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}`;
+    $("#shareBtn").dataset.text = `Birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${fc ? `\nBetter than ${fc.pct}% of players` : ""}`;
     $("#shareBtn").textContent = "Share result";
-    const next = IDS.find((id) => !todays()[id]);
+    const next = IDS.find((id) => !todays(g.set)[id]);
     const again = $("#againBtn");
     if (g.mode === "daily") { again.textContent = next ? `Next: ${SPORTS[next].name}` : "Practice mode"; again.dataset.go = next ? `daily:${next}` : `practice:${g.sport}`; }
     else { again.textContent = "Play again"; again.dataset.go = `practice:${g.sport}`; }
@@ -347,15 +497,17 @@
     const t = team(), s = B.badges.getStats(), st = B.badges.streaks();
     const total = s.ans.broad + s.ans.medium + s.ans.niche + s.ans.inc;
     const got = Object.keys(B.badges.unlocked()).length;
-    $("#prMascot").src = B.stage.sprURL("m_" + t.mascot, B.stage.mascotPal(), 6);
+    B.stage.setTeam(t);
+    $("#prPlayer").src = B.stage.sprURL("stand", B.stage.playerPal("me"), 6);
     $("#prCity").textContent = t.city;
     $("#prTitle").textContent = t.team;
     $("#prC1").style.background = t.c1; $("#prC2").style.background = t.c2;
-    $("#prCeleb").textContent = `${MASCOTS[t.mascot]} mascot · ${CELEBS[t.celeb]} celebration`;
+    $("#prCeleb").textContent = `${CELEBS[t.celeb] || "Spike"} celebration`;
     const rows = [
       ["Games played", s.games], ["Wins", s.wins], ["Touchdowns", s.tds],
       ["Niche-answer rate", total ? `${Math.round((s.ans.niche / total) * 100)}%` : "—"],
       ["Best subject", B.badges.bestSubject(s) || "Play more to find out"],
+      ["Current subject", setName()],
       ["Current streak", `${st.streak} day${st.streak === 1 ? "" : "s"}`], ["Longest streak", `${st.longest} day${st.longest === 1 ? "" : "s"}`],
       ["Trophies", `${got} of ${B.badges.list.length}`],
     ];
@@ -394,7 +546,7 @@
   $("#menuBtn").addEventListener("click", goMenu);
   $("#quitBtn").addEventListener("click", () => {
     if (busy) return;
-    if (G && G.mode === "daily" && !G.over) { syncClock(); S.set("live2:" + G.sport, G.snapshot()); toast("Daily saved. Pick it up any time today."); }
+    if (G && G.mode === "daily" && !G.over) { syncClock(); S.set(liveKey(G.sport, G.set), G.snapshot()); toast("Daily saved. Pick it up any time today."); }
     goMenu();
   });
   for (const id of ["#profileBtn", "#profileBtn2"]) $(id).addEventListener("click", () => { if (!busy) renderProfile(); });
@@ -406,7 +558,7 @@
   $("#helpClose").addEventListener("click", () => { closeOverlay("#help"); S.set("seenHelp", true); });
   $("#mDaily").addEventListener("click", () => { mode = "daily"; S.set("mode", mode); renderMenu(); });
   $("#mPractice").addEventListener("click", () => { mode = "practice"; S.set("mode", mode); renderMenu(); });
-  $("#areas").addEventListener("click", (e) => { const b = e.target.closest("[data-area]"); if (!b) return; area = b.dataset.area; S.set("area", area); renderMenu(); });
+  $("#changeSubj").addEventListener("click", () => pickSubject(true));
   $("#sportCards").addEventListener("click", (e) => { const b = e.target.closest("[data-sport]"); if (!b) return; B.sfx.unlock(); B.sfx.play("click"); startGame(b.dataset.sport, mode); });
   $("#againBtn").addEventListener("click", (e) => { const [m, sp] = (e.currentTarget.dataset.go || "practice:football").split(":"); mode = m; startGame(sp, m); });
   $("#shareBtn").addEventListener("click", async (e) => {
@@ -424,8 +576,10 @@
     S.set("team", TEAM);
     applySkin();
     B.sfx.unlock(); B.sfx.play("badge");
-    goMenu();
-    if (first) { toast(`Welcome to the league, ${esc(TEAM.city)} ${esc(TEAM.team)}!`, "gold"); if (!S.get("seenHelp", false)) openHelp(); }
+    if (first || !B.data.loaded(set)) {
+      if (first) toast(`Welcome to the league, ${esc(TEAM.city)} ${esc(TEAM.team)}!`, "gold");
+      pickSubject(false);
+    } else goMenu();
   });
   $("#setupCancel").addEventListener("click", goMenu);
 
@@ -433,20 +587,34 @@
   const ans = $("#ans");
   ans.addEventListener("input", () => {
     if (G && !G.over && !t0) t0 = Date.now();
-    clearTimeout(liveT);
-    liveT = setTimeout(liveCheck, 220);
+    if (chip) hideChip();
+    clearTimeout(sugT);
+    sugT = setTimeout(updateSug, 60);
   });
   ans.addEventListener("keydown", (e) => {
-    if (e.key === "Tab" && chip) { e.preventDefault(); acceptChip(false); }
-    else if (e.key === "Enter") { e.preventDefault(); if (chip) acceptChip(true); else snap(); }
+    const open = !$("#sugList").hidden;
+    if (open && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); moveSug(e.key === "ArrowDown" ? 1 : -1); }
+    else if (open && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeSug(); }
+    else if (e.key === "Tab" && chip) { e.preventDefault(); acceptChip(false); }
+    else if (e.key === "Enter") {
+      e.preventDefault();
+      if (open && sugActive >= 0) pickSug(sugActive);
+      else if (chip) acceptChip(true);
+      else { closeSug(); snap(); }
+    }
   });
+  ans.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== ans) closeSug(); }, 120));
+  ans.addEventListener("focus", () => { if (ans.value.trim().length >= 2) updateSug(); });
+  // pointerdown + preventDefault keeps the input focused, so the phone keyboard stays open.
+  $("#sugList").addEventListener("pointerdown", (e) => { const li = e.target.closest("li[data-i]"); if (!li) return; e.preventDefault(); pickSug(Number(li.dataset.i)); });
+  $("#sugList").addEventListener("click", (e) => { const li = e.target.closest("li[data-i]"); if (li && e.detail === 0) pickSug(Number(li.dataset.i)); });
   $("#playForm").addEventListener("submit", (e) => { e.preventDefault(); snap(); });
   $("#sugChip").addEventListener("click", () => acceptChip(false));
   $("#audibleBtn").addEventListener("click", () => {
     if (busy || !G || !G.useAudible()) return;
     B.sfx.play("whistle");
     B.stage.banner("AUDIBLE!", "#7fe0ff", 1000);
-    renderPrompt(); hideChip();
+    renderPrompt(); hideChip(); closeSug();
     msg("Audible! New prompt, same down.", "warn");
     resetPlayClock();
     setInput(true);
@@ -487,6 +655,7 @@
     $("#themeSel").value = B.themes.pref;
     $("#optClock").checked = opt.playClock;
     $("#optMotion").checked = opt.reduce;
+    $("#optSuggest").checked = opt.suggest;
     soundUI();
     openOverlay("#settings");
   });
@@ -502,7 +671,9 @@
   $("#optClock").addEventListener("change", (e) => {
     opt.playClock = e.target.checked; S.set("playClock", opt.playClock);
     if (G && current === "scrGame" && !busy && !G.over) { G.playClock = G.playClock || opt.playClock; resetPlayClock(); }
+    else if (!opt.playClock) resetPlayClock();
   });
+  $("#optSuggest").addEventListener("change", (e) => { opt.suggest = e.target.checked; S.set("suggest", opt.suggest); if (!opt.suggest) closeSug(); });
   $("#optMotion").addEventListener("change", (e) => { opt.reduce = e.target.checked; S.set("reduceMotion", opt.reduce); B.stage.setReducedMotion(opt.reduce); applySkin(); });
   $("#muteBtn").addEventListener("click", () => { B.sfx.muted = !B.sfx.muted; soundUI(); if (!B.sfx.muted) { B.sfx.unlock(); B.sfx.play("broad"); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") for (const id of ["#settings", "#help"]) if (!$(id).hidden) closeOverlay(id); });
@@ -520,9 +691,11 @@
   if (opt.reduce) B.stage.setReducedMotion(true);
   $("#trophyIc").src = trophyURL("gold");
   applySkin(); soundUI();
-  B.data.load().then(() => {
-    if (!TEAM) renderSetup(false);
-    else goMenu();
+  B.data.loadConfig().then(async () => {
+    if (!B.data.info(set)) set = "";
+    if (!TEAM) return renderSetup(false);
+    if (!set) return pickSubject(false);
+    try { await B.data.loadSet(set); goMenu(); } catch (e) { pickSubject(false); }
   }).catch(() => {
     show("scrMenu");
     $("#greet").textContent = "Couldn't load the questions.";

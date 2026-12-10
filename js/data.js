@@ -1,14 +1,19 @@
 /* Birdi · data.js
-   Loads the question bank, matches typed answers (typos, aliases), and builds prompt decks:
-   a seeded deck per day for Daily, and a no-repeat random draw for Practice. */
+   Loads the subject list (data/subjects.json) and each question set (data/questions/<id>.json)
+   on demand, matches typed answers (typos, aliases), suggests answers while typing, and builds
+   prompt decks: a seeded deck per set per day for Daily, and a no-repeat draw for Practice. */
 window.B = window.B || {};
 {
-  let PROMPTS = [], BY_ID = {};
+  let CONFIG = null;
+  const INFO = {};   // set id -> { id, name, category, catId, file }
+  const SETS = {};   // set id -> { prompts, pool }
+  const BY_ID = {};  // prompt id -> prepared prompt
+  const LOADING = {};
 
   /* ---------- Normalising and fuzzy matching ---------- */
   function norm(s) {
     return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
-      .replace(/&/g, " and ").replace(/['’`.]/g, "").replace(/[^a-z0-9]+/g, " ").trim()
+      .replace(/&/g, " and ").replace(/\+/g, " plus ").replace(/#/g, " sharp ").replace(/['’`.]/g, "").replace(/[^a-z0-9]+/g, " ").trim()
       .replace(/^(the|a|an) /, "").replace(/^river /, "").replace(/ river$/, "").trim();
   }
   // Damerau–Levenshtein distance (insert, delete, replace, swap). Stops early past `max`.
@@ -28,6 +33,7 @@ window.B = window.B || {};
     }
     return prev[b.length];
   }
+  const slug = (s) => norm(s).replace(/^name (a|an|one|any) /, "").split(" ").slice(0, 7).join("-");
   function prepare(p) {
     const answers = p.answers.map((a, i) => ({ ...a, i }));
     const keys = new Map();
@@ -54,6 +60,56 @@ window.B = window.B || {};
     return { kind: "none" };
   }
 
+  /* ---------- Autocomplete ----------
+     Suggestions come from this prompt's accepted answers AND from the rest of the set's
+     vocabulary (other prompts' answers plus "decoys"), mixed and sorted only by how well
+     they match the typing. So the list never reveals which answers count or how rare they are. */
+  function scoreKey(key, k) {
+    if (key.startsWith(k)) return 0;
+    if (key.includes(" " + k)) return 1;
+    if (k.length < 4) return 99;
+    const max = k.length >= 7 ? 2 : 1;
+    let best = 99;
+    const starts = [0];
+    for (let i = 1; i < key.length; i++) if (key[i - 1] === " ") starts.push(i);
+    for (const i of starts) {
+      const d = lev(k, key.slice(i, i + k.length), max);
+      if (d <= max) best = Math.min(best, 2 + d);
+    }
+    return best;
+  }
+  function suggest(p, raw, n = 6) {
+    const k = norm(raw);
+    if (!p || k.length < 2) return [];
+    const own = [], seen = new Set();
+    for (const a of p.answers) {
+      let sc = 99;
+      for (const s of [a.name, ...(a.aliases || [])]) sc = Math.min(sc, scoreKey(norm(s), k));
+      seen.add(norm(a.name));
+      if (sc < 99) own.push({ name: a.name, sc });
+    }
+    const other = [];
+    const pool = (SETS[p.set] && SETS[p.set].pool) || [];
+    for (const [key, name] of pool) {
+      if (seen.has(key)) continue;
+      const sc = scoreKey(key, k);
+      if (sc < 99) other.push({ name, sc });
+    }
+    for (const d of p.decoys || []) {
+      const key = norm(d);
+      if (seen.has(key) || pool.some(([pk]) => pk === key)) continue;
+      const sc = scoreKey(key, k);
+      if (sc < 99) other.push({ name: d, sc });
+    }
+    const byFit = (a, b) => a.sc - b.sc || a.name.length - b.name.length || a.name.localeCompare(b.name);
+    own.sort(byFit); other.sort(byFit);
+    // Up to 4 from the accepted answers, the rest from related terms (more of either if the other runs short).
+    let o = Math.min(own.length, 4), x = Math.min(other.length, n - o);
+    o = Math.min(own.length, n - x);
+    const pick = [...own.slice(0, o), ...other.slice(0, x)];
+    return pick.sort((a, b) => a.sc - b.sc || a.name.localeCompare(b.name)).map((s) => s.name);
+  }
+
   /* ---------- Decks ---------- */
   function hash(str) {
     let h = 2166136261;
@@ -73,42 +129,78 @@ window.B = window.B || {};
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
-  // Same order for everyone on the same date. Each play in the game takes the next card.
-  function dailyDeck(sport, date) {
-    const ids = PROMPTS.map((p) => p.id).sort();
-    return shuffled(ids, rng(hash(`birdi|${date}|${sport}`)));
+  const promptsOf = (set) => (SETS[set] ? SETS[set].prompts : []);
+  // Same order for everyone on the same date, per set and sport. Each play takes the next card.
+  function dailyDeck(set, sport, date) {
+    const ids = promptsOf(set).map((p) => p.id).sort();
+    return shuffled(ids, rng(hash(`birdi|${date}|${set}|${sport}`)));
   }
-  // Practice: random, never repeats a prompt already used in this game,
-  // and skips the last 20 prompts this player has seen (stored in the browser).
-  const RECENT = 20;
-  function practiceNext(usedInGame, area) {
-    const recent = B.store.get("recent", []);
-    let pool = PROMPTS.filter((p) => (!area || p.area === area) && !usedInGame.includes(p.id));
-    const fresh = pool.filter((p) => !recent.includes(p.id));
-    if (fresh.length) pool = fresh;
-    if (!pool.length) pool = PROMPTS.filter((p) => !usedInGame.includes(p.id));
-    if (!pool.length) pool = PROMPTS;
-    return pool[Math.floor(Math.random() * pool.length)].id;
+  // Practice: random, never repeats a prompt in this game, and never repeats a prompt in this
+  // set until the player has seen every prompt in it (progress is stored in the browser).
+  function practiceNext(set, usedInGame) {
+    const all = promptsOf(set);
+    let seen = B.store.get("seen:" + set, []);
+    let pool = all.filter((p) => !usedInGame.includes(p.id) && !seen.includes(p.id));
+    if (!pool.length) {
+      seen = [];
+      B.store.set("seen:" + set, seen);
+      pool = all.filter((p) => !usedInGame.includes(p.id));
+    }
+    if (!pool.length) pool = all;
+    const id = pool[Math.floor(Math.random() * pool.length)].id;
+    seen.push(id);
+    B.store.set("seen:" + set, seen);
+    return id;
   }
-  function markSeen(id) {
-    const recent = B.store.get("recent", []).filter((x) => x !== id);
-    recent.push(id);
-    B.store.set("recent", recent.slice(-RECENT));
-  }
+  const seenCount = (set) => {
+    const ids = new Set(promptsOf(set).map((p) => p.id));
+    return B.store.get("seen:" + set, []).filter((id) => ids.has(id)).length;
+  };
 
-  async function load() {
-    const r = await fetch("data/prompts.json");
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const j = await r.json();
-    PROMPTS = j.prompts.map(prepare);
-    BY_ID = Object.fromEntries(PROMPTS.map((p) => [p.id, p]));
-    return PROMPTS;
+  /* ---------- Loading ---------- */
+  async function getJSON(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error("HTTP " + r.status + " " + url);
+    return r.json();
+  }
+  async function loadConfig() {
+    CONFIG = await getJSON("data/subjects.json");
+    const g = CONFIG.general;
+    INFO[g.id] = { id: g.id, name: g.name, category: g.name, catId: g.id, blurb: g.blurb, file: g.file || `data/questions/${g.id}.json` };
+    for (const c of CONFIG.categories) for (const k of c.classes) {
+      INFO[k.id] = { id: k.id, name: k.name, category: c.name, catId: c.id, file: k.file || `data/questions/${k.id}.json` };
+    }
+    return CONFIG;
+  }
+  function loadSet(id) {
+    if (SETS[id]) return Promise.resolve(SETS[id]);
+    if (LOADING[id]) return LOADING[id];
+    const info = INFO[id];
+    if (!info) return Promise.reject(new Error("Unknown set " + id));
+    return (LOADING[id] = getJSON(info.file).then((j) => {
+      const prompts = j.questions.map((q) => prepare({
+        ...q, id: q.id || `${id}:${slug(q.prompt)}`, set: id, area: info.category,
+        subject: id === CONFIG.general.id ? (q.topic || info.name) : info.name, topic: q.topic || "",
+      }));
+      const pool = new Map();
+      for (const p of prompts) {
+        for (const a of p.answers) { const k = norm(a.name); if (k && !pool.has(k)) pool.set(k, a.name); }
+        for (const d of p.decoys || []) { const k = norm(d); if (k && !pool.has(k)) pool.set(k, d); }
+      }
+      for (const d of j.decoys || []) { const k = norm(d); if (k && !pool.has(k)) pool.set(k, d); }
+      for (const p of prompts) BY_ID[p.id] = p;
+      SETS[id] = { prompts, pool: [...pool] };
+      return SETS[id];
+    }).finally(() => { delete LOADING[id]; }));
   }
 
   B.data = {
-    load, norm, lev, match, dailyDeck, practiceNext, markSeen, rng, hash,
-    get prompts() { return PROMPTS; },
+    loadConfig, loadSet, norm, lev, match, suggest, dailyDeck, practiceNext, seenCount, rng, hash,
+    get config() { return CONFIG; },
+    info: (id) => INFO[id],
+    loaded: (id) => !!SETS[id],
+    count: (id) => promptsOf(id).length,
     get: (id) => BY_ID[id],
-    areas: () => [...new Set(PROMPTS.map((p) => p.area))],
+    categories: () => (CONFIG ? CONFIG.categories : []),
   };
 }

@@ -1,0 +1,6573 @@
+{
+ "id": "chemistry",
+ "questions": [
+  {
+   "prompt": "Name an element of the periodic table.",
+   "topic": "Atomic Structure",
+   "answers": [
+    {
+     "name": "Hydrogen",
+     "tier": "broad",
+     "aliases": [
+      "H"
+     ]
+    },
+    {
+     "name": "Helium",
+     "tier": "broad",
+     "aliases": [
+      "He"
+     ]
+    },
+    {
+     "name": "Carbon",
+     "tier": "broad",
+     "aliases": [
+      "C"
+     ]
+    },
+    {
+     "name": "Nitrogen",
+     "tier": "broad",
+     "aliases": [
+      "N"
+     ]
+    },
+    {
+     "name": "Oxygen",
+     "tier": "broad",
+     "aliases": [
+      "O"
+     ]
+    },
+    {
+     "name": "Sodium",
+     "tier": "broad",
+     "aliases": [
+      "Na"
+     ]
+    },
+    {
+     "name": "Aluminum",
+     "tier": "broad",
+     "aliases": [
+      "Al",
+      "Aluminium"
+     ]
+    },
+    {
+     "name": "Silicon",
+     "tier": "broad",
+     "aliases": [
+      "Si"
+     ]
+    },
+    {
+     "name": "Chlorine",
+     "tier": "broad",
+     "aliases": [
+      "Cl"
+     ]
+    },
+    {
+     "name": "Potassium",
+     "tier": "broad",
+     "aliases": [
+      "K"
+     ]
+    },
+    {
+     "name": "Calcium",
+     "tier": "broad",
+     "aliases": [
+      "Ca"
+     ]
+    },
+    {
+     "name": "Iron",
+     "tier": "broad",
+     "aliases": [
+      "Fe"
+     ]
+    },
+    {
+     "name": "Copper",
+     "tier": "broad",
+     "aliases": [
+      "Cu"
+     ]
+    },
+    {
+     "name": "Zinc",
+     "tier": "broad",
+     "aliases": [
+      "Zn"
+     ]
+    },
+    {
+     "name": "Silver",
+     "tier": "broad",
+     "aliases": [
+      "Ag"
+     ]
+    },
+    {
+     "name": "Gold",
+     "tier": "broad",
+     "aliases": [
+      "Au"
+     ]
+    },
+    {
+     "name": "Mercury",
+     "tier": "broad",
+     "aliases": [
+      "Hg"
+     ]
+    },
+    {
+     "name": "Lead",
+     "tier": "broad",
+     "aliases": [
+      "Pb"
+     ]
+    },
+    {
+     "name": "Neon",
+     "tier": "broad",
+     "aliases": [
+      "Ne"
+     ]
+    },
+    {
+     "name": "Uranium",
+     "tier": "broad",
+     "aliases": [
+      "U"
+     ]
+    },
+    {
+     "name": "Tin",
+     "tier": "broad",
+     "aliases": [
+      "Sn"
+     ]
+    },
+    {
+     "name": "Sulfur",
+     "tier": "broad",
+     "aliases": [
+      "S",
+      "Sulphur"
+     ]
+    },
+    {
+     "name": "Phosphorus",
+     "tier": "broad",
+     "aliases": [
+      "P"
+     ]
+    },
+    {
+     "name": "Nickel",
+     "tier": "broad",
+     "aliases": [
+      "Ni"
+     ]
+    },
+    {
+     "name": "Magnesium",
+     "tier": "broad",
+     "aliases": [
+      "Mg"
+     ]
+    },
+    {
+     "name": "Lithium",
+     "tier": "broad",
+     "aliases": [
+      "Li"
+     ]
+    },
+    {
+     "name": "Iodine",
+     "tier": "broad",
+     "aliases": [
+      "I"
+     ]
+    },
+    {
+     "name": "Platinum",
+     "tier": "broad",
+     "aliases": [
+      "Pt"
+     ]
+    },
+    {
+     "name": "Titanium",
+     "tier": "broad",
+     "aliases": [
+      "Ti"
+     ]
+    },
+    {
+     "name": "Fluorine",
+     "tier": "broad",
+     "aliases": [
+      "F"
+     ]
+    },
+    {
+     "name": "Beryllium",
+     "tier": "medium",
+     "aliases": [
+      "Be"
+     ]
+    },
+    {
+     "name": "Boron",
+     "tier": "medium",
+     "aliases": [
+      "B"
+     ]
+    },
+    {
+     "name": "Argon",
+     "tier": "medium",
+     "aliases": [
+      "Ar"
+     ]
+    },
+    {
+     "name": "Chromium",
+     "tier": "medium",
+     "aliases": [
+      "Cr"
+     ]
+    },
+    {
+     "name": "Manganese",
+     "tier": "medium",
+     "aliases": [
+      "Mn"
+     ]
+    },
+    {
+     "name": "Cobalt",
+     "tier": "medium",
+     "aliases": [
+      "Co"
+     ]
+    },
+    {
+     "name": "Arsenic",
+     "tier": "medium",
+     "aliases": [
+      "As"
+     ]
+    },
+    {
+     "name": "Bromine",
+     "tier": "medium",
+     "aliases": [
+      "Br"
+     ]
+    },
+    {
+     "name": "Krypton",
+     "tier": "medium",
+     "aliases": [
+      "Kr"
+     ]
+    },
+    {
+     "name": "Strontium",
+     "tier": "medium",
+     "aliases": [
+      "Sr"
+     ]
+    },
+    {
+     "name": "Tungsten",
+     "tier": "medium",
+     "aliases": [
+      "W"
+     ]
+    },
+    {
+     "name": "Xenon",
+     "tier": "medium",
+     "aliases": [
+      "Xe"
+     ]
+    },
+    {
+     "name": "Radon",
+     "tier": "medium",
+     "aliases": [
+      "Rn"
+     ]
+    },
+    {
+     "name": "Radium",
+     "tier": "medium",
+     "aliases": [
+      "Ra"
+     ]
+    },
+    {
+     "name": "Plutonium",
+     "tier": "medium",
+     "aliases": [
+      "Pu"
+     ]
+    },
+    {
+     "name": "Cesium",
+     "tier": "medium",
+     "aliases": [
+      "Cs",
+      "Caesium"
+     ]
+    },
+    {
+     "name": "Barium",
+     "tier": "medium",
+     "aliases": [
+      "Ba"
+     ]
+    },
+    {
+     "name": "Bismuth",
+     "tier": "medium",
+     "aliases": [
+      "Bi"
+     ]
+    },
+    {
+     "name": "Vanadium",
+     "tier": "medium",
+     "aliases": [
+      "V"
+     ]
+    },
+    {
+     "name": "Gallium",
+     "tier": "medium",
+     "aliases": [
+      "Ga"
+     ]
+    },
+    {
+     "name": "Germanium",
+     "tier": "medium",
+     "aliases": [
+      "Ge"
+     ]
+    },
+    {
+     "name": "Selenium",
+     "tier": "medium",
+     "aliases": [
+      "Se"
+     ]
+    },
+    {
+     "name": "Zirconium",
+     "tier": "medium",
+     "aliases": [
+      "Zr"
+     ]
+    },
+    {
+     "name": "Palladium",
+     "tier": "medium",
+     "aliases": [
+      "Pd"
+     ]
+    },
+    {
+     "name": "Cadmium",
+     "tier": "medium",
+     "aliases": [
+      "Cd"
+     ]
+    },
+    {
+     "name": "Antimony",
+     "tier": "medium",
+     "aliases": [
+      "Sb"
+     ]
+    },
+    {
+     "name": "Polonium",
+     "tier": "medium",
+     "aliases": [
+      "Po"
+     ]
+    },
+    {
+     "name": "Rubidium",
+     "tier": "medium",
+     "aliases": [
+      "Rb"
+     ]
+    },
+    {
+     "name": "Molybdenum",
+     "tier": "medium",
+     "aliases": [
+      "Mo"
+     ]
+    },
+    {
+     "name": "Iridium",
+     "tier": "medium",
+     "aliases": [
+      "Ir"
+     ]
+    },
+    {
+     "name": "Osmium",
+     "tier": "medium",
+     "aliases": [
+      "Os"
+     ]
+    },
+    {
+     "name": "Neodymium",
+     "tier": "medium",
+     "aliases": [
+      "Nd"
+     ]
+    },
+    {
+     "name": "Thorium",
+     "tier": "medium",
+     "aliases": [
+      "Th"
+     ]
+    },
+    {
+     "name": "Scandium",
+     "tier": "medium",
+     "aliases": [
+      "Sc"
+     ]
+    },
+    {
+     "name": "Tellurium",
+     "tier": "medium",
+     "aliases": [
+      "Te"
+     ]
+    },
+    {
+     "name": "Francium",
+     "tier": "medium",
+     "aliases": [
+      "Fr"
+     ]
+    },
+    {
+     "name": "Americium",
+     "tier": "medium",
+     "aliases": [
+      "Am"
+     ]
+    },
+    {
+     "name": "Einsteinium",
+     "tier": "medium",
+     "aliases": [
+      "Es"
+     ]
+    },
+    {
+     "name": "Yttrium",
+     "tier": "niche",
+     "aliases": [
+      "Y"
+     ]
+    },
+    {
+     "name": "Niobium",
+     "tier": "niche",
+     "aliases": [
+      "Nb"
+     ]
+    },
+    {
+     "name": "Technetium",
+     "tier": "niche",
+     "aliases": [
+      "Tc"
+     ]
+    },
+    {
+     "name": "Ruthenium",
+     "tier": "niche",
+     "aliases": [
+      "Ru"
+     ]
+    },
+    {
+     "name": "Rhodium",
+     "tier": "niche",
+     "aliases": [
+      "Rh"
+     ]
+    },
+    {
+     "name": "Indium",
+     "tier": "niche",
+     "aliases": [
+      "In"
+     ]
+    },
+    {
+     "name": "Lanthanum",
+     "tier": "niche",
+     "aliases": [
+      "La"
+     ]
+    },
+    {
+     "name": "Cerium",
+     "tier": "niche",
+     "aliases": [
+      "Ce"
+     ]
+    },
+    {
+     "name": "Praseodymium",
+     "tier": "niche",
+     "aliases": [
+      "Pr"
+     ]
+    },
+    {
+     "name": "Promethium",
+     "tier": "niche",
+     "aliases": [
+      "Pm"
+     ]
+    },
+    {
+     "name": "Samarium",
+     "tier": "niche",
+     "aliases": [
+      "Sm"
+     ]
+    },
+    {
+     "name": "Europium",
+     "tier": "niche",
+     "aliases": [
+      "Eu"
+     ]
+    },
+    {
+     "name": "Gadolinium",
+     "tier": "niche",
+     "aliases": [
+      "Gd"
+     ]
+    },
+    {
+     "name": "Terbium",
+     "tier": "niche",
+     "aliases": [
+      "Tb"
+     ]
+    },
+    {
+     "name": "Dysprosium",
+     "tier": "niche",
+     "aliases": [
+      "Dy"
+     ]
+    },
+    {
+     "name": "Holmium",
+     "tier": "niche",
+     "aliases": [
+      "Ho"
+     ]
+    },
+    {
+     "name": "Erbium",
+     "tier": "niche",
+     "aliases": [
+      "Er"
+     ]
+    },
+    {
+     "name": "Thulium",
+     "tier": "niche",
+     "aliases": [
+      "Tm"
+     ]
+    },
+    {
+     "name": "Ytterbium",
+     "tier": "niche",
+     "aliases": [
+      "Yb"
+     ]
+    },
+    {
+     "name": "Lutetium",
+     "tier": "niche",
+     "aliases": [
+      "Lu"
+     ]
+    },
+    {
+     "name": "Hafnium",
+     "tier": "niche",
+     "aliases": [
+      "Hf"
+     ]
+    },
+    {
+     "name": "Tantalum",
+     "tier": "niche",
+     "aliases": [
+      "Ta"
+     ]
+    },
+    {
+     "name": "Rhenium",
+     "tier": "niche",
+     "aliases": [
+      "Re"
+     ]
+    },
+    {
+     "name": "Thallium",
+     "tier": "niche",
+     "aliases": [
+      "Tl"
+     ]
+    },
+    {
+     "name": "Astatine",
+     "tier": "niche",
+     "aliases": [
+      "At"
+     ]
+    },
+    {
+     "name": "Actinium",
+     "tier": "niche",
+     "aliases": [
+      "Ac"
+     ]
+    },
+    {
+     "name": "Protactinium",
+     "tier": "niche",
+     "aliases": [
+      "Pa"
+     ]
+    },
+    {
+     "name": "Neptunium",
+     "tier": "niche",
+     "aliases": [
+      "Np"
+     ]
+    },
+    {
+     "name": "Curium",
+     "tier": "niche",
+     "aliases": [
+      "Cm"
+     ]
+    },
+    {
+     "name": "Berkelium",
+     "tier": "niche",
+     "aliases": [
+      "Bk"
+     ]
+    },
+    {
+     "name": "Californium",
+     "tier": "niche",
+     "aliases": [
+      "Cf"
+     ]
+    },
+    {
+     "name": "Fermium",
+     "tier": "niche",
+     "aliases": [
+      "Fm"
+     ]
+    },
+    {
+     "name": "Mendelevium",
+     "tier": "niche",
+     "aliases": [
+      "Md"
+     ]
+    },
+    {
+     "name": "Nobelium",
+     "tier": "niche",
+     "aliases": [
+      "No"
+     ]
+    },
+    {
+     "name": "Lawrencium",
+     "tier": "niche",
+     "aliases": [
+      "Lr"
+     ]
+    },
+    {
+     "name": "Rutherfordium",
+     "tier": "niche",
+     "aliases": [
+      "Rf"
+     ]
+    },
+    {
+     "name": "Dubnium",
+     "tier": "niche",
+     "aliases": [
+      "Db"
+     ]
+    },
+    {
+     "name": "Seaborgium",
+     "tier": "niche",
+     "aliases": [
+      "Sg"
+     ]
+    },
+    {
+     "name": "Bohrium",
+     "tier": "niche",
+     "aliases": [
+      "Bh"
+     ]
+    },
+    {
+     "name": "Hassium",
+     "tier": "niche",
+     "aliases": [
+      "Hs"
+     ]
+    },
+    {
+     "name": "Meitnerium",
+     "tier": "niche",
+     "aliases": [
+      "Mt"
+     ]
+    },
+    {
+     "name": "Darmstadtium",
+     "tier": "niche",
+     "aliases": [
+      "Ds"
+     ]
+    },
+    {
+     "name": "Roentgenium",
+     "tier": "niche",
+     "aliases": [
+      "Rg"
+     ]
+    },
+    {
+     "name": "Copernicium",
+     "tier": "niche",
+     "aliases": [
+      "Cn"
+     ]
+    },
+    {
+     "name": "Nihonium",
+     "tier": "niche",
+     "aliases": [
+      "Nh"
+     ]
+    },
+    {
+     "name": "Flerovium",
+     "tier": "niche",
+     "aliases": [
+      "Fl"
+     ]
+    },
+    {
+     "name": "Moscovium",
+     "tier": "niche",
+     "aliases": [
+      "Mc"
+     ]
+    },
+    {
+     "name": "Livermorium",
+     "tier": "niche",
+     "aliases": [
+      "Lv"
+     ]
+    },
+    {
+     "name": "Tennessine",
+     "tier": "niche",
+     "aliases": [
+      "Ts"
+     ]
+    },
+    {
+     "name": "Oganesson",
+     "tier": "niche",
+     "aliases": [
+      "Og"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a subatomic particle or a part of an atom.",
+   "topic": "Atomic Structure",
+   "answers": [
+    {
+     "name": "Proton",
+     "tier": "broad",
+     "aliases": [
+      "protons"
+     ]
+    },
+    {
+     "name": "Neutron",
+     "tier": "broad",
+     "aliases": [
+      "neutrons"
+     ]
+    },
+    {
+     "name": "Electron",
+     "tier": "broad",
+     "aliases": [
+      "electrons"
+     ]
+    },
+    {
+     "name": "Nucleus",
+     "tier": "broad"
+    },
+    {
+     "name": "Electron cloud",
+     "tier": "medium"
+    },
+    {
+     "name": "Orbital",
+     "tier": "medium",
+     "aliases": [
+      "orbitals"
+     ]
+    },
+    {
+     "name": "Energy level",
+     "tier": "medium",
+     "aliases": [
+      "shell"
+     ]
+    },
+    {
+     "name": "Valence electron",
+     "tier": "medium",
+     "aliases": [
+      "valence electrons"
+     ]
+    },
+    {
+     "name": "Quark",
+     "tier": "medium",
+     "aliases": [
+      "quarks"
+     ]
+    },
+    {
+     "name": "Positron",
+     "tier": "niche"
+    },
+    {
+     "name": "Neutrino",
+     "tier": "niche"
+    },
+    {
+     "name": "Up quark",
+     "tier": "niche"
+    },
+    {
+     "name": "Down quark",
+     "tier": "niche"
+    },
+    {
+     "name": "Gluon",
+     "tier": "niche"
+    },
+    {
+     "name": "Nucleon",
+     "tier": "niche"
+    },
+    {
+     "name": "Photon",
+     "tier": "niche"
+    },
+    {
+     "name": "Subshell",
+     "tier": "niche"
+    },
+    {
+     "name": "s orbital",
+     "tier": "niche"
+    },
+    {
+     "name": "p orbital",
+     "tier": "niche"
+    },
+    {
+     "name": "d orbital",
+     "tier": "niche"
+    },
+    {
+     "name": "f orbital",
+     "tier": "niche"
+    },
+    {
+     "name": "Muon",
+     "tier": "niche"
+    },
+    {
+     "name": "Alpha particle",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Molecule",
+    "Ion",
+    "Compound"
+   ]
+  },
+  {
+   "prompt": "Name a scientist who shaped our model of the atom.",
+   "topic": "Atomic Structure",
+   "answers": [
+    {
+     "name": "John Dalton",
+     "tier": "broad",
+     "aliases": [
+      "Dalton"
+     ]
+    },
+    {
+     "name": "J.J. Thomson",
+     "tier": "broad",
+     "aliases": [
+      "Thomson"
+     ]
+    },
+    {
+     "name": "Ernest Rutherford",
+     "tier": "broad",
+     "aliases": [
+      "Rutherford"
+     ]
+    },
+    {
+     "name": "Niels Bohr",
+     "tier": "broad",
+     "aliases": [
+      "Bohr"
+     ]
+    },
+    {
+     "name": "Democritus",
+     "tier": "medium"
+    },
+    {
+     "name": "Erwin Schrödinger",
+     "tier": "medium",
+     "aliases": [
+      "Schrodinger"
+     ]
+    },
+    {
+     "name": "James Chadwick",
+     "tier": "medium",
+     "aliases": [
+      "Chadwick"
+     ]
+    },
+    {
+     "name": "Robert Millikan",
+     "tier": "medium",
+     "aliases": [
+      "Millikan"
+     ]
+    },
+    {
+     "name": "Dmitri Mendeleev",
+     "tier": "medium",
+     "aliases": [
+      "Mendeleev"
+     ]
+    },
+    {
+     "name": "Werner Heisenberg",
+     "tier": "niche",
+     "aliases": [
+      "Heisenberg"
+     ]
+    },
+    {
+     "name": "Louis de Broglie",
+     "tier": "niche",
+     "aliases": [
+      "de Broglie"
+     ]
+    },
+    {
+     "name": "Max Planck",
+     "tier": "niche",
+     "aliases": [
+      "Planck"
+     ]
+    },
+    {
+     "name": "Wolfgang Pauli",
+     "tier": "niche",
+     "aliases": [
+      "Pauli"
+     ]
+    },
+    {
+     "name": "Henry Moseley",
+     "tier": "niche",
+     "aliases": [
+      "Moseley"
+     ]
+    },
+    {
+     "name": "Antoine Lavoisier",
+     "tier": "niche",
+     "aliases": [
+      "Lavoisier"
+     ]
+    },
+    {
+     "name": "Joseph Proust",
+     "tier": "niche",
+     "aliases": [
+      "Proust"
+     ]
+    },
+    {
+     "name": "Marie Curie",
+     "tier": "niche",
+     "aliases": [
+      "Curie"
+     ]
+    },
+    {
+     "name": "Hans Geiger",
+     "tier": "niche",
+     "aliases": [
+      "Geiger"
+     ]
+    },
+    {
+     "name": "Friedrich Hund",
+     "tier": "niche",
+     "aliases": [
+      "Hund"
+     ]
+    },
+    {
+     "name": "Amedeo Avogadro",
+     "tier": "niche",
+     "aliases": [
+      "Avogadro"
+     ]
+    },
+    {
+     "name": "Leucippus",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Isaac Newton",
+    "Charles Darwin",
+    "Gregor Mendel"
+   ]
+  },
+  {
+   "prompt": "Name a group or family on the periodic table.",
+   "topic": "Periodic Table",
+   "answers": [
+    {
+     "name": "Noble gases",
+     "tier": "broad"
+    },
+    {
+     "name": "Alkali metals",
+     "tier": "broad"
+    },
+    {
+     "name": "Halogens",
+     "tier": "broad"
+    },
+    {
+     "name": "Metals",
+     "tier": "broad"
+    },
+    {
+     "name": "Nonmetals",
+     "tier": "broad"
+    },
+    {
+     "name": "Alkaline earth metals",
+     "tier": "medium"
+    },
+    {
+     "name": "Transition metals",
+     "tier": "medium"
+    },
+    {
+     "name": "Metalloids",
+     "tier": "medium"
+    },
+    {
+     "name": "Lanthanides",
+     "tier": "medium"
+    },
+    {
+     "name": "Actinides",
+     "tier": "medium"
+    },
+    {
+     "name": "Chalcogens",
+     "tier": "niche",
+     "aliases": [
+      "oxygen family"
+     ]
+    },
+    {
+     "name": "Pnictogens",
+     "tier": "niche",
+     "aliases": [
+      "nitrogen family"
+     ]
+    },
+    {
+     "name": "Carbon group",
+     "tier": "niche",
+     "aliases": [
+      "tetrels"
+     ]
+    },
+    {
+     "name": "Boron group",
+     "tier": "niche",
+     "aliases": [
+      "triels"
+     ]
+    },
+    {
+     "name": "Rare earth elements",
+     "tier": "niche",
+     "aliases": [
+      "rare earth metals"
+     ]
+    },
+    {
+     "name": "Post-transition metals",
+     "tier": "niche"
+    },
+    {
+     "name": "Platinum group metals",
+     "tier": "niche",
+     "aliases": [
+      "platinum group"
+     ]
+    },
+    {
+     "name": "Coinage metals",
+     "tier": "niche"
+    },
+    {
+     "name": "Inner transition metals",
+     "tier": "niche"
+    },
+    {
+     "name": "Main group elements",
+     "tier": "niche",
+     "aliases": [
+      "representative elements"
+     ]
+    },
+    {
+     "name": "Transuranium elements",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Isotopes",
+    "Allotropes",
+    "Polyatomic ions"
+   ]
+  },
+  {
+   "prompt": "Name a periodic trend or a property that follows one.",
+   "topic": "Periodic Table",
+   "answers": [
+    {
+     "name": "Atomic radius",
+     "tier": "broad"
+    },
+    {
+     "name": "Electronegativity",
+     "tier": "broad"
+    },
+    {
+     "name": "Ionization energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Reactivity",
+     "tier": "broad"
+    },
+    {
+     "name": "Electron affinity",
+     "tier": "medium"
+    },
+    {
+     "name": "Metallic character",
+     "tier": "medium"
+    },
+    {
+     "name": "Ionic radius",
+     "tier": "medium"
+    },
+    {
+     "name": "Effective nuclear charge",
+     "tier": "medium"
+    },
+    {
+     "name": "Shielding",
+     "tier": "medium",
+     "aliases": [
+      "electron shielding"
+     ]
+    },
+    {
+     "name": "Zeff",
+     "tier": "niche"
+    },
+    {
+     "name": "Second ionization energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Nonmetallic character",
+     "tier": "niche"
+    },
+    {
+     "name": "Polarizability",
+     "tier": "niche"
+    },
+    {
+     "name": "Diagonal relationship",
+     "tier": "niche"
+    },
+    {
+     "name": "Lanthanide contraction",
+     "tier": "niche"
+    },
+    {
+     "name": "Coulomb's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Successive ionization energies",
+     "tier": "niche"
+    },
+    {
+     "name": "Atomic volume",
+     "tier": "niche"
+    },
+    {
+     "name": "Covalent radius",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Boiling point elevation",
+    "Molar mass",
+    "Half-life"
+   ]
+  },
+  {
+   "prompt": "Name an element that is a gas at room temperature.",
+   "topic": "Periodic Table",
+   "answers": [
+    {
+     "name": "Oxygen",
+     "tier": "broad"
+    },
+    {
+     "name": "Nitrogen",
+     "tier": "broad"
+    },
+    {
+     "name": "Hydrogen",
+     "tier": "broad"
+    },
+    {
+     "name": "Helium",
+     "tier": "broad"
+    },
+    {
+     "name": "Neon",
+     "tier": "medium"
+    },
+    {
+     "name": "Argon",
+     "tier": "medium"
+    },
+    {
+     "name": "Chlorine",
+     "tier": "medium"
+    },
+    {
+     "name": "Fluorine",
+     "tier": "medium"
+    },
+    {
+     "name": "Krypton",
+     "tier": "niche"
+    },
+    {
+     "name": "Xenon",
+     "tier": "niche"
+    },
+    {
+     "name": "Radon",
+     "tier": "niche"
+    },
+    {
+     "name": "Oganesson",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mercury",
+    "Bromine",
+    "Iodine",
+    "Sulfur",
+    "Carbon"
+   ]
+  },
+  {
+   "prompt": "Name a polyatomic ion.",
+   "topic": "Chemical Bonding",
+   "answers": [
+    {
+     "name": "Hydroxide",
+     "tier": "broad",
+     "aliases": [
+      "OH-"
+     ]
+    },
+    {
+     "name": "Sulfate",
+     "tier": "broad",
+     "aliases": [
+      "SO4"
+     ]
+    },
+    {
+     "name": "Nitrate",
+     "tier": "broad",
+     "aliases": [
+      "NO3"
+     ]
+    },
+    {
+     "name": "Carbonate",
+     "tier": "broad",
+     "aliases": [
+      "CO3"
+     ]
+    },
+    {
+     "name": "Ammonium",
+     "tier": "broad",
+     "aliases": [
+      "NH4"
+     ]
+    },
+    {
+     "name": "Phosphate",
+     "tier": "medium",
+     "aliases": [
+      "PO4"
+     ]
+    },
+    {
+     "name": "Bicarbonate",
+     "tier": "medium",
+     "aliases": [
+      "hydrogen carbonate",
+      "HCO3"
+     ]
+    },
+    {
+     "name": "Acetate",
+     "tier": "medium"
+    },
+    {
+     "name": "Nitrite",
+     "tier": "medium"
+    },
+    {
+     "name": "Sulfite",
+     "tier": "medium"
+    },
+    {
+     "name": "Cyanide",
+     "tier": "medium"
+    },
+    {
+     "name": "Permanganate",
+     "tier": "niche"
+    },
+    {
+     "name": "Dichromate",
+     "tier": "niche"
+    },
+    {
+     "name": "Chromate",
+     "tier": "niche"
+    },
+    {
+     "name": "Perchlorate",
+     "tier": "niche"
+    },
+    {
+     "name": "Chlorate",
+     "tier": "niche"
+    },
+    {
+     "name": "Chlorite",
+     "tier": "niche"
+    },
+    {
+     "name": "Hypochlorite",
+     "tier": "niche"
+    },
+    {
+     "name": "Oxalate",
+     "tier": "niche"
+    },
+    {
+     "name": "Thiosulfate",
+     "tier": "niche"
+    },
+    {
+     "name": "Peroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydronium",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrogen sulfate",
+     "tier": "niche",
+     "aliases": [
+      "bisulfate"
+     ]
+    },
+    {
+     "name": "Dihydrogen phosphate",
+     "tier": "niche"
+    },
+    {
+     "name": "Thiocyanate",
+     "tier": "niche"
+    },
+    {
+     "name": "Silicate",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Chloride",
+    "Sodium",
+    "Oxide"
+   ]
+  },
+  {
+   "prompt": "Name a type of chemical bond or intermolecular force.",
+   "topic": "Chemical Bonding",
+   "answers": [
+    {
+     "name": "Ionic bond",
+     "tier": "broad",
+     "aliases": [
+      "ionic"
+     ]
+    },
+    {
+     "name": "Covalent bond",
+     "tier": "broad",
+     "aliases": [
+      "covalent"
+     ]
+    },
+    {
+     "name": "Hydrogen bond",
+     "tier": "broad",
+     "aliases": [
+      "hydrogen bonding"
+     ]
+    },
+    {
+     "name": "Metallic bond",
+     "tier": "broad",
+     "aliases": [
+      "metallic"
+     ]
+    },
+    {
+     "name": "Polar covalent bond",
+     "tier": "medium",
+     "aliases": [
+      "polar covalent"
+     ]
+    },
+    {
+     "name": "Nonpolar covalent bond",
+     "tier": "medium",
+     "aliases": [
+      "nonpolar covalent"
+     ]
+    },
+    {
+     "name": "London dispersion forces",
+     "tier": "medium",
+     "aliases": [
+      "dispersion forces",
+      "London forces"
+     ]
+    },
+    {
+     "name": "Dipole-dipole forces",
+     "tier": "medium",
+     "aliases": [
+      "dipole dipole"
+     ]
+    },
+    {
+     "name": "Van der Waals forces",
+     "tier": "medium",
+     "aliases": [
+      "van der Waals"
+     ]
+    },
+    {
+     "name": "Double bond",
+     "tier": "medium"
+    },
+    {
+     "name": "Triple bond",
+     "tier": "medium"
+    },
+    {
+     "name": "Coordinate covalent bond",
+     "tier": "niche",
+     "aliases": [
+      "dative bond"
+     ]
+    },
+    {
+     "name": "Ion-dipole forces",
+     "tier": "niche",
+     "aliases": [
+      "ion dipole"
+     ]
+    },
+    {
+     "name": "Sigma bond",
+     "tier": "niche"
+    },
+    {
+     "name": "Pi bond",
+     "tier": "niche"
+    },
+    {
+     "name": "Single bond",
+     "tier": "niche"
+    },
+    {
+     "name": "Resonance",
+     "tier": "niche"
+    },
+    {
+     "name": "Delocalized electrons",
+     "tier": "niche"
+    },
+    {
+     "name": "Network covalent",
+     "tier": "niche"
+    },
+    {
+     "name": "Induced dipole",
+     "tier": "niche"
+    },
+    {
+     "name": "Banana bond",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrophobic interaction",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Nuclear force",
+    "Gravity",
+    "Friction"
+   ]
+  },
+  {
+   "prompt": "Name a molecular geometry from VSEPR theory.",
+   "topic": "Chemical Bonding",
+   "answers": [
+    {
+     "name": "Linear",
+     "tier": "broad"
+    },
+    {
+     "name": "Bent",
+     "tier": "broad"
+    },
+    {
+     "name": "Tetrahedral",
+     "tier": "broad"
+    },
+    {
+     "name": "Trigonal planar",
+     "tier": "medium"
+    },
+    {
+     "name": "Trigonal pyramidal",
+     "tier": "medium"
+    },
+    {
+     "name": "Octahedral",
+     "tier": "medium"
+    },
+    {
+     "name": "Trigonal bipyramidal",
+     "tier": "medium"
+    },
+    {
+     "name": "Seesaw",
+     "tier": "niche"
+    },
+    {
+     "name": "T-shaped",
+     "tier": "niche"
+    },
+    {
+     "name": "Square planar",
+     "tier": "niche"
+    },
+    {
+     "name": "Square pyramidal",
+     "tier": "niche"
+    },
+    {
+     "name": "Pentagonal bipyramidal",
+     "tier": "niche"
+    },
+    {
+     "name": "Bent 120",
+     "tier": "niche"
+    },
+    {
+     "name": "Bent 109.5",
+     "tier": "niche"
+    },
+    {
+     "name": "Square antiprismatic",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Cubic",
+    "Hexagonal",
+    "Spherical"
+   ]
+  },
+  {
+   "prompt": "Name a type of hybridization or a bonding-theory term.",
+   "topic": "Chemical Bonding",
+   "answers": [
+    {
+     "name": "Lewis structure",
+     "tier": "broad",
+     "aliases": [
+      "Lewis dot structure"
+     ]
+    },
+    {
+     "name": "Octet rule",
+     "tier": "broad"
+    },
+    {
+     "name": "Lone pair",
+     "tier": "broad",
+     "aliases": [
+      "lone pairs"
+     ]
+    },
+    {
+     "name": "Valence electrons",
+     "tier": "broad"
+    },
+    {
+     "name": "sp",
+     "tier": "medium"
+    },
+    {
+     "name": "sp2",
+     "tier": "medium"
+    },
+    {
+     "name": "sp3",
+     "tier": "medium"
+    },
+    {
+     "name": "Bond angle",
+     "tier": "medium"
+    },
+    {
+     "name": "Formal charge",
+     "tier": "medium"
+    },
+    {
+     "name": "Resonance structure",
+     "tier": "medium",
+     "aliases": [
+      "resonance"
+     ]
+    },
+    {
+     "name": "sp3d",
+     "tier": "niche"
+    },
+    {
+     "name": "sp3d2",
+     "tier": "niche"
+    },
+    {
+     "name": "Expanded octet",
+     "tier": "niche"
+    },
+    {
+     "name": "Molecular orbital theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Bond order",
+     "tier": "niche"
+    },
+    {
+     "name": "Sigma bond",
+     "tier": "niche"
+    },
+    {
+     "name": "Pi bond",
+     "tier": "niche"
+    },
+    {
+     "name": "Electron domain",
+     "tier": "niche"
+    },
+    {
+     "name": "Duet rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Incomplete octet",
+     "tier": "niche"
+    },
+    {
+     "name": "Antibonding orbital",
+     "tier": "niche"
+    },
+    {
+     "name": "Paramagnetism",
+     "tier": "niche"
+    },
+    {
+     "name": "Diamagnetism",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Half-life",
+    "Molarity",
+    "Enthalpy"
+   ]
+  },
+  {
+   "prompt": "Name a molecule that is polar.",
+   "topic": "Chemical Bonding",
+   "answers": [
+    {
+     "name": "Water",
+     "tier": "broad",
+     "aliases": [
+      "H2O"
+     ]
+    },
+    {
+     "name": "Ammonia",
+     "tier": "broad",
+     "aliases": [
+      "NH3"
+     ]
+    },
+    {
+     "name": "Hydrogen chloride",
+     "tier": "broad",
+     "aliases": [
+      "HCl",
+      "hydrochloric acid"
+     ]
+    },
+    {
+     "name": "Hydrogen fluoride",
+     "tier": "medium",
+     "aliases": [
+      "HF"
+     ]
+    },
+    {
+     "name": "Sulfur dioxide",
+     "tier": "medium",
+     "aliases": [
+      "SO2"
+     ]
+    },
+    {
+     "name": "Methanol",
+     "tier": "medium"
+    },
+    {
+     "name": "Ethanol",
+     "tier": "medium"
+    },
+    {
+     "name": "Hydrogen sulfide",
+     "tier": "medium",
+     "aliases": [
+      "H2S"
+     ]
+    },
+    {
+     "name": "Chloroform",
+     "tier": "medium",
+     "aliases": [
+      "CHCl3"
+     ]
+    },
+    {
+     "name": "Phosphorus trichloride",
+     "tier": "niche",
+     "aliases": [
+      "PCl3"
+     ]
+    },
+    {
+     "name": "Formaldehyde",
+     "tier": "niche"
+    },
+    {
+     "name": "Acetone",
+     "tier": "niche"
+    },
+    {
+     "name": "Dichloromethane",
+     "tier": "niche",
+     "aliases": [
+      "methylene chloride"
+     ]
+    },
+    {
+     "name": "Nitrogen dioxide",
+     "tier": "niche",
+     "aliases": [
+      "NO2"
+     ]
+    },
+    {
+     "name": "Ozone",
+     "tier": "niche",
+     "aliases": [
+      "O3"
+     ]
+    },
+    {
+     "name": "Carbon monoxide",
+     "tier": "niche",
+     "aliases": [
+      "CO"
+     ]
+    },
+    {
+     "name": "Sulfur tetrafluoride",
+     "tier": "niche",
+     "aliases": [
+      "SF4"
+     ]
+    },
+    {
+     "name": "Chlorine trifluoride",
+     "tier": "niche",
+     "aliases": [
+      "ClF3"
+     ]
+    },
+    {
+     "name": "Hydrogen cyanide",
+     "tier": "niche",
+     "aliases": [
+      "HCN"
+     ]
+    },
+    {
+     "name": "Phosphine",
+     "tier": "niche",
+     "aliases": [
+      "PH3"
+     ]
+    }
+   ],
+   "decoys": [
+    "Methane",
+    "Carbon dioxide",
+    "Benzene",
+    "Carbon tetrachloride"
+   ]
+  },
+  {
+   "prompt": "Name a type of chemical reaction.",
+   "topic": "Chemical Reactions",
+   "answers": [
+    {
+     "name": "Synthesis",
+     "tier": "broad",
+     "aliases": [
+      "combination"
+     ]
+    },
+    {
+     "name": "Decomposition",
+     "tier": "broad"
+    },
+    {
+     "name": "Combustion",
+     "tier": "broad"
+    },
+    {
+     "name": "Single replacement",
+     "tier": "broad",
+     "aliases": [
+      "single displacement"
+     ]
+    },
+    {
+     "name": "Double replacement",
+     "tier": "broad",
+     "aliases": [
+      "double displacement"
+     ]
+    },
+    {
+     "name": "Acid-base reaction",
+     "tier": "medium",
+     "aliases": [
+      "neutralization"
+     ]
+    },
+    {
+     "name": "Redox",
+     "tier": "medium",
+     "aliases": [
+      "oxidation-reduction"
+     ]
+    },
+    {
+     "name": "Precipitation",
+     "tier": "medium"
+    },
+    {
+     "name": "Exothermic reaction",
+     "tier": "medium",
+     "aliases": [
+      "exothermic"
+     ]
+    },
+    {
+     "name": "Endothermic reaction",
+     "tier": "medium",
+     "aliases": [
+      "endothermic"
+     ]
+    },
+    {
+     "name": "Disproportionation",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrolysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Condensation reaction",
+     "tier": "niche",
+     "aliases": [
+      "dehydration synthesis"
+     ]
+    },
+    {
+     "name": "Polymerization",
+     "tier": "niche"
+    },
+    {
+     "name": "Esterification",
+     "tier": "niche"
+    },
+    {
+     "name": "Saponification",
+     "tier": "niche"
+    },
+    {
+     "name": "Substitution reaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Addition reaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Elimination reaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Fermentation",
+     "tier": "niche"
+    },
+    {
+     "name": "Complexation",
+     "tier": "niche"
+    },
+    {
+     "name": "Comproportionation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Fission",
+    "Fusion",
+    "Mitosis"
+   ]
+  },
+  {
+   "prompt": "Name a sign that a chemical reaction happened.",
+   "topic": "Chemical Reactions",
+   "answers": [
+    {
+     "name": "Color change",
+     "tier": "broad"
+    },
+    {
+     "name": "Gas produced",
+     "tier": "broad",
+     "aliases": [
+      "bubbles",
+      "gas"
+     ]
+    },
+    {
+     "name": "Temperature change",
+     "tier": "broad",
+     "aliases": [
+      "heat"
+     ]
+    },
+    {
+     "name": "Light",
+     "tier": "broad",
+     "aliases": [
+      "light given off"
+     ]
+    },
+    {
+     "name": "Precipitate",
+     "tier": "medium",
+     "aliases": [
+      "precipitate forms"
+     ]
+    },
+    {
+     "name": "Odor",
+     "tier": "medium",
+     "aliases": [
+      "smell"
+     ]
+    },
+    {
+     "name": "Fizzing",
+     "tier": "medium"
+    },
+    {
+     "name": "Energy change",
+     "tier": "medium"
+    },
+    {
+     "name": "Sound",
+     "tier": "niche"
+    },
+    {
+     "name": "Change in pH",
+     "tier": "niche"
+    },
+    {
+     "name": "Change in conductivity",
+     "tier": "niche"
+    },
+    {
+     "name": "Smoke",
+     "tier": "niche"
+    },
+    {
+     "name": "Flame",
+     "tier": "niche"
+    },
+    {
+     "name": "Spark",
+     "tier": "niche"
+    },
+    {
+     "name": "Effervescence",
+     "tier": "niche"
+    },
+    {
+     "name": "Irreversibility",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Melting",
+    "Dissolving",
+    "Change of shape"
+   ]
+  },
+  {
+   "prompt": "Name a common household chemical or compound by name or formula.",
+   "topic": "Chemical Reactions",
+   "answers": [
+    {
+     "name": "Water",
+     "tier": "broad",
+     "aliases": [
+      "H2O"
+     ]
+    },
+    {
+     "name": "Table salt",
+     "tier": "broad",
+     "aliases": [
+      "salt",
+      "sodium chloride",
+      "NaCl"
+     ]
+    },
+    {
+     "name": "Baking soda",
+     "tier": "broad",
+     "aliases": [
+      "sodium bicarbonate"
+     ]
+    },
+    {
+     "name": "Vinegar",
+     "tier": "broad",
+     "aliases": [
+      "acetic acid"
+     ]
+    },
+    {
+     "name": "Sugar",
+     "tier": "broad",
+     "aliases": [
+      "sucrose"
+     ]
+    },
+    {
+     "name": "Bleach",
+     "tier": "medium",
+     "aliases": [
+      "sodium hypochlorite"
+     ]
+    },
+    {
+     "name": "Ammonia",
+     "tier": "medium"
+    },
+    {
+     "name": "Hydrogen peroxide",
+     "tier": "medium",
+     "aliases": [
+      "H2O2"
+     ]
+    },
+    {
+     "name": "Rubbing alcohol",
+     "tier": "medium",
+     "aliases": [
+      "isopropyl alcohol"
+     ]
+    },
+    {
+     "name": "Lye",
+     "tier": "medium",
+     "aliases": [
+      "sodium hydroxide",
+      "NaOH"
+     ]
+    },
+    {
+     "name": "Epsom salt",
+     "tier": "niche",
+     "aliases": [
+      "magnesium sulfate"
+     ]
+    },
+    {
+     "name": "Borax",
+     "tier": "niche"
+    },
+    {
+     "name": "Citric acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Cream of tartar",
+     "tier": "niche",
+     "aliases": [
+      "potassium bitartrate"
+     ]
+    },
+    {
+     "name": "Washing soda",
+     "tier": "niche",
+     "aliases": [
+      "sodium carbonate"
+     ]
+    },
+    {
+     "name": "Calcium carbonate",
+     "tier": "niche",
+     "aliases": [
+      "chalk"
+     ]
+    },
+    {
+     "name": "Muriatic acid",
+     "tier": "niche",
+     "aliases": [
+      "hydrochloric acid"
+     ]
+    },
+    {
+     "name": "Acetone",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethylene glycol",
+     "tier": "niche",
+     "aliases": [
+      "antifreeze"
+     ]
+    },
+    {
+     "name": "Sodium fluoride",
+     "tier": "niche"
+    },
+    {
+     "name": "Calcium hypochlorite",
+     "tier": "niche"
+    },
+    {
+     "name": "Trisodium phosphate",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mercury",
+    "Uranium",
+    "Plutonium"
+   ]
+  },
+  {
+   "prompt": "Name a quantity used in stoichiometry.",
+   "topic": "Stoichiometry",
+   "answers": [
+    {
+     "name": "Mole",
+     "tier": "broad",
+     "aliases": [
+      "moles"
+     ]
+    },
+    {
+     "name": "Molar mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Grams",
+     "tier": "broad"
+    },
+    {
+     "name": "Avogadro's number",
+     "tier": "medium"
+    },
+    {
+     "name": "Limiting reactant",
+     "tier": "medium",
+     "aliases": [
+      "limiting reagent"
+     ]
+    },
+    {
+     "name": "Excess reactant",
+     "tier": "medium"
+    },
+    {
+     "name": "Percent yield",
+     "tier": "medium"
+    },
+    {
+     "name": "Theoretical yield",
+     "tier": "medium"
+    },
+    {
+     "name": "Coefficient",
+     "tier": "medium",
+     "aliases": [
+      "coefficients"
+     ]
+    },
+    {
+     "name": "Mole ratio",
+     "tier": "medium"
+    },
+    {
+     "name": "Actual yield",
+     "tier": "niche"
+    },
+    {
+     "name": "Empirical formula",
+     "tier": "niche"
+    },
+    {
+     "name": "Molecular formula",
+     "tier": "niche"
+    },
+    {
+     "name": "Percent composition",
+     "tier": "niche"
+    },
+    {
+     "name": "Molarity",
+     "tier": "niche"
+    },
+    {
+     "name": "Formula mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Atomic mass unit",
+     "tier": "niche",
+     "aliases": [
+      "amu"
+     ]
+    },
+    {
+     "name": "Molar volume",
+     "tier": "niche"
+    },
+    {
+     "name": "Dalton",
+     "tier": "niche"
+    },
+    {
+     "name": "Representative particle",
+     "tier": "niche"
+    },
+    {
+     "name": "Stoichiometric ratio",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Half-life",
+    "Entropy",
+    "Torque"
+   ]
+  },
+  {
+   "prompt": "Name an acid.",
+   "topic": "Acids and Bases",
+   "answers": [
+    {
+     "name": "Hydrochloric acid",
+     "tier": "broad",
+     "aliases": [
+      "HCl"
+     ]
+    },
+    {
+     "name": "Sulfuric acid",
+     "tier": "broad",
+     "aliases": [
+      "H2SO4"
+     ]
+    },
+    {
+     "name": "Citric acid",
+     "tier": "broad"
+    },
+    {
+     "name": "Acetic acid",
+     "tier": "broad",
+     "aliases": [
+      "vinegar"
+     ]
+    },
+    {
+     "name": "Nitric acid",
+     "tier": "medium",
+     "aliases": [
+      "HNO3"
+     ]
+    },
+    {
+     "name": "Phosphoric acid",
+     "tier": "medium"
+    },
+    {
+     "name": "Carbonic acid",
+     "tier": "medium"
+    },
+    {
+     "name": "Lactic acid",
+     "tier": "medium"
+    },
+    {
+     "name": "Hydrofluoric acid",
+     "tier": "medium",
+     "aliases": [
+      "HF"
+     ]
+    },
+    {
+     "name": "Formic acid",
+     "tier": "medium"
+    },
+    {
+     "name": "Perchloric acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrobromic acid",
+     "tier": "niche",
+     "aliases": [
+      "HBr"
+     ]
+    },
+    {
+     "name": "Hydroiodic acid",
+     "tier": "niche",
+     "aliases": [
+      "HI"
+     ]
+    },
+    {
+     "name": "Chloric acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Oxalic acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Benzoic acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Ascorbic acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Hypochlorous acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Boric acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Nitrous acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Sulfurous acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrocyanic acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Tartaric acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Malic acid",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sodium hydroxide",
+    "Ammonia",
+    "Bleach"
+   ]
+  },
+  {
+   "prompt": "Name a base.",
+   "topic": "Acids and Bases",
+   "answers": [
+    {
+     "name": "Sodium hydroxide",
+     "tier": "broad",
+     "aliases": [
+      "NaOH",
+      "lye"
+     ]
+    },
+    {
+     "name": "Ammonia",
+     "tier": "broad",
+     "aliases": [
+      "NH3"
+     ]
+    },
+    {
+     "name": "Baking soda",
+     "tier": "broad",
+     "aliases": [
+      "sodium bicarbonate"
+     ]
+    },
+    {
+     "name": "Potassium hydroxide",
+     "tier": "medium",
+     "aliases": [
+      "KOH"
+     ]
+    },
+    {
+     "name": "Calcium hydroxide",
+     "tier": "medium",
+     "aliases": [
+      "slaked lime"
+     ]
+    },
+    {
+     "name": "Magnesium hydroxide",
+     "tier": "medium",
+     "aliases": [
+      "milk of magnesia"
+     ]
+    },
+    {
+     "name": "Bleach",
+     "tier": "medium"
+    },
+    {
+     "name": "Soap",
+     "tier": "medium"
+    },
+    {
+     "name": "Lithium hydroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Barium hydroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Strontium hydroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Cesium hydroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Calcium oxide",
+     "tier": "niche",
+     "aliases": [
+      "quicklime"
+     ]
+    },
+    {
+     "name": "Sodium carbonate",
+     "tier": "niche",
+     "aliases": [
+      "washing soda"
+     ]
+    },
+    {
+     "name": "Methylamine",
+     "tier": "niche"
+    },
+    {
+     "name": "Pyridine",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydroxide ion",
+     "tier": "niche"
+    },
+    {
+     "name": "Aniline",
+     "tier": "niche"
+    },
+    {
+     "name": "Rubidium hydroxide",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Vinegar",
+    "Lemon juice",
+    "Citric acid"
+   ]
+  },
+  {
+   "prompt": "Name a term from acid-base chemistry.",
+   "topic": "Acids and Bases",
+   "answers": [
+    {
+     "name": "pH",
+     "tier": "broad"
+    },
+    {
+     "name": "Acid",
+     "tier": "broad"
+    },
+    {
+     "name": "Base",
+     "tier": "broad"
+    },
+    {
+     "name": "Neutralization",
+     "tier": "broad"
+    },
+    {
+     "name": "Indicator",
+     "tier": "broad"
+    },
+    {
+     "name": "pOH",
+     "tier": "medium"
+    },
+    {
+     "name": "Titration",
+     "tier": "medium"
+    },
+    {
+     "name": "Buffer",
+     "tier": "medium"
+    },
+    {
+     "name": "Strong acid",
+     "tier": "medium"
+    },
+    {
+     "name": "Weak acid",
+     "tier": "medium"
+    },
+    {
+     "name": "Litmus paper",
+     "tier": "medium"
+    },
+    {
+     "name": "Phenolphthalein",
+     "tier": "medium"
+    },
+    {
+     "name": "Ka",
+     "tier": "niche",
+     "aliases": [
+      "acid dissociation constant"
+     ]
+    },
+    {
+     "name": "Kb",
+     "tier": "niche"
+    },
+    {
+     "name": "Kw",
+     "tier": "niche"
+    },
+    {
+     "name": "pKa",
+     "tier": "niche"
+    },
+    {
+     "name": "Conjugate acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Conjugate base",
+     "tier": "niche"
+    },
+    {
+     "name": "Equivalence point",
+     "tier": "niche"
+    },
+    {
+     "name": "Endpoint",
+     "tier": "niche"
+    },
+    {
+     "name": "Amphoteric",
+     "tier": "niche"
+    },
+    {
+     "name": "Henderson-Hasselbalch equation",
+     "tier": "niche",
+     "aliases": [
+      "Henderson-Hasselbalch"
+     ]
+    },
+    {
+     "name": "Bronsted-Lowry",
+     "tier": "niche",
+     "aliases": [
+      "Brønsted-Lowry"
+     ]
+    },
+    {
+     "name": "Arrhenius acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Lewis acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydronium ion",
+     "tier": "niche"
+    },
+    {
+     "name": "Polyprotic acid",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Catalyst",
+    "Enthalpy",
+    "Isotope"
+   ]
+  },
+  {
+   "prompt": "Name a gas law or a variable in one.",
+   "topic": "Gases",
+   "answers": [
+    {
+     "name": "Pressure",
+     "tier": "broad"
+    },
+    {
+     "name": "Volume",
+     "tier": "broad"
+    },
+    {
+     "name": "Temperature",
+     "tier": "broad"
+    },
+    {
+     "name": "Boyle's law",
+     "tier": "broad"
+    },
+    {
+     "name": "Charles's law",
+     "tier": "broad",
+     "aliases": [
+      "Charles law"
+     ]
+    },
+    {
+     "name": "Ideal gas law",
+     "tier": "medium",
+     "aliases": [
+      "PV equals nRT"
+     ]
+    },
+    {
+     "name": "Gay-Lussac's law",
+     "tier": "medium"
+    },
+    {
+     "name": "Avogadro's law",
+     "tier": "medium"
+    },
+    {
+     "name": "Combined gas law",
+     "tier": "medium"
+    },
+    {
+     "name": "Moles",
+     "tier": "medium"
+    },
+    {
+     "name": "Gas constant",
+     "tier": "medium",
+     "aliases": [
+      "R"
+     ]
+    },
+    {
+     "name": "Kelvin",
+     "tier": "medium"
+    },
+    {
+     "name": "Dalton's law of partial pressures",
+     "tier": "niche",
+     "aliases": [
+      "Dalton's law"
+     ]
+    },
+    {
+     "name": "Partial pressure",
+     "tier": "niche"
+    },
+    {
+     "name": "Graham's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Van der Waals equation",
+     "tier": "niche"
+    },
+    {
+     "name": "Kinetic molecular theory",
+     "tier": "niche"
+    },
+    {
+     "name": "STP",
+     "tier": "niche"
+    },
+    {
+     "name": "Effusion",
+     "tier": "niche"
+    },
+    {
+     "name": "Diffusion",
+     "tier": "niche"
+    },
+    {
+     "name": "Mole fraction",
+     "tier": "niche"
+    },
+    {
+     "name": "Real gas",
+     "tier": "niche"
+    },
+    {
+     "name": "Compressibility factor",
+     "tier": "niche"
+    },
+    {
+     "name": "Root mean square speed",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hooke's law",
+    "Ohm's law",
+    "Newton's second law"
+   ]
+  },
+  {
+   "prompt": "Name a unit of pressure or temperature.",
+   "topic": "Gases",
+   "answers": [
+    {
+     "name": "Celsius",
+     "tier": "broad"
+    },
+    {
+     "name": "Fahrenheit",
+     "tier": "broad"
+    },
+    {
+     "name": "Kelvin",
+     "tier": "broad"
+    },
+    {
+     "name": "Atmosphere",
+     "tier": "broad",
+     "aliases": [
+      "atm"
+     ]
+    },
+    {
+     "name": "Pascal",
+     "tier": "broad",
+     "aliases": [
+      "Pa"
+     ]
+    },
+    {
+     "name": "Kilopascal",
+     "tier": "medium",
+     "aliases": [
+      "kPa"
+     ]
+    },
+    {
+     "name": "mmHg",
+     "tier": "medium",
+     "aliases": [
+      "millimeters of mercury"
+     ]
+    },
+    {
+     "name": "Torr",
+     "tier": "medium"
+    },
+    {
+     "name": "PSI",
+     "tier": "medium",
+     "aliases": [
+      "pounds per square inch"
+     ]
+    },
+    {
+     "name": "Bar",
+     "tier": "medium"
+    },
+    {
+     "name": "Millibar",
+     "tier": "niche"
+    },
+    {
+     "name": "Rankine",
+     "tier": "niche"
+    },
+    {
+     "name": "Inches of mercury",
+     "tier": "niche",
+     "aliases": [
+      "inHg"
+     ]
+    },
+    {
+     "name": "Hectopascal",
+     "tier": "niche"
+    },
+    {
+     "name": "Megapascal",
+     "tier": "niche"
+    },
+    {
+     "name": "Barye",
+     "tier": "niche"
+    },
+    {
+     "name": "Réaumur",
+     "tier": "niche",
+     "aliases": [
+      "Reaumur"
+     ]
+    },
+    {
+     "name": "Dyne per square centimeter",
+     "tier": "niche"
+    },
+    {
+     "name": "Centimeters of water",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Joule",
+    "Newton",
+    "Mole",
+    "Liter"
+   ]
+  },
+  {
+   "prompt": "Name a phase change or a term from a phase diagram.",
+   "topic": "States of Matter",
+   "answers": [
+    {
+     "name": "Melting",
+     "tier": "broad"
+    },
+    {
+     "name": "Freezing",
+     "tier": "broad"
+    },
+    {
+     "name": "Boiling",
+     "tier": "broad",
+     "aliases": [
+      "vaporization"
+     ]
+    },
+    {
+     "name": "Condensation",
+     "tier": "broad"
+    },
+    {
+     "name": "Evaporation",
+     "tier": "broad"
+    },
+    {
+     "name": "Sublimation",
+     "tier": "medium"
+    },
+    {
+     "name": "Deposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Melting point",
+     "tier": "medium"
+    },
+    {
+     "name": "Boiling point",
+     "tier": "medium"
+    },
+    {
+     "name": "Triple point",
+     "tier": "medium"
+    },
+    {
+     "name": "Critical point",
+     "tier": "niche"
+    },
+    {
+     "name": "Supercritical fluid",
+     "tier": "niche"
+    },
+    {
+     "name": "Heat of fusion",
+     "tier": "niche",
+     "aliases": [
+      "enthalpy of fusion"
+     ]
+    },
+    {
+     "name": "Heat of vaporization",
+     "tier": "niche"
+    },
+    {
+     "name": "Vapor pressure",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal boiling point",
+     "tier": "niche"
+    },
+    {
+     "name": "Supercooling",
+     "tier": "niche"
+    },
+    {
+     "name": "Superheating",
+     "tier": "niche"
+    },
+    {
+     "name": "Heating curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Plasma",
+     "tier": "niche"
+    },
+    {
+     "name": "Ionization",
+     "tier": "niche"
+    },
+    {
+     "name": "Recombination",
+     "tier": "niche"
+    },
+    {
+     "name": "Phase boundary",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Combustion",
+    "Distillation",
+    "Precipitation"
+   ]
+  },
+  {
+   "prompt": "Name a state or phase of matter.",
+   "topic": "States of Matter",
+   "answers": [
+    {
+     "name": "Solid",
+     "tier": "broad"
+    },
+    {
+     "name": "Liquid",
+     "tier": "broad"
+    },
+    {
+     "name": "Gas",
+     "tier": "broad"
+    },
+    {
+     "name": "Plasma",
+     "tier": "broad"
+    },
+    {
+     "name": "Bose-Einstein condensate",
+     "tier": "medium"
+    },
+    {
+     "name": "Supercritical fluid",
+     "tier": "medium"
+    },
+    {
+     "name": "Crystal",
+     "tier": "medium",
+     "aliases": [
+      "crystalline solid"
+     ]
+    },
+    {
+     "name": "Amorphous solid",
+     "tier": "medium"
+    },
+    {
+     "name": "Liquid crystal",
+     "tier": "niche"
+    },
+    {
+     "name": "Superfluid",
+     "tier": "niche"
+    },
+    {
+     "name": "Fermionic condensate",
+     "tier": "niche"
+    },
+    {
+     "name": "Quark-gluon plasma",
+     "tier": "niche"
+    },
+    {
+     "name": "Degenerate matter",
+     "tier": "niche"
+    },
+    {
+     "name": "Glass",
+     "tier": "niche"
+    },
+    {
+     "name": "Colloid",
+     "tier": "niche"
+    },
+    {
+     "name": "Gel",
+     "tier": "niche"
+    },
+    {
+     "name": "Neutron-degenerate matter",
+     "tier": "niche"
+    },
+    {
+     "name": "Time crystal",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Element",
+    "Compound",
+    "Mixture"
+   ]
+  },
+  {
+   "prompt": "Name a type of mixture or a way to separate one.",
+   "topic": "Solutions",
+   "answers": [
+    {
+     "name": "Filtration",
+     "tier": "broad"
+    },
+    {
+     "name": "Distillation",
+     "tier": "broad"
+    },
+    {
+     "name": "Solution",
+     "tier": "broad"
+    },
+    {
+     "name": "Evaporation",
+     "tier": "broad"
+    },
+    {
+     "name": "Magnet",
+     "tier": "broad"
+    },
+    {
+     "name": "Chromatography",
+     "tier": "medium"
+    },
+    {
+     "name": "Decanting",
+     "tier": "medium",
+     "aliases": [
+      "decantation"
+     ]
+    },
+    {
+     "name": "Centrifuge",
+     "tier": "medium",
+     "aliases": [
+      "centrifugation"
+     ]
+    },
+    {
+     "name": "Suspension",
+     "tier": "medium"
+    },
+    {
+     "name": "Colloid",
+     "tier": "medium"
+    },
+    {
+     "name": "Homogeneous mixture",
+     "tier": "medium"
+    },
+    {
+     "name": "Heterogeneous mixture",
+     "tier": "medium"
+    },
+    {
+     "name": "Fractional distillation",
+     "tier": "niche"
+    },
+    {
+     "name": "Crystallization",
+     "tier": "niche"
+    },
+    {
+     "name": "Sublimation",
+     "tier": "niche"
+    },
+    {
+     "name": "Emulsion",
+     "tier": "niche"
+    },
+    {
+     "name": "Sieving",
+     "tier": "niche"
+    },
+    {
+     "name": "Paper chromatography",
+     "tier": "niche"
+    },
+    {
+     "name": "Gas chromatography",
+     "tier": "niche"
+    },
+    {
+     "name": "Extraction",
+     "tier": "niche"
+    },
+    {
+     "name": "Froth flotation",
+     "tier": "niche"
+    },
+    {
+     "name": "Tyndall effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Alloy",
+     "tier": "niche"
+    },
+    {
+     "name": "Aerosol",
+     "tier": "niche"
+    },
+    {
+     "name": "Foam",
+     "tier": "niche"
+    },
+    {
+     "name": "Gel",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Combustion",
+    "Titration",
+    "Electrolysis"
+   ]
+  },
+  {
+   "prompt": "Name a solution concentration unit or a solution term.",
+   "topic": "Solutions",
+   "answers": [
+    {
+     "name": "Solute",
+     "tier": "broad"
+    },
+    {
+     "name": "Solvent",
+     "tier": "broad"
+    },
+    {
+     "name": "Concentration",
+     "tier": "broad"
+    },
+    {
+     "name": "Saturated",
+     "tier": "broad"
+    },
+    {
+     "name": "Dilute",
+     "tier": "broad"
+    },
+    {
+     "name": "Molarity",
+     "tier": "medium"
+    },
+    {
+     "name": "Molality",
+     "tier": "medium"
+    },
+    {
+     "name": "Unsaturated",
+     "tier": "medium"
+    },
+    {
+     "name": "Supersaturated",
+     "tier": "medium"
+    },
+    {
+     "name": "Solubility",
+     "tier": "medium"
+    },
+    {
+     "name": "Concentrated",
+     "tier": "medium"
+    },
+    {
+     "name": "Parts per million",
+     "tier": "medium",
+     "aliases": [
+      "ppm"
+     ]
+    },
+    {
+     "name": "Mole fraction",
+     "tier": "niche"
+    },
+    {
+     "name": "Percent by mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Normality",
+     "tier": "niche"
+    },
+    {
+     "name": "Colligative properties",
+     "tier": "niche"
+    },
+    {
+     "name": "Boiling point elevation",
+     "tier": "niche"
+    },
+    {
+     "name": "Freezing point depression",
+     "tier": "niche"
+    },
+    {
+     "name": "Osmotic pressure",
+     "tier": "niche"
+    },
+    {
+     "name": "Henry's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Solubility curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Miscible",
+     "tier": "niche"
+    },
+    {
+     "name": "Immiscible",
+     "tier": "niche"
+    },
+    {
+     "name": "Electrolyte",
+     "tier": "niche"
+    },
+    {
+     "name": "Van 't Hoff factor",
+     "tier": "niche"
+    },
+    {
+     "name": "Dilution formula",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Half-life",
+    "Enthalpy",
+    "Isotope"
+   ]
+  },
+  {
+   "prompt": "Name a factor that changes the rate of a reaction.",
+   "topic": "Kinetics",
+   "answers": [
+    {
+     "name": "Temperature",
+     "tier": "broad"
+    },
+    {
+     "name": "Concentration",
+     "tier": "broad"
+    },
+    {
+     "name": "Catalyst",
+     "tier": "broad"
+    },
+    {
+     "name": "Surface area",
+     "tier": "broad"
+    },
+    {
+     "name": "Pressure",
+     "tier": "medium"
+    },
+    {
+     "name": "Activation energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Inhibitor",
+     "tier": "medium"
+    },
+    {
+     "name": "Stirring",
+     "tier": "medium"
+    },
+    {
+     "name": "Particle size",
+     "tier": "medium"
+    },
+    {
+     "name": "Nature of reactants",
+     "tier": "niche"
+    },
+    {
+     "name": "Collision frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Orientation of collisions",
+     "tier": "niche",
+     "aliases": [
+      "orientation"
+     ]
+    },
+    {
+     "name": "Enzyme",
+     "tier": "niche"
+    },
+    {
+     "name": "Light",
+     "tier": "niche"
+    },
+    {
+     "name": "Rate constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Solvent",
+     "tier": "niche"
+    },
+    {
+     "name": "Ionic strength",
+     "tier": "niche"
+    },
+    {
+     "name": "Homogeneous catalyst",
+     "tier": "niche"
+    },
+    {
+     "name": "Heterogeneous catalyst",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mass of products",
+    "Color of the container",
+    "Molar mass of the flask"
+   ]
+  },
+  {
+   "prompt": "Name a term from chemical kinetics.",
+   "topic": "Kinetics",
+   "answers": [
+    {
+     "name": "Reaction rate",
+     "tier": "broad",
+     "aliases": [
+      "rate"
+     ]
+    },
+    {
+     "name": "Catalyst",
+     "tier": "broad"
+    },
+    {
+     "name": "Activation energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Collision theory",
+     "tier": "broad"
+    },
+    {
+     "name": "Rate law",
+     "tier": "medium"
+    },
+    {
+     "name": "Rate constant",
+     "tier": "medium"
+    },
+    {
+     "name": "Reaction order",
+     "tier": "medium"
+    },
+    {
+     "name": "Half-life",
+     "tier": "medium"
+    },
+    {
+     "name": "Activated complex",
+     "tier": "medium",
+     "aliases": [
+      "transition state"
+     ]
+    },
+    {
+     "name": "Intermediate",
+     "tier": "medium"
+    },
+    {
+     "name": "Rate-determining step",
+     "tier": "niche",
+     "aliases": [
+      "rate-limiting step"
+     ]
+    },
+    {
+     "name": "Elementary step",
+     "tier": "niche"
+    },
+    {
+     "name": "Reaction mechanism",
+     "tier": "niche"
+    },
+    {
+     "name": "Arrhenius equation",
+     "tier": "niche"
+    },
+    {
+     "name": "Zero order",
+     "tier": "niche"
+    },
+    {
+     "name": "First order",
+     "tier": "niche"
+    },
+    {
+     "name": "Second order",
+     "tier": "niche"
+    },
+    {
+     "name": "Frequency factor",
+     "tier": "niche"
+    },
+    {
+     "name": "Integrated rate law",
+     "tier": "niche"
+    },
+    {
+     "name": "Pseudo-first-order",
+     "tier": "niche"
+    },
+    {
+     "name": "Molecularity",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy diagram",
+     "tier": "niche"
+    },
+    {
+     "name": "Enzyme kinetics",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Le Chatelier's principle",
+    "Entropy",
+    "Molarity"
+   ]
+  },
+  {
+   "prompt": "Name a stress that shifts an equilibrium, or an equilibrium term.",
+   "topic": "Equilibrium",
+   "answers": [
+    {
+     "name": "Equilibrium",
+     "tier": "broad"
+    },
+    {
+     "name": "Le Chatelier's principle",
+     "tier": "broad",
+     "aliases": [
+      "Le Chatelier"
+     ]
+    },
+    {
+     "name": "Temperature",
+     "tier": "broad"
+    },
+    {
+     "name": "Pressure",
+     "tier": "broad"
+    },
+    {
+     "name": "Concentration",
+     "tier": "broad"
+    },
+    {
+     "name": "Equilibrium constant",
+     "tier": "medium",
+     "aliases": [
+      "K"
+     ]
+    },
+    {
+     "name": "Keq",
+     "tier": "medium"
+    },
+    {
+     "name": "Reversible reaction",
+     "tier": "medium"
+    },
+    {
+     "name": "Dynamic equilibrium",
+     "tier": "medium"
+    },
+    {
+     "name": "Kc",
+     "tier": "medium"
+    },
+    {
+     "name": "Kp",
+     "tier": "medium"
+    },
+    {
+     "name": "Reaction quotient",
+     "tier": "niche",
+     "aliases": [
+      "Q"
+     ]
+    },
+    {
+     "name": "Ksp",
+     "tier": "niche",
+     "aliases": [
+      "solubility product"
+     ]
+    },
+    {
+     "name": "Common ion effect",
+     "tier": "niche"
+    },
+    {
+     "name": "ICE table",
+     "tier": "niche"
+    },
+    {
+     "name": "Adding a catalyst",
+     "tier": "niche"
+    },
+    {
+     "name": "Inert gas",
+     "tier": "niche"
+    },
+    {
+     "name": "Ka",
+     "tier": "niche"
+    },
+    {
+     "name": "Kb",
+     "tier": "niche"
+    },
+    {
+     "name": "Kw",
+     "tier": "niche"
+    },
+    {
+     "name": "Homogeneous equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Heterogeneous equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Kf",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Activation energy",
+    "Rate law",
+    "Half-life"
+   ]
+  },
+  {
+   "prompt": "Name a thermodynamics or thermochemistry term.",
+   "topic": "Thermochemistry",
+   "answers": [
+    {
+     "name": "Heat",
+     "tier": "broad"
+    },
+    {
+     "name": "Energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Temperature",
+     "tier": "broad"
+    },
+    {
+     "name": "Exothermic",
+     "tier": "broad"
+    },
+    {
+     "name": "Endothermic",
+     "tier": "broad"
+    },
+    {
+     "name": "Enthalpy",
+     "tier": "medium"
+    },
+    {
+     "name": "Entropy",
+     "tier": "medium"
+    },
+    {
+     "name": "Specific heat",
+     "tier": "medium"
+    },
+    {
+     "name": "Calorimetry",
+     "tier": "medium",
+     "aliases": [
+      "calorimeter"
+     ]
+    },
+    {
+     "name": "Joule",
+     "tier": "medium"
+    },
+    {
+     "name": "Calorie",
+     "tier": "medium"
+    },
+    {
+     "name": "Gibbs free energy",
+     "tier": "medium",
+     "aliases": [
+      "free energy"
+     ]
+    },
+    {
+     "name": "Hess's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Heat of formation",
+     "tier": "niche",
+     "aliases": [
+      "enthalpy of formation"
+     ]
+    },
+    {
+     "name": "Heat capacity",
+     "tier": "niche"
+    },
+    {
+     "name": "Bond enthalpy",
+     "tier": "niche",
+     "aliases": [
+      "bond energy"
+     ]
+    },
+    {
+     "name": "Spontaneous",
+     "tier": "niche"
+    },
+    {
+     "name": "State function",
+     "tier": "niche"
+    },
+    {
+     "name": "Standard conditions",
+     "tier": "niche"
+    },
+    {
+     "name": "Adiabatic",
+     "tier": "niche"
+    },
+    {
+     "name": "First law of thermodynamics",
+     "tier": "niche"
+    },
+    {
+     "name": "Second law of thermodynamics",
+     "tier": "niche"
+    },
+    {
+     "name": "Third law of thermodynamics",
+     "tier": "niche"
+    },
+    {
+     "name": "Coffee-cup calorimeter",
+     "tier": "niche"
+    },
+    {
+     "name": "Bomb calorimeter",
+     "tier": "niche"
+    },
+    {
+     "name": "Heat of combustion",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Molarity",
+    "Half-life",
+    "Isotope"
+   ]
+  },
+  {
+   "prompt": "Name a term from redox or electrochemistry.",
+   "topic": "Electrochemistry",
+   "answers": [
+    {
+     "name": "Oxidation",
+     "tier": "broad"
+    },
+    {
+     "name": "Reduction",
+     "tier": "broad"
+    },
+    {
+     "name": "Battery",
+     "tier": "broad"
+    },
+    {
+     "name": "Electrode",
+     "tier": "broad",
+     "aliases": [
+      "electrodes"
+     ]
+    },
+    {
+     "name": "Electrolysis",
+     "tier": "broad"
+    },
+    {
+     "name": "Anode",
+     "tier": "medium"
+    },
+    {
+     "name": "Cathode",
+     "tier": "medium"
+    },
+    {
+     "name": "Oxidation number",
+     "tier": "medium",
+     "aliases": [
+      "oxidation state"
+     ]
+    },
+    {
+     "name": "Oxidizing agent",
+     "tier": "medium"
+    },
+    {
+     "name": "Reducing agent",
+     "tier": "medium"
+    },
+    {
+     "name": "Galvanic cell",
+     "tier": "medium",
+     "aliases": [
+      "voltaic cell"
+     ]
+    },
+    {
+     "name": "Salt bridge",
+     "tier": "medium"
+    },
+    {
+     "name": "Electrolytic cell",
+     "tier": "niche"
+    },
+    {
+     "name": "Half-reaction",
+     "tier": "niche",
+     "aliases": [
+      "half reaction"
+     ]
+    },
+    {
+     "name": "Standard reduction potential",
+     "tier": "niche"
+    },
+    {
+     "name": "Cell potential",
+     "tier": "niche",
+     "aliases": [
+      "EMF"
+     ]
+    },
+    {
+     "name": "Nernst equation",
+     "tier": "niche"
+    },
+    {
+     "name": "Faraday constant",
+     "tier": "niche",
+     "aliases": [
+      "Faraday's constant"
+     ]
+    },
+    {
+     "name": "Standard hydrogen electrode",
+     "tier": "niche"
+    },
+    {
+     "name": "Corrosion",
+     "tier": "niche"
+    },
+    {
+     "name": "Electroplating",
+     "tier": "niche"
+    },
+    {
+     "name": "LEO says GER",
+     "tier": "niche",
+     "aliases": [
+      "OIL RIG"
+     ]
+    },
+    {
+     "name": "Concentration cell",
+     "tier": "niche"
+    },
+    {
+     "name": "Sacrificial anode",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Titration",
+    "Distillation",
+    "Fission"
+   ]
+  },
+  {
+   "prompt": "Name a type of radioactive decay or a nuclear-chemistry term.",
+   "topic": "Nuclear Chemistry",
+   "answers": [
+    {
+     "name": "Alpha decay",
+     "tier": "broad",
+     "aliases": [
+      "alpha"
+     ]
+    },
+    {
+     "name": "Beta decay",
+     "tier": "broad",
+     "aliases": [
+      "beta"
+     ]
+    },
+    {
+     "name": "Gamma ray",
+     "tier": "broad",
+     "aliases": [
+      "gamma"
+     ]
+    },
+    {
+     "name": "Half-life",
+     "tier": "broad"
+    },
+    {
+     "name": "Radiation",
+     "tier": "broad"
+    },
+    {
+     "name": "Fission",
+     "tier": "medium",
+     "aliases": [
+      "nuclear fission"
+     ]
+    },
+    {
+     "name": "Fusion",
+     "tier": "medium",
+     "aliases": [
+      "nuclear fusion"
+     ]
+    },
+    {
+     "name": "Isotope",
+     "tier": "medium",
+     "aliases": [
+      "isotopes"
+     ]
+    },
+    {
+     "name": "Radioactivity",
+     "tier": "medium"
+    },
+    {
+     "name": "Positron emission",
+     "tier": "medium"
+    },
+    {
+     "name": "Electron capture",
+     "tier": "niche"
+    },
+    {
+     "name": "Beta plus decay",
+     "tier": "niche"
+    },
+    {
+     "name": "Beta minus decay",
+     "tier": "niche"
+    },
+    {
+     "name": "Chain reaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Critical mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Transmutation",
+     "tier": "niche"
+    },
+    {
+     "name": "Mass defect",
+     "tier": "niche"
+    },
+    {
+     "name": "Binding energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Radioisotope",
+     "tier": "niche"
+    },
+    {
+     "name": "Carbon dating",
+     "tier": "niche",
+     "aliases": [
+      "carbon-14 dating",
+      "radiocarbon dating"
+     ]
+    },
+    {
+     "name": "Geiger counter",
+     "tier": "niche"
+    },
+    {
+     "name": "Neutron emission",
+     "tier": "niche"
+    },
+    {
+     "name": "Band of stability",
+     "tier": "niche"
+    },
+    {
+     "name": "Daughter nucleus",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Combustion",
+    "Electrolysis",
+    "Sublimation"
+   ]
+  },
+  {
+   "prompt": "Name a piece of chemistry lab equipment.",
+   "topic": "Lab Skills",
+   "answers": [
+    {
+     "name": "Beaker",
+     "tier": "broad"
+    },
+    {
+     "name": "Test tube",
+     "tier": "broad"
+    },
+    {
+     "name": "Bunsen burner",
+     "tier": "broad"
+    },
+    {
+     "name": "Goggles",
+     "tier": "broad",
+     "aliases": [
+      "safety goggles"
+     ]
+    },
+    {
+     "name": "Graduated cylinder",
+     "tier": "broad"
+    },
+    {
+     "name": "Thermometer",
+     "tier": "broad"
+    },
+    {
+     "name": "Erlenmeyer flask",
+     "tier": "medium"
+    },
+    {
+     "name": "Pipette",
+     "tier": "medium",
+     "aliases": [
+      "pipet"
+     ]
+    },
+    {
+     "name": "Burette",
+     "tier": "medium",
+     "aliases": [
+      "buret"
+     ]
+    },
+    {
+     "name": "Funnel",
+     "tier": "medium"
+    },
+    {
+     "name": "Balance",
+     "tier": "medium",
+     "aliases": [
+      "scale"
+     ]
+    },
+    {
+     "name": "Ring stand",
+     "tier": "medium"
+    },
+    {
+     "name": "Test tube rack",
+     "tier": "medium"
+    },
+    {
+     "name": "Crucible",
+     "tier": "medium"
+    },
+    {
+     "name": "Volumetric flask",
+     "tier": "medium"
+    },
+    {
+     "name": "Florence flask",
+     "tier": "niche"
+    },
+    {
+     "name": "Evaporating dish",
+     "tier": "niche"
+    },
+    {
+     "name": "Watch glass",
+     "tier": "niche"
+    },
+    {
+     "name": "Desiccator",
+     "tier": "niche"
+    },
+    {
+     "name": "Mortar and pestle",
+     "tier": "niche"
+    },
+    {
+     "name": "Clay triangle",
+     "tier": "niche"
+    },
+    {
+     "name": "Wire gauze",
+     "tier": "niche"
+    },
+    {
+     "name": "Fume hood",
+     "tier": "niche"
+    },
+    {
+     "name": "Condenser",
+     "tier": "niche"
+    },
+    {
+     "name": "Separatory funnel",
+     "tier": "niche"
+    },
+    {
+     "name": "Büchner funnel",
+     "tier": "niche",
+     "aliases": [
+      "Buchner funnel"
+     ]
+    },
+    {
+     "name": "Wash bottle",
+     "tier": "niche"
+    },
+    {
+     "name": "Crucible tongs",
+     "tier": "niche"
+    },
+    {
+     "name": "Spatula",
+     "tier": "niche"
+    },
+    {
+     "name": "Scoopula",
+     "tier": "niche"
+    },
+    {
+     "name": "Hot plate",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Microscope slide",
+    "Telescope",
+    "Petri dish"
+   ]
+  },
+  {
+   "prompt": "Name a lab safety rule or piece of safety equipment.",
+   "topic": "Lab Skills",
+   "answers": [
+    {
+     "name": "Goggles",
+     "tier": "broad"
+    },
+    {
+     "name": "Lab coat",
+     "tier": "broad"
+    },
+    {
+     "name": "Gloves",
+     "tier": "broad"
+    },
+    {
+     "name": "Fire extinguisher",
+     "tier": "broad"
+    },
+    {
+     "name": "No eating",
+     "tier": "broad",
+     "aliases": [
+      "no food or drink"
+     ]
+    },
+    {
+     "name": "Eyewash station",
+     "tier": "medium",
+     "aliases": [
+      "eye wash"
+     ]
+    },
+    {
+     "name": "Safety shower",
+     "tier": "medium"
+    },
+    {
+     "name": "Fire blanket",
+     "tier": "medium"
+    },
+    {
+     "name": "Fume hood",
+     "tier": "medium"
+    },
+    {
+     "name": "Tie back long hair",
+     "tier": "medium"
+    },
+    {
+     "name": "Closed-toe shoes",
+     "tier": "medium"
+    },
+    {
+     "name": "SDS",
+     "tier": "niche",
+     "aliases": [
+      "safety data sheet",
+      "MSDS"
+     ]
+    },
+    {
+     "name": "First aid kit",
+     "tier": "niche"
+    },
+    {
+     "name": "Waft to smell",
+     "tier": "niche",
+     "aliases": [
+      "wafting"
+     ]
+    },
+    {
+     "name": "Add acid to water",
+     "tier": "niche"
+    },
+    {
+     "name": "Never pipette by mouth",
+     "tier": "niche"
+    },
+    {
+     "name": "Sharps container",
+     "tier": "niche"
+    },
+    {
+     "name": "Spill kit",
+     "tier": "niche"
+    },
+    {
+     "name": "Broken glass container",
+     "tier": "niche"
+    },
+    {
+     "name": "Label all containers",
+     "tier": "niche"
+    },
+    {
+     "name": "Never return chemicals to stock bottle",
+     "tier": "niche"
+    },
+    {
+     "name": "GHS pictograms",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Run in the lab",
+    "Taste chemicals",
+    "Leave burner unattended"
+   ]
+  },
+  {
+   "prompt": "Name a functional group in organic chemistry.",
+   "topic": "Organic Chemistry",
+   "answers": [
+    {
+     "name": "Alcohol",
+     "tier": "broad",
+     "aliases": [
+      "hydroxyl"
+     ]
+    },
+    {
+     "name": "Carboxylic acid",
+     "tier": "broad",
+     "aliases": [
+      "carboxyl"
+     ]
+    },
+    {
+     "name": "Amine",
+     "tier": "broad",
+     "aliases": [
+      "amino"
+     ]
+    },
+    {
+     "name": "Aldehyde",
+     "tier": "medium"
+    },
+    {
+     "name": "Ketone",
+     "tier": "medium"
+    },
+    {
+     "name": "Ester",
+     "tier": "medium"
+    },
+    {
+     "name": "Ether",
+     "tier": "medium"
+    },
+    {
+     "name": "Amide",
+     "tier": "medium"
+    },
+    {
+     "name": "Alkene",
+     "tier": "medium"
+    },
+    {
+     "name": "Alkyne",
+     "tier": "medium"
+    },
+    {
+     "name": "Alkane",
+     "tier": "medium"
+    },
+    {
+     "name": "Carbonyl",
+     "tier": "niche"
+    },
+    {
+     "name": "Nitrile",
+     "tier": "niche"
+    },
+    {
+     "name": "Thiol",
+     "tier": "niche",
+     "aliases": [
+      "sulfhydryl"
+     ]
+    },
+    {
+     "name": "Phenyl",
+     "tier": "niche",
+     "aliases": [
+      "phenol"
+     ]
+    },
+    {
+     "name": "Halide",
+     "tier": "niche",
+     "aliases": [
+      "haloalkane",
+      "alkyl halide"
+     ]
+    },
+    {
+     "name": "Anhydride",
+     "tier": "niche"
+    },
+    {
+     "name": "Imine",
+     "tier": "niche"
+    },
+    {
+     "name": "Nitro group",
+     "tier": "niche",
+     "aliases": [
+      "nitro"
+     ]
+    },
+    {
+     "name": "Phosphate group",
+     "tier": "niche"
+    },
+    {
+     "name": "Sulfonic acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Acyl chloride",
+     "tier": "niche"
+    },
+    {
+     "name": "Epoxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Azide",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hydroxide",
+    "Sulfate",
+    "Nitrate"
+   ]
+  },
+  {
+   "prompt": "Name an alkane or other hydrocarbon.",
+   "topic": "Organic Chemistry",
+   "answers": [
+    {
+     "name": "Methane",
+     "tier": "broad"
+    },
+    {
+     "name": "Ethane",
+     "tier": "broad"
+    },
+    {
+     "name": "Propane",
+     "tier": "broad"
+    },
+    {
+     "name": "Butane",
+     "tier": "broad"
+    },
+    {
+     "name": "Octane",
+     "tier": "broad"
+    },
+    {
+     "name": "Pentane",
+     "tier": "medium"
+    },
+    {
+     "name": "Hexane",
+     "tier": "medium"
+    },
+    {
+     "name": "Heptane",
+     "tier": "medium"
+    },
+    {
+     "name": "Benzene",
+     "tier": "medium"
+    },
+    {
+     "name": "Ethylene",
+     "tier": "medium",
+     "aliases": [
+      "ethene"
+     ]
+    },
+    {
+     "name": "Acetylene",
+     "tier": "medium",
+     "aliases": [
+      "ethyne"
+     ]
+    },
+    {
+     "name": "Propene",
+     "tier": "medium"
+    },
+    {
+     "name": "Nonane",
+     "tier": "niche"
+    },
+    {
+     "name": "Decane",
+     "tier": "niche"
+    },
+    {
+     "name": "Isobutane",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyclohexane",
+     "tier": "niche"
+    },
+    {
+     "name": "Toluene",
+     "tier": "niche"
+    },
+    {
+     "name": "Naphthalene",
+     "tier": "niche"
+    },
+    {
+     "name": "Isoprene",
+     "tier": "niche"
+    },
+    {
+     "name": "Butadiene",
+     "tier": "niche"
+    },
+    {
+     "name": "Xylene",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyclopropane",
+     "tier": "niche"
+    },
+    {
+     "name": "Styrene",
+     "tier": "niche"
+    },
+    {
+     "name": "Undecane",
+     "tier": "niche"
+    },
+    {
+     "name": "Eicosane",
+     "tier": "niche"
+    },
+    {
+     "name": "Anthracene",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ethanol",
+    "Methanol",
+    "Acetone"
+   ]
+  },
+  {
+   "prompt": "Name a polymer or plastic.",
+   "topic": "Organic Chemistry",
+   "answers": [
+    {
+     "name": "Plastic",
+     "tier": "broad"
+    },
+    {
+     "name": "Nylon",
+     "tier": "broad"
+    },
+    {
+     "name": "Rubber",
+     "tier": "broad"
+    },
+    {
+     "name": "Polyester",
+     "tier": "broad"
+    },
+    {
+     "name": "Polyethylene",
+     "tier": "broad"
+    },
+    {
+     "name": "PVC",
+     "tier": "medium",
+     "aliases": [
+      "polyvinyl chloride"
+     ]
+    },
+    {
+     "name": "Polystyrene",
+     "tier": "medium",
+     "aliases": [
+      "styrofoam"
+     ]
+    },
+    {
+     "name": "Teflon",
+     "tier": "medium",
+     "aliases": [
+      "PTFE"
+     ]
+    },
+    {
+     "name": "Kevlar",
+     "tier": "medium"
+    },
+    {
+     "name": "Silicone",
+     "tier": "medium"
+    },
+    {
+     "name": "Polypropylene",
+     "tier": "medium"
+    },
+    {
+     "name": "Cellulose",
+     "tier": "medium"
+    },
+    {
+     "name": "Protein",
+     "tier": "medium",
+     "aliases": [
+      "proteins"
+     ]
+    },
+    {
+     "name": "DNA",
+     "tier": "medium"
+    },
+    {
+     "name": "Polycarbonate",
+     "tier": "niche"
+    },
+    {
+     "name": "PET",
+     "tier": "niche",
+     "aliases": [
+      "polyethylene terephthalate"
+     ]
+    },
+    {
+     "name": "Bakelite",
+     "tier": "niche"
+    },
+    {
+     "name": "Acrylic",
+     "tier": "niche",
+     "aliases": [
+      "plexiglass",
+      "PMMA"
+     ]
+    },
+    {
+     "name": "Neoprene",
+     "tier": "niche"
+    },
+    {
+     "name": "Spandex",
+     "tier": "niche",
+     "aliases": [
+      "lycra"
+     ]
+    },
+    {
+     "name": "Starch",
+     "tier": "niche"
+    },
+    {
+     "name": "Chitin",
+     "tier": "niche"
+    },
+    {
+     "name": "Polyurethane",
+     "tier": "niche"
+    },
+    {
+     "name": "Vulcanized rubber",
+     "tier": "niche"
+    },
+    {
+     "name": "HDPE",
+     "tier": "niche"
+    },
+    {
+     "name": "LDPE",
+     "tier": "niche"
+    },
+    {
+     "name": "Epoxy",
+     "tier": "niche"
+    },
+    {
+     "name": "Polylactic acid",
+     "tier": "niche",
+     "aliases": [
+      "PLA"
+     ]
+    },
+    {
+     "name": "Saran",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Glass",
+    "Steel",
+    "Ceramic"
+   ]
+  },
+  {
+   "prompt": "Name a scientist known for a law or discovery in chemistry.",
+   "topic": "History of Chemistry",
+   "answers": [
+    {
+     "name": "Dmitri Mendeleev",
+     "tier": "broad",
+     "aliases": [
+      "Mendeleev"
+     ]
+    },
+    {
+     "name": "Marie Curie",
+     "tier": "broad",
+     "aliases": [
+      "Curie"
+     ]
+    },
+    {
+     "name": "Antoine Lavoisier",
+     "tier": "broad",
+     "aliases": [
+      "Lavoisier"
+     ]
+    },
+    {
+     "name": "John Dalton",
+     "tier": "broad",
+     "aliases": [
+      "Dalton"
+     ]
+    },
+    {
+     "name": "Robert Boyle",
+     "tier": "medium",
+     "aliases": [
+      "Boyle"
+     ]
+    },
+    {
+     "name": "Jacques Charles",
+     "tier": "medium",
+     "aliases": [
+      "Charles"
+     ]
+    },
+    {
+     "name": "Amedeo Avogadro",
+     "tier": "medium",
+     "aliases": [
+      "Avogadro"
+     ]
+    },
+    {
+     "name": "Linus Pauling",
+     "tier": "medium",
+     "aliases": [
+      "Pauling"
+     ]
+    },
+    {
+     "name": "Gilbert Lewis",
+     "tier": "medium",
+     "aliases": [
+      "G.N. Lewis"
+     ]
+    },
+    {
+     "name": "Henri Le Chatelier",
+     "tier": "niche",
+     "aliases": [
+      "Le Chatelier"
+     ]
+    },
+    {
+     "name": "Svante Arrhenius",
+     "tier": "niche",
+     "aliases": [
+      "Arrhenius"
+     ]
+    },
+    {
+     "name": "Fritz Haber",
+     "tier": "niche",
+     "aliases": [
+      "Haber"
+     ]
+    },
+    {
+     "name": "Michael Faraday",
+     "tier": "niche",
+     "aliases": [
+      "Faraday"
+     ]
+    },
+    {
+     "name": "Humphry Davy",
+     "tier": "niche",
+     "aliases": [
+      "Davy"
+     ]
+    },
+    {
+     "name": "Joseph Priestley",
+     "tier": "niche",
+     "aliases": [
+      "Priestley"
+     ]
+    },
+    {
+     "name": "Henry Cavendish",
+     "tier": "niche",
+     "aliases": [
+      "Cavendish"
+     ]
+    },
+    {
+     "name": "Joseph Gay-Lussac",
+     "tier": "niche",
+     "aliases": [
+      "Gay-Lussac"
+     ]
+    },
+    {
+     "name": "Josiah Willard Gibbs",
+     "tier": "niche",
+     "aliases": [
+      "Gibbs"
+     ]
+    },
+    {
+     "name": "Rosalind Franklin",
+     "tier": "niche"
+    },
+    {
+     "name": "Dorothy Hodgkin",
+     "tier": "niche",
+     "aliases": [
+      "Hodgkin"
+     ]
+    },
+    {
+     "name": "Glenn Seaborg",
+     "tier": "niche",
+     "aliases": [
+      "Seaborg"
+     ]
+    },
+    {
+     "name": "Alfred Nobel",
+     "tier": "niche",
+     "aliases": [
+      "Nobel"
+     ]
+    },
+    {
+     "name": "Germain Hess",
+     "tier": "niche",
+     "aliases": [
+      "Hess"
+     ]
+    },
+    {
+     "name": "Walther Nernst",
+     "tier": "niche",
+     "aliases": [
+      "Nernst"
+     ]
+    }
+   ],
+   "decoys": [
+    "Gregor Mendel",
+    "Charles Darwin",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "prompt": "Name an element named after a place.",
+   "topic": "Periodic Table",
+   "answers": [
+    {
+     "name": "Americium",
+     "tier": "broad"
+    },
+    {
+     "name": "Francium",
+     "tier": "broad"
+    },
+    {
+     "name": "Germanium",
+     "tier": "broad"
+    },
+    {
+     "name": "Polonium",
+     "tier": "broad"
+    },
+    {
+     "name": "Californium",
+     "tier": "medium"
+    },
+    {
+     "name": "Berkelium",
+     "tier": "medium"
+    },
+    {
+     "name": "Europium",
+     "tier": "medium"
+    },
+    {
+     "name": "Gallium",
+     "tier": "medium"
+    },
+    {
+     "name": "Scandium",
+     "tier": "medium"
+    },
+    {
+     "name": "Ruthenium",
+     "tier": "medium"
+    },
+    {
+     "name": "Strontium",
+     "tier": "niche"
+    },
+    {
+     "name": "Ytterbium",
+     "tier": "niche"
+    },
+    {
+     "name": "Yttrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Terbium",
+     "tier": "niche"
+    },
+    {
+     "name": "Erbium",
+     "tier": "niche"
+    },
+    {
+     "name": "Holmium",
+     "tier": "niche"
+    },
+    {
+     "name": "Lutetium",
+     "tier": "niche"
+    },
+    {
+     "name": "Hafnium",
+     "tier": "niche"
+    },
+    {
+     "name": "Thulium",
+     "tier": "niche"
+    },
+    {
+     "name": "Darmstadtium",
+     "tier": "niche"
+    },
+    {
+     "name": "Dubnium",
+     "tier": "niche"
+    },
+    {
+     "name": "Hassium",
+     "tier": "niche"
+    },
+    {
+     "name": "Nihonium",
+     "tier": "niche"
+    },
+    {
+     "name": "Moscovium",
+     "tier": "niche"
+    },
+    {
+     "name": "Tennessine",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnesium",
+     "tier": "niche"
+    },
+    {
+     "name": "Copper",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhenium",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Einsteinium",
+    "Curium",
+    "Nobelium",
+    "Mendelevium"
+   ]
+  },
+  {
+   "prompt": "Name an element named after a person.",
+   "topic": "Periodic Table",
+   "answers": [
+    {
+     "name": "Einsteinium",
+     "tier": "broad"
+    },
+    {
+     "name": "Curium",
+     "tier": "broad"
+    },
+    {
+     "name": "Nobelium",
+     "tier": "broad"
+    },
+    {
+     "name": "Mendelevium",
+     "tier": "medium"
+    },
+    {
+     "name": "Fermium",
+     "tier": "medium"
+    },
+    {
+     "name": "Lawrencium",
+     "tier": "medium"
+    },
+    {
+     "name": "Seaborgium",
+     "tier": "medium"
+    },
+    {
+     "name": "Bohrium",
+     "tier": "medium"
+    },
+    {
+     "name": "Rutherfordium",
+     "tier": "niche"
+    },
+    {
+     "name": "Meitnerium",
+     "tier": "niche"
+    },
+    {
+     "name": "Roentgenium",
+     "tier": "niche"
+    },
+    {
+     "name": "Copernicium",
+     "tier": "niche"
+    },
+    {
+     "name": "Flerovium",
+     "tier": "niche"
+    },
+    {
+     "name": "Oganesson",
+     "tier": "niche"
+    },
+    {
+     "name": "Gadolinium",
+     "tier": "niche"
+    },
+    {
+     "name": "Samarium",
+     "tier": "niche"
+    },
+    {
+     "name": "Thorium",
+     "tier": "niche"
+    },
+    {
+     "name": "Promethium",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Californium",
+    "Americium",
+    "Polonium",
+    "Francium"
+   ]
+  },
+  {
+   "prompt": "Name a precious metal or a metal used to make coins.",
+   "topic": "Periodic Table",
+   "answers": [
+    {
+     "name": "Gold",
+     "tier": "broad"
+    },
+    {
+     "name": "Silver",
+     "tier": "broad"
+    },
+    {
+     "name": "Copper",
+     "tier": "broad"
+    },
+    {
+     "name": "Platinum",
+     "tier": "broad"
+    },
+    {
+     "name": "Nickel",
+     "tier": "medium"
+    },
+    {
+     "name": "Zinc",
+     "tier": "medium"
+    },
+    {
+     "name": "Palladium",
+     "tier": "medium"
+    },
+    {
+     "name": "Aluminum",
+     "tier": "medium"
+    },
+    {
+     "name": "Bronze",
+     "tier": "medium"
+    },
+    {
+     "name": "Brass",
+     "tier": "medium"
+    },
+    {
+     "name": "Rhodium",
+     "tier": "niche"
+    },
+    {
+     "name": "Iridium",
+     "tier": "niche"
+    },
+    {
+     "name": "Osmium",
+     "tier": "niche"
+    },
+    {
+     "name": "Ruthenium",
+     "tier": "niche"
+    },
+    {
+     "name": "Manganese",
+     "tier": "niche"
+    },
+    {
+     "name": "Tin",
+     "tier": "niche"
+    },
+    {
+     "name": "Cupronickel",
+     "tier": "niche"
+    },
+    {
+     "name": "Electrum",
+     "tier": "niche"
+    },
+    {
+     "name": "Iron",
+     "tier": "niche"
+    },
+    {
+     "name": "Steel",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lead",
+    "Mercury",
+    "Sodium",
+    "Uranium"
+   ]
+  },
+  {
+   "prompt": "Name an allotrope of an element.",
+   "topic": "Chemical Bonding",
+   "answers": [
+    {
+     "name": "Diamond",
+     "tier": "broad"
+    },
+    {
+     "name": "Graphite",
+     "tier": "broad"
+    },
+    {
+     "name": "Ozone",
+     "tier": "broad"
+    },
+    {
+     "name": "Graphene",
+     "tier": "medium"
+    },
+    {
+     "name": "Buckminsterfullerene",
+     "tier": "medium",
+     "aliases": [
+      "buckyball",
+      "C60"
+     ]
+    },
+    {
+     "name": "Carbon nanotube",
+     "tier": "medium",
+     "aliases": [
+      "nanotubes"
+     ]
+    },
+    {
+     "name": "Oxygen",
+     "tier": "medium",
+     "aliases": [
+      "O2"
+     ]
+    },
+    {
+     "name": "Charcoal",
+     "tier": "medium"
+    },
+    {
+     "name": "White phosphorus",
+     "tier": "niche"
+    },
+    {
+     "name": "Red phosphorus",
+     "tier": "niche"
+    },
+    {
+     "name": "Black phosphorus",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhombic sulfur",
+     "tier": "niche"
+    },
+    {
+     "name": "Monoclinic sulfur",
+     "tier": "niche"
+    },
+    {
+     "name": "Gray tin",
+     "tier": "niche"
+    },
+    {
+     "name": "White tin",
+     "tier": "niche"
+    },
+    {
+     "name": "Lonsdaleite",
+     "tier": "niche"
+    },
+    {
+     "name": "Amorphous carbon",
+     "tier": "niche"
+    },
+    {
+     "name": "Fullerene",
+     "tier": "niche"
+    },
+    {
+     "name": "Tetraoxygen",
+     "tier": "niche"
+    },
+    {
+     "name": "Plastic sulfur",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Isotope",
+    "Ion",
+    "Isomer"
+   ]
+  },
+  {
+   "prompt": "Name a type of isomer or isomerism.",
+   "topic": "Organic Chemistry",
+   "answers": [
+    {
+     "name": "Isomer",
+     "tier": "broad"
+    },
+    {
+     "name": "Structural isomer",
+     "tier": "broad",
+     "aliases": [
+      "structural"
+     ]
+    },
+    {
+     "name": "Geometric isomer",
+     "tier": "broad",
+     "aliases": [
+      "geometric"
+     ]
+    },
+    {
+     "name": "Cis isomer",
+     "tier": "medium",
+     "aliases": [
+      "cis"
+     ]
+    },
+    {
+     "name": "Trans isomer",
+     "tier": "medium",
+     "aliases": [
+      "trans"
+     ]
+    },
+    {
+     "name": "Stereoisomer",
+     "tier": "medium",
+     "aliases": [
+      "stereoisomers"
+     ]
+    },
+    {
+     "name": "Optical isomer",
+     "tier": "medium",
+     "aliases": [
+      "enantiomer"
+     ]
+    },
+    {
+     "name": "Diastereomer",
+     "tier": "niche"
+    },
+    {
+     "name": "Chirality",
+     "tier": "niche",
+     "aliases": [
+      "chiral"
+     ]
+    },
+    {
+     "name": "Racemic mixture",
+     "tier": "niche"
+    },
+    {
+     "name": "Conformational isomer",
+     "tier": "niche",
+     "aliases": [
+      "conformer"
+     ]
+    },
+    {
+     "name": "Constitutional isomer",
+     "tier": "niche"
+    },
+    {
+     "name": "Positional isomer",
+     "tier": "niche"
+    },
+    {
+     "name": "Functional group isomer",
+     "tier": "niche"
+    },
+    {
+     "name": "Tautomer",
+     "tier": "niche"
+    },
+    {
+     "name": "Meso compound",
+     "tier": "niche"
+    },
+    {
+     "name": "E/Z isomer",
+     "tier": "niche"
+    },
+    {
+     "name": "Epimer",
+     "tier": "niche"
+    },
+    {
+     "name": "Anomer",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Isotope",
+    "Allotrope",
+    "Polymer"
+   ]
+  },
+  {
+   "prompt": "Name a property of metals.",
+   "topic": "Periodic Table",
+   "answers": [
+    {
+     "name": "Shiny",
+     "tier": "broad",
+     "aliases": [
+      "luster",
+      "lustrous"
+     ]
+    },
+    {
+     "name": "Conductive",
+     "tier": "broad",
+     "aliases": [
+      "conductivity"
+     ]
+    },
+    {
+     "name": "Malleable",
+     "tier": "broad",
+     "aliases": [
+      "malleability"
+     ]
+    },
+    {
+     "name": "Ductile",
+     "tier": "broad",
+     "aliases": [
+      "ductility"
+     ]
+    },
+    {
+     "name": "Electrical conductivity",
+     "tier": "medium"
+    },
+    {
+     "name": "Thermal conductivity",
+     "tier": "medium"
+    },
+    {
+     "name": "High melting point",
+     "tier": "medium"
+    },
+    {
+     "name": "Dense",
+     "tier": "medium",
+     "aliases": [
+      "high density"
+     ]
+    },
+    {
+     "name": "Sonorous",
+     "tier": "medium"
+    },
+    {
+     "name": "Lose electrons",
+     "tier": "medium"
+    },
+    {
+     "name": "Low ionization energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Low electronegativity",
+     "tier": "niche"
+    },
+    {
+     "name": "Forms cations",
+     "tier": "niche",
+     "aliases": [
+      "cations"
+     ]
+    },
+    {
+     "name": "Basic oxides",
+     "tier": "niche"
+    },
+    {
+     "name": "Sea of electrons",
+     "tier": "niche",
+     "aliases": [
+      "delocalized electrons"
+     ]
+    },
+    {
+     "name": "Metallic bonding",
+     "tier": "niche"
+    },
+    {
+     "name": "Opaque",
+     "tier": "niche"
+    },
+    {
+     "name": "Corrodes",
+     "tier": "niche",
+     "aliases": [
+      "corrosion"
+     ]
+    },
+    {
+     "name": "Alloys",
+     "tier": "niche"
+    },
+    {
+     "name": "Tensile strength",
+     "tier": "niche"
+    },
+    {
+     "name": "Work function",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Brittle",
+    "Poor conductor",
+    "Gains electrons"
+   ]
+  },
+  {
+   "prompt": "Name a famous chemistry experiment or lab demonstration.",
+   "topic": "Lab Skills",
+   "answers": [
+    {
+     "name": "Flame test",
+     "tier": "broad"
+    },
+    {
+     "name": "Titration",
+     "tier": "broad"
+    },
+    {
+     "name": "Elephant toothpaste",
+     "tier": "broad"
+    },
+    {
+     "name": "Volcano",
+     "tier": "broad",
+     "aliases": [
+      "baking soda volcano"
+     ]
+    },
+    {
+     "name": "Gold foil experiment",
+     "tier": "medium",
+     "aliases": [
+      "Rutherford gold foil"
+     ]
+    },
+    {
+     "name": "Cathode ray tube experiment",
+     "tier": "medium",
+     "aliases": [
+      "cathode ray"
+     ]
+    },
+    {
+     "name": "Oil drop experiment",
+     "tier": "medium",
+     "aliases": [
+      "Millikan oil drop"
+     ]
+    },
+    {
+     "name": "Electrolysis of water",
+     "tier": "medium"
+    },
+    {
+     "name": "Iodine clock reaction",
+     "tier": "medium",
+     "aliases": [
+      "iodine clock"
+     ]
+    },
+    {
+     "name": "Thermite reaction",
+     "tier": "niche",
+     "aliases": [
+      "thermite"
+     ]
+    },
+    {
+     "name": "Mentos and Coke",
+     "tier": "niche"
+    },
+    {
+     "name": "Briggs-Rauscher reaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Barking dog reaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Silver mirror test",
+     "tier": "niche",
+     "aliases": [
+      "Tollens' test"
+     ]
+    },
+    {
+     "name": "Pharaoh's serpent",
+     "tier": "niche"
+    },
+    {
+     "name": "Golden rain",
+     "tier": "niche"
+    },
+    {
+     "name": "Traffic light reaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Blue bottle experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Miller-Urey experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Bomb calorimetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Chromatography of ink",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Double slit experiment",
+    "Pea plant crosses",
+    "Pendulum"
+   ]
+  },
+  {
+   "prompt": "Name an ion with a 2+ charge or a 2- charge.",
+   "topic": "Chemical Bonding",
+   "answers": [
+    {
+     "name": "Calcium ion",
+     "tier": "broad",
+     "aliases": [
+      "Ca2+"
+     ]
+    },
+    {
+     "name": "Magnesium ion",
+     "tier": "broad",
+     "aliases": [
+      "Mg2+"
+     ]
+    },
+    {
+     "name": "Oxide",
+     "tier": "broad",
+     "aliases": [
+      "O2-"
+     ]
+    },
+    {
+     "name": "Sulfide",
+     "tier": "broad",
+     "aliases": [
+      "S2-"
+     ]
+    },
+    {
+     "name": "Sulfate",
+     "tier": "medium",
+     "aliases": [
+      "SO4 2-"
+     ]
+    },
+    {
+     "name": "Carbonate",
+     "tier": "medium",
+     "aliases": [
+      "CO3 2-"
+     ]
+    },
+    {
+     "name": "Iron(II)",
+     "tier": "medium",
+     "aliases": [
+      "ferrous"
+     ]
+    },
+    {
+     "name": "Copper(II)",
+     "tier": "medium",
+     "aliases": [
+      "cupric"
+     ]
+    },
+    {
+     "name": "Zinc ion",
+     "tier": "medium",
+     "aliases": [
+      "Zn2+"
+     ]
+    },
+    {
+     "name": "Barium ion",
+     "tier": "medium",
+     "aliases": [
+      "Ba2+"
+     ]
+    },
+    {
+     "name": "Strontium ion",
+     "tier": "niche"
+    },
+    {
+     "name": "Beryllium ion",
+     "tier": "niche"
+    },
+    {
+     "name": "Lead(II)",
+     "tier": "niche",
+     "aliases": [
+      "plumbous"
+     ]
+    },
+    {
+     "name": "Tin(II)",
+     "tier": "niche",
+     "aliases": [
+      "stannous"
+     ]
+    },
+    {
+     "name": "Nickel(II)",
+     "tier": "niche"
+    },
+    {
+     "name": "Cobalt(II)",
+     "tier": "niche"
+    },
+    {
+     "name": "Manganese(II)",
+     "tier": "niche"
+    },
+    {
+     "name": "Mercury(I)",
+     "tier": "niche",
+     "aliases": [
+      "mercurous"
+     ]
+    },
+    {
+     "name": "Chromate",
+     "tier": "niche"
+    },
+    {
+     "name": "Dichromate",
+     "tier": "niche"
+    },
+    {
+     "name": "Oxalate",
+     "tier": "niche"
+    },
+    {
+     "name": "Peroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Selenide",
+     "tier": "niche"
+    },
+    {
+     "name": "Thiosulfate",
+     "tier": "niche"
+    },
+    {
+     "name": "Cadmium ion",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sodium ion",
+    "Chloride",
+    "Ammonium",
+    "Phosphate"
+   ]
+  },
+  {
+   "prompt": "Name a unit used in chemistry.",
+   "topic": "Stoichiometry",
+   "answers": [
+    {
+     "name": "Gram",
+     "tier": "broad"
+    },
+    {
+     "name": "Liter",
+     "tier": "broad"
+    },
+    {
+     "name": "Mole",
+     "tier": "broad"
+    },
+    {
+     "name": "Kelvin",
+     "tier": "broad"
+    },
+    {
+     "name": "Celsius",
+     "tier": "broad"
+    },
+    {
+     "name": "Molarity",
+     "tier": "medium"
+    },
+    {
+     "name": "Joule",
+     "tier": "medium"
+    },
+    {
+     "name": "Calorie",
+     "tier": "medium"
+    },
+    {
+     "name": "Atmosphere",
+     "tier": "medium"
+    },
+    {
+     "name": "Milliliter",
+     "tier": "medium"
+    },
+    {
+     "name": "Atomic mass unit",
+     "tier": "medium",
+     "aliases": [
+      "amu"
+     ]
+    },
+    {
+     "name": "Kilojoules per mole",
+     "tier": "niche"
+    },
+    {
+     "name": "Grams per mole",
+     "tier": "niche"
+    },
+    {
+     "name": "Pascal",
+     "tier": "niche"
+    },
+    {
+     "name": "Torr",
+     "tier": "niche"
+    },
+    {
+     "name": "Coulomb",
+     "tier": "niche"
+    },
+    {
+     "name": "Volt",
+     "tier": "niche"
+    },
+    {
+     "name": "Faraday",
+     "tier": "niche"
+    },
+    {
+     "name": "Molality",
+     "tier": "niche"
+    },
+    {
+     "name": "Dalton",
+     "tier": "niche"
+    },
+    {
+     "name": "Debye",
+     "tier": "niche"
+    },
+    {
+     "name": "Angstrom",
+     "tier": "niche"
+    },
+    {
+     "name": "Electron volt",
+     "tier": "niche"
+    },
+    {
+     "name": "Parts per billion",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Newton",
+    "Watt",
+    "Ohm",
+    "Henry"
+   ]
+  },
+  {
+   "prompt": "Name a substance that is a strong electrolyte.",
+   "topic": "Solutions",
+   "answers": [
+    {
+     "name": "Sodium chloride",
+     "tier": "broad",
+     "aliases": [
+      "NaCl",
+      "salt"
+     ]
+    },
+    {
+     "name": "Hydrochloric acid",
+     "tier": "broad",
+     "aliases": [
+      "HCl"
+     ]
+    },
+    {
+     "name": "Sodium hydroxide",
+     "tier": "broad",
+     "aliases": [
+      "NaOH"
+     ]
+    },
+    {
+     "name": "Potassium chloride",
+     "tier": "medium",
+     "aliases": [
+      "KCl"
+     ]
+    },
+    {
+     "name": "Sulfuric acid",
+     "tier": "medium"
+    },
+    {
+     "name": "Nitric acid",
+     "tier": "medium"
+    },
+    {
+     "name": "Potassium hydroxide",
+     "tier": "medium",
+     "aliases": [
+      "KOH"
+     ]
+    },
+    {
+     "name": "Calcium chloride",
+     "tier": "medium"
+    },
+    {
+     "name": "Magnesium sulfate",
+     "tier": "niche"
+    },
+    {
+     "name": "Ammonium nitrate",
+     "tier": "niche"
+    },
+    {
+     "name": "Potassium nitrate",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydrobromic acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Hydroiodic acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Perchloric acid",
+     "tier": "niche"
+    },
+    {
+     "name": "Barium hydroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Sodium sulfate",
+     "tier": "niche"
+    },
+    {
+     "name": "Lithium chloride",
+     "tier": "niche"
+    },
+    {
+     "name": "Calcium hydroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Sodium acetate",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sugar",
+    "Ethanol",
+    "Acetic acid",
+    "Glucose"
+   ]
+  },
+  {
+   "prompt": "Name a type of crystal or solid structure.",
+   "topic": "States of Matter",
+   "answers": [
+    {
+     "name": "Ionic solid",
+     "tier": "broad",
+     "aliases": [
+      "ionic crystal"
+     ]
+    },
+    {
+     "name": "Metallic solid",
+     "tier": "broad"
+    },
+    {
+     "name": "Molecular solid",
+     "tier": "broad"
+    },
+    {
+     "name": "Crystal lattice",
+     "tier": "broad",
+     "aliases": [
+      "lattice"
+     ]
+    },
+    {
+     "name": "Network covalent solid",
+     "tier": "medium",
+     "aliases": [
+      "covalent network"
+     ]
+    },
+    {
+     "name": "Amorphous solid",
+     "tier": "medium"
+    },
+    {
+     "name": "Unit cell",
+     "tier": "medium"
+    },
+    {
+     "name": "Simple cubic",
+     "tier": "medium"
+    },
+    {
+     "name": "Body-centered cubic",
+     "tier": "niche",
+     "aliases": [
+      "BCC"
+     ]
+    },
+    {
+     "name": "Face-centered cubic",
+     "tier": "niche",
+     "aliases": [
+      "FCC"
+     ]
+    },
+    {
+     "name": "Hexagonal close-packed",
+     "tier": "niche",
+     "aliases": [
+      "HCP"
+     ]
+    },
+    {
+     "name": "Coordination number",
+     "tier": "niche"
+    },
+    {
+     "name": "Lattice energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Alloy",
+     "tier": "niche"
+    },
+    {
+     "name": "Interstitial alloy",
+     "tier": "niche"
+    },
+    {
+     "name": "Substitutional alloy",
+     "tier": "niche"
+    },
+    {
+     "name": "Polymorph",
+     "tier": "niche"
+    },
+    {
+     "name": "Quasicrystal",
+     "tier": "niche"
+    },
+    {
+     "name": "Semiconductor",
+     "tier": "niche"
+    },
+    {
+     "name": "Doping",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Liquid crystal display",
+    "Colloid",
+    "Plasma"
+   ]
+  },
+  {
+   "prompt": "Name a color that a metal ion gives in a flame test.",
+   "topic": "Lab Skills",
+   "answers": [
+    {
+     "name": "Red",
+     "tier": "broad"
+    },
+    {
+     "name": "Orange",
+     "tier": "broad"
+    },
+    {
+     "name": "Yellow",
+     "tier": "broad"
+    },
+    {
+     "name": "Green",
+     "tier": "broad"
+    },
+    {
+     "name": "Blue",
+     "tier": "broad"
+    },
+    {
+     "name": "Purple",
+     "tier": "broad",
+     "aliases": [
+      "violet"
+     ]
+    },
+    {
+     "name": "Crimson",
+     "tier": "medium"
+    },
+    {
+     "name": "Lilac",
+     "tier": "medium"
+    },
+    {
+     "name": "Brick red",
+     "tier": "medium"
+    },
+    {
+     "name": "Blue-green",
+     "tier": "medium"
+    },
+    {
+     "name": "Yellow-orange",
+     "tier": "medium"
+    },
+    {
+     "name": "Pink",
+     "tier": "medium"
+    },
+    {
+     "name": "Apple green",
+     "tier": "niche"
+    },
+    {
+     "name": "Scarlet",
+     "tier": "niche"
+    },
+    {
+     "name": "Magenta",
+     "tier": "niche"
+    },
+    {
+     "name": "Lavender",
+     "tier": "niche"
+    },
+    {
+     "name": "Golden yellow",
+     "tier": "niche"
+    },
+    {
+     "name": "Pale green",
+     "tier": "niche"
+    },
+    {
+     "name": "Turquoise",
+     "tier": "niche"
+    },
+    {
+     "name": "Carmine",
+     "tier": "niche"
+    },
+    {
+     "name": "Light blue",
+     "tier": "niche"
+    },
+    {
+     "name": "White",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Black",
+    "Brown",
+    "Gray"
+   ]
+  },
+  {
+   "prompt": "Name a metal that reacts with water, or a product of that reaction.",
+   "topic": "Periodic Table",
+   "answers": [
+    {
+     "name": "Sodium",
+     "tier": "broad"
+    },
+    {
+     "name": "Potassium",
+     "tier": "broad"
+    },
+    {
+     "name": "Lithium",
+     "tier": "broad"
+    },
+    {
+     "name": "Hydrogen gas",
+     "tier": "broad",
+     "aliases": [
+      "hydrogen"
+     ]
+    },
+    {
+     "name": "Calcium",
+     "tier": "broad"
+    },
+    {
+     "name": "Rubidium",
+     "tier": "medium"
+    },
+    {
+     "name": "Cesium",
+     "tier": "medium",
+     "aliases": [
+      "caesium"
+     ]
+    },
+    {
+     "name": "Sodium hydroxide",
+     "tier": "medium"
+    },
+    {
+     "name": "Potassium hydroxide",
+     "tier": "medium"
+    },
+    {
+     "name": "Magnesium",
+     "tier": "medium"
+    },
+    {
+     "name": "Barium",
+     "tier": "medium"
+    },
+    {
+     "name": "Strontium",
+     "tier": "niche"
+    },
+    {
+     "name": "Francium",
+     "tier": "niche"
+    },
+    {
+     "name": "Lithium hydroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Calcium hydroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Steam",
+     "tier": "niche"
+    },
+    {
+     "name": "Heat",
+     "tier": "niche"
+    },
+    {
+     "name": "Rubidium hydroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Cesium hydroxide",
+     "tier": "niche"
+    },
+    {
+     "name": "Beryllium",
+     "tier": "niche"
+    },
+    {
+     "name": "Radium",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gold",
+    "Copper",
+    "Silver",
+    "Platinum"
+   ]
+  },
+  {
+   "prompt": "Name a quantum number or electron-configuration rule.",
+   "topic": "Atomic Structure",
+   "answers": [
+    {
+     "name": "Electron configuration",
+     "tier": "broad"
+    },
+    {
+     "name": "Orbital",
+     "tier": "broad"
+    },
+    {
+     "name": "Energy level",
+     "tier": "broad"
+    },
+    {
+     "name": "Aufbau principle",
+     "tier": "broad"
+    },
+    {
+     "name": "Principal quantum number",
+     "tier": "medium",
+     "aliases": [
+      "n"
+     ]
+    },
+    {
+     "name": "Angular momentum quantum number",
+     "tier": "medium",
+     "aliases": [
+      "azimuthal quantum number"
+     ]
+    },
+    {
+     "name": "Magnetic quantum number",
+     "tier": "medium"
+    },
+    {
+     "name": "Spin quantum number",
+     "tier": "medium",
+     "aliases": [
+      "spin"
+     ]
+    },
+    {
+     "name": "Hund's rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Pauli exclusion principle",
+     "tier": "medium"
+    },
+    {
+     "name": "Noble gas notation",
+     "tier": "niche",
+     "aliases": [
+      "shorthand configuration"
+     ]
+    },
+    {
+     "name": "Orbital diagram",
+     "tier": "niche"
+    },
+    {
+     "name": "Subshell",
+     "tier": "niche"
+    },
+    {
+     "name": "Degenerate orbitals",
+     "tier": "niche"
+    },
+    {
+     "name": "Ground state",
+     "tier": "niche"
+    },
+    {
+     "name": "Excited state",
+     "tier": "niche"
+    },
+    {
+     "name": "Paramagnetic",
+     "tier": "niche"
+    },
+    {
+     "name": "Diamagnetic",
+     "tier": "niche"
+    },
+    {
+     "name": "Heisenberg uncertainty principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Wave function",
+     "tier": "niche"
+    },
+    {
+     "name": "Node",
+     "tier": "niche"
+    },
+    {
+     "name": "Madelung rule",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Atomic number",
+    "Isotope",
+    "Mass number"
+   ]
+  }
+ ],
+ "decoys": [
+  "Mitochondria",
+  "Photosynthesis",
+  "Velocity",
+  "Torque",
+  "Osmosis",
+  "Enzyme",
+  "Fission",
+  "Isotonic",
+  "Kinetic friction",
+  "Resistor"
+ ]
+}

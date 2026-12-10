@@ -188,11 +188,11 @@ window.B = window.B || {};
 
   /* ---------- One game: a sport, a mode and a deck of prompts ---------- */
   class Game {
-    constructor({ sport, mode, area = "", saved = null }) {
+    constructor({ sport, mode, set, saved = null }) {
       this.sport = sport;
       this.sp = SPORTS[sport];
       this.mode = mode;
-      this.area = area;
+      this.set = set;          // question set: "general" or a class id
       this.date = B.time.dateKey();
       this.s = this.sp.init();
       this.plays = [];
@@ -202,8 +202,8 @@ window.B = window.B || {};
       this.elapsed = 0;
       this.over = false;
       this.result = null;
-      if (mode === "daily") this.deck = B.data.dailyDeck(sport, this.date);
-      if (saved) Object.assign(this, saved, { sp: SPORTS[sport], deck: this.deck });
+      if (saved) Object.assign(this, saved, { sp: SPORTS[sport] });
+      if (this.mode === "daily") this.deck = B.data.dailyDeck(this.set, sport, this.date);
       if (!this.pid || !B.data.get(this.pid)) this.draw();
     }
     get prompt() { return B.data.get(this.pid); }
@@ -213,11 +213,10 @@ window.B = window.B || {};
         while (this.cursor < this.deck.length && this.used.includes(this.deck[this.cursor])) this.cursor++;
         id = this.deck[this.cursor++ % this.deck.length];
       } else {
-        id = B.data.practiceNext(this.used, this.area);
+        id = B.data.practiceNext(this.set, this.used);
       }
       this.pid = id;
       this.used.push(id);
-      B.data.markSeen(id);
       return this.prompt;
     }
     useAudible() {

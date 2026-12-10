@@ -1,0 +1,72 @@
+{
+  "_help": "Subjects shown on the 'Choose your subject' screen. To add a class, add { \"id\", \"name\" } to a category and create data/questions/<id>.json. A class can point somewhere else with \"file\".",
+  "general": {
+    "id": "general",
+    "name": "General Knowledge",
+    "blurb": "Everyday trivia: food, movies, music, sports, animals, places and more.",
+    "file": "data/questions/general.json"
+  },
+  "categories": [
+    {
+      "id": "math-cs",
+      "name": "Math & Computer Science",
+      "icon": "∑",
+      "classes": [
+        { "id": "statistics", "name": "Statistics" },
+        { "id": "calculus", "name": "Calculus" },
+        { "id": "computer-science-a", "name": "Computer Science A" }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "icon": "⚗",
+      "classes": [
+        { "id": "biology", "name": "Biology" },
+        { "id": "chemistry", "name": "Chemistry" },
+        { "id": "environmental-science", "name": "Environmental Science" },
+        { "id": "physics-1", "name": "Physics 1" },
+        { "id": "physics-c-mechanics", "name": "Physics C: Mechanics" },
+        { "id": "physics-c-em", "name": "Physics C: Electricity and Magnetism" }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "icon": "✎",
+      "classes": [
+        { "id": "english-language", "name": "English Language" },
+        { "id": "english-literature", "name": "English Literature" }
+      ]
+    },
+    {
+      "id": "history-social",
+      "name": "History & Social Studies",
+      "icon": "⚖",
+      "classes": [
+        { "id": "us-history", "name": "U.S. History" },
+        { "id": "us-government", "name": "U.S. Government & Politics" },
+        { "id": "african-american-studies", "name": "African American Studies" },
+        { "id": "human-geography", "name": "Human Geography" },
+        { "id": "psychology-sociology", "name": "Psychology & Sociology" }
+      ]
+    },
+    {
+      "id": "world-languages",
+      "name": "World Languages",
+      "icon": "¡",
+      "classes": [
+        { "id": "spanish-language", "name": "Spanish Language" },
+        { "id": "french-language", "name": "French Language" }
+      ]
+    },
+    {
+      "id": "arts",
+      "name": "Arts",
+      "icon": "✦",
+      "classes": [
+        { "id": "drawing", "name": "Drawing" }
+      ]
+    }
+  ]
+}

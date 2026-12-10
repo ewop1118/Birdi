@@ -1,0 +1,5708 @@
+{
+ "id": "us-history",
+ "questions": [
+  {
+   "prompt": "Name a president of the United States.",
+   "topic": "Presidents",
+   "answers": [
+    {
+     "name": "George Washington",
+     "tier": "broad",
+     "aliases": [
+      "Washington"
+     ]
+    },
+    {
+     "name": "Abraham Lincoln",
+     "tier": "broad",
+     "aliases": [
+      "Lincoln",
+      "Abe Lincoln",
+      "Honest Abe"
+     ]
+    },
+    {
+     "name": "Thomas Jefferson",
+     "tier": "broad",
+     "aliases": [
+      "Jefferson"
+     ]
+    },
+    {
+     "name": "John F. Kennedy",
+     "tier": "broad",
+     "aliases": [
+      "JFK",
+      "Kennedy",
+      "John Kennedy"
+     ]
+    },
+    {
+     "name": "Franklin D. Roosevelt",
+     "tier": "broad",
+     "aliases": [
+      "FDR",
+      "Franklin Roosevelt"
+     ]
+    },
+    {
+     "name": "Theodore Roosevelt",
+     "tier": "broad",
+     "aliases": [
+      "Teddy Roosevelt",
+      "Teddy",
+      "TR"
+     ]
+    },
+    {
+     "name": "Barack Obama",
+     "tier": "broad",
+     "aliases": [
+      "Obama"
+     ]
+    },
+    {
+     "name": "Donald Trump",
+     "tier": "broad",
+     "aliases": [
+      "Trump"
+     ]
+    },
+    {
+     "name": "Joe Biden",
+     "tier": "broad",
+     "aliases": [
+      "Biden"
+     ]
+    },
+    {
+     "name": "George W. Bush",
+     "tier": "broad",
+     "aliases": [
+      "W",
+      "Dubya",
+      "George Bush Jr",
+      "W Bush"
+     ]
+    },
+    {
+     "name": "Ronald Reagan",
+     "tier": "broad",
+     "aliases": [
+      "Reagan"
+     ]
+    },
+    {
+     "name": "Bill Clinton",
+     "tier": "broad",
+     "aliases": [
+      "Clinton"
+     ]
+    },
+    {
+     "name": "Richard Nixon",
+     "tier": "broad",
+     "aliases": [
+      "Nixon"
+     ]
+    },
+    {
+     "name": "John Adams",
+     "tier": "medium",
+     "aliases": [
+      "Adams"
+     ]
+    },
+    {
+     "name": "James Madison",
+     "tier": "medium",
+     "aliases": [
+      "Madison"
+     ]
+    },
+    {
+     "name": "James Monroe",
+     "tier": "medium",
+     "aliases": [
+      "Monroe"
+     ]
+    },
+    {
+     "name": "Andrew Jackson",
+     "tier": "medium",
+     "aliases": [
+      "Jackson"
+     ]
+    },
+    {
+     "name": "Ulysses S. Grant",
+     "tier": "medium",
+     "aliases": [
+      "Grant",
+      "Ulysses Grant"
+     ]
+    },
+    {
+     "name": "Woodrow Wilson",
+     "tier": "medium",
+     "aliases": [
+      "Wilson"
+     ]
+    },
+    {
+     "name": "Harry S. Truman",
+     "tier": "medium",
+     "aliases": [
+      "Truman",
+      "Harry Truman"
+     ]
+    },
+    {
+     "name": "Dwight D. Eisenhower",
+     "tier": "medium",
+     "aliases": [
+      "Eisenhower",
+      "Ike"
+     ]
+    },
+    {
+     "name": "Lyndon B. Johnson",
+     "tier": "medium",
+     "aliases": [
+      "LBJ",
+      "Lyndon Johnson"
+     ]
+    },
+    {
+     "name": "Jimmy Carter",
+     "tier": "medium",
+     "aliases": [
+      "Carter"
+     ]
+    },
+    {
+     "name": "Gerald Ford",
+     "tier": "medium",
+     "aliases": [
+      "Ford"
+     ]
+    },
+    {
+     "name": "George H. W. Bush",
+     "tier": "medium",
+     "aliases": [
+      "George HW Bush",
+      "HW Bush",
+      "Bush Sr",
+      "George Bush Sr"
+     ]
+    },
+    {
+     "name": "John Quincy Adams",
+     "tier": "medium",
+     "aliases": [
+      "JQA",
+      "Quincy Adams"
+     ]
+    },
+    {
+     "name": "Herbert Hoover",
+     "tier": "medium",
+     "aliases": [
+      "Hoover"
+     ]
+    },
+    {
+     "name": "Calvin Coolidge",
+     "tier": "medium",
+     "aliases": [
+      "Coolidge"
+     ]
+    },
+    {
+     "name": "Martin Van Buren",
+     "tier": "niche",
+     "aliases": [
+      "Van Buren"
+     ]
+    },
+    {
+     "name": "William Henry Harrison",
+     "tier": "niche",
+     "aliases": [
+      "William Harrison"
+     ]
+    },
+    {
+     "name": "John Tyler",
+     "tier": "niche",
+     "aliases": [
+      "Tyler"
+     ]
+    },
+    {
+     "name": "James K. Polk",
+     "tier": "niche",
+     "aliases": [
+      "Polk",
+      "James Polk"
+     ]
+    },
+    {
+     "name": "Zachary Taylor",
+     "tier": "niche",
+     "aliases": [
+      "Taylor"
+     ]
+    },
+    {
+     "name": "Millard Fillmore",
+     "tier": "niche",
+     "aliases": [
+      "Fillmore"
+     ]
+    },
+    {
+     "name": "Franklin Pierce",
+     "tier": "niche",
+     "aliases": [
+      "Pierce"
+     ]
+    },
+    {
+     "name": "James Buchanan",
+     "tier": "niche",
+     "aliases": [
+      "Buchanan"
+     ]
+    },
+    {
+     "name": "Andrew Johnson",
+     "tier": "niche"
+    },
+    {
+     "name": "Rutherford B. Hayes",
+     "tier": "niche",
+     "aliases": [
+      "Hayes",
+      "Rutherford Hayes"
+     ]
+    },
+    {
+     "name": "James A. Garfield",
+     "tier": "niche",
+     "aliases": [
+      "Garfield",
+      "James Garfield"
+     ]
+    },
+    {
+     "name": "Chester A. Arthur",
+     "tier": "niche",
+     "aliases": [
+      "Arthur",
+      "Chester Arthur"
+     ]
+    },
+    {
+     "name": "Grover Cleveland",
+     "tier": "niche",
+     "aliases": [
+      "Cleveland"
+     ]
+    },
+    {
+     "name": "Benjamin Harrison",
+     "tier": "niche",
+     "aliases": [
+      "Ben Harrison"
+     ]
+    },
+    {
+     "name": "William McKinley",
+     "tier": "niche",
+     "aliases": [
+      "McKinley"
+     ]
+    },
+    {
+     "name": "William Howard Taft",
+     "tier": "niche",
+     "aliases": [
+      "Taft",
+      "William Taft"
+     ]
+    },
+    {
+     "name": "Warren G. Harding",
+     "tier": "niche",
+     "aliases": [
+      "Harding",
+      "Warren Harding"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a Founding Father or key figure of the American Revolution.",
+   "topic": "American Revolution",
+   "answers": [
+    {
+     "name": "George Washington",
+     "tier": "broad",
+     "aliases": [
+      "washington"
+     ]
+    },
+    {
+     "name": "Thomas Jefferson",
+     "tier": "broad",
+     "aliases": [
+      "jefferson"
+     ]
+    },
+    {
+     "name": "Benjamin Franklin",
+     "tier": "broad",
+     "aliases": [
+      "ben franklin",
+      "franklin"
+     ]
+    },
+    {
+     "name": "John Adams",
+     "tier": "broad"
+    },
+    {
+     "name": "Alexander Hamilton",
+     "tier": "broad",
+     "aliases": [
+      "hamilton"
+     ]
+    },
+    {
+     "name": "James Madison",
+     "tier": "medium",
+     "aliases": [
+      "madison"
+     ]
+    },
+    {
+     "name": "John Hancock",
+     "tier": "medium",
+     "aliases": [
+      "hancock"
+     ]
+    },
+    {
+     "name": "Samuel Adams",
+     "tier": "medium",
+     "aliases": [
+      "sam adams"
+     ]
+    },
+    {
+     "name": "Paul Revere",
+     "tier": "medium",
+     "aliases": [
+      "revere"
+     ]
+    },
+    {
+     "name": "Patrick Henry",
+     "tier": "medium"
+    },
+    {
+     "name": "John Jay",
+     "tier": "medium"
+    },
+    {
+     "name": "Thomas Paine",
+     "tier": "medium",
+     "aliases": [
+      "paine"
+     ]
+    },
+    {
+     "name": "Marquis de Lafayette",
+     "tier": "medium",
+     "aliases": [
+      "lafayette"
+     ]
+    },
+    {
+     "name": "Abigail Adams",
+     "tier": "medium"
+    },
+    {
+     "name": "Benedict Arnold",
+     "tier": "medium"
+    },
+    {
+     "name": "James Monroe",
+     "tier": "medium"
+    },
+    {
+     "name": "Betsy Ross",
+     "tier": "medium"
+    },
+    {
+     "name": "Gouverneur Morris",
+     "tier": "niche"
+    },
+    {
+     "name": "Roger Sherman",
+     "tier": "niche"
+    },
+    {
+     "name": "George Mason",
+     "tier": "niche"
+    },
+    {
+     "name": "John Dickinson",
+     "tier": "niche"
+    },
+    {
+     "name": "Robert Morris",
+     "tier": "niche"
+    },
+    {
+     "name": "Elbridge Gerry",
+     "tier": "niche",
+     "aliases": [
+      "gerry"
+     ]
+    },
+    {
+     "name": "Charles Carroll",
+     "tier": "niche"
+    },
+    {
+     "name": "Richard Henry Lee",
+     "tier": "niche"
+    },
+    {
+     "name": "Button Gwinnett",
+     "tier": "niche"
+    },
+    {
+     "name": "Nathanael Greene",
+     "tier": "niche",
+     "aliases": [
+      "nathaniel greene"
+     ]
+    },
+    {
+     "name": "Henry Knox",
+     "tier": "niche",
+     "aliases": [
+      "knox"
+     ]
+    },
+    {
+     "name": "Baron von Steuben",
+     "tier": "niche",
+     "aliases": [
+      "von steuben",
+      "steuben"
+     ]
+    },
+    {
+     "name": "Crispus Attucks",
+     "tier": "niche",
+     "aliases": [
+      "attucks"
+     ]
+    },
+    {
+     "name": "Mercy Otis Warren",
+     "tier": "niche"
+    },
+    {
+     "name": "Haym Salomon",
+     "tier": "niche"
+    },
+    {
+     "name": "Caesar Rodney",
+     "tier": "niche"
+    },
+    {
+     "name": "Joseph Warren",
+     "tier": "niche"
+    },
+    {
+     "name": "Nathan Hale",
+     "tier": "niche"
+    },
+    {
+     "name": "John Paul Jones",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethan Allen",
+     "tier": "niche"
+    },
+    {
+     "name": "Peyton Randolph",
+     "tier": "niche"
+    },
+    {
+     "name": "Edmund Randolph",
+     "tier": "niche"
+    },
+    {
+     "name": "Francis Marion",
+     "tier": "niche",
+     "aliases": [
+      "swamp fox"
+     ]
+    },
+    {
+     "name": "Deborah Sampson",
+     "tier": "niche"
+    }
+   ]
+  },
+  {
+   "prompt": "Name one of the 13 original colonies.",
+   "topic": "Colonial America",
+   "answers": [
+    {
+     "name": "Virginia",
+     "tier": "broad"
+    },
+    {
+     "name": "Massachusetts",
+     "tier": "broad"
+    },
+    {
+     "name": "New York",
+     "tier": "broad"
+    },
+    {
+     "name": "Pennsylvania",
+     "tier": "broad"
+    },
+    {
+     "name": "Georgia",
+     "tier": "broad"
+    },
+    {
+     "name": "Maryland",
+     "tier": "medium"
+    },
+    {
+     "name": "New Jersey",
+     "tier": "medium"
+    },
+    {
+     "name": "Connecticut",
+     "tier": "medium"
+    },
+    {
+     "name": "North Carolina",
+     "tier": "medium"
+    },
+    {
+     "name": "South Carolina",
+     "tier": "medium"
+    },
+    {
+     "name": "Delaware",
+     "tier": "medium"
+    },
+    {
+     "name": "New Hampshire",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhode Island",
+     "tier": "niche"
+    },
+    {
+     "name": "Massachusetts Bay",
+     "tier": "niche"
+    },
+    {
+     "name": "Plymouth Colony",
+     "tier": "niche"
+    },
+    {
+     "name": "Province of Carolina",
+     "tier": "niche"
+    },
+    {
+     "name": "Connecticut Colony",
+     "tier": "niche"
+    },
+    {
+     "name": "New Haven Colony",
+     "tier": "niche"
+    },
+    {
+     "name": "Providence Plantations",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Florida",
+    "Maine",
+    "Vermont",
+    "Ohio"
+   ]
+  },
+  {
+   "prompt": "Name a cause of the American Revolution.",
+   "topic": "American Revolution",
+   "answers": [
+    {
+     "name": "Taxation without representation",
+     "tier": "broad"
+    },
+    {
+     "name": "Stamp Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Boston Tea Party",
+     "tier": "broad"
+    },
+    {
+     "name": "Tea Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Townshend Acts",
+     "tier": "medium"
+    },
+    {
+     "name": "Intolerable Acts",
+     "tier": "medium",
+     "aliases": [
+      "Coercive Acts"
+     ]
+    },
+    {
+     "name": "Boston Massacre",
+     "tier": "medium"
+    },
+    {
+     "name": "Proclamation of 1763",
+     "tier": "medium"
+    },
+    {
+     "name": "Quartering Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Sugar Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Salutary neglect ending",
+     "tier": "niche"
+    },
+    {
+     "name": "Declaratory Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Writs of assistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Navigation Acts",
+     "tier": "niche"
+    },
+    {
+     "name": "French and Indian War debt",
+     "tier": "niche"
+    },
+    {
+     "name": "Committees of Correspondence",
+     "tier": "niche"
+    },
+    {
+     "name": "Common Sense",
+     "tier": "niche"
+    },
+    {
+     "name": "Gaspee Affair",
+     "tier": "niche"
+    },
+    {
+     "name": "Currency Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Quebec Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Enlightenment ideas",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Louisiana Purchase",
+    "Missouri Compromise",
+    "XYZ Affair"
+   ]
+  },
+  {
+   "prompt": "Name a battle of the American Revolution.",
+   "topic": "American Revolution",
+   "answers": [
+    {
+     "name": "Lexington and Concord",
+     "tier": "broad",
+     "aliases": [
+      "Lexington",
+      "Concord"
+     ]
+    },
+    {
+     "name": "Bunker Hill",
+     "tier": "broad"
+    },
+    {
+     "name": "Yorktown",
+     "tier": "broad"
+    },
+    {
+     "name": "Saratoga",
+     "tier": "broad"
+    },
+    {
+     "name": "Trenton",
+     "tier": "medium"
+    },
+    {
+     "name": "Valley Forge",
+     "tier": "medium"
+    },
+    {
+     "name": "Princeton",
+     "tier": "medium"
+    },
+    {
+     "name": "Brandywine",
+     "tier": "medium"
+    },
+    {
+     "name": "Long Island",
+     "tier": "medium"
+    },
+    {
+     "name": "Ticonderoga",
+     "tier": "medium"
+    },
+    {
+     "name": "Cowpens",
+     "tier": "niche"
+    },
+    {
+     "name": "Kings Mountain",
+     "tier": "niche"
+    },
+    {
+     "name": "Monmouth",
+     "tier": "niche"
+    },
+    {
+     "name": "Camden",
+     "tier": "niche"
+    },
+    {
+     "name": "Guilford Courthouse",
+     "tier": "niche"
+    },
+    {
+     "name": "Germantown",
+     "tier": "niche"
+    },
+    {
+     "name": "Moore's Creek Bridge",
+     "tier": "niche"
+    },
+    {
+     "name": "Bennington",
+     "tier": "niche"
+    },
+    {
+     "name": "Oriskany",
+     "tier": "niche"
+    },
+    {
+     "name": "Fort Washington",
+     "tier": "niche"
+    },
+    {
+     "name": "Charleston",
+     "tier": "niche"
+    },
+    {
+     "name": "White Plains",
+     "tier": "niche"
+    },
+    {
+     "name": "Quebec",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gettysburg",
+    "Antietam",
+    "New Orleans"
+   ]
+  },
+  {
+   "prompt": "Name a weakness of the Articles of Confederation.",
+   "topic": "Early Republic",
+   "answers": [
+    {
+     "name": "No power to tax",
+     "tier": "broad"
+    },
+    {
+     "name": "Weak central government",
+     "tier": "broad"
+    },
+    {
+     "name": "No president",
+     "tier": "broad"
+    },
+    {
+     "name": "No national army",
+     "tier": "broad"
+    },
+    {
+     "name": "No national court system",
+     "tier": "medium"
+    },
+    {
+     "name": "Couldn't regulate trade",
+     "tier": "medium"
+    },
+    {
+     "name": "Unanimous vote to amend",
+     "tier": "medium"
+    },
+    {
+     "name": "Each state one vote",
+     "tier": "medium"
+    },
+    {
+     "name": "Shays' Rebellion",
+     "tier": "medium"
+    },
+    {
+     "name": "Nine of thirteen to pass laws",
+     "tier": "niche"
+    },
+    {
+     "name": "No common currency",
+     "tier": "niche"
+    },
+    {
+     "name": "Couldn't enforce laws",
+     "tier": "niche"
+    },
+    {
+     "name": "States printed money",
+     "tier": "niche"
+    },
+    {
+     "name": "Couldn't force states to pay",
+     "tier": "niche"
+    },
+    {
+     "name": "Interstate trade disputes",
+     "tier": "niche"
+    },
+    {
+     "name": "No executive branch",
+     "tier": "niche"
+    },
+    {
+     "name": "Foreign policy weakness",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bill of Rights",
+    "Judicial review",
+    "Elastic clause"
+   ]
+  },
+  {
+   "prompt": "Name a compromise or debate at the Constitutional Convention.",
+   "topic": "Early Republic",
+   "answers": [
+    {
+     "name": "Great Compromise",
+     "tier": "broad",
+     "aliases": [
+      "Connecticut Compromise"
+     ]
+    },
+    {
+     "name": "Three-Fifths Compromise",
+     "tier": "broad"
+    },
+    {
+     "name": "Virginia Plan",
+     "tier": "broad"
+    },
+    {
+     "name": "New Jersey Plan",
+     "tier": "broad"
+    },
+    {
+     "name": "Electoral College",
+     "tier": "medium"
+    },
+    {
+     "name": "Federalists vs. Anti-Federalists",
+     "tier": "medium"
+    },
+    {
+     "name": "Bill of Rights debate",
+     "tier": "medium"
+    },
+    {
+     "name": "Slave Trade Compromise",
+     "tier": "medium"
+    },
+    {
+     "name": "Commerce Compromise",
+     "tier": "medium"
+    },
+    {
+     "name": "Bicameral legislature",
+     "tier": "niche"
+    },
+    {
+     "name": "Separation of powers",
+     "tier": "niche"
+    },
+    {
+     "name": "Checks and balances",
+     "tier": "niche"
+    },
+    {
+     "name": "Federalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Hamilton's plan",
+     "tier": "niche"
+    },
+    {
+     "name": "Federalist Papers",
+     "tier": "niche"
+    },
+    {
+     "name": "Ratification",
+     "tier": "niche"
+    },
+    {
+     "name": "Supremacy clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Fugitive slave clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Necessary and proper clause",
+     "tier": "niche"
+    },
+    {
+     "name": "Executive veto",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Missouri Compromise",
+    "Compromise of 1850",
+    "Crittenden Compromise"
+   ]
+  },
+  {
+   "prompt": "Name a policy or event of Washington's or Adams's presidency.",
+   "topic": "Early Republic",
+   "answers": [
+    {
+     "name": "Whiskey Rebellion",
+     "tier": "broad"
+    },
+    {
+     "name": "Farewell Address",
+     "tier": "broad"
+    },
+    {
+     "name": "Alien and Sedition Acts",
+     "tier": "broad"
+    },
+    {
+     "name": "XYZ Affair",
+     "tier": "broad"
+    },
+    {
+     "name": "Hamilton's financial plan",
+     "tier": "medium"
+    },
+    {
+     "name": "First Bank of the United States",
+     "tier": "medium"
+    },
+    {
+     "name": "Neutrality Proclamation",
+     "tier": "medium"
+    },
+    {
+     "name": "Jay's Treaty",
+     "tier": "medium"
+    },
+    {
+     "name": "Pinckney's Treaty",
+     "tier": "medium"
+    },
+    {
+     "name": "Quasi-War",
+     "tier": "medium"
+    },
+    {
+     "name": "Assumption of state debts",
+     "tier": "niche"
+    },
+    {
+     "name": "Cabinet",
+     "tier": "niche"
+    },
+    {
+     "name": "Judiciary Act of 1789",
+     "tier": "niche"
+    },
+    {
+     "name": "Kentucky and Virginia Resolutions",
+     "tier": "niche"
+    },
+    {
+     "name": "Midnight judges",
+     "tier": "niche"
+    },
+    {
+     "name": "Battle of Fallen Timbers",
+     "tier": "niche"
+    },
+    {
+     "name": "Treaty of Greenville",
+     "tier": "niche"
+    },
+    {
+     "name": "Citizen Genêt affair",
+     "tier": "niche"
+    },
+    {
+     "name": "Residence Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Excise tax on whiskey",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Louisiana Purchase",
+    "Embargo Act",
+    "Trail of Tears"
+   ]
+  },
+  {
+   "prompt": "Name an event of the Jefferson or Madison era.",
+   "topic": "Early Republic",
+   "answers": [
+    {
+     "name": "Louisiana Purchase",
+     "tier": "broad"
+    },
+    {
+     "name": "Lewis and Clark Expedition",
+     "tier": "broad",
+     "aliases": [
+      "Lewis and Clark"
+     ]
+    },
+    {
+     "name": "War of 1812",
+     "tier": "broad"
+    },
+    {
+     "name": "Marbury v. Madison",
+     "tier": "broad"
+    },
+    {
+     "name": "Embargo Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Barbary Wars",
+     "tier": "medium"
+    },
+    {
+     "name": "Hartford Convention",
+     "tier": "medium"
+    },
+    {
+     "name": "Burning of Washington",
+     "tier": "medium"
+    },
+    {
+     "name": "Battle of New Orleans",
+     "tier": "medium"
+    },
+    {
+     "name": "Star-Spangled Banner",
+     "tier": "medium"
+    },
+    {
+     "name": "Non-Intercourse Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Impressment",
+     "tier": "niche"
+    },
+    {
+     "name": "Chesapeake-Leopard affair",
+     "tier": "niche"
+    },
+    {
+     "name": "Tecumseh's Confederacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Battle of Tippecanoe",
+     "tier": "niche"
+    },
+    {
+     "name": "Treaty of Ghent",
+     "tier": "niche"
+    },
+    {
+     "name": "Battle of Lake Erie",
+     "tier": "niche"
+    },
+    {
+     "name": "Revolution of 1800",
+     "tier": "niche"
+    },
+    {
+     "name": "Second Bank of the United States",
+     "tier": "niche"
+    },
+    {
+     "name": "Macon's Bill No. 2",
+     "tier": "niche"
+    },
+    {
+     "name": "Pike expedition",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Indian Removal Act",
+    "Nullification Crisis",
+    "Mexican-American War"
+   ]
+  },
+  {
+   "prompt": "Name a feature or event of the Jacksonian era.",
+   "topic": "Jacksonian Democracy",
+   "answers": [
+    {
+     "name": "Trail of Tears",
+     "tier": "broad"
+    },
+    {
+     "name": "Indian Removal Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Bank War",
+     "tier": "broad"
+    },
+    {
+     "name": "Spoils system",
+     "tier": "broad"
+    },
+    {
+     "name": "Nullification Crisis",
+     "tier": "medium"
+    },
+    {
+     "name": "Tariff of Abominations",
+     "tier": "medium"
+    },
+    {
+     "name": "Kitchen Cabinet",
+     "tier": "medium"
+    },
+    {
+     "name": "Worcester v. Georgia",
+     "tier": "medium"
+    },
+    {
+     "name": "Panic of 1837",
+     "tier": "medium"
+    },
+    {
+     "name": "Universal white male suffrage",
+     "tier": "medium"
+    },
+    {
+     "name": "Corrupt Bargain",
+     "tier": "niche"
+    },
+    {
+     "name": "Specie Circular",
+     "tier": "niche"
+    },
+    {
+     "name": "Pet banks",
+     "tier": "niche"
+    },
+    {
+     "name": "Second Party System",
+     "tier": "niche"
+    },
+    {
+     "name": "Whig Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Peggy Eaton affair",
+     "tier": "niche"
+    },
+    {
+     "name": "Force Bill",
+     "tier": "niche"
+    },
+    {
+     "name": "Webster-Hayne debate",
+     "tier": "niche"
+    },
+    {
+     "name": "Maysville Road veto",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Hawk War",
+     "tier": "niche"
+    },
+    {
+     "name": "Seminole Wars",
+     "tier": "niche"
+    },
+    {
+     "name": "Nominating conventions",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Louisiana Purchase",
+    "Embargo Act",
+    "Compromise of 1850"
+   ]
+  },
+  {
+   "prompt": "Name a reform movement of the 1800s.",
+   "topic": "Antebellum Reform",
+   "answers": [
+    {
+     "name": "Abolition",
+     "tier": "broad",
+     "aliases": [
+      "abolitionism"
+     ]
+    },
+    {
+     "name": "Women's suffrage",
+     "tier": "broad"
+    },
+    {
+     "name": "Temperance movement",
+     "tier": "broad",
+     "aliases": [
+      "temperance"
+     ]
+    },
+    {
+     "name": "Second Great Awakening",
+     "tier": "broad"
+    },
+    {
+     "name": "Seneca Falls Convention",
+     "tier": "medium"
+    },
+    {
+     "name": "Public education movement",
+     "tier": "medium"
+    },
+    {
+     "name": "Prison reform",
+     "tier": "medium"
+    },
+    {
+     "name": "Asylum reform",
+     "tier": "medium"
+    },
+    {
+     "name": "Utopian communities",
+     "tier": "medium"
+    },
+    {
+     "name": "Transcendentalism",
+     "tier": "medium"
+    },
+    {
+     "name": "Declaration of Sentiments",
+     "tier": "niche"
+    },
+    {
+     "name": "Dorothea Dix",
+     "tier": "niche"
+    },
+    {
+     "name": "Horace Mann",
+     "tier": "niche"
+    },
+    {
+     "name": "American Colonization Society",
+     "tier": "niche"
+    },
+    {
+     "name": "Oneida Community",
+     "tier": "niche"
+    },
+    {
+     "name": "Brook Farm",
+     "tier": "niche"
+    },
+    {
+     "name": "Shakers",
+     "tier": "niche"
+    },
+    {
+     "name": "Mormons",
+     "tier": "niche"
+    },
+    {
+     "name": "Lyceum movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Underground Railroad",
+     "tier": "niche"
+    },
+    {
+     "name": "Liberator newspaper",
+     "tier": "niche"
+    },
+    {
+     "name": "Burned-over district",
+     "tier": "niche"
+    },
+    {
+     "name": "Cult of domesticity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Progressivism",
+    "New Deal",
+    "Great Society"
+   ]
+  },
+  {
+   "prompt": "Name an abolitionist.",
+   "topic": "Antebellum Reform",
+   "answers": [
+    {
+     "name": "Frederick Douglass",
+     "tier": "broad",
+     "aliases": [
+      "Douglass"
+     ]
+    },
+    {
+     "name": "Harriet Tubman",
+     "tier": "broad",
+     "aliases": [
+      "Tubman"
+     ]
+    },
+    {
+     "name": "John Brown",
+     "tier": "broad"
+    },
+    {
+     "name": "Sojourner Truth",
+     "tier": "broad"
+    },
+    {
+     "name": "William Lloyd Garrison",
+     "tier": "medium",
+     "aliases": [
+      "Garrison"
+     ]
+    },
+    {
+     "name": "Harriet Beecher Stowe",
+     "tier": "medium",
+     "aliases": [
+      "Stowe"
+     ]
+    },
+    {
+     "name": "Nat Turner",
+     "tier": "medium"
+    },
+    {
+     "name": "Lucretia Mott",
+     "tier": "medium",
+     "aliases": [
+      "Mott"
+     ]
+    },
+    {
+     "name": "Elijah Lovejoy",
+     "tier": "medium"
+    },
+    {
+     "name": "Angelina Grimké",
+     "tier": "niche",
+     "aliases": [
+      "Angelina Grimke"
+     ]
+    },
+    {
+     "name": "Sarah Grimké",
+     "tier": "niche"
+    },
+    {
+     "name": "Theodore Weld",
+     "tier": "niche"
+    },
+    {
+     "name": "David Walker",
+     "tier": "niche"
+    },
+    {
+     "name": "Henry Highland Garnet",
+     "tier": "niche"
+    },
+    {
+     "name": "Wendell Phillips",
+     "tier": "niche"
+    },
+    {
+     "name": "Lewis Tappan",
+     "tier": "niche"
+    },
+    {
+     "name": "Arthur Tappan",
+     "tier": "niche"
+    },
+    {
+     "name": "Lydia Maria Child",
+     "tier": "niche"
+    },
+    {
+     "name": "Robert Purvis",
+     "tier": "niche"
+    },
+    {
+     "name": "William Still",
+     "tier": "niche"
+    },
+    {
+     "name": "Charles Sumner",
+     "tier": "niche"
+    },
+    {
+     "name": "Thaddeus Stevens",
+     "tier": "niche"
+    },
+    {
+     "name": "Frances Harper",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "John C. Calhoun",
+    "Stephen Douglas",
+    "Roger Taney"
+   ]
+  },
+  {
+   "prompt": "Name an event that led to the Civil War.",
+   "topic": "Sectional Crisis",
+   "answers": [
+    {
+     "name": "Missouri Compromise",
+     "tier": "broad"
+    },
+    {
+     "name": "Compromise of 1850",
+     "tier": "broad"
+    },
+    {
+     "name": "Kansas-Nebraska Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Dred Scott decision",
+     "tier": "broad",
+     "aliases": [
+      "Dred Scott v. Sandford"
+     ]
+    },
+    {
+     "name": "Election of 1860",
+     "tier": "broad"
+    },
+    {
+     "name": "Fugitive Slave Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Bleeding Kansas",
+     "tier": "medium"
+    },
+    {
+     "name": "John Brown's raid",
+     "tier": "medium",
+     "aliases": [
+      "Harpers Ferry"
+     ]
+    },
+    {
+     "name": "Uncle Tom's Cabin",
+     "tier": "medium"
+    },
+    {
+     "name": "Lincoln-Douglas debates",
+     "tier": "medium"
+    },
+    {
+     "name": "Secession of South Carolina",
+     "tier": "medium"
+    },
+    {
+     "name": "Wilmot Proviso",
+     "tier": "niche"
+    },
+    {
+     "name": "Caning of Charles Sumner",
+     "tier": "niche"
+    },
+    {
+     "name": "Lecompton Constitution",
+     "tier": "niche"
+    },
+    {
+     "name": "Ostend Manifesto",
+     "tier": "niche"
+    },
+    {
+     "name": "Nashville Convention",
+     "tier": "niche"
+    },
+    {
+     "name": "Free Soil Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Popular sovereignty",
+     "tier": "niche"
+    },
+    {
+     "name": "Gag rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Crittenden Compromise",
+     "tier": "niche"
+    },
+    {
+     "name": "Fort Sumter",
+     "tier": "niche"
+    },
+    {
+     "name": "Know-Nothing Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Freeport Doctrine",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Reconstruction",
+    "Plessy v. Ferguson",
+    "Spanish-American War"
+   ]
+  },
+  {
+   "prompt": "Name a battle of the Civil War.",
+   "topic": "Civil War",
+   "answers": [
+    {
+     "name": "Gettysburg",
+     "tier": "broad"
+    },
+    {
+     "name": "Fort Sumter",
+     "tier": "broad"
+    },
+    {
+     "name": "Antietam",
+     "tier": "broad"
+    },
+    {
+     "name": "Bull Run",
+     "tier": "broad",
+     "aliases": [
+      "Manassas"
+     ]
+    },
+    {
+     "name": "Shiloh",
+     "tier": "medium"
+    },
+    {
+     "name": "Vicksburg",
+     "tier": "medium"
+    },
+    {
+     "name": "Fredericksburg",
+     "tier": "medium"
+    },
+    {
+     "name": "Chancellorsville",
+     "tier": "medium"
+    },
+    {
+     "name": "Atlanta",
+     "tier": "medium"
+    },
+    {
+     "name": "Appomattox Court House",
+     "tier": "medium",
+     "aliases": [
+      "Appomattox"
+     ]
+    },
+    {
+     "name": "Chickamauga",
+     "tier": "niche"
+    },
+    {
+     "name": "Wilderness",
+     "tier": "niche"
+    },
+    {
+     "name": "Spotsylvania",
+     "tier": "niche"
+    },
+    {
+     "name": "Cold Harbor",
+     "tier": "niche"
+    },
+    {
+     "name": "Petersburg",
+     "tier": "niche"
+    },
+    {
+     "name": "Fort Wagner",
+     "tier": "niche"
+    },
+    {
+     "name": "Monitor vs. Merrimack",
+     "tier": "niche"
+    },
+    {
+     "name": "Mobile Bay",
+     "tier": "niche"
+    },
+    {
+     "name": "Franklin",
+     "tier": "niche"
+    },
+    {
+     "name": "Nashville",
+     "tier": "niche"
+    },
+    {
+     "name": "Seven Days Battles",
+     "tier": "niche"
+    },
+    {
+     "name": "Second Bull Run",
+     "tier": "niche"
+    },
+    {
+     "name": "Fort Pillow",
+     "tier": "niche"
+    },
+    {
+     "name": "Cedar Creek",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Saratoga",
+    "Yorktown",
+    "San Juan Hill"
+   ]
+  },
+  {
+   "prompt": "Name a Civil War general or leader.",
+   "topic": "Civil War",
+   "answers": [
+    {
+     "name": "Abraham Lincoln",
+     "tier": "broad",
+     "aliases": [
+      "Lincoln"
+     ]
+    },
+    {
+     "name": "Ulysses S. Grant",
+     "tier": "broad",
+     "aliases": [
+      "Grant"
+     ]
+    },
+    {
+     "name": "Robert E. Lee",
+     "tier": "broad",
+     "aliases": [
+      "Lee"
+     ]
+    },
+    {
+     "name": "Jefferson Davis",
+     "tier": "broad"
+    },
+    {
+     "name": "William Tecumseh Sherman",
+     "tier": "medium",
+     "aliases": [
+      "Sherman"
+     ]
+    },
+    {
+     "name": "Stonewall Jackson",
+     "tier": "medium"
+    },
+    {
+     "name": "George McClellan",
+     "tier": "medium",
+     "aliases": [
+      "McClellan"
+     ]
+    },
+    {
+     "name": "J.E.B. Stuart",
+     "tier": "medium"
+    },
+    {
+     "name": "George Meade",
+     "tier": "medium",
+     "aliases": [
+      "Meade"
+     ]
+    },
+    {
+     "name": "James Longstreet",
+     "tier": "niche",
+     "aliases": [
+      "Longstreet"
+     ]
+    },
+    {
+     "name": "Philip Sheridan",
+     "tier": "niche",
+     "aliases": [
+      "Sheridan"
+     ]
+    },
+    {
+     "name": "George Pickett",
+     "tier": "niche",
+     "aliases": [
+      "Pickett"
+     ]
+    },
+    {
+     "name": "Ambrose Burnside",
+     "tier": "niche",
+     "aliases": [
+      "Burnside"
+     ]
+    },
+    {
+     "name": "Joseph Hooker",
+     "tier": "niche",
+     "aliases": [
+      "Hooker"
+     ]
+    },
+    {
+     "name": "Braxton Bragg",
+     "tier": "niche"
+    },
+    {
+     "name": "Nathan Bedford Forrest",
+     "tier": "niche"
+    },
+    {
+     "name": "P.G.T. Beauregard",
+     "tier": "niche",
+     "aliases": [
+      "Beauregard"
+     ]
+    },
+    {
+     "name": "Albert Sidney Johnston",
+     "tier": "niche"
+    },
+    {
+     "name": "Joseph E. Johnston",
+     "tier": "niche"
+    },
+    {
+     "name": "Winfield Scott",
+     "tier": "niche"
+    },
+    {
+     "name": "George Thomas",
+     "tier": "niche"
+    },
+    {
+     "name": "Alexander Stephens",
+     "tier": "niche"
+    },
+    {
+     "name": "Robert Gould Shaw",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "George Washington",
+    "Andrew Jackson",
+    "John J. Pershing"
+   ]
+  },
+  {
+   "prompt": "Name a part or result of Reconstruction.",
+   "topic": "Reconstruction",
+   "answers": [
+    {
+     "name": "13th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "14th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "15th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "Freedmen's Bureau",
+     "tier": "broad"
+    },
+    {
+     "name": "Black codes",
+     "tier": "medium"
+    },
+    {
+     "name": "Sharecropping",
+     "tier": "medium"
+    },
+    {
+     "name": "Carpetbaggers",
+     "tier": "medium"
+    },
+    {
+     "name": "Scalawags",
+     "tier": "medium"
+    },
+    {
+     "name": "Ku Klux Klan",
+     "tier": "medium"
+    },
+    {
+     "name": "Radical Republicans",
+     "tier": "medium"
+    },
+    {
+     "name": "Andrew Johnson impeachment",
+     "tier": "medium"
+    },
+    {
+     "name": "Ten Percent Plan",
+     "tier": "niche"
+    },
+    {
+     "name": "Wade-Davis Bill",
+     "tier": "niche"
+    },
+    {
+     "name": "Reconstruction Acts",
+     "tier": "niche"
+    },
+    {
+     "name": "Compromise of 1877",
+     "tier": "niche"
+    },
+    {
+     "name": "Enforcement Acts",
+     "tier": "niche"
+    },
+    {
+     "name": "Civil Rights Act of 1866",
+     "tier": "niche"
+    },
+    {
+     "name": "Tenure of Office Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Redeemers",
+     "tier": "niche"
+    },
+    {
+     "name": "Hiram Revels",
+     "tier": "niche"
+    },
+    {
+     "name": "Forty acres and a mule",
+     "tier": "niche"
+    },
+    {
+     "name": "Military districts",
+     "tier": "niche"
+    },
+    {
+     "name": "Slaughterhouse Cases",
+     "tier": "niche"
+    },
+    {
+     "name": "Colfax massacre",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "New Deal",
+    "Great Society",
+    "Square Deal"
+   ]
+  },
+  {
+   "prompt": "Name an event or feature of westward expansion.",
+   "topic": "Westward Expansion",
+   "answers": [
+    {
+     "name": "Manifest Destiny",
+     "tier": "broad"
+    },
+    {
+     "name": "Oregon Trail",
+     "tier": "broad"
+    },
+    {
+     "name": "Gold Rush",
+     "tier": "broad",
+     "aliases": [
+      "California Gold Rush"
+     ]
+    },
+    {
+     "name": "Homestead Act",
+     "tier": "broad"
+    },
+    {
+     "name": "Transcontinental Railroad",
+     "tier": "broad"
+    },
+    {
+     "name": "Mexican-American War",
+     "tier": "medium"
+    },
+    {
+     "name": "Texas annexation",
+     "tier": "medium"
+    },
+    {
+     "name": "Alamo",
+     "tier": "medium"
+    },
+    {
+     "name": "Pony Express",
+     "tier": "medium"
+    },
+    {
+     "name": "Battle of Little Bighorn",
+     "tier": "medium"
+    },
+    {
+     "name": "Wounded Knee",
+     "tier": "medium"
+    },
+    {
+     "name": "Treaty of Guadalupe Hidalgo",
+     "tier": "niche"
+    },
+    {
+     "name": "Gadsden Purchase",
+     "tier": "niche"
+    },
+    {
+     "name": "Dawes Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Pacific Railway Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Mormon Trail",
+     "tier": "niche"
+    },
+    {
+     "name": "Donner Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Santa Fe Trail",
+     "tier": "niche"
+    },
+    {
+     "name": "Frontier thesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Sand Creek massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "Exodusters",
+     "tier": "niche"
+    },
+    {
+     "name": "Buffalo slaughter",
+     "tier": "niche"
+    },
+    {
+     "name": "Comstock Lode",
+     "tier": "niche"
+    },
+    {
+     "name": "Oklahoma Land Rush",
+     "tier": "niche"
+    },
+    {
+     "name": "Morrill Act",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Louisiana Purchase",
+    "Embargo Act",
+    "Neutrality Acts"
+   ]
+  },
+  {
+   "prompt": "Name a Native American leader from U.S. history.",
+   "topic": "Native American History",
+   "answers": [
+    {
+     "name": "Sitting Bull",
+     "tier": "broad"
+    },
+    {
+     "name": "Crazy Horse",
+     "tier": "broad"
+    },
+    {
+     "name": "Geronimo",
+     "tier": "broad"
+    },
+    {
+     "name": "Pocahontas",
+     "tier": "broad"
+    },
+    {
+     "name": "Sacagawea",
+     "tier": "broad"
+    },
+    {
+     "name": "Tecumseh",
+     "tier": "medium"
+    },
+    {
+     "name": "Chief Joseph",
+     "tier": "medium"
+    },
+    {
+     "name": "Squanto",
+     "tier": "medium"
+    },
+    {
+     "name": "Red Cloud",
+     "tier": "medium"
+    },
+    {
+     "name": "Sequoyah",
+     "tier": "medium"
+    },
+    {
+     "name": "Pontiac",
+     "tier": "niche"
+    },
+    {
+     "name": "Metacom",
+     "tier": "niche",
+     "aliases": [
+      "King Philip"
+     ]
+    },
+    {
+     "name": "Black Hawk",
+     "tier": "niche"
+    },
+    {
+     "name": "Osceola",
+     "tier": "niche"
+    },
+    {
+     "name": "Powhatan",
+     "tier": "niche"
+    },
+    {
+     "name": "Massasoit",
+     "tier": "niche"
+    },
+    {
+     "name": "Wovoka",
+     "tier": "niche"
+    },
+    {
+     "name": "Quanah Parker",
+     "tier": "niche"
+    },
+    {
+     "name": "Cochise",
+     "tier": "niche"
+    },
+    {
+     "name": "John Ross",
+     "tier": "niche"
+    },
+    {
+     "name": "Joseph Brant",
+     "tier": "niche"
+    },
+    {
+     "name": "Wilma Mankiller",
+     "tier": "niche"
+    },
+    {
+     "name": "Russell Means",
+     "tier": "niche"
+    },
+    {
+     "name": "Standing Bear",
+     "tier": "niche"
+    },
+    {
+     "name": "Manuelito",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hernán Cortés",
+    "John Smith",
+    "Kit Carson"
+   ]
+  },
+  {
+   "prompt": "Name a Gilded Age industrialist or business term.",
+   "topic": "Gilded Age",
+   "answers": [
+    {
+     "name": "John D. Rockefeller",
+     "tier": "broad",
+     "aliases": [
+      "Rockefeller"
+     ]
+    },
+    {
+     "name": "Andrew Carnegie",
+     "tier": "broad",
+     "aliases": [
+      "Carnegie"
+     ]
+    },
+    {
+     "name": "J.P. Morgan",
+     "tier": "broad",
+     "aliases": [
+      "Morgan"
+     ]
+    },
+    {
+     "name": "Cornelius Vanderbilt",
+     "tier": "broad",
+     "aliases": [
+      "Vanderbilt"
+     ]
+    },
+    {
+     "name": "Monopoly",
+     "tier": "broad"
+    },
+    {
+     "name": "Robber barons",
+     "tier": "medium"
+    },
+    {
+     "name": "Captains of industry",
+     "tier": "medium"
+    },
+    {
+     "name": "Trust",
+     "tier": "medium"
+    },
+    {
+     "name": "Standard Oil",
+     "tier": "medium"
+    },
+    {
+     "name": "Vertical integration",
+     "tier": "medium"
+    },
+    {
+     "name": "Horizontal integration",
+     "tier": "medium"
+    },
+    {
+     "name": "Social Darwinism",
+     "tier": "niche"
+    },
+    {
+     "name": "Gospel of Wealth",
+     "tier": "niche"
+    },
+    {
+     "name": "Laissez-faire",
+     "tier": "niche"
+    },
+    {
+     "name": "Leland Stanford",
+     "tier": "niche"
+    },
+    {
+     "name": "Jay Gould",
+     "tier": "niche"
+    },
+    {
+     "name": "Interlocking directorates",
+     "tier": "niche"
+    },
+    {
+     "name": "Holding company",
+     "tier": "niche"
+    },
+    {
+     "name": "Pools",
+     "tier": "niche"
+    },
+    {
+     "name": "Sherman Antitrust Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Interstate Commerce Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Credit Mobilier",
+     "tier": "niche"
+    },
+    {
+     "name": "Tammany Hall",
+     "tier": "niche"
+    },
+    {
+     "name": "Boss Tweed",
+     "tier": "niche"
+    },
+    {
+     "name": "Conspicuous consumption",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "New Deal",
+    "Great Society",
+    "Bill of Rights"
+   ]
+  },
+  {
+   "prompt": "Name a labor union, strike or labor leader.",
+   "topic": "Gilded Age",
+   "answers": [
+    {
+     "name": "Pullman Strike",
+     "tier": "broad"
+    },
+    {
+     "name": "AFL",
+     "tier": "broad",
+     "aliases": [
+      "American Federation of Labor"
+     ]
+    },
+    {
+     "name": "Knights of Labor",
+     "tier": "broad"
+    },
+    {
+     "name": "Haymarket Affair",
+     "tier": "broad",
+     "aliases": [
+      "Haymarket Riot"
+     ]
+    },
+    {
+     "name": "Homestead Strike",
+     "tier": "medium"
+    },
+    {
+     "name": "Samuel Gompers",
+     "tier": "medium",
+     "aliases": [
+      "Gompers"
+     ]
+    },
+    {
+     "name": "Eugene Debs",
+     "tier": "medium",
+     "aliases": [
+      "Debs"
+     ]
+    },
+    {
+     "name": "Great Railroad Strike of 1877",
+     "tier": "medium"
+    },
+    {
+     "name": "Triangle Shirtwaist Fire",
+     "tier": "medium"
+    },
+    {
+     "name": "IWW",
+     "tier": "niche",
+     "aliases": [
+      "Industrial Workers of the World",
+      "Wobblies"
+     ]
+    },
+    {
+     "name": "Mother Jones",
+     "tier": "niche"
+    },
+    {
+     "name": "Terence Powderly",
+     "tier": "niche"
+    },
+    {
+     "name": "CIO",
+     "tier": "niche"
+    },
+    {
+     "name": "Lawrence textile strike",
+     "tier": "niche"
+    },
+    {
+     "name": "Ludlow Massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "John L. Lewis",
+     "tier": "niche"
+    },
+    {
+     "name": "Cesar Chavez",
+     "tier": "niche"
+    },
+    {
+     "name": "United Farm Workers",
+     "tier": "niche"
+    },
+    {
+     "name": "Wagner Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Taft-Hartley Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Flint sit-down strike",
+     "tier": "niche"
+    },
+    {
+     "name": "Molly Maguires",
+     "tier": "niche"
+    },
+    {
+     "name": "Coal strike of 1902",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Standard Oil",
+    "Carnegie Steel",
+    "Tammany Hall"
+   ]
+  },
+  {
+   "prompt": "Name a Progressive Era reform or reformer.",
+   "topic": "Progressive Era",
+   "answers": [
+    {
+     "name": "Theodore Roosevelt",
+     "tier": "broad"
+    },
+    {
+     "name": "Muckrakers",
+     "tier": "broad"
+    },
+    {
+     "name": "Pure Food and Drug Act",
+     "tier": "broad"
+    },
+    {
+     "name": "19th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "Upton Sinclair",
+     "tier": "medium",
+     "aliases": [
+      "Sinclair"
+     ]
+    },
+    {
+     "name": "Jane Addams",
+     "tier": "medium",
+     "aliases": [
+      "Addams"
+     ]
+    },
+    {
+     "name": "Meat Inspection Act",
+     "tier": "medium"
+    },
+    {
+     "name": "17th Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "Ida Tarbell",
+     "tier": "medium"
+    },
+    {
+     "name": "Hull House",
+     "tier": "medium"
+    },
+    {
+     "name": "Initiative",
+     "tier": "niche"
+    },
+    {
+     "name": "Referendum",
+     "tier": "niche"
+    },
+    {
+     "name": "Recall",
+     "tier": "niche"
+    },
+    {
+     "name": "Square Deal",
+     "tier": "niche"
+    },
+    {
+     "name": "New Freedom",
+     "tier": "niche"
+    },
+    {
+     "name": "Federal Reserve Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Clayton Antitrust Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Jacob Riis",
+     "tier": "niche"
+    },
+    {
+     "name": "Lincoln Steffens",
+     "tier": "niche"
+    },
+    {
+     "name": "Robert La Follette",
+     "tier": "niche"
+    },
+    {
+     "name": "Muller v. Oregon",
+     "tier": "niche"
+    },
+    {
+     "name": "Settlement houses",
+     "tier": "niche"
+    },
+    {
+     "name": "Ida B. Wells",
+     "tier": "niche"
+    },
+    {
+     "name": "Florence Kelley",
+     "tier": "niche"
+    },
+    {
+     "name": "16th Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Keating-Owen Act",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "New Deal",
+    "Great Society",
+    "Reaganomics"
+   ]
+  },
+  {
+   "prompt": "Name a cause or event of U.S. imperialism.",
+   "topic": "Imperialism",
+   "answers": [
+    {
+     "name": "Spanish-American War",
+     "tier": "broad"
+    },
+    {
+     "name": "Annexation of Hawaii",
+     "tier": "broad"
+    },
+    {
+     "name": "Panama Canal",
+     "tier": "broad"
+    },
+    {
+     "name": "USS Maine",
+     "tier": "broad"
+    },
+    {
+     "name": "Yellow journalism",
+     "tier": "medium"
+    },
+    {
+     "name": "Rough Riders",
+     "tier": "medium"
+    },
+    {
+     "name": "Philippine-American War",
+     "tier": "medium"
+    },
+    {
+     "name": "Open Door Policy",
+     "tier": "medium"
+    },
+    {
+     "name": "Roosevelt Corollary",
+     "tier": "medium"
+    },
+    {
+     "name": "Big Stick diplomacy",
+     "tier": "medium"
+    },
+    {
+     "name": "Alfred Thayer Mahan",
+     "tier": "niche"
+    },
+    {
+     "name": "Platt Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Teller Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Insular Cases",
+     "tier": "niche"
+    },
+    {
+     "name": "Dollar diplomacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Boxer Rebellion",
+     "tier": "niche"
+    },
+    {
+     "name": "Queen Liliuokalani",
+     "tier": "niche"
+    },
+    {
+     "name": "Purchase of Alaska",
+     "tier": "niche"
+    },
+    {
+     "name": "Seward's Folly",
+     "tier": "niche"
+    },
+    {
+     "name": "Anti-Imperialist League",
+     "tier": "niche"
+    },
+    {
+     "name": "Moral diplomacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Treaty of Paris 1898",
+     "tier": "niche"
+    },
+    {
+     "name": "Great White Fleet",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Marshall Plan",
+    "NATO",
+    "Truman Doctrine"
+   ]
+  },
+  {
+   "prompt": "Name a cause or event of U.S. involvement in World War I.",
+   "topic": "World War I",
+   "answers": [
+    {
+     "name": "Lusitania",
+     "tier": "broad"
+    },
+    {
+     "name": "Zimmermann Telegram",
+     "tier": "broad"
+    },
+    {
+     "name": "Unrestricted submarine warfare",
+     "tier": "broad"
+    },
+    {
+     "name": "Fourteen Points",
+     "tier": "broad"
+    },
+    {
+     "name": "Treaty of Versailles",
+     "tier": "medium"
+    },
+    {
+     "name": "League of Nations",
+     "tier": "medium"
+    },
+    {
+     "name": "Selective Service Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Espionage Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Sedition Act",
+     "tier": "medium"
+    },
+    {
+     "name": "American Expeditionary Forces",
+     "tier": "medium"
+    },
+    {
+     "name": "Schenck v. United States",
+     "tier": "niche"
+    },
+    {
+     "name": "Committee on Public Information",
+     "tier": "niche"
+    },
+    {
+     "name": "War Industries Board",
+     "tier": "niche"
+    },
+    {
+     "name": "Great Migration",
+     "tier": "niche"
+    },
+    {
+     "name": "Red Scare",
+     "tier": "niche"
+    },
+    {
+     "name": "Palmer Raids",
+     "tier": "niche"
+    },
+    {
+     "name": "John J. Pershing",
+     "tier": "niche"
+    },
+    {
+     "name": "Sussex Pledge",
+     "tier": "niche"
+    },
+    {
+     "name": "Harlem Hellfighters",
+     "tier": "niche"
+    },
+    {
+     "name": "Henry Cabot Lodge",
+     "tier": "niche"
+    },
+    {
+     "name": "Irreconcilables",
+     "tier": "niche"
+    },
+    {
+     "name": "Liberty bonds",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pearl Harbor",
+    "Lend-Lease",
+    "D-Day"
+   ]
+  },
+  {
+   "prompt": "Name a feature of the 1920s.",
+   "topic": "1920s",
+   "answers": [
+    {
+     "name": "Prohibition",
+     "tier": "broad"
+    },
+    {
+     "name": "Jazz Age",
+     "tier": "broad"
+    },
+    {
+     "name": "Flappers",
+     "tier": "broad"
+    },
+    {
+     "name": "Harlem Renaissance",
+     "tier": "broad"
+    },
+    {
+     "name": "Model T",
+     "tier": "broad"
+    },
+    {
+     "name": "Scopes Trial",
+     "tier": "medium"
+    },
+    {
+     "name": "Red Scare",
+     "tier": "medium"
+    },
+    {
+     "name": "Speakeasies",
+     "tier": "medium"
+    },
+    {
+     "name": "19th Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "Stock market speculation",
+     "tier": "medium"
+    },
+    {
+     "name": "Ku Klux Klan revival",
+     "tier": "medium"
+    },
+    {
+     "name": "Sacco and Vanzetti",
+     "tier": "niche"
+    },
+    {
+     "name": "Teapot Dome scandal",
+     "tier": "niche"
+    },
+    {
+     "name": "Emergency Quota Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Immigration Act of 1924",
+     "tier": "niche"
+    },
+    {
+     "name": "Bootleggers",
+     "tier": "niche"
+    },
+    {
+     "name": "Al Capone",
+     "tier": "niche"
+    },
+    {
+     "name": "Lost Generation",
+     "tier": "niche"
+    },
+    {
+     "name": "Return to normalcy",
+     "tier": "niche"
+    },
+    {
+     "name": "Buying on margin",
+     "tier": "niche"
+    },
+    {
+     "name": "Installment plan",
+     "tier": "niche"
+    },
+    {
+     "name": "Charles Lindbergh",
+     "tier": "niche"
+    },
+    {
+     "name": "Marcus Garvey",
+     "tier": "niche"
+    },
+    {
+     "name": "Fundamentalism",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "New Deal",
+    "Dust Bowl",
+    "Lend-Lease"
+   ]
+  },
+  {
+   "prompt": "Name a cause or feature of the Great Depression.",
+   "topic": "Great Depression",
+   "answers": [
+    {
+     "name": "Stock market crash of 1929",
+     "tier": "broad"
+    },
+    {
+     "name": "Bank failures",
+     "tier": "broad"
+    },
+    {
+     "name": "Dust Bowl",
+     "tier": "broad"
+    },
+    {
+     "name": "Unemployment",
+     "tier": "broad"
+    },
+    {
+     "name": "Hoovervilles",
+     "tier": "broad"
+    },
+    {
+     "name": "Buying on margin",
+     "tier": "medium"
+    },
+    {
+     "name": "Overproduction",
+     "tier": "medium"
+    },
+    {
+     "name": "Smoot-Hawley Tariff",
+     "tier": "medium"
+    },
+    {
+     "name": "Bonus Army",
+     "tier": "medium"
+    },
+    {
+     "name": "Breadlines",
+     "tier": "medium"
+    },
+    {
+     "name": "Black Tuesday",
+     "tier": "medium"
+    },
+    {
+     "name": "Underconsumption",
+     "tier": "niche"
+    },
+    {
+     "name": "Uneven distribution of wealth",
+     "tier": "niche"
+    },
+    {
+     "name": "Reconstruction Finance Corporation",
+     "tier": "niche"
+    },
+    {
+     "name": "Okies",
+     "tier": "niche"
+    },
+    {
+     "name": "The Grapes of Wrath",
+     "tier": "niche"
+    },
+    {
+     "name": "Farm foreclosures",
+     "tier": "niche"
+    },
+    {
+     "name": "Hawley-Smoot",
+     "tier": "niche"
+    },
+    {
+     "name": "Federal Reserve tight money",
+     "tier": "niche"
+    },
+    {
+     "name": "Bank runs",
+     "tier": "niche"
+    },
+    {
+     "name": "Migrant workers",
+     "tier": "niche"
+    },
+    {
+     "name": "Deflation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gilded Age",
+    "Roaring Twenties",
+    "Baby boom"
+   ]
+  },
+  {
+   "prompt": "Name a New Deal program or agency.",
+   "topic": "Great Depression",
+   "answers": [
+    {
+     "name": "Social Security",
+     "tier": "broad"
+    },
+    {
+     "name": "CCC",
+     "tier": "broad",
+     "aliases": [
+      "Civilian Conservation Corps"
+     ]
+    },
+    {
+     "name": "WPA",
+     "tier": "broad",
+     "aliases": [
+      "Works Progress Administration"
+     ]
+    },
+    {
+     "name": "TVA",
+     "tier": "broad",
+     "aliases": [
+      "Tennessee Valley Authority"
+     ]
+    },
+    {
+     "name": "FDIC",
+     "tier": "medium"
+    },
+    {
+     "name": "SEC",
+     "tier": "medium"
+    },
+    {
+     "name": "AAA",
+     "tier": "medium",
+     "aliases": [
+      "Agricultural Adjustment Act"
+     ]
+    },
+    {
+     "name": "NRA",
+     "tier": "medium",
+     "aliases": [
+      "National Recovery Administration"
+     ]
+    },
+    {
+     "name": "Fireside chats",
+     "tier": "medium"
+    },
+    {
+     "name": "Emergency Banking Act",
+     "tier": "medium"
+    },
+    {
+     "name": "PWA",
+     "tier": "niche",
+     "aliases": [
+      "Public Works Administration"
+     ]
+    },
+    {
+     "name": "FERA",
+     "tier": "niche"
+    },
+    {
+     "name": "HOLC",
+     "tier": "niche"
+    },
+    {
+     "name": "FHA",
+     "tier": "niche"
+    },
+    {
+     "name": "Wagner Act",
+     "tier": "niche",
+     "aliases": [
+      "National Labor Relations Act"
+     ]
+    },
+    {
+     "name": "Fair Labor Standards Act",
+     "tier": "niche"
+    },
+    {
+     "name": "REA",
+     "tier": "niche",
+     "aliases": [
+      "Rural Electrification Administration"
+     ]
+    },
+    {
+     "name": "CWA",
+     "tier": "niche"
+    },
+    {
+     "name": "Glass-Steagall Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Federal Writers' Project",
+     "tier": "niche"
+    },
+    {
+     "name": "Court-packing plan",
+     "tier": "niche"
+    },
+    {
+     "name": "Bank holiday",
+     "tier": "niche"
+    },
+    {
+     "name": "Indian Reorganization Act",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Great Society",
+    "Square Deal",
+    "Marshall Plan"
+   ]
+  },
+  {
+   "prompt": "Name an event of U.S. involvement in World War II.",
+   "topic": "World War II",
+   "answers": [
+    {
+     "name": "Pearl Harbor",
+     "tier": "broad"
+    },
+    {
+     "name": "D-Day",
+     "tier": "broad"
+    },
+    {
+     "name": "Atomic bomb",
+     "tier": "broad",
+     "aliases": [
+      "Hiroshima"
+     ]
+    },
+    {
+     "name": "Japanese American internment",
+     "tier": "broad",
+     "aliases": [
+      "internment"
+     ]
+    },
+    {
+     "name": "Lend-Lease",
+     "tier": "medium"
+    },
+    {
+     "name": "Battle of Midway",
+     "tier": "medium"
+    },
+    {
+     "name": "Manhattan Project",
+     "tier": "medium"
+    },
+    {
+     "name": "Rosie the Riveter",
+     "tier": "medium"
+    },
+    {
+     "name": "Battle of the Bulge",
+     "tier": "medium"
+    },
+    {
+     "name": "Island hopping",
+     "tier": "medium"
+    },
+    {
+     "name": "Cash and carry",
+     "tier": "niche"
+    },
+    {
+     "name": "Neutrality Acts",
+     "tier": "niche"
+    },
+    {
+     "name": "Atlantic Charter",
+     "tier": "niche"
+    },
+    {
+     "name": "Korematsu v. United States",
+     "tier": "niche"
+    },
+    {
+     "name": "Tuskegee Airmen",
+     "tier": "niche"
+    },
+    {
+     "name": "Navajo code talkers",
+     "tier": "niche"
+    },
+    {
+     "name": "Double V campaign",
+     "tier": "niche"
+    },
+    {
+     "name": "Battle of Guadalcanal",
+     "tier": "niche"
+    },
+    {
+     "name": "Iwo Jima",
+     "tier": "niche"
+    },
+    {
+     "name": "Okinawa",
+     "tier": "niche"
+    },
+    {
+     "name": "Yalta Conference",
+     "tier": "niche"
+    },
+    {
+     "name": "Potsdam Conference",
+     "tier": "niche"
+    },
+    {
+     "name": "Bracero Program",
+     "tier": "niche"
+    },
+    {
+     "name": "War Production Board",
+     "tier": "niche"
+    },
+    {
+     "name": "Executive Order 9066",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Tet Offensive",
+    "Bay of Pigs",
+    "Lusitania"
+   ]
+  },
+  {
+   "prompt": "Name a Cold War event, policy or term.",
+   "topic": "Cold War",
+   "answers": [
+    {
+     "name": "Cuban Missile Crisis",
+     "tier": "broad"
+    },
+    {
+     "name": "Marshall Plan",
+     "tier": "broad"
+    },
+    {
+     "name": "NATO",
+     "tier": "broad"
+    },
+    {
+     "name": "Korean War",
+     "tier": "broad"
+    },
+    {
+     "name": "Space race",
+     "tier": "broad"
+    },
+    {
+     "name": "Containment",
+     "tier": "medium"
+    },
+    {
+     "name": "Truman Doctrine",
+     "tier": "medium"
+    },
+    {
+     "name": "Berlin Airlift",
+     "tier": "medium"
+    },
+    {
+     "name": "McCarthyism",
+     "tier": "medium"
+    },
+    {
+     "name": "Red Scare",
+     "tier": "medium"
+    },
+    {
+     "name": "Domino theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Iron Curtain",
+     "tier": "medium"
+    },
+    {
+     "name": "Sputnik",
+     "tier": "niche"
+    },
+    {
+     "name": "Bay of Pigs",
+     "tier": "niche"
+    },
+    {
+     "name": "U-2 incident",
+     "tier": "niche"
+    },
+    {
+     "name": "Eisenhower Doctrine",
+     "tier": "niche"
+    },
+    {
+     "name": "Brinkmanship",
+     "tier": "niche"
+    },
+    {
+     "name": "Massive retaliation",
+     "tier": "niche"
+    },
+    {
+     "name": "HUAC",
+     "tier": "niche"
+    },
+    {
+     "name": "Rosenbergs",
+     "tier": "niche"
+    },
+    {
+     "name": "Détente",
+     "tier": "niche"
+    },
+    {
+     "name": "SALT",
+     "tier": "niche"
+    },
+    {
+     "name": "Berlin Wall",
+     "tier": "niche"
+    },
+    {
+     "name": "Hollywood Ten",
+     "tier": "niche"
+    },
+    {
+     "name": "National Security Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Strategic Defense Initiative",
+     "tier": "niche"
+    },
+    {
+     "name": "Iran-Contra",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Lusitania",
+    "Pearl Harbor",
+    "Zimmermann Telegram"
+   ]
+  },
+  {
+   "prompt": "Name an event or term from the Vietnam War era.",
+   "topic": "Cold War",
+   "answers": [
+    {
+     "name": "Tet Offensive",
+     "tier": "broad"
+    },
+    {
+     "name": "Gulf of Tonkin Resolution",
+     "tier": "broad"
+    },
+    {
+     "name": "My Lai Massacre",
+     "tier": "broad"
+    },
+    {
+     "name": "Draft",
+     "tier": "broad"
+    },
+    {
+     "name": "Antiwar protests",
+     "tier": "broad"
+    },
+    {
+     "name": "Kent State shooting",
+     "tier": "medium"
+    },
+    {
+     "name": "Pentagon Papers",
+     "tier": "medium"
+    },
+    {
+     "name": "Vietnamization",
+     "tier": "medium"
+    },
+    {
+     "name": "Domino theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Viet Cong",
+     "tier": "medium"
+    },
+    {
+     "name": "Ho Chi Minh",
+     "tier": "medium"
+    },
+    {
+     "name": "Fall of Saigon",
+     "tier": "niche"
+    },
+    {
+     "name": "War Powers Resolution",
+     "tier": "niche"
+    },
+    {
+     "name": "Operation Rolling Thunder",
+     "tier": "niche"
+    },
+    {
+     "name": "Agent Orange",
+     "tier": "niche"
+    },
+    {
+     "name": "Ho Chi Minh Trail",
+     "tier": "niche"
+    },
+    {
+     "name": "Credibility gap",
+     "tier": "niche"
+    },
+    {
+     "name": "Hawks and doves",
+     "tier": "niche"
+    },
+    {
+     "name": "26th Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Dien Bien Phu",
+     "tier": "niche"
+    },
+    {
+     "name": "Paris Peace Accords",
+     "tier": "niche"
+    },
+    {
+     "name": "Silent majority",
+     "tier": "niche"
+    },
+    {
+     "name": "Napalm",
+     "tier": "niche"
+    },
+    {
+     "name": "Search and destroy",
+     "tier": "niche"
+    },
+    {
+     "name": "Cambodia invasion",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pearl Harbor",
+    "Bay of Pigs",
+    "Iran hostage crisis"
+   ]
+  },
+  {
+   "prompt": "Name a civil rights event of the 1950s or 1960s.",
+   "topic": "Civil Rights",
+   "answers": [
+    {
+     "name": "Brown v. Board of Education",
+     "tier": "broad"
+    },
+    {
+     "name": "Montgomery Bus Boycott",
+     "tier": "broad"
+    },
+    {
+     "name": "March on Washington",
+     "tier": "broad"
+    },
+    {
+     "name": "Civil Rights Act of 1964",
+     "tier": "broad"
+    },
+    {
+     "name": "Little Rock Nine",
+     "tier": "medium"
+    },
+    {
+     "name": "Greensboro sit-ins",
+     "tier": "medium"
+    },
+    {
+     "name": "Freedom Rides",
+     "tier": "medium"
+    },
+    {
+     "name": "Selma to Montgomery marches",
+     "tier": "medium"
+    },
+    {
+     "name": "Voting Rights Act of 1965",
+     "tier": "medium"
+    },
+    {
+     "name": "Birmingham campaign",
+     "tier": "medium"
+    },
+    {
+     "name": "Emmett Till",
+     "tier": "niche"
+    },
+    {
+     "name": "Freedom Summer",
+     "tier": "niche"
+    },
+    {
+     "name": "Letter from Birmingham Jail",
+     "tier": "niche"
+    },
+    {
+     "name": "Bloody Sunday",
+     "tier": "niche"
+    },
+    {
+     "name": "16th Street Baptist Church bombing",
+     "tier": "niche"
+    },
+    {
+     "name": "Albany Movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Watts riots",
+     "tier": "niche"
+    },
+    {
+     "name": "SNCC founding",
+     "tier": "niche"
+    },
+    {
+     "name": "Mississippi Freedom Democratic Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Fair Housing Act",
+     "tier": "niche"
+    },
+    {
+     "name": "24th Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Southern Manifesto",
+     "tier": "niche"
+    },
+    {
+     "name": "Loving v. Virginia",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Seneca Falls",
+    "Dred Scott",
+    "Plessy v. Ferguson"
+   ]
+  },
+  {
+   "prompt": "Name a social movement of the 1960s and 1970s.",
+   "topic": "1960s and 1970s",
+   "answers": [
+    {
+     "name": "Civil rights movement",
+     "tier": "broad"
+    },
+    {
+     "name": "Women's movement",
+     "tier": "broad",
+     "aliases": [
+      "feminism"
+     ]
+    },
+    {
+     "name": "Antiwar movement",
+     "tier": "broad"
+    },
+    {
+     "name": "Environmental movement",
+     "tier": "broad"
+    },
+    {
+     "name": "Black Power",
+     "tier": "medium"
+    },
+    {
+     "name": "Chicano movement",
+     "tier": "medium"
+    },
+    {
+     "name": "American Indian Movement",
+     "tier": "medium",
+     "aliases": [
+      "AIM"
+     ]
+    },
+    {
+     "name": "Gay rights movement",
+     "tier": "medium",
+     "aliases": [
+      "Stonewall"
+     ]
+    },
+    {
+     "name": "Counterculture",
+     "tier": "medium",
+     "aliases": [
+      "hippies"
+     ]
+    },
+    {
+     "name": "Free Speech Movement",
+     "tier": "medium"
+    },
+    {
+     "name": "Second-wave feminism",
+     "tier": "niche"
+    },
+    {
+     "name": "Equal Rights Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Roe v. Wade",
+     "tier": "niche"
+    },
+    {
+     "name": "NOW",
+     "tier": "niche"
+    },
+    {
+     "name": "United Farm Workers",
+     "tier": "niche"
+    },
+    {
+     "name": "Young Lords",
+     "tier": "niche"
+    },
+    {
+     "name": "Earth Day",
+     "tier": "niche"
+    },
+    {
+     "name": "Silent Spring",
+     "tier": "niche"
+    },
+    {
+     "name": "Occupation of Alcatraz",
+     "tier": "niche"
+    },
+    {
+     "name": "Students for a Democratic Society",
+     "tier": "niche",
+     "aliases": [
+      "SDS"
+     ]
+    },
+    {
+     "name": "Disability rights movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Asian American movement",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Temperance",
+    "Progressivism",
+    "Populism"
+   ]
+  },
+  {
+   "prompt": "Name a program of the Great Society.",
+   "topic": "1960s and 1970s",
+   "answers": [
+    {
+     "name": "Medicare",
+     "tier": "broad"
+    },
+    {
+     "name": "Medicaid",
+     "tier": "broad"
+    },
+    {
+     "name": "War on Poverty",
+     "tier": "broad"
+    },
+    {
+     "name": "Head Start",
+     "tier": "broad"
+    },
+    {
+     "name": "Civil Rights Act of 1964",
+     "tier": "medium"
+    },
+    {
+     "name": "Voting Rights Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Immigration and Nationality Act of 1965",
+     "tier": "medium"
+    },
+    {
+     "name": "Job Corps",
+     "tier": "medium"
+    },
+    {
+     "name": "Food stamps",
+     "tier": "medium"
+    },
+    {
+     "name": "Elementary and Secondary Education Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Higher Education Act",
+     "tier": "niche"
+    },
+    {
+     "name": "VISTA",
+     "tier": "niche"
+    },
+    {
+     "name": "Department of Housing and Urban Development",
+     "tier": "niche",
+     "aliases": [
+      "HUD"
+     ]
+    },
+    {
+     "name": "Department of Transportation",
+     "tier": "niche"
+    },
+    {
+     "name": "National Endowment for the Arts",
+     "tier": "niche"
+    },
+    {
+     "name": "Public Broadcasting Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Economic Opportunity Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Model Cities",
+     "tier": "niche"
+    },
+    {
+     "name": "Clean Air Act of 1963",
+     "tier": "niche"
+    },
+    {
+     "name": "Highway Safety Act",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "New Deal",
+    "Square Deal",
+    "Fair Deal"
+   ]
+  },
+  {
+   "prompt": "Name an event of the Nixon, Ford or Carter years.",
+   "topic": "1970s",
+   "answers": [
+    {
+     "name": "Watergate",
+     "tier": "broad"
+    },
+    {
+     "name": "Moon landing",
+     "tier": "broad"
+    },
+    {
+     "name": "Iran hostage crisis",
+     "tier": "broad"
+    },
+    {
+     "name": "Nixon's resignation",
+     "tier": "broad"
+    },
+    {
+     "name": "Visit to China",
+     "tier": "medium"
+    },
+    {
+     "name": "Détente",
+     "tier": "medium"
+    },
+    {
+     "name": "EPA created",
+     "tier": "medium"
+    },
+    {
+     "name": "Camp David Accords",
+     "tier": "medium"
+    },
+    {
+     "name": "Oil embargo",
+     "tier": "medium",
+     "aliases": [
+      "energy crisis"
+     ]
+    },
+    {
+     "name": "Stagflation",
+     "tier": "medium"
+    },
+    {
+     "name": "SALT I",
+     "tier": "niche"
+    },
+    {
+     "name": "Pentagon Papers",
+     "tier": "niche"
+    },
+    {
+     "name": "Saturday Night Massacre",
+     "tier": "niche"
+    },
+    {
+     "name": "United States v. Nixon",
+     "tier": "niche"
+    },
+    {
+     "name": "Pardon of Nixon",
+     "tier": "niche"
+    },
+    {
+     "name": "Whip Inflation Now",
+     "tier": "niche"
+    },
+    {
+     "name": "Panama Canal treaties",
+     "tier": "niche"
+    },
+    {
+     "name": "Three Mile Island",
+     "tier": "niche"
+    },
+    {
+     "name": "Malaise speech",
+     "tier": "niche"
+    },
+    {
+     "name": "Southern strategy",
+     "tier": "niche"
+    },
+    {
+     "name": "Kent State",
+     "tier": "niche"
+    },
+    {
+     "name": "Title IX",
+     "tier": "niche"
+    },
+    {
+     "name": "Wage and price controls",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bay of Pigs",
+    "Iran-Contra",
+    "Fall of the Berlin Wall"
+   ]
+  },
+  {
+   "prompt": "Name an event or policy from 1980 to 2000.",
+   "topic": "Late 20th Century",
+   "answers": [
+    {
+     "name": "Fall of the Berlin Wall",
+     "tier": "broad"
+    },
+    {
+     "name": "Gulf War",
+     "tier": "broad"
+    },
+    {
+     "name": "Reaganomics",
+     "tier": "broad"
+    },
+    {
+     "name": "End of the Cold War",
+     "tier": "broad"
+    },
+    {
+     "name": "Iran-Contra affair",
+     "tier": "medium"
+    },
+    {
+     "name": "Challenger disaster",
+     "tier": "medium"
+    },
+    {
+     "name": "NAFTA",
+     "tier": "medium"
+    },
+    {
+     "name": "Clinton impeachment",
+     "tier": "medium"
+    },
+    {
+     "name": "Oklahoma City bombing",
+     "tier": "medium"
+    },
+    {
+     "name": "Contract with America",
+     "tier": "medium"
+    },
+    {
+     "name": "Strategic Defense Initiative",
+     "tier": "niche"
+    },
+    {
+     "name": "Air traffic controllers strike",
+     "tier": "niche"
+    },
+    {
+     "name": "Tax Reform Act of 1986",
+     "tier": "niche"
+    },
+    {
+     "name": "Savings and loan crisis",
+     "tier": "niche"
+    },
+    {
+     "name": "Americans with Disabilities Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Don't Ask Don't Tell",
+     "tier": "niche"
+    },
+    {
+     "name": "Welfare reform 1996",
+     "tier": "niche"
+    },
+    {
+     "name": "Dot-com boom",
+     "tier": "niche"
+    },
+    {
+     "name": "Rodney King riots",
+     "tier": "niche"
+    },
+    {
+     "name": "Bosnia intervention",
+     "tier": "niche"
+    },
+    {
+     "name": "Brady Bill",
+     "tier": "niche"
+    },
+    {
+     "name": "Sandra Day O'Connor appointed",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Watergate",
+    "9/11",
+    "Great Recession"
+   ]
+  },
+  {
+   "prompt": "Name an event in the U.S. after 2000.",
+   "topic": "Recent History",
+   "answers": [
+    {
+     "name": "September 11 attacks",
+     "tier": "broad",
+     "aliases": [
+      "9/11"
+     ]
+    },
+    {
+     "name": "War in Afghanistan",
+     "tier": "broad"
+    },
+    {
+     "name": "Iraq War",
+     "tier": "broad"
+    },
+    {
+     "name": "Great Recession",
+     "tier": "broad"
+    },
+    {
+     "name": "Obama elected",
+     "tier": "broad"
+    },
+    {
+     "name": "Hurricane Katrina",
+     "tier": "medium"
+    },
+    {
+     "name": "Affordable Care Act",
+     "tier": "medium",
+     "aliases": [
+      "Obamacare"
+     ]
+    },
+    {
+     "name": "Patriot Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Department of Homeland Security",
+     "tier": "medium"
+    },
+    {
+     "name": "Occupy Wall Street",
+     "tier": "medium"
+    },
+    {
+     "name": "COVID-19 pandemic",
+     "tier": "medium"
+    },
+    {
+     "name": "Bush v. Gore",
+     "tier": "niche"
+    },
+    {
+     "name": "No Child Left Behind",
+     "tier": "niche"
+    },
+    {
+     "name": "TARP",
+     "tier": "niche"
+    },
+    {
+     "name": "Dodd-Frank Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Obergefell v. Hodges",
+     "tier": "niche"
+    },
+    {
+     "name": "Death of Osama bin Laden",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Lives Matter",
+     "tier": "niche"
+    },
+    {
+     "name": "Citizens United",
+     "tier": "niche"
+    },
+    {
+     "name": "Capitol riot of January 6",
+     "tier": "niche"
+    },
+    {
+     "name": "Tea Party movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Arab Spring response",
+     "tier": "niche"
+    },
+    {
+     "name": "Paris Agreement",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Watergate",
+    "Fall of the Berlin Wall",
+    "Gulf War"
+   ]
+  },
+  {
+   "prompt": "Name an American invention or innovation of the 1800s and 1900s.",
+   "topic": "Technology",
+   "answers": [
+    {
+     "name": "Telephone",
+     "tier": "broad"
+    },
+    {
+     "name": "Light bulb",
+     "tier": "broad"
+    },
+    {
+     "name": "Airplane",
+     "tier": "broad"
+    },
+    {
+     "name": "Assembly line",
+     "tier": "broad"
+    },
+    {
+     "name": "Cotton gin",
+     "tier": "broad"
+    },
+    {
+     "name": "Telegraph",
+     "tier": "medium"
+    },
+    {
+     "name": "Phonograph",
+     "tier": "medium"
+    },
+    {
+     "name": "Steel plow",
+     "tier": "medium"
+    },
+    {
+     "name": "Interchangeable parts",
+     "tier": "medium"
+    },
+    {
+     "name": "Mechanical reaper",
+     "tier": "medium"
+    },
+    {
+     "name": "Television",
+     "tier": "medium"
+    },
+    {
+     "name": "Vulcanized rubber",
+     "tier": "niche"
+    },
+    {
+     "name": "Sewing machine",
+     "tier": "niche"
+    },
+    {
+     "name": "Elevator brake",
+     "tier": "niche"
+    },
+    {
+     "name": "Transistor",
+     "tier": "niche"
+    },
+    {
+     "name": "Polio vaccine",
+     "tier": "niche"
+    },
+    {
+     "name": "Personal computer",
+     "tier": "niche"
+    },
+    {
+     "name": "Internet",
+     "tier": "niche",
+     "aliases": [
+      "ARPANET"
+     ]
+    },
+    {
+     "name": "Bessemer process",
+     "tier": "niche"
+    },
+    {
+     "name": "Air brake",
+     "tier": "niche"
+    },
+    {
+     "name": "Typewriter",
+     "tier": "niche"
+    },
+    {
+     "name": "Refrigerated railcar",
+     "tier": "niche"
+    },
+    {
+     "name": "Kinetoscope",
+     "tier": "niche"
+    },
+    {
+     "name": "Morse code",
+     "tier": "niche"
+    },
+    {
+     "name": "Revolver",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Printing press",
+    "Steam engine",
+    "Spinning jenny"
+   ]
+  },
+  {
+   "prompt": "Name a document important to U.S. history.",
+   "topic": "Founding Documents",
+   "answers": [
+    {
+     "name": "Declaration of Independence",
+     "tier": "broad"
+    },
+    {
+     "name": "Constitution",
+     "tier": "broad"
+    },
+    {
+     "name": "Bill of Rights",
+     "tier": "broad"
+    },
+    {
+     "name": "Emancipation Proclamation",
+     "tier": "broad"
+    },
+    {
+     "name": "Mayflower Compact",
+     "tier": "medium"
+    },
+    {
+     "name": "Articles of Confederation",
+     "tier": "medium"
+    },
+    {
+     "name": "Federalist Papers",
+     "tier": "medium"
+    },
+    {
+     "name": "Monroe Doctrine",
+     "tier": "medium"
+    },
+    {
+     "name": "Gettysburg Address",
+     "tier": "medium"
+    },
+    {
+     "name": "Common Sense",
+     "tier": "medium"
+    },
+    {
+     "name": "Northwest Ordinance",
+     "tier": "niche"
+    },
+    {
+     "name": "Albany Plan of Union",
+     "tier": "niche"
+    },
+    {
+     "name": "Declaration of Sentiments",
+     "tier": "niche"
+    },
+    {
+     "name": "Fundamental Orders of Connecticut",
+     "tier": "niche"
+    },
+    {
+     "name": "Virginia Declaration of Rights",
+     "tier": "niche"
+    },
+    {
+     "name": "Olive Branch Petition",
+     "tier": "niche"
+    },
+    {
+     "name": "Washington's Farewell Address",
+     "tier": "niche"
+    },
+    {
+     "name": "Seneca Falls Declaration",
+     "tier": "niche"
+    },
+    {
+     "name": "Atlantic Charter",
+     "tier": "niche"
+    },
+    {
+     "name": "Letter from Birmingham Jail",
+     "tier": "niche"
+    },
+    {
+     "name": "Port Huron Statement",
+     "tier": "niche"
+    },
+    {
+     "name": "Treaty of Paris 1783",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Magna Carta",
+    "Communist Manifesto",
+    "Treaty of Versailles"
+   ]
+  },
+  {
+   "prompt": "Name a European colonizing power in North America.",
+   "topic": "Colonial America",
+   "answers": [
+    {
+     "name": "England",
+     "tier": "broad",
+     "aliases": [
+      "Britain"
+     ]
+    },
+    {
+     "name": "Spain",
+     "tier": "broad"
+    },
+    {
+     "name": "France",
+     "tier": "broad"
+    },
+    {
+     "name": "Netherlands",
+     "tier": "broad",
+     "aliases": [
+      "Dutch"
+     ]
+    },
+    {
+     "name": "Sweden",
+     "tier": "medium"
+    },
+    {
+     "name": "Russia",
+     "tier": "medium"
+    },
+    {
+     "name": "Portugal",
+     "tier": "medium"
+    },
+    {
+     "name": "New Netherland",
+     "tier": "niche"
+    },
+    {
+     "name": "New France",
+     "tier": "niche"
+    },
+    {
+     "name": "New Spain",
+     "tier": "niche"
+    },
+    {
+     "name": "Russian America",
+     "tier": "niche"
+    },
+    {
+     "name": "New Sweden",
+     "tier": "niche"
+    },
+    {
+     "name": "Hudson's Bay Company",
+     "tier": "niche"
+    },
+    {
+     "name": "Dutch West India Company",
+     "tier": "niche"
+    },
+    {
+     "name": "Virginia Company",
+     "tier": "niche"
+    },
+    {
+     "name": "Massachusetts Bay Company",
+     "tier": "niche"
+    },
+    {
+     "name": "Courland",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Germany",
+    "Italy",
+    "China"
+   ]
+  },
+  {
+   "prompt": "Name a colonial settlement or early colonial event.",
+   "topic": "Colonial America",
+   "answers": [
+    {
+     "name": "Jamestown",
+     "tier": "broad"
+    },
+    {
+     "name": "Plymouth",
+     "tier": "broad"
+    },
+    {
+     "name": "Roanoke",
+     "tier": "broad"
+    },
+    {
+     "name": "Salem witch trials",
+     "tier": "broad"
+    },
+    {
+     "name": "Mayflower",
+     "tier": "broad"
+    },
+    {
+     "name": "Pilgrims",
+     "tier": "medium"
+    },
+    {
+     "name": "Puritans",
+     "tier": "medium"
+    },
+    {
+     "name": "Bacon's Rebellion",
+     "tier": "medium"
+    },
+    {
+     "name": "King Philip's War",
+     "tier": "medium"
+    },
+    {
+     "name": "Starving Time",
+     "tier": "medium"
+    },
+    {
+     "name": "Great Awakening",
+     "tier": "medium"
+    },
+    {
+     "name": "House of Burgesses",
+     "tier": "niche"
+    },
+    {
+     "name": "Pueblo Revolt",
+     "tier": "niche"
+    },
+    {
+     "name": "Stono Rebellion",
+     "tier": "niche"
+    },
+    {
+     "name": "Halfway Covenant",
+     "tier": "niche"
+    },
+    {
+     "name": "Salutary neglect",
+     "tier": "niche"
+    },
+    {
+     "name": "Dominion of New England",
+     "tier": "niche"
+    },
+    {
+     "name": "Leisler's Rebellion",
+     "tier": "niche"
+    },
+    {
+     "name": "Zenger trial",
+     "tier": "niche"
+    },
+    {
+     "name": "Middle Passage",
+     "tier": "niche"
+    },
+    {
+     "name": "Indentured servitude",
+     "tier": "niche"
+    },
+    {
+     "name": "Headright system",
+     "tier": "niche"
+    },
+    {
+     "name": "Mercantilism",
+     "tier": "niche"
+    },
+    {
+     "name": "Half-Way Covenant",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Boston Tea Party",
+    "Shays' Rebellion",
+    "Whiskey Rebellion"
+   ]
+  },
+  {
+   "prompt": "Name a cause or result of the Market Revolution.",
+   "topic": "Market Revolution",
+   "answers": [
+    {
+     "name": "Erie Canal",
+     "tier": "broad"
+    },
+    {
+     "name": "Railroads",
+     "tier": "broad"
+    },
+    {
+     "name": "Factories",
+     "tier": "broad"
+    },
+    {
+     "name": "Steamboat",
+     "tier": "broad"
+    },
+    {
+     "name": "Cotton gin",
+     "tier": "broad"
+    },
+    {
+     "name": "Lowell mills",
+     "tier": "medium"
+    },
+    {
+     "name": "Interchangeable parts",
+     "tier": "medium"
+    },
+    {
+     "name": "Telegraph",
+     "tier": "medium"
+    },
+    {
+     "name": "National Road",
+     "tier": "medium"
+    },
+    {
+     "name": "Industrialization",
+     "tier": "medium"
+    },
+    {
+     "name": "Urbanization",
+     "tier": "medium"
+    },
+    {
+     "name": "American System",
+     "tier": "niche"
+    },
+    {
+     "name": "Lowell girls",
+     "tier": "niche"
+    },
+    {
+     "name": "Putting-out system",
+     "tier": "niche"
+    },
+    {
+     "name": "Second Bank of the United States",
+     "tier": "niche"
+    },
+    {
+     "name": "Gibbons v. Ogden",
+     "tier": "niche"
+    },
+    {
+     "name": "Tariff of 1816",
+     "tier": "niche"
+    },
+    {
+     "name": "McCormick reaper",
+     "tier": "niche"
+    },
+    {
+     "name": "John Deere steel plow",
+     "tier": "niche"
+    },
+    {
+     "name": "Waltham system",
+     "tier": "niche"
+    },
+    {
+     "name": "Clipper ships",
+     "tier": "niche"
+    },
+    {
+     "name": "Cult of domesticity",
+     "tier": "niche"
+    },
+    {
+     "name": "Commercial farming",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "New Deal",
+    "Assembly line",
+    "Containerization"
+   ]
+  },
+  {
+   "prompt": "Name a political party from U.S. history.",
+   "topic": "Political Parties",
+   "answers": [
+    {
+     "name": "Democratic Party",
+     "tier": "broad",
+     "aliases": [
+      "Democrats"
+     ]
+    },
+    {
+     "name": "Republican Party",
+     "tier": "broad",
+     "aliases": [
+      "Republicans"
+     ]
+    },
+    {
+     "name": "Federalist Party",
+     "tier": "broad",
+     "aliases": [
+      "Federalists"
+     ]
+    },
+    {
+     "name": "Whig Party",
+     "tier": "broad",
+     "aliases": [
+      "Whigs"
+     ]
+    },
+    {
+     "name": "Democratic-Republican Party",
+     "tier": "medium"
+    },
+    {
+     "name": "Know-Nothing Party",
+     "tier": "medium"
+    },
+    {
+     "name": "Free Soil Party",
+     "tier": "medium"
+    },
+    {
+     "name": "Populist Party",
+     "tier": "medium",
+     "aliases": [
+      "People's Party"
+     ]
+    },
+    {
+     "name": "Progressive Party",
+     "tier": "medium",
+     "aliases": [
+      "Bull Moose Party"
+     ]
+    },
+    {
+     "name": "Liberty Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Anti-Masonic Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Constitutional Union Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Greenback Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Dixiecrats",
+     "tier": "niche",
+     "aliases": [
+      "States' Rights Democratic Party"
+     ]
+    },
+    {
+     "name": "Socialist Party",
+     "tier": "niche"
+    },
+    {
+     "name": "American Independent Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Reform Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Green Party",
+     "tier": "niche"
+    },
+    {
+     "name": "Libertarian Party",
+     "tier": "niche"
+    },
+    {
+     "name": "National Republicans",
+     "tier": "niche"
+    },
+    {
+     "name": "Prohibition Party",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Labour Party",
+    "Tory Party",
+    "Communist Party of China"
+   ]
+  },
+  {
+   "prompt": "Name an amendment to the Constitution and what it does.",
+   "topic": "Founding Documents",
+   "answers": [
+    {
+     "name": "First Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "Second Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "13th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "19th Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "Fifth Amendment",
+     "tier": "broad"
+    },
+    {
+     "name": "14th Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "15th Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "18th Amendment",
+     "tier": "medium",
+     "aliases": [
+      "Prohibition"
+     ]
+    },
+    {
+     "name": "21st Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "26th Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "22nd Amendment",
+     "tier": "medium"
+    },
+    {
+     "name": "16th Amendment",
+     "tier": "niche",
+     "aliases": [
+      "income tax"
+     ]
+    },
+    {
+     "name": "17th Amendment",
+     "tier": "niche",
+     "aliases": [
+      "direct election of senators"
+     ]
+    },
+    {
+     "name": "20th Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "23rd Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "24th Amendment",
+     "tier": "niche",
+     "aliases": [
+      "poll tax ban"
+     ]
+    },
+    {
+     "name": "25th Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "27th Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Third Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "12th Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "11th Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Eighth Amendment",
+     "tier": "niche"
+    },
+    {
+     "name": "Tenth Amendment",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "30th Amendment",
+    "Bill of Attainder",
+    "Magna Carta"
+   ]
+  },
+  {
+   "prompt": "Name an important American woman in history.",
+   "topic": "Social History",
+   "answers": [
+    {
+     "name": "Susan B. Anthony",
+     "tier": "broad"
+    },
+    {
+     "name": "Harriet Tubman",
+     "tier": "broad"
+    },
+    {
+     "name": "Eleanor Roosevelt",
+     "tier": "broad"
+    },
+    {
+     "name": "Rosa Parks",
+     "tier": "broad"
+    },
+    {
+     "name": "Amelia Earhart",
+     "tier": "broad"
+    },
+    {
+     "name": "Elizabeth Cady Stanton",
+     "tier": "medium"
+    },
+    {
+     "name": "Sojourner Truth",
+     "tier": "medium"
+    },
+    {
+     "name": "Abigail Adams",
+     "tier": "medium"
+    },
+    {
+     "name": "Jane Addams",
+     "tier": "medium"
+    },
+    {
+     "name": "Clara Barton",
+     "tier": "medium"
+    },
+    {
+     "name": "Betty Friedan",
+     "tier": "medium"
+    },
+    {
+     "name": "Alice Paul",
+     "tier": "niche"
+    },
+    {
+     "name": "Carrie Chapman Catt",
+     "tier": "niche"
+    },
+    {
+     "name": "Frances Perkins",
+     "tier": "niche"
+    },
+    {
+     "name": "Fannie Lou Hamer",
+     "tier": "niche"
+    },
+    {
+     "name": "Shirley Chisholm",
+     "tier": "niche"
+    },
+    {
+     "name": "Phyllis Schlafly",
+     "tier": "niche"
+    },
+    {
+     "name": "Gloria Steinem",
+     "tier": "niche"
+    },
+    {
+     "name": "Margaret Sanger",
+     "tier": "niche"
+    },
+    {
+     "name": "Dolores Huerta",
+     "tier": "niche"
+    },
+    {
+     "name": "Mary McLeod Bethune",
+     "tier": "niche"
+    },
+    {
+     "name": "Ida B. Wells",
+     "tier": "niche"
+    },
+    {
+     "name": "Sandra Day O'Connor",
+     "tier": "niche"
+    },
+    {
+     "name": "Lucretia Mott",
+     "tier": "niche"
+    },
+    {
+     "name": "Ella Baker",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Queen Victoria",
+    "Marie Curie",
+    "Joan of Arc"
+   ]
+  },
+  {
+   "prompt": "Name a wave or group of immigrants to the U.S.",
+   "topic": "Immigration",
+   "answers": [
+    {
+     "name": "Irish immigrants",
+     "tier": "broad"
+    },
+    {
+     "name": "Italian immigrants",
+     "tier": "broad"
+    },
+    {
+     "name": "German immigrants",
+     "tier": "broad"
+    },
+    {
+     "name": "Chinese immigrants",
+     "tier": "broad"
+    },
+    {
+     "name": "Mexican immigrants",
+     "tier": "broad"
+    },
+    {
+     "name": "Ellis Island",
+     "tier": "medium"
+    },
+    {
+     "name": "Angel Island",
+     "tier": "medium"
+    },
+    {
+     "name": "Chinese Exclusion Act",
+     "tier": "medium"
+    },
+    {
+     "name": "Nativism",
+     "tier": "medium"
+    },
+    {
+     "name": "Jewish immigrants",
+     "tier": "medium"
+    },
+    {
+     "name": "Polish immigrants",
+     "tier": "medium"
+    },
+    {
+     "name": "Gentlemen's Agreement",
+     "tier": "niche"
+    },
+    {
+     "name": "Immigration Act of 1924",
+     "tier": "niche"
+    },
+    {
+     "name": "Quota system",
+     "tier": "niche"
+    },
+    {
+     "name": "Hart-Celler Act",
+     "tier": "niche"
+    },
+    {
+     "name": "Bracero Program",
+     "tier": "niche"
+    },
+    {
+     "name": "Irish Potato Famine",
+     "tier": "niche"
+    },
+    {
+     "name": "Know-Nothings",
+     "tier": "niche"
+    },
+    {
+     "name": "Old immigrants",
+     "tier": "niche"
+    },
+    {
+     "name": "New immigrants",
+     "tier": "niche"
+    },
+    {
+     "name": "Melting pot",
+     "tier": "niche"
+    },
+    {
+     "name": "Tenements",
+     "tier": "niche"
+    },
+    {
+     "name": "Settlement houses",
+     "tier": "niche"
+    },
+    {
+     "name": "Japanese immigrants",
+     "tier": "niche"
+    },
+    {
+     "name": "Vietnamese refugees",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Vikings",
+    "Conquistadors",
+    "Huguenots"
+   ]
+  },
+  {
+   "prompt": "Name a U.S. foreign policy doctrine or principle.",
+   "topic": "Foreign Policy",
+   "answers": [
+    {
+     "name": "Monroe Doctrine",
+     "tier": "broad"
+    },
+    {
+     "name": "Truman Doctrine",
+     "tier": "broad"
+    },
+    {
+     "name": "Containment",
+     "tier": "broad"
+    },
+    {
+     "name": "Isolationism",
+     "tier": "broad"
+    },
+    {
+     "name": "Roosevelt Corollary",
+     "tier": "medium"
+    },
+    {
+     "name": "Open Door Policy",
+     "tier": "medium"
+    },
+    {
+     "name": "Good Neighbor Policy",
+     "tier": "medium"
+    },
+    {
+     "name": "Eisenhower Doctrine",
+     "tier": "medium"
+    },
+    {
+     "name": "Dollar diplomacy",
+     "tier": "medium"
+    },
+    {
+     "name": "Big Stick diplomacy",
+     "tier": "medium"
+    },
+    {
+     "name": "Nixon Doctrine",
+     "tier": "niche"
+    },
+    {
+     "name": "Carter Doctrine",
+     "tier": "niche"
+    },
+    {
+     "name": "Reagan Doctrine",
+     "tier": "niche"
+    },
+    {
+     "name": "Bush Doctrine",
+     "tier": "niche"
+    },
+    {
+     "name": "Détente",
+     "tier": "niche"
+    },
+    {
+     "name": "Brinkmanship",
+     "tier": "niche"
+    },
+    {
+     "name": "Massive retaliation",
+     "tier": "niche"
+    },
+    {
+     "name": "Flexible response",
+     "tier": "niche"
+    },
+    {
+     "name": "Neutrality",
+     "tier": "niche"
+    },
+    {
+     "name": "Washington's Farewell Address warning",
+     "tier": "niche"
+    },
+    {
+     "name": "Moral diplomacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Manifest Destiny",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mercantilism",
+    "Divine right",
+    "Social contract"
+   ]
+  },
+  {
+   "prompt": "Name a Supreme Court case important in U.S. history.",
+   "topic": "Supreme Court",
+   "answers": [
+    {
+     "name": "Marbury v. Madison",
+     "tier": "broad"
+    },
+    {
+     "name": "Brown v. Board of Education",
+     "tier": "broad"
+    },
+    {
+     "name": "Plessy v. Ferguson",
+     "tier": "broad"
+    },
+    {
+     "name": "Dred Scott v. Sandford",
+     "tier": "broad",
+     "aliases": [
+      "Dred Scott"
+     ]
+    },
+    {
+     "name": "Roe v. Wade",
+     "tier": "broad"
+    },
+    {
+     "name": "McCulloch v. Maryland",
+     "tier": "medium"
+    },
+    {
+     "name": "Gibbons v. Ogden",
+     "tier": "medium"
+    },
+    {
+     "name": "Worcester v. Georgia",
+     "tier": "medium"
+    },
+    {
+     "name": "Korematsu v. United States",
+     "tier": "medium"
+    },
+    {
+     "name": "Miranda v. Arizona",
+     "tier": "medium"
+    },
+    {
+     "name": "Gideon v. Wainwright",
+     "tier": "medium"
+    },
+    {
+     "name": "Schenck v. United States",
+     "tier": "niche"
+    },
+    {
+     "name": "Lochner v. New York",
+     "tier": "niche"
+    },
+    {
+     "name": "Muller v. Oregon",
+     "tier": "niche"
+    },
+    {
+     "name": "Engel v. Vitale",
+     "tier": "niche"
+    },
+    {
+     "name": "Mapp v. Ohio",
+     "tier": "niche"
+    },
+    {
+     "name": "Tinker v. Des Moines",
+     "tier": "niche"
+    },
+    {
+     "name": "Loving v. Virginia",
+     "tier": "niche"
+    },
+    {
+     "name": "United States v. Nixon",
+     "tier": "niche"
+    },
+    {
+     "name": "Regents v. Bakke",
+     "tier": "niche"
+    },
+    {
+     "name": "Bush v. Gore",
+     "tier": "niche"
+    },
+    {
+     "name": "Cherokee Nation v. Georgia",
+     "tier": "niche"
+    },
+    {
+     "name": "Wabash v. Illinois",
+     "tier": "niche"
+    },
+    {
+     "name": "Dartmouth College v. Woodward",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Magna Carta",
+    "Bill of Rights",
+    "Federalist No. 10"
+   ]
+  },
+  {
+   "prompt": "Name a U.S. war or military conflict.",
+   "topic": "Military History",
+   "answers": [
+    {
+     "name": "Revolutionary War",
+     "tier": "broad"
+    },
+    {
+     "name": "Civil War",
+     "tier": "broad"
+    },
+    {
+     "name": "World War I",
+     "tier": "broad"
+    },
+    {
+     "name": "World War II",
+     "tier": "broad"
+    },
+    {
+     "name": "Vietnam War",
+     "tier": "broad"
+    },
+    {
+     "name": "War of 1812",
+     "tier": "medium"
+    },
+    {
+     "name": "Mexican-American War",
+     "tier": "medium"
+    },
+    {
+     "name": "Spanish-American War",
+     "tier": "medium"
+    },
+    {
+     "name": "Korean War",
+     "tier": "medium"
+    },
+    {
+     "name": "Gulf War",
+     "tier": "medium"
+    },
+    {
+     "name": "Iraq War",
+     "tier": "medium"
+    },
+    {
+     "name": "French and Indian War",
+     "tier": "niche"
+    },
+    {
+     "name": "Quasi-War",
+     "tier": "niche"
+    },
+    {
+     "name": "Barbary Wars",
+     "tier": "niche"
+    },
+    {
+     "name": "Philippine-American War",
+     "tier": "niche"
+    },
+    {
+     "name": "Seminole Wars",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Hawk War",
+     "tier": "niche"
+    },
+    {
+     "name": "King Philip's War",
+     "tier": "niche"
+    },
+    {
+     "name": "Pequot War",
+     "tier": "niche"
+    },
+    {
+     "name": "War in Afghanistan",
+     "tier": "niche"
+    },
+    {
+     "name": "Invasion of Grenada",
+     "tier": "niche"
+    },
+    {
+     "name": "Invasion of Panama",
+     "tier": "niche"
+    },
+    {
+     "name": "Kosovo War",
+     "tier": "niche"
+    },
+    {
+     "name": "Dakota War",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hundred Years' War",
+    "Crimean War",
+    "Thirty Years' War"
+   ]
+  },
+  {
+   "prompt": "Name an African American leader from U.S. history.",
+   "topic": "Social History",
+   "answers": [
+    {
+     "name": "Martin Luther King Jr.",
+     "tier": "broad",
+     "aliases": [
+      "MLK"
+     ]
+    },
+    {
+     "name": "Frederick Douglass",
+     "tier": "broad"
+    },
+    {
+     "name": "Rosa Parks",
+     "tier": "broad"
+    },
+    {
+     "name": "Malcolm X",
+     "tier": "broad"
+    },
+    {
+     "name": "Harriet Tubman",
+     "tier": "broad"
+    },
+    {
+     "name": "W.E.B. Du Bois",
+     "tier": "medium"
+    },
+    {
+     "name": "Booker T. Washington",
+     "tier": "medium"
+    },
+    {
+     "name": "Thurgood Marshall",
+     "tier": "medium"
+    },
+    {
+     "name": "John Lewis",
+     "tier": "medium"
+    },
+    {
+     "name": "Ida B. Wells",
+     "tier": "medium"
+    },
+    {
+     "name": "Medgar Evers",
+     "tier": "medium"
+    },
+    {
+     "name": "A. Philip Randolph",
+     "tier": "niche"
+    },
+    {
+     "name": "Bayard Rustin",
+     "tier": "niche"
+    },
+    {
+     "name": "Ella Baker",
+     "tier": "niche"
+    },
+    {
+     "name": "Fannie Lou Hamer",
+     "tier": "niche"
+    },
+    {
+     "name": "Marcus Garvey",
+     "tier": "niche"
+    },
+    {
+     "name": "Stokely Carmichael",
+     "tier": "niche"
+    },
+    {
+     "name": "Mary McLeod Bethune",
+     "tier": "niche"
+    },
+    {
+     "name": "Shirley Chisholm",
+     "tier": "niche"
+    },
+    {
+     "name": "Jesse Jackson",
+     "tier": "niche"
+    },
+    {
+     "name": "Hiram Revels",
+     "tier": "niche"
+    },
+    {
+     "name": "Robert Smalls",
+     "tier": "niche"
+    },
+    {
+     "name": "Diane Nash",
+     "tier": "niche"
+    },
+    {
+     "name": "Dorothy Height",
+     "tier": "niche"
+    },
+    {
+     "name": "Huey Newton",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Nelson Mandela",
+    "Desmond Tutu",
+    "Kwame Nkrumah"
+   ]
+  },
+  {
+   "prompt": "Name an economic panic or crisis in U.S. history.",
+   "topic": "Economic History",
+   "answers": [
+    {
+     "name": "Great Depression",
+     "tier": "broad"
+    },
+    {
+     "name": "Stock market crash of 1929",
+     "tier": "broad"
+    },
+    {
+     "name": "Great Recession",
+     "tier": "broad"
+    },
+    {
+     "name": "Panic of 1837",
+     "tier": "broad"
+    },
+    {
+     "name": "Panic of 1873",
+     "tier": "medium"
+    },
+    {
+     "name": "Panic of 1893",
+     "tier": "medium"
+    },
+    {
+     "name": "Panic of 1819",
+     "tier": "medium"
+    },
+    {
+     "name": "Panic of 1907",
+     "tier": "medium"
+    },
+    {
+     "name": "Dust Bowl",
+     "tier": "medium"
+    },
+    {
+     "name": "Savings and loan crisis",
+     "tier": "niche"
+    },
+    {
+     "name": "Black Monday 1987",
+     "tier": "niche"
+    },
+    {
+     "name": "Dot-com bubble",
+     "tier": "niche"
+    },
+    {
+     "name": "Stagflation",
+     "tier": "niche"
+    },
+    {
+     "name": "1970s oil crisis",
+     "tier": "niche"
+    },
+    {
+     "name": "Panic of 1857",
+     "tier": "niche"
+    },
+    {
+     "name": "Subprime mortgage crisis",
+     "tier": "niche"
+    },
+    {
+     "name": "Bank War aftermath",
+     "tier": "niche"
+    },
+    {
+     "name": "Crime of '73",
+     "tier": "niche"
+    },
+    {
+     "name": "Free silver debate",
+     "tier": "niche"
+    },
+    {
+     "name": "COVID-19 recession",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Tulip mania",
+    "South Sea Bubble",
+    "Mississippi Bubble"
+   ]
+  },
+  {
+   "prompt": "Name a famous American speech, slogan or quote.",
+   "topic": "Primary Sources",
+   "answers": [
+    {
+     "name": "Give me liberty, or give me death",
+     "tier": "broad"
+    },
+    {
+     "name": "I have a dream",
+     "tier": "broad"
+    },
+    {
+     "name": "Four score and seven years ago",
+     "tier": "broad"
+    },
+    {
+     "name": "Ask not what your country can do for you",
+     "tier": "broad"
+    },
+    {
+     "name": "The only thing we have to fear is fear itself",
+     "tier": "medium"
+    },
+    {
+     "name": "A house divided against itself cannot stand",
+     "tier": "medium"
+    },
+    {
+     "name": "Speak softly and carry a big stick",
+     "tier": "medium"
+    },
+    {
+     "name": "Tear down this wall",
+     "tier": "medium"
+    },
+    {
+     "name": "Remember the Alamo",
+     "tier": "medium"
+    },
+    {
+     "name": "Fifty-four forty or fight",
+     "tier": "niche"
+    },
+    {
+     "name": "Tippecanoe and Tyler too",
+     "tier": "niche"
+    },
+    {
+     "name": "Read my lips",
+     "tier": "niche"
+    },
+    {
+     "name": "Make the world safe for democracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Day of infamy",
+     "tier": "niche"
+    },
+    {
+     "name": "Ain't I a woman",
+     "tier": "niche"
+    },
+    {
+     "name": "Separate but equal",
+     "tier": "niche"
+    },
+    {
+     "name": "Iron curtain",
+     "tier": "niche"
+    },
+    {
+     "name": "Cross of gold",
+     "tier": "niche"
+    },
+    {
+     "name": "We shall overcome",
+     "tier": "niche"
+    },
+    {
+     "name": "Remember the Maine",
+     "tier": "niche"
+    },
+    {
+     "name": "Return to normalcy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Veni, vidi, vici",
+    "Let them eat cake",
+    "Workers of the world, unite"
+   ]
+  }
+ ],
+ "decoys": [
+  "Photosynthesis",
+  "Derivative",
+  "Sonnet",
+  "Molarity",
+  "Magna Carta",
+  "French Revolution",
+  "Napoleon",
+  "Treaty of Versailles",
+  "Ming dynasty",
+  "Meiji Restoration",
+  "Battle of Hastings",
+  "Charlemagne"
+ ]
+}

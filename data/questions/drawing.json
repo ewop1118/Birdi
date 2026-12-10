@@ -1,0 +1,6069 @@
+{
+ "id": "drawing",
+ "questions": [
+  {
+   "prompt": "Name an element of art.",
+   "topic": "Elements and Principles",
+   "answers": [
+    {
+     "name": "Line",
+     "tier": "broad"
+    },
+    {
+     "name": "Shape",
+     "tier": "broad"
+    },
+    {
+     "name": "Color",
+     "tier": "broad"
+    },
+    {
+     "name": "Texture",
+     "tier": "broad"
+    },
+    {
+     "name": "Space",
+     "tier": "broad"
+    },
+    {
+     "name": "Form",
+     "tier": "medium"
+    },
+    {
+     "name": "Value",
+     "tier": "medium"
+    },
+    {
+     "name": "Light",
+     "tier": "niche"
+    },
+    {
+     "name": "Tone",
+     "tier": "niche"
+    },
+    {
+     "name": "Hue",
+     "tier": "niche"
+    },
+    {
+     "name": "Mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Volume",
+     "tier": "niche"
+    },
+    {
+     "name": "Time and motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Pattern",
+     "tier": "niche"
+    },
+    {
+     "name": "Point",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rhythm",
+    "Balance",
+    "Emphasis"
+   ]
+  },
+  {
+   "prompt": "Name a principle of design.",
+   "topic": "Elements and Principles",
+   "answers": [
+    {
+     "name": "Balance",
+     "tier": "broad"
+    },
+    {
+     "name": "Contrast",
+     "tier": "broad"
+    },
+    {
+     "name": "Emphasis",
+     "tier": "broad"
+    },
+    {
+     "name": "Unity",
+     "tier": "broad"
+    },
+    {
+     "name": "Pattern",
+     "tier": "broad"
+    },
+    {
+     "name": "Movement",
+     "tier": "medium"
+    },
+    {
+     "name": "Rhythm",
+     "tier": "medium"
+    },
+    {
+     "name": "Proportion",
+     "tier": "medium"
+    },
+    {
+     "name": "Scale",
+     "tier": "medium"
+    },
+    {
+     "name": "Variety",
+     "tier": "medium"
+    },
+    {
+     "name": "Harmony",
+     "tier": "medium"
+    },
+    {
+     "name": "Repetition",
+     "tier": "medium"
+    },
+    {
+     "name": "Hierarchy",
+     "tier": "niche"
+    },
+    {
+     "name": "Focal point",
+     "tier": "niche"
+    },
+    {
+     "name": "Alignment",
+     "tier": "niche"
+    },
+    {
+     "name": "Proximity",
+     "tier": "niche"
+    },
+    {
+     "name": "White space",
+     "tier": "niche",
+     "aliases": [
+      "negative space"
+     ]
+    },
+    {
+     "name": "Gradation",
+     "tier": "niche"
+    },
+    {
+     "name": "Dominance",
+     "tier": "niche"
+    },
+    {
+     "name": "Subordination",
+     "tier": "niche"
+    },
+    {
+     "name": "Economy",
+     "tier": "niche"
+    },
+    {
+     "name": "Symmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Asymmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Radial balance",
+     "tier": "niche"
+    },
+    {
+     "name": "Golden ratio",
+     "tier": "niche"
+    },
+    {
+     "name": "Rule of thirds",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hue",
+    "Value",
+    "Texture"
+   ]
+  },
+  {
+   "prompt": "Name a drawing tool or material.",
+   "topic": "Tools and Materials",
+   "answers": [
+    {
+     "name": "Pencil",
+     "tier": "broad"
+    },
+    {
+     "name": "Eraser",
+     "tier": "broad"
+    },
+    {
+     "name": "Charcoal",
+     "tier": "broad"
+    },
+    {
+     "name": "Paper",
+     "tier": "broad"
+    },
+    {
+     "name": "Pen",
+     "tier": "broad"
+    },
+    {
+     "name": "Marker",
+     "tier": "broad"
+    },
+    {
+     "name": "Graphite",
+     "tier": "medium"
+    },
+    {
+     "name": "Colored pencils",
+     "tier": "medium"
+    },
+    {
+     "name": "Pastels",
+     "tier": "medium"
+    },
+    {
+     "name": "Sketchbook",
+     "tier": "medium"
+    },
+    {
+     "name": "Ink",
+     "tier": "medium"
+    },
+    {
+     "name": "Crayon",
+     "tier": "medium"
+    },
+    {
+     "name": "Sharpener",
+     "tier": "medium"
+    },
+    {
+     "name": "Kneaded eraser",
+     "tier": "niche"
+    },
+    {
+     "name": "Blending stump",
+     "tier": "niche",
+     "aliases": [
+      "tortillon"
+     ]
+    },
+    {
+     "name": "Conté crayon",
+     "tier": "niche"
+    },
+    {
+     "name": "Oil pastels",
+     "tier": "niche"
+    },
+    {
+     "name": "Chalk pastels",
+     "tier": "niche"
+    },
+    {
+     "name": "Vine charcoal",
+     "tier": "niche"
+    },
+    {
+     "name": "Compressed charcoal",
+     "tier": "niche"
+    },
+    {
+     "name": "Fixative",
+     "tier": "niche"
+    },
+    {
+     "name": "Drawing board",
+     "tier": "niche"
+    },
+    {
+     "name": "Easel",
+     "tier": "niche"
+    },
+    {
+     "name": "Ruler",
+     "tier": "niche"
+    },
+    {
+     "name": "T-square",
+     "tier": "niche"
+    },
+    {
+     "name": "Compass",
+     "tier": "niche"
+    },
+    {
+     "name": "Brush pen",
+     "tier": "niche"
+    },
+    {
+     "name": "Fineliner",
+     "tier": "niche"
+    },
+    {
+     "name": "Dip pen",
+     "tier": "niche"
+    },
+    {
+     "name": "Silverpoint",
+     "tier": "niche"
+    },
+    {
+     "name": "Bristol board",
+     "tier": "niche"
+    },
+    {
+     "name": "Toned paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Light box",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Chisel",
+    "Kiln",
+    "Loom"
+   ]
+  },
+  {
+   "prompt": "Name a grade of drawing pencil.",
+   "topic": "Tools and Materials",
+   "answers": [
+    {
+     "name": "HB",
+     "tier": "broad"
+    },
+    {
+     "name": "2B",
+     "tier": "broad"
+    },
+    {
+     "name": "4B",
+     "tier": "broad"
+    },
+    {
+     "name": "6B",
+     "tier": "broad"
+    },
+    {
+     "name": "2H",
+     "tier": "broad"
+    },
+    {
+     "name": "B",
+     "tier": "medium"
+    },
+    {
+     "name": "H",
+     "tier": "medium"
+    },
+    {
+     "name": "F",
+     "tier": "medium"
+    },
+    {
+     "name": "8B",
+     "tier": "medium"
+    },
+    {
+     "name": "4H",
+     "tier": "medium"
+    },
+    {
+     "name": "3B",
+     "tier": "medium"
+    },
+    {
+     "name": "9B",
+     "tier": "niche"
+    },
+    {
+     "name": "5B",
+     "tier": "niche"
+    },
+    {
+     "name": "7B",
+     "tier": "niche"
+    },
+    {
+     "name": "3H",
+     "tier": "niche"
+    },
+    {
+     "name": "5H",
+     "tier": "niche"
+    },
+    {
+     "name": "6H",
+     "tier": "niche"
+    },
+    {
+     "name": "7H",
+     "tier": "niche"
+    },
+    {
+     "name": "8H",
+     "tier": "niche"
+    },
+    {
+     "name": "9H",
+     "tier": "niche"
+    },
+    {
+     "name": "10B",
+     "tier": "niche"
+    },
+    {
+     "name": "12B",
+     "tier": "niche"
+    },
+    {
+     "name": "14B",
+     "tier": "niche"
+    },
+    {
+     "name": "Ebony",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "2C",
+    "4D",
+    "XL"
+   ]
+  },
+  {
+   "prompt": "Name a shading technique.",
+   "topic": "Techniques",
+   "answers": [
+    {
+     "name": "Hatching",
+     "tier": "broad"
+    },
+    {
+     "name": "Cross-hatching",
+     "tier": "broad"
+    },
+    {
+     "name": "Stippling",
+     "tier": "broad"
+    },
+    {
+     "name": "Blending",
+     "tier": "broad"
+    },
+    {
+     "name": "Shading",
+     "tier": "broad"
+    },
+    {
+     "name": "Scumbling",
+     "tier": "medium"
+    },
+    {
+     "name": "Smudging",
+     "tier": "medium"
+    },
+    {
+     "name": "Contour hatching",
+     "tier": "medium"
+    },
+    {
+     "name": "Gradient",
+     "tier": "medium",
+     "aliases": [
+      "gradation"
+     ]
+    },
+    {
+     "name": "Back-and-forth stroke",
+     "tier": "medium"
+    },
+    {
+     "name": "Circulism",
+     "tier": "niche"
+    },
+    {
+     "name": "Pointillism",
+     "tier": "niche"
+    },
+    {
+     "name": "Chiaroscuro",
+     "tier": "niche"
+    },
+    {
+     "name": "Tenebrism",
+     "tier": "niche"
+    },
+    {
+     "name": "Sfumato",
+     "tier": "niche"
+    },
+    {
+     "name": "Burnishing",
+     "tier": "niche"
+    },
+    {
+     "name": "Reductive drawing",
+     "tier": "niche",
+     "aliases": [
+      "subtractive drawing"
+     ]
+    },
+    {
+     "name": "Layering",
+     "tier": "niche"
+    },
+    {
+     "name": "Tonal drawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Dry brush",
+     "tier": "niche"
+    },
+    {
+     "name": "Wash",
+     "tier": "niche"
+    },
+    {
+     "name": "Feathering",
+     "tier": "niche"
+    },
+    {
+     "name": "Crosshatched contour",
+     "tier": "niche"
+    },
+    {
+     "name": "Random hatching",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Glazing",
+    "Welding",
+    "Welding torch"
+   ]
+  },
+  {
+   "prompt": "Name a type of line used in drawing.",
+   "topic": "Elements and Principles",
+   "answers": [
+    {
+     "name": "Contour line",
+     "tier": "broad"
+    },
+    {
+     "name": "Outline",
+     "tier": "broad"
+    },
+    {
+     "name": "Horizontal line",
+     "tier": "broad"
+    },
+    {
+     "name": "Vertical line",
+     "tier": "broad"
+    },
+    {
+     "name": "Diagonal line",
+     "tier": "broad"
+    },
+    {
+     "name": "Implied line",
+     "tier": "medium"
+    },
+    {
+     "name": "Gesture line",
+     "tier": "medium"
+    },
+    {
+     "name": "Cross-contour line",
+     "tier": "medium"
+    },
+    {
+     "name": "Curved line",
+     "tier": "medium"
+    },
+    {
+     "name": "Zigzag line",
+     "tier": "medium"
+    },
+    {
+     "name": "Hatching lines",
+     "tier": "medium"
+    },
+    {
+     "name": "Blind contour",
+     "tier": "niche"
+    },
+    {
+     "name": "Continuous line",
+     "tier": "niche"
+    },
+    {
+     "name": "Broken line",
+     "tier": "niche"
+    },
+    {
+     "name": "Dashed line",
+     "tier": "niche"
+    },
+    {
+     "name": "Organic line",
+     "tier": "niche"
+    },
+    {
+     "name": "Geometric line",
+     "tier": "niche"
+    },
+    {
+     "name": "Thick line",
+     "tier": "niche"
+    },
+    {
+     "name": "Thin line",
+     "tier": "niche"
+    },
+    {
+     "name": "Expressive line",
+     "tier": "niche"
+    },
+    {
+     "name": "Calligraphic line",
+     "tier": "niche"
+    },
+    {
+     "name": "Construction line",
+     "tier": "niche"
+    },
+    {
+     "name": "Line weight",
+     "tier": "niche"
+    },
+    {
+     "name": "Horizon line",
+     "tier": "niche"
+    },
+    {
+     "name": "Leading line",
+     "tier": "niche"
+    },
+    {
+     "name": "Psychic line",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Fault line",
+    "Number line",
+    "Timeline"
+   ]
+  },
+  {
+   "prompt": "Name a type of drawing exercise or drawing method.",
+   "topic": "Techniques",
+   "answers": [
+    {
+     "name": "Contour drawing",
+     "tier": "broad"
+    },
+    {
+     "name": "Gesture drawing",
+     "tier": "broad"
+    },
+    {
+     "name": "Still life",
+     "tier": "broad"
+    },
+    {
+     "name": "Sketching",
+     "tier": "broad"
+    },
+    {
+     "name": "Observational drawing",
+     "tier": "broad"
+    },
+    {
+     "name": "Blind contour drawing",
+     "tier": "medium"
+    },
+    {
+     "name": "Figure drawing",
+     "tier": "medium"
+    },
+    {
+     "name": "Value scale",
+     "tier": "medium"
+    },
+    {
+     "name": "Negative space drawing",
+     "tier": "medium"
+    },
+    {
+     "name": "Grid method",
+     "tier": "medium"
+    },
+    {
+     "name": "Thumbnail sketch",
+     "tier": "medium"
+    },
+    {
+     "name": "Continuous line drawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Upside-down drawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Sighting",
+     "tier": "niche"
+    },
+    {
+     "name": "Measuring with a pencil",
+     "tier": "niche"
+    },
+    {
+     "name": "Cross-contour drawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Envelope method",
+     "tier": "niche"
+    },
+    {
+     "name": "Mass drawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Timed sketches",
+     "tier": "niche"
+    },
+    {
+     "name": "Croquis",
+     "tier": "niche"
+    },
+    {
+     "name": "Plein air sketching",
+     "tier": "niche"
+    },
+    {
+     "name": "Memory drawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Copying old masters",
+     "tier": "niche"
+    },
+    {
+     "name": "Master study",
+     "tier": "niche"
+    },
+    {
+     "name": "Schematic drawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Studies",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Paint by numbers",
+    "Tie-dye",
+    "Wheel throwing"
+   ]
+  },
+  {
+   "prompt": "Name a type of perspective or perspective term.",
+   "topic": "Perspective",
+   "answers": [
+    {
+     "name": "One-point perspective",
+     "tier": "broad"
+    },
+    {
+     "name": "Two-point perspective",
+     "tier": "broad"
+    },
+    {
+     "name": "Three-point perspective",
+     "tier": "broad"
+    },
+    {
+     "name": "Vanishing point",
+     "tier": "broad"
+    },
+    {
+     "name": "Horizon line",
+     "tier": "broad"
+    },
+    {
+     "name": "Linear perspective",
+     "tier": "medium"
+    },
+    {
+     "name": "Atmospheric perspective",
+     "tier": "medium",
+     "aliases": [
+      "aerial perspective"
+     ]
+    },
+    {
+     "name": "Foreshortening",
+     "tier": "medium"
+    },
+    {
+     "name": "Orthogonal lines",
+     "tier": "medium"
+    },
+    {
+     "name": "Eye level",
+     "tier": "medium"
+    },
+    {
+     "name": "Picture plane",
+     "tier": "medium"
+    },
+    {
+     "name": "Isometric drawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Oblique projection",
+     "tier": "niche"
+    },
+    {
+     "name": "Orthographic projection",
+     "tier": "niche"
+    },
+    {
+     "name": "Curvilinear perspective",
+     "tier": "niche"
+    },
+    {
+     "name": "Four-point perspective",
+     "tier": "niche"
+    },
+    {
+     "name": "Five-point perspective",
+     "tier": "niche"
+    },
+    {
+     "name": "Reverse perspective",
+     "tier": "niche"
+    },
+    {
+     "name": "Station point",
+     "tier": "niche"
+    },
+    {
+     "name": "Cone of vision",
+     "tier": "niche"
+    },
+    {
+     "name": "Ground line",
+     "tier": "niche"
+    },
+    {
+     "name": "Converging lines",
+     "tier": "niche"
+    },
+    {
+     "name": "Vanishing line",
+     "tier": "niche"
+    },
+    {
+     "name": "Overlapping",
+     "tier": "niche"
+    },
+    {
+     "name": "Diminution",
+     "tier": "niche"
+    },
+    {
+     "name": "Brunelleschi",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Topographic map",
+    "Parallax error"
+   ]
+  },
+  {
+   "prompt": "Name a way to create the illusion of depth in a drawing.",
+   "topic": "Perspective",
+   "answers": [
+    {
+     "name": "Overlapping",
+     "tier": "broad"
+    },
+    {
+     "name": "Size",
+     "tier": "broad"
+    },
+    {
+     "name": "Shading",
+     "tier": "broad"
+    },
+    {
+     "name": "Perspective",
+     "tier": "broad"
+    },
+    {
+     "name": "Placement",
+     "tier": "broad"
+    },
+    {
+     "name": "Atmospheric perspective",
+     "tier": "medium"
+    },
+    {
+     "name": "Linear perspective",
+     "tier": "medium"
+    },
+    {
+     "name": "Foreshortening",
+     "tier": "medium"
+    },
+    {
+     "name": "Detail",
+     "tier": "medium"
+    },
+    {
+     "name": "Value contrast",
+     "tier": "medium"
+    },
+    {
+     "name": "Cast shadows",
+     "tier": "medium"
+    },
+    {
+     "name": "Converging lines",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative height",
+     "tier": "niche"
+    },
+    {
+     "name": "Texture gradient",
+     "tier": "niche"
+    },
+    {
+     "name": "Color temperature",
+     "tier": "niche"
+    },
+    {
+     "name": "Warm advancing colors",
+     "tier": "niche"
+    },
+    {
+     "name": "Cool receding colors",
+     "tier": "niche"
+    },
+    {
+     "name": "Blurring background",
+     "tier": "niche"
+    },
+    {
+     "name": "Line weight variation",
+     "tier": "niche"
+    },
+    {
+     "name": "Diminishing size",
+     "tier": "niche"
+    },
+    {
+     "name": "Vanishing point",
+     "tier": "niche"
+    },
+    {
+     "name": "Horizon line placement",
+     "tier": "niche"
+    },
+    {
+     "name": "Cross-contour lines",
+     "tier": "niche"
+    },
+    {
+     "name": "Highlights",
+     "tier": "niche"
+    },
+    {
+     "name": "Reflected light",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Symmetry",
+    "Flat color",
+    "Outline only"
+   ]
+  },
+  {
+   "prompt": "Name a part of a light-and-shadow study on a sphere.",
+   "topic": "Value",
+   "answers": [
+    {
+     "name": "Highlight",
+     "tier": "broad"
+    },
+    {
+     "name": "Shadow",
+     "tier": "broad"
+    },
+    {
+     "name": "Cast shadow",
+     "tier": "broad"
+    },
+    {
+     "name": "Midtone",
+     "tier": "broad"
+    },
+    {
+     "name": "Core shadow",
+     "tier": "medium"
+    },
+    {
+     "name": "Reflected light",
+     "tier": "medium"
+    },
+    {
+     "name": "Form shadow",
+     "tier": "medium"
+    },
+    {
+     "name": "Light source",
+     "tier": "medium"
+    },
+    {
+     "name": "Terminator",
+     "tier": "medium",
+     "aliases": [
+      "shadow edge"
+     ]
+    },
+    {
+     "name": "Occlusion shadow",
+     "tier": "niche",
+     "aliases": [
+      "contact shadow"
+     ]
+    },
+    {
+     "name": "Halftone",
+     "tier": "niche"
+    },
+    {
+     "name": "Penumbra",
+     "tier": "niche"
+    },
+    {
+     "name": "Umbra",
+     "tier": "niche"
+    },
+    {
+     "name": "Specular highlight",
+     "tier": "niche"
+    },
+    {
+     "name": "Bounce light",
+     "tier": "niche"
+    },
+    {
+     "name": "Core edge",
+     "tier": "niche"
+    },
+    {
+     "name": "Light side",
+     "tier": "niche"
+    },
+    {
+     "name": "Shadow side",
+     "tier": "niche"
+    },
+    {
+     "name": "Gradation",
+     "tier": "niche"
+    },
+    {
+     "name": "Rim light",
+     "tier": "niche"
+    },
+    {
+     "name": "Ambient light",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Vanishing point",
+    "Horizon line",
+    "Orthogonal"
+   ]
+  },
+  {
+   "prompt": "Name a value or tone term.",
+   "topic": "Value",
+   "answers": [
+    {
+     "name": "Value",
+     "tier": "broad"
+    },
+    {
+     "name": "Tint",
+     "tier": "broad"
+    },
+    {
+     "name": "Shade",
+     "tier": "broad"
+    },
+    {
+     "name": "Light",
+     "tier": "broad"
+    },
+    {
+     "name": "Dark",
+     "tier": "broad"
+    },
+    {
+     "name": "Value scale",
+     "tier": "medium"
+    },
+    {
+     "name": "Tone",
+     "tier": "medium"
+    },
+    {
+     "name": "Contrast",
+     "tier": "medium"
+    },
+    {
+     "name": "High key",
+     "tier": "medium"
+    },
+    {
+     "name": "Low key",
+     "tier": "medium"
+    },
+    {
+     "name": "Gradient",
+     "tier": "medium"
+    },
+    {
+     "name": "Chiaroscuro",
+     "tier": "niche"
+    },
+    {
+     "name": "Tenebrism",
+     "tier": "niche"
+    },
+    {
+     "name": "Notan",
+     "tier": "niche"
+    },
+    {
+     "name": "Middle gray",
+     "tier": "niche"
+    },
+    {
+     "name": "Tonal range",
+     "tier": "niche"
+    },
+    {
+     "name": "Value study",
+     "tier": "niche"
+    },
+    {
+     "name": "Grisaille",
+     "tier": "niche"
+    },
+    {
+     "name": "Local value",
+     "tier": "niche"
+    },
+    {
+     "name": "Value pattern",
+     "tier": "niche"
+    },
+    {
+     "name": "Squinting",
+     "tier": "niche"
+    },
+    {
+     "name": "Highlights",
+     "tier": "niche"
+    },
+    {
+     "name": "Lowlights",
+     "tier": "niche"
+    },
+    {
+     "name": "Monochrome",
+     "tier": "niche"
+    },
+    {
+     "name": "Grayscale",
+     "tier": "niche"
+    },
+    {
+     "name": "Value contrast",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hue",
+    "Saturation",
+    "Complementary"
+   ]
+  },
+  {
+   "prompt": "Name a color theory term.",
+   "topic": "Color",
+   "answers": [
+    {
+     "name": "Primary colors",
+     "tier": "broad"
+    },
+    {
+     "name": "Secondary colors",
+     "tier": "broad"
+    },
+    {
+     "name": "Complementary colors",
+     "tier": "broad"
+    },
+    {
+     "name": "Warm colors",
+     "tier": "broad"
+    },
+    {
+     "name": "Cool colors",
+     "tier": "broad"
+    },
+    {
+     "name": "Tertiary colors",
+     "tier": "medium",
+     "aliases": [
+      "intermediate colors"
+     ]
+    },
+    {
+     "name": "Analogous colors",
+     "tier": "medium"
+    },
+    {
+     "name": "Monochromatic",
+     "tier": "medium"
+    },
+    {
+     "name": "Color wheel",
+     "tier": "medium"
+    },
+    {
+     "name": "Hue",
+     "tier": "medium"
+    },
+    {
+     "name": "Saturation",
+     "tier": "medium",
+     "aliases": [
+      "intensity"
+     ]
+    },
+    {
+     "name": "Tint",
+     "tier": "medium"
+    },
+    {
+     "name": "Shade",
+     "tier": "medium"
+    },
+    {
+     "name": "Triadic",
+     "tier": "niche"
+    },
+    {
+     "name": "Split-complementary",
+     "tier": "niche"
+    },
+    {
+     "name": "Tetradic",
+     "tier": "niche"
+    },
+    {
+     "name": "Neutral colors",
+     "tier": "niche"
+    },
+    {
+     "name": "Tone",
+     "tier": "niche"
+    },
+    {
+     "name": "Chroma",
+     "tier": "niche"
+    },
+    {
+     "name": "Simultaneous contrast",
+     "tier": "niche"
+    },
+    {
+     "name": "Value",
+     "tier": "niche"
+    },
+    {
+     "name": "Color temperature",
+     "tier": "niche"
+    },
+    {
+     "name": "Additive color",
+     "tier": "niche"
+    },
+    {
+     "name": "Subtractive color",
+     "tier": "niche"
+    },
+    {
+     "name": "RGB",
+     "tier": "niche"
+    },
+    {
+     "name": "CMYK",
+     "tier": "niche"
+    },
+    {
+     "name": "Optical mixing",
+     "tier": "niche"
+    },
+    {
+     "name": "Local color",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Contour",
+    "Gesture",
+    "Stippling"
+   ]
+  },
+  {
+   "prompt": "Name a color on a standard 12-part color wheel.",
+   "topic": "Color",
+   "answers": [
+    {
+     "name": "Red",
+     "tier": "broad"
+    },
+    {
+     "name": "Blue",
+     "tier": "broad"
+    },
+    {
+     "name": "Yellow",
+     "tier": "broad"
+    },
+    {
+     "name": "Green",
+     "tier": "broad"
+    },
+    {
+     "name": "Orange",
+     "tier": "broad"
+    },
+    {
+     "name": "Purple",
+     "tier": "broad",
+     "aliases": [
+      "violet"
+     ]
+    },
+    {
+     "name": "Red-orange",
+     "tier": "medium"
+    },
+    {
+     "name": "Yellow-orange",
+     "tier": "medium"
+    },
+    {
+     "name": "Yellow-green",
+     "tier": "medium"
+    },
+    {
+     "name": "Blue-green",
+     "tier": "medium"
+    },
+    {
+     "name": "Blue-violet",
+     "tier": "medium"
+    },
+    {
+     "name": "Red-violet",
+     "tier": "medium"
+    },
+    {
+     "name": "Vermilion",
+     "tier": "niche"
+    },
+    {
+     "name": "Amber",
+     "tier": "niche"
+    },
+    {
+     "name": "Chartreuse",
+     "tier": "niche"
+    },
+    {
+     "name": "Teal",
+     "tier": "niche"
+    },
+    {
+     "name": "Indigo",
+     "tier": "niche"
+    },
+    {
+     "name": "Magenta",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Brown",
+    "Gray",
+    "Black"
+   ]
+  },
+  {
+   "prompt": "Name a type of texture in art.",
+   "topic": "Elements and Principles",
+   "answers": [
+    {
+     "name": "Rough",
+     "tier": "broad"
+    },
+    {
+     "name": "Smooth",
+     "tier": "broad"
+    },
+    {
+     "name": "Actual texture",
+     "tier": "broad"
+    },
+    {
+     "name": "Implied texture",
+     "tier": "broad",
+     "aliases": [
+      "visual texture"
+     ]
+    },
+    {
+     "name": "Soft",
+     "tier": "medium"
+    },
+    {
+     "name": "Hard",
+     "tier": "medium"
+    },
+    {
+     "name": "Bumpy",
+     "tier": "medium"
+    },
+    {
+     "name": "Fuzzy",
+     "tier": "medium"
+    },
+    {
+     "name": "Simulated texture",
+     "tier": "medium"
+    },
+    {
+     "name": "Invented texture",
+     "tier": "medium"
+    },
+    {
+     "name": "Abstract texture",
+     "tier": "niche"
+    },
+    {
+     "name": "Glossy",
+     "tier": "niche"
+    },
+    {
+     "name": "Matte",
+     "tier": "niche"
+    },
+    {
+     "name": "Grainy",
+     "tier": "niche"
+    },
+    {
+     "name": "Coarse",
+     "tier": "niche"
+    },
+    {
+     "name": "Silky",
+     "tier": "niche"
+    },
+    {
+     "name": "Frottage",
+     "tier": "niche"
+    },
+    {
+     "name": "Impasto",
+     "tier": "niche"
+    },
+    {
+     "name": "Sgraffito",
+     "tier": "niche"
+    },
+    {
+     "name": "Tooth of the paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Wet-on-wet texture",
+     "tier": "niche"
+    },
+    {
+     "name": "Crosshatched texture",
+     "tier": "niche"
+    },
+    {
+     "name": "Stippled texture",
+     "tier": "niche"
+    },
+    {
+     "name": "Scumbled texture",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Linear perspective",
+    "Vanishing point",
+    "Horizon"
+   ]
+  },
+  {
+   "prompt": "Name a type of shape or form.",
+   "topic": "Elements and Principles",
+   "answers": [
+    {
+     "name": "Circle",
+     "tier": "broad"
+    },
+    {
+     "name": "Square",
+     "tier": "broad"
+    },
+    {
+     "name": "Triangle",
+     "tier": "broad"
+    },
+    {
+     "name": "Geometric shape",
+     "tier": "broad"
+    },
+    {
+     "name": "Organic shape",
+     "tier": "broad"
+    },
+    {
+     "name": "Sphere",
+     "tier": "medium"
+    },
+    {
+     "name": "Cube",
+     "tier": "medium"
+    },
+    {
+     "name": "Cone",
+     "tier": "medium"
+    },
+    {
+     "name": "Cylinder",
+     "tier": "medium"
+    },
+    {
+     "name": "Pyramid",
+     "tier": "medium"
+    },
+    {
+     "name": "Free-form shape",
+     "tier": "medium"
+    },
+    {
+     "name": "Positive shape",
+     "tier": "medium"
+    },
+    {
+     "name": "Negative shape",
+     "tier": "medium"
+    },
+    {
+     "name": "Rectangle",
+     "tier": "niche"
+    },
+    {
+     "name": "Oval",
+     "tier": "niche",
+     "aliases": [
+      "ellipse"
+     ]
+    },
+    {
+     "name": "Hexagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Pentagon",
+     "tier": "niche"
+    },
+    {
+     "name": "Trapezoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhombus",
+     "tier": "niche"
+    },
+    {
+     "name": "Torus",
+     "tier": "niche"
+    },
+    {
+     "name": "Prism",
+     "tier": "niche"
+    },
+    {
+     "name": "Biomorphic shape",
+     "tier": "niche"
+    },
+    {
+     "name": "Abstract shape",
+     "tier": "niche"
+    },
+    {
+     "name": "Representational shape",
+     "tier": "niche"
+    },
+    {
+     "name": "Silhouette",
+     "tier": "niche"
+    },
+    {
+     "name": "Gestalt",
+     "tier": "niche"
+    },
+    {
+     "name": "Implied shape",
+     "tier": "niche"
+    },
+    {
+     "name": "Rectangular prism",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hue",
+    "Value",
+    "Tint"
+   ]
+  },
+  {
+   "prompt": "Name a subject or genre commonly drawn.",
+   "topic": "Subjects",
+   "answers": [
+    {
+     "name": "Portrait",
+     "tier": "broad"
+    },
+    {
+     "name": "Landscape",
+     "tier": "broad"
+    },
+    {
+     "name": "Still life",
+     "tier": "broad"
+    },
+    {
+     "name": "Self-portrait",
+     "tier": "broad"
+    },
+    {
+     "name": "Figure drawing",
+     "tier": "broad"
+    },
+    {
+     "name": "Cityscape",
+     "tier": "medium"
+    },
+    {
+     "name": "Seascape",
+     "tier": "medium"
+    },
+    {
+     "name": "Animal drawing",
+     "tier": "medium"
+    },
+    {
+     "name": "Botanical illustration",
+     "tier": "medium"
+    },
+    {
+     "name": "Architecture",
+     "tier": "medium"
+    },
+    {
+     "name": "Cartoons",
+     "tier": "medium"
+    },
+    {
+     "name": "Caricature",
+     "tier": "medium"
+    },
+    {
+     "name": "Interior",
+     "tier": "niche"
+    },
+    {
+     "name": "Fantasy art",
+     "tier": "niche"
+    },
+    {
+     "name": "Concept art",
+     "tier": "niche"
+    },
+    {
+     "name": "Fashion illustration",
+     "tier": "niche"
+    },
+    {
+     "name": "Medical illustration",
+     "tier": "niche"
+    },
+    {
+     "name": "Scientific illustration",
+     "tier": "niche"
+    },
+    {
+     "name": "Comics",
+     "tier": "niche"
+    },
+    {
+     "name": "Manga",
+     "tier": "niche"
+    },
+    {
+     "name": "Storyboard",
+     "tier": "niche"
+    },
+    {
+     "name": "Nude study",
+     "tier": "niche"
+    },
+    {
+     "name": "Genre scene",
+     "tier": "niche"
+    },
+    {
+     "name": "Vanitas",
+     "tier": "niche"
+    },
+    {
+     "name": "Trompe-l'oeil",
+     "tier": "niche"
+    },
+    {
+     "name": "Urban sketching",
+     "tier": "niche"
+    },
+    {
+     "name": "Mandala",
+     "tier": "niche"
+    },
+    {
+     "name": "Zentangle",
+     "tier": "niche"
+    },
+    {
+     "name": "Character design",
+     "tier": "niche"
+    },
+    {
+     "name": "Calligraphy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sonnet",
+    "Haiku",
+    "Symphony"
+   ]
+  },
+  {
+   "prompt": "Name a famous artist known for drawing.",
+   "topic": "Artists",
+   "answers": [
+    {
+     "name": "Leonardo da Vinci",
+     "tier": "broad",
+     "aliases": [
+      "da Vinci"
+     ]
+    },
+    {
+     "name": "Michelangelo",
+     "tier": "broad"
+    },
+    {
+     "name": "Pablo Picasso",
+     "tier": "broad",
+     "aliases": [
+      "Picasso"
+     ]
+    },
+    {
+     "name": "Vincent van Gogh",
+     "tier": "broad",
+     "aliases": [
+      "van Gogh"
+     ]
+    },
+    {
+     "name": "Rembrandt",
+     "tier": "broad"
+    },
+    {
+     "name": "Albrecht Dürer",
+     "tier": "medium",
+     "aliases": [
+      "Dürer"
+     ]
+    },
+    {
+     "name": "Raphael",
+     "tier": "medium"
+    },
+    {
+     "name": "M.C. Escher",
+     "tier": "medium",
+     "aliases": [
+      "Escher"
+     ]
+    },
+    {
+     "name": "Edgar Degas",
+     "tier": "medium",
+     "aliases": [
+      "Degas"
+     ]
+    },
+    {
+     "name": "Henri Matisse",
+     "tier": "medium",
+     "aliases": [
+      "Matisse"
+     ]
+    },
+    {
+     "name": "Keith Haring",
+     "tier": "medium",
+     "aliases": [
+      "Haring"
+     ]
+    },
+    {
+     "name": "Egon Schiele",
+     "tier": "niche",
+     "aliases": [
+      "Schiele"
+     ]
+    },
+    {
+     "name": "Käthe Kollwitz",
+     "tier": "niche",
+     "aliases": [
+      "Kollwitz"
+     ]
+    },
+    {
+     "name": "Jean-Auguste-Dominique Ingres",
+     "tier": "niche",
+     "aliases": [
+      "Ingres"
+     ]
+    },
+    {
+     "name": "Hans Holbein",
+     "tier": "niche",
+     "aliases": [
+      "Holbein"
+     ]
+    },
+    {
+     "name": "Peter Paul Rubens",
+     "tier": "niche",
+     "aliases": [
+      "Rubens"
+     ]
+    },
+    {
+     "name": "Francisco Goya",
+     "tier": "niche",
+     "aliases": [
+      "Goya"
+     ]
+    },
+    {
+     "name": "Honoré Daumier",
+     "tier": "niche",
+     "aliases": [
+      "Daumier"
+     ]
+    },
+    {
+     "name": "Georges Seurat",
+     "tier": "niche",
+     "aliases": [
+      "Seurat"
+     ]
+    },
+    {
+     "name": "Gustav Klimt",
+     "tier": "niche",
+     "aliases": [
+      "Klimt"
+     ]
+    },
+    {
+     "name": "Alphonse Mucha",
+     "tier": "niche",
+     "aliases": [
+      "Mucha"
+     ]
+    },
+    {
+     "name": "Andrew Wyeth",
+     "tier": "niche",
+     "aliases": [
+      "Wyeth"
+     ]
+    },
+    {
+     "name": "John Singer Sargent",
+     "tier": "niche",
+     "aliases": [
+      "Sargent"
+     ]
+    },
+    {
+     "name": "Kara Walker",
+     "tier": "niche"
+    },
+    {
+     "name": "Hokusai",
+     "tier": "niche"
+    },
+    {
+     "name": "William Kentridge",
+     "tier": "niche"
+    },
+    {
+     "name": "Paul Klee",
+     "tier": "niche",
+     "aliases": [
+      "Klee"
+     ]
+    },
+    {
+     "name": "Aubrey Beardsley",
+     "tier": "niche",
+     "aliases": [
+      "Beardsley"
+     ]
+    },
+    {
+     "name": "Jean-Michel Basquiat",
+     "tier": "niche",
+     "aliases": [
+      "Basquiat"
+     ]
+    }
+   ],
+   "decoys": [
+    "Ludwig van Beethoven",
+    "William Shakespeare",
+    "Isaac Newton"
+   ]
+  },
+  {
+   "prompt": "Name an art movement or period.",
+   "topic": "Art History",
+   "answers": [
+    {
+     "name": "Renaissance",
+     "tier": "broad"
+    },
+    {
+     "name": "Impressionism",
+     "tier": "broad"
+    },
+    {
+     "name": "Cubism",
+     "tier": "broad"
+    },
+    {
+     "name": "Surrealism",
+     "tier": "broad"
+    },
+    {
+     "name": "Pop Art",
+     "tier": "broad"
+    },
+    {
+     "name": "Realism",
+     "tier": "broad"
+    },
+    {
+     "name": "Baroque",
+     "tier": "medium"
+    },
+    {
+     "name": "Romanticism",
+     "tier": "medium"
+    },
+    {
+     "name": "Expressionism",
+     "tier": "medium"
+    },
+    {
+     "name": "Post-Impressionism",
+     "tier": "medium"
+    },
+    {
+     "name": "Abstract Expressionism",
+     "tier": "medium"
+    },
+    {
+     "name": "Art Nouveau",
+     "tier": "medium"
+    },
+    {
+     "name": "Dada",
+     "tier": "medium"
+    },
+    {
+     "name": "Minimalism",
+     "tier": "medium"
+    },
+    {
+     "name": "Gothic",
+     "tier": "niche"
+    },
+    {
+     "name": "Mannerism",
+     "tier": "niche"
+    },
+    {
+     "name": "Rococo",
+     "tier": "niche"
+    },
+    {
+     "name": "Neoclassicism",
+     "tier": "niche"
+    },
+    {
+     "name": "Fauvism",
+     "tier": "niche"
+    },
+    {
+     "name": "Futurism",
+     "tier": "niche"
+    },
+    {
+     "name": "Art Deco",
+     "tier": "niche"
+    },
+    {
+     "name": "Bauhaus",
+     "tier": "niche"
+    },
+    {
+     "name": "De Stijl",
+     "tier": "niche"
+    },
+    {
+     "name": "Constructivism",
+     "tier": "niche"
+    },
+    {
+     "name": "Op Art",
+     "tier": "niche"
+    },
+    {
+     "name": "Photorealism",
+     "tier": "niche"
+    },
+    {
+     "name": "Harlem Renaissance",
+     "tier": "niche"
+    },
+    {
+     "name": "Pre-Raphaelites",
+     "tier": "niche"
+    },
+    {
+     "name": "Pointillism",
+     "tier": "niche"
+    },
+    {
+     "name": "Conceptual art",
+     "tier": "niche"
+    },
+    {
+     "name": "Street art",
+     "tier": "niche"
+    },
+    {
+     "name": "Ukiyo-e",
+     "tier": "niche"
+    },
+    {
+     "name": "Suprematism",
+     "tier": "niche"
+    },
+    {
+     "name": "Neo-Expressionism",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Enlightenment",
+    "Reformation",
+    "Industrial Revolution"
+   ]
+  },
+  {
+   "prompt": "Name a famous drawing or artwork known for its draftsmanship.",
+   "topic": "Art History",
+   "answers": [
+    {
+     "name": "Vitruvian Man",
+     "tier": "broad"
+    },
+    {
+     "name": "Mona Lisa",
+     "tier": "broad"
+    },
+    {
+     "name": "The Starry Night",
+     "tier": "broad"
+    },
+    {
+     "name": "Drawing Hands",
+     "tier": "broad"
+    },
+    {
+     "name": "Relativity",
+     "tier": "medium"
+    },
+    {
+     "name": "Self-Portrait at 13",
+     "tier": "medium"
+    },
+    {
+     "name": "Young Hare",
+     "tier": "medium"
+    },
+    {
+     "name": "Praying Hands",
+     "tier": "medium"
+    },
+    {
+     "name": "The Great Wave off Kanagawa",
+     "tier": "medium"
+    },
+    {
+     "name": "Guernica",
+     "tier": "medium"
+    },
+    {
+     "name": "Rhinoceros",
+     "tier": "niche"
+    },
+    {
+     "name": "Melencolia I",
+     "tier": "niche"
+    },
+    {
+     "name": "Study for the Libyan Sibyl",
+     "tier": "niche"
+    },
+    {
+     "name": "Head of a Woman",
+     "tier": "niche"
+    },
+    {
+     "name": "Ascending and Descending",
+     "tier": "niche"
+    },
+    {
+     "name": "Waterfall",
+     "tier": "niche"
+    },
+    {
+     "name": "Sky and Water I",
+     "tier": "niche"
+    },
+    {
+     "name": "The Scream",
+     "tier": "niche"
+    },
+    {
+     "name": "Les Demoiselles d'Avignon",
+     "tier": "niche"
+    },
+    {
+     "name": "Knight Death and the Devil",
+     "tier": "niche"
+    },
+    {
+     "name": "Head of a Bear",
+     "tier": "niche"
+    },
+    {
+     "name": "Studies of the Fetus in the Womb",
+     "tier": "niche"
+    },
+    {
+     "name": "Lady with an Ermine",
+     "tier": "niche"
+    },
+    {
+     "name": "Hand with Reflecting Sphere",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "The Odyssey",
+    "Moonlight Sonata",
+    "Hamlet"
+   ]
+  },
+  {
+   "prompt": "Name a part of the human figure artists often study.",
+   "topic": "Figure Drawing",
+   "answers": [
+    {
+     "name": "Head",
+     "tier": "broad"
+    },
+    {
+     "name": "Hands",
+     "tier": "broad"
+    },
+    {
+     "name": "Eyes",
+     "tier": "broad"
+    },
+    {
+     "name": "Torso",
+     "tier": "broad"
+    },
+    {
+     "name": "Feet",
+     "tier": "broad"
+    },
+    {
+     "name": "Skull",
+     "tier": "medium"
+    },
+    {
+     "name": "Rib cage",
+     "tier": "medium"
+    },
+    {
+     "name": "Pelvis",
+     "tier": "medium"
+    },
+    {
+     "name": "Spine",
+     "tier": "medium"
+    },
+    {
+     "name": "Shoulders",
+     "tier": "medium"
+    },
+    {
+     "name": "Gesture",
+     "tier": "medium"
+    },
+    {
+     "name": "Proportions",
+     "tier": "medium"
+    },
+    {
+     "name": "Clavicle",
+     "tier": "niche"
+    },
+    {
+     "name": "Scapula",
+     "tier": "niche"
+    },
+    {
+     "name": "Sternocleidomastoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Deltoid",
+     "tier": "niche"
+    },
+    {
+     "name": "Biceps",
+     "tier": "niche"
+    },
+    {
+     "name": "Trapezius",
+     "tier": "niche"
+    },
+    {
+     "name": "Patella",
+     "tier": "niche"
+    },
+    {
+     "name": "Center line",
+     "tier": "niche"
+    },
+    {
+     "name": "Line of action",
+     "tier": "niche"
+    },
+    {
+     "name": "Contrapposto",
+     "tier": "niche"
+    },
+    {
+     "name": "Head-height proportions",
+     "tier": "niche"
+    },
+    {
+     "name": "Eight heads tall",
+     "tier": "niche"
+    },
+    {
+     "name": "Mannequin",
+     "tier": "niche"
+    },
+    {
+     "name": "Loomis method",
+     "tier": "niche"
+    },
+    {
+     "name": "Planes of the head",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mitochondria",
+    "Pancreas",
+    "Spleen"
+   ]
+  },
+  {
+   "prompt": "Name a guideline for drawing the human face.",
+   "topic": "Figure Drawing",
+   "answers": [
+    {
+     "name": "Eyes halfway down the head",
+     "tier": "broad"
+    },
+    {
+     "name": "Symmetry",
+     "tier": "broad"
+    },
+    {
+     "name": "Center line",
+     "tier": "broad"
+    },
+    {
+     "name": "Proportions",
+     "tier": "broad"
+    },
+    {
+     "name": "One eye width between eyes",
+     "tier": "medium"
+    },
+    {
+     "name": "Nose at halfway between eyes and chin",
+     "tier": "medium"
+    },
+    {
+     "name": "Ears line up with eyebrows and nose",
+     "tier": "medium"
+    },
+    {
+     "name": "Hairline",
+     "tier": "medium"
+    },
+    {
+     "name": "Mouth one third below nose",
+     "tier": "medium"
+    },
+    {
+     "name": "Loomis method",
+     "tier": "niche"
+    },
+    {
+     "name": "Reilly method",
+     "tier": "niche"
+    },
+    {
+     "name": "Planes of the face",
+     "tier": "niche"
+    },
+    {
+     "name": "Asaro head",
+     "tier": "niche"
+    },
+    {
+     "name": "Head is an egg shape",
+     "tier": "niche"
+    },
+    {
+     "name": "Corners of mouth line up with pupils",
+     "tier": "niche"
+    },
+    {
+     "name": "Brow line",
+     "tier": "niche"
+    },
+    {
+     "name": "Fifths of the face width",
+     "tier": "niche"
+    },
+    {
+     "name": "Three-quarter view",
+     "tier": "niche"
+    },
+    {
+     "name": "Profile view",
+     "tier": "niche"
+    },
+    {
+     "name": "Foreshortened face",
+     "tier": "niche"
+    },
+    {
+     "name": "Cranial mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Jaw line",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rule of 72",
+    "Pythagorean theorem",
+    "Supply curve"
+   ]
+  },
+  {
+   "prompt": "Name a type of composition or composition guideline.",
+   "topic": "Composition",
+   "answers": [
+    {
+     "name": "Rule of thirds",
+     "tier": "broad"
+    },
+    {
+     "name": "Focal point",
+     "tier": "broad"
+    },
+    {
+     "name": "Balance",
+     "tier": "broad"
+    },
+    {
+     "name": "Symmetry",
+     "tier": "broad"
+    },
+    {
+     "name": "Framing",
+     "tier": "broad"
+    },
+    {
+     "name": "Leading lines",
+     "tier": "medium"
+    },
+    {
+     "name": "Asymmetry",
+     "tier": "medium"
+    },
+    {
+     "name": "Golden ratio",
+     "tier": "medium"
+    },
+    {
+     "name": "Cropping",
+     "tier": "medium"
+    },
+    {
+     "name": "Negative space",
+     "tier": "medium"
+    },
+    {
+     "name": "Radial composition",
+     "tier": "medium"
+    },
+    {
+     "name": "Thumbnail sketch",
+     "tier": "medium"
+    },
+    {
+     "name": "Golden spiral",
+     "tier": "niche"
+    },
+    {
+     "name": "Triangular composition",
+     "tier": "niche"
+    },
+    {
+     "name": "S-curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Rule of odds",
+     "tier": "niche"
+    },
+    {
+     "name": "Visual weight",
+     "tier": "niche"
+    },
+    {
+     "name": "Eye path",
+     "tier": "niche"
+    },
+    {
+     "name": "Tangents",
+     "tier": "niche"
+    },
+    {
+     "name": "Overlapping",
+     "tier": "niche"
+    },
+    {
+     "name": "Close-up",
+     "tier": "niche"
+    },
+    {
+     "name": "Bird's-eye view",
+     "tier": "niche"
+    },
+    {
+     "name": "Worm's-eye view",
+     "tier": "niche"
+    },
+    {
+     "name": "Horizon placement",
+     "tier": "niche"
+    },
+    {
+     "name": "Directional lines",
+     "tier": "niche"
+    },
+    {
+     "name": "Open composition",
+     "tier": "niche"
+    },
+    {
+     "name": "Closed composition",
+     "tier": "niche"
+    },
+    {
+     "name": "Fibonacci sequence",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Iambic pentameter",
+    "Thesis statement",
+    "Key signature"
+   ]
+  },
+  {
+   "prompt": "Name a type of paper or drawing surface.",
+   "topic": "Tools and Materials",
+   "answers": [
+    {
+     "name": "Sketch paper",
+     "tier": "broad"
+    },
+    {
+     "name": "Drawing paper",
+     "tier": "broad"
+    },
+    {
+     "name": "Newsprint",
+     "tier": "broad"
+    },
+    {
+     "name": "Cardstock",
+     "tier": "broad"
+    },
+    {
+     "name": "Watercolor paper",
+     "tier": "broad"
+    },
+    {
+     "name": "Bristol board",
+     "tier": "medium"
+    },
+    {
+     "name": "Toned paper",
+     "tier": "medium"
+    },
+    {
+     "name": "Tracing paper",
+     "tier": "medium"
+    },
+    {
+     "name": "Mixed media paper",
+     "tier": "medium"
+    },
+    {
+     "name": "Canvas",
+     "tier": "medium"
+    },
+    {
+     "name": "Illustration board",
+     "tier": "medium"
+    },
+    {
+     "name": "Vellum",
+     "tier": "niche"
+    },
+    {
+     "name": "Pastel paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Sanded paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Rice paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Kraft paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Cold-press paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Hot-press paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Mat board",
+     "tier": "niche"
+    },
+    {
+     "name": "Scratchboard",
+     "tier": "niche"
+    },
+    {
+     "name": "Mylar",
+     "tier": "niche"
+    },
+    {
+     "name": "Grid paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Dot grid paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Charcoal paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Black paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Parchment",
+     "tier": "niche"
+    },
+    {
+     "name": "Papyrus",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Aluminum foil",
+    "Plywood",
+    "Sandpaper"
+   ]
+  },
+  {
+   "prompt": "Name an ink or pen technique.",
+   "topic": "Techniques",
+   "answers": [
+    {
+     "name": "Hatching",
+     "tier": "broad"
+    },
+    {
+     "name": "Cross-hatching",
+     "tier": "broad"
+    },
+    {
+     "name": "Stippling",
+     "tier": "broad"
+    },
+    {
+     "name": "Line weight",
+     "tier": "broad"
+    },
+    {
+     "name": "Outlining",
+     "tier": "broad"
+    },
+    {
+     "name": "Ink wash",
+     "tier": "medium"
+    },
+    {
+     "name": "Scribbling",
+     "tier": "medium"
+    },
+    {
+     "name": "Contour lines",
+     "tier": "medium"
+    },
+    {
+     "name": "Spot blacks",
+     "tier": "medium"
+    },
+    {
+     "name": "Dry brush",
+     "tier": "medium"
+    },
+    {
+     "name": "Feathering",
+     "tier": "medium"
+    },
+    {
+     "name": "Pen and ink",
+     "tier": "niche"
+    },
+    {
+     "name": "Brush and ink",
+     "tier": "niche"
+    },
+    {
+     "name": "Sumi-e",
+     "tier": "niche"
+    },
+    {
+     "name": "Calligraphy",
+     "tier": "niche"
+    },
+    {
+     "name": "Crow quill",
+     "tier": "niche"
+    },
+    {
+     "name": "Nib",
+     "tier": "niche"
+    },
+    {
+     "name": "Splatter",
+     "tier": "niche"
+    },
+    {
+     "name": "Resist",
+     "tier": "niche"
+    },
+    {
+     "name": "Wet into wet ink",
+     "tier": "niche"
+    },
+    {
+     "name": "Inking",
+     "tier": "niche"
+    },
+    {
+     "name": "Tight hatching",
+     "tier": "niche"
+    },
+    {
+     "name": "Loose hatching",
+     "tier": "niche"
+    },
+    {
+     "name": "Brush lettering",
+     "tier": "niche"
+    },
+    {
+     "name": "Blotted line",
+     "tier": "niche"
+    },
+    {
+     "name": "Dot work",
+     "tier": "niche"
+    },
+    {
+     "name": "Zentangle patterns",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Welding",
+    "Glazing",
+    "Throwing"
+   ]
+  },
+  {
+   "prompt": "Name a printmaking technique.",
+   "topic": "Printmaking",
+   "answers": [
+    {
+     "name": "Woodcut",
+     "tier": "broad"
+    },
+    {
+     "name": "Linocut",
+     "tier": "broad"
+    },
+    {
+     "name": "Etching",
+     "tier": "broad"
+    },
+    {
+     "name": "Screen printing",
+     "tier": "broad"
+    },
+    {
+     "name": "Stamp",
+     "tier": "broad"
+    },
+    {
+     "name": "Engraving",
+     "tier": "medium"
+    },
+    {
+     "name": "Lithography",
+     "tier": "medium"
+    },
+    {
+     "name": "Monotype",
+     "tier": "medium",
+     "aliases": [
+      "monoprint"
+     ]
+    },
+    {
+     "name": "Relief printing",
+     "tier": "medium"
+    },
+    {
+     "name": "Intaglio",
+     "tier": "medium"
+    },
+    {
+     "name": "Block printing",
+     "tier": "medium"
+    },
+    {
+     "name": "Drypoint",
+     "tier": "niche"
+    },
+    {
+     "name": "Aquatint",
+     "tier": "niche"
+    },
+    {
+     "name": "Mezzotint",
+     "tier": "niche"
+    },
+    {
+     "name": "Collagraph",
+     "tier": "niche"
+    },
+    {
+     "name": "Serigraphy",
+     "tier": "niche"
+    },
+    {
+     "name": "Gelatin printing",
+     "tier": "niche"
+    },
+    {
+     "name": "Cyanotype",
+     "tier": "niche"
+    },
+    {
+     "name": "Chine-collé",
+     "tier": "niche"
+    },
+    {
+     "name": "Letterpress",
+     "tier": "niche"
+    },
+    {
+     "name": "Wood engraving",
+     "tier": "niche"
+    },
+    {
+     "name": "Photogravure",
+     "tier": "niche"
+    },
+    {
+     "name": "Stencil",
+     "tier": "niche"
+    },
+    {
+     "name": "Risograph",
+     "tier": "niche"
+    },
+    {
+     "name": "Planographic printing",
+     "tier": "niche"
+    },
+    {
+     "name": "Burin",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Stippling",
+    "Gesture drawing",
+    "Contour drawing"
+   ]
+  },
+  {
+   "prompt": "Name a pastel or charcoal technique.",
+   "topic": "Techniques",
+   "answers": [
+    {
+     "name": "Blending",
+     "tier": "broad"
+    },
+    {
+     "name": "Smudging",
+     "tier": "broad"
+    },
+    {
+     "name": "Layering",
+     "tier": "broad"
+    },
+    {
+     "name": "Erasing",
+     "tier": "broad"
+    },
+    {
+     "name": "Shading",
+     "tier": "broad"
+    },
+    {
+     "name": "Scumbling",
+     "tier": "medium"
+    },
+    {
+     "name": "Feathering",
+     "tier": "medium"
+    },
+    {
+     "name": "Side strokes",
+     "tier": "medium"
+    },
+    {
+     "name": "Hatching",
+     "tier": "medium"
+    },
+    {
+     "name": "Lifting out",
+     "tier": "medium"
+    },
+    {
+     "name": "Burnishing",
+     "tier": "medium"
+    },
+    {
+     "name": "Sgraffito",
+     "tier": "niche"
+    },
+    {
+     "name": "Underpainting",
+     "tier": "niche"
+    },
+    {
+     "name": "Fixing between layers",
+     "tier": "niche"
+    },
+    {
+     "name": "Reductive drawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Toned ground",
+     "tier": "niche"
+    },
+    {
+     "name": "Charcoal ground",
+     "tier": "niche"
+    },
+    {
+     "name": "Broken color",
+     "tier": "niche"
+    },
+    {
+     "name": "Dusting",
+     "tier": "niche"
+    },
+    {
+     "name": "Using a chamois",
+     "tier": "niche"
+    },
+    {
+     "name": "Blending stump work",
+     "tier": "niche"
+    },
+    {
+     "name": "Highlighting with white chalk",
+     "tier": "niche"
+    },
+    {
+     "name": "Trois crayons",
+     "tier": "niche"
+    },
+    {
+     "name": "Erasure drawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Masking",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Welding",
+    "Throwing",
+    "Weaving"
+   ]
+  },
+  {
+   "prompt": "Name a digital art tool or term.",
+   "topic": "Digital Art",
+   "answers": [
+    {
+     "name": "Tablet",
+     "tier": "broad"
+    },
+    {
+     "name": "Stylus",
+     "tier": "broad"
+    },
+    {
+     "name": "Layers",
+     "tier": "broad"
+    },
+    {
+     "name": "Brush",
+     "tier": "broad"
+    },
+    {
+     "name": "Procreate",
+     "tier": "broad"
+    },
+    {
+     "name": "Photoshop",
+     "tier": "medium"
+    },
+    {
+     "name": "Undo",
+     "tier": "medium"
+    },
+    {
+     "name": "Pixel",
+     "tier": "medium"
+    },
+    {
+     "name": "Vector",
+     "tier": "medium"
+    },
+    {
+     "name": "Raster",
+     "tier": "medium"
+    },
+    {
+     "name": "Resolution",
+     "tier": "medium"
+    },
+    {
+     "name": "Eraser tool",
+     "tier": "medium"
+    },
+    {
+     "name": "Opacity",
+     "tier": "medium"
+    },
+    {
+     "name": "Illustrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Clip Studio Paint",
+     "tier": "niche"
+    },
+    {
+     "name": "Krita",
+     "tier": "niche"
+    },
+    {
+     "name": "Blend modes",
+     "tier": "niche"
+    },
+    {
+     "name": "Masking",
+     "tier": "niche"
+    },
+    {
+     "name": "Clipping mask",
+     "tier": "niche"
+    },
+    {
+     "name": "Lasso tool",
+     "tier": "niche"
+    },
+    {
+     "name": "Eyedropper",
+     "tier": "niche"
+    },
+    {
+     "name": "DPI",
+     "tier": "niche"
+    },
+    {
+     "name": "Canvas size",
+     "tier": "niche"
+    },
+    {
+     "name": "Pressure sensitivity",
+     "tier": "niche"
+    },
+    {
+     "name": "Wacom",
+     "tier": "niche"
+    },
+    {
+     "name": "Stabilizer",
+     "tier": "niche"
+    },
+    {
+     "name": "Liquify",
+     "tier": "niche"
+    },
+    {
+     "name": "Gradient tool",
+     "tier": "niche"
+    },
+    {
+     "name": "Bucket fill",
+     "tier": "niche"
+    },
+    {
+     "name": "Alpha lock",
+     "tier": "niche"
+    },
+    {
+     "name": "RGB mode",
+     "tier": "niche"
+    },
+    {
+     "name": "File formats",
+     "tier": "niche"
+    },
+    {
+     "name": "Rendering",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Spreadsheet",
+    "Compiler",
+    "Firewall"
+   ]
+  },
+  {
+   "prompt": "Name a reason or way artists use sketchbooks.",
+   "topic": "Practice",
+   "answers": [
+    {
+     "name": "Practice",
+     "tier": "broad"
+    },
+    {
+     "name": "Ideas",
+     "tier": "broad"
+    },
+    {
+     "name": "Thumbnails",
+     "tier": "broad"
+    },
+    {
+     "name": "Studies",
+     "tier": "broad"
+    },
+    {
+     "name": "Planning",
+     "tier": "broad"
+    },
+    {
+     "name": "Observation",
+     "tier": "medium"
+    },
+    {
+     "name": "Journaling",
+     "tier": "medium"
+    },
+    {
+     "name": "Gesture sketches",
+     "tier": "medium"
+    },
+    {
+     "name": "Experimenting with materials",
+     "tier": "medium"
+    },
+    {
+     "name": "Brainstorming",
+     "tier": "medium"
+    },
+    {
+     "name": "Reference collection",
+     "tier": "medium"
+    },
+    {
+     "name": "Visual diary",
+     "tier": "niche"
+    },
+    {
+     "name": "Master copies",
+     "tier": "niche"
+    },
+    {
+     "name": "Color notes",
+     "tier": "niche"
+    },
+    {
+     "name": "Value studies",
+     "tier": "niche"
+    },
+    {
+     "name": "Composition studies",
+     "tier": "niche"
+    },
+    {
+     "name": "Plein air sketches",
+     "tier": "niche"
+    },
+    {
+     "name": "Daily drawing habit",
+     "tier": "niche"
+    },
+    {
+     "name": "Urban sketching",
+     "tier": "niche"
+    },
+    {
+     "name": "Inktober",
+     "tier": "niche"
+    },
+    {
+     "name": "Croquis",
+     "tier": "niche"
+    },
+    {
+     "name": "Notes and annotations",
+     "tier": "niche"
+    },
+    {
+     "name": "Collage pages",
+     "tier": "niche"
+    },
+    {
+     "name": "Process documentation",
+     "tier": "niche"
+    },
+    {
+     "name": "Portfolio development",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Tax returns",
+    "Grocery list",
+    "Lab report"
+   ]
+  },
+  {
+   "prompt": "Name a step in the creative or art-making process.",
+   "topic": "Practice",
+   "answers": [
+    {
+     "name": "Brainstorm",
+     "tier": "broad"
+    },
+    {
+     "name": "Sketch",
+     "tier": "broad"
+    },
+    {
+     "name": "Draft",
+     "tier": "broad"
+    },
+    {
+     "name": "Revise",
+     "tier": "broad"
+    },
+    {
+     "name": "Final piece",
+     "tier": "broad"
+    },
+    {
+     "name": "Research",
+     "tier": "medium"
+    },
+    {
+     "name": "Thumbnails",
+     "tier": "medium"
+    },
+    {
+     "name": "Reference gathering",
+     "tier": "medium"
+    },
+    {
+     "name": "Critique",
+     "tier": "medium"
+    },
+    {
+     "name": "Refine",
+     "tier": "medium"
+    },
+    {
+     "name": "Present",
+     "tier": "medium"
+    },
+    {
+     "name": "Ideation",
+     "tier": "niche"
+    },
+    {
+     "name": "Concept development",
+     "tier": "niche"
+    },
+    {
+     "name": "Value study",
+     "tier": "niche"
+    },
+    {
+     "name": "Color study",
+     "tier": "niche"
+    },
+    {
+     "name": "Underdrawing",
+     "tier": "niche"
+    },
+    {
+     "name": "Blocking in",
+     "tier": "niche"
+    },
+    {
+     "name": "Rendering",
+     "tier": "niche"
+    },
+    {
+     "name": "Detailing",
+     "tier": "niche"
+    },
+    {
+     "name": "Reflection",
+     "tier": "niche"
+    },
+    {
+     "name": "Artist statement",
+     "tier": "niche"
+    },
+    {
+     "name": "Exhibit",
+     "tier": "niche"
+    },
+    {
+     "name": "Documentation",
+     "tier": "niche"
+    },
+    {
+     "name": "Matting",
+     "tier": "niche"
+    },
+    {
+     "name": "Framing",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-assessment",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hypothesis",
+    "Titration",
+    "Peer review"
+   ]
+  },
+  {
+   "prompt": "Name a term used in art critique.",
+   "topic": "Critique",
+   "answers": [
+    {
+     "name": "Describe",
+     "tier": "broad"
+    },
+    {
+     "name": "Analyze",
+     "tier": "broad"
+    },
+    {
+     "name": "Interpret",
+     "tier": "broad"
+    },
+    {
+     "name": "Judge",
+     "tier": "broad",
+     "aliases": [
+      "evaluate"
+     ]
+    },
+    {
+     "name": "Critique",
+     "tier": "broad"
+    },
+    {
+     "name": "Feedback",
+     "tier": "medium"
+    },
+    {
+     "name": "Subject matter",
+     "tier": "medium"
+    },
+    {
+     "name": "Composition",
+     "tier": "medium"
+    },
+    {
+     "name": "Strengths",
+     "tier": "medium"
+    },
+    {
+     "name": "Content",
+     "tier": "medium"
+    },
+    {
+     "name": "Context",
+     "tier": "medium"
+    },
+    {
+     "name": "Formal analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Feldman method",
+     "tier": "niche"
+    },
+    {
+     "name": "Aesthetic",
+     "tier": "niche"
+    },
+    {
+     "name": "Craftsmanship",
+     "tier": "niche"
+    },
+    {
+     "name": "Intent",
+     "tier": "niche"
+    },
+    {
+     "name": "Meaning",
+     "tier": "niche"
+    },
+    {
+     "name": "Symbolism",
+     "tier": "niche"
+    },
+    {
+     "name": "Iconography",
+     "tier": "niche"
+    },
+    {
+     "name": "Visual vocabulary",
+     "tier": "niche"
+    },
+    {
+     "name": "Art criticism",
+     "tier": "niche"
+    },
+    {
+     "name": "Constructive criticism",
+     "tier": "niche"
+    },
+    {
+     "name": "Artist statement",
+     "tier": "niche"
+    },
+    {
+     "name": "Medium",
+     "tier": "niche"
+    },
+    {
+     "name": "Juxtaposition",
+     "tier": "niche"
+    },
+    {
+     "name": "Visual hierarchy",
+     "tier": "niche"
+    },
+    {
+     "name": "Narrative",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hypothesis",
+    "Conclusion",
+    "Thesis statement"
+   ]
+  },
+  {
+   "prompt": "Name an art medium besides drawing.",
+   "topic": "Media",
+   "answers": [
+    {
+     "name": "Painting",
+     "tier": "broad"
+    },
+    {
+     "name": "Sculpture",
+     "tier": "broad"
+    },
+    {
+     "name": "Photography",
+     "tier": "broad"
+    },
+    {
+     "name": "Printmaking",
+     "tier": "broad"
+    },
+    {
+     "name": "Collage",
+     "tier": "broad"
+    },
+    {
+     "name": "Ceramics",
+     "tier": "medium"
+    },
+    {
+     "name": "Watercolor",
+     "tier": "medium"
+    },
+    {
+     "name": "Acrylic",
+     "tier": "medium"
+    },
+    {
+     "name": "Oil paint",
+     "tier": "medium"
+    },
+    {
+     "name": "Digital art",
+     "tier": "medium"
+    },
+    {
+     "name": "Mixed media",
+     "tier": "medium"
+    },
+    {
+     "name": "Textiles",
+     "tier": "medium"
+    },
+    {
+     "name": "Gouache",
+     "tier": "niche"
+    },
+    {
+     "name": "Encaustic",
+     "tier": "niche"
+    },
+    {
+     "name": "Fresco",
+     "tier": "niche"
+    },
+    {
+     "name": "Tempera",
+     "tier": "niche"
+    },
+    {
+     "name": "Mosaic",
+     "tier": "niche"
+    },
+    {
+     "name": "Glassblowing",
+     "tier": "niche"
+    },
+    {
+     "name": "Metalwork",
+     "tier": "niche"
+    },
+    {
+     "name": "Installation art",
+     "tier": "niche"
+    },
+    {
+     "name": "Performance art",
+     "tier": "niche"
+    },
+    {
+     "name": "Video art",
+     "tier": "niche"
+    },
+    {
+     "name": "Animation",
+     "tier": "niche"
+    },
+    {
+     "name": "Assemblage",
+     "tier": "niche"
+    },
+    {
+     "name": "Land art",
+     "tier": "niche"
+    },
+    {
+     "name": "Calligraphy",
+     "tier": "niche"
+    },
+    {
+     "name": "Fiber art",
+     "tier": "niche"
+    },
+    {
+     "name": "Jewelry",
+     "tier": "niche"
+    },
+    {
+     "name": "Street art",
+     "tier": "niche"
+    },
+    {
+     "name": "Printed textiles",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Algebra",
+    "Chemistry",
+    "Poetry recital"
+   ]
+  },
+  {
+   "prompt": "Name a famous illustrator, cartoonist or comic artist.",
+   "topic": "Artists",
+   "answers": [
+    {
+     "name": "Dr. Seuss",
+     "tier": "broad"
+    },
+    {
+     "name": "Charles Schulz",
+     "tier": "broad",
+     "aliases": [
+      "Schulz"
+     ]
+    },
+    {
+     "name": "Walt Disney",
+     "tier": "broad"
+    },
+    {
+     "name": "Stan Lee",
+     "tier": "broad"
+    },
+    {
+     "name": "Jack Kirby",
+     "tier": "broad",
+     "aliases": [
+      "Kirby"
+     ]
+    },
+    {
+     "name": "Maurice Sendak",
+     "tier": "medium",
+     "aliases": [
+      "Sendak"
+     ]
+    },
+    {
+     "name": "Beatrix Potter",
+     "tier": "medium",
+     "aliases": [
+      "Potter"
+     ]
+    },
+    {
+     "name": "Norman Rockwell",
+     "tier": "medium",
+     "aliases": [
+      "Rockwell"
+     ]
+    },
+    {
+     "name": "Bill Watterson",
+     "tier": "medium",
+     "aliases": [
+      "Watterson"
+     ]
+    },
+    {
+     "name": "Osamu Tezuka",
+     "tier": "medium",
+     "aliases": [
+      "Tezuka"
+     ]
+    },
+    {
+     "name": "Hayao Miyazaki",
+     "tier": "medium",
+     "aliases": [
+      "Miyazaki"
+     ]
+    },
+    {
+     "name": "Quentin Blake",
+     "tier": "niche"
+    },
+    {
+     "name": "Shel Silverstein",
+     "tier": "niche"
+    },
+    {
+     "name": "Eric Carle",
+     "tier": "niche"
+    },
+    {
+     "name": "Akira Toriyama",
+     "tier": "niche",
+     "aliases": [
+      "Toriyama"
+     ]
+    },
+    {
+     "name": "Hergé",
+     "tier": "niche"
+    },
+    {
+     "name": "Jim Davis",
+     "tier": "niche"
+    },
+    {
+     "name": "Gary Larson",
+     "tier": "niche"
+    },
+    {
+     "name": "Will Eisner",
+     "tier": "niche"
+    },
+    {
+     "name": "Art Spiegelman",
+     "tier": "niche"
+    },
+    {
+     "name": "Chris Van Allsburg",
+     "tier": "niche"
+    },
+    {
+     "name": "Arthur Rackham",
+     "tier": "niche"
+    },
+    {
+     "name": "John Tenniel",
+     "tier": "niche"
+    },
+    {
+     "name": "Mary Blair",
+     "tier": "niche"
+    },
+    {
+     "name": "Jim Lee",
+     "tier": "niche"
+    },
+    {
+     "name": "Raina Telgemeier",
+     "tier": "niche"
+    },
+    {
+     "name": "Gustave Doré",
+     "tier": "niche"
+    },
+    {
+     "name": "Moebius",
+     "tier": "niche"
+    },
+    {
+     "name": "Frank Miller",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "J.K. Rowling",
+    "Stephen King",
+    "Ernest Hemingway"
+   ]
+  },
+  {
+   "prompt": "Name a Renaissance artist.",
+   "topic": "Art History",
+   "answers": [
+    {
+     "name": "Leonardo da Vinci",
+     "tier": "broad",
+     "aliases": [
+      "da Vinci"
+     ]
+    },
+    {
+     "name": "Michelangelo",
+     "tier": "broad"
+    },
+    {
+     "name": "Raphael",
+     "tier": "broad"
+    },
+    {
+     "name": "Donatello",
+     "tier": "broad"
+    },
+    {
+     "name": "Sandro Botticelli",
+     "tier": "medium",
+     "aliases": [
+      "Botticelli"
+     ]
+    },
+    {
+     "name": "Titian",
+     "tier": "medium"
+    },
+    {
+     "name": "Albrecht Dürer",
+     "tier": "medium",
+     "aliases": [
+      "Dürer"
+     ]
+    },
+    {
+     "name": "Jan van Eyck",
+     "tier": "medium",
+     "aliases": [
+      "van Eyck"
+     ]
+    },
+    {
+     "name": "Giotto",
+     "tier": "medium"
+    },
+    {
+     "name": "Masaccio",
+     "tier": "niche"
+    },
+    {
+     "name": "Fra Angelico",
+     "tier": "niche"
+    },
+    {
+     "name": "Piero della Francesca",
+     "tier": "niche"
+    },
+    {
+     "name": "Andrea Mantegna",
+     "tier": "niche",
+     "aliases": [
+      "Mantegna"
+     ]
+    },
+    {
+     "name": "Hans Holbein",
+     "tier": "niche",
+     "aliases": [
+      "Holbein"
+     ]
+    },
+    {
+     "name": "Pieter Bruegel",
+     "tier": "niche",
+     "aliases": [
+      "Bruegel"
+     ]
+    },
+    {
+     "name": "Hieronymus Bosch",
+     "tier": "niche",
+     "aliases": [
+      "Bosch"
+     ]
+    },
+    {
+     "name": "Filippo Brunelleschi",
+     "tier": "niche",
+     "aliases": [
+      "Brunelleschi"
+     ]
+    },
+    {
+     "name": "Lorenzo Ghiberti",
+     "tier": "niche",
+     "aliases": [
+      "Ghiberti"
+     ]
+    },
+    {
+     "name": "Giorgione",
+     "tier": "niche"
+    },
+    {
+     "name": "Tintoretto",
+     "tier": "niche"
+    },
+    {
+     "name": "Paolo Veronese",
+     "tier": "niche",
+     "aliases": [
+      "Veronese"
+     ]
+    },
+    {
+     "name": "Correggio",
+     "tier": "niche"
+    },
+    {
+     "name": "Perugino",
+     "tier": "niche"
+    },
+    {
+     "name": "Sofonisba Anguissola",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Claude Monet",
+    "Andy Warhol",
+    "Salvador Dalí"
+   ]
+  },
+  {
+   "prompt": "Name a modern or contemporary artist.",
+   "topic": "Art History",
+   "answers": [
+    {
+     "name": "Andy Warhol",
+     "tier": "broad",
+     "aliases": [
+      "Warhol"
+     ]
+    },
+    {
+     "name": "Frida Kahlo",
+     "tier": "broad",
+     "aliases": [
+      "Kahlo"
+     ]
+    },
+    {
+     "name": "Salvador Dalí",
+     "tier": "broad",
+     "aliases": [
+      "Dalí"
+     ]
+    },
+    {
+     "name": "Jackson Pollock",
+     "tier": "broad",
+     "aliases": [
+      "Pollock"
+     ]
+    },
+    {
+     "name": "Banksy",
+     "tier": "broad"
+    },
+    {
+     "name": "Georgia O'Keeffe",
+     "tier": "medium",
+     "aliases": [
+      "O'Keeffe"
+     ]
+    },
+    {
+     "name": "Roy Lichtenstein",
+     "tier": "medium",
+     "aliases": [
+      "Lichtenstein"
+     ]
+    },
+    {
+     "name": "Keith Haring",
+     "tier": "medium",
+     "aliases": [
+      "Haring"
+     ]
+    },
+    {
+     "name": "Jean-Michel Basquiat",
+     "tier": "medium",
+     "aliases": [
+      "Basquiat"
+     ]
+    },
+    {
+     "name": "Yayoi Kusama",
+     "tier": "medium",
+     "aliases": [
+      "Kusama"
+     ]
+    },
+    {
+     "name": "René Magritte",
+     "tier": "medium",
+     "aliases": [
+      "Magritte"
+     ]
+    },
+    {
+     "name": "Mark Rothko",
+     "tier": "niche",
+     "aliases": [
+      "Rothko"
+     ]
+    },
+    {
+     "name": "Piet Mondrian",
+     "tier": "niche",
+     "aliases": [
+      "Mondrian"
+     ]
+    },
+    {
+     "name": "Wassily Kandinsky",
+     "tier": "niche",
+     "aliases": [
+      "Kandinsky"
+     ]
+    },
+    {
+     "name": "Joan Miró",
+     "tier": "niche",
+     "aliases": [
+      "Miró"
+     ]
+    },
+    {
+     "name": "Jacob Lawrence",
+     "tier": "niche"
+    },
+    {
+     "name": "Romare Bearden",
+     "tier": "niche"
+    },
+    {
+     "name": "Kehinde Wiley",
+     "tier": "niche"
+    },
+    {
+     "name": "Kerry James Marshall",
+     "tier": "niche"
+    },
+    {
+     "name": "David Hockney",
+     "tier": "niche",
+     "aliases": [
+      "Hockney"
+     ]
+    },
+    {
+     "name": "Jeff Koons",
+     "tier": "niche",
+     "aliases": [
+      "Koons"
+     ]
+    },
+    {
+     "name": "Ai Weiwei",
+     "tier": "niche"
+    },
+    {
+     "name": "Takashi Murakami",
+     "tier": "niche",
+     "aliases": [
+      "Murakami"
+     ]
+    },
+    {
+     "name": "Faith Ringgold",
+     "tier": "niche"
+    },
+    {
+     "name": "Cindy Sherman",
+     "tier": "niche"
+    },
+    {
+     "name": "Shepard Fairey",
+     "tier": "niche"
+    },
+    {
+     "name": "Chuck Close",
+     "tier": "niche"
+    },
+    {
+     "name": "Edward Hopper",
+     "tier": "niche",
+     "aliases": [
+      "Hopper"
+     ]
+    }
+   ],
+   "decoys": [
+    "Leonardo da Vinci",
+    "Rembrandt",
+    "Michelangelo"
+   ]
+  },
+  {
+   "prompt": "Name an Impressionist or Post-Impressionist artist.",
+   "topic": "Art History",
+   "answers": [
+    {
+     "name": "Claude Monet",
+     "tier": "broad",
+     "aliases": [
+      "Monet"
+     ]
+    },
+    {
+     "name": "Vincent van Gogh",
+     "tier": "broad",
+     "aliases": [
+      "van Gogh"
+     ]
+    },
+    {
+     "name": "Edgar Degas",
+     "tier": "broad",
+     "aliases": [
+      "Degas"
+     ]
+    },
+    {
+     "name": "Pierre-Auguste Renoir",
+     "tier": "broad",
+     "aliases": [
+      "Renoir"
+     ]
+    },
+    {
+     "name": "Paul Cézanne",
+     "tier": "medium",
+     "aliases": [
+      "Cézanne"
+     ]
+    },
+    {
+     "name": "Georges Seurat",
+     "tier": "medium",
+     "aliases": [
+      "Seurat"
+     ]
+    },
+    {
+     "name": "Paul Gauguin",
+     "tier": "medium",
+     "aliases": [
+      "Gauguin"
+     ]
+    },
+    {
+     "name": "Édouard Manet",
+     "tier": "medium",
+     "aliases": [
+      "Manet"
+     ]
+    },
+    {
+     "name": "Mary Cassatt",
+     "tier": "medium",
+     "aliases": [
+      "Cassatt"
+     ]
+    },
+    {
+     "name": "Camille Pissarro",
+     "tier": "medium",
+     "aliases": [
+      "Pissarro"
+     ]
+    },
+    {
+     "name": "Berthe Morisot",
+     "tier": "niche",
+     "aliases": [
+      "Morisot"
+     ]
+    },
+    {
+     "name": "Alfred Sisley",
+     "tier": "niche",
+     "aliases": [
+      "Sisley"
+     ]
+    },
+    {
+     "name": "Henri de Toulouse-Lautrec",
+     "tier": "niche",
+     "aliases": [
+      "Toulouse-Lautrec"
+     ]
+    },
+    {
+     "name": "Gustave Caillebotte",
+     "tier": "niche",
+     "aliases": [
+      "Caillebotte"
+     ]
+    },
+    {
+     "name": "Paul Signac",
+     "tier": "niche",
+     "aliases": [
+      "Signac"
+     ]
+    },
+    {
+     "name": "Henri Rousseau",
+     "tier": "niche",
+     "aliases": [
+      "Rousseau"
+     ]
+    },
+    {
+     "name": "Frédéric Bazille",
+     "tier": "niche",
+     "aliases": [
+      "Bazille"
+     ]
+    },
+    {
+     "name": "Childe Hassam",
+     "tier": "niche"
+    },
+    {
+     "name": "Pierre Bonnard",
+     "tier": "niche",
+     "aliases": [
+      "Bonnard"
+     ]
+    },
+    {
+     "name": "Édouard Vuillard",
+     "tier": "niche",
+     "aliases": [
+      "Vuillard"
+     ]
+    },
+    {
+     "name": "Armand Guillaumin",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Andy Warhol",
+    "Michelangelo",
+    "Jackson Pollock"
+   ]
+  },
+  {
+   "prompt": "Name something an artist might use as a drawing reference.",
+   "topic": "Practice",
+   "answers": [
+    {
+     "name": "Photograph",
+     "tier": "broad"
+    },
+    {
+     "name": "Model",
+     "tier": "broad"
+    },
+    {
+     "name": "Mirror",
+     "tier": "broad"
+    },
+    {
+     "name": "Still life setup",
+     "tier": "broad"
+    },
+    {
+     "name": "Real life",
+     "tier": "broad"
+    },
+    {
+     "name": "Live model",
+     "tier": "medium"
+    },
+    {
+     "name": "Plaster cast",
+     "tier": "medium"
+    },
+    {
+     "name": "Skeleton",
+     "tier": "medium"
+    },
+    {
+     "name": "Mannequin",
+     "tier": "medium"
+    },
+    {
+     "name": "Nature",
+     "tier": "medium"
+    },
+    {
+     "name": "Pose reference website",
+     "tier": "medium"
+    },
+    {
+     "name": "Anatomy book",
+     "tier": "niche"
+    },
+    {
+     "name": "Master drawings",
+     "tier": "niche"
+    },
+    {
+     "name": "3D modeling software",
+     "tier": "niche"
+    },
+    {
+     "name": "Gesture timer",
+     "tier": "niche"
+    },
+    {
+     "name": "Video frames",
+     "tier": "niche"
+    },
+    {
+     "name": "Museum visit",
+     "tier": "niche"
+    },
+    {
+     "name": "Zoo animals",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-portrait mirror",
+     "tier": "niche"
+    },
+    {
+     "name": "Thumbnails",
+     "tier": "niche"
+    },
+    {
+     "name": "Color swatches",
+     "tier": "niche"
+    },
+    {
+     "name": "Value finder",
+     "tier": "niche"
+    },
+    {
+     "name": "Viewfinder",
+     "tier": "niche"
+    },
+    {
+     "name": "Proportional divider",
+     "tier": "niche"
+    },
+    {
+     "name": "Camera lucida",
+     "tier": "niche"
+    },
+    {
+     "name": "Camera obscura",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Calculator",
+    "Thermometer",
+    "Barometer"
+   ]
+  },
+  {
+   "prompt": "Name a way to fix a mistake or clean up a drawing.",
+   "topic": "Tools and Materials",
+   "answers": [
+    {
+     "name": "Eraser",
+     "tier": "broad"
+    },
+    {
+     "name": "Kneaded eraser",
+     "tier": "broad"
+    },
+    {
+     "name": "Erase",
+     "tier": "broad"
+    },
+    {
+     "name": "Redraw",
+     "tier": "broad"
+    },
+    {
+     "name": "White out",
+     "tier": "broad"
+    },
+    {
+     "name": "Electric eraser",
+     "tier": "medium"
+    },
+    {
+     "name": "Erasing shield",
+     "tier": "medium"
+    },
+    {
+     "name": "Lifting with tape",
+     "tier": "medium"
+    },
+    {
+     "name": "Covering with gouache",
+     "tier": "medium"
+    },
+    {
+     "name": "Starting over",
+     "tier": "medium"
+    },
+    {
+     "name": "Light layers",
+     "tier": "medium"
+    },
+    {
+     "name": "Vinyl eraser",
+     "tier": "niche"
+    },
+    {
+     "name": "Gum eraser",
+     "tier": "niche"
+    },
+    {
+     "name": "Pencil eraser",
+     "tier": "niche"
+    },
+    {
+     "name": "Correction tape",
+     "tier": "niche"
+    },
+    {
+     "name": "Digital undo",
+     "tier": "niche"
+    },
+    {
+     "name": "Scraping with a blade",
+     "tier": "niche"
+    },
+    {
+     "name": "Bread crumbs",
+     "tier": "niche"
+    },
+    {
+     "name": "Fixative layer",
+     "tier": "niche"
+    },
+    {
+     "name": "Masking",
+     "tier": "niche"
+    },
+    {
+     "name": "Tracing onto new paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Integrating the mistake",
+     "tier": "niche"
+    },
+    {
+     "name": "Lightbox transfer",
+     "tier": "niche"
+    },
+    {
+     "name": "Brush away crumbs",
+     "tier": "niche"
+    },
+    {
+     "name": "Feather duster",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hammer",
+    "Soldering iron",
+    "Bleach"
+   ]
+  },
+  {
+   "prompt": "Name a famous art museum.",
+   "topic": "Art History",
+   "answers": [
+    {
+     "name": "Louvre",
+     "tier": "broad"
+    },
+    {
+     "name": "Metropolitan Museum of Art",
+     "tier": "broad",
+     "aliases": [
+      "the Met"
+     ]
+    },
+    {
+     "name": "Museum of Modern Art",
+     "tier": "broad",
+     "aliases": [
+      "MoMA"
+     ]
+    },
+    {
+     "name": "Uffizi",
+     "tier": "broad"
+    },
+    {
+     "name": "Prado",
+     "tier": "medium"
+    },
+    {
+     "name": "Rijksmuseum",
+     "tier": "medium"
+    },
+    {
+     "name": "Tate Modern",
+     "tier": "medium"
+    },
+    {
+     "name": "British Museum",
+     "tier": "medium"
+    },
+    {
+     "name": "National Gallery",
+     "tier": "medium"
+    },
+    {
+     "name": "Art Institute of Chicago",
+     "tier": "medium"
+    },
+    {
+     "name": "Guggenheim",
+     "tier": "medium"
+    },
+    {
+     "name": "Musée d'Orsay",
+     "tier": "niche"
+    },
+    {
+     "name": "Hermitage",
+     "tier": "niche"
+    },
+    {
+     "name": "Van Gogh Museum",
+     "tier": "niche"
+    },
+    {
+     "name": "Vatican Museums",
+     "tier": "niche"
+    },
+    {
+     "name": "Getty Center",
+     "tier": "niche"
+    },
+    {
+     "name": "Whitney Museum",
+     "tier": "niche"
+    },
+    {
+     "name": "Smithsonian American Art Museum",
+     "tier": "niche"
+    },
+    {
+     "name": "National Gallery of Art",
+     "tier": "niche"
+    },
+    {
+     "name": "Centre Pompidou",
+     "tier": "niche"
+    },
+    {
+     "name": "Albertina",
+     "tier": "niche"
+    },
+    {
+     "name": "Philadelphia Museum of Art",
+     "tier": "niche"
+    },
+    {
+     "name": "Los Angeles County Museum of Art",
+     "tier": "niche",
+     "aliases": [
+      "LACMA"
+     ]
+    },
+    {
+     "name": "Frida Kahlo Museum",
+     "tier": "niche"
+    },
+    {
+     "name": "Broad Museum",
+     "tier": "niche"
+    },
+    {
+     "name": "Belvedere",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Smithsonian Air and Space",
+    "Natural History Museum",
+    "Science Museum"
+   ]
+  },
+  {
+   "prompt": "Name a type of brush or brush stroke.",
+   "topic": "Tools and Materials",
+   "answers": [
+    {
+     "name": "Round brush",
+     "tier": "broad"
+    },
+    {
+     "name": "Flat brush",
+     "tier": "broad"
+    },
+    {
+     "name": "Fan brush",
+     "tier": "broad"
+    },
+    {
+     "name": "Detail brush",
+     "tier": "broad"
+    },
+    {
+     "name": "Stroke",
+     "tier": "broad"
+    },
+    {
+     "name": "Filbert brush",
+     "tier": "medium"
+    },
+    {
+     "name": "Angle brush",
+     "tier": "medium"
+    },
+    {
+     "name": "Liner brush",
+     "tier": "medium"
+    },
+    {
+     "name": "Mop brush",
+     "tier": "medium"
+    },
+    {
+     "name": "Dry brush",
+     "tier": "medium"
+    },
+    {
+     "name": "Wash",
+     "tier": "medium"
+    },
+    {
+     "name": "Rigger brush",
+     "tier": "niche"
+    },
+    {
+     "name": "Sumi brush",
+     "tier": "niche"
+    },
+    {
+     "name": "Script liner",
+     "tier": "niche"
+    },
+    {
+     "name": "Dagger brush",
+     "tier": "niche"
+    },
+    {
+     "name": "Bright brush",
+     "tier": "niche"
+    },
+    {
+     "name": "Stippling brush",
+     "tier": "niche"
+    },
+    {
+     "name": "Sable brush",
+     "tier": "niche"
+    },
+    {
+     "name": "Synthetic brush",
+     "tier": "niche"
+    },
+    {
+     "name": "Hog bristle",
+     "tier": "niche"
+    },
+    {
+     "name": "Impasto stroke",
+     "tier": "niche"
+    },
+    {
+     "name": "Glazing",
+     "tier": "niche"
+    },
+    {
+     "name": "Scumble stroke",
+     "tier": "niche"
+    },
+    {
+     "name": "Splatter",
+     "tier": "niche"
+    },
+    {
+     "name": "Sgraffito stroke",
+     "tier": "niche"
+    },
+    {
+     "name": "Calligraphic stroke",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Paint roller",
+    "Toothbrush",
+    "Hairbrush"
+   ]
+  },
+  {
+   "prompt": "Name a term about proportion and measurement in drawing.",
+   "topic": "Observation",
+   "answers": [
+    {
+     "name": "Proportion",
+     "tier": "broad"
+    },
+    {
+     "name": "Scale",
+     "tier": "broad"
+    },
+    {
+     "name": "Measuring",
+     "tier": "broad"
+    },
+    {
+     "name": "Sighting",
+     "tier": "broad"
+    },
+    {
+     "name": "Comparative measurement",
+     "tier": "medium"
+    },
+    {
+     "name": "Plumb line",
+     "tier": "medium"
+    },
+    {
+     "name": "Angle sighting",
+     "tier": "medium"
+    },
+    {
+     "name": "Grid method",
+     "tier": "medium"
+    },
+    {
+     "name": "Ratio",
+     "tier": "medium"
+    },
+    {
+     "name": "Unit of measure",
+     "tier": "medium"
+    },
+    {
+     "name": "Envelope",
+     "tier": "niche"
+    },
+    {
+     "name": "Negative shapes",
+     "tier": "niche"
+    },
+    {
+     "name": "Landmarks",
+     "tier": "niche"
+    },
+    {
+     "name": "Triangulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Sight-size method",
+     "tier": "niche"
+    },
+    {
+     "name": "Proportional dividers",
+     "tier": "niche"
+    },
+    {
+     "name": "Thumb measuring",
+     "tier": "niche"
+    },
+    {
+     "name": "Head units",
+     "tier": "niche"
+    },
+    {
+     "name": "Golden ratio",
+     "tier": "niche"
+    },
+    {
+     "name": "Fibonacci sequence",
+     "tier": "niche"
+    },
+    {
+     "name": "Foreshortening",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative size",
+     "tier": "niche"
+    },
+    {
+     "name": "Viewfinder",
+     "tier": "niche"
+    },
+    {
+     "name": "Squaring up",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Logarithm",
+    "Integral",
+    "Matrix"
+   ]
+  },
+  {
+   "prompt": "Name a non-Western art tradition known for drawing or line work.",
+   "topic": "Art History",
+   "answers": [
+    {
+     "name": "Japanese ink painting",
+     "tier": "broad",
+     "aliases": [
+      "sumi-e"
+     ]
+    },
+    {
+     "name": "Chinese calligraphy",
+     "tier": "broad"
+    },
+    {
+     "name": "Ukiyo-e",
+     "tier": "broad"
+    },
+    {
+     "name": "Manga",
+     "tier": "broad"
+    },
+    {
+     "name": "Mughal miniatures",
+     "tier": "medium"
+    },
+    {
+     "name": "Persian miniatures",
+     "tier": "medium"
+    },
+    {
+     "name": "Aboriginal dot painting",
+     "tier": "medium"
+    },
+    {
+     "name": "Islamic geometric patterns",
+     "tier": "medium"
+    },
+    {
+     "name": "Henna art",
+     "tier": "medium",
+     "aliases": [
+      "mehndi"
+     ]
+    },
+    {
+     "name": "Madhubani",
+     "tier": "niche"
+    },
+    {
+     "name": "Warli painting",
+     "tier": "niche"
+    },
+    {
+     "name": "Gond art",
+     "tier": "niche"
+    },
+    {
+     "name": "Kalighat painting",
+     "tier": "niche"
+    },
+    {
+     "name": "Thangka",
+     "tier": "niche"
+    },
+    {
+     "name": "Shan shui",
+     "tier": "niche"
+    },
+    {
+     "name": "Ink wash painting",
+     "tier": "niche"
+    },
+    {
+     "name": "Calligraphy in Arabic",
+     "tier": "niche"
+    },
+    {
+     "name": "Adinkra symbols",
+     "tier": "niche"
+    },
+    {
+     "name": "Mexican amate painting",
+     "tier": "niche"
+    },
+    {
+     "name": "Huichol yarn art",
+     "tier": "niche"
+    },
+    {
+     "name": "Inuit printmaking",
+     "tier": "niche"
+    },
+    {
+     "name": "Ndebele patterns",
+     "tier": "niche"
+    },
+    {
+     "name": "Tingatinga",
+     "tier": "niche"
+    },
+    {
+     "name": "Haida formline",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Impressionism",
+    "Cubism",
+    "Renaissance"
+   ]
+  },
+  {
+   "prompt": "Name a type of illustration or drawing career.",
+   "topic": "Careers",
+   "answers": [
+    {
+     "name": "Illustrator",
+     "tier": "broad"
+    },
+    {
+     "name": "Animator",
+     "tier": "broad"
+    },
+    {
+     "name": "Cartoonist",
+     "tier": "broad"
+    },
+    {
+     "name": "Graphic designer",
+     "tier": "broad"
+    },
+    {
+     "name": "Tattoo artist",
+     "tier": "broad"
+    },
+    {
+     "name": "Concept artist",
+     "tier": "medium"
+    },
+    {
+     "name": "Comic artist",
+     "tier": "medium"
+    },
+    {
+     "name": "Storyboard artist",
+     "tier": "medium"
+    },
+    {
+     "name": "Architect",
+     "tier": "medium"
+    },
+    {
+     "name": "Fashion designer",
+     "tier": "medium"
+    },
+    {
+     "name": "Courtroom sketch artist",
+     "tier": "medium"
+    },
+    {
+     "name": "Medical illustrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Scientific illustrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Technical illustrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Character designer",
+     "tier": "niche"
+    },
+    {
+     "name": "Children's book illustrator",
+     "tier": "niche"
+    },
+    {
+     "name": "Forensic artist",
+     "tier": "niche"
+    },
+    {
+     "name": "Muralist",
+     "tier": "niche"
+    },
+    {
+     "name": "Industrial designer",
+     "tier": "niche"
+    },
+    {
+     "name": "Art teacher",
+     "tier": "niche"
+    },
+    {
+     "name": "Art therapist",
+     "tier": "niche"
+    },
+    {
+     "name": "Art director",
+     "tier": "niche"
+    },
+    {
+     "name": "Caricaturist",
+     "tier": "niche"
+    },
+    {
+     "name": "Game artist",
+     "tier": "niche"
+    },
+    {
+     "name": "Drafter",
+     "tier": "niche"
+    },
+    {
+     "name": "Cartographer",
+     "tier": "niche"
+    },
+    {
+     "name": "Botanical illustrator",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Accountant",
+    "Pharmacist",
+    "Electrician"
+   ]
+  },
+  {
+   "prompt": "Name a word describing how a line or mark can look.",
+   "topic": "Elements and Principles",
+   "answers": [
+    {
+     "name": "Thick",
+     "tier": "broad"
+    },
+    {
+     "name": "Thin",
+     "tier": "broad"
+    },
+    {
+     "name": "Light",
+     "tier": "broad"
+    },
+    {
+     "name": "Dark",
+     "tier": "broad"
+    },
+    {
+     "name": "Curved",
+     "tier": "broad"
+    },
+    {
+     "name": "Straight",
+     "tier": "broad"
+    },
+    {
+     "name": "Bold",
+     "tier": "medium"
+    },
+    {
+     "name": "Loose",
+     "tier": "medium"
+    },
+    {
+     "name": "Sketchy",
+     "tier": "medium"
+    },
+    {
+     "name": "Smooth",
+     "tier": "medium"
+    },
+    {
+     "name": "Jagged",
+     "tier": "medium"
+    },
+    {
+     "name": "Wavy",
+     "tier": "medium"
+    },
+    {
+     "name": "Delicate",
+     "tier": "medium"
+    },
+    {
+     "name": "Expressive",
+     "tier": "niche"
+    },
+    {
+     "name": "Precise",
+     "tier": "niche"
+    },
+    {
+     "name": "Tentative",
+     "tier": "niche"
+    },
+    {
+     "name": "Confident",
+     "tier": "niche"
+    },
+    {
+     "name": "Scratchy",
+     "tier": "niche"
+    },
+    {
+     "name": "Fluid",
+     "tier": "niche"
+    },
+    {
+     "name": "Broken",
+     "tier": "niche"
+    },
+    {
+     "name": "Continuous",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhythmic",
+     "tier": "niche"
+    },
+    {
+     "name": "Calligraphic",
+     "tier": "niche"
+    },
+    {
+     "name": "Tapered",
+     "tier": "niche"
+    },
+    {
+     "name": "Feathered",
+     "tier": "niche"
+    },
+    {
+     "name": "Energetic",
+     "tier": "niche"
+    },
+    {
+     "name": "Hesitant",
+     "tier": "niche"
+    },
+    {
+     "name": "Rough",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Saturated",
+    "Complementary",
+    "Analogous"
+   ]
+  },
+  {
+   "prompt": "Name an art term from a foreign language.",
+   "topic": "Vocabulary",
+   "answers": [
+    {
+     "name": "Chiaroscuro",
+     "tier": "broad"
+    },
+    {
+     "name": "Sfumato",
+     "tier": "broad"
+    },
+    {
+     "name": "Plein air",
+     "tier": "broad"
+    },
+    {
+     "name": "Trompe-l'oeil",
+     "tier": "broad"
+    },
+    {
+     "name": "Pentimento",
+     "tier": "medium"
+    },
+    {
+     "name": "Impasto",
+     "tier": "medium"
+    },
+    {
+     "name": "Fresco",
+     "tier": "medium"
+    },
+    {
+     "name": "Contrapposto",
+     "tier": "medium"
+    },
+    {
+     "name": "Croquis",
+     "tier": "medium"
+    },
+    {
+     "name": "Tenebrism",
+     "tier": "medium"
+    },
+    {
+     "name": "Sgraffito",
+     "tier": "niche"
+    },
+    {
+     "name": "Grisaille",
+     "tier": "niche"
+    },
+    {
+     "name": "Notan",
+     "tier": "niche"
+    },
+    {
+     "name": "Pietà",
+     "tier": "niche"
+    },
+    {
+     "name": "Putto",
+     "tier": "niche"
+    },
+    {
+     "name": "Collage",
+     "tier": "niche"
+    },
+    {
+     "name": "Frottage",
+     "tier": "niche"
+    },
+    {
+     "name": "Papier-collé",
+     "tier": "niche"
+    },
+    {
+     "name": "Avant-garde",
+     "tier": "niche"
+    },
+    {
+     "name": "Oeuvre",
+     "tier": "niche"
+    },
+    {
+     "name": "Camaïeu",
+     "tier": "niche"
+    },
+    {
+     "name": "Sotto in su",
+     "tier": "niche"
+    },
+    {
+     "name": "Bozzetto",
+     "tier": "niche"
+    },
+    {
+     "name": "Cartoon",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Haiku",
+    "Allegro",
+    "Fortissimo"
+   ]
+  },
+  {
+   "prompt": "Name something that affects how a drawing looks on paper.",
+   "topic": "Tools and Materials",
+   "answers": [
+    {
+     "name": "Pressure",
+     "tier": "broad"
+    },
+    {
+     "name": "Paper texture",
+     "tier": "broad"
+    },
+    {
+     "name": "Pencil hardness",
+     "tier": "broad"
+    },
+    {
+     "name": "Lighting",
+     "tier": "broad"
+    },
+    {
+     "name": "Tooth",
+     "tier": "medium"
+    },
+    {
+     "name": "Paper weight",
+     "tier": "medium"
+    },
+    {
+     "name": "Grip",
+     "tier": "medium"
+    },
+    {
+     "name": "Angle of the pencil",
+     "tier": "medium"
+    },
+    {
+     "name": "Sharpness of the point",
+     "tier": "medium"
+    },
+    {
+     "name": "Smudging",
+     "tier": "medium"
+    },
+    {
+     "name": "Humidity",
+     "tier": "niche"
+    },
+    {
+     "name": "Paper color",
+     "tier": "niche"
+    },
+    {
+     "name": "Hand oils",
+     "tier": "niche"
+    },
+    {
+     "name": "Fixative",
+     "tier": "niche"
+    },
+    {
+     "name": "Erasing damage",
+     "tier": "niche"
+    },
+    {
+     "name": "Speed of stroke",
+     "tier": "niche"
+    },
+    {
+     "name": "Layering order",
+     "tier": "niche"
+    },
+    {
+     "name": "Surface sizing",
+     "tier": "niche"
+    },
+    {
+     "name": "Cold press vs hot press",
+     "tier": "niche"
+    },
+    {
+     "name": "Archival quality",
+     "tier": "niche"
+    },
+    {
+     "name": "Acid-free paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Mark direction",
+     "tier": "niche"
+    },
+    {
+     "name": "Lighting temperature",
+     "tier": "niche"
+    },
+    {
+     "name": "Ghost lines",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Wind speed",
+    "Sea level",
+    "Gravity constant"
+   ]
+  },
+  {
+   "prompt": "Name an art historical style of drawing from the ancient or medieval world.",
+   "topic": "Art History",
+   "answers": [
+    {
+     "name": "Cave paintings",
+     "tier": "broad"
+    },
+    {
+     "name": "Egyptian art",
+     "tier": "broad"
+    },
+    {
+     "name": "Greek vase painting",
+     "tier": "broad"
+    },
+    {
+     "name": "Illuminated manuscripts",
+     "tier": "broad"
+    },
+    {
+     "name": "Roman frescoes",
+     "tier": "medium"
+    },
+    {
+     "name": "Byzantine icons",
+     "tier": "medium"
+    },
+    {
+     "name": "Gothic art",
+     "tier": "medium"
+    },
+    {
+     "name": "Romanesque art",
+     "tier": "medium"
+    },
+    {
+     "name": "Hieroglyphs",
+     "tier": "medium"
+    },
+    {
+     "name": "Lascaux cave paintings",
+     "tier": "medium"
+    },
+    {
+     "name": "Book of Kells",
+     "tier": "niche"
+    },
+    {
+     "name": "Black-figure pottery",
+     "tier": "niche"
+    },
+    {
+     "name": "Red-figure pottery",
+     "tier": "niche"
+    },
+    {
+     "name": "Bayeux Tapestry",
+     "tier": "niche"
+    },
+    {
+     "name": "Minoan frescoes",
+     "tier": "niche"
+    },
+    {
+     "name": "Mayan codices",
+     "tier": "niche"
+    },
+    {
+     "name": "Celtic knotwork",
+     "tier": "niche"
+    },
+    {
+     "name": "Chauvet Cave",
+     "tier": "niche"
+    },
+    {
+     "name": "Petroglyphs",
+     "tier": "niche"
+    },
+    {
+     "name": "Insular art",
+     "tier": "niche"
+    },
+    {
+     "name": "Carolingian art",
+     "tier": "niche"
+    },
+    {
+     "name": "Ottonian art",
+     "tier": "niche"
+    },
+    {
+     "name": "Mosaics",
+     "tier": "niche"
+    },
+    {
+     "name": "Stained glass",
+     "tier": "niche"
+    },
+    {
+     "name": "Marginalia",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pop Art",
+    "Cubism",
+    "Minimalism"
+   ]
+  },
+  {
+   "prompt": "Name a way to show movement or energy in a drawing.",
+   "topic": "Composition",
+   "answers": [
+    {
+     "name": "Gesture lines",
+     "tier": "broad"
+    },
+    {
+     "name": "Motion lines",
+     "tier": "broad",
+     "aliases": [
+      "speed lines"
+     ]
+    },
+    {
+     "name": "Blur",
+     "tier": "broad"
+    },
+    {
+     "name": "Diagonal lines",
+     "tier": "broad"
+    },
+    {
+     "name": "Action pose",
+     "tier": "broad"
+    },
+    {
+     "name": "Line of action",
+     "tier": "medium"
+    },
+    {
+     "name": "Repetition",
+     "tier": "medium"
+    },
+    {
+     "name": "Implied movement",
+     "tier": "medium"
+    },
+    {
+     "name": "Overlapping figures",
+     "tier": "medium"
+    },
+    {
+     "name": "Loose strokes",
+     "tier": "medium"
+    },
+    {
+     "name": "Dynamic composition",
+     "tier": "medium"
+    },
+    {
+     "name": "Multiple exposure effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Futurist lines",
+     "tier": "niche"
+    },
+    {
+     "name": "Rhythm",
+     "tier": "niche"
+    },
+    {
+     "name": "Directional lines",
+     "tier": "niche"
+    },
+    {
+     "name": "Contrapposto",
+     "tier": "niche"
+    },
+    {
+     "name": "Asymmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Foreshortening",
+     "tier": "niche"
+    },
+    {
+     "name": "Squash and stretch",
+     "tier": "niche"
+    },
+    {
+     "name": "Smudged edges",
+     "tier": "niche"
+    },
+    {
+     "name": "Sequential panels",
+     "tier": "niche"
+    },
+    {
+     "name": "Afterimages",
+     "tier": "niche"
+    },
+    {
+     "name": "Leading lines",
+     "tier": "niche"
+    },
+    {
+     "name": "Wind effects",
+     "tier": "niche"
+    },
+    {
+     "name": "Flowing hair or fabric",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Symmetry",
+    "Static pose",
+    "Grid"
+   ]
+  },
+  {
+   "prompt": "Name a cartooning or comics term.",
+   "topic": "Illustration",
+   "answers": [
+    {
+     "name": "Speech bubble",
+     "tier": "broad"
+    },
+    {
+     "name": "Panel",
+     "tier": "broad"
+    },
+    {
+     "name": "Caricature",
+     "tier": "broad"
+    },
+    {
+     "name": "Comic strip",
+     "tier": "broad"
+    },
+    {
+     "name": "Exaggeration",
+     "tier": "broad"
+    },
+    {
+     "name": "Thought bubble",
+     "tier": "medium"
+    },
+    {
+     "name": "Gutter",
+     "tier": "medium"
+    },
+    {
+     "name": "Inking",
+     "tier": "medium"
+    },
+    {
+     "name": "Sound effects",
+     "tier": "medium",
+     "aliases": [
+      "onomatopoeia"
+     ]
+    },
+    {
+     "name": "Splash page",
+     "tier": "medium"
+    },
+    {
+     "name": "Caption box",
+     "tier": "medium"
+    },
+    {
+     "name": "Thumbnails",
+     "tier": "niche"
+    },
+    {
+     "name": "Pencils",
+     "tier": "niche"
+    },
+    {
+     "name": "Lettering",
+     "tier": "niche"
+    },
+    {
+     "name": "Coloring",
+     "tier": "niche"
+    },
+    {
+     "name": "Crosshatching",
+     "tier": "niche"
+    },
+    {
+     "name": "Spot blacks",
+     "tier": "niche"
+    },
+    {
+     "name": "Speed lines",
+     "tier": "niche"
+    },
+    {
+     "name": "Emanata",
+     "tier": "niche"
+    },
+    {
+     "name": "Chibi",
+     "tier": "niche"
+    },
+    {
+     "name": "Graphic novel",
+     "tier": "niche"
+    },
+    {
+     "name": "Webcomic",
+     "tier": "niche"
+    },
+    {
+     "name": "Storyboard",
+     "tier": "niche"
+    },
+    {
+     "name": "Sequential art",
+     "tier": "niche"
+    },
+    {
+     "name": "Panel transition",
+     "tier": "niche"
+    },
+    {
+     "name": "Character sheet",
+     "tier": "niche"
+    },
+    {
+     "name": "Model sheet",
+     "tier": "niche"
+    },
+    {
+     "name": "Turnaround",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Stanza",
+    "Thesis",
+    "Footnote"
+   ]
+  },
+  {
+   "prompt": "Name an object often used in a beginner still life.",
+   "topic": "Subjects",
+   "answers": [
+    {
+     "name": "Fruit",
+     "tier": "broad"
+    },
+    {
+     "name": "Vase",
+     "tier": "broad"
+    },
+    {
+     "name": "Bottle",
+     "tier": "broad"
+    },
+    {
+     "name": "Apple",
+     "tier": "broad"
+    },
+    {
+     "name": "Flowers",
+     "tier": "broad"
+    },
+    {
+     "name": "Bowl",
+     "tier": "medium"
+    },
+    {
+     "name": "Cup",
+     "tier": "medium"
+    },
+    {
+     "name": "Pitcher",
+     "tier": "medium"
+    },
+    {
+     "name": "Drapery",
+     "tier": "medium",
+     "aliases": [
+      "fabric"
+     ]
+    },
+    {
+     "name": "Shoes",
+     "tier": "medium"
+    },
+    {
+     "name": "Candle",
+     "tier": "medium"
+    },
+    {
+     "name": "Book",
+     "tier": "medium"
+    },
+    {
+     "name": "Egg",
+     "tier": "medium"
+    },
+    {
+     "name": "Skull",
+     "tier": "niche"
+    },
+    {
+     "name": "Seashell",
+     "tier": "niche"
+    },
+    {
+     "name": "Teapot",
+     "tier": "niche"
+    },
+    {
+     "name": "Wine glass",
+     "tier": "niche"
+    },
+    {
+     "name": "Pinecone",
+     "tier": "niche"
+    },
+    {
+     "name": "Onion",
+     "tier": "niche"
+    },
+    {
+     "name": "Pepper",
+     "tier": "niche"
+    },
+    {
+     "name": "Lemon",
+     "tier": "niche"
+    },
+    {
+     "name": "Jar",
+     "tier": "niche"
+    },
+    {
+     "name": "Kettle",
+     "tier": "niche"
+    },
+    {
+     "name": "Crumpled paper",
+     "tier": "niche"
+    },
+    {
+     "name": "Mirror",
+     "tier": "niche"
+    },
+    {
+     "name": "Glass sphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Metal spoon",
+     "tier": "niche"
+    },
+    {
+     "name": "Feathers",
+     "tier": "niche"
+    },
+    {
+     "name": "Clock",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Volcano",
+    "Thunderstorm",
+    "Galaxy"
+   ]
+  },
+  {
+   "prompt": "Name a quality that makes a drawing look realistic.",
+   "topic": "Observation",
+   "answers": [
+    {
+     "name": "Shading",
+     "tier": "broad"
+    },
+    {
+     "name": "Proportion",
+     "tier": "broad"
+    },
+    {
+     "name": "Detail",
+     "tier": "broad"
+    },
+    {
+     "name": "Perspective",
+     "tier": "broad"
+    },
+    {
+     "name": "Texture",
+     "tier": "broad"
+    },
+    {
+     "name": "Accurate values",
+     "tier": "medium"
+    },
+    {
+     "name": "Light source",
+     "tier": "medium"
+    },
+    {
+     "name": "Cast shadows",
+     "tier": "medium"
+    },
+    {
+     "name": "Highlights",
+     "tier": "medium"
+    },
+    {
+     "name": "Edges",
+     "tier": "medium"
+    },
+    {
+     "name": "Foreshortening",
+     "tier": "medium"
+    },
+    {
+     "name": "Reflected light",
+     "tier": "niche"
+    },
+    {
+     "name": "Lost and found edges",
+     "tier": "niche"
+    },
+    {
+     "name": "Hard and soft edges",
+     "tier": "niche"
+    },
+    {
+     "name": "Atmospheric perspective",
+     "tier": "niche"
+    },
+    {
+     "name": "Value range",
+     "tier": "niche"
+    },
+    {
+     "name": "Surface texture",
+     "tier": "niche"
+    },
+    {
+     "name": "Accurate anatomy",
+     "tier": "niche"
+    },
+    {
+     "name": "Ellipses",
+     "tier": "niche"
+    },
+    {
+     "name": "Gradation",
+     "tier": "niche"
+    },
+    {
+     "name": "Contrast",
+     "tier": "niche"
+    },
+    {
+     "name": "Local value",
+     "tier": "niche"
+    },
+    {
+     "name": "Occlusion shadows",
+     "tier": "niche"
+    },
+    {
+     "name": "Planes",
+     "tier": "niche"
+    },
+    {
+     "name": "Form shadow",
+     "tier": "niche"
+    },
+    {
+     "name": "Observation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Flat outline",
+    "Stick figures",
+    "Random colors"
+   ]
+  }
+ ],
+ "decoys": [
+  "Photosynthesis",
+  "Derivative",
+  "Federalism",
+  "Mitochondria",
+  "Velocity",
+  "Supply and demand",
+  "Sonnet",
+  "Isotope",
+  "Gerrymandering",
+  "Covalent bond"
+ ]
+}

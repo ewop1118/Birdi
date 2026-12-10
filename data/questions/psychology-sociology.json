@@ -1,0 +1,5818 @@
+{
+ "id": "psychology-sociology",
+ "questions": [
+  {
+   "prompt": "Name a major perspective or school of thought in psychology.",
+   "topic": "History and Approaches",
+   "answers": [
+    {
+     "name": "Behaviorism",
+     "tier": "broad"
+    },
+    {
+     "name": "Psychoanalysis",
+     "tier": "broad",
+     "aliases": [
+      "psychodynamic"
+     ]
+    },
+    {
+     "name": "Cognitive psychology",
+     "tier": "broad",
+     "aliases": [
+      "cognitive"
+     ]
+    },
+    {
+     "name": "Humanistic psychology",
+     "tier": "broad",
+     "aliases": [
+      "humanistic"
+     ]
+    },
+    {
+     "name": "Biological perspective",
+     "tier": "medium",
+     "aliases": [
+      "biopsychology"
+     ]
+    },
+    {
+     "name": "Evolutionary psychology",
+     "tier": "medium"
+    },
+    {
+     "name": "Sociocultural perspective",
+     "tier": "medium"
+    },
+    {
+     "name": "Structuralism",
+     "tier": "medium"
+    },
+    {
+     "name": "Functionalism",
+     "tier": "medium"
+    },
+    {
+     "name": "Gestalt psychology",
+     "tier": "medium"
+    },
+    {
+     "name": "Biopsychosocial approach",
+     "tier": "niche"
+    },
+    {
+     "name": "Positive psychology",
+     "tier": "niche"
+    },
+    {
+     "name": "Neuroscience perspective",
+     "tier": "niche"
+    },
+    {
+     "name": "Eclectic approach",
+     "tier": "niche"
+    },
+    {
+     "name": "Introspection",
+     "tier": "niche"
+    },
+    {
+     "name": "Cognitive neuroscience",
+     "tier": "niche"
+    },
+    {
+     "name": "Behavioral genetics",
+     "tier": "niche"
+    },
+    {
+     "name": "Social learning theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Constructivism",
+     "tier": "niche"
+    },
+    {
+     "name": "Existential psychology",
+     "tier": "niche"
+    },
+    {
+     "name": "Psychology of religion",
+     "tier": "niche"
+    },
+    {
+     "name": "Cross-cultural psychology",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Feudalism",
+    "Mercantilism",
+    "Federalism"
+   ]
+  },
+  {
+   "prompt": "Name a famous psychologist.",
+   "topic": "History and Approaches",
+   "answers": [
+    {
+     "name": "Sigmund Freud",
+     "tier": "broad",
+     "aliases": [
+      "Freud"
+     ]
+    },
+    {
+     "name": "B.F. Skinner",
+     "tier": "broad",
+     "aliases": [
+      "Skinner"
+     ]
+    },
+    {
+     "name": "Ivan Pavlov",
+     "tier": "broad",
+     "aliases": [
+      "Pavlov"
+     ]
+    },
+    {
+     "name": "Jean Piaget",
+     "tier": "broad",
+     "aliases": [
+      "Piaget"
+     ]
+    },
+    {
+     "name": "Carl Rogers",
+     "tier": "medium",
+     "aliases": [
+      "Rogers"
+     ]
+    },
+    {
+     "name": "Abraham Maslow",
+     "tier": "medium",
+     "aliases": [
+      "Maslow"
+     ]
+    },
+    {
+     "name": "Albert Bandura",
+     "tier": "medium",
+     "aliases": [
+      "Bandura"
+     ]
+    },
+    {
+     "name": "William James",
+     "tier": "medium"
+    },
+    {
+     "name": "Wilhelm Wundt",
+     "tier": "medium",
+     "aliases": [
+      "Wundt"
+     ]
+    },
+    {
+     "name": "John B. Watson",
+     "tier": "medium",
+     "aliases": [
+      "Watson"
+     ]
+    },
+    {
+     "name": "Erik Erikson",
+     "tier": "medium",
+     "aliases": [
+      "Erikson"
+     ]
+    },
+    {
+     "name": "Mary Ainsworth",
+     "tier": "niche",
+     "aliases": [
+      "Ainsworth"
+     ]
+    },
+    {
+     "name": "Harry Harlow",
+     "tier": "niche",
+     "aliases": [
+      "Harlow"
+     ]
+    },
+    {
+     "name": "Stanley Milgram",
+     "tier": "niche",
+     "aliases": [
+      "Milgram"
+     ]
+    },
+    {
+     "name": "Philip Zimbardo",
+     "tier": "niche",
+     "aliases": [
+      "Zimbardo"
+     ]
+    },
+    {
+     "name": "Solomon Asch",
+     "tier": "niche",
+     "aliases": [
+      "Asch"
+     ]
+    },
+    {
+     "name": "Lev Vygotsky",
+     "tier": "niche",
+     "aliases": [
+      "Vygotsky"
+     ]
+    },
+    {
+     "name": "Elizabeth Loftus",
+     "tier": "niche",
+     "aliases": [
+      "Loftus"
+     ]
+    },
+    {
+     "name": "Carl Jung",
+     "tier": "niche",
+     "aliases": [
+      "Jung"
+     ]
+    },
+    {
+     "name": "Alfred Adler",
+     "tier": "niche",
+     "aliases": [
+      "Adler"
+     ]
+    },
+    {
+     "name": "Karen Horney",
+     "tier": "niche",
+     "aliases": [
+      "Horney"
+     ]
+    },
+    {
+     "name": "Mary Whiton Calkins",
+     "tier": "niche",
+     "aliases": [
+      "Calkins"
+     ]
+    },
+    {
+     "name": "Margaret Floy Washburn",
+     "tier": "niche"
+    },
+    {
+     "name": "Leon Festinger",
+     "tier": "niche",
+     "aliases": [
+      "Festinger"
+     ]
+    },
+    {
+     "name": "Daniel Kahneman",
+     "tier": "niche",
+     "aliases": [
+      "Kahneman"
+     ]
+    },
+    {
+     "name": "Noam Chomsky",
+     "tier": "niche",
+     "aliases": [
+      "Chomsky"
+     ]
+    },
+    {
+     "name": "Lawrence Kohlberg",
+     "tier": "niche",
+     "aliases": [
+      "Kohlberg"
+     ]
+    },
+    {
+     "name": "Hermann Ebbinghaus",
+     "tier": "niche",
+     "aliases": [
+      "Ebbinghaus"
+     ]
+    }
+   ],
+   "decoys": [
+    "Isaac Newton",
+    "Charles Darwin",
+    "Karl Marx"
+   ]
+  },
+  {
+   "prompt": "Name a research method used in psychology.",
+   "topic": "Research Methods",
+   "answers": [
+    {
+     "name": "Experiment",
+     "tier": "broad"
+    },
+    {
+     "name": "Survey",
+     "tier": "broad"
+    },
+    {
+     "name": "Case study",
+     "tier": "broad"
+    },
+    {
+     "name": "Observation",
+     "tier": "broad"
+    },
+    {
+     "name": "Naturalistic observation",
+     "tier": "medium"
+    },
+    {
+     "name": "Correlational study",
+     "tier": "medium"
+    },
+    {
+     "name": "Longitudinal study",
+     "tier": "medium"
+    },
+    {
+     "name": "Cross-sectional study",
+     "tier": "medium"
+    },
+    {
+     "name": "Meta-analysis",
+     "tier": "medium"
+    },
+    {
+     "name": "Interview",
+     "tier": "medium"
+    },
+    {
+     "name": "Double-blind procedure",
+     "tier": "niche"
+    },
+    {
+     "name": "Random assignment",
+     "tier": "niche"
+    },
+    {
+     "name": "Random sampling",
+     "tier": "niche"
+    },
+    {
+     "name": "Placebo",
+     "tier": "niche"
+    },
+    {
+     "name": "Operational definition",
+     "tier": "niche"
+    },
+    {
+     "name": "Quasi-experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Twin study",
+     "tier": "niche"
+    },
+    {
+     "name": "Adoption study",
+     "tier": "niche"
+    },
+    {
+     "name": "Cohort-sequential study",
+     "tier": "niche"
+    },
+    {
+     "name": "Laboratory observation",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-report",
+     "tier": "niche"
+    },
+    {
+     "name": "Focus group",
+     "tier": "niche"
+    },
+    {
+     "name": "Replication",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethnography",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Seismograph",
+    "Titration",
+    "Chromatography"
+   ]
+  },
+  {
+   "prompt": "Name a part of an experiment or a research term.",
+   "topic": "Research Methods",
+   "answers": [
+    {
+     "name": "Hypothesis",
+     "tier": "broad"
+    },
+    {
+     "name": "Independent variable",
+     "tier": "broad"
+    },
+    {
+     "name": "Dependent variable",
+     "tier": "broad"
+    },
+    {
+     "name": "Control group",
+     "tier": "broad"
+    },
+    {
+     "name": "Experimental group",
+     "tier": "broad"
+    },
+    {
+     "name": "Confounding variable",
+     "tier": "medium"
+    },
+    {
+     "name": "Placebo effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Sample",
+     "tier": "medium"
+    },
+    {
+     "name": "Population",
+     "tier": "medium"
+    },
+    {
+     "name": "Random assignment",
+     "tier": "medium"
+    },
+    {
+     "name": "Operational definition",
+     "tier": "medium"
+    },
+    {
+     "name": "Experimenter bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Demand characteristics",
+     "tier": "niche"
+    },
+    {
+     "name": "Hawthorne effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Social desirability bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Statistical significance",
+     "tier": "niche"
+    },
+    {
+     "name": "Effect size",
+     "tier": "niche"
+    },
+    {
+     "name": "Validity",
+     "tier": "niche"
+    },
+    {
+     "name": "Reliability",
+     "tier": "niche"
+    },
+    {
+     "name": "Informed consent",
+     "tier": "niche"
+    },
+    {
+     "name": "Debriefing",
+     "tier": "niche"
+    },
+    {
+     "name": "IRB",
+     "tier": "niche"
+    },
+    {
+     "name": "Confirmation bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Hindsight bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Single-blind",
+     "tier": "niche"
+    },
+    {
+     "name": "Double-blind",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Titration",
+    "Catalyst",
+    "Isotope"
+   ]
+  },
+  {
+   "prompt": "Name a part of the brain.",
+   "topic": "Biological Bases",
+   "answers": [
+    {
+     "name": "Cerebrum",
+     "tier": "broad"
+    },
+    {
+     "name": "Cerebellum",
+     "tier": "broad"
+    },
+    {
+     "name": "Brainstem",
+     "tier": "broad",
+     "aliases": [
+      "brain stem"
+     ]
+    },
+    {
+     "name": "Frontal lobe",
+     "tier": "broad"
+    },
+    {
+     "name": "Hippocampus",
+     "tier": "broad"
+    },
+    {
+     "name": "Amygdala",
+     "tier": "medium"
+    },
+    {
+     "name": "Hypothalamus",
+     "tier": "medium"
+    },
+    {
+     "name": "Thalamus",
+     "tier": "medium"
+    },
+    {
+     "name": "Medulla",
+     "tier": "medium"
+    },
+    {
+     "name": "Occipital lobe",
+     "tier": "medium"
+    },
+    {
+     "name": "Temporal lobe",
+     "tier": "medium"
+    },
+    {
+     "name": "Parietal lobe",
+     "tier": "medium"
+    },
+    {
+     "name": "Corpus callosum",
+     "tier": "medium"
+    },
+    {
+     "name": "Pons",
+     "tier": "niche"
+    },
+    {
+     "name": "Reticular formation",
+     "tier": "niche"
+    },
+    {
+     "name": "Prefrontal cortex",
+     "tier": "niche"
+    },
+    {
+     "name": "Motor cortex",
+     "tier": "niche"
+    },
+    {
+     "name": "Somatosensory cortex",
+     "tier": "niche"
+    },
+    {
+     "name": "Broca's area",
+     "tier": "niche"
+    },
+    {
+     "name": "Wernicke's area",
+     "tier": "niche"
+    },
+    {
+     "name": "Limbic system",
+     "tier": "niche"
+    },
+    {
+     "name": "Basal ganglia",
+     "tier": "niche"
+    },
+    {
+     "name": "Pituitary gland",
+     "tier": "niche"
+    },
+    {
+     "name": "Pineal gland",
+     "tier": "niche"
+    },
+    {
+     "name": "Cingulate cortex",
+     "tier": "niche"
+    },
+    {
+     "name": "Nucleus accumbens",
+     "tier": "niche"
+    },
+    {
+     "name": "Insula",
+     "tier": "niche"
+    },
+    {
+     "name": "Association areas",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Mitochondria",
+    "Alveoli",
+    "Aorta"
+   ]
+  },
+  {
+   "prompt": "Name a neurotransmitter or hormone studied in psychology.",
+   "topic": "Biological Bases",
+   "answers": [
+    {
+     "name": "Dopamine",
+     "tier": "broad"
+    },
+    {
+     "name": "Serotonin",
+     "tier": "broad"
+    },
+    {
+     "name": "Adrenaline",
+     "tier": "broad",
+     "aliases": [
+      "epinephrine"
+     ]
+    },
+    {
+     "name": "Endorphins",
+     "tier": "broad"
+    },
+    {
+     "name": "Acetylcholine",
+     "tier": "medium"
+    },
+    {
+     "name": "GABA",
+     "tier": "medium"
+    },
+    {
+     "name": "Glutamate",
+     "tier": "medium"
+    },
+    {
+     "name": "Norepinephrine",
+     "tier": "medium"
+    },
+    {
+     "name": "Oxytocin",
+     "tier": "medium"
+    },
+    {
+     "name": "Cortisol",
+     "tier": "medium"
+    },
+    {
+     "name": "Melatonin",
+     "tier": "medium"
+    },
+    {
+     "name": "Substance P",
+     "tier": "niche"
+    },
+    {
+     "name": "Ghrelin",
+     "tier": "niche"
+    },
+    {
+     "name": "Leptin",
+     "tier": "niche"
+    },
+    {
+     "name": "Testosterone",
+     "tier": "niche"
+    },
+    {
+     "name": "Estrogen",
+     "tier": "niche"
+    },
+    {
+     "name": "Vasopressin",
+     "tier": "niche"
+    },
+    {
+     "name": "Orexin",
+     "tier": "niche"
+    },
+    {
+     "name": "Glycine",
+     "tier": "niche"
+    },
+    {
+     "name": "Histamine",
+     "tier": "niche"
+    },
+    {
+     "name": "Anandamide",
+     "tier": "niche"
+    },
+    {
+     "name": "Adenosine",
+     "tier": "niche"
+    },
+    {
+     "name": "Insulin",
+     "tier": "niche"
+    },
+    {
+     "name": "Thyroxine",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hemoglobin",
+    "Amylase",
+    "Chlorophyll"
+   ]
+  },
+  {
+   "prompt": "Name a part of a neuron or a step in neural communication.",
+   "topic": "Biological Bases",
+   "answers": [
+    {
+     "name": "Neuron",
+     "tier": "broad"
+    },
+    {
+     "name": "Dendrite",
+     "tier": "broad",
+     "aliases": [
+      "dendrites"
+     ]
+    },
+    {
+     "name": "Axon",
+     "tier": "broad"
+    },
+    {
+     "name": "Synapse",
+     "tier": "broad"
+    },
+    {
+     "name": "Cell body",
+     "tier": "broad",
+     "aliases": [
+      "soma"
+     ]
+    },
+    {
+     "name": "Myelin sheath",
+     "tier": "medium",
+     "aliases": [
+      "myelin"
+     ]
+    },
+    {
+     "name": "Action potential",
+     "tier": "medium"
+    },
+    {
+     "name": "Neurotransmitter",
+     "tier": "medium"
+    },
+    {
+     "name": "Terminal buttons",
+     "tier": "medium",
+     "aliases": [
+      "axon terminals"
+     ]
+    },
+    {
+     "name": "Resting potential",
+     "tier": "medium"
+    },
+    {
+     "name": "Reuptake",
+     "tier": "medium"
+    },
+    {
+     "name": "Threshold",
+     "tier": "niche"
+    },
+    {
+     "name": "All-or-none principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Refractory period",
+     "tier": "niche"
+    },
+    {
+     "name": "Depolarization",
+     "tier": "niche"
+    },
+    {
+     "name": "Synaptic cleft",
+     "tier": "niche"
+    },
+    {
+     "name": "Receptor sites",
+     "tier": "niche"
+    },
+    {
+     "name": "Agonist",
+     "tier": "niche"
+    },
+    {
+     "name": "Antagonist",
+     "tier": "niche"
+    },
+    {
+     "name": "Glial cells",
+     "tier": "niche"
+    },
+    {
+     "name": "Excitatory signal",
+     "tier": "niche"
+    },
+    {
+     "name": "Inhibitory signal",
+     "tier": "niche"
+    },
+    {
+     "name": "Nodes of Ranvier",
+     "tier": "niche"
+    },
+    {
+     "name": "Sensory neuron",
+     "tier": "niche"
+    },
+    {
+     "name": "Motor neuron",
+     "tier": "niche"
+    },
+    {
+     "name": "Interneuron",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Nephron",
+    "Alveolus",
+    "Chloroplast"
+   ]
+  },
+  {
+   "prompt": "Name a brain-imaging or brain-study technique.",
+   "topic": "Biological Bases",
+   "answers": [
+    {
+     "name": "MRI",
+     "tier": "broad"
+    },
+    {
+     "name": "fMRI",
+     "tier": "broad"
+    },
+    {
+     "name": "EEG",
+     "tier": "broad"
+    },
+    {
+     "name": "CT scan",
+     "tier": "broad",
+     "aliases": [
+      "CAT scan"
+     ]
+    },
+    {
+     "name": "PET scan",
+     "tier": "medium"
+    },
+    {
+     "name": "Lesioning",
+     "tier": "medium"
+    },
+    {
+     "name": "Case studies of brain damage",
+     "tier": "medium"
+    },
+    {
+     "name": "Autopsy",
+     "tier": "medium"
+    },
+    {
+     "name": "Brain stimulation",
+     "tier": "medium"
+    },
+    {
+     "name": "MEG",
+     "tier": "niche"
+    },
+    {
+     "name": "TMS",
+     "tier": "niche",
+     "aliases": [
+      "transcranial magnetic stimulation"
+     ]
+    },
+    {
+     "name": "Deep brain stimulation",
+     "tier": "niche"
+    },
+    {
+     "name": "DTI",
+     "tier": "niche"
+    },
+    {
+     "name": "Split-brain studies",
+     "tier": "niche"
+    },
+    {
+     "name": "Phineas Gage",
+     "tier": "niche"
+    },
+    {
+     "name": "Single-unit recording",
+     "tier": "niche"
+    },
+    {
+     "name": "Optogenetics",
+     "tier": "niche"
+    },
+    {
+     "name": "Electrical stimulation of the brain",
+     "tier": "niche"
+    },
+    {
+     "name": "Near-infrared spectroscopy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "X-ray crystallography",
+    "Seismograph",
+    "Spectrometer"
+   ]
+  },
+  {
+   "prompt": "Name a stage of sleep or a sleep disorder.",
+   "topic": "States of Consciousness",
+   "answers": [
+    {
+     "name": "REM sleep",
+     "tier": "broad",
+     "aliases": [
+      "REM"
+     ]
+    },
+    {
+     "name": "Insomnia",
+     "tier": "broad"
+    },
+    {
+     "name": "Sleep apnea",
+     "tier": "broad"
+    },
+    {
+     "name": "Narcolepsy",
+     "tier": "broad"
+    },
+    {
+     "name": "NREM sleep",
+     "tier": "medium"
+    },
+    {
+     "name": "Stage 1",
+     "tier": "medium"
+    },
+    {
+     "name": "Stage 2",
+     "tier": "medium"
+    },
+    {
+     "name": "Stage 3",
+     "tier": "medium",
+     "aliases": [
+      "deep sleep"
+     ]
+    },
+    {
+     "name": "Sleepwalking",
+     "tier": "medium",
+     "aliases": [
+      "somnambulism"
+     ]
+    },
+    {
+     "name": "Night terrors",
+     "tier": "medium"
+    },
+    {
+     "name": "Sleep spindles",
+     "tier": "niche"
+    },
+    {
+     "name": "K-complexes",
+     "tier": "niche"
+    },
+    {
+     "name": "Delta waves",
+     "tier": "niche"
+    },
+    {
+     "name": "Alpha waves",
+     "tier": "niche"
+    },
+    {
+     "name": "Beta waves",
+     "tier": "niche"
+    },
+    {
+     "name": "Theta waves",
+     "tier": "niche"
+    },
+    {
+     "name": "Hypnagogic sensations",
+     "tier": "niche"
+    },
+    {
+     "name": "REM rebound",
+     "tier": "niche"
+    },
+    {
+     "name": "Circadian rhythm",
+     "tier": "niche"
+    },
+    {
+     "name": "Suprachiasmatic nucleus",
+     "tier": "niche"
+    },
+    {
+     "name": "REM sleep behavior disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Sleep paralysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Restless legs syndrome",
+     "tier": "niche"
+    },
+    {
+     "name": "Activation-synthesis theory",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Hibernation",
+    "Meditation",
+    "Hypnosis"
+   ]
+  },
+  {
+   "prompt": "Name a type of psychoactive drug.",
+   "topic": "States of Consciousness",
+   "answers": [
+    {
+     "name": "Caffeine",
+     "tier": "broad"
+    },
+    {
+     "name": "Alcohol",
+     "tier": "broad"
+    },
+    {
+     "name": "Nicotine",
+     "tier": "broad"
+    },
+    {
+     "name": "Stimulant",
+     "tier": "broad"
+    },
+    {
+     "name": "Depressant",
+     "tier": "broad"
+    },
+    {
+     "name": "Hallucinogen",
+     "tier": "medium"
+    },
+    {
+     "name": "Opioid",
+     "tier": "medium",
+     "aliases": [
+      "opiates"
+     ]
+    },
+    {
+     "name": "Marijuana",
+     "tier": "medium"
+    },
+    {
+     "name": "Cocaine",
+     "tier": "medium"
+    },
+    {
+     "name": "Amphetamines",
+     "tier": "medium"
+    },
+    {
+     "name": "Ecstasy",
+     "tier": "medium",
+     "aliases": [
+      "MDMA"
+     ]
+    },
+    {
+     "name": "Barbiturates",
+     "tier": "niche"
+    },
+    {
+     "name": "Benzodiazepines",
+     "tier": "niche"
+    },
+    {
+     "name": "LSD",
+     "tier": "niche"
+    },
+    {
+     "name": "Psilocybin",
+     "tier": "niche"
+    },
+    {
+     "name": "Methamphetamine",
+     "tier": "niche"
+    },
+    {
+     "name": "Heroin",
+     "tier": "niche"
+    },
+    {
+     "name": "Morphine",
+     "tier": "niche"
+    },
+    {
+     "name": "Fentanyl",
+     "tier": "niche"
+    },
+    {
+     "name": "Tolerance",
+     "tier": "niche"
+    },
+    {
+     "name": "Withdrawal",
+     "tier": "niche"
+    },
+    {
+     "name": "Physical dependence",
+     "tier": "niche"
+    },
+    {
+     "name": "Psychological dependence",
+     "tier": "niche"
+    },
+    {
+     "name": "Agonist drug",
+     "tier": "niche"
+    },
+    {
+     "name": "Antagonist drug",
+     "tier": "niche"
+    },
+    {
+     "name": "Reuptake inhibitor",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Insulin",
+    "Vitamin C",
+    "Penicillin"
+   ]
+  },
+  {
+   "prompt": "Name a sense or a term from sensation and perception.",
+   "topic": "Sensation and Perception",
+   "answers": [
+    {
+     "name": "Vision",
+     "tier": "broad"
+    },
+    {
+     "name": "Hearing",
+     "tier": "broad"
+    },
+    {
+     "name": "Taste",
+     "tier": "broad"
+    },
+    {
+     "name": "Smell",
+     "tier": "broad"
+    },
+    {
+     "name": "Touch",
+     "tier": "broad"
+    },
+    {
+     "name": "Absolute threshold",
+     "tier": "medium"
+    },
+    {
+     "name": "Difference threshold",
+     "tier": "medium",
+     "aliases": [
+      "just noticeable difference"
+     ]
+    },
+    {
+     "name": "Sensory adaptation",
+     "tier": "medium"
+    },
+    {
+     "name": "Transduction",
+     "tier": "medium"
+    },
+    {
+     "name": "Kinesthesis",
+     "tier": "medium"
+    },
+    {
+     "name": "Vestibular sense",
+     "tier": "medium"
+    },
+    {
+     "name": "Weber's law",
+     "tier": "niche"
+    },
+    {
+     "name": "Signal detection theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Sensory interaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Synesthesia",
+     "tier": "niche"
+    },
+    {
+     "name": "Gate-control theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Olfaction",
+     "tier": "niche"
+    },
+    {
+     "name": "Gustation",
+     "tier": "niche"
+    },
+    {
+     "name": "Proprioception",
+     "tier": "niche"
+    },
+    {
+     "name": "Bottom-up processing",
+     "tier": "niche"
+    },
+    {
+     "name": "Top-down processing",
+     "tier": "niche"
+    },
+    {
+     "name": "Selective attention",
+     "tier": "niche"
+    },
+    {
+     "name": "Inattentional blindness",
+     "tier": "niche"
+    },
+    {
+     "name": "Change blindness",
+     "tier": "niche"
+    },
+    {
+     "name": "Cocktail party effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Perceptual set",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Osmosis",
+    "Mitosis"
+   ]
+  },
+  {
+   "prompt": "Name a part of the eye or ear.",
+   "topic": "Sensation and Perception",
+   "answers": [
+    {
+     "name": "Retina",
+     "tier": "broad"
+    },
+    {
+     "name": "Pupil",
+     "tier": "broad"
+    },
+    {
+     "name": "Cornea",
+     "tier": "broad"
+    },
+    {
+     "name": "Lens",
+     "tier": "broad"
+    },
+    {
+     "name": "Eardrum",
+     "tier": "broad"
+    },
+    {
+     "name": "Cochlea",
+     "tier": "broad"
+    },
+    {
+     "name": "Iris",
+     "tier": "medium"
+    },
+    {
+     "name": "Rods",
+     "tier": "medium"
+    },
+    {
+     "name": "Cones",
+     "tier": "medium"
+    },
+    {
+     "name": "Optic nerve",
+     "tier": "medium"
+    },
+    {
+     "name": "Blind spot",
+     "tier": "medium"
+    },
+    {
+     "name": "Fovea",
+     "tier": "medium"
+    },
+    {
+     "name": "Semicircular canals",
+     "tier": "medium"
+    },
+    {
+     "name": "Bipolar cells",
+     "tier": "niche"
+    },
+    {
+     "name": "Ganglion cells",
+     "tier": "niche"
+    },
+    {
+     "name": "Optic chiasm",
+     "tier": "niche"
+    },
+    {
+     "name": "Hammer",
+     "tier": "niche",
+     "aliases": [
+      "malleus"
+     ]
+    },
+    {
+     "name": "Anvil",
+     "tier": "niche",
+     "aliases": [
+      "incus"
+     ]
+    },
+    {
+     "name": "Stirrup",
+     "tier": "niche",
+     "aliases": [
+      "stapes"
+     ]
+    },
+    {
+     "name": "Basilar membrane",
+     "tier": "niche"
+    },
+    {
+     "name": "Hair cells",
+     "tier": "niche"
+    },
+    {
+     "name": "Oval window",
+     "tier": "niche"
+    },
+    {
+     "name": "Auditory nerve",
+     "tier": "niche"
+    },
+    {
+     "name": "Pinna",
+     "tier": "niche"
+    },
+    {
+     "name": "Auditory canal",
+     "tier": "niche"
+    },
+    {
+     "name": "Accommodation",
+     "tier": "niche"
+    },
+    {
+     "name": "Feature detectors",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Alveoli",
+    "Nephron",
+    "Villi"
+   ]
+  },
+  {
+   "prompt": "Name a Gestalt principle or depth cue.",
+   "topic": "Sensation and Perception",
+   "answers": [
+    {
+     "name": "Proximity",
+     "tier": "broad"
+    },
+    {
+     "name": "Similarity",
+     "tier": "broad"
+    },
+    {
+     "name": "Closure",
+     "tier": "broad"
+    },
+    {
+     "name": "Figure-ground",
+     "tier": "broad"
+    },
+    {
+     "name": "Continuity",
+     "tier": "broad"
+    },
+    {
+     "name": "Binocular disparity",
+     "tier": "medium",
+     "aliases": [
+      "retinal disparity"
+     ]
+    },
+    {
+     "name": "Convergence",
+     "tier": "medium"
+    },
+    {
+     "name": "Linear perspective",
+     "tier": "medium"
+    },
+    {
+     "name": "Interposition",
+     "tier": "medium"
+    },
+    {
+     "name": "Relative size",
+     "tier": "medium"
+    },
+    {
+     "name": "Texture gradient",
+     "tier": "medium"
+    },
+    {
+     "name": "Relative clarity",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative height",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative motion",
+     "tier": "niche",
+     "aliases": [
+      "motion parallax"
+     ]
+    },
+    {
+     "name": "Light and shadow",
+     "tier": "niche"
+    },
+    {
+     "name": "Monocular cues",
+     "tier": "niche"
+    },
+    {
+     "name": "Binocular cues",
+     "tier": "niche"
+    },
+    {
+     "name": "Connectedness",
+     "tier": "niche"
+    },
+    {
+     "name": "Common fate",
+     "tier": "niche"
+    },
+    {
+     "name": "Prägnanz",
+     "tier": "niche"
+    },
+    {
+     "name": "Visual cliff",
+     "tier": "niche"
+    },
+    {
+     "name": "Phi phenomenon",
+     "tier": "niche"
+    },
+    {
+     "name": "Stroboscopic motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Perceptual constancy",
+     "tier": "niche"
+    },
+    {
+     "name": "Size constancy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Ego",
+    "Id",
+    "Superego"
+   ]
+  },
+  {
+   "prompt": "Name a term from classical conditioning.",
+   "topic": "Learning",
+   "answers": [
+    {
+     "name": "Classical conditioning",
+     "tier": "broad"
+    },
+    {
+     "name": "Pavlov",
+     "tier": "broad"
+    },
+    {
+     "name": "Conditioned stimulus",
+     "tier": "broad"
+    },
+    {
+     "name": "Unconditioned stimulus",
+     "tier": "broad"
+    },
+    {
+     "name": "Conditioned response",
+     "tier": "broad"
+    },
+    {
+     "name": "Unconditioned response",
+     "tier": "medium"
+    },
+    {
+     "name": "Neutral stimulus",
+     "tier": "medium"
+    },
+    {
+     "name": "Acquisition",
+     "tier": "medium"
+    },
+    {
+     "name": "Extinction",
+     "tier": "medium"
+    },
+    {
+     "name": "Spontaneous recovery",
+     "tier": "medium"
+    },
+    {
+     "name": "Generalization",
+     "tier": "medium"
+    },
+    {
+     "name": "Discrimination",
+     "tier": "medium"
+    },
+    {
+     "name": "Higher-order conditioning",
+     "tier": "niche"
+    },
+    {
+     "name": "Taste aversion",
+     "tier": "niche"
+    },
+    {
+     "name": "Little Albert experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Counterconditioning",
+     "tier": "niche"
+    },
+    {
+     "name": "Biological preparedness",
+     "tier": "niche"
+    },
+    {
+     "name": "Second-order conditioning",
+     "tier": "niche"
+    },
+    {
+     "name": "Garcia effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Contiguity",
+     "tier": "niche"
+    },
+    {
+     "name": "Contingency",
+     "tier": "niche"
+    },
+    {
+     "name": "Stimulus substitution",
+     "tier": "niche"
+    },
+    {
+     "name": "Rescorla-Wagner model",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Reinforcement schedule",
+    "Shaping",
+    "Token economy"
+   ]
+  },
+  {
+   "prompt": "Name a term from operant conditioning.",
+   "topic": "Learning",
+   "answers": [
+    {
+     "name": "Positive reinforcement",
+     "tier": "broad"
+    },
+    {
+     "name": "Negative reinforcement",
+     "tier": "broad"
+    },
+    {
+     "name": "Punishment",
+     "tier": "broad"
+    },
+    {
+     "name": "Reward",
+     "tier": "broad"
+    },
+    {
+     "name": "B.F. Skinner",
+     "tier": "broad",
+     "aliases": [
+      "Skinner"
+     ]
+    },
+    {
+     "name": "Positive punishment",
+     "tier": "medium"
+    },
+    {
+     "name": "Negative punishment",
+     "tier": "medium"
+    },
+    {
+     "name": "Shaping",
+     "tier": "medium"
+    },
+    {
+     "name": "Skinner box",
+     "tier": "medium"
+    },
+    {
+     "name": "Primary reinforcer",
+     "tier": "medium"
+    },
+    {
+     "name": "Secondary reinforcer",
+     "tier": "medium"
+    },
+    {
+     "name": "Law of effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Fixed-ratio schedule",
+     "tier": "niche"
+    },
+    {
+     "name": "Variable-ratio schedule",
+     "tier": "niche"
+    },
+    {
+     "name": "Fixed-interval schedule",
+     "tier": "niche"
+    },
+    {
+     "name": "Variable-interval schedule",
+     "tier": "niche"
+    },
+    {
+     "name": "Continuous reinforcement",
+     "tier": "niche"
+    },
+    {
+     "name": "Partial reinforcement",
+     "tier": "niche"
+    },
+    {
+     "name": "Token economy",
+     "tier": "niche"
+    },
+    {
+     "name": "Premack principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Instinctive drift",
+     "tier": "niche"
+    },
+    {
+     "name": "Learned helplessness",
+     "tier": "niche"
+    },
+    {
+     "name": "Overjustification effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Chaining",
+     "tier": "niche"
+    },
+    {
+     "name": "Escape learning",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoidance learning",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Unconditioned stimulus",
+    "Spontaneous recovery",
+    "Little Albert"
+   ]
+  },
+  {
+   "prompt": "Name a type of learning or a learning theorist.",
+   "topic": "Learning",
+   "answers": [
+    {
+     "name": "Observational learning",
+     "tier": "broad"
+    },
+    {
+     "name": "Classical conditioning",
+     "tier": "broad"
+    },
+    {
+     "name": "Operant conditioning",
+     "tier": "broad"
+    },
+    {
+     "name": "Albert Bandura",
+     "tier": "broad",
+     "aliases": [
+      "Bandura"
+     ]
+    },
+    {
+     "name": "Modeling",
+     "tier": "medium"
+    },
+    {
+     "name": "Latent learning",
+     "tier": "medium"
+    },
+    {
+     "name": "Insight learning",
+     "tier": "medium"
+    },
+    {
+     "name": "Bobo doll experiment",
+     "tier": "medium"
+    },
+    {
+     "name": "Edward Tolman",
+     "tier": "medium",
+     "aliases": [
+      "Tolman"
+     ]
+    },
+    {
+     "name": "Edward Thorndike",
+     "tier": "medium",
+     "aliases": [
+      "Thorndike"
+     ]
+    },
+    {
+     "name": "Cognitive map",
+     "tier": "niche"
+    },
+    {
+     "name": "Mirror neurons",
+     "tier": "niche"
+    },
+    {
+     "name": "Prosocial modeling",
+     "tier": "niche"
+    },
+    {
+     "name": "Antisocial modeling",
+     "tier": "niche"
+    },
+    {
+     "name": "Wolfgang Köhler",
+     "tier": "niche",
+     "aliases": [
+      "Kohler"
+     ]
+    },
+    {
+     "name": "Habituation",
+     "tier": "niche"
+    },
+    {
+     "name": "Sensitization",
+     "tier": "niche"
+    },
+    {
+     "name": "Implicit learning",
+     "tier": "niche"
+    },
+    {
+     "name": "Vicarious reinforcement",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-efficacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Robert Rescorla",
+     "tier": "niche"
+    },
+    {
+     "name": "John Garcia",
+     "tier": "niche"
+    },
+    {
+     "name": "Martin Seligman",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rods",
+    "Cones",
+    "Fovea"
+   ]
+  },
+  {
+   "prompt": "Name a type of memory or a memory process.",
+   "topic": "Cognition",
+   "answers": [
+    {
+     "name": "Short-term memory",
+     "tier": "broad"
+    },
+    {
+     "name": "Long-term memory",
+     "tier": "broad"
+    },
+    {
+     "name": "Working memory",
+     "tier": "broad"
+    },
+    {
+     "name": "Encoding",
+     "tier": "broad"
+    },
+    {
+     "name": "Retrieval",
+     "tier": "broad"
+    },
+    {
+     "name": "Sensory memory",
+     "tier": "medium"
+    },
+    {
+     "name": "Episodic memory",
+     "tier": "medium"
+    },
+    {
+     "name": "Semantic memory",
+     "tier": "medium"
+    },
+    {
+     "name": "Procedural memory",
+     "tier": "medium"
+    },
+    {
+     "name": "Explicit memory",
+     "tier": "medium"
+    },
+    {
+     "name": "Implicit memory",
+     "tier": "medium"
+    },
+    {
+     "name": "Storage",
+     "tier": "medium"
+    },
+    {
+     "name": "Iconic memory",
+     "tier": "niche"
+    },
+    {
+     "name": "Echoic memory",
+     "tier": "niche"
+    },
+    {
+     "name": "Flashbulb memory",
+     "tier": "niche"
+    },
+    {
+     "name": "Chunking",
+     "tier": "niche"
+    },
+    {
+     "name": "Mnemonic",
+     "tier": "niche"
+    },
+    {
+     "name": "Method of loci",
+     "tier": "niche"
+    },
+    {
+     "name": "Serial position effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Primacy effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Recency effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Spacing effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Testing effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Priming",
+     "tier": "niche"
+    },
+    {
+     "name": "Long-term potentiation",
+     "tier": "niche"
+    },
+    {
+     "name": "Prospective memory",
+     "tier": "niche"
+    },
+    {
+     "name": "Autobiographical memory",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Classical conditioning",
+    "Shaping",
+    "Extinction"
+   ]
+  },
+  {
+   "prompt": "Name a cause of forgetting or a memory error.",
+   "topic": "Cognition",
+   "answers": [
+    {
+     "name": "Forgetting",
+     "tier": "broad"
+    },
+    {
+     "name": "Amnesia",
+     "tier": "broad"
+    },
+    {
+     "name": "Interference",
+     "tier": "broad"
+    },
+    {
+     "name": "Decay",
+     "tier": "broad"
+    },
+    {
+     "name": "Proactive interference",
+     "tier": "medium"
+    },
+    {
+     "name": "Retroactive interference",
+     "tier": "medium"
+    },
+    {
+     "name": "Retrograde amnesia",
+     "tier": "medium"
+    },
+    {
+     "name": "Anterograde amnesia",
+     "tier": "medium"
+    },
+    {
+     "name": "Misinformation effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Repression",
+     "tier": "medium"
+    },
+    {
+     "name": "Forgetting curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Tip-of-the-tongue phenomenon",
+     "tier": "niche"
+    },
+    {
+     "name": "Source amnesia",
+     "tier": "niche"
+    },
+    {
+     "name": "Encoding failure",
+     "tier": "niche"
+    },
+    {
+     "name": "Retrieval failure",
+     "tier": "niche"
+    },
+    {
+     "name": "Imagination inflation",
+     "tier": "niche"
+    },
+    {
+     "name": "False memory",
+     "tier": "niche"
+    },
+    {
+     "name": "Infantile amnesia",
+     "tier": "niche"
+    },
+    {
+     "name": "Déjà vu",
+     "tier": "niche"
+    },
+    {
+     "name": "Motivated forgetting",
+     "tier": "niche"
+    },
+    {
+     "name": "Alzheimer's disease",
+     "tier": "niche"
+    },
+    {
+     "name": "Korsakoff's syndrome",
+     "tier": "niche"
+    },
+    {
+     "name": "Elizabeth Loftus",
+     "tier": "niche"
+    },
+    {
+     "name": "Cryptomnesia",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Spontaneous recovery",
+    "Generalization",
+    "Shaping"
+   ]
+  },
+  {
+   "prompt": "Name a problem-solving strategy or a thinking bias.",
+   "topic": "Cognition",
+   "answers": [
+    {
+     "name": "Algorithm",
+     "tier": "broad"
+    },
+    {
+     "name": "Heuristic",
+     "tier": "broad"
+    },
+    {
+     "name": "Trial and error",
+     "tier": "broad"
+    },
+    {
+     "name": "Insight",
+     "tier": "broad"
+    },
+    {
+     "name": "Confirmation bias",
+     "tier": "broad"
+    },
+    {
+     "name": "Availability heuristic",
+     "tier": "medium"
+    },
+    {
+     "name": "Representativeness heuristic",
+     "tier": "medium"
+    },
+    {
+     "name": "Functional fixedness",
+     "tier": "medium"
+    },
+    {
+     "name": "Mental set",
+     "tier": "medium"
+    },
+    {
+     "name": "Framing",
+     "tier": "medium"
+    },
+    {
+     "name": "Overconfidence",
+     "tier": "medium"
+    },
+    {
+     "name": "Belief perseverance",
+     "tier": "niche"
+    },
+    {
+     "name": "Anchoring effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Sunk cost fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Gambler's fallacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Hindsight bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Divergent thinking",
+     "tier": "niche"
+    },
+    {
+     "name": "Convergent thinking",
+     "tier": "niche"
+    },
+    {
+     "name": "Prototype",
+     "tier": "niche"
+    },
+    {
+     "name": "Schema",
+     "tier": "niche"
+    },
+    {
+     "name": "Assimilation",
+     "tier": "niche"
+    },
+    {
+     "name": "Accommodation",
+     "tier": "niche"
+    },
+    {
+     "name": "Metacognition",
+     "tier": "niche"
+    },
+    {
+     "name": "Intuition",
+     "tier": "niche"
+    },
+    {
+     "name": "Executive functions",
+     "tier": "niche"
+    },
+    {
+     "name": "Nudge",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Classical conditioning",
+    "Neutral stimulus",
+    "Positive punishment"
+   ]
+  },
+  {
+   "prompt": "Name a theory or term about intelligence.",
+   "topic": "Cognition",
+   "answers": [
+    {
+     "name": "IQ",
+     "tier": "broad"
+    },
+    {
+     "name": "Intelligence test",
+     "tier": "broad"
+    },
+    {
+     "name": "General intelligence",
+     "tier": "broad",
+     "aliases": [
+      "g factor"
+     ]
+    },
+    {
+     "name": "Multiple intelligences",
+     "tier": "broad"
+    },
+    {
+     "name": "Howard Gardner",
+     "tier": "medium",
+     "aliases": [
+      "Gardner"
+     ]
+    },
+    {
+     "name": "Emotional intelligence",
+     "tier": "medium"
+    },
+    {
+     "name": "Robert Sternberg's triarchic theory",
+     "tier": "medium",
+     "aliases": [
+      "triarchic theory"
+     ]
+    },
+    {
+     "name": "Stanford-Binet",
+     "tier": "medium"
+    },
+    {
+     "name": "WAIS",
+     "tier": "medium"
+    },
+    {
+     "name": "Flynn effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Charles Spearman",
+     "tier": "niche",
+     "aliases": [
+      "Spearman"
+     ]
+    },
+    {
+     "name": "Fluid intelligence",
+     "tier": "niche"
+    },
+    {
+     "name": "Crystallized intelligence",
+     "tier": "niche"
+    },
+    {
+     "name": "Savant syndrome",
+     "tier": "niche"
+    },
+    {
+     "name": "Standardization",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Reliability",
+     "tier": "niche"
+    },
+    {
+     "name": "Validity",
+     "tier": "niche"
+    },
+    {
+     "name": "Predictive validity",
+     "tier": "niche"
+    },
+    {
+     "name": "Achievement test",
+     "tier": "niche"
+    },
+    {
+     "name": "Aptitude test",
+     "tier": "niche"
+    },
+    {
+     "name": "Stereotype threat",
+     "tier": "niche"
+    },
+    {
+     "name": "Alfred Binet",
+     "tier": "niche"
+    },
+    {
+     "name": "Lewis Terman",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural bias in testing",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Id",
+    "Ego",
+    "Superego"
+   ]
+  },
+  {
+   "prompt": "Name a stage from a developmental theory.",
+   "topic": "Development",
+   "answers": [
+    {
+     "name": "Sensorimotor",
+     "tier": "broad"
+    },
+    {
+     "name": "Preoperational",
+     "tier": "broad"
+    },
+    {
+     "name": "Concrete operational",
+     "tier": "broad"
+    },
+    {
+     "name": "Formal operational",
+     "tier": "broad"
+    },
+    {
+     "name": "Trust vs. mistrust",
+     "tier": "medium"
+    },
+    {
+     "name": "Identity vs. role confusion",
+     "tier": "medium"
+    },
+    {
+     "name": "Oral stage",
+     "tier": "medium"
+    },
+    {
+     "name": "Anal stage",
+     "tier": "medium"
+    },
+    {
+     "name": "Phallic stage",
+     "tier": "medium"
+    },
+    {
+     "name": "Genital stage",
+     "tier": "medium"
+    },
+    {
+     "name": "Autonomy vs. shame and doubt",
+     "tier": "niche"
+    },
+    {
+     "name": "Initiative vs. guilt",
+     "tier": "niche"
+    },
+    {
+     "name": "Industry vs. inferiority",
+     "tier": "niche"
+    },
+    {
+     "name": "Intimacy vs. isolation",
+     "tier": "niche"
+    },
+    {
+     "name": "Generativity vs. stagnation",
+     "tier": "niche"
+    },
+    {
+     "name": "Integrity vs. despair",
+     "tier": "niche"
+    },
+    {
+     "name": "Latency stage",
+     "tier": "niche"
+    },
+    {
+     "name": "Preconventional morality",
+     "tier": "niche"
+    },
+    {
+     "name": "Conventional morality",
+     "tier": "niche"
+    },
+    {
+     "name": "Postconventional morality",
+     "tier": "niche"
+    },
+    {
+     "name": "Zone of proximal development",
+     "tier": "niche"
+    },
+    {
+     "name": "Object permanence",
+     "tier": "niche"
+    },
+    {
+     "name": "Conservation",
+     "tier": "niche"
+    },
+    {
+     "name": "Egocentrism",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Rising action",
+    "Climax",
+    "Denouement"
+   ]
+  },
+  {
+   "prompt": "Name a term about infant and child development.",
+   "topic": "Development",
+   "answers": [
+    {
+     "name": "Attachment",
+     "tier": "broad"
+    },
+    {
+     "name": "Object permanence",
+     "tier": "broad"
+    },
+    {
+     "name": "Stranger anxiety",
+     "tier": "broad"
+    },
+    {
+     "name": "Temperament",
+     "tier": "broad"
+    },
+    {
+     "name": "Imprinting",
+     "tier": "broad"
+    },
+    {
+     "name": "Secure attachment",
+     "tier": "medium"
+    },
+    {
+     "name": "Insecure attachment",
+     "tier": "medium"
+    },
+    {
+     "name": "Strange situation",
+     "tier": "medium"
+    },
+    {
+     "name": "Critical period",
+     "tier": "medium"
+    },
+    {
+     "name": "Maturation",
+     "tier": "medium"
+    },
+    {
+     "name": "Harlow's monkeys",
+     "tier": "medium"
+    },
+    {
+     "name": "Avoidant attachment",
+     "tier": "niche"
+    },
+    {
+     "name": "Anxious-ambivalent attachment",
+     "tier": "niche"
+    },
+    {
+     "name": "Disorganized attachment",
+     "tier": "niche"
+    },
+    {
+     "name": "Rooting reflex",
+     "tier": "niche"
+    },
+    {
+     "name": "Habituation",
+     "tier": "niche"
+    },
+    {
+     "name": "Teratogens",
+     "tier": "niche"
+    },
+    {
+     "name": "Fetal alcohol syndrome",
+     "tier": "niche"
+    },
+    {
+     "name": "Authoritative parenting",
+     "tier": "niche"
+    },
+    {
+     "name": "Authoritarian parenting",
+     "tier": "niche"
+    },
+    {
+     "name": "Permissive parenting",
+     "tier": "niche"
+    },
+    {
+     "name": "Uninvolved parenting",
+     "tier": "niche"
+    },
+    {
+     "name": "Theory of mind",
+     "tier": "niche"
+    },
+    {
+     "name": "Scaffolding",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-concept",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Midlife crisis",
+    "Menopause",
+    "Retirement"
+   ]
+  },
+  {
+   "prompt": "Name a term about adolescence or adulthood development.",
+   "topic": "Development",
+   "answers": [
+    {
+     "name": "Puberty",
+     "tier": "broad"
+    },
+    {
+     "name": "Identity",
+     "tier": "broad"
+    },
+    {
+     "name": "Midlife crisis",
+     "tier": "broad"
+    },
+    {
+     "name": "Menopause",
+     "tier": "broad"
+    },
+    {
+     "name": "Adolescence",
+     "tier": "medium"
+    },
+    {
+     "name": "Emerging adulthood",
+     "tier": "medium"
+    },
+    {
+     "name": "Social clock",
+     "tier": "medium"
+    },
+    {
+     "name": "Crystallized intelligence",
+     "tier": "medium"
+    },
+    {
+     "name": "Dementia",
+     "tier": "medium"
+    },
+    {
+     "name": "Alzheimer's disease",
+     "tier": "medium"
+    },
+    {
+     "name": "Primary sex characteristics",
+     "tier": "niche"
+    },
+    {
+     "name": "Secondary sex characteristics",
+     "tier": "niche"
+    },
+    {
+     "name": "Menarche",
+     "tier": "niche"
+    },
+    {
+     "name": "Spermarche",
+     "tier": "niche"
+    },
+    {
+     "name": "Identity achievement",
+     "tier": "niche"
+    },
+    {
+     "name": "Identity diffusion",
+     "tier": "niche"
+    },
+    {
+     "name": "Identity foreclosure",
+     "tier": "niche"
+    },
+    {
+     "name": "Identity moratorium",
+     "tier": "niche"
+    },
+    {
+     "name": "Personal fable",
+     "tier": "niche"
+    },
+    {
+     "name": "Imaginary audience",
+     "tier": "niche"
+    },
+    {
+     "name": "Kohlberg's moral stages",
+     "tier": "niche"
+    },
+    {
+     "name": "Carol Gilligan",
+     "tier": "niche"
+    },
+    {
+     "name": "Kübler-Ross stages of grief",
+     "tier": "niche"
+    },
+    {
+     "name": "Socioemotional selectivity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Object permanence",
+    "Rooting reflex",
+    "Strange situation"
+   ]
+  },
+  {
+   "prompt": "Name a theory of motivation or emotion.",
+   "topic": "Motivation and Emotion",
+   "answers": [
+    {
+     "name": "Maslow's hierarchy of needs",
+     "tier": "broad",
+     "aliases": [
+      "hierarchy of needs"
+     ]
+    },
+    {
+     "name": "Drive-reduction theory",
+     "tier": "broad"
+    },
+    {
+     "name": "Arousal theory",
+     "tier": "broad"
+    },
+    {
+     "name": "James-Lange theory",
+     "tier": "broad"
+    },
+    {
+     "name": "Cannon-Bard theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Schachter-Singer two-factor theory",
+     "tier": "medium",
+     "aliases": [
+      "two-factor theory"
+     ]
+    },
+    {
+     "name": "Incentive theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Instinct theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Yerkes-Dodson law",
+     "tier": "medium"
+    },
+    {
+     "name": "Self-determination theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Opponent-process theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Facial feedback hypothesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Intrinsic motivation",
+     "tier": "niche"
+    },
+    {
+     "name": "Extrinsic motivation",
+     "tier": "niche"
+    },
+    {
+     "name": "Achievement motivation",
+     "tier": "niche"
+    },
+    {
+     "name": "Homeostasis",
+     "tier": "niche"
+    },
+    {
+     "name": "Lazarus cognitive appraisal theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Zajonc's theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Flow",
+     "tier": "niche"
+    },
+    {
+     "name": "Grit",
+     "tier": "niche"
+    },
+    {
+     "name": "Basic emotions",
+     "tier": "niche"
+    },
+    {
+     "name": "Display rules",
+     "tier": "niche"
+    },
+    {
+     "name": "Broaden-and-build theory",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Classical conditioning",
+    "Signal detection",
+    "Gestalt closure"
+   ]
+  },
+  {
+   "prompt": "Name a personality theory or trait.",
+   "topic": "Personality",
+   "answers": [
+    {
+     "name": "Introvert",
+     "tier": "broad"
+    },
+    {
+     "name": "Extrovert",
+     "tier": "broad",
+     "aliases": [
+      "extravert"
+     ]
+    },
+    {
+     "name": "Big Five",
+     "tier": "broad"
+    },
+    {
+     "name": "Id",
+     "tier": "broad"
+    },
+    {
+     "name": "Ego",
+     "tier": "broad"
+    },
+    {
+     "name": "Superego",
+     "tier": "broad"
+    },
+    {
+     "name": "Openness",
+     "tier": "medium"
+    },
+    {
+     "name": "Conscientiousness",
+     "tier": "medium"
+    },
+    {
+     "name": "Agreeableness",
+     "tier": "medium"
+    },
+    {
+     "name": "Neuroticism",
+     "tier": "medium"
+    },
+    {
+     "name": "Defense mechanisms",
+     "tier": "medium"
+    },
+    {
+     "name": "Self-actualization",
+     "tier": "medium"
+    },
+    {
+     "name": "Collective unconscious",
+     "tier": "niche"
+    },
+    {
+     "name": "Inferiority complex",
+     "tier": "niche"
+    },
+    {
+     "name": "Archetypes",
+     "tier": "niche"
+    },
+    {
+     "name": "Unconditional positive regard",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-efficacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Reciprocal determinism",
+     "tier": "niche"
+    },
+    {
+     "name": "Locus of control",
+     "tier": "niche"
+    },
+    {
+     "name": "Trait theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Myers-Briggs",
+     "tier": "niche"
+    },
+    {
+     "name": "MMPI",
+     "tier": "niche"
+    },
+    {
+     "name": "Rorschach inkblot test",
+     "tier": "niche"
+    },
+    {
+     "name": "Thematic Apperception Test",
+     "tier": "niche"
+    },
+    {
+     "name": "Barnum effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Spotlight effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-serving bias",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sensorimotor",
+    "Concrete operational",
+    "Formal operational"
+   ]
+  },
+  {
+   "prompt": "Name a Freudian defense mechanism.",
+   "topic": "Personality",
+   "answers": [
+    {
+     "name": "Denial",
+     "tier": "broad"
+    },
+    {
+     "name": "Repression",
+     "tier": "broad"
+    },
+    {
+     "name": "Projection",
+     "tier": "broad"
+    },
+    {
+     "name": "Displacement",
+     "tier": "broad"
+    },
+    {
+     "name": "Rationalization",
+     "tier": "medium"
+    },
+    {
+     "name": "Regression",
+     "tier": "medium"
+    },
+    {
+     "name": "Sublimation",
+     "tier": "medium"
+    },
+    {
+     "name": "Reaction formation",
+     "tier": "medium"
+    },
+    {
+     "name": "Intellectualization",
+     "tier": "niche"
+    },
+    {
+     "name": "Undoing",
+     "tier": "niche"
+    },
+    {
+     "name": "Compensation",
+     "tier": "niche"
+    },
+    {
+     "name": "Identification",
+     "tier": "niche"
+    },
+    {
+     "name": "Isolation of affect",
+     "tier": "niche"
+    },
+    {
+     "name": "Splitting",
+     "tier": "niche"
+    },
+    {
+     "name": "Dissociation",
+     "tier": "niche"
+    },
+    {
+     "name": "Acting out",
+     "tier": "niche"
+    },
+    {
+     "name": "Introjection",
+     "tier": "niche"
+    },
+    {
+     "name": "Suppression",
+     "tier": "niche"
+    },
+    {
+     "name": "Fantasy",
+     "tier": "niche"
+    },
+    {
+     "name": "Passive aggression",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Shaping",
+    "Chunking",
+    "Priming"
+   ]
+  },
+  {
+   "prompt": "Name a psychological disorder.",
+   "topic": "Psychological Disorders",
+   "answers": [
+    {
+     "name": "Depression",
+     "tier": "broad",
+     "aliases": [
+      "major depressive disorder"
+     ]
+    },
+    {
+     "name": "Anxiety",
+     "tier": "broad",
+     "aliases": [
+      "generalized anxiety disorder"
+     ]
+    },
+    {
+     "name": "Schizophrenia",
+     "tier": "broad"
+    },
+    {
+     "name": "Bipolar disorder",
+     "tier": "broad"
+    },
+    {
+     "name": "ADHD",
+     "tier": "broad"
+    },
+    {
+     "name": "OCD",
+     "tier": "medium",
+     "aliases": [
+      "obsessive-compulsive disorder"
+     ]
+    },
+    {
+     "name": "PTSD",
+     "tier": "medium",
+     "aliases": [
+      "post-traumatic stress disorder"
+     ]
+    },
+    {
+     "name": "Panic disorder",
+     "tier": "medium"
+    },
+    {
+     "name": "Phobia",
+     "tier": "medium"
+    },
+    {
+     "name": "Autism spectrum disorder",
+     "tier": "medium"
+    },
+    {
+     "name": "Anorexia nervosa",
+     "tier": "medium"
+    },
+    {
+     "name": "Bulimia nervosa",
+     "tier": "medium"
+    },
+    {
+     "name": "Dissociative identity disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Borderline personality disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Antisocial personality disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Narcissistic personality disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Persistent depressive disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Social anxiety disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Agoraphobia",
+     "tier": "niche"
+    },
+    {
+     "name": "Binge-eating disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Hoarding disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Body dysmorphic disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Conversion disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Illness anxiety disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Seasonal affective disorder",
+     "tier": "niche"
+    },
+    {
+     "name": "Tourette's syndrome",
+     "tier": "niche"
+    },
+    {
+     "name": "Delusional disorder",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Diabetes",
+    "Influenza",
+    "Asthma"
+   ]
+  },
+  {
+   "prompt": "Name a symptom or category in the DSM.",
+   "topic": "Psychological Disorders",
+   "answers": [
+    {
+     "name": "Hallucinations",
+     "tier": "broad"
+    },
+    {
+     "name": "Delusions",
+     "tier": "broad"
+    },
+    {
+     "name": "Anxiety",
+     "tier": "broad"
+    },
+    {
+     "name": "Mood disorders",
+     "tier": "broad"
+    },
+    {
+     "name": "Positive symptoms",
+     "tier": "medium"
+    },
+    {
+     "name": "Negative symptoms",
+     "tier": "medium"
+    },
+    {
+     "name": "Flat affect",
+     "tier": "medium"
+    },
+    {
+     "name": "Mania",
+     "tier": "medium"
+    },
+    {
+     "name": "Obsessions",
+     "tier": "medium"
+    },
+    {
+     "name": "Compulsions",
+     "tier": "medium"
+    },
+    {
+     "name": "DSM-5",
+     "tier": "niche"
+    },
+    {
+     "name": "Comorbidity",
+     "tier": "niche"
+    },
+    {
+     "name": "Disorganized speech",
+     "tier": "niche"
+    },
+    {
+     "name": "Catatonia",
+     "tier": "niche"
+    },
+    {
+     "name": "Anhedonia",
+     "tier": "niche"
+    },
+    {
+     "name": "Dissociation",
+     "tier": "niche"
+    },
+    {
+     "name": "Neurodevelopmental disorders",
+     "tier": "niche"
+    },
+    {
+     "name": "Somatic symptom disorders",
+     "tier": "niche"
+    },
+    {
+     "name": "Trauma- and stressor-related disorders",
+     "tier": "niche"
+    },
+    {
+     "name": "Feeding and eating disorders",
+     "tier": "niche"
+    },
+    {
+     "name": "Medical model",
+     "tier": "niche"
+    },
+    {
+     "name": "Diathesis-stress model",
+     "tier": "niche"
+    },
+    {
+     "name": "Biopsychosocial model",
+     "tier": "niche"
+    },
+    {
+     "name": "Rosenhan study",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Fever",
+    "Rash",
+    "Sneezing"
+   ]
+  },
+  {
+   "prompt": "Name a type of therapy or treatment.",
+   "topic": "Treatment",
+   "answers": [
+    {
+     "name": "Psychotherapy",
+     "tier": "broad",
+     "aliases": [
+      "talk therapy"
+     ]
+    },
+    {
+     "name": "Cognitive behavioral therapy",
+     "tier": "broad",
+     "aliases": [
+      "CBT"
+     ]
+    },
+    {
+     "name": "Medication",
+     "tier": "broad"
+    },
+    {
+     "name": "Group therapy",
+     "tier": "broad"
+    },
+    {
+     "name": "Psychoanalysis",
+     "tier": "medium"
+    },
+    {
+     "name": "Humanistic therapy",
+     "tier": "medium",
+     "aliases": [
+      "client-centered therapy"
+     ]
+    },
+    {
+     "name": "Exposure therapy",
+     "tier": "medium"
+    },
+    {
+     "name": "Systematic desensitization",
+     "tier": "medium"
+    },
+    {
+     "name": "Family therapy",
+     "tier": "medium"
+    },
+    {
+     "name": "Behavior therapy",
+     "tier": "medium"
+    },
+    {
+     "name": "Rational emotive behavior therapy",
+     "tier": "niche",
+     "aliases": [
+      "REBT"
+     ]
+    },
+    {
+     "name": "Aversive conditioning",
+     "tier": "niche"
+    },
+    {
+     "name": "Token economy",
+     "tier": "niche"
+    },
+    {
+     "name": "Flooding",
+     "tier": "niche"
+    },
+    {
+     "name": "Free association",
+     "tier": "niche"
+    },
+    {
+     "name": "Dream analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Active listening",
+     "tier": "niche"
+    },
+    {
+     "name": "Dialectical behavior therapy",
+     "tier": "niche",
+     "aliases": [
+      "DBT"
+     ]
+    },
+    {
+     "name": "Electroconvulsive therapy",
+     "tier": "niche",
+     "aliases": [
+      "ECT"
+     ]
+    },
+    {
+     "name": "Transcranial magnetic stimulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Lobotomy",
+     "tier": "niche"
+    },
+    {
+     "name": "SSRIs",
+     "tier": "niche"
+    },
+    {
+     "name": "Antipsychotics",
+     "tier": "niche"
+    },
+    {
+     "name": "Lithium",
+     "tier": "niche"
+    },
+    {
+     "name": "Mindfulness-based therapy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Chemotherapy",
+    "Physical therapy",
+    "Radiation therapy"
+   ]
+  },
+  {
+   "prompt": "Name a term from social psychology.",
+   "topic": "Social Psychology",
+   "answers": [
+    {
+     "name": "Conformity",
+     "tier": "broad"
+    },
+    {
+     "name": "Obedience",
+     "tier": "broad"
+    },
+    {
+     "name": "Peer pressure",
+     "tier": "broad"
+    },
+    {
+     "name": "Stereotype",
+     "tier": "broad"
+    },
+    {
+     "name": "Prejudice",
+     "tier": "broad"
+    },
+    {
+     "name": "Attribution theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Fundamental attribution error",
+     "tier": "medium"
+    },
+    {
+     "name": "Cognitive dissonance",
+     "tier": "medium"
+    },
+    {
+     "name": "Groupthink",
+     "tier": "medium"
+    },
+    {
+     "name": "Bystander effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Social loafing",
+     "tier": "medium"
+    },
+    {
+     "name": "Group polarization",
+     "tier": "niche"
+    },
+    {
+     "name": "Deindividuation",
+     "tier": "niche"
+    },
+    {
+     "name": "Social facilitation",
+     "tier": "niche"
+    },
+    {
+     "name": "Foot-in-the-door",
+     "tier": "niche"
+    },
+    {
+     "name": "Door-in-the-face",
+     "tier": "niche"
+    },
+    {
+     "name": "Mere exposure effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Just-world phenomenon",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-fulfilling prophecy",
+     "tier": "niche"
+    },
+    {
+     "name": "Ingroup bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Outgroup homogeneity",
+     "tier": "niche"
+    },
+    {
+     "name": "Scapegoat theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Central route persuasion",
+     "tier": "niche"
+    },
+    {
+     "name": "Peripheral route persuasion",
+     "tier": "niche"
+    },
+    {
+     "name": "Normative social influence",
+     "tier": "niche"
+    },
+    {
+     "name": "Informational social influence",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Classical conditioning",
+    "Object permanence",
+    "Encoding"
+   ]
+  },
+  {
+   "prompt": "Name a famous psychology experiment.",
+   "topic": "Social Psychology",
+   "answers": [
+    {
+     "name": "Milgram obedience experiment",
+     "tier": "broad",
+     "aliases": [
+      "Milgram experiment"
+     ]
+    },
+    {
+     "name": "Stanford prison experiment",
+     "tier": "broad"
+    },
+    {
+     "name": "Little Albert experiment",
+     "tier": "broad"
+    },
+    {
+     "name": "Pavlov's dogs",
+     "tier": "broad"
+    },
+    {
+     "name": "Asch conformity experiment",
+     "tier": "medium"
+    },
+    {
+     "name": "Bobo doll experiment",
+     "tier": "medium"
+    },
+    {
+     "name": "Harlow's monkey experiment",
+     "tier": "medium"
+    },
+    {
+     "name": "Marshmallow test",
+     "tier": "medium"
+    },
+    {
+     "name": "Strange situation",
+     "tier": "medium"
+    },
+    {
+     "name": "Robbers Cave experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Kitty Genovese case",
+     "tier": "niche"
+    },
+    {
+     "name": "Festinger's cognitive dissonance study",
+     "tier": "niche"
+    },
+    {
+     "name": "Loftus car crash study",
+     "tier": "niche"
+    },
+    {
+     "name": "Rosenhan experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Clark doll test",
+     "tier": "niche"
+    },
+    {
+     "name": "Visual cliff experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Good Samaritan experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Learned helplessness dogs",
+     "tier": "niche"
+    },
+    {
+     "name": "Split-brain studies",
+     "tier": "niche"
+    },
+    {
+     "name": "Seligman's dogs",
+     "tier": "niche"
+    },
+    {
+     "name": "Rat Park",
+     "tier": "niche"
+    },
+    {
+     "name": "Hawthorne studies",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gold foil experiment",
+    "Double slit experiment",
+    "Pea plant crosses"
+   ]
+  },
+  {
+   "prompt": "Name a sociological perspective or theory.",
+   "topic": "Sociology Foundations",
+   "answers": [
+    {
+     "name": "Functionalism",
+     "tier": "broad",
+     "aliases": [
+      "structural functionalism"
+     ]
+    },
+    {
+     "name": "Conflict theory",
+     "tier": "broad"
+    },
+    {
+     "name": "Symbolic interactionism",
+     "tier": "broad"
+    },
+    {
+     "name": "Feminist theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Social exchange theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Rational choice theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Critical race theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Social constructionism",
+     "tier": "medium"
+    },
+    {
+     "name": "Dramaturgy",
+     "tier": "niche"
+    },
+    {
+     "name": "Labeling theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Strain theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Postmodern theory",
+     "tier": "niche"
+    },
+    {
+     "name": "World-systems theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Queer theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethnomethodology",
+     "tier": "niche"
+    },
+    {
+     "name": "Manifest function",
+     "tier": "niche"
+    },
+    {
+     "name": "Latent function",
+     "tier": "niche"
+    },
+    {
+     "name": "Dysfunction",
+     "tier": "niche"
+    },
+    {
+     "name": "Looking-glass self",
+     "tier": "niche"
+    },
+    {
+     "name": "Sociological imagination",
+     "tier": "niche"
+    },
+    {
+     "name": "Verstehen",
+     "tier": "niche"
+    },
+    {
+     "name": "Social Darwinism",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Behaviorism",
+    "Psychoanalysis",
+    "Gestalt"
+   ]
+  },
+  {
+   "prompt": "Name a famous sociologist.",
+   "topic": "Sociology Foundations",
+   "answers": [
+    {
+     "name": "Karl Marx",
+     "tier": "broad",
+     "aliases": [
+      "Marx"
+     ]
+    },
+    {
+     "name": "Émile Durkheim",
+     "tier": "broad",
+     "aliases": [
+      "Durkheim"
+     ]
+    },
+    {
+     "name": "Max Weber",
+     "tier": "broad",
+     "aliases": [
+      "Weber"
+     ]
+    },
+    {
+     "name": "Auguste Comte",
+     "tier": "broad",
+     "aliases": [
+      "Comte"
+     ]
+    },
+    {
+     "name": "W.E.B. Du Bois",
+     "tier": "medium"
+    },
+    {
+     "name": "Harriet Martineau",
+     "tier": "medium",
+     "aliases": [
+      "Martineau"
+     ]
+    },
+    {
+     "name": "Erving Goffman",
+     "tier": "medium",
+     "aliases": [
+      "Goffman"
+     ]
+    },
+    {
+     "name": "C. Wright Mills",
+     "tier": "medium",
+     "aliases": [
+      "Mills"
+     ]
+    },
+    {
+     "name": "Robert Merton",
+     "tier": "medium",
+     "aliases": [
+      "Merton"
+     ]
+    },
+    {
+     "name": "George Herbert Mead",
+     "tier": "medium",
+     "aliases": [
+      "Mead"
+     ]
+    },
+    {
+     "name": "Talcott Parsons",
+     "tier": "niche",
+     "aliases": [
+      "Parsons"
+     ]
+    },
+    {
+     "name": "Herbert Spencer",
+     "tier": "niche",
+     "aliases": [
+      "Spencer"
+     ]
+    },
+    {
+     "name": "Jane Addams",
+     "tier": "niche"
+    },
+    {
+     "name": "Charles Horton Cooley",
+     "tier": "niche",
+     "aliases": [
+      "Cooley"
+     ]
+    },
+    {
+     "name": "Georg Simmel",
+     "tier": "niche",
+     "aliases": [
+      "Simmel"
+     ]
+    },
+    {
+     "name": "Pierre Bourdieu",
+     "tier": "niche",
+     "aliases": [
+      "Bourdieu"
+     ]
+    },
+    {
+     "name": "Patricia Hill Collins",
+     "tier": "niche"
+    },
+    {
+     "name": "Michel Foucault",
+     "tier": "niche",
+     "aliases": [
+      "Foucault"
+     ]
+    },
+    {
+     "name": "Herbert Blumer",
+     "tier": "niche",
+     "aliases": [
+      "Blumer"
+     ]
+    },
+    {
+     "name": "Ferdinand Tönnies",
+     "tier": "niche",
+     "aliases": [
+      "Tonnies"
+     ]
+    },
+    {
+     "name": "Anthony Giddens",
+     "tier": "niche",
+     "aliases": [
+      "Giddens"
+     ]
+    },
+    {
+     "name": "Robert Putnam",
+     "tier": "niche",
+     "aliases": [
+      "Putnam"
+     ]
+    },
+    {
+     "name": "Arlie Hochschild",
+     "tier": "niche"
+    },
+    {
+     "name": "Thorstein Veblen",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Sigmund Freud",
+    "B.F. Skinner",
+    "Jean Piaget"
+   ]
+  },
+  {
+   "prompt": "Name an agent of socialization.",
+   "topic": "Socialization",
+   "answers": [
+    {
+     "name": "Family",
+     "tier": "broad"
+    },
+    {
+     "name": "School",
+     "tier": "broad"
+    },
+    {
+     "name": "Peers",
+     "tier": "broad"
+    },
+    {
+     "name": "Media",
+     "tier": "broad"
+    },
+    {
+     "name": "Religion",
+     "tier": "broad"
+    },
+    {
+     "name": "Workplace",
+     "tier": "medium"
+    },
+    {
+     "name": "Social media",
+     "tier": "medium"
+    },
+    {
+     "name": "Community",
+     "tier": "medium"
+    },
+    {
+     "name": "Government",
+     "tier": "medium"
+    },
+    {
+     "name": "Sports teams",
+     "tier": "medium"
+    },
+    {
+     "name": "Mass media",
+     "tier": "niche"
+    },
+    {
+     "name": "Total institutions",
+     "tier": "niche"
+    },
+    {
+     "name": "Resocialization",
+     "tier": "niche"
+    },
+    {
+     "name": "Anticipatory socialization",
+     "tier": "niche"
+    },
+    {
+     "name": "Primary socialization",
+     "tier": "niche"
+    },
+    {
+     "name": "Secondary socialization",
+     "tier": "niche"
+    },
+    {
+     "name": "Gender socialization",
+     "tier": "niche"
+    },
+    {
+     "name": "Military",
+     "tier": "niche"
+    },
+    {
+     "name": "Prison",
+     "tier": "niche"
+    },
+    {
+     "name": "Neighborhood",
+     "tier": "niche"
+    },
+    {
+     "name": "Generalized other",
+     "tier": "niche"
+    },
+    {
+     "name": "Significant others",
+     "tier": "niche"
+    },
+    {
+     "name": "Reference groups",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Weather",
+    "Diet",
+    "Climate"
+   ]
+  },
+  {
+   "prompt": "Name a type of social group or group concept.",
+   "topic": "Groups and Organizations",
+   "answers": [
+    {
+     "name": "Primary group",
+     "tier": "broad"
+    },
+    {
+     "name": "Secondary group",
+     "tier": "broad"
+    },
+    {
+     "name": "Ingroup",
+     "tier": "broad"
+    },
+    {
+     "name": "Outgroup",
+     "tier": "broad"
+    },
+    {
+     "name": "Peer group",
+     "tier": "broad"
+    },
+    {
+     "name": "Reference group",
+     "tier": "medium"
+    },
+    {
+     "name": "Dyad",
+     "tier": "medium"
+    },
+    {
+     "name": "Triad",
+     "tier": "medium"
+    },
+    {
+     "name": "Bureaucracy",
+     "tier": "medium"
+    },
+    {
+     "name": "Formal organization",
+     "tier": "medium"
+    },
+    {
+     "name": "Social network",
+     "tier": "medium"
+    },
+    {
+     "name": "Gemeinschaft",
+     "tier": "niche"
+    },
+    {
+     "name": "Gesellschaft",
+     "tier": "niche"
+    },
+    {
+     "name": "Iron law of oligarchy",
+     "tier": "niche"
+    },
+    {
+     "name": "McDonaldization",
+     "tier": "niche"
+    },
+    {
+     "name": "Iron cage",
+     "tier": "niche"
+    },
+    {
+     "name": "Ideal type",
+     "tier": "niche"
+    },
+    {
+     "name": "Voluntary association",
+     "tier": "niche"
+    },
+    {
+     "name": "Coercive organization",
+     "tier": "niche"
+    },
+    {
+     "name": "Utilitarian organization",
+     "tier": "niche"
+    },
+    {
+     "name": "Groupthink",
+     "tier": "niche"
+    },
+    {
+     "name": "Expressive leader",
+     "tier": "niche"
+    },
+    {
+     "name": "Instrumental leader",
+     "tier": "niche"
+    },
+    {
+     "name": "Weak ties",
+     "tier": "niche"
+    },
+    {
+     "name": "Social capital",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Id",
+    "Ego",
+    "Superego"
+   ]
+  },
+  {
+   "prompt": "Name a term about deviance and social control.",
+   "topic": "Deviance",
+   "answers": [
+    {
+     "name": "Deviance",
+     "tier": "broad"
+    },
+    {
+     "name": "Crime",
+     "tier": "broad"
+    },
+    {
+     "name": "Social control",
+     "tier": "broad"
+    },
+    {
+     "name": "Norms",
+     "tier": "broad"
+    },
+    {
+     "name": "Sanctions",
+     "tier": "broad"
+    },
+    {
+     "name": "Labeling theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Strain theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Differential association",
+     "tier": "medium"
+    },
+    {
+     "name": "Stigma",
+     "tier": "medium"
+    },
+    {
+     "name": "Formal sanctions",
+     "tier": "medium"
+    },
+    {
+     "name": "Informal sanctions",
+     "tier": "medium"
+    },
+    {
+     "name": "Folkways",
+     "tier": "niche"
+    },
+    {
+     "name": "Mores",
+     "tier": "niche"
+    },
+    {
+     "name": "Taboos",
+     "tier": "niche"
+    },
+    {
+     "name": "Anomie",
+     "tier": "niche"
+    },
+    {
+     "name": "Primary deviance",
+     "tier": "niche"
+    },
+    {
+     "name": "Secondary deviance",
+     "tier": "niche"
+    },
+    {
+     "name": "Control theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Broken windows theory",
+     "tier": "niche"
+    },
+    {
+     "name": "White-collar crime",
+     "tier": "niche"
+    },
+    {
+     "name": "Victimless crime",
+     "tier": "niche"
+    },
+    {
+     "name": "Recidivism",
+     "tier": "niche"
+    },
+    {
+     "name": "Restorative justice",
+     "tier": "niche"
+    },
+    {
+     "name": "Moral panic",
+     "tier": "niche"
+    },
+    {
+     "name": "Medicalization of deviance",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Encoding",
+    "Retrieval",
+    "Chunking"
+   ]
+  },
+  {
+   "prompt": "Name an element of culture studied in sociology.",
+   "topic": "Culture",
+   "answers": [
+    {
+     "name": "Values",
+     "tier": "broad"
+    },
+    {
+     "name": "Norms",
+     "tier": "broad"
+    },
+    {
+     "name": "Beliefs",
+     "tier": "broad"
+    },
+    {
+     "name": "Language",
+     "tier": "broad"
+    },
+    {
+     "name": "Symbols",
+     "tier": "broad"
+    },
+    {
+     "name": "Material culture",
+     "tier": "medium"
+    },
+    {
+     "name": "Nonmaterial culture",
+     "tier": "medium"
+    },
+    {
+     "name": "Subculture",
+     "tier": "medium"
+    },
+    {
+     "name": "Counterculture",
+     "tier": "medium"
+    },
+    {
+     "name": "Ethnocentrism",
+     "tier": "medium"
+    },
+    {
+     "name": "Cultural relativism",
+     "tier": "medium"
+    },
+    {
+     "name": "Folkways",
+     "tier": "niche"
+    },
+    {
+     "name": "Mores",
+     "tier": "niche"
+    },
+    {
+     "name": "Taboos",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural lag",
+     "tier": "niche"
+    },
+    {
+     "name": "Culture shock",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural diffusion",
+     "tier": "niche"
+    },
+    {
+     "name": "Sapir-Whorf hypothesis",
+     "tier": "niche"
+    },
+    {
+     "name": "High culture",
+     "tier": "niche"
+    },
+    {
+     "name": "Popular culture",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural universals",
+     "tier": "niche"
+    },
+    {
+     "name": "Xenocentrism",
+     "tier": "niche"
+    },
+    {
+     "name": "Multiculturalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Assimilation",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural capital",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Synapse",
+    "Myelin",
+    "Dendrite"
+   ]
+  },
+  {
+   "prompt": "Name a term about social stratification or inequality.",
+   "topic": "Stratification",
+   "answers": [
+    {
+     "name": "Social class",
+     "tier": "broad"
+    },
+    {
+     "name": "Poverty",
+     "tier": "broad"
+    },
+    {
+     "name": "Inequality",
+     "tier": "broad"
+    },
+    {
+     "name": "Wealth",
+     "tier": "broad"
+    },
+    {
+     "name": "Income",
+     "tier": "broad"
+    },
+    {
+     "name": "Social mobility",
+     "tier": "medium"
+    },
+    {
+     "name": "Caste system",
+     "tier": "medium"
+    },
+    {
+     "name": "Class system",
+     "tier": "medium"
+    },
+    {
+     "name": "Socioeconomic status",
+     "tier": "medium"
+    },
+    {
+     "name": "Upward mobility",
+     "tier": "medium"
+    },
+    {
+     "name": "Downward mobility",
+     "tier": "medium"
+    },
+    {
+     "name": "Meritocracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Intergenerational mobility",
+     "tier": "niche"
+    },
+    {
+     "name": "Intragenerational mobility",
+     "tier": "niche"
+    },
+    {
+     "name": "Structural mobility",
+     "tier": "niche"
+    },
+    {
+     "name": "Absolute poverty",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative poverty",
+     "tier": "niche"
+    },
+    {
+     "name": "Feminization of poverty",
+     "tier": "niche"
+    },
+    {
+     "name": "Bourgeoisie",
+     "tier": "niche"
+    },
+    {
+     "name": "Proletariat",
+     "tier": "niche"
+    },
+    {
+     "name": "Davis-Moore thesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Gini coefficient",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural capital",
+     "tier": "niche"
+    },
+    {
+     "name": "Glass ceiling",
+     "tier": "niche"
+    },
+    {
+     "name": "Status consistency",
+     "tier": "niche"
+    },
+    {
+     "name": "Life chances",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Synapse",
+    "Hippocampus",
+    "Neurotransmitter"
+   ]
+  },
+  {
+   "prompt": "Name a term about race and ethnicity in sociology.",
+   "topic": "Race and Ethnicity",
+   "answers": [
+    {
+     "name": "Race",
+     "tier": "broad"
+    },
+    {
+     "name": "Ethnicity",
+     "tier": "broad"
+    },
+    {
+     "name": "Racism",
+     "tier": "broad"
+    },
+    {
+     "name": "Discrimination",
+     "tier": "broad"
+    },
+    {
+     "name": "Prejudice",
+     "tier": "broad"
+    },
+    {
+     "name": "Minority group",
+     "tier": "medium"
+    },
+    {
+     "name": "Majority group",
+     "tier": "medium"
+    },
+    {
+     "name": "Stereotype",
+     "tier": "medium"
+    },
+    {
+     "name": "Segregation",
+     "tier": "medium"
+    },
+    {
+     "name": "Assimilation",
+     "tier": "medium"
+    },
+    {
+     "name": "Institutional racism",
+     "tier": "medium"
+    },
+    {
+     "name": "Pluralism",
+     "tier": "niche"
+    },
+    {
+     "name": "Amalgamation",
+     "tier": "niche"
+    },
+    {
+     "name": "Genocide",
+     "tier": "niche"
+    },
+    {
+     "name": "Expulsion",
+     "tier": "niche"
+    },
+    {
+     "name": "Scapegoat theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Contact hypothesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Model minority myth",
+     "tier": "niche"
+    },
+    {
+     "name": "White privilege",
+     "tier": "niche"
+    },
+    {
+     "name": "Color-blind racism",
+     "tier": "niche"
+    },
+    {
+     "name": "Racialization",
+     "tier": "niche"
+    },
+    {
+     "name": "Intersectionality",
+     "tier": "niche"
+    },
+    {
+     "name": "Redlining",
+     "tier": "niche"
+    },
+    {
+     "name": "Microaggressions",
+     "tier": "niche"
+    },
+    {
+     "name": "Ethnic enclave",
+     "tier": "niche"
+    },
+    {
+     "name": "Racial formation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Encoding",
+    "Chunking",
+    "Heuristic"
+   ]
+  },
+  {
+   "prompt": "Name a term about gender and family in sociology.",
+   "topic": "Family and Gender",
+   "answers": [
+    {
+     "name": "Gender roles",
+     "tier": "broad"
+    },
+    {
+     "name": "Nuclear family",
+     "tier": "broad"
+    },
+    {
+     "name": "Extended family",
+     "tier": "broad"
+    },
+    {
+     "name": "Marriage",
+     "tier": "broad"
+    },
+    {
+     "name": "Divorce",
+     "tier": "broad"
+    },
+    {
+     "name": "Gender socialization",
+     "tier": "medium"
+    },
+    {
+     "name": "Patriarchy",
+     "tier": "medium"
+    },
+    {
+     "name": "Matriarchy",
+     "tier": "medium"
+    },
+    {
+     "name": "Monogamy",
+     "tier": "medium"
+    },
+    {
+     "name": "Polygamy",
+     "tier": "medium"
+    },
+    {
+     "name": "Blended family",
+     "tier": "medium"
+    },
+    {
+     "name": "Polygyny",
+     "tier": "niche"
+    },
+    {
+     "name": "Polyandry",
+     "tier": "niche"
+    },
+    {
+     "name": "Endogamy",
+     "tier": "niche"
+    },
+    {
+     "name": "Exogamy",
+     "tier": "niche"
+    },
+    {
+     "name": "Matrilineal",
+     "tier": "niche"
+    },
+    {
+     "name": "Patrilineal",
+     "tier": "niche"
+    },
+    {
+     "name": "Second shift",
+     "tier": "niche"
+    },
+    {
+     "name": "Gender wage gap",
+     "tier": "niche"
+    },
+    {
+     "name": "Sex vs. gender",
+     "tier": "niche"
+    },
+    {
+     "name": "Cohabitation",
+     "tier": "niche"
+    },
+    {
+     "name": "Family of orientation",
+     "tier": "niche"
+    },
+    {
+     "name": "Family of procreation",
+     "tier": "niche"
+    },
+    {
+     "name": "Kinship",
+     "tier": "niche"
+    },
+    {
+     "name": "Glass escalator",
+     "tier": "niche"
+    },
+    {
+     "name": "Doing gender",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Myelin",
+    "Synapse",
+    "Dendrite"
+   ]
+  },
+  {
+   "prompt": "Name a social institution.",
+   "topic": "Institutions",
+   "answers": [
+    {
+     "name": "Family",
+     "tier": "broad"
+    },
+    {
+     "name": "Education",
+     "tier": "broad"
+    },
+    {
+     "name": "Religion",
+     "tier": "broad"
+    },
+    {
+     "name": "Government",
+     "tier": "broad"
+    },
+    {
+     "name": "Economy",
+     "tier": "broad"
+    },
+    {
+     "name": "Health care",
+     "tier": "medium",
+     "aliases": [
+      "medicine"
+     ]
+    },
+    {
+     "name": "Media",
+     "tier": "medium"
+    },
+    {
+     "name": "Criminal justice system",
+     "tier": "medium"
+    },
+    {
+     "name": "Military",
+     "tier": "medium"
+    },
+    {
+     "name": "Mass media",
+     "tier": "niche"
+    },
+    {
+     "name": "Science",
+     "tier": "niche"
+    },
+    {
+     "name": "Sports",
+     "tier": "niche"
+    },
+    {
+     "name": "Law",
+     "tier": "niche"
+    },
+    {
+     "name": "Politics",
+     "tier": "niche"
+    },
+    {
+     "name": "Total institutions",
+     "tier": "niche"
+    },
+    {
+     "name": "Welfare system",
+     "tier": "niche"
+    },
+    {
+     "name": "Market",
+     "tier": "niche"
+    },
+    {
+     "name": "Marriage",
+     "tier": "niche"
+    },
+    {
+     "name": "Bureaucracy",
+     "tier": "niche"
+    },
+    {
+     "name": "Civil society",
+     "tier": "niche"
+    },
+    {
+     "name": "Labor market",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Synapse",
+    "Cerebellum",
+    "Amygdala"
+   ]
+  },
+  {
+   "prompt": "Name a term about religion in sociology.",
+   "topic": "Institutions",
+   "answers": [
+    {
+     "name": "Religion",
+     "tier": "broad"
+    },
+    {
+     "name": "Church",
+     "tier": "broad"
+    },
+    {
+     "name": "Sect",
+     "tier": "broad"
+    },
+    {
+     "name": "Cult",
+     "tier": "broad"
+    },
+    {
+     "name": "Secularization",
+     "tier": "broad"
+    },
+    {
+     "name": "Denomination",
+     "tier": "medium"
+    },
+    {
+     "name": "Sacred",
+     "tier": "medium"
+    },
+    {
+     "name": "Profane",
+     "tier": "medium"
+    },
+    {
+     "name": "Rituals",
+     "tier": "medium"
+    },
+    {
+     "name": "Civil religion",
+     "tier": "medium"
+    },
+    {
+     "name": "Ecclesia",
+     "tier": "niche"
+    },
+    {
+     "name": "New religious movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Fundamentalism",
+     "tier": "niche"
+    },
+    {
+     "name": "Protestant ethic",
+     "tier": "niche"
+    },
+    {
+     "name": "Religiosity",
+     "tier": "niche"
+    },
+    {
+     "name": "Collective effervescence",
+     "tier": "niche"
+    },
+    {
+     "name": "Totem",
+     "tier": "niche"
+    },
+    {
+     "name": "Liberation theology",
+     "tier": "niche"
+    },
+    {
+     "name": "Religious pluralism",
+     "tier": "niche"
+    },
+    {
+     "name": "Charisma",
+     "tier": "niche"
+    },
+    {
+     "name": "Theodicy",
+     "tier": "niche"
+    },
+    {
+     "name": "Opium of the people",
+     "tier": "niche"
+    },
+    {
+     "name": "Megachurch",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Encoding",
+    "Synapse",
+    "Myelin"
+   ]
+  },
+  {
+   "prompt": "Name a term about stress and health.",
+   "topic": "Health Psychology",
+   "answers": [
+    {
+     "name": "Stress",
+     "tier": "broad"
+    },
+    {
+     "name": "Coping",
+     "tier": "broad"
+    },
+    {
+     "name": "Fight or flight",
+     "tier": "broad"
+    },
+    {
+     "name": "Burnout",
+     "tier": "broad"
+    },
+    {
+     "name": "General adaptation syndrome",
+     "tier": "medium"
+    },
+    {
+     "name": "Alarm reaction",
+     "tier": "medium"
+    },
+    {
+     "name": "Resistance",
+     "tier": "medium"
+    },
+    {
+     "name": "Exhaustion",
+     "tier": "medium"
+    },
+    {
+     "name": "Problem-focused coping",
+     "tier": "medium"
+    },
+    {
+     "name": "Emotion-focused coping",
+     "tier": "medium"
+    },
+    {
+     "name": "Type A personality",
+     "tier": "niche"
+    },
+    {
+     "name": "Type B personality",
+     "tier": "niche"
+    },
+    {
+     "name": "Psychoneuroimmunology",
+     "tier": "niche"
+    },
+    {
+     "name": "Eustress",
+     "tier": "niche"
+    },
+    {
+     "name": "Distress",
+     "tier": "niche"
+    },
+    {
+     "name": "Approach-approach conflict",
+     "tier": "niche"
+    },
+    {
+     "name": "Avoidance-avoidance conflict",
+     "tier": "niche"
+    },
+    {
+     "name": "Approach-avoidance conflict",
+     "tier": "niche"
+    },
+    {
+     "name": "Hans Selye",
+     "tier": "niche"
+    },
+    {
+     "name": "Tend and befriend",
+     "tier": "niche"
+    },
+    {
+     "name": "Social support",
+     "tier": "niche"
+    },
+    {
+     "name": "Daily hassles",
+     "tier": "niche"
+    },
+    {
+     "name": "Catastrophes",
+     "tier": "niche"
+    },
+    {
+     "name": "Resilience",
+     "tier": "niche"
+    },
+    {
+     "name": "Learned optimism",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Taste aversion",
+    "Shaping",
+    "Extinction"
+   ]
+  },
+  {
+   "prompt": "Name a term about attitudes and persuasion.",
+   "topic": "Social Psychology",
+   "answers": [
+    {
+     "name": "Attitude",
+     "tier": "broad"
+    },
+    {
+     "name": "Persuasion",
+     "tier": "broad"
+    },
+    {
+     "name": "Propaganda",
+     "tier": "broad"
+    },
+    {
+     "name": "Advertising",
+     "tier": "broad"
+    },
+    {
+     "name": "Cognitive dissonance",
+     "tier": "medium"
+    },
+    {
+     "name": "Central route",
+     "tier": "medium"
+    },
+    {
+     "name": "Peripheral route",
+     "tier": "medium"
+    },
+    {
+     "name": "Foot-in-the-door technique",
+     "tier": "medium"
+    },
+    {
+     "name": "Door-in-the-face technique",
+     "tier": "medium"
+    },
+    {
+     "name": "Elaboration likelihood model",
+     "tier": "medium"
+    },
+    {
+     "name": "Low-ball technique",
+     "tier": "niche"
+    },
+    {
+     "name": "Reciprocity norm",
+     "tier": "niche"
+    },
+    {
+     "name": "Mere exposure effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Role playing",
+     "tier": "niche"
+    },
+    {
+     "name": "Attitude inoculation",
+     "tier": "niche"
+    },
+    {
+     "name": "Sleeper effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Halo effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Social proof",
+     "tier": "niche"
+    },
+    {
+     "name": "Scarcity principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Consistency principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Authority principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Liking principle",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-perception theory",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Object permanence",
+    "Conservation",
+    "Egocentrism"
+   ]
+  },
+  {
+   "prompt": "Name a term about prosocial or antisocial behavior.",
+   "topic": "Social Psychology",
+   "answers": [
+    {
+     "name": "Altruism",
+     "tier": "broad"
+    },
+    {
+     "name": "Aggression",
+     "tier": "broad"
+    },
+    {
+     "name": "Bystander effect",
+     "tier": "broad"
+    },
+    {
+     "name": "Helping",
+     "tier": "broad"
+    },
+    {
+     "name": "Diffusion of responsibility",
+     "tier": "medium"
+    },
+    {
+     "name": "Frustration-aggression hypothesis",
+     "tier": "medium"
+    },
+    {
+     "name": "Social exchange theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Reciprocity norm",
+     "tier": "medium"
+    },
+    {
+     "name": "Social responsibility norm",
+     "tier": "medium"
+    },
+    {
+     "name": "Kitty Genovese",
+     "tier": "niche"
+    },
+    {
+     "name": "Good Samaritan experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Social trap",
+     "tier": "niche"
+    },
+    {
+     "name": "Superordinate goals",
+     "tier": "niche"
+    },
+    {
+     "name": "GRIT strategy",
+     "tier": "niche"
+    },
+    {
+     "name": "Robbers Cave",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative deprivation",
+     "tier": "niche"
+    },
+    {
+     "name": "Hostile aggression",
+     "tier": "niche"
+    },
+    {
+     "name": "Instrumental aggression",
+     "tier": "niche"
+    },
+    {
+     "name": "Empathy-altruism hypothesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Kin selection",
+     "tier": "niche"
+    },
+    {
+     "name": "Mirror-image perceptions",
+     "tier": "niche"
+    },
+    {
+     "name": "Peacemaking",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Shaping",
+    "Chunking",
+    "Priming"
+   ]
+  },
+  {
+   "prompt": "Name a term about language development or language theory.",
+   "topic": "Cognition",
+   "answers": [
+    {
+     "name": "Babbling",
+     "tier": "broad"
+    },
+    {
+     "name": "Grammar",
+     "tier": "broad"
+    },
+    {
+     "name": "Vocabulary",
+     "tier": "broad"
+    },
+    {
+     "name": "One-word stage",
+     "tier": "broad"
+    },
+    {
+     "name": "Two-word stage",
+     "tier": "broad"
+    },
+    {
+     "name": "Telegraphic speech",
+     "tier": "medium"
+    },
+    {
+     "name": "Phoneme",
+     "tier": "medium"
+    },
+    {
+     "name": "Morpheme",
+     "tier": "medium"
+    },
+    {
+     "name": "Syntax",
+     "tier": "medium"
+    },
+    {
+     "name": "Semantics",
+     "tier": "medium"
+    },
+    {
+     "name": "Critical period",
+     "tier": "medium"
+    },
+    {
+     "name": "Language acquisition device",
+     "tier": "niche"
+    },
+    {
+     "name": "Universal grammar",
+     "tier": "niche"
+    },
+    {
+     "name": "Noam Chomsky",
+     "tier": "niche"
+    },
+    {
+     "name": "Overgeneralization",
+     "tier": "niche",
+     "aliases": [
+      "overregularization"
+     ]
+    },
+    {
+     "name": "Linguistic relativity",
+     "tier": "niche",
+     "aliases": [
+      "Sapir-Whorf hypothesis"
+     ]
+    },
+    {
+     "name": "Aphasia",
+     "tier": "niche"
+    },
+    {
+     "name": "Broca's aphasia",
+     "tier": "niche"
+    },
+    {
+     "name": "Wernicke's aphasia",
+     "tier": "niche"
+    },
+    {
+     "name": "Cooing",
+     "tier": "niche"
+    },
+    {
+     "name": "Pragmatics",
+     "tier": "niche"
+    },
+    {
+     "name": "Holophrase",
+     "tier": "niche"
+    },
+    {
+     "name": "Bilingual advantage",
+     "tier": "niche"
+    },
+    {
+     "name": "Receptive language",
+     "tier": "niche"
+    },
+    {
+     "name": "Productive language",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Classical conditioning",
+    "Spontaneous recovery",
+    "Extinction"
+   ]
+  },
+  {
+   "prompt": "Name a type of sociological research method or ethics concept.",
+   "topic": "Research Methods",
+   "answers": [
+    {
+     "name": "Survey",
+     "tier": "broad"
+    },
+    {
+     "name": "Interview",
+     "tier": "broad"
+    },
+    {
+     "name": "Ethnography",
+     "tier": "broad"
+    },
+    {
+     "name": "Participant observation",
+     "tier": "broad"
+    },
+    {
+     "name": "Secondary data analysis",
+     "tier": "medium"
+    },
+    {
+     "name": "Content analysis",
+     "tier": "medium"
+    },
+    {
+     "name": "Field research",
+     "tier": "medium"
+    },
+    {
+     "name": "Case study",
+     "tier": "medium"
+    },
+    {
+     "name": "Focus group",
+     "tier": "medium"
+    },
+    {
+     "name": "Census data",
+     "tier": "medium"
+    },
+    {
+     "name": "Qualitative research",
+     "tier": "niche"
+    },
+    {
+     "name": "Quantitative research",
+     "tier": "niche"
+    },
+    {
+     "name": "Mixed methods",
+     "tier": "niche"
+    },
+    {
+     "name": "Informed consent",
+     "tier": "niche"
+    },
+    {
+     "name": "Confidentiality",
+     "tier": "niche"
+    },
+    {
+     "name": "Anonymity",
+     "tier": "niche"
+    },
+    {
+     "name": "Value neutrality",
+     "tier": "niche"
+    },
+    {
+     "name": "Hawthorne effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Grounded theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Triangulation",
+     "tier": "niche"
+    },
+    {
+     "name": "Sampling frame",
+     "tier": "niche"
+    },
+    {
+     "name": "Stratified sampling",
+     "tier": "niche"
+    },
+    {
+     "name": "Snowball sampling",
+     "tier": "niche"
+    },
+    {
+     "name": "Longitudinal panel",
+     "tier": "niche"
+    },
+    {
+     "name": "Code of ethics",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Titration",
+    "Spectroscopy",
+    "Chromatography"
+   ]
+  },
+  {
+   "prompt": "Name a social movement or a stage of social change.",
+   "topic": "Social Change",
+   "answers": [
+    {
+     "name": "Civil rights movement",
+     "tier": "broad"
+    },
+    {
+     "name": "Women's movement",
+     "tier": "broad",
+     "aliases": [
+      "feminist movement"
+     ]
+    },
+    {
+     "name": "Environmental movement",
+     "tier": "broad"
+    },
+    {
+     "name": "Labor movement",
+     "tier": "broad"
+    },
+    {
+     "name": "Emergence",
+     "tier": "medium"
+    },
+    {
+     "name": "Coalescence",
+     "tier": "medium"
+    },
+    {
+     "name": "Bureaucratization",
+     "tier": "medium"
+    },
+    {
+     "name": "Decline",
+     "tier": "medium"
+    },
+    {
+     "name": "Resource mobilization theory",
+     "tier": "medium"
+    },
+    {
+     "name": "Relative deprivation",
+     "tier": "medium"
+    },
+    {
+     "name": "Reform movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Revolutionary movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Redemptive movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Alternative movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Resistance movement",
+     "tier": "niche"
+    },
+    {
+     "name": "Collective behavior",
+     "tier": "niche"
+    },
+    {
+     "name": "Mass hysteria",
+     "tier": "niche"
+    },
+    {
+     "name": "Moral panic",
+     "tier": "niche"
+    },
+    {
+     "name": "Value-added theory",
+     "tier": "niche"
+    },
+    {
+     "name": "Political process theory",
+     "tier": "niche"
+    },
+    {
+     "name": "New social movements",
+     "tier": "niche"
+    },
+    {
+     "name": "Diffusion of innovations",
+     "tier": "niche"
+    },
+    {
+     "name": "Modernization",
+     "tier": "niche"
+    },
+    {
+     "name": "Cultural lag",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Encoding",
+    "Synapse",
+    "Myelin"
+   ]
+  },
+  {
+   "prompt": "Name a cognitive bias or social-thinking error.",
+   "topic": "Social Psychology",
+   "answers": [
+    {
+     "name": "Confirmation bias",
+     "tier": "broad"
+    },
+    {
+     "name": "Stereotyping",
+     "tier": "broad"
+    },
+    {
+     "name": "Hindsight bias",
+     "tier": "broad"
+    },
+    {
+     "name": "Overconfidence",
+     "tier": "broad"
+    },
+    {
+     "name": "Fundamental attribution error",
+     "tier": "medium"
+    },
+    {
+     "name": "Self-serving bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Halo effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Just-world fallacy",
+     "tier": "medium"
+    },
+    {
+     "name": "Actor-observer bias",
+     "tier": "medium"
+    },
+    {
+     "name": "Ingroup bias",
+     "tier": "niche"
+    },
+    {
+     "name": "False consensus effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Spotlight effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Illusory correlation",
+     "tier": "niche"
+    },
+    {
+     "name": "Optimism bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Dunning-Kruger effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Bandwagon effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Status quo bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Negativity bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Belief perseverance",
+     "tier": "niche"
+    },
+    {
+     "name": "Anchoring bias",
+     "tier": "niche"
+    },
+    {
+     "name": "Availability heuristic",
+     "tier": "niche"
+    },
+    {
+     "name": "Planning fallacy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Classical conditioning",
+    "Myelin sheath",
+    "Object permanence"
+   ]
+  },
+  {
+   "prompt": "Name a part of the nervous system's organization.",
+   "topic": "Biological Bases",
+   "answers": [
+    {
+     "name": "Central nervous system",
+     "tier": "broad"
+    },
+    {
+     "name": "Peripheral nervous system",
+     "tier": "broad"
+    },
+    {
+     "name": "Brain",
+     "tier": "broad"
+    },
+    {
+     "name": "Spinal cord",
+     "tier": "broad"
+    },
+    {
+     "name": "Autonomic nervous system",
+     "tier": "medium"
+    },
+    {
+     "name": "Somatic nervous system",
+     "tier": "medium"
+    },
+    {
+     "name": "Sympathetic nervous system",
+     "tier": "medium"
+    },
+    {
+     "name": "Parasympathetic nervous system",
+     "tier": "medium"
+    },
+    {
+     "name": "Endocrine system",
+     "tier": "niche"
+    },
+    {
+     "name": "Reflex arc",
+     "tier": "niche"
+    },
+    {
+     "name": "Afferent neurons",
+     "tier": "niche"
+    },
+    {
+     "name": "Efferent neurons",
+     "tier": "niche"
+    },
+    {
+     "name": "Enteric nervous system",
+     "tier": "niche"
+    },
+    {
+     "name": "Cranial nerves",
+     "tier": "niche"
+    },
+    {
+     "name": "Spinal nerves",
+     "tier": "niche"
+    },
+    {
+     "name": "Neural networks",
+     "tier": "niche"
+    },
+    {
+     "name": "Plasticity",
+     "tier": "niche"
+    },
+    {
+     "name": "Fight or flight response",
+     "tier": "niche"
+    },
+    {
+     "name": "Rest and digest",
+     "tier": "niche"
+    },
+    {
+     "name": "Vagus nerve",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Circulatory system",
+    "Digestive system",
+    "Skeletal system"
+   ]
+  },
+  {
+   "prompt": "Name a factor in attraction or relationships.",
+   "topic": "Social Psychology",
+   "answers": [
+    {
+     "name": "Proximity",
+     "tier": "broad"
+    },
+    {
+     "name": "Physical attractiveness",
+     "tier": "broad"
+    },
+    {
+     "name": "Similarity",
+     "tier": "broad"
+    },
+    {
+     "name": "Familiarity",
+     "tier": "broad"
+    },
+    {
+     "name": "Mere exposure effect",
+     "tier": "medium"
+    },
+    {
+     "name": "Reciprocal liking",
+     "tier": "medium"
+    },
+    {
+     "name": "Passionate love",
+     "tier": "medium"
+    },
+    {
+     "name": "Companionate love",
+     "tier": "medium"
+    },
+    {
+     "name": "Self-disclosure",
+     "tier": "medium"
+    },
+    {
+     "name": "Equity",
+     "tier": "niche"
+    },
+    {
+     "name": "Matching hypothesis",
+     "tier": "niche"
+    },
+    {
+     "name": "Two-factor theory of love",
+     "tier": "niche"
+    },
+    {
+     "name": "Sternberg's triangular theory of love",
+     "tier": "niche"
+    },
+    {
+     "name": "Intimacy",
+     "tier": "niche"
+    },
+    {
+     "name": "Commitment",
+     "tier": "niche"
+    },
+    {
+     "name": "Attachment style",
+     "tier": "niche"
+    },
+    {
+     "name": "Halo effect",
+     "tier": "niche"
+    },
+    {
+     "name": "Social exchange",
+     "tier": "niche"
+    },
+    {
+     "name": "Complementarity",
+     "tier": "niche"
+    },
+    {
+     "name": "Mere repeated exposure",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Shaping",
+    "Chunking",
+    "Encoding"
+   ]
+  }
+ ],
+ "decoys": [
+  "Photosynthesis",
+  "Derivative",
+  "Sonnet",
+  "Mitochondria",
+  "Federalism",
+  "Gerrymandering",
+  "Velocity",
+  "Covalent bond",
+  "Plate tectonics",
+  "Iambic pentameter"
+ ]
+}

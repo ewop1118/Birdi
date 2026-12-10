@@ -1,0 +1,4531 @@
+{
+ "id": "physics-c-mechanics",
+ "questions": [
+  {
+   "prompt": "Name a pair of quantities related by a derivative or integral in kinematics.",
+   "topic": "Kinematics with Calculus",
+   "answers": [
+    {
+     "name": "Position and velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Velocity and acceleration",
+     "tier": "broad"
+    },
+    {
+     "name": "Displacement",
+     "tier": "broad"
+    },
+    {
+     "name": "Derivative",
+     "tier": "broad"
+    },
+    {
+     "name": "Integral",
+     "tier": "broad"
+    },
+    {
+     "name": "Acceleration and jerk",
+     "tier": "medium"
+    },
+    {
+     "name": "Slope",
+     "tier": "medium"
+    },
+    {
+     "name": "Area under the curve",
+     "tier": "medium"
+    },
+    {
+     "name": "Antiderivative",
+     "tier": "medium"
+    },
+    {
+     "name": "Instantaneous velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Instantaneous acceleration",
+     "tier": "medium"
+    },
+    {
+     "name": "dx/dt",
+     "tier": "niche",
+     "aliases": [
+      "dx dt"
+     ]
+    },
+    {
+     "name": "dv/dt",
+     "tier": "niche",
+     "aliases": [
+      "dv dt"
+     ]
+    },
+    {
+     "name": "Second derivative of position",
+     "tier": "niche"
+    },
+    {
+     "name": "Chain rule",
+     "tier": "niche"
+    },
+    {
+     "name": "v dv/dx",
+     "tier": "niche"
+    },
+    {
+     "name": "Definite integral",
+     "tier": "niche"
+    },
+    {
+     "name": "Initial conditions",
+     "tier": "niche"
+    },
+    {
+     "name": "Constant of integration",
+     "tier": "niche"
+    },
+    {
+     "name": "Jerk",
+     "tier": "niche"
+    },
+    {
+     "name": "Snap",
+     "tier": "niche"
+    },
+    {
+     "name": "Separation of variables",
+     "tier": "niche"
+    },
+    {
+     "name": "Fundamental theorem of calculus",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gauss's law",
+    "Electric potential",
+    "Flux"
+   ]
+  },
+  {
+   "prompt": "Name a position function shape and what its derivatives tell you.",
+   "topic": "Kinematics with Calculus",
+   "answers": [
+    {
+     "name": "Parabola",
+     "tier": "broad"
+    },
+    {
+     "name": "Linear",
+     "tier": "broad",
+     "aliases": [
+      "straight line"
+     ]
+    },
+    {
+     "name": "Constant velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Constant acceleration",
+     "tier": "broad"
+    },
+    {
+     "name": "Cubic",
+     "tier": "medium"
+    },
+    {
+     "name": "Sinusoidal",
+     "tier": "medium",
+     "aliases": [
+      "sine"
+     ]
+    },
+    {
+     "name": "Exponential",
+     "tier": "medium"
+    },
+    {
+     "name": "Maximum",
+     "tier": "medium"
+    },
+    {
+     "name": "Minimum",
+     "tier": "medium"
+    },
+    {
+     "name": "Turning point",
+     "tier": "medium"
+    },
+    {
+     "name": "Inflection point",
+     "tier": "niche"
+    },
+    {
+     "name": "Concave up",
+     "tier": "niche"
+    },
+    {
+     "name": "Concave down",
+     "tier": "niche"
+    },
+    {
+     "name": "Critical point",
+     "tier": "niche"
+    },
+    {
+     "name": "Zero velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Changing acceleration",
+     "tier": "niche"
+    },
+    {
+     "name": "Polynomial",
+     "tier": "niche"
+    },
+    {
+     "name": "Exponential decay",
+     "tier": "niche"
+    },
+    {
+     "name": "Logarithmic",
+     "tier": "niche"
+    },
+    {
+     "name": "Asymptote",
+     "tier": "niche"
+    },
+    {
+     "name": "Velocity sign change",
+     "tier": "niche"
+    },
+    {
+     "name": "Speed increasing when v and a share sign",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Histogram",
+    "Normal curve",
+    "Box plot"
+   ]
+  },
+  {
+   "prompt": "Name a force that depends on velocity.",
+   "topic": "Dynamics",
+   "answers": [
+    {
+     "name": "Air resistance",
+     "tier": "broad",
+     "aliases": [
+      "drag"
+     ]
+    },
+    {
+     "name": "Friction in fluids",
+     "tier": "broad",
+     "aliases": [
+      "fluid friction"
+     ]
+    },
+    {
+     "name": "Drag force",
+     "tier": "broad"
+    },
+    {
+     "name": "Linear drag",
+     "tier": "medium",
+     "aliases": [
+      "bv"
+     ]
+    },
+    {
+     "name": "Quadratic drag",
+     "tier": "medium",
+     "aliases": [
+      "bv squared"
+     ]
+    },
+    {
+     "name": "Viscous drag",
+     "tier": "medium"
+    },
+    {
+     "name": "Magnetic force",
+     "tier": "medium"
+    },
+    {
+     "name": "Stokes' drag",
+     "tier": "niche"
+    },
+    {
+     "name": "Lorentz force",
+     "tier": "niche"
+    },
+    {
+     "name": "Coriolis force",
+     "tier": "niche"
+    },
+    {
+     "name": "Terminal velocity regime",
+     "tier": "niche"
+    },
+    {
+     "name": "Damping force",
+     "tier": "niche"
+    },
+    {
+     "name": "Eddy current braking",
+     "tier": "niche"
+    },
+    {
+     "name": "Velocity-dependent resistive force",
+     "tier": "niche"
+    },
+    {
+     "name": "Lift",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gravity",
+    "Spring force",
+    "Normal force",
+    "Tension"
+   ]
+  },
+  {
+   "prompt": "Name a feature of motion with linear drag (F = -bv).",
+   "topic": "Dynamics",
+   "answers": [
+    {
+     "name": "Terminal velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Exponential",
+     "tier": "broad"
+    },
+    {
+     "name": "Drag coefficient",
+     "tier": "broad",
+     "aliases": [
+      "b"
+     ]
+    },
+    {
+     "name": "Time constant",
+     "tier": "medium",
+     "aliases": [
+      "tau",
+      "m over b"
+     ]
+    },
+    {
+     "name": "Differential equation",
+     "tier": "medium"
+    },
+    {
+     "name": "Exponential decay",
+     "tier": "medium"
+    },
+    {
+     "name": "Approaches a limit",
+     "tier": "medium"
+    },
+    {
+     "name": "Asymptote",
+     "tier": "medium"
+    },
+    {
+     "name": "v = vT(1 - e^(-t/tau))",
+     "tier": "niche"
+    },
+    {
+     "name": "Separation of variables",
+     "tier": "niche"
+    },
+    {
+     "name": "Natural log",
+     "tier": "niche"
+    },
+    {
+     "name": "mg = bv at terminal velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "63 percent",
+     "tier": "niche"
+    },
+    {
+     "name": "Characteristic time",
+     "tier": "niche"
+    },
+    {
+     "name": "Integrating factor",
+     "tier": "niche"
+    },
+    {
+     "name": "Velocity never quite reaches vT",
+     "tier": "niche"
+    },
+    {
+     "name": "Acceleration decays exponentially",
+     "tier": "niche"
+    },
+    {
+     "name": "Stokes' law",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Simple harmonic motion",
+    "Parabolic path",
+    "Constant acceleration"
+   ]
+  },
+  {
+   "prompt": "Name a situation solved with Newton's second law and a system of equations.",
+   "topic": "Dynamics",
+   "answers": [
+    {
+     "name": "Atwood machine",
+     "tier": "broad"
+    },
+    {
+     "name": "Inclined plane",
+     "tier": "broad",
+     "aliases": [
+      "incline"
+     ]
+    },
+    {
+     "name": "Pulley",
+     "tier": "broad"
+    },
+    {
+     "name": "Elevator",
+     "tier": "broad"
+    },
+    {
+     "name": "Block on a block",
+     "tier": "medium",
+     "aliases": [
+      "stacked blocks"
+     ]
+    },
+    {
+     "name": "Two blocks connected by a string",
+     "tier": "medium"
+    },
+    {
+     "name": "Modified Atwood machine",
+     "tier": "medium"
+    },
+    {
+     "name": "Banked curve",
+     "tier": "medium"
+    },
+    {
+     "name": "Conical pendulum",
+     "tier": "medium"
+    },
+    {
+     "name": "Tension in a rope",
+     "tier": "medium"
+    },
+    {
+     "name": "Accelerating incline",
+     "tier": "niche"
+    },
+    {
+     "name": "Rope with mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Massive pulley",
+     "tier": "niche"
+    },
+    {
+     "name": "Block on a wedge",
+     "tier": "niche"
+    },
+    {
+     "name": "Hanging chain",
+     "tier": "niche"
+    },
+    {
+     "name": "Car on a hill crest",
+     "tier": "niche"
+    },
+    {
+     "name": "Vertical circle",
+     "tier": "niche"
+    },
+    {
+     "name": "Monkey and bananas problem",
+     "tier": "niche"
+    },
+    {
+     "name": "Frictionless pulley",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal force on a curve",
+     "tier": "niche"
+    },
+    {
+     "name": "Apparent weight in an accelerating elevator",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gauss surface",
+    "RC circuit",
+    "Solenoid"
+   ]
+  },
+  {
+   "prompt": "Name a term from work done by a variable force.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Work",
+     "tier": "broad"
+    },
+    {
+     "name": "Integral of F dx",
+     "tier": "broad",
+     "aliases": [
+      "integral"
+     ]
+    },
+    {
+     "name": "Area under force-position graph",
+     "tier": "broad"
+    },
+    {
+     "name": "Spring",
+     "tier": "broad"
+    },
+    {
+     "name": "Hooke's law",
+     "tier": "medium"
+    },
+    {
+     "name": "Work done by a spring",
+     "tier": "medium",
+     "aliases": [
+      "one half kx squared"
+     ]
+    },
+    {
+     "name": "Variable force",
+     "tier": "medium"
+    },
+    {
+     "name": "Line integral",
+     "tier": "medium"
+    },
+    {
+     "name": "Dot product",
+     "tier": "medium"
+    },
+    {
+     "name": "Path independent",
+     "tier": "niche"
+    },
+    {
+     "name": "Conservative force",
+     "tier": "niche"
+    },
+    {
+     "name": "Work-energy theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Power = F dot v",
+     "tier": "niche"
+    },
+    {
+     "name": "Power = dW/dt",
+     "tier": "niche"
+    },
+    {
+     "name": "Nonconservative work",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravitational work at large distances",
+     "tier": "niche"
+    },
+    {
+     "name": "Force as negative gradient of potential",
+     "tier": "niche"
+    },
+    {
+     "name": "Path integral",
+     "tier": "niche"
+    },
+    {
+     "name": "Work along a closed path is zero",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Electric potential energy of a capacitor",
+    "Magnetic flux",
+    "EMF"
+   ]
+  },
+  {
+   "prompt": "Name a relation between force and potential energy.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Potential energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Force",
+     "tier": "broad"
+    },
+    {
+     "name": "Slope",
+     "tier": "broad"
+    },
+    {
+     "name": "Negative derivative",
+     "tier": "broad"
+    },
+    {
+     "name": "F = -dU/dx",
+     "tier": "medium"
+    },
+    {
+     "name": "Equilibrium",
+     "tier": "medium"
+    },
+    {
+     "name": "Stable equilibrium",
+     "tier": "medium"
+    },
+    {
+     "name": "Unstable equilibrium",
+     "tier": "medium"
+    },
+    {
+     "name": "Potential energy curve",
+     "tier": "medium"
+    },
+    {
+     "name": "Neutral equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Turning points",
+     "tier": "niche"
+    },
+    {
+     "name": "Potential well",
+     "tier": "niche"
+    },
+    {
+     "name": "Gradient",
+     "tier": "niche"
+    },
+    {
+     "name": "Bound orbit",
+     "tier": "niche"
+    },
+    {
+     "name": "Unbound orbit",
+     "tier": "niche"
+    },
+    {
+     "name": "Second derivative test",
+     "tier": "niche"
+    },
+    {
+     "name": "Conservative force field",
+     "tier": "niche"
+    },
+    {
+     "name": "Classically forbidden region",
+     "tier": "niche"
+    },
+    {
+     "name": "Lennard-Jones potential",
+     "tier": "niche"
+    },
+    {
+     "name": "Effective potential",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Magnetic dipole",
+    "Capacitor",
+    "Faraday's law"
+   ]
+  },
+  {
+   "prompt": "Name a type of equilibrium or what tells you which it is.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Stable",
+     "tier": "broad"
+    },
+    {
+     "name": "Unstable",
+     "tier": "broad"
+    },
+    {
+     "name": "Neutral",
+     "tier": "broad"
+    },
+    {
+     "name": "Minimum of potential energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Maximum of potential energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Flat potential energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Restoring force",
+     "tier": "medium"
+    },
+    {
+     "name": "Second derivative positive",
+     "tier": "niche"
+    },
+    {
+     "name": "Second derivative negative",
+     "tier": "niche"
+    },
+    {
+     "name": "Metastable",
+     "tier": "niche"
+    },
+    {
+     "name": "Saddle point",
+     "tier": "niche"
+    },
+    {
+     "name": "Small oscillations about a minimum",
+     "tier": "niche"
+    },
+    {
+     "name": "Ball in a bowl",
+     "tier": "niche"
+    },
+    {
+     "name": "Pencil on its tip",
+     "tier": "niche"
+    },
+    {
+     "name": "Ball on a flat table",
+     "tier": "niche"
+    },
+    {
+     "name": "Static equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Translational equilibrium",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotational equilibrium",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Thermal equilibrium",
+    "Chemical equilibrium",
+    "Hardy-Weinberg"
+   ]
+  },
+  {
+   "prompt": "Name a term from power in mechanics.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Power",
+     "tier": "broad"
+    },
+    {
+     "name": "Watt",
+     "tier": "broad"
+    },
+    {
+     "name": "Horsepower",
+     "tier": "broad"
+    },
+    {
+     "name": "Rate of doing work",
+     "tier": "broad"
+    },
+    {
+     "name": "P = Fv",
+     "tier": "medium"
+    },
+    {
+     "name": "Average power",
+     "tier": "medium"
+    },
+    {
+     "name": "Instantaneous power",
+     "tier": "medium"
+    },
+    {
+     "name": "Efficiency",
+     "tier": "medium"
+    },
+    {
+     "name": "P = dW/dt",
+     "tier": "niche"
+    },
+    {
+     "name": "P = dE/dt",
+     "tier": "niche"
+    },
+    {
+     "name": "Power delivered by an engine",
+     "tier": "niche"
+    },
+    {
+     "name": "Power against drag",
+     "tier": "niche"
+    },
+    {
+     "name": "Integral of power over time",
+     "tier": "niche"
+    },
+    {
+     "name": "Torque times angular velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotational power",
+     "tier": "niche"
+    },
+    {
+     "name": "Joules per second",
+     "tier": "niche"
+    },
+    {
+     "name": "Power of a pump",
+     "tier": "niche"
+    },
+    {
+     "name": "Dot product F dot v",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Electric power P = IV",
+    "Resistance",
+    "Inductance"
+   ]
+  },
+  {
+   "prompt": "Name a formula or method for finding the center of mass.",
+   "topic": "Systems of Particles",
+   "answers": [
+    {
+     "name": "Center of mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Weighted average",
+     "tier": "broad"
+    },
+    {
+     "name": "Symmetry",
+     "tier": "broad"
+    },
+    {
+     "name": "Integral of x dm",
+     "tier": "medium"
+    },
+    {
+     "name": "Sum of m x over total mass",
+     "tier": "medium"
+    },
+    {
+     "name": "Linear mass density",
+     "tier": "medium",
+     "aliases": [
+      "lambda"
+     ]
+    },
+    {
+     "name": "Uniform rod",
+     "tier": "medium"
+    },
+    {
+     "name": "Composite object",
+     "tier": "medium"
+    },
+    {
+     "name": "Nonuniform rod",
+     "tier": "niche"
+    },
+    {
+     "name": "Surface mass density",
+     "tier": "niche",
+     "aliases": [
+      "sigma"
+     ]
+    },
+    {
+     "name": "Volume mass density",
+     "tier": "niche",
+     "aliases": [
+      "rho"
+     ]
+    },
+    {
+     "name": "Triangle centroid",
+     "tier": "niche"
+    },
+    {
+     "name": "Semicircle",
+     "tier": "niche"
+    },
+    {
+     "name": "Hemisphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Cone",
+     "tier": "niche"
+    },
+    {
+     "name": "dm = lambda dx",
+     "tier": "niche"
+    },
+    {
+     "name": "Negative mass method",
+     "tier": "niche"
+    },
+    {
+     "name": "Moment of a mass distribution",
+     "tier": "niche"
+    },
+    {
+     "name": "Center of gravity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Center of charge",
+    "Gauss's law",
+    "Equipotential"
+   ]
+  },
+  {
+   "prompt": "Name a fact about the motion of a system's center of mass.",
+   "topic": "Systems of Particles",
+   "answers": [
+    {
+     "name": "Momentum",
+     "tier": "broad"
+    },
+    {
+     "name": "External force",
+     "tier": "broad"
+    },
+    {
+     "name": "Constant velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Internal forces cancel",
+     "tier": "broad"
+    },
+    {
+     "name": "Net external force = M a_cm",
+     "tier": "medium"
+    },
+    {
+     "name": "Conservation of momentum",
+     "tier": "medium"
+    },
+    {
+     "name": "Isolated system",
+     "tier": "medium"
+    },
+    {
+     "name": "Explosion",
+     "tier": "medium"
+    },
+    {
+     "name": "Projectile fragments",
+     "tier": "medium"
+    },
+    {
+     "name": "Center of mass frame",
+     "tier": "niche"
+    },
+    {
+     "name": "Reduced mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Rocket equation",
+     "tier": "niche"
+    },
+    {
+     "name": "Variable mass system",
+     "tier": "niche"
+    },
+    {
+     "name": "Thrust",
+     "tier": "niche"
+    },
+    {
+     "name": "Two-body problem",
+     "tier": "niche"
+    },
+    {
+     "name": "Person walking on a boat",
+     "tier": "niche"
+    },
+    {
+     "name": "Center of mass follows a parabola",
+     "tier": "niche"
+    },
+    {
+     "name": "Velocity of center of mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Total momentum = M v_cm",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Electric dipole moment",
+    "Center of charge",
+    "Magnetic moment"
+   ]
+  },
+  {
+   "prompt": "Name a term from impulse with a time-varying force.",
+   "topic": "Momentum",
+   "answers": [
+    {
+     "name": "Impulse",
+     "tier": "broad"
+    },
+    {
+     "name": "Integral of F dt",
+     "tier": "broad"
+    },
+    {
+     "name": "Area under force-time graph",
+     "tier": "broad"
+    },
+    {
+     "name": "Change in momentum",
+     "tier": "broad"
+    },
+    {
+     "name": "Impulse-momentum theorem",
+     "tier": "medium"
+    },
+    {
+     "name": "Average force",
+     "tier": "medium"
+    },
+    {
+     "name": "Collision time",
+     "tier": "medium"
+    },
+    {
+     "name": "Newton-second",
+     "tier": "medium"
+    },
+    {
+     "name": "F = dp/dt",
+     "tier": "niche"
+    },
+    {
+     "name": "Variable mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Rocket thrust",
+     "tier": "niche"
+    },
+    {
+     "name": "Ballistic pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Coefficient of restitution",
+     "tier": "niche"
+    },
+    {
+     "name": "Elastic collision in center of mass frame",
+     "tier": "niche"
+    },
+    {
+     "name": "Momentum flux",
+     "tier": "niche"
+    },
+    {
+     "name": "Impulse approximation",
+     "tier": "niche"
+    },
+    {
+     "name": "Delta p",
+     "tier": "niche"
+    },
+    {
+     "name": "Peak force",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Faraday's law",
+    "Inductance",
+    "EMF"
+   ]
+  },
+  {
+   "prompt": "Name a step or result from analyzing a collision.",
+   "topic": "Momentum",
+   "answers": [
+    {
+     "name": "Conservation of momentum",
+     "tier": "broad"
+    },
+    {
+     "name": "Elastic collision",
+     "tier": "broad"
+    },
+    {
+     "name": "Inelastic collision",
+     "tier": "broad"
+    },
+    {
+     "name": "Perfectly inelastic collision",
+     "tier": "broad"
+    },
+    {
+     "name": "Kinetic energy conserved",
+     "tier": "medium"
+    },
+    {
+     "name": "Kinetic energy lost",
+     "tier": "medium"
+    },
+    {
+     "name": "Final velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Stick together",
+     "tier": "medium"
+    },
+    {
+     "name": "Two-dimensional collision",
+     "tier": "medium"
+    },
+    {
+     "name": "Components",
+     "tier": "medium"
+    },
+    {
+     "name": "Relative velocity reverses",
+     "tier": "niche"
+    },
+    {
+     "name": "Equal masses exchange velocities",
+     "tier": "niche"
+    },
+    {
+     "name": "Coefficient of restitution",
+     "tier": "niche"
+    },
+    {
+     "name": "Center of mass velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Glancing angle 90 degrees",
+     "tier": "niche"
+    },
+    {
+     "name": "Ballistic pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Recoil velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Kinetic energy fraction lost",
+     "tier": "niche"
+    },
+    {
+     "name": "Momentum vector diagram",
+     "tier": "niche"
+    },
+    {
+     "name": "Impulse on each object equal and opposite",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gauss's law",
+    "Kirchhoff's rules",
+    "Lenz's law"
+   ]
+  },
+  {
+   "prompt": "Name a rotational kinematics quantity.",
+   "topic": "Rotation",
+   "answers": [
+    {
+     "name": "Angular position",
+     "tier": "broad",
+     "aliases": [
+      "theta"
+     ]
+    },
+    {
+     "name": "Angular velocity",
+     "tier": "broad",
+     "aliases": [
+      "omega"
+     ]
+    },
+    {
+     "name": "Angular acceleration",
+     "tier": "broad",
+     "aliases": [
+      "alpha"
+     ]
+    },
+    {
+     "name": "Radian",
+     "tier": "broad",
+     "aliases": [
+      "radians"
+     ]
+    },
+    {
+     "name": "Angular displacement",
+     "tier": "medium"
+    },
+    {
+     "name": "Tangential speed",
+     "tier": "medium"
+    },
+    {
+     "name": "Tangential acceleration",
+     "tier": "medium"
+    },
+    {
+     "name": "Centripetal acceleration",
+     "tier": "medium"
+    },
+    {
+     "name": "Period",
+     "tier": "medium"
+    },
+    {
+     "name": "Frequency",
+     "tier": "medium"
+    },
+    {
+     "name": "v = r omega",
+     "tier": "niche"
+    },
+    {
+     "name": "a_t = r alpha",
+     "tier": "niche"
+    },
+    {
+     "name": "a_c = omega squared r",
+     "tier": "niche"
+    },
+    {
+     "name": "Revolutions per second",
+     "tier": "niche"
+    },
+    {
+     "name": "dtheta/dt",
+     "tier": "niche"
+    },
+    {
+     "name": "domega/dt",
+     "tier": "niche"
+    },
+    {
+     "name": "Angular jerk",
+     "tier": "niche"
+    },
+    {
+     "name": "Constant angular acceleration",
+     "tier": "niche"
+    },
+    {
+     "name": "Arc length",
+     "tier": "niche"
+    },
+    {
+     "name": "Right-hand rule",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Magnetic field",
+    "Electric field",
+    "Flux"
+   ]
+  },
+  {
+   "prompt": "Name a shape and its moment of inertia formula.",
+   "topic": "Rotation",
+   "answers": [
+    {
+     "name": "Solid sphere",
+     "tier": "broad"
+    },
+    {
+     "name": "Hollow sphere",
+     "tier": "broad",
+     "aliases": [
+      "spherical shell"
+     ]
+    },
+    {
+     "name": "Solid cylinder",
+     "tier": "broad",
+     "aliases": [
+      "disk"
+     ]
+    },
+    {
+     "name": "Rod",
+     "tier": "broad"
+    },
+    {
+     "name": "Hoop",
+     "tier": "broad",
+     "aliases": [
+      "ring"
+     ]
+    },
+    {
+     "name": "Rod about center",
+     "tier": "medium",
+     "aliases": [
+      "one twelfth M L squared"
+     ]
+    },
+    {
+     "name": "Rod about end",
+     "tier": "medium",
+     "aliases": [
+      "one third M L squared"
+     ]
+    },
+    {
+     "name": "Solid sphere two fifths M R squared",
+     "tier": "medium"
+    },
+    {
+     "name": "Hoop M R squared",
+     "tier": "medium"
+    },
+    {
+     "name": "Disk one half M R squared",
+     "tier": "medium"
+    },
+    {
+     "name": "Hollow sphere two thirds M R squared",
+     "tier": "niche"
+    },
+    {
+     "name": "Rectangular plate",
+     "tier": "niche"
+    },
+    {
+     "name": "Thin-walled cylinder",
+     "tier": "niche"
+    },
+    {
+     "name": "Thick-walled cylinder",
+     "tier": "niche",
+     "aliases": [
+      "annular cylinder"
+     ]
+    },
+    {
+     "name": "Point mass M R squared",
+     "tier": "niche"
+    },
+    {
+     "name": "Cone",
+     "tier": "niche"
+    },
+    {
+     "name": "Solid cube",
+     "tier": "niche"
+    },
+    {
+     "name": "Hoop about a diameter",
+     "tier": "niche"
+    },
+    {
+     "name": "Disk about a diameter",
+     "tier": "niche"
+    },
+    {
+     "name": "Triangular plate",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Capacitor plate",
+    "Solenoid",
+    "Toroid"
+   ]
+  },
+  {
+   "prompt": "Name a method for finding moment of inertia.",
+   "topic": "Rotation",
+   "answers": [
+    {
+     "name": "Integral of r squared dm",
+     "tier": "broad"
+    },
+    {
+     "name": "Parallel axis theorem",
+     "tier": "broad"
+    },
+    {
+     "name": "Sum of m r squared",
+     "tier": "broad"
+    },
+    {
+     "name": "Perpendicular axis theorem",
+     "tier": "medium"
+    },
+    {
+     "name": "Linear mass density",
+     "tier": "medium"
+    },
+    {
+     "name": "Composite objects",
+     "tier": "medium"
+    },
+    {
+     "name": "Symmetry",
+     "tier": "medium"
+    },
+    {
+     "name": "Radius of gyration",
+     "tier": "niche"
+    },
+    {
+     "name": "Subtracting a hole",
+     "tier": "niche"
+    },
+    {
+     "name": "Shell method",
+     "tier": "niche"
+    },
+    {
+     "name": "Slicing into disks",
+     "tier": "niche"
+    },
+    {
+     "name": "dm = lambda dx",
+     "tier": "niche"
+    },
+    {
+     "name": "dm = sigma dA",
+     "tier": "niche"
+    },
+    {
+     "name": "dm = rho dV",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar coordinates",
+     "tier": "niche"
+    },
+    {
+     "name": "Spherical coordinates",
+     "tier": "niche"
+    },
+    {
+     "name": "Experimental torque method",
+     "tier": "niche"
+    },
+    {
+     "name": "Physical pendulum period",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gauss's law",
+    "Ampere's law",
+    "Biot-Savart"
+   ]
+  },
+  {
+   "prompt": "Name a term from torque and rotational dynamics.",
+   "topic": "Rotation",
+   "answers": [
+    {
+     "name": "Torque",
+     "tier": "broad"
+    },
+    {
+     "name": "Lever arm",
+     "tier": "broad"
+    },
+    {
+     "name": "Moment of inertia",
+     "tier": "broad"
+    },
+    {
+     "name": "Net torque",
+     "tier": "broad"
+    },
+    {
+     "name": "Torque = I alpha",
+     "tier": "medium"
+    },
+    {
+     "name": "Cross product",
+     "tier": "medium"
+    },
+    {
+     "name": "r cross F",
+     "tier": "medium"
+    },
+    {
+     "name": "Rotational inertia",
+     "tier": "medium"
+    },
+    {
+     "name": "Pivot",
+     "tier": "medium"
+    },
+    {
+     "name": "Right-hand rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Torque = r F sin theta",
+     "tier": "niche"
+    },
+    {
+     "name": "Line of action",
+     "tier": "niche"
+    },
+    {
+     "name": "Couple",
+     "tier": "niche"
+    },
+    {
+     "name": "Static equilibrium conditions",
+     "tier": "niche"
+    },
+    {
+     "name": "Sum of torques equals zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Massive pulley",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotational analog of Newton's second law",
+     "tier": "niche"
+    },
+    {
+     "name": "Torque vector direction",
+     "tier": "niche"
+    },
+    {
+     "name": "Free-body diagram with lever arms",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Magnetic torque on a loop",
+    "Electric dipole torque",
+    "Flux"
+   ]
+  },
+  {
+   "prompt": "Name an object that rolls, or a rolling-motion fact.",
+   "topic": "Rotation",
+   "answers": [
+    {
+     "name": "Ball",
+     "tier": "broad"
+    },
+    {
+     "name": "Wheel",
+     "tier": "broad"
+    },
+    {
+     "name": "Cylinder",
+     "tier": "broad"
+    },
+    {
+     "name": "Hoop",
+     "tier": "broad"
+    },
+    {
+     "name": "Yo-yo",
+     "tier": "broad"
+    },
+    {
+     "name": "Rolling without slipping",
+     "tier": "medium"
+    },
+    {
+     "name": "v = r omega",
+     "tier": "medium"
+    },
+    {
+     "name": "Static friction",
+     "tier": "medium"
+    },
+    {
+     "name": "Rolling down an incline",
+     "tier": "medium"
+    },
+    {
+     "name": "Bowling ball",
+     "tier": "medium"
+    },
+    {
+     "name": "Translational plus rotational kinetic energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Contact point at rest",
+     "tier": "niche"
+    },
+    {
+     "name": "Instantaneous axis of rotation",
+     "tier": "niche"
+    },
+    {
+     "name": "Hollow vs solid race",
+     "tier": "niche"
+    },
+    {
+     "name": "Solid sphere wins",
+     "tier": "niche"
+    },
+    {
+     "name": "Spool",
+     "tier": "niche"
+    },
+    {
+     "name": "Skidding to rolling",
+     "tier": "niche"
+    },
+    {
+     "name": "Rolling resistance",
+     "tier": "niche"
+    },
+    {
+     "name": "Kinetic energy split depends on shape",
+     "tier": "niche"
+    },
+    {
+     "name": "Billiard ball",
+     "tier": "niche"
+    },
+    {
+     "name": "Coin rolling",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Charged sphere",
+    "Solenoid",
+    "Capacitor"
+   ]
+  },
+  {
+   "prompt": "Name a term from angular momentum.",
+   "topic": "Angular Momentum",
+   "answers": [
+    {
+     "name": "Angular momentum",
+     "tier": "broad"
+    },
+    {
+     "name": "Conservation of angular momentum",
+     "tier": "broad"
+    },
+    {
+     "name": "Spinning skater",
+     "tier": "broad",
+     "aliases": [
+      "figure skater"
+     ]
+    },
+    {
+     "name": "Moment of inertia",
+     "tier": "broad"
+    },
+    {
+     "name": "L = I omega",
+     "tier": "medium"
+    },
+    {
+     "name": "r cross p",
+     "tier": "medium"
+    },
+    {
+     "name": "Torque = dL/dt",
+     "tier": "medium"
+    },
+    {
+     "name": "Gyroscope",
+     "tier": "medium"
+    },
+    {
+     "name": "Precession",
+     "tier": "medium"
+    },
+    {
+     "name": "Spin",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular impulse",
+     "tier": "niche"
+    },
+    {
+     "name": "Kepler's second law",
+     "tier": "niche"
+    },
+    {
+     "name": "Equal areas in equal times",
+     "tier": "niche"
+    },
+    {
+     "name": "Collision with a rod",
+     "tier": "niche"
+    },
+    {
+     "name": "Ballistic rod",
+     "tier": "niche"
+    },
+    {
+     "name": "Merry-go-round person walks inward",
+     "tier": "niche"
+    },
+    {
+     "name": "Orbital angular momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "Point particle angular momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "Torque-free motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Precession frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Neutron star spin-up",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Magnetic moment",
+    "Electric dipole",
+    "Current loop"
+   ]
+  },
+  {
+   "prompt": "Name an example of angular momentum being conserved.",
+   "topic": "Angular Momentum",
+   "answers": [
+    {
+     "name": "Figure skater pulling in arms",
+     "tier": "broad"
+    },
+    {
+     "name": "Diver tucking",
+     "tier": "broad"
+    },
+    {
+     "name": "Spinning chair with weights",
+     "tier": "broad"
+    },
+    {
+     "name": "Planet orbits",
+     "tier": "broad"
+    },
+    {
+     "name": "Cat landing on its feet",
+     "tier": "medium"
+    },
+    {
+     "name": "Gymnast flipping",
+     "tier": "medium"
+    },
+    {
+     "name": "Hurricane spin-up",
+     "tier": "medium"
+    },
+    {
+     "name": "Neutron star",
+     "tier": "medium",
+     "aliases": [
+      "pulsar"
+     ]
+    },
+    {
+     "name": "Merry-go-round",
+     "tier": "medium"
+    },
+    {
+     "name": "Collapsing star",
+     "tier": "niche"
+    },
+    {
+     "name": "Comet speeding near the Sun",
+     "tier": "niche"
+    },
+    {
+     "name": "Helicopter tail rotor",
+     "tier": "niche"
+    },
+    {
+     "name": "Bicycle wheel experiment",
+     "tier": "niche"
+    },
+    {
+     "name": "Clay hitting a rotating disk",
+     "tier": "niche"
+    },
+    {
+     "name": "Earth-Moon tides",
+     "tier": "niche"
+    },
+    {
+     "name": "Ballerina pirouette",
+     "tier": "niche"
+    },
+    {
+     "name": "Trapeze artist",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotating space station",
+     "tier": "niche"
+    },
+    {
+     "name": "Accretion disk",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Elevator going up",
+    "Ball thrown upward",
+    "Car braking"
+   ]
+  },
+  {
+   "prompt": "Name a fact about simple harmonic motion with calculus.",
+   "topic": "Oscillations",
+   "answers": [
+    {
+     "name": "Sine",
+     "tier": "broad"
+    },
+    {
+     "name": "Cosine",
+     "tier": "broad"
+    },
+    {
+     "name": "Period",
+     "tier": "broad"
+    },
+    {
+     "name": "Frequency",
+     "tier": "broad"
+    },
+    {
+     "name": "Amplitude",
+     "tier": "broad"
+    },
+    {
+     "name": "Angular frequency",
+     "tier": "medium",
+     "aliases": [
+      "omega"
+     ]
+    },
+    {
+     "name": "Differential equation",
+     "tier": "medium"
+    },
+    {
+     "name": "Second derivative",
+     "tier": "medium"
+    },
+    {
+     "name": "Restoring force proportional to displacement",
+     "tier": "medium"
+    },
+    {
+     "name": "x(t) = A cos(omega t + phi)",
+     "tier": "medium"
+    },
+    {
+     "name": "d2x/dt2 = -omega squared x",
+     "tier": "niche"
+    },
+    {
+     "name": "omega = sqrt(k/m)",
+     "tier": "niche"
+    },
+    {
+     "name": "Phase constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy one half k A squared",
+     "tier": "niche"
+    },
+    {
+     "name": "Maximum speed A omega",
+     "tier": "niche"
+    },
+    {
+     "name": "Maximum acceleration A omega squared",
+     "tier": "niche"
+    },
+    {
+     "name": "Physical pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Torsion pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Small-angle approximation",
+     "tier": "niche"
+    },
+    {
+     "name": "Equivalent spring constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Phase space",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "RC circuit charging",
+    "LC oscillation",
+    "Exponential growth"
+   ]
+  },
+  {
+   "prompt": "Name a type of oscillator or what sets its period.",
+   "topic": "Oscillations",
+   "answers": [
+    {
+     "name": "Mass on a spring",
+     "tier": "broad"
+    },
+    {
+     "name": "Simple pendulum",
+     "tier": "broad"
+    },
+    {
+     "name": "Spring constant",
+     "tier": "broad"
+    },
+    {
+     "name": "Mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Length",
+     "tier": "broad"
+    },
+    {
+     "name": "Physical pendulum",
+     "tier": "medium"
+    },
+    {
+     "name": "Torsion pendulum",
+     "tier": "medium"
+    },
+    {
+     "name": "Vertical spring",
+     "tier": "medium"
+    },
+    {
+     "name": "Springs in series",
+     "tier": "medium"
+    },
+    {
+     "name": "Springs in parallel",
+     "tier": "medium"
+    },
+    {
+     "name": "Moment of inertia",
+     "tier": "niche"
+    },
+    {
+     "name": "Distance to center of mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Torsion constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Effective spring constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Floating object bobbing",
+     "tier": "niche"
+    },
+    {
+     "name": "U-tube of liquid",
+     "tier": "niche"
+    },
+    {
+     "name": "Ball in a bowl",
+     "tier": "niche"
+    },
+    {
+     "name": "Tunnel through the Earth",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravitational acceleration",
+     "tier": "niche"
+    },
+    {
+     "name": "LC circuit analog",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Capacitance",
+    "Inductance",
+    "Resistance"
+   ]
+  },
+  {
+   "prompt": "Name a term from universal gravitation in Physics C.",
+   "topic": "Gravitation",
+   "answers": [
+    {
+     "name": "Gravitational force",
+     "tier": "broad"
+    },
+    {
+     "name": "Universal gravitation",
+     "tier": "broad"
+    },
+    {
+     "name": "Inverse square law",
+     "tier": "broad"
+    },
+    {
+     "name": "Orbit",
+     "tier": "broad"
+    },
+    {
+     "name": "Gravitational potential energy = -GMm/r",
+     "tier": "medium"
+    },
+    {
+     "name": "Escape velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Orbital velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Kepler's third law",
+     "tier": "medium"
+    },
+    {
+     "name": "Circular orbit",
+     "tier": "medium"
+    },
+    {
+     "name": "Shell theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravity inside a uniform sphere",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravitational field",
+     "tier": "niche"
+    },
+    {
+     "name": "Elliptical orbit",
+     "tier": "niche"
+    },
+    {
+     "name": "Total mechanical energy of an orbit = -GMm/2r",
+     "tier": "niche"
+    },
+    {
+     "name": "Bound orbit",
+     "tier": "niche"
+    },
+    {
+     "name": "Angular momentum in orbits",
+     "tier": "niche"
+    },
+    {
+     "name": "Effective potential",
+     "tier": "niche"
+    },
+    {
+     "name": "Semimajor axis",
+     "tier": "niche"
+    },
+    {
+     "name": "Vis-viva equation",
+     "tier": "niche"
+    },
+    {
+     "name": "Geosynchronous radius",
+     "tier": "niche"
+    },
+    {
+     "name": "Binding energy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Coulomb's law",
+    "Gauss's law for electricity",
+    "Magnetic field"
+   ]
+  },
+  {
+   "prompt": "Name a fact about elliptical orbits.",
+   "topic": "Gravitation",
+   "answers": [
+    {
+     "name": "Ellipse",
+     "tier": "broad"
+    },
+    {
+     "name": "Focus",
+     "tier": "broad",
+     "aliases": [
+      "foci"
+     ]
+    },
+    {
+     "name": "Kepler's laws",
+     "tier": "broad"
+    },
+    {
+     "name": "Faster when closer",
+     "tier": "broad"
+    },
+    {
+     "name": "Perihelion",
+     "tier": "medium"
+    },
+    {
+     "name": "Aphelion",
+     "tier": "medium"
+    },
+    {
+     "name": "Semimajor axis",
+     "tier": "medium"
+    },
+    {
+     "name": "Eccentricity",
+     "tier": "medium"
+    },
+    {
+     "name": "Equal areas in equal times",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular momentum conserved",
+     "tier": "niche"
+    },
+    {
+     "name": "Mechanical energy conserved",
+     "tier": "niche"
+    },
+    {
+     "name": "Perigee",
+     "tier": "niche"
+    },
+    {
+     "name": "Apogee",
+     "tier": "niche"
+    },
+    {
+     "name": "Period depends only on semimajor axis",
+     "tier": "niche"
+    },
+    {
+     "name": "Vis-viva equation",
+     "tier": "niche"
+    },
+    {
+     "name": "Hohmann transfer orbit",
+     "tier": "niche"
+    },
+    {
+     "name": "Kepler's third law T squared proportional to a cubed",
+     "tier": "niche"
+    },
+    {
+     "name": "Speed ratio inverse of distance ratio at extremes",
+     "tier": "niche"
+    },
+    {
+     "name": "Sun at one focus",
+     "tier": "niche"
+    },
+    {
+     "name": "Conic section",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Circle with uniform speed only",
+    "Hyperbolic tangent",
+    "Parabola of a projectile"
+   ]
+  },
+  {
+   "prompt": "Name a term from reference frames and relative motion.",
+   "topic": "Kinematics with Calculus",
+   "answers": [
+    {
+     "name": "Reference frame",
+     "tier": "broad"
+    },
+    {
+     "name": "Relative velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Observer",
+     "tier": "broad"
+    },
+    {
+     "name": "Inertial frame",
+     "tier": "broad"
+    },
+    {
+     "name": "Noninertial frame",
+     "tier": "medium"
+    },
+    {
+     "name": "Galilean transformation",
+     "tier": "medium"
+    },
+    {
+     "name": "Velocity addition",
+     "tier": "medium"
+    },
+    {
+     "name": "Boat crossing a river",
+     "tier": "medium"
+    },
+    {
+     "name": "Airplane in wind",
+     "tier": "medium"
+    },
+    {
+     "name": "Fictitious force",
+     "tier": "niche"
+    },
+    {
+     "name": "Centrifugal force",
+     "tier": "niche"
+    },
+    {
+     "name": "Coriolis force",
+     "tier": "niche"
+    },
+    {
+     "name": "Accelerating frame",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotating frame",
+     "tier": "niche"
+    },
+    {
+     "name": "Frame of the center of mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Relative acceleration",
+     "tier": "niche"
+    },
+    {
+     "name": "Pseudoforce",
+     "tier": "niche"
+    },
+    {
+     "name": "Ground frame",
+     "tier": "niche"
+    },
+    {
+     "name": "Rain on a moving car",
+     "tier": "niche"
+    },
+    {
+     "name": "Equivalence principle",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Displacement current",
+    "Electric flux",
+    "Equipotential"
+   ]
+  },
+  {
+   "prompt": "Name a mathematical tool used in Physics C: Mechanics.",
+   "topic": "Math Tools",
+   "answers": [
+    {
+     "name": "Derivative",
+     "tier": "broad"
+    },
+    {
+     "name": "Integral",
+     "tier": "broad"
+    },
+    {
+     "name": "Vector",
+     "tier": "broad"
+    },
+    {
+     "name": "Trigonometry",
+     "tier": "broad"
+    },
+    {
+     "name": "Dot product",
+     "tier": "medium"
+    },
+    {
+     "name": "Cross product",
+     "tier": "medium"
+    },
+    {
+     "name": "Differential equation",
+     "tier": "medium"
+    },
+    {
+     "name": "Unit vector",
+     "tier": "medium"
+    },
+    {
+     "name": "Components",
+     "tier": "medium"
+    },
+    {
+     "name": "Chain rule",
+     "tier": "medium"
+    },
+    {
+     "name": "Separation of variables",
+     "tier": "niche"
+    },
+    {
+     "name": "Partial derivative",
+     "tier": "niche"
+    },
+    {
+     "name": "Gradient",
+     "tier": "niche"
+    },
+    {
+     "name": "Exponential function",
+     "tier": "niche"
+    },
+    {
+     "name": "Natural logarithm",
+     "tier": "niche"
+    },
+    {
+     "name": "Taylor approximation",
+     "tier": "niche"
+    },
+    {
+     "name": "Small-angle approximation",
+     "tier": "niche"
+    },
+    {
+     "name": "Line integral",
+     "tier": "niche"
+    },
+    {
+     "name": "Polar coordinates",
+     "tier": "niche"
+    },
+    {
+     "name": "Product rule",
+     "tier": "niche"
+    },
+    {
+     "name": "Integration by substitution",
+     "tier": "niche"
+    },
+    {
+     "name": "Dimensional analysis",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Matrix inverse only",
+    "Prime factorization",
+    "Long division"
+   ]
+  },
+  {
+   "prompt": "Name a quantity whose SI unit includes kg·m²/s or N·m.",
+   "topic": "Rotation",
+   "answers": [
+    {
+     "name": "Torque",
+     "tier": "broad"
+    },
+    {
+     "name": "Angular momentum",
+     "tier": "broad"
+    },
+    {
+     "name": "Work",
+     "tier": "broad"
+    },
+    {
+     "name": "Energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Moment of inertia",
+     "tier": "medium",
+     "aliases": [
+      "kg m squared"
+     ]
+    },
+    {
+     "name": "Rotational kinetic energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular impulse",
+     "tier": "medium"
+    },
+    {
+     "name": "Moment of force",
+     "tier": "medium"
+    },
+    {
+     "name": "Planck's constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Action",
+     "tier": "niche"
+    },
+    {
+     "name": "Torsion constant",
+     "tier": "niche"
+    },
+    {
+     "name": "Joule",
+     "tier": "niche"
+    },
+    {
+     "name": "Newton-meter",
+     "tier": "niche"
+    },
+    {
+     "name": "Kilogram meter squared per second",
+     "tier": "niche"
+    },
+    {
+     "name": "Spin angular momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "Couple",
+     "tier": "niche"
+    },
+    {
+     "name": "Potential energy",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pressure",
+    "Momentum",
+    "Force"
+   ]
+  },
+  {
+   "prompt": "Name a step in solving a mechanics problem with energy conservation.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Initial energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Final energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Kinetic energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Potential energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Choose a system",
+     "tier": "medium"
+    },
+    {
+     "name": "Choose a zero of potential energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Account for friction",
+     "tier": "medium"
+    },
+    {
+     "name": "Work done by nonconservative forces",
+     "tier": "medium"
+    },
+    {
+     "name": "Include rotational kinetic energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Spring potential energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravitational potential energy at large r",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy bar chart",
+     "tier": "niche"
+    },
+    {
+     "name": "Mechanical energy is conserved only if forces are conservative",
+     "tier": "niche"
+    },
+    {
+     "name": "Thermal energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Check limiting cases",
+     "tier": "niche"
+    },
+    {
+     "name": "Solve for speed",
+     "tier": "niche"
+    },
+    {
+     "name": "Work-energy theorem with friction integral",
+     "tier": "niche"
+    },
+    {
+     "name": "Loop-the-loop minimum height",
+     "tier": "niche"
+    },
+    {
+     "name": "Turning points",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gaussian surface",
+    "Kirchhoff's loop rule",
+    "Lenz's law"
+   ]
+  },
+  {
+   "prompt": "Name a famous problem or setup on the Physics C: Mechanics exam.",
+   "topic": "Applications",
+   "answers": [
+    {
+     "name": "Atwood machine",
+     "tier": "broad"
+    },
+    {
+     "name": "Block on an incline",
+     "tier": "broad"
+    },
+    {
+     "name": "Pendulum",
+     "tier": "broad"
+    },
+    {
+     "name": "Spring-mass system",
+     "tier": "broad"
+    },
+    {
+     "name": "Rolling ball down a ramp",
+     "tier": "medium"
+    },
+    {
+     "name": "Ballistic pendulum",
+     "tier": "medium"
+    },
+    {
+     "name": "Rod pivoting about one end",
+     "tier": "medium"
+    },
+    {
+     "name": "Loop-the-loop",
+     "tier": "medium"
+    },
+    {
+     "name": "Satellite in orbit",
+     "tier": "medium"
+    },
+    {
+     "name": "Falling with drag",
+     "tier": "niche"
+    },
+    {
+     "name": "Yo-yo unwinding",
+     "tier": "niche"
+    },
+    {
+     "name": "Ladder against a wall",
+     "tier": "niche"
+    },
+    {
+     "name": "Bead on a rotating hoop",
+     "tier": "niche"
+    },
+    {
+     "name": "Conical pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Rocket with variable mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Chain falling off a table",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotating platform with person",
+     "tier": "niche"
+    },
+    {
+     "name": "Sliding then rolling bowling ball",
+     "tier": "niche"
+    },
+    {
+     "name": "Physical pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Torsion pendulum",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "RC circuit",
+    "Solenoid",
+    "Capacitor with dielectric"
+   ]
+  },
+  {
+   "prompt": "Name a quantity that is the time derivative of another quantity.",
+   "topic": "Kinematics with Calculus",
+   "answers": [
+    {
+     "name": "Velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Acceleration",
+     "tier": "broad"
+    },
+    {
+     "name": "Force",
+     "tier": "broad"
+    },
+    {
+     "name": "Power",
+     "tier": "broad"
+    },
+    {
+     "name": "Jerk",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular acceleration",
+     "tier": "medium"
+    },
+    {
+     "name": "Torque",
+     "tier": "medium"
+    },
+    {
+     "name": "Snap",
+     "tier": "niche"
+    },
+    {
+     "name": "Mass flow rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Current",
+     "tier": "niche"
+    },
+    {
+     "name": "Rate of change of momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "Rate of change of angular momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "Rate of change of energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Rate of change of kinetic energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Volume flow rate",
+     "tier": "niche"
+    },
+    {
+     "name": "Thrust",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Displacement",
+    "Mass",
+    "Distance"
+   ]
+  },
+  {
+   "prompt": "Name a quantity found by integrating something over time or distance.",
+   "topic": "Kinematics with Calculus",
+   "answers": [
+    {
+     "name": "Displacement",
+     "tier": "broad"
+    },
+    {
+     "name": "Velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Work",
+     "tier": "broad"
+    },
+    {
+     "name": "Impulse",
+     "tier": "broad"
+    },
+    {
+     "name": "Change in kinetic energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Change in momentum",
+     "tier": "medium"
+    },
+    {
+     "name": "Distance traveled",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular displacement",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular impulse",
+     "tier": "medium"
+    },
+    {
+     "name": "Change in angular momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy from power",
+     "tier": "niche"
+    },
+    {
+     "name": "Change in potential energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Mass from density",
+     "tier": "niche"
+    },
+    {
+     "name": "Center of mass",
+     "tier": "niche"
+    },
+    {
+     "name": "Moment of inertia",
+     "tier": "niche"
+    },
+    {
+     "name": "Total charge",
+     "tier": "niche"
+    },
+    {
+     "name": "Area under a graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Average value",
+     "tier": "niche"
+    },
+    {
+     "name": "Net change theorem",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Slope",
+    "Instantaneous rate",
+    "Tangent line"
+   ]
+  },
+  {
+   "prompt": "Name a sign that a force is conservative.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Gravity",
+     "tier": "broad"
+    },
+    {
+     "name": "Spring force",
+     "tier": "broad"
+    },
+    {
+     "name": "Path independent",
+     "tier": "broad"
+    },
+    {
+     "name": "Has a potential energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Work around a closed loop is zero",
+     "tier": "medium"
+    },
+    {
+     "name": "Electric force",
+     "tier": "medium"
+    },
+    {
+     "name": "Elastic force",
+     "tier": "medium"
+    },
+    {
+     "name": "F = -dU/dx",
+     "tier": "medium"
+    },
+    {
+     "name": "Curl is zero",
+     "tier": "niche"
+    },
+    {
+     "name": "Force depends only on position",
+     "tier": "niche"
+    },
+    {
+     "name": "Central force",
+     "tier": "niche"
+    },
+    {
+     "name": "Work depends only on endpoints",
+     "tier": "niche"
+    },
+    {
+     "name": "Mechanical energy conserved",
+     "tier": "niche"
+    },
+    {
+     "name": "Gradient of a scalar field",
+     "tier": "niche"
+    },
+    {
+     "name": "Gravitational field",
+     "tier": "niche"
+    },
+    {
+     "name": "Coulomb force",
+     "tier": "niche"
+    },
+    {
+     "name": "Not friction",
+     "tier": "niche"
+    },
+    {
+     "name": "Not drag",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Kinetic friction",
+    "Air resistance",
+    "Applied push"
+   ]
+  },
+  {
+   "prompt": "Name a force that does no work.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Normal force",
+     "tier": "broad"
+    },
+    {
+     "name": "Centripetal force",
+     "tier": "broad"
+    },
+    {
+     "name": "Tension in a pendulum",
+     "tier": "broad"
+    },
+    {
+     "name": "Magnetic force",
+     "tier": "broad"
+    },
+    {
+     "name": "Force perpendicular to motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Gravity on horizontal motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Static friction in rolling without slipping",
+     "tier": "medium"
+    },
+    {
+     "name": "Lorentz magnetic force",
+     "tier": "niche"
+    },
+    {
+     "name": "Constraint force",
+     "tier": "niche"
+    },
+    {
+     "name": "Force on a satellite in a circular orbit",
+     "tier": "niche"
+    },
+    {
+     "name": "Normal force on a fixed curved track",
+     "tier": "niche"
+    },
+    {
+     "name": "String tension in a conical pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Holding a weight still",
+     "tier": "niche"
+    },
+    {
+     "name": "Force with zero displacement",
+     "tier": "niche"
+    },
+    {
+     "name": "Pivot force",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Kinetic friction",
+    "Gravity on a falling ball",
+    "Spring pushing a block"
+   ]
+  },
+  {
+   "prompt": "Name a measurement or graph analysis technique used in Physics C labs.",
+   "topic": "Lab Skills",
+   "answers": [
+    {
+     "name": "Linearization",
+     "tier": "broad"
+    },
+    {
+     "name": "Slope",
+     "tier": "broad"
+    },
+    {
+     "name": "Best-fit line",
+     "tier": "broad"
+    },
+    {
+     "name": "Graph",
+     "tier": "broad"
+    },
+    {
+     "name": "Uncertainty",
+     "tier": "medium"
+    },
+    {
+     "name": "Percent error",
+     "tier": "medium"
+    },
+    {
+     "name": "Log-log plot",
+     "tier": "medium"
+    },
+    {
+     "name": "Semi-log plot",
+     "tier": "medium"
+    },
+    {
+     "name": "y-intercept",
+     "tier": "medium"
+    },
+    {
+     "name": "Propagation of uncertainty",
+     "tier": "niche"
+    },
+    {
+     "name": "Residuals",
+     "tier": "niche"
+    },
+    {
+     "name": "Error bars",
+     "tier": "niche"
+    },
+    {
+     "name": "R squared",
+     "tier": "niche"
+    },
+    {
+     "name": "Least squares regression",
+     "tier": "niche"
+    },
+    {
+     "name": "Dimensional analysis",
+     "tier": "niche"
+    },
+    {
+     "name": "Curve fitting",
+     "tier": "niche"
+    },
+    {
+     "name": "Exponential fit",
+     "tier": "niche"
+    },
+    {
+     "name": "Power law fit",
+     "tier": "niche"
+    },
+    {
+     "name": "Systematic error",
+     "tier": "niche"
+    },
+    {
+     "name": "Random error",
+     "tier": "niche"
+    },
+    {
+     "name": "Significant figures",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Pie chart",
+    "Bar code",
+    "Stem plot"
+   ]
+  },
+  {
+   "prompt": "Name a lab apparatus used in Physics C mechanics experiments.",
+   "topic": "Lab Skills",
+   "answers": [
+    {
+     "name": "Cart",
+     "tier": "broad"
+    },
+    {
+     "name": "Track",
+     "tier": "broad"
+    },
+    {
+     "name": "Photogate",
+     "tier": "broad"
+    },
+    {
+     "name": "Motion sensor",
+     "tier": "broad"
+    },
+    {
+     "name": "Force sensor",
+     "tier": "broad"
+    },
+    {
+     "name": "Rotary motion sensor",
+     "tier": "medium"
+    },
+    {
+     "name": "Spring",
+     "tier": "medium"
+    },
+    {
+     "name": "Pulley",
+     "tier": "medium"
+    },
+    {
+     "name": "Pendulum",
+     "tier": "medium"
+    },
+    {
+     "name": "Stopwatch",
+     "tier": "medium"
+    },
+    {
+     "name": "Meter stick",
+     "tier": "medium"
+    },
+    {
+     "name": "Ballistic pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Air track",
+     "tier": "niche"
+    },
+    {
+     "name": "Turntable",
+     "tier": "niche"
+    },
+    {
+     "name": "Smart pulley",
+     "tier": "niche"
+    },
+    {
+     "name": "Accelerometer",
+     "tier": "niche"
+    },
+    {
+     "name": "Video analysis software",
+     "tier": "niche"
+    },
+    {
+     "name": "Force table",
+     "tier": "niche"
+    },
+    {
+     "name": "Inclined plane",
+     "tier": "niche"
+    },
+    {
+     "name": "Torsion balance",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotational inertia apparatus",
+     "tier": "niche"
+    },
+    {
+     "name": "Picket fence",
+     "tier": "niche"
+    },
+    {
+     "name": "Launch spring",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Galvanometer",
+    "Solenoid",
+    "Van de Graaff generator"
+   ]
+  },
+  {
+   "prompt": "Name a quantity that stays the same for a satellite in a circular orbit.",
+   "topic": "Gravitation",
+   "answers": [
+    {
+     "name": "Speed",
+     "tier": "broad"
+    },
+    {
+     "name": "Radius",
+     "tier": "broad"
+    },
+    {
+     "name": "Period",
+     "tier": "broad"
+    },
+    {
+     "name": "Kinetic energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Angular momentum",
+     "tier": "medium"
+    },
+    {
+     "name": "Potential energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Total mechanical energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Magnitude of acceleration",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnitude of gravitational force",
+     "tier": "niche"
+    },
+    {
+     "name": "Orbital frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Altitude",
+     "tier": "niche"
+    },
+    {
+     "name": "Distance from center",
+     "tier": "niche"
+    },
+    {
+     "name": "Magnitude of momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "Ratio of KE to PE",
+     "tier": "niche"
+    },
+    {
+     "name": "Areal velocity",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Velocity vector",
+    "Momentum vector",
+    "Acceleration vector"
+   ]
+  },
+  {
+   "prompt": "Name a situation involving a variable mass or a rocket.",
+   "topic": "Momentum",
+   "answers": [
+    {
+     "name": "Rocket",
+     "tier": "broad"
+    },
+    {
+     "name": "Thrust",
+     "tier": "broad"
+    },
+    {
+     "name": "Exhaust",
+     "tier": "broad"
+    },
+    {
+     "name": "Fuel",
+     "tier": "broad"
+    },
+    {
+     "name": "Rocket equation",
+     "tier": "medium",
+     "aliases": [
+      "Tsiolkovsky equation"
+     ]
+    },
+    {
+     "name": "Exhaust velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Mass flow rate",
+     "tier": "medium"
+    },
+    {
+     "name": "Conveyor belt with falling sand",
+     "tier": "medium"
+    },
+    {
+     "name": "Delta-v",
+     "tier": "niche"
+    },
+    {
+     "name": "Specific impulse",
+     "tier": "niche"
+    },
+    {
+     "name": "Raindrop growing as it falls",
+     "tier": "niche"
+    },
+    {
+     "name": "Leaky bucket",
+     "tier": "niche"
+    },
+    {
+     "name": "Chain falling onto a scale",
+     "tier": "niche"
+    },
+    {
+     "name": "Multistage rocket",
+     "tier": "niche"
+    },
+    {
+     "name": "Jet engine",
+     "tier": "niche"
+    },
+    {
+     "name": "Water rocket",
+     "tier": "niche"
+    },
+    {
+     "name": "Fire hose recoil",
+     "tier": "niche"
+    },
+    {
+     "name": "Natural log of mass ratio",
+     "tier": "niche"
+    },
+    {
+     "name": "Momentum flux",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Capacitor discharging",
+    "Battery",
+    "Solenoid"
+   ]
+  },
+  {
+   "prompt": "Name a term from rotational energy and work.",
+   "topic": "Rotation",
+   "answers": [
+    {
+     "name": "Rotational kinetic energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Work done by torque",
+     "tier": "broad"
+    },
+    {
+     "name": "Moment of inertia",
+     "tier": "broad"
+    },
+    {
+     "name": "Angular velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "K = one half I omega squared",
+     "tier": "medium"
+    },
+    {
+     "name": "W = integral of torque dtheta",
+     "tier": "medium"
+    },
+    {
+     "name": "Power = torque times omega",
+     "tier": "medium"
+    },
+    {
+     "name": "Flywheel",
+     "tier": "medium"
+    },
+    {
+     "name": "Rolling kinetic energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy stored in a flywheel",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotational work-energy theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Torque-angle graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Pulley with mass in energy problems",
+     "tier": "niche"
+    },
+    {
+     "name": "Rod falling from vertical",
+     "tier": "niche"
+    },
+    {
+     "name": "Spinning top",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy split between translation and rotation",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Energy stored in an inductor",
+    "Energy density of fields",
+    "Capacitor energy"
+   ]
+  },
+  {
+   "prompt": "Name a type of graph used to analyze motion in Physics C, or what its area or slope means.",
+   "topic": "Kinematics with Calculus",
+   "answers": [
+    {
+     "name": "Velocity-time graph",
+     "tier": "broad"
+    },
+    {
+     "name": "Position-time graph",
+     "tier": "broad"
+    },
+    {
+     "name": "Force-time graph",
+     "tier": "broad"
+    },
+    {
+     "name": "Force-position graph",
+     "tier": "broad"
+    },
+    {
+     "name": "Area equals impulse",
+     "tier": "medium"
+    },
+    {
+     "name": "Area equals work",
+     "tier": "medium"
+    },
+    {
+     "name": "Slope equals acceleration",
+     "tier": "medium"
+    },
+    {
+     "name": "Slope equals velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Potential energy graph",
+     "tier": "medium"
+    },
+    {
+     "name": "Power-time graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Torque-angle graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Slope of momentum-time graph is force",
+     "tier": "niche"
+    },
+    {
+     "name": "Area under acceleration-time is change in velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Concavity",
+     "tier": "niche"
+    },
+    {
+     "name": "Tangent line",
+     "tier": "niche"
+    },
+    {
+     "name": "Linearized graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Phase-space plot",
+     "tier": "niche"
+    },
+    {
+     "name": "Slope of U(x) gives force",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Bar chart",
+    "Pie chart",
+    "Venn diagram"
+   ]
+  },
+  {
+   "prompt": "Name a force or situation involving static friction.",
+   "topic": "Dynamics",
+   "answers": [
+    {
+     "name": "Car turning a corner",
+     "tier": "broad"
+    },
+    {
+     "name": "Walking",
+     "tier": "broad"
+    },
+    {
+     "name": "Book on an incline",
+     "tier": "broad"
+    },
+    {
+     "name": "Rolling without slipping",
+     "tier": "broad"
+    },
+    {
+     "name": "Maximum static friction",
+     "tier": "medium"
+    },
+    {
+     "name": "Coefficient of static friction",
+     "tier": "medium"
+    },
+    {
+     "name": "Block on an accelerating truck",
+     "tier": "medium"
+    },
+    {
+     "name": "Stacked blocks moving together",
+     "tier": "medium"
+    },
+    {
+     "name": "Ladder against a wall",
+     "tier": "medium"
+    },
+    {
+     "name": "Rotor ride",
+     "tier": "niche"
+    },
+    {
+     "name": "Banked curve without friction limit",
+     "tier": "niche"
+    },
+    {
+     "name": "Car accelerating from rest",
+     "tier": "niche"
+    },
+    {
+     "name": "Tire grip",
+     "tier": "niche"
+    },
+    {
+     "name": "Box on an accelerating conveyor",
+     "tier": "niche"
+    },
+    {
+     "name": "Friction provides centripetal force",
+     "tier": "niche"
+    },
+    {
+     "name": "Impending motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Tipping vs sliding",
+     "tier": "niche"
+    },
+    {
+     "name": "Self-adjusting force",
+     "tier": "niche"
+    },
+    {
+     "name": "Angle of repose",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Kinetic friction on a sliding puck",
+    "Air drag",
+    "Magnetic levitation"
+   ]
+  },
+  {
+   "prompt": "Name a quantity for which the parallel axis theorem or a radius of gyration is used.",
+   "topic": "Rotation",
+   "answers": [
+    {
+     "name": "Moment of inertia",
+     "tier": "broad"
+    },
+    {
+     "name": "Rotational inertia",
+     "tier": "broad"
+    },
+    {
+     "name": "Rod about its end",
+     "tier": "broad"
+    },
+    {
+     "name": "Physical pendulum",
+     "tier": "broad"
+    },
+    {
+     "name": "Axis through center of mass",
+     "tier": "medium"
+    },
+    {
+     "name": "Distance between axes",
+     "tier": "medium"
+    },
+    {
+     "name": "M d squared",
+     "tier": "medium"
+    },
+    {
+     "name": "Composite bodies",
+     "tier": "medium"
+    },
+    {
+     "name": "Radius of gyration",
+     "tier": "niche"
+    },
+    {
+     "name": "Disk about its edge",
+     "tier": "niche"
+    },
+    {
+     "name": "Sphere about a tangent",
+     "tier": "niche"
+    },
+    {
+     "name": "Door rotating on hinges",
+     "tier": "niche"
+    },
+    {
+     "name": "Swinging leg",
+     "tier": "niche"
+    },
+    {
+     "name": "Baseball bat",
+     "tier": "niche"
+    },
+    {
+     "name": "Hula hoop about its edge",
+     "tier": "niche"
+    },
+    {
+     "name": "Pendulum with extended bob",
+     "tier": "niche"
+    },
+    {
+     "name": "Thin plate about an edge",
+     "tier": "niche"
+    },
+    {
+     "name": "Dumbbell",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Capacitance of plates",
+    "Resistance of a wire",
+    "Inductance of a coil"
+   ]
+  },
+  {
+   "prompt": "Name a scientist whose work underlies classical mechanics.",
+   "topic": "History of Physics",
+   "answers": [
+    {
+     "name": "Isaac Newton",
+     "tier": "broad",
+     "aliases": [
+      "Newton"
+     ]
+    },
+    {
+     "name": "Galileo Galilei",
+     "tier": "broad",
+     "aliases": [
+      "Galileo"
+     ]
+    },
+    {
+     "name": "Johannes Kepler",
+     "tier": "broad",
+     "aliases": [
+      "Kepler"
+     ]
+    },
+    {
+     "name": "Gottfried Leibniz",
+     "tier": "medium",
+     "aliases": [
+      "Leibniz"
+     ]
+    },
+    {
+     "name": "Robert Hooke",
+     "tier": "medium",
+     "aliases": [
+      "Hooke"
+     ]
+    },
+    {
+     "name": "Christiaan Huygens",
+     "tier": "medium",
+     "aliases": [
+      "Huygens"
+     ]
+    },
+    {
+     "name": "Henry Cavendish",
+     "tier": "medium",
+     "aliases": [
+      "Cavendish"
+     ]
+    },
+    {
+     "name": "Joseph-Louis Lagrange",
+     "tier": "niche",
+     "aliases": [
+      "Lagrange"
+     ]
+    },
+    {
+     "name": "William Rowan Hamilton",
+     "tier": "niche",
+     "aliases": [
+      "Hamilton"
+     ]
+    },
+    {
+     "name": "Leonhard Euler",
+     "tier": "niche",
+     "aliases": [
+      "Euler"
+     ]
+    },
+    {
+     "name": "Pierre-Simon Laplace",
+     "tier": "niche",
+     "aliases": [
+      "Laplace"
+     ]
+    },
+    {
+     "name": "Emmy Noether",
+     "tier": "niche",
+     "aliases": [
+      "Noether"
+     ]
+    },
+    {
+     "name": "Gaspard-Gustave Coriolis",
+     "tier": "niche",
+     "aliases": [
+      "Coriolis"
+     ]
+    },
+    {
+     "name": "Leon Foucault",
+     "tier": "niche",
+     "aliases": [
+      "Foucault"
+     ]
+    },
+    {
+     "name": "Tycho Brahe",
+     "tier": "niche",
+     "aliases": [
+      "Brahe"
+     ]
+    },
+    {
+     "name": "Daniel Bernoulli",
+     "tier": "niche",
+     "aliases": [
+      "Bernoulli"
+     ]
+    },
+    {
+     "name": "Ernst Mach",
+     "tier": "niche",
+     "aliases": [
+      "Mach"
+     ]
+    },
+    {
+     "name": "Jean d'Alembert",
+     "tier": "niche",
+     "aliases": [
+      "d'Alembert"
+     ]
+    }
+   ],
+   "decoys": [
+    "James Clerk Maxwell",
+    "Michael Faraday",
+    "Andre-Marie Ampere"
+   ]
+  },
+  {
+   "prompt": "Name a quantity that has dimensions of energy.",
+   "topic": "Work and Energy",
+   "answers": [
+    {
+     "name": "Work",
+     "tier": "broad"
+    },
+    {
+     "name": "Kinetic energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Potential energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Heat",
+     "tier": "broad"
+    },
+    {
+     "name": "Torque times angle",
+     "tier": "medium"
+    },
+    {
+     "name": "Force times distance",
+     "tier": "medium"
+    },
+    {
+     "name": "Power times time",
+     "tier": "medium"
+    },
+    {
+     "name": "One half m v squared",
+     "tier": "medium"
+    },
+    {
+     "name": "m g h",
+     "tier": "medium"
+    },
+    {
+     "name": "p squared over 2m",
+     "tier": "niche"
+    },
+    {
+     "name": "One half I omega squared",
+     "tier": "niche"
+    },
+    {
+     "name": "One half k x squared",
+     "tier": "niche"
+    },
+    {
+     "name": "GMm over r",
+     "tier": "niche"
+    },
+    {
+     "name": "Electron volt",
+     "tier": "niche"
+    },
+    {
+     "name": "Mechanical energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotational kinetic energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Binding energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Erg",
+     "tier": "niche"
+    },
+    {
+     "name": "Foot-pound",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Momentum",
+    "Impulse",
+    "Force"
+   ]
+  },
+  {
+   "prompt": "Name a quantity that is zero at the top of a vertical toss or at the extreme of an oscillation.",
+   "topic": "Kinematics with Calculus",
+   "answers": [
+    {
+     "name": "Velocity",
+     "tier": "broad"
+    },
+    {
+     "name": "Speed",
+     "tier": "broad"
+    },
+    {
+     "name": "Kinetic energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Momentum",
+     "tier": "broad"
+    },
+    {
+     "name": "Vertical velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Derivative of position",
+     "tier": "medium"
+    },
+    {
+     "name": "Derivative of potential energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Instantaneous velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Rate of change of height",
+     "tier": "niche"
+    },
+    {
+     "name": "Velocity at turning points",
+     "tier": "niche"
+    },
+    {
+     "name": "Power delivered by gravity",
+     "tier": "niche"
+    },
+    {
+     "name": "Linear momentum at amplitude",
+     "tier": "niche"
+    },
+    {
+     "name": "Rate of change of potential energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Angular velocity of a pendulum at max angle",
+     "tier": "niche"
+    },
+    {
+     "name": "Tangent slope of x(t)",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Acceleration",
+    "Gravity",
+    "Net force",
+    "Weight"
+   ]
+  },
+  {
+   "prompt": "Name a constraint or assumption commonly used in mechanics problems.",
+   "topic": "Dynamics",
+   "answers": [
+    {
+     "name": "Massless string",
+     "tier": "broad"
+    },
+    {
+     "name": "Frictionless surface",
+     "tier": "broad"
+    },
+    {
+     "name": "Massless pulley",
+     "tier": "broad"
+    },
+    {
+     "name": "No air resistance",
+     "tier": "broad"
+    },
+    {
+     "name": "Inextensible string",
+     "tier": "medium"
+    },
+    {
+     "name": "Rigid body",
+     "tier": "medium"
+    },
+    {
+     "name": "Point mass",
+     "tier": "medium"
+    },
+    {
+     "name": "Uniform density",
+     "tier": "medium"
+    },
+    {
+     "name": "Small angles",
+     "tier": "medium"
+    },
+    {
+     "name": "Rolling without slipping",
+     "tier": "niche"
+    },
+    {
+     "name": "Ideal spring",
+     "tier": "niche"
+    },
+    {
+     "name": "Constant g",
+     "tier": "niche"
+    },
+    {
+     "name": "Neglect rotational inertia of pulley",
+     "tier": "niche"
+    },
+    {
+     "name": "Instantaneous collision",
+     "tier": "niche"
+    },
+    {
+     "name": "Isolated system",
+     "tier": "niche"
+    },
+    {
+     "name": "Inertial frame",
+     "tier": "niche"
+    },
+    {
+     "name": "Uniform gravitational field",
+     "tier": "niche"
+    },
+    {
+     "name": "Perfectly elastic",
+     "tier": "niche"
+    },
+    {
+     "name": "Thin rod",
+     "tier": "niche"
+    },
+    {
+     "name": "Smooth pivot",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Infinite charge density",
+    "Ideal battery",
+    "Superconducting wire"
+   ]
+  },
+  {
+   "prompt": "Name a type of motion described by a differential equation.",
+   "topic": "Oscillations",
+   "answers": [
+    {
+     "name": "Simple harmonic motion",
+     "tier": "broad"
+    },
+    {
+     "name": "Falling with drag",
+     "tier": "broad"
+    },
+    {
+     "name": "Damped oscillation",
+     "tier": "broad"
+    },
+    {
+     "name": "Exponential decay",
+     "tier": "medium"
+    },
+    {
+     "name": "Driven oscillation",
+     "tier": "medium"
+    },
+    {
+     "name": "Critically damped motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Overdamped motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Underdamped motion",
+     "tier": "medium"
+    },
+    {
+     "name": "Resonance",
+     "tier": "niche"
+    },
+    {
+     "name": "Terminal velocity approach",
+     "tier": "niche"
+    },
+    {
+     "name": "Rocket motion",
+     "tier": "niche"
+    },
+    {
+     "name": "Pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Coupled oscillators",
+     "tier": "niche"
+    },
+    {
+     "name": "Logarithmic decrement",
+     "tier": "niche"
+    },
+    {
+     "name": "Q factor",
+     "tier": "niche"
+    },
+    {
+     "name": "Transient response",
+     "tier": "niche"
+    },
+    {
+     "name": "Steady-state response",
+     "tier": "niche"
+    },
+    {
+     "name": "Beat frequency",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Uniform velocity",
+    "Stationary object",
+    "Constant position"
+   ]
+  },
+  {
+   "prompt": "Name a term related to energy in simple harmonic motion.",
+   "topic": "Oscillations",
+   "answers": [
+    {
+     "name": "Kinetic energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Potential energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Total energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Amplitude",
+     "tier": "broad"
+    },
+    {
+     "name": "One half k A squared",
+     "tier": "medium"
+    },
+    {
+     "name": "Energy constant",
+     "tier": "medium"
+    },
+    {
+     "name": "Maximum kinetic energy at equilibrium",
+     "tier": "medium"
+    },
+    {
+     "name": "Maximum potential energy at amplitude",
+     "tier": "medium"
+    },
+    {
+     "name": "Energy oscillates at twice the frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Average kinetic energy equals average potential energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy-position graph",
+     "tier": "niche"
+    },
+    {
+     "name": "Parabolic potential well",
+     "tier": "niche"
+    },
+    {
+     "name": "Speed as function of position",
+     "tier": "niche"
+    },
+    {
+     "name": "v = omega sqrt(A squared - x squared)",
+     "tier": "niche"
+    },
+    {
+     "name": "Damping loses energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy proportional to amplitude squared",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Energy density of a capacitor",
+    "Magnetic energy",
+    "Electric potential"
+   ]
+  },
+  {
+   "prompt": "Name a conservation law or symmetry used in mechanics.",
+   "topic": "Conservation Laws",
+   "answers": [
+    {
+     "name": "Conservation of energy",
+     "tier": "broad"
+    },
+    {
+     "name": "Conservation of momentum",
+     "tier": "broad"
+    },
+    {
+     "name": "Conservation of angular momentum",
+     "tier": "broad"
+    },
+    {
+     "name": "Conservation of mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Mechanical energy",
+     "tier": "medium"
+    },
+    {
+     "name": "Linear momentum in an isolated system",
+     "tier": "medium"
+    },
+    {
+     "name": "Angular momentum with no external torque",
+     "tier": "medium"
+    },
+    {
+     "name": "Center of mass velocity",
+     "tier": "medium"
+    },
+    {
+     "name": "Noether's theorem",
+     "tier": "niche"
+    },
+    {
+     "name": "Time symmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Translational symmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotational symmetry",
+     "tier": "niche"
+    },
+    {
+     "name": "Galilean invariance",
+     "tier": "niche"
+    },
+    {
+     "name": "Energy in the center of mass frame",
+     "tier": "niche"
+    },
+    {
+     "name": "Areal velocity",
+     "tier": "niche"
+    },
+    {
+     "name": "Impulse-momentum",
+     "tier": "niche"
+    },
+    {
+     "name": "Work-energy",
+     "tier": "niche"
+    },
+    {
+     "name": "Momentum in each direction separately",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Conservation of charge in circuits",
+    "Kirchhoff's junction rule",
+    "Lenz's law"
+   ]
+  },
+  {
+   "prompt": "Name a quantity you need to find the period of a physical pendulum.",
+   "topic": "Oscillations",
+   "answers": [
+    {
+     "name": "Moment of inertia",
+     "tier": "broad"
+    },
+    {
+     "name": "Mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Gravity",
+     "tier": "broad",
+     "aliases": [
+      "g"
+     ]
+    },
+    {
+     "name": "Distance to center of mass",
+     "tier": "broad"
+    },
+    {
+     "name": "Pivot point",
+     "tier": "medium"
+    },
+    {
+     "name": "Parallel axis theorem",
+     "tier": "medium"
+    },
+    {
+     "name": "Small-angle approximation",
+     "tier": "medium"
+    },
+    {
+     "name": "Torque",
+     "tier": "medium"
+    },
+    {
+     "name": "Radius of gyration",
+     "tier": "niche"
+    },
+    {
+     "name": "Center of percussion",
+     "tier": "niche"
+    },
+    {
+     "name": "Equivalent simple pendulum length",
+     "tier": "niche"
+    },
+    {
+     "name": "Angular frequency",
+     "tier": "niche"
+    },
+    {
+     "name": "Restoring torque",
+     "tier": "niche"
+    },
+    {
+     "name": "Shape of the object",
+     "tier": "niche"
+    },
+    {
+     "name": "T = 2 pi sqrt(I / mgd)",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotational inertia about the pivot",
+     "tier": "niche"
+    },
+    {
+     "name": "Linearized sine",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Charge",
+    "Capacitance",
+    "Resistance"
+   ]
+  },
+  {
+   "prompt": "Name an object or system modeled as a rigid body.",
+   "topic": "Rotation",
+   "answers": [
+    {
+     "name": "Wheel",
+     "tier": "broad"
+    },
+    {
+     "name": "Door",
+     "tier": "broad"
+    },
+    {
+     "name": "Rod",
+     "tier": "broad"
+    },
+    {
+     "name": "Seesaw",
+     "tier": "broad"
+    },
+    {
+     "name": "Ladder",
+     "tier": "broad"
+    },
+    {
+     "name": "Pulley",
+     "tier": "medium"
+    },
+    {
+     "name": "Flywheel",
+     "tier": "medium"
+    },
+    {
+     "name": "Merry-go-round",
+     "tier": "medium"
+    },
+    {
+     "name": "Baseball bat",
+     "tier": "medium"
+    },
+    {
+     "name": "Bridge",
+     "tier": "medium"
+    },
+    {
+     "name": "Beam",
+     "tier": "medium"
+    },
+    {
+     "name": "Gyroscope",
+     "tier": "niche"
+    },
+    {
+     "name": "Spinning top",
+     "tier": "niche"
+    },
+    {
+     "name": "Crane boom",
+     "tier": "niche"
+    },
+    {
+     "name": "Diving board",
+     "tier": "niche"
+    },
+    {
+     "name": "Turntable",
+     "tier": "niche"
+    },
+    {
+     "name": "Wind turbine blade",
+     "tier": "niche"
+    },
+    {
+     "name": "Hinged sign",
+     "tier": "niche"
+    },
+    {
+     "name": "Drawbridge",
+     "tier": "niche"
+    },
+    {
+     "name": "Rotating space station",
+     "tier": "niche"
+    },
+    {
+     "name": "Yo-yo",
+     "tier": "niche"
+    },
+    {
+     "name": "Compound pendulum",
+     "tier": "niche"
+    },
+    {
+     "name": "Tetherball pole",
+     "tier": "niche"
+    }
+   ],
+   "decoys": [
+    "Gas cloud",
+    "Water stream",
+    "Rubber band"
+   ]
+  }
+ ],
+ "decoys": [
+  "Gauss's law",
+  "Electric flux",
+  "Capacitance",
+  "Inductance",
+  "Magnetic flux",
+  "Biot-Savart law",
+  "Displacement current",
+  "Mitochondria",
+  "Molarity",
+  "Sonnet",
+  "Allele"
+ ]
+}
