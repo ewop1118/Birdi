@@ -43,11 +43,18 @@
     },
     {
      "main": "Salt Lake City",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Salt Lake",
+      "SLC"
+     ]
     },
     {
      "main": "Indianapolis",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Indy"
+     ]
     },
     {
      "main": "Columbus",
@@ -63,7 +70,10 @@
     },
     {
      "main": "Oklahoma City",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "OKC"
+     ]
     },
     {
      "main": "Saint Paul",
@@ -130,7 +140,10 @@
     },
     {
      "main": "Carson City",
-     "p": 0.0025
+     "p": 0.0025,
+     "aliases": [
+      "Carson"
+     ]
     },
     {
      "main": "Columbia",
@@ -190,7 +203,10 @@
     },
     {
      "main": "Jefferson City",
-     "p": 0.00061
+     "p": 0.00061,
+     "aliases": [
+      "Jeff City"
+     ]
     },
     {
      "main": "Helena",
@@ -225,7 +241,10 @@
     },
     {
      "main": "Germany",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Deutschland"
+     ]
     },
     {
      "main": "Italy",
@@ -233,20 +252,28 @@
     },
     {
      "main": "Spain",
-     "p": 0.077
+     "p": 0.077,
+     "aliases": [
+      "España"
+     ]
     },
     {
      "main": "United Kingdom",
      "aliases": [
       "uk",
       "britain",
-      "great britain"
+      "great britain",
+      "England",
+      "GB"
      ],
      "p": 0.067
     },
     {
      "main": "Russia",
-     "p": 0.057
+     "p": 0.057,
+     "aliases": [
+      "Russian Federation"
+     ]
     },
     {
      "main": "Greece",
@@ -254,7 +281,11 @@
     },
     {
      "main": "Ireland",
-     "p": 0.042
+     "p": 0.042,
+     "aliases": [
+      "Republic of Ireland",
+      "Eire"
+     ]
     },
     {
      "main": "Portugal",
@@ -273,7 +304,10 @@
     },
     {
      "main": "Switzerland",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Swiss Confederation"
+     ]
     },
     {
      "main": "Austria",
@@ -314,7 +348,8 @@
     {
      "main": "Czech Republic",
      "aliases": [
-      "czechia"
+      "czechia",
+      "Czech"
      ],
      "p": 0.0064
     },
@@ -353,7 +388,8 @@
      "main": "Vatican City",
      "aliases": [
       "vatican",
-      "holy see"
+      "holy see",
+      "Vatican City State"
      ],
      "p": 0.00084
     },
@@ -388,14 +424,17 @@
     {
      "main": "Bosnia and Herzegovina",
      "aliases": [
-      "bosnia"
+      "bosnia",
+      "Bosnia-Herzegovina",
+      "BiH"
      ],
      "p": 0.00027
     },
     {
      "main": "North Macedonia",
      "aliases": [
-      "macedonia"
+      "macedonia",
+      "Republic of North Macedonia"
      ],
      "p": 0.00024
     },
@@ -409,11 +448,17 @@
     },
     {
      "main": "Moldova",
-     "p": 0.00016
+     "p": 0.00016,
+     "aliases": [
+      "Republic of Moldova"
+     ]
     },
     {
      "main": "Belarus",
-     "p": 0.00014
+     "p": 0.00014,
+     "aliases": [
+      "Byelorussia"
+     ]
     },
     {
      "main": "Lithuania",
@@ -473,7 +518,10 @@
     },
     {
      "main": "Brazil",
-     "p": 0.078
+     "p": 0.078,
+     "aliases": [
+      "Brasil"
+     ]
     },
     {
      "main": "Argentina",
@@ -525,7 +573,10 @@
     },
     {
      "main": "Dominican Republic",
-     "p": 0.012
+     "p": 0.012,
+     "aliases": [
+      "DR"
+     ]
     },
     {
      "main": "Panama",
@@ -613,7 +664,8 @@
     {
      "main": "Saint Kitts and Nevis",
      "aliases": [
-      "st kitts"
+      "st kitts",
+      "Saint Christopher and Nevis"
      ],
      "p": 0.00037
     }
@@ -642,11 +694,17 @@
     },
     {
      "main": "Rhine",
-     "p": 0.057
+     "p": 0.057,
+     "aliases": [
+      "Rhein"
+     ]
     },
     {
      "main": "Danube",
-     "p": 0.049
+     "p": 0.049,
+     "aliases": [
+      "Donau"
+     ]
     },
     {
      "main": "Ganges",
@@ -658,7 +716,8 @@
     {
      "main": "Yangtze",
      "aliases": [
-      "Chang Jiang"
+      "Chang Jiang",
+      "Yangtse"
      ],
      "p": 0.036
     },
@@ -676,7 +735,10 @@
     },
     {
      "main": "Rio Grande",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Río Bravo"
+     ]
     },
     {
      "main": "Missouri",
@@ -700,7 +762,10 @@
     },
     {
      "main": "Congo",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Zaire River"
+     ]
     },
     {
      "main": "Niger",
@@ -708,7 +773,10 @@
     },
     {
      "main": "Zambezi",
-     "p": 0.011
+     "p": 0.011,
+     "aliases": [
+      "Zambesi"
+     ]
     },
     {
      "main": "Tigris",
@@ -849,7 +917,10 @@
     },
     {
      "main": "Dnieper",
-     "p": 0.00031
+     "p": 0.00031,
+     "aliases": [
+      "Dnipro"
+     ]
     },
     {
      "main": "Don",
@@ -857,11 +928,17 @@
     },
     {
      "main": "Vistula",
-     "p": 0.00023
+     "p": 0.00023,
+     "aliases": [
+      "Wisła"
+     ]
     },
     {
      "main": "Oder",
-     "p": 0.0002
+     "p": 0.0002,
+     "aliases": [
+      "Odra"
+     ]
     },
     {
      "main": "Rhone",
@@ -1013,33 +1090,48 @@
     {
      "main": "Mount Everest",
      "aliases": [
-      "everest"
+      "everest",
+      "Sagarmatha",
+      "Chomolungma"
      ],
      "p": 0.14
     },
     {
      "main": "Rocky Mountains",
      "aliases": [
-      "rockies"
+      "rockies",
+      "Rocky Mountain"
      ],
      "p": 0.12
     },
     {
      "main": "Himalayas",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Himalaya",
+      "Himalayan Mountains"
+     ]
     },
     {
      "main": "Alps",
-     "p": 0.09
+     "p": 0.09,
+     "aliases": [
+      "Swiss Alps"
+     ]
     },
     {
      "main": "Andes",
-     "p": 0.078
+     "p": 0.078,
+     "aliases": [
+      "Andes Mountains"
+     ]
     },
     {
      "main": "Appalachian Mountains",
      "aliases": [
-      "appalachians"
+      "appalachians",
+      "Appalachia",
+      "Appalachian Trail"
      ],
      "p": 0.067
     },
@@ -1052,12 +1144,17 @@
     },
     {
      "main": "K2",
-     "p": 0.03
+     "p": 0.03,
+     "aliases": [
+      "Mount Godwin-Austen"
+     ]
     },
     {
      "main": "Mount Fuji",
      "aliases": [
-      "fuji"
+      "fuji",
+      "Fujiyama",
+      "Fuji-san"
      ],
      "p": 0.027
     },
@@ -1070,15 +1167,25 @@
     },
     {
      "main": "Mont Blanc",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Monte Bianco"
+     ]
     },
     {
      "main": "Matterhorn",
-     "p": 0.019
+     "p": 0.019,
+     "aliases": [
+      "Monte Cervino"
+     ]
     },
     {
      "main": "Sierra Nevada",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Sierra Nevadas",
+      "Sierras"
+     ]
     },
     {
      "main": "Urals",
@@ -1143,7 +1250,10 @@
     },
     {
      "main": "Karakoram",
-     "p": 0.00085
+     "p": 0.00085,
+     "aliases": [
+      "Karakorum"
+     ]
     },
     {
      "main": "Caucasus",
@@ -1161,15 +1271,24 @@
     },
     {
      "main": "Apennines",
-     "p": 0.00056
+     "p": 0.00056,
+     "aliases": [
+      "Apennine Mountains"
+     ]
     },
     {
      "main": "Dolomites",
-     "p": 0.00049
+     "p": 0.00049,
+     "aliases": [
+      "Dolomiti"
+     ]
     },
     {
      "main": "Tian Shan",
-     "p": 0.00042
+     "p": 0.00042,
+     "aliases": [
+      "Tien Shan"
+     ]
     },
     {
      "main": "Altai",
@@ -1194,11 +1313,17 @@
     },
     {
      "main": "Great Dividing Range",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Eastern Highlands"
+     ]
     },
     {
      "main": "Drakensberg",
-     "p": 0.00021
+     "p": 0.00021,
+     "aliases": [
+      "Drakensberg Mountains"
+     ]
     },
     {
      "main": "Brooks Range",
@@ -1213,7 +1338,10 @@
     },
     {
      "main": "Kangchenjunga",
-     "p": 0.00014
+     "p": 0.00014,
+     "aliases": [
+      "Kanchenjunga"
+     ]
     },
     {
      "main": "Lhotse",
@@ -1236,7 +1364,10 @@
     },
     {
      "main": "Mount Kenya",
-     "p": 0.000069
+     "p": 0.000069,
+     "aliases": [
+      "Kirinyaga"
+     ]
     },
     {
      "main": "Ruwenzori",
@@ -1279,7 +1410,10 @@
     },
     {
      "main": "Indian Ocean",
-     "p": 0.1
+     "p": 0.1,
+     "aliases": [
+      "Indian"
+     ]
     },
     {
      "main": "Arctic Ocean",
@@ -1298,7 +1432,8 @@
     {
      "main": "Gulf of Mexico",
      "aliases": [
-      "gulf of america"
+      "gulf of america",
+      "Gulf"
      ],
      "p": 0.065
     },
@@ -1318,27 +1453,45 @@
     },
     {
      "main": "Red Sea",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Red"
+     ]
     },
     {
      "main": "Black Sea",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Euxine Sea"
+     ]
     },
     {
      "main": "Caspian Sea",
-     "p": 0.021
+     "p": 0.021,
+     "aliases": [
+      "Caspian"
+     ]
     },
     {
      "main": "Dead Sea",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Salt Sea"
+     ]
     },
     {
      "main": "North Sea",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "German Ocean"
+     ]
     },
     {
      "main": "Baltic Sea",
-     "p": 0.015
+     "p": 0.015,
+     "aliases": [
+      "Baltic"
+     ]
     },
     {
      "main": "Persian Gulf",
@@ -1349,7 +1502,10 @@
     },
     {
      "main": "Bay of Bengal",
-     "p": 0.012
+     "p": 0.012,
+     "aliases": [
+      "Bengal Bay"
+     ]
     },
     {
      "main": "Arabian Sea",
@@ -1357,15 +1513,24 @@
     },
     {
      "main": "Hudson Bay",
-     "p": 0.0091
+     "p": 0.0091,
+     "aliases": [
+      "Hudson's Bay"
+     ]
     },
     {
      "main": "South China Sea",
-     "p": 0.0081
+     "p": 0.0081,
+     "aliases": [
+      "South China"
+     ]
     },
     {
      "main": "Bering Sea",
-     "p": 0.0072
+     "p": 0.0072,
+     "aliases": [
+      "Bering"
+     ]
     },
     {
      "main": "Sea of Japan",
@@ -1380,11 +1545,17 @@
     },
     {
      "main": "Adriatic Sea",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Adriatic"
+     ]
     },
     {
      "main": "Aegean Sea",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Aegean"
+     ]
     },
     {
      "main": "Tyrrhenian Sea",
@@ -1400,7 +1571,10 @@
     },
     {
      "main": "Sargasso Sea",
-     "p": 0.00082
+     "p": 0.00082,
+     "aliases": [
+      "Sargasso"
+     ]
     },
     {
      "main": "Coral Sea",
@@ -1522,40 +1696,55 @@
    "answers": [
     {
      "main": "Orion",
-     "p": 0.12
+     "p": 0.12,
+     "aliases": [
+      "The Hunter"
+     ]
     },
     {
      "main": "Ursa Major",
      "aliases": [
-      "great bear"
+      "great bear",
+      "Big Dipper"
      ],
      "p": 0.1
     },
     {
      "main": "Ursa Minor",
      "aliases": [
-      "little bear"
+      "little bear",
+      "Little Dipper"
      ],
      "p": 0.089
     },
     {
      "main": "Leo",
-     "p": 0.076
+     "p": 0.076,
+     "aliases": [
+      "The Lion"
+     ]
     },
     {
      "main": "Scorpius",
      "aliases": [
-      "scorpio"
+      "scorpio",
+      "The Scorpion"
      ],
      "p": 0.066
     },
     {
      "main": "Taurus",
-     "p": 0.056
+     "p": 0.056,
+     "aliases": [
+      "The Bull"
+     ]
     },
     {
      "main": "Gemini",
-     "p": 0.048
+     "p": 0.048,
+     "aliases": [
+      "The Twins"
+     ]
     },
     {
      "main": "Cassiopeia",
@@ -1579,7 +1768,10 @@
     },
     {
      "main": "Sagittarius",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "The Archer"
+     ]
     },
     {
      "main": "Capricornus",
@@ -1590,7 +1782,10 @@
     },
     {
      "main": "Aquarius",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Water Bearer"
+     ]
     },
     {
      "main": "Pisces",
@@ -1606,19 +1801,32 @@
     },
     {
      "main": "Pegasus",
-     "p": 0.009
+     "p": 0.009,
+     "aliases": [
+      "Winged Horse"
+     ]
     },
     {
      "main": "Cygnus",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "The Swan",
+      "Northern Cross"
+     ]
     },
     {
      "main": "Lyra",
-     "p": 0.0071
+     "p": 0.0071,
+     "aliases": [
+      "The Lyre"
+     ]
     },
     {
      "main": "Draco",
-     "p": 0.0063
+     "p": 0.0063,
+     "aliases": [
+      "The Dragon"
+     ]
     },
     {
      "main": "Hercules",
@@ -1626,11 +1834,18 @@
     },
     {
      "main": "Canis Major",
-     "p": 0.005
+     "p": 0.005,
+     "aliases": [
+      "Great Dog",
+      "Big Dog"
+     ]
     },
     {
      "main": "Canis Minor",
-     "p": 0.0045
+     "p": 0.0045,
+     "aliases": [
+      "Little Dog"
+     ]
     },
     {
      "main": "Crux",
@@ -1861,7 +2076,10 @@
     },
     {
      "main": "Triangulum",
-     "p": 0.000001
+     "p": 0.000001,
+     "aliases": [
+      "The Triangle"
+     ]
     },
     {
      "main": "Triangulum Australe",
@@ -1912,7 +2130,10 @@
     },
     {
      "main": "Earth",
-     "p": 0.07
+     "p": 0.07,
+     "aliases": [
+      "Planet Earth"
+     ]
     },
     {
      "main": "Mars",
@@ -1995,24 +2216,32 @@
      "aliases": [
       "Halleys Comet",
       "Comet Halley",
-      "Halley"
+      "Halley",
+      "Halley's"
      ],
      "p": 0.0074
     },
     {
      "main": "Asteroid Belt",
      "aliases": [
-      "Main Belt"
+      "Main Belt",
+      "Asteroids"
      ],
      "p": 0.0066
     },
     {
      "main": "Kuiper Belt",
-     "p": 0.0058
+     "p": 0.0058,
+     "aliases": [
+      "Kuiper"
+     ]
     },
     {
      "main": "Oort Cloud",
-     "p": 0.0052
+     "p": 0.0052,
+     "aliases": [
+      "Oort"
+     ]
     },
     {
      "main": "Eris",
@@ -2169,11 +2398,18 @@
     },
     {
      "main": "Hades",
-     "p": 0.078
+     "p": 0.078,
+     "aliases": [
+      "Dis"
+     ]
     },
     {
      "main": "Athena",
-     "p": 0.067
+     "p": 0.067,
+     "aliases": [
+      "Athene",
+      "Pallas Athena"
+     ]
     },
     {
      "main": "Apollo",
@@ -2189,7 +2425,10 @@
     },
     {
      "main": "Hermes",
-     "p": 0.037
+     "p": 0.037,
+     "aliases": [
+      "Hermes Trismegistus"
+     ]
     },
     {
      "main": "Jupiter",
@@ -2228,7 +2467,10 @@
     },
     {
      "main": "Hephaestus",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Hephaistos"
+     ]
     },
     {
      "main": "Hestia",
@@ -2236,11 +2478,17 @@
     },
     {
      "main": "Persephone",
-     "p": 0.013
+     "p": 0.013,
+     "aliases": [
+      "Kore"
+     ]
     },
     {
      "main": "Eros",
-     "p": 0.011
+     "p": 0.011,
+     "aliases": [
+      "Amor"
+     ]
     },
     {
      "main": "Cupid",
@@ -2285,20 +2533,25 @@
     {
      "main": "Cronus",
      "aliases": [
-      "kronos"
+      "kronos",
+      "Cronos"
      ],
      "p": 0.0031
     },
     {
      "main": "Gaia",
      "aliases": [
-      "gaea"
+      "gaea",
+      "Ge"
      ],
      "p": 0.0028
     },
     {
      "main": "Nike",
-     "p": 0.0025
+     "p": 0.0025,
+     "aliases": [
+      "Victoria"
+     ]
     },
     {
      "main": "Pan",
@@ -2306,7 +2559,10 @@
     },
     {
      "main": "Uranus",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Ouranos"
+     ]
     },
     {
      "main": "Rhea",
@@ -2333,11 +2589,17 @@
     },
     {
      "main": "Helios",
-     "p": 0.00055
+     "p": 0.00055,
+     "aliases": [
+      "Sol"
+     ]
     },
     {
      "main": "Selene",
-     "p": 0.00048
+     "p": 0.00048,
+     "aliases": [
+      "Luna"
+     ]
     },
     {
      "main": "Eos",
@@ -2353,11 +2615,18 @@
     },
     {
      "main": "Asclepius",
-     "p": 0.00027
+     "p": 0.00027,
+     "aliases": [
+      "Asklepios",
+      "Aesculapius"
+     ]
     },
     {
      "main": "Tyche",
-     "p": 0.00024
+     "p": 0.00024,
+     "aliases": [
+      "Fortune"
+     ]
     },
     {
      "main": "Nyx",
@@ -2381,7 +2650,10 @@
     },
     {
      "main": "Fortuna",
-     "p": 0.0001
+     "p": 0.0001,
+     "aliases": [
+      "Lady Luck"
+     ]
     },
     {
      "main": "Aurora",
@@ -2401,7 +2673,10 @@
     },
     {
      "main": "Proserpina",
-     "p": 0.000051
+     "p": 0.000051,
+     "aliases": [
+      "Proserpine"
+     ]
     },
     {
      "main": "Terminus",
@@ -2470,47 +2745,84 @@
     },
     {
      "main": "Chopin",
-     "p": 0.096
+     "p": 0.096,
+     "aliases": [
+      "Frédéric Chopin"
+     ]
     },
     {
      "main": "Tchaikovsky",
-     "p": 0.083
+     "p": 0.083,
+     "aliases": [
+      "Pyotr Ilyich Tchaikovsky",
+      "Tchaikowsky",
+      "Chaikovsky"
+     ]
     },
     {
      "main": "Vivaldi",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Antonio Vivaldi"
+     ]
     },
     {
      "main": "Handel",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "George Frideric Handel",
+      "Haendel"
+     ]
     },
     {
      "main": "Haydn",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Joseph Haydn",
+      "Franz Joseph Haydn"
+     ]
     },
     {
      "main": "Schubert",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Franz Schubert"
+     ]
     },
     {
      "main": "Brahms",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Johannes Brahms"
+     ]
     },
     {
      "main": "Wagner",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Richard Wagner"
+     ]
     },
     {
      "main": "Verdi",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Giuseppe Verdi"
+     ]
     },
     {
      "main": "Liszt",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Franz Liszt"
+     ]
     },
     {
      "main": "Mendelssohn",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Felix Mendelssohn"
+     ]
     },
     {
      "main": "Schumann",
@@ -2521,27 +2833,45 @@
     },
     {
      "main": "Dvorak",
-     "p": 0.011
+     "p": 0.011,
+     "aliases": [
+      "Antonin Dvorak"
+     ]
     },
     {
      "main": "Puccini",
-     "p": 0.01
+     "p": 0.01,
+     "aliases": [
+      "Giacomo Puccini"
+     ]
     },
     {
      "main": "Rossini",
-     "p": 0.009
+     "p": 0.009,
+     "aliases": [
+      "Gioachino Rossini"
+     ]
     },
     {
      "main": "Debussy",
-     "p": 0.008
+     "p": 0.008,
+     "aliases": [
+      "Claude Debussy"
+     ]
     },
     {
      "main": "Telemann",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Georg Philipp Telemann"
+     ]
     },
     {
      "main": "Purcell",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Henry Purcell"
+     ]
     },
     {
      "main": "Corelli",
@@ -2549,11 +2879,17 @@
     },
     {
      "main": "Scarlatti",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Domenico Scarlatti"
+     ]
     },
     {
      "main": "Monteverdi",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Claudio Monteverdi"
+     ]
     },
     {
      "main": "Rameau",
@@ -2573,35 +2909,61 @@
     },
     {
      "main": "Berlioz",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Hector Berlioz"
+     ]
     },
     {
      "main": "Bizet",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Georges Bizet"
+     ]
     },
     {
      "main": "Grieg",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Edvard Grieg"
+     ]
     },
     {
      "main": "Saint-Saens",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Camille Saint-Saens"
+     ]
     },
     {
      "main": "Bruckner",
-     "p": 0.0003
+     "p": 0.0003,
+     "aliases": [
+      "Anton Bruckner"
+     ]
     },
     {
      "main": "Mahler",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Gustav Mahler"
+     ]
     },
     {
      "main": "Rachmaninoff",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Rachmaninov",
+      "Sergei Rachmaninoff"
+     ]
     },
     {
      "main": "Mussorgsky",
-     "p": 0.0002
+     "p": 0.0002,
+     "aliases": [
+      "Modest Mussorgsky",
+      "Moussorgsky"
+     ]
     },
     {
      "main": "Rimsky-Korsakov",
@@ -2613,15 +2975,24 @@
     },
     {
      "main": "Smetana",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Bedrich Smetana"
+     ]
     },
     {
      "main": "Sibelius",
-     "p": 0.00011
+     "p": 0.00011,
+     "aliases": [
+      "Jean Sibelius"
+     ]
     },
     {
      "main": "Faure",
-     "p": 0.000097
+     "p": 0.000097,
+     "aliases": [
+      "Gabriel Faure"
+     ]
     },
     {
      "main": "Franck",
@@ -2629,7 +3000,10 @@
     },
     {
      "main": "Paganini",
-     "p": 0.000074
+     "p": 0.000074,
+     "aliases": [
+      "Niccolo Paganini"
+     ]
     },
     {
      "main": "Bellini",
@@ -2648,15 +3022,24 @@
     },
     {
      "main": "Elgar",
-     "p": 0.000042
+     "p": 0.000042,
+     "aliases": [
+      "Edward Elgar"
+     ]
     },
     {
      "main": "Clara Schumann",
-     "p": 0.000037
+     "p": 0.000037,
+     "aliases": [
+      "Clara Wieck"
+     ]
     },
     {
      "main": "Fanny Mendelssohn",
-     "p": 0.000032
+     "p": 0.000032,
+     "aliases": [
+      "Fanny Hensel"
+     ]
     },
     {
      "main": "Offenbach",
@@ -2672,7 +3055,10 @@
     },
     {
      "main": "Pachelbel",
-     "p": 0.000018
+     "p": 0.000018,
+     "aliases": [
+      "Johann Pachelbel"
+     ]
     },
     {
      "main": "Couperin",
@@ -2731,7 +3117,9 @@
     {
      "main": "Leif Erikson",
      "aliases": [
-      "leif ericson"
+      "leif ericson",
+      "Leif Eriksson",
+      "Leif the Lucky"
      ],
      "p": 0.036
     },
@@ -2773,7 +3161,11 @@
     },
     {
      "main": "Sacagawea",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Sacajawea",
+      "Sakakawea"
+     ]
     },
     {
      "main": "Ponce de Leon",
@@ -2821,7 +3213,10 @@
     },
     {
      "main": "Zheng He",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Cheng Ho"
+     ]
     },
     {
      "main": "Ibn Battuta",
@@ -2899,7 +3294,11 @@
     },
     {
      "main": "Henry the Navigator",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Prince Henry the Navigator",
+      "Prince Henry"
+     ]
     },
     {
      "main": "Willem Barentsz",
@@ -2911,27 +3310,33 @@
     {
      "main": "Giovanni da Verrazzano",
      "aliases": [
-      "verrazzano"
+      "verrazzano",
+      "Verrazano"
      ],
      "p": 0.00025
     },
     {
      "main": "Francisco Vasquez de Coronado",
      "aliases": [
-      "coronado"
+      "coronado",
+      "Francisco Vázquez de Coronado"
      ],
      "p": 0.00022
     },
     {
      "main": "Juan Sebastian Elcano",
      "aliases": [
-      "elcano"
+      "elcano",
+      "Del Cano"
      ],
      "p": 0.00019
     },
     {
      "main": "Erik the Red",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Eric the Red"
+     ]
     },
     {
      "main": "Mungo Park",
@@ -2947,7 +3352,9 @@
     {
      "main": "Rene-Robert de La Salle",
      "aliases": [
-      "la salle"
+      "la salle",
+      "Sieur de La Salle",
+      "Robert de La Salle"
      ],
      "p": 0.00011
     },
@@ -2985,7 +3392,10 @@
     },
     {
      "main": "Rembrandt",
-     "p": 0.086
+     "p": 0.086,
+     "aliases": [
+      "Rembrandt van Rijn"
+     ]
     },
     {
      "main": "Leonardo da Vinci",
@@ -2996,7 +3406,10 @@
     },
     {
      "main": "Michelangelo",
-     "p": 0.064
+     "p": 0.064,
+     "aliases": [
+      "Michelangelo Buonarroti"
+     ]
     },
     {
      "main": "Dali",
@@ -3014,23 +3427,39 @@
     },
     {
      "main": "Matisse",
-     "p": 0.026
+     "p": 0.026,
+     "aliases": [
+      "Henri Matisse"
+     ]
     },
     {
      "main": "Cezanne",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Paul Cezanne"
+     ]
     },
     {
      "main": "Renoir",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Pierre-Auguste Renoir"
+     ]
     },
     {
      "main": "Degas",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Edgar Degas"
+     ]
     },
     {
      "main": "Vermeer",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Johannes Vermeer",
+      "Jan Vermeer"
+     ]
     },
     {
      "main": "Warhol",
@@ -3048,7 +3477,10 @@
     },
     {
      "main": "Klimt",
-     "p": 0.011
+     "p": 0.011,
+     "aliases": [
+      "Gustav Klimt"
+     ]
     },
     {
      "main": "Munch",
@@ -3059,27 +3491,46 @@
     },
     {
      "main": "Goya",
-     "p": 0.009
+     "p": 0.009,
+     "aliases": [
+      "Francisco Goya"
+     ]
     },
     {
      "main": "Caravaggio",
-     "p": 0.0081
+     "p": 0.0081,
+     "aliases": [
+      "Michelangelo Merisi da Caravaggio"
+     ]
     },
     {
      "main": "Raphael",
-     "p": 0.0072
+     "p": 0.0072,
+     "aliases": [
+      "Raffaello",
+      "Raffaello Sanzio"
+     ]
     },
     {
      "main": "Botticelli",
-     "p": 0.0064
+     "p": 0.0064,
+     "aliases": [
+      "Sandro Botticelli"
+     ]
     },
     {
      "main": "Manet",
-     "p": 0.0057
+     "p": 0.0057,
+     "aliases": [
+      "Edouard Manet"
+     ]
     },
     {
      "main": "Magritte",
-     "p": 0.0051
+     "p": 0.0051,
+     "aliases": [
+      "René Magritte"
+     ]
     },
     {
      "main": "Georgia O'Keeffe",
@@ -3091,11 +3542,17 @@
     },
     {
      "main": "Seurat",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Georges Seurat"
+     ]
     },
     {
      "main": "Gauguin",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Paul Gauguin"
+     ]
     },
     {
      "main": "Toulouse-Lautrec",
@@ -3106,19 +3563,31 @@
     },
     {
      "main": "Rubens",
-     "p": 0.0011
+     "p": 0.0011,
+     "aliases": [
+      "Peter Paul Rubens"
+     ]
     },
     {
      "main": "Velazquez",
-     "p": 0.00093
+     "p": 0.00093,
+     "aliases": [
+      "Diego Velazquez"
+     ]
     },
     {
      "main": "El Greco",
-     "p": 0.00081
+     "p": 0.00081,
+     "aliases": [
+      "Domenikos Theotokopoulos"
+     ]
     },
     {
      "main": "Titian",
-     "p": 0.00071
+     "p": 0.00071,
+     "aliases": [
+      "Tiziano Vecellio"
+     ]
     },
     {
      "main": "Turner",
@@ -3129,35 +3598,59 @@
     },
     {
      "main": "Constable",
-     "p": 0.00053
+     "p": 0.00053,
+     "aliases": [
+      "John Constable"
+     ]
     },
     {
      "main": "Delacroix",
-     "p": 0.00047
+     "p": 0.00047,
+     "aliases": [
+      "Eugene Delacroix"
+     ]
     },
     {
      "main": "Gericault",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "Theodore Gericault"
+     ]
     },
     {
      "main": "Courbet",
-     "p": 0.00035
+     "p": 0.00035,
+     "aliases": [
+      "Gustave Courbet"
+     ]
     },
     {
      "main": "Ingres",
-     "p": 0.00031
+     "p": 0.00031,
+     "aliases": [
+      "Jean-Auguste-Dominique Ingres"
+     ]
     },
     {
      "main": "Kandinsky",
-     "p": 0.00027
+     "p": 0.00027,
+     "aliases": [
+      "Wassily Kandinsky"
+     ]
     },
     {
      "main": "Mondrian",
-     "p": 0.00023
+     "p": 0.00023,
+     "aliases": [
+      "Piet Mondrian"
+     ]
     },
     {
      "main": "Rothko",
-     "p": 0.0002
+     "p": 0.0002,
+     "aliases": [
+      "Mark Rothko"
+     ]
     },
     {
      "main": "Hopper",
@@ -3168,7 +3661,10 @@
     },
     {
      "main": "Whistler",
-     "p": 0.00015
+     "p": 0.00015,
+     "aliases": [
+      "James McNeill Whistler"
+     ]
     },
     {
      "main": "Sargent",
@@ -3179,7 +3675,10 @@
     },
     {
      "main": "Basquiat",
-     "p": 0.00012
+     "p": 0.00012,
+     "aliases": [
+      "Jean-Michel Basquiat"
+     ]
     },
     {
      "main": "Caspar David Friedrich",
@@ -3191,7 +3690,9 @@
     {
      "main": "Bruegel",
      "aliases": [
-      "brueghel"
+      "brueghel",
+      "Pieter Bruegel",
+      "Breughel"
      ],
      "p": 0.000076
     },
@@ -3204,11 +3705,17 @@
     },
     {
      "main": "Durer",
-     "p": 0.000058
+     "p": 0.000058,
+     "aliases": [
+      "Albrecht Durer"
+     ]
     },
     {
      "main": "Holbein",
-     "p": 0.00005
+     "p": 0.00005,
+     "aliases": [
+      "Hans Holbein"
+     ]
     },
     {
      "main": "Artemisia Gentileschi",
@@ -3219,31 +3726,52 @@
     },
     {
      "main": "Fragonard",
-     "p": 0.000038
+     "p": 0.000038,
+     "aliases": [
+      "Jean-Honoré Fragonard"
+     ]
     },
     {
      "main": "Watteau",
-     "p": 0.000033
+     "p": 0.000033,
+     "aliases": [
+      "Antoine Watteau"
+     ]
     },
     {
      "main": "Chagall",
-     "p": 0.000029
+     "p": 0.000029,
+     "aliases": [
+      "Marc Chagall"
+     ]
     },
     {
      "main": "Miro",
-     "p": 0.000025
+     "p": 0.000025,
+     "aliases": [
+      "Joan Miro"
+     ]
     },
     {
      "main": "Klee",
-     "p": 0.000022
+     "p": 0.000022,
+     "aliases": [
+      "Paul Klee"
+     ]
     },
     {
      "main": "Modigliani",
-     "p": 0.000019
+     "p": 0.000019,
+     "aliases": [
+      "Amedeo Modigliani"
+     ]
     },
     {
      "main": "Pissarro",
-     "p": 0.000016
+     "p": 0.000016,
+     "aliases": [
+      "Camille Pissarro"
+     ]
     },
     {
      "main": "Morisot",
@@ -3261,11 +3789,17 @@
     },
     {
      "main": "Schiele",
-     "p": 0.000011
+     "p": 0.000011,
+     "aliases": [
+      "Egon Schiele"
+     ]
     },
     {
      "main": "Bosch",
-     "p": 0.0000094
+     "p": 0.0000094,
+     "aliases": [
+      "Hieronymus Bosch"
+     ]
     }
    ]
   },
@@ -3276,7 +3810,10 @@
    "answers": [
     {
      "main": "Pepperoni",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Peperoni"
+     ]
     },
     {
      "main": "Cheese",
@@ -3287,23 +3824,40 @@
     },
     {
      "main": "Mushrooms",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Mushroom"
+     ]
     },
     {
      "main": "Sausage",
-     "p": 0.095
+     "p": 0.095,
+     "aliases": [
+      "Italian sausage"
+     ]
     },
     {
      "main": "Onions",
-     "p": 0.082
+     "p": 0.082,
+     "aliases": [
+      "Onion",
+      "Red onion"
+     ]
     },
     {
      "main": "Olives",
-     "p": 0.071
+     "p": 0.071,
+     "aliases": [
+      "Black olives",
+      "Olive"
+     ]
     },
     {
      "main": "Pineapple",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Pineapples"
+     ]
     },
     {
      "main": "Ham",
@@ -3316,7 +3870,9 @@
     {
      "main": "Green peppers",
      "aliases": [
-      "bell peppers"
+      "bell peppers",
+      "Peppers",
+      "Green pepper"
      ],
      "p": 0.025
     },
@@ -3326,27 +3882,47 @@
     },
     {
      "main": "Tomatoes",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Tomato"
+     ]
     },
     {
      "main": "Chicken",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Grilled chicken",
+      "BBQ chicken"
+     ]
     },
     {
      "main": "Jalapeños",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Jalapeno"
+     ]
     },
     {
      "main": "Anchovies",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Anchovy"
+     ]
     },
     {
      "main": "Artichokes",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Artichoke",
+      "Artichoke hearts"
+     ]
     },
     {
      "main": "Basil",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Fresh basil"
+     ]
     },
     {
      "main": "Garlic",
@@ -3354,11 +3930,17 @@
     },
     {
      "main": "Feta",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Feta cheese"
+     ]
     },
     {
      "main": "Ricotta",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Ricotta cheese"
+     ]
     },
     {
      "main": "Prosciutto",
@@ -3366,15 +3948,24 @@
     },
     {
      "main": "Salami",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Soppressata"
+     ]
     },
     {
      "main": "Meatballs",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Meatball"
+     ]
     },
     {
      "main": "Arugula",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Rocket"
+     ]
     },
     {
      "main": "Goat cheese",
@@ -3382,7 +3973,10 @@
     },
     {
      "main": "Eggplant",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Aubergine"
+     ]
     },
     {
      "main": "Broccoli",
@@ -3398,7 +3992,10 @@
     },
     {
      "main": "Banana peppers",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Pepperoncini"
+     ]
     },
     {
      "main": "Sun-dried tomatoes",
@@ -3414,7 +4011,10 @@
     },
     {
      "main": "Shrimp",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Prawns"
+     ]
     }
    ],
    "decoys": [
@@ -3482,7 +4082,10 @@
     },
     {
      "main": "Kiwi",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Kiwifruit"
+     ]
     },
     {
      "main": "Papaya",
@@ -3506,35 +4109,61 @@
     },
     {
      "main": "Lychee",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Litchi",
+      "Lichee"
+     ]
     },
     {
      "main": "Dragon fruit",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Pitaya"
+     ]
     },
     {
      "main": "Guava",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Guayaba"
+     ]
     },
     {
      "main": "Passion fruit",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Maracuya"
+     ]
     },
     {
      "main": "Persimmon",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Sharon fruit"
+     ]
     },
     {
      "main": "Starfruit",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Carambola"
+     ]
     },
     {
      "main": "Cantaloupe",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Muskmelon",
+      "Rockmelon"
+     ]
     },
     {
      "main": "Honeydew",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Honeydew melon"
+     ]
     },
     {
      "main": "Raspberry",
@@ -3554,7 +4183,11 @@
     },
     {
      "main": "Tangerine",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Mandarin",
+      "Clementine"
+     ]
     },
     {
      "main": "Durian",
@@ -3602,7 +4235,11 @@
     },
     {
      "main": "Corn",
-     "p": 0.082
+     "p": 0.082,
+     "aliases": [
+      "Maize",
+      "Sweet corn"
+     ]
     },
     {
      "main": "Tomato",
@@ -3626,11 +4263,19 @@
     },
     {
      "main": "Peas",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Pea",
+      "Green peas"
+     ]
     },
     {
      "main": "Green beans",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "String beans",
+      "Snap beans"
+     ]
     },
     {
      "main": "Cauliflower",
@@ -3638,7 +4283,11 @@
     },
     {
      "main": "Pepper",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Bell pepper",
+      "Capsicum"
+     ]
     },
     {
      "main": "Asparagus",
@@ -3646,7 +4295,10 @@
     },
     {
      "main": "Brussels sprouts",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Brussel sprouts"
+     ]
     },
     {
      "main": "Kale",
@@ -3654,11 +4306,17 @@
     },
     {
      "main": "Zucchini",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Courgette"
+     ]
     },
     {
      "main": "Eggplant",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Aubergine"
+     ]
     },
     {
      "main": "Radish",
@@ -3666,7 +4324,10 @@
     },
     {
      "main": "Beet",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Beetroot"
+     ]
     },
     {
      "main": "Turnip",
@@ -3690,11 +4351,18 @@
     },
     {
      "main": "Bok choy",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Pak choi",
+      "Bok choi"
+     ]
     },
     {
      "main": "Rutabaga",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Swede"
+     ]
     },
     {
      "main": "Kohlrabi",
@@ -3702,19 +4370,31 @@
     },
     {
      "main": "Sweet potato",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Yam"
+     ]
     },
     {
      "main": "Squash",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Butternut squash"
+     ]
     },
     {
      "main": "Cabbage",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Red cabbage"
+     ]
     },
     {
      "main": "Arugula",
-     "p": 0.00015
+     "p": 0.00015,
+     "aliases": [
+      "Rocket"
+     ]
     },
     {
      "main": "Watercress",
@@ -3738,11 +4418,21 @@
    "answers": [
     {
      "main": "Pancakes",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Pancake",
+      "Flapjacks",
+      "Hotcakes"
+     ]
     },
     {
      "main": "Eggs",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Egg",
+      "Scrambled eggs",
+      "Fried eggs"
+     ]
     },
     {
      "main": "Bacon",
@@ -3750,7 +4440,10 @@
     },
     {
      "main": "Cereal",
-     "p": 0.095
+     "p": 0.095,
+     "aliases": [
+      "Cold cereal"
+     ]
     },
     {
      "main": "Toast",
@@ -3758,11 +4451,17 @@
     },
     {
      "main": "Waffles",
-     "p": 0.071
+     "p": 0.071,
+     "aliases": [
+      "Waffle"
+     ]
     },
     {
      "main": "Oatmeal",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Oats"
+     ]
     },
     {
      "main": "Sausage",
@@ -3770,27 +4469,46 @@
     },
     {
      "main": "French toast",
-     "p": 0.029
+     "p": 0.029,
+     "aliases": [
+      "Pain perdu"
+     ]
     },
     {
      "main": "Bagel",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Bagels"
+     ]
     },
     {
      "main": "Yogurt",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Yoghurt",
+      "Greek yogurt"
+     ]
     },
     {
      "main": "Muffin",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Muffins"
+     ]
     },
     {
      "main": "Hash browns",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Hash brown"
+     ]
     },
     {
      "main": "Omelet",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Omelette"
+     ]
     },
     {
      "main": "Grits",
@@ -3806,31 +4524,52 @@
     },
     {
      "main": "Biscuits and gravy",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Biscuits"
+     ]
     },
     {
      "main": "Breakfast burrito",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Breakfast burritos"
+     ]
     },
     {
      "main": "Eggs Benedict",
-     "p": 0.0009
+     "p": 0.0009,
+     "aliases": [
+      "Egg Benedict"
+     ]
     },
     {
      "main": "Smoothie bowl",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Acai bowl"
+     ]
     },
     {
      "main": "Crepes",
-     "p": 0.00068
+     "p": 0.00068,
+     "aliases": [
+      "Crepe"
+     ]
     },
     {
      "main": "Donut",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Doughnut"
+     ]
     },
     {
      "main": "Cinnamon roll",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Cinnamon bun"
+     ]
     },
     {
      "main": "Scone",
@@ -3846,7 +4585,10 @@
     },
     {
      "main": "Avocado toast",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Avo toast"
+     ]
     },
     {
      "main": "Chilaquiles",
@@ -3862,7 +4604,10 @@
     },
     {
      "main": "Danish",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Danish pastry"
+     ]
     },
     {
      "main": "Frittata",
@@ -3870,7 +4615,10 @@
     },
     {
      "main": "Huevos rancheros",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Rancheros"
+     ]
     }
    ],
    "decoys": [
@@ -3898,11 +4646,19 @@
     },
     {
      "main": "Mint chocolate chip",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Mint chip",
+      "Mint chocolate"
+     ]
     },
     {
      "main": "Cookies and cream",
-     "p": 0.091
+     "p": 0.091,
+     "aliases": [
+      "Cookies n cream",
+      "Oreo"
+     ]
     },
     {
      "main": "Rocky road",
@@ -3910,7 +4666,10 @@
     },
     {
      "main": "Cookie dough",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Chocolate chip cookie dough"
+     ]
     },
     {
      "main": "Butter pecan",
@@ -3934,7 +4693,10 @@
     },
     {
      "main": "Rum raisin",
-     "p": 0.002
+     "p": 0.002,
+     "aliases": [
+      "Rum and raisin"
+     ]
     },
     {
      "main": "Moose tracks",
@@ -3942,11 +4704,17 @@
     },
     {
      "main": "Birthday cake",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Cake batter"
+     ]
     },
     {
      "main": "Salted caramel",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Caramel"
+     ]
     },
     {
      "main": "Cherry Garcia",
@@ -3962,7 +4730,10 @@
     },
     {
      "main": "Matcha",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Green tea"
+     ]
     },
     {
      "main": "Coconut",
@@ -3974,7 +4745,11 @@
     },
     {
      "main": "Sherbet",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Rainbow sherbet",
+      "Sherbert"
+     ]
     },
     {
      "main": "Spumoni",
@@ -4006,7 +4781,10 @@
     },
     {
      "main": "Maple walnut",
-     "p": 0.00016
+     "p": 0.00016,
+     "aliases": [
+      "Maple"
+     ]
     },
     {
      "main": "French vanilla",
@@ -4027,7 +4805,8 @@
     {
      "main": "Soccer",
      "aliases": [
-      "football"
+      "football",
+      "Association football"
      ],
      "p": 0.15
     },
@@ -4053,7 +4832,10 @@
     },
     {
      "main": "American football",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Gridiron football"
+     ]
     },
     {
      "main": "Softball",
@@ -4073,7 +4855,10 @@
     },
     {
      "main": "Hockey",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Ice hockey"
+     ]
     },
     {
      "main": "Table tennis",
@@ -4104,7 +4889,10 @@
     },
     {
      "main": "Racquetball",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Racketball"
+     ]
     },
     {
      "main": "Polo",
@@ -4124,7 +4912,10 @@
     },
     {
      "main": "Bocce",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Bocce ball"
+     ]
     },
     {
      "main": "Netball",
@@ -4140,27 +4931,47 @@
     },
     {
      "main": "Sepak takraw",
-     "p": 0.00026
+     "p": 0.00026,
+     "aliases": [
+      "Takraw",
+      "Kick volleyball"
+     ]
     },
     {
      "main": "Jai alai",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Pelota"
+     ]
     },
     {
      "main": "Billiards",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Pool"
+     ]
     },
     {
      "main": "Gaelic football",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Gaelic"
+     ]
     },
     {
      "main": "Australian rules football",
-     "p": 0.00015
+     "p": 0.00015,
+     "aliases": [
+      "Aussie rules",
+      "AFL"
+     ]
     },
     {
      "main": "Four square",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Foursquare"
+     ]
     }
    ],
    "decoys": [
@@ -4185,7 +4996,8 @@
     {
      "main": "Track and field",
      "aliases": [
-      "athletics"
+      "athletics",
+      "Track"
      ],
      "p": 0.11
     },
@@ -4195,7 +5007,10 @@
     },
     {
      "main": "Soccer",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "Football"
+     ]
     },
     {
      "main": "Diving",
@@ -4223,15 +5038,25 @@
     },
     {
      "main": "Cycling",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Bike racing"
+     ]
     },
     {
      "main": "Skiing",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Alpine skiing",
+      "Downhill skiing"
+     ]
     },
     {
      "main": "Figure skating",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Skating"
+     ]
     },
     {
      "main": "Volleyball",
@@ -4247,7 +5072,10 @@
     },
     {
      "main": "Bobsled",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Bobsleigh"
+     ]
     },
     {
      "main": "Luge",
@@ -4259,7 +5087,10 @@
     },
     {
      "main": "Modern pentathlon",
-     "p": 0.00088
+     "p": 0.00088,
+     "aliases": [
+      "Pentathlon"
+     ]
     },
     {
      "main": "Triathlon",
@@ -4267,7 +5098,11 @@
     },
     {
      "main": "Equestrian",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Horse riding",
+      "Equestrianism"
+     ]
     },
     {
      "main": "Judo",
@@ -4283,7 +5118,11 @@
     },
     {
      "main": "Canoeing",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Canoe",
+      "Kayaking"
+     ]
     },
     {
      "main": "Sailing",
@@ -4291,7 +5130,10 @@
     },
     {
      "main": "Shooting",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Sport shooting"
+     ]
     },
     {
      "main": "Badminton",
@@ -4299,7 +5141,10 @@
     },
     {
      "main": "Table tennis",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Ping pong"
+     ]
     },
     {
      "main": "Handball",
@@ -4315,7 +5160,11 @@
     },
     {
      "main": "Sport climbing",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Climbing",
+      "Rock climbing"
+     ]
     },
     {
      "main": "Surfing",
@@ -4323,7 +5172,10 @@
     },
     {
      "main": "Breakdancing",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Breaking"
+     ]
     }
    ],
    "decoys": [
@@ -4347,7 +5199,10 @@
     },
     {
      "main": "Checkers",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Draughts"
+     ]
     },
     {
      "main": "Scrabble",
@@ -4359,7 +5214,10 @@
     },
     {
      "main": "Clue",
-     "p": 0.069
+     "p": 0.069,
+     "aliases": [
+      "Cluedo"
+     ]
     },
     {
      "main": "Poker",
@@ -4387,7 +5245,10 @@
     },
     {
      "main": "Solitaire",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Klondike"
+     ]
     },
     {
      "main": "Life",
@@ -4421,7 +5282,10 @@
     },
     {
      "main": "Mahjong",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mah-jongg"
+     ]
     },
     {
      "main": "Go",
@@ -4429,7 +5293,10 @@
     },
     {
      "main": "Othello",
-     "p": 0.00077
+     "p": 0.00077,
+     "aliases": [
+      "Reversi"
+     ]
     },
     {
      "main": "Pictionary",
@@ -4437,7 +5304,10 @@
     },
     {
      "main": "Apples to Apples",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Apples 2 Apples"
+     ]
     },
     {
      "main": "Yahtzee",
@@ -4445,11 +5315,17 @@
     },
     {
      "main": "Mancala",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Kalah"
+     ]
     },
     {
      "main": "Chutes and Ladders",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Snakes and Ladders"
+     ]
     },
     {
      "main": "Operation",
@@ -4465,11 +5341,17 @@
     },
     {
      "main": "Crazy Eights",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Crazy 8s"
+     ]
     },
     {
      "main": "Rummy",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Gin rummy"
+     ]
     },
     {
      "main": "Bridge",
@@ -4481,7 +5363,10 @@
     },
     {
      "main": "Spades",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Spade"
+     ]
     },
     {
      "main": "Old Maid",
@@ -4489,7 +5374,10 @@
     },
     {
      "main": "War",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Battle"
+     ]
     },
     {
      "main": "Pandemic",
@@ -4517,7 +5405,11 @@
    "answers": [
     {
      "main": "Piano",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Grand piano",
+      "Pianoforte"
+     ]
     },
     {
      "main": "Guitar",
@@ -4525,7 +5417,12 @@
     },
     {
      "main": "Drums",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Drum",
+      "Drum set",
+      "Drum kit"
+     ]
     },
     {
      "main": "Violin",
@@ -4541,7 +5438,10 @@
     },
     {
      "main": "Saxophone",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Sax"
+     ]
     },
     {
      "main": "Cello",
@@ -4561,15 +5461,27 @@
     },
     {
      "main": "Ukulele",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Uke"
+     ]
     },
     {
      "main": "Bass",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Bass guitar",
+      "Double bass",
+      "Upright bass"
+     ]
     },
     {
      "main": "Keyboard",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Synthesizer",
+      "Synth"
+     ]
     },
     {
      "main": "Tuba",
@@ -4585,7 +5497,10 @@
     },
     {
      "main": "French horn",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Horn"
+     ]
     },
     {
      "main": "Viola",
@@ -4593,7 +5508,10 @@
     },
     {
      "main": "Harmonica",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Mouth organ"
+     ]
     },
     {
      "main": "Accordion",
@@ -4609,7 +5527,10 @@
     },
     {
      "main": "Xylophone",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Xylo"
+     ]
     },
     {
      "main": "Marimba",
@@ -4617,7 +5538,10 @@
     },
     {
      "main": "Bagpipes",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Bagpipe"
+     ]
     },
     {
      "main": "Sitar",
@@ -4641,7 +5565,11 @@
     },
     {
      "main": "Timpani",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Kettle drums",
+      "Kettledrum"
+     ]
     },
     {
      "main": "Theremin",
@@ -4657,15 +5585,24 @@
     },
     {
      "main": "Steel drum",
-     "p": 0.00011
+     "p": 0.00011,
+     "aliases": [
+      "Steel pan"
+     ]
     },
     {
      "main": "Bongo",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Bongos"
+     ]
     },
     {
      "main": "Glockenspiel",
-     "p": 0.000083
+     "p": 0.000083,
+     "aliases": [
+      "Bells"
+     ]
     },
     {
      "main": "Lute",
@@ -4685,11 +5622,17 @@
    "answers": [
     {
      "main": "Dog",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Puppy"
+     ]
     },
     {
      "main": "Cat",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Kitten"
+     ]
     },
     {
      "main": "Fish",
@@ -4711,15 +5654,24 @@
     },
     {
      "main": "Bird",
-     "p": 0.069
+     "p": 0.069,
+     "aliases": [
+      "Birds"
+     ]
     },
     {
      "main": "Guinea pig",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Cavy"
+     ]
     },
     {
      "main": "Turtle",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Turtles"
+     ]
     },
     {
      "main": "Parrot",
@@ -4735,7 +5687,10 @@
     },
     {
      "main": "Mouse",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Mice"
+     ]
     },
     {
      "main": "Gerbil",
@@ -4747,11 +5702,17 @@
     },
     {
      "main": "Hermit crab",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Hermit crabs"
+     ]
     },
     {
      "main": "Bearded dragon",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Beardie"
+     ]
     },
     {
      "main": "Gecko",
@@ -4788,7 +5749,8 @@
     {
      "main": "Budgie",
      "aliases": [
-      "parakeet"
+      "parakeet",
+      "Budgerigar"
      ],
      "p": 0.00051
     },
@@ -4802,7 +5764,10 @@
     },
     {
      "main": "Sugar glider",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Sugar gliders"
+     ]
     },
     {
      "main": "Chicken",
@@ -4810,11 +5775,18 @@
     },
     {
      "main": "Pig",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Pot-bellied pig",
+      "Mini pig"
+     ]
     },
     {
      "main": "Horse",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Pony"
+     ]
     },
     {
      "main": "Goat",
@@ -4822,7 +5794,11 @@
     },
     {
      "main": "Betta fish",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Betta",
+      "Siamese fighting fish"
+     ]
     },
     {
      "main": "Tortoise",
@@ -4862,7 +5838,10 @@
     },
     {
      "main": "Monkey",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "Monkeys"
+     ]
     },
     {
      "main": "Zebra",
@@ -4870,11 +5849,18 @@
     },
     {
      "main": "Bear",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Grizzly bear",
+      "Brown bear"
+     ]
     },
     {
      "main": "Penguin",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Penguins"
+     ]
     },
     {
      "main": "Gorilla",
@@ -4882,7 +5868,10 @@
     },
     {
      "main": "Hippo",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Hippopotamus"
+     ]
     },
     {
      "main": "Kangaroo",
@@ -4890,11 +5879,17 @@
     },
     {
      "main": "Panda",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Giant panda"
+     ]
     },
     {
      "main": "Rhino",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Rhinoceros"
+     ]
     },
     {
      "main": "Flamingo",
@@ -4902,11 +5897,17 @@
     },
     {
      "main": "Chimpanzee",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Chimp"
+     ]
     },
     {
      "main": "Orangutan",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Orangutang"
+     ]
     },
     {
      "main": "Lemur",
@@ -4942,11 +5943,17 @@
     },
     {
      "main": "Anteater",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Giant anteater"
+     ]
     },
     {
      "main": "Snow leopard",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Snow leopards"
+     ]
     },
     {
      "main": "Cheetah",
@@ -4958,7 +5965,10 @@
     },
     {
      "main": "Komodo dragon",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Komodo"
+     ]
     },
     {
      "main": "Polar bear",
@@ -4970,7 +5980,10 @@
     },
     {
      "main": "Camel",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Dromedary"
+     ]
     },
     {
      "main": "Ostrich",
@@ -4978,7 +5991,10 @@
     },
     {
      "main": "Peacock",
-     "p": 0.00014
+     "p": 0.00014,
+     "aliases": [
+      "Peafowl"
+     ]
     },
     {
      "main": "Otter",
@@ -4986,7 +6002,10 @@
     },
     {
      "main": "Bison",
-     "p": 0.00011
+     "p": 0.00011,
+     "aliases": [
+      "Buffalo"
+     ]
     },
     {
      "main": "Wolf",
@@ -4998,7 +6017,10 @@
     },
     {
      "main": "Hyena",
-     "p": 0.000072
+     "p": 0.000072,
+     "aliases": [
+      "Hyaena"
+     ]
     }
    ],
    "decoys": [
@@ -5035,7 +6057,8 @@
     {
      "main": "Starfish",
      "aliases": [
-      "sea star"
+      "sea star",
+      "Sea stars"
      ],
      "p": 0.069
     },
@@ -5049,7 +6072,10 @@
     },
     {
      "main": "Sea turtle",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Turtle"
+     ]
     },
     {
      "main": "Seal",
@@ -5061,7 +6087,10 @@
     },
     {
      "main": "Clownfish",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Nemo"
+     ]
     },
     {
      "main": "Stingray",
@@ -5108,11 +6137,18 @@
     },
     {
      "main": "Manta ray",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Manta",
+      "Ray"
+     ]
     },
     {
      "main": "Pufferfish",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Blowfish"
+     ]
     },
     {
      "main": "Anglerfish",
@@ -5124,7 +6160,10 @@
     },
     {
      "main": "Sea anemone",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Anemone"
+     ]
     },
     {
      "main": "Sea cucumber",
@@ -5144,27 +6183,45 @@
     },
     {
      "main": "Hammerhead shark",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Hammerhead"
+     ]
     },
     {
      "main": "Beluga",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Beluga whale"
+     ]
     },
     {
      "main": "Blue whale",
-     "p": 0.00014
+     "p": 0.00014,
+     "aliases": [
+      "Blue whales"
+     ]
     },
     {
      "main": "Humpback whale",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Humpback"
+     ]
     },
     {
      "main": "Sea otter",
-     "p": 0.00011
+     "p": 0.00011,
+     "aliases": [
+      "Otter"
+     ]
     },
     {
      "main": "Tuna",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Bluefin tuna"
+     ]
     },
     {
      "main": "Marlin",
@@ -5184,7 +6241,11 @@
    "answers": [
     {
      "main": "Eagle",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Bald eagle",
+      "Golden eagle"
+     ]
     },
     {
      "main": "Robin",
@@ -5232,7 +6293,10 @@
     },
     {
      "main": "Duck",
-     "p": 0.017
+     "p": 0.017,
+     "aliases": [
+      "Mallard"
+     ]
     },
     {
      "main": "Swan",
@@ -5240,7 +6304,10 @@
     },
     {
      "main": "Peacock",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Peafowl"
+     ]
     },
     {
      "main": "Ostrich",
@@ -5268,7 +6335,10 @@
     },
     {
      "main": "Seagull",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Gull"
+     ]
     },
     {
      "main": "Albatross",
@@ -5284,7 +6354,10 @@
     },
     {
      "main": "Crane",
-     "p": 0.0005
+     "p": 0.0005,
+     "aliases": [
+      "Sandhill crane"
+     ]
     },
     {
      "main": "Kiwi",
@@ -5300,7 +6373,10 @@
     },
     {
      "main": "Sparrow",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "House sparrow"
+     ]
     },
     {
      "main": "Finch",
@@ -5320,7 +6396,10 @@
     },
     {
      "main": "Condor",
-     "p": 0.00014
+     "p": 0.00014,
+     "aliases": [
+      "California condor"
+     ]
     },
     {
      "main": "Roadrunner",
@@ -5336,11 +6415,17 @@
     },
     {
      "main": "Goose",
-     "p": 0.000082
+     "p": 0.000082,
+     "aliases": [
+      "Canada goose"
+     ]
     },
     {
      "main": "Turkey",
-     "p": 0.000071
+     "p": 0.000071,
+     "aliases": [
+      "Wild turkey"
+     ]
     },
     {
      "main": "Osprey",
@@ -5348,7 +6433,10 @@
     },
     {
      "main": "Loon",
-     "p": 0.000054
+     "p": 0.000054,
+     "aliases": [
+      "Common loon"
+     ]
     }
    ],
    "decoys": [
@@ -5388,7 +6476,11 @@
     },
     {
      "main": "Ladybug",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Ladybird",
+      "Lady beetle"
+     ]
     },
     {
      "main": "Grasshopper",
@@ -5396,7 +6488,10 @@
     },
     {
      "main": "Cockroach",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Roach"
+     ]
     },
     {
      "main": "Beetle",
@@ -5420,11 +6515,17 @@
     },
     {
      "main": "Firefly",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Lightning bug"
+     ]
     },
     {
      "main": "Praying mantis",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Mantis"
+     ]
     },
     {
      "main": "Termite",
@@ -5440,7 +6541,10 @@
     },
     {
      "main": "Stick insect",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Walking stick"
+     ]
     },
     {
      "main": "Cicada",
@@ -5492,7 +6596,10 @@
     },
     {
      "main": "Lice",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Louse"
+     ]
     },
     {
      "main": "Locust",
@@ -5504,15 +6611,24 @@
     },
     {
      "main": "Water strider",
-     "p": 0.00011
+     "p": 0.00011,
+     "aliases": [
+      "Pond skater"
+     ]
     },
     {
      "main": "Dung beetle",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Scarab"
+     ]
     },
     {
      "main": "Monarch butterfly",
-     "p": 0.000083
+     "p": 0.000083,
+     "aliases": [
+      "Monarch"
+     ]
     }
    ],
    "decoys": [
@@ -5539,15 +6655,26 @@
     },
     {
      "main": "German shepherd",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Alsatian",
+      "German shepherd dog"
+     ]
     },
     {
      "main": "Poodle",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Toy poodle"
+     ]
     },
     {
      "main": "Bulldog",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "English bulldog",
+      "French bulldog"
+     ]
     },
     {
      "main": "Beagle",
@@ -5563,12 +6690,18 @@
     },
     {
      "main": "Dachshund",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Wiener dog",
+      "Sausage dog",
+      "Doxie"
+     ]
     },
     {
      "main": "Husky",
      "aliases": [
-      "Siberian husky"
+      "Siberian husky",
+      "Huskies"
      ],
      "p": 0.025
     },
@@ -5582,11 +6715,18 @@
     },
     {
      "main": "Corgi",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Pembroke Welsh Corgi",
+      "Welsh corgi"
+     ]
     },
     {
      "main": "Great Dane",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Dane"
+     ]
     },
     {
      "main": "Dalmatian",
@@ -5594,7 +6734,10 @@
     },
     {
      "main": "Shih Tzu",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Shitzu"
+     ]
     },
     {
      "main": "Yorkshire terrier",
@@ -5605,19 +6748,32 @@
     },
     {
      "main": "Border collie",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Collie"
+     ]
     },
     {
      "main": "Australian shepherd",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Aussie"
+     ]
     },
     {
      "main": "Doberman",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Doberman pinscher",
+      "Dobermann"
+     ]
     },
     {
      "main": "Pit bull",
-     "p": 0.00088
+     "p": 0.00088,
+     "aliases": [
+      "American pit bull terrier"
+     ]
     },
     {
      "main": "Greyhound",
@@ -5653,7 +6809,10 @@
     },
     {
      "main": "Pomeranian",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Pom"
+     ]
     },
     {
      "main": "Maltese",
@@ -5661,11 +6820,17 @@
     },
     {
      "main": "Cocker spaniel",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Spaniel"
+     ]
     },
     {
      "main": "Schnauzer",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Miniature schnauzer"
+     ]
     },
     {
      "main": "Weimaraner",
@@ -5685,7 +6850,10 @@
     },
     {
      "main": "Bichon frise",
-     "p": 0.000083
+     "p": 0.000083,
+     "aliases": [
+      "Bichon"
+     ]
     },
     {
      "main": "Vizsla",
@@ -5693,7 +6861,10 @@
     },
     {
      "main": "Chow chow",
-     "p": 0.000063
+     "p": 0.000063,
+     "aliases": [
+      "Chow"
+     ]
     }
    ],
    "decoys": [
@@ -5709,15 +6880,25 @@
    "answers": [
     {
      "main": "Christmas",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Xmas",
+      "Christmas Day"
+     ]
     },
     {
      "main": "Thanksgiving",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Thanksgiving Day"
+     ]
     },
     {
      "main": "Halloween",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "All Hallows' Eve"
+     ]
     },
     {
      "main": "Fourth of July",
@@ -5728,15 +6909,25 @@
     },
     {
      "main": "New Year's Day",
-     "p": 0.082
+     "p": 0.082,
+     "aliases": [
+      "New Year's",
+      "New Year"
+     ]
     },
     {
      "main": "Easter",
-     "p": 0.071
+     "p": 0.071,
+     "aliases": [
+      "Easter Sunday"
+     ]
     },
     {
      "main": "Valentine's Day",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Valentine's"
+     ]
     },
     {
      "main": "Memorial Day",
@@ -5749,7 +6940,9 @@
     {
      "main": "Martin Luther King Jr. Day",
      "aliases": [
-      "MLK Day"
+      "MLK Day",
+      "MLK Jr Day",
+      "Martin Luther King Day"
      ],
      "p": 0.025
     },
@@ -5763,19 +6956,33 @@
     },
     {
      "main": "St. Patrick's Day",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "St Paddy's Day"
+     ]
     },
     {
      "main": "Hanukkah",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Chanukah",
+      "Hanukah"
+     ]
     },
     {
      "main": "Juneteenth",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Emancipation Day",
+      "Freedom Day"
+     ]
     },
     {
      "main": "Presidents' Day",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Washington's Birthday"
+     ]
     },
     {
      "main": "Veterans Day",
@@ -5811,15 +7018,24 @@
     },
     {
      "main": "Rosh Hashanah",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Rosh Hashana"
+     ]
     },
     {
      "main": "Eid al-Fitr",
-     "p": 0.00039
+     "p": 0.00039,
+     "aliases": [
+      "Eid"
+     ]
     },
     {
      "main": "Lunar New Year",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Chinese New Year"
+     ]
     },
     {
      "main": "Cinco de Mayo",
@@ -5839,7 +7055,10 @@
     },
     {
      "main": "April Fools' Day",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "April Fools"
+     ]
     },
     {
      "main": "Arbor Day",
@@ -5870,7 +7089,11 @@
     },
     {
      "main": "Stove",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Range",
+      "Cooktop"
+     ]
     },
     {
      "main": "Oven",
@@ -5898,35 +7121,60 @@
     },
     {
      "main": "Spatula",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Turner"
+     ]
     },
     {
      "main": "Pot",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Pots"
+     ]
     },
     {
      "main": "Pan",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Frying pan",
+      "Skillet"
+     ]
     },
     {
      "main": "Kettle",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Tea kettle"
+     ]
     },
     {
      "main": "Coffee maker",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Coffee machine"
+     ]
     },
     {
      "main": "Cutting board",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Chopping board"
+     ]
     },
     {
      "main": "Knife",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Knives"
+     ]
     },
     {
      "main": "Colander",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Strainer"
+     ]
     },
     {
      "main": "Whisk",
@@ -5942,7 +7190,10 @@
     },
     {
      "main": "Can opener",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Tin opener"
+     ]
     },
     {
      "main": "Rolling pin",
@@ -5954,15 +7205,26 @@
     },
     {
      "main": "Peeler",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Vegetable peeler"
+     ]
     },
     {
      "main": "Measuring cups",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Measuring cup",
+      "Measuring spoons"
+     ]
     },
     {
      "main": "Oven mitts",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Oven mitt",
+      "Pot holder"
+     ]
     },
     {
      "main": "Food processor",
@@ -5970,7 +7232,11 @@
     },
     {
      "main": "Stand mixer",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Mixer",
+      "KitchenAid"
+     ]
     },
     {
      "main": "Air fryer",
@@ -5978,11 +7244,17 @@
     },
     {
      "main": "Slow cooker",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Crock-Pot"
+     ]
     },
     {
      "main": "Pressure cooker",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Instant Pot"
+     ]
     },
     {
      "main": "Waffle iron",
@@ -5990,7 +7262,10 @@
     },
     {
      "main": "Garlic press",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Garlic crusher"
+     ]
     },
     {
      "main": "Mortar and pestle",
@@ -6002,7 +7277,11 @@
     },
     {
      "main": "Baking sheet",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Cookie sheet",
+      "Baking tray"
+     ]
     },
     {
      "main": "Corkscrew",
@@ -6014,7 +7293,10 @@
     },
     {
      "main": "Timer",
-     "p": 0.000083
+     "p": 0.000083,
+     "aliases": [
+      "Kitchen timer"
+     ]
     }
    ],
    "decoys": [
@@ -6042,7 +7324,11 @@
     },
     {
      "main": "Bathtub",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Tub",
+      "Bath"
+     ]
     },
     {
      "main": "Toothbrush",
@@ -6070,7 +7356,11 @@
     },
     {
      "main": "Toilet paper",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "TP",
+      "Loo roll"
+     ]
     },
     {
      "main": "Comb",
@@ -6078,7 +7368,10 @@
     },
     {
      "main": "Hairbrush",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Brush"
+     ]
     },
     {
      "main": "Bath mat",
@@ -6106,7 +7399,10 @@
     },
     {
      "main": "Floss",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Dental floss"
+     ]
     },
     {
      "main": "Mouthwash",
@@ -6114,27 +7410,48 @@
     },
     {
      "main": "Hair dryer",
-     "p": 0.00077
+     "p": 0.00077,
+     "aliases": [
+      "Blow dryer"
+     ]
     },
     {
      "main": "Cotton swabs",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Q-tips",
+      "Q-tip",
+      "Cotton buds"
+     ]
     },
     {
      "main": "Shower curtain",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Curtain"
+     ]
     },
     {
      "main": "Medicine cabinet",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Cabinet"
+     ]
     },
     {
      "main": "Scale",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Bathroom scale"
+     ]
     },
     {
      "main": "Washcloth",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Face cloth",
+      "Flannel"
+     ]
     },
     {
      "main": "Lotion",
@@ -6146,15 +7463,25 @@
     },
     {
      "main": "Tissues",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Kleenex",
+      "Tissue"
+     ]
     },
     {
      "main": "Rubber duck",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Rubber ducky"
+     ]
     },
     {
      "main": "Toilet brush",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Bowl brush"
+     ]
     },
     {
      "main": "Nail clippers",
@@ -6190,7 +7517,11 @@
     },
     {
      "main": "Sunscreen",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Sunblock",
+      "Suncream"
+     ]
     },
     {
      "main": "Sunglasses",
@@ -6198,11 +7529,20 @@
     },
     {
      "main": "Swimsuit",
-     "p": 0.095
+     "p": 0.095,
+     "aliases": [
+      "Bathing suit",
+      "Swimming costume",
+      "Swim trunks"
+     ]
     },
     {
      "main": "Umbrella",
-     "p": 0.082
+     "p": 0.082,
+     "aliases": [
+      "Beach umbrella",
+      "Parasol"
+     ]
     },
     {
      "main": "Bucket",
@@ -6214,7 +7554,10 @@
     },
     {
      "main": "Shovel",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Spade"
+     ]
     },
     {
      "main": "Cooler",
@@ -6222,7 +7565,11 @@
     },
     {
      "main": "Flip-flops",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Sandals",
+      "Thongs"
+     ]
     },
     {
      "main": "Hat",
@@ -6230,7 +7577,11 @@
     },
     {
      "main": "Chair",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Beach chair",
+      "Lawn chair"
+     ]
     },
     {
      "main": "Surfboard",
@@ -6246,11 +7597,17 @@
     },
     {
      "main": "Goggles",
-     "p": 0.0016
+     "p": 0.0016,
+     "aliases": [
+      "Swim goggles"
+     ]
     },
     {
      "main": "Boogie board",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Bodyboard"
+     ]
     },
     {
      "main": "Kite",
@@ -6266,7 +7623,10 @@
     },
     {
      "main": "Speaker",
-     "p": 0.00078
+     "p": 0.00078,
+     "aliases": [
+      "Bluetooth speaker"
+     ]
     },
     {
      "main": "Blanket",
@@ -6274,15 +7634,24 @@
     },
     {
      "main": "Sand toys",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Pail and shovel"
+     ]
     },
     {
      "main": "Pool noodle",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Noodle"
+     ]
     },
     {
      "main": "Life jacket",
-     "p": 0.00045
+     "p": 0.00045,
+     "aliases": [
+      "Life vest"
+     ]
     },
     {
      "main": "Tent",
@@ -6290,7 +7659,11 @@
     },
     {
      "main": "Inflatable raft",
-     "p": 0.00034
+     "p": 0.00034,
+     "aliases": [
+      "Raft",
+      "Float"
+     ]
     },
     {
      "main": "Snacks",
@@ -6314,11 +7687,17 @@
     },
     {
      "main": "Paddleboard",
-     "p": 0.00015
+     "p": 0.00015,
+     "aliases": [
+      "SUP"
+     ]
     },
     {
      "main": "Aloe vera",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Aloe"
+     ]
     },
     {
      "main": "Cover-up",
@@ -6342,15 +7721,24 @@
     },
     {
      "main": "Sleeping bag",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Sleeping bags"
+     ]
     },
     {
      "main": "Flashlight",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Torch"
+     ]
     },
     {
      "main": "Marshmallows",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Marshmallow"
+     ]
     },
     {
      "main": "Backpack",
@@ -6366,11 +7754,18 @@
     },
     {
      "main": "Matches",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Lighter"
+     ]
     },
     {
      "main": "Firewood",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Wood",
+      "Kindling"
+     ]
     },
     {
      "main": "Cooler",
@@ -6378,7 +7773,11 @@
     },
     {
      "main": "Bug spray",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Insect repellent",
+      "Bug repellent"
+     ]
     },
     {
      "main": "First aid kit",
@@ -6398,15 +7797,26 @@
     },
     {
      "main": "Hatchet",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Axe"
+     ]
     },
     {
      "main": "Pocketknife",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Swiss Army knife",
+      "Multitool"
+     ]
     },
     {
      "main": "Camp stove",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Stove",
+      "Camping stove"
+     ]
     },
     {
      "main": "Hammock",
@@ -6426,7 +7836,10 @@
     },
     {
      "main": "Water filter",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Water purifier"
+     ]
     },
     {
      "main": "Trail mix",
@@ -6438,7 +7851,11 @@
     },
     {
      "main": "Fishing gear",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Fishing rod",
+      "Fishing pole"
+     ]
     },
     {
      "main": "Binoculars",
@@ -6446,11 +7863,18 @@
     },
     {
      "main": "Hiking boots",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Boots"
+     ]
     },
     {
      "main": "Rain jacket",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Raincoat",
+      "Poncho"
+     ]
     },
     {
      "main": "Duct tape",
@@ -6466,7 +7890,10 @@
     },
     {
      "main": "Folding chair",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Camp chair"
+     ]
     },
     {
      "main": "Sunscreen",
@@ -6478,11 +7905,17 @@
     },
     {
      "main": "Portable charger",
-     "p": 0.00011
+     "p": 0.00011,
+     "aliases": [
+      "Power bank"
+     ]
     },
     {
      "main": "Mess kit",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Mess tin"
+     ]
     }
    ],
    "decoys": [
@@ -6506,7 +7939,11 @@
     },
     {
      "main": "Sunny",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Sunshine",
+      "Sun"
+     ]
     },
     {
      "main": "Wind",
@@ -6514,7 +7951,11 @@
     },
     {
      "main": "Thunderstorm",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "Storm",
+      "Thunder"
+     ]
     },
     {
      "main": "Tornado",
@@ -6550,7 +7991,11 @@
     },
     {
      "main": "Cloudy",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Clouds",
+      "Overcast"
+     ]
     },
     {
      "main": "Heat wave",
@@ -6582,7 +8027,10 @@
     },
     {
      "main": "Freezing rain",
-     "p": 0.00077
+     "p": 0.00077,
+     "aliases": [
+      "Ice rain"
+     ]
     },
     {
      "main": "Frost",
@@ -6594,7 +8042,11 @@
     },
     {
      "main": "Flash flood",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Flood",
+      "Flooding"
+     ]
     },
     {
      "main": "Derecho",
@@ -6606,7 +8058,10 @@
     },
     {
      "main": "Rainbow",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Rainbows"
+     ]
     },
     {
      "main": "Dew",
@@ -6658,19 +8113,34 @@
    "answers": [
     {
      "main": "Doctor",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Physician"
+     ]
     },
     {
      "main": "Teacher",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Educator"
+     ]
     },
     {
      "main": "Firefighter",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Fireman",
+      "Firewoman"
+     ]
     },
     {
      "main": "Police officer",
-     "p": 0.093
+     "p": 0.093,
+     "aliases": [
+      "Cop",
+      "Policeman",
+      "Policewoman"
+     ]
     },
     {
      "main": "Nurse",
@@ -6678,11 +8148,17 @@
     },
     {
      "main": "Chef",
-     "p": 0.068
+     "p": 0.068,
+     "aliases": [
+      "Cook"
+     ]
     },
     {
      "main": "Lawyer",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Attorney"
+     ]
     },
     {
      "main": "Engineer",
@@ -6714,7 +8190,10 @@
     },
     {
      "main": "Scientist",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Researcher"
+     ]
     },
     {
      "main": "Artist",
@@ -6722,7 +8201,10 @@
     },
     {
      "main": "Veterinarian",
-     "p": 0.0017
+     "p": 0.0017,
+     "aliases": [
+      "Vet"
+     ]
     },
     {
      "main": "Architect",
@@ -6730,7 +8212,10 @@
     },
     {
      "main": "Accountant",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "CPA"
+     ]
     },
     {
      "main": "Pharmacist",
@@ -6754,7 +8239,11 @@
     },
     {
      "main": "Barber",
-     "p": 0.00057
+     "p": 0.00057,
+     "aliases": [
+      "Hairdresser",
+      "Hairstylist"
+     ]
     },
     {
      "main": "Florist",
@@ -6766,11 +8255,19 @@
     },
     {
      "main": "Mail carrier",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Mailman",
+      "Postman",
+      "Postal worker"
+     ]
     },
     {
      "main": "Paramedic",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "EMT"
+     ]
     },
     {
      "main": "Judge",
@@ -6794,15 +8291,26 @@
     },
     {
      "main": "Therapist",
-     "p": 0.00014
+     "p": 0.00014,
+     "aliases": [
+      "Counselor"
+     ]
     },
     {
      "main": "Software developer",
-     "p": 0.00012
+     "p": 0.00012,
+     "aliases": [
+      "Programmer",
+      "Software engineer",
+      "Coder"
+     ]
     },
     {
      "main": "Real estate agent",
-     "p": 0.00011
+     "p": 0.00011,
+     "aliases": [
+      "Realtor"
+     ]
     },
     {
      "main": "Tailor",
@@ -6834,15 +8342,25 @@
    "answers": [
     {
      "main": "Car",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Automobile"
+     ]
     },
     {
      "main": "Bus",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "School bus"
+     ]
     },
     {
      "main": "Truck",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Lorry",
+      "Pickup truck"
+     ]
     },
     {
      "main": "Train",
@@ -6850,15 +8368,26 @@
     },
     {
      "main": "Airplane",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "Plane",
+      "Aeroplane",
+      "Jet"
+     ]
     },
     {
      "main": "Bicycle",
-     "p": 0.069
+     "p": 0.069,
+     "aliases": [
+      "Bike"
+     ]
     },
     {
      "main": "Motorcycle",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Motorbike"
+     ]
     },
     {
      "main": "Boat",
@@ -6882,7 +8411,11 @@
     },
     {
      "main": "Subway",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Metro",
+      "Underground"
+     ]
     },
     {
      "main": "Tractor",
@@ -6894,7 +8427,10 @@
     },
     {
      "main": "Fire truck",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Fire engine"
+     ]
     },
     {
      "main": "Tank",
@@ -6914,7 +8450,10 @@
     },
     {
      "main": "Hot air balloon",
-     "p": 0.00088
+     "p": 0.00088,
+     "aliases": [
+      "Balloon"
+     ]
     },
     {
      "main": "Segway",
@@ -6930,7 +8469,10 @@
     },
     {
      "main": "Jet ski",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Personal watercraft"
+     ]
     },
     {
      "main": "Forklift",
@@ -6942,11 +8484,17 @@
     },
     {
      "main": "Limousine",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Limo"
+     ]
     },
     {
      "main": "Trolley",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Streetcar"
+     ]
     },
     {
      "main": "Tram",
@@ -6982,15 +8530,24 @@
     },
     {
      "main": "Rocket",
-     "p": 0.000083
+     "p": 0.000083,
+     "aliases": [
+      "Spaceship"
+     ]
     },
     {
      "main": "Cement mixer",
-     "p": 0.000072
+     "p": 0.000072,
+     "aliases": [
+      "Concrete mixer"
+     ]
     },
     {
      "main": "Garbage truck",
-     "p": 0.000063
+     "p": 0.000063,
+     "aliases": [
+      "Trash truck"
+     ]
     }
    ],
    "decoys": [
@@ -7010,15 +8567,24 @@
     },
     {
      "main": "Snow White",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Snow White and the Seven Dwarfs"
+     ]
     },
     {
      "main": "Little Red Riding Hood",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Red Riding Hood"
+     ]
     },
     {
      "main": "Goldilocks and the Three Bears",
-     "p": 0.095
+     "p": 0.095,
+     "aliases": [
+      "Goldilocks"
+     ]
     },
     {
      "main": "The Three Little Pigs",
@@ -7094,7 +8660,10 @@
     },
     {
      "main": "The Pied Piper of Hamelin",
-     "p": 0.00059
+     "p": 0.00059,
+     "aliases": [
+      "Pied Piper"
+     ]
     },
     {
      "main": "The Tortoise and the Hare",
@@ -7114,7 +8683,10 @@
     },
     {
      "main": "Alice in Wonderland",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Alice's Adventures in Wonderland"
+     ]
     },
     {
      "main": "The Velveteen Rabbit",
@@ -7154,31 +8726,54 @@
    "answers": [
     {
      "main": "Superman",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Clark Kent"
+     ]
     },
     {
      "main": "Batman",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Bruce Wayne"
+     ]
     },
     {
      "main": "Spider-Man",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Peter Parker"
+     ]
     },
     {
      "main": "Wonder Woman",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Diana Prince"
+     ]
     },
     {
      "main": "Iron Man",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "Tony Stark"
+     ]
     },
     {
      "main": "Captain America",
-     "p": 0.069
+     "p": 0.069,
+     "aliases": [
+      "Steve Rogers",
+      "Cap"
+     ]
     },
     {
      "main": "Hulk",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Incredible Hulk",
+      "Bruce Banner"
+     ]
     },
     {
      "main": "Thor",
@@ -7186,11 +8781,17 @@
     },
     {
      "main": "Black Panther",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "T'Challa"
+     ]
     },
     {
      "main": "Flash",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Barry Allen"
+     ]
     },
     {
      "main": "Aquaman",
@@ -7198,15 +8799,24 @@
     },
     {
      "main": "Wolverine",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Logan"
+     ]
     },
     {
      "main": "Black Widow",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Natasha Romanoff"
+     ]
     },
     {
      "main": "Green Lantern",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Hal Jordan"
+     ]
     },
     {
      "main": "Captain Marvel",
@@ -7214,7 +8824,10 @@
     },
     {
      "main": "Doctor Strange",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Dr. Strange"
+     ]
     },
     {
      "main": "Ant-Man",
@@ -7226,7 +8839,10 @@
     },
     {
      "main": "Scarlet Witch",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Wanda Maximoff"
+     ]
     },
     {
      "main": "Vision",
@@ -7258,7 +8874,10 @@
     },
     {
      "main": "Martian Manhunter",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "J'onn J'onzz"
+     ]
     },
     {
      "main": "Supergirl",
@@ -7274,7 +8893,10 @@
     },
     {
      "main": "Ms. Marvel",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Kamala Khan"
+     ]
     },
     {
      "main": "Shazam",
@@ -7298,7 +8920,10 @@
     },
     {
      "main": "Nightwing",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Dick Grayson"
+     ]
     },
     {
      "main": "Blue Beetle",
@@ -7335,7 +8960,8 @@
     {
      "main": "Chinese",
      "aliases": [
-      "Mandarin"
+      "Mandarin",
+      "Mandarin Chinese"
      ],
      "p": 0.11
     },
@@ -7377,7 +9003,10 @@
     },
     {
      "main": "Bengali",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Bangla"
+     ]
     },
     {
      "main": "Urdu",
@@ -7389,7 +9018,10 @@
     },
     {
      "main": "Swahili",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Kiswahili"
+     ]
     },
     {
      "main": "Vietnamese",
@@ -7397,12 +9029,16 @@
     },
     {
      "main": "Tagalog",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Filipino"
+     ]
     },
     {
      "main": "Persian",
      "aliases": [
-      "Farsi"
+      "Farsi",
+      "Persian language"
      ],
      "p": 0.0012
     },
@@ -7416,7 +9052,10 @@
     },
     {
      "main": "Greek",
-     "p": 0.00077
+     "p": 0.00077,
+     "aliases": [
+      "Modern Greek"
+     ]
     },
     {
      "main": "Hebrew",
@@ -7428,7 +9067,10 @@
     },
     {
      "main": "Indonesian",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Bahasa Indonesia"
+     ]
     },
     {
      "main": "Tamil",
@@ -7440,7 +9082,10 @@
     },
     {
      "main": "Punjabi",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Panjabi"
+     ]
     },
     {
      "main": "Ukrainian",
@@ -7468,7 +9113,10 @@
     },
     {
      "main": "Navajo",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Diné"
+     ]
     },
     {
      "main": "Quechua",
@@ -7480,7 +9128,11 @@
     },
     {
      "main": "Irish",
-     "p": 0.000083
+     "p": 0.000083,
+     "aliases": [
+      "Irish Gaelic",
+      "Gaelic"
+     ]
     },
     {
      "main": "Icelandic",
@@ -7516,35 +9168,63 @@
     },
     {
      "main": "Statue of Liberty",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Lady Liberty"
+     ]
     },
     {
      "main": "Great Wall of China",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Great Wall"
+     ]
     },
     {
      "main": "Taj Mahal",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "The Taj"
+     ]
     },
     {
      "main": "Pyramids of Giza",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "Great Pyramid",
+      "Great Pyramid of Giza",
+      "Pyramids"
+     ]
     },
     {
      "main": "Colosseum",
-     "p": 0.069
+     "p": 0.069,
+     "aliases": [
+      "Coliseum",
+      "Roman Colosseum"
+     ]
     },
     {
      "main": "Big Ben",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Elizabeth Tower"
+     ]
     },
     {
      "main": "Leaning Tower of Pisa",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Tower of Pisa",
+      "Leaning Tower"
+     ]
     },
     {
      "main": "Sydney Opera House",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Opera House"
+     ]
     },
     {
      "main": "Machu Picchu",
@@ -7552,11 +9232,17 @@
     },
     {
      "main": "Golden Gate Bridge",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Golden Gate"
+     ]
     },
     {
      "main": "Mount Rushmore",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Rushmore"
+     ]
     },
     {
      "main": "Stonehenge",
@@ -7564,7 +9250,10 @@
     },
     {
      "main": "Christ the Redeemer",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Cristo Redentor"
+     ]
     },
     {
      "main": "Empire State Building",
@@ -7572,7 +9261,10 @@
     },
     {
      "main": "Burj Khalifa",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Burj Dubai"
+     ]
     },
     {
      "main": "Petra",
@@ -7596,15 +9288,24 @@
     },
     {
      "main": "Neuschwanstein Castle",
-     "p": 0.00077
+     "p": 0.00077,
+     "aliases": [
+      "Neuschwanstein"
+     ]
     },
     {
      "main": "Kremlin",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Moscow Kremlin"
+     ]
     },
     {
      "main": "Forbidden City",
-     "p": 0.00058
+     "p": 0.00058,
+     "aliases": [
+      "Palace Museum"
+     ]
     },
     {
      "main": "Chichén Itzá",
@@ -7616,7 +9317,10 @@
     },
     {
      "main": "Hagia Sophia",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Aya Sofya"
+     ]
     },
     {
      "main": "Tower of London",
@@ -7632,11 +9336,17 @@
     },
     {
      "main": "Louvre Pyramid",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Louvre"
+     ]
     },
     {
      "main": "Gateway Arch",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "St. Louis Arch"
+     ]
     },
     {
      "main": "Brandenburg Gate",
@@ -7644,7 +9354,11 @@
     },
     {
      "main": "Moai",
-     "p": 0.00014
+     "p": 0.00014,
+     "aliases": [
+      "Easter Island statues",
+      "Easter Island heads"
+     ]
     },
     {
      "main": "Arc de Triomphe",
@@ -7656,7 +9370,10 @@
     },
     {
      "main": "Notre-Dame",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Notre Dame Cathedral"
+     ]
     },
     {
      "main": "Tower Bridge",
@@ -7704,7 +9421,10 @@
     },
     {
      "main": "Galileo",
-     "p": 0.084
+     "p": 0.084,
+     "aliases": [
+      "Galileo Galilei"
+     ]
     },
     {
      "main": "Charles Darwin",
@@ -7743,11 +9463,18 @@
     },
     {
      "main": "Wright brothers",
-     "p": 0.023
+     "p": 0.023,
+     "aliases": [
+      "Orville Wright",
+      "Wilbur Wright"
+     ]
     },
     {
      "main": "Leonardo da Vinci",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Leonardo"
+     ]
     },
     {
      "main": "Louis Pasteur",
@@ -7766,7 +9493,10 @@
     },
     {
      "main": "Rosalind Franklin",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "R. Franklin"
+     ]
     },
     {
      "main": "George Washington Carver",
@@ -7806,7 +9536,10 @@
     },
     {
      "main": "Archimedes",
-     "p": 0.00052
+     "p": 0.00052,
+     "aliases": [
+      "Archimedes of Syracuse"
+     ]
     },
     {
      "main": "Rachel Carson",
@@ -7814,7 +9547,10 @@
     },
     {
      "main": "Katherine Johnson",
-     "p": 0.0004
+     "p": 0.0004,
+     "aliases": [
+      "K. Johnson"
+     ]
     },
     {
      "main": "Grace Hopper",
@@ -7822,7 +9558,10 @@
     },
     {
      "main": "Tim Berners-Lee",
-     "p": 0.0003
+     "p": 0.0003,
+     "aliases": [
+      "Berners-Lee"
+     ]
     },
     {
      "main": "Guglielmo Marconi",
@@ -7863,7 +9602,11 @@
     },
     {
      "main": "Neil deGrasse Tyson",
-     "p": 0.000099
+     "p": 0.000099,
+     "aliases": [
+      "Neil Tyson",
+      "deGrasse Tyson"
+     ]
     }
    ],
    "decoys": [
@@ -7907,7 +9650,10 @@
     },
     {
      "main": "Creek",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Crick"
+     ]
     },
     {
      "main": "Bay",
@@ -7967,7 +9713,10 @@
     },
     {
      "main": "Hot spring",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Hot springs"
+     ]
     },
     {
      "main": "Oasis",
@@ -7987,11 +9736,17 @@
     },
     {
      "main": "Rapids",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "White water"
+     ]
     },
     {
      "main": "Spring",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Springs"
+     ]
     },
     {
      "main": "Glacier",
@@ -8019,7 +9774,10 @@
     },
     {
      "main": "Oxbow lake",
-     "p": 0.00011
+     "p": 0.00011,
+     "aliases": [
+      "Oxbow"
+     ]
     },
     {
      "main": "Aquifer",
@@ -8047,19 +9805,32 @@
    "answers": [
     {
      "main": "Oak",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Oak tree"
+     ]
     },
     {
      "main": "Maple",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Sugar maple",
+      "Red maple"
+     ]
     },
     {
      "main": "Pine",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "Pine tree"
+     ]
     },
     {
      "main": "Palm",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Palm tree"
+     ]
     },
     {
      "main": "Apple",
@@ -8071,7 +9842,10 @@
     },
     {
      "main": "Willow",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Weeping willow"
+     ]
     },
     {
      "main": "Cherry",
@@ -8079,7 +9853,10 @@
     },
     {
      "main": "Redwood",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Coast redwood"
+     ]
     },
     {
      "main": "Spruce",
@@ -8095,19 +9872,31 @@
     },
     {
      "main": "Fir",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Douglas fir"
+     ]
     },
     {
      "main": "Christmas tree",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Evergreen"
+     ]
     },
     {
      "main": "Sequoia",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Giant sequoia"
+     ]
     },
     {
      "main": "Ash",
-     "p": 0.0018
+     "p": 0.0018,
+     "aliases": [
+      "Ash tree"
+     ]
     },
     {
      "main": "Beech",
@@ -8115,7 +9904,10 @@
     },
     {
      "main": "Cypress",
-     "p": 0.0013
+     "p": 0.0013,
+     "aliases": [
+      "Bald cypress"
+     ]
     },
     {
      "main": "Hickory",
@@ -8147,11 +9939,17 @@
     },
     {
      "main": "Baobab",
-     "p": 0.00044
+     "p": 0.00044,
+     "aliases": [
+      "Baobab tree"
+     ]
     },
     {
      "main": "Eucalyptus",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Gum tree"
+     ]
     },
     {
      "main": "Juniper",
@@ -8175,7 +9973,11 @@
     },
     {
      "main": "Ginkgo",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Ginkgo biloba",
+      "Gingko"
+     ]
     },
     {
      "main": "Banyan",
@@ -8183,15 +9985,24 @@
     },
     {
      "main": "Olive",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Olive tree"
+     ]
     },
     {
      "main": "Joshua tree",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Joshua trees"
+     ]
     },
     {
      "main": "Chestnut",
-     "p": 0.000083
+     "p": 0.000083,
+     "aliases": [
+      "Horse chestnut"
+     ]
     },
     {
      "main": "Sassafras",
@@ -8211,11 +10022,17 @@
    "answers": [
     {
      "main": "Rose",
-     "p": 0.15
+     "p": 0.15,
+     "aliases": [
+      "Roses"
+     ]
     },
     {
      "main": "Tulip",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Tulips"
+     ]
     },
     {
      "main": "Daisy",
@@ -8223,19 +10040,32 @@
     },
     {
      "main": "Sunflower",
-     "p": 0.093
+     "p": 0.093,
+     "aliases": [
+      "Sunflowers"
+     ]
     },
     {
      "main": "Lily",
-     "p": 0.08
+     "p": 0.08,
+     "aliases": [
+      "Lilies"
+     ]
     },
     {
      "main": "Daffodil",
-     "p": 0.068
+     "p": 0.068,
+     "aliases": [
+      "Daffodils",
+      "Narcissus"
+     ]
     },
     {
      "main": "Orchid",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Orchids"
+     ]
     },
     {
      "main": "Carnation",
@@ -8279,7 +10109,11 @@
     },
     {
      "main": "Chrysanthemum",
-     "p": 0.0015
+     "p": 0.0015,
+     "aliases": [
+      "Mum",
+      "Mums"
+     ]
     },
     {
      "main": "Begonia",
@@ -8303,7 +10137,10 @@
     },
     {
      "main": "Hibiscus",
-     "p": 0.00066
+     "p": 0.00066,
+     "aliases": [
+      "Rose of Sharon"
+     ]
     },
     {
      "main": "Magnolia",
@@ -8323,11 +10160,17 @@
     },
     {
      "main": "Snapdragon",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Snapdragons"
+     ]
     },
     {
      "main": "Gladiolus",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Glads"
+     ]
     },
     {
      "main": "Freesia",
@@ -8359,7 +10202,10 @@
     },
     {
      "main": "Morning glory",
-     "p": 0.000094
+     "p": 0.000094,
+     "aliases": [
+      "Morning glories"
+     ]
     },
     {
      "main": "Bird of paradise",
@@ -8431,11 +10277,17 @@
     },
     {
      "main": "Gray",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Grey"
+     ]
     },
     {
      "main": "Gold",
-     "p": 0.02
+     "p": 0.02,
+     "aliases": [
+      "Golden"
+     ]
     },
     {
      "main": "Silver",
@@ -8443,11 +10295,17 @@
     },
     {
      "main": "Turquoise",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Aqua"
+     ]
     },
     {
      "main": "Navy",
-     "p": 0.014
+     "p": 0.014,
+     "aliases": [
+      "Navy blue"
+     ]
     },
     {
      "main": "Magenta",
@@ -8511,7 +10369,10 @@
     },
     {
      "main": "Burgundy",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Wine"
+     ]
     },
     {
      "main": "Chartreuse",
@@ -8527,7 +10388,10 @@
     },
     {
      "main": "Fuchsia",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Hot pink"
+     ]
     },
     {
      "main": "Amber",
@@ -8535,7 +10399,10 @@
     },
     {
      "main": "Ochre",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Ocher"
+     ]
     },
     {
      "main": "Taupe",
@@ -8547,11 +10414,17 @@
     },
     {
      "main": "Vermilion",
-     "p": 0.000063
+     "p": 0.000063,
+     "aliases": [
+      "Vermillion"
+     ]
     },
     {
      "main": "Mint",
-     "p": 0.000054
+     "p": 0.000054,
+     "aliases": [
+      "Mint green"
+     ]
     },
     {
      "main": "Plum",
@@ -8583,7 +10456,10 @@
     },
     {
      "main": "Rectangle",
-     "p": 0.095
+     "p": 0.095,
+     "aliases": [
+      "Oblong"
+     ]
     },
     {
      "main": "Star",
@@ -8591,11 +10467,17 @@
     },
     {
      "main": "Heart",
-     "p": 0.071
+     "p": 0.071,
+     "aliases": [
+      "Love heart"
+     ]
     },
     {
      "main": "Oval",
-     "p": 0.036
+     "p": 0.036,
+     "aliases": [
+      "Ovals"
+     ]
     },
     {
      "main": "Diamond",
@@ -8619,11 +10501,17 @@
     },
     {
      "main": "Trapezoid",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Trapezium"
+     ]
     },
     {
      "main": "Crescent",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Crescent moon"
+     ]
     },
     {
      "main": "Parallelogram",
@@ -8635,7 +10523,10 @@
     },
     {
      "main": "Nonagon",
-     "p": 0.0014
+     "p": 0.0014,
+     "aliases": [
+      "Enneagon"
+     ]
     },
     {
      "main": "Decagon",
@@ -8663,7 +10554,10 @@
     },
     {
      "main": "Semicircle",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Half circle"
+     ]
     },
     {
      "main": "Sphere",
@@ -8687,7 +10581,10 @@
     },
     {
      "main": "Dodecagon",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "12-gon"
+     ]
     },
     {
      "main": "Trefoil",
@@ -8703,7 +10600,10 @@
     },
     {
      "main": "Ring",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Annulus"
+     ]
     }
    ],
    "decoys": [
@@ -8803,11 +10703,17 @@
     },
     {
      "main": "Eyebrow",
-     "p": 0.00087
+     "p": 0.00087,
+     "aliases": [
+      "Eyebrows"
+     ]
     },
     {
      "main": "Eyelash",
-     "p": 0.00076
+     "p": 0.00076,
+     "aliases": [
+      "Eyelashes"
+     ]
     },
     {
      "main": "Lip",
@@ -8831,19 +10737,31 @@
     },
     {
      "main": "Thigh",
-     "p": 0.00033
+     "p": 0.00033,
+     "aliases": [
+      "Thighs"
+     ]
     },
     {
      "main": "Calf",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Calves"
+     ]
     },
     {
      "main": "Shin",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Shinbone"
+     ]
     },
     {
      "main": "Belly button",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Navel"
+     ]
     },
     {
      "main": "Knuckle",
@@ -8859,7 +10777,10 @@
     },
     {
      "main": "Armpit",
-     "p": 0.00012
+     "p": 0.00012,
+     "aliases": [
+      "Underarm"
+     ]
     },
     {
      "main": "Palm",
@@ -8867,23 +10788,39 @@
     },
     {
      "main": "Fingernail",
-     "p": 0.000094
+     "p": 0.000094,
+     "aliases": [
+      "Nail"
+     ]
     },
     {
      "main": "Jaw",
-     "p": 0.000082
+     "p": 0.000082,
+     "aliases": [
+      "Jawbone"
+     ]
     },
     {
      "main": "Spine",
-     "p": 0.000071
+     "p": 0.000071,
+     "aliases": [
+      "Backbone"
+     ]
     },
     {
      "main": "Collarbone",
-     "p": 0.000062
+     "p": 0.000062,
+     "aliases": [
+      "Clavicle"
+     ]
     },
     {
      "main": "Ribs",
-     "p": 0.000054
+     "p": 0.000054,
+     "aliases": [
+      "Rib",
+      "Rib cage"
+     ]
     }
    ],
    "decoys": [
@@ -8903,7 +10840,10 @@
     },
     {
      "main": "Snowman",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Snowmen"
+     ]
     },
     {
      "main": "Ice",
@@ -8911,11 +10851,18 @@
     },
     {
      "main": "Hot chocolate",
-     "p": 0.094
+     "p": 0.094,
+     "aliases": [
+      "Hot cocoa"
+     ]
     },
     {
      "main": "Sledding",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "Sled",
+      "Toboggan"
+     ]
     },
     {
      "main": "Christmas",
@@ -8923,23 +10870,39 @@
     },
     {
      "main": "Mittens",
-     "p": 0.035
+     "p": 0.035,
+     "aliases": [
+      "Mitten"
+     ]
     },
     {
      "main": "Scarf",
-     "p": 0.032
+     "p": 0.032,
+     "aliases": [
+      "Scarves"
+     ]
     },
     {
      "main": "Coat",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Winter coat",
+      "Jacket"
+     ]
     },
     {
      "main": "Skiing",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Ski"
+     ]
     },
     {
      "main": "Ice skating",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Skating"
+     ]
     },
     {
      "main": "Snowflake",
@@ -8951,7 +10914,11 @@
     },
     {
      "main": "Snowball fight",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Snowball",
+      "Snowballs"
+     ]
     },
     {
      "main": "Icicle",
@@ -8971,7 +10938,10 @@
     },
     {
      "main": "Snowboarding",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Snowboard"
+     ]
     },
     {
      "main": "Igloo",
@@ -8983,7 +10953,10 @@
     },
     {
      "main": "Snow shovel",
-     "p": 0.00077
+     "p": 0.00077,
+     "aliases": [
+      "Shovel"
+     ]
     },
     {
      "main": "Penguin",
@@ -8995,7 +10968,10 @@
     },
     {
      "main": "Winter solstice",
-     "p": 0.00051
+     "p": 0.00051,
+     "aliases": [
+      "Solstice"
+     ]
     },
     {
      "main": "Hanukkah",
@@ -9015,7 +10991,10 @@
     },
     {
      "main": "Snowplow",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Snowplough"
+     ]
     },
     {
      "main": "Frost",
@@ -9031,11 +11010,17 @@
     },
     {
      "main": "Wool socks",
-     "p": 0.00014
+     "p": 0.00014,
+     "aliases": [
+      "Wool sock"
+     ]
     },
     {
      "main": "Snow day",
-     "p": 0.00013
+     "p": 0.00013,
+     "aliases": [
+      "Snow days"
+     ]
     },
     {
      "main": "Cocoa",
@@ -9067,7 +11052,11 @@
     },
     {
      "main": "Michael Jackson",
-     "p": 0.11
+     "p": 0.11,
+     "aliases": [
+      "MJ",
+      "King of Pop"
+     ]
     },
     {
      "main": "Elvis Presley",
@@ -9078,7 +11067,10 @@
     },
     {
      "main": "Beyoncé",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "Queen B"
+     ]
     },
     {
      "main": "Drake",
@@ -9138,19 +11130,31 @@
     },
     {
      "main": "Prince",
-     "p": 0.001
+     "p": 0.001,
+     "aliases": [
+      "Prince Rogers Nelson"
+     ]
     },
     {
      "main": "Whitney Houston",
-     "p": 0.00088
+     "p": 0.00088,
+     "aliases": [
+      "Whitney"
+     ]
     },
     {
      "main": "Aretha Franklin",
-     "p": 0.00077
+     "p": 0.00077,
+     "aliases": [
+      "Aretha"
+     ]
     },
     {
      "main": "Stevie Wonder",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Stevie"
+     ]
     },
     {
      "main": "David Bowie",
@@ -9166,7 +11170,10 @@
     },
     {
      "main": "Dolly Parton",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Dolly"
+     ]
     },
     {
      "main": "Bob Dylan",
@@ -9178,7 +11185,10 @@
     },
     {
      "main": "Kendrick Lamar",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Kendrick"
+     ]
     },
     {
      "main": "Billie Eilish",
@@ -9186,11 +11196,17 @@
     },
     {
      "main": "Bad Bunny",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Benito"
+     ]
     },
     {
      "main": "BTS",
-     "p": 0.00017
+     "p": 0.00017,
+     "aliases": [
+      "Bangtan Boys"
+     ]
     },
     {
      "main": "Coldplay",
@@ -9206,23 +11222,40 @@
     },
     {
      "main": "Elton John",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Sir Elton John"
+     ]
     },
     {
      "main": "Louis Armstrong",
-     "p": 0.000083
+     "p": 0.000083,
+     "aliases": [
+      "Satchmo"
+     ]
     },
     {
      "main": "Ray Charles",
-     "p": 0.000072
+     "p": 0.000072,
+     "aliases": [
+      "Ray"
+     ]
     },
     {
      "main": "Tupac",
-     "p": 0.000063
+     "p": 0.000063,
+     "aliases": [
+      "2Pac",
+      "Tupac Shakur"
+     ]
     },
     {
      "main": "Eminem",
-     "p": 0.000054
+     "p": 0.000054,
+     "aliases": [
+      "Slim Shady",
+      "Marshall Mathers"
+     ]
     }
    ],
    "decoys": [
@@ -9242,7 +11275,10 @@
     },
     {
      "main": "Cookies",
-     "p": 0.13
+     "p": 0.13,
+     "aliases": [
+      "Cookie"
+     ]
     },
     {
      "main": "Ice cream",
@@ -9254,11 +11290,17 @@
     },
     {
      "main": "Brownies",
-     "p": 0.081
+     "p": 0.081,
+     "aliases": [
+      "Brownie"
+     ]
     },
     {
      "main": "Cupcake",
-     "p": 0.069
+     "p": 0.069,
+     "aliases": [
+      "Cupcakes"
+     ]
     },
     {
      "main": "Pudding",
@@ -9270,7 +11312,11 @@
     },
     {
      "main": "Donut",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Doughnut",
+      "Donuts"
+     ]
     },
     {
      "main": "Muffin",
@@ -9278,7 +11324,11 @@
     },
     {
      "main": "Doughnut holes",
-     "p": 0.022
+     "p": 0.022,
+     "aliases": [
+      "Donut holes",
+      "Munchkins"
+     ]
     },
     {
      "main": "Apple pie",
@@ -9286,11 +11336,17 @@
     },
     {
      "main": "Sundae",
-     "p": 0.018
+     "p": 0.018,
+     "aliases": [
+      "Ice cream sundae"
+     ]
     },
     {
      "main": "Milkshake",
-     "p": 0.016
+     "p": 0.016,
+     "aliases": [
+      "Shake"
+     ]
     },
     {
      "main": "Fudge",
@@ -9326,7 +11382,11 @@
     },
     {
      "main": "Macarons",
-     "p": 0.00067
+     "p": 0.00067,
+     "aliases": [
+      "Macaron",
+      "Macaroons"
+     ]
     },
     {
      "main": "Éclair",
@@ -9350,19 +11410,31 @@
     },
     {
      "main": "Cobbler",
-     "p": 0.00029
+     "p": 0.00029,
+     "aliases": [
+      "Peach cobbler"
+     ]
     },
     {
      "main": "Crumble",
-     "p": 0.00025
+     "p": 0.00025,
+     "aliases": [
+      "Apple crumble"
+     ]
     },
     {
      "main": "Strudel",
-     "p": 0.00022
+     "p": 0.00022,
+     "aliases": [
+      "Apple strudel"
+     ]
     },
     {
      "main": "Key lime pie",
-     "p": 0.00019
+     "p": 0.00019,
+     "aliases": [
+      "Key lime"
+     ]
     },
     {
      "main": "Pavlova",
@@ -9378,11 +11450,17 @@
     },
     {
      "main": "Profiteroles",
-     "p": 0.00011
+     "p": 0.00011,
+     "aliases": [
+      "Cream puffs"
+     ]
     },
     {
      "main": "Banana split",
-     "p": 0.000095
+     "p": 0.000095,
+     "aliases": [
+      "Banana splits"
+     ]
     },
     {
      "main": "Rice pudding",
@@ -9398,7 +11476,10 @@
     },
     {
      "main": "Lava cake",
-     "p": 0.000054
+     "p": 0.000054,
+     "aliases": [
+      "Molten chocolate cake"
+     ]
     }
    ],
    "decoys": [
@@ -9446,11 +11527,18 @@
     },
     {
      "main": "Thailand",
-     "p": 0.028
+     "p": 0.028,
+     "aliases": [
+      "Siam"
+     ]
     },
     {
      "main": "South Korea",
-     "p": 0.025
+     "p": 0.025,
+     "aliases": [
+      "Korea",
+      "Republic of Korea"
+     ]
     },
     {
      "main": "Indonesia",
@@ -9486,7 +11574,10 @@
     },
     {
      "main": "Laos",
-     "p": 0.0012
+     "p": 0.0012,
+     "aliases": [
+      "Lao"
+     ]
     },
     {
      "main": "Cambodia",
@@ -9494,11 +11585,17 @@
     },
     {
      "main": "Myanmar",
-     "p": 0.00088
+     "p": 0.00088,
+     "aliases": [
+      "Burma"
+     ]
     },
     {
      "main": "Sri Lanka",
-     "p": 0.00077
+     "p": 0.00077,
+     "aliases": [
+      "Ceylon"
+     ]
     },
     {
      "main": "Bangladesh",
@@ -9518,7 +11615,10 @@
     },
     {
      "main": "Iran",
-     "p": 0.00038
+     "p": 0.00038,
+     "aliases": [
+      "Persia"
+     ]
     },
     {
      "main": "Iraq",
