@@ -111,3 +111,66 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 - If a class's questions can't load (offline, a flaky school network), the player now gets a clear message: a toast on start, plus a note on the subject picker saying to check the connection and pick the class again. Before, they were dropped on the picker with no explanation. Tested by blocking the file in the browser.
 - Already in place: a loading screen while the game starts, and a "Reload / Reset saved data" screen if the app itself fails to start.
 - New `tests/themes.test.js`: Auto season dates, Plus gating for Neon Night, and old saves falling back safely.
+
+---
+
+# Wrap-up (read this first)
+
+**Everything is on the `overnight` branch** (16 commits), pushed to GitHub. `main` and the live site are untouched. To ship it:
+```
+git checkout main && git merge overnight && git push
+```
+(or open a pull request from `overnight` on GitHub and merge it there). GitHub Pages then updates in a minute or two.
+
+## What got done
+- **Phase 1:**
+  - new folder layout (styles / utils / data / core / components / pages);
+  - ESLint with 0 errors;
+  - no console spam (there wasn't any to begin with) and no dead code I could find, so nothing needed moving to `/archive`;
+  - every question has a stable id and category, checked by a validator;
+  - README rewritten.
+- **Phase 2:**
+  - top nav on every page (phone dropdown), back buttons everywhere, and a 404 screen plus `404.html`;
+  - How to Play page and a skippable 3-card tutorial;
+  - Settings page: sound, theme incl. Auto (seasonal), reduce motion, text size, and more;
+  - keyboard: Enter submits, Esc closes menus and the tutorial, arrow keys move through suggestions;
+  - loading, error and empty states; works at 375px (tested); progress saves locally;
+  - Wordle-style share with a link;
+  - axe accessibility checker: 0 violations on every page in every theme.
+- **Phase 3:**
+  - the daily resets at **midnight Eastern** with a seeded order;
+  - Practice never repeats until the whole set is used;
+  - Stats page (streaks, bests, rarity mix, last 7 days, per subject);
+  - one data layer (`B.db`) with a premium flag gating 2 cosmetic extras;
+  - meta description, favicon, icons, social preview picture;
+  - `npm run build` to `dist/`, plus Netlify and Vercel configs;
+  - 47 tests (matching, autocorrect, suggestions, scoring, the daily seed and Eastern time, the data layer, themes, the question validator).
+- **Phase 4:**
+  - Fright Night (Halloween) is back, and the new Neon Night (Plus) theme has its own sounds;
+  - every animation respects Reduce motion;
+  - every class has 50–52 questions; in simulated play the tier mix is on target (Common 67%, Solid 24%, Rare 8%, Legendary about 1.6% once enough real plays exist).
+- **Checked:** the questions and answers are **byte-for-byte the same** as on `main` (only ids and category fields were added).
+
+## Half-done / not done
+- **More questions:** I didn't write new questions. Every class was already at about 50, and the overall rarity spread is on target. Statistics, Calculus and both Physics C classes have the fewest "Rare"-band answers (4–6% of their listed answers), so they're the best places to add mid-rarity answers.
+- **Real answer counts** are still per-device (GitHub Pages has no server). Odds stay estimates until you merge exports with `tools/merge-stats.js`. Legendary needs 50 real plays per question, so in practice it can't happen yet. That's intentional and unchanged.
+- **Accounts / sign-in:** only a stub (`B.db.account`) with export and reset. `db.js` explains how to plug in a backend later.
+
+## Bugs I couldn't fix
+- None known. One note: full-page screenshots show a darker band where the scanline overlay ends. It's a screenshot artifact of a fixed overlay, not visible in real use.
+
+## Top 5 next steps
+1. **Merge `overnight` into `main`** after a quick play on your phone (try Settings → theme → Auto, text size, and the tutorial).
+2. **Collect real answer counts** from friends or classmates (Settings → Answer log → Export) and merge them, so rarity reflects real players and Legendary unlocks.
+3. **Add mid-rarity answers** to Statistics, Calculus and Physics C, then run `npm run validate`.
+4. **Decide on Plus:** keep or replace the two perks, hide the "Preview Plus" testing switch before launch, and pick a payment provider later (nothing is wired up).
+5. **A small free backend** (e.g. a shared answer-count endpoint) if you want global rarity and leaderboards. `B.db` is the only file that would change.
+
+## Decisions to double-check
+- "No wrong answers" is still handled as before: a wrong answer is a missed play (an incomplete pass, a strike, etc.) rather than being rejected outright. Tell me if you meant something stricter or looser.
+- **Halloween is back** as a theme (only when picked, or via Auto from Oct 15 to 31), even though you'd asked earlier to remove it, because tonight's brief lists it.
+- **Retro stays the default.** Auto (seasonal) is an option. Switch the default in `js/data/db.js` if you prefer Auto.
+- **The daily switches at midnight Eastern for everyone** (9 pm in California). Streaks saved before tonight were keyed by local date; at most a few hours' difference, so not converted.
+- **The Settings and Help pop-ups became full pages**, and the old header buttons moved into the top nav.
+- **Plus preview switch** in Settings is for testing only, and there's no payment code.
+- **Share-preview URLs** point at the GitHub Pages address; update them if the domain changes.

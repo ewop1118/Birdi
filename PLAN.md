@@ -50,6 +50,10 @@ tools/                         odds estimator, simulator, stats merger
 
 Nothing is crashing today: the app loads and plays, there's no console spam, and no links are broken. Most of the work is structure and missing features.
 
+## Status (end of the night)
+
+All 14 steps are done and committed on the `overnight` branch, and all 11 broken or missing items above are fixed. See NIGHT_LOG.md for details and the "Wrap-up" section for what's left.
+
 ## Order of work (one commit per step, the app runs after each)
 
 1. PLAN.md + NIGHT_LOG.md.
