@@ -202,3 +202,4 @@ git checkout main && git merge overnight && git push
   - Spanish, subject pronouns: `Ud.`, `Uds.`, `Vd.`, `Vds.`
   - CS A, access modifiers: `default` / `default access` / `no modifier` for package-private.
 - Known limit: the `∞` symbol isn't recognized (the answer checker drops symbols); typing "infinity" or "inf" works.
+- **Element symbols, more broadly:** 57 more symbol aliases on Chemistry and Environmental Science prompts whose answers are element names: `Au`, `Ag`, `Fe`, `Na`, `K`, `Pb`, `Hg`, `U`… on prompts like precious metals, metals that react with water, elements named after places or people, and pollutants. I skipped `No` (Nobelium), `As` and `Be` because they're everyday words a player might type, and the allotrope prompt, where a bare symbol isn't the answer. The validator still passes, including the check that no decoy gets accepted.

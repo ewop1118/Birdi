@@ -5106,18 +5106,30 @@
    "answers": [
     {
      "main": "Americium",
+     "aliases": [
+      "Am"
+     ],
      "p": 0.19
     },
     {
      "main": "Francium",
+     "aliases": [
+      "Fr"
+     ],
      "p": 0.17
     },
     {
      "main": "Germanium",
+     "aliases": [
+      "Ge"
+     ],
      "p": 0.14
     },
     {
      "main": "Polonium",
+     "aliases": [
+      "Po"
+     ],
      "p": 0.12
     },
     {
@@ -5130,22 +5142,37 @@
     },
     {
      "main": "Europium",
+     "aliases": [
+      "Eu"
+     ],
      "p": 0.037
     },
     {
      "main": "Gallium",
+     "aliases": [
+      "Ga"
+     ],
      "p": 0.033
     },
     {
      "main": "Scandium",
+     "aliases": [
+      "Sc"
+     ],
      "p": 0.029
     },
     {
      "main": "Ruthenium",
+     "aliases": [
+      "Ru"
+     ],
      "p": 0.026
     },
     {
      "main": "Strontium",
+     "aliases": [
+      "Sr"
+     ],
      "p": 0.0023
     },
     {
@@ -5154,6 +5181,9 @@
     },
     {
      "main": "Yttrium",
+     "aliases": [
+      "Y"
+     ],
      "p": 0.0017
     },
     {
@@ -5174,6 +5204,9 @@
     },
     {
      "main": "Hafnium",
+     "aliases": [
+      "Hf"
+     ],
      "p": 0.00087
     },
     {
@@ -5206,14 +5239,23 @@
     },
     {
      "main": "Magnesium",
+     "aliases": [
+      "Mg"
+     ],
      "p": 0.00029
     },
     {
      "main": "Copper",
+     "aliases": [
+      "Cu"
+     ],
      "p": 0.00025
     },
     {
      "main": "Rhenium",
+     "aliases": [
+      "Re"
+     ],
      "p": 0.00022
     }
    ],
@@ -5231,10 +5273,16 @@
    "answers": [
     {
      "main": "Einsteinium",
+     "aliases": [
+      "Es"
+     ],
      "p": 0.23
     },
     {
      "main": "Curium",
+     "aliases": [
+      "Cm"
+     ],
      "p": 0.2
     },
     {
@@ -5243,10 +5291,16 @@
     },
     {
      "main": "Mendelevium",
+     "aliases": [
+      "Md"
+     ],
      "p": 0.056
     },
     {
      "main": "Fermium",
+     "aliases": [
+      "Fm"
+     ],
      "p": 0.05
     },
     {
@@ -5283,10 +5337,16 @@
     },
     {
      "main": "Oganesson",
+     "aliases": [
+      "Og"
+     ],
      "p": 0.0014
     },
     {
      "main": "Gadolinium",
+     "aliases": [
+      "Gd"
+     ],
      "p": 0.0012
     },
     {
@@ -5295,6 +5355,9 @@
     },
     {
      "main": "Thorium",
+     "aliases": [
+      "Th"
+     ],
      "p": 0.00092
     },
     {
@@ -5316,34 +5379,58 @@
    "answers": [
     {
      "main": "Gold",
+     "aliases": [
+      "Au"
+     ],
      "p": 0.19
     },
     {
      "main": "Silver",
+     "aliases": [
+      "Ag"
+     ],
      "p": 0.17
     },
     {
      "main": "Copper",
+     "aliases": [
+      "Cu"
+     ],
      "p": 0.14
     },
     {
      "main": "Platinum",
+     "aliases": [
+      "Pt"
+     ],
      "p": 0.12
     },
     {
      "main": "Nickel",
+     "aliases": [
+      "Ni"
+     ],
      "p": 0.046
     },
     {
      "main": "Zinc",
+     "aliases": [
+      "Zn"
+     ],
      "p": 0.041
     },
     {
      "main": "Palladium",
+     "aliases": [
+      "Pd"
+     ],
      "p": 0.037
     },
     {
      "main": "Aluminum",
+     "aliases": [
+      "Al"
+     ],
      "p": 0.033
     },
     {
@@ -5356,26 +5443,44 @@
     },
     {
      "main": "Rhodium",
+     "aliases": [
+      "Rh"
+     ],
      "p": 0.0023
     },
     {
      "main": "Iridium",
+     "aliases": [
+      "Ir"
+     ],
      "p": 0.002
     },
     {
      "main": "Osmium",
+     "aliases": [
+      "Os"
+     ],
      "p": 0.0018
     },
     {
      "main": "Ruthenium",
+     "aliases": [
+      "Ru"
+     ],
      "p": 0.0015
     },
     {
      "main": "Manganese",
+     "aliases": [
+      "Mn"
+     ],
      "p": 0.0013
     },
     {
      "main": "Tin",
+     "aliases": [
+      "Sn"
+     ],
      "p": 0.0012
     },
     {
@@ -5388,6 +5493,9 @@
     },
     {
      "main": "Iron",
+     "aliases": [
+      "Fe"
+     ],
      "p": 0.00076
     },
     {
@@ -6443,14 +6551,23 @@
    "answers": [
     {
      "main": "Sodium",
+     "aliases": [
+      "Na"
+     ],
      "p": 0.17
     },
     {
      "main": "Potassium",
+     "aliases": [
+      "K"
+     ],
      "p": 0.15
     },
     {
      "main": "Lithium",
+     "aliases": [
+      "Li"
+     ],
      "p": 0.13
     },
     {
@@ -6462,16 +6579,23 @@
     },
     {
      "main": "Calcium",
+     "aliases": [
+      "Ca"
+     ],
      "p": 0.094
     },
     {
      "main": "Rubidium",
+     "aliases": [
+      "Rb"
+     ],
      "p": 0.041
     },
     {
      "main": "Cesium",
      "aliases": [
-      "caesium"
+      "caesium",
+      "Cs"
      ],
      "p": 0.037
     },
@@ -6485,18 +6609,30 @@
     },
     {
      "main": "Magnesium",
+     "aliases": [
+      "Mg"
+     ],
      "p": 0.026
     },
     {
      "main": "Barium",
+     "aliases": [
+      "Ba"
+     ],
      "p": 0.023
     },
     {
      "main": "Strontium",
+     "aliases": [
+      "Sr"
+     ],
      "p": 0.0021
     },
     {
      "main": "Francium",
+     "aliases": [
+      "Fr"
+     ],
      "p": 0.0018
     },
     {
@@ -6529,6 +6665,9 @@
     },
     {
      "main": "Radium",
+     "aliases": [
+      "Ra"
+     ],
      "p": 0.00059
     }
    ],
