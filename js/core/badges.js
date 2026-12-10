@@ -34,11 +34,10 @@ window.B = window.B || {};
   // Days with at least one finished daily, walking back from today (or yesterday).
   function streaks() {
     const days = B.store.get("days", {});
-    const has = (d) => days[B.time.dateKey(d)] && Object.keys(days[B.time.dateKey(d)]).length > 0;
-    let n = 0;
-    const d = new Date();
-    if (!has(d)) d.setDate(d.getDate() - 1);
-    while (has(d)) { n++; d.setDate(d.getDate() - 1); }
+    const has = (k) => days[k] && Object.keys(days[k]).length > 0;
+    let n = 0, k = B.time.dateKey();
+    if (!has(k)) k = B.time.addDays(k, -1);
+    while (has(k)) { n++; k = B.time.addDays(k, -1); }
     const longest = Math.max(n, B.store.get("best", 0));
     if (longest > B.store.get("best", 0)) B.store.set("best", longest);
     return { streak: n, longest };

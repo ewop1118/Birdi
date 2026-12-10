@@ -84,29 +84,11 @@ window.B = window.B || {};
   }
 
   /* ---------- Decks ---------- */
-  function hash(str) {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return h >>> 0;
-  }
-  function rng(seed) {
-    return () => {
-      seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
-      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-  function shuffled(arr, rand) {
-    const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    return a;
-  }
+  const { hash, rng } = B.seed;
   const promptsOf = (set) => (SETS[set] ? SETS[set].prompts : []);
   // Same order for everyone on the same date, per set and sport. Each play takes the next card.
   function dailyDeck(set, sport, date) {
-    const ids = promptsOf(set).map((p) => p.id).sort();
-    return shuffled(ids, rng(hash(`birdi|${date}|${set}|${sport}`)));
+    return B.seed.dailyOrder(promptsOf(set).map((p) => p.id), date, set, sport);
   }
   // Practice: random, never repeats a prompt in this game, and never repeats a prompt in this
   // set until the player has seen every prompt in it (progress is stored in the browser).
@@ -181,6 +163,7 @@ window.B = window.B || {};
     info: (id) => INFO[id],
     loaded: (id) => !!SETS[id],
     count: (id) => promptsOf(id).length,
+    prompts: (id) => promptsOf(id),
     get: (id) => BY_ID[id],
     categories: () => (CONFIG ? CONFIG.categories : []),
   };

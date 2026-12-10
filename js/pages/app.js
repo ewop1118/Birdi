@@ -113,9 +113,9 @@
     if (B.data.loaded(set)) {
       const n = B.data.count(set), seen = B.data.seenCount(set);
       $("#modeHint").textContent = mode === "daily"
-        ? `Daily: today's ${info.name} prompts are the same for everyone. One game per sport, new ones at midnight.`
+        ? `Daily: today's ${info.name} prompts are the same for everyone. One game per sport, new ones at midnight Eastern.`
         : `Practice: unlimited games. No repeats until you've seen all ${n} ${info.name} prompts (${seen} seen).`;
-    } else $("#modeHint").textContent = mode === "daily" ? "Daily: the same prompts for everyone, new ones every midnight." : "Practice: unlimited games, no repeats.";
+    } else $("#modeHint").textContent = mode === "daily" ? "Daily: the same prompts for everyone, new ones every midnight Eastern." : "Practice: unlimited games, no repeats.";
     $("#sportCards").innerHTML = IDS.map((id) => {
       const sp = SPORTS[id], L = LOOK[id], r = day[id], locked = mode === "daily" && r, b = bs[id];
       const status = locked

@@ -27,3 +27,14 @@ All work is on the **`overnight`** branch. `main` (your live GitHub Pages site) 
 - ESLint 10 is added as a dev-only dependency (free). It found 4 small issues: 2 values that were set and never used, and 2 variables flagged as unused when they're only there to drop properties from a copy. All fixed.
 - `.gitignore` now covers node_modules and dist.
 - Checked: lint passes, tests pass, and the browser smoke test (desktop and a 375px phone: first-time setup → subject → a game → results, no console errors) passes.
+
+## Step 3: Daily reset at midnight Eastern + daily seed + tests
+- New `js/utils/time.js`: "today" is now the **date in New York** for every player, and the countdown runs to midnight Eastern. Daylight-saving days (23 and 25 hours long) are handled.
+- New `js/core/seed.js`: the date-seeded shuffle. It's the same function as before, so today's prompt order hasn't changed for anyone. It now lives in its own file so it can be tested.
+- New `js/utils/dom.js`: small shared helpers.
+- Streaks now step back one calendar day at a time instead of using the device clock.
+- New tests (`npm test`):
+  - `daily.test.js`: Eastern dates, daylight-saving countdowns, the same deck on every device, and Practice never repeating until the whole set has been seen (run against the real Biology bank);
+  - `scoring.test.js`: the points formula, tiers, the Legendary cap, blending real counts, yards and golf distance growing with points;
+  - `suggest.test.js`: nothing under 3 letters, at most 3 suggestions, lists that mix in wrong answers, spelling-first order, nothing for nonsense, typos offered the right spelling.
+- **Decide:** a player in California now gets the new daily at 9 pm their time, which matches the brief. Streaks saved before tonight were keyed by local date; the gap is a few hours at most, so I didn't convert them.
