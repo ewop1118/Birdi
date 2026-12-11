@@ -7114,6 +7114,11893 @@
     "Paint it",
     "Measure it"
    ]
+  },
+  {
+   "id": "physics-1:unit-of-speed",
+   "prompt": "Name a unit of speed.",
+   "topic": "Kinematics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Miles per hour",
+     "aliases": [
+      "mph"
+     ],
+     "p": 0.18
+    },
+    {
+     "main": "Kilometers per hour",
+     "aliases": [
+      "km/h"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Meters per second",
+     "aliases": [
+      "m/s"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Feet per second",
+     "p": 0.11
+    },
+    {
+     "main": "Knots",
+     "p": 0.097
+    },
+    {
+     "main": "Mach",
+     "p": 0.042
+    },
+    {
+     "main": "Speed of light",
+     "aliases": [
+      "c"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "Centimeters per second",
+     "p": 0.034
+    },
+    {
+     "main": "Inches per second",
+     "p": 0.03
+    },
+    {
+     "main": "Light-years per year",
+     "p": 0.027
+    },
+    {
+     "main": "Furlongs per fortnight",
+     "p": 0.0021
+    },
+    {
+     "main": "Kilometers per second",
+     "p": 0.0018
+    },
+    {
+     "main": "Nautical miles per hour",
+     "p": 0.0016
+    },
+    {
+     "main": "Parsecs per year",
+     "p": 0.0014
+    },
+    {
+     "main": "Revolutions per minute",
+     "p": 0.0012
+    },
+    {
+     "main": "Beard-second per second",
+     "p": 0.0011
+    },
+    {
+     "main": "Leagues per hour",
+     "p": 0.00092
+    },
+    {
+     "main": "Feet per minute",
+     "p": 0.0008
+    },
+    {
+     "main": "Yards per second",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Newton",
+    "Joule",
+    "Watt",
+    "Hertz"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-that-travels-faster-than-the",
+   "prompt": "Name something that travels faster than the speed of sound.",
+   "topic": "Kinematics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Bullet",
+     "p": 0.15
+    },
+    {
+     "main": "Fighter jet",
+     "p": 0.13
+    },
+    {
+     "main": "Rocket",
+     "p": 0.11
+    },
+    {
+     "main": "Light",
+     "p": 0.097
+    },
+    {
+     "main": "Concorde",
+     "p": 0.084
+    },
+    {
+     "main": "Space shuttle",
+     "p": 0.072
+    },
+    {
+     "main": "SR-71 Blackbird",
+     "p": 0.037
+    },
+    {
+     "main": "Meteor",
+     "p": 0.033
+    },
+    {
+     "main": "Whip tip",
+     "p": 0.029
+    },
+    {
+     "main": "Bell X-1",
+     "p": 0.026
+    },
+    {
+     "main": "ICBM",
+     "p": 0.023
+    },
+    {
+     "main": "Shock wave",
+     "p": 0.021
+    },
+    {
+     "main": "Thrust SSC",
+     "p": 0.018
+    },
+    {
+     "main": "X-15",
+     "p": 0.0018
+    },
+    {
+     "main": "F-22 Raptor",
+     "p": 0.0016
+    },
+    {
+     "main": "Bullwhip crack",
+     "p": 0.0014
+    },
+    {
+     "main": "Space capsule on reentry",
+     "p": 0.0012
+    },
+    {
+     "main": "Lightning bolt",
+     "p": 0.0011
+    },
+    {
+     "main": "Earthquake P waves",
+     "p": 0.00092
+    },
+    {
+     "main": "Supersonic missile",
+     "p": 0.0008
+    },
+    {
+     "main": "Felix Baumgartner's jump",
+     "p": 0.00069
+    },
+    {
+     "main": "Bloodhound LSR",
+     "p": 0.0006
+    },
+    {
+     "main": "Electrons in a wire signal",
+     "p": 0.00053
+    },
+    {
+     "main": "Hypersonic glider",
+     "p": 0.00046
+    },
+    {
+     "main": "Parker Solar Probe",
+     "p": 0.0004
+    },
+    {
+     "main": "Tsar Bomba shock front",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Bicycle",
+    "Sailboat",
+    "Cheetah"
+   ]
+  },
+  {
+   "id": "physics-1:object-that-is-in-free-fall",
+   "prompt": "Name an object that is in free fall.",
+   "topic": "Kinematics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Dropped ball",
+     "p": 0.16
+    },
+    {
+     "main": "Skydiver",
+     "p": 0.13
+    },
+    {
+     "main": "Falling apple",
+     "p": 0.12
+    },
+    {
+     "main": "Astronauts on the ISS",
+     "p": 0.1
+    },
+    {
+     "main": "Satellite",
+     "p": 0.086
+    },
+    {
+     "main": "Thrown ball",
+     "p": 0.074
+    },
+    {
+     "main": "The Moon",
+     "p": 0.038
+    },
+    {
+     "main": "Diver after leaving the board",
+     "p": 0.033
+    },
+    {
+     "main": "Drop tower riders",
+     "p": 0.03
+    },
+    {
+     "main": "Meteor",
+     "p": 0.027
+    },
+    {
+     "main": "Cliff jumper",
+     "p": 0.024
+    },
+    {
+     "main": "Raindrop",
+     "p": 0.021
+    },
+    {
+     "main": "Vomit Comet passengers",
+     "p": 0.0019
+    },
+    {
+     "main": "Coin dropped in a vacuum tube",
+     "p": 0.0016
+    },
+    {
+     "main": "Hammer and feather on the Moon",
+     "p": 0.0014
+    },
+    {
+     "main": "Pole vaulter at the top",
+     "p": 0.0012
+    },
+    {
+     "main": "Basketball after the shot",
+     "p": 0.0011
+    },
+    {
+     "main": "Planets orbiting the Sun",
+     "p": 0.00094
+    },
+    {
+     "main": "Bungee jumper before the cord stretches",
+     "p": 0.00082
+    },
+    {
+     "main": "Ski jumper",
+     "p": 0.00071
+    },
+    {
+     "main": "Waterfall water",
+     "p": 0.00062
+    },
+    {
+     "main": "Trampoline jumper",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Parachute descending at terminal velocity",
+    "Elevator at constant speed"
+   ]
+  },
+  {
+   "id": "physics-1:way-to-reduce-friction",
+   "prompt": "Name a way to reduce friction.",
+   "topic": "Forces",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Oil",
+     "aliases": [
+      "lubricant"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Wheels",
+     "p": 0.13
+    },
+    {
+     "main": "Ball bearings",
+     "p": 0.11
+    },
+    {
+     "main": "Grease",
+     "p": 0.096
+    },
+    {
+     "main": "Wax",
+     "p": 0.082
+    },
+    {
+     "main": "Smooth surfaces",
+     "p": 0.071
+    },
+    {
+     "main": "Rollers",
+     "p": 0.036
+    },
+    {
+     "main": "Polishing",
+     "p": 0.032
+    },
+    {
+     "main": "Water",
+     "p": 0.029
+    },
+    {
+     "main": "Air cushion",
+     "p": 0.025
+    },
+    {
+     "main": "Teflon coating",
+     "p": 0.023
+    },
+    {
+     "main": "Graphite powder",
+     "p": 0.02
+    },
+    {
+     "main": "Streamlining",
+     "p": 0.018
+    },
+    {
+     "main": "Ice",
+     "p": 0.016
+    },
+    {
+     "main": "Maglev",
+     "p": 0.0018
+    },
+    {
+     "main": "Hovercraft",
+     "p": 0.0016
+    },
+    {
+     "main": "Soap",
+     "p": 0.0014
+    },
+    {
+     "main": "Silicone spray",
+     "p": 0.0012
+    },
+    {
+     "main": "Talcum powder",
+     "p": 0.001
+    },
+    {
+     "main": "Reducing the normal force",
+     "p": 0.0009
+    },
+    {
+     "main": "Air hockey table",
+     "p": 0.00078
+    },
+    {
+     "main": "Ski wax",
+     "p": 0.00068
+    },
+    {
+     "main": "Magnetic levitation",
+     "p": 0.00059
+    },
+    {
+     "main": "Rolling instead of sliding",
+     "p": 0.00052
+    },
+    {
+     "main": "WD-40",
+     "p": 0.00045
+    },
+    {
+     "main": "Lighter load",
+     "p": 0.00039
+    }
+   ],
+   "decoys": [
+    "Sand",
+    "Rubber",
+    "Treads"
+   ]
+  },
+  {
+   "id": "physics-1:way-to-increase-friction",
+   "prompt": "Name a way to increase friction.",
+   "topic": "Forces",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Tire treads",
+     "p": 0.15
+    },
+    {
+     "main": "Sand on ice",
+     "p": 0.13
+    },
+    {
+     "main": "Rubber soles",
+     "p": 0.11
+    },
+    {
+     "main": "Cleats",
+     "p": 0.096
+    },
+    {
+     "main": "Chalk",
+     "p": 0.082
+    },
+    {
+     "main": "Grip tape",
+     "p": 0.071
+    },
+    {
+     "main": "Rosin",
+     "p": 0.036
+    },
+    {
+     "main": "Studded tires",
+     "p": 0.032
+    },
+    {
+     "main": "Snow chains",
+     "p": 0.029
+    },
+    {
+     "main": "Rough surfaces",
+     "p": 0.025
+    },
+    {
+     "main": "Pressing harder",
+     "p": 0.023
+    },
+    {
+     "main": "Spikes",
+     "p": 0.02
+    },
+    {
+     "main": "Gloves",
+     "p": 0.018
+    },
+    {
+     "main": "Sandpaper",
+     "p": 0.016
+    },
+    {
+     "main": "Salt on icy roads",
+     "p": 0.0018
+    },
+    {
+     "main": "Kitty litter under tires",
+     "p": 0.0016
+    },
+    {
+     "main": "Non-slip mats",
+     "p": 0.0014
+    },
+    {
+     "main": "Knurling",
+     "p": 0.0012
+    },
+    {
+     "main": "Climbing shoes",
+     "p": 0.001
+    },
+    {
+     "main": "Pine tar",
+     "p": 0.0009
+    },
+    {
+     "main": "Grippy socks",
+     "p": 0.00078
+    },
+    {
+     "main": "Heavier load",
+     "p": 0.00068
+    },
+    {
+     "main": "Stickum",
+     "p": 0.00059
+    },
+    {
+     "main": "Brake pads",
+     "p": 0.00052
+    },
+    {
+     "main": "Drying the surface",
+     "p": 0.00045
+    },
+    {
+     "main": "Tacky glue",
+     "p": 0.00039
+    }
+   ],
+   "decoys": [
+    "Oil",
+    "Ice",
+    "Ball bearings"
+   ]
+  },
+  {
+   "id": "physics-1:example-of-newtons-third-law",
+   "prompt": "Name an example of Newton's third law.",
+   "topic": "Forces",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Rocket launch",
+     "p": 0.15
+    },
+    {
+     "main": "Swimming",
+     "p": 0.13
+    },
+    {
+     "main": "Walking",
+     "p": 0.11
+    },
+    {
+     "main": "Gun recoil",
+     "p": 0.096
+    },
+    {
+     "main": "Balloon releasing air",
+     "p": 0.082
+    },
+    {
+     "main": "Rowing a boat",
+     "p": 0.071
+    },
+    {
+     "main": "Jumping off a boat",
+     "p": 0.036
+    },
+    {
+     "main": "Squid jet propulsion",
+     "p": 0.032
+    },
+    {
+     "main": "Bird flying",
+     "p": 0.029
+    },
+    {
+     "main": "Jet engine",
+     "p": 0.025
+    },
+    {
+     "main": "Pushing off a wall",
+     "p": 0.023
+    },
+    {
+     "main": "Hammer hitting a nail",
+     "p": 0.02
+    },
+    {
+     "main": "Firehose kickback",
+     "p": 0.018
+    },
+    {
+     "main": "Skateboard push",
+     "p": 0.016
+    },
+    {
+     "main": "Helicopter rotor",
+     "p": 0.0018
+    },
+    {
+     "main": "Paddling a canoe",
+     "p": 0.0016
+    },
+    {
+     "main": "Octopus swimming",
+     "p": 0.0014
+    },
+    {
+     "main": "Leaf blower recoil",
+     "p": 0.0012
+    },
+    {
+     "main": "Cannon recoil",
+     "p": 0.001
+    },
+    {
+     "main": "Ice skaters pushing apart",
+     "p": 0.0009
+    },
+    {
+     "main": "Punching a bag",
+     "p": 0.00078
+    },
+    {
+     "main": "Fireworks",
+     "p": 0.00068
+    },
+    {
+     "main": "Sprinter on starting blocks",
+     "p": 0.00059
+    },
+    {
+     "main": "Water sprinkler spinning",
+     "p": 0.00052
+    },
+    {
+     "main": "Jellyfish swimming",
+     "p": 0.00045
+    },
+    {
+     "main": "Recoil of a hose",
+     "p": 0.00039
+    }
+   ],
+   "decoys": [
+    "Seatbelt",
+    "Parachute"
+   ]
+  },
+  {
+   "id": "physics-1:example-of-inertia-in-everyday-life",
+   "prompt": "Name an example of inertia in everyday life.",
+   "topic": "Forces",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Seatbelt",
+     "p": 0.15
+    },
+    {
+     "main": "Tablecloth trick",
+     "p": 0.13
+    },
+    {
+     "main": "Lurching forward when a bus stops",
+     "p": 0.11
+    },
+    {
+     "main": "Car crash",
+     "p": 0.098
+    },
+    {
+     "main": "Headrest",
+     "p": 0.084
+    },
+    {
+     "main": "Coin on a card",
+     "p": 0.072
+    },
+    {
+     "main": "Shaking water off",
+     "p": 0.037
+    },
+    {
+     "main": "Ketchup bottle smack",
+     "p": 0.033
+    },
+    {
+     "main": "Hammer head tightening",
+     "p": 0.029
+    },
+    {
+     "main": "Shopping cart hard to start",
+     "p": 0.026
+    },
+    {
+     "main": "Spilled coffee when braking",
+     "p": 0.023
+    },
+    {
+     "main": "Sliding in a turning car",
+     "p": 0.021
+    },
+    {
+     "main": "Running past the finish line",
+     "p": 0.018
+    },
+    {
+     "main": "Rug shake",
+     "p": 0.0018
+    },
+    {
+     "main": "Magician pulling a tablecloth",
+     "p": 0.0016
+    },
+    {
+     "main": "Stack of coins trick",
+     "p": 0.0014
+    },
+    {
+     "main": "Loose cargo in a truck",
+     "p": 0.0012
+    },
+    {
+     "main": "Spinning egg test",
+     "p": 0.0011
+    },
+    {
+     "main": "Hard-boiled egg vs raw egg",
+     "p": 0.00092
+    },
+    {
+     "main": "Dust leaving a beaten carpet",
+     "p": 0.0008
+    },
+    {
+     "main": "Brake check on a bike",
+     "p": 0.00069
+    },
+    {
+     "main": "Seat pushing you on takeoff",
+     "p": 0.0006
+    },
+    {
+     "main": "Airplane passengers on landing",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Gravity",
+    "Magnetism"
+   ]
+  },
+  {
+   "id": "physics-1:classic-physics-problem-setup",
+   "prompt": "Name a classic physics problem setup.",
+   "topic": "Forces",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Inclined plane",
+     "p": 0.15
+    },
+    {
+     "main": "Projectile off a cliff",
+     "p": 0.13
+    },
+    {
+     "main": "Pendulum",
+     "p": 0.11
+    },
+    {
+     "main": "Mass on a spring",
+     "p": 0.094
+    },
+    {
+     "main": "Atwood machine",
+     "p": 0.081
+    },
+    {
+     "main": "Elevator",
+     "p": 0.07
+    },
+    {
+     "main": "Block on a table with a hanging mass",
+     "p": 0.036
+    },
+    {
+     "main": "Cart collision",
+     "p": 0.032
+    },
+    {
+     "main": "Banked curve",
+     "p": 0.028
+    },
+    {
+     "main": "Car going over a hill",
+     "p": 0.025
+    },
+    {
+     "main": "Ladder against a wall",
+     "p": 0.022
+    },
+    {
+     "main": "Seesaw",
+     "p": 0.02
+    },
+    {
+     "main": "Rolling down a ramp",
+     "p": 0.018
+    },
+    {
+     "main": "Satellite orbit",
+     "p": 0.016
+    },
+    {
+     "main": "Loop-the-loop",
+     "p": 0.014
+    },
+    {
+     "main": "Conical pendulum",
+     "p": 0.0018
+    },
+    {
+     "main": "Ballistic pendulum",
+     "p": 0.0015
+    },
+    {
+     "main": "Tug of war",
+     "p": 0.0013
+    },
+    {
+     "main": "Monkey and hunter",
+     "p": 0.0012
+    },
+    {
+     "main": "Block on a rotating turntable",
+     "p": 0.001
+    },
+    {
+     "main": "Rotor ride",
+     "p": 0.00088
+    },
+    {
+     "main": "Car on a flat curve",
+     "p": 0.00077
+    },
+    {
+     "main": "Two blocks touching",
+     "p": 0.00067
+    },
+    {
+     "main": "Pulley with a massive wheel",
+     "p": 0.00058
+    },
+    {
+     "main": "Bullet through a block",
+     "p": 0.00051
+    },
+    {
+     "main": "Skier on a slope",
+     "p": 0.00044
+    },
+    {
+     "main": "Vertical circle on a string",
+     "p": 0.00038
+    }
+   ],
+   "decoys": [
+    "Punnett square",
+    "Titration"
+   ]
+  },
+  {
+   "id": "physics-1:sport-where-spin-curves-the-ball",
+   "prompt": "Name a sport where spin curves the ball.",
+   "topic": "Forces",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Soccer",
+     "p": 0.16
+    },
+    {
+     "main": "Baseball",
+     "p": 0.13
+    },
+    {
+     "main": "Tennis",
+     "p": 0.12
+    },
+    {
+     "main": "Golf",
+     "p": 0.1
+    },
+    {
+     "main": "Table tennis",
+     "aliases": [
+      "ping pong"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Cricket",
+     "p": 0.074
+    },
+    {
+     "main": "Volleyball",
+     "p": 0.038
+    },
+    {
+     "main": "Bowling",
+     "p": 0.033
+    },
+    {
+     "main": "Basketball",
+     "p": 0.03
+    },
+    {
+     "main": "Racquetball",
+     "p": 0.027
+    },
+    {
+     "main": "Badminton",
+     "p": 0.024
+    },
+    {
+     "main": "Football",
+     "p": 0.021
+    },
+    {
+     "main": "Squash",
+     "p": 0.0019
+    },
+    {
+     "main": "Billiards",
+     "aliases": [
+      "pool"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Frisbee",
+     "p": 0.0014
+    },
+    {
+     "main": "Jai alai",
+     "p": 0.0012
+    },
+    {
+     "main": "Handball",
+     "p": 0.0011
+    },
+    {
+     "main": "Lacrosse",
+     "p": 0.00094
+    },
+    {
+     "main": "Pickleball",
+     "p": 0.00082
+    },
+    {
+     "main": "Curling",
+     "p": 0.00071
+    },
+    {
+     "main": "Field hockey",
+     "p": 0.00062
+    },
+    {
+     "main": "Wiffle ball",
+     "p": 0.00054
+    },
+    {
+     "main": "Bocce",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Swimming",
+    "Track",
+    "Wrestling"
+   ]
+  },
+  {
+   "id": "physics-1:renewable-source-of-energy",
+   "prompt": "Name a renewable source of energy.",
+   "topic": "Energy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Solar",
+     "p": 0.15
+    },
+    {
+     "main": "Wind",
+     "p": 0.13
+    },
+    {
+     "main": "Hydroelectric",
+     "aliases": [
+      "hydropower"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Geothermal",
+     "p": 0.098
+    },
+    {
+     "main": "Biomass",
+     "p": 0.084
+    },
+    {
+     "main": "Tidal",
+     "p": 0.072
+    },
+    {
+     "main": "Wave power",
+     "p": 0.037
+    },
+    {
+     "main": "Biofuel",
+     "p": 0.033
+    },
+    {
+     "main": "Ethanol",
+     "p": 0.029
+    },
+    {
+     "main": "Biodiesel",
+     "p": 0.026
+    },
+    {
+     "main": "Wood",
+     "p": 0.023
+    },
+    {
+     "main": "Hydrogen",
+     "p": 0.021
+    },
+    {
+     "main": "Biogas",
+     "p": 0.018
+    },
+    {
+     "main": "Ocean thermal energy",
+     "p": 0.0018
+    },
+    {
+     "main": "Osmotic power",
+     "p": 0.0016
+    },
+    {
+     "main": "Landfill gas",
+     "p": 0.0014
+    },
+    {
+     "main": "Algae fuel",
+     "p": 0.0012
+    },
+    {
+     "main": "Run-of-river hydro",
+     "p": 0.0011
+    },
+    {
+     "main": "Concentrated solar power",
+     "p": 0.00092
+    },
+    {
+     "main": "Offshore wind",
+     "p": 0.0008
+    },
+    {
+     "main": "Solar thermal",
+     "p": 0.00069
+    },
+    {
+     "main": "Pumped hydro",
+     "p": 0.0006
+    },
+    {
+     "main": "Animal power",
+     "p": 0.00053
+    },
+    {
+     "main": "Kinetic flooring",
+     "p": 0.00046
+    },
+    {
+     "main": "Space-based solar power",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Coal",
+    "Oil",
+    "Natural gas",
+    "Uranium"
+   ]
+  },
+  {
+   "id": "physics-1:nonrenewable-source-of-energy",
+   "prompt": "Name a nonrenewable source of energy.",
+   "topic": "Energy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Coal",
+     "p": 0.15
+    },
+    {
+     "main": "Oil",
+     "aliases": [
+      "petroleum"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Natural gas",
+     "p": 0.11
+    },
+    {
+     "main": "Nuclear",
+     "aliases": [
+      "uranium"
+     ],
+     "p": 0.098
+    },
+    {
+     "main": "Gasoline",
+     "p": 0.084
+    },
+    {
+     "main": "Propane",
+     "p": 0.072
+    },
+    {
+     "main": "Diesel",
+     "p": 0.037
+    },
+    {
+     "main": "Kerosene",
+     "p": 0.033
+    },
+    {
+     "main": "Oil shale",
+     "p": 0.029
+    },
+    {
+     "main": "Tar sands",
+     "aliases": [
+      "oil sands"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Peat",
+     "p": 0.023
+    },
+    {
+     "main": "Fracked gas",
+     "p": 0.021
+    },
+    {
+     "main": "Jet fuel",
+     "p": 0.018
+    },
+    {
+     "main": "Heating oil",
+     "p": 0.0018
+    },
+    {
+     "main": "Liquefied natural gas",
+     "aliases": [
+      "LNG"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Bituminous coal",
+     "p": 0.0014
+    },
+    {
+     "main": "Anthracite",
+     "p": 0.0012
+    },
+    {
+     "main": "Lignite",
+     "p": 0.0011
+    },
+    {
+     "main": "Methane hydrates",
+     "p": 0.00092
+    },
+    {
+     "main": "Plutonium",
+     "p": 0.0008
+    },
+    {
+     "main": "Thorium",
+     "p": 0.00069
+    },
+    {
+     "main": "Coal bed methane",
+     "p": 0.0006
+    },
+    {
+     "main": "Butane",
+     "p": 0.00053
+    },
+    {
+     "main": "Bunker fuel",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Solar",
+    "Wind",
+    "Geothermal"
+   ]
+  },
+  {
+   "id": "physics-1:object-that-has-gravitational-potential-energy",
+   "prompt": "Name an object that has gravitational potential energy.",
+   "topic": "Energy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Roller coaster at the top",
+     "p": 0.15
+    },
+    {
+     "main": "Book on a shelf",
+     "p": 0.13
+    },
+    {
+     "main": "Water behind a dam",
+     "p": 0.11
+    },
+    {
+     "main": "Diver on a board",
+     "p": 0.098
+    },
+    {
+     "main": "Apple in a tree",
+     "p": 0.084
+    },
+    {
+     "main": "Rock on a cliff",
+     "p": 0.072
+    },
+    {
+     "main": "Skier at the top of a hill",
+     "p": 0.037
+    },
+    {
+     "main": "Raised hammer",
+     "p": 0.033
+    },
+    {
+     "main": "Pendulum at its high point",
+     "p": 0.029
+    },
+    {
+     "main": "Ski jumper",
+     "p": 0.026
+    },
+    {
+     "main": "Waterfall",
+     "p": 0.023
+    },
+    {
+     "main": "Elevator on a high floor",
+     "p": 0.021
+    },
+    {
+     "main": "Pole vaulter",
+     "p": 0.018
+    },
+    {
+     "main": "Pile driver",
+     "p": 0.0018
+    },
+    {
+     "main": "Counterweight",
+     "p": 0.0016
+    },
+    {
+     "main": "Trebuchet weight",
+     "p": 0.0014
+    },
+    {
+     "main": "Grandfather clock weights",
+     "p": 0.0012
+    },
+    {
+     "main": "Snow on a mountain",
+     "p": 0.0011
+    },
+    {
+     "main": "Plane in flight",
+     "p": 0.00092
+    },
+    {
+     "main": "Climber on a wall",
+     "p": 0.0008
+    },
+    {
+     "main": "Basketball at the top of its arc",
+     "p": 0.00069
+    },
+    {
+     "main": "Bungee jumper on the platform",
+     "p": 0.0006
+    },
+    {
+     "main": "Kite",
+     "p": 0.00053
+    },
+    {
+     "main": "Drop tower seat",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Ball rolling on a flat floor",
+    "Spring"
+   ]
+  },
+  {
+   "id": "physics-1:way-to-store-energy",
+   "prompt": "Name a way to store energy.",
+   "topic": "Energy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Battery",
+     "p": 0.15
+    },
+    {
+     "main": "Spring",
+     "p": 0.13
+    },
+    {
+     "main": "Fuel",
+     "p": 0.11
+    },
+    {
+     "main": "Food",
+     "p": 0.098
+    },
+    {
+     "main": "Pumped hydro",
+     "p": 0.084
+    },
+    {
+     "main": "Capacitor",
+     "p": 0.072
+    },
+    {
+     "main": "Flywheel",
+     "p": 0.037
+    },
+    {
+     "main": "Compressed air",
+     "p": 0.033
+    },
+    {
+     "main": "Gasoline tank",
+     "p": 0.029
+    },
+    {
+     "main": "Hydrogen tank",
+     "p": 0.026
+    },
+    {
+     "main": "Rubber band",
+     "p": 0.023
+    },
+    {
+     "main": "Thermal storage",
+     "p": 0.021
+    },
+    {
+     "main": "Raised weight",
+     "p": 0.018
+    },
+    {
+     "main": "Molten salt",
+     "p": 0.0018
+    },
+    {
+     "main": "Supercapacitor",
+     "p": 0.0016
+    },
+    {
+     "main": "Ice storage",
+     "p": 0.0014
+    },
+    {
+     "main": "Gravity battery",
+     "p": 0.0012
+    },
+    {
+     "main": "Superconducting magnet",
+     "p": 0.0011
+    },
+    {
+     "main": "Fat in the body",
+     "p": 0.00092
+    },
+    {
+     "main": "Glycogen",
+     "p": 0.0008
+    },
+    {
+     "main": "Elastic band in a toy",
+     "p": 0.00069
+    },
+    {
+     "main": "Wound spring in a watch",
+     "p": 0.0006
+    },
+    {
+     "main": "Lithium-ion battery",
+     "p": 0.00053
+    },
+    {
+     "main": "Flow battery",
+     "p": 0.00046
+    },
+    {
+     "main": "Biomass pile",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Wire",
+    "Switch",
+    "Resistor"
+   ]
+  },
+  {
+   "id": "physics-1:way-to-produce-electricity",
+   "prompt": "Name a way to produce electricity.",
+   "topic": "Energy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Generator",
+     "p": 0.15
+    },
+    {
+     "main": "Solar panel",
+     "aliases": [
+      "solar cell"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Battery",
+     "p": 0.11
+    },
+    {
+     "main": "Wind turbine",
+     "p": 0.094
+    },
+    {
+     "main": "Hydroelectric dam",
+     "p": 0.081
+    },
+    {
+     "main": "Nuclear power plant",
+     "p": 0.07
+    },
+    {
+     "main": "Coal power plant",
+     "p": 0.036
+    },
+    {
+     "main": "Fuel cell",
+     "p": 0.032
+    },
+    {
+     "main": "Thermocouple",
+     "p": 0.028
+    },
+    {
+     "main": "Piezoelectric crystal",
+     "p": 0.025
+    },
+    {
+     "main": "Hand-crank flashlight",
+     "p": 0.022
+    },
+    {
+     "main": "Dynamo",
+     "p": 0.02
+    },
+    {
+     "main": "Geothermal plant",
+     "p": 0.018
+    },
+    {
+     "main": "Alternator",
+     "p": 0.016
+    },
+    {
+     "main": "Static electricity",
+     "p": 0.014
+    },
+    {
+     "main": "Regenerative braking",
+     "p": 0.0018
+    },
+    {
+     "main": "Tidal turbine",
+     "p": 0.0015
+    },
+    {
+     "main": "Thermoelectric generator",
+     "p": 0.0013
+    },
+    {
+     "main": "Radioisotope thermoelectric generator",
+     "aliases": [
+      "RTG"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Shake flashlight",
+     "p": 0.001
+    },
+    {
+     "main": "Electric eel",
+     "p": 0.00088
+    },
+    {
+     "main": "Microbial fuel cell",
+     "p": 0.00077
+    },
+    {
+     "main": "Magnetohydrodynamic generator",
+     "p": 0.00067
+    },
+    {
+     "main": "Triboelectric generator",
+     "p": 0.00058
+    },
+    {
+     "main": "Lemon battery",
+     "p": 0.00051
+    },
+    {
+     "main": "Bike dynamo",
+     "p": 0.00044
+    },
+    {
+     "main": "Van de Graaff generator",
+     "p": 0.00038
+    }
+   ],
+   "decoys": [
+    "Resistor",
+    "Light bulb",
+    "Fuse"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-with-a-lot-of-kinetic",
+   "prompt": "Name something with a lot of kinetic energy.",
+   "topic": "Energy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Speeding train",
+     "p": 0.15
+    },
+    {
+     "main": "Bullet",
+     "p": 0.13
+    },
+    {
+     "main": "Meteor",
+     "p": 0.11
+    },
+    {
+     "main": "Race car",
+     "p": 0.096
+    },
+    {
+     "main": "Hurricane",
+     "p": 0.082
+    },
+    {
+     "main": "Airplane",
+     "p": 0.071
+    },
+    {
+     "main": "Asteroid",
+     "p": 0.036
+    },
+    {
+     "main": "Moving truck",
+     "p": 0.032
+    },
+    {
+     "main": "Rocket",
+     "p": 0.029
+    },
+    {
+     "main": "Tornado",
+     "p": 0.025
+    },
+    {
+     "main": "Avalanche",
+     "p": 0.023
+    },
+    {
+     "main": "Tsunami",
+     "p": 0.02
+    },
+    {
+     "main": "Wrecking ball",
+     "p": 0.018
+    },
+    {
+     "main": "Flowing river",
+     "p": 0.016
+    },
+    {
+     "main": "Cosmic ray particle",
+     "p": 0.0018
+    },
+    {
+     "main": "Particle in the Large Hadron Collider",
+     "p": 0.0016
+    },
+    {
+     "main": "Space station",
+     "p": 0.0014
+    },
+    {
+     "main": "Earth orbiting the Sun",
+     "p": 0.0012
+    },
+    {
+     "main": "Spinning flywheel",
+     "p": 0.001
+    },
+    {
+     "main": "Cannonball",
+     "p": 0.0009
+    },
+    {
+     "main": "Thrown baseball",
+     "p": 0.00078
+    },
+    {
+     "main": "Charging rhino",
+     "p": 0.00068
+    },
+    {
+     "main": "Wind gusts",
+     "p": 0.00059
+    },
+    {
+     "main": "Falling skydiver",
+     "p": 0.00052
+    },
+    {
+     "main": "Lava flow",
+     "p": 0.00045
+    },
+    {
+     "main": "Comet",
+     "p": 0.00039
+    }
+   ],
+   "decoys": [
+    "Parked car",
+    "Book on a shelf"
+   ]
+  },
+  {
+   "id": "physics-1:example-of-energy-wasted-as-heat",
+   "prompt": "Name an example of energy wasted as heat.",
+   "topic": "Energy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Car engine",
+     "p": 0.15
+    },
+    {
+     "main": "Light bulb",
+     "p": 0.13
+    },
+    {
+     "main": "Laptop",
+     "p": 0.11
+    },
+    {
+     "main": "Brakes",
+     "p": 0.098
+    },
+    {
+     "main": "Phone charger",
+     "p": 0.084
+    },
+    {
+     "main": "Friction",
+     "p": 0.072
+    },
+    {
+     "main": "Power lines",
+     "p": 0.037
+    },
+    {
+     "main": "Refrigerator back",
+     "p": 0.033
+    },
+    {
+     "main": "TV",
+     "p": 0.029
+    },
+    {
+     "main": "Electric motor",
+     "p": 0.026
+    },
+    {
+     "main": "Computer fan exhaust",
+     "p": 0.023
+    },
+    {
+     "main": "Toaster outside",
+     "p": 0.021
+    },
+    {
+     "main": "Power plant cooling towers",
+     "p": 0.018
+    },
+    {
+     "main": "Transformer hum",
+     "p": 0.0018
+    },
+    {
+     "main": "Tires on the road",
+     "p": 0.0016
+    },
+    {
+     "main": "Incandescent filament",
+     "p": 0.0014
+    },
+    {
+     "main": "Body heat while exercising",
+     "p": 0.0012
+    },
+    {
+     "main": "Hair dryer motor",
+     "p": 0.0011
+    },
+    {
+     "main": "Bicycle chain",
+     "p": 0.00092
+    },
+    {
+     "main": "Speaker coil",
+     "p": 0.0008
+    },
+    {
+     "main": "Battery while charging",
+     "p": 0.00069
+    },
+    {
+     "main": "Data centers",
+     "p": 0.0006
+    },
+    {
+     "main": "Exhaust pipe",
+     "p": 0.00053
+    },
+    {
+     "main": "Wind turbine gearbox",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Solar panel",
+    "Insulation"
+   ]
+  },
+  {
+   "id": "physics-1:type-of-engine",
+   "prompt": "Name a type of engine.",
+   "topic": "Energy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Gasoline engine",
+     "p": 0.15
+    },
+    {
+     "main": "Diesel engine",
+     "p": 0.13
+    },
+    {
+     "main": "Jet engine",
+     "p": 0.11
+    },
+    {
+     "main": "Rocket engine",
+     "p": 0.096
+    },
+    {
+     "main": "Steam engine",
+     "p": 0.082
+    },
+    {
+     "main": "Electric motor",
+     "p": 0.071
+    },
+    {
+     "main": "Turbine",
+     "p": 0.036
+    },
+    {
+     "main": "Two-stroke engine",
+     "p": 0.032
+    },
+    {
+     "main": "Four-stroke engine",
+     "p": 0.029
+    },
+    {
+     "main": "Rotary engine",
+     "p": 0.025
+    },
+    {
+     "main": "Hybrid engine",
+     "p": 0.023
+    },
+    {
+     "main": "V8",
+     "p": 0.02
+    },
+    {
+     "main": "Turboprop",
+     "p": 0.018
+    },
+    {
+     "main": "Outboard motor",
+     "p": 0.016
+    },
+    {
+     "main": "Stirling engine",
+     "p": 0.0018
+    },
+    {
+     "main": "Wankel engine",
+     "p": 0.0016
+    },
+    {
+     "main": "Ramjet",
+     "p": 0.0014
+    },
+    {
+     "main": "Scramjet",
+     "p": 0.0012
+    },
+    {
+     "main": "Ion thruster",
+     "p": 0.001
+    },
+    {
+     "main": "Turbofan",
+     "p": 0.0009
+    },
+    {
+     "main": "Turbojet",
+     "p": 0.00078
+    },
+    {
+     "main": "Hydrogen engine",
+     "p": 0.00068
+    },
+    {
+     "main": "Radial engine",
+     "p": 0.00059
+    },
+    {
+     "main": "Newcomen engine",
+     "p": 0.00052
+    },
+    {
+     "main": "Pulse jet",
+     "p": 0.00045
+    },
+    {
+     "main": "Hall thruster",
+     "p": 0.00039
+    },
+    {
+     "main": "Boxer engine",
+     "p": 0.00034
+    },
+    {
+     "main": "Atkinson cycle engine",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Battery",
+    "Generator",
+    "Transformer"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-that-spins-or-rotates",
+   "prompt": "Name something that spins or rotates.",
+   "topic": "Rotation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Wheel",
+     "p": 0.15
+    },
+    {
+     "main": "Earth",
+     "p": 0.13
+    },
+    {
+     "main": "Fan",
+     "p": 0.11
+    },
+    {
+     "main": "Spinning top",
+     "p": 0.094
+    },
+    {
+     "main": "Ferris wheel",
+     "p": 0.081
+    },
+    {
+     "main": "Merry-go-round",
+     "p": 0.07
+    },
+    {
+     "main": "Figure skater",
+     "p": 0.035
+    },
+    {
+     "main": "Ceiling fan",
+     "p": 0.032
+    },
+    {
+     "main": "Washing machine drum",
+     "p": 0.028
+    },
+    {
+     "main": "Propeller",
+     "p": 0.025
+    },
+    {
+     "main": "Helicopter rotor",
+     "p": 0.022
+    },
+    {
+     "main": "Wind turbine",
+     "p": 0.02
+    },
+    {
+     "main": "Fidget spinner",
+     "p": 0.018
+    },
+    {
+     "main": "Record player",
+     "p": 0.016
+    },
+    {
+     "main": "Drill",
+     "p": 0.014
+    },
+    {
+     "main": "Gyroscope",
+     "p": 0.0018
+    },
+    {
+     "main": "Hard drive platter",
+     "p": 0.0015
+    },
+    {
+     "main": "Centrifuge",
+     "p": 0.0013
+    },
+    {
+     "main": "Pulsar",
+     "p": 0.0012
+    },
+    {
+     "main": "Tornado",
+     "p": 0.001
+    },
+    {
+     "main": "Hurricane",
+     "p": 0.00088
+    },
+    {
+     "main": "Galaxy",
+     "p": 0.00077
+    },
+    {
+     "main": "Ballerina",
+     "p": 0.00067
+    },
+    {
+     "main": "Lazy Susan",
+     "p": 0.00058
+    },
+    {
+     "main": "Pottery wheel",
+     "p": 0.00051
+    },
+    {
+     "main": "Turbine",
+     "p": 0.00044
+    },
+    {
+     "main": "Salad spinner",
+     "p": 0.00038
+    },
+    {
+     "main": "Clock hands",
+     "p": 0.00033
+    },
+    {
+     "main": "Bicycle pedals",
+     "p": 0.00029
+    },
+    {
+     "main": "Football in a spiral",
+     "p": 0.00025
+    }
+   ],
+   "decoys": [
+    "Pendulum",
+    "Elevator"
+   ]
+  },
+  {
+   "id": "physics-1:sport-or-skill-where-athletes-control-their",
+   "prompt": "Name a sport or skill where athletes control their spin by changing body shape.",
+   "topic": "Rotation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Figure skating",
+     "p": 0.17
+    },
+    {
+     "main": "Diving",
+     "p": 0.14
+    },
+    {
+     "main": "Gymnastics",
+     "p": 0.12
+    },
+    {
+     "main": "Ballet",
+     "p": 0.11
+    },
+    {
+     "main": "Trampoline",
+     "p": 0.092
+    },
+    {
+     "main": "Skateboarding",
+     "p": 0.04
+    },
+    {
+     "main": "Snowboarding",
+     "p": 0.036
+    },
+    {
+     "main": "Freestyle skiing",
+     "p": 0.032
+    },
+    {
+     "main": "Platform diving",
+     "p": 0.028
+    },
+    {
+     "main": "Cheerleading",
+     "p": 0.025
+    },
+    {
+     "main": "Breakdancing",
+     "p": 0.022
+    },
+    {
+     "main": "Parkour",
+     "p": 0.02
+    },
+    {
+     "main": "Aerial skiing",
+     "p": 0.002
+    },
+    {
+     "main": "Pole vault",
+     "p": 0.0017
+    },
+    {
+     "main": "Cliff diving",
+     "p": 0.0015
+    },
+    {
+     "main": "BMX",
+     "p": 0.0013
+    },
+    {
+     "main": "High jump",
+     "p": 0.0012
+    },
+    {
+     "main": "Ski jumping",
+     "p": 0.001
+    },
+    {
+     "main": "Skydiving",
+     "p": 0.00087
+    },
+    {
+     "main": "Cats landing on their feet",
+     "p": 0.00076
+    },
+    {
+     "main": "Martial arts kicks",
+     "p": 0.00066
+    },
+    {
+     "main": "Discus throw",
+     "p": 0.00057
+    },
+    {
+     "main": "Hammer throw",
+     "p": 0.0005
+    },
+    {
+     "main": "Dance pirouette",
+     "p": 0.00043
+    },
+    {
+     "main": "Synchronized swimming",
+     "p": 0.00038
+    }
+   ],
+   "decoys": [
+    "Sprinting",
+    "Weightlifting",
+    "Archery"
+   ]
+  },
+  {
+   "id": "physics-1:device-that-uses-gears",
+   "prompt": "Name a device that uses gears.",
+   "topic": "Rotation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Bicycle",
+     "p": 0.15
+    },
+    {
+     "main": "Clock",
+     "p": 0.13
+    },
+    {
+     "main": "Car transmission",
+     "p": 0.11
+    },
+    {
+     "main": "Watch",
+     "p": 0.096
+    },
+    {
+     "main": "Can opener",
+     "p": 0.082
+    },
+    {
+     "main": "Hand drill",
+     "p": 0.071
+    },
+    {
+     "main": "Egg beater",
+     "p": 0.036
+    },
+    {
+     "main": "Wind turbine",
+     "p": 0.032
+    },
+    {
+     "main": "Windmill",
+     "p": 0.029
+    },
+    {
+     "main": "Pencil sharpener",
+     "p": 0.025
+    },
+    {
+     "main": "Fishing reel",
+     "p": 0.023
+    },
+    {
+     "main": "Washing machine",
+     "p": 0.02
+    },
+    {
+     "main": "Blender",
+     "p": 0.018
+    },
+    {
+     "main": "Kitchen mixer",
+     "p": 0.016
+    },
+    {
+     "main": "Differential",
+     "p": 0.0018
+    },
+    {
+     "main": "Gearbox",
+     "p": 0.0016
+    },
+    {
+     "main": "Music box",
+     "p": 0.0014
+    },
+    {
+     "main": "Odometer",
+     "p": 0.0012
+    },
+    {
+     "main": "Winch",
+     "p": 0.001
+    },
+    {
+     "main": "Antikythera mechanism",
+     "p": 0.0009
+    },
+    {
+     "main": "Wind-up toy",
+     "p": 0.00078
+    },
+    {
+     "main": "Orrery",
+     "p": 0.00068
+    },
+    {
+     "main": "Rack and pinion steering",
+     "p": 0.00059
+    },
+    {
+     "main": "Garage door opener",
+     "p": 0.00052
+    },
+    {
+     "main": "Elevator machinery",
+     "p": 0.00045
+    },
+    {
+     "main": "Printing press",
+     "p": 0.00039
+    },
+    {
+     "main": "Lathe",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "Lever",
+    "Pulley",
+    "Wedge"
+   ]
+  },
+  {
+   "id": "physics-1:device-that-uses-pulleys",
+   "prompt": "Name a device that uses pulleys.",
+   "topic": "Rotation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Flagpole",
+     "p": 0.15
+    },
+    {
+     "main": "Crane",
+     "p": 0.13
+    },
+    {
+     "main": "Elevator",
+     "p": 0.11
+    },
+    {
+     "main": "Window blinds",
+     "p": 0.098
+    },
+    {
+     "main": "Clothesline",
+     "p": 0.084
+    },
+    {
+     "main": "Well bucket",
+     "p": 0.072
+    },
+    {
+     "main": "Gym weight machine",
+     "p": 0.037
+    },
+    {
+     "main": "Block and tackle",
+     "p": 0.033
+    },
+    {
+     "main": "Sailboat rigging",
+     "p": 0.029
+    },
+    {
+     "main": "Tow truck",
+     "p": 0.026
+    },
+    {
+     "main": "Garage door",
+     "p": 0.023
+    },
+    {
+     "main": "Curtain rods",
+     "p": 0.021
+    },
+    {
+     "main": "Bike gears",
+     "p": 0.018
+    },
+    {
+     "main": "Theater fly system",
+     "p": 0.0018
+    },
+    {
+     "main": "Car engine belt",
+     "p": 0.0016
+    },
+    {
+     "main": "Rock climbing belay",
+     "p": 0.0014
+    },
+    {
+     "main": "Ski lift",
+     "p": 0.0012
+    },
+    {
+     "main": "Bucket elevator",
+     "p": 0.0011
+    },
+    {
+     "main": "Zip line trolley",
+     "p": 0.00092
+    },
+    {
+     "main": "Cable car",
+     "p": 0.0008
+    },
+    {
+     "main": "Hoist",
+     "p": 0.00069
+    },
+    {
+     "main": "Treadmill belt",
+     "p": 0.0006
+    },
+    {
+     "main": "Drawbridge",
+     "p": 0.00053
+    },
+    {
+     "main": "Crossbow cocking aid",
+     "p": 0.00046
+    },
+    {
+     "main": "Conveyor belt",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Screw",
+    "Wedge",
+    "Inclined plane"
+   ]
+  },
+  {
+   "id": "physics-1:musical-instrument-with-vibrating-strings",
+   "prompt": "Name a musical instrument with vibrating strings.",
+   "topic": "Waves and Sound",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Guitar",
+     "p": 0.15
+    },
+    {
+     "main": "Violin",
+     "p": 0.13
+    },
+    {
+     "main": "Piano",
+     "p": 0.11
+    },
+    {
+     "main": "Harp",
+     "p": 0.097
+    },
+    {
+     "main": "Cello",
+     "p": 0.084
+    },
+    {
+     "main": "Bass guitar",
+     "p": 0.072
+    },
+    {
+     "main": "Ukulele",
+     "p": 0.037
+    },
+    {
+     "main": "Banjo",
+     "p": 0.033
+    },
+    {
+     "main": "Viola",
+     "p": 0.029
+    },
+    {
+     "main": "Mandolin",
+     "p": 0.026
+    },
+    {
+     "main": "Double bass",
+     "p": 0.023
+    },
+    {
+     "main": "Sitar",
+     "p": 0.021
+    },
+    {
+     "main": "Harpsichord",
+     "p": 0.018
+    },
+    {
+     "main": "Lute",
+     "p": 0.0018
+    },
+    {
+     "main": "Zither",
+     "p": 0.0016
+    },
+    {
+     "main": "Dulcimer",
+     "p": 0.0014
+    },
+    {
+     "main": "Lyre",
+     "p": 0.0012
+    },
+    {
+     "main": "Koto",
+     "p": 0.0011
+    },
+    {
+     "main": "Balalaika",
+     "p": 0.00092
+    },
+    {
+     "main": "Erhu",
+     "p": 0.0008
+    },
+    {
+     "main": "Oud",
+     "p": 0.00069
+    },
+    {
+     "main": "Pipa",
+     "p": 0.0006
+    },
+    {
+     "main": "Shamisen",
+     "p": 0.00052
+    },
+    {
+     "main": "Bouzouki",
+     "p": 0.00046
+    },
+    {
+     "main": "Charango",
+     "p": 0.0004
+    },
+    {
+     "main": "Clavichord",
+     "p": 0.00035
+    },
+    {
+     "main": "Hurdy-gurdy",
+     "p": 0.0003
+    },
+    {
+     "main": "Autoharp",
+     "p": 0.00026
+    }
+   ],
+   "decoys": [
+    "Flute",
+    "Drum",
+    "Trumpet"
+   ]
+  },
+  {
+   "id": "physics-1:wind-or-brass-instrument-a-vibrating-air",
+   "prompt": "Name a wind or brass instrument (a vibrating air column).",
+   "topic": "Waves and Sound",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Flute",
+     "p": 0.15
+    },
+    {
+     "main": "Trumpet",
+     "p": 0.13
+    },
+    {
+     "main": "Clarinet",
+     "p": 0.11
+    },
+    {
+     "main": "Saxophone",
+     "p": 0.094
+    },
+    {
+     "main": "Trombone",
+     "p": 0.081
+    },
+    {
+     "main": "Tuba",
+     "p": 0.07
+    },
+    {
+     "main": "Oboe",
+     "p": 0.035
+    },
+    {
+     "main": "French horn",
+     "p": 0.032
+    },
+    {
+     "main": "Bassoon",
+     "p": 0.028
+    },
+    {
+     "main": "Recorder",
+     "p": 0.025
+    },
+    {
+     "main": "Piccolo",
+     "p": 0.022
+    },
+    {
+     "main": "Harmonica",
+     "p": 0.02
+    },
+    {
+     "main": "Bagpipes",
+     "p": 0.018
+    },
+    {
+     "main": "Pan flute",
+     "p": 0.016
+    },
+    {
+     "main": "Organ",
+     "p": 0.014
+    },
+    {
+     "main": "Didgeridoo",
+     "p": 0.0018
+    },
+    {
+     "main": "Ocarina",
+     "p": 0.0015
+    },
+    {
+     "main": "Euphonium",
+     "p": 0.0013
+    },
+    {
+     "main": "Cornet",
+     "p": 0.0012
+    },
+    {
+     "main": "Flugelhorn",
+     "p": 0.001
+    },
+    {
+     "main": "Sousaphone",
+     "p": 0.00088
+    },
+    {
+     "main": "English horn",
+     "p": 0.00077
+    },
+    {
+     "main": "Shakuhachi",
+     "p": 0.00067
+    },
+    {
+     "main": "Bugle",
+     "p": 0.00058
+    },
+    {
+     "main": "Kazoo",
+     "p": 0.00051
+    },
+    {
+     "main": "Melodica",
+     "p": 0.00044
+    },
+    {
+     "main": "Alphorn",
+     "p": 0.00038
+    },
+    {
+     "main": "Contrabassoon",
+     "p": 0.00033
+    },
+    {
+     "main": "Accordion",
+     "p": 0.00029
+    }
+   ],
+   "decoys": [
+    "Violin",
+    "Drum",
+    "Piano"
+   ]
+  },
+  {
+   "id": "physics-1:percussion-instrument",
+   "prompt": "Name a percussion instrument.",
+   "topic": "Waves and Sound",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Drum",
+     "p": 0.15
+    },
+    {
+     "main": "Cymbal",
+     "p": 0.13
+    },
+    {
+     "main": "Xylophone",
+     "p": 0.11
+    },
+    {
+     "main": "Tambourine",
+     "p": 0.094
+    },
+    {
+     "main": "Triangle",
+     "p": 0.081
+    },
+    {
+     "main": "Bells",
+     "p": 0.07
+    },
+    {
+     "main": "Snare drum",
+     "p": 0.035
+    },
+    {
+     "main": "Bass drum",
+     "p": 0.032
+    },
+    {
+     "main": "Timpani",
+     "p": 0.028
+    },
+    {
+     "main": "Marimba",
+     "p": 0.025
+    },
+    {
+     "main": "Bongos",
+     "p": 0.022
+    },
+    {
+     "main": "Congas",
+     "p": 0.02
+    },
+    {
+     "main": "Maracas",
+     "p": 0.018
+    },
+    {
+     "main": "Cowbell",
+     "p": 0.016
+    },
+    {
+     "main": "Gong",
+     "p": 0.014
+    },
+    {
+     "main": "Glockenspiel",
+     "p": 0.0018
+    },
+    {
+     "main": "Vibraphone",
+     "p": 0.0015
+    },
+    {
+     "main": "Castanets",
+     "p": 0.0013
+    },
+    {
+     "main": "Steel drum",
+     "p": 0.0012
+    },
+    {
+     "main": "Cajón",
+     "p": 0.001
+    },
+    {
+     "main": "Djembe",
+     "p": 0.00088
+    },
+    {
+     "main": "Tabla",
+     "p": 0.00077
+    },
+    {
+     "main": "Woodblock",
+     "p": 0.00067
+    },
+    {
+     "main": "Tubular bells",
+     "p": 0.00058
+    },
+    {
+     "main": "Celesta",
+     "p": 0.00051
+    },
+    {
+     "main": "Claves",
+     "p": 0.00044
+    },
+    {
+     "main": "Guiro",
+     "p": 0.00038
+    },
+    {
+     "main": "Tom-tom",
+     "p": 0.00033
+    },
+    {
+     "main": "Handpan",
+     "p": 0.00029
+    },
+    {
+     "main": "Wind chimes",
+     "p": 0.00025
+    }
+   ],
+   "decoys": [
+    "Violin",
+    "Flute",
+    "Trumpet"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-that-makes-a-very-loud",
+   "prompt": "Name something that makes a very loud sound.",
+   "topic": "Waves and Sound",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Jet engine",
+     "p": 0.15
+    },
+    {
+     "main": "Gunshot",
+     "p": 0.13
+    },
+    {
+     "main": "Thunder",
+     "p": 0.11
+    },
+    {
+     "main": "Rock concert",
+     "p": 0.096
+    },
+    {
+     "main": "Fireworks",
+     "p": 0.082
+    },
+    {
+     "main": "Siren",
+     "p": 0.071
+    },
+    {
+     "main": "Rocket launch",
+     "p": 0.036
+    },
+    {
+     "main": "Jackhammer",
+     "p": 0.032
+    },
+    {
+     "main": "Explosion",
+     "p": 0.029
+    },
+    {
+     "main": "Train horn",
+     "p": 0.025
+    },
+    {
+     "main": "Chainsaw",
+     "p": 0.023
+    },
+    {
+     "main": "Car horn",
+     "p": 0.02
+    },
+    {
+     "main": "Stadium crowd",
+     "p": 0.018
+    },
+    {
+     "main": "Motorcycle",
+     "p": 0.016
+    },
+    {
+     "main": "Krakatoa eruption",
+     "p": 0.0018
+    },
+    {
+     "main": "Blue whale call",
+     "p": 0.0016
+    },
+    {
+     "main": "Sperm whale click",
+     "p": 0.0014
+    },
+    {
+     "main": "Pistol shrimp",
+     "p": 0.0012
+    },
+    {
+     "main": "Howler monkey",
+     "p": 0.001
+    },
+    {
+     "main": "Sonic boom",
+     "p": 0.0009
+    },
+    {
+     "main": "Air raid siren",
+     "p": 0.00078
+    },
+    {
+     "main": "Vuvuzela",
+     "p": 0.00068
+    },
+    {
+     "main": "Lawn mower",
+     "p": 0.00059
+    },
+    {
+     "main": "Foghorn",
+     "p": 0.00052
+    },
+    {
+     "main": "Leaf blower",
+     "p": 0.00045
+    },
+    {
+     "main": "Pile driver",
+     "p": 0.00039
+    },
+    {
+     "main": "Fire alarm",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "Whisper",
+    "Rustling leaves"
+   ]
+  },
+  {
+   "id": "physics-1:use-of-ultrasound-sonar-or-echolocation-by",
+   "prompt": "Name a use of ultrasound, sonar or echolocation by people.",
+   "topic": "Waves and Sound",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Medical imaging",
+     "p": 0.15
+    },
+    {
+     "main": "Sonar on submarines",
+     "p": 0.13
+    },
+    {
+     "main": "Pregnancy ultrasound",
+     "p": 0.11
+    },
+    {
+     "main": "Fish finder",
+     "p": 0.097
+    },
+    {
+     "main": "Parking sensors",
+     "p": 0.084
+    },
+    {
+     "main": "Depth sounder",
+     "p": 0.072
+    },
+    {
+     "main": "Ultrasonic cleaner",
+     "p": 0.037
+    },
+    {
+     "main": "Kidney stone breaking",
+     "p": 0.033
+    },
+    {
+     "main": "Measuring distance",
+     "p": 0.029
+    },
+    {
+     "main": "Pest repeller",
+     "p": 0.026
+    },
+    {
+     "main": "Echocardiogram",
+     "p": 0.023
+    },
+    {
+     "main": "Ocean floor mapping",
+     "p": 0.021
+    },
+    {
+     "main": "Dog whistle",
+     "p": 0.018
+    },
+    {
+     "main": "Ultrasonic welding",
+     "p": 0.0018
+    },
+    {
+     "main": "Flaw detection in metal",
+     "p": 0.0016
+    },
+    {
+     "main": "Humidifier",
+     "p": 0.0014
+    },
+    {
+     "main": "Physical therapy",
+     "p": 0.0012
+    },
+    {
+     "main": "Blind cane sensors",
+     "p": 0.0011
+    },
+    {
+     "main": "Robot vacuums",
+     "p": 0.00092
+    },
+    {
+     "main": "Doppler blood flow",
+     "p": 0.0008
+    },
+    {
+     "main": "Dental scaler",
+     "p": 0.00069
+    },
+    {
+     "main": "Liposuction",
+     "p": 0.0006
+    },
+    {
+     "main": "Shipwreck searching",
+     "p": 0.00053
+    },
+    {
+     "main": "Iceberg detection",
+     "p": 0.00046
+    },
+    {
+     "main": "Self-driving car sensors",
+     "p": 0.0004
+    },
+    {
+     "main": "Echolocation clicks by blind people",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "X-ray",
+    "MRI",
+    "Radio"
+   ]
+  },
+  {
+   "id": "physics-1:animal-that-uses-echolocation-or-very-high",
+   "prompt": "Name an animal that uses echolocation or very high or low sounds.",
+   "topic": "Waves and Sound",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bat",
+     "p": 0.17
+    },
+    {
+     "main": "Dolphin",
+     "p": 0.14
+    },
+    {
+     "main": "Whale",
+     "p": 0.12
+    },
+    {
+     "main": "Elephant",
+     "p": 0.11
+    },
+    {
+     "main": "Dog",
+     "p": 0.092
+    },
+    {
+     "main": "Porpoise",
+     "p": 0.04
+    },
+    {
+     "main": "Orca",
+     "p": 0.036
+    },
+    {
+     "main": "Sperm whale",
+     "p": 0.032
+    },
+    {
+     "main": "Beluga",
+     "p": 0.028
+    },
+    {
+     "main": "Shrew",
+     "p": 0.025
+    },
+    {
+     "main": "Moth",
+     "p": 0.022
+    },
+    {
+     "main": "Blue whale",
+     "p": 0.02
+    },
+    {
+     "main": "Oilbird",
+     "p": 0.002
+    },
+    {
+     "main": "Swiftlet",
+     "p": 0.0017
+    },
+    {
+     "main": "Tenrec",
+     "p": 0.0015
+    },
+    {
+     "main": "Dormouse",
+     "p": 0.0013
+    },
+    {
+     "main": "Cat",
+     "p": 0.0012
+    },
+    {
+     "main": "Mouse",
+     "p": 0.001
+    },
+    {
+     "main": "Rat",
+     "p": 0.00087
+    },
+    {
+     "main": "Giraffe",
+     "p": 0.00076
+    },
+    {
+     "main": "Rhinoceros",
+     "p": 0.00066
+    },
+    {
+     "main": "Tiger",
+     "p": 0.00057
+    },
+    {
+     "main": "Hippopotamus",
+     "p": 0.0005
+    },
+    {
+     "main": "Alligator",
+     "p": 0.00043
+    },
+    {
+     "main": "Pigeon",
+     "p": 0.00038
+    },
+    {
+     "main": "Katydid",
+     "p": 0.00033
+    },
+    {
+     "main": "Narwhal",
+     "p": 0.00029
+    }
+   ],
+   "decoys": [
+    "Snake",
+    "Butterfly",
+    "Goldfish"
+   ]
+  },
+  {
+   "id": "physics-1:example-of-resonance",
+   "prompt": "Name an example of resonance.",
+   "topic": "Waves and Sound",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Tacoma Narrows Bridge",
+     "p": 0.15
+    },
+    {
+     "main": "Shattering a wine glass",
+     "p": 0.13
+    },
+    {
+     "main": "Pushing a swing",
+     "p": 0.11
+    },
+    {
+     "main": "Guitar body",
+     "p": 0.098
+    },
+    {
+     "main": "Microwave oven",
+     "p": 0.084
+    },
+    {
+     "main": "Radio tuning",
+     "p": 0.072
+    },
+    {
+     "main": "Millennium Bridge wobble",
+     "p": 0.037
+    },
+    {
+     "main": "Opera singer",
+     "p": 0.033
+    },
+    {
+     "main": "MRI",
+     "p": 0.029
+    },
+    {
+     "main": "Tuning fork",
+     "p": 0.026
+    },
+    {
+     "main": "Musical instruments",
+     "p": 0.023
+    },
+    {
+     "main": "Soldiers breaking step on a bridge",
+     "p": 0.021
+    },
+    {
+     "main": "Car rattling at certain speeds",
+     "p": 0.018
+    },
+    {
+     "main": "Rubbing a wet glass rim",
+     "p": 0.0018
+    },
+    {
+     "main": "Seashell sound",
+     "p": 0.0016
+    },
+    {
+     "main": "Washing machine shaking",
+     "p": 0.0014
+    },
+    {
+     "main": "Quartz watch",
+     "p": 0.0012
+    },
+    {
+     "main": "Laser cavity",
+     "p": 0.0011
+    },
+    {
+     "main": "Helmholtz resonator",
+     "p": 0.00092
+    },
+    {
+     "main": "Bottle blowing",
+     "p": 0.0008
+    },
+    {
+     "main": "Earthquake building damage",
+     "p": 0.00069
+    },
+    {
+     "main": "Sympathetic strings",
+     "p": 0.0006
+    },
+    {
+     "main": "Tidal resonance in the Bay of Fundy",
+     "p": 0.00053
+    },
+    {
+     "main": "Electrical LC circuit",
+     "p": 0.00046
+    },
+    {
+     "main": "Nuclear magnetic resonance",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Echo",
+    "Refraction",
+    "Friction"
+   ]
+  },
+  {
+   "id": "physics-1:example-of-the-doppler-effect",
+   "prompt": "Name an example of the Doppler effect.",
+   "topic": "Waves and Sound",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ambulance siren",
+     "p": 0.16
+    },
+    {
+     "main": "Police siren",
+     "p": 0.13
+    },
+    {
+     "main": "Race car passing",
+     "p": 0.12
+    },
+    {
+     "main": "Train horn",
+     "p": 0.1
+    },
+    {
+     "main": "Police radar gun",
+     "p": 0.086
+    },
+    {
+     "main": "Weather radar",
+     "p": 0.074
+    },
+    {
+     "main": "Redshift of galaxies",
+     "p": 0.038
+    },
+    {
+     "main": "Doppler ultrasound",
+     "p": 0.033
+    },
+    {
+     "main": "Bat echolocation",
+     "p": 0.03
+    },
+    {
+     "main": "Airplane overhead",
+     "p": 0.027
+    },
+    {
+     "main": "Blueshift",
+     "p": 0.024
+    },
+    {
+     "main": "Motorcycle passing",
+     "p": 0.021
+    },
+    {
+     "main": "Exoplanet detection",
+     "p": 0.0019
+    },
+    {
+     "main": "Speed cameras",
+     "p": 0.0016
+    },
+    {
+     "main": "Fire truck",
+     "p": 0.0014
+    },
+    {
+     "main": "Doppler cooling",
+     "p": 0.0012
+    },
+    {
+     "main": "Sonar tracking",
+     "p": 0.0011
+    },
+    {
+     "main": "Expanding universe",
+     "p": 0.00094
+    },
+    {
+     "main": "Binary stars",
+     "p": 0.00082
+    },
+    {
+     "main": "Baseball pitch radar",
+     "p": 0.00071
+    },
+    {
+     "main": "Satellite tracking",
+     "p": 0.00062
+    },
+    {
+     "main": "Fetal heart monitor",
+     "p": 0.00054
+    },
+    {
+     "main": "Wind shear detection",
+     "p": 0.00047
+    },
+    {
+     "main": "Bullet whine",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Echo",
+    "Rainbow",
+    "Mirror"
+   ]
+  },
+  {
+   "id": "physics-1:way-to-reduce-noise-or-soundproof-a",
+   "prompt": "Name a way to reduce noise or soundproof a room.",
+   "topic": "Waves and Sound",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Earplugs",
+     "p": 0.15
+    },
+    {
+     "main": "Foam panels",
+     "p": 0.13
+    },
+    {
+     "main": "Carpet",
+     "p": 0.11
+    },
+    {
+     "main": "Curtains",
+     "p": 0.096
+    },
+    {
+     "main": "Noise-cancelling headphones",
+     "p": 0.082
+    },
+    {
+     "main": "Insulation",
+     "p": 0.071
+    },
+    {
+     "main": "Double-pane windows",
+     "p": 0.036
+    },
+    {
+     "main": "Acoustic tiles",
+     "p": 0.032
+    },
+    {
+     "main": "Rugs",
+     "p": 0.029
+    },
+    {
+     "main": "Bookshelves",
+     "p": 0.025
+    },
+    {
+     "main": "Door sweeps",
+     "p": 0.023
+    },
+    {
+     "main": "Mufflers",
+     "p": 0.02
+    },
+    {
+     "main": "Sound barriers on highways",
+     "p": 0.018
+    },
+    {
+     "main": "Thick walls",
+     "p": 0.016
+    },
+    {
+     "main": "Rubber mounts",
+     "p": 0.0018
+    },
+    {
+     "main": "Mass-loaded vinyl",
+     "p": 0.0016
+    },
+    {
+     "main": "Bass traps",
+     "p": 0.0014
+    },
+    {
+     "main": "Resilient channels",
+     "p": 0.0012
+    },
+    {
+     "main": "Green glue",
+     "p": 0.001
+    },
+    {
+     "main": "White noise machine",
+     "p": 0.0009
+    },
+    {
+     "main": "Egg-crate foam",
+     "p": 0.00078
+    },
+    {
+     "main": "Weatherstripping",
+     "p": 0.00068
+    },
+    {
+     "main": "Floating floors",
+     "p": 0.00059
+    },
+    {
+     "main": "Plants",
+     "p": 0.00052
+    },
+    {
+     "main": "Acoustic caulk",
+     "p": 0.00045
+    },
+    {
+     "main": "Anechoic wedges",
+     "p": 0.00039
+    },
+    {
+     "main": "Room within a room",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "Speaker",
+    "Microphone",
+    "Amplifier"
+   ]
+  },
+  {
+   "id": "physics-1:natural-source-of-sound",
+   "prompt": "Name a natural source of sound.",
+   "topic": "Waves and Sound",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Thunder",
+     "p": 0.15
+    },
+    {
+     "main": "Birds singing",
+     "p": 0.13
+    },
+    {
+     "main": "Wind",
+     "p": 0.11
+    },
+    {
+     "main": "Ocean waves",
+     "p": 0.096
+    },
+    {
+     "main": "Waterfall",
+     "p": 0.082
+    },
+    {
+     "main": "Rain",
+     "p": 0.071
+    },
+    {
+     "main": "Volcano",
+     "p": 0.036
+    },
+    {
+     "main": "Earthquake",
+     "p": 0.032
+    },
+    {
+     "main": "Crickets",
+     "p": 0.029
+    },
+    {
+     "main": "Frogs croaking",
+     "p": 0.025
+    },
+    {
+     "main": "Wolves howling",
+     "p": 0.023
+    },
+    {
+     "main": "Whale songs",
+     "p": 0.02
+    },
+    {
+     "main": "Rustling leaves",
+     "p": 0.018
+    },
+    {
+     "main": "River",
+     "p": 0.016
+    },
+    {
+     "main": "Avalanche",
+     "p": 0.0018
+    },
+    {
+     "main": "Glacier calving",
+     "p": 0.0016
+    },
+    {
+     "main": "Geyser",
+     "p": 0.0014
+    },
+    {
+     "main": "Bees buzzing",
+     "p": 0.0012
+    },
+    {
+     "main": "Cicadas",
+     "p": 0.001
+    },
+    {
+     "main": "Lightning crackle",
+     "p": 0.0009
+    },
+    {
+     "main": "Hail",
+     "p": 0.00078
+    },
+    {
+     "main": "Sand dunes singing",
+     "p": 0.00068
+    },
+    {
+     "main": "Meteor sonic boom",
+     "p": 0.00059
+    },
+    {
+     "main": "Pistol shrimp",
+     "p": 0.00052
+    },
+    {
+     "main": "Woodpecker",
+     "p": 0.00045
+    },
+    {
+     "main": "Ice cracking",
+     "p": 0.00039
+    },
+    {
+     "main": "Howler monkeys",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "Car horn",
+    "Siren",
+    "Radio"
+   ]
+  },
+  {
+   "id": "physics-1:device-that-uses-lenses-or-mirrors",
+   "prompt": "Name a device that uses lenses or mirrors.",
+   "topic": "Light and Optics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Glasses",
+     "p": 0.15
+    },
+    {
+     "main": "Telescope",
+     "p": 0.13
+    },
+    {
+     "main": "Microscope",
+     "p": 0.11
+    },
+    {
+     "main": "Camera",
+     "p": 0.096
+    },
+    {
+     "main": "Magnifying glass",
+     "p": 0.082
+    },
+    {
+     "main": "Binoculars",
+     "p": 0.071
+    },
+    {
+     "main": "Periscope",
+     "p": 0.036
+    },
+    {
+     "main": "Projector",
+     "p": 0.032
+    },
+    {
+     "main": "Contact lenses",
+     "p": 0.029
+    },
+    {
+     "main": "Car side mirror",
+     "p": 0.025
+    },
+    {
+     "main": "Kaleidoscope",
+     "p": 0.023
+    },
+    {
+     "main": "Flashlight",
+     "p": 0.02
+    },
+    {
+     "main": "Rearview mirror",
+     "p": 0.018
+    },
+    {
+     "main": "Peephole",
+     "p": 0.016
+    },
+    {
+     "main": "Solar cooker",
+     "p": 0.0018
+    },
+    {
+     "main": "Laser pointer",
+     "p": 0.0016
+    },
+    {
+     "main": "Endoscope",
+     "p": 0.0014
+    },
+    {
+     "main": "Retroreflector",
+     "p": 0.0012
+    },
+    {
+     "main": "Lighthouse",
+     "p": 0.001
+    },
+    {
+     "main": "Overhead projector",
+     "p": 0.0009
+    },
+    {
+     "main": "Fresnel lens",
+     "p": 0.00078
+    },
+    {
+     "main": "Camera obscura",
+     "p": 0.00068
+    },
+    {
+     "main": "Dentist's mirror",
+     "p": 0.00059
+    },
+    {
+     "main": "Security mirror",
+     "p": 0.00052
+    },
+    {
+     "main": "Spectroscope",
+     "p": 0.00045
+    },
+    {
+     "main": "Car headlights",
+     "p": 0.00039
+    },
+    {
+     "main": "Virtual reality headset",
+     "p": 0.00034
+    },
+    {
+     "main": "Sextant",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Speaker",
+    "Microphone",
+    "Thermometer"
+   ]
+  },
+  {
+   "id": "physics-1:type-of-mirror-or-lens",
+   "prompt": "Name a type of mirror or lens.",
+   "topic": "Light and Optics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Concave mirror",
+     "p": 0.15
+    },
+    {
+     "main": "Convex mirror",
+     "p": 0.13
+    },
+    {
+     "main": "Plane mirror",
+     "p": 0.11
+    },
+    {
+     "main": "Converging lens",
+     "p": 0.096
+    },
+    {
+     "main": "Diverging lens",
+     "p": 0.082
+    },
+    {
+     "main": "Magnifying lens",
+     "p": 0.071
+    },
+    {
+     "main": "Convex lens",
+     "p": 0.036
+    },
+    {
+     "main": "Concave lens",
+     "p": 0.032
+    },
+    {
+     "main": "Bifocal lens",
+     "p": 0.029
+    },
+    {
+     "main": "Fresnel lens",
+     "p": 0.025
+    },
+    {
+     "main": "Telephoto lens",
+     "p": 0.023
+    },
+    {
+     "main": "Wide-angle lens",
+     "p": 0.02
+    },
+    {
+     "main": "Two-way mirror",
+     "p": 0.018
+    },
+    {
+     "main": "Fisheye lens",
+     "p": 0.016
+    },
+    {
+     "main": "Parabolic mirror",
+     "p": 0.0018
+    },
+    {
+     "main": "Cylindrical lens",
+     "p": 0.0016
+    },
+    {
+     "main": "Meniscus lens",
+     "p": 0.0014
+    },
+    {
+     "main": "Progressive lens",
+     "p": 0.0012
+    },
+    {
+     "main": "Zoom lens",
+     "p": 0.001
+    },
+    {
+     "main": "Macro lens",
+     "p": 0.0009
+    },
+    {
+     "main": "Biconvex lens",
+     "p": 0.00078
+    },
+    {
+     "main": "Plano-convex lens",
+     "p": 0.00068
+    },
+    {
+     "main": "Achromatic lens",
+     "p": 0.00059
+    },
+    {
+     "main": "Gradient-index lens",
+     "p": 0.00052
+    },
+    {
+     "main": "Spherical mirror",
+     "p": 0.00045
+    },
+    {
+     "main": "Corner reflector",
+     "p": 0.00039
+    },
+    {
+     "main": "Infinity mirror",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "Prism",
+    "Filter",
+    "Grating"
+   ]
+  },
+  {
+   "id": "physics-1:source-of-light",
+   "prompt": "Name a source of light.",
+   "topic": "Light and Optics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Sun",
+     "p": 0.15
+    },
+    {
+     "main": "Light bulb",
+     "p": 0.13
+    },
+    {
+     "main": "Fire",
+     "p": 0.11
+    },
+    {
+     "main": "Candle",
+     "p": 0.096
+    },
+    {
+     "main": "Lightning",
+     "p": 0.082
+    },
+    {
+     "main": "LED",
+     "p": 0.071
+    },
+    {
+     "main": "Stars",
+     "p": 0.036
+    },
+    {
+     "main": "Flashlight",
+     "p": 0.032
+    },
+    {
+     "main": "Firefly",
+     "p": 0.029
+    },
+    {
+     "main": "Lamp",
+     "p": 0.025
+    },
+    {
+     "main": "Laser",
+     "p": 0.023
+    },
+    {
+     "main": "Neon sign",
+     "p": 0.02
+    },
+    {
+     "main": "Screen",
+     "p": 0.018
+    },
+    {
+     "main": "Lava",
+     "p": 0.016
+    },
+    {
+     "main": "Glow stick",
+     "p": 0.0018
+    },
+    {
+     "main": "Aurora",
+     "p": 0.0016
+    },
+    {
+     "main": "Bioluminescent plankton",
+     "p": 0.0014
+    },
+    {
+     "main": "Anglerfish",
+     "p": 0.0012
+    },
+    {
+     "main": "Fluorescent tube",
+     "p": 0.001
+    },
+    {
+     "main": "Welding torch",
+     "p": 0.0009
+    },
+    {
+     "main": "Lighthouse",
+     "p": 0.00078
+    },
+    {
+     "main": "Meteor",
+     "p": 0.00068
+    },
+    {
+     "main": "Quasar",
+     "p": 0.00059
+    },
+    {
+     "main": "Supernova",
+     "p": 0.00052
+    },
+    {
+     "main": "Sparks",
+     "p": 0.00045
+    },
+    {
+     "main": "Phosphorescent paint",
+     "p": 0.00039
+    },
+    {
+     "main": "Oil lamp",
+     "p": 0.00034
+    },
+    {
+     "main": "Car headlights",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Moon",
+    "Mirror",
+    "Window"
+   ]
+  },
+  {
+   "id": "physics-1:material-that-is-transparent-translucent-or-opaque",
+   "prompt": "Name a material that is transparent, translucent or opaque.",
+   "topic": "Light and Optics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Glass",
+     "p": 0.15
+    },
+    {
+     "main": "Water",
+     "p": 0.13
+    },
+    {
+     "main": "Wood",
+     "p": 0.11
+    },
+    {
+     "main": "Air",
+     "p": 0.096
+    },
+    {
+     "main": "Plastic wrap",
+     "p": 0.082
+    },
+    {
+     "main": "Brick",
+     "p": 0.071
+    },
+    {
+     "main": "Wax paper",
+     "p": 0.036
+    },
+    {
+     "main": "Frosted glass",
+     "p": 0.032
+    },
+    {
+     "main": "Tissue paper",
+     "p": 0.029
+    },
+    {
+     "main": "Metal",
+     "p": 0.025
+    },
+    {
+     "main": "Cardboard",
+     "p": 0.023
+    },
+    {
+     "main": "Clear plastic",
+     "p": 0.02
+    },
+    {
+     "main": "Stone",
+     "p": 0.018
+    },
+    {
+     "main": "Milk",
+     "p": 0.016
+    },
+    {
+     "main": "Stained glass",
+     "p": 0.0018
+    },
+    {
+     "main": "Oiled paper",
+     "p": 0.0016
+    },
+    {
+     "main": "Fog",
+     "p": 0.0014
+    },
+    {
+     "main": "Skin",
+     "p": 0.0012
+    },
+    {
+     "main": "Cellophane",
+     "p": 0.001
+    },
+    {
+     "main": "Quartz",
+     "p": 0.0009
+    },
+    {
+     "main": "Ice",
+     "p": 0.00078
+    },
+    {
+     "main": "Acrylic",
+     "p": 0.00068
+    },
+    {
+     "main": "Parchment",
+     "p": 0.00059
+    },
+    {
+     "main": "Aluminum foil",
+     "p": 0.00052
+    },
+    {
+     "main": "Lampshade",
+     "p": 0.00045
+    },
+    {
+     "main": "Shower curtain",
+     "p": 0.00039
+    },
+    {
+     "main": "Smoked glass",
+     "p": 0.00034
+    },
+    {
+     "main": "Concrete",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Echo",
+    "Sound",
+    "Mirror image"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-caused-by-refraction-of-light",
+   "prompt": "Name something caused by refraction of light.",
+   "topic": "Light and Optics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Rainbow",
+     "p": 0.16
+    },
+    {
+     "main": "Mirage",
+     "p": 0.13
+    },
+    {
+     "main": "Bent straw in water",
+     "p": 0.12
+    },
+    {
+     "main": "Lens focusing",
+     "p": 0.1
+    },
+    {
+     "main": "Twinkling stars",
+     "p": 0.086
+    },
+    {
+     "main": "Prism spectrum",
+     "p": 0.074
+    },
+    {
+     "main": "Pool looks shallower",
+     "p": 0.038
+    },
+    {
+     "main": "Glasses correcting vision",
+     "p": 0.033
+    },
+    {
+     "main": "Halo around the Moon",
+     "p": 0.03
+    },
+    {
+     "main": "Sun looking flat at sunset",
+     "p": 0.026
+    },
+    {
+     "main": "Magnifying glass",
+     "p": 0.024
+    },
+    {
+     "main": "Fish appearing in the wrong spot",
+     "p": 0.021
+    },
+    {
+     "main": "Fata Morgana",
+     "p": 0.0019
+    },
+    {
+     "main": "Green flash",
+     "p": 0.0016
+    },
+    {
+     "main": "Sun dogs",
+     "p": 0.0014
+    },
+    {
+     "main": "Heat shimmer",
+     "p": 0.0012
+    },
+    {
+     "main": "Diamond sparkle",
+     "p": 0.0011
+    },
+    {
+     "main": "Atmospheric refraction",
+     "p": 0.00094
+    },
+    {
+     "main": "Total internal reflection",
+     "p": 0.00081
+    },
+    {
+     "main": "Fiber optics",
+     "p": 0.00071
+    },
+    {
+     "main": "Camera lenses",
+     "p": 0.00062
+    },
+    {
+     "main": "Corneal focusing",
+     "p": 0.00054
+    },
+    {
+     "main": "Gravitational lensing",
+     "p": 0.00047
+    },
+    {
+     "main": "Looming",
+     "p": 0.00041
+    },
+    {
+     "main": "Coin trick in a cup",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Echo",
+    "Shadow",
+    "Mirror image"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-caused-by-reflection-of-light",
+   "prompt": "Name something caused by reflection of light.",
+   "topic": "Light and Optics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mirror image",
+     "p": 0.15
+    },
+    {
+     "main": "Moonlight",
+     "p": 0.13
+    },
+    {
+     "main": "Glare",
+     "p": 0.11
+    },
+    {
+     "main": "Seeing objects",
+     "p": 0.098
+    },
+    {
+     "main": "Shiny surfaces",
+     "p": 0.084
+    },
+    {
+     "main": "Reflection in water",
+     "p": 0.072
+    },
+    {
+     "main": "Periscope",
+     "p": 0.037
+    },
+    {
+     "main": "Fiber optics",
+     "p": 0.033
+    },
+    {
+     "main": "Bicycle reflectors",
+     "p": 0.029
+    },
+    {
+     "main": "Cat's eyes",
+     "p": 0.026
+    },
+    {
+     "main": "Sunlight off snow",
+     "p": 0.023
+    },
+    {
+     "main": "Retroreflector",
+     "p": 0.021
+    },
+    {
+     "main": "Rearview mirror",
+     "p": 0.018
+    },
+    {
+     "main": "Total internal reflection",
+     "p": 0.0018
+    },
+    {
+     "main": "Earthshine",
+     "p": 0.0016
+    },
+    {
+     "main": "Diamond sparkle",
+     "p": 0.0014
+    },
+    {
+     "main": "Infinity mirror",
+     "p": 0.0012
+    },
+    {
+     "main": "Kaleidoscope",
+     "p": 0.0011
+    },
+    {
+     "main": "Albedo",
+     "p": 0.00092
+    },
+    {
+     "main": "Road signs at night",
+     "p": 0.0008
+    },
+    {
+     "main": "Headlight beams",
+     "p": 0.00069
+    },
+    {
+     "main": "One-way mirror",
+     "p": 0.0006
+    },
+    {
+     "main": "Lunar laser ranging",
+     "p": 0.00053
+    },
+    {
+     "main": "Solar furnace",
+     "p": 0.00046
+    },
+    {
+     "main": "Heliograph",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Rainbow",
+    "Bent straw",
+    "Mirage"
+   ]
+  },
+  {
+   "id": "physics-1:type-of-light-bulb-or-lamp",
+   "prompt": "Name a type of light bulb or lamp.",
+   "topic": "Light and Optics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "LED",
+     "p": 0.15
+    },
+    {
+     "main": "Incandescent",
+     "p": 0.13
+    },
+    {
+     "main": "Fluorescent",
+     "p": 0.11
+    },
+    {
+     "main": "Halogen",
+     "p": 0.097
+    },
+    {
+     "main": "CFL",
+     "aliases": [
+      "compact fluorescent"
+     ],
+     "p": 0.084
+    },
+    {
+     "main": "Neon",
+     "p": 0.072
+    },
+    {
+     "main": "Black light",
+     "p": 0.037
+    },
+    {
+     "main": "Smart bulb",
+     "p": 0.033
+    },
+    {
+     "main": "Edison bulb",
+     "p": 0.029
+    },
+    {
+     "main": "Sodium vapor lamp",
+     "p": 0.026
+    },
+    {
+     "main": "Heat lamp",
+     "p": 0.023
+    },
+    {
+     "main": "UV lamp",
+     "p": 0.021
+    },
+    {
+     "main": "Grow light",
+     "p": 0.018
+    },
+    {
+     "main": "Xenon lamp",
+     "p": 0.0018
+    },
+    {
+     "main": "Mercury vapor lamp",
+     "p": 0.0016
+    },
+    {
+     "main": "Metal halide lamp",
+     "p": 0.0014
+    },
+    {
+     "main": "OLED",
+     "p": 0.0012
+    },
+    {
+     "main": "Induction lamp",
+     "p": 0.0011
+    },
+    {
+     "main": "Arc lamp",
+     "p": 0.00092
+    },
+    {
+     "main": "Carbon filament lamp",
+     "p": 0.0008
+    },
+    {
+     "main": "Lava lamp",
+     "p": 0.00069
+    },
+    {
+     "main": "Plasma lamp",
+     "p": 0.0006
+    },
+    {
+     "main": "Tungsten lamp",
+     "p": 0.00053
+    },
+    {
+     "main": "Krypton bulb",
+     "p": 0.00046
+    },
+    {
+     "main": "Strobe light",
+     "p": 0.0004
+    },
+    {
+     "main": "Infrared lamp",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Laser pointer",
+    "Battery",
+    "Fuse"
+   ]
+  },
+  {
+   "id": "physics-1:household-device-that-uses-a-lot-of",
+   "prompt": "Name a household device that uses a lot of electricity.",
+   "topic": "Electricity and Magnetism",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Air conditioner",
+     "p": 0.15
+    },
+    {
+     "main": "Refrigerator",
+     "p": 0.13
+    },
+    {
+     "main": "Water heater",
+     "p": 0.11
+    },
+    {
+     "main": "Clothes dryer",
+     "p": 0.096
+    },
+    {
+     "main": "Electric oven",
+     "p": 0.082
+    },
+    {
+     "main": "Space heater",
+     "p": 0.071
+    },
+    {
+     "main": "Washing machine",
+     "p": 0.036
+    },
+    {
+     "main": "Dishwasher",
+     "p": 0.032
+    },
+    {
+     "main": "Microwave",
+     "p": 0.029
+    },
+    {
+     "main": "Hair dryer",
+     "p": 0.025
+    },
+    {
+     "main": "Electric stove",
+     "p": 0.023
+    },
+    {
+     "main": "Heat pump",
+     "p": 0.02
+    },
+    {
+     "main": "Pool pump",
+     "p": 0.018
+    },
+    {
+     "main": "Gaming PC",
+     "p": 0.016
+    },
+    {
+     "main": "Electric car charger",
+     "p": 0.0018
+    },
+    {
+     "main": "Hot tub",
+     "p": 0.0016
+    },
+    {
+     "main": "Electric furnace",
+     "p": 0.0014
+    },
+    {
+     "main": "Freezer",
+     "p": 0.0012
+    },
+    {
+     "main": "Dehumidifier",
+     "p": 0.001
+    },
+    {
+     "main": "Kettle",
+     "p": 0.0009
+    },
+    {
+     "main": "Toaster oven",
+     "p": 0.00078
+    },
+    {
+     "main": "Iron",
+     "p": 0.00068
+    },
+    {
+     "main": "Vacuum cleaner",
+     "p": 0.00059
+    },
+    {
+     "main": "Television",
+     "p": 0.00052
+    },
+    {
+     "main": "Crypto mining rig",
+     "p": 0.00045
+    },
+    {
+     "main": "Sauna heater",
+     "p": 0.00039
+    },
+    {
+     "main": "Well pump",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "LED bulb",
+    "Phone",
+    "Calculator"
+   ]
+  },
+  {
+   "id": "physics-1:way-to-save-electricity-at-home",
+   "prompt": "Name a way to save electricity at home.",
+   "topic": "Electricity and Magnetism",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Turn off lights",
+     "p": 0.15
+    },
+    {
+     "main": "LED bulbs",
+     "p": 0.13
+    },
+    {
+     "main": "Unplug devices",
+     "p": 0.11
+    },
+    {
+     "main": "Energy Star appliances",
+     "p": 0.098
+    },
+    {
+     "main": "Use a fan instead of AC",
+     "p": 0.084
+    },
+    {
+     "main": "Shorter showers",
+     "p": 0.072
+    },
+    {
+     "main": "Smart thermostat",
+     "p": 0.037
+    },
+    {
+     "main": "Air dry clothes",
+     "p": 0.033
+    },
+    {
+     "main": "Insulation",
+     "p": 0.029
+    },
+    {
+     "main": "Lower the thermostat",
+     "p": 0.026
+    },
+    {
+     "main": "Cold water laundry",
+     "p": 0.023
+    },
+    {
+     "main": "Power strips",
+     "p": 0.021
+    },
+    {
+     "main": "Close curtains",
+     "p": 0.018
+    },
+    {
+     "main": "Solar panels",
+     "p": 0.0018
+    },
+    {
+     "main": "Seal air leaks",
+     "p": 0.0016
+    },
+    {
+     "main": "Weatherstripping",
+     "p": 0.0014
+    },
+    {
+     "main": "Motion sensor lights",
+     "p": 0.0012
+    },
+    {
+     "main": "Timers",
+     "p": 0.0011
+    },
+    {
+     "main": "Programmable thermostat",
+     "p": 0.00092
+    },
+    {
+     "main": "Full dishwasher loads",
+     "p": 0.0008
+    },
+    {
+     "main": "Clean the fridge coils",
+     "p": 0.00069
+    },
+    {
+     "main": "Heat pump",
+     "p": 0.0006
+    },
+    {
+     "main": "Ceiling fans",
+     "p": 0.00053
+    },
+    {
+     "main": "Laptop instead of desktop",
+     "p": 0.00046
+    },
+    {
+     "main": "Lower water heater temperature",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Leave the TV on",
+    "Space heater"
+   ]
+  },
+  {
+   "id": "physics-1:safety-device-in-an-electrical-system",
+   "prompt": "Name a safety device in an electrical system.",
+   "topic": "Electricity and Magnetism",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Fuse",
+     "p": 0.16
+    },
+    {
+     "main": "Circuit breaker",
+     "p": 0.13
+    },
+    {
+     "main": "Ground wire",
+     "p": 0.12
+    },
+    {
+     "main": "Surge protector",
+     "p": 0.1
+    },
+    {
+     "main": "Insulation",
+     "p": 0.086
+    },
+    {
+     "main": "GFCI outlet",
+     "p": 0.074
+    },
+    {
+     "main": "Three-prong plug",
+     "p": 0.038
+    },
+    {
+     "main": "Lightning rod",
+     "p": 0.033
+    },
+    {
+     "main": "AFCI breaker",
+     "p": 0.03
+    },
+    {
+     "main": "Outlet covers",
+     "p": 0.026
+    },
+    {
+     "main": "Rubber gloves",
+     "p": 0.024
+    },
+    {
+     "main": "Grounding rod",
+     "p": 0.021
+    },
+    {
+     "main": "Residual current device",
+     "p": 0.0019
+    },
+    {
+     "main": "Polarized plug",
+     "p": 0.0016
+    },
+    {
+     "main": "Tamper-resistant outlet",
+     "p": 0.0014
+    },
+    {
+     "main": "Fuse box",
+     "p": 0.0012
+    },
+    {
+     "main": "Isolation transformer",
+     "p": 0.0011
+    },
+    {
+     "main": "Thermal cutoff",
+     "p": 0.00094
+    },
+    {
+     "main": "Varistor",
+     "p": 0.00081
+    },
+    {
+     "main": "Arc flash suit",
+     "p": 0.00071
+    },
+    {
+     "main": "Lockout tag",
+     "p": 0.00062
+    },
+    {
+     "main": "Breaker panel",
+     "p": 0.00054
+    },
+    {
+     "main": "Double insulation",
+     "p": 0.00047
+    },
+    {
+     "main": "Earth leakage breaker",
+     "p": 0.00041
+    },
+    {
+     "main": "Insulated tools",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Resistor",
+    "Battery",
+    "Switch"
+   ]
+  },
+  {
+   "id": "physics-1:use-of-static-electricity",
+   "prompt": "Name a use of static electricity.",
+   "topic": "Electricity and Magnetism",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Photocopier",
+     "p": 0.16
+    },
+    {
+     "main": "Laser printer",
+     "p": 0.13
+    },
+    {
+     "main": "Balloon sticking to a wall",
+     "p": 0.12
+    },
+    {
+     "main": "Van de Graaff generator",
+     "p": 0.1
+    },
+    {
+     "main": "Dust cloth",
+     "p": 0.086
+    },
+    {
+     "main": "Spray painting",
+     "p": 0.074
+    },
+    {
+     "main": "Electrostatic precipitator",
+     "p": 0.038
+    },
+    {
+     "main": "Air purifier",
+     "p": 0.033
+    },
+    {
+     "main": "Plastic wrap cling",
+     "p": 0.03
+    },
+    {
+     "main": "Lint roller",
+     "p": 0.027
+    },
+    {
+     "main": "Defibrillator",
+     "p": 0.024
+    },
+    {
+     "main": "Inkjet printing",
+     "p": 0.021
+    },
+    {
+     "main": "Electrostatic smoke stack filters",
+     "p": 0.0019
+    },
+    {
+     "main": "Powder coating",
+     "p": 0.0016
+    },
+    {
+     "main": "Crop spraying",
+     "p": 0.0014
+    },
+    {
+     "main": "Electrostatic speakers",
+     "p": 0.0012
+    },
+    {
+     "main": "Touchscreens",
+     "p": 0.0011
+    },
+    {
+     "main": "Static grass in models",
+     "p": 0.00094
+    },
+    {
+     "main": "Fingerprint dusting",
+     "p": 0.00082
+    },
+    {
+     "main": "Flocking",
+     "p": 0.00071
+    },
+    {
+     "main": "Electret microphone",
+     "p": 0.00062
+    },
+    {
+     "main": "Bees collecting pollen",
+     "p": 0.00054
+    },
+    {
+     "main": "Electrostatic levitation",
+     "p": 0.00047
+    },
+    {
+     "main": "Wimshurst machine",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Battery",
+    "Generator",
+    "Compass"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-that-uses-magnets-or-electromagnets",
+   "prompt": "Name something that uses magnets or electromagnets.",
+   "topic": "Electricity and Magnetism",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Fridge magnet",
+     "p": 0.15
+    },
+    {
+     "main": "Compass",
+     "p": 0.13
+    },
+    {
+     "main": "MRI",
+     "p": 0.11
+    },
+    {
+     "main": "Speaker",
+     "p": 0.096
+    },
+    {
+     "main": "Electric motor",
+     "p": 0.082
+    },
+    {
+     "main": "Maglev train",
+     "p": 0.071
+    },
+    {
+     "main": "Credit card strip",
+     "p": 0.036
+    },
+    {
+     "main": "Hard drive",
+     "p": 0.032
+    },
+    {
+     "main": "Generator",
+     "p": 0.029
+    },
+    {
+     "main": "Junkyard crane",
+     "p": 0.025
+    },
+    {
+     "main": "Doorbell",
+     "p": 0.023
+    },
+    {
+     "main": "Headphones",
+     "p": 0.02
+    },
+    {
+     "main": "Microphone",
+     "p": 0.018
+    },
+    {
+     "main": "Magnetic door latch",
+     "p": 0.016
+    },
+    {
+     "main": "Relay",
+     "p": 0.0018
+    },
+    {
+     "main": "Particle accelerator",
+     "p": 0.0016
+    },
+    {
+     "main": "Mass spectrometer",
+     "p": 0.0014
+    },
+    {
+     "main": "Induction cooktop",
+     "p": 0.0012
+    },
+    {
+     "main": "Wireless charger",
+     "p": 0.001
+    },
+    {
+     "main": "Cyclotron",
+     "p": 0.0009
+    },
+    {
+     "main": "Magnetic levitation toys",
+     "p": 0.00078
+    },
+    {
+     "main": "Bike dynamo",
+     "p": 0.00068
+    },
+    {
+     "main": "Transformer",
+     "p": 0.00059
+    },
+    {
+     "main": "Electric guitar pickups",
+     "p": 0.00052
+    },
+    {
+     "main": "Railgun",
+     "p": 0.00045
+    },
+    {
+     "main": "Tokamak",
+     "p": 0.00039
+    },
+    {
+     "main": "Magnetic stirrer",
+     "p": 0.00034
+    },
+    {
+     "main": "Metal detector",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Battery",
+    "Lens",
+    "Prism"
+   ]
+  },
+  {
+   "id": "physics-1:technology-that-uses-radio-waves",
+   "prompt": "Name a technology that uses radio waves.",
+   "topic": "Electricity and Magnetism",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Radio",
+     "p": 0.15
+    },
+    {
+     "main": "Wi-Fi",
+     "p": 0.13
+    },
+    {
+     "main": "Cell phones",
+     "p": 0.11
+    },
+    {
+     "main": "GPS",
+     "p": 0.096
+    },
+    {
+     "main": "Bluetooth",
+     "p": 0.082
+    },
+    {
+     "main": "Radar",
+     "p": 0.071
+    },
+    {
+     "main": "TV broadcast",
+     "p": 0.036
+    },
+    {
+     "main": "Walkie-talkie",
+     "p": 0.032
+    },
+    {
+     "main": "Garage door opener",
+     "p": 0.029
+    },
+    {
+     "main": "Baby monitor",
+     "p": 0.025
+    },
+    {
+     "main": "RFID",
+     "p": 0.023
+    },
+    {
+     "main": "Car key fob",
+     "p": 0.02
+    },
+    {
+     "main": "Satellite TV",
+     "p": 0.018
+    },
+    {
+     "main": "Cordless phone",
+     "p": 0.016
+    },
+    {
+     "main": "NFC",
+     "p": 0.0018
+    },
+    {
+     "main": "MRI",
+     "p": 0.0016
+    },
+    {
+     "main": "Radio telescope",
+     "p": 0.0014
+    },
+    {
+     "main": "Air traffic control",
+     "p": 0.0012
+    },
+    {
+     "main": "Wireless microphones",
+     "p": 0.001
+    },
+    {
+     "main": "Ham radio",
+     "p": 0.0009
+    },
+    {
+     "main": "Pet microchips",
+     "p": 0.00078
+    },
+    {
+     "main": "Toll transponders",
+     "p": 0.00068
+    },
+    {
+     "main": "Weather balloons",
+     "p": 0.00059
+    },
+    {
+     "main": "Drone controllers",
+     "p": 0.00052
+    },
+    {
+     "main": "Zigbee",
+     "p": 0.00045
+    },
+    {
+     "main": "Shortwave radio",
+     "p": 0.00039
+    },
+    {
+     "main": "Pacemaker telemetry",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "X-ray machine",
+    "Microscope",
+    "Thermometer"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-powered-by-batteries",
+   "prompt": "Name something powered by batteries.",
+   "topic": "Electricity and Magnetism",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Phone",
+     "p": 0.15
+    },
+    {
+     "main": "Flashlight",
+     "p": 0.13
+    },
+    {
+     "main": "TV remote",
+     "p": 0.11
+    },
+    {
+     "main": "Laptop",
+     "p": 0.094
+    },
+    {
+     "main": "Electric car",
+     "p": 0.081
+    },
+    {
+     "main": "Watch",
+     "p": 0.07
+    },
+    {
+     "main": "Toys",
+     "p": 0.035
+    },
+    {
+     "main": "Smoke detector",
+     "p": 0.032
+    },
+    {
+     "main": "Calculator",
+     "p": 0.028
+    },
+    {
+     "main": "Hearing aid",
+     "p": 0.025
+    },
+    {
+     "main": "Electric toothbrush",
+     "p": 0.022
+    },
+    {
+     "main": "Game controller",
+     "p": 0.02
+    },
+    {
+     "main": "Wireless earbuds",
+     "p": 0.018
+    },
+    {
+     "main": "Camera",
+     "p": 0.016
+    },
+    {
+     "main": "Power tools",
+     "p": 0.014
+    },
+    {
+     "main": "Pacemaker",
+     "p": 0.0018
+    },
+    {
+     "main": "E-bike",
+     "p": 0.0015
+    },
+    {
+     "main": "Electric scooter",
+     "p": 0.0013
+    },
+    {
+     "main": "Drone",
+     "p": 0.0012
+    },
+    {
+     "main": "Mars rover",
+     "p": 0.001
+    },
+    {
+     "main": "Wireless mouse",
+     "p": 0.00088
+    },
+    {
+     "main": "Key fob",
+     "p": 0.00077
+    },
+    {
+     "main": "Thermostat",
+     "p": 0.00067
+    },
+    {
+     "main": "Kitchen scale",
+     "p": 0.00058
+    },
+    {
+     "main": "Insulin pump",
+     "p": 0.00051
+    },
+    {
+     "main": "Golf cart",
+     "p": 0.00044
+    },
+    {
+     "main": "Satellite",
+     "p": 0.00038
+    },
+    {
+     "main": "Submarine",
+     "p": 0.00033
+    },
+    {
+     "main": "Hoverboard",
+     "p": 0.00029
+    }
+   ],
+   "decoys": [
+    "Toaster",
+    "Refrigerator",
+    "Washing machine"
+   ]
+  },
+  {
+   "id": "physics-1:machine-powered-by-an-electric-motor",
+   "prompt": "Name a machine powered by an electric motor.",
+   "topic": "Electricity and Magnetism",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Fan",
+     "p": 0.15
+    },
+    {
+     "main": "Blender",
+     "p": 0.13
+    },
+    {
+     "main": "Electric car",
+     "p": 0.11
+    },
+    {
+     "main": "Drill",
+     "p": 0.096
+    },
+    {
+     "main": "Washing machine",
+     "p": 0.082
+    },
+    {
+     "main": "Vacuum cleaner",
+     "p": 0.071
+    },
+    {
+     "main": "Hair dryer",
+     "p": 0.036
+    },
+    {
+     "main": "Electric toothbrush",
+     "p": 0.032
+    },
+    {
+     "main": "Elevator",
+     "p": 0.029
+    },
+    {
+     "main": "Escalator",
+     "p": 0.025
+    },
+    {
+     "main": "Refrigerator compressor",
+     "p": 0.023
+    },
+    {
+     "main": "Mixer",
+     "p": 0.02
+    },
+    {
+     "main": "Treadmill",
+     "p": 0.018
+    },
+    {
+     "main": "Garbage disposal",
+     "p": 0.016
+    },
+    {
+     "main": "Train",
+     "p": 0.0018
+    },
+    {
+     "main": "Hard drive",
+     "p": 0.0016
+    },
+    {
+     "main": "Robot",
+     "p": 0.0014
+    },
+    {
+     "main": "Drone",
+     "p": 0.0012
+    },
+    {
+     "main": "Electric scooter",
+     "p": 0.001
+    },
+    {
+     "main": "Lawn mower",
+     "p": 0.0009
+    },
+    {
+     "main": "Pump",
+     "p": 0.00078
+    },
+    {
+     "main": "Power window",
+     "p": 0.00068
+    },
+    {
+     "main": "Windshield wipers",
+     "p": 0.00059
+    },
+    {
+     "main": "Ceiling fan",
+     "p": 0.00052
+    },
+    {
+     "main": "Sewing machine",
+     "p": 0.00045
+    },
+    {
+     "main": "Air conditioner",
+     "p": 0.00039
+    },
+    {
+     "main": "Conveyor belt",
+     "p": 0.00034
+    },
+    {
+     "main": "3D printer",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Toaster",
+    "Light bulb",
+    "Battery"
+   ]
+  },
+  {
+   "id": "physics-1:device-that-measures-temperature",
+   "prompt": "Name a device that measures temperature.",
+   "topic": "Thermal Physics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Thermometer",
+     "p": 0.15
+    },
+    {
+     "main": "Thermostat",
+     "p": 0.13
+    },
+    {
+     "main": "Digital thermometer",
+     "p": 0.11
+    },
+    {
+     "main": "Meat thermometer",
+     "p": 0.096
+    },
+    {
+     "main": "Infrared thermometer",
+     "p": 0.082
+    },
+    {
+     "main": "Mercury thermometer",
+     "p": 0.071
+    },
+    {
+     "main": "Thermocouple",
+     "p": 0.036
+    },
+    {
+     "main": "Thermistor",
+     "p": 0.032
+    },
+    {
+     "main": "Thermal camera",
+     "p": 0.029
+    },
+    {
+     "main": "Bimetallic strip",
+     "p": 0.025
+    },
+    {
+     "main": "Oral thermometer",
+     "p": 0.023
+    },
+    {
+     "main": "Ear thermometer",
+     "p": 0.02
+    },
+    {
+     "main": "Candy thermometer",
+     "p": 0.018
+    },
+    {
+     "main": "Weather station",
+     "p": 0.016
+    },
+    {
+     "main": "Pyrometer",
+     "p": 0.0018
+    },
+    {
+     "main": "Galileo thermometer",
+     "p": 0.0016
+    },
+    {
+     "main": "Resistance thermometer",
+     "p": 0.0014
+    },
+    {
+     "main": "Liquid crystal strip",
+     "p": 0.0012
+    },
+    {
+     "main": "Forehead thermometer",
+     "p": 0.001
+    },
+    {
+     "main": "Bolometer",
+     "p": 0.0009
+    },
+    {
+     "main": "Max-min thermometer",
+     "p": 0.00078
+    },
+    {
+     "main": "Infrared satellite",
+     "p": 0.00068
+    },
+    {
+     "main": "Gas thermometer",
+     "p": 0.00059
+    },
+    {
+     "main": "Thermochromic sticker",
+     "p": 0.00052
+    },
+    {
+     "main": "Data logger",
+     "p": 0.00045
+    },
+    {
+     "main": "Thermal imaging drone",
+     "p": 0.00039
+    }
+   ],
+   "decoys": [
+    "Barometer",
+    "Speedometer",
+    "Hygrometer"
+   ]
+  },
+  {
+   "id": "physics-1:kitchen-appliance-that-heats-food",
+   "prompt": "Name a kitchen appliance that heats food.",
+   "topic": "Thermal Physics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Microwave",
+     "p": 0.15
+    },
+    {
+     "main": "Oven",
+     "p": 0.13
+    },
+    {
+     "main": "Stove",
+     "p": 0.11
+    },
+    {
+     "main": "Toaster",
+     "p": 0.096
+    },
+    {
+     "main": "Air fryer",
+     "p": 0.082
+    },
+    {
+     "main": "Grill",
+     "p": 0.071
+    },
+    {
+     "main": "Slow cooker",
+     "p": 0.036
+    },
+    {
+     "main": "Pressure cooker",
+     "p": 0.032
+    },
+    {
+     "main": "Rice cooker",
+     "p": 0.029
+    },
+    {
+     "main": "Electric kettle",
+     "p": 0.025
+    },
+    {
+     "main": "Induction cooktop",
+     "p": 0.023
+    },
+    {
+     "main": "Waffle iron",
+     "p": 0.02
+    },
+    {
+     "main": "Deep fryer",
+     "p": 0.018
+    },
+    {
+     "main": "Toaster oven",
+     "p": 0.016
+    },
+    {
+     "main": "Griddle",
+     "p": 0.0018
+    },
+    {
+     "main": "Sous vide",
+     "p": 0.0016
+    },
+    {
+     "main": "Broiler",
+     "p": 0.0014
+    },
+    {
+     "main": "Panini press",
+     "p": 0.0012
+    },
+    {
+     "main": "Hot plate",
+     "p": 0.001
+    },
+    {
+     "main": "Convection oven",
+     "p": 0.0009
+    },
+    {
+     "main": "Dutch oven",
+     "p": 0.00078
+    },
+    {
+     "main": "Smoker",
+     "p": 0.00068
+    },
+    {
+     "main": "Instant Pot",
+     "p": 0.00059
+    },
+    {
+     "main": "Popcorn maker",
+     "p": 0.00052
+    },
+    {
+     "main": "Electric skillet",
+     "p": 0.00045
+    },
+    {
+     "main": "Fondue pot",
+     "p": 0.00039
+    },
+    {
+     "main": "Bread machine",
+     "p": 0.00034
+    },
+    {
+     "main": "Wood-fired oven",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Refrigerator",
+    "Blender",
+    "Freezer"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-that-keeps-things-cold",
+   "prompt": "Name something that keeps things cold.",
+   "topic": "Thermal Physics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Refrigerator",
+     "p": 0.15
+    },
+    {
+     "main": "Freezer",
+     "p": 0.13
+    },
+    {
+     "main": "Air conditioner",
+     "p": 0.11
+    },
+    {
+     "main": "Ice",
+     "p": 0.096
+    },
+    {
+     "main": "Cooler",
+     "p": 0.082
+    },
+    {
+     "main": "Fan",
+     "p": 0.071
+    },
+    {
+     "main": "Ice pack",
+     "p": 0.036
+    },
+    {
+     "main": "Evaporative cooler",
+     "p": 0.032
+    },
+    {
+     "main": "Insulated bottle",
+     "p": 0.029
+    },
+    {
+     "main": "Heat sink",
+     "p": 0.025
+    },
+    {
+     "main": "Radiator",
+     "p": 0.023
+    },
+    {
+     "main": "Sweat",
+     "p": 0.02
+    },
+    {
+     "main": "Dry ice",
+     "p": 0.018
+    },
+    {
+     "main": "Freezer bag",
+     "p": 0.016
+    },
+    {
+     "main": "Liquid nitrogen",
+     "p": 0.0018
+    },
+    {
+     "main": "Peltier cooler",
+     "p": 0.0016
+    },
+    {
+     "main": "Heat pump",
+     "p": 0.0014
+    },
+    {
+     "main": "Cooling tower",
+     "p": 0.0012
+    },
+    {
+     "main": "Swamp cooler",
+     "p": 0.001
+    },
+    {
+     "main": "Ice house",
+     "p": 0.0009
+    },
+    {
+     "main": "Cold room",
+     "p": 0.00078
+    },
+    {
+     "main": "Vacuum flask",
+     "p": 0.00068
+    },
+    {
+     "main": "Zeer pot",
+     "p": 0.00059
+    },
+    {
+     "main": "Thermoelectric fridge",
+     "p": 0.00052
+    },
+    {
+     "main": "Phase-change cooling vest",
+     "p": 0.00045
+    },
+    {
+     "main": "Cryostat",
+     "p": 0.00039
+    },
+    {
+     "main": "Snow cave",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "Oven",
+    "Heater",
+    "Toaster"
+   ]
+  },
+  {
+   "id": "physics-1:material-used-to-insulate-a-house",
+   "prompt": "Name a material used to insulate a house.",
+   "topic": "Thermal Physics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Fiberglass",
+     "p": 0.15
+    },
+    {
+     "main": "Foam",
+     "p": 0.13
+    },
+    {
+     "main": "Spray foam",
+     "p": 0.11
+    },
+    {
+     "main": "Cellulose",
+     "p": 0.097
+    },
+    {
+     "main": "Wool",
+     "p": 0.084
+    },
+    {
+     "main": "Bubble wrap",
+     "p": 0.072
+    },
+    {
+     "main": "Rock wool",
+     "aliases": [
+      "mineral wool"
+     ],
+     "p": 0.037
+    },
+    {
+     "main": "Polystyrene",
+     "p": 0.033
+    },
+    {
+     "main": "Styrofoam",
+     "p": 0.029
+    },
+    {
+     "main": "Double-pane windows",
+     "p": 0.026
+    },
+    {
+     "main": "Weatherstripping",
+     "p": 0.023
+    },
+    {
+     "main": "Straw bales",
+     "p": 0.021
+    },
+    {
+     "main": "Reflective foil",
+     "p": 0.018
+    },
+    {
+     "main": "Polyurethane",
+     "p": 0.0018
+    },
+    {
+     "main": "Cork",
+     "p": 0.0016
+    },
+    {
+     "main": "Aerogel",
+     "p": 0.0014
+    },
+    {
+     "main": "Denim insulation",
+     "p": 0.0012
+    },
+    {
+     "main": "Hemp",
+     "p": 0.0011
+    },
+    {
+     "main": "Vermiculite",
+     "p": 0.00092
+    },
+    {
+     "main": "Perlite",
+     "p": 0.0008
+    },
+    {
+     "main": "Radiant barrier",
+     "p": 0.00069
+    },
+    {
+     "main": "Insulated concrete forms",
+     "p": 0.0006
+    },
+    {
+     "main": "Structural insulated panels",
+     "p": 0.00052
+    },
+    {
+     "main": "Adobe",
+     "p": 0.00046
+    },
+    {
+     "main": "Sheep's wool",
+     "p": 0.0004
+    },
+    {
+     "main": "Cotton batting",
+     "p": 0.00035
+    },
+    {
+     "main": "Thermal curtains",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Copper",
+    "Aluminum foil tape",
+    "Glass windows"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-that-heats-up-because-of",
+   "prompt": "Name something that heats up because of friction.",
+   "topic": "Thermal Physics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Rubbing your hands",
+     "p": 0.15
+    },
+    {
+     "main": "Car brakes",
+     "p": 0.13
+    },
+    {
+     "main": "Striking a match",
+     "p": 0.11
+    },
+    {
+     "main": "Meteors",
+     "p": 0.098
+    },
+    {
+     "main": "Drill bits",
+     "p": 0.084
+    },
+    {
+     "main": "Tires",
+     "p": 0.072
+    },
+    {
+     "main": "Rope burn",
+     "p": 0.037
+    },
+    {
+     "main": "Bike brakes",
+     "p": 0.033
+    },
+    {
+     "main": "Sanding wood",
+     "p": 0.029
+    },
+    {
+     "main": "Space shuttle reentry",
+     "p": 0.026
+    },
+    {
+     "main": "Saw blades",
+     "p": 0.023
+    },
+    {
+     "main": "Starting a fire with sticks",
+     "p": 0.021
+    },
+    {
+     "main": "Sliding into base",
+     "p": 0.018
+    },
+    {
+     "main": "Engine pistons",
+     "p": 0.0018
+    },
+    {
+     "main": "Bearings without oil",
+     "p": 0.0016
+    },
+    {
+     "main": "Carpet burn",
+     "p": 0.0014
+    },
+    {
+     "main": "Skis on snow",
+     "p": 0.0012
+    },
+    {
+     "main": "Grinding wheel",
+     "p": 0.0011
+    },
+    {
+     "main": "Bow drill",
+     "p": 0.00092
+    },
+    {
+     "main": "Pencil eraser",
+     "p": 0.0008
+    },
+    {
+     "main": "Knife sharpening",
+     "p": 0.00069
+    },
+    {
+     "main": "Friction welding",
+     "p": 0.0006
+    },
+    {
+     "main": "Rubbing a balloon",
+     "p": 0.00053
+    },
+    {
+     "main": "Shooting star",
+     "p": 0.00046
+    },
+    {
+     "main": "Airplane leading edges",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Ice cube",
+    "Fan",
+    "Freezer"
+   ]
+  },
+  {
+   "id": "physics-1:satellite-spacecraft-or-space-station",
+   "prompt": "Name a satellite, spacecraft or space station.",
+   "topic": "Space and Gravity",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "International Space Station",
+     "aliases": [
+      "ISS"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Hubble Space Telescope",
+     "p": 0.13
+    },
+    {
+     "main": "Voyager 1",
+     "p": 0.11
+    },
+    {
+     "main": "Sputnik",
+     "p": 0.093
+    },
+    {
+     "main": "James Webb Space Telescope",
+     "p": 0.08
+    },
+    {
+     "main": "Apollo 11",
+     "p": 0.069
+    },
+    {
+     "main": "GPS satellites",
+     "p": 0.035
+    },
+    {
+     "main": "Voyager 2",
+     "p": 0.031
+    },
+    {
+     "main": "Mars rover",
+     "p": 0.028
+    },
+    {
+     "main": "Curiosity",
+     "p": 0.025
+    },
+    {
+     "main": "Perseverance",
+     "p": 0.022
+    },
+    {
+     "main": "New Horizons",
+     "p": 0.02
+    },
+    {
+     "main": "Space shuttle",
+     "p": 0.017
+    },
+    {
+     "main": "Starlink",
+     "p": 0.015
+    },
+    {
+     "main": "Cassini",
+     "p": 0.014
+    },
+    {
+     "main": "Juno",
+     "p": 0.012
+    },
+    {
+     "main": "Skylab",
+     "p": 0.0017
+    },
+    {
+     "main": "Mir",
+     "p": 0.0015
+    },
+    {
+     "main": "Tiangong",
+     "p": 0.0013
+    },
+    {
+     "main": "Pioneer 10",
+     "p": 0.0012
+    },
+    {
+     "main": "Kepler telescope",
+     "p": 0.001
+    },
+    {
+     "main": "Chandra X-ray Observatory",
+     "p": 0.00087
+    },
+    {
+     "main": "Parker Solar Probe",
+     "p": 0.00076
+    },
+    {
+     "main": "Rosetta",
+     "p": 0.00066
+    },
+    {
+     "main": "Galileo probe",
+     "p": 0.00057
+    },
+    {
+     "main": "Dawn",
+     "p": 0.0005
+    },
+    {
+     "main": "Spirit",
+     "p": 0.00043
+    },
+    {
+     "main": "Opportunity",
+     "p": 0.00038
+    },
+    {
+     "main": "Explorer 1",
+     "p": 0.00033
+    },
+    {
+     "main": "Telstar",
+     "p": 0.00029
+    },
+    {
+     "main": "Landsat",
+     "p": 0.00025
+    },
+    {
+     "main": "Osiris-REx",
+     "p": 0.00022
+    }
+   ],
+   "decoys": [
+    "Saturn V",
+    "Falcon 9",
+    "Comet"
+   ]
+  },
+  {
+   "id": "physics-1:rocket-or-launch-vehicle",
+   "prompt": "Name a rocket or launch vehicle.",
+   "topic": "Space and Gravity",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Saturn V",
+     "p": 0.15
+    },
+    {
+     "main": "Falcon 9",
+     "p": 0.13
+    },
+    {
+     "main": "Space Shuttle",
+     "p": 0.11
+    },
+    {
+     "main": "Starship",
+     "p": 0.096
+    },
+    {
+     "main": "SLS",
+     "aliases": [
+      "Space Launch System"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Falcon Heavy",
+     "p": 0.071
+    },
+    {
+     "main": "Atlas V",
+     "p": 0.036
+    },
+    {
+     "main": "Delta IV",
+     "p": 0.032
+    },
+    {
+     "main": "Soyuz",
+     "p": 0.029
+    },
+    {
+     "main": "V-2",
+     "p": 0.025
+    },
+    {
+     "main": "Ariane 5",
+     "p": 0.023
+    },
+    {
+     "main": "Titan",
+     "p": 0.02
+    },
+    {
+     "main": "New Glenn",
+     "p": 0.018
+    },
+    {
+     "main": "Electron",
+     "p": 0.016
+    },
+    {
+     "main": "Long March",
+     "p": 0.0018
+    },
+    {
+     "main": "Vulcan Centaur",
+     "p": 0.0016
+    },
+    {
+     "main": "Proton",
+     "p": 0.0014
+    },
+    {
+     "main": "Antares",
+     "p": 0.0012
+    },
+    {
+     "main": "Juno I",
+     "p": 0.001
+    },
+    {
+     "main": "Redstone",
+     "p": 0.0009
+    },
+    {
+     "main": "Vanguard",
+     "p": 0.00078
+    },
+    {
+     "main": "H-II",
+     "p": 0.00068
+    },
+    {
+     "main": "PSLV",
+     "p": 0.00059
+    },
+    {
+     "main": "Pegasus",
+     "p": 0.00051
+    },
+    {
+     "main": "Minotaur",
+     "p": 0.00045
+    },
+    {
+     "main": "N1",
+     "p": 0.00039
+    },
+    {
+     "main": "Energia",
+     "p": 0.00034
+    },
+    {
+     "main": "Ariane 6",
+     "p": 0.00029
+    },
+    {
+     "main": "New Shepard",
+     "p": 0.00026
+    }
+   ],
+   "decoys": [
+    "ISS",
+    "Hubble",
+    "Voyager 1"
+   ]
+  },
+  {
+   "id": "physics-1:activity-where-you-feel-strong-g-forces",
+   "prompt": "Name an activity where you feel strong g-forces.",
+   "topic": "Space and Gravity",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Roller coaster",
+     "p": 0.15
+    },
+    {
+     "main": "Fighter jet",
+     "p": 0.13
+    },
+    {
+     "main": "Rocket launch",
+     "p": 0.11
+    },
+    {
+     "main": "Car racing",
+     "p": 0.097
+    },
+    {
+     "main": "Skydiving",
+     "p": 0.084
+    },
+    {
+     "main": "Elevator",
+     "p": 0.072
+    },
+    {
+     "main": "Centrifuge training",
+     "p": 0.037
+    },
+    {
+     "main": "Bobsled",
+     "p": 0.033
+    },
+    {
+     "main": "Drop tower",
+     "p": 0.029
+    },
+    {
+     "main": "Formula 1 cornering",
+     "p": 0.026
+    },
+    {
+     "main": "Aerobatic flying",
+     "p": 0.023
+    },
+    {
+     "main": "Car crash",
+     "p": 0.021
+    },
+    {
+     "main": "Gravitron ride",
+     "p": 0.018
+    },
+    {
+     "main": "Astronaut reentry",
+     "p": 0.0018
+    },
+    {
+     "main": "Ejection seat",
+     "p": 0.0016
+    },
+    {
+     "main": "Luge",
+     "p": 0.0014
+    },
+    {
+     "main": "Motorcycle racing",
+     "p": 0.0012
+    },
+    {
+     "main": "Stunt plane",
+     "p": 0.0011
+    },
+    {
+     "main": "Water skiing",
+     "p": 0.00092
+    },
+    {
+     "main": "Bungee jumping",
+     "p": 0.0008
+    },
+    {
+     "main": "Ski jumping",
+     "p": 0.00069
+    },
+    {
+     "main": "Trampoline",
+     "p": 0.0006
+    },
+    {
+     "main": "Space shuttle launch",
+     "p": 0.00053
+    },
+    {
+     "main": "Zero-g flight",
+     "p": 0.00046
+    },
+    {
+     "main": "Dragster launch",
+     "p": 0.0004
+    },
+    {
+     "main": "Loop-the-loop",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Sleeping",
+    "Reading",
+    "Floating in a pool"
+   ]
+  },
+  {
+   "id": "physics-1:measuring-instrument-whose-name-ends-in-meter",
+   "prompt": "Name a measuring instrument whose name ends in \"-meter\".",
+   "topic": "Measurement and Tools",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Thermometer",
+     "p": 0.15
+    },
+    {
+     "main": "Speedometer",
+     "p": 0.13
+    },
+    {
+     "main": "Barometer",
+     "p": 0.11
+    },
+    {
+     "main": "Odometer",
+     "p": 0.094
+    },
+    {
+     "main": "Voltmeter",
+     "p": 0.081
+    },
+    {
+     "main": "Ammeter",
+     "p": 0.07
+    },
+    {
+     "main": "Pedometer",
+     "p": 0.035
+    },
+    {
+     "main": "Altimeter",
+     "p": 0.032
+    },
+    {
+     "main": "Accelerometer",
+     "p": 0.028
+    },
+    {
+     "main": "Multimeter",
+     "p": 0.025
+    },
+    {
+     "main": "Ohmmeter",
+     "p": 0.022
+    },
+    {
+     "main": "Tachometer",
+     "p": 0.02
+    },
+    {
+     "main": "Anemometer",
+     "p": 0.018
+    },
+    {
+     "main": "Hygrometer",
+     "p": 0.016
+    },
+    {
+     "main": "Seismometer",
+     "p": 0.014
+    },
+    {
+     "main": "Galvanometer",
+     "p": 0.0018
+    },
+    {
+     "main": "Spectrometer",
+     "p": 0.0015
+    },
+    {
+     "main": "Manometer",
+     "p": 0.0013
+    },
+    {
+     "main": "Hydrometer",
+     "p": 0.0012
+    },
+    {
+     "main": "Photometer",
+     "p": 0.001
+    },
+    {
+     "main": "Magnetometer",
+     "p": 0.00088
+    },
+    {
+     "main": "Pycnometer",
+     "p": 0.00077
+    },
+    {
+     "main": "Ammeter clamp",
+     "p": 0.00067
+    },
+    {
+     "main": "Viscometer",
+     "p": 0.00058
+    },
+    {
+     "main": "Interferometer",
+     "p": 0.00051
+    },
+    {
+     "main": "Calorimeter",
+     "p": 0.00044
+    },
+    {
+     "main": "Dosimeter",
+     "p": 0.00038
+    },
+    {
+     "main": "Sphygmomanometer",
+     "p": 0.00033
+    },
+    {
+     "main": "Inclinometer",
+     "p": 0.00029
+    },
+    {
+     "main": "Wattmeter",
+     "p": 0.00025
+    },
+    {
+     "main": "Densitometer",
+     "p": 0.00022
+    }
+   ],
+   "decoys": [
+    "Barometer reading",
+    "Meter stick",
+    "Kilometer"
+   ]
+  },
+  {
+   "id": "physics-1:device-that-measures-time",
+   "prompt": "Name a device that measures time.",
+   "topic": "Measurement and Tools",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Clock",
+     "p": 0.15
+    },
+    {
+     "main": "Watch",
+     "p": 0.13
+    },
+    {
+     "main": "Stopwatch",
+     "p": 0.11
+    },
+    {
+     "main": "Hourglass",
+     "p": 0.096
+    },
+    {
+     "main": "Sundial",
+     "p": 0.082
+    },
+    {
+     "main": "Timer",
+     "p": 0.071
+    },
+    {
+     "main": "Atomic clock",
+     "p": 0.036
+    },
+    {
+     "main": "Pendulum clock",
+     "p": 0.032
+    },
+    {
+     "main": "Water clock",
+     "p": 0.029
+    },
+    {
+     "main": "Smartwatch",
+     "p": 0.025
+    },
+    {
+     "main": "Alarm clock",
+     "p": 0.023
+    },
+    {
+     "main": "Grandfather clock",
+     "p": 0.02
+    },
+    {
+     "main": "Calendar",
+     "p": 0.018
+    },
+    {
+     "main": "Metronome",
+     "p": 0.016
+    },
+    {
+     "main": "Candle clock",
+     "p": 0.0018
+    },
+    {
+     "main": "Quartz clock",
+     "p": 0.0016
+    },
+    {
+     "main": "Chronometer",
+     "p": 0.0014
+    },
+    {
+     "main": "Cuckoo clock",
+     "p": 0.0012
+    },
+    {
+     "main": "Photogate timer",
+     "p": 0.001
+    },
+    {
+     "main": "Ticker tape timer",
+     "p": 0.0009
+    },
+    {
+     "main": "Incense clock",
+     "p": 0.00078
+    },
+    {
+     "main": "GPS satellite clock",
+     "p": 0.00068
+    },
+    {
+     "main": "Egg timer",
+     "p": 0.00059
+    },
+    {
+     "main": "Shot clock",
+     "p": 0.00052
+    },
+    {
+     "main": "Oscilloscope",
+     "p": 0.00045
+    },
+    {
+     "main": "Carbon dating",
+     "p": 0.00039
+    },
+    {
+     "main": "Tree rings",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "Thermometer",
+    "Scale",
+    "Ruler"
+   ]
+  },
+  {
+   "id": "physics-1:device-that-measures-mass-or-weight",
+   "prompt": "Name a device that measures mass or weight.",
+   "topic": "Measurement and Tools",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Bathroom scale",
+     "p": 0.15
+    },
+    {
+     "main": "Balance",
+     "p": 0.13
+    },
+    {
+     "main": "Spring scale",
+     "p": 0.11
+    },
+    {
+     "main": "Digital scale",
+     "p": 0.098
+    },
+    {
+     "main": "Kitchen scale",
+     "p": 0.084
+    },
+    {
+     "main": "Triple beam balance",
+     "p": 0.072
+    },
+    {
+     "main": "Truck scale",
+     "p": 0.037
+    },
+    {
+     "main": "Analytical balance",
+     "p": 0.033
+    },
+    {
+     "main": "Postal scale",
+     "p": 0.029
+    },
+    {
+     "main": "Luggage scale",
+     "p": 0.026
+    },
+    {
+     "main": "Baby scale",
+     "p": 0.023
+    },
+    {
+     "main": "Platform scale",
+     "p": 0.021
+    },
+    {
+     "main": "Hanging scale",
+     "p": 0.018
+    },
+    {
+     "main": "Load cell",
+     "p": 0.0018
+    },
+    {
+     "main": "Steelyard",
+     "p": 0.0016
+    },
+    {
+     "main": "Equal-arm balance",
+     "p": 0.0014
+    },
+    {
+     "main": "Torsion balance",
+     "p": 0.0012
+    },
+    {
+     "main": "Quartz crystal microbalance",
+     "p": 0.0011
+    },
+    {
+     "main": "Mass spectrometer",
+     "p": 0.00092
+    },
+    {
+     "main": "Weighbridge",
+     "p": 0.0008
+    },
+    {
+     "main": "Grocery produce scale",
+     "p": 0.00069
+    },
+    {
+     "main": "Jeweler's scale",
+     "p": 0.0006
+    },
+    {
+     "main": "Crane scale",
+     "p": 0.00053
+    },
+    {
+     "main": "Pan balance",
+     "p": 0.00046
+    },
+    {
+     "main": "Cavendish balance",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Ruler",
+    "Thermometer",
+    "Stopwatch"
+   ]
+  },
+  {
+   "id": "physics-1:sensor-in-a-smartphone",
+   "prompt": "Name a sensor in a smartphone.",
+   "topic": "Measurement and Tools",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Camera",
+     "p": 0.16
+    },
+    {
+     "main": "Microphone",
+     "p": 0.13
+    },
+    {
+     "main": "GPS",
+     "p": 0.12
+    },
+    {
+     "main": "Accelerometer",
+     "p": 0.1
+    },
+    {
+     "main": "Touchscreen",
+     "p": 0.086
+    },
+    {
+     "main": "Fingerprint sensor",
+     "p": 0.074
+    },
+    {
+     "main": "Gyroscope",
+     "p": 0.038
+    },
+    {
+     "main": "Compass",
+     "aliases": [
+      "magnetometer"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Light sensor",
+     "p": 0.03
+    },
+    {
+     "main": "Proximity sensor",
+     "p": 0.027
+    },
+    {
+     "main": "Barometer",
+     "p": 0.024
+    },
+    {
+     "main": "Face ID sensor",
+     "p": 0.021
+    },
+    {
+     "main": "Heart rate sensor",
+     "p": 0.0019
+    },
+    {
+     "main": "Infrared sensor",
+     "p": 0.0016
+    },
+    {
+     "main": "LiDAR",
+     "p": 0.0014
+    },
+    {
+     "main": "Hall effect sensor",
+     "p": 0.0012
+    },
+    {
+     "main": "Thermometer",
+     "p": 0.0011
+    },
+    {
+     "main": "Pedometer",
+     "p": 0.00094
+    },
+    {
+     "main": "Ambient light sensor",
+     "p": 0.00082
+    },
+    {
+     "main": "Ultra-wideband chip",
+     "p": 0.00071
+    },
+    {
+     "main": "NFC reader",
+     "p": 0.00062
+    },
+    {
+     "main": "Gravity sensor",
+     "p": 0.00054
+    },
+    {
+     "main": "Step counter",
+     "p": 0.00047
+    },
+    {
+     "main": "Humidity sensor",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Battery",
+    "Speaker",
+    "Processor"
+   ]
+  },
+  {
+   "id": "physics-1:tool-or-app-physics-students-use-to",
+   "prompt": "Name a tool or app physics students use to collect or analyze data.",
+   "topic": "Measurement and Tools",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "PhET simulations",
+     "p": 0.15
+    },
+    {
+     "main": "Desmos",
+     "p": 0.13
+    },
+    {
+     "main": "Excel",
+     "p": 0.11
+    },
+    {
+     "main": "Vernier sensors",
+     "p": 0.096
+    },
+    {
+     "main": "Logger Pro",
+     "p": 0.082
+    },
+    {
+     "main": "Graphing calculator",
+     "p": 0.071
+    },
+    {
+     "main": "Tracker video analysis",
+     "p": 0.036
+    },
+    {
+     "main": "Pivot Interactives",
+     "p": 0.032
+    },
+    {
+     "main": "Phyphox",
+     "p": 0.029
+    },
+    {
+     "main": "Google Sheets",
+     "p": 0.025
+    },
+    {
+     "main": "Pasco sensors",
+     "p": 0.023
+    },
+    {
+     "main": "Motion detector",
+     "p": 0.02
+    },
+    {
+     "main": "Photogate",
+     "p": 0.018
+    },
+    {
+     "main": "Slow-motion video",
+     "p": 0.016
+    },
+    {
+     "main": "Capstone",
+     "p": 0.0018
+    },
+    {
+     "main": "Vernier Graphical Analysis",
+     "p": 0.0016
+    },
+    {
+     "main": "GeoGebra",
+     "p": 0.0014
+    },
+    {
+     "main": "Python",
+     "p": 0.0012
+    },
+    {
+     "main": "Arduino",
+     "p": 0.001
+    },
+    {
+     "main": "Raspberry Pi",
+     "p": 0.0009
+    },
+    {
+     "main": "LabQuest",
+     "p": 0.00078
+    },
+    {
+     "main": "Algodoo",
+     "p": 0.00068
+    },
+    {
+     "main": "oPhysics",
+     "p": 0.00059
+    },
+    {
+     "main": "Wolfram Alpha",
+     "p": 0.00052
+    },
+    {
+     "main": "Coach 7",
+     "p": 0.00045
+    },
+    {
+     "main": "Audacity",
+     "p": 0.00039
+    },
+    {
+     "main": "Spectrum analyzer app",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "Microscope slide",
+    "Petri dish",
+    "Bunsen burner"
+   ]
+  },
+  {
+   "id": "physics-1:greek-letter-used-as-a-symbol-in",
+   "prompt": "Name a Greek letter used as a symbol in physics.",
+   "topic": "Measurement and Tools",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Theta",
+     "p": 0.15
+    },
+    {
+     "main": "Pi",
+     "p": 0.13
+    },
+    {
+     "main": "Delta",
+     "p": 0.11
+    },
+    {
+     "main": "Omega",
+     "p": 0.096
+    },
+    {
+     "main": "Alpha",
+     "p": 0.082
+    },
+    {
+     "main": "Lambda",
+     "p": 0.071
+    },
+    {
+     "main": "Mu",
+     "p": 0.036
+    },
+    {
+     "main": "Tau",
+     "p": 0.032
+    },
+    {
+     "main": "Rho",
+     "p": 0.029
+    },
+    {
+     "main": "Sigma",
+     "p": 0.025
+    },
+    {
+     "main": "Epsilon",
+     "p": 0.023
+    },
+    {
+     "main": "Phi",
+     "p": 0.02
+    },
+    {
+     "main": "Gamma",
+     "p": 0.018
+    },
+    {
+     "main": "Beta",
+     "p": 0.016
+    },
+    {
+     "main": "Eta",
+     "p": 0.0018
+    },
+    {
+     "main": "Kappa",
+     "p": 0.0016
+    },
+    {
+     "main": "Psi",
+     "p": 0.0014
+    },
+    {
+     "main": "Chi",
+     "p": 0.0012
+    },
+    {
+     "main": "Nu",
+     "p": 0.001
+    },
+    {
+     "main": "Xi",
+     "p": 0.0009
+    },
+    {
+     "main": "Zeta",
+     "p": 0.00078
+    },
+    {
+     "main": "Upsilon",
+     "p": 0.00068
+    },
+    {
+     "main": "Omicron",
+     "p": 0.00059
+    },
+    {
+     "main": "Iota",
+     "p": 0.00052
+    }
+   ],
+   "decoys": [
+    "X",
+    "Y",
+    "Z"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-measured-in-hertz",
+   "prompt": "Name something measured in hertz.",
+   "topic": "Measurement and Tools",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Sound pitch",
+     "aliases": [
+      "pitch"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Radio station frequency",
+     "p": 0.13
+    },
+    {
+     "main": "CPU clock speed",
+     "p": 0.11
+    },
+    {
+     "main": "Screen refresh rate",
+     "p": 0.098
+    },
+    {
+     "main": "Frequency of a wave",
+     "p": 0.084
+    },
+    {
+     "main": "Alternating current",
+     "p": 0.072
+    },
+    {
+     "main": "Musical notes",
+     "p": 0.037
+    },
+    {
+     "main": "Wi-Fi signal",
+     "p": 0.033
+    },
+    {
+     "main": "Heartbeat rate",
+     "p": 0.029
+    },
+    {
+     "main": "Pendulum swings per second",
+     "p": 0.026
+    },
+    {
+     "main": "Vibration of a guitar string",
+     "p": 0.023
+    },
+    {
+     "main": "Microwave oven waves",
+     "p": 0.021
+    },
+    {
+     "main": "Tuning fork",
+     "p": 0.018
+    },
+    {
+     "main": "Brain waves",
+     "p": 0.0018
+    },
+    {
+     "main": "Light frequency",
+     "p": 0.0016
+    },
+    {
+     "main": "Hummingbird wingbeats",
+     "p": 0.0014
+    },
+    {
+     "main": "Speaker frequency response",
+     "p": 0.0012
+    },
+    {
+     "main": "Sampling rate of audio",
+     "p": 0.0011
+    },
+    {
+     "main": "Ultrasound",
+     "p": 0.00092
+    },
+    {
+     "main": "Bluetooth signal",
+     "p": 0.0008
+    },
+    {
+     "main": "Hearing range",
+     "p": 0.00069
+    },
+    {
+     "main": "Engine RPM converted",
+     "p": 0.0006
+    },
+    {
+     "main": "Rotation rate",
+     "p": 0.00053
+    },
+    {
+     "main": "Strobe flashes",
+     "p": 0.00046
+    },
+    {
+     "main": "Bee wingbeats",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Mass",
+    "Temperature",
+    "Distance"
+   ]
+  },
+  {
+   "id": "physics-1:famous-physics-equation",
+   "prompt": "Name a famous physics equation.",
+   "topic": "Measurement and Tools",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "E=mc²",
+     "aliases": [
+      "mass-energy equivalence"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "F=ma",
+     "aliases": [
+      "Newton's second law"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "V=IR",
+     "aliases": [
+      "Ohm's law"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "KE=½mv²",
+     "aliases": [
+      "kinetic energy formula"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "p=mv",
+     "aliases": [
+      "momentum formula"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "PE=mgh",
+     "aliases": [
+      "gravitational potential energy formula"
+     ],
+     "p": 0.041
+    },
+    {
+     "main": "W=Fd",
+     "aliases": [
+      "work formula"
+     ],
+     "p": 0.037
+    },
+    {
+     "main": "F=Gm₁m₂/r²",
+     "aliases": [
+      "law of universal gravitation"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "v=fλ",
+     "aliases": [
+      "wave equation"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "F=-kx",
+     "aliases": [
+      "Hooke's law"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "P=W/t",
+     "aliases": [
+      "power formula"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "PV=nRT",
+     "aliases": [
+      "ideal gas law"
+     ],
+     "p": 0.0021
+    },
+    {
+     "main": "E=hf",
+     "aliases": [
+      "Planck's equation"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Schrödinger equation",
+     "p": 0.0016
+    },
+    {
+     "main": "Maxwell's equations",
+     "p": 0.0014
+    },
+    {
+     "main": "Einstein field equations",
+     "p": 0.0012
+    },
+    {
+     "main": "Bernoulli's equation",
+     "p": 0.001
+    },
+    {
+     "main": "F=qvB",
+     "aliases": [
+      "Lorentz force"
+     ],
+     "p": 0.00089
+    },
+    {
+     "main": "a=v²/r",
+     "aliases": [
+      "centripetal acceleration"
+     ],
+     "p": 0.00078
+    },
+    {
+     "main": "τ=rF",
+     "aliases": [
+      "torque formula"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Δx=v₀t+½at²",
+     "aliases": [
+      "kinematic equation"
+     ],
+     "p": 0.00059
+    }
+   ],
+   "decoys": [
+    "a²+b²=c²",
+    "y=mx+b"
+   ]
+  },
+  {
+   "id": "physics-1:fundamental-physical-constant",
+   "prompt": "Name a fundamental physical constant.",
+   "topic": "Measurement and Tools",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Speed of light",
+     "aliases": [
+      "c"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Gravitational constant",
+     "aliases": [
+      "big G"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Planck's constant",
+     "aliases": [
+      "h"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Acceleration due to gravity",
+     "aliases": [
+      "little g"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Avogadro's number",
+     "p": 0.094
+    },
+    {
+     "main": "Elementary charge",
+     "aliases": [
+      "e"
+     ],
+     "p": 0.041
+    },
+    {
+     "main": "Boltzmann constant",
+     "p": 0.037
+    },
+    {
+     "main": "Coulomb's constant",
+     "aliases": [
+      "k"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Electron mass",
+     "p": 0.029
+    },
+    {
+     "main": "Proton mass",
+     "p": 0.026
+    },
+    {
+     "main": "Permittivity of free space",
+     "p": 0.023
+    },
+    {
+     "main": "Fine-structure constant",
+     "p": 0.0021
+    },
+    {
+     "main": "Permeability of free space",
+     "p": 0.0018
+    },
+    {
+     "main": "Gas constant",
+     "aliases": [
+      "R"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Stefan-Boltzmann constant",
+     "p": 0.0014
+    },
+    {
+     "main": "Rydberg constant",
+     "p": 0.0012
+    },
+    {
+     "main": "Hubble constant",
+     "p": 0.001
+    },
+    {
+     "main": "Reduced Planck constant",
+     "aliases": [
+      "h-bar"
+     ],
+     "p": 0.00089
+    },
+    {
+     "main": "Faraday constant",
+     "p": 0.00078
+    },
+    {
+     "main": "Wien's constant",
+     "p": 0.00068
+    },
+    {
+     "main": "Cosmological constant",
+     "p": 0.00059
+    },
+    {
+     "main": "Neutron mass",
+     "p": 0.00051
+    }
+   ],
+   "decoys": [
+    "Pi",
+    "Euler's number",
+    "Golden ratio"
+   ]
+  },
+  {
+   "id": "physics-1:famous-physics-experiment",
+   "prompt": "Name a famous physics experiment.",
+   "topic": "History and Careers",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Galileo's Leaning Tower drop",
+     "p": 0.15
+    },
+    {
+     "main": "Newton's prism",
+     "p": 0.13
+    },
+    {
+     "main": "Ben Franklin's kite",
+     "p": 0.11
+    },
+    {
+     "main": "Cavendish experiment",
+     "p": 0.098
+    },
+    {
+     "main": "Double-slit experiment",
+     "p": 0.084
+    },
+    {
+     "main": "Rutherford gold foil experiment",
+     "p": 0.072
+    },
+    {
+     "main": "Millikan oil drop",
+     "p": 0.037
+    },
+    {
+     "main": "Michelson-Morley experiment",
+     "p": 0.033
+    },
+    {
+     "main": "Foucault pendulum",
+     "p": 0.029
+    },
+    {
+     "main": "Galileo's inclined planes",
+     "p": 0.026
+    },
+    {
+     "main": "Hammer and feather on the Moon",
+     "p": 0.023
+    },
+    {
+     "main": "Torricelli's barometer",
+     "p": 0.021
+    },
+    {
+     "main": "Oersted's compass",
+     "p": 0.018
+    },
+    {
+     "main": "Eddington eclipse expedition",
+     "p": 0.0018
+    },
+    {
+     "main": "Joule's paddle wheel",
+     "p": 0.0016
+    },
+    {
+     "main": "Faraday's induction ring",
+     "p": 0.0014
+    },
+    {
+     "main": "Hertz's radio waves",
+     "p": 0.0012
+    },
+    {
+     "main": "Stern-Gerlach experiment",
+     "p": 0.0011
+    },
+    {
+     "main": "Davisson-Germer experiment",
+     "p": 0.00092
+    },
+    {
+     "main": "Compton scattering",
+     "p": 0.0008
+    },
+    {
+     "main": "Pound-Rebka experiment",
+     "p": 0.00069
+    },
+    {
+     "main": "LIGO detection",
+     "p": 0.0006
+    },
+    {
+     "main": "Large Hadron Collider Higgs discovery",
+     "p": 0.00053
+    },
+    {
+     "main": "Magdeburg hemispheres",
+     "p": 0.00046
+    },
+    {
+     "main": "Eratosthenes measuring Earth",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Mendel's peas",
+    "Pavlov's dogs"
+   ]
+  },
+  {
+   "id": "physics-1:famous-thought-experiment-in-physics",
+   "prompt": "Name a famous thought experiment in physics.",
+   "topic": "History and Careers",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Schrödinger's cat",
+     "p": 0.17
+    },
+    {
+     "main": "Newton's cannonball",
+     "p": 0.15
+    },
+    {
+     "main": "Twin paradox",
+     "p": 0.13
+    },
+    {
+     "main": "Maxwell's demon",
+     "p": 0.11
+    },
+    {
+     "main": "Einstein's elevator",
+     "p": 0.094
+    },
+    {
+     "main": "Galileo's ship",
+     "p": 0.041
+    },
+    {
+     "main": "Chasing a light beam",
+     "p": 0.037
+    },
+    {
+     "main": "Ladder paradox",
+     "p": 0.033
+    },
+    {
+     "main": "Newton's bucket",
+     "p": 0.029
+    },
+    {
+     "main": "Laplace's demon",
+     "p": 0.026
+    },
+    {
+     "main": "Grandfather paradox",
+     "p": 0.023
+    },
+    {
+     "main": "EPR paradox",
+     "p": 0.0021
+    },
+    {
+     "main": "Heisenberg's microscope",
+     "p": 0.0018
+    },
+    {
+     "main": "Wigner's friend",
+     "p": 0.0016
+    },
+    {
+     "main": "Quantum suicide",
+     "p": 0.0014
+    },
+    {
+     "main": "Galileo's falling bodies",
+     "p": 0.0012
+    },
+    {
+     "main": "Olbers' paradox",
+     "p": 0.001
+    },
+    {
+     "main": "Feynman's sprinkler",
+     "p": 0.00089
+    },
+    {
+     "main": "Brownian ratchet",
+     "p": 0.00078
+    },
+    {
+     "main": "Bell's spaceship paradox",
+     "p": 0.00068
+    },
+    {
+     "main": "Boltzmann brain",
+     "p": 0.00059
+    },
+    {
+     "main": "Stevin's chain",
+     "p": 0.00051
+    },
+    {
+     "main": "Elitzur-Vaidman bomb tester",
+     "p": 0.00044
+    }
+   ],
+   "decoys": [
+    "Pavlov's dog",
+    "Trolley problem"
+   ]
+  },
+  {
+   "id": "physics-1:branch-of-physics",
+   "prompt": "Name a branch of physics.",
+   "topic": "History and Careers",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mechanics",
+     "p": 0.15
+    },
+    {
+     "main": "Thermodynamics",
+     "p": 0.13
+    },
+    {
+     "main": "Optics",
+     "p": 0.11
+    },
+    {
+     "main": "Electromagnetism",
+     "p": 0.094
+    },
+    {
+     "main": "Quantum mechanics",
+     "p": 0.081
+    },
+    {
+     "main": "Nuclear physics",
+     "p": 0.07
+    },
+    {
+     "main": "Astrophysics",
+     "p": 0.035
+    },
+    {
+     "main": "Relativity",
+     "p": 0.032
+    },
+    {
+     "main": "Acoustics",
+     "p": 0.028
+    },
+    {
+     "main": "Particle physics",
+     "p": 0.025
+    },
+    {
+     "main": "Fluid dynamics",
+     "p": 0.022
+    },
+    {
+     "main": "Kinematics",
+     "p": 0.02
+    },
+    {
+     "main": "Electricity",
+     "p": 0.018
+    },
+    {
+     "main": "Atomic physics",
+     "p": 0.016
+    },
+    {
+     "main": "Biophysics",
+     "p": 0.014
+    },
+    {
+     "main": "Condensed matter physics",
+     "p": 0.0018
+    },
+    {
+     "main": "Plasma physics",
+     "p": 0.0015
+    },
+    {
+     "main": "Geophysics",
+     "p": 0.0013
+    },
+    {
+     "main": "Cosmology",
+     "p": 0.0012
+    },
+    {
+     "main": "Statistical mechanics",
+     "p": 0.001
+    },
+    {
+     "main": "Solid-state physics",
+     "p": 0.00088
+    },
+    {
+     "main": "Medical physics",
+     "p": 0.00077
+    },
+    {
+     "main": "Quantum field theory",
+     "p": 0.00067
+    },
+    {
+     "main": "String theory",
+     "p": 0.00058
+    },
+    {
+     "main": "Photonics",
+     "p": 0.00051
+    },
+    {
+     "main": "Rheology",
+     "p": 0.00044
+    },
+    {
+     "main": "High-energy physics",
+     "p": 0.00038
+    },
+    {
+     "main": "Electrodynamics",
+     "p": 0.00033
+    },
+    {
+     "main": "Computational physics",
+     "p": 0.00029
+    }
+   ],
+   "decoys": [
+    "Organic chemistry",
+    "Botany",
+    "Algebra"
+   ]
+  },
+  {
+   "id": "physics-1:job-that-uses-physics",
+   "prompt": "Name a job that uses physics.",
+   "topic": "History and Careers",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Engineer",
+     "p": 0.15
+    },
+    {
+     "main": "Physicist",
+     "p": 0.13
+    },
+    {
+     "main": "Astronaut",
+     "p": 0.11
+    },
+    {
+     "main": "Pilot",
+     "p": 0.096
+    },
+    {
+     "main": "Physics teacher",
+     "p": 0.082
+    },
+    {
+     "main": "Architect",
+     "p": 0.071
+    },
+    {
+     "main": "Mechanical engineer",
+     "p": 0.036
+    },
+    {
+     "main": "Electrician",
+     "p": 0.032
+    },
+    {
+     "main": "Astronomer",
+     "p": 0.029
+    },
+    {
+     "main": "Civil engineer",
+     "p": 0.025
+    },
+    {
+     "main": "Aerospace engineer",
+     "p": 0.023
+    },
+    {
+     "main": "Radiologist",
+     "p": 0.02
+    },
+    {
+     "main": "Meteorologist",
+     "p": 0.018
+    },
+    {
+     "main": "Video game developer",
+     "p": 0.016
+    },
+    {
+     "main": "Medical physicist",
+     "p": 0.0018
+    },
+    {
+     "main": "Acoustician",
+     "p": 0.0016
+    },
+    {
+     "main": "Seismologist",
+     "p": 0.0014
+    },
+    {
+     "main": "Crash reconstructionist",
+     "p": 0.0012
+    },
+    {
+     "main": "Sound engineer",
+     "p": 0.001
+    },
+    {
+     "main": "Optometrist",
+     "p": 0.0009
+    },
+    {
+     "main": "Physical therapist",
+     "p": 0.00078
+    },
+    {
+     "main": "Nuclear engineer",
+     "p": 0.00068
+    },
+    {
+     "main": "Rocket scientist",
+     "p": 0.00059
+    },
+    {
+     "main": "Data scientist",
+     "p": 0.00052
+    },
+    {
+     "main": "Patent examiner",
+     "p": 0.00045
+    },
+    {
+     "main": "Special effects artist",
+     "p": 0.00039
+    },
+    {
+     "main": "Roller coaster designer",
+     "p": 0.00034
+    },
+    {
+     "main": "Race car engineer",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Poet",
+    "Chef",
+    "Lawyer"
+   ]
+  },
+  {
+   "id": "physics-1:physics-word-that-means-something-else-in",
+   "prompt": "Name a physics word that means something else in everyday speech.",
+   "topic": "History and Careers",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Work",
+     "p": 0.15
+    },
+    {
+     "main": "Power",
+     "p": 0.13
+    },
+    {
+     "main": "Energy",
+     "p": 0.11
+    },
+    {
+     "main": "Force",
+     "p": 0.096
+    },
+    {
+     "main": "Momentum",
+     "p": 0.082
+    },
+    {
+     "main": "Speed",
+     "p": 0.071
+    },
+    {
+     "main": "Pressure",
+     "p": 0.036
+    },
+    {
+     "main": "Mass",
+     "p": 0.032
+    },
+    {
+     "main": "Weight",
+     "p": 0.029
+    },
+    {
+     "main": "Heat",
+     "p": 0.025
+    },
+    {
+     "main": "Acceleration",
+     "p": 0.023
+    },
+    {
+     "main": "Charge",
+     "p": 0.02
+    },
+    {
+     "main": "Resistance",
+     "p": 0.018
+    },
+    {
+     "main": "Tension",
+     "p": 0.016
+    },
+    {
+     "main": "Inertia",
+     "p": 0.0018
+    },
+    {
+     "main": "Impulse",
+     "p": 0.0016
+    },
+    {
+     "main": "Field",
+     "p": 0.0014
+    },
+    {
+     "main": "Wave",
+     "p": 0.0012
+    },
+    {
+     "main": "Frequency",
+     "p": 0.001
+    },
+    {
+     "main": "Current",
+     "p": 0.0009
+    },
+    {
+     "main": "Potential",
+     "p": 0.00078
+    },
+    {
+     "main": "Friction",
+     "p": 0.00068
+    },
+    {
+     "main": "Torque",
+     "p": 0.00059
+    },
+    {
+     "main": "Velocity",
+     "p": 0.00051
+    },
+    {
+     "main": "Gravity",
+     "p": 0.00045
+    },
+    {
+     "main": "Radiation",
+     "p": 0.00039
+    },
+    {
+     "main": "Matter",
+     "p": 0.00034
+    },
+    {
+     "main": "Spin",
+     "p": 0.00029
+    },
+    {
+     "main": "Quantum leap",
+     "p": 0.00026
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Sonnet"
+   ]
+  },
+  {
+   "id": "physics-1:topic-covered-in-a-physics-1-course",
+   "prompt": "Name a topic covered in a Physics 1 course.",
+   "topic": "History and Careers",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Kinematics",
+     "p": 0.15
+    },
+    {
+     "main": "Forces",
+     "p": 0.13
+    },
+    {
+     "main": "Energy",
+     "p": 0.11
+    },
+    {
+     "main": "Momentum",
+     "p": 0.096
+    },
+    {
+     "main": "Newton's laws",
+     "p": 0.082
+    },
+    {
+     "main": "Projectile motion",
+     "p": 0.071
+    },
+    {
+     "main": "Circular motion",
+     "p": 0.036
+    },
+    {
+     "main": "Gravitation",
+     "p": 0.032
+    },
+    {
+     "main": "Rotation",
+     "p": 0.029
+    },
+    {
+     "main": "Torque",
+     "p": 0.025
+    },
+    {
+     "main": "Simple harmonic motion",
+     "p": 0.023
+    },
+    {
+     "main": "Work",
+     "p": 0.02
+    },
+    {
+     "main": "Fluids",
+     "p": 0.018
+    },
+    {
+     "main": "Waves",
+     "p": 0.016
+    },
+    {
+     "main": "Angular momentum",
+     "p": 0.0018
+    },
+    {
+     "main": "Conservation of energy",
+     "p": 0.0016
+    },
+    {
+     "main": "Collisions",
+     "p": 0.0014
+    },
+    {
+     "main": "Impulse",
+     "p": 0.0012
+    },
+    {
+     "main": "Rotational kinematics",
+     "p": 0.001
+    },
+    {
+     "main": "Buoyancy",
+     "p": 0.0009
+    },
+    {
+     "main": "Bernoulli's principle",
+     "p": 0.00078
+    },
+    {
+     "main": "Free-body diagrams",
+     "p": 0.00068
+    },
+    {
+     "main": "Friction",
+     "p": 0.00059
+    },
+    {
+     "main": "Hooke's law",
+     "p": 0.00052
+    },
+    {
+     "main": "Pendulums",
+     "p": 0.00045
+    },
+    {
+     "main": "Universal gravitation",
+     "p": 0.00039
+    },
+    {
+     "main": "Power",
+     "p": 0.00034
+    },
+    {
+     "main": "Systems",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Organic chemistry",
+    "Derivatives"
+   ]
+  },
+  {
+   "id": "physics-1:playground-ride-and-the-physics-behind-it",
+   "prompt": "Name a playground ride and the physics behind it.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Swing",
+     "p": 0.15
+    },
+    {
+     "main": "Slide",
+     "p": 0.13
+    },
+    {
+     "main": "Seesaw",
+     "p": 0.11
+    },
+    {
+     "main": "Merry-go-round",
+     "p": 0.098
+    },
+    {
+     "main": "Monkey bars",
+     "p": 0.084
+    },
+    {
+     "main": "Trampoline",
+     "p": 0.072
+    },
+    {
+     "main": "Zipline",
+     "p": 0.037
+    },
+    {
+     "main": "Spring rider",
+     "p": 0.033
+    },
+    {
+     "main": "Tire swing",
+     "p": 0.029
+    },
+    {
+     "main": "Spiral slide",
+     "p": 0.026
+    },
+    {
+     "main": "Tetherball",
+     "p": 0.023
+    },
+    {
+     "main": "Climbing wall",
+     "p": 0.021
+    },
+    {
+     "main": "Sandbox",
+     "p": 0.018
+    },
+    {
+     "main": "Teeter-totter",
+     "p": 0.0018
+    },
+    {
+     "main": "Rope bridge",
+     "p": 0.0016
+    },
+    {
+     "main": "Fireman's pole",
+     "p": 0.0014
+    },
+    {
+     "main": "Spinning cup",
+     "p": 0.0012
+    },
+    {
+     "main": "Sky wheel",
+     "p": 0.0011
+    },
+    {
+     "main": "Balance beam",
+     "p": 0.00092
+    },
+    {
+     "main": "Rope swing",
+     "p": 0.0008
+    },
+    {
+     "main": "Pogo stick",
+     "p": 0.00069
+    },
+    {
+     "main": "Hamster wheel",
+     "p": 0.0006
+    },
+    {
+     "main": "Spinner bowl",
+     "p": 0.00053
+    },
+    {
+     "main": "Rocking horse",
+     "p": 0.00046
+    },
+    {
+     "main": "Glider swing",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Ferris wheel",
+    "Roller coaster"
+   ]
+  },
+  {
+   "id": "physics-1:toy-that-shows-a-physics-idea",
+   "prompt": "Name a toy that shows a physics idea.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Yo-yo",
+     "p": 0.15
+    },
+    {
+     "main": "Slinky",
+     "p": 0.13
+    },
+    {
+     "main": "Spinning top",
+     "p": 0.11
+    },
+    {
+     "main": "Newton's cradle",
+     "p": 0.094
+    },
+    {
+     "main": "Kite",
+     "p": 0.081
+    },
+    {
+     "main": "Paper airplane",
+     "p": 0.07
+    },
+    {
+     "main": "Gyroscope",
+     "p": 0.035
+    },
+    {
+     "main": "Boomerang",
+     "p": 0.032
+    },
+    {
+     "main": "Frisbee",
+     "p": 0.028
+    },
+    {
+     "main": "Drinking bird",
+     "p": 0.025
+    },
+    {
+     "main": "Hot Wheels",
+     "p": 0.022
+    },
+    {
+     "main": "Balloon rocket",
+     "p": 0.02
+    },
+    {
+     "main": "Water rocket",
+     "p": 0.018
+    },
+    {
+     "main": "Marble run",
+     "p": 0.016
+    },
+    {
+     "main": "Pinwheel",
+     "p": 0.014
+    },
+    {
+     "main": "Rattleback",
+     "p": 0.0018
+    },
+    {
+     "main": "Levitron",
+     "p": 0.0015
+    },
+    {
+     "main": "Tippe top",
+     "p": 0.0013
+    },
+    {
+     "main": "Fidget spinner",
+     "p": 0.0012
+    },
+    {
+     "main": "Galileo thermometer",
+     "p": 0.001
+    },
+    {
+     "main": "Radiometer",
+     "p": 0.00088
+    },
+    {
+     "main": "Bottle rocket",
+     "p": 0.00077
+    },
+    {
+     "main": "Hovercraft toy",
+     "p": 0.00067
+    },
+    {
+     "main": "Magnetic putty",
+     "p": 0.00058
+    },
+    {
+     "main": "Stomp rocket",
+     "p": 0.00051
+    },
+    {
+     "main": "Pendulum wave",
+     "p": 0.00044
+    },
+    {
+     "main": "Spinning penny",
+     "p": 0.00038
+    },
+    {
+     "main": "Lava lamp",
+     "p": 0.00033
+    },
+    {
+     "main": "Kaleidoscope",
+     "p": 0.00029
+    }
+   ],
+   "decoys": [
+    "Doll",
+    "Puzzle",
+    "Board game"
+   ]
+  },
+  {
+   "id": "physics-1:famous-physics-classroom-demonstration",
+   "prompt": "Name a famous physics classroom demonstration.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Bed of nails",
+     "p": 0.15
+    },
+    {
+     "main": "Tablecloth pull",
+     "p": 0.13
+    },
+    {
+     "main": "Egg drop",
+     "p": 0.11
+    },
+    {
+     "main": "Van de Graaff hair",
+     "p": 0.098
+    },
+    {
+     "main": "Newton's cradle",
+     "p": 0.084
+    },
+    {
+     "main": "Water bucket swing",
+     "p": 0.072
+    },
+    {
+     "main": "Spinning stool with weights",
+     "p": 0.037
+    },
+    {
+     "main": "Monkey and hunter",
+     "p": 0.033
+    },
+    {
+     "main": "Ring and disk race",
+     "p": 0.029
+    },
+    {
+     "main": "Bowling ball pendulum",
+     "p": 0.026
+    },
+    {
+     "main": "Can crush",
+     "p": 0.023
+    },
+    {
+     "main": "Balloon rocket",
+     "p": 0.021
+    },
+    {
+     "main": "Coin and feather tube",
+     "p": 0.018
+    },
+    {
+     "main": "Rubens' tube",
+     "p": 0.0018
+    },
+    {
+     "main": "Chladni plates",
+     "p": 0.0016
+    },
+    {
+     "main": "Leidenfrost effect",
+     "p": 0.0014
+    },
+    {
+     "main": "Levitating magnet",
+     "p": 0.0012
+    },
+    {
+     "main": "Bicycle wheel gyroscope",
+     "p": 0.0011
+    },
+    {
+     "main": "Hovercraft",
+     "p": 0.00092
+    },
+    {
+     "main": "Exploding watermelon",
+     "p": 0.0008
+    },
+    {
+     "main": "Cloud in a bottle",
+     "p": 0.00069
+    },
+    {
+     "main": "Dropping a slinky",
+     "p": 0.0006
+    },
+    {
+     "main": "Magnet down a copper pipe",
+     "p": 0.00053
+    },
+    {
+     "main": "Singing rod",
+     "p": 0.00046
+    },
+    {
+     "main": "Mousetrap chain reaction",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Titration",
+    "Dissection"
+   ]
+  },
+  {
+   "id": "physics-1:part-of-an-airplane",
+   "prompt": "Name a part of an airplane.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Wings",
+     "p": 0.15
+    },
+    {
+     "main": "Engines",
+     "p": 0.13
+    },
+    {
+     "main": "Tail",
+     "p": 0.11
+    },
+    {
+     "main": "Cockpit",
+     "p": 0.094
+    },
+    {
+     "main": "Fuselage",
+     "p": 0.081
+    },
+    {
+     "main": "Landing gear",
+     "p": 0.07
+    },
+    {
+     "main": "Flaps",
+     "p": 0.035
+    },
+    {
+     "main": "Ailerons",
+     "p": 0.032
+    },
+    {
+     "main": "Rudder",
+     "p": 0.028
+    },
+    {
+     "main": "Elevator",
+     "p": 0.025
+    },
+    {
+     "main": "Propeller",
+     "p": 0.022
+    },
+    {
+     "main": "Slats",
+     "p": 0.02
+    },
+    {
+     "main": "Spoilers",
+     "p": 0.018
+    },
+    {
+     "main": "Stabilizer",
+     "p": 0.016
+    },
+    {
+     "main": "Winglets",
+     "p": 0.014
+    },
+    {
+     "main": "Vertical stabilizer",
+     "p": 0.0018
+    },
+    {
+     "main": "Horizontal stabilizer",
+     "p": 0.0015
+    },
+    {
+     "main": "Empennage",
+     "p": 0.0013
+    },
+    {
+     "main": "Nacelle",
+     "p": 0.0012
+    },
+    {
+     "main": "Pitot tube",
+     "p": 0.001
+    },
+    {
+     "main": "Yoke",
+     "p": 0.00088
+    },
+    {
+     "main": "Throttle",
+     "p": 0.00077
+    },
+    {
+     "main": "Black box",
+     "p": 0.00067
+    },
+    {
+     "main": "Trim tab",
+     "p": 0.00058
+    },
+    {
+     "main": "Leading edge",
+     "p": 0.00051
+    },
+    {
+     "main": "Trailing edge",
+     "p": 0.00044
+    },
+    {
+     "main": "Jet bridge door",
+     "p": 0.00038
+    },
+    {
+     "main": "Auxiliary power unit",
+     "p": 0.00033
+    },
+    {
+     "main": "Cargo hold",
+     "p": 0.00029
+    }
+   ],
+   "decoys": [
+    "Mast",
+    "Keel",
+    "Hull"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-that-flies-but-isnt-an",
+   "prompt": "Name something that flies but isn't an airplane.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Helicopter",
+     "p": 0.15
+    },
+    {
+     "main": "Kite",
+     "p": 0.13
+    },
+    {
+     "main": "Hot air balloon",
+     "p": 0.11
+    },
+    {
+     "main": "Drone",
+     "p": 0.094
+    },
+    {
+     "main": "Bird",
+     "p": 0.081
+    },
+    {
+     "main": "Rocket",
+     "p": 0.07
+    },
+    {
+     "main": "Glider",
+     "p": 0.035
+    },
+    {
+     "main": "Blimp",
+     "p": 0.032
+    },
+    {
+     "main": "Parachute",
+     "p": 0.028
+    },
+    {
+     "main": "Hang glider",
+     "p": 0.025
+    },
+    {
+     "main": "Paper airplane",
+     "p": 0.022
+    },
+    {
+     "main": "Frisbee",
+     "p": 0.02
+    },
+    {
+     "main": "Paraglider",
+     "p": 0.018
+    },
+    {
+     "main": "Butterfly",
+     "p": 0.016
+    },
+    {
+     "main": "Bat",
+     "p": 0.014
+    },
+    {
+     "main": "Zeppelin",
+     "p": 0.0018
+    },
+    {
+     "main": "Autogyro",
+     "p": 0.0015
+    },
+    {
+     "main": "Hovercraft",
+     "p": 0.0013
+    },
+    {
+     "main": "Jetpack",
+     "p": 0.0012
+    },
+    {
+     "main": "Wingsuit",
+     "p": 0.001
+    },
+    {
+     "main": "Tiltrotor",
+     "p": 0.00088
+    },
+    {
+     "main": "Maple seed",
+     "p": 0.00077
+    },
+    {
+     "main": "Flying squirrel",
+     "p": 0.00067
+    },
+    {
+     "main": "Flying fish",
+     "p": 0.00058
+    },
+    {
+     "main": "Space shuttle",
+     "p": 0.00051
+    },
+    {
+     "main": "Weather balloon",
+     "p": 0.00044
+    },
+    {
+     "main": "Quadcopter",
+     "p": 0.00038
+    },
+    {
+     "main": "Sky lantern",
+     "p": 0.00033
+    },
+    {
+     "main": "Boomerang",
+     "p": 0.00029
+    }
+   ],
+   "decoys": [
+    "Submarine",
+    "Train",
+    "Car"
+   ]
+  },
+  {
+   "id": "physics-1:type-of-bridge",
+   "prompt": "Name a type of bridge.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Suspension bridge",
+     "p": 0.16
+    },
+    {
+     "main": "Arch bridge",
+     "p": 0.13
+    },
+    {
+     "main": "Beam bridge",
+     "p": 0.12
+    },
+    {
+     "main": "Truss bridge",
+     "p": 0.1
+    },
+    {
+     "main": "Drawbridge",
+     "p": 0.086
+    },
+    {
+     "main": "Covered bridge",
+     "p": 0.074
+    },
+    {
+     "main": "Cable-stayed bridge",
+     "p": 0.038
+    },
+    {
+     "main": "Cantilever bridge",
+     "p": 0.033
+    },
+    {
+     "main": "Footbridge",
+     "p": 0.03
+    },
+    {
+     "main": "Rope bridge",
+     "p": 0.026
+    },
+    {
+     "main": "Swing bridge",
+     "p": 0.024
+    },
+    {
+     "main": "Pontoon bridge",
+     "p": 0.021
+    },
+    {
+     "main": "Bascule bridge",
+     "p": 0.0019
+    },
+    {
+     "main": "Lift bridge",
+     "p": 0.0016
+    },
+    {
+     "main": "Tied-arch bridge",
+     "p": 0.0014
+    },
+    {
+     "main": "Viaduct",
+     "p": 0.0012
+    },
+    {
+     "main": "Aqueduct",
+     "p": 0.0011
+    },
+    {
+     "main": "Clapper bridge",
+     "p": 0.00094
+    },
+    {
+     "main": "Moon bridge",
+     "p": 0.00081
+    },
+    {
+     "main": "Box girder bridge",
+     "p": 0.00071
+    },
+    {
+     "main": "Stressed ribbon bridge",
+     "p": 0.00062
+    },
+    {
+     "main": "Bailey bridge",
+     "p": 0.00054
+    },
+    {
+     "main": "Transporter bridge",
+     "p": 0.00047
+    },
+    {
+     "main": "Living root bridge",
+     "p": 0.00041
+    },
+    {
+     "main": "Self-anchored suspension bridge",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Tunnel",
+    "Dam",
+    "Overpass ramp"
+   ]
+  },
+  {
+   "id": "physics-1:object-designed-to-be-aerodynamic",
+   "prompt": "Name an object designed to be aerodynamic.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Airplane",
+     "p": 0.15
+    },
+    {
+     "main": "Race car",
+     "p": 0.13
+    },
+    {
+     "main": "Bullet train",
+     "p": 0.11
+    },
+    {
+     "main": "Rocket",
+     "p": 0.096
+    },
+    {
+     "main": "Bike helmet",
+     "p": 0.082
+    },
+    {
+     "main": "Golf ball",
+     "p": 0.071
+    },
+    {
+     "main": "Javelin",
+     "p": 0.036
+    },
+    {
+     "main": "Arrow",
+     "p": 0.032
+    },
+    {
+     "main": "Sports car",
+     "p": 0.029
+    },
+    {
+     "main": "Glider",
+     "p": 0.025
+    },
+    {
+     "main": "Frisbee",
+     "p": 0.023
+    },
+    {
+     "main": "Paper airplane",
+     "p": 0.02
+    },
+    {
+     "main": "Skis",
+     "p": 0.018
+    },
+    {
+     "main": "Swimsuit",
+     "p": 0.016
+    },
+    {
+     "main": "Speed skating suit",
+     "p": 0.0018
+    },
+    {
+     "main": "Time trial bike",
+     "p": 0.0016
+    },
+    {
+     "main": "Bobsled",
+     "p": 0.0014
+    },
+    {
+     "main": "Boomerang",
+     "p": 0.0012
+    },
+    {
+     "main": "Dart",
+     "p": 0.001
+    },
+    {
+     "main": "Spoiler",
+     "p": 0.0009
+    },
+    {
+     "main": "Wingsuit",
+     "p": 0.00078
+    },
+    {
+     "main": "Football",
+     "p": 0.00068
+    },
+    {
+     "main": "Shuttlecock",
+     "p": 0.00059
+    },
+    {
+     "main": "Kite",
+     "p": 0.00052
+    },
+    {
+     "main": "Drone",
+     "p": 0.00045
+    },
+    {
+     "main": "Wind turbine blade",
+     "p": 0.00039
+    },
+    {
+     "main": "Racing bike wheel",
+     "p": 0.00034
+    },
+    {
+     "main": "Cyclist's helmet",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Brick",
+    "Parachute",
+    "Umbrella"
+   ]
+  },
+  {
+   "id": "physics-1:sport-where-athletes-reach-very-high-speeds",
+   "prompt": "Name a sport where athletes reach very high speeds.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Skiing",
+     "p": 0.15
+    },
+    {
+     "main": "Cycling",
+     "p": 0.13
+    },
+    {
+     "main": "Car racing",
+     "p": 0.11
+    },
+    {
+     "main": "Bobsled",
+     "p": 0.098
+    },
+    {
+     "main": "Skydiving",
+     "p": 0.084
+    },
+    {
+     "main": "Speed skating",
+     "p": 0.072
+    },
+    {
+     "main": "Luge",
+     "p": 0.037
+    },
+    {
+     "main": "Motorcycle racing",
+     "p": 0.033
+    },
+    {
+     "main": "Downhill skateboarding",
+     "p": 0.029
+    },
+    {
+     "main": "Ski jumping",
+     "p": 0.026
+    },
+    {
+     "main": "Horse racing",
+     "p": 0.023
+    },
+    {
+     "main": "Sprinting",
+     "p": 0.021
+    },
+    {
+     "main": "Formula 1",
+     "p": 0.018
+    },
+    {
+     "main": "Skeleton",
+     "p": 0.0018
+    },
+    {
+     "main": "Speed skiing",
+     "p": 0.0016
+    },
+    {
+     "main": "Drag racing",
+     "p": 0.0014
+    },
+    {
+     "main": "Powerboat racing",
+     "p": 0.0012
+    },
+    {
+     "main": "Air racing",
+     "p": 0.0011
+    },
+    {
+     "main": "Wingsuit flying",
+     "p": 0.00092
+    },
+    {
+     "main": "Track cycling",
+     "p": 0.0008
+    },
+    {
+     "main": "Land sailing",
+     "p": 0.00069
+    },
+    {
+     "main": "Cliff diving",
+     "p": 0.0006
+    },
+    {
+     "main": "Jai alai",
+     "p": 0.00053
+    },
+    {
+     "main": "Downhill mountain biking",
+     "p": 0.00046
+    },
+    {
+     "main": "Snowboard cross",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Chess",
+    "Golf putting",
+    "Bowling"
+   ]
+  },
+  {
+   "id": "physics-1:activity-that-depends-on-balance-and-center",
+   "prompt": "Name an activity that depends on balance and center of gravity.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Tightrope walking",
+     "p": 0.15
+    },
+    {
+     "main": "Yoga",
+     "p": 0.13
+    },
+    {
+     "main": "Gymnastics",
+     "p": 0.11
+    },
+    {
+     "main": "Surfing",
+     "p": 0.096
+    },
+    {
+     "main": "Skateboarding",
+     "p": 0.082
+    },
+    {
+     "main": "Riding a bike",
+     "p": 0.071
+    },
+    {
+     "main": "Ballet",
+     "p": 0.036
+    },
+    {
+     "main": "Snowboarding",
+     "p": 0.032
+    },
+    {
+     "main": "Balance beam",
+     "p": 0.029
+    },
+    {
+     "main": "Unicycling",
+     "p": 0.025
+    },
+    {
+     "main": "Rock climbing",
+     "p": 0.023
+    },
+    {
+     "main": "Standing on one leg",
+     "p": 0.02
+    },
+    {
+     "main": "Slacklining",
+     "p": 0.018
+    },
+    {
+     "main": "Ice skating",
+     "p": 0.016
+    },
+    {
+     "main": "Stand-up paddleboarding",
+     "p": 0.0018
+    },
+    {
+     "main": "Juggling on a ladder",
+     "p": 0.0016
+    },
+    {
+     "main": "Stilt walking",
+     "p": 0.0014
+    },
+    {
+     "main": "Handstands",
+     "p": 0.0012
+    },
+    {
+     "main": "Cheerleading stunts",
+     "p": 0.001
+    },
+    {
+     "main": "Parkour",
+     "p": 0.0009
+    },
+    {
+     "main": "Rodeo riding",
+     "p": 0.00078
+    },
+    {
+     "main": "Jenga",
+     "p": 0.00068
+    },
+    {
+     "main": "Stacking rocks",
+     "p": 0.00059
+    },
+    {
+     "main": "Wakeboarding",
+     "p": 0.00052
+    },
+    {
+     "main": "Hoverboarding",
+     "p": 0.00045
+    },
+    {
+     "main": "Hula hooping",
+     "p": 0.00039
+    },
+    {
+     "main": "Pole dancing",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "Reading",
+    "Swimming laps"
+   ]
+  },
+  {
+   "id": "physics-1:feature-of-sports-gear-designed-using-physics",
+   "prompt": "Name a feature of sports gear designed using physics.",
+   "topic": "Applications",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Golf ball dimples",
+     "p": 0.15
+    },
+    {
+     "main": "Helmet padding",
+     "p": 0.13
+    },
+    {
+     "main": "Running shoe cushioning",
+     "p": 0.11
+    },
+    {
+     "main": "Swimsuit fabric",
+     "p": 0.098
+    },
+    {
+     "main": "Aerodynamic bike frame",
+     "p": 0.084
+    },
+    {
+     "main": "Ski wax",
+     "p": 0.072
+    },
+    {
+     "main": "Baseball bat sweet spot",
+     "p": 0.037
+    },
+    {
+     "main": "Tennis racket strings",
+     "p": 0.033
+    },
+    {
+     "main": "Spiked track shoes",
+     "p": 0.029
+    },
+    {
+     "main": "Carbon fiber poles",
+     "p": 0.026
+    },
+    {
+     "main": "Ice skate blades",
+     "p": 0.023
+    },
+    {
+     "main": "Football spiral laces",
+     "p": 0.021
+    },
+    {
+     "main": "Shoulder pads",
+     "p": 0.018
+    },
+    {
+     "main": "Pole vault pole flex",
+     "p": 0.0018
+    },
+    {
+     "main": "Clap skates",
+     "p": 0.0016
+    },
+    {
+     "main": "Bobsled runners",
+     "p": 0.0014
+    },
+    {
+     "main": "Soccer ball panels",
+     "p": 0.0012
+    },
+    {
+     "main": "Badminton shuttlecock feathers",
+     "p": 0.0011
+    },
+    {
+     "main": "Javelin center of mass",
+     "p": 0.00092
+    },
+    {
+     "main": "Curling stone handle",
+     "p": 0.0008
+    },
+    {
+     "main": "Mouthguards",
+     "p": 0.00069
+    },
+    {
+     "main": "Hockey stick flex",
+     "p": 0.0006
+    },
+    {
+     "main": "Grip tape",
+     "p": 0.00053
+    },
+    {
+     "main": "Kayak hull shape",
+     "p": 0.00046
+    },
+    {
+     "main": "Disc golf disc rim",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Team logo",
+    "Jersey number"
+   ]
+  },
+  {
+   "id": "physics-1:sci-fi-technology-that-breaks-the-laws",
+   "prompt": "Name a sci-fi technology that breaks the laws of physics.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Time machine",
+     "p": 0.15
+    },
+    {
+     "main": "Teleporter",
+     "p": 0.13
+    },
+    {
+     "main": "Warp drive",
+     "p": 0.11
+    },
+    {
+     "main": "Perpetual motion machine",
+     "p": 0.097
+    },
+    {
+     "main": "Lightsaber",
+     "p": 0.084
+    },
+    {
+     "main": "Force field",
+     "p": 0.072
+    },
+    {
+     "main": "Faster-than-light travel",
+     "p": 0.037
+    },
+    {
+     "main": "Antigravity",
+     "p": 0.033
+    },
+    {
+     "main": "Invisibility cloak",
+     "p": 0.029
+    },
+    {
+     "main": "Tractor beam",
+     "p": 0.026
+    },
+    {
+     "main": "Hyperspace",
+     "p": 0.023
+    },
+    {
+     "main": "Shrink ray",
+     "p": 0.021
+    },
+    {
+     "main": "Transporter",
+     "p": 0.018
+    },
+    {
+     "main": "Wormhole travel",
+     "p": 0.0018
+    },
+    {
+     "main": "Infinite energy source",
+     "p": 0.0016
+    },
+    {
+     "main": "Inertial dampers",
+     "p": 0.0014
+    },
+    {
+     "main": "Artificial gravity plating",
+     "p": 0.0012
+    },
+    {
+     "main": "Reactionless drive",
+     "p": 0.0011
+    },
+    {
+     "main": "Cold fusion",
+     "p": 0.00092
+    },
+    {
+     "main": "Replicator",
+     "p": 0.0008
+    },
+    {
+     "main": "Hoverboard",
+     "p": 0.00069
+    },
+    {
+     "main": "Sonic screwdriver",
+     "p": 0.0006
+    },
+    {
+     "main": "Hyperdrive",
+     "p": 0.00053
+    },
+    {
+     "main": "Phaser",
+     "p": 0.00046
+    },
+    {
+     "main": "Cloaking device",
+     "p": 0.0004
+    },
+    {
+     "main": "Flux capacitor",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Solar panel",
+    "Cell phone",
+    "Airplane"
+   ]
+  },
+  {
+   "id": "physics-1:object-that-floats-in-water",
+   "prompt": "Name an object that floats in water.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Boat",
+     "p": 0.15
+    },
+    {
+     "main": "Wood",
+     "p": 0.13
+    },
+    {
+     "main": "Ice",
+     "p": 0.11
+    },
+    {
+     "main": "Cork",
+     "p": 0.096
+    },
+    {
+     "main": "Rubber duck",
+     "p": 0.082
+    },
+    {
+     "main": "Beach ball",
+     "p": 0.071
+    },
+    {
+     "main": "Life jacket",
+     "p": 0.036
+    },
+    {
+     "main": "Oil",
+     "p": 0.032
+    },
+    {
+     "main": "Apple",
+     "p": 0.029
+    },
+    {
+     "main": "Leaf",
+     "p": 0.025
+    },
+    {
+     "main": "Pumice",
+     "p": 0.023
+    },
+    {
+     "main": "Ping pong ball",
+     "p": 0.02
+    },
+    {
+     "main": "Pool noodle",
+     "p": 0.018
+    },
+    {
+     "main": "Coconut",
+     "p": 0.016
+    },
+    {
+     "main": "Styrofoam",
+     "p": 0.0018
+    },
+    {
+     "main": "Candle wax",
+     "p": 0.0016
+    },
+    {
+     "main": "Orange with peel",
+     "p": 0.0014
+    },
+    {
+     "main": "Diet soda can",
+     "p": 0.0012
+    },
+    {
+     "main": "Egg in salt water",
+     "p": 0.001
+    },
+    {
+     "main": "Buoy",
+     "p": 0.0009
+    },
+    {
+     "main": "Iceberg",
+     "p": 0.00078
+    },
+    {
+     "main": "Raft",
+     "p": 0.00068
+    },
+    {
+     "main": "Banana",
+     "p": 0.00059
+    },
+    {
+     "main": "Plastic bottle",
+     "p": 0.00052
+    },
+    {
+     "main": "Hollow steel ship",
+     "p": 0.00045
+    },
+    {
+     "main": "Balsa wood",
+     "p": 0.00039
+    },
+    {
+     "main": "Bubble",
+     "p": 0.00034
+    }
+   ],
+   "decoys": [
+    "Rock",
+    "Coin",
+    "Anchor"
+   ]
+  },
+  {
+   "id": "physics-1:object-that-sinks-in-water",
+   "prompt": "Name an object that sinks in water.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Rock",
+     "p": 0.15
+    },
+    {
+     "main": "Coin",
+     "p": 0.13
+    },
+    {
+     "main": "Anchor",
+     "p": 0.11
+    },
+    {
+     "main": "Brick",
+     "p": 0.096
+    },
+    {
+     "main": "Key",
+     "p": 0.082
+    },
+    {
+     "main": "Marble",
+     "p": 0.071
+    },
+    {
+     "main": "Metal spoon",
+     "p": 0.036
+    },
+    {
+     "main": "Pebble",
+     "p": 0.032
+    },
+    {
+     "main": "Penny",
+     "p": 0.029
+    },
+    {
+     "main": "Nail",
+     "p": 0.025
+    },
+    {
+     "main": "Sand",
+     "p": 0.023
+    },
+    {
+     "main": "Glass marble",
+     "p": 0.02
+    },
+    {
+     "main": "Bowling ball",
+     "p": 0.018
+    },
+    {
+     "main": "Egg in tap water",
+     "p": 0.016
+    },
+    {
+     "main": "Regular soda can",
+     "p": 0.0018
+    },
+    {
+     "main": "Peeled orange",
+     "p": 0.0016
+    },
+    {
+     "main": "Submarine with full ballast",
+     "p": 0.0014
+    },
+    {
+     "main": "Gold",
+     "p": 0.0012
+    },
+    {
+     "main": "Lead weight",
+     "p": 0.001
+    },
+    {
+     "main": "Iron bar",
+     "p": 0.0009
+    },
+    {
+     "main": "Diving weight",
+     "p": 0.00078
+    },
+    {
+     "main": "Grapes",
+     "p": 0.00068
+    },
+    {
+     "main": "Shipwreck",
+     "p": 0.00059
+    },
+    {
+     "main": "Sunken treasure",
+     "p": 0.00052
+    },
+    {
+     "main": "Paper clip",
+     "p": 0.00045
+    },
+    {
+     "main": "Potato",
+     "p": 0.00039
+    }
+   ],
+   "decoys": [
+    "Cork",
+    "Ice",
+    "Wood"
+   ]
+  },
+  {
+   "id": "physics-1:quantity-that-has-no-units-dimensionless",
+   "prompt": "Name a quantity that has no units (dimensionless).",
+   "topic": "Units and Measurement",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Coefficient of friction",
+     "p": 0.15
+    },
+    {
+     "main": "Efficiency",
+     "p": 0.13
+    },
+    {
+     "main": "Mach number",
+     "p": 0.11
+    },
+    {
+     "main": "Refractive index",
+     "p": 0.097
+    },
+    {
+     "main": "Strain",
+     "p": 0.084
+    },
+    {
+     "main": "Mechanical advantage",
+     "p": 0.072
+    },
+    {
+     "main": "Angle in radians",
+     "p": 0.037
+    },
+    {
+     "main": "Specific gravity",
+     "p": 0.033
+    },
+    {
+     "main": "Reynolds number",
+     "p": 0.029
+    },
+    {
+     "main": "Percent",
+     "p": 0.026
+    },
+    {
+     "main": "Ratio",
+     "p": 0.023
+    },
+    {
+     "main": "Dielectric constant",
+     "p": 0.021
+    },
+    {
+     "main": "Coefficient of restitution",
+     "p": 0.018
+    },
+    {
+     "main": "Poisson's ratio",
+     "p": 0.0018
+    },
+    {
+     "main": "Drag coefficient",
+     "p": 0.0016
+    },
+    {
+     "main": "Fine-structure constant",
+     "p": 0.0014
+    },
+    {
+     "main": "Lift coefficient",
+     "p": 0.0012
+    },
+    {
+     "main": "Relative permeability",
+     "p": 0.0011
+    },
+    {
+     "main": "Q factor",
+     "p": 0.00092
+    },
+    {
+     "main": "Gain",
+     "p": 0.0008
+    },
+    {
+     "main": "Albedo",
+     "p": 0.00069
+    },
+    {
+     "main": "Emissivity",
+     "p": 0.0006
+    },
+    {
+     "main": "Froude number",
+     "p": 0.00053
+    },
+    {
+     "main": "Lorentz factor",
+     "p": 0.00046
+    },
+    {
+     "main": "Rapidity",
+     "p": 0.0004
+    },
+    {
+     "main": "Mass fraction",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Speed",
+    "Force",
+    "Energy"
+   ]
+  },
+  {
+   "id": "physics-1:us-customary-unit-for-something-other-than",
+   "prompt": "Name a US customary unit for something other than length or mass.",
+   "topic": "Units and Measurement",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Fahrenheit",
+     "p": 0.15
+    },
+    {
+     "main": "Gallon",
+     "p": 0.13
+    },
+    {
+     "main": "Pounds per square inch",
+     "aliases": [
+      "psi"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Horsepower",
+     "p": 0.094
+    },
+    {
+     "main": "Miles per hour",
+     "p": 0.081
+    },
+    {
+     "main": "Cup",
+     "p": 0.07
+    },
+    {
+     "main": "BTU",
+     "p": 0.035
+    },
+    {
+     "main": "Quart",
+     "p": 0.032
+    },
+    {
+     "main": "Pint",
+     "p": 0.028
+    },
+    {
+     "main": "Fluid ounce",
+     "p": 0.025
+    },
+    {
+     "main": "Foot-pound",
+     "p": 0.022
+    },
+    {
+     "main": "Acre",
+     "p": 0.02
+    },
+    {
+     "main": "Tablespoon",
+     "p": 0.018
+    },
+    {
+     "main": "Teaspoon",
+     "p": 0.016
+    },
+    {
+     "main": "Cubic foot",
+     "p": 0.014
+    },
+    {
+     "main": "Bushel",
+     "p": 0.0018
+    },
+    {
+     "main": "Barrel",
+     "p": 0.0015
+    },
+    {
+     "main": "Peck",
+     "p": 0.0013
+    },
+    {
+     "main": "Gill",
+     "p": 0.0012
+    },
+    {
+     "main": "Square mile",
+     "p": 0.001
+    },
+    {
+     "main": "Cubic yard",
+     "p": 0.00088
+    },
+    {
+     "main": "Rankine",
+     "p": 0.00077
+    },
+    {
+     "main": "Slug per cubic foot",
+     "p": 0.00067
+    },
+    {
+     "main": "Inch of mercury",
+     "p": 0.00058
+    },
+    {
+     "main": "Board foot",
+     "p": 0.00051
+    },
+    {
+     "main": "Therm",
+     "p": 0.00044
+    },
+    {
+     "main": "Pound-force",
+     "p": 0.00038
+    },
+    {
+     "main": "Knot",
+     "p": 0.00033
+    }
+   ],
+   "decoys": [
+    "Inch",
+    "Pound",
+    "Mile",
+    "Meter"
+   ]
+  },
+  {
+   "id": "physics-1:unit-of-volume",
+   "prompt": "Name a unit of volume.",
+   "topic": "Units and Measurement",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Liter",
+     "p": 0.15
+    },
+    {
+     "main": "Milliliter",
+     "p": 0.13
+    },
+    {
+     "main": "Gallon",
+     "p": 0.11
+    },
+    {
+     "main": "Cubic meter",
+     "p": 0.096
+    },
+    {
+     "main": "Cup",
+     "p": 0.082
+    },
+    {
+     "main": "Quart",
+     "p": 0.071
+    },
+    {
+     "main": "Cubic centimeter",
+     "aliases": [
+      "cc"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Pint",
+     "p": 0.032
+    },
+    {
+     "main": "Fluid ounce",
+     "p": 0.029
+    },
+    {
+     "main": "Teaspoon",
+     "p": 0.025
+    },
+    {
+     "main": "Tablespoon",
+     "p": 0.023
+    },
+    {
+     "main": "Cubic foot",
+     "p": 0.02
+    },
+    {
+     "main": "Cubic inch",
+     "p": 0.018
+    },
+    {
+     "main": "Barrel",
+     "p": 0.016
+    },
+    {
+     "main": "Kiloliter",
+     "p": 0.0018
+    },
+    {
+     "main": "Deciliter",
+     "p": 0.0016
+    },
+    {
+     "main": "Microliter",
+     "p": 0.0014
+    },
+    {
+     "main": "Hectoliter",
+     "p": 0.0012
+    },
+    {
+     "main": "Bushel",
+     "p": 0.001
+    },
+    {
+     "main": "Gill",
+     "p": 0.0009
+    },
+    {
+     "main": "Peck",
+     "p": 0.00078
+    },
+    {
+     "main": "Cord",
+     "p": 0.00068
+    },
+    {
+     "main": "Acre-foot",
+     "p": 0.00059
+    },
+    {
+     "main": "Cubic yard",
+     "p": 0.00052
+    },
+    {
+     "main": "Minim",
+     "p": 0.00045
+    },
+    {
+     "main": "Hogshead",
+     "p": 0.00039
+    },
+    {
+     "main": "Board foot",
+     "p": 0.00034
+    },
+    {
+     "main": "Dram",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Square meter",
+    "Kilogram",
+    "Mile"
+   ]
+  },
+  {
+   "id": "physics-1:device-that-measures-speed",
+   "prompt": "Name a device that measures speed.",
+   "topic": "Units and Measurement",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Speedometer",
+     "p": 0.15
+    },
+    {
+     "main": "Radar gun",
+     "p": 0.13
+    },
+    {
+     "main": "GPS",
+     "p": 0.11
+    },
+    {
+     "main": "Photogate",
+     "p": 0.098
+    },
+    {
+     "main": "Motion detector",
+     "p": 0.084
+    },
+    {
+     "main": "Stopwatch and ruler",
+     "p": 0.072
+    },
+    {
+     "main": "Anemometer",
+     "p": 0.037
+    },
+    {
+     "main": "Pitot tube",
+     "p": 0.033
+    },
+    {
+     "main": "Lidar gun",
+     "p": 0.029
+    },
+    {
+     "main": "Tachometer",
+     "p": 0.026
+    },
+    {
+     "main": "Doppler radar",
+     "p": 0.023
+    },
+    {
+     "main": "Laser speed gun",
+     "p": 0.021
+    },
+    {
+     "main": "Bike computer",
+     "p": 0.018
+    },
+    {
+     "main": "Ship's log",
+     "p": 0.0018
+    },
+    {
+     "main": "Wind sock",
+     "p": 0.0016
+    },
+    {
+     "main": "Ultrasonic sensor",
+     "p": 0.0014
+    },
+    {
+     "main": "Accelerometer",
+     "p": 0.0012
+    },
+    {
+     "main": "Velocimeter",
+     "p": 0.0011
+    },
+    {
+     "main": "Speed camera",
+     "p": 0.00092
+    },
+    {
+     "main": "Light gates",
+     "p": 0.0008
+    },
+    {
+     "main": "Flow meter",
+     "p": 0.00069
+    },
+    {
+     "main": "Radar speed sign",
+     "p": 0.0006
+    },
+    {
+     "main": "Pedometer",
+     "p": 0.00053
+    },
+    {
+     "main": "Doppler ultrasound",
+     "p": 0.00046
+    },
+    {
+     "main": "Rotameter",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Thermometer",
+    "Barometer",
+    "Scale"
+   ]
+  },
+  {
+   "id": "physics-1:gauge-or-reading-on-a-cars-dashboard",
+   "prompt": "Name a gauge or reading on a car's dashboard.",
+   "topic": "Units and Measurement",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Speedometer",
+     "p": 0.15
+    },
+    {
+     "main": "Fuel gauge",
+     "p": 0.13
+    },
+    {
+     "main": "Odometer",
+     "p": 0.11
+    },
+    {
+     "main": "Tachometer",
+     "aliases": [
+      "RPM"
+     ],
+     "p": 0.098
+    },
+    {
+     "main": "Temperature gauge",
+     "p": 0.084
+    },
+    {
+     "main": "Check engine light",
+     "p": 0.072
+    },
+    {
+     "main": "Oil pressure light",
+     "p": 0.037
+    },
+    {
+     "main": "Battery light",
+     "p": 0.033
+    },
+    {
+     "main": "Trip meter",
+     "p": 0.029
+    },
+    {
+     "main": "Tire pressure warning",
+     "p": 0.026
+    },
+    {
+     "main": "Seatbelt light",
+     "p": 0.023
+    },
+    {
+     "main": "Turn signal indicator",
+     "p": 0.021
+    },
+    {
+     "main": "High beam indicator",
+     "p": 0.018
+    },
+    {
+     "main": "Outside temperature",
+     "p": 0.0018
+    },
+    {
+     "main": "Range remaining",
+     "p": 0.0016
+    },
+    {
+     "main": "Average fuel economy",
+     "p": 0.0014
+    },
+    {
+     "main": "Coolant temperature",
+     "p": 0.0012
+    },
+    {
+     "main": "Brake warning light",
+     "p": 0.0011
+    },
+    {
+     "main": "Traction control light",
+     "p": 0.00092
+    },
+    {
+     "main": "ABS light",
+     "p": 0.0008
+    },
+    {
+     "main": "Gear indicator",
+     "p": 0.00069
+    },
+    {
+     "main": "Boost gauge",
+     "p": 0.0006
+    },
+    {
+     "main": "Voltmeter",
+     "p": 0.00053
+    },
+    {
+     "main": "Clock",
+     "p": 0.00046
+    },
+    {
+     "main": "Compass heading",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Steering wheel",
+    "Glove box",
+    "Horn"
+   ]
+  },
+  {
+   "id": "physics-1:substance-or-object-with-very-high-density",
+   "prompt": "Name a substance or object with very high density.",
+   "topic": "Units and Measurement",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Gold",
+     "p": 0.15
+    },
+    {
+     "main": "Lead",
+     "p": 0.13
+    },
+    {
+     "main": "Osmium",
+     "p": 0.11
+    },
+    {
+     "main": "Mercury",
+     "p": 0.098
+    },
+    {
+     "main": "Platinum",
+     "p": 0.084
+    },
+    {
+     "main": "Neutron star",
+     "p": 0.072
+    },
+    {
+     "main": "Iridium",
+     "p": 0.037
+    },
+    {
+     "main": "Uranium",
+     "p": 0.033
+    },
+    {
+     "main": "Tungsten",
+     "p": 0.029
+    },
+    {
+     "main": "White dwarf",
+     "p": 0.026
+    },
+    {
+     "main": "Black hole",
+     "p": 0.023
+    },
+    {
+     "main": "Iron",
+     "p": 0.021
+    },
+    {
+     "main": "Steel",
+     "p": 0.018
+    },
+    {
+     "main": "Plutonium",
+     "p": 0.0018
+    },
+    {
+     "main": "Rhenium",
+     "p": 0.0016
+    },
+    {
+     "main": "Silver",
+     "p": 0.0014
+    },
+    {
+     "main": "Depleted uranium",
+     "p": 0.0012
+    },
+    {
+     "main": "Bismuth",
+     "p": 0.0011
+    },
+    {
+     "main": "Tantalum",
+     "p": 0.00092
+    },
+    {
+     "main": "Earth's core",
+     "p": 0.0008
+    },
+    {
+     "main": "Atomic nucleus",
+     "p": 0.00069
+    },
+    {
+     "main": "Sun's core",
+     "p": 0.0006
+    },
+    {
+     "main": "Copper",
+     "p": 0.00053
+    },
+    {
+     "main": "Hafnium",
+     "p": 0.00046
+    },
+    {
+     "main": "Thorium",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Helium",
+    "Cork",
+    "Styrofoam"
+   ]
+  },
+  {
+   "id": "physics-1:substance-or-object-with-very-low-density",
+   "prompt": "Name a substance or object with very low density.",
+   "topic": "Units and Measurement",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Helium",
+     "p": 0.15
+    },
+    {
+     "main": "Air",
+     "p": 0.13
+    },
+    {
+     "main": "Hydrogen",
+     "p": 0.11
+    },
+    {
+     "main": "Styrofoam",
+     "p": 0.098
+    },
+    {
+     "main": "Feathers",
+     "p": 0.084
+    },
+    {
+     "main": "Cork",
+     "p": 0.072
+    },
+    {
+     "main": "Aerogel",
+     "p": 0.037
+    },
+    {
+     "main": "Balsa wood",
+     "p": 0.033
+    },
+    {
+     "main": "Cotton candy",
+     "p": 0.029
+    },
+    {
+     "main": "Foam",
+     "p": 0.026
+    },
+    {
+     "main": "Pumice",
+     "p": 0.023
+    },
+    {
+     "main": "Popcorn",
+     "p": 0.021
+    },
+    {
+     "main": "Hot air",
+     "p": 0.018
+    },
+    {
+     "main": "Metallic microlattice",
+     "p": 0.0018
+    },
+    {
+     "main": "Graphene aerogel",
+     "p": 0.0016
+    },
+    {
+     "main": "Saturn",
+     "p": 0.0014
+    },
+    {
+     "main": "Interstellar space",
+     "p": 0.0012
+    },
+    {
+     "main": "Expanded polystyrene",
+     "p": 0.0011
+    },
+    {
+     "main": "Bubble wrap",
+     "p": 0.00092
+    },
+    {
+     "main": "Marshmallow",
+     "p": 0.0008
+    },
+    {
+     "main": "Dandelion fluff",
+     "p": 0.00069
+    },
+    {
+     "main": "Packing peanuts",
+     "p": 0.0006
+    },
+    {
+     "main": "Snow",
+     "p": 0.00053
+    },
+    {
+     "main": "Sponge",
+     "p": 0.00046
+    },
+    {
+     "main": "Methane",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Gold",
+    "Lead",
+    "Osmium"
+   ]
+  },
+  {
+   "id": "physics-1:everyday-example-of-centripetal-force",
+   "prompt": "Name an everyday example of centripetal force.",
+   "topic": "Forces and Motion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Car turning a corner",
+     "p": 0.15
+    },
+    {
+     "main": "Roller coaster loop",
+     "p": 0.13
+    },
+    {
+     "main": "Satellite orbiting Earth",
+     "p": 0.11
+    },
+    {
+     "main": "Merry-go-round",
+     "p": 0.096
+    },
+    {
+     "main": "Washing machine spin cycle",
+     "p": 0.082
+    },
+    {
+     "main": "Swinging a ball on a string",
+     "p": 0.071
+    },
+    {
+     "main": "Salad spinner",
+     "p": 0.036
+    },
+    {
+     "main": "Planets orbiting the Sun",
+     "p": 0.032
+    },
+    {
+     "main": "Ferris wheel",
+     "p": 0.029
+    },
+    {
+     "main": "Banked curve",
+     "p": 0.025
+    },
+    {
+     "main": "Centrifuge",
+     "p": 0.023
+    },
+    {
+     "main": "Hammer throw",
+     "p": 0.02
+    },
+    {
+     "main": "The Moon orbiting Earth",
+     "p": 0.018
+    },
+    {
+     "main": "Bicycle turning",
+     "p": 0.016
+    },
+    {
+     "main": "Tetherball",
+     "p": 0.0018
+    },
+    {
+     "main": "Gravitron ride",
+     "p": 0.0016
+    },
+    {
+     "main": "Water bucket swing",
+     "p": 0.0014
+    },
+    {
+     "main": "Electrons in the Bohr model",
+     "p": 0.0012
+    },
+    {
+     "main": "Figure skater pairs spin",
+     "p": 0.001
+    },
+    {
+     "main": "Race car on an oval",
+     "p": 0.0009
+    },
+    {
+     "main": "Ice skater turning",
+     "p": 0.00078
+    },
+    {
+     "main": "Airplane banking",
+     "p": 0.00068
+    },
+    {
+     "main": "Cyclist on a velodrome",
+     "p": 0.00059
+    },
+    {
+     "main": "Sling",
+     "p": 0.00052
+    },
+    {
+     "main": "Spin-dryer",
+     "p": 0.00045
+    },
+    {
+     "main": "Clothes in a dryer",
+     "p": 0.00039
+    }
+   ],
+   "decoys": [
+    "Rocket launch",
+    "Dropping a ball"
+   ]
+  },
+  {
+   "id": "physics-1:simplifying-assumption-in-physics-problems",
+   "prompt": "Name a simplifying assumption in physics problems.",
+   "topic": "Forces and Motion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Frictionless surface",
+     "p": 0.15
+    },
+    {
+     "main": "Massless rope",
+     "p": 0.13
+    },
+    {
+     "main": "No air resistance",
+     "p": 0.11
+    },
+    {
+     "main": "Point mass",
+     "p": 0.098
+    },
+    {
+     "main": "Ideal spring",
+     "p": 0.084
+    },
+    {
+     "main": "Constant gravity",
+     "p": 0.072
+    },
+    {
+     "main": "Rigid body",
+     "p": 0.037
+    },
+    {
+     "main": "Massless pulley",
+     "p": 0.033
+    },
+    {
+     "main": "Inextensible string",
+     "p": 0.029
+    },
+    {
+     "main": "Uniform density",
+     "p": 0.026
+    },
+    {
+     "main": "Small angle approximation",
+     "p": 0.023
+    },
+    {
+     "main": "Isolated system",
+     "p": 0.021
+    },
+    {
+     "main": "Elastic collision",
+     "p": 0.018
+    },
+    {
+     "main": "Ideal fluid",
+     "p": 0.0018
+    },
+    {
+     "main": "Incompressible fluid",
+     "p": 0.0016
+    },
+    {
+     "main": "Spherical cow",
+     "p": 0.0014
+    },
+    {
+     "main": "Flat Earth over short distances",
+     "p": 0.0012
+    },
+    {
+     "main": "Uniform field",
+     "p": 0.0011
+    },
+    {
+     "main": "Neglect rotation",
+     "p": 0.00092
+    },
+    {
+     "main": "Ideal battery",
+     "p": 0.0008
+    },
+    {
+     "main": "Zero-resistance wires",
+     "p": 0.00069
+    },
+    {
+     "main": "Steady flow",
+     "p": 0.0006
+    },
+    {
+     "main": "Instantaneous collision",
+     "p": 0.00053
+    },
+    {
+     "main": "No slipping",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Hypothesis",
+    "Conclusion"
+   ]
+  },
+  {
+   "id": "physics-1:example-of-doing-work-in-the-physics",
+   "prompt": "Name an example of doing work in the physics sense.",
+   "topic": "Forces and Motion",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Lifting a box",
+     "p": 0.15
+    },
+    {
+     "main": "Pushing a cart",
+     "p": 0.13
+    },
+    {
+     "main": "Pulling a sled",
+     "p": 0.11
+    },
+    {
+     "main": "Climbing stairs",
+     "p": 0.098
+    },
+    {
+     "main": "Throwing a ball",
+     "p": 0.084
+    },
+    {
+     "main": "Kicking a ball",
+     "p": 0.072
+    },
+    {
+     "main": "Lifting weights",
+     "p": 0.037
+    },
+    {
+     "main": "Pushing a lawn mower",
+     "p": 0.033
+    },
+    {
+     "main": "Stretching a spring",
+     "p": 0.029
+    },
+    {
+     "main": "Drawing a bow",
+     "p": 0.026
+    },
+    {
+     "main": "Hammering a nail",
+     "p": 0.023
+    },
+    {
+     "main": "Pedaling a bike",
+     "p": 0.021
+    },
+    {
+     "main": "Raising a flag",
+     "p": 0.018
+    },
+    {
+     "main": "Compressing a gas",
+     "p": 0.0018
+    },
+    {
+     "main": "Braking a car",
+     "p": 0.0016
+    },
+    {
+     "main": "Winding a clock",
+     "p": 0.0014
+    },
+    {
+     "main": "Pumping up a tire",
+     "p": 0.0012
+    },
+    {
+     "main": "Dragging furniture",
+     "p": 0.0011
+    },
+    {
+     "main": "Jumping",
+     "p": 0.00092
+    },
+    {
+     "main": "Engine moving a piston",
+     "p": 0.0008
+    },
+    {
+     "main": "Wind moving a sailboat",
+     "p": 0.00069
+    },
+    {
+     "main": "Crane lifting steel",
+     "p": 0.0006
+    },
+    {
+     "main": "Lowering a box slowly",
+     "p": 0.00053
+    },
+    {
+     "main": "Bowling",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Holding a book still",
+    "Carrying a box across the room at constant height"
+   ]
+  },
+  {
+   "id": "physics-1:situation-where-no-work-is-done-even",
+   "prompt": "Name a situation where no work is done even though it seems like effort.",
+   "topic": "Forces and Motion",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Holding a heavy box still",
+     "p": 0.18
+    },
+    {
+     "main": "Pushing against a wall",
+     "p": 0.15
+    },
+    {
+     "main": "Carrying a bag horizontally",
+     "p": 0.13
+    },
+    {
+     "main": "Satellite in a circular orbit",
+     "p": 0.11
+    },
+    {
+     "main": "Standing still with a backpack",
+     "p": 0.097
+    },
+    {
+     "main": "Holding a plank",
+     "p": 0.042
+    },
+    {
+     "main": "Ball on a string in uniform circular motion",
+     "p": 0.038
+    },
+    {
+     "main": "Waiter carrying a tray across a room",
+     "p": 0.034
+    },
+    {
+     "main": "Normal force on a sliding block",
+     "p": 0.03
+    },
+    {
+     "main": "Magnetic force on a moving charge",
+     "p": 0.027
+    },
+    {
+     "main": "Hanging from a bar",
+     "p": 0.0021
+    },
+    {
+     "main": "Wall sit",
+     "p": 0.0018
+    },
+    {
+     "main": "Static friction on a rolling wheel",
+     "p": 0.0016
+    },
+    {
+     "main": "Tension in a pendulum string",
+     "p": 0.0014
+    },
+    {
+     "main": "Holding a dumbbell at arm's length",
+     "p": 0.0012
+    },
+    {
+     "main": "Thinking hard",
+     "p": 0.0011
+    },
+    {
+     "main": "Pushing a stuck car that won't move",
+     "p": 0.00092
+    },
+    {
+     "main": "Centripetal force",
+     "p": 0.0008
+    },
+    {
+     "main": "Gravity on a horizontally moving object",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Lifting a box",
+    "Climbing stairs"
+   ]
+  },
+  {
+   "id": "physics-1:object-that-bounces-well",
+   "prompt": "Name an object that bounces well.",
+   "topic": "Forces and Motion",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Bouncy ball",
+     "aliases": [
+      "super ball"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Basketball",
+     "p": 0.13
+    },
+    {
+     "main": "Tennis ball",
+     "p": 0.11
+    },
+    {
+     "main": "Rubber ball",
+     "p": 0.098
+    },
+    {
+     "main": "Golf ball",
+     "p": 0.084
+    },
+    {
+     "main": "Ping pong ball",
+     "p": 0.072
+    },
+    {
+     "main": "Soccer ball",
+     "p": 0.037
+    },
+    {
+     "main": "Racquetball",
+     "p": 0.033
+    },
+    {
+     "main": "Trampoline",
+     "p": 0.029
+    },
+    {
+     "main": "Volleyball",
+     "p": 0.026
+    },
+    {
+     "main": "Kickball",
+     "p": 0.023
+    },
+    {
+     "main": "Handball",
+     "p": 0.021
+    },
+    {
+     "main": "Squash ball",
+     "p": 0.018
+    },
+    {
+     "main": "Steel ball on steel",
+     "p": 0.0018
+    },
+    {
+     "main": "Glass marble on glass",
+     "p": 0.0016
+    },
+    {
+     "main": "Pogo stick",
+     "p": 0.0014
+    },
+    {
+     "main": "Lacrosse ball",
+     "p": 0.0012
+    },
+    {
+     "main": "Jai alai ball",
+     "p": 0.0011
+    },
+    {
+     "main": "Dodgeball",
+     "p": 0.00092
+    },
+    {
+     "main": "Hacky sack",
+     "p": 0.0008
+    },
+    {
+     "main": "Water balloon",
+     "p": 0.00069
+    },
+    {
+     "main": "Kangaroo",
+     "p": 0.0006
+    },
+    {
+     "main": "Flubber",
+     "p": 0.00053
+    },
+    {
+     "main": "Silly Putty",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Clay",
+    "Egg",
+    "Bean bag"
+   ]
+  },
+  {
+   "id": "physics-1:object-that-rolls",
+   "prompt": "Name an object that rolls.",
+   "topic": "Forces and Motion",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Ball",
+     "p": 0.15
+    },
+    {
+     "main": "Wheel",
+     "p": 0.13
+    },
+    {
+     "main": "Marble",
+     "p": 0.11
+    },
+    {
+     "main": "Tire",
+     "p": 0.094
+    },
+    {
+     "main": "Bowling ball",
+     "p": 0.081
+    },
+    {
+     "main": "Coin",
+     "p": 0.07
+    },
+    {
+     "main": "Can",
+     "p": 0.035
+    },
+    {
+     "main": "Log",
+     "p": 0.032
+    },
+    {
+     "main": "Barrel",
+     "p": 0.028
+    },
+    {
+     "main": "Cylinder",
+     "p": 0.025
+    },
+    {
+     "main": "Hoop",
+     "p": 0.022
+    },
+    {
+     "main": "Pencil",
+     "p": 0.02
+    },
+    {
+     "main": "Skateboard",
+     "p": 0.018
+    },
+    {
+     "main": "Boulder",
+     "p": 0.016
+    },
+    {
+     "main": "Yo-yo",
+     "p": 0.014
+    },
+    {
+     "main": "Tumbleweed",
+     "p": 0.0018
+    },
+    {
+     "main": "Dung ball",
+     "p": 0.0015
+    },
+    {
+     "main": "Pill bottle",
+     "p": 0.0013
+    },
+    {
+     "main": "Rolling pin",
+     "p": 0.0012
+    },
+    {
+     "main": "Hamster ball",
+     "p": 0.001
+    },
+    {
+     "main": "Hula hoop",
+     "p": 0.00088
+    },
+    {
+     "main": "Bicycle",
+     "p": 0.00077
+    },
+    {
+     "main": "Ball bearing",
+     "p": 0.00067
+    },
+    {
+     "main": "Snowball",
+     "p": 0.00058
+    },
+    {
+     "main": "Dice",
+     "p": 0.00051
+    },
+    {
+     "main": "Roller skate",
+     "p": 0.00044
+    },
+    {
+     "main": "Paint roller",
+     "p": 0.00038
+    },
+    {
+     "main": "Armadillo",
+     "p": 0.00033
+    }
+   ],
+   "decoys": [
+    "Box",
+    "Book",
+    "Brick"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-powered-by-wind",
+   "prompt": "Name something powered by wind.",
+   "topic": "Forces and Motion",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Sailboat",
+     "p": 0.15
+    },
+    {
+     "main": "Windmill",
+     "p": 0.13
+    },
+    {
+     "main": "Wind turbine",
+     "p": 0.11
+    },
+    {
+     "main": "Kite",
+     "p": 0.098
+    },
+    {
+     "main": "Pinwheel",
+     "p": 0.084
+    },
+    {
+     "main": "Windsurfer",
+     "p": 0.072
+    },
+    {
+     "main": "Hot air balloon drift",
+     "p": 0.037
+    },
+    {
+     "main": "Land yacht",
+     "p": 0.033
+    },
+    {
+     "main": "Kiteboarding",
+     "p": 0.029
+    },
+    {
+     "main": "Glider",
+     "p": 0.026
+    },
+    {
+     "main": "Wind chimes",
+     "p": 0.023
+    },
+    {
+     "main": "Ice yacht",
+     "p": 0.021
+    },
+    {
+     "main": "Sailplane",
+     "p": 0.018
+    },
+    {
+     "main": "Seed dispersal",
+     "p": 0.0018
+    },
+    {
+     "main": "Weather vane",
+     "p": 0.0016
+    },
+    {
+     "main": "Wind-powered car",
+     "p": 0.0014
+    },
+    {
+     "main": "Rotor ship",
+     "p": 0.0012
+    },
+    {
+     "main": "Kite power plant",
+     "p": 0.0011
+    },
+    {
+     "main": "Wind organ",
+     "p": 0.00092
+    },
+    {
+     "main": "Aeolian harp",
+     "p": 0.0008
+    },
+    {
+     "main": "Spider ballooning",
+     "p": 0.00069
+    },
+    {
+     "main": "Dust devil",
+     "p": 0.0006
+    },
+    {
+     "main": "Paraglider",
+     "p": 0.00053
+    },
+    {
+     "main": "Sand yacht",
+     "p": 0.00046
+    },
+    {
+     "main": "Wind sock",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Rowboat",
+    "Motorboat",
+    "Submarine"
+   ]
+  },
+  {
+   "id": "physics-1:name-something-that-vibrates-to-make-sound",
+   "prompt": "Name something that vibrates to make sound.",
+   "topic": "Waves and Sound",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Vocal cords",
+     "p": 0.15
+    },
+    {
+     "main": "Speaker cone",
+     "p": 0.13
+    },
+    {
+     "main": "Drum skin",
+     "p": 0.11
+    },
+    {
+     "main": "Guitar string",
+     "p": 0.096
+    },
+    {
+     "main": "Bell",
+     "p": 0.082
+    },
+    {
+     "main": "Tuning fork",
+     "p": 0.071
+    },
+    {
+     "main": "Phone on vibrate",
+     "p": 0.036
+    },
+    {
+     "main": "Cymbal",
+     "p": 0.032
+    },
+    {
+     "main": "Reed in a clarinet",
+     "p": 0.029
+    },
+    {
+     "main": "Lips on a trumpet",
+     "p": 0.025
+    },
+    {
+     "main": "Piano string",
+     "p": 0.023
+    },
+    {
+     "main": "Cricket wings",
+     "p": 0.02
+    },
+    {
+     "main": "Bee wings",
+     "p": 0.018
+    },
+    {
+     "main": "Xylophone bar",
+     "p": 0.016
+    },
+    {
+     "main": "Eardrum",
+     "p": 0.0018
+    },
+    {
+     "main": "Window in the wind",
+     "p": 0.0016
+    },
+    {
+     "main": "Engine",
+     "p": 0.0014
+    },
+    {
+     "main": "Washing machine",
+     "p": 0.0012
+    },
+    {
+     "main": "Wind chimes",
+     "p": 0.001
+    },
+    {
+     "main": "Harmonica reed",
+     "p": 0.0009
+    },
+    {
+     "main": "Kazoo membrane",
+     "p": 0.00078
+    },
+    {
+     "main": "Bass speaker",
+     "p": 0.00068
+    },
+    {
+     "main": "Glass harp",
+     "p": 0.00059
+    },
+    {
+     "main": "Bridge in the wind",
+     "p": 0.00052
+    },
+    {
+     "main": "Rattlesnake tail",
+     "p": 0.00045
+    },
+    {
+     "main": "Mosquito wings",
+     "p": 0.00039
+    }
+   ],
+   "decoys": [
+    "Light bulb",
+    "Mirror",
+    "Magnet"
+   ]
+  },
+  {
+   "id": "physics-1:natural-phenomenon-explained-by-physics",
+   "prompt": "Name a natural phenomenon explained by physics.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Rainbow",
+     "p": 0.15
+    },
+    {
+     "main": "Lightning",
+     "p": 0.13
+    },
+    {
+     "main": "Tides",
+     "p": 0.11
+    },
+    {
+     "main": "Thunder",
+     "p": 0.094
+    },
+    {
+     "main": "Gravity",
+     "p": 0.081
+    },
+    {
+     "main": "Aurora",
+     "aliases": [
+      "northern lights"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Earthquakes",
+     "p": 0.035
+    },
+    {
+     "main": "Seasons",
+     "p": 0.032
+    },
+    {
+     "main": "Eclipses",
+     "p": 0.028
+    },
+    {
+     "main": "Tornadoes",
+     "p": 0.025
+    },
+    {
+     "main": "Echoes",
+     "p": 0.022
+    },
+    {
+     "main": "Waves",
+     "p": 0.02
+    },
+    {
+     "main": "Wind",
+     "p": 0.018
+    },
+    {
+     "main": "Blue sky",
+     "p": 0.016
+    },
+    {
+     "main": "Red sunsets",
+     "p": 0.014
+    },
+    {
+     "main": "Mirages",
+     "p": 0.0018
+    },
+    {
+     "main": "Sun dogs",
+     "p": 0.0015
+    },
+    {
+     "main": "St. Elmo's fire",
+     "p": 0.0013
+    },
+    {
+     "main": "Ball lightning",
+     "p": 0.0012
+    },
+    {
+     "main": "Tsunamis",
+     "p": 0.001
+    },
+    {
+     "main": "Whirlpools",
+     "p": 0.00088
+    },
+    {
+     "main": "Sonic booms",
+     "p": 0.00077
+    },
+    {
+     "main": "Glories",
+     "p": 0.00067
+    },
+    {
+     "main": "Ice floating",
+     "p": 0.00058
+    },
+    {
+     "main": "Coriolis effect",
+     "p": 0.00051
+    },
+    {
+     "main": "Halos",
+     "p": 0.00044
+    },
+    {
+     "main": "Green flash",
+     "p": 0.00038
+    },
+    {
+     "main": "Fogbows",
+     "p": 0.00033
+    },
+    {
+     "main": "Brinicles",
+     "p": 0.00029
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Digestion",
+    "Mitosis"
+   ]
+  },
+  {
+   "id": "physics-1:famous-engineering-failure-explained-by-physics",
+   "prompt": "Name a famous engineering failure explained by physics.",
+   "topic": "Applications",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Tacoma Narrows Bridge",
+     "p": 0.17
+    },
+    {
+     "main": "Titanic",
+     "p": 0.14
+    },
+    {
+     "main": "Challenger explosion",
+     "p": 0.12
+    },
+    {
+     "main": "Hindenburg",
+     "p": 0.11
+    },
+    {
+     "main": "Leaning Tower of Pisa",
+     "p": 0.092
+    },
+    {
+     "main": "Hyatt Regency walkway collapse",
+     "p": 0.04
+    },
+    {
+     "main": "Millennium Bridge wobble",
+     "p": 0.036
+    },
+    {
+     "main": "Columbia disaster",
+     "p": 0.032
+    },
+    {
+     "main": "Chernobyl",
+     "p": 0.028
+    },
+    {
+     "main": "Quebec Bridge collapse",
+     "p": 0.025
+    },
+    {
+     "main": "Silver Bridge collapse",
+     "p": 0.022
+    },
+    {
+     "main": "Apollo 13",
+     "p": 0.02
+    },
+    {
+     "main": "Citicorp Center flaw",
+     "p": 0.002
+    },
+    {
+     "main": "John Hancock Tower windows",
+     "p": 0.0017
+    },
+    {
+     "main": "Big Dig ceiling collapse",
+     "p": 0.0015
+    },
+    {
+     "main": "Liberty ship cracks",
+     "p": 0.0013
+    },
+    {
+     "main": "De Havilland Comet crashes",
+     "p": 0.0012
+    },
+    {
+     "main": "Boston Molasses Flood",
+     "p": 0.001
+    },
+    {
+     "main": "Teton Dam",
+     "p": 0.00087
+    },
+    {
+     "main": "St. Francis Dam",
+     "p": 0.00076
+    },
+    {
+     "main": "Mars Climate Orbiter",
+     "p": 0.00066
+    },
+    {
+     "main": "I-35W bridge collapse",
+     "p": 0.00057
+    },
+    {
+     "main": "Champlain Towers collapse",
+     "p": 0.0005
+    },
+    {
+     "main": "Vasa ship",
+     "p": 0.00043
+    }
+   ],
+   "decoys": [
+    "Moon landing",
+    "Eiffel Tower"
+   ]
+  },
+  {
+   "id": "physics-1:fictional-scientist-or-inventor",
+   "prompt": "Name a fictional scientist or inventor.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Doc Brown",
+     "aliases": [
+      "Emmett Brown"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Tony Stark",
+     "aliases": [
+      "Iron Man"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Bruce Banner",
+     "aliases": [
+      "Hulk"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Sheldon Cooper",
+     "p": 0.096
+    },
+    {
+     "main": "Rick Sanchez",
+     "p": 0.082
+    },
+    {
+     "main": "Victor Frankenstein",
+     "p": 0.071
+    },
+    {
+     "main": "Dexter",
+     "p": 0.036
+    },
+    {
+     "main": "Professor Frink",
+     "p": 0.032
+    },
+    {
+     "main": "Q",
+     "p": 0.029
+    },
+    {
+     "main": "Doctor Who",
+     "p": 0.025
+    },
+    {
+     "main": "Dr. Manhattan",
+     "p": 0.023
+    },
+    {
+     "main": "Reed Richards",
+     "p": 0.02
+    },
+    {
+     "main": "Professor X",
+     "p": 0.018
+    },
+    {
+     "main": "Jimmy Neutron",
+     "p": 0.016
+    },
+    {
+     "main": "Leonard Hofstadter",
+     "p": 0.0018
+    },
+    {
+     "main": "Abby Sciuto",
+     "p": 0.0016
+    },
+    {
+     "main": "Doctor Octopus",
+     "p": 0.0014
+    },
+    {
+     "main": "Gyro Gearloose",
+     "p": 0.0012
+    },
+    {
+     "main": "Wallace",
+     "p": 0.001
+    },
+    {
+     "main": "Professor Farnsworth",
+     "p": 0.0009
+    },
+    {
+     "main": "Hank Pym",
+     "p": 0.00078
+    },
+    {
+     "main": "Shuri",
+     "p": 0.00068
+    },
+    {
+     "main": "Dr. Bunsen Honeydew",
+     "p": 0.00059
+    },
+    {
+     "main": "Walter White",
+     "p": 0.00051
+    },
+    {
+     "main": "Phineas and Ferb",
+     "p": 0.00045
+    },
+    {
+     "main": "Professor Utonium",
+     "p": 0.00039
+    },
+    {
+     "main": "Egon Spengler",
+     "p": 0.00034
+    },
+    {
+     "main": "Dr. Robotnik",
+     "p": 0.00029
+    },
+    {
+     "main": "Willy Wonka",
+     "p": 0.00026
+    }
+   ],
+   "decoys": [
+    "Isaac Newton",
+    "Albert Einstein",
+    "Marie Curie"
+   ]
   }
  ],
  "decoys": [
