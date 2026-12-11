@@ -6818,6 +6818,11137 @@
     "Paying a parking ticket",
     "Ignoring the news"
    ]
+  },
+  {
+   "id": "us-government:clause-of-the-constitution",
+   "prompt": "Name a clause of the Constitution.",
+   "topic": "Constitution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Necessary and Proper Clause",
+     "p": 0.16
+    },
+    {
+     "main": "Supremacy Clause",
+     "p": 0.13
+    },
+    {
+     "main": "Commerce Clause",
+     "p": 0.12
+    },
+    {
+     "main": "Elastic Clause",
+     "p": 0.1
+    },
+    {
+     "main": "Due Process Clause",
+     "p": 0.086
+    },
+    {
+     "main": "Equal Protection Clause",
+     "p": 0.074
+    },
+    {
+     "main": "Full Faith and Credit Clause",
+     "p": 0.038
+    },
+    {
+     "main": "Privileges and Immunities Clause",
+     "p": 0.033
+    },
+    {
+     "main": "Establishment Clause",
+     "p": 0.03
+    },
+    {
+     "main": "Free Exercise Clause",
+     "p": 0.026
+    },
+    {
+     "main": "General Welfare Clause",
+     "p": 0.024
+    },
+    {
+     "main": "Takings Clause",
+     "p": 0.021
+    },
+    {
+     "main": "Contract Clause",
+     "p": 0.0019
+    },
+    {
+     "main": "Emoluments Clause",
+     "p": 0.0016
+    },
+    {
+     "main": "Speech or Debate Clause",
+     "p": 0.0014
+    },
+    {
+     "main": "Recommendations Clause",
+     "p": 0.0012
+    },
+    {
+     "main": "Take Care Clause",
+     "p": 0.0011
+    },
+    {
+     "main": "Vesting Clause",
+     "p": 0.00094
+    },
+    {
+     "main": "Appointments Clause",
+     "p": 0.00081
+    },
+    {
+     "main": "Guarantee Clause",
+     "p": 0.00071
+    },
+    {
+     "main": "Ex Post Facto Clause",
+     "p": 0.00062
+    },
+    {
+     "main": "Treaty Clause",
+     "p": 0.00054
+    },
+    {
+     "main": "Citizenship Clause",
+     "p": 0.00047
+    },
+    {
+     "main": "Three-Fifths Clause",
+     "p": 0.00041
+    },
+    {
+     "main": "Fugitive Slave Clause",
+     "p": 0.00035
+    },
+    {
+     "main": "Cruel and Unusual Punishments Clause",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Santa Clause",
+    "Miranda Clause",
+    "Monroe Clause"
+   ]
+  },
+  {
+   "id": "us-government:goal-listed-in-the-preamble-to-the",
+   "prompt": "Name a goal listed in the Preamble to the Constitution.",
+   "topic": "Constitution",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Form a more perfect union",
+     "p": 0.16
+    },
+    {
+     "main": "Establish justice",
+     "p": 0.14
+    },
+    {
+     "main": "Insure domestic tranquility",
+     "p": 0.12
+    },
+    {
+     "main": "Provide for the common defense",
+     "p": 0.1
+    },
+    {
+     "main": "Promote the general welfare",
+     "p": 0.086
+    },
+    {
+     "main": "Secure the blessings of liberty",
+     "p": 0.074
+    },
+    {
+     "main": "We the People",
+     "p": 0.038
+    },
+    {
+     "main": "Ourselves and our posterity",
+     "p": 0.034
+    },
+    {
+     "main": "Ordain and establish this Constitution",
+     "p": 0.03
+    },
+    {
+     "main": "Domestic tranquility",
+     "p": 0.027
+    },
+    {
+     "main": "Common defense",
+     "p": 0.024
+    },
+    {
+     "main": "General welfare",
+     "p": 0.021
+    },
+    {
+     "main": "Justice",
+     "p": 0.0019
+    },
+    {
+     "main": "Liberty",
+     "p": 0.0016
+    },
+    {
+     "main": "Union",
+     "p": 0.0014
+    },
+    {
+     "main": "Peace at home",
+     "p": 0.0012
+    },
+    {
+     "main": "National security",
+     "p": 0.0011
+    },
+    {
+     "main": "Posterity",
+     "p": 0.00094
+    },
+    {
+     "main": "Popular sovereignty",
+     "p": 0.00082
+    },
+    {
+     "main": "Blessings of liberty",
+     "p": 0.00071
+    }
+   ],
+   "decoys": [
+    "Life, liberty and the pursuit of happiness",
+    "Pursuit of happiness",
+    "Separation of church and state"
+   ]
+  },
+  {
+   "id": "us-government:idea-or-grievance-in-the-declaration-of",
+   "prompt": "Name an idea or grievance in the Declaration of Independence.",
+   "topic": "Constitution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "All men are created equal",
+     "p": 0.16
+    },
+    {
+     "main": "Unalienable rights",
+     "p": 0.13
+    },
+    {
+     "main": "Life, liberty and the pursuit of happiness",
+     "p": 0.12
+    },
+    {
+     "main": "Consent of the governed",
+     "p": 0.1
+    },
+    {
+     "main": "Right to revolution",
+     "p": 0.086
+    },
+    {
+     "main": "Taxation without consent",
+     "p": 0.074
+    },
+    {
+     "main": "Natural rights",
+     "p": 0.038
+    },
+    {
+     "main": "Quartering troops",
+     "p": 0.033
+    },
+    {
+     "main": "Dissolving legislatures",
+     "p": 0.03
+    },
+    {
+     "main": "Cutting off trade",
+     "p": 0.026
+    },
+    {
+     "main": "Trial by jury denied",
+     "p": 0.024
+    },
+    {
+     "main": "Social contract",
+     "p": 0.021
+    },
+    {
+     "main": "Standing armies in peacetime",
+     "p": 0.0019
+    },
+    {
+     "main": "Judges dependent on the king",
+     "p": 0.0016
+    },
+    {
+     "main": "Inciting Native American attacks",
+     "p": 0.0014
+    },
+    {
+     "main": "Abolishing colonial charters",
+     "p": 0.0012
+    },
+    {
+     "main": "Transporting colonists overseas for trial",
+     "p": 0.0011
+    },
+    {
+     "main": "Swarms of officers",
+     "p": 0.00094
+    },
+    {
+     "main": "Laws of Nature and of Nature's God",
+     "p": 0.00081
+    },
+    {
+     "main": "Repeated injuries and usurpations",
+     "p": 0.00071
+    },
+    {
+     "main": "Mutually pledge our lives",
+     "p": 0.00062
+    },
+    {
+     "main": "Free and independent states",
+     "p": 0.00054
+    },
+    {
+     "main": "Appeal to the Supreme Judge of the world",
+     "p": 0.00047
+    },
+    {
+     "main": "Thomas Jefferson",
+     "p": 0.00041
+    },
+    {
+     "main": "John Locke's influence",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Separation of powers",
+    "Bill of Rights",
+    "Three-Fifths Compromise"
+   ]
+  },
+  {
+   "id": "us-government:feature-of-government-under-the-articles-of",
+   "prompt": "Name a feature of government under the Articles of Confederation.",
+   "topic": "Constitution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "No executive branch",
+     "p": 0.16
+    },
+    {
+     "main": "No national courts",
+     "p": 0.13
+    },
+    {
+     "main": "Unicameral Congress",
+     "p": 0.12
+    },
+    {
+     "main": "One vote per state",
+     "p": 0.1
+    },
+    {
+     "main": "Congress could not tax",
+     "p": 0.086
+    },
+    {
+     "main": "States held most power",
+     "p": 0.074
+    },
+    {
+     "main": "Amendments needed unanimous consent",
+     "p": 0.038
+    },
+    {
+     "main": "Nine of thirteen states to pass laws",
+     "p": 0.033
+    },
+    {
+     "main": "No power to regulate trade",
+     "p": 0.03
+    },
+    {
+     "main": "No national currency",
+     "p": 0.027
+    },
+    {
+     "main": "Firm league of friendship",
+     "p": 0.024
+    },
+    {
+     "main": "Requisitions from states",
+     "p": 0.021
+    },
+    {
+     "main": "Northwest Ordinance",
+     "p": 0.0019
+    },
+    {
+     "main": "Land Ordinance of 1785",
+     "p": 0.0016
+    },
+    {
+     "main": "Shays' Rebellion",
+     "p": 0.0014
+    },
+    {
+     "main": "Could make treaties",
+     "p": 0.0012
+    },
+    {
+     "main": "Could declare war",
+     "p": 0.0011
+    },
+    {
+     "main": "Could run a postal service",
+     "p": 0.00094
+    },
+    {
+     "main": "Annapolis Convention",
+     "p": 0.00082
+    },
+    {
+     "main": "Committee of the States",
+     "p": 0.00071
+    },
+    {
+     "main": "President of Congress",
+     "p": 0.00062
+    },
+    {
+     "main": "No standing army",
+     "p": 0.00054
+    },
+    {
+     "main": "Ratified in 1781",
+     "p": 0.00047
+    },
+    {
+     "main": "Sovereignty of each state",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Bicameral legislature",
+    "Electoral College",
+    "Supreme Court"
+   ]
+  },
+  {
+   "id": "us-government:plan-or-compromise-from-the-constitutional-convention",
+   "prompt": "Name a plan or compromise from the Constitutional Convention.",
+   "topic": "Constitution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Great Compromise",
+     "p": 0.16
+    },
+    {
+     "main": "Connecticut Compromise",
+     "p": 0.13
+    },
+    {
+     "main": "Virginia Plan",
+     "p": 0.12
+    },
+    {
+     "main": "New Jersey Plan",
+     "p": 0.1
+    },
+    {
+     "main": "Three-Fifths Compromise",
+     "p": 0.086
+    },
+    {
+     "main": "Electoral College",
+     "p": 0.074
+    },
+    {
+     "main": "Bicameral legislature",
+     "p": 0.038
+    },
+    {
+     "main": "Commerce Compromise",
+     "p": 0.033
+    },
+    {
+     "main": "Slave trade compromise",
+     "p": 0.03
+    },
+    {
+     "main": "Representation by population",
+     "p": 0.027
+    },
+    {
+     "main": "Equal representation in the Senate",
+     "p": 0.024
+    },
+    {
+     "main": "Hamilton's plan",
+     "p": 0.021
+    },
+    {
+     "main": "British Plan",
+     "p": 0.0019
+    },
+    {
+     "main": "Charles Pinckney's plan",
+     "p": 0.0016
+    },
+    {
+     "main": "Fugitive Slave Clause",
+     "p": 0.0014
+    },
+    {
+     "main": "Ban on export taxes",
+     "p": 0.0012
+    },
+    {
+     "main": "Slave trade allowed until 1808",
+     "p": 0.0011
+    },
+    {
+     "main": "Four-year presidential term",
+     "p": 0.00094
+    },
+    {
+     "main": "Indirect election of senators",
+     "p": 0.00082
+    },
+    {
+     "main": "Ratification by nine states",
+     "p": 0.00071
+    },
+    {
+     "main": "Secrecy rule",
+     "p": 0.00062
+    },
+    {
+     "main": "Committee of Detail",
+     "p": 0.00054
+    },
+    {
+     "main": "Committee of Style",
+     "p": 0.00047
+    },
+    {
+     "main": "Roger Sherman",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Missouri Compromise",
+    "Compromise of 1850",
+    "Bill of Rights"
+   ]
+  },
+  {
+   "id": "us-government:delegate-to-the-constitutional-convention",
+   "prompt": "Name a delegate to the Constitutional Convention.",
+   "topic": "Constitution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "James Madison",
+     "p": 0.16
+    },
+    {
+     "main": "George Washington",
+     "p": 0.13
+    },
+    {
+     "main": "Benjamin Franklin",
+     "p": 0.12
+    },
+    {
+     "main": "Alexander Hamilton",
+     "p": 0.1
+    },
+    {
+     "main": "Roger Sherman",
+     "p": 0.086
+    },
+    {
+     "main": "Gouverneur Morris",
+     "p": 0.074
+    },
+    {
+     "main": "Edmund Randolph",
+     "p": 0.038
+    },
+    {
+     "main": "William Paterson",
+     "p": 0.033
+    },
+    {
+     "main": "George Mason",
+     "p": 0.03
+    },
+    {
+     "main": "Elbridge Gerry",
+     "p": 0.026
+    },
+    {
+     "main": "James Wilson",
+     "p": 0.024
+    },
+    {
+     "main": "Charles Pinckney",
+     "p": 0.021
+    },
+    {
+     "main": "Rufus King",
+     "p": 0.0019
+    },
+    {
+     "main": "John Dickinson",
+     "p": 0.0016
+    },
+    {
+     "main": "Oliver Ellsworth",
+     "p": 0.0014
+    },
+    {
+     "main": "Luther Martin",
+     "p": 0.0012
+    },
+    {
+     "main": "Robert Morris",
+     "p": 0.0011
+    },
+    {
+     "main": "John Rutledge",
+     "p": 0.00094
+    },
+    {
+     "main": "Charles Cotesworth Pinckney",
+     "p": 0.00081
+    },
+    {
+     "main": "George Read",
+     "p": 0.00071
+    },
+    {
+     "main": "William Livingston",
+     "p": 0.00062
+    },
+    {
+     "main": "Pierce Butler",
+     "p": 0.00054
+    },
+    {
+     "main": "Hugh Williamson",
+     "p": 0.00047
+    },
+    {
+     "main": "Jonathan Dayton",
+     "p": 0.00041
+    },
+    {
+     "main": "Abraham Baldwin",
+     "p": 0.00035
+    },
+    {
+     "main": "Nathaniel Gorham",
+     "p": 0.00031
+    },
+    {
+     "main": "William Samuel Johnson",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Thomas Jefferson",
+    "John Adams",
+    "Patrick Henry"
+   ]
+  },
+  {
+   "id": "us-government:power-the-constitution-denies-to-congress",
+   "prompt": "Name a power the Constitution denies to Congress.",
+   "topic": "Constitution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bill of attainder",
+     "p": 0.16
+    },
+    {
+     "main": "Ex post facto law",
+     "p": 0.13
+    },
+    {
+     "main": "Suspending habeas corpus",
+     "p": 0.12
+    },
+    {
+     "main": "Granting titles of nobility",
+     "p": 0.1
+    },
+    {
+     "main": "Taxing exports",
+     "p": 0.086
+    },
+    {
+     "main": "Establishing a religion",
+     "p": 0.074
+    },
+    {
+     "main": "Favoring one state's ports",
+     "p": 0.038
+    },
+    {
+     "main": "Spending money without an appropriation",
+     "p": 0.033
+    },
+    {
+     "main": "Banning the slave trade before 1808",
+     "p": 0.03
+    },
+    {
+     "main": "Abridging free speech",
+     "p": 0.027
+    },
+    {
+     "main": "Direct taxes not apportioned",
+     "p": 0.024
+    },
+    {
+     "main": "Infringing rights in the Bill of Rights",
+     "p": 0.021
+    },
+    {
+     "main": "Accepting foreign emoluments",
+     "p": 0.0019
+    },
+    {
+     "main": "Cutting judges' pay",
+     "p": 0.0016
+    },
+    {
+     "main": "Pay raises before an election",
+     "p": 0.0014
+    },
+    {
+     "main": "Laws respecting an establishment of religion",
+     "p": 0.0012
+    },
+    {
+     "main": "Quartering troops in peacetime",
+     "p": 0.0011
+    },
+    {
+     "main": "Unreasonable searches",
+     "p": 0.00094
+    },
+    {
+     "main": "Interfering with the reserved powers",
+     "p": 0.00082
+    },
+    {
+     "main": "Regulating purely intrastate activity",
+     "p": 0.00071
+    },
+    {
+     "main": "Commandeering state officials",
+     "p": 0.00062
+    },
+    {
+     "main": "Ending jury trials",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Declaring war",
+    "Coining money",
+    "Regulating interstate commerce"
+   ]
+  },
+  {
+   "id": "us-government:power-the-constitution-denies-to-the-states",
+   "prompt": "Name a power the Constitution denies to the states.",
+   "topic": "Constitution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Coin money",
+     "p": 0.16
+    },
+    {
+     "main": "Make treaties",
+     "p": 0.13
+    },
+    {
+     "main": "Declare war",
+     "p": 0.12
+    },
+    {
+     "main": "Tax imports",
+     "p": 0.1
+    },
+    {
+     "main": "Tax exports",
+     "p": 0.086
+    },
+    {
+     "main": "Grant titles of nobility",
+     "p": 0.074
+    },
+    {
+     "main": "Enter alliances with foreign nations",
+     "p": 0.038
+    },
+    {
+     "main": "Keep troops in peacetime",
+     "p": 0.033
+    },
+    {
+     "main": "Pass ex post facto laws",
+     "p": 0.03
+    },
+    {
+     "main": "Pass bills of attainder",
+     "p": 0.027
+    },
+    {
+     "main": "Impair contracts",
+     "p": 0.024
+    },
+    {
+     "main": "Print paper money",
+     "p": 0.021
+    },
+    {
+     "main": "Issue bills of credit",
+     "p": 0.0019
+    },
+    {
+     "main": "Make anything but gold or silver legal tender",
+     "p": 0.0016
+    },
+    {
+     "main": "Enter compacts without Congress",
+     "p": 0.0014
+    },
+    {
+     "main": "Tonnage duties",
+     "p": 0.0012
+    },
+    {
+     "main": "Engage in war unless invaded",
+     "p": 0.0011
+    },
+    {
+     "main": "Deny equal protection",
+     "p": 0.00094
+    },
+    {
+     "main": "Deny due process",
+     "p": 0.00082
+    },
+    {
+     "main": "Deny the vote by race",
+     "p": 0.00071
+    },
+    {
+     "main": "Deny the vote by sex",
+     "p": 0.00062
+    },
+    {
+     "main": "Charge poll taxes",
+     "p": 0.00054
+    },
+    {
+     "main": "Secede",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Run elections",
+    "Establish schools",
+    "Collect taxes"
+   ]
+  },
+  {
+   "id": "us-government:power-reserved-to-the-states",
+   "prompt": "Name a power reserved to the states.",
+   "topic": "Federalism",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Establish schools",
+     "p": 0.16
+    },
+    {
+     "main": "Run elections",
+     "p": 0.13
+    },
+    {
+     "main": "Issue driver's licenses",
+     "p": 0.12
+    },
+    {
+     "main": "Police power",
+     "p": 0.1
+    },
+    {
+     "main": "Create local governments",
+     "p": 0.086
+    },
+    {
+     "main": "Regulate marriage",
+     "p": 0.074
+    },
+    {
+     "main": "Regulate intrastate commerce",
+     "p": 0.038
+    },
+    {
+     "main": "Issue professional licenses",
+     "p": 0.033
+    },
+    {
+     "main": "Ratify amendments",
+     "p": 0.03
+    },
+    {
+     "main": "Set up state courts",
+     "p": 0.027
+    },
+    {
+     "main": "Public health and safety",
+     "p": 0.024
+    },
+    {
+     "main": "Write state constitutions",
+     "p": 0.021
+    },
+    {
+     "main": "Regulate alcohol sales",
+     "p": 0.0019
+    },
+    {
+     "main": "Set the drinking age",
+     "p": 0.0016
+    },
+    {
+     "main": "Zoning through cities",
+     "p": 0.0014
+    },
+    {
+     "main": "Corporate charters",
+     "p": 0.0012
+    },
+    {
+     "main": "Family law",
+     "p": 0.0011
+    },
+    {
+     "main": "Criminal law",
+     "p": 0.00094
+    },
+    {
+     "main": "Property law",
+     "p": 0.00082
+    },
+    {
+     "main": "Hunting and fishing licenses",
+     "p": 0.00071
+    },
+    {
+     "main": "Tenth Amendment",
+     "p": 0.00062
+    },
+    {
+     "main": "Voter registration",
+     "p": 0.00054
+    },
+    {
+     "main": "Minimum wage above federal",
+     "p": 0.00047
+    },
+    {
+     "main": "Run state prisons",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Coin money",
+    "Declare war",
+    "Make treaties"
+   ]
+  },
+  {
+   "id": "us-government:concurrent-power-shared-by-the-federal-and",
+   "prompt": "Name a concurrent power shared by the federal and state governments.",
+   "topic": "Federalism",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Collect taxes",
+     "p": 0.16
+    },
+    {
+     "main": "Borrow money",
+     "p": 0.13
+    },
+    {
+     "main": "Make laws",
+     "p": 0.12
+    },
+    {
+     "main": "Establish courts",
+     "p": 0.1
+    },
+    {
+     "main": "Enforce laws",
+     "p": 0.086
+    },
+    {
+     "main": "Spend for the general welfare",
+     "p": 0.074
+    },
+    {
+     "main": "Charter banks",
+     "p": 0.038
+    },
+    {
+     "main": "Eminent domain",
+     "p": 0.033
+    },
+    {
+     "main": "Build roads",
+     "p": 0.03
+    },
+    {
+     "main": "Punish crimes",
+     "p": 0.027
+    },
+    {
+     "main": "Regulate elections",
+     "p": 0.024
+    },
+    {
+     "main": "Protect public health",
+     "p": 0.021
+    },
+    {
+     "main": "Charter corporations",
+     "p": 0.0019
+    },
+    {
+     "main": "Take private property for public use",
+     "p": 0.0016
+    },
+    {
+     "main": "Fund education",
+     "p": 0.0014
+    },
+    {
+     "main": "Conduct elections",
+     "p": 0.0012
+    },
+    {
+     "main": "Regulate the environment",
+     "p": 0.0011
+    },
+    {
+     "main": "Create penal systems",
+     "p": 0.00094
+    },
+    {
+     "main": "Make and enforce laws",
+     "p": 0.00082
+    },
+    {
+     "main": "Pass minimum wage laws",
+     "p": 0.00071
+    },
+    {
+     "main": "Regulate businesses",
+     "p": 0.00062
+    },
+    {
+     "main": "Fund infrastructure",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Declare war",
+    "Coin money",
+    "Ratify treaties"
+   ]
+  },
+  {
+   "id": "us-government:senate-rule-procedure-or-tradition",
+   "prompt": "Name a Senate rule, procedure, or tradition.",
+   "topic": "Legislative Branch",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Filibuster",
+     "p": 0.16
+    },
+    {
+     "main": "Cloture",
+     "p": 0.13
+    },
+    {
+     "main": "Unanimous consent",
+     "p": 0.12
+    },
+    {
+     "main": "Advice and consent",
+     "p": 0.1
+    },
+    {
+     "main": "Senatorial courtesy",
+     "p": 0.086
+    },
+    {
+     "main": "Nuclear option",
+     "p": 0.074
+    },
+    {
+     "main": "Hold",
+     "p": 0.038
+    },
+    {
+     "main": "Reconciliation",
+     "p": 0.033
+    },
+    {
+     "main": "Blue slip",
+     "p": 0.03
+    },
+    {
+     "main": "Talking filibuster",
+     "p": 0.026
+    },
+    {
+     "main": "Sixty-vote threshold",
+     "p": 0.024
+    },
+    {
+     "main": "Unlimited debate",
+     "p": 0.021
+    },
+    {
+     "main": "Rule XXII",
+     "p": 0.0019
+    },
+    {
+     "main": "Vote-a-rama",
+     "p": 0.0016
+    },
+    {
+     "main": "Byrd Rule",
+     "p": 0.0014
+    },
+    {
+     "main": "Executive session",
+     "p": 0.0012
+    },
+    {
+     "main": "Quorum call",
+     "p": 0.0011
+    },
+    {
+     "main": "Motion to proceed",
+     "p": 0.00094
+    },
+    {
+     "main": "Tabling a motion",
+     "p": 0.00081
+    },
+    {
+     "main": "Tie-breaking vote by the vice president",
+     "p": 0.00071
+    },
+    {
+     "main": "President pro tempore",
+     "p": 0.00062
+    },
+    {
+     "main": "Morning business",
+     "p": 0.00054
+    },
+    {
+     "main": "Calendar of Business",
+     "p": 0.00047
+    },
+    {
+     "main": "Desk drawer signatures",
+     "p": 0.00041
+    },
+    {
+     "main": "Reading of Washington's Farewell Address",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Discharge petition",
+    "Rules Committee",
+    "Committee of the Whole"
+   ]
+  },
+  {
+   "id": "us-government:house-rule-procedure-or-tradition",
+   "prompt": "Name a House rule, procedure, or tradition.",
+   "topic": "Legislative Branch",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Rules Committee",
+     "p": 0.16
+    },
+    {
+     "main": "Discharge petition",
+     "p": 0.13
+    },
+    {
+     "main": "Committee of the Whole",
+     "p": 0.12
+    },
+    {
+     "main": "Closed rule",
+     "p": 0.1
+    },
+    {
+     "main": "Open rule",
+     "p": 0.086
+    },
+    {
+     "main": "Speaker of the House",
+     "p": 0.074
+    },
+    {
+     "main": "Structured rule",
+     "p": 0.038
+    },
+    {
+     "main": "Suspension of the rules",
+     "p": 0.033
+    },
+    {
+     "main": "Five-minute rule",
+     "p": 0.03
+    },
+    {
+     "main": "Germaneness rule",
+     "p": 0.026
+    },
+    {
+     "main": "Motion to recommit",
+     "p": 0.024
+    },
+    {
+     "main": "Electronic voting",
+     "p": 0.021
+    },
+    {
+     "main": "Hastert Rule",
+     "p": 0.0019
+    },
+    {
+     "main": "Quorum of 218",
+     "p": 0.0016
+    },
+    {
+     "main": "One-minute speeches",
+     "p": 0.0014
+    },
+    {
+     "main": "Special order speeches",
+     "p": 0.0012
+    },
+    {
+     "main": "Previous question",
+     "p": 0.0011
+    },
+    {
+     "main": "Hopper",
+     "p": 0.00094
+    },
+    {
+     "main": "Engrossed bill",
+     "p": 0.00081
+    },
+    {
+     "main": "Calendar Wednesday",
+     "p": 0.00071
+    },
+    {
+     "main": "Proxy voting",
+     "p": 0.00062
+    },
+    {
+     "main": "Motion to vacate the chair",
+     "p": 0.00054
+    },
+    {
+     "main": "Mace of the House",
+     "p": 0.00047
+    },
+    {
+     "main": "Reading clerk",
+     "p": 0.00041
+    },
+    {
+     "main": "Majority of the majority",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Filibuster",
+    "Cloture",
+    "Senatorial courtesy"
+   ]
+  },
+  {
+   "id": "us-government:standing-committee-of-congress",
+   "prompt": "Name a standing committee of Congress.",
+   "topic": "Legislative Branch",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ways and Means",
+     "p": 0.16
+    },
+    {
+     "main": "Appropriations",
+     "p": 0.13
+    },
+    {
+     "main": "Judiciary",
+     "p": 0.12
+    },
+    {
+     "main": "Armed Services",
+     "p": 0.1
+    },
+    {
+     "main": "Foreign Relations",
+     "p": 0.086
+    },
+    {
+     "main": "Rules",
+     "p": 0.074
+    },
+    {
+     "main": "Finance",
+     "p": 0.038
+    },
+    {
+     "main": "Budget",
+     "p": 0.033
+    },
+    {
+     "main": "Intelligence",
+     "p": 0.03
+    },
+    {
+     "main": "Homeland Security",
+     "p": 0.026
+    },
+    {
+     "main": "Energy and Commerce",
+     "p": 0.024
+    },
+    {
+     "main": "Agriculture",
+     "p": 0.021
+    },
+    {
+     "main": "Foreign Affairs",
+     "p": 0.0019
+    },
+    {
+     "main": "Oversight and Accountability",
+     "p": 0.0016
+    },
+    {
+     "main": "Financial Services",
+     "p": 0.0014
+    },
+    {
+     "main": "Banking, Housing, and Urban Affairs",
+     "p": 0.0012
+    },
+    {
+     "main": "Education and the Workforce",
+     "p": 0.0011
+    },
+    {
+     "main": "Health, Education, Labor, and Pensions",
+     "p": 0.00094
+    },
+    {
+     "main": "Veterans' Affairs",
+     "p": 0.00081
+    },
+    {
+     "main": "Small Business",
+     "p": 0.00071
+    },
+    {
+     "main": "Natural Resources",
+     "p": 0.00062
+    },
+    {
+     "main": "Transportation and Infrastructure",
+     "p": 0.00054
+    },
+    {
+     "main": "Ethics",
+     "p": 0.00047
+    },
+    {
+     "main": "Science, Space, and Technology",
+     "p": 0.00041
+    },
+    {
+     "main": "Commerce, Science, and Transportation",
+     "p": 0.00035
+    },
+    {
+     "main": "Environment and Public Works",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Federal Reserve",
+    "Cabinet",
+    "Electoral College"
+   ]
+  },
+  {
+   "id": "us-government:agency-or-office-that-supports-congress",
+   "prompt": "Name an agency or office that supports Congress.",
+   "topic": "Legislative Branch",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Congressional Budget Office",
+     "p": 0.16
+    },
+    {
+     "main": "Government Accountability Office",
+     "p": 0.13
+    },
+    {
+     "main": "Library of Congress",
+     "p": 0.12
+    },
+    {
+     "main": "Congressional Research Service",
+     "p": 0.1
+    },
+    {
+     "main": "Capitol Police",
+     "p": 0.086
+    },
+    {
+     "main": "Architect of the Capitol",
+     "p": 0.074
+    },
+    {
+     "main": "Government Publishing Office",
+     "p": 0.038
+    },
+    {
+     "main": "Office of the Clerk",
+     "p": 0.033
+    },
+    {
+     "main": "Senate Sergeant at Arms",
+     "p": 0.03
+    },
+    {
+     "main": "House Sergeant at Arms",
+     "p": 0.027
+    },
+    {
+     "main": "Secretary of the Senate",
+     "p": 0.024
+    },
+    {
+     "main": "Parliamentarian",
+     "p": 0.021
+    },
+    {
+     "main": "Office of Technology Assessment",
+     "p": 0.0019
+    },
+    {
+     "main": "Office of Congressional Ethics",
+     "p": 0.0016
+    },
+    {
+     "main": "Copyright Office",
+     "p": 0.0014
+    },
+    {
+     "main": "Joint Committee on Taxation",
+     "p": 0.0012
+    },
+    {
+     "main": "Office of the Law Revision Counsel",
+     "p": 0.0011
+    },
+    {
+     "main": "Legislative Counsel",
+     "p": 0.00094
+    },
+    {
+     "main": "Botanic Garden",
+     "p": 0.00082
+    },
+    {
+     "main": "Office of Congressional Workplace Rights",
+     "p": 0.00071
+    },
+    {
+     "main": "Chaplain of the Senate",
+     "p": 0.00062
+    },
+    {
+     "main": "Chaplain of the House",
+     "p": 0.00054
+    },
+    {
+     "main": "Congressional staff",
+     "p": 0.00047
+    },
+    {
+     "main": "Committee staff",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Office of Management and Budget",
+    "National Security Council",
+    "White House Counsel"
+   ]
+  },
+  {
+   "id": "us-government:type-of-bill-resolution-or-law",
+   "prompt": "Name a type of bill, resolution, or law.",
+   "topic": "Legislative Branch",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Public bill",
+     "p": 0.16
+    },
+    {
+     "main": "Private bill",
+     "p": 0.13
+    },
+    {
+     "main": "Joint resolution",
+     "p": 0.12
+    },
+    {
+     "main": "Concurrent resolution",
+     "p": 0.1
+    },
+    {
+     "main": "Simple resolution",
+     "p": 0.086
+    },
+    {
+     "main": "Appropriations bill",
+     "p": 0.074
+    },
+    {
+     "main": "Authorization bill",
+     "p": 0.038
+    },
+    {
+     "main": "Omnibus bill",
+     "p": 0.033
+    },
+    {
+     "main": "Continuing resolution",
+     "p": 0.03
+    },
+    {
+     "main": "Rider",
+     "p": 0.026
+    },
+    {
+     "main": "Earmark",
+     "p": 0.024
+    },
+    {
+     "main": "Pork barrel spending",
+     "p": 0.021
+    },
+    {
+     "main": "Reconciliation bill",
+     "p": 0.0019
+    },
+    {
+     "main": "Minibus",
+     "p": 0.0016
+    },
+    {
+     "main": "Supplemental appropriation",
+     "p": 0.0014
+    },
+    {
+     "main": "Christmas tree bill",
+     "p": 0.0012
+    },
+    {
+     "main": "Companion bill",
+     "p": 0.0011
+    },
+    {
+     "main": "Sunset provision",
+     "p": 0.00094
+    },
+    {
+     "main": "Private law",
+     "p": 0.00081
+    },
+    {
+     "main": "Public law",
+     "p": 0.00071
+    },
+    {
+     "main": "Statute",
+     "p": 0.00062
+    },
+    {
+     "main": "Act of Congress",
+     "p": 0.00054
+    },
+    {
+     "main": "Budget resolution",
+     "p": 0.00047
+    },
+    {
+     "main": "Constitutional amendment resolution",
+     "p": 0.00041
+    },
+    {
+     "main": "Discharge resolution",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Executive order",
+    "Signing statement",
+    "Writ of certiorari"
+   ]
+  },
+  {
+   "id": "us-government:step-or-term-in-the-federal-budget",
+   "prompt": "Name a step or term in the federal budget process.",
+   "topic": "Legislative Branch",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "President's budget proposal",
+     "p": 0.16
+    },
+    {
+     "main": "Budget resolution",
+     "p": 0.13
+    },
+    {
+     "main": "Appropriations",
+     "p": 0.12
+    },
+    {
+     "main": "Continuing resolution",
+     "p": 0.1
+    },
+    {
+     "main": "Government shutdown",
+     "p": 0.086
+    },
+    {
+     "main": "Debt ceiling",
+     "p": 0.074
+    },
+    {
+     "main": "Office of Management and Budget",
+     "p": 0.038
+    },
+    {
+     "main": "Congressional Budget Office",
+     "p": 0.033
+    },
+    {
+     "main": "Fiscal year",
+     "p": 0.03
+    },
+    {
+     "main": "Mandatory spending",
+     "p": 0.026
+    },
+    {
+     "main": "Discretionary spending",
+     "p": 0.024
+    },
+    {
+     "main": "Deficit",
+     "p": 0.021
+    },
+    {
+     "main": "Budget and Impoundment Control Act",
+     "p": 0.0019
+    },
+    {
+     "main": "Impoundment",
+     "p": 0.0016
+    },
+    {
+     "main": "Sequestration",
+     "p": 0.0014
+    },
+    {
+     "main": "Reconciliation",
+     "p": 0.0012
+    },
+    {
+     "main": "Supplemental appropriations",
+     "p": 0.0011
+    },
+    {
+     "main": "Rescission",
+     "p": 0.00094
+    },
+    {
+     "main": "Twelve appropriations bills",
+     "p": 0.00081
+    },
+    {
+     "main": "October 1",
+     "p": 0.00071
+    },
+    {
+     "main": "Pay-as-you-go",
+     "p": 0.00062
+    },
+    {
+     "main": "National debt",
+     "p": 0.00054
+    },
+    {
+     "main": "Omnibus spending bill",
+     "p": 0.00047
+    },
+    {
+     "main": "Balanced budget amendment",
+     "p": 0.00041
+    },
+    {
+     "main": "Gramm-Rudman-Hollings",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Open market operations",
+    "Discount rate",
+    "Reserve requirement"
+   ]
+  },
+  {
+   "id": "us-government:model-of-representation-or-a-job-a",
+   "prompt": "Name a model of representation or a job a member of Congress does.",
+   "topic": "Legislative Branch",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Trustee",
+     "p": 0.16
+    },
+    {
+     "main": "Delegate",
+     "p": 0.13
+    },
+    {
+     "main": "Politico",
+     "p": 0.12
+    },
+    {
+     "main": "Lawmaking",
+     "p": 0.1
+    },
+    {
+     "main": "Oversight",
+     "p": 0.086
+    },
+    {
+     "main": "Casework",
+     "p": 0.074
+    },
+    {
+     "main": "Partisan model",
+     "p": 0.038
+    },
+    {
+     "main": "Representation",
+     "p": 0.033
+    },
+    {
+     "main": "Constituent service",
+     "p": 0.03
+    },
+    {
+     "main": "Committee work",
+     "p": 0.026
+    },
+    {
+     "main": "Voting on bills",
+     "p": 0.024
+    },
+    {
+     "main": "Pork barrel",
+     "p": 0.021
+    },
+    {
+     "main": "Logrolling",
+     "p": 0.0019
+    },
+    {
+     "main": "Bringing federal money home",
+     "p": 0.0016
+    },
+    {
+     "main": "Holding hearings",
+     "p": 0.0014
+    },
+    {
+     "main": "Writing legislation",
+     "p": 0.0012
+    },
+    {
+     "main": "Confirming appointments",
+     "p": 0.0011
+    },
+    {
+     "main": "Approving treaties",
+     "p": 0.00094
+    },
+    {
+     "main": "Impeachment",
+     "p": 0.00081
+    },
+    {
+     "main": "Town halls",
+     "p": 0.00071
+    },
+    {
+     "main": "Answering constituent mail",
+     "p": 0.00062
+    },
+    {
+     "main": "Fundraising",
+     "p": 0.00054
+    },
+    {
+     "main": "Speaking on the floor",
+     "p": 0.00047
+    },
+    {
+     "main": "Descriptive representation",
+     "p": 0.00041
+    },
+    {
+     "main": "Substantive representation",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Commander in chief",
+    "Judicial review",
+    "Chief diplomat"
+   ]
+  },
+  {
+   "id": "us-government:term-about-voting-in-congress",
+   "prompt": "Name a term about voting in Congress.",
+   "topic": "Legislative Branch",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Roll call vote",
+     "p": 0.16
+    },
+    {
+     "main": "Voice vote",
+     "p": 0.13
+    },
+    {
+     "main": "Quorum",
+     "p": 0.12
+    },
+    {
+     "main": "Simple majority",
+     "p": 0.1
+    },
+    {
+     "main": "Two-thirds vote",
+     "p": 0.086
+    },
+    {
+     "main": "Filibuster-proof majority",
+     "p": 0.074
+    },
+    {
+     "main": "Supermajority",
+     "p": 0.038
+    },
+    {
+     "main": "Cloture vote",
+     "p": 0.033
+    },
+    {
+     "main": "Tie-breaking vote",
+     "p": 0.03
+    },
+    {
+     "main": "Party-line vote",
+     "p": 0.026
+    },
+    {
+     "main": "Recorded vote",
+     "p": 0.024
+    },
+    {
+     "main": "Division vote",
+     "p": 0.021
+    },
+    {
+     "main": "Unanimous consent",
+     "p": 0.0019
+    },
+    {
+     "main": "Yeas and nays",
+     "p": 0.0016
+    },
+    {
+     "main": "Present vote",
+     "p": 0.0014
+    },
+    {
+     "main": "Whip count",
+     "p": 0.0012
+    },
+    {
+     "main": "Party unity score",
+     "p": 0.0011
+    },
+    {
+     "main": "Absolute majority",
+     "p": 0.00094
+    },
+    {
+     "main": "Proxy vote",
+     "p": 0.00081
+    },
+    {
+     "main": "Veto override vote",
+     "p": 0.00071
+    },
+    {
+     "main": "Teller vote",
+     "p": 0.00062
+    },
+    {
+     "main": "Electronic voting system",
+     "p": 0.00054
+    },
+    {
+     "main": "Pairing",
+     "p": 0.00047
+    },
+    {
+     "main": "Bipartisan vote",
+     "p": 0.00041
+    },
+    {
+     "main": "Crossover vote",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Electoral vote",
+    "Popular vote",
+    "Absentee ballot"
+   ]
+  },
+  {
+   "id": "us-government:office-in-the-presidential-line-of-succession",
+   "prompt": "Name an office in the presidential line of succession.",
+   "topic": "Executive Branch",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Vice President",
+     "p": 0.16
+    },
+    {
+     "main": "Speaker of the House",
+     "p": 0.13
+    },
+    {
+     "main": "President pro tempore of the Senate",
+     "p": 0.12
+    },
+    {
+     "main": "Secretary of State",
+     "p": 0.1
+    },
+    {
+     "main": "Secretary of the Treasury",
+     "p": 0.086
+    },
+    {
+     "main": "Secretary of Defense",
+     "p": 0.074
+    },
+    {
+     "main": "Attorney General",
+     "p": 0.038
+    },
+    {
+     "main": "Secretary of the Interior",
+     "p": 0.034
+    },
+    {
+     "main": "Secretary of Agriculture",
+     "p": 0.03
+    },
+    {
+     "main": "Secretary of Commerce",
+     "p": 0.027
+    },
+    {
+     "main": "Secretary of Labor",
+     "p": 0.024
+    },
+    {
+     "main": "Secretary of Health and Human Services",
+     "p": 0.021
+    },
+    {
+     "main": "Secretary of Housing and Urban Development",
+     "p": 0.0019
+    },
+    {
+     "main": "Secretary of Transportation",
+     "p": 0.0016
+    },
+    {
+     "main": "Secretary of Energy",
+     "p": 0.0014
+    },
+    {
+     "main": "Secretary of Education",
+     "p": 0.0012
+    },
+    {
+     "main": "Secretary of Veterans Affairs",
+     "p": 0.0011
+    },
+    {
+     "main": "Secretary of Homeland Security",
+     "p": 0.00094
+    },
+    {
+     "main": "Presidential Succession Act of 1947",
+     "p": 0.00082
+    },
+    {
+     "main": "Twenty-fifth Amendment",
+     "p": 0.00071
+    },
+    {
+     "main": "Designated survivor",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Chief Justice",
+    "Chief of Staff",
+    "Senate Majority Leader"
+   ]
+  },
+  {
+   "id": "us-government:name-part-of-the-executive-office-of",
+   "prompt": "Name part of the Executive Office of the President.",
+   "topic": "Executive Branch",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "White House Office",
+     "p": 0.16
+    },
+    {
+     "main": "Office of Management and Budget",
+     "p": 0.13
+    },
+    {
+     "main": "National Security Council",
+     "p": 0.12
+    },
+    {
+     "main": "Chief of Staff",
+     "p": 0.1
+    },
+    {
+     "main": "Press Secretary",
+     "p": 0.086
+    },
+    {
+     "main": "Council of Economic Advisers",
+     "p": 0.074
+    },
+    {
+     "main": "White House Counsel",
+     "p": 0.038
+    },
+    {
+     "main": "U.S. Trade Representative",
+     "p": 0.033
+    },
+    {
+     "main": "Office of National Drug Control Policy",
+     "p": 0.03
+    },
+    {
+     "main": "Council on Environmental Quality",
+     "p": 0.027
+    },
+    {
+     "main": "Domestic Policy Council",
+     "p": 0.024
+    },
+    {
+     "main": "National Economic Council",
+     "p": 0.021
+    },
+    {
+     "main": "Office of Science and Technology Policy",
+     "p": 0.0019
+    },
+    {
+     "main": "Office of the Vice President",
+     "p": 0.0016
+    },
+    {
+     "main": "Office of Administration",
+     "p": 0.0014
+    },
+    {
+     "main": "Homeland Security Council",
+     "p": 0.0012
+    },
+    {
+     "main": "National Space Council",
+     "p": 0.0011
+    },
+    {
+     "main": "Office of the National Cyber Director",
+     "p": 0.00094
+    },
+    {
+     "main": "Executive Residence",
+     "p": 0.00082
+    },
+    {
+     "main": "Office of Legislative Affairs",
+     "p": 0.00071
+    },
+    {
+     "main": "Communications Director",
+     "p": 0.00062
+    },
+    {
+     "main": "National Security Advisor",
+     "p": 0.00054
+    },
+    {
+     "main": "Office of Public Liaison",
+     "p": 0.00047
+    },
+    {
+     "main": "Gender Policy Council",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Supreme Court",
+    "Government Accountability Office",
+    "Congressional Budget Office"
+   ]
+  },
+  {
+   "id": "us-government:role-the-president-plays",
+   "prompt": "Name a role the president plays.",
+   "topic": "Executive Branch",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Commander in Chief",
+     "p": 0.16
+    },
+    {
+     "main": "Chief Executive",
+     "p": 0.13
+    },
+    {
+     "main": "Chief Diplomat",
+     "p": 0.12
+    },
+    {
+     "main": "Chief Legislator",
+     "p": 0.1
+    },
+    {
+     "main": "Head of State",
+     "p": 0.086
+    },
+    {
+     "main": "Chief of Party",
+     "p": 0.074
+    },
+    {
+     "main": "Chief of State",
+     "p": 0.038
+    },
+    {
+     "main": "Chief Citizen",
+     "p": 0.033
+    },
+    {
+     "main": "Chief Economist",
+     "p": 0.03
+    },
+    {
+     "main": "Chief Administrator",
+     "p": 0.027
+    },
+    {
+     "main": "Party leader",
+     "p": 0.024
+    },
+    {
+     "main": "Crisis manager",
+     "p": 0.021
+    },
+    {
+     "main": "Chief Guardian of the Economy",
+     "p": 0.0019
+    },
+    {
+     "main": "Moral leader",
+     "p": 0.0016
+    },
+    {
+     "main": "Voice of the people",
+     "p": 0.0014
+    },
+    {
+     "main": "Ceremonial leader",
+     "p": 0.0012
+    },
+    {
+     "main": "World leader",
+     "p": 0.0011
+    },
+    {
+     "main": "Chief law enforcement officer",
+     "p": 0.00094
+    },
+    {
+     "main": "Chief agenda setter",
+     "p": 0.00082
+    },
+    {
+     "main": "Leader of the free world",
+     "p": 0.00071
+    },
+    {
+     "main": "Head of Government",
+     "p": 0.00062
+    },
+    {
+     "main": "Chief Judicial Appointer",
+     "p": 0.00054
+    },
+    {
+     "main": "Chief Spokesperson",
+     "p": 0.00047
+    },
+    {
+     "main": "Consoler in Chief",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Chief Justice",
+    "Speaker",
+    "President pro tempore"
+   ]
+  },
+  {
+   "id": "us-government:factor-that-affects-a-presidents-approval-rating",
+   "prompt": "Name a factor that affects a president's approval rating.",
+   "topic": "Executive Branch",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Economy",
+     "p": 0.16
+    },
+    {
+     "main": "War",
+     "p": 0.13
+    },
+    {
+     "main": "Scandal",
+     "p": 0.12
+    },
+    {
+     "main": "Honeymoon period",
+     "p": 0.1
+    },
+    {
+     "main": "Rally around the flag effect",
+     "p": 0.086
+    },
+    {
+     "main": "Unemployment",
+     "p": 0.074
+    },
+    {
+     "main": "Inflation",
+     "p": 0.038
+    },
+    {
+     "main": "Gas prices",
+     "p": 0.033
+    },
+    {
+     "main": "Midterm losses",
+     "p": 0.03
+    },
+    {
+     "main": "Foreign crises",
+     "p": 0.026
+    },
+    {
+     "main": "Natural disasters",
+     "p": 0.024
+    },
+    {
+     "main": "Partisanship",
+     "p": 0.021
+    },
+    {
+     "main": "Lame duck status",
+     "p": 0.0019
+    },
+    {
+     "main": "Media coverage",
+     "p": 0.0016
+    },
+    {
+     "main": "Gridlock with Congress",
+     "p": 0.0014
+    },
+    {
+     "main": "Terrorist attacks",
+     "p": 0.0012
+    },
+    {
+     "main": "Signature legislation",
+     "p": 0.0011
+    },
+    {
+     "main": "Approval decline over time",
+     "p": 0.00094
+    },
+    {
+     "main": "Debate performance",
+     "p": 0.00081
+    },
+    {
+     "main": "Health and age",
+     "p": 0.00071
+    },
+    {
+     "main": "Pardons",
+     "p": 0.00062
+    },
+    {
+     "main": "Divided government",
+     "p": 0.00054
+    },
+    {
+     "main": "Crime rates",
+     "p": 0.00047
+    },
+    {
+     "main": "Stock market",
+     "p": 0.00041
+    },
+    {
+     "main": "Polarization",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Electoral College size",
+    "Twenty-second Amendment",
+    "Census"
+   ]
+  },
+  {
+   "id": "us-government:step-or-term-from-a-presidential-inauguration",
+   "prompt": "Name a step or term from a presidential inauguration and transition.",
+   "topic": "Executive Branch",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Oath of office",
+     "p": 0.16
+    },
+    {
+     "main": "Inaugural address",
+     "p": 0.13
+    },
+    {
+     "main": "January 20",
+     "p": 0.12
+    },
+    {
+     "main": "Lame duck",
+     "p": 0.1
+    },
+    {
+     "main": "Transition team",
+     "p": 0.086
+    },
+    {
+     "main": "Chief Justice administers the oath",
+     "p": 0.074
+    },
+    {
+     "main": "Twentieth Amendment",
+     "p": 0.038
+    },
+    {
+     "main": "Inaugural parade",
+     "p": 0.033
+    },
+    {
+     "main": "Peaceful transfer of power",
+     "p": 0.03
+    },
+    {
+     "main": "President-elect",
+     "p": 0.026
+    },
+    {
+     "main": "Cabinet nominations",
+     "p": 0.024
+    },
+    {
+     "main": "Inaugural ball",
+     "p": 0.021
+    },
+    {
+     "main": "Presidential Transition Act",
+     "p": 0.0019
+    },
+    {
+     "main": "General Services Administration ascertainment",
+     "p": 0.0016
+    },
+    {
+     "main": "Electoral vote count",
+     "p": 0.0014
+    },
+    {
+     "main": "January 6 certification",
+     "p": 0.0012
+    },
+    {
+     "main": "Swearing-in ceremony",
+     "p": 0.0011
+    },
+    {
+     "main": "Capitol steps",
+     "p": 0.00094
+    },
+    {
+     "main": "Nuclear football handoff",
+     "p": 0.00081
+    },
+    {
+     "main": "Hundred days",
+     "p": 0.00071
+    },
+    {
+     "main": "Outgoing president's letter",
+     "p": 0.00062
+    },
+    {
+     "main": "Inaugural prayer",
+     "p": 0.00054
+    },
+    {
+     "main": "Mandate",
+     "p": 0.00047
+    },
+    {
+     "main": "Bible",
+     "p": 0.00041
+    },
+    {
+     "main": "Blair House",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Primary election",
+    "Filibuster",
+    "Impeachment"
+   ]
+  },
+  {
+   "id": "us-government:supreme-court-justice-past-or-present",
+   "prompt": "Name a Supreme Court justice, past or present.",
+   "topic": "Judicial Branch",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "John Roberts",
+     "p": 0.16
+    },
+    {
+     "main": "Ruth Bader Ginsburg",
+     "p": 0.13
+    },
+    {
+     "main": "Thurgood Marshall",
+     "p": 0.12
+    },
+    {
+     "main": "Clarence Thomas",
+     "p": 0.1
+    },
+    {
+     "main": "Sonia Sotomayor",
+     "p": 0.086
+    },
+    {
+     "main": "John Marshall",
+     "p": 0.074
+    },
+    {
+     "main": "Antonin Scalia",
+     "p": 0.038
+    },
+    {
+     "main": "Sandra Day O'Connor",
+     "p": 0.033
+    },
+    {
+     "main": "Samuel Alito",
+     "p": 0.03
+    },
+    {
+     "main": "Elena Kagan",
+     "p": 0.026
+    },
+    {
+     "main": "Brett Kavanaugh",
+     "p": 0.024
+    },
+    {
+     "main": "Amy Coney Barrett",
+     "p": 0.021
+    },
+    {
+     "main": "Neil Gorsuch",
+     "p": 0.0019
+    },
+    {
+     "main": "Ketanji Brown Jackson",
+     "p": 0.0016
+    },
+    {
+     "main": "Anthony Kennedy",
+     "p": 0.0014
+    },
+    {
+     "main": "Stephen Breyer",
+     "p": 0.0012
+    },
+    {
+     "main": "David Souter",
+     "p": 0.0011
+    },
+    {
+     "main": "John Paul Stevens",
+     "p": 0.00094
+    },
+    {
+     "main": "Earl Warren",
+     "p": 0.00081
+    },
+    {
+     "main": "Oliver Wendell Holmes",
+     "p": 0.00071
+    },
+    {
+     "main": "Louis Brandeis",
+     "p": 0.00062
+    },
+    {
+     "main": "William Brennan",
+     "p": 0.00054
+    },
+    {
+     "main": "Hugo Black",
+     "p": 0.00047
+    },
+    {
+     "main": "William O. Douglas",
+     "p": 0.00041
+    },
+    {
+     "main": "Felix Frankfurter",
+     "p": 0.00035
+    },
+    {
+     "main": "Harry Blackmun",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Merrick Garland",
+    "Robert Bork",
+    "Eric Holder"
+   ]
+  },
+  {
+   "id": "us-government:step-in-how-a-case-reaches-and",
+   "prompt": "Name a step in how a case reaches and is decided by the Supreme Court.",
+   "topic": "Judicial Branch",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Writ of certiorari",
+     "p": 0.16
+    },
+    {
+     "main": "Rule of four",
+     "p": 0.13
+    },
+    {
+     "main": "Oral arguments",
+     "p": 0.12
+    },
+    {
+     "main": "Amicus curiae brief",
+     "p": 0.1
+    },
+    {
+     "main": "Majority opinion",
+     "p": 0.086
+    },
+    {
+     "main": "Dissenting opinion",
+     "p": 0.074
+    },
+    {
+     "main": "Conference",
+     "p": 0.038
+    },
+    {
+     "main": "Briefs",
+     "p": 0.033
+    },
+    {
+     "main": "Concurring opinion",
+     "p": 0.03
+    },
+    {
+     "main": "Appeal from a lower court",
+     "p": 0.026
+    },
+    {
+     "main": "Solicitor General",
+     "p": 0.024
+    },
+    {
+     "main": "Docket",
+     "p": 0.021
+    },
+    {
+     "main": "Cert pool",
+     "p": 0.0019
+    },
+    {
+     "main": "Law clerks",
+     "p": 0.0016
+    },
+    {
+     "main": "Opinion assignment",
+     "p": 0.0014
+    },
+    {
+     "main": "Per curiam opinion",
+     "p": 0.0012
+    },
+    {
+     "main": "Plurality opinion",
+     "p": 0.0011
+    },
+    {
+     "main": "Remand",
+     "p": 0.00094
+    },
+    {
+     "main": "Affirm",
+     "p": 0.00081
+    },
+    {
+     "main": "Reverse",
+     "p": 0.00071
+    },
+    {
+     "main": "Vacate",
+     "p": 0.00062
+    },
+    {
+     "main": "Original jurisdiction case",
+     "p": 0.00054
+    },
+    {
+     "main": "Petitioner",
+     "p": 0.00047
+    },
+    {
+     "main": "Respondent",
+     "p": 0.00041
+    },
+    {
+     "main": "Shadow docket",
+     "p": 0.00035
+    },
+    {
+     "main": "Emergency application",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Grand jury indictment",
+    "Plea bargain",
+    "Filibuster"
+   ]
+  },
+  {
+   "id": "us-government:type-of-jurisdiction-or-type-of-law",
+   "prompt": "Name a type of jurisdiction or type of law.",
+   "topic": "Judicial Branch",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Original jurisdiction",
+     "p": 0.16
+    },
+    {
+     "main": "Appellate jurisdiction",
+     "p": 0.13
+    },
+    {
+     "main": "Criminal law",
+     "p": 0.12
+    },
+    {
+     "main": "Civil law",
+     "p": 0.1
+    },
+    {
+     "main": "Constitutional law",
+     "p": 0.086
+    },
+    {
+     "main": "Common law",
+     "p": 0.074
+    },
+    {
+     "main": "Concurrent jurisdiction",
+     "p": 0.038
+    },
+    {
+     "main": "Exclusive jurisdiction",
+     "p": 0.033
+    },
+    {
+     "main": "Statutory law",
+     "p": 0.03
+    },
+    {
+     "main": "Administrative law",
+     "p": 0.026
+    },
+    {
+     "main": "Case law",
+     "p": 0.024
+    },
+    {
+     "main": "Federal question",
+     "p": 0.021
+    },
+    {
+     "main": "Diversity jurisdiction",
+     "p": 0.0019
+    },
+    {
+     "main": "Admiralty law",
+     "p": 0.0016
+    },
+    {
+     "main": "Maritime law",
+     "p": 0.0014
+    },
+    {
+     "main": "Equity",
+     "p": 0.0012
+    },
+    {
+     "main": "Tort law",
+     "p": 0.0011
+    },
+    {
+     "main": "Contract law",
+     "p": 0.00094
+    },
+    {
+     "main": "Military law",
+     "p": 0.00081
+    },
+    {
+     "main": "International law",
+     "p": 0.00071
+    },
+    {
+     "main": "Precedent",
+     "p": 0.00062
+    },
+    {
+     "main": "State jurisdiction",
+     "p": 0.00054
+    },
+    {
+     "main": "Federal jurisdiction",
+     "p": 0.00047
+    },
+    {
+     "main": "Subject-matter jurisdiction",
+     "p": 0.00041
+    },
+    {
+     "main": "Personal jurisdiction",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Executive privilege",
+    "Legislative veto",
+    "Pocket veto"
+   ]
+  },
+  {
+   "id": "us-government:supreme-court-confirmation-fight-or-failed-nomination",
+   "prompt": "Name a Supreme Court confirmation fight or failed nomination.",
+   "topic": "Judicial Branch",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Robert Bork",
+     "p": 0.16
+    },
+    {
+     "main": "Clarence Thomas hearings",
+     "p": 0.13
+    },
+    {
+     "main": "Brett Kavanaugh hearings",
+     "p": 0.12
+    },
+    {
+     "main": "Merrick Garland",
+     "p": 0.1
+    },
+    {
+     "main": "Amy Coney Barrett",
+     "p": 0.086
+    },
+    {
+     "main": "Harriet Miers",
+     "p": 0.074
+    },
+    {
+     "main": "Abe Fortas",
+     "p": 0.038
+    },
+    {
+     "main": "Clement Haynsworth",
+     "p": 0.033
+    },
+    {
+     "main": "G. Harrold Carswell",
+     "p": 0.03
+    },
+    {
+     "main": "Douglas Ginsburg",
+     "p": 0.027
+    },
+    {
+     "main": "John Rutledge",
+     "p": 0.024
+    },
+    {
+     "main": "Louis Brandeis",
+     "p": 0.021
+    },
+    {
+     "main": "Anita Hill",
+     "p": 0.0019
+    },
+    {
+     "main": "Christine Blasey Ford",
+     "p": 0.0016
+    },
+    {
+     "main": "Borking",
+     "p": 0.0014
+    },
+    {
+     "main": "Neil Gorsuch",
+     "p": 0.0012
+    },
+    {
+     "main": "Roger Taney",
+     "p": 0.0011
+    },
+    {
+     "main": "Caleb Cushing",
+     "p": 0.00094
+    },
+    {
+     "main": "John Parker",
+     "p": 0.00082
+    },
+    {
+     "main": "Court-packing plan",
+     "p": 0.00071
+    },
+    {
+     "main": "Ketanji Brown Jackson hearings",
+     "p": 0.00062
+    },
+    {
+     "main": "Advice and consent",
+     "p": 0.00054
+    },
+    {
+     "main": "Senate Judiciary Committee",
+     "p": 0.00047
+    },
+    {
+     "main": "Filibuster of Fortas",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "John Paul Stevens",
+    "Earl Warren",
+    "William Brennan"
+   ]
+  },
+  {
+   "id": "us-government:supreme-court-case-decided-since-2000",
+   "prompt": "Name a Supreme Court case decided since 2000.",
+   "topic": "Judicial Branch",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bush v. Gore",
+     "p": 0.16
+    },
+    {
+     "main": "Citizens United v. FEC",
+     "p": 0.13
+    },
+    {
+     "main": "Obergefell v. Hodges",
+     "p": 0.12
+    },
+    {
+     "main": "Dobbs v. Jackson",
+     "p": 0.1
+    },
+    {
+     "main": "District of Columbia v. Heller",
+     "p": 0.086
+    },
+    {
+     "main": "Shelby County v. Holder",
+     "p": 0.074
+    },
+    {
+     "main": "NFIB v. Sebelius",
+     "p": 0.038
+    },
+    {
+     "main": "McDonald v. Chicago",
+     "p": 0.033
+    },
+    {
+     "main": "Students for Fair Admissions v. Harvard",
+     "p": 0.03
+    },
+    {
+     "main": "New York State Rifle v. Bruen",
+     "p": 0.026
+    },
+    {
+     "main": "Lawrence v. Texas",
+     "p": 0.024
+    },
+    {
+     "main": "Grutter v. Bollinger",
+     "p": 0.021
+    },
+    {
+     "main": "Gratz v. Bollinger",
+     "p": 0.0019
+    },
+    {
+     "main": "Morse v. Frederick",
+     "p": 0.0016
+    },
+    {
+     "main": "Kennedy v. Bremerton",
+     "p": 0.0014
+    },
+    {
+     "main": "Trump v. United States",
+     "p": 0.0012
+    },
+    {
+     "main": "Loper Bright v. Raimondo",
+     "p": 0.0011
+    },
+    {
+     "main": "West Virginia v. EPA",
+     "p": 0.00094
+    },
+    {
+     "main": "Rucho v. Common Cause",
+     "p": 0.00081
+    },
+    {
+     "main": "Carpenter v. United States",
+     "p": 0.00071
+    },
+    {
+     "main": "Riley v. California",
+     "p": 0.00062
+    },
+    {
+     "main": "Bostock v. Clayton County",
+     "p": 0.00054
+    },
+    {
+     "main": "Snyder v. Phelps",
+     "p": 0.00047
+    },
+    {
+     "main": "Hamdan v. Rumsfeld",
+     "p": 0.00041
+    },
+    {
+     "main": "Boumediene v. Bush",
+     "p": 0.00035
+    },
+    {
+     "main": "Kelo v. City of New London",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Roe v. Wade",
+    "Brown v. Board",
+    "Miranda v. Arizona"
+   ]
+  },
+  {
+   "id": "us-government:kind-of-speech-the-first-amendment-does",
+   "prompt": "Name a kind of speech the First Amendment does not protect.",
+   "topic": "Civil Liberties",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Obscenity",
+     "p": 0.16
+    },
+    {
+     "main": "Defamation",
+     "p": 0.13
+    },
+    {
+     "main": "Libel",
+     "p": 0.12
+    },
+    {
+     "main": "Slander",
+     "p": 0.1
+    },
+    {
+     "main": "Fighting words",
+     "p": 0.086
+    },
+    {
+     "main": "True threats",
+     "p": 0.074
+    },
+    {
+     "main": "Incitement to imminent lawless action",
+     "p": 0.038
+    },
+    {
+     "main": "Clear and present danger",
+     "p": 0.033
+    },
+    {
+     "main": "Child pornography",
+     "p": 0.03
+    },
+    {
+     "main": "Perjury",
+     "p": 0.027
+    },
+    {
+     "main": "False advertising",
+     "p": 0.024
+    },
+    {
+     "main": "Fraud",
+     "p": 0.021
+    },
+    {
+     "main": "Blackmail",
+     "p": 0.0019
+    },
+    {
+     "main": "Speech integral to crime",
+     "p": 0.0016
+    },
+    {
+     "main": "Solicitation of crime",
+     "p": 0.0014
+    },
+    {
+     "main": "Copyright infringement",
+     "p": 0.0012
+    },
+    {
+     "main": "Shouting fire in a crowded theater",
+     "p": 0.0011
+    },
+    {
+     "main": "Imminent lawless action",
+     "p": 0.00094
+    },
+    {
+     "main": "Miller test",
+     "p": 0.00082
+    },
+    {
+     "main": "Brandenburg test",
+     "p": 0.00071
+    },
+    {
+     "main": "Commercial fraud",
+     "p": 0.00062
+    },
+    {
+     "main": "Harassment",
+     "p": 0.00054
+    },
+    {
+     "main": "Disclosure of classified information",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Hate speech",
+    "Flag burning",
+    "Symbolic speech"
+   ]
+  },
+  {
+   "id": "us-government:term-or-case-about-the-religion-clauses",
+   "prompt": "Name a term or case about the religion clauses.",
+   "topic": "Civil Liberties",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Establishment Clause",
+     "p": 0.16
+    },
+    {
+     "main": "Free Exercise Clause",
+     "p": 0.13
+    },
+    {
+     "main": "Wall of separation",
+     "p": 0.12
+    },
+    {
+     "main": "Engel v. Vitale",
+     "p": 0.1
+    },
+    {
+     "main": "Lemon test",
+     "p": 0.086
+    },
+    {
+     "main": "Wisconsin v. Yoder",
+     "p": 0.074
+    },
+    {
+     "main": "Lemon v. Kurtzman",
+     "p": 0.038
+    },
+    {
+     "main": "School prayer",
+     "p": 0.033
+    },
+    {
+     "main": "Separation of church and state",
+     "p": 0.03
+    },
+    {
+     "main": "Abington v. Schempp",
+     "p": 0.026
+    },
+    {
+     "main": "Religious Freedom Restoration Act",
+     "p": 0.024
+    },
+    {
+     "main": "Employment Division v. Smith",
+     "p": 0.021
+    },
+    {
+     "main": "Everson v. Board of Education",
+     "p": 0.0019
+    },
+    {
+     "main": "Town of Greece v. Galloway",
+     "p": 0.0016
+    },
+    {
+     "main": "Kennedy v. Bremerton",
+     "p": 0.0014
+    },
+    {
+     "main": "Burwell v. Hobby Lobby",
+     "p": 0.0012
+    },
+    {
+     "main": "Masterpiece Cakeshop",
+     "p": 0.0011
+    },
+    {
+     "main": "Zelman v. Simmons-Harris",
+     "p": 0.00094
+    },
+    {
+     "main": "Sherbert test",
+     "p": 0.00081
+    },
+    {
+     "main": "Lee v. Weisman",
+     "p": 0.00071
+    },
+    {
+     "main": "Santa Fe v. Doe",
+     "p": 0.00062
+    },
+    {
+     "main": "Carson v. Makin",
+     "p": 0.00054
+    },
+    {
+     "main": "Coercion test",
+     "p": 0.00047
+    },
+    {
+     "main": "Endorsement test",
+     "p": 0.00041
+    },
+    {
+     "main": "Accommodationism",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Tinker v. Des Moines",
+    "Miranda v. Arizona",
+    "Mapp v. Ohio"
+   ]
+  },
+  {
+   "id": "us-government:free-speech-or-free-press-case",
+   "prompt": "Name a free speech or free press case.",
+   "topic": "Civil Liberties",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Tinker v. Des Moines",
+     "p": 0.16
+    },
+    {
+     "main": "Schenck v. United States",
+     "p": 0.13
+    },
+    {
+     "main": "New York Times v. United States",
+     "p": 0.12
+    },
+    {
+     "main": "Brandenburg v. Ohio",
+     "p": 0.1
+    },
+    {
+     "main": "Texas v. Johnson",
+     "p": 0.086
+    },
+    {
+     "main": "Citizens United v. FEC",
+     "p": 0.074
+    },
+    {
+     "main": "Morse v. Frederick",
+     "p": 0.038
+    },
+    {
+     "main": "Pentagon Papers case",
+     "p": 0.033
+    },
+    {
+     "main": "New York Times v. Sullivan",
+     "p": 0.03
+    },
+    {
+     "main": "Hazelwood v. Kuhlmeier",
+     "p": 0.027
+    },
+    {
+     "main": "Bethel School District v. Fraser",
+     "p": 0.024
+    },
+    {
+     "main": "Miller v. California",
+     "p": 0.021
+    },
+    {
+     "main": "Gitlow v. New York",
+     "p": 0.0019
+    },
+    {
+     "main": "Near v. Minnesota",
+     "p": 0.0016
+    },
+    {
+     "main": "Snyder v. Phelps",
+     "p": 0.0014
+    },
+    {
+     "main": "Chaplinsky v. New Hampshire",
+     "p": 0.0012
+    },
+    {
+     "main": "Abrams v. United States",
+     "p": 0.0011
+    },
+    {
+     "main": "United States v. O'Brien",
+     "p": 0.00094
+    },
+    {
+     "main": "Hustler v. Falwell",
+     "p": 0.00082
+    },
+    {
+     "main": "Mahanoy v. B.L.",
+     "p": 0.00071
+    },
+    {
+     "main": "Whitney v. California",
+     "p": 0.00062
+    },
+    {
+     "main": "Cohen v. California",
+     "p": 0.00054
+    },
+    {
+     "main": "Reno v. ACLU",
+     "p": 0.00047
+    },
+    {
+     "main": "Buckley v. Valeo",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Gideon v. Wainwright",
+    "Roe v. Wade",
+    "Marbury v. Madison"
+   ]
+  },
+  {
+   "id": "us-government:right-to-privacy-case-or-idea",
+   "prompt": "Name a right to privacy case or idea.",
+   "topic": "Civil Liberties",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Roe v. Wade",
+     "p": 0.16
+    },
+    {
+     "main": "Griswold v. Connecticut",
+     "p": 0.13
+    },
+    {
+     "main": "Dobbs v. Jackson",
+     "p": 0.12
+    },
+    {
+     "main": "Penumbras",
+     "p": 0.1
+    },
+    {
+     "main": "Lawrence v. Texas",
+     "p": 0.086
+    },
+    {
+     "main": "Planned Parenthood v. Casey",
+     "p": 0.074
+    },
+    {
+     "main": "Ninth Amendment",
+     "p": 0.038
+    },
+    {
+     "main": "Fourteenth Amendment due process",
+     "p": 0.033
+    },
+    {
+     "main": "Obergefell v. Hodges",
+     "p": 0.03
+    },
+    {
+     "main": "Eisenstadt v. Baird",
+     "p": 0.027
+    },
+    {
+     "main": "Carpenter v. United States",
+     "p": 0.024
+    },
+    {
+     "main": "Riley v. California",
+     "p": 0.021
+    },
+    {
+     "main": "Loving v. Virginia",
+     "p": 0.0019
+    },
+    {
+     "main": "Katz v. United States",
+     "p": 0.0016
+    },
+    {
+     "main": "Cruzan v. Missouri",
+     "p": 0.0014
+    },
+    {
+     "main": "Substantive due process",
+     "p": 0.0012
+    },
+    {
+     "main": "Undue burden test",
+     "p": 0.0011
+    },
+    {
+     "main": "Trimester framework",
+     "p": 0.00094
+    },
+    {
+     "main": "Zones of privacy",
+     "p": 0.00082
+    },
+    {
+     "main": "Right to be let alone",
+     "p": 0.00071
+    },
+    {
+     "main": "Olmstead v. United States",
+     "p": 0.00062
+    },
+    {
+     "main": "Kyllo v. United States",
+     "p": 0.00054
+    },
+    {
+     "main": "Stanley v. Georgia",
+     "p": 0.00047
+    },
+    {
+     "main": "HIPAA",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Miranda rights",
+    "Free exercise",
+    "Double jeopardy"
+   ]
+  },
+  {
+   "id": "us-government:supreme-court-case-about-students-rights",
+   "prompt": "Name a Supreme Court case about students' rights.",
+   "topic": "Civil Liberties",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Tinker v. Des Moines",
+     "p": 0.16
+    },
+    {
+     "main": "Morse v. Frederick",
+     "p": 0.13
+    },
+    {
+     "main": "Brown v. Board of Education",
+     "p": 0.12
+    },
+    {
+     "main": "Engel v. Vitale",
+     "p": 0.1
+    },
+    {
+     "main": "New Jersey v. T.L.O.",
+     "p": 0.086
+    },
+    {
+     "main": "Hazelwood v. Kuhlmeier",
+     "p": 0.074
+    },
+    {
+     "main": "Bethel School District v. Fraser",
+     "p": 0.038
+    },
+    {
+     "main": "West Virginia v. Barnette",
+     "p": 0.033
+    },
+    {
+     "main": "Goss v. Lopez",
+     "p": 0.03
+    },
+    {
+     "main": "Mahanoy v. B.L.",
+     "p": 0.027
+    },
+    {
+     "main": "Vernonia v. Acton",
+     "p": 0.024
+    },
+    {
+     "main": "Plyler v. Doe",
+     "p": 0.021
+    },
+    {
+     "main": "Board of Education v. Earls",
+     "p": 0.0019
+    },
+    {
+     "main": "Safford v. Redding",
+     "p": 0.0016
+    },
+    {
+     "main": "Lee v. Weisman",
+     "p": 0.0014
+    },
+    {
+     "main": "Santa Fe v. Doe",
+     "p": 0.0012
+    },
+    {
+     "main": "Ingraham v. Wright",
+     "p": 0.0011
+    },
+    {
+     "main": "Wisconsin v. Yoder",
+     "p": 0.00094
+    },
+    {
+     "main": "Abington v. Schempp",
+     "p": 0.00082
+    },
+    {
+     "main": "Kennedy v. Bremerton",
+     "p": 0.00071
+    },
+    {
+     "main": "Davis v. Monroe County",
+     "p": 0.00062
+    },
+    {
+     "main": "Lau v. Nichols",
+     "p": 0.00054
+    },
+    {
+     "main": "San Antonio v. Rodriguez",
+     "p": 0.00047
+    },
+    {
+     "main": "Swann v. Charlotte-Mecklenburg",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Miranda v. Arizona",
+    "Gideon v. Wainwright",
+    "Roe v. Wade"
+   ]
+  },
+  {
+   "id": "us-government:second-amendment-term-or-case",
+   "prompt": "Name a Second Amendment term or case.",
+   "topic": "Civil Liberties",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Right to keep and bear arms",
+     "p": 0.16
+    },
+    {
+     "main": "Well regulated militia",
+     "p": 0.13
+    },
+    {
+     "main": "District of Columbia v. Heller",
+     "p": 0.12
+    },
+    {
+     "main": "McDonald v. Chicago",
+     "p": 0.1
+    },
+    {
+     "main": "New York State Rifle v. Bruen",
+     "p": 0.086
+    },
+    {
+     "main": "Gun control",
+     "p": 0.074
+    },
+    {
+     "main": "United States v. Miller",
+     "p": 0.038
+    },
+    {
+     "main": "Individual right",
+     "p": 0.033
+    },
+    {
+     "main": "Collective right",
+     "p": 0.03
+    },
+    {
+     "main": "Concealed carry",
+     "p": 0.027
+    },
+    {
+     "main": "Background checks",
+     "p": 0.024
+    },
+    {
+     "main": "Brady Act",
+     "p": 0.021
+    },
+    {
+     "main": "United States v. Lopez",
+     "p": 0.0019
+    },
+    {
+     "main": "Gun-Free School Zones Act",
+     "p": 0.0016
+    },
+    {
+     "main": "Assault weapons ban",
+     "p": 0.0014
+    },
+    {
+     "main": "United States v. Rahimi",
+     "p": 0.0012
+    },
+    {
+     "main": "Red flag laws",
+     "p": 0.0011
+    },
+    {
+     "main": "Open carry",
+     "p": 0.00094
+    },
+    {
+     "main": "National Firearms Act",
+     "p": 0.00082
+    },
+    {
+     "main": "Bipartisan Safer Communities Act",
+     "p": 0.00071
+    },
+    {
+     "main": "Text, history and tradition test",
+     "p": 0.00062
+    },
+    {
+     "main": "Incorporation of the Second Amendment",
+     "p": 0.00054
+    },
+    {
+     "main": "Militia Act",
+     "p": 0.00047
+    },
+    {
+     "main": "Waiting periods",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Quartering of troops",
+    "Freedom of assembly",
+    "Search warrant"
+   ]
+  },
+  {
+   "id": "us-government:level-of-scrutiny-or-equal-protection-term",
+   "prompt": "Name a level of scrutiny or equal protection term.",
+   "topic": "Civil Rights",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Strict scrutiny",
+     "p": 0.16
+    },
+    {
+     "main": "Intermediate scrutiny",
+     "p": 0.13
+    },
+    {
+     "main": "Rational basis review",
+     "p": 0.12
+    },
+    {
+     "main": "Equal Protection Clause",
+     "p": 0.1
+    },
+    {
+     "main": "Suspect classification",
+     "p": 0.086
+    },
+    {
+     "main": "Compelling government interest",
+     "p": 0.074
+    },
+    {
+     "main": "Narrowly tailored",
+     "p": 0.038
+    },
+    {
+     "main": "Quasi-suspect classification",
+     "p": 0.033
+    },
+    {
+     "main": "Heightened scrutiny",
+     "p": 0.03
+    },
+    {
+     "main": "Legitimate government interest",
+     "p": 0.026
+    },
+    {
+     "main": "Important government interest",
+     "p": 0.024
+    },
+    {
+     "main": "Disparate impact",
+     "p": 0.021
+    },
+    {
+     "main": "Least restrictive means",
+     "p": 0.0019
+    },
+    {
+     "main": "Disparate treatment",
+     "p": 0.0016
+    },
+    {
+     "main": "Fundamental rights",
+     "p": 0.0014
+    },
+    {
+     "main": "Discriminatory intent",
+     "p": 0.0012
+    },
+    {
+     "main": "Craig v. Boren",
+     "p": 0.0011
+    },
+    {
+     "main": "United States v. Virginia",
+     "p": 0.00094
+    },
+    {
+     "main": "Korematsu v. United States",
+     "p": 0.00081
+    },
+    {
+     "main": "Reed v. Reed",
+     "p": 0.00071
+    },
+    {
+     "main": "Footnote four",
+     "p": 0.00062
+    },
+    {
+     "main": "Carolene Products",
+     "p": 0.00054
+    },
+    {
+     "main": "Exceedingly persuasive justification",
+     "p": 0.00047
+    },
+    {
+     "main": "De jure discrimination",
+     "p": 0.00041
+    },
+    {
+     "main": "De facto discrimination",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Clear and present danger",
+    "Probable cause",
+    "Lemon test"
+   ]
+  },
+  {
+   "id": "us-government:law-or-case-about-womens-rights",
+   "prompt": "Name a law or case about women's rights.",
+   "topic": "Civil Rights",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Nineteenth Amendment",
+     "p": 0.16
+    },
+    {
+     "main": "Title IX",
+     "p": 0.13
+    },
+    {
+     "main": "Equal Pay Act",
+     "p": 0.12
+    },
+    {
+     "main": "Equal Rights Amendment",
+     "p": 0.1
+    },
+    {
+     "main": "Roe v. Wade",
+     "p": 0.086
+    },
+    {
+     "main": "Reed v. Reed",
+     "p": 0.074
+    },
+    {
+     "main": "Lilly Ledbetter Fair Pay Act",
+     "p": 0.038
+    },
+    {
+     "main": "Violence Against Women Act",
+     "p": 0.033
+    },
+    {
+     "main": "Pregnancy Discrimination Act",
+     "p": 0.03
+    },
+    {
+     "main": "Civil Rights Act of 1964 Title VII",
+     "p": 0.027
+    },
+    {
+     "main": "Family and Medical Leave Act",
+     "p": 0.024
+    },
+    {
+     "main": "United States v. Virginia",
+     "p": 0.021
+    },
+    {
+     "main": "Craig v. Boren",
+     "p": 0.0019
+    },
+    {
+     "main": "Frontiero v. Richardson",
+     "p": 0.0016
+    },
+    {
+     "main": "Meritor Savings Bank v. Vinson",
+     "p": 0.0014
+    },
+    {
+     "main": "Ledbetter v. Goodyear",
+     "p": 0.0012
+    },
+    {
+     "main": "Dobbs v. Jackson",
+     "p": 0.0011
+    },
+    {
+     "main": "Griswold v. Connecticut",
+     "p": 0.00094
+    },
+    {
+     "main": "Muller v. Oregon",
+     "p": 0.00082
+    },
+    {
+     "main": "Seneca Falls",
+     "p": 0.00071
+    },
+    {
+     "main": "Equal Credit Opportunity Act",
+     "p": 0.00062
+    },
+    {
+     "main": "Women's Educational Equity Act",
+     "p": 0.00054
+    },
+    {
+     "main": "Pregnant Workers Fairness Act",
+     "p": 0.00047
+    },
+    {
+     "main": "Planned Parenthood v. Casey",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Plessy v. Ferguson",
+    "Miranda v. Arizona",
+    "Fifteenth Amendment"
+   ]
+  },
+  {
+   "id": "us-government:term-or-case-about-affirmative-action",
+   "prompt": "Name a term or case about affirmative action.",
+   "topic": "Civil Rights",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Regents of the University of California v. Bakke",
+     "p": 0.16
+    },
+    {
+     "main": "Grutter v. Bollinger",
+     "p": 0.13
+    },
+    {
+     "main": "Gratz v. Bollinger",
+     "p": 0.12
+    },
+    {
+     "main": "Students for Fair Admissions v. Harvard",
+     "p": 0.1
+    },
+    {
+     "main": "Quotas",
+     "p": 0.086
+    },
+    {
+     "main": "Diversity as a compelling interest",
+     "p": 0.074
+    },
+    {
+     "main": "Fisher v. University of Texas",
+     "p": 0.038
+    },
+    {
+     "main": "Reverse discrimination",
+     "p": 0.033
+    },
+    {
+     "main": "Strict scrutiny",
+     "p": 0.03
+    },
+    {
+     "main": "Race-conscious admissions",
+     "p": 0.027
+    },
+    {
+     "main": "Holistic review",
+     "p": 0.024
+    },
+    {
+     "main": "Executive Order 11246",
+     "p": 0.021
+    },
+    {
+     "main": "Proposition 209",
+     "p": 0.0019
+    },
+    {
+     "main": "Schuette v. BAMN",
+     "p": 0.0016
+    },
+    {
+     "main": "Adarand v. Peña",
+     "p": 0.0014
+    },
+    {
+     "main": "Richmond v. Croson",
+     "p": 0.0012
+    },
+    {
+     "main": "United Steelworkers v. Weber",
+     "p": 0.0011
+    },
+    {
+     "main": "Set-asides",
+     "p": 0.00094
+    },
+    {
+     "main": "Goals and timetables",
+     "p": 0.00082
+    },
+    {
+     "main": "Critical mass",
+     "p": 0.00071
+    },
+    {
+     "main": "Percent plans",
+     "p": 0.00062
+    },
+    {
+     "main": "Legacy admissions",
+     "p": 0.00054
+    },
+    {
+     "main": "Lyndon Johnson's Howard speech",
+     "p": 0.00047
+    },
+    {
+     "main": "Equal Employment Opportunity Commission",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Plessy v. Ferguson",
+    "Engel v. Vitale",
+    "Marbury v. Madison"
+   ]
+  },
+  {
+   "id": "us-government:unfunded-mandate-or-a-law-that-pressured",
+   "prompt": "Name an unfunded mandate or a law that pressured states with conditions.",
+   "topic": "Federalism",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Americans with Disabilities Act",
+     "p": 0.16
+    },
+    {
+     "main": "No Child Left Behind",
+     "p": 0.13
+    },
+    {
+     "main": "Clean Air Act",
+     "p": 0.12
+    },
+    {
+     "main": "National Minimum Drinking Age Act",
+     "p": 0.1
+    },
+    {
+     "main": "Motor Voter Act",
+     "p": 0.086
+    },
+    {
+     "main": "Unfunded Mandates Reform Act",
+     "p": 0.074
+    },
+    {
+     "main": "Clean Water Act",
+     "p": 0.038
+    },
+    {
+     "main": "Help America Vote Act",
+     "p": 0.033
+    },
+    {
+     "main": "Safe Drinking Water Act",
+     "p": 0.03
+    },
+    {
+     "main": "Medicaid expansion",
+     "p": 0.027
+    },
+    {
+     "main": "Speed limit of 55 mph",
+     "p": 0.024
+    },
+    {
+     "main": "Every Student Succeeds Act",
+     "p": 0.021
+    },
+    {
+     "main": "South Dakota v. Dole",
+     "p": 0.0019
+    },
+    {
+     "main": "NFIB v. Sebelius",
+     "p": 0.0016
+    },
+    {
+     "main": "Real ID Act",
+     "p": 0.0014
+    },
+    {
+     "main": "Individuals with Disabilities Education Act",
+     "p": 0.0012
+    },
+    {
+     "main": "Occupational Safety and Health Act",
+     "p": 0.0011
+    },
+    {
+     "main": "Endangered Species Act",
+     "p": 0.00094
+    },
+    {
+     "main": "Highway funding conditions",
+     "p": 0.00082
+    },
+    {
+     "main": "Conditions of aid",
+     "p": 0.00071
+    },
+    {
+     "main": "Crossover sanctions",
+     "p": 0.00062
+    },
+    {
+     "main": "Cross-cutting requirements",
+     "p": 0.00054
+    },
+    {
+     "main": "Preemption",
+     "p": 0.00047
+    },
+    {
+     "main": "Fair Labor Standards Act for state workers",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Block grant",
+    "Revenue sharing",
+    "Tenth Amendment"
+   ]
+  },
+  {
+   "id": "us-government:supreme-court-case-about-federalism",
+   "prompt": "Name a Supreme Court case about federalism.",
+   "topic": "Federalism",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "McCulloch v. Maryland",
+     "p": 0.16
+    },
+    {
+     "main": "Gibbons v. Ogden",
+     "p": 0.13
+    },
+    {
+     "main": "United States v. Lopez",
+     "p": 0.12
+    },
+    {
+     "main": "NFIB v. Sebelius",
+     "p": 0.1
+    },
+    {
+     "main": "Gonzales v. Raich",
+     "p": 0.086
+    },
+    {
+     "main": "Printz v. United States",
+     "p": 0.074
+    },
+    {
+     "main": "United States v. Morrison",
+     "p": 0.038
+    },
+    {
+     "main": "Wickard v. Filburn",
+     "p": 0.033
+    },
+    {
+     "main": "Heart of Atlanta Motel v. United States",
+     "p": 0.03
+    },
+    {
+     "main": "South Dakota v. Dole",
+     "p": 0.027
+    },
+    {
+     "main": "Garcia v. San Antonio",
+     "p": 0.024
+    },
+    {
+     "main": "Murphy v. NCAA",
+     "p": 0.021
+    },
+    {
+     "main": "Hammer v. Dagenhart",
+     "p": 0.0019
+    },
+    {
+     "main": "Schechter Poultry v. United States",
+     "p": 0.0016
+    },
+    {
+     "main": "Katzenbach v. McClung",
+     "p": 0.0014
+    },
+    {
+     "main": "New York v. United States",
+     "p": 0.0012
+    },
+    {
+     "main": "Arizona v. United States",
+     "p": 0.0011
+    },
+    {
+     "main": "Shelby County v. Holder",
+     "p": 0.00094
+    },
+    {
+     "main": "National League of Cities v. Usery",
+     "p": 0.00082
+    },
+    {
+     "main": "Seminole Tribe v. Florida",
+     "p": 0.00071
+    },
+    {
+     "main": "Alden v. Maine",
+     "p": 0.00062
+    },
+    {
+     "main": "Chisholm v. Georgia",
+     "p": 0.00054
+    },
+    {
+     "main": "Cooper v. Aaron",
+     "p": 0.00047
+    },
+    {
+     "main": "Dobbs v. Jackson",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Miranda v. Arizona",
+    "Tinker v. Des Moines",
+    "Mapp v. Ohio"
+   ]
+  },
+  {
+   "id": "us-government:rule-or-practice-of-relations-between-the",
+   "prompt": "Name a rule or practice of relations between the states.",
+   "topic": "Federalism",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Full Faith and Credit Clause",
+     "p": 0.16
+    },
+    {
+     "main": "Privileges and Immunities Clause",
+     "p": 0.13
+    },
+    {
+     "main": "Extradition",
+     "p": 0.12
+    },
+    {
+     "main": "Interstate compacts",
+     "p": 0.1
+    },
+    {
+     "main": "Rendition",
+     "p": 0.086
+    },
+    {
+     "main": "Driver's license recognition",
+     "p": 0.074
+    },
+    {
+     "main": "Interstate commerce",
+     "p": 0.038
+    },
+    {
+     "main": "Port Authority of New York and New Jersey",
+     "p": 0.033
+    },
+    {
+     "main": "Supreme Court original jurisdiction over state disputes",
+     "p": 0.03
+    },
+    {
+     "main": "Recognition of marriages",
+     "p": 0.027
+    },
+    {
+     "main": "Recognition of court judgments",
+     "p": 0.024
+    },
+    {
+     "main": "Horizontal federalism",
+     "p": 0.021
+    },
+    {
+     "main": "Interstate Compact on the Placement of Children",
+     "p": 0.0019
+    },
+    {
+     "main": "Colorado River Compact",
+     "p": 0.0016
+    },
+    {
+     "main": "National Popular Vote Interstate Compact",
+     "p": 0.0014
+    },
+    {
+     "main": "Uniform laws",
+     "p": 0.0012
+    },
+    {
+     "main": "Reciprocity agreements",
+     "p": 0.0011
+    },
+    {
+     "main": "Puerto Rico v. Branstad",
+     "p": 0.00094
+    },
+    {
+     "main": "Kentucky v. Dennison",
+     "p": 0.00082
+    },
+    {
+     "main": "Dormant Commerce Clause",
+     "p": 0.00071
+    },
+    {
+     "main": "Saenz v. Roe",
+     "p": 0.00062
+    },
+    {
+     "main": "Right to travel",
+     "p": 0.00054
+    },
+    {
+     "main": "Multistate Tax Compact",
+     "p": 0.00047
+    },
+    {
+     "main": "Washington Metropolitan Area Transit Authority",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Supremacy Clause",
+    "Necessary and Proper Clause",
+    "Ninth Amendment"
+   ]
+  },
+  {
+   "id": "us-government:stage-or-event-of-a-presidential-campaign",
+   "prompt": "Name a stage or event of a presidential campaign.",
+   "topic": "Elections",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Primaries",
+     "p": 0.16
+    },
+    {
+     "main": "Caucuses",
+     "p": 0.13
+    },
+    {
+     "main": "Iowa caucuses",
+     "p": 0.12
+    },
+    {
+     "main": "New Hampshire primary",
+     "p": 0.1
+    },
+    {
+     "main": "Super Tuesday",
+     "p": 0.086
+    },
+    {
+     "main": "National convention",
+     "p": 0.074
+    },
+    {
+     "main": "Exploratory committee",
+     "p": 0.038
+    },
+    {
+     "main": "Announcement",
+     "p": 0.033
+    },
+    {
+     "main": "Presidential debates",
+     "p": 0.03
+    },
+    {
+     "main": "Running mate selection",
+     "p": 0.026
+    },
+    {
+     "main": "General election",
+     "p": 0.024
+    },
+    {
+     "main": "Election Day",
+     "p": 0.021
+    },
+    {
+     "main": "Invisible primary",
+     "p": 0.0019
+    },
+    {
+     "main": "Fundraising",
+     "p": 0.0016
+    },
+    {
+     "main": "South Carolina primary",
+     "p": 0.0014
+    },
+    {
+     "main": "Nevada caucuses",
+     "p": 0.0012
+    },
+    {
+     "main": "Acceptance speech",
+     "p": 0.0011
+    },
+    {
+     "main": "Party platform",
+     "p": 0.00094
+    },
+    {
+     "main": "Delegate count",
+     "p": 0.00081
+    },
+    {
+     "main": "Superdelegates",
+     "p": 0.00071
+    },
+    {
+     "main": "Brokered convention",
+     "p": 0.00062
+    },
+    {
+     "main": "Vice presidential debate",
+     "p": 0.00054
+    },
+    {
+     "main": "October surprise",
+     "p": 0.00047
+    },
+    {
+     "main": "Concession speech",
+     "p": 0.00041
+    },
+    {
+     "main": "Electoral College vote",
+     "p": 0.00035
+    },
+    {
+     "main": "Front-loading",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Inauguration",
+    "Midterm election",
+    "Impeachment"
+   ]
+  },
+  {
+   "id": "us-government:swing-state-in-recent-presidential-elections",
+   "prompt": "Name a swing state in recent presidential elections.",
+   "topic": "Elections",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pennsylvania",
+     "p": 0.16
+    },
+    {
+     "main": "Michigan",
+     "p": 0.13
+    },
+    {
+     "main": "Wisconsin",
+     "p": 0.12
+    },
+    {
+     "main": "Arizona",
+     "p": 0.1
+    },
+    {
+     "main": "Georgia",
+     "p": 0.086
+    },
+    {
+     "main": "Nevada",
+     "p": 0.074
+    },
+    {
+     "main": "North Carolina",
+     "p": 0.038
+    },
+    {
+     "main": "Florida",
+     "p": 0.033
+    },
+    {
+     "main": "Ohio",
+     "p": 0.03
+    },
+    {
+     "main": "Iowa",
+     "p": 0.026
+    },
+    {
+     "main": "New Hampshire",
+     "p": 0.024
+    },
+    {
+     "main": "Minnesota",
+     "p": 0.021
+    },
+    {
+     "main": "Virginia",
+     "p": 0.0019
+    },
+    {
+     "main": "Colorado",
+     "p": 0.0016
+    },
+    {
+     "main": "New Mexico",
+     "p": 0.0014
+    },
+    {
+     "main": "Maine's 2nd district",
+     "p": 0.0012
+    },
+    {
+     "main": "Nebraska's 2nd district",
+     "p": 0.0011
+    },
+    {
+     "main": "Missouri",
+     "p": 0.00094
+    },
+    {
+     "main": "Texas",
+     "p": 0.00081
+    },
+    {
+     "main": "Indiana",
+     "p": 0.00071
+    },
+    {
+     "main": "Blue Wall",
+     "p": 0.00062
+    },
+    {
+     "main": "Rust Belt",
+     "p": 0.00054
+    },
+    {
+     "main": "Sun Belt",
+     "p": 0.00047
+    },
+    {
+     "main": "Battleground state",
+     "p": 0.00041
+    },
+    {
+     "main": "Purple state",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "California",
+    "Wyoming",
+    "Massachusetts"
+   ]
+  },
+  {
+   "id": "us-government:way-to-cast-a-ballot-or-an",
+   "prompt": "Name a way to cast a ballot or an election administration term.",
+   "topic": "Elections",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Absentee ballot",
+     "p": 0.16
+    },
+    {
+     "main": "Mail-in voting",
+     "p": 0.13
+    },
+    {
+     "main": "Early voting",
+     "p": 0.12
+    },
+    {
+     "main": "In-person voting",
+     "p": 0.1
+    },
+    {
+     "main": "Provisional ballot",
+     "p": 0.086
+    },
+    {
+     "main": "Voter registration",
+     "p": 0.074
+    },
+    {
+     "main": "Voter ID",
+     "p": 0.038
+    },
+    {
+     "main": "Polling place",
+     "p": 0.033
+    },
+    {
+     "main": "Same-day registration",
+     "p": 0.03
+    },
+    {
+     "main": "Paper ballot",
+     "p": 0.026
+    },
+    {
+     "main": "Voting machine",
+     "p": 0.024
+    },
+    {
+     "main": "Ballot drop box",
+     "p": 0.021
+    },
+    {
+     "main": "Automatic voter registration",
+     "p": 0.0019
+    },
+    {
+     "main": "Election Assistance Commission",
+     "p": 0.0016
+    },
+    {
+     "main": "Poll workers",
+     "p": 0.0014
+    },
+    {
+     "main": "Recount",
+     "p": 0.0012
+    },
+    {
+     "main": "Canvass",
+     "p": 0.0011
+    },
+    {
+     "main": "Certification",
+     "p": 0.00094
+    },
+    {
+     "main": "Precinct",
+     "p": 0.00081
+    },
+    {
+     "main": "Sample ballot",
+     "p": 0.00071
+    },
+    {
+     "main": "Ballot curing",
+     "p": 0.00062
+    },
+    {
+     "main": "Postmark deadline",
+     "p": 0.00054
+    },
+    {
+     "main": "Overseas voting",
+     "p": 0.00047
+    },
+    {
+     "main": "UOCAVA",
+     "p": 0.00041
+    },
+    {
+     "main": "Election audit",
+     "p": 0.00035
+    },
+    {
+     "main": "Optical scan",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Electoral College",
+    "Filibuster",
+    "Closed primary"
+   ]
+  },
+  {
+   "id": "us-government:proposed-reform-to-elections-or-congress",
+   "prompt": "Name a proposed reform to elections or Congress.",
+   "topic": "Elections",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Term limits",
+     "p": 0.16
+    },
+    {
+     "main": "Abolish the Electoral College",
+     "p": 0.13
+    },
+    {
+     "main": "National Popular Vote",
+     "p": 0.12
+    },
+    {
+     "main": "Ranked-choice voting",
+     "p": 0.1
+    },
+    {
+     "main": "Public financing of campaigns",
+     "p": 0.086
+    },
+    {
+     "main": "Independent redistricting commissions",
+     "p": 0.074
+    },
+    {
+     "main": "Ending the filibuster",
+     "p": 0.038
+    },
+    {
+     "main": "Overturning Citizens United",
+     "p": 0.033
+    },
+    {
+     "main": "Automatic voter registration",
+     "p": 0.03
+    },
+    {
+     "main": "Making Election Day a holiday",
+     "p": 0.026
+    },
+    {
+     "main": "Campaign contribution limits",
+     "p": 0.024
+    },
+    {
+     "main": "Balanced budget amendment",
+     "p": 0.021
+    },
+    {
+     "main": "Proportional representation",
+     "p": 0.0019
+    },
+    {
+     "main": "Open primaries",
+     "p": 0.0016
+    },
+    {
+     "main": "Top-two primary",
+     "p": 0.0014
+    },
+    {
+     "main": "Lowering the voting age to 16",
+     "p": 0.0012
+    },
+    {
+     "main": "DC statehood",
+     "p": 0.0011
+    },
+    {
+     "main": "Supreme Court term limits",
+     "p": 0.00094
+    },
+    {
+     "main": "Expanding the House",
+     "p": 0.00081
+    },
+    {
+     "main": "Compulsory voting",
+     "p": 0.00071
+    },
+    {
+     "main": "Banning stock trading by members of Congress",
+     "p": 0.00062
+    },
+    {
+     "main": "Line-item veto",
+     "p": 0.00054
+    },
+    {
+     "main": "Approval voting",
+     "p": 0.00047
+    },
+    {
+     "main": "Fair Representation Act",
+     "p": 0.00041
+    },
+    {
+     "main": "Restoring the Voting Rights Act",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Twenty-second Amendment",
+    "Three-Fifths Compromise",
+    "Seventeenth Amendment"
+   ]
+  },
+  {
+   "id": "us-government:third-party-in-us-politics",
+   "prompt": "Name a third party in U.S. politics.",
+   "topic": "Political Parties",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Libertarian Party",
+     "p": 0.16
+    },
+    {
+     "main": "Green Party",
+     "p": 0.13
+    },
+    {
+     "main": "Reform Party",
+     "p": 0.12
+    },
+    {
+     "main": "Bull Moose Party",
+     "p": 0.1
+    },
+    {
+     "main": "Populist Party",
+     "p": 0.086
+    },
+    {
+     "main": "Constitution Party",
+     "p": 0.074
+    },
+    {
+     "main": "Socialist Party",
+     "p": 0.038
+    },
+    {
+     "main": "Know-Nothing Party",
+     "p": 0.033
+    },
+    {
+     "main": "Free Soil Party",
+     "p": 0.03
+    },
+    {
+     "main": "Dixiecrats",
+     "p": 0.027
+    },
+    {
+     "main": "American Independent Party",
+     "p": 0.024
+    },
+    {
+     "main": "Working Families Party",
+     "p": 0.021
+    },
+    {
+     "main": "Anti-Masonic Party",
+     "p": 0.0019
+    },
+    {
+     "main": "Liberty Party",
+     "p": 0.0016
+    },
+    {
+     "main": "Progressive Party of 1924",
+     "p": 0.0014
+    },
+    {
+     "main": "Peace and Freedom Party",
+     "p": 0.0012
+    },
+    {
+     "main": "Prohibition Party",
+     "p": 0.0011
+    },
+    {
+     "main": "Natural Law Party",
+     "p": 0.00094
+    },
+    {
+     "main": "Forward Party",
+     "p": 0.00082
+    },
+    {
+     "main": "No Labels",
+     "p": 0.00071
+    },
+    {
+     "main": "Alliance Party",
+     "p": 0.00062
+    },
+    {
+     "main": "Conservative Party of New York",
+     "p": 0.00054
+    },
+    {
+     "main": "Communist Party USA",
+     "p": 0.00047
+    },
+    {
+     "main": "Socialist Workers Party",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Democratic Party",
+    "Republican Party",
+    "Labour Party"
+   ]
+  },
+  {
+   "id": "us-government:realigning-election-or-party-era",
+   "prompt": "Name a realigning election or party era.",
+   "topic": "Political Parties",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Election of 1800",
+     "p": 0.16
+    },
+    {
+     "main": "Election of 1828",
+     "p": 0.13
+    },
+    {
+     "main": "Election of 1860",
+     "p": 0.12
+    },
+    {
+     "main": "Election of 1896",
+     "p": 0.1
+    },
+    {
+     "main": "Election of 1932",
+     "p": 0.086
+    },
+    {
+     "main": "New Deal coalition",
+     "p": 0.074
+    },
+    {
+     "main": "Election of 1968",
+     "p": 0.038
+    },
+    {
+     "main": "Election of 1980",
+     "p": 0.033
+    },
+    {
+     "main": "Southern Strategy",
+     "p": 0.03
+    },
+    {
+     "main": "First Party System",
+     "p": 0.027
+    },
+    {
+     "main": "Second Party System",
+     "p": 0.024
+    },
+    {
+     "main": "Third Party System",
+     "p": 0.021
+    },
+    {
+     "main": "Fourth Party System",
+     "p": 0.0019
+    },
+    {
+     "main": "Fifth Party System",
+     "p": 0.0016
+    },
+    {
+     "main": "Sixth Party System",
+     "p": 0.0014
+    },
+    {
+     "main": "Era of Good Feelings",
+     "p": 0.0012
+    },
+    {
+     "main": "Dealignment",
+     "p": 0.0011
+    },
+    {
+     "main": "Critical election",
+     "p": 0.00094
+    },
+    {
+     "main": "Secular realignment",
+     "p": 0.00082
+    },
+    {
+     "main": "Reagan Democrats",
+     "p": 0.00071
+    },
+    {
+     "main": "Solid South",
+     "p": 0.00062
+    },
+    {
+     "main": "Election of 1994",
+     "p": 0.00054
+    },
+    {
+     "main": "Contract with America",
+     "p": 0.00047
+    },
+    {
+     "main": "Election of 2016",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Election of 1789",
+    "Era of Bad Feelings",
+    "Election of 1812"
+   ]
+  },
+  {
+   "id": "us-government:name-part-of-how-a-political-party",
+   "prompt": "Name part of how a political party is organized.",
+   "topic": "Political Parties",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "National committee",
+     "p": 0.16
+    },
+    {
+     "main": "National convention",
+     "p": 0.13
+    },
+    {
+     "main": "Party chair",
+     "p": 0.12
+    },
+    {
+     "main": "Party platform",
+     "p": 0.1
+    },
+    {
+     "main": "State party",
+     "p": 0.086
+    },
+    {
+     "main": "Precinct",
+     "p": 0.074
+    },
+    {
+     "main": "Delegates",
+     "p": 0.038
+    },
+    {
+     "main": "Superdelegates",
+     "p": 0.033
+    },
+    {
+     "main": "County committee",
+     "p": 0.03
+    },
+    {
+     "main": "Plank",
+     "p": 0.026
+    },
+    {
+     "main": "Party caucus",
+     "p": 0.024
+    },
+    {
+     "main": "Congressional campaign committee",
+     "p": 0.021
+    },
+    {
+     "main": "Democratic National Committee",
+     "p": 0.0019
+    },
+    {
+     "main": "Republican National Committee",
+     "p": 0.0016
+    },
+    {
+     "main": "Ward",
+     "p": 0.0014
+    },
+    {
+     "main": "Precinct captain",
+     "p": 0.0012
+    },
+    {
+     "main": "Party boss",
+     "p": 0.0011
+    },
+    {
+     "main": "Party whip",
+     "p": 0.00094
+    },
+    {
+     "main": "DCCC",
+     "p": 0.00081
+    },
+    {
+     "main": "NRCC",
+     "p": 0.00071
+    },
+    {
+     "main": "DSCC",
+     "p": 0.00062
+    },
+    {
+     "main": "NRSC",
+     "p": 0.00054
+    },
+    {
+     "main": "Party in the electorate",
+     "p": 0.00047
+    },
+    {
+     "main": "Party in government",
+     "p": 0.00041
+    },
+    {
+     "main": "Party as organization",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Cabinet",
+    "Electoral College",
+    "Rules Committee"
+   ]
+  },
+  {
+   "id": "us-government:group-that-has-tended-to-vote-democratic",
+   "prompt": "Name a group that has tended to vote Democratic in recent elections.",
+   "topic": "Political Parties",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "African Americans",
+     "p": 0.16
+    },
+    {
+     "main": "Union members",
+     "p": 0.13
+    },
+    {
+     "main": "Young voters",
+     "p": 0.12
+    },
+    {
+     "main": "Urban voters",
+     "p": 0.1
+    },
+    {
+     "main": "College graduates",
+     "p": 0.086
+    },
+    {
+     "main": "Women",
+     "p": 0.074
+    },
+    {
+     "main": "Hispanic voters",
+     "p": 0.038
+    },
+    {
+     "main": "Jewish voters",
+     "p": 0.033
+    },
+    {
+     "main": "LGBTQ voters",
+     "p": 0.03
+    },
+    {
+     "main": "Single women",
+     "p": 0.027
+    },
+    {
+     "main": "Liberals",
+     "p": 0.024
+    },
+    {
+     "main": "Teachers",
+     "p": 0.021
+    },
+    {
+     "main": "Asian American voters",
+     "p": 0.0019
+    },
+    {
+     "main": "Secular voters",
+     "p": 0.0016
+    },
+    {
+     "main": "Northeast residents",
+     "p": 0.0014
+    },
+    {
+     "main": "West Coast residents",
+     "p": 0.0012
+    },
+    {
+     "main": "Postgraduate degree holders",
+     "p": 0.0011
+    },
+    {
+     "main": "Public employees",
+     "p": 0.00094
+    },
+    {
+     "main": "Environmentalists",
+     "p": 0.00082
+    },
+    {
+     "main": "Renters",
+     "p": 0.00071
+    },
+    {
+     "main": "Immigrants",
+     "p": 0.00062
+    },
+    {
+     "main": "Millennials",
+     "p": 0.00054
+    },
+    {
+     "main": "Gen Z",
+     "p": 0.00047
+    },
+    {
+     "main": "Suburban women",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Evangelical Christians",
+    "Rural voters",
+    "Gun owners"
+   ]
+  },
+  {
+   "id": "us-government:group-that-has-tended-to-vote-republican",
+   "prompt": "Name a group that has tended to vote Republican in recent elections.",
+   "topic": "Political Parties",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Evangelical Christians",
+     "p": 0.16
+    },
+    {
+     "main": "Rural voters",
+     "p": 0.13
+    },
+    {
+     "main": "Gun owners",
+     "p": 0.12
+    },
+    {
+     "main": "White men",
+     "p": 0.1
+    },
+    {
+     "main": "Business owners",
+     "p": 0.086
+    },
+    {
+     "main": "Conservatives",
+     "p": 0.074
+    },
+    {
+     "main": "Southern whites",
+     "p": 0.038
+    },
+    {
+     "main": "Military veterans",
+     "p": 0.033
+    },
+    {
+     "main": "Farmers",
+     "p": 0.03
+    },
+    {
+     "main": "Non-college white voters",
+     "p": 0.027
+    },
+    {
+     "main": "Older voters",
+     "p": 0.024
+    },
+    {
+     "main": "Married men",
+     "p": 0.021
+    },
+    {
+     "main": "Mormons",
+     "aliases": [
+      "Latter-day Saints"
+     ],
+     "p": 0.0019
+    },
+    {
+     "main": "Regular churchgoers",
+     "p": 0.0016
+    },
+    {
+     "main": "Small business owners",
+     "p": 0.0014
+    },
+    {
+     "main": "Midwest rural voters",
+     "p": 0.0012
+    },
+    {
+     "main": "Energy industry workers",
+     "p": 0.0011
+    },
+    {
+     "main": "Homeschooling families",
+     "p": 0.00094
+    },
+    {
+     "main": "Exurban voters",
+     "p": 0.00082
+    },
+    {
+     "main": "Cuban Americans",
+     "p": 0.00071
+    },
+    {
+     "main": "Mountain West residents",
+     "p": 0.00062
+    },
+    {
+     "main": "Wealthy voters",
+     "p": 0.00054
+    },
+    {
+     "main": "Police officers",
+     "p": 0.00047
+    },
+    {
+     "main": "Libertarians",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "African Americans",
+    "Union members",
+    "Urban voters"
+   ]
+  },
+  {
+   "id": "us-government:well-known-interest-group",
+   "prompt": "Name a well-known interest group.",
+   "topic": "Interest Groups",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "NRA",
+     "p": 0.16
+    },
+    {
+     "main": "AARP",
+     "p": 0.13
+    },
+    {
+     "main": "NAACP",
+     "p": 0.12
+    },
+    {
+     "main": "Sierra Club",
+     "p": 0.1
+    },
+    {
+     "main": "ACLU",
+     "p": 0.086
+    },
+    {
+     "main": "U.S. Chamber of Commerce",
+     "p": 0.074
+    },
+    {
+     "main": "AFL-CIO",
+     "p": 0.038
+    },
+    {
+     "main": "Planned Parenthood",
+     "p": 0.033
+    },
+    {
+     "main": "National Education Association",
+     "p": 0.03
+    },
+    {
+     "main": "American Medical Association",
+     "p": 0.026
+    },
+    {
+     "main": "Club for Growth",
+     "p": 0.024
+    },
+    {
+     "main": "MoveOn",
+     "p": 0.021
+    },
+    {
+     "main": "Greenpeace",
+     "p": 0.0019
+    },
+    {
+     "main": "Mothers Against Drunk Driving",
+     "p": 0.0016
+    },
+    {
+     "main": "National Right to Life Committee",
+     "p": 0.0014
+    },
+    {
+     "main": "Business Roundtable",
+     "p": 0.0012
+    },
+    {
+     "main": "National Association of Manufacturers",
+     "p": 0.0011
+    },
+    {
+     "main": "American Farm Bureau",
+     "p": 0.00094
+    },
+    {
+     "main": "AIPAC",
+     "p": 0.00081
+    },
+    {
+     "main": "Common Cause",
+     "p": 0.00071
+    },
+    {
+     "main": "Human Rights Campaign",
+     "p": 0.00062
+    },
+    {
+     "main": "Teamsters",
+     "p": 0.00054
+    },
+    {
+     "main": "Everytown for Gun Safety",
+     "p": 0.00047
+    },
+    {
+     "main": "Heritage Action",
+     "p": 0.00041
+    },
+    {
+     "main": "League of Women Voters",
+     "p": 0.00035
+    },
+    {
+     "main": "Public Citizen",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Democratic Party",
+    "Supreme Court",
+    "Federal Reserve"
+   ]
+  },
+  {
+   "id": "us-government:term-about-how-policy-networks-work",
+   "prompt": "Name a term about how policy networks work.",
+   "topic": "Interest Groups",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Iron triangle",
+     "p": 0.16
+    },
+    {
+     "main": "Issue network",
+     "p": 0.13
+    },
+    {
+     "main": "Revolving door",
+     "p": 0.12
+    },
+    {
+     "main": "Lobbying",
+     "p": 0.1
+    },
+    {
+     "main": "Regulatory capture",
+     "p": 0.086
+    },
+    {
+     "main": "Subgovernment",
+     "p": 0.074
+    },
+    {
+     "main": "Congressional committee",
+     "p": 0.038
+    },
+    {
+     "main": "Bureaucratic agency",
+     "p": 0.033
+    },
+    {
+     "main": "Interest group",
+     "p": 0.03
+    },
+    {
+     "main": "Policy experts",
+     "p": 0.027
+    },
+    {
+     "main": "Think tanks",
+     "p": 0.024
+    },
+    {
+     "main": "Clientele agency",
+     "p": 0.021
+    },
+    {
+     "main": "Hyperpluralism",
+     "p": 0.0019
+    },
+    {
+     "main": "Pluralism",
+     "p": 0.0016
+    },
+    {
+     "main": "Elite theory",
+     "p": 0.0014
+    },
+    {
+     "main": "Free rider problem",
+     "p": 0.0012
+    },
+    {
+     "main": "Collective action",
+     "p": 0.0011
+    },
+    {
+     "main": "Agency capture",
+     "p": 0.00094
+    },
+    {
+     "main": "Cozy triangle",
+     "p": 0.00082
+    },
+    {
+     "main": "Policy entrepreneur",
+     "p": 0.00071
+    },
+    {
+     "main": "Advocacy coalition",
+     "p": 0.00062
+    },
+    {
+     "main": "Grassroots lobbying",
+     "p": 0.00054
+    },
+    {
+     "main": "Astroturfing",
+     "p": 0.00047
+    },
+    {
+     "main": "K Street",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Separation of powers",
+    "Electoral College",
+    "Judicial review"
+   ]
+  },
+  {
+   "id": "us-government:major-american-news-outlet",
+   "prompt": "Name a major American news outlet.",
+   "topic": "Media",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "New York Times",
+     "p": 0.16
+    },
+    {
+     "main": "CNN",
+     "p": 0.13
+    },
+    {
+     "main": "Fox News",
+     "p": 0.12
+    },
+    {
+     "main": "Washington Post",
+     "p": 0.1
+    },
+    {
+     "main": "Wall Street Journal",
+     "p": 0.086
+    },
+    {
+     "main": "NPR",
+     "p": 0.074
+    },
+    {
+     "main": "MSNBC",
+     "p": 0.038
+    },
+    {
+     "main": "Associated Press",
+     "p": 0.033
+    },
+    {
+     "main": "ABC News",
+     "p": 0.03
+    },
+    {
+     "main": "CBS News",
+     "p": 0.026
+    },
+    {
+     "main": "NBC News",
+     "p": 0.024
+    },
+    {
+     "main": "USA Today",
+     "p": 0.021
+    },
+    {
+     "main": "PBS NewsHour",
+     "p": 0.0019
+    },
+    {
+     "main": "Politico",
+     "p": 0.0016
+    },
+    {
+     "main": "The Hill",
+     "p": 0.0014
+    },
+    {
+     "main": "Axios",
+     "p": 0.0012
+    },
+    {
+     "main": "Reuters",
+     "p": 0.0011
+    },
+    {
+     "main": "C-SPAN",
+     "p": 0.00094
+    },
+    {
+     "main": "Los Angeles Times",
+     "p": 0.00081
+    },
+    {
+     "main": "Bloomberg",
+     "p": 0.00071
+    },
+    {
+     "main": "The Atlantic",
+     "p": 0.00062
+    },
+    {
+     "main": "Newsweek",
+     "p": 0.00054
+    },
+    {
+     "main": "Time",
+     "p": 0.00047
+    },
+    {
+     "main": "ProPublica",
+     "p": 0.00041
+    },
+    {
+     "main": "Chicago Tribune",
+     "p": 0.00035
+    },
+    {
+     "main": "Breitbart",
+     "p": 0.00031
+    },
+    {
+     "main": "The Daily Wire",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "BBC",
+    "Al Jazeera",
+    "Le Monde"
+   ]
+  },
+  {
+   "id": "us-government:polling-organization-or-poll-aggregator",
+   "prompt": "Name a polling organization or poll aggregator.",
+   "topic": "Media",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Gallup",
+     "p": 0.16
+    },
+    {
+     "main": "Pew Research Center",
+     "p": 0.13
+    },
+    {
+     "main": "Quinnipiac",
+     "p": 0.12
+    },
+    {
+     "main": "Rasmussen",
+     "p": 0.1
+    },
+    {
+     "main": "YouGov",
+     "p": 0.086
+    },
+    {
+     "main": "Ipsos",
+     "p": 0.074
+    },
+    {
+     "main": "Marist",
+     "p": 0.038
+    },
+    {
+     "main": "Monmouth",
+     "p": 0.033
+    },
+    {
+     "main": "Emerson College",
+     "p": 0.03
+    },
+    {
+     "main": "Siena College",
+     "p": 0.026
+    },
+    {
+     "main": "FiveThirtyEight",
+     "p": 0.024
+    },
+    {
+     "main": "RealClearPolitics",
+     "p": 0.021
+    },
+    {
+     "main": "Harris Poll",
+     "p": 0.0019
+    },
+    {
+     "main": "Zogby",
+     "p": 0.0016
+    },
+    {
+     "main": "SurveyUSA",
+     "p": 0.0014
+    },
+    {
+     "main": "Public Policy Polling",
+     "p": 0.0012
+    },
+    {
+     "main": "Morning Consult",
+     "p": 0.0011
+    },
+    {
+     "main": "Data for Progress",
+     "p": 0.00094
+    },
+    {
+     "main": "Trafalgar Group",
+     "p": 0.00081
+    },
+    {
+     "main": "Selzer & Co.",
+     "p": 0.00071
+    },
+    {
+     "main": "Edison Research",
+     "p": 0.00062
+    },
+    {
+     "main": "American National Election Studies",
+     "p": 0.00054
+    },
+    {
+     "main": "General Social Survey",
+     "p": 0.00047
+    },
+    {
+     "main": "Roper Center",
+     "p": 0.00041
+    },
+    {
+     "main": "Silver Bulletin",
+     "p": 0.00035
+    },
+    {
+     "main": "Cook Political Report",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Nielsen ratings",
+    "Census Bureau",
+    "Electoral College"
+   ]
+  },
+  {
+   "id": "us-government:economic-indicator-policymakers-watch",
+   "prompt": "Name an economic indicator policymakers watch.",
+   "topic": "Public Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "GDP",
+     "p": 0.16
+    },
+    {
+     "main": "Unemployment rate",
+     "p": 0.13
+    },
+    {
+     "main": "Inflation",
+     "p": 0.12
+    },
+    {
+     "main": "Consumer Price Index",
+     "p": 0.1
+    },
+    {
+     "main": "Interest rates",
+     "p": 0.086
+    },
+    {
+     "main": "Stock market",
+     "p": 0.074
+    },
+    {
+     "main": "Federal deficit",
+     "p": 0.038
+    },
+    {
+     "main": "National debt",
+     "p": 0.033
+    },
+    {
+     "main": "Trade deficit",
+     "p": 0.03
+    },
+    {
+     "main": "Job growth",
+     "p": 0.026
+    },
+    {
+     "main": "Wage growth",
+     "p": 0.024
+    },
+    {
+     "main": "Recession",
+     "p": 0.021
+    },
+    {
+     "main": "Producer Price Index",
+     "p": 0.0019
+    },
+    {
+     "main": "Labor force participation rate",
+     "p": 0.0016
+    },
+    {
+     "main": "Personal consumption expenditures",
+     "p": 0.0014
+    },
+    {
+     "main": "Consumer confidence",
+     "p": 0.0012
+    },
+    {
+     "main": "Housing starts",
+     "p": 0.0011
+    },
+    {
+     "main": "Retail sales",
+     "p": 0.00094
+    },
+    {
+     "main": "Poverty rate",
+     "p": 0.00081
+    },
+    {
+     "main": "Gini coefficient",
+     "p": 0.00071
+    },
+    {
+     "main": "Jobless claims",
+     "p": 0.00062
+    },
+    {
+     "main": "Manufacturing index",
+     "p": 0.00054
+    },
+    {
+     "main": "Yield curve",
+     "p": 0.00047
+    },
+    {
+     "main": "Productivity",
+     "p": 0.00041
+    },
+    {
+     "main": "Median household income",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Approval rating",
+    "Voter turnout",
+    "Electoral votes"
+   ]
+  },
+  {
+   "id": "us-government:part-tool-or-term-of-the-federal",
+   "prompt": "Name a part, tool, or term of the Federal Reserve.",
+   "topic": "Public Policy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Federal funds rate",
+     "p": 0.16
+    },
+    {
+     "main": "Discount rate",
+     "p": 0.13
+    },
+    {
+     "main": "Open market operations",
+     "p": 0.12
+    },
+    {
+     "main": "Reserve requirement",
+     "p": 0.1
+    },
+    {
+     "main": "Fed chair",
+     "p": 0.086
+    },
+    {
+     "main": "Federal Open Market Committee",
+     "p": 0.074
+    },
+    {
+     "main": "Board of Governors",
+     "p": 0.038
+    },
+    {
+     "main": "Twelve regional banks",
+     "p": 0.033
+    },
+    {
+     "main": "Quantitative easing",
+     "p": 0.03
+    },
+    {
+     "main": "Dual mandate",
+     "p": 0.027
+    },
+    {
+     "main": "Interest on reserves",
+     "p": 0.024
+    },
+    {
+     "main": "Lender of last resort",
+     "p": 0.021
+    },
+    {
+     "main": "Jerome Powell",
+     "p": 0.0019
+    },
+    {
+     "main": "Alan Greenspan",
+     "p": 0.0016
+    },
+    {
+     "main": "Ben Bernanke",
+     "p": 0.0014
+    },
+    {
+     "main": "Paul Volcker",
+     "p": 0.0012
+    },
+    {
+     "main": "Janet Yellen",
+     "p": 0.0011
+    },
+    {
+     "main": "Beige Book",
+     "p": 0.00094
+    },
+    {
+     "main": "Quantitative tightening",
+     "p": 0.00082
+    },
+    {
+     "main": "Fed independence",
+     "p": 0.00071
+    },
+    {
+     "main": "Federal Reserve Act of 1913",
+     "p": 0.00062
+    },
+    {
+     "main": "Inflation target of 2 percent",
+     "p": 0.00054
+    },
+    {
+     "main": "Forward guidance",
+     "p": 0.00047
+    },
+    {
+     "main": "Stress tests",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Congressional Budget Office",
+    "Internal Revenue Service",
+    "Treasury tax refund"
+   ]
+  },
+  {
+   "id": "us-government:tool-of-us-foreign-policy",
+   "prompt": "Name a tool of U.S. foreign policy.",
+   "topic": "Public Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Diplomacy",
+     "p": 0.16
+    },
+    {
+     "main": "Economic sanctions",
+     "p": 0.13
+    },
+    {
+     "main": "Foreign aid",
+     "p": 0.12
+    },
+    {
+     "main": "Treaties",
+     "p": 0.1
+    },
+    {
+     "main": "Military force",
+     "p": 0.086
+    },
+    {
+     "main": "Alliances",
+     "p": 0.074
+    },
+    {
+     "main": "Tariffs",
+     "p": 0.038
+    },
+    {
+     "main": "Executive agreements",
+     "p": 0.033
+    },
+    {
+     "main": "Trade agreements",
+     "p": 0.03
+    },
+    {
+     "main": "Embargoes",
+     "p": 0.026
+    },
+    {
+     "main": "Arms sales",
+     "p": 0.024
+    },
+    {
+     "main": "Summits",
+     "p": 0.021
+    },
+    {
+     "main": "Covert action",
+     "p": 0.0019
+    },
+    {
+     "main": "Peacekeeping",
+     "p": 0.0016
+    },
+    {
+     "main": "Recognition of governments",
+     "p": 0.0014
+    },
+    {
+     "main": "Ambassadors",
+     "p": 0.0012
+    },
+    {
+     "main": "Cultural exchanges",
+     "p": 0.0011
+    },
+    {
+     "main": "Humanitarian aid",
+     "p": 0.00094
+    },
+    {
+     "main": "Nuclear deterrence",
+     "p": 0.00081
+    },
+    {
+     "main": "Military bases abroad",
+     "p": 0.00071
+    },
+    {
+     "main": "Visa policy",
+     "p": 0.00062
+    },
+    {
+     "main": "International organizations",
+     "p": 0.00054
+    },
+    {
+     "main": "Export controls",
+     "p": 0.00047
+    },
+    {
+     "main": "Soft power",
+     "p": 0.00041
+    },
+    {
+     "main": "Hard power",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Filibuster",
+    "Gerrymandering",
+    "Judicial review"
+   ]
+  },
+  {
+   "id": "us-government:person-or-agency-that-shapes-us-foreign",
+   "prompt": "Name a person or agency that shapes U.S. foreign policy.",
+   "topic": "Public Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "President",
+     "p": 0.16
+    },
+    {
+     "main": "Secretary of State",
+     "p": 0.13
+    },
+    {
+     "main": "State Department",
+     "p": 0.12
+    },
+    {
+     "main": "Department of Defense",
+     "p": 0.1
+    },
+    {
+     "main": "National Security Council",
+     "p": 0.086
+    },
+    {
+     "main": "CIA",
+     "p": 0.074
+    },
+    {
+     "main": "Secretary of Defense",
+     "p": 0.038
+    },
+    {
+     "main": "National Security Advisor",
+     "p": 0.033
+    },
+    {
+     "main": "Joint Chiefs of Staff",
+     "p": 0.03
+    },
+    {
+     "main": "Senate Foreign Relations Committee",
+     "p": 0.027
+    },
+    {
+     "main": "Ambassadors",
+     "p": 0.024
+    },
+    {
+     "main": "Congress",
+     "p": 0.021
+    },
+    {
+     "main": "House Foreign Affairs Committee",
+     "p": 0.0019
+    },
+    {
+     "main": "Director of National Intelligence",
+     "p": 0.0016
+    },
+    {
+     "main": "U.S. Trade Representative",
+     "p": 0.0014
+    },
+    {
+     "main": "Foreign Service",
+     "p": 0.0012
+    },
+    {
+     "main": "Department of Homeland Security",
+     "p": 0.0011
+    },
+    {
+     "main": "Treasury Department",
+     "p": 0.00094
+    },
+    {
+     "main": "Pentagon",
+     "p": 0.00082
+    },
+    {
+     "main": "NSA",
+     "p": 0.00071
+    },
+    {
+     "main": "United Nations ambassador",
+     "p": 0.00062
+    },
+    {
+     "main": "Armed Services Committees",
+     "p": 0.00054
+    },
+    {
+     "main": "Think tanks",
+     "p": 0.00047
+    },
+    {
+     "main": "Foreign lobbyists",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Supreme Court",
+    "Federal Reserve chair",
+    "Census Bureau"
+   ]
+  },
+  {
+   "id": "us-government:major-federal-law-passed-since-2000",
+   "prompt": "Name a major federal law passed since 2000.",
+   "topic": "Public Policy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Affordable Care Act",
+     "p": 0.16
+    },
+    {
+     "main": "Patriot Act",
+     "p": 0.13
+    },
+    {
+     "main": "No Child Left Behind",
+     "p": 0.12
+    },
+    {
+     "main": "Dodd-Frank Act",
+     "p": 0.1
+    },
+    {
+     "main": "CARES Act",
+     "p": 0.086
+    },
+    {
+     "main": "Inflation Reduction Act",
+     "p": 0.074
+    },
+    {
+     "main": "Bipartisan Campaign Reform Act",
+     "p": 0.038
+    },
+    {
+     "main": "Every Student Succeeds Act",
+     "p": 0.033
+    },
+    {
+     "main": "Infrastructure Investment and Jobs Act",
+     "p": 0.03
+    },
+    {
+     "main": "American Rescue Plan",
+     "p": 0.026
+    },
+    {
+     "main": "Tax Cuts and Jobs Act",
+     "p": 0.024
+    },
+    {
+     "main": "CHIPS and Science Act",
+     "p": 0.021
+    },
+    {
+     "main": "Sarbanes-Oxley Act",
+     "p": 0.0019
+    },
+    {
+     "main": "Homeland Security Act",
+     "p": 0.0016
+    },
+    {
+     "main": "Medicare Part D",
+     "p": 0.0014
+    },
+    {
+     "main": "Help America Vote Act",
+     "p": 0.0012
+    },
+    {
+     "main": "Lilly Ledbetter Fair Pay Act",
+     "p": 0.0011
+    },
+    {
+     "main": "American Recovery and Reinvestment Act",
+     "p": 0.00094
+    },
+    {
+     "main": "Emergency Economic Stabilization Act",
+     "p": 0.00081
+    },
+    {
+     "main": "First Step Act",
+     "p": 0.00071
+    },
+    {
+     "main": "Respect for Marriage Act",
+     "p": 0.00062
+    },
+    {
+     "main": "Bipartisan Safer Communities Act",
+     "p": 0.00054
+    },
+    {
+     "main": "Great American Outdoors Act",
+     "p": 0.00047
+    },
+    {
+     "main": "Real ID Act",
+     "p": 0.00041
+    },
+    {
+     "main": "One Big Beautiful Bill Act",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Civil Rights Act of 1964",
+    "Social Security Act",
+    "Voting Rights Act"
+   ]
+  },
+  {
+   "id": "us-government:federal-environmental-law-or-agency",
+   "prompt": "Name a federal environmental law or agency.",
+   "topic": "Public Policy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Environmental Protection Agency",
+     "p": 0.16
+    },
+    {
+     "main": "Clean Air Act",
+     "p": 0.13
+    },
+    {
+     "main": "Clean Water Act",
+     "p": 0.12
+    },
+    {
+     "main": "Endangered Species Act",
+     "p": 0.1
+    },
+    {
+     "main": "National Environmental Policy Act",
+     "p": 0.086
+    },
+    {
+     "main": "Superfund",
+     "p": 0.074
+    },
+    {
+     "main": "Safe Drinking Water Act",
+     "p": 0.038
+    },
+    {
+     "main": "Resource Conservation and Recovery Act",
+     "p": 0.033
+    },
+    {
+     "main": "Toxic Substances Control Act",
+     "p": 0.03
+    },
+    {
+     "main": "Environmental impact statement",
+     "p": 0.026
+    },
+    {
+     "main": "Council on Environmental Quality",
+     "p": 0.024
+    },
+    {
+     "main": "Fish and Wildlife Service",
+     "p": 0.021
+    },
+    {
+     "main": "Wilderness Act",
+     "p": 0.0019
+    },
+    {
+     "main": "Federal Insecticide, Fungicide, and Rodenticide Act",
+     "p": 0.0016
+    },
+    {
+     "main": "Oil Pollution Act",
+     "p": 0.0014
+    },
+    {
+     "main": "Marine Mammal Protection Act",
+     "p": 0.0012
+    },
+    {
+     "main": "Comprehensive Environmental Response Act",
+     "p": 0.0011
+    },
+    {
+     "main": "Energy Policy Act",
+     "p": 0.00094
+    },
+    {
+     "main": "Antiquities Act",
+     "p": 0.00081
+    },
+    {
+     "main": "NOAA",
+     "p": 0.00071
+    },
+    {
+     "main": "Massachusetts v. EPA",
+     "p": 0.00062
+    },
+    {
+     "main": "Cap and trade",
+     "p": 0.00054
+    },
+    {
+     "main": "Inflation Reduction Act",
+     "p": 0.00047
+    },
+    {
+     "main": "Clean Power Plan",
+     "p": 0.00041
+    },
+    {
+     "main": "Fuel economy standards",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Food and Drug Administration",
+    "Federal Communications Commission",
+    "Securities and Exchange Commission"
+   ]
+  },
+  {
+   "id": "us-government:immigration-policy-term-or-law",
+   "prompt": "Name an immigration policy term or law.",
+   "topic": "Public Policy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "DACA",
+     "p": 0.16
+    },
+    {
+     "main": "Green card",
+     "p": 0.13
+    },
+    {
+     "main": "Naturalization",
+     "p": 0.12
+    },
+    {
+     "main": "Border security",
+     "p": 0.1
+    },
+    {
+     "main": "Asylum",
+     "p": 0.086
+    },
+    {
+     "main": "Immigration and Nationality Act",
+     "p": 0.074
+    },
+    {
+     "main": "Citizenship test",
+     "p": 0.038
+    },
+    {
+     "main": "Refugee status",
+     "p": 0.033
+    },
+    {
+     "main": "Visa",
+     "p": 0.03
+    },
+    {
+     "main": "Deportation",
+     "p": 0.026
+    },
+    {
+     "main": "ICE",
+     "p": 0.024
+    },
+    {
+     "main": "Customs and Border Protection",
+     "p": 0.021
+    },
+    {
+     "main": "H-1B visa",
+     "p": 0.0019
+    },
+    {
+     "main": "Diversity visa lottery",
+     "p": 0.0016
+    },
+    {
+     "main": "Temporary Protected Status",
+     "p": 0.0014
+    },
+    {
+     "main": "Birthright citizenship",
+     "p": 0.0012
+    },
+    {
+     "main": "Sanctuary cities",
+     "p": 0.0011
+    },
+    {
+     "main": "E-Verify",
+     "p": 0.00094
+    },
+    {
+     "main": "Dreamers",
+     "p": 0.00081
+    },
+    {
+     "main": "Family reunification",
+     "p": 0.00071
+    },
+    {
+     "main": "Chain migration",
+     "p": 0.00062
+    },
+    {
+     "main": "Plyler v. Doe",
+     "p": 0.00054
+    },
+    {
+     "main": "Arizona v. United States",
+     "p": 0.00047
+    },
+    {
+     "main": "Trump v. Hawaii",
+     "p": 0.00041
+    },
+    {
+     "main": "Immigration Reform and Control Act",
+     "p": 0.00035
+    },
+    {
+     "main": "Remain in Mexico",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Gerrymandering",
+    "Filibuster",
+    "Logrolling"
+   ]
+  },
+  {
+   "id": "us-government:criminal-justice-policy-term",
+   "prompt": "Name a criminal justice policy term.",
+   "topic": "Public Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mandatory minimum sentences",
+     "p": 0.16
+    },
+    {
+     "main": "Three-strikes laws",
+     "p": 0.13
+    },
+    {
+     "main": "Death penalty",
+     "p": 0.12
+    },
+    {
+     "main": "Mass incarceration",
+     "p": 0.1
+    },
+    {
+     "main": "Police reform",
+     "p": 0.086
+    },
+    {
+     "main": "War on Drugs",
+     "p": 0.074
+    },
+    {
+     "main": "Bail reform",
+     "p": 0.038
+    },
+    {
+     "main": "Parole",
+     "p": 0.033
+    },
+    {
+     "main": "Probation",
+     "p": 0.03
+    },
+    {
+     "main": "Private prisons",
+     "p": 0.026
+    },
+    {
+     "main": "Community policing",
+     "p": 0.024
+    },
+    {
+     "main": "Sentencing guidelines",
+     "p": 0.021
+    },
+    {
+     "main": "First Step Act",
+     "p": 0.0019
+    },
+    {
+     "main": "Crime Bill of 1994",
+     "p": 0.0016
+    },
+    {
+     "main": "Qualified immunity",
+     "p": 0.0014
+    },
+    {
+     "main": "Body cameras",
+     "p": 0.0012
+    },
+    {
+     "main": "Stop and frisk",
+     "p": 0.0011
+    },
+    {
+     "main": "Civil asset forfeiture",
+     "p": 0.00094
+    },
+    {
+     "main": "Cash bail",
+     "p": 0.00081
+    },
+    {
+     "main": "Restorative justice",
+     "p": 0.00071
+    },
+    {
+     "main": "Drug courts",
+     "p": 0.00062
+    },
+    {
+     "main": "Broken windows policing",
+     "p": 0.00054
+    },
+    {
+     "main": "Recidivism",
+     "p": 0.00047
+    },
+    {
+     "main": "Plea bargaining",
+     "p": 0.00041
+    },
+    {
+     "main": "Clemency",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Writ of certiorari",
+    "Rule of four",
+    "Amicus brief"
+   ]
+  },
+  {
+   "id": "us-government:health-care-policy-term-or-program",
+   "prompt": "Name a health care policy term or program.",
+   "topic": "Public Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Affordable Care Act",
+     "p": 0.16
+    },
+    {
+     "main": "Obamacare",
+     "p": 0.13
+    },
+    {
+     "main": "Medicare",
+     "p": 0.12
+    },
+    {
+     "main": "Medicaid",
+     "p": 0.1
+    },
+    {
+     "main": "Individual mandate",
+     "p": 0.086
+    },
+    {
+     "main": "Preexisting conditions",
+     "p": 0.074
+    },
+    {
+     "main": "CHIP",
+     "p": 0.038
+    },
+    {
+     "main": "Health insurance marketplace",
+     "p": 0.033
+    },
+    {
+     "main": "Medicaid expansion",
+     "p": 0.03
+    },
+    {
+     "main": "Single-payer",
+     "p": 0.026
+    },
+    {
+     "main": "Public option",
+     "p": 0.024
+    },
+    {
+     "main": "Medicare Part D",
+     "p": 0.021
+    },
+    {
+     "main": "Medicare for All",
+     "p": 0.0019
+    },
+    {
+     "main": "Health savings account",
+     "p": 0.0016
+    },
+    {
+     "main": "Premium subsidies",
+     "p": 0.0014
+    },
+    {
+     "main": "Employer mandate",
+     "p": 0.0012
+    },
+    {
+     "main": "HIPAA",
+     "p": 0.0011
+    },
+    {
+     "main": "COBRA",
+     "p": 0.00094
+    },
+    {
+     "main": "Veterans Health Administration",
+     "p": 0.00081
+    },
+    {
+     "main": "Prescription drug price negotiation",
+     "p": 0.00071
+    },
+    {
+     "main": "Centers for Medicare and Medicaid Services",
+     "p": 0.00062
+    },
+    {
+     "main": "King v. Burwell",
+     "p": 0.00054
+    },
+    {
+     "main": "NFIB v. Sebelius",
+     "p": 0.00047
+    },
+    {
+     "main": "Universal health care",
+     "p": 0.00041
+    },
+    {
+     "main": "Copays",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Social Security",
+    "Unemployment insurance",
+    "SNAP"
+   ]
+  },
+  {
+   "id": "us-government:education-policy-law-or-agency",
+   "prompt": "Name an education policy, law, or agency.",
+   "topic": "Public Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "No Child Left Behind",
+     "p": 0.16
+    },
+    {
+     "main": "Every Student Succeeds Act",
+     "p": 0.13
+    },
+    {
+     "main": "Department of Education",
+     "p": 0.12
+    },
+    {
+     "main": "Title IX",
+     "p": 0.1
+    },
+    {
+     "main": "Pell Grants",
+     "p": 0.086
+    },
+    {
+     "main": "Brown v. Board of Education",
+     "p": 0.074
+    },
+    {
+     "main": "Elementary and Secondary Education Act",
+     "p": 0.038
+    },
+    {
+     "main": "Head Start",
+     "p": 0.033
+    },
+    {
+     "main": "Individuals with Disabilities Education Act",
+     "p": 0.03
+    },
+    {
+     "main": "Student loans",
+     "p": 0.026
+    },
+    {
+     "main": "School vouchers",
+     "p": 0.024
+    },
+    {
+     "main": "Charter schools",
+     "p": 0.021
+    },
+    {
+     "main": "Race to the Top",
+     "p": 0.0019
+    },
+    {
+     "main": "Common Core",
+     "p": 0.0016
+    },
+    {
+     "main": "Higher Education Act",
+     "p": 0.0014
+    },
+    {
+     "main": "Morrill Land-Grant Act",
+     "p": 0.0012
+    },
+    {
+     "main": "GI Bill",
+     "p": 0.0011
+    },
+    {
+     "main": "Standardized testing",
+     "p": 0.00094
+    },
+    {
+     "main": "FAFSA",
+     "p": 0.00081
+    },
+    {
+     "main": "Student loan forgiveness",
+     "p": 0.00071
+    },
+    {
+     "main": "School choice",
+     "p": 0.00062
+    },
+    {
+     "main": "Title I funding",
+     "p": 0.00054
+    },
+    {
+     "main": "Plyler v. Doe",
+     "p": 0.00047
+    },
+    {
+     "main": "Federal work-study",
+     "p": 0.00041
+    },
+    {
+     "main": "FERPA",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Medicaid",
+    "Social Security",
+    "Patriot Act"
+   ]
+  },
+  {
+   "id": "us-government:stage-of-the-public-policy-process",
+   "prompt": "Name a stage of the public policy process.",
+   "topic": "Public Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Agenda setting",
+     "p": 0.16
+    },
+    {
+     "main": "Policy formulation",
+     "p": 0.13
+    },
+    {
+     "main": "Policy adoption",
+     "p": 0.12
+    },
+    {
+     "main": "Implementation",
+     "p": 0.1
+    },
+    {
+     "main": "Evaluation",
+     "p": 0.086
+    },
+    {
+     "main": "Problem identification",
+     "p": 0.074
+    },
+    {
+     "main": "Legitimation",
+     "p": 0.038
+    },
+    {
+     "main": "Budgeting",
+     "p": 0.033
+    },
+    {
+     "main": "Termination",
+     "p": 0.03
+    },
+    {
+     "main": "Feedback",
+     "p": 0.027
+    },
+    {
+     "main": "Rulemaking",
+     "p": 0.024
+    },
+    {
+     "main": "Oversight",
+     "p": 0.021
+    },
+    {
+     "main": "Policy window",
+     "p": 0.0019
+    },
+    {
+     "main": "Issue framing",
+     "p": 0.0016
+    },
+    {
+     "main": "Cost-benefit analysis",
+     "p": 0.0014
+    },
+    {
+     "main": "Federal Register",
+     "p": 0.0012
+    },
+    {
+     "main": "Notice and comment",
+     "p": 0.0011
+    },
+    {
+     "main": "Pilot programs",
+     "p": 0.00094
+    },
+    {
+     "main": "Policy diffusion",
+     "p": 0.00082
+    },
+    {
+     "main": "Sunset review",
+     "p": 0.00071
+    },
+    {
+     "main": "Interagency coordination",
+     "p": 0.00062
+    },
+    {
+     "main": "Public hearings",
+     "p": 0.00054
+    },
+    {
+     "main": "Lobbying input",
+     "p": 0.00047
+    },
+    {
+     "main": "Program review",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Primary election",
+    "Judicial review",
+    "Filibuster"
+   ]
+  },
+  {
+   "id": "us-government:type-of-tax",
+   "prompt": "Name a type of tax.",
+   "topic": "Public Policy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Income tax",
+     "p": 0.16
+    },
+    {
+     "main": "Sales tax",
+     "p": 0.13
+    },
+    {
+     "main": "Property tax",
+     "p": 0.12
+    },
+    {
+     "main": "Payroll tax",
+     "p": 0.1
+    },
+    {
+     "main": "Corporate tax",
+     "p": 0.086
+    },
+    {
+     "main": "Estate tax",
+     "p": 0.074
+    },
+    {
+     "main": "Excise tax",
+     "p": 0.038
+    },
+    {
+     "main": "Tariff",
+     "p": 0.033
+    },
+    {
+     "main": "Capital gains tax",
+     "p": 0.03
+    },
+    {
+     "main": "Progressive tax",
+     "p": 0.026
+    },
+    {
+     "main": "Regressive tax",
+     "p": 0.024
+    },
+    {
+     "main": "Flat tax",
+     "p": 0.021
+    },
+    {
+     "main": "Gift tax",
+     "p": 0.0019
+    },
+    {
+     "main": "Social Security tax",
+     "p": 0.0016
+    },
+    {
+     "main": "Medicare tax",
+     "p": 0.0014
+    },
+    {
+     "main": "Gas tax",
+     "p": 0.0012
+    },
+    {
+     "main": "Sin tax",
+     "p": 0.0011
+    },
+    {
+     "main": "Value-added tax",
+     "p": 0.00094
+    },
+    {
+     "main": "Poll tax",
+     "p": 0.00081
+    },
+    {
+     "main": "Luxury tax",
+     "p": 0.00071
+    },
+    {
+     "main": "Proportional tax",
+     "p": 0.00062
+    },
+    {
+     "main": "Alternative minimum tax",
+     "p": 0.00054
+    },
+    {
+     "main": "Death tax",
+     "p": 0.00047
+    },
+    {
+     "main": "Withholding",
+     "p": 0.00041
+    },
+    {
+     "main": "Use tax",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Tithe",
+    "Tribute",
+    "Toll road fee"
+   ]
+  },
+  {
+   "id": "us-government:large-category-of-federal-spending",
+   "prompt": "Name a large category of federal spending.",
+   "topic": "Public Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Social Security",
+     "p": 0.16
+    },
+    {
+     "main": "Medicare",
+     "p": 0.13
+    },
+    {
+     "main": "Defense",
+     "p": 0.12
+    },
+    {
+     "main": "Medicaid",
+     "p": 0.1
+    },
+    {
+     "main": "Interest on the debt",
+     "p": 0.086
+    },
+    {
+     "main": "Veterans benefits",
+     "p": 0.074
+    },
+    {
+     "main": "Education",
+     "p": 0.038
+    },
+    {
+     "main": "Transportation",
+     "p": 0.033
+    },
+    {
+     "main": "Income security",
+     "p": 0.03
+    },
+    {
+     "main": "Foreign aid",
+     "p": 0.027
+    },
+    {
+     "main": "Unemployment insurance",
+     "p": 0.024
+    },
+    {
+     "main": "Federal employee pensions",
+     "p": 0.021
+    },
+    {
+     "main": "SNAP",
+     "p": 0.0019
+    },
+    {
+     "main": "Housing assistance",
+     "p": 0.0016
+    },
+    {
+     "main": "Agriculture subsidies",
+     "p": 0.0014
+    },
+    {
+     "main": "NASA",
+     "p": 0.0012
+    },
+    {
+     "main": "Scientific research",
+     "p": 0.0011
+    },
+    {
+     "main": "Homeland security",
+     "p": 0.00094
+    },
+    {
+     "main": "Disaster relief",
+     "p": 0.00082
+    },
+    {
+     "main": "Federal courts",
+     "p": 0.00071
+    },
+    {
+     "main": "Earned Income Tax Credit refunds",
+     "p": 0.00062
+    },
+    {
+     "main": "Child Tax Credit",
+     "p": 0.00054
+    },
+    {
+     "main": "Mandatory spending",
+     "p": 0.00047
+    },
+    {
+     "main": "Discretionary spending",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "State police",
+    "County roads",
+    "Local school boards"
+   ]
+  },
+  {
+   "id": "us-government:public-good-or-service-the-federal-government",
+   "prompt": "Name a public good or service the federal government provides.",
+   "topic": "Public Policy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "National defense",
+     "p": 0.16
+    },
+    {
+     "main": "Interstate highways",
+     "p": 0.13
+    },
+    {
+     "main": "Postal service",
+     "p": 0.12
+    },
+    {
+     "main": "National parks",
+     "p": 0.1
+    },
+    {
+     "main": "Social Security",
+     "p": 0.086
+    },
+    {
+     "main": "Currency",
+     "p": 0.074
+    },
+    {
+     "main": "Air traffic control",
+     "p": 0.038
+    },
+    {
+     "main": "Weather forecasting",
+     "p": 0.033
+    },
+    {
+     "main": "Food safety inspection",
+     "p": 0.03
+    },
+    {
+     "main": "Disaster relief",
+     "p": 0.026
+    },
+    {
+     "main": "Border protection",
+     "p": 0.024
+    },
+    {
+     "main": "Federal courts",
+     "p": 0.021
+    },
+    {
+     "main": "Census",
+     "p": 0.0019
+    },
+    {
+     "main": "GPS",
+     "p": 0.0016
+    },
+    {
+     "main": "Medical research",
+     "p": 0.0014
+    },
+    {
+     "main": "Coast Guard rescues",
+     "p": 0.0012
+    },
+    {
+     "main": "Passports",
+     "p": 0.0011
+    },
+    {
+     "main": "Patents",
+     "p": 0.00094
+    },
+    {
+     "main": "Consumer protection",
+     "p": 0.00081
+    },
+    {
+     "main": "Space exploration",
+     "p": 0.00071
+    },
+    {
+     "main": "Veterans hospitals",
+     "p": 0.00062
+    },
+    {
+     "main": "Federal student aid",
+     "p": 0.00054
+    },
+    {
+     "main": "Food stamps",
+     "p": 0.00047
+    },
+    {
+     "main": "Lighthouses",
+     "p": 0.00041
+    },
+    {
+     "main": "National Weather Service",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Trash collection",
+    "Local fire departments",
+    "Zoning permits"
+   ]
+  },
+  {
+   "id": "us-government:international-organization-the-us-belongs-to",
+   "prompt": "Name an international organization the U.S. belongs to.",
+   "topic": "Public Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "United Nations",
+     "p": 0.16
+    },
+    {
+     "main": "NATO",
+     "p": 0.13
+    },
+    {
+     "main": "World Trade Organization",
+     "p": 0.12
+    },
+    {
+     "main": "International Monetary Fund",
+     "p": 0.1
+    },
+    {
+     "main": "World Bank",
+     "p": 0.086
+    },
+    {
+     "main": "G7",
+     "p": 0.074
+    },
+    {
+     "main": "G20",
+     "p": 0.038
+    },
+    {
+     "main": "Organization of American States",
+     "p": 0.033
+    },
+    {
+     "main": "Interpol",
+     "p": 0.03
+    },
+    {
+     "main": "APEC",
+     "p": 0.026
+    },
+    {
+     "main": "OECD",
+     "p": 0.024
+    },
+    {
+     "main": "UN Security Council",
+     "p": 0.021
+    },
+    {
+     "main": "International Telecommunication Union",
+     "p": 0.0019
+    },
+    {
+     "main": "International Atomic Energy Agency",
+     "p": 0.0016
+    },
+    {
+     "main": "World Intellectual Property Organization",
+     "p": 0.0014
+    },
+    {
+     "main": "International Labour Organization",
+     "p": 0.0012
+    },
+    {
+     "main": "ANZUS",
+     "p": 0.0011
+    },
+    {
+     "main": "Quad",
+     "p": 0.00094
+    },
+    {
+     "main": "AUKUS",
+     "p": 0.00081
+    },
+    {
+     "main": "International Civil Aviation Organization",
+     "p": 0.00071
+    },
+    {
+     "main": "Universal Postal Union",
+     "p": 0.00062
+    },
+    {
+     "main": "Arctic Council",
+     "p": 0.00054
+    },
+    {
+     "main": "International Energy Agency",
+     "p": 0.00047
+    },
+    {
+     "main": "Five Eyes",
+     "p": 0.00041
+    },
+    {
+     "main": "USMCA",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "European Union",
+    "African Union",
+    "League of Nations"
+   ]
+  },
+  {
+   "id": "us-government:country-often-compared-with-the-united-states",
+   "prompt": "Name a country often compared with the United States in government classes.",
+   "topic": "Comparative Government",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "United Kingdom",
+     "aliases": [
+      "Great Britain",
+      "Britain",
+      "England"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "China",
+     "aliases": [
+      "People's Republic of China"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Russia",
+     "aliases": [
+      "Russian Federation"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Mexico",
+     "aliases": [
+      "United Mexican States"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Iran",
+     "aliases": [
+      "Islamic Republic of Iran"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Nigeria",
+     "aliases": [
+      "Federal Republic of Nigeria"
+     ],
+     "p": 0.074
+    },
+    {
+     "main": "Brazil",
+     "p": 0.038
+    },
+    {
+     "main": "India",
+     "p": 0.033
+    },
+    {
+     "main": "European Union",
+     "p": 0.03
+    },
+    {
+     "main": "Cuba",
+     "p": 0.027
+    },
+    {
+     "main": "Egypt",
+     "p": 0.024
+    },
+    {
+     "main": "Japan",
+     "p": 0.021
+    },
+    {
+     "main": "South Africa",
+     "p": 0.0019
+    },
+    {
+     "main": "France",
+     "p": 0.0016
+    },
+    {
+     "main": "Germany",
+     "p": 0.0014
+    },
+    {
+     "main": "Venezuela",
+     "p": 0.0012
+    },
+    {
+     "main": "Indonesia",
+     "p": 0.0011
+    },
+    {
+     "main": "Turkey",
+     "p": 0.00094
+    },
+    {
+     "main": "Saudi Arabia",
+     "p": 0.00082
+    },
+    {
+     "main": "Kenya",
+     "p": 0.00071
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.00062
+    },
+    {
+     "main": "Canada",
+     "p": 0.00054
+    },
+    {
+     "main": "Israel",
+     "p": 0.00047
+    },
+    {
+     "main": "Poland",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Narnia",
+    "Atlantis",
+    "Wakanda"
+   ]
+  },
+  {
+   "id": "us-government:feature-of-a-parliamentary-system",
+   "prompt": "Name a feature of a parliamentary system.",
+   "topic": "Comparative Government",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Prime minister",
+     "p": 0.16
+    },
+    {
+     "main": "Parliament",
+     "p": 0.13
+    },
+    {
+     "main": "Fusion of powers",
+     "p": 0.12
+    },
+    {
+     "main": "Vote of no confidence",
+     "p": 0.1
+    },
+    {
+     "main": "Coalition government",
+     "p": 0.086
+    },
+    {
+     "main": "Cabinet from the legislature",
+     "p": 0.074
+    },
+    {
+     "main": "Head of state separate from head of government",
+     "p": 0.038
+    },
+    {
+     "main": "Snap elections",
+     "p": 0.033
+    },
+    {
+     "main": "Question time",
+     "p": 0.03
+    },
+    {
+     "main": "Shadow cabinet",
+     "p": 0.027
+    },
+    {
+     "main": "Party discipline",
+     "p": 0.024
+    },
+    {
+     "main": "Collective responsibility",
+     "p": 0.021
+    },
+    {
+     "main": "Monarch as figurehead",
+     "p": 0.0019
+    },
+    {
+     "main": "Ceremonial president",
+     "p": 0.0016
+    },
+    {
+     "main": "Dissolution of parliament",
+     "p": 0.0014
+    },
+    {
+     "main": "Backbenchers",
+     "p": 0.0012
+    },
+    {
+     "main": "Frontbenchers",
+     "p": 0.0011
+    },
+    {
+     "main": "Loyal opposition",
+     "p": 0.00094
+    },
+    {
+     "main": "Minority government",
+     "p": 0.00082
+    },
+    {
+     "main": "Constructive vote of no confidence",
+     "p": 0.00071
+    },
+    {
+     "main": "Majority party forms government",
+     "p": 0.00062
+    },
+    {
+     "main": "Speaker of the Commons",
+     "p": 0.00054
+    },
+    {
+     "main": "Hung parliament",
+     "p": 0.00047
+    },
+    {
+     "main": "Westminster system",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Separation of powers",
+    "Electoral College",
+    "Fixed presidential term"
+   ]
+  },
+  {
+   "id": "us-government:electoral-system-used-around-the-world",
+   "prompt": "Name an electoral system used around the world.",
+   "topic": "Comparative Government",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "First-past-the-post",
+     "p": 0.16
+    },
+    {
+     "main": "Proportional representation",
+     "p": 0.13
+    },
+    {
+     "main": "Ranked-choice voting",
+     "p": 0.12
+    },
+    {
+     "main": "Single-member districts",
+     "p": 0.1
+    },
+    {
+     "main": "Mixed-member proportional",
+     "p": 0.086
+    },
+    {
+     "main": "Two-round system",
+     "p": 0.074
+    },
+    {
+     "main": "Runoff election",
+     "p": 0.038
+    },
+    {
+     "main": "Party list",
+     "p": 0.033
+    },
+    {
+     "main": "Instant-runoff voting",
+     "p": 0.03
+    },
+    {
+     "main": "Single transferable vote",
+     "p": 0.027
+    },
+    {
+     "main": "Plurality voting",
+     "p": 0.024
+    },
+    {
+     "main": "Majority voting",
+     "p": 0.021
+    },
+    {
+     "main": "Closed list",
+     "p": 0.0019
+    },
+    {
+     "main": "Open list",
+     "p": 0.0016
+    },
+    {
+     "main": "Approval voting",
+     "p": 0.0014
+    },
+    {
+     "main": "Borda count",
+     "p": 0.0012
+    },
+    {
+     "main": "Alternative vote",
+     "p": 0.0011
+    },
+    {
+     "main": "Parallel voting",
+     "p": 0.00094
+    },
+    {
+     "main": "Supplementary vote",
+     "p": 0.00082
+    },
+    {
+     "main": "Block voting",
+     "p": 0.00071
+    },
+    {
+     "main": "Cumulative voting",
+     "p": 0.00062
+    },
+    {
+     "main": "Electoral threshold",
+     "p": 0.00054
+    },
+    {
+     "main": "D'Hondt method",
+     "p": 0.00047
+    },
+    {
+     "main": "Sainte-Laguë method",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Divine right",
+    "Hereditary succession",
+    "Coup d'état"
+   ]
+  },
+  {
+   "id": "us-government:country-with-a-federal-system-of-government",
+   "prompt": "Name a country with a federal system of government.",
+   "topic": "Comparative Government",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "United States",
+     "p": 0.16
+    },
+    {
+     "main": "Canada",
+     "p": 0.13
+    },
+    {
+     "main": "Germany",
+     "p": 0.12
+    },
+    {
+     "main": "Australia",
+     "p": 0.1
+    },
+    {
+     "main": "India",
+     "p": 0.086
+    },
+    {
+     "main": "Mexico",
+     "p": 0.074
+    },
+    {
+     "main": "Brazil",
+     "p": 0.038
+    },
+    {
+     "main": "Russia",
+     "p": 0.033
+    },
+    {
+     "main": "Switzerland",
+     "p": 0.03
+    },
+    {
+     "main": "Nigeria",
+     "p": 0.027
+    },
+    {
+     "main": "Argentina",
+     "p": 0.024
+    },
+    {
+     "main": "Austria",
+     "p": 0.021
+    },
+    {
+     "main": "Belgium",
+     "p": 0.0019
+    },
+    {
+     "main": "Malaysia",
+     "p": 0.0016
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.0014
+    },
+    {
+     "main": "Ethiopia",
+     "p": 0.0012
+    },
+    {
+     "main": "United Arab Emirates",
+     "p": 0.0011
+    },
+    {
+     "main": "Venezuela",
+     "p": 0.00094
+    },
+    {
+     "main": "Bosnia and Herzegovina",
+     "p": 0.00082
+    },
+    {
+     "main": "Iraq",
+     "p": 0.00071
+    },
+    {
+     "main": "Nepal",
+     "p": 0.00062
+    },
+    {
+     "main": "South Sudan",
+     "p": 0.00054
+    },
+    {
+     "main": "Somalia",
+     "p": 0.00047
+    },
+    {
+     "main": "Micronesia",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "France",
+    "Japan",
+    "United Kingdom"
+   ]
+  },
+  {
+   "id": "us-government:country-with-a-parliamentary-system",
+   "prompt": "Name a country with a parliamentary system.",
+   "topic": "Comparative Government",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "United Kingdom",
+     "p": 0.16
+    },
+    {
+     "main": "Canada",
+     "p": 0.13
+    },
+    {
+     "main": "Germany",
+     "p": 0.12
+    },
+    {
+     "main": "Japan",
+     "p": 0.1
+    },
+    {
+     "main": "India",
+     "p": 0.086
+    },
+    {
+     "main": "Australia",
+     "p": 0.074
+    },
+    {
+     "main": "Italy",
+     "p": 0.038
+    },
+    {
+     "main": "Israel",
+     "p": 0.033
+    },
+    {
+     "main": "Spain",
+     "p": 0.03
+    },
+    {
+     "main": "Sweden",
+     "p": 0.026
+    },
+    {
+     "main": "Netherlands",
+     "p": 0.024
+    },
+    {
+     "main": "New Zealand",
+     "p": 0.021
+    },
+    {
+     "main": "Norway",
+     "p": 0.0019
+    },
+    {
+     "main": "Denmark",
+     "p": 0.0016
+    },
+    {
+     "main": "Belgium",
+     "p": 0.0014
+    },
+    {
+     "main": "Ireland",
+     "p": 0.0012
+    },
+    {
+     "main": "Greece",
+     "p": 0.0011
+    },
+    {
+     "main": "Hungary",
+     "p": 0.00094
+    },
+    {
+     "main": "Czech Republic",
+     "p": 0.00081
+    },
+    {
+     "main": "Thailand",
+     "p": 0.00071
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.00062
+    },
+    {
+     "main": "Iraq",
+     "p": 0.00054
+    },
+    {
+     "main": "Jamaica",
+     "p": 0.00047
+    },
+    {
+     "main": "Malaysia",
+     "p": 0.00041
+    },
+    {
+     "main": "Estonia",
+     "p": 0.00035
+    },
+    {
+     "main": "Singapore",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "United States",
+    "Mexico",
+    "Brazil"
+   ]
+  },
+  {
+   "id": "us-government:country-with-a-presidential-system",
+   "prompt": "Name a country with a presidential system.",
+   "topic": "Comparative Government",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "United States",
+     "p": 0.16
+    },
+    {
+     "main": "Mexico",
+     "p": 0.13
+    },
+    {
+     "main": "Brazil",
+     "p": 0.12
+    },
+    {
+     "main": "Argentina",
+     "p": 0.1
+    },
+    {
+     "main": "Nigeria",
+     "p": 0.086
+    },
+    {
+     "main": "Indonesia",
+     "p": 0.074
+    },
+    {
+     "main": "Philippines",
+     "p": 0.038
+    },
+    {
+     "main": "South Korea",
+     "p": 0.033
+    },
+    {
+     "main": "Colombia",
+     "p": 0.03
+    },
+    {
+     "main": "Chile",
+     "p": 0.026
+    },
+    {
+     "main": "Kenya",
+     "p": 0.024
+    },
+    {
+     "main": "Peru",
+     "p": 0.021
+    },
+    {
+     "main": "Venezuela",
+     "p": 0.0019
+    },
+    {
+     "main": "Ecuador",
+     "p": 0.0016
+    },
+    {
+     "main": "Uruguay",
+     "p": 0.0014
+    },
+    {
+     "main": "Paraguay",
+     "p": 0.0012
+    },
+    {
+     "main": "Bolivia",
+     "p": 0.0011
+    },
+    {
+     "main": "Costa Rica",
+     "p": 0.00094
+    },
+    {
+     "main": "Ghana",
+     "p": 0.00081
+    },
+    {
+     "main": "Liberia",
+     "p": 0.00071
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.00062
+    },
+    {
+     "main": "El Salvador",
+     "p": 0.00054
+    },
+    {
+     "main": "Panama",
+     "p": 0.00047
+    },
+    {
+     "main": "Guatemala",
+     "p": 0.00041
+    },
+    {
+     "main": "Honduras",
+     "p": 0.00035
+    },
+    {
+     "main": "Dominican Republic",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "United Kingdom",
+    "Canada",
+    "Japan"
+   ]
+  },
+  {
+   "id": "us-government:british-political-institution-or-office",
+   "prompt": "Name a British political institution or office.",
+   "topic": "Comparative Government",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Parliament",
+     "p": 0.16
+    },
+    {
+     "main": "House of Commons",
+     "p": 0.13
+    },
+    {
+     "main": "House of Lords",
+     "p": 0.12
+    },
+    {
+     "main": "Prime Minister",
+     "p": 0.1
+    },
+    {
+     "main": "Monarch",
+     "p": 0.086
+    },
+    {
+     "main": "Cabinet",
+     "p": 0.074
+    },
+    {
+     "main": "10 Downing Street",
+     "p": 0.038
+    },
+    {
+     "main": "Speaker of the House of Commons",
+     "p": 0.033
+    },
+    {
+     "main": "Shadow cabinet",
+     "p": 0.03
+    },
+    {
+     "main": "Supreme Court of the United Kingdom",
+     "p": 0.026
+    },
+    {
+     "main": "Leader of the Opposition",
+     "p": 0.024
+    },
+    {
+     "main": "Privy Council",
+     "p": 0.021
+    },
+    {
+     "main": "Chancellor of the Exchequer",
+     "p": 0.0019
+    },
+    {
+     "main": "Home Secretary",
+     "p": 0.0016
+    },
+    {
+     "main": "Foreign Secretary",
+     "p": 0.0014
+    },
+    {
+     "main": "Whitehall",
+     "p": 0.0012
+    },
+    {
+     "main": "Civil service",
+     "p": 0.0011
+    },
+    {
+     "main": "Scottish Parliament",
+     "p": 0.00094
+    },
+    {
+     "main": "Senedd",
+     "p": 0.00081
+    },
+    {
+     "main": "Northern Ireland Assembly",
+     "p": 0.00071
+    },
+    {
+     "main": "Lord Chancellor",
+     "p": 0.00062
+    },
+    {
+     "main": "Black Rod",
+     "p": 0.00054
+    },
+    {
+     "main": "Backbenchers",
+     "p": 0.00047
+    },
+    {
+     "main": "Labour Party",
+     "p": 0.00041
+    },
+    {
+     "main": "Conservative Party",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Senate",
+    "Electoral College",
+    "Bundestag"
+   ]
+  },
+  {
+   "id": "us-government:requirement-to-become-a-naturalized-us-citizen",
+   "prompt": "Name a requirement to become a naturalized U.S. citizen.",
+   "topic": "Citizenship",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Be at least 18",
+     "p": 0.16
+    },
+    {
+     "main": "Green card",
+     "p": 0.13
+    },
+    {
+     "main": "Permanent residency",
+     "p": 0.12
+    },
+    {
+     "main": "Pass the civics test",
+     "p": 0.1
+    },
+    {
+     "main": "Pass the English test",
+     "p": 0.086
+    },
+    {
+     "main": "Oath of Allegiance",
+     "p": 0.074
+    },
+    {
+     "main": "Five years of residence",
+     "p": 0.038
+    },
+    {
+     "main": "Three years if married to a citizen",
+     "p": 0.033
+    },
+    {
+     "main": "Good moral character",
+     "p": 0.03
+    },
+    {
+     "main": "Interview",
+     "p": 0.027
+    },
+    {
+     "main": "Application form N-400",
+     "p": 0.024
+    },
+    {
+     "main": "Fingerprints",
+     "p": 0.021
+    },
+    {
+     "main": "Background check",
+     "p": 0.0019
+    },
+    {
+     "main": "Physical presence",
+     "p": 0.0016
+    },
+    {
+     "main": "Continuous residence",
+     "p": 0.0014
+    },
+    {
+     "main": "Attachment to the Constitution",
+     "p": 0.0012
+    },
+    {
+     "main": "Biometrics appointment",
+     "p": 0.0011
+    },
+    {
+     "main": "Naturalization ceremony",
+     "p": 0.00094
+    },
+    {
+     "main": "Filing fee",
+     "p": 0.00082
+    },
+    {
+     "main": "Renounce foreign allegiance",
+     "p": 0.00071
+    },
+    {
+     "main": "Military service path",
+     "p": 0.00062
+    },
+    {
+     "main": "Selective Service registration",
+     "p": 0.00054
+    },
+    {
+     "main": "USCIS",
+     "p": 0.00047
+    },
+    {
+     "main": "Three months in a state or district",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Born in the U.S.",
+    "Own property",
+    "Speak Spanish"
+   ]
+  },
+  {
+   "id": "us-government:duty-or-responsibility-of-us-citizens",
+   "prompt": "Name a duty or responsibility of U.S. citizens.",
+   "topic": "Citizenship",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Vote",
+     "p": 0.16
+    },
+    {
+     "main": "Pay taxes",
+     "p": 0.13
+    },
+    {
+     "main": "Serve on a jury",
+     "p": 0.12
+    },
+    {
+     "main": "Obey laws",
+     "p": 0.1
+    },
+    {
+     "main": "Register for Selective Service",
+     "p": 0.086
+    },
+    {
+     "main": "Stay informed",
+     "p": 0.074
+    },
+    {
+     "main": "Jury duty",
+     "p": 0.038
+    },
+    {
+     "main": "Respect others' rights",
+     "p": 0.033
+    },
+    {
+     "main": "Participate in the community",
+     "p": 0.03
+    },
+    {
+     "main": "Defend the country",
+     "p": 0.027
+    },
+    {
+     "main": "Testify in court",
+     "p": 0.024
+    },
+    {
+     "main": "Volunteer",
+     "p": 0.021
+    },
+    {
+     "main": "Attend school",
+     "p": 0.0019
+    },
+    {
+     "main": "Pay income tax",
+     "p": 0.0016
+    },
+    {
+     "main": "Respect diversity",
+     "p": 0.0014
+    },
+    {
+     "main": "Contact representatives",
+     "p": 0.0012
+    },
+    {
+     "main": "Report crimes",
+     "p": 0.0011
+    },
+    {
+     "main": "Run for office",
+     "p": 0.00094
+    },
+    {
+     "main": "Serve in the military",
+     "p": 0.00082
+    },
+    {
+     "main": "Census participation",
+     "p": 0.00071
+    },
+    {
+     "main": "Know the Constitution",
+     "p": 0.00062
+    },
+    {
+     "main": "Pledge loyalty to the U.S.",
+     "p": 0.00054
+    },
+    {
+     "main": "Be a good neighbor",
+     "p": 0.00047
+    },
+    {
+     "main": "Protect the environment",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Join a political party",
+    "Attend church",
+    "Own a gun"
+   ]
+  },
+  {
+   "id": "us-government:form-of-direct-democracy-used-by-some",
+   "prompt": "Name a form of direct democracy used by some states.",
+   "topic": "State and Local Government",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Initiative",
+     "p": 0.16
+    },
+    {
+     "main": "Referendum",
+     "p": 0.13
+    },
+    {
+     "main": "Recall",
+     "p": 0.12
+    },
+    {
+     "main": "Ballot measure",
+     "p": 0.1
+    },
+    {
+     "main": "Proposition",
+     "p": 0.086
+    },
+    {
+     "main": "Town meeting",
+     "p": 0.074
+    },
+    {
+     "main": "Popular referendum",
+     "p": 0.038
+    },
+    {
+     "main": "Legislative referendum",
+     "p": 0.033
+    },
+    {
+     "main": "Direct initiative",
+     "p": 0.03
+    },
+    {
+     "main": "Indirect initiative",
+     "p": 0.027
+    },
+    {
+     "main": "Petition",
+     "p": 0.024
+    },
+    {
+     "main": "Constitutional amendment by initiative",
+     "p": 0.021
+    },
+    {
+     "main": "Recall election",
+     "p": 0.0019
+    },
+    {
+     "main": "Ballot question",
+     "p": 0.0016
+    },
+    {
+     "main": "Citizen initiative",
+     "p": 0.0014
+    },
+    {
+     "main": "Advisory referendum",
+     "p": 0.0012
+    },
+    {
+     "main": "New England town meeting",
+     "p": 0.0011
+    },
+    {
+     "main": "Signature gathering",
+     "p": 0.00094
+    },
+    {
+     "main": "Proposition 13",
+     "p": 0.00082
+    },
+    {
+     "main": "Gray Davis recall",
+     "p": 0.00071
+    },
+    {
+     "main": "Bond measure",
+     "p": 0.00062
+    },
+    {
+     "main": "Levy vote",
+     "p": 0.00054
+    },
+    {
+     "main": "Plebiscite",
+     "p": 0.00047
+    },
+    {
+     "main": "Progressive Era reforms",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Electoral College",
+    "Filibuster",
+    "Representative democracy"
+   ]
+  },
+  {
+   "id": "us-government:service-usually-provided-by-a-city-or",
+   "prompt": "Name a service usually provided by a city or county government.",
+   "topic": "State and Local Government",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Police",
+     "p": 0.16
+    },
+    {
+     "main": "Fire department",
+     "p": 0.13
+    },
+    {
+     "main": "Trash collection",
+     "p": 0.12
+    },
+    {
+     "main": "Water service",
+     "p": 0.1
+    },
+    {
+     "main": "Public libraries",
+     "p": 0.086
+    },
+    {
+     "main": "Parks",
+     "p": 0.074
+    },
+    {
+     "main": "Road repair",
+     "p": 0.038
+    },
+    {
+     "main": "Zoning",
+     "p": 0.033
+    },
+    {
+     "main": "Public transit",
+     "p": 0.03
+    },
+    {
+     "main": "Sewer service",
+     "p": 0.026
+    },
+    {
+     "main": "Building permits",
+     "p": 0.024
+    },
+    {
+     "main": "Animal control",
+     "p": 0.021
+    },
+    {
+     "main": "Property records",
+     "p": 0.0019
+    },
+    {
+     "main": "Snow removal",
+     "p": 0.0016
+    },
+    {
+     "main": "Recycling",
+     "p": 0.0014
+    },
+    {
+     "main": "Street lights",
+     "p": 0.0012
+    },
+    {
+     "main": "Public health clinics",
+     "p": 0.0011
+    },
+    {
+     "main": "Emergency medical services",
+     "p": 0.00094
+    },
+    {
+     "main": "911 dispatch",
+     "p": 0.00081
+    },
+    {
+     "main": "Business licenses",
+     "p": 0.00071
+    },
+    {
+     "main": "Code enforcement",
+     "p": 0.00062
+    },
+    {
+     "main": "Property tax assessment",
+     "p": 0.00054
+    },
+    {
+     "main": "County jail",
+     "p": 0.00047
+    },
+    {
+     "main": "Elections office",
+     "p": 0.00041
+    },
+    {
+     "main": "Marriage licenses",
+     "p": 0.00035
+    },
+    {
+     "main": "Recreation centers",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Passports",
+    "National defense",
+    "Postal service"
+   ]
+  },
+  {
+   "id": "us-government:power-that-most-governors-have",
+   "prompt": "Name a power that most governors have.",
+   "topic": "State and Local Government",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Veto",
+     "p": 0.16
+    },
+    {
+     "main": "Line-item veto",
+     "p": 0.13
+    },
+    {
+     "main": "Pardon",
+     "p": 0.12
+    },
+    {
+     "main": "Command the National Guard",
+     "p": 0.1
+    },
+    {
+     "main": "Propose a budget",
+     "p": 0.086
+    },
+    {
+     "main": "Appoint officials",
+     "p": 0.074
+    },
+    {
+     "main": "Call special sessions",
+     "p": 0.038
+    },
+    {
+     "main": "Sign bills into law",
+     "p": 0.033
+    },
+    {
+     "main": "Declare emergencies",
+     "p": 0.03
+    },
+    {
+     "main": "Grant clemency",
+     "p": 0.027
+    },
+    {
+     "main": "State of the State address",
+     "p": 0.024
+    },
+    {
+     "main": "Fill vacancies",
+     "p": 0.021
+    },
+    {
+     "main": "Commute sentences",
+     "p": 0.0019
+    },
+    {
+     "main": "Appoint judges",
+     "p": 0.0016
+    },
+    {
+     "main": "Extradition requests",
+     "p": 0.0014
+    },
+    {
+     "main": "Executive orders",
+     "p": 0.0012
+    },
+    {
+     "main": "Reorganize agencies",
+     "p": 0.0011
+    },
+    {
+     "main": "Appoint U.S. Senate replacements",
+     "p": 0.00094
+    },
+    {
+     "main": "Chief of state party",
+     "p": 0.00082
+    },
+    {
+     "main": "Lead disaster response",
+     "p": 0.00071
+    },
+    {
+     "main": "Negotiate with tribes",
+     "p": 0.00062
+    },
+    {
+     "main": "Grant reprieves",
+     "p": 0.00054
+    },
+    {
+     "main": "Mobilize state police",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Declare war",
+    "Coin money",
+    "Make treaties"
+   ]
+  },
+  {
+   "id": "us-government:political-science-concept-about-collective-choices",
+   "prompt": "Name a political science concept about collective choices.",
+   "topic": "Foundations",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Free rider problem",
+     "p": 0.16
+    },
+    {
+     "main": "Collective action problem",
+     "p": 0.13
+    },
+    {
+     "main": "Tragedy of the commons",
+     "p": 0.12
+    },
+    {
+     "main": "Social contract",
+     "p": 0.1
+    },
+    {
+     "main": "Public good",
+     "p": 0.086
+    },
+    {
+     "main": "Prisoner's dilemma",
+     "p": 0.074
+    },
+    {
+     "main": "Rational choice theory",
+     "p": 0.038
+    },
+    {
+     "main": "Externalities",
+     "p": 0.033
+    },
+    {
+     "main": "Majority rule",
+     "p": 0.03
+    },
+    {
+     "main": "Minority rights",
+     "p": 0.026
+    },
+    {
+     "main": "Tyranny of the majority",
+     "p": 0.024
+    },
+    {
+     "main": "Faction",
+     "p": 0.021
+    },
+    {
+     "main": "Median voter theorem",
+     "p": 0.0019
+    },
+    {
+     "main": "Arrow's impossibility theorem",
+     "p": 0.0016
+    },
+    {
+     "main": "Paradox of voting",
+     "p": 0.0014
+    },
+    {
+     "main": "Rent seeking",
+     "p": 0.0012
+    },
+    {
+     "main": "Logrolling",
+     "p": 0.0011
+    },
+    {
+     "main": "Principal-agent problem",
+     "p": 0.00094
+    },
+    {
+     "main": "Selective incentives",
+     "p": 0.00081
+    },
+    {
+     "main": "Mancur Olson",
+     "p": 0.00071
+    },
+    {
+     "main": "Pluralism",
+     "p": 0.00062
+    },
+    {
+     "main": "Hyperpluralism",
+     "p": 0.00054
+    },
+    {
+     "main": "Elite theory",
+     "p": 0.00047
+    },
+    {
+     "main": "Iron law of oligarchy",
+     "p": 0.00041
+    },
+    {
+     "main": "Path dependence",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Supply chain",
+    "Natural selection"
+   ]
+  },
+  {
+   "id": "us-government:core-american-political-value",
+   "prompt": "Name a core American political value.",
+   "topic": "Foundations",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Liberty",
+     "p": 0.16
+    },
+    {
+     "main": "Equality",
+     "p": 0.13
+    },
+    {
+     "main": "Democracy",
+     "p": 0.12
+    },
+    {
+     "main": "Individualism",
+     "p": 0.1
+    },
+    {
+     "main": "Rule of law",
+     "p": 0.086
+    },
+    {
+     "main": "Free enterprise",
+     "p": 0.074
+    },
+    {
+     "main": "Limited government",
+     "p": 0.038
+    },
+    {
+     "main": "Equality of opportunity",
+     "p": 0.033
+    },
+    {
+     "main": "Popular sovereignty",
+     "p": 0.03
+    },
+    {
+     "main": "Freedom of speech",
+     "p": 0.027
+    },
+    {
+     "main": "Justice",
+     "p": 0.024
+    },
+    {
+     "main": "Civic duty",
+     "p": 0.021
+    },
+    {
+     "main": "Self-reliance",
+     "p": 0.0019
+    },
+    {
+     "main": "Property rights",
+     "p": 0.0016
+    },
+    {
+     "main": "Religious freedom",
+     "p": 0.0014
+    },
+    {
+     "main": "Due process",
+     "p": 0.0012
+    },
+    {
+     "main": "Tolerance",
+     "p": 0.0011
+    },
+    {
+     "main": "Pluralism",
+     "p": 0.00094
+    },
+    {
+     "main": "Meritocracy",
+     "p": 0.00082
+    },
+    {
+     "main": "Patriotism",
+     "p": 0.00071
+    },
+    {
+     "main": "Consent of the governed",
+     "p": 0.00062
+    },
+    {
+     "main": "Laissez-faire",
+     "p": 0.00054
+    },
+    {
+     "main": "Natural rights",
+     "p": 0.00047
+    },
+    {
+     "main": "The American Dream",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Divine right of kings",
+    "Absolute monarchy",
+    "Caste system"
+   ]
+  },
+  {
+   "id": "us-government:famous-quote-about-american-government",
+   "prompt": "Name a famous quote about American government.",
+   "topic": "Foundations",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Government of the people, by the people, for the people",
+     "p": 0.16
+    },
+    {
+     "main": "Ask not what your country can do for you",
+     "p": 0.13
+    },
+    {
+     "main": "We the People",
+     "p": 0.12
+    },
+    {
+     "main": "A republic, if you can keep it",
+     "p": 0.1
+    },
+    {
+     "main": "The buck stops here",
+     "p": 0.086
+    },
+    {
+     "main": "If men were angels, no government would be necessary",
+     "p": 0.074
+    },
+    {
+     "main": "Ambition must be made to counteract ambition",
+     "p": 0.038
+    },
+    {
+     "main": "Give me liberty or give me death",
+     "p": 0.033
+    },
+    {
+     "main": "The only thing we have to fear is fear itself",
+     "p": 0.03
+    },
+    {
+     "main": "Four score and seven years ago",
+     "p": 0.027
+    },
+    {
+     "main": "Read my lips: no new taxes",
+     "p": 0.024
+    },
+    {
+     "main": "Government is not the solution to our problem",
+     "p": 0.021
+    },
+    {
+     "main": "It is emphatically the province and duty of the judicial department to say what the law is",
+     "p": 0.0019
+    },
+    {
+     "main": "The power to tax involves the power to destroy",
+     "p": 0.0016
+    },
+    {
+     "main": "The era of big government is over",
+     "p": 0.0014
+    },
+    {
+     "main": "A house divided against itself cannot stand",
+     "p": 0.0012
+    },
+    {
+     "main": "I am not a crook",
+     "p": 0.0011
+    },
+    {
+     "main": "Speak softly and carry a big stick",
+     "p": 0.00094
+    },
+    {
+     "main": "Separate educational facilities are inherently unequal",
+     "p": 0.00082
+    },
+    {
+     "main": "Congress shall make no law",
+     "p": 0.00071
+    },
+    {
+     "main": "Liberty and justice for all",
+     "p": 0.00062
+    },
+    {
+     "main": "All politics is local",
+     "p": 0.00054
+    },
+    {
+     "main": "With malice toward none",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "To be or not to be",
+    "I think, therefore I am",
+    "Veni, vidi, vici"
+   ]
+  },
+  {
+   "id": "us-government:term-about-political-attitudes-or-public-trust",
+   "prompt": "Name a term about political attitudes or public trust.",
+   "topic": "Foundations",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Political efficacy",
+     "p": 0.16
+    },
+    {
+     "main": "Trust in government",
+     "p": 0.13
+    },
+    {
+     "main": "Political apathy",
+     "p": 0.12
+    },
+    {
+     "main": "Polarization",
+     "p": 0.1
+    },
+    {
+     "main": "Partisanship",
+     "p": 0.086
+    },
+    {
+     "main": "Political cynicism",
+     "p": 0.074
+    },
+    {
+     "main": "Internal efficacy",
+     "p": 0.038
+    },
+    {
+     "main": "External efficacy",
+     "p": 0.033
+    },
+    {
+     "main": "Affective polarization",
+     "p": 0.03
+    },
+    {
+     "main": "Party identification",
+     "p": 0.026
+    },
+    {
+     "main": "Independents",
+     "p": 0.024
+    },
+    {
+     "main": "Civic engagement",
+     "p": 0.021
+    },
+    {
+     "main": "Negative partisanship",
+     "p": 0.0019
+    },
+    {
+     "main": "Political tolerance",
+     "p": 0.0016
+    },
+    {
+     "main": "Social capital",
+     "p": 0.0014
+    },
+    {
+     "main": "Bowling Alone",
+     "p": 0.0012
+    },
+    {
+     "main": "Alienation",
+     "p": 0.0011
+    },
+    {
+     "main": "Populism",
+     "p": 0.00094
+    },
+    {
+     "main": "Anti-establishment sentiment",
+     "p": 0.00081
+    },
+    {
+     "main": "Echo chambers",
+     "p": 0.00071
+    },
+    {
+     "main": "Filter bubbles",
+     "p": 0.00062
+    },
+    {
+     "main": "Misinformation",
+     "p": 0.00054
+    },
+    {
+     "main": "Ideological sorting",
+     "p": 0.00047
+    },
+    {
+     "main": "Generational effect",
+     "p": 0.00041
+    },
+    {
+     "main": "Rally effect",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Judicial review",
+    "Writ of habeas corpus",
+    "Filibuster"
+   ]
+  },
+  {
+   "id": "us-government:way-to-remove-a-public-official-from",
+   "prompt": "Name a way to remove a public official from office.",
+   "topic": "Checks and Balances",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Impeachment",
+     "p": 0.16
+    },
+    {
+     "main": "Recall election",
+     "p": 0.13
+    },
+    {
+     "main": "Losing an election",
+     "p": 0.12
+    },
+    {
+     "main": "Resignation",
+     "p": 0.1
+    },
+    {
+     "main": "Twenty-fifth Amendment",
+     "p": 0.086
+    },
+    {
+     "main": "Term limits",
+     "p": 0.074
+    },
+    {
+     "main": "Expulsion from Congress",
+     "p": 0.038
+    },
+    {
+     "main": "Removal by conviction in the Senate",
+     "p": 0.033
+    },
+    {
+     "main": "Death",
+     "p": 0.03
+    },
+    {
+     "main": "Firing by the president",
+     "p": 0.027
+    },
+    {
+     "main": "Disqualification under the Fourteenth Amendment",
+     "p": 0.024
+    },
+    {
+     "main": "Primary defeat",
+     "p": 0.021
+    },
+    {
+     "main": "Censure",
+     "p": 0.0019
+    },
+    {
+     "main": "Address",
+     "p": 0.0016
+    },
+    {
+     "main": "Quo warranto",
+     "p": 0.0014
+    },
+    {
+     "main": "Removal by governor",
+     "p": 0.0012
+    },
+    {
+     "main": "Criminal conviction",
+     "p": 0.0011
+    },
+    {
+     "main": "Incapacity",
+     "p": 0.00094
+    },
+    {
+     "main": "Mandatory retirement for state judges",
+     "p": 0.00082
+    },
+    {
+     "main": "Retention election",
+     "p": 0.00071
+    },
+    {
+     "main": "Section 3 of the Fourteenth Amendment",
+     "p": 0.00062
+    },
+    {
+     "main": "Removal for cause",
+     "p": 0.00054
+    },
+    {
+     "main": "Two-thirds vote to expel",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Filibuster",
+    "Pocket veto",
+    "Writ of certiorari"
+   ]
+  },
+  {
+   "id": "us-government:way-to-control-or-check-the-federal",
+   "prompt": "Name a way to control or check the federal bureaucracy.",
+   "topic": "Checks and Balances",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Congressional oversight",
+     "p": 0.16
+    },
+    {
+     "main": "Hearings",
+     "p": 0.13
+    },
+    {
+     "main": "Power of the purse",
+     "p": 0.12
+    },
+    {
+     "main": "Presidential appointments",
+     "p": 0.1
+    },
+    {
+     "main": "Executive orders",
+     "p": 0.086
+    },
+    {
+     "main": "Judicial review",
+     "p": 0.074
+    },
+    {
+     "main": "Inspectors general",
+     "p": 0.038
+    },
+    {
+     "main": "Freedom of Information Act",
+     "p": 0.033
+    },
+    {
+     "main": "Whistleblower protections",
+     "p": 0.03
+    },
+    {
+     "main": "Sunset laws",
+     "p": 0.026
+    },
+    {
+     "main": "Reorganization",
+     "p": 0.024
+    },
+    {
+     "main": "Firing agency heads",
+     "p": 0.021
+    },
+    {
+     "main": "Pendleton Act",
+     "p": 0.0019
+    },
+    {
+     "main": "Hatch Act",
+     "p": 0.0016
+    },
+    {
+     "main": "Merit system",
+     "p": 0.0014
+    },
+    {
+     "main": "Civil service exams",
+     "p": 0.0012
+    },
+    {
+     "main": "Congressional Review Act",
+     "p": 0.0011
+    },
+    {
+     "main": "Office of Management and Budget review",
+     "p": 0.00094
+    },
+    {
+     "main": "Government Accountability Office audits",
+     "p": 0.00081
+    },
+    {
+     "main": "Administrative Procedure Act",
+     "p": 0.00071
+    },
+    {
+     "main": "Notice and comment",
+     "p": 0.00062
+    },
+    {
+     "main": "Chevron doctrine",
+     "p": 0.00054
+    },
+    {
+     "main": "Loper Bright decision",
+     "p": 0.00047
+    },
+    {
+     "main": "Senior Executive Service",
+     "p": 0.00041
+    },
+    {
+     "main": "Budget cuts",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Electoral College",
+    "Gerrymandering",
+    "Primaries"
+   ]
+  },
+  {
+   "id": "us-government:term-about-war-powers",
+   "prompt": "Name a term about war powers.",
+   "topic": "Checks and Balances",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "War Powers Resolution",
+     "p": 0.16
+    },
+    {
+     "main": "Declaration of war",
+     "p": 0.13
+    },
+    {
+     "main": "Commander in Chief",
+     "p": 0.12
+    },
+    {
+     "main": "Authorization for Use of Military Force",
+     "p": 0.1
+    },
+    {
+     "main": "Gulf of Tonkin Resolution",
+     "p": 0.086
+    },
+    {
+     "main": "60-day limit",
+     "p": 0.074
+    },
+    {
+     "main": "Power of the purse",
+     "p": 0.038
+    },
+    {
+     "main": "48-hour notification",
+     "p": 0.033
+    },
+    {
+     "main": "Undeclared war",
+     "p": 0.03
+    },
+    {
+     "main": "Congressional authorization",
+     "p": 0.026
+    },
+    {
+     "main": "Withdrawal within 90 days",
+     "p": 0.024
+    },
+    {
+     "main": "Article I war powers",
+     "p": 0.021
+    },
+    {
+     "main": "War Powers Act of 1973",
+     "p": 0.0019
+    },
+    {
+     "main": "Veto override of 1973",
+     "p": 0.0016
+    },
+    {
+     "main": "Korean War police action",
+     "p": 0.0014
+    },
+    {
+     "main": "2001 AUMF",
+     "p": 0.0012
+    },
+    {
+     "main": "2002 Iraq AUMF",
+     "p": 0.0011
+    },
+    {
+     "main": "Letters of marque",
+     "p": 0.00094
+    },
+    {
+     "main": "Military Commissions Act",
+     "p": 0.00081
+    },
+    {
+     "main": "Youngstown Sheet & Tube v. Sawyer",
+     "p": 0.00071
+    },
+    {
+     "main": "Prize Cases",
+     "p": 0.00062
+    },
+    {
+     "main": "Inherent powers",
+     "p": 0.00054
+    },
+    {
+     "main": "Drone strikes",
+     "p": 0.00047
+    },
+    {
+     "main": "Kosovo air campaign",
+     "p": 0.00041
+    },
+    {
+     "main": "Libya intervention",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Habeas corpus",
+    "Filibuster",
+    "Line-item veto"
+   ]
+  },
+  {
+   "id": "us-government:famous-congressional-investigation-or-hearing",
+   "prompt": "Name a famous congressional investigation or hearing.",
+   "topic": "Checks and Balances",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Watergate hearings",
+     "p": 0.16
+    },
+    {
+     "main": "Army-McCarthy hearings",
+     "p": 0.13
+    },
+    {
+     "main": "Iran-Contra hearings",
+     "p": 0.12
+    },
+    {
+     "main": "January 6 committee",
+     "p": 0.1
+    },
+    {
+     "main": "Clarence Thomas hearings",
+     "p": 0.086
+    },
+    {
+     "main": "Teapot Dome investigation",
+     "p": 0.074
+    },
+    {
+     "main": "Kefauver Committee",
+     "p": 0.038
+    },
+    {
+     "main": "Church Committee",
+     "p": 0.033
+    },
+    {
+     "main": "Pecora Commission",
+     "p": 0.03
+    },
+    {
+     "main": "Benghazi committee",
+     "p": 0.026
+    },
+    {
+     "main": "Senate Watergate Committee",
+     "p": 0.024
+    },
+    {
+     "main": "HUAC hearings",
+     "p": 0.021
+    },
+    {
+     "main": "Kavanaugh hearings",
+     "p": 0.0019
+    },
+    {
+     "main": "Big Tobacco hearings",
+     "p": 0.0016
+    },
+    {
+     "main": "Pike Committee",
+     "p": 0.0014
+    },
+    {
+     "main": "Nye Committee",
+     "p": 0.0012
+    },
+    {
+     "main": "Fulbright hearings on Vietnam",
+     "p": 0.0011
+    },
+    {
+     "main": "Tech CEO hearings",
+     "p": 0.00094
+    },
+    {
+     "main": "Mueller testimony",
+     "p": 0.00081
+    },
+    {
+     "main": "Baseball steroids hearings",
+     "p": 0.00071
+    },
+    {
+     "main": "Truman Committee",
+     "p": 0.00062
+    },
+    {
+     "main": "Anita Hill testimony",
+     "p": 0.00054
+    },
+    {
+     "main": "Enron hearings",
+     "p": 0.00047
+    },
+    {
+     "main": "Whitewater hearings",
+     "p": 0.00041
+    },
+    {
+     "main": "Joint Committee on the Conduct of the War",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Nuremberg trials",
+    "Salem witch trials",
+    "Scopes trial"
+   ]
+  },
+  {
+   "id": "us-government:famous-filibuster-or-marathon-speech-in-congress",
+   "prompt": "Name a famous filibuster or marathon speech in Congress.",
+   "topic": "Checks and Balances",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Strom Thurmond's filibuster",
+     "p": 0.16
+    },
+    {
+     "main": "Civil Rights Act of 1964 filibuster",
+     "p": 0.13
+    },
+    {
+     "main": "Ted Cruz's Green Eggs and Ham speech",
+     "p": 0.12
+    },
+    {
+     "main": "Rand Paul's drone filibuster",
+     "p": 0.1
+    },
+    {
+     "main": "Cory Booker's 25-hour speech",
+     "p": 0.086
+    },
+    {
+     "main": "Mr. Smith Goes to Washington",
+     "p": 0.074
+    },
+    {
+     "main": "Huey Long",
+     "p": 0.038
+    },
+    {
+     "main": "Wayne Morse",
+     "p": 0.033
+    },
+    {
+     "main": "Robert La Follette",
+     "p": 0.03
+    },
+    {
+     "main": "Bernie Sanders in 2010",
+     "p": 0.027
+    },
+    {
+     "main": "Southern Manifesto bloc",
+     "p": 0.024
+    },
+    {
+     "main": "Kevin McCarthy's magic minute",
+     "p": 0.021
+    },
+    {
+     "main": "Hakeem Jeffries's magic minute",
+     "p": 0.0019
+    },
+    {
+     "main": "Robert Byrd",
+     "p": 0.0016
+    },
+    {
+     "main": "Alfonse D'Amato",
+     "p": 0.0014
+    },
+    {
+     "main": "Chris Murphy gun control filibuster",
+     "p": 0.0012
+    },
+    {
+     "main": "Jeff Merkley",
+     "p": 0.0011
+    },
+    {
+     "main": "Wendy Davis",
+     "p": 0.00094
+    },
+    {
+     "main": "Talking filibuster",
+     "p": 0.00082
+    },
+    {
+     "main": "Reading the phone book",
+     "p": 0.00071
+    },
+    {
+     "main": "Anti-lynching bill filibusters",
+     "p": 0.00062
+    },
+    {
+     "main": "Richard Russell",
+     "p": 0.00054
+    },
+    {
+     "main": "Rule XXII",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Gettysburg Address",
+    "I Have a Dream",
+    "Farewell Address"
+   ]
+  },
+  {
+   "id": "us-government:congressional-caucus",
+   "prompt": "Name a congressional caucus.",
+   "topic": "Checks and Balances",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Congressional Black Caucus",
+     "p": 0.16
+    },
+    {
+     "main": "Freedom Caucus",
+     "p": 0.13
+    },
+    {
+     "main": "Progressive Caucus",
+     "p": 0.12
+    },
+    {
+     "main": "Blue Dog Coalition",
+     "p": 0.1
+    },
+    {
+     "main": "Problem Solvers Caucus",
+     "p": 0.086
+    },
+    {
+     "main": "Congressional Hispanic Caucus",
+     "p": 0.074
+    },
+    {
+     "main": "House Republican Conference",
+     "p": 0.038
+    },
+    {
+     "main": "House Democratic Caucus",
+     "p": 0.033
+    },
+    {
+     "main": "Republican Study Committee",
+     "p": 0.03
+    },
+    {
+     "main": "New Democrat Coalition",
+     "p": 0.027
+    },
+    {
+     "main": "Congressional Asian Pacific American Caucus",
+     "p": 0.024
+    },
+    {
+     "main": "Women's Caucus",
+     "p": 0.021
+    },
+    {
+     "main": "Tea Party Caucus",
+     "p": 0.0019
+    },
+    {
+     "main": "Main Street Caucus",
+     "p": 0.0016
+    },
+    {
+     "main": "Congressional Hispanic Conference",
+     "p": 0.0014
+    },
+    {
+     "main": "LGBTQ+ Equality Caucus",
+     "p": 0.0012
+    },
+    {
+     "main": "Congressional Native American Caucus",
+     "p": 0.0011
+    },
+    {
+     "main": "Bipartisan Climate Solutions Caucus",
+     "p": 0.00094
+    },
+    {
+     "main": "Second Amendment Caucus",
+     "p": 0.00082
+    },
+    {
+     "main": "Congressional Sportsmen's Caucus",
+     "p": 0.00071
+    },
+    {
+     "main": "Steel Caucus",
+     "p": 0.00062
+    },
+    {
+     "main": "Senate Democratic Caucus",
+     "p": 0.00054
+    },
+    {
+     "main": "Senate Republican Conference",
+     "p": 0.00047
+    },
+    {
+     "main": "Squad",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Iowa caucus",
+    "Electoral College",
+    "Supreme Court"
+   ]
+  },
+  {
+   "id": "us-government:federal-law-enforcement-agency",
+   "prompt": "Name a federal law enforcement agency.",
+   "topic": "Bureaucracy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "FBI",
+     "p": 0.16
+    },
+    {
+     "main": "Secret Service",
+     "p": 0.13
+    },
+    {
+     "main": "DEA",
+     "p": 0.12
+    },
+    {
+     "main": "ATF",
+     "p": 0.1
+    },
+    {
+     "main": "U.S. Marshals",
+     "p": 0.086
+    },
+    {
+     "main": "ICE",
+     "p": 0.074
+    },
+    {
+     "main": "Customs and Border Protection",
+     "p": 0.038
+    },
+    {
+     "main": "Border Patrol",
+     "p": 0.033
+    },
+    {
+     "main": "Capitol Police",
+     "p": 0.03
+    },
+    {
+     "main": "IRS Criminal Investigation",
+     "p": 0.027
+    },
+    {
+     "main": "Postal Inspection Service",
+     "p": 0.024
+    },
+    {
+     "main": "Coast Guard",
+     "p": 0.021
+    },
+    {
+     "main": "NCIS",
+     "p": 0.0019
+    },
+    {
+     "main": "Diplomatic Security Service",
+     "p": 0.0016
+    },
+    {
+     "main": "Federal Protective Service",
+     "p": 0.0014
+    },
+    {
+     "main": "U.S. Park Police",
+     "p": 0.0012
+    },
+    {
+     "main": "TSA Federal Air Marshals",
+     "p": 0.0011
+    },
+    {
+     "main": "Fish and Wildlife Service law enforcement",
+     "p": 0.00094
+    },
+    {
+     "main": "Bureau of Prisons",
+     "p": 0.00082
+    },
+    {
+     "main": "Homeland Security Investigations",
+     "p": 0.00071
+    },
+    {
+     "main": "Army CID",
+     "p": 0.00062
+    },
+    {
+     "main": "Air Force OSI",
+     "p": 0.00054
+    },
+    {
+     "main": "Pentagon Force Protection Agency",
+     "p": 0.00047
+    },
+    {
+     "main": "Inspectors general",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Interpol",
+    "Scotland Yard",
+    "Royal Canadian Mounted Police"
+   ]
+  },
+  {
+   "id": "us-government:branch-of-the-us-military-or-a",
+   "prompt": "Name a branch of the U.S. military or a part of its command.",
+   "topic": "Bureaucracy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Army",
+     "p": 0.16
+    },
+    {
+     "main": "Navy",
+     "p": 0.13
+    },
+    {
+     "main": "Air Force",
+     "p": 0.12
+    },
+    {
+     "main": "Marine Corps",
+     "p": 0.1
+    },
+    {
+     "main": "Coast Guard",
+     "p": 0.086
+    },
+    {
+     "main": "Space Force",
+     "p": 0.074
+    },
+    {
+     "main": "National Guard",
+     "p": 0.038
+    },
+    {
+     "main": "Joint Chiefs of Staff",
+     "p": 0.033
+    },
+    {
+     "main": "Pentagon",
+     "p": 0.03
+    },
+    {
+     "main": "Department of Defense",
+     "p": 0.026
+    },
+    {
+     "main": "Reserves",
+     "p": 0.024
+    },
+    {
+     "main": "Secretary of Defense",
+     "p": 0.021
+    },
+    {
+     "main": "Army National Guard",
+     "p": 0.0019
+    },
+    {
+     "main": "Air National Guard",
+     "p": 0.0016
+    },
+    {
+     "main": "Special Operations Command",
+     "p": 0.0014
+    },
+    {
+     "main": "Combatant commands",
+     "p": 0.0012
+    },
+    {
+     "main": "Central Command",
+     "p": 0.0011
+    },
+    {
+     "main": "Indo-Pacific Command",
+     "p": 0.00094
+    },
+    {
+     "main": "Cyber Command",
+     "p": 0.00081
+    },
+    {
+     "main": "Navy SEALs",
+     "p": 0.00071
+    },
+    {
+     "main": "Green Berets",
+     "p": 0.00062
+    },
+    {
+     "main": "Army Rangers",
+     "p": 0.00054
+    },
+    {
+     "main": "Delta Force",
+     "p": 0.00047
+    },
+    {
+     "main": "Chairman of the Joint Chiefs",
+     "p": 0.00041
+    },
+    {
+     "main": "Department of the Navy",
+     "p": 0.00035
+    },
+    {
+     "main": "Department of the Army",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Royal Navy",
+    "Red Army",
+    "French Foreign Legion"
+   ]
+  },
+  {
+   "id": "us-government:feature-of-bureaucracy-as-max-weber-described",
+   "prompt": "Name a feature of bureaucracy as Max Weber described it.",
+   "topic": "Bureaucracy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Hierarchy",
+     "p": 0.16
+    },
+    {
+     "main": "Specialization",
+     "p": 0.13
+    },
+    {
+     "main": "Formal rules",
+     "p": 0.12
+    },
+    {
+     "main": "Merit-based hiring",
+     "p": 0.1
+    },
+    {
+     "main": "Impersonality",
+     "p": 0.086
+    },
+    {
+     "main": "Division of labor",
+     "p": 0.074
+    },
+    {
+     "main": "Chain of command",
+     "p": 0.038
+    },
+    {
+     "main": "Written records",
+     "p": 0.033
+    },
+    {
+     "main": "Standard operating procedures",
+     "p": 0.03
+    },
+    {
+     "main": "Expertise",
+     "p": 0.027
+    },
+    {
+     "main": "Career service",
+     "p": 0.024
+    },
+    {
+     "main": "Red tape",
+     "p": 0.021
+    },
+    {
+     "main": "Rational-legal authority",
+     "p": 0.0019
+    },
+    {
+     "main": "Clear jurisdiction",
+     "p": 0.0016
+    },
+    {
+     "main": "Fixed salaries",
+     "p": 0.0014
+    },
+    {
+     "main": "Promotion by seniority",
+     "p": 0.0012
+    },
+    {
+     "main": "Neutral competence",
+     "p": 0.0011
+    },
+    {
+     "main": "Iron cage",
+     "p": 0.00094
+    },
+    {
+     "main": "Efficiency",
+     "p": 0.00082
+    },
+    {
+     "main": "Accountability",
+     "p": 0.00071
+    },
+    {
+     "main": "Paperwork",
+     "p": 0.00062
+    },
+    {
+     "main": "Routinization",
+     "p": 0.00054
+    },
+    {
+     "main": "Job security",
+     "p": 0.00047
+    },
+    {
+     "main": "Technical training",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Charisma",
+    "Divine right",
+    "Patronage"
+   ]
+  },
+  {
+   "id": "us-government:amendment-that-changed-how-the-government-is",
+   "prompt": "Name an amendment that changed how the government is structured or chosen.",
+   "topic": "Constitution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Seventeenth Amendment",
+     "p": 0.16
+    },
+    {
+     "main": "Twenty-second Amendment",
+     "p": 0.13
+    },
+    {
+     "main": "Twenty-fifth Amendment",
+     "p": 0.12
+    },
+    {
+     "main": "Twelfth Amendment",
+     "p": 0.1
+    },
+    {
+     "main": "Twentieth Amendment",
+     "p": 0.086
+    },
+    {
+     "main": "Twenty-seventh Amendment",
+     "p": 0.074
+    },
+    {
+     "main": "Direct election of senators",
+     "p": 0.038
+    },
+    {
+     "main": "Presidential term limits",
+     "p": 0.033
+    },
+    {
+     "main": "Presidential succession and disability",
+     "p": 0.03
+    },
+    {
+     "main": "Separate electoral votes for president and vice president",
+     "p": 0.027
+    },
+    {
+     "main": "Lame Duck Amendment",
+     "p": 0.024
+    },
+    {
+     "main": "Congressional pay changes",
+     "p": 0.021
+    },
+    {
+     "main": "Eleventh Amendment",
+     "p": 0.0019
+    },
+    {
+     "main": "Sixteenth Amendment",
+     "p": 0.0016
+    },
+    {
+     "main": "Twenty-third Amendment",
+     "p": 0.0014
+    },
+    {
+     "main": "Electoral votes for D.C.",
+     "p": 0.0012
+    },
+    {
+     "main": "Income tax",
+     "p": 0.0011
+    },
+    {
+     "main": "Suits against states",
+     "p": 0.00094
+    },
+    {
+     "main": "January 20 inauguration",
+     "p": 0.00082
+    },
+    {
+     "main": "Vice presidential vacancy",
+     "p": 0.00071
+    },
+    {
+     "main": "Acting president",
+     "p": 0.00062
+    },
+    {
+     "main": "Eighteenth Amendment",
+     "p": 0.00054
+    },
+    {
+     "main": "Twenty-first Amendment",
+     "p": 0.00047
+    },
+    {
+     "main": "Fourteenth Amendment apportionment",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "First Amendment",
+    "Fourth Amendment",
+    "Second Amendment"
+   ]
+  },
+  {
+   "id": "us-government:cause-or-effect-of-divided-government",
+   "prompt": "Name a cause or effect of divided government.",
+   "topic": "Constitution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Gridlock",
+     "p": 0.16
+    },
+    {
+     "main": "Government shutdown",
+     "p": 0.13
+    },
+    {
+     "main": "Vetoes",
+     "p": 0.12
+    },
+    {
+     "main": "Midterm elections",
+     "p": 0.1
+    },
+    {
+     "main": "Ticket splitting",
+     "p": 0.086
+    },
+    {
+     "main": "Compromise",
+     "p": 0.074
+    },
+    {
+     "main": "Filibuster",
+     "p": 0.038
+    },
+    {
+     "main": "Blocked nominees",
+     "p": 0.033
+    },
+    {
+     "main": "Fewer laws passed",
+     "p": 0.03
+    },
+    {
+     "main": "Executive orders",
+     "p": 0.027
+    },
+    {
+     "main": "Debt ceiling standoffs",
+     "p": 0.024
+    },
+    {
+     "main": "Oversight investigations",
+     "p": 0.021
+    },
+    {
+     "main": "Polarization",
+     "p": 0.0019
+    },
+    {
+     "main": "Lame duck president",
+     "p": 0.0016
+    },
+    {
+     "main": "Coattail effect fading",
+     "p": 0.0014
+    },
+    {
+     "main": "Sequester",
+     "p": 0.0012
+    },
+    {
+     "main": "Continuing resolutions",
+     "p": 0.0011
+    },
+    {
+     "main": "Bipartisan deals",
+     "p": 0.00094
+    },
+    {
+     "main": "Impeachment inquiries",
+     "p": 0.00082
+    },
+    {
+     "main": "Partisan hearings",
+     "p": 0.00071
+    },
+    {
+     "main": "Senate holds",
+     "p": 0.00062
+    },
+    {
+     "main": "Divided Congress",
+     "p": 0.00054
+    },
+    {
+     "main": "Balancing theory",
+     "p": 0.00047
+    },
+    {
+     "main": "Unified government contrast",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Judicial review",
+    "Electoral College",
+    "Naturalization"
+   ]
+  },
+  {
+   "id": "us-government:us-territory-or-a-term-about-territories",
+   "prompt": "Name a U.S. territory or a term about territories and D.C.",
+   "topic": "Constitution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Puerto Rico",
+     "p": 0.16
+    },
+    {
+     "main": "Guam",
+     "p": 0.13
+    },
+    {
+     "main": "U.S. Virgin Islands",
+     "p": 0.12
+    },
+    {
+     "main": "American Samoa",
+     "p": 0.1
+    },
+    {
+     "main": "Northern Mariana Islands",
+     "p": 0.086
+    },
+    {
+     "main": "District of Columbia",
+     "p": 0.074
+    },
+    {
+     "main": "Non-voting delegate",
+     "p": 0.038
+    },
+    {
+     "main": "Commonwealth",
+     "p": 0.033
+    },
+    {
+     "main": "Unincorporated territory",
+     "p": 0.03
+    },
+    {
+     "main": "Statehood referendum",
+     "p": 0.027
+    },
+    {
+     "main": "Twenty-third Amendment",
+     "p": 0.024
+    },
+    {
+     "main": "Resident commissioner",
+     "p": 0.021
+    },
+    {
+     "main": "Insular Cases",
+     "p": 0.0019
+    },
+    {
+     "main": "D.C. statehood",
+     "p": 0.0016
+    },
+    {
+     "main": "Taxation without representation",
+     "p": 0.0014
+    },
+    {
+     "main": "Home Rule Act",
+     "p": 0.0012
+    },
+    {
+     "main": "Organic act",
+     "p": 0.0011
+    },
+    {
+     "main": "Jones Act",
+     "p": 0.00094
+    },
+    {
+     "main": "Downes v. Bidwell",
+     "p": 0.00082
+    },
+    {
+     "main": "Wake Island",
+     "p": 0.00071
+    },
+    {
+     "main": "Midway Atoll",
+     "p": 0.00062
+    },
+    {
+     "main": "Palmyra Atoll",
+     "p": 0.00054
+    },
+    {
+     "main": "Compact of Free Association",
+     "p": 0.00047
+    },
+    {
+     "main": "Washington, Douglass Commonwealth",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Greenland",
+    "Cuba",
+    "Alberta"
+   ]
+  },
+  {
+   "id": "us-government:american-political-family-dynasty",
+   "prompt": "Name an American political family dynasty.",
+   "topic": "Constitution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Kennedy",
+     "p": 0.16
+    },
+    {
+     "main": "Bush",
+     "p": 0.13
+    },
+    {
+     "main": "Adams",
+     "p": 0.12
+    },
+    {
+     "main": "Roosevelt",
+     "p": 0.1
+    },
+    {
+     "main": "Clinton",
+     "p": 0.086
+    },
+    {
+     "main": "Taft",
+     "p": 0.074
+    },
+    {
+     "main": "Harrison",
+     "p": 0.038
+    },
+    {
+     "main": "Cuomo",
+     "p": 0.033
+    },
+    {
+     "main": "Daley",
+     "p": 0.03
+    },
+    {
+     "main": "Long",
+     "p": 0.026
+    },
+    {
+     "main": "Udall",
+     "p": 0.024
+    },
+    {
+     "main": "Gore",
+     "p": 0.021
+    },
+    {
+     "main": "Byrd",
+     "p": 0.0019
+    },
+    {
+     "main": "Romney",
+     "p": 0.0016
+    },
+    {
+     "main": "Paul",
+     "p": 0.0014
+    },
+    {
+     "main": "Breckinridge",
+     "p": 0.0012
+    },
+    {
+     "main": "Lodge",
+     "p": 0.0011
+    },
+    {
+     "main": "Frelinghuysen",
+     "p": 0.00094
+    },
+    {
+     "main": "Rockefeller",
+     "p": 0.00081
+    },
+    {
+     "main": "Brown of California",
+     "p": 0.00071
+    },
+    {
+     "main": "Cheney",
+     "p": 0.00062
+    },
+    {
+     "main": "Pelosi-D'Alesandro",
+     "p": 0.00054
+    },
+    {
+     "main": "Murkowski",
+     "p": 0.00047
+    },
+    {
+     "main": "Bayh",
+     "p": 0.00041
+    },
+    {
+     "main": "Dingell",
+     "p": 0.00035
+    },
+    {
+     "main": "Landrieu",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Windsor",
+    "Tudor",
+    "Romanov"
+   ]
+  },
+  {
+   "id": "us-government:economic-theory-that-shapes-government-policy",
+   "prompt": "Name an economic theory that shapes government policy.",
+   "topic": "Constitution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Keynesian economics",
+     "p": 0.16
+    },
+    {
+     "main": "Supply-side economics",
+     "p": 0.13
+    },
+    {
+     "main": "Laissez-faire",
+     "p": 0.12
+    },
+    {
+     "main": "Monetarism",
+     "p": 0.1
+    },
+    {
+     "main": "Socialism",
+     "p": 0.086
+    },
+    {
+     "main": "Capitalism",
+     "p": 0.074
+    },
+    {
+     "main": "Trickle-down economics",
+     "p": 0.038
+    },
+    {
+     "main": "Free market",
+     "p": 0.033
+    },
+    {
+     "main": "Mixed economy",
+     "p": 0.03
+    },
+    {
+     "main": "Austrian school",
+     "p": 0.026
+    },
+    {
+     "main": "Modern monetary theory",
+     "p": 0.024
+    },
+    {
+     "main": "Mercantilism",
+     "p": 0.021
+    },
+    {
+     "main": "Protectionism",
+     "p": 0.0019
+    },
+    {
+     "main": "Free trade",
+     "p": 0.0016
+    },
+    {
+     "main": "Neoliberalism",
+     "p": 0.0014
+    },
+    {
+     "main": "Chicago school",
+     "p": 0.0012
+    },
+    {
+     "main": "Behavioral economics",
+     "p": 0.0011
+    },
+    {
+     "main": "Marxism",
+     "p": 0.00094
+    },
+    {
+     "main": "Fiscal conservatism",
+     "p": 0.00081
+    },
+    {
+     "main": "Deficit spending",
+     "p": 0.00071
+    },
+    {
+     "main": "Austerity",
+     "p": 0.00062
+    },
+    {
+     "main": "Industrial policy",
+     "p": 0.00054
+    },
+    {
+     "main": "Rational expectations",
+     "p": 0.00047
+    },
+    {
+     "main": "Laffer curve",
+     "p": 0.00041
+    },
+    {
+     "main": "Welfare state",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Theory of relativity",
+    "Natural selection",
+    "Plate tectonics"
+   ]
+  },
+  {
+   "id": "us-government:government-document-a-us-citizen-might-need",
+   "prompt": "Name a government document a U.S. citizen might need.",
+   "topic": "Constitution",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Passport",
+     "p": 0.16
+    },
+    {
+     "main": "Social Security card",
+     "p": 0.13
+    },
+    {
+     "main": "Birth certificate",
+     "p": 0.12
+    },
+    {
+     "main": "Driver's license",
+     "p": 0.1
+    },
+    {
+     "main": "Voter registration card",
+     "p": 0.086
+    },
+    {
+     "main": "State ID",
+     "p": 0.074
+    },
+    {
+     "main": "Real ID",
+     "p": 0.038
+    },
+    {
+     "main": "Tax return",
+     "p": 0.033
+    },
+    {
+     "main": "Certificate of naturalization",
+     "p": 0.03
+    },
+    {
+     "main": "Marriage license",
+     "p": 0.027
+    },
+    {
+     "main": "Passport card",
+     "p": 0.024
+    },
+    {
+     "main": "Selective Service registration",
+     "p": 0.021
+    },
+    {
+     "main": "W-2",
+     "p": 0.0019
+    },
+    {
+     "main": "Death certificate",
+     "p": 0.0016
+    },
+    {
+     "main": "Certificate of citizenship",
+     "p": 0.0014
+    },
+    {
+     "main": "Medicare card",
+     "p": 0.0012
+    },
+    {
+     "main": "Military ID",
+     "p": 0.0011
+    },
+    {
+     "main": "Concealed carry permit",
+     "p": 0.00094
+    },
+    {
+     "main": "Vehicle registration",
+     "p": 0.00082
+    },
+    {
+     "main": "Professional license",
+     "p": 0.00071
+    },
+    {
+     "main": "Hunting license",
+     "p": 0.00062
+    },
+    {
+     "main": "Global Entry card",
+     "p": 0.00054
+    },
+    {
+     "main": "Consular report of birth abroad",
+     "p": 0.00047
+    },
+    {
+     "main": "Divorce decree",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Library card",
+    "Gym membership",
+    "Diploma"
+   ]
+  },
+  {
+   "id": "us-government:famous-building-or-place-in-american-government",
+   "prompt": "Name a famous building or place in American government.",
+   "topic": "Federal Government",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "White House",
+     "p": 0.16
+    },
+    {
+     "main": "Capitol",
+     "p": 0.13
+    },
+    {
+     "main": "Supreme Court Building",
+     "p": 0.12
+    },
+    {
+     "main": "Pentagon",
+     "p": 0.1
+    },
+    {
+     "main": "Oval Office",
+     "p": 0.086
+    },
+    {
+     "main": "Camp David",
+     "p": 0.074
+    },
+    {
+     "main": "Capitol Hill",
+     "p": 0.038
+    },
+    {
+     "main": "Lincoln Bedroom",
+     "p": 0.033
+    },
+    {
+     "main": "Rose Garden",
+     "p": 0.03
+    },
+    {
+     "main": "Situation Room",
+     "p": 0.026
+    },
+    {
+     "main": "Blair House",
+     "p": 0.024
+    },
+    {
+     "main": "Eisenhower Executive Office Building",
+     "p": 0.021
+    },
+    {
+     "main": "Foggy Bottom",
+     "p": 0.0019
+    },
+    {
+     "main": "K Street",
+     "p": 0.0016
+    },
+    {
+     "main": "Statuary Hall",
+     "p": 0.0014
+    },
+    {
+     "main": "Senate chamber",
+     "p": 0.0012
+    },
+    {
+     "main": "House chamber",
+     "p": 0.0011
+    },
+    {
+     "main": "Rotunda",
+     "p": 0.00094
+    },
+    {
+     "main": "Lafayette Square",
+     "p": 0.00081
+    },
+    {
+     "main": "West Wing",
+     "p": 0.00071
+    },
+    {
+     "main": "Naval Observatory",
+     "p": 0.00062
+    },
+    {
+     "main": "Library of Congress",
+     "p": 0.00054
+    },
+    {
+     "main": "National Archives",
+     "p": 0.00047
+    },
+    {
+     "main": "Federal Reserve Eccles Building",
+     "p": 0.00041
+    },
+    {
+     "main": "Langley",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Buckingham Palace",
+    "Kremlin",
+    "10 Downing Street"
+   ]
   }
  ],
  "decoys": [
