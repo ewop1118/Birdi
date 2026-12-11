@@ -180,3 +180,4 @@
   .jersey { width: 76px; height: 68px; }
   .jersey span { font-size: 14px; }
 }
+.sc-ms { position: absolute; top: 12px; left: 8px; z-index: 1; padding: 2px 4px; background: #ff6bc4; color: #1a0f1f; font: 7px "Press Start 2P", monospace; }

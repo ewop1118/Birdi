@@ -209,6 +209,7 @@
         ? `Daily: today's ${info.name} prompts are the same for everyone. One game per sport, new ones at midnight Eastern.`
         : `Practice: unlimited games. No repeats until you've seen all ${n} ${info.name} prompts (${seen} seen).`;
     } else $("#modeHint").textContent = mode === "daily" ? "Daily: the same prompts for everyone, new ones every midnight Eastern." : "Practice: unlimited games, no repeats.";
+    const msWin = TEAM ? (B.missions.list().find((m) => m.id.startsWith("win_") && !m.done) || {}).id : null;
     $("#sportCards").innerHTML = IDS.map((id) => {
       const sp = SPORTS[id], L = LOOK[id], r = day[id], locked = mode === "daily" && r, b = bs[id];
       const status = locked
@@ -217,7 +218,7 @@
       const prop = id === "golf" ? `<img class="prop" src="${iconFor("golf")}" alt="">` : id === "basketball" ? '<i class="prop hoop"></i>' : id === "lacrosse" ? '<i class="prop laxgoal"></i>' : "";
       return `<button type="button" class="scard px${locked ? " locked" : ""}${id === sport ? " last" : ""}" data-sport="${id}" style="--sc:${L.col}">
         <span class="sc-art a-${id}" aria-hidden="true"><img class="ball" src="${ballURL(id)}" alt="">${prop}</span>
-        <b>${sp.name}</b><span class="sc-tag">${esc(L.tag)}</span>
+        ${msWin === `win_${id}` ? '<span class="sc-ms" title="Today\'s mission: win a game in this sport">🎯 MISSION</span>' : ""}<b>${sp.name}</b><span class="sc-tag">${esc(L.tag)}</span>
         <span class="sc-sub">${ready || info ? `Questions: ${esc(setName())}` : "Any subject"}${b ? ` · Best ${esc(b.score)} ${esc(b.unit)}` : ""}</span>
         ${status}</button>`;
     }).join("");
