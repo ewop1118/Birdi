@@ -27,6 +27,17 @@ window.B = window.B || {};
     { id: "scholar", name: "Scholar Athlete", desc: "Give a valid answer in every school category.", tier: "silver", test: (s) => B.data.categories().length > 0 && B.data.categories().every((c) => s.areas[c.name] && s.areas[c.name].valid > 0) },
     { id: "trivia", name: "Trivia Night", desc: "Give 25 valid General Knowledge answers.", tier: "bronze", test: (s) => (s.areas["General Knowledge"]?.valid || 0) >= 25 },
     { id: "games25", name: "Season Ticket", desc: "Play 25 games.", tier: "gold", test: (s) => s.games >= 25 },
+    // sport signatures
+    { id: "swish2", name: "Splash Brother", desc: "Hit two 3-pointers in one basketball game.", tier: "silver", test: (s, g) => g && g.sport === "basketball" && (g.s.threes || 0) >= 2 },
+    { id: "mercy", name: "Mercy Rule", desc: "End a baseball game early with 10 runs.", tier: "silver", test: (s, g) => g && g.sport === "baseball" && g.s.done === "mercy" },
+    { id: "lax3", name: "Top Shelf", desc: "Score 3 goals in one lacrosse game.", tier: "silver", test: (s, g) => g && g.sport === "lacrosse" && g.s.goals >= 3 },
+    { id: "eagle", name: "Eagle Eye", desc: "Make eagle or better in golf.", tier: "gold", test: (s, g) => g && g.sport === "golf" && g.s.done === "holed" && g.s.strokes < 4 },
+    // career, missions and rivals (checked again after XP is added, so the level counts this game)
+    { id: "lv5", name: "Pro Prospect", desc: "Reach career level 5.", tier: "bronze", test: (s, g, c) => (c.lv || 1) >= 5 },
+    { id: "lv10", name: "All-Conference", desc: "Reach career level 10.", tier: "silver", test: (s, g, c) => (c.lv || 1) >= 10 },
+    { id: "lv20", name: "MVP Season", desc: "Reach career level 20.", tier: "gold", test: (s, g, c) => (c.lv || 1) >= 20 },
+    { id: "missions3", name: "Mission Accomplished", desc: "Finish all three daily missions in one day.", tier: "silver", test: (s, g, c) => (c.missionsToday || 0) >= 3 },
+    { id: "rival", name: "Rivalry Week", desc: "Beat a friend's challenge score.", tier: "silver", test: (s, g) => !!(g && g.vsWon) },
   ];
 
   const blank = () => ({ games: 0, wins: 0, tds: 0, plays: 0, ans: { broad: 0, medium: 0, niche: 0, legend: 0, inc: 0 }, subj: {}, areas: {}, sports: {} });
@@ -70,7 +81,9 @@ window.B = window.B || {};
     // Most sport dailies finished today within one subject (keys look like "biology:golf").
     const per = {};
     for (const k of Object.keys(B.db.daily.on(B.time.dateKey()))) { const set = k.includes(":") ? k.split(":")[0] : ""; per[set] = (per[set] || 0) + 1; }
-    const ctx = { ...st, themeId: B.themes.id(), dailyToday: Math.max(0, ...Object.values(per)) };
+    const ctx = { ...st, themeId: B.themes.id(), dailyToday: Math.max(0, ...Object.values(per)),
+      lv: B.career ? B.career.level(B.career.total()).lv : 1,
+      missionsToday: B.missions ? B.missions.list().filter((m) => m.done).length : 0 };
     const fresh = [];
     for (const b of BADGES) {
       if (got[b.id]) continue;

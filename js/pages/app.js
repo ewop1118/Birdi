@@ -707,6 +707,9 @@
     g.prevBest = saveBest(g);
     g.missions = B.missions.check(g, { dailies: Object.keys(db.daily.on(T.dateKey())).length });
     g.xp = B.career.award(g, { best: !!g.prevBest, missions: g.missions });
+    const c = challenge;
+    g.vsWon = !!c && g.mode === "daily" && c.set === g.set && c.sport === g.sport && c.date === g.date && g.result.rank > c.rank;
+    fresh.push(...B.badges.check(g));   // trophies that depend on the level, missions or a rival win
     if (g.result.win) $("#board").classList.add("flash");
     if (nav !== navId) { busy = false; return; }
     await wait(B.stage.reduced ? 300 : 1100);

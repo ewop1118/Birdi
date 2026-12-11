@@ -469,3 +469,17 @@ Version **1.4.0**, cache stamp `?v=20261220`.
 - Checked: all tests pass (including self-match); validate gives no errors; basketball and soccer practice games play to the end in a phone browser.
 
 Version **1.5.0**, cache stamp `?v=20261221` (daily missions, weekly W-L, World History, 30 new General Knowledge questions).
+
+## 9 new trophies
+- **Sport signatures:**
+  - Splash Brother: two 3-pointers in a basketball game;
+  - Mercy Rule: end a baseball game early;
+  - Top Shelf: 3 lacrosse goals;
+  - Eagle Eye: eagle or better in golf.
+- **Career and social:**
+  - Pro Prospect, All-Conference and MVP Season: career LV 5, 10 and 20;
+  - Mission Accomplished: all 3 daily missions in a day;
+  - Rivalry Week: beat a friend's challenge.
+- These are checked again after XP is added, so a level-up game counts right away.
+- **Basketball callouts:** "SLAM DUNK!" and "FROM DOWNTOWN!" banners on dunks and threes. The game-winner still gets "GAME!".
+- Checked: an eagle golf game unlocked Eagle Eye; tests and lint pass; basketball games play to the end with no errors.
