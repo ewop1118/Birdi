@@ -8049,6 +8049,11184 @@
     "Nunca",
     "Mucho"
    ]
+  },
+  {
+   "id": "french-language:french-word-for-a-fruit",
+   "prompt": "Name a French word for a fruit.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Pomme",
+     "p": 0.16
+    },
+    {
+     "main": "Banane",
+     "p": 0.13
+    },
+    {
+     "main": "Orange",
+     "p": 0.12
+    },
+    {
+     "main": "Fraise",
+     "p": 0.1
+    },
+    {
+     "main": "Raisin",
+     "p": 0.086
+    },
+    {
+     "main": "Poire",
+     "p": 0.074
+    },
+    {
+     "main": "Cerise",
+     "p": 0.038
+    },
+    {
+     "main": "Pêche",
+     "p": 0.033
+    },
+    {
+     "main": "Citron",
+     "p": 0.03
+    },
+    {
+     "main": "Ananas",
+     "p": 0.026
+    },
+    {
+     "main": "Pastèque",
+     "p": 0.024
+    },
+    {
+     "main": "Framboise",
+     "p": 0.021
+    },
+    {
+     "main": "Abricot",
+     "p": 0.0019
+    },
+    {
+     "main": "Prune",
+     "p": 0.0016
+    },
+    {
+     "main": "Myrtille",
+     "p": 0.0014
+    },
+    {
+     "main": "Mangue",
+     "p": 0.0012
+    },
+    {
+     "main": "Pamplemousse",
+     "p": 0.0011
+    },
+    {
+     "main": "Melon",
+     "p": 0.00094
+    },
+    {
+     "main": "Figue",
+     "p": 0.00081
+    },
+    {
+     "main": "Mûre",
+     "p": 0.00071
+    },
+    {
+     "main": "Groseille",
+     "p": 0.00062
+    },
+    {
+     "main": "Noix de coco",
+     "p": 0.00054
+    },
+    {
+     "main": "Kiwi",
+     "p": 0.00047
+    },
+    {
+     "main": "Mandarine",
+     "p": 0.00041
+    },
+    {
+     "main": "Grenade",
+     "p": 0.00035
+    },
+    {
+     "main": "Cassis",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Manzana",
+    "Apfel",
+    "Mela"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-vegetable",
+   "prompt": "Name a French word for a vegetable.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Carotte",
+     "p": 0.16
+    },
+    {
+     "main": "Pomme de terre",
+     "p": 0.13
+    },
+    {
+     "main": "Tomate",
+     "p": 0.12
+    },
+    {
+     "main": "Haricot vert",
+     "p": 0.1
+    },
+    {
+     "main": "Salade",
+     "p": 0.086
+    },
+    {
+     "main": "Oignon",
+     "p": 0.074
+    },
+    {
+     "main": "Laitue",
+     "p": 0.038
+    },
+    {
+     "main": "Concombre",
+     "p": 0.033
+    },
+    {
+     "main": "Petits pois",
+     "p": 0.03
+    },
+    {
+     "main": "Chou",
+     "p": 0.026
+    },
+    {
+     "main": "Épinards",
+     "p": 0.024
+    },
+    {
+     "main": "Ail",
+     "p": 0.021
+    },
+    {
+     "main": "Courgette",
+     "p": 0.0019
+    },
+    {
+     "main": "Aubergine",
+     "p": 0.0016
+    },
+    {
+     "main": "Poireau",
+     "p": 0.0014
+    },
+    {
+     "main": "Navet",
+     "p": 0.0012
+    },
+    {
+     "main": "Céleri",
+     "p": 0.0011
+    },
+    {
+     "main": "Brocoli",
+     "p": 0.00094
+    },
+    {
+     "main": "Chou-fleur",
+     "p": 0.00081
+    },
+    {
+     "main": "Poivron",
+     "p": 0.00071
+    },
+    {
+     "main": "Radis",
+     "p": 0.00062
+    },
+    {
+     "main": "Artichaut",
+     "p": 0.00054
+    },
+    {
+     "main": "Champignon",
+     "p": 0.00047
+    },
+    {
+     "main": "Asperge",
+     "p": 0.00041
+    },
+    {
+     "main": "Betterave",
+     "p": 0.00035
+    },
+    {
+     "main": "Citrouille",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Zanahoria",
+    "Kartoffel",
+    "Cipolla"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-drink",
+   "prompt": "Name a French word for a drink.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Eau",
+     "p": 0.16
+    },
+    {
+     "main": "Lait",
+     "p": 0.13
+    },
+    {
+     "main": "Jus d'orange",
+     "p": 0.12
+    },
+    {
+     "main": "Café",
+     "p": 0.1
+    },
+    {
+     "main": "Thé",
+     "p": 0.086
+    },
+    {
+     "main": "Vin",
+     "p": 0.074
+    },
+    {
+     "main": "Chocolat chaud",
+     "p": 0.038
+    },
+    {
+     "main": "Limonade",
+     "p": 0.033
+    },
+    {
+     "main": "Bière",
+     "p": 0.03
+    },
+    {
+     "main": "Soda",
+     "p": 0.026
+    },
+    {
+     "main": "Jus de pomme",
+     "p": 0.024
+    },
+    {
+     "main": "Eau minérale",
+     "p": 0.021
+    },
+    {
+     "main": "Café au lait",
+     "p": 0.0019
+    },
+    {
+     "main": "Café crème",
+     "p": 0.0016
+    },
+    {
+     "main": "Citron pressé",
+     "p": 0.0014
+    },
+    {
+     "main": "Diabolo menthe",
+     "p": 0.0012
+    },
+    {
+     "main": "Sirop",
+     "p": 0.0011
+    },
+    {
+     "main": "Cidre",
+     "p": 0.00094
+    },
+    {
+     "main": "Champagne",
+     "p": 0.00081
+    },
+    {
+     "main": "Tisane",
+     "p": 0.00071
+    },
+    {
+     "main": "Infusion",
+     "p": 0.00062
+    },
+    {
+     "main": "Eau gazeuse",
+     "p": 0.00054
+    },
+    {
+     "main": "Grenadine",
+     "p": 0.00047
+    },
+    {
+     "main": "Pastis",
+     "p": 0.00041
+    },
+    {
+     "main": "Kir",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Agua",
+    "Leche",
+    "Wasser"
+   ]
+  },
+  {
+   "id": "french-language:french-pastry-bread-or-dessert",
+   "prompt": "Name a French pastry, bread, or dessert.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Croissant",
+     "p": 0.16
+    },
+    {
+     "main": "Baguette",
+     "p": 0.13
+    },
+    {
+     "main": "Crêpe",
+     "p": 0.12
+    },
+    {
+     "main": "Éclair",
+     "p": 0.1
+    },
+    {
+     "main": "Macaron",
+     "p": 0.086
+    },
+    {
+     "main": "Pain au chocolat",
+     "p": 0.074
+    },
+    {
+     "main": "Crème brûlée",
+     "p": 0.038
+    },
+    {
+     "main": "Mille-feuille",
+     "p": 0.033
+    },
+    {
+     "main": "Tarte Tatin",
+     "p": 0.03
+    },
+    {
+     "main": "Profiterole",
+     "p": 0.026
+    },
+    {
+     "main": "Madeleine",
+     "p": 0.024
+    },
+    {
+     "main": "Brioche",
+     "p": 0.021
+    },
+    {
+     "main": "Paris-Brest",
+     "p": 0.0019
+    },
+    {
+     "main": "Religieuse",
+     "p": 0.0016
+    },
+    {
+     "main": "Chausson aux pommes",
+     "p": 0.0014
+    },
+    {
+     "main": "Clafoutis",
+     "p": 0.0012
+    },
+    {
+     "main": "Canelé",
+     "p": 0.0011
+    },
+    {
+     "main": "Financier",
+     "p": 0.00094
+    },
+    {
+     "main": "Kouign-amann",
+     "p": 0.00081
+    },
+    {
+     "main": "Opéra cake",
+     "p": 0.00071
+    },
+    {
+     "main": "Mousse au chocolat",
+     "p": 0.00062
+    },
+    {
+     "main": "Soufflé",
+     "p": 0.00054
+    },
+    {
+     "main": "Tarte aux fraises",
+     "p": 0.00047
+    },
+    {
+     "main": "Galette des rois",
+     "p": 0.00041
+    },
+    {
+     "main": "Pain aux raisins",
+     "p": 0.00035
+    },
+    {
+     "main": "Croquembouche",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Churro",
+    "Strudel",
+    "Tiramisu"
+   ]
+  },
+  {
+   "id": "french-language:french-cheese",
+   "prompt": "Name a French cheese.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Brie",
+     "p": 0.16
+    },
+    {
+     "main": "Camembert",
+     "p": 0.13
+    },
+    {
+     "main": "Roquefort",
+     "p": 0.12
+    },
+    {
+     "main": "Comté",
+     "p": 0.1
+    },
+    {
+     "main": "Chèvre",
+     "p": 0.086
+    },
+    {
+     "main": "Gruyère",
+     "p": 0.074
+    },
+    {
+     "main": "Emmental",
+     "p": 0.038
+    },
+    {
+     "main": "Raclette",
+     "p": 0.033
+    },
+    {
+     "main": "Reblochon",
+     "p": 0.03
+    },
+    {
+     "main": "Munster",
+     "p": 0.026
+    },
+    {
+     "main": "Bleu d'Auvergne",
+     "p": 0.024
+    },
+    {
+     "main": "Boursin",
+     "p": 0.021
+    },
+    {
+     "main": "Époisses",
+     "p": 0.0019
+    },
+    {
+     "main": "Saint-Nectaire",
+     "p": 0.0016
+    },
+    {
+     "main": "Pont-l'Évêque",
+     "p": 0.0014
+    },
+    {
+     "main": "Tomme de Savoie",
+     "p": 0.0012
+    },
+    {
+     "main": "Cantal",
+     "p": 0.0011
+    },
+    {
+     "main": "Morbier",
+     "p": 0.00094
+    },
+    {
+     "main": "Beaufort",
+     "p": 0.00081
+    },
+    {
+     "main": "Livarot",
+     "p": 0.00071
+    },
+    {
+     "main": "Mimolette",
+     "p": 0.00062
+    },
+    {
+     "main": "Neufchâtel",
+     "p": 0.00054
+    },
+    {
+     "main": "Valençay",
+     "p": 0.00047
+    },
+    {
+     "main": "Crottin de Chavignol",
+     "p": 0.00041
+    },
+    {
+     "main": "Saint-Marcellin",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Cheddar",
+    "Mozzarella",
+    "Manchego"
+   ]
+  },
+  {
+   "id": "french-language:classic-french-dish",
+   "prompt": "Name a classic French dish.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Coq au vin",
+     "p": 0.16
+    },
+    {
+     "main": "Ratatouille",
+     "p": 0.13
+    },
+    {
+     "main": "Quiche lorraine",
+     "p": 0.12
+    },
+    {
+     "main": "Bouillabaisse",
+     "p": 0.1
+    },
+    {
+     "main": "Bœuf bourguignon",
+     "p": 0.086
+    },
+    {
+     "main": "Escargots",
+     "p": 0.074
+    },
+    {
+     "main": "Croque-monsieur",
+     "p": 0.038
+    },
+    {
+     "main": "Soupe à l'oignon",
+     "p": 0.033
+    },
+    {
+     "main": "Crêpes",
+     "p": 0.03
+    },
+    {
+     "main": "Cassoulet",
+     "p": 0.026
+    },
+    {
+     "main": "Steak frites",
+     "p": 0.024
+    },
+    {
+     "main": "Salade niçoise",
+     "p": 0.021
+    },
+    {
+     "main": "Blanquette de veau",
+     "p": 0.0019
+    },
+    {
+     "main": "Confit de canard",
+     "p": 0.0016
+    },
+    {
+     "main": "Pot-au-feu",
+     "p": 0.0014
+    },
+    {
+     "main": "Tartiflette",
+     "p": 0.0012
+    },
+    {
+     "main": "Gratin dauphinois",
+     "p": 0.0011
+    },
+    {
+     "main": "Choucroute",
+     "p": 0.00094
+    },
+    {
+     "main": "Moules-frites",
+     "p": 0.00081
+    },
+    {
+     "main": "Foie gras",
+     "p": 0.00071
+    },
+    {
+     "main": "Croque-madame",
+     "p": 0.00062
+    },
+    {
+     "main": "Hachis parmentier",
+     "p": 0.00054
+    },
+    {
+     "main": "Raclette",
+     "p": 0.00047
+    },
+    {
+     "main": "Galette bretonne",
+     "p": 0.00041
+    },
+    {
+     "main": "Sole meunière",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Paella",
+    "Spaghetti",
+    "Sushi"
+   ]
+  },
+  {
+   "id": "french-language:french-phrase-used-in-a-restaurant-or",
+   "prompt": "Name a French phrase used in a restaurant or café.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "L'addition, s'il vous plaît",
+     "p": 0.16
+    },
+    {
+     "main": "La carte",
+     "p": 0.13
+    },
+    {
+     "main": "Le menu",
+     "p": 0.12
+    },
+    {
+     "main": "Garçon",
+     "p": 0.1
+    },
+    {
+     "main": "Je voudrais",
+     "p": 0.086
+    },
+    {
+     "main": "Bon appétit",
+     "p": 0.074
+    },
+    {
+     "main": "Serveur",
+     "p": 0.038
+    },
+    {
+     "main": "Pourboire",
+     "p": 0.033
+    },
+    {
+     "main": "Plat du jour",
+     "p": 0.03
+    },
+    {
+     "main": "Entrée",
+     "p": 0.027
+    },
+    {
+     "main": "Plat principal",
+     "p": 0.024
+    },
+    {
+     "main": "Dessert",
+     "p": 0.021
+    },
+    {
+     "main": "Une table pour deux",
+     "p": 0.0019
+    },
+    {
+     "main": "À emporter",
+     "p": 0.0016
+    },
+    {
+     "main": "Sur place",
+     "p": 0.0014
+    },
+    {
+     "main": "Saignant",
+     "p": 0.0012
+    },
+    {
+     "main": "À point",
+     "p": 0.0011
+    },
+    {
+     "main": "Bien cuit",
+     "p": 0.00094
+    },
+    {
+     "main": "Le service est compris",
+     "p": 0.00082
+    },
+    {
+     "main": "Une carafe d'eau",
+     "p": 0.00071
+    },
+    {
+     "main": "Je vais prendre",
+     "p": 0.00062
+    },
+    {
+     "main": "Santé",
+     "p": 0.00054
+    },
+    {
+     "main": "Tchin-tchin",
+     "p": 0.00047
+    },
+    {
+     "main": "Qu'est-ce que vous recommandez?",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "La cuenta",
+    "Die Rechnung",
+    "Il conto"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-something-in-the-kitchen",
+   "prompt": "Name a French word for something in the kitchen.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Fourchette",
+     "p": 0.16
+    },
+    {
+     "main": "Couteau",
+     "p": 0.13
+    },
+    {
+     "main": "Cuillère",
+     "p": 0.12
+    },
+    {
+     "main": "Assiette",
+     "p": 0.1
+    },
+    {
+     "main": "Verre",
+     "p": 0.086
+    },
+    {
+     "main": "Four",
+     "p": 0.074
+    },
+    {
+     "main": "Frigo",
+     "p": 0.038
+    },
+    {
+     "main": "Réfrigérateur",
+     "p": 0.033
+    },
+    {
+     "main": "Casserole",
+     "p": 0.03
+    },
+    {
+     "main": "Poêle",
+     "p": 0.026
+    },
+    {
+     "main": "Tasse",
+     "p": 0.024
+    },
+    {
+     "main": "Bol",
+     "p": 0.021
+    },
+    {
+     "main": "Micro-ondes",
+     "p": 0.0019
+    },
+    {
+     "main": "Évier",
+     "p": 0.0016
+    },
+    {
+     "main": "Lave-vaisselle",
+     "p": 0.0014
+    },
+    {
+     "main": "Grille-pain",
+     "p": 0.0012
+    },
+    {
+     "main": "Cuisinière",
+     "p": 0.0011
+    },
+    {
+     "main": "Congélateur",
+     "p": 0.00094
+    },
+    {
+     "main": "Serviette",
+     "p": 0.00081
+    },
+    {
+     "main": "Nappe",
+     "p": 0.00071
+    },
+    {
+     "main": "Louche",
+     "p": 0.00062
+    },
+    {
+     "main": "Passoire",
+     "p": 0.00054
+    },
+    {
+     "main": "Planche à découper",
+     "p": 0.00047
+    },
+    {
+     "main": "Ouvre-boîte",
+     "p": 0.00041
+    },
+    {
+     "main": "Fouet",
+     "p": 0.00035
+    },
+    {
+     "main": "Bouilloire",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Tenedor",
+    "Gabel",
+    "Cucchiaio"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-an-insect-or-small",
+   "prompt": "Name a French word for an insect or small creature.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Papillon",
+     "p": 0.16
+    },
+    {
+     "main": "Abeille",
+     "p": 0.13
+    },
+    {
+     "main": "Fourmi",
+     "p": 0.12
+    },
+    {
+     "main": "Araignée",
+     "p": 0.1
+    },
+    {
+     "main": "Mouche",
+     "p": 0.086
+    },
+    {
+     "main": "Moustique",
+     "p": 0.074
+    },
+    {
+     "main": "Coccinelle",
+     "p": 0.038
+    },
+    {
+     "main": "Escargot",
+     "p": 0.033
+    },
+    {
+     "main": "Ver",
+     "p": 0.03
+    },
+    {
+     "main": "Sauterelle",
+     "p": 0.026
+    },
+    {
+     "main": "Grillon",
+     "p": 0.024
+    },
+    {
+     "main": "Guêpe",
+     "p": 0.021
+    },
+    {
+     "main": "Libellule",
+     "p": 0.0019
+    },
+    {
+     "main": "Luciole",
+     "p": 0.0016
+    },
+    {
+     "main": "Chenille",
+     "p": 0.0014
+    },
+    {
+     "main": "Cafard",
+     "p": 0.0012
+    },
+    {
+     "main": "Puce",
+     "p": 0.0011
+    },
+    {
+     "main": "Scarabée",
+     "p": 0.00094
+    },
+    {
+     "main": "Cigale",
+     "p": 0.00081
+    },
+    {
+     "main": "Mite",
+     "p": 0.00071
+    },
+    {
+     "main": "Limace",
+     "p": 0.00062
+    },
+    {
+     "main": "Tique",
+     "p": 0.00054
+    },
+    {
+     "main": "Scorpion",
+     "p": 0.00047
+    },
+    {
+     "main": "Mille-pattes",
+     "p": 0.00041
+    },
+    {
+     "main": "Frelon",
+     "p": 0.00035
+    },
+    {
+     "main": "Punaise",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Mariposa",
+    "Schmetterling",
+    "Farfalla"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-sea-animal-or",
+   "prompt": "Name a French word for a sea animal or something at the beach.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Poisson",
+     "p": 0.16
+    },
+    {
+     "main": "Baleine",
+     "p": 0.13
+    },
+    {
+     "main": "Requin",
+     "p": 0.12
+    },
+    {
+     "main": "Dauphin",
+     "p": 0.1
+    },
+    {
+     "main": "Plage",
+     "p": 0.086
+    },
+    {
+     "main": "Sable",
+     "p": 0.074
+    },
+    {
+     "main": "Crabe",
+     "p": 0.038
+    },
+    {
+     "main": "Pieuvre",
+     "p": 0.033
+    },
+    {
+     "main": "Tortue",
+     "p": 0.03
+    },
+    {
+     "main": "Coquillage",
+     "p": 0.026
+    },
+    {
+     "main": "Vague",
+     "p": 0.024
+    },
+    {
+     "main": "Étoile de mer",
+     "p": 0.021
+    },
+    {
+     "main": "Méduse",
+     "p": 0.0019
+    },
+    {
+     "main": "Homard",
+     "p": 0.0016
+    },
+    {
+     "main": "Phoque",
+     "p": 0.0014
+    },
+    {
+     "main": "Hippocampe",
+     "p": 0.0012
+    },
+    {
+     "main": "Mer",
+     "p": 0.0011
+    },
+    {
+     "main": "Serviette de plage",
+     "p": 0.00094
+    },
+    {
+     "main": "Parasol",
+     "p": 0.00081
+    },
+    {
+     "main": "Crème solaire",
+     "p": 0.00071
+    },
+    {
+     "main": "Maillot de bain",
+     "p": 0.00062
+    },
+    {
+     "main": "Mouette",
+     "p": 0.00054
+    },
+    {
+     "main": "Corail",
+     "p": 0.00047
+    },
+    {
+     "main": "Calmar",
+     "p": 0.00041
+    },
+    {
+     "main": "Crevette",
+     "p": 0.00035
+    },
+    {
+     "main": "Huître",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Pez",
+    "Fisch",
+    "Pesce"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-season-or-time",
+   "prompt": "Name a French word for a season or time of year.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Printemps",
+     "p": 0.18
+    },
+    {
+     "main": "Été",
+     "p": 0.15
+    },
+    {
+     "main": "Automne",
+     "p": 0.13
+    },
+    {
+     "main": "Hiver",
+     "p": 0.11
+    },
+    {
+     "main": "Saison",
+     "p": 0.096
+    },
+    {
+     "main": "Vacances",
+     "p": 0.042
+    },
+    {
+     "main": "Noël",
+     "p": 0.038
+    },
+    {
+     "main": "Nouvel An",
+     "p": 0.034
+    },
+    {
+     "main": "Pâques",
+     "p": 0.03
+    },
+    {
+     "main": "Rentrée",
+     "p": 0.027
+    },
+    {
+     "main": "Grandes vacances",
+     "p": 0.0021
+    },
+    {
+     "main": "Toussaint",
+     "p": 0.0018
+    },
+    {
+     "main": "Solstice",
+     "p": 0.0016
+    },
+    {
+     "main": "Équinoxe",
+     "p": 0.0014
+    },
+    {
+     "main": "Carême",
+     "p": 0.0012
+    },
+    {
+     "main": "Réveillon",
+     "p": 0.0011
+    },
+    {
+     "main": "Fin d'année",
+     "p": 0.00092
+    },
+    {
+     "main": "Trimestre",
+     "p": 0.0008
+    },
+    {
+     "main": "Semestre",
+     "p": 0.00069
+    },
+    {
+     "main": "Mois",
+     "p": 0.0006
+    },
+    {
+     "main": "Quinzaine",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Primavera",
+    "Frühling",
+    "Estate"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-geographic-feature",
+   "prompt": "Name a French word for a geographic feature.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Montagne",
+     "p": 0.16
+    },
+    {
+     "main": "Rivière",
+     "p": 0.13
+    },
+    {
+     "main": "Fleuve",
+     "p": 0.12
+    },
+    {
+     "main": "Lac",
+     "p": 0.1
+    },
+    {
+     "main": "Mer",
+     "p": 0.086
+    },
+    {
+     "main": "Île",
+     "p": 0.074
+    },
+    {
+     "main": "Forêt",
+     "p": 0.038
+    },
+    {
+     "main": "Plage",
+     "p": 0.033
+    },
+    {
+     "main": "Vallée",
+     "p": 0.03
+    },
+    {
+     "main": "Colline",
+     "p": 0.026
+    },
+    {
+     "main": "Désert",
+     "p": 0.024
+    },
+    {
+     "main": "Océan",
+     "p": 0.021
+    },
+    {
+     "main": "Volcan",
+     "p": 0.0019
+    },
+    {
+     "main": "Plaine",
+     "p": 0.0016
+    },
+    {
+     "main": "Plateau",
+     "p": 0.0014
+    },
+    {
+     "main": "Golfe",
+     "p": 0.0012
+    },
+    {
+     "main": "Baie",
+     "p": 0.0011
+    },
+    {
+     "main": "Cascade",
+     "p": 0.00094
+    },
+    {
+     "main": "Falaise",
+     "p": 0.00081
+    },
+    {
+     "main": "Côte",
+     "p": 0.00071
+    },
+    {
+     "main": "Presqu'île",
+     "p": 0.00062
+    },
+    {
+     "main": "Péninsule",
+     "p": 0.00054
+    },
+    {
+     "main": "Gorge",
+     "p": 0.00047
+    },
+    {
+     "main": "Glacier",
+     "p": 0.00041
+    },
+    {
+     "main": "Marais",
+     "p": 0.00035
+    },
+    {
+     "main": "Canyon",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Montaña",
+    "Berg",
+    "Fiume"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-tree-plant-or",
+   "prompt": "Name a French word for a tree, plant, or flower.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Arbre",
+     "p": 0.16
+    },
+    {
+     "main": "Fleur",
+     "p": 0.13
+    },
+    {
+     "main": "Rose",
+     "p": 0.12
+    },
+    {
+     "main": "Plante",
+     "p": 0.1
+    },
+    {
+     "main": "Feuille",
+     "p": 0.086
+    },
+    {
+     "main": "Tournesol",
+     "p": 0.074
+    },
+    {
+     "main": "Chêne",
+     "p": 0.038
+    },
+    {
+     "main": "Sapin",
+     "p": 0.033
+    },
+    {
+     "main": "Pin",
+     "p": 0.03
+    },
+    {
+     "main": "Marguerite",
+     "p": 0.026
+    },
+    {
+     "main": "Tulipe",
+     "p": 0.024
+    },
+    {
+     "main": "Herbe",
+     "p": 0.021
+    },
+    {
+     "main": "Lys",
+     "p": 0.0019
+    },
+    {
+     "main": "Lavande",
+     "p": 0.0016
+    },
+    {
+     "main": "Violette",
+     "p": 0.0014
+    },
+    {
+     "main": "Jonquille",
+     "p": 0.0012
+    },
+    {
+     "main": "Muguet",
+     "p": 0.0011
+    },
+    {
+     "main": "Orchidée",
+     "p": 0.00094
+    },
+    {
+     "main": "Œillet",
+     "p": 0.00081
+    },
+    {
+     "main": "Coquelicot",
+     "p": 0.00071
+    },
+    {
+     "main": "Saule",
+     "p": 0.00062
+    },
+    {
+     "main": "Érable",
+     "p": 0.00054
+    },
+    {
+     "main": "Palmier",
+     "p": 0.00047
+    },
+    {
+     "main": "Fougère",
+     "p": 0.00041
+    },
+    {
+     "main": "Racine",
+     "p": 0.00035
+    },
+    {
+     "main": "Buisson",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Árbol",
+    "Blume",
+    "Fiore"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-piece-of-furniture",
+   "prompt": "Name a French word for a piece of furniture.",
+   "topic": "Vocabulary: Home",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Chaise",
+     "p": 0.16
+    },
+    {
+     "main": "Table",
+     "p": 0.13
+    },
+    {
+     "main": "Lit",
+     "p": 0.12
+    },
+    {
+     "main": "Canapé",
+     "p": 0.1
+    },
+    {
+     "main": "Bureau",
+     "p": 0.086
+    },
+    {
+     "main": "Lampe",
+     "p": 0.074
+    },
+    {
+     "main": "Armoire",
+     "p": 0.038
+    },
+    {
+     "main": "Étagère",
+     "p": 0.033
+    },
+    {
+     "main": "Fauteuil",
+     "p": 0.03
+    },
+    {
+     "main": "Commode",
+     "p": 0.026
+    },
+    {
+     "main": "Table de nuit",
+     "p": 0.024
+    },
+    {
+     "main": "Placard",
+     "p": 0.021
+    },
+    {
+     "main": "Bibliothèque",
+     "p": 0.0019
+    },
+    {
+     "main": "Tabouret",
+     "p": 0.0016
+    },
+    {
+     "main": "Banc",
+     "p": 0.0014
+    },
+    {
+     "main": "Lit superposé",
+     "p": 0.0012
+    },
+    {
+     "main": "Berceau",
+     "p": 0.0011
+    },
+    {
+     "main": "Buffet",
+     "p": 0.00094
+    },
+    {
+     "main": "Penderie",
+     "p": 0.00081
+    },
+    {
+     "main": "Coiffeuse",
+     "p": 0.00071
+    },
+    {
+     "main": "Rocking-chair",
+     "p": 0.00062
+    },
+    {
+     "main": "Pouf",
+     "p": 0.00054
+    },
+    {
+     "main": "Divan",
+     "p": 0.00047
+    },
+    {
+     "main": "Miroir",
+     "p": 0.00041
+    },
+    {
+     "main": "Tapis",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Silla",
+    "Stuhl",
+    "Sedia"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-household-chore",
+   "prompt": "Name a French word for a household chore.",
+   "topic": "Vocabulary: Home",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Faire la vaisselle",
+     "p": 0.16
+    },
+    {
+     "main": "Faire le ménage",
+     "p": 0.13
+    },
+    {
+     "main": "Faire la cuisine",
+     "p": 0.12
+    },
+    {
+     "main": "Sortir la poubelle",
+     "p": 0.1
+    },
+    {
+     "main": "Faire le lit",
+     "p": 0.086
+    },
+    {
+     "main": "Passer l'aspirateur",
+     "p": 0.074
+    },
+    {
+     "main": "Faire la lessive",
+     "p": 0.038
+    },
+    {
+     "main": "Repasser",
+     "p": 0.033
+    },
+    {
+     "main": "Mettre la table",
+     "p": 0.03
+    },
+    {
+     "main": "Débarrasser la table",
+     "p": 0.027
+    },
+    {
+     "main": "Ranger sa chambre",
+     "p": 0.024
+    },
+    {
+     "main": "Tondre la pelouse",
+     "p": 0.021
+    },
+    {
+     "main": "Balayer",
+     "p": 0.0019
+    },
+    {
+     "main": "Laver la voiture",
+     "p": 0.0016
+    },
+    {
+     "main": "Arroser les plantes",
+     "p": 0.0014
+    },
+    {
+     "main": "Promener le chien",
+     "p": 0.0012
+    },
+    {
+     "main": "Nourrir le chat",
+     "p": 0.0011
+    },
+    {
+     "main": "Faire les courses",
+     "p": 0.00094
+    },
+    {
+     "main": "Nettoyer la salle de bains",
+     "p": 0.00082
+    },
+    {
+     "main": "Plier le linge",
+     "p": 0.00071
+    },
+    {
+     "main": "Épousseter",
+     "p": 0.00062
+    },
+    {
+     "main": "Faire les vitres",
+     "p": 0.00054
+    },
+    {
+     "main": "Garder les enfants",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Lavar los platos",
+    "Abwaschen",
+    "Lavare i piatti"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-toiletry-or-bathroom",
+   "prompt": "Name a French word for a toiletry or bathroom item.",
+   "topic": "Vocabulary: Home",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Savon",
+     "p": 0.16
+    },
+    {
+     "main": "Shampooing",
+     "p": 0.13
+    },
+    {
+     "main": "Brosse à dents",
+     "p": 0.12
+    },
+    {
+     "main": "Dentifrice",
+     "p": 0.1
+    },
+    {
+     "main": "Serviette",
+     "p": 0.086
+    },
+    {
+     "main": "Peigne",
+     "p": 0.074
+    },
+    {
+     "main": "Miroir",
+     "p": 0.038
+    },
+    {
+     "main": "Douche",
+     "p": 0.033
+    },
+    {
+     "main": "Toilettes",
+     "p": 0.03
+    },
+    {
+     "main": "Lavabo",
+     "p": 0.026
+    },
+    {
+     "main": "Déodorant",
+     "p": 0.024
+    },
+    {
+     "main": "Papier toilette",
+     "p": 0.021
+    },
+    {
+     "main": "Après-shampooing",
+     "p": 0.0019
+    },
+    {
+     "main": "Sèche-cheveux",
+     "p": 0.0016
+    },
+    {
+     "main": "Maquillage",
+     "p": 0.0014
+    },
+    {
+     "main": "Rasoir",
+     "p": 0.0012
+    },
+    {
+     "main": "Crème",
+     "p": 0.0011
+    },
+    {
+     "main": "Fil dentaire",
+     "p": 0.00094
+    },
+    {
+     "main": "Baignoire",
+     "p": 0.00081
+    },
+    {
+     "main": "Gant de toilette",
+     "p": 0.00071
+    },
+    {
+     "main": "Brosse à cheveux",
+     "p": 0.00062
+    },
+    {
+     "main": "Parfum",
+     "p": 0.00054
+    },
+    {
+     "main": "Lime à ongles",
+     "p": 0.00047
+    },
+    {
+     "main": "Coton-tige",
+     "p": 0.00041
+    },
+    {
+     "main": "Bain moussant",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Jabón",
+    "Seife",
+    "Sapone"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-negative-personality-trait",
+   "prompt": "Name a French word for a negative personality trait.",
+   "topic": "Vocabulary: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Paresseux",
+     "p": 0.16
+    },
+    {
+     "main": "Méchant",
+     "p": 0.13
+    },
+    {
+     "main": "Égoïste",
+     "p": 0.12
+    },
+    {
+     "main": "Bête",
+     "p": 0.1
+    },
+    {
+     "main": "Ennuyeux",
+     "p": 0.086
+    },
+    {
+     "main": "Impoli",
+     "p": 0.074
+    },
+    {
+     "main": "Jaloux",
+     "p": 0.038
+    },
+    {
+     "main": "Têtu",
+     "p": 0.033
+    },
+    {
+     "main": "Avare",
+     "p": 0.03
+    },
+    {
+     "main": "Impatient",
+     "p": 0.026
+    },
+    {
+     "main": "Menteur",
+     "p": 0.024
+    },
+    {
+     "main": "Timide",
+     "p": 0.021
+    },
+    {
+     "main": "Orgueilleux",
+     "p": 0.0019
+    },
+    {
+     "main": "Désordonné",
+     "p": 0.0016
+    },
+    {
+     "main": "Mal élevé",
+     "p": 0.0014
+    },
+    {
+     "main": "Bavard",
+     "p": 0.0012
+    },
+    {
+     "main": "Lâche",
+     "p": 0.0011
+    },
+    {
+     "main": "Maladroit",
+     "p": 0.00094
+    },
+    {
+     "main": "Vaniteux",
+     "p": 0.00081
+    },
+    {
+     "main": "Autoritaire",
+     "p": 0.00071
+    },
+    {
+     "main": "Hypocrite",
+     "p": 0.00062
+    },
+    {
+     "main": "Radin",
+     "p": 0.00054
+    },
+    {
+     "main": "Pénible",
+     "p": 0.00047
+    },
+    {
+     "main": "Grincheux",
+     "p": 0.00041
+    },
+    {
+     "main": "Irresponsable",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Perezoso",
+    "Faul",
+    "Pigro"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-physical-description",
+   "prompt": "Name a French word for a physical description.",
+   "topic": "Vocabulary: People",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Grand",
+     "p": 0.16
+    },
+    {
+     "main": "Petit",
+     "p": 0.13
+    },
+    {
+     "main": "Blond",
+     "p": 0.12
+    },
+    {
+     "main": "Brun",
+     "p": 0.1
+    },
+    {
+     "main": "Mince",
+     "p": 0.086
+    },
+    {
+     "main": "Beau",
+     "p": 0.074
+    },
+    {
+     "main": "Roux",
+     "p": 0.038
+    },
+    {
+     "main": "Gros",
+     "p": 0.033
+    },
+    {
+     "main": "Jeune",
+     "p": 0.03
+    },
+    {
+     "main": "Vieux",
+     "p": 0.026
+    },
+    {
+     "main": "Joli",
+     "p": 0.024
+    },
+    {
+     "main": "Fort",
+     "p": 0.021
+    },
+    {
+     "main": "Chauve",
+     "p": 0.0019
+    },
+    {
+     "main": "Maigre",
+     "p": 0.0016
+    },
+    {
+     "main": "Moche",
+     "p": 0.0014
+    },
+    {
+     "main": "Laid",
+     "p": 0.0012
+    },
+    {
+     "main": "Frisé",
+     "p": 0.0011
+    },
+    {
+     "main": "Raide",
+     "p": 0.00094
+    },
+    {
+     "main": "Barbu",
+     "p": 0.00081
+    },
+    {
+     "main": "Moustachu",
+     "p": 0.00071
+    },
+    {
+     "main": "Musclé",
+     "p": 0.00062
+    },
+    {
+     "main": "Taille moyenne",
+     "p": 0.00054
+    },
+    {
+     "main": "Yeux bleus",
+     "p": 0.00047
+    },
+    {
+     "main": "Cheveux longs",
+     "p": 0.00041
+    },
+    {
+     "main": "Belle",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Alto",
+    "Groß",
+    "Bello"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-type-of-friend",
+   "prompt": "Name a French word for a type of friend or relationship.",
+   "topic": "Vocabulary: People",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Ami",
+     "p": 0.16
+    },
+    {
+     "main": "Amie",
+     "p": 0.13
+    },
+    {
+     "main": "Copain",
+     "p": 0.12
+    },
+    {
+     "main": "Copine",
+     "p": 0.1
+    },
+    {
+     "main": "Petit ami",
+     "p": 0.086
+    },
+    {
+     "main": "Meilleur ami",
+     "p": 0.074
+    },
+    {
+     "main": "Voisin",
+     "p": 0.038
+    },
+    {
+     "main": "Camarade",
+     "p": 0.033
+    },
+    {
+     "main": "Collègue",
+     "p": 0.03
+    },
+    {
+     "main": "Mari",
+     "p": 0.026
+    },
+    {
+     "main": "Femme",
+     "p": 0.024
+    },
+    {
+     "main": "Fiancé",
+     "p": 0.021
+    },
+    {
+     "main": "Pote",
+     "p": 0.0019
+    },
+    {
+     "main": "Connaissance",
+     "p": 0.0016
+    },
+    {
+     "main": "Compagnon",
+     "p": 0.0014
+    },
+    {
+     "main": "Conjoint",
+     "p": 0.0012
+    },
+    {
+     "main": "Ennemi",
+     "p": 0.0011
+    },
+    {
+     "main": "Rival",
+     "p": 0.00094
+    },
+    {
+     "main": "Parrain",
+     "p": 0.00081
+    },
+    {
+     "main": "Marraine",
+     "p": 0.00071
+    },
+    {
+     "main": "Partenaire",
+     "p": 0.00062
+    },
+    {
+     "main": "Amoureux",
+     "p": 0.00054
+    },
+    {
+     "main": "Correspondant",
+     "p": 0.00047
+    },
+    {
+     "main": "Coloc",
+     "p": 0.00041
+    },
+    {
+     "main": "Frérot",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Amigo",
+    "Freund",
+    "Amico"
+   ]
+  },
+  {
+   "id": "french-language:french-verb-like-aimer-that-expresses-likes",
+   "prompt": "Name a French verb like \"aimer\" that expresses likes or preferences.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Aimer",
+     "p": 0.16
+    },
+    {
+     "main": "Adorer",
+     "p": 0.13
+    },
+    {
+     "main": "Préférer",
+     "p": 0.12
+    },
+    {
+     "main": "Détester",
+     "p": 0.1
+    },
+    {
+     "main": "Aimer bien",
+     "p": 0.086
+    },
+    {
+     "main": "Plaire",
+     "p": 0.074
+    },
+    {
+     "main": "Apprécier",
+     "p": 0.038
+    },
+    {
+     "main": "Haïr",
+     "p": 0.033
+    },
+    {
+     "main": "Avoir horreur de",
+     "p": 0.03
+    },
+    {
+     "main": "Raffoler de",
+     "p": 0.027
+    },
+    {
+     "main": "Supporter",
+     "p": 0.024
+    },
+    {
+     "main": "Intéresser",
+     "p": 0.021
+    },
+    {
+     "main": "Passionner",
+     "p": 0.0019
+    },
+    {
+     "main": "Ennuyer",
+     "p": 0.0016
+    },
+    {
+     "main": "Déplaire",
+     "p": 0.0014
+    },
+    {
+     "main": "Avoir envie de",
+     "p": 0.0012
+    },
+    {
+     "main": "Tenir à",
+     "p": 0.0011
+    },
+    {
+     "main": "Être fan de",
+     "p": 0.00094
+    },
+    {
+     "main": "Kiffer",
+     "p": 0.00082
+    },
+    {
+     "main": "Craquer pour",
+     "p": 0.00071
+    },
+    {
+     "main": "Être fou de",
+     "p": 0.00062
+    },
+    {
+     "main": "Ne pas supporter",
+     "p": 0.00054
+    },
+    {
+     "main": "Agacer",
+     "p": 0.00047
+    },
+    {
+     "main": "Énerver",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Gustar",
+    "Mögen",
+    "Piacere"
+   ]
+  },
+  {
+   "id": "french-language:french-irregular-past-participle",
+   "prompt": "Name a French irregular past participle.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Été",
+     "p": 0.16
+    },
+    {
+     "main": "Eu",
+     "p": 0.13
+    },
+    {
+     "main": "Fait",
+     "p": 0.12
+    },
+    {
+     "main": "Pris",
+     "p": 0.1
+    },
+    {
+     "main": "Dit",
+     "p": 0.086
+    },
+    {
+     "main": "Vu",
+     "p": 0.074
+    },
+    {
+     "main": "Mis",
+     "p": 0.038
+    },
+    {
+     "main": "Écrit",
+     "p": 0.033
+    },
+    {
+     "main": "Lu",
+     "p": 0.03
+    },
+    {
+     "main": "Bu",
+     "p": 0.026
+    },
+    {
+     "main": "Venu",
+     "p": 0.024
+    },
+    {
+     "main": "Voulu",
+     "p": 0.021
+    },
+    {
+     "main": "Pu",
+     "p": 0.0019
+    },
+    {
+     "main": "Su",
+     "p": 0.0016
+    },
+    {
+     "main": "Dû",
+     "p": 0.0014
+    },
+    {
+     "main": "Ouvert",
+     "p": 0.0012
+    },
+    {
+     "main": "Offert",
+     "p": 0.0011
+    },
+    {
+     "main": "Mort",
+     "p": 0.00094
+    },
+    {
+     "main": "Né",
+     "p": 0.00081
+    },
+    {
+     "main": "Reçu",
+     "p": 0.00071
+    },
+    {
+     "main": "Cru",
+     "p": 0.00062
+    },
+    {
+     "main": "Connu",
+     "p": 0.00054
+    },
+    {
+     "main": "Vécu",
+     "p": 0.00047
+    },
+    {
+     "main": "Couru",
+     "p": 0.00041
+    },
+    {
+     "main": "Plu",
+     "p": 0.00035
+    },
+    {
+     "main": "Craint",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Parlé",
+    "Fini",
+    "Vendu"
+   ]
+  },
+  {
+   "id": "french-language:french-command-imperative-form",
+   "prompt": "Name a French command (imperative) form.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Viens",
+     "p": 0.16
+    },
+    {
+     "main": "Allez",
+     "p": 0.13
+    },
+    {
+     "main": "Écoute",
+     "p": 0.12
+    },
+    {
+     "main": "Regarde",
+     "p": 0.1
+    },
+    {
+     "main": "Mange",
+     "p": 0.086
+    },
+    {
+     "main": "Fais attention",
+     "p": 0.074
+    },
+    {
+     "main": "Sois sage",
+     "p": 0.038
+    },
+    {
+     "main": "Ayez patience",
+     "p": 0.033
+    },
+    {
+     "main": "Allons-y",
+     "p": 0.03
+    },
+    {
+     "main": "Attends",
+     "p": 0.026
+    },
+    {
+     "main": "Dis-moi",
+     "p": 0.024
+    },
+    {
+     "main": "Assieds-toi",
+     "p": 0.021
+    },
+    {
+     "main": "Tais-toi",
+     "p": 0.0019
+    },
+    {
+     "main": "Lève-toi",
+     "p": 0.0016
+    },
+    {
+     "main": "Vas-y",
+     "p": 0.0014
+    },
+    {
+     "main": "Sachez",
+     "p": 0.0012
+    },
+    {
+     "main": "Veuillez",
+     "p": 0.0011
+    },
+    {
+     "main": "Ne bouge pas",
+     "p": 0.00094
+    },
+    {
+     "main": "Donne-le-moi",
+     "p": 0.00081
+    },
+    {
+     "main": "Dépêche-toi",
+     "p": 0.00071
+    },
+    {
+     "main": "Entrez",
+     "p": 0.00062
+    },
+    {
+     "main": "Excusez-moi",
+     "p": 0.00054
+    },
+    {
+     "main": "Arrête",
+     "p": 0.00047
+    },
+    {
+     "main": "Prenez",
+     "p": 0.00041
+    },
+    {
+     "main": "Soyons",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Ven",
+    "Komm",
+    "Vieni"
+   ]
+  },
+  {
+   "id": "french-language:french-verb-of-motion",
+   "prompt": "Name a French verb of motion.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Aller",
+     "p": 0.16
+    },
+    {
+     "main": "Venir",
+     "p": 0.13
+    },
+    {
+     "main": "Marcher",
+     "p": 0.12
+    },
+    {
+     "main": "Courir",
+     "p": 0.1
+    },
+    {
+     "main": "Arriver",
+     "p": 0.086
+    },
+    {
+     "main": "Partir",
+     "p": 0.074
+    },
+    {
+     "main": "Sortir",
+     "p": 0.038
+    },
+    {
+     "main": "Entrer",
+     "p": 0.033
+    },
+    {
+     "main": "Monter",
+     "p": 0.03
+    },
+    {
+     "main": "Descendre",
+     "p": 0.026
+    },
+    {
+     "main": "Rentrer",
+     "p": 0.024
+    },
+    {
+     "main": "Retourner",
+     "p": 0.021
+    },
+    {
+     "main": "Voyager",
+     "p": 0.0019
+    },
+    {
+     "main": "Nager",
+     "p": 0.0016
+    },
+    {
+     "main": "Voler",
+     "p": 0.0014
+    },
+    {
+     "main": "Sauter",
+     "p": 0.0012
+    },
+    {
+     "main": "Traverser",
+     "p": 0.0011
+    },
+    {
+     "main": "Suivre",
+     "p": 0.00094
+    },
+    {
+     "main": "Se promener",
+     "p": 0.00081
+    },
+    {
+     "main": "Conduire",
+     "p": 0.00071
+    },
+    {
+     "main": "Fuir",
+     "p": 0.00062
+    },
+    {
+     "main": "Se déplacer",
+     "p": 0.00054
+    },
+    {
+     "main": "S'approcher",
+     "p": 0.00047
+    },
+    {
+     "main": "S'éloigner",
+     "p": 0.00041
+    },
+    {
+     "main": "Grimper",
+     "p": 0.00035
+    },
+    {
+     "main": "Rouler",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Ir",
+    "Gehen",
+    "Andare"
+   ]
+  },
+  {
+   "id": "french-language:french-verb-with-a-spelling-change",
+   "prompt": "Name a French verb with a spelling change.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Manger",
+     "p": 0.16
+    },
+    {
+     "main": "Commencer",
+     "p": 0.13
+    },
+    {
+     "main": "Acheter",
+     "p": 0.12
+    },
+    {
+     "main": "Appeler",
+     "p": 0.1
+    },
+    {
+     "main": "Préférer",
+     "p": 0.086
+    },
+    {
+     "main": "Payer",
+     "p": 0.074
+    },
+    {
+     "main": "Nager",
+     "p": 0.038
+    },
+    {
+     "main": "Lancer",
+     "p": 0.033
+    },
+    {
+     "main": "Jeter",
+     "p": 0.03
+    },
+    {
+     "main": "Lever",
+     "p": 0.026
+    },
+    {
+     "main": "Espérer",
+     "p": 0.024
+    },
+    {
+     "main": "Envoyer",
+     "p": 0.021
+    },
+    {
+     "main": "Essayer",
+     "p": 0.0019
+    },
+    {
+     "main": "Nettoyer",
+     "p": 0.0016
+    },
+    {
+     "main": "Employer",
+     "p": 0.0014
+    },
+    {
+     "main": "Répéter",
+     "p": 0.0012
+    },
+    {
+     "main": "Se promener",
+     "p": 0.0011
+    },
+    {
+     "main": "Geler",
+     "p": 0.00094
+    },
+    {
+     "main": "Peser",
+     "p": 0.00081
+    },
+    {
+     "main": "Céder",
+     "p": 0.00071
+    },
+    {
+     "main": "Placer",
+     "p": 0.00062
+    },
+    {
+     "main": "Voyager",
+     "p": 0.00054
+    },
+    {
+     "main": "Ranger",
+     "p": 0.00047
+    },
+    {
+     "main": "Rappeler",
+     "p": 0.00041
+    },
+    {
+     "main": "Épeler",
+     "p": 0.00035
+    },
+    {
+     "main": "Mener",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Parler",
+    "Finir",
+    "Vendre"
+   ]
+  },
+  {
+   "id": "french-language:french-verb-in-the-oir-group",
+   "prompt": "Name a French verb in the \"-oir\" group.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Avoir",
+     "p": 0.16
+    },
+    {
+     "main": "Voir",
+     "p": 0.13
+    },
+    {
+     "main": "Pouvoir",
+     "p": 0.12
+    },
+    {
+     "main": "Vouloir",
+     "p": 0.1
+    },
+    {
+     "main": "Savoir",
+     "p": 0.086
+    },
+    {
+     "main": "Devoir",
+     "p": 0.074
+    },
+    {
+     "main": "Recevoir",
+     "p": 0.038
+    },
+    {
+     "main": "Falloir",
+     "p": 0.033
+    },
+    {
+     "main": "Pleuvoir",
+     "p": 0.03
+    },
+    {
+     "main": "Valoir",
+     "p": 0.027
+    },
+    {
+     "main": "S'asseoir",
+     "p": 0.024
+    },
+    {
+     "main": "Apercevoir",
+     "p": 0.021
+    },
+    {
+     "main": "Prévoir",
+     "p": 0.0019
+    },
+    {
+     "main": "Revoir",
+     "p": 0.0016
+    },
+    {
+     "main": "Décevoir",
+     "p": 0.0014
+    },
+    {
+     "main": "Émouvoir",
+     "p": 0.0012
+    },
+    {
+     "main": "Concevoir",
+     "p": 0.0011
+    },
+    {
+     "main": "Mouvoir",
+     "p": 0.00094
+    },
+    {
+     "main": "Percevoir",
+     "p": 0.00082
+    },
+    {
+     "main": "Asseoir",
+     "p": 0.00071
+    },
+    {
+     "main": "Promouvoir",
+     "p": 0.00062
+    },
+    {
+     "main": "Pourvoir",
+     "p": 0.00054
+    },
+    {
+     "main": "Surseoir",
+     "p": 0.00047
+    },
+    {
+     "main": "Déchoir",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Tener",
+    "Haben",
+    "Avere"
+   ]
+  },
+  {
+   "id": "french-language:french-present-participle-or-gerund",
+   "prompt": "Name a French present participle or gerund.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "En parlant",
+     "p": 0.16
+    },
+    {
+     "main": "En mangeant",
+     "p": 0.13
+    },
+    {
+     "main": "Ayant",
+     "p": 0.12
+    },
+    {
+     "main": "Étant",
+     "p": 0.1
+    },
+    {
+     "main": "Sachant",
+     "p": 0.086
+    },
+    {
+     "main": "Faisant",
+     "p": 0.074
+    },
+    {
+     "main": "En marchant",
+     "p": 0.038
+    },
+    {
+     "main": "En lisant",
+     "p": 0.033
+    },
+    {
+     "main": "Allant",
+     "p": 0.03
+    },
+    {
+     "main": "Finissant",
+     "p": 0.026
+    },
+    {
+     "main": "Voyant",
+     "p": 0.024
+    },
+    {
+     "main": "Disant",
+     "p": 0.021
+    },
+    {
+     "main": "En attendant",
+     "p": 0.0019
+    },
+    {
+     "main": "En courant",
+     "p": 0.0016
+    },
+    {
+     "main": "En dormant",
+     "p": 0.0014
+    },
+    {
+     "main": "Prenant",
+     "p": 0.0012
+    },
+    {
+     "main": "Buvant",
+     "p": 0.0011
+    },
+    {
+     "main": "Écrivant",
+     "p": 0.00094
+    },
+    {
+     "main": "Venant",
+     "p": 0.00081
+    },
+    {
+     "main": "Choisissant",
+     "p": 0.00071
+    },
+    {
+     "main": "Croyant",
+     "p": 0.00062
+    },
+    {
+     "main": "Conduisant",
+     "p": 0.00054
+    },
+    {
+     "main": "Riant",
+     "p": 0.00047
+    },
+    {
+     "main": "Partant",
+     "p": 0.00041
+    },
+    {
+     "main": "Pouvant",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Hablando",
+    "Sprechend",
+    "Parlando"
+   ]
+  },
+  {
+   "id": "french-language:pair-of-french-words-often-confused-by",
+   "prompt": "Name a pair of French words often confused by learners.",
+   "topic": "Grammar: Usage",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Savoir and connaître",
+     "p": 0.16
+    },
+    {
+     "main": "Tu and vous",
+     "p": 0.13
+    },
+    {
+     "main": "Passé composé and imparfait",
+     "p": 0.12
+    },
+    {
+     "main": "C'est and il est",
+     "p": 0.1
+    },
+    {
+     "main": "Bon and bien",
+     "p": 0.086
+    },
+    {
+     "main": "Visiter and rendre visite",
+     "p": 0.074
+    },
+    {
+     "main": "An and année",
+     "p": 0.038
+    },
+    {
+     "main": "Jour and journée",
+     "p": 0.033
+    },
+    {
+     "main": "Matin and matinée",
+     "p": 0.03
+    },
+    {
+     "main": "Soir and soirée",
+     "p": 0.027
+    },
+    {
+     "main": "Amener and apporter",
+     "p": 0.024
+    },
+    {
+     "main": "Partir and quitter",
+     "p": 0.021
+    },
+    {
+     "main": "Ou and où",
+     "p": 0.0019
+    },
+    {
+     "main": "A and à",
+     "p": 0.0016
+    },
+    {
+     "main": "Sur and sûr",
+     "p": 0.0014
+    },
+    {
+     "main": "Du and dû",
+     "p": 0.0012
+    },
+    {
+     "main": "Mur and mûr",
+     "p": 0.0011
+    },
+    {
+     "main": "Ces and ses",
+     "p": 0.00094
+    },
+    {
+     "main": "Ce and se",
+     "p": 0.00082
+    },
+    {
+     "main": "Quel and qu'elle",
+     "p": 0.00071
+    },
+    {
+     "main": "Leur and leurs",
+     "p": 0.00062
+    },
+    {
+     "main": "Quand and quant",
+     "p": 0.00054
+    },
+    {
+     "main": "Mauvais and mal",
+     "p": 0.00047
+    },
+    {
+     "main": "Meilleur and mieux",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ser and estar",
+    "Por and para",
+    "Hola and adiós"
+   ]
+  },
+  {
+   "id": "french-language:french-expression-with-etre",
+   "prompt": "Name a French expression with \"être.\"",
+   "topic": "Grammar: Usage",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Être en retard",
+     "p": 0.16
+    },
+    {
+     "main": "Être d'accord",
+     "p": 0.13
+    },
+    {
+     "main": "Être en train de",
+     "p": 0.12
+    },
+    {
+     "main": "Être à l'heure",
+     "p": 0.1
+    },
+    {
+     "main": "Être en avance",
+     "p": 0.086
+    },
+    {
+     "main": "Être en forme",
+     "p": 0.074
+    },
+    {
+     "main": "Être sur le point de",
+     "p": 0.038
+    },
+    {
+     "main": "Être de bonne humeur",
+     "p": 0.033
+    },
+    {
+     "main": "Être de mauvaise humeur",
+     "p": 0.03
+    },
+    {
+     "main": "Être à",
+     "p": 0.027
+    },
+    {
+     "main": "C'est la vie",
+     "p": 0.024
+    },
+    {
+     "main": "Être au courant",
+     "p": 0.021
+    },
+    {
+     "main": "Être dans la lune",
+     "p": 0.0019
+    },
+    {
+     "main": "Être bien dans sa peau",
+     "p": 0.0016
+    },
+    {
+     "main": "Être pressé",
+     "p": 0.0014
+    },
+    {
+     "main": "Être fauché",
+     "p": 0.0012
+    },
+    {
+     "main": "Être crevé",
+     "p": 0.0011
+    },
+    {
+     "main": "Être dans le pétrin",
+     "p": 0.00094
+    },
+    {
+     "main": "Être tiré à quatre épingles",
+     "p": 0.00082
+    },
+    {
+     "main": "Être aux anges",
+     "p": 0.00071
+    },
+    {
+     "main": "Être sur son trente et un",
+     "p": 0.00062
+    },
+    {
+     "main": "Être en vacances",
+     "p": 0.00054
+    },
+    {
+     "main": "Être au régime",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Estar de acuerdo",
+    "Einverstanden sein",
+    "Essere d'accordo"
+   ]
+  },
+  {
+   "id": "french-language:french-expression-with-aller-or-prendre",
+   "prompt": "Name a French expression with \"aller\" or \"prendre.\"",
+   "topic": "Grammar: Usage",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Comment ça va",
+     "p": 0.16
+    },
+    {
+     "main": "Ça va bien",
+     "p": 0.13
+    },
+    {
+     "main": "Aller à pied",
+     "p": 0.12
+    },
+    {
+     "main": "Prendre le petit déjeuner",
+     "p": 0.1
+    },
+    {
+     "main": "Prendre le bus",
+     "p": 0.086
+    },
+    {
+     "main": "Prendre une douche",
+     "p": 0.074
+    },
+    {
+     "main": "Aller en voiture",
+     "p": 0.038
+    },
+    {
+     "main": "Aller mieux",
+     "p": 0.033
+    },
+    {
+     "main": "Prendre rendez-vous",
+     "p": 0.03
+    },
+    {
+     "main": "Prendre son temps",
+     "p": 0.027
+    },
+    {
+     "main": "Prendre froid",
+     "p": 0.024
+    },
+    {
+     "main": "Aller chercher",
+     "p": 0.021
+    },
+    {
+     "main": "Prendre une décision",
+     "p": 0.0019
+    },
+    {
+     "main": "Prendre la parole",
+     "p": 0.0016
+    },
+    {
+     "main": "Prendre l'air",
+     "p": 0.0014
+    },
+    {
+     "main": "Aller de soi",
+     "p": 0.0012
+    },
+    {
+     "main": "S'en aller",
+     "p": 0.0011
+    },
+    {
+     "main": "Aller droit au but",
+     "p": 0.00094
+    },
+    {
+     "main": "Prendre feu",
+     "p": 0.00082
+    },
+    {
+     "main": "Prendre le large",
+     "p": 0.00071
+    },
+    {
+     "main": "Prendre soin de",
+     "p": 0.00062
+    },
+    {
+     "main": "Prendre des photos",
+     "p": 0.00054
+    },
+    {
+     "main": "Ça me va",
+     "p": 0.00047
+    },
+    {
+     "main": "Va-t'en",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ir a pie",
+    "Zu Fuß gehen",
+    "Andare a piedi"
+   ]
+  },
+  {
+   "id": "french-language:french-word-or-phrase-that-signals-the",
+   "prompt": "Name a French word or phrase that signals the imparfait.",
+   "topic": "Grammar: Usage",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Toujours",
+     "p": 0.16
+    },
+    {
+     "main": "Tous les jours",
+     "p": 0.13
+    },
+    {
+     "main": "Pendant que",
+     "p": 0.12
+    },
+    {
+     "main": "Quand j'étais petit",
+     "p": 0.1
+    },
+    {
+     "main": "D'habitude",
+     "p": 0.086
+    },
+    {
+     "main": "Souvent",
+     "p": 0.074
+    },
+    {
+     "main": "Chaque jour",
+     "p": 0.038
+    },
+    {
+     "main": "Normalement",
+     "p": 0.033
+    },
+    {
+     "main": "Généralement",
+     "p": 0.03
+    },
+    {
+     "main": "Autrefois",
+     "p": 0.027
+    },
+    {
+     "main": "Le lundi",
+     "p": 0.024
+    },
+    {
+     "main": "En général",
+     "p": 0.021
+    },
+    {
+     "main": "Tous les étés",
+     "p": 0.0019
+    },
+    {
+     "main": "De temps en temps",
+     "p": 0.0016
+    },
+    {
+     "main": "Parfois",
+     "p": 0.0014
+    },
+    {
+     "main": "À cette époque",
+     "p": 0.0012
+    },
+    {
+     "main": "Il était une fois",
+     "p": 0.0011
+    },
+    {
+     "main": "Habituellement",
+     "p": 0.00094
+    },
+    {
+     "main": "Jadis",
+     "p": 0.00082
+    },
+    {
+     "main": "Fréquemment",
+     "p": 0.00071
+    },
+    {
+     "main": "Tout le temps",
+     "p": 0.00062
+    },
+    {
+     "main": "Chaque année",
+     "p": 0.00054
+    },
+    {
+     "main": "Les week-ends",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Hier",
+    "Soudain",
+    "Une fois"
+   ]
+  },
+  {
+   "id": "french-language:french-word-or-phrase-that-signals-the-2",
+   "prompt": "Name a French word or phrase that signals the passé composé.",
+   "topic": "Grammar: Usage",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Hier",
+     "p": 0.16
+    },
+    {
+     "main": "Soudain",
+     "p": 0.13
+    },
+    {
+     "main": "Une fois",
+     "p": 0.12
+    },
+    {
+     "main": "La semaine dernière",
+     "p": 0.1
+    },
+    {
+     "main": "L'année dernière",
+     "p": 0.086
+    },
+    {
+     "main": "Tout à coup",
+     "p": 0.074
+    },
+    {
+     "main": "Avant-hier",
+     "p": 0.038
+    },
+    {
+     "main": "Il y a deux jours",
+     "p": 0.033
+    },
+    {
+     "main": "Lundi dernier",
+     "p": 0.03
+    },
+    {
+     "main": "En 2010",
+     "p": 0.027
+    },
+    {
+     "main": "Ce matin",
+     "p": 0.024
+    },
+    {
+     "main": "Enfin",
+     "p": 0.021
+    },
+    {
+     "main": "D'abord",
+     "p": 0.0019
+    },
+    {
+     "main": "Ensuite",
+     "p": 0.0016
+    },
+    {
+     "main": "Puis",
+     "p": 0.0014
+    },
+    {
+     "main": "Finalement",
+     "p": 0.0012
+    },
+    {
+     "main": "Immédiatement",
+     "p": 0.0011
+    },
+    {
+     "main": "À ce moment-là",
+     "p": 0.00094
+    },
+    {
+     "main": "L'autre jour",
+     "p": 0.00082
+    },
+    {
+     "main": "Pendant deux heures",
+     "p": 0.00071
+    },
+    {
+     "main": "Déjà",
+     "p": 0.00062
+    },
+    {
+     "main": "Brusquement",
+     "p": 0.00054
+    },
+    {
+     "main": "Un jour",
+     "p": 0.00047
+    },
+    {
+     "main": "Hier soir",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Toujours",
+    "Tous les jours",
+    "Pendant que"
+   ]
+  },
+  {
+   "id": "french-language:french-possessive-adjective-or-pronoun",
+   "prompt": "Name a French possessive adjective or pronoun.",
+   "topic": "Grammar: Usage",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mon",
+     "p": 0.16
+    },
+    {
+     "main": "Ma",
+     "p": 0.13
+    },
+    {
+     "main": "Mes",
+     "p": 0.12
+    },
+    {
+     "main": "Ton",
+     "p": 0.1
+    },
+    {
+     "main": "Ta",
+     "p": 0.086
+    },
+    {
+     "main": "Son",
+     "p": 0.074
+    },
+    {
+     "main": "Sa",
+     "p": 0.038
+    },
+    {
+     "main": "Ses",
+     "p": 0.033
+    },
+    {
+     "main": "Notre",
+     "p": 0.03
+    },
+    {
+     "main": "Votre",
+     "p": 0.027
+    },
+    {
+     "main": "Leur",
+     "p": 0.024
+    },
+    {
+     "main": "Nos",
+     "p": 0.021
+    },
+    {
+     "main": "Vos",
+     "p": 0.0019
+    },
+    {
+     "main": "Leurs",
+     "p": 0.0016
+    },
+    {
+     "main": "Tes",
+     "p": 0.0014
+    },
+    {
+     "main": "Le mien",
+     "p": 0.0012
+    },
+    {
+     "main": "La tienne",
+     "p": 0.0011
+    },
+    {
+     "main": "Le sien",
+     "p": 0.00094
+    },
+    {
+     "main": "Les nôtres",
+     "p": 0.00082
+    },
+    {
+     "main": "Les vôtres",
+     "p": 0.00071
+    },
+    {
+     "main": "Les leurs",
+     "p": 0.00062
+    },
+    {
+     "main": "La mienne",
+     "p": 0.00054
+    },
+    {
+     "main": "Le tien",
+     "p": 0.00047
+    },
+    {
+     "main": "À moi",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mi",
+    "Mein",
+    "Mio"
+   ]
+  },
+  {
+   "id": "french-language:french-demonstrative-word",
+   "prompt": "Name a French demonstrative word.",
+   "topic": "Grammar: Usage",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ce",
+     "p": 0.16
+    },
+    {
+     "main": "Cet",
+     "p": 0.13
+    },
+    {
+     "main": "Cette",
+     "p": 0.12
+    },
+    {
+     "main": "Ces",
+     "p": 0.1
+    },
+    {
+     "main": "Celui",
+     "p": 0.086
+    },
+    {
+     "main": "Celle",
+     "p": 0.074
+    },
+    {
+     "main": "Ceux",
+     "p": 0.038
+    },
+    {
+     "main": "Celles",
+     "p": 0.033
+    },
+    {
+     "main": "Ceci",
+     "p": 0.03
+    },
+    {
+     "main": "Cela",
+     "p": 0.027
+    },
+    {
+     "main": "Ça",
+     "p": 0.024
+    },
+    {
+     "main": "Voici",
+     "p": 0.021
+    },
+    {
+     "main": "Voilà",
+     "p": 0.0019
+    },
+    {
+     "main": "Ce livre-ci",
+     "p": 0.0016
+    },
+    {
+     "main": "Ce livre-là",
+     "p": 0.0014
+    },
+    {
+     "main": "Ceux-ci",
+     "p": 0.0012
+    },
+    {
+     "main": "Celles-là",
+     "p": 0.0011
+    },
+    {
+     "main": "Ce...-ci",
+     "p": 0.00094
+    },
+    {
+     "main": "Ce...-là",
+     "p": 0.00082
+    },
+    {
+     "main": "Là-bas",
+     "p": 0.00071
+    },
+    {
+     "main": "Ici",
+     "p": 0.00062
+    },
+    {
+     "main": "Là",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Este",
+    "Dieser",
+    "Questo"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-an-amount-or-quantity",
+   "prompt": "Name a French word for an amount or quantity.",
+   "topic": "Grammar: Usage",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Beaucoup",
+     "p": 0.16
+    },
+    {
+     "main": "Peu",
+     "p": 0.13
+    },
+    {
+     "main": "Plus",
+     "p": 0.12
+    },
+    {
+     "main": "Moins",
+     "p": 0.1
+    },
+    {
+     "main": "Assez",
+     "p": 0.086
+    },
+    {
+     "main": "Trop",
+     "p": 0.074
+    },
+    {
+     "main": "Combien",
+     "p": 0.038
+    },
+    {
+     "main": "Quelques",
+     "p": 0.033
+    },
+    {
+     "main": "Plusieurs",
+     "p": 0.03
+    },
+    {
+     "main": "Tout",
+     "p": 0.026
+    },
+    {
+     "main": "Un peu",
+     "p": 0.024
+    },
+    {
+     "main": "Autant",
+     "p": 0.021
+    },
+    {
+     "main": "Tant",
+     "p": 0.0019
+    },
+    {
+     "main": "Chaque",
+     "p": 0.0016
+    },
+    {
+     "main": "La moitié",
+     "p": 0.0014
+    },
+    {
+     "main": "Une douzaine",
+     "p": 0.0012
+    },
+    {
+     "main": "Un tas",
+     "p": 0.0011
+    },
+    {
+     "main": "Un kilo de",
+     "p": 0.00094
+    },
+    {
+     "main": "Un litre de",
+     "p": 0.00081
+    },
+    {
+     "main": "Une tranche de",
+     "p": 0.00071
+    },
+    {
+     "main": "Une bouteille de",
+     "p": 0.00062
+    },
+    {
+     "main": "Un paquet de",
+     "p": 0.00054
+    },
+    {
+     "main": "Aucun",
+     "p": 0.00047
+    },
+    {
+     "main": "Nombreux",
+     "p": 0.00041
+    },
+    {
+     "main": "Pas mal de",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Mucho",
+    "Viel",
+    "Molto"
+   ]
+  },
+  {
+   "id": "french-language:french-time-expression-or-word-for-when",
+   "prompt": "Name a French time expression or word for when something happens.",
+   "topic": "Vocabulary: Time",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Aujourd'hui",
+     "p": 0.16
+    },
+    {
+     "main": "Demain",
+     "p": 0.13
+    },
+    {
+     "main": "Hier",
+     "p": 0.12
+    },
+    {
+     "main": "Maintenant",
+     "p": 0.1
+    },
+    {
+     "main": "Toujours",
+     "p": 0.086
+    },
+    {
+     "main": "Jamais",
+     "p": 0.074
+    },
+    {
+     "main": "Bientôt",
+     "p": 0.038
+    },
+    {
+     "main": "Tard",
+     "p": 0.033
+    },
+    {
+     "main": "Tôt",
+     "p": 0.03
+    },
+    {
+     "main": "Déjà",
+     "p": 0.026
+    },
+    {
+     "main": "Encore",
+     "p": 0.024
+    },
+    {
+     "main": "Souvent",
+     "p": 0.021
+    },
+    {
+     "main": "Après-demain",
+     "p": 0.0019
+    },
+    {
+     "main": "Avant-hier",
+     "p": 0.0016
+    },
+    {
+     "main": "Ensuite",
+     "p": 0.0014
+    },
+    {
+     "main": "Après",
+     "p": 0.0012
+    },
+    {
+     "main": "Avant",
+     "p": 0.0011
+    },
+    {
+     "main": "Parfois",
+     "p": 0.00094
+    },
+    {
+     "main": "De temps en temps",
+     "p": 0.00081
+    },
+    {
+     "main": "Tout de suite",
+     "p": 0.00071
+    },
+    {
+     "main": "Pendant",
+     "p": 0.00062
+    },
+    {
+     "main": "Dans un instant",
+     "p": 0.00054
+    },
+    {
+     "main": "La semaine prochaine",
+     "p": 0.00047
+    },
+    {
+     "main": "Le mois dernier",
+     "p": 0.00041
+    },
+    {
+     "main": "Tout à l'heure",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Hoy",
+    "Heute",
+    "Oggi"
+   ]
+  },
+  {
+   "id": "french-language:french-phrase-used-to-tell-time",
+   "prompt": "Name a French phrase used to tell time.",
+   "topic": "Vocabulary: Time",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Quelle heure est-il?",
+     "p": 0.16
+    },
+    {
+     "main": "Il est une heure",
+     "p": 0.13
+    },
+    {
+     "main": "Et demie",
+     "p": 0.12
+    },
+    {
+     "main": "Et quart",
+     "p": 0.1
+    },
+    {
+     "main": "Moins le quart",
+     "p": 0.086
+    },
+    {
+     "main": "Midi",
+     "p": 0.074
+    },
+    {
+     "main": "Minuit",
+     "p": 0.038
+    },
+    {
+     "main": "Pile",
+     "p": 0.033
+    },
+    {
+     "main": "Du matin",
+     "p": 0.03
+    },
+    {
+     "main": "De l'après-midi",
+     "p": 0.027
+    },
+    {
+     "main": "Du soir",
+     "p": 0.024
+    },
+    {
+     "main": "À quelle heure?",
+     "p": 0.021
+    },
+    {
+     "main": "Il est trois heures dix",
+     "p": 0.0019
+    },
+    {
+     "main": "Vers huit heures",
+     "p": 0.0016
+    },
+    {
+     "main": "Environ",
+     "p": 0.0014
+    },
+    {
+     "main": "Vingt heures",
+     "p": 0.0012
+    },
+    {
+     "main": "Quatorze heures",
+     "p": 0.0011
+    },
+    {
+     "main": "En retard",
+     "p": 0.00094
+    },
+    {
+     "main": "À l'heure",
+     "p": 0.00082
+    },
+    {
+     "main": "Il est tôt",
+     "p": 0.00071
+    },
+    {
+     "main": "Il est tard",
+     "p": 0.00062
+    },
+    {
+     "main": "Moins cinq",
+     "p": 0.00054
+    },
+    {
+     "main": "Le quart d'heure",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Qué hora es",
+    "Wie spät ist es",
+    "Che ore sono"
+   ]
+  },
+  {
+   "id": "french-language:french-ordinal-number",
+   "prompt": "Name a French ordinal number.",
+   "topic": "Vocabulary: Time",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Premier",
+     "p": 0.16
+    },
+    {
+     "main": "Deuxième",
+     "p": 0.13
+    },
+    {
+     "main": "Troisième",
+     "p": 0.12
+    },
+    {
+     "main": "Quatrième",
+     "p": 0.1
+    },
+    {
+     "main": "Cinquième",
+     "p": 0.086
+    },
+    {
+     "main": "Dernier",
+     "p": 0.074
+    },
+    {
+     "main": "Sixième",
+     "p": 0.038
+    },
+    {
+     "main": "Septième",
+     "p": 0.033
+    },
+    {
+     "main": "Huitième",
+     "p": 0.03
+    },
+    {
+     "main": "Neuvième",
+     "p": 0.027
+    },
+    {
+     "main": "Dixième",
+     "p": 0.024
+    },
+    {
+     "main": "Première",
+     "p": 0.021
+    },
+    {
+     "main": "Second",
+     "p": 0.0019
+    },
+    {
+     "main": "Onzième",
+     "p": 0.0016
+    },
+    {
+     "main": "Douzième",
+     "p": 0.0014
+    },
+    {
+     "main": "Vingtième",
+     "p": 0.0012
+    },
+    {
+     "main": "Centième",
+     "p": 0.0011
+    },
+    {
+     "main": "Millième",
+     "p": 0.00094
+    },
+    {
+     "main": "Avant-dernier",
+     "p": 0.00082
+    },
+    {
+     "main": "Vingt et unième",
+     "p": 0.00071
+    },
+    {
+     "main": "Trentième",
+     "p": 0.00062
+    },
+    {
+     "main": "Seizième",
+     "p": 0.00054
+    },
+    {
+     "main": "Dix-septième",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Primero",
+    "Erste",
+    "Primo"
+   ]
+  },
+  {
+   "id": "french-language:french-word-that-is-a-cognate-with",
+   "prompt": "Name a French word that is a cognate with English.",
+   "topic": "Grammar: Terms",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Hôpital",
+     "p": 0.16
+    },
+    {
+     "main": "Animal",
+     "p": 0.13
+    },
+    {
+     "main": "Chocolat",
+     "p": 0.12
+    },
+    {
+     "main": "Famille",
+     "p": 0.1
+    },
+    {
+     "main": "Important",
+     "p": 0.086
+    },
+    {
+     "main": "Téléphone",
+     "p": 0.074
+    },
+    {
+     "main": "Restaurant",
+     "p": 0.038
+    },
+    {
+     "main": "Université",
+     "p": 0.033
+    },
+    {
+     "main": "Musique",
+     "p": 0.03
+    },
+    {
+     "main": "Acteur",
+     "p": 0.026
+    },
+    {
+     "main": "Docteur",
+     "p": 0.024
+    },
+    {
+     "main": "Banque",
+     "p": 0.021
+    },
+    {
+     "main": "Information",
+     "p": 0.0019
+    },
+    {
+     "main": "Nécessaire",
+     "p": 0.0016
+    },
+    {
+     "main": "Possible",
+     "p": 0.0014
+    },
+    {
+     "main": "Différent",
+     "p": 0.0012
+    },
+    {
+     "main": "Histoire",
+     "p": 0.0011
+    },
+    {
+     "main": "Problème",
+     "p": 0.00094
+    },
+    {
+     "main": "Hôtel",
+     "p": 0.00081
+    },
+    {
+     "main": "Naturel",
+     "p": 0.00071
+    },
+    {
+     "main": "Éléphant",
+     "p": 0.00062
+    },
+    {
+     "main": "Visite",
+     "p": 0.00054
+    },
+    {
+     "main": "Télévision",
+     "p": 0.00047
+    },
+    {
+     "main": "Classe",
+     "p": 0.00041
+    },
+    {
+     "main": "Rapide",
+     "p": 0.00035
+    },
+    {
+     "main": "Exemple",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Librairie",
+    "Blesser",
+    "Coin"
+   ]
+  },
+  {
+   "id": "french-language:french-word-used-in-english",
+   "prompt": "Name a French word used in English.",
+   "topic": "Grammar: Terms",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Café",
+     "p": 0.16
+    },
+    {
+     "main": "Ballet",
+     "p": 0.13
+    },
+    {
+     "main": "Menu",
+     "p": 0.12
+    },
+    {
+     "main": "Croissant",
+     "p": 0.1
+    },
+    {
+     "main": "Rendezvous",
+     "p": 0.086
+    },
+    {
+     "main": "Déjà vu",
+     "p": 0.074
+    },
+    {
+     "main": "Cliché",
+     "p": 0.038
+    },
+    {
+     "main": "Résumé",
+     "p": 0.033
+    },
+    {
+     "main": "Entrepreneur",
+     "p": 0.03
+    },
+    {
+     "main": "Bouquet",
+     "p": 0.026
+    },
+    {
+     "main": "Genre",
+     "p": 0.024
+    },
+    {
+     "main": "Chauffeur",
+     "p": 0.021
+    },
+    {
+     "main": "Faux pas",
+     "p": 0.0019
+    },
+    {
+     "main": "Coup d'état",
+     "p": 0.0016
+    },
+    {
+     "main": "Bon voyage",
+     "p": 0.0014
+    },
+    {
+     "main": "Cul-de-sac",
+     "p": 0.0012
+    },
+    {
+     "main": "Hors d'oeuvre",
+     "p": 0.0011
+    },
+    {
+     "main": "Avant-garde",
+     "p": 0.00094
+    },
+    {
+     "main": "Fiancé",
+     "p": 0.00081
+    },
+    {
+     "main": "Sabotage",
+     "p": 0.00071
+    },
+    {
+     "main": "Souvenir",
+     "p": 0.00062
+    },
+    {
+     "main": "Encore",
+     "p": 0.00054
+    },
+    {
+     "main": "Joie de vivre",
+     "p": 0.00047
+    },
+    {
+     "main": "Laissez-faire",
+     "p": 0.00041
+    },
+    {
+     "main": "Raison d'être",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Kindergarten",
+    "Fiesta",
+    "Pizza"
+   ]
+  },
+  {
+   "id": "french-language:region-of-france",
+   "prompt": "Name a region of France.",
+   "topic": "Culture: Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Normandy",
+     "aliases": [
+      "Normandie"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Brittany",
+     "aliases": [
+      "Bretagne"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Provence",
+     "p": 0.12
+    },
+    {
+     "main": "Alsace",
+     "p": 0.1
+    },
+    {
+     "main": "Burgundy",
+     "aliases": [
+      "Bourgogne"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Île-de-France",
+     "p": 0.074
+    },
+    {
+     "main": "Loire Valley",
+     "p": 0.038
+    },
+    {
+     "main": "Champagne",
+     "p": 0.033
+    },
+    {
+     "main": "Corsica",
+     "aliases": [
+      "Corse"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Occitanie",
+     "p": 0.026
+    },
+    {
+     "main": "Aquitaine",
+     "p": 0.024
+    },
+    {
+     "main": "Auvergne",
+     "p": 0.021
+    },
+    {
+     "main": "Lorraine",
+     "p": 0.0019
+    },
+    {
+     "main": "Picardie",
+     "p": 0.0016
+    },
+    {
+     "main": "Hauts-de-France",
+     "p": 0.0014
+    },
+    {
+     "main": "Grand Est",
+     "p": 0.0012
+    },
+    {
+     "main": "Nouvelle-Aquitaine",
+     "p": 0.0011
+    },
+    {
+     "main": "Pays de la Loire",
+     "p": 0.00094
+    },
+    {
+     "main": "Centre-Val de Loire",
+     "p": 0.00081
+    },
+    {
+     "main": "Auvergne-Rhône-Alpes",
+     "p": 0.00071
+    },
+    {
+     "main": "Côte d'Azur",
+     "p": 0.00062
+    },
+    {
+     "main": "Dordogne",
+     "p": 0.00054
+    },
+    {
+     "main": "Savoie",
+     "p": 0.00047
+    },
+    {
+     "main": "Languedoc",
+     "p": 0.00041
+    },
+    {
+     "main": "Basque Country",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Bavaria",
+    "Tuscany",
+    "Andalucía"
+   ]
+  },
+  {
+   "id": "french-language:river-or-mountain-range-in-france",
+   "prompt": "Name a river or mountain range in France.",
+   "topic": "Culture: Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Seine",
+     "p": 0.16
+    },
+    {
+     "main": "Loire",
+     "p": 0.13
+    },
+    {
+     "main": "Rhône",
+     "p": 0.12
+    },
+    {
+     "main": "Alps",
+     "p": 0.1
+    },
+    {
+     "main": "Pyrenees",
+     "p": 0.086
+    },
+    {
+     "main": "Garonne",
+     "p": 0.074
+    },
+    {
+     "main": "Rhine",
+     "p": 0.038
+    },
+    {
+     "main": "Dordogne",
+     "p": 0.033
+    },
+    {
+     "main": "Mont Blanc",
+     "p": 0.03
+    },
+    {
+     "main": "Massif Central",
+     "p": 0.026
+    },
+    {
+     "main": "Jura",
+     "p": 0.024
+    },
+    {
+     "main": "Vosges",
+     "p": 0.021
+    },
+    {
+     "main": "Marne",
+     "p": 0.0019
+    },
+    {
+     "main": "Saône",
+     "p": 0.0016
+    },
+    {
+     "main": "Moselle",
+     "p": 0.0014
+    },
+    {
+     "main": "Meuse",
+     "p": 0.0012
+    },
+    {
+     "main": "Somme",
+     "p": 0.0011
+    },
+    {
+     "main": "Lot",
+     "p": 0.00094
+    },
+    {
+     "main": "Tarn",
+     "p": 0.00081
+    },
+    {
+     "main": "Allier",
+     "p": 0.00071
+    },
+    {
+     "main": "Durance",
+     "p": 0.00062
+    },
+    {
+     "main": "Charente",
+     "p": 0.00054
+    },
+    {
+     "main": "Ardennes",
+     "p": 0.00047
+    },
+    {
+     "main": "Mont Ventoux",
+     "p": 0.00041
+    },
+    {
+     "main": "Puy de Dôme",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Thames",
+    "Danube",
+    "Andes"
+   ]
+  },
+  {
+   "id": "french-language:francophone-city-outside-france",
+   "prompt": "Name a Francophone city outside France.",
+   "topic": "Culture: Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Montreal",
+     "p": 0.16
+    },
+    {
+     "main": "Quebec City",
+     "p": 0.13
+    },
+    {
+     "main": "Brussels",
+     "p": 0.12
+    },
+    {
+     "main": "Geneva",
+     "p": 0.1
+    },
+    {
+     "main": "Dakar",
+     "p": 0.086
+    },
+    {
+     "main": "Monaco",
+     "p": 0.074
+    },
+    {
+     "main": "Abidjan",
+     "p": 0.038
+    },
+    {
+     "main": "Kinshasa",
+     "p": 0.033
+    },
+    {
+     "main": "Port-au-Prince",
+     "p": 0.03
+    },
+    {
+     "main": "Lausanne",
+     "p": 0.026
+    },
+    {
+     "main": "Luxembourg",
+     "p": 0.024
+    },
+    {
+     "main": "Algiers",
+     "p": 0.021
+    },
+    {
+     "main": "Casablanca",
+     "p": 0.0019
+    },
+    {
+     "main": "Tunis",
+     "p": 0.0016
+    },
+    {
+     "main": "Bamako",
+     "p": 0.0014
+    },
+    {
+     "main": "Antananarivo",
+     "p": 0.0012
+    },
+    {
+     "main": "Ouagadougou",
+     "p": 0.0011
+    },
+    {
+     "main": "Niamey",
+     "p": 0.00094
+    },
+    {
+     "main": "Yaoundé",
+     "p": 0.00081
+    },
+    {
+     "main": "Libreville",
+     "p": 0.00071
+    },
+    {
+     "main": "Lomé",
+     "p": 0.00062
+    },
+    {
+     "main": "Nouméa",
+     "p": 0.00054
+    },
+    {
+     "main": "Papeete",
+     "p": 0.00047
+    },
+    {
+     "main": "Moncton",
+     "p": 0.00041
+    },
+    {
+     "main": "Liège",
+     "p": 0.00035
+    },
+    {
+     "main": "Fort-de-France",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Madrid",
+    "Rome",
+    "Berlin"
+   ]
+  },
+  {
+   "id": "french-language:overseas-territory-or-department-of-france",
+   "prompt": "Name an overseas territory or department of France.",
+   "topic": "Culture: Geography",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Martinique",
+     "p": 0.16
+    },
+    {
+     "main": "Guadeloupe",
+     "p": 0.13
+    },
+    {
+     "main": "French Guiana",
+     "aliases": [
+      "Guyane"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Réunion",
+     "p": 0.1
+    },
+    {
+     "main": "Tahiti",
+     "p": 0.086
+    },
+    {
+     "main": "French Polynesia",
+     "p": 0.074
+    },
+    {
+     "main": "New Caledonia",
+     "p": 0.038
+    },
+    {
+     "main": "Mayotte",
+     "p": 0.033
+    },
+    {
+     "main": "Saint-Pierre-et-Miquelon",
+     "p": 0.03
+    },
+    {
+     "main": "Saint-Barthélemy",
+     "p": 0.027
+    },
+    {
+     "main": "Saint-Martin",
+     "p": 0.024
+    },
+    {
+     "main": "Wallis and Futuna",
+     "p": 0.021
+    },
+    {
+     "main": "Clipperton Island",
+     "p": 0.0019
+    },
+    {
+     "main": "Kerguelen Islands",
+     "p": 0.0016
+    },
+    {
+     "main": "French Southern and Antarctic Lands",
+     "p": 0.0014
+    },
+    {
+     "main": "Bora Bora",
+     "p": 0.0012
+    },
+    {
+     "main": "Moorea",
+     "p": 0.0011
+    },
+    {
+     "main": "Marquesas Islands",
+     "p": 0.00094
+    },
+    {
+     "main": "Adélie Land",
+     "p": 0.00082
+    },
+    {
+     "main": "Crozet Islands",
+     "p": 0.00071
+    },
+    {
+     "main": "Îles Éparses",
+     "p": 0.00062
+    },
+    {
+     "main": "Tuamotu",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Hawaii",
+    "Jamaica",
+    "Canary Islands"
+   ]
+  },
+  {
+   "id": "french-language:paris-neighborhood-street-or-landmark-area",
+   "prompt": "Name a Paris neighborhood, street, or landmark area.",
+   "topic": "Culture: Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Montmartre",
+     "p": 0.16
+    },
+    {
+     "main": "Champs-Élysées",
+     "p": 0.13
+    },
+    {
+     "main": "Le Marais",
+     "p": 0.12
+    },
+    {
+     "main": "Latin Quarter",
+     "aliases": [
+      "Quartier latin"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Saint-Germain-des-Prés",
+     "p": 0.086
+    },
+    {
+     "main": "La Défense",
+     "p": 0.074
+    },
+    {
+     "main": "Bastille",
+     "p": 0.038
+    },
+    {
+     "main": "Belleville",
+     "p": 0.033
+    },
+    {
+     "main": "Pigalle",
+     "p": 0.03
+    },
+    {
+     "main": "Île de la Cité",
+     "p": 0.027
+    },
+    {
+     "main": "Trocadéro",
+     "p": 0.024
+    },
+    {
+     "main": "Opéra",
+     "p": 0.021
+    },
+    {
+     "main": "Canal Saint-Martin",
+     "p": 0.0019
+    },
+    {
+     "main": "Île Saint-Louis",
+     "p": 0.0016
+    },
+    {
+     "main": "Batignolles",
+     "p": 0.0014
+    },
+    {
+     "main": "Montparnasse",
+     "p": 0.0012
+    },
+    {
+     "main": "Rue de Rivoli",
+     "p": 0.0011
+    },
+    {
+     "main": "Place des Vosges",
+     "p": 0.00094
+    },
+    {
+     "main": "Place de la Concorde",
+     "p": 0.00082
+    },
+    {
+     "main": "Les Halles",
+     "p": 0.00071
+    },
+    {
+     "main": "Jardin du Luxembourg",
+     "p": 0.00062
+    },
+    {
+     "main": "Bercy",
+     "p": 0.00054
+    },
+    {
+     "main": "Butte-aux-Cailles",
+     "p": 0.00047
+    },
+    {
+     "main": "Faubourg Saint-Honoré",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Times Square",
+    "Piccadilly",
+    "Gran Vía"
+   ]
+  },
+  {
+   "id": "french-language:language-or-dialect-spoken-in-france-or",
+   "prompt": "Name a language or dialect spoken in France or Francophone areas besides standard French.",
+   "topic": "Culture: Geography",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Breton",
+     "p": 0.16
+    },
+    {
+     "main": "Basque",
+     "p": 0.13
+    },
+    {
+     "main": "Corsican",
+     "p": 0.12
+    },
+    {
+     "main": "Occitan",
+     "p": 0.1
+    },
+    {
+     "main": "Alsatian",
+     "p": 0.086
+    },
+    {
+     "main": "Haitian Creole",
+     "p": 0.074
+    },
+    {
+     "main": "Catalan",
+     "p": 0.038
+    },
+    {
+     "main": "Provençal",
+     "p": 0.033
+    },
+    {
+     "main": "Flemish",
+     "p": 0.03
+    },
+    {
+     "main": "Wolof",
+     "p": 0.026
+    },
+    {
+     "main": "Arabic",
+     "p": 0.024
+    },
+    {
+     "main": "Québécois French",
+     "p": 0.021
+    },
+    {
+     "main": "Picard",
+     "p": 0.0019
+    },
+    {
+     "main": "Franco-Provençal",
+     "p": 0.0016
+    },
+    {
+     "main": "Gallo",
+     "p": 0.0014
+    },
+    {
+     "main": "Lingala",
+     "p": 0.0012
+    },
+    {
+     "main": "Malagasy",
+     "p": 0.0011
+    },
+    {
+     "main": "Tahitian",
+     "p": 0.00094
+    },
+    {
+     "main": "Kabyle",
+     "p": 0.00081
+    },
+    {
+     "main": "Réunion Creole",
+     "p": 0.00071
+    },
+    {
+     "main": "Louisiana French",
+     "p": 0.00062
+    },
+    {
+     "main": "Cajun French",
+     "p": 0.00054
+    },
+    {
+     "main": "Walloon",
+     "p": 0.00047
+    },
+    {
+     "main": "Swiss German",
+     "p": 0.00041
+    },
+    {
+     "main": "Lorrain",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Mandarin",
+    "Swahili only",
+    "Hindi"
+   ]
+  },
+  {
+   "id": "french-language:famous-french-scientist-or-inventor",
+   "prompt": "Name a famous French scientist or inventor.",
+   "topic": "Culture: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Marie Curie",
+     "p": 0.16
+    },
+    {
+     "main": "Louis Pasteur",
+     "p": 0.13
+    },
+    {
+     "main": "Blaise Pascal",
+     "p": 0.12
+    },
+    {
+     "main": "René Descartes",
+     "p": 0.1
+    },
+    {
+     "main": "Jacques Cousteau",
+     "p": 0.086
+    },
+    {
+     "main": "Antoine Lavoisier",
+     "p": 0.074
+    },
+    {
+     "main": "Pierre Curie",
+     "p": 0.038
+    },
+    {
+     "main": "Louis Braille",
+     "p": 0.033
+    },
+    {
+     "main": "Joseph-Marie Jacquard",
+     "p": 0.03
+    },
+    {
+     "main": "The Lumière brothers",
+     "p": 0.026
+    },
+    {
+     "main": "Gustave Eiffel",
+     "p": 0.024
+    },
+    {
+     "main": "Jean-Baptiste Lamarck",
+     "p": 0.021
+    },
+    {
+     "main": "Henri Becquerel",
+     "p": 0.0019
+    },
+    {
+     "main": "André-Marie Ampère",
+     "p": 0.0016
+    },
+    {
+     "main": "Charles-Augustin de Coulomb",
+     "p": 0.0014
+    },
+    {
+     "main": "Pierre-Simon Laplace",
+     "p": 0.0012
+    },
+    {
+     "main": "Joseph Fourier",
+     "p": 0.0011
+    },
+    {
+     "main": "Évariste Galois",
+     "p": 0.00094
+    },
+    {
+     "main": "Sadi Carnot",
+     "p": 0.00081
+    },
+    {
+     "main": "Léon Foucault",
+     "p": 0.00071
+    },
+    {
+     "main": "Louis Daguerre",
+     "p": 0.00062
+    },
+    {
+     "main": "Nicéphore Niépce",
+     "p": 0.00054
+    },
+    {
+     "main": "Pierre de Fermat",
+     "p": 0.00047
+    },
+    {
+     "main": "Georges Cuvier",
+     "p": 0.00041
+    },
+    {
+     "main": "Luc Montagnier",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Isaac Newton",
+    "Albert Einstein",
+    "Galileo"
+   ]
+  },
+  {
+   "id": "french-language:famous-french-king-queen-or-emperor",
+   "prompt": "Name a famous French king, queen, or emperor.",
+   "topic": "Culture: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Louis XIV",
+     "p": 0.16
+    },
+    {
+     "main": "Napoleon Bonaparte",
+     "p": 0.13
+    },
+    {
+     "main": "Marie Antoinette",
+     "p": 0.12
+    },
+    {
+     "main": "Louis XVI",
+     "p": 0.1
+    },
+    {
+     "main": "Charlemagne",
+     "p": 0.086
+    },
+    {
+     "main": "Napoleon III",
+     "p": 0.074
+    },
+    {
+     "main": "Henry IV",
+     "p": 0.038
+    },
+    {
+     "main": "Francis I",
+     "p": 0.033
+    },
+    {
+     "main": "Catherine de' Medici",
+     "p": 0.03
+    },
+    {
+     "main": "Eleanor of Aquitaine",
+     "p": 0.026
+    },
+    {
+     "main": "Joséphine",
+     "p": 0.024
+    },
+    {
+     "main": "Clovis",
+     "p": 0.021
+    },
+    {
+     "main": "Louis IX",
+     "p": 0.0019
+    },
+    {
+     "main": "Philip IV",
+     "p": 0.0016
+    },
+    {
+     "main": "Charles VII",
+     "p": 0.0014
+    },
+    {
+     "main": "Louis XIII",
+     "p": 0.0012
+    },
+    {
+     "main": "Louis XV",
+     "p": 0.0011
+    },
+    {
+     "main": "Louis-Philippe",
+     "p": 0.00094
+    },
+    {
+     "main": "Hugh Capet",
+     "p": 0.00081
+    },
+    {
+     "main": "Anne of Austria",
+     "p": 0.00071
+    },
+    {
+     "main": "Philip Augustus",
+     "p": 0.00062
+    },
+    {
+     "main": "Charles X",
+     "p": 0.00054
+    },
+    {
+     "main": "Louis XVIII",
+     "p": 0.00047
+    },
+    {
+     "main": "Pepin the Short",
+     "p": 0.00041
+    },
+    {
+     "main": "Blanche of Castile",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Henry VIII",
+    "Queen Victoria",
+    "Peter the Great"
+   ]
+  },
+  {
+   "id": "french-language:famous-french-film-director-or-actor",
+   "prompt": "Name a famous French film, director, or actor.",
+   "topic": "Culture: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Amélie",
+     "p": 0.16
+    },
+    {
+     "main": "The Intouchables",
+     "p": 0.13
+    },
+    {
+     "main": "Jean-Luc Godard",
+     "p": 0.12
+    },
+    {
+     "main": "François Truffaut",
+     "p": 0.1
+    },
+    {
+     "main": "Marion Cotillard",
+     "p": 0.086
+    },
+    {
+     "main": "Gérard Depardieu",
+     "p": 0.074
+    },
+    {
+     "main": "The 400 Blows",
+     "p": 0.038
+    },
+    {
+     "main": "Breathless",
+     "p": 0.033
+    },
+    {
+     "main": "Brigitte Bardot",
+     "p": 0.03
+    },
+    {
+     "main": "Audrey Tautou",
+     "p": 0.026
+    },
+    {
+     "main": "Omar Sy",
+     "p": 0.024
+    },
+    {
+     "main": "Juliette Binoche",
+     "p": 0.021
+    },
+    {
+     "main": "Agnès Varda",
+     "p": 0.0019
+    },
+    {
+     "main": "Luc Besson",
+     "p": 0.0016
+    },
+    {
+     "main": "Jean Renoir",
+     "p": 0.0014
+    },
+    {
+     "main": "La Haine",
+     "p": 0.0012
+    },
+    {
+     "main": "The Artist",
+     "p": 0.0011
+    },
+    {
+     "main": "Léon: The Professional",
+     "p": 0.00094
+    },
+    {
+     "main": "Catherine Deneuve",
+     "p": 0.00081
+    },
+    {
+     "main": "Alain Delon",
+     "p": 0.00071
+    },
+    {
+     "main": "Jean Dujardin",
+     "p": 0.00062
+    },
+    {
+     "main": "Timothée Chalamet",
+     "p": 0.00054
+    },
+    {
+     "main": "Portrait of a Lady on Fire",
+     "p": 0.00047
+    },
+    {
+     "main": "Anatomy of a Fall",
+     "p": 0.00041
+    },
+    {
+     "main": "Jacques Tati",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Steven Spielberg",
+    "Titanic",
+    "Tom Hanks"
+   ]
+  },
+  {
+   "id": "french-language:french-fashion-house-or-luxury-brand",
+   "prompt": "Name a French fashion house or luxury brand.",
+   "topic": "Culture: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Chanel",
+     "p": 0.16
+    },
+    {
+     "main": "Louis Vuitton",
+     "p": 0.13
+    },
+    {
+     "main": "Dior",
+     "p": 0.12
+    },
+    {
+     "main": "Hermès",
+     "p": 0.1
+    },
+    {
+     "main": "Yves Saint Laurent",
+     "p": 0.086
+    },
+    {
+     "main": "Givenchy",
+     "p": 0.074
+    },
+    {
+     "main": "Cartier",
+     "p": 0.038
+    },
+    {
+     "main": "Lancôme",
+     "p": 0.033
+    },
+    {
+     "main": "L'Oréal",
+     "p": 0.03
+    },
+    {
+     "main": "Céline",
+     "p": 0.026
+    },
+    {
+     "main": "Balmain",
+     "p": 0.024
+    },
+    {
+     "main": "Lacoste",
+     "p": 0.021
+    },
+    {
+     "main": "Chloé",
+     "p": 0.0019
+    },
+    {
+     "main": "Lanvin",
+     "p": 0.0016
+    },
+    {
+     "main": "Jean Paul Gaultier",
+     "p": 0.0014
+    },
+    {
+     "main": "Balenciaga",
+     "p": 0.0012
+    },
+    {
+     "main": "Guerlain",
+     "p": 0.0011
+    },
+    {
+     "main": "Christian Louboutin",
+     "p": 0.00094
+    },
+    {
+     "main": "Longchamp",
+     "p": 0.00081
+    },
+    {
+     "main": "Sézane",
+     "p": 0.00071
+    },
+    {
+     "main": "Boucheron",
+     "p": 0.00062
+    },
+    {
+     "main": "Van Cleef & Arpels",
+     "p": 0.00054
+    },
+    {
+     "main": "Pierre Cardin",
+     "p": 0.00047
+    },
+    {
+     "main": "Kenzo",
+     "p": 0.00041
+    },
+    {
+     "main": "Courrèges",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Gucci",
+    "Prada",
+    "Nike"
+   ]
+  },
+  {
+   "id": "french-language:famous-french-brand-or-company",
+   "prompt": "Name a famous French brand or company.",
+   "topic": "Culture: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Peugeot",
+     "p": 0.16
+    },
+    {
+     "main": "Renault",
+     "p": 0.13
+    },
+    {
+     "main": "Michelin",
+     "p": 0.12
+    },
+    {
+     "main": "Airbus",
+     "p": 0.1
+    },
+    {
+     "main": "Danone",
+     "p": 0.086
+    },
+    {
+     "main": "Carrefour",
+     "p": 0.074
+    },
+    {
+     "main": "Bic",
+     "p": 0.038
+    },
+    {
+     "main": "Air France",
+     "p": 0.033
+    },
+    {
+     "main": "Evian",
+     "p": 0.03
+    },
+    {
+     "main": "Perrier",
+     "p": 0.026
+    },
+    {
+     "main": "Citroën",
+     "p": 0.024
+    },
+    {
+     "main": "TotalEnergies",
+     "p": 0.021
+    },
+    {
+     "main": "Decathlon",
+     "p": 0.0019
+    },
+    {
+     "main": "Ubisoft",
+     "p": 0.0016
+    },
+    {
+     "main": "Sanofi",
+     "p": 0.0014
+    },
+    {
+     "main": "Orange",
+     "p": 0.0012
+    },
+    {
+     "main": "Bouygues",
+     "p": 0.0011
+    },
+    {
+     "main": "Alstom",
+     "p": 0.00094
+    },
+    {
+     "main": "Dassault",
+     "p": 0.00081
+    },
+    {
+     "main": "Le Creuset",
+     "p": 0.00071
+    },
+    {
+     "main": "Lacoste",
+     "p": 0.00062
+    },
+    {
+     "main": "Société Générale",
+     "p": 0.00054
+    },
+    {
+     "main": "BNP Paribas",
+     "p": 0.00047
+    },
+    {
+     "main": "Pernod Ricard",
+     "p": 0.00041
+    },
+    {
+     "main": "Michelin Guide",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Volkswagen",
+    "Fiat",
+    "Toyota"
+   ]
+  },
+  {
+   "id": "french-language:famous-french-singer-or-musician",
+   "prompt": "Name a famous French singer or musician.",
+   "topic": "Culture: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Édith Piaf",
+     "p": 0.16
+    },
+    {
+     "main": "Daft Punk",
+     "p": 0.13
+    },
+    {
+     "main": "Stromae",
+     "p": 0.12
+    },
+    {
+     "main": "Céline Dion",
+     "p": 0.1
+    },
+    {
+     "main": "Serge Gainsbourg",
+     "p": 0.086
+    },
+    {
+     "main": "Charles Aznavour",
+     "p": 0.074
+    },
+    {
+     "main": "Claude Debussy",
+     "p": 0.038
+    },
+    {
+     "main": "Maurice Ravel",
+     "p": 0.033
+    },
+    {
+     "main": "Christine and the Queens",
+     "p": 0.03
+    },
+    {
+     "main": "Aya Nakamura",
+     "p": 0.026
+    },
+    {
+     "main": "David Guetta",
+     "p": 0.024
+    },
+    {
+     "main": "Johnny Hallyday",
+     "p": 0.021
+    },
+    {
+     "main": "Jacques Brel",
+     "p": 0.0019
+    },
+    {
+     "main": "Georges Brassens",
+     "p": 0.0016
+    },
+    {
+     "main": "Françoise Hardy",
+     "p": 0.0014
+    },
+    {
+     "main": "Indila",
+     "p": 0.0012
+    },
+    {
+     "main": "Zaz",
+     "p": 0.0011
+    },
+    {
+     "main": "Angèle",
+     "p": 0.00094
+    },
+    {
+     "main": "Erik Satie",
+     "p": 0.00081
+    },
+    {
+     "main": "Hector Berlioz",
+     "p": 0.00071
+    },
+    {
+     "main": "Camille Saint-Saëns",
+     "p": 0.00062
+    },
+    {
+     "main": "Jean-Michel Jarre",
+     "p": 0.00054
+    },
+    {
+     "main": "Phoenix",
+     "p": 0.00047
+    },
+    {
+     "main": "Justice",
+     "p": 0.00041
+    },
+    {
+     "main": "Air",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "The Beatles",
+    "Taylor Swift",
+    "Shakira"
+   ]
+  },
+  {
+   "id": "french-language:famous-french-writer-or-philosopher",
+   "prompt": "Name a famous French writer or philosopher.",
+   "topic": "Culture: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Victor Hugo",
+     "p": 0.16
+    },
+    {
+     "main": "Albert Camus",
+     "p": 0.13
+    },
+    {
+     "main": "Jean-Paul Sartre",
+     "p": 0.12
+    },
+    {
+     "main": "Voltaire",
+     "p": 0.1
+    },
+    {
+     "main": "Molière",
+     "p": 0.086
+    },
+    {
+     "main": "Alexandre Dumas",
+     "p": 0.074
+    },
+    {
+     "main": "Simone de Beauvoir",
+     "p": 0.038
+    },
+    {
+     "main": "Jules Verne",
+     "p": 0.033
+    },
+    {
+     "main": "Antoine de Saint-Exupéry",
+     "p": 0.03
+    },
+    {
+     "main": "Gustave Flaubert",
+     "p": 0.026
+    },
+    {
+     "main": "Marcel Proust",
+     "p": 0.024
+    },
+    {
+     "main": "Émile Zola",
+     "p": 0.021
+    },
+    {
+     "main": "Honoré de Balzac",
+     "p": 0.0019
+    },
+    {
+     "main": "Charles Baudelaire",
+     "p": 0.0016
+    },
+    {
+     "main": "Arthur Rimbaud",
+     "p": 0.0014
+    },
+    {
+     "main": "Jean de La Fontaine",
+     "p": 0.0012
+    },
+    {
+     "main": "Michel de Montaigne",
+     "p": 0.0011
+    },
+    {
+     "main": "Jean-Jacques Rousseau",
+     "p": 0.00094
+    },
+    {
+     "main": "Stendhal",
+     "p": 0.00081
+    },
+    {
+     "main": "George Sand",
+     "p": 0.00071
+    },
+    {
+     "main": "Colette",
+     "p": 0.00062
+    },
+    {
+     "main": "Marguerite Duras",
+     "p": 0.00054
+    },
+    {
+     "main": "Annie Ernaux",
+     "p": 0.00047
+    },
+    {
+     "main": "Michel Foucault",
+     "p": 0.00041
+    },
+    {
+     "main": "Paul Verlaine",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "William Shakespeare",
+    "Cervantes",
+    "Goethe"
+   ]
+  },
+  {
+   "id": "french-language:french-holiday-food-or-custom",
+   "prompt": "Name a French holiday food or custom.",
+   "topic": "Culture: Traditions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bûche de Noël",
+     "p": 0.16
+    },
+    {
+     "main": "Galette des rois",
+     "p": 0.13
+    },
+    {
+     "main": "Crêpes on Chandeleur",
+     "p": 0.12
+    },
+    {
+     "main": "April fish",
+     "aliases": [
+      "Poisson d'avril"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Fireworks on Bastille Day",
+     "p": 0.086
+    },
+    {
+     "main": "Muguet on May 1",
+     "p": 0.074
+    },
+    {
+     "main": "Réveillon",
+     "p": 0.038
+    },
+    {
+     "main": "Foie gras at Christmas",
+     "p": 0.033
+    },
+    {
+     "main": "Oysters at New Year",
+     "p": 0.03
+    },
+    {
+     "main": "Fête de la Musique",
+     "p": 0.027
+    },
+    {
+     "main": "Champagne toast",
+     "p": 0.024
+    },
+    {
+     "main": "Easter bells",
+     "p": 0.021
+    },
+    {
+     "main": "Treize desserts of Provence",
+     "p": 0.0019
+    },
+    {
+     "main": "Santons",
+     "p": 0.0016
+    },
+    {
+     "main": "Calendrier de l'Avent",
+     "p": 0.0014
+    },
+    {
+     "main": "Fève in the galette",
+     "p": 0.0012
+    },
+    {
+     "main": "Toussaint chrysanthemums",
+     "p": 0.0011
+    },
+    {
+     "main": "Beaujolais Nouveau day",
+     "p": 0.00094
+    },
+    {
+     "main": "Bal des pompiers",
+     "p": 0.00082
+    },
+    {
+     "main": "Feu de la Saint-Jean",
+     "p": 0.00071
+    },
+    {
+     "main": "Brioche des rois",
+     "p": 0.00062
+    },
+    {
+     "main": "Marrons glacés",
+     "p": 0.00054
+    },
+    {
+     "main": "Nuit Blanche",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Thanksgiving turkey",
+    "Fourth of July hot dogs",
+    "Halloween costumes only"
+   ]
+  },
+  {
+   "id": "french-language:symbol-of-france",
+   "prompt": "Name a symbol of France.",
+   "topic": "Culture: Traditions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Eiffel Tower",
+     "p": 0.16
+    },
+    {
+     "main": "Tricolor flag",
+     "p": 0.13
+    },
+    {
+     "main": "Marianne",
+     "p": 0.12
+    },
+    {
+     "main": "Rooster",
+     "aliases": [
+      "Coq gaulois"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Fleur-de-lis",
+     "p": 0.086
+    },
+    {
+     "main": "La Marseillaise",
+     "p": 0.074
+    },
+    {
+     "main": "Liberté, égalité, fraternité",
+     "p": 0.038
+    },
+    {
+     "main": "Baguette",
+     "p": 0.033
+    },
+    {
+     "main": "Beret",
+     "p": 0.03
+    },
+    {
+     "main": "Bastille Day",
+     "p": 0.027
+    },
+    {
+     "main": "Arc de Triomphe",
+     "p": 0.024
+    },
+    {
+     "main": "Iris",
+     "p": 0.021
+    },
+    {
+     "main": "Hexagon shape",
+     "p": 0.0019
+    },
+    {
+     "main": "Oak and olive branches",
+     "p": 0.0016
+    },
+    {
+     "main": "Seal of France",
+     "p": 0.0014
+    },
+    {
+     "main": "Cockade",
+     "p": 0.0012
+    },
+    {
+     "main": "Phrygian cap",
+     "p": 0.0011
+    },
+    {
+     "main": "Gallic rooster",
+     "p": 0.00094
+    },
+    {
+     "main": "Joan of Arc",
+     "p": 0.00082
+    },
+    {
+     "main": "Notre-Dame",
+     "p": 0.00071
+    },
+    {
+     "main": "Champagne",
+     "p": 0.00062
+    },
+    {
+     "main": "Wine",
+     "p": 0.00054
+    },
+    {
+     "main": "Lavender fields",
+     "p": 0.00047
+    },
+    {
+     "main": "Mont-Saint-Michel",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Bald eagle",
+    "Maple leaf",
+    "Union Jack"
+   ]
+  },
+  {
+   "id": "french-language:sport-or-game-popular-in-france",
+   "prompt": "Name a sport or game popular in France.",
+   "topic": "Culture: Traditions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Soccer",
+     "aliases": [
+      "Football"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Tour de France",
+     "p": 0.13
+    },
+    {
+     "main": "Cycling",
+     "p": 0.12
+    },
+    {
+     "main": "Rugby",
+     "p": 0.1
+    },
+    {
+     "main": "Tennis",
+     "p": 0.086
+    },
+    {
+     "main": "Pétanque",
+     "p": 0.074
+    },
+    {
+     "main": "Boules",
+     "p": 0.038
+    },
+    {
+     "main": "French Open",
+     "aliases": [
+      "Roland-Garros"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Fencing",
+     "p": 0.03
+    },
+    {
+     "main": "Handball",
+     "p": 0.026
+    },
+    {
+     "main": "Basketball",
+     "p": 0.024
+    },
+    {
+     "main": "Skiing",
+     "p": 0.021
+    },
+    {
+     "main": "Le Mans 24 Hours",
+     "p": 0.0019
+    },
+    {
+     "main": "Judo",
+     "p": 0.0016
+    },
+    {
+     "main": "Parkour",
+     "p": 0.0014
+    },
+    {
+     "main": "Sailing",
+     "p": 0.0012
+    },
+    {
+     "main": "Horse racing",
+     "p": 0.0011
+    },
+    {
+     "main": "Belote",
+     "p": 0.00094
+    },
+    {
+     "main": "Mille Bornes",
+     "p": 0.00081
+    },
+    {
+     "main": "Monaco Grand Prix",
+     "p": 0.00071
+    },
+    {
+     "main": "Paris Marathon",
+     "p": 0.00062
+    },
+    {
+     "main": "Jeu de paume",
+     "p": 0.00054
+    },
+    {
+     "main": "Savate",
+     "p": 0.00047
+    },
+    {
+     "main": "Pelota",
+     "p": 0.00041
+    },
+    {
+     "main": "Biathlon",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Cricket",
+    "Baseball",
+    "Sumo"
+   ]
+  },
+  {
+   "id": "french-language:term-about-the-french-revolution",
+   "prompt": "Name a term about the French Revolution.",
+   "topic": "Culture: Traditions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bastille",
+     "p": 0.16
+    },
+    {
+     "main": "Guillotine",
+     "p": 0.13
+    },
+    {
+     "main": "Reign of Terror",
+     "p": 0.12
+    },
+    {
+     "main": "Robespierre",
+     "p": 0.1
+    },
+    {
+     "main": "Estates-General",
+     "p": 0.086
+    },
+    {
+     "main": "Declaration of the Rights of Man",
+     "p": 0.074
+    },
+    {
+     "main": "Sans-culottes",
+     "p": 0.038
+    },
+    {
+     "main": "Jacobins",
+     "p": 0.033
+    },
+    {
+     "main": "Girondins",
+     "p": 0.03
+    },
+    {
+     "main": "Tennis Court Oath",
+     "p": 0.026
+    },
+    {
+     "main": "Storming of the Bastille",
+     "p": 0.024
+    },
+    {
+     "main": "Louis XVI executed",
+     "p": 0.021
+    },
+    {
+     "main": "Committee of Public Safety",
+     "p": 0.0019
+    },
+    {
+     "main": "Thermidor",
+     "p": 0.0016
+    },
+    {
+     "main": "Directory",
+     "p": 0.0014
+    },
+    {
+     "main": "Danton",
+     "p": 0.0012
+    },
+    {
+     "main": "Marat",
+     "p": 0.0011
+    },
+    {
+     "main": "Third Estate",
+     "p": 0.00094
+    },
+    {
+     "main": "Women's March on Versailles",
+     "p": 0.00081
+    },
+    {
+     "main": "Great Fear",
+     "p": 0.00071
+    },
+    {
+     "main": "Civil Constitution of the Clergy",
+     "p": 0.00062
+    },
+    {
+     "main": "Revolutionary calendar",
+     "p": 0.00054
+    },
+    {
+     "main": "Marseillaise",
+     "p": 0.00047
+    },
+    {
+     "main": "Cockade",
+     "p": 0.00041
+    },
+    {
+     "main": "Olympe de Gouges",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Magna Carta",
+    "Boston Tea Party",
+    "Bolshevik"
+   ]
+  },
+  {
+   "id": "french-language:french-word-about-music-or-musical-instruments",
+   "prompt": "Name a French word about music or musical instruments.",
+   "topic": "Vocabulary: Media",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Guitare",
+     "p": 0.16
+    },
+    {
+     "main": "Piano",
+     "p": 0.13
+    },
+    {
+     "main": "Chanson",
+     "p": 0.12
+    },
+    {
+     "main": "Musique",
+     "p": 0.1
+    },
+    {
+     "main": "Tambour",
+     "p": 0.086
+    },
+    {
+     "main": "Violon",
+     "p": 0.074
+    },
+    {
+     "main": "Trompette",
+     "p": 0.038
+    },
+    {
+     "main": "Flûte",
+     "p": 0.033
+    },
+    {
+     "main": "Groupe",
+     "p": 0.03
+    },
+    {
+     "main": "Chanteur",
+     "p": 0.026
+    },
+    {
+     "main": "Batterie",
+     "p": 0.024
+    },
+    {
+     "main": "Accordéon",
+     "p": 0.021
+    },
+    {
+     "main": "Harpe",
+     "p": 0.0019
+    },
+    {
+     "main": "Basse",
+     "p": 0.0016
+    },
+    {
+     "main": "Concert",
+     "p": 0.0014
+    },
+    {
+     "main": "Rythme",
+     "p": 0.0012
+    },
+    {
+     "main": "Paroles",
+     "p": 0.0011
+    },
+    {
+     "main": "Chorale",
+     "p": 0.00094
+    },
+    {
+     "main": "Clarinette",
+     "p": 0.00081
+    },
+    {
+     "main": "Hautbois",
+     "p": 0.00071
+    },
+    {
+     "main": "Saxophone",
+     "p": 0.00062
+    },
+    {
+     "main": "Orgue",
+     "p": 0.00054
+    },
+    {
+     "main": "Violoncelle",
+     "p": 0.00047
+    },
+    {
+     "main": "Mélodie",
+     "p": 0.00041
+    },
+    {
+     "main": "Refrain",
+     "p": 0.00035
+    },
+    {
+     "main": "Partition",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Canción",
+    "Lied",
+    "Canzone"
+   ]
+  },
+  {
+   "id": "french-language:pair-of-french-opposite-adjectives",
+   "prompt": "Name a pair of French opposite adjectives.",
+   "topic": "Vocabulary: Opposites",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Grand et petit",
+     "p": 0.16
+    },
+    {
+     "main": "Bon et mauvais",
+     "p": 0.13
+    },
+    {
+     "main": "Chaud et froid",
+     "p": 0.12
+    },
+    {
+     "main": "Rapide et lent",
+     "p": 0.1
+    },
+    {
+     "main": "Heureux et triste",
+     "p": 0.086
+    },
+    {
+     "main": "Jeune et vieux",
+     "p": 0.074
+    },
+    {
+     "main": "Nouveau et vieux",
+     "p": 0.038
+    },
+    {
+     "main": "Riche et pauvre",
+     "p": 0.033
+    },
+    {
+     "main": "Facile et difficile",
+     "p": 0.03
+    },
+    {
+     "main": "Propre et sale",
+     "p": 0.027
+    },
+    {
+     "main": "Ouvert et fermé",
+     "p": 0.024
+    },
+    {
+     "main": "Long et court",
+     "p": 0.021
+    },
+    {
+     "main": "Gros et mince",
+     "p": 0.0019
+    },
+    {
+     "main": "Clair et foncé",
+     "p": 0.0016
+    },
+    {
+     "main": "Plein et vide",
+     "p": 0.0014
+    },
+    {
+     "main": "Fort et faible",
+     "p": 0.0012
+    },
+    {
+     "main": "Cher et bon marché",
+     "p": 0.0011
+    },
+    {
+     "main": "Bruyant et calme",
+     "p": 0.00094
+    },
+    {
+     "main": "Dur et mou",
+     "p": 0.00082
+    },
+    {
+     "main": "Mouillé et sec",
+     "p": 0.00071
+    },
+    {
+     "main": "Près et loin",
+     "p": 0.00062
+    },
+    {
+     "main": "Tôt et tard",
+     "p": 0.00054
+    },
+    {
+     "main": "Gentil et méchant",
+     "p": 0.00047
+    },
+    {
+     "main": "Haut et bas",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Grande y pequeño",
+    "Groß und klein",
+    "Grande e piccolo"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-shape-or-material",
+   "prompt": "Name a French word for a shape or material.",
+   "topic": "Vocabulary: Opposites",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cercle",
+     "p": 0.16
+    },
+    {
+     "main": "Carré",
+     "p": 0.13
+    },
+    {
+     "main": "Triangle",
+     "p": 0.12
+    },
+    {
+     "main": "Bois",
+     "p": 0.1
+    },
+    {
+     "main": "Métal",
+     "p": 0.086
+    },
+    {
+     "main": "Plastique",
+     "p": 0.074
+    },
+    {
+     "main": "Rectangle",
+     "p": 0.038
+    },
+    {
+     "main": "Étoile",
+     "p": 0.033
+    },
+    {
+     "main": "Cœur",
+     "p": 0.03
+    },
+    {
+     "main": "Verre",
+     "p": 0.026
+    },
+    {
+     "main": "Papier",
+     "p": 0.024
+    },
+    {
+     "main": "Coton",
+     "p": 0.021
+    },
+    {
+     "main": "Ovale",
+     "p": 0.0019
+    },
+    {
+     "main": "Losange",
+     "p": 0.0016
+    },
+    {
+     "main": "Sphère",
+     "p": 0.0014
+    },
+    {
+     "main": "Cube",
+     "p": 0.0012
+    },
+    {
+     "main": "Pyramide",
+     "p": 0.0011
+    },
+    {
+     "main": "Cuir",
+     "p": 0.00094
+    },
+    {
+     "main": "Soie",
+     "p": 0.00081
+    },
+    {
+     "main": "Laine",
+     "p": 0.00071
+    },
+    {
+     "main": "Pierre",
+     "p": 0.00062
+    },
+    {
+     "main": "Or",
+     "p": 0.00054
+    },
+    {
+     "main": "Argent",
+     "p": 0.00047
+    },
+    {
+     "main": "Carton",
+     "p": 0.00041
+    },
+    {
+     "main": "Fer",
+     "p": 0.00035
+    },
+    {
+     "main": "Acier",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Círculo",
+    "Kreis",
+    "Cerchio"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-tool",
+   "prompt": "Name a French word for a tool.",
+   "topic": "Vocabulary: Opposites",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Marteau",
+     "p": 0.16
+    },
+    {
+     "main": "Tournevis",
+     "p": 0.13
+    },
+    {
+     "main": "Clou",
+     "p": 0.12
+    },
+    {
+     "main": "Scie",
+     "p": 0.1
+    },
+    {
+     "main": "Vis",
+     "p": 0.086
+    },
+    {
+     "main": "Clé",
+     "p": 0.074
+    },
+    {
+     "main": "Perceuse",
+     "p": 0.038
+    },
+    {
+     "main": "Pince",
+     "p": 0.033
+    },
+    {
+     "main": "Mètre",
+     "p": 0.03
+    },
+    {
+     "main": "Pelle",
+     "p": 0.026
+    },
+    {
+     "main": "Échelle",
+     "p": 0.024
+    },
+    {
+     "main": "Colle",
+     "p": 0.021
+    },
+    {
+     "main": "Papier de verre",
+     "p": 0.0019
+    },
+    {
+     "main": "Écrou",
+     "p": 0.0016
+    },
+    {
+     "main": "Ciseau",
+     "p": 0.0014
+    },
+    {
+     "main": "Hache",
+     "p": 0.0012
+    },
+    {
+     "main": "Râteau",
+     "p": 0.0011
+    },
+    {
+     "main": "Lampe de poche",
+     "p": 0.00094
+    },
+    {
+     "main": "Ruban adhésif",
+     "p": 0.00081
+    },
+    {
+     "main": "Niveau",
+     "p": 0.00071
+    },
+    {
+     "main": "Pinceau",
+     "p": 0.00062
+    },
+    {
+     "main": "Tuyau d'arrosage",
+     "p": 0.00054
+    },
+    {
+     "main": "Brouette",
+     "p": 0.00047
+    },
+    {
+     "main": "Clé à molette",
+     "p": 0.00041
+    },
+    {
+     "main": "Burin",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Martillo",
+    "Hammer",
+    "Martello"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-something-at-a-hotel",
+   "prompt": "Name a French word for something at a hotel.",
+   "topic": "Vocabulary: Travel",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Chambre",
+     "p": 0.16
+    },
+    {
+     "main": "Clé",
+     "p": 0.13
+    },
+    {
+     "main": "Réception",
+     "p": 0.12
+    },
+    {
+     "main": "Lit",
+     "p": 0.1
+    },
+    {
+     "main": "Ascenseur",
+     "p": 0.086
+    },
+    {
+     "main": "Piscine",
+     "p": 0.074
+    },
+    {
+     "main": "Réservation",
+     "p": 0.038
+    },
+    {
+     "main": "Client",
+     "p": 0.033
+    },
+    {
+     "main": "Petit déjeuner compris",
+     "p": 0.03
+    },
+    {
+     "main": "Chambre double",
+     "p": 0.026
+    },
+    {
+     "main": "Chambre simple",
+     "p": 0.024
+    },
+    {
+     "main": "Note",
+     "p": 0.021
+    },
+    {
+     "main": "Hall",
+     "p": 0.0019
+    },
+    {
+     "main": "Concierge",
+     "p": 0.0016
+    },
+    {
+     "main": "Bagagiste",
+     "p": 0.0014
+    },
+    {
+     "main": "Serviettes",
+     "p": 0.0012
+    },
+    {
+     "main": "Coffre-fort",
+     "p": 0.0011
+    },
+    {
+     "main": "Climatisation",
+     "p": 0.00094
+    },
+    {
+     "main": "Wifi gratuit",
+     "p": 0.00081
+    },
+    {
+     "main": "Femme de chambre",
+     "p": 0.00071
+    },
+    {
+     "main": "Étage",
+     "p": 0.00062
+    },
+    {
+     "main": "Départ",
+     "p": 0.00054
+    },
+    {
+     "main": "Arrivée",
+     "p": 0.00047
+    },
+    {
+     "main": "Facture",
+     "p": 0.00041
+    },
+    {
+     "main": "Demi-pension",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Habitación",
+    "Zimmer",
+    "Camera"
+   ]
+  },
+  {
+   "id": "french-language:french-phrase-for-asking-or-giving-directions",
+   "prompt": "Name a French phrase for asking or giving directions.",
+   "topic": "Vocabulary: Travel",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Où est...?",
+     "p": 0.16
+    },
+    {
+     "main": "À droite",
+     "p": 0.13
+    },
+    {
+     "main": "À gauche",
+     "p": 0.12
+    },
+    {
+     "main": "Tout droit",
+     "p": 0.1
+    },
+    {
+     "main": "Près",
+     "p": 0.086
+    },
+    {
+     "main": "Loin",
+     "p": 0.074
+    },
+    {
+     "main": "Tournez",
+     "p": 0.038
+    },
+    {
+     "main": "Continuez",
+     "p": 0.033
+    },
+    {
+     "main": "À côté de",
+     "p": 0.03
+    },
+    {
+     "main": "En face de",
+     "p": 0.026
+    },
+    {
+     "main": "Traversez",
+     "p": 0.024
+    },
+    {
+     "main": "Au coin",
+     "p": 0.021
+    },
+    {
+     "main": "Derrière",
+     "p": 0.0019
+    },
+    {
+     "main": "Devant",
+     "p": 0.0016
+    },
+    {
+     "main": "Entre",
+     "p": 0.0014
+    },
+    {
+     "main": "Au bout de la rue",
+     "p": 0.0012
+    },
+    {
+     "main": "Par ici",
+     "p": 0.0011
+    },
+    {
+     "main": "Par là",
+     "p": 0.00094
+    },
+    {
+     "main": "Nord",
+     "p": 0.00081
+    },
+    {
+     "main": "Sud",
+     "p": 0.00071
+    },
+    {
+     "main": "Est",
+     "p": 0.00062
+    },
+    {
+     "main": "Ouest",
+     "p": 0.00054
+    },
+    {
+     "main": "Comment aller à...?",
+     "p": 0.00047
+    },
+    {
+     "main": "Le carrefour",
+     "p": 0.00041
+    },
+    {
+     "main": "Au feu rouge",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "A la derecha",
+    "Links",
+    "A sinistra"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-part-of-a",
+   "prompt": "Name a French word for a part of a car or for driving.",
+   "topic": "Vocabulary: Travel",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Volant",
+     "p": 0.16
+    },
+    {
+     "main": "Pneu",
+     "p": 0.13
+    },
+    {
+     "main": "Roue",
+     "p": 0.12
+    },
+    {
+     "main": "Moteur",
+     "p": 0.1
+    },
+    {
+     "main": "Frein",
+     "p": 0.086
+    },
+    {
+     "main": "Essence",
+     "p": 0.074
+    },
+    {
+     "main": "Portière",
+     "p": 0.038
+    },
+    {
+     "main": "Vitre",
+     "p": 0.033
+    },
+    {
+     "main": "Ceinture de sécurité",
+     "p": 0.03
+    },
+    {
+     "main": "Permis de conduire",
+     "p": 0.026
+    },
+    {
+     "main": "Conduire",
+     "p": 0.024
+    },
+    {
+     "main": "Klaxon",
+     "p": 0.021
+    },
+    {
+     "main": "Pare-brise",
+     "p": 0.0019
+    },
+    {
+     "main": "Coffre",
+     "p": 0.0016
+    },
+    {
+     "main": "Phares",
+     "p": 0.0014
+    },
+    {
+     "main": "Accélérateur",
+     "p": 0.0012
+    },
+    {
+     "main": "Rétroviseur",
+     "p": 0.0011
+    },
+    {
+     "main": "Capot",
+     "p": 0.00094
+    },
+    {
+     "main": "Plaque d'immatriculation",
+     "p": 0.00081
+    },
+    {
+     "main": "Embrayage",
+     "p": 0.00071
+    },
+    {
+     "main": "Station-service",
+     "p": 0.00062
+    },
+    {
+     "main": "Siège",
+     "p": 0.00054
+    },
+    {
+     "main": "Clignotant",
+     "p": 0.00047
+    },
+    {
+     "main": "Essuie-glace",
+     "p": 0.00041
+    },
+    {
+     "main": "Boîte de vitesses",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Volante",
+    "Lenkrad",
+    "Sterzo"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-school-person-or",
+   "prompt": "Name a French word for a school person or place.",
+   "topic": "Vocabulary: School",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Professeur",
+     "p": 0.16
+    },
+    {
+     "main": "Élève",
+     "p": 0.13
+    },
+    {
+     "main": "Étudiant",
+     "p": 0.12
+    },
+    {
+     "main": "Directeur",
+     "p": 0.1
+    },
+    {
+     "main": "Bibliothèque",
+     "p": 0.086
+    },
+    {
+     "main": "Cantine",
+     "p": 0.074
+    },
+    {
+     "main": "Gymnase",
+     "p": 0.038
+    },
+    {
+     "main": "Couloir",
+     "p": 0.033
+    },
+    {
+     "main": "Bureau",
+     "p": 0.03
+    },
+    {
+     "main": "Infirmière",
+     "p": 0.026
+    },
+    {
+     "main": "Salle de classe",
+     "p": 0.024
+    },
+    {
+     "main": "Cour de récréation",
+     "p": 0.021
+    },
+    {
+     "main": "Laboratoire",
+     "p": 0.0019
+    },
+    {
+     "main": "Proviseur",
+     "p": 0.0016
+    },
+    {
+     "main": "Surveillant",
+     "p": 0.0014
+    },
+    {
+     "main": "Conseiller d'orientation",
+     "p": 0.0012
+    },
+    {
+     "main": "Casier",
+     "p": 0.0011
+    },
+    {
+     "main": "Amphithéâtre",
+     "p": 0.00094
+    },
+    {
+     "main": "Lycée",
+     "p": 0.00081
+    },
+    {
+     "main": "Collège",
+     "p": 0.00071
+    },
+    {
+     "main": "École primaire",
+     "p": 0.00062
+    },
+    {
+     "main": "Maternelle",
+     "p": 0.00054
+    },
+    {
+     "main": "Réfectoire",
+     "p": 0.00047
+    },
+    {
+     "main": "Secrétariat",
+     "p": 0.00041
+    },
+    {
+     "main": "CDI",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Escuela",
+    "Schule",
+    "Scuola"
+   ]
+  },
+  {
+   "id": "french-language:french-verb-used-at-school",
+   "prompt": "Name a French verb used at school.",
+   "topic": "Vocabulary: School",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Étudier",
+     "p": 0.16
+    },
+    {
+     "main": "Apprendre",
+     "p": 0.13
+    },
+    {
+     "main": "Lire",
+     "p": 0.12
+    },
+    {
+     "main": "Écrire",
+     "p": 0.1
+    },
+    {
+     "main": "Enseigner",
+     "p": 0.086
+    },
+    {
+     "main": "Parler",
+     "p": 0.074
+    },
+    {
+     "main": "Écouter",
+     "p": 0.038
+    },
+    {
+     "main": "Répondre",
+     "p": 0.033
+    },
+    {
+     "main": "Demander",
+     "p": 0.03
+    },
+    {
+     "main": "Dessiner",
+     "p": 0.026
+    },
+    {
+     "main": "Réviser",
+     "p": 0.024
+    },
+    {
+     "main": "Prendre des notes",
+     "p": 0.021
+    },
+    {
+     "main": "Rechercher",
+     "p": 0.0019
+    },
+    {
+     "main": "Rendre les devoirs",
+     "p": 0.0016
+    },
+    {
+     "main": "Mémoriser",
+     "p": 0.0014
+    },
+    {
+     "main": "Calculer",
+     "p": 0.0012
+    },
+    {
+     "main": "Expliquer",
+     "p": 0.0011
+    },
+    {
+     "main": "Comprendre",
+     "p": 0.00094
+    },
+    {
+     "main": "Copier",
+     "p": 0.00081
+    },
+    {
+     "main": "Réussir",
+     "p": 0.00071
+    },
+    {
+     "main": "Échouer",
+     "p": 0.00062
+    },
+    {
+     "main": "Redoubler",
+     "p": 0.00054
+    },
+    {
+     "main": "Passer un examen",
+     "p": 0.00047
+    },
+    {
+     "main": "Lever la main",
+     "p": 0.00041
+    },
+    {
+     "main": "Corriger",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Estudiar",
+    "Lernen",
+    "Studiare"
+   ]
+  },
+  {
+   "id": "french-language:french-verb-for-something-you-do-for",
+   "prompt": "Name a French verb for something you do for fun.",
+   "topic": "Vocabulary: Actions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Jouer",
+     "p": 0.16
+    },
+    {
+     "main": "Danser",
+     "p": 0.13
+    },
+    {
+     "main": "Chanter",
+     "p": 0.12
+    },
+    {
+     "main": "Nager",
+     "p": 0.1
+    },
+    {
+     "main": "Lire",
+     "p": 0.086
+    },
+    {
+     "main": "Regarder la télé",
+     "p": 0.074
+    },
+    {
+     "main": "Écouter de la musique",
+     "p": 0.038
+    },
+    {
+     "main": "Aller au cinéma",
+     "p": 0.033
+    },
+    {
+     "main": "Faire du vélo",
+     "p": 0.03
+    },
+    {
+     "main": "Se promener",
+     "p": 0.027
+    },
+    {
+     "main": "Dessiner",
+     "p": 0.024
+    },
+    {
+     "main": "Faire du patin",
+     "p": 0.021
+    },
+    {
+     "main": "Jouer de la guitare",
+     "p": 0.0019
+    },
+    {
+     "main": "Faire de la randonnée",
+     "p": 0.0016
+    },
+    {
+     "main": "Pêcher",
+     "p": 0.0014
+    },
+    {
+     "main": "Faire du camping",
+     "p": 0.0012
+    },
+    {
+     "main": "Jouer aux jeux vidéo",
+     "p": 0.0011
+    },
+    {
+     "main": "Faire du shopping",
+     "p": 0.00094
+    },
+    {
+     "main": "Sortir avec des amis",
+     "p": 0.00082
+    },
+    {
+     "main": "Prendre des photos",
+     "p": 0.00071
+    },
+    {
+     "main": "Faire du ski",
+     "p": 0.00062
+    },
+    {
+     "main": "Surfer sur Internet",
+     "p": 0.00054
+    },
+    {
+     "main": "Cuisiner",
+     "p": 0.00047
+    },
+    {
+     "main": "Peindre",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Bailar",
+    "Tanzen",
+    "Ballare"
+   ]
+  },
+  {
+   "id": "french-language:french-verb-for-an-action-with-the",
+   "prompt": "Name a French verb for an action with the body.",
+   "topic": "Vocabulary: Actions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Marcher",
+     "p": 0.16
+    },
+    {
+     "main": "Courir",
+     "p": 0.13
+    },
+    {
+     "main": "Sauter",
+     "p": 0.12
+    },
+    {
+     "main": "S'asseoir",
+     "p": 0.1
+    },
+    {
+     "main": "Dormir",
+     "p": 0.086
+    },
+    {
+     "main": "Manger",
+     "p": 0.074
+    },
+    {
+     "main": "Embrasser",
+     "p": 0.038
+    },
+    {
+     "main": "Toucher",
+     "p": 0.033
+    },
+    {
+     "main": "Respirer",
+     "p": 0.03
+    },
+    {
+     "main": "Pleurer",
+     "p": 0.026
+    },
+    {
+     "main": "Rire",
+     "p": 0.024
+    },
+    {
+     "main": "Sourire",
+     "p": 0.021
+    },
+    {
+     "main": "Éternuer",
+     "p": 0.0019
+    },
+    {
+     "main": "Tousser",
+     "p": 0.0016
+    },
+    {
+     "main": "Bâiller",
+     "p": 0.0014
+    },
+    {
+     "main": "Cligner des yeux",
+     "p": 0.0012
+    },
+    {
+     "main": "Applaudir",
+     "p": 0.0011
+    },
+    {
+     "main": "Crier",
+     "p": 0.00094
+    },
+    {
+     "main": "Chuchoter",
+     "p": 0.00081
+    },
+    {
+     "main": "Donner un coup de pied",
+     "p": 0.00071
+    },
+    {
+     "main": "Pousser",
+     "p": 0.00062
+    },
+    {
+     "main": "Tirer",
+     "p": 0.00054
+    },
+    {
+     "main": "S'agenouiller",
+     "p": 0.00047
+    },
+    {
+     "main": "Se pencher",
+     "p": 0.00041
+    },
+    {
+     "main": "Hocher la tête",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Caminar",
+    "Laufen",
+    "Camminare"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-an-accessory-or-piece",
+   "prompt": "Name a French word for an accessory or piece of jewelry.",
+   "topic": "Vocabulary: Clothing",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Montre",
+     "p": 0.16
+    },
+    {
+     "main": "Bague",
+     "p": 0.13
+    },
+    {
+     "main": "Collier",
+     "p": 0.12
+    },
+    {
+     "main": "Boucles d'oreilles",
+     "p": 0.1
+    },
+    {
+     "main": "Casquette",
+     "p": 0.086
+    },
+    {
+     "main": "Sac",
+     "p": 0.074
+    },
+    {
+     "main": "Bracelet",
+     "p": 0.038
+    },
+    {
+     "main": "Lunettes de soleil",
+     "p": 0.033
+    },
+    {
+     "main": "Écharpe",
+     "p": 0.03
+    },
+    {
+     "main": "Ceinture",
+     "p": 0.026
+    },
+    {
+     "main": "Portefeuille",
+     "p": 0.024
+    },
+    {
+     "main": "Chapeau",
+     "p": 0.021
+    },
+    {
+     "main": "Gants",
+     "p": 0.0019
+    },
+    {
+     "main": "Cravate",
+     "p": 0.0016
+    },
+    {
+     "main": "Sac à dos",
+     "p": 0.0014
+    },
+    {
+     "main": "Parapluie",
+     "p": 0.0012
+    },
+    {
+     "main": "Broche",
+     "p": 0.0011
+    },
+    {
+     "main": "Serre-tête",
+     "p": 0.00094
+    },
+    {
+     "main": "Lunettes",
+     "p": 0.00081
+    },
+    {
+     "main": "Porte-monnaie",
+     "p": 0.00071
+    },
+    {
+     "main": "Foulard",
+     "p": 0.00062
+    },
+    {
+     "main": "Nœud papillon",
+     "p": 0.00054
+    },
+    {
+     "main": "Bonnet",
+     "p": 0.00047
+    },
+    {
+     "main": "Béret",
+     "p": 0.00041
+    },
+    {
+     "main": "Pendentif",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Reloj",
+    "Uhr",
+    "Orologio"
+   ]
+  },
+  {
+   "id": "french-language:french-phrase-used-when-shopping-for-clothes",
+   "prompt": "Name a French phrase used when shopping for clothes.",
+   "topic": "Vocabulary: Clothing",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Combien ça coûte?",
+     "p": 0.16
+    },
+    {
+     "main": "Quelle taille faites-vous?",
+     "p": 0.13
+    },
+    {
+     "main": "Cabine d'essayage",
+     "p": 0.12
+    },
+    {
+     "main": "Ça me va bien",
+     "p": 0.1
+    },
+    {
+     "main": "En solde",
+     "p": 0.086
+    },
+    {
+     "main": "C'est trop cher",
+     "p": 0.074
+    },
+    {
+     "main": "C'est trop grand",
+     "p": 0.038
+    },
+    {
+     "main": "C'est trop petit",
+     "p": 0.033
+    },
+    {
+     "main": "Je peux l'essayer?",
+     "p": 0.03
+    },
+    {
+     "main": "Réduction",
+     "p": 0.026
+    },
+    {
+     "main": "Soldes",
+     "p": 0.024
+    },
+    {
+     "main": "Bonne affaire",
+     "p": 0.021
+    },
+    {
+     "main": "Carte bancaire",
+     "p": 0.0019
+    },
+    {
+     "main": "En espèces",
+     "p": 0.0016
+    },
+    {
+     "main": "Ticket de caisse",
+     "p": 0.0014
+    },
+    {
+     "main": "Vous l'avez en bleu?",
+     "p": 0.0012
+    },
+    {
+     "main": "Taille moyenne",
+     "p": 0.0011
+    },
+    {
+     "main": "Pointure",
+     "p": 0.00094
+    },
+    {
+     "main": "Essayer",
+     "p": 0.00081
+    },
+    {
+     "main": "Rembourser",
+     "p": 0.00071
+    },
+    {
+     "main": "Échanger",
+     "p": 0.00062
+    },
+    {
+     "main": "Vendeur",
+     "p": 0.00054
+    },
+    {
+     "main": "Vitrine",
+     "p": 0.00047
+    },
+    {
+     "main": "Faire du lèche-vitrine",
+     "p": 0.00041
+    },
+    {
+     "main": "Je regarde seulement",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Cuánto cuesta",
+    "Wie viel kostet das",
+    "Quanto costa"
+   ]
+  },
+  {
+   "id": "french-language:french-verb-for-using-a-computer-or",
+   "prompt": "Name a French verb for using a computer or phone.",
+   "topic": "Vocabulary: Technology",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Appeler",
+     "p": 0.16
+    },
+    {
+     "main": "Écrire",
+     "p": 0.13
+    },
+    {
+     "main": "Envoyer un texto",
+     "p": 0.12
+    },
+    {
+     "main": "Chercher",
+     "p": 0.1
+    },
+    {
+     "main": "Télécharger",
+     "p": 0.086
+    },
+    {
+     "main": "Naviguer",
+     "p": 0.074
+    },
+    {
+     "main": "Cliquer",
+     "p": 0.038
+    },
+    {
+     "main": "Sauvegarder",
+     "p": 0.033
+    },
+    {
+     "main": "Imprimer",
+     "p": 0.03
+    },
+    {
+     "main": "Partager",
+     "p": 0.026
+    },
+    {
+     "main": "Effacer",
+     "p": 0.024
+    },
+    {
+     "main": "Enregistrer",
+     "p": 0.021
+    },
+    {
+     "main": "Taper",
+     "p": 0.0019
+    },
+    {
+     "main": "Redémarrer",
+     "p": 0.0016
+    },
+    {
+     "main": "Recharger",
+     "p": 0.0014
+    },
+    {
+     "main": "Se connecter",
+     "p": 0.0012
+    },
+    {
+     "main": "Se déconnecter",
+     "p": 0.0011
+    },
+    {
+     "main": "Envoyer un mail",
+     "p": 0.00094
+    },
+    {
+     "main": "Envoyer un courriel",
+     "p": 0.00081
+    },
+    {
+     "main": "Tchatter",
+     "p": 0.00071
+    },
+    {
+     "main": "Publier",
+     "p": 0.00062
+    },
+    {
+     "main": "Bloquer",
+     "p": 0.00054
+    },
+    {
+     "main": "Mettre à jour",
+     "p": 0.00047
+    },
+    {
+     "main": "Copier-coller",
+     "p": 0.00041
+    },
+    {
+     "main": "Zoomer",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Descargar",
+    "Herunterladen",
+    "Scaricare"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-store-or-business",
+   "prompt": "Name a French word for a store or business.",
+   "topic": "Vocabulary: City",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Boulangerie",
+     "p": 0.16
+    },
+    {
+     "main": "Pâtisserie",
+     "p": 0.13
+    },
+    {
+     "main": "Pharmacie",
+     "p": 0.12
+    },
+    {
+     "main": "Supermarché",
+     "p": 0.1
+    },
+    {
+     "main": "Librairie",
+     "p": 0.086
+    },
+    {
+     "main": "Marché",
+     "p": 0.074
+    },
+    {
+     "main": "Boucherie",
+     "p": 0.038
+    },
+    {
+     "main": "Fromagerie",
+     "p": 0.033
+    },
+    {
+     "main": "Charcuterie",
+     "p": 0.03
+    },
+    {
+     "main": "Épicerie",
+     "p": 0.026
+    },
+    {
+     "main": "Poissonnerie",
+     "p": 0.024
+    },
+    {
+     "main": "Bijouterie",
+     "p": 0.021
+    },
+    {
+     "main": "Papeterie",
+     "p": 0.0019
+    },
+    {
+     "main": "Fleuriste",
+     "p": 0.0016
+    },
+    {
+     "main": "Coiffeur",
+     "p": 0.0014
+    },
+    {
+     "main": "Quincaillerie",
+     "p": 0.0012
+    },
+    {
+     "main": "Laverie",
+     "p": 0.0011
+    },
+    {
+     "main": "Pressing",
+     "p": 0.00094
+    },
+    {
+     "main": "Tabac",
+     "p": 0.00081
+    },
+    {
+     "main": "Opticien",
+     "p": 0.00071
+    },
+    {
+     "main": "Bureau de poste",
+     "p": 0.00062
+    },
+    {
+     "main": "Kiosque",
+     "p": 0.00054
+    },
+    {
+     "main": "Chocolaterie",
+     "p": 0.00047
+    },
+    {
+     "main": "Crèmerie",
+     "p": 0.00041
+    },
+    {
+     "main": "Droguerie",
+     "p": 0.00035
+    },
+    {
+     "main": "Brasserie",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Panadería",
+    "Bäckerei",
+    "Panetteria"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-something-you-see-on",
+   "prompt": "Name a French word for something you see on the street.",
+   "topic": "Vocabulary: City",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Rue",
+     "p": 0.16
+    },
+    {
+     "main": "Feu rouge",
+     "p": 0.13
+    },
+    {
+     "main": "Voiture",
+     "p": 0.12
+    },
+    {
+     "main": "Trottoir",
+     "p": 0.1
+    },
+    {
+     "main": "Bâtiment",
+     "p": 0.086
+    },
+    {
+     "main": "Arrêt de bus",
+     "p": 0.074
+    },
+    {
+     "main": "Coin",
+     "p": 0.038
+    },
+    {
+     "main": "Panneau",
+     "p": 0.033
+    },
+    {
+     "main": "Pont",
+     "p": 0.03
+    },
+    {
+     "main": "Place",
+     "p": 0.026
+    },
+    {
+     "main": "Avenue",
+     "p": 0.024
+    },
+    {
+     "main": "Boulevard",
+     "p": 0.021
+    },
+    {
+     "main": "Passage piéton",
+     "p": 0.0019
+    },
+    {
+     "main": "Lampadaire",
+     "p": 0.0016
+    },
+    {
+     "main": "Boîte aux lettres",
+     "p": 0.0014
+    },
+    {
+     "main": "Rond-point",
+     "p": 0.0012
+    },
+    {
+     "main": "Fontaine",
+     "p": 0.0011
+    },
+    {
+     "main": "Statue",
+     "p": 0.00094
+    },
+    {
+     "main": "Poubelle",
+     "p": 0.00081
+    },
+    {
+     "main": "Banc",
+     "p": 0.00071
+    },
+    {
+     "main": "Kiosque",
+     "p": 0.00062
+    },
+    {
+     "main": "Bouche d'incendie",
+     "p": 0.00054
+    },
+    {
+     "main": "Terrasse de café",
+     "p": 0.00047
+    },
+    {
+     "main": "Nid-de-poule",
+     "p": 0.00041
+    },
+    {
+     "main": "Carrefour",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Calle",
+    "Straße",
+    "Strada"
+   ]
+  },
+  {
+   "id": "french-language:french-expression-of-emotion-that-takes-the",
+   "prompt": "Name a French expression of emotion that takes the subjunctive.",
+   "topic": "Grammar: Subjunctive",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Je suis content que",
+     "p": 0.16
+    },
+    {
+     "main": "J'ai peur que",
+     "p": 0.13
+    },
+    {
+     "main": "Je regrette que",
+     "p": 0.12
+    },
+    {
+     "main": "C'est dommage que",
+     "p": 0.1
+    },
+    {
+     "main": "Je suis triste que",
+     "p": 0.086
+    },
+    {
+     "main": "Je suis surpris que",
+     "p": 0.074
+    },
+    {
+     "main": "Je suis heureux que",
+     "p": 0.038
+    },
+    {
+     "main": "Ça m'étonne que",
+     "p": 0.033
+    },
+    {
+     "main": "J'aime que",
+     "p": 0.03
+    },
+    {
+     "main": "Je crains que",
+     "p": 0.027
+    },
+    {
+     "main": "Je suis désolé que",
+     "p": 0.024
+    },
+    {
+     "main": "Ça me fait plaisir que",
+     "p": 0.021
+    },
+    {
+     "main": "Je suis furieux que",
+     "p": 0.0019
+    },
+    {
+     "main": "Ça m'énerve que",
+     "p": 0.0016
+    },
+    {
+     "main": "Je suis ravi que",
+     "p": 0.0014
+    },
+    {
+     "main": "Je suis fier que",
+     "p": 0.0012
+    },
+    {
+     "main": "C'est triste que",
+     "p": 0.0011
+    },
+    {
+     "main": "Ça m'inquiète que",
+     "p": 0.00094
+    },
+    {
+     "main": "Je suis déçu que",
+     "p": 0.00082
+    },
+    {
+     "main": "Ça me gêne que",
+     "p": 0.00071
+    },
+    {
+     "main": "Je m'étonne que",
+     "p": 0.00062
+    },
+    {
+     "main": "C'est incroyable que",
+     "p": 0.00054
+    },
+    {
+     "main": "Ça me dérange que",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Je crois que",
+    "Je sais que",
+    "Il est vrai que"
+   ]
+  },
+  {
+   "id": "french-language:french-impersonal-expression",
+   "prompt": "Name a French impersonal expression.",
+   "topic": "Grammar: Subjunctive",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Il faut que",
+     "p": 0.16
+    },
+    {
+     "main": "Il est important que",
+     "p": 0.13
+    },
+    {
+     "main": "Il est nécessaire que",
+     "p": 0.12
+    },
+    {
+     "main": "Il est possible que",
+     "p": 0.1
+    },
+    {
+     "main": "Il vaut mieux que",
+     "p": 0.086
+    },
+    {
+     "main": "Il y a",
+     "p": 0.074
+    },
+    {
+     "main": "Il est impossible que",
+     "p": 0.038
+    },
+    {
+     "main": "Il est bon que",
+     "p": 0.033
+    },
+    {
+     "main": "Il est rare que",
+     "p": 0.03
+    },
+    {
+     "main": "Il est essentiel que",
+     "p": 0.027
+    },
+    {
+     "main": "Il pleut",
+     "p": 0.024
+    },
+    {
+     "main": "Il fait beau",
+     "p": 0.021
+    },
+    {
+     "main": "Il est douteux que",
+     "p": 0.0019
+    },
+    {
+     "main": "Il est temps que",
+     "p": 0.0016
+    },
+    {
+     "main": "Il semble que",
+     "p": 0.0014
+    },
+    {
+     "main": "Il se peut que",
+     "p": 0.0012
+    },
+    {
+     "main": "Il suffit de",
+     "p": 0.0011
+    },
+    {
+     "main": "Il s'agit de",
+     "p": 0.00094
+    },
+    {
+     "main": "Il paraît que",
+     "p": 0.00082
+    },
+    {
+     "main": "Il est évident que",
+     "p": 0.00071
+    },
+    {
+     "main": "Il est certain que",
+     "p": 0.00062
+    },
+    {
+     "main": "Il manque",
+     "p": 0.00054
+    },
+    {
+     "main": "Il reste",
+     "p": 0.00047
+    },
+    {
+     "main": "Il est dommage que",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Es importante que",
+    "Es ist wichtig",
+    "È importante"
+   ]
+  },
+  {
+   "id": "french-language:french-conjunction-that-takes-the-subjunctive",
+   "prompt": "Name a French conjunction that takes the subjunctive.",
+   "topic": "Grammar: Subjunctive",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Pour que",
+     "p": 0.16
+    },
+    {
+     "main": "Avant que",
+     "p": 0.13
+    },
+    {
+     "main": "Bien que",
+     "p": 0.12
+    },
+    {
+     "main": "Jusqu'à ce que",
+     "p": 0.1
+    },
+    {
+     "main": "À moins que",
+     "p": 0.086
+    },
+    {
+     "main": "Sans que",
+     "p": 0.074
+    },
+    {
+     "main": "Afin que",
+     "p": 0.038
+    },
+    {
+     "main": "Quoique",
+     "p": 0.033
+    },
+    {
+     "main": "À condition que",
+     "p": 0.03
+    },
+    {
+     "main": "En attendant que",
+     "p": 0.027
+    },
+    {
+     "main": "De peur que",
+     "p": 0.024
+    },
+    {
+     "main": "Pourvu que",
+     "p": 0.021
+    },
+    {
+     "main": "De crainte que",
+     "p": 0.0019
+    },
+    {
+     "main": "Malgré que",
+     "p": 0.0016
+    },
+    {
+     "main": "Encore que",
+     "p": 0.0014
+    },
+    {
+     "main": "Où que",
+     "p": 0.0012
+    },
+    {
+     "main": "Qui que",
+     "p": 0.0011
+    },
+    {
+     "main": "Quoi que",
+     "p": 0.00094
+    },
+    {
+     "main": "Soit que",
+     "p": 0.00082
+    },
+    {
+     "main": "Non que",
+     "p": 0.00071
+    },
+    {
+     "main": "Pour peu que",
+     "p": 0.00062
+    },
+    {
+     "main": "En sorte que",
+     "p": 0.00054
+    },
+    {
+     "main": "De sorte que",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Parce que",
+    "Mais",
+    "Et"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-pet-or-farm",
+   "prompt": "Name a French word for a pet or farm animal.",
+   "topic": "Vocabulary: Animals",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Chien",
+     "p": 0.16
+    },
+    {
+     "main": "Chat",
+     "p": 0.13
+    },
+    {
+     "main": "Cheval",
+     "p": 0.12
+    },
+    {
+     "main": "Vache",
+     "p": 0.1
+    },
+    {
+     "main": "Cochon",
+     "p": 0.086
+    },
+    {
+     "main": "Poule",
+     "p": 0.074
+    },
+    {
+     "main": "Mouton",
+     "p": 0.038
+    },
+    {
+     "main": "Chèvre",
+     "p": 0.033
+    },
+    {
+     "main": "Canard",
+     "p": 0.03
+    },
+    {
+     "main": "Lapin",
+     "p": 0.026
+    },
+    {
+     "main": "Âne",
+     "p": 0.024
+    },
+    {
+     "main": "Coq",
+     "p": 0.021
+    },
+    {
+     "main": "Hamster",
+     "p": 0.0019
+    },
+    {
+     "main": "Poisson rouge",
+     "p": 0.0016
+    },
+    {
+     "main": "Tortue",
+     "p": 0.0014
+    },
+    {
+     "main": "Oiseau",
+     "p": 0.0012
+    },
+    {
+     "main": "Perroquet",
+     "p": 0.0011
+    },
+    {
+     "main": "Taureau",
+     "p": 0.00094
+    },
+    {
+     "main": "Agneau",
+     "p": 0.00081
+    },
+    {
+     "main": "Dinde",
+     "p": 0.00071
+    },
+    {
+     "main": "Veau",
+     "p": 0.00062
+    },
+    {
+     "main": "Jument",
+     "p": 0.00054
+    },
+    {
+     "main": "Poussin",
+     "p": 0.00047
+    },
+    {
+     "main": "Cochon d'Inde",
+     "p": 0.00041
+    },
+    {
+     "main": "Oie",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Perro",
+    "Hund",
+    "Cane"
+   ]
+  },
+  {
+   "id": "french-language:french-word-about-money-or-banking",
+   "prompt": "Name a French word about money or banking.",
+   "topic": "Vocabulary: Work",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Argent",
+     "p": 0.16
+    },
+    {
+     "main": "Banque",
+     "p": 0.13
+    },
+    {
+     "main": "Carte",
+     "p": 0.12
+    },
+    {
+     "main": "Espèces",
+     "p": 0.1
+    },
+    {
+     "main": "Prix",
+     "p": 0.086
+    },
+    {
+     "main": "Payer",
+     "p": 0.074
+    },
+    {
+     "main": "Compte",
+     "p": 0.038
+    },
+    {
+     "main": "Distributeur",
+     "p": 0.033
+    },
+    {
+     "main": "Économiser",
+     "p": 0.03
+    },
+    {
+     "main": "Dépenser",
+     "p": 0.026
+    },
+    {
+     "main": "Monnaie",
+     "p": 0.024
+    },
+    {
+     "main": "Euro",
+     "p": 0.021
+    },
+    {
+     "main": "Billet",
+     "p": 0.0019
+    },
+    {
+     "main": "Prêt",
+     "p": 0.0016
+    },
+    {
+     "main": "Dette",
+     "p": 0.0014
+    },
+    {
+     "main": "Salaire",
+     "p": 0.0012
+    },
+    {
+     "main": "Impôt",
+     "p": 0.0011
+    },
+    {
+     "main": "Chèque",
+     "p": 0.00094
+    },
+    {
+     "main": "Facture",
+     "p": 0.00081
+    },
+    {
+     "main": "Budget",
+     "p": 0.00071
+    },
+    {
+     "main": "Fric",
+     "p": 0.00062
+    },
+    {
+     "main": "Pognon",
+     "p": 0.00054
+    },
+    {
+     "main": "Carte de crédit",
+     "p": 0.00047
+    },
+    {
+     "main": "Intérêt",
+     "p": 0.00041
+    },
+    {
+     "main": "Reçu",
+     "p": 0.00035
+    },
+    {
+     "main": "Virement",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Dinero",
+    "Geld",
+    "Soldi"
+   ]
+  },
+  {
+   "id": "french-language:french-word-about-the-workplace",
+   "prompt": "Name a French word about the workplace.",
+   "topic": "Vocabulary: Work",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Travail",
+     "p": 0.16
+    },
+    {
+     "main": "Bureau",
+     "p": 0.13
+    },
+    {
+     "main": "Patron",
+     "p": 0.12
+    },
+    {
+     "main": "Employé",
+     "p": 0.1
+    },
+    {
+     "main": "Réunion",
+     "p": 0.086
+    },
+    {
+     "main": "Salaire",
+     "p": 0.074
+    },
+    {
+     "main": "Entretien",
+     "p": 0.038
+    },
+    {
+     "main": "Entreprise",
+     "p": 0.033
+    },
+    {
+     "main": "Collègue",
+     "p": 0.03
+    },
+    {
+     "main": "Horaire",
+     "p": 0.026
+    },
+    {
+     "main": "CV",
+     "p": 0.024
+    },
+    {
+     "main": "Contrat",
+     "p": 0.021
+    },
+    {
+     "main": "Candidature",
+     "p": 0.0019
+    },
+    {
+     "main": "Poste",
+     "p": 0.0016
+    },
+    {
+     "main": "Promotion",
+     "p": 0.0014
+    },
+    {
+     "main": "Licencier",
+     "p": 0.0012
+    },
+    {
+     "main": "Embaucher",
+     "p": 0.0011
+    },
+    {
+     "main": "Directeur",
+     "p": 0.00094
+    },
+    {
+     "main": "Syndicat",
+     "p": 0.00081
+    },
+    {
+     "main": "Retraite",
+     "p": 0.00071
+    },
+    {
+     "main": "Congés payés",
+     "p": 0.00062
+    },
+    {
+     "main": "Heures supplémentaires",
+     "p": 0.00054
+    },
+    {
+     "main": "Chômage",
+     "p": 0.00047
+    },
+    {
+     "main": "Boulot",
+     "p": 0.00041
+    },
+    {
+     "main": "Stage",
+     "p": 0.00035
+    },
+    {
+     "main": "Grève",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Trabajo",
+    "Arbeit",
+    "Lavoro"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-an-illness-or-symptom",
+   "prompt": "Name a French word for an illness or symptom.",
+   "topic": "Vocabulary: Health",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Fièvre",
+     "p": 0.16
+    },
+    {
+     "main": "Toux",
+     "p": 0.13
+    },
+    {
+     "main": "Grippe",
+     "p": 0.12
+    },
+    {
+     "main": "Rhume",
+     "p": 0.1
+    },
+    {
+     "main": "Mal de tête",
+     "p": 0.086
+    },
+    {
+     "main": "Mal au ventre",
+     "p": 0.074
+    },
+    {
+     "main": "Nausée",
+     "p": 0.038
+    },
+    {
+     "main": "Allergie",
+     "p": 0.033
+    },
+    {
+     "main": "Éternuement",
+     "p": 0.03
+    },
+    {
+     "main": "Vertige",
+     "p": 0.026
+    },
+    {
+     "main": "Infection",
+     "p": 0.024
+    },
+    {
+     "main": "Mal de gorge",
+     "p": 0.021
+    },
+    {
+     "main": "Varicelle",
+     "p": 0.0019
+    },
+    {
+     "main": "Rougeole",
+     "p": 0.0016
+    },
+    {
+     "main": "Diarrhée",
+     "p": 0.0014
+    },
+    {
+     "main": "Vomissement",
+     "p": 0.0012
+    },
+    {
+     "main": "Frissons",
+     "p": 0.0011
+    },
+    {
+     "main": "Insolation",
+     "p": 0.00094
+    },
+    {
+     "main": "Démangeaison",
+     "p": 0.00081
+    },
+    {
+     "main": "Nez qui coule",
+     "p": 0.00071
+    },
+    {
+     "main": "Asthme",
+     "p": 0.00062
+    },
+    {
+     "main": "Fatigue",
+     "p": 0.00054
+    },
+    {
+     "main": "Fracture",
+     "p": 0.00047
+    },
+    {
+     "main": "Coup de soleil",
+     "p": 0.00041
+    },
+    {
+     "main": "Angine",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Fiebre",
+    "Fieber",
+    "Febbre"
+   ]
+  },
+  {
+   "id": "french-language:french-expression-with-avoir-mal-a",
+   "prompt": "Name a French expression with \"avoir mal à.\"",
+   "topic": "Vocabulary: Health",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "J'ai mal à la tête",
+     "p": 0.18
+    },
+    {
+     "main": "J'ai mal au ventre",
+     "p": 0.15
+    },
+    {
+     "main": "J'ai mal aux dents",
+     "p": 0.13
+    },
+    {
+     "main": "J'ai mal au dos",
+     "p": 0.11
+    },
+    {
+     "main": "J'ai mal à la gorge",
+     "p": 0.097
+    },
+    {
+     "main": "J'ai mal aux pieds",
+     "p": 0.042
+    },
+    {
+     "main": "J'ai mal au bras",
+     "p": 0.038
+    },
+    {
+     "main": "J'ai mal à l'oreille",
+     "p": 0.034
+    },
+    {
+     "main": "J'ai mal au cœur",
+     "p": 0.03
+    },
+    {
+     "main": "Tu as mal où?",
+     "p": 0.027
+    },
+    {
+     "main": "J'ai mal aux yeux",
+     "p": 0.0021
+    },
+    {
+     "main": "J'ai mal au genou",
+     "p": 0.0018
+    },
+    {
+     "main": "J'ai mal à l'épaule",
+     "p": 0.0016
+    },
+    {
+     "main": "J'ai mal partout",
+     "p": 0.0014
+    },
+    {
+     "main": "J'ai mal au cou",
+     "p": 0.0012
+    },
+    {
+     "main": "J'ai mal aux jambes",
+     "p": 0.0011
+    },
+    {
+     "main": "Avoir mal au crâne",
+     "p": 0.00092
+    },
+    {
+     "main": "J'ai mal au doigt",
+     "p": 0.0008
+    },
+    {
+     "main": "Ça fait mal",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Me duele la cabeza",
+    "Mir tut der Kopf weh",
+    "Mi fa male la testa"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-body-organ-or",
+   "prompt": "Name a French word for a body organ or inner body part.",
+   "topic": "Vocabulary: Health",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Cœur",
+     "p": 0.16
+    },
+    {
+     "main": "Cerveau",
+     "p": 0.13
+    },
+    {
+     "main": "Poumons",
+     "p": 0.12
+    },
+    {
+     "main": "Estomac",
+     "p": 0.1
+    },
+    {
+     "main": "Foie",
+     "p": 0.086
+    },
+    {
+     "main": "Os",
+     "p": 0.074
+    },
+    {
+     "main": "Reins",
+     "p": 0.038
+    },
+    {
+     "main": "Sang",
+     "p": 0.033
+    },
+    {
+     "main": "Veines",
+     "p": 0.03
+    },
+    {
+     "main": "Intestins",
+     "p": 0.026
+    },
+    {
+     "main": "Peau",
+     "p": 0.024
+    },
+    {
+     "main": "Muscles",
+     "p": 0.021
+    },
+    {
+     "main": "Squelette",
+     "p": 0.0019
+    },
+    {
+     "main": "Colonne vertébrale",
+     "p": 0.0016
+    },
+    {
+     "main": "Côtes",
+     "p": 0.0014
+    },
+    {
+     "main": "Crâne",
+     "p": 0.0012
+    },
+    {
+     "main": "Vessie",
+     "p": 0.0011
+    },
+    {
+     "main": "Pancréas",
+     "p": 0.00094
+    },
+    {
+     "main": "Artères",
+     "p": 0.00081
+    },
+    {
+     "main": "Nerfs",
+     "p": 0.00071
+    },
+    {
+     "main": "Trachée",
+     "p": 0.00062
+    },
+    {
+     "main": "Œsophage",
+     "p": 0.00054
+    },
+    {
+     "main": "Appendice",
+     "p": 0.00047
+    },
+    {
+     "main": "Rate",
+     "p": 0.00041
+    },
+    {
+     "main": "Vésicule",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Corazón",
+    "Herz",
+    "Cuore"
+   ]
+  },
+  {
+   "id": "french-language:common-french-exclamation-or-interjection",
+   "prompt": "Name a common French exclamation or interjection.",
+   "topic": "Vocabulary: Expressions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Oh là là",
+     "p": 0.16
+    },
+    {
+     "main": "Zut",
+     "p": 0.13
+    },
+    {
+     "main": "Bravo",
+     "p": 0.12
+    },
+    {
+     "main": "Ouf",
+     "p": 0.1
+    },
+    {
+     "main": "Hein",
+     "p": 0.086
+    },
+    {
+     "main": "Allez",
+     "p": 0.074
+    },
+    {
+     "main": "Mon Dieu",
+     "p": 0.038
+    },
+    {
+     "main": "Bof",
+     "p": 0.033
+    },
+    {
+     "main": "Aïe",
+     "p": 0.03
+    },
+    {
+     "main": "Chut",
+     "p": 0.026
+    },
+    {
+     "main": "Voilà",
+     "p": 0.024
+    },
+    {
+     "main": "Super",
+     "p": 0.021
+    },
+    {
+     "main": "Mince",
+     "p": 0.0019
+    },
+    {
+     "main": "Purée",
+     "p": 0.0016
+    },
+    {
+     "main": "Sacrebleu",
+     "p": 0.0014
+    },
+    {
+     "main": "Youpi",
+     "p": 0.0012
+    },
+    {
+     "main": "Beurk",
+     "p": 0.0011
+    },
+    {
+     "main": "Miam",
+     "p": 0.00094
+    },
+    {
+     "main": "Ah bon",
+     "p": 0.00081
+    },
+    {
+     "main": "Tant pis",
+     "p": 0.00071
+    },
+    {
+     "main": "Bon courage",
+     "p": 0.00062
+    },
+    {
+     "main": "Chapeau",
+     "p": 0.00054
+    },
+    {
+     "main": "Ça alors",
+     "p": 0.00047
+    },
+    {
+     "main": "Pardon",
+     "p": 0.00041
+    },
+    {
+     "main": "Hop",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Ay caramba",
+    "Ach so",
+    "Mamma mia"
+   ]
+  },
+  {
+   "id": "french-language:french-proverb-or-saying",
+   "prompt": "Name a French proverb or saying.",
+   "topic": "Vocabulary: Expressions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "C'est la vie",
+     "p": 0.18
+    },
+    {
+     "main": "Petit à petit, l'oiseau fait son nid",
+     "p": 0.15
+    },
+    {
+     "main": "Qui vivra verra",
+     "p": 0.13
+    },
+    {
+     "main": "L'habit ne fait pas le moine",
+     "p": 0.11
+    },
+    {
+     "main": "Tout est bien qui finit bien",
+     "p": 0.097
+    },
+    {
+     "main": "Mieux vaut tard que jamais",
+     "p": 0.042
+    },
+    {
+     "main": "Après la pluie, le beau temps",
+     "p": 0.038
+    },
+    {
+     "main": "Qui se ressemble s'assemble",
+     "p": 0.034
+    },
+    {
+     "main": "Vouloir, c'est pouvoir",
+     "p": 0.03
+    },
+    {
+     "main": "Il ne faut pas vendre la peau de l'ours",
+     "p": 0.027
+    },
+    {
+     "main": "Quand le chat n'est pas là, les souris dansent",
+     "p": 0.0021
+    },
+    {
+     "main": "Pierre qui roule n'amasse pas mousse",
+     "p": 0.0018
+    },
+    {
+     "main": "Chat échaudé craint l'eau froide",
+     "p": 0.0016
+    },
+    {
+     "main": "Les absents ont toujours tort",
+     "p": 0.0014
+    },
+    {
+     "main": "À chacun son goût",
+     "p": 0.0012
+    },
+    {
+     "main": "Il n'y a pas de fumée sans feu",
+     "p": 0.0011
+    },
+    {
+     "main": "Plus ça change, plus c'est la même chose",
+     "p": 0.00092
+    },
+    {
+     "main": "Rome ne s'est pas faite en un jour",
+     "p": 0.0008
+    },
+    {
+     "main": "Qui ne risque rien n'a rien",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Hakuna matata",
+    "Carpe diem",
+    "Más vale tarde que nunca"
+   ]
+  },
+  {
+   "id": "french-language:french-slang-word-or-informal-expression",
+   "prompt": "Name a French slang word or informal expression.",
+   "topic": "Vocabulary: Expressions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Cool",
+     "p": 0.16
+    },
+    {
+     "main": "Ouais",
+     "p": 0.13
+    },
+    {
+     "main": "Mec",
+     "p": 0.12
+    },
+    {
+     "main": "Truc",
+     "p": 0.1
+    },
+    {
+     "main": "Bouffer",
+     "p": 0.086
+    },
+    {
+     "main": "Boulot",
+     "p": 0.074
+    },
+    {
+     "main": "Bagnole",
+     "p": 0.038
+    },
+    {
+     "main": "Fric",
+     "p": 0.033
+    },
+    {
+     "main": "Flic",
+     "p": 0.03
+    },
+    {
+     "main": "Copain",
+     "p": 0.026
+    },
+    {
+     "main": "Ça roule",
+     "p": 0.024
+    },
+    {
+     "main": "Kiffer",
+     "p": 0.021
+    },
+    {
+     "main": "Meuf",
+     "p": 0.0019
+    },
+    {
+     "main": "Relou",
+     "p": 0.0016
+    },
+    {
+     "main": "Ouf",
+     "p": 0.0014
+    },
+    {
+     "main": "Chelou",
+     "p": 0.0012
+    },
+    {
+     "main": "Pote",
+     "p": 0.0011
+    },
+    {
+     "main": "Thune",
+     "p": 0.00094
+    },
+    {
+     "main": "Bouquin",
+     "p": 0.00081
+    },
+    {
+     "main": "Fringues",
+     "p": 0.00071
+    },
+    {
+     "main": "Grave",
+     "p": 0.00062
+    },
+    {
+     "main": "Taf",
+     "p": 0.00054
+    },
+    {
+     "main": "Nana",
+     "p": 0.00047
+    },
+    {
+     "main": "Mdr",
+     "p": 0.00041
+    },
+    {
+     "main": "Verlan",
+     "p": 0.00035
+    },
+    {
+     "main": "Bof",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Guay",
+    "Chévere",
+    "Mate"
+   ]
+  },
+  {
+   "id": "french-language:word-that-differs-between-quebec-french-and",
+   "prompt": "Name a word that differs between Quebec French and France French.",
+   "topic": "Vocabulary: Expressions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Char and voiture",
+     "p": 0.16
+    },
+    {
+     "main": "Blonde and copine",
+     "p": 0.13
+    },
+    {
+     "main": "Déjeuner and petit déjeuner",
+     "p": 0.12
+    },
+    {
+     "main": "Magasiner and faire du shopping",
+     "p": 0.1
+    },
+    {
+     "main": "Fin de semaine and week-end",
+     "p": 0.086
+    },
+    {
+     "main": "Courriel and email",
+     "p": 0.074
+    },
+    {
+     "main": "Dîner and déjeuner",
+     "p": 0.038
+    },
+    {
+     "main": "Souper and dîner",
+     "p": 0.033
+    },
+    {
+     "main": "Bienvenue and de rien",
+     "p": 0.03
+    },
+    {
+     "main": "Chum and petit ami",
+     "p": 0.027
+    },
+    {
+     "main": "Tuque and bonnet",
+     "p": 0.024
+    },
+    {
+     "main": "Dépanneur and épicerie",
+     "p": 0.021
+    },
+    {
+     "main": "Breuvage and boisson",
+     "p": 0.0019
+    },
+    {
+     "main": "Patate and pomme de terre",
+     "p": 0.0016
+    },
+    {
+     "main": "Gomme and chewing-gum",
+     "p": 0.0014
+    },
+    {
+     "main": "Clavarder and tchatter",
+     "p": 0.0012
+    },
+    {
+     "main": "Stationnement and parking",
+     "p": 0.0011
+    },
+    {
+     "main": "Party and fête",
+     "p": 0.00094
+    },
+    {
+     "main": "Bas and chaussettes",
+     "p": 0.00082
+    },
+    {
+     "main": "Cellulaire and portable",
+     "p": 0.00071
+    },
+    {
+     "main": "Bécosse",
+     "p": 0.00062
+    },
+    {
+     "main": "Pantoute",
+     "p": 0.00054
+    },
+    {
+     "main": "Icitte",
+     "p": 0.00047
+    },
+    {
+     "main": "Chialer",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Carro and coche",
+    "Papa and patata",
+    "Truck and lorry"
+   ]
+  },
+  {
+   "id": "french-language:french-word-used-at-a-birthday-party",
+   "prompt": "Name a French word used at a birthday party or celebration.",
+   "topic": "Vocabulary: Celebrations",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Fête",
+     "p": 0.16
+    },
+    {
+     "main": "Gâteau",
+     "p": 0.13
+    },
+    {
+     "main": "Cadeau",
+     "p": 0.12
+    },
+    {
+     "main": "Bougies",
+     "p": 0.1
+    },
+    {
+     "main": "Joyeux anniversaire",
+     "p": 0.086
+    },
+    {
+     "main": "Ballons",
+     "p": 0.074
+    },
+    {
+     "main": "Invités",
+     "p": 0.038
+    },
+    {
+     "main": "Musique",
+     "p": 0.033
+    },
+    {
+     "main": "Danser",
+     "p": 0.03
+    },
+    {
+     "main": "Anniversaire",
+     "p": 0.026
+    },
+    {
+     "main": "Surprise",
+     "p": 0.024
+    },
+    {
+     "main": "Fêter",
+     "p": 0.021
+    },
+    {
+     "main": "Invitation",
+     "p": 0.0019
+    },
+    {
+     "main": "Bonne fête",
+     "p": 0.0016
+    },
+    {
+     "main": "Toast",
+     "p": 0.0014
+    },
+    {
+     "main": "Champagne",
+     "p": 0.0012
+    },
+    {
+     "main": "Confettis",
+     "p": 0.0011
+    },
+    {
+     "main": "Décorations",
+     "p": 0.00094
+    },
+    {
+     "main": "Bonbons",
+     "p": 0.00081
+    },
+    {
+     "main": "Amuse-gueules",
+     "p": 0.00071
+    },
+    {
+     "main": "Célébrer",
+     "p": 0.00062
+    },
+    {
+     "main": "Félicitations",
+     "p": 0.00054
+    },
+    {
+     "main": "Faire un vœu",
+     "p": 0.00047
+    },
+    {
+     "main": "Souffler les bougies",
+     "p": 0.00041
+    },
+    {
+     "main": "Trinquer",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Cumpleaños",
+    "Geburtstag",
+    "Compleanno"
+   ]
+  },
+  {
+   "id": "french-language:french-word-used-in-soccer-or-sports",
+   "prompt": "Name a French word used in soccer or sports.",
+   "topic": "Vocabulary: Sports",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "But",
+     "p": 0.16
+    },
+    {
+     "main": "Gardien",
+     "p": 0.13
+    },
+    {
+     "main": "Ballon",
+     "p": 0.12
+    },
+    {
+     "main": "Équipe",
+     "p": 0.1
+    },
+    {
+     "main": "Match",
+     "p": 0.086
+    },
+    {
+     "main": "Arbitre",
+     "p": 0.074
+    },
+    {
+     "main": "Attaquant",
+     "p": 0.038
+    },
+    {
+     "main": "Défenseur",
+     "p": 0.033
+    },
+    {
+     "main": "Terrain",
+     "p": 0.03
+    },
+    {
+     "main": "Carton rouge",
+     "p": 0.026
+    },
+    {
+     "main": "Joueur",
+     "p": 0.024
+    },
+    {
+     "main": "Entraîneur",
+     "p": 0.021
+    },
+    {
+     "main": "Penalty",
+     "p": 0.0019
+    },
+    {
+     "main": "Coup franc",
+     "p": 0.0016
+    },
+    {
+     "main": "Hors-jeu",
+     "p": 0.0014
+    },
+    {
+     "main": "Corner",
+     "p": 0.0012
+    },
+    {
+     "main": "Milieu de terrain",
+     "p": 0.0011
+    },
+    {
+     "main": "Supporters",
+     "p": 0.00094
+    },
+    {
+     "main": "Coupe du monde",
+     "p": 0.00081
+    },
+    {
+     "main": "Championnat",
+     "p": 0.00071
+    },
+    {
+     "main": "Match nul",
+     "p": 0.00062
+    },
+    {
+     "main": "Victoire",
+     "p": 0.00054
+    },
+    {
+     "main": "Défaite",
+     "p": 0.00047
+    },
+    {
+     "main": "Mi-temps",
+     "p": 0.00041
+    },
+    {
+     "main": "Tir",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Gol",
+    "Tor",
+    "Portiere"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-natural-disaster-or",
+   "prompt": "Name a French word for a natural disaster or extreme weather.",
+   "topic": "Vocabulary: Weather",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Ouragan",
+     "p": 0.16
+    },
+    {
+     "main": "Tremblement de terre",
+     "p": 0.13
+    },
+    {
+     "main": "Tempête",
+     "p": 0.12
+    },
+    {
+     "main": "Inondation",
+     "p": 0.1
+    },
+    {
+     "main": "Tornade",
+     "p": 0.086
+    },
+    {
+     "main": "Volcan",
+     "p": 0.074
+    },
+    {
+     "main": "Sécheresse",
+     "p": 0.038
+    },
+    {
+     "main": "Incendie de forêt",
+     "p": 0.033
+    },
+    {
+     "main": "Tsunami",
+     "p": 0.03
+    },
+    {
+     "main": "Avalanche",
+     "p": 0.026
+    },
+    {
+     "main": "Grêle",
+     "p": 0.024
+    },
+    {
+     "main": "Canicule",
+     "p": 0.021
+    },
+    {
+     "main": "Séisme",
+     "p": 0.0019
+    },
+    {
+     "main": "Glissement de terrain",
+     "p": 0.0016
+    },
+    {
+     "main": "Blizzard",
+     "p": 0.0014
+    },
+    {
+     "main": "Typhon",
+     "p": 0.0012
+    },
+    {
+     "main": "Cyclone",
+     "p": 0.0011
+    },
+    {
+     "main": "Éruption",
+     "p": 0.00094
+    },
+    {
+     "main": "Foudre",
+     "p": 0.00081
+    },
+    {
+     "main": "Éclair",
+     "p": 0.00071
+    },
+    {
+     "main": "Tonnerre",
+     "p": 0.00062
+    },
+    {
+     "main": "Brouillard épais",
+     "p": 0.00054
+    },
+    {
+     "main": "Vague de froid",
+     "p": 0.00047
+    },
+    {
+     "main": "Raz-de-marée",
+     "p": 0.00041
+    },
+    {
+     "main": "Orage",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Huracán",
+    "Erdbeben",
+    "Jishin"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-stage-of-life",
+   "prompt": "Name a French word for a stage of life or an age group.",
+   "topic": "Vocabulary: Family",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Bébé",
+     "p": 0.16
+    },
+    {
+     "main": "Enfant",
+     "p": 0.13
+    },
+    {
+     "main": "Adolescent",
+     "p": 0.12
+    },
+    {
+     "main": "Adulte",
+     "p": 0.1
+    },
+    {
+     "main": "Vieillard",
+     "p": 0.086
+    },
+    {
+     "main": "Jeune",
+     "p": 0.074
+    },
+    {
+     "main": "Enfance",
+     "p": 0.038
+    },
+    {
+     "main": "Jeunesse",
+     "p": 0.033
+    },
+    {
+     "main": "Vieillesse",
+     "p": 0.03
+    },
+    {
+     "main": "Ado",
+     "p": 0.026
+    },
+    {
+     "main": "Personne âgée",
+     "p": 0.024
+    },
+    {
+     "main": "Troisième âge",
+     "p": 0.021
+    },
+    {
+     "main": "Nouveau-né",
+     "p": 0.0019
+    },
+    {
+     "main": "Préadolescent",
+     "p": 0.0016
+    },
+    {
+     "main": "Gamin",
+     "p": 0.0014
+    },
+    {
+     "main": "Gosse",
+     "p": 0.0012
+    },
+    {
+     "main": "Retraité",
+     "p": 0.0011
+    },
+    {
+     "main": "Âge mûr",
+     "p": 0.00094
+    },
+    {
+     "main": "Quadragénaire",
+     "p": 0.00081
+    },
+    {
+     "main": "Trentenaire",
+     "p": 0.00071
+    },
+    {
+     "main": "Centenaire",
+     "p": 0.00062
+    },
+    {
+     "main": "Grand-parent",
+     "p": 0.00054
+    },
+    {
+     "main": "Veuf",
+     "p": 0.00047
+    },
+    {
+     "main": "Majeur",
+     "p": 0.00041
+    },
+    {
+     "main": "Mineur",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Niño",
+    "Kind",
+    "Bambino"
+   ]
+  },
+  {
+   "id": "french-language:rule-about-french-accents-or-spelling",
+   "prompt": "Name a rule about French accents or spelling.",
+   "topic": "Grammar: Terms",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Accent aigu on é",
+     "p": 0.18
+    },
+    {
+     "main": "Accent grave on è",
+     "p": 0.15
+    },
+    {
+     "main": "Circonflexe on ê",
+     "p": 0.13
+    },
+    {
+     "main": "Cédille on ç",
+     "p": 0.11
+    },
+    {
+     "main": "Tréma on ë",
+     "p": 0.096
+    },
+    {
+     "main": "Silent final consonants",
+     "p": 0.042
+    },
+    {
+     "main": "Liaison",
+     "p": 0.038
+    },
+    {
+     "main": "Élision with an apostrophe",
+     "p": 0.034
+    },
+    {
+     "main": "Accents can change meaning",
+     "p": 0.03
+    },
+    {
+     "main": "Circonflexe often replaces an old s",
+     "p": 0.027
+    },
+    {
+     "main": "Ou versus où",
+     "p": 0.0021
+    },
+    {
+     "main": "A versus à",
+     "p": 0.0018
+    },
+    {
+     "main": "Capital letters may drop accents",
+     "p": 0.0016
+    },
+    {
+     "main": "Careful rule CaReFuL",
+     "p": 0.0014
+    },
+    {
+     "main": "Enchaînement",
+     "p": 0.0012
+    },
+    {
+     "main": "H muet",
+     "p": 0.0011
+    },
+    {
+     "main": "H aspiré",
+     "p": 0.00092
+    },
+    {
+     "main": "Nasal vowels",
+     "p": 0.0008
+    },
+    {
+     "main": "E muet",
+     "p": 0.00069
+    },
+    {
+     "main": "Silent ent in verbs",
+     "p": 0.0006
+    },
+    {
+     "main": "1990 spelling reform",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "All letters are pronounced",
+    "No accents in French",
+    "Accents are optional always"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-wild-animal",
+   "prompt": "Name a French word for a wild animal.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Lion",
+     "p": 0.16
+    },
+    {
+     "main": "Tigre",
+     "p": 0.13
+    },
+    {
+     "main": "Éléphant",
+     "p": 0.12
+    },
+    {
+     "main": "Ours",
+     "p": 0.1
+    },
+    {
+     "main": "Loup",
+     "p": 0.086
+    },
+    {
+     "main": "Renard",
+     "p": 0.074
+    },
+    {
+     "main": "Singe",
+     "p": 0.038
+    },
+    {
+     "main": "Girafe",
+     "p": 0.033
+    },
+    {
+     "main": "Serpent",
+     "p": 0.03
+    },
+    {
+     "main": "Cerf",
+     "p": 0.026
+    },
+    {
+     "main": "Écureuil",
+     "p": 0.024
+    },
+    {
+     "main": "Hibou",
+     "p": 0.021
+    },
+    {
+     "main": "Sanglier",
+     "p": 0.0019
+    },
+    {
+     "main": "Hérisson",
+     "p": 0.0016
+    },
+    {
+     "main": "Castor",
+     "p": 0.0014
+    },
+    {
+     "main": "Blaireau",
+     "p": 0.0012
+    },
+    {
+     "main": "Biche",
+     "p": 0.0011
+    },
+    {
+     "main": "Zèbre",
+     "p": 0.00094
+    },
+    {
+     "main": "Hippopotame",
+     "p": 0.00081
+    },
+    {
+     "main": "Crocodile",
+     "p": 0.00071
+    },
+    {
+     "main": "Rhinocéros",
+     "p": 0.00062
+    },
+    {
+     "main": "Aigle",
+     "p": 0.00054
+    },
+    {
+     "main": "Chauve-souris",
+     "p": 0.00047
+    },
+    {
+     "main": "Lynx",
+     "p": 0.00041
+    },
+    {
+     "main": "Chamois",
+     "p": 0.00035
+    },
+    {
+     "main": "Marmotte",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "León",
+    "Löwe",
+    "Leone"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-grocery-item-or",
+   "prompt": "Name a French word for a grocery item or ingredient.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pain",
+     "p": 0.16
+    },
+    {
+     "main": "Beurre",
+     "p": 0.13
+    },
+    {
+     "main": "Fromage",
+     "p": 0.12
+    },
+    {
+     "main": "Œufs",
+     "p": 0.1
+    },
+    {
+     "main": "Sucre",
+     "p": 0.086
+    },
+    {
+     "main": "Sel",
+     "p": 0.074
+    },
+    {
+     "main": "Farine",
+     "p": 0.038
+    },
+    {
+     "main": "Poivre",
+     "p": 0.033
+    },
+    {
+     "main": "Huile",
+     "p": 0.03
+    },
+    {
+     "main": "Riz",
+     "p": 0.026
+    },
+    {
+     "main": "Pâtes",
+     "p": 0.024
+    },
+    {
+     "main": "Lait",
+     "p": 0.021
+    },
+    {
+     "main": "Confiture",
+     "p": 0.0019
+    },
+    {
+     "main": "Miel",
+     "p": 0.0016
+    },
+    {
+     "main": "Vinaigre",
+     "p": 0.0014
+    },
+    {
+     "main": "Moutarde",
+     "p": 0.0012
+    },
+    {
+     "main": "Yaourt",
+     "p": 0.0011
+    },
+    {
+     "main": "Crème fraîche",
+     "p": 0.00094
+    },
+    {
+     "main": "Levure",
+     "p": 0.00081
+    },
+    {
+     "main": "Céréales",
+     "p": 0.00071
+    },
+    {
+     "main": "Jambon",
+     "p": 0.00062
+    },
+    {
+     "main": "Poulet",
+     "p": 0.00054
+    },
+    {
+     "main": "Saucisson",
+     "p": 0.00047
+    },
+    {
+     "main": "Conserves",
+     "p": 0.00041
+    },
+    {
+     "main": "Épices",
+     "p": 0.00035
+    },
+    {
+     "main": "Herbes de Provence",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Pan",
+    "Brot",
+    "Burro"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-positive-personality-trait",
+   "prompt": "Name a French word for a positive personality trait.",
+   "topic": "Vocabulary: People",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Gentil",
+     "p": 0.16
+    },
+    {
+     "main": "Sympa",
+     "p": 0.13
+    },
+    {
+     "main": "Intelligent",
+     "p": 0.12
+    },
+    {
+     "main": "Drôle",
+     "p": 0.1
+    },
+    {
+     "main": "Généreux",
+     "p": 0.086
+    },
+    {
+     "main": "Courageux",
+     "p": 0.074
+    },
+    {
+     "main": "Patient",
+     "p": 0.038
+    },
+    {
+     "main": "Honnête",
+     "p": 0.033
+    },
+    {
+     "main": "Travailleur",
+     "p": 0.03
+    },
+    {
+     "main": "Créatif",
+     "p": 0.026
+    },
+    {
+     "main": "Sportif",
+     "p": 0.024
+    },
+    {
+     "main": "Poli",
+     "p": 0.021
+    },
+    {
+     "main": "Bienveillant",
+     "p": 0.0019
+    },
+    {
+     "main": "Aimable",
+     "p": 0.0016
+    },
+    {
+     "main": "Ambitieux",
+     "p": 0.0014
+    },
+    {
+     "main": "Optimiste",
+     "p": 0.0012
+    },
+    {
+     "main": "Curieux",
+     "p": 0.0011
+    },
+    {
+     "main": "Sérieux",
+     "p": 0.00094
+    },
+    {
+     "main": "Fidèle",
+     "p": 0.00081
+    },
+    {
+     "main": "Charmant",
+     "p": 0.00071
+    },
+    {
+     "main": "Doux",
+     "p": 0.00062
+    },
+    {
+     "main": "Modeste",
+     "p": 0.00054
+    },
+    {
+     "main": "Organisé",
+     "p": 0.00047
+    },
+    {
+     "main": "Responsable",
+     "p": 0.00041
+    },
+    {
+     "main": "Malin",
+     "p": 0.00035
+    },
+    {
+     "main": "Débrouillard",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Simpático",
+    "Freundlich",
+    "Gentile"
+   ]
+  },
+  {
+   "id": "french-language:french-reflexive-verb-that-is-not-part",
+   "prompt": "Name a French reflexive verb that is not part of a daily routine.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "S'amuser",
+     "p": 0.16
+    },
+    {
+     "main": "Se fâcher",
+     "p": 0.13
+    },
+    {
+     "main": "S'inquiéter",
+     "p": 0.12
+    },
+    {
+     "main": "Se marier",
+     "p": 0.1
+    },
+    {
+     "main": "Se souvenir",
+     "p": 0.086
+    },
+    {
+     "main": "Se tromper",
+     "p": 0.074
+    },
+    {
+     "main": "S'en aller",
+     "p": 0.038
+    },
+    {
+     "main": "Se rendre compte",
+     "p": 0.033
+    },
+    {
+     "main": "Se plaindre",
+     "p": 0.03
+    },
+    {
+     "main": "Se moquer de",
+     "p": 0.026
+    },
+    {
+     "main": "S'ennuyer",
+     "p": 0.024
+    },
+    {
+     "main": "S'entendre",
+     "p": 0.021
+    },
+    {
+     "main": "Se dépêcher",
+     "p": 0.0019
+    },
+    {
+     "main": "Se disputer",
+     "p": 0.0016
+    },
+    {
+     "main": "Se reposer",
+     "p": 0.0014
+    },
+    {
+     "main": "Se perdre",
+     "p": 0.0012
+    },
+    {
+     "main": "Se sentir",
+     "p": 0.0011
+    },
+    {
+     "main": "S'occuper de",
+     "p": 0.00094
+    },
+    {
+     "main": "S'intéresser à",
+     "p": 0.00081
+    },
+    {
+     "main": "Se méfier",
+     "p": 0.00071
+    },
+    {
+     "main": "S'énerver",
+     "p": 0.00062
+    },
+    {
+     "main": "Se taire",
+     "p": 0.00054
+    },
+    {
+     "main": "Se fier à",
+     "p": 0.00047
+    },
+    {
+     "main": "Se débrouiller",
+     "p": 0.00041
+    },
+    {
+     "main": "S'évanouir",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Divertirse",
+    "Sich freuen",
+    "Divertirsi"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-part-of-a-2",
+   "prompt": "Name a French word for a part of a house.",
+   "topic": "Vocabulary: Home",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Porte",
+     "p": 0.16
+    },
+    {
+     "main": "Fenêtre",
+     "p": 0.13
+    },
+    {
+     "main": "Toit",
+     "p": 0.12
+    },
+    {
+     "main": "Mur",
+     "p": 0.1
+    },
+    {
+     "main": "Escalier",
+     "p": 0.086
+    },
+    {
+     "main": "Jardin",
+     "p": 0.074
+    },
+    {
+     "main": "Grenier",
+     "p": 0.038
+    },
+    {
+     "main": "Cave",
+     "p": 0.033
+    },
+    {
+     "main": "Garage",
+     "p": 0.03
+    },
+    {
+     "main": "Balcon",
+     "p": 0.026
+    },
+    {
+     "main": "Sol",
+     "p": 0.024
+    },
+    {
+     "main": "Plafond",
+     "p": 0.021
+    },
+    {
+     "main": "Cheminée",
+     "p": 0.0019
+    },
+    {
+     "main": "Couloir",
+     "p": 0.0016
+    },
+    {
+     "main": "Entrée",
+     "p": 0.0014
+    },
+    {
+     "main": "Sous-sol",
+     "p": 0.0012
+    },
+    {
+     "main": "Terrasse",
+     "p": 0.0011
+    },
+    {
+     "main": "Volet",
+     "p": 0.00094
+    },
+    {
+     "main": "Véranda",
+     "p": 0.00081
+    },
+    {
+     "main": "Palier",
+     "p": 0.00071
+    },
+    {
+     "main": "Rez-de-chaussée",
+     "p": 0.00062
+    },
+    {
+     "main": "Étage",
+     "p": 0.00054
+    },
+    {
+     "main": "Clôture",
+     "p": 0.00047
+    },
+    {
+     "main": "Portail",
+     "p": 0.00041
+    },
+    {
+     "main": "Boîte aux lettres",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Puerta",
+    "Tür",
+    "Porta"
+   ]
+  },
+  {
+   "id": "french-language:famous-francophone-person-from-outside-france",
+   "prompt": "Name a famous Francophone person from outside France.",
+   "topic": "Culture: People",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Céline Dion",
+     "p": 0.16
+    },
+    {
+     "main": "Stromae",
+     "p": 0.13
+    },
+    {
+     "main": "Jacques Brel",
+     "p": 0.12
+    },
+    {
+     "main": "René Magritte",
+     "p": 0.1
+    },
+    {
+     "main": "Hergé",
+     "p": 0.086
+    },
+    {
+     "main": "Toussaint Louverture",
+     "p": 0.074
+    },
+    {
+     "main": "Justin Trudeau",
+     "p": 0.038
+    },
+    {
+     "main": "Léopold Sédar Senghor",
+     "p": 0.033
+    },
+    {
+     "main": "Aimé Césaire",
+     "p": 0.03
+    },
+    {
+     "main": "Jean-Jacques Rousseau",
+     "p": 0.026
+    },
+    {
+     "main": "Le Corbusier",
+     "p": 0.024
+    },
+    {
+     "main": "Xavier Dolan",
+     "p": 0.021
+    },
+    {
+     "main": "Dany Laferrière",
+     "p": 0.0019
+    },
+    {
+     "main": "Maryse Condé",
+     "p": 0.0016
+    },
+    {
+     "main": "Frantz Fanon",
+     "p": 0.0014
+    },
+    {
+     "main": "Youssou N'Dour",
+     "p": 0.0012
+    },
+    {
+     "main": "Angélique Kidjo",
+     "p": 0.0011
+    },
+    {
+     "main": "Cheb Khaled",
+     "p": 0.00094
+    },
+    {
+     "main": "Georges Simenon",
+     "p": 0.00081
+    },
+    {
+     "main": "Ousmane Sembène",
+     "p": 0.00071
+    },
+    {
+     "main": "Amin Maalouf",
+     "p": 0.00062
+    },
+    {
+     "main": "Patrice Lumumba",
+     "p": 0.00054
+    },
+    {
+     "main": "Jean-Claude Van Damme",
+     "p": 0.00047
+    },
+    {
+     "main": "Leslie Feist",
+     "p": 0.00041
+    },
+    {
+     "main": "Gabrielle Roy",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Victor Hugo",
+    "Napoleon",
+    "Marie Curie"
+   ]
+  },
+  {
+   "id": "french-language:famous-french-chateau-or-castle",
+   "prompt": "Name a famous French château or castle.",
+   "topic": "Culture: Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Versailles",
+     "p": 0.16
+    },
+    {
+     "main": "Château de Chambord",
+     "p": 0.13
+    },
+    {
+     "main": "Château de Chenonceau",
+     "p": 0.12
+    },
+    {
+     "main": "Mont-Saint-Michel",
+     "p": 0.1
+    },
+    {
+     "main": "Fontainebleau",
+     "p": 0.086
+    },
+    {
+     "main": "Château d'Amboise",
+     "p": 0.074
+    },
+    {
+     "main": "Château de Blois",
+     "p": 0.038
+    },
+    {
+     "main": "Château de Villandry",
+     "p": 0.033
+    },
+    {
+     "main": "Carcassonne",
+     "p": 0.03
+    },
+    {
+     "main": "Château d'If",
+     "p": 0.027
+    },
+    {
+     "main": "Château de Pierrefonds",
+     "p": 0.024
+    },
+    {
+     "main": "Vaux-le-Vicomte",
+     "p": 0.021
+    },
+    {
+     "main": "Château de Cheverny",
+     "p": 0.0019
+    },
+    {
+     "main": "Château d'Azay-le-Rideau",
+     "p": 0.0016
+    },
+    {
+     "main": "Château de Chantilly",
+     "p": 0.0014
+    },
+    {
+     "main": "Château du Haut-Kœnigsbourg",
+     "p": 0.0012
+    },
+    {
+     "main": "Château de Malmaison",
+     "p": 0.0011
+    },
+    {
+     "main": "Palais des Papes",
+     "p": 0.00094
+    },
+    {
+     "main": "Château de Saumur",
+     "p": 0.00082
+    },
+    {
+     "main": "Château d'Ussé",
+     "p": 0.00071
+    },
+    {
+     "main": "Château de Vincennes",
+     "p": 0.00062
+    },
+    {
+     "main": "Château Gaillard",
+     "p": 0.00054
+    },
+    {
+     "main": "Château de Fougères",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Neuschwanstein",
+    "Windsor Castle",
+    "Alhambra"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-part-of-the-2",
+   "prompt": "Name a French word for a part of the day or week.",
+   "topic": "Vocabulary: Time",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Matin",
+     "p": 0.16
+    },
+    {
+     "main": "Après-midi",
+     "p": 0.13
+    },
+    {
+     "main": "Soir",
+     "p": 0.12
+    },
+    {
+     "main": "Nuit",
+     "p": 0.1
+    },
+    {
+     "main": "Week-end",
+     "p": 0.086
+    },
+    {
+     "main": "Midi",
+     "p": 0.074
+    },
+    {
+     "main": "Matinée",
+     "p": 0.038
+    },
+    {
+     "main": "Soirée",
+     "p": 0.033
+    },
+    {
+     "main": "Journée",
+     "p": 0.03
+    },
+    {
+     "main": "Aube",
+     "p": 0.027
+    },
+    {
+     "main": "Minuit",
+     "p": 0.024
+    },
+    {
+     "main": "Crépuscule",
+     "p": 0.021
+    },
+    {
+     "main": "Lever du soleil",
+     "p": 0.0019
+    },
+    {
+     "main": "Coucher du soleil",
+     "p": 0.0016
+    },
+    {
+     "main": "Fin de semaine",
+     "p": 0.0014
+    },
+    {
+     "main": "Veille",
+     "p": 0.0012
+    },
+    {
+     "main": "Lendemain",
+     "p": 0.0011
+    },
+    {
+     "main": "Aurore",
+     "p": 0.00094
+    },
+    {
+     "main": "Tombée de la nuit",
+     "p": 0.00082
+    },
+    {
+     "main": "Petit matin",
+     "p": 0.00071
+    },
+    {
+     "main": "Semaine",
+     "p": 0.00062
+    },
+    {
+     "main": "Quinzaine",
+     "p": 0.00054
+    },
+    {
+     "main": "Jour férié",
+     "p": 0.00047
+    },
+    {
+     "main": "Jour ouvrable",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mañana",
+    "Morgen",
+    "Mattina"
+   ]
+  },
+  {
+   "id": "french-language:french-expression-with-il-y-a-or",
+   "prompt": "Name a French expression with \"il y a\" or \"depuis.\"",
+   "topic": "Grammar: Usage",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Il y a",
+     "p": 0.16
+    },
+    {
+     "main": "Depuis",
+     "p": 0.13
+    },
+    {
+     "main": "Il y a deux ans",
+     "p": 0.12
+    },
+    {
+     "main": "Depuis combien de temps?",
+     "p": 0.1
+    },
+    {
+     "main": "Il y a un problème",
+     "p": 0.086
+    },
+    {
+     "main": "Ça fait",
+     "p": 0.074
+    },
+    {
+     "main": "Depuis longtemps",
+     "p": 0.038
+    },
+    {
+     "main": "Il y a longtemps",
+     "p": 0.033
+    },
+    {
+     "main": "Il n'y a pas de quoi",
+     "p": 0.03
+    },
+    {
+     "main": "Qu'est-ce qu'il y a?",
+     "p": 0.027
+    },
+    {
+     "main": "Depuis que",
+     "p": 0.024
+    },
+    {
+     "main": "Il y a du monde",
+     "p": 0.021
+    },
+    {
+     "main": "Ça fait trois ans que",
+     "p": 0.0019
+    },
+    {
+     "main": "Voilà dix minutes que",
+     "p": 0.0016
+    },
+    {
+     "main": "Il y a de quoi",
+     "p": 0.0014
+    },
+    {
+     "main": "Il y avait une fois",
+     "p": 0.0012
+    },
+    {
+     "main": "Depuis toujours",
+     "p": 0.0011
+    },
+    {
+     "main": "Il n'y a plus",
+     "p": 0.00094
+    },
+    {
+     "main": "Y a-t-il",
+     "p": 0.00082
+    },
+    {
+     "main": "Il y aura",
+     "p": 0.00071
+    },
+    {
+     "main": "Depuis hier",
+     "p": 0.00062
+    },
+    {
+     "main": "Depuis quand?",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Hace dos años",
+    "Seit zwei Jahren",
+    "Da due anni"
+   ]
+  },
+  {
+   "id": "french-language:french-word-for-a-public-building-or",
+   "prompt": "Name a French word for a public building or service.",
+   "topic": "Vocabulary: City",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mairie",
+     "p": 0.16
+    },
+    {
+     "main": "Poste",
+     "p": 0.13
+    },
+    {
+     "main": "Hôpital",
+     "p": 0.12
+    },
+    {
+     "main": "Gare",
+     "p": 0.1
+    },
+    {
+     "main": "École",
+     "p": 0.086
+    },
+    {
+     "main": "Bibliothèque",
+     "p": 0.074
+    },
+    {
+     "main": "Commissariat",
+     "p": 0.038
+    },
+    {
+     "main": "Caserne de pompiers",
+     "p": 0.033
+    },
+    {
+     "main": "Musée",
+     "p": 0.03
+    },
+    {
+     "main": "Église",
+     "p": 0.026
+    },
+    {
+     "main": "Banque",
+     "p": 0.024
+    },
+    {
+     "main": "Théâtre",
+     "p": 0.021
+    },
+    {
+     "main": "Hôtel de ville",
+     "p": 0.0019
+    },
+    {
+     "main": "Préfecture",
+     "p": 0.0016
+    },
+    {
+     "main": "Tribunal",
+     "p": 0.0014
+    },
+    {
+     "main": "Mosquée",
+     "p": 0.0012
+    },
+    {
+     "main": "Synagogue",
+     "p": 0.0011
+    },
+    {
+     "main": "Cathédrale",
+     "p": 0.00094
+    },
+    {
+     "main": "Stade",
+     "p": 0.00081
+    },
+    {
+     "main": "Piscine municipale",
+     "p": 0.00071
+    },
+    {
+     "main": "Office de tourisme",
+     "p": 0.00062
+    },
+    {
+     "main": "Prison",
+     "p": 0.00054
+    },
+    {
+     "main": "Lycée",
+     "p": 0.00047
+    },
+    {
+     "main": "Centre commercial",
+     "p": 0.00041
+    },
+    {
+     "main": "Cimetière",
+     "p": 0.00035
+    },
+    {
+     "main": "Ambassade",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Ayuntamiento",
+    "Rathaus",
+    "Municipio"
+   ]
   }
  ],
  "decoys": [
