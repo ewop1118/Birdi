@@ -18,7 +18,9 @@ Opening `index.html` straight from disk won't work, because the questions are lo
 | `npm start` | local server for the source files |
 | `npm test` | all tests: answer matching, typo autocorrect, scoring, suggestions, the daily seed and midnight-Eastern reset, the data layer, and the question validator |
 | `npm run lint` | ESLint |
-| `npm run validate` | checks every question file (unique ids, enough answers, every answer has odds, no duplicates) and prints each class's rarity spread |
+| `npm run validate` | checks every question file (unique ids, enough answers, every answer has odds, no duplicates, no decoy that would be accepted, no prompt copied between classes) and prints each class's rarity spread; warns below 150 questions a class or 15 answers a question |
+| `npm run dupes` | finds duplicate and near-duplicate questions inside each class (same wording, or mostly the same accepted answers) |
+| `npm run add -- <file.txt>` | adds or grows questions from a short text file (format below) |
 | `npm run build` | production copy in `dist/` (version-stamped so browsers pick up updates, compact JSON, fails on missing files) |
 | `npm run preview` | serves `dist/` |
 | `npm run check` | lint + tests + validate + build: run it before you push |
@@ -80,7 +82,9 @@ Everything goes through `B.db` in `js/data/db.js` (localStorage keys start with 
 
 ### Daily puzzle
 
-Each class has one daily per sport, the same for everyone. "Today" is the date in New York, and the new daily unlocks at **midnight Eastern** (`js/utils/time.js`). The order comes from `B.seed.dailyOrder(ids, date, class, sport)`, a seeded shuffle of the question ids. Practice never repeats a question until you've seen the whole class.
+Each class has one daily per sport, the same for everyone. "Today" is the date in New York, and the new daily unlocks at **midnight Eastern** (`js/utils/time.js`). The order comes from `B.seed.dailyOrder(ids, date, class, sport)`: an endless sequence made of seeded passes through every question in the class, so a daily never repeats a prompt until the whole bank has been used (and a prompt never shows up twice in one game, even where two passes meet). With 150+ questions per class that's well over a month of dailies per sport before anything comes back.
+
+Practice is a fresh shuffle each game. It never repeats a question until you've seen the whole class, and when a round ends it holds back the last `min(30, n/3)` prompts you saw, so a new round doesn't open with what you just played.
 
 ### Version
 
@@ -155,7 +159,7 @@ Good to know:
 
 - To add a class, add `{ "id": "...", "name": "..." }` to a category and create `data/questions/<id>.json`. (`file` is optional; it defaults to that path.)
 - To add a category, add a new object to `categories`.
-- Each class gets its own daily (one per sport, the same for everyone, new at midnight Eastern) and its own practice deck. Practice never repeats a question in a class until every question there has been seen.
+- Each class gets its own daily (one per sport, the same for everyone, new at midnight Eastern) and its own practice deck. Neither repeats a question in a class until every question there has been used.
 
 ## Add a question
 
@@ -183,7 +187,28 @@ Add an object to the `questions` array of a class file, e.g. `data/questions/bio
 - `"people": true` on a question makes a last name alone count (e.g. "Lincoln"). Prompts that mention presidents, scientists, authors and so on get this automatically. `"people": false` turns it off.
 - `decoys` (optional, per question or for the whole file) are believable wrong answers. After 3 letters, up to 3 spelling suggestions appear, drawn from the question's answers and decoys plus other questions on the same `topic`, sorted only by how closely they match. So a suggestion never gives away whether it's right or how rare it is. More decoys make the suggestions harder to read into.
 - Adding or changing questions changes the daily shuffle for that class from that day on.
-- Run `npm run validate` (or `npm test`) after editing: it catches duplicate ids, missing odds, repeated answers and decoys that would be accepted as right.
+- Run `npm run validate` and `npm run dupes` (or `npm test`) after editing: they catch duplicate ids, missing odds, repeated answers, decoys that would be accepted as right, and questions that ask the same thing as another one in the class.
+- Every class has at least 150 questions, mixing easy, medium and hard, with 15–30 accepted answers each. Keep it that way: prefer prompts that have many right answers, and reword a prompt rather than add one with only a handful.
+
+### Adding many questions at once
+
+Writing JSON by hand is slow, so `tools/add-questions.js` takes a short text file instead and fills in the odds for you:
+
+```text
+# biology                        the class id, first
+@ Genetics                       topic for the questions that follow
+? Name a genetic disorder. [m]   a new question: [e] easy · [m] medium · [h] hard
+B: Down syndrome~Trisomy 21; Sickle cell anemia
+M: Huntington's disease; Hemophilia
+N: Tay-Sachs disease; Klinefelter syndrome
+X: Diabetes; Cancer              decoys (optional)
+
++ biology:genetic-disorder       grow an existing question
+N: Cri du chat syndrome
+~ biology:genetic-disorder => Name an inherited disorder.   reword it (the id stays)
+```
+
+`B:`/`M:`/`N:` are broad, solid and niche answers, split by `;`, with other spellings joined by `~`. Then run `npm run add -- my-batch.txt`, `npm run dupes` and `npm run validate`. Add `--dry` to see what would change without writing anything.
 - The existing `p` values were estimated from the old broad/medium/niche tiers and each answer's place in its list, so treat them as a first guess. Real counts (below) correct them over time.
 
 ## Answer checking

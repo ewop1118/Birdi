@@ -542,3 +542,12 @@ Version **1.7.0**, cache stamp `?v=20261224` (flame trail, personal records, toa
 ## 1.7.1
 - Team profile shows career level/title/XP and personal records.
 - Earth & Space Science +5 questions (planets, biomes, constellations, oceans, atmosphere gases); Art History +3 (murals, art heists/forgeries, color wheel). Every class now has 50+.
+
+## 1.8.0: bigger banks, more accepted answers
+- **Every class now has 150+ questions** (1,210 → 3,459 in all). New questions are tagged easy, medium or hard and spread across each course's units.
+- **Every question accepts at least 15 answers** (24.7 distinct answers per question on average; 3,167 have 15–30 and the rest have more). Alternate names, abbreviations and spellings are listed as aliases where the matcher can't work them out by itself (it already handles plurals, "the", accents and small typos).
+- **Reworded** prompts that were vague or had too few right answers, e.g. "Name a desert." → "Name a famous desert anywhere in the world.", the Wonders of the World, the "died in office" question, the confidence-interval and power questions, and others; old ids are kept so saved stats still work.
+- **Daily never repeats** a prompt until the class's whole bank has been used (seeded passes through the bank, `js/core/seed.js`). **Practice** shuffles each game, goes through the whole class before repeating, and holds back the most recently seen prompts when a new round starts.
+- **New tools:** `npm run add -- <file.txt>` (adds questions from a short text format), `npm run dupes` (duplicate/near-duplicate finder). `npm run validate` now also rejects prompts copied between classes and warns below 150 questions or 15 answers.
+
+Version **1.8.0**, cache stamp `?v=20261226`.
