@@ -425,3 +425,13 @@ body.crt::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-e
 .vsline.lost { color: #ff8a7a; }
 .vsline.tie { color: #ffd23a; }
 .ch.locked { opacity: .5; cursor: not-allowed; }
+/* daily missions panel (home) */
+.missions { margin: 0 0 12px; padding: 10px 14px; }
+.missions .ms-h { display: flex; margin: 0 0 6px; font: 11px/1.4 "Press Start 2P", monospace; color: var(--accent, #ffd23a); }
+.missions .ms-h span { margin-left: auto; }
+.missions ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.missions li { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; }
+.missions li b { color: #3ddc84; font-size: .9em; }
+.missions li.done span { text-decoration: line-through; opacity: .6; }
+.missions li.done i { color: #3ddc84; }
+.missions .ms-f { margin: 6px 0 0; font-size: .8em; }

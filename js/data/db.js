@@ -54,6 +54,12 @@ window.B = window.B || {};
     clearLive: (set, sport) => S.del(`live3:${set}:${sport}`),
   };
 
+  /* ---------- Daily missions: { date, done: [mission ids] } ---------- */
+  const missions = {
+    get: () => S.get("missions", null),
+    save: (m) => persist("missions", m),
+  };
+
   /* ---------- Practice: prompts seen per set (no repeats until all are seen) ---------- */
   const practice = {
     seen: (set) => S.get("seen:" + set, []),
@@ -147,5 +153,5 @@ window.B = window.B || {};
     },
   };
 
-  B.db = { team, settings, daily, practice, stats, answers, premium, account };
+  B.db = { team, settings, daily, practice, missions, stats, answers, premium, account };
 }

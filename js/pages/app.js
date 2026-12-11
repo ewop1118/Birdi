@@ -171,6 +171,7 @@
       const nt = B.career.nextTitle(L.lv);
       $("#homeCareer").innerHTML = `<b>${esc(careerLine(L))}</b><span class="xpbar"><i style="width:${L.pct}%"></i></span><small>${L.into}/${L.need} XP${nt ? ` · ${esc(nt.title)} at LV ${nt.lv}` : ""}</small>`;
     }
+    missionsPanel();
     // Stats board for returning players
     const bs = bests(), played = stats.games > 0;
     $("#homeStats").hidden = !played;
@@ -696,7 +697,8 @@
     }
     const fresh = B.badges.record(g);
     g.prevBest = saveBest(g);
-    g.xp = B.career.award(g, { best: !!g.prevBest });
+    g.missions = B.missions.check(g, { dailies: Object.keys(db.daily.on(T.dateKey())).length });
+    g.xp = B.career.award(g, { best: !!g.prevBest, missions: g.missions });
     if (g.result.win) $("#board").classList.add("flash");
     if (nav !== navId) { busy = false; return; }
     await wait(B.stage.reduced ? 300 : 1100);
@@ -731,6 +733,15 @@
       set = c.set; cfg.set("set", c.set);
     }
     play("daily", c.sport);
+  }
+
+  /* ---------- Daily missions ---------- */
+  function missionsPanel() {
+    const box = $("#homeMissions");
+    box.hidden = !TEAM;
+    if (!TEAM) return;
+    const ms = B.missions.list(), n = ms.filter((m) => m.done).length;
+    box.innerHTML = `<p class="ms-h">Today's missions <span>${n}/${ms.length}</span></p><ul>${ms.map((m) => `<li class="${m.done ? "done" : ""}"><i aria-hidden="true">${m.done ? "✔" : "◇"}</i><span>${esc(m.text)}</span><b>+${m.xp} XP</b></li>`).join("")}</ul><p class="muted ms-f">New missions at midnight Eastern.</p>`;
   }
 
   /* ---------- Career XP ---------- */
@@ -789,6 +800,7 @@
     if (g.prevBest) pb.innerHTML = `New personal best! <small>Old ${esc(sp.name)} best: ${esc(g.prevBest.score)} ${esc(g.prevBest.unit)}</small>`;
     if (g.prevBest && !revisit) setTimeout(() => B.sfx.play("badge"), 900);
     xpCard(g, revisit);
+    if (!revisit) (g.missions || []).forEach((m, i) => setTimeout(() => toast(`<span><b>Mission complete</b> ${esc(m.text)} · +${m.xp} XP</span>`, "gold"), 2400 + i * 600));
     const c = challenge, vs = $("#rVs");
     const isVs = !!c && g.mode === "daily" && c.set === g.set && c.sport === g.sport && c.date === g.date;
     vs.hidden = !isVs;

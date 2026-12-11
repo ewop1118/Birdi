@@ -428,3 +428,13 @@ To get as many people playing as possible, nothing is locked. Neon Night and the
 - Checked: each of the 3 plays through a football game to Touchdown with no errors, and the lock labels are correct at LV 1. The look of the animations was checked only for errors, not by eye.
 
 Version **1.4.0**, cache stamp `?v=20261220`.
+
+## Daily missions
+- **3 missions a day**, the same for everyone, picked from the Eastern date:
+  - one "Win a ⟨sport⟩ game";
+  - two from a pool: 2 or 3 Rare answers in a game, 4 or 6 right in a row, 4 Solid+ answers in a game, a game with no misses, or finish 2 or 4 dailies today.
+- **Each pays 50–90 bonus XP.** The home screen shows a "Today's missions 0/3" panel with checkmarks. Finishing one shows a "Mission complete · +60 XP" pop-up on results, and the XP card lists "Missions +N".
+- **Storage:** a new `missions` key through B.db holds only today's date and the finished ids, so yesterday's progress resets on its own.
+- Checked:
+  - new `tests/missions.test.js` (seeded and shared, completes once, XP included, no carry-over);
+  - in a phone browser, the panel shows 3 missions. A golf win finished "Win a Golf game" and "3 Rare answers" (+140 XP shown). No errors.

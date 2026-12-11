@@ -35,6 +35,7 @@ window.B = window.B || {};
     if (game.result && game.result.win) lines.push(["Win", BONUS.win]);
     if (game.mode === "daily") lines.push(["Daily", BONUS.daily]);
     if (opts.best) lines.push(["Personal best", BONUS.best]);
+    if (opts.missions && opts.missions.length) lines.push([opts.missions.length > 1 ? "Missions" : "Mission", opts.missions.reduce((n, m) => n + m.xp, 0)]);
     return { lines, sum: lines.reduce((n, l) => n + l[1], 0) };
   }
 
