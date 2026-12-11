@@ -7594,6 +7594,11203 @@
     "Let them eat cake",
     "Workers of the world, unite"
    ]
+  },
+  {
+   "id": "us-history:first-lady-of-the-united-states",
+   "prompt": "Name a First Lady of the United States.",
+   "topic": "Presidents",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Eleanor Roosevelt",
+     "p": 0.16
+    },
+    {
+     "main": "Michelle Obama",
+     "p": 0.13
+    },
+    {
+     "main": "Jacqueline Kennedy",
+     "p": 0.12
+    },
+    {
+     "main": "Martha Washington",
+     "p": 0.1
+    },
+    {
+     "main": "Abigail Adams",
+     "p": 0.086
+    },
+    {
+     "main": "Hillary Clinton",
+     "p": 0.074
+    },
+    {
+     "main": "Dolley Madison",
+     "p": 0.038
+    },
+    {
+     "main": "Mary Todd Lincoln",
+     "p": 0.033
+    },
+    {
+     "main": "Nancy Reagan",
+     "p": 0.03
+    },
+    {
+     "main": "Laura Bush",
+     "p": 0.026
+    },
+    {
+     "main": "Melania Trump",
+     "p": 0.024
+    },
+    {
+     "main": "Barbara Bush",
+     "p": 0.021
+    },
+    {
+     "main": "Lady Bird Johnson",
+     "p": 0.0019
+    },
+    {
+     "main": "Edith Wilson",
+     "p": 0.0016
+    },
+    {
+     "main": "Betty Ford",
+     "p": 0.0014
+    },
+    {
+     "main": "Rosalynn Carter",
+     "p": 0.0012
+    },
+    {
+     "main": "Jill Biden",
+     "p": 0.0011
+    },
+    {
+     "main": "Pat Nixon",
+     "p": 0.00094
+    },
+    {
+     "main": "Mamie Eisenhower",
+     "p": 0.00081
+    },
+    {
+     "main": "Bess Truman",
+     "p": 0.00071
+    },
+    {
+     "main": "Lou Henry Hoover",
+     "p": 0.00062
+    },
+    {
+     "main": "Frances Cleveland",
+     "p": 0.00054
+    },
+    {
+     "main": "Grace Coolidge",
+     "p": 0.00047
+    },
+    {
+     "main": "Edith Roosevelt",
+     "p": 0.00041
+    },
+    {
+     "main": "Lucy Hayes",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Martha Stewart",
+    "Rosa Parks",
+    "Amelia Earhart"
+   ]
+  },
+  {
+   "id": "us-history:vice-president-of-the-united-states",
+   "prompt": "Name a vice president of the United States.",
+   "topic": "Presidents",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "John Adams",
+     "p": 0.16
+    },
+    {
+     "main": "Thomas Jefferson",
+     "p": 0.13
+    },
+    {
+     "main": "Joe Biden",
+     "p": 0.12
+    },
+    {
+     "main": "Kamala Harris",
+     "p": 0.1
+    },
+    {
+     "main": "Mike Pence",
+     "p": 0.086
+    },
+    {
+     "main": "Al Gore",
+     "p": 0.074
+    },
+    {
+     "main": "Dick Cheney",
+     "p": 0.038
+    },
+    {
+     "main": "Aaron Burr",
+     "p": 0.033
+    },
+    {
+     "main": "Richard Nixon",
+     "p": 0.03
+    },
+    {
+     "main": "Lyndon B. Johnson",
+     "p": 0.026
+    },
+    {
+     "main": "Theodore Roosevelt",
+     "p": 0.024
+    },
+    {
+     "main": "Harry Truman",
+     "p": 0.021
+    },
+    {
+     "main": "John C. Calhoun",
+     "p": 0.0019
+    },
+    {
+     "main": "Spiro Agnew",
+     "p": 0.0016
+    },
+    {
+     "main": "Nelson Rockefeller",
+     "p": 0.0014
+    },
+    {
+     "main": "Walter Mondale",
+     "p": 0.0012
+    },
+    {
+     "main": "Dan Quayle",
+     "p": 0.0011
+    },
+    {
+     "main": "George H.W. Bush",
+     "p": 0.00094
+    },
+    {
+     "main": "Henry Wallace",
+     "p": 0.00081
+    },
+    {
+     "main": "Hubert Humphrey",
+     "p": 0.00071
+    },
+    {
+     "main": "Andrew Johnson",
+     "p": 0.00062
+    },
+    {
+     "main": "Calvin Coolidge",
+     "p": 0.00054
+    },
+    {
+     "main": "Chester A. Arthur",
+     "p": 0.00047
+    },
+    {
+     "main": "Gerald Ford",
+     "p": 0.00041
+    },
+    {
+     "main": "JD Vance",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Alexander Hamilton",
+    "Benjamin Franklin",
+    "John Jay"
+   ]
+  },
+  {
+   "id": "us-history:president-who-died-in-office-or-a",
+   "prompt": "Name a president who died in office or a person or place tied to a presidential assassination.",
+   "topic": "Presidents",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Abraham Lincoln",
+     "p": 0.16
+    },
+    {
+     "main": "John F. Kennedy",
+     "p": 0.13
+    },
+    {
+     "main": "Franklin D. Roosevelt",
+     "p": 0.12
+    },
+    {
+     "main": "William McKinley",
+     "p": 0.1
+    },
+    {
+     "main": "James Garfield",
+     "p": 0.086
+    },
+    {
+     "main": "William Henry Harrison",
+     "p": 0.074
+    },
+    {
+     "main": "Zachary Taylor",
+     "p": 0.038
+    },
+    {
+     "main": "Warren G. Harding",
+     "p": 0.033
+    },
+    {
+     "main": "John Wilkes Booth",
+     "p": 0.03
+    },
+    {
+     "main": "Lee Harvey Oswald",
+     "p": 0.027
+    },
+    {
+     "main": "Ford's Theatre",
+     "p": 0.024
+    },
+    {
+     "main": "Dealey Plaza",
+     "p": 0.021
+    },
+    {
+     "main": "Charles Guiteau",
+     "p": 0.0019
+    },
+    {
+     "main": "Leon Czolgosz",
+     "p": 0.0016
+    },
+    {
+     "main": "Jack Ruby",
+     "p": 0.0014
+    },
+    {
+     "main": "Warren Commission",
+     "p": 0.0012
+    },
+    {
+     "main": "Grassy knoll",
+     "p": 0.0011
+    },
+    {
+     "main": "Texas School Book Depository",
+     "p": 0.00094
+    },
+    {
+     "main": "Pan-American Exposition",
+     "p": 0.00082
+    },
+    {
+     "main": "Mary Surratt",
+     "p": 0.00071
+    },
+    {
+     "main": "John Hinckley",
+     "p": 0.00062
+    },
+    {
+     "main": "Tecumseh's curse",
+     "p": 0.00054
+    },
+    {
+     "main": "Warm Springs",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "George Washington",
+    "Ronald Reagan",
+    "Theodore Roosevelt"
+   ]
+  },
+  {
+   "id": "us-history:presidential-nickname",
+   "prompt": "Name a presidential nickname.",
+   "topic": "Presidents",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Honest Abe",
+     "p": 0.16
+    },
+    {
+     "main": "Old Hickory",
+     "p": 0.13
+    },
+    {
+     "main": "Ike",
+     "p": 0.12
+    },
+    {
+     "main": "FDR",
+     "p": 0.1
+    },
+    {
+     "main": "JFK",
+     "p": 0.086
+    },
+    {
+     "main": "Teddy",
+     "p": 0.074
+    },
+    {
+     "main": "The Gipper",
+     "p": 0.038
+    },
+    {
+     "main": "Silent Cal",
+     "p": 0.033
+    },
+    {
+     "main": "Dubya",
+     "p": 0.03
+    },
+    {
+     "main": "Tricky Dick",
+     "p": 0.026
+    },
+    {
+     "main": "Father of His Country",
+     "p": 0.024
+    },
+    {
+     "main": "The Great Communicator",
+     "p": 0.021
+    },
+    {
+     "main": "Old Rough and Ready",
+     "p": 0.0019
+    },
+    {
+     "main": "Old Kinderhook",
+     "p": 0.0016
+    },
+    {
+     "main": "The Rail Splitter",
+     "p": 0.0014
+    },
+    {
+     "main": "The Little Magician",
+     "p": 0.0012
+    },
+    {
+     "main": "His Accidency",
+     "p": 0.0011
+    },
+    {
+     "main": "Young Hickory",
+     "p": 0.00094
+    },
+    {
+     "main": "Old Tippecanoe",
+     "p": 0.00081
+    },
+    {
+     "main": "Give 'Em Hell Harry",
+     "p": 0.00071
+    },
+    {
+     "main": "Slick Willie",
+     "p": 0.00062
+    },
+    {
+     "main": "Sage of Monticello",
+     "p": 0.00054
+    },
+    {
+     "main": "His Fraudulency",
+     "p": 0.00047
+    },
+    {
+     "main": "Big Bill",
+     "p": 0.00041
+    },
+    {
+     "main": "The Bull Moose",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "The Iron Lady",
+    "Il Duce",
+    "The Sun King"
+   ]
+  },
+  {
+   "id": "us-history:famous-presidential-campaign-slogan",
+   "prompt": "Name a famous presidential campaign slogan.",
+   "topic": "Presidents",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Tippecanoe and Tyler Too",
+     "p": 0.16
+    },
+    {
+     "main": "I Like Ike",
+     "p": 0.13
+    },
+    {
+     "main": "Yes We Can",
+     "p": 0.12
+    },
+    {
+     "main": "Make America Great Again",
+     "p": 0.1
+    },
+    {
+     "main": "A Chicken in Every Pot",
+     "p": 0.086
+    },
+    {
+     "main": "Fifty-four Forty or Fight",
+     "p": 0.074
+    },
+    {
+     "main": "Return to Normalcy",
+     "p": 0.038
+    },
+    {
+     "main": "He Kept Us Out of War",
+     "p": 0.033
+    },
+    {
+     "main": "Hope",
+     "p": 0.03
+    },
+    {
+     "main": "Change We Can Believe In",
+     "p": 0.027
+    },
+    {
+     "main": "It's the Economy, Stupid",
+     "p": 0.024
+    },
+    {
+     "main": "Keep Cool with Coolidge",
+     "p": 0.021
+    },
+    {
+     "main": "Let Us Have Peace",
+     "p": 0.0019
+    },
+    {
+     "main": "Vote Yourself a Farm",
+     "p": 0.0016
+    },
+    {
+     "main": "Free Soil, Free Speech, Free Labor, Free Men",
+     "p": 0.0014
+    },
+    {
+     "main": "Full Dinner Pail",
+     "p": 0.0012
+    },
+    {
+     "main": "Happy Days Are Here Again",
+     "p": 0.0011
+    },
+    {
+     "main": "Morning in America",
+     "p": 0.00094
+    },
+    {
+     "main": "All the Way with LBJ",
+     "p": 0.00082
+    },
+    {
+     "main": "Nixon's the One",
+     "p": 0.00071
+    },
+    {
+     "main": "A Leader for a Change",
+     "p": 0.00062
+    },
+    {
+     "main": "Read My Lips",
+     "p": 0.00054
+    },
+    {
+     "main": "Ma, Ma, Where's My Pa",
+     "p": 0.00047
+    },
+    {
+     "main": "Square Deal",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Just Do It",
+    "Think Different",
+    "I'm Lovin' It"
+   ]
+  },
+  {
+   "id": "us-history:famous-or-disputed-presidential-election",
+   "prompt": "Name a famous or disputed presidential election.",
+   "topic": "Presidents",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Election of 1800",
+     "p": 0.16
+    },
+    {
+     "main": "Election of 2000",
+     "p": 0.13
+    },
+    {
+     "main": "Election of 1860",
+     "p": 0.12
+    },
+    {
+     "main": "Bush v. Gore",
+     "p": 0.1
+    },
+    {
+     "main": "Election of 1876",
+     "p": 0.086
+    },
+    {
+     "main": "Election of 1824",
+     "p": 0.074
+    },
+    {
+     "main": "Corrupt Bargain",
+     "p": 0.038
+    },
+    {
+     "main": "Compromise of 1877",
+     "p": 0.033
+    },
+    {
+     "main": "Election of 1912",
+     "p": 0.03
+    },
+    {
+     "main": "Election of 1932",
+     "p": 0.026
+    },
+    {
+     "main": "Election of 1960",
+     "p": 0.024
+    },
+    {
+     "main": "Election of 1948",
+     "p": 0.021
+    },
+    {
+     "main": "Dewey Defeats Truman",
+     "p": 0.0019
+    },
+    {
+     "main": "Revolution of 1800",
+     "p": 0.0016
+    },
+    {
+     "main": "Bull Moose campaign",
+     "p": 0.0014
+    },
+    {
+     "main": "Election of 1828",
+     "p": 0.0012
+    },
+    {
+     "main": "Election of 1840",
+     "p": 0.0011
+    },
+    {
+     "main": "Election of 1884",
+     "p": 0.00094
+    },
+    {
+     "main": "Election of 1896",
+     "p": 0.00081
+    },
+    {
+     "main": "Election of 1968",
+     "p": 0.00071
+    },
+    {
+     "main": "Election of 1980",
+     "p": 0.00062
+    },
+    {
+     "main": "Election of 1992",
+     "p": 0.00054
+    },
+    {
+     "main": "Election of 2016",
+     "p": 0.00047
+    },
+    {
+     "main": "Election of 2020",
+     "p": 0.00041
+    },
+    {
+     "main": "Kennedy-Nixon debates",
+     "p": 0.00035
+    },
+    {
+     "main": "Hanging chads",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Brexit referendum",
+    "Magna Carta",
+    "Battle of Hastings"
+   ]
+  },
+  {
+   "id": "us-history:territory-the-us-acquired",
+   "prompt": "Name a territory the U.S. acquired.",
+   "topic": "Westward Expansion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Louisiana Purchase",
+     "p": 0.16
+    },
+    {
+     "main": "Alaska",
+     "p": 0.13
+    },
+    {
+     "main": "Texas",
+     "p": 0.12
+    },
+    {
+     "main": "Hawaii",
+     "p": 0.1
+    },
+    {
+     "main": "Florida",
+     "p": 0.086
+    },
+    {
+     "main": "Oregon Territory",
+     "p": 0.074
+    },
+    {
+     "main": "Mexican Cession",
+     "p": 0.038
+    },
+    {
+     "main": "Gadsden Purchase",
+     "p": 0.033
+    },
+    {
+     "main": "Puerto Rico",
+     "p": 0.03
+    },
+    {
+     "main": "Guam",
+     "p": 0.027
+    },
+    {
+     "main": "Philippines",
+     "p": 0.024
+    },
+    {
+     "main": "California",
+     "p": 0.021
+    },
+    {
+     "main": "Northwest Territory",
+     "p": 0.0019
+    },
+    {
+     "main": "Seward's Folly",
+     "p": 0.0016
+    },
+    {
+     "main": "American Samoa",
+     "p": 0.0014
+    },
+    {
+     "main": "U.S. Virgin Islands",
+     "p": 0.0012
+    },
+    {
+     "main": "Panama Canal Zone",
+     "p": 0.0011
+    },
+    {
+     "main": "Midway Atoll",
+     "p": 0.00094
+    },
+    {
+     "main": "Wake Island",
+     "p": 0.00082
+    },
+    {
+     "main": "Northern Mariana Islands",
+     "p": 0.00071
+    },
+    {
+     "main": "Red River Basin",
+     "p": 0.00062
+    },
+    {
+     "main": "Adams-Onís Treaty",
+     "p": 0.00054
+    },
+    {
+     "main": "Treaty of Guadalupe Hidalgo",
+     "p": 0.00047
+    },
+    {
+     "main": "Webster-Ashburton lands",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Canada",
+    "Greenland",
+    "Iceland"
+   ]
+  },
+  {
+   "id": "us-history:explorer-of-north-america",
+   "prompt": "Name an explorer of North America.",
+   "topic": "Westward Expansion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Lewis and Clark",
+     "p": 0.16
+    },
+    {
+     "main": "Christopher Columbus",
+     "p": 0.13
+    },
+    {
+     "main": "Hernando de Soto",
+     "p": 0.12
+    },
+    {
+     "main": "Henry Hudson",
+     "p": 0.1
+    },
+    {
+     "main": "Juan Ponce de León",
+     "p": 0.086
+    },
+    {
+     "main": "Sacagawea",
+     "p": 0.074
+    },
+    {
+     "main": "Francisco Vázquez de Coronado",
+     "p": 0.038
+    },
+    {
+     "main": "Samuel de Champlain",
+     "p": 0.033
+    },
+    {
+     "main": "Jacques Cartier",
+     "p": 0.03
+    },
+    {
+     "main": "John Cabot",
+     "p": 0.027
+    },
+    {
+     "main": "Daniel Boone",
+     "p": 0.024
+    },
+    {
+     "main": "Zebulon Pike",
+     "p": 0.021
+    },
+    {
+     "main": "Marquette and Jolliet",
+     "p": 0.0019
+    },
+    {
+     "main": "La Salle",
+     "p": 0.0016
+    },
+    {
+     "main": "Leif Erikson",
+     "p": 0.0014
+    },
+    {
+     "main": "Giovanni da Verrazzano",
+     "p": 0.0012
+    },
+    {
+     "main": "Álvar Núñez Cabeza de Vaca",
+     "p": 0.0011
+    },
+    {
+     "main": "John C. Frémont",
+     "p": 0.00094
+    },
+    {
+     "main": "Jedediah Smith",
+     "p": 0.00082
+    },
+    {
+     "main": "Vitus Bering",
+     "p": 0.00071
+    },
+    {
+     "main": "Juan Rodríguez Cabrillo",
+     "p": 0.00062
+    },
+    {
+     "main": "Amerigo Vespucci",
+     "p": 0.00054
+    },
+    {
+     "main": "Kit Carson",
+     "p": 0.00047
+    },
+    {
+     "main": "Esteban",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Marco Polo",
+    "Ferdinand Magellan",
+    "Vasco da Gama"
+   ]
+  },
+  {
+   "id": "us-history:trail-road-or-route-of-westward-expansion",
+   "prompt": "Name a trail, road, or route of westward expansion.",
+   "topic": "Westward Expansion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Oregon Trail",
+     "p": 0.16
+    },
+    {
+     "main": "Santa Fe Trail",
+     "p": 0.13
+    },
+    {
+     "main": "Transcontinental Railroad",
+     "p": 0.12
+    },
+    {
+     "main": "Trail of Tears",
+     "p": 0.1
+    },
+    {
+     "main": "Erie Canal",
+     "p": 0.086
+    },
+    {
+     "main": "Pony Express",
+     "p": 0.074
+    },
+    {
+     "main": "California Trail",
+     "p": 0.038
+    },
+    {
+     "main": "Mormon Trail",
+     "p": 0.033
+    },
+    {
+     "main": "Cumberland Road",
+     "p": 0.03
+    },
+    {
+     "main": "National Road",
+     "p": 0.027
+    },
+    {
+     "main": "Wilderness Road",
+     "p": 0.024
+    },
+    {
+     "main": "Chisholm Trail",
+     "p": 0.021
+    },
+    {
+     "main": "Old Spanish Trail",
+     "p": 0.0019
+    },
+    {
+     "main": "Bozeman Trail",
+     "p": 0.0016
+    },
+    {
+     "main": "Butterfield Overland Mail",
+     "p": 0.0014
+    },
+    {
+     "main": "Natchez Trace",
+     "p": 0.0012
+    },
+    {
+     "main": "Goodnight-Loving Trail",
+     "p": 0.0011
+    },
+    {
+     "main": "El Camino Real",
+     "p": 0.00094
+    },
+    {
+     "main": "Route 66",
+     "p": 0.00082
+    },
+    {
+     "main": "Lincoln Highway",
+     "p": 0.00071
+    },
+    {
+     "main": "Donner Pass",
+     "p": 0.00062
+    },
+    {
+     "main": "South Pass",
+     "p": 0.00054
+    },
+    {
+     "main": "Cimarron Cutoff",
+     "p": 0.00047
+    },
+    {
+     "main": "Gila Trail",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Silk Road",
+    "Appian Way",
+    "Autobahn"
+   ]
+  },
+  {
+   "id": "us-history:native-american-nation-or-tribe",
+   "prompt": "Name a Native American nation or tribe.",
+   "topic": "Westward Expansion",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Cherokee",
+     "p": 0.16
+    },
+    {
+     "main": "Sioux",
+     "p": 0.13
+    },
+    {
+     "main": "Navajo",
+     "p": 0.12
+    },
+    {
+     "main": "Apache",
+     "p": 0.1
+    },
+    {
+     "main": "Iroquois",
+     "p": 0.086
+    },
+    {
+     "main": "Seminole",
+     "p": 0.074
+    },
+    {
+     "main": "Lakota",
+     "p": 0.038
+    },
+    {
+     "main": "Cheyenne",
+     "p": 0.033
+    },
+    {
+     "main": "Comanche",
+     "p": 0.03
+    },
+    {
+     "main": "Shawnee",
+     "p": 0.026
+    },
+    {
+     "main": "Creek",
+     "p": 0.024
+    },
+    {
+     "main": "Hopi",
+     "p": 0.021
+    },
+    {
+     "main": "Choctaw",
+     "p": 0.0019
+    },
+    {
+     "main": "Chickasaw",
+     "p": 0.0016
+    },
+    {
+     "main": "Nez Perce",
+     "p": 0.0014
+    },
+    {
+     "main": "Pueblo",
+     "p": 0.0012
+    },
+    {
+     "main": "Ojibwe",
+     "p": 0.0011
+    },
+    {
+     "main": "Wampanoag",
+     "p": 0.00094
+    },
+    {
+     "main": "Powhatan",
+     "p": 0.00081
+    },
+    {
+     "main": "Mohawk",
+     "p": 0.00071
+    },
+    {
+     "main": "Arapaho",
+     "p": 0.00062
+    },
+    {
+     "main": "Blackfeet",
+     "p": 0.00054
+    },
+    {
+     "main": "Crow",
+     "p": 0.00047
+    },
+    {
+     "main": "Shoshone",
+     "p": 0.00041
+    },
+    {
+     "main": "Pawnee",
+     "p": 0.00035
+    },
+    {
+     "main": "Lenape",
+     "p": 0.00031
+    },
+    {
+     "main": "Muscogee",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Aztec",
+    "Inca",
+    "Maya"
+   ]
+  },
+  {
+   "id": "us-history:gold-rush-or-mining-boom-term-or",
+   "prompt": "Name a Gold Rush or mining boom term or place.",
+   "topic": "Westward Expansion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "California Gold Rush",
+     "p": 0.16
+    },
+    {
+     "main": "Forty-niners",
+     "p": 0.13
+    },
+    {
+     "main": "Sutter's Mill",
+     "p": 0.12
+    },
+    {
+     "main": "Klondike",
+     "p": 0.1
+    },
+    {
+     "main": "Prospector",
+     "p": 0.086
+    },
+    {
+     "main": "Boomtown",
+     "p": 0.074
+    },
+    {
+     "main": "Pike's Peak",
+     "p": 0.038
+    },
+    {
+     "main": "Comstock Lode",
+     "p": 0.033
+    },
+    {
+     "main": "Gold panning",
+     "p": 0.03
+    },
+    {
+     "main": "Black Hills",
+     "p": 0.027
+    },
+    {
+     "main": "San Francisco boom",
+     "p": 0.024
+    },
+    {
+     "main": "Ghost town",
+     "p": 0.021
+    },
+    {
+     "main": "Sluice box",
+     "p": 0.0019
+    },
+    {
+     "main": "Placer mining",
+     "p": 0.0016
+    },
+    {
+     "main": "Hydraulic mining",
+     "p": 0.0014
+    },
+    {
+     "main": "Deadwood",
+     "p": 0.0012
+    },
+    {
+     "main": "Tombstone",
+     "p": 0.0011
+    },
+    {
+     "main": "Nome",
+     "p": 0.00094
+    },
+    {
+     "main": "Virginia City",
+     "p": 0.00082
+    },
+    {
+     "main": "Levi Strauss jeans",
+     "p": 0.00071
+    },
+    {
+     "main": "Foreign Miners' Tax",
+     "p": 0.00062
+    },
+    {
+     "main": "James Marshall",
+     "p": 0.00054
+    },
+    {
+     "main": "Claim jumping",
+     "p": 0.00047
+    },
+    {
+     "main": "Mother Lode",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Dust Bowl",
+    "Prohibition",
+    "Ellis Island"
+   ]
+  },
+  {
+   "id": "us-history:harlem-renaissance-figure",
+   "prompt": "Name a Harlem Renaissance figure.",
+   "topic": "Social History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Langston Hughes",
+     "p": 0.16
+    },
+    {
+     "main": "Zora Neale Hurston",
+     "p": 0.13
+    },
+    {
+     "main": "Duke Ellington",
+     "p": 0.12
+    },
+    {
+     "main": "Louis Armstrong",
+     "p": 0.1
+    },
+    {
+     "main": "Bessie Smith",
+     "p": 0.086
+    },
+    {
+     "main": "Countee Cullen",
+     "p": 0.074
+    },
+    {
+     "main": "Claude McKay",
+     "p": 0.038
+    },
+    {
+     "main": "Jean Toomer",
+     "p": 0.033
+    },
+    {
+     "main": "Alain Locke",
+     "p": 0.03
+    },
+    {
+     "main": "W.E.B. Du Bois",
+     "p": 0.027
+    },
+    {
+     "main": "Cab Calloway",
+     "p": 0.024
+    },
+    {
+     "main": "Josephine Baker",
+     "p": 0.021
+    },
+    {
+     "main": "Aaron Douglas",
+     "p": 0.0019
+    },
+    {
+     "main": "Augusta Savage",
+     "p": 0.0016
+    },
+    {
+     "main": "Nella Larsen",
+     "p": 0.0014
+    },
+    {
+     "main": "Jessie Fauset",
+     "p": 0.0012
+    },
+    {
+     "main": "Arna Bontemps",
+     "p": 0.0011
+    },
+    {
+     "main": "James Weldon Johnson",
+     "p": 0.00094
+    },
+    {
+     "main": "Paul Robeson",
+     "p": 0.00082
+    },
+    {
+     "main": "Ethel Waters",
+     "p": 0.00071
+    },
+    {
+     "main": "Fats Waller",
+     "p": 0.00062
+    },
+    {
+     "main": "Jacob Lawrence",
+     "p": 0.00054
+    },
+    {
+     "main": "Wallace Thurman",
+     "p": 0.00047
+    },
+    {
+     "main": "A'Lelia Walker",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Martin Luther King Jr.",
+    "Frederick Douglass",
+    "Malcolm X"
+   ]
+  },
+  {
+   "id": "us-history:muckraker-or-progressive-era-writer",
+   "prompt": "Name a muckraker or Progressive Era writer.",
+   "topic": "Social History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Upton Sinclair",
+     "p": 0.16
+    },
+    {
+     "main": "Ida Tarbell",
+     "p": 0.13
+    },
+    {
+     "main": "Jacob Riis",
+     "p": 0.12
+    },
+    {
+     "main": "Lincoln Steffens",
+     "p": 0.1
+    },
+    {
+     "main": "Ida B. Wells",
+     "p": 0.086
+    },
+    {
+     "main": "Thomas Nast",
+     "p": 0.074
+    },
+    {
+     "main": "The Jungle",
+     "p": 0.038
+    },
+    {
+     "main": "How the Other Half Lives",
+     "p": 0.033
+    },
+    {
+     "main": "The History of the Standard Oil Company",
+     "p": 0.03
+    },
+    {
+     "main": "The Shame of the Cities",
+     "p": 0.027
+    },
+    {
+     "main": "Lewis Hine",
+     "p": 0.024
+    },
+    {
+     "main": "Frank Norris",
+     "p": 0.021
+    },
+    {
+     "main": "Ray Stannard Baker",
+     "p": 0.0019
+    },
+    {
+     "main": "David Graham Phillips",
+     "p": 0.0016
+    },
+    {
+     "main": "The Octopus",
+     "p": 0.0014
+    },
+    {
+     "main": "McClure's Magazine",
+     "p": 0.0012
+    },
+    {
+     "main": "Samuel Hopkins Adams",
+     "p": 0.0011
+    },
+    {
+     "main": "John Spargo",
+     "p": 0.00094
+    },
+    {
+     "main": "Nellie Bly",
+     "p": 0.00082
+    },
+    {
+     "main": "Twenty Years at Hull-House",
+     "p": 0.00071
+    },
+    {
+     "main": "Charlotte Perkins Gilman",
+     "p": 0.00062
+    },
+    {
+     "main": "Florence Kelley",
+     "p": 0.00054
+    },
+    {
+     "main": "Walter Rauschenbusch",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Ernest Hemingway",
+    "F. Scott Fitzgerald",
+    "Mark Twain"
+   ]
+  },
+  {
+   "id": "us-history:famous-american-trial",
+   "prompt": "Name a famous American trial.",
+   "topic": "Social History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Scopes Monkey Trial",
+     "p": 0.16
+    },
+    {
+     "main": "Salem witch trials",
+     "p": 0.13
+    },
+    {
+     "main": "O.J. Simpson trial",
+     "p": 0.12
+    },
+    {
+     "main": "Sacco and Vanzetti",
+     "p": 0.1
+    },
+    {
+     "main": "Rosenberg trial",
+     "p": 0.086
+    },
+    {
+     "main": "Nuremberg trials",
+     "p": 0.074
+    },
+    {
+     "main": "Chicago Seven",
+     "p": 0.038
+    },
+    {
+     "main": "Lindbergh kidnapping trial",
+     "p": 0.033
+    },
+    {
+     "main": "Dred Scott case",
+     "p": 0.03
+    },
+    {
+     "main": "Amistad case",
+     "p": 0.027
+    },
+    {
+     "main": "Leopold and Loeb",
+     "p": 0.024
+    },
+    {
+     "main": "Boston Massacre trial",
+     "p": 0.021
+    },
+    {
+     "main": "Trial of John Brown",
+     "p": 0.0019
+    },
+    {
+     "main": "Trial of Aaron Burr",
+     "p": 0.0016
+    },
+    {
+     "main": "Scottsboro Boys",
+     "p": 0.0014
+    },
+    {
+     "main": "Andrew Johnson impeachment trial",
+     "p": 0.0012
+    },
+    {
+     "main": "Clinton impeachment trial",
+     "p": 0.0011
+    },
+    {
+     "main": "Haymarket trial",
+     "p": 0.00094
+    },
+    {
+     "main": "Zenger trial",
+     "p": 0.00082
+    },
+    {
+     "main": "Lizzie Borden",
+     "p": 0.00071
+    },
+    {
+     "main": "Watergate trials",
+     "p": 0.00062
+    },
+    {
+     "main": "Trial of the Lincoln conspirators",
+     "p": 0.00054
+    },
+    {
+     "main": "Triangle fire trial",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Trial of Socrates",
+    "Joan of Arc's trial",
+    "Galileo's trial"
+   ]
+  },
+  {
+   "id": "us-history:major-american-disaster",
+   "prompt": "Name a major American disaster.",
+   "topic": "Social History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Chicago Fire",
+     "p": 0.16
+    },
+    {
+     "main": "San Francisco earthquake",
+     "p": 0.13
+    },
+    {
+     "main": "Hurricane Katrina",
+     "p": 0.12
+    },
+    {
+     "main": "Titanic sinking",
+     "p": 0.1
+    },
+    {
+     "main": "Johnstown Flood",
+     "p": 0.086
+    },
+    {
+     "main": "Dust Bowl",
+     "p": 0.074
+    },
+    {
+     "main": "Triangle Shirtwaist Factory fire",
+     "p": 0.038
+    },
+    {
+     "main": "Galveston hurricane",
+     "p": 0.033
+    },
+    {
+     "main": "Hindenburg disaster",
+     "p": 0.03
+    },
+    {
+     "main": "Challenger explosion",
+     "p": 0.027
+    },
+    {
+     "main": "Exxon Valdez",
+     "p": 0.024
+    },
+    {
+     "main": "Mount St. Helens",
+     "p": 0.021
+    },
+    {
+     "main": "Great Molasses Flood",
+     "p": 0.0019
+    },
+    {
+     "main": "Peshtigo Fire",
+     "p": 0.0016
+    },
+    {
+     "main": "Sultana explosion",
+     "p": 0.0014
+    },
+    {
+     "main": "Great Mississippi Flood of 1927",
+     "p": 0.0012
+    },
+    {
+     "main": "Tri-State Tornado",
+     "p": 0.0011
+    },
+    {
+     "main": "Three Mile Island",
+     "p": 0.00094
+    },
+    {
+     "main": "Deepwater Horizon",
+     "p": 0.00082
+    },
+    {
+     "main": "Station nightclub fire",
+     "p": 0.00071
+    },
+    {
+     "main": "Cocoanut Grove fire",
+     "p": 0.00062
+    },
+    {
+     "main": "General Slocum disaster",
+     "p": 0.00054
+    },
+    {
+     "main": "Texas City disaster",
+     "p": 0.00047
+    },
+    {
+     "main": "Eastland disaster",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Chernobyl",
+    "Pompeii",
+    "Krakatoa"
+   ]
+  },
+  {
+   "id": "us-history:battle-or-event-of-the-war-of",
+   "prompt": "Name a battle or event of the War of 1812.",
+   "topic": "Military History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Battle of New Orleans",
+     "p": 0.16
+    },
+    {
+     "main": "Burning of Washington",
+     "p": 0.13
+    },
+    {
+     "main": "Star-Spangled Banner",
+     "p": 0.12
+    },
+    {
+     "main": "Fort McHenry",
+     "p": 0.1
+    },
+    {
+     "main": "USS Constitution",
+     "p": 0.086
+    },
+    {
+     "main": "Impressment",
+     "p": 0.074
+    },
+    {
+     "main": "Battle of Lake Erie",
+     "p": 0.038
+    },
+    {
+     "main": "Battle of the Thames",
+     "p": 0.033
+    },
+    {
+     "main": "Treaty of Ghent",
+     "p": 0.03
+    },
+    {
+     "main": "Hartford Convention",
+     "p": 0.027
+    },
+    {
+     "main": "War Hawks",
+     "p": 0.024
+    },
+    {
+     "main": "Andrew Jackson's victory",
+     "p": 0.021
+    },
+    {
+     "main": "Battle of Tippecanoe",
+     "p": 0.0019
+    },
+    {
+     "main": "Tecumseh killed",
+     "p": 0.0016
+    },
+    {
+     "main": "Oliver Hazard Perry",
+     "p": 0.0014
+    },
+    {
+     "main": "Battle of Bladensburg",
+     "p": 0.0012
+    },
+    {
+     "main": "Battle of Lundy's Lane",
+     "p": 0.0011
+    },
+    {
+     "main": "Dolley Madison saving Washington's portrait",
+     "p": 0.00094
+    },
+    {
+     "main": "Battle of Horseshoe Bend",
+     "p": 0.00082
+    },
+    {
+     "main": "Old Ironsides",
+     "p": 0.00071
+    },
+    {
+     "main": "Battle of Plattsburgh",
+     "p": 0.00062
+    },
+    {
+     "main": "Detroit surrender",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Battle of Gettysburg",
+    "Battle of Saratoga",
+    "D-Day"
+   ]
+  },
+  {
+   "id": "us-history:battle-or-event-of-the-mexican-american",
+   "prompt": "Name a battle or event of the Mexican-American War.",
+   "topic": "Military History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "The Alamo",
+     "aliases": [
+      "Remember the Alamo"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Battle of San Jacinto",
+     "p": 0.13
+    },
+    {
+     "main": "Treaty of Guadalupe Hidalgo",
+     "p": 0.12
+    },
+    {
+     "main": "Mexican Cession",
+     "p": 0.1
+    },
+    {
+     "main": "James K. Polk",
+     "p": 0.086
+    },
+    {
+     "main": "Manifest Destiny",
+     "p": 0.074
+    },
+    {
+     "main": "Zachary Taylor",
+     "p": 0.038
+    },
+    {
+     "main": "Winfield Scott",
+     "p": 0.033
+    },
+    {
+     "main": "Battle of Buena Vista",
+     "p": 0.03
+    },
+    {
+     "main": "Bear Flag Revolt",
+     "p": 0.027
+    },
+    {
+     "main": "Battle of Chapultepec",
+     "p": 0.024
+    },
+    {
+     "main": "Siege of Veracruz",
+     "p": 0.021
+    },
+    {
+     "main": "Thornton Affair",
+     "p": 0.0019
+    },
+    {
+     "main": "Wilmot Proviso",
+     "p": 0.0016
+    },
+    {
+     "main": "Spot Resolutions",
+     "p": 0.0014
+    },
+    {
+     "main": "Battle of Palo Alto",
+     "p": 0.0012
+    },
+    {
+     "main": "Battle of Resaca de la Palma",
+     "p": 0.0011
+    },
+    {
+     "main": "Battle of Monterrey",
+     "p": 0.00094
+    },
+    {
+     "main": "San Patricios",
+     "p": 0.00082
+    },
+    {
+     "main": "Niños Héroes",
+     "p": 0.00071
+    },
+    {
+     "main": "Santa Anna",
+     "p": 0.00062
+    },
+    {
+     "main": "Stephen Kearny",
+     "p": 0.00054
+    },
+    {
+     "main": "John C. Frémont",
+     "p": 0.00047
+    },
+    {
+     "main": "Halls of Montezuma",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Battle of Bunker Hill",
+    "Pearl Harbor",
+    "Battle of the Bulge"
+   ]
+  },
+  {
+   "id": "us-history:battle-of-world-war-ii-involving-us",
+   "prompt": "Name a battle of World War II involving U.S. forces.",
+   "topic": "Military History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pearl Harbor",
+     "p": 0.16
+    },
+    {
+     "main": "D-Day",
+     "p": 0.13
+    },
+    {
+     "main": "Battle of Midway",
+     "p": 0.12
+    },
+    {
+     "main": "Iwo Jima",
+     "p": 0.1
+    },
+    {
+     "main": "Okinawa",
+     "p": 0.086
+    },
+    {
+     "main": "Battle of the Bulge",
+     "p": 0.074
+    },
+    {
+     "main": "Guadalcanal",
+     "p": 0.038
+    },
+    {
+     "main": "Normandy",
+     "p": 0.033
+    },
+    {
+     "main": "Battle of the Coral Sea",
+     "p": 0.03
+    },
+    {
+     "main": "Leyte Gulf",
+     "p": 0.027
+    },
+    {
+     "main": "Operation Torch",
+     "p": 0.024
+    },
+    {
+     "main": "Anzio",
+     "p": 0.021
+    },
+    {
+     "main": "Bataan",
+     "p": 0.0019
+    },
+    {
+     "main": "Corregidor",
+     "p": 0.0016
+    },
+    {
+     "main": "Kasserine Pass",
+     "p": 0.0014
+    },
+    {
+     "main": "Saipan",
+     "p": 0.0012
+    },
+    {
+     "main": "Tarawa",
+     "p": 0.0011
+    },
+    {
+     "main": "Peleliu",
+     "p": 0.00094
+    },
+    {
+     "main": "Monte Cassino",
+     "p": 0.00082
+    },
+    {
+     "main": "Hürtgen Forest",
+     "p": 0.00071
+    },
+    {
+     "main": "Market Garden",
+     "p": 0.00062
+    },
+    {
+     "main": "Philippine Sea",
+     "p": 0.00054
+    },
+    {
+     "main": "Remagen bridge",
+     "p": 0.00047
+    },
+    {
+     "main": "Battle of the Java Sea",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Gettysburg",
+    "Antietam",
+    "Yorktown"
+   ]
+  },
+  {
+   "id": "us-history:world-war-ii-leader-or-general",
+   "prompt": "Name a World War II leader or general.",
+   "topic": "Military History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Franklin D. Roosevelt",
+     "p": 0.16
+    },
+    {
+     "main": "Winston Churchill",
+     "p": 0.13
+    },
+    {
+     "main": "Dwight D. Eisenhower",
+     "p": 0.12
+    },
+    {
+     "main": "Douglas MacArthur",
+     "p": 0.1
+    },
+    {
+     "main": "George Patton",
+     "p": 0.086
+    },
+    {
+     "main": "Adolf Hitler",
+     "p": 0.074
+    },
+    {
+     "main": "Harry Truman",
+     "p": 0.038
+    },
+    {
+     "main": "Joseph Stalin",
+     "p": 0.033
+    },
+    {
+     "main": "Omar Bradley",
+     "p": 0.03
+    },
+    {
+     "main": "Chester Nimitz",
+     "p": 0.027
+    },
+    {
+     "main": "George Marshall",
+     "p": 0.024
+    },
+    {
+     "main": "Hideki Tojo",
+     "p": 0.021
+    },
+    {
+     "main": "Bernard Montgomery",
+     "p": 0.0019
+    },
+    {
+     "main": "Erwin Rommel",
+     "p": 0.0016
+    },
+    {
+     "main": "Benito Mussolini",
+     "p": 0.0014
+    },
+    {
+     "main": "Emperor Hirohito",
+     "p": 0.0012
+    },
+    {
+     "main": "Charles de Gaulle",
+     "p": 0.0011
+    },
+    {
+     "main": "Isoroku Yamamoto",
+     "p": 0.00094
+    },
+    {
+     "main": "William Halsey",
+     "p": 0.00082
+    },
+    {
+     "main": "Mark Clark",
+     "p": 0.00071
+    },
+    {
+     "main": "Henry Stimson",
+     "p": 0.00062
+    },
+    {
+     "main": "Jimmy Doolittle",
+     "p": 0.00054
+    },
+    {
+     "main": "Curtis LeMay",
+     "p": 0.00047
+    },
+    {
+     "main": "Georgy Zhukov",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ulysses S. Grant",
+    "Robert E. Lee",
+    "Napoleon"
+   ]
+  },
+  {
+   "id": "us-history:battle-or-event-of-the-korean-war",
+   "prompt": "Name a battle or event of the Korean War.",
+   "topic": "Military History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Inchon landing",
+     "p": 0.16
+    },
+    {
+     "main": "38th parallel",
+     "p": 0.13
+    },
+    {
+     "main": "Douglas MacArthur",
+     "p": 0.12
+    },
+    {
+     "main": "Chosin Reservoir",
+     "p": 0.1
+    },
+    {
+     "main": "Armistice",
+     "p": 0.086
+    },
+    {
+     "main": "Truman fires MacArthur",
+     "p": 0.074
+    },
+    {
+     "main": "Pusan Perimeter",
+     "p": 0.038
+    },
+    {
+     "main": "Chinese intervention",
+     "p": 0.033
+    },
+    {
+     "main": "Panmunjom",
+     "p": 0.03
+    },
+    {
+     "main": "DMZ",
+     "p": 0.027
+    },
+    {
+     "main": "Pork Chop Hill",
+     "p": 0.024
+    },
+    {
+     "main": "Seoul",
+     "p": 0.021
+    },
+    {
+     "main": "Heartbreak Ridge",
+     "p": 0.0019
+    },
+    {
+     "main": "Task Force Smith",
+     "p": 0.0016
+    },
+    {
+     "main": "Matthew Ridgway",
+     "p": 0.0014
+    },
+    {
+     "main": "Kim Il Sung",
+     "p": 0.0012
+    },
+    {
+     "main": "Syngman Rhee",
+     "p": 0.0011
+    },
+    {
+     "main": "UN Security Council Resolution",
+     "p": 0.00094
+    },
+    {
+     "main": "Limited war",
+     "p": 0.00082
+    },
+    {
+     "main": "MASH units",
+     "p": 0.00071
+    },
+    {
+     "main": "Forgotten War",
+     "p": 0.00062
+    },
+    {
+     "main": "Hungnam evacuation",
+     "p": 0.00054
+    },
+    {
+     "main": "Battle of Bloody Ridge",
+     "p": 0.00047
+    },
+    {
+     "main": "Yalu River",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Tet Offensive",
+    "Gulf of Tonkin",
+    "Bay of Pigs"
+   ]
+  },
+  {
+   "id": "us-history:colonial-era-leader-or-figure",
+   "prompt": "Name a colonial-era leader or figure.",
+   "topic": "Colonial America",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "John Smith",
+     "p": 0.16
+    },
+    {
+     "main": "Pocahontas",
+     "p": 0.13
+    },
+    {
+     "main": "William Penn",
+     "p": 0.12
+    },
+    {
+     "main": "John Winthrop",
+     "p": 0.1
+    },
+    {
+     "main": "Roger Williams",
+     "p": 0.086
+    },
+    {
+     "main": "Anne Hutchinson",
+     "p": 0.074
+    },
+    {
+     "main": "William Bradford",
+     "p": 0.038
+    },
+    {
+     "main": "Squanto",
+     "p": 0.033
+    },
+    {
+     "main": "John Rolfe",
+     "p": 0.03
+    },
+    {
+     "main": "Peter Stuyvesant",
+     "p": 0.027
+    },
+    {
+     "main": "Lord Baltimore",
+     "p": 0.024
+    },
+    {
+     "main": "James Oglethorpe",
+     "p": 0.021
+    },
+    {
+     "main": "Thomas Hooker",
+     "p": 0.0019
+    },
+    {
+     "main": "Nathaniel Bacon",
+     "p": 0.0016
+    },
+    {
+     "main": "Metacom",
+     "p": 0.0014
+    },
+    {
+     "main": "Massasoit",
+     "p": 0.0012
+    },
+    {
+     "main": "Cotton Mather",
+     "p": 0.0011
+    },
+    {
+     "main": "Increase Mather",
+     "p": 0.00094
+    },
+    {
+     "main": "Miles Standish",
+     "p": 0.00082
+    },
+    {
+     "main": "Wahunsenacawh",
+     "p": 0.00071
+    },
+    {
+     "main": "John Peter Zenger",
+     "p": 0.00062
+    },
+    {
+     "main": "Edmund Andros",
+     "p": 0.00054
+    },
+    {
+     "main": "Jonathan Edwards",
+     "p": 0.00047
+    },
+    {
+     "main": "George Calvert",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "George Washington",
+    "Abraham Lincoln",
+    "Christopher Columbus"
+   ]
+  },
+  {
+   "id": "us-history:religious-group-important-in-colonial-america",
+   "prompt": "Name a religious group important in colonial America.",
+   "topic": "Colonial America",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Puritans",
+     "p": 0.16
+    },
+    {
+     "main": "Pilgrims",
+     "p": 0.13
+    },
+    {
+     "main": "Quakers",
+     "p": 0.12
+    },
+    {
+     "main": "Catholics",
+     "p": 0.1
+    },
+    {
+     "main": "Baptists",
+     "p": 0.086
+    },
+    {
+     "main": "Anglicans",
+     "p": 0.074
+    },
+    {
+     "main": "Separatists",
+     "p": 0.038
+    },
+    {
+     "main": "Congregationalists",
+     "p": 0.033
+    },
+    {
+     "main": "Presbyterians",
+     "p": 0.03
+    },
+    {
+     "main": "Jews of Newport",
+     "p": 0.027
+    },
+    {
+     "main": "Methodists",
+     "p": 0.024
+    },
+    {
+     "main": "Huguenots",
+     "p": 0.021
+    },
+    {
+     "main": "Moravians",
+     "p": 0.0019
+    },
+    {
+     "main": "Mennonites",
+     "p": 0.0016
+    },
+    {
+     "main": "Amish",
+     "p": 0.0014
+    },
+    {
+     "main": "Lutherans",
+     "p": 0.0012
+    },
+    {
+     "main": "Dutch Reformed",
+     "p": 0.0011
+    },
+    {
+     "main": "Shakers",
+     "p": 0.00094
+    },
+    {
+     "main": "Society of Friends",
+     "p": 0.00082
+    },
+    {
+     "main": "Church of England",
+     "p": 0.00071
+    },
+    {
+     "main": "Calvinists",
+     "p": 0.00062
+    },
+    {
+     "main": "Scots-Irish Presbyterians",
+     "p": 0.00054
+    },
+    {
+     "main": "Pennsylvania Dutch",
+     "p": 0.00047
+    },
+    {
+     "main": "Sephardic Jews",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mormons",
+    "Muslims of Mecca",
+    "Buddhists"
+   ]
+  },
+  {
+   "id": "us-history:person-idea-or-effect-of-the-great",
+   "prompt": "Name a person, idea, or effect of the Great Awakening.",
+   "topic": "Colonial America",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Jonathan Edwards",
+     "p": 0.16
+    },
+    {
+     "main": "George Whitefield",
+     "p": 0.13
+    },
+    {
+     "main": "Sinners in the Hands of an Angry God",
+     "p": 0.12
+    },
+    {
+     "main": "Revivalism",
+     "p": 0.1
+    },
+    {
+     "main": "Religious emotion",
+     "p": 0.086
+    },
+    {
+     "main": "New Lights",
+     "p": 0.074
+    },
+    {
+     "main": "Old Lights",
+     "p": 0.038
+    },
+    {
+     "main": "Itinerant preachers",
+     "p": 0.033
+    },
+    {
+     "main": "Gilbert Tennent",
+     "p": 0.03
+    },
+    {
+     "main": "Personal salvation",
+     "p": 0.027
+    },
+    {
+     "main": "Religious diversity",
+     "p": 0.024
+    },
+    {
+     "main": "Challenge to authority",
+     "p": 0.021
+    },
+    {
+     "main": "Founding of Princeton",
+     "p": 0.0019
+    },
+    {
+     "main": "Founding of Dartmouth",
+     "p": 0.0016
+    },
+    {
+     "main": "Founding of Brown",
+     "p": 0.0014
+    },
+    {
+     "main": "Theodore Frelinghuysen",
+     "p": 0.0012
+    },
+    {
+     "main": "Rise of Baptists",
+     "p": 0.0011
+    },
+    {
+     "main": "Rise of Methodists",
+     "p": 0.00094
+    },
+    {
+     "main": "Camp meetings",
+     "p": 0.00082
+    },
+    {
+     "main": "Second Great Awakening",
+     "p": 0.00071
+    },
+    {
+     "main": "Charles Finney",
+     "p": 0.00062
+    },
+    {
+     "main": "Burned-over district",
+     "p": 0.00054
+    },
+    {
+     "main": "Evangelicalism",
+     "p": 0.00047
+    },
+    {
+     "main": "Democratization of religion",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Enlightenment rationalism",
+    "Reformation",
+    "Protestant work ethic"
+   ]
+  },
+  {
+   "id": "us-history:product-or-good-traded-in-the-colonial",
+   "prompt": "Name a product or good traded in the colonial economy.",
+   "topic": "Colonial America",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Tobacco",
+     "p": 0.16
+    },
+    {
+     "main": "Sugar",
+     "p": 0.13
+    },
+    {
+     "main": "Cotton",
+     "p": 0.12
+    },
+    {
+     "main": "Rum",
+     "p": 0.1
+    },
+    {
+     "main": "Furs",
+     "p": 0.086
+    },
+    {
+     "main": "Slaves",
+     "p": 0.074
+    },
+    {
+     "main": "Rice",
+     "p": 0.038
+    },
+    {
+     "main": "Indigo",
+     "p": 0.033
+    },
+    {
+     "main": "Molasses",
+     "p": 0.03
+    },
+    {
+     "main": "Timber",
+     "p": 0.026
+    },
+    {
+     "main": "Fish",
+     "p": 0.024
+    },
+    {
+     "main": "Wheat",
+     "p": 0.021
+    },
+    {
+     "main": "Naval stores",
+     "p": 0.0019
+    },
+    {
+     "main": "Tar",
+     "p": 0.0016
+    },
+    {
+     "main": "Pitch",
+     "p": 0.0014
+    },
+    {
+     "main": "Cod",
+     "p": 0.0012
+    },
+    {
+     "main": "Whale oil",
+     "p": 0.0011
+    },
+    {
+     "main": "Iron",
+     "p": 0.00094
+    },
+    {
+     "main": "Beaver pelts",
+     "p": 0.00081
+    },
+    {
+     "main": "Corn",
+     "p": 0.00071
+    },
+    {
+     "main": "Flour",
+     "p": 0.00062
+    },
+    {
+     "main": "Livestock",
+     "p": 0.00054
+    },
+    {
+     "main": "Ships",
+     "p": 0.00047
+    },
+    {
+     "main": "Tea",
+     "p": 0.00041
+    },
+    {
+     "main": "Wool",
+     "p": 0.00035
+    },
+    {
+     "main": "Deerskins",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Oil",
+    "Steel",
+    "Computers"
+   ]
+  },
+  {
+   "id": "us-history:colonial-or-british-law-act-or-policy",
+   "prompt": "Name a colonial or British law, act, or policy.",
+   "topic": "Colonial America",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Stamp Act",
+     "p": 0.16
+    },
+    {
+     "main": "Navigation Acts",
+     "p": 0.13
+    },
+    {
+     "main": "Townshend Acts",
+     "p": 0.12
+    },
+    {
+     "main": "Tea Act",
+     "p": 0.1
+    },
+    {
+     "main": "Intolerable Acts",
+     "p": 0.086
+    },
+    {
+     "main": "Proclamation of 1763",
+     "p": 0.074
+    },
+    {
+     "main": "Sugar Act",
+     "p": 0.038
+    },
+    {
+     "main": "Quartering Act",
+     "p": 0.033
+    },
+    {
+     "main": "Declaratory Act",
+     "p": 0.03
+    },
+    {
+     "main": "Coercive Acts",
+     "p": 0.027
+    },
+    {
+     "main": "Molasses Act",
+     "p": 0.024
+    },
+    {
+     "main": "Quebec Act",
+     "p": 0.021
+    },
+    {
+     "main": "Currency Act",
+     "p": 0.0019
+    },
+    {
+     "main": "Mayflower Compact",
+     "p": 0.0016
+    },
+    {
+     "main": "Fundamental Orders of Connecticut",
+     "p": 0.0014
+    },
+    {
+     "main": "Maryland Toleration Act",
+     "p": 0.0012
+    },
+    {
+     "main": "Halfway Covenant",
+     "p": 0.0011
+    },
+    {
+     "main": "House of Burgesses",
+     "p": 0.00094
+    },
+    {
+     "main": "Salutary neglect",
+     "p": 0.00082
+    },
+    {
+     "main": "Mercantilism",
+     "p": 0.00071
+    },
+    {
+     "main": "Writs of assistance",
+     "p": 0.00062
+    },
+    {
+     "main": "Iron Act",
+     "p": 0.00054
+    },
+    {
+     "main": "Hat Act",
+     "p": 0.00047
+    },
+    {
+     "main": "Dominion of New England",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Homestead Act",
+    "Patriot Act",
+    "Clean Air Act"
+   ]
+  },
+  {
+   "id": "us-history:conflict-between-colonists-and-native-americans-or",
+   "prompt": "Name a conflict between colonists and Native Americans or between empires before 1776.",
+   "topic": "Colonial America",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "French and Indian War",
+     "p": 0.16
+    },
+    {
+     "main": "King Philip's War",
+     "p": 0.13
+    },
+    {
+     "main": "Pequot War",
+     "p": 0.12
+    },
+    {
+     "main": "Pontiac's Rebellion",
+     "p": 0.1
+    },
+    {
+     "main": "Bacon's Rebellion",
+     "p": 0.086
+    },
+    {
+     "main": "Seven Years' War",
+     "p": 0.074
+    },
+    {
+     "main": "Powhatan Wars",
+     "p": 0.038
+    },
+    {
+     "main": "Pueblo Revolt",
+     "p": 0.033
+    },
+    {
+     "main": "Yamasee War",
+     "p": 0.03
+    },
+    {
+     "main": "Tuscarora War",
+     "p": 0.027
+    },
+    {
+     "main": "King William's War",
+     "p": 0.024
+    },
+    {
+     "main": "Queen Anne's War",
+     "p": 0.021
+    },
+    {
+     "main": "King George's War",
+     "p": 0.0019
+    },
+    {
+     "main": "Battle of Fort Necessity",
+     "p": 0.0016
+    },
+    {
+     "main": "Braddock's defeat",
+     "p": 0.0014
+    },
+    {
+     "main": "Battle of Quebec",
+     "p": 0.0012
+    },
+    {
+     "main": "Plains of Abraham",
+     "p": 0.0011
+    },
+    {
+     "main": "Fort Duquesne",
+     "p": 0.00094
+    },
+    {
+     "main": "Treaty of Paris 1763",
+     "p": 0.00082
+    },
+    {
+     "main": "Albany Plan of Union",
+     "p": 0.00071
+    },
+    {
+     "main": "Paxton Boys",
+     "p": 0.00062
+    },
+    {
+     "main": "Anglo-Powhatan War",
+     "p": 0.00054
+    },
+    {
+     "main": "Stono Rebellion",
+     "p": 0.00047
+    },
+    {
+     "main": "Fort William Henry",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Battle of Little Bighorn",
+    "Civil War",
+    "Spanish-American War"
+   ]
+  },
+  {
+   "id": "us-history:spy-traitor-or-espionage-case-in-american",
+   "prompt": "Name a spy, traitor, or espionage case in American history.",
+   "topic": "American Revolution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Benedict Arnold",
+     "p": 0.16
+    },
+    {
+     "main": "Nathan Hale",
+     "p": 0.13
+    },
+    {
+     "main": "Rosenbergs",
+     "p": 0.12
+    },
+    {
+     "main": "Culper Ring",
+     "p": 0.1
+    },
+    {
+     "main": "Aldrich Ames",
+     "p": 0.086
+    },
+    {
+     "main": "Robert Hanssen",
+     "p": 0.074
+    },
+    {
+     "main": "John André",
+     "p": 0.038
+    },
+    {
+     "main": "Major André",
+     "p": 0.033
+    },
+    {
+     "main": "Alger Hiss",
+     "p": 0.03
+    },
+    {
+     "main": "Belle Boyd",
+     "p": 0.026
+    },
+    {
+     "main": "Rose Greenhow",
+     "p": 0.024
+    },
+    {
+     "main": "Klaus Fuchs",
+     "p": 0.021
+    },
+    {
+     "main": "James Armistead Lafayette",
+     "p": 0.0019
+    },
+    {
+     "main": "Combahee River Raid",
+     "p": 0.0016
+    },
+    {
+     "main": "Mata Hari",
+     "p": 0.0014
+    },
+    {
+     "main": "Elizabeth Van Lew",
+     "p": 0.0012
+    },
+    {
+     "main": "Venona Project",
+     "p": 0.0011
+    },
+    {
+     "main": "Whittaker Chambers",
+     "p": 0.00094
+    },
+    {
+     "main": "Edward Snowden",
+     "p": 0.00081
+    },
+    {
+     "main": "Chelsea Manning",
+     "p": 0.00071
+    },
+    {
+     "main": "Walker spy ring",
+     "p": 0.00062
+    },
+    {
+     "main": "Agent 355",
+     "p": 0.00054
+    },
+    {
+     "main": "Pinkerton agents",
+     "p": 0.00047
+    },
+    {
+     "main": "Gary Powers",
+     "p": 0.00041
+    },
+    {
+     "main": "Daniel Ellsberg",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "George Washington",
+    "Paul Revere",
+    "Abraham Lincoln"
+   ]
+  },
+  {
+   "id": "us-history:revolutionary-war-military-leader",
+   "prompt": "Name a Revolutionary War military leader.",
+   "topic": "American Revolution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "George Washington",
+     "p": 0.16
+    },
+    {
+     "main": "Marquis de Lafayette",
+     "p": 0.13
+    },
+    {
+     "main": "Benedict Arnold",
+     "p": 0.12
+    },
+    {
+     "main": "Nathanael Greene",
+     "p": 0.1
+    },
+    {
+     "main": "John Paul Jones",
+     "p": 0.086
+    },
+    {
+     "main": "Lord Cornwallis",
+     "p": 0.074
+    },
+    {
+     "main": "Baron von Steuben",
+     "p": 0.038
+    },
+    {
+     "main": "Horatio Gates",
+     "p": 0.033
+    },
+    {
+     "main": "Henry Knox",
+     "p": 0.03
+    },
+    {
+     "main": "Ethan Allen",
+     "p": 0.026
+    },
+    {
+     "main": "Daniel Morgan",
+     "p": 0.024
+    },
+    {
+     "main": "William Howe",
+     "p": 0.021
+    },
+    {
+     "main": "Francis Marion",
+     "p": 0.0019
+    },
+    {
+     "main": "Swamp Fox",
+     "p": 0.0016
+    },
+    {
+     "main": "John Burgoyne",
+     "p": 0.0014
+    },
+    {
+     "main": "Thaddeus Kosciuszko",
+     "p": 0.0012
+    },
+    {
+     "main": "Casimir Pulaski",
+     "p": 0.0011
+    },
+    {
+     "main": "Comte de Rochambeau",
+     "p": 0.00094
+    },
+    {
+     "main": "Henry Clinton",
+     "p": 0.00081
+    },
+    {
+     "main": "Banastre Tarleton",
+     "p": 0.00071
+    },
+    {
+     "main": "Israel Putnam",
+     "p": 0.00062
+    },
+    {
+     "main": "Anthony Wayne",
+     "p": 0.00054
+    },
+    {
+     "main": "Charles Lee",
+     "p": 0.00047
+    },
+    {
+     "main": "Thomas Gage",
+     "p": 0.00041
+    },
+    {
+     "main": "Comte de Grasse",
+     "p": 0.00035
+    },
+    {
+     "main": "George Rogers Clark",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Ulysses S. Grant",
+    "Robert E. Lee",
+    "Andrew Jackson"
+   ]
+  },
+  {
+   "id": "us-history:loyalist-or-patriot-group-symbol-or-term",
+   "prompt": "Name a Loyalist or Patriot group, symbol, or term from the Revolution.",
+   "topic": "American Revolution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Sons of Liberty",
+     "p": 0.16
+    },
+    {
+     "main": "Minutemen",
+     "p": 0.13
+    },
+    {
+     "main": "Loyalists",
+     "p": 0.12
+    },
+    {
+     "main": "Tories",
+     "p": 0.1
+    },
+    {
+     "main": "Patriots",
+     "p": 0.086
+    },
+    {
+     "main": "Redcoats",
+     "p": 0.074
+    },
+    {
+     "main": "Daughters of Liberty",
+     "p": 0.038
+    },
+    {
+     "main": "Committees of Correspondence",
+     "p": 0.033
+    },
+    {
+     "main": "Continental Army",
+     "p": 0.03
+    },
+    {
+     "main": "Hessians",
+     "p": 0.026
+    },
+    {
+     "main": "Liberty Tree",
+     "p": 0.024
+    },
+    {
+     "main": "Whigs",
+     "p": 0.021
+    },
+    {
+     "main": "Join, or Die",
+     "p": 0.0019
+    },
+    {
+     "main": "Gadsden flag",
+     "p": 0.0016
+    },
+    {
+     "main": "Don't Tread on Me",
+     "p": 0.0014
+    },
+    {
+     "main": "Liberty Pole",
+     "p": 0.0012
+    },
+    {
+     "main": "Betsy Ross flag",
+     "p": 0.0011
+    },
+    {
+     "main": "Green Mountain Boys",
+     "p": 0.00094
+    },
+    {
+     "main": "Continental Congress",
+     "p": 0.00081
+    },
+    {
+     "main": "Lobsterbacks",
+     "p": 0.00071
+    },
+    {
+     "main": "Boycott",
+     "p": 0.00062
+    },
+    {
+     "main": "Nonimportation",
+     "p": 0.00054
+    },
+    {
+     "main": "Common Sense",
+     "p": 0.00047
+    },
+    {
+     "main": "Olive Branch Petition",
+     "p": 0.00041
+    },
+    {
+     "main": "Spirit of '76",
+     "p": 0.00035
+    },
+    {
+     "main": "Yankee Doodle",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Confederates",
+    "Doughboys",
+    "Carpetbaggers"
+   ]
+  },
+  {
+   "id": "us-history:famous-ship-in-american-history",
+   "prompt": "Name a famous ship in American history.",
+   "topic": "Early Republic",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mayflower",
+     "p": 0.16
+    },
+    {
+     "main": "USS Constitution",
+     "p": 0.13
+    },
+    {
+     "main": "Titanic",
+     "p": 0.12
+    },
+    {
+     "main": "USS Arizona",
+     "p": 0.1
+    },
+    {
+     "main": "USS Maine",
+     "p": 0.086
+    },
+    {
+     "main": "Monitor and Merrimack",
+     "p": 0.074
+    },
+    {
+     "main": "Lusitania",
+     "p": 0.038
+    },
+    {
+     "main": "Amistad",
+     "p": 0.033
+    },
+    {
+     "main": "Santa Maria",
+     "p": 0.03
+    },
+    {
+     "main": "Old Ironsides",
+     "p": 0.026
+    },
+    {
+     "main": "Merrimack",
+     "aliases": [
+      "CSS Virginia"
+     ],
+     "p": 0.024
+    },
+    {
+     "main": "Clermont",
+     "p": 0.021
+    },
+    {
+     "main": "Hunley",
+     "p": 0.0019
+    },
+    {
+     "main": "Bonhomme Richard",
+     "p": 0.0016
+    },
+    {
+     "main": "USS Missouri",
+     "p": 0.0014
+    },
+    {
+     "main": "USS Indianapolis",
+     "p": 0.0012
+    },
+    {
+     "main": "Edmund Fitzgerald",
+     "p": 0.0011
+    },
+    {
+     "main": "Sultana",
+     "p": 0.00094
+    },
+    {
+     "main": "Clotilda",
+     "p": 0.00081
+    },
+    {
+     "main": "Savannah",
+     "p": 0.00071
+    },
+    {
+     "main": "Half Moon",
+     "p": 0.00062
+    },
+    {
+     "main": "Nina and Pinta",
+     "p": 0.00054
+    },
+    {
+     "main": "USS Enterprise",
+     "p": 0.00047
+    },
+    {
+     "main": "Andrea Doria",
+     "p": 0.00041
+    },
+    {
+     "main": "Gaspee",
+     "p": 0.00035
+    },
+    {
+     "main": "Dartmouth tea ship",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Bismarck",
+    "Victory",
+    "Black Pearl"
+   ]
+  },
+  {
+   "id": "us-history:famous-american-engineering-project-or-landmark-structure",
+   "prompt": "Name a famous American engineering project or landmark structure.",
+   "topic": "Early Republic",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Erie Canal",
+     "p": 0.16
+    },
+    {
+     "main": "Panama Canal",
+     "p": 0.13
+    },
+    {
+     "main": "Hoover Dam",
+     "p": 0.12
+    },
+    {
+     "main": "Brooklyn Bridge",
+     "p": 0.1
+    },
+    {
+     "main": "Golden Gate Bridge",
+     "p": 0.086
+    },
+    {
+     "main": "Transcontinental Railroad",
+     "p": 0.074
+    },
+    {
+     "main": "Interstate Highway System",
+     "p": 0.038
+    },
+    {
+     "main": "Empire State Building",
+     "p": 0.033
+    },
+    {
+     "main": "Washington Monument",
+     "p": 0.03
+    },
+    {
+     "main": "Statue of Liberty",
+     "p": 0.026
+    },
+    {
+     "main": "Gateway Arch",
+     "p": 0.024
+    },
+    {
+     "main": "Mount Rushmore",
+     "p": 0.021
+    },
+    {
+     "main": "Chrysler Building",
+     "p": 0.0019
+    },
+    {
+     "main": "Grand Coulee Dam",
+     "p": 0.0016
+    },
+    {
+     "main": "TVA dams",
+     "p": 0.0014
+    },
+    {
+     "main": "Alaska Pipeline",
+     "p": 0.0012
+    },
+    {
+     "main": "Hoosac Tunnel",
+     "p": 0.0011
+    },
+    {
+     "main": "Eads Bridge",
+     "p": 0.00094
+    },
+    {
+     "main": "Croton Aqueduct",
+     "p": 0.00081
+    },
+    {
+     "main": "Sears Tower",
+     "p": 0.00071
+    },
+    {
+     "main": "Willis Tower",
+     "p": 0.00062
+    },
+    {
+     "main": "St. Lawrence Seaway",
+     "p": 0.00054
+    },
+    {
+     "main": "Holland Tunnel",
+     "p": 0.00047
+    },
+    {
+     "main": "Big Dig",
+     "p": 0.00041
+    },
+    {
+     "main": "Mackinac Bridge",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Eiffel Tower",
+    "Great Wall of China",
+    "Channel Tunnel"
+   ]
+  },
+  {
+   "id": "us-history:supreme-court-chief-justice",
+   "prompt": "Name a Supreme Court chief justice.",
+   "topic": "Early Republic",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "John Marshall",
+     "p": 0.16
+    },
+    {
+     "main": "John Roberts",
+     "p": 0.13
+    },
+    {
+     "main": "Earl Warren",
+     "p": 0.12
+    },
+    {
+     "main": "William Rehnquist",
+     "p": 0.1
+    },
+    {
+     "main": "Roger Taney",
+     "p": 0.086
+    },
+    {
+     "main": "John Jay",
+     "p": 0.074
+    },
+    {
+     "main": "William Howard Taft",
+     "p": 0.038
+    },
+    {
+     "main": "Charles Evans Hughes",
+     "p": 0.033
+    },
+    {
+     "main": "Warren Burger",
+     "p": 0.03
+    },
+    {
+     "main": "Oliver Ellsworth",
+     "p": 0.027
+    },
+    {
+     "main": "Salmon Chase",
+     "p": 0.024
+    },
+    {
+     "main": "Harlan Stone",
+     "p": 0.021
+    },
+    {
+     "main": "John Rutledge",
+     "p": 0.0019
+    },
+    {
+     "main": "Morrison Waite",
+     "p": 0.0016
+    },
+    {
+     "main": "Melville Fuller",
+     "p": 0.0014
+    },
+    {
+     "main": "Edward Douglass White",
+     "p": 0.0012
+    },
+    {
+     "main": "Fred Vinson",
+     "p": 0.0011
+    },
+    {
+     "main": "Taney Court",
+     "p": 0.00094
+    },
+    {
+     "main": "Marshall Court",
+     "p": 0.00082
+    },
+    {
+     "main": "Warren Court",
+     "p": 0.00071
+    },
+    {
+     "main": "Burger Court",
+     "p": 0.00062
+    },
+    {
+     "main": "Rehnquist Court",
+     "p": 0.00054
+    },
+    {
+     "main": "Roberts Court",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Thurgood Marshall",
+    "Ruth Bader Ginsburg",
+    "Sandra Day O'Connor"
+   ]
+  },
+  {
+   "id": "us-history:famous-american-writer-from-the-1800s",
+   "prompt": "Name a famous American writer from the 1800s.",
+   "topic": "Social History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mark Twain",
+     "p": 0.16
+    },
+    {
+     "main": "Edgar Allan Poe",
+     "p": 0.13
+    },
+    {
+     "main": "Walt Whitman",
+     "p": 0.12
+    },
+    {
+     "main": "Emily Dickinson",
+     "p": 0.1
+    },
+    {
+     "main": "Herman Melville",
+     "p": 0.086
+    },
+    {
+     "main": "Harriet Beecher Stowe",
+     "p": 0.074
+    },
+    {
+     "main": "Nathaniel Hawthorne",
+     "p": 0.038
+    },
+    {
+     "main": "Henry David Thoreau",
+     "p": 0.033
+    },
+    {
+     "main": "Ralph Waldo Emerson",
+     "p": 0.03
+    },
+    {
+     "main": "Louisa May Alcott",
+     "p": 0.026
+    },
+    {
+     "main": "Washington Irving",
+     "p": 0.024
+    },
+    {
+     "main": "James Fenimore Cooper",
+     "p": 0.021
+    },
+    {
+     "main": "Sarah Orne Jewett",
+     "p": 0.0019
+    },
+    {
+     "main": "Henry Wadsworth Longfellow",
+     "p": 0.0016
+    },
+    {
+     "main": "Stephen Crane",
+     "p": 0.0014
+    },
+    {
+     "main": "Kate Chopin",
+     "p": 0.0012
+    },
+    {
+     "main": "Bret Harte",
+     "p": 0.0011
+    },
+    {
+     "main": "Henry James",
+     "p": 0.00094
+    },
+    {
+     "main": "William Dean Howells",
+     "p": 0.00081
+    },
+    {
+     "main": "Margaret Fuller",
+     "p": 0.00071
+    },
+    {
+     "main": "Harriet Jacobs",
+     "p": 0.00062
+    },
+    {
+     "main": "Horatio Alger",
+     "p": 0.00054
+    },
+    {
+     "main": "Jack London",
+     "p": 0.00047
+    },
+    {
+     "main": "Ambrose Bierce",
+     "p": 0.00041
+    },
+    {
+     "main": "John Greenleaf Whittier",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Ernest Hemingway",
+    "Toni Morrison",
+    "William Shakespeare"
+   ]
+  },
+  {
+   "id": "us-history:idea-or-member-of-the-transcendentalist-movement",
+   "prompt": "Name an idea or member of the Transcendentalist movement.",
+   "topic": "Social History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Ralph Waldo Emerson",
+     "p": 0.16
+    },
+    {
+     "main": "Henry David Thoreau",
+     "p": 0.13
+    },
+    {
+     "main": "Walden",
+     "p": 0.12
+    },
+    {
+     "main": "Self-Reliance",
+     "p": 0.1
+    },
+    {
+     "main": "Civil Disobedience",
+     "p": 0.086
+    },
+    {
+     "main": "Nature",
+     "p": 0.074
+    },
+    {
+     "main": "Margaret Fuller",
+     "p": 0.038
+    },
+    {
+     "main": "Bronson Alcott",
+     "p": 0.033
+    },
+    {
+     "main": "Brook Farm",
+     "p": 0.03
+    },
+    {
+     "main": "Individualism",
+     "p": 0.027
+    },
+    {
+     "main": "Intuition over reason",
+     "p": 0.024
+    },
+    {
+     "main": "The Dial",
+     "p": 0.021
+    },
+    {
+     "main": "Fruitlands",
+     "p": 0.0019
+    },
+    {
+     "main": "Oversoul",
+     "p": 0.0016
+    },
+    {
+     "main": "Concord, Massachusetts",
+     "p": 0.0014
+    },
+    {
+     "main": "Elizabeth Peabody",
+     "p": 0.0012
+    },
+    {
+     "main": "Orestes Brownson",
+     "p": 0.0011
+    },
+    {
+     "main": "Theodore Parker",
+     "p": 0.00094
+    },
+    {
+     "main": "Jones Very",
+     "p": 0.00082
+    },
+    {
+     "main": "Unity with nature",
+     "p": 0.00071
+    },
+    {
+     "main": "Simple living",
+     "p": 0.00062
+    },
+    {
+     "main": "Nonconformity",
+     "p": 0.00054
+    },
+    {
+     "main": "American Scholar",
+     "p": 0.00047
+    },
+    {
+     "main": "Divinity School Address",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Puritanism",
+    "Realism",
+    "Rationalism"
+   ]
+  },
+  {
+   "id": "us-history:american-folk-hero-or-legend",
+   "prompt": "Name an American folk hero or legend.",
+   "topic": "Social History",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Johnny Appleseed",
+     "p": 0.16
+    },
+    {
+     "main": "Paul Bunyan",
+     "p": 0.13
+    },
+    {
+     "main": "Davy Crockett",
+     "p": 0.12
+    },
+    {
+     "main": "Daniel Boone",
+     "p": 0.1
+    },
+    {
+     "main": "John Henry",
+     "p": 0.086
+    },
+    {
+     "main": "Pecos Bill",
+     "p": 0.074
+    },
+    {
+     "main": "Annie Oakley",
+     "p": 0.038
+    },
+    {
+     "main": "Buffalo Bill",
+     "p": 0.033
+    },
+    {
+     "main": "Casey Jones",
+     "p": 0.03
+    },
+    {
+     "main": "Calamity Jane",
+     "p": 0.026
+    },
+    {
+     "main": "Wild Bill Hickok",
+     "p": 0.024
+    },
+    {
+     "main": "Betsy Ross",
+     "p": 0.021
+    },
+    {
+     "main": "Babe the Blue Ox",
+     "p": 0.0019
+    },
+    {
+     "main": "Mike Fink",
+     "p": 0.0016
+    },
+    {
+     "main": "Molly Pitcher",
+     "p": 0.0014
+    },
+    {
+     "main": "Sleepy Hollow",
+     "p": 0.0012
+    },
+    {
+     "main": "Rip Van Winkle",
+     "p": 0.0011
+    },
+    {
+     "main": "Kit Carson",
+     "p": 0.00094
+    },
+    {
+     "main": "Jesse James",
+     "p": 0.00081
+    },
+    {
+     "main": "Billy the Kid",
+     "p": 0.00071
+    },
+    {
+     "main": "Stagger Lee",
+     "p": 0.00062
+    },
+    {
+     "main": "Joe Magarac",
+     "p": 0.00054
+    },
+    {
+     "main": "Old Stormalong",
+     "p": 0.00047
+    },
+    {
+     "main": "Febold Feboldson",
+     "p": 0.00041
+    },
+    {
+     "main": "George Washington and the cherry tree",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Robin Hood",
+    "King Arthur",
+    "Hercules"
+   ]
+  },
+  {
+   "id": "us-history:famous-american-artist-or-photographer-from-history",
+   "prompt": "Name a famous American artist or photographer from history.",
+   "topic": "Social History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Norman Rockwell",
+     "p": 0.16
+    },
+    {
+     "main": "Andy Warhol",
+     "p": 0.13
+    },
+    {
+     "main": "Georgia O'Keeffe",
+     "p": 0.12
+    },
+    {
+     "main": "Ansel Adams",
+     "p": 0.1
+    },
+    {
+     "main": "Jackson Pollock",
+     "p": 0.086
+    },
+    {
+     "main": "Dorothea Lange",
+     "p": 0.074
+    },
+    {
+     "main": "Winslow Homer",
+     "p": 0.038
+    },
+    {
+     "main": "John Singer Sargent",
+     "p": 0.033
+    },
+    {
+     "main": "Mathew Brady",
+     "p": 0.03
+    },
+    {
+     "main": "Grant Wood",
+     "p": 0.026
+    },
+    {
+     "main": "Edward Hopper",
+     "p": 0.024
+    },
+    {
+     "main": "Thomas Cole",
+     "p": 0.021
+    },
+    {
+     "main": "Frederic Remington",
+     "p": 0.0019
+    },
+    {
+     "main": "Charles Russell",
+     "p": 0.0016
+    },
+    {
+     "main": "Jacob Lawrence",
+     "p": 0.0014
+    },
+    {
+     "main": "Mary Cassatt",
+     "p": 0.0012
+    },
+    {
+     "main": "James Whistler",
+     "p": 0.0011
+    },
+    {
+     "main": "Walker Evans",
+     "p": 0.00094
+    },
+    {
+     "main": "Margaret Bourke-White",
+     "p": 0.00081
+    },
+    {
+     "main": "Alfred Stieglitz",
+     "p": 0.00071
+    },
+    {
+     "main": "Albert Bierstadt",
+     "p": 0.00062
+    },
+    {
+     "main": "Gilbert Stuart",
+     "p": 0.00054
+    },
+    {
+     "main": "John Trumbull",
+     "p": 0.00047
+    },
+    {
+     "main": "Thomas Eakins",
+     "p": 0.00041
+    },
+    {
+     "main": "Lewis Hine",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Pablo Picasso",
+    "Claude Monet",
+    "Leonardo da Vinci"
+   ]
+  },
+  {
+   "id": "us-history:famous-american-musician-or-musical-style-from",
+   "prompt": "Name a famous American musician or musical style from history.",
+   "topic": "Social History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Jazz",
+     "p": 0.16
+    },
+    {
+     "main": "Blues",
+     "p": 0.13
+    },
+    {
+     "main": "Rock and roll",
+     "p": 0.12
+    },
+    {
+     "main": "Elvis Presley",
+     "p": 0.1
+    },
+    {
+     "main": "Louis Armstrong",
+     "p": 0.086
+    },
+    {
+     "main": "Duke Ellington",
+     "p": 0.074
+    },
+    {
+     "main": "Ragtime",
+     "p": 0.038
+    },
+    {
+     "main": "Swing",
+     "p": 0.033
+    },
+    {
+     "main": "Scott Joplin",
+     "p": 0.03
+    },
+    {
+     "main": "Bob Dylan",
+     "p": 0.026
+    },
+    {
+     "main": "Woody Guthrie",
+     "p": 0.024
+    },
+    {
+     "main": "Bing Crosby",
+     "p": 0.021
+    },
+    {
+     "main": "Big band",
+     "p": 0.0019
+    },
+    {
+     "main": "Motown",
+     "p": 0.0016
+    },
+    {
+     "main": "Bebop",
+     "p": 0.0014
+    },
+    {
+     "main": "Gospel",
+     "p": 0.0012
+    },
+    {
+     "main": "Country",
+     "p": 0.0011
+    },
+    {
+     "main": "Folk revival",
+     "p": 0.00094
+    },
+    {
+     "main": "Stephen Foster",
+     "p": 0.00081
+    },
+    {
+     "main": "John Philip Sousa",
+     "p": 0.00071
+    },
+    {
+     "main": "George Gershwin",
+     "p": 0.00062
+    },
+    {
+     "main": "Billie Holiday",
+     "p": 0.00054
+    },
+    {
+     "main": "Glenn Miller",
+     "p": 0.00047
+    },
+    {
+     "main": "Chuck Berry",
+     "p": 0.00041
+    },
+    {
+     "main": "Hank Williams",
+     "p": 0.00035
+    },
+    {
+     "main": "Robert Johnson",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Beethoven",
+    "Mozart",
+    "The Beatles"
+   ]
+  },
+  {
+   "id": "us-history:american-sports-figure-who-made-history",
+   "prompt": "Name an American sports figure who made history.",
+   "topic": "Social History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Jackie Robinson",
+     "p": 0.16
+    },
+    {
+     "main": "Babe Ruth",
+     "p": 0.13
+    },
+    {
+     "main": "Jesse Owens",
+     "p": 0.12
+    },
+    {
+     "main": "Muhammad Ali",
+     "p": 0.1
+    },
+    {
+     "main": "Billie Jean King",
+     "p": 0.086
+    },
+    {
+     "main": "Jim Thorpe",
+     "p": 0.074
+    },
+    {
+     "main": "Joe Louis",
+     "p": 0.038
+    },
+    {
+     "main": "Lou Gehrig",
+     "p": 0.033
+    },
+    {
+     "main": "Jack Johnson",
+     "p": 0.03
+    },
+    {
+     "main": "Roberto Clemente",
+     "p": 0.026
+    },
+    {
+     "main": "Wilma Rudolph",
+     "p": 0.024
+    },
+    {
+     "main": "Arthur Ashe",
+     "p": 0.021
+    },
+    {
+     "main": "Althea Gibson",
+     "p": 0.0019
+    },
+    {
+     "main": "Bill Russell",
+     "p": 0.0016
+    },
+    {
+     "main": "Babe Didrikson Zaharias",
+     "p": 0.0014
+    },
+    {
+     "main": "Ty Cobb",
+     "p": 0.0012
+    },
+    {
+     "main": "Red Grange",
+     "p": 0.0011
+    },
+    {
+     "main": "Hank Aaron",
+     "p": 0.00094
+    },
+    {
+     "main": "Curt Flood",
+     "p": 0.00081
+    },
+    {
+     "main": "Kareem Abdul-Jabbar",
+     "p": 0.00071
+    },
+    {
+     "main": "Michael Jordan",
+     "p": 0.00062
+    },
+    {
+     "main": "Mark Spitz",
+     "p": 0.00054
+    },
+    {
+     "main": "Miracle on Ice",
+     "p": 0.00047
+    },
+    {
+     "main": "Tommie Smith",
+     "p": 0.00041
+    },
+    {
+     "main": "John Carlos",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Pelé",
+    "Usain Bolt",
+    "Wayne Gretzky"
+   ]
+  },
+  {
+   "id": "us-history:fad-or-pop-culture-trend-from-20th",
+   "prompt": "Name a fad or pop culture trend from 20th-century America.",
+   "topic": "Social History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hula hoop",
+     "p": 0.16
+    },
+    {
+     "main": "Flappers",
+     "p": 0.13
+    },
+    {
+     "main": "Disco",
+     "p": 0.12
+    },
+    {
+     "main": "Rock and roll",
+     "p": 0.1
+    },
+    {
+     "main": "Drive-in movies",
+     "p": 0.086
+    },
+    {
+     "main": "Television",
+     "p": 0.074
+    },
+    {
+     "main": "Jazz Age",
+     "p": 0.038
+    },
+    {
+     "main": "Dance marathons",
+     "p": 0.033
+    },
+    {
+     "main": "Flagpole sitting",
+     "p": 0.03
+    },
+    {
+     "main": "Beatlemania",
+     "p": 0.026
+    },
+    {
+     "main": "Woodstock",
+     "p": 0.024
+    },
+    {
+     "main": "Hippies",
+     "p": 0.021
+    },
+    {
+     "main": "Charleston",
+     "p": 0.0019
+    },
+    {
+     "main": "Swing dancing",
+     "p": 0.0016
+    },
+    {
+     "main": "Zoot suits",
+     "p": 0.0014
+    },
+    {
+     "main": "Poodle skirts",
+     "p": 0.0012
+    },
+    {
+     "main": "Pet rocks",
+     "p": 0.0011
+    },
+    {
+     "main": "Lava lamps",
+     "p": 0.00094
+    },
+    {
+     "main": "Mood rings",
+     "p": 0.00081
+    },
+    {
+     "main": "Rubik's Cube",
+     "p": 0.00071
+    },
+    {
+     "main": "Tamagotchi",
+     "p": 0.00062
+    },
+    {
+     "main": "Beanie Babies",
+     "p": 0.00054
+    },
+    {
+     "main": "Mah-jongg craze",
+     "p": 0.00047
+    },
+    {
+     "main": "Sock hops",
+     "p": 0.00041
+    },
+    {
+     "main": "Greasers",
+     "p": 0.00035
+    },
+    {
+     "main": "Cabbage Patch Kids",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Fidget spinners",
+    "TikTok",
+    "Selfie sticks"
+   ]
+  },
+  {
+   "id": "us-history:famous-american-senator-or-congressman-from-history",
+   "prompt": "Name a famous American senator or congressman from history.",
+   "topic": "Political History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Henry Clay",
+     "p": 0.16
+    },
+    {
+     "main": "Daniel Webster",
+     "p": 0.13
+    },
+    {
+     "main": "John C. Calhoun",
+     "p": 0.12
+    },
+    {
+     "main": "Joseph McCarthy",
+     "p": 0.1
+    },
+    {
+     "main": "Ted Kennedy",
+     "p": 0.086
+    },
+    {
+     "main": "John McCain",
+     "p": 0.074
+    },
+    {
+     "main": "Stephen Douglas",
+     "p": 0.038
+    },
+    {
+     "main": "Charles Sumner",
+     "p": 0.033
+    },
+    {
+     "main": "Thaddeus Stevens",
+     "p": 0.03
+    },
+    {
+     "main": "Robert La Follette",
+     "p": 0.026
+    },
+    {
+     "main": "Sam Rayburn",
+     "p": 0.024
+    },
+    {
+     "main": "Huey Long",
+     "p": 0.021
+    },
+    {
+     "main": "Thomas Hart Benton",
+     "p": 0.0019
+    },
+    {
+     "main": "Robert Byrd",
+     "p": 0.0016
+    },
+    {
+     "main": "Strom Thurmond",
+     "p": 0.0014
+    },
+    {
+     "main": "Everett Dirksen",
+     "p": 0.0012
+    },
+    {
+     "main": "John Lewis",
+     "p": 0.0011
+    },
+    {
+     "main": "Shirley Chisholm",
+     "p": 0.00094
+    },
+    {
+     "main": "Barry Goldwater",
+     "p": 0.00081
+    },
+    {
+     "main": "Hiram Revels",
+     "p": 0.00071
+    },
+    {
+     "main": "Margaret Chase Smith",
+     "p": 0.00062
+    },
+    {
+     "main": "William Borah",
+     "p": 0.00054
+    },
+    {
+     "main": "Henry Cabot Lodge",
+     "p": 0.00047
+    },
+    {
+     "main": "Tip O'Neill",
+     "p": 0.00041
+    },
+    {
+     "main": "Jeannette Rankin",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Napoleon",
+    "Winston Churchill",
+    "Otto von Bismarck"
+   ]
+  },
+  {
+   "id": "us-history:third-party-presidential-candidate",
+   "prompt": "Name a third-party presidential candidate.",
+   "topic": "Political History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Theodore Roosevelt",
+     "p": 0.16
+    },
+    {
+     "main": "Ross Perot",
+     "p": 0.13
+    },
+    {
+     "main": "Ralph Nader",
+     "p": 0.12
+    },
+    {
+     "main": "George Wallace",
+     "p": 0.1
+    },
+    {
+     "main": "Eugene Debs",
+     "p": 0.086
+    },
+    {
+     "main": "Strom Thurmond",
+     "p": 0.074
+    },
+    {
+     "main": "Robert La Follette",
+     "p": 0.038
+    },
+    {
+     "main": "Henry Wallace",
+     "p": 0.033
+    },
+    {
+     "main": "John Anderson",
+     "p": 0.03
+    },
+    {
+     "main": "Millard Fillmore",
+     "p": 0.027
+    },
+    {
+     "main": "Martin Van Buren",
+     "p": 0.024
+    },
+    {
+     "main": "James Weaver",
+     "p": 0.021
+    },
+    {
+     "main": "Gary Johnson",
+     "p": 0.0019
+    },
+    {
+     "main": "Jill Stein",
+     "p": 0.0016
+    },
+    {
+     "main": "Pat Buchanan",
+     "p": 0.0014
+    },
+    {
+     "main": "William Wirt",
+     "p": 0.0012
+    },
+    {
+     "main": "James Birney",
+     "p": 0.0011
+    },
+    {
+     "main": "John Bell",
+     "p": 0.00094
+    },
+    {
+     "main": "John Breckinridge",
+     "p": 0.00082
+    },
+    {
+     "main": "Norman Thomas",
+     "p": 0.00071
+    },
+    {
+     "main": "Lyndon LaRouche",
+     "p": 0.00062
+    },
+    {
+     "main": "Bull Moose",
+     "p": 0.00054
+    },
+    {
+     "main": "Populist",
+     "p": 0.00047
+    },
+    {
+     "main": "Know-Nothing",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Barack Obama",
+    "Richard Nixon",
+    "Hillary Clinton"
+   ]
+  },
+  {
+   "id": "us-history:political-scandal-in-us-history",
+   "prompt": "Name a political scandal in U.S. history.",
+   "topic": "Political History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Watergate",
+     "p": 0.16
+    },
+    {
+     "main": "Teapot Dome",
+     "p": 0.13
+    },
+    {
+     "main": "Iran-Contra",
+     "p": 0.12
+    },
+    {
+     "main": "Monica Lewinsky scandal",
+     "p": 0.1
+    },
+    {
+     "main": "Whiskey Ring",
+     "p": 0.086
+    },
+    {
+     "main": "Crédit Mobilier",
+     "p": 0.074
+    },
+    {
+     "main": "XYZ Affair",
+     "p": 0.038
+    },
+    {
+     "main": "Petticoat affair",
+     "p": 0.033
+    },
+    {
+     "main": "Tammany Hall",
+     "p": 0.03
+    },
+    {
+     "main": "Boss Tweed",
+     "p": 0.027
+    },
+    {
+     "main": "Pentagon Papers",
+     "p": 0.024
+    },
+    {
+     "main": "Saturday Night Massacre",
+     "p": 0.021
+    },
+    {
+     "main": "Abscam",
+     "p": 0.0019
+    },
+    {
+     "main": "Star Route scandal",
+     "p": 0.0016
+    },
+    {
+     "main": "Corrupt Bargain",
+     "p": 0.0014
+    },
+    {
+     "main": "Ohio Gang",
+     "p": 0.0012
+    },
+    {
+     "main": "Keating Five",
+     "p": 0.0011
+    },
+    {
+     "main": "Plame affair",
+     "p": 0.00094
+    },
+    {
+     "main": "Billygate",
+     "p": 0.00082
+    },
+    {
+     "main": "Bobby Baker scandal",
+     "p": 0.00071
+    },
+    {
+     "main": "Salary Grab",
+     "p": 0.00062
+    },
+    {
+     "main": "Yazoo land scandal",
+     "p": 0.00054
+    },
+    {
+     "main": "Black Friday 1869",
+     "p": 0.00047
+    },
+    {
+     "main": "Chappaquiddick",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Dreyfus Affair",
+    "Profumo affair",
+    "Panama Papers"
+   ]
+  },
+  {
+   "id": "us-history:political-machine-boss-or-term-from-urban",
+   "prompt": "Name a political machine, boss, or term from urban politics.",
+   "topic": "Political History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Tammany Hall",
+     "p": 0.16
+    },
+    {
+     "main": "Boss Tweed",
+     "p": 0.13
+    },
+    {
+     "main": "Political machine",
+     "p": 0.12
+    },
+    {
+     "main": "Patronage",
+     "p": 0.1
+    },
+    {
+     "main": "Graft",
+     "p": 0.086
+    },
+    {
+     "main": "Spoils system",
+     "p": 0.074
+    },
+    {
+     "main": "Thomas Nast cartoons",
+     "p": 0.038
+    },
+    {
+     "main": "Kickbacks",
+     "p": 0.033
+    },
+    {
+     "main": "Ward boss",
+     "p": 0.03
+    },
+    {
+     "main": "Richard Daley",
+     "p": 0.027
+    },
+    {
+     "main": "Tom Pendergast",
+     "p": 0.024
+    },
+    {
+     "main": "George Washington Plunkitt",
+     "p": 0.021
+    },
+    {
+     "main": "Honest graft",
+     "p": 0.0019
+    },
+    {
+     "main": "Tweed Ring",
+     "p": 0.0016
+    },
+    {
+     "main": "Pendleton Act",
+     "p": 0.0014
+    },
+    {
+     "main": "Civil service reform",
+     "p": 0.0012
+    },
+    {
+     "main": "Settlement houses",
+     "p": 0.0011
+    },
+    {
+     "main": "Muckraking",
+     "p": 0.00094
+    },
+    {
+     "main": "City commission plan",
+     "p": 0.00082
+    },
+    {
+     "main": "City manager",
+     "p": 0.00071
+    },
+    {
+     "main": "Australian ballot",
+     "p": 0.00062
+    },
+    {
+     "main": "Secret ballot",
+     "p": 0.00054
+    },
+    {
+     "main": "Machine politics",
+     "p": 0.00047
+    },
+    {
+     "main": "Bosses and immigrants",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Electoral College",
+    "Filibuster",
+    "Gerrymander"
+   ]
+  },
+  {
+   "id": "us-history:speaker-of-the-house-or-senate-majority",
+   "prompt": "Name a Speaker of the House or Senate majority leader from history.",
+   "topic": "Political History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Nancy Pelosi",
+     "p": 0.16
+    },
+    {
+     "main": "Newt Gingrich",
+     "p": 0.13
+    },
+    {
+     "main": "Henry Clay",
+     "p": 0.12
+    },
+    {
+     "main": "Sam Rayburn",
+     "p": 0.1
+    },
+    {
+     "main": "Tip O'Neill",
+     "p": 0.086
+    },
+    {
+     "main": "Lyndon B. Johnson",
+     "p": 0.074
+    },
+    {
+     "main": "Joseph Cannon",
+     "p": 0.038
+    },
+    {
+     "main": "Thomas Reed",
+     "p": 0.033
+    },
+    {
+     "main": "Paul Ryan",
+     "p": 0.03
+    },
+    {
+     "main": "John Boehner",
+     "p": 0.026
+    },
+    {
+     "main": "Mitch McConnell",
+     "p": 0.024
+    },
+    {
+     "main": "Harry Reid",
+     "p": 0.021
+    },
+    {
+     "main": "Champ Clark",
+     "p": 0.0019
+    },
+    {
+     "main": "Nicholas Longworth",
+     "p": 0.0016
+    },
+    {
+     "main": "Carl Albert",
+     "p": 0.0014
+    },
+    {
+     "main": "Jim Wright",
+     "p": 0.0012
+    },
+    {
+     "main": "Dennis Hastert",
+     "p": 0.0011
+    },
+    {
+     "main": "Kevin McCarthy",
+     "p": 0.00094
+    },
+    {
+     "main": "Mike Johnson",
+     "p": 0.00081
+    },
+    {
+     "main": "Bob Dole",
+     "p": 0.00071
+    },
+    {
+     "main": "George Mitchell",
+     "p": 0.00062
+    },
+    {
+     "main": "Mike Mansfield",
+     "p": 0.00054
+    },
+    {
+     "main": "Howard Baker",
+     "p": 0.00047
+    },
+    {
+     "main": "Robert Byrd",
+     "p": 0.00041
+    },
+    {
+     "main": "Trent Lott",
+     "p": 0.00035
+    },
+    {
+     "main": "Bill Frist",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Thomas Jefferson",
+    "John Jay",
+    "Earl Warren"
+   ]
+  },
+  {
+   "id": "us-history:famous-american-company-founded-before-1950",
+   "prompt": "Name a famous American company founded before 1950.",
+   "topic": "Economic History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ford",
+     "p": 0.16
+    },
+    {
+     "main": "Coca-Cola",
+     "p": 0.13
+    },
+    {
+     "main": "General Electric",
+     "p": 0.12
+    },
+    {
+     "main": "Standard Oil",
+     "p": 0.1
+    },
+    {
+     "main": "Disney",
+     "p": 0.086
+    },
+    {
+     "main": "IBM",
+     "p": 0.074
+    },
+    {
+     "main": "General Motors",
+     "p": 0.038
+    },
+    {
+     "main": "U.S. Steel",
+     "p": 0.033
+    },
+    {
+     "main": "Sears",
+     "p": 0.03
+    },
+    {
+     "main": "AT&T",
+     "p": 0.026
+    },
+    {
+     "main": "Boeing",
+     "p": 0.024
+    },
+    {
+     "main": "Procter & Gamble",
+     "p": 0.021
+    },
+    {
+     "main": "Carnegie Steel",
+     "p": 0.0019
+    },
+    {
+     "main": "Union Pacific",
+     "p": 0.0016
+    },
+    {
+     "main": "Pennsylvania Railroad",
+     "p": 0.0014
+    },
+    {
+     "main": "Woolworth",
+     "p": 0.0012
+    },
+    {
+     "main": "Kodak",
+     "p": 0.0011
+    },
+    {
+     "main": "Levi Strauss",
+     "p": 0.00094
+    },
+    {
+     "main": "Hershey",
+     "p": 0.00081
+    },
+    {
+     "main": "Colt",
+     "p": 0.00071
+    },
+    {
+     "main": "Singer",
+     "p": 0.00062
+    },
+    {
+     "main": "Western Union",
+     "p": 0.00054
+    },
+    {
+     "main": "DuPont",
+     "p": 0.00047
+    },
+    {
+     "main": "J.P. Morgan & Co.",
+     "p": 0.00041
+    },
+    {
+     "main": "Macy's",
+     "p": 0.00035
+    },
+    {
+     "main": "Harley-Davidson",
+     "p": 0.00031
+    },
+    {
+     "main": "Wells Fargo",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Google",
+    "Amazon",
+    "Facebook"
+   ]
+  },
+  {
+   "id": "us-history:federal-law-about-the-economy-or-business",
+   "prompt": "Name a federal law about the economy or business.",
+   "topic": "Economic History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Sherman Antitrust Act",
+     "p": 0.16
+    },
+    {
+     "main": "Interstate Commerce Act",
+     "p": 0.13
+    },
+    {
+     "main": "Clayton Antitrust Act",
+     "p": 0.12
+    },
+    {
+     "main": "Federal Reserve Act",
+     "p": 0.1
+    },
+    {
+     "main": "Social Security Act",
+     "p": 0.086
+    },
+    {
+     "main": "Glass-Steagall Act",
+     "p": 0.074
+    },
+    {
+     "main": "Wagner Act",
+     "p": 0.038
+    },
+    {
+     "main": "Fair Labor Standards Act",
+     "p": 0.033
+    },
+    {
+     "main": "Taft-Hartley Act",
+     "p": 0.03
+    },
+    {
+     "main": "Smoot-Hawley Tariff",
+     "p": 0.026
+    },
+    {
+     "main": "NAFTA",
+     "p": 0.024
+    },
+    {
+     "main": "Pure Food and Drug Act",
+     "p": 0.021
+    },
+    {
+     "main": "Meat Inspection Act",
+     "p": 0.0019
+    },
+    {
+     "main": "Hepburn Act",
+     "p": 0.0016
+    },
+    {
+     "main": "Underwood Tariff",
+     "p": 0.0014
+    },
+    {
+     "main": "Tariff of Abominations",
+     "p": 0.0012
+    },
+    {
+     "main": "McKinley Tariff",
+     "p": 0.0011
+    },
+    {
+     "main": "Dodd-Frank",
+     "p": 0.00094
+    },
+    {
+     "main": "Sarbanes-Oxley",
+     "p": 0.00081
+    },
+    {
+     "main": "Morrill Tariff",
+     "p": 0.00071
+    },
+    {
+     "main": "Coinage Act of 1873",
+     "p": 0.00062
+    },
+    {
+     "main": "Bland-Allison Act",
+     "p": 0.00054
+    },
+    {
+     "main": "Sherman Silver Purchase Act",
+     "p": 0.00047
+    },
+    {
+     "main": "Gold Standard Act",
+     "p": 0.00041
+    },
+    {
+     "main": "Federal Trade Commission Act",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Voting Rights Act",
+    "Indian Removal Act",
+    "Patriot Act"
+   ]
+  },
+  {
+   "id": "us-history:money-or-currency-issue-from-us-history",
+   "prompt": "Name a money or currency issue from U.S. history.",
+   "topic": "Economic History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Gold standard",
+     "p": 0.16
+    },
+    {
+     "main": "Free silver",
+     "p": 0.13
+    },
+    {
+     "main": "Greenbacks",
+     "p": 0.12
+    },
+    {
+     "main": "Bank of the United States",
+     "p": 0.1
+    },
+    {
+     "main": "Federal Reserve",
+     "p": 0.086
+    },
+    {
+     "main": "Cross of Gold",
+     "p": 0.074
+    },
+    {
+     "main": "Bimetallism",
+     "p": 0.038
+    },
+    {
+     "main": "Continental currency",
+     "p": 0.033
+    },
+    {
+     "main": "Specie Circular",
+     "p": 0.03
+    },
+    {
+     "main": "Bank War",
+     "p": 0.027
+    },
+    {
+     "main": "Pet banks",
+     "p": 0.024
+    },
+    {
+     "main": "Wildcat banks",
+     "p": 0.021
+    },
+    {
+     "main": "Crime of '73",
+     "p": 0.0019
+    },
+    {
+     "main": "Coinage Act",
+     "p": 0.0016
+    },
+    {
+     "main": "Bretton Woods",
+     "p": 0.0014
+    },
+    {
+     "main": "Nixon shock",
+     "p": 0.0012
+    },
+    {
+     "main": "Fiat money",
+     "p": 0.0011
+    },
+    {
+     "main": "Inflation",
+     "p": 0.00094
+    },
+    {
+     "main": "Deflation",
+     "p": 0.00082
+    },
+    {
+     "main": "National Banking Act",
+     "p": 0.00071
+    },
+    {
+     "main": "Not worth a Continental",
+     "p": 0.00062
+    },
+    {
+     "main": "Hamilton's financial plan",
+     "p": 0.00054
+    },
+    {
+     "main": "Assumption of state debts",
+     "p": 0.00047
+    },
+    {
+     "main": "Independent Treasury",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Bitcoin",
+    "Euro",
+    "Pound sterling"
+   ]
+  },
+  {
+   "id": "us-history:farm-or-agrarian-issue-or-movement-from",
+   "prompt": "Name a farm or agrarian issue or movement from U.S. history.",
+   "topic": "Economic History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Populist Party",
+     "p": 0.16
+    },
+    {
+     "main": "Grange",
+     "p": 0.13
+    },
+    {
+     "main": "Dust Bowl",
+     "p": 0.12
+    },
+    {
+     "main": "Homestead Act",
+     "p": 0.1
+    },
+    {
+     "main": "Sharecropping",
+     "p": 0.086
+    },
+    {
+     "main": "Farmers' Alliance",
+     "p": 0.074
+    },
+    {
+     "main": "Free silver",
+     "p": 0.038
+    },
+    {
+     "main": "Granger laws",
+     "p": 0.033
+    },
+    {
+     "main": "Agricultural Adjustment Act",
+     "p": 0.03
+    },
+    {
+     "main": "Cotton gin",
+     "p": 0.026
+    },
+    {
+     "main": "Tenant farming",
+     "p": 0.024
+    },
+    {
+     "main": "Crop-lien system",
+     "p": 0.021
+    },
+    {
+     "main": "Morrill Land-Grant Act",
+     "p": 0.0019
+    },
+    {
+     "main": "Ocala Demands",
+     "p": 0.0016
+    },
+    {
+     "main": "Omaha Platform",
+     "p": 0.0014
+    },
+    {
+     "main": "Subtreasury plan",
+     "p": 0.0012
+    },
+    {
+     "main": "Shays' Rebellion",
+     "p": 0.0011
+    },
+    {
+     "main": "Whiskey Rebellion",
+     "p": 0.00094
+    },
+    {
+     "main": "Munn v. Illinois",
+     "p": 0.00081
+    },
+    {
+     "main": "Soil Conservation Service",
+     "p": 0.00071
+    },
+    {
+     "main": "McCormick reaper",
+     "p": 0.00062
+    },
+    {
+     "main": "Steel plow",
+     "p": 0.00054
+    },
+    {
+     "main": "Okies",
+     "p": 0.00047
+    },
+    {
+     "main": "Farm Security Administration",
+     "p": 0.00041
+    },
+    {
+     "main": "Green Revolution",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Assembly line",
+    "Stock market crash",
+    "Mercantilism"
+   ]
+  },
+  {
+   "id": "us-history:space-race-event-or-figure",
+   "prompt": "Name a space race event or figure.",
+   "topic": "Cold War",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Sputnik",
+     "p": 0.16
+    },
+    {
+     "main": "Apollo 11",
+     "p": 0.13
+    },
+    {
+     "main": "Neil Armstrong",
+     "p": 0.12
+    },
+    {
+     "main": "Moon landing",
+     "p": 0.1
+    },
+    {
+     "main": "Yuri Gagarin",
+     "p": 0.086
+    },
+    {
+     "main": "NASA",
+     "p": 0.074
+    },
+    {
+     "main": "John Glenn",
+     "p": 0.038
+    },
+    {
+     "main": "Alan Shepard",
+     "p": 0.033
+    },
+    {
+     "main": "Buzz Aldrin",
+     "p": 0.03
+    },
+    {
+     "main": "Project Mercury",
+     "p": 0.026
+    },
+    {
+     "main": "Project Gemini",
+     "p": 0.024
+    },
+    {
+     "main": "Apollo 13",
+     "p": 0.021
+    },
+    {
+     "main": "Laika",
+     "p": 0.0019
+    },
+    {
+     "main": "Explorer 1",
+     "p": 0.0016
+    },
+    {
+     "main": "Valentina Tereshkova",
+     "p": 0.0014
+    },
+    {
+     "main": "Alexei Leonov",
+     "p": 0.0012
+    },
+    {
+     "main": "Apollo 1 fire",
+     "p": 0.0011
+    },
+    {
+     "main": "Wernher von Braun",
+     "p": 0.00094
+    },
+    {
+     "main": "Katherine Johnson",
+     "p": 0.00081
+    },
+    {
+     "main": "Michael Collins",
+     "p": 0.00071
+    },
+    {
+     "main": "Apollo-Soyuz",
+     "p": 0.00062
+    },
+    {
+     "main": "Kennedy's moon speech",
+     "p": 0.00054
+    },
+    {
+     "main": "Space shuttle",
+     "p": 0.00047
+    },
+    {
+     "main": "Sally Ride",
+     "p": 0.00041
+    },
+    {
+     "main": "National Defense Education Act",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Wright brothers",
+    "Charles Lindbergh",
+    "Amelia Earhart"
+   ]
+  },
+  {
+   "id": "us-history:cold-war-crisis-or-confrontation",
+   "prompt": "Name a Cold War crisis or confrontation.",
+   "topic": "Cold War",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cuban Missile Crisis",
+     "p": 0.16
+    },
+    {
+     "main": "Berlin Airlift",
+     "p": 0.13
+    },
+    {
+     "main": "Korean War",
+     "p": 0.12
+    },
+    {
+     "main": "Vietnam War",
+     "p": 0.1
+    },
+    {
+     "main": "Bay of Pigs",
+     "p": 0.086
+    },
+    {
+     "main": "Berlin Wall",
+     "p": 0.074
+    },
+    {
+     "main": "U-2 incident",
+     "p": 0.038
+    },
+    {
+     "main": "Suez Crisis",
+     "p": 0.033
+    },
+    {
+     "main": "Hungarian Revolution",
+     "p": 0.03
+    },
+    {
+     "main": "Prague Spring",
+     "p": 0.026
+    },
+    {
+     "main": "Soviet invasion of Afghanistan",
+     "p": 0.024
+    },
+    {
+     "main": "Taiwan Strait crisis",
+     "p": 0.021
+    },
+    {
+     "main": "Berlin Crisis of 1961",
+     "p": 0.0019
+    },
+    {
+     "main": "Checkpoint Charlie",
+     "p": 0.0016
+    },
+    {
+     "main": "Able Archer 83",
+     "p": 0.0014
+    },
+    {
+     "main": "Gulf of Tonkin incident",
+     "p": 0.0012
+    },
+    {
+     "main": "Iran hostage crisis",
+     "p": 0.0011
+    },
+    {
+     "main": "Pueblo incident",
+     "p": 0.00094
+    },
+    {
+     "main": "Grenada invasion",
+     "p": 0.00081
+    },
+    {
+     "main": "Angola",
+     "p": 0.00071
+    },
+    {
+     "main": "Nicaraguan Contras",
+     "p": 0.00062
+    },
+    {
+     "main": "Greek Civil War",
+     "p": 0.00054
+    },
+    {
+     "main": "Chinese Civil War",
+     "p": 0.00047
+    },
+    {
+     "main": "Iran coup 1953",
+     "p": 0.00041
+    },
+    {
+     "main": "Guatemala coup 1954",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Pearl Harbor",
+    "Battle of Britain",
+    "Boston Tea Party"
+   ]
+  },
+  {
+   "id": "us-history:cold-war-leader-of-the-soviet-union",
+   "prompt": "Name a Cold War leader of the Soviet Union or its allies.",
+   "topic": "Cold War",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Joseph Stalin",
+     "p": 0.16
+    },
+    {
+     "main": "Nikita Khrushchev",
+     "p": 0.13
+    },
+    {
+     "main": "Mikhail Gorbachev",
+     "p": 0.12
+    },
+    {
+     "main": "Fidel Castro",
+     "p": 0.1
+    },
+    {
+     "main": "Mao Zedong",
+     "p": 0.086
+    },
+    {
+     "main": "Leonid Brezhnev",
+     "p": 0.074
+    },
+    {
+     "main": "Ho Chi Minh",
+     "p": 0.038
+    },
+    {
+     "main": "Kim Il Sung",
+     "p": 0.033
+    },
+    {
+     "main": "Yuri Andropov",
+     "p": 0.03
+    },
+    {
+     "main": "Konstantin Chernenko",
+     "p": 0.027
+    },
+    {
+     "main": "Erich Honecker",
+     "p": 0.024
+    },
+    {
+     "main": "Che Guevara",
+     "p": 0.021
+    },
+    {
+     "main": "Georgy Malenkov",
+     "p": 0.0019
+    },
+    {
+     "main": "Walter Ulbricht",
+     "p": 0.0016
+    },
+    {
+     "main": "Josip Broz Tito",
+     "p": 0.0014
+    },
+    {
+     "main": "Nicolae Ceaușescu",
+     "p": 0.0012
+    },
+    {
+     "main": "Wojciech Jaruzelski",
+     "p": 0.0011
+    },
+    {
+     "main": "Imre Nagy",
+     "p": 0.00094
+    },
+    {
+     "main": "Alexander Dubček",
+     "p": 0.00082
+    },
+    {
+     "main": "Daniel Ortega",
+     "p": 0.00071
+    },
+    {
+     "main": "Zhou Enlai",
+     "p": 0.00062
+    },
+    {
+     "main": "Pol Pot",
+     "p": 0.00054
+    },
+    {
+     "main": "Enver Hoxha",
+     "p": 0.00047
+    },
+    {
+     "main": "Boris Yeltsin",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Adolf Hitler",
+    "Winston Churchill",
+    "Ronald Reagan"
+   ]
+  },
+  {
+   "id": "us-history:term-or-event-of-the-red-scare",
+   "prompt": "Name a term or event of the Red Scare.",
+   "topic": "Cold War",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "McCarthyism",
+     "p": 0.16
+    },
+    {
+     "main": "Joseph McCarthy",
+     "p": 0.13
+    },
+    {
+     "main": "HUAC",
+     "p": 0.12
+    },
+    {
+     "main": "Hollywood Ten",
+     "p": 0.1
+    },
+    {
+     "main": "Rosenbergs",
+     "p": 0.086
+    },
+    {
+     "main": "Blacklist",
+     "p": 0.074
+    },
+    {
+     "main": "Palmer Raids",
+     "p": 0.038
+    },
+    {
+     "main": "Alger Hiss",
+     "p": 0.033
+    },
+    {
+     "main": "Loyalty oaths",
+     "p": 0.03
+    },
+    {
+     "main": "Army-McCarthy hearings",
+     "p": 0.026
+    },
+    {
+     "main": "First Red Scare",
+     "p": 0.024
+    },
+    {
+     "main": "Second Red Scare",
+     "p": 0.021
+    },
+    {
+     "main": "Sacco and Vanzetti",
+     "p": 0.0019
+    },
+    {
+     "main": "Smith Act",
+     "p": 0.0016
+    },
+    {
+     "main": "McCarran Act",
+     "p": 0.0014
+    },
+    {
+     "main": "Edward R. Murrow",
+     "p": 0.0012
+    },
+    {
+     "main": "The Crucible",
+     "p": 0.0011
+    },
+    {
+     "main": "Have you no sense of decency",
+     "p": 0.00094
+    },
+    {
+     "main": "Federal Employee Loyalty Program",
+     "p": 0.00081
+    },
+    {
+     "main": "Lavender Scare",
+     "p": 0.00071
+    },
+    {
+     "main": "Dalton Trumbo",
+     "p": 0.00062
+    },
+    {
+     "main": "Arthur Miller",
+     "p": 0.00054
+    },
+    {
+     "main": "J. Edgar Hoover",
+     "p": 0.00047
+    },
+    {
+     "main": "Whittaker Chambers",
+     "p": 0.00041
+    },
+    {
+     "main": "Margaret Chase Smith's Declaration of Conscience",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Watergate",
+    "Teapot Dome",
+    "Whiskey Rebellion"
+   ]
+  },
+  {
+   "id": "us-history:reagan-era-policy-event-or-term",
+   "prompt": "Name a Reagan-era policy, event, or term.",
+   "topic": "Late 20th Century",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Reaganomics",
+     "p": 0.16
+    },
+    {
+     "main": "Trickle-down economics",
+     "p": 0.13
+    },
+    {
+     "main": "Iran-Contra",
+     "p": 0.12
+    },
+    {
+     "main": "Tear down this wall",
+     "p": 0.1
+    },
+    {
+     "main": "Star Wars",
+     "p": 0.086
+    },
+    {
+     "main": "Air traffic controllers strike",
+     "p": 0.074
+    },
+    {
+     "main": "Strategic Defense Initiative",
+     "p": 0.038
+    },
+    {
+     "main": "Supply-side economics",
+     "p": 0.033
+    },
+    {
+     "main": "War on Drugs",
+     "p": 0.03
+    },
+    {
+     "main": "Just Say No",
+     "p": 0.026
+    },
+    {
+     "main": "Challenger disaster",
+     "p": 0.024
+    },
+    {
+     "main": "Tax cuts",
+     "p": 0.021
+    },
+    {
+     "main": "Economic Recovery Tax Act",
+     "p": 0.0019
+    },
+    {
+     "main": "Tax Reform Act of 1986",
+     "p": 0.0016
+    },
+    {
+     "main": "Grenada invasion",
+     "p": 0.0014
+    },
+    {
+     "main": "Beirut barracks bombing",
+     "p": 0.0012
+    },
+    {
+     "main": "INF Treaty",
+     "p": 0.0011
+    },
+    {
+     "main": "Moral Majority",
+     "p": 0.00094
+    },
+    {
+     "main": "New Right",
+     "p": 0.00081
+    },
+    {
+     "main": "Sandra Day O'Connor appointed",
+     "p": 0.00071
+    },
+    {
+     "main": "Black Monday 1987",
+     "p": 0.00062
+    },
+    {
+     "main": "Savings and loan crisis",
+     "p": 0.00054
+    },
+    {
+     "main": "Reagan Doctrine",
+     "p": 0.00047
+    },
+    {
+     "main": "Morning in America",
+     "p": 0.00041
+    },
+    {
+     "main": "Assassination attempt",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "New Deal",
+    "Great Society",
+    "Obamacare"
+   ]
+  },
+  {
+   "id": "us-history:technology-or-trend-that-changed-american-life",
+   "prompt": "Name a technology or trend that changed American life after 1945.",
+   "topic": "Late 20th Century",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Television",
+     "p": 0.16
+    },
+    {
+     "main": "Internet",
+     "p": 0.13
+    },
+    {
+     "main": "Personal computer",
+     "p": 0.12
+    },
+    {
+     "main": "Interstate highways",
+     "p": 0.1
+    },
+    {
+     "main": "Suburbs",
+     "p": 0.086
+    },
+    {
+     "main": "Cell phones",
+     "p": 0.074
+    },
+    {
+     "main": "Levittown",
+     "p": 0.038
+    },
+    {
+     "main": "Credit cards",
+     "p": 0.033
+    },
+    {
+     "main": "Fast food",
+     "p": 0.03
+    },
+    {
+     "main": "Air conditioning",
+     "p": 0.026
+    },
+    {
+     "main": "Polio vaccine",
+     "p": 0.024
+    },
+    {
+     "main": "Smartphone",
+     "p": 0.021
+    },
+    {
+     "main": "Baby boom",
+     "p": 0.0019
+    },
+    {
+     "main": "Sun Belt migration",
+     "p": 0.0016
+    },
+    {
+     "main": "Shopping malls",
+     "p": 0.0014
+    },
+    {
+     "main": "Birth control pill",
+     "p": 0.0012
+    },
+    {
+     "main": "Transistor",
+     "p": 0.0011
+    },
+    {
+     "main": "Microwave oven",
+     "p": 0.00094
+    },
+    {
+     "main": "Jet travel",
+     "p": 0.00081
+    },
+    {
+     "main": "Satellite TV",
+     "p": 0.00071
+    },
+    {
+     "main": "Cable news",
+     "p": 0.00062
+    },
+    {
+     "main": "Social media",
+     "p": 0.00054
+    },
+    {
+     "main": "GI Bill housing",
+     "p": 0.00047
+    },
+    {
+     "main": "Automation",
+     "p": 0.00041
+    },
+    {
+     "main": "E-commerce",
+     "p": 0.00035
+    },
+    {
+     "main": "Space-age science education",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Telegraph",
+    "Cotton gin",
+    "Steam engine"
+   ]
+  },
+  {
+   "id": "us-history:environmental-milestone-or-figure-in-us-history",
+   "prompt": "Name an environmental milestone or figure in U.S. history.",
+   "topic": "Late 20th Century",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Earth Day",
+     "p": 0.16
+    },
+    {
+     "main": "Environmental Protection Agency",
+     "p": 0.13
+    },
+    {
+     "main": "Silent Spring",
+     "p": 0.12
+    },
+    {
+     "main": "Rachel Carson",
+     "p": 0.1
+    },
+    {
+     "main": "Clean Air Act",
+     "p": 0.086
+    },
+    {
+     "main": "Yellowstone",
+     "p": 0.074
+    },
+    {
+     "main": "John Muir",
+     "p": 0.038
+    },
+    {
+     "main": "Conservation movement",
+     "p": 0.033
+    },
+    {
+     "main": "National Park Service",
+     "p": 0.03
+    },
+    {
+     "main": "Sierra Club",
+     "p": 0.026
+    },
+    {
+     "main": "Clean Water Act",
+     "p": 0.024
+    },
+    {
+     "main": "Endangered Species Act",
+     "p": 0.021
+    },
+    {
+     "main": "Gifford Pinchot",
+     "p": 0.0019
+    },
+    {
+     "main": "Hetch Hetchy",
+     "p": 0.0016
+    },
+    {
+     "main": "Cuyahoga River fire",
+     "p": 0.0014
+    },
+    {
+     "main": "Love Canal",
+     "p": 0.0012
+    },
+    {
+     "main": "Superfund",
+     "p": 0.0011
+    },
+    {
+     "main": "Aldo Leopold",
+     "p": 0.00094
+    },
+    {
+     "main": "Civilian Conservation Corps",
+     "p": 0.00081
+    },
+    {
+     "main": "Three Mile Island",
+     "p": 0.00071
+    },
+    {
+     "main": "Exxon Valdez spill",
+     "p": 0.00062
+    },
+    {
+     "main": "Antiquities Act",
+     "p": 0.00054
+    },
+    {
+     "main": "Wilderness Act",
+     "p": 0.00047
+    },
+    {
+     "main": "Ansel Adams",
+     "p": 0.00041
+    },
+    {
+     "main": "NEPA",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Kyoto Protocol",
+    "Paris Agreement",
+    "Montreal Protocol"
+   ]
+  },
+  {
+   "id": "us-history:immigration-law-or-policy-in-us-history",
+   "prompt": "Name an immigration law or policy in U.S. history.",
+   "topic": "Immigration",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Chinese Exclusion Act",
+     "p": 0.16
+    },
+    {
+     "main": "Immigration Act of 1924",
+     "p": 0.13
+    },
+    {
+     "main": "Ellis Island",
+     "p": 0.12
+    },
+    {
+     "main": "Angel Island",
+     "p": 0.1
+    },
+    {
+     "main": "DACA",
+     "p": 0.086
+    },
+    {
+     "main": "Immigration and Nationality Act of 1965",
+     "p": 0.074
+    },
+    {
+     "main": "Quota system",
+     "p": 0.038
+    },
+    {
+     "main": "Gentlemen's Agreement",
+     "p": 0.033
+    },
+    {
+     "main": "Naturalization Act of 1790",
+     "p": 0.03
+    },
+    {
+     "main": "Alien and Sedition Acts",
+     "p": 0.027
+    },
+    {
+     "main": "Bracero Program",
+     "p": 0.024
+    },
+    {
+     "main": "Immigration Reform and Control Act",
+     "p": 0.021
+    },
+    {
+     "main": "Emergency Quota Act",
+     "p": 0.0019
+    },
+    {
+     "main": "National Origins Act",
+     "p": 0.0016
+    },
+    {
+     "main": "Johnson-Reed Act",
+     "p": 0.0014
+    },
+    {
+     "main": "Page Act",
+     "p": 0.0012
+    },
+    {
+     "main": "Literacy test",
+     "p": 0.0011
+    },
+    {
+     "main": "McCarran-Walter Act",
+     "p": 0.00094
+    },
+    {
+     "main": "Operation Wetback",
+     "p": 0.00082
+    },
+    {
+     "main": "Hart-Celler Act",
+     "p": 0.00071
+    },
+    {
+     "main": "Refugee Act of 1980",
+     "p": 0.00062
+    },
+    {
+     "main": "Displaced Persons Act",
+     "p": 0.00054
+    },
+    {
+     "main": "Know-Nothing nativism",
+     "p": 0.00047
+    },
+    {
+     "main": "Japanese internment",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Homestead Act",
+    "Indian Removal Act",
+    "Social Security Act"
+   ]
+  },
+  {
+   "id": "us-history:place-or-part-of-the-immigrant-experience",
+   "prompt": "Name a place or part of the immigrant experience in America.",
+   "topic": "Immigration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ellis Island",
+     "p": 0.16
+    },
+    {
+     "main": "Statue of Liberty",
+     "p": 0.13
+    },
+    {
+     "main": "Tenements",
+     "p": 0.12
+    },
+    {
+     "main": "Angel Island",
+     "p": 0.1
+    },
+    {
+     "main": "Little Italy",
+     "p": 0.086
+    },
+    {
+     "main": "Chinatown",
+     "p": 0.074
+    },
+    {
+     "main": "Steerage",
+     "p": 0.038
+    },
+    {
+     "main": "Ethnic neighborhoods",
+     "p": 0.033
+    },
+    {
+     "main": "Settlement houses",
+     "p": 0.03
+    },
+    {
+     "main": "Hull House",
+     "p": 0.026
+    },
+    {
+     "main": "Lower East Side",
+     "p": 0.024
+    },
+    {
+     "main": "Nativism",
+     "p": 0.021
+    },
+    {
+     "main": "Castle Garden",
+     "p": 0.0019
+    },
+    {
+     "main": "Melting pot",
+     "p": 0.0016
+    },
+    {
+     "main": "Salad bowl",
+     "p": 0.0014
+    },
+    {
+     "main": "Mutual aid societies",
+     "p": 0.0012
+    },
+    {
+     "main": "Sweatshops",
+     "p": 0.0011
+    },
+    {
+     "main": "Padrone system",
+     "p": 0.00094
+    },
+    {
+     "main": "Assimilation",
+     "p": 0.00081
+    },
+    {
+     "main": "Americanization classes",
+     "p": 0.00071
+    },
+    {
+     "main": "Chain migration",
+     "p": 0.00062
+    },
+    {
+     "main": "Picture brides",
+     "p": 0.00054
+    },
+    {
+     "main": "Paper sons",
+     "p": 0.00047
+    },
+    {
+     "main": "Kleindeutschland",
+     "p": 0.00041
+    },
+    {
+     "main": "Push and pull factors",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Area 51",
+    "Silicon Valley",
+    "Hollywood Walk of Fame"
+   ]
+  },
+  {
+   "id": "us-history:civil-war-home-front-issue-group-or",
+   "prompt": "Name a Civil War home front issue, group, or term.",
+   "topic": "Civil War",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Copperheads",
+     "p": 0.16
+    },
+    {
+     "main": "New York City draft riots",
+     "p": 0.13
+    },
+    {
+     "main": "Anaconda Plan",
+     "p": 0.12
+    },
+    {
+     "main": "Clara Barton",
+     "p": 0.1
+    },
+    {
+     "main": "Conscription",
+     "p": 0.086
+    },
+    {
+     "main": "Greenbacks",
+     "p": 0.074
+    },
+    {
+     "main": "Habeas corpus suspended",
+     "p": 0.038
+    },
+    {
+     "main": "Bread riots",
+     "p": 0.033
+    },
+    {
+     "main": "Sanitary Commission",
+     "p": 0.03
+    },
+    {
+     "main": "Contrabands",
+     "p": 0.026
+    },
+    {
+     "main": "Income tax",
+     "p": 0.024
+    },
+    {
+     "main": "Blockade runners",
+     "p": 0.021
+    },
+    {
+     "main": "Twenty Negro Law",
+     "p": 0.0019
+    },
+    {
+     "main": "Substitutes",
+     "p": 0.0016
+    },
+    {
+     "main": "Bounty jumpers",
+     "p": 0.0014
+    },
+    {
+     "main": "Dorothea Dix",
+     "p": 0.0012
+    },
+    {
+     "main": "Andersonville",
+     "p": 0.0011
+    },
+    {
+     "main": "Peace Democrats",
+     "p": 0.00094
+    },
+    {
+     "main": "Clement Vallandigham",
+     "p": 0.00081
+    },
+    {
+     "main": "Homestead Act",
+     "p": 0.00071
+    },
+    {
+     "main": "Morrill Act",
+     "p": 0.00062
+    },
+    {
+     "main": "Pacific Railway Act",
+     "p": 0.00054
+    },
+    {
+     "main": "Confederate inflation",
+     "p": 0.00047
+    },
+    {
+     "main": "Women nurses",
+     "p": 0.00041
+    },
+    {
+     "main": "Ex parte Milligan",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Rationing coupons",
+    "Victory gardens",
+    "Rosie the Riveter"
+   ]
+  },
+  {
+   "id": "us-history:state-that-seceded-or-a-border-state",
+   "prompt": "Name a state that seceded or a border state in the Civil War.",
+   "topic": "Civil War",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "South Carolina",
+     "p": 0.16
+    },
+    {
+     "main": "Virginia",
+     "p": 0.13
+    },
+    {
+     "main": "Texas",
+     "p": 0.12
+    },
+    {
+     "main": "Georgia",
+     "p": 0.1
+    },
+    {
+     "main": "Mississippi",
+     "p": 0.086
+    },
+    {
+     "main": "Alabama",
+     "p": 0.074
+    },
+    {
+     "main": "Florida",
+     "p": 0.038
+    },
+    {
+     "main": "Louisiana",
+     "p": 0.034
+    },
+    {
+     "main": "Tennessee",
+     "p": 0.03
+    },
+    {
+     "main": "North Carolina",
+     "p": 0.027
+    },
+    {
+     "main": "Arkansas",
+     "p": 0.024
+    },
+    {
+     "main": "Kentucky",
+     "p": 0.021
+    },
+    {
+     "main": "Maryland",
+     "p": 0.0019
+    },
+    {
+     "main": "Missouri",
+     "p": 0.0016
+    },
+    {
+     "main": "Delaware",
+     "p": 0.0014
+    },
+    {
+     "main": "West Virginia",
+     "p": 0.0012
+    },
+    {
+     "main": "Bleeding Kansas",
+     "p": 0.0011
+    },
+    {
+     "main": "Confederate States",
+     "p": 0.00094
+    },
+    {
+     "main": "Indian Territory",
+     "p": 0.00082
+    },
+    {
+     "main": "Confederate Arizona",
+     "p": 0.00071
+    },
+    {
+     "main": "Border states",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Ohio",
+    "Pennsylvania",
+    "Massachusetts"
+   ]
+  },
+  {
+   "id": "us-history:person-or-term-tied-to-the-underground",
+   "prompt": "Name a person or term tied to the Underground Railroad.",
+   "topic": "Civil War",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Harriet Tubman",
+     "p": 0.16
+    },
+    {
+     "main": "Frederick Douglass",
+     "p": 0.13
+    },
+    {
+     "main": "Conductor",
+     "p": 0.12
+    },
+    {
+     "main": "Station",
+     "p": 0.1
+    },
+    {
+     "main": "Safe house",
+     "p": 0.086
+    },
+    {
+     "main": "North Star",
+     "p": 0.074
+    },
+    {
+     "main": "Levi Coffin",
+     "p": 0.038
+    },
+    {
+     "main": "William Still",
+     "p": 0.033
+    },
+    {
+     "main": "Quakers",
+     "p": 0.03
+    },
+    {
+     "main": "Fugitive Slave Act",
+     "p": 0.026
+    },
+    {
+     "main": "Canada",
+     "p": 0.024
+    },
+    {
+     "main": "Station master",
+     "p": 0.021
+    },
+    {
+     "main": "Thomas Garrett",
+     "p": 0.0019
+    },
+    {
+     "main": "John Rankin",
+     "p": 0.0016
+    },
+    {
+     "main": "Henry \"Box\" Brown",
+     "p": 0.0014
+    },
+    {
+     "main": "Ripley, Ohio",
+     "p": 0.0012
+    },
+    {
+     "main": "Grand Central Station of the Underground Railroad",
+     "p": 0.0011
+    },
+    {
+     "main": "Drinking gourd",
+     "p": 0.00094
+    },
+    {
+     "main": "Stockholders",
+     "p": 0.00081
+    },
+    {
+     "main": "Passengers",
+     "p": 0.00071
+    },
+    {
+     "main": "Vigilance committees",
+     "p": 0.00062
+    },
+    {
+     "main": "Lucretia Mott",
+     "p": 0.00054
+    },
+    {
+     "main": "Ellen and William Craft",
+     "p": 0.00047
+    },
+    {
+     "main": "Gerrit Smith",
+     "p": 0.00041
+    },
+    {
+     "main": "Moses",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Subway",
+    "Railroad baron",
+    "Transcontinental Railroad"
+   ]
+  },
+  {
+   "id": "us-history:slave-revolt-or-act-of-resistance-to",
+   "prompt": "Name a slave revolt or act of resistance to slavery.",
+   "topic": "Civil War",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Nat Turner's Rebellion",
+     "p": 0.16
+    },
+    {
+     "main": "Stono Rebellion",
+     "p": 0.13
+    },
+    {
+     "main": "Amistad",
+     "p": 0.12
+    },
+    {
+     "main": "John Brown's raid",
+     "p": 0.1
+    },
+    {
+     "main": "Underground Railroad",
+     "p": 0.086
+    },
+    {
+     "main": "Running away",
+     "p": 0.074
+    },
+    {
+     "main": "Denmark Vesey",
+     "p": 0.038
+    },
+    {
+     "main": "Gabriel Prosser",
+     "p": 0.033
+    },
+    {
+     "main": "German Coast Uprising",
+     "p": 0.03
+    },
+    {
+     "main": "New York Slave Revolt of 1712",
+     "p": 0.027
+    },
+    {
+     "main": "Harpers Ferry",
+     "p": 0.024
+    },
+    {
+     "main": "Creole revolt",
+     "p": 0.021
+    },
+    {
+     "main": "Work slowdowns",
+     "p": 0.0019
+    },
+    {
+     "main": "Breaking tools",
+     "p": 0.0016
+    },
+    {
+     "main": "Feigning illness",
+     "p": 0.0014
+    },
+    {
+     "main": "Maroon communities",
+     "p": 0.0012
+    },
+    {
+     "main": "Great Dismal Swamp",
+     "p": 0.0011
+    },
+    {
+     "main": "Seminole alliance",
+     "p": 0.00094
+    },
+    {
+     "main": "Spirituals with coded messages",
+     "p": 0.00082
+    },
+    {
+     "main": "Learning to read in secret",
+     "p": 0.00071
+    },
+    {
+     "main": "Margaret Garner",
+     "p": 0.00062
+    },
+    {
+     "main": "Haitian Revolution influence",
+     "p": 0.00054
+    },
+    {
+     "main": "Charles Deslondes",
+     "p": 0.00047
+    },
+    {
+     "main": "Christiana Riot",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Shays' Rebellion",
+    "Whiskey Rebellion",
+    "Boston Tea Party"
+   ]
+  },
+  {
+   "id": "us-history:battle-or-massacre-of-the-indian-wars",
+   "prompt": "Name a battle or massacre of the Indian Wars.",
+   "topic": "Native American History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Battle of Little Bighorn",
+     "p": 0.16
+    },
+    {
+     "main": "Wounded Knee",
+     "p": 0.13
+    },
+    {
+     "main": "Sand Creek Massacre",
+     "p": 0.12
+    },
+    {
+     "main": "Battle of Tippecanoe",
+     "p": 0.1
+    },
+    {
+     "main": "Custer's Last Stand",
+     "p": 0.086
+    },
+    {
+     "main": "Battle of Fallen Timbers",
+     "p": 0.074
+    },
+    {
+     "main": "Battle of Horseshoe Bend",
+     "p": 0.038
+    },
+    {
+     "main": "Fetterman Fight",
+     "p": 0.033
+    },
+    {
+     "main": "Battle of the Rosebud",
+     "p": 0.03
+    },
+    {
+     "main": "Washita River",
+     "p": 0.027
+    },
+    {
+     "main": "Bear River Massacre",
+     "p": 0.024
+    },
+    {
+     "main": "Battle of the Thames",
+     "p": 0.021
+    },
+    {
+     "main": "Red River War",
+     "p": 0.0019
+    },
+    {
+     "main": "Nez Perce War",
+     "p": 0.0016
+    },
+    {
+     "main": "Modoc War",
+     "p": 0.0014
+    },
+    {
+     "main": "Black Hawk War",
+     "p": 0.0012
+    },
+    {
+     "main": "Seminole Wars",
+     "p": 0.0011
+    },
+    {
+     "main": "Great Sioux War",
+     "p": 0.00094
+    },
+    {
+     "main": "Battle of Big Hole",
+     "p": 0.00082
+    },
+    {
+     "main": "Apache Wars",
+     "p": 0.00071
+    },
+    {
+     "main": "Mystic Massacre",
+     "p": 0.00062
+    },
+    {
+     "main": "St. Clair's Defeat",
+     "p": 0.00054
+    },
+    {
+     "main": "Battle of Bear Paw",
+     "p": 0.00047
+    },
+    {
+     "main": "Marias Massacre",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Battle of Gettysburg",
+    "Battle of Bunker Hill",
+    "Battle of Midway"
+   ]
+  },
+  {
+   "id": "us-history:us-law-or-policy-toward-native-americans",
+   "prompt": "Name a U.S. law or policy toward Native Americans.",
+   "topic": "Native American History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Indian Removal Act",
+     "p": 0.16
+    },
+    {
+     "main": "Dawes Act",
+     "p": 0.13
+    },
+    {
+     "main": "Reservations",
+     "p": 0.12
+    },
+    {
+     "main": "Boarding schools",
+     "p": 0.1
+    },
+    {
+     "main": "Trail of Tears",
+     "p": 0.086
+    },
+    {
+     "main": "Indian Citizenship Act",
+     "p": 0.074
+    },
+    {
+     "main": "Indian Reorganization Act",
+     "p": 0.038
+    },
+    {
+     "main": "Termination policy",
+     "p": 0.033
+    },
+    {
+     "main": "Worcester v. Georgia",
+     "p": 0.03
+    },
+    {
+     "main": "Treaty of Fort Laramie",
+     "p": 0.027
+    },
+    {
+     "main": "Bureau of Indian Affairs",
+     "p": 0.024
+    },
+    {
+     "main": "Assimilation",
+     "p": 0.021
+    },
+    {
+     "main": "Allotment",
+     "p": 0.0019
+    },
+    {
+     "main": "Indian New Deal",
+     "p": 0.0016
+    },
+    {
+     "main": "Relocation program",
+     "p": 0.0014
+    },
+    {
+     "main": "Indian Self-Determination Act",
+     "p": 0.0012
+    },
+    {
+     "main": "Indian Civil Rights Act",
+     "p": 0.0011
+    },
+    {
+     "main": "Carlisle Indian School",
+     "p": 0.00094
+    },
+    {
+     "main": "Kill the Indian, save the man",
+     "p": 0.00082
+    },
+    {
+     "main": "Cherokee Nation v. Georgia",
+     "p": 0.00071
+    },
+    {
+     "main": "Indian Appropriations Act",
+     "p": 0.00062
+    },
+    {
+     "main": "Peace Policy",
+     "p": 0.00054
+    },
+    {
+     "main": "Indian Claims Commission",
+     "p": 0.00047
+    },
+    {
+     "main": "McGirt v. Oklahoma",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Morrill Tariff",
+    "Chinese Exclusion Act",
+    "Jim Crow laws"
+   ]
+  },
+  {
+   "id": "us-history:spanish-borderlands-mission-figure-or-term",
+   "prompt": "Name a Spanish borderlands mission, figure, or term.",
+   "topic": "Native American History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "St. Augustine",
+     "p": 0.16
+    },
+    {
+     "main": "Santa Fe",
+     "p": 0.13
+    },
+    {
+     "main": "California missions",
+     "p": 0.12
+    },
+    {
+     "main": "Junípero Serra",
+     "p": 0.1
+    },
+    {
+     "main": "The Alamo",
+     "p": 0.086
+    },
+    {
+     "main": "Presidio",
+     "p": 0.074
+    },
+    {
+     "main": "Encomienda",
+     "p": 0.038
+    },
+    {
+     "main": "Popé",
+     "p": 0.033
+    },
+    {
+     "main": "Juan de Oñate",
+     "p": 0.03
+    },
+    {
+     "main": "El Camino Real",
+     "p": 0.026
+    },
+    {
+     "main": "Tejanos",
+     "p": 0.024
+    },
+    {
+     "main": "Californios",
+     "p": 0.021
+    },
+    {
+     "main": "Mission San Diego",
+     "p": 0.0019
+    },
+    {
+     "main": "Mission San Antonio de Valero",
+     "p": 0.0016
+    },
+    {
+     "main": "Ranchos",
+     "p": 0.0014
+    },
+    {
+     "main": "Mission Dolores",
+     "p": 0.0012
+    },
+    {
+     "main": "Mission Santa Barbara",
+     "p": 0.0011
+    },
+    {
+     "main": "Pedro Menéndez de Avilés",
+     "p": 0.00094
+    },
+    {
+     "main": "New Spain",
+     "p": 0.00081
+    },
+    {
+     "main": "Pueblo Revolt",
+     "p": 0.00071
+    },
+    {
+     "main": "Eusebio Kino",
+     "p": 0.00062
+    },
+    {
+     "main": "Casta system",
+     "p": 0.00054
+    },
+    {
+     "main": "Vaqueros",
+     "p": 0.00047
+    },
+    {
+     "main": "Hispanos",
+     "p": 0.00041
+    },
+    {
+     "main": "Adobe churches",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Plymouth Colony",
+    "Jamestown",
+    "New Amsterdam"
+   ]
+  },
+  {
+   "id": "us-history:person-or-event-of-the-spanish-american",
+   "prompt": "Name a person or event of the Spanish-American War.",
+   "topic": "Imperialism",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Rough Riders",
+     "p": 0.16
+    },
+    {
+     "main": "USS Maine",
+     "p": 0.13
+    },
+    {
+     "main": "Remember the Maine",
+     "p": 0.12
+    },
+    {
+     "main": "San Juan Hill",
+     "p": 0.1
+    },
+    {
+     "main": "Yellow journalism",
+     "p": 0.086
+    },
+    {
+     "main": "Theodore Roosevelt",
+     "p": 0.074
+    },
+    {
+     "main": "Battle of Manila Bay",
+     "p": 0.038
+    },
+    {
+     "main": "George Dewey",
+     "p": 0.033
+    },
+    {
+     "main": "William Randolph Hearst",
+     "p": 0.03
+    },
+    {
+     "main": "Joseph Pulitzer",
+     "p": 0.027
+    },
+    {
+     "main": "Treaty of Paris of 1898",
+     "p": 0.024
+    },
+    {
+     "main": "Teller Amendment",
+     "p": 0.021
+    },
+    {
+     "main": "Platt Amendment",
+     "p": 0.0019
+    },
+    {
+     "main": "De Lôme Letter",
+     "p": 0.0016
+    },
+    {
+     "main": "Valeriano Weyler",
+     "p": 0.0014
+    },
+    {
+     "main": "José Martí",
+     "p": 0.0012
+    },
+    {
+     "main": "Emilio Aguinaldo",
+     "p": 0.0011
+    },
+    {
+     "main": "Philippine-American War",
+     "p": 0.00094
+    },
+    {
+     "main": "Battle of Santiago",
+     "p": 0.00082
+    },
+    {
+     "main": "Splendid little war",
+     "p": 0.00071
+    },
+    {
+     "main": "Buffalo Soldiers",
+     "p": 0.00062
+    },
+    {
+     "main": "Guantánamo Bay",
+     "p": 0.00054
+    },
+    {
+     "main": "Anti-Imperialist League",
+     "p": 0.00047
+    },
+    {
+     "main": "Puerto Rico campaign",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Pearl Harbor",
+    "Lusitania",
+    "Zimmermann Telegram"
+   ]
+  },
+  {
+   "id": "us-history:name-part-of-the-world-war-ii",
+   "prompt": "Name part of the World War II home front.",
+   "topic": "World War II",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Rosie the Riveter",
+     "p": 0.16
+    },
+    {
+     "main": "Rationing",
+     "p": 0.13
+    },
+    {
+     "main": "Victory gardens",
+     "p": 0.12
+    },
+    {
+     "main": "War bonds",
+     "p": 0.1
+    },
+    {
+     "main": "Japanese American internment",
+     "p": 0.086
+    },
+    {
+     "main": "Women in factories",
+     "p": 0.074
+    },
+    {
+     "main": "Executive Order 9066",
+     "p": 0.038
+    },
+    {
+     "main": "Double V campaign",
+     "p": 0.033
+    },
+    {
+     "main": "Bracero Program",
+     "p": 0.03
+    },
+    {
+     "main": "Office of Price Administration",
+     "p": 0.026
+    },
+    {
+     "main": "Scrap drives",
+     "p": 0.024
+    },
+    {
+     "main": "Manhattan Project",
+     "p": 0.021
+    },
+    {
+     "main": "Navajo Code Talkers",
+     "p": 0.0019
+    },
+    {
+     "main": "Zoot Suit Riots",
+     "p": 0.0016
+    },
+    {
+     "main": "Detroit race riot of 1943",
+     "p": 0.0014
+    },
+    {
+     "main": "War Production Board",
+     "p": 0.0012
+    },
+    {
+     "main": "Korematsu v. United States",
+     "p": 0.0011
+    },
+    {
+     "main": "Executive Order 8802",
+     "p": 0.00094
+    },
+    {
+     "main": "A. Philip Randolph",
+     "p": 0.00081
+    },
+    {
+     "main": "Tuskegee Airmen",
+     "p": 0.00071
+    },
+    {
+     "main": "442nd Regimental Combat Team",
+     "p": 0.00062
+    },
+    {
+     "main": "Women's Army Corps",
+     "p": 0.00054
+    },
+    {
+     "main": "WASPs",
+     "p": 0.00047
+    },
+    {
+     "main": "Blackouts",
+     "p": 0.00041
+    },
+    {
+     "main": "Propaganda posters",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Food stamps",
+    "Hoovervilles",
+    "Dust Bowl"
+   ]
+  },
+  {
+   "id": "us-history:event-of-us-wars-in-the-middle",
+   "prompt": "Name an event of U.S. wars in the Middle East and Afghanistan.",
+   "topic": "Recent History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Operation Desert Storm",
+     "p": 0.16
+    },
+    {
+     "main": "Gulf War",
+     "p": 0.13
+    },
+    {
+     "main": "Iraq War",
+     "p": 0.12
+    },
+    {
+     "main": "War in Afghanistan",
+     "p": 0.1
+    },
+    {
+     "main": "September 11 attacks",
+     "p": 0.086
+    },
+    {
+     "main": "Osama bin Laden killed",
+     "p": 0.074
+    },
+    {
+     "main": "Operation Iraqi Freedom",
+     "p": 0.038
+    },
+    {
+     "main": "Operation Enduring Freedom",
+     "p": 0.033
+    },
+    {
+     "main": "Saddam Hussein captured",
+     "p": 0.03
+    },
+    {
+     "main": "The surge",
+     "p": 0.026
+    },
+    {
+     "main": "Weapons of mass destruction",
+     "p": 0.024
+    },
+    {
+     "main": "Taliban",
+     "p": 0.021
+    },
+    {
+     "main": "Operation Desert Shield",
+     "p": 0.0019
+    },
+    {
+     "main": "Abu Ghraib",
+     "p": 0.0016
+    },
+    {
+     "main": "Fall of Baghdad",
+     "p": 0.0014
+    },
+    {
+     "main": "Mission Accomplished",
+     "p": 0.0012
+    },
+    {
+     "main": "Battle of Fallujah",
+     "p": 0.0011
+    },
+    {
+     "main": "Kabul airlift",
+     "p": 0.00094
+    },
+    {
+     "main": "ISIS",
+     "p": 0.00081
+    },
+    {
+     "main": "Al-Qaeda",
+     "p": 0.00071
+    },
+    {
+     "main": "Tora Bora",
+     "p": 0.00062
+    },
+    {
+     "main": "Authorization for Use of Military Force",
+     "p": 0.00054
+    },
+    {
+     "main": "Kuwait invasion",
+     "p": 0.00047
+    },
+    {
+     "main": "Operation Neptune Spear",
+     "p": 0.00041
+    },
+    {
+     "main": "Doha Agreement",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Bay of Pigs",
+    "Tet Offensive",
+    "Battle of the Bulge"
+   ]
+  },
+  {
+   "id": "us-history:milestone-of-the-womens-suffrage-movement",
+   "prompt": "Name a milestone of the women's suffrage movement.",
+   "topic": "Civil Rights",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Seneca Falls Convention",
+     "p": 0.16
+    },
+    {
+     "main": "Nineteenth Amendment",
+     "p": 0.13
+    },
+    {
+     "main": "Declaration of Sentiments",
+     "p": 0.12
+    },
+    {
+     "main": "Susan B. Anthony",
+     "p": 0.1
+    },
+    {
+     "main": "Elizabeth Cady Stanton",
+     "p": 0.086
+    },
+    {
+     "main": "Wyoming Territory suffrage",
+     "p": 0.074
+    },
+    {
+     "main": "National Woman Suffrage Association",
+     "p": 0.038
+    },
+    {
+     "main": "American Woman Suffrage Association",
+     "p": 0.033
+    },
+    {
+     "main": "Alice Paul",
+     "p": 0.03
+    },
+    {
+     "main": "Silent Sentinels",
+     "p": 0.027
+    },
+    {
+     "main": "Woman Suffrage Procession of 1913",
+     "p": 0.024
+    },
+    {
+     "main": "Carrie Chapman Catt",
+     "p": 0.021
+    },
+    {
+     "main": "National American Woman Suffrage Association",
+     "p": 0.0019
+    },
+    {
+     "main": "National Woman's Party",
+     "p": 0.0016
+    },
+    {
+     "main": "Night of Terror",
+     "p": 0.0014
+    },
+    {
+     "main": "Hunger strikes",
+     "p": 0.0012
+    },
+    {
+     "main": "Minor v. Happersett",
+     "p": 0.0011
+    },
+    {
+     "main": "United States v. Susan B. Anthony",
+     "p": 0.00094
+    },
+    {
+     "main": "Tennessee ratification",
+     "p": 0.00082
+    },
+    {
+     "main": "Harry Burn",
+     "p": 0.00071
+    },
+    {
+     "main": "Ida B. Wells",
+     "p": 0.00062
+    },
+    {
+     "main": "Lucy Stone",
+     "p": 0.00054
+    },
+    {
+     "main": "Sojourner Truth",
+     "p": 0.00047
+    },
+    {
+     "main": "Jeannette Rankin",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Equal Rights Amendment",
+    "Roe v. Wade",
+    "Title IX"
+   ]
+  },
+  {
+   "id": "us-history:milestone-in-lgbtq-rights-history",
+   "prompt": "Name a milestone in LGBTQ rights history.",
+   "topic": "Civil Rights",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Stonewall riots",
+     "p": 0.16
+    },
+    {
+     "main": "Obergefell v. Hodges",
+     "p": 0.13
+    },
+    {
+     "main": "Harvey Milk",
+     "p": 0.12
+    },
+    {
+     "main": "Don't Ask, Don't Tell",
+     "p": 0.1
+    },
+    {
+     "main": "Same-sex marriage",
+     "p": 0.086
+    },
+    {
+     "main": "Pride parades",
+     "p": 0.074
+    },
+    {
+     "main": "Lawrence v. Texas",
+     "p": 0.038
+    },
+    {
+     "main": "Defense of Marriage Act",
+     "p": 0.033
+    },
+    {
+     "main": "United States v. Windsor",
+     "p": 0.03
+    },
+    {
+     "main": "Mattachine Society",
+     "p": 0.026
+    },
+    {
+     "main": "Daughters of Bilitis",
+     "p": 0.024
+    },
+    {
+     "main": "Bostock v. Clayton County",
+     "p": 0.021
+    },
+    {
+     "main": "Lavender Scare",
+     "p": 0.0019
+    },
+    {
+     "main": "AIDS crisis",
+     "p": 0.0016
+    },
+    {
+     "main": "ACT UP",
+     "p": 0.0014
+    },
+    {
+     "main": "Romer v. Evans",
+     "p": 0.0012
+    },
+    {
+     "main": "Matthew Shepard Act",
+     "p": 0.0011
+    },
+    {
+     "main": "Massachusetts same-sex marriage",
+     "p": 0.00094
+    },
+    {
+     "main": "Goodridge decision",
+     "p": 0.00081
+    },
+    {
+     "main": "Frank Kameny",
+     "p": 0.00071
+    },
+    {
+     "main": "Marsha P. Johnson",
+     "p": 0.00062
+    },
+    {
+     "main": "Sylvia Rivera",
+     "p": 0.00054
+    },
+    {
+     "main": "Bayard Rustin",
+     "p": 0.00047
+    },
+    {
+     "main": "Respect for Marriage Act",
+     "p": 0.00041
+    },
+    {
+     "main": "Compton's Cafeteria riot",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Seneca Falls",
+    "Brown v. Board",
+    "Plessy v. Ferguson"
+   ]
+  },
+  {
+   "id": "us-history:figure-or-milestone-of-latino-civil-rights",
+   "prompt": "Name a figure or milestone of Latino civil rights history.",
+   "topic": "Civil Rights",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "César Chávez",
+     "p": 0.16
+    },
+    {
+     "main": "Dolores Huerta",
+     "p": 0.13
+    },
+    {
+     "main": "United Farm Workers",
+     "p": 0.12
+    },
+    {
+     "main": "Delano grape strike",
+     "p": 0.1
+    },
+    {
+     "main": "Chicano movement",
+     "p": 0.086
+    },
+    {
+     "main": "Mendez v. Westminster",
+     "p": 0.074
+    },
+    {
+     "main": "Hernandez v. Texas",
+     "p": 0.038
+    },
+    {
+     "main": "LULAC",
+     "p": 0.033
+    },
+    {
+     "main": "Brown Berets",
+     "p": 0.03
+    },
+    {
+     "main": "Young Lords",
+     "p": 0.026
+    },
+    {
+     "main": "Sonia Sotomayor",
+     "p": 0.024
+    },
+    {
+     "main": "Bracero Program",
+     "p": 0.021
+    },
+    {
+     "main": "East L.A. walkouts",
+     "p": 0.0019
+    },
+    {
+     "main": "La Raza Unida Party",
+     "p": 0.0016
+    },
+    {
+     "main": "Reies López Tijerina",
+     "p": 0.0014
+    },
+    {
+     "main": "Corky Gonzales",
+     "p": 0.0012
+    },
+    {
+     "main": "Sylvia Mendez",
+     "p": 0.0011
+    },
+    {
+     "main": "Héctor P. García",
+     "p": 0.00094
+    },
+    {
+     "main": "American GI Forum",
+     "p": 0.00081
+    },
+    {
+     "main": "Plan de Delano",
+     "p": 0.00071
+    },
+    {
+     "main": "Sí se puede",
+     "p": 0.00062
+    },
+    {
+     "main": "Chicano Moratorium",
+     "p": 0.00054
+    },
+    {
+     "main": "Mexican Repatriation",
+     "p": 0.00047
+    },
+    {
+     "main": "Zoot Suit Riots",
+     "p": 0.00041
+    },
+    {
+     "main": "Ellen Ochoa",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Martin Luther King Jr.",
+    "Rosa Parks",
+    "Stonewall riots"
+   ]
+  },
+  {
+   "id": "us-history:figure-or-milestone-of-asian-american-history",
+   "prompt": "Name a figure or milestone of Asian American history.",
+   "topic": "Civil Rights",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Chinese Exclusion Act",
+     "p": 0.16
+    },
+    {
+     "main": "Japanese American internment",
+     "p": 0.13
+    },
+    {
+     "main": "Angel Island",
+     "p": 0.12
+    },
+    {
+     "main": "Korematsu v. United States",
+     "p": 0.1
+    },
+    {
+     "main": "442nd Regimental Combat Team",
+     "p": 0.086
+    },
+    {
+     "main": "Chinese railroad workers",
+     "p": 0.074
+    },
+    {
+     "main": "United States v. Wong Kim Ark",
+     "p": 0.038
+    },
+    {
+     "main": "Gentlemen's Agreement",
+     "p": 0.033
+    },
+    {
+     "main": "Fred Korematsu",
+     "p": 0.03
+    },
+    {
+     "main": "Vincent Chin",
+     "p": 0.026
+    },
+    {
+     "main": "Civil Liberties Act of 1988",
+     "p": 0.024
+    },
+    {
+     "main": "Daniel Inouye",
+     "p": 0.021
+    },
+    {
+     "main": "Yuri Kochiyama",
+     "p": 0.0019
+    },
+    {
+     "main": "Larry Itliong",
+     "p": 0.0016
+    },
+    {
+     "main": "Manzanar",
+     "p": 0.0014
+    },
+    {
+     "main": "Ozawa v. United States",
+     "p": 0.0012
+    },
+    {
+     "main": "Bhagat Singh Thind case",
+     "p": 0.0011
+    },
+    {
+     "main": "Chinese Massacre of 1871",
+     "p": 0.00094
+    },
+    {
+     "main": "Rock Springs Massacre",
+     "p": 0.00081
+    },
+    {
+     "main": "Yick Wo v. Hopkins",
+     "p": 0.00071
+    },
+    {
+     "main": "Grace Lee Boggs",
+     "p": 0.00062
+    },
+    {
+     "main": "Patsy Mink",
+     "p": 0.00054
+    },
+    {
+     "main": "Third World Liberation Front",
+     "p": 0.00047
+    },
+    {
+     "main": "Manilamen",
+     "p": 0.00041
+    },
+    {
+     "main": "Anna May Wong",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Ellis Island",
+    "Plessy v. Ferguson",
+    "Trail of Tears"
+   ]
+  },
+  {
+   "id": "us-history:state-admitted-to-the-union-after-1850",
+   "prompt": "Name a state admitted to the Union after 1850.",
+   "topic": "Westward Expansion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "California",
+     "p": 0.16
+    },
+    {
+     "main": "Alaska",
+     "p": 0.14
+    },
+    {
+     "main": "Hawaii",
+     "p": 0.12
+    },
+    {
+     "main": "Oregon",
+     "p": 0.1
+    },
+    {
+     "main": "Kansas",
+     "p": 0.086
+    },
+    {
+     "main": "Arizona",
+     "p": 0.074
+    },
+    {
+     "main": "Nevada",
+     "p": 0.038
+    },
+    {
+     "main": "Colorado",
+     "p": 0.034
+    },
+    {
+     "main": "Washington",
+     "p": 0.03
+    },
+    {
+     "main": "Utah",
+     "p": 0.027
+    },
+    {
+     "main": "New Mexico",
+     "p": 0.024
+    },
+    {
+     "main": "Oklahoma",
+     "p": 0.021
+    },
+    {
+     "main": "Minnesota",
+     "p": 0.0019
+    },
+    {
+     "main": "West Virginia",
+     "p": 0.0016
+    },
+    {
+     "main": "Nebraska",
+     "p": 0.0014
+    },
+    {
+     "main": "North Dakota",
+     "p": 0.0012
+    },
+    {
+     "main": "South Dakota",
+     "p": 0.0011
+    },
+    {
+     "main": "Montana",
+     "p": 0.00094
+    },
+    {
+     "main": "Idaho",
+     "p": 0.00082
+    },
+    {
+     "main": "Wyoming",
+     "p": 0.00071
+    }
+   ],
+   "decoys": [
+    "Texas",
+    "Virginia",
+    "Massachusetts"
+   ]
+  },
+  {
+   "id": "us-history:railroad-company-figure-or-event-from-us",
+   "prompt": "Name a railroad company, figure, or event from U.S. history.",
+   "topic": "Westward Expansion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Transcontinental Railroad",
+     "p": 0.16
+    },
+    {
+     "main": "Golden Spike",
+     "p": 0.13
+    },
+    {
+     "main": "Union Pacific",
+     "p": 0.12
+    },
+    {
+     "main": "Central Pacific",
+     "p": 0.1
+    },
+    {
+     "main": "Promontory Summit",
+     "p": 0.086
+    },
+    {
+     "main": "Cornelius Vanderbilt",
+     "p": 0.074
+    },
+    {
+     "main": "Leland Stanford",
+     "p": 0.038
+    },
+    {
+     "main": "Pullman Strike",
+     "p": 0.033
+    },
+    {
+     "main": "Chinese laborers",
+     "p": 0.03
+    },
+    {
+     "main": "Irish laborers",
+     "p": 0.026
+    },
+    {
+     "main": "Standard time zones",
+     "p": 0.024
+    },
+    {
+     "main": "Railroad land grants",
+     "p": 0.021
+    },
+    {
+     "main": "James J. Hill",
+     "p": 0.0019
+    },
+    {
+     "main": "Great Northern",
+     "p": 0.0016
+    },
+    {
+     "main": "Northern Pacific",
+     "p": 0.0014
+    },
+    {
+     "main": "Baltimore and Ohio",
+     "p": 0.0012
+    },
+    {
+     "main": "George Pullman",
+     "p": 0.0011
+    },
+    {
+     "main": "Big Four",
+     "p": 0.00094
+    },
+    {
+     "main": "Interstate Commerce Act",
+     "p": 0.00081
+    },
+    {
+     "main": "Amtrak",
+     "p": 0.00071
+    },
+    {
+     "main": "Great Railroad Strike of 1877",
+     "p": 0.00062
+    },
+    {
+     "main": "Jay Gould",
+     "p": 0.00054
+    },
+    {
+     "main": "Crédit Mobilier",
+     "p": 0.00047
+    },
+    {
+     "main": "Tom Thumb locomotive",
+     "p": 0.00041
+    },
+    {
+     "main": "Granger laws",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Underground Railroad",
+    "Erie Canal",
+    "Pony Express"
+   ]
+  },
+  {
+   "id": "us-history:famous-american-historic-site-where-a-key",
+   "prompt": "Name a famous American historic site where a key event happened.",
+   "topic": "Westward Expansion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Independence Hall",
+     "p": 0.16
+    },
+    {
+     "main": "Gettysburg",
+     "p": 0.13
+    },
+    {
+     "main": "Plymouth Rock",
+     "p": 0.12
+    },
+    {
+     "main": "The Alamo",
+     "p": 0.1
+    },
+    {
+     "main": "Pearl Harbor",
+     "p": 0.086
+    },
+    {
+     "main": "Liberty Bell",
+     "p": 0.074
+    },
+    {
+     "main": "Ford's Theatre",
+     "p": 0.038
+    },
+    {
+     "main": "Lexington and Concord",
+     "p": 0.033
+    },
+    {
+     "main": "Fort Sumter",
+     "p": 0.03
+    },
+    {
+     "main": "Appomattox Court House",
+     "p": 0.026
+    },
+    {
+     "main": "Jamestown",
+     "p": 0.024
+    },
+    {
+     "main": "Ellis Island",
+     "p": 0.021
+    },
+    {
+     "main": "Old North Church",
+     "p": 0.0019
+    },
+    {
+     "main": "Faneuil Hall",
+     "p": 0.0016
+    },
+    {
+     "main": "Harpers Ferry",
+     "p": 0.0014
+    },
+    {
+     "main": "Kitty Hawk",
+     "p": 0.0012
+    },
+    {
+     "main": "Little Bighorn Battlefield",
+     "p": 0.0011
+    },
+    {
+     "main": "Edmund Pettus Bridge",
+     "p": 0.00094
+    },
+    {
+     "main": "Lorraine Motel",
+     "p": 0.00081
+    },
+    {
+     "main": "Seneca Falls",
+     "p": 0.00071
+    },
+    {
+     "main": "Yorktown",
+     "p": 0.00062
+    },
+    {
+     "main": "Fort McHenry",
+     "p": 0.00054
+    },
+    {
+     "main": "Monticello",
+     "p": 0.00047
+    },
+    {
+     "main": "Mount Vernon",
+     "p": 0.00041
+    },
+    {
+     "main": "Stonewall Inn",
+     "p": 0.00035
+    },
+    {
+     "main": "Dealey Plaza",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Eiffel Tower",
+    "Big Ben",
+    "Colosseum"
+   ]
+  },
+  {
+   "id": "us-history:famous-american-newspaper-magazine-or-pamphlet-from",
+   "prompt": "Name a famous American newspaper, magazine, or pamphlet from history.",
+   "topic": "Primary Sources",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Common Sense",
+     "p": 0.16
+    },
+    {
+     "main": "The Liberator",
+     "p": 0.13
+    },
+    {
+     "main": "The North Star",
+     "p": 0.12
+    },
+    {
+     "main": "New York Times",
+     "p": 0.1
+    },
+    {
+     "main": "Poor Richard's Almanack",
+     "p": 0.086
+    },
+    {
+     "main": "Pennsylvania Gazette",
+     "p": 0.074
+    },
+    {
+     "main": "New York World",
+     "p": 0.038
+    },
+    {
+     "main": "New York Journal",
+     "p": 0.033
+    },
+    {
+     "main": "Chicago Defender",
+     "p": 0.03
+    },
+    {
+     "main": "The Crisis",
+     "p": 0.026
+    },
+    {
+     "main": "McClure's",
+     "p": 0.024
+    },
+    {
+     "main": "Washington Post",
+     "p": 0.021
+    },
+    {
+     "main": "Life magazine",
+     "p": 0.0019
+    },
+    {
+     "main": "Saturday Evening Post",
+     "p": 0.0016
+    },
+    {
+     "main": "Time magazine",
+     "p": 0.0014
+    },
+    {
+     "main": "Harper's Weekly",
+     "p": 0.0012
+    },
+    {
+     "main": "Freedom's Journal",
+     "p": 0.0011
+    },
+    {
+     "main": "Frank Leslie's Illustrated",
+     "p": 0.00094
+    },
+    {
+     "main": "The Federalist Papers",
+     "p": 0.00081
+    },
+    {
+     "main": "The National Era",
+     "p": 0.00071
+    },
+    {
+     "main": "The Masses",
+     "p": 0.00062
+    },
+    {
+     "main": "Ladies' Home Journal",
+     "p": 0.00054
+    },
+    {
+     "main": "Look magazine",
+     "p": 0.00047
+    },
+    {
+     "main": "Rolling Stone",
+     "p": 0.00041
+    },
+    {
+     "main": "Ramparts",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "The Times of London",
+    "Le Monde",
+    "Der Spiegel"
+   ]
+  },
+  {
+   "id": "us-history:figure-or-argument-from-the-debate-over",
+   "prompt": "Name a figure or argument from the debate over ratifying the Constitution.",
+   "topic": "Founding Era",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Federalists",
+     "p": 0.16
+    },
+    {
+     "main": "Anti-Federalists",
+     "p": 0.13
+    },
+    {
+     "main": "The Federalist Papers",
+     "p": 0.12
+    },
+    {
+     "main": "Bill of Rights",
+     "p": 0.1
+    },
+    {
+     "main": "Alexander Hamilton",
+     "p": 0.086
+    },
+    {
+     "main": "James Madison",
+     "p": 0.074
+    },
+    {
+     "main": "John Jay",
+     "p": 0.038
+    },
+    {
+     "main": "Patrick Henry",
+     "p": 0.033
+    },
+    {
+     "main": "George Mason",
+     "p": 0.03
+    },
+    {
+     "main": "Federalist No. 10",
+     "p": 0.026
+    },
+    {
+     "main": "Federalist No. 51",
+     "p": 0.024
+    },
+    {
+     "main": "Fear of a strong central government",
+     "p": 0.021
+    },
+    {
+     "main": "Brutus essays",
+     "p": 0.0019
+    },
+    {
+     "main": "Publius",
+     "p": 0.0016
+    },
+    {
+     "main": "Mercy Otis Warren",
+     "p": 0.0014
+    },
+    {
+     "main": "Richard Henry Lee",
+     "p": 0.0012
+    },
+    {
+     "main": "Melancton Smith",
+     "p": 0.0011
+    },
+    {
+     "main": "Large republic protects liberty",
+     "p": 0.00094
+    },
+    {
+     "main": "Checks and balances",
+     "p": 0.00081
+    },
+    {
+     "main": "Need for a stronger union",
+     "p": 0.00071
+    },
+    {
+     "main": "Necessary and Proper Clause fears",
+     "p": 0.00062
+    },
+    {
+     "main": "Virginia ratifying convention",
+     "p": 0.00054
+    },
+    {
+     "main": "New York ratifying convention",
+     "p": 0.00047
+    },
+    {
+     "main": "Delaware ratifies first",
+     "p": 0.00041
+    },
+    {
+     "main": "Federal Farmer",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Declaration of Independence",
+    "Mayflower Compact",
+    "Magna Carta"
+   ]
+  },
+  {
+   "id": "us-history:civil-rights-organization-from-us-history",
+   "prompt": "Name a civil rights organization from U.S. history.",
+   "topic": "Civil Rights",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "NAACP",
+     "p": 0.16
+    },
+    {
+     "main": "SCLC",
+     "p": 0.13
+    },
+    {
+     "main": "SNCC",
+     "p": 0.12
+    },
+    {
+     "main": "CORE",
+     "p": 0.1
+    },
+    {
+     "main": "Black Panther Party",
+     "p": 0.086
+    },
+    {
+     "main": "National Urban League",
+     "p": 0.074
+    },
+    {
+     "main": "Nation of Islam",
+     "p": 0.038
+    },
+    {
+     "main": "Niagara Movement",
+     "p": 0.033
+    },
+    {
+     "main": "American Indian Movement",
+     "p": 0.03
+    },
+    {
+     "main": "National Organization for Women",
+     "p": 0.027
+    },
+    {
+     "main": "United Farm Workers",
+     "p": 0.024
+    },
+    {
+     "main": "ACLU",
+     "p": 0.021
+    },
+    {
+     "main": "LULAC",
+     "p": 0.0019
+    },
+    {
+     "main": "Southern Poverty Law Center",
+     "p": 0.0016
+    },
+    {
+     "main": "Brotherhood of Sleeping Car Porters",
+     "p": 0.0014
+    },
+    {
+     "main": "Universal Negro Improvement Association",
+     "p": 0.0012
+    },
+    {
+     "main": "Montgomery Improvement Association",
+     "p": 0.0011
+    },
+    {
+     "main": "Mississippi Freedom Democratic Party",
+     "p": 0.00094
+    },
+    {
+     "main": "Fellowship of Reconciliation",
+     "p": 0.00082
+    },
+    {
+     "main": "National Council of Negro Women",
+     "p": 0.00071
+    },
+    {
+     "main": "Highlander Folk School",
+     "p": 0.00062
+    },
+    {
+     "main": "Deacons for Defense",
+     "p": 0.00054
+    },
+    {
+     "main": "Young Lords",
+     "p": 0.00047
+    },
+    {
+     "main": "Brown Berets",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ku Klux Klan",
+    "John Birch Society",
+    "NRA"
+   ]
+  },
+  {
+   "id": "us-history:jim-crow-law-practice-or-term",
+   "prompt": "Name a Jim Crow law, practice, or term.",
+   "topic": "Civil Rights",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Segregation",
+     "p": 0.16
+    },
+    {
+     "main": "Poll tax",
+     "p": 0.13
+    },
+    {
+     "main": "Literacy test",
+     "p": 0.12
+    },
+    {
+     "main": "Separate but equal",
+     "p": 0.1
+    },
+    {
+     "main": "Plessy v. Ferguson",
+     "p": 0.086
+    },
+    {
+     "main": "Grandfather clause",
+     "p": 0.074
+    },
+    {
+     "main": "White primary",
+     "p": 0.038
+    },
+    {
+     "main": "Lynching",
+     "p": 0.033
+    },
+    {
+     "main": "Ku Klux Klan",
+     "p": 0.03
+    },
+    {
+     "main": "Black Codes",
+     "p": 0.026
+    },
+    {
+     "main": "Sharecropping",
+     "p": 0.024
+    },
+    {
+     "main": "Whites Only signs",
+     "p": 0.021
+    },
+    {
+     "main": "Convict leasing",
+     "p": 0.0019
+    },
+    {
+     "main": "Sundown towns",
+     "p": 0.0016
+    },
+    {
+     "main": "Redlining",
+     "p": 0.0014
+    },
+    {
+     "main": "Green Book",
+     "p": 0.0012
+    },
+    {
+     "main": "Miscegenation laws",
+     "p": 0.0011
+    },
+    {
+     "main": "Disenfranchisement",
+     "p": 0.00094
+    },
+    {
+     "main": "Understanding clause",
+     "p": 0.00081
+    },
+    {
+     "main": "Segregated buses",
+     "p": 0.00071
+    },
+    {
+     "main": "Segregated water fountains",
+     "p": 0.00062
+    },
+    {
+     "main": "Mississippi Plan",
+     "p": 0.00054
+    },
+    {
+     "main": "Williams v. Mississippi",
+     "p": 0.00047
+    },
+    {
+     "main": "Peonage",
+     "p": 0.00041
+    },
+    {
+     "main": "Restrictive covenants",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Affirmative action",
+    "Voting Rights Act",
+    "Brown v. Board"
+   ]
+  },
+  {
+   "id": "us-history:cause-destination-or-effect-of-the-great",
+   "prompt": "Name a cause, destination, or effect of the Great Migration.",
+   "topic": "Civil Rights",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Chicago",
+     "p": 0.16
+    },
+    {
+     "main": "Detroit",
+     "p": 0.13
+    },
+    {
+     "main": "Harlem",
+     "p": 0.12
+    },
+    {
+     "main": "Jim Crow",
+     "p": 0.1
+    },
+    {
+     "main": "Factory jobs",
+     "p": 0.086
+    },
+    {
+     "main": "New York City",
+     "p": 0.074
+    },
+    {
+     "main": "Philadelphia",
+     "p": 0.038
+    },
+    {
+     "main": "Cleveland",
+     "p": 0.033
+    },
+    {
+     "main": "Lynching",
+     "p": 0.03
+    },
+    {
+     "main": "Boll weevil",
+     "p": 0.026
+    },
+    {
+     "main": "Chicago Defender",
+     "p": 0.024
+    },
+    {
+     "main": "Sharecropping poverty",
+     "p": 0.021
+    },
+    {
+     "main": "Pittsburgh",
+     "p": 0.0019
+    },
+    {
+     "main": "Los Angeles",
+     "p": 0.0016
+    },
+    {
+     "main": "Oakland",
+     "p": 0.0014
+    },
+    {
+     "main": "St. Louis",
+     "p": 0.0012
+    },
+    {
+     "main": "Milwaukee",
+     "p": 0.0011
+    },
+    {
+     "main": "Red Summer of 1919",
+     "p": 0.00094
+    },
+    {
+     "main": "Harlem Renaissance",
+     "p": 0.00081
+    },
+    {
+     "main": "WWI labor shortage",
+     "p": 0.00071
+    },
+    {
+     "main": "Chicago race riot of 1919",
+     "p": 0.00062
+    },
+    {
+     "main": "Jacob Lawrence's Migration Series",
+     "p": 0.00054
+    },
+    {
+     "main": "Second Great Migration",
+     "p": 0.00047
+    },
+    {
+     "main": "Urban ghettos",
+     "p": 0.00041
+    },
+    {
+     "main": "Bronzeville",
+     "p": 0.00035
+    },
+    {
+     "main": "Isabel Wilkerson",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Dust Bowl migration",
+    "Trail of Tears",
+    "Gold Rush"
+   ]
+  },
+  {
+   "id": "us-history:famous-protest-or-march-in-american-history",
+   "prompt": "Name a famous protest or march in American history.",
+   "topic": "Civil Rights",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "March on Washington",
+     "p": 0.16
+    },
+    {
+     "main": "Selma to Montgomery marches",
+     "p": 0.13
+    },
+    {
+     "main": "Boston Tea Party",
+     "p": 0.12
+    },
+    {
+     "main": "Stonewall riots",
+     "p": 0.1
+    },
+    {
+     "main": "Montgomery bus boycott",
+     "p": 0.086
+    },
+    {
+     "main": "Women's March",
+     "p": 0.074
+    },
+    {
+     "main": "Bonus Army",
+     "p": 0.038
+    },
+    {
+     "main": "Kent State",
+     "p": 0.033
+    },
+    {
+     "main": "Coxey's Army",
+     "p": 0.03
+    },
+    {
+     "main": "Million Man March",
+     "p": 0.027
+    },
+    {
+     "main": "Occupy Wall Street",
+     "p": 0.024
+    },
+    {
+     "main": "Woman Suffrage Procession of 1913",
+     "p": 0.021
+    },
+    {
+     "main": "Greensboro sit-ins",
+     "p": 0.0019
+    },
+    {
+     "main": "Freedom Rides",
+     "p": 0.0016
+    },
+    {
+     "main": "Poor People's Campaign",
+     "p": 0.0014
+    },
+    {
+     "main": "Seattle WTO protests",
+     "p": 0.0012
+    },
+    {
+     "main": "George Floyd protests",
+     "p": 0.0011
+    },
+    {
+     "main": "Standing Rock protests",
+     "p": 0.00094
+    },
+    {
+     "main": "Delano grape strike",
+     "p": 0.00082
+    },
+    {
+     "main": "Silent Parade of 1917",
+     "p": 0.00071
+    },
+    {
+     "main": "Moratorium to End the War in Vietnam",
+     "p": 0.00062
+    },
+    {
+     "main": "Alcatraz occupation",
+     "p": 0.00054
+    },
+    {
+     "main": "Wounded Knee occupation",
+     "p": 0.00047
+    },
+    {
+     "main": "Columbia University protests of 1968",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Storming of the Bastille",
+    "Tiananmen Square",
+    "Salt March"
+   ]
+  },
+  {
+   "id": "us-history:political-assassination-in-us-history-that-was",
+   "prompt": "Name a political assassination in U.S. history that was not of a president.",
+   "topic": "Civil Rights",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Martin Luther King Jr.",
+     "p": 0.16
+    },
+    {
+     "main": "Robert F. Kennedy",
+     "p": 0.13
+    },
+    {
+     "main": "Malcolm X",
+     "p": 0.12
+    },
+    {
+     "main": "Medgar Evers",
+     "p": 0.1
+    },
+    {
+     "main": "Huey Long",
+     "p": 0.086
+    },
+    {
+     "main": "Harvey Milk",
+     "p": 0.074
+    },
+    {
+     "main": "Alexander Hamilton",
+     "p": 0.038
+    },
+    {
+     "main": "Fred Hampton",
+     "p": 0.033
+    },
+    {
+     "main": "Anton Cermak",
+     "p": 0.03
+    },
+    {
+     "main": "George Moscone",
+     "p": 0.027
+    },
+    {
+     "main": "Joseph Smith",
+     "p": 0.024
+    },
+    {
+     "main": "Elijah Lovejoy",
+     "p": 0.021
+    },
+    {
+     "main": "Allard Lowenstein",
+     "p": 0.0019
+    },
+    {
+     "main": "Leo Ryan",
+     "p": 0.0016
+    },
+    {
+     "main": "William Goebel",
+     "p": 0.0014
+    },
+    {
+     "main": "Carter Harrison",
+     "p": 0.0012
+    },
+    {
+     "main": "Frank Steunenberg",
+     "p": 0.0011
+    },
+    {
+     "main": "Emmett Till",
+     "p": 0.00094
+    },
+    {
+     "main": "Viola Liuzzo",
+     "p": 0.00082
+    },
+    {
+     "main": "James Chaney",
+     "p": 0.00071
+    },
+    {
+     "main": "Andrew Goodman",
+     "p": 0.00062
+    },
+    {
+     "main": "Michael Schwerner",
+     "p": 0.00054
+    },
+    {
+     "main": "Charlie Kirk",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Abraham Lincoln",
+    "John F. Kennedy",
+    "William McKinley"
+   ]
+  },
+  {
+   "id": "us-history:religious-movement-or-group-founded-in-the",
+   "prompt": "Name a religious movement or group founded in the United States.",
+   "topic": "Social History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Mormons",
+     "aliases": [
+      "Latter-day Saints"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Seventh-day Adventists",
+     "p": 0.13
+    },
+    {
+     "main": "Jehovah's Witnesses",
+     "p": 0.12
+    },
+    {
+     "main": "Christian Science",
+     "p": 0.1
+    },
+    {
+     "main": "Nation of Islam",
+     "p": 0.086
+    },
+    {
+     "main": "Pentecostalism",
+     "p": 0.074
+    },
+    {
+     "main": "Shakers",
+     "p": 0.038
+    },
+    {
+     "main": "Millerites",
+     "p": 0.033
+    },
+    {
+     "main": "Oneida Community",
+     "p": 0.03
+    },
+    {
+     "main": "Unitarian Universalism",
+     "p": 0.026
+    },
+    {
+     "main": "Church of Christ",
+     "p": 0.024
+    },
+    {
+     "main": "Disciples of Christ",
+     "p": 0.021
+    },
+    {
+     "main": "African Methodist Episcopal Church",
+     "p": 0.0019
+    },
+    {
+     "main": "Scientology",
+     "p": 0.0016
+    },
+    {
+     "main": "Azusa Street Revival",
+     "p": 0.0014
+    },
+    {
+     "main": "Moorish Science Temple",
+     "p": 0.0012
+    },
+    {
+     "main": "Unity Church",
+     "p": 0.0011
+    },
+    {
+     "main": "Christadelphians",
+     "p": 0.00094
+    },
+    {
+     "main": "Amana Colonies",
+     "p": 0.00081
+    },
+    {
+     "main": "Harmony Society",
+     "p": 0.00071
+    },
+    {
+     "main": "Father Divine",
+     "p": 0.00062
+    },
+    {
+     "main": "Peace Mission",
+     "p": 0.00054
+    },
+    {
+     "main": "Holiness movement",
+     "p": 0.00047
+    },
+    {
+     "main": "Foursquare Church",
+     "p": 0.00041
+    },
+    {
+     "main": "Southern Baptist Convention",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Catholic Church",
+    "Church of England",
+    "Lutheran Church"
+   ]
+  },
+  {
+   "id": "us-history:american-inventor-or-scientist-from-history",
+   "prompt": "Name an American inventor or scientist from history.",
+   "topic": "Social History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Thomas Edison",
+     "p": 0.16
+    },
+    {
+     "main": "Benjamin Franklin",
+     "p": 0.13
+    },
+    {
+     "main": "Alexander Graham Bell",
+     "p": 0.12
+    },
+    {
+     "main": "Wright brothers",
+     "p": 0.1
+    },
+    {
+     "main": "George Washington Carver",
+     "p": 0.086
+    },
+    {
+     "main": "Nikola Tesla",
+     "p": 0.074
+    },
+    {
+     "main": "Eli Whitney",
+     "p": 0.038
+    },
+    {
+     "main": "Samuel Morse",
+     "p": 0.033
+    },
+    {
+     "main": "Henry Ford",
+     "p": 0.03
+    },
+    {
+     "main": "Jonas Salk",
+     "p": 0.026
+    },
+    {
+     "main": "Albert Einstein",
+     "p": 0.024
+    },
+    {
+     "main": "J. Robert Oppenheimer",
+     "p": 0.021
+    },
+    {
+     "main": "Cyrus McCormick",
+     "p": 0.0019
+    },
+    {
+     "main": "Elias Howe",
+     "p": 0.0016
+    },
+    {
+     "main": "Charles Goodyear",
+     "p": 0.0014
+    },
+    {
+     "main": "George Westinghouse",
+     "p": 0.0012
+    },
+    {
+     "main": "Lewis Latimer",
+     "p": 0.0011
+    },
+    {
+     "main": "Garrett Morgan",
+     "p": 0.00094
+    },
+    {
+     "main": "Madam C.J. Walker",
+     "p": 0.00081
+    },
+    {
+     "main": "George Eastman",
+     "p": 0.00071
+    },
+    {
+     "main": "Robert Fulton",
+     "p": 0.00062
+    },
+    {
+     "main": "Isaac Singer",
+     "p": 0.00054
+    },
+    {
+     "main": "Grace Hopper",
+     "p": 0.00047
+    },
+    {
+     "main": "Edwin Hubble",
+     "p": 0.00041
+    },
+    {
+     "main": "Barbara McClintock",
+     "p": 0.00035
+    },
+    {
+     "main": "Philo Farnsworth",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Isaac Newton",
+    "Galileo",
+    "Marie Curie"
+   ]
+  },
+  {
+   "id": "us-history:weapon-or-technology-that-changed-american-warfare",
+   "prompt": "Name a weapon or technology that changed American warfare.",
+   "topic": "Social History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Atomic bomb",
+     "p": 0.16
+    },
+    {
+     "main": "Ironclads",
+     "p": 0.13
+    },
+    {
+     "main": "Machine gun",
+     "p": 0.12
+    },
+    {
+     "main": "Tanks",
+     "p": 0.1
+    },
+    {
+     "main": "Submarines",
+     "p": 0.086
+    },
+    {
+     "main": "Aircraft carriers",
+     "p": 0.074
+    },
+    {
+     "main": "Minié ball",
+     "p": 0.038
+    },
+    {
+     "main": "Gatling gun",
+     "p": 0.033
+    },
+    {
+     "main": "Radar",
+     "p": 0.03
+    },
+    {
+     "main": "Jet fighters",
+     "p": 0.026
+    },
+    {
+     "main": "ICBMs",
+     "p": 0.024
+    },
+    {
+     "main": "Drones",
+     "p": 0.021
+    },
+    {
+     "main": "Repeating rifles",
+     "p": 0.0019
+    },
+    {
+     "main": "Telegraph in war",
+     "p": 0.0016
+    },
+    {
+     "main": "Railroads in war",
+     "p": 0.0014
+    },
+    {
+     "main": "Hot-air balloons",
+     "p": 0.0012
+    },
+    {
+     "main": "Poison gas",
+     "p": 0.0011
+    },
+    {
+     "main": "Napalm",
+     "p": 0.00094
+    },
+    {
+     "main": "Agent Orange",
+     "p": 0.00081
+    },
+    {
+     "main": "Helicopters",
+     "p": 0.00071
+    },
+    {
+     "main": "Stealth bombers",
+     "p": 0.00062
+    },
+    {
+     "main": "GPS",
+     "p": 0.00054
+    },
+    {
+     "main": "Precision-guided missiles",
+     "p": 0.00047
+    },
+    {
+     "main": "Kentucky rifle",
+     "p": 0.00041
+    },
+    {
+     "main": "Revolver",
+     "p": 0.00035
+    },
+    {
+     "main": "B-29 Superfortress",
+     "p": 0.00031
+    },
+    {
+     "main": "Hunley submarine",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Longbow",
+    "Catapult",
+    "Trebuchet"
+   ]
+  },
+  {
+   "id": "us-history:treaty-the-united-states-signed",
+   "prompt": "Name a treaty the United States signed.",
+   "topic": "Foreign Policy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Treaty of Paris of 1783",
+     "p": 0.16
+    },
+    {
+     "main": "Treaty of Ghent",
+     "p": 0.13
+    },
+    {
+     "main": "Treaty of Guadalupe Hidalgo",
+     "p": 0.12
+    },
+    {
+     "main": "Treaty of Versailles",
+     "p": 0.1
+    },
+    {
+     "main": "NATO treaty",
+     "p": 0.086
+    },
+    {
+     "main": "Louisiana Purchase treaty",
+     "p": 0.074
+    },
+    {
+     "main": "Jay's Treaty",
+     "p": 0.038
+    },
+    {
+     "main": "Pinckney's Treaty",
+     "p": 0.033
+    },
+    {
+     "main": "Adams-Onís Treaty",
+     "p": 0.03
+    },
+    {
+     "main": "Treaty of Fort Laramie",
+     "p": 0.026
+    },
+    {
+     "main": "Kellogg-Briand Pact",
+     "p": 0.024
+    },
+    {
+     "main": "Treaty of Paris of 1898",
+     "p": 0.021
+    },
+    {
+     "main": "Treaty of Greenville",
+     "p": 0.0019
+    },
+    {
+     "main": "Rush-Bagot Agreement",
+     "p": 0.0016
+    },
+    {
+     "main": "Webster-Ashburton Treaty",
+     "p": 0.0014
+    },
+    {
+     "main": "Oregon Treaty",
+     "p": 0.0012
+    },
+    {
+     "main": "Gadsden Purchase",
+     "p": 0.0011
+    },
+    {
+     "main": "Washington Naval Treaty",
+     "p": 0.00094
+    },
+    {
+     "main": "SALT I",
+     "p": 0.00081
+    },
+    {
+     "main": "INF Treaty",
+     "p": 0.00071
+    },
+    {
+     "main": "Nuclear Test Ban Treaty",
+     "p": 0.00062
+    },
+    {
+     "main": "Panama Canal Treaties",
+     "p": 0.00054
+    },
+    {
+     "main": "Camp David Accords",
+     "p": 0.00047
+    },
+    {
+     "main": "NAFTA",
+     "p": 0.00041
+    },
+    {
+     "main": "Paris Climate Agreement",
+     "p": 0.00035
+    },
+    {
+     "main": "New START",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Treaty of Westphalia",
+    "Treaty of Tordesillas",
+    "Peace of Augsburg"
+   ]
+  },
+  {
+   "id": "us-history:us-holiday-and-the-history-behind-it",
+   "prompt": "Name a U.S. holiday and the history behind it.",
+   "topic": "Political Culture",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Independence Day",
+     "p": 0.16
+    },
+    {
+     "main": "Thanksgiving",
+     "p": 0.13
+    },
+    {
+     "main": "Memorial Day",
+     "p": 0.12
+    },
+    {
+     "main": "Labor Day",
+     "p": 0.1
+    },
+    {
+     "main": "Martin Luther King Jr. Day",
+     "p": 0.086
+    },
+    {
+     "main": "Juneteenth",
+     "p": 0.074
+    },
+    {
+     "main": "Veterans Day",
+     "p": 0.038
+    },
+    {
+     "main": "Columbus Day",
+     "p": 0.033
+    },
+    {
+     "main": "Presidents' Day",
+     "p": 0.03
+    },
+    {
+     "main": "Flag Day",
+     "p": 0.026
+    },
+    {
+     "main": "Indigenous Peoples' Day",
+     "p": 0.024
+    },
+    {
+     "main": "Washington's Birthday",
+     "p": 0.021
+    },
+    {
+     "main": "Armistice Day",
+     "p": 0.0019
+    },
+    {
+     "main": "Decoration Day",
+     "p": 0.0016
+    },
+    {
+     "main": "Patriots' Day",
+     "p": 0.0014
+    },
+    {
+     "main": "Constitution Day",
+     "p": 0.0012
+    },
+    {
+     "main": "Pearl Harbor Remembrance Day",
+     "p": 0.0011
+    },
+    {
+     "main": "Women's Equality Day",
+     "p": 0.00094
+    },
+    {
+     "main": "Inauguration Day",
+     "p": 0.00081
+    },
+    {
+     "main": "Election Day",
+     "p": 0.00071
+    },
+    {
+     "main": "Emancipation Day",
+     "p": 0.00062
+    },
+    {
+     "main": "Bill of Rights Day",
+     "p": 0.00054
+    },
+    {
+     "main": "Lincoln's Birthday",
+     "p": 0.00047
+    },
+    {
+     "main": "Loyalty Day",
+     "p": 0.00041
+    },
+    {
+     "main": "Arbor Day",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Bastille Day",
+    "Guy Fawkes Night",
+    "Boxing Day"
+   ]
+  },
+  {
+   "id": "us-history:american-patriotic-symbol-song-or-motto",
+   "prompt": "Name an American patriotic symbol, song, or motto.",
+   "topic": "Political Culture",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Star-Spangled Banner",
+     "p": 0.16
+    },
+    {
+     "main": "Bald eagle",
+     "p": 0.13
+    },
+    {
+     "main": "Liberty Bell",
+     "p": 0.12
+    },
+    {
+     "main": "Statue of Liberty",
+     "p": 0.1
+    },
+    {
+     "main": "Uncle Sam",
+     "p": 0.086
+    },
+    {
+     "main": "Pledge of Allegiance",
+     "p": 0.074
+    },
+    {
+     "main": "America the Beautiful",
+     "p": 0.038
+    },
+    {
+     "main": "My Country, 'Tis of Thee",
+     "p": 0.033
+    },
+    {
+     "main": "God Bless America",
+     "p": 0.03
+    },
+    {
+     "main": "E Pluribus Unum",
+     "p": 0.027
+    },
+    {
+     "main": "In God We Trust",
+     "p": 0.024
+    },
+    {
+     "main": "Great Seal",
+     "p": 0.021
+    },
+    {
+     "main": "Yankee Doodle",
+     "p": 0.0019
+    },
+    {
+     "main": "Battle Hymn of the Republic",
+     "p": 0.0016
+    },
+    {
+     "main": "Stars and Stripes Forever",
+     "p": 0.0014
+    },
+    {
+     "main": "Columbia",
+     "p": 0.0012
+    },
+    {
+     "main": "Lady Liberty",
+     "p": 0.0011
+    },
+    {
+     "main": "Old Glory",
+     "p": 0.00094
+    },
+    {
+     "main": "Betsy Ross flag",
+     "p": 0.00082
+    },
+    {
+     "main": "Hail to the Chief",
+     "p": 0.00071
+    },
+    {
+     "main": "Annuit Coeptis",
+     "p": 0.00062
+    },
+    {
+     "main": "Novus Ordo Seclorum",
+     "p": 0.00054
+    },
+    {
+     "main": "Rose as national flower",
+     "p": 0.00047
+    },
+    {
+     "main": "American flag",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Union Jack",
+    "Maple leaf",
+    "God Save the King"
+   ]
+  },
+  {
+   "id": "us-history:aviation-milestone-or-figure-in-american-history",
+   "prompt": "Name an aviation milestone or figure in American history.",
+   "topic": "Technology",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Wright brothers",
+     "p": 0.16
+    },
+    {
+     "main": "Kitty Hawk",
+     "p": 0.13
+    },
+    {
+     "main": "Charles Lindbergh",
+     "p": 0.12
+    },
+    {
+     "main": "Amelia Earhart",
+     "p": 0.1
+    },
+    {
+     "main": "Spirit of St. Louis",
+     "p": 0.086
+    },
+    {
+     "main": "Tuskegee Airmen",
+     "p": 0.074
+    },
+    {
+     "main": "Chuck Yeager",
+     "p": 0.038
+    },
+    {
+     "main": "Bessie Coleman",
+     "p": 0.033
+    },
+    {
+     "main": "Doolittle Raid",
+     "p": 0.03
+    },
+    {
+     "main": "Enola Gay",
+     "p": 0.026
+    },
+    {
+     "main": "Berlin Airlift",
+     "p": 0.024
+    },
+    {
+     "main": "Boeing 747",
+     "p": 0.021
+    },
+    {
+     "main": "Glenn Curtiss",
+     "p": 0.0019
+    },
+    {
+     "main": "Howard Hughes",
+     "p": 0.0016
+    },
+    {
+     "main": "Spruce Goose",
+     "p": 0.0014
+    },
+    {
+     "main": "Breaking the sound barrier",
+     "p": 0.0012
+    },
+    {
+     "main": "Bell X-1",
+     "p": 0.0011
+    },
+    {
+     "main": "Jacqueline Cochran",
+     "p": 0.00094
+    },
+    {
+     "main": "Pan Am Clipper",
+     "p": 0.00081
+    },
+    {
+     "main": "Hindenburg",
+     "p": 0.00071
+    },
+    {
+     "main": "Lafayette Escadrille",
+     "p": 0.00062
+    },
+    {
+     "main": "Eddie Rickenbacker",
+     "p": 0.00054
+    },
+    {
+     "main": "Concorde",
+     "p": 0.00047
+    },
+    {
+     "main": "Jet age",
+     "p": 0.00041
+    },
+    {
+     "main": "Wiley Post",
+     "p": 0.00035
+    },
+    {
+     "main": "Billy Mitchell",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Montgolfier brothers",
+    "Red Baron",
+    "Louis Blériot"
+   ]
+  },
+  {
+   "id": "us-history:figure-or-term-from-prohibition",
+   "prompt": "Name a figure or term from Prohibition.",
+   "topic": "1920s",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Eighteenth Amendment",
+     "p": 0.16
+    },
+    {
+     "main": "Speakeasy",
+     "p": 0.13
+    },
+    {
+     "main": "Bootlegger",
+     "p": 0.12
+    },
+    {
+     "main": "Al Capone",
+     "p": 0.1
+    },
+    {
+     "main": "Twenty-first Amendment",
+     "p": 0.086
+    },
+    {
+     "main": "Volstead Act",
+     "p": 0.074
+    },
+    {
+     "main": "Eliot Ness",
+     "p": 0.038
+    },
+    {
+     "main": "Untouchables",
+     "p": 0.033
+    },
+    {
+     "main": "Rum-runners",
+     "p": 0.03
+    },
+    {
+     "main": "Bathtub gin",
+     "p": 0.026
+    },
+    {
+     "main": "Temperance movement",
+     "p": 0.024
+    },
+    {
+     "main": "Moonshine",
+     "p": 0.021
+    },
+    {
+     "main": "Anti-Saloon League",
+     "p": 0.0019
+    },
+    {
+     "main": "Woman's Christian Temperance Union",
+     "p": 0.0016
+    },
+    {
+     "main": "Carrie Nation",
+     "p": 0.0014
+    },
+    {
+     "main": "St. Valentine's Day Massacre",
+     "p": 0.0012
+    },
+    {
+     "main": "Organized crime",
+     "p": 0.0011
+    },
+    {
+     "main": "Wickersham Commission",
+     "p": 0.00094
+    },
+    {
+     "main": "Noble experiment",
+     "p": 0.00081
+    },
+    {
+     "main": "Dry",
+     "p": 0.00071
+    },
+    {
+     "main": "Wet",
+     "p": 0.00062
+    },
+    {
+     "main": "Blind pig",
+     "p": 0.00054
+    },
+    {
+     "main": "Lucky Luciano",
+     "p": 0.00047
+    },
+    {
+     "main": "Bugs Moran",
+     "p": 0.00041
+    },
+    {
+     "main": "Cotton Club",
+     "p": 0.00035
+    },
+    {
+     "main": "Repeal",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Tobacco ban",
+    "Gold standard",
+    "Sugar Act"
+   ]
+  },
+  {
+   "id": "us-history:cold-war-alliance-agency-or-organization",
+   "prompt": "Name a Cold War alliance, agency, or organization.",
+   "topic": "Cold War",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "NATO",
+     "p": 0.16
+    },
+    {
+     "main": "Warsaw Pact",
+     "p": 0.13
+    },
+    {
+     "main": "United Nations",
+     "p": 0.12
+    },
+    {
+     "main": "CIA",
+     "p": 0.1
+    },
+    {
+     "main": "NASA",
+     "p": 0.086
+    },
+    {
+     "main": "KGB",
+     "p": 0.074
+    },
+    {
+     "main": "SEATO",
+     "p": 0.038
+    },
+    {
+     "main": "CENTO",
+     "p": 0.033
+    },
+    {
+     "main": "ANZUS",
+     "p": 0.03
+    },
+    {
+     "main": "Organization of American States",
+     "p": 0.026
+    },
+    {
+     "main": "National Security Council",
+     "p": 0.024
+    },
+    {
+     "main": "Department of Defense",
+     "p": 0.021
+    },
+    {
+     "main": "NSA",
+     "p": 0.0019
+    },
+    {
+     "main": "COINTELPRO",
+     "p": 0.0016
+    },
+    {
+     "main": "Comecon",
+     "p": 0.0014
+    },
+    {
+     "main": "Non-Aligned Movement",
+     "p": 0.0012
+    },
+    {
+     "main": "Radio Free Europe",
+     "p": 0.0011
+    },
+    {
+     "main": "Voice of America",
+     "p": 0.00094
+    },
+    {
+     "main": "USIA",
+     "p": 0.00081
+    },
+    {
+     "main": "Peace Corps",
+     "p": 0.00071
+    },
+    {
+     "main": "Atomic Energy Commission",
+     "p": 0.00062
+    },
+    {
+     "main": "Strategic Air Command",
+     "p": 0.00054
+    },
+    {
+     "main": "NORAD",
+     "p": 0.00047
+    },
+    {
+     "main": "DARPA",
+     "p": 0.00041
+    },
+    {
+     "main": "Stasi",
+     "p": 0.00035
+    },
+    {
+     "main": "Economic Cooperation Administration",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "League of Nations",
+    "Allied Powers",
+    "European Union"
+   ]
+  },
+  {
+   "id": "us-history:us-city-founded-before-1800",
+   "prompt": "Name a U.S. city founded before 1800.",
+   "topic": "Colonial America",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Boston",
+     "p": 0.16
+    },
+    {
+     "main": "New York City",
+     "p": 0.13
+    },
+    {
+     "main": "Philadelphia",
+     "p": 0.12
+    },
+    {
+     "main": "St. Augustine",
+     "p": 0.1
+    },
+    {
+     "main": "Jamestown",
+     "p": 0.086
+    },
+    {
+     "main": "Charleston",
+     "p": 0.074
+    },
+    {
+     "main": "Santa Fe",
+     "p": 0.038
+    },
+    {
+     "main": "New Orleans",
+     "p": 0.033
+    },
+    {
+     "main": "Baltimore",
+     "p": 0.03
+    },
+    {
+     "main": "San Antonio",
+     "p": 0.026
+    },
+    {
+     "main": "Savannah",
+     "p": 0.024
+    },
+    {
+     "main": "Providence",
+     "p": 0.021
+    },
+    {
+     "main": "Albany",
+     "p": 0.0019
+    },
+    {
+     "main": "Detroit",
+     "p": 0.0016
+    },
+    {
+     "main": "Pittsburgh",
+     "p": 0.0014
+    },
+    {
+     "main": "St. Louis",
+     "p": 0.0012
+    },
+    {
+     "main": "San Diego",
+     "p": 0.0011
+    },
+    {
+     "main": "Los Angeles",
+     "p": 0.00094
+    },
+    {
+     "main": "San Francisco",
+     "p": 0.00081
+    },
+    {
+     "main": "Williamsburg",
+     "p": 0.00071
+    },
+    {
+     "main": "Annapolis",
+     "p": 0.00062
+    },
+    {
+     "main": "Hartford",
+     "p": 0.00054
+    },
+    {
+     "main": "Newport",
+     "p": 0.00047
+    },
+    {
+     "main": "Cincinnati",
+     "p": 0.00041
+    },
+    {
+     "main": "Mobile",
+     "p": 0.00035
+    },
+    {
+     "main": "Cleveland",
+     "p": 0.00031
+    },
+    {
+     "main": "Washington, D.C.",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Chicago",
+    "Denver",
+    "Seattle"
+   ]
+  },
+  {
+   "id": "us-history:event-speech-or-achievement-of-abraham-lincolns",
+   "prompt": "Name an event, speech, or achievement of Abraham Lincoln's life.",
+   "topic": "Presidents",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Gettysburg Address",
+     "p": 0.16
+    },
+    {
+     "main": "Emancipation Proclamation",
+     "p": 0.13
+    },
+    {
+     "main": "Lincoln-Douglas debates",
+     "p": 0.12
+    },
+    {
+     "main": "Ford's Theatre",
+     "p": 0.1
+    },
+    {
+     "main": "Log cabin",
+     "p": 0.086
+    },
+    {
+     "main": "Thirteenth Amendment",
+     "p": 0.074
+    },
+    {
+     "main": "House Divided speech",
+     "p": 0.038
+    },
+    {
+     "main": "Second Inaugural Address",
+     "p": 0.033
+    },
+    {
+     "main": "Cooper Union speech",
+     "p": 0.03
+    },
+    {
+     "main": "Rail splitter",
+     "p": 0.026
+    },
+    {
+     "main": "Homestead Act",
+     "p": 0.024
+    },
+    {
+     "main": "Habeas corpus suspension",
+     "p": 0.021
+    },
+    {
+     "main": "Hodgenville, Kentucky",
+     "p": 0.0019
+    },
+    {
+     "main": "Springfield, Illinois",
+     "p": 0.0016
+    },
+    {
+     "main": "Black Hawk War",
+     "p": 0.0014
+    },
+    {
+     "main": "Spot Resolutions",
+     "p": 0.0012
+    },
+    {
+     "main": "Thanksgiving proclamation",
+     "p": 0.0011
+    },
+    {
+     "main": "Morrill Act",
+     "p": 0.00094
+    },
+    {
+     "main": "Pacific Railway Act",
+     "p": 0.00081
+    },
+    {
+     "main": "Mary Todd Lincoln",
+     "p": 0.00071
+    },
+    {
+     "main": "Team of Rivals",
+     "p": 0.00062
+    },
+    {
+     "main": "With malice toward none",
+     "p": 0.00054
+    },
+    {
+     "main": "Whig congressman",
+     "p": 0.00047
+    },
+    {
+     "main": "Lincoln Memorial",
+     "p": 0.00041
+    },
+    {
+     "main": "Election of 1860",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Louisiana Purchase",
+    "Monroe Doctrine",
+    "Fireside chats"
+   ]
+  },
+  {
+   "id": "us-history:event-policy-or-achievement-of-franklin-d",
+   "prompt": "Name an event, policy, or achievement of Franklin D. Roosevelt's presidency.",
+   "topic": "Presidents",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "New Deal",
+     "p": 0.16
+    },
+    {
+     "main": "Fireside chats",
+     "p": 0.13
+    },
+    {
+     "main": "Social Security",
+     "p": 0.12
+    },
+    {
+     "main": "Four terms",
+     "p": 0.1
+    },
+    {
+     "main": "Pearl Harbor speech",
+     "p": 0.086
+    },
+    {
+     "main": "Court-packing plan",
+     "p": 0.074
+    },
+    {
+     "main": "Four Freedoms",
+     "p": 0.038
+    },
+    {
+     "main": "Lend-Lease",
+     "p": 0.033
+    },
+    {
+     "main": "Bank holiday",
+     "p": 0.03
+    },
+    {
+     "main": "Hundred Days",
+     "p": 0.026
+    },
+    {
+     "main": "Yalta Conference",
+     "p": 0.024
+    },
+    {
+     "main": "Atlantic Charter",
+     "p": 0.021
+    },
+    {
+     "main": "Brain Trust",
+     "p": 0.0019
+    },
+    {
+     "main": "Good Neighbor Policy",
+     "p": 0.0016
+    },
+    {
+     "main": "The only thing we have to fear is fear itself",
+     "p": 0.0014
+    },
+    {
+     "main": "Day of infamy",
+     "p": 0.0012
+    },
+    {
+     "main": "Arsenal of democracy",
+     "p": 0.0011
+    },
+    {
+     "main": "Executive Order 9066",
+     "p": 0.00094
+    },
+    {
+     "main": "Cash and carry",
+     "p": 0.00081
+    },
+    {
+     "main": "GI Bill",
+     "p": 0.00071
+    },
+    {
+     "main": "Warm Springs",
+     "p": 0.00062
+    },
+    {
+     "main": "Polio",
+     "p": 0.00054
+    },
+    {
+     "main": "Hyde Park",
+     "p": 0.00047
+    },
+    {
+     "main": "Twenty-second Amendment",
+     "p": 0.00041
+    },
+    {
+     "main": "Manhattan Project",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Square Deal",
+    "Great Society",
+    "Marshall Plan"
+   ]
+  },
+  {
+   "id": "us-history:event-policy-or-achievement-of-theodore-roosevelts",
+   "prompt": "Name an event, policy, or achievement of Theodore Roosevelt's life.",
+   "topic": "Presidents",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Rough Riders",
+     "p": 0.16
+    },
+    {
+     "main": "Square Deal",
+     "p": 0.13
+    },
+    {
+     "main": "Trust-busting",
+     "p": 0.12
+    },
+    {
+     "main": "Panama Canal",
+     "p": 0.1
+    },
+    {
+     "main": "Big Stick diplomacy",
+     "p": 0.086
+    },
+    {
+     "main": "Teddy bear",
+     "p": 0.074
+    },
+    {
+     "main": "Nobel Peace Prize",
+     "p": 0.038
+    },
+    {
+     "main": "National parks",
+     "p": 0.033
+    },
+    {
+     "main": "Bull Moose Party",
+     "p": 0.03
+    },
+    {
+     "main": "Roosevelt Corollary",
+     "p": 0.026
+    },
+    {
+     "main": "Great White Fleet",
+     "p": 0.024
+    },
+    {
+     "main": "Meat Inspection Act",
+     "p": 0.021
+    },
+    {
+     "main": "Coal strike of 1902",
+     "p": 0.0019
+    },
+    {
+     "main": "Treaty of Portsmouth",
+     "p": 0.0016
+    },
+    {
+     "main": "Sagamore Hill",
+     "p": 0.0014
+    },
+    {
+     "main": "Northern Securities case",
+     "p": 0.0012
+    },
+    {
+     "main": "Antiquities Act",
+     "p": 0.0011
+    },
+    {
+     "main": "Pure Food and Drug Act",
+     "p": 0.00094
+    },
+    {
+     "main": "Milwaukee assassination attempt",
+     "p": 0.00081
+    },
+    {
+     "main": "San Juan Hill",
+     "p": 0.00071
+    },
+    {
+     "main": "Assistant Secretary of the Navy",
+     "p": 0.00062
+    },
+    {
+     "main": "New York police commissioner",
+     "p": 0.00054
+    },
+    {
+     "main": "Bully pulpit",
+     "p": 0.00047
+    },
+    {
+     "main": "Mount Rushmore",
+     "p": 0.00041
+    },
+    {
+     "main": "Gentlemen's Agreement",
+     "p": 0.00035
+    },
+    {
+     "main": "River of Doubt",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "New Deal",
+    "Fireside chats",
+    "Fourteen Points"
+   ]
+  },
+  {
+   "id": "us-history:event-policy-or-achievement-of-john-f",
+   "prompt": "Name an event, policy, or achievement of John F. Kennedy's presidency.",
+   "topic": "Presidents",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cuban Missile Crisis",
+     "p": 0.16
+    },
+    {
+     "main": "Bay of Pigs",
+     "p": 0.13
+    },
+    {
+     "main": "Peace Corps",
+     "p": 0.12
+    },
+    {
+     "main": "New Frontier",
+     "p": 0.1
+    },
+    {
+     "main": "Moon speech",
+     "p": 0.086
+    },
+    {
+     "main": "Ask not what your country can do for you",
+     "p": 0.074
+    },
+    {
+     "main": "Ich bin ein Berliner",
+     "p": 0.038
+    },
+    {
+     "main": "Kennedy-Nixon debates",
+     "p": 0.033
+    },
+    {
+     "main": "Alliance for Progress",
+     "p": 0.03
+    },
+    {
+     "main": "Limited Test Ban Treaty",
+     "p": 0.026
+    },
+    {
+     "main": "Camelot",
+     "p": 0.024
+    },
+    {
+     "main": "Dealey Plaza",
+     "p": 0.021
+    },
+    {
+     "main": "PT-109",
+     "p": 0.0019
+    },
+    {
+     "main": "Profiles in Courage",
+     "p": 0.0016
+    },
+    {
+     "main": "First Catholic president",
+     "p": 0.0014
+    },
+    {
+     "main": "Flexible response",
+     "p": 0.0012
+    },
+    {
+     "main": "Green Berets",
+     "p": 0.0011
+    },
+    {
+     "main": "Equal Pay Act",
+     "p": 0.00094
+    },
+    {
+     "main": "Hotline to Moscow",
+     "p": 0.00081
+    },
+    {
+     "main": "Berlin Wall built",
+     "p": 0.00071
+    },
+    {
+     "main": "Freedom Rides",
+     "p": 0.00062
+    },
+    {
+     "main": "James Meredith",
+     "p": 0.00054
+    },
+    {
+     "main": "Executive Order 10925",
+     "p": 0.00047
+    },
+    {
+     "main": "Jacqueline Kennedy",
+     "p": 0.00041
+    },
+    {
+     "main": "Robert F. Kennedy",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Great Society",
+    "Watergate",
+    "Fair Deal"
+   ]
+  },
+  {
+   "id": "us-history:president-who-was-impeached-or-a-term",
+   "prompt": "Name a president who was impeached or a term tied to impeachment.",
+   "topic": "Presidents",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Andrew Johnson",
+     "p": 0.16
+    },
+    {
+     "main": "Bill Clinton",
+     "p": 0.13
+    },
+    {
+     "main": "Donald Trump",
+     "p": 0.12
+    },
+    {
+     "main": "Richard Nixon",
+     "p": 0.1
+    },
+    {
+     "main": "Articles of impeachment",
+     "p": 0.086
+    },
+    {
+     "main": "High crimes and misdemeanors",
+     "p": 0.074
+    },
+    {
+     "main": "House impeaches",
+     "p": 0.038
+    },
+    {
+     "main": "Senate trial",
+     "p": 0.033
+    },
+    {
+     "main": "Two-thirds vote",
+     "p": 0.03
+    },
+    {
+     "main": "Chief justice presides",
+     "p": 0.026
+    },
+    {
+     "main": "Watergate",
+     "p": 0.024
+    },
+    {
+     "main": "Tenure of Office Act",
+     "p": 0.021
+    },
+    {
+     "main": "Samuel Chase",
+     "p": 0.0019
+    },
+    {
+     "main": "Edmund Ross",
+     "p": 0.0016
+    },
+    {
+     "main": "Monica Lewinsky",
+     "p": 0.0014
+    },
+    {
+     "main": "Perjury",
+     "p": 0.0012
+    },
+    {
+     "main": "Obstruction of justice",
+     "p": 0.0011
+    },
+    {
+     "main": "Ukraine call",
+     "p": 0.00094
+    },
+    {
+     "main": "January 6",
+     "p": 0.00081
+    },
+    {
+     "main": "Abuse of power",
+     "p": 0.00071
+    },
+    {
+     "main": "Incitement of insurrection",
+     "p": 0.00062
+    },
+    {
+     "main": "House Judiciary Committee",
+     "p": 0.00054
+    },
+    {
+     "main": "Acquitted",
+     "p": 0.00047
+    },
+    {
+     "main": "Resignation",
+     "p": 0.00041
+    },
+    {
+     "main": "Ken Starr",
+     "p": 0.00035
+    },
+    {
+     "main": "Impeachment managers",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Veto override",
+    "Filibuster",
+    "Recall election"
+   ]
+  },
+  {
+   "id": "us-history:figure-in-american-medicine-or-public-health",
+   "prompt": "Name a figure in American medicine or public health history.",
+   "topic": "Social History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Clara Barton",
+     "p": 0.16
+    },
+    {
+     "main": "Jonas Salk",
+     "p": 0.13
+    },
+    {
+     "main": "Dorothea Dix",
+     "p": 0.12
+    },
+    {
+     "main": "Elizabeth Blackwell",
+     "p": 0.1
+    },
+    {
+     "main": "Red Cross",
+     "p": 0.086
+    },
+    {
+     "main": "Walter Reed",
+     "p": 0.074
+    },
+    {
+     "main": "Margaret Sanger",
+     "p": 0.038
+    },
+    {
+     "main": "Mary Edwards Walker",
+     "p": 0.033
+    },
+    {
+     "main": "Albert Sabin",
+     "p": 0.03
+    },
+    {
+     "main": "Charles Drew",
+     "p": 0.026
+    },
+    {
+     "main": "C. Everett Koop",
+     "p": 0.024
+    },
+    {
+     "main": "Anthony Fauci",
+     "p": 0.021
+    },
+    {
+     "main": "Lillian Wald",
+     "p": 0.0019
+    },
+    {
+     "main": "Rebecca Lee Crumpler",
+     "p": 0.0016
+    },
+    {
+     "main": "Daniel Hale Williams",
+     "p": 0.0014
+    },
+    {
+     "main": "Virginia Apgar",
+     "p": 0.0012
+    },
+    {
+     "main": "William Gorgas",
+     "p": 0.0011
+    },
+    {
+     "main": "Typhoid Mary",
+     "p": 0.00094
+    },
+    {
+     "main": "Mayo brothers",
+     "p": 0.00081
+    },
+    {
+     "main": "Henrietta Lacks",
+     "p": 0.00071
+    },
+    {
+     "main": "Tuskegee syphilis study",
+     "p": 0.00062
+    },
+    {
+     "main": "Johns Hopkins",
+     "p": 0.00054
+    },
+    {
+     "main": "Linda Richards",
+     "p": 0.00047
+    },
+    {
+     "main": "Florence Sabin",
+     "p": 0.00041
+    },
+    {
+     "main": "Benjamin Rush",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Florence Nightingale",
+    "Louis Pasteur",
+    "Alexander Fleming"
+   ]
+  },
+  {
+   "id": "us-history:figure-or-milestone-in-american-education-history",
+   "prompt": "Name a figure or milestone in American education history.",
+   "topic": "Social History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Horace Mann",
+     "p": 0.16
+    },
+    {
+     "main": "Booker T. Washington",
+     "p": 0.13
+    },
+    {
+     "main": "Brown v. Board of Education",
+     "p": 0.12
+    },
+    {
+     "main": "Noah Webster",
+     "p": 0.1
+    },
+    {
+     "main": "Mary McLeod Bethune",
+     "p": 0.086
+    },
+    {
+     "main": "Title IX",
+     "p": 0.074
+    },
+    {
+     "main": "John Dewey",
+     "p": 0.038
+    },
+    {
+     "main": "McGuffey Readers",
+     "p": 0.033
+    },
+    {
+     "main": "Land-grant colleges",
+     "p": 0.03
+    },
+    {
+     "main": "Common school movement",
+     "p": 0.026
+    },
+    {
+     "main": "Harvard founded",
+     "p": 0.024
+    },
+    {
+     "main": "GI Bill",
+     "p": 0.021
+    },
+    {
+     "main": "Emma Willard",
+     "p": 0.0019
+    },
+    {
+     "main": "Mary Lyon",
+     "p": 0.0016
+    },
+    {
+     "main": "Catharine Beecher",
+     "p": 0.0014
+    },
+    {
+     "main": "Tuskegee Institute",
+     "p": 0.0012
+    },
+    {
+     "main": "Oberlin College",
+     "p": 0.0011
+    },
+    {
+     "main": "Morrill Act",
+     "p": 0.00094
+    },
+    {
+     "main": "Freedmen's Bureau schools",
+     "p": 0.00081
+    },
+    {
+     "main": "Little Rock Nine",
+     "p": 0.00071
+    },
+    {
+     "main": "No Child Left Behind",
+     "p": 0.00062
+    },
+    {
+     "main": "Head Start",
+     "p": 0.00054
+    },
+    {
+     "main": "Elementary and Secondary Education Act",
+     "p": 0.00047
+    },
+    {
+     "main": "Old Deluder Satan Act",
+     "p": 0.00041
+    },
+    {
+     "main": "Anne Sullivan",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Socrates",
+    "Maria Montessori",
+    "Plato"
+   ]
+  },
+  {
+   "id": "us-history:person-featured-on-us-currency",
+   "prompt": "Name a person featured on U.S. currency.",
+   "topic": "Social History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "George Washington",
+     "p": 0.16
+    },
+    {
+     "main": "Abraham Lincoln",
+     "p": 0.13
+    },
+    {
+     "main": "Thomas Jefferson",
+     "p": 0.12
+    },
+    {
+     "main": "Alexander Hamilton",
+     "p": 0.1
+    },
+    {
+     "main": "Andrew Jackson",
+     "p": 0.086
+    },
+    {
+     "main": "Benjamin Franklin",
+     "p": 0.074
+    },
+    {
+     "main": "Ulysses S. Grant",
+     "p": 0.038
+    },
+    {
+     "main": "Franklin D. Roosevelt",
+     "p": 0.033
+    },
+    {
+     "main": "John F. Kennedy",
+     "p": 0.03
+    },
+    {
+     "main": "Susan B. Anthony",
+     "p": 0.027
+    },
+    {
+     "main": "Sacagawea",
+     "p": 0.024
+    },
+    {
+     "main": "Dwight D. Eisenhower",
+     "p": 0.021
+    },
+    {
+     "main": "Harriet Tubman",
+     "p": 0.0019
+    },
+    {
+     "main": "William McKinley",
+     "p": 0.0016
+    },
+    {
+     "main": "Grover Cleveland",
+     "p": 0.0014
+    },
+    {
+     "main": "James Madison",
+     "p": 0.0012
+    },
+    {
+     "main": "Salmon P. Chase",
+     "p": 0.0011
+    },
+    {
+     "main": "Woodrow Wilson",
+     "p": 0.00094
+    },
+    {
+     "main": "Maya Angelou",
+     "p": 0.00082
+    },
+    {
+     "main": "Wilma Mankiller",
+     "p": 0.00071
+    },
+    {
+     "main": "Sally Ride",
+     "p": 0.00062
+    },
+    {
+     "main": "Anna May Wong",
+     "p": 0.00054
+    },
+    {
+     "main": "Helen Keller",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Queen Elizabeth II",
+    "Winston Churchill",
+    "Paul Revere"
+   ]
+  },
+  {
+   "id": "us-history:name-something-that-defined-american-life-in",
+   "prompt": "Name something that defined American life in the 1950s.",
+   "topic": "Late 20th Century",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Suburbs",
+     "p": 0.16
+    },
+    {
+     "main": "Baby boom",
+     "p": 0.13
+    },
+    {
+     "main": "Elvis Presley",
+     "p": 0.12
+    },
+    {
+     "main": "Rock and roll",
+     "p": 0.1
+    },
+    {
+     "main": "Television",
+     "p": 0.086
+    },
+    {
+     "main": "McCarthyism",
+     "p": 0.074
+    },
+    {
+     "main": "Levittown",
+     "p": 0.038
+    },
+    {
+     "main": "Interstate Highway Act",
+     "p": 0.033
+    },
+    {
+     "main": "Brown v. Board of Education",
+     "p": 0.03
+    },
+    {
+     "main": "Polio vaccine",
+     "p": 0.026
+    },
+    {
+     "main": "Sputnik",
+     "p": 0.024
+    },
+    {
+     "main": "Korean War",
+     "p": 0.021
+    },
+    {
+     "main": "Beat Generation",
+     "p": 0.0019
+    },
+    {
+     "main": "I Love Lucy",
+     "p": 0.0016
+    },
+    {
+     "main": "Drive-in theaters",
+     "p": 0.0014
+    },
+    {
+     "main": "Duck and cover",
+     "p": 0.0012
+    },
+    {
+     "main": "Eisenhower",
+     "p": 0.0011
+    },
+    {
+     "main": "Organization man",
+     "p": 0.00094
+    },
+    {
+     "main": "Conformity",
+     "p": 0.00081
+    },
+    {
+     "main": "Montgomery bus boycott",
+     "p": 0.00071
+    },
+    {
+     "main": "Teenagers as consumers",
+     "p": 0.00062
+    },
+    {
+     "main": "Diners",
+     "p": 0.00054
+    },
+    {
+     "main": "Sock hops",
+     "p": 0.00047
+    },
+    {
+     "main": "Hula hoop",
+     "p": 0.00041
+    },
+    {
+     "main": "Tupperware parties",
+     "p": 0.00035
+    },
+    {
+     "main": "Fallout shelters",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Disco",
+    "Flappers",
+    "Hippies"
+   ]
   }
  ],
  "decoys": [
