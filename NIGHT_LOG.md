@@ -395,3 +395,5 @@ To get as many people playing as possible, nothing is locked. Neon Night and the
   - lint clean;
   - in a phone browser (390×844): the hint shows in Practice and not in Daily, all 6 sports reach results, and there are no console errors.
 - **Streak nudge:** if you have a daily streak and haven't played a daily yet today, the home screen says "🔥 Play a daily today to keep your N-day streak!" in gold. Checked in a phone browser with a 2-day streak from the past days: it shows, with no errors.
+- **Honest comparison wording:** the "How you stack up" card compares you with 5,000 *simulated* games (there's no server). The small print already said so, but the headline and the share text said "Better than X% of players", which reads like real people. Both now say "simulated games", to keep with your no-fake-player-activity rule. The live leaderboard is unchanged; it only counts real finished games.
+- **Share text:** daily shares add your real day streak (for example "🔥2") when it's 2 or more. Checked in the browser: `🟪🟪🟪 🔥2` / `Beat 98% of simulated games`.

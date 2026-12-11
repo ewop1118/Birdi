@@ -734,7 +734,7 @@
       const miss = g.missedNiche(p);
       return `<li><p class="q">${esc(p.prompt)} <span class="chip">${esc(p.subject)}</span></p><p>You played <b class="t-${p.tier}">${esc(p.name || "no answer")}</b> <span class="muted">(${p.tier === "inc" ? "miss" : `${B.TIER[p.tier].toLowerCase()}, ${p.pts || 0} pts`})</span></p>${miss.length ? `<p class="mn">Rare answers: <b>${miss.map(esc).join(" · ")}</b></p>` : ""}</li>`;
     }).join("");
-    $("#shareBtn").dataset.text = `birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${fc ? `\nBetter than ${fc.pct}% of players` : ""}\n${shareURL()}`;
+    $("#shareBtn").dataset.text = `birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${g.mode === "daily" && B.badges.streaks().streak >= 2 ? ` 🔥${B.badges.streaks().streak}` : ""}${fc ? `\nBeat ${fc.pct}% of simulated games` : ""}\n${shareURL()}`;
     $("#shareBtn").textContent = navigator.share ? "Share result" : "Copy result";
     $("#shareText").textContent = $("#shareBtn").dataset.text;
     const next = IDS.find((id) => !todays(g.set)[id]);
