@@ -61,6 +61,13 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // "2026-12-10" → "Thu" (the key is already an Eastern date; noon UTC keeps the weekday right)
+  // This week's "season" record from finished dailies (Monday to today, Eastern): { w, l }
+  const seasonRecord = () => {
+    let k = T.dateKey(), w = 0, l = 0;
+    const back = (new Date(k + "T12:00:00Z").getUTCDay() + 6) % 7;   // days since Monday
+    for (let i = 0; i <= back; i++, k = T.addDays(k, -1)) for (const r of Object.values(db.daily.on(k))) { if (r.win) w++; else l++; }
+    return { w, l };
+  };
   const weekday = (k) => new Date(k + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
   // "v1.2.0 · build 20261213": the release number plus the asset stamp actually loaded (handy for "is the new version live?")
   const appVersion = () => {
@@ -177,7 +184,8 @@
     $("#homeStats").hidden = !played;
     if (played) {
       const best = IDS.filter((id) => bs[id]).map((id) => `${SPORTS[id].name.slice(0, 4)} ${bs[id].score}`)[0];
-      const cells = [["Streak", `${st.streak}`], ["Best streak", `${st.longest}`], ["Games", `${stats.games}`], ["Wins", `${stats.wins}`], ["Today", `${done}/${IDS.length}`]];
+      const sr = seasonRecord();
+      const cells = [["Streak", `${st.streak}`], ["Best streak", `${st.longest}`], ["Week W-L", `${sr.w}-${sr.l}`], ["Games", `${stats.games}`], ["Wins", `${stats.wins}`], ["Today", `${done}/${IDS.length}`]];
       if (best) cells.push(["Best", best]);
       $("#homeStats").innerHTML = cells.map(([l, v]) => `<div class="lb"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
     }
@@ -935,7 +943,7 @@
       return show("scrStats");
     }
     const CL = B.career.level(B.career.total());
-    const tiles = [["Career", careerLine(CL)], ["Career XP", B.career.total().toLocaleString()], ["Current streak", `${st.streak} day${st.streak === 1 ? "" : "s"}`], ["Longest streak", `${st.longest} day${st.longest === 1 ? "" : "s"}`], ["Games", s.games], ["Wins", `${s.wins} (${pct(s.wins, s.games)})`], ["Answers", total], ["Valid", pct(valid, total)], ["Rare or better", pct(rare, total)], ["Legendary", s.ans.legend || 0]];
+    const tiles = [["Career", careerLine(CL)], ["Career XP", B.career.total().toLocaleString()], ["This week (dailies)", (() => { const sr = seasonRecord(); return `${sr.w}-${sr.l}`; })()], ["Current streak", `${st.streak} day${st.streak === 1 ? "" : "s"}`], ["Longest streak", `${st.longest} day${st.longest === 1 ? "" : "s"}`], ["Games", s.games], ["Wins", `${s.wins} (${pct(s.wins, s.games)})`], ["Answers", total], ["Valid", pct(valid, total)], ["Rare or better", pct(rare, total)], ["Legendary", s.ans.legend || 0]];
     const sportRows = IDS.map((id) => `<tr><th scope="row">${SPORTS[id].emoji} ${esc(SPORTS[id].name)}</th><td>${s.sports[id] || 0}</td><td>${bs[id] ? `${esc(bs[id].score)} ${esc(bs[id].unit)}` : "—"}</td></tr>`).join("");
     const subj = Object.entries(s.subj).sort((x, y) => y[1].n - x[1].n);
     const subjRows = subj.map(([name, b]) => `<tr><th scope="row">${esc(name)}</th><td>${b.n}</td><td>${pct(b.valid, b.n)}</td><td>${b.niche}</td><td><span class="meter" aria-hidden="true"><i style="width:${b.n ? Math.round((b.valid / b.n) * 100) : 0}%"></i></span></td></tr>`).join("");
