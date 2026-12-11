@@ -89,8 +89,15 @@ window.B = window.B || {};
     click: () => tone(660, 0, 0.03, "square", 0.03),
   };
 
+  // Phone haptics for the moments that matter. They follow the sound switch, so "sound off" means quiet.
+  const BUZZ = { miss: [70], buzzer: [120], niche: [25, 40, 25], legend: [30, 40, 30, 40, 90], badge: [20, 30, 20] };
+  function buzz(name) {
+    if (muted || !BUZZ[name] || typeof navigator === "undefined" || !navigator.vibrate) return;
+    try { navigator.vibrate(BUZZ[name]); } catch (e) { /* not allowed yet: ignore */ }
+  }
+
   B.sfx = {
-    play(name) { try { (SFX[name] || (() => {}))(); } catch (e) { /* audio errors never break the game */ } },
+    play(name) { try { (SFX[name] || (() => {}))(); buzz(name); } catch (e) { /* audio errors never break the game */ } },
     unlock: ctx,
     get muted() { return muted; },
     set muted(v) { muted = !!v; B.db.settings.set("muted", muted); },
