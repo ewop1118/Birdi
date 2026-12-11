@@ -60,10 +60,13 @@ window.B = window.B || {};
     save: (m) => persist("missions", m),
   };
 
-  /* ---------- Practice: prompts seen per set (no repeats until all are seen) ---------- */
+  /* ---------- Practice: prompts seen per set (no repeats until all are seen) ----------
+     recent: the last prompts of the previous round, kept back at the start of the next one */
   const practice = {
     seen: (set) => S.get("seen:" + set, []),
     saveSeen: (set, ids) => persist("seen:" + set, ids),
+    recent: (set) => S.get("recent:" + set, []),
+    saveRecent: (set, ids) => persist("recent:" + set, ids),
   };
 
   /* ---------- Stats, trophies, bests ---------- */

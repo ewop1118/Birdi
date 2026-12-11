@@ -6,10 +6,14 @@
      - each answer has a "main" (or "name") and a p between 0 and 1
      - no two answers in a question normalise to the same text
      - decoys are never accepted answers
+     - difficulty, when given, is easy, medium or hard
+     - no duplicate or near-duplicate questions inside a class (tools/check-duplicates.js)
+   Warns when a class has under 150 questions or a question has under 15 answers.
    Prints a per-class summary with the niche/broad spread. Exits 1 on errors. */
 const fs = require("fs"), path = require("path");
 const M = require("../js/core/match.js");
 const O = require("../js/core/odds.js");
+const { check: dupes } = require("./check-duplicates.js");
 const ROOT = path.join(__dirname, "..");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "data/subjects.json"), "utf8"));
 const sets = [{ id: cfg.general.id, file: cfg.general.file }, ...cfg.categories.flatMap((c) => c.classes.map((k) => ({ id: k.id, file: k.file || `data/questions/${k.id}.json` })))];
@@ -33,6 +37,8 @@ for (const s of sets) {
     if (prompts.has(pk)) errors.push(`${where}: prompt repeats ${prompts.get(pk)}: "${q.prompt}"`);
     else prompts.set(pk, where);
     if (!Array.isArray(q.answers) || q.answers.length < 8) errors.push(`${where}: needs at least 8 answers (has ${(q.answers || []).length})`);
+    else if (q.answers.length < 15) warnings.push(`${where}: only ${q.answers.length} answers (aim for 15+): "${q.prompt}"`);
+    if (q.difficulty !== undefined && !["easy", "medium", "hard"].includes(q.difficulty)) errors.push(`${where}: difficulty must be easy, medium or hard`);
     const seen = new Map();
     for (const a of q.answers || []) {
       const name = a.main || a.name;
@@ -57,7 +63,8 @@ for (const s of sets) {
     }
   }
   const n = (j.questions || []).length;
-  if (n < 40) warnings.push(`${s.id}: only ${n} questions (aim for about 50)`);
+  if (n < 150) warnings.push(`${s.id}: only ${n} questions (aim for 150+)`);
+  for (const d of dupes(s.id, j.questions || [])) errors.push(d.replace(/\n\s*/g, " · "));
   rows.push([s.id, n, answers, ...["broad", "medium", "niche", "legend"].map((t) => `${Math.round((tiers[t] / Math.max(1, answers)) * 100)}%`)]);
 }
 

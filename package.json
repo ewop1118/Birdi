@@ -8,6 +8,8 @@
     "test": "node tests/run.js",
     "lint": "eslint .",
     "validate": "node tools/validate-questions.js",
+    "dupes": "node tools/check-duplicates.js",
+    "add": "node tools/add-questions.js",
     "build": "node tools/build.js",
     "preview": "node tools/serve.js dist",
     "check": "npm run lint && npm test && npm run validate && npm run build"

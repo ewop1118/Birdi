@@ -111,17 +111,26 @@ window.B = window.B || {};
     return B.seed.dailyOrder(promptsOf(set).map((p) => p.id), date, set, sport);
   }
   // Practice: random, never repeats a prompt in this game, and never repeats a prompt in this
-  // set until the player has seen every prompt in it (progress is stored in the browser).
+  // set until the player has seen every prompt in it (progress is stored in the browser). When a
+  // round ends, its last RECENT prompts wait until the end of the next round, so a prompt from the
+  // end of one round never shows up again at the start of the next.
   // easy: after misses in a row, draw from the prompts with the most accepted answers (the easier half),
   // so a struggling player gets back on the board. Daily decks are never changed.
+  const recentSize = (n) => Math.min(30, Math.floor(n / 3));
   function practiceNext(set, usedInGame, easy = false) {
     const all = promptsOf(set);
-    let seen = B.db.practice.seen(set);
-    let pool = all.filter((p) => !usedInGame.includes(p.id) && !seen.includes(p.id));
+    let seen = B.db.practice.seen(set), recent = B.db.practice.recent(set);
+    const fresh = (p) => !usedInGame.includes(p.id) && !seen.includes(p.id);
+    let pool = all.filter((p) => fresh(p) && !recent.includes(p.id));
+    if (!pool.length) pool = all.filter(fresh);   // only the held-back prompts are left in this round
     if (!pool.length) {
+      // round over: start a new one, holding back the prompts seen last
+      recent = seen.slice(-recentSize(all.length));
       seen = [];
       B.db.practice.saveSeen(set, seen);
-      pool = all.filter((p) => !usedInGame.includes(p.id));
+      B.db.practice.saveRecent(set, recent);
+      pool = all.filter((p) => !usedInGame.includes(p.id) && !recent.includes(p.id));
+      if (!pool.length) pool = all.filter((p) => !usedInGame.includes(p.id));
     }
     if (!pool.length) pool = all;
     if (easy && pool.length > 3) {

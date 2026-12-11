@@ -39,6 +39,8 @@ function fill(q) {
   return missing.length;
 }
 
+module.exports = { fill };
+if (require.main !== module) return;
 const dir = path.join(__dirname, "..", "data", "questions");
 let n = 0;
 for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {

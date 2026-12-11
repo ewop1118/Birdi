@@ -36,6 +36,23 @@ const { t, done } = suite();
     assert.notDeepStrictEqual(a, b); assert.notDeepStrictEqual(a, c);
     assert.deepStrictEqual([...a].sort(), [...ids].sort());
   });
+  await t("daily: no prompt repeats until the whole class is used, and repeats stay 2/3 of the class apart", () => {
+    const bank = Array.from({ length: 150 }, (_, i) => `bio:q${i}`);
+    for (const sport of Object.keys(S.SPAN)) {
+      const span = S.SPAN[sport], seq = [];
+      for (let k = 0; k < 400; k++) {
+        const deck = S.dailyOrder(bank, T.addDays("2026-12-01", k), "biology", sport);
+        assert.strictEqual(new Set(deck).size, bank.length, "every deck holds the whole class");
+        const day = deck.slice(0, span);
+        assert.strictEqual(new Set(day).size, span, `${sport}: repeat inside one day`);
+        seq.push(...day);
+      }
+      // each pass through the class uses every prompt once
+      for (let c = 0; (c + 1) * bank.length <= seq.length; c++) assert.strictEqual(new Set(seq.slice(c * bank.length, (c + 1) * bank.length)).size, bank.length, `${sport}: pass ${c} repeats a prompt`);
+      const last = new Map();
+      seq.forEach((id, i) => { if (last.has(id)) assert.ok(i - last.get(id) >= 100, `${sport}: ${id} back after ${i - last.get(id)} prompts`); last.set(id, i); });
+    }
+  });
   await t("rng is deterministic and in [0, 1)", () => {
     const r1 = S.rng(42), r2 = S.rng(42);
     for (let i = 0; i < 1000; i++) { const x = r1(); assert.strictEqual(x, r2()); assert.ok(x >= 0 && x < 1); }
@@ -56,6 +73,20 @@ const { t, done } = suite();
     assert.strictEqual(seen.size, B.data.count("biology"));
     // after the whole set, a new cycle starts
     assert.ok(B.data.practiceNext("biology", []));
+  });
+  await t("practice: a new round doesn't start with the prompts that ended the last one", async () => {
+    const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/data/db.js", "js/core/config.js", "js/core/match.js", "js/core/odds.js", "js/core/seed.js", "js/data/questions.js"]);
+    await B.data.loadConfig();
+    await B.data.loadSet("biology");
+    const n = B.data.count("biology"), order = [];
+    for (let i = 0; i < n * 3; i++) order.push(B.data.practiceNext("biology", []));
+    for (let r = 0; r < 3; r++) assert.strictEqual(new Set(order.slice(r * n, (r + 1) * n)).size, n, `round ${r + 1} repeats a prompt`);
+    const held = Math.min(30, Math.floor(n / 3));
+    for (let r = 1; r < 3; r++) {
+      const endOfLast = new Set(order.slice(r * n - held, r * n));
+      const startOfNext = order.slice(r * n, (r + 1) * n - held);
+      assert.ok(startOfNext.every((id) => !endOfLast.has(id)), `round ${r + 1} brought back a prompt from the end of round ${r} too soon`);
+    }
   });
   await t("after misses, practice draws from the easier half (prompts with more accepted answers)", async () => {
     const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/data/db.js", "js/core/config.js", "js/core/match.js", "js/core/odds.js", "js/core/seed.js", "js/data/questions.js"]);
