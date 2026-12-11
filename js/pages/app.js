@@ -943,8 +943,11 @@
     $("#prTitle").textContent = t.team;
     $("#prC1").style.background = t.c1; $("#prC2").style.background = t.c2;
     $("#prCeleb").textContent = `${CELEBS[t.celeb] || "Spike"} celebration · ${B.skinName(t.skin)} skin`;
+    const CL = B.career.level(B.career.total()), rec = db.stats.records();
     const rows = [
+      ["Career", `${careerLine(CL)} (${B.career.total().toLocaleString()} XP)`],
       ["Games played", s.games], ["Wins", s.wins], ["Touchdowns", s.tds],
+      ["Longest answer run", rec.run || "—"], ["Biggest single play", rec.pts ? `${rec.pts} pts` : "—"],
       ["Rare-answer rate", total ? `${Math.round((rare / total) * 100)}%` : "—"],
       ["Best subject", B.badges.bestSubject(s) || "Play more to find out"],
       ["Current subject", setName()],
