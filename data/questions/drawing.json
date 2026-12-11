@@ -7919,6 +7919,10366 @@
     "Stick figures",
     "Random colors"
    ]
+  },
+  {
+   "id": "drawing:bone-artists-learn-for-figure-drawing",
+   "prompt": "Name a bone artists learn for figure drawing.",
+   "topic": "Figure Drawing",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Skull",
+     "p": 0.16
+    },
+    {
+     "main": "Rib cage",
+     "p": 0.13
+    },
+    {
+     "main": "Spine",
+     "p": 0.12
+    },
+    {
+     "main": "Pelvis",
+     "p": 0.1
+    },
+    {
+     "main": "Femur",
+     "p": 0.086
+    },
+    {
+     "main": "Collarbone",
+     "p": 0.074
+    },
+    {
+     "main": "Clavicle",
+     "p": 0.038
+    },
+    {
+     "main": "Scapula",
+     "p": 0.033
+    },
+    {
+     "main": "Shoulder blade",
+     "p": 0.03
+    },
+    {
+     "main": "Humerus",
+     "p": 0.027
+    },
+    {
+     "main": "Kneecap",
+     "p": 0.024
+    },
+    {
+     "main": "Sternum",
+     "p": 0.021
+    },
+    {
+     "main": "Radius",
+     "p": 0.0019
+    },
+    {
+     "main": "Ulna",
+     "p": 0.0016
+    },
+    {
+     "main": "Tibia",
+     "p": 0.0014
+    },
+    {
+     "main": "Fibula",
+     "p": 0.0012
+    },
+    {
+     "main": "Patella",
+     "p": 0.0011
+    },
+    {
+     "main": "Mandible",
+     "p": 0.00094
+    },
+    {
+     "main": "Zygomatic bone",
+     "p": 0.00082
+    },
+    {
+     "main": "Vertebrae",
+     "p": 0.00071
+    },
+    {
+     "main": "Phalanges",
+     "p": 0.00062
+    },
+    {
+     "main": "Metacarpals",
+     "p": 0.00054
+    },
+    {
+     "main": "Calcaneus",
+     "p": 0.00047
+    },
+    {
+     "main": "Iliac crest",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Heart",
+    "Liver",
+    "Bicep"
+   ]
+  },
+  {
+   "id": "drawing:muscle-artists-learn-for-figure-drawing",
+   "prompt": "Name a muscle artists learn for figure drawing.",
+   "topic": "Figure Drawing",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Biceps",
+     "p": 0.16
+    },
+    {
+     "main": "Triceps",
+     "p": 0.13
+    },
+    {
+     "main": "Deltoid",
+     "p": 0.12
+    },
+    {
+     "main": "Pectorals",
+     "p": 0.1
+    },
+    {
+     "main": "Abdominals",
+     "p": 0.086
+    },
+    {
+     "main": "Quadriceps",
+     "p": 0.074
+    },
+    {
+     "main": "Trapezius",
+     "p": 0.038
+    },
+    {
+     "main": "Latissimus dorsi",
+     "p": 0.033
+    },
+    {
+     "main": "Gluteus maximus",
+     "p": 0.03
+    },
+    {
+     "main": "Hamstrings",
+     "p": 0.027
+    },
+    {
+     "main": "Calf muscles",
+     "p": 0.024
+    },
+    {
+     "main": "Obliques",
+     "p": 0.021
+    },
+    {
+     "main": "Sternocleidomastoid",
+     "p": 0.0019
+    },
+    {
+     "main": "Serratus anterior",
+     "p": 0.0016
+    },
+    {
+     "main": "Rectus abdominis",
+     "p": 0.0014
+    },
+    {
+     "main": "Gastrocnemius",
+     "p": 0.0012
+    },
+    {
+     "main": "Sartorius",
+     "p": 0.0011
+    },
+    {
+     "main": "Masseter",
+     "p": 0.00094
+    },
+    {
+     "main": "Orbicularis oculi",
+     "p": 0.00082
+    },
+    {
+     "main": "Brachioradialis",
+     "p": 0.00071
+    },
+    {
+     "main": "Rectus femoris",
+     "p": 0.00062
+    },
+    {
+     "main": "Tibialis anterior",
+     "p": 0.00054
+    },
+    {
+     "main": "Teres major",
+     "p": 0.00047
+    },
+    {
+     "main": "Infraspinatus",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Femur",
+    "Skull",
+    "Spine"
+   ]
+  },
+  {
+   "id": "drawing:part-of-the-face-artists-practice-drawing",
+   "prompt": "Name a part of the face artists practice drawing.",
+   "topic": "Figure Drawing",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Eyes",
+     "p": 0.16
+    },
+    {
+     "main": "Nose",
+     "p": 0.13
+    },
+    {
+     "main": "Mouth",
+     "p": 0.12
+    },
+    {
+     "main": "Ears",
+     "p": 0.1
+    },
+    {
+     "main": "Eyebrows",
+     "p": 0.086
+    },
+    {
+     "main": "Lips",
+     "p": 0.074
+    },
+    {
+     "main": "Chin",
+     "p": 0.038
+    },
+    {
+     "main": "Jaw",
+     "p": 0.033
+    },
+    {
+     "main": "Cheekbones",
+     "p": 0.03
+    },
+    {
+     "main": "Forehead",
+     "p": 0.027
+    },
+    {
+     "main": "Eyelids",
+     "p": 0.024
+    },
+    {
+     "main": "Hairline",
+     "p": 0.021
+    },
+    {
+     "main": "Philtrum",
+     "p": 0.0019
+    },
+    {
+     "main": "Nostrils",
+     "p": 0.0016
+    },
+    {
+     "main": "Tear duct",
+     "p": 0.0014
+    },
+    {
+     "main": "Iris",
+     "p": 0.0012
+    },
+    {
+     "main": "Pupil",
+     "p": 0.0011
+    },
+    {
+     "main": "Brow ridge",
+     "p": 0.00094
+    },
+    {
+     "main": "Nasolabial fold",
+     "p": 0.00082
+    },
+    {
+     "main": "Septum",
+     "p": 0.00071
+    },
+    {
+     "main": "Earlobe",
+     "p": 0.00062
+    },
+    {
+     "main": "Cupid's bow",
+     "p": 0.00054
+    },
+    {
+     "main": "Temple",
+     "p": 0.00047
+    },
+    {
+     "main": "Laugh lines",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Elbow",
+    "Knee",
+    "Ankle"
+   ]
+  },
+  {
+   "id": "drawing:facial-expression-or-emotion-artists-practice-drawing",
+   "prompt": "Name a facial expression or emotion artists practice drawing.",
+   "topic": "Figure Drawing",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Happy",
+     "p": 0.16
+    },
+    {
+     "main": "Sad",
+     "p": 0.13
+    },
+    {
+     "main": "Angry",
+     "p": 0.12
+    },
+    {
+     "main": "Surprised",
+     "p": 0.1
+    },
+    {
+     "main": "Scared",
+     "p": 0.086
+    },
+    {
+     "main": "Smiling",
+     "p": 0.074
+    },
+    {
+     "main": "Disgusted",
+     "p": 0.038
+    },
+    {
+     "main": "Confused",
+     "p": 0.033
+    },
+    {
+     "main": "Laughing",
+     "p": 0.03
+    },
+    {
+     "main": "Crying",
+     "p": 0.027
+    },
+    {
+     "main": "Worried",
+     "p": 0.024
+    },
+    {
+     "main": "Bored",
+     "p": 0.021
+    },
+    {
+     "main": "Smirk",
+     "p": 0.0019
+    },
+    {
+     "main": "Contempt",
+     "p": 0.0016
+    },
+    {
+     "main": "Embarrassed",
+     "p": 0.0014
+    },
+    {
+     "main": "Determined",
+     "p": 0.0012
+    },
+    {
+     "main": "Sleepy",
+     "p": 0.0011
+    },
+    {
+     "main": "Shocked",
+     "p": 0.00094
+    },
+    {
+     "main": "Suspicious",
+     "p": 0.00082
+    },
+    {
+     "main": "Wink",
+     "p": 0.00071
+    },
+    {
+     "main": "Grimace",
+     "p": 0.00062
+    },
+    {
+     "main": "Pout",
+     "p": 0.00054
+    },
+    {
+     "main": "Frown",
+     "p": 0.00047
+    },
+    {
+     "main": "Raised eyebrow",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Elbow",
+    "Pencil",
+    "Horizon"
+   ]
+  },
+  {
+   "id": "drawing:pose-or-action-used-in-gesture-drawing",
+   "prompt": "Name a pose or action used in gesture drawing.",
+   "topic": "Figure Drawing",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Standing",
+     "p": 0.16
+    },
+    {
+     "main": "Sitting",
+     "p": 0.13
+    },
+    {
+     "main": "Running",
+     "p": 0.12
+    },
+    {
+     "main": "Jumping",
+     "p": 0.1
+    },
+    {
+     "main": "Walking",
+     "p": 0.086
+    },
+    {
+     "main": "Dancing",
+     "p": 0.074
+    },
+    {
+     "main": "Contrapposto",
+     "p": 0.038
+    },
+    {
+     "main": "Kneeling",
+     "p": 0.033
+    },
+    {
+     "main": "Reclining",
+     "p": 0.03
+    },
+    {
+     "main": "Leaning",
+     "p": 0.027
+    },
+    {
+     "main": "Reaching",
+     "p": 0.024
+    },
+    {
+     "main": "Throwing",
+     "p": 0.021
+    },
+    {
+     "main": "Crouching",
+     "p": 0.0019
+    },
+    {
+     "main": "Twisting",
+     "p": 0.0016
+    },
+    {
+     "main": "Lunging",
+     "p": 0.0014
+    },
+    {
+     "main": "Stretching",
+     "p": 0.0012
+    },
+    {
+     "main": "Falling",
+     "p": 0.0011
+    },
+    {
+     "main": "Climbing",
+     "p": 0.00094
+    },
+    {
+     "main": "Lifting",
+     "p": 0.00082
+    },
+    {
+     "main": "Kicking",
+     "p": 0.00071
+    },
+    {
+     "main": "Foreshortened pose",
+     "p": 0.00062
+    },
+    {
+     "main": "Hero pose",
+     "p": 0.00054
+    },
+    {
+     "main": "Action line pose",
+     "p": 0.00047
+    },
+    {
+     "main": "Balancing on one foot",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Vanishing point",
+    "Crosshatching",
+    "Burnishing"
+   ]
+  },
+  {
+   "id": "drawing:tip-for-drawing-hands",
+   "prompt": "Name a tip for drawing hands.",
+   "topic": "Figure Drawing",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Start with simple shapes",
+     "p": 0.18
+    },
+    {
+     "main": "Draw the palm as a box",
+     "p": 0.15
+    },
+    {
+     "main": "Study your own hand",
+     "p": 0.13
+    },
+    {
+     "main": "Fingers have three segments",
+     "p": 0.11
+    },
+    {
+     "main": "Thumb has two visible joints",
+     "p": 0.097
+    },
+    {
+     "main": "Mitten shape first",
+     "p": 0.042
+    },
+    {
+     "main": "Knuckles form an arc",
+     "p": 0.038
+    },
+    {
+     "main": "Middle finger is longest",
+     "p": 0.034
+    },
+    {
+     "main": "Use reference photos",
+     "p": 0.03
+    },
+    {
+     "main": "Gesture lines for fingers",
+     "p": 0.027
+    },
+    {
+     "main": "Fingers taper",
+     "p": 0.0021
+    },
+    {
+     "main": "Palm is about the length of the middle finger",
+     "p": 0.0018
+    },
+    {
+     "main": "Webbing between fingers",
+     "p": 0.0016
+    },
+    {
+     "main": "Thenar pad",
+     "p": 0.0014
+    },
+    {
+     "main": "Foreshortening fingers",
+     "p": 0.0012
+    },
+    {
+     "main": "Fingernail placement",
+     "p": 0.0011
+    },
+    {
+     "main": "Bean shape for thumb base",
+     "p": 0.00092
+    },
+    {
+     "main": "Practice poses like fist and pointing",
+     "p": 0.0008
+    },
+    {
+     "main": "Hands about the size of the face",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Draw hands as circles only",
+    "Fingers are all the same length",
+    "Hide them always"
+   ]
+  },
+  {
+   "id": "drawing:proportion-rule-used-for-the-human-body",
+   "prompt": "Name a proportion rule used for the human body.",
+   "topic": "Figure Drawing",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Eight heads tall",
+     "p": 0.18
+    },
+    {
+     "main": "Arms reach mid-thigh",
+     "p": 0.15
+    },
+    {
+     "main": "Elbows at the waist",
+     "p": 0.13
+    },
+    {
+     "main": "Shoulders two heads wide",
+     "p": 0.11
+    },
+    {
+     "main": "Legs are half the height",
+     "p": 0.097
+    },
+    {
+     "main": "Seven and a half heads tall",
+     "p": 0.042
+    },
+    {
+     "main": "Heroic proportions",
+     "p": 0.038
+    },
+    {
+     "main": "Hand covers the face",
+     "p": 0.034
+    },
+    {
+     "main": "Foot length equals forearm",
+     "p": 0.03
+    },
+    {
+     "main": "Knees at quarter height",
+     "p": 0.027
+    },
+    {
+     "main": "Vitruvian proportions",
+     "p": 0.0021
+    },
+    {
+     "main": "Children have bigger heads",
+     "p": 0.0018
+    },
+    {
+     "main": "Belly button at about five-eighths",
+     "p": 0.0016
+    },
+    {
+     "main": "Crotch at the midpoint",
+     "p": 0.0014
+    },
+    {
+     "main": "Wrist at crotch level",
+     "p": 0.0012
+    },
+    {
+     "main": "Canon of Polykleitos",
+     "p": 0.0011
+    },
+    {
+     "main": "Loomis method",
+     "p": 0.00092
+    },
+    {
+     "main": "Golden ratio claims",
+     "p": 0.0008
+    },
+    {
+     "main": "Women's hips wider than shoulders",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Head is half the body",
+    "Arms reach the ankles",
+    "Feet are tiny"
+   ]
+  },
+  {
+   "id": "drawing:type-of-fabric-fold-artists-learn-to",
+   "prompt": "Name a type of fabric fold artists learn to draw.",
+   "topic": "Figure Drawing",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Pipe fold",
+     "p": 0.16
+    },
+    {
+     "main": "Zigzag fold",
+     "p": 0.14
+    },
+    {
+     "main": "Spiral fold",
+     "p": 0.12
+    },
+    {
+     "main": "Drop fold",
+     "p": 0.1
+    },
+    {
+     "main": "Half-lock fold",
+     "p": 0.088
+    },
+    {
+     "main": "Diaper fold",
+     "p": 0.076
+    },
+    {
+     "main": "Inert fold",
+     "p": 0.039
+    },
+    {
+     "main": "Draping",
+     "p": 0.034
+    },
+    {
+     "main": "Tension points",
+     "p": 0.031
+    },
+    {
+     "main": "Gravity folds",
+     "p": 0.027
+    },
+    {
+     "main": "Compression folds",
+     "p": 0.024
+    },
+    {
+     "main": "Seven folds of George Bridgman",
+     "p": 0.0019
+    },
+    {
+     "main": "Burne Hogarth's folds",
+     "p": 0.0017
+    },
+    {
+     "main": "Sleeve folds at elbow",
+     "p": 0.0015
+    },
+    {
+     "main": "Hanging cloth",
+     "p": 0.0013
+    },
+    {
+     "main": "Bunched fabric",
+     "p": 0.0011
+    },
+    {
+     "main": "Wind-blown cloth",
+     "p": 0.00096
+    },
+    {
+     "main": "Wet drapery",
+     "p": 0.00084
+    },
+    {
+     "main": "Classical drapery",
+     "p": 0.00073
+    },
+    {
+     "main": "Pleats",
+     "p": 0.00063
+    },
+    {
+     "main": "Gathers",
+     "p": 0.00055
+    },
+    {
+     "main": "Creases",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Origami crane",
+    "Paper airplane",
+    "Cross-hatching"
+   ]
+  },
+  {
+   "id": "drawing:famous-figure-drawing-teacher-or-book",
+   "prompt": "Name a famous figure-drawing teacher or book.",
+   "topic": "Figure Drawing",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Andrew Loomis",
+     "p": 0.18
+    },
+    {
+     "main": "George Bridgman",
+     "p": 0.15
+    },
+    {
+     "main": "Burne Hogarth",
+     "p": 0.13
+    },
+    {
+     "main": "Drawing on the Right Side of the Brain",
+     "p": 0.11
+    },
+    {
+     "main": "Betty Edwards",
+     "p": 0.096
+    },
+    {
+     "main": "Figure Drawing for All It's Worth",
+     "p": 0.042
+    },
+    {
+     "main": "Kimon Nicolaïdes",
+     "p": 0.038
+    },
+    {
+     "main": "The Natural Way to Draw",
+     "p": 0.034
+    },
+    {
+     "main": "Glenn Vilppu",
+     "p": 0.03
+    },
+    {
+     "main": "Michael Hampton",
+     "p": 0.027
+    },
+    {
+     "main": "Proko",
+     "p": 0.0021
+    },
+    {
+     "main": "Stan Prokopenko",
+     "p": 0.0018
+    },
+    {
+     "main": "Kim Jung Gi",
+     "p": 0.0016
+    },
+    {
+     "main": "Jeff Watts",
+     "p": 0.0014
+    },
+    {
+     "main": "Steve Huston",
+     "p": 0.0012
+    },
+    {
+     "main": "Robert Beverly Hale",
+     "p": 0.0011
+    },
+    {
+     "main": "Juliette Aristides",
+     "p": 0.00092
+    },
+    {
+     "main": "Charles Bargue drawing course",
+     "p": 0.0008
+    },
+    {
+     "main": "Force by Mike Mattesi",
+     "p": 0.00069
+    },
+    {
+     "main": "Dynamic Anatomy",
+     "p": 0.0006
+    },
+    {
+     "main": "Anatomy for Sculptors",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Bob Ross",
+    "Shakespeare",
+    "Picasso"
+   ]
+  },
+  {
+   "id": "drawing:animal-thats-popular-to-draw",
+   "prompt": "Name an animal that's popular to draw.",
+   "topic": "Subjects",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Cat",
+     "p": 0.16
+    },
+    {
+     "main": "Dog",
+     "p": 0.13
+    },
+    {
+     "main": "Horse",
+     "p": 0.12
+    },
+    {
+     "main": "Bird",
+     "p": 0.1
+    },
+    {
+     "main": "Lion",
+     "p": 0.086
+    },
+    {
+     "main": "Butterfly",
+     "p": 0.074
+    },
+    {
+     "main": "Wolf",
+     "p": 0.038
+    },
+    {
+     "main": "Owl",
+     "p": 0.033
+    },
+    {
+     "main": "Fox",
+     "p": 0.03
+    },
+    {
+     "main": "Elephant",
+     "p": 0.027
+    },
+    {
+     "main": "Tiger",
+     "p": 0.024
+    },
+    {
+     "main": "Dragon",
+     "p": 0.021
+    },
+    {
+     "main": "Koi fish",
+     "p": 0.0019
+    },
+    {
+     "main": "Deer",
+     "p": 0.0016
+    },
+    {
+     "main": "Bear",
+     "p": 0.0014
+    },
+    {
+     "main": "Rabbit",
+     "p": 0.0012
+    },
+    {
+     "main": "Turtle",
+     "p": 0.0011
+    },
+    {
+     "main": "Eagle",
+     "p": 0.00094
+    },
+    {
+     "main": "Giraffe",
+     "p": 0.00082
+    },
+    {
+     "main": "Penguin",
+     "p": 0.00071
+    },
+    {
+     "main": "Hummingbird",
+     "p": 0.00062
+    },
+    {
+     "main": "Octopus",
+     "p": 0.00054
+    },
+    {
+     "main": "Snake",
+     "p": 0.00047
+    },
+    {
+     "main": "Unicorn",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Pencil",
+    "Easel",
+    "Vase"
+   ]
+  },
+  {
+   "id": "drawing:tip-for-drawing-animals",
+   "prompt": "Name a tip for drawing animals.",
+   "topic": "Subjects",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Start with basic shapes",
+     "p": 0.18
+    },
+    {
+     "main": "Study the skeleton",
+     "p": 0.15
+    },
+    {
+     "main": "Use reference photos",
+     "p": 0.13
+    },
+    {
+     "main": "Draw from life at the zoo",
+     "p": 0.11
+    },
+    {
+     "main": "Gesture first",
+     "p": 0.097
+    },
+    {
+     "main": "Study fur direction",
+     "p": 0.042
+    },
+    {
+     "main": "Notice how legs bend",
+     "p": 0.038
+    },
+    {
+     "main": "Observe proportions",
+     "p": 0.034
+    },
+    {
+     "main": "Sketch quickly as they move",
+     "p": 0.03
+    },
+    {
+     "main": "Compare to human anatomy",
+     "p": 0.027
+    },
+    {
+     "main": "Digitigrade versus plantigrade feet",
+     "p": 0.0021
+    },
+    {
+     "main": "Ears show mood",
+     "p": 0.0018
+    },
+    {
+     "main": "Eye placement differs for predators and prey",
+     "p": 0.0016
+    },
+    {
+     "main": "Line of action for the spine",
+     "p": 0.0014
+    },
+    {
+     "main": "Simplify into ovals",
+     "p": 0.0012
+    },
+    {
+     "main": "Feather groups on birds",
+     "p": 0.0011
+    },
+    {
+     "main": "Scale patterns on reptiles",
+     "p": 0.00092
+    },
+    {
+     "main": "Study muscles under fur",
+     "p": 0.0008
+    },
+    {
+     "main": "Silhouette clarity",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Draw every hair first",
+    "Never use reference",
+    "Start with tiny details"
+   ]
+  },
+  {
+   "id": "drawing:part-of-a-landscape-artists-draw",
+   "prompt": "Name a part of a landscape artists draw.",
+   "topic": "Subjects",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Trees",
+     "p": 0.16
+    },
+    {
+     "main": "Mountains",
+     "p": 0.13
+    },
+    {
+     "main": "Sky",
+     "p": 0.12
+    },
+    {
+     "main": "Clouds",
+     "p": 0.1
+    },
+    {
+     "main": "River",
+     "p": 0.086
+    },
+    {
+     "main": "Horizon",
+     "p": 0.074
+    },
+    {
+     "main": "Hills",
+     "p": 0.038
+    },
+    {
+     "main": "Lake",
+     "p": 0.033
+    },
+    {
+     "main": "Path",
+     "p": 0.03
+    },
+    {
+     "main": "Rocks",
+     "p": 0.027
+    },
+    {
+     "main": "Grass",
+     "p": 0.024
+    },
+    {
+     "main": "Field",
+     "p": 0.021
+    },
+    {
+     "main": "Foreground",
+     "p": 0.0019
+    },
+    {
+     "main": "Middle ground",
+     "p": 0.0016
+    },
+    {
+     "main": "Background",
+     "p": 0.0014
+    },
+    {
+     "main": "Waterfall",
+     "p": 0.0012
+    },
+    {
+     "main": "Fence",
+     "p": 0.0011
+    },
+    {
+     "main": "Reflection in water",
+     "p": 0.00094
+    },
+    {
+     "main": "Bushes",
+     "p": 0.00082
+    },
+    {
+     "main": "Sunset",
+     "p": 0.00071
+    },
+    {
+     "main": "Valley",
+     "p": 0.00062
+    },
+    {
+     "main": "Distant forest",
+     "p": 0.00054
+    },
+    {
+     "main": "Shoreline",
+     "p": 0.00047
+    },
+    {
+     "main": "Meadow flowers",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Elbow",
+    "Pupil",
+    "Nostril"
+   ]
+  },
+  {
+   "id": "drawing:tip-for-drawing-trees",
+   "prompt": "Name a tip for drawing trees.",
+   "topic": "Subjects",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Start with the trunk",
+     "p": 0.18
+    },
+    {
+     "main": "Branches get thinner",
+     "p": 0.16
+    },
+    {
+     "main": "Leaves in clumps",
+     "p": 0.13
+    },
+    {
+     "main": "Draw the overall shape first",
+     "p": 0.12
+    },
+    {
+     "main": "Use texture for bark",
+     "p": 0.1
+    },
+    {
+     "main": "Light side and shadow side",
+     "p": 0.044
+    },
+    {
+     "main": "Negative space between branches",
+     "p": 0.039
+    },
+    {
+     "main": "Roots flare at the base",
+     "p": 0.035
+    },
+    {
+     "main": "Different species have different shapes",
+     "p": 0.031
+    },
+    {
+     "main": "Branches divide like a Y",
+     "p": 0.0022
+    },
+    {
+     "main": "Leaf masses as spheres",
+     "p": 0.0019
+    },
+    {
+     "main": "Atmospheric perspective for distant trees",
+     "p": 0.0017
+    },
+    {
+     "main": "Bark lines follow the form",
+     "p": 0.0014
+    },
+    {
+     "main": "Silhouette shapes",
+     "p": 0.0013
+    },
+    {
+     "main": "Pine trees are triangular",
+     "p": 0.0011
+    },
+    {
+     "main": "Willows droop",
+     "p": 0.00095
+    },
+    {
+     "main": "Oaks spread wide",
+     "p": 0.00083
+    },
+    {
+     "main": "Avoid lollipop trees",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Draw every leaf",
+    "Branches get thicker at tips",
+    "Use only straight lines"
+   ]
+  },
+  {
+   "id": "drawing:type-of-building-or-city-scene-artists",
+   "prompt": "Name a type of building or city scene artists sketch.",
+   "topic": "Subjects",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Skyline",
+     "p": 0.16
+    },
+    {
+     "main": "Street scene",
+     "p": 0.13
+    },
+    {
+     "main": "House",
+     "p": 0.12
+    },
+    {
+     "main": "Church",
+     "p": 0.1
+    },
+    {
+     "main": "Bridge",
+     "p": 0.086
+    },
+    {
+     "main": "Castle",
+     "p": 0.074
+    },
+    {
+     "main": "Café",
+     "p": 0.038
+    },
+    {
+     "main": "Market",
+     "p": 0.033
+    },
+    {
+     "main": "Train station",
+     "p": 0.03
+    },
+    {
+     "main": "Lighthouse",
+     "p": 0.027
+    },
+    {
+     "main": "Barn",
+     "p": 0.024
+    },
+    {
+     "main": "Skyscraper",
+     "p": 0.021
+    },
+    {
+     "main": "Urban sketching",
+     "p": 0.0019
+    },
+    {
+     "main": "Plein air sketch",
+     "p": 0.0016
+    },
+    {
+     "main": "Alleyway",
+     "p": 0.0014
+    },
+    {
+     "main": "Interior of a room",
+     "p": 0.0012
+    },
+    {
+     "main": "Ruins",
+     "p": 0.0011
+    },
+    {
+     "main": "Cathedral facade",
+     "p": 0.00094
+    },
+    {
+     "main": "Harbor",
+     "p": 0.00082
+    },
+    {
+     "main": "Rooftops",
+     "p": 0.00071
+    },
+    {
+     "main": "Subway platform",
+     "p": 0.00062
+    },
+    {
+     "main": "Storefront",
+     "p": 0.00054
+    },
+    {
+     "main": "Staircase",
+     "p": 0.00047
+    },
+    {
+     "main": "Gazebo",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ear",
+    "Nose",
+    "Elbow"
+   ]
+  },
+  {
+   "id": "drawing:object-or-vehicle-thats-fun-to-draw",
+   "prompt": "Name an object or vehicle that's fun to draw in perspective.",
+   "topic": "Subjects",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Car",
+     "p": 0.16
+    },
+    {
+     "main": "Train",
+     "p": 0.13
+    },
+    {
+     "main": "Box",
+     "p": 0.12
+    },
+    {
+     "main": "Building",
+     "p": 0.1
+    },
+    {
+     "main": "Road",
+     "p": 0.086
+    },
+    {
+     "main": "Bookshelf",
+     "p": 0.074
+    },
+    {
+     "main": "Bicycle",
+     "p": 0.038
+    },
+    {
+     "main": "Airplane",
+     "p": 0.033
+    },
+    {
+     "main": "Boat",
+     "p": 0.03
+    },
+    {
+     "main": "Staircase",
+     "p": 0.027
+    },
+    {
+     "main": "Table",
+     "p": 0.024
+    },
+    {
+     "main": "Bed",
+     "p": 0.021
+    },
+    {
+     "main": "Tank",
+     "p": 0.0019
+    },
+    {
+     "main": "Spaceship",
+     "p": 0.0016
+    },
+    {
+     "main": "Railroad tracks",
+     "p": 0.0014
+    },
+    {
+     "main": "Hallway",
+     "p": 0.0012
+    },
+    {
+     "main": "Bus",
+     "p": 0.0011
+    },
+    {
+     "main": "Truck",
+     "p": 0.00094
+    },
+    {
+     "main": "Motorcycle",
+     "p": 0.00082
+    },
+    {
+     "main": "Chair",
+     "p": 0.00071
+    },
+    {
+     "main": "Fence",
+     "p": 0.00062
+    },
+    {
+     "main": "Bridge",
+     "p": 0.00054
+    },
+    {
+     "main": "Cube",
+     "p": 0.00047
+    },
+    {
+     "main": "Cylinder",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Cloud",
+    "Puddle",
+    "Smoke"
+   ]
+  },
+  {
+   "id": "drawing:principle-of-animation",
+   "prompt": "Name a principle of animation.",
+   "topic": "Illustration",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Squash and stretch",
+     "p": 0.18
+    },
+    {
+     "main": "Anticipation",
+     "p": 0.15
+    },
+    {
+     "main": "Timing",
+     "p": 0.13
+    },
+    {
+     "main": "Exaggeration",
+     "p": 0.11
+    },
+    {
+     "main": "Follow through",
+     "p": 0.097
+    },
+    {
+     "main": "Staging",
+     "p": 0.042
+    },
+    {
+     "main": "Slow in and slow out",
+     "p": 0.038
+    },
+    {
+     "main": "Arcs",
+     "p": 0.034
+    },
+    {
+     "main": "Secondary action",
+     "p": 0.03
+    },
+    {
+     "main": "Appeal",
+     "p": 0.027
+    },
+    {
+     "main": "Straight ahead action",
+     "p": 0.0021
+    },
+    {
+     "main": "Pose to pose",
+     "p": 0.0018
+    },
+    {
+     "main": "Overlapping action",
+     "p": 0.0016
+    },
+    {
+     "main": "Solid drawing",
+     "p": 0.0014
+    },
+    {
+     "main": "The Illusion of Life",
+     "p": 0.0012
+    },
+    {
+     "main": "Frank Thomas",
+     "p": 0.0011
+    },
+    {
+     "main": "Ollie Johnston",
+     "p": 0.00092
+    },
+    {
+     "main": "Ease in",
+     "p": 0.0008
+    },
+    {
+     "main": "Ease out",
+     "p": 0.0007
+    },
+    {
+     "main": "Twelve principles",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Vanishing point",
+    "Rule of thirds",
+    "Crosshatching"
+   ]
+  },
+  {
+   "id": "drawing:style-of-cartoon-or-illustration",
+   "prompt": "Name a style of cartoon or illustration.",
+   "topic": "Illustration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Manga",
+     "p": 0.16
+    },
+    {
+     "main": "Anime",
+     "p": 0.13
+    },
+    {
+     "main": "Chibi",
+     "p": 0.12
+    },
+    {
+     "main": "Comic book",
+     "p": 0.1
+    },
+    {
+     "main": "Caricature",
+     "p": 0.086
+    },
+    {
+     "main": "Cartoon",
+     "p": 0.074
+    },
+    {
+     "main": "Webcomic",
+     "p": 0.038
+    },
+    {
+     "main": "Pixel art",
+     "p": 0.033
+    },
+    {
+     "main": "Minimalist",
+     "p": 0.03
+    },
+    {
+     "main": "Realistic",
+     "p": 0.027
+    },
+    {
+     "main": "Kawaii",
+     "p": 0.024
+    },
+    {
+     "main": "Disney style",
+     "p": 0.021
+    },
+    {
+     "main": "Ligne claire",
+     "p": 0.0019
+    },
+    {
+     "main": "Rubber hose animation",
+     "p": 0.0016
+    },
+    {
+     "main": "Flat design",
+     "p": 0.0014
+    },
+    {
+     "main": "Isometric",
+     "p": 0.0012
+    },
+    {
+     "main": "Retro",
+     "p": 0.0011
+    },
+    {
+     "main": "Graffiti",
+     "p": 0.00094
+    },
+    {
+     "main": "Line art",
+     "p": 0.00082
+    },
+    {
+     "main": "Children's book style",
+     "p": 0.00071
+    },
+    {
+     "main": "Editorial cartoon",
+     "p": 0.00062
+    },
+    {
+     "main": "Newspaper strip",
+     "p": 0.00054
+    },
+    {
+     "main": "Underground comix",
+     "p": 0.00047
+    },
+    {
+     "main": "Art Nouveau style",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Sonnet",
+    "Derivative"
+   ]
+  },
+  {
+   "id": "drawing:famous-animator-or-animation-pioneer",
+   "prompt": "Name a famous animator or animation pioneer.",
+   "topic": "Illustration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Walt Disney",
+     "p": 0.16
+    },
+    {
+     "main": "Hayao Miyazaki",
+     "p": 0.13
+    },
+    {
+     "main": "Chuck Jones",
+     "p": 0.12
+    },
+    {
+     "main": "Tex Avery",
+     "p": 0.1
+    },
+    {
+     "main": "Max Fleischer",
+     "p": 0.086
+    },
+    {
+     "main": "Osamu Tezuka",
+     "p": 0.074
+    },
+    {
+     "main": "Winsor McCay",
+     "p": 0.038
+    },
+    {
+     "main": "Ub Iwerks",
+     "p": 0.033
+    },
+    {
+     "main": "Glen Keane",
+     "p": 0.03
+    },
+    {
+     "main": "Genndy Tartakovsky",
+     "p": 0.027
+    },
+    {
+     "main": "Don Bluth",
+     "p": 0.024
+    },
+    {
+     "main": "Satoshi Kon",
+     "p": 0.021
+    },
+    {
+     "main": "Lotte Reiniger",
+     "p": 0.0019
+    },
+    {
+     "main": "Ralph Bakshi",
+     "p": 0.0016
+    },
+    {
+     "main": "Hanna and Barbera",
+     "p": 0.0014
+    },
+    {
+     "main": "Richard Williams",
+     "p": 0.0012
+    },
+    {
+     "main": "Isao Takahata",
+     "p": 0.0011
+    },
+    {
+     "main": "Bob Clampett",
+     "p": 0.00094
+    },
+    {
+     "main": "Friz Freleng",
+     "p": 0.00082
+    },
+    {
+     "main": "Mary Blair",
+     "p": 0.00071
+    },
+    {
+     "main": "Milt Kahl",
+     "p": 0.00062
+    },
+    {
+     "main": "Nick Park",
+     "p": 0.00054
+    },
+    {
+     "main": "Henry Selick",
+     "p": 0.00047
+    },
+    {
+     "main": "Émile Cohl",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Leonardo da Vinci",
+    "Rembrandt",
+    "Claude Monet"
+   ]
+  },
+  {
+   "id": "drawing:manga-or-anime-art-term",
+   "prompt": "Name a manga or anime art term.",
+   "topic": "Illustration",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Chibi",
+     "p": 0.16
+    },
+    {
+     "main": "Sweat drop",
+     "p": 0.13
+    },
+    {
+     "main": "Speed lines",
+     "p": 0.12
+    },
+    {
+     "main": "Big eyes",
+     "p": 0.1
+    },
+    {
+     "main": "Screentone",
+     "p": 0.086
+    },
+    {
+     "main": "Mangaka",
+     "p": 0.074
+    },
+    {
+     "main": "Super deformed",
+     "p": 0.038
+    },
+    {
+     "main": "Kawaii",
+     "p": 0.033
+    },
+    {
+     "main": "Shonen",
+     "p": 0.03
+    },
+    {
+     "main": "Shojo",
+     "p": 0.027
+    },
+    {
+     "main": "Tankōbon",
+     "p": 0.024
+    },
+    {
+     "main": "Sakuga",
+     "p": 0.021
+    },
+    {
+     "main": "Nosebleed gag",
+     "p": 0.0019
+    },
+    {
+     "main": "Anger vein",
+     "p": 0.0016
+    },
+    {
+     "main": "Emanata",
+     "p": 0.0014
+    },
+    {
+     "main": "Chibi proportions",
+     "p": 0.0012
+    },
+    {
+     "main": "Tsundere design",
+     "p": 0.0011
+    },
+    {
+     "main": "Panel flow right to left",
+     "p": 0.00094
+    },
+    {
+     "main": "Inking with G-pen",
+     "p": 0.00082
+    },
+    {
+     "main": "Kodansha",
+     "p": 0.00071
+    },
+    {
+     "main": "Fan service",
+     "p": 0.00062
+    },
+    {
+     "main": "Moe",
+     "p": 0.00054
+    },
+    {
+     "main": "Hair spikes",
+     "p": 0.00047
+    },
+    {
+     "main": "Sparkle effects",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Sfumato",
+    "Pointillism",
+    "Vanishing point"
+   ]
+  },
+  {
+   "id": "drawing:brand-of-art-supplies",
+   "prompt": "Name a brand of art supplies.",
+   "topic": "Tools and Materials",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Crayola",
+     "p": 0.16
+    },
+    {
+     "main": "Prismacolor",
+     "p": 0.13
+    },
+    {
+     "main": "Copic",
+     "p": 0.12
+    },
+    {
+     "main": "Sharpie",
+     "p": 0.1
+    },
+    {
+     "main": "Faber-Castell",
+     "p": 0.086
+    },
+    {
+     "main": "Staedtler",
+     "p": 0.074
+    },
+    {
+     "main": "Winsor & Newton",
+     "p": 0.038
+    },
+    {
+     "main": "Derwent",
+     "p": 0.033
+    },
+    {
+     "main": "Strathmore",
+     "p": 0.03
+    },
+    {
+     "main": "Canson",
+     "p": 0.027
+    },
+    {
+     "main": "Sakura",
+     "p": 0.024
+    },
+    {
+     "main": "Pentel",
+     "p": 0.021
+    },
+    {
+     "main": "Caran d'Ache",
+     "p": 0.0019
+    },
+    {
+     "main": "Blackwing",
+     "p": 0.0016
+    },
+    {
+     "main": "Tombow",
+     "p": 0.0014
+    },
+    {
+     "main": "Liquitex",
+     "p": 0.0012
+    },
+    {
+     "main": "Golden",
+     "p": 0.0011
+    },
+    {
+     "main": "Koh-i-Noor",
+     "p": 0.00094
+    },
+    {
+     "main": "Uni Posca",
+     "p": 0.00082
+    },
+    {
+     "main": "Arches paper",
+     "p": 0.00071
+    },
+    {
+     "main": "Stabilo",
+     "p": 0.00062
+    },
+    {
+     "main": "Pilot",
+     "p": 0.00054
+    },
+    {
+     "main": "Micron",
+     "p": 0.00047
+    },
+    {
+     "main": "Rhodia",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Nike",
+    "Coca-Cola",
+    "Toyota"
+   ]
+  },
+  {
+   "id": "drawing:type-of-eraser",
+   "prompt": "Name a type of eraser.",
+   "topic": "Tools and Materials",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Pink eraser",
+     "p": 0.16
+    },
+    {
+     "main": "Kneaded eraser",
+     "p": 0.14
+    },
+    {
+     "main": "Vinyl eraser",
+     "p": 0.12
+    },
+    {
+     "main": "Pencil-top eraser",
+     "p": 0.1
+    },
+    {
+     "main": "Gum eraser",
+     "p": 0.088
+    },
+    {
+     "main": "White plastic eraser",
+     "p": 0.076
+    },
+    {
+     "main": "Electric eraser",
+     "p": 0.039
+    },
+    {
+     "main": "Eraser pen",
+     "p": 0.034
+    },
+    {
+     "main": "Mono Zero eraser",
+     "p": 0.031
+    },
+    {
+     "main": "Putty eraser",
+     "p": 0.027
+    },
+    {
+     "main": "Art gum",
+     "p": 0.024
+    },
+    {
+     "main": "Sand eraser",
+     "p": 0.0019
+    },
+    {
+     "main": "Eraser shield",
+     "p": 0.0017
+    },
+    {
+     "main": "Blu Tack",
+     "p": 0.0015
+    },
+    {
+     "main": "Tombow Mono",
+     "p": 0.0013
+    },
+    {
+     "main": "Ink eraser",
+     "p": 0.0011
+    },
+    {
+     "main": "Fiberglass eraser",
+     "p": 0.00096
+    },
+    {
+     "main": "Digital eraser tool",
+     "p": 0.00084
+    },
+    {
+     "main": "Bread as an eraser",
+     "p": 0.00073
+    },
+    {
+     "main": "Click eraser",
+     "p": 0.00063
+    },
+    {
+     "main": "Precision eraser",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Sharpener",
+    "Ruler",
+    "Fixative"
+   ]
+  },
+  {
+   "id": "drawing:type-of-marker-or-pen-artists-use",
+   "prompt": "Name a type of marker or pen artists use.",
+   "topic": "Tools and Materials",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Sharpie",
+     "p": 0.16
+    },
+    {
+     "main": "Fine liner",
+     "p": 0.13
+    },
+    {
+     "main": "Brush pen",
+     "p": 0.12
+    },
+    {
+     "main": "Ballpoint pen",
+     "p": 0.1
+    },
+    {
+     "main": "Felt-tip marker",
+     "p": 0.086
+    },
+    {
+     "main": "Highlighter",
+     "p": 0.074
+    },
+    {
+     "main": "Copic marker",
+     "p": 0.038
+    },
+    {
+     "main": "Fountain pen",
+     "p": 0.033
+    },
+    {
+     "main": "Gel pen",
+     "p": 0.03
+    },
+    {
+     "main": "Dip pen",
+     "p": 0.027
+    },
+    {
+     "main": "Paint marker",
+     "p": 0.024
+    },
+    {
+     "main": "Alcohol marker",
+     "p": 0.021
+    },
+    {
+     "main": "Micron pen",
+     "p": 0.0019
+    },
+    {
+     "main": "Technical pen",
+     "p": 0.0016
+    },
+    {
+     "main": "Water-based marker",
+     "p": 0.0014
+    },
+    {
+     "main": "Chisel tip",
+     "p": 0.0012
+    },
+    {
+     "main": "Bullet tip",
+     "p": 0.0011
+    },
+    {
+     "main": "Calligraphy pen",
+     "p": 0.00094
+    },
+    {
+     "main": "Posca marker",
+     "p": 0.00082
+    },
+    {
+     "main": "Rapidograph",
+     "p": 0.00071
+    },
+    {
+     "main": "Crow quill",
+     "p": 0.00062
+    },
+    {
+     "main": "Blender marker",
+     "p": 0.00054
+    },
+    {
+     "main": "Metallic pen",
+     "p": 0.00047
+    },
+    {
+     "main": "Bamboo pen",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Charcoal stick",
+    "Kneaded eraser",
+    "Easel"
+   ]
+  },
+  {
+   "id": "drawing:type-of-colored-drawing-medium",
+   "prompt": "Name a type of colored drawing medium.",
+   "topic": "Tools and Materials",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Colored pencils",
+     "p": 0.16
+    },
+    {
+     "main": "Crayons",
+     "p": 0.13
+    },
+    {
+     "main": "Oil pastels",
+     "p": 0.12
+    },
+    {
+     "main": "Soft pastels",
+     "p": 0.1
+    },
+    {
+     "main": "Markers",
+     "p": 0.086
+    },
+    {
+     "main": "Chalk",
+     "p": 0.074
+    },
+    {
+     "main": "Watercolor pencils",
+     "p": 0.038
+    },
+    {
+     "main": "Pastel pencils",
+     "p": 0.033
+    },
+    {
+     "main": "Wax crayons",
+     "p": 0.03
+    },
+    {
+     "main": "Conté crayons",
+     "p": 0.027
+    },
+    {
+     "main": "Sidewalk chalk",
+     "p": 0.024
+    },
+    {
+     "main": "Gel crayons",
+     "p": 0.021
+    },
+    {
+     "main": "Water-soluble crayons",
+     "p": 0.0019
+    },
+    {
+     "main": "Neocolor",
+     "p": 0.0016
+    },
+    {
+     "main": "Inktense pencils",
+     "p": 0.0014
+    },
+    {
+     "main": "Graphite powder",
+     "p": 0.0012
+    },
+    {
+     "main": "Colored charcoal",
+     "p": 0.0011
+    },
+    {
+     "main": "Pan pastels",
+     "p": 0.00094
+    },
+    {
+     "main": "Oil sticks",
+     "p": 0.00082
+    },
+    {
+     "main": "Metallic pencils",
+     "p": 0.00071
+    },
+    {
+     "main": "China markers",
+     "p": 0.00062
+    },
+    {
+     "main": "Grease pencils",
+     "p": 0.00054
+    },
+    {
+     "main": "Water-soluble graphite",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Graphite only",
+    "Kneaded eraser",
+    "Fixative"
+   ]
+  },
+  {
+   "id": "drawing:tool-for-measuring-or-making-straight-lines",
+   "prompt": "Name a tool for measuring or making straight lines.",
+   "topic": "Tools and Materials",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Ruler",
+     "p": 0.16
+    },
+    {
+     "main": "T-square",
+     "p": 0.13
+    },
+    {
+     "main": "Triangle",
+     "p": 0.12
+    },
+    {
+     "main": "Protractor",
+     "p": 0.1
+    },
+    {
+     "main": "Compass",
+     "p": 0.086
+    },
+    {
+     "main": "Straightedge",
+     "p": 0.074
+    },
+    {
+     "main": "Yardstick",
+     "p": 0.038
+    },
+    {
+     "main": "Set square",
+     "p": 0.033
+    },
+    {
+     "main": "French curve",
+     "p": 0.03
+    },
+    {
+     "main": "Divider",
+     "p": 0.027
+    },
+    {
+     "main": "Proportional divider",
+     "p": 0.024
+    },
+    {
+     "main": "Drafting board",
+     "p": 0.021
+    },
+    {
+     "main": "Ellipse template",
+     "p": 0.0019
+    },
+    {
+     "main": "Circle template",
+     "p": 0.0016
+    },
+    {
+     "main": "Flexible curve",
+     "p": 0.0014
+    },
+    {
+     "main": "Perspective grid",
+     "p": 0.0012
+    },
+    {
+     "main": "Parallel ruler",
+     "p": 0.0011
+    },
+    {
+     "main": "Viewfinder",
+     "p": 0.00094
+    },
+    {
+     "main": "Plumb line",
+     "p": 0.00082
+    },
+    {
+     "main": "Sighting stick",
+     "p": 0.00071
+    },
+    {
+     "main": "Scale ruler",
+     "p": 0.00062
+    },
+    {
+     "main": "Architect's scale",
+     "p": 0.00054
+    },
+    {
+     "main": "Laser level",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Kneaded eraser",
+    "Blending stump",
+    "Fixative"
+   ]
+  },
+  {
+   "id": "drawing:way-to-sharpen-or-care-for-drawing",
+   "prompt": "Name a way to sharpen or care for drawing tools.",
+   "topic": "Tools and Materials",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Pencil sharpener",
+     "p": 0.18
+    },
+    {
+     "main": "Sandpaper block",
+     "p": 0.15
+    },
+    {
+     "main": "Craft knife",
+     "p": 0.13
+    },
+    {
+     "main": "Cap your markers",
+     "p": 0.11
+    },
+    {
+     "main": "Store pencils flat",
+     "p": 0.097
+    },
+    {
+     "main": "Clean erasers",
+     "p": 0.042
+    },
+    {
+     "main": "Electric sharpener",
+     "p": 0.038
+    },
+    {
+     "main": "Hand-crank sharpener",
+     "p": 0.034
+    },
+    {
+     "main": "Long-point sharpener",
+     "p": 0.03
+    },
+    {
+     "main": "Sharpen charcoal with sandpaper",
+     "p": 0.027
+    },
+    {
+     "main": "Sanding pad",
+     "p": 0.0021
+    },
+    {
+     "main": "Clean brushes with soap",
+     "p": 0.0018
+    },
+    {
+     "main": "Reshape brush tips",
+     "p": 0.0016
+    },
+    {
+     "main": "Store pastels in foam",
+     "p": 0.0014
+    },
+    {
+     "main": "Avoid dropping pencils",
+     "p": 0.0012
+    },
+    {
+     "main": "Refill ink cartridges",
+     "p": 0.0011
+    },
+    {
+     "main": "Replace nibs",
+     "p": 0.00092
+    },
+    {
+     "main": "Keep paper dry",
+     "p": 0.0008
+    },
+    {
+     "main": "Clean kneaded eraser by stretching",
+     "p": 0.0007
+    },
+    {
+     "main": "Use fixative outdoors",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Leave caps off",
+    "Store pencils in water",
+    "Boil brushes"
+   ]
+  },
+  {
+   "id": "drawing:way-to-protect-or-display-finished-art",
+   "prompt": "Name a way to protect or display finished art.",
+   "topic": "Tools and Materials",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Frame it",
+     "p": 0.16
+    },
+    {
+     "main": "Fixative spray",
+     "p": 0.14
+    },
+    {
+     "main": "Mat board",
+     "p": 0.12
+    },
+    {
+     "main": "Portfolio",
+     "p": 0.1
+    },
+    {
+     "main": "Glass",
+     "p": 0.088
+    },
+    {
+     "main": "Sketchbook",
+     "p": 0.076
+    },
+    {
+     "main": "Plastic sleeve",
+     "p": 0.039
+    },
+    {
+     "main": "Hairspray as fixative",
+     "p": 0.034
+    },
+    {
+     "main": "Acid-free paper",
+     "p": 0.031
+    },
+    {
+     "main": "UV glass",
+     "p": 0.027
+    },
+    {
+     "main": "Scan it",
+     "p": 0.024
+    },
+    {
+     "main": "Glassine paper",
+     "p": 0.0019
+    },
+    {
+     "main": "Archival box",
+     "p": 0.0017
+    },
+    {
+     "main": "Shadow box",
+     "p": 0.0015
+    },
+    {
+     "main": "Hanging wire",
+     "p": 0.0013
+    },
+    {
+     "main": "Art gallery",
+     "p": 0.0011
+    },
+    {
+     "main": "Online portfolio",
+     "p": 0.00096
+    },
+    {
+     "main": "Spray varnish",
+     "p": 0.00084
+    },
+    {
+     "main": "Interleaving sheets",
+     "p": 0.00073
+    },
+    {
+     "main": "Dry mounting",
+     "p": 0.00063
+    },
+    {
+     "main": "Flat file",
+     "p": 0.00055
+    },
+    {
+     "main": "Museum mounting",
+     "p": 0.00048
+    },
+    {
+     "main": "Social media",
+     "p": 0.00042
+    }
+   ],
+   "decoys": [
+    "Leave it in sunlight",
+    "Fold it",
+    "Store it wet"
+   ]
+  },
+  {
+   "id": "drawing:blending-tool-or-method",
+   "prompt": "Name a blending tool or method.",
+   "topic": "Techniques",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Blending stump",
+     "p": 0.16
+    },
+    {
+     "main": "Tortillon",
+     "p": 0.14
+    },
+    {
+     "main": "Finger",
+     "p": 0.12
+    },
+    {
+     "main": "Tissue",
+     "p": 0.1
+    },
+    {
+     "main": "Cotton swab",
+     "p": 0.088
+    },
+    {
+     "main": "Chamois",
+     "p": 0.076
+    },
+    {
+     "main": "Paper towel",
+     "p": 0.039
+    },
+    {
+     "main": "Blending pencil",
+     "p": 0.034
+    },
+    {
+     "main": "Colorless blender marker",
+     "p": 0.031
+    },
+    {
+     "main": "Makeup brush",
+     "p": 0.027
+    },
+    {
+     "main": "Kneaded eraser lifting",
+     "p": 0.024
+    },
+    {
+     "main": "Solvent for colored pencils",
+     "p": 0.0019
+    },
+    {
+     "main": "Baby oil",
+     "p": 0.0017
+    },
+    {
+     "main": "Odorless mineral spirits",
+     "p": 0.0015
+    },
+    {
+     "main": "Burnishing",
+     "p": 0.0013
+    },
+    {
+     "main": "Layering",
+     "p": 0.0011
+    },
+    {
+     "main": "Feathering",
+     "p": 0.00096
+    },
+    {
+     "main": "Smudging",
+     "p": 0.00084
+    },
+    {
+     "main": "Sponge",
+     "p": 0.00073
+    },
+    {
+     "main": "Brush with graphite powder",
+     "p": 0.00063
+    },
+    {
+     "main": "Felt pad",
+     "p": 0.00055
+    },
+    {
+     "main": "Q-tip",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Ruler",
+    "Compass",
+    "Stencil"
+   ]
+  },
+  {
+   "id": "drawing:technique-used-with-colored-pencils",
+   "prompt": "Name a technique used with colored pencils.",
+   "topic": "Techniques",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Layering",
+     "p": 0.18
+    },
+    {
+     "main": "Burnishing",
+     "p": 0.15
+    },
+    {
+     "main": "Blending",
+     "p": 0.13
+    },
+    {
+     "main": "Shading",
+     "p": 0.11
+    },
+    {
+     "main": "Hatching",
+     "p": 0.096
+    },
+    {
+     "main": "Light pressure",
+     "p": 0.042
+    },
+    {
+     "main": "Solvent blending",
+     "p": 0.038
+    },
+    {
+     "main": "Scumbling",
+     "p": 0.034
+    },
+    {
+     "main": "Impressed lines",
+     "p": 0.03
+    },
+    {
+     "main": "Color mixing on paper",
+     "p": 0.027
+    },
+    {
+     "main": "Indenting",
+     "p": 0.0021
+    },
+    {
+     "main": "Sgraffito",
+     "p": 0.0018
+    },
+    {
+     "main": "Frottage",
+     "p": 0.0016
+    },
+    {
+     "main": "Stippling",
+     "p": 0.0014
+    },
+    {
+     "main": "Optical mixing",
+     "p": 0.0012
+    },
+    {
+     "main": "Underpainting",
+     "p": 0.0011
+    },
+    {
+     "main": "Complementary underlayers",
+     "p": 0.00092
+    },
+    {
+     "main": "Dry blending",
+     "p": 0.0008
+    },
+    {
+     "main": "Fixing wax bloom",
+     "p": 0.00069
+    },
+    {
+     "main": "Pencil strokes direction",
+     "p": 0.0006
+    },
+    {
+     "main": "Tinting",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Wet-on-wet painting",
+    "Fresco",
+    "Glassblowing"
+   ]
+  },
+  {
+   "id": "drawing:technique-used-with-markers",
+   "prompt": "Name a technique used with markers.",
+   "topic": "Techniques",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Layering",
+     "p": 0.18
+    },
+    {
+     "main": "Blending",
+     "p": 0.15
+    },
+    {
+     "main": "Flicking",
+     "p": 0.13
+    },
+    {
+     "main": "Hatching",
+     "p": 0.11
+    },
+    {
+     "main": "Gradients",
+     "p": 0.097
+    },
+    {
+     "main": "Feathering",
+     "p": 0.042
+    },
+    {
+     "main": "Wet-on-wet blending",
+     "p": 0.038
+    },
+    {
+     "main": "Colorless blender",
+     "p": 0.034
+    },
+    {
+     "main": "Streak-free coloring",
+     "p": 0.03
+    },
+    {
+     "main": "Tip-to-tip blending",
+     "p": 0.027
+    },
+    {
+     "main": "Small circular strokes",
+     "p": 0.0021
+    },
+    {
+     "main": "Light to dark",
+     "p": 0.0018
+    },
+    {
+     "main": "Bleeding control",
+     "p": 0.0016
+    },
+    {
+     "main": "Chisel tip strokes",
+     "p": 0.0014
+    },
+    {
+     "main": "Brush tip strokes",
+     "p": 0.0012
+    },
+    {
+     "main": "Saturation buildup",
+     "p": 0.0011
+    },
+    {
+     "main": "Copic markers on bristol",
+     "p": 0.00092
+    },
+    {
+     "main": "Smooth paper",
+     "p": 0.0008
+    },
+    {
+     "main": "Dot work",
+     "p": 0.0007
+    },
+    {
+     "main": "Shadows with grays",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Fresco",
+    "Glazing with oil",
+    "Impasto"
+   ]
+  },
+  {
+   "id": "drawing:watercolor-technique",
+   "prompt": "Name a watercolor technique.",
+   "topic": "Techniques",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Wet-on-wet",
+     "p": 0.16
+    },
+    {
+     "main": "Wet-on-dry",
+     "p": 0.13
+    },
+    {
+     "main": "Wash",
+     "p": 0.12
+    },
+    {
+     "main": "Glazing",
+     "p": 0.1
+    },
+    {
+     "main": "Dry brush",
+     "p": 0.086
+    },
+    {
+     "main": "Lifting",
+     "p": 0.074
+    },
+    {
+     "main": "Graded wash",
+     "p": 0.038
+    },
+    {
+     "main": "Flat wash",
+     "p": 0.033
+    },
+    {
+     "main": "Salt texture",
+     "p": 0.03
+    },
+    {
+     "main": "Masking fluid",
+     "p": 0.027
+    },
+    {
+     "main": "Splattering",
+     "p": 0.024
+    },
+    {
+     "main": "Blooms",
+     "p": 0.021
+    },
+    {
+     "main": "Variegated wash",
+     "p": 0.0019
+    },
+    {
+     "main": "Back runs",
+     "p": 0.0016
+    },
+    {
+     "main": "Cauliflowers",
+     "p": 0.0014
+    },
+    {
+     "main": "Negative painting",
+     "p": 0.0012
+    },
+    {
+     "main": "Granulation",
+     "p": 0.0011
+    },
+    {
+     "main": "Sponging",
+     "p": 0.00094
+    },
+    {
+     "main": "Plastic wrap texture",
+     "p": 0.00082
+    },
+    {
+     "main": "Tilting the paper",
+     "p": 0.00071
+    },
+    {
+     "main": "Alcohol drops",
+     "p": 0.00062
+    },
+    {
+     "main": "Sgraffito",
+     "p": 0.00054
+    },
+    {
+     "main": "Charging color",
+     "p": 0.00047
+    },
+    {
+     "main": "Rubbing alcohol effects",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Impasto",
+    "Burnishing",
+    "Crosshatching"
+   ]
+  },
+  {
+   "id": "drawing:drawing-exercise-for-beginners",
+   "prompt": "Name a drawing exercise for beginners.",
+   "topic": "Techniques",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Draw a sphere",
+     "p": 0.16
+    },
+    {
+     "main": "Draw a cube",
+     "p": 0.13
+    },
+    {
+     "main": "Contour drawing",
+     "p": 0.12
+    },
+    {
+     "main": "Blind contour",
+     "p": 0.1
+    },
+    {
+     "main": "Gesture drawing",
+     "p": 0.086
+    },
+    {
+     "main": "Value scale",
+     "p": 0.074
+    },
+    {
+     "main": "Upside-down drawing",
+     "p": 0.038
+    },
+    {
+     "main": "Copy a master drawing",
+     "p": 0.033
+    },
+    {
+     "main": "Draw your hand",
+     "p": 0.03
+    },
+    {
+     "main": "Still life",
+     "p": 0.027
+    },
+    {
+     "main": "Grid drawing",
+     "p": 0.024
+    },
+    {
+     "main": "Draw from a photo",
+     "p": 0.021
+    },
+    {
+     "main": "30-day challenge",
+     "p": 0.0019
+    },
+    {
+     "main": "Inktober",
+     "p": 0.0016
+    },
+    {
+     "main": "One-line drawing",
+     "p": 0.0014
+    },
+    {
+     "main": "Timed sketches",
+     "p": 0.0012
+    },
+    {
+     "main": "Negative space drawing",
+     "p": 0.0011
+    },
+    {
+     "main": "Draw with your nondominant hand",
+     "p": 0.00094
+    },
+    {
+     "main": "Thumbnail sketches",
+     "p": 0.00082
+    },
+    {
+     "main": "Shading ellipses",
+     "p": 0.00071
+    },
+    {
+     "main": "Ghosting lines",
+     "p": 0.00062
+    },
+    {
+     "main": "Daily sketch habit",
+     "p": 0.00054
+    },
+    {
+     "main": "Line confidence drills",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Write an essay",
+    "Solve an equation",
+    "Read a novel"
+   ]
+  },
+  {
+   "id": "drawing:source-of-light-used-in-drawings",
+   "prompt": "Name a source of light used in drawings.",
+   "topic": "Value",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Sun",
+     "p": 0.16
+    },
+    {
+     "main": "Lamp",
+     "p": 0.13
+    },
+    {
+     "main": "Window",
+     "p": 0.12
+    },
+    {
+     "main": "Candle",
+     "p": 0.1
+    },
+    {
+     "main": "Moon",
+     "p": 0.086
+    },
+    {
+     "main": "Flashlight",
+     "p": 0.074
+    },
+    {
+     "main": "Fire",
+     "p": 0.038
+    },
+    {
+     "main": "Streetlight",
+     "p": 0.033
+    },
+    {
+     "main": "Spotlight",
+     "p": 0.03
+    },
+    {
+     "main": "Neon sign",
+     "p": 0.027
+    },
+    {
+     "main": "Lightning",
+     "p": 0.024
+    },
+    {
+     "main": "Fireplace",
+     "p": 0.021
+    },
+    {
+     "main": "Rim light",
+     "p": 0.0019
+    },
+    {
+     "main": "Backlight",
+     "p": 0.0016
+    },
+    {
+     "main": "Overcast sky",
+     "p": 0.0014
+    },
+    {
+     "main": "Reflected light",
+     "p": 0.0012
+    },
+    {
+     "main": "Ambient light",
+     "p": 0.0011
+    },
+    {
+     "main": "Bounced light",
+     "p": 0.00094
+    },
+    {
+     "main": "Studio lights",
+     "p": 0.00082
+    },
+    {
+     "main": "Screen glow",
+     "p": 0.00071
+    },
+    {
+     "main": "Lantern",
+     "p": 0.00062
+    },
+    {
+     "main": "Bioluminescence",
+     "p": 0.00054
+    },
+    {
+     "main": "Torch",
+     "p": 0.00047
+    },
+    {
+     "main": "Headlights",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Shadow",
+    "Charcoal",
+    "Eraser"
+   ]
+  },
+  {
+   "id": "drawing:type-of-shadow",
+   "prompt": "Name a type of shadow.",
+   "topic": "Value",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cast shadow",
+     "p": 0.18
+    },
+    {
+     "main": "Form shadow",
+     "p": 0.15
+    },
+    {
+     "main": "Core shadow",
+     "p": 0.13
+    },
+    {
+     "main": "Drop shadow",
+     "p": 0.11
+    },
+    {
+     "main": "Shadow side",
+     "p": 0.097
+    },
+    {
+     "main": "Occlusion shadow",
+     "p": 0.042
+    },
+    {
+     "main": "Contact shadow",
+     "p": 0.038
+    },
+    {
+     "main": "Soft shadow",
+     "p": 0.034
+    },
+    {
+     "main": "Hard shadow",
+     "p": 0.03
+    },
+    {
+     "main": "Umbra",
+     "p": 0.027
+    },
+    {
+     "main": "Penumbra",
+     "p": 0.0021
+    },
+    {
+     "main": "Ambient occlusion",
+     "p": 0.0018
+    },
+    {
+     "main": "Terminator",
+     "p": 0.0016
+    },
+    {
+     "main": "Reflected light in shadow",
+     "p": 0.0014
+    },
+    {
+     "main": "Attached shadow",
+     "p": 0.0012
+    },
+    {
+     "main": "Shadow edge",
+     "p": 0.0011
+    },
+    {
+     "main": "Colored shadows",
+     "p": 0.00092
+    },
+    {
+     "main": "Long shadows at sunset",
+     "p": 0.0008
+    },
+    {
+     "main": "Shadow shape",
+     "p": 0.0007
+    },
+    {
+     "main": "Crevice shadow",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Highlight",
+    "Midtone",
+    "Tint"
+   ]
+  },
+  {
+   "id": "drawing:way-to-make-a-focal-point-stand",
+   "prompt": "Name a way to make a focal point stand out.",
+   "topic": "Composition",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Contrast",
+     "p": 0.16
+    },
+    {
+     "main": "Color",
+     "p": 0.14
+    },
+    {
+     "main": "Size",
+     "p": 0.12
+    },
+    {
+     "main": "Placement",
+     "p": 0.1
+    },
+    {
+     "main": "Detail",
+     "p": 0.088
+    },
+    {
+     "main": "Isolation",
+     "p": 0.076
+    },
+    {
+     "main": "Leading lines",
+     "p": 0.039
+    },
+    {
+     "main": "Framing",
+     "p": 0.034
+    },
+    {
+     "main": "Light",
+     "p": 0.031
+    },
+    {
+     "main": "Sharp edges",
+     "p": 0.027
+    },
+    {
+     "main": "Convergence",
+     "p": 0.024
+    },
+    {
+     "main": "Rule of thirds placement",
+     "p": 0.0019
+    },
+    {
+     "main": "Value contrast",
+     "p": 0.0017
+    },
+    {
+     "main": "Saturation",
+     "p": 0.0015
+    },
+    {
+     "main": "Texture change",
+     "p": 0.0013
+    },
+    {
+     "main": "Anomaly",
+     "p": 0.0011
+    },
+    {
+     "main": "Eye direction of figures",
+     "p": 0.00096
+    },
+    {
+     "main": "Vignetting",
+     "p": 0.00084
+    },
+    {
+     "main": "Depth of field blur",
+     "p": 0.00073
+    },
+    {
+     "main": "Negative space",
+     "p": 0.00063
+    },
+    {
+     "main": "Line of sight",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Make everything the same",
+    "Center everything equally",
+    "Remove contrast"
+   ]
+  },
+  {
+   "id": "drawing:way-to-plan-a-drawing-before-starting",
+   "prompt": "Name a way to plan a drawing before starting.",
+   "topic": "Composition",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Thumbnail sketch",
+     "p": 0.18
+    },
+    {
+     "main": "Rough sketch",
+     "p": 0.15
+    },
+    {
+     "main": "Reference photos",
+     "p": 0.13
+    },
+    {
+     "main": "Grid",
+     "p": 0.11
+    },
+    {
+     "main": "Light outline",
+     "p": 0.096
+    },
+    {
+     "main": "Mood board",
+     "p": 0.042
+    },
+    {
+     "main": "Value study",
+     "p": 0.038
+    },
+    {
+     "main": "Color study",
+     "p": 0.034
+    },
+    {
+     "main": "Composition sketch",
+     "p": 0.03
+    },
+    {
+     "main": "Brainstorming",
+     "p": 0.027
+    },
+    {
+     "main": "Storyboard",
+     "p": 0.0021
+    },
+    {
+     "main": "Silhouette studies",
+     "p": 0.0018
+    },
+    {
+     "main": "Notan study",
+     "p": 0.0016
+    },
+    {
+     "main": "Viewfinder",
+     "p": 0.0014
+    },
+    {
+     "main": "Mind map",
+     "p": 0.0012
+    },
+    {
+     "main": "Proportional measuring",
+     "p": 0.0011
+    },
+    {
+     "main": "Ghosting",
+     "p": 0.00092
+    },
+    {
+     "main": "Blocking in shapes",
+     "p": 0.0008
+    },
+    {
+     "main": "Transfer paper",
+     "p": 0.00069
+    },
+    {
+     "main": "Lightbox tracing",
+     "p": 0.0006
+    },
+    {
+     "main": "Perspective grid",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Ink everything first",
+    "Skip planning",
+    "Start with tiny details"
+   ]
+  },
+  {
+   "id": "drawing:digital-drawing-app-or-program",
+   "prompt": "Name a digital drawing app or program.",
+   "topic": "Digital Art",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Procreate",
+     "p": 0.16
+    },
+    {
+     "main": "Photoshop",
+     "p": 0.13
+    },
+    {
+     "main": "Adobe Illustrator",
+     "p": 0.12
+    },
+    {
+     "main": "Clip Studio Paint",
+     "p": 0.1
+    },
+    {
+     "main": "Krita",
+     "p": 0.086
+    },
+    {
+     "main": "MS Paint",
+     "p": 0.074
+    },
+    {
+     "main": "Sketchbook",
+     "p": 0.038
+    },
+    {
+     "main": "Ibis Paint",
+     "p": 0.033
+    },
+    {
+     "main": "Medibang",
+     "p": 0.03
+    },
+    {
+     "main": "Corel Painter",
+     "p": 0.027
+    },
+    {
+     "main": "Affinity Designer",
+     "p": 0.024
+    },
+    {
+     "main": "GIMP",
+     "p": 0.021
+    },
+    {
+     "main": "Paint Tool SAI",
+     "p": 0.0019
+    },
+    {
+     "main": "Rebelle",
+     "p": 0.0016
+    },
+    {
+     "main": "Infinite Painter",
+     "p": 0.0014
+    },
+    {
+     "main": "ArtRage",
+     "p": 0.0012
+    },
+    {
+     "main": "Fresco",
+     "p": 0.0011
+    },
+    {
+     "main": "Inkscape",
+     "p": 0.00094
+    },
+    {
+     "main": "Blender Grease Pencil",
+     "p": 0.00082
+    },
+    {
+     "main": "Paintstorm",
+     "p": 0.00071
+    },
+    {
+     "main": "Aseprite",
+     "p": 0.00062
+    },
+    {
+     "main": "Tayasui Sketches",
+     "p": 0.00054
+    },
+    {
+     "main": "Concepts",
+     "p": 0.00047
+    },
+    {
+     "main": "Vectornator",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Microsoft Word",
+    "Excel",
+    "Spotify"
+   ]
+  },
+  {
+   "id": "drawing:piece-of-hardware-for-digital-drawing",
+   "prompt": "Name a piece of hardware for digital drawing.",
+   "topic": "Digital Art",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "iPad",
+     "p": 0.16
+    },
+    {
+     "main": "Apple Pencil",
+     "p": 0.13
+    },
+    {
+     "main": "Drawing tablet",
+     "p": 0.12
+    },
+    {
+     "main": "Stylus",
+     "p": 0.1
+    },
+    {
+     "main": "Wacom tablet",
+     "p": 0.086
+    },
+    {
+     "main": "Computer",
+     "p": 0.074
+    },
+    {
+     "main": "Pen display",
+     "p": 0.038
+    },
+    {
+     "main": "Cintiq",
+     "p": 0.033
+    },
+    {
+     "main": "Surface Pro",
+     "p": 0.03
+    },
+    {
+     "main": "Huion tablet",
+     "p": 0.027
+    },
+    {
+     "main": "XP-Pen",
+     "p": 0.024
+    },
+    {
+     "main": "Monitor",
+     "p": 0.021
+    },
+    {
+     "main": "Galaxy Tab with S Pen",
+     "p": 0.0019
+    },
+    {
+     "main": "Pressure-sensitive pen",
+     "p": 0.0016
+    },
+    {
+     "main": "Paper-like screen protector",
+     "p": 0.0014
+    },
+    {
+     "main": "Drawing glove",
+     "p": 0.0012
+    },
+    {
+     "main": "Express keys",
+     "p": 0.0011
+    },
+    {
+     "main": "Color-calibrated monitor",
+     "p": 0.00094
+    },
+    {
+     "main": "Laptop",
+     "p": 0.00082
+    },
+    {
+     "main": "Light pad",
+     "p": 0.00071
+    },
+    {
+     "main": "Smartphone",
+     "p": 0.00062
+    },
+    {
+     "main": "Remarkable tablet",
+     "p": 0.00054
+    },
+    {
+     "main": "Graphics card",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Easel",
+    "Kneaded eraser",
+    "Charcoal"
+   ]
+  },
+  {
+   "id": "drawing:online-art-community-or-platform-where-artists",
+   "prompt": "Name an online art community or platform where artists share work.",
+   "topic": "Digital Art",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Instagram",
+     "p": 0.16
+    },
+    {
+     "main": "DeviantArt",
+     "p": 0.13
+    },
+    {
+     "main": "ArtStation",
+     "p": 0.12
+    },
+    {
+     "main": "Pinterest",
+     "p": 0.1
+    },
+    {
+     "main": "YouTube",
+     "p": 0.086
+    },
+    {
+     "main": "TikTok",
+     "p": 0.074
+    },
+    {
+     "main": "Behance",
+     "p": 0.038
+    },
+    {
+     "main": "Tumblr",
+     "p": 0.033
+    },
+    {
+     "main": "Pixiv",
+     "p": 0.03
+    },
+    {
+     "main": "Reddit art communities",
+     "p": 0.027
+    },
+    {
+     "main": "Dribbble",
+     "p": 0.024
+    },
+    {
+     "main": "Webtoon",
+     "p": 0.021
+    },
+    {
+     "main": "Newgrounds",
+     "p": 0.0019
+    },
+    {
+     "main": "Twitch art streams",
+     "p": 0.0016
+    },
+    {
+     "main": "Patreon",
+     "p": 0.0014
+    },
+    {
+     "main": "Etsy",
+     "p": 0.0012
+    },
+    {
+     "main": "Redbubble",
+     "p": 0.0011
+    },
+    {
+     "main": "Ko-fi",
+     "p": 0.00094
+    },
+    {
+     "main": "Cara",
+     "p": 0.00082
+    },
+    {
+     "main": "Bluesky",
+     "p": 0.00071
+    },
+    {
+     "main": "Tapas",
+     "p": 0.00062
+    },
+    {
+     "main": "Imgur",
+     "p": 0.00054
+    },
+    {
+     "main": "Society6",
+     "p": 0.00047
+    },
+    {
+     "main": "Inktober hashtag",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Microsoft Word",
+    "Spreadsheet",
+    "Calculator"
+   ]
+  },
+  {
+   "id": "drawing:part-of-a-comic-book-page",
+   "prompt": "Name a part of a comic book page.",
+   "topic": "Illustration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Panel",
+     "p": 0.16
+    },
+    {
+     "main": "Speech bubble",
+     "p": 0.13
+    },
+    {
+     "main": "Thought bubble",
+     "p": 0.12
+    },
+    {
+     "main": "Caption",
+     "p": 0.1
+    },
+    {
+     "main": "Gutter",
+     "p": 0.086
+    },
+    {
+     "main": "Splash page",
+     "p": 0.074
+    },
+    {
+     "main": "Sound effect",
+     "p": 0.038
+    },
+    {
+     "main": "Border",
+     "p": 0.033
+    },
+    {
+     "main": "Tier",
+     "p": 0.03
+    },
+    {
+     "main": "Inset panel",
+     "p": 0.027
+    },
+    {
+     "main": "Title page",
+     "p": 0.024
+    },
+    {
+     "main": "Credits",
+     "p": 0.021
+    },
+    {
+     "main": "Bleed",
+     "p": 0.0019
+    },
+    {
+     "main": "Tail of a speech balloon",
+     "p": 0.0016
+    },
+    {
+     "main": "Lettering",
+     "p": 0.0014
+    },
+    {
+     "main": "Page turn reveal",
+     "p": 0.0012
+    },
+    {
+     "main": "Establishing shot",
+     "p": 0.0011
+    },
+    {
+     "main": "Double-page spread",
+     "p": 0.00094
+    },
+    {
+     "main": "Cover",
+     "p": 0.00082
+    },
+    {
+     "main": "Narration box",
+     "p": 0.00071
+    },
+    {
+     "main": "Onomatopoeia",
+     "p": 0.00062
+    },
+    {
+     "main": "Panel transition",
+     "p": 0.00054
+    },
+    {
+     "main": "Splash panel",
+     "p": 0.00047
+    },
+    {
+     "main": "Masthead",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Vanishing point",
+    "Kneaded eraser",
+    "Easel"
+   ]
+  },
+  {
+   "id": "drawing:job-on-a-comic-book-or-graphic",
+   "prompt": "Name a job on a comic book or graphic novel team.",
+   "topic": "Illustration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Writer",
+     "p": 0.16
+    },
+    {
+     "main": "Penciler",
+     "p": 0.14
+    },
+    {
+     "main": "Inker",
+     "p": 0.12
+    },
+    {
+     "main": "Colorist",
+     "p": 0.1
+    },
+    {
+     "main": "Letterer",
+     "p": 0.088
+    },
+    {
+     "main": "Editor",
+     "p": 0.076
+    },
+    {
+     "main": "Cover artist",
+     "p": 0.039
+    },
+    {
+     "main": "Artist",
+     "p": 0.034
+    },
+    {
+     "main": "Flatter",
+     "p": 0.031
+    },
+    {
+     "main": "Creator",
+     "p": 0.027
+    },
+    {
+     "main": "Publisher",
+     "p": 0.024
+    },
+    {
+     "main": "Background artist",
+     "p": 0.0019
+    },
+    {
+     "main": "Assistant",
+     "p": 0.0017
+    },
+    {
+     "main": "Storyboard artist",
+     "p": 0.0015
+    },
+    {
+     "main": "Script writer",
+     "p": 0.0013
+    },
+    {
+     "main": "Layout artist",
+     "p": 0.0011
+    },
+    {
+     "main": "Variant cover artist",
+     "p": 0.00096
+    },
+    {
+     "main": "Tone artist",
+     "p": 0.00084
+    },
+    {
+     "main": "Mangaka assistant",
+     "p": 0.00073
+    },
+    {
+     "main": "Production designer",
+     "p": 0.00063
+    },
+    {
+     "main": "Translator",
+     "p": 0.00055
+    },
+    {
+     "main": "Character designer",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Plumber",
+    "Pilot",
+    "Chef"
+   ]
+  },
+  {
+   "id": "drawing:famous-comic-strip-or-graphic-novel",
+   "prompt": "Name a famous comic strip or graphic novel.",
+   "topic": "Illustration",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Peanuts",
+     "p": 0.16
+    },
+    {
+     "main": "Calvin and Hobbes",
+     "p": 0.13
+    },
+    {
+     "main": "Garfield",
+     "p": 0.12
+    },
+    {
+     "main": "Maus",
+     "p": 0.1
+    },
+    {
+     "main": "Watchmen",
+     "p": 0.086
+    },
+    {
+     "main": "The Far Side",
+     "p": 0.074
+    },
+    {
+     "main": "Persepolis",
+     "p": 0.038
+    },
+    {
+     "main": "Dilbert",
+     "p": 0.033
+    },
+    {
+     "main": "Doonesbury",
+     "p": 0.03
+    },
+    {
+     "main": "Bone",
+     "p": 0.027
+    },
+    {
+     "main": "Hilda",
+     "p": 0.024
+    },
+    {
+     "main": "Smile",
+     "p": 0.021
+    },
+    {
+     "main": "Krazy Kat",
+     "p": 0.0019
+    },
+    {
+     "main": "Little Nemo in Slumberland",
+     "p": 0.0016
+    },
+    {
+     "main": "Pogo",
+     "p": 0.0014
+    },
+    {
+     "main": "Fun Home",
+     "p": 0.0012
+    },
+    {
+     "main": "Asterix",
+     "p": 0.0011
+    },
+    {
+     "main": "Tintin",
+     "p": 0.00094
+    },
+    {
+     "main": "Akira",
+     "p": 0.00082
+    },
+    {
+     "main": "Blankets",
+     "p": 0.00071
+    },
+    {
+     "main": "Dog Man",
+     "p": 0.00062
+    },
+    {
+     "main": "Diary of a Wimpy Kid",
+     "p": 0.00054
+    },
+    {
+     "main": "New Kid",
+     "p": 0.00047
+    },
+    {
+     "main": "The Arrival",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "Moby-Dick",
+    "The Odyssey"
+   ]
+  },
+  {
+   "id": "drawing:famous-cartoon-character-known-for-its-simple",
+   "prompt": "Name a famous cartoon character known for its simple design.",
+   "topic": "Illustration",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Mickey Mouse",
+     "p": 0.16
+    },
+    {
+     "main": "Charlie Brown",
+     "p": 0.13
+    },
+    {
+     "main": "SpongeBob SquarePants",
+     "p": 0.12
+    },
+    {
+     "main": "Hello Kitty",
+     "p": 0.1
+    },
+    {
+     "main": "Pikachu",
+     "p": 0.086
+    },
+    {
+     "main": "Snoopy",
+     "p": 0.074
+    },
+    {
+     "main": "Homer Simpson",
+     "p": 0.038
+    },
+    {
+     "main": "Bugs Bunny",
+     "p": 0.033
+    },
+    {
+     "main": "Mario",
+     "p": 0.03
+    },
+    {
+     "main": "Pac-Man",
+     "p": 0.027
+    },
+    {
+     "main": "Miffy",
+     "p": 0.024
+    },
+    {
+     "main": "Garfield",
+     "p": 0.021
+    },
+    {
+     "main": "Felix the Cat",
+     "p": 0.0019
+    },
+    {
+     "main": "Betty Boop",
+     "p": 0.0016
+    },
+    {
+     "main": "Popeye",
+     "p": 0.0014
+    },
+    {
+     "main": "Totoro",
+     "p": 0.0012
+    },
+    {
+     "main": "Kirby",
+     "p": 0.0011
+    },
+    {
+     "main": "Stewie Griffin",
+     "p": 0.00094
+    },
+    {
+     "main": "Dilbert",
+     "p": 0.00082
+    },
+    {
+     "main": "Pusheen",
+     "p": 0.00071
+    },
+    {
+     "main": "Tintin",
+     "p": 0.00062
+    },
+    {
+     "main": "Astro Boy",
+     "p": 0.00054
+    },
+    {
+     "main": "Calvin",
+     "p": 0.00047
+    },
+    {
+     "main": "Doraemon",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "David",
+    "The Thinker"
+   ]
+  },
+  {
+   "id": "drawing:childrens-book-illustrator",
+   "prompt": "Name a children's book illustrator.",
+   "topic": "Illustration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Dr. Seuss",
+     "p": 0.16
+    },
+    {
+     "main": "Eric Carle",
+     "p": 0.13
+    },
+    {
+     "main": "Maurice Sendak",
+     "p": 0.12
+    },
+    {
+     "main": "Beatrix Potter",
+     "p": 0.1
+    },
+    {
+     "main": "Mo Willems",
+     "p": 0.086
+    },
+    {
+     "main": "Shel Silverstein",
+     "p": 0.074
+    },
+    {
+     "main": "Jan Brett",
+     "p": 0.038
+    },
+    {
+     "main": "Chris Van Allsburg",
+     "p": 0.033
+    },
+    {
+     "main": "Quentin Blake",
+     "p": 0.03
+    },
+    {
+     "main": "Tomie dePaola",
+     "p": 0.027
+    },
+    {
+     "main": "Jerry Pinkney",
+     "p": 0.024
+    },
+    {
+     "main": "Kevin Henkes",
+     "p": 0.021
+    },
+    {
+     "main": "Ezra Jack Keats",
+     "p": 0.0019
+    },
+    {
+     "main": "Arnold Lobel",
+     "p": 0.0016
+    },
+    {
+     "main": "Garth Williams",
+     "p": 0.0014
+    },
+    {
+     "main": "E.H. Shepard",
+     "p": 0.0012
+    },
+    {
+     "main": "John Tenniel",
+     "p": 0.0011
+    },
+    {
+     "main": "Leo Lionni",
+     "p": 0.00094
+    },
+    {
+     "main": "Oliver Jeffers",
+     "p": 0.00082
+    },
+    {
+     "main": "Jon Klassen",
+     "p": 0.00071
+    },
+    {
+     "main": "Mary GrandPré",
+     "p": 0.00062
+    },
+    {
+     "main": "Brian Selznick",
+     "p": 0.00054
+    },
+    {
+     "main": "Patricia Polacco",
+     "p": 0.00047
+    },
+    {
+     "main": "Virginia Lee Burton",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Leonardo da Vinci",
+    "Picasso",
+    "Rembrandt"
+   ]
+  },
+  {
+   "id": "drawing:step-in-drawing-a-comic-page",
+   "prompt": "Name a step in drawing a comic page.",
+   "topic": "Illustration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Write the script",
+     "p": 0.16
+    },
+    {
+     "main": "Thumbnails",
+     "p": 0.14
+    },
+    {
+     "main": "Pencils",
+     "p": 0.12
+    },
+    {
+     "main": "Inks",
+     "p": 0.1
+    },
+    {
+     "main": "Colors",
+     "p": 0.088
+    },
+    {
+     "main": "Lettering",
+     "p": 0.076
+    },
+    {
+     "main": "Layout",
+     "p": 0.039
+    },
+    {
+     "main": "Panel borders",
+     "p": 0.034
+    },
+    {
+     "main": "Rough sketch",
+     "p": 0.031
+    },
+    {
+     "main": "Final art",
+     "p": 0.027
+    },
+    {
+     "main": "Scanning",
+     "p": 0.024
+    },
+    {
+     "main": "Blue-line pencils",
+     "p": 0.0019
+    },
+    {
+     "main": "Flatting",
+     "p": 0.0017
+    },
+    {
+     "main": "Screentones",
+     "p": 0.0015
+    },
+    {
+     "main": "Speech balloon placement",
+     "p": 0.0013
+    },
+    {
+     "main": "Gutters",
+     "p": 0.0011
+    },
+    {
+     "main": "Reference gathering",
+     "p": 0.00096
+    },
+    {
+     "main": "Character turnaround",
+     "p": 0.00084
+    },
+    {
+     "main": "Page breakdown",
+     "p": 0.00073
+    },
+    {
+     "main": "Proofreading",
+     "p": 0.00063
+    },
+    {
+     "main": "Publishing",
+     "p": 0.00055
+    },
+    {
+     "main": "Printing proof",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Kiln firing",
+    "Sculpting armature",
+    "Glassblowing"
+   ]
+  },
+  {
+   "id": "drawing:part-of-a-character-design-sheet",
+   "prompt": "Name a part of a character design sheet.",
+   "topic": "Illustration",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Turnaround",
+     "p": 0.16
+    },
+    {
+     "main": "Front view",
+     "p": 0.14
+    },
+    {
+     "main": "Side view",
+     "p": 0.12
+    },
+    {
+     "main": "Back view",
+     "p": 0.1
+    },
+    {
+     "main": "Expressions",
+     "p": 0.088
+    },
+    {
+     "main": "Color palette",
+     "p": 0.076
+    },
+    {
+     "main": "Model sheet",
+     "p": 0.039
+    },
+    {
+     "main": "Height chart",
+     "p": 0.034
+    },
+    {
+     "main": "Poses",
+     "p": 0.031
+    },
+    {
+     "main": "Costume details",
+     "p": 0.027
+    },
+    {
+     "main": "Silhouette",
+     "p": 0.024
+    },
+    {
+     "main": "Three-quarter view",
+     "p": 0.0019
+    },
+    {
+     "main": "Prop designs",
+     "p": 0.0017
+    },
+    {
+     "main": "Lineup with other characters",
+     "p": 0.0015
+    },
+    {
+     "main": "Callouts",
+     "p": 0.0013
+    },
+    {
+     "main": "Hand poses",
+     "p": 0.0011
+    },
+    {
+     "main": "Mouth shapes",
+     "p": 0.00096
+    },
+    {
+     "main": "Accessories",
+     "p": 0.00084
+    },
+    {
+     "main": "Hair details",
+     "p": 0.00073
+    },
+    {
+     "main": "Personality notes",
+     "p": 0.00063
+    },
+    {
+     "main": "Color swatches",
+     "p": 0.00055
+    },
+    {
+     "main": "Material notes",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Vanishing point grid",
+    "Fixative",
+    "Easel"
+   ]
+  },
+  {
+   "id": "drawing:type-of-drawing-used-in-film-games",
+   "prompt": "Name a type of drawing used in film, games, or animation.",
+   "topic": "Illustration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Storyboard",
+     "p": 0.16
+    },
+    {
+     "main": "Concept art",
+     "p": 0.13
+    },
+    {
+     "main": "Character design",
+     "p": 0.12
+    },
+    {
+     "main": "Background art",
+     "p": 0.1
+    },
+    {
+     "main": "Animatic",
+     "p": 0.086
+    },
+    {
+     "main": "Key frames",
+     "p": 0.074
+    },
+    {
+     "main": "Model sheet",
+     "p": 0.038
+    },
+    {
+     "main": "Layout drawing",
+     "p": 0.033
+    },
+    {
+     "main": "Environment design",
+     "p": 0.03
+    },
+    {
+     "main": "Prop design",
+     "p": 0.027
+    },
+    {
+     "main": "In-betweens",
+     "p": 0.024
+    },
+    {
+     "main": "Cleanup",
+     "p": 0.021
+    },
+    {
+     "main": "Color script",
+     "p": 0.0019
+    },
+    {
+     "main": "Thumbnails",
+     "p": 0.0016
+    },
+    {
+     "main": "Matte painting",
+     "p": 0.0014
+    },
+    {
+     "main": "Visual development",
+     "p": 0.0012
+    },
+    {
+     "main": "Turnaround",
+     "p": 0.0011
+    },
+    {
+     "main": "Keyframe painting",
+     "p": 0.00094
+    },
+    {
+     "main": "Sprite sheet",
+     "p": 0.00082
+    },
+    {
+     "main": "Rough animation",
+     "p": 0.00071
+    },
+    {
+     "main": "Pose sheet",
+     "p": 0.00062
+    },
+    {
+     "main": "Lighting key",
+     "p": 0.00054
+    },
+    {
+     "main": "Exploded view",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Sonnet",
+    "Equation",
+    "Census"
+   ]
+  },
+  {
+   "id": "drawing:object-useful-for-practicing-ellipses",
+   "prompt": "Name an object useful for practicing ellipses.",
+   "topic": "Perspective",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cup",
+     "p": 0.16
+    },
+    {
+     "main": "Bowl",
+     "p": 0.13
+    },
+    {
+     "main": "Bottle",
+     "p": 0.12
+    },
+    {
+     "main": "Plate",
+     "p": 0.1
+    },
+    {
+     "main": "Cylinder",
+     "p": 0.086
+    },
+    {
+     "main": "Can",
+     "p": 0.074
+    },
+    {
+     "main": "Vase",
+     "p": 0.038
+    },
+    {
+     "main": "Wheel",
+     "p": 0.033
+    },
+    {
+     "main": "Clock",
+     "p": 0.03
+    },
+    {
+     "main": "Jar",
+     "p": 0.027
+    },
+    {
+     "main": "Bucket",
+     "p": 0.024
+    },
+    {
+     "main": "Tire",
+     "p": 0.021
+    },
+    {
+     "main": "Lampshade",
+     "p": 0.0019
+    },
+    {
+     "main": "Pot",
+     "p": 0.0016
+    },
+    {
+     "main": "Ring",
+     "p": 0.0014
+    },
+    {
+     "main": "Donut",
+     "p": 0.0012
+    },
+    {
+     "main": "Coin",
+     "p": 0.0011
+    },
+    {
+     "main": "Drum",
+     "p": 0.00094
+    },
+    {
+     "main": "Hat brim",
+     "p": 0.00082
+    },
+    {
+     "main": "Glass",
+     "p": 0.00071
+    },
+    {
+     "main": "Cone",
+     "p": 0.00062
+    },
+    {
+     "main": "Pipe",
+     "p": 0.00054
+    },
+    {
+     "main": "Teacup saucer",
+     "p": 0.00047
+    },
+    {
+     "main": "Barrel",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Cube",
+    "Book",
+    "Box"
+   ]
+  },
+  {
+   "id": "drawing:mistake-to-avoid-in-perspective-drawing",
+   "prompt": "Name a mistake to avoid in perspective drawing.",
+   "topic": "Perspective",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Multiple horizon lines",
+     "p": 0.18
+    },
+    {
+     "main": "Inconsistent vanishing points",
+     "p": 0.15
+    },
+    {
+     "main": "Ellipses with pointed ends",
+     "p": 0.13
+    },
+    {
+     "main": "Objects not shrinking with distance",
+     "p": 0.11
+    },
+    {
+     "main": "Wrong eye level",
+     "p": 0.097
+    },
+    {
+     "main": "Lines that don't converge",
+     "p": 0.042
+    },
+    {
+     "main": "Too-close vanishing points",
+     "p": 0.038
+    },
+    {
+     "main": "Distorted cubes",
+     "p": 0.034
+    },
+    {
+     "main": "Floating figures",
+     "p": 0.03
+    },
+    {
+     "main": "Wrong foreshortening",
+     "p": 0.027
+    },
+    {
+     "main": "Ellipse axis not perpendicular",
+     "p": 0.0021
+    },
+    {
+     "main": "Uneven spacing of repeated objects",
+     "p": 0.0018
+    },
+    {
+     "main": "Figures off the ground plane",
+     "p": 0.0016
+    },
+    {
+     "main": "Ignoring cone of vision",
+     "p": 0.0014
+    },
+    {
+     "main": "Stacking errors",
+     "p": 0.0012
+    },
+    {
+     "main": "Mixed one- and two-point",
+     "p": 0.0011
+    },
+    {
+     "main": "Tangents",
+     "p": 0.00092
+    },
+    {
+     "main": "Diagonal method misuse",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Using a ruler",
+    "Drawing a horizon",
+    "Checking proportions"
+   ]
+  },
+  {
+   "id": "drawing:pattern-or-repeating-design",
+   "prompt": "Name a pattern or repeating design.",
+   "topic": "Elements and Principles",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Stripes",
+     "p": 0.16
+    },
+    {
+     "main": "Polka dots",
+     "p": 0.13
+    },
+    {
+     "main": "Checkerboard",
+     "p": 0.12
+    },
+    {
+     "main": "Zigzag",
+     "p": 0.1
+    },
+    {
+     "main": "Plaid",
+     "p": 0.086
+    },
+    {
+     "main": "Paisley",
+     "p": 0.074
+    },
+    {
+     "main": "Chevron",
+     "p": 0.038
+    },
+    {
+     "main": "Herringbone",
+     "p": 0.033
+    },
+    {
+     "main": "Houndstooth",
+     "p": 0.03
+    },
+    {
+     "main": "Tessellation",
+     "p": 0.027
+    },
+    {
+     "main": "Spiral",
+     "p": 0.024
+    },
+    {
+     "main": "Floral",
+     "p": 0.021
+    },
+    {
+     "main": "Argyle",
+     "p": 0.0019
+    },
+    {
+     "main": "Damask",
+     "p": 0.0016
+    },
+    {
+     "main": "Toile",
+     "p": 0.0014
+    },
+    {
+     "main": "Quatrefoil",
+     "p": 0.0012
+    },
+    {
+     "main": "Greek key",
+     "p": 0.0011
+    },
+    {
+     "main": "Celtic knot",
+     "p": 0.00094
+    },
+    {
+     "main": "Moroccan tile",
+     "p": 0.00082
+    },
+    {
+     "main": "Fractal",
+     "p": 0.00071
+    },
+    {
+     "main": "Honeycomb",
+     "p": 0.00062
+    },
+    {
+     "main": "Basketweave",
+     "p": 0.00054
+    },
+    {
+     "main": "Ogee",
+     "p": 0.00047
+    },
+    {
+     "main": "Arabesque",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Vanishing point",
+    "Highlight",
+    "Cast shadow"
+   ]
+  },
+  {
+   "id": "drawing:optical-illusion-or-impossible-figure",
+   "prompt": "Name an optical illusion or impossible figure.",
+   "topic": "Elements and Principles",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Penrose triangle",
+     "p": 0.16
+    },
+    {
+     "main": "Impossible staircase",
+     "p": 0.13
+    },
+    {
+     "main": "Rubin's vase",
+     "p": 0.12
+    },
+    {
+     "main": "Necker cube",
+     "p": 0.1
+    },
+    {
+     "main": "M.C. Escher drawings",
+     "p": 0.086
+    },
+    {
+     "main": "Duck-rabbit",
+     "p": 0.074
+    },
+    {
+     "main": "Müller-Lyer illusion",
+     "p": 0.038
+    },
+    {
+     "main": "Café wall illusion",
+     "p": 0.033
+    },
+    {
+     "main": "Ebbinghaus illusion",
+     "p": 0.03
+    },
+    {
+     "main": "Penrose stairs",
+     "p": 0.027
+    },
+    {
+     "main": "Blivet",
+     "p": 0.024
+    },
+    {
+     "main": "Ambiguous figure",
+     "p": 0.021
+    },
+    {
+     "main": "Ponzo illusion",
+     "p": 0.0019
+    },
+    {
+     "main": "Hermann grid",
+     "p": 0.0016
+    },
+    {
+     "main": "Kanizsa triangle",
+     "p": 0.0014
+    },
+    {
+     "main": "Ascending and Descending",
+     "p": 0.0012
+    },
+    {
+     "main": "Waterfall by Escher",
+     "p": 0.0011
+    },
+    {
+     "main": "Relativity by Escher",
+     "p": 0.00094
+    },
+    {
+     "main": "Old woman young woman",
+     "p": 0.00082
+    },
+    {
+     "main": "Shepard tables",
+     "p": 0.00071
+    },
+    {
+     "main": "Ames room",
+     "p": 0.00062
+    },
+    {
+     "main": "Op art",
+     "p": 0.00054
+    },
+    {
+     "main": "Anamorphic drawing",
+     "p": 0.00047
+    },
+    {
+     "main": "Trompe l'oeil chalk art",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Vanishing point",
+    "Ruler",
+    "Kneaded eraser"
+   ]
+  },
+  {
+   "id": "drawing:decorative-drawing-style-or-doodling-practice",
+   "prompt": "Name a decorative drawing style or doodling practice.",
+   "topic": "Elements and Principles",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Zentangle",
+     "p": 0.16
+    },
+    {
+     "main": "Mandala",
+     "p": 0.13
+    },
+    {
+     "main": "Doodle",
+     "p": 0.12
+    },
+    {
+     "main": "Bullet journal",
+     "p": 0.1
+    },
+    {
+     "main": "Sketchnotes",
+     "p": 0.086
+    },
+    {
+     "main": "Hand lettering",
+     "p": 0.074
+    },
+    {
+     "main": "Henna design",
+     "p": 0.038
+    },
+    {
+     "main": "Stippling art",
+     "p": 0.033
+    },
+    {
+     "main": "Celtic knotwork",
+     "p": 0.03
+    },
+    {
+     "main": "Coloring books",
+     "p": 0.027
+    },
+    {
+     "main": "Graffiti tags",
+     "p": 0.024
+    },
+    {
+     "main": "Pattern doodles",
+     "p": 0.021
+    },
+    {
+     "main": "Dot mandala",
+     "p": 0.0019
+    },
+    {
+     "main": "Zendoodle",
+     "p": 0.0016
+    },
+    {
+     "main": "Micrography",
+     "p": 0.0014
+    },
+    {
+     "main": "Sacred geometry",
+     "p": 0.0012
+    },
+    {
+     "main": "Filigree",
+     "p": 0.0011
+    },
+    {
+     "main": "Pointillism doodles",
+     "p": 0.00094
+    },
+    {
+     "main": "Line weaving",
+     "p": 0.00082
+    },
+    {
+     "main": "Bubble letters",
+     "p": 0.00071
+    },
+    {
+     "main": "Illuminated letters",
+     "p": 0.00062
+    },
+    {
+     "main": "Neurographic art",
+     "p": 0.00054
+    },
+    {
+     "main": "Op art doodles",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Long division",
+    "Census"
+   ]
+  },
+  {
+   "id": "drawing:style-of-hand-lettering-or-calligraphy",
+   "prompt": "Name a style of hand lettering or calligraphy.",
+   "topic": "Elements and Principles",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cursive",
+     "p": 0.16
+    },
+    {
+     "main": "Brush lettering",
+     "p": 0.13
+    },
+    {
+     "main": "Bubble letters",
+     "p": 0.12
+    },
+    {
+     "main": "Gothic blackletter",
+     "p": 0.1
+    },
+    {
+     "main": "Graffiti lettering",
+     "p": 0.086
+    },
+    {
+     "main": "Block letters",
+     "p": 0.074
+    },
+    {
+     "main": "Italic calligraphy",
+     "p": 0.038
+    },
+    {
+     "main": "Copperplate",
+     "p": 0.033
+    },
+    {
+     "main": "Spencerian script",
+     "p": 0.03
+    },
+    {
+     "main": "Modern calligraphy",
+     "p": 0.027
+    },
+    {
+     "main": "Faux calligraphy",
+     "p": 0.024
+    },
+    {
+     "main": "Serif",
+     "p": 0.021
+    },
+    {
+     "main": "Uncial",
+     "p": 0.0019
+    },
+    {
+     "main": "Roman capitals",
+     "p": 0.0016
+    },
+    {
+     "main": "Chinese calligraphy",
+     "p": 0.0014
+    },
+    {
+     "main": "Arabic calligraphy",
+     "p": 0.0012
+    },
+    {
+     "main": "Japanese shodō",
+     "p": 0.0011
+    },
+    {
+     "main": "Fraktur",
+     "p": 0.00094
+    },
+    {
+     "main": "Sans serif",
+     "p": 0.00082
+    },
+    {
+     "main": "Script",
+     "p": 0.00071
+    },
+    {
+     "main": "Art Deco lettering",
+     "p": 0.00062
+    },
+    {
+     "main": "Wildstyle",
+     "p": 0.00054
+    },
+    {
+     "main": "Drop shadow letters",
+     "p": 0.00047
+    },
+    {
+     "main": "Foundational hand",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Crosshatching",
+    "Vanishing point",
+    "Burnishing"
+   ]
+  },
+  {
+   "id": "drawing:famous-concept-artist-or-illustrator-for-games",
+   "prompt": "Name a famous concept artist or illustrator for games and films.",
+   "topic": "Careers",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Ralph McQuarrie",
+     "p": 0.16
+    },
+    {
+     "main": "Syd Mead",
+     "p": 0.13
+    },
+    {
+     "main": "H.R. Giger",
+     "p": 0.12
+    },
+    {
+     "main": "Frank Frazetta",
+     "p": 0.1
+    },
+    {
+     "main": "Yoshitaka Amano",
+     "p": 0.086
+    },
+    {
+     "main": "Mary Blair",
+     "p": 0.074
+    },
+    {
+     "main": "Drew Struzan",
+     "p": 0.038
+    },
+    {
+     "main": "Moebius",
+     "p": 0.033
+    },
+    {
+     "main": "Akira Toriyama",
+     "p": 0.03
+    },
+    {
+     "main": "Feng Zhu",
+     "p": 0.027
+    },
+    {
+     "main": "Craig Mullins",
+     "p": 0.024
+    },
+    {
+     "main": "Iain McCaig",
+     "p": 0.021
+    },
+    {
+     "main": "Doug Chiang",
+     "p": 0.0019
+    },
+    {
+     "main": "Kim Jung Gi",
+     "p": 0.0016
+    },
+    {
+     "main": "Ryan Church",
+     "p": 0.0014
+    },
+    {
+     "main": "Ian McQue",
+     "p": 0.0012
+    },
+    {
+     "main": "Peter Chan",
+     "p": 0.0011
+    },
+    {
+     "main": "Hayao Miyazaki",
+     "p": 0.00094
+    },
+    {
+     "main": "Yoji Shinkawa",
+     "p": 0.00082
+    },
+    {
+     "main": "Tetsuya Nomura",
+     "p": 0.00071
+    },
+    {
+     "main": "Noah Bradley",
+     "p": 0.00062
+    },
+    {
+     "main": "Sparth",
+     "p": 0.00054
+    },
+    {
+     "main": "John Howe",
+     "p": 0.00047
+    },
+    {
+     "main": "Alan Lee",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Leonardo da Vinci",
+    "Claude Monet",
+    "Rembrandt"
+   ]
+  },
+  {
+   "id": "drawing:type-of-tattoo-style-or-body-art",
+   "prompt": "Name a type of tattoo style or body art design.",
+   "topic": "Careers",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Traditional",
+     "p": 0.16
+    },
+    {
+     "main": "Tribal",
+     "p": 0.13
+    },
+    {
+     "main": "Realism",
+     "p": 0.12
+    },
+    {
+     "main": "Watercolor tattoo",
+     "p": 0.1
+    },
+    {
+     "main": "Japanese irezumi",
+     "p": 0.086
+    },
+    {
+     "main": "Henna",
+     "p": 0.074
+    },
+    {
+     "main": "Neo-traditional",
+     "p": 0.038
+    },
+    {
+     "main": "Blackwork",
+     "p": 0.033
+    },
+    {
+     "main": "Fine line",
+     "p": 0.03
+    },
+    {
+     "main": "Dotwork",
+     "p": 0.027
+    },
+    {
+     "main": "Geometric",
+     "p": 0.024
+    },
+    {
+     "main": "Script lettering",
+     "p": 0.021
+    },
+    {
+     "main": "American traditional",
+     "p": 0.0019
+    },
+    {
+     "main": "Sailor Jerry",
+     "p": 0.0016
+    },
+    {
+     "main": "Trash polka",
+     "p": 0.0014
+    },
+    {
+     "main": "Biomechanical",
+     "p": 0.0012
+    },
+    {
+     "main": "New school",
+     "p": 0.0011
+    },
+    {
+     "main": "Chicano style",
+     "p": 0.00094
+    },
+    {
+     "main": "Polynesian",
+     "p": 0.00082
+    },
+    {
+     "main": "Minimalist",
+     "p": 0.00071
+    },
+    {
+     "main": "Illustrative",
+     "p": 0.00062
+    },
+    {
+     "main": "Sketch style",
+     "p": 0.00054
+    },
+    {
+     "main": "Ornamental",
+     "p": 0.00047
+    },
+    {
+     "main": "Maori tā moko",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Fresco",
+    "Etching",
+    "Bronze casting"
+   ]
+  },
+  {
+   "id": "drawing:subject-or-field-of-scientific-and-nature",
+   "prompt": "Name a subject or field of scientific and nature illustration.",
+   "topic": "Art History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Birds",
+     "p": 0.16
+    },
+    {
+     "main": "Plants",
+     "p": 0.13
+    },
+    {
+     "main": "Insects",
+     "p": 0.12
+    },
+    {
+     "main": "Human anatomy",
+     "p": 0.1
+    },
+    {
+     "main": "Fossils",
+     "p": 0.086
+    },
+    {
+     "main": "Animals",
+     "p": 0.074
+    },
+    {
+     "main": "Botanical illustration",
+     "p": 0.038
+    },
+    {
+     "main": "Medical illustration",
+     "p": 0.033
+    },
+    {
+     "main": "Seashells",
+     "p": 0.03
+    },
+    {
+     "main": "Dinosaurs",
+     "p": 0.027
+    },
+    {
+     "main": "Maps",
+     "p": 0.024
+    },
+    {
+     "main": "Butterflies",
+     "p": 0.021
+    },
+    {
+     "main": "Microscopic organisms",
+     "p": 0.0019
+    },
+    {
+     "main": "Fish",
+     "p": 0.0016
+    },
+    {
+     "main": "Mushrooms",
+     "p": 0.0014
+    },
+    {
+     "main": "Archaeological artifacts",
+     "p": 0.0012
+    },
+    {
+     "main": "Field guides",
+     "p": 0.0011
+    },
+    {
+     "main": "John James Audubon",
+     "p": 0.00094
+    },
+    {
+     "main": "Ernst Haeckel",
+     "p": 0.00082
+    },
+    {
+     "main": "Maria Sibylla Merian",
+     "p": 0.00071
+    },
+    {
+     "main": "Paleoart",
+     "p": 0.00062
+    },
+    {
+     "main": "Gray's Anatomy",
+     "p": 0.00054
+    },
+    {
+     "main": "Diagrams of machines",
+     "p": 0.00047
+    },
+    {
+     "main": "Astronomical sketches",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Comic strips",
+    "Graffiti",
+    "Abstract splatters"
+   ]
+  },
+  {
+   "id": "drawing:famous-drawing-by-leonardo-da-vinci-or",
+   "prompt": "Name a famous drawing by Leonardo da Vinci or Albrecht Dürer.",
+   "topic": "Art History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Vitruvian Man",
+     "p": 0.18
+    },
+    {
+     "main": "Praying Hands",
+     "p": 0.15
+    },
+    {
+     "main": "Young Hare",
+     "p": 0.13
+    },
+    {
+     "main": "Rhinoceros",
+     "p": 0.11
+    },
+    {
+     "main": "Self-portrait in red chalk",
+     "p": 0.096
+    },
+    {
+     "main": "Melencolia I",
+     "p": 0.042
+    },
+    {
+     "main": "Knight, Death and the Devil",
+     "p": 0.038
+    },
+    {
+     "main": "Head of a Woman",
+     "p": 0.034
+    },
+    {
+     "main": "Study of Hands",
+     "p": 0.03
+    },
+    {
+     "main": "Anatomical drawings",
+     "p": 0.027
+    },
+    {
+     "main": "Flying machine sketches",
+     "p": 0.0021
+    },
+    {
+     "main": "The Great Piece of Turf",
+     "p": 0.0018
+    },
+    {
+     "main": "Saint Jerome in His Study",
+     "p": 0.0016
+    },
+    {
+     "main": "Adam and Eve engraving",
+     "p": 0.0014
+    },
+    {
+     "main": "Portrait of His Mother",
+     "p": 0.0012
+    },
+    {
+     "main": "Codex Leicester",
+     "p": 0.0011
+    },
+    {
+     "main": "Codex Atlanticus",
+     "p": 0.00092
+    },
+    {
+     "main": "Burlington House Cartoon",
+     "p": 0.0008
+    },
+    {
+     "main": "Grotesque heads",
+     "p": 0.00069
+    },
+    {
+     "main": "Studies of the fetus in the womb",
+     "p": 0.0006
+    },
+    {
+     "main": "Arion",
+     "p": 0.00053
+    },
+    {
+     "main": "Dürer's Self-Portrait at Thirteen",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Mona Lisa painting",
+    "Starry Night",
+    "The Scream"
+   ]
+  },
+  {
+   "id": "drawing:artist-known-for-drawing-with-charcoal-or",
+   "prompt": "Name an artist known for drawing with charcoal or chalk.",
+   "topic": "Art History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Käthe Kollwitz",
+     "p": 0.16
+    },
+    {
+     "main": "Leonardo da Vinci",
+     "p": 0.13
+    },
+    {
+     "main": "Michelangelo",
+     "p": 0.12
+    },
+    {
+     "main": "Edgar Degas",
+     "p": 0.1
+    },
+    {
+     "main": "Georges Seurat",
+     "p": 0.086
+    },
+    {
+     "main": "Odilon Redon",
+     "p": 0.074
+    },
+    {
+     "main": "William Kentridge",
+     "p": 0.038
+    },
+    {
+     "main": "Robert Longo",
+     "p": 0.033
+    },
+    {
+     "main": "Jean-Antoine Watteau",
+     "p": 0.03
+    },
+    {
+     "main": "Peter Paul Rubens",
+     "p": 0.027
+    },
+    {
+     "main": "Frank Auerbach",
+     "p": 0.024
+    },
+    {
+     "main": "John Singer Sargent",
+     "p": 0.021
+    },
+    {
+     "main": "Mary Cassatt",
+     "p": 0.0019
+    },
+    {
+     "main": "Jean-François Millet",
+     "p": 0.0016
+    },
+    {
+     "main": "Pierre-Paul Prud'hon",
+     "p": 0.0014
+    },
+    {
+     "main": "Edward Hopper",
+     "p": 0.0012
+    },
+    {
+     "main": "Alberto Giacometti",
+     "p": 0.0011
+    },
+    {
+     "main": "Henri de Toulouse-Lautrec",
+     "p": 0.00094
+    },
+    {
+     "main": "Rosalba Carriera",
+     "p": 0.00082
+    },
+    {
+     "main": "Jim Dine",
+     "p": 0.00071
+    },
+    {
+     "main": "Kara Walker",
+     "p": 0.00062
+    },
+    {
+     "main": "Charles White",
+     "p": 0.00054
+    },
+    {
+     "main": "Jacopo Pontormo",
+     "p": 0.00047
+    },
+    {
+     "main": "Andrea del Sarto",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Jackson Pollock",
+    "Roy Lichtenstein",
+    "Bob Ross"
+   ]
+  },
+  {
+   "id": "drawing:way-to-measure-or-check-proportions-while",
+   "prompt": "Name a way to measure or check proportions while drawing from life.",
+   "topic": "Observation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Sighting with a pencil",
+     "p": 0.16
+    },
+    {
+     "main": "Thumb measuring",
+     "p": 0.14
+    },
+    {
+     "main": "Comparing sizes",
+     "p": 0.12
+    },
+    {
+     "main": "Grid method",
+     "p": 0.1
+    },
+    {
+     "main": "Plumb lines",
+     "p": 0.088
+    },
+    {
+     "main": "Squinting",
+     "p": 0.076
+    },
+    {
+     "main": "Negative space",
+     "p": 0.039
+    },
+    {
+     "main": "Angles check",
+     "p": 0.034
+    },
+    {
+     "main": "Proportional dividers",
+     "p": 0.031
+    },
+    {
+     "main": "Using a viewfinder",
+     "p": 0.027
+    },
+    {
+     "main": "Stepping back",
+     "p": 0.024
+    },
+    {
+     "main": "Sight-size method",
+     "p": 0.0019
+    },
+    {
+     "main": "Mirror check",
+     "p": 0.0017
+    },
+    {
+     "main": "Flipping the drawing",
+     "p": 0.0015
+    },
+    {
+     "main": "Envelope method",
+     "p": 0.0013
+    },
+    {
+     "main": "Triangulation",
+     "p": 0.0011
+    },
+    {
+     "main": "Landmarks",
+     "p": 0.00096
+    },
+    {
+     "main": "Comparative measurement",
+     "p": 0.00084
+    },
+    {
+     "main": "Plumb line from a string",
+     "p": 0.00073
+    },
+    {
+     "main": "Arm locked straight",
+     "p": 0.00063
+    },
+    {
+     "main": "Measuring heads",
+     "p": 0.00055
+    },
+    {
+     "main": "Photograph to check",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Guessing",
+    "Measure with a scale in grams",
+    "Draw with eyes closed always"
+   ]
+  },
+  {
+   "id": "drawing:common-beginner-drawing-mistake",
+   "prompt": "Name a common beginner drawing mistake.",
+   "topic": "Observation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Pressing too hard",
+     "p": 0.16
+    },
+    {
+     "main": "Outlining everything",
+     "p": 0.14
+    },
+    {
+     "main": "Not enough contrast",
+     "p": 0.12
+    },
+    {
+     "main": "Drawing symbols instead of what you see",
+     "p": 0.1
+    },
+    {
+     "main": "Smudging",
+     "p": 0.088
+    },
+    {
+     "main": "Tiny drawings",
+     "p": 0.076
+    },
+    {
+     "main": "Starting with details",
+     "p": 0.039
+    },
+    {
+     "main": "Eyes too high on the face",
+     "p": 0.034
+    },
+    {
+     "main": "Stiff poses",
+     "p": 0.031
+    },
+    {
+     "main": "Hairy sketchy lines",
+     "p": 0.027
+    },
+    {
+     "main": "Not using reference",
+     "p": 0.024
+    },
+    {
+     "main": "Tangents",
+     "p": 0.0019
+    },
+    {
+     "main": "Floating objects",
+     "p": 0.0017
+    },
+    {
+     "main": "Flat shading",
+     "p": 0.0015
+    },
+    {
+     "main": "Even line weight everywhere",
+     "p": 0.0013
+    },
+    {
+     "main": "Copying without understanding",
+     "p": 0.0011
+    },
+    {
+     "main": "Over-blending",
+     "p": 0.00096
+    },
+    {
+     "main": "Ignoring light source",
+     "p": 0.00084
+    },
+    {
+     "main": "Overworking",
+     "p": 0.00073
+    },
+    {
+     "main": "Proportions drift",
+     "p": 0.00063
+    },
+    {
+     "main": "Wrong ellipses",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Using a pencil",
+    "Practicing daily",
+    "Using reference"
+   ]
+  },
+  {
+   "id": "drawing:holiday-or-festival-known-for-decorative-art",
+   "prompt": "Name a holiday or festival known for decorative art or drawings.",
+   "topic": "Observation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Day of the Dead",
+     "p": 0.16
+    },
+    {
+     "main": "Diwali",
+     "p": 0.13
+    },
+    {
+     "main": "Halloween",
+     "p": 0.12
+    },
+    {
+     "main": "Easter",
+     "p": 0.1
+    },
+    {
+     "main": "Chinese New Year",
+     "p": 0.086
+    },
+    {
+     "main": "Christmas",
+     "p": 0.074
+    },
+    {
+     "main": "Holi",
+     "p": 0.038
+    },
+    {
+     "main": "Rangoli at Diwali",
+     "p": 0.033
+    },
+    {
+     "main": "Carnival",
+     "p": 0.03
+    },
+    {
+     "main": "Valentine's Day",
+     "p": 0.027
+    },
+    {
+     "main": "Hanukkah",
+     "p": 0.024
+    },
+    {
+     "main": "Kwanzaa",
+     "p": 0.021
+    },
+    {
+     "main": "Chalk festivals",
+     "p": 0.0019
+    },
+    {
+     "main": "Pysanky egg decorating",
+     "p": 0.0016
+    },
+    {
+     "main": "Paper cutting for Lunar New Year",
+     "p": 0.0014
+    },
+    {
+     "main": "Mardi Gras masks",
+     "p": 0.0012
+    },
+    {
+     "main": "Onam flower carpets",
+     "p": 0.0011
+    },
+    {
+     "main": "Sukkot decorations",
+     "p": 0.00094
+    },
+    {
+     "main": "Mehndi at Eid",
+     "p": 0.00082
+    },
+    {
+     "main": "Sugar skulls",
+     "p": 0.00071
+    },
+    {
+     "main": "Burning Man",
+     "p": 0.00062
+    },
+    {
+     "main": "Lantern Festival",
+     "p": 0.00054
+    },
+    {
+     "main": "Nowruz egg painting",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Tax Day",
+    "Leap Day",
+    "Census Day"
+   ]
+  },
+  {
+   "id": "drawing:color-scheme-or-harmony",
+   "prompt": "Name a color scheme or harmony.",
+   "topic": "Color",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Complementary",
+     "p": 0.16
+    },
+    {
+     "main": "Analogous",
+     "p": 0.14
+    },
+    {
+     "main": "Monochromatic",
+     "p": 0.12
+    },
+    {
+     "main": "Triadic",
+     "p": 0.1
+    },
+    {
+     "main": "Warm colors",
+     "p": 0.088
+    },
+    {
+     "main": "Cool colors",
+     "p": 0.076
+    },
+    {
+     "main": "Split-complementary",
+     "p": 0.039
+    },
+    {
+     "main": "Tetradic",
+     "p": 0.034
+    },
+    {
+     "main": "Neutral",
+     "p": 0.031
+    },
+    {
+     "main": "Double complementary",
+     "p": 0.027
+    },
+    {
+     "main": "Earth tones",
+     "p": 0.024
+    },
+    {
+     "main": "Square color scheme",
+     "p": 0.0019
+    },
+    {
+     "main": "Rectangle scheme",
+     "p": 0.0017
+    },
+    {
+     "main": "Achromatic",
+     "p": 0.0015
+    },
+    {
+     "main": "Pastel palette",
+     "p": 0.0013
+    },
+    {
+     "main": "Limited palette",
+     "p": 0.0011
+    },
+    {
+     "main": "Zorn palette",
+     "p": 0.00096
+    },
+    {
+     "main": "High-key",
+     "p": 0.00084
+    },
+    {
+     "main": "Low-key",
+     "p": 0.00073
+    },
+    {
+     "main": "Discordant colors",
+     "p": 0.00063
+    },
+    {
+     "main": "Color temperature",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Crosshatching",
+    "Burnishing",
+    "Vanishing point"
+   ]
+  },
+  {
+   "id": "drawing:pair-of-complementary-colors",
+   "prompt": "Name a pair of complementary colors.",
+   "topic": "Color",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Red and green",
+     "p": 0.18
+    },
+    {
+     "main": "Blue and orange",
+     "p": 0.16
+    },
+    {
+     "main": "Yellow and purple",
+     "p": 0.14
+    },
+    {
+     "main": "Yellow and violet",
+     "p": 0.12
+    },
+    {
+     "main": "Red-orange and blue-green",
+     "p": 0.1
+    },
+    {
+     "main": "Yellow-orange and blue-violet",
+     "p": 0.044
+    },
+    {
+     "main": "Red-violet and yellow-green",
+     "p": 0.039
+    },
+    {
+     "main": "Cyan and red",
+     "p": 0.035
+    },
+    {
+     "main": "Magenta and green",
+     "p": 0.031
+    },
+    {
+     "main": "Blue and yellow in light",
+     "p": 0.0022
+    },
+    {
+     "main": "Teal and coral",
+     "p": 0.0019
+    },
+    {
+     "main": "Navy and gold",
+     "p": 0.0017
+    },
+    {
+     "main": "Turquoise and red-orange",
+     "p": 0.0014
+    },
+    {
+     "main": "Lime and magenta",
+     "p": 0.0013
+    },
+    {
+     "main": "Pink and green",
+     "p": 0.0011
+    },
+    {
+     "main": "Violet and chartreuse",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Red and orange",
+    "Blue and green",
+    "Black and gray"
+   ]
+  },
+  {
+   "id": "drawing:color-with-a-symbolic-meaning-in-art",
+   "prompt": "Name a color with a symbolic meaning in art.",
+   "topic": "Color",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Red for love",
+     "p": 0.16
+    },
+    {
+     "main": "Red for danger",
+     "p": 0.14
+    },
+    {
+     "main": "Blue for calm",
+     "p": 0.12
+    },
+    {
+     "main": "Green for nature",
+     "p": 0.1
+    },
+    {
+     "main": "White for purity",
+     "p": 0.088
+    },
+    {
+     "main": "Black for death",
+     "p": 0.076
+    },
+    {
+     "main": "Purple for royalty",
+     "p": 0.039
+    },
+    {
+     "main": "Yellow for happiness",
+     "p": 0.034
+    },
+    {
+     "main": "Gold for wealth",
+     "p": 0.031
+    },
+    {
+     "main": "Gray for sadness",
+     "p": 0.027
+    },
+    {
+     "main": "Orange for energy",
+     "p": 0.024
+    },
+    {
+     "main": "Blue for the Virgin Mary",
+     "p": 0.0019
+    },
+    {
+     "main": "Green for envy",
+     "p": 0.0017
+    },
+    {
+     "main": "White for mourning in some cultures",
+     "p": 0.0015
+    },
+    {
+     "main": "Red for luck in China",
+     "p": 0.0013
+    },
+    {
+     "main": "Yellow for cowardice",
+     "p": 0.0011
+    },
+    {
+     "main": "Brown for earthiness",
+     "p": 0.00096
+    },
+    {
+     "main": "Pink for femininity",
+     "p": 0.00084
+    },
+    {
+     "main": "Black for elegance",
+     "p": 0.00073
+    },
+    {
+     "main": "Ultramarine for holiness",
+     "p": 0.00063
+    },
+    {
+     "main": "Saffron for spirituality",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Vanishing point",
+    "Burnishing",
+    "Crosshatching"
+   ]
+  },
+  {
+   "id": "drawing:mixed-media-or-collage-material",
+   "prompt": "Name a mixed-media or collage material.",
+   "topic": "Media",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Newspaper",
+     "p": 0.16
+    },
+    {
+     "main": "Magazine clippings",
+     "p": 0.13
+    },
+    {
+     "main": "Fabric",
+     "p": 0.12
+    },
+    {
+     "main": "Photographs",
+     "p": 0.1
+    },
+    {
+     "main": "Tissue paper",
+     "p": 0.086
+    },
+    {
+     "main": "Glue",
+     "p": 0.074
+    },
+    {
+     "main": "Found objects",
+     "p": 0.038
+    },
+    {
+     "main": "Ribbon",
+     "p": 0.033
+    },
+    {
+     "main": "Buttons",
+     "p": 0.03
+    },
+    {
+     "main": "String",
+     "p": 0.027
+    },
+    {
+     "main": "Washi tape",
+     "p": 0.024
+    },
+    {
+     "main": "Stamps",
+     "p": 0.021
+    },
+    {
+     "main": "Decoupage",
+     "p": 0.0019
+    },
+    {
+     "main": "Mod Podge",
+     "p": 0.0016
+    },
+    {
+     "main": "Gel medium",
+     "p": 0.0014
+    },
+    {
+     "main": "Transfer prints",
+     "p": 0.0012
+    },
+    {
+     "main": "Book pages",
+     "p": 0.0011
+    },
+    {
+     "main": "Maps",
+     "p": 0.00094
+    },
+    {
+     "main": "Leaves",
+     "p": 0.00082
+    },
+    {
+     "main": "Sand",
+     "p": 0.00071
+    },
+    {
+     "main": "Wire",
+     "p": 0.00062
+    },
+    {
+     "main": "Beads",
+     "p": 0.00054
+    },
+    {
+     "main": "Paint chips",
+     "p": 0.00047
+    },
+    {
+     "main": "Cardboard",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Charcoal only",
+    "Graphite only",
+    "Pencil sharpener"
+   ]
+  },
+  {
+   "id": "drawing:surface-artists-draw-on-besides-paper",
+   "prompt": "Name a surface artists draw on besides paper.",
+   "topic": "Media",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Canvas",
+     "p": 0.16
+    },
+    {
+     "main": "Chalkboard",
+     "p": 0.13
+    },
+    {
+     "main": "Whiteboard",
+     "p": 0.12
+    },
+    {
+     "main": "Wall",
+     "p": 0.1
+    },
+    {
+     "main": "Sidewalk",
+     "p": 0.086
+    },
+    {
+     "main": "Tablet screen",
+     "p": 0.074
+    },
+    {
+     "main": "Wood",
+     "p": 0.038
+    },
+    {
+     "main": "Fabric",
+     "p": 0.033
+    },
+    {
+     "main": "Cardboard",
+     "p": 0.03
+    },
+    {
+     "main": "Sand",
+     "p": 0.027
+    },
+    {
+     "main": "Skin",
+     "p": 0.024
+    },
+    {
+     "main": "Glass",
+     "p": 0.021
+    },
+    {
+     "main": "Clay",
+     "p": 0.0019
+    },
+    {
+     "main": "Leather",
+     "p": 0.0016
+    },
+    {
+     "main": "Stone",
+     "p": 0.0014
+    },
+    {
+     "main": "Mylar",
+     "p": 0.0012
+    },
+    {
+     "main": "Scratchboard",
+     "p": 0.0011
+    },
+    {
+     "main": "Gessobord",
+     "p": 0.00094
+    },
+    {
+     "main": "Vellum",
+     "p": 0.00082
+    },
+    {
+     "main": "Shoes",
+     "p": 0.00071
+    },
+    {
+     "main": "Eggs",
+     "p": 0.00062
+    },
+    {
+     "main": "Car windows with fog",
+     "p": 0.00054
+    },
+    {
+     "main": "Pottery",
+     "p": 0.00047
+    },
+    {
+     "main": "Metal",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Air",
+    "Water surface",
+    "Sound"
+   ]
+  },
+  {
+   "id": "drawing:drawing-challenge-or-event",
+   "prompt": "Name a drawing challenge or event.",
+   "topic": "Practice",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Inktober",
+     "p": 0.18
+    },
+    {
+     "main": "30-day drawing challenge",
+     "p": 0.15
+    },
+    {
+     "main": "Draw this in your style",
+     "p": 0.13
+    },
+    {
+     "main": "Art jam",
+     "p": 0.11
+    },
+    {
+     "main": "Daily sketch",
+     "p": 0.096
+    },
+    {
+     "main": "Sketch Dailies",
+     "p": 0.042
+    },
+    {
+     "main": "Figure drawing session",
+     "p": 0.038
+    },
+    {
+     "main": "Speed painting",
+     "p": 0.034
+    },
+    {
+     "main": "Gesture drawing marathon",
+     "p": 0.03
+    },
+    {
+     "main": "Mermay",
+     "p": 0.027
+    },
+    {
+     "main": "Drawtober",
+     "p": 0.0021
+    },
+    {
+     "main": "100 heads challenge",
+     "p": 0.0018
+    },
+    {
+     "main": "24-hour comic day",
+     "p": 0.0016
+    },
+    {
+     "main": "Hourly comic day",
+     "p": 0.0014
+    },
+    {
+     "main": "Character design challenge",
+     "p": 0.0012
+    },
+    {
+     "main": "Redraw your old art",
+     "p": 0.0011
+    },
+    {
+     "main": "Art fight",
+     "p": 0.00092
+    },
+    {
+     "main": "Draw a Bird Day",
+     "p": 0.0008
+    },
+    {
+     "main": "Peach Momoko challenge",
+     "p": 0.00069
+    },
+    {
+     "main": "Life drawing meetup",
+     "p": 0.0006
+    },
+    {
+     "main": "Urban sketchers meetup",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Marathon running",
+    "Bake-off",
+    "Spelling bee"
+   ]
+  },
+  {
+   "id": "drawing:habit-that-helps-you-improve-at-drawing",
+   "prompt": "Name a habit that helps you improve at drawing.",
+   "topic": "Practice",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Practice every day",
+     "p": 0.16
+    },
+    {
+     "main": "Draw from life",
+     "p": 0.13
+    },
+    {
+     "main": "Use references",
+     "p": 0.12
+    },
+    {
+     "main": "Study other artists",
+     "p": 0.1
+    },
+    {
+     "main": "Keep a sketchbook",
+     "p": 0.086
+    },
+    {
+     "main": "Ask for feedback",
+     "p": 0.074
+    },
+    {
+     "main": "Warm up",
+     "p": 0.038
+    },
+    {
+     "main": "Draw quickly",
+     "p": 0.033
+    },
+    {
+     "main": "Take classes",
+     "p": 0.03
+    },
+    {
+     "main": "Watch tutorials",
+     "p": 0.027
+    },
+    {
+     "main": "Copy masters",
+     "p": 0.024
+    },
+    {
+     "main": "Set goals",
+     "p": 0.021
+    },
+    {
+     "main": "Timed studies",
+     "p": 0.0019
+    },
+    {
+     "main": "Study anatomy",
+     "p": 0.0016
+    },
+    {
+     "main": "Learn perspective",
+     "p": 0.0014
+    },
+    {
+     "main": "Analyze your mistakes",
+     "p": 0.0012
+    },
+    {
+     "main": "Draw what you love",
+     "p": 0.0011
+    },
+    {
+     "main": "Join a community",
+     "p": 0.00094
+    },
+    {
+     "main": "Try new media",
+     "p": 0.00082
+    },
+    {
+     "main": "Take breaks",
+     "p": 0.00071
+    },
+    {
+     "main": "Revisit old drawings",
+     "p": 0.00062
+    },
+    {
+     "main": "Mileage over perfection",
+     "p": 0.00054
+    },
+    {
+     "main": "Thumbnail first",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Never practice",
+    "Avoid feedback",
+    "Only trace"
+   ]
+  },
+  {
+   "id": "drawing:step-in-describing-or-analyzing-an-artwork",
+   "prompt": "Name a step in describing or analyzing an artwork.",
+   "topic": "Critique",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Describe",
+     "p": 0.18
+    },
+    {
+     "main": "Analyze",
+     "p": 0.15
+    },
+    {
+     "main": "Interpret",
+     "p": 0.13
+    },
+    {
+     "main": "Judge",
+     "p": 0.11
+    },
+    {
+     "main": "Evaluate",
+     "p": 0.096
+    },
+    {
+     "main": "Feldman method",
+     "p": 0.042
+    },
+    {
+     "main": "Identify elements",
+     "p": 0.038
+    },
+    {
+     "main": "Identify principles",
+     "p": 0.034
+    },
+    {
+     "main": "Context",
+     "p": 0.03
+    },
+    {
+     "main": "Artist's intent",
+     "p": 0.027
+    },
+    {
+     "main": "Formal analysis",
+     "p": 0.0021
+    },
+    {
+     "main": "Iconography",
+     "p": 0.0018
+    },
+    {
+     "main": "Subject matter",
+     "p": 0.0016
+    },
+    {
+     "main": "Medium identification",
+     "p": 0.0014
+    },
+    {
+     "main": "Compositional analysis",
+     "p": 0.0012
+    },
+    {
+     "main": "Emotional response",
+     "p": 0.0011
+    },
+    {
+     "main": "Historical background",
+     "p": 0.00092
+    },
+    {
+     "main": "Comparison with other works",
+     "p": 0.0008
+    },
+    {
+     "main": "Symbolism",
+     "p": 0.00069
+    },
+    {
+     "main": "Personal connection",
+     "p": 0.0006
+    },
+    {
+     "main": "Visual thinking strategies",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Ignore it",
+    "Buy it",
+    "Paint over it"
+   ]
+  },
+  {
+   "id": "drawing:quality-a-good-art-critique-should-have",
+   "prompt": "Name a quality a good art critique should have.",
+   "topic": "Critique",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Specific",
+     "p": 0.16
+    },
+    {
+     "main": "Constructive",
+     "p": 0.14
+    },
+    {
+     "main": "Honest",
+     "p": 0.12
+    },
+    {
+     "main": "Respectful",
+     "p": 0.1
+    },
+    {
+     "main": "Balanced",
+     "p": 0.088
+    },
+    {
+     "main": "Helpful",
+     "p": 0.076
+    },
+    {
+     "main": "Uses art vocabulary",
+     "p": 0.039
+    },
+    {
+     "main": "Starts with strengths",
+     "p": 0.034
+    },
+    {
+     "main": "Suggests improvements",
+     "p": 0.031
+    },
+    {
+     "main": "Focused on the work",
+     "p": 0.027
+    },
+    {
+     "main": "Clear",
+     "p": 0.024
+    },
+    {
+     "main": "Objective",
+     "p": 0.0019
+    },
+    {
+     "main": "Asks questions",
+     "p": 0.0017
+    },
+    {
+     "main": "Considers intent",
+     "p": 0.0015
+    },
+    {
+     "main": "Actionable",
+     "p": 0.0013
+    },
+    {
+     "main": "Compliment sandwich",
+     "p": 0.0011
+    },
+    {
+     "main": "Avoids personal attacks",
+     "p": 0.00096
+    },
+    {
+     "main": "Refers to principles",
+     "p": 0.00084
+    },
+    {
+     "main": "Offers examples",
+     "p": 0.00073
+    },
+    {
+     "main": "Concise",
+     "p": 0.00063
+    },
+    {
+     "main": "Encouraging",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Rude",
+    "Vague",
+    "Personal insults"
+   ]
+  },
+  {
+   "id": "drawing:ink-technique-or-ink-tool",
+   "prompt": "Name an ink technique or ink tool.",
+   "topic": "Techniques",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Crosshatching",
+     "p": 0.16
+    },
+    {
+     "main": "Stippling",
+     "p": 0.13
+    },
+    {
+     "main": "Ink wash",
+     "p": 0.12
+    },
+    {
+     "main": "Dip pen",
+     "p": 0.1
+    },
+    {
+     "main": "Brush and ink",
+     "p": 0.086
+    },
+    {
+     "main": "Line weight",
+     "p": 0.074
+    },
+    {
+     "main": "Feathering",
+     "p": 0.038
+    },
+    {
+     "main": "Spotting blacks",
+     "p": 0.033
+    },
+    {
+     "main": "Nib",
+     "p": 0.03
+    },
+    {
+     "main": "India ink",
+     "p": 0.027
+    },
+    {
+     "main": "Sumi ink",
+     "p": 0.024
+    },
+    {
+     "main": "Ink splatter",
+     "p": 0.021
+    },
+    {
+     "main": "Scumbling",
+     "p": 0.0019
+    },
+    {
+     "main": "Contour hatching",
+     "p": 0.0016
+    },
+    {
+     "main": "Dry brush inking",
+     "p": 0.0014
+    },
+    {
+     "main": "Wash with water",
+     "p": 0.0012
+    },
+    {
+     "main": "Bamboo pen",
+     "p": 0.0011
+    },
+    {
+     "main": "Reed pen",
+     "p": 0.00094
+    },
+    {
+     "main": "Crow quill",
+     "p": 0.00082
+    },
+    {
+     "main": "Technical pen",
+     "p": 0.00071
+    },
+    {
+     "main": "Inking over pencils",
+     "p": 0.00062
+    },
+    {
+     "main": "Whiteout correction",
+     "p": 0.00054
+    },
+    {
+     "main": "Brush pen",
+     "p": 0.00047
+    },
+    {
+     "main": "Speedball nib",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Glazing with oil",
+    "Burnishing with wax",
+    "Kiln firing"
+   ]
+  },
+  {
+   "id": "drawing:pastel-or-charcoal-tool",
+   "prompt": "Name a pastel or charcoal tool.",
+   "topic": "Techniques",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Vine charcoal",
+     "p": 0.16
+    },
+    {
+     "main": "Compressed charcoal",
+     "p": 0.13
+    },
+    {
+     "main": "Charcoal pencil",
+     "p": 0.12
+    },
+    {
+     "main": "Soft pastels",
+     "p": 0.1
+    },
+    {
+     "main": "Oil pastels",
+     "p": 0.086
+    },
+    {
+     "main": "Blending stump",
+     "p": 0.074
+    },
+    {
+     "main": "Chamois",
+     "p": 0.038
+    },
+    {
+     "main": "Kneaded eraser",
+     "p": 0.033
+    },
+    {
+     "main": "Fixative",
+     "p": 0.03
+    },
+    {
+     "main": "Pastel pencils",
+     "p": 0.027
+    },
+    {
+     "main": "Conté crayon",
+     "p": 0.024
+    },
+    {
+     "main": "Sandpaper block",
+     "p": 0.021
+    },
+    {
+     "main": "White charcoal",
+     "p": 0.0019
+    },
+    {
+     "main": "Willow charcoal",
+     "p": 0.0016
+    },
+    {
+     "main": "Pastel paper",
+     "p": 0.0014
+    },
+    {
+     "main": "Sanded paper",
+     "p": 0.0012
+    },
+    {
+     "main": "PanPastel",
+     "p": 0.0011
+    },
+    {
+     "main": "Sofft tools",
+     "p": 0.00094
+    },
+    {
+     "main": "Paper towel",
+     "p": 0.00082
+    },
+    {
+     "main": "Feather duster",
+     "p": 0.00071
+    },
+    {
+     "main": "Charcoal powder",
+     "p": 0.00062
+    },
+    {
+     "main": "Chalk",
+     "p": 0.00054
+    },
+    {
+     "main": "Toned paper",
+     "p": 0.00047
+    },
+    {
+     "main": "Spray workable fixative",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Fountain pen",
+    "Watercolor brush",
+    "Palette knife for oils"
+   ]
+  },
+  {
+   "id": "drawing:famous-portrait-drawing-or-sketch",
+   "prompt": "Name a famous portrait drawing or sketch.",
+   "topic": "Art History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Self-portrait by Albrecht Dürer at 13",
+     "p": 0.18
+    },
+    {
+     "main": "Leonardo's self-portrait in red chalk",
+     "p": 0.15
+    },
+    {
+     "main": "Rembrandt's sketches of Saskia",
+     "p": 0.13
+    },
+    {
+     "main": "Holbein's portrait drawings",
+     "p": 0.11
+    },
+    {
+     "main": "Egon Schiele self-portraits",
+     "p": 0.096
+    },
+    {
+     "main": "Picasso's portrait of Igor Stravinsky",
+     "p": 0.042
+    },
+    {
+     "main": "Ingres's portrait drawings",
+     "p": 0.038
+    },
+    {
+     "main": "Käthe Kollwitz self-portraits",
+     "p": 0.034
+    },
+    {
+     "main": "Michelangelo's studies for the Sistine Chapel",
+     "p": 0.03
+    },
+    {
+     "main": "Raphael's studies",
+     "p": 0.027
+    },
+    {
+     "main": "Matisse line portraits",
+     "p": 0.0021
+    },
+    {
+     "main": "Sargent charcoal portraits",
+     "p": 0.0018
+    },
+    {
+     "main": "Degas's dancers in pastel",
+     "p": 0.0016
+    },
+    {
+     "main": "Van Gogh's drawings of peasants",
+     "p": 0.0014
+    },
+    {
+     "main": "Toulouse-Lautrec sketches",
+     "p": 0.0012
+    },
+    {
+     "main": "Hockney's portraits",
+     "p": 0.0011
+    },
+    {
+     "main": "Chuck Close drawings",
+     "p": 0.00092
+    },
+    {
+     "main": "Frida Kahlo sketches",
+     "p": 0.0008
+    },
+    {
+     "main": "Sketch of Lincoln",
+     "p": 0.00069
+    },
+    {
+     "main": "Courtroom sketches",
+     "p": 0.0006
+    },
+    {
+     "main": "Hirschfeld caricatures",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Starry Night painting",
+    "Water Lilies",
+    "Guernica painting"
+   ]
+  },
+  {
+   "id": "drawing:technique-for-drawing-realistic-hair-or-fur",
+   "prompt": "Name a technique for drawing realistic hair or fur.",
+   "topic": "Art History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Draw in clumps",
+     "p": 0.18
+    },
+    {
+     "main": "Follow the direction of growth",
+     "p": 0.15
+    },
+    {
+     "main": "Shade the shadows first",
+     "p": 0.13
+    },
+    {
+     "main": "Leave highlights",
+     "p": 0.11
+    },
+    {
+     "main": "Use quick strokes",
+     "p": 0.097
+    },
+    {
+     "main": "Use a kneaded eraser for highlights",
+     "p": 0.042
+    },
+    {
+     "main": "Layer dark to light",
+     "p": 0.038
+    },
+    {
+     "main": "Indent lines for white hairs",
+     "p": 0.034
+    },
+    {
+     "main": "Group into shapes",
+     "p": 0.03
+    },
+    {
+     "main": "Taper strokes",
+     "p": 0.027
+    },
+    {
+     "main": "Impressed line technique",
+     "p": 0.0021
+    },
+    {
+     "main": "Electric eraser highlights",
+     "p": 0.0018
+    },
+    {
+     "main": "Flicking motion",
+     "p": 0.0016
+    },
+    {
+     "main": "Contrast at the roots",
+     "p": 0.0014
+    },
+    {
+     "main": "Avoid drawing every strand",
+     "p": 0.0012
+    },
+    {
+     "main": "Use a fine liner",
+     "p": 0.0011
+    },
+    {
+     "main": "Soft edges",
+     "p": 0.00092
+    },
+    {
+     "main": "Lifting out",
+     "p": 0.0008
+    },
+    {
+     "main": "Value bands",
+     "p": 0.0007
+    },
+    {
+     "main": "Smudge then refine",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Draw every single hair",
+    "Use only outlines",
+    "Use one value"
+   ]
+  },
+  {
+   "id": "drawing:fantasy-creature-artists-love-to-draw",
+   "prompt": "Name a fantasy creature artists love to draw.",
+   "topic": "Subjects",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Dragon",
+     "p": 0.16
+    },
+    {
+     "main": "Unicorn",
+     "p": 0.13
+    },
+    {
+     "main": "Mermaid",
+     "p": 0.12
+    },
+    {
+     "main": "Phoenix",
+     "p": 0.1
+    },
+    {
+     "main": "Griffin",
+     "p": 0.086
+    },
+    {
+     "main": "Fairy",
+     "p": 0.074
+    },
+    {
+     "main": "Centaur",
+     "p": 0.038
+    },
+    {
+     "main": "Pegasus",
+     "p": 0.033
+    },
+    {
+     "main": "Werewolf",
+     "p": 0.03
+    },
+    {
+     "main": "Vampire",
+     "p": 0.027
+    },
+    {
+     "main": "Elf",
+     "p": 0.024
+    },
+    {
+     "main": "Goblin",
+     "p": 0.021
+    },
+    {
+     "main": "Kraken",
+     "p": 0.0019
+    },
+    {
+     "main": "Basilisk",
+     "p": 0.0016
+    },
+    {
+     "main": "Hydra",
+     "p": 0.0014
+    },
+    {
+     "main": "Minotaur",
+     "p": 0.0012
+    },
+    {
+     "main": "Chimera",
+     "p": 0.0011
+    },
+    {
+     "main": "Kitsune",
+     "p": 0.00094
+    },
+    {
+     "main": "Kirin",
+     "p": 0.00082
+    },
+    {
+     "main": "Wyvern",
+     "p": 0.00071
+    },
+    {
+     "main": "Sphinx",
+     "p": 0.00062
+    },
+    {
+     "main": "Troll",
+     "p": 0.00054
+    },
+    {
+     "main": "Gargoyle",
+     "p": 0.00047
+    },
+    {
+     "main": "Manticore",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Horse",
+    "Cat",
+    "Pencil"
+   ]
+  },
+  {
+   "id": "drawing:everyday-object-thats-surprisingly-hard-to-draw",
+   "prompt": "Name an everyday object that's surprisingly hard to draw.",
+   "topic": "Subjects",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hands holding something",
+     "p": 0.16
+    },
+    {
+     "main": "Bicycle",
+     "p": 0.13
+    },
+    {
+     "main": "Glass of water",
+     "p": 0.12
+    },
+    {
+     "main": "Car",
+     "p": 0.1
+    },
+    {
+     "main": "Chair",
+     "p": 0.086
+    },
+    {
+     "main": "Crumpled paper",
+     "p": 0.074
+    },
+    {
+     "main": "Keys",
+     "p": 0.038
+    },
+    {
+     "main": "Shoes",
+     "p": 0.033
+    },
+    {
+     "main": "Fabric",
+     "p": 0.03
+    },
+    {
+     "main": "Reflective spoon",
+     "p": 0.027
+    },
+    {
+     "main": "Plastic bag",
+     "p": 0.024
+    },
+    {
+     "main": "Bubble",
+     "p": 0.021
+    },
+    {
+     "main": "Fire",
+     "p": 0.0019
+    },
+    {
+     "main": "Smoke",
+     "p": 0.0016
+    },
+    {
+     "main": "Hair",
+     "p": 0.0014
+    },
+    {
+     "main": "Water splash",
+     "p": 0.0012
+    },
+    {
+     "main": "Chain links",
+     "p": 0.0011
+    },
+    {
+     "main": "Lace",
+     "p": 0.00094
+    },
+    {
+     "main": "Wicker basket",
+     "p": 0.00082
+    },
+    {
+     "main": "Clock gears",
+     "p": 0.00071
+    },
+    {
+     "main": "Piano keys",
+     "p": 0.00062
+    },
+    {
+     "main": "Tangled cords",
+     "p": 0.00054
+    },
+    {
+     "main": "Folded towel",
+     "p": 0.00047
+    },
+    {
+     "main": "Eyeglasses",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Circle",
+    "Square",
+    "Straight line"
+   ]
+  },
+  {
+   "id": "drawing:type-of-portrait-view-or-angle",
+   "prompt": "Name a type of portrait view or angle.",
+   "topic": "Subjects",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Front view",
+     "p": 0.16
+    },
+    {
+     "main": "Profile",
+     "p": 0.14
+    },
+    {
+     "main": "Three-quarter view",
+     "p": 0.12
+    },
+    {
+     "main": "Side view",
+     "p": 0.1
+    },
+    {
+     "main": "Back view",
+     "p": 0.088
+    },
+    {
+     "main": "Close-up",
+     "p": 0.076
+    },
+    {
+     "main": "Bust",
+     "p": 0.039
+    },
+    {
+     "main": "Full-length",
+     "p": 0.034
+    },
+    {
+     "main": "Half-length",
+     "p": 0.031
+    },
+    {
+     "main": "Head and shoulders",
+     "p": 0.027
+    },
+    {
+     "main": "Bird's-eye view",
+     "p": 0.024
+    },
+    {
+     "main": "Worm's-eye view",
+     "p": 0.0019
+    },
+    {
+     "main": "Lost profile",
+     "p": 0.0017
+    },
+    {
+     "main": "Low angle",
+     "p": 0.0015
+    },
+    {
+     "main": "High angle",
+     "p": 0.0013
+    },
+    {
+     "main": "Dutch angle",
+     "p": 0.0011
+    },
+    {
+     "main": "Over-the-shoulder",
+     "p": 0.00096
+    },
+    {
+     "main": "Extreme close-up",
+     "p": 0.00084
+    },
+    {
+     "main": "Silhouette portrait",
+     "p": 0.00073
+    },
+    {
+     "main": "Mirror self-portrait",
+     "p": 0.00063
+    },
+    {
+     "main": "Group portrait",
+     "p": 0.00055
+    },
+    {
+     "main": "Candid pose",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Vanishing point",
+    "Burnishing",
+    "Kneaded eraser"
+   ]
+  },
+  {
+   "id": "drawing:weather-or-nature-effect-thats-tricky-to",
+   "prompt": "Name a weather or nature effect that's tricky to draw.",
+   "topic": "Subjects",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Rain",
+     "p": 0.16
+    },
+    {
+     "main": "Snow",
+     "p": 0.13
+    },
+    {
+     "main": "Lightning",
+     "p": 0.12
+    },
+    {
+     "main": "Fog",
+     "p": 0.1
+    },
+    {
+     "main": "Clouds",
+     "p": 0.086
+    },
+    {
+     "main": "Water reflections",
+     "p": 0.074
+    },
+    {
+     "main": "Waves",
+     "p": 0.038
+    },
+    {
+     "main": "Fire",
+     "p": 0.033
+    },
+    {
+     "main": "Smoke",
+     "p": 0.03
+    },
+    {
+     "main": "Rainbow",
+     "p": 0.027
+    },
+    {
+     "main": "Wind",
+     "p": 0.024
+    },
+    {
+     "main": "Sunset glow",
+     "p": 0.021
+    },
+    {
+     "main": "Mist",
+     "p": 0.0019
+    },
+    {
+     "main": "Ripples",
+     "p": 0.0016
+    },
+    {
+     "main": "Waterfalls",
+     "p": 0.0014
+    },
+    {
+     "main": "Ice",
+     "p": 0.0012
+    },
+    {
+     "main": "Frost",
+     "p": 0.0011
+    },
+    {
+     "main": "Dust",
+     "p": 0.00094
+    },
+    {
+     "main": "Sun rays",
+     "p": 0.00082
+    },
+    {
+     "main": "Auroras",
+     "p": 0.00071
+    },
+    {
+     "main": "Sparkles",
+     "p": 0.00062
+    },
+    {
+     "main": "Puddles",
+     "p": 0.00054
+    },
+    {
+     "main": "Steam",
+     "p": 0.00047
+    },
+    {
+     "main": "Underwater caustics",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "A cube",
+    "A ruler",
+    "A box"
+   ]
+  },
+  {
+   "id": "drawing:childrens-tv-cartoon-or-animated-show",
+   "prompt": "Name a children's TV cartoon or animated show.",
+   "topic": "Illustration",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "SpongeBob SquarePants",
+     "p": 0.16
+    },
+    {
+     "main": "The Simpsons",
+     "p": 0.13
+    },
+    {
+     "main": "Bluey",
+     "p": 0.12
+    },
+    {
+     "main": "Peppa Pig",
+     "p": 0.1
+    },
+    {
+     "main": "Adventure Time",
+     "p": 0.086
+    },
+    {
+     "main": "Avatar: The Last Airbender",
+     "p": 0.074
+    },
+    {
+     "main": "Gravity Falls",
+     "p": 0.038
+    },
+    {
+     "main": "Steven Universe",
+     "p": 0.033
+    },
+    {
+     "main": "Phineas and Ferb",
+     "p": 0.03
+    },
+    {
+     "main": "Looney Tunes",
+     "p": 0.027
+    },
+    {
+     "main": "Tom and Jerry",
+     "p": 0.024
+    },
+    {
+     "main": "Scooby-Doo",
+     "p": 0.021
+    },
+    {
+     "main": "Hey Arnold!",
+     "p": 0.0019
+    },
+    {
+     "main": "Rugrats",
+     "p": 0.0016
+    },
+    {
+     "main": "Arthur",
+     "p": 0.0014
+    },
+    {
+     "main": "Doug",
+     "p": 0.0012
+    },
+    {
+     "main": "Dexter's Laboratory",
+     "p": 0.0011
+    },
+    {
+     "main": "Powerpuff Girls",
+     "p": 0.00094
+    },
+    {
+     "main": "Teen Titans",
+     "p": 0.00082
+    },
+    {
+     "main": "Animaniacs",
+     "p": 0.00071
+    },
+    {
+     "main": "Amphibia",
+     "p": 0.00062
+    },
+    {
+     "main": "The Owl House",
+     "p": 0.00054
+    },
+    {
+     "main": "Kim Possible",
+     "p": 0.00047
+    },
+    {
+     "main": "Regular Show",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "Jeopardy!",
+    "The News"
+   ]
+  },
+  {
+   "id": "drawing:animated-movie-known-for-its-art-style",
+   "prompt": "Name an animated movie known for its art style.",
+   "topic": "Illustration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Spider-Man: Into the Spider-Verse",
+     "p": 0.16
+    },
+    {
+     "main": "Spirited Away",
+     "p": 0.13
+    },
+    {
+     "main": "Snow White and the Seven Dwarfs",
+     "p": 0.12
+    },
+    {
+     "main": "The Lion King",
+     "p": 0.1
+    },
+    {
+     "main": "Toy Story",
+     "p": 0.086
+    },
+    {
+     "main": "Fantasia",
+     "p": 0.074
+    },
+    {
+     "main": "My Neighbor Totoro",
+     "p": 0.038
+    },
+    {
+     "main": "Sleeping Beauty",
+     "p": 0.033
+    },
+    {
+     "main": "Akira",
+     "p": 0.03
+    },
+    {
+     "main": "Coraline",
+     "p": 0.027
+    },
+    {
+     "main": "The Nightmare Before Christmas",
+     "p": 0.024
+    },
+    {
+     "main": "Kiki's Delivery Service",
+     "p": 0.021
+    },
+    {
+     "main": "The Mitchells vs. the Machines",
+     "p": 0.0019
+    },
+    {
+     "main": "Wolfwalkers",
+     "p": 0.0016
+    },
+    {
+     "main": "Song of the Sea",
+     "p": 0.0014
+    },
+    {
+     "main": "Loving Vincent",
+     "p": 0.0012
+    },
+    {
+     "main": "Klaus",
+     "p": 0.0011
+    },
+    {
+     "main": "The Iron Giant",
+     "p": 0.00094
+    },
+    {
+     "main": "Persepolis",
+     "p": 0.00082
+    },
+    {
+     "main": "Paprika",
+     "p": 0.00071
+    },
+    {
+     "main": "Your Name",
+     "p": 0.00062
+    },
+    {
+     "main": "The Secret of Kells",
+     "p": 0.00054
+    },
+    {
+     "main": "Puss in Boots: The Last Wish",
+     "p": 0.00047
+    },
+    {
+     "main": "Flow",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Titanic",
+    "Star Wars",
+    "Jaws"
+   ]
+  },
+  {
+   "id": "drawing:superhero-or-comic-character-with-a-distinctive",
+   "prompt": "Name a superhero or comic character with a distinctive design.",
+   "topic": "Illustration",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Spider-Man",
+     "p": 0.16
+    },
+    {
+     "main": "Batman",
+     "p": 0.13
+    },
+    {
+     "main": "Superman",
+     "p": 0.12
+    },
+    {
+     "main": "Wonder Woman",
+     "p": 0.1
+    },
+    {
+     "main": "Iron Man",
+     "p": 0.086
+    },
+    {
+     "main": "Captain America",
+     "p": 0.074
+    },
+    {
+     "main": "Deadpool",
+     "p": 0.038
+    },
+    {
+     "main": "Wolverine",
+     "p": 0.033
+    },
+    {
+     "main": "The Hulk",
+     "p": 0.03
+    },
+    {
+     "main": "Black Panther",
+     "p": 0.027
+    },
+    {
+     "main": "Thor",
+     "p": 0.024
+    },
+    {
+     "main": "The Flash",
+     "p": 0.021
+    },
+    {
+     "main": "Spawn",
+     "p": 0.0019
+    },
+    {
+     "main": "Hellboy",
+     "p": 0.0016
+    },
+    {
+     "main": "Miles Morales",
+     "p": 0.0014
+    },
+    {
+     "main": "Ms. Marvel",
+     "p": 0.0012
+    },
+    {
+     "main": "Venom",
+     "p": 0.0011
+    },
+    {
+     "main": "Daredevil",
+     "p": 0.00094
+    },
+    {
+     "main": "Storm",
+     "p": 0.00082
+    },
+    {
+     "main": "Harley Quinn",
+     "p": 0.00071
+    },
+    {
+     "main": "Joker",
+     "p": 0.00062
+    },
+    {
+     "main": "Static Shock",
+     "p": 0.00054
+    },
+    {
+     "main": "Silver Surfer",
+     "p": 0.00047
+    },
+    {
+     "main": "Moon Knight",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "David",
+    "The Thinker"
+   ]
+  },
+  {
+   "id": "drawing:name-something-found-in-an-art-studio",
+   "prompt": "Name something found in an art studio.",
+   "topic": "Tools and Materials",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Easel",
+     "p": 0.16
+    },
+    {
+     "main": "Paintbrushes",
+     "p": 0.13
+    },
+    {
+     "main": "Canvas",
+     "p": 0.12
+    },
+    {
+     "main": "Palette",
+     "p": 0.1
+    },
+    {
+     "main": "Drawing table",
+     "p": 0.086
+    },
+    {
+     "main": "Sketchbook",
+     "p": 0.074
+    },
+    {
+     "main": "Light box",
+     "p": 0.038
+    },
+    {
+     "main": "Smock",
+     "p": 0.033
+    },
+    {
+     "main": "Apron",
+     "p": 0.03
+    },
+    {
+     "main": "Drafting chair",
+     "p": 0.027
+    },
+    {
+     "main": "Mannequin",
+     "p": 0.024
+    },
+    {
+     "main": "Still life props",
+     "p": 0.021
+    },
+    {
+     "main": "Flat file",
+     "p": 0.0019
+    },
+    {
+     "main": "Taboret",
+     "p": 0.0016
+    },
+    {
+     "main": "Brush cleaner",
+     "p": 0.0014
+    },
+    {
+     "main": "Spray booth",
+     "p": 0.0012
+    },
+    {
+     "main": "Kiln",
+     "p": 0.0011
+    },
+    {
+     "main": "Printing press",
+     "p": 0.00094
+    },
+    {
+     "main": "Drying rack",
+     "p": 0.00082
+    },
+    {
+     "main": "Paper cutter",
+     "p": 0.00071
+    },
+    {
+     "main": "Daylight lamp",
+     "p": 0.00062
+    },
+    {
+     "main": "Model stand",
+     "p": 0.00054
+    },
+    {
+     "main": "Art horse",
+     "p": 0.00047
+    },
+    {
+     "main": "Lay figure",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Refrigerator for food",
+    "Lawn mower",
+    "Treadmill"
+   ]
+  },
+  {
+   "id": "drawing:paper-size-or-format",
+   "prompt": "Name a paper size or format.",
+   "topic": "Tools and Materials",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Letter size",
+     "p": 0.16
+    },
+    {
+     "main": "A4",
+     "p": 0.13
+    },
+    {
+     "main": "Legal size",
+     "p": 0.12
+    },
+    {
+     "main": "Tabloid",
+     "p": 0.1
+    },
+    {
+     "main": "Sketchbook",
+     "p": 0.086
+    },
+    {
+     "main": "Index card",
+     "p": 0.074
+    },
+    {
+     "main": "A3",
+     "p": 0.038
+    },
+    {
+     "main": "A5",
+     "p": 0.033
+    },
+    {
+     "main": "11 by 17",
+     "p": 0.03
+    },
+    {
+     "main": "18 by 24",
+     "p": 0.027
+    },
+    {
+     "main": "Postcard",
+     "p": 0.024
+    },
+    {
+     "main": "Square format",
+     "p": 0.021
+    },
+    {
+     "main": "A2",
+     "p": 0.0019
+    },
+    {
+     "main": "A1",
+     "p": 0.0016
+    },
+    {
+     "main": "A0",
+     "p": 0.0014
+    },
+    {
+     "main": "B5",
+     "p": 0.0012
+    },
+    {
+     "main": "Bristol pad",
+     "p": 0.0011
+    },
+    {
+     "main": "Panorama format",
+     "p": 0.00094
+    },
+    {
+     "main": "Trading card",
+     "p": 0.00082
+    },
+    {
+     "main": "Moleskine",
+     "p": 0.00071
+    },
+    {
+     "main": "Pocket sketchbook",
+     "p": 0.00062
+    },
+    {
+     "main": "Newsprint pad",
+     "p": 0.00054
+    },
+    {
+     "main": "Ledger",
+     "p": 0.00047
+    },
+    {
+     "main": "ATC artist trading card",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Pixel",
+    "Pound",
+    "Liter"
+   ]
+  },
+  {
+   "id": "drawing:factor-in-choosing-a-pencil-for-a",
+   "prompt": "Name a factor in choosing a pencil for a drawing.",
+   "topic": "Tools and Materials",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hardness",
+     "p": 0.16
+    },
+    {
+     "main": "Softness",
+     "p": 0.14
+    },
+    {
+     "main": "Darkness",
+     "p": 0.12
+    },
+    {
+     "main": "Lead grade",
+     "p": 0.1
+    },
+    {
+     "main": "Sharpness",
+     "p": 0.088
+    },
+    {
+     "main": "Purpose",
+     "p": 0.076
+    },
+    {
+     "main": "H for hard",
+     "p": 0.039
+    },
+    {
+     "main": "B for black",
+     "p": 0.034
+    },
+    {
+     "main": "HB for middle",
+     "p": 0.031
+    },
+    {
+     "main": "Mechanical or wooden",
+     "p": 0.027
+    },
+    {
+     "main": "Lead thickness",
+     "p": 0.024
+    },
+    {
+     "main": "Graphite versus charcoal pencil",
+     "p": 0.0019
+    },
+    {
+     "main": "Smudge resistance",
+     "p": 0.0017
+    },
+    {
+     "main": "Erasability",
+     "p": 0.0015
+    },
+    {
+     "main": "Shine of graphite",
+     "p": 0.0013
+    },
+    {
+     "main": "Paper tooth",
+     "p": 0.0011
+    },
+    {
+     "main": "Lead diameter like 0.5 mm",
+     "p": 0.00096
+    },
+    {
+     "main": "Woodless graphite",
+     "p": 0.00084
+    },
+    {
+     "main": "Water-soluble pencil",
+     "p": 0.00073
+    },
+    {
+     "main": "Brand consistency",
+     "p": 0.00063
+    },
+    {
+     "main": "Barrel grip",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Color of the wood only",
+    "Smell",
+    "Price only"
+   ]
+  },
+  {
+   "id": "drawing:word-that-describes-the-mood-of-an",
+   "prompt": "Name a word that describes the mood of an artwork.",
+   "topic": "Elements and Principles",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Happy",
+     "p": 0.16
+    },
+    {
+     "main": "Sad",
+     "p": 0.13
+    },
+    {
+     "main": "Calm",
+     "p": 0.12
+    },
+    {
+     "main": "Scary",
+     "p": 0.1
+    },
+    {
+     "main": "Peaceful",
+     "p": 0.086
+    },
+    {
+     "main": "Energetic",
+     "p": 0.074
+    },
+    {
+     "main": "Mysterious",
+     "p": 0.038
+    },
+    {
+     "main": "Dramatic",
+     "p": 0.033
+    },
+    {
+     "main": "Gloomy",
+     "p": 0.03
+    },
+    {
+     "main": "Playful",
+     "p": 0.027
+    },
+    {
+     "main": "Tense",
+     "p": 0.024
+    },
+    {
+     "main": "Romantic",
+     "p": 0.021
+    },
+    {
+     "main": "Melancholy",
+     "p": 0.0019
+    },
+    {
+     "main": "Whimsical",
+     "p": 0.0016
+    },
+    {
+     "main": "Serene",
+     "p": 0.0014
+    },
+    {
+     "main": "Eerie",
+     "p": 0.0012
+    },
+    {
+     "main": "Nostalgic",
+     "p": 0.0011
+    },
+    {
+     "main": "Somber",
+     "p": 0.00094
+    },
+    {
+     "main": "Chaotic",
+     "p": 0.00082
+    },
+    {
+     "main": "Joyful",
+     "p": 0.00071
+    },
+    {
+     "main": "Ominous",
+     "p": 0.00062
+    },
+    {
+     "main": "Dreamy",
+     "p": 0.00054
+    },
+    {
+     "main": "Lonely",
+     "p": 0.00047
+    },
+    {
+     "main": "Triumphant",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Vanishing point",
+    "Kneaded eraser",
+    "Tortillon"
+   ]
+  },
+  {
+   "id": "drawing:way-to-create-emphasis-or-contrast-besides",
+   "prompt": "Name a way to create emphasis or contrast besides value.",
+   "topic": "Elements and Principles",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Color contrast",
+     "p": 0.16
+    },
+    {
+     "main": "Size contrast",
+     "p": 0.14
+    },
+    {
+     "main": "Texture contrast",
+     "p": 0.12
+    },
+    {
+     "main": "Line contrast",
+     "p": 0.1
+    },
+    {
+     "main": "Shape contrast",
+     "p": 0.088
+    },
+    {
+     "main": "Isolation",
+     "p": 0.076
+    },
+    {
+     "main": "Saturation contrast",
+     "p": 0.039
+    },
+    {
+     "main": "Detail contrast",
+     "p": 0.034
+    },
+    {
+     "main": "Temperature contrast",
+     "p": 0.031
+    },
+    {
+     "main": "Edge contrast",
+     "p": 0.027
+    },
+    {
+     "main": "Placement",
+     "p": 0.024
+    },
+    {
+     "main": "Hard versus soft edges",
+     "p": 0.0019
+    },
+    {
+     "main": "Busy versus quiet areas",
+     "p": 0.0017
+    },
+    {
+     "main": "Organic versus geometric",
+     "p": 0.0015
+    },
+    {
+     "main": "Scale shift",
+     "p": 0.0013
+    },
+    {
+     "main": "Directional lines",
+     "p": 0.0011
+    },
+    {
+     "main": "Anomaly in a pattern",
+     "p": 0.00096
+    },
+    {
+     "main": "Focus versus blur",
+     "p": 0.00084
+    },
+    {
+     "main": "Thick versus thin lines",
+     "p": 0.00073
+    },
+    {
+     "main": "Complementary colors",
+     "p": 0.00063
+    },
+    {
+     "main": "Framing",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Make everything identical",
+    "Use only gray",
+    "Remove the subject"
+   ]
+  },
+  {
+   "id": "drawing:camera-like-angle-used-in-drawing-scenes",
+   "prompt": "Name a camera-like angle used in drawing scenes.",
+   "topic": "Perspective",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Bird's-eye view",
+     "p": 0.16
+    },
+    {
+     "main": "Worm's-eye view",
+     "p": 0.13
+    },
+    {
+     "main": "Eye level",
+     "p": 0.12
+    },
+    {
+     "main": "Close-up",
+     "p": 0.1
+    },
+    {
+     "main": "Wide shot",
+     "p": 0.086
+    },
+    {
+     "main": "Over-the-shoulder",
+     "p": 0.074
+    },
+    {
+     "main": "Low angle",
+     "p": 0.038
+    },
+    {
+     "main": "High angle",
+     "p": 0.033
+    },
+    {
+     "main": "Establishing shot",
+     "p": 0.03
+    },
+    {
+     "main": "Dutch angle",
+     "p": 0.027
+    },
+    {
+     "main": "Point of view shot",
+     "p": 0.024
+    },
+    {
+     "main": "Medium shot",
+     "p": 0.021
+    },
+    {
+     "main": "Extreme close-up",
+     "p": 0.0019
+    },
+    {
+     "main": "Extreme long shot",
+     "p": 0.0016
+    },
+    {
+     "main": "Aerial view",
+     "p": 0.0014
+    },
+    {
+     "main": "Two-shot",
+     "p": 0.0012
+    },
+    {
+     "main": "Fisheye view",
+     "p": 0.0011
+    },
+    {
+     "main": "Reverse angle",
+     "p": 0.00094
+    },
+    {
+     "main": "Cutaway",
+     "p": 0.00082
+    },
+    {
+     "main": "Top-down view",
+     "p": 0.00071
+    },
+    {
+     "main": "Isometric view",
+     "p": 0.00062
+    },
+    {
+     "main": "Profile shot",
+     "p": 0.00054
+    },
+    {
+     "main": "Silhouette shot",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Crosshatching",
+    "Burnishing",
+    "Stippling"
+   ]
+  },
+  {
+   "id": "drawing:artist-known-for-line-drawings-or-simple",
+   "prompt": "Name an artist known for line drawings or simple line art.",
+   "topic": "Art History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Pablo Picasso",
+     "p": 0.16
+    },
+    {
+     "main": "Henri Matisse",
+     "p": 0.13
+    },
+    {
+     "main": "Keith Haring",
+     "p": 0.12
+    },
+    {
+     "main": "Jean Cocteau",
+     "p": 0.1
+    },
+    {
+     "main": "Alexander Calder",
+     "p": 0.086
+    },
+    {
+     "main": "Saul Steinberg",
+     "p": 0.074
+    },
+    {
+     "main": "Al Hirschfeld",
+     "p": 0.038
+    },
+    {
+     "main": "Egon Schiele",
+     "p": 0.033
+    },
+    {
+     "main": "Aubrey Beardsley",
+     "p": 0.03
+    },
+    {
+     "main": "Paul Klee",
+     "p": 0.027
+    },
+    {
+     "main": "Joan Miró",
+     "p": 0.024
+    },
+    {
+     "main": "Quentin Blake",
+     "p": 0.021
+    },
+    {
+     "main": "Ellsworth Kelly",
+     "p": 0.0019
+    },
+    {
+     "main": "Cy Twombly",
+     "p": 0.0016
+    },
+    {
+     "main": "Jean-Michel Folon",
+     "p": 0.0014
+    },
+    {
+     "main": "Shel Silverstein",
+     "p": 0.0012
+    },
+    {
+     "main": "Edward Gorey",
+     "p": 0.0011
+    },
+    {
+     "main": "Hokusai",
+     "p": 0.00094
+    },
+    {
+     "main": "Ronald Searle",
+     "p": 0.00082
+    },
+    {
+     "main": "Sol LeWitt",
+     "p": 0.00071
+    },
+    {
+     "main": "Agnes Martin",
+     "p": 0.00062
+    },
+    {
+     "main": "David Hockney",
+     "p": 0.00054
+    },
+    {
+     "main": "Tom Gauld",
+     "p": 0.00047
+    },
+    {
+     "main": "Mira Schendel",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Claude Monet",
+    "Mark Rothko",
+    "Bob Ross"
+   ]
+  },
+  {
+   "id": "drawing:historic-illustrated-book-or-manuscript",
+   "prompt": "Name a historic illustrated book or manuscript.",
+   "topic": "Art History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Book of Kells",
+     "p": 0.16
+    },
+    {
+     "main": "Lindisfarne Gospels",
+     "p": 0.13
+    },
+    {
+     "main": "Très Riches Heures",
+     "p": 0.12
+    },
+    {
+     "main": "Codex Leicester",
+     "p": 0.1
+    },
+    {
+     "main": "Audubon's Birds of America",
+     "p": 0.086
+    },
+    {
+     "main": "Gray's Anatomy",
+     "p": 0.074
+    },
+    {
+     "main": "Voynich Manuscript",
+     "p": 0.038
+    },
+    {
+     "main": "Nuremberg Chronicle",
+     "p": 0.033
+    },
+    {
+     "main": "Vesalius's Fabrica",
+     "p": 0.03
+    },
+    {
+     "main": "Hokusai Manga",
+     "p": 0.027
+    },
+    {
+     "main": "Alice's Adventures in Wonderland illustrated by Tenniel",
+     "p": 0.024
+    },
+    {
+     "main": "Codex Seraphinianus",
+     "p": 0.021
+    },
+    {
+     "main": "Book of Durrow",
+     "p": 0.0019
+    },
+    {
+     "main": "Luttrell Psalter",
+     "p": 0.0016
+    },
+    {
+     "main": "Codex Mendoza",
+     "p": 0.0014
+    },
+    {
+     "main": "Shahnameh of Shah Tahmasp",
+     "p": 0.0012
+    },
+    {
+     "main": "Hortus Eystettensis",
+     "p": 0.0011
+    },
+    {
+     "main": "Micrographia",
+     "p": 0.00094
+    },
+    {
+     "main": "Kelmscott Chaucer",
+     "p": 0.00082
+    },
+    {
+     "main": "Codex Gigas",
+     "p": 0.00071
+    },
+    {
+     "main": "Florentine Codex",
+     "p": 0.00062
+    },
+    {
+     "main": "Rothschild Prayerbook",
+     "p": 0.00054
+    },
+    {
+     "main": "Gutenberg Bible illuminations",
+     "p": 0.00047
+    },
+    {
+     "main": "Beatus manuscripts",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Harry Potter",
+    "Twilight",
+    "Newspaper"
+   ]
+  },
+  {
+   "id": "drawing:art-movement-known-for-strong-graphic-drawing",
+   "prompt": "Name an art movement known for strong graphic drawing.",
+   "topic": "Art History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Art Nouveau",
+     "p": 0.16
+    },
+    {
+     "main": "Pop Art",
+     "p": 0.13
+    },
+    {
+     "main": "Ukiyo-e",
+     "p": 0.12
+    },
+    {
+     "main": "Expressionism",
+     "p": 0.1
+    },
+    {
+     "main": "Bauhaus",
+     "p": 0.086
+    },
+    {
+     "main": "Constructivism",
+     "p": 0.074
+    },
+    {
+     "main": "Art Deco",
+     "p": 0.038
+    },
+    {
+     "main": "Op Art",
+     "p": 0.033
+    },
+    {
+     "main": "Street art",
+     "p": 0.03
+    },
+    {
+     "main": "Comic art",
+     "p": 0.027
+    },
+    {
+     "main": "Vienna Secession",
+     "p": 0.024
+    },
+    {
+     "main": "Swiss style",
+     "p": 0.021
+    },
+    {
+     "main": "Ligne claire",
+     "p": 0.0019
+    },
+    {
+     "main": "Psychedelic poster art",
+     "p": 0.0016
+    },
+    {
+     "main": "Russian Constructivist posters",
+     "p": 0.0014
+    },
+    {
+     "main": "Plakatstil",
+     "p": 0.0012
+    },
+    {
+     "main": "Polish poster school",
+     "p": 0.0011
+    },
+    {
+     "main": "Lowbrow art",
+     "p": 0.00094
+    },
+    {
+     "main": "Superflat",
+     "p": 0.00082
+    },
+    {
+     "main": "Memphis design",
+     "p": 0.00071
+    },
+    {
+     "main": "Vorticism",
+     "p": 0.00062
+    },
+    {
+     "main": "Futurism",
+     "p": 0.00054
+    },
+    {
+     "main": "Punk zine art",
+     "p": 0.00047
+    },
+    {
+     "main": "German woodcut Expressionism",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Impressionism blur",
+    "Sfumato",
+    "Tonalism"
+   ]
+  },
+  {
+   "id": "drawing:way-artists-find-inspiration",
+   "prompt": "Name a way artists find inspiration.",
+   "topic": "Practice",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Nature",
+     "p": 0.16
+    },
+    {
+     "main": "Music",
+     "p": 0.13
+    },
+    {
+     "main": "Museums",
+     "p": 0.12
+    },
+    {
+     "main": "Books",
+     "p": 0.1
+    },
+    {
+     "main": "Dreams",
+     "p": 0.086
+    },
+    {
+     "main": "Travel",
+     "p": 0.074
+    },
+    {
+     "main": "People watching",
+     "p": 0.038
+    },
+    {
+     "main": "Pinterest boards",
+     "p": 0.033
+    },
+    {
+     "main": "Movies",
+     "p": 0.03
+    },
+    {
+     "main": "Other artists",
+     "p": 0.027
+    },
+    {
+     "main": "Memories",
+     "p": 0.024
+    },
+    {
+     "main": "Emotions",
+     "p": 0.021
+    },
+    {
+     "main": "Mood boards",
+     "p": 0.0019
+    },
+    {
+     "main": "Writing prompts",
+     "p": 0.0016
+    },
+    {
+     "main": "Art challenges",
+     "p": 0.0014
+    },
+    {
+     "main": "Mythology",
+     "p": 0.0012
+    },
+    {
+     "main": "History",
+     "p": 0.0011
+    },
+    {
+     "main": "Fashion",
+     "p": 0.00094
+    },
+    {
+     "main": "Architecture",
+     "p": 0.00082
+    },
+    {
+     "main": "Science",
+     "p": 0.00071
+    },
+    {
+     "main": "Video games",
+     "p": 0.00062
+    },
+    {
+     "main": "Conversations",
+     "p": 0.00054
+    },
+    {
+     "main": "Walking",
+     "p": 0.00047
+    },
+    {
+     "main": "Journaling",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Never looking at anything",
+    "Sleeping all day",
+    "Ignoring the world"
+   ]
+  },
+  {
+   "id": "drawing:way-to-overcome-art-block",
+   "prompt": "Name a way to overcome art block.",
+   "topic": "Practice",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Take a break",
+     "p": 0.16
+    },
+    {
+     "main": "Try a new medium",
+     "p": 0.13
+    },
+    {
+     "main": "Draw from life",
+     "p": 0.12
+    },
+    {
+     "main": "Use prompts",
+     "p": 0.1
+    },
+    {
+     "main": "Look at other art",
+     "p": 0.086
+    },
+    {
+     "main": "Doodle freely",
+     "p": 0.074
+    },
+    {
+     "main": "Change your environment",
+     "p": 0.038
+    },
+    {
+     "main": "Draw something silly",
+     "p": 0.033
+    },
+    {
+     "main": "Copy a master",
+     "p": 0.03
+    },
+    {
+     "main": "Collaborate",
+     "p": 0.027
+    },
+    {
+     "main": "Set a timer",
+     "p": 0.024
+    },
+    {
+     "main": "Lower expectations",
+     "p": 0.021
+    },
+    {
+     "main": "Morning pages",
+     "p": 0.0019
+    },
+    {
+     "main": "Redraw old art",
+     "p": 0.0016
+    },
+    {
+     "main": "Limit your palette",
+     "p": 0.0014
+    },
+    {
+     "main": "Try a challenge",
+     "p": 0.0012
+    },
+    {
+     "main": "Go for a walk",
+     "p": 0.0011
+    },
+    {
+     "main": "Listen to music",
+     "p": 0.00094
+    },
+    {
+     "main": "Study a new subject",
+     "p": 0.00082
+    },
+    {
+     "main": "Gesture drills",
+     "p": 0.00071
+    },
+    {
+     "main": "Blind contour",
+     "p": 0.00062
+    },
+    {
+     "main": "Draw with your other hand",
+     "p": 0.00054
+    },
+    {
+     "main": "Join a class",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Quit forever",
+    "Stare at a blank page for hours",
+    "Burn your sketchbook"
+   ]
+  },
+  {
+   "id": "drawing:shape-or-structure-used-to-organize-a",
+   "prompt": "Name a shape or structure used to organize a composition.",
+   "topic": "Composition",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Triangle",
+     "p": 0.16
+    },
+    {
+     "main": "Circle",
+     "p": 0.13
+    },
+    {
+     "main": "S-curve",
+     "p": 0.12
+    },
+    {
+     "main": "L-shape",
+     "p": 0.1
+    },
+    {
+     "main": "Radial",
+     "p": 0.086
+    },
+    {
+     "main": "Grid",
+     "p": 0.074
+    },
+    {
+     "main": "Diagonal",
+     "p": 0.038
+    },
+    {
+     "main": "Z-pattern",
+     "p": 0.033
+    },
+    {
+     "main": "Golden spiral",
+     "p": 0.03
+    },
+    {
+     "main": "Pyramid",
+     "p": 0.027
+    },
+    {
+     "main": "Cross",
+     "p": 0.024
+    },
+    {
+     "main": "Frame within a frame",
+     "p": 0.021
+    },
+    {
+     "main": "Steelyard",
+     "p": 0.0019
+    },
+    {
+     "main": "Tunnel composition",
+     "p": 0.0016
+    },
+    {
+     "main": "Rule of odds",
+     "p": 0.0014
+    },
+    {
+     "main": "Golden triangle",
+     "p": 0.0012
+    },
+    {
+     "main": "Horizon thirds",
+     "p": 0.0011
+    },
+    {
+     "main": "Symmetry axis",
+     "p": 0.00094
+    },
+    {
+     "main": "Zigzag",
+     "p": 0.00082
+    },
+    {
+     "main": "Inverted triangle",
+     "p": 0.00071
+    },
+    {
+     "main": "Circle of interest",
+     "p": 0.00062
+    },
+    {
+     "main": "Armature of the rectangle",
+     "p": 0.00054
+    },
+    {
+     "main": "Dynamic symmetry grid",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Molecule",
+    "Paragraph",
+    "Equation"
+   ]
+  },
+  {
+   "id": "drawing:digital-brush-or-effect-artists-use",
+   "prompt": "Name a digital brush or effect artists use.",
+   "topic": "Digital Art",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Airbrush",
+     "p": 0.16
+    },
+    {
+     "main": "Pencil brush",
+     "p": 0.13
+    },
+    {
+     "main": "Ink brush",
+     "p": 0.12
+    },
+    {
+     "main": "Watercolor brush",
+     "p": 0.1
+    },
+    {
+     "main": "Smudge tool",
+     "p": 0.086
+    },
+    {
+     "main": "Blur",
+     "p": 0.074
+    },
+    {
+     "main": "Texture brush",
+     "p": 0.038
+    },
+    {
+     "main": "Spray brush",
+     "p": 0.033
+    },
+    {
+     "main": "Glow effect",
+     "p": 0.03
+    },
+    {
+     "main": "Gradient",
+     "p": 0.027
+    },
+    {
+     "main": "Noise",
+     "p": 0.024
+    },
+    {
+     "main": "Hard round brush",
+     "p": 0.021
+    },
+    {
+     "main": "Soft round brush",
+     "p": 0.0019
+    },
+    {
+     "main": "Dodge tool",
+     "p": 0.0016
+    },
+    {
+     "main": "Burn tool",
+     "p": 0.0014
+    },
+    {
+     "main": "Gaussian blur",
+     "p": 0.0012
+    },
+    {
+     "main": "Chromatic aberration",
+     "p": 0.0011
+    },
+    {
+     "main": "Halftone",
+     "p": 0.00094
+    },
+    {
+     "main": "Grain overlay",
+     "p": 0.00082
+    },
+    {
+     "main": "Bloom",
+     "p": 0.00071
+    },
+    {
+     "main": "Pattern brush",
+     "p": 0.00062
+    },
+    {
+     "main": "Scatter brush",
+     "p": 0.00054
+    },
+    {
+     "main": "Motion blur",
+     "p": 0.00047
+    },
+    {
+     "main": "Lens flare",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Kneaded eraser",
+    "Charcoal stick",
+    "Easel"
+   ]
+  },
+  {
+   "id": "drawing:reason-artists-post-or-share-their-work",
+   "prompt": "Name a reason artists post or share their work.",
+   "topic": "Digital Art",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Get feedback",
+     "p": 0.16
+    },
+    {
+     "main": "Build a portfolio",
+     "p": 0.13
+    },
+    {
+     "main": "Find clients",
+     "p": 0.12
+    },
+    {
+     "main": "Join a community",
+     "p": 0.1
+    },
+    {
+     "main": "Inspire others",
+     "p": 0.086
+    },
+    {
+     "main": "Sell art",
+     "p": 0.074
+    },
+    {
+     "main": "Commissions",
+     "p": 0.038
+    },
+    {
+     "main": "Track progress",
+     "p": 0.033
+    },
+    {
+     "main": "Make friends",
+     "p": 0.03
+    },
+    {
+     "main": "Get followers",
+     "p": 0.027
+    },
+    {
+     "main": "Exhibitions",
+     "p": 0.024
+    },
+    {
+     "main": "Contests",
+     "p": 0.021
+    },
+    {
+     "main": "Crowdfunding",
+     "p": 0.0019
+    },
+    {
+     "main": "Patreon support",
+     "p": 0.0016
+    },
+    {
+     "main": "Job applications",
+     "p": 0.0014
+    },
+    {
+     "main": "Art school admissions",
+     "p": 0.0012
+    },
+    {
+     "main": "Licensing",
+     "p": 0.0011
+    },
+    {
+     "main": "Collaborations",
+     "p": 0.00094
+    },
+    {
+     "main": "Accountability",
+     "p": 0.00082
+    },
+    {
+     "main": "Feedback threads",
+     "p": 0.00071
+    },
+    {
+     "main": "Brand building",
+     "p": 0.00062
+    },
+    {
+     "main": "Selling prints",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Hide it forever",
+    "Delete it",
+    "Forget it"
+   ]
+  },
+  {
+   "id": "drawing:body-part-thats-hard-to-draw",
+   "prompt": "Name a body part that's hard to draw.",
+   "topic": "Figure Drawing",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Hands",
+     "p": 0.16
+    },
+    {
+     "main": "Feet",
+     "p": 0.13
+    },
+    {
+     "main": "Eyes",
+     "p": 0.12
+    },
+    {
+     "main": "Nose",
+     "p": 0.1
+    },
+    {
+     "main": "Ears",
+     "p": 0.086
+    },
+    {
+     "main": "Lips",
+     "p": 0.074
+    },
+    {
+     "main": "Teeth",
+     "p": 0.038
+    },
+    {
+     "main": "Hair",
+     "p": 0.033
+    },
+    {
+     "main": "Knees",
+     "p": 0.03
+    },
+    {
+     "main": "Elbows",
+     "p": 0.027
+    },
+    {
+     "main": "Neck",
+     "p": 0.024
+    },
+    {
+     "main": "Shoulders",
+     "p": 0.021
+    },
+    {
+     "main": "Wrists",
+     "p": 0.0019
+    },
+    {
+     "main": "Ankles",
+     "p": 0.0016
+    },
+    {
+     "main": "Collarbones",
+     "p": 0.0014
+    },
+    {
+     "main": "Torso twist",
+     "p": 0.0012
+    },
+    {
+     "main": "Hips",
+     "p": 0.0011
+    },
+    {
+     "main": "Fingers foreshortened",
+     "p": 0.00094
+    },
+    {
+     "main": "Toes",
+     "p": 0.00082
+    },
+    {
+     "main": "Back muscles",
+     "p": 0.00071
+    },
+    {
+     "main": "Armpits",
+     "p": 0.00062
+    },
+    {
+     "main": "Jawline",
+     "p": 0.00054
+    },
+    {
+     "main": "Eyelashes",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Vanishing point",
+    "Ruler",
+    "Pencil"
+   ]
+  },
+  {
+   "id": "drawing:body-type-or-character-shape-used-in",
+   "prompt": "Name a body type or character shape used in cartooning.",
+   "topic": "Figure Drawing",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Tall and skinny",
+     "p": 0.16
+    },
+    {
+     "main": "Short and round",
+     "p": 0.13
+    },
+    {
+     "main": "Muscular",
+     "p": 0.12
+    },
+    {
+     "main": "Pear-shaped",
+     "p": 0.1
+    },
+    {
+     "main": "Square",
+     "p": 0.086
+    },
+    {
+     "main": "Triangle",
+     "p": 0.074
+    },
+    {
+     "main": "Chibi",
+     "p": 0.038
+    },
+    {
+     "main": "Stick figure",
+     "p": 0.033
+    },
+    {
+     "main": "Heroic proportions",
+     "p": 0.03
+    },
+    {
+     "main": "Inverted triangle",
+     "p": 0.027
+    },
+    {
+     "main": "Rectangle",
+     "p": 0.024
+    },
+    {
+     "main": "Circle-based",
+     "p": 0.021
+    },
+    {
+     "main": "Bean shape",
+     "p": 0.0019
+    },
+    {
+     "main": "Hourglass",
+     "p": 0.0016
+    },
+    {
+     "main": "Hulking brute",
+     "p": 0.0014
+    },
+    {
+     "main": "Lanky",
+     "p": 0.0012
+    },
+    {
+     "main": "Stocky",
+     "p": 0.0011
+    },
+    {
+     "main": "Elderly",
+     "p": 0.00094
+    },
+    {
+     "main": "Toddler proportions",
+     "p": 0.00082
+    },
+    {
+     "main": "Exaggerated",
+     "p": 0.00071
+    },
+    {
+     "main": "Rubber hose limbs",
+     "p": 0.00062
+    },
+    {
+     "main": "Super deformed",
+     "p": 0.00054
+    },
+    {
+     "main": "Noodle arms",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Vanishing point",
+    "Crosshatching",
+    "Burnishing"
+   ]
+  },
+  {
+   "id": "drawing:craft-supply-often-used-in-school-art",
+   "prompt": "Name a craft supply often used in school art class.",
+   "topic": "Tools and Materials",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Glue stick",
+     "p": 0.16
+    },
+    {
+     "main": "Scissors",
+     "p": 0.13
+    },
+    {
+     "main": "Construction paper",
+     "p": 0.12
+    },
+    {
+     "main": "Crayons",
+     "p": 0.1
+    },
+    {
+     "main": "Markers",
+     "p": 0.086
+    },
+    {
+     "main": "Pipe cleaners",
+     "p": 0.074
+    },
+    {
+     "main": "Glitter",
+     "p": 0.038
+    },
+    {
+     "main": "Tempera paint",
+     "p": 0.033
+    },
+    {
+     "main": "Popsicle sticks",
+     "p": 0.03
+    },
+    {
+     "main": "Pom-poms",
+     "p": 0.027
+    },
+    {
+     "main": "Googly eyes",
+     "p": 0.024
+    },
+    {
+     "main": "Tape",
+     "p": 0.021
+    },
+    {
+     "main": "Tissue paper",
+     "p": 0.0019
+    },
+    {
+     "main": "Yarn",
+     "p": 0.0016
+    },
+    {
+     "main": "Model Magic",
+     "p": 0.0014
+    },
+    {
+     "main": "Play-Doh",
+     "p": 0.0012
+    },
+    {
+     "main": "Stencils",
+     "p": 0.0011
+    },
+    {
+     "main": "Hole punch",
+     "p": 0.00094
+    },
+    {
+     "main": "Chalk",
+     "p": 0.00082
+    },
+    {
+     "main": "Paper plates",
+     "p": 0.00071
+    },
+    {
+     "main": "Felt",
+     "p": 0.00062
+    },
+    {
+     "main": "Beads",
+     "p": 0.00054
+    },
+    {
+     "main": "Sequins",
+     "p": 0.00047
+    },
+    {
+     "main": "Foam sheets",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Calculator",
+    "Microscope",
+    "Test tube"
+   ]
+  },
+  {
+   "id": "drawing:printmaking-or-transfer-method-artists-use-with",
+   "prompt": "Name a printmaking or transfer method artists use with drawings.",
+   "topic": "Techniques",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Tracing",
+     "p": 0.16
+    },
+    {
+     "main": "Carbon paper",
+     "p": 0.13
+    },
+    {
+     "main": "Lightbox",
+     "p": 0.12
+    },
+    {
+     "main": "Grid transfer",
+     "p": 0.1
+    },
+    {
+     "main": "Linocut",
+     "p": 0.086
+    },
+    {
+     "main": "Monoprint",
+     "p": 0.074
+    },
+    {
+     "main": "Graphite transfer",
+     "p": 0.038
+    },
+    {
+     "main": "Projector",
+     "p": 0.033
+    },
+    {
+     "main": "Stamp",
+     "p": 0.03
+    },
+    {
+     "main": "Stencil",
+     "p": 0.027
+    },
+    {
+     "main": "Screen printing",
+     "p": 0.024
+    },
+    {
+     "main": "Photocopy transfer",
+     "p": 0.021
+    },
+    {
+     "main": "Gel plate printing",
+     "p": 0.0019
+    },
+    {
+     "main": "Rubbing",
+     "p": 0.0016
+    },
+    {
+     "main": "Pouncing",
+     "p": 0.0014
+    },
+    {
+     "main": "Saral paper",
+     "p": 0.0012
+    },
+    {
+     "main": "Cyanotype",
+     "p": 0.0011
+    },
+    {
+     "main": "Drypoint",
+     "p": 0.00094
+    },
+    {
+     "main": "Etching",
+     "p": 0.00082
+    },
+    {
+     "main": "Riso printing",
+     "p": 0.00071
+    },
+    {
+     "main": "Image transfer with gel medium",
+     "p": 0.00062
+    },
+    {
+     "main": "Rubber stamp carving",
+     "p": 0.00054
+    },
+    {
+     "main": "Block print",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Watercolor wash",
+    "Smudging",
+    "Crosshatching"
+   ]
+  },
+  {
+   "id": "drawing:way-to-make-a-drawing-look-three",
+   "prompt": "Name a way to make a drawing look three-dimensional.",
+   "topic": "Value",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Shading",
+     "p": 0.16
+    },
+    {
+     "main": "Highlights",
+     "p": 0.14
+    },
+    {
+     "main": "Cast shadows",
+     "p": 0.12
+    },
+    {
+     "main": "Overlapping",
+     "p": 0.1
+    },
+    {
+     "main": "Perspective",
+     "p": 0.088
+    },
+    {
+     "main": "Contrast",
+     "p": 0.076
+    },
+    {
+     "main": "Form shadows",
+     "p": 0.039
+    },
+    {
+     "main": "Reflected light",
+     "p": 0.034
+    },
+    {
+     "main": "Foreshortening",
+     "p": 0.031
+    },
+    {
+     "main": "Cross-contour lines",
+     "p": 0.027
+    },
+    {
+     "main": "Blending",
+     "p": 0.024
+    },
+    {
+     "main": "Core shadow",
+     "p": 0.0019
+    },
+    {
+     "main": "Atmospheric perspective",
+     "p": 0.0017
+    },
+    {
+     "main": "Line weight variation",
+     "p": 0.0015
+    },
+    {
+     "main": "Occlusion shadows",
+     "p": 0.0013
+    },
+    {
+     "main": "Rim lighting",
+     "p": 0.0011
+    },
+    {
+     "main": "Value gradients",
+     "p": 0.00096
+    },
+    {
+     "main": "Wrapping lines",
+     "p": 0.00084
+    },
+    {
+     "main": "Planes of the form",
+     "p": 0.00073
+    },
+    {
+     "main": "Edges hard and soft",
+     "p": 0.00063
+    },
+    {
+     "main": "Texture gradients",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Outline only",
+    "Flat color only",
+    "Single value"
+   ]
+  },
+  {
+   "id": "drawing:technique-for-drawing-speed-or-motion-in",
+   "prompt": "Name a technique for drawing speed or motion in cartoons.",
+   "topic": "Illustration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Speed lines",
+     "p": 0.16
+    },
+    {
+     "main": "Motion blur",
+     "p": 0.14
+    },
+    {
+     "main": "Action lines",
+     "p": 0.12
+    },
+    {
+     "main": "Dust clouds",
+     "p": 0.1
+    },
+    {
+     "main": "Smear frames",
+     "p": 0.088
+    },
+    {
+     "main": "Sweat drops",
+     "p": 0.076
+    },
+    {
+     "main": "Multiple images",
+     "p": 0.039
+    },
+    {
+     "main": "Wind lines",
+     "p": 0.034
+    },
+    {
+     "main": "Impact stars",
+     "p": 0.031
+    },
+    {
+     "main": "Ghosting",
+     "p": 0.027
+    },
+    {
+     "main": "Blur trails",
+     "p": 0.024
+    },
+    {
+     "main": "Squash and stretch",
+     "p": 0.0019
+    },
+    {
+     "main": "Zip lines",
+     "p": 0.0017
+    },
+    {
+     "main": "Afterimages",
+     "p": 0.0015
+    },
+    {
+     "main": "Shock lines",
+     "p": 0.0013
+    },
+    {
+     "main": "Panning background",
+     "p": 0.0011
+    },
+    {
+     "main": "Focus lines",
+     "p": 0.00096
+    },
+    {
+     "main": "Swoosh marks",
+     "p": 0.00084
+    },
+    {
+     "main": "Dynamic tilt",
+     "p": 0.00073
+    },
+    {
+     "main": "Foreshortened action",
+     "p": 0.00063
+    },
+    {
+     "main": "Onomatopoeia",
+     "p": 0.00055
+    },
+    {
+     "main": "Bounce lines",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Perfect stillness",
+    "Crosshatching only",
+    "Vanishing point"
+   ]
   }
  ],
  "decoys": [
