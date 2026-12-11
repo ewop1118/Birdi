@@ -521,3 +521,7 @@ Version **1.6.0**, cache stamp `?v=20261222` (9 new trophies, streak XP, basketb
 ## "Play now" for first-time players
 - A brand-new player who tapped Play used to face the full team form, then the playbook picker, before the first snap. The team screen now has a big **▶ Play now** button at the top (first visit only). It saves the default Riverside Hawks, picks General Knowledge and starts today's daily, with the tutorial on top. The full form is still right below for anyone who wants to customize.
 - Checked in a phone browser from empty storage: Play → Play now → football daily with the tutorial, team saved, no errors.
+- **Golf calls:** holing out now names the score, like a broadcast: "BIRDIE!", "EAGLE!", "ALBATROSS!" or "HOLE IN ONE!", with extra fireworks under par. Par or worse keeps "IN THE CUP!".
+- **Wording:** the small print under the comparison chart now says "simulated games … (not real players)".
+
+Version **1.6.1**, cache stamp `?v=20261223` (bonus play, Play now, golf calls).
