@@ -6006,7 +6006,7 @@
   },
   {
    "id": "earth-space-science:planet-feature",
-   "prompt": "Name a planet in our solar system.",
+   "prompt": "Name a planet in our solar system or a feature found on one.",
    "topic": "The Solar System",
    "answers": [
     {
@@ -6043,6 +6043,97 @@
     {
      "main": "Earth",
      "p": 0.0029
+    },
+    {
+     "main": "Great Red Spot",
+     "p": 0.15
+    },
+    {
+     "main": "Rings of Saturn",
+     "aliases": [
+      "Saturn's rings"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Olympus Mons",
+     "p": 0.15
+    },
+    {
+     "main": "Valles Marineris",
+     "p": 0.15
+    },
+    {
+     "main": "Polar ice caps of Mars",
+     "p": 0.15
+    },
+    {
+     "main": "Great Dark Spot",
+     "p": 0.04
+    },
+    {
+     "main": "Saturn's hexagon",
+     "p": 0.04
+    },
+    {
+     "main": "Caloris Basin",
+     "p": 0.04
+    },
+    {
+     "main": "Maxwell Montes",
+     "p": 0.04
+    },
+    {
+     "main": "Jupiter's bands",
+     "p": 0.04
+    },
+    {
+     "main": "Tharsis",
+     "p": 0.04
+    },
+    {
+     "main": "Hellas Basin",
+     "p": 0.008
+    },
+    {
+     "main": "Gale Crater",
+     "p": 0.008
+    },
+    {
+     "main": "Jezero Crater",
+     "p": 0.008
+    },
+    {
+     "main": "Uranus's rings",
+     "p": 0.008
+    },
+    {
+     "main": "Neptune's rings",
+     "p": 0.008
+    },
+    {
+     "main": "Ishtar Terra",
+     "p": 0.008
+    },
+    {
+     "main": "Aphrodite Terra",
+     "p": 0.008
+    },
+    {
+     "main": "Cassini Division",
+     "p": 0.008
+    },
+    {
+     "main": "Mariana Trench",
+     "p": 0.008
+    },
+    {
+     "main": "Elysium Planitia",
+     "p": 0.008
+    },
+    {
+     "main": "Utopia Planitia",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -6528,6 +6619,10186 @@
    "decoys": [
     "Chlorine",
     "Propane"
+   ]
+  },
+  {
+   "id": "earth-space-science:igneous-rock",
+   "prompt": "Name an igneous rock.",
+   "topic": "Rocks and Minerals",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Granite",
+     "p": 0.16
+    },
+    {
+     "main": "Basalt",
+     "p": 0.13
+    },
+    {
+     "main": "Obsidian",
+     "p": 0.12
+    },
+    {
+     "main": "Pumice",
+     "p": 0.1
+    },
+    {
+     "main": "Lava rock",
+     "p": 0.086
+    },
+    {
+     "main": "Gabbro",
+     "p": 0.074
+    },
+    {
+     "main": "Rhyolite",
+     "p": 0.038
+    },
+    {
+     "main": "Andesite",
+     "p": 0.033
+    },
+    {
+     "main": "Diorite",
+     "p": 0.03
+    },
+    {
+     "main": "Scoria",
+     "p": 0.027
+    },
+    {
+     "main": "Tuff",
+     "p": 0.024
+    },
+    {
+     "main": "Peridotite",
+     "p": 0.021
+    },
+    {
+     "main": "Komatiite",
+     "p": 0.0019
+    },
+    {
+     "main": "Dacite",
+     "p": 0.0016
+    },
+    {
+     "main": "Porphyry",
+     "p": 0.0014
+    },
+    {
+     "main": "Pegmatite",
+     "p": 0.0012
+    },
+    {
+     "main": "Syenite",
+     "p": 0.0011
+    },
+    {
+     "main": "Dunite",
+     "p": 0.00094
+    },
+    {
+     "main": "Kimberlite",
+     "p": 0.00082
+    },
+    {
+     "main": "Felsite",
+     "p": 0.00071
+    },
+    {
+     "main": "Trachyte",
+     "p": 0.00062
+    },
+    {
+     "main": "Phonolite",
+     "p": 0.00054
+    },
+    {
+     "main": "Ignimbrite",
+     "p": 0.00047
+    },
+    {
+     "main": "Breccia of volcanic origin",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Limestone",
+    "Marble",
+    "Sandstone"
+   ]
+  },
+  {
+   "id": "earth-space-science:sedimentary-rock",
+   "prompt": "Name a sedimentary rock.",
+   "topic": "Rocks and Minerals",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Sandstone",
+     "p": 0.16
+    },
+    {
+     "main": "Limestone",
+     "p": 0.13
+    },
+    {
+     "main": "Shale",
+     "p": 0.12
+    },
+    {
+     "main": "Conglomerate",
+     "p": 0.1
+    },
+    {
+     "main": "Coal",
+     "p": 0.086
+    },
+    {
+     "main": "Chalk",
+     "p": 0.074
+    },
+    {
+     "main": "Breccia",
+     "p": 0.038
+    },
+    {
+     "main": "Mudstone",
+     "p": 0.033
+    },
+    {
+     "main": "Siltstone",
+     "p": 0.03
+    },
+    {
+     "main": "Rock salt",
+     "p": 0.027
+    },
+    {
+     "main": "Gypsum rock",
+     "p": 0.024
+    },
+    {
+     "main": "Chert",
+     "p": 0.021
+    },
+    {
+     "main": "Travertine",
+     "p": 0.0019
+    },
+    {
+     "main": "Dolostone",
+     "p": 0.0016
+    },
+    {
+     "main": "Coquina",
+     "p": 0.0014
+    },
+    {
+     "main": "Flint",
+     "p": 0.0012
+    },
+    {
+     "main": "Oil shale",
+     "p": 0.0011
+    },
+    {
+     "main": "Arkose",
+     "p": 0.00094
+    },
+    {
+     "main": "Graywacke",
+     "p": 0.00082
+    },
+    {
+     "main": "Diatomite",
+     "p": 0.00071
+    },
+    {
+     "main": "Tufa",
+     "p": 0.00062
+    },
+    {
+     "main": "Banded iron formation",
+     "p": 0.00054
+    },
+    {
+     "main": "Evaporite",
+     "p": 0.00047
+    },
+    {
+     "main": "Claystone",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Granite",
+    "Marble",
+    "Basalt"
+   ]
+  },
+  {
+   "id": "earth-space-science:metamorphic-rock",
+   "prompt": "Name a metamorphic rock.",
+   "topic": "Rocks and Minerals",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Marble",
+     "p": 0.16
+    },
+    {
+     "main": "Slate",
+     "p": 0.14
+    },
+    {
+     "main": "Quartzite",
+     "p": 0.12
+    },
+    {
+     "main": "Gneiss",
+     "p": 0.1
+    },
+    {
+     "main": "Schist",
+     "p": 0.088
+    },
+    {
+     "main": "Phyllite",
+     "p": 0.076
+    },
+    {
+     "main": "Soapstone",
+     "p": 0.039
+    },
+    {
+     "main": "Hornfels",
+     "p": 0.034
+    },
+    {
+     "main": "Anthracite",
+     "p": 0.031
+    },
+    {
+     "main": "Serpentinite",
+     "p": 0.027
+    },
+    {
+     "main": "Mica schist",
+     "p": 0.024
+    },
+    {
+     "main": "Amphibolite",
+     "p": 0.0019
+    },
+    {
+     "main": "Eclogite",
+     "p": 0.0017
+    },
+    {
+     "main": "Greenschist",
+     "p": 0.0015
+    },
+    {
+     "main": "Blueschist",
+     "p": 0.0013
+    },
+    {
+     "main": "Migmatite",
+     "p": 0.0011
+    },
+    {
+     "main": "Mylonite",
+     "p": 0.00096
+    },
+    {
+     "main": "Skarn",
+     "p": 0.00084
+    },
+    {
+     "main": "Granulite",
+     "p": 0.00073
+    },
+    {
+     "main": "Metaconglomerate",
+     "p": 0.00063
+    },
+    {
+     "main": "Novaculite",
+     "p": 0.00055
+    },
+    {
+     "main": "Verdite",
+     "p": 0.00048
+    },
+    {
+     "main": "Talc schist",
+     "p": 0.00042
+    }
+   ],
+   "decoys": [
+    "Granite",
+    "Sandstone",
+    "Obsidian"
+   ]
+  },
+  {
+   "id": "earth-space-science:gemstone-a-geologist-might-identify",
+   "prompt": "Name a gemstone a geologist might identify.",
+   "topic": "Rocks and Minerals",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Diamond",
+     "p": 0.16
+    },
+    {
+     "main": "Ruby",
+     "p": 0.13
+    },
+    {
+     "main": "Emerald",
+     "p": 0.12
+    },
+    {
+     "main": "Sapphire",
+     "p": 0.1
+    },
+    {
+     "main": "Amethyst",
+     "p": 0.086
+    },
+    {
+     "main": "Opal",
+     "p": 0.074
+    },
+    {
+     "main": "Topaz",
+     "p": 0.038
+    },
+    {
+     "main": "Garnet",
+     "p": 0.033
+    },
+    {
+     "main": "Pearl",
+     "p": 0.03
+    },
+    {
+     "main": "Jade",
+     "p": 0.026
+    },
+    {
+     "main": "Turquoise",
+     "p": 0.024
+    },
+    {
+     "main": "Aquamarine",
+     "p": 0.021
+    },
+    {
+     "main": "Tanzanite",
+     "p": 0.0019
+    },
+    {
+     "main": "Peridot",
+     "p": 0.0016
+    },
+    {
+     "main": "Tourmaline",
+     "p": 0.0014
+    },
+    {
+     "main": "Alexandrite",
+     "p": 0.0012
+    },
+    {
+     "main": "Moonstone",
+     "p": 0.0011
+    },
+    {
+     "main": "Lapis lazuli",
+     "p": 0.00094
+    },
+    {
+     "main": "Onyx",
+     "p": 0.00081
+    },
+    {
+     "main": "Citrine",
+     "p": 0.00071
+    },
+    {
+     "main": "Zircon",
+     "p": 0.00062
+    },
+    {
+     "main": "Spinel",
+     "p": 0.00054
+    },
+    {
+     "main": "Jasper",
+     "p": 0.00047
+    },
+    {
+     "main": "Malachite",
+     "p": 0.00041
+    },
+    {
+     "main": "Tiger's eye",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Granite",
+    "Quartzite",
+    "Coal"
+   ]
+  },
+  {
+   "id": "earth-space-science:step-or-process-in-the-rock-cycle",
+   "prompt": "Name a step or process in the rock cycle.",
+   "topic": "Rocks and Minerals",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Melting",
+     "p": 0.16
+    },
+    {
+     "main": "Cooling",
+     "p": 0.13
+    },
+    {
+     "main": "Weathering",
+     "p": 0.12
+    },
+    {
+     "main": "Erosion",
+     "p": 0.1
+    },
+    {
+     "main": "Deposition",
+     "p": 0.086
+    },
+    {
+     "main": "Heat and pressure",
+     "p": 0.074
+    },
+    {
+     "main": "Compaction",
+     "p": 0.038
+    },
+    {
+     "main": "Cementation",
+     "p": 0.033
+    },
+    {
+     "main": "Crystallization",
+     "p": 0.03
+    },
+    {
+     "main": "Uplift",
+     "p": 0.027
+    },
+    {
+     "main": "Burial",
+     "p": 0.024
+    },
+    {
+     "main": "Lithification",
+     "p": 0.021
+    },
+    {
+     "main": "Subduction",
+     "p": 0.0019
+    },
+    {
+     "main": "Metamorphism",
+     "p": 0.0016
+    },
+    {
+     "main": "Recrystallization",
+     "p": 0.0014
+    },
+    {
+     "main": "Partial melting",
+     "p": 0.0012
+    },
+    {
+     "main": "Magma intrusion",
+     "p": 0.0011
+    },
+    {
+     "main": "Extrusion",
+     "p": 0.00094
+    },
+    {
+     "main": "Transport",
+     "p": 0.00082
+    },
+    {
+     "main": "Sedimentation",
+     "p": 0.00071
+    },
+    {
+     "main": "Exhumation",
+     "p": 0.00062
+    },
+    {
+     "main": "Diagenesis",
+     "p": 0.00054
+    },
+    {
+     "main": "Solidification",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Evaporation of oceans only",
+    "Condensation"
+   ]
+  },
+  {
+   "id": "earth-space-science:mineral-used-in-everyday-products",
+   "prompt": "Name a mineral used in everyday products.",
+   "topic": "Rocks and Minerals",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Quartz",
+     "p": 0.16
+    },
+    {
+     "main": "Talc",
+     "p": 0.13
+    },
+    {
+     "main": "Graphite",
+     "p": 0.12
+    },
+    {
+     "main": "Halite",
+     "p": 0.1
+    },
+    {
+     "main": "Gypsum",
+     "p": 0.086
+    },
+    {
+     "main": "Mica",
+     "p": 0.074
+    },
+    {
+     "main": "Fluorite",
+     "p": 0.038
+    },
+    {
+     "main": "Calcite",
+     "p": 0.033
+    },
+    {
+     "main": "Bauxite",
+     "p": 0.03
+    },
+    {
+     "main": "Hematite",
+     "p": 0.026
+    },
+    {
+     "main": "Feldspar",
+     "p": 0.024
+    },
+    {
+     "main": "Kaolinite",
+     "p": 0.021
+    },
+    {
+     "main": "Borax",
+     "p": 0.0019
+    },
+    {
+     "main": "Halite for road salt",
+     "p": 0.0016
+    },
+    {
+     "main": "Galena",
+     "p": 0.0014
+    },
+    {
+     "main": "Chalcopyrite",
+     "p": 0.0012
+    },
+    {
+     "main": "Sphalerite",
+     "p": 0.0011
+    },
+    {
+     "main": "Spodumene for lithium",
+     "p": 0.00094
+    },
+    {
+     "main": "Ilmenite",
+     "p": 0.00081
+    },
+    {
+     "main": "Barite",
+     "p": 0.00071
+    },
+    {
+     "main": "Wollastonite",
+     "p": 0.00062
+    },
+    {
+     "main": "Trona",
+     "p": 0.00054
+    },
+    {
+     "main": "Sylvite",
+     "p": 0.00047
+    },
+    {
+     "main": "Cassiterite",
+     "p": 0.00041
+    },
+    {
+     "main": "Rutile",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Granite",
+    "Coal",
+    "Oil"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-earths-core",
+   "prompt": "Name a fact about Earth's core.",
+   "topic": "Earth's Structure",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Inner core is solid",
+     "p": 0.18
+    },
+    {
+     "main": "Outer core is liquid",
+     "p": 0.16
+    },
+    {
+     "main": "Made of iron and nickel",
+     "p": 0.13
+    },
+    {
+     "main": "Very hot",
+     "p": 0.12
+    },
+    {
+     "main": "Creates the magnetic field",
+     "p": 0.1
+    },
+    {
+     "main": "About as hot as the Sun's surface",
+     "p": 0.044
+    },
+    {
+     "main": "Inner core spins slightly differently",
+     "p": 0.039
+    },
+    {
+     "main": "Discovered with seismic waves",
+     "p": 0.035
+    },
+    {
+     "main": "Center of Earth",
+     "p": 0.031
+    },
+    {
+     "main": "Inge Lehmann discovered the inner core",
+     "p": 0.0022
+    },
+    {
+     "main": "S-waves don't pass through the outer core",
+     "p": 0.0019
+    },
+    {
+     "main": "Shadow zone",
+     "p": 0.0017
+    },
+    {
+     "main": "Geodynamo",
+     "p": 0.0014
+    },
+    {
+     "main": "About 3,500 km radius",
+     "p": 0.0013
+    },
+    {
+     "main": "Pressure keeps inner core solid",
+     "p": 0.0011
+    },
+    {
+     "main": "Light elements like sulfur",
+     "p": 0.00095
+    },
+    {
+     "main": "Gutenberg discontinuity",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Made of granite",
+    "Hollow",
+    "Cold"
+   ]
+  },
+  {
+   "id": "earth-space-science:type-of-seismic-wave-or-a-fact",
+   "prompt": "Name a type of seismic wave or a fact about one.",
+   "topic": "Earth's Structure",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "P-wave",
+     "p": 0.16
+    },
+    {
+     "main": "S-wave",
+     "p": 0.14
+    },
+    {
+     "main": "Surface waves",
+     "p": 0.12
+    },
+    {
+     "main": "Love wave",
+     "p": 0.1
+    },
+    {
+     "main": "Rayleigh wave",
+     "p": 0.088
+    },
+    {
+     "main": "Body waves",
+     "p": 0.076
+    },
+    {
+     "main": "Primary wave",
+     "p": 0.039
+    },
+    {
+     "main": "Secondary wave",
+     "p": 0.034
+    },
+    {
+     "main": "P-waves are faster",
+     "p": 0.031
+    },
+    {
+     "main": "S-waves can't go through liquid",
+     "p": 0.027
+    },
+    {
+     "main": "Shadow zone",
+     "p": 0.024
+    },
+    {
+     "main": "Compressional wave",
+     "p": 0.0019
+    },
+    {
+     "main": "Shear wave",
+     "p": 0.0017
+    },
+    {
+     "main": "Seismogram",
+     "p": 0.0015
+    },
+    {
+     "main": "Travel-time curve",
+     "p": 0.0013
+    },
+    {
+     "main": "Refraction at boundaries",
+     "p": 0.0011
+    },
+    {
+     "main": "Mohorovičić discontinuity",
+     "p": 0.00096
+    },
+    {
+     "main": "Triangulation of epicenter",
+     "p": 0.00084
+    },
+    {
+     "main": "Ground roll",
+     "p": 0.00073
+    },
+    {
+     "main": "Lehmann discontinuity",
+     "p": 0.00063
+    }
+   ],
+   "decoys": [
+    "Radio wave",
+    "Sound wave from thunder",
+    "Ocean tide"
+   ]
+  },
+  {
+   "id": "earth-space-science:mountain-range",
+   "prompt": "Name a mountain range.",
+   "topic": "Earth's Structure",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Himalayas",
+     "p": 0.16
+    },
+    {
+     "main": "Rocky Mountains",
+     "p": 0.13
+    },
+    {
+     "main": "Andes",
+     "p": 0.12
+    },
+    {
+     "main": "Alps",
+     "p": 0.1
+    },
+    {
+     "main": "Appalachian Mountains",
+     "p": 0.086
+    },
+    {
+     "main": "Sierra Nevada",
+     "p": 0.074
+    },
+    {
+     "main": "Urals",
+     "p": 0.038
+    },
+    {
+     "main": "Atlas Mountains",
+     "p": 0.033
+    },
+    {
+     "main": "Cascades",
+     "p": 0.03
+    },
+    {
+     "main": "Pyrenees",
+     "p": 0.027
+    },
+    {
+     "main": "Carpathians",
+     "p": 0.024
+    },
+    {
+     "main": "Alaska Range",
+     "p": 0.021
+    },
+    {
+     "main": "Karakoram",
+     "p": 0.0019
+    },
+    {
+     "main": "Hindu Kush",
+     "p": 0.0016
+    },
+    {
+     "main": "Tian Shan",
+     "p": 0.0014
+    },
+    {
+     "main": "Zagros",
+     "p": 0.0012
+    },
+    {
+     "main": "Brooks Range",
+     "p": 0.0011
+    },
+    {
+     "main": "Great Dividing Range",
+     "p": 0.00094
+    },
+    {
+     "main": "Drakensberg",
+     "p": 0.00082
+    },
+    {
+     "main": "Transantarctic Mountains",
+     "p": 0.00071
+    },
+    {
+     "main": "Caucasus",
+     "p": 0.00062
+    },
+    {
+     "main": "Apennines",
+     "p": 0.00054
+    },
+    {
+     "main": "Ozarks",
+     "p": 0.00047
+    },
+    {
+     "main": "Mid-Atlantic Ridge",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Grand Canyon",
+    "Sahara",
+    "Great Plains"
+   ]
+  },
+  {
+   "id": "earth-space-science:famous-mountain-or-peak",
+   "prompt": "Name a famous mountain or peak.",
+   "topic": "Earth's Structure",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Mount Everest",
+     "p": 0.16
+    },
+    {
+     "main": "K2",
+     "p": 0.13
+    },
+    {
+     "main": "Kilimanjaro",
+     "p": 0.12
+    },
+    {
+     "main": "Denali",
+     "p": 0.1
+    },
+    {
+     "main": "Mont Blanc",
+     "p": 0.086
+    },
+    {
+     "main": "Mount Fuji",
+     "p": 0.074
+    },
+    {
+     "main": "Matterhorn",
+     "p": 0.038
+    },
+    {
+     "main": "Aconcagua",
+     "p": 0.033
+    },
+    {
+     "main": "Mount Rainier",
+     "p": 0.03
+    },
+    {
+     "main": "Pikes Peak",
+     "p": 0.027
+    },
+    {
+     "main": "Mount Whitney",
+     "p": 0.024
+    },
+    {
+     "main": "Mount Elbrus",
+     "p": 0.021
+    },
+    {
+     "main": "Kangchenjunga",
+     "p": 0.0019
+    },
+    {
+     "main": "Annapurna",
+     "p": 0.0016
+    },
+    {
+     "main": "Mount Vinson",
+     "p": 0.0014
+    },
+    {
+     "main": "Puncak Jaya",
+     "p": 0.0012
+    },
+    {
+     "main": "Mount Kosciuszko",
+     "p": 0.0011
+    },
+    {
+     "main": "Ben Nevis",
+     "p": 0.00094
+    },
+    {
+     "main": "Mauna Kea",
+     "p": 0.00082
+    },
+    {
+     "main": "Mount McKinley",
+     "p": 0.00071
+    },
+    {
+     "main": "Chimborazo",
+     "p": 0.00062
+    },
+    {
+     "main": "Eiger",
+     "p": 0.00054
+    },
+    {
+     "main": "Half Dome",
+     "p": 0.00047
+    },
+    {
+     "main": "Mount Olympus",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mariana Trench",
+    "Lake Baikal",
+    "Niagara Falls"
+   ]
+  },
+  {
+   "id": "earth-space-science:kind-of-wind-or-wind-pattern",
+   "prompt": "Name a kind of wind or wind pattern.",
+   "topic": "Weather and Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Trade winds",
+     "p": 0.16
+    },
+    {
+     "main": "Jet stream",
+     "p": 0.13
+    },
+    {
+     "main": "Sea breeze",
+     "p": 0.12
+    },
+    {
+     "main": "Land breeze",
+     "p": 0.1
+    },
+    {
+     "main": "Monsoon",
+     "p": 0.086
+    },
+    {
+     "main": "Westerlies",
+     "p": 0.074
+    },
+    {
+     "main": "Polar easterlies",
+     "p": 0.038
+    },
+    {
+     "main": "Chinook",
+     "p": 0.033
+    },
+    {
+     "main": "Santa Ana winds",
+     "p": 0.03
+    },
+    {
+     "main": "Doldrums",
+     "p": 0.027
+    },
+    {
+     "main": "Horse latitudes",
+     "p": 0.024
+    },
+    {
+     "main": "Mistral",
+     "p": 0.021
+    },
+    {
+     "main": "Foehn",
+     "p": 0.0019
+    },
+    {
+     "main": "Sirocco",
+     "p": 0.0016
+    },
+    {
+     "main": "Bora",
+     "p": 0.0014
+    },
+    {
+     "main": "Haboob",
+     "p": 0.0012
+    },
+    {
+     "main": "Katabatic wind",
+     "p": 0.0011
+    },
+    {
+     "main": "Valley breeze",
+     "p": 0.00094
+    },
+    {
+     "main": "Mountain breeze",
+     "p": 0.00082
+    },
+    {
+     "main": "Roaring Forties",
+     "p": 0.00071
+    },
+    {
+     "main": "Harmattan",
+     "p": 0.00062
+    },
+    {
+     "main": "Derecho",
+     "p": 0.00054
+    },
+    {
+     "main": "Polar vortex",
+     "p": 0.00047
+    },
+    {
+     "main": "Willy-willy",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ocean current",
+    "Tide",
+    "Earthquake"
+   ]
+  },
+  {
+   "id": "earth-space-science:factor-that-affects-a-regions-climate",
+   "prompt": "Name a factor that affects a region's climate.",
+   "topic": "Weather and Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Latitude",
+     "p": 0.16
+    },
+    {
+     "main": "Elevation",
+     "p": 0.13
+    },
+    {
+     "main": "Distance from the ocean",
+     "p": 0.12
+    },
+    {
+     "main": "Ocean currents",
+     "p": 0.1
+    },
+    {
+     "main": "Prevailing winds",
+     "p": 0.086
+    },
+    {
+     "main": "Mountains",
+     "p": 0.074
+    },
+    {
+     "main": "Rain shadow",
+     "p": 0.038
+    },
+    {
+     "main": "Altitude",
+     "p": 0.033
+    },
+    {
+     "main": "Large lakes",
+     "p": 0.03
+    },
+    {
+     "main": "Vegetation",
+     "p": 0.027
+    },
+    {
+     "main": "Land and water distribution",
+     "p": 0.024
+    },
+    {
+     "main": "Air masses",
+     "p": 0.021
+    },
+    {
+     "main": "Albedo",
+     "p": 0.0019
+    },
+    {
+     "main": "Urban heat island",
+     "p": 0.0016
+    },
+    {
+     "main": "El Niño",
+     "p": 0.0014
+    },
+    {
+     "main": "Continentality",
+     "p": 0.0012
+    },
+    {
+     "main": "Topography",
+     "p": 0.0011
+    },
+    {
+     "main": "Gulf Stream",
+     "p": 0.00094
+    },
+    {
+     "main": "Monsoon circulation",
+     "p": 0.00082
+    },
+    {
+     "main": "Greenhouse gases",
+     "p": 0.00071
+    },
+    {
+     "main": "Solar angle",
+     "p": 0.00062
+    },
+    {
+     "main": "Milankovitch cycles",
+     "p": 0.00054
+    },
+    {
+     "main": "Volcanic eruptions",
+     "p": 0.00047
+    },
+    {
+     "main": "Snow cover",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Population of birds",
+    "Time of day only",
+    "Moon phase"
+   ]
+  },
+  {
+   "id": "earth-space-science:tool-or-method-used-to-forecast-weather",
+   "prompt": "Name a tool or method used to forecast weather.",
+   "topic": "Weather and Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Weather satellite",
+     "p": 0.16
+    },
+    {
+     "main": "Doppler radar",
+     "p": 0.13
+    },
+    {
+     "main": "Weather balloon",
+     "p": 0.12
+    },
+    {
+     "main": "Computer models",
+     "p": 0.1
+    },
+    {
+     "main": "Barometer",
+     "p": 0.086
+    },
+    {
+     "main": "Weather map",
+     "p": 0.074
+    },
+    {
+     "main": "Radiosonde",
+     "p": 0.038
+    },
+    {
+     "main": "Weather station",
+     "p": 0.033
+    },
+    {
+     "main": "Thermometer",
+     "p": 0.03
+    },
+    {
+     "main": "Anemometer",
+     "p": 0.027
+    },
+    {
+     "main": "Hygrometer",
+     "p": 0.024
+    },
+    {
+     "main": "Satellite images",
+     "p": 0.021
+    },
+    {
+     "main": "Ensemble forecasting",
+     "p": 0.0019
+    },
+    {
+     "main": "Numerical weather prediction",
+     "p": 0.0016
+    },
+    {
+     "main": "Hurricane hunter aircraft",
+     "p": 0.0014
+    },
+    {
+     "main": "Buoys",
+     "p": 0.0012
+    },
+    {
+     "main": "Lidar",
+     "p": 0.0011
+    },
+    {
+     "main": "Wind profiler",
+     "p": 0.00094
+    },
+    {
+     "main": "Surface analysis",
+     "p": 0.00082
+    },
+    {
+     "main": "Isobar map",
+     "p": 0.00071
+    },
+    {
+     "main": "Skew-T diagram",
+     "p": 0.00062
+    },
+    {
+     "main": "Lightning detection network",
+     "p": 0.00054
+    },
+    {
+     "main": "Persistence forecast",
+     "p": 0.00047
+    },
+    {
+     "main": "Climatology",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Seismograph",
+    "Telescope",
+    "Microscope"
+   ]
+  },
+  {
+   "id": "earth-space-science:famous-hurricane-or-typhoon",
+   "prompt": "Name a famous hurricane or typhoon.",
+   "topic": "Weather and Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hurricane Katrina",
+     "p": 0.16
+    },
+    {
+     "main": "Hurricane Sandy",
+     "p": 0.13
+    },
+    {
+     "main": "Hurricane Andrew",
+     "p": 0.12
+    },
+    {
+     "main": "Hurricane Harvey",
+     "p": 0.1
+    },
+    {
+     "main": "Hurricane Maria",
+     "p": 0.086
+    },
+    {
+     "main": "Hurricane Ian",
+     "p": 0.074
+    },
+    {
+     "main": "Hurricane Camille",
+     "p": 0.038
+    },
+    {
+     "main": "Hurricane Hugo",
+     "p": 0.033
+    },
+    {
+     "main": "Hurricane Irma",
+     "p": 0.03
+    },
+    {
+     "main": "Typhoon Haiyan",
+     "p": 0.027
+    },
+    {
+     "main": "Hurricane Michael",
+     "p": 0.024
+    },
+    {
+     "main": "Hurricane Rita",
+     "p": 0.021
+    },
+    {
+     "main": "Galveston hurricane of 1900",
+     "p": 0.0019
+    },
+    {
+     "main": "Hurricane Mitch",
+     "p": 0.0016
+    },
+    {
+     "main": "Hurricane Wilma",
+     "p": 0.0014
+    },
+    {
+     "main": "Hurricane Ike",
+     "p": 0.0012
+    },
+    {
+     "main": "Hurricane Dorian",
+     "p": 0.0011
+    },
+    {
+     "main": "Hurricane Helene",
+     "p": 0.00094
+    },
+    {
+     "main": "Hurricane Milton",
+     "p": 0.00082
+    },
+    {
+     "main": "Cyclone Nargis",
+     "p": 0.00071
+    },
+    {
+     "main": "Bhola cyclone",
+     "p": 0.00062
+    },
+    {
+     "main": "Hurricane Gilbert",
+     "p": 0.00054
+    },
+    {
+     "main": "Hurricane Allison",
+     "p": 0.00047
+    },
+    {
+     "main": "Typhoon Tip",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mount St. Helens",
+    "Dust Bowl",
+    "San Francisco earthquake"
+   ]
+  },
+  {
+   "id": "earth-space-science:weather-or-climate-record-or-extreme-place",
+   "prompt": "Name a weather or climate record or extreme place.",
+   "topic": "Weather and Climate",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Death Valley",
+     "p": 0.16
+    },
+    {
+     "main": "Antarctica",
+     "p": 0.13
+    },
+    {
+     "main": "Sahara",
+     "p": 0.12
+    },
+    {
+     "main": "Atacama Desert",
+     "p": 0.1
+    },
+    {
+     "main": "Mount Washington",
+     "p": 0.086
+    },
+    {
+     "main": "Vostok Station",
+     "p": 0.074
+    },
+    {
+     "main": "Hottest temperature 134 degrees",
+     "p": 0.038
+    },
+    {
+     "main": "Coldest temperature negative 128",
+     "p": 0.033
+    },
+    {
+     "main": "Cherrapunji",
+     "p": 0.03
+    },
+    {
+     "main": "Mawsynram",
+     "p": 0.027
+    },
+    {
+     "main": "Yakutsk",
+     "p": 0.024
+    },
+    {
+     "main": "Oymyakon",
+     "p": 0.021
+    },
+    {
+     "main": "Lut Desert surface temperature",
+     "p": 0.0019
+    },
+    {
+     "main": "Mount Waialeale",
+     "p": 0.0016
+    },
+    {
+     "main": "Commonwealth Bay winds",
+     "p": 0.0014
+    },
+    {
+     "main": "Barrow Alaska",
+     "p": 0.0012
+    },
+    {
+     "main": "Dallol Ethiopia",
+     "p": 0.0011
+    },
+    {
+     "main": "Arica Chile dry streak",
+     "p": 0.00094
+    },
+    {
+     "main": "Tornado Alley",
+     "p": 0.00082
+    },
+    {
+     "main": "Lake Maracaibo lightning",
+     "p": 0.00071
+    },
+    {
+     "main": "Barrow Island wind gust",
+     "p": 0.00062
+    },
+    {
+     "main": "Furnace Creek",
+     "p": 0.00054
+    },
+    {
+     "main": "Fairbanks",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Paris",
+    "Hawaii beaches",
+    "Grand Canyon"
+   ]
+  },
+  {
+   "id": "earth-space-science:type-of-plate-boundary-or-what-happens",
+   "prompt": "Name a type of plate boundary or what happens at one.",
+   "topic": "Plate Tectonics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Divergent",
+     "p": 0.16
+    },
+    {
+     "main": "Convergent",
+     "p": 0.13
+    },
+    {
+     "main": "Transform",
+     "p": 0.12
+    },
+    {
+     "main": "Subduction",
+     "p": 0.1
+    },
+    {
+     "main": "Seafloor spreading",
+     "p": 0.086
+    },
+    {
+     "main": "Mountain building",
+     "p": 0.074
+    },
+    {
+     "main": "Rift valley",
+     "p": 0.038
+    },
+    {
+     "main": "Trench",
+     "p": 0.033
+    },
+    {
+     "main": "Volcanic arc",
+     "p": 0.03
+    },
+    {
+     "main": "Earthquakes",
+     "p": 0.027
+    },
+    {
+     "main": "Mid-ocean ridge",
+     "p": 0.024
+    },
+    {
+     "main": "Collision",
+     "p": 0.021
+    },
+    {
+     "main": "Continental rift",
+     "p": 0.0019
+    },
+    {
+     "main": "Island arc",
+     "p": 0.0016
+    },
+    {
+     "main": "Accretionary wedge",
+     "p": 0.0014
+    },
+    {
+     "main": "Strike-slip fault",
+     "p": 0.0012
+    },
+    {
+     "main": "Back-arc basin",
+     "p": 0.0011
+    },
+    {
+     "main": "Benioff zone",
+     "p": 0.00094
+    },
+    {
+     "main": "Orogeny",
+     "p": 0.00082
+    },
+    {
+     "main": "Triple junction",
+     "p": 0.00071
+    },
+    {
+     "main": "Spreading center",
+     "p": 0.00062
+    },
+    {
+     "main": "Ophiolite",
+     "p": 0.00054
+    },
+    {
+     "main": "Fold and thrust belt",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Hot spot only",
+    "Weathering",
+    "Glacier"
+   ]
+  },
+  {
+   "id": "earth-space-science:supercontinent-or-ancient-landmass",
+   "prompt": "Name a supercontinent or ancient landmass.",
+   "topic": "Plate Tectonics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pangaea",
+     "p": 0.18
+    },
+    {
+     "main": "Gondwana",
+     "p": 0.15
+    },
+    {
+     "main": "Laurasia",
+     "p": 0.13
+    },
+    {
+     "main": "Rodinia",
+     "p": 0.11
+    },
+    {
+     "main": "Atlantis myth not real",
+     "p": 0.096
+    },
+    {
+     "main": "Pannotia",
+     "p": 0.042
+    },
+    {
+     "main": "Laurentia",
+     "p": 0.038
+    },
+    {
+     "main": "Columbia",
+     "p": 0.034
+    },
+    {
+     "main": "Nuna",
+     "p": 0.03
+    },
+    {
+     "main": "Baltica",
+     "p": 0.027
+    },
+    {
+     "main": "Kenorland",
+     "p": 0.0021
+    },
+    {
+     "main": "Vaalbara",
+     "p": 0.0018
+    },
+    {
+     "main": "Ur",
+     "p": 0.0016
+    },
+    {
+     "main": "Siberia craton",
+     "p": 0.0014
+    },
+    {
+     "main": "Avalonia",
+     "p": 0.0012
+    },
+    {
+     "main": "Zealandia",
+     "p": 0.0011
+    },
+    {
+     "main": "Panthalassa ocean",
+     "p": 0.00092
+    },
+    {
+     "main": "Tethys Ocean",
+     "p": 0.0008
+    },
+    {
+     "main": "Amasia future",
+     "p": 0.00069
+    },
+    {
+     "main": "Pangaea Ultima future",
+     "p": 0.0006
+    },
+    {
+     "main": "Novopangaea",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Asia",
+    "Australia today",
+    "Africa today"
+   ]
+  },
+  {
+   "id": "earth-space-science:scientist-or-evidence-behind-continental-drift-and",
+   "prompt": "Name a scientist or evidence behind continental drift and plate tectonics.",
+   "topic": "Plate Tectonics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Alfred Wegener",
+     "p": 0.16
+    },
+    {
+     "main": "Matching coastlines",
+     "p": 0.13
+    },
+    {
+     "main": "Matching fossils",
+     "p": 0.12
+    },
+    {
+     "main": "Seafloor spreading",
+     "p": 0.1
+    },
+    {
+     "main": "Harry Hess",
+     "p": 0.086
+    },
+    {
+     "main": "Magnetic striping",
+     "p": 0.074
+    },
+    {
+     "main": "Glacial evidence",
+     "p": 0.038
+    },
+    {
+     "main": "Matching rock layers",
+     "p": 0.033
+    },
+    {
+     "main": "Mesosaurus fossils",
+     "p": 0.03
+    },
+    {
+     "main": "Glossopteris",
+     "p": 0.027
+    },
+    {
+     "main": "Marie Tharp",
+     "p": 0.024
+    },
+    {
+     "main": "Paleomagnetism",
+     "p": 0.021
+    },
+    {
+     "main": "Bruce Heezen",
+     "p": 0.0019
+    },
+    {
+     "main": "Frederick Vine",
+     "p": 0.0016
+    },
+    {
+     "main": "Drummond Matthews",
+     "p": 0.0014
+    },
+    {
+     "main": "J. Tuzo Wilson",
+     "p": 0.0012
+    },
+    {
+     "main": "Lystrosaurus",
+     "p": 0.0011
+    },
+    {
+     "main": "Cynognathus",
+     "p": 0.00094
+    },
+    {
+     "main": "Arthur Holmes",
+     "p": 0.00082
+    },
+    {
+     "main": "Age of seafloor rocks",
+     "p": 0.00071
+    },
+    {
+     "main": "GPS plate motion",
+     "p": 0.00062
+    },
+    {
+     "main": "Hotspot tracks",
+     "p": 0.00054
+    },
+    {
+     "main": "Earthquake distribution",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Charles Darwin",
+    "Isaac Newton",
+    "Galileo"
+   ]
+  },
+  {
+   "id": "earth-space-science:mass-extinction-or-a-cause-of-one",
+   "prompt": "Name a mass extinction or a cause of one.",
+   "topic": "Earth History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Dinosaur extinction",
+     "p": 0.16
+    },
+    {
+     "main": "Asteroid impact",
+     "p": 0.13
+    },
+    {
+     "main": "Permian extinction",
+     "p": 0.12
+    },
+    {
+     "main": "Volcanoes",
+     "p": 0.1
+    },
+    {
+     "main": "Climate change",
+     "p": 0.086
+    },
+    {
+     "main": "Great Dying",
+     "p": 0.074
+    },
+    {
+     "main": "Cretaceous-Paleogene extinction",
+     "p": 0.038
+    },
+    {
+     "main": "Chicxulub crater",
+     "p": 0.033
+    },
+    {
+     "main": "Siberian Traps",
+     "p": 0.03
+    },
+    {
+     "main": "Ordovician extinction",
+     "p": 0.027
+    },
+    {
+     "main": "Triassic extinction",
+     "p": 0.024
+    },
+    {
+     "main": "Devonian extinction",
+     "p": 0.021
+    },
+    {
+     "main": "K-Pg boundary",
+     "p": 0.0019
+    },
+    {
+     "main": "Iridium layer",
+     "p": 0.0016
+    },
+    {
+     "main": "Deccan Traps",
+     "p": 0.0014
+    },
+    {
+     "main": "Ocean acidification",
+     "p": 0.0012
+    },
+    {
+     "main": "Anoxic oceans",
+     "p": 0.0011
+    },
+    {
+     "main": "Snowball Earth",
+     "p": 0.00094
+    },
+    {
+     "main": "Holocene extinction",
+     "p": 0.00082
+    },
+    {
+     "main": "End-Triassic extinction",
+     "p": 0.00071
+    },
+    {
+     "main": "Late Devonian",
+     "p": 0.00062
+    },
+    {
+     "main": "Great Oxidation Event",
+     "p": 0.00054
+    },
+    {
+     "main": "Glaciation",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Ice cream melting",
+    "Moon landing",
+    "Industrial Revolution alone"
+   ]
+  },
+  {
+   "id": "earth-space-science:principle-used-to-date-rocks-or-fossils",
+   "prompt": "Name a principle used to date rocks or fossils.",
+   "topic": "Earth History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Superposition",
+     "p": 0.16
+    },
+    {
+     "main": "Radiometric dating",
+     "p": 0.13
+    },
+    {
+     "main": "Carbon-14 dating",
+     "p": 0.12
+    },
+    {
+     "main": "Index fossils",
+     "p": 0.1
+    },
+    {
+     "main": "Half-life",
+     "p": 0.086
+    },
+    {
+     "main": "Cross-cutting relationships",
+     "p": 0.074
+    },
+    {
+     "main": "Original horizontality",
+     "p": 0.038
+    },
+    {
+     "main": "Relative dating",
+     "p": 0.033
+    },
+    {
+     "main": "Absolute dating",
+     "p": 0.03
+    },
+    {
+     "main": "Unconformity",
+     "p": 0.027
+    },
+    {
+     "main": "Law of inclusions",
+     "p": 0.024
+    },
+    {
+     "main": "Faunal succession",
+     "p": 0.021
+    },
+    {
+     "main": "Potassium-argon dating",
+     "p": 0.0019
+    },
+    {
+     "main": "Uranium-lead dating",
+     "p": 0.0016
+    },
+    {
+     "main": "Lateral continuity",
+     "p": 0.0014
+    },
+    {
+     "main": "Varves",
+     "p": 0.0012
+    },
+    {
+     "main": "Tree rings",
+     "p": 0.0011
+    },
+    {
+     "main": "Ice cores",
+     "p": 0.00094
+    },
+    {
+     "main": "Correlation",
+     "p": 0.00082
+    },
+    {
+     "main": "Key beds",
+     "p": 0.00071
+    },
+    {
+     "main": "Rubidium-strontium",
+     "p": 0.00062
+    },
+    {
+     "main": "Thermoluminescence",
+     "p": 0.00054
+    },
+    {
+     "main": "Magnetostratigraphy",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Weighing the rock",
+    "Color of the rock",
+    "Smell"
+   ]
+  },
+  {
+   "id": "earth-space-science:prehistoric-animal",
+   "prompt": "Name a prehistoric animal.",
+   "topic": "Earth History",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Tyrannosaurus rex",
+     "p": 0.16
+    },
+    {
+     "main": "Triceratops",
+     "p": 0.13
+    },
+    {
+     "main": "Woolly mammoth",
+     "p": 0.12
+    },
+    {
+     "main": "Velociraptor",
+     "p": 0.1
+    },
+    {
+     "main": "Stegosaurus",
+     "p": 0.086
+    },
+    {
+     "main": "Brachiosaurus",
+     "p": 0.074
+    },
+    {
+     "main": "Saber-toothed cat",
+     "p": 0.038
+    },
+    {
+     "main": "Pterodactyl",
+     "p": 0.033
+    },
+    {
+     "main": "Megalodon",
+     "p": 0.03
+    },
+    {
+     "main": "Diplodocus",
+     "p": 0.026
+    },
+    {
+     "main": "Spinosaurus",
+     "p": 0.024
+    },
+    {
+     "main": "Trilobite",
+     "p": 0.021
+    },
+    {
+     "main": "Archaeopteryx",
+     "p": 0.0019
+    },
+    {
+     "main": "Dimetrodon",
+     "p": 0.0016
+    },
+    {
+     "main": "Ankylosaurus",
+     "p": 0.0014
+    },
+    {
+     "main": "Mosasaur",
+     "p": 0.0012
+    },
+    {
+     "main": "Plesiosaur",
+     "p": 0.0011
+    },
+    {
+     "main": "Dunkleosteus",
+     "p": 0.00094
+    },
+    {
+     "main": "Glyptodon",
+     "p": 0.00081
+    },
+    {
+     "main": "Megatherium",
+     "p": 0.00071
+    },
+    {
+     "main": "Ichthyosaur",
+     "p": 0.00062
+    },
+    {
+     "main": "Allosaurus",
+     "p": 0.00054
+    },
+    {
+     "main": "Parasaurolophus",
+     "p": 0.00047
+    },
+    {
+     "main": "Anomalocaris",
+     "p": 0.00041
+    },
+    {
+     "main": "Tiktaalik",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Elephant",
+    "Crocodile today",
+    "Dodo"
+   ]
+  },
+  {
+   "id": "earth-space-science:geologic-time-scale-fact",
+   "prompt": "Name a geologic time scale fact.",
+   "topic": "Earth History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Earth is about 4.6 billion years old",
+     "p": 0.18
+    },
+    {
+     "main": "Dinosaurs lived in the Mesozoic",
+     "p": 0.15
+    },
+    {
+     "main": "Humans appeared recently",
+     "p": 0.13
+    },
+    {
+     "main": "Precambrian is most of Earth's history",
+     "p": 0.11
+    },
+    {
+     "main": "Cambrian explosion",
+     "p": 0.097
+    },
+    {
+     "main": "Eons are longest",
+     "p": 0.042
+    },
+    {
+     "main": "Periods split eras",
+     "p": 0.038
+    },
+    {
+     "main": "We live in the Holocene",
+     "p": 0.034
+    },
+    {
+     "main": "Cenozoic is the age of mammals",
+     "p": 0.03
+    },
+    {
+     "main": "Paleozoic means ancient life",
+     "p": 0.027
+    },
+    {
+     "main": "Anthropocene proposed",
+     "p": 0.0021
+    },
+    {
+     "main": "Hadean eon",
+     "p": 0.0018
+    },
+    {
+     "main": "Archean eon",
+     "p": 0.0016
+    },
+    {
+     "main": "Proterozoic eon",
+     "p": 0.0014
+    },
+    {
+     "main": "Phanerozoic eon",
+     "p": 0.0012
+    },
+    {
+     "main": "Ediacaran biota",
+     "p": 0.0011
+    },
+    {
+     "main": "Golden spike",
+     "p": 0.00092
+    },
+    {
+     "main": "International Commission on Stratigraphy",
+     "p": 0.0008
+    },
+    {
+     "main": "Boundaries set by extinctions",
+     "p": 0.0007
+    },
+    {
+     "main": "66 million years ago dinosaurs died",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Earth is 6,000 years old",
+    "Dinosaurs lived with humans",
+    "Jurassic is the current period"
+   ]
+  },
+  {
+   "id": "earth-space-science:name-a",
+   "prompt": "Name a river.",
+   "topic": "Earth's Surface",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Nile",
+     "p": 0.16
+    },
+    {
+     "main": "Amazon",
+     "p": 0.13
+    },
+    {
+     "main": "Mississippi",
+     "p": 0.12
+    },
+    {
+     "main": "Yangtze",
+     "p": 0.1
+    },
+    {
+     "main": "Thames",
+     "p": 0.086
+    },
+    {
+     "main": "Colorado River",
+     "p": 0.074
+    },
+    {
+     "main": "Danube",
+     "p": 0.038
+    },
+    {
+     "main": "Ganges",
+     "p": 0.033
+    },
+    {
+     "main": "Rhine",
+     "p": 0.03
+    },
+    {
+     "main": "Missouri",
+     "p": 0.026
+    },
+    {
+     "main": "Mekong",
+     "p": 0.024
+    },
+    {
+     "main": "Congo",
+     "p": 0.021
+    },
+    {
+     "main": "Volga",
+     "p": 0.0019
+    },
+    {
+     "main": "Yellow River",
+     "p": 0.0016
+    },
+    {
+     "main": "Niger",
+     "p": 0.0014
+    },
+    {
+     "main": "Zambezi",
+     "p": 0.0012
+    },
+    {
+     "main": "Indus",
+     "p": 0.0011
+    },
+    {
+     "main": "Euphrates",
+     "p": 0.00094
+    },
+    {
+     "main": "Tigris",
+     "p": 0.00081
+    },
+    {
+     "main": "Ob",
+     "p": 0.00071
+    },
+    {
+     "main": "Yenisei",
+     "p": 0.00062
+    },
+    {
+     "main": "Lena",
+     "p": 0.00054
+    },
+    {
+     "main": "Rio Grande",
+     "p": 0.00047
+    },
+    {
+     "main": "St. Lawrence",
+     "p": 0.00041
+    },
+    {
+     "main": "Columbia",
+     "p": 0.00035
+    },
+    {
+     "main": "Murray",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Lake Superior",
+    "Pacific Ocean",
+    "Mediterranean"
+   ]
+  },
+  {
+   "id": "earth-space-science:lake",
+   "prompt": "Name a lake.",
+   "topic": "Earth's Surface",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Lake Superior",
+     "p": 0.16
+    },
+    {
+     "main": "Lake Michigan",
+     "p": 0.13
+    },
+    {
+     "main": "Great Salt Lake",
+     "p": 0.12
+    },
+    {
+     "main": "Lake Tahoe",
+     "p": 0.1
+    },
+    {
+     "main": "Lake Victoria",
+     "p": 0.086
+    },
+    {
+     "main": "Lake Erie",
+     "p": 0.074
+    },
+    {
+     "main": "Lake Huron",
+     "p": 0.038
+    },
+    {
+     "main": "Lake Ontario",
+     "p": 0.033
+    },
+    {
+     "main": "Caspian Sea",
+     "p": 0.03
+    },
+    {
+     "main": "Lake Baikal",
+     "p": 0.027
+    },
+    {
+     "main": "Loch Ness",
+     "p": 0.024
+    },
+    {
+     "main": "Crater Lake",
+     "p": 0.021
+    },
+    {
+     "main": "Lake Titicaca",
+     "p": 0.0019
+    },
+    {
+     "main": "Lake Tanganyika",
+     "p": 0.0016
+    },
+    {
+     "main": "Lake Malawi",
+     "p": 0.0014
+    },
+    {
+     "main": "Dead Sea",
+     "p": 0.0012
+    },
+    {
+     "main": "Aral Sea",
+     "p": 0.0011
+    },
+    {
+     "main": "Great Bear Lake",
+     "p": 0.00094
+    },
+    {
+     "main": "Lake Winnipeg",
+     "p": 0.00082
+    },
+    {
+     "main": "Lake Geneva",
+     "p": 0.00071
+    },
+    {
+     "main": "Lake Como",
+     "p": 0.00062
+    },
+    {
+     "main": "Lake Chad",
+     "p": 0.00054
+    },
+    {
+     "main": "Lake Vostok",
+     "p": 0.00047
+    },
+    {
+     "main": "Lake Okeechobee",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Nile",
+    "Atlantic Ocean",
+    "Gulf of Mexico"
+   ]
+  },
+  {
+   "id": "earth-space-science:waterfall",
+   "prompt": "Name a waterfall.",
+   "topic": "Earth's Surface",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Niagara Falls",
+     "p": 0.16
+    },
+    {
+     "main": "Victoria Falls",
+     "p": 0.13
+    },
+    {
+     "main": "Angel Falls",
+     "p": 0.12
+    },
+    {
+     "main": "Iguazu Falls",
+     "p": 0.1
+    },
+    {
+     "main": "Yosemite Falls",
+     "p": 0.086
+    },
+    {
+     "main": "Multnomah Falls",
+     "p": 0.074
+    },
+    {
+     "main": "Bridalveil Fall",
+     "p": 0.038
+    },
+    {
+     "main": "Horseshoe Falls",
+     "p": 0.033
+    },
+    {
+     "main": "Gullfoss",
+     "p": 0.03
+    },
+    {
+     "main": "Kaieteur Falls",
+     "p": 0.027
+    },
+    {
+     "main": "Havasu Falls",
+     "p": 0.024
+    },
+    {
+     "main": "Skógafoss",
+     "p": 0.021
+    },
+    {
+     "main": "Tugela Falls",
+     "p": 0.0019
+    },
+    {
+     "main": "Sutherland Falls",
+     "p": 0.0016
+    },
+    {
+     "main": "Rhine Falls",
+     "p": 0.0014
+    },
+    {
+     "main": "Dettifoss",
+     "p": 0.0012
+    },
+    {
+     "main": "Plitvice waterfalls",
+     "p": 0.0011
+    },
+    {
+     "main": "Seljalandsfoss",
+     "p": 0.00094
+    },
+    {
+     "main": "Ban Gioc Falls",
+     "p": 0.00082
+    },
+    {
+     "main": "Detian Falls",
+     "p": 0.00071
+    },
+    {
+     "main": "Snoqualmie Falls",
+     "p": 0.00062
+    },
+    {
+     "main": "Shoshone Falls",
+     "p": 0.00054
+    },
+    {
+     "main": "Burney Falls",
+     "p": 0.00047
+    },
+    {
+     "main": "Jog Falls",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Grand Canyon",
+    "Lake Tahoe",
+    "Old Faithful"
+   ]
+  },
+  {
+   "id": "earth-space-science:feature-formed-by-a",
+   "prompt": "Name a feature formed by a river.",
+   "topic": "Earth's Surface",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Delta",
+     "p": 0.16
+    },
+    {
+     "main": "Floodplain",
+     "p": 0.13
+    },
+    {
+     "main": "Meander",
+     "p": 0.12
+    },
+    {
+     "main": "Oxbow lake",
+     "p": 0.1
+    },
+    {
+     "main": "Canyon",
+     "p": 0.086
+    },
+    {
+     "main": "Valley",
+     "p": 0.074
+    },
+    {
+     "main": "Levee",
+     "p": 0.038
+    },
+    {
+     "main": "Alluvial fan",
+     "p": 0.033
+    },
+    {
+     "main": "Waterfall",
+     "p": 0.03
+    },
+    {
+     "main": "Gorge",
+     "p": 0.027
+    },
+    {
+     "main": "Braided stream",
+     "p": 0.024
+    },
+    {
+     "main": "Point bar",
+     "p": 0.021
+    },
+    {
+     "main": "Cut bank",
+     "p": 0.0019
+    },
+    {
+     "main": "Terrace",
+     "p": 0.0016
+    },
+    {
+     "main": "Estuary",
+     "p": 0.0014
+    },
+    {
+     "main": "Plunge pool",
+     "p": 0.0012
+    },
+    {
+     "main": "Rapids",
+     "p": 0.0011
+    },
+    {
+     "main": "Distributary",
+     "p": 0.00094
+    },
+    {
+     "main": "Tributary",
+     "p": 0.00082
+    },
+    {
+     "main": "Watershed",
+     "p": 0.00071
+    },
+    {
+     "main": "Drainage divide",
+     "p": 0.00062
+    },
+    {
+     "main": "Incised meander",
+     "p": 0.00054
+    },
+    {
+     "main": "Natural bridge",
+     "p": 0.00047
+    },
+    {
+     "main": "Yazoo stream",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Moraine",
+    "Dune",
+    "Atoll"
+   ]
+  },
+  {
+   "id": "earth-space-science:coastal-landform-or-feature",
+   "prompt": "Name a coastal landform or feature.",
+   "topic": "Earth's Surface",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Beach",
+     "p": 0.16
+    },
+    {
+     "main": "Sand dune",
+     "p": 0.13
+    },
+    {
+     "main": "Cliff",
+     "p": 0.12
+    },
+    {
+     "main": "Sea arch",
+     "p": 0.1
+    },
+    {
+     "main": "Barrier island",
+     "p": 0.086
+    },
+    {
+     "main": "Bay",
+     "p": 0.074
+    },
+    {
+     "main": "Sea stack",
+     "p": 0.038
+    },
+    {
+     "main": "Spit",
+     "p": 0.033
+    },
+    {
+     "main": "Lagoon",
+     "p": 0.03
+    },
+    {
+     "main": "Peninsula",
+     "p": 0.026
+    },
+    {
+     "main": "Headland",
+     "p": 0.024
+    },
+    {
+     "main": "Cape",
+     "p": 0.021
+    },
+    {
+     "main": "Tombolo",
+     "p": 0.0019
+    },
+    {
+     "main": "Sea cave",
+     "p": 0.0016
+    },
+    {
+     "main": "Wave-cut platform",
+     "p": 0.0014
+    },
+    {
+     "main": "Estuary",
+     "p": 0.0012
+    },
+    {
+     "main": "Fjord",
+     "p": 0.0011
+    },
+    {
+     "main": "Bar",
+     "p": 0.00094
+    },
+    {
+     "main": "Marsh",
+     "p": 0.00081
+    },
+    {
+     "main": "Mangrove swamp",
+     "p": 0.00071
+    },
+    {
+     "main": "Coral reef",
+     "p": 0.00062
+    },
+    {
+     "main": "Atoll",
+     "p": 0.00054
+    },
+    {
+     "main": "Inlet",
+     "p": 0.00047
+    },
+    {
+     "main": "Isthmus",
+     "p": 0.00041
+    },
+    {
+     "main": "Salt marsh",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Moraine",
+    "Volcano crater",
+    "Mesa"
+   ]
+  },
+  {
+   "id": "earth-space-science:landform-found-in-deserts",
+   "prompt": "Name a landform found in deserts.",
+   "topic": "Earth's Surface",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Sand dune",
+     "p": 0.16
+    },
+    {
+     "main": "Mesa",
+     "p": 0.13
+    },
+    {
+     "main": "Butte",
+     "p": 0.12
+    },
+    {
+     "main": "Oasis",
+     "p": 0.1
+    },
+    {
+     "main": "Canyon",
+     "p": 0.086
+    },
+    {
+     "main": "Arch",
+     "p": 0.074
+    },
+    {
+     "main": "Plateau",
+     "p": 0.038
+    },
+    {
+     "main": "Arroyo",
+     "p": 0.033
+    },
+    {
+     "main": "Wadi",
+     "p": 0.03
+    },
+    {
+     "main": "Playa",
+     "p": 0.026
+    },
+    {
+     "main": "Dry lakebed",
+     "p": 0.024
+    },
+    {
+     "main": "Alluvial fan",
+     "p": 0.021
+    },
+    {
+     "main": "Barchan dune",
+     "p": 0.0019
+    },
+    {
+     "main": "Star dune",
+     "p": 0.0016
+    },
+    {
+     "main": "Erg",
+     "p": 0.0014
+    },
+    {
+     "main": "Hamada",
+     "p": 0.0012
+    },
+    {
+     "main": "Desert pavement",
+     "p": 0.0011
+    },
+    {
+     "main": "Yardang",
+     "p": 0.00094
+    },
+    {
+     "main": "Inselberg",
+     "p": 0.00081
+    },
+    {
+     "main": "Ventifact",
+     "p": 0.00071
+    },
+    {
+     "main": "Hoodoo",
+     "p": 0.00062
+    },
+    {
+     "main": "Bajada",
+     "p": 0.00054
+    },
+    {
+     "main": "Pediment",
+     "p": 0.00047
+    },
+    {
+     "main": "Salt flat",
+     "p": 0.00041
+    },
+    {
+     "main": "Ayers Rock",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Fjord",
+    "Glacier",
+    "Rainforest"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-tornadoes",
+   "prompt": "Name a fact about tornadoes.",
+   "topic": "Weather and Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Funnel cloud",
+     "p": 0.16
+    },
+    {
+     "main": "Rotating column of air",
+     "p": 0.13
+    },
+    {
+     "main": "Tornado Alley",
+     "p": 0.12
+    },
+    {
+     "main": "Enhanced Fujita scale",
+     "p": 0.1
+    },
+    {
+     "main": "Supercell thunderstorms",
+     "p": 0.086
+    },
+    {
+     "main": "Tornado warning",
+     "p": 0.074
+    },
+    {
+     "main": "Wall cloud",
+     "p": 0.038
+    },
+    {
+     "main": "Tornado watch",
+     "p": 0.033
+    },
+    {
+     "main": "Doppler radar detects them",
+     "p": 0.03
+    },
+    {
+     "main": "Waterspout",
+     "p": 0.027
+    },
+    {
+     "main": "Most common in the US",
+     "p": 0.024
+    },
+    {
+     "main": "Spring season",
+     "p": 0.021
+    },
+    {
+     "main": "Mesocyclone",
+     "p": 0.0019
+    },
+    {
+     "main": "Hook echo",
+     "p": 0.0016
+    },
+    {
+     "main": "Multiple vortex",
+     "p": 0.0014
+    },
+    {
+     "main": "Dixie Alley",
+     "p": 0.0012
+    },
+    {
+     "main": "Tri-State Tornado",
+     "p": 0.0011
+    },
+    {
+     "main": "Joplin tornado",
+     "p": 0.00094
+    },
+    {
+     "main": "Moore tornado",
+     "p": 0.00082
+    },
+    {
+     "main": "El Reno tornado",
+     "p": 0.00071
+    },
+    {
+     "main": "Storm chasers",
+     "p": 0.00062
+    },
+    {
+     "main": "Debris ball",
+     "p": 0.00054
+    },
+    {
+     "main": "Rope tornado",
+     "p": 0.00047
+    },
+    {
+     "main": "Wedge tornado",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Form over the ocean only",
+    "Measured by the Richter scale",
+    "Last for weeks"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-hurricanes",
+   "prompt": "Name a fact about hurricanes.",
+   "topic": "Weather and Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Eye",
+     "p": 0.16
+    },
+    {
+     "main": "Eyewall",
+     "p": 0.13
+    },
+    {
+     "main": "Saffir-Simpson scale",
+     "p": 0.12
+    },
+    {
+     "main": "Form over warm water",
+     "p": 0.1
+    },
+    {
+     "main": "Storm surge",
+     "p": 0.086
+    },
+    {
+     "main": "Category 5",
+     "p": 0.074
+    },
+    {
+     "main": "Typhoon",
+     "p": 0.038
+    },
+    {
+     "main": "Cyclone",
+     "p": 0.033
+    },
+    {
+     "main": "Rain bands",
+     "p": 0.03
+    },
+    {
+     "main": "Low pressure",
+     "p": 0.027
+    },
+    {
+     "main": "Hurricane season",
+     "p": 0.024
+    },
+    {
+     "main": "Named storms",
+     "p": 0.021
+    },
+    {
+     "main": "Coriolis effect spins them",
+     "p": 0.0019
+    },
+    {
+     "main": "Counterclockwise in the Northern Hemisphere",
+     "p": 0.0016
+    },
+    {
+     "main": "Landfall",
+     "p": 0.0014
+    },
+    {
+     "main": "Rapid intensification",
+     "p": 0.0012
+    },
+    {
+     "main": "Hurricane hunters",
+     "p": 0.0011
+    },
+    {
+     "main": "National Hurricane Center",
+     "p": 0.00094
+    },
+    {
+     "main": "Tropical depression",
+     "p": 0.00082
+    },
+    {
+     "main": "Tropical storm",
+     "p": 0.00071
+    },
+    {
+     "main": "Cone of uncertainty",
+     "p": 0.00062
+    },
+    {
+     "main": "Eyewall replacement",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Form over land",
+    "Measured by Richter scale",
+    "Spin clockwise in the north"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-climate-change-or-global-warming",
+   "prompt": "Name a fact about climate change or global warming.",
+   "topic": "Weather and Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Greenhouse effect",
+     "p": 0.16
+    },
+    {
+     "main": "Carbon dioxide",
+     "p": 0.13
+    },
+    {
+     "main": "Rising sea levels",
+     "p": 0.12
+    },
+    {
+     "main": "Melting glaciers",
+     "p": 0.1
+    },
+    {
+     "main": "Fossil fuels",
+     "p": 0.086
+    },
+    {
+     "main": "Rising temperatures",
+     "p": 0.074
+    },
+    {
+     "main": "Paris Agreement",
+     "p": 0.038
+    },
+    {
+     "main": "Methane",
+     "p": 0.033
+    },
+    {
+     "main": "Ocean acidification",
+     "p": 0.03
+    },
+    {
+     "main": "Extreme weather",
+     "p": 0.027
+    },
+    {
+     "main": "Melting Arctic sea ice",
+     "p": 0.024
+    },
+    {
+     "main": "IPCC",
+     "p": 0.021
+    },
+    {
+     "main": "Keeling Curve",
+     "p": 0.0019
+    },
+    {
+     "main": "Albedo feedback",
+     "p": 0.0016
+    },
+    {
+     "main": "Permafrost thaw",
+     "p": 0.0014
+    },
+    {
+     "main": "Carbon sink",
+     "p": 0.0012
+    },
+    {
+     "main": "Kyoto Protocol",
+     "p": 0.0011
+    },
+    {
+     "main": "Net zero",
+     "p": 0.00094
+    },
+    {
+     "main": "Coral bleaching",
+     "p": 0.00082
+    },
+    {
+     "main": "Climate model",
+     "p": 0.00071
+    },
+    {
+     "main": "Thermal expansion of seawater",
+     "p": 0.00062
+    },
+    {
+     "main": "Tipping points",
+     "p": 0.00054
+    },
+    {
+     "main": "Carbon footprint",
+     "p": 0.00047
+    },
+    {
+     "main": "Greenland ice sheet",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ozone hole causes it",
+    "Caused by the Moon",
+    "Sunspots only"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-el-nino-or-la-nina",
+   "prompt": "Name a fact about El Niño or La Niña.",
+   "topic": "Weather and Climate",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Warm Pacific water",
+     "p": 0.18
+    },
+    {
+     "main": "Cool Pacific water",
+     "p": 0.15
+    },
+    {
+     "main": "Changes global weather",
+     "p": 0.13
+    },
+    {
+     "main": "Trade winds weaken",
+     "p": 0.11
+    },
+    {
+     "main": "Peru coast",
+     "p": 0.097
+    },
+    {
+     "main": "ENSO",
+     "p": 0.042
+    },
+    {
+     "main": "Southern Oscillation",
+     "p": 0.038
+    },
+    {
+     "main": "Every few years",
+     "p": 0.034
+    },
+    {
+     "main": "Affects rainfall",
+     "p": 0.03
+    },
+    {
+     "main": "Fishing declines in El Niño",
+     "p": 0.027
+    },
+    {
+     "main": "Walker circulation",
+     "p": 0.0021
+    },
+    {
+     "main": "Upwelling suppressed",
+     "p": 0.0018
+    },
+    {
+     "main": "Oceanic Niño Index",
+     "p": 0.0016
+    },
+    {
+     "main": "Wetter southern US in El Niño",
+     "p": 0.0014
+    },
+    {
+     "main": "More Atlantic hurricanes in La Niña",
+     "p": 0.0012
+    },
+    {
+     "main": "Australian drought",
+     "p": 0.0011
+    },
+    {
+     "main": "Christmas timing name",
+     "p": 0.00092
+    },
+    {
+     "main": "Kelvin waves",
+     "p": 0.0008
+    },
+    {
+     "main": "Thermocline",
+     "p": 0.0007
+    },
+    {
+     "main": "1997 El Niño",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Atlantic current",
+    "Earthquake pattern",
+    "Solar storm"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-tides",
+   "prompt": "Name a fact about tides.",
+   "topic": "Oceans",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Caused by the Moon's gravity",
+     "p": 0.16
+    },
+    {
+     "main": "High tide",
+     "p": 0.14
+    },
+    {
+     "main": "Low tide",
+     "p": 0.12
+    },
+    {
+     "main": "Spring tide",
+     "p": 0.1
+    },
+    {
+     "main": "Neap tide",
+     "p": 0.088
+    },
+    {
+     "main": "Two tides a day",
+     "p": 0.076
+    },
+    {
+     "main": "Sun affects tides too",
+     "p": 0.039
+    },
+    {
+     "main": "Tidal range",
+     "p": 0.034
+    },
+    {
+     "main": "Bay of Fundy",
+     "p": 0.031
+    },
+    {
+     "main": "Tidal bulge",
+     "p": 0.027
+    },
+    {
+     "main": "Tide pools",
+     "p": 0.024
+    },
+    {
+     "main": "Diurnal tide",
+     "p": 0.0019
+    },
+    {
+     "main": "Semidiurnal tide",
+     "p": 0.0017
+    },
+    {
+     "main": "Mixed tide",
+     "p": 0.0015
+    },
+    {
+     "main": "Tidal bore",
+     "p": 0.0013
+    },
+    {
+     "main": "Tidal locking",
+     "p": 0.0011
+    },
+    {
+     "main": "King tides",
+     "p": 0.00096
+    },
+    {
+     "main": "Intertidal zone",
+     "p": 0.00084
+    },
+    {
+     "main": "Ebb tide",
+     "p": 0.00073
+    },
+    {
+     "main": "Flood tide",
+     "p": 0.00063
+    },
+    {
+     "main": "Tidal energy",
+     "p": 0.00055
+    },
+    {
+     "main": "Amphidromic point",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Caused by wind only",
+    "Same height every day",
+    "Caused by earthquakes"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-ocean-water",
+   "prompt": "Name a fact about ocean water.",
+   "topic": "Oceans",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Salty",
+     "p": 0.18
+    },
+    {
+     "main": "Average salinity 35 parts per thousand",
+     "p": 0.15
+    },
+    {
+     "main": "Density increases with salt",
+     "p": 0.13
+    },
+    {
+     "main": "Colder water is denser",
+     "p": 0.11
+    },
+    {
+     "main": "Covers 71 percent of Earth",
+     "p": 0.097
+    },
+    {
+     "main": "Thermocline",
+     "p": 0.042
+    },
+    {
+     "main": "Halocline",
+     "p": 0.038
+    },
+    {
+     "main": "Upwelling",
+     "p": 0.034
+    },
+    {
+     "main": "Thermohaline circulation",
+     "p": 0.03
+    },
+    {
+     "main": "Dissolved oxygen",
+     "p": 0.027
+    },
+    {
+     "main": "Pycnocline",
+     "p": 0.0021
+    },
+    {
+     "main": "Sodium chloride main salt",
+     "p": 0.0018
+    },
+    {
+     "main": "Brine rejection",
+     "p": 0.0016
+    },
+    {
+     "main": "Global conveyor belt",
+     "p": 0.0014
+    },
+    {
+     "main": "Ocean acidification",
+     "p": 0.0012
+    },
+    {
+     "main": "Sea surface temperature",
+     "p": 0.0011
+    },
+    {
+     "main": "Freezing point lower than fresh water",
+     "p": 0.00092
+    },
+    {
+     "main": "Dead zones",
+     "p": 0.0008
+    },
+    {
+     "main": "Marine snow",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Fresh water",
+    "Same density everywhere",
+    "Never moves"
+   ]
+  },
+  {
+   "id": "earth-space-science:sea-creature-or-feature-of-the-deep",
+   "prompt": "Name a sea creature or feature of the deep ocean.",
+   "topic": "Oceans",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Anglerfish",
+     "p": 0.16
+    },
+    {
+     "main": "Giant squid",
+     "p": 0.13
+    },
+    {
+     "main": "Hydrothermal vent",
+     "p": 0.12
+    },
+    {
+     "main": "Mariana Trench",
+     "p": 0.1
+    },
+    {
+     "main": "Tube worms",
+     "p": 0.086
+    },
+    {
+     "main": "Bioluminescence",
+     "p": 0.074
+    },
+    {
+     "main": "Black smoker",
+     "p": 0.038
+    },
+    {
+     "main": "Vampire squid",
+     "p": 0.033
+    },
+    {
+     "main": "Gulper eel",
+     "p": 0.03
+    },
+    {
+     "main": "Abyssal plain",
+     "p": 0.027
+    },
+    {
+     "main": "Challenger Deep",
+     "p": 0.024
+    },
+    {
+     "main": "Dumbo octopus",
+     "p": 0.021
+    },
+    {
+     "main": "Barreleye fish",
+     "p": 0.0019
+    },
+    {
+     "main": "Yeti crab",
+     "p": 0.0016
+    },
+    {
+     "main": "Cold seep",
+     "p": 0.0014
+    },
+    {
+     "main": "Whale fall",
+     "p": 0.0012
+    },
+    {
+     "main": "Seamount",
+     "p": 0.0011
+    },
+    {
+     "main": "Hadal zone",
+     "p": 0.00094
+    },
+    {
+     "main": "Marine snow",
+     "p": 0.00082
+    },
+    {
+     "main": "Pompeii worm",
+     "p": 0.00071
+    },
+    {
+     "main": "Giant isopod",
+     "p": 0.00062
+    },
+    {
+     "main": "Frilled shark",
+     "p": 0.00054
+    },
+    {
+     "main": "Snailfish",
+     "p": 0.00047
+    },
+    {
+     "main": "Chemosynthesis",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Coral reef in shallow water",
+    "Dolphins at the surface",
+    "Sea turtles on beaches"
+   ]
+  },
+  {
+   "id": "earth-space-science:famous-ocean-expedition-ship-or-submersible",
+   "prompt": "Name a famous ocean expedition, ship, or submersible.",
+   "topic": "Oceans",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Titanic",
+     "p": 0.18
+    },
+    {
+     "main": "HMS Challenger",
+     "p": 0.15
+    },
+    {
+     "main": "Alvin",
+     "p": 0.13
+    },
+    {
+     "main": "Trieste",
+     "p": 0.11
+    },
+    {
+     "main": "Jacques Cousteau's Calypso",
+     "p": 0.097
+    },
+    {
+     "main": "Deepsea Challenger",
+     "p": 0.042
+    },
+    {
+     "main": "Kon-Tiki",
+     "p": 0.038
+    },
+    {
+     "main": "Nautilus submarine",
+     "p": 0.034
+    },
+    {
+     "main": "Endurance",
+     "p": 0.03
+    },
+    {
+     "main": "Bathyscaphe",
+     "p": 0.027
+    },
+    {
+     "main": "Bathysphere",
+     "p": 0.0021
+    },
+    {
+     "main": "JOIDES Resolution",
+     "p": 0.0018
+    },
+    {
+     "main": "Glomar Challenger",
+     "p": 0.0016
+    },
+    {
+     "main": "Nereus",
+     "p": 0.0014
+    },
+    {
+     "main": "Limiting Factor",
+     "p": 0.0012
+    },
+    {
+     "main": "Argo float",
+     "p": 0.0011
+    },
+    {
+     "main": "Ocean Exploration Trust Nautilus",
+     "p": 0.00092
+    },
+    {
+     "main": "Beebe and Barton dive",
+     "p": 0.0008
+    },
+    {
+     "main": "Titan submersible",
+     "p": 0.0007
+    },
+    {
+     "main": "Shinkai 6500",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Apollo 11",
+    "Mayflower only",
+    "Hubble"
+   ]
+  },
+  {
+   "id": "earth-space-science:renewable-or-nonrenewable-resource-in-earth-science",
+   "prompt": "Name a renewable or nonrenewable resource in Earth science.",
+   "topic": "Resources",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Coal",
+     "p": 0.16
+    },
+    {
+     "main": "Oil",
+     "p": 0.13
+    },
+    {
+     "main": "Natural gas",
+     "p": 0.12
+    },
+    {
+     "main": "Solar power",
+     "p": 0.1
+    },
+    {
+     "main": "Wind",
+     "p": 0.086
+    },
+    {
+     "main": "Water",
+     "p": 0.074
+    },
+    {
+     "main": "Uranium",
+     "p": 0.038
+    },
+    {
+     "main": "Geothermal energy",
+     "p": 0.033
+    },
+    {
+     "main": "Biomass",
+     "p": 0.03
+    },
+    {
+     "main": "Minerals",
+     "p": 0.027
+    },
+    {
+     "main": "Timber",
+     "p": 0.024
+    },
+    {
+     "main": "Soil",
+     "p": 0.021
+    },
+    {
+     "main": "Groundwater",
+     "p": 0.0019
+    },
+    {
+     "main": "Hydroelectricity",
+     "p": 0.0016
+    },
+    {
+     "main": "Tidal energy",
+     "p": 0.0014
+    },
+    {
+     "main": "Peat",
+     "p": 0.0012
+    },
+    {
+     "main": "Oil sands",
+     "p": 0.0011
+    },
+    {
+     "main": "Shale gas",
+     "p": 0.00094
+    },
+    {
+     "main": "Rare earth elements",
+     "p": 0.00082
+    },
+    {
+     "main": "Fertile land",
+     "p": 0.00071
+    },
+    {
+     "main": "Fish stocks",
+     "p": 0.00062
+    },
+    {
+     "main": "Phosphate",
+     "p": 0.00054
+    },
+    {
+     "main": "Helium",
+     "p": 0.00047
+    },
+    {
+     "main": "Sand",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Moonlight",
+    "Thoughts",
+    "Shadows"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-groundwater",
+   "prompt": "Name a fact about groundwater.",
+   "topic": "Resources",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Aquifer",
+     "p": 0.17
+    },
+    {
+     "main": "Water table",
+     "p": 0.15
+    },
+    {
+     "main": "Well",
+     "p": 0.13
+    },
+    {
+     "main": "Spring",
+     "p": 0.11
+    },
+    {
+     "main": "Stored in rock pores",
+     "p": 0.094
+    },
+    {
+     "main": "Porosity",
+     "p": 0.041
+    },
+    {
+     "main": "Permeability",
+     "p": 0.037
+    },
+    {
+     "main": "Recharge",
+     "p": 0.033
+    },
+    {
+     "main": "Ogallala Aquifer",
+     "p": 0.029
+    },
+    {
+     "main": "Saturated zone",
+     "p": 0.026
+    },
+    {
+     "main": "Unsaturated zone",
+     "p": 0.023
+    },
+    {
+     "main": "Artesian well",
+     "p": 0.0021
+    },
+    {
+     "main": "Cone of depression",
+     "p": 0.0018
+    },
+    {
+     "main": "Confined aquifer",
+     "p": 0.0016
+    },
+    {
+     "main": "Unconfined aquifer",
+     "p": 0.0014
+    },
+    {
+     "main": "Sinkhole",
+     "p": 0.0012
+    },
+    {
+     "main": "Karst",
+     "p": 0.001
+    },
+    {
+     "main": "Saltwater intrusion",
+     "p": 0.00089
+    },
+    {
+     "main": "Overdraft",
+     "p": 0.00078
+    },
+    {
+     "main": "Land subsidence",
+     "p": 0.00068
+    },
+    {
+     "main": "Hydraulic gradient",
+     "p": 0.00059
+    },
+    {
+     "main": "Darcy's law",
+     "p": 0.00051
+    },
+    {
+     "main": "Perched water table",
+     "p": 0.00044
+    }
+   ],
+   "decoys": [
+    "Only in lakes",
+    "Moves fast like rivers",
+    "Never runs out"
+   ]
+  },
+  {
+   "id": "earth-space-science:type-of-natural-hazard",
+   "prompt": "Name a type of natural hazard.",
+   "topic": "Hazards",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Earthquake",
+     "p": 0.16
+    },
+    {
+     "main": "Volcano",
+     "p": 0.13
+    },
+    {
+     "main": "Hurricane",
+     "p": 0.12
+    },
+    {
+     "main": "Tornado",
+     "p": 0.1
+    },
+    {
+     "main": "Flood",
+     "p": 0.086
+    },
+    {
+     "main": "Wildfire",
+     "p": 0.074
+    },
+    {
+     "main": "Tsunami",
+     "p": 0.038
+    },
+    {
+     "main": "Landslide",
+     "p": 0.033
+    },
+    {
+     "main": "Drought",
+     "p": 0.03
+    },
+    {
+     "main": "Avalanche",
+     "p": 0.027
+    },
+    {
+     "main": "Blizzard",
+     "p": 0.024
+    },
+    {
+     "main": "Heat wave",
+     "p": 0.021
+    },
+    {
+     "main": "Sinkhole",
+     "p": 0.0019
+    },
+    {
+     "main": "Mudflow",
+     "p": 0.0016
+    },
+    {
+     "main": "Lahar",
+     "p": 0.0014
+    },
+    {
+     "main": "Pyroclastic flow",
+     "p": 0.0012
+    },
+    {
+     "main": "Hailstorm",
+     "p": 0.0011
+    },
+    {
+     "main": "Storm surge",
+     "p": 0.00094
+    },
+    {
+     "main": "Dust storm",
+     "p": 0.00082
+    },
+    {
+     "main": "Ice storm",
+     "p": 0.00071
+    },
+    {
+     "main": "Liquefaction",
+     "p": 0.00062
+    },
+    {
+     "main": "Lightning",
+     "p": 0.00054
+    },
+    {
+     "main": "Geomagnetic storm",
+     "p": 0.00047
+    },
+    {
+     "main": "Asteroid impact",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Traffic jam",
+    "Power outage only",
+    "Stock crash"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-tsunamis",
+   "prompt": "Name a fact about tsunamis.",
+   "topic": "Hazards",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Caused by underwater earthquakes",
+     "p": 0.18
+    },
+    {
+     "main": "Giant waves",
+     "p": 0.15
+    },
+    {
+     "main": "Travel very fast",
+     "p": 0.13
+    },
+    {
+     "main": "Ocean recedes first",
+     "p": 0.11
+    },
+    {
+     "main": "2004 Indian Ocean tsunami",
+     "p": 0.097
+    },
+    {
+     "main": "Landslides can cause them",
+     "p": 0.042
+    },
+    {
+     "main": "Volcanoes can cause them",
+     "p": 0.038
+    },
+    {
+     "main": "Warning systems",
+     "p": 0.034
+    },
+    {
+     "main": "Japan 2011 tsunami",
+     "p": 0.03
+    },
+    {
+     "main": "Not tidal waves",
+     "p": 0.027
+    },
+    {
+     "main": "DART buoys",
+     "p": 0.0021
+    },
+    {
+     "main": "Long wavelength",
+     "p": 0.0018
+    },
+    {
+     "main": "Shoaling makes them taller",
+     "p": 0.0016
+    },
+    {
+     "main": "Run-up height",
+     "p": 0.0014
+    },
+    {
+     "main": "Krakatoa tsunami",
+     "p": 0.0012
+    },
+    {
+     "main": "Lituya Bay megatsunami",
+     "p": 0.0011
+    },
+    {
+     "main": "Pacific Ring of Fire",
+     "p": 0.00092
+    },
+    {
+     "main": "Seiche is different",
+     "p": 0.0008
+    },
+    {
+     "main": "Wave train",
+     "p": 0.0007
+    },
+    {
+     "main": "Inundation zone",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Caused by wind",
+    "Caused by the Moon",
+    "One small wave"
+   ]
+  },
+  {
+   "id": "earth-space-science:famous-earthquake",
+   "prompt": "Name a famous earthquake.",
+   "topic": "Hazards",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "1906 San Francisco earthquake",
+     "p": 0.18
+    },
+    {
+     "main": "2011 Japan earthquake",
+     "p": 0.15
+    },
+    {
+     "main": "2010 Haiti earthquake",
+     "p": 0.13
+    },
+    {
+     "main": "2004 Indian Ocean earthquake",
+     "p": 0.11
+    },
+    {
+     "main": "Northridge earthquake",
+     "p": 0.097
+    },
+    {
+     "main": "Loma Prieta earthquake",
+     "p": 0.042
+    },
+    {
+     "main": "1960 Chile earthquake",
+     "p": 0.038
+    },
+    {
+     "main": "1964 Alaska earthquake",
+     "p": 0.034
+    },
+    {
+     "main": "Lisbon earthquake of 1755",
+     "p": 0.03
+    },
+    {
+     "main": "Kobe earthquake",
+     "p": 0.027
+    },
+    {
+     "main": "Tangshan earthquake",
+     "p": 0.0021
+    },
+    {
+     "main": "Turkey-Syria earthquake 2023",
+     "p": 0.0018
+    },
+    {
+     "main": "Nepal earthquake 2015",
+     "p": 0.0016
+    },
+    {
+     "main": "New Madrid earthquakes",
+     "p": 0.0014
+    },
+    {
+     "main": "Christchurch earthquake",
+     "p": 0.0012
+    },
+    {
+     "main": "Sichuan earthquake",
+     "p": 0.0011
+    },
+    {
+     "main": "Kashmir earthquake",
+     "p": 0.00092
+    },
+    {
+     "main": "Mexico City 1985",
+     "p": 0.0008
+    },
+    {
+     "main": "Shaanxi earthquake 1556",
+     "p": 0.0007
+    },
+    {
+     "main": "Valdivia earthquake",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Mount St. Helens",
+    "Hurricane Katrina",
+    "Dust Bowl"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-the-moon",
+   "prompt": "Name a fact about the Moon.",
+   "topic": "Solar System",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Phases",
+     "p": 0.16
+    },
+    {
+     "main": "Craters",
+     "p": 0.14
+    },
+    {
+     "main": "No atmosphere",
+     "p": 0.12
+    },
+    {
+     "main": "Causes tides",
+     "p": 0.1
+    },
+    {
+     "main": "Same side always faces Earth",
+     "p": 0.088
+    },
+    {
+     "main": "Apollo landings",
+     "p": 0.076
+    },
+    {
+     "main": "Maria",
+     "p": 0.039
+    },
+    {
+     "main": "Far side",
+     "p": 0.034
+    },
+    {
+     "main": "Lunar eclipse",
+     "p": 0.031
+    },
+    {
+     "main": "About 238,000 miles away",
+     "p": 0.027
+    },
+    {
+     "main": "One-sixth Earth's gravity",
+     "p": 0.024
+    },
+    {
+     "main": "Giant impact hypothesis",
+     "p": 0.0019
+    },
+    {
+     "main": "Tidal locking",
+     "p": 0.0017
+    },
+    {
+     "main": "Regolith",
+     "p": 0.0015
+    },
+    {
+     "main": "Moving away 3.8 cm per year",
+     "p": 0.0013
+    },
+    {
+     "main": "Synodic month 29.5 days",
+     "p": 0.0011
+    },
+    {
+     "main": "Highlands",
+     "p": 0.00096
+    },
+    {
+     "main": "Water ice at the poles",
+     "p": 0.00084
+    },
+    {
+     "main": "Libration",
+     "p": 0.00073
+    },
+    {
+     "main": "Moonquakes",
+     "p": 0.00063
+    },
+    {
+     "main": "Tycho crater",
+     "p": 0.00055
+    },
+    {
+     "main": "Sea of Tranquility",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Makes its own light",
+    "Has a thick atmosphere",
+    "Rotates fast"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-mars",
+   "prompt": "Name a fact about Mars.",
+   "topic": "Solar System",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Red Planet",
+     "p": 0.16
+    },
+    {
+     "main": "Olympus Mons",
+     "p": 0.13
+    },
+    {
+     "main": "Two moons",
+     "p": 0.12
+    },
+    {
+     "main": "Rovers explored it",
+     "p": 0.1
+    },
+    {
+     "main": "Iron oxide dust",
+     "p": 0.086
+    },
+    {
+     "main": "Polar ice caps",
+     "p": 0.074
+    },
+    {
+     "main": "Phobos",
+     "p": 0.038
+    },
+    {
+     "main": "Deimos",
+     "p": 0.033
+    },
+    {
+     "main": "Valles Marineris",
+     "p": 0.03
+    },
+    {
+     "main": "Thin carbon dioxide atmosphere",
+     "p": 0.027
+    },
+    {
+     "main": "Curiosity rover",
+     "p": 0.024
+    },
+    {
+     "main": "Perseverance rover",
+     "p": 0.021
+    },
+    {
+     "main": "Dust storms",
+     "p": 0.0019
+    },
+    {
+     "main": "Ancient riverbeds",
+     "p": 0.0016
+    },
+    {
+     "main": "Jezero Crater",
+     "p": 0.0014
+    },
+    {
+     "main": "Ingenuity helicopter",
+     "p": 0.0012
+    },
+    {
+     "main": "Sol is a Martian day",
+     "p": 0.0011
+    },
+    {
+     "main": "Seasonal methane",
+     "p": 0.00094
+    },
+    {
+     "main": "Recurring slope lineae",
+     "p": 0.00082
+    },
+    {
+     "main": "687-day year",
+     "p": 0.00071
+    },
+    {
+     "main": "Viking landers",
+     "p": 0.00062
+    },
+    {
+     "main": "Opportunity rover",
+     "p": 0.00054
+    },
+    {
+     "main": "Sojourner",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Has rings",
+    "Hottest planet",
+    "Gas giant"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-jupiter",
+   "prompt": "Name a fact about Jupiter.",
+   "topic": "Solar System",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Largest planet",
+     "p": 0.16
+    },
+    {
+     "main": "Great Red Spot",
+     "p": 0.13
+    },
+    {
+     "main": "Gas giant",
+     "p": 0.12
+    },
+    {
+     "main": "Many moons",
+     "p": 0.1
+    },
+    {
+     "main": "Strong magnetic field",
+     "p": 0.086
+    },
+    {
+     "main": "Fifth planet",
+     "p": 0.074
+    },
+    {
+     "main": "Galilean moons",
+     "p": 0.038
+    },
+    {
+     "main": "Europa",
+     "p": 0.033
+    },
+    {
+     "main": "Io",
+     "p": 0.03
+    },
+    {
+     "main": "Ganymede",
+     "p": 0.027
+    },
+    {
+     "main": "Callisto",
+     "p": 0.024
+    },
+    {
+     "main": "Faint rings",
+     "p": 0.021
+    },
+    {
+     "main": "Juno mission",
+     "p": 0.0019
+    },
+    {
+     "main": "Shoemaker-Levy 9 impact",
+     "p": 0.0016
+    },
+    {
+     "main": "Metallic hydrogen",
+     "p": 0.0014
+    },
+    {
+     "main": "Fastest spin",
+     "p": 0.0012
+    },
+    {
+     "main": "10-hour day",
+     "p": 0.0011
+    },
+    {
+     "main": "Galileo probe",
+     "p": 0.00094
+    },
+    {
+     "main": "Trojan asteroids",
+     "p": 0.00082
+    },
+    {
+     "main": "Belts and zones",
+     "p": 0.00071
+    },
+    {
+     "main": "Auroras",
+     "p": 0.00062
+    },
+    {
+     "main": "Radiation belts",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Rocky planet",
+    "Closest to the Sun",
+    "No moons"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-saturn",
+   "prompt": "Name a fact about Saturn.",
+   "topic": "Solar System",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Rings",
+     "p": 0.16
+    },
+    {
+     "main": "Gas giant",
+     "p": 0.14
+    },
+    {
+     "main": "Titan",
+     "p": 0.12
+    },
+    {
+     "main": "Could float in water",
+     "p": 0.1
+    },
+    {
+     "main": "Sixth planet",
+     "p": 0.088
+    },
+    {
+     "main": "Cassini mission",
+     "p": 0.076
+    },
+    {
+     "main": "Enceladus",
+     "p": 0.039
+    },
+    {
+     "main": "Hexagon storm",
+     "p": 0.034
+    },
+    {
+     "main": "Cassini Division",
+     "p": 0.031
+    },
+    {
+     "main": "Mostly hydrogen and helium",
+     "p": 0.027
+    },
+    {
+     "main": "Many moons",
+     "p": 0.024
+    },
+    {
+     "main": "Mimas",
+     "p": 0.0019
+    },
+    {
+     "main": "Iapetus",
+     "p": 0.0017
+    },
+    {
+     "main": "Rings mostly ice",
+     "p": 0.0015
+    },
+    {
+     "main": "Shepherd moons",
+     "p": 0.0013
+    },
+    {
+     "main": "Huygens probe",
+     "p": 0.0011
+    },
+    {
+     "main": "Rhea",
+     "p": 0.00096
+    },
+    {
+     "main": "Dione",
+     "p": 0.00084
+    },
+    {
+     "main": "Phoebe",
+     "p": 0.00073
+    },
+    {
+     "main": "Ring spokes",
+     "p": 0.00063
+    },
+    {
+     "main": "Great White Spot",
+     "p": 0.00055
+    },
+    {
+     "main": "Voyager flybys",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Largest planet",
+    "Has no moons",
+    "Rocky surface"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-venus",
+   "prompt": "Name a fact about Venus.",
+   "topic": "Solar System",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hottest planet",
+     "p": 0.16
+    },
+    {
+     "main": "Thick clouds",
+     "p": 0.14
+    },
+    {
+     "main": "Morning Star",
+     "p": 0.12
+    },
+    {
+     "main": "Evening Star",
+     "p": 0.1
+    },
+    {
+     "main": "Spins backward",
+     "p": 0.088
+    },
+    {
+     "main": "Runaway greenhouse effect",
+     "p": 0.076
+    },
+    {
+     "main": "Sulfuric acid clouds",
+     "p": 0.039
+    },
+    {
+     "main": "Carbon dioxide atmosphere",
+     "p": 0.034
+    },
+    {
+     "main": "Earth's twin in size",
+     "p": 0.031
+    },
+    {
+     "main": "Day longer than its year",
+     "p": 0.027
+    },
+    {
+     "main": "Crushing pressure",
+     "p": 0.024
+    },
+    {
+     "main": "Magellan mission",
+     "p": 0.0019
+    },
+    {
+     "main": "Venera landers",
+     "p": 0.0017
+    },
+    {
+     "main": "Maxwell Montes",
+     "p": 0.0015
+    },
+    {
+     "main": "Transit of Venus",
+     "p": 0.0013
+    },
+    {
+     "main": "Phosphine controversy",
+     "p": 0.0011
+    },
+    {
+     "main": "No moons",
+     "p": 0.00096
+    },
+    {
+     "main": "Volcanic plains",
+     "p": 0.00084
+    },
+    {
+     "main": "Ishtar Terra",
+     "p": 0.00073
+    },
+    {
+     "main": "Superrotation of atmosphere",
+     "p": 0.00063
+    },
+    {
+     "main": "DAVINCI mission",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Has rings",
+    "Coldest planet",
+    "Has two moons"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-the-outer-planets-or-ice",
+   "prompt": "Name a fact about the outer planets or ice giants.",
+   "topic": "Solar System",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Uranus spins on its side",
+     "p": 0.18
+    },
+    {
+     "main": "Neptune has the fastest winds",
+     "p": 0.15
+    },
+    {
+     "main": "Both look blue",
+     "p": 0.13
+    },
+    {
+     "main": "Methane makes them blue",
+     "p": 0.11
+    },
+    {
+     "main": "Voyager 2 visited them",
+     "p": 0.097
+    },
+    {
+     "main": "Triton orbits backward",
+     "p": 0.042
+    },
+    {
+     "main": "Neptune was found by math",
+     "p": 0.038
+    },
+    {
+     "main": "Uranus discovered by William Herschel",
+     "p": 0.034
+    },
+    {
+     "main": "Faint rings",
+     "p": 0.03
+    },
+    {
+     "main": "Great Dark Spot",
+     "p": 0.027
+    },
+    {
+     "main": "Miranda",
+     "p": 0.0021
+    },
+    {
+     "main": "Oberon",
+     "p": 0.0018
+    },
+    {
+     "main": "Titania",
+     "p": 0.0016
+    },
+    {
+     "main": "Neptune's year is 165 Earth years",
+     "p": 0.0014
+    },
+    {
+     "main": "Ice giants",
+     "p": 0.0012
+    },
+    {
+     "main": "Water ammonia and methane ices",
+     "p": 0.0011
+    },
+    {
+     "main": "Le Verrier and Adams",
+     "p": 0.00092
+    },
+    {
+     "main": "Galle observed Neptune",
+     "p": 0.0008
+    },
+    {
+     "main": "Uranus named for a Greek god",
+     "p": 0.0007
+    },
+    {
+     "main": "Diamond rain",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Rocky surface",
+    "Closest to Sun",
+    "Hottest planets"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-the-sun",
+   "prompt": "Name a fact about the Sun.",
+   "topic": "Stars",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "A star",
+     "p": 0.16
+    },
+    {
+     "main": "Made of hydrogen and helium",
+     "p": 0.14
+    },
+    {
+     "main": "Nuclear fusion",
+     "p": 0.12
+    },
+    {
+     "main": "Center of the solar system",
+     "p": 0.1
+    },
+    {
+     "main": "About 93 million miles away",
+     "p": 0.088
+    },
+    {
+     "main": "Yellow dwarf",
+     "p": 0.076
+    },
+    {
+     "main": "Light takes 8 minutes to reach Earth",
+     "p": 0.039
+    },
+    {
+     "main": "Sunspots",
+     "p": 0.034
+    },
+    {
+     "main": "Solar flares",
+     "p": 0.031
+    },
+    {
+     "main": "About 4.6 billion years old",
+     "p": 0.027
+    },
+    {
+     "main": "G-type star",
+     "p": 0.024
+    },
+    {
+     "main": "Core about 15 million degrees",
+     "p": 0.0019
+    },
+    {
+     "main": "Corona hotter than surface",
+     "p": 0.0017
+    },
+    {
+     "main": "Solar wind",
+     "p": 0.0015
+    },
+    {
+     "main": "11-year solar cycle",
+     "p": 0.0013
+    },
+    {
+     "main": "Will become a red giant",
+     "p": 0.0011
+    },
+    {
+     "main": "Contains 99.8 percent of solar system mass",
+     "p": 0.00096
+    },
+    {
+     "main": "Parker Solar Probe",
+     "p": 0.00084
+    },
+    {
+     "main": "Photosphere",
+     "p": 0.00073
+    },
+    {
+     "main": "Coronal mass ejection",
+     "p": 0.00063
+    },
+    {
+     "main": "Proton-proton chain",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "A planet",
+    "Made of fire",
+    "Orbits Earth"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-black-holes",
+   "prompt": "Name a fact about black holes.",
+   "topic": "Stars",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Light can't escape",
+     "p": 0.18
+    },
+    {
+     "main": "Event horizon",
+     "p": 0.15
+    },
+    {
+     "main": "Formed from collapsed stars",
+     "p": 0.13
+    },
+    {
+     "main": "Singularity",
+     "p": 0.11
+    },
+    {
+     "main": "Strong gravity",
+     "p": 0.096
+    },
+    {
+     "main": "Supermassive black hole",
+     "p": 0.042
+    },
+    {
+     "main": "Sagittarius A star",
+     "p": 0.038
+    },
+    {
+     "main": "First image in 2019",
+     "p": 0.034
+    },
+    {
+     "main": "Stellar black hole",
+     "p": 0.03
+    },
+    {
+     "main": "Accretion disk",
+     "p": 0.027
+    },
+    {
+     "main": "Hawking radiation",
+     "p": 0.0021
+    },
+    {
+     "main": "Schwarzschild radius",
+     "p": 0.0018
+    },
+    {
+     "main": "Spaghettification",
+     "p": 0.0016
+    },
+    {
+     "main": "M87 black hole",
+     "p": 0.0014
+    },
+    {
+     "main": "Event Horizon Telescope",
+     "p": 0.0012
+    },
+    {
+     "main": "Cygnus X-1",
+     "p": 0.0011
+    },
+    {
+     "main": "Gravitational waves from mergers",
+     "p": 0.00092
+    },
+    {
+     "main": "Photon sphere",
+     "p": 0.0008
+    },
+    {
+     "main": "Kerr black hole",
+     "p": 0.00069
+    },
+    {
+     "main": "Quasars are powered by them",
+     "p": 0.0006
+    },
+    {
+     "main": "Intermediate-mass black hole",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "A hole in space you fall through to another universe",
+    "Made of dark energy",
+    "Emit visible light"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-a-supernova",
+   "prompt": "Name a fact about a supernova.",
+   "topic": "Stars",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Exploding star",
+     "p": 0.18
+    },
+    {
+     "main": "Very bright",
+     "p": 0.15
+    },
+    {
+     "main": "Forms neutron stars or black holes",
+     "p": 0.13
+    },
+    {
+     "main": "Spreads heavy elements",
+     "p": 0.11
+    },
+    {
+     "main": "Massive star death",
+     "p": 0.097
+    },
+    {
+     "main": "Type Ia supernova",
+     "p": 0.042
+    },
+    {
+     "main": "Type II supernova",
+     "p": 0.038
+    },
+    {
+     "main": "Crab Nebula is a remnant",
+     "p": 0.034
+    },
+    {
+     "main": "SN 1987A",
+     "p": 0.03
+    },
+    {
+     "main": "Can outshine a galaxy",
+     "p": 0.027
+    },
+    {
+     "main": "Kepler's supernova",
+     "p": 0.0021
+    },
+    {
+     "main": "Tycho's supernova",
+     "p": 0.0018
+    },
+    {
+     "main": "Core collapse",
+     "p": 0.0016
+    },
+    {
+     "main": "White dwarf exceeds Chandrasekhar limit",
+     "p": 0.0014
+    },
+    {
+     "main": "Standard candles",
+     "p": 0.0012
+    },
+    {
+     "main": "Betelgeuse may go supernova",
+     "p": 0.0011
+    },
+    {
+     "main": "Cassiopeia A",
+     "p": 0.00092
+    },
+    {
+     "main": "Nucleosynthesis of gold",
+     "p": 0.0008
+    },
+    {
+     "main": "Neutrino burst",
+     "p": 0.0007
+    },
+    {
+     "main": "Hypernova",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Planet exploding",
+    "Happens to the Sun",
+    "Small star dimming"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-the-milky-way",
+   "prompt": "Name a fact about the Milky Way.",
+   "topic": "Galaxies",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Our galaxy",
+     "p": 0.16
+    },
+    {
+     "main": "Spiral galaxy",
+     "p": 0.14
+    },
+    {
+     "main": "Barred spiral",
+     "p": 0.12
+    },
+    {
+     "main": "Supermassive black hole at center",
+     "p": 0.1
+    },
+    {
+     "main": "Hundreds of billions of stars",
+     "p": 0.088
+    },
+    {
+     "main": "Visible as a band in the sky",
+     "p": 0.076
+    },
+    {
+     "main": "About 100,000 light-years across",
+     "p": 0.039
+    },
+    {
+     "main": "Orion Arm",
+     "p": 0.034
+    },
+    {
+     "main": "Galactic center in Sagittarius",
+     "p": 0.031
+    },
+    {
+     "main": "Will collide with Andromeda",
+     "p": 0.027
+    },
+    {
+     "main": "Galactic halo",
+     "p": 0.024
+    },
+    {
+     "main": "Sagittarius A star",
+     "p": 0.0019
+    },
+    {
+     "main": "Local Group",
+     "p": 0.0017
+    },
+    {
+     "main": "Galactic disk",
+     "p": 0.0015
+    },
+    {
+     "main": "Galactic bulge",
+     "p": 0.0013
+    },
+    {
+     "main": "Magellanic Clouds orbit it",
+     "p": 0.0011
+    },
+    {
+     "main": "Dark matter halo",
+     "p": 0.00096
+    },
+    {
+     "main": "Sun takes 230 million years to orbit",
+     "p": 0.00084
+    },
+    {
+     "main": "Fermi bubbles",
+     "p": 0.00073
+    },
+    {
+     "main": "Spiral arms",
+     "p": 0.00063
+    },
+    {
+     "main": "Gaia mission mapped it",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Elliptical galaxy",
+    "The only galaxy",
+    "Contains 100 stars"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-the-big-bang-or-the",
+   "prompt": "Name a fact about the Big Bang or the universe's history.",
+   "topic": "Galaxies",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "About 13.8 billion years ago",
+     "p": 0.18
+    },
+    {
+     "main": "Universe is expanding",
+     "p": 0.15
+    },
+    {
+     "main": "Cosmic microwave background",
+     "p": 0.13
+    },
+    {
+     "main": "Edwin Hubble",
+     "p": 0.11
+    },
+    {
+     "main": "Hubble's law",
+     "p": 0.096
+    },
+    {
+     "main": "Redshift",
+     "p": 0.042
+    },
+    {
+     "main": "Inflation",
+     "p": 0.038
+    },
+    {
+     "main": "First atoms formed later",
+     "p": 0.034
+    },
+    {
+     "main": "Dark energy",
+     "p": 0.03
+    },
+    {
+     "main": "Dark matter",
+     "p": 0.027
+    },
+    {
+     "main": "Georges Lemaître",
+     "p": 0.0021
+    },
+    {
+     "main": "Recombination",
+     "p": 0.0018
+    },
+    {
+     "main": "Nucleosynthesis of helium",
+     "p": 0.0016
+    },
+    {
+     "main": "Planck satellite",
+     "p": 0.0014
+    },
+    {
+     "main": "Penzias and Wilson",
+     "p": 0.0012
+    },
+    {
+     "main": "Hubble constant",
+     "p": 0.0011
+    },
+    {
+     "main": "Cosmic dark ages",
+     "p": 0.00092
+    },
+    {
+     "main": "Reionization",
+     "p": 0.0008
+    },
+    {
+     "main": "Steady state theory rejected",
+     "p": 0.00069
+    },
+    {
+     "main": "Big Crunch",
+     "p": 0.0006
+    },
+    {
+     "main": "Heat death",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Explosion in empty space",
+    "6,000 years ago",
+    "Universe shrinking"
+   ]
+  },
+  {
+   "id": "earth-space-science:deep-sky-object-nebula-cluster-or-galaxy",
+   "prompt": "Name a deep-sky object (nebula, cluster, or galaxy).",
+   "topic": "Galaxies",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Orion Nebula",
+     "p": 0.16
+    },
+    {
+     "main": "Andromeda Galaxy",
+     "p": 0.13
+    },
+    {
+     "main": "Pleiades",
+     "p": 0.12
+    },
+    {
+     "main": "Crab Nebula",
+     "p": 0.1
+    },
+    {
+     "main": "Horsehead Nebula",
+     "p": 0.086
+    },
+    {
+     "main": "Whirlpool Galaxy",
+     "p": 0.074
+    },
+    {
+     "main": "Ring Nebula",
+     "p": 0.038
+    },
+    {
+     "main": "Eagle Nebula",
+     "p": 0.033
+    },
+    {
+     "main": "Pillars of Creation",
+     "p": 0.03
+    },
+    {
+     "main": "Triangulum Galaxy",
+     "p": 0.027
+    },
+    {
+     "main": "Sombrero Galaxy",
+     "p": 0.024
+    },
+    {
+     "main": "Hyades",
+     "p": 0.021
+    },
+    {
+     "main": "Lagoon Nebula",
+     "p": 0.0019
+    },
+    {
+     "main": "Helix Nebula",
+     "p": 0.0016
+    },
+    {
+     "main": "Cat's Eye Nebula",
+     "p": 0.0014
+    },
+    {
+     "main": "Omega Centauri",
+     "p": 0.0012
+    },
+    {
+     "main": "Hercules Cluster",
+     "p": 0.0011
+    },
+    {
+     "main": "Beehive Cluster",
+     "p": 0.00094
+    },
+    {
+     "main": "Large Magellanic Cloud",
+     "p": 0.00082
+    },
+    {
+     "main": "Small Magellanic Cloud",
+     "p": 0.00071
+    },
+    {
+     "main": "Carina Nebula",
+     "p": 0.00062
+    },
+    {
+     "main": "Trifid Nebula",
+     "p": 0.00054
+    },
+    {
+     "main": "Dumbbell Nebula",
+     "p": 0.00047
+    },
+    {
+     "main": "Messier 87",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mars",
+    "Halley's Comet",
+    "Polaris"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-eclipses",
+   "prompt": "Name a fact about eclipses.",
+   "topic": "Astronomy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Solar eclipse",
+     "p": 0.16
+    },
+    {
+     "main": "Lunar eclipse",
+     "p": 0.13
+    },
+    {
+     "main": "Moon blocks the Sun",
+     "p": 0.12
+    },
+    {
+     "main": "Earth's shadow on the Moon",
+     "p": 0.1
+    },
+    {
+     "main": "Totality",
+     "p": 0.086
+    },
+    {
+     "main": "Don't look at the Sun",
+     "p": 0.074
+    },
+    {
+     "main": "Umbra",
+     "p": 0.038
+    },
+    {
+     "main": "Penumbra",
+     "p": 0.033
+    },
+    {
+     "main": "Annular eclipse",
+     "p": 0.03
+    },
+    {
+     "main": "Blood moon",
+     "p": 0.027
+    },
+    {
+     "main": "Partial eclipse",
+     "p": 0.024
+    },
+    {
+     "main": "Path of totality",
+     "p": 0.021
+    },
+    {
+     "main": "Diamond ring effect",
+     "p": 0.0019
+    },
+    {
+     "main": "Baily's beads",
+     "p": 0.0016
+    },
+    {
+     "main": "Saros cycle",
+     "p": 0.0014
+    },
+    {
+     "main": "Hybrid eclipse",
+     "p": 0.0012
+    },
+    {
+     "main": "Corona visible during totality",
+     "p": 0.0011
+    },
+    {
+     "main": "Eclipse glasses",
+     "p": 0.00094
+    },
+    {
+     "main": "2024 Great American Eclipse",
+     "p": 0.00082
+    },
+    {
+     "main": "2017 eclipse",
+     "p": 0.00071
+    },
+    {
+     "main": "Eclipse seasons",
+     "p": 0.00062
+    },
+    {
+     "main": "Penumbral lunar eclipse",
+     "p": 0.00054
+    },
+    {
+     "main": "Selenelion",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Happens every night",
+    "Caused by clouds",
+    "Sun moves behind Earth"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-comets",
+   "prompt": "Name a fact about comets.",
+   "topic": "Astronomy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Icy bodies",
+     "p": 0.16
+    },
+    {
+     "main": "Tail points away from the Sun",
+     "p": 0.13
+    },
+    {
+     "main": "Halley's Comet",
+     "p": 0.12
+    },
+    {
+     "main": "Nucleus",
+     "p": 0.1
+    },
+    {
+     "main": "Coma",
+     "p": 0.086
+    },
+    {
+     "main": "Dirty snowballs",
+     "p": 0.074
+    },
+    {
+     "main": "Oort Cloud",
+     "p": 0.038
+    },
+    {
+     "main": "Kuiper Belt",
+     "p": 0.033
+    },
+    {
+     "main": "Long-period comet",
+     "p": 0.03
+    },
+    {
+     "main": "Short-period comet",
+     "p": 0.027
+    },
+    {
+     "main": "Ion tail",
+     "p": 0.024
+    },
+    {
+     "main": "Dust tail",
+     "p": 0.021
+    },
+    {
+     "main": "Comet Hale-Bopp",
+     "p": 0.0019
+    },
+    {
+     "main": "Comet Shoemaker-Levy 9",
+     "p": 0.0016
+    },
+    {
+     "main": "Rosetta mission",
+     "p": 0.0014
+    },
+    {
+     "main": "Comet 67P",
+     "p": 0.0012
+    },
+    {
+     "main": "Comet NEOWISE",
+     "p": 0.0011
+    },
+    {
+     "main": "Meteor showers come from comet debris",
+     "p": 0.00094
+    },
+    {
+     "main": "Perihelion",
+     "p": 0.00082
+    },
+    {
+     "main": "Sungrazer",
+     "p": 0.00071
+    },
+    {
+     "main": "Stardust mission",
+     "p": 0.00062
+    },
+    {
+     "main": "Deep Impact mission",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Made of iron only",
+    "Tail points behind always",
+    "Orbit Earth"
+   ]
+  },
+  {
+   "id": "earth-space-science:meteor-shower-or-fact-about-meteors",
+   "prompt": "Name a meteor shower or fact about meteors.",
+   "topic": "Astronomy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Perseids",
+     "p": 0.16
+    },
+    {
+     "main": "Leonids",
+     "p": 0.13
+    },
+    {
+     "main": "Geminids",
+     "p": 0.12
+    },
+    {
+     "main": "Shooting star",
+     "p": 0.1
+    },
+    {
+     "main": "Meteorite",
+     "p": 0.086
+    },
+    {
+     "main": "Meteoroid",
+     "p": 0.074
+    },
+    {
+     "main": "Orionids",
+     "p": 0.038
+    },
+    {
+     "main": "Quadrantids",
+     "p": 0.033
+    },
+    {
+     "main": "Lyrids",
+     "p": 0.03
+    },
+    {
+     "main": "Eta Aquariids",
+     "p": 0.027
+    },
+    {
+     "main": "Radiant",
+     "p": 0.024
+    },
+    {
+     "main": "Fireball",
+     "p": 0.021
+    },
+    {
+     "main": "Draconids",
+     "p": 0.0019
+    },
+    {
+     "main": "Taurids",
+     "p": 0.0016
+    },
+    {
+     "main": "Bolide",
+     "p": 0.0014
+    },
+    {
+     "main": "Chelyabinsk meteor",
+     "p": 0.0012
+    },
+    {
+     "main": "Tunguska event",
+     "p": 0.0011
+    },
+    {
+     "main": "Hoba meteorite",
+     "p": 0.00094
+    },
+    {
+     "main": "Willamette meteorite",
+     "p": 0.00082
+    },
+    {
+     "main": "Allende meteorite",
+     "p": 0.00071
+    },
+    {
+     "main": "ALH84001",
+     "p": 0.00062
+    },
+    {
+     "main": "Chondrite",
+     "p": 0.00054
+    },
+    {
+     "main": "Iron meteorite",
+     "p": 0.00047
+    },
+    {
+     "main": "Zenithal hourly rate",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Comet tail itself",
+    "Satellite only",
+    "Northern lights"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-the-seasons",
+   "prompt": "Name a fact about the seasons.",
+   "topic": "Astronomy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Caused by Earth's tilt",
+     "p": 0.16
+    },
+    {
+     "main": "Summer solstice",
+     "p": 0.14
+    },
+    {
+     "main": "Winter solstice",
+     "p": 0.12
+    },
+    {
+     "main": "Spring equinox",
+     "p": 0.1
+    },
+    {
+     "main": "Fall equinox",
+     "p": 0.088
+    },
+    {
+     "main": "23.5 degree tilt",
+     "p": 0.076
+    },
+    {
+     "main": "Opposite in the Southern Hemisphere",
+     "p": 0.039
+    },
+    {
+     "main": "Not caused by distance from the Sun",
+     "p": 0.034
+    },
+    {
+     "main": "Longer days in summer",
+     "p": 0.031
+    },
+    {
+     "main": "Direct sunlight",
+     "p": 0.027
+    },
+    {
+     "main": "Angle of sunlight",
+     "p": 0.024
+    },
+    {
+     "main": "Earth closest to Sun in January",
+     "p": 0.0019
+    },
+    {
+     "main": "Perihelion",
+     "p": 0.0017
+    },
+    {
+     "main": "Aphelion",
+     "p": 0.0015
+    },
+    {
+     "main": "Arctic Circle midnight sun",
+     "p": 0.0013
+    },
+    {
+     "main": "Tropic of Cancer",
+     "p": 0.0011
+    },
+    {
+     "main": "Tropic of Capricorn",
+     "p": 0.00096
+    },
+    {
+     "main": "Polar night",
+     "p": 0.00084
+    },
+    {
+     "main": "Equinox has equal day and night",
+     "p": 0.00073
+    },
+    {
+     "main": "Axial precession",
+     "p": 0.00063
+    },
+    {
+     "main": "Meteorological seasons",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Caused by Earth's distance",
+    "Same everywhere",
+    "Caused by the Moon"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-the-phases-of-the-moon",
+   "prompt": "Name a fact about the phases of the Moon.",
+   "topic": "Astronomy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "New moon",
+     "p": 0.16
+    },
+    {
+     "main": "Full moon",
+     "p": 0.14
+    },
+    {
+     "main": "First quarter",
+     "p": 0.12
+    },
+    {
+     "main": "Last quarter",
+     "p": 0.1
+    },
+    {
+     "main": "Waxing",
+     "p": 0.088
+    },
+    {
+     "main": "Waning",
+     "p": 0.076
+    },
+    {
+     "main": "Crescent",
+     "p": 0.039
+    },
+    {
+     "main": "Gibbous",
+     "p": 0.034
+    },
+    {
+     "main": "Waxing crescent",
+     "p": 0.031
+    },
+    {
+     "main": "Waning gibbous",
+     "p": 0.027
+    },
+    {
+     "main": "About 29.5 days cycle",
+     "p": 0.024
+    },
+    {
+     "main": "Synodic month",
+     "p": 0.0019
+    },
+    {
+     "main": "Sidereal month",
+     "p": 0.0017
+    },
+    {
+     "main": "Earthshine",
+     "p": 0.0015
+    },
+    {
+     "main": "Blue moon",
+     "p": 0.0013
+    },
+    {
+     "main": "Harvest moon",
+     "p": 0.0011
+    },
+    {
+     "main": "Supermoon",
+     "p": 0.00096
+    },
+    {
+     "main": "Terminator line",
+     "p": 0.00084
+    },
+    {
+     "main": "Phases caused by viewing angle",
+     "p": 0.00073
+    },
+    {
+     "main": "Not caused by Earth's shadow",
+     "p": 0.00063
+    },
+    {
+     "main": "Black moon",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Caused by Earth's shadow",
+    "Moon changes shape",
+    "Lunar eclipse every month"
+   ]
+  },
+  {
+   "id": "earth-space-science:space-agency-or-spacefaring-organization",
+   "prompt": "Name a space agency or spacefaring organization.",
+   "topic": "Space Exploration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "NASA",
+     "p": 0.16
+    },
+    {
+     "main": "SpaceX",
+     "p": 0.14
+    },
+    {
+     "main": "European Space Agency",
+     "aliases": [
+      "ESA"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Roscosmos",
+     "p": 0.1
+    },
+    {
+     "main": "JAXA",
+     "p": 0.088
+    },
+    {
+     "main": "ISRO",
+     "p": 0.076
+    },
+    {
+     "main": "China National Space Administration",
+     "p": 0.039
+    },
+    {
+     "main": "Blue Origin",
+     "p": 0.034
+    },
+    {
+     "main": "Canadian Space Agency",
+     "p": 0.031
+    },
+    {
+     "main": "Soviet space program",
+     "p": 0.027
+    },
+    {
+     "main": "Rocket Lab",
+     "p": 0.024
+    },
+    {
+     "main": "UK Space Agency",
+     "p": 0.0019
+    },
+    {
+     "main": "Virgin Galactic",
+     "p": 0.0017
+    },
+    {
+     "main": "Arianespace",
+     "p": 0.0015
+    },
+    {
+     "main": "Israel Space Agency",
+     "p": 0.0013
+    },
+    {
+     "main": "Korea Aerospace Research Institute",
+     "p": 0.0011
+    },
+    {
+     "main": "United Launch Alliance",
+     "p": 0.00096
+    },
+    {
+     "main": "Northrop Grumman",
+     "p": 0.00084
+    },
+    {
+     "main": "Boeing",
+     "p": 0.00073
+    },
+    {
+     "main": "Axiom Space",
+     "p": 0.00063
+    },
+    {
+     "main": "UAE Space Agency",
+     "p": 0.00055
+    },
+    {
+     "main": "Australian Space Agency",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "NOAA",
+    "FAA only",
+    "USGS"
+   ]
+  },
+  {
+   "id": "earth-space-science:space-telescope-or-observatory-satellite",
+   "prompt": "Name a space telescope or observatory satellite.",
+   "topic": "Space Exploration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hubble",
+     "p": 0.16
+    },
+    {
+     "main": "James Webb",
+     "p": 0.13
+    },
+    {
+     "main": "Kepler",
+     "p": 0.12
+    },
+    {
+     "main": "Chandra",
+     "p": 0.1
+    },
+    {
+     "main": "Spitzer",
+     "p": 0.086
+    },
+    {
+     "main": "TESS",
+     "p": 0.074
+    },
+    {
+     "main": "Gaia",
+     "p": 0.038
+    },
+    {
+     "main": "Planck",
+     "p": 0.033
+    },
+    {
+     "main": "Herschel",
+     "p": 0.03
+    },
+    {
+     "main": "Fermi",
+     "p": 0.027
+    },
+    {
+     "main": "Compton",
+     "p": 0.024
+    },
+    {
+     "main": "WISE",
+     "p": 0.021
+    },
+    {
+     "main": "Swift",
+     "p": 0.0019
+    },
+    {
+     "main": "NuSTAR",
+     "p": 0.0016
+    },
+    {
+     "main": "COBE",
+     "p": 0.0014
+    },
+    {
+     "main": "WMAP",
+     "p": 0.0012
+    },
+    {
+     "main": "Euclid",
+     "p": 0.0011
+    },
+    {
+     "main": "Roman Space Telescope",
+     "p": 0.00094
+    },
+    {
+     "main": "XMM-Newton",
+     "p": 0.00082
+    },
+    {
+     "main": "IRAS",
+     "p": 0.00071
+    },
+    {
+     "main": "Hipparcos",
+     "p": 0.00062
+    },
+    {
+     "main": "GALEX",
+     "p": 0.00054
+    },
+    {
+     "main": "SOHO",
+     "p": 0.00047
+    },
+    {
+     "main": "CHEOPS",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Arecibo",
+    "Keck",
+    "Mauna Kea"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-the-international-space-station",
+   "prompt": "Name a fact about the International Space Station.",
+   "topic": "Space Exploration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Orbits Earth",
+     "p": 0.18
+    },
+    {
+     "main": "Astronauts live there",
+     "p": 0.15
+    },
+    {
+     "main": "Built by many countries",
+     "p": 0.13
+    },
+    {
+     "main": "About 250 miles up",
+     "p": 0.11
+    },
+    {
+     "main": "Orbits every 90 minutes",
+     "p": 0.096
+    },
+    {
+     "main": "Low Earth orbit",
+     "p": 0.042
+    },
+    {
+     "main": "Visible from the ground",
+     "p": 0.038
+    },
+    {
+     "main": "Science lab",
+     "p": 0.034
+    },
+    {
+     "main": "Launched starting 1998",
+     "p": 0.03
+    },
+    {
+     "main": "Russia and the US partners",
+     "p": 0.027
+    },
+    {
+     "main": "Cupola",
+     "p": 0.0021
+    },
+    {
+     "main": "Canadarm2",
+     "p": 0.0018
+    },
+    {
+     "main": "Zvezda module",
+     "p": 0.0016
+    },
+    {
+     "main": "Destiny module",
+     "p": 0.0014
+    },
+    {
+     "main": "Kibo module",
+     "p": 0.0012
+    },
+    {
+     "main": "Columbus module",
+     "p": 0.0011
+    },
+    {
+     "main": "Microgravity research",
+     "p": 0.00092
+    },
+    {
+     "main": "About 16 sunrises a day",
+     "p": 0.0008
+    },
+    {
+     "main": "Planned deorbit around 2030",
+     "p": 0.00069
+    },
+    {
+     "main": "Dragon capsule docks",
+     "p": 0.0006
+    },
+    {
+     "main": "Soyuz capsules",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "On the Moon",
+    "Geostationary orbit",
+    "Built in 1960"
+   ]
+  },
+  {
+   "id": "earth-space-science:astronomer-or-astrophysicist",
+   "prompt": "Name an astronomer or astrophysicist.",
+   "topic": "Scientists",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Galileo",
+     "p": 0.16
+    },
+    {
+     "main": "Copernicus",
+     "p": 0.13
+    },
+    {
+     "main": "Kepler",
+     "p": 0.12
+    },
+    {
+     "main": "Edwin Hubble",
+     "p": 0.1
+    },
+    {
+     "main": "Carl Sagan",
+     "p": 0.086
+    },
+    {
+     "main": "Neil deGrasse Tyson",
+     "p": 0.074
+    },
+    {
+     "main": "Tycho Brahe",
+     "p": 0.038
+    },
+    {
+     "main": "Stephen Hawking",
+     "p": 0.033
+    },
+    {
+     "main": "Vera Rubin",
+     "p": 0.03
+    },
+    {
+     "main": "Henrietta Leavitt",
+     "p": 0.027
+    },
+    {
+     "main": "Annie Jump Cannon",
+     "p": 0.024
+    },
+    {
+     "main": "William Herschel",
+     "p": 0.021
+    },
+    {
+     "main": "Caroline Herschel",
+     "p": 0.0019
+    },
+    {
+     "main": "Cecilia Payne-Gaposchkin",
+     "p": 0.0016
+    },
+    {
+     "main": "Subrahmanyan Chandrasekhar",
+     "p": 0.0014
+    },
+    {
+     "main": "Jocelyn Bell Burnell",
+     "p": 0.0012
+    },
+    {
+     "main": "Ptolemy",
+     "p": 0.0011
+    },
+    {
+     "main": "Edmond Halley",
+     "p": 0.00094
+    },
+    {
+     "main": "Christiaan Huygens",
+     "p": 0.00082
+    },
+    {
+     "main": "Clyde Tombaugh",
+     "p": 0.00071
+    },
+    {
+     "main": "Maria Mitchell",
+     "p": 0.00062
+    },
+    {
+     "main": "Fred Hoyle",
+     "p": 0.00054
+    },
+    {
+     "main": "Jan Oort",
+     "p": 0.00047
+    },
+    {
+     "main": "Gerard Kuiper",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Charles Darwin",
+    "Marie Curie",
+    "Isaac Asimov"
+   ]
+  },
+  {
+   "id": "earth-space-science:unit-of-distance-used-in-astronomy",
+   "prompt": "Name a unit of distance used in astronomy.",
+   "topic": "Measurement",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Light-year",
+     "p": 0.18
+    },
+    {
+     "main": "Astronomical unit",
+     "aliases": [
+      "AU"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Parsec",
+     "p": 0.13
+    },
+    {
+     "main": "Kilometer",
+     "p": 0.11
+    },
+    {
+     "main": "Mile",
+     "p": 0.097
+    },
+    {
+     "main": "Kiloparsec",
+     "p": 0.042
+    },
+    {
+     "main": "Megaparsec",
+     "p": 0.038
+    },
+    {
+     "main": "Light-minute",
+     "p": 0.034
+    },
+    {
+     "main": "Light-second",
+     "p": 0.03
+    },
+    {
+     "main": "Earth radius",
+     "p": 0.027
+    },
+    {
+     "main": "Solar radius",
+     "p": 0.0021
+    },
+    {
+     "main": "Gigaparsec",
+     "p": 0.0018
+    },
+    {
+     "main": "Redshift as distance",
+     "p": 0.0016
+    },
+    {
+     "main": "Lunar distance",
+     "p": 0.0014
+    },
+    {
+     "main": "Cosmic distance ladder",
+     "p": 0.0012
+    },
+    {
+     "main": "Parallax arcsecond",
+     "p": 0.0011
+    },
+    {
+     "main": "Jupiter radius",
+     "p": 0.00092
+    },
+    {
+     "main": "Spat",
+     "p": 0.0008
+    },
+    {
+     "main": "Siriometer",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Gram",
+    "Hertz",
+    "Kelvin"
+   ]
+  },
+  {
+   "id": "earth-space-science:scale-used-to-measure-a-natural-hazard",
+   "prompt": "Name a scale used to measure a natural hazard or weather.",
+   "topic": "Measurement",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Richter scale",
+     "p": 0.16
+    },
+    {
+     "main": "Saffir-Simpson scale",
+     "p": 0.14
+    },
+    {
+     "main": "Enhanced Fujita scale",
+     "p": 0.12
+    },
+    {
+     "main": "Moment magnitude scale",
+     "p": 0.1
+    },
+    {
+     "main": "Mercalli scale",
+     "p": 0.088
+    },
+    {
+     "main": "Beaufort scale",
+     "p": 0.076
+    },
+    {
+     "main": "UV index",
+     "p": 0.039
+    },
+    {
+     "main": "Heat index",
+     "p": 0.034
+    },
+    {
+     "main": "Wind chill",
+     "p": 0.031
+    },
+    {
+     "main": "Volcanic Explosivity Index",
+     "p": 0.027
+    },
+    {
+     "main": "Air Quality Index",
+     "p": 0.024
+    },
+    {
+     "main": "Torino scale",
+     "p": 0.0019
+    },
+    {
+     "main": "Palmer Drought Index",
+     "p": 0.0017
+    },
+    {
+     "main": "Fire Weather Index",
+     "p": 0.0015
+    },
+    {
+     "main": "Avalanche danger scale",
+     "p": 0.0013
+    },
+    {
+     "main": "Kp index",
+     "p": 0.0011
+    },
+    {
+     "main": "Sperry-Piltz ice scale",
+     "p": 0.00096
+    },
+    {
+     "main": "Rohn emergency scale",
+     "p": 0.00084
+    },
+    {
+     "main": "Douglas sea scale",
+     "p": 0.00073
+    },
+    {
+     "main": "Shindo scale",
+     "p": 0.00063
+    },
+    {
+     "main": "Regional Snowfall Index",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Mohs scale",
+    "pH scale",
+    "Kelvin scale"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-asteroids-or-the-asteroid-belt",
+   "prompt": "Name a fact about asteroids or the asteroid belt.",
+   "topic": "Solar System",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Between Mars and Jupiter",
+     "p": 0.18
+    },
+    {
+     "main": "Rocky objects",
+     "p": 0.15
+    },
+    {
+     "main": "Ceres is the largest",
+     "p": 0.13
+    },
+    {
+     "main": "Leftovers from solar system formation",
+     "p": 0.11
+    },
+    {
+     "main": "Near-Earth asteroids",
+     "p": 0.096
+    },
+    {
+     "main": "Vesta",
+     "p": 0.042
+    },
+    {
+     "main": "Kuiper Belt is farther out",
+     "p": 0.038
+    },
+    {
+     "main": "DART mission hit one",
+     "p": 0.034
+    },
+    {
+     "main": "Trojan asteroids",
+     "p": 0.03
+    },
+    {
+     "main": "Mostly empty space",
+     "p": 0.027
+    },
+    {
+     "main": "Psyche metal asteroid",
+     "p": 0.0021
+    },
+    {
+     "main": "Bennu",
+     "p": 0.0018
+    },
+    {
+     "main": "Ryugu",
+     "p": 0.0016
+    },
+    {
+     "main": "Eros landing",
+     "p": 0.0014
+    },
+    {
+     "main": "Apophis close approach",
+     "p": 0.0012
+    },
+    {
+     "main": "Kirkwood gaps",
+     "p": 0.0011
+    },
+    {
+     "main": "C-type asteroids",
+     "p": 0.00092
+    },
+    {
+     "main": "S-type asteroids",
+     "p": 0.0008
+    },
+    {
+     "main": "M-type asteroids",
+     "p": 0.00069
+    },
+    {
+     "main": "Planetary defense",
+     "p": 0.0006
+    },
+    {
+     "main": "Chicxulub impactor",
+     "p": 0.00053
+    },
+    {
+     "main": "Asteroid mining",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Made of ice only",
+    "Between Earth and Venus",
+    "Orbit the Moon"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-auroras",
+   "prompt": "Name a fact about auroras.",
+   "topic": "Atmosphere",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Northern lights",
+     "p": 0.18
+    },
+    {
+     "main": "Southern lights",
+     "p": 0.15
+    },
+    {
+     "main": "Caused by solar wind",
+     "p": 0.13
+    },
+    {
+     "main": "Near the poles",
+     "p": 0.11
+    },
+    {
+     "main": "Green color from oxygen",
+     "p": 0.096
+    },
+    {
+     "main": "Aurora borealis",
+     "p": 0.042
+    },
+    {
+     "main": "Aurora australis",
+     "p": 0.038
+    },
+    {
+     "main": "Earth's magnetic field guides particles",
+     "p": 0.034
+    },
+    {
+     "main": "Red from high oxygen",
+     "p": 0.03
+    },
+    {
+     "main": "Solar storms make them stronger",
+     "p": 0.027
+    },
+    {
+     "main": "Purple from nitrogen",
+     "p": 0.0021
+    },
+    {
+     "main": "Kp index",
+     "p": 0.0018
+    },
+    {
+     "main": "Auroral oval",
+     "p": 0.0016
+    },
+    {
+     "main": "Substorms",
+     "p": 0.0014
+    },
+    {
+     "main": "Seen on Jupiter and Saturn",
+     "p": 0.0012
+    },
+    {
+     "main": "STEVE",
+     "p": 0.0011
+    },
+    {
+     "main": "Carrington Event",
+     "p": 0.00092
+    },
+    {
+     "main": "Geomagnetic storm of May 2024",
+     "p": 0.0008
+    },
+    {
+     "main": "Ionosphere",
+     "p": 0.00069
+    },
+    {
+     "main": "Magnetosphere",
+     "p": 0.0006
+    },
+    {
+     "main": "Coronal mass ejections",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Caused by the Moon",
+    "Reflection of ice",
+    "Only in summer"
+   ]
+  },
+  {
+   "id": "earth-space-science:stargazing-tip-or-a-problem-for-viewing",
+   "prompt": "Name a stargazing tip or a problem for viewing the night sky.",
+   "topic": "Astronomy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Light pollution",
+     "p": 0.16
+    },
+    {
+     "main": "Clouds",
+     "p": 0.14
+    },
+    {
+     "main": "Use a telescope",
+     "p": 0.12
+    },
+    {
+     "main": "Use binoculars",
+     "p": 0.1
+    },
+    {
+     "main": "Go somewhere dark",
+     "p": 0.088
+    },
+    {
+     "main": "Let eyes adjust",
+     "p": 0.076
+    },
+    {
+     "main": "Red flashlight",
+     "p": 0.039
+    },
+    {
+     "main": "Star chart",
+     "p": 0.034
+    },
+    {
+     "main": "Full moon washes out stars",
+     "p": 0.031
+    },
+    {
+     "main": "Dark sky park",
+     "p": 0.027
+    },
+    {
+     "main": "Stargazing app",
+     "p": 0.024
+    },
+    {
+     "main": "Bortle scale",
+     "p": 0.0019
+    },
+    {
+     "main": "Averted vision",
+     "p": 0.0017
+    },
+    {
+     "main": "Atmospheric seeing",
+     "p": 0.0015
+    },
+    {
+     "main": "Twinkling from turbulence",
+     "p": 0.0013
+    },
+    {
+     "main": "Planisphere",
+     "p": 0.0011
+    },
+    {
+     "main": "Satellite streaks",
+     "p": 0.00096
+    },
+    {
+     "main": "Dew on lenses",
+     "p": 0.00084
+    },
+    {
+     "main": "Altitude helps",
+     "p": 0.00073
+    },
+    {
+     "main": "Equatorial mount",
+     "p": 0.00063
+    },
+    {
+     "main": "Dark adaptation takes 20 minutes",
+     "p": 0.00055
+    },
+    {
+     "main": "New moon is best",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Look at the Sun",
+    "Use a flashlight on high",
+    "Stand under streetlights"
+   ]
+  },
+  {
+   "id": "earth-space-science:famous-island",
+   "prompt": "Name a famous island.",
+   "topic": "Earth's Surface",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Greenland",
+     "p": 0.16
+    },
+    {
+     "main": "Hawaii",
+     "p": 0.13
+    },
+    {
+     "main": "Iceland",
+     "p": 0.12
+    },
+    {
+     "main": "Madagascar",
+     "p": 0.1
+    },
+    {
+     "main": "Manhattan",
+     "p": 0.086
+    },
+    {
+     "main": "Puerto Rico",
+     "p": 0.074
+    },
+    {
+     "main": "Borneo",
+     "p": 0.038
+    },
+    {
+     "main": "New Guinea",
+     "p": 0.033
+    },
+    {
+     "main": "Sicily",
+     "p": 0.03
+    },
+    {
+     "main": "Crete",
+     "p": 0.027
+    },
+    {
+     "main": "Galápagos Islands",
+     "p": 0.024
+    },
+    {
+     "main": "Tasmania",
+     "p": 0.021
+    },
+    {
+     "main": "Sumatra",
+     "p": 0.0019
+    },
+    {
+     "main": "Honshu",
+     "p": 0.0016
+    },
+    {
+     "main": "Baffin Island",
+     "p": 0.0014
+    },
+    {
+     "main": "Easter Island",
+     "p": 0.0012
+    },
+    {
+     "main": "Surtsey",
+     "p": 0.0011
+    },
+    {
+     "main": "Socotra",
+     "p": 0.00094
+    },
+    {
+     "main": "Svalbard",
+     "p": 0.00082
+    },
+    {
+     "main": "Krakatoa",
+     "p": 0.00071
+    },
+    {
+     "main": "Bora Bora",
+     "p": 0.00062
+    },
+    {
+     "main": "Sri Lanka",
+     "p": 0.00054
+    },
+    {
+     "main": "Ellesmere Island",
+     "p": 0.00047
+    },
+    {
+     "main": "Sardinia",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Australia mainland",
+    "Florida",
+    "Antarctica peninsula"
+   ]
+  },
+  {
+   "id": "earth-space-science:national-park-known-for-its-geology",
+   "prompt": "Name a national park known for its geology.",
+   "topic": "Earth's Surface",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Yellowstone",
+     "p": 0.16
+    },
+    {
+     "main": "Grand Canyon",
+     "p": 0.13
+    },
+    {
+     "main": "Yosemite",
+     "p": 0.12
+    },
+    {
+     "main": "Zion",
+     "p": 0.1
+    },
+    {
+     "main": "Arches",
+     "p": 0.086
+    },
+    {
+     "main": "Bryce Canyon",
+     "p": 0.074
+    },
+    {
+     "main": "Hawaii Volcanoes",
+     "p": 0.038
+    },
+    {
+     "main": "Badlands",
+     "p": 0.033
+    },
+    {
+     "main": "Death Valley",
+     "p": 0.03
+    },
+    {
+     "main": "Glacier National Park",
+     "p": 0.027
+    },
+    {
+     "main": "Carlsbad Caverns",
+     "p": 0.024
+    },
+    {
+     "main": "Mammoth Cave",
+     "p": 0.021
+    },
+    {
+     "main": "Crater Lake",
+     "p": 0.0019
+    },
+    {
+     "main": "Petrified Forest",
+     "p": 0.0016
+    },
+    {
+     "main": "Capitol Reef",
+     "p": 0.0014
+    },
+    {
+     "main": "Canyonlands",
+     "p": 0.0012
+    },
+    {
+     "main": "Great Sand Dunes",
+     "p": 0.0011
+    },
+    {
+     "main": "Lassen Volcanic",
+     "p": 0.00094
+    },
+    {
+     "main": "Craters of the Moon",
+     "p": 0.00082
+    },
+    {
+     "main": "White Sands",
+     "p": 0.00071
+    },
+    {
+     "main": "Mount Rainier",
+     "p": 0.00062
+    },
+    {
+     "main": "Acadia",
+     "p": 0.00054
+    },
+    {
+     "main": "Denali",
+     "p": 0.00047
+    },
+    {
+     "main": "Joshua Tree",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Central Park",
+    "Disney World",
+    "Times Square"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-geysers-or-hot-springs",
+   "prompt": "Name a fact about geysers or hot springs.",
+   "topic": "Earth's Surface",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Old Faithful",
+     "p": 0.18
+    },
+    {
+     "main": "Yellowstone",
+     "p": 0.15
+    },
+    {
+     "main": "Heated by magma",
+     "p": 0.13
+    },
+    {
+     "main": "Erupt hot water",
+     "p": 0.11
+    },
+    {
+     "main": "Steam",
+     "p": 0.096
+    },
+    {
+     "main": "Grand Prismatic Spring",
+     "p": 0.042
+    },
+    {
+     "main": "Iceland",
+     "p": 0.038
+    },
+    {
+     "main": "Geothermal energy",
+     "p": 0.034
+    },
+    {
+     "main": "Fumarole",
+     "p": 0.03
+    },
+    {
+     "main": "Mud pot",
+     "p": 0.027
+    },
+    {
+     "main": "Strokkur",
+     "p": 0.0021
+    },
+    {
+     "main": "Steamboat Geyser",
+     "p": 0.0018
+    },
+    {
+     "main": "Geyser comes from Icelandic Geysir",
+     "p": 0.0016
+    },
+    {
+     "main": "Travertine terraces",
+     "p": 0.0014
+    },
+    {
+     "main": "Mammoth Hot Springs",
+     "p": 0.0012
+    },
+    {
+     "main": "Thermophile bacteria",
+     "p": 0.0011
+    },
+    {
+     "main": "Sinter",
+     "p": 0.00092
+    },
+    {
+     "main": "El Tatio",
+     "p": 0.0008
+    },
+    {
+     "main": "Pamukkale",
+     "p": 0.00069
+    },
+    {
+     "main": "Rotorua",
+     "p": 0.0006
+    },
+    {
+     "main": "Siliceous sinter cones",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Fed by rain only",
+    "Cold water",
+    "Caused by tides"
+   ]
+  },
+  {
+   "id": "earth-space-science:feature-of-karst-or-limestone-landscapes",
+   "prompt": "Name a feature of karst or limestone landscapes.",
+   "topic": "Earth's Surface",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Cave",
+     "p": 0.16
+    },
+    {
+     "main": "Sinkhole",
+     "p": 0.14
+    },
+    {
+     "main": "Stalactite",
+     "p": 0.12
+    },
+    {
+     "main": "Stalagmite",
+     "p": 0.1
+    },
+    {
+     "main": "Underground river",
+     "p": 0.088
+    },
+    {
+     "main": "Limestone",
+     "p": 0.076
+    },
+    {
+     "main": "Cavern",
+     "p": 0.039
+    },
+    {
+     "main": "Column",
+     "p": 0.034
+    },
+    {
+     "main": "Disappearing stream",
+     "p": 0.031
+    },
+    {
+     "main": "Spring",
+     "p": 0.027
+    },
+    {
+     "main": "Dissolution by acidic water",
+     "p": 0.024
+    },
+    {
+     "main": "Doline",
+     "p": 0.0019
+    },
+    {
+     "main": "Cenote",
+     "p": 0.0017
+    },
+    {
+     "main": "Tower karst",
+     "p": 0.0015
+    },
+    {
+     "main": "Flowstone",
+     "p": 0.0013
+    },
+    {
+     "main": "Cave pearl",
+     "p": 0.0011
+    },
+    {
+     "main": "Soda straw",
+     "p": 0.00096
+    },
+    {
+     "main": "Uvala",
+     "p": 0.00084
+    },
+    {
+     "main": "Polje",
+     "p": 0.00073
+    },
+    {
+     "main": "Karst window",
+     "p": 0.00063
+    },
+    {
+     "main": "Swallow hole",
+     "p": 0.00055
+    },
+    {
+     "main": "Calcite deposition",
+     "p": 0.00048
+    },
+    {
+     "main": "Carbonic acid",
+     "p": 0.00042
+    }
+   ],
+   "decoys": [
+    "Volcano",
+    "Glacier",
+    "Dune"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-humidity-or-dew-point",
+   "prompt": "Name a fact about humidity or dew point.",
+   "topic": "Weather and Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Water vapor in the air",
+     "p": 0.18
+    },
+    {
+     "main": "Relative humidity",
+     "p": 0.15
+    },
+    {
+     "main": "Dew point",
+     "p": 0.13
+    },
+    {
+     "main": "Muggy",
+     "p": 0.11
+    },
+    {
+     "main": "Hygrometer",
+     "p": 0.097
+    },
+    {
+     "main": "Saturation",
+     "p": 0.042
+    },
+    {
+     "main": "Condensation",
+     "p": 0.038
+    },
+    {
+     "main": "Fog when air cools to dew point",
+     "p": 0.034
+    },
+    {
+     "main": "Absolute humidity",
+     "p": 0.03
+    },
+    {
+     "main": "Feels hotter when humid",
+     "p": 0.027
+    },
+    {
+     "main": "Psychrometer",
+     "p": 0.0021
+    },
+    {
+     "main": "Wet-bulb temperature",
+     "p": 0.0018
+    },
+    {
+     "main": "Heat index",
+     "p": 0.0016
+    },
+    {
+     "main": "Specific humidity",
+     "p": 0.0014
+    },
+    {
+     "main": "Mixing ratio",
+     "p": 0.0012
+    },
+    {
+     "main": "Frost point",
+     "p": 0.0011
+    },
+    {
+     "main": "Sling psychrometer",
+     "p": 0.00092
+    },
+    {
+     "main": "Dew",
+     "p": 0.0008
+    },
+    {
+     "main": "Supersaturation",
+     "p": 0.0007
+    },
+    {
+     "main": "Hair hygrometer",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Air pressure",
+    "Wind speed",
+    "Ozone"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-air-pressure",
+   "prompt": "Name a fact about air pressure.",
+   "topic": "Weather and Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Weight of air above you",
+     "p": 0.18
+    },
+    {
+     "main": "Measured with a barometer",
+     "p": 0.15
+    },
+    {
+     "main": "Decreases with altitude",
+     "p": 0.13
+    },
+    {
+     "main": "High pressure means clear weather",
+     "p": 0.11
+    },
+    {
+     "main": "Low pressure means storms",
+     "p": 0.097
+    },
+    {
+     "main": "Millibars",
+     "p": 0.042
+    },
+    {
+     "main": "Inches of mercury",
+     "p": 0.038
+    },
+    {
+     "main": "Isobars",
+     "p": 0.034
+    },
+    {
+     "main": "Wind blows from high to low",
+     "p": 0.03
+    },
+    {
+     "main": "Standard pressure 1013 millibars",
+     "p": 0.027
+    },
+    {
+     "main": "Pascal",
+     "p": 0.0021
+    },
+    {
+     "main": "Hectopascal",
+     "p": 0.0018
+    },
+    {
+     "main": "Aneroid barometer",
+     "p": 0.0016
+    },
+    {
+     "main": "Torricelli",
+     "p": 0.0014
+    },
+    {
+     "main": "Pressure gradient force",
+     "p": 0.0012
+    },
+    {
+     "main": "Ears pop on airplanes",
+     "p": 0.0011
+    },
+    {
+     "main": "Altimeter",
+     "p": 0.00092
+    },
+    {
+     "main": "Cyclone is low pressure",
+     "p": 0.0008
+    },
+    {
+     "main": "Anticyclone is high pressure",
+     "p": 0.0007
+    },
+    {
+     "main": "Water boils at lower temperature up high",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Caused by ocean currents",
+    "Increases with altitude",
+    "Measured with a thermometer"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-lightning-or-thunder",
+   "prompt": "Name a fact about lightning or thunder.",
+   "topic": "Weather and Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Electric discharge",
+     "p": 0.18
+    },
+    {
+     "main": "Thunder is the sound",
+     "p": 0.15
+    },
+    {
+     "main": "See it before you hear it",
+     "p": 0.13
+    },
+    {
+     "main": "Very hot",
+     "p": 0.11
+    },
+    {
+     "main": "Strikes tall objects",
+     "p": 0.097
+    },
+    {
+     "main": "Count seconds to estimate distance",
+     "p": 0.042
+    },
+    {
+     "main": "Cloud-to-ground",
+     "p": 0.038
+    },
+    {
+     "main": "Intracloud lightning",
+     "p": 0.034
+    },
+    {
+     "main": "Lightning rod",
+     "p": 0.03
+    },
+    {
+     "main": "Heat lightning",
+     "p": 0.027
+    },
+    {
+     "main": "Stepped leader",
+     "p": 0.0021
+    },
+    {
+     "main": "Return stroke",
+     "p": 0.0018
+    },
+    {
+     "main": "Sprites",
+     "p": 0.0016
+    },
+    {
+     "main": "Blue jets",
+     "p": 0.0014
+    },
+    {
+     "main": "Ball lightning",
+     "p": 0.0012
+    },
+    {
+     "main": "Fulgurite",
+     "p": 0.0011
+    },
+    {
+     "main": "30-30 rule",
+     "p": 0.00092
+    },
+    {
+     "main": "Positive lightning",
+     "p": 0.0008
+    },
+    {
+     "main": "Bolt from the blue",
+     "p": 0.0007
+    },
+    {
+     "main": "Five times hotter than the Sun's surface",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Never strikes twice",
+    "Thunder causes lightning",
+    "Safe under a tree"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-fog-or-clouds-forming",
+   "prompt": "Name a fact about fog or clouds forming.",
+   "topic": "Weather and Climate",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Air cools to the dew point",
+     "p": 0.18
+    },
+    {
+     "main": "Condensation nuclei",
+     "p": 0.15
+    },
+    {
+     "main": "Water droplets",
+     "p": 0.13
+    },
+    {
+     "main": "Fog is a cloud at ground level",
+     "p": 0.11
+    },
+    {
+     "main": "Rising air cools",
+     "p": 0.096
+    },
+    {
+     "main": "Radiation fog",
+     "p": 0.042
+    },
+    {
+     "main": "Advection fog",
+     "p": 0.038
+    },
+    {
+     "main": "Lifting condensation level",
+     "p": 0.034
+    },
+    {
+     "main": "Orographic lifting",
+     "p": 0.03
+    },
+    {
+     "main": "Frontal lifting",
+     "p": 0.027
+    },
+    {
+     "main": "Upslope fog",
+     "p": 0.0021
+    },
+    {
+     "main": "Steam fog",
+     "p": 0.0018
+    },
+    {
+     "main": "Freezing fog",
+     "p": 0.0016
+    },
+    {
+     "main": "Adiabatic cooling",
+     "p": 0.0014
+    },
+    {
+     "main": "Convection",
+     "p": 0.0012
+    },
+    {
+     "main": "Contrails",
+     "p": 0.0011
+    },
+    {
+     "main": "Ice crystals",
+     "p": 0.00092
+    },
+    {
+     "main": "Cloud seeding",
+     "p": 0.0008
+    },
+    {
+     "main": "Lake-effect clouds",
+     "p": 0.00069
+    },
+    {
+     "main": "San Francisco fog",
+     "p": 0.0006
+    },
+    {
+     "main": "Mixing fog",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Clouds are steam from oceans boiling",
+    "Clouds are smoke",
+    "Warm air sinks"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-waves-in-the-ocean",
+   "prompt": "Name a fact about waves in the ocean.",
+   "topic": "Oceans",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Caused by wind",
+     "p": 0.16
+    },
+    {
+     "main": "Crest",
+     "p": 0.13
+    },
+    {
+     "main": "Trough",
+     "p": 0.12
+    },
+    {
+     "main": "Wavelength",
+     "p": 0.1
+    },
+    {
+     "main": "Breaking waves",
+     "p": 0.086
+    },
+    {
+     "main": "Surf",
+     "p": 0.074
+    },
+    {
+     "main": "Wave height",
+     "p": 0.038
+    },
+    {
+     "main": "Fetch",
+     "p": 0.033
+    },
+    {
+     "main": "Swell",
+     "p": 0.03
+    },
+    {
+     "main": "Rip current",
+     "p": 0.027
+    },
+    {
+     "main": "Water moves in circles",
+     "p": 0.024
+    },
+    {
+     "main": "Wave period",
+     "p": 0.021
+    },
+    {
+     "main": "Rogue wave",
+     "p": 0.0019
+    },
+    {
+     "main": "Tsunami is not wind-driven",
+     "p": 0.0016
+    },
+    {
+     "main": "Longshore current",
+     "p": 0.0014
+    },
+    {
+     "main": "Refraction",
+     "p": 0.0012
+    },
+    {
+     "main": "Wave base",
+     "p": 0.0011
+    },
+    {
+     "main": "Plunging breaker",
+     "p": 0.00094
+    },
+    {
+     "main": "Spilling breaker",
+     "p": 0.00082
+    },
+    {
+     "main": "Surging breaker",
+     "p": 0.00071
+    },
+    {
+     "main": "Nazaré waves",
+     "p": 0.00062
+    },
+    {
+     "main": "Significant wave height",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Caused by fish",
+    "Water travels with the wave",
+    "Caused by the Sun"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-coral-reefs",
+   "prompt": "Name a fact about coral reefs.",
+   "topic": "Oceans",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Made by tiny animals",
+     "p": 0.17
+    },
+    {
+     "main": "Great Barrier Reef",
+     "p": 0.15
+    },
+    {
+     "main": "Warm shallow water",
+     "p": 0.13
+    },
+    {
+     "main": "Coral bleaching",
+     "p": 0.11
+    },
+    {
+     "main": "High biodiversity",
+     "p": 0.094
+    },
+    {
+     "main": "Polyps",
+     "p": 0.041
+    },
+    {
+     "main": "Symbiotic algae",
+     "p": 0.037
+    },
+    {
+     "main": "Zooxanthellae",
+     "p": 0.033
+    },
+    {
+     "main": "Fringing reef",
+     "p": 0.029
+    },
+    {
+     "main": "Barrier reef",
+     "p": 0.026
+    },
+    {
+     "main": "Atoll",
+     "p": 0.023
+    },
+    {
+     "main": "Calcium carbonate skeletons",
+     "p": 0.0021
+    },
+    {
+     "main": "Ocean acidification threat",
+     "p": 0.0018
+    },
+    {
+     "main": "Mesoamerican Reef",
+     "p": 0.0016
+    },
+    {
+     "main": "Darwin's atoll theory",
+     "p": 0.0014
+    },
+    {
+     "main": "Spawning events",
+     "p": 0.0012
+    },
+    {
+     "main": "Cold-water corals",
+     "p": 0.001
+    },
+    {
+     "main": "Reef crest",
+     "p": 0.00089
+    },
+    {
+     "main": "Crown-of-thorns starfish",
+     "p": 0.00078
+    },
+    {
+     "main": "Coral Triangle",
+     "p": 0.00068
+    },
+    {
+     "main": "Belize Barrier Reef",
+     "p": 0.00059
+    }
+   ],
+   "decoys": [
+    "Coral are plants",
+    "Found in deep cold water only",
+    "Made of rock"
+   ]
+  },
+  {
+   "id": "earth-space-science:famous-fossil-site-or-museum-specimen",
+   "prompt": "Name a famous fossil site or museum specimen.",
+   "topic": "Earth History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "La Brea Tar Pits",
+     "p": 0.16
+    },
+    {
+     "main": "Burgess Shale",
+     "p": 0.13
+    },
+    {
+     "main": "Sue the T. rex",
+     "p": 0.12
+    },
+    {
+     "main": "Lucy",
+     "p": 0.1
+    },
+    {
+     "main": "Dinosaur National Monument",
+     "p": 0.086
+    },
+    {
+     "main": "Petrified Forest",
+     "p": 0.074
+    },
+    {
+     "main": "Hell Creek Formation",
+     "p": 0.038
+    },
+    {
+     "main": "Jurassic Coast",
+     "p": 0.033
+    },
+    {
+     "main": "Ghost Ranch",
+     "p": 0.03
+    },
+    {
+     "main": "Messel Pit",
+     "p": 0.027
+    },
+    {
+     "main": "Solnhofen",
+     "p": 0.024
+    },
+    {
+     "main": "Gobi Desert",
+     "p": 0.021
+    },
+    {
+     "main": "Dinosaur Provincial Park",
+     "p": 0.0019
+    },
+    {
+     "main": "Liaoning",
+     "p": 0.0016
+    },
+    {
+     "main": "Ashfall Fossil Beds",
+     "p": 0.0014
+    },
+    {
+     "main": "Mistaken Point",
+     "p": 0.0012
+    },
+    {
+     "main": "Ediacara Hills",
+     "p": 0.0011
+    },
+    {
+     "main": "Stan the T. rex",
+     "p": 0.00094
+    },
+    {
+     "main": "Archaeopteryx London specimen",
+     "p": 0.00082
+    },
+    {
+     "main": "Joggins Fossil Cliffs",
+     "p": 0.00071
+    },
+    {
+     "main": "Florissant",
+     "p": 0.00062
+    },
+    {
+     "main": "Mary Anning's ichthyosaur",
+     "p": 0.00054
+    },
+    {
+     "main": "Dueling dinosaurs",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Stonehenge",
+    "Pyramids",
+    "Colosseum"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-ice-ages",
+   "prompt": "Name a fact about ice ages.",
+   "topic": "Earth History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Glaciers covered much of the land",
+     "p": 0.18
+    },
+    {
+     "main": "Last ice age ended about 12,000 years ago",
+     "p": 0.15
+    },
+    {
+     "main": "Woolly mammoths lived then",
+     "p": 0.13
+    },
+    {
+     "main": "Sea level was lower",
+     "p": 0.11
+    },
+    {
+     "main": "Land bridge to Alaska",
+     "p": 0.097
+    },
+    {
+     "main": "Milankovitch cycles",
+     "p": 0.042
+    },
+    {
+     "main": "Pleistocene",
+     "p": 0.038
+    },
+    {
+     "main": "Glacial periods",
+     "p": 0.034
+    },
+    {
+     "main": "Interglacial periods",
+     "p": 0.03
+    },
+    {
+     "main": "Ice sheets",
+     "p": 0.027
+    },
+    {
+     "main": "Laurentide Ice Sheet",
+     "p": 0.0021
+    },
+    {
+     "main": "Last Glacial Maximum",
+     "p": 0.0018
+    },
+    {
+     "main": "Younger Dryas",
+     "p": 0.0016
+    },
+    {
+     "main": "Snowball Earth",
+     "p": 0.0014
+    },
+    {
+     "main": "Beringia",
+     "p": 0.0012
+    },
+    {
+     "main": "Glacial erratics",
+     "p": 0.0011
+    },
+    {
+     "main": "Ice cores record past climate",
+     "p": 0.00092
+    },
+    {
+     "main": "Little Ice Age",
+     "p": 0.0008
+    },
+    {
+     "main": "Great Lakes formed",
+     "p": 0.0007
+    },
+    {
+     "main": "Isostatic rebound",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Dinosaurs lived in it",
+    "Caused by volcanoes on the Moon",
+    "Happened last century"
+   ]
+  },
+  {
+   "id": "earth-space-science:branch-of-earth-or-space-science",
+   "prompt": "Name a branch of Earth or space science.",
+   "topic": "Earth Science",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Geology",
+     "p": 0.16
+    },
+    {
+     "main": "Meteorology",
+     "p": 0.13
+    },
+    {
+     "main": "Oceanography",
+     "p": 0.12
+    },
+    {
+     "main": "Astronomy",
+     "p": 0.1
+    },
+    {
+     "main": "Seismology",
+     "p": 0.086
+    },
+    {
+     "main": "Volcanology",
+     "p": 0.074
+    },
+    {
+     "main": "Paleontology",
+     "p": 0.038
+    },
+    {
+     "main": "Climatology",
+     "p": 0.033
+    },
+    {
+     "main": "Hydrology",
+     "p": 0.03
+    },
+    {
+     "main": "Mineralogy",
+     "p": 0.027
+    },
+    {
+     "main": "Glaciology",
+     "p": 0.024
+    },
+    {
+     "main": "Astrophysics",
+     "p": 0.021
+    },
+    {
+     "main": "Petrology",
+     "p": 0.0019
+    },
+    {
+     "main": "Geophysics",
+     "p": 0.0016
+    },
+    {
+     "main": "Geochemistry",
+     "p": 0.0014
+    },
+    {
+     "main": "Planetary science",
+     "p": 0.0012
+    },
+    {
+     "main": "Cosmology",
+     "p": 0.0011
+    },
+    {
+     "main": "Stratigraphy",
+     "p": 0.00094
+    },
+    {
+     "main": "Sedimentology",
+     "p": 0.00082
+    },
+    {
+     "main": "Limnology",
+     "p": 0.00071
+    },
+    {
+     "main": "Speleology",
+     "p": 0.00062
+    },
+    {
+     "main": "Pedology",
+     "p": 0.00054
+    },
+    {
+     "main": "Astrobiology",
+     "p": 0.00047
+    },
+    {
+     "main": "Geomorphology",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Biology of cells",
+    "Psychology",
+    "Linguistics"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-earths-magnetic-field-or-magnetosphere",
+   "prompt": "Name a fact about Earth's magnetic field or magnetosphere.",
+   "topic": "Earth Science",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Protects from solar wind",
+     "p": 0.18
+    },
+    {
+     "main": "Compass points north",
+     "p": 0.15
+    },
+    {
+     "main": "Causes auroras",
+     "p": 0.13
+    },
+    {
+     "main": "Generated by the outer core",
+     "p": 0.11
+    },
+    {
+     "main": "Magnetic poles",
+     "p": 0.097
+    },
+    {
+     "main": "Van Allen belts",
+     "p": 0.042
+    },
+    {
+     "main": "Field reversals",
+     "p": 0.038
+    },
+    {
+     "main": "Magnetic north moves",
+     "p": 0.034
+    },
+    {
+     "main": "Magnetosphere",
+     "p": 0.03
+    },
+    {
+     "main": "Declination",
+     "p": 0.027
+    },
+    {
+     "main": "Geodynamo",
+     "p": 0.0021
+    },
+    {
+     "main": "South Atlantic Anomaly",
+     "p": 0.0018
+    },
+    {
+     "main": "Bow shock",
+     "p": 0.0016
+    },
+    {
+     "main": "Magnetotail",
+     "p": 0.0014
+    },
+    {
+     "main": "Paleomagnetism",
+     "p": 0.0012
+    },
+    {
+     "main": "Seafloor stripes",
+     "p": 0.0011
+    },
+    {
+     "main": "Brunhes-Matuyama reversal",
+     "p": 0.00092
+    },
+    {
+     "main": "Magnetic inclination",
+     "p": 0.0008
+    },
+    {
+     "main": "Solar storms",
+     "p": 0.0007
+    },
+    {
+     "main": "Laschamp event",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Caused by the Moon",
+    "Always fixed",
+    "Points to the Sun"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-mercury",
+   "prompt": "Name a fact about Mercury.",
+   "topic": "Solar System",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Closest planet to the Sun",
+     "p": 0.18
+    },
+    {
+     "main": "Smallest planet",
+     "p": 0.15
+    },
+    {
+     "main": "No moons",
+     "p": 0.13
+    },
+    {
+     "main": "Extreme temperatures",
+     "p": 0.11
+    },
+    {
+     "main": "Craters like the Moon",
+     "p": 0.097
+    },
+    {
+     "main": "Fastest orbit",
+     "p": 0.042
+    },
+    {
+     "main": "88-day year",
+     "p": 0.038
+    },
+    {
+     "main": "MESSENGER mission",
+     "p": 0.034
+    },
+    {
+     "main": "Very thin atmosphere",
+     "p": 0.03
+    },
+    {
+     "main": "Caloris Basin",
+     "p": 0.027
+    },
+    {
+     "main": "BepiColombo mission",
+     "p": 0.0021
+    },
+    {
+     "main": "Large iron core",
+     "p": 0.0018
+    },
+    {
+     "main": "Ice in polar craters",
+     "p": 0.0016
+    },
+    {
+     "main": "Mariner 10",
+     "p": 0.0014
+    },
+    {
+     "main": "3 to 2 spin-orbit resonance",
+     "p": 0.0012
+    },
+    {
+     "main": "Perihelion precession tested relativity",
+     "p": 0.0011
+    },
+    {
+     "main": "Wrinkle ridges",
+     "p": 0.00092
+    },
+    {
+     "main": "Transit of Mercury",
+     "p": 0.0008
+    },
+    {
+     "main": "Hottest is Venus not Mercury",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Has rings",
+    "Hottest planet",
+    "Has two moons"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-pluto",
+   "prompt": "Name a fact about Pluto.",
+   "topic": "Solar System",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Dwarf planet",
+     "p": 0.18
+    },
+    {
+     "main": "Was the ninth planet",
+     "p": 0.15
+    },
+    {
+     "main": "Reclassified in 2006",
+     "p": 0.13
+    },
+    {
+     "main": "New Horizons visited it",
+     "p": 0.11
+    },
+    {
+     "main": "Kuiper Belt object",
+     "p": 0.096
+    },
+    {
+     "main": "Charon",
+     "p": 0.042
+    },
+    {
+     "main": "Heart-shaped region",
+     "p": 0.038
+    },
+    {
+     "main": "Clyde Tombaugh discovered it",
+     "p": 0.034
+    },
+    {
+     "main": "Discovered 1930",
+     "p": 0.03
+    },
+    {
+     "main": "Very cold",
+     "p": 0.027
+    },
+    {
+     "main": "Tombaugh Regio",
+     "p": 0.0021
+    },
+    {
+     "main": "Sputnik Planitia",
+     "p": 0.0018
+    },
+    {
+     "main": "Nitrogen ice glaciers",
+     "p": 0.0016
+    },
+    {
+     "main": "Five moons",
+     "p": 0.0014
+    },
+    {
+     "main": "Nix",
+     "p": 0.0012
+    },
+    {
+     "main": "Hydra",
+     "p": 0.0011
+    },
+    {
+     "main": "Kerberos",
+     "p": 0.00092
+    },
+    {
+     "main": "Styx",
+     "p": 0.0008
+    },
+    {
+     "main": "Eccentric orbit",
+     "p": 0.00069
+    },
+    {
+     "main": "Named by an 11-year-old girl",
+     "p": 0.0006
+    },
+    {
+     "main": "IAU definition",
+     "p": 0.00053
+    },
+    {
+     "main": "Tidally locked with Charon",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Gas giant",
+    "Closest to Sun",
+    "Has rings like Saturn"
+   ]
+  },
+  {
+   "id": "earth-space-science:moon-that-might-have-liquid-water-or",
+   "prompt": "Name a moon that might have liquid water or life.",
+   "topic": "Solar System",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Europa",
+     "p": 0.18
+    },
+    {
+     "main": "Enceladus",
+     "p": 0.15
+    },
+    {
+     "main": "Titan",
+     "p": 0.13
+    },
+    {
+     "main": "Ganymede",
+     "p": 0.11
+    },
+    {
+     "main": "Callisto",
+     "p": 0.096
+    },
+    {
+     "main": "Subsurface ocean",
+     "p": 0.042
+    },
+    {
+     "main": "Geysers on Enceladus",
+     "p": 0.038
+    },
+    {
+     "main": "Europa Clipper mission",
+     "p": 0.034
+    },
+    {
+     "main": "Titan's methane lakes",
+     "p": 0.03
+    },
+    {
+     "main": "Triton",
+     "p": 0.027
+    },
+    {
+     "main": "Dione",
+     "p": 0.0021
+    },
+    {
+     "main": "Mimas",
+     "p": 0.0018
+    },
+    {
+     "main": "JUICE mission",
+     "p": 0.0016
+    },
+    {
+     "main": "Dragonfly mission",
+     "p": 0.0014
+    },
+    {
+     "main": "Ceres",
+     "p": 0.0012
+    },
+    {
+     "main": "Io is too volcanic",
+     "p": 0.0011
+    },
+    {
+     "main": "Miranda",
+     "p": 0.00092
+    },
+    {
+     "main": "Ariel",
+     "p": 0.0008
+    },
+    {
+     "main": "Tidal heating",
+     "p": 0.00069
+    },
+    {
+     "main": "Hydrothermal vents",
+     "p": 0.0006
+    },
+    {
+     "main": "Plumes",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Our Moon",
+    "Phobos",
+    "Deimos"
+   ]
+  },
+  {
+   "id": "earth-space-science:first-in-space-exploration",
+   "prompt": "Name a first in space exploration.",
+   "topic": "Space Exploration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Sputnik",
+     "p": 0.16
+    },
+    {
+     "main": "Yuri Gagarin",
+     "p": 0.13
+    },
+    {
+     "main": "Neil Armstrong",
+     "p": 0.12
+    },
+    {
+     "main": "Apollo 11",
+     "p": 0.1
+    },
+    {
+     "main": "Laika",
+     "p": 0.086
+    },
+    {
+     "main": "Valentina Tereshkova",
+     "p": 0.074
+    },
+    {
+     "main": "Alan Shepard",
+     "p": 0.038
+    },
+    {
+     "main": "John Glenn",
+     "p": 0.033
+    },
+    {
+     "main": "Sally Ride",
+     "p": 0.03
+    },
+    {
+     "main": "Alexei Leonov spacewalk",
+     "p": 0.027
+    },
+    {
+     "main": "First space station Salyut",
+     "p": 0.024
+    },
+    {
+     "main": "First Moon landing",
+     "p": 0.021
+    },
+    {
+     "main": "Luna 2",
+     "p": 0.0019
+    },
+    {
+     "main": "Luna 9",
+     "p": 0.0016
+    },
+    {
+     "main": "Mariner 4",
+     "p": 0.0014
+    },
+    {
+     "main": "Venera 7",
+     "p": 0.0012
+    },
+    {
+     "main": "Viking 1",
+     "p": 0.0011
+    },
+    {
+     "main": "Pioneer 10",
+     "p": 0.00094
+    },
+    {
+     "main": "Mir",
+     "p": 0.00082
+    },
+    {
+     "main": "Dennis Tito space tourist",
+     "p": 0.00071
+    },
+    {
+     "main": "SpaceX Dragon to ISS",
+     "p": 0.00062
+    },
+    {
+     "main": "Mae Jemison",
+     "p": 0.00054
+    },
+    {
+     "main": "Guion Bluford",
+     "p": 0.00047
+    },
+    {
+     "main": "Voyager 1 interstellar space",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Wright brothers",
+    "Lindbergh",
+    "Columbus"
+   ]
+  },
+  {
+   "id": "earth-space-science:space-disaster-or-close-call",
+   "prompt": "Name a space disaster or close call.",
+   "topic": "Space Exploration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Challenger",
+     "p": 0.18
+    },
+    {
+     "main": "Columbia",
+     "p": 0.15
+    },
+    {
+     "main": "Apollo 13",
+     "p": 0.13
+    },
+    {
+     "main": "Apollo 1",
+     "p": 0.11
+    },
+    {
+     "main": "Soyuz 11",
+     "p": 0.097
+    },
+    {
+     "main": "Soyuz 1",
+     "p": 0.042
+    },
+    {
+     "main": "Nedelin catastrophe",
+     "p": 0.038
+    },
+    {
+     "main": "Mir fire",
+     "p": 0.034
+    },
+    {
+     "main": "Mars Climate Orbiter",
+     "p": 0.03
+    },
+    {
+     "main": "Mars Polar Lander",
+     "p": 0.027
+    },
+    {
+     "main": "Gemini 8",
+     "p": 0.0021
+    },
+    {
+     "main": "Skylab debris",
+     "p": 0.0018
+    },
+    {
+     "main": "Beagle 2",
+     "p": 0.0016
+    },
+    {
+     "main": "Starliner thruster problems",
+     "p": 0.0014
+    },
+    {
+     "main": "Soyuz MS-10 abort",
+     "p": 0.0012
+    },
+    {
+     "main": "Ariane 5 flight 501",
+     "p": 0.0011
+    },
+    {
+     "main": "Phobos-Grunt",
+     "p": 0.00092
+    },
+    {
+     "main": "Schiaparelli crash",
+     "p": 0.0008
+    },
+    {
+     "main": "Genesis capsule crash",
+     "p": 0.0007
+    },
+    {
+     "main": "Hubble mirror flaw",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Titanic",
+    "Hindenburg",
+    "Chernobyl"
+   ]
+  },
+  {
+   "id": "earth-space-science:rocket-or-launch-vehicle-used-for-space",
+   "prompt": "Name a rocket or launch vehicle used for space missions.",
+   "topic": "Space Exploration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Saturn V",
+     "p": 0.16
+    },
+    {
+     "main": "Falcon 9",
+     "p": 0.13
+    },
+    {
+     "main": "Space Shuttle",
+     "p": 0.12
+    },
+    {
+     "main": "Starship",
+     "p": 0.1
+    },
+    {
+     "main": "Atlas V",
+     "p": 0.086
+    },
+    {
+     "main": "Soyuz",
+     "p": 0.074
+    },
+    {
+     "main": "Falcon Heavy",
+     "p": 0.038
+    },
+    {
+     "main": "Delta IV Heavy",
+     "p": 0.033
+    },
+    {
+     "main": "Space Launch System",
+     "aliases": [
+      "SLS"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Ariane 5",
+     "p": 0.026
+    },
+    {
+     "main": "Titan II",
+     "p": 0.024
+    },
+    {
+     "main": "Redstone",
+     "p": 0.021
+    },
+    {
+     "main": "New Glenn",
+     "p": 0.0019
+    },
+    {
+     "main": "Vulcan Centaur",
+     "p": 0.0016
+    },
+    {
+     "main": "Electron",
+     "p": 0.0014
+    },
+    {
+     "main": "Long March 5",
+     "p": 0.0012
+    },
+    {
+     "main": "H-IIA",
+     "p": 0.0011
+    },
+    {
+     "main": "PSLV",
+     "p": 0.00094
+    },
+    {
+     "main": "Proton",
+     "p": 0.00081
+    },
+    {
+     "main": "Vostok rocket",
+     "p": 0.00071
+    },
+    {
+     "main": "N1",
+     "p": 0.00062
+    },
+    {
+     "main": "Juno I",
+     "p": 0.00054
+    },
+    {
+     "main": "Ariane 6",
+     "p": 0.00047
+    },
+    {
+     "main": "Antares",
+     "p": 0.00041
+    },
+    {
+     "main": "Minotaur",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Hubble",
+    "ISS",
+    "Curiosity"
+   ]
+  },
+  {
+   "id": "earth-space-science:dating-or-measuring-tool-used-for-earths",
+   "prompt": "Name a dating or measuring tool used for Earth's past.",
+   "topic": "Measurement",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Ice cores",
+     "p": 0.16
+    },
+    {
+     "main": "Tree rings",
+     "p": 0.14
+    },
+    {
+     "main": "Carbon dating",
+     "p": 0.12
+    },
+    {
+     "main": "Radiometric dating",
+     "p": 0.1
+    },
+    {
+     "main": "Sediment layers",
+     "p": 0.088
+    },
+    {
+     "main": "Fossils",
+     "p": 0.076
+    },
+    {
+     "main": "Coral growth bands",
+     "p": 0.039
+    },
+    {
+     "main": "Pollen records",
+     "p": 0.034
+    },
+    {
+     "main": "Varves",
+     "p": 0.031
+    },
+    {
+     "main": "Stalagmites",
+     "p": 0.027
+    },
+    {
+     "main": "Oxygen isotopes",
+     "p": 0.024
+    },
+    {
+     "main": "Dendrochronology",
+     "p": 0.0019
+    },
+    {
+     "main": "Foraminifera",
+     "p": 0.0017
+    },
+    {
+     "main": "Uranium-thorium dating",
+     "p": 0.0015
+    },
+    {
+     "main": "Potassium-argon dating",
+     "p": 0.0013
+    },
+    {
+     "main": "Thermoluminescence",
+     "p": 0.0011
+    },
+    {
+     "main": "Lake sediments",
+     "p": 0.00096
+    },
+    {
+     "main": "Speleothems",
+     "p": 0.00084
+    },
+    {
+     "main": "Boreholes",
+     "p": 0.00073
+    },
+    {
+     "main": "Diatoms",
+     "p": 0.00063
+    },
+    {
+     "main": "Paleomagnetism",
+     "p": 0.00055
+    },
+    {
+     "main": "Beryllium-10",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Thermometer today",
+    "Barometer",
+    "Calendar"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-latitude-and-longitude",
+   "prompt": "Name a fact about latitude and longitude.",
+   "topic": "Measurement",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Latitude measures north and south",
+     "p": 0.17
+    },
+    {
+     "main": "Longitude measures east and west",
+     "p": 0.15
+    },
+    {
+     "main": "Equator is 0 latitude",
+     "p": 0.13
+    },
+    {
+     "main": "Prime meridian is 0 longitude",
+     "p": 0.11
+    },
+    {
+     "main": "Degrees",
+     "p": 0.094
+    },
+    {
+     "main": "Greenwich",
+     "p": 0.041
+    },
+    {
+     "main": "International Date Line",
+     "p": 0.037
+    },
+    {
+     "main": "Tropic of Cancer",
+     "p": 0.033
+    },
+    {
+     "main": "Tropic of Capricorn",
+     "p": 0.029
+    },
+    {
+     "main": "Arctic Circle",
+     "p": 0.026
+    },
+    {
+     "main": "Antarctic Circle",
+     "p": 0.023
+    },
+    {
+     "main": "Minutes and seconds",
+     "p": 0.0021
+    },
+    {
+     "main": "GPS coordinates",
+     "p": 0.0018
+    },
+    {
+     "main": "Parallels",
+     "p": 0.0016
+    },
+    {
+     "main": "Meridians",
+     "p": 0.0014
+    },
+    {
+     "main": "180th meridian",
+     "p": 0.0012
+    },
+    {
+     "main": "Great circle",
+     "p": 0.001
+    },
+    {
+     "main": "North Pole is 90 degrees",
+     "p": 0.00089
+    },
+    {
+     "main": "Time zones follow longitude",
+     "p": 0.00078
+    },
+    {
+     "main": "Harrison's chronometer solved longitude",
+     "p": 0.00068
+    },
+    {
+     "main": "Antimeridian",
+     "p": 0.00059
+    }
+   ],
+   "decoys": [
+    "Measures altitude",
+    "Measures depth",
+    "Measured in miles only"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-magma-or-lava",
+   "prompt": "Name a fact about magma or lava.",
+   "topic": "Volcanoes",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Molten rock",
+     "p": 0.17
+    },
+    {
+     "main": "Magma is underground",
+     "p": 0.15
+    },
+    {
+     "main": "Lava is on the surface",
+     "p": 0.13
+    },
+    {
+     "main": "Very hot",
+     "p": 0.11
+    },
+    {
+     "main": "Cools into igneous rock",
+     "p": 0.094
+    },
+    {
+     "main": "Basaltic lava is runny",
+     "p": 0.041
+    },
+    {
+     "main": "Rhyolitic magma is sticky",
+     "p": 0.037
+    },
+    {
+     "main": "Viscosity",
+     "p": 0.033
+    },
+    {
+     "main": "Silica content",
+     "p": 0.029
+    },
+    {
+     "main": "Pahoehoe",
+     "p": 0.026
+    },
+    {
+     "main": "Aa",
+     "p": 0.023
+    },
+    {
+     "main": "Pillow lava",
+     "p": 0.0021
+    },
+    {
+     "main": "Lava tube",
+     "p": 0.0018
+    },
+    {
+     "main": "Magma chamber",
+     "p": 0.0016
+    },
+    {
+     "main": "Dike",
+     "p": 0.0014
+    },
+    {
+     "main": "Sill",
+     "p": 0.0012
+    },
+    {
+     "main": "Volcanic gases",
+     "p": 0.001
+    },
+    {
+     "main": "Pyroclastic material",
+     "p": 0.00089
+    },
+    {
+     "main": "Felsic",
+     "p": 0.00078
+    },
+    {
+     "main": "Mafic",
+     "p": 0.00068
+    },
+    {
+     "main": "Ultramafic",
+     "p": 0.00059
+    },
+    {
+     "main": "Lava lake",
+     "p": 0.00051
+    },
+    {
+     "main": "Fissure eruption",
+     "p": 0.00044
+    }
+   ],
+   "decoys": [
+    "Made of water",
+    "Cold",
+    "Only on the Moon"
+   ]
+  },
+  {
+   "id": "earth-space-science:famous-volcanic-eruption",
+   "prompt": "Name a famous volcanic eruption.",
+   "topic": "Volcanoes",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mount Vesuvius 79 AD",
+     "p": 0.16
+    },
+    {
+     "main": "Mount St. Helens 1980",
+     "p": 0.14
+    },
+    {
+     "main": "Krakatoa 1883",
+     "p": 0.12
+    },
+    {
+     "main": "Mount Pinatubo 1991",
+     "p": 0.1
+    },
+    {
+     "main": "Tambora 1815",
+     "p": 0.088
+    },
+    {
+     "main": "Kilauea",
+     "p": 0.076
+    },
+    {
+     "main": "Eyjafjallajökull 2010",
+     "p": 0.039
+    },
+    {
+     "main": "Mount Pelée 1902",
+     "p": 0.034
+    },
+    {
+     "main": "Nevado del Ruiz 1985",
+     "p": 0.031
+    },
+    {
+     "main": "Laki 1783",
+     "p": 0.027
+    },
+    {
+     "main": "Hunga Tonga 2022",
+     "p": 0.024
+    },
+    {
+     "main": "Thera Santorini eruption",
+     "p": 0.0019
+    },
+    {
+     "main": "Novarupta 1912",
+     "p": 0.0017
+    },
+    {
+     "main": "Mount Unzen",
+     "p": 0.0015
+    },
+    {
+     "main": "Paricutin",
+     "p": 0.0013
+    },
+    {
+     "main": "Mount Tarawera",
+     "p": 0.0011
+    },
+    {
+     "main": "Mount Etna 1669",
+     "p": 0.00096
+    },
+    {
+     "main": "El Chichón",
+     "p": 0.00084
+    },
+    {
+     "main": "Toba supereruption",
+     "p": 0.00073
+    },
+    {
+     "main": "Huaynaputina 1600",
+     "p": 0.00063
+    },
+    {
+     "main": "Mauna Loa 2022",
+     "p": 0.00055
+    },
+    {
+     "main": "Cumbre Vieja 2021",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "1906 San Francisco earthquake",
+    "Hurricane Katrina",
+    "Dust Bowl"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-glaciers",
+   "prompt": "Name a fact about glaciers.",
+   "topic": "Earth's Surface",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Rivers of ice",
+     "p": 0.17
+    },
+    {
+     "main": "Carve U-shaped valleys",
+     "p": 0.15
+    },
+    {
+     "main": "Leave moraines",
+     "p": 0.13
+    },
+    {
+     "main": "Melting due to warming",
+     "p": 0.11
+    },
+    {
+     "main": "Found near poles and high mountains",
+     "p": 0.094
+    },
+    {
+     "main": "Alpine glacier",
+     "p": 0.041
+    },
+    {
+     "main": "Continental glacier",
+     "p": 0.037
+    },
+    {
+     "main": "Ice sheet",
+     "p": 0.033
+    },
+    {
+     "main": "Crevasse",
+     "p": 0.029
+    },
+    {
+     "main": "Calving",
+     "p": 0.026
+    },
+    {
+     "main": "Iceberg",
+     "p": 0.023
+    },
+    {
+     "main": "Cirque",
+     "p": 0.0021
+    },
+    {
+     "main": "Arête",
+     "p": 0.0018
+    },
+    {
+     "main": "Horn",
+     "p": 0.0016
+    },
+    {
+     "main": "Drumlin",
+     "p": 0.0014
+    },
+    {
+     "main": "Esker",
+     "p": 0.0012
+    },
+    {
+     "main": "Kettle lake",
+     "p": 0.001
+    },
+    {
+     "main": "Erratic boulder",
+     "p": 0.00089
+    },
+    {
+     "main": "Striations",
+     "p": 0.00078
+    },
+    {
+     "main": "Firn",
+     "p": 0.00068
+    },
+    {
+     "main": "Ablation zone",
+     "p": 0.00059
+    },
+    {
+     "main": "Accumulation zone",
+     "p": 0.00051
+    },
+    {
+     "main": "Glacial flour",
+     "p": 0.00044
+    },
+    {
+     "main": "Thwaites Glacier",
+     "p": 0.00039
+    }
+   ],
+   "decoys": [
+    "Made of salt water",
+    "Never move",
+    "Form in deserts"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-the-ozone-layer",
+   "prompt": "Name a fact about the ozone layer.",
+   "topic": "Atmosphere",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Blocks ultraviolet light",
+     "p": 0.18
+    },
+    {
+     "main": "In the stratosphere",
+     "p": 0.15
+    },
+    {
+     "main": "Ozone hole over Antarctica",
+     "p": 0.13
+    },
+    {
+     "main": "Damaged by CFCs",
+     "p": 0.11
+    },
+    {
+     "main": "Montreal Protocol",
+     "p": 0.097
+    },
+    {
+     "main": "O3 molecule",
+     "p": 0.042
+    },
+    {
+     "main": "Recovering slowly",
+     "p": 0.038
+    },
+    {
+     "main": "Dobson units",
+     "p": 0.034
+    },
+    {
+     "main": "Chlorofluorocarbons",
+     "p": 0.03
+    },
+    {
+     "main": "Sunburn and skin cancer protection",
+     "p": 0.027
+    },
+    {
+     "main": "Halons",
+     "p": 0.0021
+    },
+    {
+     "main": "Polar stratospheric clouds",
+     "p": 0.0018
+    },
+    {
+     "main": "Chapman cycle",
+     "p": 0.0016
+    },
+    {
+     "main": "Ozone at ground level is a pollutant",
+     "p": 0.0014
+    },
+    {
+     "main": "Mario Molina",
+     "p": 0.0012
+    },
+    {
+     "main": "Sherwood Rowland",
+     "p": 0.0011
+    },
+    {
+     "main": "Paul Crutzen",
+     "p": 0.00092
+    },
+    {
+     "main": "Nobel Prize 1995",
+     "p": 0.0008
+    },
+    {
+     "main": "Arctic ozone loss",
+     "p": 0.0007
+    },
+    {
+     "main": "Expected recovery around 2066",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Causes global warming mainly",
+    "In the troposphere",
+    "Made of carbon dioxide"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-the-greenhouse-effect",
+   "prompt": "Name a fact about the greenhouse effect.",
+   "topic": "Atmosphere",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Traps heat",
+     "p": 0.17
+    },
+    {
+     "main": "Keeps Earth warm",
+     "p": 0.14
+    },
+    {
+     "main": "Carbon dioxide",
+     "p": 0.12
+    },
+    {
+     "main": "Water vapor",
+     "p": 0.11
+    },
+    {
+     "main": "Methane",
+     "p": 0.091
+    },
+    {
+     "main": "Infrared radiation",
+     "p": 0.078
+    },
+    {
+     "main": "Without it Earth would be frozen",
+     "p": 0.04
+    },
+    {
+     "main": "Enhanced greenhouse effect",
+     "p": 0.035
+    },
+    {
+     "main": "Fossil fuels add CO2",
+     "p": 0.031
+    },
+    {
+     "main": "Venus has a runaway greenhouse effect",
+     "p": 0.028
+    },
+    {
+     "main": "Nitrous oxide",
+     "p": 0.002
+    },
+    {
+     "main": "Ozone is a greenhouse gas",
+     "p": 0.0017
+    },
+    {
+     "main": "Svante Arrhenius",
+     "p": 0.0015
+    },
+    {
+     "main": "John Tyndall",
+     "p": 0.0013
+    },
+    {
+     "main": "Eunice Foote",
+     "p": 0.0011
+    },
+    {
+     "main": "Radiative forcing",
+     "p": 0.00099
+    },
+    {
+     "main": "Absorption bands",
+     "p": 0.00086
+    },
+    {
+     "main": "Keeling Curve",
+     "p": 0.00075
+    },
+    {
+     "main": "Global warming potential",
+     "p": 0.00065
+    },
+    {
+     "main": "Outgoing longwave radiation",
+     "p": 0.00057
+    }
+   ],
+   "decoys": [
+    "Caused by the ozone hole",
+    "Cools the planet",
+    "Only from cows"
+   ]
+  },
+  {
+   "id": "earth-space-science:mars-rover-or-lander",
+   "prompt": "Name a Mars rover or lander.",
+   "topic": "Space Exploration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Curiosity",
+     "p": 0.16
+    },
+    {
+     "main": "Perseverance",
+     "p": 0.13
+    },
+    {
+     "main": "Opportunity",
+     "p": 0.12
+    },
+    {
+     "main": "Spirit",
+     "p": 0.1
+    },
+    {
+     "main": "Sojourner",
+     "p": 0.086
+    },
+    {
+     "main": "Viking 1",
+     "p": 0.074
+    },
+    {
+     "main": "Viking 2",
+     "p": 0.038
+    },
+    {
+     "main": "Phoenix",
+     "p": 0.033
+    },
+    {
+     "main": "InSight",
+     "p": 0.03
+    },
+    {
+     "main": "Ingenuity helicopter",
+     "p": 0.027
+    },
+    {
+     "main": "Zhurong",
+     "p": 0.024
+    },
+    {
+     "main": "Pathfinder",
+     "p": 0.021
+    },
+    {
+     "main": "Mars 3",
+     "p": 0.0019
+    },
+    {
+     "main": "Beagle 2",
+     "p": 0.0016
+    },
+    {
+     "main": "Schiaparelli",
+     "p": 0.0014
+    },
+    {
+     "main": "Mars Polar Lander",
+     "p": 0.0012
+    },
+    {
+     "main": "Rosalind Franklin rover",
+     "p": 0.0011
+    },
+    {
+     "main": "Tianwen-1",
+     "p": 0.00094
+    },
+    {
+     "main": "Mars 2",
+     "p": 0.00082
+    },
+    {
+     "main": "Deep Space 2",
+     "p": 0.00071
+    },
+    {
+     "main": "ExoMars",
+     "p": 0.00062
+    },
+    {
+     "main": "Mars Sample Return",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Voyager",
+    "Hubble",
+    "Juno"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-exoplanets",
+   "prompt": "Name a fact about exoplanets.",
+   "topic": "Space Exploration",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Planets around other stars",
+     "p": 0.18
+    },
+    {
+     "main": "Kepler telescope found thousands",
+     "p": 0.15
+    },
+    {
+     "main": "Transit method",
+     "p": 0.13
+    },
+    {
+     "main": "Habitable zone",
+     "p": 0.11
+    },
+    {
+     "main": "Proxima b",
+     "p": 0.096
+    },
+    {
+     "main": "Hot Jupiter",
+     "p": 0.042
+    },
+    {
+     "main": "Super-Earth",
+     "p": 0.038
+    },
+    {
+     "main": "Radial velocity method",
+     "p": 0.034
+    },
+    {
+     "main": "TRAPPIST-1",
+     "p": 0.03
+    },
+    {
+     "main": "TESS mission",
+     "p": 0.027
+    },
+    {
+     "main": "51 Pegasi b",
+     "p": 0.0021
+    },
+    {
+     "main": "Direct imaging",
+     "p": 0.0018
+    },
+    {
+     "main": "Gravitational microlensing",
+     "p": 0.0016
+    },
+    {
+     "main": "Kepler-452b",
+     "p": 0.0014
+    },
+    {
+     "main": "Rogue planet",
+     "p": 0.0012
+    },
+    {
+     "main": "Mini-Neptune",
+     "p": 0.0011
+    },
+    {
+     "main": "Pulsar planets",
+     "p": 0.00092
+    },
+    {
+     "main": "Exoplanet atmospheres by JWST",
+     "p": 0.0008
+    },
+    {
+     "main": "K2-18b",
+     "p": 0.00069
+    },
+    {
+     "main": "Over 5,000 confirmed",
+     "p": 0.0006
+    },
+    {
+     "main": "Michel Mayor and Didier Queloz",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Planets in our solar system",
+    "Stars around planets",
+    "Moons of Jupiter"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-light-and-telescopes-in-astronomy",
+   "prompt": "Name a fact about light and telescopes in astronomy.",
+   "topic": "Astronomy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Refracting telescope",
+     "p": 0.18
+    },
+    {
+     "main": "Reflecting telescope",
+     "p": 0.15
+    },
+    {
+     "main": "Light-year",
+     "p": 0.13
+    },
+    {
+     "main": "Spectroscopy",
+     "p": 0.11
+    },
+    {
+     "main": "Larger mirrors gather more light",
+     "p": 0.096
+    },
+    {
+     "main": "Redshift",
+     "p": 0.042
+    },
+    {
+     "main": "Blueshift",
+     "p": 0.038
+    },
+    {
+     "main": "Radio telescope",
+     "p": 0.034
+    },
+    {
+     "main": "Infrared telescope",
+     "p": 0.03
+    },
+    {
+     "main": "Adaptive optics",
+     "p": 0.027
+    },
+    {
+     "main": "Interferometry",
+     "p": 0.0021
+    },
+    {
+     "main": "Spectral lines",
+     "p": 0.0018
+    },
+    {
+     "main": "Doppler effect",
+     "p": 0.0016
+    },
+    {
+     "main": "Resolution",
+     "p": 0.0014
+    },
+    {
+     "main": "Aperture",
+     "p": 0.0012
+    },
+    {
+     "main": "Focal length",
+     "p": 0.0011
+    },
+    {
+     "main": "Chromatic aberration",
+     "p": 0.00092
+    },
+    {
+     "main": "Atmospheric window",
+     "p": 0.0008
+    },
+    {
+     "main": "Segmented mirrors",
+     "p": 0.00069
+    },
+    {
+     "main": "Diffraction limit",
+     "p": 0.0006
+    },
+    {
+     "main": "Light-gathering power",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Light travels instantly",
+    "Telescopes magnify stars into disks",
+    "Sound telescope"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-time-zones-or-calendars-based",
+   "prompt": "Name a fact about time zones or calendars based on Earth's motion.",
+   "topic": "Measurement",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "24 time zones",
+     "p": 0.18
+    },
+    {
+     "main": "Leap year",
+     "p": 0.15
+    },
+    {
+     "main": "Day is one rotation",
+     "p": 0.13
+    },
+    {
+     "main": "Year is one orbit",
+     "p": 0.11
+    },
+    {
+     "main": "Daylight saving time",
+     "p": 0.096
+    },
+    {
+     "main": "International Date Line",
+     "p": 0.042
+    },
+    {
+     "main": "Greenwich Mean Time",
+     "p": 0.038
+    },
+    {
+     "main": "Coordinated Universal Time",
+     "aliases": [
+      "UTC"
+     ],
+     "p": 0.034
+    },
+    {
+     "main": "365.25 days",
+     "p": 0.03
+    },
+    {
+     "main": "Gregorian calendar",
+     "p": 0.027
+    },
+    {
+     "main": "Sidereal day",
+     "p": 0.0021
+    },
+    {
+     "main": "Solar day",
+     "p": 0.0018
+    },
+    {
+     "main": "Julian calendar",
+     "p": 0.0016
+    },
+    {
+     "main": "Leap second",
+     "p": 0.0014
+    },
+    {
+     "main": "Equation of time",
+     "p": 0.0012
+    },
+    {
+     "main": "Lunar calendar",
+     "p": 0.0011
+    },
+    {
+     "main": "Lunisolar calendar",
+     "p": 0.00092
+    },
+    {
+     "main": "Tropical year",
+     "p": 0.0008
+    },
+    {
+     "main": "Sundial",
+     "p": 0.00069
+    },
+    {
+     "main": "Analemma",
+     "p": 0.0006
+    },
+    {
+     "main": "China uses one time zone",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Week is one Moon orbit",
+    "Month is one Earth rotation",
+    "Day is one orbit"
+   ]
+  },
+  {
+   "id": "earth-space-science:famous-weather-or-climate-event-in-history",
+   "prompt": "Name a famous weather or climate event in history.",
+   "topic": "Weather and Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Dust Bowl",
+     "p": 0.16
+    },
+    {
+     "main": "Year Without a Summer",
+     "p": 0.14
+    },
+    {
+     "main": "Little Ice Age",
+     "p": 0.12
+    },
+    {
+     "main": "1900 Galveston hurricane",
+     "p": 0.1
+    },
+    {
+     "main": "Great Blizzard of 1888",
+     "p": 0.088
+    },
+    {
+     "main": "Hurricane Katrina",
+     "p": 0.076
+    },
+    {
+     "main": "2003 European heat wave",
+     "p": 0.039
+    },
+    {
+     "main": "Tri-State Tornado",
+     "p": 0.034
+    },
+    {
+     "main": "Super Outbreak 2011",
+     "p": 0.031
+    },
+    {
+     "main": "Great Smog of London",
+     "p": 0.027
+    },
+    {
+     "main": "Superstorm Sandy",
+     "p": 0.024
+    },
+    {
+     "main": "Children's Blizzard",
+     "p": 0.0019
+    },
+    {
+     "main": "Armistice Day blizzard",
+     "p": 0.0017
+    },
+    {
+     "main": "Great Flood of 1927",
+     "p": 0.0015
+    },
+    {
+     "main": "Johnstown Flood",
+     "p": 0.0013
+    },
+    {
+     "main": "Bangladesh cyclone 1970",
+     "p": 0.0011
+    },
+    {
+     "main": "Texas freeze 2021",
+     "p": 0.00096
+    },
+    {
+     "main": "Pacific Northwest heat dome",
+     "p": 0.00084
+    },
+    {
+     "main": "Medieval Warm Period",
+     "p": 0.00073
+    },
+    {
+     "main": "1936 North American heat wave",
+     "p": 0.00063
+    },
+    {
+     "main": "Snowmageddon",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Moon landing",
+    "Fall of Rome",
+    "Gold Rush"
+   ]
+  },
+  {
+   "id": "earth-space-science:fact-about-the-water-cycle-and-how",
+   "prompt": "Name a fact about the water cycle and how much water is where.",
+   "topic": "Weather and Climate",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Most water is in the oceans",
+     "p": 0.18
+    },
+    {
+     "main": "About 97 percent salt water",
+     "p": 0.15
+    },
+    {
+     "main": "About 3 percent fresh water",
+     "p": 0.13
+    },
+    {
+     "main": "Most fresh water is ice",
+     "p": 0.11
+    },
+    {
+     "main": "Groundwater stores fresh water",
+     "p": 0.097
+    },
+    {
+     "main": "Evaporation",
+     "p": 0.042
+    },
+    {
+     "main": "Condensation",
+     "p": 0.038
+    },
+    {
+     "main": "Precipitation",
+     "p": 0.034
+    },
+    {
+     "main": "Runoff",
+     "p": 0.03
+    },
+    {
+     "main": "Transpiration",
+     "p": 0.027
+    },
+    {
+     "main": "Residence time",
+     "p": 0.0021
+    },
+    {
+     "main": "Glaciers and ice caps hold 69 percent of fresh water",
+     "p": 0.0018
+    },
+    {
+     "main": "Lakes and rivers hold very little",
+     "p": 0.0016
+    },
+    {
+     "main": "Atmosphere holds 0.001 percent",
+     "p": 0.0014
+    },
+    {
+     "main": "Infiltration",
+     "p": 0.0012
+    },
+    {
+     "main": "Sublimation",
+     "p": 0.0011
+    },
+    {
+     "main": "Evapotranspiration",
+     "p": 0.00092
+    },
+    {
+     "main": "Water budget",
+     "p": 0.0008
+    },
+    {
+     "main": "Hydrologic cycle",
+     "p": 0.0007
+    },
+    {
+     "main": "Rivers in the sky",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Most water is in lakes",
+    "Most fresh water is in rivers",
+    "Water is created by plants"
    ]
   }
  ],
