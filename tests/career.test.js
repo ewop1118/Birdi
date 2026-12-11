@@ -26,6 +26,12 @@ const game = (tiers, win, mode = "practice") => ({ mode, result: { win }, plays:
     const bonus = w.lines.find((l) => l[0] === "Streak bonus");
     assert.strictEqual(bonus[1], 5 * 3);   // 3rd and 4th, then (after the miss) the 3rd again
   });
+  await t("the daily bonus play counts its answer XP twice", () => {
+    const B = load();
+    const g = game(["broad", "niche"], false);
+    g.plays[1].bonus = true;
+    assert.deepStrictEqual(B.career.worth(g).lines.find((l) => l[0] === "Bonus play")[1], 40);
+  });
   await t("first award backfills from lifetime stats without double counting", () => {
     const B = load();
     // stats already include this game (recorded first): 1 win, broad+niche answers

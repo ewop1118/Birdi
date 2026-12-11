@@ -153,6 +153,9 @@
     return cur && r.rank > cur.rank ? cur : null;
   }
   // Answer streak: valid answers in a row at the end of the play list, and the longest run in the game.
+  // Daily bonus play: the 3rd prompt of every daily earns double career XP (the score is unchanged)
+  const BONUS_PLAY = 2;
+  const isBonusPlay = () => !!G && G.mode === "daily" && G.plays.length === BONUS_PLAY;
   const runOf = (plays) => { let n = 0; for (let i = plays.length - 1; i >= 0 && plays[i].tier !== "inc"; i--) n++; return n; };
   const bestRun = (plays) => { let n = 0, m = 0; for (const p of plays) { n = p.tier === "inc" ? 0 : n + 1; m = Math.max(m, n); } return m; };
   function renderHome() {
@@ -446,6 +449,7 @@
     sk.hidden = run < 2;
     sk.textContent = `${run} in a row`;
     sk.classList.toggle("hot", run >= 4);
+    $("#pBonus").hidden = !isBonusPlay();
     $("#pText").textContent = p.prompt;
     $("#pRule").innerHTML = ruleHTML(G.sp.rule);
     const ab = $("#audibleBtn");
@@ -629,7 +633,9 @@
     syncClock(at);
     const prompt = G.prompt;
     const nav = navId;
+    const bonus = isBonusPlay();
     const { r, play, prev } = G.submit(a, raw, how);
+    if (bonus) play.bonus = true;
     logAnswer(prompt, raw, a, how);
     if (G.sport === "baseball" && r.banner === "GRAND SLAM") play.slam = true;
     if (G.over) { syncClock(); t0 = null; G.result.time = Math.round(G.elapsed); }

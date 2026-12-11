@@ -36,6 +36,8 @@ window.B = window.B || {};
     let run = 0, fire = 0;
     for (const p of game.plays) { run = p.tier === "inc" ? 0 : run + 1; if (run >= 3) fire += BONUS.fire; }
     if (fire) lines.push(["Streak bonus", fire]);
+    const bonus = game.plays.filter((p) => p.bonus).reduce((n, p) => n + (PER[p.tier] || 0), 0);
+    if (bonus) lines.push(["Bonus play", bonus]);
     if (game.result && game.result.win) lines.push(["Win", BONUS.win]);
     if (game.mode === "daily") lines.push(["Daily", BONUS.daily]);
     if (opts.best) lines.push(["Personal best", BONUS.best]);

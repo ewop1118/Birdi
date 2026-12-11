@@ -512,3 +512,8 @@ Version **1.5.0**, cache stamp `?v=20261221` (daily missions, weekly W-L, World 
 - Checked: tests pass, validate gives no errors, and an Earth and Space Science baseball practice game plays to "Mercy rule!" with no errors.
 
 Version **1.6.0**, cache stamp `?v=20261222` (9 new trophies, streak XP, basketball callouts, Art History, Earth and Space Science).
+
+## Daily bonus play
+- In every daily, the 3rd prompt is a **bonus play**. A pulsing gold "★ 2× XP" chip shows on the prompt card, and that answer's career XP counts twice ("Bonus play +N" on the results XP card). The game score is unchanged, so leaderboards and sports stay fair. On phones, the chip takes the place of the play number and the streak chip, so the header stays on one line (checked at 375 px: 30 px tall).
+- Veterans (5+ games) no longer see the 3-step "How to play" explainer on home. The Full rules button stays.
+- Checked: new unit test; in the browser the chip shows on play 3 and is gone on play 4, and the results XP card showed "Bonus play +40". No errors.

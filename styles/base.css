@@ -435,3 +435,7 @@ body.crt::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-e
 .missions li.done span { text-decoration: line-through; opacity: .6; }
 .missions li.done i { color: #3ddc84; }
 .missions .ms-f { margin: 6px 0 0; font-size: .8em; }
+/* daily bonus play chip */
+.pbonus { padding: 2px 8px; border: 2px solid #ffd23a; color: #ffd23a; font-weight: 800; font-size: .85em; animation: hotpulse 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pbonus { animation: none; } }
+@media (max-width: 480px) { .pmeta:has(.pbonus:not([hidden])) .pnum, .pmeta:has(.pbonus:not([hidden])) .pstreak { display: none; } }
