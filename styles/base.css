@@ -439,3 +439,4 @@ body.crt::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-e
 .pbonus { padding: 2px 8px; border: 2px solid #ffd23a; color: #ffd23a; font-weight: 800; font-size: .85em; animation: hotpulse 1.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .pbonus { animation: none; } }
 @media (max-width: 480px) { .pmeta:has(.pbonus:not([hidden])) .pnum, .pmeta:has(.pbonus:not([hidden])) .pstreak { display: none; } }
+.quick-start { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; }

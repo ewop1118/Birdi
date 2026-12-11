@@ -349,6 +349,7 @@
     $("#setupTitle").textContent = editing ? "Edit your team" : "Build your team";
     $("#setupLead").textContent = editing ? "Changes show up on the field, scoreboard and end zones right away." : "Pick a name, colors and a touchdown celebration. You can change these any time.";
     $("#setupCancel").hidden = !editing;
+    $("#quickStartRow").hidden = !!TEAM;
     $("#fTeam").value = TEAM ? draft.team : "";
     $("#fCity").value = TEAM ? draft.city : "";
     const sw = (id, list, key, label) => {
@@ -1281,6 +1282,18 @@
     else nav("/");
   });
   $("#setupCancel").addEventListener("click", back);
+  // First visit: skip the form and the playbook picker, straight into a game with the default team.
+  $("#quickStart").addEventListener("click", () => {
+    readDraft();
+    TEAM = draft;
+    db.team.save(TEAM);
+    applySkin();
+    B.sfx.unlock(); B.sfx.play("badge");
+    toast(`Welcome to the league, ${esc(TEAM.city)} ${esc(TEAM.team)}!`, "gold");
+    if (!pending) pending = { md: "daily", sp: "" };
+    if (!B.data.loaded(set)) chooseSet(B.data.info(set) ? set : "general");
+    else { const p = pending; pending = null; play(p.md, p.sp); }
+  });
 
   // Typing and submitting
   const ans = $("#ans");

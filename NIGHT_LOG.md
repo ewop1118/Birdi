@@ -517,3 +517,7 @@ Version **1.6.0**, cache stamp `?v=20261222` (9 new trophies, streak XP, basketb
 - In every daily, the 3rd prompt is a **bonus play**. A pulsing gold "★ 2× XP" chip shows on the prompt card, and that answer's career XP counts twice ("Bonus play +N" on the results XP card). The game score is unchanged, so leaderboards and sports stay fair. On phones, the chip takes the place of the play number and the streak chip, so the header stays on one line (checked at 375 px: 30 px tall).
 - Veterans (5+ games) no longer see the 3-step "How to play" explainer on home. The Full rules button stays.
 - Checked: new unit test; in the browser the chip shows on play 3 and is gone on play 4, and the results XP card showed "Bonus play +40". No errors.
+
+## "Play now" for first-time players
+- A brand-new player who tapped Play used to face the full team form, then the playbook picker, before the first snap. The team screen now has a big **▶ Play now** button at the top (first visit only). It saves the default Riverside Hawks, picks General Knowledge and starts today's daily, with the tutorial on top. The full form is still right below for anyone who wants to customize.
+- Checked in a phone browser from empty storage: Play → Play now → football daily with the tutorial, team saved, no errors.
