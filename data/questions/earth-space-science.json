@@ -1,0 +1,6022 @@
+{
+ "id": "earth-space-science",
+ "name": "Earth and Space Science",
+ "category": "Science",
+ "categoryId": "science",
+ "questions": [
+  {
+   "id": "earth-space-science:rock",
+   "prompt": "Name a type of rock.",
+   "topic": "Rocks and Minerals",
+   "answers": [
+    {
+     "main": "Granite",
+     "p": 0.13
+    },
+    {
+     "main": "Basalt",
+     "p": 0.12
+    },
+    {
+     "main": "Marble",
+     "p": 0.1
+    },
+    {
+     "main": "Limestone",
+     "p": 0.086
+    },
+    {
+     "main": "Sandstone",
+     "p": 0.074
+    },
+    {
+     "main": "Obsidian",
+     "p": 0.063
+    },
+    {
+     "main": "Pumice",
+     "p": 0.054
+    },
+    {
+     "main": "Slate",
+     "p": 0.032
+    },
+    {
+     "main": "Shale",
+     "p": 0.029
+    },
+    {
+     "main": "Quartzite",
+     "p": 0.026
+    },
+    {
+     "main": "Coal",
+     "p": 0.023
+    },
+    {
+     "main": "Gneiss",
+     "p": 0.02
+    },
+    {
+     "main": "Schist",
+     "p": 0.018
+    },
+    {
+     "main": "Conglomerate",
+     "p": 0.016
+    },
+    {
+     "main": "Chalk",
+     "p": 0.014
+    },
+    {
+     "main": "Gabbro",
+     "p": 0.013
+    },
+    {
+     "main": "Andesite",
+     "p": 0.011
+    },
+    {
+     "main": "Rhyolite",
+     "p": 0.01
+    },
+    {
+     "main": "Diorite",
+     "p": 0.0016
+    },
+    {
+     "main": "Breccia",
+     "p": 0.0014
+    },
+    {
+     "main": "Tuff",
+     "p": 0.0012
+    },
+    {
+     "main": "Scoria",
+     "p": 0.0011
+    },
+    {
+     "main": "Mudstone",
+     "p": 0.00093
+    },
+    {
+     "main": "Flint",
+     "p": 0.00081
+    },
+    {
+     "main": "Chert",
+     "p": 0.0007
+    },
+    {
+     "main": "Peridotite",
+     "p": 0.00061
+    },
+    {
+     "main": "Siltstone",
+     "p": 0.00053
+    },
+    {
+     "main": "Travertine",
+     "p": 0.00046
+    },
+    {
+     "main": "Soapstone",
+     "p": 0.0004
+    },
+    {
+     "main": "Phyllite",
+     "p": 0.00035
+    },
+    {
+     "main": "Anthracite",
+     "p": 0.0003
+    },
+    {
+     "main": "Dolostone",
+     "p": 0.00026
+    }
+   ],
+   "decoys": [
+    "Quartz",
+    "Diamond",
+    "Magma"
+   ]
+  },
+  {
+   "id": "earth-space-science:mineral",
+   "prompt": "Name a mineral.",
+   "topic": "Rocks and Minerals",
+   "answers": [
+    {
+     "main": "Quartz",
+     "p": 0.13
+    },
+    {
+     "main": "Diamond",
+     "p": 0.12
+    },
+    {
+     "main": "Feldspar",
+     "p": 0.1
+    },
+    {
+     "main": "Mica",
+     "p": 0.086
+    },
+    {
+     "main": "Calcite",
+     "p": 0.074
+    },
+    {
+     "main": "Talc",
+     "p": 0.063
+    },
+    {
+     "main": "Gypsum",
+     "p": 0.054
+    },
+    {
+     "main": "Halite",
+     "aliases": [
+      "Rock salt"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Pyrite",
+     "aliases": [
+      "Fool's gold"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Graphite",
+     "p": 0.026
+    },
+    {
+     "main": "Hematite",
+     "p": 0.023
+    },
+    {
+     "main": "Magnetite",
+     "p": 0.02
+    },
+    {
+     "main": "Fluorite",
+     "p": 0.018
+    },
+    {
+     "main": "Corundum",
+     "p": 0.016
+    },
+    {
+     "main": "Topaz",
+     "p": 0.014
+    },
+    {
+     "main": "Olivine",
+     "p": 0.013
+    },
+    {
+     "main": "Galena",
+     "p": 0.011
+    },
+    {
+     "main": "Malachite",
+     "p": 0.01
+    },
+    {
+     "main": "Garnet",
+     "p": 0.0016
+    },
+    {
+     "main": "Hornblende",
+     "p": 0.0014
+    },
+    {
+     "main": "Orthoclase",
+     "p": 0.0012
+    },
+    {
+     "main": "Apatite",
+     "p": 0.0011
+    },
+    {
+     "main": "Sulfur",
+     "aliases": [
+      "Sulphur"
+     ],
+     "p": 0.00093
+    },
+    {
+     "main": "Biotite",
+     "p": 0.00081
+    },
+    {
+     "main": "Muscovite",
+     "p": 0.0007
+    },
+    {
+     "main": "Azurite",
+     "p": 0.00061
+    },
+    {
+     "main": "Sphalerite",
+     "p": 0.00053
+    },
+    {
+     "main": "Chalcopyrite",
+     "p": 0.00046
+    },
+    {
+     "main": "Beryl",
+     "p": 0.0004
+    },
+    {
+     "main": "Tourmaline",
+     "p": 0.00035
+    },
+    {
+     "main": "Kaolinite",
+     "p": 0.0003
+    },
+    {
+     "main": "Dolomite",
+     "p": 0.00026
+    },
+    {
+     "main": "Cinnabar",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Granite",
+    "Marble",
+    "Obsidian"
+   ]
+  },
+  {
+   "id": "earth-space-science:earth-layer",
+   "prompt": "Name a layer or part of Earth's interior.",
+   "topic": "Earth's Structure",
+   "answers": [
+    {
+     "main": "Crust",
+     "p": 0.2
+    },
+    {
+     "main": "Mantle",
+     "p": 0.17
+    },
+    {
+     "main": "Inner core",
+     "p": 0.15
+    },
+    {
+     "main": "Outer core",
+     "p": 0.13
+    },
+    {
+     "main": "Core",
+     "p": 0.048
+    },
+    {
+     "main": "Lithosphere",
+     "p": 0.043
+    },
+    {
+     "main": "Asthenosphere",
+     "p": 0.038
+    },
+    {
+     "main": "Upper mantle",
+     "p": 0.034
+    },
+    {
+     "main": "Lower mantle",
+     "p": 0.03
+    },
+    {
+     "main": "Oceanic crust",
+     "p": 0.0024
+    },
+    {
+     "main": "Continental crust",
+     "p": 0.0021
+    },
+    {
+     "main": "Mesosphere",
+     "p": 0.0018
+    },
+    {
+     "main": "Moho",
+     "aliases": [
+      "Mohorovičić discontinuity",
+      "Mohorovicic discontinuity"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Transition zone",
+     "p": 0.0014
+    },
+    {
+     "main": "Gutenberg discontinuity",
+     "p": 0.0012
+    },
+    {
+     "main": "Lehmann discontinuity",
+     "p": 0.001
+    },
+    {
+     "main": "D'' layer",
+     "aliases": [
+      "D double prime"
+     ],
+     "p": 0.0009
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:atmosphere-layer",
+   "prompt": "Name a layer or part of Earth's atmosphere.",
+   "topic": "Weather and Climate",
+   "answers": [
+    {
+     "main": "Troposphere",
+     "p": 0.2
+    },
+    {
+     "main": "Stratosphere",
+     "p": 0.17
+    },
+    {
+     "main": "Mesosphere",
+     "p": 0.15
+    },
+    {
+     "main": "Thermosphere",
+     "p": 0.13
+    },
+    {
+     "main": "Exosphere",
+     "p": 0.048
+    },
+    {
+     "main": "Ozone layer",
+     "p": 0.043
+    },
+    {
+     "main": "Ionosphere",
+     "p": 0.038
+    },
+    {
+     "main": "Tropopause",
+     "p": 0.034
+    },
+    {
+     "main": "Stratopause",
+     "p": 0.03
+    },
+    {
+     "main": "Mesopause",
+     "p": 0.0024
+    },
+    {
+     "main": "Magnetosphere",
+     "p": 0.0021
+    },
+    {
+     "main": "Homosphere",
+     "p": 0.0018
+    },
+    {
+     "main": "Heterosphere",
+     "p": 0.0016
+    },
+    {
+     "main": "Planetary boundary layer",
+     "aliases": [
+      "Boundary layer"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Kármán line",
+     "aliases": [
+      "Karman line"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Thermopause",
+     "p": 0.001
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:cloud",
+   "prompt": "Name a type of cloud.",
+   "topic": "Weather and Climate",
+   "answers": [
+    {
+     "main": "Cumulus",
+     "p": 0.16
+    },
+    {
+     "main": "Cirrus",
+     "p": 0.14
+    },
+    {
+     "main": "Stratus",
+     "p": 0.12
+    },
+    {
+     "main": "Cumulonimbus",
+     "p": 0.1
+    },
+    {
+     "main": "Nimbostratus",
+     "p": 0.09
+    },
+    {
+     "main": "Altostratus",
+     "p": 0.039
+    },
+    {
+     "main": "Altocumulus",
+     "p": 0.035
+    },
+    {
+     "main": "Stratocumulus",
+     "p": 0.031
+    },
+    {
+     "main": "Cirrostratus",
+     "p": 0.028
+    },
+    {
+     "main": "Cirrocumulus",
+     "p": 0.025
+    },
+    {
+     "main": "Fog",
+     "p": 0.022
+    },
+    {
+     "main": "Lenticular",
+     "aliases": [
+      "Lenticular cloud"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Mammatus",
+     "p": 0.017
+    },
+    {
+     "main": "Contrail",
+     "p": 0.002
+    },
+    {
+     "main": "Funnel cloud",
+     "p": 0.0017
+    },
+    {
+     "main": "Shelf cloud",
+     "p": 0.0015
+    },
+    {
+     "main": "Wall cloud",
+     "p": 0.0013
+    },
+    {
+     "main": "Noctilucent",
+     "aliases": [
+      "Noctilucent cloud"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Roll cloud",
+     "p": 0.00098
+    },
+    {
+     "main": "Nacreous",
+     "aliases": [
+      "Polar stratospheric cloud"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "Kelvin-Helmholtz cloud",
+     "aliases": [
+      "Kelvin-Helmholtz"
+     ],
+     "p": 0.00074
+    },
+    {
+     "main": "Pileus",
+     "p": 0.00065
+    },
+    {
+     "main": "Pyrocumulus",
+     "p": 0.00056
+    },
+    {
+     "main": "Asperitas",
+     "p": 0.00049
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:weather-instrument",
+   "prompt": "Name an instrument used to measure weather.",
+   "topic": "Weather and Climate",
+   "answers": [
+    {
+     "main": "Thermometer",
+     "p": 0.17
+    },
+    {
+     "main": "Barometer",
+     "p": 0.14
+    },
+    {
+     "main": "Anemometer",
+     "p": 0.12
+    },
+    {
+     "main": "Rain gauge",
+     "p": 0.11
+    },
+    {
+     "main": "Hygrometer",
+     "p": 0.092
+    },
+    {
+     "main": "Weather vane",
+     "aliases": [
+      "Wind vane"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Weather balloon",
+     "p": 0.036
+    },
+    {
+     "main": "Doppler radar",
+     "aliases": [
+      "Radar",
+      "Weather radar"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Weather satellite",
+     "aliases": [
+      "Satellite"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Psychrometer",
+     "p": 0.025
+    },
+    {
+     "main": "Radiosonde",
+     "p": 0.022
+    },
+    {
+     "main": "Wind sock",
+     "aliases": [
+      "Windsock"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Ceilometer",
+     "p": 0.002
+    },
+    {
+     "main": "Pyranometer",
+     "p": 0.0018
+    },
+    {
+     "main": "Sunshine recorder",
+     "aliases": [
+      "Campbell-Stokes recorder"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Snow gauge",
+     "p": 0.0013
+    },
+    {
+     "main": "Barograph",
+     "p": 0.0012
+    },
+    {
+     "main": "Thermograph",
+     "p": 0.001
+    },
+    {
+     "main": "Lidar",
+     "p": 0.00087
+    },
+    {
+     "main": "Disdrometer",
+     "p": 0.00076
+    },
+    {
+     "main": "Transmissometer",
+     "p": 0.00066
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:weather-term",
+   "prompt": "Name a weather term about fronts, air masses, winds or pressure.",
+   "topic": "Weather and Climate",
+   "answers": [
+    {
+     "main": "Cold front",
+     "p": 0.15
+    },
+    {
+     "main": "Warm front",
+     "p": 0.13
+    },
+    {
+     "main": "Jet stream",
+     "p": 0.11
+    },
+    {
+     "main": "High pressure",
+     "aliases": [
+      "High-pressure system"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Low pressure",
+     "aliases": [
+      "Low-pressure system"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Stationary front",
+     "p": 0.07
+    },
+    {
+     "main": "Occluded front",
+     "p": 0.036
+    },
+    {
+     "main": "Trade winds",
+     "p": 0.032
+    },
+    {
+     "main": "El Niño",
+     "aliases": [
+      "El Nino"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "La Niña",
+     "aliases": [
+      "La Nina"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Monsoon",
+     "p": 0.022
+    },
+    {
+     "main": "Polar vortex",
+     "p": 0.02
+    },
+    {
+     "main": "Westerlies",
+     "aliases": [
+      "Prevailing westerlies"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Sea breeze",
+     "p": 0.016
+    },
+    {
+     "main": "Land breeze",
+     "p": 0.014
+    },
+    {
+     "main": "Maritime tropical",
+     "p": 0.0018
+    },
+    {
+     "main": "Continental polar",
+     "p": 0.0015
+    },
+    {
+     "main": "Maritime polar",
+     "p": 0.0013
+    },
+    {
+     "main": "Continental tropical",
+     "p": 0.0012
+    },
+    {
+     "main": "Dry line",
+     "p": 0.001
+    },
+    {
+     "main": "Coriolis effect",
+     "p": 0.00088
+    },
+    {
+     "main": "Chinook",
+     "aliases": [
+      "Chinook wind"
+     ],
+     "p": 0.00077
+    },
+    {
+     "main": "Santa Ana winds",
+     "p": 0.00067
+    },
+    {
+     "main": "Doldrums",
+     "p": 0.00058
+    },
+    {
+     "main": "Horse latitudes",
+     "p": 0.00051
+    },
+    {
+     "main": "Polar easterlies",
+     "p": 0.00044
+    },
+    {
+     "main": "Isobar",
+     "p": 0.00038
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:plate-tectonics",
+   "prompt": "Name a feature or term from plate tectonics.",
+   "topic": "Plate Tectonics",
+   "answers": [
+    {
+     "main": "Earthquake",
+     "p": 0.15
+    },
+    {
+     "main": "Volcano",
+     "p": 0.13
+    },
+    {
+     "main": "Fault",
+     "p": 0.11
+    },
+    {
+     "main": "Subduction zone",
+     "aliases": [
+      "Subduction"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Mid-ocean ridge",
+     "p": 0.081
+    },
+    {
+     "main": "Trench",
+     "aliases": [
+      "Ocean trench"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Convergent boundary",
+     "p": 0.035
+    },
+    {
+     "main": "Divergent boundary",
+     "p": 0.032
+    },
+    {
+     "main": "Transform boundary",
+     "p": 0.028
+    },
+    {
+     "main": "Rift valley",
+     "p": 0.025
+    },
+    {
+     "main": "Pangaea",
+     "p": 0.022
+    },
+    {
+     "main": "Continental drift",
+     "p": 0.02
+    },
+    {
+     "main": "Seafloor spreading",
+     "p": 0.018
+    },
+    {
+     "main": "Hot spot",
+     "p": 0.016
+    },
+    {
+     "main": "Ring of Fire",
+     "p": 0.014
+    },
+    {
+     "main": "Mountain range",
+     "p": 0.0018
+    },
+    {
+     "main": "Island arc",
+     "p": 0.0015
+    },
+    {
+     "main": "Transform fault",
+     "p": 0.0013
+    },
+    {
+     "main": "Mantle convection",
+     "aliases": [
+      "Convection currents"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Slab pull",
+     "p": 0.001
+    },
+    {
+     "main": "Ridge push",
+     "p": 0.00088
+    },
+    {
+     "main": "Paleomagnetism",
+     "aliases": [
+      "Magnetic striping"
+     ],
+     "p": 0.00077
+    },
+    {
+     "main": "Supercontinent",
+     "p": 0.00067
+    },
+    {
+     "main": "Accretion",
+     "aliases": [
+      "Accretionary wedge"
+     ],
+     "p": 0.00058
+    },
+    {
+     "main": "Orogeny",
+     "p": 0.00051
+    },
+    {
+     "main": "Gondwana",
+     "p": 0.00044
+    },
+    {
+     "main": "Laurasia",
+     "p": 0.00038
+    },
+    {
+     "main": "Rodinia",
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:tectonic-plate",
+   "prompt": "Name a tectonic plate.",
+   "topic": "Plate Tectonics",
+   "answers": [
+    {
+     "main": "Pacific Plate",
+     "aliases": [
+      "Pacific"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "North American Plate",
+     "aliases": [
+      "North American"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Eurasian Plate",
+     "aliases": [
+      "Eurasian"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "African Plate",
+     "aliases": [
+      "African"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "South American Plate",
+     "aliases": [
+      "South American"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Antarctic Plate",
+     "aliases": [
+      "Antarctic"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Indo-Australian Plate",
+     "aliases": [
+      "Indo-Australian"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Nazca Plate",
+     "aliases": [
+      "Nazca"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Indian Plate",
+     "aliases": [
+      "Indian"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Australian Plate",
+     "aliases": [
+      "Australian"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Philippine Sea Plate",
+     "aliases": [
+      "Philippine Sea"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Arabian Plate",
+     "aliases": [
+      "Arabian"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Cocos Plate",
+     "aliases": [
+      "Cocos"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Caribbean Plate",
+     "aliases": [
+      "Caribbean"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Juan de Fuca Plate",
+     "aliases": [
+      "Juan de Fuca"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Scotia Plate",
+     "aliases": [
+      "Scotia"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Somali Plate",
+     "aliases": [
+      "Somali"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Anatolian Plate",
+     "aliases": [
+      "Anatolian"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Okhotsk Plate",
+     "aliases": [
+      "Okhotsk"
+     ],
+     "p": 0.00098
+    },
+    {
+     "main": "Sunda Plate",
+     "aliases": [
+      "Sunda"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "Amur Plate",
+     "aliases": [
+      "Amur"
+     ],
+     "p": 0.00074
+    },
+    {
+     "main": "Burma Plate",
+     "aliases": [
+      "Burma"
+     ],
+     "p": 0.00065
+    },
+    {
+     "main": "Yangtze Plate",
+     "aliases": [
+      "Yangtze"
+     ],
+     "p": 0.00056
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:earthquake-term",
+   "prompt": "Name a term related to earthquakes.",
+   "topic": "Plate Tectonics",
+   "answers": [
+    {
+     "main": "Epicenter",
+     "p": 0.15
+    },
+    {
+     "main": "Fault",
+     "p": 0.13
+    },
+    {
+     "main": "Seismograph",
+     "aliases": [
+      "Seismometer"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Aftershock",
+     "p": 0.094
+    },
+    {
+     "main": "Tsunami",
+     "p": 0.081
+    },
+    {
+     "main": "Magnitude",
+     "p": 0.07
+    },
+    {
+     "main": "Richter scale",
+     "p": 0.036
+    },
+    {
+     "main": "Seismic waves",
+     "p": 0.032
+    },
+    {
+     "main": "P wave",
+     "aliases": [
+      "Primary wave"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "S wave",
+     "aliases": [
+      "Secondary wave"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Focus",
+     "aliases": [
+      "Hypocenter"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Foreshock",
+     "p": 0.02
+    },
+    {
+     "main": "Surface waves",
+     "p": 0.018
+    },
+    {
+     "main": "Fault line",
+     "p": 0.016
+    },
+    {
+     "main": "Liquefaction",
+     "p": 0.014
+    },
+    {
+     "main": "Tectonic plates",
+     "p": 0.0018
+    },
+    {
+     "main": "Seismogram",
+     "p": 0.0015
+    },
+    {
+     "main": "Love wave",
+     "p": 0.0013
+    },
+    {
+     "main": "Rayleigh wave",
+     "p": 0.0012
+    },
+    {
+     "main": "Strike-slip fault",
+     "p": 0.001
+    },
+    {
+     "main": "Normal fault",
+     "p": 0.00088
+    },
+    {
+     "main": "Reverse fault",
+     "p": 0.00077
+    },
+    {
+     "main": "Thrust fault",
+     "p": 0.00067
+    },
+    {
+     "main": "Shadow zone",
+     "p": 0.00058
+    },
+    {
+     "main": "Intensity",
+     "p": 0.00051
+    },
+    {
+     "main": "Megathrust",
+     "p": 0.00044
+    },
+    {
+     "main": "Moment magnitude scale",
+     "p": 0.00038
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:volcano",
+   "prompt": "Name a famous volcano.",
+   "topic": "Volcanoes",
+   "answers": [
+    {
+     "main": "Mount Vesuvius",
+     "aliases": [
+      "Vesuvius"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Mount St. Helens",
+     "aliases": [
+      "Mount Saint Helens",
+      "St. Helens"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Mount Fuji",
+     "aliases": [
+      "Fuji"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Kīlauea",
+     "aliases": [
+      "Kilauea"
+     ],
+     "p": 0.088
+    },
+    {
+     "main": "Mauna Loa",
+     "p": 0.076
+    },
+    {
+     "main": "Krakatoa",
+     "aliases": [
+      "Krakatau"
+     ],
+     "p": 0.065
+    },
+    {
+     "main": "Mount Etna",
+     "aliases": [
+      "Etna"
+     ],
+     "p": 0.056
+    },
+    {
+     "main": "Yellowstone",
+     "aliases": [
+      "Yellowstone Caldera"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Mount Kilimanjaro",
+     "aliases": [
+      "Kilimanjaro"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Mount Pinatubo",
+     "aliases": [
+      "Pinatubo"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Mount Rainier",
+     "aliases": [
+      "Rainier"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Eyjafjallajökull",
+     "aliases": [
+      "Eyjafjallajokull"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Mauna Kea",
+     "p": 0.019
+    },
+    {
+     "main": "Mount Tambora",
+     "aliases": [
+      "Tambora"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Mount Pelée",
+     "aliases": [
+      "Mount Pelee",
+      "Pelee"
+     ],
+     "p": 0.015
+    },
+    {
+     "main": "Popocatépetl",
+     "aliases": [
+      "Popocatepetl"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Stromboli",
+     "p": 0.0017
+    },
+    {
+     "main": "Hunga Tonga",
+     "aliases": [
+      "Hunga Tonga-Hunga Ha'apai"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Mount Erebus",
+     "aliases": [
+      "Erebus"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Cotopaxi",
+     "p": 0.0011
+    },
+    {
+     "main": "Mount Shasta",
+     "aliases": [
+      "Shasta"
+     ],
+     "p": 0.00095
+    },
+    {
+     "main": "Paricutín",
+     "aliases": [
+      "Paricutin"
+     ],
+     "p": 0.00083
+    },
+    {
+     "main": "Nevado del Ruiz",
+     "p": 0.00072
+    },
+    {
+     "main": "Hekla",
+     "p": 0.00063
+    },
+    {
+     "main": "Mount Hood",
+     "p": 0.00054
+    },
+    {
+     "main": "Sakurajima",
+     "p": 0.00047
+    },
+    {
+     "main": "Santorini",
+     "aliases": [
+      "Thera"
+     ],
+     "p": 0.00041
+    },
+    {
+     "main": "Mount Merapi",
+     "aliases": [
+      "Merapi"
+     ],
+     "p": 0.00036
+    },
+    {
+     "main": "Olympus Mons",
+     "p": 0.00031
+    },
+    {
+     "main": "Surtsey",
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:volcanic-feature",
+   "prompt": "Name a type of volcano or volcanic feature.",
+   "topic": "Volcanoes",
+   "answers": [
+    {
+     "main": "Lava",
+     "p": 0.15
+    },
+    {
+     "main": "Magma",
+     "p": 0.13
+    },
+    {
+     "main": "Crater",
+     "p": 0.11
+    },
+    {
+     "main": "Ash",
+     "aliases": [
+      "Volcanic ash"
+     ],
+     "p": 0.093
+    },
+    {
+     "main": "Shield volcano",
+     "p": 0.08
+    },
+    {
+     "main": "Cinder cone",
+     "p": 0.069
+    },
+    {
+     "main": "Stratovolcano",
+     "aliases": [
+      "Composite volcano"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Caldera",
+     "p": 0.031
+    },
+    {
+     "main": "Vent",
+     "p": 0.028
+    },
+    {
+     "main": "Magma chamber",
+     "p": 0.025
+    },
+    {
+     "main": "Pyroclastic flow",
+     "p": 0.022
+    },
+    {
+     "main": "Lava dome",
+     "p": 0.02
+    },
+    {
+     "main": "Geyser",
+     "p": 0.017
+    },
+    {
+     "main": "Hot spring",
+     "p": 0.015
+    },
+    {
+     "main": "Lahar",
+     "p": 0.014
+    },
+    {
+     "main": "Fumarole",
+     "p": 0.012
+    },
+    {
+     "main": "Lava tube",
+     "p": 0.0017
+    },
+    {
+     "main": "Fissure",
+     "p": 0.0015
+    },
+    {
+     "main": "Supervolcano",
+     "p": 0.0013
+    },
+    {
+     "main": "Pumice",
+     "p": 0.0012
+    },
+    {
+     "main": "Volcanic bomb",
+     "p": 0.001
+    },
+    {
+     "main": "Tephra",
+     "p": 0.00087
+    },
+    {
+     "main": "Lapilli",
+     "p": 0.00076
+    },
+    {
+     "main": "Pahoehoe",
+     "p": 0.00066
+    },
+    {
+     "main": "ʻAʻā",
+     "aliases": [
+      "Aa",
+      "A'a"
+     ],
+     "p": 0.00057
+    },
+    {
+     "main": "Pillow lava",
+     "p": 0.0005
+    },
+    {
+     "main": "Maar",
+     "p": 0.00043
+    },
+    {
+     "main": "Mudpot",
+     "p": 0.00038
+    },
+    {
+     "main": "Lava lake",
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:geologic-time",
+   "prompt": "Name a unit of geologic time (an eon, era, period or epoch).",
+   "topic": "Earth History",
+   "answers": [
+    {
+     "main": "Jurassic",
+     "p": 0.14
+    },
+    {
+     "main": "Cretaceous",
+     "p": 0.12
+    },
+    {
+     "main": "Triassic",
+     "p": 0.1
+    },
+    {
+     "main": "Precambrian",
+     "p": 0.088
+    },
+    {
+     "main": "Paleozoic",
+     "p": 0.076
+    },
+    {
+     "main": "Mesozoic",
+     "p": 0.065
+    },
+    {
+     "main": "Cenozoic",
+     "p": 0.056
+    },
+    {
+     "main": "Cambrian",
+     "p": 0.033
+    },
+    {
+     "main": "Permian",
+     "p": 0.03
+    },
+    {
+     "main": "Carboniferous",
+     "p": 0.026
+    },
+    {
+     "main": "Devonian",
+     "p": 0.023
+    },
+    {
+     "main": "Ice Age",
+     "aliases": [
+      "Pleistocene"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Holocene",
+     "p": 0.019
+    },
+    {
+     "main": "Silurian",
+     "p": 0.016
+    },
+    {
+     "main": "Ordovician",
+     "p": 0.015
+    },
+    {
+     "main": "Quaternary",
+     "p": 0.013
+    },
+    {
+     "main": "Neogene",
+     "p": 0.0017
+    },
+    {
+     "main": "Paleogene",
+     "p": 0.0014
+    },
+    {
+     "main": "Eocene",
+     "p": 0.0013
+    },
+    {
+     "main": "Miocene",
+     "p": 0.0011
+    },
+    {
+     "main": "Pliocene",
+     "p": 0.00095
+    },
+    {
+     "main": "Oligocene",
+     "p": 0.00083
+    },
+    {
+     "main": "Paleocene",
+     "p": 0.00072
+    },
+    {
+     "main": "Hadean",
+     "p": 0.00063
+    },
+    {
+     "main": "Archean",
+     "p": 0.00054
+    },
+    {
+     "main": "Proterozoic",
+     "p": 0.00047
+    },
+    {
+     "main": "Phanerozoic",
+     "p": 0.00041
+    },
+    {
+     "main": "Ediacaran",
+     "p": 0.00036
+    },
+    {
+     "main": "Tertiary",
+     "p": 0.00031
+    },
+    {
+     "main": "Cryogenian",
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:fossil",
+   "prompt": "Name a type of fossil or a famous fossil find.",
+   "topic": "Earth History",
+   "answers": [
+    {
+     "main": "Dinosaur bones",
+     "p": 0.15
+    },
+    {
+     "main": "Trilobite",
+     "p": 0.13
+    },
+    {
+     "main": "Amber",
+     "p": 0.11
+    },
+    {
+     "main": "Ammonite",
+     "p": 0.094
+    },
+    {
+     "main": "Petrified wood",
+     "p": 0.081
+    },
+    {
+     "main": "Shark teeth",
+     "aliases": [
+      "Shark tooth",
+      "Megalodon tooth"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Footprints",
+     "aliases": [
+      "Dinosaur footprints"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Trace fossil",
+     "p": 0.032
+    },
+    {
+     "main": "Mold fossil",
+     "aliases": [
+      "Mold"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Cast fossil",
+     "aliases": [
+      "Cast"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Coprolite",
+     "p": 0.022
+    },
+    {
+     "main": "Mammoth",
+     "aliases": [
+      "Woolly mammoth"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Archaeopteryx",
+     "p": 0.018
+    },
+    {
+     "main": "Lucy",
+     "p": 0.016
+    },
+    {
+     "main": "Stromatolite",
+     "aliases": [
+      "Stromatolites"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Index fossil",
+     "p": 0.0018
+    },
+    {
+     "main": "Brachiopod",
+     "p": 0.0015
+    },
+    {
+     "main": "Crinoid",
+     "p": 0.0013
+    },
+    {
+     "main": "Carbon film",
+     "p": 0.0012
+    },
+    {
+     "main": "Body fossil",
+     "p": 0.001
+    },
+    {
+     "main": "Coral",
+     "p": 0.00088
+    },
+    {
+     "main": "Sue",
+     "aliases": [
+      "Sue the T. rex"
+     ],
+     "p": 0.00077
+    },
+    {
+     "main": "La Brea Tar Pits",
+     "p": 0.00067
+    },
+    {
+     "main": "Burgess Shale",
+     "p": 0.00058
+    },
+    {
+     "main": "Ichthyosaur",
+     "p": 0.00051
+    },
+    {
+     "main": "Fern fossil",
+     "p": 0.00044
+    },
+    {
+     "main": "Mary Anning's Ichthyosaur",
+     "p": 0.00038
+    },
+    {
+     "main": "Tiktaalik",
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:weathering-erosion",
+   "prompt": "Name an agent or type of weathering or erosion.",
+   "topic": "Earth's Surface",
+   "answers": [
+    {
+     "main": "Water",
+     "p": 0.15
+    },
+    {
+     "main": "Wind",
+     "p": 0.13
+    },
+    {
+     "main": "Ice",
+     "aliases": [
+      "Glaciers",
+      "Glacier"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Gravity",
+     "p": 0.094
+    },
+    {
+     "main": "Rain",
+     "p": 0.081
+    },
+    {
+     "main": "Waves",
+     "p": 0.07
+    },
+    {
+     "main": "Rivers",
+     "p": 0.036
+    },
+    {
+     "main": "Plant roots",
+     "aliases": [
+      "Roots"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Frost wedging",
+     "aliases": [
+      "Ice wedging"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Acid rain",
+     "p": 0.025
+    },
+    {
+     "main": "Chemical weathering",
+     "p": 0.022
+    },
+    {
+     "main": "Mechanical weathering",
+     "aliases": [
+      "Physical weathering"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Abrasion",
+     "p": 0.018
+    },
+    {
+     "main": "Oxidation",
+     "aliases": [
+      "Rust"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Landslides",
+     "aliases": [
+      "Landslide"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Mass wasting",
+     "p": 0.0018
+    },
+    {
+     "main": "Animals",
+     "aliases": [
+      "Burrowing animals"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Temperature changes",
+     "p": 0.0013
+    },
+    {
+     "main": "Lichens",
+     "p": 0.0012
+    },
+    {
+     "main": "Exfoliation",
+     "p": 0.001
+    },
+    {
+     "main": "Carbonation",
+     "p": 0.00088
+    },
+    {
+     "main": "Hydrolysis",
+     "p": 0.00077
+    },
+    {
+     "main": "Salt wedging",
+     "p": 0.00067
+    },
+    {
+     "main": "Humans",
+     "p": 0.00058
+    },
+    {
+     "main": "Freeze-thaw",
+     "p": 0.00051
+    },
+    {
+     "main": "Mudflows",
+     "aliases": [
+      "Mudflow"
+     ],
+     "p": 0.00044
+    },
+    {
+     "main": "Creep",
+     "aliases": [
+      "Soil creep"
+     ],
+     "p": 0.00038
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:landform",
+   "prompt": "Name a landform shaped by water, wind or ice.",
+   "topic": "Earth's Surface",
+   "answers": [
+    {
+     "main": "Canyon",
+     "p": 0.13
+    },
+    {
+     "main": "Valley",
+     "p": 0.11
+    },
+    {
+     "main": "Delta",
+     "p": 0.099
+    },
+    {
+     "main": "Cave",
+     "p": 0.085
+    },
+    {
+     "main": "Waterfall",
+     "p": 0.073
+    },
+    {
+     "main": "Sand dune",
+     "aliases": [
+      "Dune"
+     ],
+     "p": 0.063
+    },
+    {
+     "main": "Beach",
+     "p": 0.054
+    },
+    {
+     "main": "Fjord",
+     "p": 0.032
+    },
+    {
+     "main": "Moraine",
+     "p": 0.028
+    },
+    {
+     "main": "Meander",
+     "p": 0.025
+    },
+    {
+     "main": "Oxbow lake",
+     "p": 0.023
+    },
+    {
+     "main": "Floodplain",
+     "p": 0.02
+    },
+    {
+     "main": "Sandbar",
+     "p": 0.018
+    },
+    {
+     "main": "Arch",
+     "aliases": [
+      "Natural arch"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Sea stack",
+     "p": 0.014
+    },
+    {
+     "main": "Mesa",
+     "p": 0.013
+    },
+    {
+     "main": "Butte",
+     "p": 0.011
+    },
+    {
+     "main": "Stalactite",
+     "p": 0.01
+    },
+    {
+     "main": "Stalagmite",
+     "p": 0.0089
+    },
+    {
+     "main": "Sinkhole",
+     "p": 0.0016
+    },
+    {
+     "main": "U-shaped valley",
+     "p": 0.0014
+    },
+    {
+     "main": "V-shaped valley",
+     "p": 0.0012
+    },
+    {
+     "main": "Alluvial fan",
+     "p": 0.0011
+    },
+    {
+     "main": "Barrier island",
+     "p": 0.00092
+    },
+    {
+     "main": "Spit",
+     "p": 0.0008
+    },
+    {
+     "main": "Cirque",
+     "p": 0.00069
+    },
+    {
+     "main": "Drumlin",
+     "p": 0.0006
+    },
+    {
+     "main": "Esker",
+     "p": 0.00052
+    },
+    {
+     "main": "Kettle lake",
+     "p": 0.00046
+    },
+    {
+     "main": "Horn",
+     "p": 0.0004
+    },
+    {
+     "main": "Arête",
+     "aliases": [
+      "Arete"
+     ],
+     "p": 0.00035
+    },
+    {
+     "main": "Hanging valley",
+     "p": 0.0003
+    },
+    {
+     "main": "Hoodoo",
+     "p": 0.00026
+    },
+    {
+     "main": "Loess",
+     "p": 0.00023
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:glacier-ice",
+   "prompt": "Name a glacier or ice feature.",
+   "topic": "Earth's Surface",
+   "answers": [
+    {
+     "main": "Iceberg",
+     "p": 0.15
+    },
+    {
+     "main": "Glacier",
+     "p": 0.13
+    },
+    {
+     "main": "Ice sheet",
+     "p": 0.11
+    },
+    {
+     "main": "Ice cap",
+     "p": 0.096
+    },
+    {
+     "main": "Crevasse",
+     "p": 0.082
+    },
+    {
+     "main": "Sea ice",
+     "p": 0.071
+    },
+    {
+     "main": "Permafrost",
+     "p": 0.036
+    },
+    {
+     "main": "Ice shelf",
+     "p": 0.032
+    },
+    {
+     "main": "Moraine",
+     "p": 0.029
+    },
+    {
+     "main": "Valley glacier",
+     "aliases": [
+      "Alpine glacier"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Ice floe",
+     "p": 0.023
+    },
+    {
+     "main": "Pack ice",
+     "p": 0.02
+    },
+    {
+     "main": "Calving",
+     "p": 0.018
+    },
+    {
+     "main": "Icefall",
+     "p": 0.016
+    },
+    {
+     "main": "Ice core",
+     "p": 0.0018
+    },
+    {
+     "main": "Tidewater glacier",
+     "p": 0.0016
+    },
+    {
+     "main": "Piedmont glacier",
+     "p": 0.0014
+    },
+    {
+     "main": "Cirque glacier",
+     "p": 0.0012
+    },
+    {
+     "main": "Firn",
+     "p": 0.001
+    },
+    {
+     "main": "Serac",
+     "p": 0.0009
+    },
+    {
+     "main": "Nunatak",
+     "p": 0.00078
+    },
+    {
+     "main": "Glacial erratic",
+     "aliases": [
+      "Erratic"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Drumlin",
+     "p": 0.00059
+    },
+    {
+     "main": "Esker",
+     "p": 0.00052
+    },
+    {
+     "main": "Kettle",
+     "p": 0.00045
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:ocean-feature",
+   "prompt": "Name a feature or zone of the ocean.",
+   "topic": "Oceans",
+   "answers": [
+    {
+     "main": "Coral reef",
+     "p": 0.15
+    },
+    {
+     "main": "Trench",
+     "aliases": [
+      "Ocean trench"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Continental shelf",
+     "p": 0.11
+    },
+    {
+     "main": "Mid-ocean ridge",
+     "p": 0.096
+    },
+    {
+     "main": "Abyssal plain",
+     "p": 0.082
+    },
+    {
+     "main": "Continental slope",
+     "p": 0.071
+    },
+    {
+     "main": "Seamount",
+     "p": 0.036
+    },
+    {
+     "main": "Hydrothermal vent",
+     "p": 0.032
+    },
+    {
+     "main": "Sunlight zone",
+     "aliases": [
+      "Epipelagic zone"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Twilight zone",
+     "aliases": [
+      "Mesopelagic zone"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Midnight zone",
+     "aliases": [
+      "Bathypelagic zone"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Abyssal zone",
+     "aliases": [
+      "Abyssopelagic zone"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Hadal zone",
+     "p": 0.018
+    },
+    {
+     "main": "Intertidal zone",
+     "aliases": [
+      "Tide pool"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Continental rise",
+     "p": 0.0018
+    },
+    {
+     "main": "Kelp forest",
+     "p": 0.0016
+    },
+    {
+     "main": "Atoll",
+     "p": 0.0014
+    },
+    {
+     "main": "Lagoon",
+     "p": 0.0012
+    },
+    {
+     "main": "Estuary",
+     "p": 0.001
+    },
+    {
+     "main": "Gyre",
+     "p": 0.0009
+    },
+    {
+     "main": "Upwelling",
+     "p": 0.00078
+    },
+    {
+     "main": "Thermocline",
+     "p": 0.00068
+    },
+    {
+     "main": "Guyot",
+     "p": 0.00059
+    },
+    {
+     "main": "Mariana Trench",
+     "p": 0.00052
+    },
+    {
+     "main": "Challenger Deep",
+     "p": 0.00045
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:ocean-current",
+   "prompt": "Name an ocean current.",
+   "topic": "Oceans",
+   "answers": [
+    {
+     "main": "Gulf Stream",
+     "p": 0.17
+    },
+    {
+     "main": "California Current",
+     "p": 0.14
+    },
+    {
+     "main": "Kuroshio Current",
+     "aliases": [
+      "Kuroshio"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Humboldt Current",
+     "aliases": [
+      "Peru Current"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Antarctic Circumpolar Current",
+     "p": 0.092
+    },
+    {
+     "main": "Labrador Current",
+     "p": 0.04
+    },
+    {
+     "main": "North Atlantic Drift",
+     "aliases": [
+      "North Atlantic Current"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Canary Current",
+     "p": 0.032
+    },
+    {
+     "main": "Agulhas Current",
+     "p": 0.028
+    },
+    {
+     "main": "Brazil Current",
+     "p": 0.025
+    },
+    {
+     "main": "Benguela Current",
+     "p": 0.022
+    },
+    {
+     "main": "East Australian Current",
+     "p": 0.02
+    },
+    {
+     "main": "North Equatorial Current",
+     "aliases": [
+      "Equatorial Current"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Oyashio Current",
+     "aliases": [
+      "Oyashio"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Alaska Current",
+     "p": 0.0015
+    },
+    {
+     "main": "Somali Current",
+     "p": 0.0013
+    },
+    {
+     "main": "Leeuwin Current",
+     "p": 0.0012
+    },
+    {
+     "main": "Thermohaline circulation",
+     "aliases": [
+      "Great Ocean Conveyor Belt",
+      "Ocean conveyor belt"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Mozambique Current",
+     "p": 0.00087
+    },
+    {
+     "main": "Falkland Current",
+     "p": 0.00076
+    },
+    {
+     "main": "South Equatorial Current",
+     "p": 0.00066
+    },
+    {
+     "main": "Equatorial Counter Current",
+     "p": 0.00057
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:water-cycle",
+   "prompt": "Name a process in the water cycle.",
+   "topic": "Weather and Climate",
+   "answers": [
+    {
+     "main": "Evaporation",
+     "p": 0.19
+    },
+    {
+     "main": "Condensation",
+     "p": 0.17
+    },
+    {
+     "main": "Precipitation",
+     "p": 0.14
+    },
+    {
+     "main": "Runoff",
+     "p": 0.12
+    },
+    {
+     "main": "Transpiration",
+     "p": 0.046
+    },
+    {
+     "main": "Collection",
+     "aliases": [
+      "Accumulation"
+     ],
+     "p": 0.041
+    },
+    {
+     "main": "Infiltration",
+     "p": 0.037
+    },
+    {
+     "main": "Sublimation",
+     "p": 0.033
+    },
+    {
+     "main": "Percolation",
+     "p": 0.029
+    },
+    {
+     "main": "Groundwater flow",
+     "p": 0.026
+    },
+    {
+     "main": "Evapotranspiration",
+     "p": 0.0023
+    },
+    {
+     "main": "Deposition",
+     "p": 0.002
+    },
+    {
+     "main": "Melting",
+     "aliases": [
+      "Snowmelt"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Freezing",
+     "p": 0.0015
+    },
+    {
+     "main": "Interception",
+     "p": 0.0013
+    },
+    {
+     "main": "Advection",
+     "p": 0.0012
+    },
+    {
+     "main": "Throughflow",
+     "p": 0.001
+    },
+    {
+     "main": "Saturation",
+     "p": 0.00088
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:natural-resource",
+   "prompt": "Name a natural resource or energy source.",
+   "topic": "Resources",
+   "answers": [
+    {
+     "main": "Oil",
+     "aliases": [
+      "Petroleum",
+      "Crude oil"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Coal",
+     "p": 0.13
+    },
+    {
+     "main": "Natural gas",
+     "p": 0.11
+    },
+    {
+     "main": "Solar",
+     "aliases": [
+      "Solar energy",
+      "Sunlight"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Wind",
+     "aliases": [
+      "Wind energy"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Water",
+     "aliases": [
+      "Fresh water"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Hydroelectric",
+     "aliases": [
+      "Hydropower"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Wood",
+     "aliases": [
+      "Timber"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Geothermal",
+     "p": 0.028
+    },
+    {
+     "main": "Nuclear",
+     "aliases": [
+      "Uranium"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Biomass",
+     "p": 0.022
+    },
+    {
+     "main": "Soil",
+     "p": 0.02
+    },
+    {
+     "main": "Iron ore",
+     "aliases": [
+      "Iron"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Gold",
+     "p": 0.016
+    },
+    {
+     "main": "Copper",
+     "p": 0.014
+    },
+    {
+     "main": "Tidal",
+     "aliases": [
+      "Tidal energy"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Minerals",
+     "p": 0.0015
+    },
+    {
+     "main": "Fish",
+     "p": 0.0013
+    },
+    {
+     "main": "Wave power",
+     "aliases": [
+      "Wave energy"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Lithium",
+     "p": 0.001
+    },
+    {
+     "main": "Sand and gravel",
+     "aliases": [
+      "Sand"
+     ],
+     "p": 0.00088
+    },
+    {
+     "main": "Phosphate",
+     "p": 0.00077
+    },
+    {
+     "main": "Rare earth elements",
+     "p": 0.00067
+    },
+    {
+     "main": "Oil sands",
+     "aliases": [
+      "Tar sands"
+     ],
+     "p": 0.00058
+    },
+    {
+     "main": "Peat",
+     "p": 0.00051
+    },
+    {
+     "main": "Shale gas",
+     "p": 0.00044
+    },
+    {
+     "main": "Aluminum ore",
+     "aliases": [
+      "Bauxite"
+     ],
+     "p": 0.00038
+    },
+    {
+     "main": "Salt",
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:soil",
+   "prompt": "Name a type of soil or a soil layer.",
+   "topic": "Earth's Surface",
+   "answers": [
+    {
+     "main": "Clay",
+     "p": 0.15
+    },
+    {
+     "main": "Sand",
+     "p": 0.13
+    },
+    {
+     "main": "Silt",
+     "p": 0.11
+    },
+    {
+     "main": "Loam",
+     "p": 0.096
+    },
+    {
+     "main": "Topsoil",
+     "p": 0.082
+    },
+    {
+     "main": "Humus",
+     "p": 0.071
+    },
+    {
+     "main": "Subsoil",
+     "p": 0.036
+    },
+    {
+     "main": "Bedrock",
+     "p": 0.032
+    },
+    {
+     "main": "Peat",
+     "p": 0.029
+    },
+    {
+     "main": "Gravel",
+     "p": 0.025
+    },
+    {
+     "main": "O horizon",
+     "p": 0.023
+    },
+    {
+     "main": "A horizon",
+     "p": 0.02
+    },
+    {
+     "main": "B horizon",
+     "p": 0.018
+    },
+    {
+     "main": "C horizon",
+     "p": 0.016
+    },
+    {
+     "main": "R horizon",
+     "p": 0.0018
+    },
+    {
+     "main": "E horizon",
+     "p": 0.0016
+    },
+    {
+     "main": "Regolith",
+     "p": 0.0014
+    },
+    {
+     "main": "Parent material",
+     "p": 0.0012
+    },
+    {
+     "main": "Permafrost",
+     "p": 0.001
+    },
+    {
+     "main": "Loess",
+     "p": 0.0009
+    },
+    {
+     "main": "Laterite",
+     "p": 0.00078
+    },
+    {
+     "main": "Chernozem",
+     "p": 0.00068
+    },
+    {
+     "main": "Podzol",
+     "p": 0.00059
+    },
+    {
+     "main": "Caliche",
+     "p": 0.00052
+    },
+    {
+     "main": "Hardpan",
+     "p": 0.00045
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:moon",
+   "prompt": "Name a moon in our solar system.",
+   "topic": "Solar System",
+   "answers": [
+    {
+     "main": "The Moon",
+     "aliases": [
+      "Moon",
+      "Luna"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Titan",
+     "p": 0.12
+    },
+    {
+     "main": "Europa",
+     "p": 0.1
+    },
+    {
+     "main": "Ganymede",
+     "p": 0.087
+    },
+    {
+     "main": "Io",
+     "p": 0.075
+    },
+    {
+     "main": "Callisto",
+     "p": 0.064
+    },
+    {
+     "main": "Phobos",
+     "p": 0.055
+    },
+    {
+     "main": "Deimos",
+     "p": 0.033
+    },
+    {
+     "main": "Triton",
+     "p": 0.029
+    },
+    {
+     "main": "Enceladus",
+     "p": 0.026
+    },
+    {
+     "main": "Charon",
+     "p": 0.023
+    },
+    {
+     "main": "Mimas",
+     "p": 0.021
+    },
+    {
+     "main": "Miranda",
+     "p": 0.018
+    },
+    {
+     "main": "Titania",
+     "p": 0.016
+    },
+    {
+     "main": "Oberon",
+     "p": 0.014
+    },
+    {
+     "main": "Rhea",
+     "p": 0.013
+    },
+    {
+     "main": "Iapetus",
+     "p": 0.011
+    },
+    {
+     "main": "Dione",
+     "p": 0.0016
+    },
+    {
+     "main": "Tethys",
+     "p": 0.0014
+    },
+    {
+     "main": "Ariel",
+     "p": 0.0012
+    },
+    {
+     "main": "Umbriel",
+     "p": 0.0011
+    },
+    {
+     "main": "Hyperion",
+     "p": 0.00094
+    },
+    {
+     "main": "Nereid",
+     "p": 0.00081
+    },
+    {
+     "main": "Proteus",
+     "p": 0.00071
+    },
+    {
+     "main": "Amalthea",
+     "p": 0.00062
+    },
+    {
+     "main": "Phoebe",
+     "p": 0.00054
+    },
+    {
+     "main": "Pan",
+     "p": 0.00047
+    },
+    {
+     "main": "Himalia",
+     "p": 0.00041
+    },
+    {
+     "main": "Nix",
+     "p": 0.00035
+    },
+    {
+     "main": "Hydra",
+     "p": 0.00031
+    },
+    {
+     "main": "Dactyl",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Ceres",
+    "Pluto",
+    "Vesta"
+   ]
+  },
+  {
+   "id": "earth-space-science:small-body",
+   "prompt": "Name a dwarf planet, asteroid or comet.",
+   "topic": "Solar System",
+   "answers": [
+    {
+     "main": "Pluto",
+     "p": 0.15
+    },
+    {
+     "main": "Halley's Comet",
+     "aliases": [
+      "Halley's",
+      "Halley"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Ceres",
+     "p": 0.11
+    },
+    {
+     "main": "Eris",
+     "p": 0.093
+    },
+    {
+     "main": "Haumea",
+     "p": 0.08
+    },
+    {
+     "main": "Makemake",
+     "p": 0.069
+    },
+    {
+     "main": "Vesta",
+     "p": 0.035
+    },
+    {
+     "main": "Hale-Bopp",
+     "aliases": [
+      "Comet Hale-Bopp"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Pallas",
+     "p": 0.028
+    },
+    {
+     "main": "Sedna",
+     "p": 0.025
+    },
+    {
+     "main": "Bennu",
+     "p": 0.022
+    },
+    {
+     "main": "Apophis",
+     "p": 0.02
+    },
+    {
+     "main": "Shoemaker-Levy 9",
+     "p": 0.017
+    },
+    {
+     "main": "Eros",
+     "p": 0.015
+    },
+    {
+     "main": "Ida",
+     "p": 0.014
+    },
+    {
+     "main": "Hygiea",
+     "p": 0.012
+    },
+    {
+     "main": "Quaoar",
+     "p": 0.0017
+    },
+    {
+     "main": "Gonggong",
+     "p": 0.0015
+    },
+    {
+     "main": "Orcus",
+     "p": 0.0013
+    },
+    {
+     "main": "Arrokoth",
+     "p": 0.0012
+    },
+    {
+     "main": "NEOWISE",
+     "aliases": [
+      "Comet NEOWISE"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "'Oumuamua",
+     "aliases": [
+      "Oumuamua"
+     ],
+     "p": 0.00087
+    },
+    {
+     "main": "Swift-Tuttle",
+     "aliases": [
+      "Comet Swift-Tuttle"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Tempel 1",
+     "p": 0.00066
+    },
+    {
+     "main": "67P",
+     "aliases": [
+      "Churyumov-Gerasimenko"
+     ],
+     "p": 0.00057
+    },
+    {
+     "main": "Encke",
+     "aliases": [
+      "Comet Encke"
+     ],
+     "p": 0.0005
+    },
+    {
+     "main": "Didymos",
+     "p": 0.00043
+    },
+    {
+     "main": "Dimorphos",
+     "p": 0.00038
+    },
+    {
+     "main": "Psyche",
+     "aliases": [
+      "16 Psyche"
+     ],
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:star",
+   "prompt": "Name a star other than the Sun.",
+   "topic": "Stars",
+   "answers": [
+    {
+     "main": "Polaris",
+     "aliases": [
+      "North Star"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Sirius",
+     "aliases": [
+      "Dog Star"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Betelgeuse",
+     "p": 0.099
+    },
+    {
+     "main": "Proxima Centauri",
+     "p": 0.085
+    },
+    {
+     "main": "Alpha Centauri",
+     "p": 0.073
+    },
+    {
+     "main": "Rigel",
+     "p": 0.063
+    },
+    {
+     "main": "Vega",
+     "p": 0.054
+    },
+    {
+     "main": "Arcturus",
+     "p": 0.032
+    },
+    {
+     "main": "Aldebaran",
+     "p": 0.028
+    },
+    {
+     "main": "Antares",
+     "p": 0.025
+    },
+    {
+     "main": "Capella",
+     "p": 0.023
+    },
+    {
+     "main": "Deneb",
+     "p": 0.02
+    },
+    {
+     "main": "Altair",
+     "p": 0.018
+    },
+    {
+     "main": "Spica",
+     "p": 0.016
+    },
+    {
+     "main": "Canopus",
+     "p": 0.014
+    },
+    {
+     "main": "Procyon",
+     "p": 0.013
+    },
+    {
+     "main": "Pollux",
+     "p": 0.011
+    },
+    {
+     "main": "Castor",
+     "p": 0.01
+    },
+    {
+     "main": "Fomalhaut",
+     "p": 0.0089
+    },
+    {
+     "main": "Regulus",
+     "p": 0.0016
+    },
+    {
+     "main": "Bellatrix",
+     "p": 0.0014
+    },
+    {
+     "main": "Mira",
+     "p": 0.0012
+    },
+    {
+     "main": "Algol",
+     "p": 0.0011
+    },
+    {
+     "main": "Achernar",
+     "p": 0.00092
+    },
+    {
+     "main": "Eta Carinae",
+     "p": 0.0008
+    },
+    {
+     "main": "Barnard's Star",
+     "p": 0.00069
+    },
+    {
+     "main": "Mintaka",
+     "p": 0.0006
+    },
+    {
+     "main": "Alnitak",
+     "p": 0.00052
+    },
+    {
+     "main": "Alnilam",
+     "p": 0.00046
+    },
+    {
+     "main": "UY Scuti",
+     "p": 0.0004
+    },
+    {
+     "main": "Tabby's Star",
+     "p": 0.00035
+    },
+    {
+     "main": "Sirius B",
+     "p": 0.0003
+    },
+    {
+     "main": "VY Canis Majoris",
+     "p": 0.00026
+    },
+    {
+     "main": "Trappist-1",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Jupiter",
+    "Venus",
+    "Andromeda"
+   ]
+  },
+  {
+   "id": "earth-space-science:star-life",
+   "prompt": "Name a stage or type of star in a star's life cycle.",
+   "topic": "Stars",
+   "answers": [
+    {
+     "main": "Black hole",
+     "p": 0.19
+    },
+    {
+     "main": "Supernova",
+     "p": 0.16
+    },
+    {
+     "main": "Red giant",
+     "p": 0.14
+    },
+    {
+     "main": "White dwarf",
+     "p": 0.12
+    },
+    {
+     "main": "Nebula",
+     "p": 0.045
+    },
+    {
+     "main": "Neutron star",
+     "p": 0.04
+    },
+    {
+     "main": "Main sequence star",
+     "aliases": [
+      "Main sequence"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Protostar",
+     "p": 0.032
+    },
+    {
+     "main": "Red supergiant",
+     "aliases": [
+      "Supergiant"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Red dwarf",
+     "p": 0.025
+    },
+    {
+     "main": "Pulsar",
+     "p": 0.022
+    },
+    {
+     "main": "Planetary nebula",
+     "p": 0.0023
+    },
+    {
+     "main": "Black dwarf",
+     "p": 0.002
+    },
+    {
+     "main": "Brown dwarf",
+     "p": 0.0017
+    },
+    {
+     "main": "Blue giant",
+     "p": 0.0015
+    },
+    {
+     "main": "Yellow dwarf",
+     "p": 0.0013
+    },
+    {
+     "main": "Magnetar",
+     "p": 0.0011
+    },
+    {
+     "main": "T Tauri star",
+     "p": 0.00098
+    },
+    {
+     "main": "Hypergiant",
+     "p": 0.00085
+    },
+    {
+     "main": "Blue supergiant",
+     "p": 0.00074
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:sun-part",
+   "prompt": "Name a part or feature of the Sun.",
+   "topic": "Stars",
+   "answers": [
+    {
+     "main": "Core",
+     "p": 0.19
+    },
+    {
+     "main": "Sunspots",
+     "aliases": [
+      "Sunspot"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Solar flares",
+     "aliases": [
+      "Solar flare"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Corona",
+     "p": 0.12
+    },
+    {
+     "main": "Photosphere",
+     "p": 0.046
+    },
+    {
+     "main": "Chromosphere",
+     "p": 0.041
+    },
+    {
+     "main": "Solar wind",
+     "p": 0.037
+    },
+    {
+     "main": "Prominences",
+     "aliases": [
+      "Prominence",
+      "Solar prominence"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Radiative zone",
+     "p": 0.029
+    },
+    {
+     "main": "Convective zone",
+     "aliases": [
+      "Convection zone"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Coronal mass ejection",
+     "aliases": [
+      "CME"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Granules",
+     "aliases": [
+      "Granulation"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Coronal hole",
+     "p": 0.0018
+    },
+    {
+     "main": "Transition region",
+     "p": 0.0015
+    },
+    {
+     "main": "Heliosphere",
+     "p": 0.0013
+    },
+    {
+     "main": "Faculae",
+     "p": 0.0012
+    },
+    {
+     "main": "Spicules",
+     "p": 0.001
+    },
+    {
+     "main": "Tachocline",
+     "p": 0.00088
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:galaxy",
+   "prompt": "Name a galaxy or type of galaxy.",
+   "topic": "Galaxies",
+   "answers": [
+    {
+     "main": "Milky Way",
+     "p": 0.16
+    },
+    {
+     "main": "Andromeda Galaxy",
+     "aliases": [
+      "Andromeda"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Spiral galaxy",
+     "p": 0.12
+    },
+    {
+     "main": "Elliptical galaxy",
+     "p": 0.1
+    },
+    {
+     "main": "Irregular galaxy",
+     "p": 0.09
+    },
+    {
+     "main": "Triangulum Galaxy",
+     "aliases": [
+      "Triangulum"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Large Magellanic Cloud",
+     "p": 0.035
+    },
+    {
+     "main": "Small Magellanic Cloud",
+     "p": 0.031
+    },
+    {
+     "main": "Whirlpool Galaxy",
+     "p": 0.028
+    },
+    {
+     "main": "Sombrero Galaxy",
+     "p": 0.025
+    },
+    {
+     "main": "Pinwheel Galaxy",
+     "p": 0.022
+    },
+    {
+     "main": "Messier 87",
+     "aliases": [
+      "M87"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Barred spiral galaxy",
+     "p": 0.017
+    },
+    {
+     "main": "Lenticular galaxy",
+     "p": 0.002
+    },
+    {
+     "main": "Cartwheel Galaxy",
+     "p": 0.0017
+    },
+    {
+     "main": "Centaurus A",
+     "p": 0.0015
+    },
+    {
+     "main": "Black Eye Galaxy",
+     "p": 0.0013
+    },
+    {
+     "main": "Cigar Galaxy",
+     "aliases": [
+      "M82"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Bode's Galaxy",
+     "aliases": [
+      "M81"
+     ],
+     "p": 0.00098
+    },
+    {
+     "main": "Sagittarius Dwarf Galaxy",
+     "p": 0.00085
+    },
+    {
+     "main": "Antennae Galaxies",
+     "p": 0.00074
+    },
+    {
+     "main": "Tadpole Galaxy",
+     "p": 0.00065
+    },
+    {
+     "main": "Dwarf galaxy",
+     "p": 0.00056
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:celestial-event",
+   "prompt": "Name an event you can see in the sky.",
+   "topic": "Astronomy",
+   "answers": [
+    {
+     "main": "Solar eclipse",
+     "p": 0.15
+    },
+    {
+     "main": "Lunar eclipse",
+     "p": 0.13
+    },
+    {
+     "main": "Meteor shower",
+     "p": 0.11
+    },
+    {
+     "main": "Northern lights",
+     "aliases": [
+      "Aurora",
+      "Aurora borealis"
+     ],
+     "p": 0.093
+    },
+    {
+     "main": "Shooting star",
+     "aliases": [
+      "Meteor"
+     ],
+     "p": 0.08
+    },
+    {
+     "main": "Full moon",
+     "p": 0.069
+    },
+    {
+     "main": "Comet",
+     "p": 0.035
+    },
+    {
+     "main": "Supermoon",
+     "p": 0.031
+    },
+    {
+     "main": "Blood moon",
+     "p": 0.028
+    },
+    {
+     "main": "Blue moon",
+     "p": 0.025
+    },
+    {
+     "main": "Sunset",
+     "p": 0.022
+    },
+    {
+     "main": "Rainbow",
+     "p": 0.02
+    },
+    {
+     "main": "Perseids",
+     "aliases": [
+      "Perseid meteor shower"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Geminids",
+     "p": 0.015
+    },
+    {
+     "main": "Leonids",
+     "p": 0.014
+    },
+    {
+     "main": "Planetary alignment",
+     "aliases": [
+      "Planet parade"
+     ],
+     "p": 0.012
+    },
+    {
+     "main": "Conjunction",
+     "p": 0.0017
+    },
+    {
+     "main": "Transit",
+     "aliases": [
+      "Transit of Venus"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Annular eclipse",
+     "p": 0.0013
+    },
+    {
+     "main": "Total eclipse",
+     "p": 0.0012
+    },
+    {
+     "main": "Equinox",
+     "p": 0.001
+    },
+    {
+     "main": "Solstice",
+     "p": 0.00087
+    },
+    {
+     "main": "Southern lights",
+     "aliases": [
+      "Aurora australis"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Occultation",
+     "p": 0.00066
+    },
+    {
+     "main": "Zodiacal light",
+     "p": 0.00057
+    },
+    {
+     "main": "Green flash",
+     "p": 0.0005
+    },
+    {
+     "main": "Halo",
+     "aliases": [
+      "Sun halo"
+     ],
+     "p": 0.00043
+    },
+    {
+     "main": "Sun dog",
+     "aliases": [
+      "Parhelion"
+     ],
+     "p": 0.00038
+    },
+    {
+     "main": "Noctilucent clouds",
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:space-mission",
+   "prompt": "Name a space mission or spacecraft.",
+   "topic": "Space Exploration",
+   "answers": [
+    {
+     "main": "Apollo 11",
+     "p": 0.13
+    },
+    {
+     "main": "International Space Station",
+     "aliases": [
+      "ISS"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Hubble Space Telescope",
+     "aliases": [
+      "Hubble"
+     ],
+     "p": 0.093
+    },
+    {
+     "main": "Voyager 1",
+     "p": 0.08
+    },
+    {
+     "main": "Sputnik",
+     "aliases": [
+      "Sputnik 1"
+     ],
+     "p": 0.068
+    },
+    {
+     "main": "Space Shuttle",
+     "p": 0.059
+    },
+    {
+     "main": "James Webb Space Telescope",
+     "aliases": [
+      "James Webb",
+      "JWST"
+     ],
+     "p": 0.051
+    },
+    {
+     "main": "Curiosity",
+     "aliases": [
+      "Curiosity rover"
+     ],
+     "p": 0.044
+    },
+    {
+     "main": "Perseverance",
+     "aliases": [
+      "Perseverance rover"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Apollo 13",
+     "p": 0.027
+    },
+    {
+     "main": "Voyager 2",
+     "p": 0.024
+    },
+    {
+     "main": "Artemis",
+     "aliases": [
+      "Artemis I",
+      "Artemis II"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "New Horizons",
+     "p": 0.019
+    },
+    {
+     "main": "Cassini",
+     "aliases": [
+      "Cassini-Huygens"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Juno",
+     "p": 0.015
+    },
+    {
+     "main": "Viking",
+     "aliases": [
+      "Viking 1"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Opportunity",
+     "p": 0.012
+    },
+    {
+     "main": "Spirit",
+     "p": 0.011
+    },
+    {
+     "main": "Pioneer 10",
+     "p": 0.0094
+    },
+    {
+     "main": "Kepler",
+     "p": 0.0083
+    },
+    {
+     "main": "Galileo",
+     "p": 0.0074
+    },
+    {
+     "main": "Ingenuity",
+     "p": 0.0015
+    },
+    {
+     "main": "Rosetta",
+     "p": 0.0013
+    },
+    {
+     "main": "Parker Solar Probe",
+     "p": 0.0011
+    },
+    {
+     "main": "Vostok 1",
+     "p": 0.00099
+    },
+    {
+     "main": "Skylab",
+     "p": 0.00086
+    },
+    {
+     "main": "Mir",
+     "p": 0.00075
+    },
+    {
+     "main": "Challenger",
+     "p": 0.00065
+    },
+    {
+     "main": "Columbia",
+     "p": 0.00057
+    },
+    {
+     "main": "Chandrayaan-3",
+     "p": 0.00049
+    },
+    {
+     "main": "OSIRIS-REx",
+     "p": 0.00043
+    },
+    {
+     "main": "DART",
+     "p": 0.00037
+    },
+    {
+     "main": "Europa Clipper",
+     "p": 0.00032
+    },
+    {
+     "main": "Hayabusa",
+     "p": 0.00028
+    },
+    {
+     "main": "Tianwen-1",
+     "p": 0.00025
+    },
+    {
+     "main": "Mars Pathfinder",
+     "aliases": [
+      "Sojourner"
+     ],
+     "p": 0.00021
+    },
+    {
+     "main": "Gemini",
+     "p": 0.00019
+    },
+    {
+     "main": "Mercury",
+     "aliases": [
+      "Project Mercury"
+     ],
+     "p": 0.00016
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:astronomer-astronaut",
+   "prompt": "Name an astronaut or astronomer.",
+   "topic": "Space Exploration",
+   "answers": [
+    {
+     "main": "Neil Armstrong",
+     "p": 0.13
+    },
+    {
+     "main": "Buzz Aldrin",
+     "p": 0.11
+    },
+    {
+     "main": "Yuri Gagarin",
+     "p": 0.094
+    },
+    {
+     "main": "Sally Ride",
+     "p": 0.081
+    },
+    {
+     "main": "Galileo Galilei",
+     "aliases": [
+      "Galileo"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Carl Sagan",
+     "p": 0.06
+    },
+    {
+     "main": "John Glenn",
+     "p": 0.052
+    },
+    {
+     "main": "Edwin Hubble",
+     "aliases": [
+      "Hubble"
+     ],
+     "p": 0.044
+    },
+    {
+     "main": "Nicolaus Copernicus",
+     "aliases": [
+      "Copernicus"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Johannes Kepler",
+     "aliases": [
+      "Kepler"
+     ],
+     "p": 0.027
+    },
+    {
+     "main": "Mae Jemison",
+     "p": 0.024
+    },
+    {
+     "main": "Alan Shepard",
+     "p": 0.022
+    },
+    {
+     "main": "Valentina Tereshkova",
+     "p": 0.019
+    },
+    {
+     "main": "Stephen Hawking",
+     "p": 0.017
+    },
+    {
+     "main": "Neil deGrasse Tyson",
+     "p": 0.015
+    },
+    {
+     "main": "Michael Collins",
+     "p": 0.014
+    },
+    {
+     "main": "Chris Hadfield",
+     "p": 0.012
+    },
+    {
+     "main": "Christa McAuliffe",
+     "p": 0.011
+    },
+    {
+     "main": "Jim Lovell",
+     "p": 0.0095
+    },
+    {
+     "main": "Scott Kelly",
+     "p": 0.0015
+    },
+    {
+     "main": "Peggy Whitson",
+     "p": 0.0013
+    },
+    {
+     "main": "Katherine Johnson",
+     "p": 0.0012
+    },
+    {
+     "main": "Tycho Brahe",
+     "p": 0.001
+    },
+    {
+     "main": "Vera Rubin",
+     "p": 0.00088
+    },
+    {
+     "main": "Edmond Halley",
+     "aliases": [
+      "Halley"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Clyde Tombaugh",
+     "p": 0.00066
+    },
+    {
+     "main": "William Herschel",
+     "p": 0.00058
+    },
+    {
+     "main": "Caroline Herschel",
+     "p": 0.0005
+    },
+    {
+     "main": "Annie Jump Cannon",
+     "p": 0.00044
+    },
+    {
+     "main": "Henrietta Leavitt",
+     "p": 0.00038
+    },
+    {
+     "main": "Cecilia Payne-Gaposchkin",
+     "p": 0.00033
+    },
+    {
+     "main": "Jocelyn Bell Burnell",
+     "p": 0.00029
+    },
+    {
+     "main": "Kalpana Chawla",
+     "p": 0.00025
+    },
+    {
+     "main": "Christina Koch",
+     "p": 0.00022
+    },
+    {
+     "main": "Ellison Onizuka",
+     "p": 0.00019
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "earth-space-science:earth-scientist",
+   "prompt": "Name a geologist, meteorologist or ocean scientist.",
+   "topic": "Scientists",
+   "answers": [
+    {
+     "main": "Alfred Wegener",
+     "aliases": [
+      "Wegener"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Charles Richter",
+     "aliases": [
+      "Richter"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Jacques Cousteau",
+     "aliases": [
+      "Cousteau"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Mary Anning",
+     "aliases": [
+      "Anning"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "James Hutton",
+     "aliases": [
+      "Hutton"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Charles Lyell",
+     "aliases": [
+      "Lyell"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Rachel Carson",
+     "p": 0.035
+    },
+    {
+     "main": "Marie Tharp",
+     "aliases": [
+      "Tharp"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Sylvia Earle",
+     "p": 0.028
+    },
+    {
+     "main": "Benjamin Franklin",
+     "p": 0.025
+    },
+    {
+     "main": "Anders Celsius",
+     "aliases": [
+      "Celsius"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Daniel Gabriel Fahrenheit",
+     "aliases": [
+      "Fahrenheit"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Evangelista Torricelli",
+     "aliases": [
+      "Torricelli"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Inge Lehmann",
+     "aliases": [
+      "Lehmann"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Harry Hess",
+     "aliases": [
+      "Hess"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Nicolas Steno",
+     "aliases": [
+      "Steno"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Louis Agassiz",
+     "aliases": [
+      "Agassiz"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Luke Howard",
+     "p": 0.0013
+    },
+    {
+     "main": "Francis Beaufort",
+     "aliases": [
+      "Beaufort"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Tetsuya Fujita",
+     "aliases": [
+      "Fujita",
+      "Ted Fujita"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Vilhelm Bjerknes",
+     "aliases": [
+      "Bjerknes"
+     ],
+     "p": 0.00088
+    },
+    {
+     "main": "Edward Lorenz",
+     "aliases": [
+      "Lorenz"
+     ],
+     "p": 0.00077
+    },
+    {
+     "main": "William Smith",
+     "p": 0.00067
+    },
+    {
+     "main": "John Wesley Powell",
+     "p": 0.00058
+    },
+    {
+     "main": "Giuseppe Mercalli",
+     "aliases": [
+      "Mercalli"
+     ],
+     "p": 0.00051
+    },
+    {
+     "main": "Andrija Mohorovičić",
+     "aliases": [
+      "Mohorovicic"
+     ],
+     "p": 0.00044
+    },
+    {
+     "main": "Beno Gutenberg",
+     "aliases": [
+      "Gutenberg"
+     ],
+     "p": 0.00038
+    },
+    {
+     "main": "Joanne Simpson",
+     "p": 0.00033
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "earth-space-science:science-scale",
+   "prompt": "Name a scale or unit used in Earth or space science.",
+   "topic": "Measurement",
+   "answers": [
+    {
+     "main": "Richter scale",
+     "p": 0.15
+    },
+    {
+     "main": "Celsius",
+     "p": 0.13
+    },
+    {
+     "main": "Fahrenheit",
+     "p": 0.11
+    },
+    {
+     "main": "Light-year",
+     "aliases": [
+      "Light year"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "Mohs scale",
+     "aliases": [
+      "Mohs hardness scale"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Fujita scale",
+     "aliases": [
+      "Enhanced Fujita scale",
+      "EF scale"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "Saffir-Simpson scale",
+     "aliases": [
+      "Saffir-Simpson Hurricane Wind Scale"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Kelvin",
+     "p": 0.032
+    },
+    {
+     "main": "Astronomical unit",
+     "aliases": [
+      "AU"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Mercalli scale",
+     "aliases": [
+      "Modified Mercalli scale"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Beaufort scale",
+     "p": 0.023
+    },
+    {
+     "main": "Moment magnitude scale",
+     "p": 0.02
+    },
+    {
+     "main": "pH scale",
+     "p": 0.018
+    },
+    {
+     "main": "Parsec",
+     "p": 0.016
+    },
+    {
+     "main": "UV index",
+     "p": 0.0018
+    },
+    {
+     "main": "Volcanic Explosivity Index",
+     "aliases": [
+      "VEI"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Air Quality Index",
+     "aliases": [
+      "AQI"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Heat index",
+     "p": 0.0012
+    },
+    {
+     "main": "Wind chill",
+     "p": 0.001
+    },
+    {
+     "main": "Millibar",
+     "aliases": [
+      "Hectopascal"
+     ],
+     "p": 0.0009
+    },
+    {
+     "main": "Inches of mercury",
+     "p": 0.00078
+    },
+    {
+     "main": "Relative humidity",
+     "p": 0.00068
+    },
+    {
+     "main": "Dew point",
+     "p": 0.00059
+    },
+    {
+     "main": "Geologic time scale",
+     "p": 0.00052
+    },
+    {
+     "main": "Kilometer",
+     "p": 0.00045
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:natural-disaster",
+   "prompt": "Name a famous natural disaster.",
+   "topic": "Hazards",
+   "answers": [
+    {
+     "main": "Hurricane Katrina",
+     "p": 0.15
+    },
+    {
+     "main": "2004 Indian Ocean tsunami",
+     "aliases": [
+      "Indian Ocean tsunami",
+      "Boxing Day tsunami"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Eruption of Mount Vesuvius",
+     "aliases": [
+      "Pompeii",
+      "Vesuvius eruption"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "1906 San Francisco earthquake",
+     "aliases": [
+      "San Francisco earthquake"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "2011 Tōhoku earthquake",
+     "aliases": [
+      "Tohoku earthquake",
+      "Japan tsunami",
+      "2011 Japan earthquake"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Dust Bowl",
+     "p": 0.071
+    },
+    {
+     "main": "Hurricane Sandy",
+     "aliases": [
+      "Superstorm Sandy"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Mount St. Helens eruption",
+     "aliases": [
+      "1980 Mount St. Helens eruption"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "2010 Haiti earthquake",
+     "aliases": [
+      "Haiti earthquake"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Hurricane Harvey",
+     "p": 0.025
+    },
+    {
+     "main": "Hurricane Maria",
+     "p": 0.023
+    },
+    {
+     "main": "Krakatoa eruption",
+     "aliases": [
+      "1883 Krakatoa eruption"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Hurricane Andrew",
+     "p": 0.018
+    },
+    {
+     "main": "Galveston hurricane",
+     "aliases": [
+      "1900 Galveston hurricane"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Typhoon Haiyan",
+     "p": 0.0018
+    },
+    {
+     "main": "Tri-State Tornado",
+     "p": 0.0016
+    },
+    {
+     "main": "Joplin tornado",
+     "p": 0.0014
+    },
+    {
+     "main": "Hurricane Helene",
+     "p": 0.0012
+    },
+    {
+     "main": "Hurricane Ian",
+     "p": 0.001
+    },
+    {
+     "main": "1960 Valdivia earthquake",
+     "aliases": [
+      "Great Chilean earthquake"
+     ],
+     "p": 0.0009
+    },
+    {
+     "main": "Loma Prieta earthquake",
+     "p": 0.00078
+    },
+    {
+     "main": "Northridge earthquake",
+     "p": 0.00068
+    },
+    {
+     "main": "1755 Lisbon earthquake",
+     "aliases": [
+      "Lisbon earthquake"
+     ],
+     "p": 0.00059
+    },
+    {
+     "main": "Mount Tambora eruption",
+     "aliases": [
+      "Tambora eruption",
+      "Year Without a Summer"
+     ],
+     "p": 0.00052
+    },
+    {
+     "main": "Bhola cyclone",
+     "p": 0.00045
+    },
+    {
+     "main": "2023 Turkey-Syria earthquake",
+     "aliases": [
+      "Turkey earthquake"
+     ],
+     "p": 0.00039
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:desert",
+   "prompt": "Name a desert.",
+   "topic": "Earth's Surface",
+   "answers": [
+    {
+     "main": "Sahara",
+     "p": 0.15
+    },
+    {
+     "main": "Gobi",
+     "p": 0.13
+    },
+    {
+     "main": "Mojave",
+     "p": 0.11
+    },
+    {
+     "main": "Antarctic Desert",
+     "aliases": [
+      "Antarctica"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Arabian Desert",
+     "p": 0.081
+    },
+    {
+     "main": "Kalahari",
+     "p": 0.07
+    },
+    {
+     "main": "Atacama",
+     "p": 0.036
+    },
+    {
+     "main": "Sonoran",
+     "p": 0.032
+    },
+    {
+     "main": "Death Valley",
+     "p": 0.028
+    },
+    {
+     "main": "Great Victoria Desert",
+     "p": 0.025
+    },
+    {
+     "main": "Chihuahuan",
+     "p": 0.022
+    },
+    {
+     "main": "Namib",
+     "p": 0.02
+    },
+    {
+     "main": "Thar",
+     "aliases": [
+      "Great Indian Desert"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Great Basin Desert",
+     "p": 0.016
+    },
+    {
+     "main": "Arctic Desert",
+     "p": 0.014
+    },
+    {
+     "main": "Patagonian Desert",
+     "p": 0.0018
+    },
+    {
+     "main": "Taklamakan",
+     "p": 0.0015
+    },
+    {
+     "main": "Syrian Desert",
+     "p": 0.0013
+    },
+    {
+     "main": "Rub' al Khali",
+     "aliases": [
+      "Empty Quarter"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Karakum",
+     "p": 0.001
+    },
+    {
+     "main": "Great Sandy Desert",
+     "p": 0.00088
+    },
+    {
+     "main": "Simpson Desert",
+     "p": 0.00077
+    },
+    {
+     "main": "Painted Desert",
+     "p": 0.00067
+    },
+    {
+     "main": "Negev",
+     "p": 0.00058
+    },
+    {
+     "main": "Danakil Desert",
+     "p": 0.00051
+    },
+    {
+     "main": "Dasht-e Kavir",
+     "p": 0.00044
+    },
+    {
+     "main": "Kyzylkum",
+     "p": 0.00038
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:planet-landmark",
+   "prompt": "Name a landmark on a planet or moon other than Earth.",
+   "topic": "Solar System",
+   "answers": [
+    {
+     "main": "Great Red Spot",
+     "p": 0.15
+    },
+    {
+     "main": "Olympus Mons",
+     "p": 0.13
+    },
+    {
+     "main": "Saturn's rings",
+     "aliases": [
+      "Rings of Saturn"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Valles Marineris",
+     "p": 0.096
+    },
+    {
+     "main": "Sea of Tranquility",
+     "aliases": [
+      "Mare Tranquillitatis"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Tycho crater",
+     "aliases": [
+      "Tycho"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "Great Dark Spot",
+     "p": 0.036
+    },
+    {
+     "main": "Saturn's hexagon",
+     "aliases": [
+      "Hexagon"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Gale Crater",
+     "p": 0.029
+    },
+    {
+     "main": "Jezero Crater",
+     "p": 0.025
+    },
+    {
+     "main": "Tombaugh Regio",
+     "aliases": [
+      "Pluto's heart"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Mare Imbrium",
+     "aliases": [
+      "Sea of Showers"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Caloris Basin",
+     "p": 0.018
+    },
+    {
+     "main": "Maxwell Montes",
+     "p": 0.016
+    },
+    {
+     "main": "Hellas Planitia",
+     "aliases": [
+      "Hellas Basin"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Enceladus geysers",
+     "aliases": [
+      "Tiger stripes"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Kraken Mare",
+     "p": 0.0014
+    },
+    {
+     "main": "Loki Patera",
+     "p": 0.0012
+    },
+    {
+     "main": "Rheasilvia",
+     "p": 0.001
+    },
+    {
+     "main": "Verona Rupes",
+     "p": 0.0009
+    },
+    {
+     "main": "Ishtar Terra",
+     "p": 0.00078
+    },
+    {
+     "main": "Copernicus crater",
+     "p": 0.00068
+    },
+    {
+     "main": "Shackleton crater",
+     "p": 0.00059
+    },
+    {
+     "main": "Utopia Planitia",
+     "p": 0.00052
+    },
+    {
+     "main": "Sputnik Planitia",
+     "p": 0.00045
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:precipitation",
+   "prompt": "Name a type of precipitation.",
+   "topic": "Weather and Climate",
+   "answers": [
+    {
+     "main": "Rain",
+     "p": 0.23
+    },
+    {
+     "main": "Snow",
+     "p": 0.2
+    },
+    {
+     "main": "Hail",
+     "p": 0.17
+    },
+    {
+     "main": "Sleet",
+     "p": 0.056
+    },
+    {
+     "main": "Freezing rain",
+     "p": 0.05
+    },
+    {
+     "main": "Drizzle",
+     "p": 0.045
+    },
+    {
+     "main": "Graupel",
+     "aliases": [
+      "Snow pellets"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Ice pellets",
+     "p": 0.035
+    },
+    {
+     "main": "Snow grains",
+     "p": 0.0028
+    },
+    {
+     "main": "Virga",
+     "p": 0.0025
+    },
+    {
+     "main": "Diamond dust",
+     "aliases": [
+      "Ice crystals"
+     ],
+     "p": 0.0021
+    },
+    {
+     "main": "Acid rain",
+     "p": 0.0019
+    },
+    {
+     "main": "Thundersnow",
+     "p": 0.0016
+    },
+    {
+     "main": "Lake-effect snow",
+     "p": 0.0014
+    },
+    {
+     "main": "Sun shower",
+     "aliases": [
+      "Sunshower"
+     ],
+     "p": 0.0012
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:severe-weather",
+   "prompt": "Name a type of storm or severe weather.",
+   "topic": "Weather and Climate",
+   "answers": [
+    {
+     "main": "Tornado",
+     "p": 0.15
+    },
+    {
+     "main": "Hurricane",
+     "p": 0.13
+    },
+    {
+     "main": "Thunderstorm",
+     "p": 0.11
+    },
+    {
+     "main": "Blizzard",
+     "p": 0.096
+    },
+    {
+     "main": "Typhoon",
+     "p": 0.082
+    },
+    {
+     "main": "Cyclone",
+     "p": 0.071
+    },
+    {
+     "main": "Hailstorm",
+     "p": 0.036
+    },
+    {
+     "main": "Ice storm",
+     "p": 0.032
+    },
+    {
+     "main": "Tropical storm",
+     "p": 0.029
+    },
+    {
+     "main": "Lightning",
+     "p": 0.025
+    },
+    {
+     "main": "Flash flood",
+     "p": 0.023
+    },
+    {
+     "main": "Heat wave",
+     "p": 0.02
+    },
+    {
+     "main": "Drought",
+     "p": 0.018
+    },
+    {
+     "main": "Derecho",
+     "p": 0.016
+    },
+    {
+     "main": "Nor'easter",
+     "p": 0.0018
+    },
+    {
+     "main": "Dust storm",
+     "aliases": [
+      "Haboob"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Supercell",
+     "p": 0.0014
+    },
+    {
+     "main": "Microburst",
+     "p": 0.0012
+    },
+    {
+     "main": "Waterspout",
+     "p": 0.001
+    },
+    {
+     "main": "Squall line",
+     "p": 0.0009
+    },
+    {
+     "main": "Bomb cyclone",
+     "p": 0.00078
+    },
+    {
+     "main": "Sandstorm",
+     "p": 0.00068
+    },
+    {
+     "main": "Monsoon",
+     "p": 0.00059
+    },
+    {
+     "main": "Firestorm",
+     "p": 0.00052
+    },
+    {
+     "main": "Dust devil",
+     "p": 0.00045
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:telescope",
+   "prompt": "Name a famous telescope or observatory.",
+   "topic": "Astronomy",
+   "answers": [
+    {
+     "main": "Hubble Space Telescope",
+     "aliases": [
+      "Hubble"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "James Webb Space Telescope",
+     "aliases": [
+      "James Webb",
+      "JWST"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Arecibo Observatory",
+     "aliases": [
+      "Arecibo"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Griffith Observatory",
+     "p": 0.094
+    },
+    {
+     "main": "Keck Observatory",
+     "aliases": [
+      "Keck"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Very Large Array",
+     "aliases": [
+      "VLA"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Chandra X-ray Observatory",
+     "aliases": [
+      "Chandra"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Palomar Observatory",
+     "aliases": [
+      "Hale Telescope",
+      "Palomar"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Kepler Space Telescope",
+     "aliases": [
+      "Kepler"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Spitzer Space Telescope",
+     "aliases": [
+      "Spitzer"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Mauna Kea Observatories",
+     "p": 0.022
+    },
+    {
+     "main": "Very Large Telescope",
+     "aliases": [
+      "VLT"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "ALMA",
+     "aliases": [
+      "Atacama Large Millimeter Array"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Event Horizon Telescope",
+     "p": 0.016
+    },
+    {
+     "main": "Lowell Observatory",
+     "p": 0.014
+    },
+    {
+     "main": "Yerkes Observatory",
+     "p": 0.0018
+    },
+    {
+     "main": "FAST",
+     "aliases": [
+      "Five-hundred-meter Aperture Spherical Telescope"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Green Bank Telescope",
+     "p": 0.0013
+    },
+    {
+     "main": "Lovell Telescope",
+     "aliases": [
+      "Jodrell Bank"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Mount Wilson Observatory",
+     "p": 0.001
+    },
+    {
+     "main": "Vera C. Rubin Observatory",
+     "aliases": [
+      "Rubin Observatory"
+     ],
+     "p": 0.00088
+    },
+    {
+     "main": "Extremely Large Telescope",
+     "aliases": [
+      "ELT"
+     ],
+     "p": 0.00077
+    },
+    {
+     "main": "TESS",
+     "p": 0.00067
+    },
+    {
+     "main": "Gaia",
+     "p": 0.00058
+    },
+    {
+     "main": "Royal Observatory Greenwich",
+     "aliases": [
+      "Greenwich Observatory"
+     ],
+     "p": 0.00051
+    },
+    {
+     "main": "Kitt Peak",
+     "p": 0.00044
+    },
+    {
+     "main": "Gran Telescopio Canarias",
+     "p": 0.00038
+    },
+    {
+     "main": "Jantar Mantar",
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:geologist-tool",
+   "prompt": "Name a tool a geologist or Earth scientist uses.",
+   "topic": "Earth Science Skills",
+   "answers": [
+    {
+     "main": "Rock hammer",
+     "aliases": [
+      "Geologist's hammer"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Compass",
+     "aliases": [
+      "Brunton compass"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Hand lens",
+     "aliases": [
+      "Magnifying glass"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "GPS",
+     "p": 0.096
+    },
+    {
+     "main": "Seismometer",
+     "aliases": [
+      "Seismograph"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Microscope",
+     "p": 0.071
+    },
+    {
+     "main": "Streak plate",
+     "p": 0.036
+    },
+    {
+     "main": "Topographic map",
+     "aliases": [
+      "Map"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Field notebook",
+     "aliases": [
+      "Notebook"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Core drill",
+     "aliases": [
+      "Core sampler"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Shovel",
+     "p": 0.023
+    },
+    {
+     "main": "Measuring tape",
+     "p": 0.02
+    },
+    {
+     "main": "Acid bottle",
+     "aliases": [
+      "Dilute hydrochloric acid",
+      "HCl"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Clinometer",
+     "p": 0.016
+    },
+    {
+     "main": "Sieve",
+     "p": 0.0018
+    },
+    {
+     "main": "Drone",
+     "p": 0.0016
+    },
+    {
+     "main": "Sonar",
+     "p": 0.0014
+    },
+    {
+     "main": "Ground-penetrating radar",
+     "p": 0.0012
+    },
+    {
+     "main": "Magnetometer",
+     "p": 0.001
+    },
+    {
+     "main": "Rock saw",
+     "p": 0.0009
+    },
+    {
+     "main": "pH meter",
+     "p": 0.00078
+    },
+    {
+     "main": "Secchi disk",
+     "p": 0.00068
+    },
+    {
+     "main": "Thermometer",
+     "p": 0.00059
+    },
+    {
+     "main": "Rain gauge",
+     "p": 0.00052
+    },
+    {
+     "main": "Satellite imagery",
+     "p": 0.00045
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:mineral-property",
+   "prompt": "Name a property or test used to identify minerals.",
+   "topic": "Rocks and Minerals",
+   "answers": [
+    {
+     "main": "Hardness",
+     "p": 0.19
+    },
+    {
+     "main": "Color",
+     "p": 0.17
+    },
+    {
+     "main": "Luster",
+     "p": 0.14
+    },
+    {
+     "main": "Streak",
+     "p": 0.12
+    },
+    {
+     "main": "Cleavage",
+     "p": 0.046
+    },
+    {
+     "main": "Fracture",
+     "p": 0.041
+    },
+    {
+     "main": "Crystal shape",
+     "aliases": [
+      "Crystal form",
+      "Crystal habit"
+     ],
+     "p": 0.037
+    },
+    {
+     "main": "Density",
+     "aliases": [
+      "Specific gravity"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Magnetism",
+     "p": 0.029
+    },
+    {
+     "main": "Transparency",
+     "aliases": [
+      "Diaphaneity"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Acid test",
+     "aliases": [
+      "Fizz test"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Fluorescence",
+     "p": 0.002
+    },
+    {
+     "main": "Taste",
+     "p": 0.0018
+    },
+    {
+     "main": "Tenacity",
+     "p": 0.0015
+    },
+    {
+     "main": "Odor",
+     "aliases": [
+      "Smell"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Double refraction",
+     "p": 0.0012
+    },
+    {
+     "main": "Radioactivity",
+     "p": 0.001
+    },
+    {
+     "main": "Feel",
+     "aliases": [
+      "Texture"
+     ],
+     "p": 0.00087
+    },
+    {
+     "main": "Piezoelectricity",
+     "p": 0.00076
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:map-model",
+   "prompt": "Name a type of map or Earth-science model.",
+   "topic": "Earth Science Skills",
+   "answers": [
+    {
+     "main": "Globe",
+     "p": 0.17
+    },
+    {
+     "main": "Topographic map",
+     "p": 0.14
+    },
+    {
+     "main": "Weather map",
+     "p": 0.12
+    },
+    {
+     "main": "Relief map",
+     "p": 0.11
+    },
+    {
+     "main": "Physical map",
+     "p": 0.092
+    },
+    {
+     "main": "Contour map",
+     "p": 0.04
+    },
+    {
+     "main": "Geologic map",
+     "p": 0.036
+    },
+    {
+     "main": "Satellite image",
+     "aliases": [
+      "Satellite map"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Mercator projection",
+     "p": 0.028
+    },
+    {
+     "main": "Bathymetric map",
+     "p": 0.025
+    },
+    {
+     "main": "Climate map",
+     "p": 0.022
+    },
+    {
+     "main": "Robinson projection",
+     "p": 0.02
+    },
+    {
+     "main": "GIS",
+     "aliases": [
+      "Geographic information system"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Cross section",
+     "aliases": [
+      "Profile"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Star chart",
+     "p": 0.0015
+    },
+    {
+     "main": "Isobar map",
+     "p": 0.0013
+    },
+    {
+     "main": "Choropleth map",
+     "p": 0.0012
+    },
+    {
+     "main": "Thematic map",
+     "p": 0.001
+    },
+    {
+     "main": "Block diagram",
+     "p": 0.00087
+    },
+    {
+     "main": "Seismic hazard map",
+     "p": 0.00076
+    },
+    {
+     "main": "Digital elevation model",
+     "p": 0.00066
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:moon-tides",
+   "prompt": "Name a term about the Moon or tides.",
+   "topic": "Earth, Moon and Sun",
+   "answers": [
+    {
+     "main": "Full moon",
+     "p": 0.15
+    },
+    {
+     "main": "New moon",
+     "p": 0.13
+    },
+    {
+     "main": "High tide",
+     "p": 0.11
+    },
+    {
+     "main": "Low tide",
+     "p": 0.096
+    },
+    {
+     "main": "Crescent",
+     "aliases": [
+      "Crescent moon"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Craters",
+     "aliases": [
+      "Crater"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "Gibbous",
+     "p": 0.036
+    },
+    {
+     "main": "Quarter moon",
+     "aliases": [
+      "First quarter",
+      "Third quarter",
+      "Last quarter"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Waxing",
+     "p": 0.029
+    },
+    {
+     "main": "Waning",
+     "p": 0.025
+    },
+    {
+     "main": "Spring tide",
+     "p": 0.023
+    },
+    {
+     "main": "Neap tide",
+     "p": 0.02
+    },
+    {
+     "main": "Lunar eclipse",
+     "p": 0.018
+    },
+    {
+     "main": "Maria",
+     "aliases": [
+      "Mare"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Far side",
+     "aliases": [
+      "Dark side of the Moon"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Tidal locking",
+     "aliases": [
+      "Synchronous rotation"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Perigee",
+     "p": 0.0014
+    },
+    {
+     "main": "Apogee",
+     "p": 0.0012
+    },
+    {
+     "main": "Highlands",
+     "p": 0.001
+    },
+    {
+     "main": "Regolith",
+     "p": 0.0009
+    },
+    {
+     "main": "Tidal bulge",
+     "p": 0.00078
+    },
+    {
+     "main": "Earthshine",
+     "p": 0.00068
+    },
+    {
+     "main": "Libration",
+     "p": 0.00059
+    },
+    {
+     "main": "Harvest moon",
+     "p": 0.00052
+    },
+    {
+     "main": "Supermoon",
+     "p": 0.00045
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:earth-motion",
+   "prompt": "Name a term about Earth's motion, seasons or position.",
+   "topic": "Earth, Moon and Sun",
+   "answers": [
+    {
+     "main": "Rotation",
+     "p": 0.15
+    },
+    {
+     "main": "Revolution",
+     "p": 0.13
+    },
+    {
+     "main": "Orbit",
+     "p": 0.11
+    },
+    {
+     "main": "Axis",
+     "p": 0.096
+    },
+    {
+     "main": "Equator",
+     "p": 0.082
+    },
+    {
+     "main": "Tilt",
+     "aliases": [
+      "Axial tilt"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "Equinox",
+     "p": 0.036
+    },
+    {
+     "main": "Solstice",
+     "p": 0.032
+    },
+    {
+     "main": "Latitude",
+     "p": 0.029
+    },
+    {
+     "main": "Longitude",
+     "p": 0.025
+    },
+    {
+     "main": "Leap year",
+     "p": 0.023
+    },
+    {
+     "main": "Tropic of Cancer",
+     "p": 0.02
+    },
+    {
+     "main": "Tropic of Capricorn",
+     "p": 0.018
+    },
+    {
+     "main": "Prime meridian",
+     "p": 0.016
+    },
+    {
+     "main": "Arctic Circle",
+     "p": 0.0018
+    },
+    {
+     "main": "Antarctic Circle",
+     "p": 0.0016
+    },
+    {
+     "main": "Time zone",
+     "aliases": [
+      "Time zones"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "International Date Line",
+     "p": 0.0012
+    },
+    {
+     "main": "Perihelion",
+     "p": 0.001
+    },
+    {
+     "main": "Aphelion",
+     "p": 0.0009
+    },
+    {
+     "main": "Precession",
+     "p": 0.00078
+    },
+    {
+     "main": "Daylight saving time",
+     "p": 0.00068
+    },
+    {
+     "main": "Midnight sun",
+     "p": 0.00059
+    },
+    {
+     "main": "Polar night",
+     "p": 0.00052
+    },
+    {
+     "main": "Hemisphere",
+     "p": 0.00045
+    },
+    {
+     "main": "Season",
+     "aliases": [
+      "Seasons"
+     ],
+     "p": 0.00039
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:cosmology",
+   "prompt": "Name a term from astronomy or cosmology.",
+   "topic": "Astronomy",
+   "answers": [
+    {
+     "main": "Big Bang",
+     "p": 0.15
+    },
+    {
+     "main": "Black hole",
+     "p": 0.13
+    },
+    {
+     "main": "Gravity",
+     "p": 0.11
+    },
+    {
+     "main": "Light-year",
+     "aliases": [
+      "Light year"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Dark matter",
+     "p": 0.081
+    },
+    {
+     "main": "Dark energy",
+     "p": 0.07
+    },
+    {
+     "main": "Exoplanet",
+     "p": 0.036
+    },
+    {
+     "main": "Orbit",
+     "p": 0.032
+    },
+    {
+     "main": "Event horizon",
+     "p": 0.028
+    },
+    {
+     "main": "Redshift",
+     "p": 0.025
+    },
+    {
+     "main": "Wormhole",
+     "p": 0.022
+    },
+    {
+     "main": "Cosmic microwave background",
+     "aliases": [
+      "CMB"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Expansion of the universe",
+     "aliases": [
+      "Expanding universe"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Gravitational waves",
+     "p": 0.016
+    },
+    {
+     "main": "Hubble's law",
+     "aliases": [
+      "Hubble-Lemaître law"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Singularity",
+     "p": 0.0018
+    },
+    {
+     "main": "Spacetime",
+     "p": 0.0015
+    },
+    {
+     "main": "Habitable zone",
+     "aliases": [
+      "Goldilocks zone"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Parallax",
+     "p": 0.0012
+    },
+    {
+     "main": "Doppler effect",
+     "p": 0.001
+    },
+    {
+     "main": "Blueshift",
+     "p": 0.00088
+    },
+    {
+     "main": "Cosmic inflation",
+     "aliases": [
+      "Inflation"
+     ],
+     "p": 0.00077
+    },
+    {
+     "main": "Quasar",
+     "p": 0.00067
+    },
+    {
+     "main": "Galaxy cluster",
+     "p": 0.00058
+    },
+    {
+     "main": "Escape velocity",
+     "p": 0.00051
+    },
+    {
+     "main": "Cosmic web",
+     "p": 0.00044
+    },
+    {
+     "main": "Multiverse",
+     "p": 0.00038
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:cave-canyon",
+   "prompt": "Name a famous cave or canyon.",
+   "topic": "Earth's Surface",
+   "answers": [
+    {
+     "main": "Grand Canyon",
+     "p": 0.15
+    },
+    {
+     "main": "Mammoth Cave",
+     "p": 0.13
+    },
+    {
+     "main": "Carlsbad Caverns",
+     "p": 0.11
+    },
+    {
+     "main": "Antelope Canyon",
+     "p": 0.096
+    },
+    {
+     "main": "Bryce Canyon",
+     "p": 0.082
+    },
+    {
+     "main": "Son Doong Cave",
+     "aliases": [
+      "Hang Son Doong"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "Waitomo Caves",
+     "aliases": [
+      "Waitomo Glowworm Caves"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Blue Grotto",
+     "p": 0.032
+    },
+    {
+     "main": "Copper Canyon",
+     "p": 0.029
+    },
+    {
+     "main": "Fish River Canyon",
+     "p": 0.025
+    },
+    {
+     "main": "Black Canyon of the Gunnison",
+     "p": 0.023
+    },
+    {
+     "main": "Luray Caverns",
+     "p": 0.02
+    },
+    {
+     "main": "Colca Canyon",
+     "p": 0.018
+    },
+    {
+     "main": "Cave of the Crystals",
+     "aliases": [
+      "Naica cave"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Hells Canyon",
+     "p": 0.0018
+    },
+    {
+     "main": "Yarlung Tsangpo Grand Canyon",
+     "aliases": [
+      "Yarlung Tsangpo Canyon"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Verdon Gorge",
+     "p": 0.0014
+    },
+    {
+     "main": "Eisriesenwelt",
+     "p": 0.0012
+    },
+    {
+     "main": "Reed Flute Cave",
+     "p": 0.001
+    },
+    {
+     "main": "Fingal's Cave",
+     "p": 0.0009
+    },
+    {
+     "main": "Jeita Grotto",
+     "p": 0.00078
+    },
+    {
+     "main": "Kings Canyon",
+     "p": 0.00068
+    },
+    {
+     "main": "Tara River Canyon",
+     "aliases": [
+      "Tara Canyon"
+     ],
+     "p": 0.00059
+    },
+    {
+     "main": "Waimea Canyon",
+     "p": 0.00052
+    },
+    {
+     "main": "Lascaux Cave",
+     "p": 0.00045
+    }
+   ]
+  }
+ ],
+ "decoys": [
+  "Photosynthesis",
+  "Mitochondria",
+  "Derivative",
+  "Sonnet",
+  "Magna Carta",
+  "Napoleon",
+  "Pythagorean theorem",
+  "Molarity",
+  "Treaty of Versailles",
+  "Shakespeare",
+  "Osmosis",
+  "Velocity"
+ ]
+}

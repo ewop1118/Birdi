@@ -497,3 +497,18 @@ Version **1.5.0**, cache stamp `?v=20261221` (daily missions, weekly W-L, World 
 - Two prompts were reworded so they don't exactly repeat the Drawing class (museums, printmaking).
 - Checked: tests pass, validate gives no errors (22 files, 1,136 questions), and an Art History football practice game plays to a touchdown with no errors.
 - **Streak bonus XP:** every right answer from the 3rd in a row onward adds 5 career XP ("Streak bonus" on the results XP card). Game scores and sport rules are unchanged, so balance between sports isn't affected. Checked by a new unit test (a run of 4, a miss, then a run of 3 = +15 XP).
+
+## New class: Earth and Space Science
+- A new class under Science: 46 questions and 1,193 accepted answers.
+  - Rocks and minerals: rocks, minerals, mineral properties.
+  - Earth: Earth's layers, plate tectonics and named plates, earthquakes, volcanoes and volcanic features, geologic time, fossils.
+  - Earth's surface: weathering and erosion, landforms, glaciers, soil, deserts, caves and canyons.
+  - Oceans: ocean features and zones, currents.
+  - Weather and climate: atmosphere layers, clouds, weather instruments, fronts and winds, precipitation, severe weather, the water cycle.
+  - Space: moons, dwarf planets, asteroids and comets, stars and star life cycles, the Sun, galaxies, sky events, missions, astronauts and astronomers, telescopes, landmarks on other worlds, cosmology.
+  - Also Earth-science scales, tools, maps, natural disasters, Moon and tides, Earth's motion, and famous Earth scientists.
+- Decoys catch mix-ups: Quartz for rocks (it's a mineral), Granite for minerals, Ceres and Pluto for moons, Jupiter and Venus for stars.
+- Greenhouse gases were left out because Environmental Science already has that prompt.
+- Checked: tests pass, validate gives no errors, and an Earth and Space Science baseball practice game plays to "Mercy rule!" with no errors.
+
+Version **1.6.0**, cache stamp `?v=20261222` (9 new trophies, streak XP, basketball callouts, Art History, Earth and Space Science).

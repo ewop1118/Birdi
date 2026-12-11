@@ -4,7 +4,7 @@
 (function (root) {
   const CONFIG = {
     // The app version shown in the footer and Settings. Bump it with each release (and package.json).
-    version: "1.5.0",
+    version: "1.6.0",
 
     // Submitting
     graceMs: 300,            // a submit up to this long after the play clock hits 0 still counts
