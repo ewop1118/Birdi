@@ -547,7 +547,7 @@
   },
   {
    "id": "environmental-science:greenhouse-gas",
-   "prompt": "Name a greenhouse gas.",
+   "prompt": "Name a greenhouse gas or a major source of one.",
    "topic": "Climate",
    "answers": [
     {
@@ -627,11 +627,11 @@
     },
     {
      "main": "HCFCs",
-     "p": 0.002,
      "aliases": [
       "HCFC",
       "Hydrochlorofluorocarbons"
-     ]
+     ],
+     "p": 0.002
     },
     {
      "main": "Nitrogen trifluoride",
@@ -642,24 +642,100 @@
     },
     {
      "main": "Tropospheric ozone",
-     "p": 0.0015,
      "aliases": [
       "Ground-level ozone"
-     ]
+     ],
+     "p": 0.0015
     },
     {
      "main": "Halons",
-     "p": 0.0013,
      "aliases": [
       "Halon"
-     ]
+     ],
+     "p": 0.0013
     },
     {
      "main": "Carbon tetrachloride",
-     "p": 0.0012,
      "aliases": [
       "CCl4"
-     ]
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Cars",
+     "p": 0.15
+    },
+    {
+     "main": "Cows",
+     "p": 0.15
+    },
+    {
+     "main": "Power plants",
+     "p": 0.15
+    },
+    {
+     "main": "Burning fossil fuels",
+     "p": 0.15
+    },
+    {
+     "main": "Deforestation",
+     "p": 0.15
+    },
+    {
+     "main": "Landfills",
+     "p": 0.15
+    },
+    {
+     "main": "Rice paddies",
+     "p": 0.04
+    },
+    {
+     "main": "Fertilizer",
+     "p": 0.04
+    },
+    {
+     "main": "Natural gas leaks",
+     "p": 0.04
+    },
+    {
+     "main": "Refrigerants",
+     "p": 0.04
+    },
+    {
+     "main": "Cement production",
+     "p": 0.04
+    },
+    {
+     "main": "Thawing permafrost",
+     "p": 0.008
+    },
+    {
+     "main": "Wetlands",
+     "p": 0.008
+    },
+    {
+     "main": "Termites",
+     "p": 0.008
+    },
+    {
+     "main": "Manure lagoons",
+     "p": 0.008
+    },
+    {
+     "main": "Coal mines",
+     "p": 0.008
+    },
+    {
+     "main": "Air travel",
+     "p": 0.008
+    },
+    {
+     "main": "Fracking wells",
+     "p": 0.008
+    },
+    {
+     "main": "Biomass burning",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -7695,6 +7771,9750 @@
     "Ozone",
     "Albedo",
     "Leachate"
+   ]
+  },
+  {
+   "id": "environmental-science:keystone-species",
+   "prompt": "Name a keystone species.",
+   "topic": "Ecosystems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Sea otter",
+     "p": 0.16
+    },
+    {
+     "main": "Wolf",
+     "p": 0.13
+    },
+    {
+     "main": "Beaver",
+     "p": 0.12
+    },
+    {
+     "main": "Elephant",
+     "p": 0.1
+    },
+    {
+     "main": "Bee",
+     "p": 0.086
+    },
+    {
+     "main": "Starfish",
+     "p": 0.074
+    },
+    {
+     "main": "Grizzly bear",
+     "p": 0.038
+    },
+    {
+     "main": "Prairie dog",
+     "p": 0.033
+    },
+    {
+     "main": "Hummingbird",
+     "p": 0.03
+    },
+    {
+     "main": "Jaguar",
+     "p": 0.026
+    },
+    {
+     "main": "Shark",
+     "p": 0.024
+    },
+    {
+     "main": "Coral",
+     "p": 0.021
+    },
+    {
+     "main": "Pisaster sea star",
+     "p": 0.0019
+    },
+    {
+     "main": "Gopher tortoise",
+     "p": 0.0016
+    },
+    {
+     "main": "Alligator",
+     "p": 0.0014
+    },
+    {
+     "main": "Fig tree",
+     "p": 0.0012
+    },
+    {
+     "main": "Salmon",
+     "p": 0.0011
+    },
+    {
+     "main": "Bison",
+     "p": 0.00094
+    },
+    {
+     "main": "Kelp",
+     "p": 0.00081
+    },
+    {
+     "main": "Krill",
+     "p": 0.00071
+    },
+    {
+     "main": "Sea urchin predator",
+     "p": 0.00062
+    },
+    {
+     "main": "Hornbill",
+     "p": 0.00054
+    },
+    {
+     "main": "Cassowary",
+     "p": 0.00047
+    },
+    {
+     "main": "Snowshoe hare",
+     "p": 0.00041
+    },
+    {
+     "main": "Mangrove",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "House cat",
+    "Pigeon",
+    "Goldfish"
+   ]
+  },
+  {
+   "id": "environmental-science:type-of-species-interaction",
+   "prompt": "Name a type of species interaction.",
+   "topic": "Ecosystems",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Predation",
+     "p": 0.16
+    },
+    {
+     "main": "Competition",
+     "p": 0.13
+    },
+    {
+     "main": "Mutualism",
+     "p": 0.12
+    },
+    {
+     "main": "Parasitism",
+     "p": 0.1
+    },
+    {
+     "main": "Commensalism",
+     "p": 0.086
+    },
+    {
+     "main": "Symbiosis",
+     "p": 0.074
+    },
+    {
+     "main": "Herbivory",
+     "p": 0.038
+    },
+    {
+     "main": "Predator-prey",
+     "p": 0.033
+    },
+    {
+     "main": "Amensalism",
+     "p": 0.03
+    },
+    {
+     "main": "Interspecific competition",
+     "p": 0.027
+    },
+    {
+     "main": "Intraspecific competition",
+     "p": 0.024
+    },
+    {
+     "main": "Host-parasite",
+     "p": 0.021
+    },
+    {
+     "main": "Resource partitioning",
+     "p": 0.0019
+    },
+    {
+     "main": "Competitive exclusion",
+     "p": 0.0016
+    },
+    {
+     "main": "Mimicry",
+     "p": 0.0014
+    },
+    {
+     "main": "Batesian mimicry",
+     "p": 0.0012
+    },
+    {
+     "main": "Müllerian mimicry",
+     "p": 0.0011
+    },
+    {
+     "main": "Facilitation",
+     "p": 0.00094
+    },
+    {
+     "main": "Parasitoid",
+     "p": 0.00082
+    },
+    {
+     "main": "Brood parasitism",
+     "p": 0.00071
+    },
+    {
+     "main": "Allelopathy",
+     "p": 0.00062
+    },
+    {
+     "main": "Camouflage",
+     "p": 0.00054
+    },
+    {
+     "main": "Warning coloration",
+     "p": 0.00047
+    },
+    {
+     "main": "Coevolution",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Respiration",
+    "Mitosis"
+   ]
+  },
+  {
+   "id": "environmental-science:step-or-term-in-ecological-succession",
+   "prompt": "Name a step or term in ecological succession.",
+   "topic": "Ecosystems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Primary succession",
+     "p": 0.16
+    },
+    {
+     "main": "Secondary succession",
+     "p": 0.14
+    },
+    {
+     "main": "Pioneer species",
+     "p": 0.12
+    },
+    {
+     "main": "Climax community",
+     "p": 0.1
+    },
+    {
+     "main": "Lichens",
+     "p": 0.088
+    },
+    {
+     "main": "Moss",
+     "p": 0.076
+    },
+    {
+     "main": "Bare rock",
+     "p": 0.039
+    },
+    {
+     "main": "After a forest fire",
+     "p": 0.034
+    },
+    {
+     "main": "Abandoned farmland",
+     "p": 0.031
+    },
+    {
+     "main": "Grasses then shrubs then trees",
+     "p": 0.027
+    },
+    {
+     "main": "Soil formation",
+     "p": 0.024
+    },
+    {
+     "main": "Seral stage",
+     "p": 0.0019
+    },
+    {
+     "main": "Old-field succession",
+     "p": 0.0017
+    },
+    {
+     "main": "Disturbance",
+     "p": 0.0015
+    },
+    {
+     "main": "Intermediate disturbance hypothesis",
+     "p": 0.0013
+    },
+    {
+     "main": "Facilitation model",
+     "p": 0.0011
+    },
+    {
+     "main": "Volcanic island colonization",
+     "p": 0.00096
+    },
+    {
+     "main": "Glacial retreat",
+     "p": 0.00084
+    },
+    {
+     "main": "Early successional species",
+     "p": 0.00073
+    },
+    {
+     "main": "Late successional species",
+     "p": 0.00063
+    },
+    {
+     "main": "Mount St. Helens recovery",
+     "p": 0.00055
+    },
+    {
+     "main": "Surtsey",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Evolution by natural selection",
+    "Mitosis",
+    "Plate tectonics"
+   ]
+  },
+  {
+   "id": "environmental-science:trophic-level-or-role-in-a-food",
+   "prompt": "Name a trophic level or role in a food web.",
+   "topic": "Ecosystems",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Producer",
+     "p": 0.16
+    },
+    {
+     "main": "Primary consumer",
+     "p": 0.13
+    },
+    {
+     "main": "Secondary consumer",
+     "p": 0.12
+    },
+    {
+     "main": "Tertiary consumer",
+     "p": 0.1
+    },
+    {
+     "main": "Decomposer",
+     "p": 0.086
+    },
+    {
+     "main": "Apex predator",
+     "p": 0.074
+    },
+    {
+     "main": "Herbivore",
+     "p": 0.038
+    },
+    {
+     "main": "Carnivore",
+     "p": 0.033
+    },
+    {
+     "main": "Omnivore",
+     "p": 0.03
+    },
+    {
+     "main": "Detritivore",
+     "p": 0.027
+    },
+    {
+     "main": "Scavenger",
+     "p": 0.024
+    },
+    {
+     "main": "Autotroph",
+     "p": 0.021
+    },
+    {
+     "main": "Heterotroph",
+     "p": 0.0019
+    },
+    {
+     "main": "Quaternary consumer",
+     "p": 0.0016
+    },
+    {
+     "main": "Chemoautotroph",
+     "p": 0.0014
+    },
+    {
+     "main": "Saprotroph",
+     "p": 0.0012
+    },
+    {
+     "main": "Mixotroph",
+     "p": 0.0011
+    },
+    {
+     "main": "Filter feeder",
+     "p": 0.00094
+    },
+    {
+     "main": "Keystone predator",
+     "p": 0.00082
+    },
+    {
+     "main": "Mesopredator",
+     "p": 0.00071
+    },
+    {
+     "main": "Insectivore",
+     "p": 0.00062
+    },
+    {
+     "main": "Planktivore",
+     "p": 0.00054
+    },
+    {
+     "main": "Frugivore",
+     "p": 0.00047
+    },
+    {
+     "main": "Ten percent rule",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Catalyst",
+    "Mineral",
+    "Element"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-biomes-and-their-climates",
+   "prompt": "Name a fact about biomes and their climates.",
+   "topic": "Ecosystems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Tropical rainforest is hot and wet",
+     "p": 0.18
+    },
+    {
+     "main": "Desert gets little rain",
+     "p": 0.15
+    },
+    {
+     "main": "Tundra is cold",
+     "p": 0.13
+    },
+    {
+     "main": "Taiga has conifers",
+     "p": 0.11
+    },
+    {
+     "main": "Grassland has few trees",
+     "p": 0.097
+    },
+    {
+     "main": "Savanna has wet and dry seasons",
+     "p": 0.042
+    },
+    {
+     "main": "Temperate deciduous forest has four seasons",
+     "p": 0.038
+    },
+    {
+     "main": "Chaparral has dry summers",
+     "p": 0.034
+    },
+    {
+     "main": "Permafrost in tundra",
+     "p": 0.03
+    },
+    {
+     "main": "Climatograph",
+     "p": 0.027
+    },
+    {
+     "main": "Rain shadow deserts",
+     "p": 0.0021
+    },
+    {
+     "main": "Latitude and altitude affect biomes",
+     "p": 0.0018
+    },
+    {
+     "main": "Boreal forest",
+     "p": 0.0016
+    },
+    {
+     "main": "Mediterranean climate",
+     "p": 0.0014
+    },
+    {
+     "main": "Monsoon forest",
+     "p": 0.0012
+    },
+    {
+     "main": "Alpine tundra",
+     "p": 0.0011
+    },
+    {
+     "main": "Temperate rainforest",
+     "p": 0.00092
+    },
+    {
+     "main": "Shrubland",
+     "p": 0.0008
+    },
+    {
+     "main": "Fire-adapted plants",
+     "p": 0.0007
+    },
+    {
+     "main": "Thin soil in rainforest",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Desert gets the most rain",
+    "Tundra is tropical",
+    "Rainforests have four seasons"
+   ]
+  },
+  {
+   "id": "environmental-science:pro-or-con-of-solar-power",
+   "prompt": "Name a pro or con of solar power.",
+   "topic": "Energy Resources",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Renewable",
+     "p": 0.18
+    },
+    {
+     "main": "No air pollution when running",
+     "p": 0.15
+    },
+    {
+     "main": "Only works when sunny",
+     "p": 0.13
+    },
+    {
+     "main": "Expensive to install",
+     "p": 0.11
+    },
+    {
+     "main": "Panels need space",
+     "p": 0.097
+    },
+    {
+     "main": "Batteries needed for storage",
+     "p": 0.042
+    },
+    {
+     "main": "Lower bills",
+     "p": 0.038
+    },
+    {
+     "main": "Rooftop installation",
+     "p": 0.034
+    },
+    {
+     "main": "Prices have dropped",
+     "p": 0.03
+    },
+    {
+     "main": "Uses rare materials",
+     "p": 0.027
+    },
+    {
+     "main": "Intermittent",
+     "p": 0.0021
+    },
+    {
+     "main": "Net metering",
+     "p": 0.0018
+    },
+    {
+     "main": "Mining impacts for silicon",
+     "p": 0.0016
+    },
+    {
+     "main": "End-of-life panel waste",
+     "p": 0.0014
+    },
+    {
+     "main": "Land use for solar farms",
+     "p": 0.0012
+    },
+    {
+     "main": "Efficiency around 20 percent",
+     "p": 0.0011
+    },
+    {
+     "main": "Bird deaths at concentrated solar",
+     "p": 0.00092
+    },
+    {
+     "main": "Duck curve",
+     "p": 0.0008
+    },
+    {
+     "main": "Job creation",
+     "p": 0.0007
+    },
+    {
+     "main": "Low maintenance",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Releases carbon dioxide when running",
+    "Works at night",
+    "Never needs maintenance"
+   ]
+  },
+  {
+   "id": "environmental-science:pro-or-con-of-wind-power",
+   "prompt": "Name a pro or con of wind power.",
+   "topic": "Energy Resources",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Renewable",
+     "p": 0.18
+    },
+    {
+     "main": "No emissions while running",
+     "p": 0.15
+    },
+    {
+     "main": "Kills birds and bats",
+     "p": 0.13
+    },
+    {
+     "main": "Noisy",
+     "p": 0.11
+    },
+    {
+     "main": "Only works when windy",
+     "p": 0.097
+    },
+    {
+     "main": "Offshore wind",
+     "p": 0.042
+    },
+    {
+     "main": "Visual impact",
+     "p": 0.038
+    },
+    {
+     "main": "Low operating cost",
+     "p": 0.034
+    },
+    {
+     "main": "Land can still be farmed",
+     "p": 0.03
+    },
+    {
+     "main": "Intermittent",
+     "p": 0.027
+    },
+    {
+     "main": "Shadow flicker",
+     "p": 0.0021
+    },
+    {
+     "main": "Blade recycling problem",
+     "p": 0.0018
+    },
+    {
+     "main": "Transmission lines needed",
+     "p": 0.0016
+    },
+    {
+     "main": "Capacity factor",
+     "p": 0.0014
+    },
+    {
+     "main": "Turbine height",
+     "p": 0.0012
+    },
+    {
+     "main": "Wind farms",
+     "p": 0.0011
+    },
+    {
+     "main": "Rare earth magnets",
+     "p": 0.00092
+    },
+    {
+     "main": "Coastal opposition",
+     "p": 0.0008
+    },
+    {
+     "main": "Fast installation",
+     "p": 0.0007
+    },
+    {
+     "main": "Repowering old farms",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Burns fuel",
+    "Works without wind",
+    "Releases mercury"
+   ]
+  },
+  {
+   "id": "environmental-science:pro-or-con-of-nuclear-power",
+   "prompt": "Name a pro or con of nuclear power.",
+   "topic": "Energy Resources",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "No carbon emissions",
+     "p": 0.17
+    },
+    {
+     "main": "Radioactive waste",
+     "p": 0.15
+    },
+    {
+     "main": "Risk of meltdown",
+     "p": 0.13
+    },
+    {
+     "main": "Lots of energy from little fuel",
+     "p": 0.11
+    },
+    {
+     "main": "Expensive to build",
+     "p": 0.094
+    },
+    {
+     "main": "Chernobyl",
+     "p": 0.041
+    },
+    {
+     "main": "Fukushima",
+     "p": 0.037
+    },
+    {
+     "main": "Three Mile Island",
+     "p": 0.033
+    },
+    {
+     "main": "Uranium mining",
+     "p": 0.029
+    },
+    {
+     "main": "Long construction times",
+     "p": 0.026
+    },
+    {
+     "main": "Reliable baseload",
+     "p": 0.023
+    },
+    {
+     "main": "Yucca Mountain",
+     "p": 0.0021
+    },
+    {
+     "main": "Spent fuel pools",
+     "p": 0.0018
+    },
+    {
+     "main": "Thermal pollution",
+     "p": 0.0016
+    },
+    {
+     "main": "Nuclear proliferation",
+     "p": 0.0014
+    },
+    {
+     "main": "Small modular reactors",
+     "p": 0.0012
+    },
+    {
+     "main": "Decommissioning costs",
+     "p": 0.001
+    },
+    {
+     "main": "Low land use",
+     "p": 0.00089
+    },
+    {
+     "main": "Dry cask storage",
+     "p": 0.00078
+    },
+    {
+     "main": "High capacity factor",
+     "p": 0.00068
+    },
+    {
+     "main": "Public fear",
+     "p": 0.00059
+    }
+   ],
+   "decoys": [
+    "Releases lots of CO2",
+    "Renewable like wind",
+    "Uses coal"
+   ]
+  },
+  {
+   "id": "environmental-science:pro-or-con-of-hydroelectric-power",
+   "prompt": "Name a pro or con of hydroelectric power.",
+   "topic": "Energy Resources",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Renewable",
+     "p": 0.18
+    },
+    {
+     "main": "No air pollution",
+     "p": 0.15
+    },
+    {
+     "main": "Dams block fish",
+     "p": 0.13
+    },
+    {
+     "main": "Floods land",
+     "p": 0.11
+    },
+    {
+     "main": "Reliable",
+     "p": 0.097
+    },
+    {
+     "main": "Hoover Dam",
+     "p": 0.042
+    },
+    {
+     "main": "Three Gorges Dam",
+     "p": 0.038
+    },
+    {
+     "main": "Reservoir methane",
+     "p": 0.034
+    },
+    {
+     "main": "Fish ladders",
+     "p": 0.03
+    },
+    {
+     "main": "Displaces people",
+     "p": 0.027
+    },
+    {
+     "main": "Sediment trapping",
+     "p": 0.0021
+    },
+    {
+     "main": "Changes river temperature",
+     "p": 0.0018
+    },
+    {
+     "main": "Pumped storage",
+     "p": 0.0016
+    },
+    {
+     "main": "Run-of-river hydro",
+     "p": 0.0014
+    },
+    {
+     "main": "Drought reduces output",
+     "p": 0.0012
+    },
+    {
+     "main": "Dam failure risk",
+     "p": 0.0011
+    },
+    {
+     "main": "Recreation lakes",
+     "p": 0.00092
+    },
+    {
+     "main": "Glen Canyon Dam",
+     "p": 0.0008
+    },
+    {
+     "main": "Itaipu Dam",
+     "p": 0.0007
+    },
+    {
+     "main": "Elwha Dam removal",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Burns coal",
+    "Works without water",
+    "No environmental impact"
+   ]
+  },
+  {
+   "id": "environmental-science:pro-or-con-of-fossil-fuels",
+   "prompt": "Name a pro or con of fossil fuels.",
+   "topic": "Energy Resources",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Cheap",
+     "p": 0.16
+    },
+    {
+     "main": "Reliable",
+     "p": 0.14
+    },
+    {
+     "main": "Cause air pollution",
+     "p": 0.12
+    },
+    {
+     "main": "Release carbon dioxide",
+     "p": 0.1
+    },
+    {
+     "main": "Nonrenewable",
+     "p": 0.088
+    },
+    {
+     "main": "Easy to transport",
+     "p": 0.076
+    },
+    {
+     "main": "Oil spills",
+     "p": 0.039
+    },
+    {
+     "main": "Mining damage",
+     "p": 0.034
+    },
+    {
+     "main": "Acid rain",
+     "p": 0.031
+    },
+    {
+     "main": "Energy dense",
+     "p": 0.027
+    },
+    {
+     "main": "Existing infrastructure",
+     "p": 0.024
+    },
+    {
+     "main": "Fracking contaminates water",
+     "p": 0.0019
+    },
+    {
+     "main": "Mountaintop removal",
+     "p": 0.0017
+    },
+    {
+     "main": "Smog",
+     "p": 0.0015
+    },
+    {
+     "main": "Particulate matter",
+     "p": 0.0013
+    },
+    {
+     "main": "Price swings",
+     "p": 0.0011
+    },
+    {
+     "main": "Geopolitical conflict",
+     "p": 0.00096
+    },
+    {
+     "main": "Subsidies",
+     "p": 0.00084
+    },
+    {
+     "main": "Coal ash spills",
+     "p": 0.00073
+    },
+    {
+     "main": "Methane leaks",
+     "p": 0.00063
+    },
+    {
+     "main": "Jobs in coal towns",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Renewable",
+    "No pollution",
+    "Unlimited supply"
+   ]
+  },
+  {
+   "id": "environmental-science:type-of-vehicle-or-transportation-that-reduces",
+   "prompt": "Name a type of vehicle or transportation that reduces emissions.",
+   "topic": "Energy Resources",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Electric car",
+     "p": 0.16
+    },
+    {
+     "main": "Bicycle",
+     "p": 0.13
+    },
+    {
+     "main": "Bus",
+     "p": 0.12
+    },
+    {
+     "main": "Train",
+     "p": 0.1
+    },
+    {
+     "main": "Hybrid car",
+     "p": 0.086
+    },
+    {
+     "main": "Walking",
+     "p": 0.074
+    },
+    {
+     "main": "Carpooling",
+     "p": 0.038
+    },
+    {
+     "main": "Subway",
+     "p": 0.033
+    },
+    {
+     "main": "Electric scooter",
+     "p": 0.03
+    },
+    {
+     "main": "Light rail",
+     "p": 0.027
+    },
+    {
+     "main": "Hydrogen fuel cell car",
+     "p": 0.024
+    },
+    {
+     "main": "Tram",
+     "p": 0.021
+    },
+    {
+     "main": "E-bike",
+     "p": 0.0019
+    },
+    {
+     "main": "Compressed natural gas bus",
+     "p": 0.0016
+    },
+    {
+     "main": "Biodiesel truck",
+     "p": 0.0014
+    },
+    {
+     "main": "High-speed rail",
+     "p": 0.0012
+    },
+    {
+     "main": "Cargo bike",
+     "p": 0.0011
+    },
+    {
+     "main": "Ferry with electric motors",
+     "p": 0.00094
+    },
+    {
+     "main": "Sailing ship",
+     "p": 0.00082
+    },
+    {
+     "main": "Plug-in hybrid",
+     "p": 0.00071
+    },
+    {
+     "main": "Ride sharing",
+     "p": 0.00062
+    },
+    {
+     "main": "Telecommuting",
+     "p": 0.00054
+    },
+    {
+     "main": "Trolleybus",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Monster truck",
+    "Private jet",
+    "Diesel SUV"
+   ]
+  },
+  {
+   "id": "environmental-science:way-to-reduce-climate-change",
+   "prompt": "Name a way to reduce climate change.",
+   "topic": "Climate",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Plant trees",
+     "p": 0.16
+    },
+    {
+     "main": "Use renewable energy",
+     "p": 0.13
+    },
+    {
+     "main": "Drive less",
+     "p": 0.12
+    },
+    {
+     "main": "Eat less meat",
+     "p": 0.1
+    },
+    {
+     "main": "Carbon tax",
+     "p": 0.086
+    },
+    {
+     "main": "Electric cars",
+     "p": 0.074
+    },
+    {
+     "main": "Energy efficiency",
+     "p": 0.038
+    },
+    {
+     "main": "Carbon capture",
+     "p": 0.033
+    },
+    {
+     "main": "Reduce food waste",
+     "p": 0.03
+    },
+    {
+     "main": "Insulate homes",
+     "p": 0.027
+    },
+    {
+     "main": "Public transportation",
+     "p": 0.024
+    },
+    {
+     "main": "Recycling",
+     "p": 0.021
+    },
+    {
+     "main": "Reforestation",
+     "p": 0.0019
+    },
+    {
+     "main": "Regenerative agriculture",
+     "p": 0.0016
+    },
+    {
+     "main": "Methane capture from landfills",
+     "p": 0.0014
+    },
+    {
+     "main": "Direct air capture",
+     "p": 0.0012
+    },
+    {
+     "main": "Cap and trade",
+     "p": 0.0011
+    },
+    {
+     "main": "Green roofs",
+     "p": 0.00094
+    },
+    {
+     "main": "Heat pumps",
+     "p": 0.00082
+    },
+    {
+     "main": "Blue carbon wetlands",
+     "p": 0.00071
+    },
+    {
+     "main": "Geothermal heating",
+     "p": 0.00062
+    },
+    {
+     "main": "Nuclear power",
+     "p": 0.00054
+    },
+    {
+     "main": "Biochar",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Burn more coal",
+    "Cut down forests",
+    "Drive more"
+   ]
+  },
+  {
+   "id": "environmental-science:piece-of-evidence-that-the-climate-is",
+   "prompt": "Name a piece of evidence that the climate is changing.",
+   "topic": "Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Rising temperatures",
+     "p": 0.16
+    },
+    {
+     "main": "Melting glaciers",
+     "p": 0.13
+    },
+    {
+     "main": "Rising sea levels",
+     "p": 0.12
+    },
+    {
+     "main": "Shrinking Arctic sea ice",
+     "p": 0.1
+    },
+    {
+     "main": "More heat waves",
+     "p": 0.086
+    },
+    {
+     "main": "Earlier springs",
+     "p": 0.074
+    },
+    {
+     "main": "Keeling Curve",
+     "p": 0.038
+    },
+    {
+     "main": "Ice cores",
+     "p": 0.033
+    },
+    {
+     "main": "Coral bleaching",
+     "p": 0.03
+    },
+    {
+     "main": "Ocean warming",
+     "p": 0.027
+    },
+    {
+     "main": "Thawing permafrost",
+     "p": 0.024
+    },
+    {
+     "main": "Species moving poleward",
+     "p": 0.021
+    },
+    {
+     "main": "Ocean acidification",
+     "p": 0.0019
+    },
+    {
+     "main": "Glacier retreat photos",
+     "p": 0.0016
+    },
+    {
+     "main": "Longer growing seasons",
+     "p": 0.0014
+    },
+    {
+     "main": "Earlier bird migration",
+     "p": 0.0012
+    },
+    {
+     "main": "Ice shelf collapse",
+     "p": 0.0011
+    },
+    {
+     "main": "Record wildfire seasons",
+     "p": 0.00094
+    },
+    {
+     "main": "Satellite temperature records",
+     "p": 0.00082
+    },
+    {
+     "main": "Greenland ice loss",
+     "p": 0.00071
+    },
+    {
+     "main": "Cherry blossom dates in Kyoto",
+     "p": 0.00062
+    },
+    {
+     "main": "Heavier downpours",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Cold winter day",
+    "One snowstorm",
+    "Moon phases"
+   ]
+  },
+  {
+   "id": "environmental-science:source-of-indoor-air-pollution",
+   "prompt": "Name a source of indoor air pollution.",
+   "topic": "Pollution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Radon",
+     "p": 0.16
+    },
+    {
+     "main": "Mold",
+     "p": 0.13
+    },
+    {
+     "main": "Secondhand smoke",
+     "p": 0.12
+    },
+    {
+     "main": "Carbon monoxide",
+     "p": 0.1
+    },
+    {
+     "main": "Dust",
+     "p": 0.086
+    },
+    {
+     "main": "Cooking smoke",
+     "p": 0.074
+    },
+    {
+     "main": "Asbestos",
+     "p": 0.038
+    },
+    {
+     "main": "Formaldehyde",
+     "p": 0.033
+    },
+    {
+     "main": "Volatile organic compounds",
+     "p": 0.03
+    },
+    {
+     "main": "Gas stoves",
+     "p": 0.027
+    },
+    {
+     "main": "Pet dander",
+     "p": 0.024
+    },
+    {
+     "main": "Wood stoves",
+     "p": 0.021
+    },
+    {
+     "main": "Lead paint dust",
+     "p": 0.0019
+    },
+    {
+     "main": "Cleaning products",
+     "p": 0.0016
+    },
+    {
+     "main": "Air fresheners",
+     "p": 0.0014
+    },
+    {
+     "main": "Pesticides",
+     "p": 0.0012
+    },
+    {
+     "main": "Dust mites",
+     "p": 0.0011
+    },
+    {
+     "main": "Nitrogen dioxide",
+     "p": 0.00094
+    },
+    {
+     "main": "Particulate matter",
+     "p": 0.00082
+    },
+    {
+     "main": "Paint fumes",
+     "p": 0.00071
+    },
+    {
+     "main": "New carpet",
+     "p": 0.00062
+    },
+    {
+     "main": "Biomass cooking fires",
+     "p": 0.00054
+    },
+    {
+     "main": "Sick building syndrome",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Ozone layer",
+    "Acid rain",
+    "Ocean currents"
+   ]
+  },
+  {
+   "id": "environmental-science:point-source-or-nonpoint-source-of-pollution",
+   "prompt": "Name a point source or nonpoint source of pollution.",
+   "topic": "Pollution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Factory pipe",
+     "p": 0.16
+    },
+    {
+     "main": "Sewage treatment plant",
+     "p": 0.14
+    },
+    {
+     "main": "Farm runoff",
+     "p": 0.12
+    },
+    {
+     "main": "Storm drains",
+     "p": 0.1
+    },
+    {
+     "main": "Smokestack",
+     "p": 0.088
+    },
+    {
+     "main": "Oil spill",
+     "p": 0.076
+    },
+    {
+     "main": "Lawn fertilizer",
+     "p": 0.039
+    },
+    {
+     "main": "Parking lot runoff",
+     "p": 0.034
+    },
+    {
+     "main": "Feedlot",
+     "p": 0.031
+    },
+    {
+     "main": "Power plant",
+     "p": 0.027
+    },
+    {
+     "main": "Leaking septic tanks",
+     "p": 0.024
+    },
+    {
+     "main": "Combined sewer overflow",
+     "p": 0.0019
+    },
+    {
+     "main": "Construction site sediment",
+     "p": 0.0017
+    },
+    {
+     "main": "Acid mine drainage",
+     "p": 0.0015
+    },
+    {
+     "main": "Urban runoff",
+     "p": 0.0013
+    },
+    {
+     "main": "Road salt",
+     "p": 0.0011
+    },
+    {
+     "main": "Atmospheric deposition",
+     "p": 0.00096
+    },
+    {
+     "main": "Pet waste",
+     "p": 0.00084
+    },
+    {
+     "main": "Golf courses",
+     "p": 0.00073
+    },
+    {
+     "main": "Logging roads",
+     "p": 0.00063
+    },
+    {
+     "main": "Discharge permit outfall",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Clean spring",
+    "Rainforest canopy",
+    "Glacier"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-plastic-pollution",
+   "prompt": "Name a fact about plastic pollution.",
+   "topic": "Pollution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Great Pacific Garbage Patch",
+     "p": 0.18
+    },
+    {
+     "main": "Microplastics",
+     "p": 0.15
+    },
+    {
+     "main": "Harms sea animals",
+     "p": 0.13
+    },
+    {
+     "main": "Takes hundreds of years to break down",
+     "p": 0.11
+    },
+    {
+     "main": "Single-use plastics",
+     "p": 0.096
+    },
+    {
+     "main": "Plastic bags",
+     "p": 0.042
+    },
+    {
+     "main": "Plastic straws",
+     "p": 0.038
+    },
+    {
+     "main": "Microbeads",
+     "p": 0.034
+    },
+    {
+     "main": "Ghost nets",
+     "p": 0.03
+    },
+    {
+     "main": "Only a small percent is recycled",
+     "p": 0.027
+    },
+    {
+     "main": "Nurdles",
+     "p": 0.0021
+    },
+    {
+     "main": "Bioaccumulation",
+     "p": 0.0018
+    },
+    {
+     "main": "Photodegradation",
+     "p": 0.0016
+    },
+    {
+     "main": "Ocean gyres",
+     "p": 0.0014
+    },
+    {
+     "main": "Plastic in drinking water",
+     "p": 0.0012
+    },
+    {
+     "main": "Plastic bag bans",
+     "p": 0.0011
+    },
+    {
+     "main": "Bioplastics",
+     "p": 0.00092
+    },
+    {
+     "main": "Microfibers from clothing",
+     "p": 0.0008
+    },
+    {
+     "main": "Albatross chicks",
+     "p": 0.00069
+    },
+    {
+     "main": "Ocean Cleanup project",
+     "p": 0.0006
+    },
+    {
+     "main": "Nanoplastics",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Breaks down in a week",
+    "Good for fish",
+    "Made from sand"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-noise-or-light-pollution",
+   "prompt": "Name a fact about noise or light pollution.",
+   "topic": "Pollution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Disrupts sleep",
+     "p": 0.18
+    },
+    {
+     "main": "Harms wildlife",
+     "p": 0.15
+    },
+    {
+     "main": "Hides the stars",
+     "p": 0.13
+    },
+    {
+     "main": "Traffic noise",
+     "p": 0.11
+    },
+    {
+     "main": "Airports",
+     "p": 0.096
+    },
+    {
+     "main": "Sea turtle hatchlings get confused",
+     "p": 0.042
+    },
+    {
+     "main": "Birds collide with lit buildings",
+     "p": 0.038
+    },
+    {
+     "main": "Hearing loss",
+     "p": 0.034
+    },
+    {
+     "main": "Dark sky parks",
+     "p": 0.03
+    },
+    {
+     "main": "Sonar harms whales",
+     "p": 0.027
+    },
+    {
+     "main": "Skyglow",
+     "p": 0.0021
+    },
+    {
+     "main": "Bortle scale",
+     "p": 0.0018
+    },
+    {
+     "main": "Circadian rhythm disruption",
+     "p": 0.0016
+    },
+    {
+     "main": "Light trespass",
+     "p": 0.0014
+    },
+    {
+     "main": "Glare",
+     "p": 0.0012
+    },
+    {
+     "main": "Shielded fixtures",
+     "p": 0.0011
+    },
+    {
+     "main": "Decibels",
+     "p": 0.00092
+    },
+    {
+     "main": "Shipping noise",
+     "p": 0.0008
+    },
+    {
+     "main": "Urban birds sing louder",
+     "p": 0.00069
+    },
+    {
+     "main": "Firefly decline",
+     "p": 0.0006
+    },
+    {
+     "main": "LED blue light",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Causes acid rain",
+    "Depletes ozone",
+    "Raises sea level"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-the-ogallala-aquifer-or-groundwater",
+   "prompt": "Name a fact about the Ogallala Aquifer or groundwater depletion.",
+   "topic": "Water",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Under the Great Plains",
+     "p": 0.18
+    },
+    {
+     "main": "Used for irrigation",
+     "p": 0.15
+    },
+    {
+     "main": "Being drained faster than it refills",
+     "p": 0.13
+    },
+    {
+     "main": "Fossil water",
+     "p": 0.11
+    },
+    {
+     "main": "Large aquifer",
+     "p": 0.097
+    },
+    {
+     "main": "Center-pivot irrigation",
+     "p": 0.042
+    },
+    {
+     "main": "Water table dropping",
+     "p": 0.038
+    },
+    {
+     "main": "Kansas and Nebraska",
+     "p": 0.034
+    },
+    {
+     "main": "Texas Panhandle",
+     "p": 0.03
+    },
+    {
+     "main": "Recharge is slow",
+     "p": 0.027
+    },
+    {
+     "main": "Overdraft",
+     "p": 0.0021
+    },
+    {
+     "main": "Land subsidence",
+     "p": 0.0018
+    },
+    {
+     "main": "Saltwater intrusion elsewhere",
+     "p": 0.0016
+    },
+    {
+     "main": "Central Valley pumping",
+     "p": 0.0014
+    },
+    {
+     "main": "Cone of depression",
+     "p": 0.0012
+    },
+    {
+     "main": "Drip irrigation conservation",
+     "p": 0.0011
+    },
+    {
+     "main": "Groundwater rights",
+     "p": 0.00092
+    },
+    {
+     "main": "Dust Bowl region",
+     "p": 0.0008
+    },
+    {
+     "main": "Corn and cattle",
+     "p": 0.0007
+    },
+    {
+     "main": "Wells going dry",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Under the Atlantic Ocean",
+    "Refills in a year",
+    "Only used for drinking"
+   ]
+  },
+  {
+   "id": "environmental-science:way-to-conserve-water",
+   "prompt": "Name a way to conserve water.",
+   "topic": "Water",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Shorter showers",
+     "p": 0.16
+    },
+    {
+     "main": "Fix leaks",
+     "p": 0.14
+    },
+    {
+     "main": "Low-flow toilet",
+     "p": 0.12
+    },
+    {
+     "main": "Turn off the tap",
+     "p": 0.1
+    },
+    {
+     "main": "Drip irrigation",
+     "p": 0.088
+    },
+    {
+     "main": "Rain barrel",
+     "p": 0.076
+    },
+    {
+     "main": "Xeriscaping",
+     "p": 0.039
+    },
+    {
+     "main": "Water-efficient appliances",
+     "p": 0.034
+    },
+    {
+     "main": "Reuse gray water",
+     "p": 0.031
+    },
+    {
+     "main": "Water lawns less",
+     "p": 0.027
+    },
+    {
+     "main": "Full dishwasher loads",
+     "p": 0.024
+    },
+    {
+     "main": "Low-flow showerhead",
+     "p": 0.0019
+    },
+    {
+     "main": "Dual-flush toilet",
+     "p": 0.0017
+    },
+    {
+     "main": "Mulching",
+     "p": 0.0015
+    },
+    {
+     "main": "Smart irrigation controller",
+     "p": 0.0013
+    },
+    {
+     "main": "Recycled water",
+     "p": 0.0011
+    },
+    {
+     "main": "Native plants",
+     "p": 0.00096
+    },
+    {
+     "main": "Pool cover",
+     "p": 0.00084
+    },
+    {
+     "main": "Tiered water pricing",
+     "p": 0.00073
+    },
+    {
+     "main": "Home water audit",
+     "p": 0.00063
+    },
+    {
+     "main": "Fixing irrigation canals",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Hose down the driveway",
+    "Long baths",
+    "Water at noon"
+   ]
+  },
+  {
+   "id": "environmental-science:factor-that-affects-a-countrys-population-growth",
+   "prompt": "Name a factor that affects a country's population growth.",
+   "topic": "Human Population",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Birth rate",
+     "p": 0.16
+    },
+    {
+     "main": "Death rate",
+     "p": 0.13
+    },
+    {
+     "main": "Immigration",
+     "p": 0.12
+    },
+    {
+     "main": "Emigration",
+     "p": 0.1
+    },
+    {
+     "main": "Access to health care",
+     "p": 0.086
+    },
+    {
+     "main": "Education of women",
+     "p": 0.074
+    },
+    {
+     "main": "Fertility rate",
+     "p": 0.038
+    },
+    {
+     "main": "Infant mortality",
+     "p": 0.033
+    },
+    {
+     "main": "Life expectancy",
+     "p": 0.03
+    },
+    {
+     "main": "Contraception",
+     "p": 0.027
+    },
+    {
+     "main": "Economic development",
+     "p": 0.024
+    },
+    {
+     "main": "Government policy",
+     "p": 0.021
+    },
+    {
+     "main": "China's one-child policy",
+     "p": 0.0019
+    },
+    {
+     "main": "Replacement fertility",
+     "p": 0.0016
+    },
+    {
+     "main": "Age structure",
+     "p": 0.0014
+    },
+    {
+     "main": "Urbanization",
+     "p": 0.0012
+    },
+    {
+     "main": "Religion",
+     "p": 0.0011
+    },
+    {
+     "main": "Pronatalist policy",
+     "p": 0.00094
+    },
+    {
+     "main": "Demographic momentum",
+     "p": 0.00082
+    },
+    {
+     "main": "Child labor value",
+     "p": 0.00071
+    },
+    {
+     "main": "War",
+     "p": 0.00062
+    },
+    {
+     "main": "Famine",
+     "p": 0.00054
+    },
+    {
+     "main": "Disease outbreaks",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Moon phases",
+    "Plate tectonics",
+    "Ocean salinity"
+   ]
+  },
+  {
+   "id": "environmental-science:stage-or-term-from-the-demographic-transition",
+   "prompt": "Name a stage or term from the demographic transition model.",
+   "topic": "Human Population",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Preindustrial stage",
+     "p": 0.18
+    },
+    {
+     "main": "Transitional stage",
+     "p": 0.16
+    },
+    {
+     "main": "Industrial stage",
+     "p": 0.13
+    },
+    {
+     "main": "Postindustrial stage",
+     "p": 0.12
+    },
+    {
+     "main": "High birth and death rates",
+     "p": 0.1
+    },
+    {
+     "main": "Death rates fall first",
+     "p": 0.044
+    },
+    {
+     "main": "Population boom in stage 2",
+     "p": 0.039
+    },
+    {
+     "main": "Low birth and death rates",
+     "p": 0.035
+    },
+    {
+     "main": "Declining population in stage 5",
+     "p": 0.031
+    },
+    {
+     "main": "Demographic dividend",
+     "p": 0.0022
+    },
+    {
+     "main": "Epidemiological transition",
+     "p": 0.0019
+    },
+    {
+     "main": "Population pyramid shapes",
+     "p": 0.0017
+    },
+    {
+     "main": "Japan in stage 5",
+     "p": 0.0014
+    },
+    {
+     "main": "Niger in stage 2",
+     "p": 0.0013
+    },
+    {
+     "main": "Fertility decline",
+     "p": 0.0011
+    },
+    {
+     "main": "Warren Thompson",
+     "p": 0.00095
+    },
+    {
+     "main": "Zero population growth",
+     "p": 0.00083
+    },
+    {
+     "main": "Aging population",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Mitosis",
+    "Succession",
+    "Photosynthesis"
+   ]
+  },
+  {
+   "id": "environmental-science:shape-or-feature-of-a-population-pyramid",
+   "prompt": "Name a shape or feature of a population pyramid.",
+   "topic": "Human Population",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Wide base means rapid growth",
+     "p": 0.18
+    },
+    {
+     "main": "Narrow base means slow growth",
+     "p": 0.15
+    },
+    {
+     "main": "Age structure",
+     "p": 0.13
+    },
+    {
+     "main": "Males and females",
+     "p": 0.11
+    },
+    {
+     "main": "Baby boom bulge",
+     "p": 0.097
+    },
+    {
+     "main": "Expansive pyramid",
+     "p": 0.042
+    },
+    {
+     "main": "Stationary pyramid",
+     "p": 0.038
+    },
+    {
+     "main": "Constrictive pyramid",
+     "p": 0.034
+    },
+    {
+     "main": "Dependency ratio",
+     "p": 0.03
+    },
+    {
+     "main": "Prereproductive age",
+     "p": 0.027
+    },
+    {
+     "main": "Reproductive age",
+     "p": 0.0021
+    },
+    {
+     "main": "Postreproductive age",
+     "p": 0.0018
+    },
+    {
+     "main": "Echo boom",
+     "p": 0.0016
+    },
+    {
+     "main": "Missing women in China",
+     "p": 0.0014
+    },
+    {
+     "main": "Aging population",
+     "p": 0.0012
+    },
+    {
+     "main": "Column shape",
+     "p": 0.0011
+    },
+    {
+     "main": "Inverted pyramid",
+     "p": 0.00092
+    },
+    {
+     "main": "Cohort",
+     "p": 0.0008
+    },
+    {
+     "main": "Sex ratio",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Food pyramid",
+    "Energy pyramid",
+    "Egyptian pyramid"
+   ]
+  },
+  {
+   "id": "environmental-science:country-with-a-very-large-or-fast",
+   "prompt": "Name a country with a very large or fast-growing population.",
+   "topic": "Human Population",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "India",
+     "p": 0.16
+    },
+    {
+     "main": "China",
+     "p": 0.13
+    },
+    {
+     "main": "United States",
+     "p": 0.12
+    },
+    {
+     "main": "Indonesia",
+     "p": 0.1
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.086
+    },
+    {
+     "main": "Nigeria",
+     "p": 0.074
+    },
+    {
+     "main": "Brazil",
+     "p": 0.038
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.033
+    },
+    {
+     "main": "Russia",
+     "p": 0.03
+    },
+    {
+     "main": "Ethiopia",
+     "p": 0.027
+    },
+    {
+     "main": "Mexico",
+     "p": 0.024
+    },
+    {
+     "main": "Philippines",
+     "p": 0.021
+    },
+    {
+     "main": "Democratic Republic of the Congo",
+     "p": 0.0019
+    },
+    {
+     "main": "Egypt",
+     "p": 0.0016
+    },
+    {
+     "main": "Niger",
+     "p": 0.0014
+    },
+    {
+     "main": "Tanzania",
+     "p": 0.0012
+    },
+    {
+     "main": "Uganda",
+     "p": 0.0011
+    },
+    {
+     "main": "Angola",
+     "p": 0.00094
+    },
+    {
+     "main": "Vietnam",
+     "p": 0.00082
+    },
+    {
+     "main": "Iran",
+     "p": 0.00071
+    },
+    {
+     "main": "Turkey",
+     "p": 0.00062
+    },
+    {
+     "main": "Kenya",
+     "p": 0.00054
+    },
+    {
+     "main": "Mali",
+     "p": 0.00047
+    },
+    {
+     "main": "Chad",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Iceland",
+    "Monaco",
+    "Vatican City"
+   ]
+  },
+  {
+   "id": "environmental-science:pro-or-con-of-industrial-agriculture",
+   "prompt": "Name a pro or con of industrial agriculture.",
+   "topic": "Agriculture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "High yields",
+     "p": 0.16
+    },
+    {
+     "main": "Cheap food",
+     "p": 0.14
+    },
+    {
+     "main": "Pesticide pollution",
+     "p": 0.12
+    },
+    {
+     "main": "Fertilizer runoff",
+     "p": 0.1
+    },
+    {
+     "main": "Soil erosion",
+     "p": 0.088
+    },
+    {
+     "main": "Loss of biodiversity",
+     "p": 0.076
+    },
+    {
+     "main": "Monoculture",
+     "p": 0.039
+    },
+    {
+     "main": "Uses lots of fossil fuels",
+     "p": 0.034
+    },
+    {
+     "main": "Genetically modified crops",
+     "p": 0.031
+    },
+    {
+     "main": "Irrigation drains aquifers",
+     "p": 0.027
+    },
+    {
+     "main": "Factory farms",
+     "p": 0.024
+    },
+    {
+     "main": "Green Revolution",
+     "p": 0.0019
+    },
+    {
+     "main": "Dead zones",
+     "p": 0.0017
+    },
+    {
+     "main": "Antibiotic resistance",
+     "p": 0.0015
+    },
+    {
+     "main": "Pest resistance",
+     "p": 0.0013
+    },
+    {
+     "main": "Economies of scale",
+     "p": 0.0011
+    },
+    {
+     "main": "Topsoil loss",
+     "p": 0.00096
+    },
+    {
+     "main": "Pollinator decline",
+     "p": 0.00084
+    },
+    {
+     "main": "CAFOs",
+     "p": 0.00073
+    },
+    {
+     "main": "Food deserts",
+     "p": 0.00063
+    },
+    {
+     "main": "Salinization",
+     "p": 0.00055
+    },
+    {
+     "main": "Haber-Bosch fertilizer",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Uses no machines",
+    "No environmental impact",
+    "Increases topsoil"
+   ]
+  },
+  {
+   "id": "environmental-science:sustainable-farming-practice",
+   "prompt": "Name a sustainable farming practice.",
+   "topic": "Agriculture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Crop rotation",
+     "p": 0.16
+    },
+    {
+     "main": "Organic farming",
+     "p": 0.13
+    },
+    {
+     "main": "Cover crops",
+     "p": 0.12
+    },
+    {
+     "main": "No-till farming",
+     "p": 0.1
+    },
+    {
+     "main": "Composting",
+     "p": 0.086
+    },
+    {
+     "main": "Integrated pest management",
+     "p": 0.074
+    },
+    {
+     "main": "Contour plowing",
+     "p": 0.038
+    },
+    {
+     "main": "Terracing",
+     "p": 0.033
+    },
+    {
+     "main": "Polyculture",
+     "p": 0.03
+    },
+    {
+     "main": "Agroforestry",
+     "p": 0.027
+    },
+    {
+     "main": "Drip irrigation",
+     "p": 0.024
+    },
+    {
+     "main": "Intercropping",
+     "p": 0.021
+    },
+    {
+     "main": "Strip cropping",
+     "p": 0.0019
+    },
+    {
+     "main": "Windbreaks",
+     "p": 0.0016
+    },
+    {
+     "main": "Permaculture",
+     "p": 0.0014
+    },
+    {
+     "main": "Rotational grazing",
+     "p": 0.0012
+    },
+    {
+     "main": "Biological pest control",
+     "p": 0.0011
+    },
+    {
+     "main": "Green manure",
+     "p": 0.00094
+    },
+    {
+     "main": "Perennial crops",
+     "p": 0.00082
+    },
+    {
+     "main": "Regenerative agriculture",
+     "p": 0.00071
+    },
+    {
+     "main": "Aquaponics",
+     "p": 0.00062
+    },
+    {
+     "main": "Vertical farming",
+     "p": 0.00054
+    },
+    {
+     "main": "Community-supported agriculture",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Slash-and-burn every year",
+    "Heavy pesticide spraying",
+    "Monoculture"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-genetically-modified-crops",
+   "prompt": "Name a fact about genetically modified crops.",
+   "topic": "Agriculture",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bt corn",
+     "p": 0.18
+    },
+    {
+     "main": "Roundup Ready soybeans",
+     "p": 0.15
+    },
+    {
+     "main": "Pest resistance",
+     "p": 0.13
+    },
+    {
+     "main": "Herbicide tolerance",
+     "p": 0.11
+    },
+    {
+     "main": "Golden rice",
+     "p": 0.097
+    },
+    {
+     "main": "Higher yields",
+     "p": 0.042
+    },
+    {
+     "main": "Superweeds",
+     "p": 0.038
+    },
+    {
+     "main": "Gene flow",
+     "p": 0.034
+    },
+    {
+     "main": "Labeling debate",
+     "p": 0.03
+    },
+    {
+     "main": "Patents on seeds",
+     "p": 0.027
+    },
+    {
+     "main": "Bt cotton in India",
+     "p": 0.0021
+    },
+    {
+     "main": "Arctic apple",
+     "p": 0.0018
+    },
+    {
+     "main": "Rainbow papaya",
+     "p": 0.0016
+    },
+    {
+     "main": "CRISPR-edited crops",
+     "p": 0.0014
+    },
+    {
+     "main": "Monarch butterfly controversy",
+     "p": 0.0012
+    },
+    {
+     "main": "Glyphosate",
+     "p": 0.0011
+    },
+    {
+     "main": "Drought-tolerant corn",
+     "p": 0.00092
+    },
+    {
+     "main": "Bioengineered label",
+     "p": 0.0008
+    },
+    {
+     "main": "Monsanto",
+     "p": 0.0007
+    },
+    {
+     "main": "Seed saving",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Natural mutation only",
+    "Never studied",
+    "Grown only in labs"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-meat-production-and-the-environment",
+   "prompt": "Name a fact about meat production and the environment.",
+   "topic": "Agriculture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cows produce methane",
+     "p": 0.18
+    },
+    {
+     "main": "Uses lots of land",
+     "p": 0.15
+    },
+    {
+     "main": "Uses lots of water",
+     "p": 0.13
+    },
+    {
+     "main": "Causes deforestation",
+     "p": 0.11
+    },
+    {
+     "main": "Feedlots",
+     "p": 0.097
+    },
+    {
+     "main": "Manure pollution",
+     "p": 0.042
+    },
+    {
+     "main": "Overgrazing",
+     "p": 0.038
+    },
+    {
+     "main": "Feed crops",
+     "p": 0.034
+    },
+    {
+     "main": "Energy loss up the food chain",
+     "p": 0.03
+    },
+    {
+     "main": "Antibiotics in livestock",
+     "p": 0.027
+    },
+    {
+     "main": "CAFOs",
+     "p": 0.0021
+    },
+    {
+     "main": "Amazon cleared for cattle",
+     "p": 0.0018
+    },
+    {
+     "main": "Lab-grown meat",
+     "p": 0.0016
+    },
+    {
+     "main": "Plant-based meat",
+     "p": 0.0014
+    },
+    {
+     "main": "Desertification",
+     "p": 0.0012
+    },
+    {
+     "main": "Lagoon spills",
+     "p": 0.0011
+    },
+    {
+     "main": "Ten percent rule",
+     "p": 0.00092
+    },
+    {
+     "main": "Rotational grazing",
+     "p": 0.0008
+    },
+    {
+     "main": "Chicken has lower footprint than beef",
+     "p": 0.0007
+    },
+    {
+     "main": "Fishmeal",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Uses no water",
+    "Absorbs carbon dioxide",
+    "Reduces methane"
+   ]
+  },
+  {
+   "id": "environmental-science:cause-or-effect-of-deforestation",
+   "prompt": "Name a cause or effect of deforestation.",
+   "topic": "Land and Soil",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Logging",
+     "p": 0.16
+    },
+    {
+     "main": "Farming",
+     "p": 0.13
+    },
+    {
+     "main": "Cattle ranching",
+     "p": 0.12
+    },
+    {
+     "main": "Habitat loss",
+     "p": 0.1
+    },
+    {
+     "main": "Climate change",
+     "p": 0.086
+    },
+    {
+     "main": "Soil erosion",
+     "p": 0.074
+    },
+    {
+     "main": "Palm oil plantations",
+     "p": 0.038
+    },
+    {
+     "main": "Urban sprawl",
+     "p": 0.033
+    },
+    {
+     "main": "Mining",
+     "p": 0.03
+    },
+    {
+     "main": "Loss of biodiversity",
+     "p": 0.027
+    },
+    {
+     "main": "Flooding",
+     "p": 0.024
+    },
+    {
+     "main": "Less rainfall",
+     "p": 0.021
+    },
+    {
+     "main": "Slash-and-burn",
+     "p": 0.0019
+    },
+    {
+     "main": "Roads opening forests",
+     "p": 0.0016
+    },
+    {
+     "main": "Carbon release",
+     "p": 0.0014
+    },
+    {
+     "main": "Desertification",
+     "p": 0.0012
+    },
+    {
+     "main": "Indigenous displacement",
+     "p": 0.0011
+    },
+    {
+     "main": "Amazon tipping point",
+     "p": 0.00094
+    },
+    {
+     "main": "Soy farming",
+     "p": 0.00082
+    },
+    {
+     "main": "Fragmentation",
+     "p": 0.00071
+    },
+    {
+     "main": "Edge effects",
+     "p": 0.00062
+    },
+    {
+     "main": "Firewood collection",
+     "p": 0.00054
+    },
+    {
+     "main": "Illegal logging",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Planting trees",
+    "More oxygen",
+    "Cooler planet"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-wetlands",
+   "prompt": "Name a fact about wetlands.",
+   "topic": "Land and Soil",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Filter water",
+     "p": 0.16
+    },
+    {
+     "main": "Prevent floods",
+     "p": 0.14
+    },
+    {
+     "main": "Habitat for birds",
+     "p": 0.12
+    },
+    {
+     "main": "Swamps",
+     "p": 0.1
+    },
+    {
+     "main": "Marshes",
+     "p": 0.088
+    },
+    {
+     "main": "Bogs",
+     "p": 0.076
+    },
+    {
+     "main": "Store carbon",
+     "p": 0.039
+    },
+    {
+     "main": "Fens",
+     "p": 0.034
+    },
+    {
+     "main": "Mangroves",
+     "p": 0.031
+    },
+    {
+     "main": "Everglades",
+     "p": 0.027
+    },
+    {
+     "main": "Nursery for fish",
+     "p": 0.024
+    },
+    {
+     "main": "Estuary",
+     "p": 0.0019
+    },
+    {
+     "main": "Prairie potholes",
+     "p": 0.0017
+    },
+    {
+     "main": "Peatlands",
+     "p": 0.0015
+    },
+    {
+     "main": "Ramsar Convention",
+     "p": 0.0013
+    },
+    {
+     "main": "Clean Water Act Section 404",
+     "p": 0.0011
+    },
+    {
+     "main": "Wetland mitigation",
+     "p": 0.00096
+    },
+    {
+     "main": "Hydric soils",
+     "p": 0.00084
+    },
+    {
+     "main": "Hydrophytes",
+     "p": 0.00073
+    },
+    {
+     "main": "Salt marsh",
+     "p": 0.00063
+    },
+    {
+     "main": "Vernal pools",
+     "p": 0.00055
+    },
+    {
+     "main": "Cypress swamp",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Desert",
+    "Glacier",
+    "Mountaintop"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-desertification",
+   "prompt": "Name a fact about desertification.",
+   "topic": "Land and Soil",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Land turns into desert",
+     "p": 0.18
+    },
+    {
+     "main": "Overgrazing",
+     "p": 0.15
+    },
+    {
+     "main": "Drought",
+     "p": 0.13
+    },
+    {
+     "main": "Sahel",
+     "p": 0.11
+    },
+    {
+     "main": "Deforestation",
+     "p": 0.097
+    },
+    {
+     "main": "Poor irrigation",
+     "p": 0.042
+    },
+    {
+     "main": "Soil erosion",
+     "p": 0.038
+    },
+    {
+     "main": "Dust storms",
+     "p": 0.034
+    },
+    {
+     "main": "Great Green Wall",
+     "p": 0.03
+    },
+    {
+     "main": "Loss of farmland",
+     "p": 0.027
+    },
+    {
+     "main": "Salinization",
+     "p": 0.0021
+    },
+    {
+     "main": "Gobi Desert expansion",
+     "p": 0.0018
+    },
+    {
+     "main": "Dust Bowl",
+     "p": 0.0016
+    },
+    {
+     "main": "Aral Sea",
+     "p": 0.0014
+    },
+    {
+     "main": "UN Convention to Combat Desertification",
+     "p": 0.0012
+    },
+    {
+     "main": "Sand dune fixation",
+     "p": 0.0011
+    },
+    {
+     "main": "Albedo increase",
+     "p": 0.00092
+    },
+    {
+     "main": "Land degradation",
+     "p": 0.0008
+    },
+    {
+     "main": "Climate change makes it worse",
+     "p": 0.0007
+    },
+    {
+     "main": "Afforestation",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Ocean expanding",
+    "Glacier growth",
+    "Rainforest expansion"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-urban-sprawl",
+   "prompt": "Name a fact about urban sprawl.",
+   "topic": "Land and Soil",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cities spread outward",
+     "p": 0.18
+    },
+    {
+     "main": "Suburbs",
+     "p": 0.15
+    },
+    {
+     "main": "More driving",
+     "p": 0.13
+    },
+    {
+     "main": "Habitat loss",
+     "p": 0.11
+    },
+    {
+     "main": "Traffic",
+     "p": 0.097
+    },
+    {
+     "main": "Impervious surfaces",
+     "p": 0.042
+    },
+    {
+     "main": "Loss of farmland",
+     "p": 0.038
+    },
+    {
+     "main": "Strip malls",
+     "p": 0.034
+    },
+    {
+     "main": "Car dependence",
+     "p": 0.03
+    },
+    {
+     "main": "Longer commutes",
+     "p": 0.027
+    },
+    {
+     "main": "Smart growth",
+     "p": 0.0021
+    },
+    {
+     "main": "Urban growth boundary",
+     "p": 0.0018
+    },
+    {
+     "main": "Infill development",
+     "p": 0.0016
+    },
+    {
+     "main": "Leapfrog development",
+     "p": 0.0014
+    },
+    {
+     "main": "Exurbs",
+     "p": 0.0012
+    },
+    {
+     "main": "Mixed-use zoning",
+     "p": 0.0011
+    },
+    {
+     "main": "New urbanism",
+     "p": 0.00092
+    },
+    {
+     "main": "Transit-oriented development",
+     "p": 0.0008
+    },
+    {
+     "main": "Levittown",
+     "p": 0.0007
+    },
+    {
+     "main": "Highway expansion",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Cities shrinking",
+    "Fewer cars",
+    "More forests"
+   ]
+  },
+  {
+   "id": "environmental-science:level-of-biodiversity-or-a-way-to",
+   "prompt": "Name a level of biodiversity or a way to measure it.",
+   "topic": "Biodiversity",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Species diversity",
+     "p": 0.18
+    },
+    {
+     "main": "Genetic diversity",
+     "p": 0.15
+    },
+    {
+     "main": "Ecosystem diversity",
+     "p": 0.13
+    },
+    {
+     "main": "Species richness",
+     "p": 0.11
+    },
+    {
+     "main": "Species evenness",
+     "p": 0.096
+    },
+    {
+     "main": "Simpson's diversity index",
+     "p": 0.042
+    },
+    {
+     "main": "Shannon index",
+     "p": 0.038
+    },
+    {
+     "main": "Biodiversity hotspot",
+     "p": 0.034
+    },
+    {
+     "main": "Endemic species",
+     "p": 0.03
+    },
+    {
+     "main": "Habitat diversity",
+     "p": 0.027
+    },
+    {
+     "main": "Alpha diversity",
+     "p": 0.0021
+    },
+    {
+     "main": "Beta diversity",
+     "p": 0.0018
+    },
+    {
+     "main": "Gamma diversity",
+     "p": 0.0016
+    },
+    {
+     "main": "Mark-recapture",
+     "p": 0.0014
+    },
+    {
+     "main": "Quadrat sampling",
+     "p": 0.0012
+    },
+    {
+     "main": "Transect",
+     "p": 0.0011
+    },
+    {
+     "main": "Rarefaction",
+     "p": 0.00092
+    },
+    {
+     "main": "Functional diversity",
+     "p": 0.0008
+    },
+    {
+     "main": "Phylogenetic diversity",
+     "p": 0.00069
+    },
+    {
+     "main": "eDNA sampling",
+     "p": 0.0006
+    },
+    {
+     "main": "Species-area curve",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Average temperature",
+    "pH only",
+    "Rainfall total"
+   ]
+  },
+  {
+   "id": "environmental-science:biodiversity-hotspot-or-very-diverse-place",
+   "prompt": "Name a biodiversity hotspot or very diverse place.",
+   "topic": "Biodiversity",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Amazon rainforest",
+     "p": 0.16
+    },
+    {
+     "main": "Madagascar",
+     "p": 0.13
+    },
+    {
+     "main": "Great Barrier Reef",
+     "p": 0.12
+    },
+    {
+     "main": "Galápagos Islands",
+     "p": 0.1
+    },
+    {
+     "main": "Congo Basin",
+     "p": 0.086
+    },
+    {
+     "main": "Borneo",
+     "p": 0.074
+    },
+    {
+     "main": "Atlantic Forest of Brazil",
+     "p": 0.038
+    },
+    {
+     "main": "Andes",
+     "p": 0.033
+    },
+    {
+     "main": "Western Ghats",
+     "p": 0.03
+    },
+    {
+     "main": "Coral Triangle",
+     "p": 0.027
+    },
+    {
+     "main": "Sundaland",
+     "p": 0.024
+    },
+    {
+     "main": "Cape Floristic Region",
+     "p": 0.021
+    },
+    {
+     "main": "California Floristic Province",
+     "p": 0.0019
+    },
+    {
+     "main": "Caribbean Islands",
+     "p": 0.0016
+    },
+    {
+     "main": "Mesoamerica",
+     "p": 0.0014
+    },
+    {
+     "main": "Himalaya",
+     "p": 0.0012
+    },
+    {
+     "main": "Philippines",
+     "p": 0.0011
+    },
+    {
+     "main": "New Caledonia",
+     "p": 0.00094
+    },
+    {
+     "main": "Polynesia-Micronesia",
+     "p": 0.00082
+    },
+    {
+     "main": "Succulent Karoo",
+     "p": 0.00071
+    },
+    {
+     "main": "Mountains of Central Asia",
+     "p": 0.00062
+    },
+    {
+     "main": "Wallacea",
+     "p": 0.00054
+    },
+    {
+     "main": "Tumbes-Chocó",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Antarctica",
+    "Sahara",
+    "Arctic ice"
+   ]
+  },
+  {
+   "id": "environmental-science:species-that-recovered-thanks-to-conservation",
+   "prompt": "Name a species that recovered thanks to conservation.",
+   "topic": "Biodiversity",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Bald eagle",
+     "p": 0.16
+    },
+    {
+     "main": "Gray wolf",
+     "p": 0.13
+    },
+    {
+     "main": "Humpback whale",
+     "p": 0.12
+    },
+    {
+     "main": "American alligator",
+     "p": 0.1
+    },
+    {
+     "main": "Peregrine falcon",
+     "p": 0.086
+    },
+    {
+     "main": "California condor",
+     "p": 0.074
+    },
+    {
+     "main": "Giant panda",
+     "p": 0.038
+    },
+    {
+     "main": "Brown pelican",
+     "p": 0.033
+    },
+    {
+     "main": "American bison",
+     "p": 0.03
+    },
+    {
+     "main": "Sea otter",
+     "p": 0.027
+    },
+    {
+     "main": "Whooping crane",
+     "p": 0.024
+    },
+    {
+     "main": "Black-footed ferret",
+     "p": 0.021
+    },
+    {
+     "main": "Arabian oryx",
+     "p": 0.0019
+    },
+    {
+     "main": "Southern white rhino",
+     "p": 0.0016
+    },
+    {
+     "main": "Gray whale",
+     "p": 0.0014
+    },
+    {
+     "main": "Green sea turtle",
+     "p": 0.0012
+    },
+    {
+     "main": "Kirtland's warbler",
+     "p": 0.0011
+    },
+    {
+     "main": "Island fox",
+     "p": 0.00094
+    },
+    {
+     "main": "Mountain gorilla",
+     "p": 0.00082
+    },
+    {
+     "main": "Przewalski's horse",
+     "p": 0.00071
+    },
+    {
+     "main": "Grizzly bear in Yellowstone",
+     "p": 0.00062
+    },
+    {
+     "main": "Iberian lynx",
+     "p": 0.00054
+    },
+    {
+     "main": "Humphead wrasse",
+     "p": 0.00047
+    },
+    {
+     "main": "Aleutian goose",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Dodo",
+    "Passenger pigeon",
+    "Woolly mammoth"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-island-biogeography",
+   "prompt": "Name a fact about island biogeography.",
+   "topic": "Biodiversity",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bigger islands have more species",
+     "p": 0.18
+    },
+    {
+     "main": "Closer islands have more species",
+     "p": 0.16
+    },
+    {
+     "main": "MacArthur and Wilson",
+     "p": 0.13
+    },
+    {
+     "main": "Immigration rate",
+     "p": 0.12
+    },
+    {
+     "main": "Extinction rate",
+     "p": 0.1
+    },
+    {
+     "main": "Habitat fragments act like islands",
+     "p": 0.044
+    },
+    {
+     "main": "Equilibrium number of species",
+     "p": 0.039
+    },
+    {
+     "main": "Endemic species on islands",
+     "p": 0.035
+    },
+    {
+     "main": "Distance from mainland",
+     "p": 0.031
+    },
+    {
+     "main": "Species-area relationship",
+     "p": 0.0022
+    },
+    {
+     "main": "Wildlife corridors",
+     "p": 0.0019
+    },
+    {
+     "main": "Galápagos finches",
+     "p": 0.0017
+    },
+    {
+     "main": "Krakatoa recolonization",
+     "p": 0.0014
+    },
+    {
+     "main": "Edge effects",
+     "p": 0.0013
+    },
+    {
+     "main": "Nature reserve design",
+     "p": 0.0011
+    },
+    {
+     "main": "SLOSS debate",
+     "p": 0.00095
+    },
+    {
+     "main": "Island dwarfism",
+     "p": 0.00082
+    },
+    {
+     "main": "Island gigantism",
+     "p": 0.00072
+    },
+    {
+     "main": "Adaptive radiation",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "All islands have the same number of species",
+    "Islands have no extinctions",
+    "Only applies to oceans"
+   ]
+  },
+  {
+   "id": "environmental-science:disease-spread-by-vectors-or-worsened-by",
+   "prompt": "Name a disease spread by vectors or worsened by environmental change.",
+   "topic": "Health",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Malaria",
+     "p": 0.16
+    },
+    {
+     "main": "Lyme disease",
+     "p": 0.13
+    },
+    {
+     "main": "Zika virus",
+     "p": 0.12
+    },
+    {
+     "main": "West Nile virus",
+     "p": 0.1
+    },
+    {
+     "main": "Dengue fever",
+     "p": 0.086
+    },
+    {
+     "main": "Cholera",
+     "p": 0.074
+    },
+    {
+     "main": "Yellow fever",
+     "p": 0.038
+    },
+    {
+     "main": "Chikungunya",
+     "p": 0.033
+    },
+    {
+     "main": "Plague",
+     "p": 0.03
+    },
+    {
+     "main": "Schistosomiasis",
+     "p": 0.027
+    },
+    {
+     "main": "Hantavirus",
+     "p": 0.024
+    },
+    {
+     "main": "Tuberculosis",
+     "p": 0.021
+    },
+    {
+     "main": "Leishmaniasis",
+     "p": 0.0019
+    },
+    {
+     "main": "Chagas disease",
+     "p": 0.0016
+    },
+    {
+     "main": "Sleeping sickness",
+     "p": 0.0014
+    },
+    {
+     "main": "River blindness",
+     "p": 0.0012
+    },
+    {
+     "main": "Valley fever",
+     "p": 0.0011
+    },
+    {
+     "main": "Legionnaires' disease",
+     "p": 0.00094
+    },
+    {
+     "main": "Avian flu",
+     "p": 0.00082
+    },
+    {
+     "main": "Ebola",
+     "p": 0.00071
+    },
+    {
+     "main": "Rocky Mountain spotted fever",
+     "p": 0.00062
+    },
+    {
+     "main": "Eastern equine encephalitis",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Broken arm",
+    "Sunburn only",
+    "Myopia"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-bioaccumulation-or-biomagnification",
+   "prompt": "Name a fact about bioaccumulation or biomagnification.",
+   "topic": "Health",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Toxins build up in organisms",
+     "p": 0.18
+    },
+    {
+     "main": "Concentrations increase up the food chain",
+     "p": 0.15
+    },
+    {
+     "main": "DDT",
+     "p": 0.13
+    },
+    {
+     "main": "Mercury in fish",
+     "p": 0.11
+    },
+    {
+     "main": "Top predators most affected",
+     "p": 0.097
+    },
+    {
+     "main": "Fat-soluble chemicals",
+     "p": 0.042
+    },
+    {
+     "main": "PCBs",
+     "p": 0.038
+    },
+    {
+     "main": "Bald eagle eggshell thinning",
+     "p": 0.034
+    },
+    {
+     "main": "Tuna mercury warnings",
+     "p": 0.03
+    },
+    {
+     "main": "Persistent organic pollutants",
+     "p": 0.027
+    },
+    {
+     "main": "Minamata disease",
+     "p": 0.0021
+    },
+    {
+     "main": "Methylmercury",
+     "p": 0.0018
+    },
+    {
+     "main": "Silent Spring",
+     "p": 0.0016
+    },
+    {
+     "main": "Swordfish advisories",
+     "p": 0.0014
+    },
+    {
+     "main": "Orcas with PCBs",
+     "p": 0.0012
+    },
+    {
+     "main": "Lipophilic",
+     "p": 0.0011
+    },
+    {
+     "main": "Stockholm Convention",
+     "p": 0.00092
+    },
+    {
+     "main": "PFAS",
+     "p": 0.0008
+    },
+    {
+     "main": "Biomagnification factor",
+     "p": 0.0007
+    },
+    {
+     "main": "Osprey decline",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Toxins decrease up the food chain",
+    "Water-soluble only",
+    "Plants most affected"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-lead-or-mercury-pollution",
+   "prompt": "Name a fact about lead or mercury pollution.",
+   "topic": "Health",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Lead in old paint",
+     "p": 0.16
+    },
+    {
+     "main": "Lead pipes",
+     "p": 0.14
+    },
+    {
+     "main": "Flint water crisis",
+     "p": 0.12
+    },
+    {
+     "main": "Mercury from coal plants",
+     "p": 0.1
+    },
+    {
+     "main": "Mercury in fish",
+     "p": 0.088
+    },
+    {
+     "main": "Brain damage in children",
+     "p": 0.076
+    },
+    {
+     "main": "Leaded gasoline",
+     "p": 0.039
+    },
+    {
+     "main": "Minamata Bay",
+     "p": 0.034
+    },
+    {
+     "main": "Methylmercury",
+     "p": 0.031
+    },
+    {
+     "main": "Fluorescent bulbs contain mercury",
+     "p": 0.027
+    },
+    {
+     "main": "Neurotoxin",
+     "p": 0.024
+    },
+    {
+     "main": "Lead in soil near highways",
+     "p": 0.0019
+    },
+    {
+     "main": "Gold mining mercury",
+     "p": 0.0017
+    },
+    {
+     "main": "Thermometers",
+     "p": 0.0015
+    },
+    {
+     "main": "Dental amalgam",
+     "p": 0.0013
+    },
+    {
+     "main": "Clair Patterson",
+     "p": 0.0011
+    },
+    {
+     "main": "Lead bullets and condors",
+     "p": 0.00096
+    },
+    {
+     "main": "Battery recycling",
+     "p": 0.00084
+    },
+    {
+     "main": "Blood lead level",
+     "p": 0.00073
+    },
+    {
+     "main": "Mad Hatter",
+     "p": 0.00063
+    },
+    {
+     "main": "Mercury and Air Toxics Standards",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Good for the brain",
+    "Found only in space",
+    "Helps plants grow"
+   ]
+  },
+  {
+   "id": "environmental-science:us-government-agency-that-deals-with-the",
+   "prompt": "Name a U.S. government agency that deals with the environment.",
+   "topic": "Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "EPA",
+     "p": 0.16
+    },
+    {
+     "main": "National Park Service",
+     "p": 0.13
+    },
+    {
+     "main": "NOAA",
+     "p": 0.12
+    },
+    {
+     "main": "Forest Service",
+     "p": 0.1
+    },
+    {
+     "main": "Fish and Wildlife Service",
+     "p": 0.086
+    },
+    {
+     "main": "Department of Energy",
+     "p": 0.074
+    },
+    {
+     "main": "Bureau of Land Management",
+     "p": 0.038
+    },
+    {
+     "main": "USGS",
+     "p": 0.033
+    },
+    {
+     "main": "Department of the Interior",
+     "p": 0.03
+    },
+    {
+     "main": "NASA Earth science",
+     "p": 0.027
+    },
+    {
+     "main": "Army Corps of Engineers",
+     "p": 0.024
+    },
+    {
+     "main": "FEMA",
+     "p": 0.021
+    },
+    {
+     "main": "Natural Resources Conservation Service",
+     "p": 0.0019
+    },
+    {
+     "main": "Bureau of Reclamation",
+     "p": 0.0016
+    },
+    {
+     "main": "Nuclear Regulatory Commission",
+     "p": 0.0014
+    },
+    {
+     "main": "Council on Environmental Quality",
+     "p": 0.0012
+    },
+    {
+     "main": "OSHA",
+     "p": 0.0011
+    },
+    {
+     "main": "Bureau of Ocean Energy Management",
+     "p": 0.00094
+    },
+    {
+     "main": "Tennessee Valley Authority",
+     "p": 0.00082
+    },
+    {
+     "main": "National Marine Fisheries Service",
+     "p": 0.00071
+    },
+    {
+     "main": "CDC",
+     "p": 0.00062
+    },
+    {
+     "main": "Office of Surface Mining",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "IRS",
+    "FBI",
+    "Department of Education"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-the-endangered-species-act",
+   "prompt": "Name a fact about the Endangered Species Act.",
+   "topic": "Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Protects endangered species",
+     "p": 0.18
+    },
+    {
+     "main": "Signed in 1973",
+     "p": 0.15
+    },
+    {
+     "main": "Nixon signed it",
+     "p": 0.13
+    },
+    {
+     "main": "Bald eagle recovered",
+     "p": 0.11
+    },
+    {
+     "main": "Protects habitat",
+     "p": 0.097
+    },
+    {
+     "main": "Threatened species",
+     "p": 0.042
+    },
+    {
+     "main": "Critical habitat",
+     "p": 0.038
+    },
+    {
+     "main": "Listing process",
+     "p": 0.034
+    },
+    {
+     "main": "Fish and Wildlife Service",
+     "p": 0.03
+    },
+    {
+     "main": "NOAA Fisheries",
+     "p": 0.027
+    },
+    {
+     "main": "Snail darter case",
+     "p": 0.0021
+    },
+    {
+     "main": "Spotted owl controversy",
+     "p": 0.0018
+    },
+    {
+     "main": "Habitat conservation plan",
+     "p": 0.0016
+    },
+    {
+     "main": "God Squad",
+     "p": 0.0014
+    },
+    {
+     "main": "Delisting",
+     "p": 0.0012
+    },
+    {
+     "main": "Recovery plan",
+     "p": 0.0011
+    },
+    {
+     "main": "Section 7 consultation",
+     "p": 0.00092
+    },
+    {
+     "main": "Incidental take permit",
+     "p": 0.0008
+    },
+    {
+     "main": "Candidate species",
+     "p": 0.0007
+    },
+    {
+     "main": "Gray wolf delisting",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Signed in 1900",
+    "Protects only pets",
+    "Run by the IRS"
+   ]
+  },
+  {
+   "id": "environmental-science:international-environmental-organization",
+   "prompt": "Name an international environmental organization.",
+   "topic": "Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Greenpeace",
+     "p": 0.16
+    },
+    {
+     "main": "World Wildlife Fund",
+     "p": 0.13
+    },
+    {
+     "main": "Sierra Club",
+     "p": 0.12
+    },
+    {
+     "main": "United Nations Environment Programme",
+     "p": 0.1
+    },
+    {
+     "main": "Nature Conservancy",
+     "p": 0.086
+    },
+    {
+     "main": "IPCC",
+     "p": 0.074
+    },
+    {
+     "main": "Friends of the Earth",
+     "p": 0.038
+    },
+    {
+     "main": "Conservation International",
+     "p": 0.033
+    },
+    {
+     "main": "IUCN",
+     "p": 0.03
+    },
+    {
+     "main": "National Audubon Society",
+     "p": 0.027
+    },
+    {
+     "main": "Earthjustice",
+     "p": 0.024
+    },
+    {
+     "main": "350.org",
+     "p": 0.021
+    },
+    {
+     "main": "Rainforest Alliance",
+     "p": 0.0019
+    },
+    {
+     "main": "Wildlife Conservation Society",
+     "p": 0.0016
+    },
+    {
+     "main": "Sea Shepherd",
+     "p": 0.0014
+    },
+    {
+     "main": "Ocean Conservancy",
+     "p": 0.0012
+    },
+    {
+     "main": "Global Environment Facility",
+     "p": 0.0011
+    },
+    {
+     "main": "Environmental Defense Fund",
+     "p": 0.00094
+    },
+    {
+     "main": "NRDC",
+     "p": 0.00082
+    },
+    {
+     "main": "Extinction Rebellion",
+     "p": 0.00071
+    },
+    {
+     "main": "Fridays for Future",
+     "p": 0.00062
+    },
+    {
+     "main": "Wetlands International",
+     "p": 0.00054
+    },
+    {
+     "main": "BirdLife International",
+     "p": 0.00047
+    },
+    {
+     "main": "Earthwatch",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "NATO",
+    "FIFA",
+    "World Bank only"
+   ]
+  },
+  {
+   "id": "environmental-science:famous-environmental-conference-or-summit",
+   "prompt": "Name a famous environmental conference or summit.",
+   "topic": "Policy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Earth Day",
+     "p": 0.18
+    },
+    {
+     "main": "Paris climate conference",
+     "p": 0.15
+    },
+    {
+     "main": "Kyoto conference",
+     "p": 0.13
+    },
+    {
+     "main": "Rio Earth Summit",
+     "p": 0.11
+    },
+    {
+     "main": "COP climate talks",
+     "p": 0.097
+    },
+    {
+     "main": "Stockholm Conference 1972",
+     "p": 0.042
+    },
+    {
+     "main": "Montreal Protocol meeting",
+     "p": 0.038
+    },
+    {
+     "main": "Copenhagen summit",
+     "p": 0.034
+    },
+    {
+     "main": "Glasgow COP26",
+     "p": 0.03
+    },
+    {
+     "main": "Earth Summit 1992",
+     "p": 0.027
+    },
+    {
+     "main": "Bonn conference",
+     "p": 0.0021
+    },
+    {
+     "main": "Johannesburg World Summit",
+     "p": 0.0018
+    },
+    {
+     "main": "Rio+20",
+     "p": 0.0016
+    },
+    {
+     "main": "COP28 Dubai",
+     "p": 0.0014
+    },
+    {
+     "main": "COP27 Sharm el-Sheikh",
+     "p": 0.0012
+    },
+    {
+     "main": "Kunming-Montreal biodiversity framework",
+     "p": 0.0011
+    },
+    {
+     "main": "Nagoya Protocol",
+     "p": 0.00092
+    },
+    {
+     "main": "Bali roadmap",
+     "p": 0.0008
+    },
+    {
+     "main": "Basel Convention meeting",
+     "p": 0.0007
+    },
+    {
+     "main": "Brundtland Commission",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Olympics",
+    "World Cup",
+    "G-20 tennis"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-landfills",
+   "prompt": "Name a fact about landfills.",
+   "topic": "Waste",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Where trash goes",
+     "p": 0.18
+    },
+    {
+     "main": "Liner at the bottom",
+     "p": 0.15
+    },
+    {
+     "main": "Produce methane",
+     "p": 0.13
+    },
+    {
+     "main": "Leachate",
+     "p": 0.11
+    },
+    {
+     "main": "Covered with soil daily",
+     "p": 0.096
+    },
+    {
+     "main": "Sanitary landfill",
+     "p": 0.042
+    },
+    {
+     "main": "Methane capture",
+     "p": 0.038
+    },
+    {
+     "main": "Open dumps are worse",
+     "p": 0.034
+    },
+    {
+     "main": "Fresh Kills",
+     "p": 0.03
+    },
+    {
+     "main": "Running out of space",
+     "p": 0.027
+    },
+    {
+     "main": "Clay liner",
+     "p": 0.0021
+    },
+    {
+     "main": "Plastic liner",
+     "p": 0.0018
+    },
+    {
+     "main": "Leachate collection system",
+     "p": 0.0016
+    },
+    {
+     "main": "Monitoring wells",
+     "p": 0.0014
+    },
+    {
+     "main": "Capping",
+     "p": 0.0012
+    },
+    {
+     "main": "Landfill gas to energy",
+     "p": 0.0011
+    },
+    {
+     "main": "Garbology",
+     "p": 0.00092
+    },
+    {
+     "main": "Tipping fee",
+     "p": 0.0008
+    },
+    {
+     "main": "NIMBY",
+     "p": 0.00069
+    },
+    {
+     "main": "Environmental justice concerns",
+     "p": 0.0006
+    },
+    {
+     "main": "Decomposition is slow",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Trash breaks down in days",
+    "No pollution",
+    "Located in oceans"
+   ]
+  },
+  {
+   "id": "environmental-science:type-of-hazardous-waste",
+   "prompt": "Name a type of hazardous waste.",
+   "topic": "Waste",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Batteries",
+     "p": 0.16
+    },
+    {
+     "main": "Paint",
+     "p": 0.13
+    },
+    {
+     "main": "Motor oil",
+     "p": 0.12
+    },
+    {
+     "main": "Pesticides",
+     "p": 0.1
+    },
+    {
+     "main": "Medical waste",
+     "p": 0.086
+    },
+    {
+     "main": "Electronics",
+     "p": 0.074
+    },
+    {
+     "main": "E-waste",
+     "p": 0.038
+    },
+    {
+     "main": "Radioactive waste",
+     "p": 0.033
+    },
+    {
+     "main": "Cleaning chemicals",
+     "p": 0.03
+    },
+    {
+     "main": "Fluorescent bulbs",
+     "p": 0.027
+    },
+    {
+     "main": "Asbestos",
+     "p": 0.024
+    },
+    {
+     "main": "Mercury thermometers",
+     "p": 0.021
+    },
+    {
+     "main": "Solvents",
+     "p": 0.0019
+    },
+    {
+     "main": "Antifreeze",
+     "p": 0.0016
+    },
+    {
+     "main": "PCBs",
+     "p": 0.0014
+    },
+    {
+     "main": "Coal ash",
+     "p": 0.0012
+    },
+    {
+     "main": "Pharmaceuticals",
+     "p": 0.0011
+    },
+    {
+     "main": "Lead-acid batteries",
+     "p": 0.00094
+    },
+    {
+     "main": "Lithium batteries",
+     "p": 0.00082
+    },
+    {
+     "main": "Propane tanks",
+     "p": 0.00071
+    },
+    {
+     "main": "Pool chemicals",
+     "p": 0.00062
+    },
+    {
+     "main": "Industrial sludge",
+     "p": 0.00054
+    },
+    {
+     "main": "Mine tailings",
+     "p": 0.00047
+    },
+    {
+     "main": "PFAS foam",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Banana peels",
+    "Paper",
+    "Grass clippings"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-composting",
+   "prompt": "Name a fact about composting.",
+   "topic": "Waste",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Turns food scraps into soil",
+     "p": 0.18
+    },
+    {
+     "main": "Decomposition",
+     "p": 0.15
+    },
+    {
+     "main": "Reduces landfill waste",
+     "p": 0.13
+    },
+    {
+     "main": "Needs air",
+     "p": 0.11
+    },
+    {
+     "main": "Greens and browns",
+     "p": 0.096
+    },
+    {
+     "main": "Worms",
+     "p": 0.042
+    },
+    {
+     "main": "Vermicomposting",
+     "p": 0.038
+    },
+    {
+     "main": "Nitrogen and carbon",
+     "p": 0.034
+    },
+    {
+     "main": "Compost bin",
+     "p": 0.03
+    },
+    {
+     "main": "Yard waste",
+     "p": 0.027
+    },
+    {
+     "main": "Carbon to nitrogen ratio",
+     "p": 0.0021
+    },
+    {
+     "main": "Thermophilic bacteria",
+     "p": 0.0018
+    },
+    {
+     "main": "Turning the pile",
+     "p": 0.0016
+    },
+    {
+     "main": "Humus",
+     "p": 0.0014
+    },
+    {
+     "main": "Bokashi",
+     "p": 0.0012
+    },
+    {
+     "main": "Municipal compost programs",
+     "p": 0.0011
+    },
+    {
+     "main": "Avoid meat and dairy",
+     "p": 0.00092
+    },
+    {
+     "main": "Moisture like a sponge",
+     "p": 0.0008
+    },
+    {
+     "main": "Reduces methane",
+     "p": 0.00069
+    },
+    {
+     "main": "Compost tea",
+     "p": 0.0006
+    },
+    {
+     "main": "Anaerobic smells",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Uses plastic",
+    "Needs no air",
+    "Makes trash"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-fracking",
+   "prompt": "Name a fact about fracking.",
+   "topic": "Energy Resources",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hydraulic fracturing",
+     "p": 0.18
+    },
+    {
+     "main": "Natural gas",
+     "p": 0.15
+    },
+    {
+     "main": "Shale rock",
+     "p": 0.13
+    },
+    {
+     "main": "Water and chemicals pumped underground",
+     "p": 0.11
+    },
+    {
+     "main": "Earthquakes",
+     "p": 0.097
+    },
+    {
+     "main": "Groundwater contamination",
+     "p": 0.042
+    },
+    {
+     "main": "Methane leaks",
+     "p": 0.038
+    },
+    {
+     "main": "Horizontal drilling",
+     "p": 0.034
+    },
+    {
+     "main": "Marcellus Shale",
+     "p": 0.03
+    },
+    {
+     "main": "Flaring",
+     "p": 0.027
+    },
+    {
+     "main": "Bakken",
+     "p": 0.0021
+    },
+    {
+     "main": "Wastewater injection wells",
+     "p": 0.0018
+    },
+    {
+     "main": "Gasland documentary",
+     "p": 0.0016
+    },
+    {
+     "main": "Oklahoma earthquakes",
+     "p": 0.0014
+    },
+    {
+     "main": "Proppant sand",
+     "p": 0.0012
+    },
+    {
+     "main": "Flowback water",
+     "p": 0.0011
+    },
+    {
+     "main": "Tight oil",
+     "p": 0.00092
+    },
+    {
+     "main": "Permian Basin",
+     "p": 0.0008
+    },
+    {
+     "main": "Halliburton loophole",
+     "p": 0.0007
+    },
+    {
+     "main": "Shale boom",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Uses wind",
+    "Produces uranium",
+    "Mines coal from mountains"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-coal",
+   "prompt": "Name a fact about coal.",
+   "topic": "Energy Resources",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Fossil fuel",
+     "p": 0.17
+    },
+    {
+     "main": "Made from ancient plants",
+     "p": 0.15
+    },
+    {
+     "main": "Burned in power plants",
+     "p": 0.13
+    },
+    {
+     "main": "Releases carbon dioxide",
+     "p": 0.11
+    },
+    {
+     "main": "Mined underground",
+     "p": 0.094
+    },
+    {
+     "main": "Anthracite",
+     "p": 0.041
+    },
+    {
+     "main": "Bituminous",
+     "p": 0.037
+    },
+    {
+     "main": "Lignite",
+     "p": 0.033
+    },
+    {
+     "main": "Peat",
+     "p": 0.029
+    },
+    {
+     "main": "Strip mining",
+     "p": 0.026
+    },
+    {
+     "main": "Mountaintop removal",
+     "p": 0.023
+    },
+    {
+     "main": "Black lung disease",
+     "p": 0.0021
+    },
+    {
+     "main": "Coal ash",
+     "p": 0.0018
+    },
+    {
+     "main": "Sulfur dioxide",
+     "p": 0.0016
+    },
+    {
+     "main": "Mercury emissions",
+     "p": 0.0014
+    },
+    {
+     "main": "Scrubbers",
+     "p": 0.0012
+    },
+    {
+     "main": "Clean coal",
+     "p": 0.001
+    },
+    {
+     "main": "Appalachia",
+     "p": 0.00089
+    },
+    {
+     "main": "Powder River Basin",
+     "p": 0.00078
+    },
+    {
+     "main": "Coke for steel",
+     "p": 0.00068
+    },
+    {
+     "main": "Carboniferous period",
+     "p": 0.00059
+    },
+    {
+     "main": "Coal seam fires",
+     "p": 0.00051
+    }
+   ],
+   "decoys": [
+    "Renewable",
+    "Made from dinosaurs only",
+    "Clean burning"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-oil-and-petroleum",
+   "prompt": "Name a fact about oil and petroleum.",
+   "topic": "Energy Resources",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Fossil fuel",
+     "p": 0.16
+    },
+    {
+     "main": "Drilling",
+     "p": 0.13
+    },
+    {
+     "main": "Refining",
+     "p": 0.12
+    },
+    {
+     "main": "Gasoline",
+     "p": 0.1
+    },
+    {
+     "main": "Oil spills",
+     "p": 0.086
+    },
+    {
+     "main": "Plastics come from it",
+     "p": 0.074
+    },
+    {
+     "main": "Offshore drilling",
+     "p": 0.038
+    },
+    {
+     "main": "OPEC",
+     "p": 0.033
+    },
+    {
+     "main": "Crude oil",
+     "p": 0.03
+    },
+    {
+     "main": "Tar sands",
+     "p": 0.027
+    },
+    {
+     "main": "Pipelines",
+     "p": 0.024
+    },
+    {
+     "main": "Barrels",
+     "p": 0.021
+    },
+    {
+     "main": "Fractional distillation",
+     "p": 0.0019
+    },
+    {
+     "main": "Keystone XL",
+     "p": 0.0016
+    },
+    {
+     "main": "Arctic National Wildlife Refuge",
+     "p": 0.0014
+    },
+    {
+     "main": "Deepwater Horizon",
+     "p": 0.0012
+    },
+    {
+     "main": "Exxon Valdez",
+     "p": 0.0011
+    },
+    {
+     "main": "Peak oil",
+     "p": 0.00094
+    },
+    {
+     "main": "Strategic Petroleum Reserve",
+     "p": 0.00082
+    },
+    {
+     "main": "Diluted bitumen",
+     "p": 0.00071
+    },
+    {
+     "main": "Petrochemicals",
+     "p": 0.00062
+    },
+    {
+     "main": "Seeps",
+     "p": 0.00054
+    },
+    {
+     "main": "Ghawar field",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Renewable",
+    "Made from wind",
+    "Clean burning"
+   ]
+  },
+  {
+   "id": "environmental-science:biofuel-or-biomass-fuel",
+   "prompt": "Name a biofuel or biomass fuel.",
+   "topic": "Energy Resources",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ethanol",
+     "p": 0.16
+    },
+    {
+     "main": "Biodiesel",
+     "p": 0.13
+    },
+    {
+     "main": "Wood",
+     "p": 0.12
+    },
+    {
+     "main": "Corn ethanol",
+     "p": 0.1
+    },
+    {
+     "main": "Biogas",
+     "p": 0.086
+    },
+    {
+     "main": "Methane from manure",
+     "p": 0.074
+    },
+    {
+     "main": "Sugarcane ethanol",
+     "p": 0.038
+    },
+    {
+     "main": "Wood pellets",
+     "p": 0.033
+    },
+    {
+     "main": "Algae fuel",
+     "p": 0.03
+    },
+    {
+     "main": "Switchgrass",
+     "p": 0.027
+    },
+    {
+     "main": "Charcoal",
+     "p": 0.024
+    },
+    {
+     "main": "Dung",
+     "p": 0.021
+    },
+    {
+     "main": "Cellulosic ethanol",
+     "p": 0.0019
+    },
+    {
+     "main": "Renewable diesel",
+     "p": 0.0016
+    },
+    {
+     "main": "Landfill gas",
+     "p": 0.0014
+    },
+    {
+     "main": "Jatropha",
+     "p": 0.0012
+    },
+    {
+     "main": "Used cooking oil",
+     "p": 0.0011
+    },
+    {
+     "main": "Bagasse",
+     "p": 0.00094
+    },
+    {
+     "main": "Sustainable aviation fuel",
+     "p": 0.00082
+    },
+    {
+     "main": "Peat",
+     "p": 0.00071
+    },
+    {
+     "main": "Biochar",
+     "p": 0.00062
+    },
+    {
+     "main": "Palm oil biodiesel",
+     "p": 0.00054
+    },
+    {
+     "main": "Miscanthus",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Uranium",
+    "Coal",
+    "Solar panels"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-geothermal-energy",
+   "prompt": "Name a fact about geothermal energy.",
+   "topic": "Energy Resources",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Uses Earth's heat",
+     "p": 0.18
+    },
+    {
+     "main": "Iceland uses it a lot",
+     "p": 0.15
+    },
+    {
+     "main": "Hot springs",
+     "p": 0.13
+    },
+    {
+     "main": "Renewable",
+     "p": 0.11
+    },
+    {
+     "main": "Geothermal heat pumps",
+     "p": 0.097
+    },
+    {
+     "main": "The Geysers in California",
+     "p": 0.042
+    },
+    {
+     "main": "Steam turbines",
+     "p": 0.038
+    },
+    {
+     "main": "Low emissions",
+     "p": 0.034
+    },
+    {
+     "main": "Limited to certain areas",
+     "p": 0.03
+    },
+    {
+     "main": "Hot rocks",
+     "p": 0.027
+    },
+    {
+     "main": "Enhanced geothermal systems",
+     "p": 0.0021
+    },
+    {
+     "main": "Binary cycle plant",
+     "p": 0.0018
+    },
+    {
+     "main": "Flash steam plant",
+     "p": 0.0016
+    },
+    {
+     "main": "Dry steam plant",
+     "p": 0.0014
+    },
+    {
+     "main": "Ground-source heat pump",
+     "p": 0.0012
+    },
+    {
+     "main": "Hydrogen sulfide emissions",
+     "p": 0.0011
+    },
+    {
+     "main": "Induced seismicity",
+     "p": 0.00092
+    },
+    {
+     "main": "Larderello Italy",
+     "p": 0.0008
+    },
+    {
+     "main": "Ring of Fire sites",
+     "p": 0.0007
+    },
+    {
+     "main": "Direct use heating",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Uses sunlight",
+    "Burns coal",
+    "Uses wind"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-the-ocean-as-an-ecosystem",
+   "prompt": "Name a fact about the ocean as an ecosystem.",
+   "topic": "Ecosystems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Phytoplankton make oxygen",
+     "p": 0.18
+    },
+    {
+     "main": "Coral reefs",
+     "p": 0.15
+    },
+    {
+     "main": "Kelp forests",
+     "p": 0.13
+    },
+    {
+     "main": "Upwelling zones are productive",
+     "p": 0.11
+    },
+    {
+     "main": "Open ocean",
+     "p": 0.096
+    },
+    {
+     "main": "Photic zone",
+     "p": 0.042
+    },
+    {
+     "main": "Aphotic zone",
+     "p": 0.038
+    },
+    {
+     "main": "Benthic zone",
+     "p": 0.034
+    },
+    {
+     "main": "Intertidal zone",
+     "p": 0.03
+    },
+    {
+     "main": "Estuary nursery",
+     "p": 0.027
+    },
+    {
+     "main": "Pelagic zone",
+     "p": 0.0021
+    },
+    {
+     "main": "Abyssal zone",
+     "p": 0.0018
+    },
+    {
+     "main": "Hydrothermal vents",
+     "p": 0.0016
+    },
+    {
+     "main": "Marine snow",
+     "p": 0.0014
+    },
+    {
+     "main": "Biological pump",
+     "p": 0.0012
+    },
+    {
+     "main": "Dead zones",
+     "p": 0.0011
+    },
+    {
+     "main": "Sargasso Sea",
+     "p": 0.00092
+    },
+    {
+     "main": "Seagrass meadows",
+     "p": 0.0008
+    },
+    {
+     "main": "Krill",
+     "p": 0.00069
+    },
+    {
+     "main": "Ocean acidification",
+     "p": 0.0006
+    },
+    {
+     "main": "Overfishing",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "No plants",
+    "Same everywhere",
+    "Fresh water"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-rainforests",
+   "prompt": "Name a fact about rainforests.",
+   "topic": "Ecosystems",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "High biodiversity",
+     "p": 0.16
+    },
+    {
+     "main": "Lots of rain",
+     "p": 0.13
+    },
+    {
+     "main": "Canopy",
+     "p": 0.12
+    },
+    {
+     "main": "Amazon",
+     "p": 0.1
+    },
+    {
+     "main": "Near the equator",
+     "p": 0.086
+    },
+    {
+     "main": "Being cut down",
+     "p": 0.074
+    },
+    {
+     "main": "Understory",
+     "p": 0.038
+    },
+    {
+     "main": "Emergent layer",
+     "p": 0.033
+    },
+    {
+     "main": "Forest floor",
+     "p": 0.03
+    },
+    {
+     "main": "Poor soil",
+     "p": 0.027
+    },
+    {
+     "main": "Epiphytes",
+     "p": 0.024
+    },
+    {
+     "main": "Medicines from plants",
+     "p": 0.021
+    },
+    {
+     "main": "Lianas",
+     "p": 0.0019
+    },
+    {
+     "main": "Buttress roots",
+     "p": 0.0016
+    },
+    {
+     "main": "Bromeliads",
+     "p": 0.0014
+    },
+    {
+     "main": "Congo rainforest",
+     "p": 0.0012
+    },
+    {
+     "main": "Temperate rainforest",
+     "p": 0.0011
+    },
+    {
+     "main": "Rapid nutrient cycling",
+     "p": 0.00094
+    },
+    {
+     "main": "Make their own rain",
+     "p": 0.00082
+    },
+    {
+     "main": "Slash and burn",
+     "p": 0.00071
+    },
+    {
+     "main": "Indigenous peoples",
+     "p": 0.00062
+    },
+    {
+     "main": "Carbon sink",
+     "p": 0.00054
+    },
+    {
+     "main": "Tropical moist forest",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Rich deep soil",
+    "Cold climate",
+    "Few species"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-the-tundra",
+   "prompt": "Name a fact about the tundra.",
+   "topic": "Ecosystems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Very cold",
+     "p": 0.17
+    },
+    {
+     "main": "Permafrost",
+     "p": 0.15
+    },
+    {
+     "main": "Few trees",
+     "p": 0.13
+    },
+    {
+     "main": "Short growing season",
+     "p": 0.11
+    },
+    {
+     "main": "Arctic",
+     "p": 0.094
+    },
+    {
+     "main": "Alpine tundra",
+     "p": 0.041
+    },
+    {
+     "main": "Lichens",
+     "p": 0.037
+    },
+    {
+     "main": "Mosses",
+     "p": 0.033
+    },
+    {
+     "main": "Caribou",
+     "p": 0.029
+    },
+    {
+     "main": "Polar bears",
+     "p": 0.026
+    },
+    {
+     "main": "Low precipitation",
+     "p": 0.023
+    },
+    {
+     "main": "Thawing permafrost releases methane",
+     "p": 0.0021
+    },
+    {
+     "main": "Musk ox",
+     "p": 0.0018
+    },
+    {
+     "main": "Arctic fox",
+     "p": 0.0016
+    },
+    {
+     "main": "Lemmings",
+     "p": 0.0014
+    },
+    {
+     "main": "Active layer",
+     "p": 0.0012
+    },
+    {
+     "main": "Cotton grass",
+     "p": 0.001
+    },
+    {
+     "main": "Midnight sun",
+     "p": 0.00089
+    },
+    {
+     "main": "Polar night",
+     "p": 0.00078
+    },
+    {
+     "main": "Snowy owl",
+     "p": 0.00068
+    },
+    {
+     "main": "Bog formation",
+     "p": 0.00059
+    },
+    {
+     "main": "Shrubification",
+     "p": 0.00051
+    }
+   ],
+   "decoys": [
+    "Hot and wet",
+    "Many tall trees",
+    "Lots of rain"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-smog",
+   "prompt": "Name a fact about smog.",
+   "topic": "Pollution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Air pollution",
+     "p": 0.18
+    },
+    {
+     "main": "Haze over cities",
+     "p": 0.15
+    },
+    {
+     "main": "Car exhaust",
+     "p": 0.13
+    },
+    {
+     "main": "Ground-level ozone",
+     "p": 0.11
+    },
+    {
+     "main": "Los Angeles",
+     "p": 0.097
+    },
+    {
+     "main": "Photochemical smog",
+     "p": 0.042
+    },
+    {
+     "main": "Industrial smog",
+     "p": 0.038
+    },
+    {
+     "main": "Temperature inversion",
+     "p": 0.034
+    },
+    {
+     "main": "Nitrogen oxides",
+     "p": 0.03
+    },
+    {
+     "main": "VOCs",
+     "p": 0.027
+    },
+    {
+     "main": "Great Smog of London",
+     "p": 0.0021
+    },
+    {
+     "main": "Beijing air pollution",
+     "p": 0.0018
+    },
+    {
+     "main": "Delhi smog",
+     "p": 0.0016
+    },
+    {
+     "main": "Sulfurous smog",
+     "p": 0.0014
+    },
+    {
+     "main": "Donora smog",
+     "p": 0.0012
+    },
+    {
+     "main": "Catalytic converters",
+     "p": 0.0011
+    },
+    {
+     "main": "PM2.5",
+     "p": 0.00092
+    },
+    {
+     "main": "Brown haze",
+     "p": 0.0008
+    },
+    {
+     "main": "Smog alerts",
+     "p": 0.0007
+    },
+    {
+     "main": "Sunlight drives reactions",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Clean mountain air",
+    "Caused by trees only",
+    "Made of water vapor"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-oil-spills",
+   "prompt": "Name a fact about oil spills.",
+   "topic": "Pollution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Harm wildlife",
+     "p": 0.18
+    },
+    {
+     "main": "Deepwater Horizon",
+     "p": 0.15
+    },
+    {
+     "main": "Exxon Valdez",
+     "p": 0.13
+    },
+    {
+     "main": "Oil slicks",
+     "p": 0.11
+    },
+    {
+     "main": "Cleanup is hard",
+     "p": 0.097
+    },
+    {
+     "main": "Booms",
+     "p": 0.042
+    },
+    {
+     "main": "Skimmers",
+     "p": 0.038
+    },
+    {
+     "main": "Dispersants",
+     "p": 0.034
+    },
+    {
+     "main": "Birds covered in oil",
+     "p": 0.03
+    },
+    {
+     "main": "Burning oil on water",
+     "p": 0.027
+    },
+    {
+     "main": "Torrey Canyon",
+     "p": 0.0021
+    },
+    {
+     "main": "Ixtoc I",
+     "p": 0.0018
+    },
+    {
+     "main": "Amoco Cadiz",
+     "p": 0.0016
+    },
+    {
+     "main": "Bioremediation",
+     "p": 0.0014
+    },
+    {
+     "main": "Oil Pollution Act of 1990",
+     "p": 0.0012
+    },
+    {
+     "main": "Prince William Sound",
+     "p": 0.0011
+    },
+    {
+     "main": "Gulf of Mexico 2010",
+     "p": 0.00092
+    },
+    {
+     "main": "Tar balls",
+     "p": 0.0008
+    },
+    {
+     "main": "Double-hulled tankers",
+     "p": 0.0007
+    },
+    {
+     "main": "Persian Gulf war spill",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Help fish grow",
+    "Easy to clean",
+    "Only on land"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-thermal-pollution",
+   "prompt": "Name a fact about thermal pollution.",
+   "topic": "Pollution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Warm water from power plants",
+     "p": 0.18
+    },
+    {
+     "main": "Less oxygen in water",
+     "p": 0.16
+    },
+    {
+     "main": "Kills fish",
+     "p": 0.13
+    },
+    {
+     "main": "Cooling towers",
+     "p": 0.12
+    },
+    {
+     "main": "Changes ecosystems",
+     "p": 0.1
+    },
+    {
+     "main": "Dissolved oxygen drops",
+     "p": 0.044
+    },
+    {
+     "main": "Thermal shock",
+     "p": 0.039
+    },
+    {
+     "main": "Cooling ponds",
+     "p": 0.035
+    },
+    {
+     "main": "Urban runoff heats streams",
+     "p": 0.031
+    },
+    {
+     "main": "Once-through cooling",
+     "p": 0.0022
+    },
+    {
+     "main": "Algal blooms",
+     "p": 0.0019
+    },
+    {
+     "main": "Removing streamside trees",
+     "p": 0.0017
+    },
+    {
+     "main": "Fish kills in summer",
+     "p": 0.0014
+    },
+    {
+     "main": "Heat island runoff",
+     "p": 0.0013
+    },
+    {
+     "main": "Clean Water Act Section 316",
+     "p": 0.0011
+    },
+    {
+     "main": "Nuclear plant discharge",
+     "p": 0.00095
+    },
+    {
+     "main": "Invasive warm-water species",
+     "p": 0.00083
+    },
+    {
+     "main": "Cold water releases from dams",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Water too salty",
+    "Plastic in water",
+    "Noise underwater"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-eutrophication",
+   "prompt": "Name a fact about eutrophication.",
+   "topic": "Pollution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Too many nutrients",
+     "p": 0.18
+    },
+    {
+     "main": "Algae blooms",
+     "p": 0.15
+    },
+    {
+     "main": "Dead zones",
+     "p": 0.13
+    },
+    {
+     "main": "Fertilizer runoff",
+     "p": 0.11
+    },
+    {
+     "main": "Low oxygen",
+     "p": 0.096
+    },
+    {
+     "main": "Nitrogen",
+     "p": 0.042
+    },
+    {
+     "main": "Phosphorus",
+     "p": 0.038
+    },
+    {
+     "main": "Gulf of Mexico dead zone",
+     "p": 0.034
+    },
+    {
+     "main": "Decomposition uses oxygen",
+     "p": 0.03
+    },
+    {
+     "main": "Fish kills",
+     "p": 0.027
+    },
+    {
+     "main": "Hypoxia",
+     "p": 0.0021
+    },
+    {
+     "main": "Lake Erie algae",
+     "p": 0.0018
+    },
+    {
+     "main": "Cultural eutrophication",
+     "p": 0.0016
+    },
+    {
+     "main": "Phosphate detergents",
+     "p": 0.0014
+    },
+    {
+     "main": "Harmful algal blooms",
+     "p": 0.0012
+    },
+    {
+     "main": "Red tide",
+     "p": 0.0011
+    },
+    {
+     "main": "Chesapeake Bay",
+     "p": 0.00092
+    },
+    {
+     "main": "Toledo water crisis",
+     "p": 0.0008
+    },
+    {
+     "main": "Riparian buffers",
+     "p": 0.00069
+    },
+    {
+     "main": "Oligotrophic",
+     "p": 0.0006
+    },
+    {
+     "main": "Eutrophic lake",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Too little nutrients",
+    "More oxygen",
+    "Clearer water"
+   ]
+  },
+  {
+   "id": "environmental-science:book-film-or-work-that-raised-environmental",
+   "prompt": "Name a book, film, or work that raised environmental awareness.",
+   "topic": "History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Silent Spring",
+     "p": 0.16
+    },
+    {
+     "main": "An Inconvenient Truth",
+     "p": 0.13
+    },
+    {
+     "main": "The Lorax",
+     "p": 0.12
+    },
+    {
+     "main": "WALL-E",
+     "p": 0.1
+    },
+    {
+     "main": "Planet Earth",
+     "p": 0.086
+    },
+    {
+     "main": "A Sand County Almanac",
+     "p": 0.074
+    },
+    {
+     "main": "Our Planet",
+     "p": 0.038
+    },
+    {
+     "main": "Before the Flood",
+     "p": 0.033
+    },
+    {
+     "main": "The Population Bomb",
+     "p": 0.03
+    },
+    {
+     "main": "Walden",
+     "p": 0.027
+    },
+    {
+     "main": "Chasing Ice",
+     "p": 0.024
+    },
+    {
+     "main": "Blackfish",
+     "p": 0.021
+    },
+    {
+     "main": "The Sixth Extinction",
+     "p": 0.0019
+    },
+    {
+     "main": "Cowspiracy",
+     "p": 0.0016
+    },
+    {
+     "main": "FernGully",
+     "p": 0.0014
+    },
+    {
+     "main": "Princess Mononoke",
+     "p": 0.0012
+    },
+    {
+     "main": "Erin Brockovich",
+     "p": 0.0011
+    },
+    {
+     "main": "The China Syndrome",
+     "p": 0.00094
+    },
+    {
+     "main": "Gasland",
+     "p": 0.00082
+    },
+    {
+     "main": "Seaspiracy",
+     "p": 0.00071
+    },
+    {
+     "main": "Avatar",
+     "p": 0.00062
+    },
+    {
+     "main": "Desert Solitaire",
+     "p": 0.00054
+    },
+    {
+     "main": "Captain Planet",
+     "p": 0.00047
+    },
+    {
+     "main": "Happy Feet",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Harry Potter",
+    "Star Wars",
+    "Hamlet"
+   ]
+  },
+  {
+   "id": "environmental-science:tool-or-method-used-to-study-the",
+   "prompt": "Name a tool or method used to study the environment.",
+   "topic": "Science Practices",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Satellite images",
+     "p": 0.16
+    },
+    {
+     "main": "Water testing kit",
+     "p": 0.13
+    },
+    {
+     "main": "Quadrat",
+     "p": 0.12
+    },
+    {
+     "main": "Transect",
+     "p": 0.1
+    },
+    {
+     "main": "GIS mapping",
+     "p": 0.086
+    },
+    {
+     "main": "Field survey",
+     "p": 0.074
+    },
+    {
+     "main": "Mark and recapture",
+     "p": 0.038
+    },
+    {
+     "main": "Soil core",
+     "p": 0.033
+    },
+    {
+     "main": "Secchi disk",
+     "p": 0.03
+    },
+    {
+     "main": "pH meter",
+     "p": 0.027
+    },
+    {
+     "main": "Camera trap",
+     "p": 0.024
+    },
+    {
+     "main": "Air quality monitor",
+     "p": 0.021
+    },
+    {
+     "main": "Remote sensing",
+     "p": 0.0019
+    },
+    {
+     "main": "Radio telemetry",
+     "p": 0.0016
+    },
+    {
+     "main": "Dissolved oxygen probe",
+     "p": 0.0014
+    },
+    {
+     "main": "Ice cores",
+     "p": 0.0012
+    },
+    {
+     "main": "Tree rings",
+     "p": 0.0011
+    },
+    {
+     "main": "Environmental DNA",
+     "p": 0.00094
+    },
+    {
+     "main": "Drones",
+     "p": 0.00082
+    },
+    {
+     "main": "Bioassay",
+     "p": 0.00071
+    },
+    {
+     "main": "Lidar",
+     "p": 0.00062
+    },
+    {
+     "main": "Citizen science",
+     "p": 0.00054
+    },
+    {
+     "main": "Plankton net",
+     "p": 0.00047
+    },
+    {
+     "main": "Weather station",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Telescope for galaxies",
+    "Stethoscope",
+    "Microscope for cells only"
+   ]
+  },
+  {
+   "id": "environmental-science:type-of-graph-or-data-used-in",
+   "prompt": "Name a type of graph or data used in environmental science.",
+   "topic": "Science Practices",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Line graph",
+     "p": 0.16
+    },
+    {
+     "main": "Bar graph",
+     "p": 0.13
+    },
+    {
+     "main": "Population pyramid",
+     "p": 0.12
+    },
+    {
+     "main": "Climatograph",
+     "p": 0.1
+    },
+    {
+     "main": "Keeling Curve",
+     "p": 0.086
+    },
+    {
+     "main": "Survivorship curve",
+     "p": 0.074
+    },
+    {
+     "main": "Pie chart",
+     "p": 0.038
+    },
+    {
+     "main": "Scatter plot",
+     "p": 0.033
+    },
+    {
+     "main": "Map",
+     "p": 0.03
+    },
+    {
+     "main": "Energy pyramid",
+     "p": 0.027
+    },
+    {
+     "main": "Food web diagram",
+     "p": 0.024
+    },
+    {
+     "main": "Hydrograph",
+     "p": 0.021
+    },
+    {
+     "main": "Dose-response curve",
+     "p": 0.0019
+    },
+    {
+     "main": "Logistic growth curve",
+     "p": 0.0016
+    },
+    {
+     "main": "Species-area curve",
+     "p": 0.0014
+    },
+    {
+     "main": "Hockey stick graph",
+     "p": 0.0012
+    },
+    {
+     "main": "Isopleth map",
+     "p": 0.0011
+    },
+    {
+     "main": "Heat map",
+     "p": 0.00094
+    },
+    {
+     "main": "Box plot",
+     "p": 0.00082
+    },
+    {
+     "main": "Choropleth map",
+     "p": 0.00071
+    },
+    {
+     "main": "Time series",
+     "p": 0.00062
+    },
+    {
+     "main": "Histogram",
+     "p": 0.00054
+    },
+    {
+     "main": "Rarefaction curve",
+     "p": 0.00047
+    },
+    {
+     "main": "Sankey diagram",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Sheet music",
+    "Recipe",
+    "Poem"
+   ]
+  },
+  {
+   "id": "environmental-science:type-of-variable-or-part-of-an",
+   "prompt": "Name a type of variable or part of an experiment.",
+   "topic": "Science Practices",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Independent variable",
+     "p": 0.16
+    },
+    {
+     "main": "Dependent variable",
+     "p": 0.13
+    },
+    {
+     "main": "Control group",
+     "p": 0.12
+    },
+    {
+     "main": "Hypothesis",
+     "p": 0.1
+    },
+    {
+     "main": "Constant",
+     "p": 0.086
+    },
+    {
+     "main": "Sample size",
+     "p": 0.074
+    },
+    {
+     "main": "Controlled variable",
+     "p": 0.038
+    },
+    {
+     "main": "Experimental group",
+     "p": 0.033
+    },
+    {
+     "main": "Replication",
+     "p": 0.03
+    },
+    {
+     "main": "Data",
+     "p": 0.027
+    },
+    {
+     "main": "Conclusion",
+     "p": 0.024
+    },
+    {
+     "main": "Prediction",
+     "p": 0.021
+    },
+    {
+     "main": "Confounding variable",
+     "p": 0.0019
+    },
+    {
+     "main": "Random sampling",
+     "p": 0.0016
+    },
+    {
+     "main": "Null hypothesis",
+     "p": 0.0014
+    },
+    {
+     "main": "Blind study",
+     "p": 0.0012
+    },
+    {
+     "main": "Statistical significance",
+     "p": 0.0011
+    },
+    {
+     "main": "Error bars",
+     "p": 0.00094
+    },
+    {
+     "main": "Placebo",
+     "p": 0.00082
+    },
+    {
+     "main": "Uncertainty",
+     "p": 0.00071
+    },
+    {
+     "main": "Peer review",
+     "p": 0.00062
+    },
+    {
+     "main": "Field experiment",
+     "p": 0.00054
+    },
+    {
+     "main": "Natural experiment",
+     "p": 0.00047
+    },
+    {
+     "main": "Bias",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Lithosphere",
+    "Trophic level"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-soil-formation-or-soil-properties",
+   "prompt": "Name a fact about soil formation or soil properties.",
+   "topic": "Earth Systems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Weathering of rock",
+     "p": 0.16
+    },
+    {
+     "main": "Takes hundreds of years",
+     "p": 0.13
+    },
+    {
+     "main": "Humus",
+     "p": 0.12
+    },
+    {
+     "main": "Sand silt and clay",
+     "p": 0.1
+    },
+    {
+     "main": "Texture",
+     "p": 0.086
+    },
+    {
+     "main": "Organic matter",
+     "p": 0.074
+    },
+    {
+     "main": "Parent material",
+     "p": 0.038
+    },
+    {
+     "main": "Porosity",
+     "p": 0.033
+    },
+    {
+     "main": "Permeability",
+     "p": 0.03
+    },
+    {
+     "main": "Soil pH",
+     "p": 0.027
+    },
+    {
+     "main": "Fertility",
+     "p": 0.024
+    },
+    {
+     "main": "Soil texture triangle",
+     "p": 0.021
+    },
+    {
+     "main": "Loam",
+     "p": 0.0019
+    },
+    {
+     "main": "Cation exchange capacity",
+     "p": 0.0016
+    },
+    {
+     "main": "Leaching",
+     "p": 0.0014
+    },
+    {
+     "main": "Salinization",
+     "p": 0.0012
+    },
+    {
+     "main": "Soil compaction",
+     "p": 0.0011
+    },
+    {
+     "main": "Bulk density",
+     "p": 0.00094
+    },
+    {
+     "main": "Water-holding capacity",
+     "p": 0.00082
+    },
+    {
+     "main": "Earthworms aerate soil",
+     "p": 0.00071
+    },
+    {
+     "main": "Climate affects formation",
+     "p": 0.00062
+    },
+    {
+     "main": "Laterite soils",
+     "p": 0.00054
+    },
+    {
+     "main": "Topography affects soil",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Forms overnight",
+    "Made of plastic",
+    "Only rock"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-the-water-cycle-and-human",
+   "prompt": "Name a fact about the water cycle and human impact on it.",
+   "topic": "Earth Systems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Dams change river flow",
+     "p": 0.18
+    },
+    {
+     "main": "Pumping groundwater",
+     "p": 0.15
+    },
+    {
+     "main": "Paving increases runoff",
+     "p": 0.13
+    },
+    {
+     "main": "Deforestation reduces rainfall",
+     "p": 0.11
+    },
+    {
+     "main": "Climate change intensifies it",
+     "p": 0.097
+    },
+    {
+     "main": "Irrigation",
+     "p": 0.042
+    },
+    {
+     "main": "Draining wetlands",
+     "p": 0.038
+    },
+    {
+     "main": "Cloud seeding",
+     "p": 0.034
+    },
+    {
+     "main": "Water diversion",
+     "p": 0.03
+    },
+    {
+     "main": "Aral Sea shrinking",
+     "p": 0.027
+    },
+    {
+     "main": "Colorado River overallocation",
+     "p": 0.0021
+    },
+    {
+     "main": "Interbasin transfers",
+     "p": 0.0018
+    },
+    {
+     "main": "Reservoir evaporation",
+     "p": 0.0016
+    },
+    {
+     "main": "Desalination",
+     "p": 0.0014
+    },
+    {
+     "main": "Impervious surfaces",
+     "p": 0.0012
+    },
+    {
+     "main": "Stormwater management",
+     "p": 0.0011
+    },
+    {
+     "main": "Green infrastructure",
+     "p": 0.00092
+    },
+    {
+     "main": "Atmospheric rivers stronger",
+     "p": 0.0008
+    },
+    {
+     "main": "Snowpack decline",
+     "p": 0.0007
+    },
+    {
+     "main": "Aquifer depletion",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Humans have no effect",
+    "Rain is made in factories",
+    "Oceans are freshwater"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-el-ninos-environmental-effects",
+   "prompt": "Name a fact about El Niño's environmental effects.",
+   "topic": "Earth Systems",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Warmer Pacific waters",
+     "p": 0.18
+    },
+    {
+     "main": "Coral bleaching",
+     "p": 0.15
+    },
+    {
+     "main": "Fishing collapse off Peru",
+     "p": 0.13
+    },
+    {
+     "main": "Droughts in Australia",
+     "p": 0.11
+    },
+    {
+     "main": "Floods in South America",
+     "p": 0.097
+    },
+    {
+     "main": "Weaker trade winds",
+     "p": 0.042
+    },
+    {
+     "main": "Less upwelling",
+     "p": 0.038
+    },
+    {
+     "main": "Fewer Atlantic hurricanes",
+     "p": 0.034
+    },
+    {
+     "main": "Wetter winters in the southern US",
+     "p": 0.03
+    },
+    {
+     "main": "Global temperature spike",
+     "p": 0.027
+    },
+    {
+     "main": "Anchovy collapse",
+     "p": 0.0021
+    },
+    {
+     "main": "Indonesian wildfires",
+     "p": 0.0018
+    },
+    {
+     "main": "ENSO",
+     "p": 0.0016
+    },
+    {
+     "main": "La Niña opposite effects",
+     "p": 0.0014
+    },
+    {
+     "main": "Southern Oscillation Index",
+     "p": 0.0012
+    },
+    {
+     "main": "Walker circulation",
+     "p": 0.0011
+    },
+    {
+     "main": "Monsoon failure in India",
+     "p": 0.00092
+    },
+    {
+     "main": "Pacific Decadal Oscillation",
+     "p": 0.0008
+    },
+    {
+     "main": "Seabird die-offs",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Caused by the Atlantic",
+    "Earthquake pattern",
+    "Only affects Antarctica"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-invasive-species",
+   "prompt": "Name a fact about invasive species.",
+   "topic": "Biodiversity",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Not native",
+     "p": 0.18
+    },
+    {
+     "main": "Spread quickly",
+     "p": 0.15
+    },
+    {
+     "main": "No natural predators",
+     "p": 0.13
+    },
+    {
+     "main": "Harm native species",
+     "p": 0.11
+    },
+    {
+     "main": "Brought by humans",
+     "p": 0.096
+    },
+    {
+     "main": "Zebra mussels",
+     "p": 0.042
+    },
+    {
+     "main": "Kudzu",
+     "p": 0.038
+    },
+    {
+     "main": "Cane toads",
+     "p": 0.034
+    },
+    {
+     "main": "Burmese pythons",
+     "p": 0.03
+    },
+    {
+     "main": "Asian carp",
+     "p": 0.027
+    },
+    {
+     "main": "Ballast water",
+     "p": 0.0021
+    },
+    {
+     "main": "Emerald ash borer",
+     "p": 0.0018
+    },
+    {
+     "main": "Lionfish",
+     "p": 0.0016
+    },
+    {
+     "main": "Brown tree snake",
+     "p": 0.0014
+    },
+    {
+     "main": "Spotted lanternfly",
+     "p": 0.0012
+    },
+    {
+     "main": "Rabbits in Australia",
+     "p": 0.0011
+    },
+    {
+     "main": "Starlings",
+     "p": 0.00092
+    },
+    {
+     "main": "Feral pigs",
+     "p": 0.0008
+    },
+    {
+     "main": "Water hyacinth",
+     "p": 0.00069
+    },
+    {
+     "main": "Japanese knotweed",
+     "p": 0.0006
+    },
+    {
+     "main": "Biological control",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Always helpful",
+    "Native species",
+    "Spread slowly"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-pollinators",
+   "prompt": "Name a fact about pollinators.",
+   "topic": "Biodiversity",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Bees pollinate crops",
+     "p": 0.16
+    },
+    {
+     "main": "Butterflies",
+     "p": 0.14
+    },
+    {
+     "main": "Hummingbirds",
+     "p": 0.12
+    },
+    {
+     "main": "Bats",
+     "p": 0.1
+    },
+    {
+     "main": "Colony collapse disorder",
+     "p": 0.088
+    },
+    {
+     "main": "Pesticides harm them",
+     "p": 0.076
+    },
+    {
+     "main": "Neonicotinoids",
+     "p": 0.039
+    },
+    {
+     "main": "Monarch butterfly decline",
+     "p": 0.034
+    },
+    {
+     "main": "Habitat loss",
+     "p": 0.031
+    },
+    {
+     "main": "Pollinator gardens",
+     "p": 0.027
+    },
+    {
+     "main": "Almond crops depend on bees",
+     "p": 0.024
+    },
+    {
+     "main": "Native bees",
+     "p": 0.0019
+    },
+    {
+     "main": "Bumblebees",
+     "p": 0.0017
+    },
+    {
+     "main": "Moths",
+     "p": 0.0015
+    },
+    {
+     "main": "Beetles",
+     "p": 0.0013
+    },
+    {
+     "main": "Flies",
+     "p": 0.0011
+    },
+    {
+     "main": "Varroa mite",
+     "p": 0.00096
+    },
+    {
+     "main": "Milkweed",
+     "p": 0.00084
+    },
+    {
+     "main": "Monoculture",
+     "p": 0.00073
+    },
+    {
+     "main": "Wildflower strips",
+     "p": 0.00063
+    },
+    {
+     "main": "One-third of food depends on them",
+     "p": 0.00055
+    },
+    {
+     "main": "Rusty patched bumblebee",
+     "p": 0.00048
+    },
+    {
+     "main": "Honeybee hives rented",
+     "p": 0.00042
+    }
+   ],
+   "decoys": [
+    "Wind is the only pollinator",
+    "Bees eat meat",
+    "Pesticides help bees"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-habitat-fragmentation",
+   "prompt": "Name a fact about habitat fragmentation.",
+   "topic": "Biodiversity",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Habitat broken into pieces",
+     "p": 0.18
+    },
+    {
+     "main": "Roads divide habitat",
+     "p": 0.15
+    },
+    {
+     "main": "Wildlife corridors help",
+     "p": 0.13
+    },
+    {
+     "main": "Edge effects",
+     "p": 0.11
+    },
+    {
+     "main": "Smaller populations",
+     "p": 0.096
+    },
+    {
+     "main": "Inbreeding",
+     "p": 0.042
+    },
+    {
+     "main": "Island biogeography",
+     "p": 0.038
+    },
+    {
+     "main": "Wildlife overpasses",
+     "p": 0.034
+    },
+    {
+     "main": "Patch size",
+     "p": 0.03
+    },
+    {
+     "main": "Isolation",
+     "p": 0.027
+    },
+    {
+     "main": "Genetic drift",
+     "p": 0.0021
+    },
+    {
+     "main": "Metapopulation",
+     "p": 0.0018
+    },
+    {
+     "main": "Matrix habitat",
+     "p": 0.0016
+    },
+    {
+     "main": "Core habitat",
+     "p": 0.0014
+    },
+    {
+     "main": "Banff wildlife crossings",
+     "p": 0.0012
+    },
+    {
+     "main": "Florida panther",
+     "p": 0.0011
+    },
+    {
+     "main": "Roadkill",
+     "p": 0.00092
+    },
+    {
+     "main": "SLOSS debate",
+     "p": 0.0008
+    },
+    {
+     "main": "Fragmentation in Amazon",
+     "p": 0.00069
+    },
+    {
+     "main": "Connectivity",
+     "p": 0.0006
+    },
+    {
+     "main": "Habitat loss vs fragmentation",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Makes habitats bigger",
+    "Helps all species",
+    "Only happens underwater"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-acid-mine-drainage-or-mining",
+   "prompt": "Name a fact about acid mine drainage or mining pollution.",
+   "topic": "Pollution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Orange water",
+     "p": 0.18
+    },
+    {
+     "main": "Sulfuric acid",
+     "p": 0.15
+    },
+    {
+     "main": "Heavy metals in streams",
+     "p": 0.13
+    },
+    {
+     "main": "Abandoned mines",
+     "p": 0.11
+    },
+    {
+     "main": "Kills aquatic life",
+     "p": 0.097
+    },
+    {
+     "main": "Pyrite",
+     "p": 0.042
+    },
+    {
+     "main": "Low pH",
+     "p": 0.038
+    },
+    {
+     "main": "Tailings",
+     "p": 0.034
+    },
+    {
+     "main": "Gold King Mine spill",
+     "p": 0.03
+    },
+    {
+     "main": "Reclamation",
+     "p": 0.027
+    },
+    {
+     "main": "Iron hydroxide yellow boy",
+     "p": 0.0021
+    },
+    {
+     "main": "Berkeley Pit",
+     "p": 0.0018
+    },
+    {
+     "main": "Cyanide leaching",
+     "p": 0.0016
+    },
+    {
+     "main": "Arsenic",
+     "p": 0.0014
+    },
+    {
+     "main": "Liming streams",
+     "p": 0.0012
+    },
+    {
+     "main": "Constructed wetlands",
+     "p": 0.0011
+    },
+    {
+     "main": "Surface Mining Control and Reclamation Act",
+     "p": 0.00092
+    },
+    {
+     "main": "Overburden",
+     "p": 0.0008
+    },
+    {
+     "main": "Slag",
+     "p": 0.0007
+    },
+    {
+     "main": "Smelter emissions",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Makes water cleaner",
+    "High pH",
+    "Adds oxygen"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-particulate-matter",
+   "prompt": "Name a fact about particulate matter.",
+   "topic": "Pollution",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Tiny particles in the air",
+     "p": 0.16
+    },
+    {
+     "main": "Soot",
+     "p": 0.14
+    },
+    {
+     "main": "Dust",
+     "p": 0.12
+    },
+    {
+     "main": "Smoke",
+     "p": 0.1
+    },
+    {
+     "main": "Harms lungs",
+     "p": 0.088
+    },
+    {
+     "main": "PM2.5",
+     "p": 0.076
+    },
+    {
+     "main": "PM10",
+     "p": 0.039
+    },
+    {
+     "main": "Diesel exhaust",
+     "p": 0.034
+    },
+    {
+     "main": "Wildfire smoke",
+     "p": 0.031
+    },
+    {
+     "main": "Asthma",
+     "p": 0.027
+    },
+    {
+     "main": "Heart disease",
+     "p": 0.024
+    },
+    {
+     "main": "Air Quality Index",
+     "p": 0.0019
+    },
+    {
+     "main": "Secondary particulates",
+     "p": 0.0017
+    },
+    {
+     "main": "Sulfate aerosols",
+     "p": 0.0015
+    },
+    {
+     "main": "Black carbon",
+     "p": 0.0013
+    },
+    {
+     "main": "Coal plants",
+     "p": 0.0011
+    },
+    {
+     "main": "Brake and tire wear",
+     "p": 0.00096
+    },
+    {
+     "main": "Saharan dust",
+     "p": 0.00084
+    },
+    {
+     "main": "N95 masks",
+     "p": 0.00073
+    },
+    {
+     "main": "HEPA filters",
+     "p": 0.00063
+    },
+    {
+     "main": "Construction dust",
+     "p": 0.00055
+    },
+    {
+     "main": "Ultrafine particles",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Only from volcanoes",
+    "Good for lungs",
+    "A gas"
+   ]
+  },
+  {
+   "id": "environmental-science:feedback-loop-in-the-climate-system",
+   "prompt": "Name a feedback loop in the climate system.",
+   "topic": "Climate",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Ice-albedo feedback",
+     "p": 0.18
+    },
+    {
+     "main": "Water vapor feedback",
+     "p": 0.16
+    },
+    {
+     "main": "Permafrost methane feedback",
+     "p": 0.13
+    },
+    {
+     "main": "Cloud feedback",
+     "p": 0.12
+    },
+    {
+     "main": "Positive feedback",
+     "p": 0.1
+    },
+    {
+     "main": "Melting ice exposes dark ocean",
+     "p": 0.044
+    },
+    {
+     "main": "Warmer air holds more water vapor",
+     "p": 0.039
+    },
+    {
+     "main": "Forest dieback",
+     "p": 0.035
+    },
+    {
+     "main": "Negative feedback",
+     "p": 0.031
+    },
+    {
+     "main": "Carbon cycle feedback",
+     "p": 0.0022
+    },
+    {
+     "main": "Ocean CO2 uptake declines",
+     "p": 0.0019
+    },
+    {
+     "main": "Lapse rate feedback",
+     "p": 0.0017
+    },
+    {
+     "main": "Planck response",
+     "p": 0.0014
+    },
+    {
+     "main": "Wildfire feedback",
+     "p": 0.0013
+    },
+    {
+     "main": "Methane hydrate release",
+     "p": 0.0011
+    },
+    {
+     "main": "Plant growth fertilization",
+     "p": 0.00095
+    },
+    {
+     "main": "Weathering thermostat",
+     "p": 0.00083
+    },
+    {
+     "main": "Arctic amplification",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Thermostat in a house only",
+    "Echo in a cave",
+    "Microphone squeal"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-sea-level-rise",
+   "prompt": "Name a fact about sea level rise.",
+   "topic": "Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Melting glaciers",
+     "p": 0.18
+    },
+    {
+     "main": "Melting ice sheets",
+     "p": 0.15
+    },
+    {
+     "main": "Thermal expansion",
+     "p": 0.13
+    },
+    {
+     "main": "Coastal flooding",
+     "p": 0.11
+    },
+    {
+     "main": "Threatens islands",
+     "p": 0.096
+    },
+    {
+     "main": "Greenland ice sheet",
+     "p": 0.042
+    },
+    {
+     "main": "Antarctic ice sheet",
+     "p": 0.038
+    },
+    {
+     "main": "Miami flooding",
+     "p": 0.034
+    },
+    {
+     "main": "Venice",
+     "p": 0.03
+    },
+    {
+     "main": "Maldives",
+     "p": 0.027
+    },
+    {
+     "main": "Thwaites Glacier",
+     "p": 0.0021
+    },
+    {
+     "main": "Storm surge worse",
+     "p": 0.0018
+    },
+    {
+     "main": "Saltwater intrusion",
+     "p": 0.0016
+    },
+    {
+     "main": "Climate refugees",
+     "p": 0.0014
+    },
+    {
+     "main": "Seawalls",
+     "p": 0.0012
+    },
+    {
+     "main": "Managed retreat",
+     "p": 0.0011
+    },
+    {
+     "main": "Tide gauges",
+     "p": 0.00092
+    },
+    {
+     "main": "Satellite altimetry",
+     "p": 0.0008
+    },
+    {
+     "main": "Sea ice melt doesn't raise sea level",
+     "p": 0.00069
+    },
+    {
+     "main": "Nuisance flooding",
+     "p": 0.0006
+    },
+    {
+     "main": "Kiribati",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Caused by more rivers",
+    "Sea ice melting is the main cause",
+    "Lowering sea levels"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-the-clean-air-act-or",
+   "prompt": "Name a fact about the Clean Air Act or Clean Water Act.",
+   "topic": "Policy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Clean Air Act limits air pollution",
+     "p": 0.18
+    },
+    {
+     "main": "Clean Water Act protects waterways",
+     "p": 0.15
+    },
+    {
+     "main": "EPA enforces them",
+     "p": 0.13
+    },
+    {
+     "main": "Passed in the 1970s",
+     "p": 0.11
+    },
+    {
+     "main": "Set national standards",
+     "p": 0.097
+    },
+    {
+     "main": "National Ambient Air Quality Standards",
+     "p": 0.042
+    },
+    {
+     "main": "Criteria pollutants",
+     "p": 0.038
+    },
+    {
+     "main": "NPDES permits",
+     "p": 0.034
+    },
+    {
+     "main": "Catalytic converters",
+     "p": 0.03
+    },
+    {
+     "main": "Fishable and swimmable goal",
+     "p": 0.027
+    },
+    {
+     "main": "Cuyahoga River fire led to it",
+     "p": 0.0021
+    },
+    {
+     "main": "1990 amendments",
+     "p": 0.0018
+    },
+    {
+     "main": "Acid Rain Program",
+     "p": 0.0016
+    },
+    {
+     "main": "Wetlands Section 404",
+     "p": 0.0014
+    },
+    {
+     "main": "Point source permits",
+     "p": 0.0012
+    },
+    {
+     "main": "Total maximum daily load",
+     "p": 0.0011
+    },
+    {
+     "main": "Massachusetts v. EPA",
+     "p": 0.00092
+    },
+    {
+     "main": "Waters of the United States",
+     "p": 0.0008
+    },
+    {
+     "main": "New Source Review",
+     "p": 0.0007
+    },
+    {
+     "main": "Hazardous air pollutants",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Signed in 1890",
+    "Run by the Navy",
+    "Only for oceans"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-superfund-or-toxic-waste-sites",
+   "prompt": "Name a fact about Superfund or toxic waste sites.",
+   "topic": "Policy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Cleans up hazardous waste sites",
+     "p": 0.18
+    },
+    {
+     "main": "Love Canal",
+     "p": 0.15
+    },
+    {
+     "main": "CERCLA",
+     "p": 0.13
+    },
+    {
+     "main": "EPA program",
+     "p": 0.11
+    },
+    {
+     "main": "Polluter pays",
+     "p": 0.097
+    },
+    {
+     "main": "National Priorities List",
+     "p": 0.042
+    },
+    {
+     "main": "Created in 1980",
+     "p": 0.038
+    },
+    {
+     "main": "Times Beach",
+     "p": 0.034
+    },
+    {
+     "main": "Valley of the Drums",
+     "p": 0.03
+    },
+    {
+     "main": "Brownfields",
+     "p": 0.027
+    },
+    {
+     "main": "Hanford Site",
+     "p": 0.0021
+    },
+    {
+     "main": "Berkeley Pit",
+     "p": 0.0018
+    },
+    {
+     "main": "Tar Creek",
+     "p": 0.0016
+    },
+    {
+     "main": "Woburn case",
+     "p": 0.0014
+    },
+    {
+     "main": "Potentially responsible parties",
+     "p": 0.0012
+    },
+    {
+     "main": "Superfund tax",
+     "p": 0.0011
+    },
+    {
+     "main": "Remediation",
+     "p": 0.00092
+    },
+    {
+     "main": "Gowanus Canal",
+     "p": 0.0008
+    },
+    {
+     "main": "Hudson River PCBs",
+     "p": 0.0007
+    },
+    {
+     "main": "Rocky Flats",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Funds national parks",
+    "Plants trees only",
+    "Founded in 1900"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-water-scarcity-or-droughts",
+   "prompt": "Name a fact about water scarcity or droughts.",
+   "topic": "Water",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Not enough fresh water",
+     "p": 0.18
+    },
+    {
+     "main": "Drought",
+     "p": 0.15
+    },
+    {
+     "main": "California droughts",
+     "p": 0.13
+    },
+    {
+     "main": "Cape Town Day Zero",
+     "p": 0.11
+    },
+    {
+     "main": "Rationing",
+     "p": 0.096
+    },
+    {
+     "main": "Colorado River shortage",
+     "p": 0.042
+    },
+    {
+     "main": "Lake Mead dropping",
+     "p": 0.038
+    },
+    {
+     "main": "Desalination",
+     "p": 0.034
+    },
+    {
+     "main": "Water rights",
+     "p": 0.03
+    },
+    {
+     "main": "Groundwater pumping",
+     "p": 0.027
+    },
+    {
+     "main": "Physical water scarcity",
+     "p": 0.0021
+    },
+    {
+     "main": "Economic water scarcity",
+     "p": 0.0018
+    },
+    {
+     "main": "Water stress",
+     "p": 0.0016
+    },
+    {
+     "main": "Virtual water",
+     "p": 0.0014
+    },
+    {
+     "main": "Water footprint",
+     "p": 0.0012
+    },
+    {
+     "main": "Aral Sea",
+     "p": 0.0011
+    },
+    {
+     "main": "Megadrought",
+     "p": 0.00092
+    },
+    {
+     "main": "Sahel droughts",
+     "p": 0.0008
+    },
+    {
+     "main": "Chennai water crisis",
+     "p": 0.00069
+    },
+    {
+     "main": "Water wars",
+     "p": 0.0006
+    },
+    {
+     "main": "Snowpack decline",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Too much rain",
+    "Oceans drying out",
+    "Only in winter"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-the-history-of-environmentalism",
+   "prompt": "Name a fact about the history of environmentalism.",
+   "topic": "History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Earth Day started in 1970",
+     "p": 0.16
+    },
+    {
+     "main": "Silent Spring",
+     "p": 0.14
+    },
+    {
+     "main": "Theodore Roosevelt",
+     "p": 0.12
+    },
+    {
+     "main": "Yellowstone first national park",
+     "p": 0.1
+    },
+    {
+     "main": "John Muir",
+     "p": 0.088
+    },
+    {
+     "main": "EPA founded 1970",
+     "p": 0.076
+    },
+    {
+     "main": "Sierra Club founded 1892",
+     "p": 0.039
+    },
+    {
+     "main": "Cuyahoga River fire",
+     "p": 0.034
+    },
+    {
+     "main": "Gifford Pinchot",
+     "p": 0.031
+    },
+    {
+     "main": "Conservation movement",
+     "p": 0.027
+    },
+    {
+     "main": "Environmental justice movement",
+     "p": 0.024
+    },
+    {
+     "main": "Hetch Hetchy dispute",
+     "p": 0.0019
+    },
+    {
+     "main": "Dust Bowl soil conservation",
+     "p": 0.0017
+    },
+    {
+     "main": "Civilian Conservation Corps",
+     "p": 0.0015
+    },
+    {
+     "main": "Warren County protests",
+     "p": 0.0013
+    },
+    {
+     "main": "Greenpeace founded 1971",
+     "p": 0.0011
+    },
+    {
+     "main": "Chipko movement",
+     "p": 0.00096
+    },
+    {
+     "main": "Green Belt Movement",
+     "p": 0.00084
+    },
+    {
+     "main": "Love Canal",
+     "p": 0.00073
+    },
+    {
+     "main": "Rachel Carson",
+     "p": 0.00063
+    },
+    {
+     "main": "Gaylord Nelson",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Started in 2020",
+    "Invented by Edison",
+    "Ancient Rome only"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-environmental-justice",
+   "prompt": "Name a fact about environmental justice.",
+   "topic": "History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Pollution hits poor communities more",
+     "p": 0.18
+    },
+    {
+     "main": "Minority neighborhoods near factories",
+     "p": 0.15
+    },
+    {
+     "main": "Flint water crisis",
+     "p": 0.13
+    },
+    {
+     "main": "Cancer Alley",
+     "p": 0.11
+    },
+    {
+     "main": "Fair treatment for all",
+     "p": 0.097
+    },
+    {
+     "main": "Warren County protests",
+     "p": 0.042
+    },
+    {
+     "main": "Robert Bullard",
+     "p": 0.038
+    },
+    {
+     "main": "Redlining",
+     "p": 0.034
+    },
+    {
+     "main": "Dakota Access Pipeline",
+     "p": 0.03
+    },
+    {
+     "main": "Indigenous land rights",
+     "p": 0.027
+    },
+    {
+     "main": "Toxic Wastes and Race report",
+     "p": 0.0021
+    },
+    {
+     "main": "Executive Order 12898",
+     "p": 0.0018
+    },
+    {
+     "main": "Climate justice",
+     "p": 0.0016
+    },
+    {
+     "main": "Green gentrification",
+     "p": 0.0014
+    },
+    {
+     "main": "Food deserts",
+     "p": 0.0012
+    },
+    {
+     "main": "Lead exposure",
+     "p": 0.0011
+    },
+    {
+     "main": "Asthma rates",
+     "p": 0.00092
+    },
+    {
+     "main": "Superfund near communities",
+     "p": 0.0008
+    },
+    {
+     "main": "Standing Rock",
+     "p": 0.0007
+    },
+    {
+     "main": "Just transition",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Only about animals",
+    "Pollution affects everyone equally",
+    "About space exploration"
+   ]
+  },
+  {
+   "id": "environmental-science:energy-efficient-appliance-or-home-feature",
+   "prompt": "Name an energy-efficient appliance or home feature.",
+   "topic": "Energy Resources",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "LED bulbs",
+     "p": 0.16
+    },
+    {
+     "main": "Insulation",
+     "p": 0.13
+    },
+    {
+     "main": "Energy Star appliances",
+     "p": 0.12
+    },
+    {
+     "main": "Smart thermostat",
+     "p": 0.1
+    },
+    {
+     "main": "Double-pane windows",
+     "p": 0.086
+    },
+    {
+     "main": "Solar panels",
+     "p": 0.074
+    },
+    {
+     "main": "Heat pump",
+     "p": 0.038
+    },
+    {
+     "main": "Tankless water heater",
+     "p": 0.033
+    },
+    {
+     "main": "Low-flow showerhead",
+     "p": 0.03
+    },
+    {
+     "main": "Weather stripping",
+     "p": 0.027
+    },
+    {
+     "main": "Ceiling fan",
+     "p": 0.024
+    },
+    {
+     "main": "Induction stove",
+     "p": 0.021
+    },
+    {
+     "main": "Cool roof",
+     "p": 0.0019
+    },
+    {
+     "main": "Passive solar design",
+     "p": 0.0016
+    },
+    {
+     "main": "Geothermal heat pump",
+     "p": 0.0014
+    },
+    {
+     "main": "Energy recovery ventilator",
+     "p": 0.0012
+    },
+    {
+     "main": "Smart power strip",
+     "p": 0.0011
+    },
+    {
+     "main": "Heat pump water heater",
+     "p": 0.00094
+    },
+    {
+     "main": "Triple-pane windows",
+     "p": 0.00082
+    },
+    {
+     "main": "Attic fan",
+     "p": 0.00071
+    },
+    {
+     "main": "Green roof",
+     "p": 0.00062
+    },
+    {
+     "main": "Programmable thermostat",
+     "p": 0.00054
+    },
+    {
+     "main": "Radiant floor heating",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Incandescent bulb",
+    "Space heater left on",
+    "Open windows in winter with heat on"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-electricity-storage-or-the-power",
+   "prompt": "Name a fact about electricity storage or the power grid.",
+   "topic": "Energy Resources",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Batteries",
+     "p": 0.18
+    },
+    {
+     "main": "Pumped hydro storage",
+     "p": 0.15
+    },
+    {
+     "main": "Smart grid",
+     "p": 0.13
+    },
+    {
+     "main": "Peak demand",
+     "p": 0.11
+    },
+    {
+     "main": "Power lines lose energy",
+     "p": 0.097
+    },
+    {
+     "main": "Lithium-ion grid batteries",
+     "p": 0.042
+    },
+    {
+     "main": "Baseload power",
+     "p": 0.038
+    },
+    {
+     "main": "Intermittency",
+     "p": 0.034
+    },
+    {
+     "main": "Transmission lines",
+     "p": 0.03
+    },
+    {
+     "main": "Peaker plants",
+     "p": 0.027
+    },
+    {
+     "main": "Duck curve",
+     "p": 0.0021
+    },
+    {
+     "main": "Flywheels",
+     "p": 0.0018
+    },
+    {
+     "main": "Compressed air storage",
+     "p": 0.0016
+    },
+    {
+     "main": "Hydrogen storage",
+     "p": 0.0014
+    },
+    {
+     "main": "Microgrid",
+     "p": 0.0012
+    },
+    {
+     "main": "Demand response",
+     "p": 0.0011
+    },
+    {
+     "main": "Vehicle-to-grid",
+     "p": 0.00092
+    },
+    {
+     "main": "Capacity factor",
+     "p": 0.0008
+    },
+    {
+     "main": "Texas grid failure 2021",
+     "p": 0.0007
+    },
+    {
+     "main": "Thermal storage with molten salt",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Electricity is stored in wires",
+    "Wind never stops",
+    "Grid has no losses"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-hydrogen-fuel-or-fuel-cells",
+   "prompt": "Name a fact about hydrogen fuel or fuel cells.",
+   "topic": "Energy Resources",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Only water as exhaust",
+     "p": 0.18
+    },
+    {
+     "main": "Fuel cell cars",
+     "p": 0.15
+    },
+    {
+     "main": "Hydrogen is hard to store",
+     "p": 0.13
+    },
+    {
+     "main": "Made from water by electrolysis",
+     "p": 0.11
+    },
+    {
+     "main": "Made from natural gas",
+     "p": 0.097
+    },
+    {
+     "main": "Green hydrogen",
+     "p": 0.042
+    },
+    {
+     "main": "Gray hydrogen",
+     "p": 0.038
+    },
+    {
+     "main": "Blue hydrogen",
+     "p": 0.034
+    },
+    {
+     "main": "Toyota Mirai",
+     "p": 0.03
+    },
+    {
+     "main": "Fueling stations are rare",
+     "p": 0.027
+    },
+    {
+     "main": "Proton exchange membrane",
+     "p": 0.0021
+    },
+    {
+     "main": "Steam methane reforming",
+     "p": 0.0018
+    },
+    {
+     "main": "Hindenburg fears",
+     "p": 0.0016
+    },
+    {
+     "main": "Ammonia as hydrogen carrier",
+     "p": 0.0014
+    },
+    {
+     "main": "Hydrogen embrittlement",
+     "p": 0.0012
+    },
+    {
+     "main": "Space Shuttle fuel cells",
+     "p": 0.0011
+    },
+    {
+     "main": "Low energy density by volume",
+     "p": 0.00092
+    },
+    {
+     "main": "Hydrogen hubs",
+     "p": 0.0008
+    },
+    {
+     "main": "Fuel cell buses",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Produces carbon dioxide at the tailpipe",
+    "Mined from rock",
+    "Same as natural gas"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-energy-pyramids-or-the-10",
+   "prompt": "Name a fact about energy pyramids or the 10 percent rule.",
+   "topic": "Ecosystems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Only 10 percent of energy passes up",
+     "p": 0.18
+    },
+    {
+     "main": "Producers at the bottom",
+     "p": 0.15
+    },
+    {
+     "main": "Fewer top predators",
+     "p": 0.13
+    },
+    {
+     "main": "Energy lost as heat",
+     "p": 0.11
+    },
+    {
+     "main": "Shape is a pyramid",
+     "p": 0.097
+    },
+    {
+     "main": "Biomass pyramid",
+     "p": 0.042
+    },
+    {
+     "main": "Pyramid of numbers",
+     "p": 0.038
+    },
+    {
+     "main": "Gross primary productivity",
+     "p": 0.034
+    },
+    {
+     "main": "Net primary productivity",
+     "p": 0.03
+    },
+    {
+     "main": "Respiration losses",
+     "p": 0.027
+    },
+    {
+     "main": "Inverted biomass pyramid in oceans",
+     "p": 0.0021
+    },
+    {
+     "main": "Trophic efficiency",
+     "p": 0.0018
+    },
+    {
+     "main": "Raymond Lindeman",
+     "p": 0.0016
+    },
+    {
+     "main": "Eating lower on the food chain",
+     "p": 0.0014
+    },
+    {
+     "main": "Kilocalories per square meter",
+     "p": 0.0012
+    },
+    {
+     "main": "Second law of thermodynamics",
+     "p": 0.0011
+    },
+    {
+     "main": "Assimilation efficiency",
+     "p": 0.00092
+    }
+   ],
+   "decoys": [
+    "Energy increases going up",
+    "Top predators most numerous",
+    "Energy recycled"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-primary-productivity",
+   "prompt": "Name a fact about primary productivity.",
+   "topic": "Ecosystems",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Rate plants make biomass",
+     "p": 0.18
+    },
+    {
+     "main": "Gross primary productivity",
+     "p": 0.15
+    },
+    {
+     "main": "Net primary productivity",
+     "p": 0.13
+    },
+    {
+     "main": "Photosynthesis",
+     "p": 0.11
+    },
+    {
+     "main": "Respiration subtracted",
+     "p": 0.097
+    },
+    {
+     "main": "Highest in rainforests",
+     "p": 0.042
+    },
+    {
+     "main": "Highest in estuaries",
+     "p": 0.038
+    },
+    {
+     "main": "Low in deserts",
+     "p": 0.034
+    },
+    {
+     "main": "Low in open ocean",
+     "p": 0.03
+    },
+    {
+     "main": "Measured by carbon",
+     "p": 0.027
+    },
+    {
+     "main": "NPP equals GPP minus respiration",
+     "p": 0.0021
+    },
+    {
+     "main": "Light-and-dark bottle method",
+     "p": 0.0018
+    },
+    {
+     "main": "Chlorophyll satellite data",
+     "p": 0.0016
+    },
+    {
+     "main": "Limiting nutrients",
+     "p": 0.0014
+    },
+    {
+     "main": "Iron limits ocean productivity",
+     "p": 0.0012
+    },
+    {
+     "main": "Algae blooms",
+     "p": 0.0011
+    },
+    {
+     "main": "Grams of carbon per square meter per year",
+     "p": 0.00092
+    },
+    {
+     "main": "Upwelling zones",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Rate animals eat",
+    "Highest in deserts",
+    "Measured in decibels"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-carrying-capacity",
+   "prompt": "Name a fact about carrying capacity.",
+   "topic": "Human Population",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Maximum population an environment can support",
+     "p": 0.18
+    },
+    {
+     "main": "Limited by resources",
+     "p": 0.15
+    },
+    {
+     "main": "Population overshoot",
+     "p": 0.13
+    },
+    {
+     "main": "Die-off",
+     "p": 0.11
+    },
+    {
+     "main": "K",
+     "p": 0.097
+    },
+    {
+     "main": "Logistic growth",
+     "p": 0.042
+    },
+    {
+     "main": "Limiting factors",
+     "p": 0.038
+    },
+    {
+     "main": "Food supply",
+     "p": 0.034
+    },
+    {
+     "main": "Water supply",
+     "p": 0.03
+    },
+    {
+     "main": "Human carrying capacity",
+     "p": 0.027
+    },
+    {
+     "main": "Reindeer on St. Matthew Island",
+     "p": 0.0021
+    },
+    {
+     "main": "Ecological footprint",
+     "p": 0.0018
+    },
+    {
+     "main": "Density-dependent factors",
+     "p": 0.0016
+    },
+    {
+     "main": "Density-independent factors",
+     "p": 0.0014
+    },
+    {
+     "main": "Malthus",
+     "p": 0.0012
+    },
+    {
+     "main": "Technology raises it",
+     "p": 0.0011
+    },
+    {
+     "main": "Overshoot day",
+     "p": 0.00092
+    },
+    {
+     "main": "Biocapacity",
+     "p": 0.0008
+    },
+    {
+     "main": "Kaibab deer",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Unlimited",
+    "Always fixed",
+    "Only for plants"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-ecological-footprints",
+   "prompt": "Name a fact about ecological footprints.",
+   "topic": "Human Population",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Land needed to support a person",
+     "p": 0.18
+    },
+    {
+     "main": "Americans have large footprints",
+     "p": 0.15
+    },
+    {
+     "main": "Carbon footprint",
+     "p": 0.13
+    },
+    {
+     "main": "Measured in global hectares",
+     "p": 0.11
+    },
+    {
+     "main": "More than one Earth needed",
+     "p": 0.097
+    },
+    {
+     "main": "Earth Overshoot Day",
+     "p": 0.042
+    },
+    {
+     "main": "Biocapacity",
+     "p": 0.038
+    },
+    {
+     "main": "Water footprint",
+     "p": 0.034
+    },
+    {
+     "main": "Diet affects it",
+     "p": 0.03
+    },
+    {
+     "main": "Travel affects it",
+     "p": 0.027
+    },
+    {
+     "main": "Global Footprint Network",
+     "p": 0.0021
+    },
+    {
+     "main": "Food miles",
+     "p": 0.0018
+    },
+    {
+     "main": "Embodied energy",
+     "p": 0.0016
+    },
+    {
+     "main": "Consumption patterns",
+     "p": 0.0014
+    },
+    {
+     "main": "Ecological deficit",
+     "p": 0.0012
+    },
+    {
+     "main": "Ecological reserve",
+     "p": 0.0011
+    },
+    {
+     "main": "Lifestyle calculator",
+     "p": 0.00092
+    },
+    {
+     "main": "Developed vs developing countries",
+     "p": 0.0008
+    },
+    {
+     "main": "Housing size",
+     "p": 0.0007
+    },
+    {
+     "main": "Mathis Wackernagel",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Size of your shoe",
+    "Fingerprint",
+    "Number of steps"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-pesticides",
+   "prompt": "Name a fact about pesticides.",
+   "topic": "Agriculture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Kill pests",
+     "p": 0.16
+    },
+    {
+     "main": "DDT",
+     "p": 0.14
+    },
+    {
+     "main": "Herbicides",
+     "p": 0.12
+    },
+    {
+     "main": "Insecticides",
+     "p": 0.1
+    },
+    {
+     "main": "Fungicides",
+     "p": 0.088
+    },
+    {
+     "main": "Pesticide resistance",
+     "p": 0.076
+    },
+    {
+     "main": "Runoff pollution",
+     "p": 0.039
+    },
+    {
+     "main": "Harm pollinators",
+     "p": 0.034
+    },
+    {
+     "main": "Bioaccumulation",
+     "p": 0.031
+    },
+    {
+     "main": "Integrated pest management",
+     "p": 0.027
+    },
+    {
+     "main": "Glyphosate",
+     "p": 0.024
+    },
+    {
+     "main": "Neonicotinoids",
+     "p": 0.0019
+    },
+    {
+     "main": "Atrazine",
+     "p": 0.0017
+    },
+    {
+     "main": "Organophosphates",
+     "p": 0.0015
+    },
+    {
+     "main": "Broad-spectrum",
+     "p": 0.0013
+    },
+    {
+     "main": "Narrow-spectrum",
+     "p": 0.0011
+    },
+    {
+     "main": "Pesticide treadmill",
+     "p": 0.00096
+    },
+    {
+     "main": "Persistent pesticides",
+     "p": 0.00084
+    },
+    {
+     "main": "Rodenticides",
+     "p": 0.00073
+    },
+    {
+     "main": "Bt toxin",
+     "p": 0.00063
+    },
+    {
+     "main": "FIFRA law",
+     "p": 0.00055
+    },
+    {
+     "main": "Circle of poison",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Fertilizer",
+    "Help all insects",
+    "Made from water only"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-irrigation",
+   "prompt": "Name a fact about irrigation.",
+   "topic": "Agriculture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Watering crops",
+     "p": 0.18
+    },
+    {
+     "main": "Drip irrigation",
+     "p": 0.15
+    },
+    {
+     "main": "Flood irrigation",
+     "p": 0.13
+    },
+    {
+     "main": "Center-pivot irrigation",
+     "p": 0.11
+    },
+    {
+     "main": "Uses most fresh water",
+     "p": 0.097
+    },
+    {
+     "main": "Furrow irrigation",
+     "p": 0.042
+    },
+    {
+     "main": "Spray irrigation",
+     "p": 0.038
+    },
+    {
+     "main": "Waterlogging",
+     "p": 0.034
+    },
+    {
+     "main": "Salinization",
+     "p": 0.03
+    },
+    {
+     "main": "Aquifer depletion",
+     "p": 0.027
+    },
+    {
+     "main": "Ogallala Aquifer",
+     "p": 0.0021
+    },
+    {
+     "main": "Aral Sea disaster",
+     "p": 0.0018
+    },
+    {
+     "main": "Canal irrigation",
+     "p": 0.0016
+    },
+    {
+     "main": "Subsurface drip",
+     "p": 0.0014
+    },
+    {
+     "main": "Evaporation losses",
+     "p": 0.0012
+    },
+    {
+     "main": "Efficiency of drip about 95 percent",
+     "p": 0.0011
+    },
+    {
+     "main": "Imperial Valley",
+     "p": 0.00092
+    },
+    {
+     "main": "Mesopotamian salinization",
+     "p": 0.0008
+    },
+    {
+     "main": "Qanats",
+     "p": 0.0007
+    },
+    {
+     "main": "Terraces in rice paddies",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Only rain",
+    "Uses saltwater",
+    "Removes water from crops"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-fertilizers",
+   "prompt": "Name a fact about fertilizers.",
+   "topic": "Agriculture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Add nutrients to soil",
+     "p": 0.16
+    },
+    {
+     "main": "Nitrogen",
+     "p": 0.14
+    },
+    {
+     "main": "Phosphorus",
+     "p": 0.12
+    },
+    {
+     "main": "Potassium",
+     "p": 0.1
+    },
+    {
+     "main": "Runoff causes algae blooms",
+     "p": 0.088
+    },
+    {
+     "main": "Manure",
+     "p": 0.076
+    },
+    {
+     "main": "Synthetic fertilizer",
+     "p": 0.039
+    },
+    {
+     "main": "Organic fertilizer",
+     "p": 0.034
+    },
+    {
+     "main": "Haber-Bosch process",
+     "p": 0.031
+    },
+    {
+     "main": "NPK",
+     "p": 0.027
+    },
+    {
+     "main": "Compost",
+     "p": 0.024
+    },
+    {
+     "main": "Nitrous oxide emissions",
+     "p": 0.0019
+    },
+    {
+     "main": "Phosphate mining",
+     "p": 0.0017
+    },
+    {
+     "main": "Green manure",
+     "p": 0.0015
+    },
+    {
+     "main": "Slow-release fertilizer",
+     "p": 0.0013
+    },
+    {
+     "main": "Dead zones",
+     "p": 0.0011
+    },
+    {
+     "main": "Ammonium nitrate",
+     "p": 0.00096
+    },
+    {
+     "main": "Bone meal",
+     "p": 0.00084
+    },
+    {
+     "main": "Guano",
+     "p": 0.00073
+    },
+    {
+     "main": "Precision agriculture",
+     "p": 0.00063
+    },
+    {
+     "main": "Fertigation",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Kills pests",
+    "Adds sand",
+    "Made of plastic"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-national-parks-or-protected-lands",
+   "prompt": "Name a fact about national parks or protected lands.",
+   "topic": "Land and Soil",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Yellowstone was first",
+     "p": 0.18
+    },
+    {
+     "main": "Protect nature",
+     "p": 0.15
+    },
+    {
+     "main": "National Park Service",
+     "p": 0.13
+    },
+    {
+     "main": "Wilderness areas",
+     "p": 0.11
+    },
+    {
+     "main": "National forests",
+     "p": 0.097
+    },
+    {
+     "main": "Yosemite",
+     "p": 0.042
+    },
+    {
+     "main": "Grand Canyon",
+     "p": 0.038
+    },
+    {
+     "main": "Wildlife refuges",
+     "p": 0.034
+    },
+    {
+     "main": "National monuments",
+     "p": 0.03
+    },
+    {
+     "main": "Marine protected areas",
+     "p": 0.027
+    },
+    {
+     "main": "Antiquities Act",
+     "p": 0.0021
+    },
+    {
+     "main": "Wilderness Act of 1964",
+     "p": 0.0018
+    },
+    {
+     "main": "Multiple use",
+     "p": 0.0016
+    },
+    {
+     "main": "Bureau of Land Management lands",
+     "p": 0.0014
+    },
+    {
+     "main": "Biosphere reserves",
+     "p": 0.0012
+    },
+    {
+     "main": "Everglades",
+     "p": 0.0011
+    },
+    {
+     "main": "Great Smoky Mountains most visited",
+     "p": 0.00092
+    },
+    {
+     "main": "Ecotourism",
+     "p": 0.0008
+    },
+    {
+     "main": "Overcrowding",
+     "p": 0.0007
+    },
+    {
+     "main": "30 by 30 goal",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Open for logging always",
+    "Privately owned only",
+    "Created in 2020"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-zoos-aquariums-or-seed-banks",
+   "prompt": "Name a fact about zoos, aquariums, or seed banks in conservation.",
+   "topic": "Biodiversity",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Captive breeding",
+     "p": 0.18
+    },
+    {
+     "main": "Release back to the wild",
+     "p": 0.15
+    },
+    {
+     "main": "Education",
+     "p": 0.13
+    },
+    {
+     "main": "Svalbard Global Seed Vault",
+     "p": 0.11
+    },
+    {
+     "main": "Species Survival Plan",
+     "p": 0.096
+    },
+    {
+     "main": "Genetic diversity",
+     "p": 0.042
+    },
+    {
+     "main": "Frozen zoo",
+     "p": 0.038
+    },
+    {
+     "main": "California condor breeding",
+     "p": 0.034
+    },
+    {
+     "main": "Black-footed ferret breeding",
+     "p": 0.03
+    },
+    {
+     "main": "Research",
+     "p": 0.027
+    },
+    {
+     "main": "Millennium Seed Bank",
+     "p": 0.0021
+    },
+    {
+     "main": "Monterey Bay Aquarium",
+     "p": 0.0018
+    },
+    {
+     "main": "San Diego Zoo",
+     "p": 0.0016
+    },
+    {
+     "main": "Accredited by AZA",
+     "p": 0.0014
+    },
+    {
+     "main": "Ex situ conservation",
+     "p": 0.0012
+    },
+    {
+     "main": "In situ conservation",
+     "p": 0.0011
+    },
+    {
+     "main": "Studbooks",
+     "p": 0.00092
+    },
+    {
+     "main": "Cryopreservation",
+     "p": 0.0008
+    },
+    {
+     "main": "Rewilding",
+     "p": 0.00069
+    },
+    {
+     "main": "Coral nurseries",
+     "p": 0.0006
+    },
+    {
+     "main": "Head-starting turtles",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Only for entertainment",
+    "Release all animals",
+    "No breeding allowed"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-recycling",
+   "prompt": "Name a fact about recycling.",
+   "topic": "Waste",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Reduce reuse recycle",
+     "p": 0.16
+    },
+    {
+     "main": "Saves resources",
+     "p": 0.14
+    },
+    {
+     "main": "Aluminum cans",
+     "p": 0.12
+    },
+    {
+     "main": "Paper",
+     "p": 0.1
+    },
+    {
+     "main": "Glass",
+     "p": 0.088
+    },
+    {
+     "main": "Plastics numbered 1 to 7",
+     "p": 0.076
+    },
+    {
+     "main": "Recycling bins",
+     "p": 0.039
+    },
+    {
+     "main": "Contamination",
+     "p": 0.034
+    },
+    {
+     "main": "Single-stream recycling",
+     "p": 0.031
+    },
+    {
+     "main": "Downcycling",
+     "p": 0.027
+    },
+    {
+     "main": "Upcycling",
+     "p": 0.024
+    },
+    {
+     "main": "Wish-cycling",
+     "p": 0.0019
+    },
+    {
+     "main": "China's National Sword policy",
+     "p": 0.0017
+    },
+    {
+     "main": "Bottle deposit laws",
+     "p": 0.0015
+    },
+    {
+     "main": "Closed-loop recycling",
+     "p": 0.0013
+    },
+    {
+     "main": "Material recovery facility",
+     "p": 0.0011
+    },
+    {
+     "main": "E-waste recycling",
+     "p": 0.00096
+    },
+    {
+     "main": "Aluminum recycled infinitely",
+     "p": 0.00084
+    },
+    {
+     "main": "Plastic recycling rate under 10 percent",
+     "p": 0.00073
+    },
+    {
+     "main": "Mobius loop",
+     "p": 0.00063
+    }
+   ],
+   "decoys": [
+    "Burn everything",
+    "Throw in the ocean",
+    "Recycling uses more trees"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-incineration-or-waste-to-energy",
+   "prompt": "Name a fact about incineration or waste-to-energy.",
+   "topic": "Waste",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Burns trash",
+     "p": 0.18
+    },
+    {
+     "main": "Reduces volume",
+     "p": 0.15
+    },
+    {
+     "main": "Makes electricity",
+     "p": 0.13
+    },
+    {
+     "main": "Air pollution",
+     "p": 0.11
+    },
+    {
+     "main": "Ash left over",
+     "p": 0.097
+    },
+    {
+     "main": "Dioxins",
+     "p": 0.042
+    },
+    {
+     "main": "Mass burn",
+     "p": 0.038
+    },
+    {
+     "main": "Fly ash",
+     "p": 0.034
+    },
+    {
+     "main": "Bottom ash",
+     "p": 0.03
+    },
+    {
+     "main": "Scrubbers",
+     "p": 0.027
+    },
+    {
+     "main": "Refuse-derived fuel",
+     "p": 0.0021
+    },
+    {
+     "main": "Pyrolysis",
+     "p": 0.0018
+    },
+    {
+     "main": "Gasification",
+     "p": 0.0016
+    },
+    {
+     "main": "Plasma arc",
+     "p": 0.0014
+    },
+    {
+     "main": "Sweden imports trash to burn",
+     "p": 0.0012
+    },
+    {
+     "main": "Copenhill ski slope",
+     "p": 0.0011
+    },
+    {
+     "main": "Heavy metals in ash",
+     "p": 0.00092
+    },
+    {
+     "main": "Tipping fees",
+     "p": 0.0008
+    },
+    {
+     "main": "Energy recovery",
+     "p": 0.0007
+    },
+    {
+     "main": "Landfill diversion",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Creates no pollution",
+    "Makes trash bigger",
+    "Uses only wind"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-cap-and-trade-or-carbon",
+   "prompt": "Name a fact about cap and trade or carbon pricing.",
+   "topic": "Policy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Carbon tax",
+     "p": 0.18
+    },
+    {
+     "main": "Emissions permits",
+     "p": 0.15
+    },
+    {
+     "main": "Companies can trade credits",
+     "p": 0.13
+    },
+    {
+     "main": "Cap on total pollution",
+     "p": 0.11
+    },
+    {
+     "main": "Market-based policy",
+     "p": 0.097
+    },
+    {
+     "main": "European Union Emissions Trading System",
+     "p": 0.042
+    },
+    {
+     "main": "Acid Rain Program",
+     "p": 0.038
+    },
+    {
+     "main": "California cap and trade",
+     "p": 0.034
+    },
+    {
+     "main": "Carbon offsets",
+     "p": 0.03
+    },
+    {
+     "main": "Polluter pays",
+     "p": 0.027
+    },
+    {
+     "main": "Regional Greenhouse Gas Initiative",
+     "p": 0.0021
+    },
+    {
+     "main": "Carbon border adjustment",
+     "p": 0.0018
+    },
+    {
+     "main": "Revenue-neutral carbon tax",
+     "p": 0.0016
+    },
+    {
+     "main": "Social cost of carbon",
+     "p": 0.0014
+    },
+    {
+     "main": "British Columbia carbon tax",
+     "p": 0.0012
+    },
+    {
+     "main": "Leakage",
+     "p": 0.0011
+    },
+    {
+     "main": "Allowance auction",
+     "p": 0.00092
+    },
+    {
+     "main": "Price floor",
+     "p": 0.0008
+    },
+    {
+     "main": "Command and control contrast",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Bans all pollution",
+    "Gives free gas",
+    "Raises speed limits"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-carbon-sinks",
+   "prompt": "Name a fact about carbon sinks.",
+   "topic": "Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Absorb carbon dioxide",
+     "p": 0.18
+    },
+    {
+     "main": "Forests",
+     "p": 0.15
+    },
+    {
+     "main": "Oceans",
+     "p": 0.13
+    },
+    {
+     "main": "Soil",
+     "p": 0.11
+    },
+    {
+     "main": "Wetlands",
+     "p": 0.097
+    },
+    {
+     "main": "Peatlands",
+     "p": 0.042
+    },
+    {
+     "main": "Phytoplankton",
+     "p": 0.038
+    },
+    {
+     "main": "Mangroves",
+     "p": 0.034
+    },
+    {
+     "main": "Seagrass",
+     "p": 0.03
+    },
+    {
+     "main": "Permafrost stores carbon",
+     "p": 0.027
+    },
+    {
+     "main": "Blue carbon",
+     "p": 0.0021
+    },
+    {
+     "main": "Biological pump",
+     "p": 0.0018
+    },
+    {
+     "main": "Carbonate rocks",
+     "p": 0.0016
+    },
+    {
+     "main": "Carbon sequestration",
+     "p": 0.0014
+    },
+    {
+     "main": "Amazon becoming a source",
+     "p": 0.0012
+    },
+    {
+     "main": "Ocean acidification side effect",
+     "p": 0.0011
+    },
+    {
+     "main": "Kelp forests",
+     "p": 0.00092
+    },
+    {
+     "main": "Old-growth forests",
+     "p": 0.0008
+    },
+    {
+     "main": "Reforestation",
+     "p": 0.0007
+    },
+    {
+     "main": "Biochar",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Cars",
+    "Power plants",
+    "Volcanoes"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-dams-and-rivers",
+   "prompt": "Name a fact about dams and rivers.",
+   "topic": "Water",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Create reservoirs",
+     "p": 0.18
+    },
+    {
+     "main": "Generate electricity",
+     "p": 0.15
+    },
+    {
+     "main": "Block fish migration",
+     "p": 0.13
+    },
+    {
+     "main": "Control floods",
+     "p": 0.11
+    },
+    {
+     "main": "Store water",
+     "p": 0.097
+    },
+    {
+     "main": "Sediment buildup",
+     "p": 0.042
+    },
+    {
+     "main": "Fish ladders",
+     "p": 0.038
+    },
+    {
+     "main": "Displace people",
+     "p": 0.034
+    },
+    {
+     "main": "Change downstream habitat",
+     "p": 0.03
+    },
+    {
+     "main": "Hoover Dam",
+     "p": 0.027
+    },
+    {
+     "main": "Three Gorges Dam",
+     "p": 0.0021
+    },
+    {
+     "main": "Glen Canyon Dam",
+     "p": 0.0018
+    },
+    {
+     "main": "Aswan High Dam",
+     "p": 0.0016
+    },
+    {
+     "main": "Elwha River dam removal",
+     "p": 0.0014
+    },
+    {
+     "main": "Klamath dam removal",
+     "p": 0.0012
+    },
+    {
+     "main": "Dam failure",
+     "p": 0.0011
+    },
+    {
+     "main": "Methane from reservoirs",
+     "p": 0.00092
+    },
+    {
+     "main": "Colorado River delta dried up",
+     "p": 0.0008
+    },
+    {
+     "main": "Salmon decline",
+     "p": 0.0007
+    },
+    {
+     "main": "Silt loss downstream",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Make rivers longer",
+    "Help salmon migrate",
+    "Never fail"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-kelp-forests-or-seagrass-beds",
+   "prompt": "Name a fact about kelp forests or seagrass beds.",
+   "topic": "Ecosystems",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Underwater forests",
+     "p": 0.18
+    },
+    {
+     "main": "Sea otters protect kelp",
+     "p": 0.15
+    },
+    {
+     "main": "Sea urchins eat kelp",
+     "p": 0.13
+    },
+    {
+     "main": "Habitat for fish",
+     "p": 0.11
+    },
+    {
+     "main": "Store carbon",
+     "p": 0.096
+    },
+    {
+     "main": "Giant kelp",
+     "p": 0.042
+    },
+    {
+     "main": "Urchin barrens",
+     "p": 0.038
+    },
+    {
+     "main": "Seagrass meadows",
+     "p": 0.034
+    },
+    {
+     "main": "Nursery habitat",
+     "p": 0.03
+    },
+    {
+     "main": "Coastal protection",
+     "p": 0.027
+    },
+    {
+     "main": "Blue carbon",
+     "p": 0.0021
+    },
+    {
+     "main": "Manatees eat seagrass",
+     "p": 0.0018
+    },
+    {
+     "main": "Dugongs",
+     "p": 0.0016
+    },
+    {
+     "main": "Holdfast",
+     "p": 0.0014
+    },
+    {
+     "main": "Marine heat waves kill kelp",
+     "p": 0.0012
+    },
+    {
+     "main": "Sunflower sea star die-off",
+     "p": 0.0011
+    },
+    {
+     "main": "Eelgrass",
+     "p": 0.00092
+    },
+    {
+     "main": "Posidonia",
+     "p": 0.0008
+    },
+    {
+     "main": "Kelp restoration",
+     "p": 0.00069
+    },
+    {
+     "main": "Trophic cascade",
+     "p": 0.0006
+    },
+    {
+     "main": "Kelp farming",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Found in deserts",
+    "Made of coral",
+    "Grow in caves"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-asthma-or-respiratory-health-and",
+   "prompt": "Name a fact about asthma or respiratory health and the environment.",
+   "topic": "Health",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Air pollution triggers asthma",
+     "p": 0.18
+    },
+    {
+     "main": "Smog",
+     "p": 0.15
+    },
+    {
+     "main": "Wildfire smoke",
+     "p": 0.13
+    },
+    {
+     "main": "Secondhand smoke",
+     "p": 0.11
+    },
+    {
+     "main": "Pollen",
+     "p": 0.097
+    },
+    {
+     "main": "Ozone irritates lungs",
+     "p": 0.042
+    },
+    {
+     "main": "Particulate matter",
+     "p": 0.038
+    },
+    {
+     "main": "Mold",
+     "p": 0.034
+    },
+    {
+     "main": "Dust mites",
+     "p": 0.03
+    },
+    {
+     "main": "Air quality alerts",
+     "p": 0.027
+    },
+    {
+     "main": "Childhood asthma near highways",
+     "p": 0.0021
+    },
+    {
+     "main": "Gas stoves linked to asthma",
+     "p": 0.0018
+    },
+    {
+     "main": "Diesel exhaust",
+     "p": 0.0016
+    },
+    {
+     "main": "Climate change lengthens pollen season",
+     "p": 0.0014
+    },
+    {
+     "main": "Indoor air pollution in developing countries",
+     "p": 0.0012
+    },
+    {
+     "main": "COPD",
+     "p": 0.0011
+    },
+    {
+     "main": "Black lung",
+     "p": 0.00092
+    },
+    {
+     "main": "Silicosis",
+     "p": 0.0008
+    },
+    {
+     "main": "Asbestosis",
+     "p": 0.0007
+    },
+    {
+     "main": "Inhalers",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Caused by drinking water only",
+    "Helped by smoking",
+    "Cured by smog"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-fire-ecology",
+   "prompt": "Name a fact about fire ecology.",
+   "topic": "Land and Soil",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Some forests need fire",
+     "p": 0.18
+    },
+    {
+     "main": "Controlled burns",
+     "p": 0.15
+    },
+    {
+     "main": "Wildfires",
+     "p": 0.13
+    },
+    {
+     "main": "Fire suppression builds fuel",
+     "p": 0.11
+    },
+    {
+     "main": "Smokey Bear",
+     "p": 0.096
+    },
+    {
+     "main": "Serotinous cones",
+     "p": 0.042
+    },
+    {
+     "main": "Lodgepole pine",
+     "p": 0.038
+    },
+    {
+     "main": "Prescribed fire",
+     "p": 0.034
+    },
+    {
+     "main": "Fire-adapted ecosystems",
+     "p": 0.03
+    },
+    {
+     "main": "Chaparral",
+     "p": 0.027
+    },
+    {
+     "main": "Yellowstone fires of 1988",
+     "p": 0.0021
+    },
+    {
+     "main": "Indigenous cultural burning",
+     "p": 0.0018
+    },
+    {
+     "main": "Ladder fuels",
+     "p": 0.0016
+    },
+    {
+     "main": "Crown fire",
+     "p": 0.0014
+    },
+    {
+     "main": "Ground fire",
+     "p": 0.0012
+    },
+    {
+     "main": "Fire return interval",
+     "p": 0.0011
+    },
+    {
+     "main": "Giant sequoias need fire",
+     "p": 0.00092
+    },
+    {
+     "main": "Fireweed",
+     "p": 0.0008
+    },
+    {
+     "main": "Wildland-urban interface",
+     "p": 0.00069
+    },
+    {
+     "main": "Megafires",
+     "p": 0.0006
+    },
+    {
+     "main": "Firebreaks",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "All fire is bad",
+    "Fire never occurs naturally",
+    "Forests grow better with no fire ever"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-pfas-or-forever-chemicals",
+   "prompt": "Name a fact about PFAS or \"forever chemicals.\"",
+   "topic": "Pollution",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Don't break down",
+     "p": 0.18
+    },
+    {
+     "main": "Nonstick pans",
+     "p": 0.15
+    },
+    {
+     "main": "Firefighting foam",
+     "p": 0.13
+    },
+    {
+     "main": "Waterproof clothing",
+     "p": 0.11
+    },
+    {
+     "main": "Found in drinking water",
+     "p": 0.097
+    },
+    {
+     "main": "Teflon",
+     "p": 0.042
+    },
+    {
+     "main": "PFOA",
+     "p": 0.038
+    },
+    {
+     "main": "PFOS",
+     "p": 0.034
+    },
+    {
+     "main": "Linked to cancer",
+     "p": 0.03
+    },
+    {
+     "main": "In most people's blood",
+     "p": 0.027
+    },
+    {
+     "main": "Stain-resistant carpet",
+     "p": 0.0021
+    },
+    {
+     "main": "Fast-food wrappers",
+     "p": 0.0018
+    },
+    {
+     "main": "Carbon-fluorine bond",
+     "p": 0.0016
+    },
+    {
+     "main": "EPA drinking water limits 2024",
+     "p": 0.0014
+    },
+    {
+     "main": "Parkersburg West Virginia case",
+     "p": 0.0012
+    },
+    {
+     "main": "Dark Waters film",
+     "p": 0.0011
+    },
+    {
+     "main": "3M settlement",
+     "p": 0.00092
+    },
+    {
+     "main": "Activated carbon filters",
+     "p": 0.0008
+    },
+    {
+     "main": "Reverse osmosis removal",
+     "p": 0.0007
+    },
+    {
+     "main": "Bioaccumulation",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Break down in days",
+    "Natural sugars",
+    "Found only in space"
+   ]
+  },
+  {
+   "id": "environmental-science:city-or-place-threatened-by-rising-seas",
+   "prompt": "Name a city or place threatened by rising seas.",
+   "topic": "Climate",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Miami",
+     "p": 0.16
+    },
+    {
+     "main": "Venice",
+     "p": 0.13
+    },
+    {
+     "main": "New Orleans",
+     "p": 0.12
+    },
+    {
+     "main": "Maldives",
+     "p": 0.1
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.086
+    },
+    {
+     "main": "Jakarta",
+     "p": 0.074
+    },
+    {
+     "main": "Tuvalu",
+     "p": 0.038
+    },
+    {
+     "main": "Kiribati",
+     "p": 0.033
+    },
+    {
+     "main": "Marshall Islands",
+     "p": 0.03
+    },
+    {
+     "main": "Netherlands",
+     "p": 0.027
+    },
+    {
+     "main": "Shanghai",
+     "p": 0.024
+    },
+    {
+     "main": "Norfolk Virginia",
+     "p": 0.021
+    },
+    {
+     "main": "Lagos",
+     "p": 0.0019
+    },
+    {
+     "main": "Alexandria",
+     "p": 0.0016
+    },
+    {
+     "main": "Mumbai",
+     "p": 0.0014
+    },
+    {
+     "main": "Ho Chi Minh City",
+     "p": 0.0012
+    },
+    {
+     "main": "Charleston",
+     "p": 0.0011
+    },
+    {
+     "main": "Isle de Jean Charles",
+     "p": 0.00094
+    },
+    {
+     "main": "Fiji villages",
+     "p": 0.00082
+    },
+    {
+     "main": "Kolkata",
+     "p": 0.00071
+    },
+    {
+     "main": "Bangkok",
+     "p": 0.00062
+    },
+    {
+     "main": "Houston",
+     "p": 0.00054
+    },
+    {
+     "main": "Tangier Island",
+     "p": 0.00047
+    },
+    {
+     "main": "Shishmaref Alaska",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Denver",
+    "Mount Everest",
+    "Kansas City"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-energy-use-in-the-united",
+   "prompt": "Name a fact about energy use in the United States.",
+   "topic": "Energy Resources",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Oil is the largest source",
+     "p": 0.18
+    },
+    {
+     "main": "Transportation uses lots of energy",
+     "p": 0.15
+    },
+    {
+     "main": "Natural gas for heating",
+     "p": 0.13
+    },
+    {
+     "main": "Coal use is declining",
+     "p": 0.11
+    },
+    {
+     "main": "Renewables are growing",
+     "p": 0.097
+    },
+    {
+     "main": "Electricity generation",
+     "p": 0.042
+    },
+    {
+     "main": "Industrial sector",
+     "p": 0.038
+    },
+    {
+     "main": "Residential sector",
+     "p": 0.034
+    },
+    {
+     "main": "Commercial sector",
+     "p": 0.03
+    },
+    {
+     "main": "Per capita use is high",
+     "p": 0.027
+    },
+    {
+     "main": "Energy Information Administration",
+     "p": 0.0021
+    },
+    {
+     "main": "Sankey diagram of energy flow",
+     "p": 0.0018
+    },
+    {
+     "main": "Rejected energy as waste heat",
+     "p": 0.0016
+    },
+    {
+     "main": "Texas leads wind",
+     "p": 0.0014
+    },
+    {
+     "main": "California leads solar",
+     "p": 0.0012
+    },
+    {
+     "main": "Nuclear about 20 percent of electricity",
+     "p": 0.0011
+    },
+    {
+     "main": "Natural gas overtook coal in 2016",
+     "p": 0.00092
+    },
+    {
+     "main": "Quads of energy",
+     "p": 0.0008
+    },
+    {
+     "main": "Energy intensity",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "All energy from solar",
+    "Uses less than any country",
+    "No oil used"
+   ]
+  },
+  {
+   "id": "environmental-science:fact-about-e-waste",
+   "prompt": "Name a fact about e-waste.",
+   "topic": "Waste",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Old electronics",
+     "p": 0.18
+    },
+    {
+     "main": "Contains lead",
+     "p": 0.15
+    },
+    {
+     "main": "Contains mercury",
+     "p": 0.13
+    },
+    {
+     "main": "Shipped overseas",
+     "p": 0.11
+    },
+    {
+     "main": "Should be recycled specially",
+     "p": 0.097
+    },
+    {
+     "main": "Phones and computers",
+     "p": 0.042
+    },
+    {
+     "main": "Batteries",
+     "p": 0.038
+    },
+    {
+     "main": "Precious metals inside",
+     "p": 0.034
+    },
+    {
+     "main": "Agbogbloshie",
+     "p": 0.03
+    },
+    {
+     "main": "Guiyu China",
+     "p": 0.027
+    },
+    {
+     "main": "Basel Convention",
+     "p": 0.0021
+    },
+    {
+     "main": "Cadmium",
+     "p": 0.0018
+    },
+    {
+     "main": "Brominated flame retardants",
+     "p": 0.0016
+    },
+    {
+     "main": "Urban mining",
+     "p": 0.0014
+    },
+    {
+     "main": "Right to repair",
+     "p": 0.0012
+    },
+    {
+     "main": "Planned obsolescence",
+     "p": 0.0011
+    },
+    {
+     "main": "Gold recovery",
+     "p": 0.00092
+    },
+    {
+     "main": "Lithium battery fires",
+     "p": 0.0008
+    },
+    {
+     "main": "Take-back programs",
+     "p": 0.0007
+    },
+    {
+     "main": "E-Stewards certification",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Banana peels",
+    "Glass bottles only",
+    "Breaks down quickly"
    ]
   }
  ],
