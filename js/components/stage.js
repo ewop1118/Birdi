@@ -880,6 +880,8 @@ window.B = window.B || {};
     }
     if (!r.bad) {
       pop(r.gain, 296, 60, tierColor(tier));
+      // announcer callouts for the big shots (the game-winner gets GAME! instead)
+      if (!s.done && (k === "dunk" || k === "three")) banner(k === "dunk" ? "SLAM DUNK!" : "FROM DOWNTOWN!", BIG ? "#ffe14d" : "#ff86d4", 1100);
       cheer(BIG ? 1800 : tier === "niche" ? 1200 : 900, BIG ? "roar" : "cheer");
       if (BIG) fireworks(2);
       from = [ball ? ball.x : 303, ball ? ball.y : 104];
