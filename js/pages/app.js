@@ -179,6 +179,8 @@
       $("#homeCareer").innerHTML = `<b>${esc(careerLine(L))}</b><span class="xpbar"><i style="width:${L.pct}%"></i></span><small>${L.into}/${L.need} XP${nt ? ` · ${esc(nt.title)} at LV ${nt.lv}` : ""}</small>`;
     }
     missionsPanel();
+    // veterans (5+ games) know the rules: drop the 3-step explainer, keep the Full rules button
+    $("#howHead").hidden = $("#how3").hidden = stats.games >= 5;
     // Stats board for returning players
     const bs = bests(), played = stats.games > 0;
     $("#homeStats").hidden = !played;
