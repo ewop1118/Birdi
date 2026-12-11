@@ -382,3 +382,15 @@ The name is now written "birdi" everywhere players see it: the header logo, the 
 
 ## No Plus for now: everything free (v1.3.2)
 To get as many people playing as possible, nothing is locked. Neon Night and the any-color jersey picker are open to everyone. The "birdi Plus · coming soon" card is hidden from Settings, and no "Plus" tags or locked buttons appear anywhere. The Plus code is kept, switched off by one line (`FREE_FOR_ALL = true` in js/data/db.js), so it can come back later if you want it.
+
+## v1.3.3: Streaks, hints and personal bests
+- **Answer streaks:** a "N in a row" chip shows in the prompt header from 2 correct answers in a row; it glows from 4. At 3 or more there is a pop-up ("3 IN A ROW!", and "ON FIRE!" from 5). The results screen adds "best run N in a row".
+- **Practice hints:** after a miss in Practice, the message shows two answers you could have played (one medium, one niche). Daily doesn't show them, so the daily puzzle isn't spoiled.
+- **Personal best ribbon:** beating an existing best shows "New personal best!" with the old score.
+- **Easier after misses:** after 2 misses in a row in Practice, the next prompt comes from the easier half of the set (prompts with more accepted answers).
+- **Phones:** after the first play, the prompt card hides the rules line to save space. The prompt number hides while the streak chip shows, so the header stays on one line.
+- Checked:
+  - `npm test` all passed (new test for the easier prompts);
+  - `npm run validate`: no errors;
+  - lint clean;
+  - in a phone browser (390×844): the hint shows in Practice and not in Daily, all 6 sports reach results, and there are no console errors.

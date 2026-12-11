@@ -57,5 +57,16 @@ const { t, done } = suite();
     // after the whole set, a new cycle starts
     assert.ok(B.data.practiceNext("biology", []));
   });
+  await t("after misses, practice draws from the easier half (prompts with more accepted answers)", async () => {
+    const B = browser(["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/data/db.js", "js/core/config.js", "js/core/match.js", "js/core/odds.js", "js/core/seed.js", "js/data/questions.js"]);
+    await B.data.loadConfig();
+    await B.data.loadSet("biology");
+    const sizes = B.data.prompts("biology").map((p) => p.answers.length).sort((x, y) => x - y);
+    const mid = sizes[Math.floor(sizes.length / 2)];
+    for (let i = 0; i < 20; i++) {
+      const id = B.data.practiceNext("biology", [], true);
+      assert.ok(B.data.get(id).answers.length >= mid, `${id} is not in the easier half`);
+    }
+  });
   done();
 })();

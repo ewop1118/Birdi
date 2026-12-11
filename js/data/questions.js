@@ -112,7 +112,9 @@ window.B = window.B || {};
   }
   // Practice: random, never repeats a prompt in this game, and never repeats a prompt in this
   // set until the player has seen every prompt in it (progress is stored in the browser).
-  function practiceNext(set, usedInGame) {
+  // easy: after misses in a row, draw from the prompts with the most accepted answers (the easier half),
+  // so a struggling player gets back on the board. Daily decks are never changed.
+  function practiceNext(set, usedInGame, easy = false) {
     const all = promptsOf(set);
     let seen = B.db.practice.seen(set);
     let pool = all.filter((p) => !usedInGame.includes(p.id) && !seen.includes(p.id));
@@ -122,6 +124,12 @@ window.B = window.B || {};
       pool = all.filter((p) => !usedInGame.includes(p.id));
     }
     if (!pool.length) pool = all;
+    if (easy && pool.length > 3) {
+      const sizes = all.map((p) => p.answers.length).sort((x, y) => x - y);
+      const mid = sizes[Math.floor(sizes.length / 2)];
+      const easier = pool.filter((p) => p.answers.length >= mid);
+      if (easier.length) pool = easier;
+    }
     const id = pool[Math.floor(Math.random() * pool.length)].id;
     seen.push(id);
     B.db.practice.saveSeen(set, seen);
@@ -134,7 +142,7 @@ window.B = window.B || {};
 
   /* ---------- Loading ---------- */
   async function getJSON(url) {
-    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=20261218");
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=20261219");
     if (!r.ok) throw new Error("HTTP " + r.status + " " + url);
     return r.json();
   }

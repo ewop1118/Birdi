@@ -341,7 +341,9 @@ window.B = window.B || {};
         while (this.cursor < this.deck.length && this.used.includes(this.deck[this.cursor])) this.cursor++;
         id = this.deck[this.cursor++ % this.deck.length];
       } else {
-        id = B.data.practiceNext(this.set, this.used);
+        const pl = this.plays || [], n = pl.length;
+        const struggling = n >= 2 && pl[n - 1].tier === "inc" && pl[n - 2].tier === "inc";
+        id = B.data.practiceNext(this.set, this.used, struggling);
       }
       this.pid = id;
       this.used.push(id);

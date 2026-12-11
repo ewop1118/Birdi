@@ -378,3 +378,15 @@ body.crt::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-e
 .sharecard { margin: 12px 0 0; padding: 12px; background: var(--board); border: 3px solid var(--edge); box-shadow: 0 4px 0 var(--edge); }
 .sc-h { margin: 0 0 6px; font: 9px "Press Start 2P", monospace; color: var(--muted); text-transform: uppercase; }
 .sharecard pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 700 15px/1.45 "Nunito", sans-serif; color: var(--ink); }
+
+/* Answer streak, misses you can learn from, personal best */
+.pstreak { padding: 3px 6px; background: #1d3a26; border: 2px solid var(--edge); font: 8px/1.4 "Press Start 2P", monospace; color: var(--medium); text-transform: uppercase; }
+.pstreak.hot { color: #111; background: var(--legend, #ffe14d); animation: hotpulse 1s steps(2) infinite; }
+@keyframes hotpulse { 50% { filter: brightness(1.25); } }
+.fxb.streak { align-self: end; margin-bottom: 10%; color: #ffe14d; font-size: clamp(11px, 2.4vw, 16px); animation-duration: 1.3s; }
+.msg .could { display: block; margin-top: 4px; color: var(--ink); }
+.pbest { display: inline-block; margin: 8px auto 0; padding: 8px 12px; background: #ffe14d; color: #111; border: 3px solid var(--edge); box-shadow: 4px 4px 0 var(--edge); font: 11px/1.5 "Press Start 2P", monospace; text-transform: uppercase; animation: hotpulse 1.2s steps(2) 3; }
+.pbest small { display: block; font: 600 12px/1.4 Nunito, system-ui, sans-serif; text-transform: none; }
+@media (max-width: 700px) { .prompt.compact #pRule, #promptCard.compact #pRule { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pstreak.hot, .pbest { animation: none; } }
+@media (max-width: 480px) { .pmeta:has(.pstreak:not([hidden])) .pnum { display: none; } }

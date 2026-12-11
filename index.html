@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/base.css?v=20261218">
-<link rel="stylesheet" href="styles/themes.css?v=20261218">
-<link rel="stylesheet" href="styles/landing.css?v=20261218">
-<link rel="stylesheet" href="styles/pages.css?v=20261218">
+<link rel="stylesheet" href="styles/base.css?v=20261219">
+<link rel="stylesheet" href="styles/themes.css?v=20261219">
+<link rel="stylesheet" href="styles/landing.css?v=20261219">
+<link rel="stylesheet" href="styles/pages.css?v=20261219">
 </head>
 <body data-skin="retro" class="crt">
 <a class="skip" href="#main">Skip to content</a>
@@ -226,7 +226,7 @@
     <div class="gwrap">
       <div class="gmain">
         <div class="prompt px" id="promptCard">
-          <div class="pmeta"><span class="chip" id="pSubject">Subject</span><span class="pnum" id="pNum">Play 1</span><button type="button" class="link" id="quitBtn">Quit</button></div>
+          <div class="pmeta"><span class="chip" id="pSubject">Subject</span><span class="pnum" id="pNum">Play 1</span><span class="pstreak" id="pStreak" hidden></span><button type="button" class="link" id="quitBtn">Quit</button></div>
           <h2 id="pText" class="ptext">Loading&hellip;</h2>
           <p class="tiers" id="pRule"></p>
         </div>
@@ -264,6 +264,7 @@
         <p class="lead" id="rSub"></p>
         <div class="bigscore"><b id="rScore">0</b><span id="rUnit">PTS</span></div>
         <p class="rtime" id="rTime"></p>
+        <p class="pbest" id="rBest" hidden></p>
         <div class="stats" id="rStats"></div>
       </div>
       <div class="px card fcard" id="fCard">
@@ -471,24 +472,24 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="js/utils/dom.js?v=20261218"></script>
-<script src="js/utils/store.js?v=20261218"></script>
-<script src="js/utils/time.js?v=20261218"></script>
-<script src="js/data/db.js?v=20261218"></script>
-<script src="js/data/leaderboard.js?v=20261218"></script>
-<script src="js/components/audio.js?v=20261218"></script>
-<script src="js/data/themes.js?v=20261218"></script>
-<script src="js/core/config.js?v=20261218"></script>
-<script src="js/core/match.js?v=20261218"></script>
-<script src="js/core/odds.js?v=20261218"></script>
-<script src="js/core/seed.js?v=20261218"></script>
-<script src="js/data/questions.js?v=20261218"></script>
-<script src="js/core/game.js?v=20261218"></script>
-<script src="js/core/field.js?v=20261218"></script>
-<script src="js/core/badges.js?v=20261218"></script>
-<script src="js/data/skins.js?v=20261218"></script>
-<script src="js/components/stage.js?v=20261218"></script>
-<script src="js/components/hero.js?v=20261218"></script>
-<script src="js/pages/app.js?v=20261218"></script>
+<script src="js/utils/dom.js?v=20261219"></script>
+<script src="js/utils/store.js?v=20261219"></script>
+<script src="js/utils/time.js?v=20261219"></script>
+<script src="js/data/db.js?v=20261219"></script>
+<script src="js/data/leaderboard.js?v=20261219"></script>
+<script src="js/components/audio.js?v=20261219"></script>
+<script src="js/data/themes.js?v=20261219"></script>
+<script src="js/core/config.js?v=20261219"></script>
+<script src="js/core/match.js?v=20261219"></script>
+<script src="js/core/odds.js?v=20261219"></script>
+<script src="js/core/seed.js?v=20261219"></script>
+<script src="js/data/questions.js?v=20261219"></script>
+<script src="js/core/game.js?v=20261219"></script>
+<script src="js/core/field.js?v=20261219"></script>
+<script src="js/core/badges.js?v=20261219"></script>
+<script src="js/data/skins.js?v=20261219"></script>
+<script src="js/components/stage.js?v=20261219"></script>
+<script src="js/components/hero.js?v=20261219"></script>
+<script src="js/pages/app.js?v=20261219"></script>
 </body>
 </html>

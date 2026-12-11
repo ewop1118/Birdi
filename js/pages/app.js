@@ -125,7 +125,12 @@
   function saveBest(g) {
     const all = bests(), r = g.result, cur = all[g.sport];
     if (!cur || r.rank > cur.rank) { all[g.sport] = { score: r.score, unit: r.unit, rank: r.rank }; db.stats.saveBests(all); }
+    // only an improvement over an earlier best counts as "new" (the very first game just sets it)
+    return cur && r.rank > cur.rank ? cur : null;
   }
+  // Answer streak: valid answers in a row at the end of the play list, and the longest run in the game.
+  const runOf = (plays) => { let n = 0; for (let i = plays.length - 1; i >= 0 && plays[i].tier !== "inc"; i--) n++; return n; };
+  const bestRun = (plays) => { let n = 0, m = 0; for (const p of plays) { n = p.tier === "inc" ? 0 : n + 1; m = Math.max(m, n); } return m; };
   function renderHome() {
     const t = team(), st = B.badges.streaks(), stats = B.badges.getStats();
     const ready = !!TEAM && B.data.loaded(set);
@@ -392,12 +397,18 @@
     const p = G.prompt;
     $("#pSubject").textContent = p.set === "general" ? `Trivia · ${p.subject}` : `${p.subject}${p.topic ? " · " + p.topic : ""}`;
     $("#pNum").textContent = `Play ${G.plays.length + 1}`;
+    const run = runOf(G.plays);
+    const sk = $("#pStreak");
+    sk.hidden = run < 2;
+    sk.textContent = `${run} in a row`;
+    sk.classList.toggle("hot", run >= 4);
     $("#pText").textContent = p.prompt;
     $("#pRule").innerHTML = ruleHTML(G.sp.rule);
     const ab = $("#audibleBtn");
     ab.disabled = G.audible;
     ab.textContent = G.audible ? "Audible used" : "Audible (1)";
     const card = $("#promptCard");
+    card.classList.toggle("compact", G.plays.length > 0);   // phones: the rules line only on the first play
     card.classList.remove("deal"); void card.offsetWidth; card.classList.add("deal");
   }
   function renderLog() {
@@ -581,8 +592,9 @@
     setTimeout(() => B.sfx.play(a ? play.tier : "miss"), 140);
     const note = a && B.data.norm(raw) !== B.data.norm(a.name) ? ` <span class="muted">(you typed ${esc(raw)})</span>` : "";
     if (a) msg(`<b>${esc(a.name)}</b>${note} · <span class="t-${play.tier}">${B.TIER[play.tier]}</span> · ${play.pts} pts · ${esc(r.gain)}. ${esc(r.msg || "")}`, r.bad ? "bad" : "");
-    else if (how === "clock") msg(`Delay! The play clock ran out. ${esc(r.msg)}`, "bad");
-    else msg(`<b>${esc(raw)}</b> doesn't fit “${esc(prompt.prompt)}” ${esc(r.msg)}`, "bad");
+    else if (how === "clock") msg(`Delay! The play clock ran out. ${esc(r.msg)}${couldHave(prompt)}`, "bad");
+    else msg(`<b>${esc(raw)}</b> doesn't fit “${esc(prompt.prompt)}” ${esc(r.msg)}${couldHave(prompt)}`, "bad");
+    if (a) { const run = runOf(G.plays); if (run >= 3 && !G.over) streakFx(run); }
     renderLog();
     if (a) fx(play.tier, play.pts);
     await B.stage.play(prev, G.s, a ? play.tier : null, r);
@@ -594,6 +606,26 @@
     busy = false; lockedPid = null;
     setInput(true);
     resetPlayClock();
+  }
+
+  // Practice only: after a miss, one Solid and one Rare answer to learn from.
+  function couldHave(p) {
+    if (!G || G.mode === "daily") return "";
+    const pick = (tier) => p.answers.filter((a) => B.data.scoreAnswer(p, a).tier === tier);
+    const out = [];
+    for (const tier of ["medium", "niche"]) {
+      const list = pick(tier);
+      if (list.length) out.push(`<b class="t-${tier}">${esc(list[Math.floor(Math.random() * list.length)].name)}</b>`);
+    }
+    return out.length ? ` <span class="could">Could have played: ${out.join(" or ")}</span>` : "";
+  }
+  // A small "3 IN A ROW!" pop under the tier pop when valid answers stack up (no score change).
+  function streakFx(run) {
+    const el = document.createElement("div");
+    el.className = "fxb streak";
+    el.textContent = run >= 5 ? `ON FIRE! ${run} IN A ROW` : `${run} IN A ROW!`;
+    $("#fx").appendChild(el);
+    setTimeout(() => el.remove(), 1300);
   }
 
   // Page-level reaction over the field: LEGENDARY SHOT! with pixel confetti and a shake only for
@@ -630,7 +662,7 @@
       g.lbSent = B.lb.submit(g);   // a promise; the results screen shows today's rank when it lands
     }
     const fresh = B.badges.record(g);
-    saveBest(g);
+    g.prevBest = saveBest(g);
     if (g.result.win) $("#board").classList.add("flash");
     if (nav !== navId) { busy = false; return; }
     await wait(B.stage.reduced ? 300 : 1100);
@@ -661,7 +693,12 @@
     $("#rSub").textContent = r.sub;
     countUp($("#rScore"), r.score);
     $("#rUnit").textContent = r.unit;
-    $("#rTime").textContent = `${r.plays ?? g.plays.length} plays · time ${T.fmtTime(r.time)}${g.audible ? " · audible used" : ""}`;
+    const run = bestRun(g.plays);
+    $("#rTime").textContent = `${r.plays ?? g.plays.length} plays · time ${T.fmtTime(r.time)}${run >= 2 ? ` · best run ${run} in a row` : ""}${g.audible ? " · audible used" : ""}`;
+    const pb = $("#rBest");
+    pb.hidden = !g.prevBest;
+    if (g.prevBest) pb.innerHTML = `New personal best! <small>Old ${esc(sp.name)} best: ${esc(g.prevBest.score)} ${esc(g.prevBest.unit)}</small>`;
+    if (g.prevBest && !revisit) setTimeout(() => B.sfx.play("badge"), 900);
     $("#rHead").classList.toggle("win", !!r.win);
     $("#rStats").innerHTML = r.stats.map(([l, v]) => `<div><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
     $("#rChart").innerHTML = chartHTML(g);
