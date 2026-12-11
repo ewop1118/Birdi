@@ -438,3 +438,20 @@ Version **1.4.0**, cache stamp `?v=20261220`.
 - Checked:
   - new `tests/missions.test.js` (seeded and shared, completes once, XP included, no carry-over);
   - in a phone browser, the panel shows 3 missions. A golf win finished "Win a Golf game" and "3 Rare answers" (+140 XP shown). No errors.
+
+## New class: World History
+- A new class under History & Social Studies has 52 questions and 1,155 accepted answers (14–25 per question, 22 on average), covering the main World History units:
+  - early civilizations, Chinese dynasties, Roman emperors, pharaohs and Greek philosophers;
+  - the Mongols, Islamic empires, African kingdoms and rulers, Indian and Japanese history, Mesoamerica and the Andes;
+  - the Renaissance, the Reformation, the Scientific Revolution, the Enlightenment and the Age of Exploration;
+  - revolutions, the Industrial Revolution, colonies and colonial powers;
+  - the world wars, the Cold War, decolonization, wars and treaties, ideologies, international organizations, the Silk Road and epidemics.
+- Answers are listed from common to rare, with aliases (FDR, Tamerlane, Ch'in, Côte d'Ivoire…). Odds come from `tools/estimate-odds.js`.
+- **Accuracy choices:**
+  - Julius Caesar is a decoy for Roman emperors (he never was one). Nefertiti and Imhotep are decoys for pharaohs. Poland and East Germany are decoys for Soviet republics.
+  - "Chin" was dropped as an alias for the Jin dynasty because the matcher read it as Ch'in (Qin).
+  - The Taiping Rebellion was taken off the revolutions prompt.
+- Checked:
+  - all tests pass, including the self-match test (every answer and alias matches itself);
+  - `npm run validate` gives no errors (21 files, 1,057 questions);
+  - a World History basketball daily played through to "Game!" in a phone browser with no errors.

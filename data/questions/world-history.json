@@ -1,0 +1,7209 @@
+{
+ "id": "world-history",
+ "name": "World History",
+ "category": "History & Social Studies",
+ "categoryId": "history-social",
+ "questions": [
+  {
+   "id": "world-history:early-civilization",
+   "prompt": "Name an early civilization or ancient empire.",
+   "topic": "Ancient World",
+   "answers": [
+    {
+     "main": "Ancient Egypt",
+     "aliases": [
+      "Egypt",
+      "Egyptians"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Ancient Rome",
+     "aliases": [
+      "Rome",
+      "Romans",
+      "Roman Empire"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Ancient Greece",
+     "aliases": [
+      "Greece",
+      "Greeks"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Mesopotamia",
+     "p": 0.11
+    },
+    {
+     "main": "Maya",
+     "aliases": [
+      "Mayans",
+      "Maya civilization"
+     ],
+     "p": 0.092
+    },
+    {
+     "main": "Persia",
+     "aliases": [
+      "Persian Empire",
+      "Achaemenid Empire",
+      "Persians"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Indus Valley civilization",
+     "aliases": [
+      "Indus Valley",
+      "Harappa",
+      "Harappan civilization"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Sumer",
+     "aliases": [
+      "Sumerians"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Babylon",
+     "aliases": [
+      "Babylonians",
+      "Babylonian Empire"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Shang dynasty",
+     "aliases": [
+      "Shang"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Phoenicia",
+     "aliases": [
+      "Phoenicians"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Assyria",
+     "aliases": [
+      "Assyrians",
+      "Assyrian Empire"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Olmec",
+     "aliases": [
+      "Olmecs"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Kush",
+     "aliases": [
+      "Kingdom of Kush",
+      "Kushites"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Minoan civilization",
+     "aliases": [
+      "Minoans"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Hittites",
+     "aliases": [
+      "Hittite Empire"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Carthage",
+     "aliases": [
+      "Carthaginians"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Akkadian Empire",
+     "aliases": [
+      "Akkad",
+      "Akkadians"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Etruscans",
+     "aliases": [
+      "Etruscan civilization"
+     ],
+     "p": 0.00087
+    },
+    {
+     "main": "Mycenaean Greece",
+     "aliases": [
+      "Mycenaeans"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Zhou dynasty",
+     "aliases": [
+      "Zhou"
+     ],
+     "p": 0.00066
+    },
+    {
+     "main": "Norte Chico",
+     "aliases": [
+      "Caral"
+     ],
+     "p": 0.00057
+    }
+   ]
+  },
+  {
+   "id": "world-history:chinese-dynasty",
+   "prompt": "Name a Chinese dynasty.",
+   "topic": "East Asia",
+   "answers": [
+    {
+     "main": "Han dynasty",
+     "aliases": [
+      "Han"
+     ],
+     "p": 0.2
+    },
+    {
+     "main": "Qin dynasty",
+     "aliases": [
+      "Qin",
+      "Ch'in"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Tang dynasty",
+     "aliases": [
+      "Tang",
+      "T'ang"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Ming dynasty",
+     "aliases": [
+      "Ming"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Qing dynasty",
+     "aliases": [
+      "Qing",
+      "Ch'ing",
+      "Manchu dynasty"
+     ],
+     "p": 0.048
+    },
+    {
+     "main": "Song dynasty",
+     "aliases": [
+      "Song",
+      "Sung"
+     ],
+     "p": 0.043
+    },
+    {
+     "main": "Yuan dynasty",
+     "aliases": [
+      "Yuan",
+      "Mongol dynasty"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "Zhou dynasty",
+     "aliases": [
+      "Zhou",
+      "Chou"
+     ],
+     "p": 0.034
+    },
+    {
+     "main": "Shang dynasty",
+     "aliases": [
+      "Shang"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Sui dynasty",
+     "aliases": [
+      "Sui"
+     ],
+     "p": 0.0024
+    },
+    {
+     "main": "Jin dynasty",
+     "aliases": [
+      "Jin"
+     ],
+     "p": 0.0021
+    },
+    {
+     "main": "Xia dynasty",
+     "aliases": [
+      "Xia"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Liao dynasty",
+     "aliases": [
+      "Liao"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Xin dynasty",
+     "aliases": [
+      "Xin"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Northern Wei",
+     "aliases": [
+      "Wei dynasty",
+      "Wei"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Western Xia",
+     "aliases": [
+      "Xi Xia"
+     ],
+     "p": 0.001
+    }
+   ]
+  },
+  {
+   "id": "world-history:world-religion",
+   "prompt": "Name a world religion or belief system.",
+   "topic": "Belief Systems",
+   "answers": [
+    {
+     "main": "Christianity",
+     "aliases": [
+      "Christian"
+     ],
+     "p": 0.2
+    },
+    {
+     "main": "Islam",
+     "aliases": [
+      "Muslim"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Hinduism",
+     "aliases": [
+      "Hindu"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Buddhism",
+     "aliases": [
+      "Buddhist"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Judaism",
+     "aliases": [
+      "Jewish"
+     ],
+     "p": 0.048
+    },
+    {
+     "main": "Sikhism",
+     "aliases": [
+      "Sikh"
+     ],
+     "p": 0.043
+    },
+    {
+     "main": "Confucianism",
+     "p": 0.038
+    },
+    {
+     "main": "Daoism",
+     "aliases": [
+      "Taoism"
+     ],
+     "p": 0.034
+    },
+    {
+     "main": "Shinto",
+     "aliases": [
+      "Shintoism"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Zoroastrianism",
+     "p": 0.0024
+    },
+    {
+     "main": "Jainism",
+     "p": 0.0021
+    },
+    {
+     "main": "Baha'i Faith",
+     "aliases": [
+      "Bahai",
+      "Baha'i"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Animism",
+     "p": 0.0016
+    },
+    {
+     "main": "Manichaeism",
+     "p": 0.0014
+    },
+    {
+     "main": "Legalism",
+     "p": 0.0012
+    },
+    {
+     "main": "Vodou",
+     "aliases": [
+      "Voodoo",
+      "Vodun"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Neo-Confucianism",
+     "p": 0.0009
+    }
+   ],
+   "decoys": [
+    "Feudalism",
+    "Humanism"
+   ]
+  },
+  {
+   "id": "world-history:roman-emperor",
+   "prompt": "Name a Roman emperor.",
+   "topic": "Ancient World",
+   "answers": [
+    {
+     "main": "Augustus",
+     "aliases": [
+      "Octavian",
+      "Caesar Augustus"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Nero",
+     "p": 0.14
+    },
+    {
+     "main": "Caligula",
+     "p": 0.12
+    },
+    {
+     "main": "Marcus Aurelius",
+     "p": 0.1
+    },
+    {
+     "main": "Constantine",
+     "aliases": [
+      "Constantine the Great",
+      "Constantine I"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Hadrian",
+     "p": 0.039
+    },
+    {
+     "main": "Trajan",
+     "p": 0.035
+    },
+    {
+     "main": "Tiberius",
+     "p": 0.031
+    },
+    {
+     "main": "Claudius",
+     "p": 0.028
+    },
+    {
+     "main": "Diocletian",
+     "p": 0.025
+    },
+    {
+     "main": "Commodus",
+     "p": 0.022
+    },
+    {
+     "main": "Vespasian",
+     "p": 0.02
+    },
+    {
+     "main": "Titus",
+     "p": 0.017
+    },
+    {
+     "main": "Justinian",
+     "aliases": [
+      "Justinian I"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Septimius Severus",
+     "p": 0.0017
+    },
+    {
+     "main": "Caracalla",
+     "p": 0.0015
+    },
+    {
+     "main": "Domitian",
+     "p": 0.0013
+    },
+    {
+     "main": "Theodosius I",
+     "aliases": [
+      "Theodosius",
+      "Theodosius the Great"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Romulus Augustulus",
+     "p": 0.00098
+    },
+    {
+     "main": "Aurelian",
+     "p": 0.00085
+    },
+    {
+     "main": "Antoninus Pius",
+     "p": 0.00074
+    },
+    {
+     "main": "Julian the Apostate",
+     "aliases": [
+      "Julian"
+     ],
+     "p": 0.00065
+    },
+    {
+     "main": "Galba",
+     "p": 0.00056
+    },
+    {
+     "main": "Valerian",
+     "p": 0.00049
+    }
+   ],
+   "people": true,
+   "decoys": [
+    "Julius Caesar",
+    "Pompey",
+    "Cicero"
+   ]
+  },
+  {
+   "id": "world-history:reformation-figure",
+   "prompt": "Name a figure of the Protestant Reformation.",
+   "topic": "Early Modern Europe",
+   "answers": [
+    {
+     "main": "Martin Luther",
+     "aliases": [
+      "Luther"
+     ],
+     "p": 0.23
+    },
+    {
+     "main": "John Calvin",
+     "aliases": [
+      "Calvin"
+     ],
+     "p": 0.2
+    },
+    {
+     "main": "Henry VIII",
+     "p": 0.17
+    },
+    {
+     "main": "Huldrych Zwingli",
+     "aliases": [
+      "Zwingli",
+      "Ulrich Zwingli"
+     ],
+     "p": 0.056
+    },
+    {
+     "main": "John Knox",
+     "aliases": [
+      "Knox"
+     ],
+     "p": 0.05
+    },
+    {
+     "main": "Jan Hus",
+     "aliases": [
+      "John Huss",
+      "Hus"
+     ],
+     "p": 0.045
+    },
+    {
+     "main": "John Wycliffe",
+     "aliases": [
+      "Wycliffe"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Philip Melanchthon",
+     "aliases": [
+      "Melanchthon"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "William Tyndale",
+     "aliases": [
+      "Tyndale"
+     ],
+     "p": 0.0028
+    },
+    {
+     "main": "Thomas Cranmer",
+     "aliases": [
+      "Cranmer"
+     ],
+     "p": 0.0025
+    },
+    {
+     "main": "Menno Simons",
+     "p": 0.0021
+    },
+    {
+     "main": "Elizabeth I",
+     "p": 0.0019
+    },
+    {
+     "main": "Katharina von Bora",
+     "p": 0.0016
+    },
+    {
+     "main": "Martin Bucer",
+     "aliases": [
+      "Bucer"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Thomas Müntzer",
+     "aliases": [
+      "Thomas Muntzer"
+     ],
+     "p": 0.0012
+    }
+   ],
+   "people": true,
+   "decoys": [
+    "Ignatius of Loyola",
+    "Pope Leo X"
+   ]
+  },
+  {
+   "id": "world-history:age-of-exploration",
+   "prompt": "Name a European explorer from the Age of Exploration.",
+   "topic": "Early Modern World",
+   "answers": [
+    {
+     "main": "Christopher Columbus",
+     "aliases": [
+      "Columbus"
+     ],
+     "p": 0.19
+    },
+    {
+     "main": "Ferdinand Magellan",
+     "aliases": [
+      "Magellan"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Vasco da Gama",
+     "aliases": [
+      "da Gama"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Hernán Cortés",
+     "aliases": [
+      "Hernan Cortes",
+      "Cortes",
+      "Cortez"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Francisco Pizarro",
+     "aliases": [
+      "Pizarro"
+     ],
+     "p": 0.045
+    },
+    {
+     "main": "Amerigo Vespucci",
+     "aliases": [
+      "Vespucci"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Bartolomeu Dias",
+     "aliases": [
+      "Bartholomew Dias",
+      "Bartolomeu Diaz"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "John Cabot",
+     "aliases": [
+      "Giovanni Caboto",
+      "Cabot"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Jacques Cartier",
+     "aliases": [
+      "Cartier"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Henry Hudson",
+     "aliases": [
+      "Hudson"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Francis Drake",
+     "aliases": [
+      "Sir Francis Drake",
+      "Drake"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Juan Ponce de León",
+     "aliases": [
+      "Ponce de Leon"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Hernando de Soto",
+     "aliases": [
+      "de Soto"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Vasco Núñez de Balboa",
+     "aliases": [
+      "Balboa"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Samuel de Champlain",
+     "aliases": [
+      "Champlain"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Pedro Álvares Cabral",
+     "aliases": [
+      "Cabral"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Giovanni da Verrazzano",
+     "aliases": [
+      "Verrazzano"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Abel Tasman",
+     "aliases": [
+      "Tasman"
+     ],
+     "p": 0.00098
+    },
+    {
+     "main": "Francisco de Orellana",
+     "aliases": [
+      "Orellana"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "Juan Sebastián Elcano",
+     "aliases": [
+      "Elcano"
+     ],
+     "p": 0.00074
+    }
+   ],
+   "people": true,
+   "decoys": [
+    "Prince Henry the Navigator",
+    "Zheng He"
+   ]
+  },
+  {
+   "id": "world-history:ww1-country",
+   "prompt": "Name a country that fought in World War I.",
+   "topic": "World Wars",
+   "answers": [
+    {
+     "main": "Germany",
+     "aliases": [
+      "German Empire"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "France",
+     "p": 0.14
+    },
+    {
+     "main": "United Kingdom",
+     "aliases": [
+      "Britain",
+      "Great Britain",
+      "England",
+      "UK"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Russia",
+     "aliases": [
+      "Russian Empire"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "United States",
+     "aliases": [
+      "USA",
+      "America",
+      "US"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Austria-Hungary",
+     "aliases": [
+      "Austria",
+      "Austro-Hungarian Empire"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Ottoman Empire",
+     "aliases": [
+      "Turkey",
+      "Ottomans"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Italy",
+     "p": 0.031
+    },
+    {
+     "main": "Serbia",
+     "p": 0.028
+    },
+    {
+     "main": "Belgium",
+     "p": 0.025
+    },
+    {
+     "main": "Japan",
+     "p": 0.022
+    },
+    {
+     "main": "Bulgaria",
+     "p": 0.02
+    },
+    {
+     "main": "Canada",
+     "p": 0.017
+    },
+    {
+     "main": "Australia",
+     "p": 0.002
+    },
+    {
+     "main": "Romania",
+     "p": 0.0017
+    },
+    {
+     "main": "Greece",
+     "p": 0.0015
+    },
+    {
+     "main": "Portugal",
+     "p": 0.0013
+    },
+    {
+     "main": "New Zealand",
+     "p": 0.0011
+    },
+    {
+     "main": "Montenegro",
+     "p": 0.00098
+    },
+    {
+     "main": "India",
+     "aliases": [
+      "British India"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "Brazil",
+     "p": 0.00074
+    },
+    {
+     "main": "China",
+     "p": 0.00065
+    },
+    {
+     "main": "Siam",
+     "aliases": [
+      "Thailand"
+     ],
+     "p": 0.00056
+    }
+   ]
+  },
+  {
+   "id": "world-history:ww2-country",
+   "prompt": "Name a country that fought in World War II.",
+   "topic": "World Wars",
+   "answers": [
+    {
+     "main": "United States",
+     "aliases": [
+      "USA",
+      "America",
+      "US"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Germany",
+     "aliases": [
+      "Nazi Germany"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Japan",
+     "p": 0.11
+    },
+    {
+     "main": "United Kingdom",
+     "aliases": [
+      "Britain",
+      "Great Britain",
+      "England",
+      "UK"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "Soviet Union",
+     "aliases": [
+      "USSR",
+      "Russia"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "France",
+     "p": 0.071
+    },
+    {
+     "main": "Italy",
+     "p": 0.036
+    },
+    {
+     "main": "China",
+     "p": 0.032
+    },
+    {
+     "main": "Canada",
+     "p": 0.029
+    },
+    {
+     "main": "Australia",
+     "p": 0.025
+    },
+    {
+     "main": "Poland",
+     "p": 0.023
+    },
+    {
+     "main": "Hungary",
+     "p": 0.02
+    },
+    {
+     "main": "Romania",
+     "p": 0.018
+    },
+    {
+     "main": "Finland",
+     "p": 0.016
+    },
+    {
+     "main": "Netherlands",
+     "aliases": [
+      "Holland"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Greece",
+     "p": 0.0016
+    },
+    {
+     "main": "Yugoslavia",
+     "p": 0.0014
+    },
+    {
+     "main": "New Zealand",
+     "p": 0.0012
+    },
+    {
+     "main": "Brazil",
+     "p": 0.001
+    },
+    {
+     "main": "India",
+     "p": 0.0009
+    },
+    {
+     "main": "Bulgaria",
+     "p": 0.00078
+    },
+    {
+     "main": "Norway",
+     "p": 0.00068
+    },
+    {
+     "main": "Belgium",
+     "p": 0.00059
+    },
+    {
+     "main": "South Africa",
+     "p": 0.00052
+    },
+    {
+     "main": "Mexico",
+     "p": 0.00045
+    },
+    {
+     "main": "Philippines",
+     "p": 0.00039
+    }
+   ]
+  },
+  {
+   "id": "world-history:ww2-leader",
+   "prompt": "Name a leader or commander of World War II.",
+   "topic": "World Wars",
+   "answers": [
+    {
+     "main": "Adolf Hitler",
+     "aliases": [
+      "Hitler"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Winston Churchill",
+     "aliases": [
+      "Churchill"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Franklin D. Roosevelt",
+     "aliases": [
+      "FDR",
+      "Franklin Roosevelt"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Joseph Stalin",
+     "aliases": [
+      "Stalin"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Benito Mussolini",
+     "aliases": [
+      "Mussolini"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Hirohito",
+     "aliases": [
+      "Emperor Hirohito",
+      "Emperor Showa"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Harry Truman",
+     "aliases": [
+      "Truman"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Charles de Gaulle",
+     "aliases": [
+      "de Gaulle"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Dwight D. Eisenhower",
+     "aliases": [
+      "Eisenhower",
+      "Ike"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Hideki Tojo",
+     "aliases": [
+      "Tojo"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Douglas MacArthur",
+     "aliases": [
+      "MacArthur"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Chiang Kai-shek",
+     "p": 0.02
+    },
+    {
+     "main": "Erwin Rommel",
+     "aliases": [
+      "Rommel"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "George S. Patton",
+     "aliases": [
+      "Patton"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Bernard Montgomery",
+     "aliases": [
+      "Montgomery",
+      "Monty"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Georgy Zhukov",
+     "aliases": [
+      "Zhukov"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Mao Zedong",
+     "aliases": [
+      "Mao"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Isoroku Yamamoto",
+     "aliases": [
+      "Yamamoto"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Philippe Pétain",
+     "aliases": [
+      "Petain"
+     ],
+     "p": 0.00098
+    },
+    {
+     "main": "Neville Chamberlain",
+     "aliases": [
+      "Chamberlain"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "Josip Broz Tito",
+     "aliases": [
+      "Tito"
+     ],
+     "p": 0.00074
+    },
+    {
+     "main": "Chester Nimitz",
+     "aliases": [
+      "Nimitz"
+     ],
+     "p": 0.00065
+    },
+    {
+     "main": "Clement Attlee",
+     "aliases": [
+      "Attlee"
+     ],
+     "p": 0.00056
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:ww1-cause",
+   "prompt": "Name a cause of World War I.",
+   "topic": "World Wars",
+   "answers": [
+    {
+     "main": "Assassination of Archduke Franz Ferdinand",
+     "aliases": [
+      "Franz Ferdinand",
+      "Assassination of Franz Ferdinand",
+      "Archduke Franz Ferdinand"
+     ],
+     "p": 0.23
+    },
+    {
+     "main": "Alliances",
+     "aliases": [
+      "Alliance system",
+      "Entangling alliances"
+     ],
+     "p": 0.2
+    },
+    {
+     "main": "Nationalism",
+     "p": 0.17
+    },
+    {
+     "main": "Imperialism",
+     "p": 0.056
+    },
+    {
+     "main": "Militarism",
+     "p": 0.05
+    },
+    {
+     "main": "Arms race",
+     "aliases": [
+      "Naval arms race",
+      "Anglo-German naval race"
+     ],
+     "p": 0.045
+    },
+    {
+     "main": "Balkan crisis",
+     "aliases": [
+      "Balkan Wars",
+      "Balkans"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Schlieffen Plan",
+     "p": 0.035
+    },
+    {
+     "main": "Mobilization",
+     "aliases": [
+      "Russian mobilization"
+     ],
+     "p": 0.0028
+    },
+    {
+     "main": "Blank check",
+     "aliases": [
+      "Blank cheque"
+     ],
+     "p": 0.0025
+    },
+    {
+     "main": "Moroccan crises",
+     "aliases": [
+      "Moroccan Crisis"
+     ],
+     "p": 0.0021
+    },
+    {
+     "main": "July Crisis",
+     "p": 0.0019
+    },
+    {
+     "main": "Pan-Slavism",
+     "p": 0.0016
+    },
+    {
+     "main": "Bosnian crisis",
+     "aliases": [
+      "Annexation of Bosnia"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Black Hand",
+     "p": 0.0012
+    }
+   ],
+   "decoys": [
+    "Treaty of Versailles",
+    "Great Depression"
+   ]
+  },
+  {
+   "id": "world-history:historic-empire",
+   "prompt": "Name an empire from world history.",
+   "topic": "Empires",
+   "answers": [
+    {
+     "main": "Roman Empire",
+     "aliases": [
+      "Rome",
+      "Romans"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Ottoman Empire",
+     "aliases": [
+      "Ottomans"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "British Empire",
+     "p": 0.11
+    },
+    {
+     "main": "Mongol Empire",
+     "aliases": [
+      "Mongols"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "Persian Empire",
+     "aliases": [
+      "Persia"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Byzantine Empire",
+     "aliases": [
+      "Byzantium",
+      "Eastern Roman Empire"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "Spanish Empire",
+     "p": 0.036
+    },
+    {
+     "main": "Holy Roman Empire",
+     "p": 0.032
+    },
+    {
+     "main": "Mughal Empire",
+     "aliases": [
+      "Mughals"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Aztec Empire",
+     "aliases": [
+      "Aztecs"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Inca Empire",
+     "aliases": [
+      "Incas"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Russian Empire",
+     "p": 0.02
+    },
+    {
+     "main": "Mali Empire",
+     "aliases": [
+      "Mali"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Austro-Hungarian Empire",
+     "aliases": [
+      "Austria-Hungary"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Songhai Empire",
+     "aliases": [
+      "Songhai"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Qing Empire",
+     "aliases": [
+      "Qing"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Maurya Empire",
+     "aliases": [
+      "Maurya",
+      "Mauryan Empire"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Gupta Empire",
+     "aliases": [
+      "Gupta"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Abbasid Caliphate",
+     "aliases": [
+      "Abbasids"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Safavid Empire",
+     "aliases": [
+      "Safavids"
+     ],
+     "p": 0.0009
+    },
+    {
+     "main": "Carolingian Empire",
+     "aliases": [
+      "Carolingians"
+     ],
+     "p": 0.00078
+    },
+    {
+     "main": "Khmer Empire",
+     "aliases": [
+      "Khmer"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Ashanti Empire",
+     "aliases": [
+      "Asante Empire",
+      "Ashanti"
+     ],
+     "p": 0.00059
+    },
+    {
+     "main": "Ghana Empire",
+     "p": 0.00052
+    },
+    {
+     "main": "Achaemenid Empire",
+     "aliases": [
+      "Achaemenids"
+     ],
+     "p": 0.00045
+    },
+    {
+     "main": "Umayyad Caliphate",
+     "aliases": [
+      "Umayyads"
+     ],
+     "p": 0.00039
+    }
+   ]
+  },
+  {
+   "id": "world-history:revolution",
+   "prompt": "Name a revolution from history.",
+   "topic": "Revolutions",
+   "answers": [
+    {
+     "main": "French Revolution",
+     "p": 0.17
+    },
+    {
+     "main": "American Revolution",
+     "p": 0.14
+    },
+    {
+     "main": "Russian Revolution",
+     "aliases": [
+      "Bolshevik Revolution",
+      "October Revolution"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Industrial Revolution",
+     "p": 0.11
+    },
+    {
+     "main": "Haitian Revolution",
+     "p": 0.092
+    },
+    {
+     "main": "Chinese Communist Revolution",
+     "aliases": [
+      "Chinese Revolution"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Mexican Revolution",
+     "p": 0.036
+    },
+    {
+     "main": "Glorious Revolution",
+     "p": 0.032
+    },
+    {
+     "main": "Cuban Revolution",
+     "p": 0.028
+    },
+    {
+     "main": "Iranian Revolution",
+     "aliases": [
+      "Islamic Revolution"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Scientific Revolution",
+     "p": 0.022
+    },
+    {
+     "main": "Neolithic Revolution",
+     "aliases": [
+      "Agricultural Revolution"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Green Revolution",
+     "p": 0.002
+    },
+    {
+     "main": "Xinhai Revolution",
+     "aliases": [
+      "1911 Revolution"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Revolutions of 1848",
+     "aliases": [
+      "Springtime of Nations"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Velvet Revolution",
+     "p": 0.0013
+    },
+    {
+     "main": "Hungarian Revolution of 1956",
+     "aliases": [
+      "Hungarian Revolution"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Commercial Revolution",
+     "p": 0.001
+    },
+    {
+     "main": "Cultural Revolution",
+     "p": 0.00087
+    },
+    {
+     "main": "Meiji Restoration",
+     "p": 0.00076
+    },
+    {
+     "main": "Carnation Revolution",
+     "p": 0.00066
+    }
+   ]
+  },
+  {
+   "id": "world-history:latin-american-independence",
+   "prompt": "Name a leader of Latin American independence.",
+   "topic": "Revolutions",
+   "answers": [
+    {
+     "main": "Simón Bolívar",
+     "aliases": [
+      "Simon Bolivar",
+      "Bolivar"
+     ],
+     "p": 0.2
+    },
+    {
+     "main": "José de San Martín",
+     "aliases": [
+      "Jose de San Martin",
+      "San Martin"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Toussaint Louverture",
+     "aliases": [
+      "Toussaint L'Ouverture",
+      "Toussaint"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Miguel Hidalgo",
+     "aliases": [
+      "Father Hidalgo",
+      "Hidalgo"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Bernardo O'Higgins",
+     "aliases": [
+      "O'Higgins"
+     ],
+     "p": 0.048
+    },
+    {
+     "main": "José María Morelos",
+     "aliases": [
+      "Jose Maria Morelos",
+      "Morelos"
+     ],
+     "p": 0.043
+    },
+    {
+     "main": "Antonio José de Sucre",
+     "aliases": [
+      "Sucre"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "Jean-Jacques Dessalines",
+     "aliases": [
+      "Dessalines"
+     ],
+     "p": 0.034
+    },
+    {
+     "main": "Agustín de Iturbide",
+     "aliases": [
+      "Agustin de Iturbide",
+      "Iturbide"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Pedro I",
+     "aliases": [
+      "Dom Pedro I",
+      "Pedro I of Brazil"
+     ],
+     "p": 0.0024
+    },
+    {
+     "main": "Francisco de Miranda",
+     "aliases": [
+      "Miranda"
+     ],
+     "p": 0.0021
+    },
+    {
+     "main": "José Martí",
+     "aliases": [
+      "Jose Marti",
+      "Marti"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Manuela Sáenz",
+     "aliases": [
+      "Manuela Saenz"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Vicente Guerrero",
+     "aliases": [
+      "Guerrero"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Túpac Amaru II",
+     "aliases": [
+      "Tupac Amaru II",
+      "Tupac Amaru"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Henri Christophe",
+     "p": 0.001
+    },
+    {
+     "main": "Josefa Ortiz de Domínguez",
+     "aliases": [
+      "Josefa Ortiz"
+     ],
+     "p": 0.0009
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:renaissance-figure",
+   "prompt": "Name a figure from the Renaissance.",
+   "topic": "Early Modern Europe",
+   "answers": [
+    {
+     "main": "Leonardo da Vinci",
+     "aliases": [
+      "da Vinci",
+      "Leonardo"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Michelangelo",
+     "p": 0.14
+    },
+    {
+     "main": "Raphael",
+     "p": 0.12
+    },
+    {
+     "main": "William Shakespeare",
+     "aliases": [
+      "Shakespeare"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Niccolò Machiavelli",
+     "aliases": [
+      "Niccolo Machiavelli",
+      "Machiavelli"
+     ],
+     "p": 0.092
+    },
+    {
+     "main": "Donatello",
+     "p": 0.04
+    },
+    {
+     "main": "Sandro Botticelli",
+     "aliases": [
+      "Botticelli"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Lorenzo de' Medici",
+     "aliases": [
+      "Lorenzo de Medici",
+      "Lorenzo the Magnificent"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Johannes Gutenberg",
+     "aliases": [
+      "Gutenberg"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Nicolaus Copernicus",
+     "aliases": [
+      "Copernicus"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Petrarch",
+     "aliases": [
+      "Francesco Petrarca"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Desiderius Erasmus",
+     "aliases": [
+      "Erasmus"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Thomas More",
+     "aliases": [
+      "Sir Thomas More"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Filippo Brunelleschi",
+     "aliases": [
+      "Brunelleschi"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Titian",
+     "p": 0.0015
+    },
+    {
+     "main": "Jan van Eyck",
+     "aliases": [
+      "van Eyck"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Albrecht Dürer",
+     "aliases": [
+      "Albrecht Durer",
+      "Durer"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Giovanni Boccaccio",
+     "aliases": [
+      "Boccaccio"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Baldassare Castiglione",
+     "aliases": [
+      "Castiglione"
+     ],
+     "p": 0.00087
+    },
+    {
+     "main": "Cosimo de' Medici",
+     "aliases": [
+      "Cosimo de Medici"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Pico della Mirandola",
+     "p": 0.00066
+    },
+    {
+     "main": "Lorenzo Ghiberti",
+     "aliases": [
+      "Ghiberti"
+     ],
+     "p": 0.00057
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:mongol-ruler",
+   "prompt": "Name a Mongol ruler or khan.",
+   "topic": "Empires",
+   "answers": [
+    {
+     "main": "Genghis Khan",
+     "aliases": [
+      "Chinggis Khan",
+      "Temujin"
+     ],
+     "p": 0.24
+    },
+    {
+     "main": "Kublai Khan",
+     "aliases": [
+      "Khubilai Khan",
+      "Kublai"
+     ],
+     "p": 0.2
+    },
+    {
+     "main": "Ögedei Khan",
+     "aliases": [
+      "Ogedei Khan",
+      "Ogedei"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Möngke Khan",
+     "aliases": [
+      "Mongke Khan",
+      "Mongke"
+     ],
+     "p": 0.056
+    },
+    {
+     "main": "Hulagu Khan",
+     "aliases": [
+      "Hulagu"
+     ],
+     "p": 0.05
+    },
+    {
+     "main": "Batu Khan",
+     "aliases": [
+      "Batu"
+     ],
+     "p": 0.045
+    },
+    {
+     "main": "Timur",
+     "aliases": [
+      "Tamerlane",
+      "Tamburlaine"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Güyük Khan",
+     "aliases": [
+      "Guyuk Khan",
+      "Guyuk"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Chagatai Khan",
+     "aliases": [
+      "Chagatai"
+     ],
+     "p": 0.0028
+    },
+    {
+     "main": "Tolui",
+     "p": 0.0025
+    },
+    {
+     "main": "Berke Khan",
+     "aliases": [
+      "Berke"
+     ],
+     "p": 0.0021
+    },
+    {
+     "main": "Ghazan",
+     "aliases": [
+      "Ghazan Khan"
+     ],
+     "p": 0.0019
+    },
+    {
+     "main": "Özbeg Khan",
+     "aliases": [
+      "Uzbeg Khan",
+      "Ozbeg"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Altan Khan",
+     "p": 0.0014
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:english-monarch",
+   "prompt": "Name a king or queen of England or Britain.",
+   "topic": "Monarchs",
+   "answers": [
+    {
+     "main": "Henry VIII",
+     "p": 0.15
+    },
+    {
+     "main": "Elizabeth I",
+     "aliases": [
+      "Queen Elizabeth I"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Queen Victoria",
+     "aliases": [
+      "Victoria"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Elizabeth II",
+     "aliases": [
+      "Queen Elizabeth II"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "William the Conqueror",
+     "aliases": [
+      "William I"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Richard the Lionheart",
+     "aliases": [
+      "Richard I"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "King John",
+     "aliases": [
+      "John"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Charles I",
+     "p": 0.032
+    },
+    {
+     "main": "George III",
+     "p": 0.029
+    },
+    {
+     "main": "Henry V",
+     "p": 0.025
+    },
+    {
+     "main": "Charles III",
+     "p": 0.023
+    },
+    {
+     "main": "Mary I",
+     "aliases": [
+      "Bloody Mary"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "James I",
+     "aliases": [
+      "James VI and I"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Edward I",
+     "aliases": [
+      "Longshanks"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Alfred the Great",
+     "p": 0.0018
+    },
+    {
+     "main": "Queen Anne",
+     "aliases": [
+      "Anne"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "William III",
+     "aliases": [
+      "William of Orange"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Richard III",
+     "p": 0.0012
+    },
+    {
+     "main": "Henry VII",
+     "p": 0.001
+    },
+    {
+     "main": "Charles II",
+     "p": 0.0009
+    },
+    {
+     "main": "George VI",
+     "p": 0.00078
+    },
+    {
+     "main": "Edward VIII",
+     "p": 0.00068
+    },
+    {
+     "main": "Edward VI",
+     "p": 0.00059
+    },
+    {
+     "main": "Mary II",
+     "p": 0.00052
+    },
+    {
+     "main": "Henry II",
+     "p": 0.00045
+    },
+    {
+     "main": "Edward III",
+     "p": 0.00039
+    }
+   ],
+   "people": true,
+   "decoys": [
+    "Louis XIV",
+    "Mary, Queen of Scots"
+   ]
+  },
+  {
+   "id": "world-history:enlightenment-thinker",
+   "prompt": "Name an Enlightenment thinker.",
+   "topic": "Enlightenment",
+   "answers": [
+    {
+     "main": "John Locke",
+     "aliases": [
+      "Locke"
+     ],
+     "p": 0.19
+    },
+    {
+     "main": "Voltaire",
+     "p": 0.17
+    },
+    {
+     "main": "Jean-Jacques Rousseau",
+     "aliases": [
+      "Rousseau"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Montesquieu",
+     "aliases": [
+      "Baron de Montesquieu"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Thomas Hobbes",
+     "aliases": [
+      "Hobbes"
+     ],
+     "p": 0.046
+    },
+    {
+     "main": "Adam Smith",
+     "p": 0.041
+    },
+    {
+     "main": "Immanuel Kant",
+     "aliases": [
+      "Kant"
+     ],
+     "p": 0.037
+    },
+    {
+     "main": "Thomas Paine",
+     "aliases": [
+      "Paine"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Denis Diderot",
+     "aliases": [
+      "Diderot"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Mary Wollstonecraft",
+     "aliases": [
+      "Wollstonecraft"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "David Hume",
+     "aliases": [
+      "Hume"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Benjamin Franklin",
+     "p": 0.002
+    },
+    {
+     "main": "Cesare Beccaria",
+     "aliases": [
+      "Beccaria"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Marquis de Condorcet",
+     "aliases": [
+      "Condorcet"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Olympe de Gouges",
+     "p": 0.0013
+    },
+    {
+     "main": "Baruch Spinoza",
+     "aliases": [
+      "Spinoza"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Jean le Rond d'Alembert",
+     "aliases": [
+      "d'Alembert"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Moses Mendelssohn",
+     "p": 0.00087
+    },
+    {
+     "main": "Émilie du Châtelet",
+     "aliases": [
+      "Emilie du Chatelet"
+     ],
+     "p": 0.00076
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:french-revolution-figure",
+   "prompt": "Name a figure from the French Revolution or the Napoleonic era.",
+   "topic": "Revolutions",
+   "answers": [
+    {
+     "main": "Napoleon Bonaparte",
+     "aliases": [
+      "Napoleon",
+      "Napoleon I"
+     ],
+     "p": 0.19
+    },
+    {
+     "main": "Louis XVI",
+     "p": 0.17
+    },
+    {
+     "main": "Marie Antoinette",
+     "p": 0.14
+    },
+    {
+     "main": "Maximilien Robespierre",
+     "aliases": [
+      "Robespierre"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Georges Danton",
+     "aliases": [
+      "Danton"
+     ],
+     "p": 0.046
+    },
+    {
+     "main": "Jean-Paul Marat",
+     "aliases": [
+      "Marat"
+     ],
+     "p": 0.041
+    },
+    {
+     "main": "Marquis de Lafayette",
+     "aliases": [
+      "Lafayette"
+     ],
+     "p": 0.037
+    },
+    {
+     "main": "Charlotte Corday",
+     "aliases": [
+      "Corday"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Joséphine de Beauharnais",
+     "aliases": [
+      "Josephine",
+      "Empress Josephine"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Duke of Wellington",
+     "aliases": [
+      "Wellington",
+      "Arthur Wellesley"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Horatio Nelson",
+     "aliases": [
+      "Lord Nelson",
+      "Nelson"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Abbé Sieyès",
+     "aliases": [
+      "Abbe Sieyes",
+      "Sieyes"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Comte de Mirabeau",
+     "aliases": [
+      "Mirabeau"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Louis Antoine de Saint-Just",
+     "aliases": [
+      "Saint-Just"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Olympe de Gouges",
+     "p": 0.0013
+    },
+    {
+     "main": "Charles Maurice de Talleyrand",
+     "aliases": [
+      "Talleyrand"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Joachim Murat",
+     "aliases": [
+      "Murat"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Jacques-Louis David",
+     "p": 0.00088
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:ww2-battle",
+   "prompt": "Name a battle or campaign of World War II.",
+   "topic": "World Wars",
+   "answers": [
+    {
+     "main": "D-Day",
+     "aliases": [
+      "Normandy",
+      "Battle of Normandy",
+      "Operation Overlord",
+      "Normandy landings"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Battle of Stalingrad",
+     "aliases": [
+      "Stalingrad"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Battle of Midway",
+     "aliases": [
+      "Midway"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Attack on Pearl Harbor",
+     "aliases": [
+      "Pearl Harbor"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Battle of the Bulge",
+     "aliases": [
+      "Ardennes Offensive"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Battle of Iwo Jima",
+     "aliases": [
+      "Iwo Jima"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Battle of Okinawa",
+     "aliases": [
+      "Okinawa"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Battle of Britain",
+     "p": 0.031
+    },
+    {
+     "main": "Battle of El Alamein",
+     "aliases": [
+      "El Alamein"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Battle of Guadalcanal",
+     "aliases": [
+      "Guadalcanal"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Battle of Kursk",
+     "aliases": [
+      "Kursk"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Dunkirk",
+     "aliases": [
+      "Dunkirk evacuation",
+      "Battle of Dunkirk"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Battle of Leyte Gulf",
+     "aliases": [
+      "Leyte Gulf"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Battle of Berlin",
+     "aliases": [
+      "Berlin"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Battle of the Coral Sea",
+     "aliases": [
+      "Coral Sea"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Battle of Monte Cassino",
+     "aliases": [
+      "Monte Cassino"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Operation Market Garden",
+     "aliases": [
+      "Market Garden",
+      "Arnhem"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Siege of Leningrad",
+     "aliases": [
+      "Leningrad"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Battle of Moscow",
+     "p": 0.00098
+    },
+    {
+     "main": "Battle of the Atlantic",
+     "p": 0.00085
+    },
+    {
+     "main": "Battle of Anzio",
+     "aliases": [
+      "Anzio"
+     ],
+     "p": 0.00074
+    },
+    {
+     "main": "Operation Barbarossa",
+     "aliases": [
+      "Barbarossa"
+     ],
+     "p": 0.00065
+    },
+    {
+     "main": "Battle of Kasserine Pass",
+     "aliases": [
+      "Kasserine Pass"
+     ],
+     "p": 0.00056
+    },
+    {
+     "main": "Battle of Imphal",
+     "aliases": [
+      "Imphal"
+     ],
+     "p": 0.00049
+    }
+   ]
+  },
+  {
+   "id": "world-history:cold-war-event",
+   "prompt": "Name an event of the Cold War.",
+   "topic": "Cold War",
+   "answers": [
+    {
+     "main": "Cuban Missile Crisis",
+     "p": 0.16
+    },
+    {
+     "main": "Fall of the Berlin Wall",
+     "aliases": [
+      "Berlin Wall"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Korean War",
+     "p": 0.12
+    },
+    {
+     "main": "Vietnam War",
+     "p": 0.1
+    },
+    {
+     "main": "Berlin Airlift",
+     "aliases": [
+      "Berlin Blockade"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Space Race",
+     "p": 0.039
+    },
+    {
+     "main": "Launch of Sputnik",
+     "aliases": [
+      "Sputnik"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Bay of Pigs Invasion",
+     "aliases": [
+      "Bay of Pigs"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Marshall Plan",
+     "p": 0.028
+    },
+    {
+     "main": "Truman Doctrine",
+     "p": 0.025
+    },
+    {
+     "main": "Soviet-Afghan War",
+     "aliases": [
+      "Soviet invasion of Afghanistan"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Hungarian Revolution of 1956",
+     "aliases": [
+      "Hungarian Revolution"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Prague Spring",
+     "p": 0.017
+    },
+    {
+     "main": "U-2 incident",
+     "p": 0.002
+    },
+    {
+     "main": "Moon landing",
+     "aliases": [
+      "Apollo 11"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Red Scare",
+     "aliases": [
+      "McCarthyism"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Formation of NATO",
+     "aliases": [
+      "NATO"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Iron Curtain speech",
+     "p": 0.0011
+    },
+    {
+     "main": "Détente",
+     "aliases": [
+      "Detente"
+     ],
+     "p": 0.00098
+    },
+    {
+     "main": "Strategic Defense Initiative",
+     "aliases": [
+      "Star Wars program",
+      "SDI"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "SALT I",
+     "aliases": [
+      "SALT",
+      "Strategic Arms Limitation Talks"
+     ],
+     "p": 0.00074
+    },
+    {
+     "main": "Able Archer 83",
+     "p": 0.00065
+    },
+    {
+     "main": "Dissolution of the Soviet Union",
+     "aliases": [
+      "Collapse of the Soviet Union",
+      "Fall of the Soviet Union"
+     ],
+     "p": 0.00056
+    }
+   ]
+  },
+  {
+   "id": "world-history:british-colony",
+   "prompt": "Name a country that was once a British colony or protectorate.",
+   "topic": "Imperialism",
+   "answers": [
+    {
+     "main": "India",
+     "p": 0.14
+    },
+    {
+     "main": "Australia",
+     "p": 0.12
+    },
+    {
+     "main": "Canada",
+     "p": 0.1
+    },
+    {
+     "main": "United States",
+     "aliases": [
+      "USA",
+      "America"
+     ],
+     "p": 0.088
+    },
+    {
+     "main": "New Zealand",
+     "p": 0.076
+    },
+    {
+     "main": "Nigeria",
+     "p": 0.065
+    },
+    {
+     "main": "Kenya",
+     "p": 0.056
+    },
+    {
+     "main": "South Africa",
+     "p": 0.033
+    },
+    {
+     "main": "Jamaica",
+     "p": 0.03
+    },
+    {
+     "main": "Egypt",
+     "p": 0.026
+    },
+    {
+     "main": "Ghana",
+     "aliases": [
+      "Gold Coast"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Singapore",
+     "p": 0.021
+    },
+    {
+     "main": "Malaysia",
+     "aliases": [
+      "Malaya"
+     ],
+     "p": 0.019
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.016
+    },
+    {
+     "main": "Hong Kong",
+     "p": 0.015
+    },
+    {
+     "main": "Sri Lanka",
+     "aliases": [
+      "Ceylon"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.0017
+    },
+    {
+     "main": "Uganda",
+     "p": 0.0014
+    },
+    {
+     "main": "Zimbabwe",
+     "aliases": [
+      "Rhodesia",
+      "Southern Rhodesia"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Myanmar",
+     "aliases": [
+      "Burma"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Zambia",
+     "aliases": [
+      "Northern Rhodesia"
+     ],
+     "p": 0.00095
+    },
+    {
+     "main": "Sudan",
+     "p": 0.00083
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.00072
+    },
+    {
+     "main": "Malta",
+     "p": 0.00063
+    },
+    {
+     "main": "Belize",
+     "aliases": [
+      "British Honduras"
+     ],
+     "p": 0.00054
+    },
+    {
+     "main": "Barbados",
+     "p": 0.00047
+    },
+    {
+     "main": "Bahamas",
+     "p": 0.00041
+    },
+    {
+     "main": "Guyana",
+     "aliases": [
+      "British Guiana"
+     ],
+     "p": 0.00036
+    },
+    {
+     "main": "Botswana",
+     "aliases": [
+      "Bechuanaland"
+     ],
+     "p": 0.00031
+    },
+    {
+     "main": "Tanzania",
+     "aliases": [
+      "Tanganyika"
+     ],
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "world-history:french-colony",
+   "prompt": "Name a country that was once a French colony, protectorate or mandate.",
+   "topic": "Imperialism",
+   "answers": [
+    {
+     "main": "Algeria",
+     "p": 0.15
+    },
+    {
+     "main": "Vietnam",
+     "p": 0.13
+    },
+    {
+     "main": "Haiti",
+     "aliases": [
+      "Saint-Domingue"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Senegal",
+     "p": 0.096
+    },
+    {
+     "main": "Morocco",
+     "p": 0.082
+    },
+    {
+     "main": "Tunisia",
+     "p": 0.071
+    },
+    {
+     "main": "Cambodia",
+     "p": 0.036
+    },
+    {
+     "main": "Laos",
+     "p": 0.032
+    },
+    {
+     "main": "Madagascar",
+     "p": 0.029
+    },
+    {
+     "main": "Mali",
+     "aliases": [
+      "French Sudan"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Ivory Coast",
+     "aliases": [
+      "Côte d'Ivoire",
+      "Cote d'Ivoire"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Lebanon",
+     "p": 0.02
+    },
+    {
+     "main": "Syria",
+     "p": 0.018
+    },
+    {
+     "main": "Chad",
+     "p": 0.016
+    },
+    {
+     "main": "Niger",
+     "p": 0.0018
+    },
+    {
+     "main": "Burkina Faso",
+     "aliases": [
+      "Upper Volta"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Guinea",
+     "p": 0.0014
+    },
+    {
+     "main": "Cameroon",
+     "p": 0.0012
+    },
+    {
+     "main": "Benin",
+     "aliases": [
+      "Dahomey"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Togo",
+     "p": 0.0009
+    },
+    {
+     "main": "Gabon",
+     "p": 0.00078
+    },
+    {
+     "main": "Mauritania",
+     "p": 0.00068
+    },
+    {
+     "main": "Djibouti",
+     "p": 0.00059
+    },
+    {
+     "main": "Central African Republic",
+     "p": 0.00052
+    },
+    {
+     "main": "Republic of the Congo",
+     "aliases": [
+      "Congo-Brazzaville"
+     ],
+     "p": 0.00045
+    },
+    {
+     "main": "Comoros",
+     "p": 0.00039
+    }
+   ]
+  },
+  {
+   "id": "world-history:greek-philosopher",
+   "prompt": "Name an ancient Greek philosopher.",
+   "topic": "Ancient World",
+   "answers": [
+    {
+     "main": "Socrates",
+     "p": 0.17
+    },
+    {
+     "main": "Plato",
+     "p": 0.14
+    },
+    {
+     "main": "Aristotle",
+     "p": 0.12
+    },
+    {
+     "main": "Pythagoras",
+     "p": 0.11
+    },
+    {
+     "main": "Diogenes",
+     "aliases": [
+      "Diogenes of Sinope"
+     ],
+     "p": 0.092
+    },
+    {
+     "main": "Epicurus",
+     "p": 0.04
+    },
+    {
+     "main": "Heraclitus",
+     "p": 0.036
+    },
+    {
+     "main": "Thales",
+     "aliases": [
+      "Thales of Miletus"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Zeno",
+     "aliases": [
+      "Zeno of Citium",
+      "Zeno of Elea"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Democritus",
+     "p": 0.025
+    },
+    {
+     "main": "Parmenides",
+     "p": 0.022
+    },
+    {
+     "main": "Anaximander",
+     "p": 0.02
+    },
+    {
+     "main": "Protagoras",
+     "p": 0.002
+    },
+    {
+     "main": "Empedocles",
+     "p": 0.0018
+    },
+    {
+     "main": "Hypatia",
+     "p": 0.0015
+    },
+    {
+     "main": "Epictetus",
+     "p": 0.0013
+    },
+    {
+     "main": "Anaxagoras",
+     "p": 0.0012
+    },
+    {
+     "main": "Plotinus",
+     "p": 0.001
+    },
+    {
+     "main": "Xenophanes",
+     "p": 0.00087
+    },
+    {
+     "main": "Anaximenes",
+     "p": 0.00076
+    },
+    {
+     "main": "Leucippus",
+     "p": 0.00066
+    },
+    {
+     "main": "Gorgias",
+     "p": 0.00057
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:african-kingdom",
+   "prompt": "Name an African kingdom or empire from before 1900.",
+   "topic": "Africa",
+   "answers": [
+    {
+     "main": "Mali Empire",
+     "aliases": [
+      "Mali"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Songhai Empire",
+     "aliases": [
+      "Songhai"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Ghana Empire",
+     "aliases": [
+      "Ghana",
+      "Wagadu"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Kingdom of Kush",
+     "aliases": [
+      "Kush"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Aksum",
+     "aliases": [
+      "Axum",
+      "Kingdom of Aksum"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Zulu Kingdom",
+     "aliases": [
+      "Zulu Empire",
+      "Zulu"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Great Zimbabwe",
+     "aliases": [
+      "Kingdom of Zimbabwe"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Kingdom of Kongo",
+     "aliases": [
+      "Kongo"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Kingdom of Benin",
+     "aliases": [
+      "Benin Empire",
+      "Benin"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Ashanti Empire",
+     "aliases": [
+      "Asante Empire",
+      "Ashanti"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Ethiopian Empire",
+     "aliases": [
+      "Ethiopia",
+      "Abyssinia"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Carthage",
+     "p": 0.02
+    },
+    {
+     "main": "Ancient Egypt",
+     "aliases": [
+      "Egypt"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Kanem-Bornu Empire",
+     "aliases": [
+      "Kanem-Bornu",
+      "Kanem",
+      "Bornu"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Kingdom of Dahomey",
+     "aliases": [
+      "Dahomey"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Oyo Empire",
+     "aliases": [
+      "Oyo"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Kingdom of Mutapa",
+     "aliases": [
+      "Mutapa",
+      "Monomotapa"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Buganda",
+     "p": 0.0011
+    },
+    {
+     "main": "Sokoto Caliphate",
+     "aliases": [
+      "Sokoto"
+     ],
+     "p": 0.00098
+    },
+    {
+     "main": "Nubia",
+     "p": 0.00085
+    },
+    {
+     "main": "Kilwa Sultanate",
+     "aliases": [
+      "Kilwa"
+     ],
+     "p": 0.00074
+    },
+    {
+     "main": "Kingdom of Mapungubwe",
+     "aliases": [
+      "Mapungubwe"
+     ],
+     "p": 0.00065
+    },
+    {
+     "main": "Ife",
+     "aliases": [
+      "Kingdom of Ife"
+     ],
+     "p": 0.00056
+    },
+    {
+     "main": "Kingdom of Ndongo",
+     "aliases": [
+      "Ndongo"
+     ],
+     "p": 0.00049
+    }
+   ]
+  },
+  {
+   "id": "world-history:african-ruler",
+   "prompt": "Name a ruler from African history.",
+   "topic": "Africa",
+   "answers": [
+    {
+     "main": "Mansa Musa",
+     "aliases": [
+      "Musa I"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Cleopatra",
+     "aliases": [
+      "Cleopatra VII"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Shaka Zulu",
+     "aliases": [
+      "Shaka"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Ramses II",
+     "aliases": [
+      "Ramesses II",
+      "Ramses the Great"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Tutankhamun",
+     "aliases": [
+      "King Tut"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Sundiata Keita",
+     "aliases": [
+      "Sundiata",
+      "Sunjata"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Hannibal",
+     "aliases": [
+      "Hannibal Barca"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Haile Selassie",
+     "p": 0.031
+    },
+    {
+     "main": "Menelik II",
+     "aliases": [
+      "Menelik"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Hatshepsut",
+     "p": 0.025
+    },
+    {
+     "main": "Askia Muhammad",
+     "aliases": [
+      "Askia the Great",
+      "Askia Muhammad I"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Queen Nzinga",
+     "aliases": [
+      "Nzinga",
+      "Njinga",
+      "Nzinga of Ndongo"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Sonni Ali",
+     "aliases": [
+      "Sunni Ali"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Akhenaten",
+     "p": 0.002
+    },
+    {
+     "main": "Nefertiti",
+     "p": 0.0017
+    },
+    {
+     "main": "Yaa Asantewaa",
+     "p": 0.0015
+    },
+    {
+     "main": "Cetshwayo",
+     "p": 0.0013
+    },
+    {
+     "main": "Ezana",
+     "aliases": [
+      "Ezana of Axum"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Moshoeshoe I",
+     "aliases": [
+      "Moshoeshoe"
+     ],
+     "p": 0.00098
+    },
+    {
+     "main": "Osei Tutu",
+     "p": 0.00085
+    },
+    {
+     "main": "Samori Ture",
+     "aliases": [
+      "Samory Toure"
+     ],
+     "p": 0.00074
+    },
+    {
+     "main": "Ewuare",
+     "aliases": [
+      "Ewuare the Great"
+     ],
+     "p": 0.00065
+    },
+    {
+     "main": "Tewodros II",
+     "p": 0.00056
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:historic-document",
+   "prompt": "Name a famous historical document, law code or declaration.",
+   "topic": "Documents",
+   "answers": [
+    {
+     "main": "Magna Carta",
+     "p": 0.17
+    },
+    {
+     "main": "Code of Hammurabi",
+     "aliases": [
+      "Hammurabi's Code"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Declaration of Independence",
+     "p": 0.12
+    },
+    {
+     "main": "Twelve Tables",
+     "aliases": [
+      "Law of the Twelve Tables"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Justinian Code",
+     "aliases": [
+      "Corpus Juris Civilis",
+      "Code of Justinian"
+     ],
+     "p": 0.092
+    },
+    {
+     "main": "Napoleonic Code",
+     "aliases": [
+      "Code Napoleon",
+      "Civil Code"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Declaration of the Rights of Man and of the Citizen",
+     "aliases": [
+      "Declaration of the Rights of Man"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "English Bill of Rights",
+     "aliases": [
+      "Bill of Rights"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Universal Declaration of Human Rights",
+     "p": 0.028
+    },
+    {
+     "main": "Communist Manifesto",
+     "aliases": [
+      "The Communist Manifesto"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Ninety-five Theses",
+     "aliases": [
+      "95 Theses"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "United States Constitution",
+     "aliases": [
+      "US Constitution",
+      "Constitution"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Edict of Nantes",
+     "p": 0.002
+    },
+    {
+     "main": "Edict of Milan",
+     "p": 0.0018
+    },
+    {
+     "main": "Balfour Declaration",
+     "p": 0.0015
+    },
+    {
+     "main": "Atlantic Charter",
+     "p": 0.0013
+    },
+    {
+     "main": "Declaration of the Rights of Woman",
+     "aliases": [
+      "Declaration of the Rights of Woman and the Female Citizen"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Laws of Manu",
+     "aliases": [
+      "Manusmriti"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Domesday Book",
+     "p": 0.00087
+    },
+    {
+     "main": "Petition of Right",
+     "p": 0.00076
+    },
+    {
+     "main": "Emancipation Manifesto",
+     "p": 0.00066
+    },
+    {
+     "main": "Charter of the United Nations",
+     "aliases": [
+      "UN Charter"
+     ],
+     "p": 0.00057
+    }
+   ],
+   "decoys": [
+    "Treaty of Versailles",
+    "Mayflower"
+   ]
+  },
+  {
+   "id": "world-history:historic-treaty",
+   "prompt": "Name a treaty from world history.",
+   "topic": "Documents",
+   "answers": [
+    {
+     "main": "Treaty of Versailles",
+     "p": 0.15
+    },
+    {
+     "main": "Treaty of Paris",
+     "p": 0.13
+    },
+    {
+     "main": "Peace of Westphalia",
+     "aliases": [
+      "Treaty of Westphalia"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Treaty of Tordesillas",
+     "p": 0.096
+    },
+    {
+     "main": "Treaty of Nanjing",
+     "aliases": [
+      "Treaty of Nanking"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Treaty of Brest-Litovsk",
+     "p": 0.071
+    },
+    {
+     "main": "Treaty of Ghent",
+     "p": 0.036
+    },
+    {
+     "main": "Treaty of Utrecht",
+     "p": 0.032
+    },
+    {
+     "main": "Treaty of Kanagawa",
+     "p": 0.029
+    },
+    {
+     "main": "Treaty of Guadalupe Hidalgo",
+     "p": 0.025
+    },
+    {
+     "main": "Treaty of Shimonoseki",
+     "p": 0.023
+    },
+    {
+     "main": "Treaty of Waitangi",
+     "p": 0.02
+    },
+    {
+     "main": "Treaty of Rome",
+     "p": 0.018
+    },
+    {
+     "main": "Maastricht Treaty",
+     "aliases": [
+      "Treaty of Maastricht"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "North Atlantic Treaty",
+     "p": 0.0018
+    },
+    {
+     "main": "Warsaw Pact",
+     "p": 0.0016
+    },
+    {
+     "main": "Treaty of Verdun",
+     "p": 0.0014
+    },
+    {
+     "main": "Treaty of Trianon",
+     "p": 0.0012
+    },
+    {
+     "main": "Treaty of Sèvres",
+     "aliases": [
+      "Treaty of Sevres"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Treaty of Lausanne",
+     "p": 0.0009
+    },
+    {
+     "main": "Treaty of Nerchinsk",
+     "p": 0.00078
+    },
+    {
+     "main": "Treaty of Tianjin",
+     "aliases": [
+      "Treaty of Tientsin"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Treaty of Portsmouth",
+     "p": 0.00059
+    },
+    {
+     "main": "Nuclear Non-Proliferation Treaty",
+     "aliases": [
+      "Non-Proliferation Treaty",
+      "NPT"
+     ],
+     "p": 0.00052
+    },
+    {
+     "main": "Molotov-Ribbentrop Pact",
+     "aliases": [
+      "Nazi-Soviet Pact"
+     ],
+     "p": 0.00045
+    }
+   ],
+   "decoys": [
+    "Magna Carta",
+    "Congress of Vienna"
+   ]
+  },
+  {
+   "id": "world-history:scientific-revolution",
+   "prompt": "Name a figure of the Scientific Revolution.",
+   "topic": "Early Modern Europe",
+   "answers": [
+    {
+     "main": "Galileo Galilei",
+     "aliases": [
+      "Galileo"
+     ],
+     "p": 0.19
+    },
+    {
+     "main": "Isaac Newton",
+     "aliases": [
+      "Newton"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Nicolaus Copernicus",
+     "aliases": [
+      "Copernicus"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Johannes Kepler",
+     "aliases": [
+      "Kepler"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Tycho Brahe",
+     "aliases": [
+      "Brahe"
+     ],
+     "p": 0.046
+    },
+    {
+     "main": "Francis Bacon",
+     "aliases": [
+      "Bacon"
+     ],
+     "p": 0.041
+    },
+    {
+     "main": "René Descartes",
+     "aliases": [
+      "Rene Descartes",
+      "Descartes"
+     ],
+     "p": 0.037
+    },
+    {
+     "main": "Robert Boyle",
+     "aliases": [
+      "Boyle"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "William Harvey",
+     "aliases": [
+      "Harvey"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Andreas Vesalius",
+     "aliases": [
+      "Vesalius"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Antonie van Leeuwenhoek",
+     "aliases": [
+      "Leeuwenhoek"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Robert Hooke",
+     "aliases": [
+      "Hooke"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Christiaan Huygens",
+     "aliases": [
+      "Huygens"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Blaise Pascal",
+     "aliases": [
+      "Pascal"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Gottfried Wilhelm Leibniz",
+     "aliases": [
+      "Leibniz"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Paracelsus",
+     "p": 0.0012
+    },
+    {
+     "main": "Edmond Halley",
+     "aliases": [
+      "Halley"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Evangelista Torricelli",
+     "aliases": [
+      "Torricelli"
+     ],
+     "p": 0.00088
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:columbian-exchange",
+   "prompt": "Name a crop or animal that crossed the Atlantic in the Columbian Exchange.",
+   "topic": "Early Modern World",
+   "answers": [
+    {
+     "main": "Potato",
+     "aliases": [
+      "Potatoes"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Corn",
+     "aliases": [
+      "Maize"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Horse",
+     "aliases": [
+      "Horses"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Tomato",
+     "aliases": [
+      "Tomatoes"
+     ],
+     "p": 0.093
+    },
+    {
+     "main": "Cattle",
+     "aliases": [
+      "Cows",
+      "Cow"
+     ],
+     "p": 0.08
+    },
+    {
+     "main": "Wheat",
+     "p": 0.069
+    },
+    {
+     "main": "Sugarcane",
+     "aliases": [
+      "Sugar",
+      "Sugar cane"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Tobacco",
+     "p": 0.031
+    },
+    {
+     "main": "Pigs",
+     "aliases": [
+      "Pig",
+      "Hogs"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Cacao",
+     "aliases": [
+      "Cocoa",
+      "Chocolate"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Coffee",
+     "p": 0.022
+    },
+    {
+     "main": "Rice",
+     "p": 0.02
+    },
+    {
+     "main": "Chili peppers",
+     "aliases": [
+      "Peppers",
+      "Chili pepper",
+      "Chilies"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Turkey",
+     "aliases": [
+      "Turkeys"
+     ],
+     "p": 0.015
+    },
+    {
+     "main": "Sheep",
+     "p": 0.014
+    },
+    {
+     "main": "Chickens",
+     "aliases": [
+      "Chicken"
+     ],
+     "p": 0.012
+    },
+    {
+     "main": "Beans",
+     "p": 0.0017
+    },
+    {
+     "main": "Squash",
+     "aliases": [
+      "Pumpkins"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Peanuts",
+     "aliases": [
+      "Peanut"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Bananas",
+     "aliases": [
+      "Banana"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Cassava",
+     "aliases": [
+      "Manioc"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Pineapple",
+     "p": 0.00087
+    },
+    {
+     "main": "Sweet potato",
+     "aliases": [
+      "Sweet potatoes"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Vanilla",
+     "p": 0.00066
+    },
+    {
+     "main": "Goats",
+     "aliases": [
+      "Goat"
+     ],
+     "p": 0.00057
+    },
+    {
+     "main": "Grapes",
+     "p": 0.0005
+    },
+    {
+     "main": "Oats",
+     "p": 0.00043
+    },
+    {
+     "main": "Barley",
+     "p": 0.00038
+    },
+    {
+     "main": "Avocado",
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "world-history:historic-epidemic",
+   "prompt": "Name a disease behind a historic epidemic or pandemic.",
+   "topic": "Global Connections",
+   "answers": [
+    {
+     "main": "Black Death",
+     "aliases": [
+      "Bubonic plague",
+      "Plague"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Smallpox",
+     "p": 0.14
+    },
+    {
+     "main": "Spanish flu",
+     "aliases": [
+      "1918 flu",
+      "Influenza",
+      "Flu"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "COVID-19",
+     "aliases": [
+      "Covid",
+      "Coronavirus"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Cholera",
+     "p": 0.092
+    },
+    {
+     "main": "Malaria",
+     "p": 0.04
+    },
+    {
+     "main": "Measles",
+     "p": 0.036
+    },
+    {
+     "main": "Yellow fever",
+     "p": 0.032
+    },
+    {
+     "main": "HIV/AIDS",
+     "aliases": [
+      "AIDS",
+      "HIV"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Typhus",
+     "p": 0.025
+    },
+    {
+     "main": "Tuberculosis",
+     "aliases": [
+      "TB",
+      "Consumption"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Polio",
+     "p": 0.02
+    },
+    {
+     "main": "Leprosy",
+     "p": 0.002
+    },
+    {
+     "main": "Syphilis",
+     "p": 0.0018
+    },
+    {
+     "main": "Typhoid",
+     "aliases": [
+      "Typhoid fever"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Ebola",
+     "p": 0.0013
+    },
+    {
+     "main": "Dysentery",
+     "p": 0.0012
+    },
+    {
+     "main": "Diphtheria",
+     "p": 0.001
+    },
+    {
+     "main": "Antonine Plague",
+     "p": 0.00087
+    },
+    {
+     "main": "Plague of Justinian",
+     "p": 0.00076
+    },
+    {
+     "main": "Asian flu",
+     "p": 0.00066
+    },
+    {
+     "main": "Hong Kong flu",
+     "p": 0.00057
+    }
+   ]
+  },
+  {
+   "id": "world-history:industrial-invention",
+   "prompt": "Name an invention of the Industrial Revolution.",
+   "topic": "Industrialization",
+   "answers": [
+    {
+     "main": "Steam engine",
+     "p": 0.15
+    },
+    {
+     "main": "Spinning jenny",
+     "p": 0.13
+    },
+    {
+     "main": "Cotton gin",
+     "p": 0.11
+    },
+    {
+     "main": "Telegraph",
+     "p": 0.096
+    },
+    {
+     "main": "Steam locomotive",
+     "aliases": [
+      "Locomotive",
+      "Railroad",
+      "Railway",
+      "Train"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Light bulb",
+     "aliases": [
+      "Incandescent light bulb"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "Telephone",
+     "p": 0.036
+    },
+    {
+     "main": "Power loom",
+     "p": 0.032
+    },
+    {
+     "main": "Water frame",
+     "p": 0.029
+    },
+    {
+     "main": "Steamboat",
+     "aliases": [
+      "Steamship"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Sewing machine",
+     "p": 0.023
+    },
+    {
+     "main": "Bessemer process",
+     "p": 0.02
+    },
+    {
+     "main": "Flying shuttle",
+     "p": 0.018
+    },
+    {
+     "main": "Spinning mule",
+     "p": 0.016
+    },
+    {
+     "main": "Interchangeable parts",
+     "p": 0.0018
+    },
+    {
+     "main": "Dynamite",
+     "p": 0.0016
+    },
+    {
+     "main": "Internal combustion engine",
+     "p": 0.0014
+    },
+    {
+     "main": "Mechanical reaper",
+     "aliases": [
+      "Reaper"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Vulcanized rubber",
+     "p": 0.001
+    },
+    {
+     "main": "Electric generator",
+     "aliases": [
+      "Dynamo"
+     ],
+     "p": 0.0009
+    },
+    {
+     "main": "Typewriter",
+     "p": 0.00078
+    },
+    {
+     "main": "Seed drill",
+     "p": 0.00068
+    },
+    {
+     "main": "Camera",
+     "aliases": [
+      "Photography"
+     ],
+     "p": 0.00059
+    },
+    {
+     "main": "Jacquard loom",
+     "p": 0.00052
+    },
+    {
+     "main": "Puddling process",
+     "p": 0.00045
+    },
+    {
+     "main": "Steam hammer",
+     "p": 0.00039
+    }
+   ]
+  },
+  {
+   "id": "world-history:cold-war-figure",
+   "prompt": "Name a figure from the Cold War.",
+   "topic": "Cold War",
+   "answers": [
+    {
+     "main": "John F. Kennedy",
+     "aliases": [
+      "JFK",
+      "Kennedy"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Nikita Khrushchev",
+     "aliases": [
+      "Khrushchev"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Ronald Reagan",
+     "aliases": [
+      "Reagan"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Mikhail Gorbachev",
+     "aliases": [
+      "Gorbachev"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Fidel Castro",
+     "aliases": [
+      "Castro"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Joseph Stalin",
+     "aliases": [
+      "Stalin"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Harry Truman",
+     "aliases": [
+      "Truman"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Richard Nixon",
+     "aliases": [
+      "Nixon"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Dwight D. Eisenhower",
+     "aliases": [
+      "Eisenhower"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Mao Zedong",
+     "aliases": [
+      "Mao"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Leonid Brezhnev",
+     "aliases": [
+      "Brezhnev"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Che Guevara",
+     "aliases": [
+      "Che"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Ho Chi Minh",
+     "p": 0.018
+    },
+    {
+     "main": "Margaret Thatcher",
+     "aliases": [
+      "Thatcher"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Kim Il Sung",
+     "aliases": [
+      "Kim Il-sung"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Joseph McCarthy",
+     "aliases": [
+      "McCarthy"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Lech Wałęsa",
+     "aliases": [
+      "Lech Walesa",
+      "Walesa"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Pope John Paul II",
+     "aliases": [
+      "John Paul II"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Henry Kissinger",
+     "aliases": [
+      "Kissinger"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Deng Xiaoping",
+     "p": 0.001
+    },
+    {
+     "main": "Willy Brandt",
+     "aliases": [
+      "Brandt"
+     ],
+     "p": 0.00088
+    },
+    {
+     "main": "Josip Broz Tito",
+     "aliases": [
+      "Tito"
+     ],
+     "p": 0.00077
+    },
+    {
+     "main": "Gamal Abdel Nasser",
+     "aliases": [
+      "Nasser"
+     ],
+     "p": 0.00067
+    },
+    {
+     "main": "Jawaharlal Nehru",
+     "aliases": [
+      "Nehru"
+     ],
+     "p": 0.00058
+    },
+    {
+     "main": "Erich Honecker",
+     "aliases": [
+      "Honecker"
+     ],
+     "p": 0.00051
+    },
+    {
+     "main": "Yuri Andropov",
+     "aliases": [
+      "Andropov"
+     ],
+     "p": 0.00044
+    },
+    {
+     "main": "Imre Nagy",
+     "p": 0.00038
+    },
+    {
+     "main": "Alexander Dubček",
+     "aliases": [
+      "Alexander Dubcek",
+      "Dubcek"
+     ],
+     "p": 0.00033
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:islamic-empire",
+   "prompt": "Name a caliphate or Islamic empire.",
+   "topic": "Empires",
+   "answers": [
+    {
+     "main": "Ottoman Empire",
+     "aliases": [
+      "Ottomans"
+     ],
+     "p": 0.19
+    },
+    {
+     "main": "Umayyad Caliphate",
+     "aliases": [
+      "Umayyads",
+      "Umayyad"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Abbasid Caliphate",
+     "aliases": [
+      "Abbasids",
+      "Abbasid"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Rashidun Caliphate",
+     "aliases": [
+      "Rashidun"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Mughal Empire",
+     "aliases": [
+      "Mughals"
+     ],
+     "p": 0.046
+    },
+    {
+     "main": "Safavid Empire",
+     "aliases": [
+      "Safavids"
+     ],
+     "p": 0.041
+    },
+    {
+     "main": "Fatimid Caliphate",
+     "aliases": [
+      "Fatimids"
+     ],
+     "p": 0.037
+    },
+    {
+     "main": "Seljuk Empire",
+     "aliases": [
+      "Seljuks",
+      "Seljuk Turks"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Mamluk Sultanate",
+     "aliases": [
+      "Mamluks"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Delhi Sultanate",
+     "p": 0.026
+    },
+    {
+     "main": "Mali Empire",
+     "aliases": [
+      "Mali"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Songhai Empire",
+     "aliases": [
+      "Songhai"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Almoravid dynasty",
+     "aliases": [
+      "Almoravids"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Almohad Caliphate",
+     "aliases": [
+      "Almohads"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Ayyubid dynasty",
+     "aliases": [
+      "Ayyubids"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Sokoto Caliphate",
+     "p": 0.0012
+    },
+    {
+     "main": "Caliphate of Córdoba",
+     "aliases": [
+      "Caliphate of Cordoba",
+      "Emirate of Cordoba"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Ghaznavid Empire",
+     "aliases": [
+      "Ghaznavids"
+     ],
+     "p": 0.00087
+    },
+    {
+     "main": "Timurid Empire",
+     "aliases": [
+      "Timurids"
+     ],
+     "p": 0.00076
+    }
+   ]
+  },
+  {
+   "id": "world-history:japanese-period",
+   "prompt": "Name a period of Japanese history or a Japanese shogunate.",
+   "topic": "East Asia",
+   "answers": [
+    {
+     "main": "Edo period",
+     "aliases": [
+      "Edo",
+      "Tokugawa shogunate",
+      "Tokugawa"
+     ],
+     "p": 0.2
+    },
+    {
+     "main": "Meiji era",
+     "aliases": [
+      "Meiji",
+      "Meiji period"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Heian period",
+     "aliases": [
+      "Heian"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Kamakura shogunate",
+     "aliases": [
+      "Kamakura",
+      "Kamakura period"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Sengoku period",
+     "aliases": [
+      "Sengoku",
+      "Warring States period"
+     ],
+     "p": 0.048
+    },
+    {
+     "main": "Muromachi period",
+     "aliases": [
+      "Muromachi",
+      "Ashikaga shogunate",
+      "Ashikaga"
+     ],
+     "p": 0.043
+    },
+    {
+     "main": "Nara period",
+     "aliases": [
+      "Nara"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "Showa era",
+     "aliases": [
+      "Showa"
+     ],
+     "p": 0.034
+    },
+    {
+     "main": "Taisho era",
+     "aliases": [
+      "Taisho"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Heisei era",
+     "aliases": [
+      "Heisei"
+     ],
+     "p": 0.0024
+    },
+    {
+     "main": "Jomon period",
+     "aliases": [
+      "Jomon"
+     ],
+     "p": 0.0021
+    },
+    {
+     "main": "Yayoi period",
+     "aliases": [
+      "Yayoi"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Kofun period",
+     "aliases": [
+      "Kofun"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Asuka period",
+     "aliases": [
+      "Asuka"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Azuchi-Momoyama period",
+     "aliases": [
+      "Azuchi-Momoyama"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Reiwa era",
+     "aliases": [
+      "Reiwa"
+     ],
+     "p": 0.001
+    }
+   ]
+  },
+  {
+   "id": "world-history:indian-empire",
+   "prompt": "Name an Indian empire or dynasty.",
+   "topic": "South Asia",
+   "answers": [
+    {
+     "main": "Mughal Empire",
+     "aliases": [
+      "Mughals",
+      "Mughal"
+     ],
+     "p": 0.19
+    },
+    {
+     "main": "Maurya Empire",
+     "aliases": [
+      "Maurya",
+      "Mauryan Empire"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Gupta Empire",
+     "aliases": [
+      "Gupta"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "British Raj",
+     "aliases": [
+      "Raj"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Delhi Sultanate",
+     "p": 0.046
+    },
+    {
+     "main": "Maratha Empire",
+     "aliases": [
+      "Marathas",
+      "Maratha Confederacy"
+     ],
+     "p": 0.041
+    },
+    {
+     "main": "Chola dynasty",
+     "aliases": [
+      "Chola",
+      "Cholas"
+     ],
+     "p": 0.037
+    },
+    {
+     "main": "Vijayanagara Empire",
+     "aliases": [
+      "Vijayanagara"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Kushan Empire",
+     "aliases": [
+      "Kushans",
+      "Kushan"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Sikh Empire",
+     "p": 0.026
+    },
+    {
+     "main": "Satavahana dynasty",
+     "aliases": [
+      "Satavahana"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Pala Empire",
+     "aliases": [
+      "Pala"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Chalukya dynasty",
+     "aliases": [
+      "Chalukyas",
+      "Chalukya"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Rashtrakuta dynasty",
+     "aliases": [
+      "Rashtrakuta"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Pandya dynasty",
+     "aliases": [
+      "Pandya"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Pallava dynasty",
+     "aliases": [
+      "Pallava"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Lodi dynasty",
+     "aliases": [
+      "Lodi"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Shunga Empire",
+     "aliases": [
+      "Shunga"
+     ],
+     "p": 0.00087
+    },
+    {
+     "main": "Harsha's empire",
+     "aliases": [
+      "Harsha",
+      "Vardhana dynasty"
+     ],
+     "p": 0.00076
+    }
+   ]
+  },
+  {
+   "id": "world-history:indian-figure",
+   "prompt": "Name a figure from Indian history.",
+   "topic": "South Asia",
+   "answers": [
+    {
+     "main": "Mahatma Gandhi",
+     "aliases": [
+      "Gandhi",
+      "Mohandas Gandhi"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Jawaharlal Nehru",
+     "aliases": [
+      "Nehru"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Ashoka",
+     "aliases": [
+      "Ashoka the Great",
+      "Asoka"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Akbar",
+     "aliases": [
+      "Akbar the Great"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Shah Jahan",
+     "p": 0.09
+    },
+    {
+     "main": "Siddhartha Gautama",
+     "aliases": [
+      "Buddha",
+      "Gautama Buddha"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Indira Gandhi",
+     "p": 0.035
+    },
+    {
+     "main": "Babur",
+     "p": 0.031
+    },
+    {
+     "main": "Aurangzeb",
+     "p": 0.028
+    },
+    {
+     "main": "Chandragupta Maurya",
+     "p": 0.025
+    },
+    {
+     "main": "Muhammad Ali Jinnah",
+     "aliases": [
+      "Jinnah"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "B. R. Ambedkar",
+     "aliases": [
+      "Ambedkar",
+      "Bhimrao Ambedkar"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Rani Lakshmibai",
+     "aliases": [
+      "Rani of Jhansi",
+      "Lakshmibai"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Shivaji",
+     "p": 0.002
+    },
+    {
+     "main": "Subhas Chandra Bose",
+     "aliases": [
+      "Netaji"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Tipu Sultan",
+     "p": 0.0015
+    },
+    {
+     "main": "Bhagat Singh",
+     "p": 0.0013
+    },
+    {
+     "main": "Vallabhbhai Patel",
+     "aliases": [
+      "Sardar Patel"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Guru Nanak",
+     "p": 0.00098
+    },
+    {
+     "main": "Ranjit Singh",
+     "aliases": [
+      "Maharaja Ranjit Singh"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "Humayun",
+     "p": 0.00074
+    },
+    {
+     "main": "Jahangir",
+     "p": 0.00065
+    },
+    {
+     "main": "Chandragupta II",
+     "p": 0.00056
+    },
+    {
+     "main": "Ram Mohan Roy",
+     "aliases": [
+      "Raja Ram Mohan Roy"
+     ],
+     "p": 0.00049
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:chinese-figure",
+   "prompt": "Name a figure from Chinese history.",
+   "topic": "East Asia",
+   "answers": [
+    {
+     "main": "Confucius",
+     "aliases": [
+      "Kongzi"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Mao Zedong",
+     "aliases": [
+      "Mao",
+      "Chairman Mao",
+      "Mao Tse-tung"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Qin Shi Huang",
+     "aliases": [
+      "Shi Huangdi",
+      "First Emperor"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Sun Yat-sen",
+     "p": 0.1
+    },
+    {
+     "main": "Chiang Kai-shek",
+     "p": 0.09
+    },
+    {
+     "main": "Deng Xiaoping",
+     "p": 0.039
+    },
+    {
+     "main": "Kublai Khan",
+     "p": 0.035
+    },
+    {
+     "main": "Laozi",
+     "aliases": [
+      "Lao Tzu",
+      "Lao-tzu"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Zheng He",
+     "aliases": [
+      "Cheng Ho"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Empress Dowager Cixi",
+     "aliases": [
+      "Cixi"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Sun Tzu",
+     "aliases": [
+      "Sunzi"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Wu Zetian",
+     "aliases": [
+      "Empress Wu"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Puyi",
+     "aliases": [
+      "Last Emperor"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Zhou Enlai",
+     "p": 0.002
+    },
+    {
+     "main": "Hongwu Emperor",
+     "aliases": [
+      "Zhu Yuanzhang"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Kangxi Emperor",
+     "aliases": [
+      "Kangxi"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Yongle Emperor",
+     "aliases": [
+      "Yongle"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Emperor Wu of Han",
+     "aliases": [
+      "Han Wudi"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Liu Bang",
+     "aliases": [
+      "Emperor Gaozu of Han"
+     ],
+     "p": 0.00098
+    },
+    {
+     "main": "Mencius",
+     "aliases": [
+      "Mengzi"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "Hong Xiuquan",
+     "p": 0.00074
+    },
+    {
+     "main": "Cao Cao",
+     "p": 0.00065
+    },
+    {
+     "main": "Qianlong Emperor",
+     "aliases": [
+      "Qianlong"
+     ],
+     "p": 0.00056
+    },
+    {
+     "main": "Lin Zexu",
+     "p": 0.00049
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:war-before-1900",
+   "prompt": "Name a war fought before 1900.",
+   "topic": "Conflicts",
+   "answers": [
+    {
+     "main": "American Revolutionary War",
+     "aliases": [
+      "Revolutionary War",
+      "American Revolution",
+      "War of Independence"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "American Civil War",
+     "aliases": [
+      "Civil War"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Hundred Years' War",
+     "aliases": [
+      "Hundred Years War"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Crusades",
+     "aliases": [
+      "The Crusades"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "Napoleonic Wars",
+     "p": 0.082
+    },
+    {
+     "main": "Thirty Years' War",
+     "aliases": [
+      "Thirty Years War"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "Peloponnesian War",
+     "p": 0.036
+    },
+    {
+     "main": "Punic Wars",
+     "aliases": [
+      "Punic War"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Seven Years' War",
+     "aliases": [
+      "Seven Years War",
+      "French and Indian War"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "War of 1812",
+     "p": 0.025
+    },
+    {
+     "main": "Opium Wars",
+     "aliases": [
+      "Opium War",
+      "First Opium War"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Wars of the Roses",
+     "p": 0.02
+    },
+    {
+     "main": "Crimean War",
+     "p": 0.018
+    },
+    {
+     "main": "Franco-Prussian War",
+     "p": 0.016
+    },
+    {
+     "main": "Greco-Persian Wars",
+     "aliases": [
+      "Persian Wars"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Mexican-American War",
+     "p": 0.0016
+    },
+    {
+     "main": "Spanish-American War",
+     "p": 0.0014
+    },
+    {
+     "main": "Taiping Rebellion",
+     "p": 0.0012
+    },
+    {
+     "main": "Anglo-Zulu War",
+     "aliases": [
+      "Zulu War"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "War of the Spanish Succession",
+     "p": 0.0009
+    },
+    {
+     "main": "First Sino-Japanese War",
+     "aliases": [
+      "Sino-Japanese War"
+     ],
+     "p": 0.00078
+    },
+    {
+     "main": "Austro-Prussian War",
+     "aliases": [
+      "Seven Weeks' War"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Russo-Turkish War",
+     "p": 0.00059
+    },
+    {
+     "main": "Paraguayan War",
+     "aliases": [
+      "War of the Triple Alliance"
+     ],
+     "p": 0.00052
+    },
+    {
+     "main": "Boshin War",
+     "p": 0.00045
+    }
+   ]
+  },
+  {
+   "id": "world-history:war-after-1900",
+   "prompt": "Name a war fought after 1900.",
+   "topic": "Conflicts",
+   "answers": [
+    {
+     "main": "World War I",
+     "aliases": [
+      "WWI",
+      "First World War",
+      "Great War"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "World War II",
+     "aliases": [
+      "WWII",
+      "Second World War"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Vietnam War",
+     "p": 0.11
+    },
+    {
+     "main": "Korean War",
+     "p": 0.096
+    },
+    {
+     "main": "Gulf War",
+     "aliases": [
+      "Persian Gulf War"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Iraq War",
+     "p": 0.071
+    },
+    {
+     "main": "War in Afghanistan",
+     "aliases": [
+      "Afghanistan War"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Spanish Civil War",
+     "p": 0.032
+    },
+    {
+     "main": "Russo-Japanese War",
+     "p": 0.029
+    },
+    {
+     "main": "Six-Day War",
+     "p": 0.025
+    },
+    {
+     "main": "Yom Kippur War",
+     "p": 0.023
+    },
+    {
+     "main": "Falklands War",
+     "p": 0.02
+    },
+    {
+     "main": "Iran-Iraq War",
+     "p": 0.018
+    },
+    {
+     "main": "Chinese Civil War",
+     "p": 0.016
+    },
+    {
+     "main": "Russian Civil War",
+     "p": 0.0018
+    },
+    {
+     "main": "Bosnian War",
+     "p": 0.0016
+    },
+    {
+     "main": "Soviet-Afghan War",
+     "p": 0.0014
+    },
+    {
+     "main": "Winter War",
+     "p": 0.0012
+    },
+    {
+     "main": "Balkan Wars",
+     "p": 0.001
+    },
+    {
+     "main": "Algerian War",
+     "aliases": [
+      "Algerian War of Independence"
+     ],
+     "p": 0.0009
+    },
+    {
+     "main": "Russo-Ukrainian War",
+     "aliases": [
+      "War in Ukraine"
+     ],
+     "p": 0.00078
+    },
+    {
+     "main": "Nigerian Civil War",
+     "aliases": [
+      "Biafran War"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Indo-Pakistani War of 1971",
+     "aliases": [
+      "Indo-Pakistani War"
+     ],
+     "p": 0.00059
+    },
+    {
+     "main": "Chaco War",
+     "p": 0.00052
+    },
+    {
+     "main": "Second Boer War",
+     "aliases": [
+      "Boer War"
+     ],
+     "p": 0.00045
+    },
+    {
+     "main": "Rwandan Civil War",
+     "p": 0.00039
+    }
+   ]
+  },
+  {
+   "id": "world-history:authoritarian-ruler",
+   "prompt": "Name an authoritarian ruler of the 20th century.",
+   "topic": "20th Century",
+   "answers": [
+    {
+     "main": "Adolf Hitler",
+     "aliases": [
+      "Hitler"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Joseph Stalin",
+     "aliases": [
+      "Stalin"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Benito Mussolini",
+     "aliases": [
+      "Mussolini"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Mao Zedong",
+     "aliases": [
+      "Mao"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "Francisco Franco",
+     "aliases": [
+      "Franco"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Pol Pot",
+     "p": 0.071
+    },
+    {
+     "main": "Saddam Hussein",
+     "aliases": [
+      "Saddam"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Idi Amin",
+     "p": 0.032
+    },
+    {
+     "main": "Kim Il Sung",
+     "aliases": [
+      "Kim Il-sung"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Augusto Pinochet",
+     "aliases": [
+      "Pinochet"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Fidel Castro",
+     "aliases": [
+      "Castro"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Muammar Gaddafi",
+     "aliases": [
+      "Gaddafi",
+      "Qaddafi"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Nicolae Ceaușescu",
+     "aliases": [
+      "Nicolae Ceausescu",
+      "Ceausescu"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Mobutu Sese Seko",
+     "aliases": [
+      "Mobutu"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Ferdinand Marcos",
+     "aliases": [
+      "Marcos"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Kim Jong Il",
+     "aliases": [
+      "Kim Jong-il"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Suharto",
+     "p": 0.0014
+    },
+    {
+     "main": "António de Oliveira Salazar",
+     "aliases": [
+      "Salazar"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Rafael Trujillo",
+     "aliases": [
+      "Trujillo"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Fulgencio Batista",
+     "aliases": [
+      "Batista"
+     ],
+     "p": 0.0009
+    },
+    {
+     "main": "Anastasio Somoza",
+     "aliases": [
+      "Somoza"
+     ],
+     "p": 0.00078
+    },
+    {
+     "main": "Enver Hoxha",
+     "aliases": [
+      "Hoxha"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Mengistu Haile Mariam",
+     "aliases": [
+      "Mengistu"
+     ],
+     "p": 0.00059
+    },
+    {
+     "main": "Hafez al-Assad",
+     "p": 0.00052
+    },
+    {
+     "main": "Ayatollah Khomeini",
+     "aliases": [
+      "Khomeini"
+     ],
+     "p": 0.00045
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:independence-leader",
+   "prompt": "Name a leader of an independence movement in Africa or Asia.",
+   "topic": "Decolonization",
+   "answers": [
+    {
+     "main": "Mahatma Gandhi",
+     "aliases": [
+      "Gandhi"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Jawaharlal Nehru",
+     "aliases": [
+      "Nehru"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Ho Chi Minh",
+     "p": 0.11
+    },
+    {
+     "main": "Kwame Nkrumah",
+     "aliases": [
+      "Nkrumah"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "Jomo Kenyatta",
+     "aliases": [
+      "Kenyatta"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Nelson Mandela",
+     "aliases": [
+      "Mandela"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "Muhammad Ali Jinnah",
+     "aliases": [
+      "Jinnah"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Patrice Lumumba",
+     "aliases": [
+      "Lumumba"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Sukarno",
+     "p": 0.029
+    },
+    {
+     "main": "Julius Nyerere",
+     "aliases": [
+      "Nyerere"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Gamal Abdel Nasser",
+     "aliases": [
+      "Nasser"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Léopold Sédar Senghor",
+     "aliases": [
+      "Leopold Senghor",
+      "Senghor"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Ahmed Ben Bella",
+     "aliases": [
+      "Ben Bella"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Kenneth Kaunda",
+     "aliases": [
+      "Kaunda"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Robert Mugabe",
+     "aliases": [
+      "Mugabe"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Amílcar Cabral",
+     "aliases": [
+      "Amilcar Cabral"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Aung San",
+     "p": 0.0014
+    },
+    {
+     "main": "Sékou Touré",
+     "aliases": [
+      "Sekou Toure"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Habib Bourguiba",
+     "aliases": [
+      "Bourguiba"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Samora Machel",
+     "p": 0.0009
+    },
+    {
+     "main": "Agostinho Neto",
+     "p": 0.00078
+    },
+    {
+     "main": "Sam Nujoma",
+     "p": 0.00068
+    },
+    {
+     "main": "Seretse Khama",
+     "p": 0.00059
+    },
+    {
+     "main": "Nnamdi Azikiwe",
+     "aliases": [
+      "Azikiwe"
+     ],
+     "p": 0.00052
+    },
+    {
+     "main": "José Rizal",
+     "aliases": [
+      "Jose Rizal"
+     ],
+     "p": 0.00045
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:pharaoh",
+   "prompt": "Name a pharaoh of ancient Egypt.",
+   "topic": "Ancient World",
+   "answers": [
+    {
+     "main": "Tutankhamun",
+     "aliases": [
+      "King Tut",
+      "Tutankhamen"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Ramses II",
+     "aliases": [
+      "Ramesses II",
+      "Ramses the Great"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Cleopatra",
+     "aliases": [
+      "Cleopatra VII"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Khufu",
+     "aliases": [
+      "Cheops"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Hatshepsut",
+     "p": 0.092
+    },
+    {
+     "main": "Akhenaten",
+     "aliases": [
+      "Amenhotep IV"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Thutmose III",
+     "p": 0.036
+    },
+    {
+     "main": "Khafre",
+     "aliases": [
+      "Chephren"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Djoser",
+     "aliases": [
+      "Zoser"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Seti I",
+     "p": 0.025
+    },
+    {
+     "main": "Menkaure",
+     "p": 0.022
+    },
+    {
+     "main": "Narmer",
+     "aliases": [
+      "Menes"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Amenhotep III",
+     "p": 0.002
+    },
+    {
+     "main": "Ptolemy I",
+     "aliases": [
+      "Ptolemy I Soter"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Sneferu",
+     "p": 0.0015
+    },
+    {
+     "main": "Ramses III",
+     "aliases": [
+      "Ramesses III"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Taharqa",
+     "p": 0.0012
+    },
+    {
+     "main": "Piye",
+     "aliases": [
+      "Piankhi"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Mentuhotep II",
+     "p": 0.00087
+    },
+    {
+     "main": "Psamtik I",
+     "p": 0.00076
+    },
+    {
+     "main": "Ahmose I",
+     "p": 0.00066
+    },
+    {
+     "main": "Thutmose I",
+     "p": 0.00057
+    }
+   ],
+   "people": true,
+   "decoys": [
+    "Nefertiti",
+    "Imhotep",
+    "Moses"
+   ]
+  },
+  {
+   "id": "world-history:silk-road-good",
+   "prompt": "Name a good traded along the Silk Road.",
+   "topic": "Global Connections",
+   "answers": [
+    {
+     "main": "Silk",
+     "p": 0.15
+    },
+    {
+     "main": "Spices",
+     "p": 0.13
+    },
+    {
+     "main": "Porcelain",
+     "aliases": [
+      "China"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Tea",
+     "p": 0.096
+    },
+    {
+     "main": "Paper",
+     "p": 0.082
+    },
+    {
+     "main": "Horses",
+     "p": 0.071
+    },
+    {
+     "main": "Jade",
+     "p": 0.036
+    },
+    {
+     "main": "Gold",
+     "p": 0.032
+    },
+    {
+     "main": "Silver",
+     "p": 0.029
+    },
+    {
+     "main": "Glass",
+     "aliases": [
+      "Glassware"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Gunpowder",
+     "p": 0.023
+    },
+    {
+     "main": "Cotton",
+     "p": 0.02
+    },
+    {
+     "main": "Pepper",
+     "aliases": [
+      "Black pepper"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Cinnamon",
+     "p": 0.016
+    },
+    {
+     "main": "Wool",
+     "p": 0.0018
+    },
+    {
+     "main": "Ivory",
+     "p": 0.0016
+    },
+    {
+     "main": "Furs",
+     "p": 0.0014
+    },
+    {
+     "main": "Incense",
+     "aliases": [
+      "Frankincense",
+      "Myrrh"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Rhubarb",
+     "p": 0.001
+    },
+    {
+     "main": "Lacquerware",
+     "aliases": [
+      "Lacquer"
+     ],
+     "p": 0.0009
+    },
+    {
+     "main": "Carpets",
+     "aliases": [
+      "Rugs"
+     ],
+     "p": 0.00078
+    },
+    {
+     "main": "Gems",
+     "aliases": [
+      "Gemstones",
+      "Precious stones"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Wine",
+     "p": 0.00059
+    },
+    {
+     "main": "Indigo",
+     "aliases": [
+      "Dyes"
+     ],
+     "p": 0.00052
+    },
+    {
+     "main": "Musk",
+     "p": 0.00045
+    }
+   ]
+  },
+  {
+   "id": "world-history:silk-road-traveler",
+   "prompt": "Name a famous traveler of the Silk Road or Indian Ocean world.",
+   "topic": "Global Connections",
+   "answers": [
+    {
+     "main": "Marco Polo",
+     "p": 0.19
+    },
+    {
+     "main": "Ibn Battuta",
+     "p": 0.17
+    },
+    {
+     "main": "Zheng He",
+     "aliases": [
+      "Cheng Ho"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Xuanzang",
+     "aliases": [
+      "Hsuan-tsang"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Mansa Musa",
+     "p": 0.046
+    },
+    {
+     "main": "Zhang Qian",
+     "p": 0.041
+    },
+    {
+     "main": "Faxian",
+     "aliases": [
+      "Fa-Hsien"
+     ],
+     "p": 0.037
+    },
+    {
+     "main": "Rabban Bar Sauma",
+     "aliases": [
+      "Rabban Sauma"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "William of Rubruck",
+     "p": 0.029
+    },
+    {
+     "main": "Giovanni da Pian del Carpine",
+     "aliases": [
+      "John of Plano Carpini",
+      "Carpini"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Niccolò Polo",
+     "aliases": [
+      "Niccolo Polo"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Ibn Fadlan",
+     "p": 0.002
+    },
+    {
+     "main": "Leo Africanus",
+     "p": 0.0018
+    },
+    {
+     "main": "Evliya Çelebi",
+     "aliases": [
+      "Evliya Celebi"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Benjamin of Tudela",
+     "p": 0.0013
+    },
+    {
+     "main": "Odoric of Pordenone",
+     "p": 0.0012
+    },
+    {
+     "main": "Yijing",
+     "aliases": [
+      "I-Ching"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Ahmad ibn Majid",
+     "aliases": [
+      "Ibn Majid"
+     ],
+     "p": 0.00088
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:world-monument",
+   "prompt": "Name a famous monument or building from world history.",
+   "topic": "Global Connections",
+   "answers": [
+    {
+     "main": "Great Wall of China",
+     "aliases": [
+      "Great Wall"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Pyramids of Giza",
+     "aliases": [
+      "Great Pyramid of Giza",
+      "Pyramids",
+      "Great Pyramid"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Colosseum",
+     "p": 0.11
+    },
+    {
+     "main": "Parthenon",
+     "p": 0.094
+    },
+    {
+     "main": "Taj Mahal",
+     "p": 0.081
+    },
+    {
+     "main": "Machu Picchu",
+     "p": 0.07
+    },
+    {
+     "main": "Stonehenge",
+     "p": 0.036
+    },
+    {
+     "main": "Angkor Wat",
+     "p": 0.032
+    },
+    {
+     "main": "Hagia Sophia",
+     "p": 0.028
+    },
+    {
+     "main": "Forbidden City",
+     "p": 0.025
+    },
+    {
+     "main": "Petra",
+     "p": 0.022
+    },
+    {
+     "main": "Chichen Itza",
+     "p": 0.02
+    },
+    {
+     "main": "Terracotta Army",
+     "aliases": [
+      "Terracotta Warriors"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Notre-Dame de Paris",
+     "aliases": [
+      "Notre Dame"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Alhambra",
+     "p": 0.014
+    },
+    {
+     "main": "Pantheon",
+     "p": 0.0018
+    },
+    {
+     "main": "Palace of Versailles",
+     "aliases": [
+      "Versailles"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Great Zimbabwe",
+     "p": 0.0013
+    },
+    {
+     "main": "Kremlin",
+     "p": 0.0012
+    },
+    {
+     "main": "Moai",
+     "aliases": [
+      "Easter Island statues"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Teotihuacan",
+     "p": 0.00088
+    },
+    {
+     "main": "Borobudur",
+     "p": 0.00077
+    },
+    {
+     "main": "Great Mosque of Djenné",
+     "aliases": [
+      "Great Mosque of Djenne"
+     ],
+     "p": 0.00067
+    },
+    {
+     "main": "Sistine Chapel",
+     "p": 0.00058
+    },
+    {
+     "main": "Hanging Gardens of Babylon",
+     "p": 0.00051
+    },
+    {
+     "main": "Lighthouse of Alexandria",
+     "p": 0.00044
+    },
+    {
+     "main": "Ziggurat of Ur",
+     "p": 0.00038
+    }
+   ]
+  },
+  {
+   "id": "world-history:colonial-power",
+   "prompt": "Name a European country that held overseas colonies.",
+   "topic": "Imperialism",
+   "answers": [
+    {
+     "main": "United Kingdom",
+     "aliases": [
+      "Britain",
+      "Great Britain",
+      "England",
+      "UK"
+     ],
+     "p": 0.23
+    },
+    {
+     "main": "France",
+     "p": 0.2
+    },
+    {
+     "main": "Spain",
+     "p": 0.17
+    },
+    {
+     "main": "Portugal",
+     "p": 0.056
+    },
+    {
+     "main": "Netherlands",
+     "aliases": [
+      "Holland",
+      "Dutch Republic"
+     ],
+     "p": 0.05
+    },
+    {
+     "main": "Belgium",
+     "p": 0.045
+    },
+    {
+     "main": "Germany",
+     "aliases": [
+      "German Empire"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Italy",
+     "p": 0.035
+    },
+    {
+     "main": "Denmark",
+     "aliases": [
+      "Denmark-Norway"
+     ],
+     "p": 0.0028
+    },
+    {
+     "main": "Russia",
+     "aliases": [
+      "Russian Empire"
+     ],
+     "p": 0.0025
+    },
+    {
+     "main": "Sweden",
+     "p": 0.0021
+    },
+    {
+     "main": "Brandenburg-Prussia",
+     "aliases": [
+      "Prussia"
+     ],
+     "p": 0.0019
+    },
+    {
+     "main": "Duchy of Courland",
+     "aliases": [
+      "Courland"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Austria-Hungary",
+     "aliases": [
+      "Austria"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Norway",
+     "p": 0.0012
+    }
+   ]
+  },
+  {
+   "id": "world-history:ideology",
+   "prompt": "Name a political or economic ideology from modern history.",
+   "topic": "Ideas",
+   "answers": [
+    {
+     "main": "Capitalism",
+     "p": 0.15
+    },
+    {
+     "main": "Communism",
+     "p": 0.13
+    },
+    {
+     "main": "Socialism",
+     "p": 0.11
+    },
+    {
+     "main": "Fascism",
+     "p": 0.096
+    },
+    {
+     "main": "Liberalism",
+     "p": 0.082
+    },
+    {
+     "main": "Conservatism",
+     "p": 0.071
+    },
+    {
+     "main": "Nationalism",
+     "p": 0.036
+    },
+    {
+     "main": "Marxism",
+     "p": 0.032
+    },
+    {
+     "main": "Anarchism",
+     "p": 0.029
+    },
+    {
+     "main": "Feudalism",
+     "p": 0.025
+    },
+    {
+     "main": "Mercantilism",
+     "p": 0.023
+    },
+    {
+     "main": "Imperialism",
+     "p": 0.02
+    },
+    {
+     "main": "Totalitarianism",
+     "p": 0.018
+    },
+    {
+     "main": "Laissez-faire",
+     "aliases": [
+      "Laissez faire"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Absolutism",
+     "aliases": [
+      "Absolute monarchy"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Social Darwinism",
+     "p": 0.0016
+    },
+    {
+     "main": "Zionism",
+     "p": 0.0014
+    },
+    {
+     "main": "Pan-Africanism",
+     "p": 0.0012
+    },
+    {
+     "main": "Keynesianism",
+     "aliases": [
+      "Keynesian economics"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Neoliberalism",
+     "p": 0.0009
+    },
+    {
+     "main": "Nazism",
+     "aliases": [
+      "National Socialism"
+     ],
+     "p": 0.00078
+    },
+    {
+     "main": "Syndicalism",
+     "p": 0.00068
+    },
+    {
+     "main": "Utopian socialism",
+     "p": 0.00059
+    },
+    {
+     "main": "Pan-Arabism",
+     "p": 0.00052
+    },
+    {
+     "main": "Maoism",
+     "p": 0.00045
+    },
+    {
+     "main": "Leninism",
+     "aliases": [
+      "Marxism-Leninism"
+     ],
+     "p": 0.00039
+    }
+   ]
+  },
+  {
+   "id": "world-history:international-org",
+   "prompt": "Name an international organization or alliance.",
+   "topic": "20th Century",
+   "answers": [
+    {
+     "main": "United Nations",
+     "aliases": [
+      "UN"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "NATO",
+     "aliases": [
+      "North Atlantic Treaty Organization"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "European Union",
+     "aliases": [
+      "EU"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "League of Nations",
+     "p": 0.094
+    },
+    {
+     "main": "Warsaw Pact",
+     "p": 0.081
+    },
+    {
+     "main": "World Health Organization",
+     "aliases": [
+      "WHO"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "International Monetary Fund",
+     "aliases": [
+      "IMF"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "World Bank",
+     "p": 0.032
+    },
+    {
+     "main": "World Trade Organization",
+     "aliases": [
+      "WTO"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "OPEC",
+     "p": 0.025
+    },
+    {
+     "main": "Red Cross",
+     "aliases": [
+      "International Red Cross",
+      "ICRC"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "UNESCO",
+     "p": 0.02
+    },
+    {
+     "main": "African Union",
+     "aliases": [
+      "AU",
+      "Organisation of African Unity",
+      "OAU"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "ASEAN",
+     "p": 0.016
+    },
+    {
+     "main": "Arab League",
+     "p": 0.014
+    },
+    {
+     "main": "Organization of American States",
+     "aliases": [
+      "OAS"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Commonwealth of Nations",
+     "aliases": [
+      "Commonwealth",
+      "British Commonwealth"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "NAFTA",
+     "p": 0.0013
+    },
+    {
+     "main": "G7",
+     "aliases": [
+      "G8"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "BRICS",
+     "p": 0.001
+    },
+    {
+     "main": "SEATO",
+     "p": 0.00088
+    },
+    {
+     "main": "Comecon",
+     "p": 0.00077
+    },
+    {
+     "main": "Non-Aligned Movement",
+     "p": 0.00067
+    },
+    {
+     "main": "UNICEF",
+     "p": 0.00058
+    },
+    {
+     "main": "Interpol",
+     "p": 0.00051
+    },
+    {
+     "main": "Triple Entente",
+     "p": 0.00044
+    },
+    {
+     "main": "Triple Alliance",
+     "p": 0.00038
+    },
+    {
+     "main": "Axis powers",
+     "aliases": [
+      "Axis"
+     ],
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "world-history:medieval-figure",
+   "prompt": "Name a figure from medieval Europe or the Crusades.",
+   "topic": "Medieval World",
+   "answers": [
+    {
+     "main": "Charlemagne",
+     "aliases": [
+      "Charles the Great"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Joan of Arc",
+     "p": 0.13
+    },
+    {
+     "main": "William the Conqueror",
+     "p": 0.11
+    },
+    {
+     "main": "Richard the Lionheart",
+     "aliases": [
+      "Richard I"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "Saladin",
+     "p": 0.082
+    },
+    {
+     "main": "Thomas Aquinas",
+     "aliases": [
+      "Aquinas"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "Pope Urban II",
+     "aliases": [
+      "Urban II"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Eleanor of Aquitaine",
+     "p": 0.032
+    },
+    {
+     "main": "Charles Martel",
+     "p": 0.029
+    },
+    {
+     "main": "Alfred the Great",
+     "p": 0.025
+    },
+    {
+     "main": "Justinian",
+     "aliases": [
+      "Justinian I"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Otto I",
+     "aliases": [
+      "Otto the Great"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Frederick Barbarossa",
+     "aliases": [
+      "Barbarossa",
+      "Frederick I"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Clovis",
+     "aliases": [
+      "Clovis I"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Thomas Becket",
+     "p": 0.0018
+    },
+    {
+     "main": "Pope Gregory VII",
+     "aliases": [
+      "Gregory VII"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Henry IV",
+     "aliases": [
+      "Emperor Henry IV"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "El Cid",
+     "p": 0.0012
+    },
+    {
+     "main": "Dante Alighieri",
+     "aliases": [
+      "Dante"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Geoffrey Chaucer",
+     "aliases": [
+      "Chaucer"
+     ],
+     "p": 0.0009
+    },
+    {
+     "main": "Hildegard of Bingen",
+     "p": 0.00078
+    },
+    {
+     "main": "Francis of Assisi",
+     "aliases": [
+      "Saint Francis"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "King John",
+     "p": 0.00059
+    },
+    {
+     "main": "Hugh Capet",
+     "p": 0.00052
+    },
+    {
+     "main": "Pope Innocent III",
+     "aliases": [
+      "Innocent III"
+     ],
+     "p": 0.00045
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "world-history:mesoamerican-andean",
+   "prompt": "Name a civilization of Mesoamerica or the Andes.",
+   "topic": "Americas",
+   "answers": [
+    {
+     "main": "Maya",
+     "aliases": [
+      "Mayans",
+      "Maya civilization"
+     ],
+     "p": 0.19
+    },
+    {
+     "main": "Aztec",
+     "aliases": [
+      "Aztecs",
+      "Mexica",
+      "Aztec Empire"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Inca",
+     "aliases": [
+      "Incas",
+      "Inca Empire"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Olmec",
+     "aliases": [
+      "Olmecs"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Toltec",
+     "aliases": [
+      "Toltecs"
+     ],
+     "p": 0.046
+    },
+    {
+     "main": "Zapotec",
+     "aliases": [
+      "Zapotecs"
+     ],
+     "p": 0.041
+    },
+    {
+     "main": "Teotihuacan",
+     "p": 0.037
+    },
+    {
+     "main": "Mixtec",
+     "aliases": [
+      "Mixtecs"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Moche",
+     "p": 0.029
+    },
+    {
+     "main": "Nazca",
+     "aliases": [
+      "Nasca"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Chavín",
+     "aliases": [
+      "Chavin"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Wari",
+     "aliases": [
+      "Huari"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Tiwanaku",
+     "aliases": [
+      "Tiahuanaco"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Chimú",
+     "aliases": [
+      "Chimu"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Norte Chico",
+     "aliases": [
+      "Caral"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Purépecha",
+     "aliases": [
+      "Purepecha",
+      "Tarascan"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Totonac",
+     "aliases": [
+      "Totonacs"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Huastec",
+     "aliases": [
+      "Huastecs"
+     ],
+     "p": 0.00088
+    }
+   ]
+  },
+  {
+   "id": "world-history:soviet-republic",
+   "prompt": "Name a country that was part of the Soviet Union.",
+   "topic": "Cold War",
+   "answers": [
+    {
+     "main": "Russia",
+     "p": 0.23
+    },
+    {
+     "main": "Ukraine",
+     "p": 0.2
+    },
+    {
+     "main": "Belarus",
+     "p": 0.17
+    },
+    {
+     "main": "Kazakhstan",
+     "p": 0.056
+    },
+    {
+     "main": "Georgia",
+     "p": 0.05
+    },
+    {
+     "main": "Lithuania",
+     "p": 0.045
+    },
+    {
+     "main": "Latvia",
+     "p": 0.04
+    },
+    {
+     "main": "Estonia",
+     "p": 0.035
+    },
+    {
+     "main": "Armenia",
+     "p": 0.0028
+    },
+    {
+     "main": "Azerbaijan",
+     "p": 0.0025
+    },
+    {
+     "main": "Uzbekistan",
+     "p": 0.0021
+    },
+    {
+     "main": "Moldova",
+     "p": 0.0019
+    },
+    {
+     "main": "Kyrgyzstan",
+     "p": 0.0016
+    },
+    {
+     "main": "Tajikistan",
+     "p": 0.0014
+    },
+    {
+     "main": "Turkmenistan",
+     "p": 0.0012
+    }
+   ],
+   "decoys": [
+    "Poland",
+    "East Germany",
+    "Mongolia"
+   ]
+  },
+  {
+   "id": "world-history:ottoman-lands",
+   "prompt": "Name a modern country that was once ruled by the Ottoman Empire.",
+   "topic": "Empires",
+   "answers": [
+    {
+     "main": "Turkey",
+     "p": 0.15
+    },
+    {
+     "main": "Greece",
+     "p": 0.13
+    },
+    {
+     "main": "Egypt",
+     "p": 0.11
+    },
+    {
+     "main": "Iraq",
+     "p": 0.096
+    },
+    {
+     "main": "Syria",
+     "p": 0.082
+    },
+    {
+     "main": "Saudi Arabia",
+     "p": 0.071
+    },
+    {
+     "main": "Bulgaria",
+     "p": 0.036
+    },
+    {
+     "main": "Serbia",
+     "p": 0.032
+    },
+    {
+     "main": "Hungary",
+     "p": 0.029
+    },
+    {
+     "main": "Israel",
+     "p": 0.025
+    },
+    {
+     "main": "Lebanon",
+     "p": 0.023
+    },
+    {
+     "main": "Jordan",
+     "p": 0.02
+    },
+    {
+     "main": "Libya",
+     "p": 0.018
+    },
+    {
+     "main": "Tunisia",
+     "p": 0.016
+    },
+    {
+     "main": "Algeria",
+     "p": 0.0018
+    },
+    {
+     "main": "Romania",
+     "p": 0.0016
+    },
+    {
+     "main": "Albania",
+     "p": 0.0014
+    },
+    {
+     "main": "Bosnia and Herzegovina",
+     "aliases": [
+      "Bosnia"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "North Macedonia",
+     "aliases": [
+      "Macedonia"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Montenegro",
+     "p": 0.0009
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.00078
+    },
+    {
+     "main": "Kuwait",
+     "p": 0.00068
+    },
+    {
+     "main": "Yemen",
+     "p": 0.00059
+    },
+    {
+     "main": "Palestine",
+     "p": 0.00052
+    },
+    {
+     "main": "Kosovo",
+     "p": 0.00045
+    },
+    {
+     "main": "Croatia",
+     "p": 0.00039
+    }
+   ],
+   "decoys": [
+    "Iran",
+    "Morocco"
+   ]
+  }
+ ],
+ "decoys": [
+  "Photosynthesis",
+  "Derivative",
+  "Sonnet",
+  "George Washington",
+  "Louisiana Purchase",
+  "Gettysburg Address",
+  "Emancipation Proclamation",
+  "Mitochondria",
+  "Pythagorean theorem",
+  "Alexander Hamilton",
+  "Civil Rights Act",
+  "Manifest Destiny"
+ ]
+}
