@@ -7413,6 +7413,12119 @@
     "Long lot",
     "Sequent occupance"
    ]
+  },
+  {
+   "id": "human-geography:country-or-territory-in-oceania",
+   "prompt": "Name a country or territory in Oceania.",
+   "topic": "World Regions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Australia",
+     "p": 0.16
+    },
+    {
+     "main": "New Zealand",
+     "p": 0.13
+    },
+    {
+     "main": "Papua New Guinea",
+     "p": 0.12
+    },
+    {
+     "main": "Fiji",
+     "p": 0.1
+    },
+    {
+     "main": "Samoa",
+     "p": 0.086
+    },
+    {
+     "main": "Tonga",
+     "p": 0.074
+    },
+    {
+     "main": "Solomon Islands",
+     "p": 0.038
+    },
+    {
+     "main": "Vanuatu",
+     "p": 0.033
+    },
+    {
+     "main": "Kiribati",
+     "p": 0.03
+    },
+    {
+     "main": "Micronesia",
+     "p": 0.026
+    },
+    {
+     "main": "Marshall Islands",
+     "p": 0.024
+    },
+    {
+     "main": "Palau",
+     "p": 0.021
+    },
+    {
+     "main": "Tuvalu",
+     "p": 0.0019
+    },
+    {
+     "main": "Nauru",
+     "p": 0.0016
+    },
+    {
+     "main": "Guam",
+     "p": 0.0014
+    },
+    {
+     "main": "New Caledonia",
+     "p": 0.0012
+    },
+    {
+     "main": "French Polynesia",
+     "p": 0.0011
+    },
+    {
+     "main": "American Samoa",
+     "p": 0.00094
+    },
+    {
+     "main": "Cook Islands",
+     "p": 0.00081
+    },
+    {
+     "main": "Niue",
+     "p": 0.00071
+    },
+    {
+     "main": "Northern Mariana Islands",
+     "p": 0.00062
+    },
+    {
+     "main": "Wallis and Futuna",
+     "p": 0.00054
+    },
+    {
+     "main": "Tokelau",
+     "p": 0.00047
+    },
+    {
+     "main": "Norfolk Island",
+     "p": 0.00041
+    },
+    {
+     "main": "Pitcairn Islands",
+     "p": 0.00035
+    },
+    {
+     "main": "Hawaii",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Indonesia",
+    "Philippines",
+    "Japan"
+   ]
+  },
+  {
+   "id": "human-geography:country-in-the-middle-east",
+   "prompt": "Name a country in the Middle East.",
+   "topic": "World Regions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Saudi Arabia",
+     "p": 0.16
+    },
+    {
+     "main": "Iran",
+     "aliases": [
+      "Persia"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Iraq",
+     "p": 0.12
+    },
+    {
+     "main": "Israel",
+     "p": 0.1
+    },
+    {
+     "main": "Egypt",
+     "p": 0.086
+    },
+    {
+     "main": "Turkey",
+     "aliases": [
+      "Türkiye"
+     ],
+     "p": 0.074
+    },
+    {
+     "main": "Syria",
+     "p": 0.038
+    },
+    {
+     "main": "Jordan",
+     "p": 0.033
+    },
+    {
+     "main": "Lebanon",
+     "p": 0.03
+    },
+    {
+     "main": "United Arab Emirates",
+     "p": 0.027
+    },
+    {
+     "main": "Kuwait",
+     "p": 0.024
+    },
+    {
+     "main": "Qatar",
+     "p": 0.021
+    },
+    {
+     "main": "Oman",
+     "p": 0.0019
+    },
+    {
+     "main": "Yemen",
+     "p": 0.0016
+    },
+    {
+     "main": "Bahrain",
+     "p": 0.0014
+    },
+    {
+     "main": "Palestine",
+     "p": 0.0012
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.0011
+    },
+    {
+     "main": "Afghanistan",
+     "p": 0.00094
+    },
+    {
+     "main": "Libya",
+     "p": 0.00082
+    },
+    {
+     "main": "Sudan",
+     "p": 0.00071
+    },
+    {
+     "main": "Georgia",
+     "p": 0.00062
+    },
+    {
+     "main": "Armenia",
+     "p": 0.00054
+    },
+    {
+     "main": "Azerbaijan",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Pakistan",
+    "India",
+    "Morocco"
+   ]
+  },
+  {
+   "id": "human-geography:country-in-central-america-or-the-caribbean",
+   "prompt": "Name a country in Central America or the Caribbean.",
+   "topic": "World Regions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mexico",
+     "p": 0.16
+    },
+    {
+     "main": "Cuba",
+     "p": 0.13
+    },
+    {
+     "main": "Jamaica",
+     "p": 0.12
+    },
+    {
+     "main": "Haiti",
+     "p": 0.1
+    },
+    {
+     "main": "Dominican Republic",
+     "p": 0.086
+    },
+    {
+     "main": "Costa Rica",
+     "p": 0.074
+    },
+    {
+     "main": "Panama",
+     "p": 0.038
+    },
+    {
+     "main": "Guatemala",
+     "p": 0.033
+    },
+    {
+     "main": "Honduras",
+     "p": 0.03
+    },
+    {
+     "main": "Nicaragua",
+     "p": 0.026
+    },
+    {
+     "main": "El Salvador",
+     "p": 0.024
+    },
+    {
+     "main": "Belize",
+     "p": 0.021
+    },
+    {
+     "main": "Bahamas",
+     "p": 0.0019
+    },
+    {
+     "main": "Barbados",
+     "p": 0.0016
+    },
+    {
+     "main": "Trinidad and Tobago",
+     "p": 0.0014
+    },
+    {
+     "main": "Saint Lucia",
+     "p": 0.0012
+    },
+    {
+     "main": "Grenada",
+     "p": 0.0011
+    },
+    {
+     "main": "Dominica",
+     "p": 0.00094
+    },
+    {
+     "main": "Antigua and Barbuda",
+     "p": 0.00081
+    },
+    {
+     "main": "Saint Kitts and Nevis",
+     "p": 0.00071
+    },
+    {
+     "main": "Saint Vincent and the Grenadines",
+     "p": 0.00062
+    },
+    {
+     "main": "Puerto Rico",
+     "p": 0.00054
+    },
+    {
+     "main": "Aruba",
+     "p": 0.00047
+    },
+    {
+     "main": "Curaçao",
+     "p": 0.00041
+    },
+    {
+     "main": "Cayman Islands",
+     "p": 0.00035
+    },
+    {
+     "main": "Guadeloupe",
+     "p": 0.00031
+    },
+    {
+     "main": "Martinique",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Colombia",
+    "Venezuela",
+    "Brazil"
+   ]
+  },
+  {
+   "id": "human-geography:landlocked-country",
+   "prompt": "Name a landlocked country.",
+   "topic": "World Regions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Switzerland",
+     "p": 0.16
+    },
+    {
+     "main": "Austria",
+     "p": 0.13
+    },
+    {
+     "main": "Bolivia",
+     "p": 0.12
+    },
+    {
+     "main": "Paraguay",
+     "p": 0.099
+    },
+    {
+     "main": "Afghanistan",
+     "p": 0.085
+    },
+    {
+     "main": "Mongolia",
+     "p": 0.074
+    },
+    {
+     "main": "Nepal",
+     "p": 0.038
+    },
+    {
+     "main": "Bhutan",
+     "p": 0.033
+    },
+    {
+     "main": "Ethiopia",
+     "p": 0.03
+    },
+    {
+     "main": "Uganda",
+     "p": 0.026
+    },
+    {
+     "main": "Hungary",
+     "p": 0.024
+    },
+    {
+     "main": "Czech Republic",
+     "aliases": [
+      "Czechia"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Kazakhstan",
+     "p": 0.0019
+    },
+    {
+     "main": "Uzbekistan",
+     "p": 0.0016
+    },
+    {
+     "main": "Liechtenstein",
+     "p": 0.0014
+    },
+    {
+     "main": "Lesotho",
+     "p": 0.0012
+    },
+    {
+     "main": "Eswatini",
+     "p": 0.0011
+    },
+    {
+     "main": "Botswana",
+     "p": 0.00093
+    },
+    {
+     "main": "Zambia",
+     "p": 0.00081
+    },
+    {
+     "main": "Zimbabwe",
+     "p": 0.00071
+    },
+    {
+     "main": "Malawi",
+     "p": 0.00062
+    },
+    {
+     "main": "Rwanda",
+     "p": 0.00054
+    },
+    {
+     "main": "Burundi",
+     "p": 0.00047
+    },
+    {
+     "main": "Mali",
+     "p": 0.00041
+    },
+    {
+     "main": "Niger",
+     "p": 0.00035
+    },
+    {
+     "main": "Chad",
+     "p": 0.00031
+    },
+    {
+     "main": "Burkina Faso",
+     "p": 0.00027
+    },
+    {
+     "main": "Laos",
+     "p": 0.00023
+    },
+    {
+     "main": "Armenia",
+     "p": 0.0002
+    },
+    {
+     "main": "Serbia",
+     "p": 0.00018
+    },
+    {
+     "main": "Slovakia",
+     "p": 0.00015
+    },
+    {
+     "main": "Luxembourg",
+     "p": 0.00013
+    },
+    {
+     "main": "South Sudan",
+     "p": 0.00012
+    },
+    {
+     "main": "Central African Republic",
+     "p": 0.0001
+    }
+   ],
+   "decoys": [
+    "Chile",
+    "Portugal",
+    "Vietnam"
+   ]
+  },
+  {
+   "id": "human-geography:island-nation",
+   "prompt": "Name an island nation.",
+   "topic": "World Regions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Japan",
+     "p": 0.16
+    },
+    {
+     "main": "United Kingdom",
+     "p": 0.13
+    },
+    {
+     "main": "Philippines",
+     "p": 0.12
+    },
+    {
+     "main": "Indonesia",
+     "p": 0.099
+    },
+    {
+     "main": "Madagascar",
+     "p": 0.086
+    },
+    {
+     "main": "Iceland",
+     "p": 0.074
+    },
+    {
+     "main": "New Zealand",
+     "p": 0.038
+    },
+    {
+     "main": "Cuba",
+     "p": 0.033
+    },
+    {
+     "main": "Jamaica",
+     "p": 0.03
+    },
+    {
+     "main": "Sri Lanka",
+     "p": 0.026
+    },
+    {
+     "main": "Ireland",
+     "p": 0.024
+    },
+    {
+     "main": "Taiwan",
+     "p": 0.021
+    },
+    {
+     "main": "Malta",
+     "p": 0.0019
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.0016
+    },
+    {
+     "main": "Maldives",
+     "p": 0.0014
+    },
+    {
+     "main": "Mauritius",
+     "p": 0.0012
+    },
+    {
+     "main": "Seychelles",
+     "p": 0.0011
+    },
+    {
+     "main": "Bahrain",
+     "p": 0.00094
+    },
+    {
+     "main": "Singapore",
+     "p": 0.00081
+    },
+    {
+     "main": "Fiji",
+     "p": 0.00071
+    },
+    {
+     "main": "Bahamas",
+     "p": 0.00062
+    },
+    {
+     "main": "Barbados",
+     "p": 0.00054
+    },
+    {
+     "main": "Haiti",
+     "p": 0.00047
+    },
+    {
+     "main": "Dominican Republic",
+     "p": 0.00041
+    },
+    {
+     "main": "Cape Verde",
+     "p": 0.00035
+    },
+    {
+     "main": "Comoros",
+     "p": 0.00031
+    },
+    {
+     "main": "São Tomé and Príncipe",
+     "p": 0.00027
+    },
+    {
+     "main": "Tonga",
+     "p": 0.00023
+    },
+    {
+     "main": "Samoa",
+     "p": 0.0002
+    },
+    {
+     "main": "Papua New Guinea",
+     "p": 0.00018
+    },
+    {
+     "main": "Brunei",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Australia",
+    "Greenland",
+    "Italy"
+   ]
+  },
+  {
+   "id": "human-geography:country-with-more-than-100-million-people",
+   "prompt": "Name a country with more than 100 million people.",
+   "topic": "World Regions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "China",
+     "p": 0.16
+    },
+    {
+     "main": "India",
+     "p": 0.14
+    },
+    {
+     "main": "United States",
+     "p": 0.12
+    },
+    {
+     "main": "Indonesia",
+     "p": 0.1
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.086
+    },
+    {
+     "main": "Brazil",
+     "p": 0.074
+    },
+    {
+     "main": "Nigeria",
+     "p": 0.038
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.034
+    },
+    {
+     "main": "Russia",
+     "p": 0.03
+    },
+    {
+     "main": "Mexico",
+     "p": 0.027
+    },
+    {
+     "main": "Japan",
+     "p": 0.024
+    },
+    {
+     "main": "Ethiopia",
+     "p": 0.021
+    },
+    {
+     "main": "Philippines",
+     "p": 0.0019
+    },
+    {
+     "main": "Egypt",
+     "p": 0.0016
+    },
+    {
+     "main": "Democratic Republic of the Congo",
+     "p": 0.0014
+    },
+    {
+     "main": "Vietnam",
+     "p": 0.0012
+    },
+    {
+     "main": "Iran",
+     "p": 0.0011
+    }
+   ],
+   "decoys": [
+    "Canada",
+    "Australia",
+    "United Kingdom"
+   ]
+  },
+  {
+   "id": "human-geography:of-the-15-former-soviet-republics",
+   "prompt": "Name one of the 15 former Soviet republics.",
+   "topic": "World Regions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Russia",
+     "aliases": [
+      "RSFSR"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Ukraine",
+     "p": 0.14
+    },
+    {
+     "main": "Belarus",
+     "aliases": [
+      "Byelorussia"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Kazakhstan",
+     "p": 0.1
+    },
+    {
+     "main": "Georgia",
+     "p": 0.086
+    },
+    {
+     "main": "Lithuania",
+     "p": 0.074
+    },
+    {
+     "main": "Latvia",
+     "p": 0.038
+    },
+    {
+     "main": "Estonia",
+     "p": 0.034
+    },
+    {
+     "main": "Armenia",
+     "p": 0.03
+    },
+    {
+     "main": "Azerbaijan",
+     "p": 0.027
+    },
+    {
+     "main": "Uzbekistan",
+     "p": 0.024
+    },
+    {
+     "main": "Moldova",
+     "aliases": [
+      "Moldavia"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Turkmenistan",
+     "p": 0.0019
+    },
+    {
+     "main": "Kyrgyzstan",
+     "aliases": [
+      "Kirghizia"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Tajikistan",
+     "p": 0.0014
+    }
+   ],
+   "decoys": [
+    "Poland",
+    "Hungary",
+    "Mongolia"
+   ]
+  },
+  {
+   "id": "human-geography:former-british-colony-that-is-now-independent",
+   "prompt": "Name a former British colony that is now independent.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "United States",
+     "p": 0.16
+    },
+    {
+     "main": "India",
+     "p": 0.13
+    },
+    {
+     "main": "Canada",
+     "p": 0.12
+    },
+    {
+     "main": "Australia",
+     "p": 0.099
+    },
+    {
+     "main": "Nigeria",
+     "p": 0.086
+    },
+    {
+     "main": "Kenya",
+     "p": 0.074
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.038
+    },
+    {
+     "main": "South Africa",
+     "p": 0.033
+    },
+    {
+     "main": "Ghana",
+     "p": 0.03
+    },
+    {
+     "main": "Jamaica",
+     "p": 0.026
+    },
+    {
+     "main": "Malaysia",
+     "p": 0.024
+    },
+    {
+     "main": "Singapore",
+     "p": 0.021
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.0019
+    },
+    {
+     "main": "Sri Lanka",
+     "p": 0.0016
+    },
+    {
+     "main": "Myanmar",
+     "p": 0.0014
+    },
+    {
+     "main": "Uganda",
+     "p": 0.0012
+    },
+    {
+     "main": "Tanzania",
+     "p": 0.0011
+    },
+    {
+     "main": "Zimbabwe",
+     "p": 0.00094
+    },
+    {
+     "main": "Zambia",
+     "p": 0.00081
+    },
+    {
+     "main": "New Zealand",
+     "p": 0.00071
+    },
+    {
+     "main": "Ireland",
+     "p": 0.00062
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.00054
+    },
+    {
+     "main": "Malta",
+     "p": 0.00047
+    },
+    {
+     "main": "Belize",
+     "p": 0.00041
+    },
+    {
+     "main": "Guyana",
+     "p": 0.00035
+    },
+    {
+     "main": "Barbados",
+     "p": 0.00031
+    },
+    {
+     "main": "Bahamas",
+     "p": 0.00027
+    },
+    {
+     "main": "Sudan",
+     "p": 0.00023
+    },
+    {
+     "main": "Sierra Leone",
+     "p": 0.0002
+    },
+    {
+     "main": "Botswana",
+     "p": 0.00018
+    },
+    {
+     "main": "Fiji",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Brazil",
+    "Mexico",
+    "Vietnam"
+   ]
+  },
+  {
+   "id": "human-geography:former-french-colony",
+   "prompt": "Name a former French colony.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Algeria",
+     "p": 0.16
+    },
+    {
+     "main": "Vietnam",
+     "p": 0.13
+    },
+    {
+     "main": "Haiti",
+     "p": 0.12
+    },
+    {
+     "main": "Morocco",
+     "p": 0.1
+    },
+    {
+     "main": "Senegal",
+     "p": 0.086
+    },
+    {
+     "main": "Tunisia",
+     "p": 0.074
+    },
+    {
+     "main": "Ivory Coast",
+     "aliases": [
+      "Côte d'Ivoire"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "Cambodia",
+     "p": 0.033
+    },
+    {
+     "main": "Laos",
+     "p": 0.03
+    },
+    {
+     "main": "Madagascar",
+     "p": 0.026
+    },
+    {
+     "main": "Mali",
+     "p": 0.024
+    },
+    {
+     "main": "Cameroon",
+     "p": 0.021
+    },
+    {
+     "main": "Chad",
+     "p": 0.0019
+    },
+    {
+     "main": "Niger",
+     "p": 0.0016
+    },
+    {
+     "main": "Burkina Faso",
+     "p": 0.0014
+    },
+    {
+     "main": "Guinea",
+     "p": 0.0012
+    },
+    {
+     "main": "Benin",
+     "p": 0.0011
+    },
+    {
+     "main": "Togo",
+     "p": 0.00094
+    },
+    {
+     "main": "Gabon",
+     "p": 0.00081
+    },
+    {
+     "main": "Republic of the Congo",
+     "p": 0.00071
+    },
+    {
+     "main": "Central African Republic",
+     "p": 0.00062
+    },
+    {
+     "main": "Mauritania",
+     "p": 0.00054
+    },
+    {
+     "main": "Djibouti",
+     "p": 0.00047
+    },
+    {
+     "main": "Lebanon",
+     "p": 0.00041
+    },
+    {
+     "main": "Syria",
+     "p": 0.00035
+    },
+    {
+     "main": "Comoros",
+     "p": 0.00031
+    },
+    {
+     "main": "Louisiana",
+     "p": 0.00027
+    },
+    {
+     "main": "Quebec",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "India",
+    "Kenya",
+    "Brazil"
+   ]
+  },
+  {
+   "id": "human-geography:former-spanish-colony",
+   "prompt": "Name a former Spanish colony.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mexico",
+     "p": 0.16
+    },
+    {
+     "main": "Argentina",
+     "p": 0.13
+    },
+    {
+     "main": "Peru",
+     "p": 0.12
+    },
+    {
+     "main": "Colombia",
+     "p": 0.1
+    },
+    {
+     "main": "Philippines",
+     "p": 0.086
+    },
+    {
+     "main": "Cuba",
+     "p": 0.074
+    },
+    {
+     "main": "Chile",
+     "p": 0.038
+    },
+    {
+     "main": "Venezuela",
+     "p": 0.033
+    },
+    {
+     "main": "Bolivia",
+     "p": 0.03
+    },
+    {
+     "main": "Ecuador",
+     "p": 0.026
+    },
+    {
+     "main": "Guatemala",
+     "p": 0.024
+    },
+    {
+     "main": "Puerto Rico",
+     "p": 0.021
+    },
+    {
+     "main": "Paraguay",
+     "p": 0.0019
+    },
+    {
+     "main": "Uruguay",
+     "p": 0.0016
+    },
+    {
+     "main": "Honduras",
+     "p": 0.0014
+    },
+    {
+     "main": "Nicaragua",
+     "p": 0.0012
+    },
+    {
+     "main": "El Salvador",
+     "p": 0.0011
+    },
+    {
+     "main": "Costa Rica",
+     "p": 0.00094
+    },
+    {
+     "main": "Panama",
+     "p": 0.00081
+    },
+    {
+     "main": "Dominican Republic",
+     "p": 0.00071
+    },
+    {
+     "main": "Equatorial Guinea",
+     "p": 0.00062
+    },
+    {
+     "main": "Western Sahara",
+     "p": 0.00054
+    },
+    {
+     "main": "Florida",
+     "p": 0.00047
+    },
+    {
+     "main": "California",
+     "p": 0.00041
+    },
+    {
+     "main": "Texas",
+     "p": 0.00035
+    },
+    {
+     "main": "Guam",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Brazil",
+    "Canada",
+    "India"
+   ]
+  },
+  {
+   "id": "human-geography:former-portuguese-or-dutch-colony",
+   "prompt": "Name a former Portuguese or Dutch colony.",
+   "topic": "Political Geography",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Brazil",
+     "p": 0.16
+    },
+    {
+     "main": "Angola",
+     "p": 0.13
+    },
+    {
+     "main": "Mozambique",
+     "p": 0.12
+    },
+    {
+     "main": "Indonesia",
+     "aliases": [
+      "Dutch East Indies"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Suriname",
+     "aliases": [
+      "Dutch Guiana"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Cape Verde",
+     "p": 0.074
+    },
+    {
+     "main": "Guinea-Bissau",
+     "p": 0.038
+    },
+    {
+     "main": "São Tomé and Príncipe",
+     "p": 0.033
+    },
+    {
+     "main": "East Timor",
+     "aliases": [
+      "Timor-Leste"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Macau",
+     "p": 0.027
+    },
+    {
+     "main": "Goa",
+     "p": 0.024
+    },
+    {
+     "main": "New Amsterdam",
+     "p": 0.021
+    },
+    {
+     "main": "Aruba",
+     "p": 0.0019
+    },
+    {
+     "main": "Curaçao",
+     "p": 0.0016
+    },
+    {
+     "main": "Sint Maarten",
+     "p": 0.0014
+    },
+    {
+     "main": "Cape Colony",
+     "p": 0.0012
+    },
+    {
+     "main": "Sri Lanka",
+     "aliases": [
+      "Ceylon"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Taiwan",
+     "p": 0.00094
+    },
+    {
+     "main": "Malacca",
+     "p": 0.00082
+    },
+    {
+     "main": "Elmina",
+     "p": 0.00071
+    },
+    {
+     "main": "Dejima",
+     "p": 0.00062
+    },
+    {
+     "main": "Bonaire",
+     "p": 0.00054
+    },
+    {
+     "main": "Mauritius",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Mexico",
+    "India",
+    "Kenya"
+   ]
+  },
+  {
+   "id": "human-geography:country-or-region-that-was-partitioned-or",
+   "prompt": "Name a country or region that was partitioned or divided.",
+   "topic": "Political Geography",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Korea",
+     "p": 0.16
+    },
+    {
+     "main": "Germany",
+     "p": 0.13
+    },
+    {
+     "main": "India and Pakistan",
+     "p": 0.12
+    },
+    {
+     "main": "Ireland",
+     "p": 0.1
+    },
+    {
+     "main": "Vietnam",
+     "p": 0.086
+    },
+    {
+     "main": "Sudan",
+     "p": 0.074
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.038
+    },
+    {
+     "main": "Yemen",
+     "p": 0.033
+    },
+    {
+     "main": "Palestine",
+     "p": 0.03
+    },
+    {
+     "main": "Berlin",
+     "p": 0.027
+    },
+    {
+     "main": "Kashmir",
+     "p": 0.024
+    },
+    {
+     "main": "Bengal",
+     "p": 0.021
+    },
+    {
+     "main": "Punjab",
+     "p": 0.0019
+    },
+    {
+     "main": "Czechoslovakia",
+     "p": 0.0016
+    },
+    {
+     "main": "Yugoslavia",
+     "p": 0.0014
+    },
+    {
+     "main": "Poland",
+     "p": 0.0012
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.0011
+    },
+    {
+     "main": "Jerusalem",
+     "p": 0.00094
+    },
+    {
+     "main": "Ruanda-Urundi",
+     "p": 0.00082
+    },
+    {
+     "main": "Mandatory Palestine",
+     "p": 0.00071
+    },
+    {
+     "main": "Belgium and the Netherlands",
+     "p": 0.00062
+    },
+    {
+     "main": "Gran Colombia",
+     "p": 0.00054
+    },
+    {
+     "main": "Ottoman Empire",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Australia",
+    "Brazil",
+    "Japan"
+   ]
+  },
+  {
+   "id": "human-geography:capital-city-in-asia",
+   "prompt": "Name a capital city in Asia.",
+   "topic": "Cities",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Tokyo",
+     "p": 0.16
+    },
+    {
+     "main": "Beijing",
+     "p": 0.13
+    },
+    {
+     "main": "New Delhi",
+     "p": 0.12
+    },
+    {
+     "main": "Seoul",
+     "p": 0.099
+    },
+    {
+     "main": "Bangkok",
+     "p": 0.086
+    },
+    {
+     "main": "Manila",
+     "p": 0.074
+    },
+    {
+     "main": "Jakarta",
+     "p": 0.038
+    },
+    {
+     "main": "Hanoi",
+     "p": 0.033
+    },
+    {
+     "main": "Kabul",
+     "p": 0.03
+    },
+    {
+     "main": "Islamabad",
+     "p": 0.026
+    },
+    {
+     "main": "Dhaka",
+     "p": 0.024
+    },
+    {
+     "main": "Kathmandu",
+     "p": 0.021
+    },
+    {
+     "main": "Ulaanbaatar",
+     "p": 0.0019
+    },
+    {
+     "main": "Pyongyang",
+     "p": 0.0016
+    },
+    {
+     "main": "Taipei",
+     "p": 0.0014
+    },
+    {
+     "main": "Kuala Lumpur",
+     "p": 0.0012
+    },
+    {
+     "main": "Singapore",
+     "p": 0.0011
+    },
+    {
+     "main": "Phnom Penh",
+     "p": 0.00094
+    },
+    {
+     "main": "Vientiane",
+     "p": 0.00081
+    },
+    {
+     "main": "Naypyidaw",
+     "p": 0.00071
+    },
+    {
+     "main": "Colombo",
+     "p": 0.00062
+    },
+    {
+     "main": "Thimphu",
+     "p": 0.00054
+    },
+    {
+     "main": "Malé",
+     "p": 0.00047
+    },
+    {
+     "main": "Astana",
+     "p": 0.00041
+    },
+    {
+     "main": "Tashkent",
+     "p": 0.00035
+    },
+    {
+     "main": "Bishkek",
+     "p": 0.00031
+    },
+    {
+     "main": "Dushanbe",
+     "p": 0.00027
+    },
+    {
+     "main": "Ashgabat",
+     "p": 0.00023
+    },
+    {
+     "main": "Tehran",
+     "p": 0.0002
+    },
+    {
+     "main": "Baghdad",
+     "p": 0.00018
+    },
+    {
+     "main": "Riyadh",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Shanghai",
+    "Mumbai",
+    "Osaka"
+   ]
+  },
+  {
+   "id": "human-geography:capital-city-in-africa",
+   "prompt": "Name a capital city in Africa.",
+   "topic": "Cities",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cairo",
+     "p": 0.16
+    },
+    {
+     "main": "Nairobi",
+     "p": 0.13
+    },
+    {
+     "main": "Abuja",
+     "p": 0.12
+    },
+    {
+     "main": "Pretoria",
+     "p": 0.099
+    },
+    {
+     "main": "Addis Ababa",
+     "p": 0.086
+    },
+    {
+     "main": "Accra",
+     "p": 0.074
+    },
+    {
+     "main": "Kinshasa",
+     "p": 0.038
+    },
+    {
+     "main": "Dakar",
+     "p": 0.033
+    },
+    {
+     "main": "Rabat",
+     "p": 0.03
+    },
+    {
+     "main": "Algiers",
+     "p": 0.026
+    },
+    {
+     "main": "Tunis",
+     "p": 0.024
+    },
+    {
+     "main": "Kampala",
+     "p": 0.021
+    },
+    {
+     "main": "Dodoma",
+     "p": 0.0019
+    },
+    {
+     "main": "Luanda",
+     "p": 0.0016
+    },
+    {
+     "main": "Harare",
+     "p": 0.0014
+    },
+    {
+     "main": "Lusaka",
+     "p": 0.0012
+    },
+    {
+     "main": "Maputo",
+     "p": 0.0011
+    },
+    {
+     "main": "Khartoum",
+     "p": 0.00094
+    },
+    {
+     "main": "Tripoli",
+     "p": 0.00081
+    },
+    {
+     "main": "Bamako",
+     "p": 0.00071
+    },
+    {
+     "main": "Niamey",
+     "p": 0.00062
+    },
+    {
+     "main": "Ouagadougou",
+     "p": 0.00054
+    },
+    {
+     "main": "Kigali",
+     "p": 0.00047
+    },
+    {
+     "main": "Mogadishu",
+     "p": 0.00041
+    },
+    {
+     "main": "Antananarivo",
+     "p": 0.00035
+    },
+    {
+     "main": "Windhoek",
+     "p": 0.00031
+    },
+    {
+     "main": "Gaborone",
+     "p": 0.00027
+    },
+    {
+     "main": "Yaoundé",
+     "p": 0.00023
+    },
+    {
+     "main": "Cape Town",
+     "p": 0.0002
+    },
+    {
+     "main": "Bloemfontein",
+     "p": 0.00018
+    },
+    {
+     "main": "Freetown",
+     "p": 0.00015
+    },
+    {
+     "main": "Monrovia",
+     "p": 0.00013
+    }
+   ],
+   "decoys": [
+    "Lagos",
+    "Johannesburg",
+    "Casablanca"
+   ]
+  },
+  {
+   "id": "human-geography:capital-city-in-europe",
+   "prompt": "Name a capital city in Europe.",
+   "topic": "Cities",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "London",
+     "p": 0.16
+    },
+    {
+     "main": "Paris",
+     "p": 0.13
+    },
+    {
+     "main": "Berlin",
+     "p": 0.12
+    },
+    {
+     "main": "Rome",
+     "p": 0.099
+    },
+    {
+     "main": "Madrid",
+     "p": 0.086
+    },
+    {
+     "main": "Moscow",
+     "p": 0.074
+    },
+    {
+     "main": "Vienna",
+     "p": 0.038
+    },
+    {
+     "main": "Athens",
+     "p": 0.033
+    },
+    {
+     "main": "Lisbon",
+     "p": 0.03
+    },
+    {
+     "main": "Amsterdam",
+     "p": 0.026
+    },
+    {
+     "main": "Brussels",
+     "p": 0.024
+    },
+    {
+     "main": "Stockholm",
+     "p": 0.021
+    },
+    {
+     "main": "Oslo",
+     "p": 0.0019
+    },
+    {
+     "main": "Copenhagen",
+     "p": 0.0016
+    },
+    {
+     "main": "Helsinki",
+     "p": 0.0014
+    },
+    {
+     "main": "Dublin",
+     "p": 0.0012
+    },
+    {
+     "main": "Warsaw",
+     "p": 0.0011
+    },
+    {
+     "main": "Prague",
+     "p": 0.00094
+    },
+    {
+     "main": "Budapest",
+     "p": 0.00081
+    },
+    {
+     "main": "Bucharest",
+     "p": 0.00071
+    },
+    {
+     "main": "Sofia",
+     "p": 0.00062
+    },
+    {
+     "main": "Belgrade",
+     "p": 0.00054
+    },
+    {
+     "main": "Zagreb",
+     "p": 0.00047
+    },
+    {
+     "main": "Kyiv",
+     "p": 0.00041
+    },
+    {
+     "main": "Bern",
+     "p": 0.00035
+    },
+    {
+     "main": "Reykjavik",
+     "p": 0.00031
+    },
+    {
+     "main": "Tallinn",
+     "p": 0.00027
+    },
+    {
+     "main": "Riga",
+     "p": 0.00023
+    },
+    {
+     "main": "Vilnius",
+     "p": 0.0002
+    },
+    {
+     "main": "Bratislava",
+     "p": 0.00018
+    },
+    {
+     "main": "Ljubljana",
+     "p": 0.00015
+    },
+    {
+     "main": "Valletta",
+     "p": 0.00013
+    }
+   ],
+   "decoys": [
+    "Barcelona",
+    "Milan",
+    "Munich"
+   ]
+  },
+  {
+   "id": "human-geography:capital-city-in-latin-america",
+   "prompt": "Name a capital city in Latin America.",
+   "topic": "Cities",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mexico City",
+     "p": 0.16
+    },
+    {
+     "main": "Buenos Aires",
+     "p": 0.13
+    },
+    {
+     "main": "Lima",
+     "p": 0.12
+    },
+    {
+     "main": "Bogotá",
+     "p": 0.1
+    },
+    {
+     "main": "Santiago",
+     "p": 0.086
+    },
+    {
+     "main": "Havana",
+     "p": 0.074
+    },
+    {
+     "main": "Caracas",
+     "p": 0.038
+    },
+    {
+     "main": "Quito",
+     "p": 0.033
+    },
+    {
+     "main": "Brasília",
+     "p": 0.03
+    },
+    {
+     "main": "Montevideo",
+     "p": 0.026
+    },
+    {
+     "main": "Panama City",
+     "p": 0.024
+    },
+    {
+     "main": "San José",
+     "p": 0.021
+    },
+    {
+     "main": "La Paz",
+     "p": 0.0019
+    },
+    {
+     "main": "Sucre",
+     "p": 0.0016
+    },
+    {
+     "main": "Asunción",
+     "p": 0.0014
+    },
+    {
+     "main": "Guatemala City",
+     "p": 0.0012
+    },
+    {
+     "main": "Tegucigalpa",
+     "p": 0.0011
+    },
+    {
+     "main": "Managua",
+     "p": 0.00094
+    },
+    {
+     "main": "San Salvador",
+     "p": 0.00081
+    },
+    {
+     "main": "Santo Domingo",
+     "p": 0.00071
+    },
+    {
+     "main": "Port-au-Prince",
+     "p": 0.00062
+    },
+    {
+     "main": "Kingston",
+     "p": 0.00054
+    },
+    {
+     "main": "Georgetown",
+     "p": 0.00047
+    },
+    {
+     "main": "Paramaribo",
+     "p": 0.00041
+    },
+    {
+     "main": "Belmopan",
+     "p": 0.00035
+    },
+    {
+     "main": "San Juan",
+     "p": 0.00031
+    },
+    {
+     "main": "Nassau",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "São Paulo",
+    "Rio de Janeiro",
+    "Cancún"
+   ]
+  },
+  {
+   "id": "human-geography:primate-city",
+   "prompt": "Name a primate city.",
+   "topic": "Cities",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bangkok",
+     "p": 0.16
+    },
+    {
+     "main": "Paris",
+     "p": 0.13
+    },
+    {
+     "main": "London",
+     "p": 0.12
+    },
+    {
+     "main": "Lima",
+     "p": 0.1
+    },
+    {
+     "main": "Mexico City",
+     "p": 0.086
+    },
+    {
+     "main": "Buenos Aires",
+     "p": 0.074
+    },
+    {
+     "main": "Seoul",
+     "p": 0.038
+    },
+    {
+     "main": "Manila",
+     "p": 0.033
+    },
+    {
+     "main": "Athens",
+     "p": 0.03
+    },
+    {
+     "main": "Dublin",
+     "p": 0.026
+    },
+    {
+     "main": "Vienna",
+     "p": 0.024
+    },
+    {
+     "main": "Budapest",
+     "p": 0.021
+    },
+    {
+     "main": "Santiago",
+     "p": 0.0019
+    },
+    {
+     "main": "Montevideo",
+     "p": 0.0016
+    },
+    {
+     "main": "Cairo",
+     "p": 0.0014
+    },
+    {
+     "main": "Tehran",
+     "p": 0.0012
+    },
+    {
+     "main": "Dhaka",
+     "p": 0.0011
+    },
+    {
+     "main": "Jakarta",
+     "p": 0.00094
+    },
+    {
+     "main": "Nairobi",
+     "p": 0.00081
+    },
+    {
+     "main": "Kabul",
+     "p": 0.00071
+    },
+    {
+     "main": "Ulaanbaatar",
+     "p": 0.00062
+    },
+    {
+     "main": "Copenhagen",
+     "p": 0.00054
+    },
+    {
+     "main": "Lisbon",
+     "p": 0.00047
+    },
+    {
+     "main": "Phnom Penh",
+     "p": 0.00041
+    },
+    {
+     "main": "Addis Ababa",
+     "p": 0.00035
+    },
+    {
+     "main": "Luanda",
+     "p": 0.00031
+    },
+    {
+     "main": "Kampala",
+     "p": 0.00027
+    },
+    {
+     "main": "Guatemala City",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Rome",
+    "Toronto",
+    "Sydney"
+   ]
+  },
+  {
+   "id": "human-geography:strait-canal-or-maritime-chokepoint",
+   "prompt": "Name a strait, canal, or maritime chokepoint.",
+   "topic": "Industry",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Strait of Hormuz",
+     "p": 0.16
+    },
+    {
+     "main": "Strait of Malacca",
+     "p": 0.13
+    },
+    {
+     "main": "Strait of Gibraltar",
+     "p": 0.12
+    },
+    {
+     "main": "Suez Canal",
+     "p": 0.1
+    },
+    {
+     "main": "Panama Canal",
+     "p": 0.086
+    },
+    {
+     "main": "Bosporus",
+     "p": 0.074
+    },
+    {
+     "main": "Dardanelles",
+     "p": 0.038
+    },
+    {
+     "main": "Bab-el-Mandeb",
+     "p": 0.033
+    },
+    {
+     "main": "English Channel",
+     "p": 0.03
+    },
+    {
+     "main": "Taiwan Strait",
+     "p": 0.026
+    },
+    {
+     "main": "Bering Strait",
+     "p": 0.024
+    },
+    {
+     "main": "Strait of Magellan",
+     "p": 0.021
+    },
+    {
+     "main": "Danish Straits",
+     "p": 0.0019
+    },
+    {
+     "main": "Cape of Good Hope",
+     "p": 0.0016
+    },
+    {
+     "main": "Drake Passage",
+     "p": 0.0014
+    },
+    {
+     "main": "Strait of Dover",
+     "p": 0.0012
+    },
+    {
+     "main": "Lombok Strait",
+     "p": 0.0011
+    },
+    {
+     "main": "Sunda Strait",
+     "p": 0.00094
+    },
+    {
+     "main": "Kerch Strait",
+     "p": 0.00081
+    },
+    {
+     "main": "Turkish Straits",
+     "p": 0.00071
+    },
+    {
+     "main": "Strait of Messina",
+     "p": 0.00062
+    },
+    {
+     "main": "Mozambique Channel",
+     "p": 0.00054
+    },
+    {
+     "main": "Florida Strait",
+     "p": 0.00047
+    },
+    {
+     "main": "Korea Strait",
+     "p": 0.00041
+    },
+    {
+     "main": "Northwest Passage",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Mississippi River",
+    "Lake Victoria",
+    "Amazon River"
+   ]
+  },
+  {
+   "id": "human-geography:of-the-worlds-busiest-port-cities",
+   "prompt": "Name one of the world's busiest port cities.",
+   "topic": "Industry",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Shanghai",
+     "p": 0.16
+    },
+    {
+     "main": "Singapore",
+     "p": 0.13
+    },
+    {
+     "main": "Rotterdam",
+     "p": 0.12
+    },
+    {
+     "main": "Busan",
+     "p": 0.099
+    },
+    {
+     "main": "Los Angeles",
+     "p": 0.086
+    },
+    {
+     "main": "Hong Kong",
+     "p": 0.074
+    },
+    {
+     "main": "Shenzhen",
+     "p": 0.038
+    },
+    {
+     "main": "Ningbo",
+     "p": 0.033
+    },
+    {
+     "main": "Antwerp",
+     "p": 0.03
+    },
+    {
+     "main": "Hamburg",
+     "p": 0.026
+    },
+    {
+     "main": "Dubai",
+     "p": 0.024
+    },
+    {
+     "main": "Long Beach",
+     "p": 0.021
+    },
+    {
+     "main": "Guangzhou",
+     "p": 0.0019
+    },
+    {
+     "main": "Qingdao",
+     "p": 0.0016
+    },
+    {
+     "main": "Tianjin",
+     "p": 0.0014
+    },
+    {
+     "main": "Port Klang",
+     "p": 0.0012
+    },
+    {
+     "main": "Kaohsiung",
+     "p": 0.0011
+    },
+    {
+     "main": "New York and New Jersey",
+     "p": 0.00094
+    },
+    {
+     "main": "Santos",
+     "p": 0.00081
+    },
+    {
+     "main": "Durban",
+     "p": 0.00071
+    },
+    {
+     "main": "Mumbai",
+     "p": 0.00062
+    },
+    {
+     "main": "Piraeus",
+     "p": 0.00054
+    },
+    {
+     "main": "Valencia",
+     "p": 0.00047
+    },
+    {
+     "main": "Felixstowe",
+     "p": 0.00041
+    },
+    {
+     "main": "Tanjung Pelepas",
+     "p": 0.00035
+    },
+    {
+     "main": "Algeciras",
+     "p": 0.00031
+    },
+    {
+     "main": "Jebel Ali",
+     "p": 0.00027
+    },
+    {
+     "main": "Savannah",
+     "p": 0.00023
+    },
+    {
+     "main": "Colombo",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Denver",
+    "Madrid",
+    "Moscow"
+   ]
+  },
+  {
+   "id": "human-geography:country-with-an-aging-population",
+   "prompt": "Name a country with an aging population.",
+   "topic": "Population",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Japan",
+     "p": 0.16
+    },
+    {
+     "main": "Italy",
+     "p": 0.13
+    },
+    {
+     "main": "Germany",
+     "p": 0.12
+    },
+    {
+     "main": "South Korea",
+     "p": 0.1
+    },
+    {
+     "main": "China",
+     "p": 0.086
+    },
+    {
+     "main": "Spain",
+     "p": 0.074
+    },
+    {
+     "main": "Portugal",
+     "p": 0.038
+    },
+    {
+     "main": "Greece",
+     "p": 0.033
+    },
+    {
+     "main": "Finland",
+     "p": 0.03
+    },
+    {
+     "main": "Bulgaria",
+     "p": 0.026
+    },
+    {
+     "main": "Russia",
+     "p": 0.024
+    },
+    {
+     "main": "Taiwan",
+     "p": 0.021
+    },
+    {
+     "main": "Hong Kong",
+     "p": 0.0019
+    },
+    {
+     "main": "Singapore",
+     "p": 0.0016
+    },
+    {
+     "main": "Cuba",
+     "p": 0.0014
+    },
+    {
+     "main": "Monaco",
+     "p": 0.0012
+    },
+    {
+     "main": "Croatia",
+     "p": 0.0011
+    },
+    {
+     "main": "Latvia",
+     "p": 0.00094
+    },
+    {
+     "main": "Lithuania",
+     "p": 0.00081
+    },
+    {
+     "main": "Hungary",
+     "p": 0.00071
+    },
+    {
+     "main": "Austria",
+     "p": 0.00062
+    },
+    {
+     "main": "Slovenia",
+     "p": 0.00054
+    },
+    {
+     "main": "France",
+     "p": 0.00047
+    },
+    {
+     "main": "Sweden",
+     "p": 0.00041
+    },
+    {
+     "main": "Canada",
+     "p": 0.00035
+    },
+    {
+     "main": "Ukraine",
+     "p": 0.00031
+    },
+    {
+     "main": "Serbia",
+     "p": 0.00027
+    },
+    {
+     "main": "Poland",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Niger",
+    "Uganda",
+    "Afghanistan"
+   ]
+  },
+  {
+   "id": "human-geography:country-known-for-an-antinatalist-or-pronatalist",
+   "prompt": "Name a country known for an antinatalist or pronatalist population policy.",
+   "topic": "Population",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "China",
+     "p": 0.16
+    },
+    {
+     "main": "India",
+     "p": 0.13
+    },
+    {
+     "main": "Singapore",
+     "p": 0.12
+    },
+    {
+     "main": "France",
+     "p": 0.1
+    },
+    {
+     "main": "Romania",
+     "p": 0.086
+    },
+    {
+     "main": "Japan",
+     "p": 0.074
+    },
+    {
+     "main": "Sweden",
+     "p": 0.038
+    },
+    {
+     "main": "Russia",
+     "p": 0.033
+    },
+    {
+     "main": "Iran",
+     "p": 0.03
+    },
+    {
+     "main": "South Korea",
+     "p": 0.026
+    },
+    {
+     "main": "Hungary",
+     "p": 0.024
+    },
+    {
+     "main": "Vietnam",
+     "p": 0.021
+    },
+    {
+     "main": "Italy",
+     "p": 0.0019
+    },
+    {
+     "main": "Poland",
+     "p": 0.0016
+    },
+    {
+     "main": "Germany",
+     "p": 0.0014
+    },
+    {
+     "main": "Turkey",
+     "p": 0.0012
+    },
+    {
+     "main": "Thailand",
+     "p": 0.0011
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.00094
+    },
+    {
+     "main": "Indonesia",
+     "p": 0.00081
+    },
+    {
+     "main": "Mexico",
+     "p": 0.00071
+    },
+    {
+     "main": "Taiwan",
+     "p": 0.00062
+    },
+    {
+     "main": "Denmark",
+     "p": 0.00054
+    },
+    {
+     "main": "Australia",
+     "p": 0.00047
+    },
+    {
+     "main": "Tunisia",
+     "p": 0.00041
+    },
+    {
+     "main": "Greece",
+     "p": 0.00035
+    },
+    {
+     "main": "Peru",
+     "p": 0.00031
+    },
+    {
+     "main": "Uzbekistan",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Vatican City",
+    "Monaco",
+    "Andorra"
+   ]
+  },
+  {
+   "id": "human-geography:population-pyramid-shape-or-feature",
+   "prompt": "Name a population pyramid shape or feature.",
+   "topic": "Population",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Expansive pyramid",
+     "p": 0.16
+    },
+    {
+     "main": "Constrictive pyramid",
+     "p": 0.13
+    },
+    {
+     "main": "Stationary pyramid",
+     "p": 0.12
+    },
+    {
+     "main": "Baby boom bulge",
+     "p": 0.1
+    },
+    {
+     "main": "Cohort",
+     "p": 0.086
+    },
+    {
+     "main": "Dependency ratio",
+     "p": 0.074
+    },
+    {
+     "main": "Sex ratio",
+     "p": 0.038
+    },
+    {
+     "main": "Echo boom",
+     "p": 0.033
+    },
+    {
+     "main": "Wide base",
+     "p": 0.03
+    },
+    {
+     "main": "Narrow base",
+     "p": 0.027
+    },
+    {
+     "main": "Age-sex structure",
+     "p": 0.024
+    },
+    {
+     "main": "Male side",
+     "p": 0.021
+    },
+    {
+     "main": "Female side",
+     "p": 0.0019
+    },
+    {
+     "main": "Five-year age groups",
+     "p": 0.0016
+    },
+    {
+     "main": "Rectangular shape",
+     "p": 0.0014
+    },
+    {
+     "main": "Inverted pyramid",
+     "p": 0.0012
+    },
+    {
+     "main": "Missing cohorts from war",
+     "p": 0.0011
+    },
+    {
+     "main": "Gender imbalance",
+     "p": 0.00094
+    },
+    {
+     "main": "Youth bulge",
+     "p": 0.00082
+    },
+    {
+     "main": "Elderly population",
+     "p": 0.00071
+    },
+    {
+     "main": "Working-age population",
+     "p": 0.00062
+    },
+    {
+     "main": "Population momentum",
+     "p": 0.00054
+    },
+    {
+     "main": "Bars by percentage",
+     "p": 0.00047
+    },
+    {
+     "main": "Bars by absolute number",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Isoline",
+    "Choropleth map",
+    "Gravity model"
+   ]
+  },
+  {
+   "id": "human-geography:population-theorist-or-a-theory-about-population",
+   "prompt": "Name a population theorist or a theory about population.",
+   "topic": "Population",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Thomas Malthus",
+     "p": 0.16
+    },
+    {
+     "main": "Malthusian theory",
+     "p": 0.13
+    },
+    {
+     "main": "Neo-Malthusians",
+     "p": 0.12
+    },
+    {
+     "main": "Ester Boserup",
+     "p": 0.1
+    },
+    {
+     "main": "Paul Ehrlich",
+     "p": 0.086
+    },
+    {
+     "main": "The Population Bomb",
+     "p": 0.074
+    },
+    {
+     "main": "Julian Simon",
+     "p": 0.038
+    },
+    {
+     "main": "Cornucopian view",
+     "p": 0.033
+    },
+    {
+     "main": "Limits to Growth",
+     "p": 0.03
+    },
+    {
+     "main": "Club of Rome",
+     "p": 0.027
+    },
+    {
+     "main": "Carrying capacity",
+     "p": 0.024
+    },
+    {
+     "main": "Overpopulation",
+     "p": 0.021
+    },
+    {
+     "main": "Epidemiological transition",
+     "p": 0.0019
+    },
+    {
+     "main": "Abdel Omran",
+     "p": 0.0016
+    },
+    {
+     "main": "Warren Thompson",
+     "p": 0.0014
+    },
+    {
+     "main": "Frank Notestein",
+     "p": 0.0012
+    },
+    {
+     "main": "Karl Marx's critique",
+     "p": 0.0011
+    },
+    {
+     "main": "Demographic dividend",
+     "p": 0.00094
+    },
+    {
+     "main": "Population momentum",
+     "p": 0.00082
+    },
+    {
+     "main": "Zero population growth",
+     "p": 0.00071
+    },
+    {
+     "main": "Ravenstein's laws",
+     "p": 0.00062
+    },
+    {
+     "main": "Wilbur Zelinsky",
+     "p": 0.00054
+    },
+    {
+     "main": "Hans Rosling",
+     "p": 0.00047
+    },
+    {
+     "main": "Doomsday scenario",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Von Thünen",
+    "Christaller",
+    "Burgess"
+   ]
+  },
+  {
+   "id": "human-geography:disease-or-health-issue-with-a-strong",
+   "prompt": "Name a disease or health issue with a strong geographic pattern.",
+   "topic": "Population",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Malaria",
+     "p": 0.16
+    },
+    {
+     "main": "HIV/AIDS",
+     "p": 0.13
+    },
+    {
+     "main": "Cholera",
+     "p": 0.12
+    },
+    {
+     "main": "COVID-19",
+     "p": 0.1
+    },
+    {
+     "main": "Tuberculosis",
+     "p": 0.086
+    },
+    {
+     "main": "Ebola",
+     "p": 0.074
+    },
+    {
+     "main": "Dengue fever",
+     "p": 0.038
+    },
+    {
+     "main": "Zika virus",
+     "p": 0.033
+    },
+    {
+     "main": "Obesity",
+     "p": 0.03
+    },
+    {
+     "main": "Heart disease",
+     "p": 0.026
+    },
+    {
+     "main": "Diabetes",
+     "p": 0.024
+    },
+    {
+     "main": "Polio",
+     "p": 0.021
+    },
+    {
+     "main": "Measles",
+     "p": 0.0019
+    },
+    {
+     "main": "Sleeping sickness",
+     "p": 0.0016
+    },
+    {
+     "main": "River blindness",
+     "p": 0.0014
+    },
+    {
+     "main": "Yellow fever",
+     "p": 0.0012
+    },
+    {
+     "main": "Influenza",
+     "p": 0.0011
+    },
+    {
+     "main": "Bubonic plague",
+     "p": 0.00094
+    },
+    {
+     "main": "Lyme disease",
+     "p": 0.00081
+    },
+    {
+     "main": "Schistosomiasis",
+     "p": 0.00071
+    },
+    {
+     "main": "Guinea worm",
+     "p": 0.00062
+    },
+    {
+     "main": "Leprosy",
+     "p": 0.00054
+    },
+    {
+     "main": "Chagas disease",
+     "p": 0.00047
+    },
+    {
+     "main": "Mpox",
+     "p": 0.00041
+    },
+    {
+     "main": "Smallpox",
+     "p": 0.00035
+    },
+    {
+     "main": "Typhoid",
+     "p": 0.00031
+    },
+    {
+     "main": "Hepatitis",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Gerrymandering",
+    "Redlining",
+    "Gentrification"
+   ]
+  },
+  {
+   "id": "human-geography:major-historical-migration",
+   "prompt": "Name a major historical migration.",
+   "topic": "Migration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Atlantic slave trade",
+     "p": 0.16
+    },
+    {
+     "main": "Great Migration",
+     "p": 0.13
+    },
+    {
+     "main": "Partition of India",
+     "p": 0.12
+    },
+    {
+     "main": "Irish emigration",
+     "p": 0.1
+    },
+    {
+     "main": "Dust Bowl migration",
+     "p": 0.086
+    },
+    {
+     "main": "Trail of Tears",
+     "p": 0.074
+    },
+    {
+     "main": "Bantu migration",
+     "p": 0.038
+    },
+    {
+     "main": "Syrian refugee crisis",
+     "p": 0.033
+    },
+    {
+     "main": "Rohingya exodus",
+     "p": 0.03
+    },
+    {
+     "main": "Windrush generation",
+     "p": 0.026
+    },
+    {
+     "main": "Ellis Island era",
+     "p": 0.024
+    },
+    {
+     "main": "Jewish diaspora",
+     "p": 0.021
+    },
+    {
+     "main": "Chinese diaspora",
+     "p": 0.0019
+    },
+    {
+     "main": "Indian diaspora",
+     "p": 0.0016
+    },
+    {
+     "main": "Venezuelan exodus",
+     "p": 0.0014
+    },
+    {
+     "main": "Vietnamese boat people",
+     "p": 0.0012
+    },
+    {
+     "main": "Mariel boatlift",
+     "p": 0.0011
+    },
+    {
+     "main": "Great Trek",
+     "p": 0.00094
+    },
+    {
+     "main": "Polynesian voyaging",
+     "p": 0.00081
+    },
+    {
+     "main": "Mexican migration to the U.S.",
+     "p": 0.00071
+    },
+    {
+     "main": "Gastarbeiter program",
+     "p": 0.00062
+    },
+    {
+     "main": "Ukrainian refugees in 2022",
+     "p": 0.00054
+    },
+    {
+     "main": "Expulsion of Germans after WWII",
+     "p": 0.00047
+    },
+    {
+     "main": "Mayflower voyage",
+     "p": 0.00041
+    },
+    {
+     "main": "Afghan refugees",
+     "p": 0.00035
+    },
+    {
+     "main": "Armenian diaspora",
+     "p": 0.00031
+    },
+    {
+     "main": "Huguenot flight",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Gentrification",
+    "Redlining",
+    "Suburbanization"
+   ]
+  },
+  {
+   "id": "human-geography:country-that-receives-many-immigrants",
+   "prompt": "Name a country that receives many immigrants.",
+   "topic": "Migration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "United States",
+     "p": 0.16
+    },
+    {
+     "main": "Germany",
+     "p": 0.13
+    },
+    {
+     "main": "Saudi Arabia",
+     "p": 0.12
+    },
+    {
+     "main": "United Kingdom",
+     "p": 0.1
+    },
+    {
+     "main": "Canada",
+     "p": 0.086
+    },
+    {
+     "main": "Australia",
+     "p": 0.074
+    },
+    {
+     "main": "Russia",
+     "p": 0.038
+    },
+    {
+     "main": "United Arab Emirates",
+     "p": 0.033
+    },
+    {
+     "main": "France",
+     "p": 0.03
+    },
+    {
+     "main": "Spain",
+     "p": 0.026
+    },
+    {
+     "main": "Italy",
+     "p": 0.024
+    },
+    {
+     "main": "Turkey",
+     "p": 0.021
+    },
+    {
+     "main": "Kazakhstan",
+     "p": 0.0019
+    },
+    {
+     "main": "Qatar",
+     "p": 0.0016
+    },
+    {
+     "main": "Kuwait",
+     "p": 0.0014
+    },
+    {
+     "main": "Singapore",
+     "p": 0.0012
+    },
+    {
+     "main": "Switzerland",
+     "p": 0.0011
+    },
+    {
+     "main": "Jordan",
+     "p": 0.00094
+    },
+    {
+     "main": "Lebanon",
+     "p": 0.00081
+    },
+    {
+     "main": "Uganda",
+     "p": 0.00071
+    },
+    {
+     "main": "Colombia",
+     "p": 0.00062
+    },
+    {
+     "main": "Iran",
+     "p": 0.00054
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.00047
+    },
+    {
+     "main": "Sweden",
+     "p": 0.00041
+    },
+    {
+     "main": "Netherlands",
+     "p": 0.00035
+    },
+    {
+     "main": "New Zealand",
+     "p": 0.00031
+    },
+    {
+     "main": "Israel",
+     "p": 0.00027
+    },
+    {
+     "main": "Ireland",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Somalia",
+    "North Korea",
+    "Haiti"
+   ]
+  },
+  {
+   "id": "human-geography:country-that-sends-many-emigrants-or-receives",
+   "prompt": "Name a country that sends many emigrants or receives large remittances.",
+   "topic": "Migration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "India",
+     "p": 0.16
+    },
+    {
+     "main": "Mexico",
+     "p": 0.13
+    },
+    {
+     "main": "China",
+     "p": 0.12
+    },
+    {
+     "main": "Philippines",
+     "p": 0.099
+    },
+    {
+     "main": "Syria",
+     "p": 0.086
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.074
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.038
+    },
+    {
+     "main": "Ukraine",
+     "p": 0.033
+    },
+    {
+     "main": "Egypt",
+     "p": 0.03
+    },
+    {
+     "main": "Nigeria",
+     "p": 0.026
+    },
+    {
+     "main": "Vietnam",
+     "p": 0.024
+    },
+    {
+     "main": "El Salvador",
+     "p": 0.021
+    },
+    {
+     "main": "Guatemala",
+     "p": 0.0019
+    },
+    {
+     "main": "Honduras",
+     "p": 0.0016
+    },
+    {
+     "main": "Haiti",
+     "p": 0.0014
+    },
+    {
+     "main": "Afghanistan",
+     "p": 0.0012
+    },
+    {
+     "main": "Venezuela",
+     "p": 0.0011
+    },
+    {
+     "main": "Morocco",
+     "p": 0.00094
+    },
+    {
+     "main": "Poland",
+     "p": 0.00081
+    },
+    {
+     "main": "Nepal",
+     "p": 0.00071
+    },
+    {
+     "main": "Tajikistan",
+     "p": 0.00062
+    },
+    {
+     "main": "Kyrgyzstan",
+     "p": 0.00054
+    },
+    {
+     "main": "Tonga",
+     "p": 0.00047
+    },
+    {
+     "main": "Lebanon",
+     "p": 0.00041
+    },
+    {
+     "main": "Dominican Republic",
+     "p": 0.00035
+    },
+    {
+     "main": "Jamaica",
+     "p": 0.00031
+    },
+    {
+     "main": "Sri Lanka",
+     "p": 0.00027
+    },
+    {
+     "main": "Ireland",
+     "p": 0.00023
+    },
+    {
+     "main": "Somalia",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Switzerland",
+    "Norway",
+    "Luxembourg"
+   ]
+  },
+  {
+   "id": "human-geography:of-the-worlds-most-widely-spoken-languages",
+   "prompt": "Name one of the world's most widely spoken languages.",
+   "topic": "Culture",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "English",
+     "p": 0.16
+    },
+    {
+     "main": "Mandarin",
+     "p": 0.13
+    },
+    {
+     "main": "Spanish",
+     "p": 0.12
+    },
+    {
+     "main": "Hindi",
+     "p": 0.1
+    },
+    {
+     "main": "Arabic",
+     "p": 0.086
+    },
+    {
+     "main": "French",
+     "p": 0.074
+    },
+    {
+     "main": "Bengali",
+     "p": 0.038
+    },
+    {
+     "main": "Portuguese",
+     "p": 0.033
+    },
+    {
+     "main": "Russian",
+     "p": 0.03
+    },
+    {
+     "main": "Urdu",
+     "p": 0.026
+    },
+    {
+     "main": "Japanese",
+     "p": 0.024
+    },
+    {
+     "main": "German",
+     "p": 0.021
+    },
+    {
+     "main": "Indonesian",
+     "p": 0.0019
+    },
+    {
+     "main": "Swahili",
+     "p": 0.0016
+    },
+    {
+     "main": "Punjabi",
+     "p": 0.0014
+    },
+    {
+     "main": "Marathi",
+     "p": 0.0012
+    },
+    {
+     "main": "Telugu",
+     "p": 0.0011
+    },
+    {
+     "main": "Turkish",
+     "p": 0.00094
+    },
+    {
+     "main": "Korean",
+     "p": 0.00081
+    },
+    {
+     "main": "Vietnamese",
+     "p": 0.00071
+    },
+    {
+     "main": "Tamil",
+     "p": 0.00062
+    },
+    {
+     "main": "Italian",
+     "p": 0.00054
+    },
+    {
+     "main": "Persian",
+     "p": 0.00047
+    },
+    {
+     "main": "Javanese",
+     "p": 0.00041
+    },
+    {
+     "main": "Cantonese",
+     "p": 0.00035
+    },
+    {
+     "main": "Hausa",
+     "p": 0.00031
+    },
+    {
+     "main": "Gujarati",
+     "p": 0.00027
+    },
+    {
+     "main": "Thai",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Latin",
+    "Esperanto",
+    "Klingon"
+   ]
+  },
+  {
+   "id": "human-geography:endangered-or-revived-language",
+   "prompt": "Name an endangered or revived language.",
+   "topic": "Culture",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Hebrew",
+     "p": 0.16
+    },
+    {
+     "main": "Welsh",
+     "p": 0.13
+    },
+    {
+     "main": "Irish",
+     "p": 0.12
+    },
+    {
+     "main": "Basque",
+     "p": 0.099
+    },
+    {
+     "main": "Maori",
+     "p": 0.086
+    },
+    {
+     "main": "Hawaiian",
+     "p": 0.074
+    },
+    {
+     "main": "Cornish",
+     "p": 0.038
+    },
+    {
+     "main": "Manx",
+     "p": 0.033
+    },
+    {
+     "main": "Navajo",
+     "p": 0.03
+    },
+    {
+     "main": "Ainu",
+     "p": 0.026
+    },
+    {
+     "main": "Sami",
+     "p": 0.024
+    },
+    {
+     "main": "Yiddish",
+     "p": 0.021
+    },
+    {
+     "main": "Breton",
+     "p": 0.0019
+    },
+    {
+     "main": "Scottish Gaelic",
+     "p": 0.0016
+    },
+    {
+     "main": "Cherokee",
+     "p": 0.0014
+    },
+    {
+     "main": "Aramaic",
+     "p": 0.0012
+    },
+    {
+     "main": "Livonian",
+     "p": 0.0011
+    },
+    {
+     "main": "Romansh",
+     "p": 0.00094
+    },
+    {
+     "main": "Frisian",
+     "p": 0.00081
+    },
+    {
+     "main": "Occitan",
+     "p": 0.00071
+    },
+    {
+     "main": "Latin",
+     "p": 0.00062
+    },
+    {
+     "main": "Coptic",
+     "p": 0.00054
+    },
+    {
+     "main": "Sorbian",
+     "p": 0.00047
+    },
+    {
+     "main": "Ojibwe",
+     "p": 0.00041
+    },
+    {
+     "main": "Lakota",
+     "p": 0.00035
+    },
+    {
+     "main": "Wampanoag",
+     "p": 0.00031
+    },
+    {
+     "main": "Dalmatian",
+     "p": 0.00027
+    },
+    {
+     "main": "Tlingit",
+     "p": 0.00023
+    },
+    {
+     "main": "Hopi",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "English",
+    "Mandarin",
+    "Spanish"
+   ]
+  },
+  {
+   "id": "human-geography:country-with-more-than-one-official-language",
+   "prompt": "Name a country with more than one official language.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Canada",
+     "p": 0.16
+    },
+    {
+     "main": "Switzerland",
+     "p": 0.13
+    },
+    {
+     "main": "Belgium",
+     "p": 0.12
+    },
+    {
+     "main": "India",
+     "p": 0.099
+    },
+    {
+     "main": "South Africa",
+     "p": 0.086
+    },
+    {
+     "main": "Singapore",
+     "p": 0.074
+    },
+    {
+     "main": "Finland",
+     "p": 0.038
+    },
+    {
+     "main": "Ireland",
+     "p": 0.033
+    },
+    {
+     "main": "Luxembourg",
+     "p": 0.03
+    },
+    {
+     "main": "Bolivia",
+     "p": 0.026
+    },
+    {
+     "main": "Paraguay",
+     "p": 0.024
+    },
+    {
+     "main": "New Zealand",
+     "p": 0.021
+    },
+    {
+     "main": "Cameroon",
+     "p": 0.0019
+    },
+    {
+     "main": "Rwanda",
+     "p": 0.0016
+    },
+    {
+     "main": "Kenya",
+     "p": 0.0014
+    },
+    {
+     "main": "Philippines",
+     "p": 0.0012
+    },
+    {
+     "main": "Sri Lanka",
+     "p": 0.0011
+    },
+    {
+     "main": "Afghanistan",
+     "p": 0.00094
+    },
+    {
+     "main": "Peru",
+     "p": 0.00081
+    },
+    {
+     "main": "Malta",
+     "p": 0.00071
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.00062
+    },
+    {
+     "main": "Tanzania",
+     "p": 0.00054
+    },
+    {
+     "main": "Burundi",
+     "p": 0.00047
+    },
+    {
+     "main": "Seychelles",
+     "p": 0.00041
+    },
+    {
+     "main": "Vanuatu",
+     "p": 0.00035
+    },
+    {
+     "main": "Belarus",
+     "p": 0.00031
+    },
+    {
+     "main": "Kosovo",
+     "p": 0.00027
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.00023
+    },
+    {
+     "main": "Iraq",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Japan",
+    "Portugal",
+    "Brazil"
+   ]
+  },
+  {
+   "id": "human-geography:holy-city-or-pilgrimage-site",
+   "prompt": "Name a holy city or pilgrimage site.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mecca",
+     "p": 0.16
+    },
+    {
+     "main": "Jerusalem",
+     "p": 0.13
+    },
+    {
+     "main": "Vatican City",
+     "p": 0.12
+    },
+    {
+     "main": "Varanasi",
+     "p": 0.099
+    },
+    {
+     "main": "Medina",
+     "p": 0.086
+    },
+    {
+     "main": "Bodh Gaya",
+     "p": 0.074
+    },
+    {
+     "main": "Lourdes",
+     "p": 0.038
+    },
+    {
+     "main": "Amritsar",
+     "p": 0.033
+    },
+    {
+     "main": "Santiago de Compostela",
+     "p": 0.03
+    },
+    {
+     "main": "Lumbini",
+     "p": 0.026
+    },
+    {
+     "main": "Karbala",
+     "p": 0.024
+    },
+    {
+     "main": "Rome",
+     "p": 0.021
+    },
+    {
+     "main": "Najaf",
+     "p": 0.0019
+    },
+    {
+     "main": "Haifa",
+     "p": 0.0016
+    },
+    {
+     "main": "Salt Lake City",
+     "p": 0.0014
+    },
+    {
+     "main": "Fátima",
+     "p": 0.0012
+    },
+    {
+     "main": "Kyoto",
+     "p": 0.0011
+    },
+    {
+     "main": "Lhasa",
+     "p": 0.00094
+    },
+    {
+     "main": "Mount Kailash",
+     "p": 0.00081
+    },
+    {
+     "main": "Ise Grand Shrine",
+     "p": 0.00071
+    },
+    {
+     "main": "Canterbury",
+     "p": 0.00062
+    },
+    {
+     "main": "Prayagraj",
+     "p": 0.00054
+    },
+    {
+     "main": "Bethlehem",
+     "p": 0.00047
+    },
+    {
+     "main": "Qom",
+     "p": 0.00041
+    },
+    {
+     "main": "Mashhad",
+     "p": 0.00035
+    },
+    {
+     "main": "Guadalupe",
+     "p": 0.00031
+    },
+    {
+     "main": "Mount Sinai",
+     "p": 0.00027
+    },
+    {
+     "main": "Kushinagar",
+     "p": 0.00023
+    },
+    {
+     "main": "Sarnath",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Las Vegas",
+    "Paris",
+    "Dubai"
+   ]
+  },
+  {
+   "id": "human-geography:traditional-house-type-or-folk-building-style",
+   "prompt": "Name a traditional house type or folk building style.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Igloo",
+     "p": 0.16
+    },
+    {
+     "main": "Yurt",
+     "p": 0.13
+    },
+    {
+     "main": "Adobe",
+     "p": 0.12
+    },
+    {
+     "main": "Longhouse",
+     "p": 0.099
+    },
+    {
+     "main": "Tipi",
+     "p": 0.086
+    },
+    {
+     "main": "Log cabin",
+     "p": 0.074
+    },
+    {
+     "main": "Hogan",
+     "p": 0.038
+    },
+    {
+     "main": "Stilt house",
+     "p": 0.033
+    },
+    {
+     "main": "Thatched hut",
+     "p": 0.03
+    },
+    {
+     "main": "Sod house",
+     "p": 0.026
+    },
+    {
+     "main": "Shotgun house",
+     "p": 0.024
+    },
+    {
+     "main": "Cape Cod house",
+     "p": 0.021
+    },
+    {
+     "main": "I-house",
+     "p": 0.0019
+    },
+    {
+     "main": "Saltbox",
+     "p": 0.0016
+    },
+    {
+     "main": "Mud-brick house",
+     "p": 0.0014
+    },
+    {
+     "main": "Rondavel",
+     "p": 0.0012
+    },
+    {
+     "main": "Machiya",
+     "p": 0.0011
+    },
+    {
+     "main": "Hanok",
+     "p": 0.00094
+    },
+    {
+     "main": "Siheyuan",
+     "p": 0.00081
+    },
+    {
+     "main": "Dacha",
+     "p": 0.00071
+    },
+    {
+     "main": "Ger",
+     "p": 0.00062
+    },
+    {
+     "main": "Wigwam",
+     "p": 0.00054
+    },
+    {
+     "main": "Pueblo",
+     "p": 0.00047
+    },
+    {
+     "main": "Trullo",
+     "p": 0.00041
+    },
+    {
+     "main": "Riad",
+     "p": 0.00035
+    },
+    {
+     "main": "Chalet",
+     "p": 0.00031
+    },
+    {
+     "main": "Bungalow",
+     "p": 0.00027
+    },
+    {
+     "main": "Cottage",
+     "p": 0.00023
+    },
+    {
+     "main": "Minka",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Skyscraper",
+    "Strip mall",
+    "Condominium"
+   ]
+  },
+  {
+   "id": "human-geography:disputed-territory",
+   "prompt": "Name a disputed territory.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Kashmir",
+     "p": 0.16
+    },
+    {
+     "main": "Taiwan",
+     "p": 0.13
+    },
+    {
+     "main": "Western Sahara",
+     "p": 0.12
+    },
+    {
+     "main": "Crimea",
+     "p": 0.1
+    },
+    {
+     "main": "West Bank",
+     "p": 0.086
+    },
+    {
+     "main": "Falkland Islands",
+     "p": 0.074
+    },
+    {
+     "main": "Golan Heights",
+     "p": 0.038
+    },
+    {
+     "main": "Kosovo",
+     "p": 0.033
+    },
+    {
+     "main": "South China Sea",
+     "p": 0.03
+    },
+    {
+     "main": "Spratly Islands",
+     "p": 0.026
+    },
+    {
+     "main": "Kuril Islands",
+     "p": 0.024
+    },
+    {
+     "main": "Senkaku Islands",
+     "p": 0.021
+    },
+    {
+     "main": "Abkhazia",
+     "p": 0.0019
+    },
+    {
+     "main": "South Ossetia",
+     "p": 0.0016
+    },
+    {
+     "main": "Transnistria",
+     "p": 0.0014
+    },
+    {
+     "main": "Northern Cyprus",
+     "p": 0.0012
+    },
+    {
+     "main": "Aksai Chin",
+     "p": 0.0011
+    },
+    {
+     "main": "Arunachal Pradesh",
+     "p": 0.00094
+    },
+    {
+     "main": "Gibraltar",
+     "p": 0.00081
+    },
+    {
+     "main": "Essequibo",
+     "p": 0.00071
+    },
+    {
+     "main": "Halaib Triangle",
+     "p": 0.00062
+    },
+    {
+     "main": "Donbas",
+     "p": 0.00054
+    },
+    {
+     "main": "Ceuta",
+     "p": 0.00047
+    },
+    {
+     "main": "Melilla",
+     "p": 0.00041
+    },
+    {
+     "main": "Dokdo",
+     "p": 0.00035
+    },
+    {
+     "main": "Gaza Strip",
+     "p": 0.00031
+    },
+    {
+     "main": "Paracel Islands",
+     "p": 0.00027
+    },
+    {
+     "main": "Abyei",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Hawaii",
+    "Tasmania",
+    "Sicily"
+   ]
+  },
+  {
+   "id": "human-geography:microstate",
+   "prompt": "Name a microstate.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Vatican City",
+     "p": 0.16
+    },
+    {
+     "main": "Monaco",
+     "p": 0.13
+    },
+    {
+     "main": "San Marino",
+     "p": 0.12
+    },
+    {
+     "main": "Liechtenstein",
+     "p": 0.1
+    },
+    {
+     "main": "Andorra",
+     "p": 0.086
+    },
+    {
+     "main": "Malta",
+     "p": 0.074
+    },
+    {
+     "main": "Nauru",
+     "p": 0.038
+    },
+    {
+     "main": "Tuvalu",
+     "p": 0.033
+    },
+    {
+     "main": "Palau",
+     "p": 0.03
+    },
+    {
+     "main": "Marshall Islands",
+     "p": 0.026
+    },
+    {
+     "main": "Saint Kitts and Nevis",
+     "p": 0.024
+    },
+    {
+     "main": "Singapore",
+     "p": 0.021
+    },
+    {
+     "main": "Maldives",
+     "p": 0.0019
+    },
+    {
+     "main": "Seychelles",
+     "p": 0.0016
+    },
+    {
+     "main": "Grenada",
+     "p": 0.0014
+    },
+    {
+     "main": "Barbados",
+     "p": 0.0012
+    },
+    {
+     "main": "Antigua and Barbuda",
+     "p": 0.0011
+    },
+    {
+     "main": "Dominica",
+     "p": 0.00094
+    },
+    {
+     "main": "Saint Lucia",
+     "p": 0.00081
+    },
+    {
+     "main": "Bahrain",
+     "p": 0.00071
+    },
+    {
+     "main": "Luxembourg",
+     "p": 0.00062
+    },
+    {
+     "main": "Saint Vincent and the Grenadines",
+     "p": 0.00054
+    },
+    {
+     "main": "Tonga",
+     "p": 0.00047
+    },
+    {
+     "main": "Kiribati",
+     "p": 0.00041
+    },
+    {
+     "main": "Micronesia",
+     "p": 0.00035
+    },
+    {
+     "main": "Brunei",
+     "p": 0.00031
+    },
+    {
+     "main": "Sao Tome and Principe",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Russia",
+    "Canada",
+    "China"
+   ]
+  },
+  {
+   "id": "human-geography:enclave-or-exclave",
+   "prompt": "Name an enclave or exclave.",
+   "topic": "Political Geography",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Lesotho",
+     "p": 0.16
+    },
+    {
+     "main": "Vatican City",
+     "p": 0.13
+    },
+    {
+     "main": "San Marino",
+     "p": 0.12
+    },
+    {
+     "main": "Kaliningrad",
+     "p": 0.1
+    },
+    {
+     "main": "Alaska",
+     "p": 0.086
+    },
+    {
+     "main": "Ceuta",
+     "p": 0.074
+    },
+    {
+     "main": "Melilla",
+     "p": 0.038
+    },
+    {
+     "main": "Nakhchivan",
+     "p": 0.033
+    },
+    {
+     "main": "Cabinda",
+     "p": 0.03
+    },
+    {
+     "main": "Llívia",
+     "p": 0.026
+    },
+    {
+     "main": "Baarle-Hertog",
+     "p": 0.024
+    },
+    {
+     "main": "Musandam",
+     "p": 0.021
+    },
+    {
+     "main": "Oecusse",
+     "p": 0.0019
+    },
+    {
+     "main": "West Berlin",
+     "p": 0.0016
+    },
+    {
+     "main": "Point Roberts",
+     "p": 0.0014
+    },
+    {
+     "main": "Northwest Angle",
+     "p": 0.0012
+    },
+    {
+     "main": "Campione d'Italia",
+     "p": 0.0011
+    },
+    {
+     "main": "Büsingen am Hochrhein",
+     "p": 0.00094
+    },
+    {
+     "main": "Madha",
+     "p": 0.00081
+    },
+    {
+     "main": "Nahwa",
+     "p": 0.00071
+    },
+    {
+     "main": "Dahagram–Angarpota",
+     "p": 0.00062
+    },
+    {
+     "main": "Baarle-Nassau",
+     "p": 0.00054
+    },
+    {
+     "main": "Gaza Strip",
+     "p": 0.00047
+    },
+    {
+     "main": "Temburong",
+     "p": 0.00041
+    },
+    {
+     "main": "Sokh",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Sicily",
+    "Greenland",
+    "Madagascar"
+   ]
+  },
+  {
+   "id": "human-geography:cause-of-boundary-disputes",
+   "prompt": "Name a cause of boundary disputes.",
+   "topic": "Political Geography",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Definitional dispute",
+     "p": 0.16
+    },
+    {
+     "main": "Locational dispute",
+     "p": 0.13
+    },
+    {
+     "main": "Operational dispute",
+     "p": 0.12
+    },
+    {
+     "main": "Allocational dispute",
+     "p": 0.1
+    },
+    {
+     "main": "Natural resources",
+     "p": 0.086
+    },
+    {
+     "main": "Colonial borders",
+     "p": 0.074
+    },
+    {
+     "main": "Ethnic groups split by a border",
+     "p": 0.038
+    },
+    {
+     "main": "Water rights",
+     "p": 0.033
+    },
+    {
+     "main": "Oil and gas fields",
+     "p": 0.03
+    },
+    {
+     "main": "Shifting rivers",
+     "p": 0.026
+    },
+    {
+     "main": "Irredentism",
+     "p": 0.024
+    },
+    {
+     "main": "Religious differences",
+     "p": 0.021
+    },
+    {
+     "main": "Fishing rights",
+     "p": 0.0019
+    },
+    {
+     "main": "Maritime boundaries",
+     "p": 0.0016
+    },
+    {
+     "main": "Exclusive economic zones",
+     "p": 0.0014
+    },
+    {
+     "main": "Mineral deposits",
+     "p": 0.0012
+    },
+    {
+     "main": "Strategic territory",
+     "p": 0.0011
+    },
+    {
+     "main": "Historical claims",
+     "p": 0.00094
+    },
+    {
+     "main": "Sacred sites",
+     "p": 0.00081
+    },
+    {
+     "main": "Unclear treaties",
+     "p": 0.00071
+    },
+    {
+     "main": "Refugee flows",
+     "p": 0.00062
+    },
+    {
+     "main": "Smuggling",
+     "p": 0.00054
+    },
+    {
+     "main": "Grazing land",
+     "p": 0.00047
+    },
+    {
+     "main": "Melting Arctic ice",
+     "p": 0.00041
+    },
+    {
+     "main": "Islands",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Gentrification",
+    "Suburbanization",
+    "Redlining"
+   ]
+  },
+  {
+   "id": "human-geography:border-wall-or-fortified-boundary",
+   "prompt": "Name a border wall or fortified boundary.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Great Wall of China",
+     "p": 0.16
+    },
+    {
+     "main": "Berlin Wall",
+     "p": 0.13
+    },
+    {
+     "main": "Hadrian's Wall",
+     "p": 0.12
+    },
+    {
+     "main": "U.S.–Mexico border wall",
+     "p": 0.1
+    },
+    {
+     "main": "Korean DMZ",
+     "p": 0.086
+    },
+    {
+     "main": "Iron Curtain",
+     "p": 0.074
+    },
+    {
+     "main": "Israeli West Bank barrier",
+     "p": 0.038
+    },
+    {
+     "main": "Line of Control fence",
+     "p": 0.033
+    },
+    {
+     "main": "Peace lines in Belfast",
+     "p": 0.03
+    },
+    {
+     "main": "Moroccan Western Sahara Wall",
+     "p": 0.027
+    },
+    {
+     "main": "Green Line in Cyprus",
+     "p": 0.024
+    },
+    {
+     "main": "Maginot Line",
+     "p": 0.021
+    },
+    {
+     "main": "Ceuta and Melilla border fences",
+     "p": 0.0019
+    },
+    {
+     "main": "Hungary–Serbia border fence",
+     "p": 0.0016
+    },
+    {
+     "main": "Saudi–Iraq barrier",
+     "p": 0.0014
+    },
+    {
+     "main": "India–Bangladesh barrier",
+     "p": 0.0012
+    },
+    {
+     "main": "Turkey–Syria wall",
+     "p": 0.0011
+    },
+    {
+     "main": "Antonine Wall",
+     "p": 0.00094
+    },
+    {
+     "main": "Gaza–Israel barrier",
+     "p": 0.00082
+    },
+    {
+     "main": "Offa's Dyke",
+     "p": 0.00071
+    },
+    {
+     "main": "Atlantic Wall",
+     "p": 0.00062
+    },
+    {
+     "main": "Siegfried Line",
+     "p": 0.00054
+    },
+    {
+     "main": "Mannerheim Line",
+     "p": 0.00047
+    },
+    {
+     "main": "Theodosian Walls",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Golden Gate Bridge",
+    "Eiffel Tower",
+    "Panama Canal"
+   ]
+  },
+  {
+   "id": "human-geography:international-nongovernmental-organization",
+   "prompt": "Name an international nongovernmental organization.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Red Cross",
+     "p": 0.16
+    },
+    {
+     "main": "Doctors Without Borders",
+     "aliases": [
+      "Médecins Sans Frontières"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Amnesty International",
+     "p": 0.12
+    },
+    {
+     "main": "Oxfam",
+     "p": 0.1
+    },
+    {
+     "main": "Greenpeace",
+     "p": 0.086
+    },
+    {
+     "main": "World Wildlife Fund",
+     "p": 0.074
+    },
+    {
+     "main": "Save the Children",
+     "p": 0.038
+    },
+    {
+     "main": "CARE",
+     "p": 0.033
+    },
+    {
+     "main": "Human Rights Watch",
+     "p": 0.03
+    },
+    {
+     "main": "World Vision",
+     "p": 0.026
+    },
+    {
+     "main": "Habitat for Humanity",
+     "p": 0.024
+    },
+    {
+     "main": "Gates Foundation",
+     "p": 0.021
+    },
+    {
+     "main": "BRAC",
+     "p": 0.0019
+    },
+    {
+     "main": "Mercy Corps",
+     "p": 0.0016
+    },
+    {
+     "main": "International Rescue Committee",
+     "p": 0.0014
+    },
+    {
+     "main": "Heifer International",
+     "p": 0.0012
+    },
+    {
+     "main": "Plan International",
+     "p": 0.0011
+    },
+    {
+     "main": "Transparency International",
+     "p": 0.00094
+    },
+    {
+     "main": "Partners In Health",
+     "p": 0.00081
+    },
+    {
+     "main": "Red Crescent",
+     "p": 0.00071
+    },
+    {
+     "main": "Water.org",
+     "p": 0.00062
+    },
+    {
+     "main": "Rotary International",
+     "p": 0.00054
+    },
+    {
+     "main": "Kiva",
+     "p": 0.00047
+    },
+    {
+     "main": "Catholic Relief Services",
+     "p": 0.00041
+    },
+    {
+     "main": "Islamic Relief",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "United Nations",
+    "NATO",
+    "World Bank"
+   ]
+  },
+  {
+   "id": "human-geography:term-from-electoral-geography",
+   "prompt": "Name a term from electoral geography.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Gerrymandering",
+     "p": 0.16
+    },
+    {
+     "main": "Redistricting",
+     "p": 0.13
+    },
+    {
+     "main": "Reapportionment",
+     "p": 0.12
+    },
+    {
+     "main": "Packing",
+     "p": 0.1
+    },
+    {
+     "main": "Cracking",
+     "p": 0.086
+    },
+    {
+     "main": "Majority-minority district",
+     "p": 0.074
+    },
+    {
+     "main": "Census",
+     "p": 0.038
+    },
+    {
+     "main": "Congressional district",
+     "p": 0.033
+    },
+    {
+     "main": "Compactness",
+     "p": 0.03
+    },
+    {
+     "main": "Contiguity",
+     "p": 0.026
+    },
+    {
+     "main": "Swing state",
+     "p": 0.024
+    },
+    {
+     "main": "Independent commission",
+     "p": 0.021
+    },
+    {
+     "main": "Stacking",
+     "p": 0.0019
+    },
+    {
+     "main": "Kidnapping",
+     "p": 0.0016
+    },
+    {
+     "main": "Hijacking",
+     "p": 0.0014
+    },
+    {
+     "main": "One person, one vote",
+     "p": 0.0012
+    },
+    {
+     "main": "Shaw v. Reno",
+     "p": 0.0011
+    },
+    {
+     "main": "Baker v. Carr",
+     "p": 0.00094
+    },
+    {
+     "main": "Efficiency gap",
+     "p": 0.00081
+    },
+    {
+     "main": "Wasted votes",
+     "p": 0.00071
+    },
+    {
+     "main": "Electoral College",
+     "p": 0.00062
+    },
+    {
+     "main": "Voting precinct",
+     "p": 0.00054
+    },
+    {
+     "main": "Red state",
+     "p": 0.00047
+    },
+    {
+     "main": "Blue state",
+     "p": 0.00041
+    },
+    {
+     "main": "Urban-rural divide",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Von Thünen model",
+    "Burgess model",
+    "Gravity model"
+   ]
+  },
+  {
+   "id": "human-geography:cash-crop-or-plantation-crop",
+   "prompt": "Name a cash crop or plantation crop.",
+   "topic": "Agriculture",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Coffee",
+     "p": 0.16
+    },
+    {
+     "main": "Cocoa",
+     "p": 0.13
+    },
+    {
+     "main": "Tea",
+     "p": 0.12
+    },
+    {
+     "main": "Sugarcane",
+     "p": 0.1
+    },
+    {
+     "main": "Bananas",
+     "p": 0.086
+    },
+    {
+     "main": "Cotton",
+     "p": 0.074
+    },
+    {
+     "main": "Tobacco",
+     "p": 0.038
+    },
+    {
+     "main": "Rubber",
+     "p": 0.033
+    },
+    {
+     "main": "Palm oil",
+     "p": 0.03
+    },
+    {
+     "main": "Coconuts",
+     "p": 0.026
+    },
+    {
+     "main": "Pineapples",
+     "p": 0.024
+    },
+    {
+     "main": "Vanilla",
+     "p": 0.021
+    },
+    {
+     "main": "Cashews",
+     "p": 0.0019
+    },
+    {
+     "main": "Cloves",
+     "p": 0.0016
+    },
+    {
+     "main": "Avocados",
+     "p": 0.0014
+    },
+    {
+     "main": "Cut flowers",
+     "p": 0.0012
+    },
+    {
+     "main": "Soybeans",
+     "p": 0.0011
+    },
+    {
+     "main": "Sisal",
+     "p": 0.00094
+    },
+    {
+     "main": "Jute",
+     "p": 0.00081
+    },
+    {
+     "main": "Black pepper",
+     "p": 0.00071
+    },
+    {
+     "main": "Cinnamon",
+     "p": 0.00062
+    },
+    {
+     "main": "Nutmeg",
+     "p": 0.00054
+    },
+    {
+     "main": "Indigo",
+     "p": 0.00047
+    },
+    {
+     "main": "Opium poppy",
+     "p": 0.00041
+    },
+    {
+     "main": "Coca",
+     "p": 0.00035
+    },
+    {
+     "main": "Dates",
+     "p": 0.00031
+    },
+    {
+     "main": "Kiwifruit",
+     "p": 0.00027
+    },
+    {
+     "main": "Quinoa",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Granite",
+    "Bauxite",
+    "Iron ore"
+   ]
+  },
+  {
+   "id": "human-geography:livestock-animal-or-pastoral-farming-term",
+   "prompt": "Name a livestock animal or pastoral farming term.",
+   "topic": "Agriculture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cattle",
+     "p": 0.16
+    },
+    {
+     "main": "Sheep",
+     "p": 0.13
+    },
+    {
+     "main": "Goats",
+     "p": 0.12
+    },
+    {
+     "main": "Camels",
+     "p": 0.1
+    },
+    {
+     "main": "Ranching",
+     "p": 0.086
+    },
+    {
+     "main": "Nomadic herding",
+     "p": 0.074
+    },
+    {
+     "main": "Yaks",
+     "p": 0.038
+    },
+    {
+     "main": "Reindeer",
+     "p": 0.033
+    },
+    {
+     "main": "Llamas",
+     "p": 0.03
+    },
+    {
+     "main": "Pigs",
+     "p": 0.026
+    },
+    {
+     "main": "Chickens",
+     "p": 0.024
+    },
+    {
+     "main": "Transhumance",
+     "p": 0.021
+    },
+    {
+     "main": "Horses",
+     "p": 0.0019
+    },
+    {
+     "main": "Alpacas",
+     "p": 0.0016
+    },
+    {
+     "main": "Water buffalo",
+     "p": 0.0014
+    },
+    {
+     "main": "Feedlot",
+     "p": 0.0012
+    },
+    {
+     "main": "CAFO",
+     "p": 0.0011
+    },
+    {
+     "main": "Pasture",
+     "p": 0.00094
+    },
+    {
+     "main": "Overgrazing",
+     "p": 0.00081
+    },
+    {
+     "main": "Dairy farming",
+     "p": 0.00071
+    },
+    {
+     "main": "Commons",
+     "p": 0.00062
+    },
+    {
+     "main": "Pastoral nomadism",
+     "p": 0.00054
+    },
+    {
+     "main": "Livestock fattening",
+     "p": 0.00047
+    },
+    {
+     "main": "Hog farming",
+     "p": 0.00041
+    },
+    {
+     "main": "Poultry farming",
+     "p": 0.00035
+    },
+    {
+     "main": "Grazing rights",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Rice paddy",
+    "Orchard",
+    "Vineyard"
+   ]
+  },
+  {
+   "id": "human-geography:agricultural-technology-or-modern-farming-practice",
+   "prompt": "Name an agricultural technology or modern farming practice.",
+   "topic": "Agriculture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "GMOs",
+     "p": 0.16
+    },
+    {
+     "main": "Irrigation",
+     "p": 0.13
+    },
+    {
+     "main": "Drip irrigation",
+     "p": 0.12
+    },
+    {
+     "main": "Terracing",
+     "p": 0.1
+    },
+    {
+     "main": "Hydroponics",
+     "p": 0.086
+    },
+    {
+     "main": "Aquaculture",
+     "p": 0.074
+    },
+    {
+     "main": "Center-pivot irrigation",
+     "p": 0.038
+    },
+    {
+     "main": "Vertical farming",
+     "p": 0.033
+    },
+    {
+     "main": "Precision agriculture",
+     "p": 0.03
+    },
+    {
+     "main": "Organic farming",
+     "p": 0.026
+    },
+    {
+     "main": "Monoculture",
+     "p": 0.024
+    },
+    {
+     "main": "Crop rotation",
+     "p": 0.021
+    },
+    {
+     "main": "Chemical fertilizer",
+     "p": 0.0019
+    },
+    {
+     "main": "Pesticides",
+     "p": 0.0016
+    },
+    {
+     "main": "Tractors",
+     "p": 0.0014
+    },
+    {
+     "main": "Farm drones",
+     "p": 0.0012
+    },
+    {
+     "main": "No-till farming",
+     "p": 0.0011
+    },
+    {
+     "main": "Greenhouses",
+     "p": 0.00094
+    },
+    {
+     "main": "High-yield seeds",
+     "p": 0.00081
+    },
+    {
+     "main": "Agroforestry",
+     "p": 0.00071
+    },
+    {
+     "main": "Polyculture",
+     "p": 0.00062
+    },
+    {
+     "main": "Satellite crop monitoring",
+     "p": 0.00054
+    },
+    {
+     "main": "Combine harvester",
+     "p": 0.00047
+    },
+    {
+     "main": "Genetic engineering",
+     "p": 0.00041
+    },
+    {
+     "main": "Aquaponics",
+     "p": 0.00035
+    },
+    {
+     "main": "Cover crops",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Assembly line",
+    "Containerization",
+    "Telecommuting"
+   ]
+  },
+  {
+   "id": "human-geography:food-issue-studied-in-human-geography",
+   "prompt": "Name a food issue studied in human geography.",
+   "topic": "Agriculture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Food desert",
+     "p": 0.16
+    },
+    {
+     "main": "Food insecurity",
+     "p": 0.13
+    },
+    {
+     "main": "Famine",
+     "p": 0.12
+    },
+    {
+     "main": "Malnutrition",
+     "p": 0.1
+    },
+    {
+     "main": "Obesity",
+     "p": 0.086
+    },
+    {
+     "main": "Food waste",
+     "p": 0.074
+    },
+    {
+     "main": "Fair trade",
+     "p": 0.038
+    },
+    {
+     "main": "Locavore movement",
+     "p": 0.033
+    },
+    {
+     "main": "Slow food",
+     "p": 0.03
+    },
+    {
+     "main": "Organic food",
+     "p": 0.027
+    },
+    {
+     "main": "Food miles",
+     "p": 0.024
+    },
+    {
+     "main": "Community-supported agriculture",
+     "p": 0.021
+    },
+    {
+     "main": "Urban farming",
+     "p": 0.0019
+    },
+    {
+     "main": "Food sovereignty",
+     "p": 0.0016
+    },
+    {
+     "main": "Land grabbing",
+     "p": 0.0014
+    },
+    {
+     "main": "Food swamp",
+     "p": 0.0012
+    },
+    {
+     "main": "Biofuel competition",
+     "p": 0.0011
+    },
+    {
+     "main": "Fast food diffusion",
+     "p": 0.00094
+    },
+    {
+     "main": "Agribusiness consolidation",
+     "p": 0.00082
+    },
+    {
+     "main": "Seed patents",
+     "p": 0.00071
+    },
+    {
+     "main": "Undernourishment",
+     "p": 0.00062
+    },
+    {
+     "main": "Stunting",
+     "p": 0.00054
+    },
+    {
+     "main": "Farm subsidies",
+     "p": 0.00047
+    },
+    {
+     "main": "Global food prices",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Gerrymandering",
+    "Primate city",
+    "Supranationalism"
+   ]
+  },
+  {
+   "id": "human-geography:famine-or-major-food-crisis-in-history",
+   "prompt": "Name a famine or major food crisis in history.",
+   "topic": "Agriculture",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Irish Potato Famine",
+     "p": 0.16
+    },
+    {
+     "main": "Great Chinese Famine",
+     "aliases": [
+      "Great Leap Forward famine"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Bengal famine of 1943",
+     "p": 0.12
+    },
+    {
+     "main": "Holodomor",
+     "aliases": [
+      "Soviet famine of 1932–33"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Ethiopian famine of 1983–85",
+     "p": 0.086
+    },
+    {
+     "main": "Dust Bowl",
+     "p": 0.074
+    },
+    {
+     "main": "Kazakh famine",
+     "p": 0.038
+    },
+    {
+     "main": "North Korean famine",
+     "p": 0.033
+    },
+    {
+     "main": "Somali famine of 2011",
+     "p": 0.03
+    },
+    {
+     "main": "Biafra famine",
+     "p": 0.027
+    },
+    {
+     "main": "Great Famine of 1315–17",
+     "p": 0.024
+    },
+    {
+     "main": "Bengal famine of 1770",
+     "p": 0.021
+    },
+    {
+     "main": "Dutch Hunger Winter",
+     "p": 0.0019
+    },
+    {
+     "main": "Cambodian famine under the Khmer Rouge",
+     "p": 0.0016
+    },
+    {
+     "main": "Russian famine of 1921",
+     "p": 0.0014
+    },
+    {
+     "main": "Sahel drought of the 1970s",
+     "p": 0.0012
+    },
+    {
+     "main": "Yemen hunger crisis",
+     "p": 0.0011
+    },
+    {
+     "main": "Gaza famine",
+     "p": 0.00094
+    },
+    {
+     "main": "Darfur",
+     "p": 0.00082
+    },
+    {
+     "main": "South Sudan famine of 2017",
+     "p": 0.00071
+    },
+    {
+     "main": "Madras famine",
+     "p": 0.00062
+    },
+    {
+     "main": "Finnish famine of 1866–68",
+     "p": 0.00054
+    },
+    {
+     "main": "Siege of Leningrad",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Green Revolution",
+    "Fair trade",
+    "Food miles"
+   ]
+  },
+  {
+   "id": "human-geography:of-the-asian-tigers-or-another-newly",
+   "prompt": "Name one of the \"Asian Tigers\" or another newly industrialized economy.",
+   "topic": "Development",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "South Korea",
+     "p": 0.16
+    },
+    {
+     "main": "Taiwan",
+     "p": 0.13
+    },
+    {
+     "main": "Singapore",
+     "p": 0.12
+    },
+    {
+     "main": "Hong Kong",
+     "p": 0.1
+    },
+    {
+     "main": "Malaysia",
+     "p": 0.086
+    },
+    {
+     "main": "Thailand",
+     "p": 0.074
+    },
+    {
+     "main": "Vietnam",
+     "p": 0.038
+    },
+    {
+     "main": "Turkey",
+     "p": 0.033
+    },
+    {
+     "main": "Chile",
+     "p": 0.03
+    },
+    {
+     "main": "Poland",
+     "p": 0.026
+    },
+    {
+     "main": "Mexico",
+     "p": 0.024
+    },
+    {
+     "main": "South Africa",
+     "p": 0.021
+    },
+    {
+     "main": "Botswana",
+     "p": 0.0019
+    },
+    {
+     "main": "Mauritius",
+     "p": 0.0016
+    },
+    {
+     "main": "Costa Rica",
+     "p": 0.0014
+    },
+    {
+     "main": "Uruguay",
+     "p": 0.0012
+    },
+    {
+     "main": "Czech Republic",
+     "p": 0.0011
+    },
+    {
+     "main": "Estonia",
+     "p": 0.00094
+    },
+    {
+     "main": "Ireland",
+     "p": 0.00081
+    },
+    {
+     "main": "Morocco",
+     "p": 0.00071
+    },
+    {
+     "main": "Tunisia",
+     "p": 0.00062
+    },
+    {
+     "main": "Panama",
+     "p": 0.00054
+    },
+    {
+     "main": "Dominican Republic",
+     "p": 0.00047
+    },
+    {
+     "main": "Sri Lanka",
+     "p": 0.00041
+    },
+    {
+     "main": "Cambodia",
+     "p": 0.00035
+    },
+    {
+     "main": "Rwanda",
+     "p": 0.00031
+    },
+    {
+     "main": "Peru",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Chad",
+    "Somalia",
+    "Afghanistan"
+   ]
+  },
+  {
+   "id": "human-geography:major-industrial-region-or-manufacturing-belt",
+   "prompt": "Name a major industrial region or manufacturing belt.",
+   "topic": "Development",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Rust Belt",
+     "aliases": [
+      "Manufacturing Belt"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Ruhr Valley",
+     "p": 0.13
+    },
+    {
+     "main": "Pearl River Delta",
+     "aliases": [
+      "Guangdong"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Silicon Valley",
+     "p": 0.1
+    },
+    {
+     "main": "Midlands",
+     "p": 0.086
+    },
+    {
+     "main": "Hsinchu",
+     "p": 0.074
+    },
+    {
+     "main": "Yangtze River Delta",
+     "p": 0.038
+    },
+    {
+     "main": "Maquiladora zone",
+     "p": 0.033
+    },
+    {
+     "main": "Detroit",
+     "p": 0.03
+    },
+    {
+     "main": "Sun Belt",
+     "p": 0.026
+    },
+    {
+     "main": "Northern Italy",
+     "p": 0.024
+    },
+    {
+     "main": "Upper Silesia",
+     "p": 0.021
+    },
+    {
+     "main": "Lancashire",
+     "p": 0.0019
+    },
+    {
+     "main": "Donbas",
+     "p": 0.0016
+    },
+    {
+     "main": "Kansai",
+     "p": 0.0014
+    },
+    {
+     "main": "Keihin",
+     "p": 0.0012
+    },
+    {
+     "main": "Tokaido corridor",
+     "p": 0.0011
+    },
+    {
+     "main": "Bangalore",
+     "p": 0.00094
+    },
+    {
+     "main": "Shenzhen",
+     "p": 0.00081
+    },
+    {
+     "main": "Ural region",
+     "p": 0.00071
+    },
+    {
+     "main": "Po Valley",
+     "p": 0.00062
+    },
+    {
+     "main": "Lorraine",
+     "p": 0.00054
+    },
+    {
+     "main": "Baden-Württemberg",
+     "p": 0.00047
+    },
+    {
+     "main": "Great Lakes region",
+     "p": 0.00041
+    },
+    {
+     "main": "Northeast China",
+     "p": 0.00035
+    },
+    {
+     "main": "Mumbai–Pune corridor",
+     "p": 0.00031
+    },
+    {
+     "main": "Monterrey",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Sahara",
+    "Amazon rainforest",
+    "Siberian tundra"
+   ]
+  },
+  {
+   "id": "human-geography:current-or-former-opec-or-opec-plus",
+   "prompt": "Name a current or former OPEC or OPEC+ member.",
+   "topic": "Development",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Saudi Arabia",
+     "p": 0.16
+    },
+    {
+     "main": "Iran",
+     "p": 0.13
+    },
+    {
+     "main": "Iraq",
+     "p": 0.12
+    },
+    {
+     "main": "Kuwait",
+     "p": 0.1
+    },
+    {
+     "main": "Venezuela",
+     "p": 0.086
+    },
+    {
+     "main": "United Arab Emirates",
+     "p": 0.074
+    },
+    {
+     "main": "Nigeria",
+     "p": 0.038
+    },
+    {
+     "main": "Libya",
+     "p": 0.033
+    },
+    {
+     "main": "Algeria",
+     "p": 0.03
+    },
+    {
+     "main": "Angola",
+     "p": 0.026
+    },
+    {
+     "main": "Qatar",
+     "p": 0.024
+    },
+    {
+     "main": "Ecuador",
+     "p": 0.021
+    },
+    {
+     "main": "Gabon",
+     "p": 0.0019
+    },
+    {
+     "main": "Equatorial Guinea",
+     "p": 0.0016
+    },
+    {
+     "main": "Republic of the Congo",
+     "p": 0.0014
+    },
+    {
+     "main": "Indonesia",
+     "p": 0.0012
+    },
+    {
+     "main": "Russia",
+     "p": 0.0011
+    },
+    {
+     "main": "Kazakhstan",
+     "p": 0.00094
+    },
+    {
+     "main": "Oman",
+     "p": 0.00081
+    },
+    {
+     "main": "Mexico",
+     "p": 0.00071
+    },
+    {
+     "main": "Azerbaijan",
+     "p": 0.00062
+    },
+    {
+     "main": "Bahrain",
+     "p": 0.00054
+    },
+    {
+     "main": "Brunei",
+     "p": 0.00047
+    },
+    {
+     "main": "Malaysia",
+     "p": 0.00041
+    },
+    {
+     "main": "Sudan",
+     "p": 0.00035
+    },
+    {
+     "main": "South Sudan",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Norway",
+    "United States",
+    "Canada"
+   ]
+  },
+  {
+   "id": "human-geography:special-economic-zone-free-trade-zone-or",
+   "prompt": "Name a special economic zone, free-trade zone, or export processing zone.",
+   "topic": "Development",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Shenzhen",
+     "p": 0.16
+    },
+    {
+     "main": "Maquiladoras",
+     "p": 0.13
+    },
+    {
+     "main": "Jebel Ali Free Zone",
+     "p": 0.12
+    },
+    {
+     "main": "Dubai",
+     "p": 0.1
+    },
+    {
+     "main": "Special economic zone",
+     "p": 0.086
+    },
+    {
+     "main": "Free trade zone",
+     "p": 0.074
+    },
+    {
+     "main": "Xiamen",
+     "p": 0.038
+    },
+    {
+     "main": "Zhuhai",
+     "p": 0.033
+    },
+    {
+     "main": "Shantou",
+     "p": 0.03
+    },
+    {
+     "main": "Hainan",
+     "p": 0.026
+    },
+    {
+     "main": "Pudong",
+     "p": 0.024
+    },
+    {
+     "main": "Export processing zone",
+     "p": 0.021
+    },
+    {
+     "main": "Kaesong Industrial Region",
+     "p": 0.0019
+    },
+    {
+     "main": "Shannon Free Zone",
+     "p": 0.0016
+    },
+    {
+     "main": "Colón Free Trade Zone",
+     "p": 0.0014
+    },
+    {
+     "main": "Manaus Free Trade Zone",
+     "p": 0.0012
+    },
+    {
+     "main": "Batam",
+     "p": 0.0011
+    },
+    {
+     "main": "Aqaba",
+     "p": 0.00094
+    },
+    {
+     "main": "Tangier Med",
+     "p": 0.00081
+    },
+    {
+     "main": "Gwadar",
+     "p": 0.00071
+    },
+    {
+     "main": "NEOM",
+     "p": 0.00062
+    },
+    {
+     "main": "Foreign-trade zone",
+     "p": 0.00054
+    },
+    {
+     "main": "Enterprise zone",
+     "p": 0.00047
+    },
+    {
+     "main": "Labuan",
+     "p": 0.00041
+    },
+    {
+     "main": "Iskandar Malaysia",
+     "p": 0.00035
+    },
+    {
+     "main": "Clark Freeport",
+     "p": 0.00031
+    },
+    {
+     "main": "Subic Bay",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "National park",
+    "Wilderness area",
+    "Demilitarized zone"
+   ]
+  },
+  {
+   "id": "human-geography:source-of-energy-used-around-the-world",
+   "prompt": "Name a source of energy used around the world.",
+   "topic": "Development",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Oil",
+     "aliases": [
+      "Petroleum"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Coal",
+     "p": 0.13
+    },
+    {
+     "main": "Natural gas",
+     "aliases": [
+      "LNG",
+      "Liquefied natural gas"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Solar power",
+     "p": 0.1
+    },
+    {
+     "main": "Wind power",
+     "p": 0.086
+    },
+    {
+     "main": "Nuclear power",
+     "p": 0.074
+    },
+    {
+     "main": "Hydroelectric power",
+     "p": 0.038
+    },
+    {
+     "main": "Geothermal energy",
+     "p": 0.033
+    },
+    {
+     "main": "Biomass",
+     "p": 0.03
+    },
+    {
+     "main": "Wood",
+     "p": 0.027
+    },
+    {
+     "main": "Biofuels",
+     "p": 0.024
+    },
+    {
+     "main": "Ethanol",
+     "p": 0.021
+    },
+    {
+     "main": "Tidal power",
+     "p": 0.0019
+    },
+    {
+     "main": "Wave power",
+     "p": 0.0016
+    },
+    {
+     "main": "Hydrogen",
+     "p": 0.0014
+    },
+    {
+     "main": "Peat",
+     "p": 0.0012
+    },
+    {
+     "main": "Charcoal",
+     "p": 0.0011
+    },
+    {
+     "main": "Uranium",
+     "p": 0.00094
+    },
+    {
+     "main": "Tar sands",
+     "aliases": [
+      "Oil sands"
+     ],
+     "p": 0.00082
+    },
+    {
+     "main": "Shale gas",
+     "aliases": [
+      "Fracking"
+     ],
+     "p": 0.00071
+    },
+    {
+     "main": "Animal dung",
+     "p": 0.00062
+    },
+    {
+     "main": "Propane",
+     "p": 0.00054
+    },
+    {
+     "main": "Kerosene",
+     "p": 0.00047
+    },
+    {
+     "main": "Landfill gas",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Cotton",
+    "Granite",
+    "Salt"
+   ]
+  },
+  {
+   "id": "human-geography:country-ranked-very-high-on-the-human",
+   "prompt": "Name a country ranked very high on the Human Development Index.",
+   "topic": "Development",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Norway",
+     "p": 0.16
+    },
+    {
+     "main": "Switzerland",
+     "p": 0.13
+    },
+    {
+     "main": "Iceland",
+     "p": 0.12
+    },
+    {
+     "main": "Australia",
+     "p": 0.1
+    },
+    {
+     "main": "Germany",
+     "p": 0.086
+    },
+    {
+     "main": "Canada",
+     "p": 0.074
+    },
+    {
+     "main": "Denmark",
+     "p": 0.038
+    },
+    {
+     "main": "Sweden",
+     "p": 0.033
+    },
+    {
+     "main": "Netherlands",
+     "p": 0.03
+    },
+    {
+     "main": "Ireland",
+     "p": 0.026
+    },
+    {
+     "main": "Finland",
+     "p": 0.024
+    },
+    {
+     "main": "Singapore",
+     "p": 0.021
+    },
+    {
+     "main": "Hong Kong",
+     "p": 0.0019
+    },
+    {
+     "main": "Belgium",
+     "p": 0.0016
+    },
+    {
+     "main": "New Zealand",
+     "p": 0.0014
+    },
+    {
+     "main": "Luxembourg",
+     "p": 0.0012
+    },
+    {
+     "main": "Liechtenstein",
+     "p": 0.0011
+    },
+    {
+     "main": "Japan",
+     "p": 0.00094
+    },
+    {
+     "main": "South Korea",
+     "p": 0.00081
+    },
+    {
+     "main": "United Kingdom",
+     "p": 0.00071
+    },
+    {
+     "main": "United States",
+     "p": 0.00062
+    },
+    {
+     "main": "Austria",
+     "p": 0.00054
+    },
+    {
+     "main": "Israel",
+     "p": 0.00047
+    },
+    {
+     "main": "Slovenia",
+     "p": 0.00041
+    },
+    {
+     "main": "Malta",
+     "p": 0.00035
+    },
+    {
+     "main": "France",
+     "p": 0.00031
+    },
+    {
+     "main": "Spain",
+     "p": 0.00027
+    },
+    {
+     "main": "United Arab Emirates",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Niger",
+    "Chad",
+    "Somalia"
+   ]
+  },
+  {
+   "id": "human-geography:development-program-approach-or-institution",
+   "prompt": "Name a development program, approach, or institution.",
+   "topic": "Development",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Microfinance",
+     "aliases": [
+      "Microcredit"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Foreign aid",
+     "p": 0.13
+    },
+    {
+     "main": "World Bank",
+     "p": 0.12
+    },
+    {
+     "main": "International Monetary Fund",
+     "aliases": [
+      "IMF"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Fair trade",
+     "p": 0.086
+    },
+    {
+     "main": "Grameen Bank",
+     "p": 0.074
+    },
+    {
+     "main": "Structural adjustment",
+     "p": 0.038
+    },
+    {
+     "main": "Millennium Development Goals",
+     "p": 0.033
+    },
+    {
+     "main": "Belt and Road Initiative",
+     "p": 0.03
+    },
+    {
+     "main": "Marshall Plan",
+     "p": 0.026
+    },
+    {
+     "main": "Debt relief",
+     "p": 0.024
+    },
+    {
+     "main": "Remittances",
+     "p": 0.021
+    },
+    {
+     "main": "Import substitution",
+     "p": 0.0019
+    },
+    {
+     "main": "Export-led growth",
+     "p": 0.0016
+    },
+    {
+     "main": "Rostow's stages of growth",
+     "p": 0.0014
+    },
+    {
+     "main": "Dependency theory",
+     "p": 0.0012
+    },
+    {
+     "main": "World-systems theory",
+     "p": 0.0011
+    },
+    {
+     "main": "Conditional cash transfers",
+     "p": 0.00094
+    },
+    {
+     "main": "Bolsa Família",
+     "p": 0.00081
+    },
+    {
+     "main": "USAID",
+     "p": 0.00071
+    },
+    {
+     "main": "Peace Corps",
+     "p": 0.00062
+    },
+    {
+     "main": "Jubilee 2000",
+     "p": 0.00054
+    },
+    {
+     "main": "Heavily Indebted Poor Countries Initiative",
+     "p": 0.00047
+    },
+    {
+     "main": "Asian Development Bank",
+     "p": 0.00041
+    },
+    {
+     "main": "Ecotourism",
+     "p": 0.00035
+    },
+    {
+     "main": "Washington Consensus",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Gerrymandering",
+    "Redlining",
+    "Blockbusting"
+   ]
+  },
+  {
+   "id": "human-geography:of-the-un-sustainable-development-goals",
+   "prompt": "Name one of the UN Sustainable Development Goals.",
+   "topic": "Development",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "No poverty",
+     "p": 0.16
+    },
+    {
+     "main": "Zero hunger",
+     "p": 0.14
+    },
+    {
+     "main": "Quality education",
+     "p": 0.12
+    },
+    {
+     "main": "Gender equality",
+     "p": 0.1
+    },
+    {
+     "main": "Clean water and sanitation",
+     "p": 0.086
+    },
+    {
+     "main": "Climate action",
+     "p": 0.074
+    },
+    {
+     "main": "Good health and well-being",
+     "p": 0.038
+    },
+    {
+     "main": "Affordable and clean energy",
+     "p": 0.034
+    },
+    {
+     "main": "Reduced inequalities",
+     "p": 0.03
+    },
+    {
+     "main": "Life below water",
+     "p": 0.027
+    },
+    {
+     "main": "Life on land",
+     "p": 0.024
+    },
+    {
+     "main": "Decent work and economic growth",
+     "p": 0.021
+    },
+    {
+     "main": "Industry, innovation and infrastructure",
+     "p": 0.0019
+    },
+    {
+     "main": "Sustainable cities and communities",
+     "p": 0.0016
+    },
+    {
+     "main": "Responsible consumption and production",
+     "p": 0.0014
+    },
+    {
+     "main": "Peace, justice and strong institutions",
+     "p": 0.0012
+    },
+    {
+     "main": "Partnerships for the goals",
+     "p": 0.0011
+    }
+   ],
+   "decoys": [
+    "World peace by 2000",
+    "Free internet for all",
+    "Universal basic income"
+   ]
+  },
+  {
+   "id": "human-geography:planned-city-or-purpose-built-capital",
+   "prompt": "Name a planned city or purpose-built capital.",
+   "topic": "Cities",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Brasília",
+     "p": 0.16
+    },
+    {
+     "main": "Washington, D.C.",
+     "p": 0.13
+    },
+    {
+     "main": "Canberra",
+     "p": 0.12
+    },
+    {
+     "main": "Islamabad",
+     "p": 0.1
+    },
+    {
+     "main": "Chandigarh",
+     "p": 0.086
+    },
+    {
+     "main": "Abuja",
+     "p": 0.074
+    },
+    {
+     "main": "Naypyidaw",
+     "p": 0.038
+    },
+    {
+     "main": "Astana",
+     "p": 0.033
+    },
+    {
+     "main": "Putrajaya",
+     "p": 0.03
+    },
+    {
+     "main": "Ottawa",
+     "p": 0.026
+    },
+    {
+     "main": "St. Petersburg",
+     "p": 0.024
+    },
+    {
+     "main": "Dodoma",
+     "p": 0.021
+    },
+    {
+     "main": "New Delhi",
+     "p": 0.0019
+    },
+    {
+     "main": "Belmopan",
+     "p": 0.0016
+    },
+    {
+     "main": "Gaborone",
+     "p": 0.0014
+    },
+    {
+     "main": "Yamoussoukro",
+     "p": 0.0012
+    },
+    {
+     "main": "Nusantara",
+     "p": 0.0011
+    },
+    {
+     "main": "Sejong City",
+     "p": 0.00094
+    },
+    {
+     "main": "La Plata",
+     "p": 0.00081
+    },
+    {
+     "main": "Milton Keynes",
+     "p": 0.00071
+    },
+    {
+     "main": "Masdar City",
+     "p": 0.00062
+    },
+    {
+     "main": "Songdo",
+     "p": 0.00054
+    },
+    {
+     "main": "Columbia, Maryland",
+     "p": 0.00047
+    },
+    {
+     "main": "Reston",
+     "p": 0.00041
+    },
+    {
+     "main": "Celebration, Florida",
+     "p": 0.00035
+    },
+    {
+     "main": "Levittown",
+     "p": 0.00031
+    },
+    {
+     "main": "New Administrative Capital",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Rome",
+    "Cairo",
+    "London"
+   ]
+  },
+  {
+   "id": "human-geography:urban-planning-idea-that-fights-sprawl",
+   "prompt": "Name an urban planning idea that fights sprawl.",
+   "topic": "Cities",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Smart growth",
+     "p": 0.16
+    },
+    {
+     "main": "New Urbanism",
+     "p": 0.13
+    },
+    {
+     "main": "Mixed-use development",
+     "p": 0.12
+    },
+    {
+     "main": "Greenbelt",
+     "p": 0.1
+    },
+    {
+     "main": "Public transit",
+     "p": 0.086
+    },
+    {
+     "main": "Infill development",
+     "p": 0.074
+    },
+    {
+     "main": "Urban growth boundary",
+     "p": 0.038
+    },
+    {
+     "main": "Transit-oriented development",
+     "p": 0.033
+    },
+    {
+     "main": "Walkability",
+     "p": 0.03
+    },
+    {
+     "main": "Bike lanes",
+     "p": 0.026
+    },
+    {
+     "main": "Density",
+     "p": 0.024
+    },
+    {
+     "main": "Brownfield redevelopment",
+     "p": 0.021
+    },
+    {
+     "main": "15-minute city",
+     "p": 0.0019
+    },
+    {
+     "main": "Complete streets",
+     "p": 0.0016
+    },
+    {
+     "main": "Light rail",
+     "p": 0.0014
+    },
+    {
+     "main": "Bus rapid transit",
+     "p": 0.0012
+    },
+    {
+     "main": "Pedestrian zones",
+     "p": 0.0011
+    },
+    {
+     "main": "Form-based zoning",
+     "p": 0.00094
+    },
+    {
+     "main": "Garden city",
+     "p": 0.00081
+    },
+    {
+     "main": "Adaptive reuse",
+     "p": 0.00071
+    },
+    {
+     "main": "Car-free zones",
+     "p": 0.00062
+    },
+    {
+     "main": "Congestion pricing",
+     "p": 0.00054
+    },
+    {
+     "main": "Accessory dwelling units",
+     "p": 0.00047
+    },
+    {
+     "main": "Upzoning",
+     "p": 0.00041
+    },
+    {
+     "main": "Green building",
+     "p": 0.00035
+    },
+    {
+     "main": "Main Street revitalization",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Urban sprawl",
+    "Redlining",
+    "Leapfrog development"
+   ]
+  },
+  {
+   "id": "human-geography:urban-problem",
+   "prompt": "Name an urban problem.",
+   "topic": "Cities",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Traffic congestion",
+     "p": 0.16
+    },
+    {
+     "main": "Air pollution",
+     "p": 0.13
+    },
+    {
+     "main": "Homelessness",
+     "p": 0.12
+    },
+    {
+     "main": "Crime",
+     "p": 0.1
+    },
+    {
+     "main": "Slums",
+     "p": 0.086
+    },
+    {
+     "main": "Urban sprawl",
+     "p": 0.074
+    },
+    {
+     "main": "Gentrification",
+     "p": 0.038
+    },
+    {
+     "main": "Housing shortage",
+     "p": 0.033
+    },
+    {
+     "main": "Noise pollution",
+     "p": 0.03
+    },
+    {
+     "main": "Urban heat island",
+     "p": 0.026
+    },
+    {
+     "main": "Food deserts",
+     "p": 0.024
+    },
+    {
+     "main": "Unemployment",
+     "p": 0.021
+    },
+    {
+     "main": "Redlining",
+     "p": 0.0019
+    },
+    {
+     "main": "Blockbusting",
+     "p": 0.0016
+    },
+    {
+     "main": "Brownfields",
+     "p": 0.0014
+    },
+    {
+     "main": "Water shortages",
+     "p": 0.0012
+    },
+    {
+     "main": "Inadequate sanitation",
+     "p": 0.0011
+    },
+    {
+     "main": "Flooding",
+     "p": 0.00094
+    },
+    {
+     "main": "Segregation",
+     "p": 0.00081
+    },
+    {
+     "main": "Disinvestment",
+     "p": 0.00071
+    },
+    {
+     "main": "Smog",
+     "p": 0.00062
+    },
+    {
+     "main": "Overcrowding",
+     "p": 0.00054
+    },
+    {
+     "main": "Light pollution",
+     "p": 0.00047
+    },
+    {
+     "main": "Infrastructure decay",
+     "p": 0.00041
+    },
+    {
+     "main": "Rising rents",
+     "p": 0.00035
+    },
+    {
+     "main": "Zoning conflicts",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Smart growth",
+    "New Urbanism",
+    "Greenbelt"
+   ]
+  },
+  {
+   "id": "human-geography:large-informal-settlement-or-slum",
+   "prompt": "Name a large informal settlement or slum.",
+   "topic": "Cities",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Dharavi",
+     "p": 0.16
+    },
+    {
+     "main": "Rocinha",
+     "p": 0.13
+    },
+    {
+     "main": "Kibera",
+     "p": 0.12
+    },
+    {
+     "main": "Orangi Town",
+     "p": 0.1
+    },
+    {
+     "main": "Ciudad Neza",
+     "aliases": [
+      "Neza-Chalco-Itza"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Favela",
+     "p": 0.074
+    },
+    {
+     "main": "Makoko",
+     "p": 0.038
+    },
+    {
+     "main": "Cité Soleil",
+     "p": 0.033
+    },
+    {
+     "main": "Khayelitsha",
+     "p": 0.03
+    },
+    {
+     "main": "Soweto",
+     "p": 0.026
+    },
+    {
+     "main": "Manshiyat Naser",
+     "p": 0.024
+    },
+    {
+     "main": "Petare",
+     "p": 0.021
+    },
+    {
+     "main": "Tondo",
+     "p": 0.0019
+    },
+    {
+     "main": "Villa El Salvador",
+     "p": 0.0016
+    },
+    {
+     "main": "Bidonville",
+     "p": 0.0014
+    },
+    {
+     "main": "Barriada",
+     "p": 0.0012
+    },
+    {
+     "main": "Shantytown",
+     "p": 0.0011
+    },
+    {
+     "main": "Township",
+     "p": 0.00094
+    },
+    {
+     "main": "Kampung",
+     "p": 0.00081
+    },
+    {
+     "main": "Villa miseria",
+     "p": 0.00071
+    },
+    {
+     "main": "Mathare",
+     "p": 0.00062
+    },
+    {
+     "main": "Agbogbloshie",
+     "p": 0.00054
+    },
+    {
+     "main": "Korail",
+     "p": 0.00047
+    },
+    {
+     "main": "Basti",
+     "p": 0.00041
+    },
+    {
+     "main": "Ger districts of Ulaanbaatar",
+     "p": 0.00035
+    },
+    {
+     "main": "Squatter settlement",
+     "p": 0.00031
+    },
+    {
+     "main": "Ciudad Bolívar",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Beverly Hills",
+    "Monaco",
+    "Gated community"
+   ]
+  },
+  {
+   "id": "human-geography:famous-city-square-or-plaza",
+   "prompt": "Name a famous city square or plaza.",
+   "topic": "Cities",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Times Square",
+     "p": 0.16
+    },
+    {
+     "main": "Red Square",
+     "p": 0.13
+    },
+    {
+     "main": "Tiananmen Square",
+     "p": 0.12
+    },
+    {
+     "main": "Trafalgar Square",
+     "p": 0.1
+    },
+    {
+     "main": "St. Peter's Square",
+     "p": 0.086
+    },
+    {
+     "main": "Zócalo",
+     "p": 0.074
+    },
+    {
+     "main": "Plaza Mayor",
+     "p": 0.038
+    },
+    {
+     "main": "Tahrir Square",
+     "p": 0.033
+    },
+    {
+     "main": "Piazza San Marco",
+     "p": 0.03
+    },
+    {
+     "main": "Place de la Concorde",
+     "p": 0.026
+    },
+    {
+     "main": "Grand-Place",
+     "p": 0.024
+    },
+    {
+     "main": "Old Town Square",
+     "p": 0.021
+    },
+    {
+     "main": "Jemaa el-Fnaa",
+     "p": 0.0019
+    },
+    {
+     "main": "Naqsh-e Jahan Square",
+     "p": 0.0016
+    },
+    {
+     "main": "Maidan Nezalezhnosti",
+     "p": 0.0014
+    },
+    {
+     "main": "Alexanderplatz",
+     "p": 0.0012
+    },
+    {
+     "main": "Plaza de Mayo",
+     "p": 0.0011
+    },
+    {
+     "main": "Registan",
+     "p": 0.00094
+    },
+    {
+     "main": "Dam Square",
+     "p": 0.00081
+    },
+    {
+     "main": "Rossio",
+     "p": 0.00071
+    },
+    {
+     "main": "Puerta del Sol",
+     "p": 0.00062
+    },
+    {
+     "main": "Piazza Navona",
+     "p": 0.00054
+    },
+    {
+     "main": "Wenceslas Square",
+     "p": 0.00047
+    },
+    {
+     "main": "Union Square",
+     "p": 0.00041
+    },
+    {
+     "main": "Taksim Square",
+     "p": 0.00035
+    },
+    {
+     "main": "Shibuya Crossing",
+     "p": 0.00031
+    },
+    {
+     "main": "Merdeka Square",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Central Park",
+    "Hyde Park",
+    "Golden Gate Park"
+   ]
+  },
+  {
+   "id": "human-geography:country-that-shares-a-land-border-with",
+   "prompt": "Name a country that shares a land border with China or India.",
+   "topic": "World Regions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "China",
+     "p": 0.16
+    },
+    {
+     "main": "India",
+     "p": 0.14
+    },
+    {
+     "main": "Russia",
+     "p": 0.12
+    },
+    {
+     "main": "Mongolia",
+     "p": 0.1
+    },
+    {
+     "main": "North Korea",
+     "p": 0.086
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.074
+    },
+    {
+     "main": "Nepal",
+     "p": 0.038
+    },
+    {
+     "main": "Vietnam",
+     "p": 0.034
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.03
+    },
+    {
+     "main": "Afghanistan",
+     "p": 0.027
+    },
+    {
+     "main": "Bhutan",
+     "p": 0.024
+    },
+    {
+     "main": "Myanmar",
+     "p": 0.021
+    },
+    {
+     "main": "Laos",
+     "p": 0.0019
+    },
+    {
+     "main": "Kazakhstan",
+     "p": 0.0016
+    },
+    {
+     "main": "Kyrgyzstan",
+     "p": 0.0014
+    },
+    {
+     "main": "Tajikistan",
+     "p": 0.0012
+    }
+   ],
+   "decoys": [
+    "Japan",
+    "Thailand",
+    "Iran"
+   ]
+  },
+  {
+   "id": "human-geography:line-term-or-tool-used-to-locate",
+   "prompt": "Name a line, term, or tool used to locate places on Earth.",
+   "topic": "Maps and Hazards",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Latitude",
+     "p": 0.16
+    },
+    {
+     "main": "Longitude",
+     "p": 0.13
+    },
+    {
+     "main": "Equator",
+     "p": 0.12
+    },
+    {
+     "main": "Prime Meridian",
+     "p": 0.1
+    },
+    {
+     "main": "GPS",
+     "aliases": [
+      "Global Positioning System"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "International Date Line",
+     "p": 0.074
+    },
+    {
+     "main": "Tropic of Cancer",
+     "p": 0.038
+    },
+    {
+     "main": "Tropic of Capricorn",
+     "p": 0.033
+    },
+    {
+     "main": "Arctic Circle",
+     "p": 0.03
+    },
+    {
+     "main": "Antarctic Circle",
+     "p": 0.026
+    },
+    {
+     "main": "Time zones",
+     "p": 0.024
+    },
+    {
+     "main": "Grid system",
+     "p": 0.021
+    },
+    {
+     "main": "Greenwich Mean Time",
+     "aliases": [
+      "GMT",
+      "Coordinated Universal Time",
+      "UTC"
+     ],
+     "p": 0.0019
+    },
+    {
+     "main": "Parallels",
+     "p": 0.0016
+    },
+    {
+     "main": "Meridians",
+     "p": 0.0014
+    },
+    {
+     "main": "Absolute location",
+     "p": 0.0012
+    },
+    {
+     "main": "Relative location",
+     "p": 0.0011
+    },
+    {
+     "main": "Site",
+     "p": 0.00094
+    },
+    {
+     "main": "Situation",
+     "p": 0.00081
+    },
+    {
+     "main": "Geographic Information System",
+     "aliases": [
+      "GIS"
+     ],
+     "p": 0.00071
+    },
+    {
+     "main": "Remote sensing",
+     "p": 0.00062
+    },
+    {
+     "main": "Compass rose",
+     "p": 0.00054
+    },
+    {
+     "main": "Scale",
+     "p": 0.00047
+    },
+    {
+     "main": "Hemispheres",
+     "p": 0.00041
+    },
+    {
+     "main": "Antipode",
+     "p": 0.00035
+    },
+    {
+     "main": "Geocoding",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Gerrymandering",
+    "Primate city",
+    "Lingua franca"
+   ]
+  },
+  {
+   "id": "human-geography:type-of-natural-hazard-that-shapes-where",
+   "prompt": "Name a type of natural hazard that shapes where people live.",
+   "topic": "Maps and Hazards",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Earthquake",
+     "p": 0.16
+    },
+    {
+     "main": "Hurricane",
+     "p": 0.13
+    },
+    {
+     "main": "Flood",
+     "p": 0.12
+    },
+    {
+     "main": "Tornado",
+     "p": 0.1
+    },
+    {
+     "main": "Volcano",
+     "p": 0.086
+    },
+    {
+     "main": "Tsunami",
+     "p": 0.074
+    },
+    {
+     "main": "Drought",
+     "p": 0.038
+    },
+    {
+     "main": "Wildfire",
+     "p": 0.033
+    },
+    {
+     "main": "Landslide",
+     "p": 0.03
+    },
+    {
+     "main": "Blizzard",
+     "p": 0.026
+    },
+    {
+     "main": "Heat wave",
+     "p": 0.024
+    },
+    {
+     "main": "Typhoon",
+     "p": 0.021
+    },
+    {
+     "main": "Cyclone",
+     "p": 0.0019
+    },
+    {
+     "main": "Avalanche",
+     "p": 0.0016
+    },
+    {
+     "main": "Mudslide",
+     "p": 0.0014
+    },
+    {
+     "main": "Sinkhole",
+     "p": 0.0012
+    },
+    {
+     "main": "Storm surge",
+     "p": 0.0011
+    },
+    {
+     "main": "Sea-level rise",
+     "p": 0.00094
+    },
+    {
+     "main": "Desertification",
+     "p": 0.00081
+    },
+    {
+     "main": "Monsoon floods",
+     "p": 0.00071
+    },
+    {
+     "main": "Hailstorm",
+     "p": 0.00062
+    },
+    {
+     "main": "Dust storm",
+     "p": 0.00054
+    },
+    {
+     "main": "Ice storm",
+     "p": 0.00047
+    },
+    {
+     "main": "Lahar",
+     "p": 0.00041
+    },
+    {
+     "main": "Liquefaction",
+     "p": 0.00035
+    },
+    {
+     "main": "Permafrost thaw",
+     "p": 0.00031
+    },
+    {
+     "main": "Coastal erosion",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Gentrification",
+    "Redlining",
+    "Suburbanization"
+   ]
+  },
+  {
+   "id": "human-geography:sport-and-the-country-or-region-where",
+   "prompt": "Name a sport and the country or region where it began.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Soccer in England",
+     "p": 0.16
+    },
+    {
+     "main": "Basketball in the United States",
+     "p": 0.13
+    },
+    {
+     "main": "Baseball in the United States",
+     "p": 0.12
+    },
+    {
+     "main": "Cricket in England",
+     "p": 0.099
+    },
+    {
+     "main": "Rugby in England",
+     "p": 0.086
+    },
+    {
+     "main": "Golf in Scotland",
+     "p": 0.074
+    },
+    {
+     "main": "Sumo in Japan",
+     "p": 0.038
+    },
+    {
+     "main": "Judo in Japan",
+     "p": 0.033
+    },
+    {
+     "main": "Ice hockey in Canada",
+     "p": 0.03
+    },
+    {
+     "main": "Lacrosse among Native Americans",
+     "p": 0.026
+    },
+    {
+     "main": "Tennis in England",
+     "p": 0.024
+    },
+    {
+     "main": "American football in the United States",
+     "p": 0.021
+    },
+    {
+     "main": "Taekwondo in Korea",
+     "p": 0.0019
+    },
+    {
+     "main": "Kabaddi in India",
+     "p": 0.0016
+    },
+    {
+     "main": "Polo in Persia",
+     "p": 0.0014
+    },
+    {
+     "main": "Hurling in Ireland",
+     "p": 0.0012
+    },
+    {
+     "main": "Gaelic football in Ireland",
+     "p": 0.0011
+    },
+    {
+     "main": "Australian rules football in Australia",
+     "p": 0.00094
+    },
+    {
+     "main": "Capoeira in Brazil",
+     "p": 0.00081
+    },
+    {
+     "main": "Jai alai in the Basque Country",
+     "p": 0.00071
+    },
+    {
+     "main": "Sepak takraw in Southeast Asia",
+     "p": 0.00062
+    },
+    {
+     "main": "Muay Thai in Thailand",
+     "p": 0.00054
+    },
+    {
+     "main": "Curling in Scotland",
+     "p": 0.00047
+    },
+    {
+     "main": "Skiing in Norway",
+     "p": 0.00041
+    },
+    {
+     "main": "Volleyball in the United States",
+     "p": 0.00035
+    },
+    {
+     "main": "Badminton in India",
+     "p": 0.00031
+    },
+    {
+     "main": "Snowboarding in the United States",
+     "p": 0.00027
+    },
+    {
+     "main": "Surfing in Hawaii",
+     "p": 0.00023
+    },
+    {
+     "main": "Chess in India",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Soccer in Brazil",
+    "Basketball in China",
+    "Cricket in India"
+   ]
+  },
+  {
+   "id": "human-geography:cultural-festival-celebrated-around-the-world",
+   "prompt": "Name a cultural festival celebrated around the world.",
+   "topic": "Culture",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Christmas",
+     "p": 0.16
+    },
+    {
+     "main": "Diwali",
+     "p": 0.13
+    },
+    {
+     "main": "Ramadan",
+     "p": 0.12
+    },
+    {
+     "main": "Chinese New Year",
+     "aliases": [
+      "Lunar New Year"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Carnival",
+     "aliases": [
+      "Rio Carnival"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Halloween",
+     "p": 0.074
+    },
+    {
+     "main": "Day of the Dead",
+     "p": 0.038
+    },
+    {
+     "main": "Hanukkah",
+     "p": 0.033
+    },
+    {
+     "main": "Holi",
+     "p": 0.03
+    },
+    {
+     "main": "Eid al-Fitr",
+     "p": 0.026
+    },
+    {
+     "main": "Oktoberfest",
+     "p": 0.024
+    },
+    {
+     "main": "Thanksgiving",
+     "p": 0.021
+    },
+    {
+     "main": "Passover",
+     "p": 0.0019
+    },
+    {
+     "main": "Easter",
+     "p": 0.0016
+    },
+    {
+     "main": "Songkran",
+     "p": 0.0014
+    },
+    {
+     "main": "Mardi Gras",
+     "p": 0.0012
+    },
+    {
+     "main": "Vesak",
+     "p": 0.0011
+    },
+    {
+     "main": "Nowruz",
+     "p": 0.00094
+    },
+    {
+     "main": "La Tomatina",
+     "p": 0.00081
+    },
+    {
+     "main": "Mid-Autumn Festival",
+     "p": 0.00071
+    },
+    {
+     "main": "Kwanzaa",
+     "p": 0.00062
+    },
+    {
+     "main": "Obon",
+     "p": 0.00054
+    },
+    {
+     "main": "Hajj",
+     "p": 0.00047
+    },
+    {
+     "main": "Yom Kippur",
+     "p": 0.00041
+    },
+    {
+     "main": "Durga Puja",
+     "p": 0.00035
+    },
+    {
+     "main": "Up Helly Aa",
+     "p": 0.00031
+    },
+    {
+     "main": "Inti Raymi",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Labor Day sales",
+    "Super Bowl",
+    "Black Friday"
+   ]
+  },
+  {
+   "id": "human-geography:city-or-country-that-changed-its-name",
+   "prompt": "Name a city or country that changed its name.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mumbai",
+     "p": 0.16
+    },
+    {
+     "main": "Beijing",
+     "p": 0.13
+    },
+    {
+     "main": "Istanbul",
+     "p": 0.12
+    },
+    {
+     "main": "Ho Chi Minh City",
+     "p": 0.099
+    },
+    {
+     "main": "Myanmar",
+     "p": 0.086
+    },
+    {
+     "main": "Sri Lanka",
+     "p": 0.074
+    },
+    {
+     "main": "Chennai",
+     "p": 0.038
+    },
+    {
+     "main": "Kolkata",
+     "p": 0.033
+    },
+    {
+     "main": "St. Petersburg",
+     "p": 0.03
+    },
+    {
+     "main": "Eswatini",
+     "p": 0.026
+    },
+    {
+     "main": "Czechia",
+     "p": 0.024
+    },
+    {
+     "main": "Türkiye",
+     "p": 0.021
+    },
+    {
+     "main": "Kyiv",
+     "p": 0.0019
+    },
+    {
+     "main": "Volgograd",
+     "p": 0.0016
+    },
+    {
+     "main": "Yangon",
+     "p": 0.0014
+    },
+    {
+     "main": "Harare",
+     "p": 0.0012
+    },
+    {
+     "main": "Kinshasa",
+     "p": 0.0011
+    },
+    {
+     "main": "Thailand",
+     "p": 0.00094
+    },
+    {
+     "main": "Iran",
+     "p": 0.00081
+    },
+    {
+     "main": "Ghana",
+     "p": 0.00071
+    },
+    {
+     "main": "Zimbabwe",
+     "p": 0.00062
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.00054
+    },
+    {
+     "main": "Oslo",
+     "p": 0.00047
+    },
+    {
+     "main": "North Macedonia",
+     "p": 0.00041
+    },
+    {
+     "main": "Astana",
+     "p": 0.00035
+    },
+    {
+     "main": "Bengaluru",
+     "p": 0.00031
+    },
+    {
+     "main": "Tokyo",
+     "p": 0.00027
+    },
+    {
+     "main": "Jakarta",
+     "p": 0.00023
+    },
+    {
+     "main": "Belize",
+     "p": 0.0002
+    },
+    {
+     "main": "Burkina Faso",
+     "p": 0.00018
+    },
+    {
+     "main": "Cabo Verde",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Paris",
+    "Rome",
+    "London"
+   ]
+  },
+  {
+   "id": "human-geography:country-that-became-independent-after-1945",
+   "prompt": "Name a country that became independent after 1945.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "India",
+     "p": 0.16
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.13
+    },
+    {
+     "main": "Israel",
+     "p": 0.12
+    },
+    {
+     "main": "Indonesia",
+     "p": 0.099
+    },
+    {
+     "main": "Ghana",
+     "p": 0.086
+    },
+    {
+     "main": "Kenya",
+     "p": 0.074
+    },
+    {
+     "main": "Algeria",
+     "p": 0.038
+    },
+    {
+     "main": "Nigeria",
+     "p": 0.033
+    },
+    {
+     "main": "Vietnam",
+     "p": 0.03
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.026
+    },
+    {
+     "main": "Philippines",
+     "p": 0.024
+    },
+    {
+     "main": "Jamaica",
+     "p": 0.021
+    },
+    {
+     "main": "Malaysia",
+     "p": 0.0019
+    },
+    {
+     "main": "Singapore",
+     "p": 0.0016
+    },
+    {
+     "main": "Zimbabwe",
+     "p": 0.0014
+    },
+    {
+     "main": "Mozambique",
+     "p": 0.0012
+    },
+    {
+     "main": "Angola",
+     "p": 0.0011
+    },
+    {
+     "main": "Namibia",
+     "p": 0.00094
+    },
+    {
+     "main": "Eritrea",
+     "p": 0.00081
+    },
+    {
+     "main": "South Sudan",
+     "p": 0.00071
+    },
+    {
+     "main": "East Timor",
+     "p": 0.00062
+    },
+    {
+     "main": "Sri Lanka",
+     "p": 0.00054
+    },
+    {
+     "main": "Myanmar",
+     "p": 0.00047
+    },
+    {
+     "main": "Tanzania",
+     "p": 0.00041
+    },
+    {
+     "main": "Uganda",
+     "p": 0.00035
+    },
+    {
+     "main": "Congo",
+     "p": 0.00031
+    },
+    {
+     "main": "Morocco",
+     "p": 0.00027
+    },
+    {
+     "main": "Tunisia",
+     "p": 0.00023
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.0002
+    },
+    {
+     "main": "Bahamas",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "France",
+    "Ethiopia",
+    "Thailand"
+   ]
+  },
+  {
+   "id": "human-geography:country-that-no-longer-exists",
+   "prompt": "Name a country that no longer exists.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Soviet Union",
+     "p": 0.16
+    },
+    {
+     "main": "Yugoslavia",
+     "p": 0.13
+    },
+    {
+     "main": "Czechoslovakia",
+     "p": 0.12
+    },
+    {
+     "main": "East Germany",
+     "p": 0.099
+    },
+    {
+     "main": "Prussia",
+     "p": 0.086
+    },
+    {
+     "main": "Ottoman Empire",
+     "p": 0.074
+    },
+    {
+     "main": "West Germany",
+     "p": 0.038
+    },
+    {
+     "main": "Austria-Hungary",
+     "p": 0.033
+    },
+    {
+     "main": "Rhodesia",
+     "p": 0.03
+    },
+    {
+     "main": "Persia",
+     "p": 0.026
+    },
+    {
+     "main": "Siam",
+     "p": 0.024
+    },
+    {
+     "main": "Zaire",
+     "p": 0.021
+    },
+    {
+     "main": "Burma",
+     "p": 0.0019
+    },
+    {
+     "main": "Ceylon",
+     "p": 0.0016
+    },
+    {
+     "main": "United Arab Republic",
+     "p": 0.0014
+    },
+    {
+     "main": "South Vietnam",
+     "p": 0.0012
+    },
+    {
+     "main": "North Yemen",
+     "p": 0.0011
+    },
+    {
+     "main": "Gran Colombia",
+     "p": 0.00094
+    },
+    {
+     "main": "Tanganyika",
+     "p": 0.00081
+    },
+    {
+     "main": "Zanzibar",
+     "p": 0.00071
+    },
+    {
+     "main": "Sikkim",
+     "p": 0.00062
+    },
+    {
+     "main": "Republic of Texas",
+     "p": 0.00054
+    },
+    {
+     "main": "Kingdom of Hawaii",
+     "p": 0.00047
+    },
+    {
+     "main": "Serbia and Montenegro",
+     "p": 0.00041
+    },
+    {
+     "main": "Holy Roman Empire",
+     "p": 0.00035
+    },
+    {
+     "main": "Netherlands Antilles",
+     "p": 0.00031
+    },
+    {
+     "main": "Bohemia",
+     "p": 0.00027
+    },
+    {
+     "main": "Upper Volta",
+     "p": 0.00023
+    },
+    {
+     "main": "Dahomey",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Andorra",
+    "Liechtenstein",
+    "San Marino"
+   ]
+  },
+  {
+   "id": "human-geography:major-city-built-on-a",
+   "prompt": "Name a major city built on a river.",
+   "topic": "Cities",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "London",
+     "p": 0.16
+    },
+    {
+     "main": "Paris",
+     "p": 0.13
+    },
+    {
+     "main": "Cairo",
+     "p": 0.12
+    },
+    {
+     "main": "New York City",
+     "p": 0.099
+    },
+    {
+     "main": "Budapest",
+     "p": 0.086
+    },
+    {
+     "main": "Baghdad",
+     "p": 0.074
+    },
+    {
+     "main": "Vienna",
+     "p": 0.038
+    },
+    {
+     "main": "Shanghai",
+     "p": 0.033
+    },
+    {
+     "main": "New Orleans",
+     "p": 0.03
+    },
+    {
+     "main": "Kolkata",
+     "p": 0.026
+    },
+    {
+     "main": "Bangkok",
+     "p": 0.024
+    },
+    {
+     "main": "Prague",
+     "p": 0.021
+    },
+    {
+     "main": "Varanasi",
+     "p": 0.0019
+    },
+    {
+     "main": "Khartoum",
+     "p": 0.0016
+    },
+    {
+     "main": "Kinshasa",
+     "p": 0.0014
+    },
+    {
+     "main": "Brazzaville",
+     "p": 0.0012
+    },
+    {
+     "main": "Belgrade",
+     "p": 0.0011
+    },
+    {
+     "main": "Rome",
+     "p": 0.00094
+    },
+    {
+     "main": "Moscow",
+     "p": 0.00081
+    },
+    {
+     "main": "Seoul",
+     "p": 0.00071
+    },
+    {
+     "main": "Montreal",
+     "p": 0.00062
+    },
+    {
+     "main": "Pittsburgh",
+     "p": 0.00054
+    },
+    {
+     "main": "St. Louis",
+     "p": 0.00047
+    },
+    {
+     "main": "Manaus",
+     "p": 0.00041
+    },
+    {
+     "main": "Buenos Aires",
+     "p": 0.00035
+    },
+    {
+     "main": "Phnom Penh",
+     "p": 0.00031
+    },
+    {
+     "main": "Hanoi",
+     "p": 0.00027
+    },
+    {
+     "main": "Dresden",
+     "p": 0.00023
+    },
+    {
+     "main": "Lisbon",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Las Vegas",
+    "Denver",
+    "Riyadh"
+   ]
+  },
+  {
+   "id": "human-geography:famous-canal",
+   "prompt": "Name a famous canal.",
+   "topic": "Industry",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Panama Canal",
+     "p": 0.16
+    },
+    {
+     "main": "Suez Canal",
+     "p": 0.13
+    },
+    {
+     "main": "Erie Canal",
+     "p": 0.12
+    },
+    {
+     "main": "Grand Canal of China",
+     "p": 0.1
+    },
+    {
+     "main": "Venice canals",
+     "p": 0.086
+    },
+    {
+     "main": "Kiel Canal",
+     "p": 0.074
+    },
+    {
+     "main": "Corinth Canal",
+     "p": 0.038
+    },
+    {
+     "main": "Welland Canal",
+     "p": 0.033
+    },
+    {
+     "main": "Manchester Ship Canal",
+     "p": 0.03
+    },
+    {
+     "main": "Amsterdam canals",
+     "p": 0.026
+    },
+    {
+     "main": "Canal du Midi",
+     "p": 0.024
+    },
+    {
+     "main": "Chicago Sanitary and Ship Canal",
+     "p": 0.021
+    },
+    {
+     "main": "Göta Canal",
+     "p": 0.0019
+    },
+    {
+     "main": "Rhine–Main–Danube Canal",
+     "p": 0.0016
+    },
+    {
+     "main": "Volga–Don Canal",
+     "p": 0.0014
+    },
+    {
+     "main": "White Sea–Baltic Canal",
+     "p": 0.0012
+    },
+    {
+     "main": "Caledonian Canal",
+     "p": 0.0011
+    },
+    {
+     "main": "Saint Lawrence Seaway",
+     "p": 0.00094
+    },
+    {
+     "main": "Houston Ship Channel",
+     "p": 0.00081
+    },
+    {
+     "main": "Cape Cod Canal",
+     "p": 0.00071
+    },
+    {
+     "main": "Chesapeake and Delaware Canal",
+     "p": 0.00062
+    },
+    {
+     "main": "Love Canal",
+     "p": 0.00054
+    },
+    {
+     "main": "Bridgewater Canal",
+     "p": 0.00047
+    },
+    {
+     "main": "Grand Union Canal",
+     "p": 0.00041
+    },
+    {
+     "main": "Rideau Canal",
+     "p": 0.00035
+    },
+    {
+     "main": "Mittelland Canal",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Strait of Hormuz",
+    "Strait of Gibraltar",
+    "Bosporus"
+   ]
+  },
+  {
+   "id": "human-geography:famous-large-dam",
+   "prompt": "Name a famous large dam.",
+   "topic": "Industry",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hoover Dam",
+     "p": 0.16
+    },
+    {
+     "main": "Three Gorges Dam",
+     "p": 0.13
+    },
+    {
+     "main": "Aswan High Dam",
+     "p": 0.12
+    },
+    {
+     "main": "Itaipu Dam",
+     "p": 0.1
+    },
+    {
+     "main": "Grand Coulee Dam",
+     "p": 0.086
+    },
+    {
+     "main": "Grand Ethiopian Renaissance Dam",
+     "p": 0.074
+    },
+    {
+     "main": "Glen Canyon Dam",
+     "p": 0.038
+    },
+    {
+     "main": "Kariba Dam",
+     "p": 0.033
+    },
+    {
+     "main": "Atatürk Dam",
+     "p": 0.03
+    },
+    {
+     "main": "Belo Monte Dam",
+     "p": 0.026
+    },
+    {
+     "main": "Tarbela Dam",
+     "p": 0.024
+    },
+    {
+     "main": "Sardar Sarovar Dam",
+     "p": 0.021
+    },
+    {
+     "main": "Akosombo Dam",
+     "p": 0.0019
+    },
+    {
+     "main": "Guri Dam",
+     "p": 0.0016
+    },
+    {
+     "main": "Xiluodu Dam",
+     "p": 0.0014
+    },
+    {
+     "main": "Baihetan Dam",
+     "p": 0.0012
+    },
+    {
+     "main": "Bhakra Dam",
+     "p": 0.0011
+    },
+    {
+     "main": "Mosul Dam",
+     "p": 0.00094
+    },
+    {
+     "main": "Inga Dams",
+     "p": 0.00081
+    },
+    {
+     "main": "Oroville Dam",
+     "p": 0.00071
+    },
+    {
+     "main": "Fort Peck Dam",
+     "p": 0.00062
+    },
+    {
+     "main": "Shasta Dam",
+     "p": 0.00054
+    },
+    {
+     "main": "Tehri Dam",
+     "p": 0.00047
+    },
+    {
+     "main": "Nurek Dam",
+     "p": 0.00041
+    },
+    {
+     "main": "Rogun Dam",
+     "p": 0.00035
+    },
+    {
+     "main": "Daniel-Johnson Dam",
+     "p": 0.00031
+    },
+    {
+     "main": "Cahora Bassa",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Panama Canal",
+    "Golden Gate Bridge",
+    "Suez Canal"
+   ]
+  },
+  {
+   "id": "human-geography:unesco-world-heritage-site",
+   "prompt": "Name a UNESCO World Heritage Site.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Great Wall of China",
+     "p": 0.16
+    },
+    {
+     "main": "Machu Picchu",
+     "p": 0.13
+    },
+    {
+     "main": "Taj Mahal",
+     "p": 0.12
+    },
+    {
+     "main": "Pyramids of Giza",
+     "p": 0.099
+    },
+    {
+     "main": "Grand Canyon",
+     "p": 0.086
+    },
+    {
+     "main": "Acropolis of Athens",
+     "p": 0.074
+    },
+    {
+     "main": "Angkor Wat",
+     "p": 0.038
+    },
+    {
+     "main": "Petra",
+     "p": 0.033
+    },
+    {
+     "main": "Stonehenge",
+     "p": 0.03
+    },
+    {
+     "main": "Great Barrier Reef",
+     "p": 0.026
+    },
+    {
+     "main": "Galápagos Islands",
+     "p": 0.024
+    },
+    {
+     "main": "Yellowstone",
+     "p": 0.021
+    },
+    {
+     "main": "Chichén Itzá",
+     "p": 0.0019
+    },
+    {
+     "main": "Statue of Liberty",
+     "p": 0.0016
+    },
+    {
+     "main": "Historic Centre of Rome",
+     "p": 0.0014
+    },
+    {
+     "main": "Venice and its Lagoon",
+     "p": 0.0012
+    },
+    {
+     "main": "Old City of Jerusalem",
+     "p": 0.0011
+    },
+    {
+     "main": "Timbuktu",
+     "p": 0.00094
+    },
+    {
+     "main": "Lalibela",
+     "p": 0.00081
+    },
+    {
+     "main": "Persepolis",
+     "p": 0.00071
+    },
+    {
+     "main": "Borobudur",
+     "p": 0.00062
+    },
+    {
+     "main": "Kyoto monuments",
+     "p": 0.00054
+    },
+    {
+     "main": "Serengeti",
+     "p": 0.00047
+    },
+    {
+     "main": "Victoria Falls",
+     "p": 0.00041
+    },
+    {
+     "main": "Mesa Verde",
+     "p": 0.00035
+    },
+    {
+     "main": "Uluru",
+     "p": 0.00031
+    },
+    {
+     "main": "Easter Island",
+     "p": 0.00027
+    },
+    {
+     "main": "Hagia Sophia",
+     "p": 0.00023
+    },
+    {
+     "main": "Kremlin and Red Square",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Disneyland",
+    "Eiffel Tower in Las Vegas",
+    "Mall of America"
+   ]
+  },
+  {
+   "id": "human-geography:city-by-one-of-its-famous-nicknames",
+   "prompt": "Name a city by one of its famous nicknames.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Big Apple",
+     "p": 0.16
+    },
+    {
+     "main": "City of Light",
+     "p": 0.13
+    },
+    {
+     "main": "The Windy City",
+     "p": 0.12
+    },
+    {
+     "main": "Eternal City",
+     "p": 0.099
+    },
+    {
+     "main": "Big Easy",
+     "p": 0.086
+    },
+    {
+     "main": "City of Angels",
+     "p": 0.074
+    },
+    {
+     "main": "Sin City",
+     "p": 0.038
+    },
+    {
+     "main": "Motor City",
+     "p": 0.033
+    },
+    {
+     "main": "Emerald City",
+     "p": 0.03
+    },
+    {
+     "main": "Big Smoke",
+     "p": 0.026
+    },
+    {
+     "main": "Pink City",
+     "p": 0.024
+    },
+    {
+     "main": "City of Brotherly Love",
+     "p": 0.021
+    },
+    {
+     "main": "Mile High City",
+     "p": 0.0019
+    },
+    {
+     "main": "Venice of the North",
+     "p": 0.0016
+    },
+    {
+     "main": "Paris of the East",
+     "p": 0.0014
+    },
+    {
+     "main": "City of a Hundred Spires",
+     "p": 0.0012
+    },
+    {
+     "main": "Garden City",
+     "p": 0.0011
+    },
+    {
+     "main": "Golden City",
+     "p": 0.00094
+    },
+    {
+     "main": "Pearl of the Orient",
+     "p": 0.00081
+    },
+    {
+     "main": "Beantown",
+     "p": 0.00071
+    },
+    {
+     "main": "Steel City",
+     "p": 0.00062
+    },
+    {
+     "main": "Music City",
+     "p": 0.00054
+    },
+    {
+     "main": "Big Mango",
+     "p": 0.00047
+    },
+    {
+     "main": "Lion City",
+     "p": 0.00041
+    },
+    {
+     "main": "City of Joy",
+     "p": 0.00035
+    },
+    {
+     "main": "Chi-Town",
+     "p": 0.00031
+    },
+    {
+     "main": "Twin Cities",
+     "p": 0.00027
+    },
+    {
+     "main": "Queen City",
+     "p": 0.00023
+    },
+    {
+     "main": "Rose City",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "The Big Banana",
+    "City of Rain Forever",
+    "The Cold Apple"
+   ]
+  },
+  {
+   "id": "human-geography:indigenous-people",
+   "prompt": "Name an Indigenous people.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Navajo",
+     "p": 0.16
+    },
+    {
+     "main": "Inuit",
+     "p": 0.13
+    },
+    {
+     "main": "Maori",
+     "p": 0.12
+    },
+    {
+     "main": "Aboriginal Australians",
+     "p": 0.099
+    },
+    {
+     "main": "Sami",
+     "p": 0.086
+    },
+    {
+     "main": "Cherokee",
+     "p": 0.074
+    },
+    {
+     "main": "Maya",
+     "p": 0.038
+    },
+    {
+     "main": "Quechua",
+     "p": 0.033
+    },
+    {
+     "main": "Aymara",
+     "p": 0.03
+    },
+    {
+     "main": "Ainu",
+     "p": 0.026
+    },
+    {
+     "main": "Lakota",
+     "p": 0.024
+    },
+    {
+     "main": "Yanomami",
+     "p": 0.021
+    },
+    {
+     "main": "Maasai",
+     "p": 0.0019
+    },
+    {
+     "main": "San",
+     "p": 0.0016
+    },
+    {
+     "main": "Mapuche",
+     "p": 0.0014
+    },
+    {
+     "main": "Guaraní",
+     "p": 0.0012
+    },
+    {
+     "main": "Kayapo",
+     "p": 0.0011
+    },
+    {
+     "main": "Cree",
+     "p": 0.00094
+    },
+    {
+     "main": "Ojibwe",
+     "p": 0.00081
+    },
+    {
+     "main": "Haida",
+     "p": 0.00071
+    },
+    {
+     "main": "Hopi",
+     "p": 0.00062
+    },
+    {
+     "main": "Apache",
+     "p": 0.00054
+    },
+    {
+     "main": "Torres Strait Islanders",
+     "p": 0.00047
+    },
+    {
+     "main": "Nenets",
+     "p": 0.00041
+    },
+    {
+     "main": "Adivasi",
+     "p": 0.00035
+    },
+    {
+     "main": "Bedouin",
+     "p": 0.00031
+    },
+    {
+     "main": "Berbers",
+     "aliases": [
+      "Amazigh"
+     ],
+     "p": 0.00027
+    },
+    {
+     "main": "Tuareg",
+     "p": 0.00023
+    },
+    {
+     "main": "Zapotec",
+     "p": 0.0002
+    },
+    {
+     "main": "Mohawk",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Vikings",
+    "Romans",
+    "Huns"
+   ]
+  },
+  {
+   "id": "human-geography:famous-ethnic-neighborhood-or-enclave-in-a",
+   "prompt": "Name a famous ethnic neighborhood or enclave in a city.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Chinatown",
+     "p": 0.16
+    },
+    {
+     "main": "Little Italy",
+     "p": 0.13
+    },
+    {
+     "main": "Harlem",
+     "p": 0.12
+    },
+    {
+     "main": "Koreatown",
+     "p": 0.1
+    },
+    {
+     "main": "Little Havana",
+     "p": 0.086
+    },
+    {
+     "main": "Little Tokyo",
+     "p": 0.074
+    },
+    {
+     "main": "Brighton Beach",
+     "p": 0.038
+    },
+    {
+     "main": "Brick Lane",
+     "aliases": [
+      "Banglatown"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Fruitvale",
+     "p": 0.03
+    },
+    {
+     "main": "Little India",
+     "p": 0.026
+    },
+    {
+     "main": "Spanish Harlem",
+     "p": 0.024
+    },
+    {
+     "main": "Greektown",
+     "p": 0.021
+    },
+    {
+     "main": "Ironbound",
+     "p": 0.0019
+    },
+    {
+     "main": "Pilsen",
+     "p": 0.0016
+    },
+    {
+     "main": "Hamtramck",
+     "p": 0.0014
+    },
+    {
+     "main": "Dearborn",
+     "p": 0.0012
+    },
+    {
+     "main": "Kreuzberg",
+     "p": 0.0011
+    },
+    {
+     "main": "Belleville",
+     "p": 0.00094
+    },
+    {
+     "main": "Southall",
+     "p": 0.00081
+    },
+    {
+     "main": "Flushing",
+     "p": 0.00071
+    },
+    {
+     "main": "Jackson Heights",
+     "p": 0.00062
+    },
+    {
+     "main": "Little Saigon",
+     "p": 0.00054
+    },
+    {
+     "main": "Little Haiti",
+     "p": 0.00047
+    },
+    {
+     "main": "Japantown",
+     "p": 0.00041
+    },
+    {
+     "main": "Germantown",
+     "p": 0.00035
+    },
+    {
+     "main": "Little Armenia",
+     "p": 0.00031
+    },
+    {
+     "main": "Polish Hill",
+     "p": 0.00027
+    },
+    {
+     "main": "Brixton",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Wall Street",
+    "Beverly Hills",
+    "Hollywood Walk of Fame"
+   ]
+  },
+  {
+   "id": "human-geography:famous-technology-hub",
+   "prompt": "Name a famous technology hub.",
+   "topic": "Industry",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Silicon Valley",
+     "p": 0.16
+    },
+    {
+     "main": "Seattle",
+     "p": 0.13
+    },
+    {
+     "main": "Bangalore",
+     "aliases": [
+      "Bengaluru"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Shenzhen",
+     "p": 0.1
+    },
+    {
+     "main": "Austin",
+     "aliases": [
+      "Silicon Hills"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Tel Aviv",
+     "aliases": [
+      "Silicon Wadi"
+     ],
+     "p": 0.074
+    },
+    {
+     "main": "Boston",
+     "aliases": [
+      "Route 128"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "Research Triangle",
+     "p": 0.033
+    },
+    {
+     "main": "Silicon Roundabout",
+     "p": 0.03
+    },
+    {
+     "main": "Zhongguancun",
+     "p": 0.026
+    },
+    {
+     "main": "Hsinchu Science Park",
+     "aliases": [
+      "Hsinchu"
+     ],
+     "p": 0.024
+    },
+    {
+     "main": "Hyderabad",
+     "p": 0.021
+    },
+    {
+     "main": "Silicon Fen",
+     "p": 0.0019
+    },
+    {
+     "main": "Silicon Glen",
+     "p": 0.0016
+    },
+    {
+     "main": "Silicon Docks",
+     "p": 0.0014
+    },
+    {
+     "main": "Tallinn",
+     "p": 0.0012
+    },
+    {
+     "main": "Pune",
+     "p": 0.0011
+    },
+    {
+     "main": "Station F in Paris",
+     "p": 0.00094
+    },
+    {
+     "main": "Berlin",
+     "p": 0.00081
+    },
+    {
+     "main": "Toronto",
+     "p": 0.00071
+    },
+    {
+     "main": "Singapore",
+     "p": 0.00062
+    },
+    {
+     "main": "Seoul",
+     "p": 0.00054
+    },
+    {
+     "main": "Stockholm",
+     "p": 0.00047
+    },
+    {
+     "main": "Akihabara",
+     "p": 0.00041
+    },
+    {
+     "main": "Cambridge",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Las Vegas Strip",
+    "Hollywood",
+    "Wall Street"
+   ]
+  },
+  {
+   "id": "human-geography:type-of-tourism-or-an-effect-of",
+   "prompt": "Name a type of tourism or an effect of tourism.",
+   "topic": "Industry",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ecotourism",
+     "p": 0.16
+    },
+    {
+     "main": "Mass tourism",
+     "p": 0.13
+    },
+    {
+     "main": "Cruise tourism",
+     "p": 0.12
+    },
+    {
+     "main": "Overtourism",
+     "p": 0.1
+    },
+    {
+     "main": "Heritage tourism",
+     "p": 0.086
+    },
+    {
+     "main": "Medical tourism",
+     "p": 0.074
+    },
+    {
+     "main": "Sustainable tourism",
+     "p": 0.038
+    },
+    {
+     "main": "Adventure tourism",
+     "p": 0.033
+    },
+    {
+     "main": "Dark tourism",
+     "p": 0.03
+    },
+    {
+     "main": "Religious tourism",
+     "aliases": [
+      "Pilgrimage tourism"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Agritourism",
+     "p": 0.024
+    },
+    {
+     "main": "Staged authenticity",
+     "p": 0.021
+    },
+    {
+     "main": "Leakage",
+     "p": 0.0019
+    },
+    {
+     "main": "Airbnb effect",
+     "aliases": [
+      "Short-term rental boom"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Space tourism",
+     "p": 0.0014
+    },
+    {
+     "main": "Voluntourism",
+     "p": 0.0012
+    },
+    {
+     "main": "Ski tourism",
+     "p": 0.0011
+    },
+    {
+     "main": "Beach tourism",
+     "p": 0.00094
+    },
+    {
+     "main": "Culinary tourism",
+     "p": 0.00081
+    },
+    {
+     "main": "Sex tourism",
+     "p": 0.00071
+    },
+    {
+     "main": "Wellness tourism",
+     "p": 0.00062
+    },
+    {
+     "main": "Last-chance tourism",
+     "p": 0.00054
+    },
+    {
+     "main": "Disneyfication",
+     "p": 0.00047
+    },
+    {
+     "main": "Commodification of culture",
+     "p": 0.00041
+    },
+    {
+     "main": "Seasonal employment",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Redlining",
+    "Gerrymandering",
+    "Blockbusting"
+   ]
+  },
+  {
+   "id": "human-geography:lingua-franca-pidgin-or-creole-language",
+   "prompt": "Name a lingua franca, pidgin, or creole language.",
+   "topic": "Culture",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "English",
+     "p": 0.16
+    },
+    {
+     "main": "Swahili",
+     "p": 0.13
+    },
+    {
+     "main": "French",
+     "p": 0.12
+    },
+    {
+     "main": "Arabic",
+     "p": 0.099
+    },
+    {
+     "main": "Haitian Creole",
+     "p": 0.086
+    },
+    {
+     "main": "Tok Pisin",
+     "p": 0.074
+    },
+    {
+     "main": "Latin",
+     "p": 0.038
+    },
+    {
+     "main": "Russian",
+     "p": 0.033
+    },
+    {
+     "main": "Spanish",
+     "p": 0.03
+    },
+    {
+     "main": "Hindustani",
+     "p": 0.026
+    },
+    {
+     "main": "Bislama",
+     "p": 0.024
+    },
+    {
+     "main": "Papiamento",
+     "p": 0.021
+    },
+    {
+     "main": "Jamaican Patois",
+     "p": 0.0019
+    },
+    {
+     "main": "Nigerian Pidgin",
+     "p": 0.0016
+    },
+    {
+     "main": "Krio",
+     "p": 0.0014
+    },
+    {
+     "main": "Gullah",
+     "p": 0.0012
+    },
+    {
+     "main": "Louisiana Creole",
+     "p": 0.0011
+    },
+    {
+     "main": "Cape Verdean Creole",
+     "p": 0.00094
+    },
+    {
+     "main": "Mauritian Creole",
+     "p": 0.00081
+    },
+    {
+     "main": "Lingala",
+     "p": 0.00071
+    },
+    {
+     "main": "Hausa",
+     "p": 0.00062
+    },
+    {
+     "main": "Malay",
+     "p": 0.00054
+    },
+    {
+     "main": "Sango",
+     "p": 0.00047
+    },
+    {
+     "main": "Chavacano",
+     "p": 0.00041
+    },
+    {
+     "main": "Tagalog",
+     "p": 0.00035
+    },
+    {
+     "main": "Koine Greek",
+     "p": 0.00031
+    },
+    {
+     "main": "Persian",
+     "p": 0.00027
+    },
+    {
+     "main": "Mandarin",
+     "p": 0.00023
+    },
+    {
+     "main": "Esperanto",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Basque",
+    "Icelandic",
+    "Hungarian"
+   ]
+  },
+  {
+   "id": "human-geography:member-state-of-the-european-union",
+   "prompt": "Name a member state of the European Union.",
+   "topic": "Political Geography",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "France",
+     "p": 0.16
+    },
+    {
+     "main": "Germany",
+     "p": 0.13
+    },
+    {
+     "main": "Italy",
+     "p": 0.12
+    },
+    {
+     "main": "Spain",
+     "p": 0.1
+    },
+    {
+     "main": "Netherlands",
+     "p": 0.086
+    },
+    {
+     "main": "Poland",
+     "p": 0.074
+    },
+    {
+     "main": "Belgium",
+     "p": 0.038
+    },
+    {
+     "main": "Sweden",
+     "p": 0.033
+    },
+    {
+     "main": "Ireland",
+     "p": 0.03
+    },
+    {
+     "main": "Austria",
+     "p": 0.026
+    },
+    {
+     "main": "Portugal",
+     "p": 0.024
+    },
+    {
+     "main": "Greece",
+     "p": 0.021
+    },
+    {
+     "main": "Denmark",
+     "p": 0.0019
+    },
+    {
+     "main": "Finland",
+     "p": 0.0016
+    },
+    {
+     "main": "Czech Republic",
+     "p": 0.0014
+    },
+    {
+     "main": "Hungary",
+     "p": 0.0012
+    },
+    {
+     "main": "Romania",
+     "p": 0.0011
+    },
+    {
+     "main": "Bulgaria",
+     "p": 0.00094
+    },
+    {
+     "main": "Croatia",
+     "p": 0.00081
+    },
+    {
+     "main": "Slovakia",
+     "p": 0.00071
+    },
+    {
+     "main": "Slovenia",
+     "p": 0.00062
+    },
+    {
+     "main": "Lithuania",
+     "p": 0.00054
+    },
+    {
+     "main": "Latvia",
+     "p": 0.00047
+    },
+    {
+     "main": "Estonia",
+     "p": 0.00041
+    },
+    {
+     "main": "Luxembourg",
+     "p": 0.00035
+    },
+    {
+     "main": "Malta",
+     "p": 0.00031
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Switzerland",
+    "Norway",
+    "United Kingdom"
+   ]
+  },
+  {
+   "id": "human-geography:country-that-is-a-monarchy-today",
+   "prompt": "Name a country that is a monarchy today.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "United Kingdom",
+     "p": 0.16
+    },
+    {
+     "main": "Saudi Arabia",
+     "p": 0.13
+    },
+    {
+     "main": "Japan",
+     "p": 0.12
+    },
+    {
+     "main": "Spain",
+     "p": 0.099
+    },
+    {
+     "main": "Sweden",
+     "p": 0.086
+    },
+    {
+     "main": "Netherlands",
+     "p": 0.074
+    },
+    {
+     "main": "Norway",
+     "p": 0.038
+    },
+    {
+     "main": "Denmark",
+     "p": 0.033
+    },
+    {
+     "main": "Belgium",
+     "p": 0.03
+    },
+    {
+     "main": "Thailand",
+     "p": 0.026
+    },
+    {
+     "main": "Morocco",
+     "p": 0.024
+    },
+    {
+     "main": "Jordan",
+     "p": 0.021
+    },
+    {
+     "main": "Monaco",
+     "p": 0.0019
+    },
+    {
+     "main": "Liechtenstein",
+     "p": 0.0016
+    },
+    {
+     "main": "Luxembourg",
+     "p": 0.0014
+    },
+    {
+     "main": "Bhutan",
+     "p": 0.0012
+    },
+    {
+     "main": "Brunei",
+     "p": 0.0011
+    },
+    {
+     "main": "Oman",
+     "p": 0.00094
+    },
+    {
+     "main": "Kuwait",
+     "p": 0.00081
+    },
+    {
+     "main": "Qatar",
+     "p": 0.00071
+    },
+    {
+     "main": "Bahrain",
+     "p": 0.00062
+    },
+    {
+     "main": "Cambodia",
+     "p": 0.00054
+    },
+    {
+     "main": "Tonga",
+     "p": 0.00047
+    },
+    {
+     "main": "Lesotho",
+     "p": 0.00041
+    },
+    {
+     "main": "Eswatini",
+     "p": 0.00035
+    },
+    {
+     "main": "Andorra",
+     "p": 0.00031
+    },
+    {
+     "main": "Malaysia",
+     "p": 0.00027
+    },
+    {
+     "main": "Canada",
+     "p": 0.00023
+    },
+    {
+     "main": "Australia",
+     "p": 0.0002
+    },
+    {
+     "main": "United Arab Emirates",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "France",
+    "Germany",
+    "Italy"
+   ]
+  },
+  {
+   "id": "human-geography:mountain-range-that-forms-an-international-border",
+   "prompt": "Name a mountain range that forms an international border.",
+   "topic": "Political Geography",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Himalayas",
+     "p": 0.16
+    },
+    {
+     "main": "Pyrenees",
+     "p": 0.13
+    },
+    {
+     "main": "Andes",
+     "p": 0.12
+    },
+    {
+     "main": "Alps",
+     "p": 0.1
+    },
+    {
+     "main": "Ural Mountains",
+     "p": 0.086
+    },
+    {
+     "main": "Caucasus Mountains",
+     "p": 0.074
+    },
+    {
+     "main": "Karakoram",
+     "p": 0.038
+    },
+    {
+     "main": "Carpathians",
+     "p": 0.033
+    },
+    {
+     "main": "Hindu Kush",
+     "p": 0.03
+    },
+    {
+     "main": "Altai Mountains",
+     "p": 0.026
+    },
+    {
+     "main": "Tian Shan",
+     "p": 0.024
+    },
+    {
+     "main": "Pamirs",
+     "p": 0.021
+    },
+    {
+     "main": "Sudetes",
+     "p": 0.0019
+    },
+    {
+     "main": "Dinaric Alps",
+     "p": 0.0016
+    },
+    {
+     "main": "Zagros Mountains",
+     "p": 0.0014
+    },
+    {
+     "main": "Rhodope Mountains",
+     "p": 0.0012
+    },
+    {
+     "main": "Balkan Mountains",
+     "p": 0.0011
+    },
+    {
+     "main": "Virunga Mountains",
+     "p": 0.00094
+    },
+    {
+     "main": "Drakensberg",
+     "p": 0.00081
+    },
+    {
+     "main": "Ore Mountains",
+     "p": 0.00071
+    },
+    {
+     "main": "Scandinavian Mountains",
+     "p": 0.00062
+    },
+    {
+     "main": "Kunlun Mountains",
+     "p": 0.00054
+    },
+    {
+     "main": "Arakan Mountains",
+     "p": 0.00047
+    },
+    {
+     "main": "Annamite Range",
+     "p": 0.00041
+    },
+    {
+     "main": "Cordillera Darwin",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Appalachians",
+    "Rockies",
+    "Sierra Nevada"
+   ]
+  },
+  {
+   "id": "human-geography:river-or-lake-shared-by-two-or",
+   "prompt": "Name a river or lake shared by two or more countries.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Nile",
+     "p": 0.16
+    },
+    {
+     "main": "Danube",
+     "p": 0.13
+    },
+    {
+     "main": "Mekong",
+     "p": 0.12
+    },
+    {
+     "main": "Rhine",
+     "p": 0.099
+    },
+    {
+     "main": "Amazon",
+     "p": 0.086
+    },
+    {
+     "main": "Great Lakes",
+     "p": 0.074
+    },
+    {
+     "main": "Lake Victoria",
+     "p": 0.038
+    },
+    {
+     "main": "Indus",
+     "p": 0.033
+    },
+    {
+     "main": "Ganges",
+     "p": 0.03
+    },
+    {
+     "main": "Tigris",
+     "p": 0.026
+    },
+    {
+     "main": "Euphrates",
+     "p": 0.024
+    },
+    {
+     "main": "Jordan River",
+     "p": 0.021
+    },
+    {
+     "main": "Rio Grande",
+     "p": 0.0019
+    },
+    {
+     "main": "Colorado River",
+     "p": 0.0016
+    },
+    {
+     "main": "Lake Titicaca",
+     "p": 0.0014
+    },
+    {
+     "main": "Lake Tanganyika",
+     "p": 0.0012
+    },
+    {
+     "main": "Lake Malawi",
+     "p": 0.0011
+    },
+    {
+     "main": "Lake Chad",
+     "p": 0.00094
+    },
+    {
+     "main": "Caspian Sea",
+     "p": 0.00081
+    },
+    {
+     "main": "Aral Sea",
+     "p": 0.00071
+    },
+    {
+     "main": "Brahmaputra",
+     "p": 0.00062
+    },
+    {
+     "main": "Zambezi",
+     "p": 0.00054
+    },
+    {
+     "main": "Niger River",
+     "p": 0.00047
+    },
+    {
+     "main": "Congo River",
+     "p": 0.00041
+    },
+    {
+     "main": "Lake Geneva",
+     "p": 0.00035
+    },
+    {
+     "main": "Lake Constance",
+     "p": 0.00031
+    },
+    {
+     "main": "Paraná River",
+     "p": 0.00027
+    },
+    {
+     "main": "Salween",
+     "p": 0.00023
+    },
+    {
+     "main": "Amu Darya",
+     "p": 0.0002
+    },
+    {
+     "main": "Lake Erie",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Thames",
+    "Lake Baikal",
+    "Mississippi"
+   ]
+  },
+  {
+   "id": "human-geography:term-from-central-place-theory-or-urban",
+   "prompt": "Name a term from central place theory or urban hierarchy.",
+   "topic": "Cities",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Central place theory",
+     "p": 0.16
+    },
+    {
+     "main": "Walter Christaller",
+     "p": 0.13
+    },
+    {
+     "main": "Threshold",
+     "aliases": [
+      "Threshold population"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Range",
+     "aliases": [
+      "Range of a good"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Hexagonal market areas",
+     "aliases": [
+      "Christaller's hexagons"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Rank-size rule",
+     "p": 0.074
+    },
+    {
+     "main": "Gravity model",
+     "p": 0.038
+    },
+    {
+     "main": "Primate city",
+     "p": 0.033
+    },
+    {
+     "main": "Urban hierarchy",
+     "p": 0.03
+    },
+    {
+     "main": "Hinterland",
+     "p": 0.026
+    },
+    {
+     "main": "Market area",
+     "p": 0.024
+    },
+    {
+     "main": "Higher-order goods",
+     "p": 0.021
+    },
+    {
+     "main": "Lower-order goods",
+     "p": 0.0019
+    },
+    {
+     "main": "Central place",
+     "p": 0.0016
+    },
+    {
+     "main": "Hamlet",
+     "p": 0.0014
+    },
+    {
+     "main": "Village",
+     "p": 0.0012
+    },
+    {
+     "main": "Town",
+     "p": 0.0011
+    },
+    {
+     "main": "City",
+     "p": 0.00094
+    },
+    {
+     "main": "Metropolis",
+     "p": 0.00081
+    },
+    {
+     "main": "Megalopolis",
+     "p": 0.00071
+    },
+    {
+     "main": "World city",
+     "p": 0.00062
+    },
+    {
+     "main": "Bid-rent theory",
+     "p": 0.00054
+    },
+    {
+     "main": "August Lösch",
+     "p": 0.00047
+    },
+    {
+     "main": "Service area",
+     "p": 0.00041
+    },
+    {
+     "main": "Shopping center",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Concentric zone model",
+    "Sector model",
+    "Multiple nuclei model"
+   ]
+  },
+  {
+   "id": "human-geography:major-city-that-is-not-its-countrys",
+   "prompt": "Name a major city that is not its country's capital.",
+   "topic": "Cities",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "New York City",
+     "p": 0.16
+    },
+    {
+     "main": "Shanghai",
+     "p": 0.13
+    },
+    {
+     "main": "Mumbai",
+     "p": 0.12
+    },
+    {
+     "main": "Istanbul",
+     "p": 0.099
+    },
+    {
+     "main": "Sydney",
+     "p": 0.086
+    },
+    {
+     "main": "Los Angeles",
+     "p": 0.074
+    },
+    {
+     "main": "São Paulo",
+     "p": 0.038
+    },
+    {
+     "main": "Lagos",
+     "p": 0.033
+    },
+    {
+     "main": "Karachi",
+     "p": 0.03
+    },
+    {
+     "main": "Toronto",
+     "p": 0.026
+    },
+    {
+     "main": "Rio de Janeiro",
+     "p": 0.024
+    },
+    {
+     "main": "Barcelona",
+     "p": 0.021
+    },
+    {
+     "main": "Osaka",
+     "p": 0.0019
+    },
+    {
+     "main": "Milan",
+     "p": 0.0016
+    },
+    {
+     "main": "Munich",
+     "p": 0.0014
+    },
+    {
+     "main": "Zurich",
+     "p": 0.0012
+    },
+    {
+     "main": "Dubai",
+     "p": 0.0011
+    },
+    {
+     "main": "Johannesburg",
+     "p": 0.00094
+    },
+    {
+     "main": "Casablanca",
+     "p": 0.00081
+    },
+    {
+     "main": "Ho Chi Minh City",
+     "p": 0.00071
+    },
+    {
+     "main": "Chicago",
+     "p": 0.00062
+    },
+    {
+     "main": "Guangzhou",
+     "p": 0.00054
+    },
+    {
+     "main": "Alexandria",
+     "p": 0.00047
+    },
+    {
+     "main": "Almaty",
+     "p": 0.00041
+    },
+    {
+     "main": "Auckland",
+     "p": 0.00035
+    },
+    {
+     "main": "Melbourne",
+     "p": 0.00031
+    },
+    {
+     "main": "Frankfurt",
+     "p": 0.00027
+    },
+    {
+     "main": "Busan",
+     "p": 0.00023
+    },
+    {
+     "main": "Chennai",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Paris",
+    "Tokyo",
+    "Cairo"
+   ]
+  },
+  {
+   "id": "human-geography:major-city-in-the-southern-hemisphere",
+   "prompt": "Name a major city in the Southern Hemisphere.",
+   "topic": "Cities",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Sydney",
+     "p": 0.16
+    },
+    {
+     "main": "São Paulo",
+     "p": 0.13
+    },
+    {
+     "main": "Buenos Aires",
+     "p": 0.12
+    },
+    {
+     "main": "Johannesburg",
+     "p": 0.099
+    },
+    {
+     "main": "Rio de Janeiro",
+     "p": 0.086
+    },
+    {
+     "main": "Melbourne",
+     "p": 0.074
+    },
+    {
+     "main": "Lima",
+     "p": 0.038
+    },
+    {
+     "main": "Santiago",
+     "p": 0.033
+    },
+    {
+     "main": "Jakarta",
+     "p": 0.03
+    },
+    {
+     "main": "Cape Town",
+     "p": 0.026
+    },
+    {
+     "main": "Auckland",
+     "p": 0.024
+    },
+    {
+     "main": "Perth",
+     "p": 0.021
+    },
+    {
+     "main": "Brisbane",
+     "p": 0.0019
+    },
+    {
+     "main": "Montevideo",
+     "p": 0.0016
+    },
+    {
+     "main": "La Paz",
+     "p": 0.0014
+    },
+    {
+     "main": "Wellington",
+     "p": 0.0012
+    },
+    {
+     "main": "Durban",
+     "p": 0.0011
+    },
+    {
+     "main": "Luanda",
+     "p": 0.00094
+    },
+    {
+     "main": "Dar es Salaam",
+     "p": 0.00081
+    },
+    {
+     "main": "Nairobi",
+     "p": 0.00071
+    },
+    {
+     "main": "Kinshasa",
+     "p": 0.00062
+    },
+    {
+     "main": "Antananarivo",
+     "p": 0.00054
+    },
+    {
+     "main": "Harare",
+     "p": 0.00047
+    },
+    {
+     "main": "Lusaka",
+     "p": 0.00041
+    },
+    {
+     "main": "Brasília",
+     "p": 0.00035
+    },
+    {
+     "main": "Asunción",
+     "p": 0.00031
+    },
+    {
+     "main": "Surabaya",
+     "p": 0.00027
+    },
+    {
+     "main": "Christchurch",
+     "p": 0.00023
+    },
+    {
+     "main": "Adelaide",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "London",
+    "Tokyo",
+    "Mexico City"
+   ]
+  },
+  {
+   "id": "human-geography:cultural-hearth-or-early-center-of-civilization",
+   "prompt": "Name a cultural hearth or early center of civilization.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mesopotamia",
+     "p": 0.16
+    },
+    {
+     "main": "Nile Valley",
+     "p": 0.13
+    },
+    {
+     "main": "Indus Valley",
+     "aliases": [
+      "Harappa",
+      "Mohenjo-daro"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Yellow River Valley",
+     "aliases": [
+      "Huang He"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Mesoamerica",
+     "p": 0.086
+    },
+    {
+     "main": "Andes",
+     "p": 0.074
+    },
+    {
+     "main": "Fertile Crescent",
+     "p": 0.038
+    },
+    {
+     "main": "Ancient Greece",
+     "p": 0.033
+    },
+    {
+     "main": "Ancient Rome",
+     "p": 0.03
+    },
+    {
+     "main": "West Africa",
+     "p": 0.026
+    },
+    {
+     "main": "Ganges Valley",
+     "p": 0.024
+    },
+    {
+     "main": "Nubia",
+     "p": 0.021
+    },
+    {
+     "main": "Sumer",
+     "p": 0.0019
+    },
+    {
+     "main": "Norte Chico",
+     "p": 0.0016
+    },
+    {
+     "main": "Olmec heartland",
+     "p": 0.0014
+    },
+    {
+     "main": "Persia",
+     "p": 0.0012
+    },
+    {
+     "main": "Ethiopian Highlands",
+     "p": 0.0011
+    },
+    {
+     "main": "Mississippi Valley",
+     "p": 0.00094
+    },
+    {
+     "main": "Wei River Valley",
+     "p": 0.00081
+    },
+    {
+     "main": "Crete",
+     "p": 0.00071
+    },
+    {
+     "main": "Anatolia",
+     "p": 0.00062
+    },
+    {
+     "main": "Levant",
+     "p": 0.00054
+    },
+    {
+     "main": "Southeast Asia",
+     "p": 0.00047
+    },
+    {
+     "main": "Yangtze Valley",
+     "p": 0.00041
+    },
+    {
+     "main": "Teotihuacan",
+     "p": 0.00035
+    },
+    {
+     "main": "Great Zimbabwe",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Las Vegas",
+    "Silicon Valley",
+    "Dubai"
+   ]
+  },
+  {
+   "id": "human-geography:country-where-most-people-are-muslim",
+   "prompt": "Name a country where most people are Muslim.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Saudi Arabia",
+     "p": 0.16
+    },
+    {
+     "main": "Indonesia",
+     "p": 0.13
+    },
+    {
+     "main": "Pakistan",
+     "p": 0.12
+    },
+    {
+     "main": "Iran",
+     "p": 0.099
+    },
+    {
+     "main": "Egypt",
+     "p": 0.086
+    },
+    {
+     "main": "Turkey",
+     "p": 0.074
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.038
+    },
+    {
+     "main": "Iraq",
+     "p": 0.033
+    },
+    {
+     "main": "Afghanistan",
+     "p": 0.03
+    },
+    {
+     "main": "Morocco",
+     "p": 0.026
+    },
+    {
+     "main": "Algeria",
+     "p": 0.024
+    },
+    {
+     "main": "Malaysia",
+     "p": 0.021
+    },
+    {
+     "main": "Nigeria",
+     "p": 0.0019
+    },
+    {
+     "main": "Senegal",
+     "p": 0.0016
+    },
+    {
+     "main": "Mali",
+     "p": 0.0014
+    },
+    {
+     "main": "Niger",
+     "p": 0.0012
+    },
+    {
+     "main": "Somalia",
+     "p": 0.0011
+    },
+    {
+     "main": "Sudan",
+     "p": 0.00094
+    },
+    {
+     "main": "Libya",
+     "p": 0.00081
+    },
+    {
+     "main": "Tunisia",
+     "p": 0.00071
+    },
+    {
+     "main": "Jordan",
+     "p": 0.00062
+    },
+    {
+     "main": "Syria",
+     "p": 0.00054
+    },
+    {
+     "main": "Yemen",
+     "p": 0.00047
+    },
+    {
+     "main": "Oman",
+     "p": 0.00041
+    },
+    {
+     "main": "Kazakhstan",
+     "p": 0.00035
+    },
+    {
+     "main": "Uzbekistan",
+     "p": 0.00031
+    },
+    {
+     "main": "Azerbaijan",
+     "p": 0.00027
+    },
+    {
+     "main": "Albania",
+     "p": 0.00023
+    },
+    {
+     "main": "Kosovo",
+     "p": 0.0002
+    },
+    {
+     "main": "Maldives",
+     "p": 0.00018
+    },
+    {
+     "main": "Brunei",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "India",
+    "Israel",
+    "Philippines"
+   ]
+  },
+  {
+   "id": "human-geography:country-or-territory-with-a-large-buddhist",
+   "prompt": "Name a country or territory with a large Buddhist or Hindu population.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "India",
+     "p": 0.16
+    },
+    {
+     "main": "Nepal",
+     "p": 0.13
+    },
+    {
+     "main": "Thailand",
+     "p": 0.12
+    },
+    {
+     "main": "Sri Lanka",
+     "p": 0.1
+    },
+    {
+     "main": "Japan",
+     "p": 0.086
+    },
+    {
+     "main": "Myanmar",
+     "p": 0.074
+    },
+    {
+     "main": "Cambodia",
+     "p": 0.038
+    },
+    {
+     "main": "Bhutan",
+     "p": 0.033
+    },
+    {
+     "main": "Mongolia",
+     "p": 0.03
+    },
+    {
+     "main": "Laos",
+     "p": 0.026
+    },
+    {
+     "main": "Mauritius",
+     "p": 0.024
+    },
+    {
+     "main": "Vietnam",
+     "p": 0.021
+    },
+    {
+     "main": "Taiwan",
+     "p": 0.0019
+    },
+    {
+     "main": "Singapore",
+     "p": 0.0016
+    },
+    {
+     "main": "China",
+     "p": 0.0014
+    },
+    {
+     "main": "Hong Kong",
+     "p": 0.0012
+    },
+    {
+     "main": "Macau",
+     "p": 0.0011
+    },
+    {
+     "main": "Kalmykia",
+     "p": 0.00094
+    },
+    {
+     "main": "Tibet",
+     "p": 0.00081
+    },
+    {
+     "main": "Bali",
+     "p": 0.00071
+    },
+    {
+     "main": "Fiji",
+     "p": 0.00062
+    },
+    {
+     "main": "Guyana",
+     "p": 0.00054
+    },
+    {
+     "main": "Suriname",
+     "p": 0.00047
+    },
+    {
+     "main": "Trinidad and Tobago",
+     "p": 0.00041
+    },
+    {
+     "main": "Bangladesh",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Pakistan",
+    "Indonesia",
+    "Saudi Arabia"
+   ]
+  },
+  {
+   "id": "human-geography:country-in-the-balkans-the-caucasus-or",
+   "prompt": "Name a country in the Balkans, the Caucasus, or Central Asia.",
+   "topic": "World Regions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Serbia",
+     "p": 0.16
+    },
+    {
+     "main": "Georgia",
+     "p": 0.13
+    },
+    {
+     "main": "Kazakhstan",
+     "p": 0.12
+    },
+    {
+     "main": "Greece",
+     "p": 0.1
+    },
+    {
+     "main": "Armenia",
+     "p": 0.086
+    },
+    {
+     "main": "Uzbekistan",
+     "p": 0.074
+    },
+    {
+     "main": "Croatia",
+     "p": 0.038
+    },
+    {
+     "main": "Bosnia and Herzegovina",
+     "p": 0.033
+    },
+    {
+     "main": "Albania",
+     "p": 0.03
+    },
+    {
+     "main": "Azerbaijan",
+     "p": 0.027
+    },
+    {
+     "main": "Turkmenistan",
+     "p": 0.024
+    },
+    {
+     "main": "Kyrgyzstan",
+     "p": 0.021
+    },
+    {
+     "main": "Montenegro",
+     "p": 0.0019
+    },
+    {
+     "main": "North Macedonia",
+     "p": 0.0016
+    },
+    {
+     "main": "Kosovo",
+     "p": 0.0014
+    },
+    {
+     "main": "Bulgaria",
+     "p": 0.0012
+    },
+    {
+     "main": "Slovenia",
+     "p": 0.0011
+    },
+    {
+     "main": "Romania",
+     "p": 0.00094
+    },
+    {
+     "main": "Tajikistan",
+     "p": 0.00082
+    },
+    {
+     "main": "Afghanistan",
+     "p": 0.00071
+    },
+    {
+     "main": "Abkhazia",
+     "p": 0.00062
+    },
+    {
+     "main": "Mongolia",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Portugal",
+    "Ireland",
+    "Norway"
+   ]
+  },
+  {
+   "id": "human-geography:country-that-borders-the-mediterranean-sea",
+   "prompt": "Name a country that borders the Mediterranean Sea.",
+   "topic": "World Regions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Italy",
+     "p": 0.16
+    },
+    {
+     "main": "Greece",
+     "p": 0.13
+    },
+    {
+     "main": "Spain",
+     "p": 0.12
+    },
+    {
+     "main": "France",
+     "p": 0.1
+    },
+    {
+     "main": "Egypt",
+     "p": 0.086
+    },
+    {
+     "main": "Turkey",
+     "p": 0.074
+    },
+    {
+     "main": "Israel",
+     "p": 0.038
+    },
+    {
+     "main": "Lebanon",
+     "p": 0.034
+    },
+    {
+     "main": "Libya",
+     "p": 0.03
+    },
+    {
+     "main": "Tunisia",
+     "p": 0.027
+    },
+    {
+     "main": "Morocco",
+     "p": 0.024
+    },
+    {
+     "main": "Algeria",
+     "p": 0.021
+    },
+    {
+     "main": "Croatia",
+     "p": 0.0019
+    },
+    {
+     "main": "Malta",
+     "p": 0.0016
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.0014
+    },
+    {
+     "main": "Syria",
+     "p": 0.0012
+    },
+    {
+     "main": "Albania",
+     "p": 0.0011
+    },
+    {
+     "main": "Slovenia",
+     "p": 0.00094
+    },
+    {
+     "main": "Montenegro",
+     "p": 0.00082
+    },
+    {
+     "main": "Bosnia and Herzegovina",
+     "p": 0.00071
+    },
+    {
+     "main": "Monaco",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Portugal",
+    "Jordan",
+    "Serbia"
+   ]
+  },
+  {
+   "id": "human-geography:country-whose-economy-depends-heavily-on-one",
+   "prompt": "Name a country whose economy depends heavily on one main export.",
+   "topic": "Industry",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Saudi Arabia",
+     "p": 0.16
+    },
+    {
+     "main": "Venezuela",
+     "p": 0.13
+    },
+    {
+     "main": "Nigeria",
+     "p": 0.12
+    },
+    {
+     "main": "Angola",
+     "p": 0.099
+    },
+    {
+     "main": "Kuwait",
+     "p": 0.086
+    },
+    {
+     "main": "Iraq",
+     "p": 0.074
+    },
+    {
+     "main": "Chile",
+     "p": 0.038
+    },
+    {
+     "main": "Zambia",
+     "p": 0.033
+    },
+    {
+     "main": "Botswana",
+     "p": 0.03
+    },
+    {
+     "main": "Libya",
+     "p": 0.026
+    },
+    {
+     "main": "Brunei",
+     "p": 0.024
+    },
+    {
+     "main": "Qatar",
+     "p": 0.021
+    },
+    {
+     "main": "Democratic Republic of the Congo",
+     "p": 0.0019
+    },
+    {
+     "main": "Guinea",
+     "p": 0.0016
+    },
+    {
+     "main": "Côte d'Ivoire",
+     "p": 0.0014
+    },
+    {
+     "main": "Ghana",
+     "p": 0.0012
+    },
+    {
+     "main": "Ethiopia",
+     "p": 0.0011
+    },
+    {
+     "main": "Burundi",
+     "p": 0.00094
+    },
+    {
+     "main": "Mongolia",
+     "p": 0.00081
+    },
+    {
+     "main": "Turkmenistan",
+     "p": 0.00071
+    },
+    {
+     "main": "Azerbaijan",
+     "p": 0.00062
+    },
+    {
+     "main": "Equatorial Guinea",
+     "p": 0.00054
+    },
+    {
+     "main": "Gabon",
+     "p": 0.00047
+    },
+    {
+     "main": "Republic of the Congo",
+     "p": 0.00041
+    },
+    {
+     "main": "Algeria",
+     "p": 0.00035
+    },
+    {
+     "main": "Mauritania",
+     "p": 0.00031
+    },
+    {
+     "main": "Niger",
+     "p": 0.00027
+    },
+    {
+     "main": "Uzbekistan",
+     "p": 0.00023
+    },
+    {
+     "main": "South Sudan",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Germany",
+    "Japan",
+    "Switzerland"
+   ]
+  },
+  {
+   "id": "human-geography:major-river-delta",
+   "prompt": "Name a major river delta.",
+   "topic": "World Regions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Nile Delta",
+     "p": 0.16
+    },
+    {
+     "main": "Mississippi River Delta",
+     "p": 0.13
+    },
+    {
+     "main": "Ganges Delta",
+     "aliases": [
+      "Sundarbans"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Mekong Delta",
+     "p": 0.1
+    },
+    {
+     "main": "Amazon Delta",
+     "p": 0.086
+    },
+    {
+     "main": "Niger Delta",
+     "p": 0.074
+    },
+    {
+     "main": "Pearl River Delta",
+     "p": 0.038
+    },
+    {
+     "main": "Yangtze River Delta",
+     "p": 0.033
+    },
+    {
+     "main": "Okavango Delta",
+     "p": 0.03
+    },
+    {
+     "main": "Indus Delta",
+     "p": 0.026
+    },
+    {
+     "main": "Danube Delta",
+     "p": 0.024
+    },
+    {
+     "main": "Volga Delta",
+     "p": 0.021
+    },
+    {
+     "main": "Irrawaddy Delta",
+     "p": 0.0019
+    },
+    {
+     "main": "Sacramento–San Joaquin Delta",
+     "p": 0.0016
+    },
+    {
+     "main": "Rhine–Meuse Delta",
+     "p": 0.0014
+    },
+    {
+     "main": "Lena Delta",
+     "p": 0.0012
+    },
+    {
+     "main": "Mackenzie Delta",
+     "p": 0.0011
+    },
+    {
+     "main": "Colorado River Delta",
+     "p": 0.00094
+    },
+    {
+     "main": "Ebro Delta",
+     "p": 0.00081
+    },
+    {
+     "main": "Po Delta",
+     "p": 0.00071
+    },
+    {
+     "main": "Rhône Delta",
+     "p": 0.00062
+    },
+    {
+     "main": "Red River Delta",
+     "p": 0.00054
+    },
+    {
+     "main": "Orinoco Delta",
+     "p": 0.00047
+    },
+    {
+     "main": "Yellow River Delta",
+     "p": 0.00041
+    },
+    {
+     "main": "Chao Phraya Delta",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Grand Canyon",
+    "Lake Baikal",
+    "Mount Everest"
+   ]
+  },
+  {
+   "id": "human-geography:world-region-used-by-geographers",
+   "prompt": "Name a world region used by geographers.",
+   "topic": "World Regions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "North America",
+     "p": 0.16
+    },
+    {
+     "main": "Latin America",
+     "p": 0.13
+    },
+    {
+     "main": "Europe",
+     "p": 0.12
+    },
+    {
+     "main": "Sub-Saharan Africa",
+     "p": 0.1
+    },
+    {
+     "main": "East Asia",
+     "p": 0.086
+    },
+    {
+     "main": "South Asia",
+     "p": 0.074
+    },
+    {
+     "main": "Southeast Asia",
+     "p": 0.038
+    },
+    {
+     "main": "Middle East",
+     "aliases": [
+      "Southwest Asia",
+      "MENA"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "North Africa",
+     "aliases": [
+      "Maghreb"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Central Asia",
+     "p": 0.026
+    },
+    {
+     "main": "Oceania",
+     "p": 0.024
+    },
+    {
+     "main": "Russia",
+     "p": 0.021
+    },
+    {
+     "main": "Caribbean",
+     "p": 0.0019
+    },
+    {
+     "main": "Central America",
+     "p": 0.0016
+    },
+    {
+     "main": "South America",
+     "p": 0.0014
+    },
+    {
+     "main": "Eastern Europe",
+     "p": 0.0012
+    },
+    {
+     "main": "Western Europe",
+     "p": 0.0011
+    },
+    {
+     "main": "Scandinavia",
+     "p": 0.00094
+    },
+    {
+     "main": "Balkans",
+     "p": 0.00081
+    },
+    {
+     "main": "Sahel",
+     "p": 0.00071
+    },
+    {
+     "main": "Horn of Africa",
+     "p": 0.00062
+    },
+    {
+     "main": "Levant",
+     "p": 0.00054
+    },
+    {
+     "main": "Melanesia",
+     "p": 0.00047
+    },
+    {
+     "main": "Polynesia",
+     "p": 0.00041
+    },
+    {
+     "main": "Micronesia",
+     "p": 0.00035
+    },
+    {
+     "main": "Antarctica",
+     "p": 0.00031
+    },
+    {
+     "main": "Arctic",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Atlantis",
+    "Middle-earth",
+    "Narnia"
+   ]
+  },
+  {
+   "id": "human-geography:example-of-time-space-compression",
+   "prompt": "Name an example of time-space compression.",
+   "topic": "Industry",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Internet",
+     "p": 0.16
+    },
+    {
+     "main": "Air travel",
+     "p": 0.13
+    },
+    {
+     "main": "Smartphones",
+     "p": 0.12
+    },
+    {
+     "main": "Telephone",
+     "p": 0.1
+    },
+    {
+     "main": "Railroads",
+     "p": 0.086
+    },
+    {
+     "main": "Container ships",
+     "p": 0.074
+    },
+    {
+     "main": "Telegraph",
+     "p": 0.038
+    },
+    {
+     "main": "Email",
+     "p": 0.033
+    },
+    {
+     "main": "Video calls",
+     "p": 0.03
+    },
+    {
+     "main": "Social media",
+     "p": 0.026
+    },
+    {
+     "main": "Satellite communication",
+     "p": 0.024
+    },
+    {
+     "main": "Jet engine",
+     "p": 0.021
+    },
+    {
+     "main": "Undersea fiber-optic cables",
+     "p": 0.0019
+    },
+    {
+     "main": "Steamships",
+     "p": 0.0016
+    },
+    {
+     "main": "Automobile",
+     "p": 0.0014
+    },
+    {
+     "main": "Interstate highways",
+     "p": 0.0012
+    },
+    {
+     "main": "High-speed rail",
+     "p": 0.0011
+    },
+    {
+     "main": "Online shopping",
+     "p": 0.00094
+    },
+    {
+     "main": "Overnight shipping",
+     "p": 0.00081
+    },
+    {
+     "main": "GPS",
+     "p": 0.00071
+    },
+    {
+     "main": "Live TV broadcasts",
+     "p": 0.00062
+    },
+    {
+     "main": "Radio",
+     "p": 0.00054
+    },
+    {
+     "main": "Printing press",
+     "p": 0.00047
+    },
+    {
+     "main": "Streaming video",
+     "p": 0.00041
+    },
+    {
+     "main": "Telecommuting",
+     "p": 0.00035
+    },
+    {
+     "main": "Instant messaging",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Gerrymandering",
+    "Redlining",
+    "Primate city"
+   ]
+  },
+  {
+   "id": "human-geography:country-or-territory-known-as-a-tax",
+   "prompt": "Name a country or territory known as a tax haven or offshore financial center.",
+   "topic": "Industry",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Cayman Islands",
+     "p": 0.16
+    },
+    {
+     "main": "Switzerland",
+     "p": 0.13
+    },
+    {
+     "main": "Bermuda",
+     "p": 0.12
+    },
+    {
+     "main": "Luxembourg",
+     "p": 0.1
+    },
+    {
+     "main": "Panama",
+     "p": 0.086
+    },
+    {
+     "main": "British Virgin Islands",
+     "p": 0.074
+    },
+    {
+     "main": "Ireland",
+     "p": 0.038
+    },
+    {
+     "main": "Monaco",
+     "p": 0.033
+    },
+    {
+     "main": "Bahamas",
+     "p": 0.03
+    },
+    {
+     "main": "Singapore",
+     "p": 0.026
+    },
+    {
+     "main": "Jersey",
+     "p": 0.024
+    },
+    {
+     "main": "Liechtenstein",
+     "p": 0.021
+    },
+    {
+     "main": "Guernsey",
+     "p": 0.0019
+    },
+    {
+     "main": "Isle of Man",
+     "p": 0.0016
+    },
+    {
+     "main": "Delaware",
+     "p": 0.0014
+    },
+    {
+     "main": "Netherlands",
+     "p": 0.0012
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.0011
+    },
+    {
+     "main": "Malta",
+     "p": 0.00094
+    },
+    {
+     "main": "Andorra",
+     "p": 0.00081
+    },
+    {
+     "main": "Mauritius",
+     "p": 0.00071
+    },
+    {
+     "main": "Seychelles",
+     "p": 0.00062
+    },
+    {
+     "main": "Hong Kong",
+     "p": 0.00054
+    },
+    {
+     "main": "Dubai",
+     "p": 0.00047
+    },
+    {
+     "main": "Belize",
+     "p": 0.00041
+    },
+    {
+     "main": "Vanuatu",
+     "p": 0.00035
+    },
+    {
+     "main": "Gibraltar",
+     "p": 0.00031
+    },
+    {
+     "main": "Turks and Caicos",
+     "p": 0.00027
+    },
+    {
+     "main": "Labuan",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "North Korea",
+    "Afghanistan",
+    "Chad"
+   ]
+  },
+  {
+   "id": "human-geography:famous-border-crossing-or-checkpoint",
+   "prompt": "Name a famous border crossing or checkpoint.",
+   "topic": "Political Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Checkpoint Charlie",
+     "p": 0.16
+    },
+    {
+     "main": "San Ysidro",
+     "aliases": [
+      "Tijuana crossing"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Peace Bridge",
+     "p": 0.12
+    },
+    {
+     "main": "Ambassador Bridge",
+     "p": 0.1
+    },
+    {
+     "main": "Panmunjom",
+     "aliases": [
+      "Joint Security Area"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Wagah Border",
+     "p": 0.074
+    },
+    {
+     "main": "Rafah Crossing",
+     "p": 0.038
+    },
+    {
+     "main": "Allenby Bridge",
+     "p": 0.033
+    },
+    {
+     "main": "Brandenburg Gate",
+     "p": 0.03
+    },
+    {
+     "main": "Khyber Pass",
+     "p": 0.026
+    },
+    {
+     "main": "Chunnel",
+     "aliases": [
+      "Channel Tunnel"
+     ],
+     "p": 0.024
+    },
+    {
+     "main": "Øresund Bridge",
+     "p": 0.021
+    },
+    {
+     "main": "Rainbow Bridge",
+     "p": 0.0019
+    },
+    {
+     "main": "Erez Crossing",
+     "p": 0.0016
+    },
+    {
+     "main": "Torkham",
+     "p": 0.0014
+    },
+    {
+     "main": "Kerch Bridge",
+     "p": 0.0012
+    },
+    {
+     "main": "Friendship Bridge",
+     "p": 0.0011
+    },
+    {
+     "main": "Ciudad Juárez–El Paso",
+     "p": 0.00094
+    },
+    {
+     "main": "Laredo",
+     "p": 0.00081
+    },
+    {
+     "main": "Blaine",
+     "p": 0.00071
+    },
+    {
+     "main": "Narva",
+     "p": 0.00062
+    },
+    {
+     "main": "Lo Wu",
+     "p": 0.00054
+    },
+    {
+     "main": "Hong Kong–Zhuhai–Macau Bridge",
+     "p": 0.00047
+    },
+    {
+     "main": "Peace Arch",
+     "p": 0.00041
+    },
+    {
+     "main": "Nogales",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Golden Gate Bridge",
+    "Tower Bridge",
+    "Brooklyn Bridge"
+   ]
+  },
+  {
+   "id": "human-geography:ghost-town-or-abandoned-settlement",
+   "prompt": "Name a ghost town or abandoned settlement.",
+   "topic": "Political Geography",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Pripyat",
+     "aliases": [
+      "Chernobyl"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Centralia",
+     "p": 0.14
+    },
+    {
+     "main": "Bodie",
+     "p": 0.12
+    },
+    {
+     "main": "Pompeii",
+     "p": 0.1
+    },
+    {
+     "main": "Kolmanskop",
+     "p": 0.088
+    },
+    {
+     "main": "Craco",
+     "p": 0.076
+    },
+    {
+     "main": "Hashima Island",
+     "aliases": [
+      "Gunkanjima"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Varosha",
+     "p": 0.034
+    },
+    {
+     "main": "Oradour-sur-Glane",
+     "p": 0.031
+    },
+    {
+     "main": "Kayaköy",
+     "p": 0.027
+    },
+    {
+     "main": "Bannack",
+     "p": 0.024
+    },
+    {
+     "main": "Rhyolite",
+     "p": 0.0019
+    },
+    {
+     "main": "Calico",
+     "p": 0.0017
+    },
+    {
+     "main": "Jerome",
+     "p": 0.0015
+    },
+    {
+     "main": "Kennecott",
+     "p": 0.0013
+    },
+    {
+     "main": "Humberstone",
+     "p": 0.0011
+    },
+    {
+     "main": "Fordlândia",
+     "p": 0.00096
+    },
+    {
+     "main": "Garnet",
+     "p": 0.00084
+    },
+    {
+     "main": "St. Elmo",
+     "p": 0.00073
+    },
+    {
+     "main": "Picher",
+     "p": 0.00063
+    },
+    {
+     "main": "Cahokia",
+     "p": 0.00055
+    },
+    {
+     "main": "Mesa Verde",
+     "p": 0.00048
+    },
+    {
+     "main": "Pyramiden",
+     "p": 0.00042
+    },
+    {
+     "main": "Ani",
+     "p": 0.00036
+    },
+    {
+     "main": "Kadykchan",
+     "p": 0.00032
+    }
+   ],
+   "decoys": [
+    "Las Vegas",
+    "Dubai",
+    "Shanghai"
+   ]
+  },
+  {
+   "id": "human-geography:feature-or-term-of-borderlands-and-frontier",
+   "prompt": "Name a feature or term of borderlands and frontier regions.",
+   "topic": "Political Geography",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Frontier",
+     "p": 0.16
+    },
+    {
+     "main": "Buffer state",
+     "p": 0.13
+    },
+    {
+     "main": "Demilitarized zone",
+     "p": 0.12
+    },
+    {
+     "main": "No-man's-land",
+     "p": 0.1
+    },
+    {
+     "main": "Borderlands",
+     "p": 0.086
+    },
+    {
+     "main": "Border town",
+     "p": 0.074
+    },
+    {
+     "main": "Twin cities",
+     "aliases": [
+      "Sister cities"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "Maquiladora",
+     "p": 0.033
+    },
+    {
+     "main": "Cross-border commuting",
+     "p": 0.03
+    },
+    {
+     "main": "Customs checkpoint",
+     "p": 0.026
+    },
+    {
+     "main": "Smuggling",
+     "p": 0.024
+    },
+    {
+     "main": "Schengen Area",
+     "p": 0.021
+    },
+    {
+     "main": "Militarized border",
+     "p": 0.0019
+    },
+    {
+     "main": "Contact zone",
+     "p": 0.0016
+    },
+    {
+     "main": "Transborder region",
+     "p": 0.0014
+    },
+    {
+     "main": "Euroregion",
+     "p": 0.0012
+    },
+    {
+     "main": "Free movement",
+     "p": 0.0011
+    },
+    {
+     "main": "Border patrol",
+     "p": 0.00094
+    },
+    {
+     "main": "Visa regime",
+     "p": 0.00081
+    },
+    {
+     "main": "Border fence",
+     "p": 0.00071
+    },
+    {
+     "main": "Hybrid culture",
+     "p": 0.00062
+    },
+    {
+     "main": "Spanglish",
+     "p": 0.00054
+    },
+    {
+     "main": "Remittance corridor",
+     "p": 0.00047
+    },
+    {
+     "main": "Neutral zone",
+     "p": 0.00041
+    },
+    {
+     "main": "Exclusion zone",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Central business district",
+    "Suburb",
+    "Edge city"
+   ]
+  },
+  {
+   "id": "human-geography:of-the-worlds-major-population-clusters-or",
+   "prompt": "Name one of the world's major population clusters or densely settled regions.",
+   "topic": "Population",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "East Asia",
+     "p": 0.16
+    },
+    {
+     "main": "South Asia",
+     "p": 0.13
+    },
+    {
+     "main": "Europe",
+     "p": 0.12
+    },
+    {
+     "main": "Nile Valley",
+     "p": 0.1
+    },
+    {
+     "main": "Northeastern United States",
+     "p": 0.086
+    },
+    {
+     "main": "Java",
+     "p": 0.074
+    },
+    {
+     "main": "Ganges Plain",
+     "p": 0.038
+    },
+    {
+     "main": "Yangtze River Valley",
+     "p": 0.033
+    },
+    {
+     "main": "North China Plain",
+     "p": 0.03
+    },
+    {
+     "main": "Bengal",
+     "p": 0.026
+    },
+    {
+     "main": "Southeast Asia",
+     "p": 0.024
+    },
+    {
+     "main": "Megalopolis",
+     "aliases": [
+      "BosWash"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Pearl River Delta",
+     "p": 0.0019
+    },
+    {
+     "main": "Kanto Plain",
+     "p": 0.0016
+    },
+    {
+     "main": "Taiheiyō Belt",
+     "p": 0.0014
+    },
+    {
+     "main": "Rhine–Ruhr",
+     "p": 0.0012
+    },
+    {
+     "main": "Randstad",
+     "p": 0.0011
+    },
+    {
+     "main": "Blue Banana",
+     "p": 0.00094
+    },
+    {
+     "main": "West Africa coast",
+     "p": 0.00081
+    },
+    {
+     "main": "Lake Victoria basin",
+     "p": 0.00071
+    },
+    {
+     "main": "Ethiopian Highlands",
+     "p": 0.00062
+    },
+    {
+     "main": "Mexico's Central Valley",
+     "p": 0.00054
+    },
+    {
+     "main": "Punjab",
+     "p": 0.00047
+    },
+    {
+     "main": "Kerala",
+     "p": 0.00041
+    },
+    {
+     "main": "Sichuan Basin",
+     "p": 0.00035
+    },
+    {
+     "main": "Philippines",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Sahara",
+    "Siberia",
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "human-geography:famous-refugee-camp-or-migrant-route",
+   "prompt": "Name a famous refugee camp or migrant route.",
+   "topic": "Migration",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Zaatari",
+     "p": 0.16
+    },
+    {
+     "main": "Kakuma",
+     "p": 0.14
+    },
+    {
+     "main": "Dadaab",
+     "p": 0.12
+    },
+    {
+     "main": "Cox's Bazar",
+     "aliases": [
+      "Kutupalong"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Darién Gap",
+     "p": 0.088
+    },
+    {
+     "main": "Lampedusa",
+     "p": 0.076
+    },
+    {
+     "main": "Calais Jungle",
+     "p": 0.039
+    },
+    {
+     "main": "Moria camp",
+     "p": 0.034
+    },
+    {
+     "main": "Balkan route",
+     "p": 0.031
+    },
+    {
+     "main": "Central Mediterranean route",
+     "aliases": [
+      "Mediterranean crossing"
+     ],
+     "p": 0.027
+    },
+    {
+     "main": "Ellis Island",
+     "p": 0.024
+    },
+    {
+     "main": "Bidi Bidi",
+     "p": 0.0019
+    },
+    {
+     "main": "Shatila",
+     "p": 0.0017
+    },
+    {
+     "main": "Ain al-Hilweh",
+     "p": 0.0015
+    },
+    {
+     "main": "Jabalia",
+     "p": 0.0013
+    },
+    {
+     "main": "Azraq",
+     "p": 0.0011
+    },
+    {
+     "main": "Nyarugusu",
+     "p": 0.00096
+    },
+    {
+     "main": "Mbera",
+     "p": 0.00084
+    },
+    {
+     "main": "Goma camps",
+     "p": 0.00073
+    },
+    {
+     "main": "Angel Island",
+     "p": 0.00063
+    },
+    {
+     "main": "Rio Grande crossing",
+     "p": 0.00055
+    },
+    {
+     "main": "English Channel small boats",
+     "p": 0.00048
+    },
+    {
+     "main": "Agadez",
+     "p": 0.00042
+    },
+    {
+     "main": "Tapachula",
+     "p": 0.00036
+    }
+   ],
+   "decoys": [
+    "Silicon Valley",
+    "Wall Street",
+    "Hollywood"
+   ]
+  },
+  {
+   "id": "human-geography:term-about-suburbs-or-suburbanization",
+   "prompt": "Name a term about suburbs or suburbanization.",
+   "topic": "Cities",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Suburb",
+     "p": 0.16
+    },
+    {
+     "main": "Commuter",
+     "p": 0.13
+    },
+    {
+     "main": "Levittown",
+     "p": 0.12
+    },
+    {
+     "main": "Bedroom community",
+     "aliases": [
+      "Commuter town"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Exurb",
+     "p": 0.086
+    },
+    {
+     "main": "White flight",
+     "p": 0.074
+    },
+    {
+     "main": "Edge city",
+     "p": 0.038
+    },
+    {
+     "main": "Cul-de-sac",
+     "p": 0.033
+    },
+    {
+     "main": "Strip mall",
+     "p": 0.03
+    },
+    {
+     "main": "Gated community",
+     "p": 0.026
+    },
+    {
+     "main": "Boomburb",
+     "p": 0.024
+    },
+    {
+     "main": "Car dependency",
+     "p": 0.021
+    },
+    {
+     "main": "Interstate highway",
+     "p": 0.0019
+    },
+    {
+     "main": "FHA loans",
+     "p": 0.0016
+    },
+    {
+     "main": "GI Bill",
+     "p": 0.0014
+    },
+    {
+     "main": "McMansion",
+     "p": 0.0012
+    },
+    {
+     "main": "Leapfrog development",
+     "p": 0.0011
+    },
+    {
+     "main": "Annexation",
+     "p": 0.00094
+    },
+    {
+     "main": "Tract housing",
+     "p": 0.00081
+    },
+    {
+     "main": "Planned community",
+     "p": 0.00071
+    },
+    {
+     "main": "Ring road",
+     "p": 0.00062
+    },
+    {
+     "main": "Beltway",
+     "p": 0.00054
+    },
+    {
+     "main": "Satellite town",
+     "p": 0.00047
+    },
+    {
+     "main": "Park-and-ride",
+     "p": 0.00041
+    },
+    {
+     "main": "Big-box store",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Favela",
+    "Medina",
+    "Bazaar"
+   ]
+  },
+  {
+   "id": "human-geography:renewable-resource-or-conservation-practice",
+   "prompt": "Name a renewable resource or conservation practice.",
+   "topic": "Sustainability",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Recycling",
+     "p": 0.16
+    },
+    {
+     "main": "Solar power",
+     "p": 0.13
+    },
+    {
+     "main": "Wind power",
+     "p": 0.12
+    },
+    {
+     "main": "Reforestation",
+     "p": 0.1
+    },
+    {
+     "main": "Composting",
+     "p": 0.086
+    },
+    {
+     "main": "National parks",
+     "p": 0.074
+    },
+    {
+     "main": "Water conservation",
+     "p": 0.038
+    },
+    {
+     "main": "Hydropower",
+     "p": 0.033
+    },
+    {
+     "main": "Sustainable fishing",
+     "p": 0.03
+    },
+    {
+     "main": "Protected areas",
+     "p": 0.026
+    },
+    {
+     "main": "Carbon offsets",
+     "p": 0.024
+    },
+    {
+     "main": "Energy efficiency",
+     "p": 0.021
+    },
+    {
+     "main": "Rainwater harvesting",
+     "p": 0.0019
+    },
+    {
+     "main": "Geothermal energy",
+     "p": 0.0016
+    },
+    {
+     "main": "Wildlife corridors",
+     "p": 0.0014
+    },
+    {
+     "main": "Marine protected areas",
+     "p": 0.0012
+    },
+    {
+     "main": "Green roofs",
+     "p": 0.0011
+    },
+    {
+     "main": "Bike sharing",
+     "p": 0.00094
+    },
+    {
+     "main": "Electric vehicles",
+     "p": 0.00081
+    },
+    {
+     "main": "Reuse",
+     "p": 0.00071
+    },
+    {
+     "main": "Upcycling",
+     "p": 0.00062
+    },
+    {
+     "main": "Crop rotation",
+     "p": 0.00054
+    },
+    {
+     "main": "Biodiversity hotspots",
+     "p": 0.00047
+    },
+    {
+     "main": "Debt-for-nature swaps",
+     "p": 0.00041
+    },
+    {
+     "main": "Carbon tax",
+     "p": 0.00035
+    },
+    {
+     "main": "Cap and trade",
+     "p": 0.00031
+    },
+    {
+     "main": "Wetland restoration",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Strip mining",
+    "Clear-cutting",
+    "Overfishing"
+   ]
+  },
+  {
+   "id": "human-geography:country-or-city-that-hosted-the-olympic",
+   "prompt": "Name a country or city that hosted the Olympic Games or the FIFA World Cup.",
+   "topic": "Culture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Brazil",
+     "p": 0.16
+    },
+    {
+     "main": "Qatar",
+     "p": 0.13
+    },
+    {
+     "main": "Russia",
+     "p": 0.12
+    },
+    {
+     "main": "Japan",
+     "p": 0.099
+    },
+    {
+     "main": "China",
+     "p": 0.086
+    },
+    {
+     "main": "Greece",
+     "p": 0.074
+    },
+    {
+     "main": "Los Angeles",
+     "p": 0.038
+    },
+    {
+     "main": "Paris",
+     "p": 0.033
+    },
+    {
+     "main": "London",
+     "p": 0.03
+    },
+    {
+     "main": "Beijing",
+     "p": 0.026
+    },
+    {
+     "main": "Tokyo",
+     "p": 0.024
+    },
+    {
+     "main": "Rio de Janeiro",
+     "p": 0.021
+    },
+    {
+     "main": "Sydney",
+     "p": 0.0019
+    },
+    {
+     "main": "Atlanta",
+     "p": 0.0016
+    },
+    {
+     "main": "Barcelona",
+     "p": 0.0014
+    },
+    {
+     "main": "Seoul",
+     "p": 0.0012
+    },
+    {
+     "main": "Moscow",
+     "p": 0.0011
+    },
+    {
+     "main": "Montreal",
+     "p": 0.00094
+    },
+    {
+     "main": "Mexico City",
+     "p": 0.00081
+    },
+    {
+     "main": "Munich",
+     "p": 0.00071
+    },
+    {
+     "main": "Athens",
+     "p": 0.00062
+    },
+    {
+     "main": "South Africa",
+     "p": 0.00054
+    },
+    {
+     "main": "Germany",
+     "p": 0.00047
+    },
+    {
+     "main": "Korea",
+     "p": 0.00041
+    },
+    {
+     "main": "Argentina",
+     "p": 0.00035
+    },
+    {
+     "main": "Uruguay",
+     "p": 0.00031
+    },
+    {
+     "main": "Sochi",
+     "p": 0.00027
+    },
+    {
+     "main": "Pyeongchang",
+     "p": 0.00023
+    },
+    {
+     "main": "Vancouver",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Lagos",
+    "Mumbai",
+    "Cairo"
+   ]
   }
  ],
  "decoys": [
