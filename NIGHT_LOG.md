@@ -530,3 +530,9 @@ Version **1.6.1**, cache stamp `?v=20261223` (bonus play, Play now, golf calls).
 - **Toast queue:** at most 3 pop-ups show at once; the rest wait their turn. A big finish (trophies, new title, record, unlock, missions) now arrives as a short stream instead of 7 boxes covering the phone screen.
 - Checked in a phone browser: 3 toasts first, the next 3 about 4 seconds later; the records card shows on Stats; no errors.
 - **Mission tag:** the home sport card for today's "Win a ⟨sport⟩ game" mission carries a pink "🎯 MISSION" tag until it's done (checked on the golf card in a phone screenshot).
+
+## General Knowledge: 80 → 100 questions
+- 20 more, aimed at what students talk about: U.S. states, world cities, video game series, Pokémon (80+ answers, from Pikachu down to Koraidon), movie franchises, social apps, mythical creatures, villains, wizards and witches, breakfast cereals, breads, nuts and seeds, shoes, hats, boats, farm animals, fish, soups, famous bridges and winter sports.
+- Decoys: Puerto Rico and D.C. for states; whale, dolphin and octopus for fish; lion and penguin for farm animals.
+- The whole project now has 1,202 questions in 23 class files.
+- Checked: tests pass (including self-match), validate gives no errors, and a lacrosse game plays through.
