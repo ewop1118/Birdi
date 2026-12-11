@@ -253,6 +253,46 @@
     {
      "main": "Marie Bracquemond",
      "p": 0.0014
+    },
+    {
+     "main": "John Singer Sargent",
+     "p": 0.04
+    },
+    {
+     "main": "Walter Sickert",
+     "p": 0.04
+    },
+    {
+     "main": "Theodore Robinson",
+     "p": 0.04
+    },
+    {
+     "main": "Lilla Cabot Perry",
+     "p": 0.008
+    },
+    {
+     "main": "John Henry Twachtman",
+     "p": 0.008
+    },
+    {
+     "main": "Max Liebermann",
+     "p": 0.008
+    },
+    {
+     "main": "Konstantin Korovin",
+     "p": 0.008
+    },
+    {
+     "main": "Federico Zandomeneghi",
+     "p": 0.008
+    },
+    {
+     "main": "Philip Wilson Steer",
+     "p": 0.008
+    },
+    {
+     "main": "Julian Alden Weir",
+     "p": 0.008
     }
    ],
    "people": true,
@@ -355,6 +395,38 @@
       "Paul Serusier"
      ],
      "p": 0.0015
+    },
+    {
+     "main": "Félix Vallotton",
+     "p": 0.04
+    },
+    {
+     "main": "Suzanne Valadon",
+     "p": 0.04
+    },
+    {
+     "main": "Henri-Edmond Cross",
+     "p": 0.008
+    },
+    {
+     "main": "Maximilien Luce",
+     "p": 0.008
+    },
+    {
+     "main": "Théo van Rysselberghe",
+     "p": 0.008
+    },
+    {
+     "main": "Louis Anquetin",
+     "p": 0.008
+    },
+    {
+     "main": "Cuno Amiet",
+     "p": 0.008
+    },
+    {
+     "main": "Charles Angrand",
+     "p": 0.008
     }
    ],
    "people": true,
@@ -7494,12 +7566,68 @@
     {
      "main": "Nativity with St. Francis and St. Lawrence",
      "p": 0.0019
+    },
+    {
+     "main": "Nazi-looted art",
+     "p": 0.15
+    },
+    {
+     "main": "Monuments Men",
+     "p": 0.15
+    },
+    {
+     "main": "Elgin Marbles",
+     "p": 0.15
+    },
+    {
+     "main": "Woman in Gold",
+     "p": 0.04
+    },
+    {
+     "main": "Dresden Green Vault heist",
+     "p": 0.04
+    },
+    {
+     "main": "Benin Bronzes",
+     "p": 0.04
+    },
+    {
+     "main": "Vincenzo Peruggia",
+     "p": 0.04
+    },
+    {
+     "main": "Van Gogh Museum theft 2002",
+     "p": 0.008
+    },
+    {
+     "main": "Cellini Salt Cellar",
+     "p": 0.008
+    },
+    {
+     "main": "Tom Keating",
+     "p": 0.008
+    },
+    {
+     "main": "John Myatt",
+     "p": 0.008
+    },
+    {
+     "main": "Knoedler Gallery forgeries",
+     "p": 0.008
+    },
+    {
+     "main": "Stockholm Rembrandt theft",
+     "p": 0.008
+    },
+    {
+     "main": "Lost Klimt paintings",
+     "p": 0.008
     }
    ]
   },
   {
    "id": "art-history:color-wheel",
-   "prompt": "Name a color on the traditional color wheel.",
+   "prompt": "Name a color on the color wheel or a common color name artists use.",
    "topic": "Color",
    "answers": [
     {
@@ -7552,6 +7680,86 @@
     {
      "main": "Red-violet",
      "p": 0.0019
+    },
+    {
+     "main": "Pink",
+     "p": 0.15
+    },
+    {
+     "main": "Magenta",
+     "p": 0.15
+    },
+    {
+     "main": "Navy blue",
+     "p": 0.15
+    },
+    {
+     "main": "Gold",
+     "p": 0.15
+    },
+    {
+     "main": "Silver",
+     "p": 0.15
+    },
+    {
+     "main": "Beige",
+     "p": 0.15
+    },
+    {
+     "main": "Cyan",
+     "p": 0.04
+    },
+    {
+     "main": "Turquoise",
+     "p": 0.04
+    },
+    {
+     "main": "Teal",
+     "p": 0.04
+    },
+    {
+     "main": "Indigo",
+     "p": 0.04
+    },
+    {
+     "main": "Crimson",
+     "p": 0.04
+    },
+    {
+     "main": "Maroon",
+     "p": 0.04
+    },
+    {
+     "main": "Chartreuse",
+     "p": 0.008
+    },
+    {
+     "main": "Vermilion",
+     "p": 0.008
+    },
+    {
+     "main": "Lavender",
+     "p": 0.008
+    },
+    {
+     "main": "Amber",
+     "p": 0.008
+    },
+    {
+     "main": "Coral",
+     "p": 0.008
+    },
+    {
+     "main": "Ochre",
+     "p": 0.008
+    },
+    {
+     "main": "Burgundy",
+     "p": 0.008
+    },
+    {
+     "main": "Sepia",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -7559,6 +7767,10127 @@
     "White",
     "Brown",
     "Gray"
+   ]
+  },
+  {
+   "id": "art-history:painting-by-claude-monet",
+   "prompt": "Name a painting by Claude Monet.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Water Lilies",
+     "p": 0.16
+    },
+    {
+     "main": "Impression, Sunrise",
+     "p": 0.13
+    },
+    {
+     "main": "Haystacks",
+     "p": 0.12
+    },
+    {
+     "main": "Rouen Cathedral series",
+     "p": 0.1
+    },
+    {
+     "main": "Woman with a Parasol",
+     "p": 0.086
+    },
+    {
+     "main": "The Japanese Footbridge",
+     "p": 0.074
+    },
+    {
+     "main": "Poplars series",
+     "p": 0.038
+    },
+    {
+     "main": "Houses of Parliament series",
+     "p": 0.033
+    },
+    {
+     "main": "Gare Saint-Lazare",
+     "p": 0.03
+    },
+    {
+     "main": "The Magpie",
+     "p": 0.027
+    },
+    {
+     "main": "Bridge over a Pond of Water Lilies",
+     "p": 0.024
+    },
+    {
+     "main": "Garden at Sainte-Adresse",
+     "p": 0.021
+    },
+    {
+     "main": "Camille on Her Deathbed",
+     "p": 0.0019
+    },
+    {
+     "main": "La Grenouillère",
+     "p": 0.0016
+    },
+    {
+     "main": "Regatta at Argenteuil",
+     "p": 0.0014
+    },
+    {
+     "main": "Luncheon on the Grass by Monet",
+     "p": 0.0012
+    },
+    {
+     "main": "Women in the Garden",
+     "p": 0.0011
+    },
+    {
+     "main": "The Cliff Walk at Pourville",
+     "p": 0.00094
+    },
+    {
+     "main": "Charing Cross Bridge",
+     "p": 0.00082
+    },
+    {
+     "main": "Waterloo Bridge",
+     "p": 0.00071
+    },
+    {
+     "main": "Grainstacks",
+     "p": 0.00062
+    },
+    {
+     "main": "Wheatstacks",
+     "p": 0.00054
+    },
+    {
+     "main": "San Giorgio Maggiore at Dusk",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Starry Night",
+    "The Scream",
+    "Mona Lisa"
+   ]
+  },
+  {
+   "id": "art-history:painting-by-rembrandt",
+   "prompt": "Name a painting by Rembrandt.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Night Watch",
+     "p": 0.17
+    },
+    {
+     "main": "Self-Portrait",
+     "p": 0.15
+    },
+    {
+     "main": "The Anatomy Lesson of Dr. Nicolaes Tulp",
+     "p": 0.13
+    },
+    {
+     "main": "The Return of the Prodigal Son",
+     "p": 0.11
+    },
+    {
+     "main": "The Storm on the Sea of Galilee",
+     "p": 0.094
+    },
+    {
+     "main": "The Jewish Bride",
+     "p": 0.041
+    },
+    {
+     "main": "Syndics of the Drapers' Guild",
+     "p": 0.037
+    },
+    {
+     "main": "Belshazzar's Feast",
+     "p": 0.033
+    },
+    {
+     "main": "Aristotle with a Bust of Homer",
+     "p": 0.029
+    },
+    {
+     "main": "Bathsheba at Her Bath",
+     "p": 0.026
+    },
+    {
+     "main": "The Polish Rider",
+     "p": 0.023
+    },
+    {
+     "main": "Danaë",
+     "p": 0.0021
+    },
+    {
+     "main": "The Blinding of Samson",
+     "p": 0.0018
+    },
+    {
+     "main": "Lucretia",
+     "p": 0.0016
+    },
+    {
+     "main": "The Conspiracy of Claudius Civilis",
+     "p": 0.0014
+    },
+    {
+     "main": "Philosopher in Meditation",
+     "p": 0.0012
+    },
+    {
+     "main": "Saskia as Flora",
+     "p": 0.001
+    },
+    {
+     "main": "Abraham's Sacrifice",
+     "p": 0.00089
+    },
+    {
+     "main": "Hundred Guilder Print",
+     "p": 0.00078
+    },
+    {
+     "main": "The Three Crosses",
+     "p": 0.00068
+    },
+    {
+     "main": "Woman Bathing in a Stream",
+     "p": 0.00059
+    },
+    {
+     "main": "Simeon in the Temple",
+     "p": 0.00051
+    }
+   ],
+   "decoys": [
+    "Girl with a Pearl Earring",
+    "The Milkmaid",
+    "Las Meninas"
+   ]
+  },
+  {
+   "id": "art-history:painting-by-johannes-vermeer",
+   "prompt": "Name a painting by Johannes Vermeer.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Girl with a Pearl Earring",
+     "p": 0.17
+    },
+    {
+     "main": "The Milkmaid",
+     "p": 0.15
+    },
+    {
+     "main": "View of Delft",
+     "p": 0.13
+    },
+    {
+     "main": "The Art of Painting",
+     "p": 0.11
+    },
+    {
+     "main": "Woman Holding a Balance",
+     "p": 0.094
+    },
+    {
+     "main": "The Little Street",
+     "p": 0.041
+    },
+    {
+     "main": "Girl Reading a Letter at an Open Window",
+     "p": 0.037
+    },
+    {
+     "main": "The Astronomer",
+     "p": 0.033
+    },
+    {
+     "main": "The Geographer",
+     "p": 0.029
+    },
+    {
+     "main": "The Concert",
+     "p": 0.026
+    },
+    {
+     "main": "Woman in Blue Reading a Letter",
+     "p": 0.023
+    },
+    {
+     "main": "The Lacemaker",
+     "p": 0.0021
+    },
+    {
+     "main": "The Procuress",
+     "p": 0.0018
+    },
+    {
+     "main": "Mistress and Maid",
+     "p": 0.0016
+    },
+    {
+     "main": "Officer and Laughing Girl",
+     "p": 0.0014
+    },
+    {
+     "main": "The Music Lesson",
+     "p": 0.0012
+    },
+    {
+     "main": "Allegory of Faith",
+     "p": 0.001
+    },
+    {
+     "main": "Girl with a Red Hat",
+     "p": 0.00089
+    },
+    {
+     "main": "Young Woman with a Water Pitcher",
+     "p": 0.00078
+    },
+    {
+     "main": "A Lady Writing",
+     "p": 0.00068
+    },
+    {
+     "main": "The Love Letter",
+     "p": 0.00059
+    },
+    {
+     "main": "Christ in the House of Martha and Mary",
+     "p": 0.00051
+    }
+   ],
+   "decoys": [
+    "The Night Watch",
+    "Mona Lisa",
+    "The Birth of Venus"
+   ]
+  },
+  {
+   "id": "art-history:painting-by-frida-kahlo",
+   "prompt": "Name a painting by Frida Kahlo.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Two Fridas",
+     "p": 0.18
+    },
+    {
+     "main": "Self-Portrait with Thorn Necklace and Hummingbird",
+     "p": 0.15
+    },
+    {
+     "main": "The Broken Column",
+     "p": 0.13
+    },
+    {
+     "main": "Diego and I",
+     "p": 0.11
+    },
+    {
+     "main": "Viva la Vida",
+     "p": 0.096
+    },
+    {
+     "main": "Henry Ford Hospital",
+     "p": 0.042
+    },
+    {
+     "main": "Self-Portrait with Monkey",
+     "p": 0.038
+    },
+    {
+     "main": "The Wounded Deer",
+     "p": 0.034
+    },
+    {
+     "main": "What the Water Gave Me",
+     "p": 0.03
+    },
+    {
+     "main": "Frieda and Diego Rivera",
+     "p": 0.027
+    },
+    {
+     "main": "My Birth",
+     "p": 0.0021
+    },
+    {
+     "main": "Roots",
+     "p": 0.0018
+    },
+    {
+     "main": "Self-Portrait on the Borderline",
+     "p": 0.0016
+    },
+    {
+     "main": "The Love Embrace of the Universe",
+     "p": 0.0014
+    },
+    {
+     "main": "Without Hope",
+     "p": 0.0012
+    },
+    {
+     "main": "Self-Portrait with Cropped Hair",
+     "p": 0.0011
+    },
+    {
+     "main": "Tree of Hope Remain Strong",
+     "p": 0.00092
+    },
+    {
+     "main": "A Few Small Nips",
+     "p": 0.0008
+    },
+    {
+     "main": "The Dream",
+     "p": 0.00069
+    },
+    {
+     "main": "Moses",
+     "p": 0.0006
+    },
+    {
+     "main": "My Grandparents, My Parents, and I",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Man at the Crossroads",
+    "The Persistence of Memory",
+    "Guernica"
+   ]
+  },
+  {
+   "id": "art-history:work-by-salvador-dali",
+   "prompt": "Name a work by Salvador Dalí.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Persistence of Memory",
+     "p": 0.17
+    },
+    {
+     "main": "Melting clocks",
+     "p": 0.15
+    },
+    {
+     "main": "The Elephants",
+     "p": 0.13
+    },
+    {
+     "main": "Swans Reflecting Elephants",
+     "p": 0.11
+    },
+    {
+     "main": "Lobster Telephone",
+     "p": 0.094
+    },
+    {
+     "main": "The Burning Giraffe",
+     "p": 0.041
+    },
+    {
+     "main": "Mae West Lips Sofa",
+     "p": 0.037
+    },
+    {
+     "main": "Christ of Saint John of the Cross",
+     "p": 0.033
+    },
+    {
+     "main": "The Sacrament of the Last Supper",
+     "p": 0.029
+    },
+    {
+     "main": "Galatea of the Spheres",
+     "p": 0.026
+    },
+    {
+     "main": "The Temptation of Saint Anthony",
+     "p": 0.023
+    },
+    {
+     "main": "Soft Construction with Boiled Beans",
+     "p": 0.0021
+    },
+    {
+     "main": "Metamorphosis of Narcissus",
+     "p": 0.0018
+    },
+    {
+     "main": "The Disintegration of the Persistence of Memory",
+     "p": 0.0016
+    },
+    {
+     "main": "Sleep",
+     "p": 0.0014
+    },
+    {
+     "main": "The Great Masturbator",
+     "p": 0.0012
+    },
+    {
+     "main": "Crucifixion Corpus Hypercubus",
+     "p": 0.001
+    },
+    {
+     "main": "Un Chien Andalou",
+     "p": 0.00089
+    },
+    {
+     "main": "The Hallucinogenic Toreador",
+     "p": 0.00078
+    },
+    {
+     "main": "Spellbound dream sequence",
+     "p": 0.00068
+    },
+    {
+     "main": "Dalí Atomicus",
+     "p": 0.00059
+    },
+    {
+     "main": "The Enigma of Desire",
+     "p": 0.00051
+    }
+   ],
+   "decoys": [
+    "Guernica",
+    "The Scream",
+    "The Son of Man"
+   ]
+  },
+  {
+   "id": "art-history:painting-by-leonardo-da-vinci-other-than",
+   "prompt": "Name a painting by Leonardo da Vinci other than the Mona Lisa.",
+   "topic": "Famous Works",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "The Last Supper",
+     "p": 0.18
+    },
+    {
+     "main": "Vitruvian Man",
+     "p": 0.15
+    },
+    {
+     "main": "Lady with an Ermine",
+     "p": 0.13
+    },
+    {
+     "main": "Salvator Mundi",
+     "p": 0.11
+    },
+    {
+     "main": "The Virgin of the Rocks",
+     "p": 0.097
+    },
+    {
+     "main": "Annunciation",
+     "p": 0.042
+    },
+    {
+     "main": "Ginevra de' Benci",
+     "p": 0.038
+    },
+    {
+     "main": "Adoration of the Magi",
+     "p": 0.034
+    },
+    {
+     "main": "The Virgin and Child with Saint Anne",
+     "p": 0.03
+    },
+    {
+     "main": "Saint John the Baptist",
+     "p": 0.027
+    },
+    {
+     "main": "La Belle Ferronnière",
+     "p": 0.0021
+    },
+    {
+     "main": "Portrait of a Musician",
+     "p": 0.0018
+    },
+    {
+     "main": "Saint Jerome in the Wilderness",
+     "p": 0.0016
+    },
+    {
+     "main": "Battle of Anghiari",
+     "p": 0.0014
+    },
+    {
+     "main": "Madonna of the Carnation",
+     "p": 0.0012
+    },
+    {
+     "main": "Benois Madonna",
+     "p": 0.0011
+    },
+    {
+     "main": "Head of a Woman",
+     "p": 0.00092
+    },
+    {
+     "main": "Madonna Litta",
+     "p": 0.0008
+    },
+    {
+     "main": "Leda and the Swan",
+     "p": 0.0007
+    },
+    {
+     "main": "Baptism of Christ angel",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "The Creation of Adam",
+    "School of Athens",
+    "David"
+   ]
+  },
+  {
+   "id": "art-history:famous-self-portrait",
+   "prompt": "Name a famous self-portrait.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Van Gogh's Self-Portrait with Bandaged Ear",
+     "p": 0.18
+    },
+    {
+     "main": "Frida Kahlo's Self-Portrait with Thorn Necklace",
+     "p": 0.15
+    },
+    {
+     "main": "Rembrandt's self-portraits",
+     "p": 0.13
+    },
+    {
+     "main": "Albrecht Dürer's Self-Portrait of 1500",
+     "p": 0.11
+    },
+    {
+     "main": "Norman Rockwell's Triple Self-Portrait",
+     "p": 0.097
+    },
+    {
+     "main": "Parmigianino's Self-Portrait in a Convex Mirror",
+     "p": 0.042
+    },
+    {
+     "main": "Artemisia Gentileschi's Self-Portrait as the Allegory of Painting",
+     "p": 0.038
+    },
+    {
+     "main": "Picasso's Self-Portrait with Palette",
+     "p": 0.034
+    },
+    {
+     "main": "Gauguin's Self-Portrait with Halo",
+     "p": 0.03
+    },
+    {
+     "main": "Élisabeth Vigée Le Brun's Self-Portrait in a Straw Hat",
+     "p": 0.027
+    },
+    {
+     "main": "Courbet's The Desperate Man",
+     "p": 0.0021
+    },
+    {
+     "main": "Egon Schiele self-portraits",
+     "p": 0.0018
+    },
+    {
+     "main": "Jan van Eyck's Man in a Red Turban",
+     "p": 0.0016
+    },
+    {
+     "main": "Judith Leyster's Self-Portrait",
+     "p": 0.0014
+    },
+    {
+     "main": "Cindy Sherman's Untitled Film Stills",
+     "p": 0.0012
+    },
+    {
+     "main": "Kehinde Wiley self-portraits",
+     "p": 0.0011
+    },
+    {
+     "main": "Chuck Close self-portraits",
+     "p": 0.00092
+    },
+    {
+     "main": "Las Meninas includes Velázquez",
+     "p": 0.0008
+    },
+    {
+     "main": "Sofonisba Anguissola self-portrait",
+     "p": 0.0007
+    },
+    {
+     "main": "Andy Warhol self-portraits",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "Girl with a Pearl Earring",
+    "American Gothic"
+   ]
+  },
+  {
+   "id": "art-history:famous-painting-of-the-sea-or-a",
+   "prompt": "Name a famous painting of the sea or a ship.",
+   "topic": "Famous Works",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "The Great Wave off Kanagawa",
+     "p": 0.18
+    },
+    {
+     "main": "Raft of the Medusa",
+     "p": 0.15
+    },
+    {
+     "main": "Watson and the Shark",
+     "p": 0.13
+    },
+    {
+     "main": "The Fighting Temeraire",
+     "p": 0.11
+    },
+    {
+     "main": "Washington Crossing the Delaware",
+     "p": 0.097
+    },
+    {
+     "main": "The Ninth Wave",
+     "p": 0.042
+    },
+    {
+     "main": "Breezing Up",
+     "p": 0.038
+    },
+    {
+     "main": "The Gulf Stream",
+     "p": 0.034
+    },
+    {
+     "main": "Slave Ship by Turner",
+     "p": 0.03
+    },
+    {
+     "main": "Storm on the Sea of Galilee",
+     "p": 0.027
+    },
+    {
+     "main": "Snow Storm: Steam-Boat off a Harbour's Mouth",
+     "p": 0.0021
+    },
+    {
+     "main": "The Wreck of the Hope",
+     "p": 0.0018
+    },
+    {
+     "main": "Impression, Sunrise",
+     "p": 0.0016
+    },
+    {
+     "main": "The Monk by the Sea",
+     "p": 0.0014
+    },
+    {
+     "main": "Northeaster",
+     "p": 0.0012
+    },
+    {
+     "main": "The Life Line",
+     "p": 0.0011
+    },
+    {
+     "main": "Fog Warning",
+     "p": 0.00092
+    },
+    {
+     "main": "Seascape at Saintes-Maries",
+     "p": 0.0008
+    },
+    {
+     "main": "Rain, Steam and Speed",
+     "p": 0.0007
+    },
+    {
+     "main": "The Shipwreck by Vernet",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Starry Night",
+    "American Gothic",
+    "The Persistence of Memory"
+   ]
+  },
+  {
+   "id": "art-history:famous-portrait-of-a-woman",
+   "prompt": "Name a famous portrait of a woman.",
+   "topic": "Famous Works",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Mona Lisa",
+     "p": 0.18
+    },
+    {
+     "main": "Girl with a Pearl Earring",
+     "p": 0.15
+    },
+    {
+     "main": "Whistler's Mother",
+     "p": 0.13
+    },
+    {
+     "main": "Portrait of Madame X",
+     "p": 0.11
+    },
+    {
+     "main": "Portrait of Adele Bloch-Bauer I",
+     "p": 0.097
+    },
+    {
+     "main": "Lady with an Ermine",
+     "p": 0.042
+    },
+    {
+     "main": "The Arnolfini Portrait",
+     "p": 0.038
+    },
+    {
+     "main": "Olympia",
+     "p": 0.034
+    },
+    {
+     "main": "La Grande Odalisque",
+     "p": 0.03
+    },
+    {
+     "main": "Marilyn Diptych",
+     "p": 0.027
+    },
+    {
+     "main": "Madame Récamier",
+     "p": 0.0021
+    },
+    {
+     "main": "Portrait of Madame de Pompadour",
+     "p": 0.0018
+    },
+    {
+     "main": "Lady Agnew of Lochnaw",
+     "p": 0.0016
+    },
+    {
+     "main": "Portrait of Dora Maar",
+     "p": 0.0014
+    },
+    {
+     "main": "Ginevra de' Benci",
+     "p": 0.0012
+    },
+    {
+     "main": "Mrs. Siddons as the Tragic Muse",
+     "p": 0.0011
+    },
+    {
+     "main": "Lady Lilith",
+     "p": 0.00092
+    },
+    {
+     "main": "Portrait of a Young Woman by Petrus Christus",
+     "p": 0.0008
+    },
+    {
+     "main": "Woman with a Hat",
+     "p": 0.0007
+    },
+    {
+     "main": "Madame Matisse The Green Stripe",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "The Thinker",
+    "David",
+    "The Scream"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-impressionism",
+   "prompt": "Name a characteristic of Impressionism.",
+   "topic": "Movements",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Visible brushstrokes",
+     "p": 0.18
+    },
+    {
+     "main": "Light and color",
+     "p": 0.15
+    },
+    {
+     "main": "Painting outdoors",
+     "p": 0.13
+    },
+    {
+     "main": "Everyday scenes",
+     "p": 0.11
+    },
+    {
+     "main": "Capturing a moment",
+     "p": 0.096
+    },
+    {
+     "main": "En plein air",
+     "p": 0.042
+    },
+    {
+     "main": "Broken color",
+     "p": 0.038
+    },
+    {
+     "main": "Pastel colors",
+     "p": 0.034
+    },
+    {
+     "main": "Rejected by the Salon",
+     "p": 0.03
+    },
+    {
+     "main": "Short brushstrokes",
+     "p": 0.027
+    },
+    {
+     "main": "Salon des Refusés",
+     "p": 0.0021
+    },
+    {
+     "main": "Complementary shadows",
+     "p": 0.0018
+    },
+    {
+     "main": "Wet-on-wet painting",
+     "p": 0.0016
+    },
+    {
+     "main": "Railway scenes",
+     "p": 0.0014
+    },
+    {
+     "main": "Leisure scenes",
+     "p": 0.0012
+    },
+    {
+     "main": "Paris boulevards",
+     "p": 0.0011
+    },
+    {
+     "main": "Japanese print influence",
+     "p": 0.00092
+    },
+    {
+     "main": "Tube paints enabled it",
+     "p": 0.0008
+    },
+    {
+     "main": "Series paintings",
+     "p": 0.00069
+    },
+    {
+     "main": "Unblended colors",
+     "p": 0.0006
+    },
+    {
+     "main": "Snapshot composition",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Hard edges",
+    "Religious scenes only",
+    "Dark tones"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-cubism",
+   "prompt": "Name a characteristic of Cubism.",
+   "topic": "Movements",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Geometric shapes",
+     "p": 0.18
+    },
+    {
+     "main": "Multiple viewpoints",
+     "p": 0.15
+    },
+    {
+     "main": "Fragmented objects",
+     "p": 0.13
+    },
+    {
+     "main": "Picasso",
+     "p": 0.11
+    },
+    {
+     "main": "Braque",
+     "p": 0.096
+    },
+    {
+     "main": "Analytic Cubism",
+     "p": 0.042
+    },
+    {
+     "main": "Synthetic Cubism",
+     "p": 0.038
+    },
+    {
+     "main": "Collage",
+     "p": 0.034
+    },
+    {
+     "main": "Muted colors",
+     "p": 0.03
+    },
+    {
+     "main": "Flattened space",
+     "p": 0.027
+    },
+    {
+     "main": "Papier collé",
+     "p": 0.0021
+    },
+    {
+     "main": "Juan Gris",
+     "p": 0.0018
+    },
+    {
+     "main": "Fernand Léger",
+     "p": 0.0016
+    },
+    {
+     "main": "Influence of Cézanne",
+     "p": 0.0014
+    },
+    {
+     "main": "African mask influence",
+     "p": 0.0012
+    },
+    {
+     "main": "Les Demoiselles d'Avignon",
+     "p": 0.0011
+    },
+    {
+     "main": "Simultaneity",
+     "p": 0.00092
+    },
+    {
+     "main": "Orphism offshoot",
+     "p": 0.0008
+    },
+    {
+     "main": "Still life with guitars",
+     "p": 0.00069
+    },
+    {
+     "main": "Trompe l'oeil elements",
+     "p": 0.0006
+    },
+    {
+     "main": "Faceting",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Soft blurry edges",
+    "Realistic perspective",
+    "Melting clocks"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-baroque-art",
+   "prompt": "Name a characteristic of Baroque art.",
+   "topic": "Movements",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Drama",
+     "p": 0.16
+    },
+    {
+     "main": "Strong contrast of light and dark",
+     "p": 0.14
+    },
+    {
+     "main": "Movement",
+     "p": 0.12
+    },
+    {
+     "main": "Emotion",
+     "p": 0.1
+    },
+    {
+     "main": "Religious themes",
+     "p": 0.088
+    },
+    {
+     "main": "Grand scale",
+     "p": 0.076
+    },
+    {
+     "main": "Chiaroscuro",
+     "p": 0.039
+    },
+    {
+     "main": "Tenebrism",
+     "p": 0.034
+    },
+    {
+     "main": "Counter-Reformation",
+     "p": 0.031
+    },
+    {
+     "main": "Diagonal compositions",
+     "p": 0.027
+    },
+    {
+     "main": "Ornate decoration",
+     "p": 0.024
+    },
+    {
+     "main": "Theatricality",
+     "p": 0.0019
+    },
+    {
+     "main": "Quadratura ceilings",
+     "p": 0.0017
+    },
+    {
+     "main": "Bernini's sculptures",
+     "p": 0.0015
+    },
+    {
+     "main": "Trompe l'oeil",
+     "p": 0.0013
+    },
+    {
+     "main": "Rich colors",
+     "p": 0.0011
+    },
+    {
+     "main": "Caravaggisti",
+     "p": 0.00096
+    },
+    {
+     "main": "Dutch Golden Age realism",
+     "p": 0.00084
+    },
+    {
+     "main": "Spanish Golden Age",
+     "p": 0.00073
+    },
+    {
+     "main": "Climactic moments",
+     "p": 0.00063
+    },
+    {
+     "main": "Gilded interiors",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Minimalism",
+    "Calm symmetry only",
+    "Geometric abstraction"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-renaissance-art",
+   "prompt": "Name a characteristic of Renaissance art.",
+   "topic": "Movements",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Linear perspective",
+     "p": 0.16
+    },
+    {
+     "main": "Realism",
+     "p": 0.13
+    },
+    {
+     "main": "Classical influences",
+     "p": 0.12
+    },
+    {
+     "main": "Humanism",
+     "p": 0.1
+    },
+    {
+     "main": "Religious subjects",
+     "p": 0.086
+    },
+    {
+     "main": "Anatomy",
+     "p": 0.074
+    },
+    {
+     "main": "Vanishing point",
+     "p": 0.038
+    },
+    {
+     "main": "Sfumato",
+     "p": 0.033
+    },
+    {
+     "main": "Chiaroscuro",
+     "p": 0.03
+    },
+    {
+     "main": "Patronage",
+     "p": 0.027
+    },
+    {
+     "main": "Symmetry",
+     "p": 0.024
+    },
+    {
+     "main": "Oil paint",
+     "p": 0.021
+    },
+    {
+     "main": "Contrapposto",
+     "p": 0.0019
+    },
+    {
+     "main": "Pyramidal composition",
+     "p": 0.0016
+    },
+    {
+     "main": "Medici family",
+     "p": 0.0014
+    },
+    {
+     "main": "Fresco",
+     "p": 0.0012
+    },
+    {
+     "main": "Idealized figures",
+     "p": 0.0011
+    },
+    {
+     "main": "Atmospheric perspective",
+     "p": 0.00094
+    },
+    {
+     "main": "Foreshortening",
+     "p": 0.00082
+    },
+    {
+     "main": "Orthogonal lines",
+     "p": 0.00071
+    },
+    {
+     "main": "Classical architecture backgrounds",
+     "p": 0.00062
+    },
+    {
+     "main": "Rediscovery of antiquity",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Abstract shapes",
+    "Flat gold backgrounds only",
+    "Melting forms"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-surrealism",
+   "prompt": "Name a characteristic of Surrealism.",
+   "topic": "Movements",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Dreamlike images",
+     "p": 0.18
+    },
+    {
+     "main": "Unconscious mind",
+     "p": 0.15
+    },
+    {
+     "main": "Strange combinations",
+     "p": 0.13
+    },
+    {
+     "main": "Melting clocks",
+     "p": 0.11
+    },
+    {
+     "main": "Freud's influence",
+     "p": 0.097
+    },
+    {
+     "main": "Automatism",
+     "p": 0.042
+    },
+    {
+     "main": "Unexpected juxtapositions",
+     "p": 0.038
+    },
+    {
+     "main": "André Breton",
+     "p": 0.034
+    },
+    {
+     "main": "Irrational scenes",
+     "p": 0.03
+    },
+    {
+     "main": "Hyperrealistic detail",
+     "p": 0.027
+    },
+    {
+     "main": "Exquisite corpse",
+     "p": 0.0021
+    },
+    {
+     "main": "Frottage",
+     "p": 0.0018
+    },
+    {
+     "main": "Decalcomania",
+     "p": 0.0016
+    },
+    {
+     "main": "Surrealist Manifesto",
+     "p": 0.0014
+    },
+    {
+     "main": "Biomorphic forms",
+     "p": 0.0012
+    },
+    {
+     "main": "Veristic Surrealism",
+     "p": 0.0011
+    },
+    {
+     "main": "Abstract Surrealism",
+     "p": 0.00092
+    },
+    {
+     "main": "Found objects",
+     "p": 0.0008
+    },
+    {
+     "main": "Paranoiac-critical method",
+     "p": 0.0007
+    },
+    {
+     "main": "Grattage",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Strict realism",
+    "Geometric grids only",
+    "Classical history scenes"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-pop-art",
+   "prompt": "Name a characteristic of Pop Art.",
+   "topic": "Movements",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Popular culture",
+     "p": 0.16
+    },
+    {
+     "main": "Comic books",
+     "p": 0.14
+    },
+    {
+     "main": "Advertising",
+     "p": 0.12
+    },
+    {
+     "main": "Bright colors",
+     "p": 0.1
+    },
+    {
+     "main": "Celebrities",
+     "p": 0.088
+    },
+    {
+     "main": "Soup cans",
+     "p": 0.076
+    },
+    {
+     "main": "Mass production",
+     "p": 0.039
+    },
+    {
+     "main": "Silkscreen printing",
+     "p": 0.034
+    },
+    {
+     "main": "Ben-Day dots",
+     "p": 0.031
+    },
+    {
+     "main": "Consumer products",
+     "p": 0.027
+    },
+    {
+     "main": "Irony",
+     "p": 0.024
+    },
+    {
+     "main": "British Pop Art",
+     "p": 0.0019
+    },
+    {
+     "main": "Independent Group",
+     "p": 0.0017
+    },
+    {
+     "main": "Repetition",
+     "p": 0.0015
+    },
+    {
+     "main": "Commercial techniques",
+     "p": 0.0013
+    },
+    {
+     "main": "Oversized everyday objects",
+     "p": 0.0011
+    },
+    {
+     "main": "Flat color",
+     "p": 0.00096
+    },
+    {
+     "main": "Brand logos",
+     "p": 0.00084
+    },
+    {
+     "main": "Pop sculpture",
+     "p": 0.00073
+    },
+    {
+     "main": "Kitsch",
+     "p": 0.00063
+    },
+    {
+     "main": "Comic-strip panels",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Religious icons only",
+    "Dark realism",
+    "Impressionist brushstrokes"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-abstract-expressionism",
+   "prompt": "Name a characteristic of Abstract Expressionism.",
+   "topic": "Movements",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Large canvases",
+     "p": 0.18
+    },
+    {
+     "main": "Drip painting",
+     "p": 0.15
+    },
+    {
+     "main": "Emotion",
+     "p": 0.13
+    },
+    {
+     "main": "Gestural brushstrokes",
+     "p": 0.11
+    },
+    {
+     "main": "New York School",
+     "p": 0.097
+    },
+    {
+     "main": "Action painting",
+     "p": 0.042
+    },
+    {
+     "main": "Color field painting",
+     "p": 0.038
+    },
+    {
+     "main": "All-over composition",
+     "p": 0.034
+    },
+    {
+     "main": "Spontaneity",
+     "p": 0.03
+    },
+    {
+     "main": "Postwar America",
+     "p": 0.027
+    },
+    {
+     "main": "Clement Greenberg",
+     "p": 0.0021
+    },
+    {
+     "main": "Harold Rosenberg",
+     "p": 0.0018
+    },
+    {
+     "main": "Zip paintings",
+     "p": 0.0016
+    },
+    {
+     "main": "Soak-stain technique",
+     "p": 0.0014
+    },
+    {
+     "main": "Rothko Chapel",
+     "p": 0.0012
+    },
+    {
+     "main": "Existentialism",
+     "p": 0.0011
+    },
+    {
+     "main": "Jungian symbols",
+     "p": 0.00092
+    },
+    {
+     "main": "Subway paintings",
+     "p": 0.0008
+    },
+    {
+     "main": "Ninth Street Show",
+     "p": 0.0007
+    },
+    {
+     "main": "Irascibles photo",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Tiny detailed realism",
+    "Comic strips",
+    "Classical sculpture"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-gothic-art",
+   "prompt": "Name a characteristic of Gothic art.",
+   "topic": "Movements",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Pointed arches",
+     "p": 0.18
+    },
+    {
+     "main": "Stained glass",
+     "p": 0.15
+    },
+    {
+     "main": "Religious subjects",
+     "p": 0.13
+    },
+    {
+     "main": "Elongated figures",
+     "p": 0.11
+    },
+    {
+     "main": "Cathedrals",
+     "p": 0.096
+    },
+    {
+     "main": "Illuminated manuscripts",
+     "p": 0.042
+    },
+    {
+     "main": "International Gothic",
+     "p": 0.038
+    },
+    {
+     "main": "Gold leaf",
+     "p": 0.034
+    },
+    {
+     "main": "Altarpieces",
+     "p": 0.03
+    },
+    {
+     "main": "Flying buttresses",
+     "p": 0.027
+    },
+    {
+     "main": "Giotto as transition",
+     "p": 0.0021
+    },
+    {
+     "main": "Duccio",
+     "p": 0.0018
+    },
+    {
+     "main": "Simone Martini",
+     "p": 0.0016
+    },
+    {
+     "main": "Tracery",
+     "p": 0.0014
+    },
+    {
+     "main": "Rose windows",
+     "p": 0.0012
+    },
+    {
+     "main": "Reliquaries",
+     "p": 0.0011
+    },
+    {
+     "main": "Sienese school",
+     "p": 0.00092
+    },
+    {
+     "main": "Wilton Diptych",
+     "p": 0.0008
+    },
+    {
+     "main": "Très Riches Heures",
+     "p": 0.00069
+    },
+    {
+     "main": "Gargoyles",
+     "p": 0.0006
+    },
+    {
+     "main": "Lancet windows",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Linear perspective mastered",
+    "Abstract splatters",
+    "Pop culture"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-romanticism-in-art",
+   "prompt": "Name a characteristic of Romanticism in art.",
+   "topic": "Movements",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Emotion",
+     "p": 0.18
+    },
+    {
+     "main": "Nature's power",
+     "p": 0.15
+    },
+    {
+     "main": "The sublime",
+     "p": 0.13
+    },
+    {
+     "main": "Dramatic landscapes",
+     "p": 0.11
+    },
+    {
+     "main": "Imagination",
+     "p": 0.096
+    },
+    {
+     "main": "Individualism",
+     "p": 0.042
+    },
+    {
+     "main": "Exotic subjects",
+     "p": 0.038
+    },
+    {
+     "main": "Shipwrecks",
+     "p": 0.034
+    },
+    {
+     "main": "Ruins",
+     "p": 0.03
+    },
+    {
+     "main": "Revolution themes",
+     "p": 0.027
+    },
+    {
+     "main": "Caspar David Friedrich",
+     "p": 0.0021
+    },
+    {
+     "main": "J.M.W. Turner",
+     "p": 0.0018
+    },
+    {
+     "main": "Eugène Delacroix",
+     "p": 0.0016
+    },
+    {
+     "main": "Théodore Géricault",
+     "p": 0.0014
+    },
+    {
+     "main": "Hudson River School",
+     "p": 0.0012
+    },
+    {
+     "main": "Orientalism",
+     "p": 0.0011
+    },
+    {
+     "main": "Nationalism",
+     "p": 0.00092
+    },
+    {
+     "main": "Medieval revival",
+     "p": 0.0008
+    },
+    {
+     "main": "Storms and mountains",
+     "p": 0.00069
+    },
+    {
+     "main": "Rückenfigur",
+     "p": 0.0006
+    },
+    {
+     "main": "Goya's dark paintings",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Cold logic",
+    "Geometric abstraction",
+    "Soup cans"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-realism-in-19th-century-art",
+   "prompt": "Name a characteristic of Realism in 19th-century art.",
+   "topic": "Movements",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Everyday people",
+     "p": 0.18
+    },
+    {
+     "main": "Workers and peasants",
+     "p": 0.15
+    },
+    {
+     "main": "Gustave Courbet",
+     "p": 0.13
+    },
+    {
+     "main": "Rejected idealization",
+     "p": 0.11
+    },
+    {
+     "main": "Ordinary life",
+     "p": 0.097
+    },
+    {
+     "main": "Jean-François Millet",
+     "p": 0.042
+    },
+    {
+     "main": "Honoré Daumier",
+     "p": 0.038
+    },
+    {
+     "main": "Social criticism",
+     "p": 0.034
+    },
+    {
+     "main": "The Stone Breakers",
+     "p": 0.03
+    },
+    {
+     "main": "A Burial at Ornans",
+     "p": 0.027
+    },
+    {
+     "main": "Rosa Bonheur",
+     "p": 0.0021
+    },
+    {
+     "main": "The Gleaners",
+     "p": 0.0018
+    },
+    {
+     "main": "Barbizon School",
+     "p": 0.0016
+    },
+    {
+     "main": "Pavilion of Realism",
+     "p": 0.0014
+    },
+    {
+     "main": "Ilya Repin",
+     "p": 0.0012
+    },
+    {
+     "main": "Peredvizhniki",
+     "p": 0.0011
+    },
+    {
+     "main": "Winslow Homer",
+     "p": 0.00092
+    },
+    {
+     "main": "Thomas Eakins",
+     "p": 0.0008
+    },
+    {
+     "main": "Ashcan School later",
+     "p": 0.0007
+    },
+    {
+     "main": "Third-class Carriage",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Dreamlike scenes",
+    "Gods and goddesses only",
+    "Melting clocks"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-art-nouveau",
+   "prompt": "Name a characteristic of Art Nouveau.",
+   "topic": "Movements",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Flowing lines",
+     "p": 0.18
+    },
+    {
+     "main": "Plant and flower motifs",
+     "p": 0.15
+    },
+    {
+     "main": "Whiplash curves",
+     "p": 0.13
+    },
+    {
+     "main": "Decorative arts",
+     "p": 0.11
+    },
+    {
+     "main": "Alphonse Mucha",
+     "p": 0.096
+    },
+    {
+     "main": "Paris Métro entrances",
+     "p": 0.042
+    },
+    {
+     "main": "Tiffany lamps",
+     "p": 0.038
+    },
+    {
+     "main": "Gustav Klimt",
+     "p": 0.034
+    },
+    {
+     "main": "Antoni Gaudí",
+     "p": 0.03
+    },
+    {
+     "main": "Organic forms",
+     "p": 0.027
+    },
+    {
+     "main": "Hector Guimard",
+     "p": 0.0021
+    },
+    {
+     "main": "Victor Horta",
+     "p": 0.0018
+    },
+    {
+     "main": "Jugendstil",
+     "p": 0.0016
+    },
+    {
+     "main": "Vienna Secession",
+     "p": 0.0014
+    },
+    {
+     "main": "Modernisme",
+     "p": 0.0012
+    },
+    {
+     "main": "Liberty style",
+     "p": 0.0011
+    },
+    {
+     "main": "Émile Gallé",
+     "p": 0.00092
+    },
+    {
+     "main": "René Lalique",
+     "p": 0.0008
+    },
+    {
+     "main": "Aubrey Beardsley",
+     "p": 0.00069
+    },
+    {
+     "main": "Peacock motifs",
+     "p": 0.0006
+    },
+    {
+     "main": "Stained glass windows",
+     "p": 0.00053
+    },
+    {
+     "main": "Poster art",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Hard geometric grids",
+    "Brutalist concrete",
+    "Pop art"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-art-deco",
+   "prompt": "Name a characteristic of Art Deco.",
+   "topic": "Movements",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Geometric shapes",
+     "p": 0.18
+    },
+    {
+     "main": "Chrysler Building",
+     "p": 0.15
+    },
+    {
+     "main": "Streamlined design",
+     "p": 0.13
+    },
+    {
+     "main": "1920s and 1930s",
+     "p": 0.11
+    },
+    {
+     "main": "Luxury materials",
+     "p": 0.096
+    },
+    {
+     "main": "Zigzags",
+     "p": 0.042
+    },
+    {
+     "main": "Sunbursts",
+     "p": 0.038
+    },
+    {
+     "main": "Chevrons",
+     "p": 0.034
+    },
+    {
+     "main": "Empire State Building",
+     "p": 0.03
+    },
+    {
+     "main": "Miami Beach architecture",
+     "p": 0.027
+    },
+    {
+     "main": "Tamara de Lempicka",
+     "p": 0.0021
+    },
+    {
+     "main": "Paris Exposition of 1925",
+     "p": 0.0018
+    },
+    {
+     "main": "Streamline Moderne",
+     "p": 0.0016
+    },
+    {
+     "main": "Radio City Music Hall",
+     "p": 0.0014
+    },
+    {
+     "main": "Rockefeller Center",
+     "p": 0.0012
+    },
+    {
+     "main": "Erté",
+     "p": 0.0011
+    },
+    {
+     "main": "Cassandre posters",
+     "p": 0.00092
+    },
+    {
+     "main": "Chrome",
+     "p": 0.0008
+    },
+    {
+     "main": "Lacquer",
+     "p": 0.00069
+    },
+    {
+     "main": "Egyptian revival after Tutankhamun",
+     "p": 0.0006
+    },
+    {
+     "main": "Ocean liner style",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Organic whiplash curves",
+    "Gothic arches",
+    "Drip painting"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-expressionism",
+   "prompt": "Name a characteristic of Expressionism.",
+   "topic": "Movements",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Emotion over realism",
+     "p": 0.18
+    },
+    {
+     "main": "Distorted forms",
+     "p": 0.15
+    },
+    {
+     "main": "Bold colors",
+     "p": 0.13
+    },
+    {
+     "main": "The Scream",
+     "p": 0.11
+    },
+    {
+     "main": "Edvard Munch",
+     "p": 0.096
+    },
+    {
+     "main": "Die Brücke",
+     "p": 0.042
+    },
+    {
+     "main": "Der Blaue Reiter",
+     "p": 0.038
+    },
+    {
+     "main": "German Expressionism",
+     "p": 0.034
+    },
+    {
+     "main": "Anxiety",
+     "p": 0.03
+    },
+    {
+     "main": "Ernst Ludwig Kirchner",
+     "p": 0.027
+    },
+    {
+     "main": "Wassily Kandinsky",
+     "p": 0.0021
+    },
+    {
+     "main": "Franz Marc",
+     "p": 0.0018
+    },
+    {
+     "main": "Egon Schiele",
+     "p": 0.0016
+    },
+    {
+     "main": "Oskar Kokoschka",
+     "p": 0.0014
+    },
+    {
+     "main": "Emil Nolde",
+     "p": 0.0012
+    },
+    {
+     "main": "Käthe Kollwitz",
+     "p": 0.0011
+    },
+    {
+     "main": "Woodcuts",
+     "p": 0.00092
+    },
+    {
+     "main": "Degenerate Art exhibition",
+     "p": 0.0008
+    },
+    {
+     "main": "Max Beckmann",
+     "p": 0.00069
+    },
+    {
+     "main": "The Cabinet of Dr. Caligari",
+     "p": 0.0006
+    },
+    {
+     "main": "Jagged lines",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Calm perfect realism",
+    "Soup cans",
+    "Classical sculpture"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-fauvism",
+   "prompt": "Name a characteristic of Fauvism.",
+   "topic": "Movements",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Wild colors",
+     "p": 0.18
+    },
+    {
+     "main": "Henri Matisse",
+     "p": 0.15
+    },
+    {
+     "main": "André Derain",
+     "p": 0.13
+    },
+    {
+     "main": "Bold brushwork",
+     "p": 0.11
+    },
+    {
+     "main": "Non-natural color",
+     "p": 0.097
+    },
+    {
+     "main": "Les Fauves",
+     "p": 0.042
+    },
+    {
+     "main": "Wild beasts",
+     "p": 0.038
+    },
+    {
+     "main": "Salon d'Automne 1905",
+     "p": 0.034
+    },
+    {
+     "main": "Maurice de Vlaminck",
+     "p": 0.03
+    },
+    {
+     "main": "Simplified forms",
+     "p": 0.027
+    },
+    {
+     "main": "Woman with a Hat",
+     "p": 0.0021
+    },
+    {
+     "main": "Raoul Dufy",
+     "p": 0.0018
+    },
+    {
+     "main": "Georges Braque early work",
+     "p": 0.0016
+    },
+    {
+     "main": "Kees van Dongen",
+     "p": 0.0014
+    },
+    {
+     "main": "Collioure",
+     "p": 0.0012
+    },
+    {
+     "main": "Albert Marquet",
+     "p": 0.0011
+    },
+    {
+     "main": "Pure color from the tube",
+     "p": 0.00092
+    },
+    {
+     "main": "Short-lived movement",
+     "p": 0.0008
+    },
+    {
+     "main": "Henri Manguin",
+     "p": 0.0007
+    },
+    {
+     "main": "Charles Camoin",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Muted browns",
+    "Hard-edge geometry",
+    "Realism"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-minimalism-in-art",
+   "prompt": "Name a characteristic of Minimalism in art.",
+   "topic": "Movements",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Simple shapes",
+     "p": 0.18
+    },
+    {
+     "main": "Less is more",
+     "p": 0.15
+    },
+    {
+     "main": "Geometric forms",
+     "p": 0.13
+    },
+    {
+     "main": "Industrial materials",
+     "p": 0.11
+    },
+    {
+     "main": "No hidden meaning",
+     "p": 0.096
+    },
+    {
+     "main": "Donald Judd",
+     "p": 0.042
+    },
+    {
+     "main": "Dan Flavin",
+     "p": 0.038
+    },
+    {
+     "main": "Agnes Martin",
+     "p": 0.034
+    },
+    {
+     "main": "Sol LeWitt",
+     "p": 0.03
+    },
+    {
+     "main": "Repetition",
+     "p": 0.027
+    },
+    {
+     "main": "Carl Andre",
+     "p": 0.0021
+    },
+    {
+     "main": "Frank Stella",
+     "p": 0.0018
+    },
+    {
+     "main": "Robert Morris",
+     "p": 0.0016
+    },
+    {
+     "main": "Literalism",
+     "p": 0.0014
+    },
+    {
+     "main": "Specific objects",
+     "p": 0.0012
+    },
+    {
+     "main": "Fluorescent light tubes",
+     "p": 0.0011
+    },
+    {
+     "main": "Grids",
+     "p": 0.00092
+    },
+    {
+     "main": "Modular units",
+     "p": 0.0008
+    },
+    {
+     "main": "Tony Smith",
+     "p": 0.00069
+    },
+    {
+     "main": "Anne Truitt",
+     "p": 0.0006
+    },
+    {
+     "main": "Ellsworth Kelly",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Busy ornament",
+    "Emotional splatter",
+    "Comic book imagery"
+   ]
+  },
+  {
+   "id": "art-history:artist-known-for-painting-ballet-dancers-cafes",
+   "prompt": "Name an artist known for painting ballet dancers, cafés, or Parisian nightlife.",
+   "topic": "Artists",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Edgar Degas",
+     "p": 0.18
+    },
+    {
+     "main": "Henri de Toulouse-Lautrec",
+     "p": 0.15
+    },
+    {
+     "main": "Pierre-Auguste Renoir",
+     "p": 0.13
+    },
+    {
+     "main": "Édouard Manet",
+     "p": 0.11
+    },
+    {
+     "main": "Vincent van Gogh",
+     "p": 0.096
+    },
+    {
+     "main": "Moulin Rouge posters",
+     "p": 0.042
+    },
+    {
+     "main": "Jules Chéret",
+     "p": 0.038
+    },
+    {
+     "main": "Jean Béraud",
+     "p": 0.034
+    },
+    {
+     "main": "Gustave Caillebotte",
+     "p": 0.03
+    },
+    {
+     "main": "Georges Seurat",
+     "p": 0.027
+    },
+    {
+     "main": "Kees van Dongen",
+     "p": 0.0021
+    },
+    {
+     "main": "Pierre Bonnard",
+     "p": 0.0018
+    },
+    {
+     "main": "Jean-Louis Forain",
+     "p": 0.0016
+    },
+    {
+     "main": "Brassaï",
+     "p": 0.0014
+    },
+    {
+     "main": "Suzanne Valadon",
+     "p": 0.0012
+    },
+    {
+     "main": "Amedeo Modigliani",
+     "p": 0.0011
+    },
+    {
+     "main": "Mary Cassatt",
+     "p": 0.00092
+    },
+    {
+     "main": "Paul Cézanne",
+     "p": 0.0008
+    },
+    {
+     "main": "Édouard Vuillard",
+     "p": 0.00069
+    },
+    {
+     "main": "Théophile Steinlen",
+     "p": 0.0006
+    },
+    {
+     "main": "Ramon Casas",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Leonardo da Vinci",
+    "Michelangelo",
+    "Jackson Pollock"
+   ]
+  },
+  {
+   "id": "art-history:artist-known-for-landscapes",
+   "prompt": "Name an artist known for landscapes.",
+   "topic": "Artists",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Claude Monet",
+     "p": 0.16
+    },
+    {
+     "main": "Bob Ross",
+     "p": 0.13
+    },
+    {
+     "main": "J.M.W. Turner",
+     "p": 0.12
+    },
+    {
+     "main": "John Constable",
+     "p": 0.1
+    },
+    {
+     "main": "Albert Bierstadt",
+     "p": 0.086
+    },
+    {
+     "main": "Thomas Cole",
+     "p": 0.074
+    },
+    {
+     "main": "Caspar David Friedrich",
+     "p": 0.038
+    },
+    {
+     "main": "Frederic Edwin Church",
+     "p": 0.033
+    },
+    {
+     "main": "Georgia O'Keeffe",
+     "p": 0.03
+    },
+    {
+     "main": "Ansel Adams",
+     "p": 0.027
+    },
+    {
+     "main": "Paul Cézanne",
+     "p": 0.024
+    },
+    {
+     "main": "Hokusai",
+     "p": 0.021
+    },
+    {
+     "main": "Jacob van Ruisdael",
+     "p": 0.0019
+    },
+    {
+     "main": "Claude Lorrain",
+     "p": 0.0016
+    },
+    {
+     "main": "Nicolas Poussin",
+     "p": 0.0014
+    },
+    {
+     "main": "Camille Corot",
+     "p": 0.0012
+    },
+    {
+     "main": "Thomas Moran",
+     "p": 0.0011
+    },
+    {
+     "main": "Ivan Shishkin",
+     "p": 0.00094
+    },
+    {
+     "main": "Emily Carr",
+     "p": 0.00082
+    },
+    {
+     "main": "Tom Thomson",
+     "p": 0.00071
+    },
+    {
+     "main": "Group of Seven",
+     "p": 0.00062
+    },
+    {
+     "main": "Fitz Henry Lane",
+     "p": 0.00054
+    },
+    {
+     "main": "George Inness",
+     "p": 0.00047
+    },
+    {
+     "main": "Hiroshige",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Andy Warhol",
+    "Roy Lichtenstein",
+    "Keith Haring"
+   ]
+  },
+  {
+   "id": "art-history:artist-known-for-portraits",
+   "prompt": "Name an artist known for portraits.",
+   "topic": "Artists",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "John Singer Sargent",
+     "p": 0.16
+    },
+    {
+     "main": "Rembrandt",
+     "p": 0.13
+    },
+    {
+     "main": "Leonardo da Vinci",
+     "p": 0.12
+    },
+    {
+     "main": "Gilbert Stuart",
+     "p": 0.1
+    },
+    {
+     "main": "Hans Holbein the Younger",
+     "p": 0.086
+    },
+    {
+     "main": "Frida Kahlo",
+     "p": 0.074
+    },
+    {
+     "main": "Anthony van Dyck",
+     "p": 0.038
+    },
+    {
+     "main": "Diego Velázquez",
+     "p": 0.033
+    },
+    {
+     "main": "Thomas Gainsborough",
+     "p": 0.03
+    },
+    {
+     "main": "Joshua Reynolds",
+     "p": 0.027
+    },
+    {
+     "main": "Élisabeth Vigée Le Brun",
+     "p": 0.024
+    },
+    {
+     "main": "Kehinde Wiley",
+     "p": 0.021
+    },
+    {
+     "main": "Amy Sherald",
+     "p": 0.0019
+    },
+    {
+     "main": "Chuck Close",
+     "p": 0.0016
+    },
+    {
+     "main": "Lucian Freud",
+     "p": 0.0014
+    },
+    {
+     "main": "Alice Neel",
+     "p": 0.0012
+    },
+    {
+     "main": "Amedeo Modigliani",
+     "p": 0.0011
+    },
+    {
+     "main": "Jean-Auguste-Dominique Ingres",
+     "p": 0.00094
+    },
+    {
+     "main": "Frans Hals",
+     "p": 0.00082
+    },
+    {
+     "main": "Titian",
+     "p": 0.00071
+    },
+    {
+     "main": "Jacques-Louis David",
+     "p": 0.00062
+    },
+    {
+     "main": "Annie Leibovitz",
+     "p": 0.00054
+    },
+    {
+     "main": "Charles Willson Peale",
+     "p": 0.00047
+    },
+    {
+     "main": "Raphael",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Jackson Pollock",
+    "Mark Rothko",
+    "Piet Mondrian"
+   ]
+  },
+  {
+   "id": "art-history:artist-known-for-still-lifes",
+   "prompt": "Name an artist known for still lifes.",
+   "topic": "Artists",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Paul Cézanne",
+     "p": 0.18
+    },
+    {
+     "main": "Vincent van Gogh",
+     "p": 0.15
+    },
+    {
+     "main": "Giorgio Morandi",
+     "p": 0.13
+    },
+    {
+     "main": "Willem Claesz Heda",
+     "p": 0.11
+    },
+    {
+     "main": "Rachel Ruysch",
+     "p": 0.096
+    },
+    {
+     "main": "Jan Davidsz de Heem",
+     "p": 0.042
+    },
+    {
+     "main": "Jean-Baptiste-Siméon Chardin",
+     "p": 0.038
+    },
+    {
+     "main": "Pieter Claesz",
+     "p": 0.034
+    },
+    {
+     "main": "Juan Sánchez Cotán",
+     "p": 0.03
+    },
+    {
+     "main": "Clara Peeters",
+     "p": 0.027
+    },
+    {
+     "main": "Francisco de Zurbarán",
+     "p": 0.0021
+    },
+    {
+     "main": "Henri Fantin-Latour",
+     "p": 0.0018
+    },
+    {
+     "main": "Willem Kalf",
+     "p": 0.0016
+    },
+    {
+     "main": "Adriaen Coorte",
+     "p": 0.0014
+    },
+    {
+     "main": "Jan van Huysum",
+     "p": 0.0012
+    },
+    {
+     "main": "Maria van Oosterwyck",
+     "p": 0.0011
+    },
+    {
+     "main": "Luis Meléndez",
+     "p": 0.00092
+    },
+    {
+     "main": "Wayne Thiebaud",
+     "p": 0.0008
+    },
+    {
+     "main": "Henri Matisse",
+     "p": 0.00069
+    },
+    {
+     "main": "Andy Warhol soup cans",
+     "p": 0.0006
+    },
+    {
+     "main": "Ambrosius Bosschaert",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Edvard Munch",
+    "Hokusai",
+    "Jackson Pollock"
+   ]
+  },
+  {
+   "id": "art-history:artist-associated-with-venice",
+   "prompt": "Name an artist associated with Venice.",
+   "topic": "Artists",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Titian",
+     "p": 0.18
+    },
+    {
+     "main": "Canaletto",
+     "p": 0.15
+    },
+    {
+     "main": "Giovanni Bellini",
+     "p": 0.13
+    },
+    {
+     "main": "Tintoretto",
+     "p": 0.11
+    },
+    {
+     "main": "Paolo Veronese",
+     "p": 0.096
+    },
+    {
+     "main": "Giorgione",
+     "p": 0.042
+    },
+    {
+     "main": "Vittore Carpaccio",
+     "p": 0.038
+    },
+    {
+     "main": "Giovanni Battista Tiepolo",
+     "p": 0.034
+    },
+    {
+     "main": "Francesco Guardi",
+     "p": 0.03
+    },
+    {
+     "main": "Rosalba Carriera",
+     "p": 0.027
+    },
+    {
+     "main": "Jacopo Bellini",
+     "p": 0.0021
+    },
+    {
+     "main": "Gentile Bellini",
+     "p": 0.0018
+    },
+    {
+     "main": "Lorenzo Lotto",
+     "p": 0.0016
+    },
+    {
+     "main": "Sebastiano del Piombo",
+     "p": 0.0014
+    },
+    {
+     "main": "Palma Vecchio",
+     "p": 0.0012
+    },
+    {
+     "main": "Antonello da Messina",
+     "p": 0.0011
+    },
+    {
+     "main": "Peggy Guggenheim collection",
+     "p": 0.00092
+    },
+    {
+     "main": "Pietro Longhi",
+     "p": 0.0008
+    },
+    {
+     "main": "Canova",
+     "p": 0.00069
+    },
+    {
+     "main": "Jacopo Sansovino",
+     "p": 0.0006
+    },
+    {
+     "main": "Giambattista Piazzetta",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Leonardo da Vinci",
+    "Michelangelo",
+    "Botticelli"
+   ]
+  },
+  {
+   "id": "art-history:artist-associated-with-florence",
+   "prompt": "Name an artist associated with Florence.",
+   "topic": "Artists",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Michelangelo",
+     "p": 0.16
+    },
+    {
+     "main": "Leonardo da Vinci",
+     "p": 0.13
+    },
+    {
+     "main": "Sandro Botticelli",
+     "p": 0.12
+    },
+    {
+     "main": "Donatello",
+     "p": 0.1
+    },
+    {
+     "main": "Filippo Brunelleschi",
+     "p": 0.086
+    },
+    {
+     "main": "Giotto",
+     "p": 0.074
+    },
+    {
+     "main": "Masaccio",
+     "p": 0.038
+    },
+    {
+     "main": "Fra Angelico",
+     "p": 0.033
+    },
+    {
+     "main": "Lorenzo Ghiberti",
+     "p": 0.03
+    },
+    {
+     "main": "Benvenuto Cellini",
+     "p": 0.027
+    },
+    {
+     "main": "Raphael",
+     "p": 0.024
+    },
+    {
+     "main": "Paolo Uccello",
+     "p": 0.021
+    },
+    {
+     "main": "Domenico Ghirlandaio",
+     "p": 0.0019
+    },
+    {
+     "main": "Filippo Lippi",
+     "p": 0.0016
+    },
+    {
+     "main": "Andrea del Verrocchio",
+     "p": 0.0014
+    },
+    {
+     "main": "Piero della Francesca",
+     "p": 0.0012
+    },
+    {
+     "main": "Pontormo",
+     "p": 0.0011
+    },
+    {
+     "main": "Bronzino",
+     "p": 0.00094
+    },
+    {
+     "main": "Andrea del Sarto",
+     "p": 0.00082
+    },
+    {
+     "main": "Luca della Robbia",
+     "p": 0.00071
+    },
+    {
+     "main": "Cimabue",
+     "p": 0.00062
+    },
+    {
+     "main": "Giorgio Vasari",
+     "p": 0.00054
+    },
+    {
+     "main": "Artemisia Gentileschi in Florence",
+     "p": 0.00047
+    },
+    {
+     "main": "Benozzo Gozzoli",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Titian",
+    "Canaletto",
+    "Rembrandt"
+   ]
+  },
+  {
+   "id": "art-history:english-or-british-artist",
+   "prompt": "Name an English or British artist.",
+   "topic": "Artists",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "J.M.W. Turner",
+     "p": 0.16
+    },
+    {
+     "main": "John Constable",
+     "p": 0.13
+    },
+    {
+     "main": "Banksy",
+     "p": 0.12
+    },
+    {
+     "main": "David Hockney",
+     "p": 0.1
+    },
+    {
+     "main": "William Hogarth",
+     "p": 0.086
+    },
+    {
+     "main": "Thomas Gainsborough",
+     "p": 0.074
+    },
+    {
+     "main": "Joshua Reynolds",
+     "p": 0.038
+    },
+    {
+     "main": "William Blake",
+     "p": 0.033
+    },
+    {
+     "main": "Francis Bacon",
+     "p": 0.03
+    },
+    {
+     "main": "Lucian Freud",
+     "p": 0.027
+    },
+    {
+     "main": "Henry Moore",
+     "p": 0.024
+    },
+    {
+     "main": "Damien Hirst",
+     "p": 0.021
+    },
+    {
+     "main": "Dante Gabriel Rossetti",
+     "p": 0.0019
+    },
+    {
+     "main": "John Everett Millais",
+     "p": 0.0016
+    },
+    {
+     "main": "Barbara Hepworth",
+     "p": 0.0014
+    },
+    {
+     "main": "L.S. Lowry",
+     "p": 0.0012
+    },
+    {
+     "main": "Tracey Emin",
+     "p": 0.0011
+    },
+    {
+     "main": "George Stubbs",
+     "p": 0.00094
+    },
+    {
+     "main": "Bridget Riley",
+     "p": 0.00082
+    },
+    {
+     "main": "Stanley Spencer",
+     "p": 0.00071
+    },
+    {
+     "main": "William Morris",
+     "p": 0.00062
+    },
+    {
+     "main": "Aubrey Beardsley",
+     "p": 0.00054
+    },
+    {
+     "main": "Gwen John",
+     "p": 0.00047
+    },
+    {
+     "main": "Antony Gormley",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Claude Monet",
+    "Andy Warhol",
+    "Rembrandt"
+   ]
+  },
+  {
+   "id": "art-history:german-artist",
+   "prompt": "Name a German artist.",
+   "topic": "Artists",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Albrecht Dürer",
+     "p": 0.16
+    },
+    {
+     "main": "Hans Holbein the Younger",
+     "p": 0.13
+    },
+    {
+     "main": "Gerhard Richter",
+     "p": 0.12
+    },
+    {
+     "main": "Caspar David Friedrich",
+     "p": 0.1
+    },
+    {
+     "main": "Käthe Kollwitz",
+     "p": 0.086
+    },
+    {
+     "main": "Joseph Beuys",
+     "p": 0.074
+    },
+    {
+     "main": "Lucas Cranach the Elder",
+     "p": 0.038
+    },
+    {
+     "main": "Max Ernst",
+     "p": 0.033
+    },
+    {
+     "main": "Paul Klee",
+     "p": 0.03
+    },
+    {
+     "main": "Ernst Ludwig Kirchner",
+     "p": 0.027
+    },
+    {
+     "main": "Franz Marc",
+     "p": 0.024
+    },
+    {
+     "main": "Otto Dix",
+     "p": 0.021
+    },
+    {
+     "main": "Anselm Kiefer",
+     "p": 0.0019
+    },
+    {
+     "main": "Matthias Grünewald",
+     "p": 0.0016
+    },
+    {
+     "main": "George Grosz",
+     "p": 0.0014
+    },
+    {
+     "main": "Max Beckmann",
+     "p": 0.0012
+    },
+    {
+     "main": "Emil Nolde",
+     "p": 0.0011
+    },
+    {
+     "main": "Kurt Schwitters",
+     "p": 0.00094
+    },
+    {
+     "main": "Hannah Höch",
+     "p": 0.00082
+    },
+    {
+     "main": "August Macke",
+     "p": 0.00071
+    },
+    {
+     "main": "Sigmar Polke",
+     "p": 0.00062
+    },
+    {
+     "main": "Gabriele Münter",
+     "p": 0.00054
+    },
+    {
+     "main": "Albrecht Altdorfer",
+     "p": 0.00047
+    },
+    {
+     "main": "Neo Rauch",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Pablo Picasso",
+    "Claude Monet",
+    "Andy Warhol"
+   ]
+  },
+  {
+   "id": "art-history:italian-artist-after-the-renaissance",
+   "prompt": "Name an Italian artist after the Renaissance.",
+   "topic": "Artists",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Caravaggio",
+     "p": 0.17
+    },
+    {
+     "main": "Gian Lorenzo Bernini",
+     "p": 0.15
+    },
+    {
+     "main": "Amedeo Modigliani",
+     "p": 0.13
+    },
+    {
+     "main": "Canaletto",
+     "p": 0.11
+    },
+    {
+     "main": "Giorgio de Chirico",
+     "p": 0.094
+    },
+    {
+     "main": "Artemisia Gentileschi",
+     "p": 0.041
+    },
+    {
+     "main": "Antonio Canova",
+     "p": 0.037
+    },
+    {
+     "main": "Umberto Boccioni",
+     "p": 0.033
+    },
+    {
+     "main": "Giacomo Balla",
+     "p": 0.029
+    },
+    {
+     "main": "Giorgio Morandi",
+     "p": 0.026
+    },
+    {
+     "main": "Lucio Fontana",
+     "p": 0.023
+    },
+    {
+     "main": "Annibale Carracci",
+     "p": 0.0021
+    },
+    {
+     "main": "Guido Reni",
+     "p": 0.0018
+    },
+    {
+     "main": "Francesco Borromini",
+     "p": 0.0016
+    },
+    {
+     "main": "Giovanni Battista Tiepolo",
+     "p": 0.0014
+    },
+    {
+     "main": "Piero Manzoni",
+     "p": 0.0012
+    },
+    {
+     "main": "Michelangelo Pistoletto",
+     "p": 0.001
+    },
+    {
+     "main": "Alberto Burri",
+     "p": 0.00089
+    },
+    {
+     "main": "Gino Severini",
+     "p": 0.00078
+    },
+    {
+     "main": "Carlo Carrà",
+     "p": 0.00068
+    },
+    {
+     "main": "Maurizio Cattelan",
+     "p": 0.00059
+    },
+    {
+     "main": "Giovanni Boldini",
+     "p": 0.00051
+    },
+    {
+     "main": "Luca Giordano",
+     "p": 0.00044
+    }
+   ],
+   "decoys": [
+    "Leonardo da Vinci",
+    "Michelangelo",
+    "Raphael"
+   ]
+  },
+  {
+   "id": "art-history:russian-or-eastern-european-artist",
+   "prompt": "Name a Russian or Eastern European artist.",
+   "topic": "Artists",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Wassily Kandinsky",
+     "p": 0.17
+    },
+    {
+     "main": "Marc Chagall",
+     "p": 0.15
+    },
+    {
+     "main": "Kazimir Malevich",
+     "p": 0.13
+    },
+    {
+     "main": "Ilya Repin",
+     "p": 0.11
+    },
+    {
+     "main": "Ivan Aivazovsky",
+     "p": 0.094
+    },
+    {
+     "main": "Alphonse Mucha",
+     "p": 0.041
+    },
+    {
+     "main": "El Lissitzky",
+     "p": 0.037
+    },
+    {
+     "main": "Alexander Rodchenko",
+     "p": 0.033
+    },
+    {
+     "main": "Natalia Goncharova",
+     "p": 0.029
+    },
+    {
+     "main": "Vladimir Tatlin",
+     "p": 0.026
+    },
+    {
+     "main": "Mark Rothko",
+     "p": 0.023
+    },
+    {
+     "main": "Andrei Rublev",
+     "p": 0.0021
+    },
+    {
+     "main": "Ivan Shishkin",
+     "p": 0.0018
+    },
+    {
+     "main": "Valentin Serov",
+     "p": 0.0016
+    },
+    {
+     "main": "Lyubov Popova",
+     "p": 0.0014
+    },
+    {
+     "main": "Mikhail Larionov",
+     "p": 0.0012
+    },
+    {
+     "main": "Chaim Soutine",
+     "p": 0.001
+    },
+    {
+     "main": "Tamara de Lempicka",
+     "p": 0.00089
+    },
+    {
+     "main": "František Kupka",
+     "p": 0.00078
+    },
+    {
+     "main": "Roman Opałka",
+     "p": 0.00068
+    },
+    {
+     "main": "Zdzisław Beksiński",
+     "p": 0.00059
+    },
+    {
+     "main": "Isaac Levitan",
+     "p": 0.00051
+    },
+    {
+     "main": "Marina Abramović",
+     "p": 0.00044
+    }
+   ],
+   "decoys": [
+    "Claude Monet",
+    "Diego Rivera",
+    "Hokusai"
+   ]
+  },
+  {
+   "id": "art-history:work-by-michelangelo-other-than-a-painting",
+   "prompt": "Name a work by Michelangelo other than a painting.",
+   "topic": "Sculpture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "David",
+     "p": 0.18
+    },
+    {
+     "main": "Pietà",
+     "p": 0.15
+    },
+    {
+     "main": "Moses",
+     "p": 0.13
+    },
+    {
+     "main": "St. Peter's Basilica dome",
+     "p": 0.11
+    },
+    {
+     "main": "Dying Slave",
+     "p": 0.096
+    },
+    {
+     "main": "Rebellious Slave",
+     "p": 0.042
+    },
+    {
+     "main": "Bacchus",
+     "p": 0.038
+    },
+    {
+     "main": "Medici Chapel tombs",
+     "p": 0.034
+    },
+    {
+     "main": "Laurentian Library",
+     "p": 0.03
+    },
+    {
+     "main": "Rondanini Pietà",
+     "p": 0.027
+    },
+    {
+     "main": "Madonna of Bruges",
+     "p": 0.0021
+    },
+    {
+     "main": "Day and Night",
+     "p": 0.0018
+    },
+    {
+     "main": "Dawn and Dusk",
+     "p": 0.0016
+    },
+    {
+     "main": "Campidoglio piazza",
+     "p": 0.0014
+    },
+    {
+     "main": "Atlas Slave",
+     "p": 0.0012
+    },
+    {
+     "main": "Awakening Slave",
+     "p": 0.0011
+    },
+    {
+     "main": "Florentine Pietà",
+     "p": 0.00092
+    },
+    {
+     "main": "Battle of the Centaurs relief",
+     "p": 0.0008
+    },
+    {
+     "main": "Madonna of the Stairs",
+     "p": 0.00069
+    },
+    {
+     "main": "Porta Pia",
+     "p": 0.0006
+    },
+    {
+     "main": "Sonnets",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "The Thinker",
+    "Statue of Liberty",
+    "Venus de Milo"
+   ]
+  },
+  {
+   "id": "art-history:work-by-auguste-rodin",
+   "prompt": "Name a work by Auguste Rodin.",
+   "topic": "Sculpture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Thinker",
+     "p": 0.18
+    },
+    {
+     "main": "The Kiss",
+     "p": 0.15
+    },
+    {
+     "main": "The Gates of Hell",
+     "p": 0.13
+    },
+    {
+     "main": "The Burghers of Calais",
+     "p": 0.11
+    },
+    {
+     "main": "Monument to Balzac",
+     "p": 0.096
+    },
+    {
+     "main": "The Age of Bronze",
+     "p": 0.042
+    },
+    {
+     "main": "Walking Man",
+     "p": 0.038
+    },
+    {
+     "main": "The Hand of God",
+     "p": 0.034
+    },
+    {
+     "main": "Eternal Springtime",
+     "p": 0.03
+    },
+    {
+     "main": "The Three Shades",
+     "p": 0.027
+    },
+    {
+     "main": "Danaid",
+     "p": 0.0021
+    },
+    {
+     "main": "Fugit Amor",
+     "p": 0.0018
+    },
+    {
+     "main": "The Cathedral",
+     "p": 0.0016
+    },
+    {
+     "main": "Iris, Messenger of the Gods",
+     "p": 0.0014
+    },
+    {
+     "main": "Saint John the Baptist Preaching",
+     "p": 0.0012
+    },
+    {
+     "main": "She Who Was the Helmet Maker's Beautiful Wife",
+     "p": 0.0011
+    },
+    {
+     "main": "Monument to Victor Hugo",
+     "p": 0.00092
+    },
+    {
+     "main": "Adam",
+     "p": 0.0008
+    },
+    {
+     "main": "Eve",
+     "p": 0.00069
+    },
+    {
+     "main": "The Martyr",
+     "p": 0.0006
+    },
+    {
+     "main": "Camille Claudel portrait",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "David",
+    "Pietà",
+    "The Little Dancer"
+   ]
+  },
+  {
+   "id": "art-history:sculpture-material-or-technique",
+   "prompt": "Name a sculpture material or technique.",
+   "topic": "Sculpture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Marble",
+     "p": 0.16
+    },
+    {
+     "main": "Bronze",
+     "p": 0.13
+    },
+    {
+     "main": "Clay",
+     "p": 0.12
+    },
+    {
+     "main": "Carving",
+     "p": 0.1
+    },
+    {
+     "main": "Casting",
+     "p": 0.086
+    },
+    {
+     "main": "Wood",
+     "p": 0.074
+    },
+    {
+     "main": "Lost-wax casting",
+     "p": 0.038
+    },
+    {
+     "main": "Modeling",
+     "p": 0.033
+    },
+    {
+     "main": "Assemblage",
+     "p": 0.03
+    },
+    {
+     "main": "Welding",
+     "p": 0.027
+    },
+    {
+     "main": "Plaster",
+     "p": 0.024
+    },
+    {
+     "main": "Stone",
+     "p": 0.021
+    },
+    {
+     "main": "Relief",
+     "p": 0.0019
+    },
+    {
+     "main": "Bas-relief",
+     "p": 0.0016
+    },
+    {
+     "main": "High relief",
+     "p": 0.0014
+    },
+    {
+     "main": "Armature",
+     "p": 0.0012
+    },
+    {
+     "main": "Patina",
+     "p": 0.0011
+    },
+    {
+     "main": "Pointing machine",
+     "p": 0.00094
+    },
+    {
+     "main": "Chasing",
+     "p": 0.00082
+    },
+    {
+     "main": "Terracotta",
+     "p": 0.00071
+    },
+    {
+     "main": "Found objects",
+     "p": 0.00062
+    },
+    {
+     "main": "Kinetic sculpture",
+     "p": 0.00054
+    },
+    {
+     "main": "Subtractive method",
+     "p": 0.00047
+    },
+    {
+     "main": "Additive method",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Watercolor wash",
+    "Silkscreen",
+    "Fresco"
+   ]
+  },
+  {
+   "id": "art-history:famous-skyscraper-or-modern-building",
+   "prompt": "Name a famous skyscraper or modern building.",
+   "topic": "Architecture",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Empire State Building",
+     "p": 0.16
+    },
+    {
+     "main": "Burj Khalifa",
+     "p": 0.13
+    },
+    {
+     "main": "Chrysler Building",
+     "p": 0.12
+    },
+    {
+     "main": "One World Trade Center",
+     "p": 0.1
+    },
+    {
+     "main": "Sydney Opera House",
+     "p": 0.086
+    },
+    {
+     "main": "Guggenheim Museum",
+     "p": 0.074
+    },
+    {
+     "main": "Willis Tower",
+     "p": 0.038
+    },
+    {
+     "main": "The Shard",
+     "p": 0.033
+    },
+    {
+     "main": "Petronas Towers",
+     "p": 0.03
+    },
+    {
+     "main": "Gherkin",
+     "p": 0.027
+    },
+    {
+     "main": "Taipei 101",
+     "p": 0.024
+    },
+    {
+     "main": "Flatiron Building",
+     "p": 0.021
+    },
+    {
+     "main": "Seagram Building",
+     "p": 0.0019
+    },
+    {
+     "main": "Shanghai Tower",
+     "p": 0.0016
+    },
+    {
+     "main": "Fallingwater",
+     "p": 0.0014
+    },
+    {
+     "main": "Walt Disney Concert Hall",
+     "p": 0.0012
+    },
+    {
+     "main": "Lotus Temple",
+     "p": 0.0011
+    },
+    {
+     "main": "Burj Al Arab",
+     "p": 0.00094
+    },
+    {
+     "main": "Marina Bay Sands",
+     "p": 0.00082
+    },
+    {
+     "main": "CCTV Headquarters",
+     "p": 0.00071
+    },
+    {
+     "main": "Turning Torso",
+     "p": 0.00062
+    },
+    {
+     "main": "Habitat 67",
+     "p": 0.00054
+    },
+    {
+     "main": "Elbphilharmonie",
+     "p": 0.00047
+    },
+    {
+     "main": "Transamerica Pyramid",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Parthenon",
+    "Colosseum",
+    "Stonehenge"
+   ]
+  },
+  {
+   "id": "art-history:building-by-frank-lloyd-wright-or-frank",
+   "prompt": "Name a building by Frank Lloyd Wright or Frank Gehry.",
+   "topic": "Architecture",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Fallingwater",
+     "p": 0.17
+    },
+    {
+     "main": "Guggenheim Museum New York",
+     "p": 0.15
+    },
+    {
+     "main": "Guggenheim Museum Bilbao",
+     "p": 0.13
+    },
+    {
+     "main": "Walt Disney Concert Hall",
+     "p": 0.11
+    },
+    {
+     "main": "Robie House",
+     "p": 0.094
+    },
+    {
+     "main": "Taliesin",
+     "p": 0.041
+    },
+    {
+     "main": "Taliesin West",
+     "p": 0.037
+    },
+    {
+     "main": "Dancing House",
+     "p": 0.033
+    },
+    {
+     "main": "Fondation Louis Vuitton",
+     "p": 0.029
+    },
+    {
+     "main": "Unity Temple",
+     "p": 0.026
+    },
+    {
+     "main": "Johnson Wax Headquarters",
+     "p": 0.023
+    },
+    {
+     "main": "Imperial Hotel Tokyo",
+     "p": 0.0021
+    },
+    {
+     "main": "Hollyhock House",
+     "p": 0.0018
+    },
+    {
+     "main": "Marin County Civic Center",
+     "p": 0.0016
+    },
+    {
+     "main": "Price Tower",
+     "p": 0.0014
+    },
+    {
+     "main": "Experience Music Project",
+     "p": 0.0012
+    },
+    {
+     "main": "8 Spruce Street",
+     "p": 0.001
+    },
+    {
+     "main": "Weisman Art Museum",
+     "p": 0.00089
+    },
+    {
+     "main": "Fisher Center at Bard",
+     "p": 0.00078
+    },
+    {
+     "main": "Gehry Residence",
+     "p": 0.00068
+    },
+    {
+     "main": "Usonian houses",
+     "p": 0.00059
+    },
+    {
+     "main": "Darwin Martin House",
+     "p": 0.00051
+    }
+   ],
+   "decoys": [
+    "Sydney Opera House",
+    "Louvre Pyramid",
+    "Eiffel Tower"
+   ]
+  },
+  {
+   "id": "art-history:famous-castle-or-palace",
+   "prompt": "Name a famous castle or palace.",
+   "topic": "Architecture",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Versailles",
+     "p": 0.16
+    },
+    {
+     "main": "Buckingham Palace",
+     "p": 0.13
+    },
+    {
+     "main": "Neuschwanstein Castle",
+     "p": 0.12
+    },
+    {
+     "main": "Windsor Castle",
+     "p": 0.1
+    },
+    {
+     "main": "Forbidden City",
+     "p": 0.086
+    },
+    {
+     "main": "Alhambra",
+     "p": 0.074
+    },
+    {
+     "main": "Tower of London",
+     "p": 0.038
+    },
+    {
+     "main": "Edinburgh Castle",
+     "p": 0.033
+    },
+    {
+     "main": "Schönbrunn Palace",
+     "p": 0.03
+    },
+    {
+     "main": "Topkapi Palace",
+     "p": 0.027
+    },
+    {
+     "main": "Himeji Castle",
+     "p": 0.024
+    },
+    {
+     "main": "Winter Palace",
+     "p": 0.021
+    },
+    {
+     "main": "Potala Palace",
+     "p": 0.0019
+    },
+    {
+     "main": "Château de Chambord",
+     "p": 0.0016
+    },
+    {
+     "main": "Prague Castle",
+     "p": 0.0014
+    },
+    {
+     "main": "Hampton Court Palace",
+     "p": 0.0012
+    },
+    {
+     "main": "Peterhof",
+     "p": 0.0011
+    },
+    {
+     "main": "Mysore Palace",
+     "p": 0.00094
+    },
+    {
+     "main": "Bran Castle",
+     "p": 0.00082
+    },
+    {
+     "main": "Mont-Saint-Michel",
+     "p": 0.00071
+    },
+    {
+     "main": "Sanssouci",
+     "p": 0.00062
+    },
+    {
+     "main": "Hearst Castle",
+     "p": 0.00054
+    },
+    {
+     "main": "Biltmore Estate",
+     "p": 0.00047
+    },
+    {
+     "main": "Royal Palace of Madrid",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Parthenon",
+    "Pantheon",
+    "Taj Mahal"
+   ]
+  },
+  {
+   "id": "art-history:bridge-famous-for-its-design-or-architecture",
+   "prompt": "Name a bridge famous for its design or architecture.",
+   "topic": "Architecture",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Golden Gate Bridge",
+     "p": 0.16
+    },
+    {
+     "main": "Brooklyn Bridge",
+     "p": 0.13
+    },
+    {
+     "main": "Tower Bridge",
+     "p": 0.12
+    },
+    {
+     "main": "London Bridge",
+     "p": 0.1
+    },
+    {
+     "main": "Ponte Vecchio",
+     "p": 0.086
+    },
+    {
+     "main": "Sydney Harbour Bridge",
+     "p": 0.074
+    },
+    {
+     "main": "Rialto Bridge",
+     "p": 0.038
+    },
+    {
+     "main": "Charles Bridge",
+     "p": 0.033
+    },
+    {
+     "main": "Pont du Gard",
+     "p": 0.03
+    },
+    {
+     "main": "Bridge of Sighs",
+     "p": 0.027
+    },
+    {
+     "main": "Millau Viaduct",
+     "p": 0.024
+    },
+    {
+     "main": "Akashi Kaikyō Bridge",
+     "p": 0.021
+    },
+    {
+     "main": "Forth Bridge",
+     "p": 0.0019
+    },
+    {
+     "main": "Pont Neuf",
+     "p": 0.0016
+    },
+    {
+     "main": "Mostar Bridge",
+     "p": 0.0014
+    },
+    {
+     "main": "Si-o-se-pol",
+     "p": 0.0012
+    },
+    {
+     "main": "Helix Bridge",
+     "p": 0.0011
+    },
+    {
+     "main": "Øresund Bridge",
+     "p": 0.00094
+    },
+    {
+     "main": "Chengyang Bridge",
+     "p": 0.00082
+    },
+    {
+     "main": "Iron Bridge at Coalbrookdale",
+     "p": 0.00071
+    },
+    {
+     "main": "Khaju Bridge",
+     "p": 0.00062
+    },
+    {
+     "main": "Rakotzbrücke",
+     "p": 0.00054
+    },
+    {
+     "main": "Bixby Creek Bridge",
+     "p": 0.00047
+    },
+    {
+     "main": "Gateshead Millennium Bridge",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Eiffel Tower",
+    "Hoover Dam",
+    "Arc de Triomphe"
+   ]
+  },
+  {
+   "id": "art-history:famous-monument-or-landmark",
+   "prompt": "Name a famous monument or landmark.",
+   "topic": "Architecture",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Eiffel Tower",
+     "p": 0.16
+    },
+    {
+     "main": "Statue of Liberty",
+     "p": 0.13
+    },
+    {
+     "main": "Taj Mahal",
+     "p": 0.12
+    },
+    {
+     "main": "Great Wall of China",
+     "p": 0.1
+    },
+    {
+     "main": "Colosseum",
+     "p": 0.086
+    },
+    {
+     "main": "Big Ben",
+     "p": 0.074
+    },
+    {
+     "main": "Arc de Triomphe",
+     "p": 0.038
+    },
+    {
+     "main": "Lincoln Memorial",
+     "p": 0.033
+    },
+    {
+     "main": "Washington Monument",
+     "p": 0.03
+    },
+    {
+     "main": "Mount Rushmore",
+     "p": 0.027
+    },
+    {
+     "main": "Christ the Redeemer",
+     "p": 0.024
+    },
+    {
+     "main": "Leaning Tower of Pisa",
+     "p": 0.021
+    },
+    {
+     "main": "Gateway Arch",
+     "p": 0.0019
+    },
+    {
+     "main": "Brandenburg Gate",
+     "p": 0.0016
+    },
+    {
+     "main": "Angkor Wat",
+     "p": 0.0014
+    },
+    {
+     "main": "Machu Picchu",
+     "p": 0.0012
+    },
+    {
+     "main": "Petra Treasury",
+     "p": 0.0011
+    },
+    {
+     "main": "Moai of Easter Island",
+     "p": 0.00094
+    },
+    {
+     "main": "Atomium",
+     "p": 0.00082
+    },
+    {
+     "main": "Space Needle",
+     "p": 0.00071
+    },
+    {
+     "main": "CN Tower",
+     "p": 0.00062
+    },
+    {
+     "main": "Motherland Calls",
+     "p": 0.00054
+    },
+    {
+     "main": "India Gate",
+     "p": 0.00047
+    },
+    {
+     "main": "Little Mermaid statue",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "Starry Night",
+    "The Scream"
+   ]
+  },
+  {
+   "id": "art-history:type-of-column-or-classical-order",
+   "prompt": "Name a type of column or classical order.",
+   "topic": "Architecture",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Doric",
+     "p": 0.18
+    },
+    {
+     "main": "Ionic",
+     "p": 0.15
+    },
+    {
+     "main": "Corinthian",
+     "p": 0.13
+    },
+    {
+     "main": "Tuscan",
+     "p": 0.11
+    },
+    {
+     "main": "Composite",
+     "p": 0.096
+    },
+    {
+     "main": "Caryatid",
+     "p": 0.042
+    },
+    {
+     "main": "Atlas figure",
+     "p": 0.038
+    },
+    {
+     "main": "Fluted column",
+     "p": 0.034
+    },
+    {
+     "main": "Pilaster",
+     "p": 0.03
+    },
+    {
+     "main": "Engaged column",
+     "p": 0.027
+    },
+    {
+     "main": "Solomonic column",
+     "p": 0.0021
+    },
+    {
+     "main": "Twisted column",
+     "p": 0.0018
+    },
+    {
+     "main": "Telamon",
+     "p": 0.0016
+    },
+    {
+     "main": "Herm",
+     "p": 0.0014
+    },
+    {
+     "main": "Rostral column",
+     "p": 0.0012
+    },
+    {
+     "main": "Trajan's Column",
+     "p": 0.0011
+    },
+    {
+     "main": "Egyptian lotus column",
+     "p": 0.00092
+    },
+    {
+     "main": "Persian bull capital",
+     "p": 0.0008
+    },
+    {
+     "main": "Papyrus column",
+     "p": 0.00069
+    },
+    {
+     "main": "Giant order",
+     "p": 0.0006
+    },
+    {
+     "main": "Colossal order",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Gothic",
+    "Baroque",
+    "Romanesque"
+   ]
+  },
+  {
+   "id": "art-history:artwork-or-monument-of-ancient-egypt",
+   "prompt": "Name an artwork or monument of ancient Egypt.",
+   "topic": "Ancient Art",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Great Pyramid of Giza",
+     "p": 0.16
+    },
+    {
+     "main": "Great Sphinx",
+     "p": 0.13
+    },
+    {
+     "main": "Bust of Nefertiti",
+     "p": 0.12
+    },
+    {
+     "main": "Tutankhamun's mask",
+     "p": 0.1
+    },
+    {
+     "main": "Rosetta Stone",
+     "p": 0.086
+    },
+    {
+     "main": "Abu Simbel",
+     "p": 0.074
+    },
+    {
+     "main": "Karnak Temple",
+     "p": 0.038
+    },
+    {
+     "main": "Luxor Temple",
+     "p": 0.033
+    },
+    {
+     "main": "Valley of the Kings",
+     "p": 0.03
+    },
+    {
+     "main": "Book of the Dead",
+     "p": 0.027
+    },
+    {
+     "main": "Narmer Palette",
+     "p": 0.024
+    },
+    {
+     "main": "Step Pyramid of Djoser",
+     "p": 0.021
+    },
+    {
+     "main": "Seated Scribe",
+     "p": 0.0019
+    },
+    {
+     "main": "Menkaure and his queen",
+     "p": 0.0016
+    },
+    {
+     "main": "Hatshepsut's temple",
+     "p": 0.0014
+    },
+    {
+     "main": "Colossi of Memnon",
+     "p": 0.0012
+    },
+    {
+     "main": "Akhenaten statues",
+     "p": 0.0011
+    },
+    {
+     "main": "Fayum mummy portraits",
+     "p": 0.00094
+    },
+    {
+     "main": "Dendera zodiac",
+     "p": 0.00082
+    },
+    {
+     "main": "Temple of Philae",
+     "p": 0.00071
+    },
+    {
+     "main": "Bent Pyramid",
+     "p": 0.00062
+    },
+    {
+     "main": "Red Pyramid",
+     "p": 0.00054
+    },
+    {
+     "main": "Tomb of Nefertari",
+     "p": 0.00047
+    },
+    {
+     "main": "Obelisks",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Parthenon",
+    "Venus de Milo",
+    "Terracotta Army"
+   ]
+  },
+  {
+   "id": "art-history:artwork-or-monument-of-ancient-greece",
+   "prompt": "Name an artwork or monument of ancient Greece.",
+   "topic": "Ancient Art",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Parthenon",
+     "p": 0.16
+    },
+    {
+     "main": "Venus de Milo",
+     "p": 0.13
+    },
+    {
+     "main": "Winged Victory of Samothrace",
+     "p": 0.12
+    },
+    {
+     "main": "Discobolus",
+     "p": 0.1
+    },
+    {
+     "main": "Acropolis",
+     "p": 0.086
+    },
+    {
+     "main": "Laocoön and His Sons",
+     "p": 0.074
+    },
+    {
+     "main": "Temple of Zeus at Olympia",
+     "p": 0.038
+    },
+    {
+     "main": "Elgin Marbles",
+     "p": 0.033
+    },
+    {
+     "main": "Kritios Boy",
+     "p": 0.03
+    },
+    {
+     "main": "Riace bronzes",
+     "p": 0.027
+    },
+    {
+     "main": "Erechtheion",
+     "p": 0.024
+    },
+    {
+     "main": "Charioteer of Delphi",
+     "p": 0.021
+    },
+    {
+     "main": "Colossus of Rhodes",
+     "p": 0.0019
+    },
+    {
+     "main": "Statue of Zeus at Olympia",
+     "p": 0.0016
+    },
+    {
+     "main": "Kouros",
+     "p": 0.0014
+    },
+    {
+     "main": "Kore",
+     "p": 0.0012
+    },
+    {
+     "main": "Doryphoros",
+     "p": 0.0011
+    },
+    {
+     "main": "Aphrodite of Knidos",
+     "p": 0.00094
+    },
+    {
+     "main": "Dying Gaul",
+     "p": 0.00082
+    },
+    {
+     "main": "Artemision Bronze",
+     "p": 0.00071
+    },
+    {
+     "main": "Mausoleum at Halicarnassus",
+     "p": 0.00062
+    },
+    {
+     "main": "Theater of Epidaurus",
+     "p": 0.00054
+    },
+    {
+     "main": "Black-figure pottery",
+     "p": 0.00047
+    },
+    {
+     "main": "Red-figure pottery",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Colosseum",
+    "Pantheon in Rome",
+    "Great Pyramid"
+   ]
+  },
+  {
+   "id": "art-history:artwork-or-monument-of-ancient-rome",
+   "prompt": "Name an artwork or monument of ancient Rome.",
+   "topic": "Ancient Art",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Colosseum",
+     "p": 0.16
+    },
+    {
+     "main": "Pantheon",
+     "p": 0.13
+    },
+    {
+     "main": "Trajan's Column",
+     "p": 0.12
+    },
+    {
+     "main": "Augustus of Prima Porta",
+     "p": 0.1
+    },
+    {
+     "main": "Arch of Constantine",
+     "p": 0.086
+    },
+    {
+     "main": "Pompeii frescoes",
+     "p": 0.074
+    },
+    {
+     "main": "Ara Pacis",
+     "p": 0.038
+    },
+    {
+     "main": "Roman Forum",
+     "p": 0.033
+    },
+    {
+     "main": "Aqueducts",
+     "p": 0.03
+    },
+    {
+     "main": "Pont du Gard",
+     "p": 0.027
+    },
+    {
+     "main": "Hadrian's Wall",
+     "p": 0.024
+    },
+    {
+     "main": "Equestrian statue of Marcus Aurelius",
+     "p": 0.021
+    },
+    {
+     "main": "Baths of Caracalla",
+     "p": 0.0019
+    },
+    {
+     "main": "Villa of the Mysteries",
+     "p": 0.0016
+    },
+    {
+     "main": "Alexander Mosaic",
+     "p": 0.0014
+    },
+    {
+     "main": "Capitoline Wolf",
+     "p": 0.0012
+    },
+    {
+     "main": "Column of Marcus Aurelius",
+     "p": 0.0011
+    },
+    {
+     "main": "Arch of Titus",
+     "p": 0.00094
+    },
+    {
+     "main": "Hadrian's Villa",
+     "p": 0.00082
+    },
+    {
+     "main": "Circus Maximus",
+     "p": 0.00071
+    },
+    {
+     "main": "Maison Carrée",
+     "p": 0.00062
+    },
+    {
+     "main": "Domus Aurea",
+     "p": 0.00054
+    },
+    {
+     "main": "Portland Vase",
+     "p": 0.00047
+    },
+    {
+     "main": "Fayum portraits",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Parthenon",
+    "Sphinx",
+    "Taj Mahal"
+   ]
+  },
+  {
+   "id": "art-history:ancient-or-prehistoric-artwork-from-outside-europe",
+   "prompt": "Name an ancient or prehistoric artwork from outside Europe and Egypt.",
+   "topic": "Ancient Art",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Terracotta Army",
+     "p": 0.17
+    },
+    {
+     "main": "Olmec colossal heads",
+     "p": 0.15
+    },
+    {
+     "main": "Moai of Easter Island",
+     "p": 0.13
+    },
+    {
+     "main": "Nazca Lines",
+     "p": 0.11
+    },
+    {
+     "main": "Ishtar Gate",
+     "p": 0.094
+    },
+    {
+     "main": "Standard of Ur",
+     "p": 0.041
+    },
+    {
+     "main": "Lamassu",
+     "p": 0.037
+    },
+    {
+     "main": "Code of Hammurabi stele",
+     "p": 0.033
+    },
+    {
+     "main": "Sanchi Stupa",
+     "p": 0.029
+    },
+    {
+     "main": "Great Serpent Mound",
+     "p": 0.026
+    },
+    {
+     "main": "Benin Bronzes",
+     "p": 0.023
+    },
+    {
+     "main": "Nok terracottas",
+     "p": 0.0021
+    },
+    {
+     "main": "Jomon pottery",
+     "p": 0.0018
+    },
+    {
+     "main": "Bodhisattvas of Ajanta",
+     "p": 0.0016
+    },
+    {
+     "main": "Persepolis reliefs",
+     "p": 0.0014
+    },
+    {
+     "main": "Mohenjo-daro Priest-King",
+     "p": 0.0012
+    },
+    {
+     "main": "Dancing Girl of Mohenjo-daro",
+     "p": 0.001
+    },
+    {
+     "main": "Sanxingdui bronze masks",
+     "p": 0.00089
+    },
+    {
+     "main": "Teotihuacan Pyramid of the Sun",
+     "p": 0.00078
+    },
+    {
+     "main": "Chavín de Huántar",
+     "p": 0.00068
+    },
+    {
+     "main": "Moche portrait vessels",
+     "p": 0.00059
+    },
+    {
+     "main": "Bradshaw rock paintings",
+     "p": 0.00051
+    },
+    {
+     "main": "Lion Man figurine",
+     "p": 0.00044
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "David",
+    "Parthenon"
+   ]
+  },
+  {
+   "id": "art-history:prehistoric-cave-painting-site-or-early-artwork",
+   "prompt": "Name a prehistoric cave painting site or early artwork.",
+   "topic": "Ancient Art",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Lascaux",
+     "p": 0.18
+    },
+    {
+     "main": "Chauvet Cave",
+     "p": 0.15
+    },
+    {
+     "main": "Altamira",
+     "p": 0.13
+    },
+    {
+     "main": "Venus of Willendorf",
+     "p": 0.11
+    },
+    {
+     "main": "Stonehenge",
+     "p": 0.096
+    },
+    {
+     "main": "Cave of Hands",
+     "p": 0.042
+    },
+    {
+     "main": "Venus of Hohle Fels",
+     "p": 0.038
+    },
+    {
+     "main": "Lion-man of Hohlenstein-Stadel",
+     "p": 0.034
+    },
+    {
+     "main": "Blombos Cave",
+     "p": 0.03
+    },
+    {
+     "main": "Göbekli Tepe",
+     "p": 0.027
+    },
+    {
+     "main": "Sulawesi cave paintings",
+     "p": 0.0021
+    },
+    {
+     "main": "Bhimbetka rock shelters",
+     "p": 0.0018
+    },
+    {
+     "main": "Tassili n'Ajjer",
+     "p": 0.0016
+    },
+    {
+     "main": "Kakadu rock art",
+     "p": 0.0014
+    },
+    {
+     "main": "Cosquer Cave",
+     "p": 0.0012
+    },
+    {
+     "main": "Font-de-Gaume",
+     "p": 0.0011
+    },
+    {
+     "main": "Venus of Brassempouy",
+     "p": 0.00092
+    },
+    {
+     "main": "Swimming Reindeer",
+     "p": 0.0008
+    },
+    {
+     "main": "Laas Geel",
+     "p": 0.00069
+    },
+    {
+     "main": "Serra da Capivara",
+     "p": 0.0006
+    },
+    {
+     "main": "Newgrange",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Sistine Chapel",
+    "Mona Lisa",
+    "Parthenon"
+   ]
+  },
+  {
+   "id": "art-history:museum-in-paris",
+   "prompt": "Name a museum in Paris.",
+   "topic": "Museums",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Louvre",
+     "p": 0.18
+    },
+    {
+     "main": "Musée d'Orsay",
+     "p": 0.15
+    },
+    {
+     "main": "Centre Pompidou",
+     "p": 0.13
+    },
+    {
+     "main": "Musée Rodin",
+     "p": 0.11
+    },
+    {
+     "main": "Musée de l'Orangerie",
+     "p": 0.096
+    },
+    {
+     "main": "Musée Picasso",
+     "p": 0.042
+    },
+    {
+     "main": "Petit Palais",
+     "p": 0.038
+    },
+    {
+     "main": "Grand Palais",
+     "p": 0.034
+    },
+    {
+     "main": "Musée Marmottan Monet",
+     "p": 0.03
+    },
+    {
+     "main": "Fondation Louis Vuitton",
+     "p": 0.027
+    },
+    {
+     "main": "Musée du quai Branly",
+     "p": 0.0021
+    },
+    {
+     "main": "Musée Carnavalet",
+     "p": 0.0018
+    },
+    {
+     "main": "Palais de Tokyo",
+     "p": 0.0016
+    },
+    {
+     "main": "Musée Jacquemart-André",
+     "p": 0.0014
+    },
+    {
+     "main": "Musée Cluny",
+     "p": 0.0012
+    },
+    {
+     "main": "Musée des Arts Décoratifs",
+     "p": 0.0011
+    },
+    {
+     "main": "Musée Gustave Moreau",
+     "p": 0.00092
+    },
+    {
+     "main": "Bourse de Commerce",
+     "p": 0.0008
+    },
+    {
+     "main": "Musée de l'Armée",
+     "p": 0.00069
+    },
+    {
+     "main": "Musée Delacroix",
+     "p": 0.0006
+    },
+    {
+     "main": "Cité de l'Architecture",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Prado",
+    "Uffizi",
+    "British Museum"
+   ]
+  },
+  {
+   "id": "art-history:museum-in-new-york-city",
+   "prompt": "Name a museum in New York City.",
+   "topic": "Museums",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Metropolitan Museum of Art",
+     "p": 0.16
+    },
+    {
+     "main": "Museum of Modern Art",
+     "aliases": [
+      "MoMA"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Guggenheim Museum",
+     "p": 0.12
+    },
+    {
+     "main": "Whitney Museum",
+     "p": 0.1
+    },
+    {
+     "main": "American Museum of Natural History",
+     "p": 0.086
+    },
+    {
+     "main": "Brooklyn Museum",
+     "p": 0.074
+    },
+    {
+     "main": "Frick Collection",
+     "p": 0.038
+    },
+    {
+     "main": "New Museum",
+     "p": 0.033
+    },
+    {
+     "main": "Cooper Hewitt",
+     "p": 0.03
+    },
+    {
+     "main": "Neue Galerie",
+     "p": 0.027
+    },
+    {
+     "main": "The Cloisters",
+     "p": 0.024
+    },
+    {
+     "main": "Studio Museum in Harlem",
+     "p": 0.021
+    },
+    {
+     "main": "Morgan Library",
+     "p": 0.0019
+    },
+    {
+     "main": "Noguchi Museum",
+     "p": 0.0016
+    },
+    {
+     "main": "MoMA PS1",
+     "p": 0.0014
+    },
+    {
+     "main": "El Museo del Barrio",
+     "p": 0.0012
+    },
+    {
+     "main": "Rubin Museum",
+     "p": 0.0011
+    },
+    {
+     "main": "Jewish Museum",
+     "p": 0.00094
+    },
+    {
+     "main": "Dia Beacon",
+     "p": 0.00082
+    },
+    {
+     "main": "Museum of Arts and Design",
+     "p": 0.00071
+    },
+    {
+     "main": "Bronx Museum",
+     "p": 0.00062
+    },
+    {
+     "main": "Queens Museum",
+     "p": 0.00054
+    },
+    {
+     "main": "International Center of Photography",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Louvre",
+    "Art Institute of Chicago",
+    "Getty"
+   ]
+  },
+  {
+   "id": "art-history:museum-in-the-united-states-outside-new",
+   "prompt": "Name a museum in the United States outside New York.",
+   "topic": "Museums",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Art Institute of Chicago",
+     "p": 0.16
+    },
+    {
+     "main": "Smithsonian",
+     "p": 0.13
+    },
+    {
+     "main": "National Gallery of Art",
+     "p": 0.12
+    },
+    {
+     "main": "Getty Center",
+     "p": 0.1
+    },
+    {
+     "main": "Philadelphia Museum of Art",
+     "p": 0.086
+    },
+    {
+     "main": "Museum of Fine Arts Boston",
+     "p": 0.074
+    },
+    {
+     "main": "LACMA",
+     "p": 0.038
+    },
+    {
+     "main": "San Francisco Museum of Modern Art",
+     "p": 0.033
+    },
+    {
+     "main": "Isabella Stewart Gardner Museum",
+     "p": 0.03
+    },
+    {
+     "main": "Detroit Institute of Arts",
+     "p": 0.027
+    },
+    {
+     "main": "Broad Museum",
+     "p": 0.024
+    },
+    {
+     "main": "Cleveland Museum of Art",
+     "p": 0.021
+    },
+    {
+     "main": "Crystal Bridges",
+     "p": 0.0019
+    },
+    {
+     "main": "Barnes Foundation",
+     "p": 0.0016
+    },
+    {
+     "main": "Nelson-Atkins Museum",
+     "p": 0.0014
+    },
+    {
+     "main": "Hirshhorn Museum",
+     "p": 0.0012
+    },
+    {
+     "main": "Andy Warhol Museum",
+     "p": 0.0011
+    },
+    {
+     "main": "Dalí Museum",
+     "p": 0.00094
+    },
+    {
+     "main": "Kimbell Art Museum",
+     "p": 0.00082
+    },
+    {
+     "main": "Menil Collection",
+     "p": 0.00071
+    },
+    {
+     "main": "Norton Simon Museum",
+     "p": 0.00062
+    },
+    {
+     "main": "Walker Art Center",
+     "p": 0.00054
+    },
+    {
+     "main": "Georgia O'Keeffe Museum",
+     "p": 0.00047
+    },
+    {
+     "main": "Mass MoCA",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Louvre",
+    "Uffizi",
+    "Tate Modern"
+   ]
+  },
+  {
+   "id": "art-history:museum-in-europe-outside-paris",
+   "prompt": "Name a museum in Europe outside Paris.",
+   "topic": "Museums",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Prado",
+     "p": 0.16
+    },
+    {
+     "main": "Uffizi",
+     "p": 0.13
+    },
+    {
+     "main": "British Museum",
+     "p": 0.12
+    },
+    {
+     "main": "Rijksmuseum",
+     "p": 0.1
+    },
+    {
+     "main": "Van Gogh Museum",
+     "p": 0.086
+    },
+    {
+     "main": "Tate Modern",
+     "p": 0.074
+    },
+    {
+     "main": "National Gallery London",
+     "p": 0.038
+    },
+    {
+     "main": "Hermitage",
+     "p": 0.033
+    },
+    {
+     "main": "Vatican Museums",
+     "p": 0.03
+    },
+    {
+     "main": "Kunsthistorisches Museum",
+     "p": 0.027
+    },
+    {
+     "main": "Reina Sofía",
+     "p": 0.024
+    },
+    {
+     "main": "Guggenheim Bilbao",
+     "p": 0.021
+    },
+    {
+     "main": "Alte Pinakothek",
+     "p": 0.0019
+    },
+    {
+     "main": "Pergamon Museum",
+     "p": 0.0016
+    },
+    {
+     "main": "Gemäldegalerie",
+     "p": 0.0014
+    },
+    {
+     "main": "Borghese Gallery",
+     "p": 0.0012
+    },
+    {
+     "main": "Accademia Gallery",
+     "p": 0.0011
+    },
+    {
+     "main": "Mauritshuis",
+     "p": 0.00094
+    },
+    {
+     "main": "Victoria and Albert Museum",
+     "p": 0.00082
+    },
+    {
+     "main": "Munch Museum",
+     "p": 0.00071
+    },
+    {
+     "main": "Belvedere",
+     "p": 0.00062
+    },
+    {
+     "main": "Thyssen-Bornemisza",
+     "p": 0.00054
+    },
+    {
+     "main": "Louisiana Museum",
+     "p": 0.00047
+    },
+    {
+     "main": "Pinacoteca di Brera",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "MoMA",
+    "Smithsonian",
+    "Getty"
+   ]
+  },
+  {
+   "id": "art-history:famous-photograph",
+   "prompt": "Name a famous photograph.",
+   "topic": "Photography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Raising the Flag on Iwo Jima",
+     "p": 0.16
+    },
+    {
+     "main": "Migrant Mother",
+     "p": 0.13
+    },
+    {
+     "main": "Earthrise",
+     "p": 0.12
+    },
+    {
+     "main": "V-J Day in Times Square",
+     "p": 0.1
+    },
+    {
+     "main": "Afghan Girl",
+     "p": 0.086
+    },
+    {
+     "main": "Lunch atop a Skyscraper",
+     "p": 0.074
+    },
+    {
+     "main": "Tank Man",
+     "p": 0.038
+    },
+    {
+     "main": "The Falling Man",
+     "p": 0.033
+    },
+    {
+     "main": "Pale Blue Dot",
+     "p": 0.03
+    },
+    {
+     "main": "Napalm Girl",
+     "p": 0.027
+    },
+    {
+     "main": "The Blue Marble",
+     "p": 0.024
+    },
+    {
+     "main": "Pillars of Creation",
+     "p": 0.021
+    },
+    {
+     "main": "Moonrise, Hernandez",
+     "p": 0.0019
+    },
+    {
+     "main": "The Steerage",
+     "p": 0.0016
+    },
+    {
+     "main": "Behind the Gare Saint-Lazare",
+     "p": 0.0014
+    },
+    {
+     "main": "Einstein sticking out his tongue",
+     "p": 0.0012
+    },
+    {
+     "main": "Muhammad Ali over Sonny Liston",
+     "p": 0.0011
+    },
+    {
+     "main": "The Terror of War",
+     "p": 0.00094
+    },
+    {
+     "main": "Black Power salute 1968",
+     "p": 0.00082
+    },
+    {
+     "main": "Che Guevara Guerrillero Heroico",
+     "p": 0.00071
+    },
+    {
+     "main": "The Kiss by the Hôtel de Ville",
+     "p": 0.00062
+    },
+    {
+     "main": "Saigon Execution",
+     "p": 0.00054
+    },
+    {
+     "main": "Hindenburg disaster",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "The Scream",
+    "Starry Night"
+   ]
+  },
+  {
+   "id": "art-history:photography-term-or-technique",
+   "prompt": "Name a photography term or technique.",
+   "topic": "Photography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Exposure",
+     "p": 0.16
+    },
+    {
+     "main": "Aperture",
+     "p": 0.13
+    },
+    {
+     "main": "Shutter speed",
+     "p": 0.12
+    },
+    {
+     "main": "Focus",
+     "p": 0.1
+    },
+    {
+     "main": "Lens",
+     "p": 0.086
+    },
+    {
+     "main": "Flash",
+     "p": 0.074
+    },
+    {
+     "main": "Depth of field",
+     "p": 0.038
+    },
+    {
+     "main": "ISO",
+     "p": 0.033
+    },
+    {
+     "main": "Rule of thirds",
+     "p": 0.03
+    },
+    {
+     "main": "Darkroom",
+     "p": 0.027
+    },
+    {
+     "main": "Negative",
+     "p": 0.024
+    },
+    {
+     "main": "Long exposure",
+     "p": 0.021
+    },
+    {
+     "main": "Bokeh",
+     "p": 0.0019
+    },
+    {
+     "main": "F-stop",
+     "p": 0.0016
+    },
+    {
+     "main": "Daguerreotype",
+     "p": 0.0014
+    },
+    {
+     "main": "Cyanotype",
+     "p": 0.0012
+    },
+    {
+     "main": "Tintype",
+     "p": 0.0011
+    },
+    {
+     "main": "Dodging and burning",
+     "p": 0.00094
+    },
+    {
+     "main": "Golden hour",
+     "p": 0.00082
+    },
+    {
+     "main": "Double exposure",
+     "p": 0.00071
+    },
+    {
+     "main": "Macro photography",
+     "p": 0.00062
+    },
+    {
+     "main": "Tilt-shift",
+     "p": 0.00054
+    },
+    {
+     "main": "HDR",
+     "p": 0.00047
+    },
+    {
+     "main": "Camera obscura",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Fresco",
+    "Glaze",
+    "Impasto"
+   ]
+  },
+  {
+   "id": "art-history:type-of-paint",
+   "prompt": "Name a type of paint.",
+   "topic": "Techniques",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Oil paint",
+     "p": 0.16
+    },
+    {
+     "main": "Watercolor",
+     "p": 0.13
+    },
+    {
+     "main": "Acrylic",
+     "p": 0.12
+    },
+    {
+     "main": "Tempera",
+     "p": 0.1
+    },
+    {
+     "main": "Gouache",
+     "p": 0.086
+    },
+    {
+     "main": "Spray paint",
+     "p": 0.074
+    },
+    {
+     "main": "Egg tempera",
+     "p": 0.038
+    },
+    {
+     "main": "Encaustic",
+     "p": 0.033
+    },
+    {
+     "main": "Fresco",
+     "p": 0.03
+    },
+    {
+     "main": "Poster paint",
+     "p": 0.027
+    },
+    {
+     "main": "Enamel",
+     "p": 0.024
+    },
+    {
+     "main": "House paint",
+     "p": 0.021
+    },
+    {
+     "main": "Casein",
+     "p": 0.0019
+    },
+    {
+     "main": "Alkyd",
+     "p": 0.0016
+    },
+    {
+     "main": "Distemper",
+     "p": 0.0014
+    },
+    {
+     "main": "Fabric paint",
+     "p": 0.0012
+    },
+    {
+     "main": "Milk paint",
+     "p": 0.0011
+    },
+    {
+     "main": "Ink wash",
+     "p": 0.00094
+    },
+    {
+     "main": "Sumi ink",
+     "p": 0.00082
+    },
+    {
+     "main": "Latex paint",
+     "p": 0.00071
+    },
+    {
+     "main": "Oil stick",
+     "p": 0.00062
+    },
+    {
+     "main": "Water-mixable oils",
+     "p": 0.00054
+    },
+    {
+     "main": "Finger paint",
+     "p": 0.00047
+    },
+    {
+     "main": "Vinyl paint",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Charcoal",
+    "Graphite",
+    "Clay"
+   ]
+  },
+  {
+   "id": "art-history:famous-house-or-home-designed-by-an",
+   "prompt": "Name a famous house or home designed by an architect.",
+   "topic": "Architecture",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Fallingwater",
+     "p": 0.16
+    },
+    {
+     "main": "Monticello",
+     "p": 0.13
+    },
+    {
+     "main": "Villa Savoye",
+     "p": 0.12
+    },
+    {
+     "main": "Glass House",
+     "p": 0.1
+    },
+    {
+     "main": "Farnsworth House",
+     "p": 0.086
+    },
+    {
+     "main": "Robie House",
+     "p": 0.074
+    },
+    {
+     "main": "Casa Batlló",
+     "p": 0.038
+    },
+    {
+     "main": "Casa Milà",
+     "p": 0.033
+    },
+    {
+     "main": "Eames House",
+     "p": 0.03
+    },
+    {
+     "main": "Gamble House",
+     "p": 0.027
+    },
+    {
+     "main": "Taliesin",
+     "p": 0.024
+    },
+    {
+     "main": "Maison de Verre",
+     "p": 0.021
+    },
+    {
+     "main": "Rietveld Schröder House",
+     "p": 0.0019
+    },
+    {
+     "main": "Villa Rotonda",
+     "p": 0.0016
+    },
+    {
+     "main": "Hill House",
+     "p": 0.0014
+    },
+    {
+     "main": "Red House",
+     "p": 0.0012
+    },
+    {
+     "main": "Stahl House",
+     "p": 0.0011
+    },
+    {
+     "main": "Sheats-Goldstein Residence",
+     "p": 0.00094
+    },
+    {
+     "main": "Kaufmann Desert House",
+     "p": 0.00082
+    },
+    {
+     "main": "Vanna Venturi House",
+     "p": 0.00071
+    },
+    {
+     "main": "Gropius House",
+     "p": 0.00062
+    },
+    {
+     "main": "Villa Mairea",
+     "p": 0.00054
+    },
+    {
+     "main": "Biltmore Estate",
+     "p": 0.00047
+    },
+    {
+     "main": "Hollyhock House",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "White House",
+    "Buckingham Palace",
+    "Colosseum"
+   ]
+  },
+  {
+   "id": "art-history:way-artists-create-the-illusion-of-depth",
+   "prompt": "Name a way artists create the illusion of depth.",
+   "topic": "Art Basics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Linear perspective",
+     "p": 0.16
+    },
+    {
+     "main": "Overlapping",
+     "p": 0.14
+    },
+    {
+     "main": "Size variation",
+     "p": 0.12
+    },
+    {
+     "main": "Vanishing point",
+     "p": 0.1
+    },
+    {
+     "main": "Shading",
+     "p": 0.088
+    },
+    {
+     "main": "Horizon line",
+     "p": 0.076
+    },
+    {
+     "main": "Atmospheric perspective",
+     "p": 0.039
+    },
+    {
+     "main": "Foreshortening",
+     "p": 0.034
+    },
+    {
+     "main": "Placement on the page",
+     "p": 0.031
+    },
+    {
+     "main": "Value contrast",
+     "p": 0.027
+    },
+    {
+     "main": "Detail fades with distance",
+     "p": 0.024
+    },
+    {
+     "main": "One-point perspective",
+     "p": 0.0019
+    },
+    {
+     "main": "Two-point perspective",
+     "p": 0.0017
+    },
+    {
+     "main": "Three-point perspective",
+     "p": 0.0015
+    },
+    {
+     "main": "Chiaroscuro",
+     "p": 0.0013
+    },
+    {
+     "main": "Cast shadows",
+     "p": 0.0011
+    },
+    {
+     "main": "Warm colors advance",
+     "p": 0.00096
+    },
+    {
+     "main": "Cool colors recede",
+     "p": 0.00084
+    },
+    {
+     "main": "Orthogonals",
+     "p": 0.00073
+    },
+    {
+     "main": "Isometric projection",
+     "p": 0.00063
+    },
+    {
+     "main": "Sfumato",
+     "p": 0.00055
+    },
+    {
+     "main": "Trompe l'oeil",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Flat patterns only",
+    "Gold leaf",
+    "Outlines only"
+   ]
+  },
+  {
+   "id": "art-history:famous-painting-in-the-louvre",
+   "prompt": "Name a famous painting in the Louvre.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mona Lisa",
+     "p": 0.16
+    },
+    {
+     "main": "Liberty Leading the People",
+     "p": 0.13
+    },
+    {
+     "main": "The Raft of the Medusa",
+     "p": 0.12
+    },
+    {
+     "main": "The Coronation of Napoleon",
+     "p": 0.1
+    },
+    {
+     "main": "Winged Victory of Samothrace",
+     "p": 0.086
+    },
+    {
+     "main": "Venus de Milo",
+     "p": 0.074
+    },
+    {
+     "main": "The Wedding at Cana",
+     "p": 0.038
+    },
+    {
+     "main": "Oath of the Horatii",
+     "p": 0.033
+    },
+    {
+     "main": "La Grande Odalisque",
+     "p": 0.03
+    },
+    {
+     "main": "The Lacemaker",
+     "p": 0.027
+    },
+    {
+     "main": "Virgin of the Rocks",
+     "p": 0.024
+    },
+    {
+     "main": "Death of Sardanapalus",
+     "p": 0.021
+    },
+    {
+     "main": "The Card Sharp with the Ace of Diamonds",
+     "p": 0.0019
+    },
+    {
+     "main": "Gabrielle d'Estrées and One of Her Sisters",
+     "p": 0.0016
+    },
+    {
+     "main": "The Turkish Bath",
+     "p": 0.0014
+    },
+    {
+     "main": "Pierrot by Watteau",
+     "p": 0.0012
+    },
+    {
+     "main": "Pilgrimage to Cythera",
+     "p": 0.0011
+    },
+    {
+     "main": "The Madonna of Chancellor Rolin",
+     "p": 0.00094
+    },
+    {
+     "main": "Ship of Fools",
+     "p": 0.00082
+    },
+    {
+     "main": "The Seated Scribe",
+     "p": 0.00071
+    },
+    {
+     "main": "Code of Hammurabi",
+     "p": 0.00062
+    },
+    {
+     "main": "Psyche Revived by Cupid's Kiss",
+     "p": 0.00054
+    },
+    {
+     "main": "Dying Slave",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "The Starry Night",
+    "American Gothic",
+    "Guernica"
+   ]
+  },
+  {
+   "id": "art-history:famous-painting-in-an-american-museum",
+   "prompt": "Name a famous painting in an American museum.",
+   "topic": "Famous Works",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "The Starry Night",
+     "p": 0.16
+    },
+    {
+     "main": "American Gothic",
+     "p": 0.13
+    },
+    {
+     "main": "Nighthawks",
+     "p": 0.12
+    },
+    {
+     "main": "A Sunday Afternoon on the Island of La Grande Jatte",
+     "p": 0.1
+    },
+    {
+     "main": "Washington Crossing the Delaware",
+     "p": 0.086
+    },
+    {
+     "main": "Christina's World",
+     "p": 0.074
+    },
+    {
+     "main": "Campbell's Soup Cans",
+     "p": 0.038
+    },
+    {
+     "main": "The Persistence of Memory",
+     "p": 0.033
+    },
+    {
+     "main": "Whistler's Mother",
+     "p": 0.03
+    },
+    {
+     "main": "Les Demoiselles d'Avignon",
+     "p": 0.027
+    },
+    {
+     "main": "Madame X",
+     "p": 0.024
+    },
+    {
+     "main": "The Oxbow",
+     "p": 0.021
+    },
+    {
+     "main": "The Old Guitarist",
+     "p": 0.0019
+    },
+    {
+     "main": "Watson and the Shark",
+     "p": 0.0016
+    },
+    {
+     "main": "Number 1 Lavender Mist",
+     "p": 0.0014
+    },
+    {
+     "main": "The Gross Clinic",
+     "p": 0.0012
+    },
+    {
+     "main": "Water Lilies at MoMA",
+     "p": 0.0011
+    },
+    {
+     "main": "Aristotle with a Bust of Homer",
+     "p": 0.00094
+    },
+    {
+     "main": "The Dance Class",
+     "p": 0.00082
+    },
+    {
+     "main": "Broadway Boogie Woogie",
+     "p": 0.00071
+    },
+    {
+     "main": "Self-Portrait with Straw Hat",
+     "p": 0.00062
+    },
+    {
+     "main": "The Peaceable Kingdom",
+     "p": 0.00054
+    },
+    {
+     "main": "Gulf Stream",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "Girl with a Pearl Earring",
+    "The Night Watch"
+   ]
+  },
+  {
+   "id": "art-history:famous-religious-painting",
+   "prompt": "Name a famous religious painting.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Last Supper",
+     "p": 0.16
+    },
+    {
+     "main": "The Creation of Adam",
+     "p": 0.13
+    },
+    {
+     "main": "The Last Judgment",
+     "p": 0.12
+    },
+    {
+     "main": "The Annunciation",
+     "p": 0.1
+    },
+    {
+     "main": "Madonna and Child",
+     "p": 0.086
+    },
+    {
+     "main": "The Calling of Saint Matthew",
+     "p": 0.074
+    },
+    {
+     "main": "Ghent Altarpiece",
+     "p": 0.038
+    },
+    {
+     "main": "Isenheim Altarpiece",
+     "p": 0.033
+    },
+    {
+     "main": "The Sistine Madonna",
+     "p": 0.03
+    },
+    {
+     "main": "The Return of the Prodigal Son",
+     "p": 0.027
+    },
+    {
+     "main": "The Conversion of Saint Paul",
+     "p": 0.024
+    },
+    {
+     "main": "The Garden of Earthly Delights",
+     "p": 0.021
+    },
+    {
+     "main": "Maestà",
+     "p": 0.0019
+    },
+    {
+     "main": "Lamentation by Giotto",
+     "p": 0.0016
+    },
+    {
+     "main": "Holy Trinity by Masaccio",
+     "p": 0.0014
+    },
+    {
+     "main": "The Entombment of Christ",
+     "p": 0.0012
+    },
+    {
+     "main": "Assumption of the Virgin by Titian",
+     "p": 0.0011
+    },
+    {
+     "main": "The Burial of the Count of Orgaz",
+     "p": 0.00094
+    },
+    {
+     "main": "Christ of Saint John of the Cross",
+     "p": 0.00082
+    },
+    {
+     "main": "The Descent from the Cross",
+     "p": 0.00071
+    },
+    {
+     "main": "Light of the World",
+     "p": 0.00062
+    },
+    {
+     "main": "Supper at Emmaus",
+     "p": 0.00054
+    },
+    {
+     "main": "Ecce Homo",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "American Gothic",
+    "Campbell's Soup Cans",
+    "Nighthawks"
+   ]
+  },
+  {
+   "id": "art-history:famous-painting-of-a-historical-event",
+   "prompt": "Name a famous painting of a historical event.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Washington Crossing the Delaware",
+     "p": 0.16
+    },
+    {
+     "main": "Liberty Leading the People",
+     "p": 0.13
+    },
+    {
+     "main": "The Third of May 1808",
+     "p": 0.12
+    },
+    {
+     "main": "Guernica",
+     "p": 0.1
+    },
+    {
+     "main": "The Death of Marat",
+     "p": 0.086
+    },
+    {
+     "main": "The Coronation of Napoleon",
+     "p": 0.074
+    },
+    {
+     "main": "The Raft of the Medusa",
+     "p": 0.038
+    },
+    {
+     "main": "Declaration of Independence by Trumbull",
+     "p": 0.033
+    },
+    {
+     "main": "The Death of General Wolfe",
+     "p": 0.03
+    },
+    {
+     "main": "Napoleon Crossing the Alps",
+     "p": 0.027
+    },
+    {
+     "main": "The Surrender of Breda",
+     "p": 0.024
+    },
+    {
+     "main": "Massacre at Chios",
+     "p": 0.021
+    },
+    {
+     "main": "The Execution of Emperor Maximilian",
+     "p": 0.0019
+    },
+    {
+     "main": "The Battle of Alexander at Issus",
+     "p": 0.0016
+    },
+    {
+     "main": "Death of Socrates",
+     "p": 0.0014
+    },
+    {
+     "main": "The Battle of San Romano",
+     "p": 0.0012
+    },
+    {
+     "main": "Bayeux Tapestry",
+     "p": 0.0011
+    },
+    {
+     "main": "Washington at Princeton",
+     "p": 0.00094
+    },
+    {
+     "main": "The Problem We All Live With",
+     "p": 0.00082
+    },
+    {
+     "main": "The Spirit of '76",
+     "p": 0.00071
+    },
+    {
+     "main": "Raising of the Flag",
+     "p": 0.00062
+    },
+    {
+     "main": "The Night Watch",
+     "p": 0.00054
+    },
+    {
+     "main": "Signing of the Constitution",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Starry Night",
+    "Water Lilies",
+    "Mona Lisa"
+   ]
+  },
+  {
+   "id": "art-history:famous-painting-with-a-nighttime-scene",
+   "prompt": "Name a famous painting with a nighttime scene.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Starry Night",
+     "p": 0.18
+    },
+    {
+     "main": "Nighthawks",
+     "p": 0.15
+    },
+    {
+     "main": "The Night Watch",
+     "p": 0.13
+    },
+    {
+     "main": "Café Terrace at Night",
+     "p": 0.11
+    },
+    {
+     "main": "Starry Night Over the Rhône",
+     "p": 0.096
+    },
+    {
+     "main": "The Third of May 1808",
+     "p": 0.042
+    },
+    {
+     "main": "The Night Café",
+     "p": 0.038
+    },
+    {
+     "main": "Nocturne in Black and Gold",
+     "p": 0.034
+    },
+    {
+     "main": "Moonlight by Munch",
+     "p": 0.03
+    },
+    {
+     "main": "The Sleeping Gypsy",
+     "p": 0.027
+    },
+    {
+     "main": "Empire of Light",
+     "p": 0.0021
+    },
+    {
+     "main": "Night by Max Beckmann",
+     "p": 0.0018
+    },
+    {
+     "main": "Rain, Steam and Speed",
+     "p": 0.0016
+    },
+    {
+     "main": "Two Men Contemplating the Moon",
+     "p": 0.0014
+    },
+    {
+     "main": "Fireworks over the Seine",
+     "p": 0.0012
+    },
+    {
+     "main": "Nocturne Blue and Gold",
+     "p": 0.0011
+    },
+    {
+     "main": "Moonrise over the Sea",
+     "p": 0.00092
+    },
+    {
+     "main": "Saint Joseph the Carpenter",
+     "p": 0.0008
+    },
+    {
+     "main": "Gas by Hopper",
+     "p": 0.00069
+    },
+    {
+     "main": "Christmas Night by Gauguin",
+     "p": 0.0006
+    },
+    {
+     "main": "Night Hunt by Uccello",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Water Lilies",
+    "A Sunday on La Grande Jatte",
+    "Impression, Sunrise"
+   ]
+  },
+  {
+   "id": "art-history:work-of-art-featuring-an-animal",
+   "prompt": "Name a work of art featuring an animal.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Peaceable Kingdom",
+     "p": 0.16
+    },
+    {
+     "main": "Whistlejacket",
+     "p": 0.13
+    },
+    {
+     "main": "The Horse Fair",
+     "p": 0.12
+    },
+    {
+     "main": "Lascaux horses",
+     "p": 0.1
+    },
+    {
+     "main": "Young Hare by Dürer",
+     "p": 0.086
+    },
+    {
+     "main": "The Goldfinch",
+     "p": 0.074
+    },
+    {
+     "main": "Rhinoceros by Dürer",
+     "p": 0.038
+    },
+    {
+     "main": "Blue Horse",
+     "p": 0.033
+    },
+    {
+     "main": "The Lion Hunt",
+     "p": 0.03
+    },
+    {
+     "main": "Lady with an Ermine",
+     "p": 0.027
+    },
+    {
+     "main": "Balloon Dog",
+     "p": 0.024
+    },
+    {
+     "main": "Jeff Koons Puppy",
+     "p": 0.021
+    },
+    {
+     "main": "Fighting Forms",
+     "p": 0.0019
+    },
+    {
+     "main": "The Large Blue Horses",
+     "p": 0.0016
+    },
+    {
+     "main": "Tiger in a Tropical Storm",
+     "p": 0.0014
+    },
+    {
+     "main": "Dogs Playing Poker",
+     "p": 0.0012
+    },
+    {
+     "main": "The Monarch of the Glen",
+     "p": 0.0011
+    },
+    {
+     "main": "Cat and Bird by Klee",
+     "p": 0.00094
+    },
+    {
+     "main": "Charging Bull statue",
+     "p": 0.00082
+    },
+    {
+     "main": "Capitoline Wolf",
+     "p": 0.00071
+    },
+    {
+     "main": "Lamassu",
+     "p": 0.00062
+    },
+    {
+     "main": "Maman spider",
+     "p": 0.00054
+    },
+    {
+     "main": "The Physical Impossibility of Death",
+     "p": 0.00047
+    },
+    {
+     "main": "Horses of Saint Mark",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "American Gothic",
+    "The Persistence of Memory"
+   ]
+  },
+  {
+   "id": "art-history:famous-work-from-the-1900s-american-art",
+   "prompt": "Name a famous work from the 1900s American art scene.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "American Gothic",
+     "p": 0.16
+    },
+    {
+     "main": "Nighthawks",
+     "p": 0.13
+    },
+    {
+     "main": "Campbell's Soup Cans",
+     "p": 0.12
+    },
+    {
+     "main": "Christina's World",
+     "p": 0.1
+    },
+    {
+     "main": "Marilyn Diptych",
+     "p": 0.086
+    },
+    {
+     "main": "The Problem We All Live With",
+     "p": 0.074
+    },
+    {
+     "main": "Number 1, 1950",
+     "p": 0.038
+    },
+    {
+     "main": "Flag by Jasper Johns",
+     "p": 0.033
+    },
+    {
+     "main": "Whaam!",
+     "p": 0.03
+    },
+    {
+     "main": "Freedom from Want",
+     "p": 0.027
+    },
+    {
+     "main": "Black Iris",
+     "p": 0.024
+    },
+    {
+     "main": "Broadway Boogie Woogie",
+     "p": 0.021
+    },
+    {
+     "main": "Chop Suey by Hopper",
+     "p": 0.0019
+    },
+    {
+     "main": "Rothko Chapel paintings",
+     "p": 0.0016
+    },
+    {
+     "main": "Spiral Jetty",
+     "p": 0.0014
+    },
+    {
+     "main": "Electric Chair series",
+     "p": 0.0012
+    },
+    {
+     "main": "Drowning Girl",
+     "p": 0.0011
+    },
+    {
+     "main": "Brillo Boxes",
+     "p": 0.00094
+    },
+    {
+     "main": "Migration Series",
+     "p": 0.00082
+    },
+    {
+     "main": "Lavender Mist",
+     "p": 0.00071
+    },
+    {
+     "main": "Woman I",
+     "p": 0.00062
+    },
+    {
+     "main": "Bed by Rauschenberg",
+     "p": 0.00054
+    },
+    {
+     "main": "Retroactive I",
+     "p": 0.00047
+    },
+    {
+     "main": "Shot Marilyns",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "The Night Watch",
+    "Water Lilies"
+   ]
+  },
+  {
+   "id": "art-history:artist-known-mainly-for-sculpture-or-installations",
+   "prompt": "Name an artist known mainly for sculpture or installations in modern times.",
+   "topic": "Artists",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Alexander Calder",
+     "p": 0.16
+    },
+    {
+     "main": "Henry Moore",
+     "p": 0.13
+    },
+    {
+     "main": "Louise Bourgeois",
+     "p": 0.12
+    },
+    {
+     "main": "Jeff Koons",
+     "p": 0.1
+    },
+    {
+     "main": "Yayoi Kusama",
+     "p": 0.086
+    },
+    {
+     "main": "Anish Kapoor",
+     "p": 0.074
+    },
+    {
+     "main": "Constantin Brâncuși",
+     "p": 0.038
+    },
+    {
+     "main": "Alberto Giacometti",
+     "p": 0.033
+    },
+    {
+     "main": "Barbara Hepworth",
+     "p": 0.03
+    },
+    {
+     "main": "Claes Oldenburg",
+     "p": 0.027
+    },
+    {
+     "main": "Christo and Jeanne-Claude",
+     "p": 0.024
+    },
+    {
+     "main": "Isamu Noguchi",
+     "p": 0.021
+    },
+    {
+     "main": "Richard Serra",
+     "p": 0.0019
+    },
+    {
+     "main": "Louise Nevelson",
+     "p": 0.0016
+    },
+    {
+     "main": "Ruth Asawa",
+     "p": 0.0014
+    },
+    {
+     "main": "Marcel Duchamp",
+     "p": 0.0012
+    },
+    {
+     "main": "Ai Weiwei",
+     "p": 0.0011
+    },
+    {
+     "main": "Antony Gormley",
+     "p": 0.00094
+    },
+    {
+     "main": "Ron Mueck",
+     "p": 0.00082
+    },
+    {
+     "main": "Kara Walker",
+     "p": 0.00071
+    },
+    {
+     "main": "Olafur Eliasson",
+     "p": 0.00062
+    },
+    {
+     "main": "Donald Judd",
+     "p": 0.00054
+    },
+    {
+     "main": "Eva Hesse",
+     "p": 0.00047
+    },
+    {
+     "main": "Martin Puryear",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Claude Monet",
+    "Leonardo da Vinci",
+    "Rembrandt"
+   ]
+  },
+  {
+   "id": "art-history:artist-known-for-abstract-art",
+   "prompt": "Name an artist known for abstract art.",
+   "topic": "Artists",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Jackson Pollock",
+     "p": 0.16
+    },
+    {
+     "main": "Wassily Kandinsky",
+     "p": 0.13
+    },
+    {
+     "main": "Piet Mondrian",
+     "p": 0.12
+    },
+    {
+     "main": "Mark Rothko",
+     "p": 0.1
+    },
+    {
+     "main": "Kazimir Malevich",
+     "p": 0.086
+    },
+    {
+     "main": "Joan Miró",
+     "p": 0.074
+    },
+    {
+     "main": "Willem de Kooning",
+     "p": 0.038
+    },
+    {
+     "main": "Helen Frankenthaler",
+     "p": 0.033
+    },
+    {
+     "main": "Hilma af Klint",
+     "p": 0.03
+    },
+    {
+     "main": "Paul Klee",
+     "p": 0.027
+    },
+    {
+     "main": "Franz Kline",
+     "p": 0.024
+    },
+    {
+     "main": "Robert Motherwell",
+     "p": 0.021
+    },
+    {
+     "main": "Lee Krasner",
+     "p": 0.0019
+    },
+    {
+     "main": "Joan Mitchell",
+     "p": 0.0016
+    },
+    {
+     "main": "Barnett Newman",
+     "p": 0.0014
+    },
+    {
+     "main": "Clyfford Still",
+     "p": 0.0012
+    },
+    {
+     "main": "Agnes Martin",
+     "p": 0.0011
+    },
+    {
+     "main": "Sonia Delaunay",
+     "p": 0.00094
+    },
+    {
+     "main": "Theo van Doesburg",
+     "p": 0.00082
+    },
+    {
+     "main": "Ellsworth Kelly",
+     "p": 0.00071
+    },
+    {
+     "main": "Gerhard Richter",
+     "p": 0.00062
+    },
+    {
+     "main": "Cy Twombly",
+     "p": 0.00054
+    },
+    {
+     "main": "Frank Stella",
+     "p": 0.00047
+    },
+    {
+     "main": "Morris Louis",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Norman Rockwell",
+    "Johannes Vermeer",
+    "John Singer Sargent"
+   ]
+  },
+  {
+   "id": "art-history:artist-from-asia-or-of-asian-descent",
+   "prompt": "Name an artist from Asia or of Asian descent.",
+   "topic": "Artists",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Hokusai",
+     "p": 0.16
+    },
+    {
+     "main": "Yayoi Kusama",
+     "p": 0.13
+    },
+    {
+     "main": "Ai Weiwei",
+     "p": 0.12
+    },
+    {
+     "main": "Takashi Murakami",
+     "p": 0.1
+    },
+    {
+     "main": "Hiroshige",
+     "p": 0.086
+    },
+    {
+     "main": "Nam June Paik",
+     "p": 0.074
+    },
+    {
+     "main": "Isamu Noguchi",
+     "p": 0.038
+    },
+    {
+     "main": "Raja Ravi Varma",
+     "p": 0.033
+    },
+    {
+     "main": "Amrita Sher-Gil",
+     "p": 0.03
+    },
+    {
+     "main": "Zao Wou-Ki",
+     "p": 0.027
+    },
+    {
+     "main": "Qi Baishi",
+     "p": 0.024
+    },
+    {
+     "main": "Yoko Ono",
+     "p": 0.021
+    },
+    {
+     "main": "Lee Ufan",
+     "p": 0.0019
+    },
+    {
+     "main": "Do Ho Suh",
+     "p": 0.0016
+    },
+    {
+     "main": "Cai Guo-Qiang",
+     "p": 0.0014
+    },
+    {
+     "main": "Zhang Daqian",
+     "p": 0.0012
+    },
+    {
+     "main": "M.F. Husain",
+     "p": 0.0011
+    },
+    {
+     "main": "S.H. Raza",
+     "p": 0.00094
+    },
+    {
+     "main": "Tyeb Mehta",
+     "p": 0.00082
+    },
+    {
+     "main": "Yoshitomo Nara",
+     "p": 0.00071
+    },
+    {
+     "main": "Chiharu Shiota",
+     "p": 0.00062
+    },
+    {
+     "main": "Subodh Gupta",
+     "p": 0.00054
+    },
+    {
+     "main": "Utagawa Kuniyoshi",
+     "p": 0.00047
+    },
+    {
+     "main": "Xu Bing",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Pablo Picasso",
+    "Claude Monet",
+    "Andy Warhol"
+   ]
+  },
+  {
+   "id": "art-history:canadian-or-australian-artist",
+   "prompt": "Name a Canadian or Australian artist.",
+   "topic": "Artists",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Emily Carr",
+     "p": 0.16
+    },
+    {
+     "main": "Tom Thomson",
+     "p": 0.13
+    },
+    {
+     "main": "Group of Seven",
+     "p": 0.12
+    },
+    {
+     "main": "Lawren Harris",
+     "p": 0.1
+    },
+    {
+     "main": "Sidney Nolan",
+     "p": 0.086
+    },
+    {
+     "main": "Albert Namatjira",
+     "p": 0.074
+    },
+    {
+     "main": "Alex Colville",
+     "p": 0.038
+    },
+    {
+     "main": "Jean-Paul Riopelle",
+     "p": 0.033
+    },
+    {
+     "main": "Arthur Streeton",
+     "p": 0.03
+    },
+    {
+     "main": "Tom Roberts",
+     "p": 0.027
+    },
+    {
+     "main": "Brett Whiteley",
+     "p": 0.024
+    },
+    {
+     "main": "Emily Kame Kngwarreye",
+     "p": 0.021
+    },
+    {
+     "main": "A.Y. Jackson",
+     "p": 0.0019
+    },
+    {
+     "main": "Kenojuak Ashevak",
+     "p": 0.0016
+    },
+    {
+     "main": "Norval Morrisseau",
+     "p": 0.0014
+    },
+    {
+     "main": "Agnes Martin",
+     "p": 0.0012
+    },
+    {
+     "main": "Jeff Wall",
+     "p": 0.0011
+    },
+    {
+     "main": "Margaret Preston",
+     "p": 0.00094
+    },
+    {
+     "main": "Frederick McCubbin",
+     "p": 0.00082
+    },
+    {
+     "main": "Clarice Beckett",
+     "p": 0.00071
+    },
+    {
+     "main": "Ken Done",
+     "p": 0.00062
+    },
+    {
+     "main": "Russell Drysdale",
+     "p": 0.00054
+    },
+    {
+     "main": "David Milne",
+     "p": 0.00047
+    },
+    {
+     "main": "Kent Monkman",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Frida Kahlo",
+    "Claude Monet",
+    "Hokusai"
+   ]
+  },
+  {
+   "id": "art-history:woman-artist-from-before-1900",
+   "prompt": "Name a woman artist from before 1900.",
+   "topic": "Artists",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Artemisia Gentileschi",
+     "p": 0.16
+    },
+    {
+     "main": "Mary Cassatt",
+     "p": 0.13
+    },
+    {
+     "main": "Berthe Morisot",
+     "p": 0.12
+    },
+    {
+     "main": "Rosa Bonheur",
+     "p": 0.1
+    },
+    {
+     "main": "Élisabeth Vigée Le Brun",
+     "p": 0.086
+    },
+    {
+     "main": "Sofonisba Anguissola",
+     "p": 0.074
+    },
+    {
+     "main": "Judith Leyster",
+     "p": 0.038
+    },
+    {
+     "main": "Rachel Ruysch",
+     "p": 0.033
+    },
+    {
+     "main": "Angelica Kauffman",
+     "p": 0.03
+    },
+    {
+     "main": "Clara Peeters",
+     "p": 0.027
+    },
+    {
+     "main": "Lavinia Fontana",
+     "p": 0.024
+    },
+    {
+     "main": "Hildegard of Bingen",
+     "p": 0.021
+    },
+    {
+     "main": "Properzia de' Rossi",
+     "p": 0.0019
+    },
+    {
+     "main": "Rosalba Carriera",
+     "p": 0.0016
+    },
+    {
+     "main": "Adélaïde Labille-Guiard",
+     "p": 0.0014
+    },
+    {
+     "main": "Marie Bracquemond",
+     "p": 0.0012
+    },
+    {
+     "main": "Eva Gonzalès",
+     "p": 0.0011
+    },
+    {
+     "main": "Maria Sibylla Merian",
+     "p": 0.00094
+    },
+    {
+     "main": "Edmonia Lewis",
+     "p": 0.00082
+    },
+    {
+     "main": "Camille Claudel",
+     "p": 0.00071
+    },
+    {
+     "main": "Lilly Martin Spencer",
+     "p": 0.00062
+    },
+    {
+     "main": "Elizabeth Thompson",
+     "p": 0.00054
+    },
+    {
+     "main": "Plautilla Nelli",
+     "p": 0.00047
+    },
+    {
+     "main": "Harriet Hosmer",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Frida Kahlo",
+    "Georgia O'Keeffe",
+    "Yayoi Kusama"
+   ]
+  },
+  {
+   "id": "art-history:term-from-the-art-world-or-art",
+   "prompt": "Name a term from the art world or art market.",
+   "topic": "Art World",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Auction",
+     "p": 0.16
+    },
+    {
+     "main": "Gallery",
+     "p": 0.13
+    },
+    {
+     "main": "Curator",
+     "p": 0.12
+    },
+    {
+     "main": "Collector",
+     "p": 0.1
+    },
+    {
+     "main": "Exhibition",
+     "p": 0.086
+    },
+    {
+     "main": "Commission",
+     "p": 0.074
+    },
+    {
+     "main": "Provenance",
+     "p": 0.038
+    },
+    {
+     "main": "Patron",
+     "p": 0.033
+    },
+    {
+     "main": "Art fair",
+     "p": 0.03
+    },
+    {
+     "main": "Biennale",
+     "p": 0.027
+    },
+    {
+     "main": "Retrospective",
+     "p": 0.024
+    },
+    {
+     "main": "Masterpiece",
+     "p": 0.021
+    },
+    {
+     "main": "Christie's",
+     "p": 0.0019
+    },
+    {
+     "main": "Sotheby's",
+     "p": 0.0016
+    },
+    {
+     "main": "Art Basel",
+     "p": 0.0014
+    },
+    {
+     "main": "Venice Biennale",
+     "p": 0.0012
+    },
+    {
+     "main": "Documenta",
+     "p": 0.0011
+    },
+    {
+     "main": "Catalogue raisonné",
+     "p": 0.00094
+    },
+    {
+     "main": "Attribution",
+     "p": 0.00082
+    },
+    {
+     "main": "Deaccession",
+     "p": 0.00071
+    },
+    {
+     "main": "Edition",
+     "p": 0.00062
+    },
+    {
+     "main": "Primary market",
+     "p": 0.00054
+    },
+    {
+     "main": "Secondary market",
+     "p": 0.00047
+    },
+    {
+     "main": "Salon",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mitochondria",
+    "Derivative",
+    "Sonnet"
+   ]
+  },
+  {
+   "id": "art-history:famous-art-critic-historian-or-patron",
+   "prompt": "Name a famous art critic, historian, or patron.",
+   "topic": "Art World",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Medici family",
+     "p": 0.16
+    },
+    {
+     "main": "Giorgio Vasari",
+     "p": 0.13
+    },
+    {
+     "main": "Peggy Guggenheim",
+     "p": 0.12
+    },
+    {
+     "main": "Gertrude Stein",
+     "p": 0.1
+    },
+    {
+     "main": "Clement Greenberg",
+     "p": 0.086
+    },
+    {
+     "main": "John Ruskin",
+     "p": 0.074
+    },
+    {
+     "main": "Isabella Stewart Gardner",
+     "p": 0.038
+    },
+    {
+     "main": "Pope Julius II",
+     "p": 0.033
+    },
+    {
+     "main": "Charles Saatchi",
+     "p": 0.03
+    },
+    {
+     "main": "Albert Barnes",
+     "p": 0.027
+    },
+    {
+     "main": "Harold Rosenberg",
+     "p": 0.024
+    },
+    {
+     "main": "Ernst Gombrich",
+     "p": 0.021
+    },
+    {
+     "main": "Lorenzo de' Medici",
+     "p": 0.0019
+    },
+    {
+     "main": "Isabella d'Este",
+     "p": 0.0016
+    },
+    {
+     "main": "Johann Joachim Winckelmann",
+     "p": 0.0014
+    },
+    {
+     "main": "Denis Diderot",
+     "p": 0.0012
+    },
+    {
+     "main": "Charles Baudelaire",
+     "p": 0.0011
+    },
+    {
+     "main": "Roger Fry",
+     "p": 0.00094
+    },
+    {
+     "main": "Kenneth Clark",
+     "p": 0.00082
+    },
+    {
+     "main": "John Berger",
+     "p": 0.00071
+    },
+    {
+     "main": "Rosalind Krauss",
+     "p": 0.00062
+    },
+    {
+     "main": "Linda Nochlin",
+     "p": 0.00054
+    },
+    {
+     "main": "Abby Aldrich Rockefeller",
+     "p": 0.00047
+    },
+    {
+     "main": "Sergei Shchukin",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Leonardo da Vinci",
+    "Claude Monet",
+    "Jackson Pollock"
+   ]
+  },
+  {
+   "id": "art-history:art-prize-school-or-academy",
+   "prompt": "Name an art prize, school, or academy.",
+   "topic": "Art World",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Royal Academy of Arts",
+     "p": 0.16
+    },
+    {
+     "main": "Turner Prize",
+     "p": 0.13
+    },
+    {
+     "main": "Académie des Beaux-Arts",
+     "p": 0.12
+    },
+    {
+     "main": "Bauhaus",
+     "p": 0.1
+    },
+    {
+     "main": "Paris Salon",
+     "p": 0.086
+    },
+    {
+     "main": "Art Institute of Chicago school",
+     "p": 0.074
+    },
+    {
+     "main": "École des Beaux-Arts",
+     "p": 0.038
+    },
+    {
+     "main": "Rhode Island School of Design",
+     "p": 0.033
+    },
+    {
+     "main": "Yale School of Art",
+     "p": 0.03
+    },
+    {
+     "main": "Black Mountain College",
+     "p": 0.027
+    },
+    {
+     "main": "Pratt Institute",
+     "p": 0.024
+    },
+    {
+     "main": "Cooper Union",
+     "p": 0.021
+    },
+    {
+     "main": "Prix de Rome",
+     "p": 0.0019
+    },
+    {
+     "main": "Pritzker Prize",
+     "p": 0.0016
+    },
+    {
+     "main": "Hugo Boss Prize",
+     "p": 0.0014
+    },
+    {
+     "main": "Golden Lion of Venice Biennale",
+     "p": 0.0012
+    },
+    {
+     "main": "Slade School",
+     "p": 0.0011
+    },
+    {
+     "main": "Central Saint Martins",
+     "p": 0.00094
+    },
+    {
+     "main": "Art Students League",
+     "p": 0.00082
+    },
+    {
+     "main": "Pennsylvania Academy of the Fine Arts",
+     "p": 0.00071
+    },
+    {
+     "main": "CalArts",
+     "p": 0.00062
+    },
+    {
+     "main": "Accademia di San Luca",
+     "p": 0.00054
+    },
+    {
+     "main": "MacArthur Fellowship",
+     "p": 0.00047
+    },
+    {
+     "main": "Praemium Imperiale",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Nobel Prize in Physics",
+    "Oscar for Best Picture",
+    "Super Bowl"
+   ]
+  },
+  {
+   "id": "art-history:famous-design-movement-or-design-school",
+   "prompt": "Name a famous design movement or design school.",
+   "topic": "Design",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bauhaus",
+     "p": 0.16
+    },
+    {
+     "main": "Arts and Crafts movement",
+     "p": 0.13
+    },
+    {
+     "main": "Art Deco",
+     "p": 0.12
+    },
+    {
+     "main": "Art Nouveau",
+     "p": 0.1
+    },
+    {
+     "main": "Mid-century modern",
+     "p": 0.086
+    },
+    {
+     "main": "De Stijl",
+     "p": 0.074
+    },
+    {
+     "main": "Memphis Group",
+     "p": 0.038
+    },
+    {
+     "main": "Swiss Style",
+     "p": 0.033
+    },
+    {
+     "main": "Streamline Moderne",
+     "p": 0.03
+    },
+    {
+     "main": "Scandinavian design",
+     "p": 0.027
+    },
+    {
+     "main": "Wiener Werkstätte",
+     "p": 0.024
+    },
+    {
+     "main": "Postmodernism",
+     "p": 0.021
+    },
+    {
+     "main": "Ulm School",
+     "p": 0.0019
+    },
+    {
+     "main": "Constructivism",
+     "p": 0.0016
+    },
+    {
+     "main": "Shaker design",
+     "p": 0.0014
+    },
+    {
+     "main": "Deutscher Werkbund",
+     "p": 0.0012
+    },
+    {
+     "main": "Aesthetic Movement",
+     "p": 0.0011
+    },
+    {
+     "main": "Vkhutemas",
+     "p": 0.00094
+    },
+    {
+     "main": "Brutalism",
+     "p": 0.00082
+    },
+    {
+     "main": "Organic design",
+     "p": 0.00071
+    },
+    {
+     "main": "Minimalism",
+     "p": 0.00062
+    },
+    {
+     "main": "Pop design",
+     "p": 0.00054
+    },
+    {
+     "main": "Craftsman style",
+     "p": 0.00047
+    },
+    {
+     "main": "Biedermeier",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Impressionism only",
+    "Baroque music",
+    "Photosynthesis"
+   ]
+  },
+  {
+   "id": "art-history:famous-designer-of-furniture-or-objects",
+   "prompt": "Name a famous designer of furniture or objects.",
+   "topic": "Design",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Charles and Ray Eames",
+     "p": 0.16
+    },
+    {
+     "main": "Marcel Breuer",
+     "p": 0.13
+    },
+    {
+     "main": "Ludwig Mies van der Rohe",
+     "p": 0.12
+    },
+    {
+     "main": "Arne Jacobsen",
+     "p": 0.1
+    },
+    {
+     "main": "Philippe Starck",
+     "p": 0.086
+    },
+    {
+     "main": "Dieter Rams",
+     "p": 0.074
+    },
+    {
+     "main": "Eero Saarinen",
+     "p": 0.038
+    },
+    {
+     "main": "Le Corbusier",
+     "p": 0.033
+    },
+    {
+     "main": "Alvar Aalto",
+     "p": 0.03
+    },
+    {
+     "main": "Gerrit Rietveld",
+     "p": 0.027
+    },
+    {
+     "main": "George Nelson",
+     "p": 0.024
+    },
+    {
+     "main": "Isamu Noguchi",
+     "p": 0.021
+    },
+    {
+     "main": "Hans Wegner",
+     "p": 0.0019
+    },
+    {
+     "main": "Verner Panton",
+     "p": 0.0016
+    },
+    {
+     "main": "Ettore Sottsass",
+     "p": 0.0014
+    },
+    {
+     "main": "Eileen Gray",
+     "p": 0.0012
+    },
+    {
+     "main": "Charlotte Perriand",
+     "p": 0.0011
+    },
+    {
+     "main": "Finn Juhl",
+     "p": 0.00094
+    },
+    {
+     "main": "Harry Bertoia",
+     "p": 0.00082
+    },
+    {
+     "main": "Jony Ive",
+     "p": 0.00071
+    },
+    {
+     "main": "Michael Thonet",
+     "p": 0.00062
+    },
+    {
+     "main": "Florence Knoll",
+     "p": 0.00054
+    },
+    {
+     "main": "Achille Castiglioni",
+     "p": 0.00047
+    },
+    {
+     "main": "Marc Newson",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Claude Monet",
+    "Michelangelo",
+    "Frida Kahlo"
+   ]
+  },
+  {
+   "id": "art-history:famous-logo-poster-or-graphic-design",
+   "prompt": "Name a famous logo, poster, or graphic design.",
+   "topic": "Design",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "I Love New York logo",
+     "p": 0.16
+    },
+    {
+     "main": "Obama Hope poster",
+     "p": 0.14
+    },
+    {
+     "main": "Uncle Sam I Want You poster",
+     "p": 0.12
+    },
+    {
+     "main": "We Can Do It poster",
+     "p": 0.1
+    },
+    {
+     "main": "Nike swoosh",
+     "p": 0.088
+    },
+    {
+     "main": "Apple logo",
+     "p": 0.076
+    },
+    {
+     "main": "London Underground map",
+     "p": 0.039
+    },
+    {
+     "main": "Keep Calm and Carry On",
+     "p": 0.034
+    },
+    {
+     "main": "Mucha's posters",
+     "p": 0.031
+    },
+    {
+     "main": "Toulouse-Lautrec's Moulin Rouge posters",
+     "p": 0.027
+    },
+    {
+     "main": "FedEx logo",
+     "p": 0.024
+    },
+    {
+     "main": "Paul Rand IBM logo",
+     "p": 0.0019
+    },
+    {
+     "main": "Saul Bass film posters",
+     "p": 0.0017
+    },
+    {
+     "main": "Milton Glaser Dylan poster",
+     "p": 0.0015
+    },
+    {
+     "main": "Massimo Vignelli subway map",
+     "p": 0.0013
+    },
+    {
+     "main": "Olympic rings",
+     "p": 0.0011
+    },
+    {
+     "main": "Rolling Stones tongue",
+     "p": 0.00096
+    },
+    {
+     "main": "Woodstock poster",
+     "p": 0.00084
+    },
+    {
+     "main": "Helvetica typeface",
+     "p": 0.00073
+    },
+    {
+     "main": "Shell logo",
+     "p": 0.00063
+    },
+    {
+     "main": "Coca-Cola script",
+     "p": 0.00055
+    },
+    {
+     "main": "Chéret posters",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "David",
+    "Parthenon"
+   ]
+  },
+  {
+   "id": "art-history:type-of-line-or-shape-used-in",
+   "prompt": "Name a type of line or shape used in art.",
+   "topic": "Art Basics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Straight line",
+     "p": 0.16
+    },
+    {
+     "main": "Curved line",
+     "p": 0.13
+    },
+    {
+     "main": "Zigzag",
+     "p": 0.12
+    },
+    {
+     "main": "Geometric shape",
+     "p": 0.1
+    },
+    {
+     "main": "Organic shape",
+     "p": 0.086
+    },
+    {
+     "main": "Contour line",
+     "p": 0.074
+    },
+    {
+     "main": "Diagonal line",
+     "p": 0.038
+    },
+    {
+     "main": "Horizontal line",
+     "p": 0.033
+    },
+    {
+     "main": "Vertical line",
+     "p": 0.03
+    },
+    {
+     "main": "Implied line",
+     "p": 0.027
+    },
+    {
+     "main": "Spiral",
+     "p": 0.024
+    },
+    {
+     "main": "Hatching",
+     "p": 0.021
+    },
+    {
+     "main": "Gesture line",
+     "p": 0.0019
+    },
+    {
+     "main": "Cross-hatching",
+     "p": 0.0016
+    },
+    {
+     "main": "Positive shape",
+     "p": 0.0014
+    },
+    {
+     "main": "Negative shape",
+     "p": 0.0012
+    },
+    {
+     "main": "Freeform shape",
+     "p": 0.0011
+    },
+    {
+     "main": "Outline",
+     "p": 0.00094
+    },
+    {
+     "main": "Calligraphic line",
+     "p": 0.00082
+    },
+    {
+     "main": "Broken line",
+     "p": 0.00071
+    },
+    {
+     "main": "Biomorphic shape",
+     "p": 0.00062
+    },
+    {
+     "main": "Leading lines",
+     "p": 0.00054
+    },
+    {
+     "main": "Silhouette",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Sonata",
+    "Stanza",
+    "Molecule"
+   ]
+  },
+  {
+   "id": "art-history:type-of-balance-or-composition-in-art",
+   "prompt": "Name a type of balance or composition in art.",
+   "topic": "Art Basics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Symmetrical balance",
+     "p": 0.18
+    },
+    {
+     "main": "Asymmetrical balance",
+     "p": 0.15
+    },
+    {
+     "main": "Radial balance",
+     "p": 0.13
+    },
+    {
+     "main": "Rule of thirds",
+     "p": 0.11
+    },
+    {
+     "main": "Focal point",
+     "p": 0.096
+    },
+    {
+     "main": "Golden ratio",
+     "p": 0.042
+    },
+    {
+     "main": "Triangular composition",
+     "p": 0.038
+    },
+    {
+     "main": "Emphasis",
+     "p": 0.034
+    },
+    {
+     "main": "Visual weight",
+     "p": 0.03
+    },
+    {
+     "main": "Leading lines",
+     "p": 0.027
+    },
+    {
+     "main": "Crystallographic balance",
+     "p": 0.0021
+    },
+    {
+     "main": "Approximate symmetry",
+     "p": 0.0018
+    },
+    {
+     "main": "Golden spiral",
+     "p": 0.0016
+    },
+    {
+     "main": "Dynamic symmetry",
+     "p": 0.0014
+    },
+    {
+     "main": "Framing",
+     "p": 0.0012
+    },
+    {
+     "main": "S-curve",
+     "p": 0.0011
+    },
+    {
+     "main": "Diagonal composition",
+     "p": 0.00092
+    },
+    {
+     "main": "Repoussoir",
+     "p": 0.0008
+    },
+    {
+     "main": "Figure-ground relationship",
+     "p": 0.00069
+    },
+    {
+     "main": "Center of interest",
+     "p": 0.0006
+    },
+    {
+     "main": "Contrapposto",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Melody",
+    "Rhyme",
+    "Photosynthesis"
+   ]
+  },
+  {
+   "id": "art-history:word-describing-value-or-light-in-art",
+   "prompt": "Name a word describing value or light in art.",
+   "topic": "Art Basics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Highlight",
+     "p": 0.16
+    },
+    {
+     "main": "Shadow",
+     "p": 0.13
+    },
+    {
+     "main": "Shading",
+     "p": 0.12
+    },
+    {
+     "main": "Contrast",
+     "p": 0.1
+    },
+    {
+     "main": "Tint",
+     "p": 0.086
+    },
+    {
+     "main": "Shade",
+     "p": 0.074
+    },
+    {
+     "main": "Value scale",
+     "p": 0.038
+    },
+    {
+     "main": "Cast shadow",
+     "p": 0.033
+    },
+    {
+     "main": "Reflected light",
+     "p": 0.03
+    },
+    {
+     "main": "Midtone",
+     "p": 0.027
+    },
+    {
+     "main": "Tone",
+     "p": 0.024
+    },
+    {
+     "main": "Chiaroscuro",
+     "p": 0.021
+    },
+    {
+     "main": "Core shadow",
+     "p": 0.0019
+    },
+    {
+     "main": "Terminator line",
+     "p": 0.0016
+    },
+    {
+     "main": "Tenebrism",
+     "p": 0.0014
+    },
+    {
+     "main": "Sfumato",
+     "p": 0.0012
+    },
+    {
+     "main": "Grisaille",
+     "p": 0.0011
+    },
+    {
+     "main": "Backlighting",
+     "p": 0.00094
+    },
+    {
+     "main": "Rim light",
+     "p": 0.00082
+    },
+    {
+     "main": "Ambient occlusion",
+     "p": 0.00071
+    },
+    {
+     "main": "Luminosity",
+     "p": 0.00062
+    },
+    {
+     "main": "Low key",
+     "p": 0.00054
+    },
+    {
+     "main": "High key",
+     "p": 0.00047
+    },
+    {
+     "main": "Gradient",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Rhythm in music",
+    "Tempo",
+    "Meter"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-neoclassicism",
+   "prompt": "Name a characteristic of Neoclassicism.",
+   "topic": "Movements",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Inspired by ancient Greece and Rome",
+     "p": 0.18
+    },
+    {
+     "main": "Order and clarity",
+     "p": 0.15
+    },
+    {
+     "main": "Jacques-Louis David",
+     "p": 0.13
+    },
+    {
+     "main": "Moral themes",
+     "p": 0.11
+    },
+    {
+     "main": "Smooth finish",
+     "p": 0.097
+    },
+    {
+     "main": "Oath of the Horatii",
+     "p": 0.042
+    },
+    {
+     "main": "Antonio Canova",
+     "p": 0.038
+    },
+    {
+     "main": "Ingres",
+     "p": 0.034
+    },
+    {
+     "main": "Reaction against Rococo",
+     "p": 0.03
+    },
+    {
+     "main": "Pompeii excavations influence",
+     "p": 0.027
+    },
+    {
+     "main": "Winckelmann",
+     "p": 0.0021
+    },
+    {
+     "main": "Death of Socrates",
+     "p": 0.0018
+    },
+    {
+     "main": "Psyche Revived by Cupid's Kiss",
+     "p": 0.0016
+    },
+    {
+     "main": "Napoleon's propaganda art",
+     "p": 0.0014
+    },
+    {
+     "main": "Bertel Thorvaldsen",
+     "p": 0.0012
+    },
+    {
+     "main": "Angelica Kauffman",
+     "p": 0.0011
+    },
+    {
+     "main": "Monticello architecture",
+     "p": 0.00092
+    },
+    {
+     "main": "Pantheon in Paris",
+     "p": 0.0008
+    },
+    {
+     "main": "Severe lines",
+     "p": 0.0007
+    },
+    {
+     "main": "Civic virtue",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Wild color",
+    "Drip painting",
+    "Dream imagery"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-rococo",
+   "prompt": "Name a characteristic of Rococo.",
+   "topic": "Movements",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Pastel colors",
+     "p": 0.18
+    },
+    {
+     "main": "Playful",
+     "p": 0.15
+    },
+    {
+     "main": "Ornate",
+     "p": 0.13
+    },
+    {
+     "main": "Aristocratic leisure",
+     "p": 0.11
+    },
+    {
+     "main": "Curves and shells",
+     "p": 0.096
+    },
+    {
+     "main": "Jean-Honoré Fragonard",
+     "p": 0.042
+    },
+    {
+     "main": "François Boucher",
+     "p": 0.038
+    },
+    {
+     "main": "Antoine Watteau",
+     "p": 0.034
+    },
+    {
+     "main": "The Swing",
+     "p": 0.03
+    },
+    {
+     "main": "Fête galante",
+     "p": 0.027
+    },
+    {
+     "main": "Rocaille",
+     "p": 0.0021
+    },
+    {
+     "main": "Asymmetrical ornament",
+     "p": 0.0018
+    },
+    {
+     "main": "Chinoiserie",
+     "p": 0.0016
+    },
+    {
+     "main": "Madame de Pompadour",
+     "p": 0.0014
+    },
+    {
+     "main": "Tiepolo ceilings",
+     "p": 0.0012
+    },
+    {
+     "main": "Würzburg Residence",
+     "p": 0.0011
+    },
+    {
+     "main": "Porcelain figures",
+     "p": 0.00092
+    },
+    {
+     "main": "Pilgrimage to Cythera",
+     "p": 0.0008
+    },
+    {
+     "main": "Love themes",
+     "p": 0.00069
+    },
+    {
+     "main": "Gilded salons",
+     "p": 0.0006
+    },
+    {
+     "main": "Thomas Gainsborough influence",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Stark minimalism",
+    "Revolutionary seriousness",
+    "Dark tenebrism"
+   ]
+  },
+  {
+   "id": "art-history:characteristic-of-dada",
+   "prompt": "Name a characteristic of Dada.",
+   "topic": "Movements",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Anti-art",
+     "p": 0.18
+    },
+    {
+     "main": "Absurdity",
+     "p": 0.15
+    },
+    {
+     "main": "Readymades",
+     "p": 0.13
+    },
+    {
+     "main": "Marcel Duchamp",
+     "p": 0.11
+    },
+    {
+     "main": "Fountain urinal",
+     "p": 0.096
+    },
+    {
+     "main": "Cabaret Voltaire",
+     "p": 0.042
+    },
+    {
+     "main": "Zurich",
+     "p": 0.038
+    },
+    {
+     "main": "Reaction to World War I",
+     "p": 0.034
+    },
+    {
+     "main": "Collage",
+     "p": 0.03
+    },
+    {
+     "main": "Photomontage",
+     "p": 0.027
+    },
+    {
+     "main": "Hannah Höch",
+     "p": 0.0021
+    },
+    {
+     "main": "Kurt Schwitters",
+     "p": 0.0018
+    },
+    {
+     "main": "Hugo Ball",
+     "p": 0.0016
+    },
+    {
+     "main": "Tristan Tzara",
+     "p": 0.0014
+    },
+    {
+     "main": "Jean Arp",
+     "p": 0.0012
+    },
+    {
+     "main": "Man Ray",
+     "p": 0.0011
+    },
+    {
+     "main": "Sound poetry",
+     "p": 0.00092
+    },
+    {
+     "main": "Merz",
+     "p": 0.0008
+    },
+    {
+     "main": "L.H.O.O.Q.",
+     "p": 0.00069
+    },
+    {
+     "main": "Chance operations",
+     "p": 0.0006
+    },
+    {
+     "main": "Francis Picabia",
+     "p": 0.00053
+    },
+    {
+     "main": "Berlin Dada",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Traditional realism",
+    "Religious devotion",
+    "Classical beauty"
+   ]
+  },
+  {
+   "id": "art-history:20th-century-art-movement-besides-cubism-and",
+   "prompt": "Name a 20th-century art movement besides Cubism and Surrealism.",
+   "topic": "Movements",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pop Art",
+     "p": 0.16
+    },
+    {
+     "main": "Abstract Expressionism",
+     "p": 0.13
+    },
+    {
+     "main": "Fauvism",
+     "p": 0.12
+    },
+    {
+     "main": "Futurism",
+     "p": 0.1
+    },
+    {
+     "main": "Dada",
+     "p": 0.086
+    },
+    {
+     "main": "Expressionism",
+     "p": 0.074
+    },
+    {
+     "main": "Minimalism",
+     "p": 0.038
+    },
+    {
+     "main": "Op Art",
+     "p": 0.033
+    },
+    {
+     "main": "Harlem Renaissance",
+     "p": 0.03
+    },
+    {
+     "main": "De Stijl",
+     "p": 0.027
+    },
+    {
+     "main": "Constructivism",
+     "p": 0.024
+    },
+    {
+     "main": "Suprematism",
+     "p": 0.021
+    },
+    {
+     "main": "Vorticism",
+     "p": 0.0019
+    },
+    {
+     "main": "Orphism",
+     "p": 0.0016
+    },
+    {
+     "main": "Neo-Expressionism",
+     "p": 0.0014
+    },
+    {
+     "main": "Conceptual art",
+     "p": 0.0012
+    },
+    {
+     "main": "Fluxus",
+     "p": 0.0011
+    },
+    {
+     "main": "Arte Povera",
+     "p": 0.00094
+    },
+    {
+     "main": "Land art",
+     "p": 0.00082
+    },
+    {
+     "main": "Photorealism",
+     "p": 0.00071
+    },
+    {
+     "main": "Color Field",
+     "p": 0.00062
+    },
+    {
+     "main": "Precisionism",
+     "p": 0.00054
+    },
+    {
+     "main": "Regionalism",
+     "p": 0.00047
+    },
+    {
+     "main": "Social Realism",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Renaissance",
+    "Baroque",
+    "Impressionism"
+   ]
+  },
+  {
+   "id": "art-history:famous-painting-by-an-american-artist",
+   "prompt": "Name a famous painting by an American artist.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "American Gothic",
+     "p": 0.16
+    },
+    {
+     "main": "Nighthawks",
+     "p": 0.13
+    },
+    {
+     "main": "Whistler's Mother",
+     "p": 0.12
+    },
+    {
+     "main": "Christina's World",
+     "p": 0.1
+    },
+    {
+     "main": "Washington Crossing the Delaware",
+     "p": 0.086
+    },
+    {
+     "main": "Campbell's Soup Cans",
+     "p": 0.074
+    },
+    {
+     "main": "The Gross Clinic",
+     "p": 0.038
+    },
+    {
+     "main": "Madame X",
+     "p": 0.033
+    },
+    {
+     "main": "Freedom from Fear",
+     "p": 0.03
+    },
+    {
+     "main": "Breezing Up",
+     "p": 0.027
+    },
+    {
+     "main": "Shot Sage Blue Marilyn",
+     "p": 0.024
+    },
+    {
+     "main": "Number 31",
+     "p": 0.021
+    },
+    {
+     "main": "Kindred Spirits",
+     "p": 0.0019
+    },
+    {
+     "main": "The Heart of the Andes",
+     "p": 0.0016
+    },
+    {
+     "main": "Max Schmitt in a Single Scull",
+     "p": 0.0014
+    },
+    {
+     "main": "Dempsey and Firpo",
+     "p": 0.0012
+    },
+    {
+     "main": "Daughters of Edward Darley Boit",
+     "p": 0.0011
+    },
+    {
+     "main": "Snap the Whip",
+     "p": 0.00094
+    },
+    {
+     "main": "The Banjo Lesson",
+     "p": 0.00082
+    },
+    {
+     "main": "Early Sunday Morning",
+     "p": 0.00071
+    },
+    {
+     "main": "Automat",
+     "p": 0.00062
+    },
+    {
+     "main": "Jack-in-the-Pulpit",
+     "p": 0.00054
+    },
+    {
+     "main": "Homage to the Square",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "The Scream",
+    "Water Lilies"
+   ]
+  },
+  {
+   "id": "art-history:famous-painting-by-a-woman",
+   "prompt": "Name a famous painting by a woman.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Two Fridas",
+     "p": 0.16
+    },
+    {
+     "main": "Judith Slaying Holofernes",
+     "p": 0.14
+    },
+    {
+     "main": "The Child's Bath",
+     "p": 0.12
+    },
+    {
+     "main": "Jimson Weed",
+     "p": 0.1
+    },
+    {
+     "main": "The Horse Fair",
+     "p": 0.088
+    },
+    {
+     "main": "Self-Portrait in a Straw Hat",
+     "p": 0.076
+    },
+    {
+     "main": "The Cradle",
+     "p": 0.039
+    },
+    {
+     "main": "The Boating Party",
+     "p": 0.034
+    },
+    {
+     "main": "Black Iris",
+     "p": 0.031
+    },
+    {
+     "main": "Self-Portrait as the Allegory of Painting",
+     "p": 0.027
+    },
+    {
+     "main": "Infinity Nets",
+     "p": 0.024
+    },
+    {
+     "main": "The Ten Largest",
+     "p": 0.0019
+    },
+    {
+     "main": "Woman with Pearl Necklace in a Loge",
+     "p": 0.0017
+    },
+    {
+     "main": "Flowers in a Glass Vase by Ruysch",
+     "p": 0.0015
+    },
+    {
+     "main": "Self-Portrait at the Easel by Anguissola",
+     "p": 0.0013
+    },
+    {
+     "main": "Excavation by Krasner",
+     "p": 0.0011
+    },
+    {
+     "main": "Mountains and Sea",
+     "p": 0.00096
+    },
+    {
+     "main": "Ladybug by Mitchell",
+     "p": 0.00084
+    },
+    {
+     "main": "Young Woman Drawing",
+     "p": 0.00073
+    },
+    {
+     "main": "The Roll Call",
+     "p": 0.00063
+    },
+    {
+     "main": "Dinner Party by Chicago",
+     "p": 0.00055
+    },
+    {
+     "main": "Les Deux Amies",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "Starry Night",
+    "The Thinker"
+   ]
+  },
+  {
+   "id": "art-history:famous-painting-by-pablo-picasso",
+   "prompt": "Name a famous painting by Pablo Picasso.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Guernica",
+     "p": 0.16
+    },
+    {
+     "main": "Les Demoiselles d'Avignon",
+     "p": 0.13
+    },
+    {
+     "main": "The Old Guitarist",
+     "p": 0.12
+    },
+    {
+     "main": "The Weeping Woman",
+     "p": 0.1
+    },
+    {
+     "main": "Girl Before a Mirror",
+     "p": 0.086
+    },
+    {
+     "main": "Three Musicians",
+     "p": 0.074
+    },
+    {
+     "main": "Boy with a Pipe",
+     "p": 0.038
+    },
+    {
+     "main": "La Vie",
+     "p": 0.033
+    },
+    {
+     "main": "The Dream",
+     "p": 0.03
+    },
+    {
+     "main": "Acrobat on a Ball",
+     "p": 0.027
+    },
+    {
+     "main": "Portrait of Gertrude Stein",
+     "p": 0.024
+    },
+    {
+     "main": "Family of Saltimbanques",
+     "p": 0.021
+    },
+    {
+     "main": "Massacre in Korea",
+     "p": 0.0019
+    },
+    {
+     "main": "Dora Maar au Chat",
+     "p": 0.0016
+    },
+    {
+     "main": "Les Femmes d'Alger",
+     "p": 0.0014
+    },
+    {
+     "main": "Nude, Green Leaves and Bust",
+     "p": 0.0012
+    },
+    {
+     "main": "Science and Charity",
+     "p": 0.0011
+    },
+    {
+     "main": "Woman with a Fan",
+     "p": 0.00094
+    },
+    {
+     "main": "Seated Bather",
+     "p": 0.00082
+    },
+    {
+     "main": "Bull's Head",
+     "p": 0.00071
+    },
+    {
+     "main": "Child with a Dove",
+     "p": 0.00062
+    },
+    {
+     "main": "Portrait of Dora Maar",
+     "p": 0.00054
+    },
+    {
+     "main": "The Tragedy",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Starry Night",
+    "The Persistence of Memory",
+    "The Scream"
+   ]
+  },
+  {
+   "id": "art-history:art-form-or-monument-of-india",
+   "prompt": "Name an art form or monument of India.",
+   "topic": "World Art",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Taj Mahal",
+     "p": 0.16
+    },
+    {
+     "main": "Mughal miniatures",
+     "p": 0.13
+    },
+    {
+     "main": "Rangoli",
+     "p": 0.12
+    },
+    {
+     "main": "Henna designs",
+     "p": 0.1
+    },
+    {
+     "main": "Ajanta Caves",
+     "p": 0.086
+    },
+    {
+     "main": "Madhubani painting",
+     "p": 0.074
+    },
+    {
+     "main": "Ellora Caves",
+     "p": 0.038
+    },
+    {
+     "main": "Khajuraho temples",
+     "p": 0.033
+    },
+    {
+     "main": "Bronze Nataraja",
+     "p": 0.03
+    },
+    {
+     "main": "Warli painting",
+     "p": 0.027
+    },
+    {
+     "main": "Kalamkari",
+     "p": 0.024
+    },
+    {
+     "main": "Sanchi Stupa",
+     "p": 0.021
+    },
+    {
+     "main": "Pattachitra",
+     "p": 0.0019
+    },
+    {
+     "main": "Tanjore painting",
+     "p": 0.0016
+    },
+    {
+     "main": "Gond art",
+     "p": 0.0014
+    },
+    {
+     "main": "Kangra painting",
+     "p": 0.0012
+    },
+    {
+     "main": "Konark Sun Temple",
+     "p": 0.0011
+    },
+    {
+     "main": "Qutub Minar",
+     "p": 0.00094
+    },
+    {
+     "main": "Meenakshi Temple",
+     "p": 0.00082
+    },
+    {
+     "main": "Kantha embroidery",
+     "p": 0.00071
+    },
+    {
+     "main": "Raja Ravi Varma paintings",
+     "p": 0.00062
+    },
+    {
+     "main": "Pichwai",
+     "p": 0.00054
+    },
+    {
+     "main": "Chola bronzes",
+     "p": 0.00047
+    },
+    {
+     "main": "Mehrangarh",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ukiyo-e",
+    "Terracotta Army",
+    "Parthenon"
+   ]
+  },
+  {
+   "id": "art-history:art-form-or-monument-of-mexico-or",
+   "prompt": "Name an art form or monument of Mexico or Mesoamerica.",
+   "topic": "World Art",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Diego Rivera murals",
+     "p": 0.16
+    },
+    {
+     "main": "Day of the Dead skulls",
+     "p": 0.13
+    },
+    {
+     "main": "Aztec Sun Stone",
+     "p": 0.12
+    },
+    {
+     "main": "Olmec heads",
+     "p": 0.1
+    },
+    {
+     "main": "Chichén Itzá",
+     "p": 0.086
+    },
+    {
+     "main": "Papel picado",
+     "p": 0.074
+    },
+    {
+     "main": "Teotihuacan",
+     "p": 0.038
+    },
+    {
+     "main": "Talavera pottery",
+     "p": 0.033
+    },
+    {
+     "main": "Alebrijes",
+     "p": 0.03
+    },
+    {
+     "main": "Frida Kahlo paintings",
+     "p": 0.027
+    },
+    {
+     "main": "Huichol yarn art",
+     "p": 0.024
+    },
+    {
+     "main": "Mexican muralism",
+     "p": 0.021
+    },
+    {
+     "main": "Tlatilco figurines",
+     "p": 0.0019
+    },
+    {
+     "main": "Codex Mendoza",
+     "p": 0.0016
+    },
+    {
+     "main": "Codex Borgia",
+     "p": 0.0014
+    },
+    {
+     "main": "Coatlicue statue",
+     "p": 0.0012
+    },
+    {
+     "main": "Maya stelae",
+     "p": 0.0011
+    },
+    {
+     "main": "Bonampak murals",
+     "p": 0.00094
+    },
+    {
+     "main": "Palenque",
+     "p": 0.00082
+    },
+    {
+     "main": "José Guadalupe Posada",
+     "p": 0.00071
+    },
+    {
+     "main": "Amate paper painting",
+     "p": 0.00062
+    },
+    {
+     "main": "Tree of life sculptures",
+     "p": 0.00054
+    },
+    {
+     "main": "Rufino Tamayo",
+     "p": 0.00047
+    },
+    {
+     "main": "Huipil weaving",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ukiyo-e",
+    "Mughal miniatures",
+    "Gothic cathedrals"
+   ]
+  },
+  {
+   "id": "art-history:fiber-or-textile-art",
+   "prompt": "Name a fiber or textile art.",
+   "topic": "Techniques",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Quilting",
+     "p": 0.16
+    },
+    {
+     "main": "Weaving",
+     "p": 0.13
+    },
+    {
+     "main": "Embroidery",
+     "p": 0.12
+    },
+    {
+     "main": "Knitting",
+     "p": 0.1
+    },
+    {
+     "main": "Tapestry",
+     "p": 0.086
+    },
+    {
+     "main": "Crochet",
+     "p": 0.074
+    },
+    {
+     "main": "Batik",
+     "p": 0.038
+    },
+    {
+     "main": "Macramé",
+     "p": 0.033
+    },
+    {
+     "main": "Tie-dye",
+     "p": 0.03
+    },
+    {
+     "main": "Needlepoint",
+     "p": 0.027
+    },
+    {
+     "main": "Lace making",
+     "p": 0.024
+    },
+    {
+     "main": "Felting",
+     "p": 0.021
+    },
+    {
+     "main": "Bayeux Tapestry",
+     "p": 0.0019
+    },
+    {
+     "main": "Kente cloth",
+     "p": 0.0016
+    },
+    {
+     "main": "Shibori",
+     "p": 0.0014
+    },
+    {
+     "main": "Ikat",
+     "p": 0.0012
+    },
+    {
+     "main": "Gee's Bend quilts",
+     "p": 0.0011
+    },
+    {
+     "main": "Applique",
+     "p": 0.00094
+    },
+    {
+     "main": "Rug hooking",
+     "p": 0.00082
+    },
+    {
+     "main": "Navajo weaving",
+     "p": 0.00071
+    },
+    {
+     "main": "Sashiko",
+     "p": 0.00062
+    },
+    {
+     "main": "Cross-stitch",
+     "p": 0.00054
+    },
+    {
+     "main": "Fiber sculpture",
+     "p": 0.00047
+    },
+    {
+     "main": "Arpillera",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Fresco",
+    "Etching",
+    "Bronze casting"
+   ]
+  },
+  {
+   "id": "art-history:technique-in-glass-metal-or-jewelry-art",
+   "prompt": "Name a technique in glass, metal, or jewelry art.",
+   "topic": "Techniques",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Stained glass",
+     "p": 0.16
+    },
+    {
+     "main": "Glassblowing",
+     "p": 0.13
+    },
+    {
+     "main": "Enameling",
+     "p": 0.12
+    },
+    {
+     "main": "Mosaic",
+     "p": 0.1
+    },
+    {
+     "main": "Goldsmithing",
+     "p": 0.086
+    },
+    {
+     "main": "Blacksmithing",
+     "p": 0.074
+    },
+    {
+     "main": "Cloisonné",
+     "p": 0.038
+    },
+    {
+     "main": "Filigree",
+     "p": 0.033
+    },
+    {
+     "main": "Repoussé",
+     "p": 0.03
+    },
+    {
+     "main": "Engraving",
+     "p": 0.027
+    },
+    {
+     "main": "Lampworking",
+     "p": 0.024
+    },
+    {
+     "main": "Fused glass",
+     "p": 0.021
+    },
+    {
+     "main": "Millefiori",
+     "p": 0.0019
+    },
+    {
+     "main": "Murano glass",
+     "p": 0.0016
+    },
+    {
+     "main": "Damascening",
+     "p": 0.0014
+    },
+    {
+     "main": "Champlevé",
+     "p": 0.0012
+    },
+    {
+     "main": "Granulation",
+     "p": 0.0011
+    },
+    {
+     "main": "Lost-wax jewelry",
+     "p": 0.00094
+    },
+    {
+     "main": "Niello",
+     "p": 0.00082
+    },
+    {
+     "main": "Chasing",
+     "p": 0.00071
+    },
+    {
+     "main": "Dale Chihuly",
+     "p": 0.00062
+    },
+    {
+     "main": "Tiffany glass",
+     "p": 0.00054
+    },
+    {
+     "main": "Faberge eggs",
+     "p": 0.00047
+    },
+    {
+     "main": "Kintsugi",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Watercolor",
+    "Fresco",
+    "Oil glazing"
+   ]
+  },
+  {
+   "id": "art-history:famous-work-by-vincent-van-gogh",
+   "prompt": "Name a famous work by Vincent van Gogh.",
+   "topic": "Famous Works",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "The Starry Night",
+     "p": 0.16
+    },
+    {
+     "main": "Sunflowers",
+     "p": 0.13
+    },
+    {
+     "main": "Café Terrace at Night",
+     "p": 0.12
+    },
+    {
+     "main": "Self-Portrait with Bandaged Ear",
+     "p": 0.1
+    },
+    {
+     "main": "The Bedroom",
+     "p": 0.086
+    },
+    {
+     "main": "Irises",
+     "p": 0.074
+    },
+    {
+     "main": "The Potato Eaters",
+     "p": 0.038
+    },
+    {
+     "main": "Wheatfield with Crows",
+     "p": 0.033
+    },
+    {
+     "main": "Almond Blossoms",
+     "p": 0.03
+    },
+    {
+     "main": "The Night Café",
+     "p": 0.027
+    },
+    {
+     "main": "Starry Night Over the Rhône",
+     "p": 0.024
+    },
+    {
+     "main": "Portrait of Dr. Gachet",
+     "p": 0.021
+    },
+    {
+     "main": "The Yellow House",
+     "p": 0.0019
+    },
+    {
+     "main": "Bridge at Langlois",
+     "p": 0.0016
+    },
+    {
+     "main": "Café de Nuit",
+     "p": 0.0014
+    },
+    {
+     "main": "The Sower",
+     "p": 0.0012
+    },
+    {
+     "main": "Olive Trees",
+     "p": 0.0011
+    },
+    {
+     "main": "Cypresses",
+     "p": 0.00094
+    },
+    {
+     "main": "The Red Vineyard",
+     "p": 0.00082
+    },
+    {
+     "main": "Portrait of Père Tanguy",
+     "p": 0.00071
+    },
+    {
+     "main": "Skull of a Skeleton with Burning Cigarette",
+     "p": 0.00062
+    },
+    {
+     "main": "Vase with Fifteen Sunflowers",
+     "p": 0.00054
+    },
+    {
+     "main": "The Church at Auvers",
+     "p": 0.00047
+    },
+    {
+     "main": "Shoes",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Water Lilies",
+    "The Scream",
+    "Guernica"
+   ]
+  },
+  {
+   "id": "art-history:famous-work-by-andy-warhol",
+   "prompt": "Name a famous work by Andy Warhol.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Campbell's Soup Cans",
+     "p": 0.16
+    },
+    {
+     "main": "Marilyn Diptych",
+     "p": 0.13
+    },
+    {
+     "main": "Shot Marilyns",
+     "p": 0.12
+    },
+    {
+     "main": "Brillo Boxes",
+     "p": 0.1
+    },
+    {
+     "main": "Banana album cover",
+     "p": 0.086
+    },
+    {
+     "main": "Eight Elvises",
+     "p": 0.074
+    },
+    {
+     "main": "Mao",
+     "p": 0.038
+    },
+    {
+     "main": "Coca-Cola bottles",
+     "p": 0.033
+    },
+    {
+     "main": "Electric Chair",
+     "p": 0.03
+    },
+    {
+     "main": "Liz Taylor portraits",
+     "p": 0.027
+    },
+    {
+     "main": "Flowers",
+     "p": 0.024
+    },
+    {
+     "main": "Gold Marilyn Monroe",
+     "p": 0.021
+    },
+    {
+     "main": "Silver Car Crash",
+     "p": 0.0019
+    },
+    {
+     "main": "Triple Elvis",
+     "p": 0.0016
+    },
+    {
+     "main": "Orange Prince",
+     "p": 0.0014
+    },
+    {
+     "main": "Dollar Sign",
+     "p": 0.0012
+    },
+    {
+     "main": "Cow Wallpaper",
+     "p": 0.0011
+    },
+    {
+     "main": "Chelsea Girls film",
+     "p": 0.00094
+    },
+    {
+     "main": "Empire film",
+     "p": 0.00082
+    },
+    {
+     "main": "Interview magazine",
+     "p": 0.00071
+    },
+    {
+     "main": "Skull paintings",
+     "p": 0.00062
+    },
+    {
+     "main": "Oxidation Paintings",
+     "p": 0.00054
+    },
+    {
+     "main": "Camouflage series",
+     "p": 0.00047
+    },
+    {
+     "main": "Jackie series",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Whaam!",
+    "Guernica",
+    "Starry Night"
+   ]
+  },
+  {
+   "id": "art-history:famous-painting-by-a-spanish-or-latin",
+   "prompt": "Name a famous painting by a Spanish or Latin American artist.",
+   "topic": "Famous Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Guernica",
+     "p": 0.16
+    },
+    {
+     "main": "Las Meninas",
+     "p": 0.13
+    },
+    {
+     "main": "The Persistence of Memory",
+     "p": 0.12
+    },
+    {
+     "main": "The Third of May 1808",
+     "p": 0.1
+    },
+    {
+     "main": "The Two Fridas",
+     "p": 0.086
+    },
+    {
+     "main": "Saturn Devouring His Son",
+     "p": 0.074
+    },
+    {
+     "main": "The Burial of the Count of Orgaz",
+     "p": 0.038
+    },
+    {
+     "main": "View of Toledo",
+     "p": 0.033
+    },
+    {
+     "main": "La Maja Desnuda",
+     "p": 0.03
+    },
+    {
+     "main": "Christ Crucified by Velázquez",
+     "p": 0.027
+    },
+    {
+     "main": "Man at the Crossroads",
+     "p": 0.024
+    },
+    {
+     "main": "Self-Portrait with Thorn Necklace",
+     "p": 0.021
+    },
+    {
+     "main": "Abaporu",
+     "p": 0.0019
+    },
+    {
+     "main": "The Flower Carrier",
+     "p": 0.0016
+    },
+    {
+     "main": "Tres de Mayo",
+     "p": 0.0014
+    },
+    {
+     "main": "The Surrender of Breda",
+     "p": 0.0012
+    },
+    {
+     "main": "Rokeby Venus",
+     "p": 0.0011
+    },
+    {
+     "main": "Portrait of Pope Innocent X",
+     "p": 0.00094
+    },
+    {
+     "main": "Carlos IV and family",
+     "p": 0.00082
+    },
+    {
+     "main": "Las Hilanderas",
+     "p": 0.00071
+    },
+    {
+     "main": "Old Woman Frying Eggs",
+     "p": 0.00062
+    },
+    {
+     "main": "Watermelons by Tamayo",
+     "p": 0.00054
+    },
+    {
+     "main": "Zapatista Landscape",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "Water Lilies",
+    "American Gothic"
+   ]
+  },
+  {
+   "id": "art-history:type-of-texture-or-surface-effect-in",
+   "prompt": "Name a type of texture or surface effect in art.",
+   "topic": "Art Basics",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Impasto",
+     "p": 0.16
+    },
+    {
+     "main": "Smooth",
+     "p": 0.13
+    },
+    {
+     "main": "Rough",
+     "p": 0.12
+    },
+    {
+     "main": "Implied texture",
+     "p": 0.1
+    },
+    {
+     "main": "Actual texture",
+     "p": 0.086
+    },
+    {
+     "main": "Glaze",
+     "p": 0.074
+    },
+    {
+     "main": "Sgraffito",
+     "p": 0.038
+    },
+    {
+     "main": "Stippling",
+     "p": 0.033
+    },
+    {
+     "main": "Scumbling",
+     "p": 0.03
+    },
+    {
+     "main": "Collage",
+     "p": 0.027
+    },
+    {
+     "main": "Frottage",
+     "p": 0.024
+    },
+    {
+     "main": "Glossy finish",
+     "p": 0.021
+    },
+    {
+     "main": "Craquelure",
+     "p": 0.0019
+    },
+    {
+     "main": "Palette knife marks",
+     "p": 0.0016
+    },
+    {
+     "main": "Drybrush",
+     "p": 0.0014
+    },
+    {
+     "main": "Encaustic buildup",
+     "p": 0.0012
+    },
+    {
+     "main": "Sanding",
+     "p": 0.0011
+    },
+    {
+     "main": "Matte finish",
+     "p": 0.00094
+    },
+    {
+     "main": "Varnish",
+     "p": 0.00082
+    },
+    {
+     "main": "Gesso ground",
+     "p": 0.00071
+    },
+    {
+     "main": "Sand added to paint",
+     "p": 0.00062
+    },
+    {
+     "main": "Relief texture",
+     "p": 0.00054
+    },
+    {
+     "main": "Visual texture",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Melody",
+    "Stanza",
+    "Equation"
+   ]
+  },
+  {
+   "id": "art-history:artist-who-also-worked-as-an-inventor",
+   "prompt": "Name an artist who also worked as an inventor, scientist, or writer.",
+   "topic": "Artists",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Leonardo da Vinci",
+     "p": 0.16
+    },
+    {
+     "main": "Michelangelo",
+     "p": 0.13
+    },
+    {
+     "main": "Samuel Morse",
+     "p": 0.12
+    },
+    {
+     "main": "William Blake",
+     "p": 0.1
+    },
+    {
+     "main": "Leon Battista Alberti",
+     "p": 0.086
+    },
+    {
+     "main": "Giorgio Vasari",
+     "p": 0.074
+    },
+    {
+     "main": "Albrecht Dürer",
+     "p": 0.038
+    },
+    {
+     "main": "Robert Fulton",
+     "p": 0.033
+    },
+    {
+     "main": "Rembrandt Peale",
+     "p": 0.03
+    },
+    {
+     "main": "Maria Sibylla Merian",
+     "p": 0.027
+    },
+    {
+     "main": "Charles Willson Peale",
+     "p": 0.024
+    },
+    {
+     "main": "Benvenuto Cellini",
+     "p": 0.021
+    },
+    {
+     "main": "John James Audubon",
+     "p": 0.0019
+    },
+    {
+     "main": "Kahlil Gibran",
+     "p": 0.0016
+    },
+    {
+     "main": "Jean Cocteau",
+     "p": 0.0014
+    },
+    {
+     "main": "Dante Gabriel Rossetti",
+     "p": 0.0012
+    },
+    {
+     "main": "Victor Hugo",
+     "p": 0.0011
+    },
+    {
+     "main": "Beatrix Potter",
+     "p": 0.00094
+    },
+    {
+     "main": "Ernst Haeckel",
+     "p": 0.00082
+    },
+    {
+     "main": "Louis Daguerre",
+     "p": 0.00071
+    },
+    {
+     "main": "Filippo Brunelleschi",
+     "p": 0.00062
+    },
+    {
+     "main": "Paul Klee",
+     "p": 0.00054
+    },
+    {
+     "main": "Rube Goldberg",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Isaac Newton only",
+    "Albert Einstein",
+    "Thomas Edison"
+   ]
+  },
+  {
+   "id": "art-history:famous-work-of-street-art-or-graffiti",
+   "prompt": "Name a famous work of street art or graffiti.",
+   "topic": "Artists",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Girl with Balloon",
+     "p": 0.16
+    },
+    {
+     "main": "Banksy murals",
+     "p": 0.13
+    },
+    {
+     "main": "Keith Haring's Crack Is Wack",
+     "p": 0.12
+    },
+    {
+     "main": "Obey Giant",
+     "p": 0.1
+    },
+    {
+     "main": "Berlin Wall murals",
+     "p": 0.086
+    },
+    {
+     "main": "Love Is in the Air",
+     "p": 0.074
+    },
+    {
+     "main": "Fraternal Kiss on the Berlin Wall",
+     "p": 0.038
+    },
+    {
+     "main": "Haring's Tuttomondo",
+     "p": 0.033
+    },
+    {
+     "main": "Wynwood Walls",
+     "p": 0.03
+    },
+    {
+     "main": "5Pointz",
+     "p": 0.027
+    },
+    {
+     "main": "Space Invader mosaics",
+     "p": 0.024
+    },
+    {
+     "main": "Bowery Wall",
+     "p": 0.021
+    },
+    {
+     "main": "Banksy's Dismaland",
+     "p": 0.0019
+    },
+    {
+     "main": "JR's Inside Out project",
+     "p": 0.0016
+    },
+    {
+     "main": "Os Gemeos murals",
+     "p": 0.0014
+    },
+    {
+     "main": "Kobra murals",
+     "p": 0.0012
+    },
+    {
+     "main": "Blek le Rat stencils",
+     "p": 0.0011
+    },
+    {
+     "main": "Basquiat's SAMO tags",
+     "p": 0.00094
+    },
+    {
+     "main": "Balloon Girl shredded",
+     "p": 0.00082
+    },
+    {
+     "main": "Flower Thrower",
+     "p": 0.00071
+    },
+    {
+     "main": "Mona Lisa by Invader",
+     "p": 0.00062
+    },
+    {
+     "main": "Shepard Fairey's Hope",
+     "p": 0.00054
+    },
+    {
+     "main": "The Mild Mild West",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "David",
+    "Water Lilies"
+   ]
+  },
+  {
+   "id": "art-history:artist-known-for-colorful-flowers-or-nature",
+   "prompt": "Name an artist known for colorful flowers or nature close-ups.",
+   "topic": "Artists",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Georgia O'Keeffe",
+     "p": 0.18
+    },
+    {
+     "main": "Claude Monet",
+     "p": 0.15
+    },
+    {
+     "main": "Vincent van Gogh",
+     "p": 0.13
+    },
+    {
+     "main": "Yayoi Kusama",
+     "p": 0.11
+    },
+    {
+     "main": "Takashi Murakami",
+     "p": 0.096
+    },
+    {
+     "main": "Rachel Ruysch",
+     "p": 0.042
+    },
+    {
+     "main": "Jan van Huysum",
+     "p": 0.038
+    },
+    {
+     "main": "Henri Fantin-Latour",
+     "p": 0.034
+    },
+    {
+     "main": "Andy Warhol",
+     "p": 0.03
+    },
+    {
+     "main": "Odilon Redon",
+     "p": 0.027
+    },
+    {
+     "main": "Maria Sibylla Merian",
+     "p": 0.0021
+    },
+    {
+     "main": "Pierre-Joseph Redouté",
+     "p": 0.0018
+    },
+    {
+     "main": "Marianne North",
+     "p": 0.0016
+    },
+    {
+     "main": "Ernst Haeckel",
+     "p": 0.0014
+    },
+    {
+     "main": "Karl Blossfeldt",
+     "p": 0.0012
+    },
+    {
+     "main": "Robert Mapplethorpe",
+     "p": 0.0011
+    },
+    {
+     "main": "Gustav Klimt",
+     "p": 0.00092
+    },
+    {
+     "main": "Emil Nolde",
+     "p": 0.0008
+    },
+    {
+     "main": "Piet Mondrian",
+     "p": 0.00069
+    },
+    {
+     "main": "Ambrosius Bosschaert",
+     "p": 0.0006
+    },
+    {
+     "main": "Jan Brueghel the Elder",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Jackson Pollock",
+    "Mark Rothko",
+    "Edward Hopper"
+   ]
+  },
+  {
+   "id": "art-history:famous-piece-of-public-art",
+   "prompt": "Name a famous piece of public art.",
+   "topic": "Artists",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cloud Gate",
+     "p": 0.16
+    },
+    {
+     "main": "Statue of Liberty",
+     "p": 0.13
+    },
+    {
+     "main": "Charging Bull",
+     "p": 0.12
+    },
+    {
+     "main": "Christ the Redeemer",
+     "p": 0.1
+    },
+    {
+     "main": "Little Mermaid",
+     "p": 0.086
+    },
+    {
+     "main": "The Angel of the North",
+     "p": 0.074
+    },
+    {
+     "main": "Spoonbridge and Cherry",
+     "p": 0.038
+    },
+    {
+     "main": "Chicago Picasso",
+     "p": 0.033
+    },
+    {
+     "main": "LOVE sculpture",
+     "p": 0.03
+    },
+    {
+     "main": "Fearless Girl",
+     "p": 0.027
+    },
+    {
+     "main": "The Gates in Central Park",
+     "p": 0.024
+    },
+    {
+     "main": "Crown Fountain",
+     "p": 0.021
+    },
+    {
+     "main": "Maman",
+     "p": 0.0019
+    },
+    {
+     "main": "The Kelpies",
+     "p": 0.0016
+    },
+    {
+     "main": "Puppy by Jeff Koons",
+     "p": 0.0014
+    },
+    {
+     "main": "Vietnam Veterans Memorial",
+     "p": 0.0012
+    },
+    {
+     "main": "Manneken Pis",
+     "p": 0.0011
+    },
+    {
+     "main": "The Motherland Calls",
+     "p": 0.00094
+    },
+    {
+     "main": "Spiral Jetty",
+     "p": 0.00082
+    },
+    {
+     "main": "Le Pouce",
+     "p": 0.00071
+    },
+    {
+     "main": "Balloon Dog",
+     "p": 0.00062
+    },
+    {
+     "main": "Free Standing Bowling Pins",
+     "p": 0.00054
+    },
+    {
+     "main": "Lightning Field",
+     "p": 0.00047
+    },
+    {
+     "main": "Flamingo by Calder",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mona Lisa",
+    "The Night Watch",
+    "Starry Night"
+   ]
+  },
+  {
+   "id": "art-history:artist-who-depicted-daily-life-in-the",
+   "prompt": "Name an artist who depicted daily life in the Netherlands.",
+   "topic": "Artists",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Johannes Vermeer",
+     "p": 0.17
+    },
+    {
+     "main": "Pieter Bruegel the Elder",
+     "p": 0.15
+    },
+    {
+     "main": "Jan Steen",
+     "p": 0.13
+    },
+    {
+     "main": "Pieter de Hooch",
+     "p": 0.11
+    },
+    {
+     "main": "Rembrandt",
+     "p": 0.094
+    },
+    {
+     "main": "Gerard ter Borch",
+     "p": 0.041
+    },
+    {
+     "main": "Frans Hals",
+     "p": 0.037
+    },
+    {
+     "main": "Adriaen van Ostade",
+     "p": 0.033
+    },
+    {
+     "main": "Gabriël Metsu",
+     "p": 0.029
+    },
+    {
+     "main": "Nicolaes Maes",
+     "p": 0.026
+    },
+    {
+     "main": "Judith Leyster",
+     "p": 0.023
+    },
+    {
+     "main": "Gerrit Dou",
+     "p": 0.0021
+    },
+    {
+     "main": "Hendrick Avercamp",
+     "p": 0.0018
+    },
+    {
+     "main": "Frans van Mieris",
+     "p": 0.0016
+    },
+    {
+     "main": "Quiringh van Brekelenkam",
+     "p": 0.0014
+    },
+    {
+     "main": "Emanuel de Witte",
+     "p": 0.0012
+    },
+    {
+     "main": "Jan Miense Molenaer",
+     "p": 0.001
+    },
+    {
+     "main": "Adriaen Brouwer",
+     "p": 0.00089
+    },
+    {
+     "main": "Cornelis Troost",
+     "p": 0.00078
+    },
+    {
+     "main": "Pieter Aertsen",
+     "p": 0.00068
+    },
+    {
+     "main": "Joachim Beuckelaer",
+     "p": 0.00059
+    },
+    {
+     "main": "David Teniers the Younger",
+     "p": 0.00051
+    }
+   ],
+   "decoys": [
+    "Diego Velázquez",
+    "Claude Monet",
+    "Michelangelo"
    ]
   }
  ],
