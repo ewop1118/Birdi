@@ -168,3 +168,25 @@ body[data-ts="xl"] main, body[data-ts="xl"] .overlay { zoom: 1.25; }
 .pltable { margin: 6px 0 20px; } .pltable summary { cursor: pointer; color: var(--muted); }
 .ctip { position: fixed; z-index: 80; pointer-events: none; padding: 6px 10px; background: var(--edge, #000); color: #fff; border: 2px solid var(--accent); font-size: 14px; white-space: nowrap; }
 .plgate input { width: 100%; min-height: 46px; padding: 8px 12px; border: 3px solid var(--edge); background: var(--field); color: var(--ink); font-size: 18px; }
+
+/* Phone tab bar: Home · Play · Subjects · Ranks · Me (hidden on wide screens and during a game) */
+.tabbar { display: none; }
+@media (max-width: 760px) {
+  .tabbar:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: repeat(5, 1fr);
+    padding-bottom: env(safe-area-inset-bottom); background: var(--bar, #0a0c10); border-top: 3px solid var(--edge); box-shadow: 0 -3px 0 rgba(0, 0, 0, .35); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; color: #c9c6d6; text-decoration: none; font: 8px "Press Start 2P", monospace; }
+  .tabbar .ti { font: 20px/1 system-ui, sans-serif; filter: grayscale(.5); }
+  .tabbar a[aria-current="page"] { color: var(--accent); background: rgba(255, 255, 255, .06); box-shadow: inset 0 3px 0 var(--accent); }
+  .tabbar a[aria-current="page"] .ti { filter: none; }
+  .tabbar a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  body:not(.ingame) { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  body:not(.ingame) .toasts { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body:not(.ingame) .resbar { bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+/* Results: Play again / Home stay on screen while you scroll the long results page */
+.resbar { position: sticky; bottom: 0; z-index: 30; margin: 0 -8px; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(0, 0, 0, .55) 30%); }
+@media (max-width: 760px) { .resbar { padding-bottom: 10px; } .resbar .btn.big { min-height: 48px; padding: 8px 12px; font-size: 11px; } }
+@media (max-width: 760px) {
+  .resbar { display: grid; grid-template-columns: 1.3fr 1fr 0.8fr; gap: 6px; }
+  .resbar .btn.big { width: 100%; margin: 0; padding: 8px 4px; font-size: 9px; white-space: normal; line-height: 1.3; }
+}

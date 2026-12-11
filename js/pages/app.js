@@ -121,8 +121,10 @@
     document.title = label ? `${label} · birdi` : "birdi · Study like it's game day";
     if (id === "scrGame") $("#gameH1").textContent = label;
     $("#foot").hidden = id === "scrGame" || id === "scrLoad";
+    $("#tabbar").hidden = id === "scrGame" || id === "scrLoad";
+    document.body.classList.toggle("ingame", id === "scrGame");
     const navKey = id === "scrGame" || id === "scrResults" ? (G && G.mode === "practice" ? "practice" : "daily") : NAV_OF[id];
-    for (const a of document.querySelectorAll("#topnav a")) {
+    for (const a of document.querySelectorAll("#topnav a, #tabbar a")) {
       if (a.dataset.nav === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     }
     window.scrollTo(0, 0);
@@ -169,7 +171,7 @@
     $("#greet").textContent = TEAM ? `Welcome back, ${t.city} ${t.team}!` : "The study sports arcade";
     $("#greetSub").textContent = !TEAM
       ? `${NWORD(IDS.length)} sports. Daily challenges. The rarer your answer, the bigger the play.`
-      : ready ? `${done} of ${IDS.length} ${setName()} dailies done today` : "Pick a playbook to get started.";
+      : ready ? `${done} of ${IDS.length} ${setName()} dailies done today` : "Pick a subject to get started.";
     // The streak still counts yesterday until today's first daily (any subject) is done: nudge before it lapses.
     const atRisk = !!TEAM && st.streak > 0 && !Object.keys(db.daily.on(T.dateKey())).length;
     $("#greetSub").classList.toggle("risk", atRisk);
@@ -197,7 +199,7 @@
       if (best) cells.push(["Best", best]);
       $("#homeStats").innerHTML = cells.map(([l, v]) => `<div class="lb"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
     }
-    $("#subjCat").textContent = !info ? "Playbook" : info.id === "general" ? "Playbook · Trivia" : `Playbook · ${info.category}`;
+    $("#subjCat").textContent = !info ? "Subject" : info.id === "general" ? "Subject · Trivia" : `Subject · ${info.category}`;
     $("#subjName").textContent = ready || info ? setName() : "Not picked yet";
     $("#changeSubj").textContent = info ? "Change" : "Pick";
     $("#modeLever").setAttribute("aria-checked", String(mode === "practice"));
@@ -331,7 +333,7 @@
     }
     set = id; cfg.set("set", id);
     B.sfx.unlock(); B.sfx.play("whistle");
-    toast(`Playbook: <b>${esc(setName(id))}</b>`);
+    toast(`Subject: <b>${esc(setName(id))}</b>`);
     const p = pending; pending = null;
     if (p) play(p.md, p.sp); else nav("/");
   }

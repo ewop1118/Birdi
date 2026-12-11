@@ -558,3 +558,9 @@ Version **1.7.0**, cache stamp `?v=20261224` (flame trail, personal records, toa
 
 ## 1.8.1
 - Player stats is owner-only: hidden from Settings, unlocked on #/players with an owner code (only its SHA-256 is in the site). Online data is insert-only for players; reading goes through a games_since() database function that checks the code (README SQL).
+
+## 1.9.0 (navigation)
+- Phone tab bar (Home · Play · Subjects · Ranks · Me), hidden during games.
+- Home: subject + Daily/Practice + sport cards moved right under the hero; career, missions and stats below.
+- Results: Play again / New subject / Home stay pinned at the bottom while scrolling.
+- One word everywhere: "Subject" (was Playbook/Subject/Class).
