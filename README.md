@@ -51,6 +51,7 @@ js/
            daily and practice decks) · themes.js · skins.js (the 15 skin tones)
   core/    config.js (every tunable number) · match.js (answer checking + typo autocorrect) · odds.js (scoring)
            seed.js (date-seeded daily shuffle) · game.js (the 6 sports' rules) · field.js · badges.js (trophies, stats)
+           career.js (career XP, levels and titles) · missions.js (three seeded daily missions)
   components/ audio.js (chiptune sounds) · stage.js (pixel field canvas) · hero.js (landing-page stadium)
   pages/   app.js (router, screens, setup, game input, results, profile, stats, settings, tutorial)
 data/
@@ -65,11 +66,17 @@ Scripts are plain `<script>` tags (no bundler) that share one global, `window.B`
 
 ### Pages (hash router)
 
-`#/` home · `#/daily[/sport]` · `#/practice[/sport]` · `#/subjects` · `#/leaderboard[/subject]` · `#/team` · `#/profile` · `#/stats` · `#/trophies` · `#/settings` · `#/how` · `#/results` · `#/admin` (answer log). Anything else shows the 404 screen. Browser Back works everywhere.
+`#/` home · `#/daily[/sport]` · `#/practice[/sport]` · `#/subjects` · `#/leaderboard[/subject]` · `#/team` · `#/profile` · `#/stats` · `#/trophies` · `#/settings` · `#/how` · `#/results` · `#/vs/<code>` (a friend's challenge link) · `#/admin` (answer log). Anything else shows the 404 screen. Browser Back works everywhere.
 
 ### Saved data
 
-Everything goes through `B.db` in `js/data/db.js` (localStorage keys start with `birdi:v1:`). To add accounts or a server later, keep that interface and swap what's behind it; nothing else touches storage.
+Everything goes through `B.db` in `js/data/db.js` (localStorage keys start with `birdi:v1:`). Career XP is `xp` (backfilled once from lifetime stats for older saves) and daily missions are `missions` (`{ date, done }`).
+
+### Career, missions and challenges
+
+- **Career XP** (`js/core/career.js`): answers earn 10/20/40/80 XP by tier (2 for a miss), plus win, daily, personal-best, mission and streak bonuses. Levels need 150, 200, 250… XP, with titles from Rookie to GOAT. Levels 3, 6 and 10 unlock the Spin, Knee slide and Fireworks celebrations.
+- **Daily missions** (`js/core/missions.js`): three goals a day, seeded by the Eastern date so everyone shares them. To add one, add `{ id, text, xp, test(game, ctx) }` to `POOL`.
+- **Friend challenges**: a daily's share text ends with a `#/vs/<code>` link (base64url JSON of the real result). Opening it shows a challenge card on home, and the results screen compares the two scores. To add accounts or a server later, keep that interface and swap what's behind it; nothing else touches storage.
 
 ### Daily puzzle
 
