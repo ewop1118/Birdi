@@ -7488,6 +7488,11585 @@
     "Holden Caulfield",
     "Jay Gatsby"
    ]
+  },
+  {
+   "id": "english-literature:work-by-mark-twain",
+   "prompt": "Name a work by Mark Twain.",
+   "topic": "Authors and Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Adventures of Huckleberry Finn",
+     "p": 0.16
+    },
+    {
+     "main": "The Adventures of Tom Sawyer",
+     "p": 0.13
+    },
+    {
+     "main": "The Prince and the Pauper",
+     "p": 0.12
+    },
+    {
+     "main": "A Connecticut Yankee in King Arthur's Court",
+     "p": 0.1
+    },
+    {
+     "main": "The Celebrated Jumping Frog of Calaveras County",
+     "p": 0.086
+    },
+    {
+     "main": "Life on the Mississippi",
+     "p": 0.074
+    },
+    {
+     "main": "Pudd'nhead Wilson",
+     "p": 0.038
+    },
+    {
+     "main": "The Innocents Abroad",
+     "p": 0.033
+    },
+    {
+     "main": "Roughing It",
+     "p": 0.03
+    },
+    {
+     "main": "The Mysterious Stranger",
+     "p": 0.027
+    },
+    {
+     "main": "The War Prayer",
+     "p": 0.024
+    },
+    {
+     "main": "The £1,000,000 Bank Note",
+     "p": 0.021
+    },
+    {
+     "main": "Letters from the Earth",
+     "p": 0.0019
+    },
+    {
+     "main": "The Gilded Age",
+     "p": 0.0016
+    },
+    {
+     "main": "Personal Recollections of Joan of Arc",
+     "p": 0.0014
+    },
+    {
+     "main": "Following the Equator",
+     "p": 0.0012
+    },
+    {
+     "main": "The Man That Corrupted Hadleyburg",
+     "p": 0.0011
+    },
+    {
+     "main": "Fenimore Cooper's Literary Offenses",
+     "p": 0.00094
+    },
+    {
+     "main": "A Tramp Abroad",
+     "p": 0.00082
+    },
+    {
+     "main": "Tom Sawyer Abroad",
+     "p": 0.00071
+    },
+    {
+     "main": "Tom Sawyer, Detective",
+     "p": 0.00062
+    },
+    {
+     "main": "The Stolen White Elephant",
+     "p": 0.00054
+    },
+    {
+     "main": "Advice to Youth",
+     "p": 0.00047
+    },
+    {
+     "main": "Autobiography of Mark Twain",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Moby-Dick",
+    "The Scarlet Letter",
+    "Leaves of Grass"
+   ]
+  },
+  {
+   "id": "english-literature:work-by-ernest-hemingway",
+   "prompt": "Name a work by Ernest Hemingway.",
+   "topic": "Authors and Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Old Man and the Sea",
+     "p": 0.16
+    },
+    {
+     "main": "The Sun Also Rises",
+     "p": 0.13
+    },
+    {
+     "main": "A Farewell to Arms",
+     "p": 0.12
+    },
+    {
+     "main": "For Whom the Bell Tolls",
+     "p": 0.1
+    },
+    {
+     "main": "Hills Like White Elephants",
+     "p": 0.086
+    },
+    {
+     "main": "The Snows of Kilimanjaro",
+     "p": 0.074
+    },
+    {
+     "main": "A Moveable Feast",
+     "p": 0.038
+    },
+    {
+     "main": "The Short Happy Life of Francis Macomber",
+     "p": 0.033
+    },
+    {
+     "main": "A Clean, Well-Lighted Place",
+     "p": 0.03
+    },
+    {
+     "main": "Indian Camp",
+     "p": 0.026
+    },
+    {
+     "main": "Big Two-Hearted River",
+     "p": 0.024
+    },
+    {
+     "main": "In Our Time",
+     "p": 0.021
+    },
+    {
+     "main": "Islands in the Stream",
+     "p": 0.0019
+    },
+    {
+     "main": "To Have and Have Not",
+     "p": 0.0016
+    },
+    {
+     "main": "Death in the Afternoon",
+     "p": 0.0014
+    },
+    {
+     "main": "Across the River and into the Trees",
+     "p": 0.0012
+    },
+    {
+     "main": "The Killers",
+     "p": 0.0011
+    },
+    {
+     "main": "The Garden of Eden",
+     "p": 0.00094
+    },
+    {
+     "main": "Green Hills of Africa",
+     "p": 0.00081
+    },
+    {
+     "main": "Soldier's Home",
+     "p": 0.00071
+    },
+    {
+     "main": "Cat in the Rain",
+     "p": 0.00062
+    },
+    {
+     "main": "Men Without Women",
+     "p": 0.00054
+    },
+    {
+     "main": "The Torrents of Spring",
+     "p": 0.00047
+    },
+    {
+     "main": "Up in Michigan",
+     "p": 0.00041
+    },
+    {
+     "main": "Winner Take Nothing",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "The Great Gatsby",
+    "Of Mice and Men",
+    "The Grapes of Wrath"
+   ]
+  },
+  {
+   "id": "english-literature:work-by-john-steinbeck",
+   "prompt": "Name a work by John Steinbeck.",
+   "topic": "Authors and Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Of Mice and Men",
+     "p": 0.16
+    },
+    {
+     "main": "The Grapes of Wrath",
+     "p": 0.13
+    },
+    {
+     "main": "East of Eden",
+     "p": 0.12
+    },
+    {
+     "main": "The Pearl",
+     "p": 0.1
+    },
+    {
+     "main": "Cannery Row",
+     "p": 0.086
+    },
+    {
+     "main": "The Red Pony",
+     "p": 0.074
+    },
+    {
+     "main": "Tortilla Flat",
+     "p": 0.038
+    },
+    {
+     "main": "Travels with Charley",
+     "p": 0.033
+    },
+    {
+     "main": "The Chrysanthemums",
+     "p": 0.03
+    },
+    {
+     "main": "The Winter of Our Discontent",
+     "p": 0.026
+    },
+    {
+     "main": "In Dubious Battle",
+     "p": 0.024
+    },
+    {
+     "main": "Sweet Thursday",
+     "p": 0.021
+    },
+    {
+     "main": "The Moon Is Down",
+     "p": 0.0019
+    },
+    {
+     "main": "The Long Valley",
+     "p": 0.0016
+    },
+    {
+     "main": "The Log from the Sea of Cortez",
+     "p": 0.0014
+    },
+    {
+     "main": "Flight",
+     "p": 0.0012
+    },
+    {
+     "main": "The Harness",
+     "p": 0.0011
+    },
+    {
+     "main": "Burning Bright",
+     "p": 0.00094
+    },
+    {
+     "main": "Cup of Gold",
+     "p": 0.00081
+    },
+    {
+     "main": "The Wayward Bus",
+     "p": 0.00071
+    },
+    {
+     "main": "To a God Unknown",
+     "p": 0.00062
+    },
+    {
+     "main": "The Murder",
+     "p": 0.00054
+    },
+    {
+     "main": "The Snake",
+     "p": 0.00047
+    },
+    {
+     "main": "America and Americans",
+     "p": 0.00041
+    },
+    {
+     "main": "The Acts of King Arthur",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "The Old Man and the Sea",
+    "Moby-Dick",
+    "As I Lay Dying"
+   ]
+  },
+  {
+   "id": "english-literature:work-by-william-faulkner",
+   "prompt": "Name a work by William Faulkner.",
+   "topic": "Authors and Works",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "The Sound and the Fury",
+     "p": 0.16
+    },
+    {
+     "main": "As I Lay Dying",
+     "p": 0.13
+    },
+    {
+     "main": "Light in August",
+     "p": 0.12
+    },
+    {
+     "main": "Absalom, Absalom!",
+     "p": 0.1
+    },
+    {
+     "main": "A Rose for Emily",
+     "p": 0.086
+    },
+    {
+     "main": "Barn Burning",
+     "p": 0.074
+    },
+    {
+     "main": "Go Down, Moses",
+     "p": 0.038
+    },
+    {
+     "main": "The Bear",
+     "p": 0.033
+    },
+    {
+     "main": "Sanctuary",
+     "p": 0.03
+    },
+    {
+     "main": "Intruder in the Dust",
+     "p": 0.026
+    },
+    {
+     "main": "The Reivers",
+     "p": 0.024
+    },
+    {
+     "main": "Dry September",
+     "p": 0.021
+    },
+    {
+     "main": "That Evening Sun",
+     "p": 0.0019
+    },
+    {
+     "main": "The Hamlet",
+     "p": 0.0016
+    },
+    {
+     "main": "The Town",
+     "p": 0.0014
+    },
+    {
+     "main": "The Mansion",
+     "p": 0.0012
+    },
+    {
+     "main": "The Wild Palms",
+     "p": 0.0011
+    },
+    {
+     "main": "Requiem for a Nun",
+     "p": 0.00094
+    },
+    {
+     "main": "Nobel Prize acceptance speech",
+     "p": 0.00081
+    },
+    {
+     "main": "Soldiers' Pay",
+     "p": 0.00071
+    },
+    {
+     "main": "Mosquitoes",
+     "p": 0.00062
+    },
+    {
+     "main": "Sartoris",
+     "p": 0.00054
+    },
+    {
+     "main": "Pylon",
+     "p": 0.00047
+    },
+    {
+     "main": "The Unvanquished",
+     "p": 0.00041
+    },
+    {
+     "main": "Red Leaves",
+     "p": 0.00035
+    },
+    {
+     "main": "A Fable",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "The Great Gatsby",
+    "Their Eyes Were Watching God",
+    "Beloved"
+   ]
+  },
+  {
+   "id": "english-literature:work-by-one-of-the-bronte-sisters",
+   "prompt": "Name a work by one of the Brontë sisters.",
+   "topic": "Authors and Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Jane Eyre",
+     "p": 0.16
+    },
+    {
+     "main": "Wuthering Heights",
+     "p": 0.13
+    },
+    {
+     "main": "Agnes Grey",
+     "p": 0.12
+    },
+    {
+     "main": "The Tenant of Wildfell Hall",
+     "p": 0.1
+    },
+    {
+     "main": "Villette",
+     "p": 0.086
+    },
+    {
+     "main": "Shirley",
+     "p": 0.074
+    },
+    {
+     "main": "The Professor",
+     "p": 0.038
+    },
+    {
+     "main": "Poems by Currer, Ellis, and Acton Bell",
+     "p": 0.033
+    },
+    {
+     "main": "No Coward Soul Is Mine",
+     "p": 0.03
+    },
+    {
+     "main": "Remembrance",
+     "p": 0.027
+    },
+    {
+     "main": "Gondal poems",
+     "p": 0.024
+    },
+    {
+     "main": "Angria stories",
+     "p": 0.021
+    },
+    {
+     "main": "Glass Town juvenilia",
+     "p": 0.0019
+    },
+    {
+     "main": "The Old Stoic",
+     "p": 0.0016
+    },
+    {
+     "main": "Emma",
+     "p": 0.0014
+    },
+    {
+     "main": "Stanzas",
+     "p": 0.0012
+    },
+    {
+     "main": "The Prisoner",
+     "p": 0.0011
+    },
+    {
+     "main": "Spellbound",
+     "p": 0.00094
+    },
+    {
+     "main": "Mementos",
+     "p": 0.00082
+    },
+    {
+     "main": "Home",
+     "p": 0.00071
+    },
+    {
+     "main": "Life",
+     "p": 0.00062
+    },
+    {
+     "main": "Last Lines",
+     "p": 0.00054
+    },
+    {
+     "main": "Dreams",
+     "p": 0.00047
+    },
+    {
+     "main": "Often Rebuked, Yet Always Back Returning",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Pride and Prejudice",
+    "Middlemarch",
+    "Frankenstein"
+   ]
+  },
+  {
+   "id": "english-literature:novel-or-poem-by-thomas-hardy",
+   "prompt": "Name a novel or poem by Thomas Hardy.",
+   "topic": "Authors and Works",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Tess of the d'Urbervilles",
+     "p": 0.16
+    },
+    {
+     "main": "Far from the Madding Crowd",
+     "p": 0.13
+    },
+    {
+     "main": "Jude the Obscure",
+     "p": 0.12
+    },
+    {
+     "main": "The Mayor of Casterbridge",
+     "p": 0.1
+    },
+    {
+     "main": "The Return of the Native",
+     "p": 0.086
+    },
+    {
+     "main": "The Darkling Thrush",
+     "p": 0.074
+    },
+    {
+     "main": "Under the Greenwood Tree",
+     "p": 0.038
+    },
+    {
+     "main": "The Convergence of the Twain",
+     "p": 0.033
+    },
+    {
+     "main": "Channel Firing",
+     "p": 0.03
+    },
+    {
+     "main": "The Man He Killed",
+     "p": 0.026
+    },
+    {
+     "main": "Neutral Tones",
+     "p": 0.024
+    },
+    {
+     "main": "The Woodlanders",
+     "p": 0.021
+    },
+    {
+     "main": "Ah, Are You Digging on My Grave?",
+     "p": 0.0019
+    },
+    {
+     "main": "Two on a Tower",
+     "p": 0.0016
+    },
+    {
+     "main": "Hap",
+     "p": 0.0014
+    },
+    {
+     "main": "The Ruined Maid",
+     "p": 0.0012
+    },
+    {
+     "main": "A Pair of Blue Eyes",
+     "p": 0.0011
+    },
+    {
+     "main": "Wessex Tales",
+     "p": 0.00094
+    },
+    {
+     "main": "The Voice",
+     "p": 0.00081
+    },
+    {
+     "main": "During Wind and Rain",
+     "p": 0.00071
+    },
+    {
+     "main": "Afterwards",
+     "p": 0.00062
+    },
+    {
+     "main": "The Oxen",
+     "p": 0.00054
+    },
+    {
+     "main": "In Time of 'The Breaking of Nations'",
+     "p": 0.00047
+    },
+    {
+     "main": "Desperate Remedies",
+     "p": 0.00041
+    },
+    {
+     "main": "The Well-Beloved",
+     "p": 0.00035
+    },
+    {
+     "main": "The Dynasts",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Great Expectations",
+    "Middlemarch",
+    "Jane Eyre"
+   ]
+  },
+  {
+   "id": "english-literature:work-by-edgar-allan-poe",
+   "prompt": "Name a work by Edgar Allan Poe.",
+   "topic": "Authors and Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Raven",
+     "p": 0.16
+    },
+    {
+     "main": "The Tell-Tale Heart",
+     "p": 0.13
+    },
+    {
+     "main": "The Fall of the House of Usher",
+     "p": 0.12
+    },
+    {
+     "main": "The Cask of Amontillado",
+     "p": 0.1
+    },
+    {
+     "main": "The Masque of the Red Death",
+     "p": 0.086
+    },
+    {
+     "main": "The Pit and the Pendulum",
+     "p": 0.074
+    },
+    {
+     "main": "Annabel Lee",
+     "p": 0.038
+    },
+    {
+     "main": "The Murders in the Rue Morgue",
+     "p": 0.033
+    },
+    {
+     "main": "The Black Cat",
+     "p": 0.03
+    },
+    {
+     "main": "The Bells",
+     "p": 0.026
+    },
+    {
+     "main": "The Purloined Letter",
+     "p": 0.024
+    },
+    {
+     "main": "The Gold-Bug",
+     "p": 0.021
+    },
+    {
+     "main": "Lenore",
+     "p": 0.0019
+    },
+    {
+     "main": "Eldorado",
+     "p": 0.0016
+    },
+    {
+     "main": "A Dream Within a Dream",
+     "p": 0.0014
+    },
+    {
+     "main": "Ligeia",
+     "p": 0.0012
+    },
+    {
+     "main": "The Oval Portrait",
+     "p": 0.0011
+    },
+    {
+     "main": "Hop-Frog",
+     "p": 0.00094
+    },
+    {
+     "main": "The Philosophy of Composition",
+     "p": 0.00081
+    },
+    {
+     "main": "The Narrative of Arthur Gordon Pym",
+     "p": 0.00071
+    },
+    {
+     "main": "Berenice",
+     "p": 0.00062
+    },
+    {
+     "main": "The Premature Burial",
+     "p": 0.00054
+    },
+    {
+     "main": "Alone",
+     "p": 0.00047
+    },
+    {
+     "main": "To Helen",
+     "p": 0.00041
+    },
+    {
+     "main": "Ulalume",
+     "p": 0.00035
+    },
+    {
+     "main": "The Facts in the Case of M. Valdemar",
+     "p": 0.00031
+    },
+    {
+     "main": "William Wilson",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "The Legend of Sleepy Hollow",
+    "Frankenstein",
+    "Dracula"
+   ]
+  },
+  {
+   "id": "english-literature:work-by-george-orwell",
+   "prompt": "Name a work by George Orwell.",
+   "topic": "Authors and Works",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "1984",
+     "aliases": [
+      "Nineteen Eighty-Four"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Animal Farm",
+     "p": 0.13
+    },
+    {
+     "main": "Shooting an Elephant",
+     "p": 0.12
+    },
+    {
+     "main": "Politics and the English Language",
+     "p": 0.1
+    },
+    {
+     "main": "Homage to Catalonia",
+     "p": 0.086
+    },
+    {
+     "main": "Down and Out in Paris and London",
+     "p": 0.074
+    },
+    {
+     "main": "The Road to Wigan Pier",
+     "p": 0.038
+    },
+    {
+     "main": "Burmese Days",
+     "p": 0.033
+    },
+    {
+     "main": "Why I Write",
+     "p": 0.03
+    },
+    {
+     "main": "A Hanging",
+     "p": 0.026
+    },
+    {
+     "main": "Coming Up for Air",
+     "p": 0.024
+    },
+    {
+     "main": "Keep the Aspidistra Flying",
+     "p": 0.021
+    },
+    {
+     "main": "A Clergyman's Daughter",
+     "p": 0.0019
+    },
+    {
+     "main": "Such, Such Were the Joys",
+     "p": 0.0016
+    },
+    {
+     "main": "Notes on Nationalism",
+     "p": 0.0014
+    },
+    {
+     "main": "Marrakech",
+     "p": 0.0012
+    },
+    {
+     "main": "Reflections on Gandhi",
+     "p": 0.0011
+    },
+    {
+     "main": "Inside the Whale",
+     "p": 0.00094
+    },
+    {
+     "main": "The Lion and the Unicorn",
+     "p": 0.00081
+    },
+    {
+     "main": "Decline of the English Murder",
+     "p": 0.00071
+    },
+    {
+     "main": "Books v. Cigarettes",
+     "p": 0.00062
+    },
+    {
+     "main": "You and the Atom Bomb",
+     "p": 0.00054
+    },
+    {
+     "main": "The Prevention of Literature",
+     "p": 0.00047
+    },
+    {
+     "main": "Charles Dickens essay",
+     "p": 0.00041
+    },
+    {
+     "main": "Boys' Weeklies",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Brave New World",
+    "Fahrenheit 451",
+    "The Handmaid's Tale"
+   ]
+  },
+  {
+   "id": "english-literature:classic-fantasy-novel-or-series",
+   "prompt": "Name a classic fantasy novel or series.",
+   "topic": "Genre",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "The Lord of the Rings",
+     "p": 0.16
+    },
+    {
+     "main": "The Hobbit",
+     "p": 0.13
+    },
+    {
+     "main": "The Chronicles of Narnia",
+     "p": 0.12
+    },
+    {
+     "main": "Harry Potter",
+     "p": 0.1
+    },
+    {
+     "main": "A Song of Ice and Fire",
+     "p": 0.086
+    },
+    {
+     "main": "The Princess Bride",
+     "p": 0.074
+    },
+    {
+     "main": "Earthsea",
+     "p": 0.038
+    },
+    {
+     "main": "The Once and Future King",
+     "p": 0.033
+    },
+    {
+     "main": "Discworld",
+     "p": 0.03
+    },
+    {
+     "main": "His Dark Materials",
+     "p": 0.026
+    },
+    {
+     "main": "The Wheel of Time",
+     "p": 0.024
+    },
+    {
+     "main": "Alice's Adventures in Wonderland",
+     "p": 0.021
+    },
+    {
+     "main": "The Name of the Wind",
+     "p": 0.0019
+    },
+    {
+     "main": "The Last Unicorn",
+     "p": 0.0016
+    },
+    {
+     "main": "Stardust",
+     "p": 0.0014
+    },
+    {
+     "main": "American Gods",
+     "p": 0.0012
+    },
+    {
+     "main": "Mistborn",
+     "p": 0.0011
+    },
+    {
+     "main": "The Dark Tower",
+     "p": 0.00094
+    },
+    {
+     "main": "Gormenghast",
+     "p": 0.00081
+    },
+    {
+     "main": "Conan the Barbarian",
+     "p": 0.00071
+    },
+    {
+     "main": "The Neverending Story",
+     "p": 0.00062
+    },
+    {
+     "main": "The Silmarillion",
+     "p": 0.00054
+    },
+    {
+     "main": "Watership Down",
+     "p": 0.00047
+    },
+    {
+     "main": "Howl's Moving Castle",
+     "p": 0.00041
+    },
+    {
+     "main": "The Sword of Shannara",
+     "p": 0.00035
+    },
+    {
+     "main": "Percy Jackson",
+     "p": 0.00031
+    },
+    {
+     "main": "Eragon",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Dune",
+    "Foundation",
+    "Pride and Prejudice"
+   ]
+  },
+  {
+   "id": "english-literature:classic-science-fiction-novel",
+   "prompt": "Name a classic science fiction novel.",
+   "topic": "Genre",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Frankenstein",
+     "p": 0.16
+    },
+    {
+     "main": "The Time Machine",
+     "p": 0.13
+    },
+    {
+     "main": "The War of the Worlds",
+     "p": 0.12
+    },
+    {
+     "main": "Dune",
+     "p": 0.1
+    },
+    {
+     "main": "Foundation",
+     "p": 0.086
+    },
+    {
+     "main": "Ender's Game",
+     "p": 0.074
+    },
+    {
+     "main": "Neuromancer",
+     "p": 0.038
+    },
+    {
+     "main": "Do Androids Dream of Electric Sheep?",
+     "p": 0.033
+    },
+    {
+     "main": "The Left Hand of Darkness",
+     "p": 0.03
+    },
+    {
+     "main": "The Hitchhiker's Guide to the Galaxy",
+     "p": 0.026
+    },
+    {
+     "main": "2001: A Space Odyssey",
+     "p": 0.024
+    },
+    {
+     "main": "I, Robot",
+     "p": 0.021
+    },
+    {
+     "main": "Stranger in a Strange Land",
+     "p": 0.0019
+    },
+    {
+     "main": "Slaughterhouse-Five",
+     "p": 0.0016
+    },
+    {
+     "main": "Kindred",
+     "p": 0.0014
+    },
+    {
+     "main": "The Martian Chronicles",
+     "p": 0.0012
+    },
+    {
+     "main": "Twenty Thousand Leagues Under the Seas",
+     "p": 0.0011
+    },
+    {
+     "main": "Starship Troopers",
+     "p": 0.00094
+    },
+    {
+     "main": "Solaris",
+     "p": 0.00081
+    },
+    {
+     "main": "Snow Crash",
+     "p": 0.00071
+    },
+    {
+     "main": "Hyperion",
+     "p": 0.00062
+    },
+    {
+     "main": "The Dispossessed",
+     "p": 0.00054
+    },
+    {
+     "main": "Childhood's End",
+     "p": 0.00047
+    },
+    {
+     "main": "Flowers for Algernon",
+     "p": 0.00041
+    },
+    {
+     "main": "The Invisible Man",
+     "p": 0.00035
+    },
+    {
+     "main": "Journey to the Center of the Earth",
+     "p": 0.00031
+    },
+    {
+     "main": "The Three-Body Problem",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "The Lord of the Rings",
+    "Pride and Prejudice",
+    "Dracula"
+   ]
+  },
+  {
+   "id": "english-literature:classic-horror-novel-or-story",
+   "prompt": "Name a classic horror novel or story.",
+   "topic": "Genre",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Dracula",
+     "p": 0.16
+    },
+    {
+     "main": "Frankenstein",
+     "p": 0.13
+    },
+    {
+     "main": "Strange Case of Dr Jekyll and Mr Hyde",
+     "p": 0.12
+    },
+    {
+     "main": "The Turn of the Screw",
+     "p": 0.1
+    },
+    {
+     "main": "The Haunting of Hill House",
+     "p": 0.086
+    },
+    {
+     "main": "The Shining",
+     "p": 0.074
+    },
+    {
+     "main": "Carmilla",
+     "p": 0.038
+    },
+    {
+     "main": "It",
+     "p": 0.033
+    },
+    {
+     "main": "Carrie",
+     "p": 0.03
+    },
+    {
+     "main": "The Legend of Sleepy Hollow",
+     "p": 0.026
+    },
+    {
+     "main": "The Call of Cthulhu",
+     "p": 0.024
+    },
+    {
+     "main": "The Monkey's Paw",
+     "p": 0.021
+    },
+    {
+     "main": "The Yellow Wallpaper",
+     "p": 0.0019
+    },
+    {
+     "main": "Interview with the Vampire",
+     "p": 0.0016
+    },
+    {
+     "main": "Rosemary's Baby",
+     "p": 0.0014
+    },
+    {
+     "main": "The Exorcist",
+     "p": 0.0012
+    },
+    {
+     "main": "Pet Sematary",
+     "p": 0.0011
+    },
+    {
+     "main": "I Am Legend",
+     "p": 0.00094
+    },
+    {
+     "main": "Something Wicked This Way Comes",
+     "p": 0.00081
+    },
+    {
+     "main": "Coraline",
+     "p": 0.00071
+    },
+    {
+     "main": "The Phantom of the Opera",
+     "p": 0.00062
+    },
+    {
+     "main": "The Woman in Black",
+     "p": 0.00054
+    },
+    {
+     "main": "The Picture of Dorian Gray",
+     "p": 0.00047
+    },
+    {
+     "main": "The Vampyre",
+     "p": 0.00041
+    },
+    {
+     "main": "Salem's Lot",
+     "p": 0.00035
+    },
+    {
+     "main": "The Hound of the Baskervilles",
+     "p": 0.00031
+    },
+    {
+     "main": "We Have Always Lived in the Castle",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Pride and Prejudice",
+    "Little Women",
+    "Anne of Green Gables"
+   ]
+  },
+  {
+   "id": "english-literature:work-of-russian-literature",
+   "prompt": "Name a work of Russian literature.",
+   "topic": "World Literature",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "War and Peace",
+     "p": 0.16
+    },
+    {
+     "main": "Anna Karenina",
+     "p": 0.13
+    },
+    {
+     "main": "Crime and Punishment",
+     "p": 0.12
+    },
+    {
+     "main": "The Brothers Karamazov",
+     "p": 0.1
+    },
+    {
+     "main": "Notes from Underground",
+     "p": 0.086
+    },
+    {
+     "main": "The Death of Ivan Ilyich",
+     "p": 0.074
+    },
+    {
+     "main": "The Idiot",
+     "p": 0.038
+    },
+    {
+     "main": "Dead Souls",
+     "p": 0.033
+    },
+    {
+     "main": "The Overcoat",
+     "p": 0.03
+    },
+    {
+     "main": "Eugene Onegin",
+     "p": 0.026
+    },
+    {
+     "main": "Doctor Zhivago",
+     "p": 0.024
+    },
+    {
+     "main": "The Master and Margarita",
+     "p": 0.021
+    },
+    {
+     "main": "The Nose",
+     "p": 0.0019
+    },
+    {
+     "main": "One Day in the Life of Ivan Denisovich",
+     "p": 0.0016
+    },
+    {
+     "main": "The Gulag Archipelago",
+     "p": 0.0014
+    },
+    {
+     "main": "The Cherry Orchard",
+     "p": 0.0012
+    },
+    {
+     "main": "The Seagull",
+     "p": 0.0011
+    },
+    {
+     "main": "Three Sisters",
+     "p": 0.00094
+    },
+    {
+     "main": "Uncle Vanya",
+     "p": 0.00081
+    },
+    {
+     "main": "Fathers and Sons",
+     "p": 0.00071
+    },
+    {
+     "main": "We",
+     "p": 0.00062
+    },
+    {
+     "main": "Oblomov",
+     "p": 0.00054
+    },
+    {
+     "main": "A Hero of Our Time",
+     "p": 0.00047
+    },
+    {
+     "main": "The Lady with the Dog",
+     "p": 0.00041
+    },
+    {
+     "main": "Demons",
+     "p": 0.00035
+    },
+    {
+     "main": "The Queen of Spades",
+     "p": 0.00031
+    },
+    {
+     "main": "Lolita",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Les Misérables",
+    "Don Quixote",
+    "Madame Bovary"
+   ]
+  },
+  {
+   "id": "english-literature:russian-author",
+   "prompt": "Name a Russian author.",
+   "topic": "World Literature",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Leo Tolstoy",
+     "p": 0.16
+    },
+    {
+     "main": "Fyodor Dostoevsky",
+     "p": 0.13
+    },
+    {
+     "main": "Anton Chekhov",
+     "p": 0.12
+    },
+    {
+     "main": "Alexander Pushkin",
+     "p": 0.1
+    },
+    {
+     "main": "Nikolai Gogol",
+     "p": 0.086
+    },
+    {
+     "main": "Ivan Turgenev",
+     "p": 0.074
+    },
+    {
+     "main": "Boris Pasternak",
+     "p": 0.038
+    },
+    {
+     "main": "Mikhail Bulgakov",
+     "p": 0.033
+    },
+    {
+     "main": "Aleksandr Solzhenitsyn",
+     "p": 0.03
+    },
+    {
+     "main": "Vladimir Nabokov",
+     "p": 0.026
+    },
+    {
+     "main": "Anna Akhmatova",
+     "p": 0.024
+    },
+    {
+     "main": "Mikhail Lermontov",
+     "p": 0.021
+    },
+    {
+     "main": "Maxim Gorky",
+     "p": 0.0019
+    },
+    {
+     "main": "Marina Tsvetaeva",
+     "p": 0.0016
+    },
+    {
+     "main": "Joseph Brodsky",
+     "p": 0.0014
+    },
+    {
+     "main": "Yevgeny Zamyatin",
+     "p": 0.0012
+    },
+    {
+     "main": "Isaac Babel",
+     "p": 0.0011
+    },
+    {
+     "main": "Vladimir Mayakovsky",
+     "p": 0.00094
+    },
+    {
+     "main": "Ivan Goncharov",
+     "p": 0.00081
+    },
+    {
+     "main": "Nikolai Leskov",
+     "p": 0.00071
+    },
+    {
+     "main": "Osip Mandelstam",
+     "p": 0.00062
+    },
+    {
+     "main": "Ayn Rand",
+     "p": 0.00054
+    },
+    {
+     "main": "Vasily Grossman",
+     "p": 0.00047
+    },
+    {
+     "main": "Andrei Bely",
+     "p": 0.00041
+    },
+    {
+     "main": "Ivan Bunin",
+     "p": 0.00035
+    },
+    {
+     "main": "Daniil Kharms",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Victor Hugo",
+    "Franz Kafka",
+    "Miguel de Cervantes"
+   ]
+  },
+  {
+   "id": "english-literature:work-of-french-literature",
+   "prompt": "Name a work of French literature.",
+   "topic": "World Literature",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Les Misérables",
+     "p": 0.16
+    },
+    {
+     "main": "Madame Bovary",
+     "p": 0.13
+    },
+    {
+     "main": "The Count of Monte Cristo",
+     "p": 0.12
+    },
+    {
+     "main": "The Three Musketeers",
+     "p": 0.1
+    },
+    {
+     "main": "The Stranger",
+     "p": 0.086
+    },
+    {
+     "main": "The Little Prince",
+     "p": 0.074
+    },
+    {
+     "main": "The Plague",
+     "p": 0.038
+    },
+    {
+     "main": "Candide",
+     "p": 0.033
+    },
+    {
+     "main": "In Search of Lost Time",
+     "p": 0.03
+    },
+    {
+     "main": "The Hunchback of Notre-Dame",
+     "p": 0.026
+    },
+    {
+     "main": "Germinal",
+     "p": 0.024
+    },
+    {
+     "main": "The Red and the Black",
+     "p": 0.021
+    },
+    {
+     "main": "Père Goriot",
+     "p": 0.0019
+    },
+    {
+     "main": "The Phantom of the Opera",
+     "p": 0.0016
+    },
+    {
+     "main": "Twenty Thousand Leagues Under the Seas",
+     "p": 0.0014
+    },
+    {
+     "main": "Around the World in Eighty Days",
+     "p": 0.0012
+    },
+    {
+     "main": "Dangerous Liaisons",
+     "p": 0.0011
+    },
+    {
+     "main": "Tartuffe",
+     "p": 0.00094
+    },
+    {
+     "main": "Cyrano de Bergerac",
+     "p": 0.00081
+    },
+    {
+     "main": "Les Fleurs du mal",
+     "p": 0.00071
+    },
+    {
+     "main": "No Exit",
+     "p": 0.00062
+    },
+    {
+     "main": "Waiting for Godot",
+     "p": 0.00054
+    },
+    {
+     "main": "The Misanthrope",
+     "p": 0.00047
+    },
+    {
+     "main": "Gargantua and Pantagruel",
+     "p": 0.00041
+    },
+    {
+     "main": "The Second Sex",
+     "p": 0.00035
+    },
+    {
+     "main": "Bonjour Tristesse",
+     "p": 0.00031
+    },
+    {
+     "main": "The Lover",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "War and Peace",
+    "Don Quixote",
+    "Faust"
+   ]
+  },
+  {
+   "id": "english-literature:greek-tragedy-or-comedy",
+   "prompt": "Name a Greek tragedy or comedy.",
+   "topic": "World Literature",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Oedipus Rex",
+     "p": 0.16
+    },
+    {
+     "main": "Antigone",
+     "p": 0.13
+    },
+    {
+     "main": "Medea",
+     "p": 0.12
+    },
+    {
+     "main": "Agamemnon",
+     "p": 0.1
+    },
+    {
+     "main": "The Oresteia",
+     "p": 0.086
+    },
+    {
+     "main": "Lysistrata",
+     "p": 0.074
+    },
+    {
+     "main": "The Libation Bearers",
+     "p": 0.038
+    },
+    {
+     "main": "The Eumenides",
+     "p": 0.033
+    },
+    {
+     "main": "Electra",
+     "p": 0.03
+    },
+    {
+     "main": "The Bacchae",
+     "p": 0.026
+    },
+    {
+     "main": "Prometheus Bound",
+     "p": 0.024
+    },
+    {
+     "main": "The Trojan Women",
+     "p": 0.021
+    },
+    {
+     "main": "Oedipus at Colonus",
+     "p": 0.0019
+    },
+    {
+     "main": "Hippolytus",
+     "p": 0.0016
+    },
+    {
+     "main": "Ajax",
+     "p": 0.0014
+    },
+    {
+     "main": "Philoctetes",
+     "p": 0.0012
+    },
+    {
+     "main": "The Persians",
+     "p": 0.0011
+    },
+    {
+     "main": "Seven Against Thebes",
+     "p": 0.00094
+    },
+    {
+     "main": "Alcestis",
+     "p": 0.00081
+    },
+    {
+     "main": "Iphigenia at Aulis",
+     "p": 0.00071
+    },
+    {
+     "main": "The Frogs",
+     "p": 0.00062
+    },
+    {
+     "main": "The Clouds",
+     "p": 0.00054
+    },
+    {
+     "main": "The Birds",
+     "p": 0.00047
+    },
+    {
+     "main": "The Wasps",
+     "p": 0.00041
+    },
+    {
+     "main": "The Suppliants",
+     "p": 0.00035
+    },
+    {
+     "main": "Women of Trachis",
+     "p": 0.00031
+    },
+    {
+     "main": "Ion",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "The Aeneid",
+    "The Odyssey"
+   ]
+  },
+  {
+   "id": "english-literature:term-from-greek-tragedy",
+   "prompt": "Name a term from Greek tragedy.",
+   "topic": "Drama",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Hamartia",
+     "p": 0.16
+    },
+    {
+     "main": "Catharsis",
+     "p": 0.13
+    },
+    {
+     "main": "Hubris",
+     "p": 0.12
+    },
+    {
+     "main": "Tragic hero",
+     "p": 0.1
+    },
+    {
+     "main": "Chorus",
+     "p": 0.086
+    },
+    {
+     "main": "Deus ex machina",
+     "p": 0.074
+    },
+    {
+     "main": "Anagnorisis",
+     "p": 0.038
+    },
+    {
+     "main": "Peripeteia",
+     "p": 0.033
+    },
+    {
+     "main": "Nemesis",
+     "p": 0.03
+    },
+    {
+     "main": "Pathos",
+     "p": 0.026
+    },
+    {
+     "main": "Mimesis",
+     "p": 0.024
+    },
+    {
+     "main": "Tragic flaw",
+     "p": 0.021
+    },
+    {
+     "main": "Three unities",
+     "p": 0.0019
+    },
+    {
+     "main": "Stichomythia",
+     "p": 0.0016
+    },
+    {
+     "main": "Agon",
+     "p": 0.0014
+    },
+    {
+     "main": "Parodos",
+     "p": 0.0012
+    },
+    {
+     "main": "Stasimon",
+     "p": 0.0011
+    },
+    {
+     "main": "Exodos",
+     "p": 0.00094
+    },
+    {
+     "main": "Strophe",
+     "p": 0.00081
+    },
+    {
+     "main": "Antistrophe",
+     "p": 0.00071
+    },
+    {
+     "main": "Poetics",
+     "p": 0.00062
+    },
+    {
+     "main": "Protagonist",
+     "p": 0.00054
+    },
+    {
+     "main": "Antagonist",
+     "p": 0.00047
+    },
+    {
+     "main": "Skene",
+     "p": 0.00041
+    },
+    {
+     "main": "Orchestra",
+     "p": 0.00035
+    },
+    {
+     "main": "Masks",
+     "p": 0.00031
+    },
+    {
+     "main": "Dionysia",
+     "p": 0.00027
+    },
+    {
+     "main": "Episode",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Sonnet",
+    "Haiku",
+    "Limerick"
+   ]
+  },
+  {
+   "id": "english-literature:famous-line-from-shakespeare",
+   "prompt": "Name a famous line from Shakespeare.",
+   "topic": "Drama",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "To be or not to be",
+     "p": 0.16
+    },
+    {
+     "main": "All the world's a stage",
+     "p": 0.13
+    },
+    {
+     "main": "Wherefore art thou Romeo?",
+     "p": 0.12
+    },
+    {
+     "main": "Et tu, Brute?",
+     "p": 0.1
+    },
+    {
+     "main": "Out, damned spot!",
+     "p": 0.086
+    },
+    {
+     "main": "Something is rotten in the state of Denmark",
+     "p": 0.074
+    },
+    {
+     "main": "A horse! A horse! My kingdom for a horse!",
+     "p": 0.038
+    },
+    {
+     "main": "Now is the winter of our discontent",
+     "p": 0.033
+    },
+    {
+     "main": "Double, double toil and trouble",
+     "p": 0.03
+    },
+    {
+     "main": "Shall I compare thee to a summer's day?",
+     "p": 0.026
+    },
+    {
+     "main": "The lady doth protest too much",
+     "p": 0.024
+    },
+    {
+     "main": "Friends, Romans, countrymen",
+     "p": 0.021
+    },
+    {
+     "main": "Brevity is the soul of wit",
+     "p": 0.0019
+    },
+    {
+     "main": "If music be the food of love, play on",
+     "p": 0.0016
+    },
+    {
+     "main": "Is this a dagger which I see before me?",
+     "p": 0.0014
+    },
+    {
+     "main": "Parting is such sweet sorrow",
+     "p": 0.0012
+    },
+    {
+     "main": "We few, we happy few",
+     "p": 0.0011
+    },
+    {
+     "main": "Tomorrow, and tomorrow, and tomorrow",
+     "p": 0.00094
+    },
+    {
+     "main": "Neither a borrower nor a lender be",
+     "p": 0.00081
+    },
+    {
+     "main": "Alas, poor Yorick",
+     "p": 0.00071
+    },
+    {
+     "main": "Cry havoc",
+     "p": 0.00062
+    },
+    {
+     "main": "Love all, trust a few",
+     "p": 0.00054
+    },
+    {
+     "main": "To thine own self be true",
+     "p": 0.00047
+    },
+    {
+     "main": "Beware the Ides of March",
+     "p": 0.00041
+    },
+    {
+     "main": "What's in a name?",
+     "p": 0.00035
+    },
+    {
+     "main": "The course of true love never did run smooth",
+     "p": 0.00031
+    },
+    {
+     "main": "Some are born great",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Call me Ishmael",
+    "It was the best of times",
+    "Nevermore"
+   ]
+  },
+  {
+   "id": "english-literature:famous-line-of-poetry",
+   "prompt": "Name a famous line of poetry.",
+   "topic": "Poetry",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Two roads diverged in a wood",
+     "p": 0.15
+    },
+    {
+     "main": "Because I could not stop for Death",
+     "p": 0.13
+    },
+    {
+     "main": "Do not go gentle into that good night",
+     "p": 0.11
+    },
+    {
+     "main": "I wandered lonely as a cloud",
+     "p": 0.097
+    },
+    {
+     "main": "Hope is the thing with feathers",
+     "p": 0.084
+    },
+    {
+     "main": "Quoth the Raven, \"Nevermore.\"",
+     "p": 0.072
+    },
+    {
+     "main": "Water, water, everywhere",
+     "p": 0.037
+    },
+    {
+     "main": "Tyger Tyger, burning bright",
+     "p": 0.033
+    },
+    {
+     "main": "How do I love thee? Let me count the ways",
+     "p": 0.029
+    },
+    {
+     "main": "A thing of beauty is a joy for ever",
+     "p": 0.026
+    },
+    {
+     "main": "Things fall apart",
+     "p": 0.023
+    },
+    {
+     "main": "the centre cannot hold",
+     "p": 0.021
+    },
+    {
+     "main": "April is the cruellest month",
+     "p": 0.018
+    },
+    {
+     "main": "I sing the body electric",
+     "p": 0.0018
+    },
+    {
+     "main": "Season of mists and mellow fruitfulness",
+     "p": 0.0016
+    },
+    {
+     "main": "The woods are lovely, dark and deep",
+     "p": 0.0014
+    },
+    {
+     "main": "My mistress' eyes are nothing like the sun",
+     "p": 0.0012
+    },
+    {
+     "main": "Death, be not proud",
+     "p": 0.0011
+    },
+    {
+     "main": "Had we but world enough and time",
+     "p": 0.00092
+    },
+    {
+     "main": "I, too, sing America",
+     "p": 0.0008
+    },
+    {
+     "main": "What happens to a dream deferred?",
+     "p": 0.00069
+    },
+    {
+     "main": "I celebrate myself, and sing myself",
+     "p": 0.0006
+    },
+    {
+     "main": "Look on my Works, ye Mighty, and despair!",
+     "p": 0.00052
+    },
+    {
+     "main": "Rage, rage against the dying of the light",
+     "p": 0.00046
+    },
+    {
+     "main": "Nature's first green is gold",
+     "p": 0.0004
+    },
+    {
+     "main": "So much depends upon a red wheel barrow",
+     "p": 0.00035
+    },
+    {
+     "main": "I measure every Grief I meet",
+     "p": 0.0003
+    }
+   ],
+   "decoys": [
+    "Call me Ishmael",
+    "To be or not to be",
+    "It was a dark and stormy night"
+   ]
+  },
+  {
+   "id": "english-literature:romantic-poet",
+   "prompt": "Name a Romantic poet.",
+   "topic": "Literary History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "William Wordsworth",
+     "p": 0.16
+    },
+    {
+     "main": "Samuel Taylor Coleridge",
+     "p": 0.13
+    },
+    {
+     "main": "John Keats",
+     "p": 0.12
+    },
+    {
+     "main": "Percy Bysshe Shelley",
+     "p": 0.1
+    },
+    {
+     "main": "Lord Byron",
+     "p": 0.086
+    },
+    {
+     "main": "William Blake",
+     "p": 0.074
+    },
+    {
+     "main": "Robert Burns",
+     "p": 0.038
+    },
+    {
+     "main": "John Clare",
+     "p": 0.033
+    },
+    {
+     "main": "Walter Scott",
+     "p": 0.03
+    },
+    {
+     "main": "Felicia Hemans",
+     "p": 0.026
+    },
+    {
+     "main": "Charlotte Smith",
+     "p": 0.024
+    },
+    {
+     "main": "Leigh Hunt",
+     "p": 0.021
+    },
+    {
+     "main": "Thomas De Quincey",
+     "p": 0.0019
+    },
+    {
+     "main": "Dorothy Wordsworth",
+     "p": 0.0016
+    },
+    {
+     "main": "Robert Southey",
+     "p": 0.0014
+    },
+    {
+     "main": "Mary Robinson",
+     "p": 0.0012
+    },
+    {
+     "main": "Letitia Landon",
+     "p": 0.0011
+    },
+    {
+     "main": "Thomas Moore",
+     "p": 0.00094
+    },
+    {
+     "main": "Anna Laetitia Barbauld",
+     "p": 0.00081
+    },
+    {
+     "main": "Thomas Chatterton",
+     "p": 0.00071
+    },
+    {
+     "main": "Lake Poets",
+     "p": 0.00062
+    },
+    {
+     "main": "William Cowper",
+     "p": 0.00054
+    },
+    {
+     "main": "Thomas Hood",
+     "p": 0.00047
+    },
+    {
+     "main": "Johann Wolfgang von Goethe",
+     "p": 0.00041
+    },
+    {
+     "main": "Friedrich Schiller",
+     "p": 0.00035
+    },
+    {
+     "main": "Alexander Pushkin",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "T.S. Eliot",
+    "Sylvia Plath",
+    "Allen Ginsberg"
+   ]
+  },
+  {
+   "id": "english-literature:modernist-writer",
+   "prompt": "Name a Modernist writer.",
+   "topic": "Literary History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "James Joyce",
+     "p": 0.16
+    },
+    {
+     "main": "Virginia Woolf",
+     "p": 0.13
+    },
+    {
+     "main": "T.S. Eliot",
+     "p": 0.12
+    },
+    {
+     "main": "Ezra Pound",
+     "p": 0.1
+    },
+    {
+     "main": "Franz Kafka",
+     "p": 0.086
+    },
+    {
+     "main": "Gertrude Stein",
+     "p": 0.074
+    },
+    {
+     "main": "Marcel Proust",
+     "p": 0.038
+    },
+    {
+     "main": "D.H. Lawrence",
+     "p": 0.033
+    },
+    {
+     "main": "Joseph Conrad",
+     "p": 0.03
+    },
+    {
+     "main": "W.B. Yeats",
+     "p": 0.026
+    },
+    {
+     "main": "Wallace Stevens",
+     "p": 0.024
+    },
+    {
+     "main": "William Carlos Williams",
+     "p": 0.021
+    },
+    {
+     "main": "H.D.",
+     "p": 0.0019
+    },
+    {
+     "main": "Marianne Moore",
+     "p": 0.0016
+    },
+    {
+     "main": "Katherine Mansfield",
+     "p": 0.0014
+    },
+    {
+     "main": "John Dos Passos",
+     "p": 0.0012
+    },
+    {
+     "main": "Ford Madox Ford",
+     "p": 0.0011
+    },
+    {
+     "main": "Djuna Barnes",
+     "p": 0.00094
+    },
+    {
+     "main": "Hart Crane",
+     "p": 0.00081
+    },
+    {
+     "main": "E.E. Cummings",
+     "p": 0.00071
+    },
+    {
+     "main": "Mina Loy",
+     "p": 0.00062
+    },
+    {
+     "main": "Jean Toomer",
+     "p": 0.00054
+    },
+    {
+     "main": "Samuel Beckett",
+     "p": 0.00047
+    },
+    {
+     "main": "Dorothy Richardson",
+     "p": 0.00041
+    },
+    {
+     "main": "Wyndham Lewis",
+     "p": 0.00035
+    },
+    {
+     "main": "Robert Musil",
+     "p": 0.00031
+    },
+    {
+     "main": "Thomas Mann",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Charles Dickens",
+    "Jane Austen",
+    "Geoffrey Chaucer"
+   ]
+  },
+  {
+   "id": "english-literature:writer-or-work-of-the-beat-generation",
+   "prompt": "Name a writer or work of the Beat Generation.",
+   "topic": "Literary History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Jack Kerouac",
+     "p": 0.16
+    },
+    {
+     "main": "Allen Ginsberg",
+     "p": 0.13
+    },
+    {
+     "main": "William S. Burroughs",
+     "p": 0.12
+    },
+    {
+     "main": "On the Road",
+     "p": 0.1
+    },
+    {
+     "main": "Howl",
+     "p": 0.086
+    },
+    {
+     "main": "Naked Lunch",
+     "p": 0.074
+    },
+    {
+     "main": "Neal Cassady",
+     "p": 0.038
+    },
+    {
+     "main": "Lawrence Ferlinghetti",
+     "p": 0.033
+    },
+    {
+     "main": "City Lights Bookstore",
+     "p": 0.03
+    },
+    {
+     "main": "Gregory Corso",
+     "p": 0.026
+    },
+    {
+     "main": "Gary Snyder",
+     "p": 0.024
+    },
+    {
+     "main": "Diane di Prima",
+     "p": 0.021
+    },
+    {
+     "main": "The Dharma Bums",
+     "p": 0.0019
+    },
+    {
+     "main": "Big Sur",
+     "p": 0.0016
+    },
+    {
+     "main": "Six Gallery reading",
+     "p": 0.0014
+    },
+    {
+     "main": "Howl obscenity trial",
+     "p": 0.0012
+    },
+    {
+     "main": "Kaddish",
+     "p": 0.0011
+    },
+    {
+     "main": "Junky",
+     "p": 0.00094
+    },
+    {
+     "main": "LeRoi Jones",
+     "p": 0.00081
+    },
+    {
+     "main": "Anne Waldman",
+     "p": 0.00071
+    },
+    {
+     "main": "Lew Welch",
+     "p": 0.00062
+    },
+    {
+     "main": "Michael McClure",
+     "p": 0.00054
+    },
+    {
+     "main": "Philip Whalen",
+     "p": 0.00047
+    },
+    {
+     "main": "A Coney Island of the Mind",
+     "p": 0.00041
+    },
+    {
+     "main": "Bob Kaufman",
+     "p": 0.00035
+    },
+    {
+     "main": "Herbert Huncke",
+     "p": 0.00031
+    },
+    {
+     "main": "Carolyn Cassady",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "The Great Gatsby",
+    "Lost Generation",
+    "Harlem Renaissance"
+   ]
+  },
+  {
+   "id": "english-literature:southern-gothic-writer-or-work",
+   "prompt": "Name a Southern Gothic writer or work.",
+   "topic": "Literary History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Flannery O'Connor",
+     "p": 0.16
+    },
+    {
+     "main": "William Faulkner",
+     "p": 0.13
+    },
+    {
+     "main": "Carson McCullers",
+     "p": 0.12
+    },
+    {
+     "main": "Truman Capote",
+     "p": 0.1
+    },
+    {
+     "main": "A Good Man Is Hard to Find",
+     "p": 0.086
+    },
+    {
+     "main": "A Rose for Emily",
+     "p": 0.074
+    },
+    {
+     "main": "Eudora Welty",
+     "p": 0.038
+    },
+    {
+     "main": "Cormac McCarthy",
+     "p": 0.033
+    },
+    {
+     "main": "Tennessee Williams",
+     "p": 0.03
+    },
+    {
+     "main": "The Heart Is a Lonely Hunter",
+     "p": 0.026
+    },
+    {
+     "main": "Wise Blood",
+     "p": 0.024
+    },
+    {
+     "main": "Other Voices, Other Rooms",
+     "p": 0.021
+    },
+    {
+     "main": "Child of God",
+     "p": 0.0019
+    },
+    {
+     "main": "Everything That Rises Must Converge",
+     "p": 0.0016
+    },
+    {
+     "main": "Revelation",
+     "p": 0.0014
+    },
+    {
+     "main": "The Member of the Wedding",
+     "p": 0.0012
+    },
+    {
+     "main": "The Ballad of the Sad Café",
+     "p": 0.0011
+    },
+    {
+     "main": "Why I Live at the P.O.",
+     "p": 0.00094
+    },
+    {
+     "main": "Erskine Caldwell",
+     "p": 0.00081
+    },
+    {
+     "main": "Harry Crews",
+     "p": 0.00071
+    },
+    {
+     "main": "Dorothy Allison",
+     "p": 0.00062
+    },
+    {
+     "main": "Bastard Out of Carolina",
+     "p": 0.00054
+    },
+    {
+     "main": "Good Country People",
+     "p": 0.00047
+    },
+    {
+     "main": "The Violent Bear It Away",
+     "p": 0.00041
+    },
+    {
+     "main": "Suddenly, Last Summer",
+     "p": 0.00035
+    },
+    {
+     "main": "Sanctuary",
+     "p": 0.00031
+    },
+    {
+     "main": "Jesmyn Ward",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Little Women",
+    "The Scarlet Letter",
+    "Moby-Dick"
+   ]
+  },
+  {
+   "id": "english-literature:confessional-poet-or-confessional-poem",
+   "prompt": "Name a confessional poet or confessional poem.",
+   "topic": "Literary History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Sylvia Plath",
+     "p": 0.16
+    },
+    {
+     "main": "Robert Lowell",
+     "p": 0.13
+    },
+    {
+     "main": "Anne Sexton",
+     "p": 0.12
+    },
+    {
+     "main": "John Berryman",
+     "p": 0.1
+    },
+    {
+     "main": "Ariel",
+     "p": 0.086
+    },
+    {
+     "main": "Daddy",
+     "p": 0.074
+    },
+    {
+     "main": "Lady Lazarus",
+     "p": 0.038
+    },
+    {
+     "main": "Life Studies",
+     "p": 0.033
+    },
+    {
+     "main": "The Bell Jar",
+     "p": 0.03
+    },
+    {
+     "main": "The Dream Songs",
+     "p": 0.026
+    },
+    {
+     "main": "W.D. Snodgrass",
+     "p": 0.024
+    },
+    {
+     "main": "Heart's Needle",
+     "p": 0.021
+    },
+    {
+     "main": "Live or Die",
+     "p": 0.0019
+    },
+    {
+     "main": "Theodore Roethke",
+     "p": 0.0016
+    },
+    {
+     "main": "Sharon Olds",
+     "p": 0.0014
+    },
+    {
+     "main": "Mirror",
+     "p": 0.0012
+    },
+    {
+     "main": "Morning Song",
+     "p": 0.0011
+    },
+    {
+     "main": "Skunk Hour",
+     "p": 0.00094
+    },
+    {
+     "main": "Her Kind",
+     "p": 0.00081
+    },
+    {
+     "main": "Wanting to Die",
+     "p": 0.00071
+    },
+    {
+     "main": "Tulips",
+     "p": 0.00062
+    },
+    {
+     "main": "For the Union Dead",
+     "p": 0.00054
+    },
+    {
+     "main": "My Last Afternoon with Uncle Devereux Winslow",
+     "p": 0.00047
+    },
+    {
+     "main": "Birthday Letters",
+     "p": 0.00041
+    },
+    {
+     "main": "Adrienne Rich",
+     "p": 0.00035
+    },
+    {
+     "main": "Waking in the Blue",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "The Raven",
+    "Ozymandias",
+    "Ode to a Nightingale"
+   ]
+  },
+  {
+   "id": "english-literature:metaphysical-poet-or-metaphysical-poem",
+   "prompt": "Name a metaphysical poet or metaphysical poem.",
+   "topic": "Literary History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "John Donne",
+     "p": 0.16
+    },
+    {
+     "main": "George Herbert",
+     "p": 0.13
+    },
+    {
+     "main": "Andrew Marvell",
+     "p": 0.12
+    },
+    {
+     "main": "The Flea",
+     "p": 0.1
+    },
+    {
+     "main": "To His Coy Mistress",
+     "p": 0.086
+    },
+    {
+     "main": "Death, Be Not Proud",
+     "p": 0.074
+    },
+    {
+     "main": "Henry Vaughan",
+     "p": 0.038
+    },
+    {
+     "main": "Richard Crashaw",
+     "p": 0.033
+    },
+    {
+     "main": "Holy Sonnets",
+     "p": 0.03
+    },
+    {
+     "main": "A Valediction: Forbidding Mourning",
+     "p": 0.026
+    },
+    {
+     "main": "Easter Wings",
+     "p": 0.024
+    },
+    {
+     "main": "The Collar",
+     "p": 0.021
+    },
+    {
+     "main": "Abraham Cowley",
+     "p": 0.0019
+    },
+    {
+     "main": "Batter My Heart, Three-Person'd God",
+     "p": 0.0016
+    },
+    {
+     "main": "The Sun Rising",
+     "p": 0.0014
+    },
+    {
+     "main": "The Canonization",
+     "p": 0.0012
+    },
+    {
+     "main": "Thomas Traherne",
+     "p": 0.0011
+    },
+    {
+     "main": "Katherine Philips",
+     "p": 0.00094
+    },
+    {
+     "main": "Metaphysical conceit",
+     "p": 0.00081
+    },
+    {
+     "main": "Love (III)",
+     "p": 0.00071
+    },
+    {
+     "main": "The Pulley",
+     "p": 0.00062
+    },
+    {
+     "main": "The Garden",
+     "p": 0.00054
+    },
+    {
+     "main": "The Retreat",
+     "p": 0.00047
+    },
+    {
+     "main": "The Good-Morrow",
+     "p": 0.00041
+    },
+    {
+     "main": "Meditation XVII",
+     "p": 0.00035
+    },
+    {
+     "main": "No Man Is an Island",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Ode on a Grecian Urn",
+    "The Raven",
+    "Howl"
+   ]
+  },
+  {
+   "id": "english-literature:type-of-sonnet-or-a-sonnet-term",
+   "prompt": "Name a type of sonnet or a sonnet term.",
+   "topic": "Poetry",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Shakespearean sonnet",
+     "p": 0.16
+    },
+    {
+     "main": "Petrarchan sonnet",
+     "p": 0.13
+    },
+    {
+     "main": "Spenserian sonnet",
+     "p": 0.12
+    },
+    {
+     "main": "Volta",
+     "p": 0.1
+    },
+    {
+     "main": "Octave",
+     "p": 0.086
+    },
+    {
+     "main": "Sestet",
+     "p": 0.074
+    },
+    {
+     "main": "Italian sonnet",
+     "p": 0.038
+    },
+    {
+     "main": "English sonnet",
+     "p": 0.033
+    },
+    {
+     "main": "Quatrain",
+     "p": 0.03
+    },
+    {
+     "main": "Rhyming couplet",
+     "p": 0.026
+    },
+    {
+     "main": "Iambic pentameter",
+     "p": 0.024
+    },
+    {
+     "main": "Sonnet sequence",
+     "p": 0.021
+    },
+    {
+     "main": "Curtal sonnet",
+     "p": 0.0019
+    },
+    {
+     "main": "Crown of sonnets",
+     "p": 0.0016
+    },
+    {
+     "main": "Miltonic sonnet",
+     "p": 0.0014
+    },
+    {
+     "main": "Terza rima sonnet",
+     "p": 0.0012
+    },
+    {
+     "main": "Astrophel and Stella",
+     "p": 0.0011
+    },
+    {
+     "main": "Amoretti",
+     "p": 0.00094
+    },
+    {
+     "main": "Holy Sonnets",
+     "p": 0.00081
+    },
+    {
+     "main": "Petrarch",
+     "p": 0.00071
+    },
+    {
+     "main": "Thomas Wyatt",
+     "p": 0.00062
+    },
+    {
+     "main": "Henry Howard, Earl of Surrey",
+     "p": 0.00054
+    },
+    {
+     "main": "Sonnets from the Portuguese",
+     "p": 0.00047
+    },
+    {
+     "main": "ABAB CDCD EFEF GG",
+     "p": 0.00041
+    },
+    {
+     "main": "Turn",
+     "p": 0.00035
+    },
+    {
+     "main": "Fourteen lines",
+     "p": 0.00031
+    },
+    {
+     "main": "Caudate sonnet",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Haiku",
+    "Villanelle",
+    "Limerick"
+   ]
+  },
+  {
+   "id": "english-literature:figure-place-or-object-from-arthurian-legend",
+   "prompt": "Name a figure, place, or object from Arthurian legend.",
+   "topic": "Allusion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "King Arthur",
+     "p": 0.16
+    },
+    {
+     "main": "Merlin",
+     "p": 0.13
+    },
+    {
+     "main": "Guinevere",
+     "p": 0.12
+    },
+    {
+     "main": "Lancelot",
+     "p": 0.1
+    },
+    {
+     "main": "Excalibur",
+     "p": 0.086
+    },
+    {
+     "main": "Camelot",
+     "p": 0.074
+    },
+    {
+     "main": "Round Table",
+     "p": 0.038
+    },
+    {
+     "main": "Holy Grail",
+     "p": 0.033
+    },
+    {
+     "main": "Gawain",
+     "p": 0.03
+    },
+    {
+     "main": "Mordred",
+     "p": 0.026
+    },
+    {
+     "main": "Morgan le Fay",
+     "p": 0.024
+    },
+    {
+     "main": "Lady of the Lake",
+     "p": 0.021
+    },
+    {
+     "main": "Galahad",
+     "p": 0.0019
+    },
+    {
+     "main": "Percival",
+     "p": 0.0016
+    },
+    {
+     "main": "Tristan and Isolde",
+     "p": 0.0014
+    },
+    {
+     "main": "Sir Gawain and the Green Knight",
+     "p": 0.0012
+    },
+    {
+     "main": "Le Morte d'Arthur",
+     "p": 0.0011
+    },
+    {
+     "main": "Idylls of the King",
+     "p": 0.00094
+    },
+    {
+     "main": "Avalon",
+     "p": 0.00081
+    },
+    {
+     "main": "Uther Pendragon",
+     "p": 0.00071
+    },
+    {
+     "main": "Sword in the Stone",
+     "p": 0.00062
+    },
+    {
+     "main": "Bedivere",
+     "p": 0.00054
+    },
+    {
+     "main": "Sir Kay",
+     "p": 0.00047
+    },
+    {
+     "main": "Green Knight",
+     "p": 0.00041
+    },
+    {
+     "main": "Fisher King",
+     "p": 0.00035
+    },
+    {
+     "main": "Elaine of Astolat",
+     "p": 0.00031
+    },
+    {
+     "main": "Nimue",
+     "p": 0.00027
+    },
+    {
+     "main": "Thomas Malory",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Robin Hood",
+    "Beowulf",
+    "Odysseus"
+   ]
+  },
+  {
+   "id": "english-literature:biblical-allusion-common-in-literature",
+   "prompt": "Name a Biblical allusion common in literature.",
+   "topic": "Allusion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Garden of Eden",
+     "p": 0.16
+    },
+    {
+     "main": "Forbidden fruit",
+     "p": 0.13
+    },
+    {
+     "main": "Cain and Abel",
+     "p": 0.12
+    },
+    {
+     "main": "Noah's Ark",
+     "p": 0.099
+    },
+    {
+     "main": "David and Goliath",
+     "p": 0.086
+    },
+    {
+     "main": "Prodigal son",
+     "p": 0.074
+    },
+    {
+     "main": "Good Samaritan",
+     "p": 0.038
+    },
+    {
+     "main": "Judas",
+     "p": 0.033
+    },
+    {
+     "main": "Job",
+     "p": 0.03
+    },
+    {
+     "main": "Jonah and the whale",
+     "p": 0.026
+    },
+    {
+     "main": "Samson and Delilah",
+     "p": 0.024
+    },
+    {
+     "main": "Tower of Babel",
+     "p": 0.021
+    },
+    {
+     "main": "Thirty pieces of silver",
+     "p": 0.0019
+    },
+    {
+     "main": "Original sin",
+     "p": 0.0016
+    },
+    {
+     "main": "Exodus",
+     "p": 0.0014
+    },
+    {
+     "main": "Promised Land",
+     "p": 0.0012
+    },
+    {
+     "main": "Apocalypse",
+     "p": 0.0011
+    },
+    {
+     "main": "Armageddon",
+     "p": 0.00094
+    },
+    {
+     "main": "Lazarus",
+     "p": 0.00081
+    },
+    {
+     "main": "Golden calf",
+     "p": 0.00071
+    },
+    {
+     "main": "Mark of Cain",
+     "p": 0.00062
+    },
+    {
+     "main": "Wisdom of Solomon",
+     "p": 0.00054
+    },
+    {
+     "main": "Writing on the wall",
+     "p": 0.00047
+    },
+    {
+     "main": "Loaves and fishes",
+     "p": 0.00041
+    },
+    {
+     "main": "Doubting Thomas",
+     "p": 0.00035
+    },
+    {
+     "main": "Burning bush",
+     "p": 0.00031
+    },
+    {
+     "main": "Parting of the Red Sea",
+     "p": 0.00027
+    },
+    {
+     "main": "Turn the other cheek",
+     "p": 0.00023
+    },
+    {
+     "main": "Alpha and Omega",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Achilles' heel",
+    "Pandora's box",
+    "Trojan horse"
+   ]
+  },
+  {
+   "id": "english-literature:mythological-allusion-common-in-literature",
+   "prompt": "Name a mythological allusion common in literature.",
+   "topic": "Allusion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Achilles' heel",
+     "p": 0.16
+    },
+    {
+     "main": "Pandora's box",
+     "p": 0.13
+    },
+    {
+     "main": "Midas touch",
+     "p": 0.12
+    },
+    {
+     "main": "Trojan horse",
+     "p": 0.099
+    },
+    {
+     "main": "Icarus",
+     "p": 0.086
+    },
+    {
+     "main": "Narcissus",
+     "p": 0.074
+    },
+    {
+     "main": "Sisyphus",
+     "p": 0.038
+    },
+    {
+     "main": "Herculean task",
+     "p": 0.033
+    },
+    {
+     "main": "Oedipus complex",
+     "p": 0.03
+    },
+    {
+     "main": "Promethean",
+     "p": 0.026
+    },
+    {
+     "main": "Siren song",
+     "p": 0.024
+    },
+    {
+     "main": "Tantalus",
+     "p": 0.021
+    },
+    {
+     "main": "Cassandra",
+     "p": 0.0019
+    },
+    {
+     "main": "Nemesis",
+     "p": 0.0016
+    },
+    {
+     "main": "Gordian knot",
+     "p": 0.0014
+    },
+    {
+     "main": "Between Scylla and Charybdis",
+     "p": 0.0012
+    },
+    {
+     "main": "Medusa",
+     "p": 0.0011
+    },
+    {
+     "main": "Labyrinth",
+     "p": 0.00094
+    },
+    {
+     "main": "Golden Fleece",
+     "p": 0.00081
+    },
+    {
+     "main": "Elysium",
+     "p": 0.00071
+    },
+    {
+     "main": "Odyssey",
+     "p": 0.00062
+    },
+    {
+     "main": "Olympian",
+     "p": 0.00054
+    },
+    {
+     "main": "Hydra",
+     "p": 0.00047
+    },
+    {
+     "main": "Orpheus",
+     "p": 0.00041
+    },
+    {
+     "main": "Persephone",
+     "p": 0.00035
+    },
+    {
+     "main": "Atlas",
+     "p": 0.00031
+    },
+    {
+     "main": "Cupid's arrow",
+     "p": 0.00027
+    },
+    {
+     "main": "Trojan War",
+     "p": 0.00023
+    },
+    {
+     "main": "Augean stables",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Garden of Eden",
+    "Noah's Ark",
+    "Prodigal son"
+   ]
+  },
+  {
+   "id": "english-literature:narrative-technique",
+   "prompt": "Name a narrative technique.",
+   "topic": "Narration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Flashback",
+     "p": 0.16
+    },
+    {
+     "main": "Foreshadowing",
+     "p": 0.13
+    },
+    {
+     "main": "In medias res",
+     "p": 0.12
+    },
+    {
+     "main": "Frame story",
+     "p": 0.1
+    },
+    {
+     "main": "Stream of consciousness",
+     "p": 0.086
+    },
+    {
+     "main": "Unreliable narrator",
+     "p": 0.074
+    },
+    {
+     "main": "Epistolary form",
+     "p": 0.038
+    },
+    {
+     "main": "Nonlinear narrative",
+     "p": 0.033
+    },
+    {
+     "main": "Multiple narrators",
+     "p": 0.03
+    },
+    {
+     "main": "Cliffhanger",
+     "p": 0.026
+    },
+    {
+     "main": "Flash-forward",
+     "p": 0.024
+    },
+    {
+     "main": "Red herring",
+     "p": 0.021
+    },
+    {
+     "main": "Chekhov's gun",
+     "p": 0.0019
+    },
+    {
+     "main": "Interior monologue",
+     "p": 0.0016
+    },
+    {
+     "main": "Free indirect discourse",
+     "p": 0.0014
+    },
+    {
+     "main": "Metafiction",
+     "p": 0.0012
+    },
+    {
+     "main": "Story within a story",
+     "p": 0.0011
+    },
+    {
+     "main": "Framing device",
+     "p": 0.00094
+    },
+    {
+     "main": "Dramatic irony",
+     "p": 0.00081
+    },
+    {
+     "main": "Plot twist",
+     "p": 0.00071
+    },
+    {
+     "main": "Parallel plots",
+     "p": 0.00062
+    },
+    {
+     "main": "Montage",
+     "p": 0.00054
+    },
+    {
+     "main": "Unreliable chronology",
+     "p": 0.00047
+    },
+    {
+     "main": "Breaking the fourth wall",
+     "p": 0.00041
+    },
+    {
+     "main": "Withholding information",
+     "p": 0.00035
+    },
+    {
+     "main": "Circular narrative",
+     "p": 0.00031
+    },
+    {
+     "main": "Vignettes",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Iambic pentameter",
+    "Rhyme scheme",
+    "Caesura"
+   ]
+  },
+  {
+   "id": "english-literature:classic-childrens-book",
+   "prompt": "Name a classic children's book.",
+   "topic": "Genre",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Alice's Adventures in Wonderland",
+     "p": 0.16
+    },
+    {
+     "main": "Charlotte's Web",
+     "p": 0.13
+    },
+    {
+     "main": "The Wind in the Willows",
+     "p": 0.12
+    },
+    {
+     "main": "Peter Pan",
+     "p": 0.1
+    },
+    {
+     "main": "Winnie-the-Pooh",
+     "p": 0.086
+    },
+    {
+     "main": "The Secret Garden",
+     "p": 0.074
+    },
+    {
+     "main": "Black Beauty",
+     "p": 0.038
+    },
+    {
+     "main": "Treasure Island",
+     "p": 0.033
+    },
+    {
+     "main": "The Jungle Book",
+     "p": 0.03
+    },
+    {
+     "main": "Anne of Green Gables",
+     "p": 0.026
+    },
+    {
+     "main": "The Wonderful Wizard of Oz",
+     "p": 0.024
+    },
+    {
+     "main": "Where the Wild Things Are",
+     "p": 0.021
+    },
+    {
+     "main": "Matilda",
+     "p": 0.0019
+    },
+    {
+     "main": "A Wrinkle in Time",
+     "p": 0.0016
+    },
+    {
+     "main": "Bridge to Terabithia",
+     "p": 0.0014
+    },
+    {
+     "main": "Charlie and the Chocolate Factory",
+     "p": 0.0012
+    },
+    {
+     "main": "Heidi",
+     "p": 0.0011
+    },
+    {
+     "main": "Pinocchio",
+     "p": 0.00094
+    },
+    {
+     "main": "The Lion, the Witch and the Wardrobe",
+     "p": 0.00081
+    },
+    {
+     "main": "Hatchet",
+     "p": 0.00071
+    },
+    {
+     "main": "The Velveteen Rabbit",
+     "p": 0.00062
+    },
+    {
+     "main": "Goodnight Moon",
+     "p": 0.00054
+    },
+    {
+     "main": "Stuart Little",
+     "p": 0.00047
+    },
+    {
+     "main": "The Cat in the Hat",
+     "p": 0.00041
+    },
+    {
+     "main": "Mary Poppins",
+     "p": 0.00035
+    },
+    {
+     "main": "The Phantom Tollbooth",
+     "p": 0.00031
+    },
+    {
+     "main": "Island of the Blue Dolphins",
+     "p": 0.00027
+    },
+    {
+     "main": "Tuck Everlasting",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Moby-Dick",
+    "War and Peace",
+    "Ulysses"
+   ]
+  },
+  {
+   "id": "english-literature:young-adult-novel",
+   "prompt": "Name a young adult novel.",
+   "topic": "Genre",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Outsiders",
+     "p": 0.16
+    },
+    {
+     "main": "The Hunger Games",
+     "p": 0.13
+    },
+    {
+     "main": "Speak",
+     "p": 0.12
+    },
+    {
+     "main": "The Giver",
+     "p": 0.1
+    },
+    {
+     "main": "Holes",
+     "p": 0.086
+    },
+    {
+     "main": "The Fault in Our Stars",
+     "p": 0.074
+    },
+    {
+     "main": "The Hate U Give",
+     "p": 0.038
+    },
+    {
+     "main": "Looking for Alaska",
+     "p": 0.033
+    },
+    {
+     "main": "The Perks of Being a Wallflower",
+     "p": 0.03
+    },
+    {
+     "main": "Divergent",
+     "p": 0.026
+    },
+    {
+     "main": "Twilight",
+     "p": 0.024
+    },
+    {
+     "main": "Percy Jackson and the Olympians",
+     "p": 0.021
+    },
+    {
+     "main": "Monster",
+     "p": 0.0019
+    },
+    {
+     "main": "Long Way Down",
+     "p": 0.0016
+    },
+    {
+     "main": "Number the Stars",
+     "p": 0.0014
+    },
+    {
+     "main": "Esperanza Rising",
+     "p": 0.0012
+    },
+    {
+     "main": "Wonder",
+     "p": 0.0011
+    },
+    {
+     "main": "Thirteen Reasons Why",
+     "p": 0.00094
+    },
+    {
+     "main": "The Book Thief",
+     "p": 0.00081
+    },
+    {
+     "main": "I Am the Messenger",
+     "p": 0.00071
+    },
+    {
+     "main": "Ender's Game",
+     "p": 0.00062
+    },
+    {
+     "main": "The House on Mango Street",
+     "p": 0.00054
+    },
+    {
+     "main": "Eleanor & Park",
+     "p": 0.00047
+    },
+    {
+     "main": "Aristotle and Dante Discover the Secrets of the Universe",
+     "p": 0.00041
+    },
+    {
+     "main": "The Absolutely True Diary of a Part-Time Indian",
+     "p": 0.00035
+    },
+    {
+     "main": "Ghost",
+     "p": 0.00031
+    },
+    {
+     "main": "Maze Runner",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Moby-Dick",
+    "Middlemarch",
+    "Ulysses"
+   ]
+  },
+  {
+   "id": "english-literature:famous-couple-from-literature",
+   "prompt": "Name a famous couple from literature.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Romeo and Juliet",
+     "p": 0.16
+    },
+    {
+     "main": "Elizabeth Bennet and Mr. Darcy",
+     "p": 0.13
+    },
+    {
+     "main": "Heathcliff and Catherine",
+     "p": 0.12
+    },
+    {
+     "main": "Jane Eyre and Mr. Rochester",
+     "p": 0.1
+    },
+    {
+     "main": "Gatsby and Daisy",
+     "p": 0.086
+    },
+    {
+     "main": "Tristan and Isolde",
+     "p": 0.074
+    },
+    {
+     "main": "Lancelot and Guinevere",
+     "p": 0.038
+    },
+    {
+     "main": "Odysseus and Penelope",
+     "p": 0.033
+    },
+    {
+     "main": "Antony and Cleopatra",
+     "p": 0.03
+    },
+    {
+     "main": "Anna Karenina and Vronsky",
+     "p": 0.026
+    },
+    {
+     "main": "Scarlett O'Hara and Rhett Butler",
+     "p": 0.024
+    },
+    {
+     "main": "Orpheus and Eurydice",
+     "p": 0.021
+    },
+    {
+     "main": "Paris and Helen",
+     "p": 0.0019
+    },
+    {
+     "main": "Beatrice and Benedick",
+     "p": 0.0016
+    },
+    {
+     "main": "Westley and Buttercup",
+     "p": 0.0014
+    },
+    {
+     "main": "Noah and Allie",
+     "p": 0.0012
+    },
+    {
+     "main": "Hester Prynne and Arthur Dimmesdale",
+     "p": 0.0011
+    },
+    {
+     "main": "Pyramus and Thisbe",
+     "p": 0.00094
+    },
+    {
+     "main": "Ron and Hermione",
+     "p": 0.00081
+    },
+    {
+     "main": "Katniss and Peeta",
+     "p": 0.00071
+    },
+    {
+     "main": "Janie and Tea Cake",
+     "p": 0.00062
+    },
+    {
+     "main": "Lyra and Will",
+     "p": 0.00054
+    },
+    {
+     "main": "Emma and Mr. Knightley",
+     "p": 0.00047
+    },
+    {
+     "main": "Anne Elliot and Captain Wentworth",
+     "p": 0.00041
+    },
+    {
+     "main": "Troilus and Cressida",
+     "p": 0.00035
+    },
+    {
+     "main": "Dante and Beatrice",
+     "p": 0.00031
+    },
+    {
+     "main": "Abelard and Heloise",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Batman and Robin",
+    "Sherlock and Watson",
+    "Frodo and Sam"
+   ]
+  },
+  {
+   "id": "english-literature:famous-animal-character-from-literature",
+   "prompt": "Name a famous animal character from literature.",
+   "topic": "Character",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Moby Dick",
+     "p": 0.16
+    },
+    {
+     "main": "Charlotte",
+     "p": 0.13
+    },
+    {
+     "main": "Wilbur",
+     "p": 0.12
+    },
+    {
+     "main": "Aslan",
+     "p": 0.099
+    },
+    {
+     "main": "Black Beauty",
+     "p": 0.086
+    },
+    {
+     "main": "White Rabbit",
+     "p": 0.074
+    },
+    {
+     "main": "Cheshire Cat",
+     "p": 0.038
+    },
+    {
+     "main": "Buck",
+     "p": 0.033
+    },
+    {
+     "main": "White Fang",
+     "p": 0.03
+    },
+    {
+     "main": "Napoleon",
+     "p": 0.026
+    },
+    {
+     "main": "Shere Khan",
+     "p": 0.024
+    },
+    {
+     "main": "Baloo",
+     "p": 0.021
+    },
+    {
+     "main": "Bagheera",
+     "p": 0.0019
+    },
+    {
+     "main": "Boxer",
+     "p": 0.0016
+    },
+    {
+     "main": "Old Yeller",
+     "p": 0.0014
+    },
+    {
+     "main": "Hedwig",
+     "p": 0.0012
+    },
+    {
+     "main": "Toto",
+     "p": 0.0011
+    },
+    {
+     "main": "Rikki-Tikki-Tavi",
+     "p": 0.00094
+    },
+    {
+     "main": "Peter Rabbit",
+     "p": 0.00081
+    },
+    {
+     "main": "Mr. Toad",
+     "p": 0.00071
+    },
+    {
+     "main": "Hazel",
+     "p": 0.00062
+    },
+    {
+     "main": "Lassie",
+     "p": 0.00054
+    },
+    {
+     "main": "Argos",
+     "p": 0.00047
+    },
+    {
+     "main": "Smaug",
+     "p": 0.00041
+    },
+    {
+     "main": "Winnie-the-Pooh",
+     "p": 0.00035
+    },
+    {
+     "main": "Paddington Bear",
+     "p": 0.00031
+    },
+    {
+     "main": "Stuart Little",
+     "p": 0.00027
+    },
+    {
+     "main": "Templeton",
+     "p": 0.00023
+    },
+    {
+     "main": "Mrs. Frisby",
+     "p": 0.0002
+    },
+    {
+     "main": "Babe",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Mickey Mouse",
+    "Garfield",
+    "Scooby-Doo"
+   ]
+  },
+  {
+   "id": "english-literature:frequently-banned-or-challenged-book",
+   "prompt": "Name a frequently banned or challenged book.",
+   "topic": "Literary History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "To Kill a Mockingbird",
+     "p": 0.16
+    },
+    {
+     "main": "The Catcher in the Rye",
+     "p": 0.13
+    },
+    {
+     "main": "Adventures of Huckleberry Finn",
+     "p": 0.12
+    },
+    {
+     "main": "Of Mice and Men",
+     "p": 0.099
+    },
+    {
+     "main": "1984",
+     "p": 0.086
+    },
+    {
+     "main": "Brave New World",
+     "p": 0.074
+    },
+    {
+     "main": "The Bluest Eye",
+     "p": 0.038
+    },
+    {
+     "main": "Beloved",
+     "p": 0.033
+    },
+    {
+     "main": "The Color Purple",
+     "p": 0.03
+    },
+    {
+     "main": "Fahrenheit 451",
+     "p": 0.026
+    },
+    {
+     "main": "The Hate U Give",
+     "p": 0.024
+    },
+    {
+     "main": "The Handmaid's Tale",
+     "p": 0.021
+    },
+    {
+     "main": "Lolita",
+     "p": 0.0019
+    },
+    {
+     "main": "Ulysses",
+     "p": 0.0016
+    },
+    {
+     "main": "Gender Queer",
+     "p": 0.0014
+    },
+    {
+     "main": "Speak",
+     "p": 0.0012
+    },
+    {
+     "main": "Captain Underpants",
+     "p": 0.0011
+    },
+    {
+     "main": "And Tango Makes Three",
+     "p": 0.00094
+    },
+    {
+     "main": "Harry Potter",
+     "p": 0.00081
+    },
+    {
+     "main": "Maus",
+     "p": 0.00071
+    },
+    {
+     "main": "Lady Chatterley's Lover",
+     "p": 0.00062
+    },
+    {
+     "main": "Tropic of Cancer",
+     "p": 0.00054
+    },
+    {
+     "main": "Howl",
+     "p": 0.00047
+    },
+    {
+     "main": "Slaughterhouse-Five",
+     "p": 0.00041
+    },
+    {
+     "main": "The Kite Runner",
+     "p": 0.00035
+    },
+    {
+     "main": "Thirteen Reasons Why",
+     "p": 0.00031
+    },
+    {
+     "main": "The Absolutely True Diary of a Part-Time Indian",
+     "p": 0.00027
+    },
+    {
+     "main": "Animal Farm",
+     "p": 0.00023
+    },
+    {
+     "main": "The Grapes of Wrath",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Goodnight Moon",
+    "The Very Hungry Caterpillar",
+    "Green Eggs and Ham"
+   ]
+  },
+  {
+   "id": "english-literature:woman-poet",
+   "prompt": "Name a woman poet.",
+   "topic": "Poetry",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Emily Dickinson",
+     "p": 0.16
+    },
+    {
+     "main": "Sylvia Plath",
+     "p": 0.13
+    },
+    {
+     "main": "Maya Angelou",
+     "p": 0.12
+    },
+    {
+     "main": "Elizabeth Barrett Browning",
+     "p": 0.1
+    },
+    {
+     "main": "Christina Rossetti",
+     "p": 0.086
+    },
+    {
+     "main": "Sappho",
+     "p": 0.074
+    },
+    {
+     "main": "Gwendolyn Brooks",
+     "p": 0.038
+    },
+    {
+     "main": "Elizabeth Bishop",
+     "p": 0.033
+    },
+    {
+     "main": "Mary Oliver",
+     "p": 0.03
+    },
+    {
+     "main": "Adrienne Rich",
+     "p": 0.026
+    },
+    {
+     "main": "Anne Sexton",
+     "p": 0.024
+    },
+    {
+     "main": "Edna St. Vincent Millay",
+     "p": 0.021
+    },
+    {
+     "main": "Phillis Wheatley",
+     "p": 0.0019
+    },
+    {
+     "main": "Anne Bradstreet",
+     "p": 0.0016
+    },
+    {
+     "main": "Rita Dove",
+     "p": 0.0014
+    },
+    {
+     "main": "Louise Glück",
+     "p": 0.0012
+    },
+    {
+     "main": "Amanda Gorman",
+     "p": 0.0011
+    },
+    {
+     "main": "Audre Lorde",
+     "p": 0.00094
+    },
+    {
+     "main": "Joy Harjo",
+     "p": 0.00081
+    },
+    {
+     "main": "Marianne Moore",
+     "p": 0.00071
+    },
+    {
+     "main": "Lucille Clifton",
+     "p": 0.00062
+    },
+    {
+     "main": "Rupi Kaur",
+     "p": 0.00054
+    },
+    {
+     "main": "Wisława Szymborska",
+     "p": 0.00047
+    },
+    {
+     "main": "Gabriela Mistral",
+     "p": 0.00041
+    },
+    {
+     "main": "Sara Teasdale",
+     "p": 0.00035
+    },
+    {
+     "main": "Amy Lowell",
+     "p": 0.00031
+    },
+    {
+     "main": "Ada Limón",
+     "p": 0.00027
+    },
+    {
+     "main": "Naomi Shihab Nye",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Robert Frost",
+    "Walt Whitman",
+    "Langston Hughes"
+   ]
+  },
+  {
+   "id": "english-literature:person-place-or-term-from-shakespeares-world",
+   "prompt": "Name a person, place, or term from Shakespeare's world.",
+   "topic": "Drama",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Globe Theatre",
+     "p": 0.16
+    },
+    {
+     "main": "Stratford-upon-Avon",
+     "p": 0.13
+    },
+    {
+     "main": "First Folio",
+     "p": 0.12
+    },
+    {
+     "main": "Anne Hathaway",
+     "p": 0.1
+    },
+    {
+     "main": "Groundlings",
+     "p": 0.086
+    },
+    {
+     "main": "Elizabethan era",
+     "p": 0.074
+    },
+    {
+     "main": "Lord Chamberlain's Men",
+     "p": 0.038
+    },
+    {
+     "main": "King's Men",
+     "p": 0.033
+    },
+    {
+     "main": "Blank verse",
+     "p": 0.03
+    },
+    {
+     "main": "Christopher Marlowe",
+     "p": 0.026
+    },
+    {
+     "main": "Ben Jonson",
+     "p": 0.024
+    },
+    {
+     "main": "Queen Elizabeth I",
+     "p": 0.021
+    },
+    {
+     "main": "Holinshed's Chronicles",
+     "p": 0.0019
+    },
+    {
+     "main": "Plutarch",
+     "p": 0.0016
+    },
+    {
+     "main": "Jacobean era",
+     "p": 0.0014
+    },
+    {
+     "main": "Blackfriars Theatre",
+     "p": 0.0012
+    },
+    {
+     "main": "Quarto",
+     "p": 0.0011
+    },
+    {
+     "main": "Hamnet",
+     "p": 0.00094
+    },
+    {
+     "main": "King James I",
+     "p": 0.00081
+    },
+    {
+     "main": "Authorship question",
+     "p": 0.00071
+    },
+    {
+     "main": "Earl of Oxford",
+     "p": 0.00062
+    },
+    {
+     "main": "Rose Theatre",
+     "p": 0.00054
+    },
+    {
+     "main": "Richard Burbage",
+     "p": 0.00047
+    },
+    {
+     "main": "Will Kempe",
+     "p": 0.00041
+    },
+    {
+     "main": "Iambic pentameter",
+     "p": 0.00035
+    },
+    {
+     "main": "Bankside",
+     "p": 0.00031
+    },
+    {
+     "main": "Tiring house",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Broadway",
+    "West End musicals",
+    "Hollywood"
+   ]
+  },
+  {
+   "id": "english-literature:english-renaissance-writer-or-work",
+   "prompt": "Name an English Renaissance writer or work.",
+   "topic": "Literary History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Christopher Marlowe",
+     "p": 0.16
+    },
+    {
+     "main": "Edmund Spenser",
+     "p": 0.13
+    },
+    {
+     "main": "Philip Sidney",
+     "p": 0.12
+    },
+    {
+     "main": "Ben Jonson",
+     "p": 0.1
+    },
+    {
+     "main": "The Faerie Queene",
+     "p": 0.086
+    },
+    {
+     "main": "Doctor Faustus",
+     "p": 0.074
+    },
+    {
+     "main": "Thomas Kyd",
+     "p": 0.038
+    },
+    {
+     "main": "Walter Raleigh",
+     "p": 0.033
+    },
+    {
+     "main": "Thomas Wyatt",
+     "p": 0.03
+    },
+    {
+     "main": "Thomas More",
+     "p": 0.026
+    },
+    {
+     "main": "Francis Bacon",
+     "p": 0.024
+    },
+    {
+     "main": "Utopia",
+     "p": 0.021
+    },
+    {
+     "main": "John Webster",
+     "p": 0.0019
+    },
+    {
+     "main": "Thomas Middleton",
+     "p": 0.0016
+    },
+    {
+     "main": "John Lyly",
+     "p": 0.0014
+    },
+    {
+     "main": "Robert Greene",
+     "p": 0.0012
+    },
+    {
+     "main": "Thomas Nashe",
+     "p": 0.0011
+    },
+    {
+     "main": "Mary Sidney",
+     "p": 0.00094
+    },
+    {
+     "main": "Aemilia Lanyer",
+     "p": 0.00081
+    },
+    {
+     "main": "Volpone",
+     "p": 0.00071
+    },
+    {
+     "main": "Arcadia",
+     "p": 0.00062
+    },
+    {
+     "main": "The Spanish Tragedy",
+     "p": 0.00054
+    },
+    {
+     "main": "The Duchess of Malfi",
+     "p": 0.00047
+    },
+    {
+     "main": "Tamburlaine",
+     "p": 0.00041
+    },
+    {
+     "main": "Astrophel and Stella",
+     "p": 0.00035
+    },
+    {
+     "main": "Henry Howard, Earl of Surrey",
+     "p": 0.00031
+    },
+    {
+     "main": "The Passionate Shepherd to His Love",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "John Keats",
+    "Charles Dickens",
+    "Jane Austen"
+   ]
+  },
+  {
+   "id": "english-literature:work-by-john-milton-or-a-figure",
+   "prompt": "Name a work by John Milton or a figure in Paradise Lost.",
+   "topic": "Literary History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Paradise Lost",
+     "p": 0.16
+    },
+    {
+     "main": "Paradise Regained",
+     "p": 0.13
+    },
+    {
+     "main": "Satan",
+     "p": 0.12
+    },
+    {
+     "main": "Adam",
+     "p": 0.1
+    },
+    {
+     "main": "Eve",
+     "p": 0.086
+    },
+    {
+     "main": "Lycidas",
+     "p": 0.074
+    },
+    {
+     "main": "Samson Agonistes",
+     "p": 0.038
+    },
+    {
+     "main": "Areopagitica",
+     "p": 0.033
+    },
+    {
+     "main": "On His Blindness",
+     "p": 0.03
+    },
+    {
+     "main": "Beelzebub",
+     "p": 0.026
+    },
+    {
+     "main": "Pandemonium",
+     "p": 0.024
+    },
+    {
+     "main": "The Son",
+     "p": 0.021
+    },
+    {
+     "main": "L'Allegro",
+     "p": 0.0019
+    },
+    {
+     "main": "Il Penseroso",
+     "p": 0.0016
+    },
+    {
+     "main": "Comus",
+     "p": 0.0014
+    },
+    {
+     "main": "On the Morning of Christ's Nativity",
+     "p": 0.0012
+    },
+    {
+     "main": "Raphael",
+     "p": 0.0011
+    },
+    {
+     "main": "Michael",
+     "p": 0.00094
+    },
+    {
+     "main": "Gabriel",
+     "p": 0.00081
+    },
+    {
+     "main": "Sin",
+     "p": 0.00071
+    },
+    {
+     "main": "Death",
+     "p": 0.00062
+    },
+    {
+     "main": "Belial",
+     "p": 0.00054
+    },
+    {
+     "main": "Moloch",
+     "p": 0.00047
+    },
+    {
+     "main": "Mammon",
+     "p": 0.00041
+    },
+    {
+     "main": "Uriel",
+     "p": 0.00035
+    },
+    {
+     "main": "Abdiel",
+     "p": 0.00031
+    },
+    {
+     "main": "Chaos",
+     "p": 0.00027
+    },
+    {
+     "main": "To justify the ways of God to men",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "The Divine Comedy",
+    "The Faerie Queene",
+    "Beowulf"
+   ]
+  },
+  {
+   "id": "english-literature:part-or-figure-of-dantes-divine-comedy",
+   "prompt": "Name a part or figure of Dante's Divine Comedy.",
+   "topic": "Literary History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Inferno",
+     "p": 0.16
+    },
+    {
+     "main": "Purgatorio",
+     "p": 0.13
+    },
+    {
+     "main": "Paradiso",
+     "p": 0.12
+    },
+    {
+     "main": "Virgil",
+     "p": 0.099
+    },
+    {
+     "main": "Beatrice",
+     "p": 0.086
+    },
+    {
+     "main": "Nine circles of Hell",
+     "p": 0.074
+    },
+    {
+     "main": "Limbo",
+     "p": 0.038
+    },
+    {
+     "main": "Lucifer",
+     "p": 0.033
+    },
+    {
+     "main": "Charon",
+     "p": 0.03
+    },
+    {
+     "main": "Paolo and Francesca",
+     "p": 0.026
+    },
+    {
+     "main": "Abandon all hope, ye who enter here",
+     "p": 0.024
+    },
+    {
+     "main": "Terza rima",
+     "p": 0.021
+    },
+    {
+     "main": "Minos",
+     "p": 0.0019
+    },
+    {
+     "main": "Cerberus",
+     "p": 0.0016
+    },
+    {
+     "main": "Ulysses",
+     "p": 0.0014
+    },
+    {
+     "main": "Brutus",
+     "p": 0.0012
+    },
+    {
+     "main": "Cassius",
+     "p": 0.0011
+    },
+    {
+     "main": "Judas",
+     "p": 0.00094
+    },
+    {
+     "main": "City of Dis",
+     "p": 0.00081
+    },
+    {
+     "main": "Lust",
+     "p": 0.00071
+    },
+    {
+     "main": "Gluttony",
+     "p": 0.00062
+    },
+    {
+     "main": "Greed",
+     "p": 0.00054
+    },
+    {
+     "main": "Wrath",
+     "p": 0.00047
+    },
+    {
+     "main": "Heresy",
+     "p": 0.00041
+    },
+    {
+     "main": "Violence",
+     "p": 0.00035
+    },
+    {
+     "main": "Fraud",
+     "p": 0.00031
+    },
+    {
+     "main": "Treachery",
+     "p": 0.00027
+    },
+    {
+     "main": "Mount Purgatory",
+     "p": 0.00023
+    },
+    {
+     "main": "Count Ugolino",
+     "p": 0.0002
+    },
+    {
+     "main": "Dark wood",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Paradise Lost",
+    "The Aeneid",
+    "Beowulf"
+   ]
+  },
+  {
+   "id": "english-literature:classic-work-of-asian-or-middle-eastern",
+   "prompt": "Name a classic work of Asian or Middle Eastern literature.",
+   "topic": "World Literature",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "The Tale of Genji",
+     "p": 0.16
+    },
+    {
+     "main": "Journey to the West",
+     "p": 0.13
+    },
+    {
+     "main": "One Thousand and One Nights",
+     "p": 0.12
+    },
+    {
+     "main": "Epic of Gilgamesh",
+     "p": 0.1
+    },
+    {
+     "main": "The Art of War",
+     "p": 0.086
+    },
+    {
+     "main": "Tao Te Ching",
+     "p": 0.074
+    },
+    {
+     "main": "Dream of the Red Chamber",
+     "p": 0.038
+    },
+    {
+     "main": "Romance of the Three Kingdoms",
+     "p": 0.033
+    },
+    {
+     "main": "Water Margin",
+     "p": 0.03
+    },
+    {
+     "main": "Bhagavad Gita",
+     "p": 0.026
+    },
+    {
+     "main": "Mahabharata",
+     "p": 0.024
+    },
+    {
+     "main": "Ramayana",
+     "p": 0.021
+    },
+    {
+     "main": "The Pillow Book",
+     "p": 0.0019
+    },
+    {
+     "main": "Bashō's haiku",
+     "p": 0.0016
+    },
+    {
+     "main": "Rumi's Masnavi",
+     "p": 0.0014
+    },
+    {
+     "main": "Gitanjali",
+     "p": 0.0012
+    },
+    {
+     "main": "The Analects",
+     "p": 0.0011
+    },
+    {
+     "main": "Shahnameh",
+     "p": 0.00094
+    },
+    {
+     "main": "Rubaiyat of Omar Khayyam",
+     "p": 0.00081
+    },
+    {
+     "main": "The Conference of the Birds",
+     "p": 0.00071
+    },
+    {
+     "main": "The Narrow Road to the Deep North",
+     "p": 0.00062
+    },
+    {
+     "main": "Kokinshū",
+     "p": 0.00054
+    },
+    {
+     "main": "Hojoki",
+     "p": 0.00047
+    },
+    {
+     "main": "Shakuntala",
+     "p": 0.00041
+    },
+    {
+     "main": "Panchatantra",
+     "p": 0.00035
+    },
+    {
+     "main": "The Book of Songs",
+     "p": 0.00031
+    },
+    {
+     "main": "Tale of the Heike",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "The Iliad",
+    "Beowulf",
+    "Don Quixote"
+   ]
+  },
+  {
+   "id": "english-literature:famous-short-story-writer",
+   "prompt": "Name a famous short story writer.",
+   "topic": "Prose Fiction",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Edgar Allan Poe",
+     "p": 0.16
+    },
+    {
+     "main": "O. Henry",
+     "p": 0.13
+    },
+    {
+     "main": "Anton Chekhov",
+     "p": 0.12
+    },
+    {
+     "main": "Alice Munro",
+     "p": 0.1
+    },
+    {
+     "main": "Flannery O'Connor",
+     "p": 0.086
+    },
+    {
+     "main": "Shirley Jackson",
+     "p": 0.074
+    },
+    {
+     "main": "Raymond Carver",
+     "p": 0.038
+    },
+    {
+     "main": "Katherine Mansfield",
+     "p": 0.033
+    },
+    {
+     "main": "Jorge Luis Borges",
+     "p": 0.03
+    },
+    {
+     "main": "Ray Bradbury",
+     "p": 0.026
+    },
+    {
+     "main": "Kate Chopin",
+     "p": 0.024
+    },
+    {
+     "main": "Guy de Maupassant",
+     "p": 0.021
+    },
+    {
+     "main": "Nathaniel Hawthorne",
+     "p": 0.0019
+    },
+    {
+     "main": "Saki",
+     "p": 0.0016
+    },
+    {
+     "main": "Jhumpa Lahiri",
+     "p": 0.0014
+    },
+    {
+     "main": "George Saunders",
+     "p": 0.0012
+    },
+    {
+     "main": "Lorrie Moore",
+     "p": 0.0011
+    },
+    {
+     "main": "John Cheever",
+     "p": 0.00094
+    },
+    {
+     "main": "Ted Chiang",
+     "p": 0.00081
+    },
+    {
+     "main": "Washington Irving",
+     "p": 0.00071
+    },
+    {
+     "main": "James Joyce",
+     "p": 0.00062
+    },
+    {
+     "main": "Ernest Hemingway",
+     "p": 0.00054
+    },
+    {
+     "main": "Franz Kafka",
+     "p": 0.00047
+    },
+    {
+     "main": "Isaac Babel",
+     "p": 0.00041
+    },
+    {
+     "main": "Grace Paley",
+     "p": 0.00035
+    },
+    {
+     "main": "Edwidge Danticat",
+     "p": 0.00031
+    },
+    {
+     "main": "Sandra Cisneros",
+     "p": 0.00027
+    },
+    {
+     "main": "Ambrose Bierce",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Jane Austen",
+    "Charlotte Brontë",
+    "Herman Melville"
+   ]
+  },
+  {
+   "id": "english-literature:poem-by-robert-frost",
+   "prompt": "Name a poem by Robert Frost.",
+   "topic": "Poetry",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "The Road Not Taken",
+     "p": 0.16
+    },
+    {
+     "main": "Stopping by Woods on a Snowy Evening",
+     "p": 0.13
+    },
+    {
+     "main": "Mending Wall",
+     "p": 0.12
+    },
+    {
+     "main": "Fire and Ice",
+     "p": 0.1
+    },
+    {
+     "main": "Nothing Gold Can Stay",
+     "p": 0.086
+    },
+    {
+     "main": "Birches",
+     "p": 0.074
+    },
+    {
+     "main": "Out, Out—",
+     "p": 0.038
+    },
+    {
+     "main": "Acquainted with the Night",
+     "p": 0.033
+    },
+    {
+     "main": "Design",
+     "p": 0.03
+    },
+    {
+     "main": "After Apple-Picking",
+     "p": 0.026
+    },
+    {
+     "main": "The Death of the Hired Man",
+     "p": 0.024
+    },
+    {
+     "main": "Home Burial",
+     "p": 0.021
+    },
+    {
+     "main": "The Gift Outright",
+     "p": 0.0019
+    },
+    {
+     "main": "Desert Places",
+     "p": 0.0016
+    },
+    {
+     "main": "Once by the Pacific",
+     "p": 0.0014
+    },
+    {
+     "main": "The Oven Bird",
+     "p": 0.0012
+    },
+    {
+     "main": "Provide, Provide",
+     "p": 0.0011
+    },
+    {
+     "main": "Directive",
+     "p": 0.00094
+    },
+    {
+     "main": "The Silken Tent",
+     "p": 0.00081
+    },
+    {
+     "main": "Dust of Snow",
+     "p": 0.00071
+    },
+    {
+     "main": "A Time to Talk",
+     "p": 0.00062
+    },
+    {
+     "main": "The Pasture",
+     "p": 0.00054
+    },
+    {
+     "main": "Neither Out Far Nor In Deep",
+     "p": 0.00047
+    },
+    {
+     "main": "Tree at My Window",
+     "p": 0.00041
+    },
+    {
+     "main": "The Wood-Pile",
+     "p": 0.00035
+    },
+    {
+     "main": "Never Again Would Birds' Song Be the Same",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "The Raven",
+    "Leaves of Grass",
+    "Ozymandias"
+   ]
+  },
+  {
+   "id": "english-literature:poem-by-emily-dickinson",
+   "prompt": "Name a poem by Emily Dickinson.",
+   "topic": "Poetry",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Because I could not stop for Death",
+     "p": 0.16
+    },
+    {
+     "main": "Hope is the thing with feathers",
+     "p": 0.13
+    },
+    {
+     "main": "I heard a Fly buzz when I died",
+     "p": 0.12
+    },
+    {
+     "main": "I'm Nobody! Who are you?",
+     "p": 0.1
+    },
+    {
+     "main": "Success is counted sweetest",
+     "p": 0.086
+    },
+    {
+     "main": "There's a certain Slant of light",
+     "p": 0.074
+    },
+    {
+     "main": "Tell all the truth but tell it slant",
+     "p": 0.038
+    },
+    {
+     "main": "A narrow Fellow in the Grass",
+     "p": 0.033
+    },
+    {
+     "main": "I felt a Funeral, in my Brain",
+     "p": 0.03
+    },
+    {
+     "main": "Much Madness is divinest Sense",
+     "p": 0.026
+    },
+    {
+     "main": "The Soul selects her own Society",
+     "p": 0.024
+    },
+    {
+     "main": "My Life had stood a Loaded Gun",
+     "p": 0.021
+    },
+    {
+     "main": "Wild Nights",
+     "p": 0.0019
+    },
+    {
+     "main": "I taste a liquor never brewed",
+     "p": 0.0016
+    },
+    {
+     "main": "After great pain, a formal feeling comes",
+     "p": 0.0014
+    },
+    {
+     "main": "This is my letter to the World",
+     "p": 0.0012
+    },
+    {
+     "main": "The Brain is wider than the Sky",
+     "p": 0.0011
+    },
+    {
+     "main": "Some keep the Sabbath going to Church",
+     "p": 0.00094
+    },
+    {
+     "main": "I dwell in Possibility",
+     "p": 0.00081
+    },
+    {
+     "main": "Safe in their Alabaster Chambers",
+     "p": 0.00071
+    },
+    {
+     "main": "It was not Death, for I stood up",
+     "p": 0.00062
+    },
+    {
+     "main": "The Bustle in a House",
+     "p": 0.00054
+    },
+    {
+     "main": "Apparently with no surprise",
+     "p": 0.00047
+    },
+    {
+     "main": "If I can stop one heart from breaking",
+     "p": 0.00041
+    },
+    {
+     "main": "Exultation is the going",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "The Road Not Taken",
+    "Annabel Lee",
+    "O Captain! My Captain!"
+   ]
+  },
+  {
+   "id": "english-literature:work-by-walt-whitman",
+   "prompt": "Name a work by Walt Whitman.",
+   "topic": "Poetry",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Leaves of Grass",
+     "p": 0.16
+    },
+    {
+     "main": "Song of Myself",
+     "p": 0.13
+    },
+    {
+     "main": "O Captain! My Captain!",
+     "p": 0.12
+    },
+    {
+     "main": "I Hear America Singing",
+     "p": 0.1
+    },
+    {
+     "main": "When Lilacs Last in the Dooryard Bloom'd",
+     "p": 0.086
+    },
+    {
+     "main": "Crossing Brooklyn Ferry",
+     "p": 0.074
+    },
+    {
+     "main": "I Sing the Body Electric",
+     "p": 0.038
+    },
+    {
+     "main": "Out of the Cradle Endlessly Rocking",
+     "p": 0.033
+    },
+    {
+     "main": "A Noiseless Patient Spider",
+     "p": 0.03
+    },
+    {
+     "main": "When I Heard the Learn'd Astronomer",
+     "p": 0.026
+    },
+    {
+     "main": "Beat! Beat! Drums!",
+     "p": 0.024
+    },
+    {
+     "main": "O Me! O Life!",
+     "p": 0.021
+    },
+    {
+     "main": "Democratic Vistas",
+     "p": 0.0019
+    },
+    {
+     "main": "Specimen Days",
+     "p": 0.0016
+    },
+    {
+     "main": "Pioneers! O Pioneers!",
+     "p": 0.0014
+    },
+    {
+     "main": "Mannahatta",
+     "p": 0.0012
+    },
+    {
+     "main": "Calamus",
+     "p": 0.0011
+    },
+    {
+     "main": "Drum-Taps",
+     "p": 0.00094
+    },
+    {
+     "main": "The Wound-Dresser",
+     "p": 0.00081
+    },
+    {
+     "main": "To a Locomotive in Winter",
+     "p": 0.00071
+    },
+    {
+     "main": "Song of the Open Road",
+     "p": 0.00062
+    },
+    {
+     "main": "Passage to India",
+     "p": 0.00054
+    },
+    {
+     "main": "Miracles",
+     "p": 0.00047
+    },
+    {
+     "main": "There Was a Child Went Forth",
+     "p": 0.00041
+    },
+    {
+     "main": "Franklin Evans",
+     "p": 0.00035
+    },
+    {
+     "main": "A Clear Midnight",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Because I could not stop for Death",
+    "The Raven",
+    "Howl"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-great-gatsby",
+   "prompt": "Name a character from The Great Gatsby.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Jay Gatsby",
+     "aliases": [
+      "James Gatz"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Daisy Buchanan",
+     "p": 0.13
+    },
+    {
+     "main": "Nick Carraway",
+     "p": 0.12
+    },
+    {
+     "main": "Tom Buchanan",
+     "p": 0.1
+    },
+    {
+     "main": "Jordan Baker",
+     "p": 0.086
+    },
+    {
+     "main": "Myrtle Wilson",
+     "p": 0.074
+    },
+    {
+     "main": "George Wilson",
+     "p": 0.038
+    },
+    {
+     "main": "Meyer Wolfsheim",
+     "p": 0.034
+    },
+    {
+     "main": "Owl Eyes",
+     "p": 0.03
+    },
+    {
+     "main": "Klipspringer",
+     "p": 0.027
+    },
+    {
+     "main": "Dan Cody",
+     "p": 0.024
+    },
+    {
+     "main": "Henry Gatz",
+     "p": 0.021
+    },
+    {
+     "main": "Pammy Buchanan",
+     "p": 0.0019
+    },
+    {
+     "main": "Catherine",
+     "p": 0.0016
+    },
+    {
+     "main": "Michaelis",
+     "p": 0.0014
+    },
+    {
+     "main": "Mr. McKee",
+     "p": 0.0012
+    },
+    {
+     "main": "Mrs. McKee",
+     "p": 0.0011
+    },
+    {
+     "main": "Dr. T.J. Eckleburg",
+     "p": 0.00094
+    },
+    {
+     "main": "Ella Kaye",
+     "p": 0.00082
+    },
+    {
+     "main": "Rosy Rosenthal",
+     "p": 0.00071
+    },
+    {
+     "main": "Mr. Sloane",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Holden Caulfield",
+    "Atticus Finch",
+    "Hester Prynne"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-to-kill-a-mockingbird",
+   "prompt": "Name a character from To Kill a Mockingbird.",
+   "topic": "Character",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Scout Finch",
+     "p": 0.16
+    },
+    {
+     "main": "Atticus Finch",
+     "p": 0.13
+    },
+    {
+     "main": "Jem Finch",
+     "p": 0.12
+    },
+    {
+     "main": "Boo Radley",
+     "p": 0.1
+    },
+    {
+     "main": "Tom Robinson",
+     "p": 0.086
+    },
+    {
+     "main": "Bob Ewell",
+     "p": 0.074
+    },
+    {
+     "main": "Mayella Ewell",
+     "p": 0.038
+    },
+    {
+     "main": "Calpurnia",
+     "p": 0.033
+    },
+    {
+     "main": "Dill Harris",
+     "p": 0.03
+    },
+    {
+     "main": "Miss Maudie Atkinson",
+     "p": 0.026
+    },
+    {
+     "main": "Aunt Alexandra",
+     "p": 0.024
+    },
+    {
+     "main": "Heck Tate",
+     "p": 0.021
+    },
+    {
+     "main": "Mrs. Dubose",
+     "p": 0.0019
+    },
+    {
+     "main": "Judge Taylor",
+     "p": 0.0016
+    },
+    {
+     "main": "Walter Cunningham",
+     "p": 0.0014
+    },
+    {
+     "main": "Dolphus Raymond",
+     "p": 0.0012
+    },
+    {
+     "main": "Link Deas",
+     "p": 0.0011
+    },
+    {
+     "main": "Reverend Sykes",
+     "p": 0.00094
+    },
+    {
+     "main": "Miss Caroline Fisher",
+     "p": 0.00081
+    },
+    {
+     "main": "Mr. Underwood",
+     "p": 0.00071
+    },
+    {
+     "main": "Miss Stephanie Crawford",
+     "p": 0.00062
+    },
+    {
+     "main": "Nathan Radley",
+     "p": 0.00054
+    },
+    {
+     "main": "Uncle Jack",
+     "p": 0.00047
+    },
+    {
+     "main": "Helen Robinson",
+     "p": 0.00041
+    },
+    {
+     "main": "Zeebo",
+     "p": 0.00035
+    },
+    {
+     "main": "Lula",
+     "p": 0.00031
+    },
+    {
+     "main": "Francis Hancock",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Holden Caulfield",
+    "Huckleberry Finn",
+    "Jay Gatsby"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-symbol-from-lord-of-the",
+   "prompt": "Name a character or symbol from Lord of the Flies.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ralph",
+     "p": 0.16
+    },
+    {
+     "main": "Piggy",
+     "p": 0.13
+    },
+    {
+     "main": "Jack",
+     "p": 0.12
+    },
+    {
+     "main": "Simon",
+     "p": 0.1
+    },
+    {
+     "main": "Roger",
+     "p": 0.086
+    },
+    {
+     "main": "The conch",
+     "p": 0.074
+    },
+    {
+     "main": "Sam and Eric",
+     "aliases": [
+      "Samneric"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "The Lord of the Flies",
+     "p": 0.033
+    },
+    {
+     "main": "The beast",
+     "p": 0.03
+    },
+    {
+     "main": "Piggy's glasses",
+     "p": 0.027
+    },
+    {
+     "main": "The naval officer",
+     "p": 0.024
+    },
+    {
+     "main": "The littluns",
+     "p": 0.021
+    },
+    {
+     "main": "Percival",
+     "p": 0.0019
+    },
+    {
+     "main": "Maurice",
+     "p": 0.0016
+    },
+    {
+     "main": "Robert",
+     "p": 0.0014
+    },
+    {
+     "main": "Henry",
+     "p": 0.0012
+    },
+    {
+     "main": "Johnny",
+     "p": 0.0011
+    },
+    {
+     "main": "The signal fire",
+     "p": 0.00094
+    },
+    {
+     "main": "The pig's head",
+     "p": 0.00082
+    },
+    {
+     "main": "The parachutist",
+     "p": 0.00071
+    },
+    {
+     "main": "Castle Rock",
+     "p": 0.00062
+    },
+    {
+     "main": "The choir",
+     "p": 0.00054
+    },
+    {
+     "main": "The biguns",
+     "p": 0.00047
+    },
+    {
+     "main": "The island",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ponyboy",
+    "Holden Caulfield",
+    "Gene Forrester"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-odyssey",
+   "prompt": "Name a character from The Odyssey.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Odysseus",
+     "p": 0.16
+    },
+    {
+     "main": "Penelope",
+     "p": 0.13
+    },
+    {
+     "main": "Telemachus",
+     "p": 0.12
+    },
+    {
+     "main": "Athena",
+     "p": 0.099
+    },
+    {
+     "main": "Poseidon",
+     "p": 0.086
+    },
+    {
+     "main": "Cyclops",
+     "aliases": [
+      "Polyphemus"
+     ],
+     "p": 0.074
+    },
+    {
+     "main": "Circe",
+     "p": 0.038
+    },
+    {
+     "main": "Calypso",
+     "p": 0.033
+    },
+    {
+     "main": "Zeus",
+     "p": 0.03
+    },
+    {
+     "main": "Sirens",
+     "p": 0.026
+    },
+    {
+     "main": "Scylla",
+     "p": 0.024
+    },
+    {
+     "main": "Charybdis",
+     "p": 0.021
+    },
+    {
+     "main": "Eumaeus",
+     "p": 0.0019
+    },
+    {
+     "main": "Argos",
+     "p": 0.0016
+    },
+    {
+     "main": "Antinous",
+     "p": 0.0014
+    },
+    {
+     "main": "Eurymachus",
+     "p": 0.0012
+    },
+    {
+     "main": "Nausicaa",
+     "p": 0.0011
+    },
+    {
+     "main": "Alcinous",
+     "p": 0.00094
+    },
+    {
+     "main": "Laertes",
+     "p": 0.00081
+    },
+    {
+     "main": "Hermes",
+     "p": 0.00071
+    },
+    {
+     "main": "Tiresias",
+     "p": 0.00062
+    },
+    {
+     "main": "Aeolus",
+     "p": 0.00054
+    },
+    {
+     "main": "Lotus-Eaters",
+     "p": 0.00047
+    },
+    {
+     "main": "Suitors",
+     "p": 0.00041
+    },
+    {
+     "main": "Eurycleia",
+     "p": 0.00035
+    },
+    {
+     "main": "Arete",
+     "p": 0.00031
+    },
+    {
+     "main": "Mentor",
+     "p": 0.00027
+    },
+    {
+     "main": "Helios",
+     "p": 0.00023
+    },
+    {
+     "main": "Laestrygonians",
+     "p": 0.0002
+    },
+    {
+     "main": "Melanthius",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Achilles",
+    "Aeneas",
+    "Beowulf"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-pride-and-prejudice",
+   "prompt": "Name a character from Pride and Prejudice.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Elizabeth Bennet",
+     "p": 0.16
+    },
+    {
+     "main": "Mr. Darcy",
+     "p": 0.13
+    },
+    {
+     "main": "Jane Bennet",
+     "p": 0.12
+    },
+    {
+     "main": "Mr. Bingley",
+     "p": 0.1
+    },
+    {
+     "main": "Mr. Wickham",
+     "p": 0.086
+    },
+    {
+     "main": "Mrs. Bennet",
+     "p": 0.074
+    },
+    {
+     "main": "Mr. Bennet",
+     "p": 0.038
+    },
+    {
+     "main": "Lydia Bennet",
+     "p": 0.033
+    },
+    {
+     "main": "Mr. Collins",
+     "p": 0.03
+    },
+    {
+     "main": "Lady Catherine de Bourgh",
+     "p": 0.026
+    },
+    {
+     "main": "Charlotte Lucas",
+     "p": 0.024
+    },
+    {
+     "main": "Caroline Bingley",
+     "p": 0.021
+    },
+    {
+     "main": "Mary Bennet",
+     "p": 0.0019
+    },
+    {
+     "main": "Kitty Bennet",
+     "p": 0.0016
+    },
+    {
+     "main": "Georgiana Darcy",
+     "p": 0.0014
+    },
+    {
+     "main": "Mr. Gardiner",
+     "p": 0.0012
+    },
+    {
+     "main": "Mrs. Gardiner",
+     "p": 0.0011
+    },
+    {
+     "main": "Anne de Bourgh",
+     "p": 0.00094
+    },
+    {
+     "main": "Colonel Fitzwilliam",
+     "p": 0.00081
+    },
+    {
+     "main": "Sir William Lucas",
+     "p": 0.00071
+    },
+    {
+     "main": "Mrs. Phillips",
+     "p": 0.00062
+    },
+    {
+     "main": "Louisa Hurst",
+     "p": 0.00054
+    },
+    {
+     "main": "Pemberley",
+     "p": 0.00047
+    },
+    {
+     "main": "Longbourn",
+     "p": 0.00041
+    },
+    {
+     "main": "Netherfield",
+     "p": 0.00035
+    },
+    {
+     "main": "Rosings",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Emma Woodhouse",
+    "Jane Eyre",
+    "Heathcliff"
+   ]
+  },
+  {
+   "id": "english-literature:character-place-or-symbol-from-of-mice",
+   "prompt": "Name a character, place, or symbol from Of Mice and Men.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "George Milton",
+     "p": 0.16
+    },
+    {
+     "main": "Lennie Small",
+     "p": 0.13
+    },
+    {
+     "main": "Candy",
+     "p": 0.12
+    },
+    {
+     "main": "Curley",
+     "p": 0.1
+    },
+    {
+     "main": "Curley's wife",
+     "p": 0.086
+    },
+    {
+     "main": "Crooks",
+     "p": 0.074
+    },
+    {
+     "main": "Slim",
+     "p": 0.038
+    },
+    {
+     "main": "Carlson",
+     "p": 0.033
+    },
+    {
+     "main": "The Boss",
+     "p": 0.03
+    },
+    {
+     "main": "Whit",
+     "p": 0.026
+    },
+    {
+     "main": "Aunt Clara",
+     "p": 0.024
+    },
+    {
+     "main": "Candy's dog",
+     "p": 0.021
+    },
+    {
+     "main": "Lennie's puppy",
+     "p": 0.0019
+    },
+    {
+     "main": "The rabbits",
+     "p": 0.0016
+    },
+    {
+     "main": "The dream farm",
+     "p": 0.0014
+    },
+    {
+     "main": "Soledad",
+     "p": 0.0012
+    },
+    {
+     "main": "Salinas River",
+     "p": 0.0011
+    },
+    {
+     "main": "The bunkhouse",
+     "p": 0.00094
+    },
+    {
+     "main": "Weed",
+     "p": 0.00081
+    },
+    {
+     "main": "The dead mouse",
+     "p": 0.00071
+    },
+    {
+     "main": "Crooks's room",
+     "p": 0.00062
+    },
+    {
+     "main": "Luger",
+     "p": 0.00054
+    },
+    {
+     "main": "The heron",
+     "p": 0.00047
+    },
+    {
+     "main": "The water snake",
+     "p": 0.00041
+    },
+    {
+     "main": "Living off the fatta the lan'",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Tom Joad",
+    "Atticus Finch",
+    "Holden Caulfield"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-term-from-1984",
+   "prompt": "Name a character or term from 1984.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Winston Smith",
+     "p": 0.16
+    },
+    {
+     "main": "Julia",
+     "p": 0.13
+    },
+    {
+     "main": "O'Brien",
+     "p": 0.12
+    },
+    {
+     "main": "Big Brother",
+     "p": 0.099
+    },
+    {
+     "main": "Room 101",
+     "p": 0.086
+    },
+    {
+     "main": "Thought Police",
+     "p": 0.074
+    },
+    {
+     "main": "Emmanuel Goldstein",
+     "p": 0.038
+    },
+    {
+     "main": "Parsons",
+     "p": 0.033
+    },
+    {
+     "main": "Syme",
+     "p": 0.03
+    },
+    {
+     "main": "Mr. Charrington",
+     "p": 0.026
+    },
+    {
+     "main": "Newspeak",
+     "p": 0.024
+    },
+    {
+     "main": "Doublethink",
+     "p": 0.021
+    },
+    {
+     "main": "Ministry of Truth",
+     "p": 0.0019
+    },
+    {
+     "main": "Telescreen",
+     "p": 0.0016
+    },
+    {
+     "main": "Two Minutes Hate",
+     "p": 0.0014
+    },
+    {
+     "main": "Oceania",
+     "p": 0.0012
+    },
+    {
+     "main": "Inner Party",
+     "p": 0.0011
+    },
+    {
+     "main": "Proles",
+     "p": 0.00094
+    },
+    {
+     "main": "Victory Gin",
+     "p": 0.00081
+    },
+    {
+     "main": "Thoughtcrime",
+     "p": 0.00071
+    },
+    {
+     "main": "Ministry of Love",
+     "p": 0.00062
+    },
+    {
+     "main": "Junior Anti-Sex League",
+     "p": 0.00054
+    },
+    {
+     "main": "Eurasia",
+     "p": 0.00047
+    },
+    {
+     "main": "Eastasia",
+     "p": 0.00041
+    },
+    {
+     "main": "Memory hole",
+     "p": 0.00035
+    },
+    {
+     "main": "War is peace",
+     "p": 0.00031
+    },
+    {
+     "main": "Unperson",
+     "p": 0.00027
+    },
+    {
+     "main": "Ingsoc",
+     "p": 0.00023
+    },
+    {
+     "main": "Airstrip One",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Napoleon",
+    "Mustapha Mond",
+    "Guy Montag"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-place-from-frankenstein",
+   "prompt": "Name a character or place from Frankenstein.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Victor Frankenstein",
+     "p": 0.16
+    },
+    {
+     "main": "The Creature",
+     "p": 0.13
+    },
+    {
+     "main": "Elizabeth Lavenza",
+     "p": 0.12
+    },
+    {
+     "main": "Henry Clerval",
+     "p": 0.1
+    },
+    {
+     "main": "Robert Walton",
+     "p": 0.086
+    },
+    {
+     "main": "William Frankenstein",
+     "p": 0.074
+    },
+    {
+     "main": "Justine Moritz",
+     "p": 0.038
+    },
+    {
+     "main": "Alphonse Frankenstein",
+     "p": 0.033
+    },
+    {
+     "main": "De Lacey family",
+     "p": 0.03
+    },
+    {
+     "main": "Safie",
+     "p": 0.026
+    },
+    {
+     "main": "Felix De Lacey",
+     "p": 0.024
+    },
+    {
+     "main": "Ingolstadt",
+     "p": 0.021
+    },
+    {
+     "main": "Agatha De Lacey",
+     "p": 0.0019
+    },
+    {
+     "main": "Caroline Beaufort",
+     "p": 0.0016
+    },
+    {
+     "main": "Margaret Saville",
+     "p": 0.0014
+    },
+    {
+     "main": "Mr. Kirwin",
+     "p": 0.0012
+    },
+    {
+     "main": "M. Waldman",
+     "p": 0.0011
+    },
+    {
+     "main": "M. Krempe",
+     "p": 0.00094
+    },
+    {
+     "main": "Ernest Frankenstein",
+     "p": 0.00081
+    },
+    {
+     "main": "The Arctic",
+     "p": 0.00071
+    },
+    {
+     "main": "Geneva",
+     "p": 0.00062
+    },
+    {
+     "main": "Mont Blanc",
+     "p": 0.00054
+    },
+    {
+     "main": "Orkney Islands",
+     "p": 0.00047
+    },
+    {
+     "main": "The female creature",
+     "p": 0.00041
+    },
+    {
+     "main": "Paradise Lost",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Count Dracula",
+    "Dr. Jekyll",
+    "Dorian Gray"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-symbol-from-the-catcher-in",
+   "prompt": "Name a character or symbol from The Catcher in the Rye.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Holden Caulfield",
+     "p": 0.16
+    },
+    {
+     "main": "Phoebe Caulfield",
+     "p": 0.13
+    },
+    {
+     "main": "Allie Caulfield",
+     "p": 0.12
+    },
+    {
+     "main": "D.B. Caulfield",
+     "p": 0.1
+    },
+    {
+     "main": "Stradlater",
+     "p": 0.086
+    },
+    {
+     "main": "Ackley",
+     "p": 0.074
+    },
+    {
+     "main": "Jane Gallagher",
+     "p": 0.038
+    },
+    {
+     "main": "Sally Hayes",
+     "p": 0.033
+    },
+    {
+     "main": "Mr. Antolini",
+     "p": 0.03
+    },
+    {
+     "main": "Mr. Spencer",
+     "p": 0.026
+    },
+    {
+     "main": "Sunny",
+     "p": 0.024
+    },
+    {
+     "main": "Maurice",
+     "p": 0.021
+    },
+    {
+     "main": "Carl Luce",
+     "p": 0.0019
+    },
+    {
+     "main": "The ducks in Central Park",
+     "p": 0.0016
+    },
+    {
+     "main": "The red hunting hat",
+     "p": 0.0014
+    },
+    {
+     "main": "The carousel",
+     "p": 0.0012
+    },
+    {
+     "main": "Pencey Prep",
+     "p": 0.0011
+    },
+    {
+     "main": "Museum of Natural History",
+     "p": 0.00094
+    },
+    {
+     "main": "Allie's baseball mitt",
+     "p": 0.00081
+    },
+    {
+     "main": "Phonies",
+     "p": 0.00071
+    },
+    {
+     "main": "Catcher in the rye",
+     "p": 0.00062
+    },
+    {
+     "main": "Ernie's nightclub",
+     "p": 0.00054
+    },
+    {
+     "main": "Faith Cavendish",
+     "p": 0.00047
+    },
+    {
+     "main": "Old Ossenburger",
+     "p": 0.00041
+    },
+    {
+     "main": "Mrs. Morrow",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Gene Forrester",
+    "Ponyboy Curtis",
+    "Jay Gatsby"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-symbol-from-animal-farm",
+   "prompt": "Name a character or symbol from Animal Farm.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Napoleon",
+     "p": 0.16
+    },
+    {
+     "main": "Snowball",
+     "p": 0.13
+    },
+    {
+     "main": "Boxer",
+     "p": 0.12
+    },
+    {
+     "main": "Squealer",
+     "p": 0.1
+    },
+    {
+     "main": "Old Major",
+     "p": 0.086
+    },
+    {
+     "main": "Benjamin",
+     "p": 0.074
+    },
+    {
+     "main": "Clover",
+     "p": 0.038
+    },
+    {
+     "main": "Mollie",
+     "p": 0.033
+    },
+    {
+     "main": "Moses",
+     "p": 0.03
+    },
+    {
+     "main": "Mr. Jones",
+     "p": 0.026
+    },
+    {
+     "main": "Mr. Pilkington",
+     "p": 0.024
+    },
+    {
+     "main": "Mr. Frederick",
+     "p": 0.021
+    },
+    {
+     "main": "Muriel",
+     "p": 0.0019
+    },
+    {
+     "main": "Minimus",
+     "p": 0.0016
+    },
+    {
+     "main": "The dogs",
+     "p": 0.0014
+    },
+    {
+     "main": "Mr. Whymper",
+     "p": 0.0012
+    },
+    {
+     "main": "The windmill",
+     "p": 0.0011
+    },
+    {
+     "main": "Seven Commandments",
+     "p": 0.00094
+    },
+    {
+     "main": "Beasts of England",
+     "p": 0.00081
+    },
+    {
+     "main": "Manor Farm",
+     "p": 0.00071
+    },
+    {
+     "main": "Sugarcandy Mountain",
+     "p": 0.00062
+    },
+    {
+     "main": "All animals are equal",
+     "p": 0.00054
+    },
+    {
+     "main": "Four legs good, two legs bad",
+     "p": 0.00047
+    },
+    {
+     "main": "The sheep",
+     "p": 0.00041
+    },
+    {
+     "main": "Battle of the Cowshed",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Winston Smith",
+    "Big Brother",
+    "Mustapha Mond"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-crucible",
+   "prompt": "Name a character from The Crucible.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "John Proctor",
+     "p": 0.16
+    },
+    {
+     "main": "Elizabeth Proctor",
+     "p": 0.13
+    },
+    {
+     "main": "Abigail Williams",
+     "p": 0.12
+    },
+    {
+     "main": "Reverend Parris",
+     "p": 0.1
+    },
+    {
+     "main": "Reverend Hale",
+     "p": 0.086
+    },
+    {
+     "main": "Tituba",
+     "p": 0.074
+    },
+    {
+     "main": "Judge Danforth",
+     "p": 0.038
+    },
+    {
+     "main": "Giles Corey",
+     "p": 0.033
+    },
+    {
+     "main": "Rebecca Nurse",
+     "p": 0.03
+    },
+    {
+     "main": "Mary Warren",
+     "p": 0.027
+    },
+    {
+     "main": "Betty Parris",
+     "p": 0.024
+    },
+    {
+     "main": "Thomas Putnam",
+     "p": 0.021
+    },
+    {
+     "main": "Ann Putnam",
+     "p": 0.0019
+    },
+    {
+     "main": "Francis Nurse",
+     "p": 0.0016
+    },
+    {
+     "main": "Judge Hathorne",
+     "p": 0.0014
+    },
+    {
+     "main": "Ezekiel Cheever",
+     "p": 0.0012
+    },
+    {
+     "main": "Marshal Herrick",
+     "p": 0.0011
+    },
+    {
+     "main": "Martha Corey",
+     "p": 0.00094
+    },
+    {
+     "main": "Mercy Lewis",
+     "p": 0.00082
+    },
+    {
+     "main": "Susanna Walcott",
+     "p": 0.00071
+    },
+    {
+     "main": "Sarah Good",
+     "p": 0.00062
+    },
+    {
+     "main": "Ruth Putnam",
+     "p": 0.00054
+    },
+    {
+     "main": "The poppet",
+     "p": 0.00047
+    },
+    {
+     "main": "Goody Osburn",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Hester Prynne",
+    "Willy Loman",
+    "Blanche DuBois"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-a-bronte-novel",
+   "prompt": "Name a character from a Brontë novel.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Jane Eyre",
+     "p": 0.16
+    },
+    {
+     "main": "Mr. Rochester",
+     "p": 0.13
+    },
+    {
+     "main": "Heathcliff",
+     "p": 0.12
+    },
+    {
+     "main": "Catherine Earnshaw",
+     "p": 0.1
+    },
+    {
+     "main": "Bertha Mason",
+     "p": 0.086
+    },
+    {
+     "main": "Edgar Linton",
+     "p": 0.074
+    },
+    {
+     "main": "St. John Rivers",
+     "p": 0.038
+    },
+    {
+     "main": "Helen Burns",
+     "p": 0.033
+    },
+    {
+     "main": "Mrs. Reed",
+     "p": 0.03
+    },
+    {
+     "main": "Nelly Dean",
+     "p": 0.026
+    },
+    {
+     "main": "Lockwood",
+     "p": 0.024
+    },
+    {
+     "main": "Hindley Earnshaw",
+     "p": 0.021
+    },
+    {
+     "main": "Adèle Varens",
+     "p": 0.0019
+    },
+    {
+     "main": "Grace Poole",
+     "p": 0.0016
+    },
+    {
+     "main": "Mr. Brocklehurst",
+     "p": 0.0014
+    },
+    {
+     "main": "Bessie",
+     "p": 0.0012
+    },
+    {
+     "main": "Hareton Earnshaw",
+     "p": 0.0011
+    },
+    {
+     "main": "Cathy Linton",
+     "p": 0.00094
+    },
+    {
+     "main": "Isabella Linton",
+     "p": 0.00081
+    },
+    {
+     "main": "Linton Heathcliff",
+     "p": 0.00071
+    },
+    {
+     "main": "Helen Graham",
+     "p": 0.00062
+    },
+    {
+     "main": "Agnes Grey",
+     "p": 0.00054
+    },
+    {
+     "main": "Lucy Snowe",
+     "p": 0.00047
+    },
+    {
+     "main": "Diana Rivers",
+     "p": 0.00041
+    },
+    {
+     "main": "Mary Rivers",
+     "p": 0.00035
+    },
+    {
+     "main": "Mrs. Fairfax",
+     "p": 0.00031
+    },
+    {
+     "main": "Blanche Ingram",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Elizabeth Bennet",
+    "Mr. Darcy",
+    "Pip"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-symbol-from-the-scarlet-letter",
+   "prompt": "Name a character or symbol from The Scarlet Letter.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hester Prynne",
+     "p": 0.16
+    },
+    {
+     "main": "Pearl",
+     "p": 0.13
+    },
+    {
+     "main": "Arthur Dimmesdale",
+     "p": 0.12
+    },
+    {
+     "main": "Roger Chillingworth",
+     "p": 0.1
+    },
+    {
+     "main": "The scarlet letter A",
+     "p": 0.086
+    },
+    {
+     "main": "The scaffold",
+     "p": 0.074
+    },
+    {
+     "main": "Governor Bellingham",
+     "p": 0.038
+    },
+    {
+     "main": "Mistress Hibbins",
+     "p": 0.033
+    },
+    {
+     "main": "Reverend Wilson",
+     "p": 0.03
+    },
+    {
+     "main": "The rosebush",
+     "p": 0.027
+    },
+    {
+     "main": "The forest",
+     "p": 0.024
+    },
+    {
+     "main": "The prison door",
+     "p": 0.021
+    },
+    {
+     "main": "The meteor",
+     "p": 0.0019
+    },
+    {
+     "main": "The Custom House",
+     "p": 0.0016
+    },
+    {
+     "main": "Boston",
+     "p": 0.0014
+    },
+    {
+     "main": "The brook",
+     "p": 0.0012
+    },
+    {
+     "main": "Puritans",
+     "p": 0.0011
+    },
+    {
+     "main": "The Black Man",
+     "p": 0.00094
+    },
+    {
+     "main": "The sunshine",
+     "p": 0.00082
+    },
+    {
+     "main": "Surveyor Pue",
+     "p": 0.00071
+    },
+    {
+     "main": "Election Day sermon",
+     "p": 0.00062
+    },
+    {
+     "main": "The town beadle",
+     "p": 0.00054
+    },
+    {
+     "main": "Ann Hutchinson",
+     "p": 0.00047
+    },
+    {
+     "main": "Isaac Johnson",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Abigail Williams",
+    "Jane Eyre",
+    "Daisy Buchanan"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-huckleberry-finn-or-tom-sawyer",
+   "prompt": "Name a character from Huckleberry Finn or Tom Sawyer.",
+   "topic": "Character",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Huckleberry Finn",
+     "p": 0.16
+    },
+    {
+     "main": "Jim",
+     "p": 0.13
+    },
+    {
+     "main": "Tom Sawyer",
+     "p": 0.12
+    },
+    {
+     "main": "Aunt Polly",
+     "p": 0.1
+    },
+    {
+     "main": "Becky Thatcher",
+     "p": 0.086
+    },
+    {
+     "main": "Pap Finn",
+     "p": 0.074
+    },
+    {
+     "main": "Widow Douglas",
+     "p": 0.038
+    },
+    {
+     "main": "Miss Watson",
+     "p": 0.033
+    },
+    {
+     "main": "The Duke",
+     "p": 0.03
+    },
+    {
+     "main": "The King",
+     "p": 0.026
+    },
+    {
+     "main": "Aunt Sally",
+     "p": 0.024
+    },
+    {
+     "main": "Judge Thatcher",
+     "p": 0.021
+    },
+    {
+     "main": "Sid Sawyer",
+     "p": 0.0019
+    },
+    {
+     "main": "Mary Jane Wilks",
+     "p": 0.0016
+    },
+    {
+     "main": "The Grangerfords",
+     "p": 0.0014
+    },
+    {
+     "main": "The Shepherdsons",
+     "p": 0.0012
+    },
+    {
+     "main": "Joe Harper",
+     "p": 0.0011
+    },
+    {
+     "main": "Muff Potter",
+     "p": 0.00094
+    },
+    {
+     "main": "Uncle Silas",
+     "p": 0.00081
+    },
+    {
+     "main": "Mary Sawyer",
+     "p": 0.00071
+    },
+    {
+     "main": "Buck Grangerford",
+     "p": 0.00062
+    },
+    {
+     "main": "Colonel Sherburn",
+     "p": 0.00054
+    },
+    {
+     "main": "Boggs",
+     "p": 0.00047
+    },
+    {
+     "main": "Peter Wilks",
+     "p": 0.00041
+    },
+    {
+     "main": "Mississippi River",
+     "p": 0.00035
+    },
+    {
+     "main": "The raft",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Holden Caulfield",
+    "Ponyboy",
+    "Scout Finch"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-lord-of-the-rings",
+   "prompt": "Name a character from The Lord of the Rings or The Hobbit.",
+   "topic": "Character",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Frodo Baggins",
+     "p": 0.16
+    },
+    {
+     "main": "Gandalf",
+     "p": 0.13
+    },
+    {
+     "main": "Bilbo Baggins",
+     "p": 0.12
+    },
+    {
+     "main": "Aragorn",
+     "p": 0.099
+    },
+    {
+     "main": "Gollum",
+     "p": 0.086
+    },
+    {
+     "main": "Sauron",
+     "p": 0.074
+    },
+    {
+     "main": "Legolas",
+     "p": 0.038
+    },
+    {
+     "main": "Gimli",
+     "p": 0.033
+    },
+    {
+     "main": "Samwise Gamgee",
+     "p": 0.03
+    },
+    {
+     "main": "Saruman",
+     "p": 0.026
+    },
+    {
+     "main": "Boromir",
+     "p": 0.024
+    },
+    {
+     "main": "Smaug",
+     "p": 0.021
+    },
+    {
+     "main": "Merry",
+     "p": 0.0019
+    },
+    {
+     "main": "Pippin",
+     "p": 0.0016
+    },
+    {
+     "main": "Arwen",
+     "p": 0.0014
+    },
+    {
+     "main": "Galadriel",
+     "p": 0.0012
+    },
+    {
+     "main": "Elrond",
+     "p": 0.0011
+    },
+    {
+     "main": "Thorin Oakenshield",
+     "p": 0.00094
+    },
+    {
+     "main": "Éowyn",
+     "p": 0.00081
+    },
+    {
+     "main": "Faramir",
+     "p": 0.00071
+    },
+    {
+     "main": "Treebeard",
+     "p": 0.00062
+    },
+    {
+     "main": "Tom Bombadil",
+     "p": 0.00054
+    },
+    {
+     "main": "Witch-king of Angmar",
+     "p": 0.00047
+    },
+    {
+     "main": "Théoden",
+     "p": 0.00041
+    },
+    {
+     "main": "Bard the Bowman",
+     "p": 0.00035
+    },
+    {
+     "main": "Denethor",
+     "p": 0.00031
+    },
+    {
+     "main": "Gríma Wormtongue",
+     "p": 0.00027
+    },
+    {
+     "main": "Shelob",
+     "p": 0.00023
+    },
+    {
+     "main": "Radagast",
+     "p": 0.0002
+    },
+    {
+     "main": "Beorn",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Harry Potter",
+    "Aslan",
+    "Luke Skywalker"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-things-fall-apart",
+   "prompt": "Name a character from Things Fall Apart.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Okonkwo",
+     "p": 0.16
+    },
+    {
+     "main": "Nwoye",
+     "p": 0.13
+    },
+    {
+     "main": "Ezinma",
+     "p": 0.12
+    },
+    {
+     "main": "Ekwefi",
+     "p": 0.1
+    },
+    {
+     "main": "Ikemefuna",
+     "p": 0.086
+    },
+    {
+     "main": "Unoka",
+     "p": 0.074
+    },
+    {
+     "main": "Obierika",
+     "p": 0.038
+    },
+    {
+     "main": "Mr. Brown",
+     "p": 0.033
+    },
+    {
+     "main": "Reverend Smith",
+     "p": 0.03
+    },
+    {
+     "main": "The District Commissioner",
+     "p": 0.026
+    },
+    {
+     "main": "Chielo",
+     "p": 0.024
+    },
+    {
+     "main": "Uchendu",
+     "p": 0.021
+    },
+    {
+     "main": "Agbala",
+     "p": 0.0019
+    },
+    {
+     "main": "Ogbuefi Ezeudu",
+     "p": 0.0016
+    },
+    {
+     "main": "Enoch",
+     "p": 0.0014
+    },
+    {
+     "main": "The egwugwu",
+     "p": 0.0012
+    },
+    {
+     "main": "Nwakibie",
+     "p": 0.0011
+    },
+    {
+     "main": "Okagbue",
+     "p": 0.00094
+    },
+    {
+     "main": "Ojiugo",
+     "p": 0.00081
+    },
+    {
+     "main": "Umuofia",
+     "p": 0.00071
+    },
+    {
+     "main": "Mbanta",
+     "p": 0.00062
+    },
+    {
+     "main": "Mr. Kiaga",
+     "p": 0.00054
+    },
+    {
+     "main": "Ogbuefi Udo",
+     "p": 0.00047
+    },
+    {
+     "main": "Obiageli",
+     "p": 0.00041
+    },
+    {
+     "main": "Maduka",
+     "p": 0.00035
+    },
+    {
+     "main": "Amikwu",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Kunta Kinte",
+    "Pecola Breedlove",
+    "Janie Crawford"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-iliad",
+   "prompt": "Name a character from The Iliad.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Achilles",
+     "p": 0.16
+    },
+    {
+     "main": "Hector",
+     "p": 0.13
+    },
+    {
+     "main": "Agamemnon",
+     "p": 0.12
+    },
+    {
+     "main": "Patroclus",
+     "p": 0.099
+    },
+    {
+     "main": "Paris",
+     "p": 0.086
+    },
+    {
+     "main": "Helen",
+     "p": 0.074
+    },
+    {
+     "main": "Priam",
+     "p": 0.038
+    },
+    {
+     "main": "Menelaus",
+     "p": 0.033
+    },
+    {
+     "main": "Odysseus",
+     "p": 0.03
+    },
+    {
+     "main": "Ajax",
+     "p": 0.026
+    },
+    {
+     "main": "Andromache",
+     "p": 0.024
+    },
+    {
+     "main": "Hecuba",
+     "p": 0.021
+    },
+    {
+     "main": "Briseis",
+     "p": 0.0019
+    },
+    {
+     "main": "Chryseis",
+     "p": 0.0016
+    },
+    {
+     "main": "Diomedes",
+     "p": 0.0014
+    },
+    {
+     "main": "Nestor",
+     "p": 0.0012
+    },
+    {
+     "main": "Thetis",
+     "p": 0.0011
+    },
+    {
+     "main": "Apollo",
+     "p": 0.00094
+    },
+    {
+     "main": "Athena",
+     "p": 0.00081
+    },
+    {
+     "main": "Aphrodite",
+     "p": 0.00071
+    },
+    {
+     "main": "Zeus",
+     "p": 0.00062
+    },
+    {
+     "main": "Hera",
+     "p": 0.00054
+    },
+    {
+     "main": "Calchas",
+     "p": 0.00047
+    },
+    {
+     "main": "Astyanax",
+     "p": 0.00041
+    },
+    {
+     "main": "Aeneas",
+     "p": 0.00035
+    },
+    {
+     "main": "Sarpedon",
+     "p": 0.00031
+    },
+    {
+     "main": "Glaucus",
+     "p": 0.00027
+    },
+    {
+     "main": "Pandarus",
+     "p": 0.00023
+    },
+    {
+     "main": "Phoenix",
+     "p": 0.0002
+    },
+    {
+     "main": "Chryses",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Penelope",
+    "Telemachus",
+    "Circe"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-greek-tragedy",
+   "prompt": "Name a character from Greek tragedy.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Oedipus",
+     "p": 0.16
+    },
+    {
+     "main": "Antigone",
+     "p": 0.13
+    },
+    {
+     "main": "Creon",
+     "p": 0.12
+    },
+    {
+     "main": "Jocasta",
+     "p": 0.1
+    },
+    {
+     "main": "Medea",
+     "p": 0.086
+    },
+    {
+     "main": "Electra",
+     "p": 0.074
+    },
+    {
+     "main": "Orestes",
+     "p": 0.038
+    },
+    {
+     "main": "Clytemnestra",
+     "p": 0.033
+    },
+    {
+     "main": "Ismene",
+     "p": 0.03
+    },
+    {
+     "main": "Tiresias",
+     "p": 0.026
+    },
+    {
+     "main": "Haemon",
+     "p": 0.024
+    },
+    {
+     "main": "Jason",
+     "p": 0.021
+    },
+    {
+     "main": "Cassandra",
+     "p": 0.0019
+    },
+    {
+     "main": "Iphigenia",
+     "p": 0.0016
+    },
+    {
+     "main": "Prometheus",
+     "p": 0.0014
+    },
+    {
+     "main": "Pentheus",
+     "p": 0.0012
+    },
+    {
+     "main": "Dionysus",
+     "p": 0.0011
+    },
+    {
+     "main": "Hippolytus",
+     "p": 0.00094
+    },
+    {
+     "main": "Phaedra",
+     "p": 0.00081
+    },
+    {
+     "main": "Aegisthus",
+     "p": 0.00071
+    },
+    {
+     "main": "Polynices",
+     "p": 0.00062
+    },
+    {
+     "main": "Eteocles",
+     "p": 0.00054
+    },
+    {
+     "main": "Laius",
+     "p": 0.00047
+    },
+    {
+     "main": "Agave",
+     "p": 0.00041
+    },
+    {
+     "main": "Theseus",
+     "p": 0.00035
+    },
+    {
+     "main": "The Furies",
+     "p": 0.00031
+    },
+    {
+     "main": "Io",
+     "p": 0.00027
+    },
+    {
+     "main": "Philoctetes",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Achilles",
+    "Odysseus",
+    "Aeneas"
+   ]
+  },
+  {
+   "id": "english-literature:character-place-or-object-from-beowulf",
+   "prompt": "Name a character, place, or object from Beowulf.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Beowulf",
+     "p": 0.16
+    },
+    {
+     "main": "Grendel",
+     "p": 0.13
+    },
+    {
+     "main": "Grendel's mother",
+     "p": 0.12
+    },
+    {
+     "main": "The dragon",
+     "p": 0.1
+    },
+    {
+     "main": "Hrothgar",
+     "p": 0.086
+    },
+    {
+     "main": "Wiglaf",
+     "p": 0.074
+    },
+    {
+     "main": "Unferth",
+     "p": 0.038
+    },
+    {
+     "main": "Wealhtheow",
+     "p": 0.033
+    },
+    {
+     "main": "Hygelac",
+     "p": 0.03
+    },
+    {
+     "main": "Heorot",
+     "p": 0.026
+    },
+    {
+     "main": "Geats",
+     "p": 0.024
+    },
+    {
+     "main": "Danes",
+     "p": 0.021
+    },
+    {
+     "main": "Scyld Scefing",
+     "aliases": [
+      "Shield Sheafson"
+     ],
+     "p": 0.0019
+    },
+    {
+     "main": "Hrunting",
+     "p": 0.0016
+    },
+    {
+     "main": "Breca",
+     "p": 0.0014
+    },
+    {
+     "main": "Aeschere",
+     "p": 0.0012
+    },
+    {
+     "main": "Ecgtheow",
+     "p": 0.0011
+    },
+    {
+     "main": "Hrothulf",
+     "p": 0.00094
+    },
+    {
+     "main": "Freawaru",
+     "p": 0.00081
+    },
+    {
+     "main": "Hrethel",
+     "p": 0.00071
+    },
+    {
+     "main": "Healfdene",
+     "p": 0.00062
+    },
+    {
+     "main": "Beowulf's barrow",
+     "p": 0.00054
+    },
+    {
+     "main": "Naegling",
+     "p": 0.00047
+    },
+    {
+     "main": "The mere",
+     "p": 0.00041
+    },
+    {
+     "main": "Hrethric",
+     "p": 0.00035
+    },
+    {
+     "main": "Grendel's arm",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Sir Gawain",
+    "King Arthur",
+    "Odysseus"
+   ]
+  },
+  {
+   "id": "english-literature:pilgrim-from-the-canterbury-tales",
+   "prompt": "Name a pilgrim from The Canterbury Tales.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "The Knight",
+     "p": 0.16
+    },
+    {
+     "main": "The Miller",
+     "p": 0.13
+    },
+    {
+     "main": "The Wife of Bath",
+     "p": 0.12
+    },
+    {
+     "main": "The Pardoner",
+     "p": 0.1
+    },
+    {
+     "main": "The Prioress",
+     "p": 0.086
+    },
+    {
+     "main": "The Reeve",
+     "p": 0.074
+    },
+    {
+     "main": "The Monk",
+     "p": 0.038
+    },
+    {
+     "main": "The Friar",
+     "p": 0.033
+    },
+    {
+     "main": "The Summoner",
+     "p": 0.03
+    },
+    {
+     "main": "The Squire",
+     "p": 0.026
+    },
+    {
+     "main": "The Clerk",
+     "p": 0.024
+    },
+    {
+     "main": "The Merchant",
+     "p": 0.021
+    },
+    {
+     "main": "The Man of Law",
+     "p": 0.0019
+    },
+    {
+     "main": "The Franklin",
+     "p": 0.0016
+    },
+    {
+     "main": "The Cook",
+     "p": 0.0014
+    },
+    {
+     "main": "The Shipman",
+     "p": 0.0012
+    },
+    {
+     "main": "The Physician",
+     "p": 0.0011
+    },
+    {
+     "main": "The Parson",
+     "p": 0.00094
+    },
+    {
+     "main": "The Plowman",
+     "p": 0.00081
+    },
+    {
+     "main": "The Host",
+     "p": 0.00071
+    },
+    {
+     "main": "The Nun's Priest",
+     "p": 0.00062
+    },
+    {
+     "main": "The Second Nun",
+     "p": 0.00054
+    },
+    {
+     "main": "The Manciple",
+     "p": 0.00047
+    },
+    {
+     "main": "The Yeoman",
+     "p": 0.00041
+    },
+    {
+     "main": "Chaucer the narrator",
+     "p": 0.00035
+    },
+    {
+     "main": "Harry Bailly",
+     "p": 0.00031
+    },
+    {
+     "main": "The Canon's Yeoman",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Beowulf",
+    "Sir Gawain",
+    "Robin Hood"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-hamlet",
+   "prompt": "Name a character from Hamlet.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hamlet",
+     "p": 0.16
+    },
+    {
+     "main": "Ophelia",
+     "p": 0.13
+    },
+    {
+     "main": "Claudius",
+     "p": 0.12
+    },
+    {
+     "main": "Gertrude",
+     "p": 0.1
+    },
+    {
+     "main": "Polonius",
+     "p": 0.086
+    },
+    {
+     "main": "Laertes",
+     "p": 0.074
+    },
+    {
+     "main": "Horatio",
+     "p": 0.038
+    },
+    {
+     "main": "The Ghost",
+     "p": 0.033
+    },
+    {
+     "main": "Rosencrantz",
+     "p": 0.03
+    },
+    {
+     "main": "Guildenstern",
+     "p": 0.026
+    },
+    {
+     "main": "Fortinbras",
+     "p": 0.024
+    },
+    {
+     "main": "Yorick",
+     "p": 0.021
+    },
+    {
+     "main": "Osric",
+     "p": 0.0019
+    },
+    {
+     "main": "The gravediggers",
+     "p": 0.0016
+    },
+    {
+     "main": "Marcellus",
+     "p": 0.0014
+    },
+    {
+     "main": "Bernardo",
+     "p": 0.0012
+    },
+    {
+     "main": "Reynaldo",
+     "p": 0.0011
+    },
+    {
+     "main": "The Player King",
+     "p": 0.00094
+    },
+    {
+     "main": "Voltemand",
+     "p": 0.00081
+    },
+    {
+     "main": "Francisco",
+     "p": 0.00071
+    },
+    {
+     "main": "Cornelius",
+     "p": 0.00062
+    },
+    {
+     "main": "The Player Queen",
+     "p": 0.00054
+    },
+    {
+     "main": "Elsinore",
+     "p": 0.00047
+    },
+    {
+     "main": "The Mousetrap",
+     "p": 0.00041
+    },
+    {
+     "main": "Old Hamlet",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Macbeth",
+    "Iago",
+    "Romeo"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-macbeth",
+   "prompt": "Name a character from Macbeth.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Macbeth",
+     "p": 0.16
+    },
+    {
+     "main": "Lady Macbeth",
+     "p": 0.13
+    },
+    {
+     "main": "Banquo",
+     "p": 0.12
+    },
+    {
+     "main": "Duncan",
+     "p": 0.1
+    },
+    {
+     "main": "Macduff",
+     "p": 0.086
+    },
+    {
+     "main": "The Three Witches",
+     "aliases": [
+      "Weird Sisters"
+     ],
+     "p": 0.074
+    },
+    {
+     "main": "Malcolm",
+     "p": 0.038
+    },
+    {
+     "main": "Fleance",
+     "p": 0.033
+    },
+    {
+     "main": "Donalbain",
+     "p": 0.03
+    },
+    {
+     "main": "Lady Macduff",
+     "p": 0.026
+    },
+    {
+     "main": "Hecate",
+     "p": 0.024
+    },
+    {
+     "main": "The Porter",
+     "p": 0.021
+    },
+    {
+     "main": "Ross",
+     "p": 0.0019
+    },
+    {
+     "main": "Lennox",
+     "p": 0.0016
+    },
+    {
+     "main": "Seyton",
+     "p": 0.0014
+    },
+    {
+     "main": "Siward",
+     "p": 0.0012
+    },
+    {
+     "main": "Young Siward",
+     "p": 0.0011
+    },
+    {
+     "main": "Banquo's ghost",
+     "p": 0.00094
+    },
+    {
+     "main": "Birnam Wood",
+     "p": 0.00081
+    },
+    {
+     "main": "Dunsinane",
+     "p": 0.00071
+    },
+    {
+     "main": "Menteith",
+     "p": 0.00062
+    },
+    {
+     "main": "Angus",
+     "p": 0.00054
+    },
+    {
+     "main": "Caithness",
+     "p": 0.00047
+    },
+    {
+     "main": "Macduff's son",
+     "p": 0.00041
+    },
+    {
+     "main": "The Thane of Cawdor",
+     "p": 0.00035
+    },
+    {
+     "main": "The doctor",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "Othello",
+    "King Lear"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-romeo-and-juliet",
+   "prompt": "Name a character from Romeo and Juliet.",
+   "topic": "Character",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Romeo",
+     "p": 0.16
+    },
+    {
+     "main": "Juliet",
+     "p": 0.13
+    },
+    {
+     "main": "Mercutio",
+     "p": 0.12
+    },
+    {
+     "main": "Tybalt",
+     "p": 0.1
+    },
+    {
+     "main": "The Nurse",
+     "p": 0.086
+    },
+    {
+     "main": "Friar Laurence",
+     "p": 0.074
+    },
+    {
+     "main": "Benvolio",
+     "p": 0.038
+    },
+    {
+     "main": "Lord Capulet",
+     "p": 0.033
+    },
+    {
+     "main": "Lady Capulet",
+     "p": 0.03
+    },
+    {
+     "main": "Lord Montague",
+     "p": 0.026
+    },
+    {
+     "main": "Paris",
+     "p": 0.024
+    },
+    {
+     "main": "Prince Escalus",
+     "p": 0.021
+    },
+    {
+     "main": "Lady Montague",
+     "p": 0.0019
+    },
+    {
+     "main": "Rosaline",
+     "p": 0.0016
+    },
+    {
+     "main": "Balthasar",
+     "p": 0.0014
+    },
+    {
+     "main": "Peter",
+     "p": 0.0012
+    },
+    {
+     "main": "Sampson",
+     "p": 0.0011
+    },
+    {
+     "main": "Gregory",
+     "p": 0.00094
+    },
+    {
+     "main": "Friar John",
+     "p": 0.00081
+    },
+    {
+     "main": "The Apothecary",
+     "p": 0.00071
+    },
+    {
+     "main": "Abram",
+     "p": 0.00062
+    },
+    {
+     "main": "Verona",
+     "p": 0.00054
+    },
+    {
+     "main": "Mantua",
+     "p": 0.00047
+    },
+    {
+     "main": "Chorus",
+     "p": 0.00041
+    },
+    {
+     "main": "Queen Mab speech",
+     "p": 0.00035
+    },
+    {
+     "main": "Capulet's cousin",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "Desdemona",
+    "Ophelia"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-othello",
+   "prompt": "Name a character from Othello.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Othello",
+     "p": 0.16
+    },
+    {
+     "main": "Iago",
+     "p": 0.13
+    },
+    {
+     "main": "Desdemona",
+     "p": 0.12
+    },
+    {
+     "main": "Cassio",
+     "p": 0.1
+    },
+    {
+     "main": "Emilia",
+     "p": 0.086
+    },
+    {
+     "main": "Roderigo",
+     "p": 0.074
+    },
+    {
+     "main": "Brabantio",
+     "p": 0.038
+    },
+    {
+     "main": "Bianca",
+     "p": 0.034
+    },
+    {
+     "main": "Lodovico",
+     "p": 0.03
+    },
+    {
+     "main": "Gratiano",
+     "p": 0.027
+    },
+    {
+     "main": "Montano",
+     "p": 0.024
+    },
+    {
+     "main": "Duke of Venice",
+     "p": 0.021
+    },
+    {
+     "main": "The Clown",
+     "p": 0.0019
+    },
+    {
+     "main": "Cyprus",
+     "p": 0.0016
+    },
+    {
+     "main": "Venice",
+     "p": 0.0014
+    },
+    {
+     "main": "The handkerchief",
+     "p": 0.0012
+    },
+    {
+     "main": "The Turkish fleet",
+     "p": 0.0011
+    },
+    {
+     "main": "Senators",
+     "p": 0.00094
+    },
+    {
+     "main": "Herald",
+     "p": 0.00082
+    },
+    {
+     "main": "Desdemona's bed",
+     "p": 0.00071
+    },
+    {
+     "main": "Willow song",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "Macbeth",
+    "Portia"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-king-lear",
+   "prompt": "Name a character from King Lear.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "King Lear",
+     "p": 0.16
+    },
+    {
+     "main": "Cordelia",
+     "p": 0.14
+    },
+    {
+     "main": "Goneril",
+     "p": 0.12
+    },
+    {
+     "main": "Regan",
+     "p": 0.1
+    },
+    {
+     "main": "Edmund",
+     "p": 0.086
+    },
+    {
+     "main": "Edgar",
+     "aliases": [
+      "Poor Tom"
+     ],
+     "p": 0.074
+    },
+    {
+     "main": "Earl of Gloucester",
+     "p": 0.038
+    },
+    {
+     "main": "Earl of Kent",
+     "aliases": [
+      "Caius"
+     ],
+     "p": 0.034
+    },
+    {
+     "main": "The Fool",
+     "p": 0.03
+    },
+    {
+     "main": "Duke of Albany",
+     "p": 0.027
+    },
+    {
+     "main": "Duke of Cornwall",
+     "p": 0.024
+    },
+    {
+     "main": "Oswald",
+     "p": 0.021
+    },
+    {
+     "main": "Duke of Burgundy",
+     "p": 0.0019
+    },
+    {
+     "main": "King of France",
+     "p": 0.0016
+    },
+    {
+     "main": "Curan",
+     "p": 0.0014
+    },
+    {
+     "main": "Old Man",
+     "p": 0.0012
+    },
+    {
+     "main": "Dover cliffs",
+     "p": 0.0011
+    },
+    {
+     "main": "The storm on the heath",
+     "p": 0.00094
+    },
+    {
+     "main": "The love test",
+     "p": 0.00082
+    },
+    {
+     "main": "Nothing will come of nothing",
+     "p": 0.00071
+    }
+   ],
+   "decoys": [
+    "Prospero",
+    "Macbeth",
+    "Polonius"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-a-midsummer-nights-dream",
+   "prompt": "Name a character from A Midsummer Night's Dream.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Puck",
+     "aliases": [
+      "Robin Goodfellow"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Oberon",
+     "p": 0.13
+    },
+    {
+     "main": "Titania",
+     "p": 0.12
+    },
+    {
+     "main": "Bottom",
+     "p": 0.1
+    },
+    {
+     "main": "Hermia",
+     "p": 0.086
+    },
+    {
+     "main": "Helena",
+     "p": 0.074
+    },
+    {
+     "main": "Lysander",
+     "p": 0.038
+    },
+    {
+     "main": "Demetrius",
+     "p": 0.033
+    },
+    {
+     "main": "Theseus",
+     "p": 0.03
+    },
+    {
+     "main": "Hippolyta",
+     "p": 0.026
+    },
+    {
+     "main": "Egeus",
+     "p": 0.024
+    },
+    {
+     "main": "Peter Quince",
+     "p": 0.021
+    },
+    {
+     "main": "Flute",
+     "p": 0.0019
+    },
+    {
+     "main": "Snout",
+     "p": 0.0016
+    },
+    {
+     "main": "Snug",
+     "p": 0.0014
+    },
+    {
+     "main": "Starveling",
+     "p": 0.0012
+    },
+    {
+     "main": "Pyramus and Thisbe",
+     "p": 0.0011
+    },
+    {
+     "main": "The changeling boy",
+     "p": 0.00094
+    },
+    {
+     "main": "Mustardseed",
+     "p": 0.00081
+    },
+    {
+     "main": "Peaseblossom",
+     "p": 0.00071
+    },
+    {
+     "main": "Cobweb",
+     "p": 0.00062
+    },
+    {
+     "main": "Moth",
+     "p": 0.00054
+    },
+    {
+     "main": "Philostrate",
+     "p": 0.00047
+    },
+    {
+     "main": "Love-in-idleness",
+     "p": 0.00041
+    },
+    {
+     "main": "The Mechanicals",
+     "p": 0.00035
+    },
+    {
+     "main": "Wall",
+     "p": 0.00031
+    },
+    {
+     "main": "Moonshine",
+     "p": 0.00027
+    },
+    {
+     "main": "Lion",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Prospero",
+    "Ariel",
+    "Juliet"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-julius-caesar",
+   "prompt": "Name a character from Julius Caesar.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Julius Caesar",
+     "p": 0.16
+    },
+    {
+     "main": "Brutus",
+     "p": 0.13
+    },
+    {
+     "main": "Cassius",
+     "p": 0.12
+    },
+    {
+     "main": "Mark Antony",
+     "p": 0.1
+    },
+    {
+     "main": "Octavius",
+     "p": 0.086
+    },
+    {
+     "main": "Calpurnia",
+     "p": 0.074
+    },
+    {
+     "main": "Portia",
+     "p": 0.038
+    },
+    {
+     "main": "Casca",
+     "p": 0.033
+    },
+    {
+     "main": "Cinna",
+     "p": 0.03
+    },
+    {
+     "main": "The Soothsayer",
+     "p": 0.026
+    },
+    {
+     "main": "Lepidus",
+     "p": 0.024
+    },
+    {
+     "main": "Decius Brutus",
+     "p": 0.021
+    },
+    {
+     "main": "Lucius",
+     "p": 0.0019
+    },
+    {
+     "main": "Titinius",
+     "p": 0.0016
+    },
+    {
+     "main": "Pindarus",
+     "p": 0.0014
+    },
+    {
+     "main": "Cinna the poet",
+     "p": 0.0012
+    },
+    {
+     "main": "Trebonius",
+     "p": 0.0011
+    },
+    {
+     "main": "Metellus Cimber",
+     "p": 0.00094
+    },
+    {
+     "main": "Ligarius",
+     "p": 0.00081
+    },
+    {
+     "main": "Flavius",
+     "p": 0.00071
+    },
+    {
+     "main": "Marullus",
+     "p": 0.00062
+    },
+    {
+     "main": "Artemidorus",
+     "p": 0.00054
+    },
+    {
+     "main": "Messala",
+     "p": 0.00047
+    },
+    {
+     "main": "Strato",
+     "p": 0.00041
+    },
+    {
+     "main": "Caesar's ghost",
+     "p": 0.00035
+    },
+    {
+     "main": "Ides of March",
+     "p": 0.00031
+    },
+    {
+     "main": "Philippi",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Cleopatra",
+    "Augustus",
+    "Nero"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-tempest",
+   "prompt": "Name a character from The Tempest.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Prospero",
+     "p": 0.16
+    },
+    {
+     "main": "Miranda",
+     "p": 0.13
+    },
+    {
+     "main": "Ariel",
+     "p": 0.12
+    },
+    {
+     "main": "Caliban",
+     "p": 0.1
+    },
+    {
+     "main": "Ferdinand",
+     "p": 0.086
+    },
+    {
+     "main": "Alonso",
+     "p": 0.074
+    },
+    {
+     "main": "Antonio",
+     "p": 0.038
+    },
+    {
+     "main": "Sebastian",
+     "p": 0.033
+    },
+    {
+     "main": "Gonzalo",
+     "p": 0.03
+    },
+    {
+     "main": "Trinculo",
+     "p": 0.026
+    },
+    {
+     "main": "Stephano",
+     "p": 0.024
+    },
+    {
+     "main": "Sycorax",
+     "p": 0.021
+    },
+    {
+     "main": "Iris",
+     "p": 0.0019
+    },
+    {
+     "main": "Juno",
+     "p": 0.0016
+    },
+    {
+     "main": "Ceres",
+     "p": 0.0014
+    },
+    {
+     "main": "The Boatswain",
+     "p": 0.0012
+    },
+    {
+     "main": "Claribel",
+     "p": 0.0011
+    },
+    {
+     "main": "Francisco",
+     "p": 0.00094
+    },
+    {
+     "main": "Adrian",
+     "p": 0.00081
+    },
+    {
+     "main": "Master of the ship",
+     "p": 0.00071
+    },
+    {
+     "main": "The island",
+     "p": 0.00062
+    },
+    {
+     "main": "Milan",
+     "p": 0.00054
+    },
+    {
+     "main": "Naples",
+     "p": 0.00047
+    },
+    {
+     "main": "Prospero's books",
+     "p": 0.00041
+    },
+    {
+     "main": "Prospero's staff",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Puck",
+    "Oberon",
+    "Titania"
+   ]
+  },
+  {
+   "id": "english-literature:character-created-by-charles-dickens",
+   "prompt": "Name a character created by Charles Dickens.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Oliver Twist",
+     "p": 0.16
+    },
+    {
+     "main": "Ebenezer Scrooge",
+     "p": 0.13
+    },
+    {
+     "main": "Tiny Tim",
+     "p": 0.12
+    },
+    {
+     "main": "Pip",
+     "p": 0.1
+    },
+    {
+     "main": "Miss Havisham",
+     "p": 0.086
+    },
+    {
+     "main": "Fagin",
+     "p": 0.074
+    },
+    {
+     "main": "The Artful Dodger",
+     "p": 0.038
+    },
+    {
+     "main": "Estella",
+     "p": 0.033
+    },
+    {
+     "main": "Abel Magwitch",
+     "p": 0.03
+    },
+    {
+     "main": "David Copperfield",
+     "p": 0.026
+    },
+    {
+     "main": "Uriah Heep",
+     "p": 0.024
+    },
+    {
+     "main": "Mr. Micawber",
+     "p": 0.021
+    },
+    {
+     "main": "Sydney Carton",
+     "p": 0.0019
+    },
+    {
+     "main": "Madame Defarge",
+     "p": 0.0016
+    },
+    {
+     "main": "Charles Darnay",
+     "p": 0.0014
+    },
+    {
+     "main": "Bill Sikes",
+     "p": 0.0012
+    },
+    {
+     "main": "Nancy",
+     "p": 0.0011
+    },
+    {
+     "main": "Bob Cratchit",
+     "p": 0.00094
+    },
+    {
+     "main": "Jacob Marley",
+     "p": 0.00081
+    },
+    {
+     "main": "Little Nell",
+     "p": 0.00071
+    },
+    {
+     "main": "Joe Gargery",
+     "p": 0.00062
+    },
+    {
+     "main": "Mr. Bumble",
+     "p": 0.00054
+    },
+    {
+     "main": "Lucie Manette",
+     "p": 0.00047
+    },
+    {
+     "main": "Wackford Squeers",
+     "p": 0.00041
+    },
+    {
+     "main": "Mr. Pickwick",
+     "p": 0.00035
+    },
+    {
+     "main": "Little Dorrit",
+     "p": 0.00031
+    },
+    {
+     "main": "Esther Summerson",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Jane Eyre",
+    "Sherlock Holmes",
+    "Elizabeth Bennet"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-outsiders",
+   "prompt": "Name a character from The Outsiders.",
+   "topic": "Character",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Ponyboy Curtis",
+     "p": 0.16
+    },
+    {
+     "main": "Johnny Cade",
+     "p": 0.13
+    },
+    {
+     "main": "Dallas Winston",
+     "p": 0.12
+    },
+    {
+     "main": "Sodapop Curtis",
+     "p": 0.1
+    },
+    {
+     "main": "Darry Curtis",
+     "p": 0.086
+    },
+    {
+     "main": "Two-Bit Mathews",
+     "p": 0.074
+    },
+    {
+     "main": "Steve Randle",
+     "p": 0.038
+    },
+    {
+     "main": "Cherry Valance",
+     "p": 0.033
+    },
+    {
+     "main": "Marcia",
+     "p": 0.03
+    },
+    {
+     "main": "Bob Sheldon",
+     "p": 0.027
+    },
+    {
+     "main": "Randy Adderson",
+     "p": 0.024
+    },
+    {
+     "main": "Tim Shepard",
+     "p": 0.021
+    },
+    {
+     "main": "Paul Holden",
+     "p": 0.0019
+    },
+    {
+     "main": "Jerry Wood",
+     "p": 0.0016
+    },
+    {
+     "main": "Buck Merril",
+     "p": 0.0014
+    },
+    {
+     "main": "Sylvia",
+     "p": 0.0012
+    },
+    {
+     "main": "Sandy",
+     "p": 0.0011
+    },
+    {
+     "main": "Mr. Syme",
+     "p": 0.00094
+    },
+    {
+     "main": "Curly Shepard",
+     "p": 0.00082
+    },
+    {
+     "main": "Greasers",
+     "p": 0.00071
+    },
+    {
+     "main": "Socs",
+     "p": 0.00062
+    },
+    {
+     "main": "Stay gold",
+     "p": 0.00054
+    },
+    {
+     "main": "Windrixville church",
+     "p": 0.00047
+    },
+    {
+     "main": "Tulsa",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Holden Caulfield",
+    "Gene Forrester",
+    "Piggy"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-hunger-games",
+   "prompt": "Name a character from The Hunger Games.",
+   "topic": "Character",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Katniss Everdeen",
+     "p": 0.16
+    },
+    {
+     "main": "Peeta Mellark",
+     "p": 0.13
+    },
+    {
+     "main": "Gale Hawthorne",
+     "p": 0.12
+    },
+    {
+     "main": "Haymitch Abernathy",
+     "p": 0.1
+    },
+    {
+     "main": "Effie Trinket",
+     "p": 0.086
+    },
+    {
+     "main": "President Snow",
+     "p": 0.074
+    },
+    {
+     "main": "Primrose Everdeen",
+     "p": 0.038
+    },
+    {
+     "main": "Rue",
+     "p": 0.033
+    },
+    {
+     "main": "Cinna",
+     "p": 0.03
+    },
+    {
+     "main": "Finnick Odair",
+     "p": 0.026
+    },
+    {
+     "main": "Johanna Mason",
+     "p": 0.024
+    },
+    {
+     "main": "President Coin",
+     "p": 0.021
+    },
+    {
+     "main": "Cato",
+     "p": 0.0019
+    },
+    {
+     "main": "Clove",
+     "p": 0.0016
+    },
+    {
+     "main": "Foxface",
+     "p": 0.0014
+    },
+    {
+     "main": "Thresh",
+     "p": 0.0012
+    },
+    {
+     "main": "Glimmer",
+     "p": 0.0011
+    },
+    {
+     "main": "Marvel",
+     "p": 0.00094
+    },
+    {
+     "main": "Caesar Flickerman",
+     "p": 0.00081
+    },
+    {
+     "main": "Plutarch Heavensbee",
+     "p": 0.00071
+    },
+    {
+     "main": "Seneca Crane",
+     "p": 0.00062
+    },
+    {
+     "main": "Mags",
+     "p": 0.00054
+    },
+    {
+     "main": "Beetee",
+     "p": 0.00047
+    },
+    {
+     "main": "Madge Undersee",
+     "p": 0.00041
+    },
+    {
+     "main": "Buttercup",
+     "p": 0.00035
+    },
+    {
+     "main": "Boggs",
+     "p": 0.00031
+    },
+    {
+     "main": "Annie Cresta",
+     "p": 0.00027
+    },
+    {
+     "main": "Lucy Gray Baird",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Tris Prior",
+    "Harry Potter",
+    "Percy Jackson"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-death-of-a-salesman",
+   "prompt": "Name a character from Death of a Salesman.",
+   "topic": "Drama",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Willy Loman",
+     "p": 0.16
+    },
+    {
+     "main": "Linda Loman",
+     "p": 0.13
+    },
+    {
+     "main": "Biff Loman",
+     "p": 0.12
+    },
+    {
+     "main": "Happy Loman",
+     "p": 0.1
+    },
+    {
+     "main": "Charley",
+     "p": 0.086
+    },
+    {
+     "main": "Bernard",
+     "p": 0.074
+    },
+    {
+     "main": "Uncle Ben",
+     "p": 0.038
+    },
+    {
+     "main": "Howard Wagner",
+     "p": 0.033
+    },
+    {
+     "main": "The Woman",
+     "p": 0.03
+    },
+    {
+     "main": "Stanley",
+     "p": 0.027
+    },
+    {
+     "main": "Miss Forsythe",
+     "p": 0.024
+    },
+    {
+     "main": "Letta",
+     "p": 0.021
+    },
+    {
+     "main": "Jenny",
+     "p": 0.0019
+    },
+    {
+     "main": "Dave Singleman",
+     "p": 0.0016
+    },
+    {
+     "main": "Bill Oliver",
+     "p": 0.0014
+    },
+    {
+     "main": "The seeds",
+     "p": 0.0012
+    },
+    {
+     "main": "The rubber hose",
+     "p": 0.0011
+    },
+    {
+     "main": "The stockings",
+     "p": 0.00094
+    },
+    {
+     "main": "Brooklyn",
+     "p": 0.00082
+    },
+    {
+     "main": "Boston hotel",
+     "p": 0.00071
+    },
+    {
+     "main": "The fountain pen",
+     "p": 0.00062
+    },
+    {
+     "main": "The refrigerator",
+     "p": 0.00054
+    },
+    {
+     "main": "Requiem",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "John Proctor",
+    "Stanley Kowalski",
+    "Tom Wingfield"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-a-raisin-in-the-sun",
+   "prompt": "Name a character from A Raisin in the Sun.",
+   "topic": "Drama",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Walter Lee Younger",
+     "p": 0.16
+    },
+    {
+     "main": "Lena Younger",
+     "aliases": [
+      "Mama"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Beneatha Younger",
+     "p": 0.12
+    },
+    {
+     "main": "Ruth Younger",
+     "p": 0.1
+    },
+    {
+     "main": "Travis Younger",
+     "p": 0.086
+    },
+    {
+     "main": "Joseph Asagai",
+     "p": 0.074
+    },
+    {
+     "main": "George Murchison",
+     "p": 0.038
+    },
+    {
+     "main": "Karl Lindner",
+     "p": 0.033
+    },
+    {
+     "main": "Bobo",
+     "p": 0.03
+    },
+    {
+     "main": "Willy Harris",
+     "p": 0.027
+    },
+    {
+     "main": "Mrs. Johnson",
+     "p": 0.024
+    },
+    {
+     "main": "Big Walter Younger",
+     "p": 0.021
+    },
+    {
+     "main": "Clybourne Park",
+     "p": 0.0019
+    },
+    {
+     "main": "Mama's plant",
+     "p": 0.0016
+    },
+    {
+     "main": "The insurance check",
+     "p": 0.0014
+    },
+    {
+     "main": "Chicago South Side",
+     "p": 0.0012
+    },
+    {
+     "main": "Liquor store plan",
+     "p": 0.0011
+    },
+    {
+     "main": "Beneatha's hair",
+     "p": 0.00094
+    },
+    {
+     "main": "The gardening tools",
+     "p": 0.00082
+    },
+    {
+     "main": "Nigerian robes",
+     "p": 0.00071
+    },
+    {
+     "main": "Moving day",
+     "p": 0.00062
+    },
+    {
+     "main": "The Younger family apartment",
+     "p": 0.00054
+    },
+    {
+     "main": "Hospital money",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Willy Loman",
+    "Blanche DuBois",
+    "Celie"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-place-from-a-streetcar-named",
+   "prompt": "Name a character or place from A Streetcar Named Desire.",
+   "topic": "Drama",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Blanche DuBois",
+     "p": 0.16
+    },
+    {
+     "main": "Stanley Kowalski",
+     "p": 0.13
+    },
+    {
+     "main": "Stella Kowalski",
+     "p": 0.12
+    },
+    {
+     "main": "Mitch",
+     "p": 0.1
+    },
+    {
+     "main": "Eunice Hubbell",
+     "p": 0.086
+    },
+    {
+     "main": "Steve Hubbell",
+     "p": 0.074
+    },
+    {
+     "main": "Pablo Gonzales",
+     "p": 0.038
+    },
+    {
+     "main": "Shep Huntleigh",
+     "p": 0.033
+    },
+    {
+     "main": "Allan Grey",
+     "p": 0.03
+    },
+    {
+     "main": "Belle Reve",
+     "p": 0.027
+    },
+    {
+     "main": "Elysian Fields",
+     "p": 0.024
+    },
+    {
+     "main": "New Orleans",
+     "p": 0.021
+    },
+    {
+     "main": "The doctor",
+     "p": 0.0019
+    },
+    {
+     "main": "The nurse",
+     "p": 0.0016
+    },
+    {
+     "main": "The Mexican woman",
+     "p": 0.0014
+    },
+    {
+     "main": "The young collector",
+     "p": 0.0012
+    },
+    {
+     "main": "Varsouviana polka",
+     "p": 0.0011
+    },
+    {
+     "main": "The paper lantern",
+     "p": 0.00094
+    },
+    {
+     "main": "The poker night",
+     "p": 0.00082
+    },
+    {
+     "main": "The streetcar named Desire",
+     "p": 0.00071
+    },
+    {
+     "main": "Cemeteries streetcar",
+     "p": 0.00062
+    },
+    {
+     "main": "Laurel, Mississippi",
+     "p": 0.00054
+    },
+    {
+     "main": "Flamingo Hotel",
+     "p": 0.00047
+    },
+    {
+     "main": "Blue piano",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Willy Loman",
+    "Amanda Wingfield",
+    "John Proctor"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-a-toni-morrison-novel",
+   "prompt": "Name a character from a Toni Morrison novel.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Sethe",
+     "p": 0.16
+    },
+    {
+     "main": "Beloved",
+     "p": 0.13
+    },
+    {
+     "main": "Denver",
+     "p": 0.12
+    },
+    {
+     "main": "Paul D",
+     "p": 0.1
+    },
+    {
+     "main": "Baby Suggs",
+     "p": 0.086
+    },
+    {
+     "main": "Pecola Breedlove",
+     "p": 0.074
+    },
+    {
+     "main": "Claudia MacTeer",
+     "p": 0.038
+    },
+    {
+     "main": "Cholly Breedlove",
+     "p": 0.033
+    },
+    {
+     "main": "Milkman Dead",
+     "p": 0.03
+    },
+    {
+     "main": "Pilate Dead",
+     "p": 0.026
+    },
+    {
+     "main": "Sula Peace",
+     "p": 0.024
+    },
+    {
+     "main": "Nel Wright",
+     "p": 0.021
+    },
+    {
+     "main": "Guitar Bains",
+     "p": 0.0019
+    },
+    {
+     "main": "Shadrack",
+     "p": 0.0016
+    },
+    {
+     "main": "Jadine",
+     "p": 0.0014
+    },
+    {
+     "main": "Son",
+     "p": 0.0012
+    },
+    {
+     "main": "Violet Trace",
+     "p": 0.0011
+    },
+    {
+     "main": "Joe Trace",
+     "p": 0.00094
+    },
+    {
+     "main": "Florens",
+     "p": 0.00081
+    },
+    {
+     "main": "Frank Money",
+     "p": 0.00071
+    },
+    {
+     "main": "Frieda MacTeer",
+     "p": 0.00062
+    },
+    {
+     "main": "Soaphead Church",
+     "p": 0.00054
+    },
+    {
+     "main": "Stamp Paid",
+     "p": 0.00047
+    },
+    {
+     "main": "Schoolteacher",
+     "p": 0.00041
+    },
+    {
+     "main": "Sixo",
+     "p": 0.00035
+    },
+    {
+     "main": "Hagar",
+     "p": 0.00031
+    },
+    {
+     "main": "Macon Dead",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Celie",
+    "Janie Crawford",
+    "Bigger Thomas"
+   ]
+  },
+  {
+   "id": "english-literature:character-place-or-symbol-from-their-eyes",
+   "prompt": "Name a character, place, or symbol from Their Eyes Were Watching God.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Janie Crawford",
+     "p": 0.16
+    },
+    {
+     "main": "Tea Cake",
+     "p": 0.13
+    },
+    {
+     "main": "Joe Starks",
+     "p": 0.12
+    },
+    {
+     "main": "Logan Killicks",
+     "p": 0.1
+    },
+    {
+     "main": "Nanny",
+     "p": 0.086
+    },
+    {
+     "main": "Pheoby Watson",
+     "p": 0.074
+    },
+    {
+     "main": "Mrs. Turner",
+     "p": 0.038
+    },
+    {
+     "main": "Eatonville",
+     "p": 0.033
+    },
+    {
+     "main": "The Everglades",
+     "p": 0.03
+    },
+    {
+     "main": "The muck",
+     "p": 0.026
+    },
+    {
+     "main": "The pear tree",
+     "p": 0.024
+    },
+    {
+     "main": "The hurricane",
+     "p": 0.021
+    },
+    {
+     "main": "Hezekiah",
+     "p": 0.0019
+    },
+    {
+     "main": "Motor Boat",
+     "p": 0.0016
+    },
+    {
+     "main": "Leafy",
+     "p": 0.0014
+    },
+    {
+     "main": "Johnny Taylor",
+     "p": 0.0012
+    },
+    {
+     "main": "Amos Hicks",
+     "p": 0.0011
+    },
+    {
+     "main": "Sam Watson",
+     "p": 0.00094
+    },
+    {
+     "main": "The rabid dog",
+     "p": 0.00081
+    },
+    {
+     "main": "Lake Okeechobee",
+     "p": 0.00071
+    },
+    {
+     "main": "The porch",
+     "p": 0.00062
+    },
+    {
+     "main": "The mule",
+     "p": 0.00054
+    },
+    {
+     "main": "Janie's hair",
+     "p": 0.00047
+    },
+    {
+     "main": "The horizon",
+     "p": 0.00041
+    },
+    {
+     "main": "Vergible Woods",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Celie",
+    "Sethe",
+    "Pecola Breedlove"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-term-from-fahrenheit-451",
+   "prompt": "Name a character or term from Fahrenheit 451.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Guy Montag",
+     "p": 0.16
+    },
+    {
+     "main": "Clarisse McClellan",
+     "p": 0.13
+    },
+    {
+     "main": "Captain Beatty",
+     "p": 0.12
+    },
+    {
+     "main": "Mildred Montag",
+     "p": 0.1
+    },
+    {
+     "main": "Professor Faber",
+     "p": 0.086
+    },
+    {
+     "main": "Granger",
+     "p": 0.074
+    },
+    {
+     "main": "The Mechanical Hound",
+     "p": 0.038
+    },
+    {
+     "main": "Stoneman",
+     "p": 0.033
+    },
+    {
+     "main": "Black",
+     "p": 0.03
+    },
+    {
+     "main": "Mrs. Phelps",
+     "p": 0.027
+    },
+    {
+     "main": "Mrs. Bowles",
+     "p": 0.024
+    },
+    {
+     "main": "The old woman",
+     "p": 0.021
+    },
+    {
+     "main": "Seashell radio",
+     "p": 0.0019
+    },
+    {
+     "main": "The Salamander",
+     "p": 0.0016
+    },
+    {
+     "main": "Parlor walls",
+     "p": 0.0014
+    },
+    {
+     "main": "Firemen",
+     "p": 0.0012
+    },
+    {
+     "main": "The Book People",
+     "p": 0.0011
+    },
+    {
+     "main": "The phoenix",
+     "p": 0.00094
+    },
+    {
+     "main": "Kerosene",
+     "p": 0.00082
+    },
+    {
+     "main": "Memorized books",
+     "p": 0.00071
+    },
+    {
+     "main": "The family",
+     "p": 0.00062
+    },
+    {
+     "main": "The bombing of the city",
+     "p": 0.00054
+    },
+    {
+     "main": "Rules for firemen",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Winston Smith",
+    "Bernard Marx",
+    "Offred"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-term-from-brave-new-world",
+   "prompt": "Name a character or term from Brave New World.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "John the Savage",
+     "p": 0.16
+    },
+    {
+     "main": "Bernard Marx",
+     "p": 0.13
+    },
+    {
+     "main": "Lenina Crowne",
+     "p": 0.12
+    },
+    {
+     "main": "Helmholtz Watson",
+     "p": 0.1
+    },
+    {
+     "main": "Mustapha Mond",
+     "p": 0.086
+    },
+    {
+     "main": "Soma",
+     "p": 0.074
+    },
+    {
+     "main": "Linda",
+     "p": 0.038
+    },
+    {
+     "main": "The Director",
+     "p": 0.033
+    },
+    {
+     "main": "Fanny Crowne",
+     "p": 0.03
+    },
+    {
+     "main": "Henry Foster",
+     "p": 0.026
+    },
+    {
+     "main": "Alphas",
+     "p": 0.024
+    },
+    {
+     "main": "Epsilons",
+     "p": 0.021
+    },
+    {
+     "main": "Popé",
+     "p": 0.0019
+    },
+    {
+     "main": "Betas",
+     "p": 0.0016
+    },
+    {
+     "main": "Gammas",
+     "p": 0.0014
+    },
+    {
+     "main": "Deltas",
+     "p": 0.0012
+    },
+    {
+     "main": "World State",
+     "p": 0.0011
+    },
+    {
+     "main": "Our Ford",
+     "p": 0.00094
+    },
+    {
+     "main": "Feelies",
+     "p": 0.00081
+    },
+    {
+     "main": "Malpais",
+     "p": 0.00071
+    },
+    {
+     "main": "Hatchery and Conditioning Centre",
+     "p": 0.00062
+    },
+    {
+     "main": "Bokanovsky Process",
+     "p": 0.00054
+    },
+    {
+     "main": "Hypnopaedia",
+     "p": 0.00047
+    },
+    {
+     "main": "Savage Reservation",
+     "p": 0.00041
+    },
+    {
+     "main": "Community, Identity, Stability",
+     "p": 0.00035
+    },
+    {
+     "main": "Tomakin",
+     "p": 0.00031
+    },
+    {
+     "main": "Orgy-porgy",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Winston Smith",
+    "Guy Montag",
+    "Offred"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-term-from-the-handmaids-tale",
+   "prompt": "Name a character or term from The Handmaid's Tale.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Offred",
+     "p": 0.16
+    },
+    {
+     "main": "The Commander",
+     "p": 0.13
+    },
+    {
+     "main": "Serena Joy",
+     "p": 0.12
+    },
+    {
+     "main": "Nick",
+     "p": 0.1
+    },
+    {
+     "main": "Moira",
+     "p": 0.086
+    },
+    {
+     "main": "Aunt Lydia",
+     "p": 0.074
+    },
+    {
+     "main": "Ofglen",
+     "p": 0.038
+    },
+    {
+     "main": "Luke",
+     "p": 0.033
+    },
+    {
+     "main": "Janine",
+     "p": 0.03
+    },
+    {
+     "main": "Cora",
+     "p": 0.026
+    },
+    {
+     "main": "Rita",
+     "p": 0.024
+    },
+    {
+     "main": "Gilead",
+     "p": 0.021
+    },
+    {
+     "main": "Ofwarren",
+     "p": 0.0019
+    },
+    {
+     "main": "Eyes",
+     "p": 0.0016
+    },
+    {
+     "main": "Marthas",
+     "p": 0.0014
+    },
+    {
+     "main": "Jezebel's",
+     "p": 0.0012
+    },
+    {
+     "main": "Handmaids",
+     "p": 0.0011
+    },
+    {
+     "main": "Wives",
+     "p": 0.00094
+    },
+    {
+     "main": "Econowives",
+     "p": 0.00081
+    },
+    {
+     "main": "Salvaging",
+     "p": 0.00071
+    },
+    {
+     "main": "Particicution",
+     "p": 0.00062
+    },
+    {
+     "main": "Mayday",
+     "p": 0.00054
+    },
+    {
+     "main": "Red Center",
+     "p": 0.00047
+    },
+    {
+     "main": "Unwomen",
+     "p": 0.00041
+    },
+    {
+     "main": "The Colonies",
+     "p": 0.00035
+    },
+    {
+     "main": "Fred Waterford",
+     "p": 0.00031
+    },
+    {
+     "main": "Nolite te bastardes carborundorum",
+     "p": 0.00027
+    },
+    {
+     "main": "Under His Eye",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Katniss Everdeen",
+    "Winston Smith",
+    "Lenina Crowne"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-thing-from-moby-dick",
+   "prompt": "Name a character or thing from Moby-Dick.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ishmael",
+     "p": 0.16
+    },
+    {
+     "main": "Captain Ahab",
+     "p": 0.13
+    },
+    {
+     "main": "Moby Dick",
+     "p": 0.12
+    },
+    {
+     "main": "Queequeg",
+     "p": 0.1
+    },
+    {
+     "main": "Starbuck",
+     "p": 0.086
+    },
+    {
+     "main": "The Pequod",
+     "p": 0.074
+    },
+    {
+     "main": "Stubb",
+     "p": 0.038
+    },
+    {
+     "main": "Flask",
+     "p": 0.033
+    },
+    {
+     "main": "Tashtego",
+     "p": 0.03
+    },
+    {
+     "main": "Daggoo",
+     "p": 0.026
+    },
+    {
+     "main": "Fedallah",
+     "p": 0.024
+    },
+    {
+     "main": "Pip",
+     "p": 0.021
+    },
+    {
+     "main": "Father Mapple",
+     "p": 0.0019
+    },
+    {
+     "main": "Captain Peleg",
+     "p": 0.0016
+    },
+    {
+     "main": "Captain Bildad",
+     "p": 0.0014
+    },
+    {
+     "main": "Elijah",
+     "p": 0.0012
+    },
+    {
+     "main": "The Rachel",
+     "p": 0.0011
+    },
+    {
+     "main": "Nantucket",
+     "p": 0.00094
+    },
+    {
+     "main": "The doubloon",
+     "p": 0.00081
+    },
+    {
+     "main": "Spouter-Inn",
+     "p": 0.00071
+    },
+    {
+     "main": "Ahab's ivory leg",
+     "p": 0.00062
+    },
+    {
+     "main": "The coffin life buoy",
+     "p": 0.00054
+    },
+    {
+     "main": "New Bedford",
+     "p": 0.00047
+    },
+    {
+     "main": "The try-works",
+     "p": 0.00041
+    },
+    {
+     "main": "Call me Ishmael",
+     "p": 0.00035
+    },
+    {
+     "main": "Bulkington",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Captain Nemo",
+    "Captain Hook",
+    "Odysseus"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-les-miserables",
+   "prompt": "Name a character from Les Misérables.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Jean Valjean",
+     "p": 0.16
+    },
+    {
+     "main": "Javert",
+     "p": 0.13
+    },
+    {
+     "main": "Fantine",
+     "p": 0.12
+    },
+    {
+     "main": "Cosette",
+     "p": 0.1
+    },
+    {
+     "main": "Marius Pontmercy",
+     "p": 0.086
+    },
+    {
+     "main": "Éponine",
+     "p": 0.074
+    },
+    {
+     "main": "The Thénardiers",
+     "p": 0.038
+    },
+    {
+     "main": "Gavroche",
+     "p": 0.033
+    },
+    {
+     "main": "Enjolras",
+     "p": 0.03
+    },
+    {
+     "main": "Bishop Myriel",
+     "p": 0.026
+    },
+    {
+     "main": "Fauchelevent",
+     "p": 0.024
+    },
+    {
+     "main": "Monsieur Gillenormand",
+     "p": 0.021
+    },
+    {
+     "main": "Azelma",
+     "p": 0.0019
+    },
+    {
+     "main": "Champmathieu",
+     "p": 0.0016
+    },
+    {
+     "main": "Petit-Gervais",
+     "p": 0.0014
+    },
+    {
+     "main": "Patron-Minette",
+     "p": 0.0012
+    },
+    {
+     "main": "Grantaire",
+     "p": 0.0011
+    },
+    {
+     "main": "Courfeyrac",
+     "p": 0.00094
+    },
+    {
+     "main": "Combeferre",
+     "p": 0.00081
+    },
+    {
+     "main": "Mabeuf",
+     "p": 0.00071
+    },
+    {
+     "main": "Monsieur Madeleine",
+     "p": 0.00062
+    },
+    {
+     "main": "Toussaint",
+     "p": 0.00054
+    },
+    {
+     "main": "Montparnasse",
+     "p": 0.00047
+    },
+    {
+     "main": "Babet",
+     "p": 0.00041
+    },
+    {
+     "main": "The barricade",
+     "p": 0.00035
+    },
+    {
+     "main": "Les Amis de l'ABC",
+     "p": 0.00031
+    },
+    {
+     "main": "Colonel Pontmercy",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Quasimodo",
+    "Edmond Dantès",
+    "D'Artagnan"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-thing-from-don-quixote",
+   "prompt": "Name a character or thing from Don Quixote.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Don Quixote",
+     "p": 0.16
+    },
+    {
+     "main": "Sancho Panza",
+     "p": 0.13
+    },
+    {
+     "main": "Dulcinea",
+     "p": 0.12
+    },
+    {
+     "main": "Rocinante",
+     "p": 0.1
+    },
+    {
+     "main": "The windmills",
+     "p": 0.086
+    },
+    {
+     "main": "La Mancha",
+     "p": 0.074
+    },
+    {
+     "main": "Dapple",
+     "p": 0.038
+    },
+    {
+     "main": "The priest",
+     "p": 0.033
+    },
+    {
+     "main": "The barber",
+     "p": 0.03
+    },
+    {
+     "main": "Sansón Carrasco",
+     "p": 0.027
+    },
+    {
+     "main": "Teresa Panza",
+     "p": 0.024
+    },
+    {
+     "main": "Cide Hamete Benengeli",
+     "p": 0.021
+    },
+    {
+     "main": "Ginés de Pasamonte",
+     "p": 0.0019
+    },
+    {
+     "main": "The Duke and Duchess",
+     "p": 0.0016
+    },
+    {
+     "main": "Knight of the Mirrors",
+     "p": 0.0014
+    },
+    {
+     "main": "Knight of the White Moon",
+     "p": 0.0012
+    },
+    {
+     "main": "Barataria",
+     "p": 0.0011
+    },
+    {
+     "main": "Mambrino's helmet",
+     "p": 0.00094
+    },
+    {
+     "main": "Aldonza Lorenzo",
+     "p": 0.00082
+    },
+    {
+     "main": "Altisidora",
+     "p": 0.00071
+    },
+    {
+     "main": "Cardenio",
+     "p": 0.00062
+    },
+    {
+     "main": "Dorotea",
+     "p": 0.00054
+    },
+    {
+     "main": "Knight of the Sorrowful Face",
+     "p": 0.00047
+    },
+    {
+     "main": "Tilting at windmills",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Sir Lancelot",
+    "Robin Hood",
+    "Candide"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-place-from-a-separate-peace",
+   "prompt": "Name a character or place from A Separate Peace.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Gene Forrester",
+     "p": 0.16
+    },
+    {
+     "main": "Finny",
+     "p": 0.13
+    },
+    {
+     "main": "Leper Lepellier",
+     "p": 0.12
+    },
+    {
+     "main": "Brinker Hadley",
+     "p": 0.1
+    },
+    {
+     "main": "The tree",
+     "p": 0.086
+    },
+    {
+     "main": "Devon School",
+     "p": 0.074
+    },
+    {
+     "main": "Chet Douglass",
+     "p": 0.038
+    },
+    {
+     "main": "Mr. Ludsbury",
+     "p": 0.033
+    },
+    {
+     "main": "Mr. Prud'homme",
+     "p": 0.03
+    },
+    {
+     "main": "Phil Latham",
+     "p": 0.027
+    },
+    {
+     "main": "Dr. Stanpole",
+     "p": 0.024
+    },
+    {
+     "main": "Super Suicide Society",
+     "p": 0.021
+    },
+    {
+     "main": "Blitzball",
+     "p": 0.0019
+    },
+    {
+     "main": "Mr. Patch-Withers",
+     "p": 0.0016
+    },
+    {
+     "main": "Bobby Zane",
+     "p": 0.0014
+    },
+    {
+     "main": "Cliff Quackenbush",
+     "p": 0.0012
+    },
+    {
+     "main": "Naguamsett River",
+     "p": 0.0011
+    },
+    {
+     "main": "Devon River",
+     "p": 0.00094
+    },
+    {
+     "main": "The Winter Carnival",
+     "p": 0.00082
+    },
+    {
+     "main": "The marble stairs",
+     "p": 0.00071
+    },
+    {
+     "main": "World War II",
+     "p": 0.00062
+    },
+    {
+     "main": "The pink shirt",
+     "p": 0.00054
+    },
+    {
+     "main": "The beach trip",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Holden Caulfield",
+    "Ponyboy Curtis",
+    "Ralph"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-color-purple",
+   "prompt": "Name a character from The Color Purple.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Celie",
+     "p": 0.16
+    },
+    {
+     "main": "Nettie",
+     "p": 0.13
+    },
+    {
+     "main": "Shug Avery",
+     "p": 0.12
+    },
+    {
+     "main": "Mister",
+     "aliases": [
+      "Albert"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Sofia",
+     "p": 0.086
+    },
+    {
+     "main": "Harpo",
+     "p": 0.074
+    },
+    {
+     "main": "Squeak",
+     "aliases": [
+      "Mary Agnes"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "Samuel",
+     "p": 0.033
+    },
+    {
+     "main": "Corrine",
+     "p": 0.03
+    },
+    {
+     "main": "Olivia",
+     "p": 0.026
+    },
+    {
+     "main": "Adam",
+     "p": 0.024
+    },
+    {
+     "main": "Tashi",
+     "p": 0.021
+    },
+    {
+     "main": "Old Mr.",
+     "p": 0.0019
+    },
+    {
+     "main": "Alphonso",
+     "p": 0.0016
+    },
+    {
+     "main": "Grady",
+     "p": 0.0014
+    },
+    {
+     "main": "Eleanor Jane",
+     "p": 0.0012
+    },
+    {
+     "main": "Kate",
+     "p": 0.0011
+    },
+    {
+     "main": "Odessa",
+     "p": 0.00094
+    },
+    {
+     "main": "Jack",
+     "p": 0.00081
+    },
+    {
+     "main": "Buster Broadnax",
+     "p": 0.00071
+    },
+    {
+     "main": "Henrietta",
+     "p": 0.00062
+    },
+    {
+     "main": "Doris Baines",
+     "p": 0.00054
+    },
+    {
+     "main": "The Olinka",
+     "p": 0.00047
+    },
+    {
+     "main": "Millie",
+     "p": 0.00041
+    },
+    {
+     "main": "The mayor",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Janie Crawford",
+    "Sethe",
+    "Pecola Breedlove"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-kite-runner",
+   "prompt": "Name a character from The Kite Runner.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Amir",
+     "p": 0.16
+    },
+    {
+     "main": "Hassan",
+     "p": 0.13
+    },
+    {
+     "main": "Baba",
+     "p": 0.12
+    },
+    {
+     "main": "Ali",
+     "p": 0.1
+    },
+    {
+     "main": "Assef",
+     "p": 0.086
+    },
+    {
+     "main": "Sohrab",
+     "p": 0.074
+    },
+    {
+     "main": "Rahim Khan",
+     "p": 0.038
+    },
+    {
+     "main": "Soraya",
+     "p": 0.033
+    },
+    {
+     "main": "General Taheri",
+     "p": 0.03
+    },
+    {
+     "main": "Farid",
+     "p": 0.026
+    },
+    {
+     "main": "Sanaubar",
+     "p": 0.024
+    },
+    {
+     "main": "Wali",
+     "p": 0.021
+    },
+    {
+     "main": "Kamal",
+     "p": 0.0019
+    },
+    {
+     "main": "Jamila Taheri",
+     "p": 0.0016
+    },
+    {
+     "main": "Homaiyoun",
+     "p": 0.0014
+    },
+    {
+     "main": "Zaman",
+     "p": 0.0012
+    },
+    {
+     "main": "Raymond Andrews",
+     "p": 0.0011
+    },
+    {
+     "main": "Sharif",
+     "p": 0.00094
+    },
+    {
+     "main": "Kabul",
+     "p": 0.00081
+    },
+    {
+     "main": "The kite tournament",
+     "p": 0.00071
+    },
+    {
+     "main": "The pomegranate tree",
+     "p": 0.00062
+    },
+    {
+     "main": "The slingshot",
+     "p": 0.00054
+    },
+    {
+     "main": "Hazara",
+     "p": 0.00047
+    },
+    {
+     "main": "Pashtun",
+     "p": 0.00041
+    },
+    {
+     "main": "For you, a thousand times over",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Okonkwo",
+    "Pi Patel",
+    "Santiago"
+   ]
+  },
+  {
+   "id": "english-literature:person-or-place-from-gullivers-travels",
+   "prompt": "Name a person or place from Gulliver's Travels.",
+   "topic": "Character",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Lemuel Gulliver",
+     "p": 0.16
+    },
+    {
+     "main": "Lilliput",
+     "p": 0.13
+    },
+    {
+     "main": "Brobdingnag",
+     "p": 0.12
+    },
+    {
+     "main": "Laputa",
+     "p": 0.1
+    },
+    {
+     "main": "Houyhnhnms",
+     "p": 0.086
+    },
+    {
+     "main": "Yahoos",
+     "p": 0.074
+    },
+    {
+     "main": "Lilliputians",
+     "p": 0.038
+    },
+    {
+     "main": "Brobdingnagians",
+     "p": 0.033
+    },
+    {
+     "main": "Glumdalclitch",
+     "p": 0.03
+    },
+    {
+     "main": "Blefuscu",
+     "p": 0.026
+    },
+    {
+     "main": "Big-Endians",
+     "p": 0.024
+    },
+    {
+     "main": "Little-Endians",
+     "p": 0.021
+    },
+    {
+     "main": "Flimnap",
+     "p": 0.0019
+    },
+    {
+     "main": "Emperor of Lilliput",
+     "p": 0.0016
+    },
+    {
+     "main": "Struldbrugs",
+     "p": 0.0014
+    },
+    {
+     "main": "Balnibarbi",
+     "p": 0.0012
+    },
+    {
+     "main": "Glubbdubdrib",
+     "p": 0.0011
+    },
+    {
+     "main": "Luggnagg",
+     "p": 0.00094
+    },
+    {
+     "main": "Lagado",
+     "p": 0.00081
+    },
+    {
+     "main": "Pedro de Mendez",
+     "p": 0.00071
+    },
+    {
+     "main": "Grand Academy of Lagado",
+     "p": 0.00062
+    },
+    {
+     "main": "Skyresh Bolgolam",
+     "p": 0.00054
+    },
+    {
+     "main": "Reldresal",
+     "p": 0.00047
+    },
+    {
+     "main": "Japan",
+     "p": 0.00041
+    },
+    {
+     "main": "Mrs. Mary Burton",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Robinson Crusoe",
+    "Captain Nemo",
+    "Odysseus"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-alice-books-by-lewis",
+   "prompt": "Name a character from the Alice books by Lewis Carroll.",
+   "topic": "Character",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Alice",
+     "p": 0.16
+    },
+    {
+     "main": "White Rabbit",
+     "p": 0.13
+    },
+    {
+     "main": "Cheshire Cat",
+     "p": 0.12
+    },
+    {
+     "main": "Mad Hatter",
+     "p": 0.1
+    },
+    {
+     "main": "March Hare",
+     "p": 0.086
+    },
+    {
+     "main": "Queen of Hearts",
+     "p": 0.074
+    },
+    {
+     "main": "Caterpillar",
+     "p": 0.038
+    },
+    {
+     "main": "Dormouse",
+     "p": 0.033
+    },
+    {
+     "main": "Mock Turtle",
+     "p": 0.03
+    },
+    {
+     "main": "Gryphon",
+     "p": 0.026
+    },
+    {
+     "main": "The Duchess",
+     "p": 0.024
+    },
+    {
+     "main": "Tweedledum and Tweedledee",
+     "p": 0.021
+    },
+    {
+     "main": "Humpty Dumpty",
+     "p": 0.0019
+    },
+    {
+     "main": "Jabberwock",
+     "p": 0.0016
+    },
+    {
+     "main": "Red Queen",
+     "p": 0.0014
+    },
+    {
+     "main": "White Queen",
+     "p": 0.0012
+    },
+    {
+     "main": "Knave of Hearts",
+     "p": 0.0011
+    },
+    {
+     "main": "Dodo",
+     "p": 0.00094
+    },
+    {
+     "main": "Bill the Lizard",
+     "p": 0.00081
+    },
+    {
+     "main": "White Knight",
+     "p": 0.00071
+    },
+    {
+     "main": "King of Hearts",
+     "p": 0.00062
+    },
+    {
+     "main": "Walrus and the Carpenter",
+     "p": 0.00054
+    },
+    {
+     "main": "Dinah",
+     "p": 0.00047
+    },
+    {
+     "main": "Red King",
+     "p": 0.00041
+    },
+    {
+     "main": "The Lion and the Unicorn",
+     "p": 0.00035
+    },
+    {
+     "main": "Bandersnatch",
+     "p": 0.00031
+    },
+    {
+     "main": "Mouse",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Peter Pan",
+    "Dorothy Gale",
+    "Winnie-the-Pooh"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-peter-pan",
+   "prompt": "Name a character from Peter Pan.",
+   "topic": "Character",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Peter Pan",
+     "p": 0.16
+    },
+    {
+     "main": "Wendy Darling",
+     "p": 0.13
+    },
+    {
+     "main": "Tinker Bell",
+     "p": 0.12
+    },
+    {
+     "main": "Captain Hook",
+     "p": 0.1
+    },
+    {
+     "main": "John Darling",
+     "p": 0.086
+    },
+    {
+     "main": "Michael Darling",
+     "p": 0.074
+    },
+    {
+     "main": "Nana",
+     "p": 0.038
+    },
+    {
+     "main": "Smee",
+     "p": 0.033
+    },
+    {
+     "main": "Tiger Lily",
+     "p": 0.03
+    },
+    {
+     "main": "The Lost Boys",
+     "p": 0.026
+    },
+    {
+     "main": "Tootles",
+     "p": 0.024
+    },
+    {
+     "main": "The crocodile",
+     "aliases": [
+      "Tick-Tock"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Mr. Darling",
+     "p": 0.0019
+    },
+    {
+     "main": "Mrs. Darling",
+     "p": 0.0016
+    },
+    {
+     "main": "Slightly",
+     "p": 0.0014
+    },
+    {
+     "main": "Nibs",
+     "p": 0.0012
+    },
+    {
+     "main": "Curly",
+     "p": 0.0011
+    },
+    {
+     "main": "The Twins",
+     "p": 0.00094
+    },
+    {
+     "main": "Starkey",
+     "p": 0.00081
+    },
+    {
+     "main": "Cecco",
+     "p": 0.00071
+    },
+    {
+     "main": "Bill Jukes",
+     "p": 0.00062
+    },
+    {
+     "main": "Neverland",
+     "p": 0.00054
+    },
+    {
+     "main": "Jane",
+     "p": 0.00047
+    },
+    {
+     "main": "Liza",
+     "p": 0.00041
+    },
+    {
+     "main": "Great Big Little Panther",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Alice",
+    "Dorothy Gale",
+    "Christopher Robin"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-wonderful-wizard-of-oz",
+   "prompt": "Name a character from The Wonderful Wizard of Oz.",
+   "topic": "Character",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Dorothy Gale",
+     "p": 0.16
+    },
+    {
+     "main": "Toto",
+     "p": 0.13
+    },
+    {
+     "main": "Scarecrow",
+     "p": 0.12
+    },
+    {
+     "main": "Tin Woodman",
+     "aliases": [
+      "Tin Man"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Cowardly Lion",
+     "p": 0.086
+    },
+    {
+     "main": "The Wizard",
+     "p": 0.074
+    },
+    {
+     "main": "Glinda",
+     "p": 0.038
+    },
+    {
+     "main": "Wicked Witch of the West",
+     "p": 0.033
+    },
+    {
+     "main": "Wicked Witch of the East",
+     "p": 0.03
+    },
+    {
+     "main": "Munchkins",
+     "p": 0.026
+    },
+    {
+     "main": "Winged Monkeys",
+     "p": 0.024
+    },
+    {
+     "main": "Aunt Em",
+     "p": 0.021
+    },
+    {
+     "main": "Uncle Henry",
+     "p": 0.0019
+    },
+    {
+     "main": "Emerald City",
+     "p": 0.0016
+    },
+    {
+     "main": "Yellow brick road",
+     "p": 0.0014
+    },
+    {
+     "main": "Silver shoes",
+     "p": 0.0012
+    },
+    {
+     "main": "Ozma",
+     "p": 0.0011
+    },
+    {
+     "main": "Kansas",
+     "p": 0.00094
+    },
+    {
+     "main": "Winkies",
+     "p": 0.00081
+    },
+    {
+     "main": "Quadlings",
+     "p": 0.00071
+    },
+    {
+     "main": "Good Witch of the North",
+     "p": 0.00062
+    },
+    {
+     "main": "Guardian of the Gates",
+     "p": 0.00054
+    },
+    {
+     "main": "Kalidahs",
+     "p": 0.00047
+    },
+    {
+     "main": "Queen of the Field Mice",
+     "p": 0.00041
+    },
+    {
+     "main": "China Country",
+     "p": 0.00035
+    },
+    {
+     "main": "Hammer-Heads",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Alice",
+    "Peter Pan",
+    "Wendy Darling"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-place-from-dracula",
+   "prompt": "Name a character or place from Dracula.",
+   "topic": "Genre",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Count Dracula",
+     "p": 0.16
+    },
+    {
+     "main": "Jonathan Harker",
+     "p": 0.13
+    },
+    {
+     "main": "Mina Harker",
+     "aliases": [
+      "Mina Murray"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Lucy Westenra",
+     "p": 0.1
+    },
+    {
+     "main": "Abraham Van Helsing",
+     "p": 0.086
+    },
+    {
+     "main": "Renfield",
+     "p": 0.074
+    },
+    {
+     "main": "Dr. John Seward",
+     "p": 0.038
+    },
+    {
+     "main": "Arthur Holmwood",
+     "p": 0.033
+    },
+    {
+     "main": "Quincey Morris",
+     "p": 0.03
+    },
+    {
+     "main": "The three brides",
+     "p": 0.026
+    },
+    {
+     "main": "Transylvania",
+     "p": 0.024
+    },
+    {
+     "main": "Whitby",
+     "p": 0.021
+    },
+    {
+     "main": "Carfax Abbey",
+     "p": 0.0019
+    },
+    {
+     "main": "The Demeter",
+     "p": 0.0016
+    },
+    {
+     "main": "Mr. Hawkins",
+     "p": 0.0014
+    },
+    {
+     "main": "Castle Dracula",
+     "p": 0.0012
+    },
+    {
+     "main": "Lord Godalming",
+     "p": 0.0011
+    },
+    {
+     "main": "Mrs. Westenra",
+     "p": 0.00094
+    },
+    {
+     "main": "Borgo Pass",
+     "p": 0.00081
+    },
+    {
+     "main": "Varna",
+     "p": 0.00071
+    },
+    {
+     "main": "Bloofer lady",
+     "p": 0.00062
+    },
+    {
+     "main": "Mr. Swales",
+     "p": 0.00054
+    },
+    {
+     "main": "Sister Agatha",
+     "p": 0.00047
+    },
+    {
+     "main": "Exeter",
+     "p": 0.00041
+    },
+    {
+     "main": "Garlic",
+     "p": 0.00035
+    },
+    {
+     "main": "Stakes",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Frankenstein's creature",
+    "Dr. Jekyll",
+    "Dorian Gray"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-detail-from-strange-case-of",
+   "prompt": "Name a character or detail from Strange Case of Dr Jekyll and Mr Hyde.",
+   "topic": "Genre",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Dr. Henry Jekyll",
+     "p": 0.16
+    },
+    {
+     "main": "Mr. Edward Hyde",
+     "p": 0.13
+    },
+    {
+     "main": "Gabriel Utterson",
+     "p": 0.12
+    },
+    {
+     "main": "Dr. Hastie Lanyon",
+     "p": 0.1
+    },
+    {
+     "main": "Poole",
+     "p": 0.086
+    },
+    {
+     "main": "Richard Enfield",
+     "p": 0.074
+    },
+    {
+     "main": "Sir Danvers Carew",
+     "p": 0.038
+    },
+    {
+     "main": "Mr. Guest",
+     "p": 0.033
+    },
+    {
+     "main": "Inspector Newcomen",
+     "p": 0.03
+    },
+    {
+     "main": "The potion",
+     "p": 0.026
+    },
+    {
+     "main": "The door",
+     "p": 0.024
+    },
+    {
+     "main": "Jekyll's laboratory",
+     "p": 0.021
+    },
+    {
+     "main": "The will",
+     "p": 0.0019
+    },
+    {
+     "main": "Lanyon's letter",
+     "p": 0.0016
+    },
+    {
+     "main": "Soho",
+     "p": 0.0014
+    },
+    {
+     "main": "The maid",
+     "p": 0.0012
+    },
+    {
+     "main": "The trampled girl",
+     "p": 0.0011
+    },
+    {
+     "main": "The cane",
+     "p": 0.00094
+    },
+    {
+     "main": "Hyde's cheque",
+     "p": 0.00081
+    },
+    {
+     "main": "The cabinet",
+     "p": 0.00071
+    },
+    {
+     "main": "Jekyll's full statement",
+     "p": 0.00062
+    },
+    {
+     "main": "Dual nature",
+     "p": 0.00054
+    },
+    {
+     "main": "London fog",
+     "p": 0.00047
+    },
+    {
+     "main": "Cavendish Square",
+     "p": 0.00041
+    },
+    {
+     "main": "The salt",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Victor Frankenstein",
+    "Count Dracula",
+    "Dorian Gray"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-detail-from-the-picture-of",
+   "prompt": "Name a character or detail from The Picture of Dorian Gray.",
+   "topic": "Genre",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Dorian Gray",
+     "p": 0.16
+    },
+    {
+     "main": "Lord Henry Wotton",
+     "p": 0.13
+    },
+    {
+     "main": "Basil Hallward",
+     "p": 0.12
+    },
+    {
+     "main": "Sibyl Vane",
+     "p": 0.1
+    },
+    {
+     "main": "James Vane",
+     "p": 0.086
+    },
+    {
+     "main": "The portrait",
+     "p": 0.074
+    },
+    {
+     "main": "Alan Campbell",
+     "p": 0.038
+    },
+    {
+     "main": "Lady Agatha",
+     "p": 0.033
+    },
+    {
+     "main": "Duchess of Monmouth",
+     "p": 0.03
+    },
+    {
+     "main": "Hetty Merton",
+     "p": 0.026
+    },
+    {
+     "main": "The yellow book",
+     "p": 0.024
+    },
+    {
+     "main": "The opium den",
+     "p": 0.021
+    },
+    {
+     "main": "Victor",
+     "p": 0.0019
+    },
+    {
+     "main": "Adrian Singleton",
+     "p": 0.0016
+    },
+    {
+     "main": "Mrs. Vane",
+     "p": 0.0014
+    },
+    {
+     "main": "Lady Narborough",
+     "p": 0.0012
+    },
+    {
+     "main": "Lord Fermor",
+     "p": 0.0011
+    },
+    {
+     "main": "Selby Royal",
+     "p": 0.00094
+    },
+    {
+     "main": "Lady Brandon",
+     "p": 0.00081
+    },
+    {
+     "main": "Mr. Isaacs",
+     "p": 0.00071
+    },
+    {
+     "main": "Lady Victoria Wotton",
+     "p": 0.00062
+    },
+    {
+     "main": "The schoolroom",
+     "p": 0.00054
+    },
+    {
+     "main": "The knife",
+     "p": 0.00047
+    },
+    {
+     "main": "The Preface",
+     "p": 0.00041
+    },
+    {
+     "main": "Hedonism",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Dr. Jekyll",
+    "Count Dracula",
+    "Heathcliff"
+   ]
+  },
+  {
+   "id": "english-literature:character-from-the-glass-menagerie-or-cat",
+   "prompt": "Name a character from The Glass Menagerie or Cat on a Hot Tin Roof.",
+   "topic": "Drama",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Tom Wingfield",
+     "p": 0.16
+    },
+    {
+     "main": "Amanda Wingfield",
+     "p": 0.13
+    },
+    {
+     "main": "Laura Wingfield",
+     "p": 0.12
+    },
+    {
+     "main": "Jim O'Connor",
+     "p": 0.1
+    },
+    {
+     "main": "Maggie the Cat",
+     "p": 0.086
+    },
+    {
+     "main": "Brick Pollitt",
+     "p": 0.074
+    },
+    {
+     "main": "Big Daddy",
+     "p": 0.038
+    },
+    {
+     "main": "Big Mama",
+     "p": 0.033
+    },
+    {
+     "main": "Gooper",
+     "p": 0.03
+    },
+    {
+     "main": "Mae",
+     "p": 0.026
+    },
+    {
+     "main": "Mr. Wingfield",
+     "p": 0.024
+    },
+    {
+     "main": "The glass unicorn",
+     "p": 0.021
+    },
+    {
+     "main": "Blue Roses",
+     "p": 0.0019
+    },
+    {
+     "main": "Skipper",
+     "p": 0.0016
+    },
+    {
+     "main": "Reverend Tooker",
+     "p": 0.0014
+    },
+    {
+     "main": "Doctor Baugh",
+     "p": 0.0012
+    },
+    {
+     "main": "The fire escape",
+     "p": 0.0011
+    },
+    {
+     "main": "St. Louis",
+     "p": 0.00094
+    },
+    {
+     "main": "Rubicam's Business College",
+     "p": 0.00081
+    },
+    {
+     "main": "The menagerie",
+     "p": 0.00071
+    },
+    {
+     "main": "Dixie Pollitt",
+     "p": 0.00062
+    },
+    {
+     "main": "Paramount movies",
+     "p": 0.00054
+    },
+    {
+     "main": "The no-neck monsters",
+     "p": 0.00047
+    },
+    {
+     "main": "Mendacity",
+     "p": 0.00041
+    },
+    {
+     "main": "Jonquils",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Blanche DuBois",
+    "Willy Loman",
+    "John Proctor"
+   ]
+  },
+  {
+   "id": "english-literature:character-or-symbol-from-the-grapes-of",
+   "prompt": "Name a character or symbol from The Grapes of Wrath.",
+   "topic": "Character",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Tom Joad",
+     "p": 0.16
+    },
+    {
+     "main": "Ma Joad",
+     "p": 0.13
+    },
+    {
+     "main": "Pa Joad",
+     "p": 0.12
+    },
+    {
+     "main": "Jim Casy",
+     "p": 0.1
+    },
+    {
+     "main": "Rose of Sharon",
+     "p": 0.086
+    },
+    {
+     "main": "Grampa Joad",
+     "p": 0.074
+    },
+    {
+     "main": "Granma Joad",
+     "p": 0.038
+    },
+    {
+     "main": "Uncle John",
+     "p": 0.033
+    },
+    {
+     "main": "Noah Joad",
+     "p": 0.03
+    },
+    {
+     "main": "Al Joad",
+     "p": 0.026
+    },
+    {
+     "main": "Ruthie",
+     "p": 0.024
+    },
+    {
+     "main": "Winfield",
+     "p": 0.021
+    },
+    {
+     "main": "Connie Rivers",
+     "p": 0.0019
+    },
+    {
+     "main": "Muley Graves",
+     "p": 0.0016
+    },
+    {
+     "main": "The turtle",
+     "p": 0.0014
+    },
+    {
+     "main": "Hooverville",
+     "p": 0.0012
+    },
+    {
+     "main": "Weedpatch camp",
+     "p": 0.0011
+    },
+    {
+     "main": "Route 66",
+     "p": 0.00094
+    },
+    {
+     "main": "The Wainwrights",
+     "p": 0.00081
+    },
+    {
+     "main": "Floyd Knowles",
+     "p": 0.00071
+    },
+    {
+     "main": "Ivy and Sairy Wilson",
+     "p": 0.00062
+    },
+    {
+     "main": "The flood",
+     "p": 0.00054
+    },
+    {
+     "main": "The dust storm",
+     "p": 0.00047
+    },
+    {
+     "main": "Oklahoma",
+     "p": 0.00041
+    },
+    {
+     "main": "California",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "George Milton",
+    "Lennie Small",
+    "Huckleberry Finn"
+   ]
   }
  ],
  "decoys": [
