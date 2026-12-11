@@ -1590,17 +1590,45 @@
     },
     {
      "main": "Encapsulation",
-     "p": 0.0015,
      "aliases": [
       "Data encapsulation"
-     ]
+     ],
+     "p": 0.0015
     },
     {
      "main": "Information hiding",
-     "p": 0.0013,
      "aliases": [
       "Data hiding"
-     ]
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Getter method",
+     "p": 0.04
+    },
+    {
+     "main": "Setter method",
+     "p": 0.04
+    },
+    {
+     "main": "Class-level access",
+     "p": 0.04
+    },
+    {
+     "main": "Accessor",
+     "p": 0.008
+    },
+    {
+     "main": "Mutator",
+     "p": 0.008
+    },
+    {
+     "main": "Private helper method",
+     "p": 0.008
+    },
+    {
+     "main": "Public interface",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -3427,75 +3455,75 @@
    "answers": [
     {
      "main": "Newline",
-     "p": 0.22,
      "aliases": [
       "Line feed",
       "backslash n"
-     ]
+     ],
+     "p": 0.22
     },
     {
      "main": "Tab",
-     "p": 0.19,
      "aliases": [
       "backslash t"
-     ]
+     ],
+     "p": 0.19
     },
     {
      "main": "Backslash",
-     "p": 0.16,
      "aliases": [
       "double backslash"
-     ]
+     ],
+     "p": 0.16
     },
     {
      "main": "Double quote",
-     "p": 0.14,
      "aliases": [
       "Quotation mark",
       "backslash quote"
-     ]
+     ],
+     "p": 0.14
     },
     {
      "main": "Single quote",
-     "p": 0.052,
      "aliases": [
       "Apostrophe"
-     ]
+     ],
+     "p": 0.052
     },
     {
      "main": "Carriage return",
-     "p": 0.046,
      "aliases": [
       "backslash r"
-     ]
+     ],
+     "p": 0.046
     },
     {
      "main": "Unicode escape",
-     "p": 0.041,
      "aliases": [
       "backslash u"
-     ]
+     ],
+     "p": 0.041
     },
     {
      "main": "Backspace",
-     "p": 0.02,
      "aliases": [
       "backslash b"
-     ]
+     ],
+     "p": 0.02
     },
     {
      "main": "Form feed",
-     "p": 0.013,
      "aliases": [
       "backslash f"
-     ]
+     ],
+     "p": 0.013
     },
     {
      "main": "Null character",
-     "p": 0.008,
      "aliases": [
       "backslash 0"
-     ]
+     ],
+     "p": 0.008
     },
     {
      "main": "Octal escape",
@@ -3512,6 +3540,34 @@
     {
      "main": "Character literal",
      "p": 0.00098
+    },
+    {
+     "main": "String delimiter",
+     "p": 0.04
+    },
+    {
+     "main": "Escape character",
+     "p": 0.04
+    },
+    {
+     "main": "Char delimiter",
+     "p": 0.04
+    },
+    {
+     "main": "Bell character",
+     "p": 0.008
+    },
+    {
+     "main": "Vertical tab",
+     "p": 0.008
+    },
+    {
+     "main": "Unicode code point",
+     "p": 0.008
+    },
+    {
+     "main": "Percent sign in format strings",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -6647,6 +6703,8856 @@
     "main",
     "void",
     "static"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-integer-division-or-the-modulus",
+   "prompt": "Name a fact about integer division or the modulus operator in Java.",
+   "topic": "Primitive Types",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Integer division truncates",
+     "p": 0.18
+    },
+    {
+     "main": "Remainder operator",
+     "p": 0.15
+    },
+    {
+     "main": "7 divided by 2 is 3",
+     "p": 0.13
+    },
+    {
+     "main": "Mod 2 checks even or odd",
+     "p": 0.11
+    },
+    {
+     "main": "Divide by zero throws an exception",
+     "p": 0.097
+    },
+    {
+     "main": "Percent sign is modulus",
+     "p": 0.042
+    },
+    {
+     "main": "Remainder can be negative",
+     "p": 0.038
+    },
+    {
+     "main": "Truncates toward zero",
+     "p": 0.034
+    },
+    {
+     "main": "Cast to double for decimal result",
+     "p": 0.03
+    },
+    {
+     "main": "Last digit with mod 10",
+     "p": 0.027
+    },
+    {
+     "main": "Remove last digit with divide by 10",
+     "p": 0.0021
+    },
+    {
+     "main": "Wraparound with mod n",
+     "p": 0.0018
+    },
+    {
+     "main": "Circular array index",
+     "p": 0.0016
+    },
+    {
+     "main": "Leap year check",
+     "p": 0.0014
+    },
+    {
+     "main": "Digit sum algorithm",
+     "p": 0.0012
+    },
+    {
+     "main": "ArithmeticException",
+     "p": 0.0011
+    },
+    {
+     "main": "Floor division differs",
+     "p": 0.00092
+    },
+    {
+     "main": "Clock arithmetic",
+     "p": 0.0008
+    },
+    {
+     "main": "Divisibility test",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Rounds to nearest",
+    "Returns a double",
+    "Throws on odd numbers"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-casting-in-java",
+   "prompt": "Name a fact about casting in Java.",
+   "topic": "Primitive Types",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Converts one type to another",
+     "p": 0.18
+    },
+    {
+     "main": "Double to int truncates",
+     "p": 0.15
+    },
+    {
+     "main": "Int to double is automatic",
+     "p": 0.13
+    },
+    {
+     "main": "Parentheses before the value",
+     "p": 0.11
+    },
+    {
+     "main": "Widening conversion",
+     "p": 0.097
+    },
+    {
+     "main": "Narrowing conversion",
+     "p": 0.042
+    },
+    {
+     "main": "Explicit cast",
+     "p": 0.038
+    },
+    {
+     "main": "Implicit cast",
+     "p": 0.034
+    },
+    {
+     "main": "Rounding with plus 0.5",
+     "p": 0.03
+    },
+    {
+     "main": "Loss of precision",
+     "p": 0.027
+    },
+    {
+     "main": "Casting objects down the hierarchy",
+     "p": 0.0021
+    },
+    {
+     "main": "ClassCastException",
+     "p": 0.0018
+    },
+    {
+     "main": "Upcasting",
+     "p": 0.0016
+    },
+    {
+     "main": "Downcasting",
+     "p": 0.0014
+    },
+    {
+     "main": "Casting char to int gives ASCII value",
+     "p": 0.0012
+    },
+    {
+     "main": "Integer overflow when casting long",
+     "p": 0.0011
+    },
+    {
+     "main": "Math.round alternative",
+     "p": 0.00092
+    },
+    {
+     "main": "instanceof check before casting",
+     "p": 0.0008
+    },
+    {
+     "main": "Autoboxing is not casting",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Changes the variable permanently",
+    "Converts String to int",
+    "Always rounds up"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-integer-overflow-or-limits-in",
+   "prompt": "Name a fact about integer overflow or limits in Java.",
+   "topic": "Primitive Types",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Integer.MAX_VALUE",
+     "p": 0.18
+    },
+    {
+     "main": "Integer.MIN_VALUE",
+     "p": 0.15
+    },
+    {
+     "main": "Wraps around",
+     "p": 0.13
+    },
+    {
+     "main": "Int is 32 bits",
+     "p": 0.11
+    },
+    {
+     "main": "Overflow gives negative numbers",
+     "p": 0.097
+    },
+    {
+     "main": "About 2.1 billion",
+     "p": 0.042
+    },
+    {
+     "main": "Long is 64 bits",
+     "p": 0.038
+    },
+    {
+     "main": "Two's complement",
+     "p": 0.034
+    },
+    {
+     "main": "No error thrown",
+     "p": 0.03
+    },
+    {
+     "main": "Use long for big numbers",
+     "p": 0.027
+    },
+    {
+     "main": "BigInteger class",
+     "p": 0.0021
+    },
+    {
+     "main": "Math.addExact throws on overflow",
+     "p": 0.0018
+    },
+    {
+     "main": "Byte holds negative 128 to 127",
+     "p": 0.0016
+    },
+    {
+     "main": "Short is 16 bits",
+     "p": 0.0014
+    },
+    {
+     "main": "Year 2038 problem",
+     "p": 0.0012
+    },
+    {
+     "main": "Ariane 5 crash",
+     "p": 0.0011
+    },
+    {
+     "main": "Gangnam Style view counter",
+     "p": 0.00092
+    },
+    {
+     "main": "Binary search midpoint overflow",
+     "p": 0.0008
+    },
+    {
+     "main": "Float has limited precision",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Java throws OverflowError",
+    "Ints have no limit",
+    "Wraps to zero"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-floating-point-numbers-in-java",
+   "prompt": "Name a fact about floating-point numbers in Java.",
+   "topic": "Primitive Types",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Double is 64 bits",
+     "p": 0.18
+    },
+    {
+     "main": "Rounding errors",
+     "p": 0.15
+    },
+    {
+     "main": "0.1 plus 0.2 is not exactly 0.3",
+     "p": 0.13
+    },
+    {
+     "main": "Don't compare with equals",
+     "p": 0.11
+    },
+    {
+     "main": "Float is 32 bits",
+     "p": 0.097
+    },
+    {
+     "main": "Compare with a tolerance",
+     "p": 0.042
+    },
+    {
+     "main": "Scientific notation",
+     "p": 0.038
+    },
+    {
+     "main": "Double.MAX_VALUE",
+     "p": 0.034
+    },
+    {
+     "main": "IEEE 754",
+     "p": 0.03
+    },
+    {
+     "main": "Precision",
+     "p": 0.027
+    },
+    {
+     "main": "NaN",
+     "p": 0.0021
+    },
+    {
+     "main": "Infinity",
+     "p": 0.0018
+    },
+    {
+     "main": "Negative zero",
+     "p": 0.0016
+    },
+    {
+     "main": "Math.abs difference less than epsilon",
+     "p": 0.0014
+    },
+    {
+     "main": "BigDecimal for money",
+     "p": 0.0012
+    },
+    {
+     "main": "Mantissa",
+     "p": 0.0011
+    },
+    {
+     "main": "Exponent bits",
+     "p": 0.00092
+    },
+    {
+     "main": "Floating-point division by zero gives infinity",
+     "p": 0.0008
+    },
+    {
+     "main": "Denormalized numbers",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Exact for all decimals",
+    "Same as int",
+    "Can't be negative"
+   ]
+  },
+  {
+   "id": "computer-science-a:punctuation-mark-or-symbol-with-a-meaning",
+   "prompt": "Name a punctuation mark or symbol with a meaning in Java code.",
+   "topic": "Java Syntax",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Semicolon",
+     "p": 0.16
+    },
+    {
+     "main": "Curly braces",
+     "p": 0.13
+    },
+    {
+     "main": "Parentheses",
+     "p": 0.12
+    },
+    {
+     "main": "Square brackets",
+     "p": 0.1
+    },
+    {
+     "main": "Dot",
+     "p": 0.086
+    },
+    {
+     "main": "Double quotes",
+     "p": 0.074
+    },
+    {
+     "main": "Single quotes",
+     "p": 0.038
+    },
+    {
+     "main": "Comma",
+     "p": 0.033
+    },
+    {
+     "main": "Equals sign",
+     "p": 0.03
+    },
+    {
+     "main": "Double equals",
+     "p": 0.027
+    },
+    {
+     "main": "Exclamation point",
+     "p": 0.024
+    },
+    {
+     "main": "Colon",
+     "p": 0.021
+    },
+    {
+     "main": "Angle brackets for generics",
+     "p": 0.0019
+    },
+    {
+     "main": "At sign for annotations",
+     "p": 0.0016
+    },
+    {
+     "main": "Double slash comment",
+     "p": 0.0014
+    },
+    {
+     "main": "Slash star comment",
+     "p": 0.0012
+    },
+    {
+     "main": "Question mark ternary",
+     "p": 0.0011
+    },
+    {
+     "main": "Ampersand",
+     "p": 0.00094
+    },
+    {
+     "main": "Pipe",
+     "p": 0.00082
+    },
+    {
+     "main": "Caret",
+     "p": 0.00071
+    },
+    {
+     "main": "Tilde",
+     "p": 0.00062
+    },
+    {
+     "main": "Arrow for lambda",
+     "p": 0.00054
+    },
+    {
+     "main": "Double colon method reference",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Pound sign for comments",
+    "Dollar sign for variables only",
+    "Indentation as syntax"
+   ]
+  },
+  {
+   "id": "computer-science-a:naming-rule-or-convention-for-java-identifiers",
+   "prompt": "Name a naming rule or convention for Java identifiers.",
+   "topic": "Java Syntax",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "camelCase for variables",
+     "p": 0.18
+    },
+    {
+     "main": "Class names start with capital",
+     "p": 0.15
+    },
+    {
+     "main": "Constants in all caps",
+     "p": 0.13
+    },
+    {
+     "main": "Can't start with a digit",
+     "p": 0.11
+    },
+    {
+     "main": "Can't use keywords",
+     "p": 0.097
+    },
+    {
+     "main": "Case sensitive",
+     "p": 0.042
+    },
+    {
+     "main": "Underscores allowed",
+     "p": 0.038
+    },
+    {
+     "main": "Dollar sign allowed",
+     "p": 0.034
+    },
+    {
+     "main": "No spaces",
+     "p": 0.03
+    },
+    {
+     "main": "Descriptive names",
+     "p": 0.027
+    },
+    {
+     "main": "PascalCase for classes",
+     "p": 0.0021
+    },
+    {
+     "main": "SCREAMING_SNAKE_CASE for constants",
+     "p": 0.0018
+    },
+    {
+     "main": "Methods start with a verb",
+     "p": 0.0016
+    },
+    {
+     "main": "Boolean names like isEmpty",
+     "p": 0.0014
+    },
+    {
+     "main": "Package names lowercase",
+     "p": 0.0012
+    },
+    {
+     "main": "Avoid single letters except loop counters",
+     "p": 0.0011
+    },
+    {
+     "main": "Getters start with get",
+     "p": 0.00092
+    },
+    {
+     "main": "Setters start with set",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Must start with a number",
+    "Spaces are fine",
+    "Case doesn't matter"
+   ]
+  },
+  {
+   "id": "computer-science-a:type-of-comment-or-documentation-in-java",
+   "prompt": "Name a type of comment or documentation in Java.",
+   "topic": "Java Syntax",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Single-line comment",
+     "p": 0.18
+    },
+    {
+     "main": "Multi-line comment",
+     "p": 0.15
+    },
+    {
+     "main": "Javadoc",
+     "p": 0.13
+    },
+    {
+     "main": "Double slash",
+     "p": 0.11
+    },
+    {
+     "main": "Block comment",
+     "p": 0.097
+    },
+    {
+     "main": "Precondition",
+     "p": 0.042
+    },
+    {
+     "main": "Postcondition",
+     "p": 0.038
+    },
+    {
+     "main": "At param tag",
+     "p": 0.034
+    },
+    {
+     "main": "At return tag",
+     "p": 0.03
+    },
+    {
+     "main": "Header comment",
+     "p": 0.027
+    },
+    {
+     "main": "At author tag",
+     "p": 0.0021
+    },
+    {
+     "main": "At throws tag",
+     "p": 0.0018
+    },
+    {
+     "main": "At see tag",
+     "p": 0.0016
+    },
+    {
+     "main": "TODO comment",
+     "p": 0.0014
+    },
+    {
+     "main": "Inline comment",
+     "p": 0.0012
+    },
+    {
+     "main": "Commented-out code",
+     "p": 0.0011
+    },
+    {
+     "main": "Class invariant",
+     "p": 0.00092
+    },
+    {
+     "main": "License header",
+     "p": 0.0008
+    },
+    {
+     "main": "Annotation like Override",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Print statement",
+    "Hashtag comment",
+    "Docstring in quotes"
+   ]
+  },
+  {
+   "id": "computer-science-a:compound-assignment-or-increment-operator-in-java",
+   "prompt": "Name a compound assignment or increment operator in Java.",
+   "topic": "Expressions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Plus equals",
+     "p": 0.16
+    },
+    {
+     "main": "Minus equals",
+     "p": 0.14
+    },
+    {
+     "main": "Increment",
+     "p": 0.12
+    },
+    {
+     "main": "Decrement",
+     "p": 0.1
+    },
+    {
+     "main": "Times equals",
+     "p": 0.088
+    },
+    {
+     "main": "Divide equals",
+     "p": 0.076
+    },
+    {
+     "main": "Plus plus",
+     "p": 0.039
+    },
+    {
+     "main": "Minus minus",
+     "p": 0.034
+    },
+    {
+     "main": "Mod equals",
+     "p": 0.031
+    },
+    {
+     "main": "Pre-increment",
+     "p": 0.027
+    },
+    {
+     "main": "Post-increment",
+     "p": 0.024
+    },
+    {
+     "main": "Pre-decrement",
+     "p": 0.0019
+    },
+    {
+     "main": "Post-decrement",
+     "p": 0.0017
+    },
+    {
+     "main": "Bitwise and equals",
+     "p": 0.0015
+    },
+    {
+     "main": "Bitwise or equals",
+     "p": 0.0013
+    },
+    {
+     "main": "Shift left equals",
+     "p": 0.0011
+    },
+    {
+     "main": "Shift right equals",
+     "p": 0.00096
+    },
+    {
+     "main": "Xor equals",
+     "p": 0.00084
+    },
+    {
+     "main": "Implicit cast in compound assignment",
+     "p": 0.00073
+    }
+   ],
+   "decoys": [
+    "Double equals",
+    "Arrow",
+    "Ternary"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-operator-precedence-in-java",
+   "prompt": "Name a fact about operator precedence in Java.",
+   "topic": "Expressions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Multiplication before addition",
+     "p": 0.18
+    },
+    {
+     "main": "Parentheses first",
+     "p": 0.15
+    },
+    {
+     "main": "Division before subtraction",
+     "p": 0.13
+    },
+    {
+     "main": "Left to right for same level",
+     "p": 0.11
+    },
+    {
+     "main": "Not before and",
+     "p": 0.097
+    },
+    {
+     "main": "And before or",
+     "p": 0.042
+    },
+    {
+     "main": "Modulus same as multiplication",
+     "p": 0.038
+    },
+    {
+     "main": "Assignment last",
+     "p": 0.034
+    },
+    {
+     "main": "Unary minus high",
+     "p": 0.03
+    },
+    {
+     "main": "Casting is high precedence",
+     "p": 0.027
+    },
+    {
+     "main": "Relational before equality",
+     "p": 0.0021
+    },
+    {
+     "main": "String concatenation left to right",
+     "p": 0.0018
+    },
+    {
+     "main": "Increment highest",
+     "p": 0.0016
+    },
+    {
+     "main": "Ternary near the bottom",
+     "p": 0.0014
+    },
+    {
+     "main": "PEMDAS analog",
+     "p": 0.0012
+    },
+    {
+     "main": "1 plus 2 plus a string gives 3 then string",
+     "p": 0.0011
+    },
+    {
+     "main": "Short-circuit evaluation",
+     "p": 0.00092
+    },
+    {
+     "main": "Compound assignment lowest",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Addition first",
+    "Right to left always",
+    "Or before and"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-string-concatenation-in-java",
+   "prompt": "Name a fact about String concatenation in Java.",
+   "topic": "Expressions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Uses the plus sign",
+     "p": 0.18
+    },
+    {
+     "main": "Combines strings",
+     "p": 0.16
+    },
+    {
+     "main": "Numbers become strings",
+     "p": 0.13
+    },
+    {
+     "main": "Creates a new String",
+     "p": 0.12
+    },
+    {
+     "main": "Order matters with numbers",
+     "p": 0.1
+    },
+    {
+     "main": "Plus equals appends",
+     "p": 0.044
+    },
+    {
+     "main": "Concat method",
+     "p": 0.039
+    },
+    {
+     "main": "StringBuilder is faster",
+     "p": 0.035
+    },
+    {
+     "main": "Left to right evaluation",
+     "p": 0.031
+    },
+    {
+     "main": "Implicit toString call",
+     "p": 0.0022
+    },
+    {
+     "main": "Null becomes the word null",
+     "p": 0.0019
+    },
+    {
+     "main": "Char plus int gives int",
+     "p": 0.0017
+    },
+    {
+     "main": "String.join",
+     "p": 0.0014
+    },
+    {
+     "main": "String.format",
+     "p": 0.0013
+    },
+    {
+     "main": "Concatenation in a loop is slow",
+     "p": 0.0011
+    },
+    {
+     "main": "Text blocks",
+     "p": 0.00095
+    },
+    {
+     "main": "Immutable strings copied",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Uses the ampersand",
+    "Changes the original string",
+    "Only works with Strings"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-string-indexing-in-java",
+   "prompt": "Name a fact about String indexing in Java.",
+   "topic": "String Methods",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Starts at zero",
+     "p": 0.18
+    },
+    {
+     "main": "Last index is length minus 1",
+     "p": 0.16
+    },
+    {
+     "main": "charAt",
+     "p": 0.13
+    },
+    {
+     "main": "substring end is exclusive",
+     "p": 0.12
+    },
+    {
+     "main": "IndexOutOfBounds",
+     "p": 0.1
+    },
+    {
+     "main": "StringIndexOutOfBoundsException",
+     "p": 0.044
+    },
+    {
+     "main": "indexOf returns negative 1 if missing",
+     "p": 0.039
+    },
+    {
+     "main": "substring of one argument goes to end",
+     "p": 0.035
+    },
+    {
+     "main": "length method not field",
+     "p": 0.031
+    },
+    {
+     "main": "Substring of i to i plus 1 gets one character",
+     "p": 0.0022
+    },
+    {
+     "main": "Empty string has length 0",
+     "p": 0.0019
+    },
+    {
+     "main": "Off-by-one errors",
+     "p": 0.0017
+    },
+    {
+     "main": "lastIndexOf",
+     "p": 0.0014
+    },
+    {
+     "main": "Characters are UTF-16 code units",
+     "p": 0.0013
+    },
+    {
+     "main": "Looping through characters",
+     "p": 0.0011
+    },
+    {
+     "main": "toCharArray",
+     "p": 0.00095
+    },
+    {
+     "main": "Reversing a string with indexes",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Starts at one",
+    "Last index equals length",
+    "Strings have a length field"
+   ]
+  },
+  {
+   "id": "computer-science-a:method-used-to-compare-strings-in-java",
+   "prompt": "Name a method used to compare Strings in Java.",
+   "topic": "String Methods",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "equals",
+     "p": 0.18
+    },
+    {
+     "main": "compareTo",
+     "p": 0.16
+    },
+    {
+     "main": "equalsIgnoreCase",
+     "p": 0.13
+    },
+    {
+     "main": "compareToIgnoreCase",
+     "p": 0.12
+    },
+    {
+     "main": "Don't use double equals",
+     "p": 0.1
+    },
+    {
+     "main": "Lexicographic order",
+     "p": 0.044
+    },
+    {
+     "main": "compareTo returns negative, zero, or positive",
+     "p": 0.039
+    },
+    {
+     "main": "Case sensitive comparison",
+     "p": 0.035
+    },
+    {
+     "main": "contains",
+     "p": 0.031
+    },
+    {
+     "main": "startsWith",
+     "p": 0.0022
+    },
+    {
+     "main": "endsWith",
+     "p": 0.0019
+    },
+    {
+     "main": "matches with regex",
+     "p": 0.0017
+    },
+    {
+     "main": "regionMatches",
+     "p": 0.0014
+    },
+    {
+     "main": "Objects.equals",
+     "p": 0.0013
+    },
+    {
+     "main": "String interning",
+     "p": 0.0011
+    },
+    {
+     "main": "contentEquals",
+     "p": 0.00095
+    },
+    {
+     "main": "isEmpty",
+     "p": 0.00082
+    },
+    {
+     "main": "isBlank",
+     "p": 0.00072
+    },
+    {
+     "main": "Collator for locales",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Double equals compares content",
+    "Greater than sign",
+    "Subtraction"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-creating-and-using-objects-in",
+   "prompt": "Name a fact about creating and using objects in Java.",
+   "topic": "Using Objects",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "new keyword",
+     "p": 0.18
+    },
+    {
+     "main": "Constructor call",
+     "p": 0.15
+    },
+    {
+     "main": "Dot operator",
+     "p": 0.13
+    },
+    {
+     "main": "Reference variable",
+     "p": 0.11
+    },
+    {
+     "main": "Instance of a class",
+     "p": 0.097
+    },
+    {
+     "main": "Null reference",
+     "p": 0.042
+    },
+    {
+     "main": "Calling a method",
+     "p": 0.038
+    },
+    {
+     "main": "Object state",
+     "p": 0.034
+    },
+    {
+     "main": "Object behavior",
+     "p": 0.03
+    },
+    {
+     "main": "Default constructor",
+     "p": 0.027
+    },
+    {
+     "main": "Garbage collection",
+     "p": 0.0021
+    },
+    {
+     "main": "Heap memory",
+     "p": 0.0018
+    },
+    {
+     "main": "Object identity",
+     "p": 0.0016
+    },
+    {
+     "main": "Aliasing",
+     "p": 0.0014
+    },
+    {
+     "main": "NullPointerException",
+     "p": 0.0012
+    },
+    {
+     "main": "Anonymous object",
+     "p": 0.0011
+    },
+    {
+     "main": "Constructor overloading",
+     "p": 0.00092
+    },
+    {
+     "main": "this keyword",
+     "p": 0.0008
+    },
+    {
+     "main": "Initializing fields",
+     "p": 0.0007
+    },
+    {
+     "main": "Object class",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Objects are primitives",
+    "No constructor needed ever",
+    "Objects live on the stack"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-mathrandom-method",
+   "prompt": "Name a fact about the Math.random method.",
+   "topic": "Using Objects",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Returns a double",
+     "p": 0.18
+    },
+    {
+     "main": "Between 0 and 1",
+     "p": 0.16
+    },
+    {
+     "main": "Includes 0",
+     "p": 0.13
+    },
+    {
+     "main": "Excludes 1",
+     "p": 0.12
+    },
+    {
+     "main": "Multiply and cast for integers",
+     "p": 0.1
+    },
+    {
+     "main": "Random integer formula",
+     "p": 0.044
+    },
+    {
+     "main": "Pseudorandom",
+     "p": 0.039
+    },
+    {
+     "main": "Shift by adding a minimum",
+     "p": 0.035
+    },
+    {
+     "main": "Dice roll simulation",
+     "p": 0.031
+    },
+    {
+     "main": "Random class alternative",
+     "p": 0.0022
+    },
+    {
+     "main": "Seed",
+     "p": 0.0019
+    },
+    {
+     "main": "nextInt",
+     "p": 0.0017
+    },
+    {
+     "main": "Math.random times range plus min",
+     "p": 0.0014
+    },
+    {
+     "main": "Uniform distribution",
+     "p": 0.0013
+    },
+    {
+     "main": "ThreadLocalRandom",
+     "p": 0.0011
+    },
+    {
+     "main": "Shuffling an array",
+     "p": 0.00095
+    },
+    {
+     "main": "Monte Carlo simulation",
+     "p": 0.00083
+    },
+    {
+     "main": "Coin flip with less than 0.5",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Returns an int from 1 to 10",
+    "Truly random",
+    "Includes 1"
+   ]
+  },
+  {
+   "id": "computer-science-a:difference-between-arrays-and-arraylists-in-java",
+   "prompt": "Name a difference between arrays and ArrayLists in Java.",
+   "topic": "ArrayList",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "ArrayList can grow",
+     "p": 0.18
+    },
+    {
+     "main": "Arrays have fixed size",
+     "p": 0.16
+    },
+    {
+     "main": "length versus size",
+     "p": 0.13
+    },
+    {
+     "main": "Square brackets versus get",
+     "p": 0.12
+    },
+    {
+     "main": "ArrayList holds objects only",
+     "p": 0.1
+    },
+    {
+     "main": "Arrays can hold primitives",
+     "p": 0.044
+    },
+    {
+     "main": "ArrayList uses wrapper classes",
+     "p": 0.039
+    },
+    {
+     "main": "ArrayList has add and remove",
+     "p": 0.035
+    },
+    {
+     "main": "Arrays use length field",
+     "p": 0.031
+    },
+    {
+     "main": "ArrayList needs an import",
+     "p": 0.0022
+    },
+    {
+     "main": "Generics with angle brackets",
+     "p": 0.0019
+    },
+    {
+     "main": "Arrays are faster",
+     "p": 0.0017
+    },
+    {
+     "main": "ArrayList set method",
+     "p": 0.0014
+    },
+    {
+     "main": "Autoboxing in ArrayList",
+     "p": 0.0013
+    },
+    {
+     "main": "Arrays can be 2D easily",
+     "p": 0.0011
+    },
+    {
+     "main": "Arrays.toString versus toString",
+     "p": 0.00095
+    },
+    {
+     "main": "ConcurrentModificationException",
+     "p": 0.00083
+    },
+    {
+     "main": "Initializer list for arrays",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Arrays can grow",
+    "ArrayList holds int",
+    "Both have length field"
+   ]
+  },
+  {
+   "id": "computer-science-a:pitfall-when-removing-items-from-an-arraylist",
+   "prompt": "Name a pitfall when removing items from an ArrayList in a loop.",
+   "topic": "ArrayList",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Skipping elements",
+     "p": 0.18
+    },
+    {
+     "main": "Index shifts left",
+     "p": 0.16
+    },
+    {
+     "main": "Loop backward instead",
+     "p": 0.13
+    },
+    {
+     "main": "Use while loop carefully",
+     "p": 0.12
+    },
+    {
+     "main": "ConcurrentModificationException",
+     "p": 0.1
+    },
+    {
+     "main": "Decrement index after remove",
+     "p": 0.044
+    },
+    {
+     "main": "Don't use enhanced for",
+     "p": 0.039
+    },
+    {
+     "main": "Size changes",
+     "p": 0.035
+    },
+    {
+     "main": "Iterator remove method",
+     "p": 0.031
+    },
+    {
+     "main": "removeIf method",
+     "p": 0.0022
+    },
+    {
+     "main": "Off-by-one errors",
+     "p": 0.0019
+    },
+    {
+     "main": "Copying to a new list",
+     "p": 0.0017
+    },
+    {
+     "main": "remove by index vs object",
+     "p": 0.0014
+    },
+    {
+     "main": "Remove of Integer object vs int index",
+     "p": 0.0013
+    },
+    {
+     "main": "Infinite loop",
+     "p": 0.0011
+    },
+    {
+     "main": "Reverse traversal",
+     "p": 0.00095
+    },
+    {
+     "main": "Filtering",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Elements never shift",
+    "Enhanced for is safest",
+    "Size stays the same"
+   ]
+  },
+  {
+   "id": "computer-science-a:part-of-a-for-loop-header",
+   "prompt": "Name a part of a for loop header.",
+   "topic": "Iteration",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Initialization",
+     "p": 0.18
+    },
+    {
+     "main": "Condition",
+     "p": 0.15
+    },
+    {
+     "main": "Update",
+     "p": 0.13
+    },
+    {
+     "main": "Loop variable",
+     "p": 0.11
+    },
+    {
+     "main": "Increment",
+     "p": 0.097
+    },
+    {
+     "main": "Counter",
+     "p": 0.042
+    },
+    {
+     "main": "Boolean expression",
+     "p": 0.038
+    },
+    {
+     "main": "Semicolons between parts",
+     "p": 0.034
+    },
+    {
+     "main": "Starting value",
+     "p": 0.03
+    },
+    {
+     "main": "Ending value",
+     "p": 0.027
+    },
+    {
+     "main": "Step size",
+     "p": 0.0021
+    },
+    {
+     "main": "Decrement",
+     "p": 0.0018
+    },
+    {
+     "main": "Multiple variables",
+     "p": 0.0016
+    },
+    {
+     "main": "Empty parts allowed",
+     "p": 0.0014
+    },
+    {
+     "main": "Scope of loop variable",
+     "p": 0.0012
+    },
+    {
+     "main": "Off-by-one boundary",
+     "p": 0.0011
+    },
+    {
+     "main": "Less than versus less than or equal",
+     "p": 0.00092
+    }
+   ],
+   "decoys": [
+    "Return type",
+    "Class name",
+    "Parameter list"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-nested-loops",
+   "prompt": "Name a fact about nested loops.",
+   "topic": "Iteration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Loop inside a loop",
+     "p": 0.18
+    },
+    {
+     "main": "Inner loop runs fully each outer iteration",
+     "p": 0.16
+    },
+    {
+     "main": "Used for 2D arrays",
+     "p": 0.13
+    },
+    {
+     "main": "Multiply iteration counts",
+     "p": 0.12
+    },
+    {
+     "main": "Printing patterns",
+     "p": 0.1
+    },
+    {
+     "main": "Quadratic time",
+     "p": 0.044
+    },
+    {
+     "main": "Row-major traversal",
+     "p": 0.039
+    },
+    {
+     "main": "Column-major traversal",
+     "p": 0.035
+    },
+    {
+     "main": "Comparing all pairs",
+     "p": 0.031
+    },
+    {
+     "main": "Bubble sort uses them",
+     "p": 0.0022
+    },
+    {
+     "main": "Selection sort uses them",
+     "p": 0.0019
+    },
+    {
+     "main": "Multiplication table",
+     "p": 0.0017
+    },
+    {
+     "main": "Triangle of stars",
+     "p": 0.0014
+    },
+    {
+     "main": "Break exits only inner loop",
+     "p": 0.0013
+    },
+    {
+     "main": "Labeled break",
+     "p": 0.0011
+    },
+    {
+     "main": "Dependent inner bounds",
+     "p": 0.00095
+    },
+    {
+     "main": "Matrix multiplication",
+     "p": 0.00083
+    },
+    {
+     "main": "Brute force search",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Always faster",
+    "Run in parallel",
+    "Only one runs"
+   ]
+  },
+  {
+   "id": "computer-science-a:loop-pattern-or-task",
+   "prompt": "Name a loop pattern or task.",
+   "topic": "Iteration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Counting",
+     "p": 0.16
+    },
+    {
+     "main": "Summing",
+     "p": 0.13
+    },
+    {
+     "main": "Finding max",
+     "p": 0.12
+    },
+    {
+     "main": "Finding min",
+     "p": 0.1
+    },
+    {
+     "main": "Averaging",
+     "p": 0.086
+    },
+    {
+     "main": "Searching",
+     "p": 0.074
+    },
+    {
+     "main": "Accumulator",
+     "p": 0.038
+    },
+    {
+     "main": "Sentinel loop",
+     "p": 0.033
+    },
+    {
+     "main": "Input validation",
+     "p": 0.03
+    },
+    {
+     "main": "Running total",
+     "p": 0.027
+    },
+    {
+     "main": "Reversing",
+     "p": 0.024
+    },
+    {
+     "main": "Filtering",
+     "p": 0.021
+    },
+    {
+     "main": "Flag variable",
+     "p": 0.0019
+    },
+    {
+     "main": "Counter-controlled loop",
+     "p": 0.0016
+    },
+    {
+     "main": "Event-controlled loop",
+     "p": 0.0014
+    },
+    {
+     "main": "Digit extraction",
+     "p": 0.0012
+    },
+    {
+     "main": "Prime checking",
+     "p": 0.0011
+    },
+    {
+     "main": "Fibonacci loop",
+     "p": 0.00094
+    },
+    {
+     "main": "Factorial loop",
+     "p": 0.00082
+    },
+    {
+     "main": "Swapping adjacent",
+     "p": 0.00071
+    },
+    {
+     "main": "Building a string",
+     "p": 0.00062
+    },
+    {
+     "main": "Frequency count",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Defining a class",
+    "Declaring a package",
+    "Importing"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-if-else-statements-in-java",
+   "prompt": "Name a fact about if-else statements in Java.",
+   "topic": "Selection",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Condition in parentheses",
+     "p": 0.18
+    },
+    {
+     "main": "Runs code if true",
+     "p": 0.16
+    },
+    {
+     "main": "Else runs if false",
+     "p": 0.13
+    },
+    {
+     "main": "Else if chains",
+     "p": 0.12
+    },
+    {
+     "main": "Curly braces for blocks",
+     "p": 0.1
+    },
+    {
+     "main": "Nested if",
+     "p": 0.044
+    },
+    {
+     "main": "Dangling else",
+     "p": 0.039
+    },
+    {
+     "main": "Boolean expression required",
+     "p": 0.035
+    },
+    {
+     "main": "Only first true branch runs",
+     "p": 0.031
+    },
+    {
+     "main": "Ternary operator alternative",
+     "p": 0.0022
+    },
+    {
+     "main": "Switch statement alternative",
+     "p": 0.0019
+    },
+    {
+     "main": "Early return",
+     "p": 0.0017
+    },
+    {
+     "main": "Guard clause",
+     "p": 0.0014
+    },
+    {
+     "main": "Without braces only one statement",
+     "p": 0.0013
+    },
+    {
+     "main": "Equality with double equals",
+     "p": 0.0011
+    },
+    {
+     "main": "Comparing strings with equals",
+     "p": 0.00095
+    },
+    {
+     "main": "Short-circuit conditions",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Condition can be an int",
+    "Both branches run",
+    "Else needs a condition"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-short-circuit-evaluation",
+   "prompt": "Name a fact about short-circuit evaluation.",
+   "topic": "Selection",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "And stops on false",
+     "p": 0.18
+    },
+    {
+     "main": "Or stops on true",
+     "p": 0.16
+    },
+    {
+     "main": "Avoids null pointer errors",
+     "p": 0.14
+    },
+    {
+     "main": "Right side may not run",
+     "p": 0.12
+    },
+    {
+     "main": "Double ampersand",
+     "p": 0.1
+    },
+    {
+     "main": "Double pipe",
+     "p": 0.044
+    },
+    {
+     "main": "Check null first",
+     "p": 0.039
+    },
+    {
+     "main": "Avoids divide by zero",
+     "p": 0.035
+    },
+    {
+     "main": "Order of conditions matters",
+     "p": 0.031
+    },
+    {
+     "main": "Single ampersand does not short-circuit",
+     "p": 0.0022
+    },
+    {
+     "main": "Side effects skipped",
+     "p": 0.0019
+    },
+    {
+     "main": "Efficiency",
+     "p": 0.0017
+    },
+    {
+     "main": "Guard conditions",
+     "p": 0.0014
+    },
+    {
+     "main": "Index bounds check first",
+     "p": 0.0013
+    },
+    {
+     "main": "Lazy evaluation",
+     "p": 0.0011
+    },
+    {
+     "main": "Truth table shortcuts",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Both sides always run",
+    "Or stops on false",
+    "Only in Python"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-constructors-in-java",
+   "prompt": "Name a fact about constructors in Java.",
+   "topic": "Classes",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Same name as the class",
+     "p": 0.18
+    },
+    {
+     "main": "No return type",
+     "p": 0.16
+    },
+    {
+     "main": "Initializes fields",
+     "p": 0.13
+    },
+    {
+     "main": "Called with new",
+     "p": 0.12
+    },
+    {
+     "main": "Default constructor",
+     "p": 0.1
+    },
+    {
+     "main": "Overloaded constructors",
+     "p": 0.044
+    },
+    {
+     "main": "this keyword",
+     "p": 0.039
+    },
+    {
+     "main": "Parameters set instance variables",
+     "p": 0.035
+    },
+    {
+     "main": "super call in subclass",
+     "p": 0.031
+    },
+    {
+     "main": "Constructor chaining with this()",
+     "p": 0.0022
+    },
+    {
+     "main": "Private constructor for singletons",
+     "p": 0.0019
+    },
+    {
+     "main": "Copy constructor",
+     "p": 0.0017
+    },
+    {
+     "main": "Implicit default disappears if you write one",
+     "p": 0.0014
+    },
+    {
+     "main": "Runs once per object",
+     "p": 0.0013
+    },
+    {
+     "main": "Can throw exceptions",
+     "p": 0.0011
+    },
+    {
+     "main": "Initializer blocks",
+     "p": 0.00095
+    },
+    {
+     "main": "Static factory method alternative",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Has a void return type",
+    "Called with dot",
+    "Must be static"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-static-members-in-java",
+   "prompt": "Name a fact about static members in Java.",
+   "topic": "Classes",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Belong to the class",
+     "p": 0.18
+    },
+    {
+     "main": "Shared by all objects",
+     "p": 0.15
+    },
+    {
+     "main": "Called with class name",
+     "p": 0.13
+    },
+    {
+     "main": "Math methods are static",
+     "p": 0.11
+    },
+    {
+     "main": "main is static",
+     "p": 0.097
+    },
+    {
+     "main": "Static variable",
+     "p": 0.042
+    },
+    {
+     "main": "Static method",
+     "p": 0.038
+    },
+    {
+     "main": "Can't use this in static methods",
+     "p": 0.034
+    },
+    {
+     "main": "Counter of objects created",
+     "p": 0.03
+    },
+    {
+     "main": "Constants are static final",
+     "p": 0.027
+    },
+    {
+     "main": "Static block",
+     "p": 0.0021
+    },
+    {
+     "main": "Static import",
+     "p": 0.0018
+    },
+    {
+     "main": "Static nested class",
+     "p": 0.0016
+    },
+    {
+     "main": "Utility classes",
+     "p": 0.0014
+    },
+    {
+     "main": "Can't access instance variables directly",
+     "p": 0.0012
+    },
+    {
+     "main": "Class-level memory",
+     "p": 0.0011
+    },
+    {
+     "main": "Singleton pattern",
+     "p": 0.00092
+    },
+    {
+     "main": "Static methods can't be overridden",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Each object gets its own copy",
+    "Requires an object",
+    "Same as private"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-this-keyword",
+   "prompt": "Name a fact about the this keyword.",
+   "topic": "Classes",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Refers to the current object",
+     "p": 0.18
+    },
+    {
+     "main": "Distinguishes fields from parameters",
+     "p": 0.16
+    },
+    {
+     "main": "this dot name",
+     "p": 0.13
+    },
+    {
+     "main": "Calls another constructor",
+     "p": 0.12
+    },
+    {
+     "main": "Passes current object",
+     "p": 0.1
+    },
+    {
+     "main": "Can't use in static methods",
+     "p": 0.044
+    },
+    {
+     "main": "Implicit reference",
+     "p": 0.039
+    },
+    {
+     "main": "Returning this for chaining",
+     "p": 0.035
+    },
+    {
+     "main": "this() constructor call",
+     "p": 0.031
+    },
+    {
+     "main": "Shadowing",
+     "p": 0.0022
+    },
+    {
+     "main": "Method chaining",
+     "p": 0.0019
+    },
+    {
+     "main": "Builder pattern",
+     "p": 0.0017
+    },
+    {
+     "main": "Event listener registration",
+     "p": 0.0014
+    },
+    {
+     "main": "Comparing with another object",
+     "p": 0.0013
+    },
+    {
+     "main": "First statement in constructor",
+     "p": 0.0011
+    },
+    {
+     "main": "Inner class Outer.this",
+     "p": 0.00095
+    },
+    {
+     "main": "Fluent interface",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Refers to the class",
+    "Refers to the parent",
+    "Static reference"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-tostring-method",
+   "prompt": "Name a fact about the toString method.",
+   "topic": "Classes",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Returns a String",
+     "p": 0.18
+    },
+    {
+     "main": "Called by print",
+     "p": 0.16
+    },
+    {
+     "main": "Inherited from Object",
+     "p": 0.13
+    },
+    {
+     "main": "Override it",
+     "p": 0.12
+    },
+    {
+     "main": "Describes the object",
+     "p": 0.1
+    },
+    {
+     "main": "Default prints class name and hash",
+     "p": 0.044
+    },
+    {
+     "main": "Called in concatenation",
+     "p": 0.039
+    },
+    {
+     "main": "Public String toString",
+     "p": 0.035
+    },
+    {
+     "main": "At Override annotation",
+     "p": 0.031
+    },
+    {
+     "main": "Arrays.toString for arrays",
+     "p": 0.0022
+    },
+    {
+     "main": "String.valueOf calls it",
+     "p": 0.0019
+    },
+    {
+     "main": "Null check",
+     "p": 0.0017
+    },
+    {
+     "main": "Debugging aid",
+     "p": 0.0014
+    },
+    {
+     "main": "Hashcode in hex",
+     "p": 0.0013
+    },
+    {
+     "main": "StringBuilder in toString",
+     "p": 0.0011
+    },
+    {
+     "main": "Recursive toString in lists",
+     "p": 0.00095
+    },
+    {
+     "main": "Format with String.format",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Prints directly",
+    "Returns void",
+    "Converts to int"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-equals-method-for-objects",
+   "prompt": "Name a fact about the equals method for objects.",
+   "topic": "Classes",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Compares content",
+     "p": 0.18
+    },
+    {
+     "main": "Inherited from Object",
+     "p": 0.15
+    },
+    {
+     "main": "Default compares references",
+     "p": 0.13
+    },
+    {
+     "main": "Override for value equality",
+     "p": 0.11
+    },
+    {
+     "main": "Takes an Object parameter",
+     "p": 0.097
+    },
+    {
+     "main": "Different from double equals",
+     "p": 0.042
+    },
+    {
+     "main": "Should be consistent with hashCode",
+     "p": 0.038
+    },
+    {
+     "main": "Reflexive",
+     "p": 0.034
+    },
+    {
+     "main": "Symmetric",
+     "p": 0.03
+    },
+    {
+     "main": "Transitive",
+     "p": 0.027
+    },
+    {
+     "main": "instanceof check",
+     "p": 0.0021
+    },
+    {
+     "main": "Cast to the class",
+     "p": 0.0018
+    },
+    {
+     "main": "Null returns false",
+     "p": 0.0016
+    },
+    {
+     "main": "Objects.equals helper",
+     "p": 0.0014
+    },
+    {
+     "main": "Records generate equals",
+     "p": 0.0012
+    },
+    {
+     "main": "Used by ArrayList contains",
+     "p": 0.0011
+    },
+    {
+     "main": "Used by indexOf",
+     "p": 0.00092
+    },
+    {
+     "main": "HashMap keys need it",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Compares memory addresses always",
+    "Static method",
+    "Only for Strings"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-super-keyword",
+   "prompt": "Name a fact about the super keyword.",
+   "topic": "Inheritance",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Calls the parent constructor",
+     "p": 0.18
+    },
+    {
+     "main": "Calls a parent method",
+     "p": 0.16
+    },
+    {
+     "main": "Must be first in constructor",
+     "p": 0.14
+    },
+    {
+     "main": "Refers to the superclass",
+     "p": 0.12
+    },
+    {
+     "main": "super dot method",
+     "p": 0.1
+    },
+    {
+     "main": "Implicit super call",
+     "p": 0.044
+    },
+    {
+     "main": "Accesses overridden method",
+     "p": 0.039
+    },
+    {
+     "main": "Passing arguments to parent constructor",
+     "p": 0.035
+    },
+    {
+     "main": "Constructor chaining",
+     "p": 0.031
+    },
+    {
+     "main": "Can't chain super dot super",
+     "p": 0.0022
+    },
+    {
+     "main": "Default no-arg super call",
+     "p": 0.0019
+    },
+    {
+     "main": "Compile error if parent lacks no-arg constructor",
+     "p": 0.0017
+    },
+    {
+     "main": "Used in toString overrides",
+     "p": 0.0014
+    },
+    {
+     "main": "Bounded wildcards with super",
+     "p": 0.0013
+    },
+    {
+     "main": "Inner class Outer.super",
+     "p": 0.0011
+    },
+    {
+     "main": "Interface default method super call",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Refers to the current object",
+    "Creates a new class",
+    "Static keyword"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-method-overriding",
+   "prompt": "Name a fact about method overriding.",
+   "topic": "Inheritance",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Same method signature",
+     "p": 0.18
+    },
+    {
+     "main": "Subclass replaces parent method",
+     "p": 0.16
+    },
+    {
+     "main": "At Override annotation",
+     "p": 0.13
+    },
+    {
+     "main": "Runtime polymorphism",
+     "p": 0.12
+    },
+    {
+     "main": "Dynamic dispatch",
+     "p": 0.1
+    },
+    {
+     "main": "Can call super version",
+     "p": 0.044
+    },
+    {
+     "main": "Return type must be compatible",
+     "p": 0.039
+    },
+    {
+     "main": "Can't reduce visibility",
+     "p": 0.035
+    },
+    {
+     "main": "Final methods can't be overridden",
+     "p": 0.031
+    },
+    {
+     "main": "Covariant return types",
+     "p": 0.0022
+    },
+    {
+     "main": "Static methods are hidden not overridden",
+     "p": 0.0019
+    },
+    {
+     "main": "Private methods aren't overridden",
+     "p": 0.0017
+    },
+    {
+     "main": "Exceptions can't be broader",
+     "p": 0.0014
+    },
+    {
+     "main": "toString override",
+     "p": 0.0013
+    },
+    {
+     "main": "equals override",
+     "p": 0.0011
+    },
+    {
+     "main": "Late binding",
+     "p": 0.00095
+    },
+    {
+     "main": "Virtual method table",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Different parameter list",
+    "Happens at compile time only",
+    "Same as overloading"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-method-overloading",
+   "prompt": "Name a fact about method overloading.",
+   "topic": "Inheritance",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Same name different parameters",
+     "p": 0.18
+    },
+    {
+     "main": "Compile-time polymorphism",
+     "p": 0.16
+    },
+    {
+     "main": "Different number of parameters",
+     "p": 0.14
+    },
+    {
+     "main": "Different parameter types",
+     "p": 0.12
+    },
+    {
+     "main": "Constructors can be overloaded",
+     "p": 0.1
+    },
+    {
+     "main": "Return type alone doesn't count",
+     "p": 0.044
+    },
+    {
+     "main": "Static binding",
+     "p": 0.039
+    },
+    {
+     "main": "println is overloaded",
+     "p": 0.035
+    },
+    {
+     "main": "Math.abs is overloaded",
+     "p": 0.031
+    },
+    {
+     "main": "Varargs",
+     "p": 0.0022
+    },
+    {
+     "main": "Ambiguous calls",
+     "p": 0.0019
+    },
+    {
+     "main": "Automatic type promotion",
+     "p": 0.0017
+    },
+    {
+     "main": "Order of parameters",
+     "p": 0.0014
+    },
+    {
+     "main": "Overload resolution",
+     "p": 0.0013
+    },
+    {
+     "main": "Boxing in overload selection",
+     "p": 0.0011
+    },
+    {
+     "main": "Most specific method chosen",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Same signature in subclass",
+    "Runtime polymorphism",
+    "Requires inheritance"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-polymorphism-in-java",
+   "prompt": "Name a fact about polymorphism in Java.",
+   "topic": "Inheritance",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "One interface many forms",
+     "p": 0.18
+    },
+    {
+     "main": "Superclass reference to subclass object",
+     "p": 0.16
+    },
+    {
+     "main": "Overridden method runs",
+     "p": 0.13
+    },
+    {
+     "main": "Dynamic binding",
+     "p": 0.12
+    },
+    {
+     "main": "Many forms",
+     "p": 0.1
+    },
+    {
+     "main": "Declared type versus actual type",
+     "p": 0.044
+    },
+    {
+     "main": "Compile-time check of declared type",
+     "p": 0.039
+    },
+    {
+     "main": "Runtime check of actual type",
+     "p": 0.035
+    },
+    {
+     "main": "Arrays of superclass type",
+     "p": 0.031
+    },
+    {
+     "main": "Liskov substitution principle",
+     "p": 0.0022
+    },
+    {
+     "main": "Casting to access subclass methods",
+     "p": 0.0019
+    },
+    {
+     "main": "instanceof pattern matching",
+     "p": 0.0017
+    },
+    {
+     "main": "Interfaces enable it",
+     "p": 0.0014
+    },
+    {
+     "main": "Abstract methods",
+     "p": 0.0013
+    },
+    {
+     "main": "Ad hoc polymorphism",
+     "p": 0.0011
+    },
+    {
+     "main": "Parametric polymorphism with generics",
+     "p": 0.00095
+    },
+    {
+     "main": "Subtype polymorphism",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "One class only",
+    "Only for primitives",
+    "Requires static methods"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-object-class",
+   "prompt": "Name a fact about the Object class.",
+   "topic": "Inheritance",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Root of all classes",
+     "p": 0.18
+    },
+    {
+     "main": "Every class extends it",
+     "p": 0.16
+    },
+    {
+     "main": "Has toString",
+     "p": 0.13
+    },
+    {
+     "main": "Has equals",
+     "p": 0.12
+    },
+    {
+     "main": "Has hashCode",
+     "p": 0.1
+    },
+    {
+     "main": "getClass method",
+     "p": 0.044
+    },
+    {
+     "main": "Implicit superclass",
+     "p": 0.039
+    },
+    {
+     "main": "Can hold any object",
+     "p": 0.035
+    },
+    {
+     "main": "clone method",
+     "p": 0.031
+    },
+    {
+     "main": "finalize deprecated",
+     "p": 0.0022
+    },
+    {
+     "main": "wait method",
+     "p": 0.0019
+    },
+    {
+     "main": "notify method",
+     "p": 0.0017
+    },
+    {
+     "main": "notifyAll",
+     "p": 0.0014
+    },
+    {
+     "main": "Arrays extend Object",
+     "p": 0.0013
+    },
+    {
+     "main": "Generic containers before generics used it",
+     "p": 0.0011
+    },
+    {
+     "main": "Object parameter in equals",
+     "p": 0.00095
+    },
+    {
+     "main": "Default identity equality",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Is abstract",
+    "Is an interface",
+    "Has a main method"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-abstract-classes",
+   "prompt": "Name a fact about abstract classes.",
+   "topic": "Inheritance",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Can't be instantiated",
+     "p": 0.18
+    },
+    {
+     "main": "Can have abstract methods",
+     "p": 0.16
+    },
+    {
+     "main": "Can have concrete methods",
+     "p": 0.13
+    },
+    {
+     "main": "Abstract keyword",
+     "p": 0.12
+    },
+    {
+     "main": "Subclasses must implement abstract methods",
+     "p": 0.1
+    },
+    {
+     "main": "Can have constructors",
+     "p": 0.044
+    },
+    {
+     "main": "Can have instance variables",
+     "p": 0.039
+    },
+    {
+     "main": "Partial implementation",
+     "p": 0.035
+    },
+    {
+     "main": "Template method pattern",
+     "p": 0.031
+    },
+    {
+     "main": "Single inheritance only",
+     "p": 0.0022
+    },
+    {
+     "main": "Different from interfaces",
+     "p": 0.0019
+    },
+    {
+     "main": "Abstract method has no body",
+     "p": 0.0017
+    },
+    {
+     "main": "Subclass can also be abstract",
+     "p": 0.0014
+    },
+    {
+     "main": "Can have static methods",
+     "p": 0.0013
+    },
+    {
+     "main": "Can have final methods",
+     "p": 0.0011
+    },
+    {
+     "main": "Shape class example",
+     "p": 0.00095
+    },
+    {
+     "main": "Animal class example",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Can be instantiated",
+    "Can't have constructors",
+    "All methods abstract always"
+   ]
+  },
+  {
+   "id": "computer-science-a:part-of-a-recursive-method",
+   "prompt": "Name a part of a recursive method.",
+   "topic": "Recursion",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Base case",
+     "p": 0.18
+    },
+    {
+     "main": "Recursive case",
+     "p": 0.16
+    },
+    {
+     "main": "Recursive call",
+     "p": 0.13
+    },
+    {
+     "main": "Return statement",
+     "p": 0.12
+    },
+    {
+     "main": "Smaller subproblem",
+     "p": 0.1
+    },
+    {
+     "main": "Stopping condition",
+     "p": 0.044
+    },
+    {
+     "main": "Parameter changes each call",
+     "p": 0.039
+    },
+    {
+     "main": "Call stack",
+     "p": 0.035
+    },
+    {
+     "main": "Combining results",
+     "p": 0.031
+    },
+    {
+     "main": "Helper method",
+     "p": 0.0022
+    },
+    {
+     "main": "Accumulator parameter",
+     "p": 0.0019
+    },
+    {
+     "main": "Memoization",
+     "p": 0.0017
+    },
+    {
+     "main": "Tail recursion",
+     "p": 0.0014
+    },
+    {
+     "main": "Multiple base cases",
+     "p": 0.0013
+    },
+    {
+     "main": "Multiple recursive calls",
+     "p": 0.0011
+    },
+    {
+     "main": "Unwinding",
+     "p": 0.00095
+    },
+    {
+     "main": "Frame on the stack",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Loop counter",
+    "Class constructor",
+    "Import statement"
+   ]
+  },
+  {
+   "id": "computer-science-a:problem-caused-by-bad-recursion",
+   "prompt": "Name a problem caused by bad recursion.",
+   "topic": "Recursion",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Stack overflow",
+     "p": 0.18
+    },
+    {
+     "main": "Infinite recursion",
+     "p": 0.16
+    },
+    {
+     "main": "Missing base case",
+     "p": 0.14
+    },
+    {
+     "main": "StackOverflowError",
+     "p": 0.12
+    },
+    {
+     "main": "Never reaching base case",
+     "p": 0.1
+    },
+    {
+     "main": "Exponential time",
+     "p": 0.044
+    },
+    {
+     "main": "Repeated work",
+     "p": 0.039
+    },
+    {
+     "main": "Too much memory",
+     "p": 0.035
+    },
+    {
+     "main": "Wrong base case",
+     "p": 0.031
+    },
+    {
+     "main": "Naive Fibonacci is slow",
+     "p": 0.0022
+    },
+    {
+     "main": "Off-by-one base case",
+     "p": 0.0019
+    },
+    {
+     "main": "Mutual recursion loops",
+     "p": 0.0017
+    },
+    {
+     "main": "Deep recursion limits",
+     "p": 0.0014
+    },
+    {
+     "main": "Not shrinking the problem",
+     "p": 0.0013
+    },
+    {
+     "main": "Returning wrong value",
+     "p": 0.0011
+    },
+    {
+     "main": "Forgetting to return recursive result",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Compile error from base case",
+    "Too fast",
+    "Runs once only"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-tracing-a-recursive-call",
+   "prompt": "Name a fact about tracing a recursive call.",
+   "topic": "Recursion",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Each call gets its own variables",
+     "p": 0.18
+    },
+    {
+     "main": "Calls stack up",
+     "p": 0.16
+    },
+    {
+     "main": "Returns happen in reverse order",
+     "p": 0.13
+    },
+    {
+     "main": "Write out each call",
+     "p": 0.12
+    },
+    {
+     "main": "Track parameter values",
+     "p": 0.1
+    },
+    {
+     "main": "Call stack diagram",
+     "p": 0.044
+    },
+    {
+     "main": "Unwinding the stack",
+     "p": 0.039
+    },
+    {
+     "main": "Last in first out",
+     "p": 0.035
+    },
+    {
+     "main": "Pending operations",
+     "p": 0.031
+    },
+    {
+     "main": "Recursion tree",
+     "p": 0.0022
+    },
+    {
+     "main": "Box trace",
+     "p": 0.0019
+    },
+    {
+     "main": "Count total calls",
+     "p": 0.0017
+    },
+    {
+     "main": "Print before versus after the call changes order",
+     "p": 0.0014
+    },
+    {
+     "main": "Draw activation records",
+     "p": 0.0013
+    },
+    {
+     "main": "Local variables are separate copies",
+     "p": 0.0011
+    },
+    {
+     "main": "Return value substituted back",
+     "p": 0.00095
+    },
+    {
+     "main": "Base case returns first",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "All calls share one variable",
+    "Returns in the same order as calls",
+    "No stack is used"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-selection-sort",
+   "prompt": "Name a fact about selection sort.",
+   "topic": "Algorithms",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Finds the minimum",
+     "p": 0.18
+    },
+    {
+     "main": "Swaps into position",
+     "p": 0.16
+    },
+    {
+     "main": "O of n squared",
+     "p": 0.14
+    },
+    {
+     "main": "Nested loops",
+     "p": 0.12
+    },
+    {
+     "main": "In-place",
+     "p": 0.1
+    },
+    {
+     "main": "Not stable",
+     "p": 0.044
+    },
+    {
+     "main": "Same number of comparisons every time",
+     "p": 0.039
+    },
+    {
+     "main": "Few swaps",
+     "p": 0.035
+    },
+    {
+     "main": "Sorted portion grows from the left",
+     "p": 0.031
+    },
+    {
+     "main": "n minus 1 passes",
+     "p": 0.0022
+    },
+    {
+     "main": "Exactly n minus 1 swaps",
+     "p": 0.0019
+    },
+    {
+     "main": "Good when writes are expensive",
+     "p": 0.0017
+    },
+    {
+     "main": "Inner loop finds min index",
+     "p": 0.0014
+    },
+    {
+     "main": "Comparisons n squared over 2",
+     "p": 0.0013
+    },
+    {
+     "main": "Not adaptive",
+     "p": 0.0011
+    },
+    {
+     "main": "Heap sort is an improved version",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "O of n log n",
+    "Divide and conquer",
+    "Uses recursion"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-insertion-sort",
+   "prompt": "Name a fact about insertion sort.",
+   "topic": "Algorithms",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Inserts each element into sorted portion",
+     "p": 0.18
+    },
+    {
+     "main": "Shifts elements right",
+     "p": 0.16
+    },
+    {
+     "main": "O of n squared worst case",
+     "p": 0.14
+    },
+    {
+     "main": "Fast on nearly sorted data",
+     "p": 0.12
+    },
+    {
+     "main": "In-place",
+     "p": 0.1
+    },
+    {
+     "main": "Stable",
+     "p": 0.044
+    },
+    {
+     "main": "O of n best case",
+     "p": 0.039
+    },
+    {
+     "main": "Like sorting playing cards",
+     "p": 0.035
+    },
+    {
+     "main": "Adaptive",
+     "p": 0.031
+    },
+    {
+     "main": "Used in Timsort for small runs",
+     "p": 0.0022
+    },
+    {
+     "main": "Online algorithm",
+     "p": 0.0019
+    },
+    {
+     "main": "Binary insertion sort",
+     "p": 0.0017
+    },
+    {
+     "main": "Shell sort generalizes it",
+     "p": 0.0014
+    },
+    {
+     "main": "Inner while loop",
+     "p": 0.0013
+    },
+    {
+     "main": "Number of shifts equals inversions",
+     "p": 0.0011
+    },
+    {
+     "main": "Good for small arrays",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Always O of n log n",
+    "Swaps minimum to front",
+    "Not in-place"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-merge-sort",
+   "prompt": "Name a fact about merge sort.",
+   "topic": "Algorithms",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Divide and conquer",
+     "p": 0.18
+    },
+    {
+     "main": "O of n log n",
+     "p": 0.16
+    },
+    {
+     "main": "Recursive",
+     "p": 0.13
+    },
+    {
+     "main": "Merges sorted halves",
+     "p": 0.12
+    },
+    {
+     "main": "Stable",
+     "p": 0.1
+    },
+    {
+     "main": "Uses extra memory",
+     "p": 0.044
+    },
+    {
+     "main": "Splits array in half",
+     "p": 0.039
+    },
+    {
+     "main": "Merge step",
+     "p": 0.035
+    },
+    {
+     "main": "Same time every case",
+     "p": 0.031
+    },
+    {
+     "main": "John von Neumann",
+     "p": 0.0022
+    },
+    {
+     "main": "Bottom-up merge sort",
+     "p": 0.0019
+    },
+    {
+     "main": "External sorting",
+     "p": 0.0017
+    },
+    {
+     "main": "Timsort uses merging",
+     "p": 0.0014
+    },
+    {
+     "main": "Linked lists sort well with it",
+     "p": 0.0013
+    },
+    {
+     "main": "O of n extra space",
+     "p": 0.0011
+    },
+    {
+     "main": "log n levels",
+     "p": 0.00095
+    },
+    {
+     "main": "Parallelizable",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "O of n squared always",
+    "In-place by default",
+    "Picks a pivot"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-sequential-linear-search",
+   "prompt": "Name a fact about sequential (linear) search.",
+   "topic": "Algorithms",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Checks every element",
+     "p": 0.18
+    },
+    {
+     "main": "Works on unsorted data",
+     "p": 0.16
+    },
+    {
+     "main": "O of n",
+     "p": 0.14
+    },
+    {
+     "main": "Returns index or negative 1",
+     "p": 0.12
+    },
+    {
+     "main": "Simple loop",
+     "p": 0.1
+    },
+    {
+     "main": "Best case first element",
+     "p": 0.044
+    },
+    {
+     "main": "Worst case last or missing",
+     "p": 0.039
+    },
+    {
+     "main": "Average n over 2 comparisons",
+     "p": 0.035
+    },
+    {
+     "main": "Works with ArrayList",
+     "p": 0.031
+    },
+    {
+     "main": "Sentinel search",
+     "p": 0.0022
+    },
+    {
+     "main": "Early return when found",
+     "p": 0.0019
+    },
+    {
+     "main": "Search from the end",
+     "p": 0.0017
+    },
+    {
+     "main": "Count occurrences variant",
+     "p": 0.0014
+    },
+    {
+     "main": "Find all matches",
+     "p": 0.0013
+    },
+    {
+     "main": "Works on linked lists",
+     "p": 0.0011
+    },
+    {
+     "main": "No preprocessing needed",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Requires sorted data",
+    "O of log n",
+    "Divides in half"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-big-o-or-efficiency-of",
+   "prompt": "Name a fact about Big-O or efficiency of algorithms.",
+   "topic": "Algorithms",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Describes growth rate",
+     "p": 0.16
+    },
+    {
+     "main": "Worst case",
+     "p": 0.14
+    },
+    {
+     "main": "O of 1 constant",
+     "p": 0.12
+    },
+    {
+     "main": "O of n linear",
+     "p": 0.1
+    },
+    {
+     "main": "O of n squared quadratic",
+     "p": 0.088
+    },
+    {
+     "main": "O of log n",
+     "p": 0.076
+    },
+    {
+     "main": "Ignore constants",
+     "p": 0.039
+    },
+    {
+     "main": "Drop lower order terms",
+     "p": 0.034
+    },
+    {
+     "main": "O of n log n",
+     "p": 0.031
+    },
+    {
+     "main": "Counting statement executions",
+     "p": 0.027
+    },
+    {
+     "main": "Best case and average case",
+     "p": 0.024
+    },
+    {
+     "main": "Big Omega",
+     "p": 0.0019
+    },
+    {
+     "main": "Big Theta",
+     "p": 0.0017
+    },
+    {
+     "main": "Amortized analysis",
+     "p": 0.0015
+    },
+    {
+     "main": "Exponential time O of 2 to the n",
+     "p": 0.0013
+    },
+    {
+     "main": "Factorial time",
+     "p": 0.0011
+    },
+    {
+     "main": "Space complexity",
+     "p": 0.00096
+    },
+    {
+     "main": "Tractable problems",
+     "p": 0.00084
+    },
+    {
+     "main": "P versus NP",
+     "p": 0.00073
+    },
+    {
+     "main": "Asymptotic analysis",
+     "p": 0.00063
+    }
+   ],
+   "decoys": [
+    "Measures seconds exactly",
+    "Depends on computer speed",
+    "Always constant"
+   ]
+  },
+  {
+   "id": "computer-science-a:way-to-create-or-initialize-an-array",
+   "prompt": "Name a way to create or initialize an array in Java.",
+   "topic": "Arrays",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "new int brackets size",
+     "p": 0.18
+    },
+    {
+     "main": "Initializer list with braces",
+     "p": 0.16
+    },
+    {
+     "main": "Default values zero",
+     "p": 0.13
+    },
+    {
+     "main": "Fill with a loop",
+     "p": 0.12
+    },
+    {
+     "main": "Arrays.fill",
+     "p": 0.1
+    },
+    {
+     "main": "Declare then allocate",
+     "p": 0.044
+    },
+    {
+     "main": "Default null for objects",
+     "p": 0.039
+    },
+    {
+     "main": "Default false for booleans",
+     "p": 0.035
+    },
+    {
+     "main": "Copy with Arrays.copyOf",
+     "p": 0.031
+    },
+    {
+     "main": "clone method",
+     "p": 0.0022
+    },
+    {
+     "main": "System.arraycopy",
+     "p": 0.0019
+    },
+    {
+     "main": "Arrays.asList for lists",
+     "p": 0.0017
+    },
+    {
+     "main": "Array of objects needs each element created",
+     "p": 0.0014
+    },
+    {
+     "main": "Anonymous array",
+     "p": 0.0013
+    },
+    {
+     "main": "Stream toArray",
+     "p": 0.0011
+    },
+    {
+     "main": "Jagged array",
+     "p": 0.00095
+    },
+    {
+     "main": "Length fixed at creation",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Array.add",
+    "Python list syntax",
+    "Dynamic resizing"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-enhanced-for-loop",
+   "prompt": "Name a fact about the enhanced for loop.",
+   "topic": "Arrays",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "For-each loop",
+     "p": 0.18
+    },
+    {
+     "main": "Visits every element",
+     "p": 0.16
+    },
+    {
+     "main": "Can't change array elements directly",
+     "p": 0.14
+    },
+    {
+     "main": "No index variable",
+     "p": 0.12
+    },
+    {
+     "main": "Read-only traversal",
+     "p": 0.1
+    },
+    {
+     "main": "Works on arrays and ArrayLists",
+     "p": 0.044
+    },
+    {
+     "main": "Colon syntax",
+     "p": 0.039
+    },
+    {
+     "main": "Can't remove elements safely",
+     "p": 0.035
+    },
+    {
+     "main": "Copy of each value",
+     "p": 0.031
+    },
+    {
+     "main": "Iterable interface",
+     "p": 0.0022
+    },
+    {
+     "main": "Modifying objects through reference works",
+     "p": 0.0019
+    },
+    {
+     "main": "ConcurrentModificationException",
+     "p": 0.0017
+    },
+    {
+     "main": "Can't go backward",
+     "p": 0.0014
+    },
+    {
+     "main": "Can't skip elements easily",
+     "p": 0.0013
+    },
+    {
+     "main": "Uses an Iterator behind the scenes",
+     "p": 0.0011
+    },
+    {
+     "main": "Simpler syntax",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Has an index variable",
+    "Can modify primitives in array",
+    "Works backward"
+   ]
+  },
+  {
+   "id": "computer-science-a:common-array-algorithm-task",
+   "prompt": "Name a common array algorithm task.",
+   "topic": "Arrays",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Find the maximum",
+     "p": 0.16
+    },
+    {
+     "main": "Find the minimum",
+     "p": 0.14
+    },
+    {
+     "main": "Compute sum",
+     "p": 0.12
+    },
+    {
+     "main": "Compute average",
+     "p": 0.1
+    },
+    {
+     "main": "Reverse",
+     "p": 0.088
+    },
+    {
+     "main": "Count matches",
+     "p": 0.076
+    },
+    {
+     "main": "Shift elements",
+     "p": 0.039
+    },
+    {
+     "main": "Rotate",
+     "p": 0.034
+    },
+    {
+     "main": "Check if sorted",
+     "p": 0.031
+    },
+    {
+     "main": "Find duplicates",
+     "p": 0.027
+    },
+    {
+     "main": "Swap elements",
+     "p": 0.024
+    },
+    {
+     "main": "Remove duplicates",
+     "p": 0.0019
+    },
+    {
+     "main": "Find mode",
+     "p": 0.0017
+    },
+    {
+     "main": "Running sum",
+     "p": 0.0015
+    },
+    {
+     "main": "Insert at index",
+     "p": 0.0013
+    },
+    {
+     "main": "Delete at index",
+     "p": 0.0011
+    },
+    {
+     "main": "Two-pointer technique",
+     "p": 0.00096
+    },
+    {
+     "main": "Partition",
+     "p": 0.00084
+    },
+    {
+     "main": "Merge two arrays",
+     "p": 0.00073
+    },
+    {
+     "main": "Find second largest",
+     "p": 0.00063
+    },
+    {
+     "main": "Detect consecutive values",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Compile the array",
+    "Import the array",
+    "Print the class name"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-2d-arrays-in-java",
+   "prompt": "Name a fact about 2D arrays in Java.",
+   "topic": "2D Arrays",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Array of arrays",
+     "p": 0.18
+    },
+    {
+     "main": "Rows and columns",
+     "p": 0.16
+    },
+    {
+     "main": "Row-major order",
+     "p": 0.13
+    },
+    {
+     "main": "arr.length is rows",
+     "p": 0.12
+    },
+    {
+     "main": "arr[0].length is columns",
+     "p": 0.1
+    },
+    {
+     "main": "Nested loops traverse it",
+     "p": 0.044
+    },
+    {
+     "main": "Column-major traversal",
+     "p": 0.039
+    },
+    {
+     "main": "Rectangular grid",
+     "p": 0.035
+    },
+    {
+     "main": "Index row then column",
+     "p": 0.031
+    },
+    {
+     "main": "Jagged arrays",
+     "p": 0.0022
+    },
+    {
+     "main": "Each row can differ in length",
+     "p": 0.0019
+    },
+    {
+     "main": "Enhanced for over rows",
+     "p": 0.0017
+    },
+    {
+     "main": "Matrix",
+     "p": 0.0014
+    },
+    {
+     "main": "Image pixels",
+     "p": 0.0013
+    },
+    {
+     "main": "Game board",
+     "p": 0.0011
+    },
+    {
+     "main": "Spreadsheet data",
+     "p": 0.00095
+    },
+    {
+     "main": "Default values",
+     "p": 0.00083
+    },
+    {
+     "main": "Initializer list of lists",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Index column then row",
+    "One length for both",
+    "Flat list only"
+   ]
+  },
+  {
+   "id": "computer-science-a:real-world-thing-a-2d-array-could",
+   "prompt": "Name a real-world thing a 2D array could represent.",
+   "topic": "2D Arrays",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Game board",
+     "p": 0.16
+    },
+    {
+     "main": "Spreadsheet",
+     "p": 0.13
+    },
+    {
+     "main": "Image pixels",
+     "p": 0.12
+    },
+    {
+     "main": "Seating chart",
+     "p": 0.1
+    },
+    {
+     "main": "Chess board",
+     "p": 0.086
+    },
+    {
+     "main": "Tic-tac-toe",
+     "p": 0.074
+    },
+    {
+     "main": "Map grid",
+     "p": 0.038
+    },
+    {
+     "main": "Matrix",
+     "p": 0.033
+    },
+    {
+     "main": "Calendar",
+     "p": 0.03
+    },
+    {
+     "main": "Sudoku puzzle",
+     "p": 0.027
+    },
+    {
+     "main": "Minesweeper",
+     "p": 0.024
+    },
+    {
+     "main": "Bingo card",
+     "p": 0.021
+    },
+    {
+     "main": "Heat map",
+     "p": 0.0019
+    },
+    {
+     "main": "Theater seats",
+     "p": 0.0016
+    },
+    {
+     "main": "Parking lot",
+     "p": 0.0014
+    },
+    {
+     "main": "Pixel art",
+     "p": 0.0012
+    },
+    {
+     "main": "Maze",
+     "p": 0.0011
+    },
+    {
+     "main": "Crossword",
+     "p": 0.00094
+    },
+    {
+     "main": "Conway's Game of Life",
+     "p": 0.00082
+    },
+    {
+     "main": "Terrain elevation",
+     "p": 0.00071
+    },
+    {
+     "main": "Distance table",
+     "p": 0.00062
+    },
+    {
+     "main": "Battleship board",
+     "p": 0.00054
+    },
+    {
+     "main": "Classroom grades",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Single number",
+    "Sentence",
+    "Sound wave only"
+   ]
+  },
+  {
+   "id": "computer-science-a:compile-time-error-in-java",
+   "prompt": "Name a compile-time error in Java.",
+   "topic": "Errors",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Missing semicolon",
+     "p": 0.18
+    },
+    {
+     "main": "Undefined variable",
+     "p": 0.15
+    },
+    {
+     "main": "Type mismatch",
+     "p": 0.13
+    },
+    {
+     "main": "Missing parenthesis",
+     "p": 0.11
+    },
+    {
+     "main": "Misspelled keyword",
+     "p": 0.097
+    },
+    {
+     "main": "Missing return statement",
+     "p": 0.042
+    },
+    {
+     "main": "Unreachable code",
+     "p": 0.038
+    },
+    {
+     "main": "Calling undefined method",
+     "p": 0.034
+    },
+    {
+     "main": "Wrong number of arguments",
+     "p": 0.03
+    },
+    {
+     "main": "Cannot find symbol",
+     "p": 0.027
+    },
+    {
+     "main": "Incompatible types",
+     "p": 0.0021
+    },
+    {
+     "main": "Missing curly brace",
+     "p": 0.0018
+    },
+    {
+     "main": "Uninitialized local variable",
+     "p": 0.0016
+    },
+    {
+     "main": "Class name doesn't match file",
+     "p": 0.0014
+    },
+    {
+     "main": "Unchecked exception not declared isn't one",
+     "p": 0.0012
+    },
+    {
+     "main": "Final variable reassigned",
+     "p": 0.0011
+    },
+    {
+     "main": "Abstract class instantiated",
+     "p": 0.00092
+    },
+    {
+     "main": "Duplicate variable",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Division by zero",
+    "Infinite loop",
+    "Null pointer at runtime"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-exceptions-in-java",
+   "prompt": "Name a fact about exceptions in Java.",
+   "topic": "Errors",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Runtime errors",
+     "p": 0.18
+    },
+    {
+     "main": "Try and catch",
+     "p": 0.15
+    },
+    {
+     "main": "Throw keyword",
+     "p": 0.13
+    },
+    {
+     "main": "Stack trace",
+     "p": 0.11
+    },
+    {
+     "main": "Crash the program if uncaught",
+     "p": 0.097
+    },
+    {
+     "main": "Checked exceptions",
+     "p": 0.042
+    },
+    {
+     "main": "Unchecked exceptions",
+     "p": 0.038
+    },
+    {
+     "main": "Finally block",
+     "p": 0.034
+    },
+    {
+     "main": "Throws clause",
+     "p": 0.03
+    },
+    {
+     "main": "Exception hierarchy",
+     "p": 0.027
+    },
+    {
+     "main": "Throwable",
+     "p": 0.0021
+    },
+    {
+     "main": "Error versus Exception",
+     "p": 0.0018
+    },
+    {
+     "main": "Custom exception classes",
+     "p": 0.0016
+    },
+    {
+     "main": "Try with resources",
+     "p": 0.0014
+    },
+    {
+     "main": "Multi-catch",
+     "p": 0.0012
+    },
+    {
+     "main": "RuntimeException",
+     "p": 0.0011
+    },
+    {
+     "main": "IllegalArgumentException",
+     "p": 0.00092
+    },
+    {
+     "main": "IllegalStateException",
+     "p": 0.0008
+    },
+    {
+     "main": "Exception propagation",
+     "p": 0.0007
+    },
+    {
+     "main": "Stack unwinding",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Compile-time warnings",
+    "Only in Python",
+    "Syntax errors"
+   ]
+  },
+  {
+   "id": "computer-science-a:famous-computer-or-early-computing-machine",
+   "prompt": "Name a famous computer or early computing machine.",
+   "topic": "History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "ENIAC",
+     "p": 0.16
+    },
+    {
+     "main": "Apple II",
+     "p": 0.13
+    },
+    {
+     "main": "Commodore 64",
+     "p": 0.12
+    },
+    {
+     "main": "IBM PC",
+     "p": 0.1
+    },
+    {
+     "main": "Macintosh",
+     "p": 0.086
+    },
+    {
+     "main": "Analytical Engine",
+     "p": 0.074
+    },
+    {
+     "main": "UNIVAC",
+     "p": 0.038
+    },
+    {
+     "main": "Colossus",
+     "p": 0.033
+    },
+    {
+     "main": "Difference Engine",
+     "p": 0.03
+    },
+    {
+     "main": "Altair 8800",
+     "p": 0.027
+    },
+    {
+     "main": "Atari 2600",
+     "p": 0.024
+    },
+    {
+     "main": "Deep Blue",
+     "p": 0.021
+    },
+    {
+     "main": "Z3",
+     "p": 0.0019
+    },
+    {
+     "main": "Harvard Mark I",
+     "p": 0.0016
+    },
+    {
+     "main": "EDSAC",
+     "p": 0.0014
+    },
+    {
+     "main": "Manchester Baby",
+     "p": 0.0012
+    },
+    {
+     "main": "PDP-11",
+     "p": 0.0011
+    },
+    {
+     "main": "Cray-1",
+     "p": 0.00094
+    },
+    {
+     "main": "Xerox Alto",
+     "p": 0.00082
+    },
+    {
+     "main": "Apollo Guidance Computer",
+     "p": 0.00071
+    },
+    {
+     "main": "TRS-80",
+     "p": 0.00062
+    },
+    {
+     "main": "IBM System/360",
+     "p": 0.00054
+    },
+    {
+     "main": "Watson",
+     "p": 0.00047
+    },
+    {
+     "main": "LEO",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Typewriter",
+    "Telegraph",
+    "Abacus only"
+   ]
+  },
+  {
+   "id": "computer-science-a:tech-company-important-to-computing-history",
+   "prompt": "Name a tech company important to computing history.",
+   "topic": "History",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Apple",
+     "p": 0.16
+    },
+    {
+     "main": "Microsoft",
+     "p": 0.13
+    },
+    {
+     "main": "IBM",
+     "p": 0.12
+    },
+    {
+     "main": "Google",
+     "p": 0.1
+    },
+    {
+     "main": "Intel",
+     "p": 0.086
+    },
+    {
+     "main": "Amazon",
+     "p": 0.074
+    },
+    {
+     "main": "Oracle",
+     "p": 0.038
+    },
+    {
+     "main": "Sun Microsystems",
+     "p": 0.033
+    },
+    {
+     "main": "Xerox",
+     "p": 0.03
+    },
+    {
+     "main": "Hewlett-Packard",
+     "aliases": [
+      "HP"
+     ],
+     "p": 0.027
+    },
+    {
+     "main": "Nvidia",
+     "p": 0.024
+    },
+    {
+     "main": "Meta",
+     "p": 0.021
+    },
+    {
+     "main": "Bell Labs",
+     "p": 0.0019
+    },
+    {
+     "main": "Fairchild Semiconductor",
+     "p": 0.0016
+    },
+    {
+     "main": "AMD",
+     "p": 0.0014
+    },
+    {
+     "main": "Atari",
+     "p": 0.0012
+    },
+    {
+     "main": "Commodore",
+     "p": 0.0011
+    },
+    {
+     "main": "Netscape",
+     "p": 0.00094
+    },
+    {
+     "main": "Cisco",
+     "p": 0.00082
+    },
+    {
+     "main": "Texas Instruments",
+     "p": 0.00071
+    },
+    {
+     "main": "Digital Equipment Corporation",
+     "p": 0.00062
+    },
+    {
+     "main": "Adobe",
+     "p": 0.00054
+    },
+    {
+     "main": "Nintendo",
+     "p": 0.00047
+    },
+    {
+     "main": "ARM",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Coca-Cola",
+    "Nike",
+    "Ford"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-history-of-java",
+   "prompt": "Name a fact about the history of Java.",
+   "topic": "History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Created by James Gosling",
+     "p": 0.18
+    },
+    {
+     "main": "Sun Microsystems",
+     "p": 0.15
+    },
+    {
+     "main": "Released in 1995",
+     "p": 0.13
+    },
+    {
+     "main": "Now owned by Oracle",
+     "p": 0.11
+    },
+    {
+     "main": "Write once run anywhere",
+     "p": 0.097
+    },
+    {
+     "main": "Originally called Oak",
+     "p": 0.042
+    },
+    {
+     "main": "Named after coffee",
+     "p": 0.038
+    },
+    {
+     "main": "Duke mascot",
+     "p": 0.034
+    },
+    {
+     "main": "Java Virtual Machine",
+     "p": 0.03
+    },
+    {
+     "main": "Applets",
+     "p": 0.027
+    },
+    {
+     "main": "Green Project",
+     "p": 0.0021
+    },
+    {
+     "main": "Set-top boxes original target",
+     "p": 0.0018
+    },
+    {
+     "main": "OpenJDK",
+     "p": 0.0016
+    },
+    {
+     "main": "Java 8 lambdas",
+     "p": 0.0014
+    },
+    {
+     "main": "Oracle bought Sun in 2010",
+     "p": 0.0012
+    },
+    {
+     "main": "Android uses Java",
+     "p": 0.0011
+    },
+    {
+     "main": "Coffee cup logo",
+     "p": 0.00092
+    },
+    {
+     "main": "Long-term support releases",
+     "p": 0.0008
+    },
+    {
+     "main": "JavaScript is unrelated",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Created by Microsoft",
+    "Released in 1975",
+    "Named after an island only"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-stacks-or-queues",
+   "prompt": "Name a fact about stacks or queues.",
+   "topic": "Data Structures",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Stack is last in first out",
+     "p": 0.16
+    },
+    {
+     "main": "Queue is first in first out",
+     "p": 0.13
+    },
+    {
+     "main": "Push",
+     "p": 0.12
+    },
+    {
+     "main": "Pop",
+     "p": 0.1
+    },
+    {
+     "main": "Enqueue",
+     "p": 0.086
+    },
+    {
+     "main": "Dequeue",
+     "p": 0.074
+    },
+    {
+     "main": "Peek",
+     "p": 0.038
+    },
+    {
+     "main": "Undo button uses a stack",
+     "p": 0.034
+    },
+    {
+     "main": "Printer queue",
+     "p": 0.03
+    },
+    {
+     "main": "Call stack",
+     "p": 0.027
+    },
+    {
+     "main": "LIFO",
+     "p": 0.024
+    },
+    {
+     "main": "FIFO",
+     "p": 0.021
+    },
+    {
+     "main": "Deque",
+     "p": 0.0019
+    },
+    {
+     "main": "Priority queue",
+     "p": 0.0016
+    },
+    {
+     "main": "Circular buffer",
+     "p": 0.0014
+    },
+    {
+     "main": "Balanced parentheses check",
+     "p": 0.0012
+    },
+    {
+     "main": "Breadth-first search uses a queue",
+     "p": 0.0011
+    },
+    {
+     "main": "Depth-first search uses a stack",
+     "p": 0.00094
+    },
+    {
+     "main": "Stack overflow",
+     "p": 0.00082
+    },
+    {
+     "main": "Postfix evaluation",
+     "p": 0.00071
+    },
+    {
+     "main": "Ring buffer",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Stack is first in first out",
+    "Queue is last in first out",
+    "Both are random access"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-linked-lists",
+   "prompt": "Name a fact about linked lists.",
+   "topic": "Data Structures",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Nodes",
+     "p": 0.18
+    },
+    {
+     "main": "Pointers to the next node",
+     "p": 0.15
+    },
+    {
+     "main": "Head",
+     "p": 0.13
+    },
+    {
+     "main": "Dynamic size",
+     "p": 0.11
+    },
+    {
+     "main": "Slow random access",
+     "p": 0.097
+    },
+    {
+     "main": "Doubly linked list",
+     "p": 0.042
+    },
+    {
+     "main": "Tail",
+     "p": 0.038
+    },
+    {
+     "main": "Fast insertion at front",
+     "p": 0.034
+    },
+    {
+     "main": "Null at the end",
+     "p": 0.03
+    },
+    {
+     "main": "LinkedList class",
+     "p": 0.027
+    },
+    {
+     "main": "Circular linked list",
+     "p": 0.0021
+    },
+    {
+     "main": "Sentinel node",
+     "p": 0.0018
+    },
+    {
+     "main": "Singly linked list",
+     "p": 0.0016
+    },
+    {
+     "main": "Floyd's cycle detection",
+     "p": 0.0014
+    },
+    {
+     "main": "Reversing a linked list",
+     "p": 0.0012
+    },
+    {
+     "main": "Garbage collection of nodes",
+     "p": 0.0011
+    },
+    {
+     "main": "Skip list",
+     "p": 0.00092
+    },
+    {
+     "main": "Cache unfriendly",
+     "p": 0.0008
+    },
+    {
+     "main": "Memory per node overhead",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Fixed size",
+    "Constant-time index access",
+    "Contiguous memory"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-hashmaps-or-dictionaries",
+   "prompt": "Name a fact about HashMaps or dictionaries.",
+   "topic": "Data Structures",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Key-value pairs",
+     "p": 0.18
+    },
+    {
+     "main": "Fast lookup",
+     "p": 0.15
+    },
+    {
+     "main": "Hash function",
+     "p": 0.13
+    },
+    {
+     "main": "Keys are unique",
+     "p": 0.11
+    },
+    {
+     "main": "put and get",
+     "p": 0.097
+    },
+    {
+     "main": "containsKey",
+     "p": 0.042
+    },
+    {
+     "main": "Collisions",
+     "p": 0.038
+    },
+    {
+     "main": "Unordered",
+     "p": 0.034
+    },
+    {
+     "main": "keySet",
+     "p": 0.03
+    },
+    {
+     "main": "values",
+     "p": 0.027
+    },
+    {
+     "main": "Load factor",
+     "p": 0.0021
+    },
+    {
+     "main": "Rehashing",
+     "p": 0.0018
+    },
+    {
+     "main": "Buckets",
+     "p": 0.0016
+    },
+    {
+     "main": "Chaining",
+     "p": 0.0014
+    },
+    {
+     "main": "Open addressing",
+     "p": 0.0012
+    },
+    {
+     "main": "hashCode contract",
+     "p": 0.0011
+    },
+    {
+     "main": "TreeMap is sorted",
+     "p": 0.00092
+    },
+    {
+     "main": "LinkedHashMap keeps order",
+     "p": 0.0008
+    },
+    {
+     "main": "Null key allowed",
+     "p": 0.0007
+    },
+    {
+     "main": "Average O of 1",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Sorted by default",
+    "Duplicates allowed as keys",
+    "O of n lookup average"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-binary-numbers",
+   "prompt": "Name a fact about binary numbers.",
+   "topic": "Data Representation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Base 2",
+     "p": 0.18
+    },
+    {
+     "main": "Uses 0 and 1",
+     "p": 0.15
+    },
+    {
+     "main": "Bit",
+     "p": 0.13
+    },
+    {
+     "main": "Byte is 8 bits",
+     "p": 0.11
+    },
+    {
+     "main": "Each place is a power of 2",
+     "p": 0.097
+    },
+    {
+     "main": "Converting to decimal",
+     "p": 0.042
+    },
+    {
+     "main": "Most significant bit",
+     "p": 0.038
+    },
+    {
+     "main": "Least significant bit",
+     "p": 0.034
+    },
+    {
+     "main": "Two's complement for negatives",
+     "p": 0.03
+    },
+    {
+     "main": "Overflow",
+     "p": 0.027
+    },
+    {
+     "main": "Nibble",
+     "p": 0.0021
+    },
+    {
+     "main": "Binary addition",
+     "p": 0.0018
+    },
+    {
+     "main": "Bitwise operators",
+     "p": 0.0016
+    },
+    {
+     "main": "Binary 1010 is 10",
+     "p": 0.0014
+    },
+    {
+     "main": "Shift left doubles",
+     "p": 0.0012
+    },
+    {
+     "main": "Unsigned",
+     "p": 0.0011
+    },
+    {
+     "main": "Sign bit",
+     "p": 0.00092
+    },
+    {
+     "main": "Binary fractions",
+     "p": 0.0008
+    },
+    {
+     "main": "Boolean algebra",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Base 10",
+    "Uses digits 0 to 9",
+    "Base 16"
+   ]
+  },
+  {
+   "id": "computer-science-a:character-encoding-or-text-representation-fact",
+   "prompt": "Name a character encoding or text representation fact.",
+   "topic": "Data Representation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "ASCII",
+     "p": 0.18
+    },
+    {
+     "main": "Unicode",
+     "p": 0.15
+    },
+    {
+     "main": "UTF-8",
+     "p": 0.13
+    },
+    {
+     "main": "char type",
+     "p": 0.11
+    },
+    {
+     "main": "Letter A is 65",
+     "p": 0.097
+    },
+    {
+     "main": "UTF-16",
+     "p": 0.042
+    },
+    {
+     "main": "Emoji",
+     "p": 0.038
+    },
+    {
+     "main": "Lowercase a is 97",
+     "p": 0.034
+    },
+    {
+     "main": "Code point",
+     "p": 0.03
+    },
+    {
+     "main": "Character set",
+     "p": 0.027
+    },
+    {
+     "main": "Extended ASCII",
+     "p": 0.0021
+    },
+    {
+     "main": "EBCDIC",
+     "p": 0.0018
+    },
+    {
+     "main": "Latin-1",
+     "p": 0.0016
+    },
+    {
+     "main": "Byte order mark",
+     "p": 0.0014
+    },
+    {
+     "main": "Surrogate pairs",
+     "p": 0.0012
+    },
+    {
+     "main": "Character.getNumericValue",
+     "p": 0.0011
+    },
+    {
+     "main": "Casting char to int",
+     "p": 0.00092
+    },
+    {
+     "main": "Digit 0 is 48",
+     "p": 0.0008
+    },
+    {
+     "main": "Space is 32",
+     "p": 0.0007
+    },
+    {
+     "main": "Newline is 10",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "JPEG",
+    "MP3",
+    "Binary search"
+   ]
+  },
+  {
+   "id": "computer-science-a:unit-of-digital-storage",
+   "prompt": "Name a unit of digital storage.",
+   "topic": "Data Representation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Bit",
+     "p": 0.16
+    },
+    {
+     "main": "Byte",
+     "p": 0.14
+    },
+    {
+     "main": "Kilobyte",
+     "p": 0.12
+    },
+    {
+     "main": "Megabyte",
+     "p": 0.1
+    },
+    {
+     "main": "Gigabyte",
+     "p": 0.088
+    },
+    {
+     "main": "Terabyte",
+     "p": 0.076
+    },
+    {
+     "main": "Petabyte",
+     "p": 0.039
+    },
+    {
+     "main": "Nibble",
+     "p": 0.034
+    },
+    {
+     "main": "Kibibyte",
+     "p": 0.031
+    },
+    {
+     "main": "Mebibyte",
+     "p": 0.027
+    },
+    {
+     "main": "Exabyte",
+     "p": 0.024
+    },
+    {
+     "main": "Gibibyte",
+     "p": 0.0019
+    },
+    {
+     "main": "Zettabyte",
+     "p": 0.0017
+    },
+    {
+     "main": "Yottabyte",
+     "p": 0.0015
+    },
+    {
+     "main": "Word",
+     "p": 0.0013
+    },
+    {
+     "main": "Double word",
+     "p": 0.0011
+    },
+    {
+     "main": "Tebibyte",
+     "p": 0.00096
+    },
+    {
+     "main": "Brontobyte",
+     "p": 0.00084
+    },
+    {
+     "main": "Octet",
+     "p": 0.00073
+    },
+    {
+     "main": "Quadword",
+     "p": 0.00063
+    }
+   ],
+   "decoys": [
+    "Hertz",
+    "Watt",
+    "Pixel"
+   ]
+  },
+  {
+   "id": "computer-science-a:software-development-methodology-or-practice",
+   "prompt": "Name a software development methodology or practice.",
+   "topic": "Program Design",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Agile",
+     "p": 0.16
+    },
+    {
+     "main": "Waterfall",
+     "p": 0.13
+    },
+    {
+     "main": "Scrum",
+     "p": 0.12
+    },
+    {
+     "main": "Pair programming",
+     "p": 0.1
+    },
+    {
+     "main": "Code review",
+     "p": 0.086
+    },
+    {
+     "main": "Version control",
+     "p": 0.074
+    },
+    {
+     "main": "Test-driven development",
+     "p": 0.038
+    },
+    {
+     "main": "Kanban",
+     "p": 0.033
+    },
+    {
+     "main": "Continuous integration",
+     "p": 0.03
+    },
+    {
+     "main": "Extreme programming",
+     "p": 0.027
+    },
+    {
+     "main": "Sprint",
+     "p": 0.024
+    },
+    {
+     "main": "User stories",
+     "p": 0.021
+    },
+    {
+     "main": "DevOps",
+     "p": 0.0019
+    },
+    {
+     "main": "Lean",
+     "p": 0.0016
+    },
+    {
+     "main": "Spiral model",
+     "p": 0.0014
+    },
+    {
+     "main": "Rapid prototyping",
+     "p": 0.0012
+    },
+    {
+     "main": "Iterative development",
+     "p": 0.0011
+    },
+    {
+     "main": "Behavior-driven development",
+     "p": 0.00094
+    },
+    {
+     "main": "Mob programming",
+     "p": 0.00082
+    },
+    {
+     "main": "Retrospective",
+     "p": 0.00071
+    },
+    {
+     "main": "Stand-up meeting",
+     "p": 0.00062
+    },
+    {
+     "main": "Rubber duck debugging",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Mitosis",
+    "Photosynthesis",
+    "Plate tectonics"
+   ]
+  },
+  {
+   "id": "computer-science-a:version-control-or-collaboration-tool",
+   "prompt": "Name a version control or collaboration tool.",
+   "topic": "Program Design",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Git",
+     "p": 0.16
+    },
+    {
+     "main": "GitHub",
+     "p": 0.13
+    },
+    {
+     "main": "Commit",
+     "p": 0.12
+    },
+    {
+     "main": "Branch",
+     "p": 0.1
+    },
+    {
+     "main": "Merge",
+     "p": 0.086
+    },
+    {
+     "main": "Pull request",
+     "p": 0.074
+    },
+    {
+     "main": "GitLab",
+     "p": 0.038
+    },
+    {
+     "main": "Bitbucket",
+     "p": 0.033
+    },
+    {
+     "main": "Clone",
+     "p": 0.03
+    },
+    {
+     "main": "Push",
+     "p": 0.027
+    },
+    {
+     "main": "Pull",
+     "p": 0.024
+    },
+    {
+     "main": "Fork",
+     "p": 0.021
+    },
+    {
+     "main": "Subversion",
+     "p": 0.0019
+    },
+    {
+     "main": "Mercurial",
+     "p": 0.0016
+    },
+    {
+     "main": "Rebase",
+     "p": 0.0014
+    },
+    {
+     "main": "Merge conflict",
+     "p": 0.0012
+    },
+    {
+     "main": "Stash",
+     "p": 0.0011
+    },
+    {
+     "main": "Tag",
+     "p": 0.00094
+    },
+    {
+     "main": "Diff",
+     "p": 0.00082
+    },
+    {
+     "main": "Blame",
+     "p": 0.00071
+    },
+    {
+     "main": "Code review",
+     "p": 0.00062
+    },
+    {
+     "main": "CVS",
+     "p": 0.00054
+    },
+    {
+     "main": "Perforce",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Microsoft Paint",
+    "Calculator",
+    "Spreadsheet chart"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-writing-good-methods",
+   "prompt": "Name a fact about writing good methods.",
+   "topic": "Program Design",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Do one thing",
+     "p": 0.18
+    },
+    {
+     "main": "Descriptive names",
+     "p": 0.16
+    },
+    {
+     "main": "Short",
+     "p": 0.13
+    },
+    {
+     "main": "Reusable",
+     "p": 0.12
+    },
+    {
+     "main": "Clear parameters",
+     "p": 0.1
+    },
+    {
+     "main": "Avoid side effects",
+     "p": 0.044
+    },
+    {
+     "main": "Return a value instead of printing",
+     "p": 0.039
+    },
+    {
+     "main": "Document preconditions",
+     "p": 0.035
+    },
+    {
+     "main": "Helper methods",
+     "p": 0.031
+    },
+    {
+     "main": "Single responsibility principle",
+     "p": 0.0022
+    },
+    {
+     "main": "Don't repeat yourself",
+     "p": 0.0019
+    },
+    {
+     "main": "Avoid magic numbers",
+     "p": 0.0017
+    },
+    {
+     "main": "Limit parameters",
+     "p": 0.0014
+    },
+    {
+     "main": "Pure functions",
+     "p": 0.0013
+    },
+    {
+     "main": "Testability",
+     "p": 0.0011
+    },
+    {
+     "main": "Consistent return types",
+     "p": 0.00095
+    },
+    {
+     "main": "Cohesion",
+     "p": 0.00083
+    },
+    {
+     "main": "Encapsulation",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Make them as long as possible",
+    "Use global variables",
+    "Name them x1 x2"
+   ]
+  },
+  {
+   "id": "computer-science-a:type-of-software-testing",
+   "prompt": "Name a type of software testing.",
+   "topic": "Program Design",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Unit testing",
+     "p": 0.17
+    },
+    {
+     "main": "Integration testing",
+     "p": 0.15
+    },
+    {
+     "main": "Debugging",
+     "p": 0.13
+    },
+    {
+     "main": "Test cases",
+     "p": 0.11
+    },
+    {
+     "main": "Edge cases",
+     "p": 0.094
+    },
+    {
+     "main": "Boundary testing",
+     "p": 0.041
+    },
+    {
+     "main": "Regression testing",
+     "p": 0.037
+    },
+    {
+     "main": "Black-box testing",
+     "p": 0.033
+    },
+    {
+     "main": "White-box testing",
+     "p": 0.029
+    },
+    {
+     "main": "System testing",
+     "p": 0.026
+    },
+    {
+     "main": "JUnit",
+     "p": 0.023
+    },
+    {
+     "main": "Acceptance testing",
+     "p": 0.0021
+    },
+    {
+     "main": "Stress testing",
+     "p": 0.0018
+    },
+    {
+     "main": "Smoke testing",
+     "p": 0.0016
+    },
+    {
+     "main": "Fuzz testing",
+     "p": 0.0014
+    },
+    {
+     "main": "Mutation testing",
+     "p": 0.0012
+    },
+    {
+     "main": "Code coverage",
+     "p": 0.001
+    },
+    {
+     "main": "Mock objects",
+     "p": 0.00089
+    },
+    {
+     "main": "Performance testing",
+     "p": 0.00078
+    },
+    {
+     "main": "Usability testing",
+     "p": 0.00068
+    },
+    {
+     "main": "Beta testing",
+     "p": 0.00059
+    }
+   ],
+   "decoys": [
+    "Compiling only",
+    "Writing comments",
+    "Choosing a font"
+   ]
+  },
+  {
+   "id": "computer-science-a:computing-law-regulation-or-privacy-concept",
+   "prompt": "Name a computing law, regulation, or privacy concept.",
+   "topic": "Ethics",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Copyright",
+     "p": 0.16
+    },
+    {
+     "main": "Privacy",
+     "p": 0.13
+    },
+    {
+     "main": "GDPR",
+     "p": 0.12
+    },
+    {
+     "main": "Data protection",
+     "p": 0.1
+    },
+    {
+     "main": "Open source license",
+     "p": 0.086
+    },
+    {
+     "main": "Terms of service",
+     "p": 0.074
+    },
+    {
+     "main": "Intellectual property",
+     "p": 0.038
+    },
+    {
+     "main": "Fair use",
+     "p": 0.033
+    },
+    {
+     "main": "COPPA",
+     "p": 0.03
+    },
+    {
+     "main": "HIPAA",
+     "p": 0.027
+    },
+    {
+     "main": "Digital Millennium Copyright Act",
+     "aliases": [
+      "DMCA"
+     ],
+     "p": 0.024
+    },
+    {
+     "main": "Cookie consent",
+     "p": 0.021
+    },
+    {
+     "main": "CCPA",
+     "p": 0.0019
+    },
+    {
+     "main": "Computer Fraud and Abuse Act",
+     "p": 0.0016
+    },
+    {
+     "main": "Creative Commons",
+     "p": 0.0014
+    },
+    {
+     "main": "GNU General Public License",
+     "p": 0.0012
+    },
+    {
+     "main": "MIT License",
+     "p": 0.0011
+    },
+    {
+     "main": "Net neutrality",
+     "p": 0.00094
+    },
+    {
+     "main": "Right to be forgotten",
+     "p": 0.00082
+    },
+    {
+     "main": "Data breach notification",
+     "p": 0.00071
+    },
+    {
+     "main": "FERPA",
+     "p": 0.00062
+    },
+    {
+     "main": "Section 230",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Newton's laws",
+    "Ohm's law",
+    "Murphy's law"
+   ]
+  },
+  {
+   "id": "computer-science-a:cybersecurity-threat-or-protection",
+   "prompt": "Name a cybersecurity threat or protection.",
+   "topic": "Ethics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Virus",
+     "p": 0.16
+    },
+    {
+     "main": "Phishing",
+     "p": 0.13
+    },
+    {
+     "main": "Password",
+     "p": 0.12
+    },
+    {
+     "main": "Firewall",
+     "p": 0.1
+    },
+    {
+     "main": "Malware",
+     "p": 0.086
+    },
+    {
+     "main": "Encryption",
+     "p": 0.074
+    },
+    {
+     "main": "Two-factor authentication",
+     "p": 0.038
+    },
+    {
+     "main": "Ransomware",
+     "p": 0.033
+    },
+    {
+     "main": "Antivirus",
+     "p": 0.03
+    },
+    {
+     "main": "Spyware",
+     "p": 0.027
+    },
+    {
+     "main": "Trojan horse",
+     "p": 0.024
+    },
+    {
+     "main": "Worm",
+     "p": 0.021
+    },
+    {
+     "main": "SQL injection",
+     "p": 0.0019
+    },
+    {
+     "main": "Denial of service",
+     "p": 0.0016
+    },
+    {
+     "main": "Man-in-the-middle",
+     "p": 0.0014
+    },
+    {
+     "main": "Keylogger",
+     "p": 0.0012
+    },
+    {
+     "main": "Botnet",
+     "p": 0.0011
+    },
+    {
+     "main": "Zero-day",
+     "p": 0.00094
+    },
+    {
+     "main": "Social engineering",
+     "p": 0.00082
+    },
+    {
+     "main": "Public key encryption",
+     "p": 0.00071
+    },
+    {
+     "main": "Hashing passwords",
+     "p": 0.00062
+    },
+    {
+     "main": "Brute-force attack",
+     "p": 0.00054
+    },
+    {
+     "main": "VPN",
+     "p": 0.00047
+    },
+    {
+     "main": "Penetration testing",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Recursion",
+    "Inheritance",
+    "Compiler"
+   ]
+  },
+  {
+   "id": "computer-science-a:java-ide-or-development-tool",
+   "prompt": "Name a Java IDE or development tool.",
+   "topic": "Java Platform",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Eclipse",
+     "p": 0.16
+    },
+    {
+     "main": "IntelliJ IDEA",
+     "p": 0.13
+    },
+    {
+     "main": "BlueJ",
+     "p": 0.12
+    },
+    {
+     "main": "NetBeans",
+     "p": 0.1
+    },
+    {
+     "main": "Visual Studio Code",
+     "p": 0.086
+    },
+    {
+     "main": "Replit",
+     "p": 0.074
+    },
+    {
+     "main": "JDK",
+     "p": 0.038
+    },
+    {
+     "main": "javac",
+     "p": 0.033
+    },
+    {
+     "main": "Maven",
+     "p": 0.03
+    },
+    {
+     "main": "Gradle",
+     "p": 0.027
+    },
+    {
+     "main": "JUnit",
+     "p": 0.024
+    },
+    {
+     "main": "Greenfoot",
+     "p": 0.021
+    },
+    {
+     "main": "DrJava",
+     "p": 0.0019
+    },
+    {
+     "main": "jGRASP",
+     "p": 0.0016
+    },
+    {
+     "main": "Android Studio",
+     "p": 0.0014
+    },
+    {
+     "main": "Jshell",
+     "p": 0.0012
+    },
+    {
+     "main": "Javadoc tool",
+     "p": 0.0011
+    },
+    {
+     "main": "JDB debugger",
+     "p": 0.00094
+    },
+    {
+     "main": "CodeHS",
+     "p": 0.00082
+    },
+    {
+     "main": "Ant",
+     "p": 0.00071
+    },
+    {
+     "main": "JShell REPL",
+     "p": 0.00062
+    },
+    {
+     "main": "Codio",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Photoshop",
+    "Excel",
+    "GarageBand"
+   ]
+  },
+  {
+   "id": "computer-science-a:package-or-import-in-the-java-standard",
+   "prompt": "Name a package or import in the Java standard library.",
+   "topic": "Java Platform",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "java.util",
+     "p": 0.18
+    },
+    {
+     "main": "java.lang",
+     "p": 0.15
+    },
+    {
+     "main": "java.io",
+     "p": 0.13
+    },
+    {
+     "main": "java.util.Scanner",
+     "p": 0.11
+    },
+    {
+     "main": "java.util.ArrayList",
+     "p": 0.097
+    },
+    {
+     "main": "java.math",
+     "p": 0.042
+    },
+    {
+     "main": "java.net",
+     "p": 0.038
+    },
+    {
+     "main": "java.time",
+     "p": 0.034
+    },
+    {
+     "main": "java.util.Random",
+     "p": 0.03
+    },
+    {
+     "main": "java.awt",
+     "p": 0.027
+    },
+    {
+     "main": "javax.swing",
+     "p": 0.0021
+    },
+    {
+     "main": "java.nio",
+     "p": 0.0018
+    },
+    {
+     "main": "java.util.stream",
+     "p": 0.0016
+    },
+    {
+     "main": "java.util.function",
+     "p": 0.0014
+    },
+    {
+     "main": "java.text",
+     "p": 0.0012
+    },
+    {
+     "main": "java.sql",
+     "p": 0.0011
+    },
+    {
+     "main": "java.security",
+     "p": 0.00092
+    },
+    {
+     "main": "java.util.concurrent",
+     "p": 0.0008
+    },
+    {
+     "main": "java.beans",
+     "p": 0.0007
+    },
+    {
+     "main": "java.lang.reflect",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "numpy",
+    "react",
+    "stdio.h"
+   ]
+  },
+  {
+   "id": "computer-science-a:java-version-feature-added-after-the-original",
+   "prompt": "Name a Java version feature added after the original language.",
+   "topic": "Java Platform",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Generics",
+     "p": 0.18
+    },
+    {
+     "main": "Enhanced for loop",
+     "p": 0.15
+    },
+    {
+     "main": "Lambdas",
+     "p": 0.13
+    },
+    {
+     "main": "Autoboxing",
+     "p": 0.11
+    },
+    {
+     "main": "Streams",
+     "p": 0.097
+    },
+    {
+     "main": "var keyword",
+     "p": 0.042
+    },
+    {
+     "main": "Records",
+     "p": 0.038
+    },
+    {
+     "main": "Switch expressions",
+     "p": 0.034
+    },
+    {
+     "main": "Text blocks",
+     "p": 0.03
+    },
+    {
+     "main": "Enums",
+     "p": 0.027
+    },
+    {
+     "main": "Annotations",
+     "p": 0.0021
+    },
+    {
+     "main": "Varargs",
+     "p": 0.0018
+    },
+    {
+     "main": "Modules",
+     "p": 0.0016
+    },
+    {
+     "main": "Pattern matching for instanceof",
+     "p": 0.0014
+    },
+    {
+     "main": "Sealed classes",
+     "p": 0.0012
+    },
+    {
+     "main": "Optional",
+     "p": 0.0011
+    },
+    {
+     "main": "Try with resources",
+     "p": 0.00092
+    },
+    {
+     "main": "Diamond operator",
+     "p": 0.0008
+    },
+    {
+     "main": "Virtual threads",
+     "p": 0.0007
+    },
+    {
+     "main": "Default methods in interfaces",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Classes",
+    "Objects",
+    "Main method"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-encapsulation",
+   "prompt": "Name a fact about encapsulation.",
+   "topic": "Classes",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Private instance variables",
+     "p": 0.18
+    },
+    {
+     "main": "Public methods",
+     "p": 0.16
+    },
+    {
+     "main": "Hides implementation details",
+     "p": 0.13
+    },
+    {
+     "main": "Getters and setters",
+     "p": 0.12
+    },
+    {
+     "main": "Data protection",
+     "p": 0.1
+    },
+    {
+     "main": "Information hiding",
+     "p": 0.044
+    },
+    {
+     "main": "Controlled access",
+     "p": 0.039
+    },
+    {
+     "main": "Validate input in setters",
+     "p": 0.035
+    },
+    {
+     "main": "Class invariants",
+     "p": 0.031
+    },
+    {
+     "main": "Immutable objects",
+     "p": 0.0022
+    },
+    {
+     "main": "Defensive copying",
+     "p": 0.0019
+    },
+    {
+     "main": "Interface versus implementation",
+     "p": 0.0017
+    },
+    {
+     "main": "Black box",
+     "p": 0.0014
+    },
+    {
+     "main": "Reduce coupling",
+     "p": 0.0013
+    },
+    {
+     "main": "Package-private access",
+     "p": 0.0011
+    },
+    {
+     "main": "Accessor methods",
+     "p": 0.00095
+    },
+    {
+     "main": "Mutator methods",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "All fields public",
+    "No methods",
+    "Same as inheritance"
+   ]
+  },
+  {
+   "id": "computer-science-a:game-or-app-a-student-might-program",
+   "prompt": "Name a game or app a student might program in an intro CS course.",
+   "topic": "Classes",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Tic-tac-toe",
+     "p": 0.16
+    },
+    {
+     "main": "Calculator",
+     "p": 0.13
+    },
+    {
+     "main": "Hangman",
+     "p": 0.12
+    },
+    {
+     "main": "Guess the number",
+     "p": 0.1
+    },
+    {
+     "main": "Rock paper scissors",
+     "p": 0.086
+    },
+    {
+     "main": "To-do list",
+     "p": 0.074
+    },
+    {
+     "main": "Snake",
+     "p": 0.038
+    },
+    {
+     "main": "Pong",
+     "p": 0.033
+    },
+    {
+     "main": "Blackjack",
+     "p": 0.03
+    },
+    {
+     "main": "Quiz app",
+     "p": 0.027
+    },
+    {
+     "main": "Grade calculator",
+     "p": 0.024
+    },
+    {
+     "main": "Magic 8 ball",
+     "p": 0.021
+    },
+    {
+     "main": "Connect Four",
+     "p": 0.0019
+    },
+    {
+     "main": "Minesweeper",
+     "p": 0.0016
+    },
+    {
+     "main": "Battleship",
+     "p": 0.0014
+    },
+    {
+     "main": "Game of Life",
+     "p": 0.0012
+    },
+    {
+     "main": "Mad Libs",
+     "p": 0.0011
+    },
+    {
+     "main": "Tip calculator",
+     "p": 0.00094
+    },
+    {
+     "main": "Temperature converter",
+     "p": 0.00082
+    },
+    {
+     "main": "Text adventure",
+     "p": 0.00071
+    },
+    {
+     "main": "Flappy Bird clone",
+     "p": 0.00062
+    },
+    {
+     "main": "Chatbot",
+     "p": 0.00054
+    },
+    {
+     "main": "Caesar cipher",
+     "p": 0.00047
+    },
+    {
+     "main": "Wordle clone",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Operating system",
+    "Web browser engine",
+    "Compiler for C"
+   ]
+  },
+  {
+   "id": "computer-science-a:method-of-the-scanner-class",
+   "prompt": "Name a method of the Scanner class.",
+   "topic": "Using Objects",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "nextInt",
+     "p": 0.16
+    },
+    {
+     "main": "nextLine",
+     "p": 0.14
+    },
+    {
+     "main": "next",
+     "p": 0.12
+    },
+    {
+     "main": "nextDouble",
+     "p": 0.1
+    },
+    {
+     "main": "hasNext",
+     "p": 0.088
+    },
+    {
+     "main": "close",
+     "p": 0.076
+    },
+    {
+     "main": "hasNextInt",
+     "p": 0.039
+    },
+    {
+     "main": "hasNextLine",
+     "p": 0.034
+    },
+    {
+     "main": "nextBoolean",
+     "p": 0.031
+    },
+    {
+     "main": "nextLong",
+     "p": 0.027
+    },
+    {
+     "main": "useDelimiter",
+     "p": 0.024
+    },
+    {
+     "main": "hasNextDouble",
+     "p": 0.0019
+    },
+    {
+     "main": "nextFloat",
+     "p": 0.0017
+    },
+    {
+     "main": "nextShort",
+     "p": 0.0015
+    },
+    {
+     "main": "nextByte",
+     "p": 0.0013
+    },
+    {
+     "main": "findInLine",
+     "p": 0.0011
+    },
+    {
+     "main": "skip",
+     "p": 0.00096
+    },
+    {
+     "main": "reset",
+     "p": 0.00084
+    },
+    {
+     "main": "tokens",
+     "p": 0.00073
+    },
+    {
+     "main": "delimiter",
+     "p": 0.00063
+    },
+    {
+     "main": "nextBigInteger",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "println",
+    "charAt",
+    "Math.sqrt"
+   ]
+  },
+  {
+   "id": "computer-science-a:method-of-the-integer-or-double-wrapper",
+   "prompt": "Name a method of the Integer or Double wrapper classes.",
+   "topic": "Using Objects",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "parseInt",
+     "p": 0.16
+    },
+    {
+     "main": "parseDouble",
+     "p": 0.14
+    },
+    {
+     "main": "intValue",
+     "p": 0.12
+    },
+    {
+     "main": "doubleValue",
+     "p": 0.1
+    },
+    {
+     "main": "valueOf",
+     "p": 0.088
+    },
+    {
+     "main": "toString",
+     "p": 0.076
+    },
+    {
+     "main": "compareTo",
+     "p": 0.039
+    },
+    {
+     "main": "equals",
+     "p": 0.034
+    },
+    {
+     "main": "MAX_VALUE",
+     "p": 0.031
+    },
+    {
+     "main": "MIN_VALUE",
+     "p": 0.027
+    },
+    {
+     "main": "compare",
+     "p": 0.024
+    },
+    {
+     "main": "toBinaryString",
+     "p": 0.0019
+    },
+    {
+     "main": "toHexString",
+     "p": 0.0017
+    },
+    {
+     "main": "bitCount",
+     "p": 0.0015
+    },
+    {
+     "main": "isNaN",
+     "p": 0.0013
+    },
+    {
+     "main": "isInfinite",
+     "p": 0.0011
+    },
+    {
+     "main": "sum",
+     "p": 0.00096
+    },
+    {
+     "main": "max",
+     "p": 0.00084
+    },
+    {
+     "main": "min",
+     "p": 0.00073
+    },
+    {
+     "main": "signum",
+     "p": 0.00063
+    },
+    {
+     "main": "reverse",
+     "p": 0.00055
+    },
+    {
+     "main": "hashCode",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "length",
+    "substring",
+    "add"
+   ]
+  },
+  {
+   "id": "computer-science-a:method-from-the-arrays-utility-class",
+   "prompt": "Name a method from the Arrays utility class.",
+   "topic": "Using Objects",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Arrays.sort",
+     "p": 0.18
+    },
+    {
+     "main": "Arrays.toString",
+     "p": 0.16
+    },
+    {
+     "main": "Arrays.fill",
+     "p": 0.13
+    },
+    {
+     "main": "Arrays.asList",
+     "p": 0.12
+    },
+    {
+     "main": "Arrays.copyOf",
+     "p": 0.1
+    },
+    {
+     "main": "Arrays.equals",
+     "p": 0.044
+    },
+    {
+     "main": "Arrays.binarySearch",
+     "p": 0.039
+    },
+    {
+     "main": "Arrays.copyOfRange",
+     "p": 0.035
+    },
+    {
+     "main": "Arrays.stream",
+     "p": 0.031
+    },
+    {
+     "main": "Arrays.deepToString",
+     "p": 0.0022
+    },
+    {
+     "main": "Arrays.hashCode",
+     "p": 0.0019
+    },
+    {
+     "main": "Arrays.deepEquals",
+     "p": 0.0017
+    },
+    {
+     "main": "Arrays.setAll",
+     "p": 0.0014
+    },
+    {
+     "main": "Arrays.parallelSort",
+     "p": 0.0013
+    },
+    {
+     "main": "Arrays.mismatch",
+     "p": 0.0011
+    },
+    {
+     "main": "Arrays.compare",
+     "p": 0.00095
+    },
+    {
+     "main": "Arrays.spliterator",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "ArrayList.add",
+    "String.split",
+    "Math.random"
+   ]
+  },
+  {
+   "id": "computer-science-a:method-of-the-stringbuilder-class",
+   "prompt": "Name a method of the StringBuilder class.",
+   "topic": "Using Objects",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "append",
+     "p": 0.16
+    },
+    {
+     "main": "toString",
+     "p": 0.14
+    },
+    {
+     "main": "reverse",
+     "p": 0.12
+    },
+    {
+     "main": "insert",
+     "p": 0.1
+    },
+    {
+     "main": "delete",
+     "p": 0.088
+    },
+    {
+     "main": "length",
+     "p": 0.076
+    },
+    {
+     "main": "charAt",
+     "p": 0.039
+    },
+    {
+     "main": "setCharAt",
+     "p": 0.034
+    },
+    {
+     "main": "deleteCharAt",
+     "p": 0.031
+    },
+    {
+     "main": "replace",
+     "p": 0.027
+    },
+    {
+     "main": "indexOf",
+     "p": 0.024
+    },
+    {
+     "main": "capacity",
+     "p": 0.0019
+    },
+    {
+     "main": "ensureCapacity",
+     "p": 0.0017
+    },
+    {
+     "main": "setLength",
+     "p": 0.0015
+    },
+    {
+     "main": "substring",
+     "p": 0.0013
+    },
+    {
+     "main": "lastIndexOf",
+     "p": 0.0011
+    },
+    {
+     "main": "trimToSize",
+     "p": 0.00096
+    },
+    {
+     "main": "chars",
+     "p": 0.00084
+    },
+    {
+     "main": "codePointAt",
+     "p": 0.00073
+    },
+    {
+     "main": "compareTo",
+     "p": 0.00063
+    }
+   ],
+   "decoys": [
+    "split",
+    "toUpperCase",
+    "trim"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-switch-statement-in-java",
+   "prompt": "Name a fact about the switch statement in Java.",
+   "topic": "Selection",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Case labels",
+     "p": 0.18
+    },
+    {
+     "main": "Break statements",
+     "p": 0.16
+    },
+    {
+     "main": "Default case",
+     "p": 0.13
+    },
+    {
+     "main": "Fall-through",
+     "p": 0.12
+    },
+    {
+     "main": "Matches a value",
+     "p": 0.1
+    },
+    {
+     "main": "Works with int",
+     "p": 0.044
+    },
+    {
+     "main": "Works with String",
+     "p": 0.039
+    },
+    {
+     "main": "Works with enums",
+     "p": 0.035
+    },
+    {
+     "main": "Switch expressions with arrow",
+     "p": 0.031
+    },
+    {
+     "main": "Yield keyword",
+     "p": 0.0022
+    },
+    {
+     "main": "Pattern matching switch",
+     "p": 0.0019
+    },
+    {
+     "main": "Multiple labels per case",
+     "p": 0.0017
+    },
+    {
+     "main": "Exhaustiveness",
+     "p": 0.0014
+    },
+    {
+     "main": "Can't switch on double",
+     "p": 0.0013
+    },
+    {
+     "main": "Can't switch on boolean",
+     "p": 0.0011
+    },
+    {
+     "main": "Duff's device",
+     "p": 0.00095
+    },
+    {
+     "main": "Jump table",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Works with any condition",
+    "Never falls through",
+    "Requires else"
+   ]
+  },
+  {
+   "id": "computer-science-a:relational-or-comparison-operator-in-java-by",
+   "prompt": "Name a relational or comparison operator in Java by its name.",
+   "topic": "Selection",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Less than",
+     "p": 0.17
+    },
+    {
+     "main": "Greater than",
+     "p": 0.14
+    },
+    {
+     "main": "Equal to",
+     "p": 0.12
+    },
+    {
+     "main": "Not equal to",
+     "p": 0.11
+    },
+    {
+     "main": "Less than or equal to",
+     "p": 0.091
+    },
+    {
+     "main": "Greater than or equal to",
+     "p": 0.078
+    },
+    {
+     "main": "Double equals",
+     "p": 0.04
+    },
+    {
+     "main": "Exclamation equals",
+     "p": 0.035
+    },
+    {
+     "main": "Comparison returns boolean",
+     "p": 0.032
+    },
+    {
+     "main": "compareTo for objects",
+     "p": 0.028
+    },
+    {
+     "main": "instanceof",
+     "p": 0.002
+    },
+    {
+     "main": "Ternary comparison",
+     "p": 0.0017
+    },
+    {
+     "main": "Reference equality",
+     "p": 0.0015
+    },
+    {
+     "main": "equals method",
+     "p": 0.0013
+    },
+    {
+     "main": "Comparator compare",
+     "p": 0.0011
+    },
+    {
+     "main": "Objects.equals",
+     "p": 0.00099
+    },
+    {
+     "main": "Character comparison by code",
+     "p": 0.00086
+    },
+    {
+     "main": "Double comparison with tolerance",
+     "p": 0.00075
+    }
+   ],
+   "decoys": [
+    "Plus",
+    "Assignment",
+    "Modulus"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-boolean-variables-or-expressions",
+   "prompt": "Name a fact about boolean variables or expressions.",
+   "topic": "Selection",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "True or false",
+     "p": 0.18
+    },
+    {
+     "main": "Boolean keyword",
+     "p": 0.15
+    },
+    {
+     "main": "Result of a comparison",
+     "p": 0.13
+    },
+    {
+     "main": "Used in conditions",
+     "p": 0.11
+    },
+    {
+     "main": "Logical operators",
+     "p": 0.097
+    },
+    {
+     "main": "Not operator",
+     "p": 0.042
+    },
+    {
+     "main": "And operator",
+     "p": 0.038
+    },
+    {
+     "main": "Or operator",
+     "p": 0.034
+    },
+    {
+     "main": "Default value false",
+     "p": 0.03
+    },
+    {
+     "main": "De Morgan's laws",
+     "p": 0.027
+    },
+    {
+     "main": "Truth table",
+     "p": 0.0021
+    },
+    {
+     "main": "Boolean flags",
+     "p": 0.0018
+    },
+    {
+     "main": "Short-circuit evaluation",
+     "p": 0.0016
+    },
+    {
+     "main": "Xor",
+     "p": 0.0014
+    },
+    {
+     "main": "George Boole",
+     "p": 0.0012
+    },
+    {
+     "main": "Boolean wrapper class",
+     "p": 0.0011
+    },
+    {
+     "main": "Boolean.parseBoolean",
+     "p": 0.00092
+    },
+    {
+     "main": "Return boolean from a method",
+     "p": 0.0008
+    },
+    {
+     "main": "Predicate",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Can hold numbers",
+    "Yes or maybe",
+    "Stored as a String"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-while-loops",
+   "prompt": "Name a fact about while loops.",
+   "topic": "Iteration",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Repeats while condition is true",
+     "p": 0.18
+    },
+    {
+     "main": "Condition checked first",
+     "p": 0.16
+    },
+    {
+     "main": "May run zero times",
+     "p": 0.13
+    },
+    {
+     "main": "Need to update the variable",
+     "p": 0.12
+    },
+    {
+     "main": "Infinite if condition never false",
+     "p": 0.1
+    },
+    {
+     "main": "Sentinel-controlled",
+     "p": 0.044
+    },
+    {
+     "main": "Input validation",
+     "p": 0.039
+    },
+    {
+     "main": "Do-while runs at least once",
+     "p": 0.035
+    },
+    {
+     "main": "Break exits early",
+     "p": 0.031
+    },
+    {
+     "main": "Continue skips an iteration",
+     "p": 0.0022
+    },
+    {
+     "main": "Event-controlled loops",
+     "p": 0.0019
+    },
+    {
+     "main": "Game loops",
+     "p": 0.0017
+    },
+    {
+     "main": "Reading until end of file",
+     "p": 0.0014
+    },
+    {
+     "main": "Loop invariant",
+     "p": 0.0013
+    },
+    {
+     "main": "Equivalent for loop",
+     "p": 0.0011
+    },
+    {
+     "main": "Busy waiting",
+     "p": 0.00095
+    },
+    {
+     "main": "Off-by-one errors",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Runs exactly once",
+    "Condition at end always",
+    "Can't use break"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-break-or-continue-statements",
+   "prompt": "Name a fact about the break or continue statements.",
+   "topic": "Iteration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Break exits the loop",
+     "p": 0.18
+    },
+    {
+     "main": "Continue skips to next iteration",
+     "p": 0.16
+    },
+    {
+     "main": "Used in switch",
+     "p": 0.14
+    },
+    {
+     "main": "Ends loop early",
+     "p": 0.12
+    },
+    {
+     "main": "Skips rest of body",
+     "p": 0.1
+    },
+    {
+     "main": "Labeled break",
+     "p": 0.044
+    },
+    {
+     "main": "Labeled continue",
+     "p": 0.039
+    },
+    {
+     "main": "Only exits innermost loop",
+     "p": 0.035
+    },
+    {
+     "main": "Can make code harder to read",
+     "p": 0.031
+    },
+    {
+     "main": "Return also exits a loop",
+     "p": 0.0022
+    },
+    {
+     "main": "Break in nested loops",
+     "p": 0.0019
+    },
+    {
+     "main": "Continue in for loop still runs update",
+     "p": 0.0017
+    },
+    {
+     "main": "Search loops break when found",
+     "p": 0.0014
+    },
+    {
+     "main": "Structured programming debate",
+     "p": 0.0013
+    },
+    {
+     "main": "Goto alternative",
+     "p": 0.0011
+    },
+    {
+     "main": "Flag variable alternative",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Break exits the program",
+    "Continue restarts the program",
+    "Only work in if statements"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-counting-or-accumulating-with-loops",
+   "prompt": "Name a fact about counting or accumulating with loops.",
+   "topic": "Algorithms",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Initialize before the loop",
+     "p": 0.18
+    },
+    {
+     "main": "Counter variable",
+     "p": 0.16
+    },
+    {
+     "main": "Running total",
+     "p": 0.13
+    },
+    {
+     "main": "Increment inside the loop",
+     "p": 0.12
+    },
+    {
+     "main": "Sum variable",
+     "p": 0.1
+    },
+    {
+     "main": "Count matches with if",
+     "p": 0.044
+    },
+    {
+     "main": "Average after the loop",
+     "p": 0.039
+    },
+    {
+     "main": "Product starts at 1",
+     "p": 0.035
+    },
+    {
+     "main": "Sum starts at 0",
+     "p": 0.031
+    },
+    {
+     "main": "Frequency array",
+     "p": 0.0022
+    },
+    {
+     "main": "Tally",
+     "p": 0.0019
+    },
+    {
+     "main": "Accumulator pattern",
+     "p": 0.0017
+    },
+    {
+     "main": "Off-by-one count",
+     "p": 0.0014
+    },
+    {
+     "main": "Initialize max to first element",
+     "p": 0.0013
+    },
+    {
+     "main": "Integer overflow in sum",
+     "p": 0.0011
+    },
+    {
+     "main": "Divide as double for average",
+     "p": 0.00095
+    },
+    {
+     "main": "Counting digits",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Initialize inside the loop each time",
+    "Product starts at 0",
+    "Sum starts at 1"
+   ]
+  },
+  {
+   "id": "computer-science-a:algorithm-about-finding-something-in-data",
+   "prompt": "Name an algorithm about finding something in data.",
+   "topic": "Algorithms",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Linear search",
+     "p": 0.16
+    },
+    {
+     "main": "Binary search",
+     "p": 0.14
+    },
+    {
+     "main": "Find max",
+     "p": 0.12
+    },
+    {
+     "main": "Find min",
+     "p": 0.1
+    },
+    {
+     "main": "Find index of",
+     "p": 0.088
+    },
+    {
+     "main": "Contains check",
+     "p": 0.076
+    },
+    {
+     "main": "Hash lookup",
+     "p": 0.039
+    },
+    {
+     "main": "Search a 2D array",
+     "p": 0.034
+    },
+    {
+     "main": "Find first match",
+     "p": 0.031
+    },
+    {
+     "main": "Find last match",
+     "p": 0.027
+    },
+    {
+     "main": "Count occurrences",
+     "p": 0.024
+    },
+    {
+     "main": "Depth-first search",
+     "p": 0.0019
+    },
+    {
+     "main": "Breadth-first search",
+     "p": 0.0017
+    },
+    {
+     "main": "Interpolation search",
+     "p": 0.0015
+    },
+    {
+     "main": "Jump search",
+     "p": 0.0013
+    },
+    {
+     "main": "Ternary search",
+     "p": 0.0011
+    },
+    {
+     "main": "Two-sum with a hash map",
+     "p": 0.00096
+    },
+    {
+     "main": "Substring search",
+     "p": 0.00084
+    },
+    {
+     "main": "Knuth-Morris-Pratt",
+     "p": 0.00073
+    },
+    {
+     "main": "Exponential search",
+     "p": 0.00063
+    }
+   ],
+   "decoys": [
+    "Bubble sort",
+    "Swap",
+    "Concatenation"
+   ]
+  },
+  {
+   "id": "computer-science-a:famous-algorithm-from-computer-science",
+   "prompt": "Name a famous algorithm from computer science.",
+   "topic": "Algorithms",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Dijkstra's algorithm",
+     "p": 0.16
+    },
+    {
+     "main": "Binary search",
+     "p": 0.13
+    },
+    {
+     "main": "Quick sort",
+     "p": 0.12
+    },
+    {
+     "main": "Merge sort",
+     "p": 0.1
+    },
+    {
+     "main": "PageRank",
+     "p": 0.086
+    },
+    {
+     "main": "Euclidean algorithm",
+     "p": 0.074
+    },
+    {
+     "main": "A star search",
+     "p": 0.038
+    },
+    {
+     "main": "Fast Fourier transform",
+     "p": 0.033
+    },
+    {
+     "main": "RSA",
+     "p": 0.03
+    },
+    {
+     "main": "Breadth-first search",
+     "p": 0.027
+    },
+    {
+     "main": "Depth-first search",
+     "p": 0.024
+    },
+    {
+     "main": "Huffman coding",
+     "p": 0.021
+    },
+    {
+     "main": "Bellman-Ford",
+     "p": 0.0019
+    },
+    {
+     "main": "Kruskal's algorithm",
+     "p": 0.0016
+    },
+    {
+     "main": "Prim's algorithm",
+     "p": 0.0014
+    },
+    {
+     "main": "Floyd-Warshall",
+     "p": 0.0012
+    },
+    {
+     "main": "Knuth-Morris-Pratt",
+     "p": 0.0011
+    },
+    {
+     "main": "Sieve of Eratosthenes",
+     "p": 0.00094
+    },
+    {
+     "main": "Gradient descent",
+     "p": 0.00082
+    },
+    {
+     "main": "Backpropagation",
+     "p": 0.00071
+    },
+    {
+     "main": "Minimax",
+     "p": 0.00062
+    },
+    {
+     "main": "K-means",
+     "p": 0.00054
+    },
+    {
+     "main": "Lempel-Ziv",
+     "p": 0.00047
+    },
+    {
+     "main": "Viterbi algorithm",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Pythagorean theorem",
+    "Newton's second law",
+    "Photosynthesis"
+   ]
+  },
+  {
+   "id": "computer-science-a:example-of-an-inheritance-hierarchy",
+   "prompt": "Name an example of an inheritance hierarchy.",
+   "topic": "Inheritance",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Animal and Dog",
+     "p": 0.18
+    },
+    {
+     "main": "Shape and Circle",
+     "p": 0.15
+    },
+    {
+     "main": "Vehicle and Car",
+     "p": 0.13
+    },
+    {
+     "main": "Person and Student",
+     "p": 0.11
+    },
+    {
+     "main": "Employee and Manager",
+     "p": 0.097
+    },
+    {
+     "main": "Account and SavingsAccount",
+     "p": 0.042
+    },
+    {
+     "main": "Bird and Penguin",
+     "p": 0.038
+    },
+    {
+     "main": "Shape and Rectangle",
+     "p": 0.034
+    },
+    {
+     "main": "Animal and Cat",
+     "p": 0.03
+    },
+    {
+     "main": "Instrument and Guitar",
+     "p": 0.027
+    },
+    {
+     "main": "Exception and IOException",
+     "p": 0.0021
+    },
+    {
+     "main": "Number and Integer",
+     "p": 0.0018
+    },
+    {
+     "main": "Object and String",
+     "p": 0.0016
+    },
+    {
+     "main": "Component and Button",
+     "p": 0.0014
+    },
+    {
+     "main": "Food and Fruit",
+     "p": 0.0012
+    },
+    {
+     "main": "Media and Book",
+     "p": 0.0011
+    },
+    {
+     "main": "Robot and Bug from GridWorld",
+     "p": 0.00092
+    },
+    {
+     "main": "Critter class",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Dog extends Animal and Plant",
+    "Integer extends String",
+    "Car and Banana"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-extends-keyword",
+   "prompt": "Name a fact about the extends keyword.",
+   "topic": "Inheritance",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Creates a subclass",
+     "p": 0.18
+    },
+    {
+     "main": "Inherits fields and methods",
+     "p": 0.16
+    },
+    {
+     "main": "Single inheritance",
+     "p": 0.14
+    },
+    {
+     "main": "Is-a relationship",
+     "p": 0.12
+    },
+    {
+     "main": "Superclass",
+     "p": 0.1
+    },
+    {
+     "main": "Private fields not directly accessible",
+     "p": 0.044
+    },
+    {
+     "main": "Constructors not inherited",
+     "p": 0.039
+    },
+    {
+     "main": "Subclass can add methods",
+     "p": 0.035
+    },
+    {
+     "main": "Subclass can override",
+     "p": 0.031
+    },
+    {
+     "main": "Interfaces extend other interfaces",
+     "p": 0.0022
+    },
+    {
+     "main": "Final classes can't be extended",
+     "p": 0.0019
+    },
+    {
+     "main": "Generic bounds use extends",
+     "p": 0.0017
+    },
+    {
+     "main": "Every class extends Object",
+     "p": 0.0014
+    },
+    {
+     "main": "Diamond problem avoided",
+     "p": 0.0013
+    },
+    {
+     "main": "Protected access in subclass",
+     "p": 0.0011
+    }
+   ],
+   "decoys": [
+    "Has-a relationship",
+    "Multiple classes at once",
+    "Inherits constructors"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-preconditions-and-postconditions",
+   "prompt": "Name a fact about preconditions and postconditions.",
+   "topic": "Program Design",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Precondition is true before a method runs",
+     "p": 0.18
+    },
+    {
+     "main": "Postcondition is true after",
+     "p": 0.16
+    },
+    {
+     "main": "Documented in comments",
+     "p": 0.13
+    },
+    {
+     "main": "Caller's responsibility",
+     "p": 0.12
+    },
+    {
+     "main": "Guarantee of result",
+     "p": 0.1
+    },
+    {
+     "main": "Part of method contract",
+     "p": 0.044
+    },
+    {
+     "main": "Assertions",
+     "p": 0.039
+    },
+    {
+     "main": "Not checked by default",
+     "p": 0.035
+    },
+    {
+     "main": "AP free response states them",
+     "p": 0.031
+    },
+    {
+     "main": "Design by contract",
+     "p": 0.0022
+    },
+    {
+     "main": "Class invariant",
+     "p": 0.0019
+    },
+    {
+     "main": "Loop invariant",
+     "p": 0.0017
+    },
+    {
+     "main": "IllegalArgumentException when violated",
+     "p": 0.0014
+    },
+    {
+     "main": "Javadoc tags",
+     "p": 0.0013
+    },
+    {
+     "main": "Eiffel language",
+     "p": 0.0011
+    },
+    {
+     "main": "Hoare logic",
+     "p": 0.00095
+    },
+    {
+     "main": "Defensive programming",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Compile errors",
+    "Variable types only",
+    "Runs after the program"
+   ]
+  },
+  {
+   "id": "computer-science-a:code-smell-or-bad-practice",
+   "prompt": "Name a code smell or bad practice.",
+   "topic": "Program Design",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Duplicate code",
+     "p": 0.16
+    },
+    {
+     "main": "Magic numbers",
+     "p": 0.14
+    },
+    {
+     "main": "Long methods",
+     "p": 0.12
+    },
+    {
+     "main": "Bad variable names",
+     "p": 0.1
+    },
+    {
+     "main": "Global variables",
+     "p": 0.088
+    },
+    {
+     "main": "Deep nesting",
+     "p": 0.076
+    },
+    {
+     "main": "Too many parameters",
+     "p": 0.039
+    },
+    {
+     "main": "Dead code",
+     "p": 0.034
+    },
+    {
+     "main": "God class",
+     "p": 0.031
+    },
+    {
+     "main": "Hard-coded values",
+     "p": 0.027
+    },
+    {
+     "main": "Commented-out code",
+     "p": 0.024
+    },
+    {
+     "main": "Spaghetti code",
+     "p": 0.0019
+    },
+    {
+     "main": "Feature envy",
+     "p": 0.0017
+    },
+    {
+     "main": "Shotgun surgery",
+     "p": 0.0015
+    },
+    {
+     "main": "Primitive obsession",
+     "p": 0.0013
+    },
+    {
+     "main": "Long class",
+     "p": 0.0011
+    },
+    {
+     "main": "Copy-paste programming",
+     "p": 0.00096
+    },
+    {
+     "main": "Premature optimization",
+     "p": 0.00084
+    },
+    {
+     "main": "Tight coupling",
+     "p": 0.00073
+    },
+    {
+     "main": "Data clumps",
+     "p": 0.00063
+    }
+   ],
+   "decoys": [
+    "Unit tests",
+    "Clear comments",
+    "Small methods"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-hexadecimal-or-octal",
+   "prompt": "Name a fact about hexadecimal or octal.",
+   "topic": "Data Representation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Hexadecimal is base 16",
+     "p": 0.18
+    },
+    {
+     "main": "Uses digits 0 to 9 and A to F",
+     "p": 0.16
+    },
+    {
+     "main": "Octal is base 8",
+     "p": 0.13
+    },
+    {
+     "main": "Colors use hex",
+     "p": 0.12
+    },
+    {
+     "main": "0x prefix",
+     "p": 0.1
+    },
+    {
+     "main": "FF is 255",
+     "p": 0.044
+    },
+    {
+     "main": "Each hex digit is 4 bits",
+     "p": 0.039
+    },
+    {
+     "main": "Memory addresses in hex",
+     "p": 0.035
+    },
+    {
+     "main": "Unix file permissions in octal",
+     "p": 0.031
+    },
+    {
+     "main": "Integer.toHexString",
+     "p": 0.0022
+    },
+    {
+     "main": "HTML color codes",
+     "p": 0.0019
+    },
+    {
+     "main": "MAC addresses",
+     "p": 0.0017
+    },
+    {
+     "main": "Leading zero means octal in Java",
+     "p": 0.0014
+    },
+    {
+     "main": "Hex dump",
+     "p": 0.0013
+    },
+    {
+     "main": "10 hex is 16 decimal",
+     "p": 0.0011
+    },
+    {
+     "main": "Two hex digits per byte",
+     "p": 0.00095
+    },
+    {
+     "main": "Octal digits 0 to 7",
+     "p": 0.00083
+    },
+    {
+     "main": "Base64 is different",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Base 2",
+    "Base 10",
+    "Uses letters G to Z"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-how-computers-store-images-sound",
+   "prompt": "Name a fact about how computers store images, sound, or video.",
+   "topic": "Data Representation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pixels",
+     "p": 0.16
+    },
+    {
+     "main": "RGB",
+     "p": 0.13
+    },
+    {
+     "main": "Resolution",
+     "p": 0.12
+    },
+    {
+     "main": "Sampling",
+     "p": 0.1
+    },
+    {
+     "main": "Compression",
+     "p": 0.086
+    },
+    {
+     "main": "File formats",
+     "p": 0.074
+    },
+    {
+     "main": "JPEG",
+     "p": 0.038
+    },
+    {
+     "main": "PNG",
+     "p": 0.033
+    },
+    {
+     "main": "MP3",
+     "p": 0.03
+    },
+    {
+     "main": "MP4",
+     "p": 0.027
+    },
+    {
+     "main": "Bit depth",
+     "p": 0.024
+    },
+    {
+     "main": "Frame rate",
+     "p": 0.021
+    },
+    {
+     "main": "Lossless compression",
+     "p": 0.0019
+    },
+    {
+     "main": "Lossy compression",
+     "p": 0.0016
+    },
+    {
+     "main": "Sample rate",
+     "p": 0.0014
+    },
+    {
+     "main": "Color depth",
+     "p": 0.0012
+    },
+    {
+     "main": "Vector graphics",
+     "p": 0.0011
+    },
+    {
+     "main": "Raster graphics",
+     "p": 0.00094
+    },
+    {
+     "main": "GIF",
+     "p": 0.00082
+    },
+    {
+     "main": "WAV",
+     "p": 0.00071
+    },
+    {
+     "main": "Codec",
+     "p": 0.00062
+    },
+    {
+     "main": "Alpha channel",
+     "p": 0.00054
+    },
+    {
+     "main": "Metadata",
+     "p": 0.00047
+    },
+    {
+     "main": "Huffman coding",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Recursion",
+    "Inheritance",
+    "Polymorphism"
+   ]
+  },
+  {
+   "id": "computer-science-a:artificial-intelligence-or-machine-learning-term",
+   "prompt": "Name an artificial intelligence or machine learning term.",
+   "topic": "Ethics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Neural network",
+     "p": 0.16
+    },
+    {
+     "main": "Machine learning",
+     "p": 0.13
+    },
+    {
+     "main": "Training data",
+     "p": 0.12
+    },
+    {
+     "main": "Algorithm bias",
+     "p": 0.1
+    },
+    {
+     "main": "Chatbot",
+     "p": 0.086
+    },
+    {
+     "main": "Deep learning",
+     "p": 0.074
+    },
+    {
+     "main": "Large language model",
+     "p": 0.038
+    },
+    {
+     "main": "Computer vision",
+     "p": 0.033
+    },
+    {
+     "main": "Natural language processing",
+     "p": 0.03
+    },
+    {
+     "main": "Supervised learning",
+     "p": 0.027
+    },
+    {
+     "main": "Unsupervised learning",
+     "p": 0.024
+    },
+    {
+     "main": "Model",
+     "p": 0.021
+    },
+    {
+     "main": "Reinforcement learning",
+     "p": 0.0019
+    },
+    {
+     "main": "Overfitting",
+     "p": 0.0016
+    },
+    {
+     "main": "Gradient descent",
+     "p": 0.0014
+    },
+    {
+     "main": "Transformer",
+     "p": 0.0012
+    },
+    {
+     "main": "Turing test",
+     "p": 0.0011
+    },
+    {
+     "main": "Classification",
+     "p": 0.00094
+    },
+    {
+     "main": "Regression",
+     "p": 0.00082
+    },
+    {
+     "main": "Generative AI",
+     "p": 0.00071
+    },
+    {
+     "main": "Hallucination",
+     "p": 0.00062
+    },
+    {
+     "main": "Feature",
+     "p": 0.00054
+    },
+    {
+     "main": "Labeled data",
+     "p": 0.00047
+    },
+    {
+     "main": "Convolutional neural network",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Compiler",
+    "Pixel",
+    "Semicolon"
+   ]
+  },
+  {
+   "id": "computer-science-a:positive-or-negative-impact-of-computing-on",
+   "prompt": "Name a positive or negative impact of computing on society.",
+   "topic": "Ethics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Faster communication",
+     "p": 0.16
+    },
+    {
+     "main": "Social media",
+     "p": 0.13
+    },
+    {
+     "main": "Job automation",
+     "p": 0.12
+    },
+    {
+     "main": "Privacy loss",
+     "p": 0.1
+    },
+    {
+     "main": "Online learning",
+     "p": 0.086
+    },
+    {
+     "main": "Cyberbullying",
+     "p": 0.074
+    },
+    {
+     "main": "Digital divide",
+     "p": 0.038
+    },
+    {
+     "main": "Misinformation",
+     "p": 0.033
+    },
+    {
+     "main": "Remote work",
+     "p": 0.03
+    },
+    {
+     "main": "E-commerce",
+     "p": 0.027
+    },
+    {
+     "main": "Telemedicine",
+     "p": 0.024
+    },
+    {
+     "main": "Screen addiction",
+     "p": 0.021
+    },
+    {
+     "main": "Algorithmic bias",
+     "p": 0.0019
+    },
+    {
+     "main": "Surveillance",
+     "p": 0.0016
+    },
+    {
+     "main": "E-waste",
+     "p": 0.0014
+    },
+    {
+     "main": "Gig economy",
+     "p": 0.0012
+    },
+    {
+     "main": "Open-source collaboration",
+     "p": 0.0011
+    },
+    {
+     "main": "Accessibility tools",
+     "p": 0.00094
+    },
+    {
+     "main": "Filter bubbles",
+     "p": 0.00082
+    },
+    {
+     "main": "Deepfakes",
+     "p": 0.00071
+    },
+    {
+     "main": "Crowdsourcing",
+     "p": 0.00062
+    },
+    {
+     "main": "Energy use of data centers",
+     "p": 0.00054
+    },
+    {
+     "main": "Citizen science",
+     "p": 0.00047
+    },
+    {
+     "main": "Right to repair",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Plate tectonics",
+    "Photosynthesis",
+    "Gravity"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-memory-in-java",
+   "prompt": "Name a fact about memory in Java.",
+   "topic": "Java Platform",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Garbage collection",
+     "p": 0.18
+    },
+    {
+     "main": "Heap",
+     "p": 0.16
+    },
+    {
+     "main": "Stack",
+     "p": 0.13
+    },
+    {
+     "main": "References",
+     "p": 0.12
+    },
+    {
+     "main": "Objects stored on the heap",
+     "p": 0.1
+    },
+    {
+     "main": "Local variables on the stack",
+     "p": 0.044
+    },
+    {
+     "main": "No manual free",
+     "p": 0.039
+    },
+    {
+     "main": "OutOfMemoryError",
+     "p": 0.035
+    },
+    {
+     "main": "Memory leaks still possible",
+     "p": 0.031
+    },
+    {
+     "main": "Young generation",
+     "p": 0.0022
+    },
+    {
+     "main": "Old generation",
+     "p": 0.0019
+    },
+    {
+     "main": "Mark and sweep",
+     "p": 0.0017
+    },
+    {
+     "main": "Stop-the-world pause",
+     "p": 0.0014
+    },
+    {
+     "main": "Weak references",
+     "p": 0.0013
+    },
+    {
+     "main": "Escape analysis",
+     "p": 0.0011
+    },
+    {
+     "main": "String pool",
+     "p": 0.00095
+    },
+    {
+     "main": "Primitive arrays contiguous",
+     "p": 0.00083
+    },
+    {
+     "main": "JVM flags for heap size",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Must call free",
+    "Objects on the stack only",
+    "No memory limits"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-the-ternary-operator",
+   "prompt": "Name a fact about the ternary operator.",
+   "topic": "Expressions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Question mark and colon",
+     "p": 0.18
+    },
+    {
+     "main": "Short if-else",
+     "p": 0.16
+    },
+    {
+     "main": "Returns a value",
+     "p": 0.14
+    },
+    {
+     "main": "Condition first",
+     "p": 0.12
+    },
+    {
+     "main": "Three operands",
+     "p": 0.1
+    },
+    {
+     "main": "Conditional operator",
+     "p": 0.044
+    },
+    {
+     "main": "Nested ternary",
+     "p": 0.039
+    },
+    {
+     "main": "Used in assignments",
+     "p": 0.035
+    },
+    {
+     "main": "Both branches same type",
+     "p": 0.031
+    },
+    {
+     "main": "Low precedence",
+     "p": 0.0022
+    },
+    {
+     "main": "Readability concerns",
+     "p": 0.0019
+    },
+    {
+     "main": "Absolute value with ternary",
+     "p": 0.0017
+    },
+    {
+     "main": "Max with ternary",
+     "p": 0.0014
+    },
+    {
+     "main": "Elvis operator in other languages",
+     "p": 0.0013
+    },
+    {
+     "main": "Expression not a statement",
+     "p": 0.0011
+    },
+    {
+     "main": "Null check shorthand",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Uses three equals signs",
+    "Is a loop",
+    "Requires curly braces"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-instance-variables",
+   "prompt": "Name a fact about instance variables.",
+   "topic": "Classes",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Belong to each object",
+     "p": 0.18
+    },
+    {
+     "main": "Declared in the class",
+     "p": 0.16
+    },
+    {
+     "main": "Usually private",
+     "p": 0.14
+    },
+    {
+     "main": "Have default values",
+     "p": 0.12
+    },
+    {
+     "main": "Store object state",
+     "p": 0.1
+    },
+    {
+     "main": "Fields",
+     "p": 0.044
+    },
+    {
+     "main": "Attributes",
+     "p": 0.039
+    },
+    {
+     "main": "Accessed with this",
+     "p": 0.035
+    },
+    {
+     "main": "Initialized in constructor",
+     "p": 0.031
+    },
+    {
+     "main": "Shadowed by parameters",
+     "p": 0.0022
+    },
+    {
+     "main": "Final instance variables",
+     "p": 0.0019
+    },
+    {
+     "main": "Lifetime of the object",
+     "p": 0.0017
+    },
+    {
+     "main": "Not static",
+     "p": 0.0014
+    },
+    {
+     "main": "Member variables",
+     "p": 0.0013
+    },
+    {
+     "main": "Encapsulated data",
+     "p": 0.0011
+    },
+    {
+     "main": "Visible to all methods in the class",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Shared by all objects",
+    "Declared inside methods",
+    "Must be static"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-local-variables-or-scope",
+   "prompt": "Name a fact about local variables or scope.",
+   "topic": "Classes",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Declared inside a method",
+     "p": 0.18
+    },
+    {
+     "main": "Exist only in their block",
+     "p": 0.16
+    },
+    {
+     "main": "Must be initialized before use",
+     "p": 0.13
+    },
+    {
+     "main": "No default value",
+     "p": 0.12
+    },
+    {
+     "main": "Disappear after method ends",
+     "p": 0.1
+    },
+    {
+     "main": "Block scope",
+     "p": 0.044
+    },
+    {
+     "main": "Loop variable scope",
+     "p": 0.039
+    },
+    {
+     "main": "Parameter scope",
+     "p": 0.035
+    },
+    {
+     "main": "Shadowing fields",
+     "p": 0.031
+    },
+    {
+     "main": "var keyword type inference",
+     "p": 0.0022
+    },
+    {
+     "main": "Effectively final for lambdas",
+     "p": 0.0019
+    },
+    {
+     "main": "Stack frame",
+     "p": 0.0017
+    },
+    {
+     "main": "Lifetime",
+     "p": 0.0014
+    },
+    {
+     "main": "Can't use outside braces",
+     "p": 0.0013
+    },
+    {
+     "main": "Same name in different methods",
+     "p": 0.0011
+    },
+    {
+     "main": "Variable hiding",
+     "p": 0.00095
+    },
+    {
+     "main": "Scope resolution",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Visible everywhere",
+    "Have default value zero",
+    "Shared between objects"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-parameters-and-arguments-in-java",
+   "prompt": "Name a fact about parameters and arguments in Java.",
+   "topic": "Methods",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pass by value",
+     "p": 0.18
+    },
+    {
+     "main": "Arguments are actual values",
+     "p": 0.16
+    },
+    {
+     "main": "Parameters are in the method header",
+     "p": 0.13
+    },
+    {
+     "main": "Order matters",
+     "p": 0.12
+    },
+    {
+     "main": "Types must match",
+     "p": 0.1
+    },
+    {
+     "main": "Objects pass references by value",
+     "p": 0.044
+    },
+    {
+     "main": "Primitives copied",
+     "p": 0.039
+    },
+    {
+     "main": "Changing a parameter doesn't change the caller's variable",
+     "p": 0.035
+    },
+    {
+     "main": "Formal parameter",
+     "p": 0.031
+    },
+    {
+     "main": "Actual parameter",
+     "p": 0.0022
+    },
+    {
+     "main": "Varargs",
+     "p": 0.0019
+    },
+    {
+     "main": "Mutating an object through its reference",
+     "p": 0.0017
+    },
+    {
+     "main": "Reassigning reference has no outside effect",
+     "p": 0.0014
+    },
+    {
+     "main": "Method signature",
+     "p": 0.0013
+    },
+    {
+     "main": "Final parameters",
+     "p": 0.0011
+    },
+    {
+     "main": "Overloading by parameter type",
+     "p": 0.00095
+    },
+    {
+     "main": "Default parameters not supported",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Pass by reference for primitives",
+    "Order doesn't matter",
+    "Unlimited types allowed"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-return-statements",
+   "prompt": "Name a fact about return statements.",
+   "topic": "Methods",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Sends a value back",
+     "p": 0.18
+    },
+    {
+     "main": "Ends the method",
+     "p": 0.16
+    },
+    {
+     "main": "Void methods return nothing",
+     "p": 0.14
+    },
+    {
+     "main": "Return type must match",
+     "p": 0.12
+    },
+    {
+     "main": "Only one value returned",
+     "p": 0.1
+    },
+    {
+     "main": "Return early",
+     "p": 0.044
+    },
+    {
+     "main": "Multiple return statements",
+     "p": 0.039
+    },
+    {
+     "main": "Missing return is compile error",
+     "p": 0.035
+    },
+    {
+     "main": "Return can be used in void with no value",
+     "p": 0.031
+    },
+    {
+     "main": "Returning an object",
+     "p": 0.0022
+    },
+    {
+     "main": "Returning an array",
+     "p": 0.0019
+    },
+    {
+     "main": "Returning null",
+     "p": 0.0017
+    },
+    {
+     "main": "Returning boolean expression directly",
+     "p": 0.0014
+    },
+    {
+     "main": "Unreachable code after return",
+     "p": 0.0013
+    },
+    {
+     "main": "Return in a loop",
+     "p": 0.0011
+    },
+    {
+     "main": "Return this for chaining",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Prints the value",
+    "Can return two values at once",
+    "Continues after return"
+   ]
+  },
+  {
+   "id": "computer-science-a:programming-paradigm",
+   "prompt": "Name a programming paradigm.",
+   "topic": "History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Object-oriented",
+     "p": 0.18
+    },
+    {
+     "main": "Procedural",
+     "p": 0.15
+    },
+    {
+     "main": "Functional",
+     "p": 0.13
+    },
+    {
+     "main": "Imperative",
+     "p": 0.11
+    },
+    {
+     "main": "Declarative",
+     "p": 0.097
+    },
+    {
+     "main": "Event-driven",
+     "p": 0.042
+    },
+    {
+     "main": "Logic programming",
+     "p": 0.038
+    },
+    {
+     "main": "Structured programming",
+     "p": 0.034
+    },
+    {
+     "main": "Scripting",
+     "p": 0.03
+    },
+    {
+     "main": "Concurrent",
+     "p": 0.027
+    },
+    {
+     "main": "Reactive",
+     "p": 0.0021
+    },
+    {
+     "main": "Aspect-oriented",
+     "p": 0.0018
+    },
+    {
+     "main": "Data-driven",
+     "p": 0.0016
+    },
+    {
+     "main": "Dataflow",
+     "p": 0.0014
+    },
+    {
+     "main": "Generic programming",
+     "p": 0.0012
+    },
+    {
+     "main": "Metaprogramming",
+     "p": 0.0011
+    },
+    {
+     "main": "Array programming",
+     "p": 0.00092
+    },
+    {
+     "main": "Stack-based",
+     "p": 0.0008
+    },
+    {
+     "main": "Prototype-based",
+     "p": 0.0007
+    },
+    {
+     "main": "Visual programming",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Waterfall",
+    "Agile",
+    "Scrum"
+   ]
+  },
+  {
+   "id": "computer-science-a:famous-bug-or-computing-failure",
+   "prompt": "Name a famous bug or computing failure.",
+   "topic": "History",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Y2K bug",
+     "p": 0.18
+    },
+    {
+     "main": "Heartbleed",
+     "p": 0.15
+    },
+    {
+     "main": "Mars Climate Orbiter",
+     "p": 0.13
+    },
+    {
+     "main": "Ariane 5 explosion",
+     "p": 0.11
+    },
+    {
+     "main": "First computer bug moth",
+     "p": 0.097
+    },
+    {
+     "main": "Therac-25",
+     "p": 0.042
+    },
+    {
+     "main": "Pentium FDIV bug",
+     "p": 0.038
+    },
+    {
+     "main": "CrowdStrike outage",
+     "p": 0.034
+    },
+    {
+     "main": "Knight Capital crash",
+     "p": 0.03
+    },
+    {
+     "main": "Patriot missile clock drift",
+     "p": 0.027
+    },
+    {
+     "main": "Morris worm",
+     "p": 0.0021
+    },
+    {
+     "main": "WannaCry",
+     "p": 0.0018
+    },
+    {
+     "main": "Log4Shell",
+     "p": 0.0016
+    },
+    {
+     "main": "Boeing 737 MAX MCAS",
+     "p": 0.0014
+    },
+    {
+     "main": "Year 2038 problem",
+     "p": 0.0012
+    },
+    {
+     "main": "Northeast blackout of 2003",
+     "p": 0.0011
+    },
+    {
+     "main": "Toyota unintended acceleration",
+     "p": 0.00092
+    },
+    {
+     "main": "Zune leap year bug",
+     "p": 0.0008
+    },
+    {
+     "main": "Gangnam Style overflow",
+     "p": 0.0007
+    },
+    {
+     "main": "Healthcare.gov launch",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Titanic",
+    "Hindenburg",
+    "Chernobyl"
+   ]
+  },
+  {
+   "id": "computer-science-a:debugging-strategy",
+   "prompt": "Name a debugging strategy.",
+   "topic": "Errors",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Print statements",
+     "p": 0.16
+    },
+    {
+     "main": "Use a debugger",
+     "p": 0.14
+    },
+    {
+     "main": "Breakpoints",
+     "p": 0.12
+    },
+    {
+     "main": "Read the error message",
+     "p": 0.1
+    },
+    {
+     "main": "Trace the code",
+     "p": 0.088
+    },
+    {
+     "main": "Rubber duck debugging",
+     "p": 0.076
+    },
+    {
+     "main": "Step through code",
+     "p": 0.039
+    },
+    {
+     "main": "Check the stack trace",
+     "p": 0.034
+    },
+    {
+     "main": "Test small parts",
+     "p": 0.031
+    },
+    {
+     "main": "Comment out code",
+     "p": 0.027
+    },
+    {
+     "main": "Ask for help",
+     "p": 0.024
+    },
+    {
+     "main": "Binary search the bug",
+     "p": 0.0019
+    },
+    {
+     "main": "Logging",
+     "p": 0.0017
+    },
+    {
+     "main": "Watch variables",
+     "p": 0.0015
+    },
+    {
+     "main": "Write a unit test",
+     "p": 0.0013
+    },
+    {
+     "main": "Diff with working version",
+     "p": 0.0011
+    },
+    {
+     "main": "Git bisect",
+     "p": 0.00096
+    },
+    {
+     "main": "Assertions",
+     "p": 0.00084
+    },
+    {
+     "main": "Simplify the input",
+     "p": 0.00073
+    },
+    {
+     "main": "Reproduce the bug",
+     "p": 0.00063
+    },
+    {
+     "main": "Sleep on it",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Delete everything",
+    "Ignore warnings",
+    "Change random lines"
+   ]
+  },
+  {
+   "id": "computer-science-a:sorting-algorithms-best-average-or-worst-case",
+   "prompt": "Name a sorting algorithm's best, average, or worst case fact.",
+   "topic": "Algorithms",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Quick sort worst case O of n squared",
+     "p": 0.18
+    },
+    {
+     "main": "Merge sort always O of n log n",
+     "p": 0.16
+    },
+    {
+     "main": "Insertion sort best case O of n",
+     "p": 0.13
+    },
+    {
+     "main": "Selection sort always O of n squared",
+     "p": 0.12
+    },
+    {
+     "main": "Bubble sort best case O of n with a flag",
+     "p": 0.1
+    },
+    {
+     "main": "Quick sort average O of n log n",
+     "p": 0.044
+    },
+    {
+     "main": "Heap sort O of n log n",
+     "p": 0.039
+    },
+    {
+     "main": "Counting sort O of n plus k",
+     "p": 0.035
+    },
+    {
+     "main": "Radix sort linear time",
+     "p": 0.031
+    },
+    {
+     "main": "Comparison sort lower bound n log n",
+     "p": 0.0022
+    },
+    {
+     "main": "Timsort best case O of n",
+     "p": 0.0019
+    },
+    {
+     "main": "Bogo sort unbounded",
+     "p": 0.0017
+    },
+    {
+     "main": "Shell sort depends on gaps",
+     "p": 0.0014
+    },
+    {
+     "main": "Quick sort worst case on sorted input",
+     "p": 0.0013
+    },
+    {
+     "main": "Randomized pivot helps",
+     "p": 0.0011
+    },
+    {
+     "main": "Introsort switches to heap sort",
+     "p": 0.00095
+    },
+    {
+     "main": "Bucket sort average O of n",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "All sorts are O of 1",
+    "Binary search is a sort",
+    "Merge sort worst is n cubed"
+   ]
+  },
+  {
+   "id": "computer-science-a:common-string-method-task-and-the-method",
+   "prompt": "Name a common String method task and the method used.",
+   "topic": "Using Objects",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Find length with length",
+     "p": 0.17
+    },
+    {
+     "main": "Get a character with charAt",
+     "p": 0.14
+    },
+    {
+     "main": "Get part with substring",
+     "p": 0.12
+    },
+    {
+     "main": "Find position with indexOf",
+     "p": 0.11
+    },
+    {
+     "main": "Compare with equals",
+     "p": 0.091
+    },
+    {
+     "main": "Uppercase with toUpperCase",
+     "p": 0.078
+    },
+    {
+     "main": "Lowercase with toLowerCase",
+     "p": 0.04
+    },
+    {
+     "main": "Remove whitespace with trim",
+     "p": 0.035
+    },
+    {
+     "main": "Split into parts with split",
+     "p": 0.032
+    },
+    {
+     "main": "Replace characters with replace",
+     "p": 0.028
+    },
+    {
+     "main": "Check prefix with startsWith",
+     "p": 0.002
+    },
+    {
+     "main": "Check suffix with endsWith",
+     "p": 0.0017
+    },
+    {
+     "main": "Check containment with contains",
+     "p": 0.0015
+    },
+    {
+     "main": "Repeat with repeat",
+     "p": 0.0013
+    },
+    {
+     "main": "Join with String.join",
+     "p": 0.0011
+    },
+    {
+     "main": "Format with String.format",
+     "p": 0.00099
+    },
+    {
+     "main": "Strip with strip",
+     "p": 0.00086
+    },
+    {
+     "main": "Convert to chars with toCharArray",
+     "p": 0.00075
+    }
+   ],
+   "decoys": [
+    "Sort with sort",
+    "Add with add",
+    "Remove with pop"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-trees-or-binary-trees",
+   "prompt": "Name a fact about trees or binary trees.",
+   "topic": "Data Structures",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Root",
+     "p": 0.16
+    },
+    {
+     "main": "Leaves",
+     "p": 0.14
+    },
+    {
+     "main": "Nodes",
+     "p": 0.12
+    },
+    {
+     "main": "Parent and child",
+     "p": 0.1
+    },
+    {
+     "main": "Binary search tree",
+     "p": 0.088
+    },
+    {
+     "main": "Height",
+     "p": 0.076
+    },
+    {
+     "main": "Inorder traversal",
+     "p": 0.039
+    },
+    {
+     "main": "Preorder traversal",
+     "p": 0.034
+    },
+    {
+     "main": "Postorder traversal",
+     "p": 0.031
+    },
+    {
+     "main": "Balanced tree",
+     "p": 0.027
+    },
+    {
+     "main": "Subtree",
+     "p": 0.024
+    },
+    {
+     "main": "AVL tree",
+     "p": 0.0019
+    },
+    {
+     "main": "Red-black tree",
+     "p": 0.0017
+    },
+    {
+     "main": "Heap",
+     "p": 0.0015
+    },
+    {
+     "main": "Trie",
+     "p": 0.0013
+    },
+    {
+     "main": "B-tree",
+     "p": 0.0011
+    },
+    {
+     "main": "Depth",
+     "p": 0.00096
+    },
+    {
+     "main": "Full binary tree",
+     "p": 0.00084
+    },
+    {
+     "main": "Complete binary tree",
+     "p": 0.00073
+    },
+    {
+     "main": "Level-order traversal",
+     "p": 0.00063
+    },
+    {
+     "main": "Huffman tree",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Cycle",
+    "Array index only",
+    "Linear chain only"
+   ]
+  },
+  {
+   "id": "computer-science-a:fact-about-pseudocode-or-flowcharts",
+   "prompt": "Name a fact about pseudocode or flowcharts.",
+   "topic": "Program Design",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Plain language steps",
+     "p": 0.18
+    },
+    {
+     "main": "Not real code",
+     "p": 0.15
+    },
+    {
+     "main": "Plan before coding",
+     "p": 0.13
+    },
+    {
+     "main": "Flowchart uses shapes",
+     "p": 0.11
+    },
+    {
+     "main": "Diamond for decisions",
+     "p": 0.097
+    },
+    {
+     "main": "Oval for start and end",
+     "p": 0.042
+    },
+    {
+     "main": "Rectangle for process",
+     "p": 0.038
+    },
+    {
+     "main": "Arrows show flow",
+     "p": 0.034
+    },
+    {
+     "main": "Parallelogram for input and output",
+     "p": 0.03
+    },
+    {
+     "main": "Language-independent",
+     "p": 0.027
+    },
+    {
+     "main": "AP pseudocode reference sheet",
+     "p": 0.0021
+    },
+    {
+     "main": "Structured English",
+     "p": 0.0018
+    },
+    {
+     "main": "Indentation shows blocks",
+     "p": 0.0016
+    },
+    {
+     "main": "Top-down design",
+     "p": 0.0014
+    },
+    {
+     "main": "Stepwise refinement",
+     "p": 0.0012
+    },
+    {
+     "main": "UML activity diagram",
+     "p": 0.0011
+    },
+    {
+     "main": "Nassi-Shneiderman diagram",
+     "p": 0.00092
+    },
+    {
+     "main": "Trace tables",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Compiles directly",
+    "Only in Java",
+    "Requires semicolons"
    ]
   }
  ],
