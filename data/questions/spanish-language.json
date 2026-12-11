@@ -3641,7 +3641,7 @@
   },
   {
    "id": "spanish-language:spanish-subject-pronoun",
-   "prompt": "Name a Spanish subject pronoun.",
+   "prompt": "Name a Spanish subject pronoun or a polite form of address.",
    "topic": "Grammar: Pronouns",
    "answers": [
     {
@@ -3703,6 +3703,46 @@
     {
      "main": "Vos",
      "p": 0.0016
+    },
+    {
+     "main": "Señor",
+     "p": 0.15
+    },
+    {
+     "main": "Señora",
+     "p": 0.15
+    },
+    {
+     "main": "Señorita",
+     "p": 0.15
+    },
+    {
+     "main": "Don",
+     "p": 0.04
+    },
+    {
+     "main": "Doña",
+     "p": 0.04
+    },
+    {
+     "main": "Caballero",
+     "p": 0.04
+    },
+    {
+     "main": "Su majestad",
+     "p": 0.008
+    },
+    {
+     "main": "Joven",
+     "p": 0.008
+    },
+    {
+     "main": "Licenciado",
+     "p": 0.008
+    },
+    {
+     "main": "Profesor",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -7971,6 +8011,11146 @@
     "Toujours",
     "Jamais",
     "Beaucoup"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-fruit",
+   "prompt": "Name a Spanish word for a fruit.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Manzana",
+     "p": 0.16
+    },
+    {
+     "main": "Plátano",
+     "p": 0.13
+    },
+    {
+     "main": "Naranja",
+     "p": 0.12
+    },
+    {
+     "main": "Fresa",
+     "p": 0.1
+    },
+    {
+     "main": "Uva",
+     "p": 0.086
+    },
+    {
+     "main": "Piña",
+     "p": 0.074
+    },
+    {
+     "main": "Sandía",
+     "p": 0.038
+    },
+    {
+     "main": "Limón",
+     "p": 0.033
+    },
+    {
+     "main": "Pera",
+     "p": 0.03
+    },
+    {
+     "main": "Mango",
+     "p": 0.026
+    },
+    {
+     "main": "Cereza",
+     "p": 0.024
+    },
+    {
+     "main": "Melocotón",
+     "p": 0.021
+    },
+    {
+     "main": "Durazno",
+     "p": 0.0019
+    },
+    {
+     "main": "Banana",
+     "p": 0.0016
+    },
+    {
+     "main": "Guayaba",
+     "p": 0.0014
+    },
+    {
+     "main": "Papaya",
+     "p": 0.0012
+    },
+    {
+     "main": "Frambuesa",
+     "p": 0.0011
+    },
+    {
+     "main": "Ciruela",
+     "p": 0.00094
+    },
+    {
+     "main": "Toronja",
+     "p": 0.00081
+    },
+    {
+     "main": "Pomelo",
+     "p": 0.00071
+    },
+    {
+     "main": "Kiwi",
+     "p": 0.00062
+    },
+    {
+     "main": "Coco",
+     "p": 0.00054
+    },
+    {
+     "main": "Higo",
+     "p": 0.00047
+    },
+    {
+     "main": "Mandarina",
+     "p": 0.00041
+    },
+    {
+     "main": "Arándano",
+     "p": 0.00035
+    },
+    {
+     "main": "Granada",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Pomme",
+    "Apfel",
+    "Mela"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-vegetable",
+   "prompt": "Name a Spanish word for a vegetable.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Zanahoria",
+     "p": 0.16
+    },
+    {
+     "main": "Lechuga",
+     "p": 0.13
+    },
+    {
+     "main": "Tomate",
+     "p": 0.12
+    },
+    {
+     "main": "Papa",
+     "p": 0.1
+    },
+    {
+     "main": "Cebolla",
+     "p": 0.086
+    },
+    {
+     "main": "Maíz",
+     "p": 0.074
+    },
+    {
+     "main": "Patata",
+     "p": 0.038
+    },
+    {
+     "main": "Brócoli",
+     "p": 0.033
+    },
+    {
+     "main": "Pepino",
+     "p": 0.03
+    },
+    {
+     "main": "Espinacas",
+     "p": 0.026
+    },
+    {
+     "main": "Ajo",
+     "p": 0.024
+    },
+    {
+     "main": "Frijoles",
+     "p": 0.021
+    },
+    {
+     "main": "Calabaza",
+     "p": 0.0019
+    },
+    {
+     "main": "Pimiento",
+     "p": 0.0016
+    },
+    {
+     "main": "Apio",
+     "p": 0.0014
+    },
+    {
+     "main": "Coliflor",
+     "p": 0.0012
+    },
+    {
+     "main": "Berenjena",
+     "p": 0.0011
+    },
+    {
+     "main": "Chícharos",
+     "p": 0.00094
+    },
+    {
+     "main": "Guisantes",
+     "p": 0.00081
+    },
+    {
+     "main": "Ejotes",
+     "p": 0.00071
+    },
+    {
+     "main": "Rábano",
+     "p": 0.00062
+    },
+    {
+     "main": "Repollo",
+     "p": 0.00054
+    },
+    {
+     "main": "Alcachofa",
+     "p": 0.00047
+    },
+    {
+     "main": "Champiñones",
+     "p": 0.00041
+    },
+    {
+     "main": "Elote",
+     "p": 0.00035
+    },
+    {
+     "main": "Habichuelas",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Carotte",
+    "Kartoffel",
+    "Zucchina"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-drink",
+   "prompt": "Name a Spanish word for a drink.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Agua",
+     "p": 0.16
+    },
+    {
+     "main": "Leche",
+     "p": 0.13
+    },
+    {
+     "main": "Jugo",
+     "p": 0.12
+    },
+    {
+     "main": "Café",
+     "p": 0.1
+    },
+    {
+     "main": "Té",
+     "p": 0.086
+    },
+    {
+     "main": "Refresco",
+     "p": 0.074
+    },
+    {
+     "main": "Zumo",
+     "p": 0.038
+    },
+    {
+     "main": "Chocolate caliente",
+     "p": 0.033
+    },
+    {
+     "main": "Limonada",
+     "p": 0.03
+    },
+    {
+     "main": "Batido",
+     "p": 0.026
+    },
+    {
+     "main": "Horchata",
+     "p": 0.024
+    },
+    {
+     "main": "Agua fresca",
+     "p": 0.021
+    },
+    {
+     "main": "Licuado",
+     "p": 0.0019
+    },
+    {
+     "main": "Sidra",
+     "p": 0.0016
+    },
+    {
+     "main": "Gaseosa",
+     "p": 0.0014
+    },
+    {
+     "main": "Atole",
+     "p": 0.0012
+    },
+    {
+     "main": "Champurrado",
+     "p": 0.0011
+    },
+    {
+     "main": "Tereré",
+     "p": 0.00094
+    },
+    {
+     "main": "Mate",
+     "p": 0.00081
+    },
+    {
+     "main": "Café con leche",
+     "p": 0.00071
+    },
+    {
+     "main": "Cortado",
+     "p": 0.00062
+    },
+    {
+     "main": "Tinto",
+     "p": 0.00054
+    },
+    {
+     "main": "Malteada",
+     "p": 0.00047
+    },
+    {
+     "main": "Agua de jamaica",
+     "p": 0.00041
+    },
+    {
+     "main": "Tejate",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Lait",
+    "Wasser",
+    "Acqua"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-something-in-the-kitchen",
+   "prompt": "Name a Spanish word for something in the kitchen.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cuchara",
+     "p": 0.16
+    },
+    {
+     "main": "Tenedor",
+     "p": 0.13
+    },
+    {
+     "main": "Cuchillo",
+     "p": 0.12
+    },
+    {
+     "main": "Plato",
+     "p": 0.1
+    },
+    {
+     "main": "Vaso",
+     "p": 0.086
+    },
+    {
+     "main": "Estufa",
+     "p": 0.074
+    },
+    {
+     "main": "Refrigerador",
+     "p": 0.038
+    },
+    {
+     "main": "Nevera",
+     "p": 0.033
+    },
+    {
+     "main": "Horno",
+     "p": 0.03
+    },
+    {
+     "main": "Microondas",
+     "p": 0.026
+    },
+    {
+     "main": "Sartén",
+     "p": 0.024
+    },
+    {
+     "main": "Olla",
+     "p": 0.021
+    },
+    {
+     "main": "Taza",
+     "p": 0.0019
+    },
+    {
+     "main": "Servilleta",
+     "p": 0.0016
+    },
+    {
+     "main": "Licuadora",
+     "p": 0.0014
+    },
+    {
+     "main": "Fregadero",
+     "p": 0.0012
+    },
+    {
+     "main": "Lavaplatos",
+     "p": 0.0011
+    },
+    {
+     "main": "Tostadora",
+     "p": 0.00094
+    },
+    {
+     "main": "Cazuela",
+     "p": 0.00081
+    },
+    {
+     "main": "Cucharón",
+     "p": 0.00071
+    },
+    {
+     "main": "Batidora",
+     "p": 0.00062
+    },
+    {
+     "main": "Congelador",
+     "p": 0.00054
+    },
+    {
+     "main": "Mantel",
+     "p": 0.00047
+    },
+    {
+     "main": "Tabla de cortar",
+     "p": 0.00041
+    },
+    {
+     "main": "Abrelatas",
+     "p": 0.00035
+    },
+    {
+     "main": "Colador",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Fourchette",
+    "Gabel",
+    "Forchetta"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-dessert-or-sweet",
+   "prompt": "Name a Spanish word for a dessert or sweet.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Flan",
+     "p": 0.16
+    },
+    {
+     "main": "Churros",
+     "p": 0.13
+    },
+    {
+     "main": "Helado",
+     "p": 0.12
+    },
+    {
+     "main": "Pastel",
+     "p": 0.1
+    },
+    {
+     "main": "Galleta",
+     "p": 0.086
+    },
+    {
+     "main": "Dulce",
+     "p": 0.074
+    },
+    {
+     "main": "Tres leches",
+     "p": 0.038
+    },
+    {
+     "main": "Arroz con leche",
+     "p": 0.033
+    },
+    {
+     "main": "Paleta",
+     "p": 0.03
+    },
+    {
+     "main": "Tarta",
+     "p": 0.026
+    },
+    {
+     "main": "Pan dulce",
+     "p": 0.024
+    },
+    {
+     "main": "Alfajor",
+     "p": 0.021
+    },
+    {
+     "main": "Dulce de leche",
+     "p": 0.0019
+    },
+    {
+     "main": "Turrón",
+     "p": 0.0016
+    },
+    {
+     "main": "Polvorón",
+     "p": 0.0014
+    },
+    {
+     "main": "Buñuelos",
+     "p": 0.0012
+    },
+    {
+     "main": "Concha",
+     "p": 0.0011
+    },
+    {
+     "main": "Brigadeiro",
+     "p": 0.00094
+    },
+    {
+     "main": "Crema catalana",
+     "p": 0.00081
+    },
+    {
+     "main": "Natillas",
+     "p": 0.00071
+    },
+    {
+     "main": "Sopapilla",
+     "p": 0.00062
+    },
+    {
+     "main": "Tembleque",
+     "p": 0.00054
+    },
+    {
+     "main": "Mazapán",
+     "p": 0.00047
+    },
+    {
+     "main": "Cajeta",
+     "p": 0.00041
+    },
+    {
+     "main": "Torta",
+     "p": 0.00035
+    },
+    {
+     "main": "Bizcocho",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Gâteau",
+    "Kuchen",
+    "Gelato"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-cooking-verb",
+   "prompt": "Name a Spanish word for a cooking verb.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Cocinar",
+     "p": 0.16
+    },
+    {
+     "main": "Freír",
+     "p": 0.13
+    },
+    {
+     "main": "Hervir",
+     "p": 0.12
+    },
+    {
+     "main": "Cortar",
+     "p": 0.1
+    },
+    {
+     "main": "Mezclar",
+     "p": 0.086
+    },
+    {
+     "main": "Hornear",
+     "p": 0.074
+    },
+    {
+     "main": "Asar",
+     "p": 0.038
+    },
+    {
+     "main": "Batir",
+     "p": 0.033
+    },
+    {
+     "main": "Picar",
+     "p": 0.03
+    },
+    {
+     "main": "Pelar",
+     "p": 0.026
+    },
+    {
+     "main": "Calentar",
+     "p": 0.024
+    },
+    {
+     "main": "Añadir",
+     "p": 0.021
+    },
+    {
+     "main": "Agregar",
+     "p": 0.0019
+    },
+    {
+     "main": "Revolver",
+     "p": 0.0016
+    },
+    {
+     "main": "Sazonar",
+     "p": 0.0014
+    },
+    {
+     "main": "Rallar",
+     "p": 0.0012
+    },
+    {
+     "main": "Cocer",
+     "p": 0.0011
+    },
+    {
+     "main": "Derretir",
+     "p": 0.00094
+    },
+    {
+     "main": "Tostar",
+     "p": 0.00081
+    },
+    {
+     "main": "Servir",
+     "p": 0.00071
+    },
+    {
+     "main": "Probar",
+     "p": 0.00062
+    },
+    {
+     "main": "A la plancha",
+     "p": 0.00054
+    },
+    {
+     "main": "Escurrir",
+     "p": 0.00047
+    },
+    {
+     "main": "Licuar",
+     "p": 0.00041
+    },
+    {
+     "main": "Saltear",
+     "p": 0.00035
+    },
+    {
+     "main": "Untar",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Cuisiner",
+    "Kochen",
+    "Cucinare"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-phrase-used-in-a-restaurant",
+   "prompt": "Name a Spanish phrase used in a restaurant.",
+   "topic": "Vocabulary: Food",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "La cuenta, por favor",
+     "p": 0.16
+    },
+    {
+     "main": "El menú",
+     "p": 0.13
+    },
+    {
+     "main": "Mesero",
+     "p": 0.12
+    },
+    {
+     "main": "Camarero",
+     "p": 0.1
+    },
+    {
+     "main": "¿Qué desea?",
+     "p": 0.086
+    },
+    {
+     "main": "Buen provecho",
+     "p": 0.074
+    },
+    {
+     "main": "La propina",
+     "p": 0.038
+    },
+    {
+     "main": "Para llevar",
+     "p": 0.033
+    },
+    {
+     "main": "Para comer aquí",
+     "p": 0.03
+    },
+    {
+     "main": "Quisiera",
+     "p": 0.027
+    },
+    {
+     "main": "¿Me trae...?",
+     "p": 0.024
+    },
+    {
+     "main": "Mesa para dos",
+     "p": 0.021
+    },
+    {
+     "main": "El plato del día",
+     "p": 0.0019
+    },
+    {
+     "main": "Plato principal",
+     "p": 0.0016
+    },
+    {
+     "main": "Entrada",
+     "p": 0.0014
+    },
+    {
+     "main": "Postre",
+     "p": 0.0012
+    },
+    {
+     "main": "Sin hielo",
+     "p": 0.0011
+    },
+    {
+     "main": "Reservación",
+     "p": 0.00094
+    },
+    {
+     "main": "Bien cocido",
+     "p": 0.00082
+    },
+    {
+     "main": "Término medio",
+     "p": 0.00071
+    },
+    {
+     "main": "Poco hecho",
+     "p": 0.00062
+    },
+    {
+     "main": "¿Está incluido el servicio?",
+     "p": 0.00054
+    },
+    {
+     "main": "¡Salud!",
+     "p": 0.00047
+    },
+    {
+     "main": "La carta",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "L'addition",
+    "Die Rechnung",
+    "Il conto"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-an-insect-or-small",
+   "prompt": "Name a Spanish word for an insect or small creature.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mariposa",
+     "p": 0.16
+    },
+    {
+     "main": "Abeja",
+     "p": 0.13
+    },
+    {
+     "main": "Hormiga",
+     "p": 0.12
+    },
+    {
+     "main": "Araña",
+     "p": 0.1
+    },
+    {
+     "main": "Mosca",
+     "p": 0.086
+    },
+    {
+     "main": "Mosquito",
+     "p": 0.074
+    },
+    {
+     "main": "Cucaracha",
+     "p": 0.038
+    },
+    {
+     "main": "Grillo",
+     "p": 0.033
+    },
+    {
+     "main": "Escarabajo",
+     "p": 0.03
+    },
+    {
+     "main": "Mariquita",
+     "p": 0.026
+    },
+    {
+     "main": "Gusano",
+     "p": 0.024
+    },
+    {
+     "main": "Caracol",
+     "p": 0.021
+    },
+    {
+     "main": "Libélula",
+     "p": 0.0019
+    },
+    {
+     "main": "Saltamontes",
+     "p": 0.0016
+    },
+    {
+     "main": "Luciérnaga",
+     "p": 0.0014
+    },
+    {
+     "main": "Avispa",
+     "p": 0.0012
+    },
+    {
+     "main": "Pulga",
+     "p": 0.0011
+    },
+    {
+     "main": "Polilla",
+     "p": 0.00094
+    },
+    {
+     "main": "Oruga",
+     "p": 0.00081
+    },
+    {
+     "main": "Cigarra",
+     "p": 0.00071
+    },
+    {
+     "main": "Garrapata",
+     "p": 0.00062
+    },
+    {
+     "main": "Ciempiés",
+     "p": 0.00054
+    },
+    {
+     "main": "Alacrán",
+     "p": 0.00047
+    },
+    {
+     "main": "Escorpión",
+     "p": 0.00041
+    },
+    {
+     "main": "Chinche",
+     "p": 0.00035
+    },
+    {
+     "main": "Lombriz",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Papillon",
+    "Schmetterling",
+    "Farfalla"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-sea-animal-or",
+   "prompt": "Name a Spanish word for a sea animal or something at the beach.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pez",
+     "p": 0.16
+    },
+    {
+     "main": "Ballena",
+     "p": 0.13
+    },
+    {
+     "main": "Tiburón",
+     "p": 0.12
+    },
+    {
+     "main": "Delfín",
+     "p": 0.1
+    },
+    {
+     "main": "Playa",
+     "p": 0.086
+    },
+    {
+     "main": "Arena",
+     "p": 0.074
+    },
+    {
+     "main": "Pulpo",
+     "p": 0.038
+    },
+    {
+     "main": "Cangrejo",
+     "p": 0.033
+    },
+    {
+     "main": "Tortuga",
+     "p": 0.03
+    },
+    {
+     "main": "Concha",
+     "p": 0.026
+    },
+    {
+     "main": "Ola",
+     "p": 0.024
+    },
+    {
+     "main": "Estrella de mar",
+     "p": 0.021
+    },
+    {
+     "main": "Medusa",
+     "p": 0.0019
+    },
+    {
+     "main": "Langosta",
+     "p": 0.0016
+    },
+    {
+     "main": "Foca",
+     "p": 0.0014
+    },
+    {
+     "main": "Caballito de mar",
+     "p": 0.0012
+    },
+    {
+     "main": "Mar",
+     "p": 0.0011
+    },
+    {
+     "main": "Toalla",
+     "p": 0.00094
+    },
+    {
+     "main": "Sombrilla",
+     "p": 0.00081
+    },
+    {
+     "main": "Bloqueador solar",
+     "p": 0.00071
+    },
+    {
+     "main": "Traje de baño",
+     "p": 0.00062
+    },
+    {
+     "main": "Gaviota",
+     "p": 0.00054
+    },
+    {
+     "main": "Coral",
+     "p": 0.00047
+    },
+    {
+     "main": "Calamar",
+     "p": 0.00041
+    },
+    {
+     "main": "Camarón",
+     "p": 0.00035
+    },
+    {
+     "main": "Orca",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Poisson",
+    "Fisch",
+    "Pesce"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-season-or-time",
+   "prompt": "Name a Spanish word for a season or time of year.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Primavera",
+     "p": 0.18
+    },
+    {
+     "main": "Verano",
+     "p": 0.15
+    },
+    {
+     "main": "Otoño",
+     "p": 0.13
+    },
+    {
+     "main": "Invierno",
+     "p": 0.11
+    },
+    {
+     "main": "Estación",
+     "p": 0.096
+    },
+    {
+     "main": "Temporada",
+     "p": 0.042
+    },
+    {
+     "main": "Vacaciones",
+     "p": 0.038
+    },
+    {
+     "main": "Navidad",
+     "p": 0.034
+    },
+    {
+     "main": "Año Nuevo",
+     "p": 0.03
+    },
+    {
+     "main": "Semana Santa",
+     "p": 0.027
+    },
+    {
+     "main": "Época de lluvias",
+     "p": 0.0021
+    },
+    {
+     "main": "Temporada seca",
+     "p": 0.0018
+    },
+    {
+     "main": "Solsticio",
+     "p": 0.0016
+    },
+    {
+     "main": "Equinoccio",
+     "p": 0.0014
+    },
+    {
+     "main": "Canícula",
+     "p": 0.0012
+    },
+    {
+     "main": "Cuaresma",
+     "p": 0.0011
+    },
+    {
+     "main": "Fin de año",
+     "p": 0.00092
+    },
+    {
+     "main": "Época navideña",
+     "p": 0.0008
+    },
+    {
+     "main": "Mes",
+     "p": 0.00069
+    },
+    {
+     "main": "Trimestre",
+     "p": 0.0006
+    },
+    {
+     "main": "Semestre",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Printemps",
+    "Frühling",
+    "Estate"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-geographic-feature",
+   "prompt": "Name a Spanish word for a geographic feature.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Montaña",
+     "p": 0.16
+    },
+    {
+     "main": "Río",
+     "p": 0.13
+    },
+    {
+     "main": "Lago",
+     "p": 0.12
+    },
+    {
+     "main": "Océano",
+     "p": 0.1
+    },
+    {
+     "main": "Playa",
+     "p": 0.086
+    },
+    {
+     "main": "Isla",
+     "p": 0.074
+    },
+    {
+     "main": "Desierto",
+     "p": 0.038
+    },
+    {
+     "main": "Volcán",
+     "p": 0.033
+    },
+    {
+     "main": "Bosque",
+     "p": 0.03
+    },
+    {
+     "main": "Selva",
+     "p": 0.026
+    },
+    {
+     "main": "Valle",
+     "p": 0.024
+    },
+    {
+     "main": "Mar",
+     "p": 0.021
+    },
+    {
+     "main": "Cordillera",
+     "p": 0.0019
+    },
+    {
+     "main": "Llanura",
+     "p": 0.0016
+    },
+    {
+     "main": "Colina",
+     "p": 0.0014
+    },
+    {
+     "main": "Cerro",
+     "p": 0.0012
+    },
+    {
+     "main": "Península",
+     "p": 0.0011
+    },
+    {
+     "main": "Golfo",
+     "p": 0.00094
+    },
+    {
+     "main": "Bahía",
+     "p": 0.00081
+    },
+    {
+     "main": "Cascada",
+     "p": 0.00071
+    },
+    {
+     "main": "Catarata",
+     "p": 0.00062
+    },
+    {
+     "main": "Meseta",
+     "p": 0.00054
+    },
+    {
+     "main": "Cañón",
+     "p": 0.00047
+    },
+    {
+     "main": "Costa",
+     "p": 0.00041
+    },
+    {
+     "main": "Pampa",
+     "p": 0.00035
+    },
+    {
+     "main": "Altiplano",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Montagne",
+    "Berg",
+    "Fiume"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-piece-of-furniture",
+   "prompt": "Name a Spanish word for a piece of furniture.",
+   "topic": "Vocabulary: Home",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Silla",
+     "p": 0.16
+    },
+    {
+     "main": "Mesa",
+     "p": 0.13
+    },
+    {
+     "main": "Cama",
+     "p": 0.12
+    },
+    {
+     "main": "Sofá",
+     "p": 0.1
+    },
+    {
+     "main": "Escritorio",
+     "p": 0.086
+    },
+    {
+     "main": "Lámpara",
+     "p": 0.074
+    },
+    {
+     "main": "Armario",
+     "p": 0.038
+    },
+    {
+     "main": "Estante",
+     "p": 0.033
+    },
+    {
+     "main": "Sillón",
+     "p": 0.03
+    },
+    {
+     "main": "Mesita de noche",
+     "p": 0.026
+    },
+    {
+     "main": "Cómoda",
+     "p": 0.024
+    },
+    {
+     "main": "Librero",
+     "p": 0.021
+    },
+    {
+     "main": "Ropero",
+     "p": 0.0019
+    },
+    {
+     "main": "Clóset",
+     "p": 0.0016
+    },
+    {
+     "main": "Tocador",
+     "p": 0.0014
+    },
+    {
+     "main": "Sofá cama",
+     "p": 0.0012
+    },
+    {
+     "main": "Taburete",
+     "p": 0.0011
+    },
+    {
+     "main": "Banco",
+     "p": 0.00094
+    },
+    {
+     "main": "Estantería",
+     "p": 0.00081
+    },
+    {
+     "main": "Litera",
+     "p": 0.00071
+    },
+    {
+     "main": "Cuna",
+     "p": 0.00062
+    },
+    {
+     "main": "Mecedora",
+     "p": 0.00054
+    },
+    {
+     "main": "Aparador",
+     "p": 0.00047
+    },
+    {
+     "main": "Vitrina",
+     "p": 0.00041
+    },
+    {
+     "main": "Perchero",
+     "p": 0.00035
+    },
+    {
+     "main": "Hamaca",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Chaise",
+    "Stuhl",
+    "Sedia"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-household-chore",
+   "prompt": "Name a Spanish word for a household chore.",
+   "topic": "Vocabulary: Home",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Lavar los platos",
+     "p": 0.16
+    },
+    {
+     "main": "Barrer",
+     "p": 0.13
+    },
+    {
+     "main": "Limpiar",
+     "p": 0.12
+    },
+    {
+     "main": "Cocinar",
+     "p": 0.1
+    },
+    {
+     "main": "Sacar la basura",
+     "p": 0.086
+    },
+    {
+     "main": "Hacer la cama",
+     "p": 0.074
+    },
+    {
+     "main": "Pasar la aspiradora",
+     "p": 0.038
+    },
+    {
+     "main": "Planchar",
+     "p": 0.033
+    },
+    {
+     "main": "Lavar la ropa",
+     "p": 0.03
+    },
+    {
+     "main": "Poner la mesa",
+     "p": 0.027
+    },
+    {
+     "main": "Quitar la mesa",
+     "p": 0.024
+    },
+    {
+     "main": "Cortar el césped",
+     "p": 0.021
+    },
+    {
+     "main": "Trapear",
+     "p": 0.0019
+    },
+    {
+     "main": "Fregar",
+     "p": 0.0016
+    },
+    {
+     "main": "Sacudir los muebles",
+     "p": 0.0014
+    },
+    {
+     "main": "Doblar la ropa",
+     "p": 0.0012
+    },
+    {
+     "main": "Regar las plantas",
+     "p": 0.0011
+    },
+    {
+     "main": "Pasear al perro",
+     "p": 0.00094
+    },
+    {
+     "main": "Ordenar el cuarto",
+     "p": 0.00082
+    },
+    {
+     "main": "Limpiar el baño",
+     "p": 0.00071
+    },
+    {
+     "main": "Tender la cama",
+     "p": 0.00062
+    },
+    {
+     "main": "Cuidar a los hermanos",
+     "p": 0.00054
+    },
+    {
+     "main": "Darle de comer al gato",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Faire la vaisselle",
+    "Abwaschen",
+    "Lavare i piatti"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-toiletry-or-bathroom",
+   "prompt": "Name a Spanish word for a toiletry or bathroom item.",
+   "topic": "Vocabulary: Home",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Jabón",
+     "p": 0.16
+    },
+    {
+     "main": "Champú",
+     "p": 0.13
+    },
+    {
+     "main": "Cepillo de dientes",
+     "p": 0.12
+    },
+    {
+     "main": "Pasta de dientes",
+     "p": 0.1
+    },
+    {
+     "main": "Toalla",
+     "p": 0.086
+    },
+    {
+     "main": "Peine",
+     "p": 0.074
+    },
+    {
+     "main": "Espejo",
+     "p": 0.038
+    },
+    {
+     "main": "Ducha",
+     "p": 0.033
+    },
+    {
+     "main": "Inodoro",
+     "p": 0.03
+    },
+    {
+     "main": "Lavabo",
+     "p": 0.026
+    },
+    {
+     "main": "Desodorante",
+     "p": 0.024
+    },
+    {
+     "main": "Papel higiénico",
+     "p": 0.021
+    },
+    {
+     "main": "Acondicionador",
+     "p": 0.0019
+    },
+    {
+     "main": "Secador de pelo",
+     "p": 0.0016
+    },
+    {
+     "main": "Maquillaje",
+     "p": 0.0014
+    },
+    {
+     "main": "Navaja",
+     "p": 0.0012
+    },
+    {
+     "main": "Rastrillo",
+     "p": 0.0011
+    },
+    {
+     "main": "Crema",
+     "p": 0.00094
+    },
+    {
+     "main": "Hilo dental",
+     "p": 0.00081
+    },
+    {
+     "main": "Bañera",
+     "p": 0.00071
+    },
+    {
+     "main": "Tina",
+     "p": 0.00062
+    },
+    {
+     "main": "Esponja",
+     "p": 0.00054
+    },
+    {
+     "main": "Cepillo",
+     "p": 0.00047
+    },
+    {
+     "main": "Perfume",
+     "p": 0.00041
+    },
+    {
+     "main": "Champú anticaspa",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Savon",
+    "Seife",
+    "Sapone"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-personality-trait-that",
+   "prompt": "Name a Spanish word for a personality trait that is negative.",
+   "topic": "Vocabulary: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Perezoso",
+     "p": 0.16
+    },
+    {
+     "main": "Antipático",
+     "p": 0.13
+    },
+    {
+     "main": "Egoísta",
+     "p": 0.12
+    },
+    {
+     "main": "Tonto",
+     "p": 0.1
+    },
+    {
+     "main": "Malo",
+     "p": 0.086
+    },
+    {
+     "main": "Aburrido",
+     "p": 0.074
+    },
+    {
+     "main": "Grosero",
+     "p": 0.038
+    },
+    {
+     "main": "Tacaño",
+     "p": 0.033
+    },
+    {
+     "main": "Celoso",
+     "p": 0.03
+    },
+    {
+     "main": "Terco",
+     "p": 0.026
+    },
+    {
+     "main": "Impaciente",
+     "p": 0.024
+    },
+    {
+     "main": "Mentiroso",
+     "p": 0.021
+    },
+    {
+     "main": "Orgulloso",
+     "p": 0.0019
+    },
+    {
+     "main": "Desordenado",
+     "p": 0.0016
+    },
+    {
+     "main": "Maleducado",
+     "p": 0.0014
+    },
+    {
+     "main": "Chismoso",
+     "p": 0.0012
+    },
+    {
+     "main": "Cobarde",
+     "p": 0.0011
+    },
+    {
+     "main": "Torpe",
+     "p": 0.00094
+    },
+    {
+     "main": "Presumido",
+     "p": 0.00081
+    },
+    {
+     "main": "Mandón",
+     "p": 0.00071
+    },
+    {
+     "main": "Flojo",
+     "p": 0.00062
+    },
+    {
+     "main": "Pesado",
+     "p": 0.00054
+    },
+    {
+     "main": "Vanidoso",
+     "p": 0.00047
+    },
+    {
+     "main": "Testarudo",
+     "p": 0.00041
+    },
+    {
+     "main": "Irresponsable",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Paresseux",
+    "Faul",
+    "Pigro"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-physical-description",
+   "prompt": "Name a Spanish word for a physical description.",
+   "topic": "Vocabulary: People",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Alto",
+     "p": 0.16
+    },
+    {
+     "main": "Bajo",
+     "p": 0.13
+    },
+    {
+     "main": "Rubio",
+     "p": 0.12
+    },
+    {
+     "main": "Moreno",
+     "p": 0.1
+    },
+    {
+     "main": "Delgado",
+     "p": 0.086
+    },
+    {
+     "main": "Guapo",
+     "p": 0.074
+    },
+    {
+     "main": "Pelirrojo",
+     "p": 0.038
+    },
+    {
+     "main": "Gordo",
+     "p": 0.033
+    },
+    {
+     "main": "Joven",
+     "p": 0.03
+    },
+    {
+     "main": "Viejo",
+     "p": 0.026
+    },
+    {
+     "main": "Bonito",
+     "p": 0.024
+    },
+    {
+     "main": "Fuerte",
+     "p": 0.021
+    },
+    {
+     "main": "Calvo",
+     "p": 0.0019
+    },
+    {
+     "main": "Flaco",
+     "p": 0.0016
+    },
+    {
+     "main": "Feo",
+     "p": 0.0014
+    },
+    {
+     "main": "Canoso",
+     "p": 0.0012
+    },
+    {
+     "main": "Pecoso",
+     "p": 0.0011
+    },
+    {
+     "main": "Lacio",
+     "p": 0.00094
+    },
+    {
+     "main": "Rizado",
+     "p": 0.00081
+    },
+    {
+     "main": "Ojos azules",
+     "p": 0.00071
+    },
+    {
+     "main": "Barba",
+     "p": 0.00062
+    },
+    {
+     "main": "Bigote",
+     "p": 0.00054
+    },
+    {
+     "main": "Mediano",
+     "p": 0.00047
+    },
+    {
+     "main": "Musculoso",
+     "p": 0.00041
+    },
+    {
+     "main": "Lindo",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Grand",
+    "Groß",
+    "Bello"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-type-of-friend",
+   "prompt": "Name a Spanish word for a type of friend or relationship.",
+   "topic": "Vocabulary: People",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Amigo",
+     "p": 0.16
+    },
+    {
+     "main": "Novio",
+     "p": 0.13
+    },
+    {
+     "main": "Novia",
+     "p": 0.12
+    },
+    {
+     "main": "Mejor amigo",
+     "p": 0.1
+    },
+    {
+     "main": "Compañero",
+     "p": 0.086
+    },
+    {
+     "main": "Esposo",
+     "p": 0.074
+    },
+    {
+     "main": "Vecino",
+     "p": 0.038
+    },
+    {
+     "main": "Compadre",
+     "p": 0.033
+    },
+    {
+     "main": "Comadre",
+     "p": 0.03
+    },
+    {
+     "main": "Pareja",
+     "p": 0.027
+    },
+    {
+     "main": "Conocido",
+     "p": 0.024
+    },
+    {
+     "main": "Colega",
+     "p": 0.021
+    },
+    {
+     "main": "Cuate",
+     "p": 0.0019
+    },
+    {
+     "main": "Pana",
+     "p": 0.0016
+    },
+    {
+     "main": "Parcero",
+     "p": 0.0014
+    },
+    {
+     "main": "Tío",
+     "p": 0.0012
+    },
+    {
+     "main": "Socio",
+     "p": 0.0011
+    },
+    {
+     "main": "Prometido",
+     "p": 0.00094
+    },
+    {
+     "main": "Amante",
+     "p": 0.00082
+    },
+    {
+     "main": "Enemigo",
+     "p": 0.00071
+    },
+    {
+     "main": "Rival",
+     "p": 0.00062
+    },
+    {
+     "main": "Padrino",
+     "p": 0.00054
+    },
+    {
+     "main": "Madrina",
+     "p": 0.00047
+    },
+    {
+     "main": "Huérfano",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ami",
+    "Freund",
+    "Amico"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-an-illness-or-symptom",
+   "prompt": "Name a Spanish word for an illness or symptom.",
+   "topic": "Vocabulary: Body",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Fiebre",
+     "p": 0.16
+    },
+    {
+     "main": "Tos",
+     "p": 0.13
+    },
+    {
+     "main": "Gripe",
+     "p": 0.12
+    },
+    {
+     "main": "Resfriado",
+     "p": 0.1
+    },
+    {
+     "main": "Dolor de cabeza",
+     "p": 0.086
+    },
+    {
+     "main": "Catarro",
+     "p": 0.074
+    },
+    {
+     "main": "Dolor de estómago",
+     "p": 0.038
+    },
+    {
+     "main": "Náusea",
+     "p": 0.033
+    },
+    {
+     "main": "Alergia",
+     "p": 0.03
+    },
+    {
+     "main": "Estornudo",
+     "p": 0.026
+    },
+    {
+     "main": "Mareo",
+     "p": 0.024
+    },
+    {
+     "main": "Infección",
+     "p": 0.021
+    },
+    {
+     "main": "Gripa",
+     "p": 0.0019
+    },
+    {
+     "main": "Varicela",
+     "p": 0.0016
+    },
+    {
+     "main": "Sarampión",
+     "p": 0.0014
+    },
+    {
+     "main": "Diarrea",
+     "p": 0.0012
+    },
+    {
+     "main": "Vómito",
+     "p": 0.0011
+    },
+    {
+     "main": "Escalofríos",
+     "p": 0.00094
+    },
+    {
+     "main": "Insolación",
+     "p": 0.00081
+    },
+    {
+     "main": "Picazón",
+     "p": 0.00071
+    },
+    {
+     "main": "Congestión nasal",
+     "p": 0.00062
+    },
+    {
+     "main": "Dolor de garganta",
+     "p": 0.00054
+    },
+    {
+     "main": "Asma",
+     "p": 0.00047
+    },
+    {
+     "main": "Cansancio",
+     "p": 0.00041
+    },
+    {
+     "main": "Fractura",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Fièvre",
+    "Fieber",
+    "Febbre"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-expression-with-doler-or-dolor",
+   "prompt": "Name a Spanish expression with \"doler\" or \"dolor.\"",
+   "topic": "Vocabulary: Body",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Me duele la cabeza",
+     "p": 0.18
+    },
+    {
+     "main": "Dolor de estómago",
+     "p": 0.15
+    },
+    {
+     "main": "Me duele el brazo",
+     "p": 0.13
+    },
+    {
+     "main": "Dolor de muelas",
+     "p": 0.11
+    },
+    {
+     "main": "Me duelen los pies",
+     "p": 0.097
+    },
+    {
+     "main": "Dolor de garganta",
+     "p": 0.042
+    },
+    {
+     "main": "Dolor de espalda",
+     "p": 0.038
+    },
+    {
+     "main": "¿Te duele?",
+     "p": 0.034
+    },
+    {
+     "main": "Dolor de oído",
+     "p": 0.03
+    },
+    {
+     "main": "Me duele todo",
+     "p": 0.027
+    },
+    {
+     "main": "Dolor de cabeza fuerte",
+     "p": 0.0021
+    },
+    {
+     "main": "¿Dónde le duele?",
+     "p": 0.0018
+    },
+    {
+     "main": "Me duele el corazón",
+     "p": 0.0016
+    },
+    {
+     "main": "Ay, qué dolor",
+     "p": 0.0014
+    },
+    {
+     "main": "Dolor muscular",
+     "p": 0.0012
+    },
+    {
+     "main": "Calmante para el dolor",
+     "p": 0.0011
+    },
+    {
+     "main": "Dolor crónico",
+     "p": 0.00092
+    },
+    {
+     "main": "Duele mucho",
+     "p": 0.0008
+    },
+    {
+     "main": "Sin dolor",
+     "p": 0.0007
+    },
+    {
+     "main": "Me duele la muela",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "J'ai mal",
+    "Es tut weh",
+    "Mi fa male"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-reflexive-verb-that-is-not-part",
+   "prompt": "Name a Spanish reflexive verb that is not part of a daily routine.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Enojarse",
+     "p": 0.16
+    },
+    {
+     "main": "Preocuparse",
+     "p": 0.13
+    },
+    {
+     "main": "Casarse",
+     "p": 0.12
+    },
+    {
+     "main": "Divertirse",
+     "p": 0.1
+    },
+    {
+     "main": "Quejarse",
+     "p": 0.086
+    },
+    {
+     "main": "Llamarse",
+     "p": 0.074
+    },
+    {
+     "main": "Irse",
+     "p": 0.038
+    },
+    {
+     "main": "Quedarse",
+     "p": 0.033
+    },
+    {
+     "main": "Sentirse",
+     "p": 0.03
+    },
+    {
+     "main": "Darse cuenta",
+     "p": 0.026
+    },
+    {
+     "main": "Acordarse",
+     "p": 0.024
+    },
+    {
+     "main": "Olvidarse",
+     "p": 0.021
+    },
+    {
+     "main": "Arrepentirse",
+     "p": 0.0019
+    },
+    {
+     "main": "Equivocarse",
+     "p": 0.0016
+    },
+    {
+     "main": "Enamorarse",
+     "p": 0.0014
+    },
+    {
+     "main": "Burlarse",
+     "p": 0.0012
+    },
+    {
+     "main": "Atreverse",
+     "p": 0.0011
+    },
+    {
+     "main": "Reírse",
+     "p": 0.00094
+    },
+    {
+     "main": "Mudarse",
+     "p": 0.00081
+    },
+    {
+     "main": "Graduarse",
+     "p": 0.00071
+    },
+    {
+     "main": "Portarse",
+     "p": 0.00062
+    },
+    {
+     "main": "Parecerse",
+     "p": 0.00054
+    },
+    {
+     "main": "Negarse",
+     "p": 0.00047
+    },
+    {
+     "main": "Caerse",
+     "p": 0.00041
+    },
+    {
+     "main": "Romperse un hueso",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Se lever",
+    "Sich waschen",
+    "Alzarsi"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-verb-like-gustar",
+   "prompt": "Name a Spanish verb like \"gustar.\"",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Gustar",
+     "p": 0.16
+    },
+    {
+     "main": "Encantar",
+     "p": 0.13
+    },
+    {
+     "main": "Interesar",
+     "p": 0.12
+    },
+    {
+     "main": "Molestar",
+     "p": 0.1
+    },
+    {
+     "main": "Importar",
+     "p": 0.086
+    },
+    {
+     "main": "Doler",
+     "p": 0.074
+    },
+    {
+     "main": "Fascinar",
+     "p": 0.038
+    },
+    {
+     "main": "Faltar",
+     "p": 0.033
+    },
+    {
+     "main": "Quedar",
+     "p": 0.03
+    },
+    {
+     "main": "Parecer",
+     "p": 0.026
+    },
+    {
+     "main": "Aburrir",
+     "p": 0.024
+    },
+    {
+     "main": "Preocupar",
+     "p": 0.021
+    },
+    {
+     "main": "Disgustar",
+     "p": 0.0019
+    },
+    {
+     "main": "Fastidiar",
+     "p": 0.0016
+    },
+    {
+     "main": "Apetecer",
+     "p": 0.0014
+    },
+    {
+     "main": "Caer bien",
+     "p": 0.0012
+    },
+    {
+     "main": "Caer mal",
+     "p": 0.0011
+    },
+    {
+     "main": "Sobrar",
+     "p": 0.00094
+    },
+    {
+     "main": "Tocar",
+     "p": 0.00081
+    },
+    {
+     "main": "Hacer falta",
+     "p": 0.00071
+    },
+    {
+     "main": "Convenir",
+     "p": 0.00062
+    },
+    {
+     "main": "Bastar",
+     "p": 0.00054
+    },
+    {
+     "main": "Asustar",
+     "p": 0.00047
+    },
+    {
+     "main": "Enfadar",
+     "p": 0.00041
+    },
+    {
+     "main": "Emocionar",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Aimer",
+    "Mögen",
+    "Piacere"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-yo-go-verb-irregular-yo-form",
+   "prompt": "Name a Spanish \"yo-go\" verb (irregular yo form ending in -go).",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Tener",
+     "p": 0.16
+    },
+    {
+     "main": "Hacer",
+     "p": 0.13
+    },
+    {
+     "main": "Poner",
+     "p": 0.12
+    },
+    {
+     "main": "Salir",
+     "p": 0.1
+    },
+    {
+     "main": "Decir",
+     "p": 0.086
+    },
+    {
+     "main": "Venir",
+     "p": 0.074
+    },
+    {
+     "main": "Traer",
+     "p": 0.038
+    },
+    {
+     "main": "Oír",
+     "p": 0.033
+    },
+    {
+     "main": "Caer",
+     "p": 0.03
+    },
+    {
+     "main": "Valer",
+     "p": 0.026
+    },
+    {
+     "main": "Suponer",
+     "p": 0.024
+    },
+    {
+     "main": "Obtener",
+     "p": 0.021
+    },
+    {
+     "main": "Contener",
+     "p": 0.0019
+    },
+    {
+     "main": "Mantener",
+     "p": 0.0016
+    },
+    {
+     "main": "Detener",
+     "p": 0.0014
+    },
+    {
+     "main": "Deshacer",
+     "p": 0.0012
+    },
+    {
+     "main": "Componer",
+     "p": 0.0011
+    },
+    {
+     "main": "Proponer",
+     "p": 0.00094
+    },
+    {
+     "main": "Atraer",
+     "p": 0.00081
+    },
+    {
+     "main": "Distraer",
+     "p": 0.00071
+    },
+    {
+     "main": "Prevenir",
+     "p": 0.00062
+    },
+    {
+     "main": "Convenir",
+     "p": 0.00054
+    },
+    {
+     "main": "Sobresalir",
+     "p": 0.00047
+    },
+    {
+     "main": "Rehacer",
+     "p": 0.00041
+    },
+    {
+     "main": "Bendecir",
+     "p": 0.00035
+    },
+    {
+     "main": "Maldecir",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Hablar",
+    "Comer",
+    "Vivir"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-verb-of-motion",
+   "prompt": "Name a Spanish verb of motion.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ir",
+     "p": 0.16
+    },
+    {
+     "main": "Venir",
+     "p": 0.13
+    },
+    {
+     "main": "Caminar",
+     "p": 0.12
+    },
+    {
+     "main": "Correr",
+     "p": 0.1
+    },
+    {
+     "main": "Llegar",
+     "p": 0.086
+    },
+    {
+     "main": "Salir",
+     "p": 0.074
+    },
+    {
+     "main": "Volver",
+     "p": 0.038
+    },
+    {
+     "main": "Regresar",
+     "p": 0.033
+    },
+    {
+     "main": "Entrar",
+     "p": 0.03
+    },
+    {
+     "main": "Subir",
+     "p": 0.026
+    },
+    {
+     "main": "Bajar",
+     "p": 0.024
+    },
+    {
+     "main": "Viajar",
+     "p": 0.021
+    },
+    {
+     "main": "Andar",
+     "p": 0.0019
+    },
+    {
+     "main": "Nadar",
+     "p": 0.0016
+    },
+    {
+     "main": "Volar",
+     "p": 0.0014
+    },
+    {
+     "main": "Saltar",
+     "p": 0.0012
+    },
+    {
+     "main": "Cruzar",
+     "p": 0.0011
+    },
+    {
+     "main": "Seguir",
+     "p": 0.00094
+    },
+    {
+     "main": "Pasear",
+     "p": 0.00081
+    },
+    {
+     "main": "Manejar",
+     "p": 0.00071
+    },
+    {
+     "main": "Conducir",
+     "p": 0.00062
+    },
+    {
+     "main": "Huir",
+     "p": 0.00054
+    },
+    {
+     "main": "Moverse",
+     "p": 0.00047
+    },
+    {
+     "main": "Acercarse",
+     "p": 0.00041
+    },
+    {
+     "main": "Alejarse",
+     "p": 0.00035
+    },
+    {
+     "main": "Arrastrarse",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Aller",
+    "Gehen",
+    "Andare"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-command-imperative-form",
+   "prompt": "Name a Spanish command (imperative) form.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Ven",
+     "p": 0.16
+    },
+    {
+     "main": "Ten",
+     "p": 0.13
+    },
+    {
+     "main": "Pon",
+     "p": 0.12
+    },
+    {
+     "main": "Haz",
+     "p": 0.1
+    },
+    {
+     "main": "Di",
+     "p": 0.086
+    },
+    {
+     "main": "Sal",
+     "p": 0.074
+    },
+    {
+     "main": "Ve",
+     "p": 0.038
+    },
+    {
+     "main": "Sé",
+     "p": 0.033
+    },
+    {
+     "main": "Mira",
+     "p": 0.03
+    },
+    {
+     "main": "Escucha",
+     "p": 0.026
+    },
+    {
+     "main": "Habla",
+     "p": 0.024
+    },
+    {
+     "main": "Come",
+     "p": 0.021
+    },
+    {
+     "main": "Siéntate",
+     "p": 0.0019
+    },
+    {
+     "main": "Cállate",
+     "p": 0.0016
+    },
+    {
+     "main": "Levántate",
+     "p": 0.0014
+    },
+    {
+     "main": "Dime",
+     "p": 0.0012
+    },
+    {
+     "main": "Dámelo",
+     "p": 0.0011
+    },
+    {
+     "main": "No hables",
+     "p": 0.00094
+    },
+    {
+     "main": "Vámonos",
+     "p": 0.00081
+    },
+    {
+     "main": "Oye",
+     "p": 0.00071
+    },
+    {
+     "main": "Espere",
+     "p": 0.00062
+    },
+    {
+     "main": "Pase",
+     "p": 0.00054
+    },
+    {
+     "main": "Vengan",
+     "p": 0.00047
+    },
+    {
+     "main": "Hagan",
+     "p": 0.00041
+    },
+    {
+     "main": "Ponte",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Viens",
+    "Komm",
+    "Vieni"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-irregular-preterite-form",
+   "prompt": "Name a Spanish irregular preterite form.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Fui",
+     "p": 0.16
+    },
+    {
+     "main": "Tuve",
+     "p": 0.13
+    },
+    {
+     "main": "Hice",
+     "p": 0.12
+    },
+    {
+     "main": "Estuve",
+     "p": 0.1
+    },
+    {
+     "main": "Pude",
+     "p": 0.086
+    },
+    {
+     "main": "Dije",
+     "p": 0.074
+    },
+    {
+     "main": "Vine",
+     "p": 0.038
+    },
+    {
+     "main": "Puse",
+     "p": 0.033
+    },
+    {
+     "main": "Quise",
+     "p": 0.03
+    },
+    {
+     "main": "Supe",
+     "p": 0.026
+    },
+    {
+     "main": "Traje",
+     "p": 0.024
+    },
+    {
+     "main": "Anduve",
+     "p": 0.021
+    },
+    {
+     "main": "Fue",
+     "p": 0.0019
+    },
+    {
+     "main": "Hizo",
+     "p": 0.0016
+    },
+    {
+     "main": "Dio",
+     "p": 0.0014
+    },
+    {
+     "main": "Vi",
+     "p": 0.0012
+    },
+    {
+     "main": "Condujo",
+     "p": 0.0011
+    },
+    {
+     "main": "Produjo",
+     "p": 0.00094
+    },
+    {
+     "main": "Tradujo",
+     "p": 0.00081
+    },
+    {
+     "main": "Cupo",
+     "p": 0.00071
+    },
+    {
+     "main": "Hubo",
+     "p": 0.00062
+    },
+    {
+     "main": "Leyó",
+     "p": 0.00054
+    },
+    {
+     "main": "Durmió",
+     "p": 0.00047
+    },
+    {
+     "main": "Pidió",
+     "p": 0.00041
+    },
+    {
+     "main": "Murió",
+     "p": 0.00035
+    },
+    {
+     "main": "Oyó",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Hablé",
+    "Comí",
+    "Viví"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-past-participle",
+   "prompt": "Name a Spanish past participle.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hablado",
+     "p": 0.16
+    },
+    {
+     "main": "Comido",
+     "p": 0.13
+    },
+    {
+     "main": "Vivido",
+     "p": 0.12
+    },
+    {
+     "main": "Hecho",
+     "p": 0.1
+    },
+    {
+     "main": "Dicho",
+     "p": 0.086
+    },
+    {
+     "main": "Visto",
+     "p": 0.074
+    },
+    {
+     "main": "Escrito",
+     "p": 0.038
+    },
+    {
+     "main": "Puesto",
+     "p": 0.033
+    },
+    {
+     "main": "Vuelto",
+     "p": 0.03
+    },
+    {
+     "main": "Roto",
+     "p": 0.026
+    },
+    {
+     "main": "Abierto",
+     "p": 0.024
+    },
+    {
+     "main": "Muerto",
+     "p": 0.021
+    },
+    {
+     "main": "Cubierto",
+     "p": 0.0019
+    },
+    {
+     "main": "Descubierto",
+     "p": 0.0016
+    },
+    {
+     "main": "Resuelto",
+     "p": 0.0014
+    },
+    {
+     "main": "Impreso",
+     "p": 0.0012
+    },
+    {
+     "main": "Frito",
+     "p": 0.0011
+    },
+    {
+     "main": "Satisfecho",
+     "p": 0.00094
+    },
+    {
+     "main": "Devuelto",
+     "p": 0.00081
+    },
+    {
+     "main": "Deshecho",
+     "p": 0.00071
+    },
+    {
+     "main": "Ido",
+     "p": 0.00062
+    },
+    {
+     "main": "Sido",
+     "p": 0.00054
+    },
+    {
+     "main": "Leído",
+     "p": 0.00047
+    },
+    {
+     "main": "Oído",
+     "p": 0.00041
+    },
+    {
+     "main": "Traído",
+     "p": 0.00035
+    },
+    {
+     "main": "Creído",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Parlé",
+    "Gesprochen",
+    "Parlato"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-present-participle-gerund",
+   "prompt": "Name a Spanish present participle (gerund).",
+   "topic": "Grammar: Verbs",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hablando",
+     "p": 0.16
+    },
+    {
+     "main": "Comiendo",
+     "p": 0.13
+    },
+    {
+     "main": "Viviendo",
+     "p": 0.12
+    },
+    {
+     "main": "Durmiendo",
+     "p": 0.1
+    },
+    {
+     "main": "Leyendo",
+     "p": 0.086
+    },
+    {
+     "main": "Jugando",
+     "p": 0.074
+    },
+    {
+     "main": "Diciendo",
+     "p": 0.038
+    },
+    {
+     "main": "Pidiendo",
+     "p": 0.033
+    },
+    {
+     "main": "Sirviendo",
+     "p": 0.03
+    },
+    {
+     "main": "Oyendo",
+     "p": 0.026
+    },
+    {
+     "main": "Trayendo",
+     "p": 0.024
+    },
+    {
+     "main": "Yendo",
+     "p": 0.021
+    },
+    {
+     "main": "Muriendo",
+     "p": 0.0019
+    },
+    {
+     "main": "Sintiendo",
+     "p": 0.0016
+    },
+    {
+     "main": "Viniendo",
+     "p": 0.0014
+    },
+    {
+     "main": "Pudiendo",
+     "p": 0.0012
+    },
+    {
+     "main": "Construyendo",
+     "p": 0.0011
+    },
+    {
+     "main": "Cayendo",
+     "p": 0.00094
+    },
+    {
+     "main": "Riendo",
+     "p": 0.00081
+    },
+    {
+     "main": "Siguiendo",
+     "p": 0.00071
+    },
+    {
+     "main": "Prefiriendo",
+     "p": 0.00062
+    },
+    {
+     "main": "Repitiendo",
+     "p": 0.00054
+    },
+    {
+     "main": "Divirtiéndose",
+     "p": 0.00047
+    },
+    {
+     "main": "Vistiendo",
+     "p": 0.00041
+    },
+    {
+     "main": "Destruyendo",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Parlant",
+    "Sprechend",
+    "Parlando"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-verb-whose-meaning-changes-in-the",
+   "prompt": "Name a Spanish verb whose meaning changes in the preterite.",
+   "topic": "Grammar: Verbs",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Saber",
+     "p": 0.18
+    },
+    {
+     "main": "Conocer",
+     "p": 0.15
+    },
+    {
+     "main": "Querer",
+     "p": 0.13
+    },
+    {
+     "main": "Poder",
+     "p": 0.11
+    },
+    {
+     "main": "No querer",
+     "p": 0.097
+    },
+    {
+     "main": "Supe",
+     "aliases": [
+      "Found out"
+     ],
+     "p": 0.042
+    },
+    {
+     "main": "Conocí",
+     "aliases": [
+      "Met"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "Quise",
+     "aliases": [
+      "Tried"
+     ],
+     "p": 0.034
+    },
+    {
+     "main": "Pude",
+     "aliases": [
+      "Managed to"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "No quise",
+     "aliases": [
+      "Refused"
+     ],
+     "p": 0.027
+    },
+    {
+     "main": "No pude",
+     "aliases": [
+      "Failed to"
+     ],
+     "p": 0.0021
+    },
+    {
+     "main": "Tuve",
+     "aliases": [
+      "Received"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Tuve que",
+     "aliases": [
+      "Had to and did"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Costar",
+     "p": 0.0014
+    },
+    {
+     "main": "Haber",
+     "p": 0.0012
+    },
+    {
+     "main": "Tener",
+     "p": 0.0011
+    },
+    {
+     "main": "Estar",
+     "p": 0.00092
+    }
+   ],
+   "decoys": [
+    "Hablar",
+    "Comer",
+    "Correr"
+   ]
+  },
+  {
+   "id": "spanish-language:pair-of-spanish-words-that-are-often",
+   "prompt": "Name a pair of Spanish words that are often confused.",
+   "topic": "Grammar: Usage",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Ser and estar",
+     "p": 0.16
+    },
+    {
+     "main": "Por and para",
+     "p": 0.14
+    },
+    {
+     "main": "Saber and conocer",
+     "p": 0.12
+    },
+    {
+     "main": "Pedir and preguntar",
+     "p": 0.1
+    },
+    {
+     "main": "Tú and usted",
+     "p": 0.088
+    },
+    {
+     "main": "Preterite and imperfect",
+     "p": 0.076
+    },
+    {
+     "main": "Llevar and traer",
+     "p": 0.039
+    },
+    {
+     "main": "Salir and dejar",
+     "p": 0.034
+    },
+    {
+     "main": "Tocar and jugar",
+     "p": 0.031
+    },
+    {
+     "main": "Mirar and ver",
+     "p": 0.027
+    },
+    {
+     "main": "Oír and escuchar",
+     "p": 0.024
+    },
+    {
+     "main": "Si and sí",
+     "p": 0.0019
+    },
+    {
+     "main": "Mas and más",
+     "p": 0.0017
+    },
+    {
+     "main": "Solo and sólo",
+     "p": 0.0015
+    },
+    {
+     "main": "Aun and aún",
+     "p": 0.0013
+    },
+    {
+     "main": "Te and té",
+     "p": 0.0011
+    },
+    {
+     "main": "Porque and por qué",
+     "p": 0.00096
+    },
+    {
+     "main": "Este and éste",
+     "p": 0.00084
+    },
+    {
+     "main": "Haber and a ver",
+     "p": 0.00073
+    },
+    {
+     "main": "Echo and hecho",
+     "p": 0.00063
+    },
+    {
+     "main": "Vaya and valla",
+     "p": 0.00055
+    },
+    {
+     "main": "Casar and cazar",
+     "p": 0.00048
+    },
+    {
+     "main": "Ola and hola",
+     "p": 0.00042
+    }
+   ],
+   "decoys": [
+    "Bonjour and bonsoir",
+    "Danke and bitte",
+    "Ciao and arrivederci"
+   ]
+  },
+  {
+   "id": "spanish-language:use-of-por-in-spanish",
+   "prompt": "Name a use of \"por\" in Spanish.",
+   "topic": "Grammar: Usage",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Through",
+     "p": 0.16
+    },
+    {
+     "main": "By",
+     "p": 0.13
+    },
+    {
+     "main": "For the sake of",
+     "p": 0.12
+    },
+    {
+     "main": "In exchange for",
+     "p": 0.1
+    },
+    {
+     "main": "Duration of time",
+     "p": 0.086
+    },
+    {
+     "main": "Because of",
+     "p": 0.074
+    },
+    {
+     "main": "Per",
+     "p": 0.038
+    },
+    {
+     "main": "Along",
+     "p": 0.033
+    },
+    {
+     "main": "Por la mañana",
+     "p": 0.03
+    },
+    {
+     "main": "Por favor",
+     "p": 0.027
+    },
+    {
+     "main": "Gracias por",
+     "p": 0.024
+    },
+    {
+     "main": "Por eso",
+     "p": 0.021
+    },
+    {
+     "main": "Means of transportation",
+     "p": 0.0019
+    },
+    {
+     "main": "Por ejemplo",
+     "p": 0.0016
+    },
+    {
+     "main": "Por fin",
+     "p": 0.0014
+    },
+    {
+     "main": "Por supuesto",
+     "p": 0.0012
+    },
+    {
+     "main": "Por lo menos",
+     "p": 0.0011
+    },
+    {
+     "main": "Por teléfono",
+     "p": 0.00094
+    },
+    {
+     "main": "Passive voice agent",
+     "p": 0.00082
+    },
+    {
+     "main": "Por ciento",
+     "p": 0.00071
+    },
+    {
+     "main": "Por todas partes",
+     "p": 0.00062
+    },
+    {
+     "main": "Por lo general",
+     "p": 0.00054
+    },
+    {
+     "main": "Multiplication",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Destination",
+    "Deadline",
+    "Recipient"
+   ]
+  },
+  {
+   "id": "spanish-language:use-of-para-in-spanish",
+   "prompt": "Name a use of \"para\" in Spanish.",
+   "topic": "Grammar: Usage",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "In order to",
+     "p": 0.16
+    },
+    {
+     "main": "Destination",
+     "p": 0.14
+    },
+    {
+     "main": "Deadline",
+     "p": 0.12
+    },
+    {
+     "main": "Recipient",
+     "p": 0.1
+    },
+    {
+     "main": "For whom",
+     "p": 0.088
+    },
+    {
+     "main": "Purpose",
+     "p": 0.076
+    },
+    {
+     "main": "Para mí",
+     "p": 0.039
+    },
+    {
+     "main": "Para siempre",
+     "p": 0.034
+    },
+    {
+     "main": "Para el lunes",
+     "p": 0.031
+    },
+    {
+     "main": "Employment",
+     "p": 0.027
+    },
+    {
+     "main": "Comparison",
+     "p": 0.024
+    },
+    {
+     "main": "So that",
+     "p": 0.0019
+    },
+    {
+     "main": "Estar para",
+     "p": 0.0017
+    },
+    {
+     "main": "Para colmo",
+     "p": 0.0015
+    },
+    {
+     "main": "¿Para qué?",
+     "p": 0.0013
+    },
+    {
+     "main": "Para nada",
+     "p": 0.0011
+    },
+    {
+     "main": "Opinion",
+     "p": 0.00096
+    },
+    {
+     "main": "Toward",
+     "p": 0.00084
+    },
+    {
+     "main": "Use of an object",
+     "p": 0.00073
+    },
+    {
+     "main": "Taza para café",
+     "p": 0.00063
+    },
+    {
+     "main": "Para entonces",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Through",
+    "In exchange for",
+    "Duration"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-expression-with-hacer",
+   "prompt": "Name a Spanish expression with \"hacer.\"",
+   "topic": "Grammar: Usage",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hace calor",
+     "p": 0.16
+    },
+    {
+     "main": "Hace frío",
+     "p": 0.13
+    },
+    {
+     "main": "Hace sol",
+     "p": 0.12
+    },
+    {
+     "main": "Hace viento",
+     "p": 0.1
+    },
+    {
+     "main": "Hacer la tarea",
+     "p": 0.086
+    },
+    {
+     "main": "Hace buen tiempo",
+     "p": 0.074
+    },
+    {
+     "main": "Hace mal tiempo",
+     "p": 0.038
+    },
+    {
+     "main": "Hace fresco",
+     "p": 0.033
+    },
+    {
+     "main": "Hacer cola",
+     "p": 0.03
+    },
+    {
+     "main": "Hacer una pregunta",
+     "p": 0.027
+    },
+    {
+     "main": "Hace años",
+     "p": 0.024
+    },
+    {
+     "main": "Hacer la maleta",
+     "p": 0.021
+    },
+    {
+     "main": "Hacer caso",
+     "p": 0.0019
+    },
+    {
+     "main": "Hacer falta",
+     "p": 0.0016
+    },
+    {
+     "main": "Hacerse daño",
+     "p": 0.0014
+    },
+    {
+     "main": "Hacer ejercicio",
+     "p": 0.0012
+    },
+    {
+     "main": "Hacer las compras",
+     "p": 0.0011
+    },
+    {
+     "main": "Hacer un viaje",
+     "p": 0.00094
+    },
+    {
+     "main": "Hacer daño",
+     "p": 0.00082
+    },
+    {
+     "main": "Hacer el ridículo",
+     "p": 0.00071
+    },
+    {
+     "main": "Hacer trampa",
+     "p": 0.00062
+    },
+    {
+     "main": "Hace mucho tiempo",
+     "p": 0.00054
+    },
+    {
+     "main": "Hacer cola en el banco",
+     "p": 0.00047
+    },
+    {
+     "main": "Hacerse amigos",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Il fait chaud",
+    "Es ist kalt",
+    "Fa caldo"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-expression-with-estar-or-dar",
+   "prompt": "Name a Spanish expression with \"estar\" or \"dar.\"",
+   "topic": "Grammar: Usage",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Estar de acuerdo",
+     "p": 0.16
+    },
+    {
+     "main": "Estar de moda",
+     "p": 0.13
+    },
+    {
+     "main": "Dar un paseo",
+     "p": 0.12
+    },
+    {
+     "main": "Dar las gracias",
+     "p": 0.1
+    },
+    {
+     "main": "Estar a punto de",
+     "p": 0.086
+    },
+    {
+     "main": "Dar igual",
+     "p": 0.074
+    },
+    {
+     "main": "Estar listo",
+     "p": 0.038
+    },
+    {
+     "main": "Estar de pie",
+     "p": 0.033
+    },
+    {
+     "main": "Dar la mano",
+     "p": 0.03
+    },
+    {
+     "main": "Darse cuenta",
+     "p": 0.027
+    },
+    {
+     "main": "Estar harto",
+     "p": 0.024
+    },
+    {
+     "main": "Dar miedo",
+     "p": 0.021
+    },
+    {
+     "main": "Estar en las nubes",
+     "p": 0.0019
+    },
+    {
+     "main": "Estar como una cabra",
+     "p": 0.0016
+    },
+    {
+     "main": "Dar a luz",
+     "p": 0.0014
+    },
+    {
+     "main": "Dar con",
+     "p": 0.0012
+    },
+    {
+     "main": "Estar de vacaciones",
+     "p": 0.0011
+    },
+    {
+     "main": "Dar un abrazo",
+     "p": 0.00094
+    },
+    {
+     "main": "Estar hecho polvo",
+     "p": 0.00082
+    },
+    {
+     "main": "Dar en el clavo",
+     "p": 0.00071
+    },
+    {
+     "main": "Estar sin blanca",
+     "p": 0.00062
+    },
+    {
+     "main": "Dar pena",
+     "p": 0.00054
+    },
+    {
+     "main": "Estar al día",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Être d'accord",
+    "Einverstanden sein",
+    "Essere d'accordo"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-time-expression-or-word-for-when",
+   "prompt": "Name a Spanish time expression or word for when something happens.",
+   "topic": "Vocabulary: Time",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hoy",
+     "p": 0.16
+    },
+    {
+     "main": "Mañana",
+     "p": 0.13
+    },
+    {
+     "main": "Ayer",
+     "p": 0.12
+    },
+    {
+     "main": "Ahora",
+     "p": 0.1
+    },
+    {
+     "main": "Siempre",
+     "p": 0.086
+    },
+    {
+     "main": "Nunca",
+     "p": 0.074
+    },
+    {
+     "main": "Anoche",
+     "p": 0.038
+    },
+    {
+     "main": "Pronto",
+     "p": 0.033
+    },
+    {
+     "main": "Tarde",
+     "p": 0.03
+    },
+    {
+     "main": "Temprano",
+     "p": 0.026
+    },
+    {
+     "main": "Todavía",
+     "p": 0.024
+    },
+    {
+     "main": "Ya",
+     "p": 0.021
+    },
+    {
+     "main": "Pasado mañana",
+     "p": 0.0019
+    },
+    {
+     "main": "Anteayer",
+     "p": 0.0016
+    },
+    {
+     "main": "Luego",
+     "p": 0.0014
+    },
+    {
+     "main": "Después",
+     "p": 0.0012
+    },
+    {
+     "main": "Antes",
+     "p": 0.0011
+    },
+    {
+     "main": "A veces",
+     "p": 0.00094
+    },
+    {
+     "main": "De vez en cuando",
+     "p": 0.00081
+    },
+    {
+     "main": "Enseguida",
+     "p": 0.00071
+    },
+    {
+     "main": "Mientras",
+     "p": 0.00062
+    },
+    {
+     "main": "Jamás",
+     "p": 0.00054
+    },
+    {
+     "main": "Dentro de poco",
+     "p": 0.00047
+    },
+    {
+     "main": "La semana pasada",
+     "p": 0.00041
+    },
+    {
+     "main": "El año que viene",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Aujourd'hui",
+    "Heute",
+    "Oggi"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-phrase-used-to-tell-time",
+   "prompt": "Name a Spanish phrase used to tell time.",
+   "topic": "Vocabulary: Time",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "¿Qué hora es?",
+     "p": 0.16
+    },
+    {
+     "main": "Es la una",
+     "p": 0.13
+    },
+    {
+     "main": "Son las dos",
+     "p": 0.12
+    },
+    {
+     "main": "Y media",
+     "p": 0.1
+    },
+    {
+     "main": "Y cuarto",
+     "p": 0.086
+    },
+    {
+     "main": "Menos cuarto",
+     "p": 0.074
+    },
+    {
+     "main": "Mediodía",
+     "p": 0.038
+    },
+    {
+     "main": "Medianoche",
+     "p": 0.033
+    },
+    {
+     "main": "En punto",
+     "p": 0.03
+    },
+    {
+     "main": "De la mañana",
+     "p": 0.027
+    },
+    {
+     "main": "De la tarde",
+     "p": 0.024
+    },
+    {
+     "main": "De la noche",
+     "p": 0.021
+    },
+    {
+     "main": "Son las tres y diez",
+     "p": 0.0019
+    },
+    {
+     "main": "Faltan cinco para las ocho",
+     "p": 0.0016
+    },
+    {
+     "main": "A eso de",
+     "p": 0.0014
+    },
+    {
+     "main": "Más o menos a las",
+     "p": 0.0012
+    },
+    {
+     "main": "¿A qué hora?",
+     "p": 0.0011
+    },
+    {
+     "main": "Madrugada",
+     "p": 0.00094
+    },
+    {
+     "main": "Horario de 24 horas",
+     "p": 0.00082
+    },
+    {
+     "main": "Las doce del mediodía",
+     "p": 0.00071
+    },
+    {
+     "main": "Es tarde",
+     "p": 0.00062
+    },
+    {
+     "main": "Llego a tiempo",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Quelle heure est-il",
+    "Wie spät ist es",
+    "Che ore sono"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-ordinal-number",
+   "prompt": "Name a Spanish ordinal number.",
+   "topic": "Vocabulary: Time",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Primero",
+     "p": 0.16
+    },
+    {
+     "main": "Segundo",
+     "p": 0.13
+    },
+    {
+     "main": "Tercero",
+     "p": 0.12
+    },
+    {
+     "main": "Cuarto",
+     "p": 0.1
+    },
+    {
+     "main": "Quinto",
+     "p": 0.086
+    },
+    {
+     "main": "Último",
+     "p": 0.074
+    },
+    {
+     "main": "Sexto",
+     "p": 0.038
+    },
+    {
+     "main": "Séptimo",
+     "p": 0.033
+    },
+    {
+     "main": "Octavo",
+     "p": 0.03
+    },
+    {
+     "main": "Noveno",
+     "p": 0.027
+    },
+    {
+     "main": "Décimo",
+     "p": 0.024
+    },
+    {
+     "main": "Primer",
+     "p": 0.021
+    },
+    {
+     "main": "Tercer",
+     "p": 0.0019
+    },
+    {
+     "main": "Undécimo",
+     "p": 0.0016
+    },
+    {
+     "main": "Duodécimo",
+     "p": 0.0014
+    },
+    {
+     "main": "Vigésimo",
+     "p": 0.0012
+    },
+    {
+     "main": "Centésimo",
+     "p": 0.0011
+    },
+    {
+     "main": "Milésimo",
+     "p": 0.00094
+    },
+    {
+     "main": "Penúltimo",
+     "p": 0.00082
+    },
+    {
+     "main": "Antepenúltimo",
+     "p": 0.00071
+    },
+    {
+     "main": "Decimoprimero",
+     "p": 0.00062
+    },
+    {
+     "main": "Trigésimo",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Premier",
+    "Erste",
+    "Primo"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-that-is-a-cognate-with",
+   "prompt": "Name a Spanish word that is a cognate with English.",
+   "topic": "Grammar: Terms",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Hospital",
+     "p": 0.16
+    },
+    {
+     "main": "Animal",
+     "p": 0.13
+    },
+    {
+     "main": "Chocolate",
+     "p": 0.12
+    },
+    {
+     "main": "Familia",
+     "p": 0.1
+    },
+    {
+     "main": "Importante",
+     "p": 0.086
+    },
+    {
+     "main": "Teléfono",
+     "p": 0.074
+    },
+    {
+     "main": "Restaurante",
+     "p": 0.038
+    },
+    {
+     "main": "Universidad",
+     "p": 0.033
+    },
+    {
+     "main": "Música",
+     "p": 0.03
+    },
+    {
+     "main": "Actor",
+     "p": 0.026
+    },
+    {
+     "main": "Doctor",
+     "p": 0.024
+    },
+    {
+     "main": "Banco",
+     "p": 0.021
+    },
+    {
+     "main": "Información",
+     "p": 0.0019
+    },
+    {
+     "main": "Necesario",
+     "p": 0.0016
+    },
+    {
+     "main": "Posible",
+     "p": 0.0014
+    },
+    {
+     "main": "Diferente",
+     "p": 0.0012
+    },
+    {
+     "main": "Historia",
+     "p": 0.0011
+    },
+    {
+     "main": "Problema",
+     "p": 0.00094
+    },
+    {
+     "main": "Hotel",
+     "p": 0.00081
+    },
+    {
+     "main": "Natural",
+     "p": 0.00071
+    },
+    {
+     "main": "Elefante",
+     "p": 0.00062
+    },
+    {
+     "main": "Computadora",
+     "p": 0.00054
+    },
+    {
+     "main": "Televisión",
+     "p": 0.00047
+    },
+    {
+     "main": "Clase",
+     "p": 0.00041
+    },
+    {
+     "main": "Rápido",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Embarazada",
+    "Éxito",
+    "Carpeta"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-diminutive-or-augmentative-form",
+   "prompt": "Name a Spanish diminutive or augmentative form.",
+   "topic": "Grammar: Terms",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Perrito",
+     "p": 0.16
+    },
+    {
+     "main": "Casita",
+     "p": 0.13
+    },
+    {
+     "main": "Abuelita",
+     "p": 0.12
+    },
+    {
+     "main": "Momentito",
+     "p": 0.1
+    },
+    {
+     "main": "Poquito",
+     "p": 0.086
+    },
+    {
+     "main": "Gatito",
+     "p": 0.074
+    },
+    {
+     "main": "Chiquito",
+     "p": 0.038
+    },
+    {
+     "main": "Ahorita",
+     "p": 0.033
+    },
+    {
+     "main": "Cerquita",
+     "p": 0.03
+    },
+    {
+     "main": "Hijito",
+     "p": 0.026
+    },
+    {
+     "main": "Cafecito",
+     "p": 0.024
+    },
+    {
+     "main": "Grandote",
+     "p": 0.021
+    },
+    {
+     "main": "Cucharita",
+     "p": 0.0019
+    },
+    {
+     "main": "Hombrón",
+     "p": 0.0016
+    },
+    {
+     "main": "Cabezón",
+     "p": 0.0014
+    },
+    {
+     "main": "Perrazo",
+     "p": 0.0012
+    },
+    {
+     "main": "Golazo",
+     "p": 0.0011
+    },
+    {
+     "main": "Librote",
+     "p": 0.00094
+    },
+    {
+     "main": "Pancita",
+     "p": 0.00081
+    },
+    {
+     "main": "Despacito",
+     "p": 0.00071
+    },
+    {
+     "main": "Juanito",
+     "p": 0.00062
+    },
+    {
+     "main": "Paquito",
+     "p": 0.00054
+    },
+    {
+     "main": "Cositas",
+     "p": 0.00047
+    },
+    {
+     "main": "Mujercita",
+     "p": 0.00041
+    },
+    {
+     "main": "Animalito",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Petit chat",
+    "Kätzchen",
+    "Gattino"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-borrowed-from-arabic",
+   "prompt": "Name a Spanish word borrowed from Arabic.",
+   "topic": "Grammar: Terms",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Ojalá",
+     "p": 0.16
+    },
+    {
+     "main": "Azúcar",
+     "p": 0.13
+    },
+    {
+     "main": "Aceite",
+     "p": 0.12
+    },
+    {
+     "main": "Almohada",
+     "p": 0.1
+    },
+    {
+     "main": "Alcalde",
+     "p": 0.086
+    },
+    {
+     "main": "Algodón",
+     "p": 0.074
+    },
+    {
+     "main": "Arroz",
+     "p": 0.038
+    },
+    {
+     "main": "Alfombra",
+     "p": 0.033
+    },
+    {
+     "main": "Ajedrez",
+     "p": 0.03
+    },
+    {
+     "main": "Albaricoque",
+     "p": 0.026
+    },
+    {
+     "main": "Naranja",
+     "p": 0.024
+    },
+    {
+     "main": "Hasta",
+     "p": 0.021
+    },
+    {
+     "main": "Aldea",
+     "p": 0.0019
+    },
+    {
+     "main": "Álgebra",
+     "p": 0.0016
+    },
+    {
+     "main": "Alcázar",
+     "p": 0.0014
+    },
+    {
+     "main": "Alcohol",
+     "p": 0.0012
+    },
+    {
+     "main": "Azafrán",
+     "p": 0.0011
+    },
+    {
+     "main": "Barrio",
+     "p": 0.00094
+    },
+    {
+     "main": "Guitarra",
+     "p": 0.00081
+    },
+    {
+     "main": "Jarra",
+     "p": 0.00071
+    },
+    {
+     "main": "Zanahoria",
+     "p": 0.00062
+    },
+    {
+     "main": "Taza",
+     "p": 0.00054
+    },
+    {
+     "main": "Tarea",
+     "p": 0.00047
+    },
+    {
+     "main": "Aduana",
+     "p": 0.00041
+    },
+    {
+     "main": "Almacén",
+     "p": 0.00035
+    },
+    {
+     "main": "Fulano",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Fromage",
+    "Kindergarten",
+    "Pizza"
+   ]
+  },
+  {
+   "id": "spanish-language:city-in-spain",
+   "prompt": "Name a city in Spain.",
+   "topic": "Culture: Geography",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Madrid",
+     "p": 0.16
+    },
+    {
+     "main": "Barcelona",
+     "p": 0.13
+    },
+    {
+     "main": "Sevilla",
+     "p": 0.12
+    },
+    {
+     "main": "Valencia",
+     "p": 0.1
+    },
+    {
+     "main": "Granada",
+     "p": 0.086
+    },
+    {
+     "main": "Málaga",
+     "p": 0.074
+    },
+    {
+     "main": "Bilbao",
+     "p": 0.038
+    },
+    {
+     "main": "Toledo",
+     "p": 0.033
+    },
+    {
+     "main": "Salamanca",
+     "p": 0.03
+    },
+    {
+     "main": "Córdoba",
+     "p": 0.026
+    },
+    {
+     "main": "Zaragoza",
+     "p": 0.024
+    },
+    {
+     "main": "San Sebastián",
+     "p": 0.021
+    },
+    {
+     "main": "Pamplona",
+     "p": 0.0019
+    },
+    {
+     "main": "Santiago de Compostela",
+     "p": 0.0016
+    },
+    {
+     "main": "Cádiz",
+     "p": 0.0014
+    },
+    {
+     "main": "Segovia",
+     "p": 0.0012
+    },
+    {
+     "main": "Alicante",
+     "p": 0.0011
+    },
+    {
+     "main": "Palma de Mallorca",
+     "p": 0.00094
+    },
+    {
+     "main": "Ibiza",
+     "p": 0.00081
+    },
+    {
+     "main": "Murcia",
+     "p": 0.00071
+    },
+    {
+     "main": "Valladolid",
+     "p": 0.00062
+    },
+    {
+     "main": "Oviedo",
+     "p": 0.00054
+    },
+    {
+     "main": "Cuenca",
+     "p": 0.00047
+    },
+    {
+     "main": "Ronda",
+     "p": 0.00041
+    },
+    {
+     "main": "Tarragona",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Lisbon",
+    "Paris",
+    "Rome"
+   ]
+  },
+  {
+   "id": "spanish-language:city-in-mexico",
+   "prompt": "Name a city in Mexico.",
+   "topic": "Culture: Geography",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Mexico City",
+     "aliases": [
+      "Ciudad de México"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Cancún",
+     "p": 0.13
+    },
+    {
+     "main": "Guadalajara",
+     "p": 0.12
+    },
+    {
+     "main": "Monterrey",
+     "p": 0.1
+    },
+    {
+     "main": "Tijuana",
+     "p": 0.086
+    },
+    {
+     "main": "Acapulco",
+     "p": 0.074
+    },
+    {
+     "main": "Puebla",
+     "p": 0.038
+    },
+    {
+     "main": "Oaxaca",
+     "p": 0.033
+    },
+    {
+     "main": "Mérida",
+     "p": 0.03
+    },
+    {
+     "main": "Puerto Vallarta",
+     "p": 0.026
+    },
+    {
+     "main": "Cabo San Lucas",
+     "p": 0.024
+    },
+    {
+     "main": "Veracruz",
+     "p": 0.021
+    },
+    {
+     "main": "Guanajuato",
+     "p": 0.0019
+    },
+    {
+     "main": "San Miguel de Allende",
+     "p": 0.0016
+    },
+    {
+     "main": "Querétaro",
+     "p": 0.0014
+    },
+    {
+     "main": "Chihuahua",
+     "p": 0.0012
+    },
+    {
+     "main": "Ciudad Juárez",
+     "p": 0.0011
+    },
+    {
+     "main": "Tulum",
+     "p": 0.00094
+    },
+    {
+     "main": "Mazatlán",
+     "p": 0.00081
+    },
+    {
+     "main": "Taxco",
+     "p": 0.00071
+    },
+    {
+     "main": "San Cristóbal de las Casas",
+     "p": 0.00062
+    },
+    {
+     "main": "Morelia",
+     "p": 0.00054
+    },
+    {
+     "main": "Hermosillo",
+     "p": 0.00047
+    },
+    {
+     "main": "Zacatecas",
+     "p": 0.00041
+    },
+    {
+     "main": "Toluca",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Havana",
+    "Bogotá",
+    "Lima"
+   ]
+  },
+  {
+   "id": "spanish-language:city-in-latin-america-that-is-not",
+   "prompt": "Name a city in Latin America that is not a national capital.",
+   "topic": "Culture: Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Medellín",
+     "p": 0.16
+    },
+    {
+     "main": "Cartagena",
+     "p": 0.13
+    },
+    {
+     "main": "Cusco",
+     "p": 0.12
+    },
+    {
+     "main": "Guadalajara",
+     "p": 0.1
+    },
+    {
+     "main": "Cancún",
+     "p": 0.086
+    },
+    {
+     "main": "Monterrey",
+     "p": 0.074
+    },
+    {
+     "main": "Valparaíso",
+     "p": 0.038
+    },
+    {
+     "main": "Guayaquil",
+     "p": 0.033
+    },
+    {
+     "main": "Córdoba",
+     "p": 0.03
+    },
+    {
+     "main": "Rosario",
+     "p": 0.026
+    },
+    {
+     "main": "Mendoza",
+     "p": 0.024
+    },
+    {
+     "main": "Cali",
+     "p": 0.021
+    },
+    {
+     "main": "Arequipa",
+     "p": 0.0019
+    },
+    {
+     "main": "Santa Cruz de la Sierra",
+     "p": 0.0016
+    },
+    {
+     "main": "Punta del Este",
+     "p": 0.0014
+    },
+    {
+     "main": "Antigua Guatemala",
+     "p": 0.0012
+    },
+    {
+     "main": "Barranquilla",
+     "p": 0.0011
+    },
+    {
+     "main": "Maracaibo",
+     "p": 0.00094
+    },
+    {
+     "main": "Ponce",
+     "p": 0.00081
+    },
+    {
+     "main": "Santiago de Cuba",
+     "p": 0.00071
+    },
+    {
+     "main": "Ushuaia",
+     "p": 0.00062
+    },
+    {
+     "main": "Trujillo",
+     "p": 0.00054
+    },
+    {
+     "main": "Granada Nicaragua",
+     "p": 0.00047
+    },
+    {
+     "main": "Viña del Mar",
+     "p": 0.00041
+    },
+    {
+     "main": "Bariloche",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Madrid",
+    "Lisbon",
+    "Rio de Janeiro"
+   ]
+  },
+  {
+   "id": "spanish-language:region-or-autonomous-community-of-spain",
+   "prompt": "Name a region or autonomous community of Spain.",
+   "topic": "Culture: Geography",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Andalucía",
+     "p": 0.16
+    },
+    {
+     "main": "Cataluña",
+     "p": 0.13
+    },
+    {
+     "main": "Galicia",
+     "p": 0.12
+    },
+    {
+     "main": "País Vasco",
+     "p": 0.1
+    },
+    {
+     "main": "Castilla y León",
+     "p": 0.086
+    },
+    {
+     "main": "Madrid",
+     "p": 0.074
+    },
+    {
+     "main": "Valencia",
+     "p": 0.038
+    },
+    {
+     "main": "Aragón",
+     "p": 0.033
+    },
+    {
+     "main": "Asturias",
+     "p": 0.03
+    },
+    {
+     "main": "Canary Islands",
+     "aliases": [
+      "Islas Canarias"
+     ],
+     "p": 0.027
+    },
+    {
+     "main": "Balearic Islands",
+     "aliases": [
+      "Islas Baleares"
+     ],
+     "p": 0.024
+    },
+    {
+     "main": "Navarra",
+     "p": 0.021
+    },
+    {
+     "main": "Extremadura",
+     "p": 0.0019
+    },
+    {
+     "main": "Cantabria",
+     "p": 0.0016
+    },
+    {
+     "main": "La Rioja",
+     "p": 0.0014
+    },
+    {
+     "main": "Murcia",
+     "p": 0.0012
+    },
+    {
+     "main": "Castilla-La Mancha",
+     "p": 0.0011
+    },
+    {
+     "main": "Ceuta",
+     "p": 0.00094
+    },
+    {
+     "main": "Melilla",
+     "p": 0.00082
+    },
+    {
+     "main": "Comunidad Valenciana",
+     "p": 0.00071
+    },
+    {
+     "main": "Euskadi",
+     "p": 0.00062
+    },
+    {
+     "main": "Principado de Asturias",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Provence",
+    "Bavaria",
+    "Tuscany"
+   ]
+  },
+  {
+   "id": "spanish-language:language-spoken-in-spain-or-latin-america",
+   "prompt": "Name a language spoken in Spain or Latin America besides Spanish.",
+   "topic": "Culture: Geography",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Catalan",
+     "p": 0.16
+    },
+    {
+     "main": "Basque",
+     "p": 0.13
+    },
+    {
+     "main": "Galician",
+     "p": 0.12
+    },
+    {
+     "main": "Quechua",
+     "p": 0.1
+    },
+    {
+     "main": "Guaraní",
+     "p": 0.086
+    },
+    {
+     "main": "Nahuatl",
+     "p": 0.074
+    },
+    {
+     "main": "Portuguese",
+     "p": 0.038
+    },
+    {
+     "main": "Aymara",
+     "p": 0.033
+    },
+    {
+     "main": "Mayan languages",
+     "p": 0.03
+    },
+    {
+     "main": "English",
+     "p": 0.027
+    },
+    {
+     "main": "Valencian",
+     "p": 0.024
+    },
+    {
+     "main": "Mapudungun",
+     "p": 0.021
+    },
+    {
+     "main": "K'iche'",
+     "p": 0.0019
+    },
+    {
+     "main": "Yucatec Maya",
+     "p": 0.0016
+    },
+    {
+     "main": "Zapotec",
+     "p": 0.0014
+    },
+    {
+     "main": "Mixtec",
+     "p": 0.0012
+    },
+    {
+     "main": "Asturian",
+     "p": 0.0011
+    },
+    {
+     "main": "Aragonese",
+     "p": 0.00094
+    },
+    {
+     "main": "Occitan",
+     "p": 0.00082
+    },
+    {
+     "main": "Garifuna",
+     "p": 0.00071
+    },
+    {
+     "main": "Wayuu",
+     "p": 0.00062
+    },
+    {
+     "main": "Papiamento",
+     "p": 0.00054
+    },
+    {
+     "main": "Quichua",
+     "p": 0.00047
+    },
+    {
+     "main": "Tzotzil",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Swahili",
+    "Mandarin",
+    "Hindi"
+   ]
+  },
+  {
+   "id": "spanish-language:ancient-civilization-of-latin-america",
+   "prompt": "Name an ancient civilization of Latin America.",
+   "topic": "Culture: Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Aztec",
+     "p": 0.17
+    },
+    {
+     "main": "Maya",
+     "p": 0.15
+    },
+    {
+     "main": "Inca",
+     "p": 0.13
+    },
+    {
+     "main": "Olmec",
+     "p": 0.11
+    },
+    {
+     "main": "Toltec",
+     "p": 0.094
+    },
+    {
+     "main": "Zapotec",
+     "p": 0.041
+    },
+    {
+     "main": "Mixtec",
+     "p": 0.037
+    },
+    {
+     "main": "Moche",
+     "p": 0.033
+    },
+    {
+     "main": "Nazca",
+     "p": 0.029
+    },
+    {
+     "main": "Teotihuacan",
+     "p": 0.026
+    },
+    {
+     "main": "Chimú",
+     "p": 0.023
+    },
+    {
+     "main": "Tiwanaku",
+     "p": 0.0021
+    },
+    {
+     "main": "Wari",
+     "p": 0.0018
+    },
+    {
+     "main": "Muisca",
+     "p": 0.0016
+    },
+    {
+     "main": "Taíno",
+     "p": 0.0014
+    },
+    {
+     "main": "Mapuche",
+     "p": 0.0012
+    },
+    {
+     "main": "Chavín",
+     "p": 0.001
+    },
+    {
+     "main": "Purépecha",
+     "p": 0.00089
+    },
+    {
+     "main": "Huastec",
+     "p": 0.00078
+    },
+    {
+     "main": "Totonac",
+     "p": 0.00068
+    },
+    {
+     "main": "Norte Chico",
+     "p": 0.00059
+    },
+    {
+     "main": "Paracas",
+     "p": 0.00051
+    },
+    {
+     "main": "Zenú",
+     "p": 0.00044
+    }
+   ],
+   "decoys": [
+    "Egyptians",
+    "Romans",
+    "Vikings"
+   ]
+  },
+  {
+   "id": "spanish-language:river-mountain-or-natural-wonder-in-the",
+   "prompt": "Name a river, mountain, or natural wonder in the Spanish-speaking world.",
+   "topic": "Culture: Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Andes",
+     "p": 0.16
+    },
+    {
+     "main": "Amazon River",
+     "p": 0.13
+    },
+    {
+     "main": "Galápagos Islands",
+     "p": 0.12
+    },
+    {
+     "main": "Angel Falls",
+     "p": 0.1
+    },
+    {
+     "main": "Iguazú Falls",
+     "p": 0.086
+    },
+    {
+     "main": "Atacama Desert",
+     "p": 0.074
+    },
+    {
+     "main": "Lake Titicaca",
+     "p": 0.038
+    },
+    {
+     "main": "Patagonia",
+     "p": 0.033
+    },
+    {
+     "main": "Pyrenees",
+     "p": 0.03
+    },
+    {
+     "main": "Orinoco River",
+     "p": 0.027
+    },
+    {
+     "main": "Aconcagua",
+     "p": 0.024
+    },
+    {
+     "main": "Perito Moreno Glacier",
+     "p": 0.021
+    },
+    {
+     "main": "Sierra Nevada of Spain",
+     "p": 0.0019
+    },
+    {
+     "main": "Río de la Plata",
+     "p": 0.0016
+    },
+    {
+     "main": "Torres del Paine",
+     "p": 0.0014
+    },
+    {
+     "main": "Salar de Uyuni",
+     "p": 0.0012
+    },
+    {
+     "main": "Copper Canyon",
+     "p": 0.0011
+    },
+    {
+     "main": "Popocatépetl",
+     "p": 0.00094
+    },
+    {
+     "main": "Ebro River",
+     "p": 0.00082
+    },
+    {
+     "main": "Cotopaxi",
+     "p": 0.00071
+    },
+    {
+     "main": "Pico de Orizaba",
+     "p": 0.00062
+    },
+    {
+     "main": "Teide",
+     "p": 0.00054
+    },
+    {
+     "main": "Caño Cristales",
+     "p": 0.00047
+    },
+    {
+     "main": "Tajo River",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Alps",
+    "Sahara",
+    "Nile"
+   ]
+  },
+  {
+   "id": "spanish-language:currency-used-in-a-spanish-speaking-country",
+   "prompt": "Name a currency used in a Spanish-speaking country.",
+   "topic": "Culture: Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Peso",
+     "p": 0.16
+    },
+    {
+     "main": "Euro",
+     "p": 0.13
+    },
+    {
+     "main": "Dólar",
+     "p": 0.12
+    },
+    {
+     "main": "Peso mexicano",
+     "p": 0.1
+    },
+    {
+     "main": "Peso argentino",
+     "p": 0.086
+    },
+    {
+     "main": "Sol",
+     "p": 0.074
+    },
+    {
+     "main": "Bolívar",
+     "p": 0.038
+    },
+    {
+     "main": "Colón",
+     "p": 0.033
+    },
+    {
+     "main": "Quetzal",
+     "p": 0.03
+    },
+    {
+     "main": "Lempira",
+     "p": 0.027
+    },
+    {
+     "main": "Córdoba",
+     "p": 0.024
+    },
+    {
+     "main": "Guaraní",
+     "p": 0.021
+    },
+    {
+     "main": "Boliviano",
+     "p": 0.0019
+    },
+    {
+     "main": "Balboa",
+     "p": 0.0016
+    },
+    {
+     "main": "Peso colombiano",
+     "p": 0.0014
+    },
+    {
+     "main": "Peso chileno",
+     "p": 0.0012
+    },
+    {
+     "main": "Peso uruguayo",
+     "p": 0.0011
+    },
+    {
+     "main": "Peso cubano",
+     "p": 0.00094
+    },
+    {
+     "main": "Peso dominicano",
+     "p": 0.00082
+    },
+    {
+     "main": "Nuevo sol",
+     "p": 0.00071
+    },
+    {
+     "main": "Sucre",
+     "p": 0.00062
+    },
+    {
+     "main": "Peseta",
+     "p": 0.00054
+    },
+    {
+     "main": "CFA franc in Equatorial Guinea",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Yen",
+    "Rupee",
+    "Franc"
+   ]
+  },
+  {
+   "id": "spanish-language:famous-hispanic-athlete",
+   "prompt": "Name a famous Hispanic athlete.",
+   "topic": "Culture: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Lionel Messi",
+     "p": 0.16
+    },
+    {
+     "main": "Rafael Nadal",
+     "p": 0.13
+    },
+    {
+     "main": "Diego Maradona",
+     "p": 0.12
+    },
+    {
+     "main": "Roberto Clemente",
+     "p": 0.1
+    },
+    {
+     "main": "Alex Rodriguez",
+     "p": 0.086
+    },
+    {
+     "main": "Sammy Sosa",
+     "p": 0.074
+    },
+    {
+     "main": "Canelo Álvarez",
+     "p": 0.038
+    },
+    {
+     "main": "Sergio Agüero",
+     "p": 0.033
+    },
+    {
+     "main": "Pau Gasol",
+     "p": 0.03
+    },
+    {
+     "main": "Juan Soto",
+     "p": 0.026
+    },
+    {
+     "main": "Carlos Alcaraz",
+     "p": 0.024
+    },
+    {
+     "main": "Oscar De La Hoya",
+     "p": 0.021
+    },
+    {
+     "main": "Manu Ginóbili",
+     "p": 0.0019
+    },
+    {
+     "main": "Fernando Valenzuela",
+     "p": 0.0016
+    },
+    {
+     "main": "Albert Pujols",
+     "p": 0.0014
+    },
+    {
+     "main": "Miguel Cabrera",
+     "p": 0.0012
+    },
+    {
+     "main": "David Ortiz",
+     "p": 0.0011
+    },
+    {
+     "main": "Julio César Chávez",
+     "p": 0.00094
+    },
+    {
+     "main": "Iker Casillas",
+     "p": 0.00081
+    },
+    {
+     "main": "Andrés Iniesta",
+     "p": 0.00071
+    },
+    {
+     "main": "Lee Trevino",
+     "p": 0.00062
+    },
+    {
+     "main": "Nancy Lopez",
+     "p": 0.00054
+    },
+    {
+     "main": "Fernando Alonso",
+     "p": 0.00047
+    },
+    {
+     "main": "Sergio Ramos",
+     "p": 0.00041
+    },
+    {
+     "main": "Luis Suárez",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Michael Jordan",
+    "Tom Brady",
+    "Serena Williams"
+   ]
+  },
+  {
+   "id": "spanish-language:famous-spanish-language-singer-or-band",
+   "prompt": "Name a famous Spanish-language singer or band.",
+   "topic": "Culture: People",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Shakira",
+     "p": 0.16
+    },
+    {
+     "main": "Bad Bunny",
+     "p": 0.13
+    },
+    {
+     "main": "Selena",
+     "p": 0.12
+    },
+    {
+     "main": "Enrique Iglesias",
+     "p": 0.1
+    },
+    {
+     "main": "Celia Cruz",
+     "p": 0.086
+    },
+    {
+     "main": "Ricky Martin",
+     "p": 0.074
+    },
+    {
+     "main": "J Balvin",
+     "p": 0.038
+    },
+    {
+     "main": "Karol G",
+     "p": 0.033
+    },
+    {
+     "main": "Rosalía",
+     "p": 0.03
+    },
+    {
+     "main": "Juanes",
+     "p": 0.026
+    },
+    {
+     "main": "Marc Anthony",
+     "p": 0.024
+    },
+    {
+     "main": "Gloria Estefan",
+     "p": 0.021
+    },
+    {
+     "main": "Vicente Fernández",
+     "p": 0.0019
+    },
+    {
+     "main": "Juan Gabriel",
+     "p": 0.0016
+    },
+    {
+     "main": "Julio Iglesias",
+     "p": 0.0014
+    },
+    {
+     "main": "Luis Miguel",
+     "p": 0.0012
+    },
+    {
+     "main": "Maná",
+     "p": 0.0011
+    },
+    {
+     "main": "Soda Stereo",
+     "p": 0.00094
+    },
+    {
+     "main": "Peso Pluma",
+     "p": 0.00081
+    },
+    {
+     "main": "Carlos Vives",
+     "p": 0.00071
+    },
+    {
+     "main": "Daddy Yankee",
+     "p": 0.00062
+    },
+    {
+     "main": "Becky G",
+     "p": 0.00054
+    },
+    {
+     "main": "Mercedes Sosa",
+     "p": 0.00047
+    },
+    {
+     "main": "Héroes del Silencio",
+     "p": 0.00041
+    },
+    {
+     "main": "Café Tacvba",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Taylor Swift",
+    "The Beatles",
+    "BTS"
+   ]
+  },
+  {
+   "id": "spanish-language:famous-spanish-language-book-or-novel",
+   "prompt": "Name a famous Spanish-language book or novel.",
+   "topic": "Culture: People",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Don Quixote",
+     "aliases": [
+      "Don Quijote"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "One Hundred Years of Solitude",
+     "aliases": [
+      "Cien años de soledad"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "The House of the Spirits",
+     "p": 0.13
+    },
+    {
+     "main": "Like Water for Chocolate",
+     "p": 0.11
+    },
+    {
+     "main": "Love in the Time of Cholera",
+     "p": 0.094
+    },
+    {
+     "main": "Pedro Páramo",
+     "p": 0.041
+    },
+    {
+     "main": "La casa de Bernarda Alba",
+     "p": 0.037
+    },
+    {
+     "main": "Ficciones",
+     "p": 0.033
+    },
+    {
+     "main": "Rayuela",
+     "p": 0.029
+    },
+    {
+     "main": "Platero y yo",
+     "p": 0.026
+    },
+    {
+     "main": "La Celestina",
+     "p": 0.023
+    },
+    {
+     "main": "Lazarillo de Tormes",
+     "p": 0.0021
+    },
+    {
+     "main": "Don Juan Tenorio",
+     "p": 0.0018
+    },
+    {
+     "main": "La vida es sueño",
+     "p": 0.0016
+    },
+    {
+     "main": "Marianela",
+     "p": 0.0014
+    },
+    {
+     "main": "El laberinto de la soledad",
+     "p": 0.0012
+    },
+    {
+     "main": "Bodas de sangre",
+     "p": 0.001
+    },
+    {
+     "main": "Martín Fierro",
+     "p": 0.00089
+    },
+    {
+     "main": "Ariel",
+     "p": 0.00078
+    },
+    {
+     "main": "Doña Bárbara",
+     "p": 0.00068
+    },
+    {
+     "main": "La sombra del viento",
+     "p": 0.00059
+    },
+    {
+     "main": "El túnel",
+     "p": 0.00051
+    },
+    {
+     "main": "Crónica de una muerte anunciada",
+     "p": 0.00044
+    }
+   ],
+   "decoys": [
+    "Les Misérables",
+    "Hamlet",
+    "War and Peace"
+   ]
+  },
+  {
+   "id": "spanish-language:famous-spanish-language-movie-or-tv-show",
+   "prompt": "Name a famous Spanish-language movie or TV show.",
+   "topic": "Culture: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Coco",
+     "p": 0.16
+    },
+    {
+     "main": "Roma",
+     "p": 0.13
+    },
+    {
+     "main": "Pan's Labyrinth",
+     "p": 0.12
+    },
+    {
+     "main": "Money Heist",
+     "aliases": [
+      "La casa de papel"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Narcos",
+     "p": 0.086
+    },
+    {
+     "main": "Elite",
+     "p": 0.074
+    },
+    {
+     "main": "Y tu mamá también",
+     "p": 0.038
+    },
+    {
+     "main": "El Chavo del Ocho",
+     "p": 0.033
+    },
+    {
+     "main": "Amores perros",
+     "p": 0.03
+    },
+    {
+     "main": "Volver",
+     "p": 0.027
+    },
+    {
+     "main": "Instinto",
+     "p": 0.024
+    },
+    {
+     "main": "The Secret in Their Eyes",
+     "p": 0.021
+    },
+    {
+     "main": "Todo sobre mi madre",
+     "p": 0.0019
+    },
+    {
+     "main": "El orfanato",
+     "p": 0.0016
+    },
+    {
+     "main": "Club de Cuervos",
+     "p": 0.0014
+    },
+    {
+     "main": "Las chicas del cable",
+     "p": 0.0012
+    },
+    {
+     "main": "Rebelde",
+     "p": 0.0011
+    },
+    {
+     "main": "Betty la fea",
+     "p": 0.00094
+    },
+    {
+     "main": "El Internado",
+     "p": 0.00082
+    },
+    {
+     "main": "Wild Tales",
+     "p": 0.00071
+    },
+    {
+     "main": "La Reina del Sur",
+     "p": 0.00062
+    },
+    {
+     "main": "Cuéntame cómo pasó",
+     "p": 0.00054
+    },
+    {
+     "main": "El Ministerio del Tiempo",
+     "p": 0.00047
+    },
+    {
+     "main": "Society of the Snow",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Titanic",
+    "Friends",
+    "The Office"
+   ]
+  },
+  {
+   "id": "spanish-language:historical-figure-from-spain-or-latin-america",
+   "prompt": "Name a historical figure from Spain or Latin America.",
+   "topic": "Culture: People",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Simón Bolívar",
+     "p": 0.16
+    },
+    {
+     "main": "Christopher Columbus",
+     "p": 0.13
+    },
+    {
+     "main": "Hernán Cortés",
+     "p": 0.12
+    },
+    {
+     "main": "Che Guevara",
+     "p": 0.1
+    },
+    {
+     "main": "Fidel Castro",
+     "p": 0.086
+    },
+    {
+     "main": "Pancho Villa",
+     "p": 0.074
+    },
+    {
+     "main": "Emiliano Zapata",
+     "p": 0.038
+    },
+    {
+     "main": "Francisco Pizarro",
+     "p": 0.033
+    },
+    {
+     "main": "Moctezuma",
+     "p": 0.03
+    },
+    {
+     "main": "José de San Martín",
+     "p": 0.026
+    },
+    {
+     "main": "Miguel Hidalgo",
+     "p": 0.024
+    },
+    {
+     "main": "Queen Isabella",
+     "p": 0.021
+    },
+    {
+     "main": "Benito Juárez",
+     "p": 0.0019
+    },
+    {
+     "main": "Eva Perón",
+     "p": 0.0016
+    },
+    {
+     "main": "Atahualpa",
+     "p": 0.0014
+    },
+    {
+     "main": "Túpac Amaru",
+     "p": 0.0012
+    },
+    {
+     "main": "José Martí",
+     "p": 0.0011
+    },
+    {
+     "main": "Bernardo O'Higgins",
+     "p": 0.00094
+    },
+    {
+     "main": "Francisco Franco",
+     "p": 0.00081
+    },
+    {
+     "main": "El Cid",
+     "p": 0.00071
+    },
+    {
+     "main": "King Ferdinand",
+     "p": 0.00062
+    },
+    {
+     "main": "La Malinche",
+     "p": 0.00054
+    },
+    {
+     "main": "Sor Juana Inés de la Cruz",
+     "p": 0.00047
+    },
+    {
+     "main": "Salvador Allende",
+     "p": 0.00041
+    },
+    {
+     "main": "Augusto Pinochet",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Napoleon",
+    "George Washington",
+    "Julius Caesar"
+   ]
+  },
+  {
+   "id": "spanish-language:hispanic-food-dish-by-country",
+   "prompt": "Name a Hispanic food dish by country.",
+   "topic": "Culture: Traditions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Tacos",
+     "p": 0.16
+    },
+    {
+     "main": "Paella",
+     "p": 0.13
+    },
+    {
+     "main": "Empanadas",
+     "p": 0.12
+    },
+    {
+     "main": "Tamales",
+     "p": 0.1
+    },
+    {
+     "main": "Arepas",
+     "p": 0.086
+    },
+    {
+     "main": "Ceviche",
+     "p": 0.074
+    },
+    {
+     "main": "Enchiladas",
+     "p": 0.038
+    },
+    {
+     "main": "Pupusas",
+     "p": 0.033
+    },
+    {
+     "main": "Tortilla española",
+     "p": 0.03
+    },
+    {
+     "main": "Gazpacho",
+     "p": 0.026
+    },
+    {
+     "main": "Mole",
+     "p": 0.024
+    },
+    {
+     "main": "Asado",
+     "p": 0.021
+    },
+    {
+     "main": "Lomo saltado",
+     "p": 0.0019
+    },
+    {
+     "main": "Bandeja paisa",
+     "p": 0.0016
+    },
+    {
+     "main": "Ropa vieja",
+     "p": 0.0014
+    },
+    {
+     "main": "Mofongo",
+     "p": 0.0012
+    },
+    {
+     "main": "Pabellón criollo",
+     "p": 0.0011
+    },
+    {
+     "main": "Sancocho",
+     "p": 0.00094
+    },
+    {
+     "main": "Chiles en nogada",
+     "p": 0.00081
+    },
+    {
+     "main": "Pozole",
+     "p": 0.00071
+    },
+    {
+     "main": "Gallo pinto",
+     "p": 0.00062
+    },
+    {
+     "main": "Choripán",
+     "p": 0.00054
+    },
+    {
+     "main": "Churrasco",
+     "p": 0.00047
+    },
+    {
+     "main": "Salteñas",
+     "p": 0.00041
+    },
+    {
+     "main": "Fabada",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Croissant",
+    "Sushi",
+    "Pizza"
+   ]
+  },
+  {
+   "id": "spanish-language:symbol-or-tradition-of-dia-de-los",
+   "prompt": "Name a symbol or tradition of Día de los Muertos.",
+   "topic": "Culture: Traditions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Calaveras",
+     "p": 0.16
+    },
+    {
+     "main": "Ofrenda",
+     "p": 0.13
+    },
+    {
+     "main": "Marigolds",
+     "aliases": [
+      "Cempasúchil"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Pan de muerto",
+     "p": 0.1
+    },
+    {
+     "main": "Sugar skulls",
+     "p": 0.086
+    },
+    {
+     "main": "La Catrina",
+     "p": 0.074
+    },
+    {
+     "main": "Altar",
+     "p": 0.038
+    },
+    {
+     "main": "Candles",
+     "p": 0.033
+    },
+    {
+     "main": "Papel picado",
+     "p": 0.03
+    },
+    {
+     "main": "Photos of loved ones",
+     "p": 0.027
+    },
+    {
+     "main": "Visiting graves",
+     "p": 0.024
+    },
+    {
+     "main": "Calacas",
+     "p": 0.021
+    },
+    {
+     "main": "Copal incense",
+     "p": 0.0019
+    },
+    {
+     "main": "Alebrijes",
+     "p": 0.0016
+    },
+    {
+     "main": "November 1 and 2",
+     "p": 0.0014
+    },
+    {
+     "main": "Día de los Angelitos",
+     "p": 0.0012
+    },
+    {
+     "main": "Mictlán",
+     "p": 0.0011
+    },
+    {
+     "main": "Xoloitzcuintli",
+     "p": 0.00094
+    },
+    {
+     "main": "Sal",
+     "p": 0.00082
+    },
+    {
+     "main": "Agua",
+     "p": 0.00071
+    },
+    {
+     "main": "Comparsas",
+     "p": 0.00062
+    },
+    {
+     "main": "Calaveras literarias",
+     "p": 0.00054
+    },
+    {
+     "main": "José Guadalupe Posada",
+     "p": 0.00047
+    },
+    {
+     "main": "Mictecacihuatl",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Christmas tree",
+    "Easter bunny",
+    "Fireworks on July 4"
+   ]
+  },
+  {
+   "id": "spanish-language:christmas-or-new-year-tradition-in-the",
+   "prompt": "Name a Christmas or New Year tradition in the Spanish-speaking world.",
+   "topic": "Culture: Traditions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Las Posadas",
+     "p": 0.16
+    },
+    {
+     "main": "Nochebuena",
+     "p": 0.13
+    },
+    {
+     "main": "Piñata",
+     "p": 0.12
+    },
+    {
+     "main": "Twelve grapes at midnight",
+     "aliases": [
+      "Doce uvas"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Día de los Reyes Magos",
+     "p": 0.086
+    },
+    {
+     "main": "Rosca de reyes",
+     "p": 0.074
+    },
+    {
+     "main": "Nacimiento",
+     "p": 0.038
+    },
+    {
+     "main": "Villancicos",
+     "p": 0.033
+    },
+    {
+     "main": "Aguinaldo",
+     "p": 0.03
+    },
+    {
+     "main": "Parrandas",
+     "p": 0.027
+    },
+    {
+     "main": "Misa de Gallo",
+     "p": 0.024
+    },
+    {
+     "main": "Turrón",
+     "p": 0.021
+    },
+    {
+     "main": "El Gordo lottery",
+     "p": 0.0019
+    },
+    {
+     "main": "Caga Tió",
+     "p": 0.0016
+    },
+    {
+     "main": "Año Viejo burning doll",
+     "p": 0.0014
+    },
+    {
+     "main": "Wearing yellow underwear",
+     "p": 0.0012
+    },
+    {
+     "main": "Running with a suitcase",
+     "p": 0.0011
+    },
+    {
+     "main": "Noche de las velitas",
+     "p": 0.00094
+    },
+    {
+     "main": "Pastorelas",
+     "p": 0.00082
+    },
+    {
+     "main": "Hallacas",
+     "p": 0.00071
+    },
+    {
+     "main": "Tamales at Christmas",
+     "p": 0.00062
+    },
+    {
+     "main": "Día de los Santos Inocentes",
+     "p": 0.00054
+    },
+    {
+     "main": "Lentejas for luck",
+     "p": 0.00047
+    },
+    {
+     "main": "Cabalgata de Reyes",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Thanksgiving turkey",
+    "Easter eggs",
+    "Fourth of July"
+   ]
+  },
+  {
+   "id": "spanish-language:festival-in-spain",
+   "prompt": "Name a festival in Spain.",
+   "topic": "Culture: Traditions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "La Tomatina",
+     "p": 0.16
+    },
+    {
+     "main": "Running of the Bulls",
+     "p": 0.13
+    },
+    {
+     "main": "San Fermín",
+     "p": 0.12
+    },
+    {
+     "main": "Las Fallas",
+     "p": 0.1
+    },
+    {
+     "main": "Semana Santa",
+     "p": 0.086
+    },
+    {
+     "main": "Feria de Abril",
+     "p": 0.074
+    },
+    {
+     "main": "Carnaval de Cádiz",
+     "p": 0.038
+    },
+    {
+     "main": "Moros y Cristianos",
+     "p": 0.033
+    },
+    {
+     "main": "La Mercè",
+     "p": 0.03
+    },
+    {
+     "main": "Sant Jordi",
+     "p": 0.027
+    },
+    {
+     "main": "Fiesta de San Isidro",
+     "p": 0.024
+    },
+    {
+     "main": "Batalla del Vino",
+     "p": 0.021
+    },
+    {
+     "main": "Noche de San Juan",
+     "p": 0.0019
+    },
+    {
+     "main": "Romería del Rocío",
+     "p": 0.0016
+    },
+    {
+     "main": "Castells",
+     "p": 0.0014
+    },
+    {
+     "main": "Corpus Christi in Toledo",
+     "p": 0.0012
+    },
+    {
+     "main": "Fiestas del Pilar",
+     "p": 0.0011
+    },
+    {
+     "main": "Patum de Berga",
+     "p": 0.00094
+    },
+    {
+     "main": "Haro Wine Battle",
+     "p": 0.00082
+    },
+    {
+     "main": "Carnaval de Tenerife",
+     "p": 0.00071
+    },
+    {
+     "main": "Festival de los Patios",
+     "p": 0.00062
+    },
+    {
+     "main": "Semana Grande",
+     "p": 0.00054
+    },
+    {
+     "main": "Feria de Málaga",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Oktoberfest",
+    "Mardi Gras in New Orleans",
+    "Diwali"
+   ]
+  },
+  {
+   "id": "spanish-language:hispanic-sport-or-game-tradition",
+   "prompt": "Name a Hispanic sport or game tradition.",
+   "topic": "Culture: Traditions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Soccer",
+     "aliases": [
+      "Fútbol"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Baseball",
+     "aliases": [
+      "Béisbol"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Bullfighting",
+     "aliases": [
+      "Corrida de toros"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Lucha libre",
+     "p": 0.11
+    },
+    {
+     "main": "Boxing",
+     "p": 0.094
+    },
+    {
+     "main": "Jai alai",
+     "p": 0.041
+    },
+    {
+     "main": "Pelota vasca",
+     "p": 0.037
+    },
+    {
+     "main": "Charrería",
+     "p": 0.033
+    },
+    {
+     "main": "Dominoes",
+     "p": 0.029
+    },
+    {
+     "main": "Polo in Argentina",
+     "p": 0.026
+    },
+    {
+     "main": "Pato",
+     "p": 0.023
+    },
+    {
+     "main": "Rodeo",
+     "p": 0.0021
+    },
+    {
+     "main": "Tejo",
+     "p": 0.0018
+    },
+    {
+     "main": "Basque rural sports",
+     "p": 0.0016
+    },
+    {
+     "main": "Calcio",
+     "p": 0.0014
+    },
+    {
+     "main": "Lotería game",
+     "p": 0.0012
+    },
+    {
+     "main": "Trompo",
+     "p": 0.001
+    },
+    {
+     "main": "Balero",
+     "p": 0.00089
+    },
+    {
+     "main": "Rayuela",
+     "p": 0.00078
+    },
+    {
+     "main": "Petanca",
+     "p": 0.00068
+    },
+    {
+     "main": "Futsal",
+     "p": 0.00059
+    },
+    {
+     "main": "Cockfighting",
+     "p": 0.00051
+    },
+    {
+     "main": "Sapo",
+     "p": 0.00044
+    }
+   ],
+   "decoys": [
+    "Cricket",
+    "Sumo",
+    "Curling"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-about-music-or-musical-instruments",
+   "prompt": "Name a Spanish word about music or musical instruments.",
+   "topic": "Vocabulary: Media",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Guitarra",
+     "p": 0.16
+    },
+    {
+     "main": "Piano",
+     "p": 0.13
+    },
+    {
+     "main": "Canción",
+     "p": 0.12
+    },
+    {
+     "main": "Música",
+     "p": 0.1
+    },
+    {
+     "main": "Tambor",
+     "p": 0.086
+    },
+    {
+     "main": "Violín",
+     "p": 0.074
+    },
+    {
+     "main": "Trompeta",
+     "p": 0.038
+    },
+    {
+     "main": "Flauta",
+     "p": 0.033
+    },
+    {
+     "main": "Banda",
+     "p": 0.03
+    },
+    {
+     "main": "Cantante",
+     "p": 0.026
+    },
+    {
+     "main": "Batería",
+     "p": 0.024
+    },
+    {
+     "main": "Maracas",
+     "p": 0.021
+    },
+    {
+     "main": "Bongó",
+     "p": 0.0019
+    },
+    {
+     "main": "Charango",
+     "p": 0.0016
+    },
+    {
+     "main": "Acordeón",
+     "p": 0.0014
+    },
+    {
+     "main": "Arpa",
+     "p": 0.0012
+    },
+    {
+     "main": "Marimba",
+     "p": 0.0011
+    },
+    {
+     "main": "Bajo",
+     "p": 0.00094
+    },
+    {
+     "main": "Concierto",
+     "p": 0.00081
+    },
+    {
+     "main": "Ritmo",
+     "p": 0.00071
+    },
+    {
+     "main": "Letra",
+     "p": 0.00062
+    },
+    {
+     "main": "Coro",
+     "p": 0.00054
+    },
+    {
+     "main": "Guitarrón",
+     "p": 0.00047
+    },
+    {
+     "main": "Cajón",
+     "p": 0.00041
+    },
+    {
+     "main": "Güiro",
+     "p": 0.00035
+    },
+    {
+     "main": "Zampoña",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Chanson",
+    "Lied",
+    "Canzone"
+   ]
+  },
+  {
+   "id": "spanish-language:pair-of-spanish-opposite-adjectives",
+   "prompt": "Name a pair of Spanish opposite adjectives.",
+   "topic": "Vocabulary: Opposites",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Grande y pequeño",
+     "p": 0.16
+    },
+    {
+     "main": "Alto y bajo",
+     "p": 0.13
+    },
+    {
+     "main": "Bueno y malo",
+     "p": 0.12
+    },
+    {
+     "main": "Rápido y lento",
+     "p": 0.1
+    },
+    {
+     "main": "Caliente y frío",
+     "p": 0.086
+    },
+    {
+     "main": "Feliz y triste",
+     "p": 0.074
+    },
+    {
+     "main": "Nuevo y viejo",
+     "p": 0.038
+    },
+    {
+     "main": "Rico y pobre",
+     "p": 0.033
+    },
+    {
+     "main": "Fácil y difícil",
+     "p": 0.03
+    },
+    {
+     "main": "Limpio y sucio",
+     "p": 0.027
+    },
+    {
+     "main": "Abierto y cerrado",
+     "p": 0.024
+    },
+    {
+     "main": "Largo y corto",
+     "p": 0.021
+    },
+    {
+     "main": "Gordo y delgado",
+     "p": 0.0019
+    },
+    {
+     "main": "Joven y viejo",
+     "p": 0.0016
+    },
+    {
+     "main": "Claro y oscuro",
+     "p": 0.0014
+    },
+    {
+     "main": "Lleno y vacío",
+     "p": 0.0012
+    },
+    {
+     "main": "Fuerte y débil",
+     "p": 0.0011
+    },
+    {
+     "main": "Caro y barato",
+     "p": 0.00094
+    },
+    {
+     "main": "Ruidoso y silencioso",
+     "p": 0.00082
+    },
+    {
+     "main": "Duro y blando",
+     "p": 0.00071
+    },
+    {
+     "main": "Mojado y seco",
+     "p": 0.00062
+    },
+    {
+     "main": "Cerca y lejos",
+     "p": 0.00054
+    },
+    {
+     "main": "Temprano y tarde",
+     "p": 0.00047
+    },
+    {
+     "main": "Simpático y antipático",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Grand et petit",
+    "Groß und klein",
+    "Grande e piccolo"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-shape-or-material",
+   "prompt": "Name a Spanish word for a shape or material.",
+   "topic": "Vocabulary: Opposites",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Círculo",
+     "p": 0.16
+    },
+    {
+     "main": "Cuadrado",
+     "p": 0.13
+    },
+    {
+     "main": "Triángulo",
+     "p": 0.12
+    },
+    {
+     "main": "Madera",
+     "p": 0.1
+    },
+    {
+     "main": "Metal",
+     "p": 0.086
+    },
+    {
+     "main": "Plástico",
+     "p": 0.074
+    },
+    {
+     "main": "Rectángulo",
+     "p": 0.038
+    },
+    {
+     "main": "Estrella",
+     "p": 0.033
+    },
+    {
+     "main": "Corazón",
+     "p": 0.03
+    },
+    {
+     "main": "Vidrio",
+     "p": 0.026
+    },
+    {
+     "main": "Papel",
+     "p": 0.024
+    },
+    {
+     "main": "Algodón",
+     "p": 0.021
+    },
+    {
+     "main": "Óvalo",
+     "p": 0.0019
+    },
+    {
+     "main": "Rombo",
+     "p": 0.0016
+    },
+    {
+     "main": "Esfera",
+     "p": 0.0014
+    },
+    {
+     "main": "Cubo",
+     "p": 0.0012
+    },
+    {
+     "main": "Pirámide",
+     "p": 0.0011
+    },
+    {
+     "main": "Cuero",
+     "p": 0.00094
+    },
+    {
+     "main": "Seda",
+     "p": 0.00081
+    },
+    {
+     "main": "Lana",
+     "p": 0.00071
+    },
+    {
+     "main": "Piedra",
+     "p": 0.00062
+    },
+    {
+     "main": "Oro",
+     "p": 0.00054
+    },
+    {
+     "main": "Plata",
+     "p": 0.00047
+    },
+    {
+     "main": "Cartón",
+     "p": 0.00041
+    },
+    {
+     "main": "Hierro",
+     "p": 0.00035
+    },
+    {
+     "main": "Acero",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Cercle",
+    "Kreis",
+    "Cerchio"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-tool-or-something",
+   "prompt": "Name a Spanish word for a tool or something in a toolbox.",
+   "topic": "Vocabulary: Opposites",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Martillo",
+     "p": 0.16
+    },
+    {
+     "main": "Destornillador",
+     "p": 0.13
+    },
+    {
+     "main": "Clavo",
+     "p": 0.12
+    },
+    {
+     "main": "Sierra",
+     "p": 0.1
+    },
+    {
+     "main": "Tornillo",
+     "p": 0.086
+    },
+    {
+     "main": "Llave inglesa",
+     "p": 0.074
+    },
+    {
+     "main": "Taladro",
+     "p": 0.038
+    },
+    {
+     "main": "Alicates",
+     "p": 0.033
+    },
+    {
+     "main": "Cinta métrica",
+     "p": 0.03
+    },
+    {
+     "main": "Pala",
+     "p": 0.026
+    },
+    {
+     "main": "Escalera",
+     "p": 0.024
+    },
+    {
+     "main": "Pegamento",
+     "p": 0.021
+    },
+    {
+     "main": "Lija",
+     "p": 0.0019
+    },
+    {
+     "main": "Tuerca",
+     "p": 0.0016
+    },
+    {
+     "main": "Cincel",
+     "p": 0.0014
+    },
+    {
+     "main": "Hacha",
+     "p": 0.0012
+    },
+    {
+     "main": "Rastrillo",
+     "p": 0.0011
+    },
+    {
+     "main": "Linterna",
+     "p": 0.00094
+    },
+    {
+     "main": "Cinta adhesiva",
+     "p": 0.00081
+    },
+    {
+     "main": "Nivel",
+     "p": 0.00071
+    },
+    {
+     "main": "Pinzas",
+     "p": 0.00062
+    },
+    {
+     "main": "Brocha",
+     "p": 0.00054
+    },
+    {
+     "main": "Manguera",
+     "p": 0.00047
+    },
+    {
+     "main": "Desarmador",
+     "p": 0.00041
+    },
+    {
+     "main": "Serrucho",
+     "p": 0.00035
+    },
+    {
+     "main": "Carretilla",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Marteau",
+    "Hammer",
+    "Martello"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-something-at-a-hotel",
+   "prompt": "Name a Spanish word for something at a hotel.",
+   "topic": "Vocabulary: Travel",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Habitación",
+     "p": 0.16
+    },
+    {
+     "main": "Llave",
+     "p": 0.13
+    },
+    {
+     "main": "Recepción",
+     "p": 0.12
+    },
+    {
+     "main": "Cama",
+     "p": 0.1
+    },
+    {
+     "main": "Ascensor",
+     "p": 0.086
+    },
+    {
+     "main": "Piscina",
+     "p": 0.074
+    },
+    {
+     "main": "Reservación",
+     "p": 0.038
+    },
+    {
+     "main": "Reserva",
+     "p": 0.033
+    },
+    {
+     "main": "Huésped",
+     "p": 0.03
+    },
+    {
+     "main": "Botones",
+     "p": 0.026
+    },
+    {
+     "main": "Servicio a la habitación",
+     "p": 0.024
+    },
+    {
+     "main": "Cuarto doble",
+     "p": 0.021
+    },
+    {
+     "main": "Habitación sencilla",
+     "p": 0.0019
+    },
+    {
+     "main": "Vestíbulo",
+     "p": 0.0016
+    },
+    {
+     "main": "Conserje",
+     "p": 0.0014
+    },
+    {
+     "main": "Desayuno incluido",
+     "p": 0.0012
+    },
+    {
+     "main": "Toallas",
+     "p": 0.0011
+    },
+    {
+     "main": "Caja fuerte",
+     "p": 0.00094
+    },
+    {
+     "main": "Aire acondicionado",
+     "p": 0.00081
+    },
+    {
+     "main": "Elevador",
+     "p": 0.00071
+    },
+    {
+     "main": "Registro",
+     "p": 0.00062
+    },
+    {
+     "main": "Salida",
+     "p": 0.00054
+    },
+    {
+     "main": "Factura",
+     "p": 0.00047
+    },
+    {
+     "main": "Wifi gratis",
+     "p": 0.00041
+    },
+    {
+     "main": "Mucama",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Chambre",
+    "Zimmer",
+    "Camera"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-phrase-for-asking-or-giving-directions",
+   "prompt": "Name a Spanish phrase for asking or giving directions.",
+   "topic": "Vocabulary: Travel",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "¿Dónde está...?",
+     "p": 0.16
+    },
+    {
+     "main": "A la derecha",
+     "p": 0.13
+    },
+    {
+     "main": "A la izquierda",
+     "p": 0.12
+    },
+    {
+     "main": "Todo recto",
+     "p": 0.1
+    },
+    {
+     "main": "Derecho",
+     "p": 0.086
+    },
+    {
+     "main": "Cerca",
+     "p": 0.074
+    },
+    {
+     "main": "Lejos",
+     "p": 0.038
+    },
+    {
+     "main": "Dobla",
+     "p": 0.033
+    },
+    {
+     "main": "Gira",
+     "p": 0.03
+    },
+    {
+     "main": "Sigue",
+     "p": 0.026
+    },
+    {
+     "main": "Al lado de",
+     "p": 0.024
+    },
+    {
+     "main": "Enfrente de",
+     "p": 0.021
+    },
+    {
+     "main": "Cruza la calle",
+     "p": 0.0019
+    },
+    {
+     "main": "En la esquina",
+     "p": 0.0016
+    },
+    {
+     "main": "Detrás de",
+     "p": 0.0014
+    },
+    {
+     "main": "Delante de",
+     "p": 0.0012
+    },
+    {
+     "main": "Entre",
+     "p": 0.0011
+    },
+    {
+     "main": "Junto a",
+     "p": 0.00094
+    },
+    {
+     "main": "A dos cuadras",
+     "p": 0.00081
+    },
+    {
+     "main": "¿Cómo llego a...?",
+     "p": 0.00071
+    },
+    {
+     "main": "Al final de la calle",
+     "p": 0.00062
+    },
+    {
+     "main": "Por aquí",
+     "p": 0.00054
+    },
+    {
+     "main": "Por allá",
+     "p": 0.00047
+    },
+    {
+     "main": "Norte",
+     "p": 0.00041
+    },
+    {
+     "main": "Sur",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "À droite",
+    "Links",
+    "A sinistra"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-part-of-a",
+   "prompt": "Name a Spanish word for a part of a car or for driving.",
+   "topic": "Vocabulary: Travel",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Volante",
+     "p": 0.16
+    },
+    {
+     "main": "Llanta",
+     "p": 0.13
+    },
+    {
+     "main": "Rueda",
+     "p": 0.12
+    },
+    {
+     "main": "Motor",
+     "p": 0.1
+    },
+    {
+     "main": "Freno",
+     "p": 0.086
+    },
+    {
+     "main": "Gasolina",
+     "p": 0.074
+    },
+    {
+     "main": "Puerta",
+     "p": 0.038
+    },
+    {
+     "main": "Ventana",
+     "p": 0.033
+    },
+    {
+     "main": "Cinturón de seguridad",
+     "p": 0.03
+    },
+    {
+     "main": "Licencia de manejar",
+     "p": 0.026
+    },
+    {
+     "main": "Manejar",
+     "p": 0.024
+    },
+    {
+     "main": "Conducir",
+     "p": 0.021
+    },
+    {
+     "main": "Parabrisas",
+     "p": 0.0019
+    },
+    {
+     "main": "Maletero",
+     "p": 0.0016
+    },
+    {
+     "main": "Cajuela",
+     "p": 0.0014
+    },
+    {
+     "main": "Baúl",
+     "p": 0.0012
+    },
+    {
+     "main": "Faros",
+     "p": 0.0011
+    },
+    {
+     "main": "Acelerador",
+     "p": 0.00094
+    },
+    {
+     "main": "Espejo retrovisor",
+     "p": 0.00081
+    },
+    {
+     "main": "Capó",
+     "p": 0.00071
+    },
+    {
+     "main": "Matrícula",
+     "p": 0.00062
+    },
+    {
+     "main": "Placa",
+     "p": 0.00054
+    },
+    {
+     "main": "Bocina",
+     "p": 0.00047
+    },
+    {
+     "main": "Claxon",
+     "p": 0.00041
+    },
+    {
+     "main": "Embrague",
+     "p": 0.00035
+    },
+    {
+     "main": "Gasolinera",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Volant",
+    "Lenkrad",
+    "Sterzo"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-school-person-or",
+   "prompt": "Name a Spanish word for a school person or place.",
+   "topic": "Vocabulary: School",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Maestro",
+     "p": 0.16
+    },
+    {
+     "main": "Profesor",
+     "p": 0.13
+    },
+    {
+     "main": "Estudiante",
+     "p": 0.12
+    },
+    {
+     "main": "Director",
+     "p": 0.1
+    },
+    {
+     "main": "Biblioteca",
+     "p": 0.086
+    },
+    {
+     "main": "Cafetería",
+     "p": 0.074
+    },
+    {
+     "main": "Gimnasio",
+     "p": 0.038
+    },
+    {
+     "main": "Pasillo",
+     "p": 0.033
+    },
+    {
+     "main": "Oficina",
+     "p": 0.03
+    },
+    {
+     "main": "Alumno",
+     "p": 0.026
+    },
+    {
+     "main": "Consejero",
+     "p": 0.024
+    },
+    {
+     "main": "Enfermera",
+     "p": 0.021
+    },
+    {
+     "main": "Auditorio",
+     "p": 0.0019
+    },
+    {
+     "main": "Laboratorio",
+     "p": 0.0016
+    },
+    {
+     "main": "Patio",
+     "p": 0.0014
+    },
+    {
+     "main": "Salón de clase",
+     "p": 0.0012
+    },
+    {
+     "main": "Aula",
+     "p": 0.0011
+    },
+    {
+     "main": "Bibliotecario",
+     "p": 0.00094
+    },
+    {
+     "main": "Conserje",
+     "p": 0.00081
+    },
+    {
+     "main": "Secretaria",
+     "p": 0.00071
+    },
+    {
+     "main": "Entrenador",
+     "p": 0.00062
+    },
+    {
+     "main": "Casillero",
+     "p": 0.00054
+    },
+    {
+     "main": "Taquilla",
+     "p": 0.00047
+    },
+    {
+     "main": "Cancha",
+     "p": 0.00041
+    },
+    {
+     "main": "Rector",
+     "p": 0.00035
+    },
+    {
+     "main": "Comedor",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "École",
+    "Schule",
+    "Scuola"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-verb-used-at-school",
+   "prompt": "Name a Spanish verb used at school.",
+   "topic": "Vocabulary: School",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Estudiar",
+     "p": 0.16
+    },
+    {
+     "main": "Aprender",
+     "p": 0.13
+    },
+    {
+     "main": "Leer",
+     "p": 0.12
+    },
+    {
+     "main": "Escribir",
+     "p": 0.1
+    },
+    {
+     "main": "Enseñar",
+     "p": 0.086
+    },
+    {
+     "main": "Hablar",
+     "p": 0.074
+    },
+    {
+     "main": "Escuchar",
+     "p": 0.038
+    },
+    {
+     "main": "Contestar",
+     "p": 0.033
+    },
+    {
+     "main": "Preguntar",
+     "p": 0.03
+    },
+    {
+     "main": "Dibujar",
+     "p": 0.026
+    },
+    {
+     "main": "Sacar buenas notas",
+     "p": 0.024
+    },
+    {
+     "main": "Tomar apuntes",
+     "p": 0.021
+    },
+    {
+     "main": "Repasar",
+     "p": 0.0019
+    },
+    {
+     "main": "Investigar",
+     "p": 0.0016
+    },
+    {
+     "main": "Entregar la tarea",
+     "p": 0.0014
+    },
+    {
+     "main": "Memorizar",
+     "p": 0.0012
+    },
+    {
+     "main": "Calcular",
+     "p": 0.0011
+    },
+    {
+     "main": "Explicar",
+     "p": 0.00094
+    },
+    {
+     "main": "Comprender",
+     "p": 0.00081
+    },
+    {
+     "main": "Copiar",
+     "p": 0.00071
+    },
+    {
+     "main": "Aprobar",
+     "p": 0.00062
+    },
+    {
+     "main": "Reprobar",
+     "p": 0.00054
+    },
+    {
+     "main": "Suspender",
+     "p": 0.00047
+    },
+    {
+     "main": "Graduarse",
+     "p": 0.00041
+    },
+    {
+     "main": "Practicar",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Étudier",
+    "Lernen",
+    "Studiare"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-verb-for-something-you-do-for",
+   "prompt": "Name a Spanish verb for something you do for fun.",
+   "topic": "Vocabulary: Feelings and Actions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Jugar",
+     "p": 0.16
+    },
+    {
+     "main": "Bailar",
+     "p": 0.13
+    },
+    {
+     "main": "Cantar",
+     "p": 0.12
+    },
+    {
+     "main": "Nadar",
+     "p": 0.1
+    },
+    {
+     "main": "Leer",
+     "p": 0.086
+    },
+    {
+     "main": "Ver la televisión",
+     "p": 0.074
+    },
+    {
+     "main": "Escuchar música",
+     "p": 0.038
+    },
+    {
+     "main": "Ir al cine",
+     "p": 0.033
+    },
+    {
+     "main": "Montar en bicicleta",
+     "p": 0.03
+    },
+    {
+     "main": "Pasear",
+     "p": 0.027
+    },
+    {
+     "main": "Dibujar",
+     "p": 0.024
+    },
+    {
+     "main": "Patinar",
+     "p": 0.021
+    },
+    {
+     "main": "Tocar la guitarra",
+     "p": 0.0019
+    },
+    {
+     "main": "Hacer senderismo",
+     "p": 0.0016
+    },
+    {
+     "main": "Pescar",
+     "p": 0.0014
+    },
+    {
+     "main": "Acampar",
+     "p": 0.0012
+    },
+    {
+     "main": "Jugar videojuegos",
+     "p": 0.0011
+    },
+    {
+     "main": "Ir de compras",
+     "p": 0.00094
+    },
+    {
+     "main": "Salir con amigos",
+     "p": 0.00082
+    },
+    {
+     "main": "Tomar fotos",
+     "p": 0.00071
+    },
+    {
+     "main": "Esquiar",
+     "p": 0.00062
+    },
+    {
+     "main": "Navegar por internet",
+     "p": 0.00054
+    },
+    {
+     "main": "Cocinar",
+     "p": 0.00047
+    },
+    {
+     "main": "Pintar",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Danser",
+    "Tanzen",
+    "Ballare"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-verb-for-an-action-with-the",
+   "prompt": "Name a Spanish verb for an action with the body.",
+   "topic": "Vocabulary: Feelings and Actions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Caminar",
+     "p": 0.16
+    },
+    {
+     "main": "Correr",
+     "p": 0.13
+    },
+    {
+     "main": "Saltar",
+     "p": 0.12
+    },
+    {
+     "main": "Sentarse",
+     "p": 0.1
+    },
+    {
+     "main": "Dormir",
+     "p": 0.086
+    },
+    {
+     "main": "Comer",
+     "p": 0.074
+    },
+    {
+     "main": "Abrazar",
+     "p": 0.038
+    },
+    {
+     "main": "Besar",
+     "p": 0.033
+    },
+    {
+     "main": "Tocar",
+     "p": 0.03
+    },
+    {
+     "main": "Respirar",
+     "p": 0.026
+    },
+    {
+     "main": "Llorar",
+     "p": 0.024
+    },
+    {
+     "main": "Reír",
+     "p": 0.021
+    },
+    {
+     "main": "Estornudar",
+     "p": 0.0019
+    },
+    {
+     "main": "Toser",
+     "p": 0.0016
+    },
+    {
+     "main": "Bostezar",
+     "p": 0.0014
+    },
+    {
+     "main": "Sonreír",
+     "p": 0.0012
+    },
+    {
+     "main": "Parpadear",
+     "p": 0.0011
+    },
+    {
+     "main": "Aplaudir",
+     "p": 0.00094
+    },
+    {
+     "main": "Gritar",
+     "p": 0.00081
+    },
+    {
+     "main": "Susurrar",
+     "p": 0.00071
+    },
+    {
+     "main": "Patear",
+     "p": 0.00062
+    },
+    {
+     "main": "Empujar",
+     "p": 0.00054
+    },
+    {
+     "main": "Jalar",
+     "p": 0.00047
+    },
+    {
+     "main": "Tirar",
+     "p": 0.00041
+    },
+    {
+     "main": "Agacharse",
+     "p": 0.00035
+    },
+    {
+     "main": "Arrodillarse",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Marcher",
+    "Laufen",
+    "Camminare"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-or-phrase-that-triggers-the",
+   "prompt": "Name a Spanish word or phrase that triggers the imperfect tense.",
+   "topic": "Grammar: Usage",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Siempre",
+     "p": 0.16
+    },
+    {
+     "main": "Todos los días",
+     "p": 0.13
+    },
+    {
+     "main": "Mientras",
+     "p": 0.12
+    },
+    {
+     "main": "Cuando era niño",
+     "p": 0.1
+    },
+    {
+     "main": "De niño",
+     "p": 0.086
+    },
+    {
+     "main": "A menudo",
+     "p": 0.074
+    },
+    {
+     "main": "Generalmente",
+     "p": 0.038
+    },
+    {
+     "main": "Frecuentemente",
+     "p": 0.033
+    },
+    {
+     "main": "Cada día",
+     "p": 0.03
+    },
+    {
+     "main": "Normalmente",
+     "p": 0.027
+    },
+    {
+     "main": "Antes",
+     "p": 0.024
+    },
+    {
+     "main": "Usualmente",
+     "p": 0.021
+    },
+    {
+     "main": "Por lo general",
+     "p": 0.0019
+    },
+    {
+     "main": "Muchas veces",
+     "p": 0.0016
+    },
+    {
+     "main": "A veces",
+     "p": 0.0014
+    },
+    {
+     "main": "De vez en cuando",
+     "p": 0.0012
+    },
+    {
+     "main": "Todas las semanas",
+     "p": 0.0011
+    },
+    {
+     "main": "Soler",
+     "p": 0.00094
+    },
+    {
+     "main": "Era una vez",
+     "p": 0.00082
+    },
+    {
+     "main": "Había una vez",
+     "p": 0.00071
+    },
+    {
+     "main": "Los lunes",
+     "p": 0.00062
+    },
+    {
+     "main": "En aquella época",
+     "p": 0.00054
+    },
+    {
+     "main": "Habitualmente",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Ayer",
+    "Anoche",
+    "De repente"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-or-phrase-that-triggers-the-2",
+   "prompt": "Name a Spanish word or phrase that triggers the preterite tense.",
+   "topic": "Grammar: Usage",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Ayer",
+     "p": 0.16
+    },
+    {
+     "main": "Anoche",
+     "p": 0.13
+    },
+    {
+     "main": "De repente",
+     "p": 0.12
+    },
+    {
+     "main": "La semana pasada",
+     "p": 0.1
+    },
+    {
+     "main": "El año pasado",
+     "p": 0.086
+    },
+    {
+     "main": "Una vez",
+     "p": 0.074
+    },
+    {
+     "main": "Anteayer",
+     "p": 0.038
+    },
+    {
+     "main": "Hace dos días",
+     "p": 0.033
+    },
+    {
+     "main": "El lunes pasado",
+     "p": 0.03
+    },
+    {
+     "main": "En 1990",
+     "p": 0.027
+    },
+    {
+     "main": "De pronto",
+     "p": 0.024
+    },
+    {
+     "main": "Finalmente",
+     "p": 0.021
+    },
+    {
+     "main": "Esta mañana",
+     "p": 0.0019
+    },
+    {
+     "main": "Primero",
+     "p": 0.0016
+    },
+    {
+     "main": "Luego",
+     "p": 0.0014
+    },
+    {
+     "main": "Entonces",
+     "p": 0.0012
+    },
+    {
+     "main": "Por fin",
+     "p": 0.0011
+    },
+    {
+     "main": "Inmediatamente",
+     "p": 0.00094
+    },
+    {
+     "main": "En ese momento",
+     "p": 0.00082
+    },
+    {
+     "main": "El otro día",
+     "p": 0.00071
+    },
+    {
+     "main": "Al final",
+     "p": 0.00062
+    },
+    {
+     "main": "Durante dos horas",
+     "p": 0.00054
+    },
+    {
+     "main": "Ya",
+     "p": 0.00047
+    },
+    {
+     "main": "Súbitamente",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Siempre",
+    "Todos los días",
+    "Mientras"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-indefinite-or-negative-word",
+   "prompt": "Name a Spanish indefinite or negative word.",
+   "topic": "Grammar: Usage",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Nada",
+     "p": 0.16
+    },
+    {
+     "main": "Nadie",
+     "p": 0.13
+    },
+    {
+     "main": "Nunca",
+     "p": 0.12
+    },
+    {
+     "main": "Algo",
+     "p": 0.1
+    },
+    {
+     "main": "Alguien",
+     "p": 0.086
+    },
+    {
+     "main": "Siempre",
+     "p": 0.074
+    },
+    {
+     "main": "Jamás",
+     "p": 0.038
+    },
+    {
+     "main": "Ninguno",
+     "p": 0.033
+    },
+    {
+     "main": "Alguno",
+     "p": 0.03
+    },
+    {
+     "main": "Tampoco",
+     "p": 0.027
+    },
+    {
+     "main": "También",
+     "p": 0.024
+    },
+    {
+     "main": "Ni",
+     "p": 0.021
+    },
+    {
+     "main": "Ningún",
+     "p": 0.0019
+    },
+    {
+     "main": "Algún",
+     "p": 0.0016
+    },
+    {
+     "main": "Ni siquiera",
+     "p": 0.0014
+    },
+    {
+     "main": "Ni... ni",
+     "p": 0.0012
+    },
+    {
+     "main": "O... o",
+     "p": 0.0011
+    },
+    {
+     "main": "Cualquier",
+     "p": 0.00094
+    },
+    {
+     "main": "Cualquiera",
+     "p": 0.00082
+    },
+    {
+     "main": "Algunas veces",
+     "p": 0.00071
+    },
+    {
+     "main": "En ninguna parte",
+     "p": 0.00062
+    },
+    {
+     "main": "En alguna parte",
+     "p": 0.00054
+    },
+    {
+     "main": "Todavía no",
+     "p": 0.00047
+    },
+    {
+     "main": "Ya no",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Rien",
+    "Nichts",
+    "Niente"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-possessive-word",
+   "prompt": "Name a Spanish possessive word.",
+   "topic": "Grammar: Usage",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mi",
+     "p": 0.16
+    },
+    {
+     "main": "Tu",
+     "p": 0.13
+    },
+    {
+     "main": "Su",
+     "p": 0.12
+    },
+    {
+     "main": "Nuestro",
+     "p": 0.1
+    },
+    {
+     "main": "Mío",
+     "p": 0.086
+    },
+    {
+     "main": "Tuyo",
+     "p": 0.074
+    },
+    {
+     "main": "Suyo",
+     "p": 0.038
+    },
+    {
+     "main": "Nuestra",
+     "p": 0.033
+    },
+    {
+     "main": "Mis",
+     "p": 0.03
+    },
+    {
+     "main": "Tus",
+     "p": 0.026
+    },
+    {
+     "main": "Sus",
+     "p": 0.024
+    },
+    {
+     "main": "Vuestro",
+     "p": 0.021
+    },
+    {
+     "main": "Mía",
+     "p": 0.0019
+    },
+    {
+     "main": "Tuya",
+     "p": 0.0016
+    },
+    {
+     "main": "Suya",
+     "p": 0.0014
+    },
+    {
+     "main": "Nuestros",
+     "p": 0.0012
+    },
+    {
+     "main": "Nuestras",
+     "p": 0.0011
+    },
+    {
+     "main": "Vuestra",
+     "p": 0.00094
+    },
+    {
+     "main": "Míos",
+     "p": 0.00081
+    },
+    {
+     "main": "Tuyos",
+     "p": 0.00071
+    },
+    {
+     "main": "El mío",
+     "p": 0.00062
+    },
+    {
+     "main": "La tuya",
+     "p": 0.00054
+    },
+    {
+     "main": "Los nuestros",
+     "p": 0.00047
+    },
+    {
+     "main": "De él",
+     "p": 0.00041
+    },
+    {
+     "main": "De ella",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Mon",
+    "Mein",
+    "Meu"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-demonstrative-word",
+   "prompt": "Name a Spanish demonstrative word.",
+   "topic": "Grammar: Usage",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Este",
+     "p": 0.16
+    },
+    {
+     "main": "Esta",
+     "p": 0.13
+    },
+    {
+     "main": "Ese",
+     "p": 0.12
+    },
+    {
+     "main": "Esa",
+     "p": 0.1
+    },
+    {
+     "main": "Aquel",
+     "p": 0.086
+    },
+    {
+     "main": "Aquella",
+     "p": 0.074
+    },
+    {
+     "main": "Estos",
+     "p": 0.038
+    },
+    {
+     "main": "Estas",
+     "p": 0.033
+    },
+    {
+     "main": "Esos",
+     "p": 0.03
+    },
+    {
+     "main": "Esas",
+     "p": 0.027
+    },
+    {
+     "main": "Aquellos",
+     "p": 0.024
+    },
+    {
+     "main": "Aquellas",
+     "p": 0.021
+    },
+    {
+     "main": "Esto",
+     "p": 0.0019
+    },
+    {
+     "main": "Eso",
+     "p": 0.0016
+    },
+    {
+     "main": "Aquello",
+     "p": 0.0014
+    },
+    {
+     "main": "Acá",
+     "p": 0.0012
+    },
+    {
+     "main": "Allá",
+     "p": 0.0011
+    },
+    {
+     "main": "Aquí",
+     "p": 0.00094
+    },
+    {
+     "main": "Ahí",
+     "p": 0.00082
+    },
+    {
+     "main": "Allí",
+     "p": 0.00071
+    },
+    {
+     "main": "Tal",
+     "p": 0.00062
+    },
+    {
+     "main": "Semejante",
+     "p": 0.00054
+    },
+    {
+     "main": "Dicho",
+     "p": 0.00047
+    },
+    {
+     "main": "Mismo",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ce",
+    "Dieser",
+    "Questo"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-how-much-or-an",
+   "prompt": "Name a Spanish word for \"how much\" or an amount word.",
+   "topic": "Grammar: Usage",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mucho",
+     "p": 0.16
+    },
+    {
+     "main": "Poco",
+     "p": 0.13
+    },
+    {
+     "main": "Más",
+     "p": 0.12
+    },
+    {
+     "main": "Menos",
+     "p": 0.1
+    },
+    {
+     "main": "Bastante",
+     "p": 0.086
+    },
+    {
+     "main": "Demasiado",
+     "p": 0.074
+    },
+    {
+     "main": "Cuánto",
+     "p": 0.038
+    },
+    {
+     "main": "Algunos",
+     "p": 0.033
+    },
+    {
+     "main": "Varios",
+     "p": 0.03
+    },
+    {
+     "main": "Todo",
+     "p": 0.026
+    },
+    {
+     "main": "Medio",
+     "p": 0.024
+    },
+    {
+     "main": "Unos",
+     "p": 0.021
+    },
+    {
+     "main": "Muchísimo",
+     "p": 0.0019
+    },
+    {
+     "main": "Poquito",
+     "p": 0.0016
+    },
+    {
+     "main": "Suficiente",
+     "p": 0.0014
+    },
+    {
+     "main": "Tanto",
+     "p": 0.0012
+    },
+    {
+     "main": "Cada",
+     "p": 0.0011
+    },
+    {
+     "main": "Ambos",
+     "p": 0.00094
+    },
+    {
+     "main": "Un montón",
+     "p": 0.00081
+    },
+    {
+     "main": "La mitad",
+     "p": 0.00071
+    },
+    {
+     "main": "Docena",
+     "p": 0.00062
+    },
+    {
+     "main": "Par",
+     "p": 0.00054
+    },
+    {
+     "main": "Ningún",
+     "p": 0.00047
+    },
+    {
+     "main": "Otro",
+     "p": 0.00041
+    },
+    {
+     "main": "Casi",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Beaucoup",
+    "Viel",
+    "Molto"
+   ]
+  },
+  {
+   "id": "spanish-language:common-spanish-exclamation-or-interjection",
+   "prompt": "Name a common Spanish exclamation or interjection.",
+   "topic": "Vocabulary: Expressions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "¡Ay!",
+     "p": 0.16
+    },
+    {
+     "main": "¡Ole!",
+     "p": 0.13
+    },
+    {
+     "main": "¡Qué bien!",
+     "p": 0.12
+    },
+    {
+     "main": "¡Vamos!",
+     "p": 0.1
+    },
+    {
+     "main": "¡Dios mío!",
+     "p": 0.086
+    },
+    {
+     "main": "¡Caramba!",
+     "p": 0.074
+    },
+    {
+     "main": "¡Órale!",
+     "p": 0.038
+    },
+    {
+     "main": "¡Híjole!",
+     "p": 0.033
+    },
+    {
+     "main": "¡Ándale!",
+     "p": 0.03
+    },
+    {
+     "main": "¡Qué padre!",
+     "p": 0.026
+    },
+    {
+     "main": "¡Qué guay!",
+     "p": 0.024
+    },
+    {
+     "main": "¡Uy!",
+     "p": 0.021
+    },
+    {
+     "main": "¡Hombre!",
+     "p": 0.0019
+    },
+    {
+     "main": "¡Venga!",
+     "p": 0.0016
+    },
+    {
+     "main": "¡Ojalá!",
+     "p": 0.0014
+    },
+    {
+     "main": "¡Cuidado!",
+     "p": 0.0012
+    },
+    {
+     "main": "¡Socorro!",
+     "p": 0.0011
+    },
+    {
+     "main": "¡Salud!",
+     "p": 0.00094
+    },
+    {
+     "main": "¡Felicidades!",
+     "p": 0.00081
+    },
+    {
+     "main": "¡Qué lástima!",
+     "p": 0.00071
+    },
+    {
+     "main": "¡Qué horror!",
+     "p": 0.00062
+    },
+    {
+     "main": "¡Chévere!",
+     "p": 0.00054
+    },
+    {
+     "main": "¡Bárbaro!",
+     "p": 0.00047
+    },
+    {
+     "main": "¡Qué chido!",
+     "p": 0.00041
+    },
+    {
+     "main": "¡Ostras!",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Oh là là",
+    "Ach so",
+    "Mamma mia"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-proverb-or-saying",
+   "prompt": "Name a Spanish proverb or saying.",
+   "topic": "Vocabulary: Expressions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Más vale tarde que nunca",
+     "p": 0.18
+    },
+    {
+     "main": "Dime con quién andas y te diré quién eres",
+     "p": 0.15
+    },
+    {
+     "main": "En boca cerrada no entran moscas",
+     "p": 0.13
+    },
+    {
+     "main": "Mi casa es su casa",
+     "p": 0.11
+    },
+    {
+     "main": "Poco a poco se va lejos",
+     "p": 0.097
+    },
+    {
+     "main": "Al mal tiempo, buena cara",
+     "p": 0.042
+    },
+    {
+     "main": "No hay mal que por bien no venga",
+     "p": 0.038
+    },
+    {
+     "main": "Ojos que no ven, corazón que no siente",
+     "p": 0.034
+    },
+    {
+     "main": "Camarón que se duerme se lo lleva la corriente",
+     "p": 0.03
+    },
+    {
+     "main": "Más vale pájaro en mano que cien volando",
+     "p": 0.027
+    },
+    {
+     "main": "A caballo regalado no se le mira el diente",
+     "p": 0.0021
+    },
+    {
+     "main": "El que madruga Dios lo ayuda",
+     "p": 0.0018
+    },
+    {
+     "main": "Perro que ladra no muerde",
+     "p": 0.0016
+    },
+    {
+     "main": "Quien mucho abarca poco aprieta",
+     "p": 0.0014
+    },
+    {
+     "main": "Cada loco con su tema",
+     "p": 0.0012
+    },
+    {
+     "main": "Del dicho al hecho hay mucho trecho",
+     "p": 0.0011
+    },
+    {
+     "main": "A quien madruga Dios le ayuda",
+     "p": 0.00092
+    },
+    {
+     "main": "Donde hay humo hay fuego",
+     "p": 0.0008
+    },
+    {
+     "main": "Sobre gustos no hay nada escrito",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "C'est la vie",
+    "Carpe diem",
+    "Hakuna matata"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-slang-word-from-a-specific-country",
+   "prompt": "Name a Spanish slang word from a specific country.",
+   "topic": "Vocabulary: Expressions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Chévere",
+     "p": 0.16
+    },
+    {
+     "main": "Guay",
+     "p": 0.13
+    },
+    {
+     "main": "Chido",
+     "p": 0.12
+    },
+    {
+     "main": "Pana",
+     "p": 0.1
+    },
+    {
+     "main": "Güey",
+     "p": 0.086
+    },
+    {
+     "main": "Vale",
+     "p": 0.074
+    },
+    {
+     "main": "Bacán",
+     "p": 0.038
+    },
+    {
+     "main": "Pibe",
+     "p": 0.033
+    },
+    {
+     "main": "Tío",
+     "p": 0.03
+    },
+    {
+     "main": "Cuate",
+     "p": 0.026
+    },
+    {
+     "main": "Padre",
+     "p": 0.024
+    },
+    {
+     "main": "Che",
+     "p": 0.021
+    },
+    {
+     "main": "Parce",
+     "p": 0.0019
+    },
+    {
+     "main": "Chamo",
+     "p": 0.0016
+    },
+    {
+     "main": "Mae",
+     "p": 0.0014
+    },
+    {
+     "main": "Pura vida",
+     "p": 0.0012
+    },
+    {
+     "main": "Boludo",
+     "p": 0.0011
+    },
+    {
+     "main": "Wey",
+     "p": 0.00094
+    },
+    {
+     "main": "Pololo",
+     "p": 0.00081
+    },
+    {
+     "main": "Chamba",
+     "p": 0.00071
+    },
+    {
+     "main": "Fresa",
+     "p": 0.00062
+    },
+    {
+     "main": "Mola",
+     "p": 0.00054
+    },
+    {
+     "main": "Tico",
+     "p": 0.00047
+    },
+    {
+     "main": "Guagua",
+     "p": 0.00041
+    },
+    {
+     "main": "Gringo",
+     "p": 0.00035
+    },
+    {
+     "main": "Cachai",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Cool in French",
+    "Cheers",
+    "Mate"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-that-varies-by-country-for",
+   "prompt": "Name a Spanish word that varies by country for the same thing.",
+   "topic": "Vocabulary: Expressions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Carro and coche",
+     "p": 0.16
+    },
+    {
+     "main": "Jugo and zumo",
+     "p": 0.13
+    },
+    {
+     "main": "Papa and patata",
+     "p": 0.12
+    },
+    {
+     "main": "Computadora and ordenador",
+     "p": 0.1
+    },
+    {
+     "main": "Autobús and camión",
+     "p": 0.086
+    },
+    {
+     "main": "Celular and móvil",
+     "p": 0.074
+    },
+    {
+     "main": "Gafas and lentes",
+     "p": 0.038
+    },
+    {
+     "main": "Frijoles and judías",
+     "p": 0.033
+    },
+    {
+     "main": "Fresa and frutilla",
+     "p": 0.03
+    },
+    {
+     "main": "Durazno and melocotón",
+     "p": 0.027
+    },
+    {
+     "main": "Plátano and banana",
+     "p": 0.024
+    },
+    {
+     "main": "Piscina and alberca",
+     "p": 0.021
+    },
+    {
+     "main": "Guagua and autobús",
+     "p": 0.0019
+    },
+    {
+     "main": "Popote and pajita",
+     "p": 0.0016
+    },
+    {
+     "main": "Chaqueta and campera",
+     "p": 0.0014
+    },
+    {
+     "main": "Manejar and conducir",
+     "p": 0.0012
+    },
+    {
+     "main": "Lapicero and bolígrafo",
+     "p": 0.0011
+    },
+    {
+     "main": "Pastel and torta",
+     "p": 0.00094
+    },
+    {
+     "main": "Aguacate and palta",
+     "p": 0.00082
+    },
+    {
+     "main": "Maíz and choclo",
+     "p": 0.00071
+    },
+    {
+     "main": "Chícharo and guisante",
+     "p": 0.00062
+    },
+    {
+     "main": "Cacahuate and maní",
+     "p": 0.00054
+    },
+    {
+     "main": "Departamento and piso",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Bonjour and salut",
+    "Hallo and tschüss",
+    "Ciao and salve"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-an-accessory-or-piece",
+   "prompt": "Name a Spanish word for an accessory or piece of jewelry.",
+   "topic": "Vocabulary: Clothing",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Reloj",
+     "p": 0.16
+    },
+    {
+     "main": "Anillo",
+     "p": 0.13
+    },
+    {
+     "main": "Collar",
+     "p": 0.12
+    },
+    {
+     "main": "Aretes",
+     "p": 0.1
+    },
+    {
+     "main": "Gorra",
+     "p": 0.086
+    },
+    {
+     "main": "Bolsa",
+     "p": 0.074
+    },
+    {
+     "main": "Pulsera",
+     "p": 0.038
+    },
+    {
+     "main": "Gafas de sol",
+     "p": 0.033
+    },
+    {
+     "main": "Bufanda",
+     "p": 0.03
+    },
+    {
+     "main": "Cinturón",
+     "p": 0.026
+    },
+    {
+     "main": "Cartera",
+     "p": 0.024
+    },
+    {
+     "main": "Sombrero",
+     "p": 0.021
+    },
+    {
+     "main": "Pendientes",
+     "p": 0.0019
+    },
+    {
+     "main": "Guantes",
+     "p": 0.0016
+    },
+    {
+     "main": "Corbata",
+     "p": 0.0014
+    },
+    {
+     "main": "Mochila",
+     "p": 0.0012
+    },
+    {
+     "main": "Paraguas",
+     "p": 0.0011
+    },
+    {
+     "main": "Arete",
+     "p": 0.00094
+    },
+    {
+     "main": "Broche",
+     "p": 0.00081
+    },
+    {
+     "main": "Diadema",
+     "p": 0.00071
+    },
+    {
+     "main": "Lentes",
+     "p": 0.00062
+    },
+    {
+     "main": "Monedero",
+     "p": 0.00054
+    },
+    {
+     "main": "Billetera",
+     "p": 0.00047
+    },
+    {
+     "main": "Pañuelo",
+     "p": 0.00041
+    },
+    {
+     "main": "Tobillera",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Montre",
+    "Uhr",
+    "Orologio"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-phrase-used-when-shopping-for-clothes",
+   "prompt": "Name a Spanish phrase used when shopping for clothes.",
+   "topic": "Vocabulary: Clothing",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "¿Cuánto cuesta?",
+     "p": 0.16
+    },
+    {
+     "main": "¿Qué talla usa?",
+     "p": 0.13
+    },
+    {
+     "main": "Probador",
+     "p": 0.12
+    },
+    {
+     "main": "Me queda bien",
+     "p": 0.1
+    },
+    {
+     "main": "Está en oferta",
+     "p": 0.086
+    },
+    {
+     "main": "Es muy caro",
+     "p": 0.074
+    },
+    {
+     "main": "Me queda grande",
+     "p": 0.038
+    },
+    {
+     "main": "Me queda pequeño",
+     "p": 0.033
+    },
+    {
+     "main": "¿Puedo probármelo?",
+     "p": 0.03
+    },
+    {
+     "main": "Descuento",
+     "p": 0.026
+    },
+    {
+     "main": "Rebajas",
+     "p": 0.024
+    },
+    {
+     "main": "Ganga",
+     "p": 0.021
+    },
+    {
+     "main": "Tarjeta de crédito",
+     "p": 0.0019
+    },
+    {
+     "main": "En efectivo",
+     "p": 0.0016
+    },
+    {
+     "main": "Recibo",
+     "p": 0.0014
+    },
+    {
+     "main": "¿Tiene otro color?",
+     "p": 0.0012
+    },
+    {
+     "main": "Talla mediana",
+     "p": 0.0011
+    },
+    {
+     "main": "Número de zapato",
+     "p": 0.00094
+    },
+    {
+     "main": "Probarse",
+     "p": 0.00081
+    },
+    {
+     "main": "Devolver",
+     "p": 0.00071
+    },
+    {
+     "main": "Cambiar",
+     "p": 0.00062
+    },
+    {
+     "main": "Dependiente",
+     "p": 0.00054
+    },
+    {
+     "main": "Escaparate",
+     "p": 0.00047
+    },
+    {
+     "main": "Vitrina",
+     "p": 0.00041
+    },
+    {
+     "main": "Liquidación",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Combien ça coûte",
+    "Wie viel kostet das",
+    "Quanto costa"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-verb-for-using-a-computer-or",
+   "prompt": "Name a Spanish verb for using a computer or phone.",
+   "topic": "Vocabulary: Technology",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Llamar",
+     "p": 0.16
+    },
+    {
+     "main": "Escribir",
+     "p": 0.13
+    },
+    {
+     "main": "Mandar un mensaje",
+     "p": 0.12
+    },
+    {
+     "main": "Buscar",
+     "p": 0.1
+    },
+    {
+     "main": "Descargar",
+     "p": 0.086
+    },
+    {
+     "main": "Navegar",
+     "p": 0.074
+    },
+    {
+     "main": "Hacer clic",
+     "p": 0.038
+    },
+    {
+     "main": "Guardar",
+     "p": 0.033
+    },
+    {
+     "main": "Imprimir",
+     "p": 0.03
+    },
+    {
+     "main": "Subir",
+     "p": 0.026
+    },
+    {
+     "main": "Borrar",
+     "p": 0.024
+    },
+    {
+     "main": "Compartir",
+     "p": 0.021
+    },
+    {
+     "main": "Bajar",
+     "p": 0.0019
+    },
+    {
+     "main": "Teclear",
+     "p": 0.0016
+    },
+    {
+     "main": "Grabar",
+     "p": 0.0014
+    },
+    {
+     "main": "Reiniciar",
+     "p": 0.0012
+    },
+    {
+     "main": "Cargar la batería",
+     "p": 0.0011
+    },
+    {
+     "main": "Iniciar sesión",
+     "p": 0.00094
+    },
+    {
+     "main": "Cerrar sesión",
+     "p": 0.00081
+    },
+    {
+     "main": "Enviar un correo",
+     "p": 0.00071
+    },
+    {
+     "main": "Chatear",
+     "p": 0.00062
+    },
+    {
+     "main": "Tuitear",
+     "p": 0.00054
+    },
+    {
+     "main": "Publicar",
+     "p": 0.00047
+    },
+    {
+     "main": "Bloquear",
+     "p": 0.00041
+    },
+    {
+     "main": "Actualizar",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Télécharger",
+    "Herunterladen",
+    "Scaricare"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-store-or-business",
+   "prompt": "Name a Spanish word for a store or business.",
+   "topic": "Vocabulary: City",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Tienda",
+     "p": 0.16
+    },
+    {
+     "main": "Supermercado",
+     "p": 0.13
+    },
+    {
+     "main": "Farmacia",
+     "p": 0.12
+    },
+    {
+     "main": "Panadería",
+     "p": 0.1
+    },
+    {
+     "main": "Librería",
+     "p": 0.086
+    },
+    {
+     "main": "Mercado",
+     "p": 0.074
+    },
+    {
+     "main": "Zapatería",
+     "p": 0.038
+    },
+    {
+     "main": "Carnicería",
+     "p": 0.033
+    },
+    {
+     "main": "Frutería",
+     "p": 0.03
+    },
+    {
+     "main": "Joyería",
+     "p": 0.026
+    },
+    {
+     "main": "Papelería",
+     "p": 0.024
+    },
+    {
+     "main": "Pastelería",
+     "p": 0.021
+    },
+    {
+     "main": "Peluquería",
+     "p": 0.0019
+    },
+    {
+     "main": "Ferretería",
+     "p": 0.0016
+    },
+    {
+     "main": "Floristería",
+     "p": 0.0014
+    },
+    {
+     "main": "Lavandería",
+     "p": 0.0012
+    },
+    {
+     "main": "Heladería",
+     "p": 0.0011
+    },
+    {
+     "main": "Juguetería",
+     "p": 0.00094
+    },
+    {
+     "main": "Pescadería",
+     "p": 0.00081
+    },
+    {
+     "main": "Tintorería",
+     "p": 0.00071
+    },
+    {
+     "main": "Óptica",
+     "p": 0.00062
+    },
+    {
+     "main": "Barbería",
+     "p": 0.00054
+    },
+    {
+     "main": "Abarrotes",
+     "p": 0.00047
+    },
+    {
+     "main": "Bodega",
+     "p": 0.00041
+    },
+    {
+     "main": "Tortillería",
+     "p": 0.00035
+    },
+    {
+     "main": "Taquería",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Boulangerie",
+    "Bäckerei",
+    "Panetteria"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-something-you-see-on",
+   "prompt": "Name a Spanish word for something you see on the street.",
+   "topic": "Vocabulary: City",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Calle",
+     "p": 0.16
+    },
+    {
+     "main": "Semáforo",
+     "p": 0.13
+    },
+    {
+     "main": "Coche",
+     "p": 0.12
+    },
+    {
+     "main": "Acera",
+     "p": 0.1
+    },
+    {
+     "main": "Edificio",
+     "p": 0.086
+    },
+    {
+     "main": "Parada de autobús",
+     "p": 0.074
+    },
+    {
+     "main": "Esquina",
+     "p": 0.038
+    },
+    {
+     "main": "Señal",
+     "p": 0.033
+    },
+    {
+     "main": "Puente",
+     "p": 0.03
+    },
+    {
+     "main": "Plaza",
+     "p": 0.026
+    },
+    {
+     "main": "Avenida",
+     "p": 0.024
+    },
+    {
+     "main": "Cruce",
+     "p": 0.021
+    },
+    {
+     "main": "Banqueta",
+     "p": 0.0019
+    },
+    {
+     "main": "Farol",
+     "p": 0.0016
+    },
+    {
+     "main": "Buzón",
+     "p": 0.0014
+    },
+    {
+     "main": "Paso de peatones",
+     "p": 0.0012
+    },
+    {
+     "main": "Bache",
+     "p": 0.0011
+    },
+    {
+     "main": "Glorieta",
+     "p": 0.00094
+    },
+    {
+     "main": "Rotonda",
+     "p": 0.00081
+    },
+    {
+     "main": "Fuente",
+     "p": 0.00071
+    },
+    {
+     "main": "Estatua",
+     "p": 0.00062
+    },
+    {
+     "main": "Grafiti",
+     "p": 0.00054
+    },
+    {
+     "main": "Basurero",
+     "p": 0.00047
+    },
+    {
+     "main": "Banco",
+     "p": 0.00041
+    },
+    {
+     "main": "Kiosco",
+     "p": 0.00035
+    },
+    {
+     "main": "Hidrante",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Rue",
+    "Straße",
+    "Strada"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-expression-of-emotion-that-takes-the",
+   "prompt": "Name a Spanish expression of emotion that takes the subjunctive.",
+   "topic": "Grammar: Subjunctive",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Me alegro de que",
+     "p": 0.16
+    },
+    {
+     "main": "Espero que",
+     "p": 0.13
+    },
+    {
+     "main": "Siento que",
+     "p": 0.12
+    },
+    {
+     "main": "Temo que",
+     "p": 0.1
+    },
+    {
+     "main": "Es una lástima que",
+     "p": 0.086
+    },
+    {
+     "main": "Me sorprende que",
+     "p": 0.074
+    },
+    {
+     "main": "Tengo miedo de que",
+     "p": 0.038
+    },
+    {
+     "main": "Me molesta que",
+     "p": 0.033
+    },
+    {
+     "main": "Me gusta que",
+     "p": 0.03
+    },
+    {
+     "main": "Ojalá que",
+     "p": 0.027
+    },
+    {
+     "main": "Me encanta que",
+     "p": 0.024
+    },
+    {
+     "main": "Estoy contento de que",
+     "p": 0.021
+    },
+    {
+     "main": "Me preocupa que",
+     "p": 0.0019
+    },
+    {
+     "main": "Es triste que",
+     "p": 0.0016
+    },
+    {
+     "main": "Me enoja que",
+     "p": 0.0014
+    },
+    {
+     "main": "Lamento que",
+     "p": 0.0012
+    },
+    {
+     "main": "Qué bueno que",
+     "p": 0.0011
+    },
+    {
+     "main": "Me frustra que",
+     "p": 0.00094
+    },
+    {
+     "main": "Me asusta que",
+     "p": 0.00082
+    },
+    {
+     "main": "Me fascina que",
+     "p": 0.00071
+    },
+    {
+     "main": "Me extraña que",
+     "p": 0.00062
+    },
+    {
+     "main": "Me da pena que",
+     "p": 0.00054
+    },
+    {
+     "main": "Es increíble que",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Creo que",
+    "Es verdad que",
+    "Sé que"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-impersonal-expression",
+   "prompt": "Name a Spanish impersonal expression.",
+   "topic": "Grammar: Subjunctive",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Es importante que",
+     "p": 0.16
+    },
+    {
+     "main": "Es necesario que",
+     "p": 0.13
+    },
+    {
+     "main": "Es posible que",
+     "p": 0.12
+    },
+    {
+     "main": "Es bueno que",
+     "p": 0.1
+    },
+    {
+     "main": "Es mejor que",
+     "p": 0.086
+    },
+    {
+     "main": "Hay que",
+     "p": 0.074
+    },
+    {
+     "main": "Es imposible que",
+     "p": 0.038
+    },
+    {
+     "main": "Es probable que",
+     "p": 0.033
+    },
+    {
+     "main": "Es raro que",
+     "p": 0.03
+    },
+    {
+     "main": "Es urgente que",
+     "p": 0.027
+    },
+    {
+     "main": "Es preciso que",
+     "p": 0.024
+    },
+    {
+     "main": "Se puede",
+     "p": 0.021
+    },
+    {
+     "main": "Es dudoso que",
+     "p": 0.0019
+    },
+    {
+     "main": "Es increíble que",
+     "p": 0.0016
+    },
+    {
+     "main": "Es justo que",
+     "p": 0.0014
+    },
+    {
+     "main": "Es ridículo que",
+     "p": 0.0012
+    },
+    {
+     "main": "Es lógico que",
+     "p": 0.0011
+    },
+    {
+     "main": "Es una pena que",
+     "p": 0.00094
+    },
+    {
+     "main": "Es evidente que",
+     "p": 0.00082
+    },
+    {
+     "main": "Es cierto que",
+     "p": 0.00071
+    },
+    {
+     "main": "Es obvio que",
+     "p": 0.00062
+    },
+    {
+     "main": "Se dice que",
+     "p": 0.00054
+    },
+    {
+     "main": "Se habla español",
+     "p": 0.00047
+    },
+    {
+     "main": "Hace falta que",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Il faut que",
+    "Es ist wichtig",
+    "È importante"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-conjunction-that-can-take-the-subjunctive",
+   "prompt": "Name a Spanish conjunction that can take the subjunctive.",
+   "topic": "Grammar: Subjunctive",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Para que",
+     "p": 0.16
+    },
+    {
+     "main": "Antes de que",
+     "p": 0.13
+    },
+    {
+     "main": "Cuando",
+     "p": 0.12
+    },
+    {
+     "main": "Hasta que",
+     "p": 0.1
+    },
+    {
+     "main": "A menos que",
+     "p": 0.086
+    },
+    {
+     "main": "Sin que",
+     "p": 0.074
+    },
+    {
+     "main": "Con tal de que",
+     "p": 0.038
+    },
+    {
+     "main": "En caso de que",
+     "p": 0.033
+    },
+    {
+     "main": "Aunque",
+     "p": 0.03
+    },
+    {
+     "main": "Tan pronto como",
+     "p": 0.027
+    },
+    {
+     "main": "Después de que",
+     "p": 0.024
+    },
+    {
+     "main": "En cuanto",
+     "p": 0.021
+    },
+    {
+     "main": "A fin de que",
+     "p": 0.0019
+    },
+    {
+     "main": "Mientras que",
+     "p": 0.0016
+    },
+    {
+     "main": "A no ser que",
+     "p": 0.0014
+    },
+    {
+     "main": "Siempre que",
+     "p": 0.0012
+    },
+    {
+     "main": "Luego que",
+     "p": 0.0011
+    },
+    {
+     "main": "Como si",
+     "p": 0.00094
+    },
+    {
+     "main": "Una vez que",
+     "p": 0.00082
+    },
+    {
+     "main": "Así que",
+     "p": 0.00071
+    },
+    {
+     "main": "De modo que",
+     "p": 0.00062
+    },
+    {
+     "main": "Por más que",
+     "p": 0.00054
+    },
+    {
+     "main": "Apenas",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Porque",
+    "Pero",
+    "Y"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-tree-plant-or",
+   "prompt": "Name a Spanish word for a tree, plant, or flower.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Árbol",
+     "p": 0.16
+    },
+    {
+     "main": "Flor",
+     "p": 0.13
+    },
+    {
+     "main": "Rosa",
+     "p": 0.12
+    },
+    {
+     "main": "Planta",
+     "p": 0.1
+    },
+    {
+     "main": "Hoja",
+     "p": 0.086
+    },
+    {
+     "main": "Girasol",
+     "p": 0.074
+    },
+    {
+     "main": "Palmera",
+     "p": 0.038
+    },
+    {
+     "main": "Pino",
+     "p": 0.033
+    },
+    {
+     "main": "Roble",
+     "p": 0.03
+    },
+    {
+     "main": "Margarita",
+     "p": 0.026
+    },
+    {
+     "main": "Cactus",
+     "p": 0.024
+    },
+    {
+     "main": "Hierba",
+     "p": 0.021
+    },
+    {
+     "main": "Tulipán",
+     "p": 0.0019
+    },
+    {
+     "main": "Orquídea",
+     "p": 0.0016
+    },
+    {
+     "main": "Clavel",
+     "p": 0.0014
+    },
+    {
+     "main": "Lirio",
+     "p": 0.0012
+    },
+    {
+     "main": "Helecho",
+     "p": 0.0011
+    },
+    {
+     "main": "Sauce",
+     "p": 0.00094
+    },
+    {
+     "main": "Abeto",
+     "p": 0.00081
+    },
+    {
+     "main": "Jazmín",
+     "p": 0.00071
+    },
+    {
+     "main": "Violeta",
+     "p": 0.00062
+    },
+    {
+     "main": "Ceiba",
+     "p": 0.00054
+    },
+    {
+     "main": "Nopal",
+     "p": 0.00047
+    },
+    {
+     "main": "Bambú",
+     "p": 0.00041
+    },
+    {
+     "main": "Arbusto",
+     "p": 0.00035
+    },
+    {
+     "main": "Raíz",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Fleur",
+    "Blume",
+    "Fiore"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-pet-or-farm",
+   "prompt": "Name a Spanish word for a pet or farm animal.",
+   "topic": "Vocabulary: Nature",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Perro",
+     "p": 0.16
+    },
+    {
+     "main": "Gato",
+     "p": 0.13
+    },
+    {
+     "main": "Caballo",
+     "p": 0.12
+    },
+    {
+     "main": "Vaca",
+     "p": 0.1
+    },
+    {
+     "main": "Cerdo",
+     "p": 0.086
+    },
+    {
+     "main": "Pollo",
+     "p": 0.074
+    },
+    {
+     "main": "Gallina",
+     "p": 0.038
+    },
+    {
+     "main": "Oveja",
+     "p": 0.033
+    },
+    {
+     "main": "Cabra",
+     "p": 0.03
+    },
+    {
+     "main": "Pato",
+     "p": 0.026
+    },
+    {
+     "main": "Conejo",
+     "p": 0.024
+    },
+    {
+     "main": "Burro",
+     "p": 0.021
+    },
+    {
+     "main": "Hámster",
+     "p": 0.0019
+    },
+    {
+     "main": "Pez dorado",
+     "p": 0.0016
+    },
+    {
+     "main": "Tortuga",
+     "p": 0.0014
+    },
+    {
+     "main": "Pájaro",
+     "p": 0.0012
+    },
+    {
+     "main": "Loro",
+     "p": 0.0011
+    },
+    {
+     "main": "Gallo",
+     "p": 0.00094
+    },
+    {
+     "main": "Toro",
+     "p": 0.00081
+    },
+    {
+     "main": "Chivo",
+     "p": 0.00071
+    },
+    {
+     "main": "Cordero",
+     "p": 0.00062
+    },
+    {
+     "main": "Puerco",
+     "p": 0.00054
+    },
+    {
+     "main": "Pavo",
+     "p": 0.00047
+    },
+    {
+     "main": "Cuyo",
+     "p": 0.00041
+    },
+    {
+     "main": "Ternero",
+     "p": 0.00035
+    },
+    {
+     "main": "Yegua",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Chien",
+    "Hund",
+    "Cane"
+   ]
+  },
+  {
+   "id": "spanish-language:rule-about-spanish-accent-marks-or-spelling",
+   "prompt": "Name a rule about Spanish accent marks or spelling.",
+   "topic": "Grammar: Terms",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Question words have accents",
+     "p": 0.18
+    },
+    {
+     "main": "Words ending in vowel, n, or s stress the second-to-last syllable",
+     "p": 0.15
+    },
+    {
+     "main": "Other words stress the last syllable",
+     "p": 0.13
+    },
+    {
+     "main": "Accents break the rule",
+     "p": 0.11
+    },
+    {
+     "main": "Ñ is its own letter",
+     "p": 0.097
+    },
+    {
+     "main": "Esdrújulas always have accents",
+     "p": 0.042
+    },
+    {
+     "main": "Agudas",
+     "p": 0.038
+    },
+    {
+     "main": "Llanas",
+     "p": 0.034
+    },
+    {
+     "main": "Tilde distinguishes meaning",
+     "p": 0.03
+    },
+    {
+     "main": "Inverted question marks",
+     "p": 0.027
+    },
+    {
+     "main": "Diéresis on güe and güi",
+     "p": 0.0021
+    },
+    {
+     "main": "C changes to qu before e",
+     "p": 0.0018
+    },
+    {
+     "main": "Z changes to c before e",
+     "p": 0.0016
+    },
+    {
+     "main": "G changes to gu before e",
+     "p": 0.0014
+    },
+    {
+     "main": "Monosyllables usually have no accent",
+     "p": 0.0012
+    },
+    {
+     "main": "Diacritical accent",
+     "p": 0.0011
+    },
+    {
+     "main": "Ch and ll were once letters",
+     "p": 0.00092
+    },
+    {
+     "main": "Capital letters can keep accents",
+     "p": 0.0008
+    },
+    {
+     "main": "Hiatus accents",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "All words have accents",
+    "Accents are optional",
+    "Silent e at the end"
+   ]
+  },
+  {
+   "id": "spanish-language:famous-hispanic-painter-or-visual-artist",
+   "prompt": "Name a famous Hispanic painter or visual artist.",
+   "topic": "Culture: Arts",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pablo Picasso",
+     "p": 0.16
+    },
+    {
+     "main": "Frida Kahlo",
+     "p": 0.13
+    },
+    {
+     "main": "Diego Rivera",
+     "p": 0.12
+    },
+    {
+     "main": "Salvador Dalí",
+     "p": 0.1
+    },
+    {
+     "main": "Francisco Goya",
+     "p": 0.086
+    },
+    {
+     "main": "Diego Velázquez",
+     "p": 0.074
+    },
+    {
+     "main": "El Greco",
+     "p": 0.038
+    },
+    {
+     "main": "Joan Miró",
+     "p": 0.033
+    },
+    {
+     "main": "Fernando Botero",
+     "p": 0.03
+    },
+    {
+     "main": "José Clemente Orozco",
+     "p": 0.027
+    },
+    {
+     "main": "David Alfaro Siqueiros",
+     "p": 0.024
+    },
+    {
+     "main": "Rufino Tamayo",
+     "p": 0.021
+    },
+    {
+     "main": "Joaquín Sorolla",
+     "p": 0.0019
+    },
+    {
+     "main": "Remedios Varo",
+     "p": 0.0016
+    },
+    {
+     "main": "Leonora Carrington",
+     "p": 0.0014
+    },
+    {
+     "main": "Wifredo Lam",
+     "p": 0.0012
+    },
+    {
+     "main": "Oswaldo Guayasamín",
+     "p": 0.0011
+    },
+    {
+     "main": "Roberto Matta",
+     "p": 0.00094
+    },
+    {
+     "main": "Antoni Gaudí",
+     "p": 0.00082
+    },
+    {
+     "main": "Juan Gris",
+     "p": 0.00071
+    },
+    {
+     "main": "Bartolomé Esteban Murillo",
+     "p": 0.00062
+    },
+    {
+     "main": "Francisco de Zurbarán",
+     "p": 0.00054
+    },
+    {
+     "main": "Jean-Michel Basquiat",
+     "p": 0.00047
+    },
+    {
+     "main": "Xul Solar",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Claude Monet",
+    "Rembrandt",
+    "Leonardo da Vinci"
+   ]
+  },
+  {
+   "id": "spanish-language:famous-hispanic-writer-or-poet",
+   "prompt": "Name a famous Hispanic writer or poet.",
+   "topic": "Culture: Arts",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Gabriel García Márquez",
+     "p": 0.16
+    },
+    {
+     "main": "Miguel de Cervantes",
+     "p": 0.13
+    },
+    {
+     "main": "Pablo Neruda",
+     "p": 0.12
+    },
+    {
+     "main": "Isabel Allende",
+     "p": 0.1
+    },
+    {
+     "main": "Jorge Luis Borges",
+     "p": 0.086
+    },
+    {
+     "main": "Federico García Lorca",
+     "p": 0.074
+    },
+    {
+     "main": "Octavio Paz",
+     "p": 0.038
+    },
+    {
+     "main": "Mario Vargas Llosa",
+     "p": 0.033
+    },
+    {
+     "main": "Julio Cortázar",
+     "p": 0.03
+    },
+    {
+     "main": "Gabriela Mistral",
+     "p": 0.026
+    },
+    {
+     "main": "Sandra Cisneros",
+     "p": 0.024
+    },
+    {
+     "main": "Laura Esquivel",
+     "p": 0.021
+    },
+    {
+     "main": "Juan Rulfo",
+     "p": 0.0019
+    },
+    {
+     "main": "Carlos Fuentes",
+     "p": 0.0016
+    },
+    {
+     "main": "Rubén Darío",
+     "p": 0.0014
+    },
+    {
+     "main": "Antonio Machado",
+     "p": 0.0012
+    },
+    {
+     "main": "Lope de Vega",
+     "p": 0.0011
+    },
+    {
+     "main": "Sor Juana Inés de la Cruz",
+     "p": 0.00094
+    },
+    {
+     "main": "Rosario Castellanos",
+     "p": 0.00081
+    },
+    {
+     "main": "José Martí",
+     "p": 0.00071
+    },
+    {
+     "main": "Roberto Bolaño",
+     "p": 0.00062
+    },
+    {
+     "main": "Elena Poniatowska",
+     "p": 0.00054
+    },
+    {
+     "main": "Miguel de Unamuno",
+     "p": 0.00047
+    },
+    {
+     "main": "Rudolfo Anaya",
+     "p": 0.00041
+    },
+    {
+     "main": "Julia Alvarez",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "William Shakespeare",
+    "Victor Hugo",
+    "Goethe"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-about-money-or-banking",
+   "prompt": "Name a Spanish word about money or banking.",
+   "topic": "Vocabulary: Work",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Dinero",
+     "p": 0.16
+    },
+    {
+     "main": "Banco",
+     "p": 0.13
+    },
+    {
+     "main": "Tarjeta",
+     "p": 0.12
+    },
+    {
+     "main": "Efectivo",
+     "p": 0.1
+    },
+    {
+     "main": "Precio",
+     "p": 0.086
+    },
+    {
+     "main": "Pagar",
+     "p": 0.074
+    },
+    {
+     "main": "Cuenta",
+     "p": 0.038
+    },
+    {
+     "main": "Cajero automático",
+     "p": 0.033
+    },
+    {
+     "main": "Ahorrar",
+     "p": 0.03
+    },
+    {
+     "main": "Gastar",
+     "p": 0.026
+    },
+    {
+     "main": "Cambio",
+     "p": 0.024
+    },
+    {
+     "main": "Moneda",
+     "p": 0.021
+    },
+    {
+     "main": "Billete",
+     "p": 0.0019
+    },
+    {
+     "main": "Préstamo",
+     "p": 0.0016
+    },
+    {
+     "main": "Deuda",
+     "p": 0.0014
+    },
+    {
+     "main": "Sueldo",
+     "p": 0.0012
+    },
+    {
+     "main": "Salario",
+     "p": 0.0011
+    },
+    {
+     "main": "Impuesto",
+     "p": 0.00094
+    },
+    {
+     "main": "Cheque",
+     "p": 0.00081
+    },
+    {
+     "main": "Factura",
+     "p": 0.00071
+    },
+    {
+     "main": "Presupuesto",
+     "p": 0.00062
+    },
+    {
+     "main": "Plata",
+     "p": 0.00054
+    },
+    {
+     "main": "Lana",
+     "p": 0.00047
+    },
+    {
+     "main": "Tarjeta de débito",
+     "p": 0.00041
+    },
+    {
+     "main": "Interés",
+     "p": 0.00035
+    },
+    {
+     "main": "Recibo",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Argent",
+    "Geld",
+    "Soldi"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-about-the-workplace",
+   "prompt": "Name a Spanish word about the workplace.",
+   "topic": "Vocabulary: Work",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Trabajo",
+     "p": 0.16
+    },
+    {
+     "main": "Oficina",
+     "p": 0.13
+    },
+    {
+     "main": "Jefe",
+     "p": 0.12
+    },
+    {
+     "main": "Empleado",
+     "p": 0.1
+    },
+    {
+     "main": "Reunión",
+     "p": 0.086
+    },
+    {
+     "main": "Sueldo",
+     "p": 0.074
+    },
+    {
+     "main": "Entrevista",
+     "p": 0.038
+    },
+    {
+     "main": "Empresa",
+     "p": 0.033
+    },
+    {
+     "main": "Compañero de trabajo",
+     "p": 0.03
+    },
+    {
+     "main": "Horario",
+     "p": 0.026
+    },
+    {
+     "main": "Currículum",
+     "p": 0.024
+    },
+    {
+     "main": "Contrato",
+     "p": 0.021
+    },
+    {
+     "main": "Solicitud",
+     "p": 0.0019
+    },
+    {
+     "main": "Puesto",
+     "p": 0.0016
+    },
+    {
+     "main": "Ascenso",
+     "p": 0.0014
+    },
+    {
+     "main": "Despedir",
+     "p": 0.0012
+    },
+    {
+     "main": "Contratar",
+     "p": 0.0011
+    },
+    {
+     "main": "Gerente",
+     "p": 0.00094
+    },
+    {
+     "main": "Sindicato",
+     "p": 0.00081
+    },
+    {
+     "main": "Jubilación",
+     "p": 0.00071
+    },
+    {
+     "main": "Vacaciones pagadas",
+     "p": 0.00062
+    },
+    {
+     "main": "Turno",
+     "p": 0.00054
+    },
+    {
+     "main": "Horas extras",
+     "p": 0.00047
+    },
+    {
+     "main": "Empleo",
+     "p": 0.00041
+    },
+    {
+     "main": "Desempleo",
+     "p": 0.00035
+    },
+    {
+     "main": "Chamba",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Travail",
+    "Arbeit",
+    "Lavoro"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-body-organ-or",
+   "prompt": "Name a Spanish word for a body organ or inner body part.",
+   "topic": "Vocabulary: Health",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Corazón",
+     "p": 0.16
+    },
+    {
+     "main": "Cerebro",
+     "p": 0.13
+    },
+    {
+     "main": "Pulmones",
+     "p": 0.12
+    },
+    {
+     "main": "Estómago",
+     "p": 0.1
+    },
+    {
+     "main": "Hígado",
+     "p": 0.086
+    },
+    {
+     "main": "Huesos",
+     "p": 0.074
+    },
+    {
+     "main": "Riñones",
+     "p": 0.038
+    },
+    {
+     "main": "Sangre",
+     "p": 0.033
+    },
+    {
+     "main": "Venas",
+     "p": 0.03
+    },
+    {
+     "main": "Intestinos",
+     "p": 0.026
+    },
+    {
+     "main": "Piel",
+     "p": 0.024
+    },
+    {
+     "main": "Músculos",
+     "p": 0.021
+    },
+    {
+     "main": "Esqueleto",
+     "p": 0.0019
+    },
+    {
+     "main": "Columna vertebral",
+     "p": 0.0016
+    },
+    {
+     "main": "Costillas",
+     "p": 0.0014
+    },
+    {
+     "main": "Cráneo",
+     "p": 0.0012
+    },
+    {
+     "main": "Vejiga",
+     "p": 0.0011
+    },
+    {
+     "main": "Páncreas",
+     "p": 0.00094
+    },
+    {
+     "main": "Arterias",
+     "p": 0.00081
+    },
+    {
+     "main": "Nervios",
+     "p": 0.00071
+    },
+    {
+     "main": "Tráquea",
+     "p": 0.00062
+    },
+    {
+     "main": "Esófago",
+     "p": 0.00054
+    },
+    {
+     "main": "Apéndice",
+     "p": 0.00047
+    },
+    {
+     "main": "Bazo",
+     "p": 0.00041
+    },
+    {
+     "main": "Vesícula",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Cœur",
+    "Herz",
+    "Cuore"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-phrase-used-at-the-doctors-office",
+   "prompt": "Name a Spanish phrase used at the doctor's office.",
+   "topic": "Vocabulary: Health",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Me siento mal",
+     "p": 0.16
+    },
+    {
+     "main": "Tengo fiebre",
+     "p": 0.13
+    },
+    {
+     "main": "Necesito una receta",
+     "p": 0.12
+    },
+    {
+     "main": "¿Qué le pasa?",
+     "p": 0.1
+    },
+    {
+     "main": "Tengo una cita",
+     "p": 0.086
+    },
+    {
+     "main": "Estoy enfermo",
+     "p": 0.074
+    },
+    {
+     "main": "Tome esta pastilla",
+     "p": 0.038
+    },
+    {
+     "main": "Abra la boca",
+     "p": 0.033
+    },
+    {
+     "main": "Respire hondo",
+     "p": 0.03
+    },
+    {
+     "main": "Tengo tos",
+     "p": 0.026
+    },
+    {
+     "main": "Me lastimé",
+     "p": 0.024
+    },
+    {
+     "main": "Seguro médico",
+     "p": 0.021
+    },
+    {
+     "main": "¿Desde cuándo?",
+     "p": 0.0019
+    },
+    {
+     "main": "Sala de espera",
+     "p": 0.0016
+    },
+    {
+     "main": "Inyección",
+     "p": 0.0014
+    },
+    {
+     "main": "Radiografía",
+     "p": 0.0012
+    },
+    {
+     "main": "Análisis de sangre",
+     "p": 0.0011
+    },
+    {
+     "main": "Tomar la presión",
+     "p": 0.00094
+    },
+    {
+     "main": "Recetar",
+     "p": 0.00081
+    },
+    {
+     "main": "Estornudar",
+     "p": 0.00071
+    },
+    {
+     "main": "Vacuna",
+     "p": 0.00062
+    },
+    {
+     "main": "¿Es alérgico?",
+     "p": 0.00054
+    },
+    {
+     "main": "Jarabe",
+     "p": 0.00047
+    },
+    {
+     "main": "Me rompí el brazo",
+     "p": 0.00041
+    },
+    {
+     "main": "Puntos",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "J'ai mal",
+    "Ich bin krank",
+    "Sto male"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-speaking-island-or-territory",
+   "prompt": "Name a Spanish-speaking island or territory.",
+   "topic": "Culture: Geography",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Puerto Rico",
+     "p": 0.16
+    },
+    {
+     "main": "Cuba",
+     "p": 0.13
+    },
+    {
+     "main": "Dominican Republic",
+     "aliases": [
+      "República Dominicana"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Canary Islands",
+     "p": 0.1
+    },
+    {
+     "main": "Mallorca",
+     "p": 0.086
+    },
+    {
+     "main": "Ibiza",
+     "p": 0.074
+    },
+    {
+     "main": "Galápagos Islands",
+     "p": 0.038
+    },
+    {
+     "main": "Easter Island",
+     "p": 0.033
+    },
+    {
+     "main": "Tenerife",
+     "p": 0.03
+    },
+    {
+     "main": "Menorca",
+     "p": 0.026
+    },
+    {
+     "main": "Gran Canaria",
+     "p": 0.024
+    },
+    {
+     "main": "Isla Margarita",
+     "p": 0.021
+    },
+    {
+     "main": "Cozumel",
+     "p": 0.0019
+    },
+    {
+     "main": "Isla Mujeres",
+     "p": 0.0016
+    },
+    {
+     "main": "Chiloé",
+     "p": 0.0014
+    },
+    {
+     "main": "Bioko",
+     "p": 0.0012
+    },
+    {
+     "main": "Ceuta",
+     "p": 0.0011
+    },
+    {
+     "main": "Melilla",
+     "p": 0.00094
+    },
+    {
+     "main": "Formentera",
+     "p": 0.00081
+    },
+    {
+     "main": "Lanzarote",
+     "p": 0.00071
+    },
+    {
+     "main": "Fuerteventura",
+     "p": 0.00062
+    },
+    {
+     "main": "Vieques",
+     "p": 0.00054
+    },
+    {
+     "main": "Culebra",
+     "p": 0.00047
+    },
+    {
+     "main": "Juan Fernández Islands",
+     "p": 0.00041
+    },
+    {
+     "main": "Tierra del Fuego",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Jamaica",
+    "Haiti",
+    "Trinidad"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-used-at-a-birthday-party",
+   "prompt": "Name a Spanish word used at a birthday party or celebration.",
+   "topic": "Vocabulary: Celebrations",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Fiesta",
+     "p": 0.16
+    },
+    {
+     "main": "Pastel",
+     "p": 0.13
+    },
+    {
+     "main": "Regalo",
+     "p": 0.12
+    },
+    {
+     "main": "Velas",
+     "p": 0.1
+    },
+    {
+     "main": "Feliz cumpleaños",
+     "p": 0.086
+    },
+    {
+     "main": "Globos",
+     "p": 0.074
+    },
+    {
+     "main": "Piñata",
+     "p": 0.038
+    },
+    {
+     "main": "Invitados",
+     "p": 0.033
+    },
+    {
+     "main": "Música",
+     "p": 0.03
+    },
+    {
+     "main": "Bailar",
+     "p": 0.026
+    },
+    {
+     "main": "Cumpleaños",
+     "p": 0.024
+    },
+    {
+     "main": "Torta",
+     "p": 0.021
+    },
+    {
+     "main": "Invitación",
+     "p": 0.0019
+    },
+    {
+     "main": "Sorpresa",
+     "p": 0.0016
+    },
+    {
+     "main": "Las mañanitas",
+     "p": 0.0014
+    },
+    {
+     "main": "Brindis",
+     "p": 0.0012
+    },
+    {
+     "main": "Quinceañera",
+     "p": 0.0011
+    },
+    {
+     "main": "Confeti",
+     "p": 0.00094
+    },
+    {
+     "main": "Serpentinas",
+     "p": 0.00081
+    },
+    {
+     "main": "Decoraciones",
+     "p": 0.00071
+    },
+    {
+     "main": "Dulces",
+     "p": 0.00062
+    },
+    {
+     "main": "Bocadillos",
+     "p": 0.00054
+    },
+    {
+     "main": "Celebrar",
+     "p": 0.00047
+    },
+    {
+     "main": "Felicidades",
+     "p": 0.00041
+    },
+    {
+     "main": "Pedir un deseo",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Anniversaire",
+    "Geburtstag",
+    "Compleanno"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-used-in-soccer",
+   "prompt": "Name a Spanish word used in soccer.",
+   "topic": "Vocabulary: Sports",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Gol",
+     "p": 0.16
+    },
+    {
+     "main": "Portero",
+     "p": 0.13
+    },
+    {
+     "main": "Pelota",
+     "p": 0.12
+    },
+    {
+     "main": "Balón",
+     "p": 0.1
+    },
+    {
+     "main": "Equipo",
+     "p": 0.086
+    },
+    {
+     "main": "Partido",
+     "p": 0.074
+    },
+    {
+     "main": "Árbitro",
+     "p": 0.038
+    },
+    {
+     "main": "Delantero",
+     "p": 0.033
+    },
+    {
+     "main": "Defensa",
+     "p": 0.03
+    },
+    {
+     "main": "Cancha",
+     "p": 0.026
+    },
+    {
+     "main": "Campo",
+     "p": 0.024
+    },
+    {
+     "main": "Tarjeta roja",
+     "p": 0.021
+    },
+    {
+     "main": "Penal",
+     "p": 0.0019
+    },
+    {
+     "main": "Tiro libre",
+     "p": 0.0016
+    },
+    {
+     "main": "Fuera de juego",
+     "p": 0.0014
+    },
+    {
+     "main": "Saque de esquina",
+     "p": 0.0012
+    },
+    {
+     "main": "Córner",
+     "p": 0.0011
+    },
+    {
+     "main": "Arquero",
+     "p": 0.00094
+    },
+    {
+     "main": "Medio campista",
+     "p": 0.00081
+    },
+    {
+     "main": "Hinchas",
+     "p": 0.00071
+    },
+    {
+     "main": "Afición",
+     "p": 0.00062
+    },
+    {
+     "main": "Golazo",
+     "p": 0.00054
+    },
+    {
+     "main": "Mundial",
+     "p": 0.00047
+    },
+    {
+     "main": "Liga",
+     "p": 0.00041
+    },
+    {
+     "main": "Empate",
+     "p": 0.00035
+    },
+    {
+     "main": "Entrenador",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "But",
+    "Tor",
+    "Portiere"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-natural-disaster-or",
+   "prompt": "Name a Spanish word for a natural disaster or extreme weather.",
+   "topic": "Vocabulary: Weather",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Huracán",
+     "p": 0.16
+    },
+    {
+     "main": "Terremoto",
+     "p": 0.13
+    },
+    {
+     "main": "Tormenta",
+     "p": 0.12
+    },
+    {
+     "main": "Inundación",
+     "p": 0.1
+    },
+    {
+     "main": "Tornado",
+     "p": 0.086
+    },
+    {
+     "main": "Volcán",
+     "p": 0.074
+    },
+    {
+     "main": "Sequía",
+     "p": 0.038
+    },
+    {
+     "main": "Incendio forestal",
+     "p": 0.033
+    },
+    {
+     "main": "Tsunami",
+     "p": 0.03
+    },
+    {
+     "main": "Maremoto",
+     "p": 0.026
+    },
+    {
+     "main": "Avalancha",
+     "p": 0.024
+    },
+    {
+     "main": "Granizo",
+     "p": 0.021
+    },
+    {
+     "main": "Sismo",
+     "p": 0.0019
+    },
+    {
+     "main": "Temblor",
+     "p": 0.0016
+    },
+    {
+     "main": "Ola de calor",
+     "p": 0.0014
+    },
+    {
+     "main": "Deslizamiento de tierra",
+     "p": 0.0012
+    },
+    {
+     "main": "Alud",
+     "p": 0.0011
+    },
+    {
+     "main": "Ventisca",
+     "p": 0.00094
+    },
+    {
+     "main": "Tifón",
+     "p": 0.00081
+    },
+    {
+     "main": "Ciclón",
+     "p": 0.00071
+    },
+    {
+     "main": "Erupción",
+     "p": 0.00062
+    },
+    {
+     "main": "Rayo",
+     "p": 0.00054
+    },
+    {
+     "main": "Relámpago",
+     "p": 0.00047
+    },
+    {
+     "main": "Trueno",
+     "p": 0.00041
+    },
+    {
+     "main": "Niebla espesa",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Ouragan",
+    "Erdbeben",
+    "Jishin"
+   ]
+  },
+  {
+   "id": "spanish-language:spanish-word-for-a-stage-of-life",
+   "prompt": "Name a Spanish word for a stage of life or an age group.",
+   "topic": "Vocabulary: Family",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Bebé",
+     "p": 0.16
+    },
+    {
+     "main": "Niño",
+     "p": 0.13
+    },
+    {
+     "main": "Adolescente",
+     "p": 0.12
+    },
+    {
+     "main": "Adulto",
+     "p": 0.1
+    },
+    {
+     "main": "Anciano",
+     "p": 0.086
+    },
+    {
+     "main": "Joven",
+     "p": 0.074
+    },
+    {
+     "main": "Niñez",
+     "p": 0.038
+    },
+    {
+     "main": "Juventud",
+     "p": 0.033
+    },
+    {
+     "main": "Vejez",
+     "p": 0.03
+    },
+    {
+     "main": "Infancia",
+     "p": 0.026
+    },
+    {
+     "main": "Mayor",
+     "p": 0.024
+    },
+    {
+     "main": "Tercera edad",
+     "p": 0.021
+    },
+    {
+     "main": "Recién nacido",
+     "p": 0.0019
+    },
+    {
+     "main": "Preadolescente",
+     "p": 0.0016
+    },
+    {
+     "main": "Muchacho",
+     "p": 0.0014
+    },
+    {
+     "main": "Chico",
+     "p": 0.0012
+    },
+    {
+     "main": "Chamaco",
+     "p": 0.0011
+    },
+    {
+     "main": "Señor mayor",
+     "p": 0.00094
+    },
+    {
+     "main": "Jubilado",
+     "p": 0.00081
+    },
+    {
+     "main": "Mediana edad",
+     "p": 0.00071
+    },
+    {
+     "main": "Quinceañera",
+     "p": 0.00062
+    },
+    {
+     "main": "Veinteañero",
+     "p": 0.00054
+    },
+    {
+     "main": "Treintañero",
+     "p": 0.00047
+    },
+    {
+     "main": "Abuelo",
+     "p": 0.00041
+    },
+    {
+     "main": "Viudo",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Bébé",
+    "Kind",
+    "Bambino"
    ]
   }
  ],
