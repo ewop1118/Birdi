@@ -545,3 +545,6 @@ Version **1.7.0**, cache stamp `?v=20261224` (flame trail, personal records, toa
 
 ## 1.7.2
 - Secret code: typing the owner's code as an answer plays the rarest answer on the board.
+
+## 1.7.3
+- Feedback page (footer link): pick a kind, type it, then Send (opens a prefilled issue on the public GitHub repo) or Copy. No server, no cost.

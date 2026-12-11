@@ -144,3 +144,7 @@ body[data-ts="xl"] main, body[data-ts="xl"] .overlay { zoom: 1.25; }
 .lbt tr.me td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .lbt tr.gap td { text-align: center; color: var(--muted); }
 .lbline { margin: 8px 0 0; }
+/* Feedback page */
+#fbText { width: 100%; min-height: 140px; padding: 10px 12px; border: 3px solid var(--edge); background: var(--field); color: var(--ink); font: inherit; font-size: 17px; resize: vertical; }
+#fbText:focus { outline: 3px solid var(--accent, #f2c14e); outline-offset: 1px; }
+.msg.ok { color: var(--good, #3aa655); }

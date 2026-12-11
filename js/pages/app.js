@@ -109,7 +109,7 @@
 
   /* ---------- Screens ---------- */
   const TITLES = { scrSetup: "Your team", scrSubject: "Subjects", scrGame: "Game", scrResults: "Results", scrProfile: "Profile", scrStats: "Stats", scrTrophies: "Trophy case", scrSettings: "Settings", scrHelp: "How to play", scrAdmin: "Answer log", scrNotFound: "Page not found", scrBoard: "Leaderboard" };
-  const NAV_OF = { scrHome: "home", scrSubject: "subjects", scrSetup: "profile", scrProfile: "profile", scrStats: "profile", scrTrophies: "profile", scrSettings: "settings", scrAdmin: "settings", scrHelp: "how", scrBoard: "leaderboard" };
+  const NAV_OF = { scrHome: "home", scrSubject: "subjects", scrSetup: "profile", scrProfile: "profile", scrStats: "profile", scrTrophies: "profile", scrSettings: "settings", scrAdmin: "settings", scrHelp: "how", scrFeedback: "settings", scrBoard: "leaderboard" };
   function show(id) {
     const from = current;
     for (const s of document.querySelectorAll(".screen")) s.hidden = s.id !== id;
@@ -967,6 +967,30 @@
     $("#prStats").innerHTML = shown.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
     show("scrProfile");
   }
+  // Feedback: no server. "Send" opens a prefilled issue on the public GitHub repo; "Copy" puts it on the clipboard.
+  const FEEDBACK_URL = "https://github.com/ewop1118/Birdi/issues/new";
+  function feedbackBody() {
+    const text = $("#fbText").value.trim();
+    return { text, body: `${text}\n\n---\nbirdi v${B.CONFIG.version} · class: ${set || "general"}` };
+  }
+  function renderFeedback() {
+    const m = $("#fbMsg"); m.textContent = ""; m.className = "msg";
+    $("#fbSend").onclick = () => {
+      const { text, body } = feedbackBody();
+      if (!text) { m.className = "msg warn"; m.textContent = "Type your feedback first."; return; }
+      const title = `[${$("#fbKind").value}] ${text.split("\n")[0].slice(0, 60)}`;
+      window.open(`${FEEDBACK_URL}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, "_blank", "noopener");
+      m.className = "msg ok"; m.textContent = "Opened GitHub in a new tab. Thanks for helping make birdi better!";
+    };
+    $("#fbCopy").onclick = async () => {
+      const { text, body } = feedbackBody();
+      if (!text) { m.className = "msg warn"; m.textContent = "Type your feedback first."; return; }
+      try { await navigator.clipboard.writeText(`[${$("#fbKind").value}] ${body}`); m.className = "msg ok"; m.textContent = "Copied!"; }
+      catch { m.className = "msg warn"; m.textContent = "Couldn't copy. Select the text and copy it yourself."; }
+    };
+    show("scrFeedback");
+  }
+
   function renderTrophies() {
     const got = B.badges.unlocked();
     $("#trSub").textContent = `${Object.keys(got).length} of ${B.badges.list.length} unlocked.`;
@@ -1184,6 +1208,7 @@
       case "trophies": return renderTrophies();
       case "settings": return renderSettings();
       case "how": case "help": return renderHelp();
+      case "feedback": return renderFeedback();
       case "admin": return renderAdmin();
       case "leaderboard": case "board": return renderLeaderboard(b);
       case "vs": {
