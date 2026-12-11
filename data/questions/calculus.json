@@ -172,7 +172,7 @@
   },
   {
    "id": "calculus:indeterminate-form",
-   "prompt": "Name an indeterminate form.",
+   "prompt": "Name an indeterminate form or a way to evaluate one.",
    "topic": "Limits",
    "answers": [
     {
@@ -257,6 +257,58 @@
     {
      "main": "Negative infinity over negative infinity",
      "p": 0.0017
+    },
+    {
+     "main": "L'Hôpital's rule",
+     "aliases": [
+      "L'Hopital's rule",
+      "L'Hospital's rule"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Factoring",
+     "p": 0.15
+    },
+    {
+     "main": "Rationalizing",
+     "p": 0.15
+    },
+    {
+     "main": "Taking the natural log",
+     "p": 0.04
+    },
+    {
+     "main": "Common denominator",
+     "p": 0.04
+    },
+    {
+     "main": "Rewrite as a quotient",
+     "p": 0.04
+    },
+    {
+     "main": "Multiply by the conjugate",
+     "p": 0.04
+    },
+    {
+     "main": "Divide by highest power",
+     "p": 0.008
+    },
+    {
+     "main": "Squeeze theorem",
+     "p": 0.008
+    },
+    {
+     "main": "Series expansion",
+     "p": 0.008
+    },
+    {
+     "main": "Substitution",
+     "p": 0.008
+    },
+    {
+     "main": "Exponentiate back",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -4841,10 +4893,10 @@
     },
     {
      "main": "Constant function",
-     "p": 0.18,
      "aliases": [
       "Constant"
-     ]
+     ],
+     "p": 0.18
     },
     {
      "main": "sin x",
@@ -4860,10 +4912,10 @@
     },
     {
      "main": "Zero function",
-     "p": 0.044,
      "aliases": [
       "f(x) = 0"
-     ]
+     ],
+     "p": 0.044
     },
     {
      "main": "e^(kx)",
@@ -4896,6 +4948,42 @@
     {
      "main": "Eigenfunction of the derivative",
      "p": 0.0012
+    },
+    {
+     "main": "Natural exponential",
+     "p": 0.15
+    },
+    {
+     "main": "Sine and cosine cycle",
+     "p": 0.15
+    },
+    {
+     "main": "Linear function",
+     "p": 0.15
+    },
+    {
+     "main": "Hyperbolic sine",
+     "p": 0.04
+    },
+    {
+     "main": "Hyperbolic cosine",
+     "p": 0.04
+    },
+    {
+     "main": "Power functions drop a degree",
+     "p": 0.04
+    },
+    {
+     "main": "Derivative of a quadratic is linear",
+     "p": 0.008
+    },
+    {
+     "main": "e^(-x) flips sign",
+     "p": 0.008
+    },
+    {
+     "main": "Derivative of a^x is a^x ln a",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -5333,7 +5421,7 @@
   },
   {
    "id": "calculus:key-value-or-limit-to-memorize",
-   "prompt": "Name a key value or limit to memorize.",
+   "prompt": "Name a special limit or constant worth memorizing for calculus.",
    "topic": "Limits",
    "answers": [
     {
@@ -5355,15 +5443,14 @@
     },
     {
      "main": "e",
-     "p": 0.16,
      "aliases": [
       "Euler's number"
-     ]
+     ],
+     "p": 0.16
     },
     {
      "main": "Pi",
-     "p": 0.14,
-     "aliases": []
+     "p": 0.14
     },
     {
      "main": "Limit of (1 - cos x)/x equals 0",
@@ -5441,6 +5528,46 @@
       "x^x"
      ],
      "p": 0.0011
+    },
+    {
+     "main": "Limit of sin x over x equals one",
+     "p": 0.15
+    },
+    {
+     "main": "Natural log base",
+     "p": 0.15
+    },
+    {
+     "main": "Natural log of 1 equals 0",
+     "p": 0.04
+    },
+    {
+     "main": "Natural log of e equals 1",
+     "p": 0.04
+    },
+    {
+     "main": "Sine of pi over 2 equals 1",
+     "p": 0.04
+    },
+    {
+     "main": "Square root of 2",
+     "p": 0.008
+    },
+    {
+     "main": "Golden ratio",
+     "p": 0.008
+    },
+    {
+     "main": "Euler-Mascheroni constant",
+     "p": 0.008
+    },
+    {
+     "main": "e to the i pi equals negative 1",
+     "p": 0.008
+    },
+    {
+     "main": "Sum of 1 over n squared equals pi squared over 6",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -5456,10 +5583,10 @@
    "answers": [
     {
      "main": "Area",
-     "p": 0.22,
      "aliases": [
       "Signed area"
-     ]
+     ],
+     "p": 0.22
     },
     {
      "main": "Increasing where f is positive",
@@ -5487,10 +5614,10 @@
     },
     {
      "main": "g'(x) = f(x)",
-     "p": 0.02,
      "aliases": [
       "g prime equals f"
-     ]
+     ],
+     "p": 0.02
     },
     {
      "main": "g double prime equals f prime",
@@ -5515,6 +5642,34 @@
     {
      "main": "Concavity from slope of f",
      "p": 0.0011
+    },
+    {
+     "main": "Increasing or decreasing",
+     "p": 0.15
+    },
+    {
+     "main": "Concavity",
+     "p": 0.15
+    },
+    {
+     "main": "Extrema",
+     "p": 0.15
+    },
+    {
+     "main": "Total accumulated change",
+     "p": 0.04
+    },
+    {
+     "main": "Points of inflection",
+     "p": 0.04
+    },
+    {
+     "main": "Value at upper bound",
+     "p": 0.008
+    },
+    {
+     "main": "Second FTC",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -5840,6 +5995,8722 @@
     "Inflection",
     "Cusp",
     "Corner"
+   ]
+  },
+  {
+   "id": "calculus:way-a-limit-can-fail-to-exist",
+   "prompt": "Name a way a limit can fail to exist.",
+   "topic": "Limits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Jump",
+     "p": 0.18
+    },
+    {
+     "main": "Vertical asymptote",
+     "p": 0.16
+    },
+    {
+     "main": "Oscillation",
+     "p": 0.13
+    },
+    {
+     "main": "Left and right limits differ",
+     "p": 0.12
+    },
+    {
+     "main": "Unbounded behavior",
+     "p": 0.1
+    },
+    {
+     "main": "Infinite limit",
+     "p": 0.044
+    },
+    {
+     "main": "Different one-sided limits",
+     "p": 0.039
+    },
+    {
+     "main": "sin of 1 over x",
+     "p": 0.035
+    },
+    {
+     "main": "Function goes to infinity",
+     "p": 0.031
+    },
+    {
+     "main": "Dirichlet function",
+     "p": 0.0022
+    },
+    {
+     "main": "Wild oscillation near a point",
+     "p": 0.0019
+    },
+    {
+     "main": "Undefined on one side",
+     "p": 0.0017
+    },
+    {
+     "main": "Step function",
+     "p": 0.0014
+    },
+    {
+     "main": "Floor function at an integer",
+     "p": 0.0013
+    },
+    {
+     "main": "Greatest integer function",
+     "p": 0.0011
+    },
+    {
+     "main": "Divergence to positive and negative infinity",
+     "p": 0.00095
+    },
+    {
+     "main": "Not approaching a single value",
+     "p": 0.00083
+    },
+    {
+     "main": "1 over x at zero",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Removable hole",
+    "Continuous function",
+    "Polynomial"
+   ]
+  },
+  {
+   "id": "calculus:word-used-to-describe-a-one-sided",
+   "prompt": "Name a word used to describe a one-sided limit.",
+   "topic": "Limits",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Left-hand limit",
+     "p": 0.17
+    },
+    {
+     "main": "Right-hand limit",
+     "p": 0.15
+    },
+    {
+     "main": "From the left",
+     "p": 0.13
+    },
+    {
+     "main": "From the right",
+     "p": 0.11
+    },
+    {
+     "main": "One-sided",
+     "p": 0.094
+    },
+    {
+     "main": "From above",
+     "p": 0.041
+    },
+    {
+     "main": "From below",
+     "p": 0.037
+    },
+    {
+     "main": "Approaching from the positive side",
+     "p": 0.033
+    },
+    {
+     "main": "Approaching from the negative side",
+     "p": 0.029
+    },
+    {
+     "main": "Superscript plus",
+     "p": 0.026
+    },
+    {
+     "main": "Superscript minus",
+     "p": 0.023
+    },
+    {
+     "main": "x approaches a minus",
+     "p": 0.0021
+    },
+    {
+     "main": "x approaches a plus",
+     "p": 0.0018
+    },
+    {
+     "main": "Lower limit",
+     "p": 0.0016
+    },
+    {
+     "main": "Upper limit",
+     "p": 0.0014
+    },
+    {
+     "main": "Directional limit",
+     "p": 0.0012
+    },
+    {
+     "main": "Jump discontinuity",
+     "p": 0.001
+    },
+    {
+     "main": "Step function",
+     "p": 0.00089
+    },
+    {
+     "main": "Absolute value over x",
+     "p": 0.00078
+    }
+   ],
+   "decoys": [
+    "Two-sided limit only",
+    "Derivative",
+    "Integral"
+   ]
+  },
+  {
+   "id": "calculus:function-that-is-continuous-everywhere",
+   "prompt": "Name a function that is continuous everywhere.",
+   "topic": "Limits",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Polynomial",
+     "p": 0.16
+    },
+    {
+     "main": "Sine",
+     "p": 0.13
+    },
+    {
+     "main": "Cosine",
+     "p": 0.12
+    },
+    {
+     "main": "e^x",
+     "p": 0.1
+    },
+    {
+     "main": "Linear function",
+     "p": 0.086
+    },
+    {
+     "main": "Absolute value",
+     "p": 0.074
+    },
+    {
+     "main": "Quadratic",
+     "p": 0.038
+    },
+    {
+     "main": "Cubic",
+     "p": 0.033
+    },
+    {
+     "main": "Constant function",
+     "p": 0.03
+    },
+    {
+     "main": "Exponential function",
+     "p": 0.027
+    },
+    {
+     "main": "Cube root",
+     "p": 0.024
+    },
+    {
+     "main": "Arctangent",
+     "p": 0.021
+    },
+    {
+     "main": "Hyperbolic sine",
+     "p": 0.0019
+    },
+    {
+     "main": "Hyperbolic cosine",
+     "p": 0.0016
+    },
+    {
+     "main": "Gaussian e^(-x^2)",
+     "p": 0.0014
+    },
+    {
+     "main": "Sum of continuous functions",
+     "p": 0.0012
+    },
+    {
+     "main": "Composite of continuous functions",
+     "p": 0.0011
+    },
+    {
+     "main": "Weierstrass function",
+     "p": 0.00094
+    },
+    {
+     "main": "Odd root functions",
+     "p": 0.00082
+    },
+    {
+     "main": "2^x",
+     "p": 0.00071
+    },
+    {
+     "main": "Sigmoid function",
+     "p": 0.00062
+    },
+    {
+     "main": "Error function",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Tangent",
+    "1/x",
+    "Floor function"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-squeeze-theorem",
+   "prompt": "Name a fact about the Squeeze Theorem.",
+   "topic": "Limits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Also called the Sandwich Theorem",
+     "p": 0.18
+    },
+    {
+     "main": "Three functions",
+     "p": 0.16
+    },
+    {
+     "main": "Upper and lower bounds",
+     "p": 0.14
+    },
+    {
+     "main": "Limit of x sin 1/x",
+     "p": 0.12
+    },
+    {
+     "main": "Proves sin x over x goes to 1",
+     "p": 0.1
+    },
+    {
+     "main": "Pinching theorem",
+     "p": 0.044
+    },
+    {
+     "main": "Bounding with inequalities",
+     "p": 0.039
+    },
+    {
+     "main": "Same limit for both bounds",
+     "p": 0.035
+    },
+    {
+     "main": "Negative one to one bound on sine",
+     "p": 0.031
+    },
+    {
+     "main": "Two policemen theorem",
+     "p": 0.0022
+    },
+    {
+     "main": "Used with oscillating functions",
+     "p": 0.0019
+    },
+    {
+     "main": "x squared cos 1/x",
+     "p": 0.0017
+    },
+    {
+     "main": "Geometry proof with a unit circle",
+     "p": 0.0014
+    },
+    {
+     "main": "Absolute value bounds",
+     "p": 0.0013
+    },
+    {
+     "main": "Sequences version",
+     "p": 0.0011
+    },
+    {
+     "main": "Proving limits of trig functions",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Mean Value Theorem",
+    "Rolle's Theorem",
+    "Intermediate Value Theorem"
+   ]
+  },
+  {
+   "id": "calculus:function-whose-derivative-involves-a-square-root",
+   "prompt": "Name a function whose derivative involves a square root.",
+   "topic": "Differentiation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Arcsine",
+     "p": 0.18
+    },
+    {
+     "main": "Arccosine",
+     "p": 0.16
+    },
+    {
+     "main": "Square root of x",
+     "p": 0.13
+    },
+    {
+     "main": "Arcsecant",
+     "p": 0.12
+    },
+    {
+     "main": "Arcsin x",
+     "p": 0.1
+    },
+    {
+     "main": "Arccos x",
+     "p": 0.044
+    },
+    {
+     "main": "Square root of 1 minus x squared",
+     "p": 0.039
+    },
+    {
+     "main": "x to the one-half",
+     "p": 0.035
+    },
+    {
+     "main": "Square root of a polynomial",
+     "p": 0.031
+    },
+    {
+     "main": "Arccsc x",
+     "p": 0.0022
+    },
+    {
+     "main": "Inverse hyperbolic sine",
+     "p": 0.0019
+    },
+    {
+     "main": "Inverse hyperbolic cosine",
+     "p": 0.0017
+    },
+    {
+     "main": "Semicircle function",
+     "p": 0.0014
+    },
+    {
+     "main": "Distance formula",
+     "p": 0.0013
+    },
+    {
+     "main": "Arc length integrand",
+     "p": 0.0011
+    },
+    {
+     "main": "sqrt(x^2 + 1)",
+     "p": 0.00095
+    },
+    {
+     "main": "Elliptic functions",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Arctangent",
+    "e^x",
+    "ln x"
+   ]
+  },
+  {
+   "id": "calculus:function-whose-derivative-is-a-fraction-or",
+   "prompt": "Name a function whose derivative is a fraction or quotient.",
+   "topic": "Differentiation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "ln x",
+     "p": 0.18
+    },
+    {
+     "main": "Arctangent",
+     "p": 0.15
+    },
+    {
+     "main": "Tangent",
+     "p": 0.13
+    },
+    {
+     "main": "Quotient of two functions",
+     "p": 0.11
+    },
+    {
+     "main": "1/x",
+     "p": 0.097
+    },
+    {
+     "main": "log base b of x",
+     "p": 0.042
+    },
+    {
+     "main": "Arcsine",
+     "p": 0.038
+    },
+    {
+     "main": "Rational function",
+     "p": 0.034
+    },
+    {
+     "main": "ln of absolute value of x",
+     "p": 0.03
+    },
+    {
+     "main": "x over x plus 1",
+     "p": 0.027
+    },
+    {
+     "main": "ln of a function",
+     "p": 0.0021
+    },
+    {
+     "main": "Logistic function",
+     "p": 0.0018
+    },
+    {
+     "main": "Cotangent",
+     "p": 0.0016
+    },
+    {
+     "main": "Secant",
+     "p": 0.0014
+    },
+    {
+     "main": "Arccot",
+     "p": 0.0012
+    },
+    {
+     "main": "Hyperbolic tangent",
+     "p": 0.0011
+    },
+    {
+     "main": "Natural log of cos x",
+     "p": 0.00092
+    },
+    {
+     "main": "Partial fractions",
+     "p": 0.0008
+    },
+    {
+     "main": "Derivative of square root",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "e^x",
+    "Polynomial",
+    "Sine"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-chain-rule",
+   "prompt": "Name a fact about the Chain Rule.",
+   "topic": "Differentiation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Derivative of a composite function",
+     "p": 0.18
+    },
+    {
+     "main": "Outside times inside derivative",
+     "p": 0.15
+    },
+    {
+     "main": "f(g(x))",
+     "p": 0.13
+    },
+    {
+     "main": "Used for nested functions",
+     "p": 0.11
+    },
+    {
+     "main": "dy/dx equals dy/du times du/dx",
+     "p": 0.097
+    },
+    {
+     "main": "Leibniz notation",
+     "p": 0.042
+    },
+    {
+     "main": "Inner function",
+     "p": 0.038
+    },
+    {
+     "main": "Outer function",
+     "p": 0.034
+    },
+    {
+     "main": "Applies to powers of functions",
+     "p": 0.03
+    },
+    {
+     "main": "Needed in implicit differentiation",
+     "p": 0.027
+    },
+    {
+     "main": "Related rates use it",
+     "p": 0.0021
+    },
+    {
+     "main": "u-substitution undoes it",
+     "p": 0.0018
+    },
+    {
+     "main": "Multiple layers",
+     "p": 0.0016
+    },
+    {
+     "main": "Derivative of sin(x^2)",
+     "p": 0.0014
+    },
+    {
+     "main": "Derivative of e to the 3x",
+     "p": 0.0012
+    },
+    {
+     "main": "General power rule",
+     "p": 0.0011
+    },
+    {
+     "main": "Multivariable chain rule",
+     "p": 0.00092
+    },
+    {
+     "main": "Proven with difference quotient",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Product of derivatives always",
+    "Derivative of a sum",
+    "Integration by parts"
+   ]
+  },
+  {
+   "id": "calculus:function-with-a-derivative-you-find-by",
+   "prompt": "Name a function with a derivative you find by implicit differentiation.",
+   "topic": "Differentiation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Circle",
+     "p": 0.18
+    },
+    {
+     "main": "Ellipse",
+     "p": 0.15
+    },
+    {
+     "main": "x^2 + y^2 = 25",
+     "p": 0.13
+    },
+    {
+     "main": "Hyperbola",
+     "p": 0.11
+    },
+    {
+     "main": "Folium of Descartes",
+     "p": 0.097
+    },
+    {
+     "main": "Inverse trig functions",
+     "p": 0.042
+    },
+    {
+     "main": "Equation with xy",
+     "p": 0.038
+    },
+    {
+     "main": "Lemniscate",
+     "p": 0.034
+    },
+    {
+     "main": "y^x",
+     "p": 0.03
+    },
+    {
+     "main": "Cardioid",
+     "p": 0.027
+    },
+    {
+     "main": "Astroid",
+     "p": 0.0021
+    },
+    {
+     "main": "Implicit curve",
+     "p": 0.0018
+    },
+    {
+     "main": "Level curve",
+     "p": 0.0016
+    },
+    {
+     "main": "x^3 + y^3 = 6xy",
+     "p": 0.0014
+    },
+    {
+     "main": "sin(xy) = x",
+     "p": 0.0012
+    },
+    {
+     "main": "Inverse function",
+     "p": 0.0011
+    },
+    {
+     "main": "Logarithmic differentiation",
+     "p": 0.00092
+    },
+    {
+     "main": "Unit circle",
+     "p": 0.0008
+    },
+    {
+     "main": "Conic section",
+     "p": 0.0007
+    },
+    {
+     "main": "Devil's curve",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "y = x^2",
+    "Explicit polynomial",
+    "Constant function"
+   ]
+  },
+  {
+   "id": "calculus:derivative-of-a-trig-function",
+   "prompt": "Name a derivative of a trig function.",
+   "topic": "Differentiation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Derivative of sine is cosine",
+     "p": 0.19
+    },
+    {
+     "main": "Derivative of cosine is negative sine",
+     "p": 0.16
+    },
+    {
+     "main": "Derivative of tangent is secant squared",
+     "p": 0.14
+    },
+    {
+     "main": "d/dx sin x",
+     "p": 0.12
+    },
+    {
+     "main": "d/dx cos x",
+     "p": 0.1
+    },
+    {
+     "main": "Derivative of secant is secant tangent",
+     "p": 0.045
+    },
+    {
+     "main": "Derivative of cotangent is negative cosecant squared",
+     "p": 0.04
+    },
+    {
+     "main": "Derivative of cosecant",
+     "p": 0.036
+    },
+    {
+     "main": "Derivative of sin 2x",
+     "p": 0.0023
+    },
+    {
+     "main": "Second derivative of sine",
+     "p": 0.002
+    },
+    {
+     "main": "Derivative of tan inverse",
+     "p": 0.0017
+    },
+    {
+     "main": "Derivative of arcsine",
+     "p": 0.0015
+    },
+    {
+     "main": "Derivative of sin squared x",
+     "p": 0.0013
+    },
+    {
+     "main": "Derivative of sin(kx)",
+     "p": 0.0011
+    },
+    {
+     "main": "Chain rule with trig",
+     "p": 0.00099
+    },
+    {
+     "main": "Cyclic pattern",
+     "p": 0.00086
+    }
+   ],
+   "decoys": [
+    "Derivative of e^x",
+    "Derivative of ln x",
+    "Power rule"
+   ]
+  },
+  {
+   "id": "calculus:method-for-finding-the-derivative-of-an",
+   "prompt": "Name a method for finding the derivative of an inverse function.",
+   "topic": "Differentiation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Reciprocal of the derivative",
+     "p": 0.21
+    },
+    {
+     "main": "Implicit differentiation",
+     "p": 0.18
+    },
+    {
+     "main": "Swap x and y",
+     "p": 0.15
+    },
+    {
+     "main": "One over f prime of f inverse",
+     "p": 0.13
+    },
+    {
+     "main": "Inverse function theorem",
+     "p": 0.05
+    },
+    {
+     "main": "Slope at the reflected point",
+     "p": 0.044
+    },
+    {
+     "main": "dx/dy equals 1 over dy/dx",
+     "p": 0.039
+    },
+    {
+     "main": "Table of values",
+     "p": 0.035
+    },
+    {
+     "main": "g prime of a equals 1 over f prime of g of a",
+     "p": 0.0025
+    },
+    {
+     "main": "Reflection over y = x",
+     "p": 0.0022
+    },
+    {
+     "main": "Derivative of arcsine derivation",
+     "p": 0.0019
+    },
+    {
+     "main": "Derivative of ln x from e^x",
+     "p": 0.0016
+    },
+    {
+     "main": "Monotonic requirement",
+     "p": 0.0014
+    },
+    {
+     "main": "Reciprocal slopes",
+     "p": 0.0012
+    },
+    {
+     "main": "Logarithmic differentiation",
+     "p": 0.0011
+    }
+   ],
+   "decoys": [
+    "Power rule",
+    "Product rule",
+    "Integration"
+   ]
+  },
+  {
+   "id": "calculus:higher-order-derivative-or-what-it-represents",
+   "prompt": "Name a higher-order derivative or what it represents.",
+   "topic": "Differentiation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Second derivative",
+     "p": 0.18
+    },
+    {
+     "main": "Third derivative",
+     "p": 0.16
+    },
+    {
+     "main": "Acceleration",
+     "p": 0.13
+    },
+    {
+     "main": "Concavity",
+     "p": 0.12
+    },
+    {
+     "main": "Jerk",
+     "p": 0.1
+    },
+    {
+     "main": "f double prime",
+     "p": 0.044
+    },
+    {
+     "main": "d squared y dx squared",
+     "p": 0.039
+    },
+    {
+     "main": "Inflection points",
+     "p": 0.035
+    },
+    {
+     "main": "Rate of change of slope",
+     "p": 0.031
+    },
+    {
+     "main": "Fourth derivative",
+     "p": 0.0022
+    },
+    {
+     "main": "Snap",
+     "p": 0.0019
+    },
+    {
+     "main": "nth derivative",
+     "p": 0.0017
+    },
+    {
+     "main": "Taylor coefficients",
+     "p": 0.0014
+    },
+    {
+     "main": "Curvature",
+     "p": 0.0013
+    },
+    {
+     "main": "Second derivative test",
+     "p": 0.0011
+    },
+    {
+     "main": "Leibniz rule",
+     "p": 0.00095
+    },
+    {
+     "main": "Crackle",
+     "p": 0.00082
+    },
+    {
+     "main": "Pop",
+     "p": 0.00072
+    },
+    {
+     "main": "Concave up",
+     "p": 0.00062
+    },
+    {
+     "main": "Concave down",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Antiderivative",
+    "Integral",
+    "Limit"
+   ]
+  },
+  {
+   "id": "calculus:test-or-method-to-find-maximum-or",
+   "prompt": "Name a test or method to find maximum or minimum values.",
+   "topic": "Applications of Derivatives",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "First derivative test",
+     "p": 0.18
+    },
+    {
+     "main": "Second derivative test",
+     "p": 0.15
+    },
+    {
+     "main": "Critical points",
+     "p": 0.13
+    },
+    {
+     "main": "Closed interval method",
+     "p": 0.11
+    },
+    {
+     "main": "Candidates test",
+     "p": 0.097
+    },
+    {
+     "main": "Sign chart",
+     "p": 0.042
+    },
+    {
+     "main": "Set derivative equal to zero",
+     "p": 0.038
+    },
+    {
+     "main": "Extreme Value Theorem",
+     "p": 0.034
+    },
+    {
+     "main": "Check endpoints",
+     "p": 0.03
+    },
+    {
+     "main": "Graphing",
+     "p": 0.027
+    },
+    {
+     "main": "Lagrange multipliers",
+     "p": 0.0021
+    },
+    {
+     "main": "Number line test",
+     "p": 0.0018
+    },
+    {
+     "main": "Concavity check",
+     "p": 0.0016
+    },
+    {
+     "main": "Fermat's theorem",
+     "p": 0.0014
+    },
+    {
+     "main": "Optimization",
+     "p": 0.0012
+    },
+    {
+     "main": "Hessian",
+     "p": 0.0011
+    },
+    {
+     "main": "Comparing function values",
+     "p": 0.00092
+    },
+    {
+     "main": "Vertex formula",
+     "p": 0.0008
+    },
+    {
+     "main": "Golden section search",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Integration by parts",
+    "Ratio test",
+    "u-substitution"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-critical-points",
+   "prompt": "Name a fact about critical points.",
+   "topic": "Applications of Derivatives",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Derivative is zero",
+     "p": 0.18
+    },
+    {
+     "main": "Derivative is undefined",
+     "p": 0.15
+    },
+    {
+     "main": "Possible max or min",
+     "p": 0.13
+    },
+    {
+     "main": "Candidates for extrema",
+     "p": 0.11
+    },
+    {
+     "main": "In the domain",
+     "p": 0.097
+    },
+    {
+     "main": "Stationary point",
+     "p": 0.042
+    },
+    {
+     "main": "Horizontal tangent",
+     "p": 0.038
+    },
+    {
+     "main": "Cusp",
+     "p": 0.034
+    },
+    {
+     "main": "Corner",
+     "p": 0.03
+    },
+    {
+     "main": "May be neither max nor min",
+     "p": 0.027
+    },
+    {
+     "main": "Saddle point",
+     "p": 0.0021
+    },
+    {
+     "main": "Fermat's theorem",
+     "p": 0.0018
+    },
+    {
+     "main": "x^3 at 0 is neither",
+     "p": 0.0016
+    },
+    {
+     "main": "Vertical tangent",
+     "p": 0.0014
+    },
+    {
+     "main": "First derivative changes sign",
+     "p": 0.0012
+    },
+    {
+     "main": "Second derivative test",
+     "p": 0.0011
+    },
+    {
+     "main": "Critical number",
+     "p": 0.00092
+    },
+    {
+     "main": "Local extremum",
+     "p": 0.0008
+    },
+    {
+     "main": "Inflection with zero slope",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Always a maximum",
+    "Where f is zero",
+    "Where integral is zero"
+   ]
+  },
+  {
+   "id": "calculus:real-world-quantity-you-could-minimize-or",
+   "prompt": "Name a real-world quantity you could minimize or maximize with calculus.",
+   "topic": "Applications of Derivatives",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Profit",
+     "p": 0.16
+    },
+    {
+     "main": "Cost",
+     "p": 0.13
+    },
+    {
+     "main": "Area",
+     "p": 0.12
+    },
+    {
+     "main": "Volume",
+     "p": 0.1
+    },
+    {
+     "main": "Time",
+     "p": 0.086
+    },
+    {
+     "main": "Distance",
+     "p": 0.074
+    },
+    {
+     "main": "Revenue",
+     "p": 0.038
+    },
+    {
+     "main": "Surface area",
+     "p": 0.033
+    },
+    {
+     "main": "Material used",
+     "p": 0.03
+    },
+    {
+     "main": "Fuel consumption",
+     "p": 0.027
+    },
+    {
+     "main": "Speed",
+     "p": 0.024
+    },
+    {
+     "main": "Perimeter",
+     "p": 0.021
+    },
+    {
+     "main": "Light intensity",
+     "p": 0.0019
+    },
+    {
+     "main": "Drug concentration",
+     "p": 0.0016
+    },
+    {
+     "main": "Signal strength",
+     "p": 0.0014
+    },
+    {
+     "main": "Travel time across terrain",
+     "p": 0.0012
+    },
+    {
+     "main": "Box volume from cardboard",
+     "p": 0.0011
+    },
+    {
+     "main": "Fencing a field",
+     "p": 0.00094
+    },
+    {
+     "main": "Can design",
+     "p": 0.00082
+    },
+    {
+     "main": "Window area",
+     "p": 0.00071
+    },
+    {
+     "main": "Error",
+     "p": 0.00062
+    },
+    {
+     "main": "Energy",
+     "p": 0.00054
+    },
+    {
+     "main": "Yield",
+     "p": 0.00047
+    },
+    {
+     "main": "Packaging cost",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Pi",
+    "Gravity",
+    "Prime numbers"
+   ]
+  },
+  {
+   "id": "calculus:quantity-in-a-classic-related-rates-problem",
+   "prompt": "Name a quantity in a classic related-rates problem.",
+   "topic": "Applications of Derivatives",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Rate the radius changes",
+     "p": 0.16
+    },
+    {
+     "main": "Rate the volume changes",
+     "p": 0.14
+    },
+    {
+     "main": "Rate the water level rises",
+     "p": 0.12
+    },
+    {
+     "main": "Speed of a car",
+     "p": 0.1
+    },
+    {
+     "main": "Rate a shadow lengthens",
+     "p": 0.088
+    },
+    {
+     "main": "Rate the ladder slides",
+     "p": 0.076
+    },
+    {
+     "main": "Rate the area grows",
+     "p": 0.039
+    },
+    {
+     "main": "Rate of change of angle",
+     "p": 0.034
+    },
+    {
+     "main": "Distance between two cars",
+     "p": 0.031
+    },
+    {
+     "main": "Height of a cone of water",
+     "p": 0.027
+    },
+    {
+     "main": "Rate of inflation of a balloon",
+     "p": 0.024
+    },
+    {
+     "main": "Angle of elevation rate",
+     "p": 0.0019
+    },
+    {
+     "main": "Rate the string is let out on a kite",
+     "p": 0.0017
+    },
+    {
+     "main": "Rate a spotlight moves",
+     "p": 0.0015
+    },
+    {
+     "main": "Rate of a filling trough",
+     "p": 0.0013
+    },
+    {
+     "main": "Rate of a melting snowball",
+     "p": 0.0011
+    },
+    {
+     "main": "Rate of change of the hypotenuse",
+     "p": 0.00096
+    },
+    {
+     "main": "Rate of change of pressure",
+     "p": 0.00084
+    },
+    {
+     "main": "Ripple circumference",
+     "p": 0.00073
+    }
+   ],
+   "decoys": [
+    "Integral of rate",
+    "Constant volume",
+    "Fixed angle"
+   ]
+  },
+  {
+   "id": "calculus:antiderivative-to-memorize",
+   "prompt": "Name an antiderivative to memorize.",
+   "topic": "Integration",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Integral of x^n",
+     "p": 0.18
+    },
+    {
+     "main": "Integral of 1/x is ln x",
+     "p": 0.16
+    },
+    {
+     "main": "Integral of e^x is e^x",
+     "p": 0.13
+    },
+    {
+     "main": "Integral of cos x is sin x",
+     "p": 0.12
+    },
+    {
+     "main": "Integral of sin x is negative cos x",
+     "p": 0.1
+    },
+    {
+     "main": "Integral of sec squared x is tan x",
+     "p": 0.044
+    },
+    {
+     "main": "Integral of 1 over 1 plus x squared is arctan x",
+     "p": 0.039
+    },
+    {
+     "main": "Integral of a constant",
+     "p": 0.035
+    },
+    {
+     "main": "Integral of a^x",
+     "p": 0.031
+    },
+    {
+     "main": "Integral of sec x tan x",
+     "p": 0.0022
+    },
+    {
+     "main": "Integral of 1 over square root of 1 minus x squared",
+     "p": 0.0019
+    },
+    {
+     "main": "Integral of tan x is negative ln cos x",
+     "p": 0.0017
+    },
+    {
+     "main": "Integral of sec x",
+     "p": 0.0014
+    },
+    {
+     "main": "Integral of csc squared x",
+     "p": 0.0013
+    },
+    {
+     "main": "Integral of ln x",
+     "p": 0.0011
+    },
+    {
+     "main": "Integral of sinh x",
+     "p": 0.00095
+    },
+    {
+     "main": "Plus C",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Derivative of x^n",
+    "Power rule for derivatives",
+    "Chain rule"
+   ]
+  },
+  {
+   "id": "calculus:reason-to-use-u-substitution",
+   "prompt": "Name a reason to use u-substitution.",
+   "topic": "Integration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Composite function",
+     "p": 0.18
+    },
+    {
+     "main": "Inside function's derivative is present",
+     "p": 0.16
+    },
+    {
+     "main": "Undo the chain rule",
+     "p": 0.13
+    },
+    {
+     "main": "Simplify the integral",
+     "p": 0.12
+    },
+    {
+     "main": "Change of variables",
+     "p": 0.1
+    },
+    {
+     "main": "Change limits of integration",
+     "p": 0.044
+    },
+    {
+     "main": "du equals g prime dx",
+     "p": 0.039
+    },
+    {
+     "main": "Reverse chain rule",
+     "p": 0.035
+    },
+    {
+     "main": "Pattern recognition",
+     "p": 0.031
+    },
+    {
+     "main": "Integral of 2x cos x squared",
+     "p": 0.0022
+    },
+    {
+     "main": "Integral of tan x",
+     "p": 0.0019
+    },
+    {
+     "main": "Integral of e to the 3x",
+     "p": 0.0017
+    },
+    {
+     "main": "Integral of x over x squared plus 1",
+     "p": 0.0014
+    },
+    {
+     "main": "Back substitution",
+     "p": 0.0013
+    },
+    {
+     "main": "Trig substitution is a special case",
+     "p": 0.0011
+    },
+    {
+     "main": "Jacobian in higher dimensions",
+     "p": 0.00095
+    },
+    {
+     "main": "Constants adjusted",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Product of unrelated functions",
+    "Partial fractions only",
+    "Series test"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-integration-by-parts",
+   "prompt": "Name a fact about integration by parts.",
+   "topic": "Integration",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Integral of u dv equals uv minus integral of v du",
+     "p": 0.18
+    },
+    {
+     "main": "Reverse product rule",
+     "p": 0.15
+    },
+    {
+     "main": "LIATE",
+     "p": 0.13
+    },
+    {
+     "main": "Choose u and dv",
+     "p": 0.11
+    },
+    {
+     "main": "Integral of x e^x",
+     "p": 0.097
+    },
+    {
+     "main": "Integral of ln x",
+     "p": 0.042
+    },
+    {
+     "main": "Tabular method",
+     "p": 0.038
+    },
+    {
+     "main": "Repeated application",
+     "p": 0.034
+    },
+    {
+     "main": "Integral of x sin x",
+     "p": 0.03
+    },
+    {
+     "main": "Integral of e^x sin x",
+     "p": 0.027
+    },
+    {
+     "main": "ILATE",
+     "p": 0.0021
+    },
+    {
+     "main": "DI method",
+     "p": 0.0018
+    },
+    {
+     "main": "Cycling back to original integral",
+     "p": 0.0016
+    },
+    {
+     "main": "Reduction formulas",
+     "p": 0.0014
+    },
+    {
+     "main": "Integral of arctan x",
+     "p": 0.0012
+    },
+    {
+     "main": "Integral of x squared e^x",
+     "p": 0.0011
+    },
+    {
+     "main": "Brook Taylor",
+     "p": 0.00092
+    },
+    {
+     "main": "Boundary term",
+     "p": 0.0008
+    },
+    {
+     "main": "Integral of sec cubed",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Reverse chain rule",
+    "u-substitution only",
+    "Partial fractions"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-riemann-sums",
+   "prompt": "Name a fact about Riemann sums.",
+   "topic": "Integration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Approximates area",
+     "p": 0.18
+    },
+    {
+     "main": "Left Riemann sum",
+     "p": 0.15
+    },
+    {
+     "main": "Right Riemann sum",
+     "p": 0.13
+    },
+    {
+     "main": "Midpoint sum",
+     "p": 0.11
+    },
+    {
+     "main": "Rectangles",
+     "p": 0.096
+    },
+    {
+     "main": "Limit gives the definite integral",
+     "p": 0.042
+    },
+    {
+     "main": "Delta x",
+     "p": 0.038
+    },
+    {
+     "main": "Overestimate for increasing functions with right sums",
+     "p": 0.034
+    },
+    {
+     "main": "Number of subintervals",
+     "p": 0.03
+    },
+    {
+     "main": "Sigma notation",
+     "p": 0.027
+    },
+    {
+     "main": "Upper sum",
+     "p": 0.0021
+    },
+    {
+     "main": "Lower sum",
+     "p": 0.0018
+    },
+    {
+     "main": "Partition",
+     "p": 0.0016
+    },
+    {
+     "main": "Bernhard Riemann",
+     "p": 0.0014
+    },
+    {
+     "main": "Sample points",
+     "p": 0.0012
+    },
+    {
+     "main": "Mesh size",
+     "p": 0.0011
+    },
+    {
+     "main": "Trapezoidal rule comparison",
+     "p": 0.00092
+    },
+    {
+     "main": "Riemann integrable",
+     "p": 0.0008
+    },
+    {
+     "main": "Uneven partitions",
+     "p": 0.00069
+    },
+    {
+     "main": "Table data",
+     "p": 0.0006
+    },
+    {
+     "main": "Converting a limit of a sum to an integral",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Taylor series",
+    "Newton's method",
+    "Ratio test"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-trapezoidal-rule",
+   "prompt": "Name a fact about the trapezoidal rule.",
+   "topic": "Integration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Uses trapezoids",
+     "p": 0.18
+    },
+    {
+     "main": "Average of left and right sums",
+     "p": 0.16
+    },
+    {
+     "main": "Approximates area",
+     "p": 0.14
+    },
+    {
+     "main": "Overestimates concave up functions",
+     "p": 0.12
+    },
+    {
+     "main": "Underestimates concave down functions",
+     "p": 0.1
+    },
+    {
+     "main": "Delta x over 2",
+     "p": 0.044
+    },
+    {
+     "main": "Works with table data",
+     "p": 0.039
+    },
+    {
+     "main": "Error depends on second derivative",
+     "p": 0.035
+    },
+    {
+     "main": "Exact for linear functions",
+     "p": 0.031
+    },
+    {
+     "main": "Composite trapezoidal rule",
+     "p": 0.0022
+    },
+    {
+     "main": "Simpson's rule improves it",
+     "p": 0.0019
+    },
+    {
+     "main": "Error bound formula",
+     "p": 0.0017
+    },
+    {
+     "main": "Uneven intervals",
+     "p": 0.0014
+    },
+    {
+     "main": "Numerical integration",
+     "p": 0.0013
+    },
+    {
+     "main": "Average of endpoints times width",
+     "p": 0.0011
+    },
+    {
+     "main": "Error proportional to delta x squared",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Uses circles",
+    "Uses only left endpoints",
+    "Always exact"
+   ]
+  },
+  {
+   "id": "calculus:quantity-found-by-integrating-a-rate-of",
+   "prompt": "Name a quantity found by integrating a rate of change.",
+   "topic": "Applications of Integrals",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Total distance",
+     "p": 0.16
+    },
+    {
+     "main": "Displacement",
+     "p": 0.13
+    },
+    {
+     "main": "Total change",
+     "p": 0.12
+    },
+    {
+     "main": "Amount of water",
+     "p": 0.1
+    },
+    {
+     "main": "Population change",
+     "p": 0.086
+    },
+    {
+     "main": "Total cost",
+     "p": 0.074
+    },
+    {
+     "main": "Total revenue",
+     "p": 0.038
+    },
+    {
+     "main": "Net change",
+     "p": 0.033
+    },
+    {
+     "main": "Total rainfall",
+     "p": 0.03
+    },
+    {
+     "main": "Work",
+     "p": 0.027
+    },
+    {
+     "main": "Amount of medicine",
+     "p": 0.024
+    },
+    {
+     "main": "Total energy",
+     "p": 0.021
+    },
+    {
+     "main": "Total charge",
+     "p": 0.0019
+    },
+    {
+     "main": "Total sales",
+     "p": 0.0016
+    },
+    {
+     "main": "Total people entering",
+     "p": 0.0014
+    },
+    {
+     "main": "Cumulative profit",
+     "p": 0.0012
+    },
+    {
+     "main": "Volume pumped",
+     "p": 0.0011
+    },
+    {
+     "main": "Total pollutant",
+     "p": 0.00094
+    },
+    {
+     "main": "Total heat",
+     "p": 0.00082
+    },
+    {
+     "main": "Total mass",
+     "p": 0.00071
+    },
+    {
+     "main": "Total traffic",
+     "p": 0.00062
+    },
+    {
+     "main": "Total oil leaked",
+     "p": 0.00054
+    },
+    {
+     "main": "Impulse",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Instantaneous rate",
+    "Slope",
+    "Derivative"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-average-value-of-a",
+   "prompt": "Name a fact about the average value of a function.",
+   "topic": "Applications of Integrals",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "One over b minus a times the integral",
+     "p": 0.21
+    },
+    {
+     "main": "Mean Value Theorem for Integrals",
+     "p": 0.18
+    },
+    {
+     "main": "Height of an equal-area rectangle",
+     "p": 0.15
+    },
+    {
+     "main": "Average over an interval",
+     "p": 0.13
+    },
+    {
+     "main": "f average",
+     "p": 0.05
+    },
+    {
+     "main": "Integral divided by interval length",
+     "p": 0.044
+    },
+    {
+     "main": "Average temperature",
+     "p": 0.039
+    },
+    {
+     "main": "Average velocity",
+     "p": 0.035
+    },
+    {
+     "main": "Function attains its average at some c",
+     "p": 0.0025
+    },
+    {
+     "main": "Continuous function required",
+     "p": 0.0022
+    },
+    {
+     "main": "Root mean square",
+     "p": 0.0019
+    },
+    {
+     "main": "Weighted average",
+     "p": 0.0016
+    },
+    {
+     "main": "Average value of sine over a period is 0",
+     "p": 0.0014
+    },
+    {
+     "main": "Average of rate equals net change over time",
+     "p": 0.0012
+    },
+    {
+     "main": "Compare to average rate of change",
+     "p": 0.0011
+    }
+   ],
+   "decoys": [
+    "Average of endpoints",
+    "Midpoint value",
+    "Derivative at midpoint"
+   ]
+  },
+  {
+   "id": "calculus:quantity-found-by-an-integral-in-physics",
+   "prompt": "Name a quantity found by an integral in physics or engineering.",
+   "topic": "Applications of Integrals",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Work",
+     "p": 0.16
+    },
+    {
+     "main": "Center of mass",
+     "p": 0.13
+    },
+    {
+     "main": "Fluid force",
+     "p": 0.12
+    },
+    {
+     "main": "Moment of inertia",
+     "p": 0.1
+    },
+    {
+     "main": "Mass from density",
+     "p": 0.086
+    },
+    {
+     "main": "Distance traveled",
+     "p": 0.074
+    },
+    {
+     "main": "Hydrostatic force",
+     "p": 0.038
+    },
+    {
+     "main": "Charge",
+     "p": 0.033
+    },
+    {
+     "main": "Pressure force on a dam",
+     "p": 0.03
+    },
+    {
+     "main": "Arc length",
+     "p": 0.027
+    },
+    {
+     "main": "Surface area",
+     "p": 0.024
+    },
+    {
+     "main": "Electric potential",
+     "p": 0.021
+    },
+    {
+     "main": "Impulse",
+     "p": 0.0019
+    },
+    {
+     "main": "Flux",
+     "p": 0.0016
+    },
+    {
+     "main": "Centroid",
+     "p": 0.0014
+    },
+    {
+     "main": "Energy stored in a spring",
+     "p": 0.0012
+    },
+    {
+     "main": "Work pumping water",
+     "p": 0.0011
+    },
+    {
+     "main": "Total heat",
+     "p": 0.00094
+    },
+    {
+     "main": "Average power",
+     "p": 0.00082
+    },
+    {
+     "main": "Magnetic field from a current",
+     "p": 0.00071
+    },
+    {
+     "main": "Torque from distributed load",
+     "p": 0.00062
+    },
+    {
+     "main": "Gravitational potential",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Velocity at an instant",
+    "Slope of a line",
+    "Derivative of position"
+   ]
+  },
+  {
+   "id": "calculus:step-in-finding-the-area-between-two",
+   "prompt": "Name a step in finding the area between two curves.",
+   "topic": "Applications of Integrals",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Find intersection points",
+     "p": 0.18
+    },
+    {
+     "main": "Top minus bottom",
+     "p": 0.16
+    },
+    {
+     "main": "Integrate",
+     "p": 0.13
+    },
+    {
+     "main": "Set equations equal",
+     "p": 0.12
+    },
+    {
+     "main": "Sketch the region",
+     "p": 0.1
+    },
+    {
+     "main": "Right minus left for dy",
+     "p": 0.044
+    },
+    {
+     "main": "Choose dx or dy",
+     "p": 0.039
+    },
+    {
+     "main": "Split into regions",
+     "p": 0.035
+    },
+    {
+     "main": "Absolute value of difference",
+     "p": 0.031
+    },
+    {
+     "main": "Determine which function is greater",
+     "p": 0.0022
+    },
+    {
+     "main": "Use symmetry",
+     "p": 0.0019
+    },
+    {
+     "main": "Multiple intersections",
+     "p": 0.0017
+    },
+    {
+     "main": "Integrate with respect to y",
+     "p": 0.0014
+    },
+    {
+     "main": "Check sign",
+     "p": 0.0013
+    },
+    {
+     "main": "Use graphing calculator for intersections",
+     "p": 0.0011
+    },
+    {
+     "main": "Evaluate definite integrals",
+     "p": 0.00095
+    },
+    {
+     "main": "Combine regions",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Multiply functions",
+    "Differentiate both",
+    "Use ratio test"
+   ]
+  },
+  {
+   "id": "calculus:real-world-situation-modeled-by-exponential-growth",
+   "prompt": "Name a real-world situation modeled by exponential growth or decay.",
+   "topic": "Differential Equations",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Population growth",
+     "p": 0.16
+    },
+    {
+     "main": "Radioactive decay",
+     "p": 0.13
+    },
+    {
+     "main": "Compound interest",
+     "p": 0.12
+    },
+    {
+     "main": "Bacteria growth",
+     "p": 0.1
+    },
+    {
+     "main": "Cooling coffee",
+     "p": 0.086
+    },
+    {
+     "main": "Carbon dating",
+     "p": 0.074
+    },
+    {
+     "main": "Newton's law of cooling",
+     "p": 0.038
+    },
+    {
+     "main": "Drug elimination",
+     "p": 0.033
+    },
+    {
+     "main": "Half-life",
+     "p": 0.03
+    },
+    {
+     "main": "Continuous compounding",
+     "p": 0.027
+    },
+    {
+     "main": "Viral spread early on",
+     "p": 0.024
+    },
+    {
+     "main": "Depreciation",
+     "p": 0.021
+    },
+    {
+     "main": "Capacitor discharge",
+     "p": 0.0019
+    },
+    {
+     "main": "Atmospheric pressure with altitude",
+     "p": 0.0016
+    },
+    {
+     "main": "Light absorption",
+     "p": 0.0014
+    },
+    {
+     "main": "Moore's law",
+     "p": 0.0012
+    },
+    {
+     "main": "Inflation",
+     "p": 0.0011
+    },
+    {
+     "main": "Chain reaction",
+     "p": 0.00094
+    },
+    {
+     "main": "Sound fading",
+     "p": 0.00082
+    },
+    {
+     "main": "Learning curve",
+     "p": 0.00071
+    },
+    {
+     "main": "Investment doubling",
+     "p": 0.00062
+    },
+    {
+     "main": "Rule of 72",
+     "p": 0.00054
+    },
+    {
+     "main": "Beer foam decay",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Constant speed driving",
+    "Linear depreciation",
+    "Fixed salary"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-separation-of-variables",
+   "prompt": "Name a fact about separation of variables.",
+   "topic": "Differential Equations",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Put y terms on one side",
+     "p": 0.18
+    },
+    {
+     "main": "Put x terms on the other",
+     "p": 0.16
+    },
+    {
+     "main": "Integrate both sides",
+     "p": 0.13
+    },
+    {
+     "main": "Add a constant",
+     "p": 0.12
+    },
+    {
+     "main": "Solve for y",
+     "p": 0.1
+    },
+    {
+     "main": "dy/dx equals f(x) g(y)",
+     "p": 0.044
+    },
+    {
+     "main": "Use initial condition to find C",
+     "p": 0.039
+    },
+    {
+     "main": "Natural log appears",
+     "p": 0.035
+    },
+    {
+     "main": "Exponentiate both sides",
+     "p": 0.031
+    },
+    {
+     "main": "Check for lost solutions where g(y) is zero",
+     "p": 0.0022
+    },
+    {
+     "main": "Implicit solution",
+     "p": 0.0019
+    },
+    {
+     "main": "Equilibrium solutions",
+     "p": 0.0017
+    },
+    {
+     "main": "Absolute value inside log",
+     "p": 0.0014
+    },
+    {
+     "main": "Plus or minus constant absorbed",
+     "p": 0.0013
+    },
+    {
+     "main": "Particular solution",
+     "p": 0.0011
+    },
+    {
+     "main": "General solution",
+     "p": 0.00095
+    },
+    {
+     "main": "Works for exponential and logistic models",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Integrating factor only",
+    "Ratio test",
+    "L'Hôpital's rule"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-eulers-method",
+   "prompt": "Name a fact about Euler's method.",
+   "topic": "Differential Equations",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Numerical approximation",
+     "p": 0.18
+    },
+    {
+     "main": "Uses tangent lines",
+     "p": 0.16
+    },
+    {
+     "main": "Step size",
+     "p": 0.13
+    },
+    {
+     "main": "Approximates a differential equation solution",
+     "p": 0.12
+    },
+    {
+     "main": "New y equals old y plus slope times step",
+     "p": 0.1
+    },
+    {
+     "main": "Smaller step is more accurate",
+     "p": 0.044
+    },
+    {
+     "main": "Overestimates when concave down solution is underestimated",
+     "p": 0.039
+    },
+    {
+     "main": "Leonhard Euler",
+     "p": 0.035
+    },
+    {
+     "main": "Iterative",
+     "p": 0.031
+    },
+    {
+     "main": "Error proportional to step size",
+     "p": 0.0022
+    },
+    {
+     "main": "First-order method",
+     "p": 0.0019
+    },
+    {
+     "main": "Runge-Kutta improves it",
+     "p": 0.0017
+    },
+    {
+     "main": "Improved Euler method",
+     "p": 0.0014
+    },
+    {
+     "main": "Table of values",
+     "p": 0.0013
+    },
+    {
+     "main": "Slope field connection",
+     "p": 0.0011
+    },
+    {
+     "main": "Can drift from true solution",
+     "p": 0.00095
+    },
+    {
+     "main": "Local truncation error",
+     "p": 0.00083
+    },
+    {
+     "main": "Global error",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Exact solution",
+    "Uses areas",
+    "Uses integrals only"
+   ]
+  },
+  {
+   "id": "calculus:term-or-quantity-in-newtons-law-of",
+   "prompt": "Name a term or quantity in Newton's law of cooling.",
+   "topic": "Differential Equations",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ambient temperature",
+     "p": 0.18
+    },
+    {
+     "main": "Initial temperature",
+     "p": 0.16
+    },
+    {
+     "main": "Cooling constant",
+     "p": 0.13
+    },
+    {
+     "main": "Temperature difference",
+     "p": 0.12
+    },
+    {
+     "main": "Exponential decay",
+     "p": 0.1
+    },
+    {
+     "main": "dT/dt equals negative k times T minus Ta",
+     "p": 0.044
+    },
+    {
+     "main": "Room temperature",
+     "p": 0.039
+    },
+    {
+     "main": "Time",
+     "p": 0.035
+    },
+    {
+     "main": "Approaches room temperature",
+     "p": 0.031
+    },
+    {
+     "main": "Coffee cooling",
+     "p": 0.0022
+    },
+    {
+     "main": "Forensic time of death",
+     "p": 0.0019
+    },
+    {
+     "main": "Heating up a cold drink",
+     "p": 0.0017
+    },
+    {
+     "main": "Horizontal asymptote",
+     "p": 0.0014
+    },
+    {
+     "main": "Half-life of temperature gap",
+     "p": 0.0013
+    },
+    {
+     "main": "Thermal equilibrium",
+     "p": 0.0011
+    },
+    {
+     "main": "Proportional to difference",
+     "p": 0.00095
+    },
+    {
+     "main": "Isaac Newton",
+     "p": 0.00083
+    },
+    {
+     "main": "Separable equation",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Speed of light",
+    "Population capacity",
+    "Interest rate"
+   ]
+  },
+  {
+   "id": "calculus:quantity-in-a-logistic-growth-model",
+   "prompt": "Name a quantity in a logistic growth model.",
+   "topic": "Differential Equations",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Carrying capacity",
+     "p": 0.18
+    },
+    {
+     "main": "Growth rate",
+     "p": 0.15
+    },
+    {
+     "main": "Initial population",
+     "p": 0.13
+    },
+    {
+     "main": "Inflection point",
+     "p": 0.11
+    },
+    {
+     "main": "S-shaped curve",
+     "p": 0.097
+    },
+    {
+     "main": "Half the carrying capacity",
+     "p": 0.042
+    },
+    {
+     "main": "Fastest growth",
+     "p": 0.038
+    },
+    {
+     "main": "dP/dt equals kP(1 minus P over L)",
+     "p": 0.034
+    },
+    {
+     "main": "Horizontal asymptote",
+     "p": 0.03
+    },
+    {
+     "main": "Equilibrium solutions",
+     "p": 0.027
+    },
+    {
+     "main": "Pierre Verhulst",
+     "p": 0.0021
+    },
+    {
+     "main": "Logistic function",
+     "p": 0.0018
+    },
+    {
+     "main": "Sigmoid",
+     "p": 0.0016
+    },
+    {
+     "main": "Limiting population",
+     "p": 0.0014
+    },
+    {
+     "main": "Relative growth rate",
+     "p": 0.0012
+    },
+    {
+     "main": "Stable equilibrium at L",
+     "p": 0.0011
+    },
+    {
+     "main": "Unstable equilibrium at 0",
+     "p": 0.00092
+    },
+    {
+     "main": "Epidemic spread",
+     "p": 0.0008
+    },
+    {
+     "main": "Market saturation",
+     "p": 0.0007
+    },
+    {
+     "main": "Yeast growth",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Half-life",
+    "Interest rate",
+    "Cooling constant"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-geometric-series",
+   "prompt": "Name a fact about geometric series.",
+   "topic": "Series",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Common ratio",
+     "p": 0.18
+    },
+    {
+     "main": "Converges if absolute r is less than 1",
+     "p": 0.15
+    },
+    {
+     "main": "Sum equals a over 1 minus r",
+     "p": 0.13
+    },
+    {
+     "main": "Diverges if absolute r is at least 1",
+     "p": 0.11
+    },
+    {
+     "main": "Each term multiplied by r",
+     "p": 0.097
+    },
+    {
+     "main": "First term",
+     "p": 0.042
+    },
+    {
+     "main": "Infinite geometric series",
+     "p": 0.038
+    },
+    {
+     "main": "Partial sum formula",
+     "p": 0.034
+    },
+    {
+     "main": "Repeating decimals",
+     "p": 0.03
+    },
+    {
+     "main": "Zeno's paradox",
+     "p": 0.027
+    },
+    {
+     "main": "1 plus 1/2 plus 1/4 equals 2",
+     "p": 0.0021
+    },
+    {
+     "main": "Power series of 1 over 1 minus x",
+     "p": 0.0018
+    },
+    {
+     "main": "Radius of convergence 1",
+     "p": 0.0016
+    },
+    {
+     "main": "Bouncing ball distance",
+     "p": 0.0014
+    },
+    {
+     "main": "Annuity formulas",
+     "p": 0.0012
+    },
+    {
+     "main": "Fractal area",
+     "p": 0.0011
+    },
+    {
+     "main": "Sum of finite geometric series",
+     "p": 0.00092
+    },
+    {
+     "main": "Ratio test gives r",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Harmonic series",
+    "p-series with p of 1",
+    "Telescoping only"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-harmonic-series",
+   "prompt": "Name a fact about the harmonic series.",
+   "topic": "Series",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Diverges",
+     "p": 0.18
+    },
+    {
+     "main": "Sum of 1 over n",
+     "p": 0.16
+    },
+    {
+     "main": "Terms go to zero but it diverges",
+     "p": 0.13
+    },
+    {
+     "main": "p-series with p equal to 1",
+     "p": 0.12
+    },
+    {
+     "main": "Integral test shows divergence",
+     "p": 0.1
+    },
+    {
+     "main": "Grows like ln n",
+     "p": 0.044
+    },
+    {
+     "main": "Alternating harmonic series converges",
+     "p": 0.039
+    },
+    {
+     "main": "Alternating harmonic sums to ln 2",
+     "p": 0.035
+    },
+    {
+     "main": "Oresme's proof",
+     "p": 0.031
+    },
+    {
+     "main": "Euler-Mascheroni constant",
+     "p": 0.0022
+    },
+    {
+     "main": "Grouping proof",
+     "p": 0.0019
+    },
+    {
+     "main": "Book stacking overhang",
+     "p": 0.0017
+    },
+    {
+     "main": "Harmonic numbers",
+     "p": 0.0014
+    },
+    {
+     "main": "Slowest-known divergence example",
+     "p": 0.0013
+    },
+    {
+     "main": "Coupon collector problem",
+     "p": 0.0011
+    },
+    {
+     "main": "Conditionally convergent alternating version",
+     "p": 0.00095
+    },
+    {
+     "main": "Riemann rearrangement",
+     "p": 0.00083
+    },
+    {
+     "main": "Kempner series converges",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Converges to 2",
+    "Geometric series",
+    "Ratio test proves convergence"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-alternating-series",
+   "prompt": "Name a fact about alternating series.",
+   "topic": "Series",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Signs alternate",
+     "p": 0.18
+    },
+    {
+     "main": "Alternating series test",
+     "p": 0.15
+    },
+    {
+     "main": "Terms decrease to zero",
+     "p": 0.13
+    },
+    {
+     "main": "Error bound is the next term",
+     "p": 0.11
+    },
+    {
+     "main": "Alternating harmonic series",
+     "p": 0.097
+    },
+    {
+     "main": "Conditional convergence",
+     "p": 0.042
+    },
+    {
+     "main": "Absolute convergence",
+     "p": 0.038
+    },
+    {
+     "main": "Leibniz test",
+     "p": 0.034
+    },
+    {
+     "main": "Negative one to the n",
+     "p": 0.03
+    },
+    {
+     "main": "Partial sums oscillate",
+     "p": 0.027
+    },
+    {
+     "main": "Remainder estimate",
+     "p": 0.0021
+    },
+    {
+     "main": "Gottfried Leibniz",
+     "p": 0.0018
+    },
+    {
+     "main": "Rearrangement can change sum",
+     "p": 0.0016
+    },
+    {
+     "main": "Riemann series theorem",
+     "p": 0.0014
+    },
+    {
+     "main": "Sum of alternating harmonic is ln 2",
+     "p": 0.0012
+    },
+    {
+     "main": "Gregory-Leibniz series for pi",
+     "p": 0.0011
+    },
+    {
+     "main": "Bracketing the sum",
+     "p": 0.00092
+    },
+    {
+     "main": "Lagrange error not needed",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "All terms positive",
+    "Geometric only",
+    "Diverges always"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-taylor-polynomials",
+   "prompt": "Name a fact about Taylor polynomials.",
+   "topic": "Series",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Approximate a function",
+     "p": 0.18
+    },
+    {
+     "main": "Centered at a point",
+     "p": 0.16
+    },
+    {
+     "main": "Uses derivatives",
+     "p": 0.13
+    },
+    {
+     "main": "Degree n",
+     "p": 0.12
+    },
+    {
+     "main": "Maclaurin is centered at 0",
+     "p": 0.1
+    },
+    {
+     "main": "Higher degree means better approximation",
+     "p": 0.044
+    },
+    {
+     "main": "Lagrange error bound",
+     "p": 0.039
+    },
+    {
+     "main": "nth derivative over n factorial",
+     "p": 0.035
+    },
+    {
+     "main": "Tangent line is degree 1",
+     "p": 0.031
+    },
+    {
+     "main": "Remainder term",
+     "p": 0.0022
+    },
+    {
+     "main": "Interval of convergence",
+     "p": 0.0019
+    },
+    {
+     "main": "Alternating series error",
+     "p": 0.0017
+    },
+    {
+     "main": "Brook Taylor",
+     "p": 0.0014
+    },
+    {
+     "main": "Colin Maclaurin",
+     "p": 0.0013
+    },
+    {
+     "main": "Local linearization",
+     "p": 0.0011
+    },
+    {
+     "main": "Small angle approximations",
+     "p": 0.00095
+    },
+    {
+     "main": "Taylor's theorem",
+     "p": 0.00082
+    },
+    {
+     "main": "Coefficients from derivatives",
+     "p": 0.00072
+    },
+    {
+     "main": "Analytic functions",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Riemann sum",
+    "Slope field",
+    "Logistic model"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-radius-or-interval-of",
+   "prompt": "Name a fact about the radius or interval of convergence.",
+   "topic": "Series",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Ratio test finds it",
+     "p": 0.18
+    },
+    {
+     "main": "Check endpoints separately",
+     "p": 0.16
+    },
+    {
+     "main": "Centered at a",
+     "p": 0.13
+    },
+    {
+     "main": "Where the power series converges",
+     "p": 0.12
+    },
+    {
+     "main": "Radius R",
+     "p": 0.1
+    },
+    {
+     "main": "Absolute convergence inside",
+     "p": 0.044
+    },
+    {
+     "main": "Diverges outside",
+     "p": 0.039
+    },
+    {
+     "main": "Interval can be open or closed",
+     "p": 0.035
+    },
+    {
+     "main": "Infinite radius for e^x",
+     "p": 0.031
+    },
+    {
+     "main": "Root test",
+     "p": 0.0022
+    },
+    {
+     "main": "Radius of 1 for geometric series",
+     "p": 0.0019
+    },
+    {
+     "main": "Radius 1 for ln(1 plus x)",
+     "p": 0.0017
+    },
+    {
+     "main": "Distance to nearest singularity",
+     "p": 0.0014
+    },
+    {
+     "main": "Cauchy-Hadamard formula",
+     "p": 0.0013
+    },
+    {
+     "main": "Differentiation keeps radius",
+     "p": 0.0011
+    },
+    {
+     "main": "Integration keeps radius",
+     "p": 0.00095
+    },
+    {
+     "main": "Endpoint behavior can change",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Always infinite",
+    "Same as domain",
+    "Found with u-substitution"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-parametric-equations",
+   "prompt": "Name a fact about parametric equations.",
+   "topic": "Parametric and Polar",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "x and y in terms of t",
+     "p": 0.18
+    },
+    {
+     "main": "Parameter t",
+     "p": 0.15
+    },
+    {
+     "main": "dy/dx equals dy/dt over dx/dt",
+     "p": 0.13
+    },
+    {
+     "main": "Describes motion",
+     "p": 0.11
+    },
+    {
+     "main": "Eliminating the parameter",
+     "p": 0.097
+    },
+    {
+     "main": "Second derivative formula",
+     "p": 0.042
+    },
+    {
+     "main": "Arc length formula",
+     "p": 0.038
+    },
+    {
+     "main": "Speed from components",
+     "p": 0.034
+    },
+    {
+     "main": "Position vector",
+     "p": 0.03
+    },
+    {
+     "main": "Direction of travel",
+     "p": 0.027
+    },
+    {
+     "main": "Cycloid",
+     "p": 0.0021
+    },
+    {
+     "main": "Lissajous curve",
+     "p": 0.0018
+    },
+    {
+     "main": "Horizontal tangent where dy/dt is zero",
+     "p": 0.0016
+    },
+    {
+     "main": "Vertical tangent where dx/dt is zero",
+     "p": 0.0014
+    },
+    {
+     "main": "Projectile path",
+     "p": 0.0012
+    },
+    {
+     "main": "Circle as cos t sin t",
+     "p": 0.0011
+    },
+    {
+     "main": "Velocity vector",
+     "p": 0.00092
+    },
+    {
+     "main": "Acceleration vector",
+     "p": 0.0008
+    },
+    {
+     "main": "Total distance traveled",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Only for straight lines",
+    "y = f(x) always",
+    "Polar coordinates only"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-polar-coordinates",
+   "prompt": "Name a fact about polar coordinates.",
+   "topic": "Parametric and Polar",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "r and theta",
+     "p": 0.18
+    },
+    {
+     "main": "Distance from origin",
+     "p": 0.15
+    },
+    {
+     "main": "Angle",
+     "p": 0.13
+    },
+    {
+     "main": "x equals r cos theta",
+     "p": 0.11
+    },
+    {
+     "main": "y equals r sin theta",
+     "p": 0.097
+    },
+    {
+     "main": "Area equals one-half integral of r squared",
+     "p": 0.042
+    },
+    {
+     "main": "Rose curves",
+     "p": 0.038
+    },
+    {
+     "main": "Cardioids",
+     "p": 0.034
+    },
+    {
+     "main": "Circles centered at origin",
+     "p": 0.03
+    },
+    {
+     "main": "r squared equals x squared plus y squared",
+     "p": 0.027
+    },
+    {
+     "main": "Limaçon",
+     "p": 0.0021
+    },
+    {
+     "main": "Lemniscate",
+     "p": 0.0018
+    },
+    {
+     "main": "Spiral of Archimedes",
+     "p": 0.0016
+    },
+    {
+     "main": "Polar slope formula",
+     "p": 0.0014
+    },
+    {
+     "main": "Negative r",
+     "p": 0.0012
+    },
+    {
+     "main": "Multiple representations of a point",
+     "p": 0.0011
+    },
+    {
+     "main": "Area between polar curves",
+     "p": 0.00092
+    },
+    {
+     "main": "Arc length in polar",
+     "p": 0.0008
+    },
+    {
+     "main": "Pole",
+     "p": 0.0007
+    },
+    {
+     "main": "Polar axis",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Only for lines",
+    "x and y only",
+    "Cylindrical only"
+   ]
+  },
+  {
+   "id": "calculus:quantity-for-a-particle-moving-in-the",
+   "prompt": "Name a quantity for a particle moving in the plane.",
+   "topic": "Parametric and Polar",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Position vector",
+     "p": 0.18
+    },
+    {
+     "main": "Velocity vector",
+     "p": 0.15
+    },
+    {
+     "main": "Acceleration vector",
+     "p": 0.13
+    },
+    {
+     "main": "Speed",
+     "p": 0.11
+    },
+    {
+     "main": "Distance traveled",
+     "p": 0.097
+    },
+    {
+     "main": "x(t)",
+     "p": 0.042
+    },
+    {
+     "main": "y(t)",
+     "p": 0.038
+    },
+    {
+     "main": "Magnitude of velocity",
+     "p": 0.034
+    },
+    {
+     "main": "Displacement",
+     "p": 0.03
+    },
+    {
+     "main": "Direction angle",
+     "p": 0.027
+    },
+    {
+     "main": "Unit tangent vector",
+     "p": 0.0021
+    },
+    {
+     "main": "Arc length",
+     "p": 0.0018
+    },
+    {
+     "main": "Curvature",
+     "p": 0.0016
+    },
+    {
+     "main": "Normal acceleration",
+     "p": 0.0014
+    },
+    {
+     "main": "Tangential acceleration",
+     "p": 0.0012
+    },
+    {
+     "main": "Components",
+     "p": 0.0011
+    },
+    {
+     "main": "dx/dt",
+     "p": 0.00092
+    },
+    {
+     "main": "dy/dt",
+     "p": 0.0008
+    },
+    {
+     "main": "Net displacement vector",
+     "p": 0.0007
+    },
+    {
+     "main": "Square root of sum of squares",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Mass",
+    "Temperature",
+    "Color"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-intermediate-value-theorem",
+   "prompt": "Name a fact about the Intermediate Value Theorem.",
+   "topic": "Theorems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Needs a continuous function",
+     "p": 0.18
+    },
+    {
+     "main": "Closed interval",
+     "p": 0.16
+    },
+    {
+     "main": "Takes every value between f(a) and f(b)",
+     "p": 0.13
+    },
+    {
+     "main": "Guarantees a root",
+     "p": 0.12
+    },
+    {
+     "main": "Existence theorem",
+     "p": 0.1
+    },
+    {
+     "main": "Bolzano's theorem",
+     "p": 0.044
+    },
+    {
+     "main": "Sign change means a zero",
+     "p": 0.039
+    },
+    {
+     "main": "Does not say where",
+     "p": 0.035
+    },
+    {
+     "main": "Table data justification",
+     "p": 0.031
+    },
+    {
+     "main": "Fixed point argument",
+     "p": 0.0022
+    },
+    {
+     "main": "Bernard Bolzano",
+     "p": 0.0019
+    },
+    {
+     "main": "Hiking trail same height argument",
+     "p": 0.0017
+    },
+    {
+     "main": "Antipodal temperature points",
+     "p": 0.0014
+    },
+    {
+     "main": "Bisection method",
+     "p": 0.0013
+    },
+    {
+     "main": "Darboux property",
+     "p": 0.0011
+    },
+    {
+     "main": "Does not apply to discontinuous functions",
+     "p": 0.00095
+    },
+    {
+     "main": "Connectedness",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Needs differentiability",
+    "Guarantees a max",
+    "Finds the derivative"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-mean-value-theorem",
+   "prompt": "Name a fact about the Mean Value Theorem.",
+   "topic": "Theorems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Slope of secant equals slope of tangent",
+     "p": 0.18
+    },
+    {
+     "main": "Needs continuity",
+     "p": 0.16
+    },
+    {
+     "main": "Needs differentiability",
+     "p": 0.13
+    },
+    {
+     "main": "Closed interval",
+     "p": 0.12
+    },
+    {
+     "main": "Some c in between",
+     "p": 0.1
+    },
+    {
+     "main": "Rolle's theorem is a special case",
+     "p": 0.044
+    },
+    {
+     "main": "Average rate equals instantaneous rate",
+     "p": 0.039
+    },
+    {
+     "main": "Speeding ticket example",
+     "p": 0.035
+    },
+    {
+     "main": "f prime of c",
+     "p": 0.031
+    },
+    {
+     "main": "Lagrange's theorem",
+     "p": 0.0022
+    },
+    {
+     "main": "Cauchy's mean value theorem",
+     "p": 0.0019
+    },
+    {
+     "main": "Joseph-Louis Lagrange",
+     "p": 0.0017
+    },
+    {
+     "main": "Existence not location",
+     "p": 0.0014
+    },
+    {
+     "main": "Used to prove derivative facts",
+     "p": 0.0013
+    },
+    {
+     "main": "Mean Value Theorem for Integrals",
+     "p": 0.0011
+    },
+    {
+     "main": "Toll booth timing",
+     "p": 0.00095
+    },
+    {
+     "main": "Increasing function test proof",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Needs integrability only",
+    "Guarantees a root",
+    "Applies to discontinuous functions"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-extreme-value-theorem",
+   "prompt": "Name a fact about the Extreme Value Theorem.",
+   "topic": "Theorems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Closed interval",
+     "p": 0.18
+    },
+    {
+     "main": "Continuous function",
+     "p": 0.16
+    },
+    {
+     "main": "Has an absolute max",
+     "p": 0.13
+    },
+    {
+     "main": "Has an absolute min",
+     "p": 0.12
+    },
+    {
+     "main": "Check endpoints",
+     "p": 0.1
+    },
+    {
+     "main": "Existence theorem",
+     "p": 0.044
+    },
+    {
+     "main": "Candidates test",
+     "p": 0.039
+    },
+    {
+     "main": "Critical points and endpoints",
+     "p": 0.035
+    },
+    {
+     "main": "Fails on open intervals",
+     "p": 0.031
+    },
+    {
+     "main": "Compact set",
+     "p": 0.0022
+    },
+    {
+     "main": "Karl Weierstrass",
+     "p": 0.0019
+    },
+    {
+     "main": "Bolzano-Weierstrass",
+     "p": 0.0017
+    },
+    {
+     "main": "Fails for discontinuous functions",
+     "p": 0.0014
+    },
+    {
+     "main": "Global extremum",
+     "p": 0.0013
+    },
+    {
+     "main": "Maximum might occur twice",
+     "p": 0.0011
+    },
+    {
+     "main": "Bounded function",
+     "p": 0.00095
+    },
+    {
+     "main": "Supremum attained",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Needs differentiability",
+    "Open interval",
+    "Guarantees a zero"
+   ]
+  },
+  {
+   "id": "calculus:property-of-logarithms-used-in-calculus",
+   "prompt": "Name a property of logarithms used in calculus.",
+   "topic": "Functions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Log of a product is a sum",
+     "p": 0.18
+    },
+    {
+     "main": "Log of a quotient is a difference",
+     "p": 0.15
+    },
+    {
+     "main": "Log of a power",
+     "p": 0.13
+    },
+    {
+     "main": "ln e equals 1",
+     "p": 0.11
+    },
+    {
+     "main": "ln 1 equals 0",
+     "p": 0.097
+    },
+    {
+     "main": "Change of base",
+     "p": 0.042
+    },
+    {
+     "main": "Inverse of e^x",
+     "p": 0.038
+    },
+    {
+     "main": "Domain is positive",
+     "p": 0.034
+    },
+    {
+     "main": "Natural log",
+     "p": 0.03
+    },
+    {
+     "main": "Logarithmic differentiation",
+     "p": 0.027
+    },
+    {
+     "main": "ln of e to the x equals x",
+     "p": 0.0021
+    },
+    {
+     "main": "e to the ln x equals x",
+     "p": 0.0018
+    },
+    {
+     "main": "Derivative of ln x is 1 over x",
+     "p": 0.0016
+    },
+    {
+     "main": "Integral of 1 over x",
+     "p": 0.0014
+    },
+    {
+     "main": "Log scale",
+     "p": 0.0012
+    },
+    {
+     "main": "Log rules simplify derivatives",
+     "p": 0.0011
+    },
+    {
+     "main": "ln 2 approximately 0.693",
+     "p": 0.00092
+    },
+    {
+     "main": "Common log base 10",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Log of a sum is a product",
+    "ln 0 equals 1",
+    "Log is defined for negatives"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-inverse-functions",
+   "prompt": "Name a fact about inverse functions.",
+   "topic": "Functions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Reflect over y equals x",
+     "p": 0.18
+    },
+    {
+     "main": "Swap x and y",
+     "p": 0.16
+    },
+    {
+     "main": "Must be one-to-one",
+     "p": 0.13
+    },
+    {
+     "main": "Horizontal line test",
+     "p": 0.12
+    },
+    {
+     "main": "Undo each other",
+     "p": 0.1
+    },
+    {
+     "main": "f of f inverse equals x",
+     "p": 0.044
+    },
+    {
+     "main": "Domain and range swap",
+     "p": 0.039
+    },
+    {
+     "main": "Derivative is reciprocal",
+     "p": 0.035
+    },
+    {
+     "main": "Inverse trig functions",
+     "p": 0.031
+    },
+    {
+     "main": "Restricted domain",
+     "p": 0.0022
+    },
+    {
+     "main": "Monotonic function",
+     "p": 0.0019
+    },
+    {
+     "main": "ln is inverse of e^x",
+     "p": 0.0017
+    },
+    {
+     "main": "Arcsin range",
+     "p": 0.0014
+    },
+    {
+     "main": "Bijection",
+     "p": 0.0013
+    },
+    {
+     "main": "Composition identity",
+     "p": 0.0011
+    },
+    {
+     "main": "Graph symmetric about y equals x",
+     "p": 0.00095
+    },
+    {
+     "main": "Inverse function theorem",
+     "p": 0.00083
+    },
+    {
+     "main": "Left and right inverse",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Reflect over x-axis",
+    "Same as reciprocal",
+    "Any function has one"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-piecewise-functions-in-calculus",
+   "prompt": "Name a fact about piecewise functions in calculus.",
+   "topic": "Functions",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Different formulas on intervals",
+     "p": 0.18
+    },
+    {
+     "main": "Check continuity at breaks",
+     "p": 0.16
+    },
+    {
+     "main": "Check differentiability at breaks",
+     "p": 0.13
+    },
+    {
+     "main": "Absolute value is piecewise",
+     "p": 0.12
+    },
+    {
+     "main": "Integrate piece by piece",
+     "p": 0.1
+    },
+    {
+     "main": "Left and right limits must match",
+     "p": 0.044
+    },
+    {
+     "main": "Derivatives from each side must match",
+     "p": 0.039
+    },
+    {
+     "main": "Step function",
+     "p": 0.035
+    },
+    {
+     "main": "Solve for constants",
+     "p": 0.031
+    },
+    {
+     "main": "Heaviside function",
+     "p": 0.0022
+    },
+    {
+     "main": "Greatest integer function",
+     "p": 0.0019
+    },
+    {
+     "main": "Sign function",
+     "p": 0.0017
+    },
+    {
+     "main": "Tax brackets",
+     "p": 0.0014
+    },
+    {
+     "main": "Shipping rates",
+     "p": 0.0013
+    },
+    {
+     "main": "Splitting definite integrals",
+     "p": 0.0011
+    },
+    {
+     "main": "Corner at a break",
+     "p": 0.00095
+    },
+    {
+     "main": "Removable discontinuity",
+     "p": 0.00083
+    },
+    {
+     "main": "Smooth splines",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Always continuous",
+    "Always differentiable",
+    "Single formula"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-history-of-calculus",
+   "prompt": "Name a fact about the history of calculus.",
+   "topic": "History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Newton invented it",
+     "p": 0.18
+    },
+    {
+     "main": "Leibniz invented it",
+     "p": 0.15
+    },
+    {
+     "main": "Priority dispute",
+     "p": 0.13
+    },
+    {
+     "main": "Fluxions",
+     "p": 0.11
+    },
+    {
+     "main": "Leibniz notation",
+     "p": 0.097
+    },
+    {
+     "main": "Archimedes method of exhaustion",
+     "p": 0.042
+    },
+    {
+     "main": "Fermat found tangents",
+     "p": 0.038
+    },
+    {
+     "main": "Cauchy made limits rigorous",
+     "p": 0.034
+    },
+    {
+     "main": "Weierstrass epsilon-delta",
+     "p": 0.03
+    },
+    {
+     "main": "Principia",
+     "p": 0.027
+    },
+    {
+     "main": "Royal Society report",
+     "p": 0.0021
+    },
+    {
+     "main": "Barrow taught Newton",
+     "p": 0.0018
+    },
+    {
+     "main": "Madhava series in India",
+     "p": 0.0016
+    },
+    {
+     "main": "Kerala school",
+     "p": 0.0014
+    },
+    {
+     "main": "Cavalieri's principle",
+     "p": 0.0012
+    },
+    {
+     "main": "Bishop Berkeley ghosts of departed quantities",
+     "p": 0.0011
+    },
+    {
+     "main": "Infinitesimals",
+     "p": 0.00092
+    },
+    {
+     "main": "Robinson nonstandard analysis",
+     "p": 0.0008
+    },
+    {
+     "main": "L'Hôpital's textbook",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Invented by Einstein",
+    "Invented in the 1900s",
+    "Pythagoras"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-leibniz-notation",
+   "prompt": "Name a fact about Leibniz notation.",
+   "topic": "History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "dy/dx",
+     "p": 0.18
+    },
+    {
+     "main": "Integral sign",
+     "p": 0.15
+    },
+    {
+     "main": "Elongated S for sum",
+     "p": 0.13
+    },
+    {
+     "main": "d for difference",
+     "p": 0.11
+    },
+    {
+     "main": "Chain rule looks like fractions",
+     "p": 0.097
+    },
+    {
+     "main": "dx in integrals",
+     "p": 0.042
+    },
+    {
+     "main": "Differentials",
+     "p": 0.038
+    },
+    {
+     "main": "Second derivative d squared y dx squared",
+     "p": 0.034
+    },
+    {
+     "main": "Gottfried Leibniz",
+     "p": 0.03
+    },
+    {
+     "main": "Used today",
+     "p": 0.027
+    },
+    {
+     "main": "Substitution du",
+     "p": 0.0021
+    },
+    {
+     "main": "Partial derivative notation",
+     "p": 0.0018
+    },
+    {
+     "main": "Treated as infinitesimals",
+     "p": 0.0016
+    },
+    {
+     "main": "Leibniz product rule",
+     "p": 0.0014
+    },
+    {
+     "main": "Notation won over Newton's dots",
+     "p": 0.0012
+    },
+    {
+     "main": "Separation of variables uses it",
+     "p": 0.0011
+    },
+    {
+     "main": "Related rates readability",
+     "p": 0.00092
+    },
+    {
+     "main": "Integral from a to b",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Prime notation",
+    "Dot notation",
+    "f(x)"
+   ]
+  },
+  {
+   "id": "calculus:greek-letter-used-in-calculus",
+   "prompt": "Name a Greek letter used in calculus.",
+   "topic": "Notation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Delta",
+     "p": 0.16
+    },
+    {
+     "main": "Sigma",
+     "p": 0.13
+    },
+    {
+     "main": "Pi",
+     "p": 0.12
+    },
+    {
+     "main": "Theta",
+     "p": 0.1
+    },
+    {
+     "main": "Epsilon",
+     "p": 0.086
+    },
+    {
+     "main": "Lambda",
+     "p": 0.074
+    },
+    {
+     "main": "Alpha",
+     "p": 0.038
+    },
+    {
+     "main": "Beta",
+     "p": 0.033
+    },
+    {
+     "main": "Phi",
+     "p": 0.03
+    },
+    {
+     "main": "Omega",
+     "p": 0.027
+    },
+    {
+     "main": "Mu",
+     "p": 0.024
+    },
+    {
+     "main": "Tau",
+     "p": 0.021
+    },
+    {
+     "main": "Xi",
+     "p": 0.0019
+    },
+    {
+     "main": "Rho",
+     "p": 0.0016
+    },
+    {
+     "main": "Gamma",
+     "p": 0.0014
+    },
+    {
+     "main": "Psi",
+     "p": 0.0012
+    },
+    {
+     "main": "Zeta",
+     "p": 0.0011
+    },
+    {
+     "main": "Eta",
+     "p": 0.00094
+    },
+    {
+     "main": "Kappa",
+     "p": 0.00082
+    },
+    {
+     "main": "Nabla",
+     "p": 0.00071
+    },
+    {
+     "main": "Chi",
+     "p": 0.00062
+    },
+    {
+     "main": "Iota",
+     "p": 0.00054
+    },
+    {
+     "main": "Nu",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Aleph",
+    "Infinity",
+    "Plus"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-epsilon-delta-definitions",
+   "prompt": "Name a fact about epsilon-delta definitions.",
+   "topic": "Notation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Formal definition of a limit",
+     "p": 0.18
+    },
+    {
+     "main": "Epsilon is output tolerance",
+     "p": 0.16
+    },
+    {
+     "main": "Delta is input tolerance",
+     "p": 0.13
+    },
+    {
+     "main": "For every epsilon there is a delta",
+     "p": 0.12
+    },
+    {
+     "main": "Weierstrass",
+     "p": 0.1
+    },
+    {
+     "main": "Cauchy",
+     "p": 0.044
+    },
+    {
+     "main": "Absolute value inequalities",
+     "p": 0.039
+    },
+    {
+     "main": "Rigor in analysis",
+     "p": 0.035
+    },
+    {
+     "main": "Proving continuity",
+     "p": 0.031
+    },
+    {
+     "main": "Uniform continuity",
+     "p": 0.0022
+    },
+    {
+     "main": "Bolzano",
+     "p": 0.0019
+    },
+    {
+     "main": "Quantifiers",
+     "p": 0.0017
+    },
+    {
+     "main": "Neighborhoods",
+     "p": 0.0014
+    },
+    {
+     "main": "Delta depends on epsilon",
+     "p": 0.0013
+    },
+    {
+     "main": "Archimedean property",
+     "p": 0.0011
+    },
+    {
+     "main": "Proof writing",
+     "p": 0.00095
+    },
+    {
+     "main": "Limit at infinity uses M or N",
+     "p": 0.00083
+    },
+    {
+     "main": "Topological definition",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Riemann sum",
+    "Slope field",
+    "Chain rule"
+   ]
+  },
+  {
+   "id": "calculus:business-or-economics-term-that-uses-derivatives",
+   "prompt": "Name a business or economics term that uses derivatives.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Marginal cost",
+     "p": 0.16
+    },
+    {
+     "main": "Marginal revenue",
+     "p": 0.13
+    },
+    {
+     "main": "Marginal profit",
+     "p": 0.12
+    },
+    {
+     "main": "Elasticity",
+     "p": 0.1
+    },
+    {
+     "main": "Rate of change",
+     "p": 0.086
+    },
+    {
+     "main": "Profit maximization",
+     "p": 0.074
+    },
+    {
+     "main": "Average cost",
+     "p": 0.038
+    },
+    {
+     "main": "Break-even point",
+     "p": 0.033
+    },
+    {
+     "main": "Demand curve",
+     "p": 0.03
+    },
+    {
+     "main": "Supply curve",
+     "p": 0.027
+    },
+    {
+     "main": "Growth rate",
+     "p": 0.024
+    },
+    {
+     "main": "Optimization",
+     "p": 0.021
+    },
+    {
+     "main": "Elasticity of demand",
+     "p": 0.0019
+    },
+    {
+     "main": "Marginal utility",
+     "p": 0.0016
+    },
+    {
+     "main": "Consumer surplus",
+     "p": 0.0014
+    },
+    {
+     "main": "Producer surplus",
+     "p": 0.0012
+    },
+    {
+     "main": "Present value",
+     "p": 0.0011
+    },
+    {
+     "main": "Continuous compounding",
+     "p": 0.00094
+    },
+    {
+     "main": "Diminishing returns",
+     "p": 0.00082
+    },
+    {
+     "main": "Cost function",
+     "p": 0.00071
+    },
+    {
+     "main": "Revenue function",
+     "p": 0.00062
+    },
+    {
+     "main": "Lorenz curve",
+     "p": 0.00054
+    },
+    {
+     "main": "Gini coefficient",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Prime number",
+    "Hypotenuse",
+    "Mitosis"
+   ]
+  },
+  {
+   "id": "calculus:science-field-that-uses-calculus",
+   "prompt": "Name a science field that uses calculus.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Physics",
+     "p": 0.16
+    },
+    {
+     "main": "Engineering",
+     "p": 0.13
+    },
+    {
+     "main": "Economics",
+     "p": 0.12
+    },
+    {
+     "main": "Biology",
+     "p": 0.1
+    },
+    {
+     "main": "Chemistry",
+     "p": 0.086
+    },
+    {
+     "main": "Medicine",
+     "p": 0.074
+    },
+    {
+     "main": "Astronomy",
+     "p": 0.038
+    },
+    {
+     "main": "Computer science",
+     "p": 0.033
+    },
+    {
+     "main": "Statistics",
+     "p": 0.03
+    },
+    {
+     "main": "Epidemiology",
+     "p": 0.027
+    },
+    {
+     "main": "Architecture",
+     "p": 0.024
+    },
+    {
+     "main": "Meteorology",
+     "p": 0.021
+    },
+    {
+     "main": "Pharmacology",
+     "p": 0.0019
+    },
+    {
+     "main": "Actuarial science",
+     "p": 0.0016
+    },
+    {
+     "main": "Machine learning",
+     "p": 0.0014
+    },
+    {
+     "main": "Ecology",
+     "p": 0.0012
+    },
+    {
+     "main": "Oceanography",
+     "p": 0.0011
+    },
+    {
+     "main": "Seismology",
+     "p": 0.00094
+    },
+    {
+     "main": "Robotics",
+     "p": 0.00082
+    },
+    {
+     "main": "Aerospace engineering",
+     "p": 0.00071
+    },
+    {
+     "main": "Finance",
+     "p": 0.00062
+    },
+    {
+     "main": "Signal processing",
+     "p": 0.00054
+    },
+    {
+     "main": "Neuroscience",
+     "p": 0.00047
+    },
+    {
+     "main": "Climate science",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Spelling",
+    "Calligraphy",
+    "Poetry recitation"
+   ]
+  },
+  {
+   "id": "calculus:quantity-that-is-a-rate-of-change",
+   "prompt": "Name a quantity that is a rate of change.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Velocity",
+     "p": 0.16
+    },
+    {
+     "main": "Acceleration",
+     "p": 0.13
+    },
+    {
+     "main": "Speed",
+     "p": 0.12
+    },
+    {
+     "main": "Slope",
+     "p": 0.1
+    },
+    {
+     "main": "Growth rate",
+     "p": 0.086
+    },
+    {
+     "main": "Flow rate",
+     "p": 0.074
+    },
+    {
+     "main": "Marginal cost",
+     "p": 0.038
+    },
+    {
+     "main": "Interest rate",
+     "p": 0.033
+    },
+    {
+     "main": "Heart rate",
+     "p": 0.03
+    },
+    {
+     "main": "Birth rate",
+     "p": 0.027
+    },
+    {
+     "main": "Inflation rate",
+     "p": 0.024
+    },
+    {
+     "main": "Power",
+     "p": 0.021
+    },
+    {
+     "main": "Current",
+     "p": 0.0019
+    },
+    {
+     "main": "Reaction rate",
+     "p": 0.0016
+    },
+    {
+     "main": "Jerk",
+     "p": 0.0014
+    },
+    {
+     "main": "Angular velocity",
+     "p": 0.0012
+    },
+    {
+     "main": "Decay rate",
+     "p": 0.0011
+    },
+    {
+     "main": "Wage per hour",
+     "p": 0.00094
+    },
+    {
+     "main": "Fuel economy",
+     "p": 0.00082
+    },
+    {
+     "main": "Pressure gradient",
+     "p": 0.00071
+    },
+    {
+     "main": "Temperature gradient",
+     "p": 0.00062
+    },
+    {
+     "main": "Strain rate",
+     "p": 0.00054
+    },
+    {
+     "main": "Learning rate",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Total distance",
+    "Area",
+    "Volume"
+   ]
+  },
+  {
+   "id": "calculus:quantity-in-a-problem-about-water-filling",
+   "prompt": "Name a quantity in a problem about water filling a tank or cone.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Volume",
+     "p": 0.16
+    },
+    {
+     "main": "Height of water",
+     "p": 0.14
+    },
+    {
+     "main": "Radius of surface",
+     "p": 0.12
+    },
+    {
+     "main": "Rate of inflow",
+     "p": 0.1
+    },
+    {
+     "main": "Rate of outflow",
+     "p": 0.088
+    },
+    {
+     "main": "Similar triangles",
+     "p": 0.076
+    },
+    {
+     "main": "dV/dt",
+     "p": 0.039
+    },
+    {
+     "main": "dh/dt",
+     "p": 0.034
+    },
+    {
+     "main": "Cone volume formula",
+     "p": 0.031
+    },
+    {
+     "main": "Cylinder volume formula",
+     "p": 0.027
+    },
+    {
+     "main": "Depth",
+     "p": 0.024
+    },
+    {
+     "main": "Torricelli's law",
+     "p": 0.0019
+    },
+    {
+     "main": "Draining tank",
+     "p": 0.0017
+    },
+    {
+     "main": "Net rate in minus out",
+     "p": 0.0015
+    },
+    {
+     "main": "Surface area of water",
+     "p": 0.0013
+    },
+    {
+     "main": "Time to fill",
+     "p": 0.0011
+    },
+    {
+     "main": "Trough cross-section",
+     "p": 0.00096
+    },
+    {
+     "main": "Spherical tank",
+     "p": 0.00084
+    },
+    {
+     "main": "Related rates",
+     "p": 0.00073
+    },
+    {
+     "main": "Accumulation function",
+     "p": 0.00063
+    },
+    {
+     "main": "Initial amount",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Speed of light",
+    "Population capacity",
+    "Interest rate"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-definite-integrals-with-negative-area",
+   "prompt": "Name a fact about definite integrals with negative area.",
+   "topic": "Integration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Area below the x-axis counts as negative",
+     "p": 0.18
+    },
+    {
+     "main": "Net signed area",
+     "p": 0.16
+    },
+    {
+     "main": "Total area uses absolute value",
+     "p": 0.14
+    },
+    {
+     "main": "Displacement can be negative",
+     "p": 0.12
+    },
+    {
+     "main": "Distance is always positive",
+     "p": 0.1
+    },
+    {
+     "main": "Split at zeros",
+     "p": 0.044
+    },
+    {
+     "main": "Integral of sine over a full period is zero",
+     "p": 0.039
+    },
+    {
+     "main": "Odd function over symmetric interval is zero",
+     "p": 0.035
+    },
+    {
+     "main": "Reversing limits changes sign",
+     "p": 0.031
+    },
+    {
+     "main": "Integral of absolute value",
+     "p": 0.0022
+    },
+    {
+     "main": "Cancellation",
+     "p": 0.0019
+    },
+    {
+     "main": "Net change can be zero",
+     "p": 0.0017
+    },
+    {
+     "main": "Integral of velocity versus speed",
+     "p": 0.0014
+    },
+    {
+     "main": "Integrate negative rate",
+     "p": 0.0013
+    },
+    {
+     "main": "Graph below axis",
+     "p": 0.0011
+    },
+    {
+     "main": "Total accumulated change",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Area is always positive in an integral",
+    "Negative area doesn't exist",
+    "Integrals ignore sign"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-improper-integrals",
+   "prompt": "Name a fact about improper integrals.",
+   "topic": "Integration",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Infinite limit of integration",
+     "p": 0.18
+    },
+    {
+     "main": "Discontinuous integrand",
+     "p": 0.16
+    },
+    {
+     "main": "Use limits",
+     "p": 0.13
+    },
+    {
+     "main": "Converges or diverges",
+     "p": 0.12
+    },
+    {
+     "main": "Integral of 1 over x squared from 1 to infinity converges",
+     "p": 0.1
+    },
+    {
+     "main": "Integral of 1 over x from 1 to infinity diverges",
+     "p": 0.044
+    },
+    {
+     "main": "p-integral",
+     "p": 0.039
+    },
+    {
+     "main": "Comparison test",
+     "p": 0.035
+    },
+    {
+     "main": "Vertical asymptote in the interval",
+     "p": 0.031
+    },
+    {
+     "main": "Gamma function",
+     "p": 0.0022
+    },
+    {
+     "main": "Gaussian integral equals root pi",
+     "p": 0.0019
+    },
+    {
+     "main": "Laplace transform",
+     "p": 0.0017
+    },
+    {
+     "main": "Cauchy principal value",
+     "p": 0.0014
+    },
+    {
+     "main": "Limit comparison test for integrals",
+     "p": 0.0013
+    },
+    {
+     "main": "Integral of e to the minus x converges",
+     "p": 0.0011
+    },
+    {
+     "main": "Gabriel's horn",
+     "p": 0.00095
+    },
+    {
+     "main": "Split at the asymptote",
+     "p": 0.00083
+    },
+    {
+     "main": "Probability density functions",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Finite area always",
+    "No limits needed",
+    "Same as definite integrals"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-partial-fraction-decomposition",
+   "prompt": "Name a fact about partial fraction decomposition.",
+   "topic": "Integration",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Split a rational function",
+     "p": 0.18
+    },
+    {
+     "main": "Linear factors",
+     "p": 0.15
+    },
+    {
+     "main": "Repeated factors",
+     "p": 0.13
+    },
+    {
+     "main": "Irreducible quadratic factors",
+     "p": 0.11
+    },
+    {
+     "main": "Integrate each piece",
+     "p": 0.097
+    },
+    {
+     "main": "Denominator must be factored",
+     "p": 0.042
+    },
+    {
+     "main": "Degree of numerator less than denominator",
+     "p": 0.038
+    },
+    {
+     "main": "Long division first",
+     "p": 0.034
+    },
+    {
+     "main": "Logistic integral",
+     "p": 0.03
+    },
+    {
+     "main": "Natural logs appear",
+     "p": 0.027
+    },
+    {
+     "main": "Heaviside cover-up method",
+     "p": 0.0021
+    },
+    {
+     "main": "Solve for constants A and B",
+     "p": 0.0018
+    },
+    {
+     "main": "Arctangent terms appear",
+     "p": 0.0016
+    },
+    {
+     "main": "Laplace transforms",
+     "p": 0.0014
+    },
+    {
+     "main": "Logistic differential equation solution",
+     "p": 0.0012
+    },
+    {
+     "main": "Telescoping series",
+     "p": 0.0011
+    },
+    {
+     "main": "Equating coefficients",
+     "p": 0.00092
+    },
+    {
+     "main": "Complex roots",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Product rule",
+    "Squeeze theorem",
+    "Trig substitution only"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-trigonometric-substitution",
+   "prompt": "Name a fact about trigonometric substitution.",
+   "topic": "Integration",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "x equals a sin theta",
+     "p": 0.18
+    },
+    {
+     "main": "x equals a tan theta",
+     "p": 0.16
+    },
+    {
+     "main": "x equals a sec theta",
+     "p": 0.13
+    },
+    {
+     "main": "Square root of a squared minus x squared",
+     "p": 0.12
+    },
+    {
+     "main": "Draw a reference triangle",
+     "p": 0.1
+    },
+    {
+     "main": "Square root of a squared plus x squared",
+     "p": 0.044
+    },
+    {
+     "main": "Square root of x squared minus a squared",
+     "p": 0.039
+    },
+    {
+     "main": "Pythagorean identities",
+     "p": 0.035
+    },
+    {
+     "main": "Back-substitute",
+     "p": 0.031
+    },
+    {
+     "main": "Area of a circle derivation",
+     "p": 0.0022
+    },
+    {
+     "main": "Hyperbolic substitution alternative",
+     "p": 0.0019
+    },
+    {
+     "main": "Euler substitution",
+     "p": 0.0017
+    },
+    {
+     "main": "Integral of 1 over square root of 1 minus x squared",
+     "p": 0.0014
+    },
+    {
+     "main": "Weierstrass substitution",
+     "p": 0.0013
+    },
+    {
+     "main": "tan half-angle",
+     "p": 0.0011
+    },
+    {
+     "main": "Ellipse area",
+     "p": 0.00095
+    },
+    {
+     "main": "Arc length integrals",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Partial fractions only",
+    "u equals x",
+    "Ratio test"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-disc-or-washer-method",
+   "prompt": "Name a fact about the disc or washer method.",
+   "topic": "Applications of Integrals",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pi times radius squared",
+     "p": 0.18
+    },
+    {
+     "main": "Outer radius minus inner radius",
+     "p": 0.16
+    },
+    {
+     "main": "Perpendicular slices",
+     "p": 0.13
+    },
+    {
+     "main": "Rotating around an axis",
+     "p": 0.12
+    },
+    {
+     "main": "Volume of revolution",
+     "p": 0.1
+    },
+    {
+     "main": "Washer has a hole",
+     "p": 0.044
+    },
+    {
+     "main": "Disc has no hole",
+     "p": 0.039
+    },
+    {
+     "main": "Integrate along the axis",
+     "p": 0.035
+    },
+    {
+     "main": "Pi R squared minus pi r squared",
+     "p": 0.031
+    },
+    {
+     "main": "Rotate around a line not an axis",
+     "p": 0.0022
+    },
+    {
+     "main": "Adjust radius by shift",
+     "p": 0.0019
+    },
+    {
+     "main": "dx or dy depending on axis",
+     "p": 0.0017
+    },
+    {
+     "main": "Cavalieri's principle",
+     "p": 0.0014
+    },
+    {
+     "main": "Sphere volume derivation",
+     "p": 0.0013
+    },
+    {
+     "main": "Cone volume derivation",
+     "p": 0.0011
+    },
+    {
+     "main": "Torus",
+     "p": 0.00095
+    },
+    {
+     "main": "Paraboloid",
+     "p": 0.00083
+    },
+    {
+     "main": "Horn",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Cylindrical shells only",
+    "Arc length",
+    "Uses rectangles only"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-shell-method",
+   "prompt": "Name a fact about the shell method.",
+   "topic": "Applications of Integrals",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Cylindrical shells",
+     "p": 0.18
+    },
+    {
+     "main": "2 pi times radius times height",
+     "p": 0.16
+    },
+    {
+     "main": "Parallel slices",
+     "p": 0.14
+    },
+    {
+     "main": "Rotate around an axis",
+     "p": 0.12
+    },
+    {
+     "main": "Volume of revolution",
+     "p": 0.1
+    },
+    {
+     "main": "Integrate perpendicular to axis",
+     "p": 0.044
+    },
+    {
+     "main": "Useful when solving for x is hard",
+     "p": 0.039
+    },
+    {
+     "main": "Radius is distance to axis",
+     "p": 0.035
+    },
+    {
+     "main": "Thickness dx",
+     "p": 0.031
+    },
+    {
+     "main": "Torus volume",
+     "p": 0.0022
+    },
+    {
+     "main": "Rotating around a vertical line",
+     "p": 0.0019
+    },
+    {
+     "main": "Equivalent to washer method",
+     "p": 0.0017
+    },
+    {
+     "main": "Shell circumference",
+     "p": 0.0014
+    },
+    {
+     "main": "Unrolled shell as a slab",
+     "p": 0.0013
+    },
+    {
+     "main": "Pappus's theorem connection",
+     "p": 0.0011
+    },
+    {
+     "main": "Rotating y equals x squared about the y-axis",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Pi r squared slices",
+    "Arc length",
+    "Only around x-axis"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-arc-length",
+   "prompt": "Name a fact about arc length.",
+   "topic": "Applications of Integrals",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Integral of square root of 1 plus derivative squared",
+     "p": 0.18
+    },
+    {
+     "main": "Length of a curve",
+     "p": 0.16
+    },
+    {
+     "main": "Pythagorean theorem with tiny pieces",
+     "p": 0.13
+    },
+    {
+     "main": "Parametric version",
+     "p": 0.12
+    },
+    {
+     "main": "Polar version",
+     "p": 0.1
+    },
+    {
+     "main": "Circumference of a circle",
+     "p": 0.044
+    },
+    {
+     "main": "Hard integrals",
+     "p": 0.039
+    },
+    {
+     "main": "Numerical evaluation often needed",
+     "p": 0.035
+    },
+    {
+     "main": "ds",
+     "p": 0.031
+    },
+    {
+     "main": "Ellipse perimeter has no simple form",
+     "p": 0.0022
+    },
+    {
+     "main": "Elliptic integral",
+     "p": 0.0019
+    },
+    {
+     "main": "Catenary length",
+     "p": 0.0017
+    },
+    {
+     "main": "Cycloid arc length",
+     "p": 0.0014
+    },
+    {
+     "main": "Speed integral gives distance",
+     "p": 0.0013
+    },
+    {
+     "main": "Rectifiable curve",
+     "p": 0.0011
+    },
+    {
+     "main": "Koch snowflake has infinite length",
+     "p": 0.00095
+    },
+    {
+     "main": "Helix length",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Area under curve",
+    "Volume of revolution",
+    "Average value"
+   ]
+  },
+  {
+   "id": "calculus:function-and-the-first-terms-of-its",
+   "prompt": "Name a function and the first terms of its Maclaurin series.",
+   "topic": "Series",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "e^x equals 1 plus x plus x squared over 2",
+     "p": 0.18
+    },
+    {
+     "main": "Sine equals x minus x cubed over 6",
+     "p": 0.16
+    },
+    {
+     "main": "Cosine equals 1 minus x squared over 2",
+     "p": 0.13
+    },
+    {
+     "main": "1 over 1 minus x equals 1 plus x plus x squared",
+     "p": 0.12
+    },
+    {
+     "main": "ln of 1 plus x equals x minus x squared over 2",
+     "p": 0.1
+    },
+    {
+     "main": "Arctangent equals x minus x cubed over 3",
+     "p": 0.044
+    },
+    {
+     "main": "Hyperbolic sine",
+     "p": 0.039
+    },
+    {
+     "main": "Hyperbolic cosine",
+     "p": 0.035
+    },
+    {
+     "main": "Binomial series",
+     "p": 0.031
+    },
+    {
+     "main": "Square root of 1 plus x",
+     "p": 0.0022
+    },
+    {
+     "main": "e to the minus x squared",
+     "p": 0.0019
+    },
+    {
+     "main": "Tangent equals x plus x cubed over 3",
+     "p": 0.0017
+    },
+    {
+     "main": "1 over 1 plus x squared",
+     "p": 0.0014
+    },
+    {
+     "main": "Arcsine",
+     "p": 0.0013
+    },
+    {
+     "main": "Secant",
+     "p": 0.0011
+    },
+    {
+     "main": "x e^x",
+     "p": 0.00095
+    },
+    {
+     "main": "Bernoulli numbers",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Fourier series",
+    "Laurent series at pole",
+    "Riemann zeta"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-p-series",
+   "prompt": "Name a fact about p-series.",
+   "topic": "Series",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Sum of 1 over n to the p",
+     "p": 0.18
+    },
+    {
+     "main": "Converges if p is greater than 1",
+     "p": 0.16
+    },
+    {
+     "main": "Diverges if p is at most 1",
+     "p": 0.13
+    },
+    {
+     "main": "Harmonic series is p equals 1",
+     "p": 0.12
+    },
+    {
+     "main": "Integral test proves it",
+     "p": 0.1
+    },
+    {
+     "main": "Sum of 1 over n squared converges",
+     "p": 0.044
+    },
+    {
+     "main": "Basel problem",
+     "p": 0.039
+    },
+    {
+     "main": "Used in comparison tests",
+     "p": 0.035
+    },
+    {
+     "main": "Riemann zeta function",
+     "p": 0.031
+    },
+    {
+     "main": "Sum of 1 over square root of n diverges",
+     "p": 0.0022
+    },
+    {
+     "main": "Pi squared over 6",
+     "p": 0.0019
+    },
+    {
+     "main": "Apéry's constant for p equals 3",
+     "p": 0.0017
+    },
+    {
+     "main": "Euler solved p equals 2",
+     "p": 0.0014
+    },
+    {
+     "main": "Cauchy condensation",
+     "p": 0.0013
+    },
+    {
+     "main": "p-integral analog",
+     "p": 0.0011
+    },
+    {
+     "main": "Limit comparison benchmark",
+     "p": 0.00095
+    },
+    {
+     "main": "Alternating p-series converges for p above 0",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Converges if p is less than 1",
+    "Geometric series",
+    "Ratio of terms constant"
+   ]
+  },
+  {
+   "id": "calculus:famous-number-defined-by-a-series",
+   "prompt": "Name a famous number defined by a series.",
+   "topic": "Series",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "e",
+     "p": 0.18
+    },
+    {
+     "main": "Pi",
+     "p": 0.16
+    },
+    {
+     "main": "ln 2",
+     "p": 0.13
+    },
+    {
+     "main": "Pi squared over 6",
+     "p": 0.12
+    },
+    {
+     "main": "Golden ratio",
+     "p": 0.1
+    },
+    {
+     "main": "Euler-Mascheroni constant",
+     "p": 0.044
+    },
+    {
+     "main": "Apéry's constant",
+     "p": 0.039
+    },
+    {
+     "main": "Catalan's constant",
+     "p": 0.035
+    },
+    {
+     "main": "Riemann zeta of 2",
+     "p": 0.031
+    },
+    {
+     "main": "Leibniz series for pi over 4",
+     "p": 0.0022
+    },
+    {
+     "main": "Wallis product",
+     "p": 0.0019
+    },
+    {
+     "main": "Ramanujan's pi series",
+     "p": 0.0017
+    },
+    {
+     "main": "Liouville's constant",
+     "p": 0.0014
+    },
+    {
+     "main": "Champernowne constant",
+     "p": 0.0013
+    },
+    {
+     "main": "Basel problem",
+     "p": 0.0011
+    },
+    {
+     "main": "Gauss's constant",
+     "p": 0.00095
+    },
+    {
+     "main": "Square root of 2 by series",
+     "p": 0.00083
+    },
+    {
+     "main": "e to the minus 1",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Avogadro's number",
+    "Speed of light",
+    "Planck's constant"
+   ]
+  },
+  {
+   "id": "calculus:feature-of-an-equilibrium-solution-of-a",
+   "prompt": "Name a feature of an equilibrium solution of a differential equation.",
+   "topic": "Differential Equations",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "dy/dt equals zero",
+     "p": 0.18
+    },
+    {
+     "main": "Constant solution",
+     "p": 0.16
+    },
+    {
+     "main": "Horizontal line on slope field",
+     "p": 0.13
+    },
+    {
+     "main": "Stable equilibrium",
+     "p": 0.12
+    },
+    {
+     "main": "Unstable equilibrium",
+     "p": 0.1
+    },
+    {
+     "main": "Semistable",
+     "p": 0.044
+    },
+    {
+     "main": "Carrying capacity",
+     "p": 0.039
+    },
+    {
+     "main": "Phase line",
+     "p": 0.035
+    },
+    {
+     "main": "Solutions approach or leave it",
+     "p": 0.031
+    },
+    {
+     "main": "Attractor",
+     "p": 0.0022
+    },
+    {
+     "main": "Repeller",
+     "p": 0.0019
+    },
+    {
+     "main": "Sink",
+     "p": 0.0017
+    },
+    {
+     "main": "Source",
+     "p": 0.0014
+    },
+    {
+     "main": "Fixed point",
+     "p": 0.0013
+    },
+    {
+     "main": "Bifurcation",
+     "p": 0.0011
+    },
+    {
+     "main": "Linearization",
+     "p": 0.00095
+    },
+    {
+     "main": "Lyapunov stability",
+     "p": 0.00082
+    },
+    {
+     "main": "Logistic equilibria at 0 and L",
+     "p": 0.00072
+    },
+    {
+     "main": "Newton cooling equilibrium at room temperature",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Growing exponentially",
+    "Oscillating forever",
+    "Discontinuous"
+   ]
+  },
+  {
+   "id": "calculus:model-or-famous-differential-equation",
+   "prompt": "Name a model or famous differential equation.",
+   "topic": "Differential Equations",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Exponential growth",
+     "p": 0.18
+    },
+    {
+     "main": "Logistic growth",
+     "p": 0.15
+    },
+    {
+     "main": "Newton's law of cooling",
+     "p": 0.13
+    },
+    {
+     "main": "Simple harmonic motion",
+     "p": 0.11
+    },
+    {
+     "main": "Radioactive decay",
+     "p": 0.096
+    },
+    {
+     "main": "Predator-prey model",
+     "p": 0.042
+    },
+    {
+     "main": "Heat equation",
+     "p": 0.038
+    },
+    {
+     "main": "Wave equation",
+     "p": 0.034
+    },
+    {
+     "main": "SIR model",
+     "p": 0.03
+    },
+    {
+     "main": "Damped oscillator",
+     "p": 0.027
+    },
+    {
+     "main": "Lotka-Volterra equations",
+     "p": 0.0021
+    },
+    {
+     "main": "Navier-Stokes equations",
+     "p": 0.0018
+    },
+    {
+     "main": "Schrödinger equation",
+     "p": 0.0016
+    },
+    {
+     "main": "Black-Scholes equation",
+     "p": 0.0014
+    },
+    {
+     "main": "Bernoulli equation",
+     "p": 0.0012
+    },
+    {
+     "main": "Lorenz equations",
+     "p": 0.0011
+    },
+    {
+     "main": "Gompertz model",
+     "p": 0.00092
+    },
+    {
+     "main": "Torricelli's law",
+     "p": 0.0008
+    },
+    {
+     "main": "Malthus model",
+     "p": 0.00069
+    },
+    {
+     "main": "Van der Pol oscillator",
+     "p": 0.0006
+    },
+    {
+     "main": "Laplace's equation",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Pythagorean theorem",
+    "Quadratic formula",
+    "Law of sines"
+   ]
+  },
+  {
+   "id": "calculus:limit-at-infinity-result",
+   "prompt": "Name a limit at infinity result.",
+   "topic": "Limits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "1 over x goes to 0",
+     "p": 0.18
+    },
+    {
+     "main": "Ratio of leading coefficients",
+     "p": 0.16
+    },
+    {
+     "main": "Exponential beats polynomial",
+     "p": 0.13
+    },
+    {
+     "main": "Polynomial beats logarithm",
+     "p": 0.12
+    },
+    {
+     "main": "Horizontal asymptote",
+     "p": 0.1
+    },
+    {
+     "main": "Degree of numerator larger means infinity",
+     "p": 0.044
+    },
+    {
+     "main": "Degree of denominator larger means zero",
+     "p": 0.039
+    },
+    {
+     "main": "e to the minus x goes to zero",
+     "p": 0.035
+    },
+    {
+     "main": "Arctangent approaches pi over 2",
+     "p": 0.031
+    },
+    {
+     "main": "ln x over x goes to 0",
+     "p": 0.0022
+    },
+    {
+     "main": "x to the n over e to the x goes to 0",
+     "p": 0.0019
+    },
+    {
+     "main": "(1 plus 1 over x) to the x goes to e",
+     "p": 0.0017
+    },
+    {
+     "main": "Sine of x over x goes to zero",
+     "p": 0.0014
+    },
+    {
+     "main": "Factorial beats exponential",
+     "p": 0.0013
+    },
+    {
+     "main": "Logistic approaches L",
+     "p": 0.0011
+    },
+    {
+     "main": "Oscillation has no limit",
+     "p": 0.00095
+    },
+    {
+     "main": "End behavior",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Limit of sine at infinity is 1",
+    "Polynomial goes to 0",
+    "Limit of e^x is 0"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-vertical-asymptotes",
+   "prompt": "Name a fact about vertical asymptotes.",
+   "topic": "Limits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Function goes to infinity",
+     "p": 0.18
+    },
+    {
+     "main": "Denominator equals zero",
+     "p": 0.15
+    },
+    {
+     "main": "Limit is infinite",
+     "p": 0.13
+    },
+    {
+     "main": "Not removable",
+     "p": 0.11
+    },
+    {
+     "main": "Rational function",
+     "p": 0.097
+    },
+    {
+     "main": "ln x at zero",
+     "p": 0.042
+    },
+    {
+     "main": "Tangent at pi over 2",
+     "p": 0.038
+    },
+    {
+     "main": "Secant",
+     "p": 0.034
+    },
+    {
+     "main": "Graph never crosses it",
+     "p": 0.03
+    },
+    {
+     "main": "One-sided limits",
+     "p": 0.027
+    },
+    {
+     "main": "Can have different signs on each side",
+     "p": 0.0021
+    },
+    {
+     "main": "Cancelled factors make holes instead",
+     "p": 0.0018
+    },
+    {
+     "main": "Gamma function poles",
+     "p": 0.0016
+    },
+    {
+     "main": "Improper integrals",
+     "p": 0.0014
+    },
+    {
+     "main": "Cotangent at zero",
+     "p": 0.0012
+    },
+    {
+     "main": "Pole in complex analysis",
+     "p": 0.0011
+    },
+    {
+     "main": "Vertical tangent is different",
+     "p": 0.00092
+    },
+    {
+     "main": "1 over x squared",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Horizontal line",
+    "Function crosses it often",
+    "Removable discontinuity"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-local-linearization-or-tangent-line",
+   "prompt": "Name a fact about local linearization or tangent line approximation.",
+   "topic": "Differentiation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Tangent line approximates a function",
+     "p": 0.18
+    },
+    {
+     "main": "Uses the derivative at a point",
+     "p": 0.16
+    },
+    {
+     "main": "y equals f(a) plus f prime of a times x minus a",
+     "p": 0.13
+    },
+    {
+     "main": "Works near the point",
+     "p": 0.12
+    },
+    {
+     "main": "Estimating values",
+     "p": 0.1
+    },
+    {
+     "main": "Overestimate if concave down",
+     "p": 0.044
+    },
+    {
+     "main": "Underestimate if concave up",
+     "p": 0.039
+    },
+    {
+     "main": "Differentials",
+     "p": 0.035
+    },
+    {
+     "main": "Linear approximation of square roots",
+     "p": 0.031
+    },
+    {
+     "main": "First-degree Taylor polynomial",
+     "p": 0.0022
+    },
+    {
+     "main": "Small angle approximation",
+     "p": 0.0019
+    },
+    {
+     "main": "Error grows away from a",
+     "p": 0.0017
+    },
+    {
+     "main": "Newton's method uses it",
+     "p": 0.0014
+    },
+    {
+     "main": "dy equals f prime dx",
+     "p": 0.0013
+    },
+    {
+     "main": "Propagation of error",
+     "p": 0.0011
+    },
+    {
+     "main": "Sine of x approximately x",
+     "p": 0.00095
+    },
+    {
+     "main": "Calculator-free estimates",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Area approximation",
+    "Slope field",
+    "Riemann sum"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-newtons-method",
+   "prompt": "Name a fact about Newton's method.",
+   "topic": "Differentiation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Finds roots",
+     "p": 0.18
+    },
+    {
+     "main": "Uses tangent lines",
+     "p": 0.15
+    },
+    {
+     "main": "Iterative",
+     "p": 0.13
+    },
+    {
+     "main": "x new equals x minus f over f prime",
+     "p": 0.11
+    },
+    {
+     "main": "Needs a good starting guess",
+     "p": 0.097
+    },
+    {
+     "main": "Converges quickly",
+     "p": 0.042
+    },
+    {
+     "main": "Can fail if derivative is zero",
+     "p": 0.038
+    },
+    {
+     "main": "Can oscillate",
+     "p": 0.034
+    },
+    {
+     "main": "Isaac Newton",
+     "p": 0.03
+    },
+    {
+     "main": "Joseph Raphson",
+     "p": 0.027
+    },
+    {
+     "main": "Quadratic convergence",
+     "p": 0.0021
+    },
+    {
+     "main": "Newton-Raphson",
+     "p": 0.0018
+    },
+    {
+     "main": "Square root algorithm",
+     "p": 0.0016
+    },
+    {
+     "main": "Babylonian method",
+     "p": 0.0014
+    },
+    {
+     "main": "Basins of attraction",
+     "p": 0.0012
+    },
+    {
+     "main": "Newton fractal",
+     "p": 0.0011
+    },
+    {
+     "main": "Divergence for some functions",
+     "p": 0.00092
+    },
+    {
+     "main": "Cycles",
+     "p": 0.0008
+    },
+    {
+     "main": "Secant method alternative",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Finds area",
+    "Uses rectangles",
+    "Ratio test"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-logarithmic-differentiation",
+   "prompt": "Name a fact about logarithmic differentiation.",
+   "topic": "Differentiation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Take ln of both sides",
+     "p": 0.18
+    },
+    {
+     "main": "Differentiate implicitly",
+     "p": 0.16
+    },
+    {
+     "main": "Useful for x to the x",
+     "p": 0.14
+    },
+    {
+     "main": "Simplifies products and quotients",
+     "p": 0.12
+    },
+    {
+     "main": "Multiply by y at the end",
+     "p": 0.1
+    },
+    {
+     "main": "Derivative of x to the x",
+     "p": 0.044
+    },
+    {
+     "main": "Variable bases and exponents",
+     "p": 0.039
+    },
+    {
+     "main": "Log properties split products",
+     "p": 0.035
+    },
+    {
+     "main": "Derivative of y over y",
+     "p": 0.031
+    },
+    {
+     "main": "Derivative of x to the sin x",
+     "p": 0.0022
+    },
+    {
+     "main": "Product of many factors",
+     "p": 0.0019
+    },
+    {
+     "main": "Relative rate of change",
+     "p": 0.0017
+    },
+    {
+     "main": "Elasticity",
+     "p": 0.0014
+    },
+    {
+     "main": "Avoids long quotient rule",
+     "p": 0.0013
+    },
+    {
+     "main": "Absolute value of y",
+     "p": 0.0011
+    },
+    {
+     "main": "General power rule",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "u-substitution",
+    "Integration by parts",
+    "Partial fractions"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-rolles-theorem",
+   "prompt": "Name a fact about Rolle's Theorem.",
+   "topic": "Theorems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "f(a) equals f(b)",
+     "p": 0.18
+    },
+    {
+     "main": "Derivative equals zero somewhere",
+     "p": 0.16
+    },
+    {
+     "main": "Continuous on closed interval",
+     "p": 0.14
+    },
+    {
+     "main": "Differentiable on open interval",
+     "p": 0.12
+    },
+    {
+     "main": "Horizontal tangent",
+     "p": 0.1
+    },
+    {
+     "main": "Special case of Mean Value Theorem",
+     "p": 0.044
+    },
+    {
+     "main": "Michel Rolle",
+     "p": 0.039
+    },
+    {
+     "main": "Guarantees a critical point",
+     "p": 0.035
+    },
+    {
+     "main": "Used to prove MVT",
+     "p": 0.031
+    },
+    {
+     "main": "Ball thrown up comes back down",
+     "p": 0.0022
+    },
+    {
+     "main": "Counting roots",
+     "p": 0.0019
+    },
+    {
+     "main": "Between two roots there is a critical point",
+     "p": 0.0017
+    },
+    {
+     "main": "Generalized Rolle",
+     "p": 0.0014
+    },
+    {
+     "main": "Fails without differentiability",
+     "p": 0.0013
+    },
+    {
+     "main": "Absolute value counterexample",
+     "p": 0.0011
+    },
+    {
+     "main": "Polynomial roots argument",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Guarantees a root of f",
+    "Needs f of a not equal f of b",
+    "Applies to discontinuous functions"
+   ]
+  },
+  {
+   "id": "calculus:function-with-a-horizontal-asymptote",
+   "prompt": "Name a function with a horizontal asymptote.",
+   "topic": "Functions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "e to the minus x",
+     "p": 0.18
+    },
+    {
+     "main": "Arctangent",
+     "p": 0.15
+    },
+    {
+     "main": "1 over x",
+     "p": 0.13
+    },
+    {
+     "main": "Logistic function",
+     "p": 0.11
+    },
+    {
+     "main": "Rational function",
+     "p": 0.097
+    },
+    {
+     "main": "e^x as x goes to negative infinity",
+     "p": 0.042
+    },
+    {
+     "main": "Hyperbolic tangent",
+     "p": 0.038
+    },
+    {
+     "main": "Sigmoid",
+     "p": 0.034
+    },
+    {
+     "main": "Exponential decay",
+     "p": 0.03
+    },
+    {
+     "main": "Newton's cooling curve",
+     "p": 0.027
+    },
+    {
+     "main": "Error function",
+     "p": 0.0021
+    },
+    {
+     "main": "Gompertz curve",
+     "p": 0.0018
+    },
+    {
+     "main": "x over x plus 1",
+     "p": 0.0016
+    },
+    {
+     "main": "Capacitor charging",
+     "p": 0.0014
+    },
+    {
+     "main": "Normal distribution curve",
+     "p": 0.0012
+    },
+    {
+     "main": "2 to the minus x",
+     "p": 0.0011
+    },
+    {
+     "main": "Sine of x over x",
+     "p": 0.00092
+    },
+    {
+     "main": "Arccotangent",
+     "p": 0.0008
+    },
+    {
+     "main": "Michaelis-Menten curve",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "x squared",
+    "Sine",
+    "ln x"
+   ]
+  },
+  {
+   "id": "calculus:function-that-is-not-differentiable-at-some",
+   "prompt": "Name a function that is not differentiable at some point.",
+   "topic": "Functions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Absolute value",
+     "p": 0.18
+    },
+    {
+     "main": "Cube root at zero",
+     "p": 0.15
+    },
+    {
+     "main": "Floor function",
+     "p": 0.13
+    },
+    {
+     "main": "Square root at zero",
+     "p": 0.11
+    },
+    {
+     "main": "Step function",
+     "p": 0.097
+    },
+    {
+     "main": "Piecewise function with a corner",
+     "p": 0.042
+    },
+    {
+     "main": "Function with a cusp",
+     "p": 0.038
+    },
+    {
+     "main": "x to the two-thirds",
+     "p": 0.034
+    },
+    {
+     "main": "Sign function",
+     "p": 0.03
+    },
+    {
+     "main": "Heaviside function",
+     "p": 0.027
+    },
+    {
+     "main": "Weierstrass function",
+     "p": 0.0021
+    },
+    {
+     "main": "Sawtooth wave",
+     "p": 0.0018
+    },
+    {
+     "main": "Triangle wave",
+     "p": 0.0016
+    },
+    {
+     "main": "Dirichlet function",
+     "p": 0.0014
+    },
+    {
+     "main": "Blancmange function",
+     "p": 0.0012
+    },
+    {
+     "main": "Koch curve",
+     "p": 0.0011
+    },
+    {
+     "main": "Ceiling function",
+     "p": 0.00092
+    },
+    {
+     "main": "Square wave",
+     "p": 0.0008
+    },
+    {
+     "main": "Max of two functions",
+     "p": 0.0007
+    },
+    {
+     "main": "Distance to nearest integer",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Sine",
+    "Polynomial",
+    "e^x"
+   ]
+  },
+  {
+   "id": "calculus:trigonometric-value-to-know-without-a-calculator",
+   "prompt": "Name a trigonometric value to know without a calculator.",
+   "topic": "Functions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Sine of 0",
+     "p": 0.16
+    },
+    {
+     "main": "Cosine of 0",
+     "p": 0.14
+    },
+    {
+     "main": "Sine of pi over 2",
+     "p": 0.12
+    },
+    {
+     "main": "Sine of pi over 6 is one-half",
+     "p": 0.1
+    },
+    {
+     "main": "Cosine of pi",
+     "p": 0.088
+    },
+    {
+     "main": "Tangent of pi over 4 is 1",
+     "p": 0.076
+    },
+    {
+     "main": "Sine of pi over 4",
+     "p": 0.039
+    },
+    {
+     "main": "Cosine of pi over 3",
+     "p": 0.034
+    },
+    {
+     "main": "Sine of pi over 3",
+     "p": 0.031
+    },
+    {
+     "main": "Cosine of pi over 6",
+     "p": 0.027
+    },
+    {
+     "main": "Tangent of 0",
+     "p": 0.024
+    },
+    {
+     "main": "Tangent of pi over 3 is root 3",
+     "p": 0.0019
+    },
+    {
+     "main": "Cosine of 3 pi over 2",
+     "p": 0.0017
+    },
+    {
+     "main": "Sine of 3 pi over 2 is negative 1",
+     "p": 0.0015
+    },
+    {
+     "main": "Unit circle",
+     "p": 0.0013
+    },
+    {
+     "main": "Special right triangles",
+     "p": 0.0011
+    },
+    {
+     "main": "30-60-90 triangle",
+     "p": 0.00096
+    },
+    {
+     "main": "45-45-90 triangle",
+     "p": 0.00084
+    },
+    {
+     "main": "Secant of 0",
+     "p": 0.00073
+    },
+    {
+     "main": "Arcsin of one-half",
+     "p": 0.00063
+    },
+    {
+     "main": "Arctan of 1",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Sine of 1 radian",
+    "Cosine of 7",
+    "Tangent of 2"
+   ]
+  },
+  {
+   "id": "calculus:transformation-of-a-functions-graph",
+   "prompt": "Name a transformation of a function's graph.",
+   "topic": "Functions",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Shift up",
+     "p": 0.16
+    },
+    {
+     "main": "Shift down",
+     "p": 0.14
+    },
+    {
+     "main": "Shift left",
+     "p": 0.12
+    },
+    {
+     "main": "Shift right",
+     "p": 0.1
+    },
+    {
+     "main": "Reflection",
+     "p": 0.088
+    },
+    {
+     "main": "Stretch",
+     "p": 0.076
+    },
+    {
+     "main": "Vertical stretch",
+     "p": 0.039
+    },
+    {
+     "main": "Horizontal compression",
+     "p": 0.034
+    },
+    {
+     "main": "Reflection over x-axis",
+     "p": 0.031
+    },
+    {
+     "main": "Reflection over y-axis",
+     "p": 0.027
+    },
+    {
+     "main": "Translation",
+     "p": 0.024
+    },
+    {
+     "main": "Dilation",
+     "p": 0.0019
+    },
+    {
+     "main": "Absolute value transformation",
+     "p": 0.0017
+    },
+    {
+     "main": "Phase shift",
+     "p": 0.0015
+    },
+    {
+     "main": "Amplitude change",
+     "p": 0.0013
+    },
+    {
+     "main": "Period change",
+     "p": 0.0011
+    },
+    {
+     "main": "Rotation",
+     "p": 0.00096
+    },
+    {
+     "main": "Inverse reflection over y equals x",
+     "p": 0.00084
+    },
+    {
+     "main": "Shear",
+     "p": 0.00073
+    },
+    {
+     "main": "f(x) plus c",
+     "p": 0.00063
+    },
+    {
+     "main": "f(x minus c)",
+     "p": 0.00055
+    },
+    {
+     "main": "a times f(x)",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Differentiation",
+    "Integration",
+    "Factorization"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-concavity",
+   "prompt": "Name a fact about concavity.",
+   "topic": "Applications of Derivatives",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Concave up looks like a cup",
+     "p": 0.18
+    },
+    {
+     "main": "Concave down looks like a frown",
+     "p": 0.16
+    },
+    {
+     "main": "Second derivative positive means concave up",
+     "p": 0.13
+    },
+    {
+     "main": "Second derivative negative means concave down",
+     "p": 0.12
+    },
+    {
+     "main": "Inflection point is where it changes",
+     "p": 0.1
+    },
+    {
+     "main": "First derivative increasing means concave up",
+     "p": 0.044
+    },
+    {
+     "main": "Tangent lines below graph when concave up",
+     "p": 0.039
+    },
+    {
+     "main": "Second derivative test uses it",
+     "p": 0.035
+    },
+    {
+     "main": "Rate of change of slope",
+     "p": 0.031
+    },
+    {
+     "main": "Convex function",
+     "p": 0.0022
+    },
+    {
+     "main": "Concave function",
+     "p": 0.0019
+    },
+    {
+     "main": "Jensen's inequality",
+     "p": 0.0017
+    },
+    {
+     "main": "Linearization overestimates when concave down",
+     "p": 0.0014
+    },
+    {
+     "main": "Trapezoidal rule error direction",
+     "p": 0.0013
+    },
+    {
+     "main": "Diminishing returns",
+     "p": 0.0011
+    },
+    {
+     "main": "Acceleration analogy",
+     "p": 0.00095
+    },
+    {
+     "main": "Point of inflection may have undefined f double prime",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "First derivative zero means concave up",
+    "Concave means decreasing",
+    "Same as slope"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-a-particle-moving-along-a",
+   "prompt": "Name a fact about a particle moving along a line.",
+   "topic": "Applications of Derivatives",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Velocity is derivative of position",
+     "p": 0.18
+    },
+    {
+     "main": "Acceleration is derivative of velocity",
+     "p": 0.16
+    },
+    {
+     "main": "Speeding up when v and a have same sign",
+     "p": 0.13
+    },
+    {
+     "main": "Slowing down when signs differ",
+     "p": 0.12
+    },
+    {
+     "main": "At rest when velocity is zero",
+     "p": 0.1
+    },
+    {
+     "main": "Changes direction when velocity changes sign",
+     "p": 0.044
+    },
+    {
+     "main": "Total distance uses absolute value",
+     "p": 0.039
+    },
+    {
+     "main": "Displacement is integral of velocity",
+     "p": 0.035
+    },
+    {
+     "main": "Speed is absolute value of velocity",
+     "p": 0.031
+    },
+    {
+     "main": "Average velocity",
+     "p": 0.0022
+    },
+    {
+     "main": "Instantaneous velocity",
+     "p": 0.0019
+    },
+    {
+     "main": "Position from initial condition",
+     "p": 0.0017
+    },
+    {
+     "main": "Jerk",
+     "p": 0.0014
+    },
+    {
+     "main": "Furthest left or right",
+     "p": 0.0013
+    },
+    {
+     "main": "Particle at origin",
+     "p": 0.0011
+    },
+    {
+     "main": "Moving left when velocity negative",
+     "p": 0.00095
+    },
+    {
+     "main": "Moving right when velocity positive",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Speed can be negative",
+    "Acceleration is position",
+    "Total distance equals displacement always"
+   ]
+  },
+  {
+   "id": "calculus:optimization-problem-shape-or-object",
+   "prompt": "Name an optimization problem shape or object.",
+   "topic": "Applications of Derivatives",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Box with an open top",
+     "p": 0.16
+    },
+    {
+     "main": "Fence around a field",
+     "p": 0.14
+    },
+    {
+     "main": "Soda can",
+     "p": 0.12
+    },
+    {
+     "main": "Window",
+     "p": 0.1
+    },
+    {
+     "main": "Rectangle inscribed in a circle",
+     "p": 0.088
+    },
+    {
+     "main": "Cylinder",
+     "p": 0.076
+    },
+    {
+     "main": "Cone inscribed in a sphere",
+     "p": 0.039
+    },
+    {
+     "main": "Norman window",
+     "p": 0.034
+    },
+    {
+     "main": "Poster with margins",
+     "p": 0.031
+    },
+    {
+     "main": "Pen along a river",
+     "p": 0.027
+    },
+    {
+     "main": "Shortest ladder over a fence",
+     "p": 0.024
+    },
+    {
+     "main": "Light pole and shadow",
+     "p": 0.0019
+    },
+    {
+     "main": "Pipeline across a river",
+     "p": 0.0017
+    },
+    {
+     "main": "Rectangle under a parabola",
+     "p": 0.0015
+    },
+    {
+     "main": "Farmer's pen with divider",
+     "p": 0.0013
+    },
+    {
+     "main": "Cup with minimal surface area",
+     "p": 0.0011
+    },
+    {
+     "main": "Shipping box size limits",
+     "p": 0.00096
+    },
+    {
+     "main": "Snell's law path",
+     "p": 0.00084
+    },
+    {
+     "main": "Rain gutter",
+     "p": 0.00073
+    },
+    {
+     "main": "Trough cross-section",
+     "p": 0.00063
+    },
+    {
+     "main": "Kepler's wine barrel",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Circle area formula only",
+    "Prime factorization",
+    "Triangle inequality"
+   ]
+  },
+  {
+   "id": "calculus:property-or-rule-for-integrals",
+   "prompt": "Name a property or rule for integrals.",
+   "topic": "Integration",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Integral of a sum is a sum of integrals",
+     "p": 0.18
+    },
+    {
+     "main": "Constants factor out",
+     "p": 0.16
+    },
+    {
+     "main": "Reversing limits changes sign",
+     "p": 0.13
+    },
+    {
+     "main": "Integral from a to a is zero",
+     "p": 0.12
+    },
+    {
+     "main": "Additivity over intervals",
+     "p": 0.1
+    },
+    {
+     "main": "Linearity",
+     "p": 0.044
+    },
+    {
+     "main": "Comparison property",
+     "p": 0.039
+    },
+    {
+     "main": "Odd function over symmetric interval is zero",
+     "p": 0.035
+    },
+    {
+     "main": "Even function doubles half",
+     "p": 0.031
+    },
+    {
+     "main": "Absolute value inequality",
+     "p": 0.0022
+    },
+    {
+     "main": "Bounds by max and min",
+     "p": 0.0019
+    },
+    {
+     "main": "Change of variables",
+     "p": 0.0017
+    },
+    {
+     "main": "Integral of derivative",
+     "p": 0.0014
+    },
+    {
+     "main": "Shifting the interval",
+     "p": 0.0013
+    },
+    {
+     "main": "Monotonicity",
+     "p": 0.0011
+    },
+    {
+     "main": "Triangle inequality for integrals",
+     "p": 0.00095
+    },
+    {
+     "main": "Splitting at discontinuities",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Integral of product is product of integrals",
+    "Integral of quotient is quotient",
+    "Limits never matter"
+   ]
+  },
+  {
+   "id": "calculus:symbol-or-part-of-a-definite-integral",
+   "prompt": "Name a symbol or part of a definite integral.",
+   "topic": "Integration",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Integral sign",
+     "p": 0.16
+    },
+    {
+     "main": "Lower limit",
+     "p": 0.14
+    },
+    {
+     "main": "Upper limit",
+     "p": 0.12
+    },
+    {
+     "main": "Integrand",
+     "p": 0.1
+    },
+    {
+     "main": "dx",
+     "p": 0.088
+    },
+    {
+     "main": "Bounds",
+     "p": 0.076
+    },
+    {
+     "main": "Limits of integration",
+     "p": 0.039
+    },
+    {
+     "main": "Variable of integration",
+     "p": 0.034
+    },
+    {
+     "main": "Differential",
+     "p": 0.031
+    },
+    {
+     "main": "Elongated S",
+     "p": 0.027
+    },
+    {
+     "main": "Interval",
+     "p": 0.024
+    },
+    {
+     "main": "Dummy variable",
+     "p": 0.0019
+    },
+    {
+     "main": "Antiderivative bracket notation",
+     "p": 0.0017
+    },
+    {
+     "main": "Evaluation bar",
+     "p": 0.0015
+    },
+    {
+     "main": "Plus C for indefinite",
+     "p": 0.0013
+    },
+    {
+     "main": "Area element",
+     "p": 0.0011
+    },
+    {
+     "main": "Measure",
+     "p": 0.00096
+    },
+    {
+     "main": "Region",
+     "p": 0.00084
+    },
+    {
+     "main": "Partition",
+     "p": 0.00073
+    }
+   ],
+   "decoys": [
+    "Summation index only",
+    "Prime mark",
+    "Delta y"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-second-fundamental-theorem-of",
+   "prompt": "Name a fact about the second Fundamental Theorem of Calculus.",
+   "topic": "Integration",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Derivative of integral from a to x of f equals f of x",
+     "p": 0.18
+    },
+    {
+     "main": "Accumulation function",
+     "p": 0.16
+    },
+    {
+     "main": "Integration and differentiation are inverses",
+     "p": 0.13
+    },
+    {
+     "main": "g prime equals f",
+     "p": 0.12
+    },
+    {
+     "main": "Upper limit variable",
+     "p": 0.1
+    },
+    {
+     "main": "Chain rule with variable upper limit",
+     "p": 0.044
+    },
+    {
+     "main": "Lower limit doesn't affect derivative",
+     "p": 0.039
+    },
+    {
+     "main": "Continuous f required",
+     "p": 0.035
+    },
+    {
+     "main": "Leibniz integral rule",
+     "p": 0.031
+    },
+    {
+     "main": "Both limits variable",
+     "p": 0.0022
+    },
+    {
+     "main": "Error function derivative",
+     "p": 0.0019
+    },
+    {
+     "main": "Fresnel integrals",
+     "p": 0.0017
+    },
+    {
+     "main": "Sine integral",
+     "p": 0.0014
+    },
+    {
+     "main": "Defines ln x as an integral",
+     "p": 0.0013
+    },
+    {
+     "main": "Logarithm integral",
+     "p": 0.0011
+    },
+    {
+     "main": "Defines new functions",
+     "p": 0.00095
+    },
+    {
+     "main": "Area function",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Integral of derivative is zero",
+    "Requires limits to be constants",
+    "Only for polynomials"
+   ]
+  },
+  {
+   "id": "calculus:sport-or-activity-where-calculus-describes-motion",
+   "prompt": "Name a sport or activity where calculus describes motion.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Baseball",
+     "p": 0.16
+    },
+    {
+     "main": "Basketball shot",
+     "p": 0.13
+    },
+    {
+     "main": "Skydiving",
+     "p": 0.12
+    },
+    {
+     "main": "Car racing",
+     "p": 0.1
+    },
+    {
+     "main": "Roller coaster",
+     "p": 0.086
+    },
+    {
+     "main": "Rocket launch",
+     "p": 0.074
+    },
+    {
+     "main": "Diving",
+     "p": 0.038
+    },
+    {
+     "main": "Skiing",
+     "p": 0.033
+    },
+    {
+     "main": "Track and field",
+     "p": 0.03
+    },
+    {
+     "main": "Golf drive",
+     "p": 0.027
+    },
+    {
+     "main": "Cycling",
+     "p": 0.024
+    },
+    {
+     "main": "Swimming",
+     "p": 0.021
+    },
+    {
+     "main": "Bungee jumping",
+     "p": 0.0019
+    },
+    {
+     "main": "Javelin throw",
+     "p": 0.0016
+    },
+    {
+     "main": "Snowboarding halfpipe",
+     "p": 0.0014
+    },
+    {
+     "main": "Bobsled",
+     "p": 0.0012
+    },
+    {
+     "main": "Archery",
+     "p": 0.0011
+    },
+    {
+     "main": "Soccer free kick",
+     "p": 0.00094
+    },
+    {
+     "main": "Speed skating",
+     "p": 0.00082
+    },
+    {
+     "main": "Long jump",
+     "p": 0.00071
+    },
+    {
+     "main": "Pole vault",
+     "p": 0.00062
+    },
+    {
+     "main": "Formula 1 cornering",
+     "p": 0.00054
+    },
+    {
+     "main": "Drone flight",
+     "p": 0.00047
+    },
+    {
+     "main": "Sailing",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Chess",
+    "Reading",
+    "Knitting"
+   ]
+  },
+  {
+   "id": "calculus:medical-or-biology-use-of-calculus",
+   "prompt": "Name a medical or biology use of calculus.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Drug dosage",
+     "p": 0.16
+    },
+    {
+     "main": "Tumor growth",
+     "p": 0.13
+    },
+    {
+     "main": "Population growth",
+     "p": 0.12
+    },
+    {
+     "main": "Heart rate",
+     "p": 0.1
+    },
+    {
+     "main": "Blood flow",
+     "p": 0.086
+    },
+    {
+     "main": "Spread of disease",
+     "p": 0.074
+    },
+    {
+     "main": "Half-life of medicine",
+     "p": 0.038
+    },
+    {
+     "main": "Bacteria growth",
+     "p": 0.033
+    },
+    {
+     "main": "Epidemic modeling",
+     "p": 0.03
+    },
+    {
+     "main": "Cardiac output",
+     "p": 0.027
+    },
+    {
+     "main": "Enzyme kinetics",
+     "p": 0.024
+    },
+    {
+     "main": "Pharmacokinetics",
+     "p": 0.021
+    },
+    {
+     "main": "SIR model",
+     "p": 0.0019
+    },
+    {
+     "main": "Poiseuille's law",
+     "p": 0.0016
+    },
+    {
+     "main": "Michaelis-Menten",
+     "p": 0.0014
+    },
+    {
+     "main": "Nerve impulse modeling",
+     "p": 0.0012
+    },
+    {
+     "main": "Hodgkin-Huxley model",
+     "p": 0.0011
+    },
+    {
+     "main": "Glucose regulation",
+     "p": 0.00094
+    },
+    {
+     "main": "CT scan reconstruction",
+     "p": 0.00082
+    },
+    {
+     "main": "Radiation dosage",
+     "p": 0.00071
+    },
+    {
+     "main": "Growth curves",
+     "p": 0.00062
+    },
+    {
+     "main": "Predator-prey dynamics",
+     "p": 0.00054
+    },
+    {
+     "main": "Dye dilution",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Spelling medical words",
+    "Hospital colors",
+    "Doctor's handwriting"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-nth-term-test",
+   "prompt": "Name a fact about the nth term test.",
+   "topic": "Series",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "If terms don't go to zero the series diverges",
+     "p": 0.18
+    },
+    {
+     "main": "Test for divergence",
+     "p": 0.16
+    },
+    {
+     "main": "Cannot prove convergence",
+     "p": 0.14
+    },
+    {
+     "main": "Limit of the terms",
+     "p": 0.12
+    },
+    {
+     "main": "First test to try",
+     "p": 0.1
+    },
+    {
+     "main": "Divergence test",
+     "p": 0.044
+    },
+    {
+     "main": "Necessary condition",
+     "p": 0.039
+    },
+    {
+     "main": "Harmonic series shows it is not sufficient",
+     "p": 0.035
+    },
+    {
+     "main": "Limit of a sub n",
+     "p": 0.031
+    },
+    {
+     "main": "nth term not zero means diverge",
+     "p": 0.0022
+    },
+    {
+     "main": "Inconclusive if limit is zero",
+     "p": 0.0019
+    },
+    {
+     "main": "Oscillating terms",
+     "p": 0.0017
+    },
+    {
+     "main": "Alternating series with non-zero limit diverges",
+     "p": 0.0014
+    },
+    {
+     "main": "Sum of 1",
+     "p": 0.0013
+    },
+    {
+     "main": "Sum of n over n plus 1 diverges",
+     "p": 0.0011
+    },
+    {
+     "main": "Sum of cos n diverges",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Proves convergence",
+    "Ratio test",
+    "Integral test only"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-lagrange-error-bound",
+   "prompt": "Name a fact about the Lagrange error bound.",
+   "topic": "Series",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bounds Taylor polynomial error",
+     "p": 0.18
+    },
+    {
+     "main": "Uses the next derivative",
+     "p": 0.16
+    },
+    {
+     "main": "Max of the next derivative",
+     "p": 0.13
+    },
+    {
+     "main": "Divide by n plus 1 factorial",
+     "p": 0.12
+    },
+    {
+     "main": "Distance from center",
+     "p": 0.1
+    },
+    {
+     "main": "Remainder term",
+     "p": 0.044
+    },
+    {
+     "main": "Taylor's theorem",
+     "p": 0.039
+    },
+    {
+     "main": "Worst case error",
+     "p": 0.035
+    },
+    {
+     "main": "Joseph-Louis Lagrange",
+     "p": 0.031
+    },
+    {
+     "main": "x minus a to the n plus 1",
+     "p": 0.0022
+    },
+    {
+     "main": "M times",
+     "p": 0.0019
+    },
+    {
+     "main": "Alternating series bound is simpler",
+     "p": 0.0017
+    },
+    {
+     "main": "Choose degree for desired accuracy",
+     "p": 0.0014
+    },
+    {
+     "main": "Bounding sine derivatives by 1",
+     "p": 0.0013
+    },
+    {
+     "main": "Estimating e",
+     "p": 0.0011
+    },
+    {
+     "main": "Error for cosine approximation",
+     "p": 0.00095
+    },
+    {
+     "main": "Cauchy remainder form",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Exact error",
+    "Riemann sum error",
+    "Slope field error"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-area-in-polar-coordinates",
+   "prompt": "Name a fact about area in polar coordinates.",
+   "topic": "Parametric and Polar",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "One-half integral of r squared d theta",
+     "p": 0.18
+    },
+    {
+     "main": "Uses sectors",
+     "p": 0.16
+    },
+    {
+     "main": "Find intersection angles",
+     "p": 0.13
+    },
+    {
+     "main": "Area between two polar curves",
+     "p": 0.12
+    },
+    {
+     "main": "Limits in theta",
+     "p": 0.1
+    },
+    {
+     "main": "Circle area check",
+     "p": 0.044
+    },
+    {
+     "main": "Cardioid area",
+     "p": 0.039
+    },
+    {
+     "main": "Rose petal area",
+     "p": 0.035
+    },
+    {
+     "main": "Outer minus inner squared",
+     "p": 0.031
+    },
+    {
+     "main": "Symmetry to simplify",
+     "p": 0.0022
+    },
+    {
+     "main": "Double counting petals",
+     "p": 0.0019
+    },
+    {
+     "main": "Inner loop of a limaçon",
+     "p": 0.0017
+    },
+    {
+     "main": "Lemniscate area",
+     "p": 0.0014
+    },
+    {
+     "main": "Spiral area",
+     "p": 0.0013
+    },
+    {
+     "main": "Origin crossings",
+     "p": 0.0011
+    },
+    {
+     "main": "Overlap region",
+     "p": 0.00095
+    },
+    {
+     "main": "Graph first",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Integral of r d theta",
+    "Uses rectangles",
+    "Same as Cartesian"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-vector-valued-functions",
+   "prompt": "Name a fact about vector-valued functions.",
+   "topic": "Parametric and Polar",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Position as a vector",
+     "p": 0.18
+    },
+    {
+     "main": "Components x and y",
+     "p": 0.16
+    },
+    {
+     "main": "Derivative gives velocity",
+     "p": 0.13
+    },
+    {
+     "main": "Magnitude gives speed",
+     "p": 0.12
+    },
+    {
+     "main": "Integral gives position change",
+     "p": 0.1
+    },
+    {
+     "main": "Unit tangent vector",
+     "p": 0.044
+    },
+    {
+     "main": "Acceleration vector",
+     "p": 0.039
+    },
+    {
+     "main": "Space curves",
+     "p": 0.035
+    },
+    {
+     "main": "Helix",
+     "p": 0.031
+    },
+    {
+     "main": "Curvature",
+     "p": 0.0022
+    },
+    {
+     "main": "Frenet frame",
+     "p": 0.0019
+    },
+    {
+     "main": "Normal vector",
+     "p": 0.0017
+    },
+    {
+     "main": "Binormal vector",
+     "p": 0.0014
+    },
+    {
+     "main": "Projectile motion",
+     "p": 0.0013
+    },
+    {
+     "main": "Planetary orbits",
+     "p": 0.0011
+    },
+    {
+     "main": "Arc length parameter",
+     "p": 0.00095
+    },
+    {
+     "main": "Dot product",
+     "p": 0.00082
+    },
+    {
+     "main": "Cross product",
+     "p": 0.00072
+    },
+    {
+     "main": "Torsion",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Single number output only",
+    "Constant functions only",
+    "Polar only"
+   ]
+  },
+  {
+   "id": "calculus:mathematician-whose-name-is-on-a-calculus",
+   "prompt": "Name a mathematician whose name is on a calculus rule or theorem.",
+   "topic": "History",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "L'Hôpital",
+     "p": 0.16
+    },
+    {
+     "main": "Rolle",
+     "p": 0.13
+    },
+    {
+     "main": "Taylor",
+     "p": 0.12
+    },
+    {
+     "main": "Maclaurin",
+     "p": 0.1
+    },
+    {
+     "main": "Riemann",
+     "p": 0.086
+    },
+    {
+     "main": "Newton",
+     "p": 0.074
+    },
+    {
+     "main": "Leibniz",
+     "p": 0.038
+    },
+    {
+     "main": "Euler",
+     "p": 0.033
+    },
+    {
+     "main": "Lagrange",
+     "p": 0.03
+    },
+    {
+     "main": "Cauchy",
+     "p": 0.027
+    },
+    {
+     "main": "Fermat",
+     "p": 0.024
+    },
+    {
+     "main": "Bolzano",
+     "p": 0.021
+    },
+    {
+     "main": "Weierstrass",
+     "p": 0.0019
+    },
+    {
+     "main": "Simpson",
+     "p": 0.0016
+    },
+    {
+     "main": "Raphson",
+     "p": 0.0014
+    },
+    {
+     "main": "Darboux",
+     "p": 0.0012
+    },
+    {
+     "main": "Fubini",
+     "p": 0.0011
+    },
+    {
+     "main": "Green",
+     "p": 0.00094
+    },
+    {
+     "main": "Stokes",
+     "p": 0.00082
+    },
+    {
+     "main": "Gauss",
+     "p": 0.00071
+    },
+    {
+     "main": "Abel",
+     "p": 0.00062
+    },
+    {
+     "main": "Dirichlet",
+     "p": 0.00054
+    },
+    {
+     "main": "Heine",
+     "p": 0.00047
+    },
+    {
+     "main": "Cantor",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Mendel",
+    "Darwin",
+    "Shakespeare"
+   ]
+  },
+  {
+   "id": "calculus:notation-for-an-integral-or-antiderivative",
+   "prompt": "Name a notation for an integral or antiderivative.",
+   "topic": "Notation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Integral sign",
+     "p": 0.16
+    },
+    {
+     "main": "F(x)",
+     "p": 0.14
+    },
+    {
+     "main": "Plus C",
+     "p": 0.12
+    },
+    {
+     "main": "Definite integral",
+     "p": 0.1
+    },
+    {
+     "main": "Indefinite integral",
+     "p": 0.088
+    },
+    {
+     "main": "dx",
+     "p": 0.076
+    },
+    {
+     "main": "Antiderivative F",
+     "p": 0.039
+    },
+    {
+     "main": "Integral from a to b",
+     "p": 0.034
+    },
+    {
+     "main": "Bracket evaluation",
+     "p": 0.031
+    },
+    {
+     "main": "Double integral",
+     "p": 0.027
+    },
+    {
+     "main": "Closed loop integral",
+     "p": 0.024
+    },
+    {
+     "main": "Triple integral",
+     "p": 0.0019
+    },
+    {
+     "main": "Contour integral",
+     "p": 0.0017
+    },
+    {
+     "main": "Lebesgue integral",
+     "p": 0.0015
+    },
+    {
+     "main": "Area element dA",
+     "p": 0.0013
+    },
+    {
+     "main": "Riemann-Stieltjes integral",
+     "p": 0.0011
+    },
+    {
+     "main": "Evaluation bar",
+     "p": 0.00096
+    },
+    {
+     "main": "Primitive",
+     "p": 0.00084
+    },
+    {
+     "main": "Inverse derivative operator",
+     "p": 0.00073
+    }
+   ],
+   "decoys": [
+    "f prime",
+    "dy/dx",
+    "Delta y"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-removable-discontinuities",
+   "prompt": "Name a fact about removable discontinuities.",
+   "topic": "Limits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hole in the graph",
+     "p": 0.18
+    },
+    {
+     "main": "Limit exists",
+     "p": 0.16
+    },
+    {
+     "main": "Function undefined or wrong at the point",
+     "p": 0.13
+    },
+    {
+     "main": "Can be fixed by redefining",
+     "p": 0.12
+    },
+    {
+     "main": "Common factor cancels",
+     "p": 0.1
+    },
+    {
+     "main": "x squared minus 1 over x minus 1",
+     "p": 0.044
+    },
+    {
+     "main": "Point discontinuity",
+     "p": 0.039
+    },
+    {
+     "main": "Sine x over x at zero",
+     "p": 0.035
+    },
+    {
+     "main": "Removable singularity",
+     "p": 0.031
+    },
+    {
+     "main": "Continuous extension",
+     "p": 0.0022
+    },
+    {
+     "main": "Piecewise redefinition",
+     "p": 0.0019
+    },
+    {
+     "main": "Factor and cancel",
+     "p": 0.0017
+    },
+    {
+     "main": "L'Hôpital finds the value",
+     "p": 0.0014
+    },
+    {
+     "main": "Not an asymptote",
+     "p": 0.0013
+    },
+    {
+     "main": "Open circle on graph",
+     "p": 0.0011
+    },
+    {
+     "main": "Sinc function",
+     "p": 0.00095
+    },
+    {
+     "main": "Limit matches neither side differences",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Jump",
+    "Vertical asymptote",
+    "Oscillation"
+   ]
+  },
+  {
+   "id": "calculus:calculator-or-technology-skill-used-in-ap",
+   "prompt": "Name a calculator or technology skill used in AP Calculus.",
+   "topic": "Limits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Graphing a function",
+     "p": 0.16
+    },
+    {
+     "main": "Finding intersections",
+     "p": 0.14
+    },
+    {
+     "main": "Finding zeros",
+     "p": 0.12
+    },
+    {
+     "main": "Numerical derivative",
+     "p": 0.1
+    },
+    {
+     "main": "Numerical integral",
+     "p": 0.088
+    },
+    {
+     "main": "Storing values",
+     "p": 0.076
+    },
+    {
+     "main": "Table of values",
+     "p": 0.039
+    },
+    {
+     "main": "Window settings",
+     "p": 0.034
+    },
+    {
+     "main": "Radian mode",
+     "p": 0.031
+    },
+    {
+     "main": "TI-84",
+     "p": 0.027
+    },
+    {
+     "main": "Desmos",
+     "p": 0.024
+    },
+    {
+     "main": "TI-Nspire",
+     "p": 0.0019
+    },
+    {
+     "main": "Solving equations",
+     "p": 0.0017
+    },
+    {
+     "main": "Maximum and minimum features",
+     "p": 0.0015
+    },
+    {
+     "main": "Slope field app",
+     "p": 0.0013
+    },
+    {
+     "main": "Regression",
+     "p": 0.0011
+    },
+    {
+     "main": "fnInt",
+     "p": 0.00096
+    },
+    {
+     "main": "nDeriv",
+     "p": 0.00084
+    },
+    {
+     "main": "Parametric mode",
+     "p": 0.00073
+    },
+    {
+     "main": "Polar mode",
+     "p": 0.00063
+    },
+    {
+     "main": "Sequence mode",
+     "p": 0.00055
+    },
+    {
+     "main": "Rounding to three decimals",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Spell check",
+    "Spreadsheet macros",
+    "Photo editing"
+   ]
+  },
+  {
+   "id": "calculus:common-mistake-in-calculus",
+   "prompt": "Name a common mistake in calculus.",
+   "topic": "Limits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Forgetting plus C",
+     "p": 0.18
+    },
+    {
+     "main": "Forgetting the chain rule",
+     "p": 0.15
+    },
+    {
+     "main": "Wrong sign on derivative of cosine",
+     "p": 0.13
+    },
+    {
+     "main": "Degree mode instead of radians",
+     "p": 0.11
+    },
+    {
+     "main": "Algebra errors",
+     "p": 0.097
+    },
+    {
+     "main": "Forgetting to change limits in substitution",
+     "p": 0.042
+    },
+    {
+     "main": "Product rule mistakes",
+     "p": 0.038
+    },
+    {
+     "main": "Dividing by zero",
+     "p": 0.034
+    },
+    {
+     "main": "Assuming limit equals function value",
+     "p": 0.03
+    },
+    {
+     "main": "Forgetting units",
+     "p": 0.027
+    },
+    {
+     "main": "Treating dy/dx as a fraction wrongly",
+     "p": 0.0021
+    },
+    {
+     "main": "Wrong order of quotient rule",
+     "p": 0.0018
+    },
+    {
+     "main": "Missing absolute value in ln",
+     "p": 0.0016
+    },
+    {
+     "main": "Applying L'Hôpital to non-indeterminate forms",
+     "p": 0.0014
+    },
+    {
+     "main": "Ignoring endpoints",
+     "p": 0.0012
+    },
+    {
+     "main": "Confusing displacement with distance",
+     "p": 0.0011
+    },
+    {
+     "main": "Misreading graph of f prime as f",
+     "p": 0.00092
+    },
+    {
+     "main": "Not justifying with theorem",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Using a pencil",
+    "Drawing graphs",
+    "Checking work"
+   ]
+  },
+  {
+   "id": "calculus:derivative-of-an-exponential-or-logarithmic-function",
+   "prompt": "Name a derivative of an exponential or logarithmic function.",
+   "topic": "Differentiation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Derivative of e^x is e^x",
+     "p": 0.18
+    },
+    {
+     "main": "Derivative of ln x is 1 over x",
+     "p": 0.16
+    },
+    {
+     "main": "Derivative of a^x is a^x ln a",
+     "p": 0.14
+    },
+    {
+     "main": "Derivative of e to the kx",
+     "p": 0.12
+    },
+    {
+     "main": "Derivative of log base a",
+     "p": 0.1
+    },
+    {
+     "main": "Derivative of ln of u is u prime over u",
+     "p": 0.044
+    },
+    {
+     "main": "Derivative of e to the u",
+     "p": 0.039
+    },
+    {
+     "main": "Derivative of 2^x",
+     "p": 0.035
+    },
+    {
+     "main": "Derivative of log base 10 of x",
+     "p": 0.031
+    },
+    {
+     "main": "Derivative of x ln x",
+     "p": 0.0022
+    },
+    {
+     "main": "Derivative of ln of absolute value of x",
+     "p": 0.0019
+    },
+    {
+     "main": "Derivative of e to the x squared",
+     "p": 0.0017
+    },
+    {
+     "main": "Derivative of x to the x",
+     "p": 0.0014
+    },
+    {
+     "main": "Derivative of ln of sec x",
+     "p": 0.0013
+    },
+    {
+     "main": "Derivative of logistic function",
+     "p": 0.0011
+    },
+    {
+     "main": "Derivative of e to the minus x",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Derivative of sine",
+    "Power rule only",
+    "Derivative of a constant is one"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-product-rule",
+   "prompt": "Name a fact about the product rule.",
+   "topic": "Differentiation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Derivative of fg equals f prime g plus f g prime",
+     "p": 0.18
+    },
+    {
+     "main": "Two functions multiplied",
+     "p": 0.16
+    },
+    {
+     "main": "First times derivative of second",
+     "p": 0.14
+    },
+    {
+     "main": "Leibniz discovered it",
+     "p": 0.12
+    },
+    {
+     "main": "Integration by parts reverses it",
+     "p": 0.1
+    },
+    {
+     "main": "Extends to three functions",
+     "p": 0.044
+    },
+    {
+     "main": "Not the product of derivatives",
+     "p": 0.039
+    },
+    {
+     "main": "Used with chain rule",
+     "p": 0.035
+    },
+    {
+     "main": "d(uv) equals u dv plus v du",
+     "p": 0.031
+    },
+    {
+     "main": "General Leibniz rule for nth derivatives",
+     "p": 0.0022
+    },
+    {
+     "main": "Product of x and sin x",
+     "p": 0.0019
+    },
+    {
+     "main": "Product of e^x and cos x",
+     "p": 0.0017
+    },
+    {
+     "main": "Logarithmic differentiation alternative",
+     "p": 0.0014
+    },
+    {
+     "main": "Quotient rule derived from it",
+     "p": 0.0013
+    },
+    {
+     "main": "Proof adds and subtracts a term",
+     "p": 0.0011
+    }
+   ],
+   "decoys": [
+    "Derivative is product of derivatives",
+    "Only for polynomials",
+    "Chain rule"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-the-quotient-rule",
+   "prompt": "Name a fact about the quotient rule.",
+   "topic": "Differentiation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Low d high minus high d low over low squared",
+     "p": 0.19
+    },
+    {
+     "main": "Derivative of f over g",
+     "p": 0.16
+    },
+    {
+     "main": "Denominator squared",
+     "p": 0.14
+    },
+    {
+     "main": "Order matters",
+     "p": 0.12
+    },
+    {
+     "main": "Minus sign in numerator",
+     "p": 0.1
+    },
+    {
+     "main": "Derived from product rule",
+     "p": 0.045
+    },
+    {
+     "main": "Derivative of tangent uses it",
+     "p": 0.04
+    },
+    {
+     "main": "Can rewrite as product with negative exponent",
+     "p": 0.036
+    },
+    {
+     "main": "g squared in denominator",
+     "p": 0.0023
+    },
+    {
+     "main": "Not defined where g equals zero",
+     "p": 0.002
+    },
+    {
+     "main": "Derivative of secant",
+     "p": 0.0017
+    },
+    {
+     "main": "Derivative of rational functions",
+     "p": 0.0015
+    },
+    {
+     "main": "Mnemonic ho dee hi",
+     "p": 0.0013
+    },
+    {
+     "main": "Logarithmic differentiation alternative",
+     "p": 0.0011
+    },
+    {
+     "main": "Simplify before differentiating",
+     "p": 0.00099
+    }
+   ],
+   "decoys": [
+    "Derivative is quotient of derivatives",
+    "Addition in numerator",
+    "Integral rule"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-volumes-with-known-cross-sections",
+   "prompt": "Name a fact about volumes with known cross sections.",
+   "topic": "Applications of Integrals",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Integrate the area of each slice",
+     "p": 0.18
+    },
+    {
+     "main": "Squares",
+     "p": 0.16
+    },
+    {
+     "main": "Semicircles",
+     "p": 0.13
+    },
+    {
+     "main": "Equilateral triangles",
+     "p": 0.12
+    },
+    {
+     "main": "Rectangles",
+     "p": 0.1
+    },
+    {
+     "main": "Base region",
+     "p": 0.044
+    },
+    {
+     "main": "Slices perpendicular to an axis",
+     "p": 0.039
+    },
+    {
+     "main": "Side length from the curves",
+     "p": 0.035
+    },
+    {
+     "main": "Isosceles right triangles",
+     "p": 0.031
+    },
+    {
+     "main": "Cavalieri's principle",
+     "p": 0.0022
+    },
+    {
+     "main": "Pyramid volume derivation",
+     "p": 0.0019
+    },
+    {
+     "main": "Area formula times dx",
+     "p": 0.0017
+    },
+    {
+     "main": "Slices perpendicular to y-axis",
+     "p": 0.0014
+    },
+    {
+     "main": "Trapezoid cross-sections",
+     "p": 0.0013
+    },
+    {
+     "main": "Quarter circles",
+     "p": 0.0011
+    },
+    {
+     "main": "Height as a multiple of base",
+     "p": 0.00095
+    },
+    {
+     "main": "Sphere slices",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Rotating around an axis",
+    "Arc length",
+    "Shell method only"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-work-in-calculus",
+   "prompt": "Name a fact about work in calculus.",
+   "topic": "Applications of Integrals",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Integral of force times distance",
+     "p": 0.18
+    },
+    {
+     "main": "Pumping water",
+     "p": 0.16
+    },
+    {
+     "main": "Stretching a spring",
+     "p": 0.13
+    },
+    {
+     "main": "Lifting a rope",
+     "p": 0.12
+    },
+    {
+     "main": "Lifting a leaking bucket",
+     "p": 0.1
+    },
+    {
+     "main": "Hooke's law",
+     "p": 0.044
+    },
+    {
+     "main": "Weight density of water",
+     "p": 0.039
+    },
+    {
+     "main": "Distance each slice travels",
+     "p": 0.035
+    },
+    {
+     "main": "Variable force",
+     "p": 0.031
+    },
+    {
+     "main": "Lifting a chain",
+     "p": 0.0022
+    },
+    {
+     "main": "Work against gravity on a satellite",
+     "p": 0.0019
+    },
+    {
+     "main": "Joules",
+     "p": 0.0017
+    },
+    {
+     "main": "Foot-pounds",
+     "p": 0.0014
+    },
+    {
+     "main": "Compressing a gas",
+     "p": 0.0013
+    },
+    {
+     "main": "Work to empty a tank",
+     "p": 0.0011
+    },
+    {
+     "main": "Slice thickness dy",
+     "p": 0.00095
+    },
+    {
+     "main": "Integrate from bottom to top of fluid",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Force times time",
+    "Area of a circle",
+    "Speed"
+   ]
+  },
+  {
+   "id": "calculus:fact-about-slope-fields",
+   "prompt": "Name a fact about slope fields.",
+   "topic": "Differential Equations",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Small line segments show slope",
+     "p": 0.18
+    },
+    {
+     "main": "Visualize solutions",
+     "p": 0.16
+    },
+    {
+     "main": "Based on dy/dx",
+     "p": 0.14
+    },
+    {
+     "main": "Solution curves follow the slopes",
+     "p": 0.12
+    },
+    {
+     "main": "Initial condition picks a curve",
+     "p": 0.1
+    },
+    {
+     "main": "Horizontal segments where derivative is zero",
+     "p": 0.044
+    },
+    {
+     "main": "Equilibrium solutions",
+     "p": 0.039
+    },
+    {
+     "main": "Depends only on x or only on y",
+     "p": 0.035
+    },
+    {
+     "main": "Direction field",
+     "p": 0.031
+    },
+    {
+     "main": "Isoclines",
+     "p": 0.0022
+    },
+    {
+     "main": "Autonomous equations have same slope along rows",
+     "p": 0.0019
+    },
+    {
+     "main": "Euler's method follows segments",
+     "p": 0.0017
+    },
+    {
+     "main": "Matching slope field to equation",
+     "p": 0.0014
+    },
+    {
+     "main": "Steep segments",
+     "p": 0.0013
+    },
+    {
+     "main": "Sketching a particular solution",
+     "p": 0.0011
+    },
+    {
+     "main": "Phase portraits",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Shows area",
+    "Shows the integral",
+    "Shows concavity only"
+   ]
+  },
+  {
+   "id": "calculus:physics-quantity-defined-using-a-derivative",
+   "prompt": "Name a physics quantity defined using a derivative.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Velocity",
+     "p": 0.18
+    },
+    {
+     "main": "Acceleration",
+     "p": 0.15
+    },
+    {
+     "main": "Force as rate of change of momentum",
+     "p": 0.13
+    },
+    {
+     "main": "Power",
+     "p": 0.11
+    },
+    {
+     "main": "Current",
+     "p": 0.097
+    },
+    {
+     "main": "Jerk",
+     "p": 0.042
+    },
+    {
+     "main": "Angular velocity",
+     "p": 0.038
+    },
+    {
+     "main": "Rate of change of flux",
+     "p": 0.034
+    },
+    {
+     "main": "Pressure gradient",
+     "p": 0.03
+    },
+    {
+     "main": "Electric field from potential",
+     "p": 0.027
+    },
+    {
+     "main": "Induced EMF",
+     "p": 0.0021
+    },
+    {
+     "main": "Heat flux",
+     "p": 0.0018
+    },
+    {
+     "main": "Strain rate",
+     "p": 0.0016
+    },
+    {
+     "main": "Torque as rate of angular momentum",
+     "p": 0.0014
+    },
+    {
+     "main": "Density as mass per volume derivative",
+     "p": 0.0012
+    },
+    {
+     "main": "Instantaneous rate",
+     "p": 0.0011
+    },
+    {
+     "main": "Specific heat",
+     "p": 0.00092
+    },
+    {
+     "main": "Frequency of rotation",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Mass",
+    "Charge",
+    "Length"
+   ]
+  },
+  {
+   "id": "calculus:famous-problem-that-led-to-calculus",
+   "prompt": "Name a famous problem that led to calculus.",
+   "topic": "Applications",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Tangent line problem",
+     "p": 0.18
+    },
+    {
+     "main": "Area problem",
+     "p": 0.15
+    },
+    {
+     "main": "Instantaneous velocity",
+     "p": 0.13
+    },
+    {
+     "main": "Planetary motion",
+     "p": 0.11
+    },
+    {
+     "main": "Brachistochrone",
+     "p": 0.097
+    },
+    {
+     "main": "Zeno's paradoxes",
+     "p": 0.042
+    },
+    {
+     "main": "Squaring the circle",
+     "p": 0.038
+    },
+    {
+     "main": "Kepler's wine barrel",
+     "p": 0.034
+    },
+    {
+     "main": "Falling bodies",
+     "p": 0.03
+    },
+    {
+     "main": "Archimedes and the parabola",
+     "p": 0.027
+    },
+    {
+     "main": "Basel problem",
+     "p": 0.0021
+    },
+    {
+     "main": "Catenary problem",
+     "p": 0.0018
+    },
+    {
+     "main": "Fermat's least time",
+     "p": 0.0016
+    },
+    {
+     "main": "Isoperimetric problem",
+     "p": 0.0014
+    },
+    {
+     "main": "Method of exhaustion",
+     "p": 0.0012
+    },
+    {
+     "main": "Cavalieri's indivisibles",
+     "p": 0.0011
+    },
+    {
+     "main": "Quadrature of the parabola",
+     "p": 0.00092
+    },
+    {
+     "main": "Tautochrone",
+     "p": 0.0008
+    },
+    {
+     "main": "Bernoulli's challenge",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Four color theorem",
+    "Fermat's Last Theorem",
+    "P versus NP"
+   ]
+  },
+  {
+   "id": "calculus:theorem-that-requires-continuity",
+   "prompt": "Name a theorem that requires continuity.",
+   "topic": "Theorems",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Intermediate Value Theorem",
+     "p": 0.18
+    },
+    {
+     "main": "Extreme Value Theorem",
+     "p": 0.16
+    },
+    {
+     "main": "Mean Value Theorem",
+     "p": 0.14
+    },
+    {
+     "main": "Rolle's Theorem",
+     "p": 0.12
+    },
+    {
+     "main": "Fundamental Theorem of Calculus",
+     "p": 0.1
+    },
+    {
+     "main": "Mean Value Theorem for Integrals",
+     "p": 0.044
+    },
+    {
+     "main": "Squeeze theorem application",
+     "p": 0.039
+    },
+    {
+     "main": "Bolzano's theorem",
+     "p": 0.035
+    },
+    {
+     "main": "Average value theorem",
+     "p": 0.031
+    },
+    {
+     "main": "Darboux's theorem",
+     "p": 0.0022
+    },
+    {
+     "main": "Heine-Cantor theorem",
+     "p": 0.0019
+    },
+    {
+     "main": "Brouwer fixed-point theorem",
+     "p": 0.0017
+    },
+    {
+     "main": "Weierstrass approximation",
+     "p": 0.0014
+    },
+    {
+     "main": "Riemann integrability",
+     "p": 0.0013
+    },
+    {
+     "main": "Uniform continuity theorem",
+     "p": 0.0011
+    },
+    {
+     "main": "Banach fixed point theorem",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Pythagorean theorem",
+    "Fundamental theorem of arithmetic",
+    "Binomial theorem"
+   ]
+  },
+  {
+   "id": "calculus:inverse-trigonometric-function-or-fact",
+   "prompt": "Name an inverse trigonometric function or fact.",
+   "topic": "Functions",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Arcsine",
+     "p": 0.18
+    },
+    {
+     "main": "Arccosine",
+     "p": 0.15
+    },
+    {
+     "main": "Arctangent",
+     "p": 0.13
+    },
+    {
+     "main": "Restricted domain",
+     "p": 0.11
+    },
+    {
+     "main": "Range of arcsine is negative pi over 2 to pi over 2",
+     "p": 0.097
+    },
+    {
+     "main": "Arcsecant",
+     "p": 0.042
+    },
+    {
+     "main": "Arccosecant",
+     "p": 0.038
+    },
+    {
+     "main": "Arccotangent",
+     "p": 0.034
+    },
+    {
+     "main": "sin inverse",
+     "p": 0.03
+    },
+    {
+     "main": "tan inverse",
+     "p": 0.027
+    },
+    {
+     "main": "Derivative of arctan is 1 over 1 plus x squared",
+     "p": 0.0021
+    },
+    {
+     "main": "Range of arccos is 0 to pi",
+     "p": 0.0018
+    },
+    {
+     "main": "Arctan approaches pi over 2",
+     "p": 0.0016
+    },
+    {
+     "main": "Integral gives arcsin",
+     "p": 0.0014
+    },
+    {
+     "main": "Principal value",
+     "p": 0.0012
+    },
+    {
+     "main": "Arcsin of 1 equals pi over 2",
+     "p": 0.0011
+    },
+    {
+     "main": "atan2",
+     "p": 0.00092
+    }
+   ],
+   "decoys": [
+    "Cosecant",
+    "1 over sine",
+    "Secant"
    ]
   }
  ],
