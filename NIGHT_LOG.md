@@ -538,3 +538,7 @@ Version **1.6.1**, cache stamp `?v=20261223` (bonus play, Play now, golf calls).
 - Checked: tests pass (including self-match), validate gives no errors, and a lacrosse game plays through.
 
 Version **1.7.0**, cache stamp `?v=20261224` (flame trail, personal records, toast queue, mission tag, 100 General Knowledge questions).
+
+## 1.7.1
+- Team profile shows career level/title/XP and personal records.
+- Earth & Space Science +5 questions (planets, biomes, constellations, oceans, atmosphere gases); Art History +3 (murals, art heists/forgeries, color wheel). Every class now has 50+.

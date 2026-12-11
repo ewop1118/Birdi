@@ -6003,6 +6003,532 @@
      "p": 0.00045
     }
    ]
+  },
+  {
+   "id": "earth-space-science:planet-feature",
+   "prompt": "Name a planet in our solar system.",
+   "topic": "The Solar System",
+   "answers": [
+    {
+     "main": "Jupiter",
+     "p": 0.36
+    },
+    {
+     "main": "Saturn",
+     "p": 0.31
+    },
+    {
+     "main": "Mars",
+     "aliases": [
+      "Red Planet"
+     ],
+     "p": 0.087
+    },
+    {
+     "main": "Venus",
+     "p": 0.077
+    },
+    {
+     "main": "Mercury",
+     "p": 0.0043
+    },
+    {
+     "main": "Neptune",
+     "p": 0.0038
+    },
+    {
+     "main": "Uranus",
+     "p": 0.0033
+    },
+    {
+     "main": "Earth",
+     "p": 0.0029
+    }
+   ],
+   "decoys": [
+    "Pluto",
+    "The Sun",
+    "The Moon"
+   ]
+  },
+  {
+   "id": "earth-space-science:biome",
+   "prompt": "Name a biome or climate zone.",
+   "topic": "Climate",
+   "answers": [
+    {
+     "main": "Desert",
+     "p": 0.19
+    },
+    {
+     "main": "Rainforest",
+     "aliases": [
+      "Tropical rainforest"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Tundra",
+     "p": 0.14
+    },
+    {
+     "main": "Grassland",
+     "p": 0.12
+    },
+    {
+     "main": "Savanna",
+     "aliases": [
+      "Savannah"
+     ],
+     "p": 0.046
+    },
+    {
+     "main": "Taiga",
+     "aliases": [
+      "Boreal forest"
+     ],
+     "p": 0.041
+    },
+    {
+     "main": "Temperate forest",
+     "aliases": [
+      "Deciduous forest"
+     ],
+     "p": 0.037
+    },
+    {
+     "main": "Polar",
+     "aliases": [
+      "Ice cap"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Chaparral",
+     "p": 0.029
+    },
+    {
+     "main": "Wetland",
+     "p": 0.026
+    },
+    {
+     "main": "Alpine",
+     "p": 0.0023
+    },
+    {
+     "main": "Steppe",
+     "p": 0.002
+    },
+    {
+     "main": "Prairie",
+     "p": 0.0018
+    },
+    {
+     "main": "Mediterranean",
+     "p": 0.0015
+    },
+    {
+     "main": "Tropical",
+     "p": 0.0013
+    },
+    {
+     "main": "Temperate",
+     "p": 0.0012
+    },
+    {
+     "main": "Arctic",
+     "p": 0.001
+    },
+    {
+     "main": "Coral reef",
+     "p": 0.00087
+    },
+    {
+     "main": "Mangrove",
+     "p": 0.00076
+    },
+    {
+     "main": "Monsoon",
+     "p": 0.00066
+    }
+   ],
+   "decoys": [
+    "Ocean current",
+    "Continent"
+   ]
+  },
+  {
+   "id": "earth-space-science:constellation",
+   "prompt": "Name a constellation.",
+   "topic": "Stars",
+   "answers": [
+    {
+     "main": "Orion",
+     "p": 0.14
+    },
+    {
+     "main": "Big Dipper",
+     "aliases": [
+      "Ursa Major",
+      "Great Bear"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Little Dipper",
+     "aliases": [
+      "Ursa Minor"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Cassiopeia",
+     "p": 0.091
+    },
+    {
+     "main": "Scorpius",
+     "aliases": [
+      "Scorpio"
+     ],
+     "p": 0.079
+    },
+    {
+     "main": "Leo",
+     "p": 0.068
+    },
+    {
+     "main": "Taurus",
+     "p": 0.034
+    },
+    {
+     "main": "Gemini",
+     "p": 0.031
+    },
+    {
+     "main": "Cygnus",
+     "p": 0.027
+    },
+    {
+     "main": "Andromeda",
+     "p": 0.024
+    },
+    {
+     "main": "Pegasus",
+     "p": 0.022
+    },
+    {
+     "main": "Draco",
+     "p": 0.019
+    },
+    {
+     "main": "Sagittarius",
+     "p": 0.017
+    },
+    {
+     "main": "Aquarius",
+     "p": 0.015
+    },
+    {
+     "main": "Pisces",
+     "p": 0.014
+    },
+    {
+     "main": "Aries",
+     "p": 0.012
+    },
+    {
+     "main": "Cancer",
+     "p": 0.011
+    },
+    {
+     "main": "Virgo",
+     "p": 0.0017
+    },
+    {
+     "main": "Libra",
+     "p": 0.0015
+    },
+    {
+     "main": "Capricornus",
+     "aliases": [
+      "Capricorn"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Lyra",
+     "p": 0.0011
+    },
+    {
+     "main": "Perseus",
+     "p": 0.00099
+    },
+    {
+     "main": "Canis Major",
+     "p": 0.00086
+    },
+    {
+     "main": "Southern Cross",
+     "aliases": [
+      "Crux"
+     ],
+     "p": 0.00075
+    },
+    {
+     "main": "Hercules",
+     "p": 0.00065
+    },
+    {
+     "main": "Aquila",
+     "p": 0.00057
+    },
+    {
+     "main": "Boötes",
+     "aliases": [
+      "Bootes"
+     ],
+     "p": 0.00049
+    },
+    {
+     "main": "Cepheus",
+     "p": 0.00043
+    },
+    {
+     "main": "Centaurus",
+     "p": 0.00037
+    },
+    {
+     "main": "Auriga",
+     "p": 0.00032
+    },
+    {
+     "main": "Hydra",
+     "p": 0.00028
+    },
+    {
+     "main": "Lupus",
+     "p": 0.00025
+    },
+    {
+     "main": "Carina",
+     "p": 0.00021
+    },
+    {
+     "main": "Monoceros",
+     "p": 0.00019
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:ocean-sea",
+   "prompt": "Name an ocean or sea.",
+   "topic": "Oceans",
+   "answers": [
+    {
+     "main": "Pacific Ocean",
+     "aliases": [
+      "Pacific"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Atlantic Ocean",
+     "aliases": [
+      "Atlantic"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Indian Ocean",
+     "p": 0.12
+    },
+    {
+     "main": "Arctic Ocean",
+     "p": 0.1
+    },
+    {
+     "main": "Southern Ocean",
+     "aliases": [
+      "Antarctic Ocean"
+     ],
+     "p": 0.088
+    },
+    {
+     "main": "Mediterranean Sea",
+     "aliases": [
+      "Mediterranean"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Caribbean Sea",
+     "aliases": [
+      "Caribbean"
+     ],
+     "p": 0.034
+    },
+    {
+     "main": "Red Sea",
+     "p": 0.031
+    },
+    {
+     "main": "Dead Sea",
+     "p": 0.027
+    },
+    {
+     "main": "Black Sea",
+     "p": 0.024
+    },
+    {
+     "main": "Caspian Sea",
+     "p": 0.022
+    },
+    {
+     "main": "South China Sea",
+     "p": 0.019
+    },
+    {
+     "main": "North Sea",
+     "p": 0.017
+    },
+    {
+     "main": "Baltic Sea",
+     "p": 0.015
+    },
+    {
+     "main": "Bering Sea",
+     "p": 0.0019
+    },
+    {
+     "main": "Sargasso Sea",
+     "p": 0.0017
+    },
+    {
+     "main": "Arabian Sea",
+     "p": 0.0015
+    },
+    {
+     "main": "Coral Sea",
+     "p": 0.0013
+    },
+    {
+     "main": "Sea of Japan",
+     "aliases": [
+      "East Sea"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Adriatic Sea",
+     "p": 0.00096
+    },
+    {
+     "main": "Aegean Sea",
+     "p": 0.00084
+    },
+    {
+     "main": "Tasman Sea",
+     "p": 0.00073
+    },
+    {
+     "main": "Weddell Sea",
+     "p": 0.00063
+    },
+    {
+     "main": "Ross Sea",
+     "p": 0.00055
+    },
+    {
+     "main": "Yellow Sea",
+     "p": 0.00048
+    },
+    {
+     "main": "Sea of Okhotsk",
+     "p": 0.00042
+    },
+    {
+     "main": "Barents Sea",
+     "p": 0.00036
+    },
+    {
+     "main": "Labrador Sea",
+     "p": 0.00032
+    }
+   ]
+  },
+  {
+   "id": "earth-space-science:gas-air",
+   "prompt": "Name a gas found in Earth's atmosphere.",
+   "topic": "Atmosphere",
+   "answers": [
+    {
+     "main": "Nitrogen",
+     "p": 0.23
+    },
+    {
+     "main": "Oxygen",
+     "p": 0.2
+    },
+    {
+     "main": "Carbon dioxide",
+     "aliases": [
+      "CO2"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Argon",
+     "p": 0.056
+    },
+    {
+     "main": "Water vapor",
+     "p": 0.05
+    },
+    {
+     "main": "Ozone",
+     "p": 0.045
+    },
+    {
+     "main": "Methane",
+     "p": 0.04
+    },
+    {
+     "main": "Helium",
+     "p": 0.035
+    },
+    {
+     "main": "Hydrogen",
+     "p": 0.0028
+    },
+    {
+     "main": "Neon",
+     "p": 0.0025
+    },
+    {
+     "main": "Nitrous oxide",
+     "p": 0.0021
+    },
+    {
+     "main": "Krypton",
+     "p": 0.0019
+    },
+    {
+     "main": "Xenon",
+     "p": 0.0016
+    },
+    {
+     "main": "Carbon monoxide",
+     "p": 0.0014
+    },
+    {
+     "main": "Sulfur dioxide",
+     "p": 0.0012
+    }
+   ],
+   "decoys": [
+    "Chlorine",
+    "Propane"
+   ]
   }
  ],
  "decoys": [

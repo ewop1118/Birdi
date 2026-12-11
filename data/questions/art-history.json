@@ -7335,6 +7335,231 @@
      "p": 0.00056
     }
    ]
+  },
+  {
+   "id": "art-history:famous-mural",
+   "prompt": "Name a famous mural, fresco or ceiling painting.",
+   "topic": "Famous Works",
+   "answers": [
+    {
+     "main": "Sistine Chapel ceiling",
+     "aliases": [
+      "Sistine Chapel"
+     ],
+     "p": 0.23
+    },
+    {
+     "main": "The Last Supper",
+     "aliases": [
+      "Last Supper"
+     ],
+     "p": 0.2
+    },
+    {
+     "main": "Guernica",
+     "p": 0.17
+    },
+    {
+     "main": "The School of Athens",
+     "aliases": [
+      "School of Athens"
+     ],
+     "p": 0.056
+    },
+    {
+     "main": "The Creation of Adam",
+     "aliases": [
+      "Creation of Adam"
+     ],
+     "p": 0.05
+    },
+    {
+     "main": "The Last Judgment",
+     "aliases": [
+      "Last Judgment"
+     ],
+     "p": 0.045
+    },
+    {
+     "main": "Man at the Crossroads",
+     "p": 0.04
+    },
+    {
+     "main": "Detroit Industry Murals",
+     "aliases": [
+      "Detroit Industry"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Lascaux cave paintings",
+     "aliases": [
+      "Lascaux"
+     ],
+     "p": 0.0028
+    },
+    {
+     "main": "Ajanta Caves",
+     "p": 0.0025
+    },
+    {
+     "main": "Chauvet Cave",
+     "p": 0.0021
+    },
+    {
+     "main": "Pompeii frescoes",
+     "p": 0.0019
+    },
+    {
+     "main": "The Epic of American Civilization",
+     "p": 0.0016
+    },
+    {
+     "main": "East Side Gallery murals",
+     "aliases": [
+      "East Side Gallery"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Wall of Respect",
+     "p": 0.0012
+    }
+   ]
+  },
+  {
+   "id": "art-history:art-heist",
+   "prompt": "Name a famous art theft, forgery or lost artwork.",
+   "topic": "Art World",
+   "answers": [
+    {
+     "main": "Mona Lisa theft",
+     "aliases": [
+      "Mona Lisa"
+     ],
+     "p": 0.31
+    },
+    {
+     "main": "Isabella Stewart Gardner Museum heist",
+     "aliases": [
+      "Gardner heist"
+     ],
+     "p": 0.27
+    },
+    {
+     "main": "The Scream theft",
+     "aliases": [
+      "The Scream"
+     ],
+     "p": 0.075
+    },
+    {
+     "main": "Han van Meegeren",
+     "aliases": [
+      "Van Meegeren"
+     ],
+     "p": 0.067
+    },
+    {
+     "main": "Amber Room",
+     "p": 0.059
+    },
+    {
+     "main": "The Concert",
+     "p": 0.053
+    },
+    {
+     "main": "Salvator Mundi",
+     "p": 0.0037
+    },
+    {
+     "main": "Elmyr de Hory",
+     "p": 0.0033
+    },
+    {
+     "main": "Wolfgang Beltracchi",
+     "p": 0.0028
+    },
+    {
+     "main": "Ghent Altarpiece",
+     "aliases": [
+      "Just Judges panel"
+     ],
+     "p": 0.0025
+    },
+    {
+     "main": "Portrait of a Young Man (Raphael)",
+     "p": 0.0021
+    },
+    {
+     "main": "Nativity with St. Francis and St. Lawrence",
+     "p": 0.0019
+    }
+   ]
+  },
+  {
+   "id": "art-history:color-wheel",
+   "prompt": "Name a color on the traditional color wheel.",
+   "topic": "Color",
+   "answers": [
+    {
+     "main": "Red",
+     "p": 0.31
+    },
+    {
+     "main": "Blue",
+     "p": 0.27
+    },
+    {
+     "main": "Yellow",
+     "p": 0.075
+    },
+    {
+     "main": "Green",
+     "p": 0.067
+    },
+    {
+     "main": "Orange",
+     "p": 0.059
+    },
+    {
+     "main": "Purple",
+     "aliases": [
+      "Violet"
+     ],
+     "p": 0.053
+    },
+    {
+     "main": "Red-orange",
+     "p": 0.0037
+    },
+    {
+     "main": "Yellow-orange",
+     "p": 0.0033
+    },
+    {
+     "main": "Yellow-green",
+     "p": 0.0028
+    },
+    {
+     "main": "Blue-green",
+     "p": 0.0025
+    },
+    {
+     "main": "Blue-violet",
+     "p": 0.0021
+    },
+    {
+     "main": "Red-violet",
+     "p": 0.0019
+    }
+   ],
+   "decoys": [
+    "Black",
+    "White",
+    "Brown",
+    "Gray"
+   ]
   }
  ],
  "decoys": [
