@@ -496,3 +496,4 @@ Version **1.5.0**, cache stamp `?v=20261221` (daily missions, weekly W-L, World 
 - Decoys catch mix-ups: Van Gogh and Cézanne for Impressionists (they're Post-Impressionists), The Birth of Venus for Leonardo or Michelangelo works, and The Scream for Van Gogh or Picasso works.
 - Two prompts were reworded so they don't exactly repeat the Drawing class (museums, printmaking).
 - Checked: tests pass, validate gives no errors (22 files, 1,136 questions), and an Art History football practice game plays to a touchdown with no errors.
+- **Streak bonus XP:** every right answer from the 3rd in a row onward adds 5 career XP ("Streak bonus" on the results XP card). Game scores and sport rules are unchanged, so balance between sports isn't affected. Checked by a new unit test (a run of 4, a miss, then a run of 3 = +15 XP).

@@ -5,7 +5,7 @@
 window.B = window.B || {};
 {
   const PER = { broad: 10, medium: 20, niche: 40, legend: 80, inc: 2 };
-  const BONUS = { win: 50, daily: 25, best: 30 };
+  const BONUS = { win: 50, daily: 25, best: 30, fire: 5 };
   const TITLES = [[1, "Rookie"], [3, "Starter"], [6, "Varsity"], [10, "All-Conference"], [15, "All-Star"], [20, "MVP"], [30, "Hall of Famer"], [45, "Legend"], [60, "GOAT"]];
 
   // XP to go from level L to L+1
@@ -32,6 +32,10 @@ window.B = window.B || {};
   // XP a finished game is worth: [label, xp] lines plus the sum.
   function worth(game, opts = {}) {
     const lines = [["Plays", game.plays.reduce((n, p) => n + (PER[p.tier] || 0), 0)]];
+    // "On fire": every right answer from the 3rd in a row onward adds 5 XP (the score itself is unchanged)
+    let run = 0, fire = 0;
+    for (const p of game.plays) { run = p.tier === "inc" ? 0 : run + 1; if (run >= 3) fire += BONUS.fire; }
+    if (fire) lines.push(["Streak bonus", fire]);
     if (game.result && game.result.win) lines.push(["Win", BONUS.win]);
     if (game.mode === "daily") lines.push(["Daily", BONUS.daily]);
     if (opts.best) lines.push(["Personal best", BONUS.best]);

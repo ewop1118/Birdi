@@ -20,6 +20,12 @@ const game = (tiers, win, mode = "practice") => ({ mode, result: { win }, plays:
     const w = B.career.worth(game(["broad", "niche", "inc"], true, "daily"), { best: true });
     assert.strictEqual(w.sum, 10 + 40 + 2 + 50 + 25 + 30);
   });
+  await t("a run of right answers adds a streak bonus from the 3rd in a row", () => {
+    const B = load();
+    const w = B.career.worth(game(["broad", "broad", "broad", "broad", "inc", "broad", "broad", "broad"], false));
+    const bonus = w.lines.find((l) => l[0] === "Streak bonus");
+    assert.strictEqual(bonus[1], 5 * 3);   // 3rd and 4th, then (after the miss) the 3rd again
+  });
   await t("first award backfills from lifetime stats without double counting", () => {
     const B = load();
     // stats already include this game (recorded first): 1 win, broad+niche answers
