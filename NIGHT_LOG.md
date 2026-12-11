@@ -394,3 +394,4 @@ To get as many people playing as possible, nothing is locked. Neon Night and the
   - `npm run validate`: no errors;
   - lint clean;
   - in a phone browser (390×844): the hint shows in Practice and not in Daily, all 6 sports reach results, and there are no console errors.
+- **Streak nudge:** if you have a daily streak and haven't played a daily yet today, the home screen says "🔥 Play a daily today to keep your N-day streak!" in gold. Checked in a phone browser with a 2-day streak from the past days: it shows, with no errors.

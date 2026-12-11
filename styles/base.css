@@ -390,3 +390,5 @@ body.crt::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-e
 @media (max-width: 700px) { .prompt.compact #pRule, #promptCard.compact #pRule { display: none; } }
 @media (prefers-reduced-motion: reduce) { .pstreak.hot, .pbest { animation: none; } }
 @media (max-width: 480px) { .pmeta:has(.pstreak:not([hidden])) .pnum { display: none; } }
+/* streak-at-risk nudge on the home screen */
+#greetSub.risk { color: var(--gold, #ffd23a); font-weight: 700; }

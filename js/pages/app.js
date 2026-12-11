@@ -140,6 +140,10 @@
     $("#greetSub").textContent = !TEAM
       ? `${NWORD(IDS.length)} sports. Daily challenges. The rarer your answer, the bigger the play.`
       : ready ? `${done} of ${IDS.length} ${setName()} dailies done today` : "Pick a playbook to get started.";
+    // The streak still counts yesterday until today's first daily (any subject) is done: nudge before it lapses.
+    const atRisk = !!TEAM && st.streak > 0 && !Object.keys(db.daily.on(T.dateKey())).length;
+    $("#greetSub").classList.toggle("risk", atRisk);
+    if (atRisk) $("#greetSub").textContent = `🔥 Play a daily today to keep your ${st.streak}-day streak!`;
     const next = IDS.find((id) => !day[id]);
     $("#playDailyTxt").textContent = ready && !next ? "Dailies done · Practice" : "Play today's daily";
     // Stats board for returning players
