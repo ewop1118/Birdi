@@ -542,3 +542,6 @@ Version **1.7.0**, cache stamp `?v=20261224` (flame trail, personal records, toa
 ## 1.7.1
 - Team profile shows career level/title/XP and personal records.
 - Earth & Space Science +5 questions (planets, biomes, constellations, oceans, atmosphere gases); Art History +3 (murals, art heists/forgeries, color wheel). Every class now has 50+.
+
+## 1.7.2
+- Secret code: typing the owner's code as an answer plays the rarest answer on the board.

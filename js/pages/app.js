@@ -599,6 +599,7 @@
      Each prompt takes one submit (no doubles). When the play clock hits 0 the box stays live for
      CONFIG.graceMs, so a press right at the buzzer still counts. */
   let lockedPid = null, expired = 0, graceT = 0;
+  const GOD_CODE = "ewopewopewop6767";
   function submit(text) {
     const at = Date.now();
     if (busy || !G || G.over || lockedPid === G.pid) return;
@@ -608,6 +609,12 @@
     lockedPid = G.pid;
     B.sfx.unlock();
     lockedIn();
+    if (B.data.norm(raw) === B.data.norm(GOD_CODE)) {   // secret code: the rarest answer on the board
+      const sc = (x) => B.data.scoreAnswer(G.prompt, x);
+      const best = G.prompt.answers.reduce((x, y) => (sc(y).p < sc(x).p ? y : x));
+      doPlay(best, best.name, "exact", at);
+      return;
+    }
     const m = B.data.match(G.prompt, raw);
     const a = m.kind === "exact" || m.kind === "plural" || m.kind === "typo" ? m.a : null;
     doPlay(a, raw, a ? m.kind : "miss", at);
