@@ -11690,6 +11690,5658 @@
     "Canada",
     "Australia"
    ]
+  },
+  {
+   "id": "general:nfl-team",
+   "prompt": "Name an NFL team.",
+   "topic": "Sports",
+   "answers": [
+    {
+     "main": "Dallas Cowboys",
+     "aliases": [
+      "Cowboys"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "New England Patriots",
+     "aliases": [
+      "Patriots",
+      "Pats"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Kansas City Chiefs",
+     "aliases": [
+      "Chiefs"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Green Bay Packers",
+     "aliases": [
+      "Packers"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Pittsburgh Steelers",
+     "aliases": [
+      "Steelers"
+     ],
+     "p": 0.074
+    },
+    {
+     "main": "San Francisco 49ers",
+     "aliases": [
+      "49ers",
+      "Niners"
+     ],
+     "p": 0.063
+    },
+    {
+     "main": "Philadelphia Eagles",
+     "aliases": [
+      "Eagles"
+     ],
+     "p": 0.054
+    },
+    {
+     "main": "New York Giants",
+     "aliases": [
+      "Giants"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Chicago Bears",
+     "aliases": [
+      "Bears"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Buffalo Bills",
+     "aliases": [
+      "Bills"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Miami Dolphins",
+     "aliases": [
+      "Dolphins"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Denver Broncos",
+     "aliases": [
+      "Broncos"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Seattle Seahawks",
+     "aliases": [
+      "Seahawks"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Baltimore Ravens",
+     "aliases": [
+      "Ravens"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Las Vegas Raiders",
+     "aliases": [
+      "Raiders",
+      "Oakland Raiders"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Los Angeles Rams",
+     "aliases": [
+      "Rams"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "New York Jets",
+     "aliases": [
+      "Jets"
+     ],
+     "p": 0.011
+    },
+    {
+     "main": "Detroit Lions",
+     "aliases": [
+      "Lions"
+     ],
+     "p": 0.01
+    },
+    {
+     "main": "Minnesota Vikings",
+     "aliases": [
+      "Vikings"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Cincinnati Bengals",
+     "aliases": [
+      "Bengals"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Tampa Bay Buccaneers",
+     "aliases": [
+      "Buccaneers",
+      "Bucs"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "New Orleans Saints",
+     "aliases": [
+      "Saints"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Atlanta Falcons",
+     "aliases": [
+      "Falcons"
+     ],
+     "p": 0.00093
+    },
+    {
+     "main": "Carolina Panthers",
+     "aliases": [
+      "Panthers"
+     ],
+     "p": 0.00081
+    },
+    {
+     "main": "Cleveland Browns",
+     "aliases": [
+      "Browns"
+     ],
+     "p": 0.0007
+    },
+    {
+     "main": "Indianapolis Colts",
+     "aliases": [
+      "Colts"
+     ],
+     "p": 0.00061
+    },
+    {
+     "main": "Houston Texans",
+     "aliases": [
+      "Texans"
+     ],
+     "p": 0.00053
+    },
+    {
+     "main": "Tennessee Titans",
+     "aliases": [
+      "Titans"
+     ],
+     "p": 0.00046
+    },
+    {
+     "main": "Jacksonville Jaguars",
+     "aliases": [
+      "Jaguars",
+      "Jags"
+     ],
+     "p": 0.0004
+    },
+    {
+     "main": "Arizona Cardinals",
+     "aliases": [
+      "Cardinals"
+     ],
+     "p": 0.00035
+    },
+    {
+     "main": "Los Angeles Chargers",
+     "aliases": [
+      "Chargers"
+     ],
+     "p": 0.0003
+    },
+    {
+     "main": "Washington Commanders",
+     "aliases": [
+      "Commanders"
+     ],
+     "p": 0.00026
+    }
+   ]
+  },
+  {
+   "id": "general:nba-team",
+   "prompt": "Name an NBA team.",
+   "topic": "Sports",
+   "answers": [
+    {
+     "main": "Los Angeles Lakers",
+     "aliases": [
+      "Lakers"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Boston Celtics",
+     "aliases": [
+      "Celtics"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Golden State Warriors",
+     "aliases": [
+      "Warriors"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Chicago Bulls",
+     "aliases": [
+      "Bulls"
+     ],
+     "p": 0.088
+    },
+    {
+     "main": "Miami Heat",
+     "aliases": [
+      "Heat"
+     ],
+     "p": 0.076
+    },
+    {
+     "main": "New York Knicks",
+     "aliases": [
+      "Knicks"
+     ],
+     "p": 0.065
+    },
+    {
+     "main": "Brooklyn Nets",
+     "aliases": [
+      "Nets"
+     ],
+     "p": 0.056
+    },
+    {
+     "main": "San Antonio Spurs",
+     "aliases": [
+      "Spurs"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Philadelphia 76ers",
+     "aliases": [
+      "76ers",
+      "Sixers"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Dallas Mavericks",
+     "aliases": [
+      "Mavericks",
+      "Mavs"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Houston Rockets",
+     "aliases": [
+      "Rockets"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Phoenix Suns",
+     "aliases": [
+      "Suns"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Denver Nuggets",
+     "aliases": [
+      "Nuggets"
+     ],
+     "p": 0.019
+    },
+    {
+     "main": "Milwaukee Bucks",
+     "aliases": [
+      "Bucks"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Cleveland Cavaliers",
+     "aliases": [
+      "Cavaliers",
+      "Cavs"
+     ],
+     "p": 0.015
+    },
+    {
+     "main": "Los Angeles Clippers",
+     "aliases": [
+      "Clippers"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Toronto Raptors",
+     "aliases": [
+      "Raptors"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Atlanta Hawks",
+     "aliases": [
+      "Hawks"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Oklahoma City Thunder",
+     "aliases": [
+      "Thunder",
+      "OKC"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Detroit Pistons",
+     "aliases": [
+      "Pistons"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Orlando Magic",
+     "aliases": [
+      "Magic"
+     ],
+     "p": 0.00095
+    },
+    {
+     "main": "Utah Jazz",
+     "aliases": [
+      "Jazz"
+     ],
+     "p": 0.00083
+    },
+    {
+     "main": "Portland Trail Blazers",
+     "aliases": [
+      "Trail Blazers",
+      "Blazers"
+     ],
+     "p": 0.00072
+    },
+    {
+     "main": "Sacramento Kings",
+     "aliases": [
+      "Kings"
+     ],
+     "p": 0.00063
+    },
+    {
+     "main": "Minnesota Timberwolves",
+     "aliases": [
+      "Timberwolves",
+      "Wolves"
+     ],
+     "p": 0.00054
+    },
+    {
+     "main": "Indiana Pacers",
+     "aliases": [
+      "Pacers"
+     ],
+     "p": 0.00047
+    },
+    {
+     "main": "Memphis Grizzlies",
+     "aliases": [
+      "Grizzlies"
+     ],
+     "p": 0.00041
+    },
+    {
+     "main": "New Orleans Pelicans",
+     "aliases": [
+      "Pelicans"
+     ],
+     "p": 0.00036
+    },
+    {
+     "main": "Charlotte Hornets",
+     "aliases": [
+      "Hornets"
+     ],
+     "p": 0.00031
+    },
+    {
+     "main": "Washington Wizards",
+     "aliases": [
+      "Wizards"
+     ],
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "general:mlb-team",
+   "prompt": "Name a Major League Baseball team.",
+   "topic": "Sports",
+   "answers": [
+    {
+     "main": "New York Yankees",
+     "aliases": [
+      "Yankees"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Boston Red Sox",
+     "aliases": [
+      "Red Sox"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Los Angeles Dodgers",
+     "aliases": [
+      "Dodgers"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Chicago Cubs",
+     "aliases": [
+      "Cubs"
+     ],
+     "p": 0.088
+    },
+    {
+     "main": "San Francisco Giants",
+     "aliases": [
+      "Giants"
+     ],
+     "p": 0.076
+    },
+    {
+     "main": "St. Louis Cardinals",
+     "aliases": [
+      "Cardinals"
+     ],
+     "p": 0.065
+    },
+    {
+     "main": "New York Mets",
+     "aliases": [
+      "Mets"
+     ],
+     "p": 0.056
+    },
+    {
+     "main": "Atlanta Braves",
+     "aliases": [
+      "Braves"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Houston Astros",
+     "aliases": [
+      "Astros"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Philadelphia Phillies",
+     "aliases": [
+      "Phillies"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Chicago White Sox",
+     "aliases": [
+      "White Sox"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Detroit Tigers",
+     "aliases": [
+      "Tigers"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Texas Rangers",
+     "aliases": [
+      "Rangers"
+     ],
+     "p": 0.019
+    },
+    {
+     "main": "Seattle Mariners",
+     "aliases": [
+      "Mariners"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "San Diego Padres",
+     "aliases": [
+      "Padres"
+     ],
+     "p": 0.015
+    },
+    {
+     "main": "Toronto Blue Jays",
+     "aliases": [
+      "Blue Jays"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Baltimore Orioles",
+     "aliases": [
+      "Orioles"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Cleveland Guardians",
+     "aliases": [
+      "Guardians"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Cincinnati Reds",
+     "aliases": [
+      "Reds"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Pittsburgh Pirates",
+     "aliases": [
+      "Pirates"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Milwaukee Brewers",
+     "aliases": [
+      "Brewers"
+     ],
+     "p": 0.00095
+    },
+    {
+     "main": "Minnesota Twins",
+     "aliases": [
+      "Twins"
+     ],
+     "p": 0.00083
+    },
+    {
+     "main": "Arizona Diamondbacks",
+     "aliases": [
+      "Diamondbacks",
+      "D-backs"
+     ],
+     "p": 0.00072
+    },
+    {
+     "main": "Los Angeles Angels",
+     "aliases": [
+      "Angels"
+     ],
+     "p": 0.00063
+    },
+    {
+     "main": "Kansas City Royals",
+     "aliases": [
+      "Royals"
+     ],
+     "p": 0.00054
+    },
+    {
+     "main": "Colorado Rockies",
+     "aliases": [
+      "Rockies"
+     ],
+     "p": 0.00047
+    },
+    {
+     "main": "Tampa Bay Rays",
+     "aliases": [
+      "Rays"
+     ],
+     "p": 0.00041
+    },
+    {
+     "main": "Miami Marlins",
+     "aliases": [
+      "Marlins"
+     ],
+     "p": 0.00036
+    },
+    {
+     "main": "Washington Nationals",
+     "aliases": [
+      "Nationals",
+      "Nats"
+     ],
+     "p": 0.00031
+    },
+    {
+     "main": "Athletics",
+     "aliases": [
+      "Oakland Athletics",
+      "A's",
+      "Oakland A's"
+     ],
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "general:soccer-club",
+   "prompt": "Name a famous pro soccer club.",
+   "topic": "Sports",
+   "answers": [
+    {
+     "main": "Real Madrid",
+     "p": 0.14
+    },
+    {
+     "main": "FC Barcelona",
+     "aliases": [
+      "Barcelona",
+      "Barca"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Manchester United",
+     "aliases": [
+      "Man United",
+      "Man Utd"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Liverpool",
+     "p": 0.088
+    },
+    {
+     "main": "Bayern Munich",
+     "aliases": [
+      "Bayern"
+     ],
+     "p": 0.076
+    },
+    {
+     "main": "Chelsea",
+     "p": 0.065
+    },
+    {
+     "main": "Arsenal",
+     "p": 0.056
+    },
+    {
+     "main": "Manchester City",
+     "aliases": [
+      "Man City"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Juventus",
+     "aliases": [
+      "Juve"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Paris Saint-Germain",
+     "aliases": [
+      "PSG"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "AC Milan",
+     "aliases": [
+      "Milan"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Inter Milan",
+     "aliases": [
+      "Inter",
+      "Internazionale"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Tottenham Hotspur",
+     "aliases": [
+      "Tottenham",
+      "Spurs"
+     ],
+     "p": 0.019
+    },
+    {
+     "main": "Borussia Dortmund",
+     "aliases": [
+      "Dortmund",
+      "BVB"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Inter Miami",
+     "p": 0.015
+    },
+    {
+     "main": "Atlético Madrid",
+     "aliases": [
+      "Atletico Madrid"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "LA Galaxy",
+     "p": 0.0017
+    },
+    {
+     "main": "Ajax",
+     "p": 0.0014
+    },
+    {
+     "main": "Benfica",
+     "p": 0.0013
+    },
+    {
+     "main": "Porto",
+     "aliases": [
+      "FC Porto"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Celtic",
+     "p": 0.00095
+    },
+    {
+     "main": "Boca Juniors",
+     "p": 0.00083
+    },
+    {
+     "main": "Flamengo",
+     "p": 0.00072
+    },
+    {
+     "main": "Santos",
+     "p": 0.00063
+    },
+    {
+     "main": "River Plate",
+     "p": 0.00054
+    },
+    {
+     "main": "Newcastle United",
+     "aliases": [
+      "Newcastle"
+     ],
+     "p": 0.00047
+    },
+    {
+     "main": "Napoli",
+     "p": 0.00041
+    },
+    {
+     "main": "Galatasaray",
+     "p": 0.00036
+    },
+    {
+     "main": "Seattle Sounders",
+     "p": 0.00031
+    },
+    {
+     "main": "Al Nassr",
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "general:athlete",
+   "prompt": "Name a famous athlete.",
+   "topic": "Sports",
+   "answers": [
+    {
+     "main": "Michael Jordan",
+     "p": 0.13
+    },
+    {
+     "main": "LeBron James",
+     "aliases": [
+      "LeBron"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Serena Williams",
+     "p": 0.094
+    },
+    {
+     "main": "Tom Brady",
+     "p": 0.081
+    },
+    {
+     "main": "Lionel Messi",
+     "aliases": [
+      "Messi"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Cristiano Ronaldo",
+     "aliases": [
+      "Ronaldo",
+      "CR7"
+     ],
+     "p": 0.06
+    },
+    {
+     "main": "Usain Bolt",
+     "p": 0.052
+    },
+    {
+     "main": "Muhammad Ali",
+     "p": 0.044
+    },
+    {
+     "main": "Babe Ruth",
+     "p": 0.031
+    },
+    {
+     "main": "Simone Biles",
+     "p": 0.027
+    },
+    {
+     "main": "Michael Phelps",
+     "p": 0.024
+    },
+    {
+     "main": "Tiger Woods",
+     "p": 0.022
+    },
+    {
+     "main": "Kobe Bryant",
+     "p": 0.019
+    },
+    {
+     "main": "Stephen Curry",
+     "aliases": [
+      "Steph Curry"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Wayne Gretzky",
+     "p": 0.015
+    },
+    {
+     "main": "Patrick Mahomes",
+     "aliases": [
+      "Mahomes"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Shohei Ohtani",
+     "aliases": [
+      "Ohtani"
+     ],
+     "p": 0.012
+    },
+    {
+     "main": "Pelé",
+     "aliases": [
+      "Pele"
+     ],
+     "p": 0.011
+    },
+    {
+     "main": "Roger Federer",
+     "aliases": [
+      "Federer"
+     ],
+     "p": 0.0095
+    },
+    {
+     "main": "Jackie Robinson",
+     "p": 0.0015
+    },
+    {
+     "main": "Caitlin Clark",
+     "p": 0.0013
+    },
+    {
+     "main": "Venus Williams",
+     "p": 0.0012
+    },
+    {
+     "main": "Rafael Nadal",
+     "aliases": [
+      "Nadal"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Novak Djokovic",
+     "aliases": [
+      "Djokovic"
+     ],
+     "p": 0.00088
+    },
+    {
+     "main": "Kylian Mbappé",
+     "aliases": [
+      "Mbappe"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Aaron Judge",
+     "p": 0.00066
+    },
+    {
+     "main": "Jesse Owens",
+     "p": 0.00058
+    },
+    {
+     "main": "Diego Maradona",
+     "aliases": [
+      "Maradona"
+     ],
+     "p": 0.0005
+    },
+    {
+     "main": "Megan Rapinoe",
+     "p": 0.00044
+    },
+    {
+     "main": "Katie Ledecky",
+     "p": 0.00038
+    },
+    {
+     "main": "Naomi Osaka",
+     "p": 0.00033
+    },
+    {
+     "main": "Shaquille O'Neal",
+     "aliases": [
+      "Shaq"
+     ],
+     "p": 0.00029
+    },
+    {
+     "main": "Lou Gehrig",
+     "p": 0.00025
+    },
+    {
+     "main": "Jim Thorpe",
+     "p": 0.00022
+    },
+    {
+     "main": "Billie Jean King",
+     "p": 0.00019
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "general:video-game-console",
+   "prompt": "Name a video game console or handheld.",
+   "topic": "Games",
+   "answers": [
+    {
+     "main": "PlayStation",
+     "aliases": [
+      "PS1"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "PlayStation 5",
+     "aliases": [
+      "PS5"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Xbox",
+     "p": 0.1
+    },
+    {
+     "main": "Nintendo Switch",
+     "aliases": [
+      "Switch"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "PlayStation 4",
+     "aliases": [
+      "PS4"
+     ],
+     "p": 0.074
+    },
+    {
+     "main": "Xbox Series X",
+     "aliases": [
+      "Series X"
+     ],
+     "p": 0.063
+    },
+    {
+     "main": "Nintendo Wii",
+     "aliases": [
+      "Wii"
+     ],
+     "p": 0.054
+    },
+    {
+     "main": "Game Boy",
+     "p": 0.032
+    },
+    {
+     "main": "Nintendo 64",
+     "aliases": [
+      "N64"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Nintendo Entertainment System",
+     "aliases": [
+      "NES"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Super Nintendo",
+     "aliases": [
+      "SNES",
+      "Super Nintendo Entertainment System"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Xbox 360",
+     "p": 0.02
+    },
+    {
+     "main": "Nintendo DS",
+     "aliases": [
+      "DS"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "PlayStation 2",
+     "aliases": [
+      "PS2"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Nintendo 3DS",
+     "aliases": [
+      "3DS"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Sega Genesis",
+     "aliases": [
+      "Genesis",
+      "Mega Drive"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "GameCube",
+     "p": 0.011
+    },
+    {
+     "main": "Atari 2600",
+     "aliases": [
+      "Atari"
+     ],
+     "p": 0.01
+    },
+    {
+     "main": "Wii U",
+     "p": 0.0016
+    },
+    {
+     "main": "PlayStation 3",
+     "aliases": [
+      "PS3"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Xbox One",
+     "p": 0.0012
+    },
+    {
+     "main": "PSP",
+     "aliases": [
+      "PlayStation Portable"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Steam Deck",
+     "p": 0.00093
+    },
+    {
+     "main": "Game Boy Advance",
+     "aliases": [
+      "GBA"
+     ],
+     "p": 0.00081
+    },
+    {
+     "main": "Sega Dreamcast",
+     "aliases": [
+      "Dreamcast"
+     ],
+     "p": 0.0007
+    },
+    {
+     "main": "Nintendo Switch 2",
+     "aliases": [
+      "Switch 2"
+     ],
+     "p": 0.00061
+    },
+    {
+     "main": "Sega Saturn",
+     "aliases": [
+      "Saturn"
+     ],
+     "p": 0.00053
+    },
+    {
+     "main": "PS Vita",
+     "aliases": [
+      "PlayStation Vita"
+     ],
+     "p": 0.00046
+    },
+    {
+     "main": "Game Boy Color",
+     "p": 0.0004
+    },
+    {
+     "main": "Virtual Boy",
+     "p": 0.00035
+    },
+    {
+     "main": "Atari Lynx",
+     "p": 0.0003
+    },
+    {
+     "main": "TurboGrafx-16",
+     "p": 0.00026
+    },
+    {
+     "main": "Neo Geo",
+     "p": 0.00023
+    }
+   ]
+  },
+  {
+   "id": "general:dinosaur",
+   "prompt": "Name a dinosaur.",
+   "topic": "Animals",
+   "answers": [
+    {
+     "main": "Tyrannosaurus rex",
+     "aliases": [
+      "T. rex",
+      "T-Rex",
+      "Tyrannosaurus"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Triceratops",
+     "p": 0.12
+    },
+    {
+     "main": "Velociraptor",
+     "aliases": [
+      "Raptor"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Stegosaurus",
+     "p": 0.087
+    },
+    {
+     "main": "Brachiosaurus",
+     "p": 0.075
+    },
+    {
+     "main": "Spinosaurus",
+     "p": 0.064
+    },
+    {
+     "main": "Ankylosaurus",
+     "p": 0.055
+    },
+    {
+     "main": "Diplodocus",
+     "p": 0.033
+    },
+    {
+     "main": "Brontosaurus",
+     "p": 0.029
+    },
+    {
+     "main": "Parasaurolophus",
+     "p": 0.026
+    },
+    {
+     "main": "Allosaurus",
+     "p": 0.023
+    },
+    {
+     "main": "Iguanodon",
+     "p": 0.021
+    },
+    {
+     "main": "Pachycephalosaurus",
+     "p": 0.018
+    },
+    {
+     "main": "Apatosaurus",
+     "p": 0.016
+    },
+    {
+     "main": "Dilophosaurus",
+     "p": 0.014
+    },
+    {
+     "main": "Carnotaurus",
+     "p": 0.013
+    },
+    {
+     "main": "Gallimimus",
+     "p": 0.011
+    },
+    {
+     "main": "Giganotosaurus",
+     "p": 0.0016
+    },
+    {
+     "main": "Archaeopteryx",
+     "p": 0.0014
+    },
+    {
+     "main": "Compsognathus",
+     "p": 0.0012
+    },
+    {
+     "main": "Deinonychus",
+     "p": 0.0011
+    },
+    {
+     "main": "Argentinosaurus",
+     "p": 0.00094
+    },
+    {
+     "main": "Therizinosaurus",
+     "p": 0.00081
+    },
+    {
+     "main": "Oviraptor",
+     "p": 0.00071
+    },
+    {
+     "main": "Baryonyx",
+     "p": 0.00062
+    },
+    {
+     "main": "Microraptor",
+     "p": 0.00054
+    },
+    {
+     "main": "Protoceratops",
+     "p": 0.00047
+    },
+    {
+     "main": "Utahraptor",
+     "p": 0.00041
+    },
+    {
+     "main": "Edmontosaurus",
+     "p": 0.00035
+    },
+    {
+     "main": "Maiasaura",
+     "p": 0.00031
+    },
+    {
+     "main": "Styracosaurus",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Pterodactyl",
+    "Mammoth",
+    "Plesiosaur",
+    "Mosasaurus"
+   ]
+  },
+  {
+   "id": "general:fast-food",
+   "prompt": "Name a fast food chain.",
+   "topic": "Food",
+   "answers": [
+    {
+     "main": "McDonald's",
+     "aliases": [
+      "McDonalds"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Burger King",
+     "p": 0.11
+    },
+    {
+     "main": "Wendy's",
+     "aliases": [
+      "Wendys"
+     ],
+     "p": 0.093
+    },
+    {
+     "main": "Taco Bell",
+     "p": 0.08
+    },
+    {
+     "main": "KFC",
+     "aliases": [
+      "Kentucky Fried Chicken"
+     ],
+     "p": 0.069
+    },
+    {
+     "main": "Chick-fil-A",
+     "p": 0.059
+    },
+    {
+     "main": "Subway",
+     "p": 0.051
+    },
+    {
+     "main": "Pizza Hut",
+     "p": 0.044
+    },
+    {
+     "main": "Domino's",
+     "aliases": [
+      "Dominos"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Chipotle",
+     "p": 0.027
+    },
+    {
+     "main": "Popeyes",
+     "p": 0.024
+    },
+    {
+     "main": "Starbucks",
+     "p": 0.021
+    },
+    {
+     "main": "Dunkin'",
+     "aliases": [
+      "Dunkin",
+      "Dunkin' Donuts"
+     ],
+     "p": 0.019
+    },
+    {
+     "main": "Five Guys",
+     "p": 0.017
+    },
+    {
+     "main": "In-N-Out",
+     "aliases": [
+      "In-N-Out Burger"
+     ],
+     "p": 0.015
+    },
+    {
+     "main": "Sonic",
+     "p": 0.013
+    },
+    {
+     "main": "Arby's",
+     "aliases": [
+      "Arbys"
+     ],
+     "p": 0.012
+    },
+    {
+     "main": "Jack in the Box",
+     "p": 0.011
+    },
+    {
+     "main": "Panda Express",
+     "p": 0.0095
+    },
+    {
+     "main": "Shake Shack",
+     "p": 0.0084
+    },
+    {
+     "main": "Whataburger",
+     "p": 0.0015
+    },
+    {
+     "main": "Raising Cane's",
+     "aliases": [
+      "Canes"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Little Caesars",
+     "p": 0.0011
+    },
+    {
+     "main": "Papa John's",
+     "aliases": [
+      "Papa Johns"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Wingstop",
+     "p": 0.00087
+    },
+    {
+     "main": "Culver's",
+     "aliases": [
+      "Culvers"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Dairy Queen",
+     "aliases": [
+      "DQ"
+     ],
+     "p": 0.00066
+    },
+    {
+     "main": "Carl's Jr.",
+     "aliases": [
+      "Carls Jr"
+     ],
+     "p": 0.00057
+    },
+    {
+     "main": "Hardee's",
+     "aliases": [
+      "Hardees"
+     ],
+     "p": 0.0005
+    },
+    {
+     "main": "Jersey Mike's",
+     "p": 0.00043
+    },
+    {
+     "main": "Panera Bread",
+     "aliases": [
+      "Panera"
+     ],
+     "p": 0.00038
+    },
+    {
+     "main": "White Castle",
+     "p": 0.00033
+    },
+    {
+     "main": "Del Taco",
+     "p": 0.00028
+    },
+    {
+     "main": "Zaxby's",
+     "p": 0.00025
+    },
+    {
+     "main": "Bojangles",
+     "p": 0.00022
+    },
+    {
+     "main": "Tim Hortons",
+     "p": 0.00019
+    }
+   ]
+  },
+  {
+   "id": "general:candy",
+   "prompt": "Name a candy or chocolate bar.",
+   "topic": "Food",
+   "answers": [
+    {
+     "main": "Snickers",
+     "p": 0.12
+    },
+    {
+     "main": "M&M's",
+     "aliases": [
+      "M&Ms",
+      "M and Ms"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Reese's",
+     "aliases": [
+      "Reese's Peanut Butter Cups",
+      "Reeses"
+     ],
+     "p": 0.089
+    },
+    {
+     "main": "Kit Kat",
+     "p": 0.077
+    },
+    {
+     "main": "Skittles",
+     "p": 0.066
+    },
+    {
+     "main": "Hershey's",
+     "aliases": [
+      "Hershey bar",
+      "Hersheys"
+     ],
+     "p": 0.057
+    },
+    {
+     "main": "Twix",
+     "p": 0.049
+    },
+    {
+     "main": "Starburst",
+     "p": 0.042
+    },
+    {
+     "main": "Sour Patch Kids",
+     "p": 0.036
+    },
+    {
+     "main": "Milky Way",
+     "p": 0.029
+    },
+    {
+     "main": "Gummy bears",
+     "aliases": [
+      "Gummies"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Jolly Rancher",
+     "p": 0.023
+    },
+    {
+     "main": "Twizzlers",
+     "p": 0.02
+    },
+    {
+     "main": "Butterfinger",
+     "p": 0.018
+    },
+    {
+     "main": "Nerds",
+     "p": 0.016
+    },
+    {
+     "main": "Tootsie Roll",
+     "p": 0.014
+    },
+    {
+     "main": "3 Musketeers",
+     "aliases": [
+      "Three Musketeers"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Swedish Fish",
+     "p": 0.011
+    },
+    {
+     "main": "Hershey's Kisses",
+     "aliases": [
+      "Kisses"
+     ],
+     "p": 0.01
+    },
+    {
+     "main": "Lollipop",
+     "aliases": [
+      "Lollipops"
+     ],
+     "p": 0.009
+    },
+    {
+     "main": "Warheads",
+     "p": 0.0081
+    },
+    {
+     "main": "Laffy Taffy",
+     "p": 0.0015
+    },
+    {
+     "main": "Airheads",
+     "p": 0.0013
+    },
+    {
+     "main": "Candy corn",
+     "p": 0.0011
+    },
+    {
+     "main": "Almond Joy",
+     "p": 0.00096
+    },
+    {
+     "main": "Mounds",
+     "p": 0.00083
+    },
+    {
+     "main": "Baby Ruth",
+     "p": 0.00072
+    },
+    {
+     "main": "PayDay",
+     "p": 0.00063
+    },
+    {
+     "main": "Whoppers",
+     "p": 0.00055
+    },
+    {
+     "main": "Junior Mints",
+     "p": 0.00048
+    },
+    {
+     "main": "Smarties",
+     "p": 0.00041
+    },
+    {
+     "main": "Hot Tamales",
+     "p": 0.00036
+    },
+    {
+     "main": "Mike and Ike",
+     "p": 0.00031
+    },
+    {
+     "main": "Toblerone",
+     "p": 0.00027
+    },
+    {
+     "main": "Cadbury",
+     "aliases": [
+      "Cadbury Dairy Milk"
+     ],
+     "p": 0.00024
+    },
+    {
+     "main": "Ferrero Rocher",
+     "p": 0.00021
+    },
+    {
+     "main": "Rolo",
+     "p": 0.00018
+    },
+    {
+     "main": "Pop Rocks",
+     "p": 0.00016
+    },
+    {
+     "main": "Jelly beans",
+     "p": 0.00014
+    }
+   ]
+  },
+  {
+   "id": "general:pasta",
+   "prompt": "Name a type of pasta.",
+   "topic": "Food",
+   "answers": [
+    {
+     "main": "Spaghetti",
+     "p": 0.13
+    },
+    {
+     "main": "Macaroni",
+     "p": 0.12
+    },
+    {
+     "main": "Penne",
+     "p": 0.1
+    },
+    {
+     "main": "Fettuccine",
+     "p": 0.086
+    },
+    {
+     "main": "Lasagna",
+     "aliases": [
+      "Lasagne"
+     ],
+     "p": 0.074
+    },
+    {
+     "main": "Ravioli",
+     "p": 0.063
+    },
+    {
+     "main": "Rigatoni",
+     "p": 0.054
+    },
+    {
+     "main": "Linguine",
+     "p": 0.032
+    },
+    {
+     "main": "Fusilli",
+     "aliases": [
+      "Rotini"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Farfalle",
+     "aliases": [
+      "Bow tie",
+      "Bowtie pasta"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Tortellini",
+     "p": 0.023
+    },
+    {
+     "main": "Angel hair",
+     "aliases": [
+      "Capellini"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Ziti",
+     "p": 0.018
+    },
+    {
+     "main": "Gnocchi",
+     "p": 0.016
+    },
+    {
+     "main": "Orzo",
+     "p": 0.014
+    },
+    {
+     "main": "Shells",
+     "aliases": [
+      "Conchiglie"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Tagliatelle",
+     "p": 0.011
+    },
+    {
+     "main": "Manicotti",
+     "p": 0.01
+    },
+    {
+     "main": "Cannelloni",
+     "p": 0.0016
+    },
+    {
+     "main": "Orecchiette",
+     "p": 0.0014
+    },
+    {
+     "main": "Pappardelle",
+     "p": 0.0012
+    },
+    {
+     "main": "Bucatini",
+     "p": 0.0011
+    },
+    {
+     "main": "Vermicelli",
+     "p": 0.00093
+    },
+    {
+     "main": "Ditalini",
+     "p": 0.00081
+    },
+    {
+     "main": "Cavatappi",
+     "p": 0.0007
+    },
+    {
+     "main": "Gemelli",
+     "p": 0.00061
+    },
+    {
+     "main": "Radiatori",
+     "p": 0.00053
+    },
+    {
+     "main": "Campanelle",
+     "p": 0.00046
+    },
+    {
+     "main": "Paccheri",
+     "p": 0.0004
+    },
+    {
+     "main": "Strozzapreti",
+     "p": 0.00035
+    },
+    {
+     "main": "Trofie",
+     "p": 0.0003
+    },
+    {
+     "main": "Cavatelli",
+     "p": 0.00026
+    }
+   ]
+  },
+  {
+   "id": "general:cheese",
+   "prompt": "Name a type of cheese.",
+   "topic": "Food",
+   "answers": [
+    {
+     "main": "Cheddar",
+     "p": 0.13
+    },
+    {
+     "main": "Mozzarella",
+     "p": 0.11
+    },
+    {
+     "main": "Swiss",
+     "p": 0.093
+    },
+    {
+     "main": "Parmesan",
+     "aliases": [
+      "Parmigiano-Reggiano",
+      "Parmigiano"
+     ],
+     "p": 0.08
+    },
+    {
+     "main": "American cheese",
+     "aliases": [
+      "American"
+     ],
+     "p": 0.069
+    },
+    {
+     "main": "Pepper Jack",
+     "aliases": [
+      "Pepperjack"
+     ],
+     "p": 0.059
+    },
+    {
+     "main": "Brie",
+     "p": 0.051
+    },
+    {
+     "main": "Provolone",
+     "p": 0.044
+    },
+    {
+     "main": "Feta",
+     "p": 0.03
+    },
+    {
+     "main": "Gouda",
+     "p": 0.027
+    },
+    {
+     "main": "Monterey Jack",
+     "p": 0.024
+    },
+    {
+     "main": "Blue cheese",
+     "aliases": [
+      "Bleu cheese"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Ricotta",
+     "p": 0.019
+    },
+    {
+     "main": "Cream cheese",
+     "p": 0.017
+    },
+    {
+     "main": "Colby",
+     "p": 0.015
+    },
+    {
+     "main": "Muenster",
+     "p": 0.013
+    },
+    {
+     "main": "Goat cheese",
+     "aliases": [
+      "Chevre"
+     ],
+     "p": 0.012
+    },
+    {
+     "main": "Camembert",
+     "p": 0.011
+    },
+    {
+     "main": "Cottage cheese",
+     "p": 0.0094
+    },
+    {
+     "main": "Gruyère",
+     "aliases": [
+      "Gruyere"
+     ],
+     "p": 0.0084
+    },
+    {
+     "main": "Gorgonzola",
+     "p": 0.0015
+    },
+    {
+     "main": "Havarti",
+     "p": 0.0013
+    },
+    {
+     "main": "Manchego",
+     "p": 0.0011
+    },
+    {
+     "main": "Halloumi",
+     "p": 0.001
+    },
+    {
+     "main": "Roquefort",
+     "p": 0.00087
+    },
+    {
+     "main": "Stilton",
+     "p": 0.00076
+    },
+    {
+     "main": "Asiago",
+     "p": 0.00066
+    },
+    {
+     "main": "Mascarpone",
+     "p": 0.00057
+    },
+    {
+     "main": "Burrata",
+     "p": 0.0005
+    },
+    {
+     "main": "Pecorino",
+     "aliases": [
+      "Pecorino Romano"
+     ],
+     "p": 0.00043
+    },
+    {
+     "main": "Emmental",
+     "aliases": [
+      "Emmentaler"
+     ],
+     "p": 0.00038
+    },
+    {
+     "main": "Edam",
+     "p": 0.00033
+    },
+    {
+     "main": "Limburger",
+     "p": 0.00028
+    },
+    {
+     "main": "Paneer",
+     "p": 0.00025
+    },
+    {
+     "main": "Queso fresco",
+     "p": 0.00022
+    },
+    {
+     "main": "Oaxaca cheese",
+     "p": 0.00019
+    },
+    {
+     "main": "Raclette",
+     "p": 0.00016
+    }
+   ]
+  },
+  {
+   "id": "general:spice-herb",
+   "prompt": "Name a spice or herb.",
+   "topic": "Food",
+   "answers": [
+    {
+     "main": "Salt",
+     "p": 0.12
+    },
+    {
+     "main": "Pepper",
+     "aliases": [
+      "Black pepper"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Cinnamon",
+     "p": 0.089
+    },
+    {
+     "main": "Garlic",
+     "p": 0.077
+    },
+    {
+     "main": "Basil",
+     "p": 0.066
+    },
+    {
+     "main": "Oregano",
+     "p": 0.057
+    },
+    {
+     "main": "Paprika",
+     "p": 0.049
+    },
+    {
+     "main": "Cumin",
+     "p": 0.042
+    },
+    {
+     "main": "Ginger",
+     "p": 0.036
+    },
+    {
+     "main": "Rosemary",
+     "p": 0.029
+    },
+    {
+     "main": "Thyme",
+     "p": 0.026
+    },
+    {
+     "main": "Parsley",
+     "p": 0.023
+    },
+    {
+     "main": "Nutmeg",
+     "p": 0.02
+    },
+    {
+     "main": "Chili powder",
+     "p": 0.018
+    },
+    {
+     "main": "Mint",
+     "p": 0.016
+    },
+    {
+     "main": "Cilantro",
+     "aliases": [
+      "Coriander"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Turmeric",
+     "p": 0.013
+    },
+    {
+     "main": "Dill",
+     "p": 0.011
+    },
+    {
+     "main": "Cayenne",
+     "aliases": [
+      "Cayenne pepper"
+     ],
+     "p": 0.01
+    },
+    {
+     "main": "Sage",
+     "p": 0.009
+    },
+    {
+     "main": "Vanilla",
+     "p": 0.0081
+    },
+    {
+     "main": "Bay leaf",
+     "aliases": [
+      "Bay leaves"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Cloves",
+     "aliases": [
+      "Clove"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Curry powder",
+     "p": 0.0011
+    },
+    {
+     "main": "Saffron",
+     "p": 0.00096
+    },
+    {
+     "main": "Allspice",
+     "p": 0.00083
+    },
+    {
+     "main": "Cardamom",
+     "p": 0.00072
+    },
+    {
+     "main": "Chives",
+     "p": 0.00063
+    },
+    {
+     "main": "Tarragon",
+     "p": 0.00055
+    },
+    {
+     "main": "Fennel",
+     "p": 0.00048
+    },
+    {
+     "main": "Marjoram",
+     "p": 0.00041
+    },
+    {
+     "main": "Star anise",
+     "aliases": [
+      "Anise"
+     ],
+     "p": 0.00036
+    },
+    {
+     "main": "Mustard seed",
+     "aliases": [
+      "Mustard"
+     ],
+     "p": 0.00031
+    },
+    {
+     "main": "Sumac",
+     "p": 0.00027
+    },
+    {
+     "main": "Fenugreek",
+     "p": 0.00024
+    },
+    {
+     "main": "Lemongrass",
+     "p": 0.00021
+    },
+    {
+     "main": "Za'atar",
+     "aliases": [
+      "Zaatar"
+     ],
+     "p": 0.00018
+    },
+    {
+     "main": "Garam masala",
+     "p": 0.00016
+    },
+    {
+     "main": "Juniper",
+     "p": 0.00014
+    }
+   ]
+  },
+  {
+   "id": "general:sandwich",
+   "prompt": "Name a type of sandwich.",
+   "topic": "Food",
+   "answers": [
+    {
+     "main": "Peanut butter and jelly",
+     "aliases": [
+      "PB&J",
+      "PBJ"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Grilled cheese",
+     "p": 0.12
+    },
+    {
+     "main": "BLT",
+     "p": 0.1
+    },
+    {
+     "main": "Ham and cheese",
+     "p": 0.087
+    },
+    {
+     "main": "Club sandwich",
+     "aliases": [
+      "Club"
+     ],
+     "p": 0.075
+    },
+    {
+     "main": "Turkey sandwich",
+     "aliases": [
+      "Turkey"
+     ],
+     "p": 0.064
+    },
+    {
+     "main": "Cheeseburger",
+     "aliases": [
+      "Hamburger",
+      "Burger"
+     ],
+     "p": 0.055
+    },
+    {
+     "main": "Sub",
+     "aliases": [
+      "Submarine sandwich",
+      "Hoagie",
+      "Hero"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Reuben",
+     "p": 0.029
+    },
+    {
+     "main": "Philly cheesesteak",
+     "aliases": [
+      "Cheesesteak"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Tuna melt",
+     "aliases": [
+      "Tuna sandwich"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Hot dog",
+     "p": 0.021
+    },
+    {
+     "main": "Meatball sub",
+     "p": 0.018
+    },
+    {
+     "main": "Chicken sandwich",
+     "p": 0.016
+    },
+    {
+     "main": "Egg salad sandwich",
+     "aliases": [
+      "Egg salad"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Panini",
+     "p": 0.013
+    },
+    {
+     "main": "Sloppy Joe",
+     "p": 0.011
+    },
+    {
+     "main": "French dip",
+     "p": 0.0016
+    },
+    {
+     "main": "Cuban sandwich",
+     "aliases": [
+      "Cubano"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Monte Cristo",
+     "p": 0.0012
+    },
+    {
+     "main": "Po' boy",
+     "aliases": [
+      "Po boy"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Gyro",
+     "p": 0.00094
+    },
+    {
+     "main": "Croque monsieur",
+     "p": 0.00081
+    },
+    {
+     "main": "Bánh mì",
+     "aliases": [
+      "Banh mi"
+     ],
+     "p": 0.00071
+    },
+    {
+     "main": "Muffuletta",
+     "p": 0.00062
+    },
+    {
+     "main": "Patty melt",
+     "p": 0.00054
+    },
+    {
+     "main": "Pulled pork sandwich",
+     "p": 0.00047
+    },
+    {
+     "main": "Lobster roll",
+     "p": 0.00041
+    },
+    {
+     "main": "Torta",
+     "p": 0.00035
+    },
+    {
+     "main": "Katsu sando",
+     "p": 0.00031
+    },
+    {
+     "main": "Falafel wrap",
+     "aliases": [
+      "Falafel"
+     ],
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "general:drink",
+   "prompt": "Name a drink that isn't alcoholic.",
+   "topic": "Food",
+   "answers": [
+    {
+     "main": "Water",
+     "p": 0.13
+    },
+    {
+     "main": "Milk",
+     "p": 0.11
+    },
+    {
+     "main": "Orange juice",
+     "p": 0.093
+    },
+    {
+     "main": "Coffee",
+     "p": 0.08
+    },
+    {
+     "main": "Tea",
+     "p": 0.069
+    },
+    {
+     "main": "Soda",
+     "aliases": [
+      "Pop",
+      "Soft drink"
+     ],
+     "p": 0.059
+    },
+    {
+     "main": "Lemonade",
+     "p": 0.051
+    },
+    {
+     "main": "Apple juice",
+     "p": 0.044
+    },
+    {
+     "main": "Hot chocolate",
+     "aliases": [
+      "Hot cocoa"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Coca-Cola",
+     "aliases": [
+      "Coke"
+     ],
+     "p": 0.027
+    },
+    {
+     "main": "Sprite",
+     "p": 0.024
+    },
+    {
+     "main": "Pepsi",
+     "p": 0.021
+    },
+    {
+     "main": "Iced tea",
+     "p": 0.019
+    },
+    {
+     "main": "Chocolate milk",
+     "p": 0.017
+    },
+    {
+     "main": "Smoothie",
+     "p": 0.015
+    },
+    {
+     "main": "Milkshake",
+     "p": 0.013
+    },
+    {
+     "main": "Root beer",
+     "p": 0.012
+    },
+    {
+     "main": "Dr Pepper",
+     "p": 0.011
+    },
+    {
+     "main": "Sports drink",
+     "aliases": [
+      "Gatorade"
+     ],
+     "p": 0.0095
+    },
+    {
+     "main": "Energy drink",
+     "p": 0.0084
+    },
+    {
+     "main": "Ginger ale",
+     "p": 0.0015
+    },
+    {
+     "main": "Sparkling water",
+     "aliases": [
+      "Seltzer",
+      "Club soda"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Fruit punch",
+     "aliases": [
+      "Punch"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Grape juice",
+     "p": 0.001
+    },
+    {
+     "main": "Cranberry juice",
+     "p": 0.00087
+    },
+    {
+     "main": "Kombucha",
+     "p": 0.00076
+    },
+    {
+     "main": "Boba",
+     "aliases": [
+      "Bubble tea"
+     ],
+     "p": 0.00066
+    },
+    {
+     "main": "Horchata",
+     "p": 0.00057
+    },
+    {
+     "main": "Coconut water",
+     "p": 0.0005
+    },
+    {
+     "main": "Eggnog",
+     "p": 0.00043
+    },
+    {
+     "main": "Lassi",
+     "p": 0.00038
+    },
+    {
+     "main": "Agua fresca",
+     "p": 0.00033
+    },
+    {
+     "main": "Apple cider",
+     "aliases": [
+      "Cider"
+     ],
+     "p": 0.00028
+    },
+    {
+     "main": "Matcha",
+     "p": 0.00025
+    },
+    {
+     "main": "Chai",
+     "p": 0.00022
+    },
+    {
+     "main": "Tomato juice",
+     "p": 0.00019
+    }
+   ]
+  },
+  {
+   "id": "general:animated-movie",
+   "prompt": "Name an animated movie.",
+   "topic": "Movies",
+   "answers": [
+    {
+     "main": "Toy Story",
+     "p": 0.11
+    },
+    {
+     "main": "The Lion King",
+     "aliases": [
+      "Lion King"
+     ],
+     "p": 0.098
+    },
+    {
+     "main": "Frozen",
+     "p": 0.084
+    },
+    {
+     "main": "Finding Nemo",
+     "p": 0.073
+    },
+    {
+     "main": "Shrek",
+     "p": 0.062
+    },
+    {
+     "main": "Moana",
+     "p": 0.054
+    },
+    {
+     "main": "Coco",
+     "p": 0.046
+    },
+    {
+     "main": "Up",
+     "p": 0.04
+    },
+    {
+     "main": "Cars",
+     "p": 0.034
+    },
+    {
+     "main": "Inside Out",
+     "p": 0.029
+    },
+    {
+     "main": "The Incredibles",
+     "aliases": [
+      "Incredibles"
+     ],
+     "p": 0.027
+    },
+    {
+     "main": "Monsters, Inc.",
+     "aliases": [
+      "Monsters Inc"
+     ],
+     "p": 0.024
+    },
+    {
+     "main": "Aladdin",
+     "p": 0.022
+    },
+    {
+     "main": "Beauty and the Beast",
+     "p": 0.019
+    },
+    {
+     "main": "The Little Mermaid",
+     "aliases": [
+      "Little Mermaid"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Encanto",
+     "p": 0.015
+    },
+    {
+     "main": "Zootopia",
+     "p": 0.014
+    },
+    {
+     "main": "Despicable Me",
+     "p": 0.012
+    },
+    {
+     "main": "Kung Fu Panda",
+     "p": 0.011
+    },
+    {
+     "main": "Ratatouille",
+     "p": 0.0096
+    },
+    {
+     "main": "WALL-E",
+     "aliases": [
+      "Wall-E"
+     ],
+     "p": 0.0085
+    },
+    {
+     "main": "Tangled",
+     "p": 0.0076
+    },
+    {
+     "main": "Snow White and the Seven Dwarfs",
+     "aliases": [
+      "Snow White"
+     ],
+     "p": 0.0068
+    },
+    {
+     "main": "Cinderella",
+     "p": 0.006
+    },
+    {
+     "main": "Spider-Man: Into the Spider-Verse",
+     "aliases": [
+      "Into the Spider-Verse",
+      "Spider-Verse"
+     ],
+     "p": 0.0054
+    },
+    {
+     "main": "How to Train Your Dragon",
+     "p": 0.0014
+    },
+    {
+     "main": "Spirited Away",
+     "p": 0.0012
+    },
+    {
+     "main": "Minions",
+     "p": 0.001
+    },
+    {
+     "main": "Ice Age",
+     "p": 0.0009
+    },
+    {
+     "main": "Madagascar",
+     "p": 0.00078
+    },
+    {
+     "main": "The Super Mario Bros. Movie",
+     "aliases": [
+      "Super Mario Bros Movie"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Mulan",
+     "p": 0.00059
+    },
+    {
+     "main": "Bambi",
+     "p": 0.00052
+    },
+    {
+     "main": "Pinocchio",
+     "p": 0.00045
+    },
+    {
+     "main": "My Neighbor Totoro",
+     "aliases": [
+      "Totoro"
+     ],
+     "p": 0.00039
+    },
+    {
+     "main": "The Iron Giant",
+     "aliases": [
+      "Iron Giant"
+     ],
+     "p": 0.00034
+    },
+    {
+     "main": "Coraline",
+     "p": 0.0003
+    },
+    {
+     "main": "Wreck-It Ralph",
+     "p": 0.00026
+    },
+    {
+     "main": "Big Hero 6",
+     "p": 0.00022
+    },
+    {
+     "main": "Luca",
+     "p": 0.00019
+    },
+    {
+     "main": "Soul",
+     "p": 0.00017
+    },
+    {
+     "main": "Elemental",
+     "p": 0.00015
+    },
+    {
+     "main": "Turning Red",
+     "p": 0.00013
+    },
+    {
+     "main": "The Lego Movie",
+     "aliases": [
+      "Lego Movie"
+     ],
+     "p": 0.00011
+    },
+    {
+     "main": "KPop Demon Hunters",
+     "p": 0.000097
+    }
+   ]
+  },
+  {
+   "id": "general:world-capital",
+   "prompt": "Name a capital city of a country outside the U.S.",
+   "topic": "Places",
+   "answers": [
+    {
+     "main": "London",
+     "p": 0.11
+    },
+    {
+     "main": "Paris",
+     "p": 0.094
+    },
+    {
+     "main": "Tokyo",
+     "p": 0.081
+    },
+    {
+     "main": "Rome",
+     "p": 0.069
+    },
+    {
+     "main": "Beijing",
+     "p": 0.06
+    },
+    {
+     "main": "Ottawa",
+     "p": 0.051
+    },
+    {
+     "main": "Mexico City",
+     "p": 0.044
+    },
+    {
+     "main": "Madrid",
+     "p": 0.038
+    },
+    {
+     "main": "Berlin",
+     "p": 0.033
+    },
+    {
+     "main": "Moscow",
+     "p": 0.028
+    },
+    {
+     "main": "Cairo",
+     "p": 0.024
+    },
+    {
+     "main": "Canberra",
+     "p": 0.026
+    },
+    {
+     "main": "Athens",
+     "p": 0.023
+    },
+    {
+     "main": "Seoul",
+     "p": 0.021
+    },
+    {
+     "main": "New Delhi",
+     "aliases": [
+      "Delhi"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Dublin",
+     "p": 0.016
+    },
+    {
+     "main": "Lisbon",
+     "p": 0.015
+    },
+    {
+     "main": "Buenos Aires",
+     "p": 0.013
+    },
+    {
+     "main": "Brasília",
+     "aliases": [
+      "Brasilia"
+     ],
+     "p": 0.012
+    },
+    {
+     "main": "Bangkok",
+     "p": 0.01
+    },
+    {
+     "main": "Amsterdam",
+     "p": 0.0092
+    },
+    {
+     "main": "Vienna",
+     "p": 0.0082
+    },
+    {
+     "main": "Stockholm",
+     "p": 0.0073
+    },
+    {
+     "main": "Oslo",
+     "p": 0.0065
+    },
+    {
+     "main": "Copenhagen",
+     "p": 0.0058
+    },
+    {
+     "main": "Nairobi",
+     "p": 0.0051
+    },
+    {
+     "main": "Lima",
+     "p": 0.0046
+    },
+    {
+     "main": "Bogotá",
+     "aliases": [
+      "Bogota"
+     ],
+     "p": 0.0041
+    },
+    {
+     "main": "Havana",
+     "p": 0.0036
+    },
+    {
+     "main": "Jakarta",
+     "p": 0.0013
+    },
+    {
+     "main": "Manila",
+     "p": 0.0011
+    },
+    {
+     "main": "Hanoi",
+     "p": 0.00099
+    },
+    {
+     "main": "Ankara",
+     "p": 0.00086
+    },
+    {
+     "main": "Tehran",
+     "p": 0.00075
+    },
+    {
+     "main": "Baghdad",
+     "p": 0.00065
+    },
+    {
+     "main": "Riyadh",
+     "p": 0.00057
+    },
+    {
+     "main": "Islamabad",
+     "p": 0.00049
+    },
+    {
+     "main": "Kyiv",
+     "aliases": [
+      "Kiev"
+     ],
+     "p": 0.00043
+    },
+    {
+     "main": "Warsaw",
+     "p": 0.00037
+    },
+    {
+     "main": "Prague",
+     "p": 0.00033
+    },
+    {
+     "main": "Budapest",
+     "p": 0.00028
+    },
+    {
+     "main": "Helsinki",
+     "p": 0.00025
+    },
+    {
+     "main": "Wellington",
+     "p": 0.00021
+    },
+    {
+     "main": "Santiago",
+     "p": 0.00019
+    },
+    {
+     "main": "Caracas",
+     "p": 0.00016
+    },
+    {
+     "main": "Pretoria",
+     "p": 0.00014
+    },
+    {
+     "main": "Abuja",
+     "p": 0.00012
+    },
+    {
+     "main": "Addis Ababa",
+     "p": 0.00011
+    },
+    {
+     "main": "Kathmandu",
+     "p": 0.000093
+    },
+    {
+     "main": "Reykjavik",
+     "p": 0.000081
+    },
+    {
+     "main": "Ulaanbaatar",
+     "p": 0.00007
+    }
+   ],
+   "decoys": [
+    "Sydney",
+    "Toronto",
+    "Istanbul",
+    "Rio de Janeiro"
+   ]
+  },
+  {
+   "id": "general:car-brand",
+   "prompt": "Name a car brand.",
+   "topic": "Vehicles",
+   "answers": [
+    {
+     "main": "Toyota",
+     "p": 0.11
+    },
+    {
+     "main": "Ford",
+     "p": 0.094
+    },
+    {
+     "main": "Honda",
+     "p": 0.081
+    },
+    {
+     "main": "Chevrolet",
+     "aliases": [
+      "Chevy"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Tesla",
+     "p": 0.06
+    },
+    {
+     "main": "BMW",
+     "p": 0.052
+    },
+    {
+     "main": "Mercedes-Benz",
+     "aliases": [
+      "Mercedes"
+     ],
+     "p": 0.044
+    },
+    {
+     "main": "Nissan",
+     "p": 0.038
+    },
+    {
+     "main": "Jeep",
+     "p": 0.033
+    },
+    {
+     "main": "Hyundai",
+     "p": 0.028
+    },
+    {
+     "main": "Volkswagen",
+     "aliases": [
+      "VW"
+     ],
+     "p": 0.024
+    },
+    {
+     "main": "Audi",
+     "p": 0.026
+    },
+    {
+     "main": "Kia",
+     "p": 0.023
+    },
+    {
+     "main": "Subaru",
+     "p": 0.021
+    },
+    {
+     "main": "Lamborghini",
+     "p": 0.019
+    },
+    {
+     "main": "Ferrari",
+     "p": 0.017
+    },
+    {
+     "main": "Dodge",
+     "p": 0.015
+    },
+    {
+     "main": "Porsche",
+     "p": 0.013
+    },
+    {
+     "main": "Lexus",
+     "p": 0.012
+    },
+    {
+     "main": "Mazda",
+     "p": 0.01
+    },
+    {
+     "main": "GMC",
+     "p": 0.0092
+    },
+    {
+     "main": "Cadillac",
+     "p": 0.0082
+    },
+    {
+     "main": "Ram",
+     "p": 0.0073
+    },
+    {
+     "main": "Buick",
+     "p": 0.0065
+    },
+    {
+     "main": "Volvo",
+     "p": 0.0058
+    },
+    {
+     "main": "Jaguar",
+     "p": 0.0051
+    },
+    {
+     "main": "Land Rover",
+     "p": 0.0046
+    },
+    {
+     "main": "Mitsubishi",
+     "p": 0.0041
+    },
+    {
+     "main": "Chrysler",
+     "p": 0.0013
+    },
+    {
+     "main": "Lincoln",
+     "p": 0.0011
+    },
+    {
+     "main": "Acura",
+     "p": 0.001
+    },
+    {
+     "main": "Infiniti",
+     "p": 0.00087
+    },
+    {
+     "main": "Bugatti",
+     "p": 0.00075
+    },
+    {
+     "main": "Rolls-Royce",
+     "p": 0.00066
+    },
+    {
+     "main": "Bentley",
+     "p": 0.00057
+    },
+    {
+     "main": "Maserati",
+     "p": 0.0005
+    },
+    {
+     "main": "Aston Martin",
+     "p": 0.00043
+    },
+    {
+     "main": "McLaren",
+     "p": 0.00038
+    },
+    {
+     "main": "Alfa Romeo",
+     "p": 0.00033
+    },
+    {
+     "main": "Fiat",
+     "p": 0.00028
+    },
+    {
+     "main": "Mini",
+     "p": 0.00025
+    },
+    {
+     "main": "Rivian",
+     "p": 0.00022
+    },
+    {
+     "main": "Genesis",
+     "p": 0.00019
+    },
+    {
+     "main": "Lucid",
+     "p": 0.00016
+    },
+    {
+     "main": "Peugeot",
+     "p": 0.00014
+    },
+    {
+     "main": "Renault",
+     "p": 0.00012
+    },
+    {
+     "main": "Koenigsegg",
+     "p": 0.00011
+    },
+    {
+     "main": "Pagani",
+     "p": 0.000093
+    },
+    {
+     "main": "Lotus",
+     "p": 0.000081
+    },
+    {
+     "main": "Polestar",
+     "p": 0.000071
+    }
+   ]
+  },
+  {
+   "id": "general:music-genre",
+   "prompt": "Name a genre of music.",
+   "topic": "Music",
+   "answers": [
+    {
+     "main": "Pop",
+     "p": 0.11
+    },
+    {
+     "main": "Rock",
+     "aliases": [
+      "Rock and roll"
+     ],
+     "p": 0.099
+    },
+    {
+     "main": "Hip hop",
+     "aliases": [
+      "Hip-hop",
+      "Rap"
+     ],
+     "p": 0.085
+    },
+    {
+     "main": "Country",
+     "p": 0.073
+    },
+    {
+     "main": "Jazz",
+     "p": 0.063
+    },
+    {
+     "main": "Classical",
+     "p": 0.054
+    },
+    {
+     "main": "R&B",
+     "aliases": [
+      "Rhythm and blues"
+     ],
+     "p": 0.046
+    },
+    {
+     "main": "Electronic",
+     "aliases": [
+      "EDM",
+      "Electronic dance music"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Blues",
+     "p": 0.034
+    },
+    {
+     "main": "Metal",
+     "aliases": [
+      "Heavy metal"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Reggae",
+     "p": 0.028
+    },
+    {
+     "main": "Punk",
+     "aliases": [
+      "Punk rock"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Folk",
+     "p": 0.022
+    },
+    {
+     "main": "Gospel",
+     "p": 0.019
+    },
+    {
+     "main": "Latin",
+     "p": 0.017
+    },
+    {
+     "main": "K-pop",
+     "p": 0.015
+    },
+    {
+     "main": "Soul",
+     "p": 0.014
+    },
+    {
+     "main": "Funk",
+     "p": 0.012
+    },
+    {
+     "main": "Disco",
+     "p": 0.011
+    },
+    {
+     "main": "Reggaeton",
+     "p": 0.0097
+    },
+    {
+     "main": "Alternative",
+     "aliases": [
+      "Alternative rock"
+     ],
+     "p": 0.0086
+    },
+    {
+     "main": "Indie",
+     "p": 0.0076
+    },
+    {
+     "main": "Opera",
+     "p": 0.0068
+    },
+    {
+     "main": "Grunge",
+     "p": 0.0061
+    },
+    {
+     "main": "Techno",
+     "p": 0.0014
+    },
+    {
+     "main": "House",
+     "p": 0.0012
+    },
+    {
+     "main": "Bluegrass",
+     "p": 0.001
+    },
+    {
+     "main": "Salsa",
+     "p": 0.00091
+    },
+    {
+     "main": "Ska",
+     "p": 0.00079
+    },
+    {
+     "main": "Dubstep",
+     "p": 0.00069
+    },
+    {
+     "main": "Afrobeats",
+     "p": 0.0006
+    },
+    {
+     "main": "Trap",
+     "p": 0.00052
+    },
+    {
+     "main": "Lo-fi",
+     "p": 0.00045
+    },
+    {
+     "main": "Emo",
+     "p": 0.00039
+    },
+    {
+     "main": "Motown",
+     "p": 0.00034
+    },
+    {
+     "main": "Swing",
+     "p": 0.0003
+    },
+    {
+     "main": "Mariachi",
+     "p": 0.00026
+    },
+    {
+     "main": "Bossa nova",
+     "p": 0.00023
+    },
+    {
+     "main": "Flamenco",
+     "p": 0.0002
+    },
+    {
+     "main": "Polka",
+     "p": 0.00017
+    },
+    {
+     "main": "Zydeco",
+     "p": 0.00015
+    },
+    {
+     "main": "Drill",
+     "p": 0.00013
+    },
+    {
+     "main": "Grime",
+     "p": 0.00011
+    },
+    {
+     "main": "Synthwave",
+     "p": 0.000098
+    }
+   ]
+  },
+  {
+   "id": "general:dance-style",
+   "prompt": "Name a style of dance.",
+   "topic": "Music",
+   "answers": [
+    {
+     "main": "Ballet",
+     "p": 0.12
+    },
+    {
+     "main": "Hip hop",
+     "aliases": [
+      "Hip-hop dance"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Tap",
+     "aliases": [
+      "Tap dance"
+     ],
+     "p": 0.089
+    },
+    {
+     "main": "Salsa",
+     "p": 0.077
+    },
+    {
+     "main": "Jazz",
+     "aliases": [
+      "Jazz dance"
+     ],
+     "p": 0.066
+    },
+    {
+     "main": "Breakdancing",
+     "aliases": [
+      "Breaking",
+      "Breakdance"
+     ],
+     "p": 0.057
+    },
+    {
+     "main": "Tango",
+     "p": 0.049
+    },
+    {
+     "main": "Waltz",
+     "p": 0.042
+    },
+    {
+     "main": "Ballroom",
+     "p": 0.036
+    },
+    {
+     "main": "Swing",
+     "p": 0.029
+    },
+    {
+     "main": "Line dancing",
+     "p": 0.026
+    },
+    {
+     "main": "Contemporary",
+     "p": 0.023
+    },
+    {
+     "main": "Square dancing",
+     "p": 0.02
+    },
+    {
+     "main": "Cha-cha",
+     "aliases": [
+      "Cha-cha-cha"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Irish dance",
+     "aliases": [
+      "Irish step dancing"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Belly dance",
+     "aliases": [
+      "Belly dancing"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Foxtrot",
+     "p": 0.013
+    },
+    {
+     "main": "Flamenco",
+     "p": 0.011
+    },
+    {
+     "main": "Samba",
+     "p": 0.01
+    },
+    {
+     "main": "Disco",
+     "p": 0.009
+    },
+    {
+     "main": "Polka",
+     "p": 0.0081
+    },
+    {
+     "main": "Bachata",
+     "p": 0.0015
+    },
+    {
+     "main": "Hula",
+     "p": 0.0013
+    },
+    {
+     "main": "Rumba",
+     "p": 0.0011
+    },
+    {
+     "main": "Krumping",
+     "p": 0.00096
+    },
+    {
+     "main": "Moonwalk",
+     "p": 0.00083
+    },
+    {
+     "main": "Jive",
+     "p": 0.00072
+    },
+    {
+     "main": "Lindy Hop",
+     "p": 0.00063
+    },
+    {
+     "main": "Merengue",
+     "p": 0.00055
+    },
+    {
+     "main": "Quickstep",
+     "p": 0.00048
+    },
+    {
+     "main": "Paso doble",
+     "p": 0.00041
+    },
+    {
+     "main": "Bollywood",
+     "p": 0.00036
+    },
+    {
+     "main": "Charleston",
+     "p": 0.00031
+    },
+    {
+     "main": "Clogging",
+     "p": 0.00027
+    },
+    {
+     "main": "Cumbia",
+     "p": 0.00024
+    },
+    {
+     "main": "K-pop dance",
+     "p": 0.00021
+    },
+    {
+     "main": "Vogue",
+     "aliases": [
+      "Voguing"
+     ],
+     "p": 0.00018
+    },
+    {
+     "main": "Capoeira",
+     "p": 0.00016
+    },
+    {
+     "main": "Kathak",
+     "p": 0.00014
+    }
+   ]
+  },
+  {
+   "id": "general:cat-breed",
+   "prompt": "Name a breed of cat.",
+   "topic": "Animals",
+   "answers": [
+    {
+     "main": "Siamese",
+     "p": 0.13
+    },
+    {
+     "main": "Persian",
+     "p": 0.11
+    },
+    {
+     "main": "Maine Coon",
+     "p": 0.093
+    },
+    {
+     "main": "Bengal",
+     "p": 0.08
+    },
+    {
+     "main": "Ragdoll",
+     "p": 0.069
+    },
+    {
+     "main": "Sphynx",
+     "p": 0.059
+    },
+    {
+     "main": "British Shorthair",
+     "p": 0.051
+    },
+    {
+     "main": "Scottish Fold",
+     "p": 0.044
+    },
+    {
+     "main": "Russian Blue",
+     "p": 0.03
+    },
+    {
+     "main": "American Shorthair",
+     "p": 0.027
+    },
+    {
+     "main": "Abyssinian",
+     "p": 0.024
+    },
+    {
+     "main": "Himalayan",
+     "p": 0.021
+    },
+    {
+     "main": "Birman",
+     "p": 0.019
+    },
+    {
+     "main": "Burmese",
+     "p": 0.017
+    },
+    {
+     "main": "Exotic Shorthair",
+     "p": 0.015
+    },
+    {
+     "main": "Devon Rex",
+     "p": 0.013
+    },
+    {
+     "main": "Cornish Rex",
+     "p": 0.012
+    },
+    {
+     "main": "Norwegian Forest Cat",
+     "p": 0.011
+    },
+    {
+     "main": "Siberian",
+     "p": 0.0095
+    },
+    {
+     "main": "Savannah",
+     "p": 0.0084
+    },
+    {
+     "main": "Oriental Shorthair",
+     "p": 0.0015
+    },
+    {
+     "main": "Manx",
+     "p": 0.0013
+    },
+    {
+     "main": "Tonkinese",
+     "p": 0.0011
+    },
+    {
+     "main": "Turkish Angora",
+     "p": 0.001
+    },
+    {
+     "main": "Egyptian Mau",
+     "p": 0.00087
+    },
+    {
+     "main": "Ocicat",
+     "p": 0.00076
+    },
+    {
+     "main": "Bombay",
+     "p": 0.00066
+    },
+    {
+     "main": "Chartreux",
+     "p": 0.00057
+    },
+    {
+     "main": "Somali",
+     "p": 0.0005
+    },
+    {
+     "main": "Balinese",
+     "p": 0.00043
+    },
+    {
+     "main": "Japanese Bobtail",
+     "p": 0.00038
+    },
+    {
+     "main": "Turkish Van",
+     "p": 0.00033
+    },
+    {
+     "main": "Munchkin",
+     "p": 0.00028
+    },
+    {
+     "main": "LaPerm",
+     "p": 0.00025
+    },
+    {
+     "main": "Korat",
+     "p": 0.00022
+    },
+    {
+     "main": "Singapura",
+     "p": 0.00019
+    }
+   ],
+   "decoys": [
+    "Tabby",
+    "Calico",
+    "Tuxedo"
+   ]
+  },
+  {
+   "id": "general:reptile-amphibian",
+   "prompt": "Name a reptile or amphibian.",
+   "topic": "Animals",
+   "answers": [
+    {
+     "main": "Snake",
+     "p": 0.12
+    },
+    {
+     "main": "Frog",
+     "p": 0.1
+    },
+    {
+     "main": "Turtle",
+     "p": 0.088
+    },
+    {
+     "main": "Lizard",
+     "p": 0.076
+    },
+    {
+     "main": "Alligator",
+     "p": 0.065
+    },
+    {
+     "main": "Crocodile",
+     "p": 0.056
+    },
+    {
+     "main": "Toad",
+     "p": 0.048
+    },
+    {
+     "main": "Salamander",
+     "p": 0.041
+    },
+    {
+     "main": "Tortoise",
+     "p": 0.036
+    },
+    {
+     "main": "Iguana",
+     "p": 0.029
+    },
+    {
+     "main": "Gecko",
+     "p": 0.025
+    },
+    {
+     "main": "Chameleon",
+     "p": 0.023
+    },
+    {
+     "main": "Komodo dragon",
+     "p": 0.02
+    },
+    {
+     "main": "Rattlesnake",
+     "p": 0.018
+    },
+    {
+     "main": "Python",
+     "p": 0.016
+    },
+    {
+     "main": "Cobra",
+     "p": 0.014
+    },
+    {
+     "main": "Newt",
+     "p": 0.013
+    },
+    {
+     "main": "Axolotl",
+     "p": 0.011
+    },
+    {
+     "main": "Bearded dragon",
+     "p": 0.01
+    },
+    {
+     "main": "Boa constrictor",
+     "aliases": [
+      "Boa"
+     ],
+     "p": 0.0089
+    },
+    {
+     "main": "Anaconda",
+     "p": 0.0079
+    },
+    {
+     "main": "Sea turtle",
+     "p": 0.0071
+    },
+    {
+     "main": "Gila monster",
+     "p": 0.0063
+    },
+    {
+     "main": "King cobra",
+     "p": 0.0014
+    },
+    {
+     "main": "Monitor lizard",
+     "p": 0.0012
+    },
+    {
+     "main": "Caiman",
+     "p": 0.0011
+    },
+    {
+     "main": "Skink",
+     "p": 0.00094
+    },
+    {
+     "main": "Tree frog",
+     "p": 0.00082
+    },
+    {
+     "main": "Poison dart frog",
+     "p": 0.00071
+    },
+    {
+     "main": "Bullfrog",
+     "p": 0.00062
+    },
+    {
+     "main": "Garter snake",
+     "p": 0.00054
+    },
+    {
+     "main": "Black mamba",
+     "p": 0.00047
+    },
+    {
+     "main": "Tuatara",
+     "p": 0.00041
+    },
+    {
+     "main": "Gharial",
+     "p": 0.00035
+    },
+    {
+     "main": "Horned lizard",
+     "aliases": [
+      "Horned toad"
+     ],
+     "p": 0.00031
+    },
+    {
+     "main": "Caecilian",
+     "p": 0.00027
+    },
+    {
+     "main": "Mudpuppy",
+     "p": 0.00023
+    },
+    {
+     "main": "Hellbender",
+     "p": 0.0002
+    },
+    {
+     "main": "Basilisk lizard",
+     "aliases": [
+      "Basilisk"
+     ],
+     "p": 0.00018
+    },
+    {
+     "main": "Copperhead",
+     "p": 0.00015
+    },
+    {
+     "main": "Cottonmouth",
+     "aliases": [
+      "Water moccasin"
+     ],
+     "p": 0.00013
+    }
+   ]
+  },
+  {
+   "id": "general:clothing",
+   "prompt": "Name an item of clothing.",
+   "topic": "Everyday Life",
+   "answers": [
+    {
+     "main": "Shirt",
+     "aliases": [
+      "T-shirt"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Pants",
+     "aliases": [
+      "Trousers"
+     ],
+     "p": 0.099
+    },
+    {
+     "main": "Jeans",
+     "p": 0.085
+    },
+    {
+     "main": "Socks",
+     "p": 0.073
+    },
+    {
+     "main": "Dress",
+     "p": 0.063
+    },
+    {
+     "main": "Jacket",
+     "p": 0.054
+    },
+    {
+     "main": "Shoes",
+     "p": 0.046
+    },
+    {
+     "main": "Hat",
+     "p": 0.04
+    },
+    {
+     "main": "Skirt",
+     "p": 0.034
+    },
+    {
+     "main": "Sweater",
+     "p": 0.03
+    },
+    {
+     "main": "Hoodie",
+     "aliases": [
+      "Sweatshirt"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Shorts",
+     "p": 0.025
+    },
+    {
+     "main": "Coat",
+     "p": 0.022
+    },
+    {
+     "main": "Underwear",
+     "p": 0.019
+    },
+    {
+     "main": "Scarf",
+     "p": 0.017
+    },
+    {
+     "main": "Gloves",
+     "p": 0.015
+    },
+    {
+     "main": "Pajamas",
+     "p": 0.014
+    },
+    {
+     "main": "Boots",
+     "p": 0.012
+    },
+    {
+     "main": "Sneakers",
+     "p": 0.011
+    },
+    {
+     "main": "Tie",
+     "aliases": [
+      "Necktie"
+     ],
+     "p": 0.0097
+    },
+    {
+     "main": "Belt",
+     "p": 0.0086
+    },
+    {
+     "main": "Suit",
+     "p": 0.0076
+    },
+    {
+     "main": "Vest",
+     "p": 0.0068
+    },
+    {
+     "main": "Leggings",
+     "p": 0.0061
+    },
+    {
+     "main": "Blouse",
+     "p": 0.0014
+    },
+    {
+     "main": "Tank top",
+     "p": 0.0012
+    },
+    {
+     "main": "Sandals",
+     "p": 0.001
+    },
+    {
+     "main": "Cardigan",
+     "p": 0.00091
+    },
+    {
+     "main": "Beanie",
+     "p": 0.00079
+    },
+    {
+     "main": "Overalls",
+     "p": 0.00069
+    },
+    {
+     "main": "Mittens",
+     "p": 0.0006
+    },
+    {
+     "main": "Bathing suit",
+     "aliases": [
+      "Swimsuit"
+     ],
+     "p": 0.00052
+    },
+    {
+     "main": "Polo shirt",
+     "p": 0.00045
+    },
+    {
+     "main": "Blazer",
+     "p": 0.00039
+    },
+    {
+     "main": "Tuxedo",
+     "p": 0.00034
+    },
+    {
+     "main": "Kimono",
+     "p": 0.0003
+    },
+    {
+     "main": "Sari",
+     "p": 0.00026
+    },
+    {
+     "main": "Poncho",
+     "p": 0.00023
+    },
+    {
+     "main": "Romper",
+     "p": 0.0002
+    },
+    {
+     "main": "Kilt",
+     "p": 0.00017
+    },
+    {
+     "main": "Turtleneck",
+     "p": 0.00015
+    },
+    {
+     "main": "Flip-flops",
+     "p": 0.00013
+    },
+    {
+     "main": "Parka",
+     "p": 0.00011
+    },
+    {
+     "main": "Bandana",
+     "p": 0.000098
+    }
+   ]
+  },
+  {
+   "id": "general:tool",
+   "prompt": "Name a tool you might find in a toolbox.",
+   "topic": "Everyday Life",
+   "answers": [
+    {
+     "main": "Hammer",
+     "p": 0.13
+    },
+    {
+     "main": "Screwdriver",
+     "p": 0.11
+    },
+    {
+     "main": "Wrench",
+     "p": 0.093
+    },
+    {
+     "main": "Pliers",
+     "p": 0.08
+    },
+    {
+     "main": "Tape measure",
+     "aliases": [
+      "Measuring tape"
+     ],
+     "p": 0.069
+    },
+    {
+     "main": "Saw",
+     "aliases": [
+      "Handsaw"
+     ],
+     "p": 0.059
+    },
+    {
+     "main": "Drill",
+     "p": 0.051
+    },
+    {
+     "main": "Level",
+     "p": 0.044
+    },
+    {
+     "main": "Utility knife",
+     "aliases": [
+      "Box cutter"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Allen wrench",
+     "aliases": [
+      "Hex key"
+     ],
+     "p": 0.027
+    },
+    {
+     "main": "Nails",
+     "p": 0.024
+    },
+    {
+     "main": "Screws",
+     "p": 0.021
+    },
+    {
+     "main": "Socket wrench",
+     "aliases": [
+      "Ratchet"
+     ],
+     "p": 0.019
+    },
+    {
+     "main": "Flashlight",
+     "p": 0.017
+    },
+    {
+     "main": "Duct tape",
+     "p": 0.015
+    },
+    {
+     "main": "Clamp",
+     "p": 0.013
+    },
+    {
+     "main": "Chisel",
+     "p": 0.012
+    },
+    {
+     "main": "File",
+     "p": 0.011
+    },
+    {
+     "main": "Crowbar",
+     "aliases": [
+      "Pry bar"
+     ],
+     "p": 0.0095
+    },
+    {
+     "main": "Sandpaper",
+     "p": 0.0084
+    },
+    {
+     "main": "Vise grips",
+     "aliases": [
+      "Locking pliers"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Wire cutters",
+     "p": 0.0013
+    },
+    {
+     "main": "Stud finder",
+     "p": 0.0011
+    },
+    {
+     "main": "Mallet",
+     "p": 0.001
+    },
+    {
+     "main": "Hacksaw",
+     "p": 0.00087
+    },
+    {
+     "main": "Square",
+     "aliases": [
+      "Speed square"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Pencil",
+     "p": 0.00066
+    },
+    {
+     "main": "Staple gun",
+     "p": 0.00057
+    },
+    {
+     "main": "Pipe wrench",
+     "p": 0.0005
+    },
+    {
+     "main": "Wire stripper",
+     "p": 0.00043
+    },
+    {
+     "main": "Awl",
+     "p": 0.00038
+    },
+    {
+     "main": "Putty knife",
+     "p": 0.00033
+    },
+    {
+     "main": "Multimeter",
+     "p": 0.00028
+    },
+    {
+     "main": "Caulk gun",
+     "p": 0.00025
+    },
+    {
+     "main": "Torx driver",
+     "p": 0.00022
+    },
+    {
+     "main": "Monkey wrench",
+     "p": 0.00019
+    }
+   ]
+  },
+  {
+   "id": "general:gemstone",
+   "prompt": "Name a gemstone.",
+   "topic": "Science",
+   "answers": [
+    {
+     "main": "Diamond",
+     "p": 0.13
+    },
+    {
+     "main": "Ruby",
+     "p": 0.11
+    },
+    {
+     "main": "Emerald",
+     "p": 0.093
+    },
+    {
+     "main": "Sapphire",
+     "p": 0.08
+    },
+    {
+     "main": "Amethyst",
+     "p": 0.068
+    },
+    {
+     "main": "Pearl",
+     "p": 0.059
+    },
+    {
+     "main": "Opal",
+     "p": 0.051
+    },
+    {
+     "main": "Topaz",
+     "p": 0.044
+    },
+    {
+     "main": "Jade",
+     "p": 0.03
+    },
+    {
+     "main": "Turquoise",
+     "p": 0.027
+    },
+    {
+     "main": "Garnet",
+     "p": 0.024
+    },
+    {
+     "main": "Aquamarine",
+     "p": 0.021
+    },
+    {
+     "main": "Onyx",
+     "p": 0.019
+    },
+    {
+     "main": "Quartz",
+     "aliases": [
+      "Rose quartz"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Peridot",
+     "p": 0.015
+    },
+    {
+     "main": "Citrine",
+     "p": 0.013
+    },
+    {
+     "main": "Tanzanite",
+     "p": 0.012
+    },
+    {
+     "main": "Jasper",
+     "p": 0.011
+    },
+    {
+     "main": "Moonstone",
+     "p": 0.0094
+    },
+    {
+     "main": "Tourmaline",
+     "p": 0.0083
+    },
+    {
+     "main": "Lapis lazuli",
+     "p": 0.0074
+    },
+    {
+     "main": "Amber",
+     "p": 0.0015
+    },
+    {
+     "main": "Obsidian",
+     "p": 0.0013
+    },
+    {
+     "main": "Alexandrite",
+     "p": 0.0011
+    },
+    {
+     "main": "Tiger's eye",
+     "aliases": [
+      "Tigers eye"
+     ],
+     "p": 0.00099
+    },
+    {
+     "main": "Agate",
+     "p": 0.00086
+    },
+    {
+     "main": "Zircon",
+     "p": 0.00075
+    },
+    {
+     "main": "Morganite",
+     "p": 0.00065
+    },
+    {
+     "main": "Spinel",
+     "p": 0.00057
+    },
+    {
+     "main": "Malachite",
+     "p": 0.00049
+    },
+    {
+     "main": "Bloodstone",
+     "p": 0.00043
+    },
+    {
+     "main": "Coral",
+     "p": 0.00037
+    },
+    {
+     "main": "Kunzite",
+     "p": 0.00032
+    },
+    {
+     "main": "Iolite",
+     "p": 0.00028
+    },
+    {
+     "main": "Beryl",
+     "p": 0.00025
+    },
+    {
+     "main": "Carnelian",
+     "p": 0.00021
+    },
+    {
+     "main": "Chrysoberyl",
+     "p": 0.00019
+    },
+    {
+     "main": "Larimar",
+     "p": 0.00016
+    }
+   ]
+  },
+  {
+   "id": "general:chemical-element",
+   "prompt": "Name a chemical element.",
+   "topic": "Science",
+   "answers": [
+    {
+     "main": "Oxygen",
+     "p": 0.11
+    },
+    {
+     "main": "Hydrogen",
+     "p": 0.094
+    },
+    {
+     "main": "Carbon",
+     "p": 0.081
+    },
+    {
+     "main": "Gold",
+     "p": 0.069
+    },
+    {
+     "main": "Iron",
+     "p": 0.06
+    },
+    {
+     "main": "Helium",
+     "p": 0.051
+    },
+    {
+     "main": "Nitrogen",
+     "p": 0.044
+    },
+    {
+     "main": "Silver",
+     "p": 0.038
+    },
+    {
+     "main": "Sodium",
+     "p": 0.033
+    },
+    {
+     "main": "Calcium",
+     "p": 0.028
+    },
+    {
+     "main": "Copper",
+     "p": 0.024
+    },
+    {
+     "main": "Aluminum",
+     "aliases": [
+      "Aluminium"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Lead",
+     "p": 0.023
+    },
+    {
+     "main": "Neon",
+     "p": 0.021
+    },
+    {
+     "main": "Potassium",
+     "p": 0.018
+    },
+    {
+     "main": "Uranium",
+     "p": 0.016
+    },
+    {
+     "main": "Chlorine",
+     "p": 0.015
+    },
+    {
+     "main": "Zinc",
+     "p": 0.013
+    },
+    {
+     "main": "Mercury",
+     "p": 0.012
+    },
+    {
+     "main": "Magnesium",
+     "p": 0.01
+    },
+    {
+     "main": "Platinum",
+     "p": 0.0092
+    },
+    {
+     "main": "Sulfur",
+     "aliases": [
+      "Sulphur"
+     ],
+     "p": 0.0082
+    },
+    {
+     "main": "Silicon",
+     "p": 0.0073
+    },
+    {
+     "main": "Lithium",
+     "p": 0.0065
+    },
+    {
+     "main": "Tin",
+     "p": 0.0058
+    },
+    {
+     "main": "Phosphorus",
+     "p": 0.0051
+    },
+    {
+     "main": "Nickel",
+     "p": 0.0046
+    },
+    {
+     "main": "Titanium",
+     "p": 0.0041
+    },
+    {
+     "main": "Iodine",
+     "p": 0.0036
+    },
+    {
+     "main": "Fluorine",
+     "p": 0.0013
+    },
+    {
+     "main": "Argon",
+     "p": 0.0011
+    },
+    {
+     "main": "Plutonium",
+     "p": 0.00099
+    },
+    {
+     "main": "Cobalt",
+     "p": 0.00086
+    },
+    {
+     "main": "Chromium",
+     "p": 0.00075
+    },
+    {
+     "main": "Tungsten",
+     "p": 0.00065
+    },
+    {
+     "main": "Radon",
+     "p": 0.00057
+    },
+    {
+     "main": "Boron",
+     "p": 0.00049
+    },
+    {
+     "main": "Krypton",
+     "p": 0.00043
+    },
+    {
+     "main": "Xenon",
+     "p": 0.00037
+    },
+    {
+     "main": "Radium",
+     "p": 0.00033
+    },
+    {
+     "main": "Beryllium",
+     "p": 0.00028
+    },
+    {
+     "main": "Manganese",
+     "p": 0.00025
+    },
+    {
+     "main": "Arsenic",
+     "p": 0.00021
+    },
+    {
+     "main": "Bismuth",
+     "p": 0.00019
+    },
+    {
+     "main": "Cesium",
+     "aliases": [
+      "Caesium"
+     ],
+     "p": 0.00016
+    },
+    {
+     "main": "Gallium",
+     "p": 0.00014
+    },
+    {
+     "main": "Osmium",
+     "p": 0.00012
+    },
+    {
+     "main": "Francium",
+     "p": 0.00011
+    },
+    {
+     "main": "Einsteinium",
+     "p": 0.000093
+    },
+    {
+     "main": "Oganesson",
+     "p": 0.000081
+    },
+    {
+     "main": "Promethium",
+     "p": 0.00007
+    },
+    {
+     "main": "Technetium",
+     "p": 0.000061
+    }
+   ]
+  },
+  {
+   "id": "general:shakespeare-play",
+   "prompt": "Name a play by William Shakespeare.",
+   "topic": "Books",
+   "answers": [
+    {
+     "main": "Romeo and Juliet",
+     "p": 0.13
+    },
+    {
+     "main": "Hamlet",
+     "p": 0.11
+    },
+    {
+     "main": "Macbeth",
+     "p": 0.099
+    },
+    {
+     "main": "Othello",
+     "p": 0.085
+    },
+    {
+     "main": "A Midsummer Night's Dream",
+     "aliases": [
+      "Midsummer Night's Dream"
+     ],
+     "p": 0.073
+    },
+    {
+     "main": "Julius Caesar",
+     "p": 0.063
+    },
+    {
+     "main": "King Lear",
+     "p": 0.054
+    },
+    {
+     "main": "The Tempest",
+     "aliases": [
+      "Tempest"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Much Ado About Nothing",
+     "p": 0.028
+    },
+    {
+     "main": "Twelfth Night",
+     "p": 0.025
+    },
+    {
+     "main": "The Merchant of Venice",
+     "aliases": [
+      "Merchant of Venice"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "The Taming of the Shrew",
+     "aliases": [
+      "Taming of the Shrew"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "As You Like It",
+     "p": 0.018
+    },
+    {
+     "main": "Richard III",
+     "p": 0.016
+    },
+    {
+     "main": "Henry V",
+     "p": 0.014
+    },
+    {
+     "main": "Antony and Cleopatra",
+     "p": 0.013
+    },
+    {
+     "main": "The Comedy of Errors",
+     "aliases": [
+      "Comedy of Errors"
+     ],
+     "p": 0.011
+    },
+    {
+     "main": "The Winter's Tale",
+     "aliases": [
+      "Winter's Tale"
+     ],
+     "p": 0.01
+    },
+    {
+     "main": "Henry IV",
+     "aliases": [
+      "Henry IV Part 1"
+     ],
+     "p": 0.0089
+    },
+    {
+     "main": "Richard II",
+     "p": 0.0016
+    },
+    {
+     "main": "Coriolanus",
+     "p": 0.0014
+    },
+    {
+     "main": "Titus Andronicus",
+     "p": 0.0012
+    },
+    {
+     "main": "Measure for Measure",
+     "p": 0.0011
+    },
+    {
+     "main": "Cymbeline",
+     "p": 0.00092
+    },
+    {
+     "main": "All's Well That Ends Well",
+     "p": 0.0008
+    },
+    {
+     "main": "The Merry Wives of Windsor",
+     "aliases": [
+      "Merry Wives of Windsor"
+     ],
+     "p": 0.00069
+    },
+    {
+     "main": "Love's Labour's Lost",
+     "p": 0.0006
+    },
+    {
+     "main": "Troilus and Cressida",
+     "p": 0.00052
+    },
+    {
+     "main": "Timon of Athens",
+     "p": 0.00046
+    },
+    {
+     "main": "Pericles",
+     "p": 0.0004
+    },
+    {
+     "main": "King John",
+     "p": 0.00035
+    },
+    {
+     "main": "Henry VIII",
+     "p": 0.0003
+    },
+    {
+     "main": "The Two Gentlemen of Verona",
+     "aliases": [
+      "Two Gentlemen of Verona"
+     ],
+     "p": 0.00026
+    },
+    {
+     "main": "Henry VI",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Doctor Faustus",
+    "Paradise Lost",
+    "The Canterbury Tales"
+   ]
+  },
+  {
+   "id": "general:martial-art",
+   "prompt": "Name a martial art or combat sport.",
+   "topic": "Sports",
+   "answers": [
+    {
+     "main": "Karate",
+     "p": 0.13
+    },
+    {
+     "main": "Boxing",
+     "p": 0.12
+    },
+    {
+     "main": "Taekwondo",
+     "p": 0.1
+    },
+    {
+     "main": "Judo",
+     "p": 0.086
+    },
+    {
+     "main": "Kung fu",
+     "p": 0.074
+    },
+    {
+     "main": "Wrestling",
+     "p": 0.063
+    },
+    {
+     "main": "Jiu-jitsu",
+     "aliases": [
+      "Brazilian jiu-jitsu",
+      "BJJ",
+      "Jujutsu"
+     ],
+     "p": 0.054
+    },
+    {
+     "main": "Mixed martial arts",
+     "aliases": [
+      "MMA"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Kickboxing",
+     "p": 0.029
+    },
+    {
+     "main": "Muay Thai",
+     "p": 0.026
+    },
+    {
+     "main": "Fencing",
+     "p": 0.023
+    },
+    {
+     "main": "Sumo",
+     "p": 0.02
+    },
+    {
+     "main": "Aikido",
+     "p": 0.018
+    },
+    {
+     "main": "Krav Maga",
+     "p": 0.016
+    },
+    {
+     "main": "Capoeira",
+     "p": 0.014
+    },
+    {
+     "main": "Kendo",
+     "p": 0.013
+    },
+    {
+     "main": "Tai chi",
+     "p": 0.011
+    },
+    {
+     "main": "Hapkido",
+     "p": 0.01
+    },
+    {
+     "main": "Wing Chun",
+     "p": 0.0016
+    },
+    {
+     "main": "Sambo",
+     "p": 0.0014
+    },
+    {
+     "main": "Savate",
+     "p": 0.0012
+    },
+    {
+     "main": "Jeet Kune Do",
+     "p": 0.0011
+    },
+    {
+     "main": "Kali",
+     "aliases": [
+      "Eskrima",
+      "Arnis"
+     ],
+     "p": 0.00093
+    },
+    {
+     "main": "Silat",
+     "aliases": [
+      "Pencak silat"
+     ],
+     "p": 0.00081
+    },
+    {
+     "main": "Kyokushin",
+     "p": 0.0007
+    },
+    {
+     "main": "Sanda",
+     "p": 0.00061
+    },
+    {
+     "main": "Shaolin kung fu",
+     "p": 0.00053
+    },
+    {
+     "main": "Kalaripayattu",
+     "p": 0.00046
+    },
+    {
+     "main": "Lethwei",
+     "p": 0.0004
+    },
+    {
+     "main": "Bokator",
+     "p": 0.00035
+    },
+    {
+     "main": "Glima",
+     "p": 0.0003
+    },
+    {
+     "main": "Pankration",
+     "p": 0.00026
+    }
+   ]
+  },
+  {
+   "id": "general:superpower",
+   "prompt": "Name a superpower.",
+   "topic": "Movies",
+   "answers": [
+    {
+     "main": "Flight",
+     "aliases": [
+      "Flying"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Invisibility",
+     "p": 0.12
+    },
+    {
+     "main": "Super strength",
+     "aliases": [
+      "Strength"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Teleportation",
+     "p": 0.086
+    },
+    {
+     "main": "Telekinesis",
+     "p": 0.074
+    },
+    {
+     "main": "Mind reading",
+     "aliases": [
+      "Telepathy"
+     ],
+     "p": 0.063
+    },
+    {
+     "main": "Super speed",
+     "aliases": [
+      "Speed"
+     ],
+     "p": 0.054
+    },
+    {
+     "main": "Time travel",
+     "p": 0.032
+    },
+    {
+     "main": "Shapeshifting",
+     "aliases": [
+      "Shape-shifting"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Healing",
+     "aliases": [
+      "Regeneration"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "X-ray vision",
+     "p": 0.023
+    },
+    {
+     "main": "Laser eyes",
+     "aliases": [
+      "Heat vision"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Immortality",
+     "p": 0.018
+    },
+    {
+     "main": "Freezing",
+     "aliases": [
+      "Ice powers"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Fire powers",
+     "aliases": [
+      "Pyrokinesis"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Time control",
+     "aliases": [
+      "Stopping time"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Weather control",
+     "p": 0.011
+    },
+    {
+     "main": "Breathing underwater",
+     "p": 0.01
+    },
+    {
+     "main": "Shrinking",
+     "p": 0.0016
+    },
+    {
+     "main": "Elasticity",
+     "aliases": [
+      "Stretching"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Super hearing",
+     "p": 0.0012
+    },
+    {
+     "main": "Wall-crawling",
+     "aliases": [
+      "Wall crawling"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Force fields",
+     "p": 0.00093
+    },
+    {
+     "main": "Mind control",
+     "p": 0.00081
+    },
+    {
+     "main": "Precognition",
+     "aliases": [
+      "Seeing the future"
+     ],
+     "p": 0.0007
+    },
+    {
+     "main": "Electricity",
+     "aliases": [
+      "Electrokinesis"
+     ],
+     "p": 0.00061
+    },
+    {
+     "main": "Talking to animals",
+     "p": 0.00053
+    },
+    {
+     "main": "Intangibility",
+     "aliases": [
+      "Phasing"
+     ],
+     "p": 0.00046
+    },
+    {
+     "main": "Duplication",
+     "aliases": [
+      "Cloning"
+     ],
+     "p": 0.0004
+    },
+    {
+     "main": "Night vision",
+     "p": 0.00035
+    },
+    {
+     "main": "Magnetism",
+     "p": 0.0003
+    },
+    {
+     "main": "Sonic scream",
+     "p": 0.00026
+    },
+    {
+     "main": "Spider-sense",
+     "p": 0.00023
+    }
+   ]
+  },
+  {
+   "id": "general:star-constellation-free",
+   "prompt": "Name something you would find in space.",
+   "topic": "Science",
+   "answers": [
+    {
+     "main": "Stars",
+     "aliases": [
+      "Star"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Planets",
+     "aliases": [
+      "Planet"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Moon",
+     "p": 0.099
+    },
+    {
+     "main": "Sun",
+     "p": 0.085
+    },
+    {
+     "main": "Asteroid",
+     "p": 0.073
+    },
+    {
+     "main": "Comet",
+     "p": 0.063
+    },
+    {
+     "main": "Black hole",
+     "p": 0.054
+    },
+    {
+     "main": "Galaxy",
+     "p": 0.032
+    },
+    {
+     "main": "Meteor",
+     "p": 0.028
+    },
+    {
+     "main": "Satellite",
+     "p": 0.025
+    },
+    {
+     "main": "Nebula",
+     "p": 0.023
+    },
+    {
+     "main": "Astronaut",
+     "p": 0.02
+    },
+    {
+     "main": "Space station",
+     "aliases": [
+      "International Space Station",
+      "ISS"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Rocket",
+     "p": 0.016
+    },
+    {
+     "main": "Dwarf planet",
+     "p": 0.014
+    },
+    {
+     "main": "Meteoroid",
+     "p": 0.013
+    },
+    {
+     "main": "Supernova",
+     "p": 0.011
+    },
+    {
+     "main": "Asteroid belt",
+     "p": 0.01
+    },
+    {
+     "main": "Quasar",
+     "p": 0.0089
+    },
+    {
+     "main": "Pulsar",
+     "p": 0.0016
+    },
+    {
+     "main": "Neutron star",
+     "p": 0.0014
+    },
+    {
+     "main": "Exoplanet",
+     "p": 0.0012
+    },
+    {
+     "main": "Red giant",
+     "p": 0.0011
+    },
+    {
+     "main": "White dwarf",
+     "p": 0.00092
+    },
+    {
+     "main": "Space junk",
+     "aliases": [
+      "Space debris"
+     ],
+     "p": 0.0008
+    },
+    {
+     "main": "Cosmic rays",
+     "p": 0.00069
+    },
+    {
+     "main": "Dark matter",
+     "p": 0.0006
+    },
+    {
+     "main": "Oort cloud",
+     "p": 0.00052
+    },
+    {
+     "main": "Kuiper belt",
+     "p": 0.00046
+    },
+    {
+     "main": "Hubble Space Telescope",
+     "aliases": [
+      "Hubble"
+     ],
+     "p": 0.0004
+    },
+    {
+     "main": "James Webb Space Telescope",
+     "aliases": [
+      "James Webb"
+     ],
+     "p": 0.00035
+    },
+    {
+     "main": "Wormhole",
+     "p": 0.0003
+    },
+    {
+     "main": "Solar wind",
+     "p": 0.00026
+    },
+    {
+     "main": "Magnetar",
+     "p": 0.00023
+    }
+   ]
+  },
+  {
+   "id": "general:board-sport-gear",
+   "prompt": "Name a piece of sports equipment.",
+   "topic": "Sports",
+   "answers": [
+    {
+     "main": "Ball",
+     "p": 0.12
+    },
+    {
+     "main": "Bat",
+     "p": 0.1
+    },
+    {
+     "main": "Helmet",
+     "p": 0.089
+    },
+    {
+     "main": "Glove",
+     "aliases": [
+      "Baseball glove",
+      "Mitt"
+     ],
+     "p": 0.077
+    },
+    {
+     "main": "Racket",
+     "aliases": [
+      "Racquet"
+     ],
+     "p": 0.066
+    },
+    {
+     "main": "Net",
+     "p": 0.057
+    },
+    {
+     "main": "Hockey stick",
+     "p": 0.049
+    },
+    {
+     "main": "Skates",
+     "p": 0.042
+    },
+    {
+     "main": "Goal",
+     "p": 0.036
+    },
+    {
+     "main": "Golf club",
+     "p": 0.029
+    },
+    {
+     "main": "Cleats",
+     "p": 0.026
+    },
+    {
+     "main": "Shin guards",
+     "p": 0.023
+    },
+    {
+     "main": "Skateboard",
+     "p": 0.02
+    },
+    {
+     "main": "Surfboard",
+     "p": 0.018
+    },
+    {
+     "main": "Mouthguard",
+     "p": 0.016
+    },
+    {
+     "main": "Snowboard",
+     "p": 0.014
+    },
+    {
+     "main": "Skis",
+     "p": 0.013
+    },
+    {
+     "main": "Paddle",
+     "p": 0.011
+    },
+    {
+     "main": "Hoop",
+     "aliases": [
+      "Basketball hoop"
+     ],
+     "p": 0.01
+    },
+    {
+     "main": "Puck",
+     "p": 0.009
+    },
+    {
+     "main": "Shuttlecock",
+     "aliases": [
+      "Birdie"
+     ],
+     "p": 0.0081
+    },
+    {
+     "main": "Tee",
+     "p": 0.0015
+    },
+    {
+     "main": "Lacrosse stick",
+     "p": 0.0013
+    },
+    {
+     "main": "Bow",
+     "p": 0.0011
+    },
+    {
+     "main": "Dumbbell",
+     "p": 0.00096
+    },
+    {
+     "main": "Jump rope",
+     "p": 0.00083
+    },
+    {
+     "main": "Pads",
+     "aliases": [
+      "Shoulder pads"
+     ],
+     "p": 0.00072
+    },
+    {
+     "main": "Goggles",
+     "p": 0.00063
+    },
+    {
+     "main": "Javelin",
+     "p": 0.00055
+    },
+    {
+     "main": "Discus",
+     "p": 0.00048
+    },
+    {
+     "main": "Baton",
+     "p": 0.00041
+    },
+    {
+     "main": "Hurdle",
+     "p": 0.00036
+    },
+    {
+     "main": "Pole vault pole",
+     "p": 0.00031
+    },
+    {
+     "main": "Boxing gloves",
+     "p": 0.00027
+    },
+    {
+     "main": "Frisbee",
+     "p": 0.00024
+    },
+    {
+     "main": "Kettlebell",
+     "p": 0.00021
+    },
+    {
+     "main": "Medicine ball",
+     "p": 0.00018
+    },
+    {
+     "main": "Starting blocks",
+     "p": 0.00016
+    },
+    {
+     "main": "Chalk",
+     "p": 0.00014
+    }
+   ]
   }
  ],
  "decoys": [

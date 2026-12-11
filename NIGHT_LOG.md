@@ -455,3 +455,15 @@ Version **1.4.0**, cache stamp `?v=20261220`.
   - all tests pass, including the self-match test (every answer and alias matches itself);
   - `npm run validate` gives no errors (21 files, 1,057 questions);
   - a World History basketball daily played through to "Game!" in a phone browser with no errors.
+
+## General Knowledge: 50 → 80 questions
+- General Knowledge is the default playbook and the one most new players use, so it got 30 new questions (1,119 new answers), leaning into the sports-arcade feel and things students know:
+  - NFL, NBA and MLB teams, soccer clubs, famous athletes, sports equipment, martial arts;
+  - video game consoles, animated movies, superpowers;
+  - dinosaurs, cat breeds, reptiles and amphibians;
+  - fast food chains, candy, pasta, cheese, spices, sandwiches, drinks;
+  - world capitals, car brands, music genres, dance styles, clothing, tools, gemstones, chemical elements, Shakespeare plays, things in space.
+- Team names are current: Washington Commanders, Cleveland Guardians, and the Athletics (with "Oakland A's" also accepted).
+- Decoys catch common mix-ups: Pterodactyl and Mammoth for dinosaurs, Sydney and Toronto for capitals, Tabby and Calico for cat breeds (they are coat patterns), Doctor Faustus for Shakespeare.
+- Practice now has 80 questions before any repeat.
+- Checked: all tests pass (including self-match); validate gives no errors; basketball and soccer practice games play to the end in a phone browser.
