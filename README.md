@@ -120,6 +120,25 @@ Out of the box it only shows dailies finished **on this device**, because GitHub
      with check (date between (now() at time zone 'America/New_York')::date - 1
                           and (now() at time zone 'America/New_York')::date + 1);
    ```
+   For **Settings → Player stats** (how many people played, with charts), also run this once:
+   ```sql
+   create table public.games (
+     date    date    not null,
+     player  text    not null check (char_length(player) between 8 and 40),
+     set_id  text    not null check (char_length(set_id) between 1 and 40),
+     sport   text    not null check (char_length(sport) <= 12),
+     mode    text    not null check (mode in ('daily','practice')),
+     points  int     not null default 0 check (points between 0 and 10000),
+     created_at timestamptz not null default now()
+   );
+   alter table public.games enable row level security;
+   grant select, insert on public.games to anon;
+   create policy "read games" on public.games for select to anon using (true);
+   create policy "add today's game" on public.games for insert to anon
+     with check (date between (now() at time zone 'America/New_York')::date - 1
+                          and (now() at time zone 'America/New_York')::date + 1);
+   ```
+   Each finished game adds one anonymous row (date, random device id, subject, sport, mode, points). Until this is connected, Player stats shows only the games played on the device you're using.
 3. Go to **Project Settings → API Keys**. Copy the **Project URL** and the **publishable** key (older projects call it the `anon` `public` key). This key is meant to be public; the rules above are what protect the table.
 4. Paste both into the top of `js/data/leaderboard.js`:
    ```js
@@ -129,7 +148,7 @@ Out of the box it only shows dailies finished **on this device**, because GitHub
 5. Commit and push. The leaderboard now says "Live", and new daily scores appear for everyone.
 
 Good to know:
-- **Privacy:** only the team name (cleaned and checked against a word list), scores, times, the number of Rare+ answers and a random device id are sent: never the city, the answers or anything personal. Players can opt out in Settings ("Show my team on the online daily leaderboard").
+- **Privacy:** the Player stats table gets only a random device id, the date, subject, sport, mode and points. The leaderboard gets only the team name (cleaned and checked against a word list), scores, times, the number of Rare+ answers and a random device id are sent: never the city, the answers or anything personal. Players can opt out in Settings ("Show my team on the online daily leaderboard").
 - **Cheating:** scores come from the player's browser, so a determined person could post a fake one. Fine for friends and classes; for anything with prizes you'd want a server that replays the game. To remove a bad row, open **Table Editor → daily_scores** in Supabase and delete it.
 - **Free tier:** a free project pauses after a week with no visits (open the dashboard to wake it), and the page loads up to 2,000 scores per day.
 

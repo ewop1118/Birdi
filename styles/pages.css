@@ -150,3 +150,20 @@ body[data-ts="xl"] main, body[data-ts="xl"] .overlay { zoom: 1.25; }
 .msg.ok { color: var(--good, #3aa655); }
 .lbt td.pts b { font-size: 1.1em; }
 @media (max-width: 480px) { .lbt .lbtime { display: none; } }
+/* Player stats charts: one series each, in the theme accent; values in text ink */
+.plcard { margin-bottom: 14px; }
+.vbars { display: flex; align-items: flex-end; gap: 2px; height: 150px; padding-top: 22px; border-bottom: 2px solid var(--muted); }
+.vb { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; cursor: default; outline: none; }
+.vbf { display: block; min-height: 2px; background: var(--accent); border-radius: 4px 4px 0 0; position: relative; }
+.vb:hover .vbf, .vb:focus .vbf { filter: brightness(1.2); box-shadow: 0 0 0 2px var(--ink); }
+.vbf em { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: 2px; font-style: normal; font-weight: 700; font-size: 13px; color: var(--ink); }
+.vb i { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 4px; font-style: normal; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.plcard .vbars { margin-bottom: 22px; }
+.hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hbars li { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; align-items: center; gap: 8px; }
+.hbars .hn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbars .ht { height: 14px; }
+.hbars .hf { display: block; height: 100%; min-width: 2px; background: var(--accent); border-radius: 0 4px 4px 0; }
+.hbars b { min-width: 2ch; text-align: right; }
+.pltable { margin: 6px 0 20px; } .pltable summary { cursor: pointer; color: var(--muted); }
+.ctip { position: fixed; z-index: 80; pointer-events: none; padding: 6px 10px; background: var(--edge, #000); color: #fff; border: 2px solid var(--accent); font-size: 14px; white-space: nowrap; }

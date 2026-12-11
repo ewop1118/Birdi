@@ -108,8 +108,8 @@
   }
 
   /* ---------- Screens ---------- */
-  const TITLES = { scrSetup: "Your team", scrSubject: "Subjects", scrGame: "Game", scrResults: "Results", scrProfile: "Profile", scrStats: "Stats", scrTrophies: "Trophy case", scrSettings: "Settings", scrHelp: "How to play", scrAdmin: "Answer log", scrNotFound: "Page not found", scrBoard: "Leaderboard" };
-  const NAV_OF = { scrHome: "home", scrSubject: "subjects", scrSetup: "profile", scrProfile: "profile", scrStats: "profile", scrTrophies: "profile", scrSettings: "settings", scrAdmin: "settings", scrHelp: "how", scrFeedback: "settings", scrBoard: "leaderboard" };
+  const TITLES = { scrSetup: "Your team", scrSubject: "Subjects", scrGame: "Game", scrResults: "Results", scrProfile: "Profile", scrStats: "Stats", scrTrophies: "Trophy case", scrSettings: "Settings", scrHelp: "How to play", scrAdmin: "Answer log", scrNotFound: "Page not found", scrBoard: "Leaderboard", scrPlayers: "Player stats", scrFeedback: "Feedback" };
+  const NAV_OF = { scrHome: "home", scrSubject: "subjects", scrSetup: "profile", scrProfile: "profile", scrStats: "profile", scrTrophies: "profile", scrSettings: "settings", scrAdmin: "settings", scrHelp: "how", scrFeedback: "settings", scrPlayers: "settings", scrBoard: "leaderboard" };
   function show(id) {
     const from = current;
     for (const s of document.querySelectorAll(".screen")) s.hidden = s.id !== id;
@@ -725,6 +725,9 @@
       db.daily.clearLive(g.set, g.sport);
       g.lbSent = B.lb.submit(g);   // a promise; the results screen shows today's rank when it lands
     }
+    const entry = { d: g.date || T.dateKey(), set: g.set, sport: g.sport, mode: g.mode, pts: g.plays.reduce((n, p) => n + (p.pts || 0), 0) };
+    db.games.add(entry);
+    B.lb.logGame(entry);   // anonymous count for Settings → Player stats (only when the online database is connected)
     const fresh = B.badges.record(g);
     g.prevBest = saveBest(g);
     g.missions = B.missions.check(g, { dailies: Object.keys(db.daily.on(T.dateKey())).length });
@@ -1201,6 +1204,7 @@
       case "settings": return renderSettings();
       case "how": case "help": return renderHelp();
       case "feedback": return renderFeedback();
+      case "players": return renderPlayers();
       case "admin": return renderAdmin();
       case "leaderboard": case "board": return renderLeaderboard();
       case "vs": {
@@ -1257,6 +1261,68 @@
     if (G && G.mode === "daily" && !G.over) toast("Daily saved. Pick it up any time today.");
     goHome();
   });
+
+  /* ---------- Player stats (Settings → Player stats): how many people played, with charts ---------- */
+  const dayKey = (d) => d.toISOString().slice(0, 10);
+  function lastDays(n) {
+    const end = new Date(T.dateKey() + "T12:00:00Z"), out = [];
+    for (let i = n - 1; i >= 0; i--) out.push(dayKey(new Date(end.getTime() - i * 864e5)));
+    return out;
+  }
+  const shortDay = (k) => new Date(k + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  // vertical bars, one per day; the value sits on hover/focus (tooltip) and on the latest and tallest bars
+  function colChart(days, vals, unit) {
+    const max = Math.max(1, ...vals), top = vals.indexOf(Math.max(...vals)), last = vals.length - 1;
+    return `<div class="vbars" role="img" aria-label="${esc(unit)} per day, last ${days.length} days">${days.map((d, i) => {
+      const tip = `${shortDay(d)}: ${vals[i]} ${unit}`;
+      const lab = vals[i] && (i === top || i === last) ? `<em>${vals[i]}</em>` : "";
+      return `<div class="vb" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip)}"><span class="vbf" style="height:${(vals[i] / max) * 100}%">${lab}</span><i>${i % 2 === last % 2 ? esc(shortDay(d).replace(/^\w+ /, "")) : ""}</i></div>`;
+    }).join("")}</div>`;
+  }
+  // horizontal bars with the name and value written beside each bar
+  function rowChart(pairs, unit) {
+    if (!pairs.length) return '<p class="muted">No games yet.</p>';
+    const max = Math.max(1, ...pairs.map((p) => p[1]));
+    return `<ul class="hbars">${pairs.map(([name, v]) => `<li data-tip="${esc(`${name}: ${v} ${unit}`)}"><span class="hn">${name}</span><span class="ht"><span class="hf" style="width:${(v / max) * 100}%"></span></span><b>${v}</b></li>`).join("")}</ul>`;
+  }
+  async function renderPlayers() {
+    const days = lastDays(14), today = days[days.length - 1];
+    $("#plBody").innerHTML = '<p class="muted">Loading…</p>';
+    show("scrPlayers");
+    const { online, error, rows } = await B.lb.activity(days[0]);
+    if (current !== "scrPlayers") return;
+    const players = (list) => new Set(list.map((r) => r.player)).size;
+    const todayRows = rows.filter((r) => r.date === today);
+    const perDay = days.map((d) => rows.filter((r) => r.date === d));
+    const count = (key, nameOf) => {
+      const m = {};
+      for (const r of rows) m[r[key]] = (m[r[key]] || 0) + 1;
+      return Object.entries(m).filter(([k]) => nameOf(k)).map(([k, v]) => [nameOf(k), v]).sort((a, b) => b[1] - a[1]);
+    };
+    const status = !online ? "Showing games played on this device only. To count every player, connect the free online database (README → \"Online leaderboard\")."
+      : error ? "Couldn't reach the online database. Showing games played on this device."
+      : "Live: every birdi player, counted by an anonymous device id (no names).";
+    const tile = (v, l) => `<div class="lb"><span>${l}</span><b>${v.toLocaleString()}</b></div>`;
+    $("#plBody").innerHTML = `<p class="lbstatus">${esc(status)}</p>
+      <div class="ledboard sttiles">${tile(players(todayRows), "Players today")}${tile(todayRows.length, "Games today")}${tile(players(rows), "Players · 14 days")}${tile(rows.length, "Games · 14 days")}</div>
+      <div class="px card plcard"><h2 class="h3">Players per day</h2>${colChart(days, perDay.map(players), "players")}</div>
+      <div class="px card plcard"><h2 class="h3">Games per day</h2>${colChart(days, perDay.map((l) => l.length), "games")}</div>
+      <div class="px card plcard"><h2 class="h3">Games by sport · 14 days</h2>${rowChart(count("sport", (k) => SPORTS[k] && `${SPORTS[k].emoji} ${esc(SPORTS[k].name)}`), "games")}</div>
+      <div class="px card plcard"><h2 class="h3">Top subjects · 14 days</h2>${rowChart(count("set_id", (k) => B.data.info(k) && esc(setName(k))).slice(0, 8), "games")}</div>
+      <div class="px card plcard"><h2 class="h3">Daily vs practice · 14 days</h2>${rowChart(count("mode", (k) => ({ daily: "Daily", practice: "Practice" })[k]), "games")}</div>
+      <details class="pltable"><summary>Show as a table</summary><div class="tscroll"><table class="stable"><thead><tr><th>Day</th><th>Players</th><th>Games</th></tr></thead><tbody>${days.slice().reverse().map((d) => { const l = rows.filter((r) => r.date === d); return `<tr><td>${esc(shortDay(d))}</td><td>${players(l)}</td><td>${l.length}</td></tr>`; }).join("")}</tbody></table></div></details>`;
+  }
+  // one shared tooltip for every chart on the page
+  {
+    const tip = document.createElement("div");
+    tip.className = "ctip"; tip.hidden = true; document.body.appendChild(tip);
+    const showTip = (el, x, y) => { tip.textContent = el.dataset.tip; tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.max(6, Math.min(innerWidth - w - 6, x - w / 2)) + "px"; tip.style.top = (y - tip.offsetHeight - 12) + "px"; };
+    const body = $("#plBody");
+    body.addEventListener("pointermove", (e) => { const el = e.target.closest("[data-tip]"); if (el) showTip(el, e.clientX, e.clientY); else tip.hidden = true; });
+    body.addEventListener("pointerleave", () => { tip.hidden = true; });
+    body.addEventListener("focusin", (e) => { const el = e.target.closest("[data-tip]"); if (el) { const r = el.getBoundingClientRect(); showTip(el, r.left + r.width / 2, r.top); } });
+    body.addEventListener("focusout", () => { tip.hidden = true; });
+  }
 
   /* ---------- Answer log (Settings → Answer log, or open the site with #admin) ----------
      Wrong answers from this device, a CSV download, and an export of answer counts in the

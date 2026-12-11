@@ -11,7 +11,7 @@
 
    Saved keys (prefix "birdi:v1:"): team, theme, muted, playClock, reduceMotion, suggest, crt,
    textSize, seenHelp, seenTutorial, mode, set, sport, days, live3:<set>:<sport>, seen:<set>,
-   stats, badges, best, bests, counts, misses, plus, lbShow, pid. */
+   stats, badges, best, bests, counts, misses, plus, lbShow, pid, gamelog. */
 window.B = window.B || {};
 {
   const S = B.store;
@@ -64,6 +64,12 @@ window.B = window.B || {};
   const practice = {
     seen: (set) => S.get("seen:" + set, []),
     saveSeen: (set, ids) => persist("seen:" + set, ids),
+  };
+
+  /* ---------- Games finished on this device: [{ d: "YYYY-MM-DD", set, sport, mode, pts }], newest last ---------- */
+  const games = {
+    log: () => S.get("gamelog", []),
+    add: (e, max = 1000) => persist("gamelog", games.log().concat([e]).slice(-max)),
   };
 
   /* ---------- Stats, trophies, bests ---------- */
@@ -156,5 +162,5 @@ window.B = window.B || {};
     },
   };
 
-  B.db = { team, settings, daily, practice, missions, stats, answers, premium, account };
+  B.db = { team, settings, daily, practice, missions, games, stats, answers, premium, account };
 }

@@ -552,3 +552,6 @@ Version **1.7.0**, cache stamp `?v=20261224` (flame trail, personal records, toa
 ## 1.7.4
 - Feedback now goes straight to the owner's email via FormSubmit.co (free, no account); Copy stays as a fallback.
 - Leaderboard: one list for everyone, ranked by total answer points (then time). Results line shows your place on it. README Supabase SQL gains a points column (and lacrosse).
+
+## 1.8.0
+- Settings → Player stats: players/games today and over 14 days, players per day and games per day bar charts, games by sport, top subjects, daily vs practice, table view, hover/focus tooltips. Each finished game is logged locally (gamelog key) and, once Supabase is connected, as one anonymous row in a new games table (README has the SQL).

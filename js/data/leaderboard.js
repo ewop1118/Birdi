@@ -88,6 +88,30 @@ window.B = window.B || {};
     }
   }
 
+  /* Player stats (Settings → Player stats). Every finished game, daily or practice, adds one anonymous
+     row to the "games" table: date, random device id, subject, sport, mode, points. No names. */
+  const GAMES = "games";
+  async function logGame(e) {
+    if (!online) return false;
+    try {
+      const res = await fetch(cfg.url.replace(/\/+$/, "") + "/rest/v1/" + GAMES, { method: "POST", headers: headers({ Prefer: "return=minimal" }), body: JSON.stringify([{ date: e.d, player: B.db.account.playerId(), set_id: e.set, sport: e.sport, mode: e.mode, points: e.pts || 0 }]) });
+      return res.ok;
+    } catch { return false; }
+  }
+  // Rows since a date: { online, error, rows: [{ date, player, set_id, sport, mode, points }] }. Local = this device.
+  async function activity(since) {
+    const me = B.db.account.playerId();
+    const local = B.db.games.log().filter((e) => e.d >= since).map((e) => ({ date: e.d, player: me, set_id: e.set, sport: e.sport, mode: e.mode, points: e.pts || 0 }));
+    if (!online) return { online: false, rows: local };
+    try {
+      const res = await fetch(`${cfg.url.replace(/\/+$/, "")}/rest/v1/${GAMES}?select=date,player,set_id,sport,mode,points&date=gte.${encodeURIComponent(since)}&limit=20000`, { headers: headers() });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return { online: true, rows: await res.json() };
+    } catch {
+      return { online: true, error: true, rows: local };
+    }
+  }
+
   const ranked = (rows) => [...rows].sort(sortRows);
   const standings = (rows, set, sport) => rows.filter((r) => r.set_id === set && r.sport === sport).sort(sortRows);
   // best row per subject and sport: { set: { sport: row } }
@@ -100,5 +124,5 @@ window.B = window.B || {};
     return out;
   }
 
-  B.lb = { online, today, submit, ranked, standings, champions, cleanName, sortRows, localRows };
+  B.lb = { online, today, submit, logGame, activity, ranked, standings, champions, cleanName, sortRows, localRows };
 }

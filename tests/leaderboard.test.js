@@ -89,5 +89,26 @@ function onlineB(seed, serverRows = []) {
     assert.strictEqual(calls.filter((c) => c.method === "POST").length, 1, "missing result re-sent");
     assert.strictEqual(B.lb.standings(d.rows, "general", "football")[0].name, "Owls");
   });
+  await t("player stats: local activity from this device's game log", async () => {
+    const log = JSON.stringify([{ d: "2026-12-01", set: "general", sport: "golf", mode: "daily", pts: 90 }, { d: "2026-12-10", set: "biology", sport: "soccer", mode: "practice", pts: 40 }]);
+    const B = browser(FILES, { "birdi:v1:gamelog": log });
+    const a = await B.lb.activity("2026-12-05");
+    assert.strictEqual(a.online, false);
+    assert.strictEqual(a.rows.length, 1);
+    assert.strictEqual(a.rows[0].sport, "soccer");
+    assert.strictEqual(await B.lb.logGame({ d: "2026-12-10", set: "general", sport: "golf", mode: "daily" }), false);
+  });
+  await t("player stats: online games are posted anonymously and read back", async () => {
+    const seed = { "birdi:v1:team": TEAM, "birdi:v1:pid": JSON.stringify("me-123456") };
+    const { B, calls } = onlineB(seed, [{ date: "2026-12-10", player: "x-1", set_id: "general", sport: "golf", mode: "daily", points: 5 }]);
+    assert.strictEqual(await B.lb.logGame({ d: "2026-12-10", set: "general", sport: "golf", mode: "daily", pts: 120 }), true);
+    const body = JSON.parse(calls[0].body)[0];
+    assert.strictEqual(calls[0].url, "https://x.supabase.co/rest/v1/games");
+    assert.strictEqual(Object.keys(body).sort().join(), "date,mode,player,points,set_id,sport");
+    assert.ok(!calls[0].body.includes("Owls") && !calls[0].body.includes("Reno"));
+    const a = await B.lb.activity("2026-12-01");
+    assert.strictEqual(a.rows.length, 1);
+    assert.match(calls[1].url, /games\?select=.*date=gte\.2026-12-01/);
+  });
   done();
 })();
