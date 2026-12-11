@@ -424,3 +424,4 @@ body.crt::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-e
 .vsline.won { color: #3ddc84; }
 .vsline.lost { color: #ff8a7a; }
 .vsline.tie { color: #ffd23a; }
+.ch.locked { opacity: .5; cursor: not-allowed; }

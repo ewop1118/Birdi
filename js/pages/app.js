@@ -20,7 +20,10 @@
   const NWORD = (n) => ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] || String(n);
 
   const COLORS = ["#d23a2a", "#ec6a12", "#f2c14e", "#2f9e44", "#0f6b4f", "#118a8a", "#2d5bd1", "#1b2a6b", "#6b3fc4", "#9b1d4a", "#f4f4f4", "#23262b"];
-  const CELEBS = { spike: "Spike", backflip: "Backflip", dance: "Dance", leap: "Stands leap" };
+  const CELEBS = { spike: "Spike", backflip: "Backflip", dance: "Dance", leap: "Stands leap", spin: "Spin", slide: "Knee slide", fireworks: "Fireworks" };
+  // Celebrations earned with career levels (the first four are always open).
+  const CELEB_LV = { spin: 3, slide: 6, fireworks: 10 };
+  const careerLv = () => B.career.level(B.career.total()).lv;
   const DEFAULT_TEAM = { team: "Hawks", city: "Riverside", c1: "#d23a2a", c2: "#f2c14e", celeb: "spike", skin: "#E0A579" };
   // Landing-page sport cards: each sport's colour, one-line scoring summary, ball sprite and card animation.
   const LOOK = {
@@ -347,7 +350,11 @@
     }
     const cur = B.skinHex(draft.skin).toLowerCase();
     $("#fSkin").innerHTML = B.SKIN_TONES.map((k) => `<label class="sk ${k.kind}" style="--sk:${k.hex}"><input type="radio" name="skin" value="${k.hex}" aria-label="${esc(k.name)}" ${k.hex.toLowerCase() === cur ? "checked" : ""}><span></span></label>`).join("");
-    $("#fCeleb").innerHTML = Object.entries(CELEBS).map(([k, n]) => `<label class="ch"><input type="radio" name="celeb" value="${k}" ${draft.celeb === k ? "checked" : ""}><span>${n}</span></label>`).join("");
+    const lvNow = careerLv();
+    $("#fCeleb").innerHTML = Object.entries(CELEBS).map(([k, n]) => {
+      const lock = (CELEB_LV[k] || 0) > lvNow;
+      return `<label class="ch${lock ? " locked" : ""}"${lock ? ` title="Reach career LV ${CELEB_LV[k]} to unlock"` : ""}><input type="radio" name="celeb" value="${k}" ${draft.celeb === k ? "checked" : ""}${lock ? " disabled" : ""}><span>${n}${lock ? ` · LV ${CELEB_LV[k]}` : ""}</span></label>`;
+    }).join("");
     updatePreview();
     show("scrSetup");
   }
@@ -748,6 +755,8 @@
       $("#rXpGain").textContent = "LEVEL UP!";
       B.sfx.play("win");
       if (x.newTitle) toast(`<span><b>New title</b> ${esc(x.newTitle)}</span>`, "gold");
+      const unlocked = Object.entries(CELEB_LV).filter(([, lv]) => lv > x.from.lv && lv <= x.to.lv).map(([k]) => CELEBS[k]);
+      if (unlocked.length) setTimeout(() => toast(`<span><b>Unlocked</b> ${unlocked.map(esc).join(", ")} celebration · pick it in Team</span>`, "gold"), 700);
     }, 1500);
   }
 

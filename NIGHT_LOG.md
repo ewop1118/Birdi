@@ -422,3 +422,9 @@ To get as many people playing as possible, nothing is locked. Neon Night and the
 - **Results** then show "⚔️ You beat Rival Hawks! −2 vs −1" in green, a red "they win this one", or a tie. Your own share link becomes the counter-challenge.
 - **Old or broken links:** a link from another day says that day's daily is over and suggests today's. A broken link gets a friendly message. Team names are escaped, so a link can't inject HTML.
 - Checked in a phone browser: the card shows; Beat it switched from Biology to General Knowledge and started Golf; a win shows the green line and a fresh link; a garbage link gives the toast; no errors.
+
+## Unlockable celebrations
+- Three new touchdown, goal and win celebrations are earned with career levels: **Spin** (LV 3), **Knee slide** (LV 6) and **Fireworks** (LV 10, which sets off the stadium fireworks). Team setup shows the locked ones greyed out with "· LV n". Leveling past a gate shows "Unlocked: Spin celebration · pick it in Team".
+- Checked: each of the 3 plays through a football game to Touchdown with no errors, and the lock labels are correct at LV 1. The look of the animations was checked only for errors, not by eye.
+
+Version **1.4.0**, cache stamp `?v=20261220`.

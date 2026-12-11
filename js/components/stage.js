@@ -507,6 +507,25 @@ window.B = window.B || {};
       wave(a.x - cam.x);
       await wait(500);
       await tween(a, { y: y0, sy: 0 }, 380, "in");
+    } else if (kind === "spin") {
+      // unlocked at LV 3: a hopping double spin
+      await tween(a, { sy: 10, rot: Math.PI * 2 }, 360, "out");
+      await tween(a, { sy: 0, rot: Math.PI * 4 }, 360, "in");
+      a.rot = 0;
+    } else if (kind === "slide") {
+      // unlocked at LV 6: knee slide toward the crowd, arms up
+      const x0 = a.x;
+      await tween(a, { sy: 6 }, 120, "out");
+      await tween(a, { x: x0 + 34, sy: -2 }, 520, "out");
+      cheer(1400);
+      await wait(350);
+      await tween(a, { sy: 0 }, 160, "in");
+    } else if (kind === "fireworks") {
+      // unlocked at LV 10: a jump that sets off the stadium fireworks
+      await tween(a, { sy: 18 }, 260, "out");
+      fireworks(3); cheer(2000, "roar");
+      await tween(a, { sy: 0 }, 260, "in");
+      await wait(400);
     } else {
       // spike: slam the ball, it bounces
       const bx = a.x + 6, by = a.y;
