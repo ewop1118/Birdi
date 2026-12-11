@@ -467,3 +467,5 @@ Version **1.4.0**, cache stamp `?v=20261220`.
 - Decoys catch common mix-ups: Pterodactyl and Mammoth for dinosaurs, Sydney and Toronto for capitals, Tabby and Calico for cat breeds (they are coat patterns), Doctor Faustus for Shakespeare.
 - Practice now has 80 questions before any repeat.
 - Checked: all tests pass (including self-match); validate gives no errors; basketball and soccer practice games play to the end in a phone browser.
+
+Version **1.5.0**, cache stamp `?v=20261221` (daily missions, weekly W-L, World History, 30 new General Knowledge questions).
