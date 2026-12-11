@@ -413,3 +413,12 @@ To get as many people playing as possible, nothing is locked. Neon Night and the
 - Checked:
   - new `tests/career.test.js` (curve, game value, backfill without double counting);
   - in a phone browser, a save with 3 games showed LV 2 (84/200). A practice game added 120 + 50 and leveled up to LV 3 Starter. No errors.
+
+## Friend challenges
+- **Sharing a daily** now ends with "Can you beat it?" and a challenge link (`#/vs/…`). The link carries your real result: subject, sport, date, score and team name. There's no server and nothing is made up; it's your actual game.
+- **Opening the link** shows a pink "⚔️ Challenge" card on the home screen: "Rival Hawks scored −1 TO PAR in today's ⛳ Golf daily (General Knowledge)", with **Beat it** and **Dismiss** buttons.
+  - Beat it switches to that playbook if needed and starts that daily.
+  - If you already played it, the card shows who won instead.
+- **Results** then show "⚔️ You beat Rival Hawks! −2 vs −1" in green, a red "they win this one", or a tie. Your own share link becomes the counter-challenge.
+- **Old or broken links:** a link from another day says that day's daily is over and suggests today's. A broken link gets a friendly message. Team names are escaped, so a link can't inject HTML.
+- Checked in a phone browser: the card shows; Beat it switched from Biology to General Knowledge and started Golf; a win shows the green line and a fresh link; a garbage link gives the toast; no errors.

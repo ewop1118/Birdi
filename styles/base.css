@@ -415,3 +415,12 @@ body.crt::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-e
 .xpbox.up .xphead em { color: #ffd23a; animation: hotpulse .6s ease-in-out 3; }
 .xpbox.up .xpbar { border-color: #ffd23a; }
 @media (prefers-reduced-motion: reduce) { .xpbar i { transition: none; } .xpbox.up .xphead em { animation: none; } }
+/* friend challenge: home card and results line */
+.vscard { margin: 0 0 12px; padding: 12px 14px; border-color: #ff6bc4; }
+.vscard p { margin: 0 0 8px; }
+.vscard .vs-h { font: 11px/1.4 "Press Start 2P", monospace; color: #ff6bc4; }
+.vscard .row { margin: 0; }
+.vsline { margin: 8px auto 0; max-width: 460px; padding: 8px 12px; border: 2px solid currentColor; font-weight: 800; }
+.vsline.won { color: #3ddc84; }
+.vsline.lost { color: #ff8a7a; }
+.vsline.tie { color: #ffd23a; }

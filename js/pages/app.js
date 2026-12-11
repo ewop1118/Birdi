@@ -41,6 +41,7 @@
   if (!SPORTS[sport]) sport = "football";
   const PC_SECS = 25;
   const opt = { playClock: cfg.get("playClock"), reduce: cfg.get("reduceMotion"), suggest: cfg.get("suggest"), crt: cfg.get("crt") };
+  let challenge = null;   // a friend's daily score from a #/vs/… link: { set, sport, date, rank, score, team }
   let pending = null;   // what a first-time player tapped (e.g. Play today's daily) before making a team / picking a subject
 
   let navId = 0;   // bumps when the player leaves a game, so a play that is still animating stops there
@@ -66,6 +67,19 @@
   };
   // Link in the share text: the page without any #/route, e.g. https://ewop1118.github.io/Birdi/
   const shareURL = () => location.origin + location.pathname.replace(/index\.html$/, "");
+  // Friend challenges: a daily result packed into the link (base64url JSON). Only real scores, from real games.
+  const vsCode = (g, t) => {
+    const j = JSON.stringify({ s: g.set, p: g.sport, d: g.date, r: g.result.rank, sc: `${g.result.score} ${g.result.unit}`, t: `${t.city} ${t.team}`.slice(0, 40) });
+    return btoa(String.fromCharCode(...new TextEncoder().encode(j))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+  const vsParse = (code) => {
+    try {
+      const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+      const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+      if (!SPORTS[o.p] || !B.data.info(o.s) || !/^\d{4}-\d{2}-\d{2}$/.test(o.d) || typeof o.r !== "number" || !isFinite(o.r)) return null;
+      return { set: o.s, sport: o.p, date: o.d, rank: o.r, score: String(o.sc).slice(0, 24), team: String(o.t || "A friend").slice(0, 40) };
+    } catch (e) { return null; }
+  };
 
   /* ---------- Look: theme + team colours ---------- */
   function applySkin() {
@@ -146,6 +160,7 @@
     if (atRisk) $("#greetSub").textContent = `🔥 Play a daily today to keep your ${st.streak}-day streak!`;
     const next = IDS.find((id) => !day[id]);
     $("#playDailyTxt").textContent = ready && !next ? "Dailies done · Practice" : "Play today's daily";
+    vsCard();
     // Career level bar
     const L = B.career.level(B.career.total());
     $("#homeCareer").hidden = !TEAM;
@@ -683,6 +698,34 @@
     showResults(g, fresh);
   }
 
+  /* ---------- Friend challenge ---------- */
+  function vsCard() {
+    const box = $("#homeVs"), c = challenge;
+    const live = !!c && c.date === T.dateKey();
+    box.hidden = !live;
+    if (!live) return;
+    const sp = SPORTS[c.sport], mine = db.daily.on(c.date)[`${c.set}:${c.sport}`];
+    let res = "";
+    if (mine) {
+      const myRank = mine.game && mine.game.result ? mine.game.result.rank : null;
+      res = `<p class="muted">You already played it: <b>${esc(mine.score)} ${esc(mine.unit)}</b>${myRank === null ? "" : myRank > c.rank ? " · you win!" : myRank < c.rank ? " · they win this one" : " · a tie"}</p>`;
+    }
+    box.innerHTML = `<p class="vs-h">⚔️ Challenge</p><p><b>${esc(c.team)}</b> scored <b>${esc(c.score)}</b> in today's ${sp.emoji} ${esc(sp.name)} daily (${esc(setName(c.set))}).</p>${res}
+      <div class="row">${mine ? "" : '<button type="button" class="btn go" id="vsGo">Beat it</button>'}<button type="button" class="btn" id="vsNo">Dismiss</button></div>`;
+    const go = $("#vsGo");
+    if (go) go.addEventListener("click", acceptVs);
+    $("#vsNo").addEventListener("click", () => { challenge = null; box.hidden = true; });
+  }
+  async function acceptVs() {
+    const c = challenge;
+    if (!c) return;
+    if (set !== c.set || !B.data.loaded(c.set)) {
+      try { await B.data.loadSet(c.set); } catch (e) { toast(`Couldn't load <b>${esc(setName(c.set))}</b>. Check your connection and try again.`); return; }
+      set = c.set; cfg.set("set", c.set);
+    }
+    play("daily", c.sport);
+  }
+
   /* ---------- Career XP ---------- */
   const careerLine = (L) => `LV ${L.lv} · ${L.title}`;
   // Results: XP gained, with the bar filling from where you were. A level up fills it, then flips to the new level.
@@ -737,6 +780,17 @@
     if (g.prevBest) pb.innerHTML = `New personal best! <small>Old ${esc(sp.name)} best: ${esc(g.prevBest.score)} ${esc(g.prevBest.unit)}</small>`;
     if (g.prevBest && !revisit) setTimeout(() => B.sfx.play("badge"), 900);
     xpCard(g, revisit);
+    const c = challenge, vs = $("#rVs");
+    const isVs = !!c && g.mode === "daily" && c.set === g.set && c.sport === g.sport && c.date === g.date;
+    vs.hidden = !isVs;
+    if (isVs) {
+      const d = g.result.rank - c.rank, mine = `${g.result.score} ${g.result.unit}`;
+      vs.className = `vsline ${d > 0 ? "won" : d < 0 ? "lost" : "tie"}`;
+      vs.innerHTML = d > 0 ? `⚔️ You beat <b>${esc(c.team)}</b>! ${esc(mine)} vs ${esc(c.score)}`
+        : d < 0 ? `⚔️ <b>${esc(c.team)}</b> wins this one: ${esc(c.score)} vs your ${esc(mine)}. Practice and get them tomorrow.`
+        : `⚔️ Dead heat with <b>${esc(c.team)}</b>: ${esc(mine)} each.`;
+      if (d > 0 && !revisit) setTimeout(() => B.sfx.play("win"), 1200);
+    }
     // Day recap once every sport's daily in this subject is done
     const day = g.mode === "daily" && g.date === T.dateKey() ? todays(g.set) : {};
     const allDone = IDS.every((id) => day[id]);
@@ -777,7 +831,7 @@
       const miss = g.missedNiche(p);
       return `<li><p class="q">${esc(p.prompt)} <span class="chip">${esc(p.subject)}</span></p><p>You played <b class="t-${p.tier}">${esc(p.name || "no answer")}</b> <span class="muted">(${p.tier === "inc" ? "miss" : `${B.TIER[p.tier].toLowerCase()}, ${p.pts || 0} pts`})</span></p>${miss.length ? `<p class="mn">Rare answers: <b>${miss.map(esc).join(" · ")}</b></p>` : ""}</li>`;
     }).join("");
-    $("#shareBtn").dataset.text = `birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${g.mode === "daily" && B.badges.streaks().streak >= 2 ? ` 🔥${B.badges.streaks().streak}` : ""}${fc ? `\nBeat ${fc.pct}% of simulated games` : ""}\n${shareURL()}`;
+    $("#shareBtn").dataset.text = `birdi ${sp.emoji} ${setName(g.set)} ${sp.name} · ${g.mode === "daily" ? "Daily " + g.date : "Practice"}\n${r.title} ${r.score} ${r.unit} · ${g.plays.length} plays · ${T.fmtTime(r.time)}\n${g.plays.map((p) => SQ[p.tier]).join("")}${g.mode === "daily" && B.badges.streaks().streak >= 2 ? ` 🔥${B.badges.streaks().streak}` : ""}${fc ? `\nBeat ${fc.pct}% of simulated games` : ""}\n${g.mode === "daily" ? `Can you beat it? ${shareURL()}#/vs/${vsCode(g, t)}` : shareURL()}`;
     $("#shareBtn").textContent = navigator.share ? "Share result" : "Copy result";
     $("#shareText").textContent = $("#shareBtn").dataset.text;
     const next = IDS.find((id) => !todays(g.set)[id]);
@@ -1058,6 +1112,13 @@
       case "how": case "help": return renderHelp();
       case "admin": return renderAdmin();
       case "leaderboard": case "board": return renderLeaderboard(b);
+      case "vs": {
+        const c = vsParse(b);
+        if (!c) { toast("That challenge link didn't work. Ask for a fresh one!"); return nav("/", true); }
+        if (c.date !== T.dateKey()) { toast(`That challenge was for the ${esc(c.date)} daily. Today's dailies are new: play one and send your own!`); return nav("/", true); }
+        challenge = c;
+        return nav("/", true);
+      }
       case "results": return lastResult ? showResults(lastResult, [], true) : nav("/", true);
       default:
         // old links like birdi/#golf: pick that sport and go home
