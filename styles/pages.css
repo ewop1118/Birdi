@@ -148,3 +148,5 @@ body[data-ts="xl"] main, body[data-ts="xl"] .overlay { zoom: 1.25; }
 #fbText { width: 100%; min-height: 140px; padding: 10px 12px; border: 3px solid var(--edge); background: var(--field); color: var(--ink); font: inherit; font-size: 17px; resize: vertical; }
 #fbText:focus { outline: 3px solid var(--accent, #f2c14e); outline-offset: 1px; }
 .msg.ok { color: var(--good, #3aa655); }
+.lbt td.pts b { font-size: 1.1em; }
+@media (max-width: 480px) { .lbt .lbtime { display: none; } }

@@ -88,7 +88,7 @@ The version shows in the footer of every page and at the bottom of Settings (`v1
 
 ### Daily leaderboard (`#/leaderboard`)
 
-Shows who did best today in each subject and sport ("Today's champions"), plus full standings. Only Daily games count, because everyone gets the same prompts. Ranking: the game's result (points, runs, goals, strokes to par), then the faster time, then more Rare+ answers. It resets at midnight Eastern with the daily. The results screen shows your place ("3rd of 41 today in Biology · Soccer").
+One list for everyone: every daily game finished today, ranked by **total points** (each answer is worth 0–100 by how rare it is), then the faster time, then more Rare+ answers. Only Daily games count, because everyone gets the same prompts. It resets at midnight Eastern with the daily. The results screen shows your place ("3rd of 41 today"). If you connected Supabase before 1.7.4, add the new column once in the SQL Editor: `alter table public.daily_scores add column points int not null default 0 check (points between 0 and 10000);`
 
 Out of the box it only shows dailies finished **on this device**, because GitHub Pages can't store anything. To make it a real leaderboard across every player, connect a free Supabase database (about 5 minutes, no credit card):
 
@@ -99,10 +99,11 @@ Out of the box it only shows dailies finished **on this device**, because GitHub
    create table public.daily_scores (
      date    date    not null,
      set_id  text    not null check (char_length(set_id) between 1 and 40),
-     sport   text    not null check (sport in ('football','basketball','baseball','soccer','golf')),
+     sport   text    not null check (sport in ('football','basketball','baseball','soccer','golf','lacrosse')),
      player  text    not null check (char_length(player) between 8 and 40),
      name    text    not null check (char_length(name) between 1 and 16),
      rank    int     not null check (rank between -100 and 200),
+     points  int     not null default 0 check (points between 0 and 10000),
      score   text    not null check (char_length(score) <= 8),
      unit    text    not null check (char_length(unit) <= 8),
      time    int     not null check (time between 0 and 36000),

@@ -967,26 +967,42 @@
     $("#prStats").innerHTML = shown.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
     show("scrProfile");
   }
-  // Feedback: no server. "Send" opens a prefilled issue on the public GitHub repo; "Copy" puts it on the clipboard.
-  const FEEDBACK_URL = "https://github.com/ewop1118/Birdi/issues/new";
+  // Feedback: sent straight to the owner's inbox by FormSubmit.co (free, no account, no key).
+  // The first message ever triggers a one-time "activate this form" email to that inbox. "Copy" is the fallback.
+  const FEEDBACK_TO = "porkweewopwop@gmail.com";
+  const FEEDBACK_URL = `https://formsubmit.co/ajax/${FEEDBACK_TO}`;
+  let fbBusy = false;
   function feedbackBody() {
     const text = $("#fbText").value.trim();
-    return { text, body: `${text}\n\n---\nbirdi v${B.CONFIG.version} · class: ${set || "general"}` };
+    return { text, kind: $("#fbKind").value, info: `birdi v${B.CONFIG.version} · class: ${set || "general"} · ${T.dateKey()}` };
   }
   function renderFeedback() {
     const m = $("#fbMsg"); m.textContent = ""; m.className = "msg";
-    $("#fbSend").onclick = () => {
-      const { text, body } = feedbackBody();
-      if (!text) { m.className = "msg warn"; m.textContent = "Type your feedback first."; return; }
-      const title = `[${$("#fbKind").value}] ${text.split("\n")[0].slice(0, 60)}`;
-      window.open(`${FEEDBACK_URL}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, "_blank", "noopener");
-      m.className = "msg ok"; m.textContent = "Opened GitHub in a new tab. Thanks for helping make birdi better!";
+    const say = (cls, t) => { m.className = "msg " + cls; m.textContent = t; };
+    $("#fbSend").onclick = async () => {
+      if (fbBusy) return;
+      const { text, kind, info } = feedbackBody();
+      if (!text) return say("warn", "Type your feedback first.");
+      if (!navigator.onLine) return say("warn", "You're offline. Try again when you're connected, or press Copy.");
+      fbBusy = true; $("#fbSend").disabled = true; say("", "Sending…");
+      try {
+        const res = await fetch(FEEDBACK_URL, {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ _subject: `birdi feedback: ${kind}`, _template: "table", _captcha: "false", kind, message: text, info }),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || String(out.success) !== "true") throw new Error(out.message || "HTTP " + res.status);
+        $("#fbText").value = "";
+        say("ok", "Sent! Thanks for helping make birdi better.");
+      } catch {
+        say("warn", "Couldn't send right now. Press Copy and send it another way, or try again later.");
+      } finally { fbBusy = false; $("#fbSend").disabled = false; }
     };
     $("#fbCopy").onclick = async () => {
-      const { text, body } = feedbackBody();
-      if (!text) { m.className = "msg warn"; m.textContent = "Type your feedback first."; return; }
-      try { await navigator.clipboard.writeText(`[${$("#fbKind").value}] ${body}`); m.className = "msg ok"; m.textContent = "Copied!"; }
-      catch { m.className = "msg warn"; m.textContent = "Couldn't copy. Select the text and copy it yourself."; }
+      const { text, kind, info } = feedbackBody();
+      if (!text) return say("warn", "Type your feedback first.");
+      try { await navigator.clipboard.writeText(`[${kind}] ${text}\n\n${info}`); say("ok", "Copied!"); }
+      catch { say("warn", "Couldn't copy. Select the text and copy it yourself."); }
     };
     show("scrFeedback");
   }
@@ -1061,19 +1077,17 @@
   /* ---------- Today's leaderboard ----------
      Data comes from B.lb (js/data/leaderboard.js): online when a Supabase project is connected,
      otherwise this device's own dailies. */
-  let lbData = null, lbView = { set: "", sport: "" };
+  let lbData = null;
   const lbTeam = (r) => `${esc(r.name)}${r.me ? ' <i class="you">You</i>' : ""}`;
-  const lbScore = (r) => `${esc(r.score)} <small>${esc(r.unit)}</small>`;
-  async function renderLeaderboard(want) {
+  async function renderLeaderboard() {
     const date = T.dateKey();
     $("#lbDate").textContent = `Daily · ${new Date(date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" })}`;
-    $("#lbSub").textContent = `Who did best in each subject and sport today. Resets at midnight Eastern (in ${T.fmtCountdown(T.msToMidnight())}).`;
+    $("#lbSub").textContent = `Whoever scores the most points in a daily game today is on top. Resets at midnight Eastern (in ${T.fmtCountdown(T.msToMidnight())}).`;
     $("#lbBody").innerHTML = '<p class="muted lbload">Loading today\'s scores…</p>';
     show("scrBoard");
     const data = await B.lb.today(date);
     if (current !== "scrBoard") return;
     lbData = data;
-    if (want && B.data.info(want)) lbView.set = want;
     drawLeaderboard();
   }
   function drawLeaderboard() {
@@ -1085,40 +1099,18 @@
       $("#lbBody").innerHTML = `<p class="lbstatus">${esc(status)}</p><div class="px card center lbempty"><p><b>No dailies finished yet today.</b> Play one and grab the top spot!</p><p class="row center"><a class="btn big go" href="#/daily">Play today's daily</a></p></div>`;
       return;
     }
-    // subjects with scores today; yours first, then the busiest
-    const count = {};
-    for (const r of rows) count[r.set_id] = (count[r.set_id] || 0) + 1;
-    const sets = Object.keys(count).filter((id) => B.data.info(id)).sort((a, b) => (b === set) - (a === set) || count[b] - count[a] || setName(a).localeCompare(setName(b)));
-    if (!sets.includes(lbView.set)) lbView.set = sets.includes(set) ? set : sets[0];
-    const champs = B.lb.champions(rows);
-    const champHTML = sets.map((id) => `<div class="px card champ"><h3 class="h3">${esc(setName(id))}</h3><ul>${IDS.map((sp) => {
-      const r = champs[id][sp];
-      return `<li><span class="cs">${SPORTS[sp].emoji} ${esc(SPORTS[sp].name)}</span>${r ? `<span class="ct">${lbTeam(r)}</span><span class="cv">${lbScore(r)}</span>` : '<span class="ct muted">No one yet</span><span class="cv"></span>'}</li>`;
-    }).join("")}</ul></div>`).join("");
-    const played = IDS.filter((sp) => champs[lbView.set][sp]);
-    if (!played.includes(lbView.sport)) lbView.sport = played.includes(sport) ? sport : played[0];
+    const list = B.lb.ranked(rows).filter((r) => B.data.info(r.set_id) && SPORTS[r.sport]);
+    const top = list.slice(0, 50), mine = list.findIndex((r) => r.me);
+    const medal = ["🥇", "🥈", "🥉"];
+    const row = (r, i) => `<tr class="${r.me ? "me" : ""}"><td class="rk">${medal[i] || i + 1}</td><td>${lbTeam(r)}</td><td class="pts"><b>${(r.points || 0).toLocaleString()}</b></td><td><span title="${esc(SPORTS[r.sport].name)}" aria-label="${esc(SPORTS[r.sport].name)}">${SPORTS[r.sport].emoji}</span> ${esc(setName(r.set_id))}</td><td class="lbtime">${T.fmtTime(r.time)}</td></tr>`;
     $("#lbBody").innerHTML = `<p class="lbstatus">${esc(status)}</p>
-      <h2 class="h2">Today's champions</h2><div class="champs">${champHTML}</div>
-      <div class="px card lbstand"><h2 class="h2">Standings</h2>
-        <div class="lbctl"><label for="lbSet">Subject</label><select id="lbSet">${sets.map((id) => `<option value="${esc(id)}"${id === lbView.set ? " selected" : ""}>${esc(setName(id))} (${count[id]})</option>`).join("")}</select></div>
-        <div class="lbsports" role="radiogroup" aria-label="Sport">${IDS.map((sp) => `<label><input type="radio" name="lbsp" value="${sp}"${sp === lbView.sport ? " checked" : ""}${played.includes(sp) ? "" : " disabled"}><span>${SPORTS[sp].emoji} ${esc(SPORTS[sp].name)}</span></label>`).join("")}</div>
-        <div id="lbTable"></div>
+      <div class="px card lbstand"><h2 class="h2">Top points today</h2>
+        <div class="tscroll"><table class="stable lbt"><caption class="sr">Today's daily leaderboard by points</caption>
+        <thead><tr><th>#</th><th>Team</th><th>Points</th><th>Game</th><th class="lbtime">Time</th></tr></thead>
+        <tbody>${top.map(row).join("")}${mine >= 50 ? `<tr class="gap"><td colspan="5">…</td></tr>${row(list[mine], mine)}` : ""}</tbody></table></div>
+        <p class="muted">${list.length} game${list.length === 1 ? "" : "s"} · ranked by total points (each answer is worth 0–100), then faster time.</p>
       </div>`;
-    drawStandings();
   }
-  function drawStandings() {
-    const list = B.lb.standings(lbData.rows, lbView.set, lbView.sport);
-    const top = list.slice(0, 25), mine = list.findIndex((r) => r.me);
-    const row = (r, i) => `<tr class="${r.me ? "me" : ""}"><td class="rk">${i + 1}</td><td>${lbTeam(r)}</td><td>${lbScore(r)}</td><td>${T.fmtTime(r.time)}</td><td>${r.rare}</td></tr>`;
-    $("#lbTable").innerHTML = list.length ? `<div class="tscroll"><table class="stable lbt"><caption class="sr">${esc(setName(lbView.set))} ${esc(SPORTS[lbView.sport].name)} standings</caption>
-      <thead><tr><th>#</th><th>Team</th><th>Score</th><th>Time</th><th title="Rare or Legendary answers">Rare+</th></tr></thead>
-      <tbody>${top.map(row).join("")}${mine >= 25 ? `<tr class="gap"><td colspan="5">…</td></tr>${row(list[mine], mine)}` : ""}</tbody></table></div>
-      <p class="muted">${list.length} team${list.length === 1 ? "" : "s"} · ranked by score, then time, then Rare+ answers.</p>` : '<p class="muted">No one has played this one yet today.</p>';
-  }
-  $("#lbBody").addEventListener("change", (e) => {
-    if (e.target.id === "lbSet") { lbView.set = e.target.value; lbView.sport = ""; drawLeaderboard(); }
-    else if (e.target.name === "lbsp") { lbView.sport = e.target.value; drawStandings(); }
-  });
   // Results screen: "3rd of 41 today in General Knowledge · Football"
   function boardLine(g) {
     const el = $("#rBoard");
@@ -1128,8 +1120,8 @@
     el.innerHTML = link;
     Promise.resolve(g.lbSent).then(() => B.lb.today(g.date)).then((d) => {
       if (lastResult !== g || !d.online || d.error) return;
-      const list = B.lb.standings(d.rows, g.set, g.sport), i = list.findIndex((r) => r.me);
-      if (i >= 0) el.innerHTML = `<b>${ordinal(i + 1)} of ${list.length}</b> today in ${esc(setName(g.set))} · ${esc(SPORTS[g.sport].name)}. ${link}`;
+      const list = B.lb.ranked(d.rows), i = list.findIndex((r) => r.me && r.set_id === g.set && r.sport === g.sport);
+      if (i >= 0) el.innerHTML = `<b>${ordinal(i + 1)} of ${list.length}</b> on today's points leaderboard. ${link}`;
     }).catch(() => {});
   }
   const ordinal = (n) => { const sfx = ["th", "st", "nd", "rd"], v = n % 100; return n + (sfx[(v - 20) % 10] || sfx[v] || sfx[0]); };
@@ -1210,7 +1202,7 @@
       case "how": case "help": return renderHelp();
       case "feedback": return renderFeedback();
       case "admin": return renderAdmin();
-      case "leaderboard": case "board": return renderLeaderboard(b);
+      case "leaderboard": case "board": return renderLeaderboard();
       case "vs": {
         const c = vsParse(b);
         if (!c) { toast("That challenge link didn't work. Ask for a fresh one!"); return nav("/", true); }

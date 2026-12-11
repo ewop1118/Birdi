@@ -2,8 +2,8 @@
    Today's daily leaderboard: who did best in each subject and sport.
 
    Only Daily games count: everyone gets the same prompts that day, so scores are comparable.
-   Ranking within a subject + sport: the game's result.rank (higher is better in every sport),
-   then the faster time, then more Rare/Legendary answers. It resets at midnight Eastern with the daily.
+   One list for everyone: ranked by total points (every answer is worth 0–100), then the faster
+   time, then more Rare/Legendary answers. It resets at midnight Eastern with the daily.
 
    Two modes:
    - Local (works with no setup): shows the dailies finished on this device.
@@ -19,7 +19,7 @@ window.B = window.B || {};
   const cfg = window.BIRDI_LEADERBOARD || { url: SUPABASE_URL, key: SUPABASE_KEY };   // tests can override
   const online = !!(cfg.url && cfg.key);
   const TABLE = "daily_scores";
-  const COLS = "set_id,sport,player,name,rank,score,unit,time,rare,win";
+  const COLS = "set_id,sport,player,name,rank,points,score,unit,time,rare,win";
 
   // Team names are chosen by players, so keep them short, plain and clean. Words in ANYWHERE are
   // blocked inside other words too; WHOLE words only on their own, so "Canal Kings" or "Essex" are fine.
@@ -33,7 +33,8 @@ window.B = window.B || {};
     return s && !bad ? s : "Mystery Team";
   }
   const rareOf = (chain) => (chain || []).filter((t) => t === "niche" || t === "legend").length;
-  const sortRows = (a, b) => (b.rank - a.rank) || (a.time - b.time) || (b.rare - a.rare);
+  const sortRows = (a, b) => ((b.points || 0) - (a.points || 0)) || (a.time - b.time) || (b.rare - a.rare);
+  const pointsOf = (plays) => (plays || []).reduce((n, p) => n + (Number(p.pts) || 0), 0);
 
   // This device's finished dailies for a date, in leaderboard shape.
   function localRows(date) {
@@ -43,7 +44,7 @@ window.B = window.B || {};
     return Object.entries(B.db.daily.on(date)).map(([k, r]) => {
       const [set_id, sport] = k.split(":");
       const res = (r.game && r.game.result) || {};
-      return { date, set_id, sport, player: me, name: cleanName(t.team), rank: Number(res.rank) || 0, score: String(r.score), unit: String(r.unit || ""), time: Number(r.time) || 0, rare: rareOf(res.chain), win: !!r.win, me: true };
+      return { date, set_id, sport, player: me, name: cleanName(t.team), rank: Number(res.rank) || 0, points: pointsOf(r.game && r.game.plays), score: String(r.score), unit: String(r.unit || ""), time: Number(r.time) || 0, rare: rareOf(res.chain), win: !!r.win, me: true };
     });
   }
 
@@ -74,7 +75,7 @@ window.B = window.B || {};
     const mine = localRows(date);
     if (!online) return { online: false, rows: mine };
     try {
-      const res = await fetch(`${base()}?select=${COLS}&date=eq.${encodeURIComponent(date)}&order=rank.desc,time.asc&limit=2000`, { headers: headers() });
+      const res = await fetch(`${base()}?select=${COLS}&date=eq.${encodeURIComponent(date)}&order=points.desc,time.asc&limit=2000`, { headers: headers() });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const me = B.db.account.playerId();
       const rows = (await res.json()).map((r) => ({ ...r, me: r.player === me }));
@@ -87,6 +88,7 @@ window.B = window.B || {};
     }
   }
 
+  const ranked = (rows) => [...rows].sort(sortRows);
   const standings = (rows, set, sport) => rows.filter((r) => r.set_id === set && r.sport === sport).sort(sortRows);
   // best row per subject and sport: { set: { sport: row } }
   function champions(rows) {
@@ -98,5 +100,5 @@ window.B = window.B || {};
     return out;
   }
 
-  B.lb = { online, today, submit, standings, champions, cleanName, sortRows, localRows };
+  B.lb = { online, today, submit, ranked, standings, champions, cleanName, sortRows, localRows };
 }

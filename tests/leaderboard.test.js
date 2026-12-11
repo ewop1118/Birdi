@@ -5,7 +5,7 @@ const { browser, suite, ROOT } = require("./helpers.js");
 const { t, done } = suite();
 const FILES = ["js/utils/dom.js", "js/utils/store.js", "js/utils/time.js", "js/data/db.js", "js/data/leaderboard.js"];
 const TEAM = JSON.stringify({ team: "Owls", city: "Reno" });
-const day = (date, extra = {}) => JSON.stringify({ [date]: { "general:football": { score: 7, unit: "PTS", win: true, time: 90, game: { result: { rank: 7, chain: ["broad", "niche", "legend"] } } }, ...extra } });
+const day = (date, extra = {}) => JSON.stringify({ [date]: { "general:football": { score: 7, unit: "PTS", win: true, time: 90, game: { plays: [{ pts: 10 }, { pts: 60 }, { pts: 100 }], result: { rank: 7, chain: ["broad", "niche", "legend"] } } }, ...extra } });
 
 // Load with a fake online config and a recording fetch.
 function onlineB(seed, serverRows = []) {
@@ -20,17 +20,17 @@ function onlineB(seed, serverRows = []) {
 }
 
 (async () => {
-  await t("ranking: higher rank, then faster, then more rare", () => {
+  await t("ranking: most points, then faster, then more rare", () => {
     const B = browser(FILES);
-    const rows = [{ name: "a", rank: 3, time: 50, rare: 0 }, { name: "b", rank: 7, time: 200, rare: 0 }, { name: "c", rank: 7, time: 100, rare: 0 }, { name: "d", rank: 7, time: 100, rare: 2 }];
-    assert.deepStrictEqual([...rows].sort(B.lb.sortRows).map((r) => r.name), ["d", "c", "b", "a"]);
+    const rows = [{ name: "a", points: 300, rank: 9, time: 50, rare: 0 }, { name: "b", points: 700, time: 200, rare: 0 }, { name: "c", points: 700, time: 100, rare: 0 }, { name: "d", points: 700, time: 100, rare: 2 }];
+    assert.strictEqual(B.lb.ranked(rows).map((r) => r.name).join(), "d,c,b,a");
   });
   await t("champions: best per subject and sport", () => {
     const B = browser(FILES);
     const rows = [
-      { set_id: "general", sport: "golf", name: "x", rank: 15, time: 9, rare: 0 },
-      { set_id: "general", sport: "golf", name: "y", rank: 17, time: 99, rare: 0 },
-      { set_id: "biology", sport: "golf", name: "z", rank: 1, time: 9, rare: 0 },
+      { set_id: "general", sport: "golf", name: "x", points: 150, time: 9, rare: 0 },
+      { set_id: "general", sport: "golf", name: "y", points: 170, time: 99, rare: 0 },
+      { set_id: "biology", sport: "golf", name: "z", points: 10, time: 9, rare: 0 },
     ];
     const c = B.lb.champions(rows);
     assert.strictEqual(c.general.golf.name, "y");
@@ -55,7 +55,7 @@ function onlineB(seed, serverRows = []) {
     assert.strictEqual(d.online, false);
     assert.strictEqual(d.rows.length, 1);
     const r = d.rows[0];
-    assert.strictEqual(r.name, "Owls"); assert.strictEqual(r.rank, 7); assert.strictEqual(r.rare, 2); assert.strictEqual(r.score, "7"); assert.ok(r.me);
+    assert.strictEqual(r.name, "Owls"); assert.strictEqual(r.rank, 7); assert.strictEqual(r.points, 170); assert.strictEqual(r.rare, 2); assert.strictEqual(r.score, "7"); assert.ok(r.me);
     assert.strictEqual((await B.lb.today("2026-12-11")).rows.length, 0);
   });
   await t("online: submit posts one row with the public key, never city", async () => {
@@ -69,7 +69,7 @@ function onlineB(seed, serverRows = []) {
     assert.ok(!c.headers.Authorization, "publishable keys go only in apikey");
     assert.match(c.headers.Prefer, /ignore-duplicates/);
     assert.strictEqual(body.length, 1);
-    assert.deepStrictEqual(Object.keys(body[0]).sort(), ["date", "name", "player", "rank", "rare", "score", "set_id", "sport", "time", "unit", "win"]);
+    assert.deepStrictEqual(Object.keys(body[0]).sort(), ["date", "name", "player", "points", "rank", "rare", "score", "set_id", "sport", "time", "unit", "win"]);
     assert.ok(!JSON.stringify(body).includes("Reno"));
   });
   await t("online: practice games and opted-out players are not sent", async () => {
@@ -80,11 +80,12 @@ function onlineB(seed, serverRows = []) {
   });
   await t("online: today() marks me and re-sends results that never arrived", async () => {
     const seed = { "birdi:v1:team": TEAM, "birdi:v1:days": day("2026-12-10"), "birdi:v1:pid": JSON.stringify("me-123456") };
-    const { B, calls } = onlineB(seed, [{ set_id: "general", sport: "football", player: "other-1", name: "Rockets", rank: 3, score: "3", unit: "PTS", time: 50, rare: 0, win: false }]);
+    const { B, calls } = onlineB(seed, [{ set_id: "general", sport: "football", player: "other-1", name: "Rockets", rank: 3, points: 40, score: "3", unit: "PTS", time: 50, rare: 0, win: false }]);
     const d = await B.lb.today("2026-12-10");
     assert.strictEqual(d.rows.length, 2);
     assert.strictEqual(d.rows.filter((r) => r.me).length, 1);
     assert.match(calls[0].url, /date=eq\.2026-12-10/);
+    assert.match(calls[0].url, /order=points\.desc/);
     assert.strictEqual(calls.filter((c) => c.method === "POST").length, 1, "missing result re-sent");
     assert.strictEqual(B.lb.standings(d.rows, "general", "football")[0].name, "Owls");
   });

@@ -548,3 +548,7 @@ Version **1.7.0**, cache stamp `?v=20261224` (flame trail, personal records, toa
 
 ## 1.7.3
 - Feedback page (footer link): pick a kind, type it, then Send (opens a prefilled issue on the public GitHub repo) or Copy. No server, no cost.
+
+## 1.7.4
+- Feedback now goes straight to the owner's email via FormSubmit.co (free, no account); Copy stays as a fallback.
+- Leaderboard: one list for everyone, ranked by total answer points (then time). Results line shows your place on it. README Supabase SQL gains a points column (and lacrosse).
